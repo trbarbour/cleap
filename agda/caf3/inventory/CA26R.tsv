@@ -1,0 +1,11 @@
+# Step CA26R. ../gate.py explains the kinds.
+driver	ca26r/Main.agda	--cubical-compatible	CA26R.Program as a program
+library	ca26r/ca26r.agda-lib	name: cleap-agda-ca26r; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26R/Client.agda	--safe --cubical-compatible
+core-root	clients/CA26R/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA26R/Program.agda	--safe --cubical-compatible	forces the sums while it adds them up; what ca26r/run.py measures
+core-root	clients/CA26R/Waits.agda	--safe --cubical-compatible
+refused	test/refused/CA26R/AllowanceAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26R/CalmTooEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26R/CutForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26R/InspectedForNothing.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -12,6 +12,8 @@ It is a conservative, definitional extension. Lean's syntax and semantics are ke
 
 **Try the Lean implementation** · [Getting started](doc/GETTING-STARTED.md) · [Hands-on tutorial](doc/TUTORIAL.md) · [Readiness and outlook](doc/LEAN-OUTLOOK.md)
 
+For the separate **Cubical Agda study**, [run a coin-change program and modify it](doc/GETTING-STARTED-AGDA.md) or read the [readiness assessment](doc/CA-OUTLOOK.md).
+
 ## An example
 
 A client module defines its own recursion and a query that leaves a number unknown:

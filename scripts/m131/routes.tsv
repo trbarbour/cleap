@@ -1,0 +1,250 @@
+two as successors, 3; any	mix	2	1	0	0	1	917	3174
+two as successors, 3; value	mix	2	1	0	0	1	611	1640
+two as successors, 300; any	mix	2	1	0	0	1	602	3696
+two as successors, 300; value	mix	2	1	0	0	1	1031	2248
+two as successors, 3000; any	mix	2	1	0	0	1	470	1517
+two as successors, 3000; value	mix	2	1	0	0	1	515	1589
+two as successors, 30000; any	mix	2	1	0	0	1	374	1606
+two as successors, 30000; value	mix	2	1	0	0	1	448	1648
+two as successors, 10^30; any	mix	2	1	0	0	1	395	1741
+two as successors, 10^30; value	mix	2	1	0	0	1	506	1557
+2, one more than 299; any	mix	2	2	0	0	0	386	1554
+2, one more than 299; value	mix	2	2	0	0	0	417	1690
+2, one more than 10^30; any	mix	2	2	0	0	0	352	1675
+2, one more than 10^30; value	mix	2	2	0	0	0	437	1679
+2, 300 as successors; any	mix	2	1	0	0	1	588	2917
+2, 300 as successors; value	mix	2	1	0	0	1	630	2538
+2, 3000 as successors; any	mix	2	1	0	0	1	457	2534
+2, 3000 as successors; value	mix	2	1	0	0	1	545	3002
+two as successors, 3000 as successors; any	test	2	0	0	0	2	591	1833
+two as successors, 3000 as successors; value	test	2	0	0	0	2	632	1792
+300 as successors, 10^30; any	mix	2	1	0	0	1	663	2970
+300 as successors, 10^30; value	mix	2	1	0	0	1	921	3050
+an unknown, 10^30; any	mix	2	1	0	0	1	431	1745
+an unknown, 10^30; value	mix	2	1	0	0	1	495	1805
+10^30, an unknown; any	mix	2	1	0	1	0	534	1570
+10^30, an unknown; value	mix	2	1	0	1	0	509	1426
+2, 3; any	proof	2	2	0	0	0	2993	1170
+2, 3; value	proof	2	2	0	0	0	2624	1410
+2, 10^30; any	proof	2	2	0	0	0	2474	1453
+2, 10^30; value	proof	2	2	0	0	0	2726	1621
+held out: qa (⊥, 10^30)	mix	1	0	1	1	0	397	1915
+held out: qa (10^30, ⊥)	mix	1	0	1	1	0	525	1794
+held out: qa (succ 0, 10^30)	mix	1	0	1	0	1	451	1934
+held out: qa (0, 10^30)	mix	1	0	2	0	0	456	1741
+Bridge.M2Client.between(3, 1) any	proof	2	2	0	0	0	2496	1182
+Bridge.M2Client.between(3, 1) 2	proof	2	2	0	0	0	2376	1301
+Bridge.M2Client.between(1, 3) 4	proof	2	2	0	0	0	2401	1347
+Bridge.M2Client.between(1, 3) any	proof	2	2	0	0	0	2443	1364
+Bridge.A4Tests.par2(3) any	proof	1	1	0	0	0	2551	1254
+Bridge.A4Tests.par2(3) 3	proof	1	1	0	0	0	2485	1270
+Bridge.A4Tests.cs(0) any	proof	1	1	0	0	0	2471	1368
+Bridge.A4Tests.cs(1) any	proof	1	1	0	0	0	2460	1302
+Bridge.A4Tests.three(0) any	proof	1	1	0	0	0	2425	1244
+Bridge.A4Tests.threeH(0) any	proof	1	1	0	0	0	2464	1188
+Bridge.A4Tests.twoRows(0) any	proof	1	1	0	0	0	2065	1112
+Bridge.A5Tests.threeRows(0) any	proof	1	1	0	0	0	2431	1281
+Bridge.A5Tests.twoSat(0) any	proof	1	1	0	0	0	2386	1211
+Bridge.A5Tests.cutFull(0) any	proof	1	1	0	0	0	2449	1222
+Bridge.A5Tests.cutLess(0) any	proof	1	1	0	0	0	2308	1318
+Bridge.A5Tests.badHint(0) any	proof	1	1	0	0	0	2283	1213
+Bridge.M13Client.round3() any	proof	0	0	0	0	0	2198	294
+Bridge.M13Client.pinned() 1	proof	0	0	0	0	0	1976	167
+Bridge.M9Client.part(64, 100, 100) any	proof	3	3	0	0	0	2580	1407
+Bridge.M9Client.part(100, 10, 200) any	proof	3	3	0	0	0	2554	1399
+Bridge.M9Client.part(100, 200, 10) any	proof	3	3	0	0	0	2397	1380
+Bridge.M9Client.part(100, 60, 60) any	proof	3	3	0	0	0	2521	1509
+Bridge.M9Client.part(1000, 499, 499) any	proof	3	3	0	0	0	2666	1418
+Bridge.M9Client.part(100, 10, 10) any	proof	3	3	0	0	0	2230	1178
+Bridge.M10Client.grow() any	proof	0	0	0	0	0	1936	172
+Bridge.M10Client.later(1) any	proof	1	1	0	0	0	2228	1226
+Bridge.M9Client.under(100, 200) 60	proof	2	2	0	0	0	2555	1447
+Bridge.M9Client.under(100, 200) 49	proof	2	2	0	0	0	2638	1385
+Bridge.M11Client.doubled(5) any	proof	1	1	0	0	0	2199	1065
+Bridge.M11Client.doubled(4) any	proof	1	1	0	0	0	2253	1306
+Bridge.M11Client.three(3, 1) any	proof	2	2	0	0	0	2767	1362
+Bridge.M11Client.three(4, 1) any	proof	2	2	0	0	0	2464	1395
+Bridge.M11Client.three(100, 40) any	proof	2	2	0	0	0	2406	1459
+Bridge.M11Client.three(3, 1) 2	proof	2	2	0	0	0	2483	1419
+Bridge.M10Client.later(0) any	proof	1	1	0	0	0	2015	1144
+Bridge.M12Client.crowded(30) 1	proof	1	1	0	0	0	2011	1058
+Bridge.M11Client.three(100, 40) 80	proof	2	2	0	0	0	2642	1480
+Bridge.M12Client.crowded(30) any	proof	1	1	0	0	0	2351	1271
+Bridge.M11Client.three(100, 33) any	proof	2	2	0	0	0	2248	1246
+Bridge.M12Client.gap() any	proof	0	0	0	0	0	1755	166
+Bridge.M12Client.gapSum() any	proof	0	0	0	0	0	2048	217
+Bridge.M13Client.round3H() any	proof	0	0	0	0	0	2161	217
+Bridge.M13Client.control() any	proof	0	0	0	0	0	2079	210
+Bridge.M13Client.halves() any	proof	0	0	0	0	0	2168	203
+Bridge.M13Client.pinned() 0	proof	0	0	0	0	0	2333	232
+Bridge.M15Client.pinnedCap() 5	proof	0	0	0	0	0	1976	184
+Bridge.M15Client.pinnedOff() 1	proof	0	0	0	0	0	2112	203
+Bridge.M15Client.chased() 1	proof	0	0	0	0	0	2144	250
+Bridge.M15Client.pinned2() 1	proof	0	0	0	0	0	2256	204
+Bridge.M15Client.pinnedBy(1) 1	proof	1	1	0	0	0	2374	1395
+Bridge.M15Client.pinnedBy(2) 1	proof	1	1	0	0	0	2044	1053
+Bridge.M15Client.pinnedSum() 1	proof	0	0	0	0	0	2219	204
+Bridge.M13Client.round3H() 5	proof	0	0	0	0	0	2293	204
+Bridge.M16Client.rounded() any	proof	0	0	0	0	0	2215	234
+Bridge.M1Client.bounded(2) any	proof	1	1	0	0	0	2356	1402
+Bridge.M1Client.bounded(2) 4	proof	1	1	0	0	0	2496	1144
+Bridge.M1Client.bounded(4) any	proof	1	1	0	0	0	2237	1079
+Bridge.M1Client.bounded(3) 2	proof	1	1	0	0	0	1997	1161
+Bridge.M1Client.bounded(3) 4	proof	1	1	0	0	0	2297	1357
+Bridge.M1Tests.nb(4) 4	proof	1	1	0	0	0	2303	1233
+Bridge.M21Client.priced(2, 3) 3	proof	2	2	0	0	0	2559	1273
+Bridge.M25Client.halves(7) 0	proof	1	1	0	0	0	2310	1367
+Bridge.M2Client.between(1, 3) 0	proof	2	2	0	0	0	2408	1254
+Bridge.M2Client.between(2, 2) any	proof	2	2	0	0	0	2012	1191
+Bridge.M2Client.between(2, 2) 1	proof	2	2	0	0	0	2405	1246
+Bridge.M2Client.between(2, 2) 3	proof	2	2	0	0	0	2416	1250
+Bridge.M2Client.between'(3, 1) any	proof	2	2	0	0	0	2397	1261
+Bridge.M2Client.between'(1, 3) 4	proof	2	2	0	0	0	2559	1149
+Bridge.M2Client.between'(2, 2) 1	proof	2	2	0	0	0	2259	1169
+Bridge.M3Client.shifted(0, 3) any	proof	2	2	0	0	0	2215	1229
+Bridge.M3Client.shifted(0, 3) 0	proof	2	2	0	0	0	2369	1254
+Bridge.M3Client.shifted(1, 3) any	proof	2	2	0	0	0	2432	1323
+Bridge.M3Client.shifted(1, 3) 5	proof	2	2	0	0	0	2433	1392
+Bridge.M3Client.shifted(3, 1) any	proof	2	2	0	0	0	2394	1262
+Bridge.M3Client.shifted(2, 2) any	proof	2	2	0	0	0	2348	1238
+Bridge.M3Client.shifted(3, 1) 2	proof	2	2	0	0	0	2023	1071
+Bridge.M3Client.shifted'(1, 3) any	proof	2	2	0	0	0	2302	1512
+Bridge.M3Client.shifted'(0, 3) 0	proof	2	2	0	0	0	2289	1364
+Bridge.M3Client.shifted'(1, 3) 5	proof	2	2	0	0	0	2426	1403
+Bridge.M3Client.shifted'(3, 1) any	proof	2	2	0	0	0	2800	1332
+Bridge.M3Client.shifted(2, 2) 2	proof	2	2	0	0	0	2165	1330
+Bridge.M3Client.shifted(2, 2) 4	proof	2	2	0	0	0	2588	1364
+Bridge.M3Client.shifted(0, 3) 5	proof	2	2	0	0	0	2411	1419
+Bridge.M3Client.shifted(1, 3) 0	proof	2	2	0	0	0	2470	1383
+Bridge.M3Client.shifted(2, 2) 0	proof	2	2	0	0	0	2519	1271
+Bridge.M3Client.shifted(2, 2) 5	proof	2	2	0	0	0	2258	1216
+Bridge.M3Client.shifted(3, 1) 0	proof	2	2	0	0	0	2523	1477
+Bridge.M3Client.shifted(3, 1) 5	proof	2	2	0	0	0	2558	1480
+Bridge.M4Client.plusLo(2, 4) any	proof	2	2	0	0	0	2543	1339
+Bridge.M4Client.plusLo(2, 4) 1	proof	2	2	0	0	0	2670	1343
+Bridge.M4Client.plusLo(2, 4) 2	proof	2	2	0	0	0	2555	1211
+Bridge.M4Client.plusLo(2, 4) 7	proof	2	2	0	0	0	2422	1490
+Bridge.M4Client.plusLo(4, 2) any	proof	2	2	0	0	0	2337	1365
+Bridge.M4Client.plusLo(2, 4) 4	proof	2	2	0	0	0	2516	1436
+Bridge.M4Client.plusLo(2, 4) 6	proof	2	2	0	0	0	2515	1432
+Bridge.M4Client.plusLo(3, 3) any	proof	2	2	0	0	0	2476	1302
+Bridge.M4Client.plusLo(3, 3) 2	proof	2	2	0	0	0	2282	1320
+Bridge.M4Client.plusLo(3, 3) 5	proof	2	2	0	0	0	2418	1291
+Bridge.M4Client.plusLo(3, 3) 7	proof	2	2	0	0	0	2586	1314
+Bridge.M4Tests.plusLoR(2, 4) 2	proof	2	2	0	0	0	2565	1547
+Bridge.M4Tests.retLo(2, 4) any	proof	2	2	0	0	0	2674	1347
+Bridge.M4Tests.retLo(2, 4) 3	proof	2	2	0	0	0	1737	777
+Bridge.M4Tests.retLo(2, 4) 2	proof	2	2	0	0	0	1493	740
+Bridge.M4Tests.maxLo(2, 4) 1	proof	2	2	0	0	0	1594	749
+Bridge.M5Client.sum2(2) any	proof	1	1	0	0	0	1462	654
+Bridge.M5Client.sum2(2) 0	proof	1	1	0	0	0	1352	681
+Bridge.M5Client.sum2(2) 3	proof	1	1	0	0	0	1339	717
+Bridge.M5Client.sum2(2) 4	proof	1	1	0	0	0	1967	796
+Bridge.M5Client.sum2(2) 1	proof	1	1	0	0	0	1913	753
+Bridge.M5Client.sum2(2) 2	proof	1	1	0	0	0	1367	607
+Bridge.M5Client.sum2(2) 5	proof	1	1	0	0	0	1350	617
+Bridge.M5Client.sum2(0) any	proof	1	1	0	0	0	1293	654
+Bridge.M5Tests.sum2U(2, 3) any	proof	2	2	0	0	0	1393	677
+Bridge.M5Tests.sum2U(2, 3) 3	proof	2	2	0	0	0	1368	750
+Bridge.M5Tests.sum2U(2, 3) 7	proof	2	2	0	0	0	1414	673
+Bridge.M5Tests.sum2U(3, 2) any	proof	2	2	0	0	0	1315	714
+Bridge.M5Tests.dbl(2) 3	proof	1	1	0	0	0	1373	680
+Bridge.M5Tests.sumSS(2) 1	proof	1	1	0	0	0	1374	636
+Bridge.M5Tests.sumSS(2) 5	proof	1	1	0	0	0	1367	690
+Bridge.M5Tests.two2(1, 3, 5) any	proof	3	3	0	0	0	1431	766
+Bridge.M5Tests.two2(3, 1, 5) any	proof	3	3	0	0	0	1393	769
+Bridge.M5Tests.two2(2, 2, 5) any	proof	3	3	0	0	0	1449	745
+Bridge.M5Tests.rel2(2) 5	proof	1	1	0	0	0	1403	683
+Bridge.M6Client.capped(2, 5) 5	proof	2	2	0	0	0	1469	758
+Bridge.M6Client.capped(2, 4) 5	proof	2	2	0	0	0	1568	785
+Bridge.M6Client.capped(2, 4) 4	proof	2	2	0	0	0	1833	1070
+Bridge.M6Client.upTo(2) 5	proof	1	1	0	0	0	1463	704
+Bridge.M6Client.upTo(2) 3	proof	1	1	0	0	0	1428	715
+Bridge.M6Client.downTo(10) 3	proof	1	1	0	0	0	1482	690
+Bridge.M6Client.coins(12) 5	proof	1	1	0	0	0	1382	685
+Bridge.M6Client.coins(12) 7	proof	1	1	0	0	0	1347	681
+Bridge.M6Client.parity(10) 3	proof	1	1	0	0	0	1399	712
+Bridge.M5Tests.sum2U(2, 3) 6	proof	2	2	0	0	0	1443	852
+Bridge.M6Tests.twiceOnce(2) 5	proof	1	1	0	0	0	1461	659
+Bridge.M7Max.maxF(9, 3) 5	proof	2	2	0	0	0	1611	910
+Bridge.M7Max.maxF(3, 9) 5	proof	2	2	0	0	0	1789	1032
+Bridge.M7Max.maxF(3, 3) 5	proof	2	2	0	0	0	1719	852
+Bridge.M7Max.maxF(3, 3) any	proof	2	2	0	0	0	1390	817
+Bridge.M7Max.exchanged(3, 9) 5	proof	2	2	0	0	0	1490	756
+Bridge.M7Max.exchanged(9, 9) 5	proof	2	2	0	0	0	1506	747
+Bridge.M7Max.oneList(3, 9) 5	proof	2	2	0	0	0	1490	777
+Bridge.M7Max.oneList(9, 9) 5	proof	2	2	0	0	0	1440	702
+Bridge.M7Max.twiceChosen(1) 3	proof	1	1	0	0	0	1316	703
+Bridge.M7Max.once(1) 3	proof	1	1	0	0	0	1341	694
+Bridge.M7Client.twice(3, 9) 4	proof	2	2	0	0	0	1519	699
+Bridge.M7Client.twice(0, 9) 5	proof	2	2	0	0	0	1443	746
+Bridge.M7Client.odd(0) 4	proof	1	1	0	0	0	1351	673
+Bridge.M7Client.odd(0) 0	proof	1	1	0	0	0	1275	675
+Bridge.M7Client.twiceBeside(2) 4	proof	1	1	0	0	0	1352	625
+Bridge.M7Client.capped(2, 4) any	proof	2	2	0	0	0	1398	750
+Bridge.M7Client.capped(2, 3) any	proof	2	2	0	0	0	1353	754
+Bridge.M7Client.ordered(3, 1) any	proof	2	2	0	0	0	1491	701
+Bridge.M7Client.ordered(1, 3) any	proof	2	2	0	0	0	1972	841
+Bridge.M7Client.climb(0) any	proof	1	1	0	0	0	1331	630
+Bridge.M7Client.parity(0) any	proof	1	1	0	0	0	1285	678
+Bridge.M7Client.together(5) any	proof	1	1	0	0	0	1776	1106
+Bridge.M7Client.together(0) any	proof	1	1	0	0	0	1972	782
+Bridge.M7Client.twice(0, 9) 4	proof	2	2	0	0	0	1516	699
+Bridge.M7Client.odd(0) 5	proof	1	1	0	0	0	1315	703
+Bridge.M7Client.twiceBeside(1) 4	proof	1	1	0	0	0	1326	684
+Bridge.M7Client.twiceBeside(2) 7	proof	1	1	0	0	0	1404	640
+Bridge.M8Client.sides(3, 2) any	proof	2	2	0	0	0	1508	734
+Bridge.M8Client.sides(2, 3) any	proof	2	2	0	0	0	1390	782
+Bridge.M8Client.unreadSide(3, 2) any	proof	2	2	0	0	0	1467	726
+Bridge.M8Client.sidesBare(3, 2) any	proof	2	2	0	0	0	1490	688
+Bridge.M8Client.level(2) any	proof	1	1	0	0	0	1340	686
+Bridge.M8Client.chain(3, 5) any	proof	2	2	0	0	0	1379	738
+Bridge.M8Client.chain(5, 3) any	proof	2	2	0	0	0	1414	760
+Bridge.M8Client.tail() any	proof	0	0	0	0	0	1206	103
+Bridge.M8Client.shared(2, 1) any	proof	2	2	0	0	0	1393	773
+Bridge.M8Client.sharedTwice(3, 2) any	proof	2	2	0	0	0	1477	754
+Bridge.M8Client.shared(5, 1) any	proof	2	2	0	0	0	1459	717
+Bridge.M8Client.shared(100, 10) any	proof	2	2	0	0	0	1366	734
+Bridge.M8Client.threeUp(1) any	proof	1	1	0	0	0	1332	681
+Bridge.M8Client.sides(3, 2) 1	proof	2	2	0	0	0	1537	724
+Bridge.M8Client.readTwice(4) any	proof	1	1	0	0	0	1377	624
+Bridge.M7Client.climb(0) 3	proof	1	1	0	0	0	1367	669
+Bridge.M8Client.shared(100, 90) any	proof	2	2	0	0	0	1369	806
+Bridge.M9Client.part(5, 1, 1) any	proof	3	3	0	0	0	1427	805
+Bridge.M9Client.part(5, 1, 4) any	proof	3	3	0	0	0	1527	809
+Bridge.M9Client.nested(2, 1) any	proof	2	2	0	0	0	1475	700
+Bridge.M9Client.nested(2, 2) any	proof	2	2	0	0	0	1415	743
+Bridge.M9Client.evens(1) any	proof	1	1	0	0	0	1336	673
+Bridge.M9Client.nested(13, 12) any	proof	2	2	0	0	0	1359	734
+Bridge.M9Client.part(64, 1, 1) any	proof	3	3	0	0	0	1458	823
+Bridge.M9Client.upTo() any	proof	0	0	0	0	0	1258	109
+Bridge.M9Client.under(5, 9) any	proof	2	2	0	0	0	1377	731
+Bridge.M9Client.underOr(5, 7) 2	proof	2	2	0	0	0	1411	783
+Bridge.M9Client.underOr(5, 2) 2	proof	2	2	0	0	0	1489	764
+Bridge.M9Client.underOr(5, 7) 3	proof	2	2	0	0	0	1401	740
+Bridge.M11Client.odd() any	proof	0	0	0	0	0	1235	104
+Bridge.M9Client.partBare(5, 1, 1) any	proof	3	3	0	0	0	1495	773
+Bridge.M9Client.evens(6) any	proof	1	1	0	0	0	1318	688
+Bridge.M9Client.chase() any	proof	0	0	0	0	0	1233	104
+Bridge.M9Client.under(5, 9) 2	proof	2	2	0	0	0	1449	767
+Bridge.M9Client.under(5, 9) 3	proof	2	2	0	0	0	1432	753
+Bridge.M9Client.upTo() 2	proof	0	0	0	0	0	1296	105
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	mix	1	0	2	0	0	327	1052
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	mix	1	0	2	0	0	256	962
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	mix	1	0	1	1	0	276	1028
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	mix	1	0	2	0	0	252	981
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	mix	1	0	2	0	0	252	969
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	mix	1	0	2	0	0	310	1399
+Bridge.M1Client.bounded(⊥) any	test	1	0	0	1	0	288	307
+Bridge.M1Client.bounded(⊥) 0	test	1	0	0	1	0	248	309
+Bridge.M1Client.bounded(4) 4	proof	1	1	0	0	0	1404	675
+Bridge.R4Tests.twoPub(3, 1) any	proof	2	2	0	0	0	1449	725
+Bridge.R4Tests.twoPub(1, 3) 2	proof	2	2	0	0	0	1156	540
+Bridge.R4Tests.mutLo(1, 3) 2	proof	2	2	0	0	0	1142	601
+Bridge.R4Tests.mutLo(3, 1) 3	proof	2	2	0	0	0	1108	588
+Bridge.R4Tests.mutLo(3, 1) 2	proof	2	2	0	0	0	1177	537
+Bridge.R4Tests.mutLo(1, 3) 1	proof	2	2	0	0	0	1090	525
+Bridge.M19Client.equation() any	proof	0	0	0	0	0	997	129
+Bridge.M19Client.raised() any	proof	0	0	0	0	0	993	77
+Bridge.M19Client.summed() any	proof	0	0	0	0	0	956	80
+Bridge.M19Client.raised() 0	proof	0	0	0	0	0	985	76

@@ -40,3 +40,12 @@ The review found that `numbers` lost a refusal that needs no number, where a pub
 has such a number, so they weren't run again. The command's own tests were, with the `Numbers` copy: the same outputs as before.
 
 `run.sh` now stops if a copy's tests fail for any other reason than the one allowed difference (also from the review). All ten test files passed that way.
+
+## Added for step M107A, before its run
+
+The review of this study (`doc/REVIEW-LEAN-AFTER-976.md`, and package M123) held `numbers.patch` back: where a public number can't be written out, `readPlace` gets the command's own term, and `Kernel.whnf` has no
+depth limit. `memory.py` measures that: a public number, or a number in the evidence, that is itself a computation of 2,001 to 2,000,001 steps, each in a process of its own with a limit on its time.
+
+The copy `narrow` (`narrow.patch`) reads the equal term, or else the command's own, and never asks for the place alone. It passes if it accepts exactly what `now` accepts; gives the line and the reason wherever `now` or
+`reading` does or the only obstacle is the size of a number that is written out; ends as `now` does everywhere else; and takes neither 100 ms nor 10% more memory more than `now` where it says no more than `now`.
+All 57 requests run again with all copies, and three more long derivations. The copies are made from the commit 99c108b0, because the command itself has changed since.

@@ -19,7 +19,7 @@ The slowest job in seconds, if the estimates were right:
 1. **I recommend no change.** No schedule can save more than 91 seconds with three jobs or 105 with five, by these estimates. Later times from GitHub leave most of that out of reach (section 3).
 2. **The order within a job matters more than the dealing.** Longest first saves about 60 seconds without moving a file to another job. Balancing alone saves 20 with three jobs and 35 with five. But the long groups are often the large ones, so longest first needs more memory at one moment: 8.8 instead of 6.7 GB with three jobs, 9.4 instead of 7.6 GB with five.
 3. **Balancing helps with memory, if that is ever needed.** With five jobs the bound for any order falls from 10.5 to 7.1 GB. With three jobs it falls from 9.5 to 9.0 GB, or to 7.9 GB with a larger penalty. These are lower bounds, since the memory of 44 of 183 groups is unknown.
-4. **More jobs help more than a better schedule.** Five instead of three save 182 seconds in today's way and cost 750 seconds more machine time for each run.
+4. **More jobs help more than a better schedule, if machines are free.** Five instead of three save 182 seconds in today's way and cost 750 seconds more machine time for each run. When several runs compete for machines, the waiting can be longer than that (section 3).
 5. **Every way checks each file exactly once:** 1,705 files in 183 groups. The files beside the directories belong to the job `modules` and aren't dealt.
 
 A balanced dealing would also need a table of times in the repository that somebody keeps up to date. Today's way needs only the names.
@@ -66,6 +66,8 @@ The seconds are lower than GitHub's, because the estimate of the 44 groups is lo
 
 So the gain on these times is at most 60 seconds with three jobs and 51 with five. The logs can be read in several ways, and by one of them today's way is the fastest with five jobs. GitHub's machines alone change a job's time by about 20%. The draws were too kind because they treat the errors as independent, but the groups without a record took 3.0 times their estimate at the median and the others 1.6 times.
 
+**Waiting for machines is left out.** Every figure here, and in CAF14, takes a job to start at once. That isn't always so. Since the check has five study jobs, a run starts about 14 jobs. On 27 December, shortly after 06:00 UTC, five or more runs were going at once, and some jobs waited 17 minutes for a machine. That is more than five times the 182 seconds that five jobs save by these estimates, and five jobs make the queue longer, since each run asks for two more machines. How often it happens isn't measured. It doesn't change the comparison between schedules with the same number of jobs.
+
 ## 4. If the study changes
 
 The slowest job in seconds, five jobs. The files are those that change their job:
@@ -83,6 +85,7 @@ The slowest job in seconds, five jobs. The files are those that change their job
 
 ## 5. When to look again
 
+- **If runs often wait for machines,** compare three and five jobs again with the waiting included. Until then, fewer runs at once help more than any schedule.
 - **If memory becomes scarce,** the balanced dealing with five jobs is the first thing to try.
 - **If results are ever kept between runs,** neither way fits. CAF6's rule, by a hash of the name, moves nothing.
 - **If times are ever at hand without a table to maintain,** longest first is the smallest change: it needs no other dealing.

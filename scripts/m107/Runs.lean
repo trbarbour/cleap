@@ -25,6 +25,11 @@ trial "unused-2001-wrong" (boxes.replyAny (Request.any (boxes.input 2001 1)) run
 trial "copies-100" (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) by (.guards (copies 100 1))
 trial "copies-400" (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) by (.guards (copies 400 1))
 
+/-! Added for step M107A: lengths around the one where the reading stops, and a long derivation at a large number. -/
+trial "copies-200" (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) by (.guards (copies 200 1))
+trial "copies-300" (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) by (.guards (copies 300 1))
+trial "copies-100-at-2001" (boxes.replyAny (Request.any (boxes.input 5 2001)) runBoxes) by (.guards (copies 100 2001))
+
 /-! A value. `Total.ofNat` is the proof that the number is total; without it `rfl` counts. -/
 trial "value-2002" (oddSame.reply (Request.make oddSame.input (.ofNat 2002) ((isTotal_iff _).mpr (Total.ofNat 2002))) runSame) by (.value (by_ 1))
 trial "value-1-line" (oddSame.replyAny (Request.any oddSame.input) runSame) by (.value (by_ 1))
