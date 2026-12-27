@@ -1,0 +1,10 @@
+# Step CA25C. ../gate.py explains the kinds.
+driver	ca25c/Main.agda	--cubical-compatible	CA25C.Program as a program; what ca25c/run.py compares, counts and measures
+library	ca25c/ca25c.agda-lib	name: cleap-agda-ca25c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25C/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA25C/Program.agda	--safe --cubical-compatible	answers a list of requests with one handle or with separate calls; what ca25c/run.py compares when compiled
+core-root	clients/CA25C/Right.agda	--safe --cubical-compatible
+core-root	clients/CA25C/Session.agda	--safe --cubical-compatible
+refused	test/refused/CA25C/OtherQuery.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25C/StaleBudget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25C/StaleFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
