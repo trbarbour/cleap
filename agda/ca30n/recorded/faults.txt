@@ -1,0 +1,12 @@
+nothing is changed: 0 requests differ
+a released record gives no places back: 150 requests differ, first 'ncno 1 2 2 11 1' prints '=5 +2/4 -2 !0/2 end\n'; expected '=5 +2/4 -2 +1/2 -1 end\n'
+the visits of a record that is given up can be spent again: 59 requests differ, first 'ncno 1 2 0 8 1' prints '=5 !0/3 !0/2 end\n'; expected '=5 !0/3 end\n'
+the visits of a finished record can be spent again: 160 requests differ, first 'ncno 1 2 2 10 1' prints '=5 +2/4 -2 +1/2 -1 end\n'; expected '=5 +2/4 -2 ?0/1 end\n'
+the visits for the keys can be spent again: 680 requests differ, first 'nlno 1 1 0 3 1' prints '=3 !0/3 end\n'; expected '=3 end\n'
+a record that is given up keeps its places: 114 requests differ, first 'ncno 1 2 1 11 1' prints '=5 !1/4 !0/2 end\n'; expected '=5 !1/4 +1/2 -1 end\n'
+a scope begins with the record outside it: 72 requests differ, first 'nnno 2 9 0 111 1' prints '=47 !0/6 !0/6 !0/5 !0/6 end\n'; expected '=47 !0/6 !0/6 !0/6 !0/5 !0/6 end\n'
+each key is taken for one that the second tree doesn't have: 396 requests differ, first 'nrno 1 2 0 12 1' prints '=7 +0/2 -0 !0/3 end\n'; expected '=7 +0/2 -0 +0/2 -0 ?0/1 end\n'
+the decisions made before the keys were found are taken for other keys: 882 requests differ, first 'ntno 1 1 0 5 1' prints '=3 ?0/2 end\n'; expected '=3 !0/2 end\n'
+a record is made with the fuel of the success that needs it: 412 requests differ, first 'nlno 1 1 0 4 1' prints '=3 +0/1 -0 end\n'; expected '=3 ?0/1 end\n'
+the keys of another tree are used, because the name isn't compared: 531 requests differ, first 'xlno 0 0 1000000000 1000000000 1' prints '+1/1 -1 end\n'; expected 'end\n'
+the question is asked although nobody needs the answer: no reply changes: 0 requests differ

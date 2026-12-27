@@ -1,0 +1,73 @@
+compared: 5760 queries: rows with routes, together and one by one, and the same rows without routes
+queries: 5760
+  with no number at all: 639
+  with a number twice: 3679
+  with a number past the end between two others: 3194
+  with numbers that aren't in rising order: 3610
+  with a row that only too little fuel keeps out: 1112
+  with an earlier decision on a key of the plan: 3960
+  with one route for two different rows: 1187
+numbers: 23040
+  past the end: 13684
+noticed: the rows taken as decided before, in 2456 queries
+refused: 11 malformed requests
+what one request does. Rows by number: labels of blocks looked through (going), and bits of a block's form worked out (val). Replay: draws followed, one
+time for all rows that agree so far where they are asked together (draws), looks for a draw's key among the decisions (decided), and rows asked for the bit of a key
+(assigned). Engines: c rows one by one, by CA27P; p rows together; r rows and routes one by one, by CA29G; b rows and routes together
+request | engine | going | val | draws | decided | assigned
+64 keys, 32 blocks of 4 draws, 1 row | c | 4026 | 187 | 0 | 971 | 4
+64 keys, 32 blocks of 4 draws, 1 row | r | 4026 | 187 | 9 | 1646 | 18
+64 keys, 32 blocks of 4 draws, 1 row | p | 2047 | 94 | 0 | 971 | 4
+64 keys, 32 blocks of 4 draws, 1 row | b | 2047 | 94 | 9 | 1326 | 9
+64 keys, 32 blocks of 4 draws, 32 neighbours | c | 128848 | 6000 | 0 | 1281 | 128
+64 keys, 32 blocks of 4 draws, 32 neighbours | r | 128848 | 6000 | 288 | 22881 | 576
+64 keys, 32 blocks of 4 draws, 32 neighbours | p | 6207 | 448 | 0 | 1281 | 128
+64 keys, 32 blocks of 4 draws, 32 neighbours | b | 6207 | 448 | 159 | 12290 | 288
+64 keys, 32 blocks of 4 draws, 32 far apart | c | 128847 | 5999 | 0 | 1281 | 128
+64 keys, 32 blocks of 4 draws, 32 far apart | r | 128847 | 5999 | 288 | 22881 | 576
+64 keys, 32 blocks of 4 draws, 32 far apart | p | 60469 | 2266 | 0 | 1281 | 128
+64 keys, 32 blocks of 4 draws, 32 far apart | b | 60469 | 2266 | 72 | 11739 | 288
+64 keys, 32 blocks of 4 draws, 256 neighbours | c | 1030784 | 48000 | 0 | 3521 | 1024
+64 keys, 32 blocks of 4 draws, 256 neighbours | r | 1030784 | 48000 | 2304 | 176321 | 4608
+64 keys, 32 blocks of 4 draws, 256 neighbours | p | 8934 | 2656 | 0 | 3521 | 1024
+64 keys, 32 blocks of 4 draws, 256 neighbours | b | 8934 | 2656 | 255 | 84738 | 2304
+64 keys, 32 blocks of 4 draws, 256 far apart | c | 1030767 | 47983 | 0 | 3521 | 1024
+64 keys, 32 blocks of 4 draws, 256 far apart | r | 1030767 | 47983 | 2304 | 176321 | 4608
+64 keys, 32 blocks of 4 draws, 256 far apart | p | 458229 | 17498 | 0 | 3521 | 1024
+64 keys, 32 blocks of 4 draws, 256 far apart | b | 458229 | 17498 | 72 | 83419 | 2304
+64 keys, 32 blocks of 4 draws, 1 row 256 times | c | 1030656 | 47872 | 0 | 3521 | 1024
+64 keys, 32 blocks of 4 draws, 1 row 256 times | r | 1030656 | 47872 | 2304 | 176321 | 4608
+64 keys, 32 blocks of 4 draws, 1 row 256 times | p | 2047 | 94 | 0 | 3521 | 1024
+64 keys, 32 blocks of 4 draws, 1 row 256 times | b | 2047 | 94 | 9 | 82926 | 2304
+64 keys, 32 blocks of 4 draws, 256 past the end | c | 0 | 0 | 0 | 961 | 0
+64 keys, 32 blocks of 4 draws, 256 past the end | r | 0 | 0 | 0 | 961 | 0
+64 keys, 32 blocks of 4 draws, 256 past the end | p | 0 | 0 | 0 | 961 | 0
+64 keys, 32 blocks of 4 draws, 256 past the end | b | 0 | 0 | 0 | 961 | 0
+64 keys, 4 blocks of 62 draws, 1 row | c | 634 | 19 | 0 | 2766 | 62
+64 keys, 4 blocks of 62 draws, 1 row | r | 634 | 19 | 64 | 7053 | 128
+64 keys, 4 blocks of 62 draws, 1 row | p | 323 | 10 | 0 | 2766 | 62
+64 keys, 4 blocks of 62 draws, 1 row | b | 323 | 10 | 64 | 4973 | 64
+64 keys, 4 blocks of 62 draws, 32 neighbours | c | 20304 | 624 | 0 | 63309 | 1984
+64 keys, 4 blocks of 62 draws, 32 neighbours | r | 20304 | 624 | 2048 | 200493 | 4096
+64 keys, 4 blocks of 62 draws, 32 neighbours | p | 1115 | 140 | 0 | 63309 | 1984
+64 keys, 4 blocks of 62 draws, 32 neighbours | b | 1115 | 140 | 503 | 84494 | 2048
+64 keys, 4 blocks of 62 draws, 32 far apart | c | 20303 | 623 | 0 | 63309 | 1984
+64 keys, 4 blocks of 62 draws, 32 far apart | r | 20303 | 623 | 2048 | 200493 | 4096
+64 keys, 4 blocks of 62 draws, 32 far apart | p | 9701 | 286 | 0 | 63309 | 1984
+64 keys, 4 blocks of 62 draws, 32 far apart | b | 9701 | 286 | 1888 | 133397 | 2048
+64 keys, 4 blocks of 62 draws, 256 neighbours | c | 162432 | 4992 | 0 | 500781 | 15872
+64 keys, 4 blocks of 62 draws, 256 neighbours | r | 162432 | 4992 | 16384 | 1598253 | 32768
+64 keys, 4 blocks of 62 draws, 256 neighbours | p | 2750 | 1036 | 0 | 500781 | 15872
+64 keys, 4 blocks of 62 draws, 256 neighbours | b | 2750 | 1036 | 703 | 563086 | 16384
+64 keys, 4 blocks of 62 draws, 256 far apart | c | 162415 | 4975 | 0 | 500781 | 15872
+64 keys, 4 blocks of 62 draws, 256 far apart | r | 162415 | 4975 | 16384 | 1598253 | 32768
+64 keys, 4 blocks of 62 draws, 256 far apart | p | 73765 | 2206 | 0 | 500781 | 15872
+64 keys, 4 blocks of 62 draws, 256 far apart | b | 73765 | 2206 | 14288 | 1055776 | 16384
+64 keys, 4 blocks of 62 draws, 1 row 256 times | c | 162304 | 4864 | 0 | 500781 | 15872
+64 keys, 4 blocks of 62 draws, 1 row 256 times | r | 162304 | 4864 | 16384 | 1598253 | 32768
+64 keys, 4 blocks of 62 draws, 1 row 256 times | p | 323 | 10 | 0 | 500781 | 15872
+64 keys, 4 blocks of 62 draws, 1 row 256 times | b | 323 | 10 | 64 | 535373 | 16384
+64 keys, 4 blocks of 62 draws, 256 past the end | c | 0 | 0 | 0 | 813 | 0
+64 keys, 4 blocks of 62 draws, 256 past the end | r | 0 | 0 | 0 | 813 | 0
+64 keys, 4 blocks of 62 draws, 256 past the end | p | 0 | 0 | 0 | 813 | 0
+64 keys, 4 blocks of 62 draws, 256 past the end | b | 0 | 0 | 0 | 813 | 0

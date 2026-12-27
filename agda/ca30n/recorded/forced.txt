@@ -1,0 +1,3 @@
+the second tree has 15 nodes; one of them stops the program. In each of the lines: all places k of that node and all work w up to 16
+the keys: with too little work for the node the refusal is printed, and only the search after it stops: 84 cases; with enough work it stops before the note: 35 cases
+a record: with too little work for the node the refusal is printed, and only the search after it stops: 120 cases; with enough work it stops before the note: 135 cases

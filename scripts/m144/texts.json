@@ -1,0 +1,498 @@
+[
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 2·x0 + 1 ≤ 2·x1\n  guard 2: 2·x1 ≤ 2·x0 + 1\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 200000·x0 + 100000 ≤ 200000·x1\n  guard 2: 200000·x1 ≤ 200000·x0 + 100000\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 200000000000000000000·x0 + 100000000000000000000 ≤ 200000000000000000000·x1\n  guard 2: 200000000000000000000·x1 ≤ 200000000000000000000·x0 + 100000000000000000000\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 200000000000000000000000000000000000000·x0 + 100000000000000000000000000000000000000 ≤ 200000000000000000000000000000000000000·x1\n  guard 2: 200000000000000000000000000000000000000·x1 ≤ 200000000000000000000000000000000000000·x0 + 100000000000000000000000000000000000000\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 2000000000000000000000000000000000000000000000000000000000000·x0 + 1000000000000000000000000000000000000000000000000000000000000 ≤ 2000000000000000000000000000000000000000000000000000000000000·x1\n  guard 2: 2000000000000000000000000000000000000000000000000000000000000·x1 ≤ 2000000000000000000000000000000000000000000000000000000000000·x0 + 1000000000000000000000000000000000000000000000000000000000000\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 20000000000000000000000000000000000000000000000000000000000000000000000000000·x0 + 10000000000000000000000000000000000000000000000000000000000000000000000000000 ≤ 20000000000000000000000000000000000000000000000000000000000000000000000000000·x1\n  guard 2: 20000000000000000000000000000000000000000000000000000000000000000000000000000·x1 ≤ 20000000000000000000000000000000000000000000000000000000000000000000000000000·x0 + 10000000000000000000000000000000000000000000000000000000000000000000000000000\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000), x1 ≥ x0 + 1 (guard 1 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), x1 ≥ x0 + 1 (guard 1 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), x1 ≥ x0 + 1 (guard 1 divided by 2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), x1 ≥ x0 + 1 (guard 1 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), x1 ≥ x0 + 1 (guard 1 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), x1 ≥ x0 + 1 (guard 1 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), x1 ≥ x0 + 1 (guard 1 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 199998·x0 + 99999 ≤ 199998·x1\n  guard 2: 199998·x1 ≤ 199998·x0 + 99999\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 200002·x0 + 100001 ≤ 200002·x1\n  guard 2: 200002·x1 ≤ 200002·x0 + 100001\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 5·x1 + 5·x2 + 1 ≤ 5·x0\n  guard 2: 5·x0 ≤ 5·x1 + 5·x2 + 4\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 97·x1 + 97·x2 + 1 ≤ 97·x0\n  guard 2: 97·x0 ≤ 97·x1 + 97·x2 + 96\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 809·x1 + 809·x2 + 1 ≤ 809·x0\n  guard 2: 809·x0 ≤ 809·x1 + 809·x2 + 808\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: the first 100 ways to raise the private unknowns gave no answer (101 cases left open)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": true,
+"text": "(deterministic) timeout at `whnf`, maximum number of heartbeats (10000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: none\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "has a result: 1, with x0 = 1, x1 = 0, x2 = 0, x3 = 0, x4 = 0, x5 = 0, x6 = 1, x7 = 0, x8 = 0, x9 = 1 and x10 = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast way used up its share of Lean's heartbeat limit, while the search ran,\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: none\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)\nreason: undecided: guard 2 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 0, x2 = 0, x3 = 0, x4 = 0, x5 = 0, x6 = 0, x7 = 0, x8 = 0, x9 = 0, x10 = 0 and x11 = 0 (1 case left open)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": true,
+"text": "(deterministic) timeout at `whnf`, maximum number of heartbeats (20000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts; the number of steps),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: none\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts; the number of steps),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: none\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)\nreason: undecided: guard 2 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 0, x2 = 0, x3 = 0, x4 = 0, x5 = 0 and x6 = 0 (1 case left open)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: none\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: none\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)\nreason: undecided: guard 2 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 0, x2 = 0, x3 = 0, x4 = 0, x5 = 0, x6 = 0 and x7 = 0 (1 case left open)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 0, with x0 = 0, x1 = 0, x2 = 10, x3 = 0, x4 = 28 and x5 = 0 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 446·x0 + 1278·x1 + 1862·x2 + 1878·x3 + 1860·x4 + 1264·x5 + 458·x6 + 1285·x7 ≤ 2026\n  guard 2: 2026 ≤ 446·x0 + 1278·x1 + 1862·x2 + 1878·x3 + 1860·x4 + 1264·x5 + 458·x6 + 1285·x7\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)\nreason: undecided: guard 2 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 0, x2 = 0, x3 = 0 and x4 = 0 (1 case left open)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "has a result: 0, with x0 = 0, x1 = 0, x2 = 0, x3 = 0, x4 = 0, x5 = 0, x6 = 27, x7 = 0, x8 = 4, x9 = 0, x10 = 0 and x11 = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)\nreason: undecided: guard 2 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 0, x2 = 0, x3 = 0, x4 = 0 and x5 = 0 (1 case left open)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 3, with x0 = 3, x1 = 0, x2 = 0, x3 = 0, x4 = 0, x5 = 0, x6 = 0, x7 = 0, x8 = 0, x9 = 0, x10 = 0 and x11 = 2 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "has a result: 0, with x0 = 0, x1 = 0, x2 = 1, x3 = 0, x4 = 30, x5 = 0, x6 = 0, x7 = 0, x8 = 0 and x9 = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 462·x0 + 224·x1 + 352·x5 + 509·x7 + 17·x8 ≤ 491·x2 + 155·x3 + 611·x4 + 385·x6 + 448\n  guard 3: 375·x2 + 620·x3 + 229·x8 + 793 ≤ 896·x0 + 184·x1 + 171·x4 + 26·x5 + 697·x6 + 552·x7\n  guard 5: 639·x0 + 802·x3 + 294·x4 + 605·x5 + 830·x6 ≤ 843·x1 + 656·x2 + 651·x7 + 954·x8 + 725\n  guard 6: 994·x0 + 684·x1 + 304·x2 + 268·x6 + 636·x7 + 580·x8 ≤ 993·x3 + 70·x4 + 924·x5 + 504\n  guard 7: 563·x2 + 156·x3 + 968·x4 + 439·x5 + 556·x6 + 85·x7 + 876 ≤ 562·x0 + 219·x1 + 550·x8\n  guard 8: 381·x1 + 607·x5 + 785·x6 + 264·x7 + 587·x8 + 822 ≤ 488·x0 + 597·x2 + 82·x3 + 219·x4\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": true,
+"text": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts; the number of steps),\nand it stopped at Lean's heartbeat limit (200000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts; the number of steps),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts; the number of steps),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of steps),\nand it stopped at Lean's heartbeat limit (200000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of steps),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of steps),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 3: 30·x0 + 211·x1 + 619·x2 + 726·x3 + 509·x5 + 755·x8 + 293 ≤ 101·x4 + 136·x6 + 174·x7\n  guard 4: 699·x0 + 469·x6 + 747·x8 + 821 ≤ 553·x1 + 469·x2 + 656·x3 + 566·x4 + 448·x5 + 793·x7\n  guard 5: 416·x0 + 861·x3 + 123·x4 + 409·x5 + 414·x6 + 518·x7 + 524 ≤ 108·x1 + 99·x2 + 449·x8\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 84·x0 + 414·x1 + 3146 ≤ 548·x2 + 252·x3 + 680·x4 + 97·x5\n  guard 5: 466·x4 + 443·x5 + 3315 ≤ 630·x0 + 37·x1 + 796·x2 + 490·x3\n  guard 6: 528·x0 + 911·x2 + 338·x3 + 141·x4 + 4931 ≤ 827·x1 + 732·x5\n  guard 7: 984·x0 + 927·x3 + 61·x4 + 375·x5 ≤ 548·x1 + 78·x2 + 1924\n  guard 8: 555·x1 + 548·x2 + 789·x3 + 386·x5 ≤ 346·x0 + 28·x4 + 6827\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 736·x0 + 472·x1 + 342·x2 + 749·x5 + 967·x6 + 246 ≤ 944·x3 + 538·x4\n  guard 2: 848·x0 + 736·x3 + 445·x4 + 32·x6 ≤ 641·x1 + 312·x2 + 490·x5 + 698\n  guard 6: 991·x1 + 247·x2 + 191·x3 + 451·x4 + 99 ≤ 339·x0 + 267·x5 + 738·x6\n  guard 7: 701·x2 + 315·x3 + 498 ≤ 769·x0 + 890·x1 + 196·x4 + 204·x5 + 287·x6\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 117·x2 + 527·x6 + 238 ≤ 276·x0 + 564·x1 + 499·x3 + 797·x4 + 927·x5\n  guard 2: 659·x0 + 152·x2 + 554·x4 + 210·x5 + 924·x6 ≤ 596·x1 + 225·x3 + 144\n  guard 4: 300·x1 + 833·x6 + 341 ≤ 865·x0 + 847·x2 + 954·x3 + 252·x4 + 581·x5\n  guard 5: 983·x0 + 84·x1 + 526·x3 + 463·x4 + 224 ≤ 807·x2 + 661·x5 + 107·x6\n  guard 6: 675·x0 + 338·x1 + 793·x2 + 684·x3 + 104·x4 + 952·x5 ≤ 725·x6 + 115\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the number of steps),\nand it stopped at Lean's heartbeat limit (200000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the number of steps),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the number of steps),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of steps),\nand it stopped at Lean's heartbeat limit (10000), while its search round was read.\ncuts of the round: not read\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 0, with x0 = 0, x1 = 0, x2 = 0, x3 = 0, x4 = 0, x5 = 26, x6 = 0, x7 = 0 and x8 = 25 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": true,
+"text": "(deterministic) timeout at `isDefEq`, maximum number of heartbeats (10000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 591·x0 + 296·x1 + 960·x3 + 76·x4 + 659·x5 + 460 ≤ 23·x2\n  guard 2: 83·x0 + 207·x1 + 778·x2 + 846·x5 + 186 ≤ 871·x3 + 526·x4\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "has a result: 0, with x0 = 0 and x1 = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 39571072682775565372815997251378735398·x0 + 94633290214099395655512267138143231303·x2 + 27031288104685136584332883417145949796 ≤ 68608850197401814343630934147651686339·x1\n  guard 2: 15106654735524106146223792371086961721·x0 + 45059129640385884833969913242766323164·x1 + 24270025112019779932367924221128927560·x2 + 43318802106275856795864304427120803417 ≤ 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(guard 2, private numbers at least 0, 4); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(guard 1, private numbers at least 0, 0); every total output excluded)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: guardsClash, freeN (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: guard 4 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 0, x2 = 1 and x3 = 0 (2553 cases left open)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the numbers in a table),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the numbers in a table),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 0, with x0 = 0, x1 = 0, x2 = 2 and x3 = 0 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: guardsClash, freeN (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: guard 2 lacks 1107672480937063513955230883080332615055047735447879200890332939926526852961920201275426675048164781870533177044919263313215178522873360016538744988769677538923011 at x0 = 153, x1 = 55, x2 = 104 and x3 = 0; to share that between two private unknowns, the one tried first is raised by 0 to 319, which is 320 ways, and at most 64 are tried (173 cases left open)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 1 differences); every total output excluded)\nreason: the guards contradict one another: 0 ≥ 174146025485712615332548369743986919691533793187812344194657717219011693488896641758740730579349647011861777482691529128541054629773250057777312201655066958072 (guard 6 and the lower bounds)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 4: 7817878649767831731186432384134957529·x0 + 1791085688472554209410880394620392814·x1 + 544435831014886955834044505214875511 ≤ 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: guardsClash, freeN (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: guard 5 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 2, x2 = 0, x3 = 0 and x4 = 0 (253 cases left open)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(guard 3, private numbers at least 0, 1, 0, 0); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: freeN (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: guard 1 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 0, x2 = 0, x3 = 1 and x4 = 0 (1 case left open)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule freeN (tree free4(multipliers [0, 0, 1, 1, 0]); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "has a result: 2, with x0 = 2, x1 = 0, x2 = 0 and x3 = 2\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: guardsClash, freeN (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: guard 1 pushes up three or more private unknowns, and fails at x0 = 0, x1 = 0, x2 = 0, x3 = 0 and x4 = 0 (1 case left open)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the last sum, about 529 bits),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the last sum, about 529 bits),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 0, with x0 = 0, x1 = 1, x2 = 0, x3 = 0 and x4 = 0 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule freeN (tree free5(multipliers [27622323987978112433352747187044897429127410692, 0, 0, 40579757730974188218296678608253849540810301131, 0]); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 0, with x0 = 0, x1 = 0, x2 = 0, x3 = 2 and x4 = 0 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)\ncuts of the round, beside the outcome: none"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 1, with x0 = 1, x1 = 0, x2 = 1, x3 = 1 and x4 = 2 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 5: 9359011465483838430333·x1 + 1760582402811939811806 ≤ 92235439162268794365405·x0\n  guard 7: 90100003296985960236796·x0 + 19022987933736725207475·x1 + 49453971797450804165692 ≤ 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(guard 4, private numbers at least 0, 0, 1); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(guard 1, private numbers at least 0, 0, 0); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the last sum, about 500 bits),\nand it stopped at Lean's heartbeat limit (200000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the last sum, about 500 bits),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the last sum, about 500 bits),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule freeN (tree free5(multipliers [0, 0, 0, 4777898509397765468873872920667079087066300670934568442, 9007826366802287762254156862464193747347544011687623520, 0]); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the last sum, about 366 bits),\nand it stopped at Lean's heartbeat limit (20000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the last sum, about 366 bits),\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "has a result: 6, with x0 = 6, x1 = 0, x2 = 3, x3 = 1, x4 = 0 and x5 = 4\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "has a result: 0, with x0 = 0, x1 = 0, x2 = 2, x3 = 2 and x4 = 5\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 2: 4·x0 + 5·x2 + 5·x3 + 7 ≤ 5·x1\n  guard 3: x0 + 6·x1 + 6 ≤ 6·x2 + 4·x3\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 3·x0 + 6·x1 + 6·x5 + 3·x6 + 9 ≤ 4·x2 + 5·x3 + x4\n  guard 3: 2·x0 + 9·x4 + 2·x6 + 6 ≤ 8·x1 + 5·x2 + 2·x3 + 7·x5\n  guard 4: 2·x1 + 7·x2 + 2·x4 + 6·x5 + 4·x6 + 8 ≤ 9·x0 + 3·x3\n  guard 6: 2·x0 + 8·x3 + 3 ≤ 8·x1 + x2 + 2·x5 + 8·x6\n  guard 7: 2·x0 + 6·x2 + 3·x3 + 5·x6 + 5 ≤ 4·x1 + 6·x5\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "has a result: 0, with x0 = 0, x1 = 2, x2 = 0, x3 = 0, x4 = 0, x5 = 0, x6 = 3, x7 = 0, x8 = 0, x9 = 0, x10 = 0, x11 = 2, x12 = 2, x13 = 1, x14 = 3, x15 = 0, x16 = 1 and x17 = 2\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "has a result: 1, with x0 = 1, x1 = 3, x2 = 3, x3 = 2, x4 = 0, x5 = 1, x6 = 2, x7 = 0, x8 = 0, x9 = 2, x10 = 2, x11 = 5, x12 = 2, x13 = 1, x14 = 3, x15 = 1, x16 = 4, x17 = 1, x18 = 2, x19 = 2, x20 = 5, x21 = 4 and x22 = 3\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast way used up its share of Lean's heartbeat limit, while what the search found was checked,\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "has a result: 5, with x0 = 5, x1 = 6, x2 = 6, x3 = 5, x4 = 6, x5 = 6, x6 = 6, x7 = 4, x8 = 6, x9 = 7, x10 = 9, x11 = 11, x12 = 8, x13 = 7, x14 = 8, x15 = 6, x16 = 6, x17 = 4, x18 = 2, x19 = 0, x20 = 2, x21 = 0, x22 = 2, x23 = 3, x24 = 0, x25 = 3, x26 = 1, x27 = 4 and x28 = 6\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast way used up its share of Lean's heartbeat limit, while the request was read,\nand it stopped at Lean's heartbeat limit (10000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: x0 + 1 ≤ x1\n  guard 2: x1 + 1 ≤ x2\n  guard 4: x2 ≤ x3 + 3\n  guard 6: x3 ≤ x4\n  guard 7: x4 + 1 ≤ x5\n  guard 8: x5 + 1 ≤ x6\n  guard 9: x6 + 1 ≤ x7\n  guard 11: x7 ≤ x8\n  guard 13: x8 ≤ x9 + 1\n  guard 14: x9 + 1 ≤ x10\n  guard 15: x10 ≤ x11 + 2\n  guard 16: x11 + 1 ≤ x12\n  guard 17: x12 ≤ x13\n  guard 18: x13 + 2 ≤ x14\n  guard 20: x14 + 3 ≤ x15\n  guard 21: x15 ≤ x16 + 3\n  guard 22: x16 ≤ x17 + 1\n  guard 23: x17 ≤ x0 + 1\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 3: 352·x2 + 643·x5 + 702 ≤ 926·x0 + 957·x1 + 48·x3 + 325·x4 + 496·x6\n  guard 4: 345·x2 + 839·x5 + 969·x6 ≤ 459·x0 + 546·x1 + 678·x3 + 112·x4 + 41\n  guard 5: 324·x0 + 87·x2 + 17·x3 + 619·x5 ≤ 379·x1 + 908·x4 + 952·x6 + 896\n  guard 6: 704·x1 + 785·x2 + 943·x4 + 476·x5 + 843 ≤ 592·x0 + 117·x3 + 406·x6\n  guard 7: 881·x0 + 226·x1 + 363·x3 + 749 ≤ 331·x2 + 387·x4 + 931·x5 + 58·x6\n  guard 12: 54·x0 + 241·x2 + 338·x3 + 198·x4 + 731·x6 + 502 ≤ 224·x1 + 956·x5\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 929·x1 + 828·x2 + 267·x4 + 753·x6 + 56·x7 ≤ 618·x0 + 861·x3 + 126·x5 + 1076\n  guard 3: 70·x1 + 684·x2 + 46·x3 + 12463 ≤ 730·x0 + 178·x4 + 299·x5 + 432·x6 + 135·x7\n  guard 4: 472·x0 + 900·x3 + 844·x4 + 766·x5 + 470·x7 ≤ 303·x1 + 875·x2 + 811·x6 + 22998\n  guard 6: 632·x0 + 110·x1 + 559·x5 + 785·x6 ≤ 638·x2 + 994·x3 + 899·x4 + 227·x7 + 2126\n  guard 7: 267·x1 + 289·x6 + 37·x7 + 30931 ≤ 627·x0 + 692·x2 + 553·x3 + 311·x4 + 671·x5\n  guard 8: 268·x1 + 424·x2 + 843·x3 + 599·x4 + 15155 ≤ 474·x0 + 766·x5 + 447·x6 + 939·x7\n  guard 9: 122·x0 + 565·x2 + 564·x7 ≤ 285·x1 + 320·x3 + 44·x4 + 125·x5 + 188·x6 + 1579\n  guard 10: 662·x0 + 706·x2 + 405·x3 + 666·x5 + 696·x6 + 496·x7 ≤ 690·x1 + 9·x4 + 38475\n  guard 11: 233·x1 + 986·x2 + 634·x3 + 35·x4 + 280·x7 ≤ 368·x0 + 456·x5 + 846·x6 + 1986\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 2: 409·x3 + 265·x4 + 538·x5 + 815·x7 ≤ 843·x0 + 85·x1 + 523·x2 + 491·x6 + 666\n  guard 8: 167·x1 + 593·x2 + 24·x3 + 849·x4 + 968·x6 + 578·x7 + 585 ≤ 395·x0 + 729·x5\n  guard 9: 471·x0 + 200·x1 + 915·x5 + 258·x7 + 363 ≤ 140·x2 + 607·x3 + 418·x4 + 67·x6\n  guard 12: 103·x0 + 718·x1 + 969·x2 + 76·x3 + 134 ≤ 112·x4 + 273·x5 + 139·x6 + 204·x7\n  guard 13: 130·x0 + 979·x1 + 407·x4 + 796·x5 + 316·x6 + 103·x7 + 796 ≤ 474·x2 + 300·x3\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 504·x1 + 317·x2 + 102·x3 + 864·x5 + 568·x6 + 746·x7 + 539·x9 ≤ 223·x0 + 229·x4 + 535·x8 + 109·x10 + 117·x11 + 788\n  guard 3: 811·x0 + 908·x2 + 805·x3 + 569·x4 + 896·x7 + 232·x10 + 320·x11 + 623 ≤ 497·x1 + 407·x5 + 174·x6 + 729·x8 + 897·x9\n  guard 5: 254·x0 + 489·x1 + 340·x2 + 490·x4 + 46·x5 + 307·x7 + 675·x8 + 720·x9 + 686·x10 ≤ 6·x3 + 562·x6 + 742·x11 + 303\n  guard 10: 594·x4 + 652·x9 + 746 ≤ 681·x0 + 625·x1 + 869·x2 + 476·x3 + 768·x5 + 286·x6 + 305·x7 + 554·x8 + 396·x10 + 48·x11\n  guard 11: 105·x0 + 830·x1 + 102·x5 + 647·x7 + 253·x9 + 500·x10 + 326·x11 ≤ 940·x2 + 579·x3 + 813·x4 + 47·x6 + 331·x8 + 290\n  guard 13: 425·x2 + 45·x4 + 682·x5 + 107·x6 + 60·x8 + 703·x10 ≤ 521·x0 + 930·x1 + 500·x3 + 597·x7 + 147·x9 + 533·x11 + 97\n  guard 14: 172·x0 + 988·x1 + 818·x2 + 578·x3 + 871·x6 + 322·x10 + 833·x11 + 521 ≤ 602·x4 + 160·x5 + 705·x7 + 18·x8 + 876·x9\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 5: 645·x2 + 580 ≤ 133·x0 + 564·x1 + 308·x3 + 302·x4 + 580·x5\n  guard 7: 872·x1 + 30·x2 + 263·x3 + 781 ≤ 621·x0 + 291·x4 + 298·x5\n  guard 8: 513·x0 + 922·x3 + 347·x4 + 829 ≤ 329·x1 + 907·x2 + 75·x5\n  guard 12: 334·x2 + 746·x3 + 320·x4 + 225·x5 ≤ 535·x0 + 195·x1 + 865\n  guard 14: 961·x0 + 971·x1 + 161·x2 + 982·x5 + 463 ≤ 456·x3 + 399·x4\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 913·x0 + 584·x3 + 512·x4 + 385·x5 ≤ 395·x1 + 263·x2 + 394·x6 + 8208\n  guard 2: 908·x0 + 615·x1 + 485·x3 + 838·x6 ≤ 86·x2 + 507·x4 + 781·x5 + 12979\n  guard 3: 779·x2 + 584·x3 + 680·x5 + 746 ≤ 892·x0 + 932·x1 + 655·x4 + 30·x6\n  guard 4: 983·x0 + 790·x1 + 830·x4 + 206·x5 + 2212 ≤ 276·x2 + 763·x3 + 978·x6\n  guard 8: 688·x0 + 15260 ≤ 471·x1 + 575·x2 + 219·x3 + 935·x4 + 718·x5 + 872·x6\n  guard 9: 459·x2 + 126·x4 + 338·x6 + 10331 ≤ 753·x0 + 733·x1 + 493·x3 + 419·x5\n  guard 10: 300·x0 + 519·x1 + 658·x2 + 54·x5 + 2572 ≤ 963·x3 + 452·x4 + 185·x6\n  guard 14: 683·x3 + 690·x6 + 327 ≤ 879·x0 + 150·x1 + 633·x2 + 141·x4 + 323·x5\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 4: 929·x0 + 316·x1 + 423·x5 ≤ 672·x2 + 497·x3 + 61·x4 + 29\n  guard 8: 234·x0 + 290·x1 + 360·x2 + 91·x3 + 675·x4 + 735·x5 ≤ 218\n  guard 9: 811·x0 + 95·x2 + 12·x3 + 898·x4 + 807·x5 + 628 ≤ 976·x1\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(guard 2, private numbers at least 0, 0); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 1 differences); every total output excluded)\nreason: the guards contradict one another: 0 ≥ 91410467849309020895490377005067841732775854906098232302012024466875206871983184528536958708838150853942656500135707241216648625733460875284 (guard 6 and the lower bounds)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 3: 58130527864419071321228790·x0 + 68287104902877172481990886·x1 + 87941739966007176721757871·x2 + 23524869404847255318114321 ≤ 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 1, with x0 = 1, x1 = 0, x2 = 1 and x3 = 0 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 8005715040076956387186705·x0 + 7533445544743359235791868·x1 ≤ 2085912309572146528428012\n  guard 3: 5949543963641860977624336·x0 + 1959170184933861367693197 ≤ 238832124956546728232856·x1\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 1, with x0 = 1, x1 = 1 and x2 = 3 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "has a result: 0, with x0 = 0, x1 = 0, x2 = 0, x3 = 0 and x4 = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule freeN (tree free3(multipliers [0, 0, 89545115282133726110729079541068841238, 35921574735963725151144562932124300117, 0, 0, 0]); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 2, with x0 = 2, x1 = 0, x2 = 3, x3 = 0 and x4 = 2 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "no result at this input, since these can't hold together:\n  guard 1: 796427059514965550793137237549506665·x0 + 900841860198222693544854317043624559 ≤ 946896313926429513569562774755834932·x1\n  guard 2: 792882270240558019203247340573209270·x0 + 949847582757625241345783788363062827·x1 ≤ 264359512247327543164239546551841581\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule freeN (tree free4(multipliers [0, 1, 0, 1, 0]); every total output excluded)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 8, with aMon = 8, aTue = 0, aWed = 0, aThu = 4, aFri = 8, bMon = 0, bTue = 8, bWed = 8, bThu = 4 and bFri = 0 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 4, with aMon = 4, aTue = 4, aWed = 0, aThu = 4, aFri = 4, bMon = 0, bTue = 0, bWed = 4, bThu = 0 and bFri = 0 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(tree of 92 nodes, 85 cases refuted); every total output excluded)\nreason: every case is refuted:\n  guard 3 lacks 12 at aMon = 0, aTue = 0, aWed = 0, aThu = 0, aFri = 0, bMon = 0, bTue = 0, bWed = 0, bThu = 0 and bFri = 0, shared between two private unknowns in 13 ways, each refuted:\n    guard 1 fails at aMon = 12, aTue = 0, aWed = 0, aThu = 0, aFri = 0, bMon = 0, bTue = 0, bWed = 0, bThu = 0 and bFri = 0 and above\n    guard 1 fails at aMon = 11, aTue = 0, aWed = 0, aThu = 0, aFri = 0, bMon = 1, bTue = 0, bWed = 0, bThu = 0 and bFri = 0 and above\n    guard 1 fails at aMon = 10, aTue = 0, aWed = 0, aThu = 0, aFri = 0, bMon = 2, bTue = 0, bWed = 0, bThu = 0 and bFri = 0 and above\n    guard 1 fails at aMon = 9, aTue = 0, aWed = 0, aThu = 0, aFri = 0, bMon = 3, bTue = 0, bWed = 0, bThu = 0 and bFri = 0 and above\n    guard 6 lacks 12 at aMon = 8, aTue = 0, aWed = 0, aThu = 0, aFri = 0, bMon = 4, bTue = 0, bWed = 0, bThu = 0 and bFri = 0, shared between two private unknowns in 13 ways, each refuted:\n      guard 4 fails at aMon = 8, aTue = 12, aWed = 0, aThu = 0, aFri = 0, bMon = 4, bTue = 0, bWed = 0, bThu = 0 and bFri = 0 and above\n      guard 4 fails at aMon = 8, aTue = 11, aWed = 0, aThu = 0, aFri = 0, bMon = 4, bTue = 1, bWed = 0, bThu = 0 and bFri = 0 and above\n      guard 4 fails at aMon = 8, aTue = 10, aWed = 0, aThu = 0, aFri = 0, bMon = 4, bTue = 2, bWed = 0, bThu = 0 and bFri = 0 and above\n      guard 4 fails at aMon = 8, aTue = 9, aWed = 0, aThu = 0, aFri = 0, bMon = 4, bTue = 3, bWed = 0, bThu = 0 and bFri = 0 and above\n      guard 9 lacks 12 at aMon = 8, aTue = 8, aWed = 0, aThu = 0, aFri = 0, bMon = 4, bTue = 4, bWed = 0, bThu = 0 and bFri = 0, shared between two private unknowns in 13 ways, each refuted:\n        guard 7 fails at aMon = 8, aTue = 8, aWed = 12, aThu = 0, aFri = 0, bMon = 4, bTue = 4, bWed = 0, bThu = 0 and bFri = 0 and above\n  … and 80 more nodes\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": true,
+"text": "#m144_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the number of rounds),\nand it stopped at Lean's heartbeat limit (200000), while its reply was read.\ncuts of the round, read but not checked by the kernel: budget cut at stage 2\nUse `set_option maxHeartbeats <num>` to raise the limit that stopped the table."
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 8, with aMon = 8, aTue = 4, aWed = 0, aThu = 4, aFri = 8, bMon = 0, bTue = 4, bWed = 8, bThu = 4 and bFri = 0 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+},
+{
+"error": false,
+"text": "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nhas a result: 4, with aMon = 4, aTue = 4, aWed = 0, aThu = 4, aFri = 8, bMon = 4, bTue = 4, bWed = 8, bThu = 4 and bFri = 0 (a witness generated by raising the private unknowns until the guards hold, trying in turn ways to share between them what a guard lacks; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+}
+]

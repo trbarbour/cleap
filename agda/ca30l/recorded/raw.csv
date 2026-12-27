@@ -1,0 +1,225 @@
+stores,what is done,desk,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+compressed,"100 open, and 1,000 pages of 1",sums kept,0,101.34,100.96,244.736
+compressed,"100 open, and 1,000 pages of 1",CA29K,0,3167.31,3168.41,11112.243
+compressed,"10 open, and 1,000 pages of 1",sums kept,0,52.09,51.44,120.437
+compressed,"10 open, and 1,000 pages of 1",CA29K,0,277.21,277.08,912.024
+compressed,"1 open, and 1,000 pages of 1",sums kept,0,41.40,40.93,109.120
+compressed,"1 open, and 1,000 pages of 1",CA29K,0,42.71,42.02,108.872
+compressed,300 open,sums kept,0,120.50,120.19,361.912
+compressed,300 open,CA29K,0,2435.83,2438.31,8647.487
+compressed,100 open,sums kept,0,58.30,57.83,120.591
+compressed,100 open,CA29K,0,305.68,305.73,1031.133
+compressed,10 open,sums kept,0,9.35,8.69,12.163
+compressed,10 open,CA29K,0,11.41,11.13,20.386
+compressed,1 open,sums kept,0,6.05,5.33,1.338
+compressed,1 open,CA29K,0,5.47,4.83,1.337
+lists,"100 open, and 1,000 pages of 1",sums kept,0,96.26,95.96,242.422
+lists,"100 open, and 1,000 pages of 1",CA29K,0,3759.77,3762.59,11109.930
+lists,"10 open, and 1,000 pages of 1",sums kept,0,49.56,49.32,119.971
+lists,"10 open, and 1,000 pages of 1",CA29K,0,285.99,286.04,911.558
+lists,"1 open, and 1,000 pages of 1",sums kept,0,44.30,44.11,108.793
+lists,"1 open, and 1,000 pages of 1",CA29K,0,40.33,39.84,108.545
+lists,300 open,sums kept,0,116.80,116.20,355.612
+lists,300 open,CA29K,0,2456.83,2460.63,8641.187
+lists,100 open,sums kept,0,44.70,44.52,118.491
+lists,100 open,CA29K,0,308.02,308.26,1029.033
+lists,10 open,sums kept,0,9.45,9.36,11.953
+lists,10 open,CA29K,0,16.16,15.63,20.176
+lists,1 open,sums kept,0,5.28,4.94,1.317
+lists,1 open,CA29K,0,4.67,4.37,1.316
+lists,1 open,CA29K,1,5.26,4.74,1.316
+lists,1 open,sums kept,1,5.42,4.83,1.317
+lists,10 open,CA29K,1,11.25,11.14,20.176
+lists,10 open,sums kept,1,8.72,8.47,11.953
+lists,100 open,CA29K,1,310.98,310.56,1029.033
+lists,100 open,sums kept,1,41.23,40.67,118.491
+lists,300 open,CA29K,1,2463.57,2464.87,8641.187
+lists,300 open,sums kept,1,119.96,118.77,355.612
+lists,"1 open, and 1,000 pages of 1",CA29K,1,45.43,44.81,108.545
+lists,"1 open, and 1,000 pages of 1",sums kept,1,42.69,41.82,108.793
+lists,"10 open, and 1,000 pages of 1",CA29K,1,284.58,283.64,911.558
+lists,"10 open, and 1,000 pages of 1",sums kept,1,53.39,53.00,119.971
+lists,"100 open, and 1,000 pages of 1",CA29K,1,3241.17,3241.13,11109.930
+lists,"100 open, and 1,000 pages of 1",sums kept,1,141.03,140.65,242.422
+compressed,1 open,CA29K,1,5.35,5.22,1.337
+compressed,1 open,sums kept,1,6.19,5.64,1.338
+compressed,10 open,CA29K,1,11.90,11.27,20.386
+compressed,10 open,sums kept,1,9.82,9.44,12.163
+compressed,100 open,CA29K,1,481.47,481.42,1031.133
+compressed,100 open,sums kept,1,47.17,46.64,120.591
+compressed,300 open,CA29K,1,2574.57,2575.93,8647.487
+compressed,300 open,sums kept,1,128.71,127.88,361.912
+compressed,"1 open, and 1,000 pages of 1",CA29K,1,62.99,62.56,108.872
+compressed,"1 open, and 1,000 pages of 1",sums kept,1,58.27,57.69,109.120
+compressed,"10 open, and 1,000 pages of 1",CA29K,1,454.65,454.62,912.024
+compressed,"10 open, and 1,000 pages of 1",sums kept,1,79.51,79.50,120.437
+compressed,"100 open, and 1,000 pages of 1",CA29K,1,3322.49,3324.06,11112.243
+compressed,"100 open, and 1,000 pages of 1",sums kept,1,145.99,145.97,244.736
+compressed,"100 open, and 1,000 pages of 1",sums kept,2,102.72,102.54,244.736
+compressed,"100 open, and 1,000 pages of 1",CA29K,2,3220.96,3219.45,11112.243
+compressed,"10 open, and 1,000 pages of 1",sums kept,2,52.51,52.39,120.437
+compressed,"10 open, and 1,000 pages of 1",CA29K,2,368.65,369.06,912.024
+compressed,"1 open, and 1,000 pages of 1",sums kept,2,62.49,62.26,109.120
+compressed,"1 open, and 1,000 pages of 1",CA29K,2,63.39,63.37,108.872
+compressed,300 open,sums kept,2,166.45,165.92,361.912
+compressed,300 open,CA29K,2,2529.32,2515.49,8647.487
+compressed,100 open,sums kept,2,41.08,40.89,120.591
+compressed,100 open,CA29K,2,339.96,339.89,1031.133
+compressed,10 open,sums kept,2,11.05,10.93,12.163
+compressed,10 open,CA29K,2,13.99,13.77,20.386
+compressed,1 open,sums kept,2,5.40,5.28,1.338
+compressed,1 open,CA29K,2,4.82,4.42,1.337
+lists,"100 open, and 1,000 pages of 1",sums kept,2,101.26,100.57,242.422
+lists,"100 open, and 1,000 pages of 1",CA29K,2,4775.93,4782.14,11109.930
+lists,"10 open, and 1,000 pages of 1",sums kept,2,72.60,71.98,119.971
+lists,"10 open, and 1,000 pages of 1",CA29K,2,422.68,422.33,911.558
+lists,"1 open, and 1,000 pages of 1",sums kept,2,63.96,63.80,108.793
+lists,"1 open, and 1,000 pages of 1",CA29K,2,57.57,56.99,108.545
+lists,300 open,sums kept,2,124.14,123.92,355.612
+lists,300 open,CA29K,2,4116.09,4122.64,8641.187
+lists,100 open,sums kept,2,39.07,38.91,118.491
+lists,100 open,CA29K,2,492.99,493.01,1029.033
+lists,10 open,sums kept,2,13.03,12.66,11.953
+lists,10 open,CA29K,2,15.07,14.69,20.176
+lists,1 open,sums kept,2,5.82,5.41,1.317
+lists,1 open,CA29K,2,6.72,6.14,1.316
+lists,1 open,CA29K,3,6.08,5.94,1.316
+lists,1 open,sums kept,3,6.14,5.85,1.317
+lists,10 open,CA29K,3,15.86,15.60,20.176
+lists,10 open,sums kept,3,10.65,9.91,11.953
+lists,100 open,CA29K,3,480.51,480.23,1029.033
+lists,100 open,sums kept,3,51.90,51.86,118.491
+lists,300 open,CA29K,3,2518.12,2520.50,8641.187
+lists,300 open,sums kept,3,125.90,125.85,355.612
+lists,"1 open, and 1,000 pages of 1",CA29K,3,61.65,60.90,108.545
+lists,"1 open, and 1,000 pages of 1",sums kept,3,41.72,41.20,108.793
+lists,"10 open, and 1,000 pages of 1",CA29K,3,287.34,287.18,911.558
+lists,"10 open, and 1,000 pages of 1",sums kept,3,74.11,73.85,119.971
+lists,"100 open, and 1,000 pages of 1",CA29K,3,5297.07,5303.88,11109.930
+lists,"100 open, and 1,000 pages of 1",sums kept,3,159.27,159.21,242.422
+compressed,1 open,CA29K,3,7.23,6.79,1.337
+compressed,1 open,sums kept,3,6.08,5.90,1.338
+compressed,10 open,CA29K,3,21.13,16.97,20.386
+compressed,10 open,sums kept,3,11.90,11.36,12.163
+compressed,100 open,CA29K,3,449.99,449.75,1031.133
+compressed,100 open,sums kept,3,51.35,41.28,120.591
+compressed,300 open,CA29K,3,3359.51,3360.11,8647.487
+compressed,300 open,sums kept,3,161.29,161.08,361.912
+compressed,"1 open, and 1,000 pages of 1",CA29K,3,41.29,41.11,108.872
+compressed,"1 open, and 1,000 pages of 1",sums kept,3,40.81,40.18,109.120
+compressed,"10 open, and 1,000 pages of 1",CA29K,3,310.96,310.85,912.024
+compressed,"10 open, and 1,000 pages of 1",sums kept,3,50.65,50.22,120.437
+compressed,"100 open, and 1,000 pages of 1",CA29K,3,3569.57,3569.52,11112.243
+compressed,"100 open, and 1,000 pages of 1",sums kept,3,132.80,132.13,244.736
+compressed,"100 open, and 1,000 pages of 1",sums kept,4,152.51,152.48,244.736
+compressed,"100 open, and 1,000 pages of 1",CA29K,4,4937.05,4935.97,11112.243
+compressed,"10 open, and 1,000 pages of 1",sums kept,4,50.12,49.62,120.437
+compressed,"10 open, and 1,000 pages of 1",CA29K,4,291.44,291.30,912.024
+compressed,"1 open, and 1,000 pages of 1",sums kept,4,65.38,65.00,109.120
+compressed,"1 open, and 1,000 pages of 1",CA29K,4,59.27,58.75,108.872
+compressed,300 open,sums kept,4,179.49,179.18,361.912
+compressed,300 open,CA29K,4,3100.84,3102.64,8647.487
+compressed,100 open,sums kept,4,43.64,43.32,120.591
+compressed,100 open,CA29K,4,326.20,326.06,1031.133
+compressed,10 open,sums kept,4,9.80,9.60,12.163
+compressed,10 open,CA29K,4,15.14,14.98,20.386
+compressed,1 open,sums kept,4,7.17,6.70,1.338
+compressed,1 open,CA29K,4,6.02,5.78,1.337
+lists,"100 open, and 1,000 pages of 1",sums kept,4,106.25,105.89,242.422
+lists,"100 open, and 1,000 pages of 1",CA29K,4,3407.32,3402.58,11109.930
+lists,"10 open, and 1,000 pages of 1",sums kept,4,56.63,55.89,119.971
+lists,"10 open, and 1,000 pages of 1",CA29K,4,410.48,410.38,911.558
+lists,"1 open, and 1,000 pages of 1",sums kept,4,42.65,42.46,108.793
+lists,"1 open, and 1,000 pages of 1",CA29K,4,68.54,68.44,108.545
+lists,300 open,sums kept,4,163.78,163.66,355.612
+lists,300 open,CA29K,4,2591.06,2594.37,8641.187
+lists,100 open,sums kept,4,53.40,53.41,118.491
+lists,100 open,CA29K,4,311.08,311.32,1029.033
+lists,10 open,sums kept,4,12.43,11.92,11.953
+lists,10 open,CA29K,4,11.84,11.47,20.176
+lists,1 open,sums kept,4,5.81,5.14,1.317
+lists,1 open,CA29K,4,6.45,5.90,1.316
+lists,1 open,CA29K,5,6.40,6.00,1.316
+lists,1 open,sums kept,5,5.79,5.63,1.317
+lists,10 open,CA29K,5,15.78,15.21,20.176
+lists,10 open,sums kept,5,8.60,8.29,11.953
+lists,100 open,CA29K,5,363.22,363.16,1029.033
+lists,100 open,sums kept,5,52.46,52.34,118.491
+lists,300 open,CA29K,5,3543.11,3547.20,8641.187
+lists,300 open,sums kept,5,159.21,159.31,355.612
+lists,"1 open, and 1,000 pages of 1",CA29K,5,43.47,42.58,108.545
+lists,"1 open, and 1,000 pages of 1",sums kept,5,41.62,41.29,108.793
+lists,"10 open, and 1,000 pages of 1",CA29K,5,455.05,454.31,911.558
+lists,"10 open, and 1,000 pages of 1",sums kept,5,79.00,78.58,119.971
+lists,"100 open, and 1,000 pages of 1",CA29K,5,5053.25,5059.28,11109.930
+lists,"100 open, and 1,000 pages of 1",sums kept,5,117.24,117.10,242.422
+compressed,1 open,CA29K,5,6.73,5.93,1.337
+compressed,1 open,sums kept,5,11.63,11.41,1.338
+compressed,10 open,CA29K,5,15.39,15.03,20.386
+compressed,10 open,sums kept,5,11.78,11.30,12.163
+compressed,100 open,CA29K,5,431.68,431.93,1031.133
+compressed,100 open,sums kept,5,53.36,52.71,120.591
+compressed,300 open,CA29K,5,2975.87,2969.38,8647.487
+compressed,300 open,sums kept,5,173.03,172.72,361.912
+compressed,"1 open, and 1,000 pages of 1",CA29K,5,42.01,41.63,108.872
+compressed,"1 open, and 1,000 pages of 1",sums kept,5,64.73,64.58,109.120
+compressed,"10 open, and 1,000 pages of 1",CA29K,5,297.73,293.62,912.024
+compressed,"10 open, and 1,000 pages of 1",sums kept,5,68.97,67.42,120.437
+compressed,"100 open, and 1,000 pages of 1",CA29K,5,3760.74,3757.69,11112.243
+compressed,"100 open, and 1,000 pages of 1",sums kept,5,110.95,110.70,244.736
+compressed,"100 open, and 1,000 pages of 1",sums kept,6,104.36,102.48,244.736
+compressed,"100 open, and 1,000 pages of 1",CA29K,6,3246.47,3241.47,11112.243
+compressed,"10 open, and 1,000 pages of 1",sums kept,6,71.16,70.97,120.437
+compressed,"10 open, and 1,000 pages of 1",CA29K,6,398.02,398.72,912.024
+compressed,"1 open, and 1,000 pages of 1",sums kept,6,46.14,45.56,109.120
+compressed,"1 open, and 1,000 pages of 1",CA29K,6,41.92,41.37,108.872
+compressed,300 open,sums kept,6,119.16,119.09,361.912
+compressed,300 open,CA29K,6,2544.07,2545.47,8647.487
+compressed,100 open,sums kept,6,56.73,56.41,120.591
+compressed,100 open,CA29K,6,306.10,306.25,1031.133
+compressed,10 open,sums kept,6,12.62,12.26,12.163
+compressed,10 open,CA29K,6,16.01,15.43,20.386
+compressed,1 open,sums kept,6,5.73,5.50,1.338
+compressed,1 open,CA29K,6,6.03,5.57,1.337
+lists,"100 open, and 1,000 pages of 1",sums kept,6,102.92,102.41,242.422
+lists,"100 open, and 1,000 pages of 1",CA29K,6,4629.10,4632.97,11109.930
+lists,"10 open, and 1,000 pages of 1",sums kept,6,74.47,74.00,119.971
+lists,"10 open, and 1,000 pages of 1",CA29K,6,396.83,397.60,911.558
+lists,"1 open, and 1,000 pages of 1",sums kept,6,57.39,57.28,108.793
+lists,"1 open, and 1,000 pages of 1",CA29K,6,69.97,69.87,108.545
+lists,300 open,sums kept,6,168.89,168.34,355.612
+lists,300 open,CA29K,6,4277.67,4285.81,8641.187
+lists,100 open,sums kept,6,53.06,52.50,118.491
+lists,100 open,CA29K,6,318.83,318.59,1029.033
+lists,10 open,sums kept,6,12.38,11.71,11.953
+lists,10 open,CA29K,6,17.01,16.43,20.176
+lists,1 open,sums kept,6,6.47,5.90,1.317
+lists,1 open,CA29K,6,5.60,5.38,1.316
+lists,1 open,CA29K,7,6.30,5.78,1.316
+lists,1 open,sums kept,7,4.82,4.52,1.317
+lists,10 open,CA29K,7,11.83,11.41,20.176
+lists,10 open,sums kept,7,11.63,11.39,11.953
+lists,100 open,CA29K,7,308.12,307.84,1029.033
+lists,100 open,sums kept,7,39.77,39.39,118.491
+lists,300 open,CA29K,7,2912.51,2913.80,8641.187
+lists,300 open,sums kept,7,121.89,121.40,355.612
+lists,"1 open, and 1,000 pages of 1",CA29K,7,53.60,53.13,108.545
+lists,"1 open, and 1,000 pages of 1",sums kept,7,63.18,62.79,108.793
+lists,"10 open, and 1,000 pages of 1",CA29K,7,397.01,396.99,911.558
+lists,"10 open, and 1,000 pages of 1",sums kept,7,49.61,49.17,119.971
+lists,"100 open, and 1,000 pages of 1",CA29K,7,3417.02,3417.49,11109.930
+lists,"100 open, and 1,000 pages of 1",sums kept,7,134.65,134.17,242.422
+compressed,1 open,CA29K,7,7.14,6.88,1.337
+compressed,1 open,sums kept,7,4.94,4.58,1.338
+compressed,10 open,CA29K,7,13.09,12.92,20.386
+compressed,10 open,sums kept,7,9.63,9.16,12.163
+compressed,100 open,CA29K,7,302.64,302.60,1031.133
+compressed,100 open,sums kept,7,59.04,58.50,120.591
+compressed,300 open,CA29K,7,2867.46,2872.18,8647.487
+compressed,300 open,sums kept,7,159.89,157.69,361.912
+compressed,"1 open, and 1,000 pages of 1",CA29K,7,64.41,63.89,108.872
+compressed,"1 open, and 1,000 pages of 1",sums kept,7,56.64,56.35,109.120
+compressed,"10 open, and 1,000 pages of 1",CA29K,7,280.64,280.60,912.024
+compressed,"10 open, and 1,000 pages of 1",sums kept,7,74.58,74.34,120.437
+compressed,"100 open, and 1,000 pages of 1",CA29K,7,3365.32,3363.72,11112.243
+compressed,"100 open, and 1,000 pages of 1",sums kept,7,106.42,106.35,244.736

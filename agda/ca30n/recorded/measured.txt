@@ -1,0 +1,104 @@
+request | client | elapsed ms, median (range) | without the start, for one time | allocated MB
+anns 0 0 0 0 1 | search | 3.1 (3.1-3.4) | 0.00 | 0.1
+acn1 40 200 0 0 20 | search | 3.2 (3.1-3.3) | 0.01 | 0.1
+ccn1 40 200 0 1000000000 20 | CA29N, work | 3.2 (3.1-3.8) | 0.01 | 0.2
+kcn1 40 200 1000000000 1000000000 20 | CA29M, both | 104.2 (101.6-120.5) | 5.06 | 11.3
+mcn1 40 200 1000000000 1000000000 20 | CA29M, both, early release | 103.8 (101.9-106.0) | 5.04 | 11.3
+ncn1 40 200 1000000000 1000000000 20 | this step, places enough, work enough | 3.2 (3.2-3.8) | 0.01 | 0.2
+rcn1 40 200 1000000000 1000000000 20 | this step, keys found in an earlier call of the same run, places enough, work enough | 103.3 (101.9-104.9) | 5.01 | 11.3
+acns 40 200 0 0 2 | search | 200.0 (193.7-202.0) | 98.45 | 20.1
+ccns 40 200 0 1000000000 2 | CA29N, work | 44.5 (44.0-45.2) | 20.70 | 42.6
+kcns 40 200 1000000000 1000000000 2 | CA29M, both | 41.5 (40.2-42.0) | 19.20 | 27.0
+mcns 40 200 1000000000 1000000000 2 | CA29M, both, early release | 41.7 (40.2-43.2) | 19.30 | 27.0
+ncns 40 200 1000000000 1000000000 2 | this step, places enough, work enough | 43.1 (42.3-44.0) | 20.00 | 39.4
+rcns 40 200 1000000000 1000000000 2 | this step, keys found in an earlier call of the same run, places enough, work enough | 43.4 (41.9-43.7) | 20.15 | 39.4
+ncns 40 200 40 1000000000 2 | this step, places one too few, work enough | 57.8 (57.4-58.8) | 27.35 | 39.1
+ncns 40 200 20 1000000000 2 | this step, places 20, work enough | 198.7 (194.9-202.1) | 97.80 | 36.3
+ncns 40 200 1000000000 2131 2 | this step, places enough, work 2131 | 158.7 (156.7-160.8) | 77.80 | 37.4
+ncns 40 200 0 1000000000 2 | this step, places 0, work enough | 230.1 (222.3-234.3) | 113.50 | 35.9
+ncns 40 200 1000000000 0 2 | this step, places enough, work 0 | 202.8 (198.5-205.8) | 99.85 | 34.9
+aln1 40 200 0 0 20 | search | 3.2 (3.1-4.0) | 0.01 | 0.1
+cln1 40 200 0 1000000000 20 | CA29N, work | 3.2 (3.1-3.3) | 0.01 | 0.2
+kln1 40 200 1000000000 1000000000 20 | CA29M, both | 139.4 (137.1-141.6) | 6.82 | 22.4
+mln1 40 200 1000000000 1000000000 20 | CA29M, both, early release | 139.9 (137.3-142.2) | 6.84 | 22.4
+nln1 40 200 1000000000 1000000000 20 | this step, places enough, work enough | 3.9 (3.2-4.1) | 0.04 | 0.2
+rln1 40 200 1000000000 1000000000 20 | this step, keys found in an earlier call of the same run, places enough, work enough | 140.1 (136.3-141.0) | 6.85 | 22.5
+alns 40 200 0 0 2 | search | 267.9 (264.6-271.0) | 132.40 | 27.4
+clns 40 200 0 1000000000 2 | CA29N, work | 30.0 (29.3-30.4) | 13.45 | 56.8
+klns 40 200 1000000000 1000000000 2 | CA29M, both | 24.3 (23.4-25.0) | 10.60 | 35.5
+mlns 40 200 1000000000 1000000000 2 | CA29M, both, early release | 24.5 (23.3-24.8) | 10.70 | 35.5
+nlns 40 200 1000000000 1000000000 2 | this step, places enough, work enough | 29.3 (29.0-30.7) | 13.10 | 53.4
+rlns 40 200 1000000000 1000000000 2 | this step, keys found in an earlier call of the same run, places enough, work enough | 25.8 (25.1-27.4) | 11.35 | 53.6
+nlns 40 200 860 1000000000 2 | this step, places one too few, work enough | 288.3 (282.8-289.7) | 142.60 | 45.9
+nlns 40 200 430 1000000000 2 | this step, places 430, work enough | 286.6 (283.8-291.4) | 141.75 | 45.4
+nlns 40 200 1000000000 1721 2 | this step, places enough, work 1721 | 283.3 (278.9-285.3) | 140.10 | 44.9
+nlns 40 200 0 1000000000 2 | this step, places 0, work enough | 283.8 (275.7-287.6) | 140.35 | 44.9
+nlns 40 200 1000000000 0 2 | this step, places enough, work 0 | 273.9 (268.4-278.1) | 135.40 | 43.9
+ann1 40 200 0 0 20 | search | 5.0 (4.3-5.3) | 0.10 | 0.3
+cnn1 40 200 0 1000000000 20 | CA29N, work | 4.9 (4.3-5.0) | 0.09 | 0.4
+knn1 40 200 1000000000 1000000000 20 | CA29M, both | 12.4 (12.0-16.1) | 0.47 | 8.0
+mnn1 40 200 1000000000 1000000000 20 | CA29M, both, early release | 12.5 (11.7-13.3) | 0.47 | 8.0
+nnn1 40 200 1000000000 1000000000 20 | this step, places enough, work enough | 5.0 (4.3-5.2) | 0.10 | 0.4
+rnn1 40 200 1000000000 1000000000 20 | this step, keys found in an earlier call of the same run, places enough, work enough | 12.5 (11.7-12.6) | 0.47 | 8.0
+anns 40 200 0 0 2 | search | 48.7 (46.4-49.9) | 22.80 | 10.9
+cnns 40 200 0 1000000000 2 | CA29N, work | 27.1 (26.4-27.9) | 12.00 | 44.1
+knns 40 200 1000000000 1000000000 2 | CA29M, both | 24.7 (23.4-30.0) | 10.80 | 35.7
+mnns 40 200 1000000000 1000000000 2 | CA29M, both, early release | 27.9 (26.9-28.8) | 12.40 | 35.0
+nnns 40 200 1000000000 1000000000 2 | this step, places enough, work enough | 26.8 (26.1-28.2) | 11.85 | 43.0
+rnns 40 200 1000000000 1000000000 2 | this step, keys found in an earlier call of the same run, places enough, work enough | 26.9 (26.2-27.6) | 11.90 | 43.1
+nnns 40 200 6559 1000000000 2 | this step, places one too few, work enough | 27.4 (26.5-28.2) | 12.15 | 43.0
+nnns 40 200 3280 1000000000 2 | this step, places 3280, work enough | 51.7 (50.4-53.1) | 24.30 | 34.5
+nnns 40 200 1000000000 8315 2 | this step, places enough, work 8315 | 45.3 (44.6-46.4) | 21.10 | 33.2
+nnns 40 200 0 1000000000 2 | this step, places 0, work enough | 53.7 (53.4-54.7) | 25.30 | 19.7
+nnns 40 200 1000000000 0 2 | this step, places enough, work 0 | 46.8 (45.3-47.4) | 21.85 | 18.4
+atn1 60 200 0 0 4 | search | 3.3 (3.1-3.9) | 0.05 | 0.1
+ctn1 60 200 0 1000000000 4 | CA29N, work | 3.3 (3.1-3.8) | 0.05 | 0.1
+ktn1 60 200 1000000000 1000000000 4 | CA29M, both | 96.5 (93.6-97.3) | 23.35 | 6.6
+mtn1 60 200 1000000000 1000000000 4 | CA29M, both, early release | 95.4 (93.8-98.9) | 23.08 | 6.4
+ntn1 60 200 1000000000 1000000000 4 | this step, places enough, work enough | 3.6 (3.2-3.9) | 0.12 | 0.1
+rtn1 60 200 1000000000 1000000000 4 | this step, keys found in an earlier call of the same run, places enough, work enough | 97.3 (95.7-98.9) | 23.55 | 6.6
+atns 60 200 0 0 4 | search | 61.9 (61.5-63.0) | 14.70 | 5.7
+ctns 60 200 0 1000000000 4 | CA29N, work | 155.3 (153.4-158.5) | 38.05 | 19.7
+ktns 60 200 1000000000 1000000000 4 | CA29M, both | 153.9 (149.3-157.1) | 37.70 | 17.4
+mtns 60 200 1000000000 1000000000 4 | CA29M, both, early release | 150.5 (147.5-152.2) | 36.85 | 11.7
+ntns 60 200 1000000000 1000000000 4 | this step, places enough, work enough | 154.5 (151.2-157.5) | 37.85 | 19.6
+rtns 60 200 1000000000 1000000000 4 | this step, keys found in an earlier call of the same run, places enough, work enough | 156.7 (150.6-158.8) | 38.40 | 19.8
+ntns 60 200 59 1000000000 4 | this step, places one too few, work enough | 156.6 (153.6-158.5) | 38.38 | 19.5
+ntns 60 200 30 1000000000 4 | this step, places 30, work enough | 166.4 (162.0-204.6) | 40.83 | 16.8
+ntns 60 200 1000000000 4635 4 | this step, places enough, work 4635 | 151.4 (149.4-155.4) | 37.08 | 13.9
+ntns 60 200 0 1000000000 4 | this step, places 0, work enough | 175.9 (171.5-178.4) | 43.20 | 13.8
+ntns 60 200 1000000000 0 4 | this step, places enough, work 0 | 62.4 (60.4-62.7) | 14.82 | 8.0
+arn1 5 99 0 0 20 | search | 3.2 (3.1-4.0) | 0.01 | 0.2
+crn1 5 99 0 1000000000 20 | CA29N, work | 3.2 (3.1-3.9) | 0.01 | 0.2
+krn1 5 99 1000000000 1000000000 20 | CA29M, both | 10.3 (9.9-10.9) | 0.36 | 12.3
+mrn1 5 99 1000000000 1000000000 20 | CA29M, both, early release | 10.6 (10.0-11.2) | 0.38 | 11.9
+nrn1 5 99 1000000000 1000000000 20 | this step, places enough, work enough | 3.2 (3.1-3.8) | 0.01 | 0.2
+rrn1 5 99 1000000000 1000000000 20 | this step, keys found in an earlier call of the same run, places enough, work enough | 10.7 (10.0-11.4) | 0.38 | 12.3
+arns 5 99 0 0 2 | search | 20.6 (19.9-21.0) | 8.75 | 25.0
+crns 5 99 0 1000000000 2 | CA29N, work | 46.5 (45.1-49.8) | 21.70 | 108.6
+krns 5 99 1000000000 1000000000 2 | CA29M, both | 25.5 (24.4-25.9) | 11.20 | 89.6
+mrns 5 99 1000000000 1000000000 2 | CA29M, both, early release | 22.6 (22.4-23.2) | 9.75 | 39.3
+nrns 5 99 1000000000 1000000000 2 | this step, places enough, work enough | 27.1 (26.1-28.3) | 12.00 | 106.8
+rrns 5 99 1000000000 1000000000 2 | this step, keys found in an earlier call of the same run, places enough, work enough | 28.0 (26.9-28.2) | 12.45 | 106.9
+nrns 5 99 31 1000000000 2 | this step, places one too few, work enough | 36.0 (35.6-36.6) | 16.45 | 80.8
+nrns 5 99 16 1000000000 2 | this step, places 16, work enough | 32.7 (31.9-33.0) | 14.80 | 65.8
+nrns 5 99 1000000000 35805 2 | this step, places enough, work 35805 | 25.9 (25.4-26.9) | 11.40 | 74.4
+nrns 5 99 0 1000000000 2 | this step, places 0, work enough | 26.9 (26.1-28.1) | 11.90 | 48.2
+nrns 5 99 1000000000 0 2 | this step, places enough, work 0 | 23.3 (22.6-24.5) | 10.10 | 42.6
+aon1 6 99 0 0 20 | search | 3.2 (3.2-3.9) | 0.01 | 0.2
+con1 6 99 0 1000000000 20 | CA29N, work | 3.4 (3.1-4.0) | 0.01 | 0.2
+kon1 6 99 1000000000 1000000000 20 | CA29M, both | 55.4 (53.4-57.4) | 2.61 | 103.0
+mon1 6 99 1000000000 1000000000 20 | CA29M, both, early release | 55.3 (53.4-57.3) | 2.61 | 103.0
+non1 6 99 1000000000 1000000000 20 | this step, places enough, work enough | 3.4 (3.2-4.0) | 0.01 | 0.2
+ron1 6 99 1000000000 1000000000 20 | this step, keys found in an earlier call of the same run, places enough, work enough | 59.2 (56.3-60.1) | 2.81 | 103.0
+aons 6 99 0 0 2 | search | 33.9 (33.1-34.7) | 15.40 | 40.2
+cons 6 99 0 1000000000 2 | CA29N, work | 43.7 (41.7-44.3) | 20.30 | 136.8
+kons 6 99 1000000000 1000000000 2 | CA29M, both | 34.6 (32.6-35.5) | 15.75 | 106.4
+mons 6 99 1000000000 1000000000 2 | CA29M, both, early release | 31.7 (29.7-32.9) | 14.30 | 68.0
+nons 6 99 1000000000 1000000000 2 | this step, places enough, work enough | 37.1 (36.5-38.7) | 17.00 | 132.9
+rons 6 99 1000000000 1000000000 2 | this step, keys found in an earlier call of the same run, places enough, work enough | 36.8 (35.0-39.0) | 16.85 | 134.0
+nons 6 99 4159 1000000000 2 | this step, places one too few, work enough | 44.2 (43.9-46.6) | 20.55 | 115.6
+nons 6 99 2080 1000000000 2 | this step, places 2080, work enough | 43.6 (42.6-45.3) | 20.25 | 121.4
+nons 6 99 1000000000 33727 2 | this step, places enough, work 33727 | 37.0 (35.9-38.4) | 16.95 | 101.1
+nons 6 99 0 1000000000 2 | this step, places 0, work enough | 43.8 (42.5-44.0) | 20.35 | 72.6
+nons 6 99 1000000000 0 2 | this step, places enough, work 0 | 39.0 (38.3-40.2) | 17.95 | 66.0

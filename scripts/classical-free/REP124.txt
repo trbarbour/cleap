@@ -1,0 +1,3 @@
+# Step REP124 (doc/TASK-LEAN-AFTER-1147.md): the agreement in the generator's order, by a program, an experiment.
+Cleap/Bridge/REP124Auto.lean
+Cleap/Tests/REP124Client.lean

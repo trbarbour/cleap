@@ -1,0 +1,13 @@
+live MB, the most that a collection found
+100 rows, then 100: one by one | 0.05
+100 rows, then 100: at once | 0.05
+5,000 rows, then 5,000: one by one | 0.88
+5,000 rows, then 5,000: at once | 0.93
+1 row, then 1: one by one | 0.05
+1 row, then 1: at once | 0.05
+no rows, twice: one by one | 0.05
+no rows, twice: at once | 0.05
+100 rows, then 100, wrong at row 2: one by one | 0.05
+100 rows, then 100, wrong at row 2: at once | 0.05
+100 rows, then 100 for more fuel: one by one | 0.05
+100 rows, then 100 for more fuel: at once | 0.05

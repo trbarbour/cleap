@@ -1,0 +1,10 @@
+# Step CA30C. ../gate.py explains the kinds.
+driver	ca30c/Main.agda	--cubical-compatible	CA30C.Program as a program; what ca30c/run.py compares, counts and measures
+library	ca30c/ca30c.agda-lib	name: cleap-agda-ca30c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA30C/Once.agda	--safe --cubical-compatible
+core-root	clients/CA30C/Path.agda	--safe --cubical-compatible
+core-root	clients/CA30C/Use.agda	--safe --cubical-compatible
+support-root	clients/CA30C/Program.agda	--safe --cubical-compatible	answers requests with both tests of a path and both clients; what ca30c/run.py compares when compiled
+refused	test/refused/CA30C/MissingLast.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30C/Opposite.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
