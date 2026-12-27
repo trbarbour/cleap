@@ -46,6 +46,8 @@ structure Trace where
   settle : Cost
   settled : Bool
   record : Cost
+  /-- The record met the usual limit. Then nothing is rendered. -/
+  stopped : Bool
   names : Cost
   /-- How many names there are. -/
   count : Nat
@@ -56,10 +58,13 @@ structure Trace where
 def trace (e : Term) : TermElabM Trace := do
   let (a, ask) ← timed (ask e)
   let (s, settle) ← timed (settled a)
-  let (r, record) ← timed (a.record s)
+  -- The table has the usual limit here, since some requests don't end without one.
+  let usual := 200000
+  let (r?, record) ← timed <| tryCatchRuntimeEx (withOptions (maxHeartbeats.set · usual) <| withCurrHeartbeats <| withTheReader Core.Context ({ · with maxHeartbeats := usual * 1000 }) do return some (← a.record s))
+    fun e => if e.isMaxHeartbeat then return none else throw e
   let (ops, names) ← timed (NegTableGen.operandNames a.type.getAppArgs)
-  let (t, render) ← timed (force fun _ => let t := r.text ops; (t, t.length))
-  return { ask, settle, settled := s.isSome, record, names, count := ops.length, render, length := t.2 }
+  let (length, render) ← timed (force fun _ => r?.elim 0 fun r => (r.text ops).length)
+  return { ask, settle, settled := s.isSome, record, stopped := r?.isNone, names, count := ops.length, render, length }
 
 /-- `x` on a thread of its own, without what it does to the state. **The kernel counts its heartbeats for each thread, and goes on counting from check to check** (step M116). So on the thread of the file, a check would depend on the commands before it. -/
 def alone {α : Type} (x : CommandElabM α) : CommandElabM α := do
@@ -93,7 +98,7 @@ def orders : List String := ["now", "record", "settle"]
 
 end M146
 
-/-- `m146_trace KEY e`: one line with the parts, without a heartbeat limit. Nothing where the request itself has an error. -/
+/-- `m146_trace KEY e`: one line with the parts. Only the record has a heartbeat limit, the usual one. Nothing where the request itself has an error. -/
 elab "m146_trace " key:str e:term : command =>
   withScope (fun s => { s with opts := maxHeartbeats.set (options s.opts) 0 }) do
     let done ← M146.alone do

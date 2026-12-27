@@ -33,6 +33,7 @@ class Trace(TypedDict):
     settle: Cost
     settled: bool
     record: Cost
+    stopped: bool
     names: Cost
     count: int
     render: Cost
@@ -98,10 +99,10 @@ def group(key: str) -> str:
 
 
 def traces(runs: Runs) -> None:
-    print("== the parts in today's order, without a limit")
+    print("== the parts in today's order")
     for g in dict.fromkeys(group(t["key"]) for t in runs.traces):
         some = [t for t in runs.traces if group(t["key"]) == g]
-        print(f"  {g}, {len(some)} requests, {sum(t['settled'] for t in some)} settled, up to {max(t['count'] for t in some)} names")
+        print(f"  {g}, {len(some)} requests, {sum(t['settled'] for t in some)} settled, {sum(t['stopped'] for t in some)} stopped in the record, up to {max(t['count'] for t in some)} names")
         for p in PARTS:
             costs: list[Cost] = [t[p] for t in some]  # type: ignore[literal-required]
             print(f"    {p:7} ms: {spread([c['micros'] / 1000 for c in costs])}; thousands of heartbeats: {spread([c['beats'] for c in costs])}")

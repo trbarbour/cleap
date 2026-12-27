@@ -17,9 +17,11 @@ better if the names are read before the record, or before the settlement, and wh
 
 One after another in one process for each file, on an idle machine. Each run has a thread of its own, because the kernel counts its heartbeats for each thread and goes on counting from check to check (step M116):
 
-1. `m146_trace`: the parts of the command in today's order without a heartbeat limit: taking the answer apart, settling, recording, naming, rendering.
+1. `m146_trace`: the parts of the command in today's order: taking the answer apart, settling, recording, naming, rendering.
 2. `m146_time`: each request in each order at Lean's usual limit of 200,000. `places` and `hard` three times, the others once. Which order is first changes from request to request and from time to time.
 3. `m146_edge`, for eight sample requests: for each order the least limit at which it has a reply, by bisection, and then what every order says at each of the three limits, at one less, and at one more. This needs no idle machine, since only heartbeats count.
+
+**Changed during the run:** first `m146_trace` had no limit at all. The first `thick` requests then took minutes, as step M135 had seen, and I had overlooked that. Now the record has the usual limit there, counted from its own start. The run was stopped and begun again from nothing. No rule was changed.
 
 ## The rules
 
