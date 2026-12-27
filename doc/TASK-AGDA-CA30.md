@@ -85,7 +85,7 @@ Prove two adjacent CA29O pages compose to the combined slice under one fixed que
 
 ## CA30P
 
-Eliminate duplicate first-side construction in CA29H. Compare exact, stop-only and capped arithmetic with identical sharing and demand. Prove rank and residual agreement, especially equality at a branch boundary. Count construction, visits and bit widths for first, middle and past-end ranks on crossed paths. Keep CA15B untouched.
+CA29H already builds the first side once (`divide` in [Bounded](../agda/clients/CA29H/Bounded.agda)). CA28H (`picked-at` in [Factors](../agda/clients/CA28H/Factors.agda)) and CA25F (`pickC` in [Select](../agda/clients/CA25F/Select.agda)) still write it twice. In private copies of these two, share that construction and prove each copy equal to its original. Then compare exact, stop-only and capped arithmetic with identical sharing and demand, so that the gain from sharing is separate from the gain from stopping early. Prove rank and residual agreement, especially equality at a branch boundary. Count construction, visits and bit widths for first, middle and past-end ranks on crossed paths. Keep CA15B, CA25F, CA28H and CA29H untouched.
 
 ## CAF17
 

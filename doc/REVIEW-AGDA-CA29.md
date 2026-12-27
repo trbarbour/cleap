@@ -28,7 +28,7 @@ Reviewed against [main through #1199](https://github.com/trbarbour/cleap/tree/08
 
 ### Counting and selection
 
-- [CA29C][CA29C] reduces name comparisons but prices still scan. Reuse the proved write set before picking an index threshold. Keep CA19B’s list default. [CA29H][CA29H] can stop one-shot counting once the rank fits. Remove duplicate construction of the first side before claiming the gain. Keep exact values where subtraction needs them.
+- [CA29C][CA29C] reduces name comparisons but prices still scan. Reuse the proved write set before picking an index threshold. Keep CA19B’s list default. [CA29H][CA29H] can stop one-shot counting once the rank fits. It also builds the first side once, where CA28H and CA25F build it twice. Its report puts that alone at 596 against 304 ms, so separate the two gains. Keep exact values where subtraction needs them.
 - [CA29D][CA29D] establishes both bounds and their equality conditions. Use a supplied forest for a cheap upper bound. Optimising it can cost every pair. [CA29E][CA29E] should next exploit containment as well as empty pairs. If the size of A intersect B equals the size of A, the triple is A intersect C. Equal sizes of A and B alone prove nothing.
 - [CA29F][CA29F] is suitable for independent products. Sum hidden alternatives and charge an observed class once. Reorient weights when the signed representative changes. Correlated weights need another interface.
 - [CA29G][CA29G] gives one replay for a selected row under coverage. Reuse prefixes for batches while preserving the original decisions and fuel. A requested assignment guides traversal and cannot be installed as free prior decisions.
