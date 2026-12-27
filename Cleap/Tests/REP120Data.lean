@@ -1172,7 +1172,7 @@ def coded : List Nat := [
   0x10079e0f80cfe7ffcb7f32a7f7287fc257eb2206dddf0853fe7fdeb826b3080e2e7f80b]
 
 elab "demands%" : term => return toExpr (Make.weights 15 coded)
-elab "tails%" : term => return toExpr (Make.tails (Make.weights 15 coded) [] (Upto 6))
+elab "tails%" : term => return toExpr (Make.tails (Make.weights 15 coded) 7 [] (Upto 6))
 
 /-- The weights of the demands. -/
 noncomputable def demands : Trie := demands%
