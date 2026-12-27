@@ -56,6 +56,13 @@ partial def systems (rows : Array (Nat × Con)) (use : Nat → List Con → IO U
       systems rows use m i (left - v) (c :: acc) (w + v)
       i := i + 1
 
+/-- What a change is put down to, as in `PROTOCOL.md`: does it come with a slot less and no seed, and does it stay with the seed and a slot more? -/
+def cause (slot seed : Bool) : String := match slot, seed with
+  | true, true => " by either"
+  | true, false => " by the slot"
+  | false, true => " by the seed"
+  | false, false => " by both together"
+
 def main (args : List String) : IO Unit := do
   let [some n, some m, some most] := args.map (·.toNat?) | throw (.userError "search130 UNKNOWNS GUARDS WEIGHT")
   let best ← IO.mkRef (#[] : Array (String × Example))
@@ -67,15 +74,17 @@ def main (args : List String) : IO Unit := do
     for (name, dominance, evict) in settings do
       for extra in [1, 2, 3] do
         let lim : Limits := { facts := m + extra, dominance, evict }
-        let go := fun st => (rounds lim n gs lim.rounds lim.pivots st).found
-        let a := go (initial gs)
+        let go := fun (lim : Limits) st => (rounds lim n gs lim.rounds lim.pivots st).found
+        let a := go lim (initial gs)
         for s in ss do
           pairs.modify (· + 1)
-          let b := go (seeded s)
+          let b := go lim (seeded s)
           let c := compare a b
           if c == .lost || c == .gained then
+            let slot := answered (go { lim with facts := lim.facts - 1 } (initial gs)) != answered a
+            let seed := answered (go { lim with facts := lim.facts + 1 } (seeded s)) != answered a
             let known := gs.any fun c => implied s.row (c.cs, c.k)
-            let key := s!"{name}, {extra} slots, {verdict a} to {verdict b}{if known then ", seed implied" else ""}"
+            let key := s!"{name}, {extra} slots, {verdict a} to {verdict b}{cause slot seed}{if known then ", seed implied" else ""}"
             let old := (← best.get).findIdx? (·.1 == key)
             let new : Example := ⟨w, s!"{gs.map fun c => (c.cs, c.k)} seed {s.row}"⟩
             match old with

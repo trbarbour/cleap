@@ -135,8 +135,7 @@ theorem slots_seeded (s : Seed n gs) :
     slots lim (seeded s) = slots lim (initial gs) - 1 ∧ slots { lim with facts := lim.facts + 1 } (seeded s) = slots lim (initial gs) := by
   unfold slots
   rw [seeded_length, initial_length]
-  dsimp only
-  omega
+  exact ⟨(Nat.sub_sub ..).symm, Nat.add_sub_add_right ..⟩
 
 /-- Without a slot, and without retiring, a new fact finds no place. -/
 theorem add_full (hd : lim.dominance = false) (he : lim.evict = false) {st : State} (hf : lim.facts ≤ st.facts.length) (ps : List (Int × Src)) (d : Row → Nat) :
