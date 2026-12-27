@@ -1,0 +1,1 @@
+step M128A: `#logic_neg_confirm` says that nothing is decided when its check stops at the depth or heartbeat limit and no reason is read, and that evidence is refused when only the reason is lost

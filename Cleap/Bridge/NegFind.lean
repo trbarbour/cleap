@@ -2,7 +2,7 @@ import Cleap.Bridge.M39When
 import Cleap.Bridge.M91Read
 import Cleap.Bridge.M108Support
 import Cleap.Bridge.M113Look
-import Cleap.Bridge.M128Typed
+import Cleap.Bridge.M128Verdict
 import Cleap.Bridge.NegTableGen
 
 /-!
@@ -277,7 +277,7 @@ def Direct.text : Direct → String
 inductive Resource where | depth | heartbeats
   deriving DecidableEq, Repr
 
-deriving instance DecidableEq for M128Typed.Limit
+deriving instance DecidableEq for M128Verdict.Limit
 
 /-- **Why the table was asked.** An error that isn't here is no reason to ask it: the command fails with that error. -/
 inductive Why where
@@ -288,7 +288,7 @@ inductive Why where
   /-- Reading or checking met one of Lean's limits. -/
   | spent (what : Resource)
   /-- The kernel stopped, and hasn't decided. -/
-  | unchecked (limit : M128Typed.Limit)
+  | unchecked (limit : M128Verdict.Limit)
   /-- The kernel doesn't accept what was found. -/
   | refused
   deriving DecidableEq, Repr
@@ -415,15 +415,15 @@ def Direct.claim (t : Target) (k : Known) (d : Direct) : MetaM Claim := do
     let args := #[mkRawNatLit names.length, toExpr gs]
     claim ``excludes_sound (← mkAppM ``excludes (#[k.nums, t.body, k.value] ++ args.push (toExpr D))) (← mkAppM ``Excluded (#[t.input, t.body, t.ask] ++ args.push (toExpr m)))
 
-/-- **The kernel's verdict**, or why there is none (step M128). It has a count of heartbeats of its own, so the table's check doesn't have less. The environment isn't changed. -/
+/-- **The kernel's verdict**, or why there is none (steps M128 and M132). It has a count of heartbeats of its own, so the table's check doesn't have less. The environment isn't changed. -/
 def confirms? (c : Claim) : MetaM (Option Why) := do
   let opts ← getOptions
   let decl := .thmDecl { name := `_logicNegFind, levelParams := [], type := c.statement, value := c.proof }
-  match M128Typed.checkFresh (← getEnv) (Core.getMaxHeartbeats opts).toUSize (maxRecDepth.get opts).toUSize decl (← readThe Core.Context).cancelTk? with
+  match ← M132Fresh.checkAnew (← getEnv) (Core.getMaxHeartbeats opts).toUSize (maxRecDepth.get opts).toUSize decl (← readThe Core.Context).cancelTk? with
   | .ok _ => return none
   -- The test in the proof's premise isn't `true`.
   | .error (.appTypeMismatch ..) => return some .refused
-  | .error x => match ← M128Typed.Verdict.failed x with
+  | .error x => match ← M128Verdict.Verdict.failed x with
     | .stopped l _ => return some (.unchecked l)
     | _ => return some .refused
 

@@ -2,6 +2,7 @@ import Cleap.Bridge.LU1Client
 import Cleap.Bridge.M2Client
 import Cleap.Bridge.M9Client
 import Cleap.Bridge.M13Client
+import Cleap.Bridge.M19Confirm
 import Cleap.Bridge.NegFind
 
 /-!
