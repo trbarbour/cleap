@@ -41,3 +41,8 @@ For development, free to look at: Cyn away on Tuesday (D1), Wednesday needs 10 (
 
 Lines and names that a user writes beyond stating the problem, each place where the problem has to be repeated, and each refusal or message that misled. A warning and a named preset are written in prose
 only. No command, default or guide changes in this step.
+
+## Changes after the runs
+
+- `Desk.input` passes the 32 inputs by name and no longer by position, since names turned out to work already. It is the same term, so nothing was run again for it.
+- Raised limits are an addition: two questions whose own message asks for a higher recursion depth, asked again with it.

@@ -66,10 +66,15 @@ Is there a plan? The result is Ada's Monday, and the reply names the other hours
 #logic_neg_table desk rules [guardAtom, letFree, guardsClash, freeN]
 def run : RunReport desk.ctx desk.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
-/-- The desk as the query's input, in the order of `#logic_graph`. -/
-def Desk.input (d : Desk) := desk.input d.needMon d.needTue d.needWed d.needThu d.ada d.ben d.cyn d.budget
-  d.least.aMon d.least.aTue d.least.aWed d.least.aThu d.least.bMon d.least.bTue d.least.bWed d.least.bThu d.least.cMon d.least.cTue d.least.cWed d.least.cThu
-  d.most.aMon d.most.aTue d.most.aWed d.most.aThu d.most.bMon d.most.bTue d.most.bWed d.most.bThu d.most.cMon d.most.cTue d.most.cWed d.most.cThu
+/-- The desk as the query's input. **By name**: an unknown name is refused, and the order doesn't matter. -/
+def Desk.input (d : Desk) := desk.input (needMon := d.needMon) (needTue := d.needTue) (needWed := d.needWed) (needThu := d.needThu)
+  (ada := d.ada) (ben := d.ben) (cyn := d.cyn) (budget := d.budget)
+  (laMon := d.least.aMon) (laTue := d.least.aTue) (laWed := d.least.aWed) (laThu := d.least.aThu)
+  (lbMon := d.least.bMon) (lbTue := d.least.bTue) (lbWed := d.least.bWed) (lbThu := d.least.bThu)
+  (lcMon := d.least.cMon) (lcTue := d.least.cTue) (lcWed := d.least.cWed) (lcThu := d.least.cThu)
+  (maMon := d.most.aMon) (maTue := d.most.aTue) (maWed := d.most.aWed) (maThu := d.most.aThu)
+  (mbMon := d.most.bMon) (mbTue := d.most.bTue) (mbWed := d.most.bWed) (mbThu := d.most.bThu)
+  (mcMon := d.most.cMon) (mcTue := d.most.cTue) (mcWed := d.most.cWed) (mcThu := d.most.cThu)
 
 /-- Is there a plan? -/
 noncomputable def Desk.plan (d : Desk) := desk.replyAny (Request.any d.input) run
