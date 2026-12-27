@@ -1,0 +1,9 @@
+# Step CA28H. ../gate.py explains the kinds.
+driver	ca28h/Main.agda	--cubical-compatible	CA28H.Program as a program; what ca28h/run.py compares, counts and times
+library	ca28h/ca28h.agda-lib	name: cleap-agda-ca28h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28H/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA28H/Factors.agda	--safe --cubical-compatible
+support-root	clients/CA28H/Program.agda	--safe --cubical-compatible	reads requests and prints the k-th success by the four selections and by CA23P, the number of successful paths, the number of open keys by the index, and two wrong shortcuts; what ca28h/run.py compares, counts and times when compiled
+refused	test/refused/CA28H/EachDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28H/OpenTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

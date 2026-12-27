@@ -1,0 +1,12 @@
+# Step CA28R. ../gate.py explains the kinds.
+driver	ca28r/Main.agda	--cubical-compatible	CA28R.Program as a program; what ca28r/run.py compares, counts and times
+library	ca28r/ca28r.agda-lib	name: cleap-agda-ca28r; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28R/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA28R/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28R/Frames.agda	--safe --cubical-compatible
+core-root	clients/CA28R/Right.agda	--safe --cubical-compatible
+core-root	clients/CA28R/Session.agda	--safe --cubical-compatible
+support-root	clients/CA28R/Program.agda	--safe --cubical-compatible	reads three numbers, a text and events, and prints what is sent; what ca28r/run.py compares, counts and times when compiled
+refused	test/refused/CA28R/FreeTry.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28R/PaidBack.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28R/PassedBy.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

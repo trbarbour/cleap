@@ -1,0 +1,106 @@
+names,engine,round,milliseconds
+"256 free names, 128 selected",e,0,36.86214000003929
+"16 names, opposite in pairs, 4 selected",k,0,5.16313700018145
+"256 free names, 128 selected",n,0,42.62787099992238
+nothing,-,0,4.271659000096406
+"16 free names, 8 selected",k,0,13.898857999947722
+"16 free names, none selected",k,0,190.89925499997662
+"64 free names, 32 selected",n,0,6.880135999836057
+"16 names, opposite in pairs, 4 selected",b,0,5.007422999824485
+"16 free names, all selected",b,0,73.03602100000717
+"16 free names, all selected",k,0,4.819515999997748
+"128 free names, 64 selected",e,0,11.584019000110857
+"16 free names, none selected",b,0,16.94368099992971
+"64 free names, 32 selected",e,0,7.273917000020447
+"128 free names, 64 selected",n,0,12.717993000023853
+"16 free names, 8 selected",b,0,69.18906500004596
+"16 free names, all selected",k,1,5.756496000003608
+"64 free names, 32 selected",e,1,6.770872999823041
+"256 free names, 128 selected",n,1,46.69774400008464
+"16 free names, 8 selected",b,1,64.87946700008251
+"16 free names, none selected",k,1,207.42809600005785
+"128 free names, 64 selected",e,1,11.086746000046332
+"16 names, opposite in pairs, 4 selected",b,1,5.054444000052172
+"64 free names, 32 selected",n,1,6.485231999931784
+"16 free names, all selected",b,1,71.06649399997877
+"16 free names, none selected",b,1,16.911773999936486
+"16 names, opposite in pairs, 4 selected",k,1,4.81847000014568
+"256 free names, 128 selected",e,1,37.38698500001192
+"16 free names, 8 selected",k,1,14.485181000054581
+"128 free names, 64 selected",n,1,11.662677000003896
+nothing,-,1,3.9845709998189704
+"256 free names, 128 selected",e,2,39.66933799983963
+nothing,-,2,4.2549920001420105
+"16 free names, 8 selected",k,2,14.00554299993928
+"16 free names, 8 selected",b,2,66.21569200001431
+"128 free names, 64 selected",e,2,11.576674000025378
+"16 free names, none selected",b,2,16.166469000154393
+"16 free names, all selected",k,2,4.492877999837219
+"16 free names, none selected",k,2,192.59919600017383
+"64 free names, 32 selected",n,2,6.7633889998433006
+"16 names, opposite in pairs, 4 selected",b,2,4.904312999997273
+"128 free names, 64 selected",n,2,11.138947999825177
+"256 free names, 128 selected",n,2,37.58894700013116
+"16 names, opposite in pairs, 4 selected",k,2,5.186684999898716
+"16 free names, all selected",b,2,68.59513700010211
+"64 free names, 32 selected",e,2,6.918861000031029
+"16 free names, all selected",b,3,70.67414899984215
+"64 free names, 32 selected",e,3,9.83970699985548
+"64 free names, 32 selected",n,3,6.6712249999909545
+"16 free names, all selected",k,3,4.742730000089068
+"16 free names, none selected",b,3,16.02918900016448
+"256 free names, 128 selected",e,3,37.02850199988461
+"16 names, opposite in pairs, 4 selected",b,3,4.902074000028733
+"16 free names, 8 selected",b,3,63.80442399995445
+"16 free names, none selected",k,3,189.1836110000895
+"16 free names, 8 selected",k,3,13.885111000035977
+nothing,-,3,4.1347260000748065
+"128 free names, 64 selected",e,3,10.87556700008463
+"16 names, opposite in pairs, 4 selected",k,3,5.05563600017922
+"128 free names, 64 selected",n,3,10.999760999993669
+"256 free names, 128 selected",n,3,41.231869000057486
+"16 free names, all selected",b,4,71.69111999996858
+"16 free names, none selected",k,4,190.87892200013812
+"16 free names, 8 selected",b,4,64.69365199995991
+"128 free names, 64 selected",e,4,10.247361999972782
+"16 names, opposite in pairs, 4 selected",k,4,4.793836999851919
+"16 names, opposite in pairs, 4 selected",b,4,4.727782000145453
+"16 free names, all selected",k,4,4.206807000173285
+"256 free names, 128 selected",n,4,38.174777999984144
+"16 free names, 8 selected",k,4,14.328671000157556
+"128 free names, 64 selected",n,4,11.353961000168056
+nothing,-,4,4.040699999904973
+"64 free names, 32 selected",n,4,6.805684000028123
+"16 free names, none selected",b,4,15.867510999896695
+"256 free names, 128 selected",e,4,36.74141100009365
+"64 free names, 32 selected",e,4,6.715871999858791
+"64 free names, 32 selected",e,5,6.590040999981284
+"16 free names, none selected",k,5,191.49675700009539
+"128 free names, 64 selected",e,5,10.583341000028668
+"16 free names, none selected",b,5,15.650745000129973
+"128 free names, 64 selected",n,5,10.994884999945498
+"64 free names, 32 selected",n,5,6.555192999940118
+"16 free names, 8 selected",k,5,14.44746899983329
+"16 names, opposite in pairs, 4 selected",b,5,6.955930999993143
+"16 names, opposite in pairs, 4 selected",k,5,6.9669939998675545
+"16 free names, 8 selected",b,5,69.4465169999603
+nothing,-,5,4.316537000022436
+"256 free names, 128 selected",n,5,38.19507000002886
+"256 free names, 128 selected",e,5,35.9774149999339
+"16 free names, all selected",b,5,75.48838399998203
+"16 free names, all selected",k,5,4.329403999918213
+"256 free names, 128 selected",n,6,39.34130599986929
+"64 free names, 32 selected",e,6,6.594492999965951
+"16 free names, 8 selected",b,6,67.15185300004123
+"16 names, opposite in pairs, 4 selected",b,6,5.045891999998275
+"16 free names, none selected",k,6,191.46122600000126
+"16 free names, 8 selected",k,6,14.026608999984091
+"256 free names, 128 selected",e,6,36.54717700010224
+"16 free names, all selected",k,6,4.645667999966463
+"16 free names, none selected",b,6,16.960073000063858
+"128 free names, 64 selected",n,6,11.845550000089133
+"16 free names, all selected",b,6,73.09964199998831
+"128 free names, 64 selected",e,6,10.829141000158415
+nothing,-,6,4.056542000171248
+"64 free names, 32 selected",n,6,6.74315299988848
+"16 names, opposite in pairs, 4 selected",k,6,5.042764999870997

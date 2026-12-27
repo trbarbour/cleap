@@ -1,0 +1,193 @@
+what is done,store,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"a page of 50,000",c,all vetoed,0,645.63,646.12,1057.772
+"a page of 50,000",c,all admitted,0,660.62,662.07,1057.788
+"a page of 50,000",c,"CA26H, not judged",0,344.99,345.06,1057.788
+"50 pages of 1,000",c,all vetoed,0,202.70,202.81,671.300
+"50 pages of 1,000",c,all admitted,0,411.22,411.72,1058.104
+"50 pages of 1,000",c,"CA26H, not judged",0,323.14,323.90,1058.101
+"5,000 pages of 1",c,all vetoed,0,223.53,223.62,835.455
+"5,000 pages of 1",c,all admitted,0,255.20,255.31,951.458
+"5,000 pages of 1",c,"CA26H, not judged",0,254.93,254.65,951.466
+"a replay, a page of 1",c,all vetoed,0,183.83,183.47,622.336
+"a replay, a page of 1",c,all admitted,0,182.74,182.31,622.303
+"a replay, a page of 1",c,"CA26H, not judged",0,194.67,194.66,622.303
+"a page of 50,000",l,all vetoed,0,906.32,907.32,988.799
+"a page of 50,000",l,all admitted,0,910.26,912.64,988.815
+"a page of 50,000",l,"CA26H, not judged",0,636.51,636.67,988.815
+"50 pages of 1,000",l,all vetoed,0,498.76,499.08,610.531
+"50 pages of 1,000",l,all admitted,0,649.62,650.49,989.131
+"50 pages of 1,000",l,"CA26H, not judged",0,628.64,629.44,989.128
+"5,000 pages of 1",l,all vetoed,0,433.20,433.40,794.681
+"5,000 pages of 1",l,all admitted,0,390.83,391.61,913.802
+"5,000 pages of 1",l,"CA26H, not judged",0,384.87,384.92,913.711
+"a replay, a page of 1",l,all vetoed,0,315.18,315.64,588.080
+"a replay, a page of 1",l,all admitted,0,317.25,317.63,588.048
+"a replay, a page of 1",l,"CA26H, not judged",0,316.17,316.23,588.047
+"a replay, a page of 1",l,"CA26H, not judged",1,304.48,304.62,588.047
+"a replay, a page of 1",l,all admitted,1,334.23,334.29,588.048
+"a replay, a page of 1",l,all vetoed,1,283.00,282.66,588.080
+"5,000 pages of 1",l,"CA26H, not judged",1,395.91,396.28,913.711
+"5,000 pages of 1",l,all admitted,1,406.07,406.58,913.802
+"5,000 pages of 1",l,all vetoed,1,405.15,405.36,794.681
+"50 pages of 1,000",l,"CA26H, not judged",1,634.41,635.06,989.128
+"50 pages of 1,000",l,all admitted,1,660.12,660.97,989.131
+"50 pages of 1,000",l,all vetoed,1,451.23,451.51,610.531
+"a page of 50,000",l,"CA26H, not judged",1,626.97,627.53,988.815
+"a page of 50,000",l,all admitted,1,961.01,962.64,988.815
+"a page of 50,000",l,all vetoed,1,970.13,971.39,988.799
+"a replay, a page of 1",c,"CA26H, not judged",1,194.94,195.13,622.303
+"a replay, a page of 1",c,all admitted,1,188.35,188.42,622.303
+"a replay, a page of 1",c,all vetoed,1,193.85,193.93,622.336
+"5,000 pages of 1",c,"CA26H, not judged",1,251.82,251.77,951.466
+"5,000 pages of 1",c,all admitted,1,268.85,269.08,951.458
+"5,000 pages of 1",c,all vetoed,1,246.66,246.50,835.455
+"50 pages of 1,000",c,"CA26H, not judged",1,338.03,338.44,1058.101
+"50 pages of 1,000",c,all admitted,1,367.74,368.20,1058.104
+"50 pages of 1,000",c,all vetoed,1,210.14,210.28,671.300
+"a page of 50,000",c,"CA26H, not judged",1,354.19,354.85,1057.788
+"a page of 50,000",c,all admitted,1,650.08,650.49,1057.788
+"a page of 50,000",c,all vetoed,1,680.15,681.16,1057.772
+"a page of 50,000",c,all vetoed,2,633.86,634.36,1057.772
+"a page of 50,000",c,all admitted,2,641.46,642.25,1057.788
+"a page of 50,000",c,"CA26H, not judged",2,332.22,332.27,1057.788
+"50 pages of 1,000",c,all vetoed,2,224.00,223.78,671.300
+"50 pages of 1,000",c,all admitted,2,406.94,407.39,1058.104
+"50 pages of 1,000",c,"CA26H, not judged",2,328.21,328.02,1058.101
+"5,000 pages of 1",c,all vetoed,2,259.36,259.45,835.455
+"5,000 pages of 1",c,all admitted,2,241.22,240.98,951.458
+"5,000 pages of 1",c,"CA26H, not judged",2,245.34,245.21,951.466
+"a replay, a page of 1",c,all vetoed,2,182.40,182.22,622.336
+"a replay, a page of 1",c,all admitted,2,192.89,192.74,622.303
+"a replay, a page of 1",c,"CA26H, not judged",2,177.27,177.38,622.303
+"a page of 50,000",l,all vetoed,2,960.83,962.80,988.799
+"a page of 50,000",l,all admitted,2,982.53,983.83,988.815
+"a page of 50,000",l,"CA26H, not judged",2,634.91,635.75,988.815
+"50 pages of 1,000",l,all vetoed,2,495.27,495.67,610.531
+"50 pages of 1,000",l,all admitted,2,672.34,673.11,989.131
+"50 pages of 1,000",l,"CA26H, not judged",2,572.19,572.79,989.128
+"5,000 pages of 1",l,all vetoed,2,426.86,427.20,794.681
+"5,000 pages of 1",l,all admitted,2,387.27,387.71,913.802
+"5,000 pages of 1",l,"CA26H, not judged",2,398.95,398.85,913.711
+"a replay, a page of 1",l,all vetoed,2,311.35,311.61,588.080
+"a replay, a page of 1",l,all admitted,2,310.87,311.22,588.048
+"a replay, a page of 1",l,"CA26H, not judged",2,314.60,314.94,588.047
+"a replay, a page of 1",l,"CA26H, not judged",3,320.45,320.35,588.047
+"a replay, a page of 1",l,all admitted,3,307.84,308.13,588.048
+"a replay, a page of 1",l,all vetoed,3,266.07,266.35,588.080
+"5,000 pages of 1",l,"CA26H, not judged",3,322.99,323.54,913.711
+"5,000 pages of 1",l,all admitted,3,386.08,386.39,913.802
+"5,000 pages of 1",l,all vetoed,3,423.30,423.80,794.681
+"50 pages of 1,000",l,"CA26H, not judged",3,581.98,582.61,989.128
+"50 pages of 1,000",l,all admitted,3,662.67,663.03,989.131
+"50 pages of 1,000",l,all vetoed,3,504.99,505.58,610.531
+"a page of 50,000",l,"CA26H, not judged",3,545.59,545.66,988.815
+"a page of 50,000",l,all admitted,3,943.89,945.63,988.815
+"a page of 50,000",l,all vetoed,3,998.08,998.92,988.799
+"a replay, a page of 1",c,"CA26H, not judged",3,194.23,194.45,622.303
+"a replay, a page of 1",c,all admitted,3,194.11,194.27,622.303
+"a replay, a page of 1",c,all vetoed,3,190.51,190.72,622.336
+"5,000 pages of 1",c,"CA26H, not judged",3,261.97,262.11,951.466
+"5,000 pages of 1",c,all admitted,3,256.03,256.27,951.458
+"5,000 pages of 1",c,all vetoed,3,229.72,230.05,835.455
+"50 pages of 1,000",c,"CA26H, not judged",3,320.81,321.01,1058.101
+"50 pages of 1,000",c,all admitted,3,384.89,385.03,1058.104
+"50 pages of 1,000",c,all vetoed,3,223.11,222.87,671.300
+"a page of 50,000",c,"CA26H, not judged",3,354.96,355.19,1057.788
+"a page of 50,000",c,all admitted,3,663.42,664.20,1057.788
+"a page of 50,000",c,all vetoed,3,676.28,676.93,1057.772
+"a page of 50,000",c,all vetoed,4,633.61,634.58,1057.772
+"a page of 50,000",c,all admitted,4,620.86,621.41,1057.788
+"a page of 50,000",c,"CA26H, not judged",4,300.76,300.71,1057.788
+"50 pages of 1,000",c,all vetoed,4,221.58,221.19,671.300
+"50 pages of 1,000",c,all admitted,4,338.87,339.25,1058.104
+"50 pages of 1,000",c,"CA26H, not judged",4,432.01,431.71,1058.101
+"5,000 pages of 1",c,all vetoed,4,246.53,246.52,835.455
+"5,000 pages of 1",c,all admitted,4,231.72,231.97,951.458
+"5,000 pages of 1",c,"CA26H, not judged",4,250.99,251.20,951.466
+"a replay, a page of 1",c,all vetoed,4,194.56,194.74,622.336
+"a replay, a page of 1",c,all admitted,4,197.62,197.72,622.303
+"a replay, a page of 1",c,"CA26H, not judged",4,177.16,177.37,622.303
+"a page of 50,000",l,all vetoed,4,984.98,978.27,988.799
+"a page of 50,000",l,all admitted,4,951.04,952.54,988.815
+"a page of 50,000",l,"CA26H, not judged",4,560.68,561.64,988.815
+"50 pages of 1,000",l,all vetoed,4,514.21,514.93,610.531
+"50 pages of 1,000",l,all admitted,4,650.80,651.05,989.131
+"50 pages of 1,000",l,"CA26H, not judged",4,613.04,613.59,989.128
+"5,000 pages of 1",l,all vetoed,4,429.30,429.68,794.681
+"5,000 pages of 1",l,all admitted,4,396.01,396.48,913.802
+"5,000 pages of 1",l,"CA26H, not judged",4,386.31,386.50,913.711
+"a replay, a page of 1",l,all vetoed,4,314.20,314.26,588.080
+"a replay, a page of 1",l,all admitted,4,268.45,268.56,588.048
+"a replay, a page of 1",l,"CA26H, not judged",4,302.89,302.79,588.047
+"a replay, a page of 1",l,"CA26H, not judged",5,304.41,304.37,588.047
+"a replay, a page of 1",l,all admitted,5,295.55,295.80,588.048
+"a replay, a page of 1",l,all vetoed,5,289.82,289.71,588.080
+"5,000 pages of 1",l,"CA26H, not judged",5,390.62,389.24,913.711
+"5,000 pages of 1",l,all admitted,5,385.47,385.86,913.802
+"5,000 pages of 1",l,all vetoed,5,365.74,366.51,794.681
+"50 pages of 1,000",l,"CA26H, not judged",5,611.62,611.57,989.128
+"50 pages of 1,000",l,all admitted,5,682.25,682.71,989.131
+"50 pages of 1,000",l,all vetoed,5,501.70,502.02,610.531
+"a page of 50,000",l,"CA26H, not judged",5,621.32,622.38,988.815
+"a page of 50,000",l,all admitted,5,941.52,943.04,988.815
+"a page of 50,000",l,all vetoed,5,902.33,903.18,988.799
+"a replay, a page of 1",c,"CA26H, not judged",5,164.89,165.08,622.303
+"a replay, a page of 1",c,all admitted,5,203.83,203.91,622.303
+"a replay, a page of 1",c,all vetoed,5,197.77,198.03,622.336
+"5,000 pages of 1",c,"CA26H, not judged",5,248.00,248.25,951.466
+"5,000 pages of 1",c,all admitted,5,246.55,246.34,951.458
+"5,000 pages of 1",c,all vetoed,5,230.97,230.92,835.455
+"50 pages of 1,000",c,"CA26H, not judged",5,323.52,323.91,1058.101
+"50 pages of 1,000",c,all admitted,5,363.44,363.63,1058.104
+"50 pages of 1,000",c,all vetoed,5,220.72,220.42,671.300
+"a page of 50,000",c,"CA26H, not judged",5,334.80,335.04,1057.788
+"a page of 50,000",c,all admitted,5,619.33,620.07,1057.788
+"a page of 50,000",c,all vetoed,5,658.63,659.43,1057.772
+"a page of 50,000",c,all vetoed,6,755.79,756.76,1057.772
+"a page of 50,000",c,all admitted,6,662.33,663.22,1057.788
+"a page of 50,000",c,"CA26H, not judged",6,336.12,335.99,1057.788
+"50 pages of 1,000",c,all vetoed,6,205.95,206.03,671.300
+"50 pages of 1,000",c,all admitted,6,397.81,397.88,1058.104
+"50 pages of 1,000",c,"CA26H, not judged",6,298.30,298.22,1058.101
+"5,000 pages of 1",c,all vetoed,6,209.59,209.52,835.455
+"5,000 pages of 1",c,all admitted,6,223.78,223.62,951.458
+"5,000 pages of 1",c,"CA26H, not judged",6,226.59,226.22,951.466
+"a replay, a page of 1",c,all vetoed,6,163.58,163.73,622.336
+"a replay, a page of 1",c,all admitted,6,187.97,187.82,622.303
+"a replay, a page of 1",c,"CA26H, not judged",6,198.83,198.61,622.303
+"a page of 50,000",l,all vetoed,6,988.66,989.64,988.799
+"a page of 50,000",l,all admitted,6,945.57,947.23,988.815
+"a page of 50,000",l,"CA26H, not judged",6,603.30,603.84,988.815
+"50 pages of 1,000",l,all vetoed,6,489.21,489.47,610.531
+"50 pages of 1,000",l,all admitted,6,669.96,670.81,989.131
+"50 pages of 1,000",l,"CA26H, not judged",6,508.51,509.26,989.128
+"5,000 pages of 1",l,all vetoed,6,427.24,427.52,794.681
+"5,000 pages of 1",l,all admitted,6,384.33,384.45,913.802
+"5,000 pages of 1",l,"CA26H, not judged",6,424.66,421.93,913.711
+"a replay, a page of 1",l,all vetoed,6,313.62,313.64,588.080
+"a replay, a page of 1",l,all admitted,6,357.73,358.12,588.048
+"a replay, a page of 1",l,"CA26H, not judged",6,299.90,299.99,588.047
+"a replay, a page of 1",l,"CA26H, not judged",7,300.81,300.82,588.047
+"a replay, a page of 1",l,all admitted,7,336.14,336.73,588.048
+"a replay, a page of 1",l,all vetoed,7,317.55,317.70,588.080
+"5,000 pages of 1",l,"CA26H, not judged",7,340.81,340.93,913.711
+"5,000 pages of 1",l,all admitted,7,327.93,328.13,913.802
+"5,000 pages of 1",l,all vetoed,7,418.85,419.28,794.681
+"50 pages of 1,000",l,"CA26H, not judged",7,614.12,614.81,989.128
+"50 pages of 1,000",l,all admitted,7,676.58,677.57,989.131
+"50 pages of 1,000",l,all vetoed,7,533.54,534.39,610.531
+"a page of 50,000",l,"CA26H, not judged",7,614.71,615.90,988.815
+"a page of 50,000",l,all admitted,7,946.14,947.73,988.815
+"a page of 50,000",l,all vetoed,7,936.39,937.43,988.799
+"a replay, a page of 1",c,"CA26H, not judged",7,197.75,197.76,622.303
+"a replay, a page of 1",c,all admitted,7,194.86,194.96,622.303
+"a replay, a page of 1",c,all vetoed,7,189.40,189.01,622.336
+"5,000 pages of 1",c,"CA26H, not judged",7,228.52,228.07,951.466
+"5,000 pages of 1",c,all admitted,7,224.63,224.47,951.458
+"5,000 pages of 1",c,all vetoed,7,205.40,205.50,835.455
+"50 pages of 1,000",c,"CA26H, not judged",7,286.17,286.29,1058.101
+"50 pages of 1,000",c,all admitted,7,383.73,383.78,1058.104
+"50 pages of 1,000",c,all vetoed,7,206.77,206.80,671.300
+"a page of 50,000",c,"CA26H, not judged",7,346.71,346.72,1057.788
+"a page of 50,000",c,all admitted,7,626.13,626.61,1057.788
+"a page of 50,000",c,all vetoed,7,612.25,613.25,1057.772
