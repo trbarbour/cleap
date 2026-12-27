@@ -1,8 +1,8 @@
-import Cleap.Bridge.M39When
 import Cleap.Bridge.M91Read
 import Cleap.Bridge.M108Support
 import Cleap.Bridge.M113Look
 import Cleap.Bridge.M128Verdict
+import Cleap.Bridge.M137Cheap
 import Cleap.Bridge.NegTableGen
 
 /-!
@@ -39,6 +39,7 @@ open Cleap.Bridge.M23Round (Derivation)
 open Cleap.Bridge.M50Numbers (Nums Reads numberAt? numberResult ofNat_eq_iff)
 open Cleap.Bridge.M91Read (ix numIx_eq)
 open Cleap.Bridge.M33First (Ask Yes)
+open Cleap.Bridge.M115Parts (Part Parts)
 
 /-- The command's name in messages. -/
 def findCmd : Name := .mkSimple "#logic_neg_find"
@@ -61,12 +62,25 @@ inductive Outside where
 
 /-! ## The request in numbers
 
-A public input or a requested value is a chain of successors in the source. Where the user wrote a number, that number is taken as it stands, so its size costs nothing (steps M74 and M91). -/
+A public input or a requested value is a chain of successors in the source. Where the user wrote a number, that number is taken as it stands, so its size costs nothing (steps M74 and M91).
+This goes input by input: what step M115 calls the parts says which are numbers, and only the others are counted. -/
 
 /-- The number of the requested value. -/
 def askNum? {a : Ty} : Ask a → Option Nat
   | .any => none
   | .value v _ => v.num?
+
+/-- The numbers of the inputs. -/
+def partNums : {Γ : Ctx} → {ρ : Env Γ} → Parts ρ → Nums Γ
+  | _, _, .nil => .nil
+  | _, _, .cons p ps => .cons (M137Cheap.num? p) (partNums ps)
+  | _, _, .tested ρ => M50Numbers.read ρ
+
+theorem reads_parts {Γ : Ctx} {ρ : Env Γ} (ps : Parts ρ) : Reads ρ (partNums ps) := by
+  induction ps with
+  | nil => exact Reads.nil
+  | cons p _ ih => exact Reads.cons ih (M137Cheap.num?_eq p).symm
+  | tested ρ => exact M50Numbers.reads_read ρ
 
 section Numbers
 
@@ -76,6 +90,12 @@ variable {Γ : Ctx} {a : Ty} {input : Inp Γ} {e : Tm Γ a} {q : Ask a} {ns : Nu
 structure Reading (input : Inp Γ) (q : Ask a) (ns : Nums Γ) (m : Option Nat) : Prop where
   inputs : Reads (Inp.env input) ns
   value : askNum? q = m
+
+/-- **From how the inputs are written**, for any result and for one value. -/
+theorem Reading.any (ps : Parts (Inp.env input)) : Reading input (.any : Ask a) (partNums ps) none := ⟨reads_parts ps, rfl⟩
+
+theorem Reading.wanted (ps : Parts (Inp.env input)) {v : Val a} (p : Part v) (hv : Total v) : Reading input (.value v hv) (partNums ps) (M137Cheap.num? p) :=
+  ⟨reads_parts ps, (M137Cheap.num?_eq p).symm⟩
 
 /-- The two rows of the requested value's equation, where step M9 reads it. -/
 def valueRows (ns : Nums Γ) (e : Tm Γ a) (m : Option Nat) : List Con := match equation (ix ns) 0 e, m with
@@ -101,13 +121,13 @@ def outside (supplied listing total : Bool) (ns : Nums Γ) (e : Tm Γ a) (q : As
     | .value .. => if (valueRows ns e m).isEmpty then some .value else none
 
 /-- **The search is asked exactly where step M39 calls a request eligible.** -/
-theorem outside_none {supplied listing : Bool} (h : Reading input q ns m) :
-    outside supplied listing (decide (Inp.Total input)) ns e q m = none ↔ M39When.eligible (!supplied && !listing) input e q = true := by
-  have ht : NegTable.envIsTotal (Inp.env input) = decide (Inp.Total input) :=
-    Bool.eq_iff_iff.mpr ((NegTable.envIsTotal_iff _).trans ((Inp.total_iff input).symm.trans decide_eq_true_iff.symm))
+theorem outside_none {supplied listing : Bool} (ps : Parts (Inp.env input)) (h : Reading input q ns m) :
+    outside supplied listing ps.test ns e q m = none ↔ M39When.eligible (!supplied && !listing) input e q = true := by
+  have ht : NegTable.envIsTotal (Inp.env input) = ps.test := Bool.eq_iff_iff.mpr ((NegTable.envIsTotal_iff _).trans ps.test_iff.symm)
   unfold outside M39When.eligible M26Answer.Evaluable
-  rw [ht]
-  cases supplied <;> cases listing <;> cases decide (Inp.Total input) <;> cases AnyWitness.sumBody e <;> try simp
+  have hd : decide (Inp.Total input) = ps.test := Bool.eq_iff_iff.mpr (decide_eq_true_iff.trans ps.total.symm)
+  rw [ht, hd]
+  cases supplied <;> cases listing <;> cases ps.test <;> cases AnyWitness.sumBody e <;> try simp
   cases q with
   | any => simp
   | value v hv =>
@@ -358,40 +378,20 @@ structure Known where
   value : Expr
   /-- Of `Reading input ask nums value`. -/
   proof : Expr
-  /-- Whether every input is written as a number. Then all of them are defined. -/
-  written : Bool
+  /-- Whether every input is defined. No number is counted for it. -/
+  total : Expr
 
-/-- The numbers of an environment and the proof of `Reads`. An input is a number where it is written as `Val.ofNat n`, and otherwise its successors are counted. The bound is on the
-number of inputs. -/
-def numsOf : Nat → Expr → MetaM (Expr × Expr × Bool)
-  | 0, ρ => counted ρ
-  | fuel + 1, ρ => do
-    let r ← whnfHeadPred ρ fun e => return !(e.isAppOf ``Env.cons || e.isAppOf ``Env.nil)
-    if r.isAppOfArity ``Env.nil 0 then return (mkConst ``Nums.nil, mkConst ``Reads.nil, true)
-    unless r.isAppOfArity ``Env.cons 4 do return ← counted ρ
-    let #[Γ, a, v, rest] := r.getAppArgs | return ← counted ρ
-    let (ns, proof, written) ← numsOf fuel rest
-    let nums (n : Expr) : Expr := mkAppN (mkConst ``Nums.cons) #[Γ, a, n, ns]
-    if let some n ← written? v then return (nums (← mkAppM ``some #[n]), ← mkAppM ``M50Numbers.Reads.number #[proof, n], written)
-    let n ← mkAppM ``Val.num? #[v]
-    return (nums n, ← mkAppOptM ``M50Numbers.Reads.cons #[none, none, none, proof, none, some v, none, some (← mkEqRefl n)], false)
-where
-  counted (ρ : Expr) : MetaM (Expr × Expr × Bool) :=
-    return (← mkAppM ``M50Numbers.read #[ρ], ← mkAppM ``M50Numbers.reads_read #[ρ], false)
-  /-- `n`, if `v` is written as `Val.ofNat n`. -/
-  written? (v : Expr) : MetaM (Option Expr) := return (← whnfUntil v ``Val.ofNat).map (·.appArg!)
-
+/-- How the inputs and the requested value are written is found by `M115Parts`. -/
 def Target.known (t : Target) : MetaM Known := do
-  let (nums, reads, written) ← numsOf NegTableGen.readDepth (← mkAppM ``Inp.env #[t.input])
-  let asked ← mkAppM ``askNum? #[t.ask]
-  let (value, same) ← match t.ask.getAppFn.constName?, t.ask.getAppArgs with
-    | some ``Ask.value, #[_, v, _] => match ← numsOf.written? v with
-      | some n => pure (← mkAppM ``some #[n], ← mkAppM ``PairSound.num?_ofNat #[n])
-      | none => pure (asked, ← mkEqRefl asked)
-    | _, _ => pure (asked, ← mkEqRefl asked)
-  let same ← mkExpectedTypeHint same (← mkEq asked value)
-  let reads ← mkExpectedTypeHint reads (← mkAppOptM ``Reads #[none, ← mkAppM ``Inp.env #[t.input], nums])
-  return { nums, value, written, proof := ← mkAppOptM ``Reading.mk #[none, none, t.input, t.ask, nums, value, reads, same] }
+  let env ← mkAppM ``Inp.env #[t.input]
+  let ps ← mkExpectedTypeHint (← M115Parts.parts NegTableGen.readDepth env).parts (← mkAppM ``Parts #[env])
+  let proof ← match t.ask.getAppFn.constName?, t.ask.getAppArgs with
+    | some ``Ask.value, #[a, v, hv] =>
+      let p ← mkExpectedTypeHint (← M115Parts.part M115Parts.levels v).parts (← mkAppM ``Part #[v])
+      mkAppOptM ``Reading.wanted #[none, a, t.input, ps, v, p, hv]
+    | _, _ => mkAppOptM ``Reading.any #[none, (← inferType t.ask).appArg!, t.input, ps]
+  let #[_, _, _, _, nums, value] := (← inferType proof).getAppArgs | throwError "{findCmd}: no reading of the request"
+  return { nums, value, proof, total := ← mkAppM ``Parts.test #[ps] }
 
 /-! ## The check -/
 
@@ -433,8 +433,7 @@ def confirms? (c : Claim) : MetaM (Option Why) := do
 def direct (a : Asked) (lim : M92Joint.Limits := limits) : MetaM (Except Why Direct) := do
   let t ← Target.of a
   let k ← t.known
-  let total ← if k.written then pure (mkConst ``true) else mkDecide (← mkAppM ``Inp.Total #[t.input])
-  let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
+  let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
   if let some w := w then return .error (.outside w)
   let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
   let names := privateNames n (← NegTableGen.operandNames a.type.getAppArgs)
@@ -464,12 +463,13 @@ def withShare {α : Type} (part : Nat) (x : MetaM α) : MetaM α := do
   withOptions (fun o => maxHeartbeats.set o (share (maxHeartbeats.get o))) do
     withTheReader Core.Context (fun c => { c with maxHeartbeats := share c.maxHeartbeats }) x
 
-/-- **The reply.** The fast way has a quarter of the heartbeat limit, so three quarters are kept for the table. -/
+/-- **The reply.** The fast way has a quarter of the heartbeat limit, so three quarters are kept for the table. There
+too no input that is written as a number is counted for the test whether all are defined, also beside others or in a pair (step M115). -/
 def reply (a : Asked) (lim : M92Joint.Limits := limits) (part : Nat := 4) : MetaM Reply := do
   match ← limited (withShare part (direct a lim)) with
   | .ok d => return .direct d
   | .error w =>
-    let settled ← tryCatchRuntimeEx a.settle? fun _ => return none
+    let settled ← tryCatchRuntimeEx (do if let some s ← a.settle? then return some s else M115Parts.mix? a) fun _ => return none
     return .table w (← NegTableGen.operandNames a.type.getAppArgs) (← a.record settled)
 
 /-- `#logic_neg_find e`, for an answer `e`: whether the query has a result at the request's input, or whether the requested value is one. It has the recursion depth of

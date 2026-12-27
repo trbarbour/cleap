@@ -1,0 +1,89 @@
+compared, each history: what is told with both rules, by CA29I's pool with both, and by names and requests alone with a selection from the start for each
+number; the charge and the references after each command; and the distinct places in memory at the end. `k`: nobody gives up places. `o`: the oldest
+entries are given up.
+requests: 2135
+  parts cleared that raise the charge: 275
+histories, each with both rules: 8540
+  commands in them: 204960
+  told `no slot`: 24790
+  told `no session`: 38511
+  told `none`: 57949
+  told `shared`: 14441
+k: places charged at the end: 12126
+k: places in memory at the end: 11788
+  releases of the last reference: 2368
+  releases of another reference: 1298
+  numbers that part a session from an entry that others keep: 312
+k: places that CA29I charges at the end: 14113
+o: sessions that gave up places for another one: 2575
+o: places charged at the end: 11987
+o: places in memory at the end: 11672
+o: places that CA29I charges at the end: 13949
+noticed: a longer index that is written into the old entry has another charge in 247 histories
+refused: 11 malformed requests
+256 keys, 16 paths. What one history enters: paths looked at for a key's bit (is it drawn, a path halved, one side taken); then the most places that
+are charged after a command; and for the last pool: places charged, references (CA29I: sessions), distinct places in memory, distinct objects, and their
+size in kB, request and paths included
+history | way | paths looked at | most charged | charged at the end | references | in memory | objects | kB
+last keys drawn: one number, then forks that ask it twice | budget 256, nobody gives up | 6594 | 256 | 256 | 32 | 256 | 38968 | 935
+last keys drawn: one number, then forks that ask it twice | budget 2048, nobody gives up | 6594 | 256 | 256 | 32 | 256 | 38968 | 935
+last keys drawn: one number, then forks that ask it twice | budget 2048, the oldest are given up | 6594 | 256 | 256 | 32 | 256 | 38968 | 935
+last keys drawn: one number, then forks that ask it twice | budget 16384, nobody gives up | 6594 | 256 | 256 | 32 | 256 | 38968 | 935
+last keys drawn: one number, then forks that ask it twice | budget 2048, CA29I, nobody gives up | 323106 | 2048 | 2048 | 32 | 256 | 39070 | 938
+last keys drawn: one number, then forks that ask it twice | budget 2048, CA29I, the oldest give up | 422016 | 2048 | 2048 | 32 | 2048 | 46154 | 1101
+last keys drawn: one number, then forks that ask it twice | budget 16384, CA29I, nobody gives up | 6594 | 8192 | 8192 | 32 | 256 | 38997 | 936
+last keys drawn: one number, then forks that ask one of their own twice | budget 256, nobody gives up | 7486 | 256 | 256 | 32 | 256 | 38968 | 935
+last keys drawn: one number, then forks that ask one of their own twice | budget 2048, nobody gives up | 7390 | 1806 | 1806 | 32 | 1792 | 42136 | 999
+last keys drawn: one number, then forks that ask one of their own twice | budget 2048, the oldest are given up | 204876 | 2048 | 2048 | 8 | 2048 | 46188 | 1102
+last keys drawn: one number, then forks that ask one of their own twice | budget 16384, nobody gives up | 7046 | 6970 | 6970 | 32 | 6912 | 52698 | 1212
+last keys drawn: one number, then forks that ask one of their own twice | budget 2048, CA29I, nobody gives up | 323382 | 2048 | 2048 | 32 | 256 | 39070 | 938
+last keys drawn: one number, then forks that ask one of their own twice | budget 2048, CA29I, the oldest give up | 422077 | 2048 | 2048 | 32 | 2048 | 46139 | 1100
+last keys drawn: one number, then forks that ask one of their own twice | budget 16384, CA29I, nobody gives up | 7046 | 8250 | 8250 | 32 | 6912 | 52623 | 1210
+last keys drawn: cold forks that ask the same twice | budget 256, nobody gives up | 415422 | 256 | 256 | 1 | 256 | 38974 | 935
+last keys drawn: cold forks that ask the same twice | budget 2048, nobody gives up | 369264 | 2048 | 2048 | 8 | 2048 | 46086 | 1099
+last keys drawn: cold forks that ask the same twice | budget 2048, the oldest are given up | 422016 | 2048 | 2048 | 8 | 2048 | 46204 | 1102
+last keys drawn: cold forks that ask the same twice | budget 16384, nobody gives up | 211008 | 8192 | 8192 | 32 | 8192 | 70464 | 1660
+last keys drawn: cold forks that ask the same twice | budget 2048, CA29I, nobody gives up | 369264 | 2048 | 2048 | 32 | 2048 | 46085 | 1099
+last keys drawn: cold forks that ask the same twice | budget 2048, CA29I, the oldest give up | 422016 | 2048 | 2048 | 32 | 2048 | 46154 | 1101
+last keys drawn: cold forks that ask the same twice | budget 16384, CA29I, nobody gives up | 211008 | 8192 | 8192 | 32 | 8192 | 70369 | 1658
+last keys drawn: a fork, two numbers, release | budget 256, nobody gives up | 211008 | 256 | 0 | 0 | 0 | 37836 | 909
+last keys drawn: a fork, two numbers, release | budget 2048, nobody gives up | 211008 | 256 | 0 | 0 | 0 | 37836 | 909
+last keys drawn: a fork, two numbers, release | budget 2048, the oldest are given up | 211008 | 256 | 0 | 0 | 0 | 37836 | 909
+last keys drawn: a fork, two numbers, release | budget 16384, nobody gives up | 211008 | 256 | 0 | 0 | 0 | 37836 | 909
+last keys drawn: a fork, two numbers, release | budget 2048, CA29I, nobody gives up | 211008 | 256 | 0 | 1 | 0 | 37833 | 909
+last keys drawn: a fork, two numbers, release | budget 2048, CA29I, the oldest give up | 211008 | 256 | 0 | 1 | 0 | 37833 | 909
+last keys drawn: a fork, two numbers, release | budget 16384, CA29I, nobody gives up | 211008 | 256 | 0 | 1 | 0 | 37833 | 909
+first keys drawn: one number, then forks that ask it twice | budget 256, nobody gives up | 1044 | 256 | 256 | 32 | 256 | 34735 | 833
+first keys drawn: one number, then forks that ask it twice | budget 2048, nobody gives up | 1044 | 256 | 256 | 32 | 256 | 34735 | 833
+first keys drawn: one number, then forks that ask it twice | budget 2048, the oldest are given up | 1044 | 256 | 256 | 32 | 256 | 34735 | 833
+first keys drawn: one number, then forks that ask it twice | budget 16384, nobody gives up | 1044 | 256 | 256 | 32 | 256 | 34735 | 833
+first keys drawn: one number, then forks that ask it twice | budget 2048, CA29I, nobody gives up | 51156 | 2048 | 2048 | 32 | 256 | 34837 | 835
+first keys drawn: one number, then forks that ask it twice | budget 2048, CA29I, the oldest give up | 66816 | 2048 | 2048 | 32 | 2048 | 38589 | 911
+first keys drawn: one number, then forks that ask it twice | budget 16384, CA29I, nobody gives up | 1044 | 8192 | 8192 | 32 | 256 | 34764 | 834
+first keys drawn: one number, then forks that ask one of their own twice | budget 256, nobody gives up | 60688 | 256 | 256 | 32 | 256 | 34735 | 833
+first keys drawn: one number, then forks that ask one of their own twice | budget 2048, nobody gives up | 57643 | 1786 | 1786 | 32 | 1024 | 36314 | 864
+first keys drawn: one number, then forks that ask one of their own twice | budget 2048, the oldest are given up | 64350 | 2048 | 2048 | 8 | 2048 | 38686 | 913
+first keys drawn: one number, then forks that ask one of their own twice | budget 16384, nobody gives up | 30866 | 15055 | 15055 | 32 | 7680 | 50169 | 1144
+first keys drawn: one number, then forks that ask one of their own twice | budget 2048, CA29I, nobody gives up | 67692 | 2048 | 2048 | 32 | 256 | 34837 | 835
+first keys drawn: one number, then forks that ask one of their own twice | budget 2048, CA29I, the oldest give up | 67992 | 2048 | 2048 | 32 | 2048 | 38636 | 912
+first keys drawn: one number, then forks that ask one of their own twice | budget 16384, CA29I, nobody gives up | 30866 | 15567 | 15567 | 32 | 7680 | 50082 | 1142
+first keys drawn: cold forks that ask the same twice | budget 256, nobody gives up | 65772 | 256 | 256 | 1 | 256 | 34741 | 833
+first keys drawn: cold forks that ask the same twice | budget 2048, nobody gives up | 58464 | 2048 | 2048 | 8 | 2048 | 38521 | 909
+first keys drawn: cold forks that ask the same twice | budget 2048, the oldest are given up | 66816 | 2048 | 2048 | 8 | 2048 | 38639 | 912
+first keys drawn: cold forks that ask the same twice | budget 16384, nobody gives up | 33408 | 8192 | 8192 | 32 | 8192 | 51475 | 1172
+first keys drawn: cold forks that ask the same twice | budget 2048, CA29I, nobody gives up | 58464 | 2048 | 2048 | 32 | 2048 | 38520 | 910
+first keys drawn: cold forks that ask the same twice | budget 2048, CA29I, the oldest give up | 66816 | 2048 | 2048 | 32 | 2048 | 38589 | 911
+first keys drawn: cold forks that ask the same twice | budget 16384, CA29I, nobody gives up | 33408 | 8192 | 8192 | 32 | 8192 | 51380 | 1170
+first keys drawn: a fork, two numbers, release | budget 256, nobody gives up | 33408 | 256 | 0 | 0 | 0 | 34079 | 819
+first keys drawn: a fork, two numbers, release | budget 2048, nobody gives up | 33408 | 256 | 0 | 0 | 0 | 34079 | 819
+first keys drawn: a fork, two numbers, release | budget 2048, the oldest are given up | 33408 | 256 | 0 | 0 | 0 | 34079 | 819
+first keys drawn: a fork, two numbers, release | budget 16384, nobody gives up | 33408 | 256 | 0 | 0 | 0 | 34079 | 819
+first keys drawn: a fork, two numbers, release | budget 2048, CA29I, nobody gives up | 33408 | 256 | 0 | 1 | 0 | 34076 | 819
+first keys drawn: a fork, two numbers, release | budget 2048, CA29I, the oldest give up | 33408 | 256 | 0 | 1 | 0 | 34076 | 819
+first keys drawn: a fork, two numbers, release | budget 16384, CA29I, nobody gives up | 33408 | 256 | 0 | 1 | 0 | 34076 | 819
+256 keys, last keys drawn, budget 16384: pool | places in memory | objects | bytes
+1 session without places | 0 | 37835 | 908928
+32 sessions without places | 0 | 37959 | 911904
+1 session with an entry | 256 | 38843 | 932088
+32 sessions with one entry | 256 | 38967 | 935064
+32 sessions with an entry each | 8192 | 70432 | 1658232

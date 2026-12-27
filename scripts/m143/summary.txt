@@ -1,0 +1,60 @@
+== typed
+set | requests | different | direct: find | direct: sums | answered: show | find | sums | net gain (different)
+fallbacks | 49 | 37 | 0 | 49 | 48 | 48 | 49 | 1 (1)
+later | 14 | 10 | 0 | 14 | 11 | 11 | 14 | 3 (3)
+ada | 15 | 15 | 0 | 15 | 0 | 0 | 15 | 15 (15)
+ada by a guard | 15 | 15 | 15 | 15 | 4 | 15 | 15 | 0 (0)
+held | 80 | 80 | 0 | 80 | 21 | 21 | 80 | 59 (59)
+choice | 9 | 9 | 0 | 0 | 9 | 9 | 9 | 0 (0)
+other | 250 | 184 | 200 | 201 | 206 | 238 | 239 | 1 (1)
+new answer: Cleap/Tests/M115Tests.lean:158:spare.value: no
+new answer: Cleap/Bridge/M15Tests.lean:213:pinnedSum.value: no
+new answer: Cleap/Tests/M50ATests.lean:48:far.value: no
+new answer: Cleap/Tests/NegFindTests.lean:142:M9Client.partBare.value: no
+another reply: Cleap/Bridge/M6Tests.lean:168:twiceOnce.value: open -> no
+all 432: no wrong answer, none lost; every derivation replayed
+== judge
+143 requests, 2752 verdicts, all as the replay says
+  as found: accepted 143, refused 0
+  another result: accepted 0, refused 56
+  numbers + 1: accepted 0, refused 56
+  the first number + 1: accepted 0, refused 56
+  turned round: accepted 31, refused 25
+  one number left out: accepted 0, refused 56
+  all zero: accepted 6, refused 50
+  no last line: accepted 0, refused 87
+  another multiplier: accepted 0, refused 87
+  a negative multiplier: accepted 0, refused 87
+  a line says more: accepted 0, refused 87
+  another row: accepted 0, refused 87
+  rows turned round: accepted 0, refused 87
+  another value: accepted 0, refused 87
+  a name left out: accepted 0, refused 87
+  it ends at a row: accepted 0, refused 87
+  another request: accepted 18, refused 1472
+== time
+set | requests | way | median ms | 90% | most | sum s | sum of kilo-heartbeats
+fallbacks | 37 | show | 172 | 1011 | 5167 | 16.4 | 128020
+fallbacks | 37 | find | 177 | 1014 | 5277 | 16.7 | 130582
+fallbacks | 37 | sums | 107 | 139 | 160 | 4.1 | 18197
+fallbacks | 37 | find again | 186 | 1060 | 5211 | 16.8 | 130588
+later | 10 | show | 160 | 350 | 392 | 2.2 | 16446
+later | 10 | find | 166 | 357 | 402 | 2.3 | 17179
+later | 10 | sums | 114 | 129 | 226 | 1.2 | 6044
+later | 10 | find again | 169 | 370 | 408 | 2.3 | 17180
+held | 80 | show | 402 | 669 | 1871 | 37.0 | 279303
+held | 80 | find | 398 | 661 | 1778 | 37.0 | 282467
+held | 80 | sums | 130 | 151 | 167 | 10.2 | 42146
+held | 80 | find again | 403 | 684 | 1795 | 37.4 | 282473
+choice | 9 | show | 316 | 474 | 474 | 3.0 | 19508
+choice | 9 | find | 319 | 482 | 482 | 3.1 | 19788
+choice | 9 | sums | 327 | 503 | 503 | 3.2 | 20385
+choice | 9 | find again | 321 | 497 | 497 | 3.1 | 19788
+ada | 2 | show | 3836 | 3852 | 3852 | 7.7 | 75349
+ada | 2 | find | 4014 | 4177 | 4177 | 8.0 | 75613
+ada | 2 | sums | 1056 | 1120 | 1120 | 2.1 | 8939
+ada | 2 | find again | 4088 | 4338 | 4338 | 8.2 | 75610
+
+more than 100 ms above `find`, median of three (ms: show, find, sums, find again; heartbeats: find, sums)
+
+errors: Counter({('sums', False): 414, ('show', False): 408, ('find', False): 408, ('find again', False): 408, ('show', True): 6, ('find', True): 6, ('find again', True): 6})
