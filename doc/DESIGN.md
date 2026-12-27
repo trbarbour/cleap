@@ -241,7 +241,7 @@ Tested: `def logic := 1` and binders named `logic` still work, `@[logic, simp]` 
 - **Failure:** `failed`.
 - **Logic variables:** `let x : α := free` (Q3).
 - **Equality:** Lean's own `==`, lifted from the type's `BEq` instance, narrows by enumeration. `=:=` unifies without enumerating (D10).
-- **Sequencing:** `c &> x` gives `x` once the constraint `c` holds, as Curry's `&>`; examples write it `guard (c); x`.
+- **Sequencing:** `c &> x` gives `x` once the constraint `c` holds, as Curry's `&>`; examples write it `guard (c); x`. It binds more tightly than `<|>`, so `c &> x <|> y` means `(c &> x) <|> y`; the linter `linter.cleap.choiceScope` warns there, on by default (step LU5, Tim's choice of 27 December 2026).
 - **Operators stay local:** `=:=` and `&>` exist only inside `@[logic]` declarations. A command parser re-parses a declaration marked `logic` with the surface syntax opened, so another library's `=:=` keeps its meaning elsewhere (tested). Lean's scoped tokens can't do this, since they don't exist while the declaration that opens them is parsed.
 - **Checked preconditions:** `if h : p x then f x h else failed`, Lean's own dependent conditional, asks for the precondition of a tier 2 call to be decided on each ground alternative (D35).
 - **No plain declaration:** `@[logic] def d` declares the lifted `d.L` and a skeleton, but no `d`, so `#check d` fails.

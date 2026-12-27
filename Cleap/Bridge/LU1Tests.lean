@@ -220,8 +220,9 @@ The kernel checked the evidence, and no search. That the table's reply holds thi
 
 /-! ## Brackets around a choice
 
-`&>` binds more tightly than `<|>`. So without brackets the guard before the choice belongs to its first side alone. The graph's statement shows it. -/
+`&>` binds more tightly than `<|>`. So without brackets the guard before the choice belongs to its first side alone. Lean warns of it (`Cleap.Meta.Surface`, step LU5), and the graph's statement shows it. -/
 
+set_option linter.cleap.choiceScope false in
 @[logic] def loose : N :=
   let a : N := free
   atom!(2 ≤ a) &> (atom!(a ≤ 1) &> a) <|> (atom!(a ≤ 3) &> a)

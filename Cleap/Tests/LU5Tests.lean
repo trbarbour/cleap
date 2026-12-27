@@ -1,32 +1,22 @@
-import Cleap.Bridge.LU5Scope
 import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.GraphGenPair
 
 /-!
 # Cleap.Tests.LU5Tests: where a choice ends the guards before it, and that both repairs mean what the message says (step LU5)
 
-doc/reports/REPORT-LU5.md. `marked` reports the places of one definition as the linter in `scripts/lu5` does, and then elaborates it as it is. The pinned positions count lines from the line of the command.
+doc/reports/REPORT-LU5.md. The first half has the warning as every user gets it. In the second half it is switched off, and `guards_of` reports the guards alone. The pinned positions count lines from the line of the command.
 -/
 
 open Lean Elab Command
 open Cleap.Std (N)
-open Cleap.Bridge.LU5Scope
+open Cleap.Meta.ChoiceScope
 
 namespace Cleap.Tests.LU5Tests
-
-elab "marked " c:command : command => do
-  for b in boundaries c do logWarningAt b.token b.text
-  elabCommand c
-
-/-- The guards alone. The words around them are pinned once, for `loose`. -/
-elab "guards_of " c:command : command => do
-  for b in boundaries c do logInfoAt b.token m!"{listed (b.guards.map written)}"
-  elabCommand c
 
 /-! ## Step LU3's two queries: with the brackets that were meant, and without -/
 
 #guard_msgs (positions := true) in
-marked @[logic] def tight : N :=
+@[logic] def tight : N :=
   let need : N := free; let ma : N := free; let mb : N := free; let a : N := free; let b : N := free
   atom!(a ≤ ma) &> atom!(b ≤ mb) &> atom!(need ≤ a + b) &> ((atom!(1 ≤ a) &> b) <|> (atom!(4 ≤ b) &> b))
 
@@ -37,16 +27,18 @@ warning: these guards hold only for the alternative on the left of this `<|>`: `
 • If one of them is meant for the other alternatives too, open a bracket after it, and give an alternative with guards of its own brackets too: `g &> ((h &> x) <|> y)`.
 • If not, write brackets around each guarded alternative: `(g &> x) <|> y`.
 Either way this message goes away.
+
+Note: This linter can be disabled with `set_option linter.cleap.choiceScope false`
 -/
 #guard_msgs (positions := true) in
-marked @[logic] def loose : N :=
+@[logic] def loose : N :=
   let need : N := free; let ma : N := free; let mb : N := free; let a : N := free; let b : N := free
   atom!(a ≤ ma) &> atom!(b ≤ mb) &> atom!(need ≤ a + b) &> atom!(1 ≤ a) &> b <|> atom!(4 ≤ b) &> b
 
 /-! **The second repair is the same definition**, bracket for bracket. -/
 
 #guard_msgs (positions := true) in
-marked @[logic] def looseMeant : N :=
+@[logic] def looseMeant : N :=
   let need : N := free; let ma : N := free; let mb : N := free; let a : N := free; let b : N := free
   (atom!(a ≤ ma) &> atom!(b ≤ mb) &> atom!(need ≤ a + b) &> atom!(1 ≤ a) &> b) <|> (atom!(4 ≤ b) &> b)
 
@@ -54,7 +46,9 @@ example : LogicSkel.Cleap.Tests.LU5Tests.loose = LogicSkel.Cleap.Tests.LU5Tests.
 
 /-! **The first repair puts the guards on both alternatives**, as the graphs say: `b ≤ 2` stands before the choice, or only in its first part. -/
 
+set_option linter.cleap.choiceScope false in
 @[logic] def shared : N := let b : N := free; atom!(b ≤ 2) &> (atom!(1 ≤ b) &> b <|> atom!(4 ≤ b) &> b)
+set_option linter.cleap.choiceScope false in
 @[logic] def notShared : N := let b : N := free; atom!(b ≤ 2) &> atom!(1 ≤ b) &> b <|> atom!(4 ≤ b) &> b
 #guard_msgs (drop info) in
 #logic_graph shared
@@ -78,13 +72,53 @@ info: Cleap.Tests.LU5Tests.notShared.graph_iff (v : Source.Val Source.Ty.nat) :
 /-! ## Silent: brackets of either kind, and no guard before the choice -/
 
 #guard_msgs (positions := true) in
-marked @[logic] def quiet₁ (x y : N) : N := x <|> y
+@[logic] def quiet₁ (x y : N) : N := x <|> y
 #guard_msgs (positions := true) in
-marked @[logic] def quiet₂ (x y : N) : N := x <|> atom!(1 ≤ y) &> y
+@[logic] def quiet₂ (x y : N) : N := x <|> atom!(1 ≤ y) &> y
 #guard_msgs (positions := true) in
-marked @[logic] def quiet₃ (x y : N) : N := atom!(1 ≤ x) &> (x <|> y)
+@[logic] def quiet₃ (x y : N) : N := atom!(1 ≤ x) &> (x <|> y)
 #guard_msgs (positions := true) in
-marked @[logic] def quiet₄ (x y : N) : N := (atom!(1 ≤ x) &> x) <|> (atom!(1 ≤ y) &> y) <|> x
+@[logic] def quiet₄ (x y : N) : N := (atom!(1 ≤ x) &> x) <|> (atom!(1 ≤ y) &> y) <|> x
+
+/-! ## The switch, and a `mutual` block -/
+
+#guard_msgs (positions := true) in
+set_option linter.cleap.choiceScope false in
+@[logic] def off₁ (x y : N) : N := atom!(1 ≤ x) &> x <|> y
+#guard_msgs (positions := true) in
+set_option linter.all false in
+@[logic] def off₂ (x y : N) : N := atom!(1 ≤ x) &> x <|> y
+
+/--
+@ +4:44...47
+warning: this guard holds only for the alternative on the left of this `<|>`: `atom!(1 ≤ y)`
+`<|>` binds more loosely than `&>`, so `g &> x <|> y` means `(g &> x) <|> y`.
+• If it is meant for the other alternatives too, open a bracket after it, and give an alternative with guards of its own brackets too: `g &> ((h &> x) <|> y)`.
+• If not, write brackets around each guarded alternative: `(g &> x) <|> y`.
+Either way this message goes away.
+
+Note: This linter can be disabled with `set_option linter.cleap.choiceScope false`
+-/
+#guard_msgs (positions := true) in
+mutual
+@[logic] def left : N → N → N
+  | .zero, y => y
+  | .succ x, y => atom!(1 ≤ y) &> right x y <|> y
+@[logic] def right : N → N → N
+  | .zero, y => y
+  | .succ x, y => (atom!(1 ≤ y) &> left x y) <|> y
+end
+
+/-! ## The guards alone
+
+From here on the warning is off, and its words aren't repeated. -/
+
+set_option linter.cleap.choiceScope false
+
+/-- The guards of each place, and then the definition as it is. -/
+elab "guards_of " c:command : command => do
+  for b in boundaries ``Logic.Surface.ensureStx c do logInfoAt b.token m!"{listed (b.guards.map written)}"
+  elabCommand c
 
 /-! Without the inner brackets the alternatives of `shared` are a row like any other: `1 ≤ b` holds in the first one only. -/
 
@@ -95,7 +129,7 @@ info: `atom!(1 ≤ b)`
 #guard_msgs (positions := true) in
 guards_of @[logic] def sharedOnce (b : N) : N := atom!(b ≤ 2) &> (atom!(1 ≤ b) &> b <|> atom!(4 ≤ b) &> b)
 #guard_msgs (positions := true) in
-marked @[logic] def sharedBoth (b : N) : N := atom!(b ≤ 2) &> ((atom!(1 ≤ b) &> b) <|> (atom!(4 ≤ b) &> b))
+guards_of @[logic] def sharedBoth (b : N) : N := atom!(b ≤ 2) &> ((atom!(1 ≤ b) &> b) <|> (atom!(4 ≤ b) &> b))
 
 /-! ## Rows of three: one report, at the first place -/
 
@@ -185,6 +219,6 @@ guards_of @[logic] def many (x y : N) : N := atom!(1 ≤ x) &> atom!(2 ≤ x) &>
 /-! ## Ordinary Lean code -/
 
 #guard_msgs (positions := true) in
-marked def plain (x y : Option Nat) : Option Nat := x <|> y
+guards_of def plain (x y : Option Nat) : Option Nat := x <|> y
 
 end Cleap.Tests.LU5Tests
