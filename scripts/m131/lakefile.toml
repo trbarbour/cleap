@@ -1,0 +1,24 @@
+# Step M131 (doc/TASK-LEAN-AFTER-1017.md): step M103's proof, then step M115's mix, then the test, in the command, outside the build. PROTOCOL.md says how to use it.
+name = "M131Measure"
+defaultTargets = ["M131"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M33Measure"
+path = "../m33"
+
+[[require]]
+name = "M91Measure"
+path = "../m91"
+
+[[lean_lib]]
+name = "M131"
+roots = ["Composed"]
+
+[[require]]
+name = "M115Measure"
+path = "../m115"
