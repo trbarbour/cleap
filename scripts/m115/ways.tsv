@@ -195,12 +195,12 @@ Bridge.M9Client.chase() any	0	0	true	false
 Bridge.M9Client.under(5, 9) 2	2	0	true	true
 Bridge.M9Client.under(5, 9) 3	2	0	true	true
 Bridge.M9Client.upTo() 2	0	0	true	false
-Bridge.G4Tutorial.qa((0, 7)) (0, 7)	1	0	false	true
-Bridge.G4Tutorial.qa((2, 7)) (2, 8)	1	0	false	true
-Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	1	0	false	true
-Bridge.R1Tests.qt6((0, 7)) (0, 7)	1	0	false	true
-Bridge.R1Tests.qt6((2, 7)) (2, 8)	1	0	false	true
-Bridge.R1Tests.qt7((2, 7)) (2, 8)	1	0	false	true
+Bridge.G4Tutorial.qa((0, 7)) (0, 7)	2	0	false	true
+Bridge.G4Tutorial.qa((2, 7)) (2, 8)	2	0	false	true
+Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	1	1	false	true
+Bridge.R1Tests.qt6((0, 7)) (0, 7)	2	0	false	true
+Bridge.R1Tests.qt6((2, 7)) (2, 8)	2	0	false	true
+Bridge.R1Tests.qt7((2, 7)) (2, 8)	2	0	false	true
 Bridge.M1Client.bounded(⊥) any	0	1	false	false
 Bridge.M1Client.bounded(⊥) 0	0	1	false	false
 Bridge.M1Client.bounded(4) 4	1	0	true	true

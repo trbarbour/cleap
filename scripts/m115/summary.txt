@@ -1,4 +1,4 @@
-client requests: all numbers: 189, no input: 25, no number: 2
+client requests: all numbers: 188, no input: 25, no number: 2, some numbers: 1
 
 cases.tsv: 30 requests, 90 pairs
       136                140                985189       991641  two as successors, 3; any: has a result: 4, with a = 2 and b = 2 (a witness generated f

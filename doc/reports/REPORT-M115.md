@@ -4,7 +4,7 @@
 
 **Yes, the proof for written numbers can be mixed with the test, input by input.** With an unused input of 10^30 beside one that isn't written as a number, `#logic_neg_show` would answer in 0.14 s. Today it gives up after 2 s.
 
-**None of the project's 216 client requests needs it.** In 189 all inputs are numbers, 25 have no input, and in 2 the only input is an unknown. `q.input 2 (10 ^ 30)`, the usual way to write inputs, always writes numbers. So I advise against adopting it now.
+**None of the project's 216 client requests gains from it.** In 188 all inputs are numbers, 25 have no input, and in 2 the only input is an unknown. One mixes the two: the pair `(⊥, 7)`, in a test, and its number is small. `q.input 2 (10 ^ 30)`, the usual way to write inputs, always writes numbers. So I advise against adopting it now.
 
 A study: no table and no command changes.
 
@@ -59,7 +59,7 @@ I also tried the mixed way in place of M103's for every request, since one way w
 
 ## 4. If it is wanted later
 
-**Use it only where M103's proof isn't found**, one more line in `answerText`: `settle?`, then `mix?`, then the test. Then the 214 requests with only numbers or no input run exactly as today, and the two slower ones don't arise. Using it for everything would be more uniform, but costs those two.
+**Use it only where M103's proof isn't found**, one more line in `answerText`: `settle?`, then `mix?`, then the test. Then all requests but the six with a pair run exactly as today, and the two slower ones don't arise. Using it for everything would be more uniform, but costs those two.
 
 ## 5. Checks
 
@@ -75,4 +75,4 @@ I also tried the mixed way in place of M103's for every request, since one way w
 
 **Also in this change:** `REPORT-M103.md` said that no client request gets slower. It now names the two that do.
 
-**Open:** a real request that mixes the two forms.
+**Open:** a real request that mixes a large number with another form.
