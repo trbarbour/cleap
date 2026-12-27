@@ -1,0 +1,15 @@
+# Step M135, second part: misses inside `#logic_neg_find`, outside the build. `run.sh` says how to use it.
+name = "M135BMeasure"
+defaultTargets = ["Probe"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Probe"
