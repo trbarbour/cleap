@@ -129,22 +129,22 @@ def readsProof : List Nat → Expr → MetaM (Option Expr)
 
 /-- **A proof of `whole = some why` that counts no public number**, for the kernel to check. `whole` is the command's own refusal at `w`. Nothing for evidence that isn't a derivation, and where a number can't be read. -/
 def linkedProof (r : Asked) (w : Expr) (why : Refusal) : MetaM (Option Expr) := do
+  let w ← withTransparency .all (whnf w)
+  -- Which link there is comes first: without one the environment isn't read, since that can stop.
+  let guards := w.isAppOfArity ``Evidence.guards 1
+  unless guards || (r.point?.isSome && w.isAppOfArity ``Evidence.value 1) do return none
+  let D := w.appArg!
   let some ns ← M107Read.readNums readDepth r.ρ | return none
   let some h ← readsProof ns r.ρ | return none
-  let w ← withTransparency .all (whnf w)
   let hw ← mkEqRefl (← mkAppM ``Option.some #[toExpr why])
   let whole (thm : Name) (v? : Option Expr) (extra : Array Expr) : MetaM Expr := do
     let args := (← whnf (← inferType r.ρ)).getAppArgs
     let ty ← whnf (← inferType r.body)
     return mkAppN (mkConst thm) (#[args[0]!, r.ρ, toExpr ns, ty.getAppArgs[1]!, r.body] ++ v?.toArray ++ extra)
-  let D := w.appArg!
-  match r.point? with
-  | none =>
-    unless w.isAppOfArity ``Evidence.guards 1 do return none
-    return some (← whole ``linkAny none #[D, r.tbl, toExpr why, h, hw])
-  | some (v, _) =>
-    if w.isAppOfArity ``Evidence.guards 1 then return some (← whole ``linkGuards (some v) #[D, r.tbl, toExpr why, h, hw])
-    unless w.isAppOfArity ``Evidence.value 1 do return none
+  match r.point?, guards with
+  | none, _ => return some (← whole ``linkAny none #[D, r.tbl, toExpr why, h, hw])
+  | some (v, _), true => return some (← whole ``linkGuards (some v) #[D, r.tbl, toExpr why, h, hw])
+  | some (v, _), false =>
     let some m ← M107Read.readNum v | return none
     let hv ← match ← M107Read.numeral? readDepth v, m with
       | some _, some n => pure (mkApp (mkConst ``PairSound.num?_ofNat) (mkNatLit n))

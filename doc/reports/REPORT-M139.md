@@ -59,7 +59,7 @@ After a *rejection* nothing changes: the kernel has decided, and the reason is s
 - **The proof of the reason runs out** by itself, of depth and of heartbeats: undecided, never refused.
 - **Interruption** before the reading, before the proof, before the installation, and inside the reading and the proof. It is thrown on each time, and nothing is left, not even the lemma of an accepted check. The test says so if a request never came to its point.
 - **A retry.** In one environment: right evidence stops, wrong evidence is refused, right evidence is accepted at a larger depth. The installed theorem has the same type and the same proof as the one that `#logic_neg_confirm` installs.
-- **Requests about one value**, and evidence that isn't a derivation. For the latter there is no link, and `linked` asks as `whole` does.
+- **Requests about one value**, and evidence that isn't a derivation. For the latter there is no link, and `linked` asks as `whole` does. Codex's review of PR 1160 found that it read the public numbers first all the same, and stopped where one can't be read. Now it looks for the link first, and a test has that case. The measured requests all have a link, and their proofs are the same.
 
 An answer in the tests also counts the declarations and environment entries that are left. Only accepted evidence leaves any.
 

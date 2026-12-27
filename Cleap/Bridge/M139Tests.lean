@@ -125,6 +125,14 @@ whole, linked: refused, proved: 3 rows need a multiplier each, and there are 2
 #guard_msgs in
 #m139 (boxes% 1) by (.rule (.inl (.freeN 3 [0, 1]))) [check 1 200000]
 
+/- **Nor does evidence about one value, for a request about every value.** The refusal needs no public number, and so none is read: this one can't be. -/
+/--
+info: raw: refused, as read: it is about one value, and the request is about every value
+whole, linked: refused, proved: it is about one value, and the request is about every value
+-/
+#guard_msgs in
+#m139 (boxes% (slow 5001)) by (.value (by_ 1)) [check 1 200000]
+
 /-! ## The proof of the reason stops
 
 Undecided, and not refused. -/
