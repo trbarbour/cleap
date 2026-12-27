@@ -1,0 +1,8 @@
+# Step CA25L: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA25L/Controls.agda
+clients/CA25L/Direction.agda
+clients/CA25L/Draws.agda
+clients/CA25L/Enumerate.agda
+clients/CA25L/Right.agda
+clients/CA25L/Special.agda

@@ -563,10 +563,10 @@ def searchFrom (n : Nat) (gs : List Con) : Shared := searchLast points trials tr
 def shares (gs : List Con) : Bool := gs.any fun c => (pairs? c.cs).isSome
 
 /-- **The refutation by cases**, where the search finds one. One that is a single leaf is left to the rules for a
-clash and a cycle. -/
+clash and a cycle. The trials for numbers are left out, since they never give a refutation (`searchLast_refuted`). -/
 def refute? (n : Nat) (gs : List Con) : Option (List Step) :=
   if shares gs then
-    match searchFrom n gs with
+    match search gs points [List.replicate n 0] with
     | .refuted (.split i second :: ss) => some (.split i second :: ss)
     | _ => none
   else none
@@ -577,7 +577,7 @@ theorem refute?_ok {n : Nat} {gs : List Con} {ss : List Step} (h : refute? n gs 
   split at h
   · split at h
     · rename_i hs; cases h
-      exact search_refuted (searchLast_refuted.mp hs)
+      exact search_refuted hs
     · cases h
   · cases h
 
@@ -630,7 +630,8 @@ theorem settled_exact {n : Nat} {gs : List Con} (hn : ∀ c ∈ gs, c.cs.length 
         exact refutes_sound hr (eq_of_beq h) hn (searchLast_found hq)
       | undecided _ _ => rw [hq] at h; cases h
       | refuted st =>
-        rw [hq] at h h0
+        rw [hq] at h
+        rw [searchLast_refuted.mp hq] at h0
         cases st with
         | nil => cases h
         | cons s st =>

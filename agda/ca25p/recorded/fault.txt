@@ -1,0 +1,4 @@
+no decision is noted: 809 requests differ, first 'strns 1 1 99 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+the client gets the fuel of the whole: 541 requests differ, first 'slc0s 1 1 99 2' prints 'cut 4 4 2\n'; expected 'cut 0 0 0\n'
+the client gets the caller's decisions only: 1260 requests differ, first 'slr0s 1 1 99 2' prints 'cut 0 0 0\n'; expected 'cut 2 4 0\n'
+a cut before a pair is forgotten: 202 requests differ, first 'slc0s 1 1 0 2' prints 'exhausted 0 0 0\n'; expected 'cut 0 0 0\n'

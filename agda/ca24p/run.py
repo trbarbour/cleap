@@ -313,6 +313,8 @@ def users(root: Path, folder: str) -> list[str]:
 
 def migrate() -> None:
     """Applies each of the two diffs to a copy, and checks every module that is above CA19F's package."""
+    if (HERE / "clients" / "CA19F" / "Client.agda").exists():
+        fail("migration.patch is adopted here (doc/trace/CA19F.md); run this at 8ebafa77, the commit of step CA24P")
     for name, what in (("migration.patch", "a module beside the package"), ("in-place.patch", "the package itself changed")):
         with tempfile.TemporaryDirectory() as place:
             root = Path(place)

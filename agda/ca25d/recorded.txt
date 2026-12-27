@@ -1,0 +1,34 @@
+compared: 23952 requests, 1500 of them single blocks: both intervals, the status and the starts
+  stopped by fuel: 5134
+    one number by the store: 3394
+    one number by CA23F: 1286
+    the store's interval is the narrower one: 2253
+noticed: one solution for a contradiction, wrong at 928 blocks
+refused: 4 malformed requests
+what one request enters, for one block: starts of the solver (CA15A.Solve.store), lists of solutions asked for (CA19B.Told.solved), rows built, whole or
+in part (CA13H.Enumerate.extend), and steps along the store (CA13H.Store.meet). d: from the store, nothing paid. l: CA23F with all draws paid
+guards, engine, keys | answer | starts | lists | rows | steps
+no guard, d, 5 | 32 32 cut 1 | 1 | 0 | 0 | 0
+no guard, l, 5 | 32 32 | 1 | 1 | 31 | 0
+no guard, d, 9 | 512 512 cut 1 | 1 | 0 | 0 | 0
+no guard, l, 9 | 512 512 | 1 | 1 | 511 | 0
+no guard, d, 13 | 8192 8192 cut 1 | 1 | 0 | 0 | 0
+no guard, l, 13 | 8192 8192 | 1 | 1 | 8191 | 0
+no guard, d, 33 | 8589934592 8589934592 cut 1 | 1 | 0 | 0 | 0
+no guard, d, 65 | 36893488147419103232 36893488147419103232 cut 1 | 1 | 0 | 0 | 0
+a chain, d, 5 | 2 2 cut 1 | 1 | 0 | 0 | 10
+a chain, l, 5 | 2 2 | 1 | 1 | 9 | 10
+a chain, d, 9 | 2 2 cut 1 | 1 | 0 | 0 | 36
+a chain, l, 9 | 2 2 | 1 | 1 | 17 | 36
+a chain, d, 13 | 2 2 cut 1 | 1 | 0 | 0 | 78
+a chain, l, 13 | 2 2 | 1 | 1 | 25 | 78
+a chain, d, 33 | 2 2 cut 1 | 1 | 0 | 0 | 528
+a chain, d, 65 | 2 2 cut 1 | 1 | 0 | 0 | 2080
+an odd cycle, d, 5 | 0 0 cut 1 | 1 | 0 | 0 | 15
+an odd cycle, l, 5 | 0 0 | 1 | 1 | 0 | 15
+an odd cycle, d, 9 | 0 0 cut 1 | 1 | 0 | 0 | 45
+an odd cycle, l, 9 | 0 0 | 1 | 1 | 0 | 45
+an odd cycle, d, 13 | 0 0 cut 1 | 1 | 0 | 0 | 91
+an odd cycle, l, 13 | 0 0 | 1 | 1 | 0 | 91
+an odd cycle, d, 33 | 0 0 cut 1 | 1 | 0 | 0 | 561
+an odd cycle, d, 65 | 0 0 cut 1 | 1 | 0 | 0 | 2145

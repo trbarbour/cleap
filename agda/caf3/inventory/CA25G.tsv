@@ -1,0 +1,11 @@
+# Step CA25G. ../gate.py explains the kinds.
+driver	ca25g/Main.agda	--cubical-compatible	prints what CA25G.Program says of each line, for the comparison, the counts and the times
+library	ca25g/ca25g.agda-lib	name: cleap-agda-ca25g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25G/Client.agda	--safe --cubical-compatible
+core-root	clients/CA25G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25G/Marked.agda	--safe --cubical-compatible
+core-root	clients/CA25G/Once.agda	--safe --cubical-compatible
+support-root	clients/CA25G/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+core-root	clients/CA25G/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA25G/SameBlock.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25G/TwoLines.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

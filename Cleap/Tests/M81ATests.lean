@@ -19,10 +19,8 @@ open Cleap.Tests.M65Tests (rules four gap)
 namespace Cleap.Tests.M81ATests
 
 /-- Whether the kernel accepts this record: with evidence, or by one equation with the whole reply. The record is written with its constructor. -/
-def accepts (answer : Term) (isValue : Bool) (record : Term) (w : Option Evidence) : TermElabM Bool := do
-  let a ← elabTermAndSynthesize answer none
-  let args := (← instantiateMVars (← inferType a)).headBeta.getAppArgs
-  let asked : NegShow.Asked := { answer := a, isValue, query := args[4]!, table := args[5]!, request := args[6]! }
+def accepts (answer : Term) (record : Term) (w : Option Evidence) : TermElabM Bool := do
+  let asked ← NegShow.ask answer
   let shown ← asked.shown
   let lit ← elabTermAndSynthesize record (← inferType shown)
   let claim ← match w with
@@ -40,7 +38,7 @@ run_meta TermElabM.run' do
     ← `(⟨2, rules, [], .hasResult 4 [2, 2], .nothing, none⟩),
     ← `(⟨2, rules, [⟨.budget, 2, none⟩], .hasResult 5 [2, 2], .nothing, none⟩),
     ← `(⟨2, rules, [⟨.budget, 2, none⟩], .hasResult 4 [1, 3], .nothing, none⟩),
-    ← `(⟨2, rules, [⟨.budget, 2, none⟩], .hasResult 4 [2, 2], .cycle [], none⟩)].mapM fun r => do accepts (← `(four)) true r (some (.fractions []))}"
+    ← `(⟨2, rules, [⟨.budget, 2, none⟩], .hasResult 4 [2, 2], .cycle [], none⟩)].mapM fun r => do accepts (← `(four)) r (some (.fractions []))}"
 
 /-! A rule left out: with the whole reply only the right one is accepted, and a record that hides it is refused, whatever evidence comes with it. -/
 
@@ -49,9 +47,9 @@ run_meta TermElabM.run' do
 run_meta TermElabM.run' do
   let record (left : Term) : TermElabM Term := `(⟨2, [.inl .guardAtom, .inl .letFree, .inr .guardsClash], [⟨.budget, 2, none⟩],
     .noCertificate ⟨"libXVChecker", some [.inr .guardsClash]⟩, .why (.shared .spent 1801), $left⟩)
-  let whole ← [← `(some .freeN), ← `(some .fail), ← `(none)].mapM fun r => do accepts (← `(gap)) false (← record r) none
+  let whole ← [← `(some .freeN), ← `(some .fail), ← `(none)].mapM fun r => do accepts (← `(gap)) (← record r) none
   let hidden ← [Evidence.run, .fractions [], .fractions [(1, []), (1, []), (1, []), (1, []), (1, [0, 0, 0, 0])]].mapM fun w => do
-    accepts (← `(gap)) false (← record (← `(none))) (some w)
+    accepts (← `(gap)) (← record (← `(none))) (some w)
   logInfo m!"{whole}; {hidden}"
 
 /-! Evidence is looked for only where `leftOut?` looks at the rules: at most four private numbers and eight constraints. -/

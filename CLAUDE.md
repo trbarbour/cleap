@@ -1,12 +1,14 @@
 # Coordinating CLeaP
 
-**Current Agda assignments** · Use [CA24 and CAF11](doc/TASK-AGDA-CA24.md#dispatch)
-in place of the older Agda start lists below. Check existing owners first.
-CA24A–N and CAF11 use #863 independently. CA24O–S have separate landing
-conditions. Keep timings exclusive and stagger full checks.
-
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
-assigning work. One coordinator manages separate threads and worktrees for
+assigning work.
+
+**Latest Lean assignments after #976** · [Review](doc/REVIEW-LEAN-AFTER-976.md)
+and [briefs](doc/TASK-LEAN-AFTER-976.md#dispatch) supersede earlier Lean lists
+below. Fourteen studies start independently from #1005. Eight wait for named
+landings. Check local owners first.
+
+One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
 
 **Current Lean assignments** · [Review](doc/REVIEW-LEAN-AFTER-867.md) and
@@ -22,12 +24,10 @@ Seven wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Use the [Agda plan](doc/STREAMS.md#agda-after-ca22) and [CA23 briefs](doc/TASK-AGDA-CA23.md#dispatch).
-CA23A–N and CAF10 can start independently on #766. CA23O–S wait for
-their named landings. Preserve existing assignments including CA22P,
-the audit changes and CA11J change 11. Claude chooses concurrency after
-checking capacity and ownership. Stagger full checks and reserve exclusive
-timing slots.
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca26) and [CA27 briefs](doc/TASK-AGDA-CA27.md#dispatch).
+CA27A–N and CAF14 can start independently on #1005. CA27O–T wait for
+their named landings. Preserve existing owners, including CA26P/R/T.
+Claude chooses concurrency. Stagger full checks and reserve exclusive timing slots across streams.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.

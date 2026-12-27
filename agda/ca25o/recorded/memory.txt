@@ -1,0 +1,6 @@
+request | resident MiB, default flags | live MB, sampled | collections in that run
+glcs 40 200 39 1 | 17.6 | 5.58 | 134
+alcs 40 200 39 1 | 11.6 | 0.65 | 375
+Alcs 40 200 39 1 | 11.6 | 0.42 | 370
+olcs 40 200 39 1 | 11.6 | 0.62 | 377
+Olcs 40 200 39 1 | 11.6 | 0.42 | 372

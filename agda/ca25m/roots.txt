@@ -1,0 +1,9 @@
+# Step CA25M: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA25M/Client.agda
+clients/CA25M/Controls.agda
+clients/CA25M/Right.agda
+clients/CA25M/Updates.agda
+clients/CA25M/Work.agda
+# Executable support, imported by none of them and without Agda.Builtin.Strict: clients/CA25M/Program.agda
+# Outside both classes, since it does input and output: ca25m/Main.agda

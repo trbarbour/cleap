@@ -1,0 +1,10 @@
+# Step CA26F. ../gate.py explains the kinds.
+driver	ca26f/Main.agda	--cubical-compatible	CA26F.Program as a program; what ca26f/run.py compares, counts and times
+library	ca26f/ca26f.agda-lib	name: cleap-agda-ca26f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26F/Block.agda	--safe --cubical-compatible
+core-root	clients/CA26F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26F/Digits.agda	--safe --cubical-compatible
+core-root	clients/CA26F/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA26F/Program.agda	--safe --cubical-compatible	reads requests and prints winners by number, the number of each row or of every assignment, the count, the same from the filtered table and from the solver's list, and rows by CA22G's numbers; what ca26f/run.py compares, counts and times when compiled
+refused	test/refused/CA26F/BlockOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26F/DigitForEach.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

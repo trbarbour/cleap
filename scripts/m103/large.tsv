@@ -1,0 +1,108 @@
+LARGE	test	any	2	3	133765	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	3	138133	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	3	137830	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	3	138247	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	3	140915	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	3	139959	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	value	2	3	125752	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	3	125977	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	3	129042	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	3	128550	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	3	125784	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	3	127065	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	any	2	300	189369	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	300	137911	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	300	193299	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	300	135267	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	300	195795	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	300	141408	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	value	2	300	187933	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	300	130942	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	300	188192	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	300	126392	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	300	187458	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	300	130753	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	any	2	3000	777610	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	3000	140472	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	3000	757807	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	3000	139875	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	3000	776767	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	2	3000	140393	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	value	2	3000	747495	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	3000	126729	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	3000	760839	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	3000	127627	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	3000	742912	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	2	3000	125057	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	any	2	30000	1966704	maximum recursion depth has been reached
+LARGE	proof	any	2	30000	135809	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	30000	1951682	maximum recursion depth has been reached
+LARGE	proof	any	2	30000	135498	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	30000	1941656	maximum recursion depth has been reached
+LARGE	proof	any	2	30000	134812	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	value	2	30000	1951120	maximum recursion depth has been reached
+LARGE	proof	value	2	30000	125576	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	30000	1936042	maximum recursion depth has been reached
+LARGE	proof	value	2	30000	127454	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	30000	1973251	maximum recursion depth has been reached
+LARGE	proof	value	2	30000	127743	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	any	2	1000000000000000000000000000000	2019798	maximum recursion depth has been reached
+LARGE	proof	any	2	1000000000000000000000000000000	142322	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	1000000000000000000000000000000	2026404	maximum recursion depth has been reached
+LARGE	proof	any	2	1000000000000000000000000000000	140035	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	2	1000000000000000000000000000000	2014927	maximum recursion depth has been reached
+LARGE	proof	any	2	1000000000000000000000000000000	135887	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	value	2	1000000000000000000000000000000	2013190	maximum recursion depth has been reached
+LARGE	proof	value	2	1000000000000000000000000000000	128352	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	1000000000000000000000000000000	1992655	maximum recursion depth has been reached
+LARGE	proof	value	2	1000000000000000000000000000000	128977	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	2	1000000000000000000000000000000	1980872	maximum recursion depth has been reached
+LARGE	proof	value	2	1000000000000000000000000000000	127645	has a result: 4, with a = 2 and b = 2 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	any	300	3	277807	has a result: 600, with a = 300 and b = 300 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	300	3	228527	has a result: 600, with a = 300 and b = 300 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	300	3	266531	has a result: 600, with a = 300 and b = 300 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	300	3	225761	has a result: 600, with a = 300 and b = 300 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	300	3	266164	has a result: 600, with a = 300 and b = 300 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	300	3	225815	has a result: 600, with a = 300 and b = 300 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	value	300	3	419661	has a result: 600, with a = 300 and b = 300 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	300	3	409213	has a result: 600, with a = 300 and b = 300 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	300	3	422552	has a result: 600, with a = 300 and b = 300 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	300	3	412459	has a result: 600, with a = 300 and b = 300 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	value	300	3	426181	has a result: 600, with a = 300 and b = 300 (checked: every guard holds there, and the result is the requested value)
+LARGE	proof	value	300	3	399839	has a result: 600, with a = 300 and b = 300 (checked: every guard holds there, and the result is the requested value)
+LARGE	test	any	3000	3	1596143	has a result: 6000, with a = 3000 and b = 3000 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	3000	3	1158752	has a result: 6000, with a = 3000 and b = 3000 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	3000	3	1618740	has a result: 6000, with a = 3000 and b = 3000 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	3000	3	1171136	has a result: 6000, with a = 3000 and b = 3000 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	any	3000	3	1588588	has a result: 6000, with a = 3000 and b = 3000 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	proof	any	3000	3	1118898	has a result: 6000, with a = 3000 and b = 3000 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
+LARGE	test	value	3000	3	1726369	maximum recursion depth has been reached
+LARGE	proof	value	3000	3	1400024	maximum recursion depth has been reached
+LARGE	test	value	3000	3	1716649	maximum recursion depth has been reached
+LARGE	proof	value	3000	3	1413321	maximum recursion depth has been reached
+LARGE	test	value	3000	3	1708540	maximum recursion depth has been reached
+LARGE	proof	value	3000	3	1416050	maximum recursion depth has been reached
+LARGE	test	any	30000	3	1945425	maximum recursion depth has been reached
+LARGE	proof	any	30000	3	1035542	maximum recursion depth has been reached
+LARGE	test	any	30000	3	1958273	maximum recursion depth has been reached
+LARGE	proof	any	30000	3	597169	maximum recursion depth has been reached
+LARGE	test	any	30000	3	1958929	maximum recursion depth has been reached
+LARGE	proof	any	30000	3	626485	maximum recursion depth has been reached
+LARGE	test	value	30000	3	1102716	maximum recursion depth has been reached
+LARGE	proof	value	30000	3	1098295	maximum recursion depth has been reached
+LARGE	test	value	30000	3	1087289	maximum recursion depth has been reached
+LARGE	proof	value	30000	3	1104139	maximum recursion depth has been reached
+LARGE	test	value	30000	3	1077682	maximum recursion depth has been reached
+LARGE	proof	value	30000	3	1077039	maximum recursion depth has been reached
+LARGE	test	any	1000000000000000000000000000000	1000000000000000000000000000000	2014071	maximum recursion depth has been reached
+LARGE	proof	any	1000000000000000000000000000000	1000000000000000000000000000000	613784	maximum recursion depth has been reached
+LARGE	test	any	1000000000000000000000000000000	1000000000000000000000000000000	2006930	maximum recursion depth has been reached
+LARGE	proof	any	1000000000000000000000000000000	1000000000000000000000000000000	623526	maximum recursion depth has been reached
+LARGE	test	any	1000000000000000000000000000000	1000000000000000000000000000000	2025578	maximum recursion depth has been reached
+LARGE	proof	any	1000000000000000000000000000000	1000000000000000000000000000000	623581	maximum recursion depth has been reached
+LARGE	test	value	1000000000000000000000000000000	1000000000000000000000000000000	1104609	maximum recursion depth has been reached
+LARGE	proof	value	1000000000000000000000000000000	1000000000000000000000000000000	1117501	maximum recursion depth has been reached
+LARGE	test	value	1000000000000000000000000000000	1000000000000000000000000000000	1112996	maximum recursion depth has been reached
+LARGE	proof	value	1000000000000000000000000000000	1000000000000000000000000000000	1135949	maximum recursion depth has been reached
+LARGE	test	value	1000000000000000000000000000000	1000000000000000000000000000000	1114794	maximum recursion depth has been reached
+LARGE	proof	value	1000000000000000000000000000000	1000000000000000000000000000000	1103607	maximum recursion depth has been reached

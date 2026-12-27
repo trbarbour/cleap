@@ -1,0 +1,12 @@
+# Step CA25K. ../gate.py explains the kinds.
+core-root	clients/CA25K/Blind.agda	--safe --cubical-compatible
+core-root	clients/CA25K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25K/Costs.agda	--safe --cubical-compatible
+core-root	clients/CA25K/Monotone.agda	--safe --cubical-compatible
+core-root	clients/CA25K/Needed.agda	--safe --cubical-compatible
+core-root	clients/CA25K/Probing.agda	--safe --cubical-compatible
+core-root	clients/CA25K/Reading.agda	--safe --cubical-compatible
+core-root	clients/CA25K/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA25K/EqualAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25K/Halving.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25K/NoFirstLook.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

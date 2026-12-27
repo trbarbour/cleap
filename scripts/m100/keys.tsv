@@ -1,0 +1,13 @@
+narrow	narrow:2() 0
+wide	wide:1() any
+wide	wide:159() 3
+wide	wide:237() 3
+equalities	equalities:4() 0
+equalities	equalities:12() any
+equalities	equalities:16() 0
+equalities	equalities:58() any
+equalities	equalities:71() any
+equalities	equalities:74() 0
+equalities	equalities:363() 0
+neighbours	equalities:71-near() 0
+permuted	wide:1-rot() any
