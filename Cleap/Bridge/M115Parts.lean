@@ -4,7 +4,7 @@ import Cleap.Bridge.NegShow
 # Cleap.Bridge.M115Parts: a proof for the inputs that are written as numbers, a test for the rest (step M115, a study)
 
 doc/TASK-LEAN-AFTER-928.md, M115; doc/reports/REPORT-M115.md; doc/trace/M115.md. Step M103's proof takes the place of a reply's test for total inputs only where **every** input is written as a number. Here the two are
-mixed, input by input. **No table and no command uses this module.**
+mixed, input by input. **`#logic_neg_find` uses it** (`NegFind`, step LU4), no table and no other command does.
 
 * `Part v`, `Parts ρ`: how each part of a value or an environment is dealt with: proved, because it is written as a number, or tested. The type names the value, so no part can be left out unnoticed.
 * `Parts.test`: the test of the parts that aren't proved. `Parts.test_iff`: it holds exactly if every input is total.

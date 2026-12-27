@@ -5,7 +5,7 @@ import Cleap.Bridge.M115Parts
 # Cleap.Bridge.M137Cheap: whether the finder is asked, and its rows, without counting a number (step M137, a study)
 
 doc/TASK-LEAN-AFTER-1033.md, M137; doc/reports/REPORT-M137.md; doc/trace/M137.md. Step M39's test `eligible` first counts every input, twice, and then looks at the term. The rows count every number that a guard reads. Here the term
-comes first, and a number that is written as one is never counted. **No table and no command uses this module.**
+comes first, and a number that is written as one is never counted. **No table uses this module, and `#logic_neg_find` uses only `num?` and `num?_eq`.**
 
 * `shape`: what the test needs of the term. No input and no requested value is in its type.
 * `verdict`: the test, in the order of its cost: is one answer asked for, does the term fit, are the inputs total. A refusal says which of the three it was.
