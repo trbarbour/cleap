@@ -1,0 +1,3 @@
+# Step LU1 (the next test of doc/LEAN-OUTLOOK.md): a client for a week of two people.
+Cleap/Bridge/LU1Client.lean
+Cleap/Bridge/LU1Tests.lean
