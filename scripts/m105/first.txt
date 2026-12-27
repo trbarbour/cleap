@@ -1,0 +1,117 @@
+known: 43 streams that grow, 45 with edits
+fresh: 2000 streams that grow, 2000 with edits
+unit: 2000 streams that grow, 2000 with edits
+sparse: 2000 streams that grow, 2000 with edits
+difference: 1000 streams that grow, 1000 with edits
+
+== known, grow: 43 streams, 42 of them with ordinary replies only; {'moments': 135, 'gone fresh': 1, 'stops': 97, "fresh finds, last doesn't": 0, 'quiet': 42, 'gone all': 1, 'more all': 0, 'gone core': 1, 'more core': 0, 'gone after': 1, 'more after': 0, 'gone last': 1, 'more last': 0, 'fresh evidence with links': 1}
+  new evidence 1, rows named 2 of 4, one row only 0
+  ms: fresh 0.88, reuse 0.49, all 0.48, core 0.49, after 0.49, last 0.53
+  ms, ordinary replies only: fresh 0.87, reuse 0.48, all 0.48, core 0.48, after 0.48, last 0.52
+  streams slower than reuse, and the largest loss in ms: all 8 by 0.002, core 13 by 0.002, after 10 by 0.002
+
+== fresh, grow: 2000 streams, 1362 of them with ordinary replies only; {'moments': 8944, 'gone fresh': 2064, 'stops': 5582, "fresh finds, last doesn't": 0, 'quiet': 1362, 'gone all': 2138, 'more all': 74, 'gone core': 2138, 'more core': 74, 'gone after': 2138, 'more after': 74, 'gone last': 2973, 'more last': 909, 'fresh evidence with links': 101}
+  row: {'after gone': 1500, 'carried': 1500, 'carried by all': 1500, 'new run finds it': 1426, 'gone': 1500, 'ordinary again': 0}
+  new evidence 638, rows named 775 of 2107, one row only 510
+  ms: fresh 49.26, reuse 24.96, all 22.91, core 22.47, after 22.97, last 32.70
+  ms, ordinary replies only: fresh 41.79, reuse 19.87, all 19.42, core 19.19, after 19.19, last 26.95
+  streams slower than reuse, and the largest loss in ms: all 549 by 0.010, core 398 by 0.034, after 657 by 0.010
+
+== unit, grow: 2000 streams, 842 of them with ordinary replies only; {'moments': 8983, 'gone fresh': 3686, 'stops': 882, "fresh finds, last doesn't": 0, 'quiet': 842, 'gone all': 3703, 'more all': 17, 'gone core': 3703, 'more core': 17, 'gone after': 3703, 'more after': 17, 'gone last': 3793, 'more last': 107, 'fresh evidence with links': 383}
+  row: {'after gone': 2545, 'carried': 2545, 'carried by all': 2545, 'new run finds it': 2528, 'gone': 2545, 'ordinary again': 0}
+  new evidence 1158, rows named 1669 of 4065, one row only 712
+  ms: fresh 66.46, reuse 44.93, all 36.74, core 35.81, after 36.78, last 34.64
+  ms, ordinary replies only: fresh 38.91, reuse 23.95, all 23.65, core 23.36, after 23.51, last 19.93
+  streams slower than reuse, and the largest loss in ms: all 504 by 0.022, core 391 by 0.021, after 797 by 0.022
+
+== sparse, grow: 2000 streams, 723 of them with ordinary replies only; {'moments': 11977, 'gone fresh': 5030, 'stops': 732, "fresh finds, last doesn't": 0, 'gone all': 5064, 'more all': 34, 'gone core': 5064, 'more core': 34, 'gone after': 5064, 'more after': 34, 'gone last': 5176, 'more last': 146, 'fresh evidence with links': 497, 'quiet': 723}
+  row: {'after gone': 3787, 'carried': 3787, 'carried by all': 3787, 'new run finds it': 3753, 'gone': 3787, 'ordinary again': 0}
+  new evidence 1277, rows named 1947 of 5445, one row only 747
+  ms: fresh 173.58, reuse 117.99, all 90.52, core 89.16, after 89.66, last 69.16
+  ms, ordinary replies only: fresh 87.89, reuse 52.88, all 52.50, core 52.63, after 52.36, last 36.71
+  streams slower than reuse, and the largest loss in ms: all 512 by 0.039, core 449 by 0.033, after 685 by 0.028
+
+== difference, grow: 1000 streams, 525 of them with ordinary replies only; {'moments': 5968, 'gone fresh': 1478, 'stops': 0, "fresh finds, last doesn't": 0, 'gone all': 1478, 'more all': 0, 'gone core': 1478, 'more core': 0, 'gone after': 1478, 'more after': 0, 'gone last': 1478, 'more last': 0, 'fresh evidence with links': 452, 'quiet': 525}
+  row: {'after gone': 1003, 'carried': 1003, 'carried by all': 1003, 'new run finds it': 1003, 'gone': 1003, 'ordinary again': 0}
+  new evidence 475, rows named 1134 of 2551, one row only 0
+  ms: fresh 95.03, reuse 69.29, all 49.40, core 48.25, after 47.95, last 26.53
+  ms, ordinary replies only: fresh 47.04, reuse 30.54, all 30.50, core 30.20, after 29.92, last 15.82
+  streams slower than reuse, and the largest loss in ms: all 298 by 0.054, core 261 by 0.042, after 254 by 0.033
+
+== known, edit: 45 streams, 42 of them with ordinary replies only; {'moments': 360, 'gone fresh': 10, 'stops': 280, "fresh finds, last doesn't": 0, 'quiet': 42, 'gone all': 10, 'more all': 0, 'gone core': 10, 'more core': 0, 'gone after': 10, 'more after': 0, 'gone last': 18, 'more last': 8, 'fresh evidence with links': 2}
+  new: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  order: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  drop: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  factor: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  back: {'after gone': 2, 'carried': 2, 'carried by all': 2, 'new run finds it': 2, 'gone': 2, 'ordinary again': 0}
+  stronger: {'after gone': 1, 'carried': 1, 'carried by all': 1, 'new run finds it': 1, 'gone': 1, 'ordinary again': 0}
+  weaker: {'after gone': 1, 'carried': 0, 'carried by all': 0, 'new run finds it': 0, 'gone': 0, 'ordinary again': 1}
+  new evidence 3, rows named 8 of 11, one row only 0
+  ms: fresh 2.27, reuse 1.80, all 1.77, core 1.71, after 1.70, last 1.38
+  ms, ordinary replies only: fresh 2.06, reuse 1.62, all 1.63, core 1.57, after 1.57, last 1.29
+  streams slower than reuse, and the largest loss in ms: all 21 by 0.011, core 13 by 0.009, after 15 by 0.009
+
+== fresh, edit: 2000 streams, 1213 of them with ordinary replies only; {'moments': 16000, 'gone fresh': 5006, 'stops': 10152, "fresh finds, last doesn't": 0, 'quiet': 1213, 'gone all': 5084, 'more all': 78, 'gone core': 5093, 'more core': 87, 'gone after': 5093, 'more after': 87, 'gone last': 7555, 'more last': 2549, 'fresh evidence with links': 95}
+  new: {'after gone': 555, 'carried': 555, 'carried by all': 554, 'new run finds it': 537, 'gone': 555, 'ordinary again': 0}
+  stronger: {'after gone': 609, 'carried': 609, 'carried by all': 609, 'new run finds it': 599, 'gone': 609, 'ordinary again': 0}
+  weaker: {'after gone': 636, 'carried': 579, 'carried by all': 563, 'new run finds it': 593, 'gone': 603, 'ordinary again': 33}
+  order: {'after gone': 610, 'carried': 610, 'carried by all': 610, 'new run finds it': 605, 'gone': 610, 'ordinary again': 0}
+  factor: {'after gone': 624, 'carried': 624, 'carried by all': 623, 'new run finds it': 619, 'gone': 624, 'ordinary again': 0}
+  drop: {'after gone': 671, 'carried': 525, 'carried by all': 509, 'new run finds it': 532, 'gone': 535, 'ordinary again': 136}
+  back: {'after gone': 634, 'carried': 634, 'carried by all': 631, 'new run finds it': 598, 'gone': 634, 'ordinary again': 0}
+  new evidence 923, rows named 1113 of 5284, one row only 745
+  ms: fresh 151.81, reuse 117.10, all 147.42, core 121.78, after 130.71, last 147.68
+  ms, ordinary replies only: fresh 126.48, reuse 95.19, all 94.11, core 93.99, after 94.96, last 89.44
+  streams slower than reuse, and the largest loss in ms: all 1166 by 0.203, core 1121 by 0.048, after 1259 by 0.067
+
+== unit, edit: 2000 streams, 592 of them with ordinary replies only; {'moments': 16000, 'gone fresh': 9458, 'stops': 2051, "fresh finds, last doesn't": 9, 'quiet': 592, 'gone all': 9492, 'more all': 34, 'gone core': 9495, 'more core': 37, 'gone after': 9495, 'more after': 37, 'gone last': 9880, 'more last': 431, 'fresh evidence with links': 290}
+  stronger: {'after gone': 1106, 'carried': 1106, 'carried by all': 1106, 'new run finds it': 1100, 'gone': 1106, 'ordinary again': 0}
+  drop: {'after gone': 1257, 'carried': 995, 'carried by all': 889, 'new run finds it': 1068, 'gone': 1070, 'ordinary again': 187}
+  order: {'after gone': 1167, 'carried': 1167, 'carried by all': 1167, 'new run finds it': 1165, 'gone': 1167, 'ordinary again': 0}
+  new: {'after gone': 1063, 'carried': 1063, 'carried by all': 1063, 'new run finds it': 1055, 'gone': 1063, 'ordinary again': 0}
+  factor: {'after gone': 1167, 'carried': 1167, 'carried by all': 1167, 'new run finds it': 1164, 'gone': 1167, 'ordinary again': 0}
+  weaker: {'after gone': 1194, 'carried': 994, 'carried by all': 908, 'new run finds it': 1099, 'gone': 1101, 'ordinary again': 93}
+  back: {'after gone': 1190, 'carried': 1190, 'carried by all': 1189, 'new run finds it': 1176, 'gone': 1190, 'ordinary again': 0}
+  new evidence 1631, rows named 2407 of 9345, one row only 971
+  ms: fresh 175.08, reuse 135.30, all 168.98, core 128.11, after 139.84, last 154.98
+  ms, ordinary replies only: fresh 91.58, reuse 62.64, all 60.81, core 61.05, after 62.49, last 45.20
+  streams slower than reuse, and the largest loss in ms: all 1231 by 0.186, core 1127 by 0.099, after 1278 by 0.098
+
+== sparse, edit: 2000 streams, 525 of them with ordinary replies only; {'moments': 16000, 'gone fresh': 10268, 'stops': 1451, 'gone all': 10290, 'more all': 22, 'gone core': 10294, 'more core': 26, 'gone after': 10294, 'more after': 26, 'gone last': 10626, 'more last': 361, "fresh finds, last doesn't": 3, 'fresh evidence with links': 259, 'quiet': 525}
+  order: {'after gone': 1271, 'carried': 1271, 'carried by all': 1271, 'new run finds it': 1269, 'gone': 1271, 'ordinary again': 0}
+  factor: {'after gone': 1279, 'carried': 1279, 'carried by all': 1278, 'new run finds it': 1277, 'gone': 1279, 'ordinary again': 0}
+  weaker: {'after gone': 1292, 'carried': 1106, 'carried by all': 942, 'new run finds it': 1216, 'gone': 1216, 'ordinary again': 76}
+  new: {'after gone': 1187, 'carried': 1187, 'carried by all': 1187, 'new run finds it': 1183, 'gone': 1187, 'ordinary again': 0}
+  stronger: {'after gone': 1227, 'carried': 1227, 'carried by all': 1226, 'new run finds it': 1225, 'gone': 1227, 'ordinary again': 0}
+  drop: {'after gone': 1331, 'carried': 1113, 'carried by all': 934, 'new run finds it': 1174, 'gone': 1175, 'ordinary again': 156}
+  back: {'after gone': 1281, 'carried': 1281, 'carried by all': 1280, 'new run finds it': 1266, 'gone': 1281, 'ordinary again': 0}
+  new evidence 1658, rows named 2559 of 11998, one row only 962
+  ms: fresh 290.56, reuse 231.94, all 299.70, core 208.33, after 223.81, last 253.35
+  ms, ordinary replies only: fresh 136.01, reuse 93.31, all 92.10, core 93.07, after 93.52, last 54.24
+  streams slower than reuse, and the largest loss in ms: all 1361 by 0.322, core 1218 by 0.105, after 1240 by 0.119
+
+== difference, edit: 1000 streams, 369 of them with ordinary replies only; {'moments': 8000, 'gone fresh': 3998, 'stops': 0, 'gone all': 3998, 'more all': 0, 'gone core': 3998, 'more core': 0, 'gone after': 3998, 'more after': 0, 'gone last': 3998, 'more last': 0, "fresh finds, last doesn't": 0, 'quiet': 369, 'fresh evidence with links': 275}
+  order: {'after gone': 482, 'carried': 482, 'carried by all': 482, 'new run finds it': 482, 'gone': 482, 'ordinary again': 0}
+  drop: {'after gone': 544, 'carried': 386, 'carried by all': 114, 'new run finds it': 432, 'gone': 432, 'ordinary again': 112}
+  new: {'after gone': 424, 'carried': 424, 'carried by all': 424, 'new run finds it': 424, 'gone': 424, 'ordinary again': 0}
+  weaker: {'after gone': 508, 'carried': 370, 'carried by all': 126, 'new run finds it': 472, 'gone': 472, 'ordinary again': 36}
+  factor: {'after gone': 484, 'carried': 484, 'carried by all': 484, 'new run finds it': 484, 'gone': 484, 'ordinary again': 0}
+  stronger: {'after gone': 469, 'carried': 469, 'carried by all': 469, 'new run finds it': 469, 'gone': 469, 'ordinary again': 0}
+  back: {'after gone': 485, 'carried': 485, 'carried by all': 485, 'new run finds it': 485, 'gone': 485, 'ordinary again': 0}
+  new evidence 750, rows named 1789 of 5584, one row only 0
+  ms: fresh 300.84, reuse 253.44, all 232.42, core 187.27, after 184.01, last 134.97
+  ms, ordinary replies only: fresh 116.21, reuse 82.90, all 83.24, core 83.99, after 84.10, last 32.18
+  streams slower than reuse, and the largest loss in ms: all 414 by 0.132, core 292 by 0.089, after 296 by 0.082
+
+grow, core against reuse: 0.98, 0.90, 0.80, 0.76, 0.70
+grow, core against all: 1.00, 0.98, 0.97, 0.98, 0.98
+grow, all against reuse: 0.98, 0.92, 0.82, 0.77, 0.71
+grow, core against after: 1.00, 0.98, 0.97, 0.99, 1.01
+grow, core against fresh: 0.55, 0.46, 0.54, 0.51, 0.51
+grow, core against last: 0.92, 0.69, 1.03, 1.29, 1.82
+edit, core against reuse: 0.95, 1.04, 0.95, 0.90, 0.74
+edit, core against all: 0.97, 0.83, 0.76, 0.70, 0.81
+edit, all against reuse: 0.99, 1.26, 1.25, 1.29, 0.92
+edit, core against after: 1.01, 0.93, 0.92, 0.93, 1.02
+edit, core against fresh: 0.76, 0.80, 0.73, 0.72, 0.62
+edit, core against last: 1.25, 0.82, 0.83, 0.82, 1.39
