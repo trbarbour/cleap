@@ -1,0 +1,9 @@
+# Step CA30P. ../gate.py explains the kinds.
+driver	ca30p/Main.agda	--cubical-compatible	CA30P.Program as a program; what ca30p/run.py compares, counts and times
+library	ca30p/ca30p.agda-lib	name: cleap-agda-ca30p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA30P/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA30P/Shared.agda	--safe --cubical-compatible
+support-root	clients/CA30P/Program.agda	--safe --cubical-compatible	the reader of requests and the printed answers; the verified core doesn't import it
+refused	test/refused/CA30P/Parted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30P/Tied.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
