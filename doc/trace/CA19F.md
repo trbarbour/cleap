@@ -47,3 +47,18 @@ Source: `doc/TASK-AGDA-CA19.md`, CA19F (PR 653). Starting commit `c353322ba229bb
 ## Left open
 
 Keys of the numbers that are read, only. A certificate for the source of a new query. Other shapes of tests. Time and memory.
+
+## Later: the faster route behind the interface (26 December)
+
+Tim adopted step CA24P's migration (PR 911, `agda/ca24p/migration.patch`), with CA19F's own keys for the solver. The shorter list of keys isn't part of it.
+
+| Requirement | Met by | Verified by |
+| --- | --- | --- |
+| CA23Q's route for the user of a package | `Client`, with the names and types of `Package` | `ClientRight.same-quick`, `same-outcome`: the values are those of `Package`, for every offer |
+| The theorems for the user stay | `ClientRight.answers-right`, `told-right`, `outcome-right` | The names and types of `Right`; `Controls` uses them, and none of its cases changed |
+| Old and new imports side by side, with a proof client | `Both`: one program and its proof, written once over what a user can import, for `Package` with `Right` and for `Client` with `ClientRight` | It passes for both; `same-for-user`; four closed cases with each import |
+| The later steps stay as they are | `Package` keeps its functions | Every module of CA20F to CA24P passes unchanged |
+
+`Client` and `ClientRight` are in the verified core, without builtins beyond the list. `Both` is there to notice a change of type in either module, and a user needn't import it.
+
+**A dependency to maintain.** `Client` imports `CA24P.Package`, and `ClientRight` imports `CA24P.Right`. Through them the interface rests on modules of CA20F, CA21L, CA22L, CA22O and CA23Q, and on nothing else that is later than CA19F (from the audit of `ca19f/roots.txt`: 9 roots, 101 modules, all in the core). These modules are no longer only studies: a change to one of them is a change to the interface, and must keep `ClientRight`. The import goes one way. `Package` and `Right` import neither `Client` nor any later step, so the steps built on them see no cycle. Moving the route to a place of its own would be a separate change. `run.py migrate` of CA24P now says where to run it.

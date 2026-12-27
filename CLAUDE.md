@@ -1,15 +1,11 @@
 # Coordinating CLeaP
-**Agda after CA25** · [CA26 and CAF13](doc/TASK-AGDA-CA26.md#dispatch)
-supersede every CA24 and CA25 start list in these instructions and STREAMS.
-Fifteen studies start independently on #920. CA26O–T need named landings.
-Check ownership and capacity first. Keep #958 with its owner.
 
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
 
-**Latest Lean assignments after #928** · [Review](doc/REVIEW-LEAN-AFTER-928.md)
-and [briefs](doc/TASK-LEAN-AFTER-928.md#dispatch) supersede earlier Lean lists
-below. Fourteen studies start independently from #920. Eight wait for named
+**Latest Lean assignments after #976** · [Review](doc/REVIEW-LEAN-AFTER-976.md)
+and [briefs](doc/TASK-LEAN-AFTER-976.md#dispatch) supersede earlier Lean lists
+below. Fourteen studies start independently from #1005. Eight wait for named
 landings. Check local owners first.
 
 One coordinator manages separate threads and worktrees for
@@ -28,10 +24,10 @@ Seven wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Use the [Agda plan](doc/STREAMS.md#agda-after-ca24) and [CA25 briefs](doc/TASK-AGDA-CA25.md#dispatch).
-CA25A–N and CAF12 can start independently on #926. CA25O–T wait for
-their named landings. Check existing owners first. Claude chooses concurrency.
-Stagger full checks and reserve exclusive timing slots across streams.
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca26) and [CA27 briefs](doc/TASK-AGDA-CA27.md#dispatch).
+CA27A–N and CAF14 can start independently on #1005. CA27O–T wait for
+their named landings. Preserve existing owners, including CA26P/R/T.
+Claude chooses concurrency. Stagger full checks and reserve exclusive timing slots across streams.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
 settles the CU1 overlap. No separate CU implementation is assigned.
