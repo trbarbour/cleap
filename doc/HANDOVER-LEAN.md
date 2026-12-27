@@ -1,6 +1,19 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1033
+
+[Review](REVIEW-LEAN-AFTER-1033.md) · [Eighteen briefs](TASK-LEAN-AFTER-1033.md#dispatch) · [Main at #1143](https://github.com/trbarbour/cleap/tree/b19ded70933e805712f383c5b68402905aaaf960)
+
+**Start here.** The #1017 and #1033 assignments now have results on main, including M123 in #1050. #1041 landed. The new independent starts are LU3, M134–142 and REP109–116. Prioritise LU3, M134–137, REP109 and REP114. Check local ownership. Claude schedules and integrates.
+
+- **For Tim.** Recommend an opt-in `#logic_neg_find` using M113's bounded descendant of M30 first. LU2 settled 286/299 against 254, with 42.4 s against 165.7 s summed medians. Preserve table reporting in `#logic_neg_show` and [M48](DECISION-M48.md) in confirmation. A direct proof can settle a table-open query. Test eligible misses, cancellation, display fidelity, scope and total work. No public finder approved yet.
+- **Diagnostics.** #1050 landed the narrow M107 reader. Tim approved the M116 stopped-check wording. [#1140](https://github.com/trbarbour/cleap/pull/1140) was open at inspection. Recommend its additional rejection-without-readable-reason wording separately. Where checking stopped, prefer independent replay of a recovered reason or an undecided outcome. Keep the 400-line timing miss visible.
+- **Search.** Extract support early for edited M53 streams. Retain compact evidence if proof is routinely needed. Keep [M103](DECISION-M103.md) and the existing timing policy. M131 confirmed 208/6/2 routes. No adoption of mixed testing.
+- **Proofs.** REP89 and REP90 give 6,398–6,433 fixed orders at seven fields. REP100 isolates two surplus cases. Start with the length-three implication in the review. REP102 gives 54 for a known four-field environment. General adaptive bounds remain 17–57. REP108 relates exact and justified counts only within its fragment and hypotheses.
+
 ## Current checkpoint after #1017
+
+Historical checkpoint. The current dispatch is after #1033.
 
 [Review](REVIEW-LEAN-AFTER-1017.md) · [Twelve additional briefs](TASK-LEAN-AFTER-1017.md#dispatch) · [Main at #1021](https://github.com/trbarbour/cleap/tree/6e98e1c3dd945540de99df884d82dddcf21c889b)
 
@@ -45,7 +58,7 @@ Historical snapshot. The checkpoint after #976 supersedes this section.
 
 ## First user session
 
-[Getting started](GETTING-STARTED.md) · [Tutorial](TUTORIAL.md) · [Assessment and outlook](LEAN-OUTLOOK.md). Keep the M2 and M9 exercises aligned with the commands and their expected messages. For a first external pilot, measure what a user must change outside a small scheduling problem. This suggestion leaves current assignments and adoption decisions in place.
+[Getting started](GETTING-STARTED.md) · [Tutorial](TUTORIAL.md) · [Assessment and outlook](LEAN-OUTLOOK.md). Keep the M2 and M9 exercises aligned with the commands and their expected messages. [LU1](reports/REPORT-LU1.md) and [LU2](reports/REPORT-LU2.md) exercise a weekly plan. LU3 extends the pilot. Keep actual external user experience distinct from internal trials.
 
 ## Standing review instructions
 
