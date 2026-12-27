@@ -15,8 +15,8 @@
 # on a machine of its own, those that its matrix lists, but for `roots`, which the jobs `agda-roots` and `agda-verdict` do on
 # three (they must be PARTS: scripts/change_routes.py), and nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
-STUDIES=(studies1 studies2 studies3)     # these share the studies, one directory for each step
-PARTS=(modules studies1 studies2 studies3 clients generator collision routes roots)
+STUDIES=(studies1 studies2 studies3 studies4 studies5)     # these share the studies, one directory for each step
+PARTS=(modules studies1 studies2 studies3 studies4 studies5 clients generator collision routes roots)
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
 # Part `roots`: the audit of the study in two classes, verified core and executable support, and of its inventory (step
@@ -68,7 +68,7 @@ agda_files() { find "$1" -type f \( -name '*.agda' -o -name '*.lagda' -o -name '
 # would check it again each time. That they are in force is shown by test/refused/Postulate.agda.
 grep -qx 'flags: --safe -W error' cleap-agda.agda-lib || fail "cleap-agda.agda-lib must have the line 'flags: --safe -W error'"
 
-# Parts `modules` and `studies1` to `studies3`: every module and client is accepted, and what must be refused is. Each starts
+# Parts `modules` and `studies1` to `studies5`: every module and client is accepted, and what must be refused is. Each starts
 # from the checked sources and takes some of the groups below; `modules` also checks what the sources import.
 # The source meaning is a second opinion on the runtime only while it doesn't use it, directly or through another module
 # (steps CA2 and CA3; L15). Agda itself says what a file imports, however far away. independent <root>: prints the path
@@ -268,6 +268,16 @@ studies3() {
   check_groups studies3
 }
 
+studies4() {
+  check_sources
+  check_groups studies4
+}
+
+studies5() {
+  check_sources
+  check_groups studies5
+}
+
 # A fault inside the generator: in `liftArgs`, all arguments of a call get one supply. Replaying the generator accepts
 # every declaration (step CA4A). SharedSupply.agda, refused above, must be accepted now: it proves that the statement for
 # two programs is false. And the first proof in Reuse.agda to be refused must be the one that needs two supplies.
@@ -413,13 +423,12 @@ routes() {
 
 # `modules` and the studies come first and one after another: a fault in a module is then reported by its own name, and the
 # sources are checked once. The others run at the same time. Each runs as a command of its own, since bash doesn't stop at a failure inside a function that `||` follows.
-if wants modules; then modules; fi
-if wants studies1; then studies1; fi
-if wants studies2; then studies2; fi
-if wants studies3; then studies3; fi
+for part in modules "${STUDIES[@]}"; do
+  if wants "$part"; then "$part"; fi
+done
 running=()
 for part in "${PARTS[@]}"; do
-  case $part in modules|studies1|studies2|studies3) continue;; esac
+  case " modules ${STUDIES[*]} " in *" $part "*) continue;; esac
   if wants "$part"; then "$part" & running+=("$!"); fi
 done
 failed=0

@@ -1,0 +1,34 @@
+ok      the script as it is: the model's dealing, 1714 files
+ok      the script as it is: each file exactly once: 70 + 545 + 543 + 556
+ok      the script as it is: the order of its groups is the model's
+ok      the script with 3 names in STUDIES: the model's dealing, 1714 files
+ok      the script with 3 names in STUDIES: each file exactly once: 70 + 545 + 543 + 556
+ok      the script with 3 names in STUDIES: the order of its groups is the model's
+ok      the script with 5 names in STUDIES: the model's dealing, 1714 files
+ok      the script with 5 names in STUDIES: each file exactly once: 70 + 344 + 338 + 326 + 315 + 321
+ok      the script with 5 names in STUDIES: the order of its groups is the model's
+ok      run 51997930568, studies3: GitHub's job took the model's 50 groups, in its order
+ok      run 51997930568, studies2: GitHub's job took the model's 50 groups, in its order
+ok      run 51997930568, studies1: GitHub's job took the model's 50 groups, in its order
+ok      run 52002584409, studies3: GitHub's job took the model's 50 groups, in its order
+ok      run 52002584409, studies2: GitHub's job took the model's 51 groups, in its order
+ok      run 52002584409, studies1: GitHub's job took the model's 51 groups, in its order
+ok      run 52006137250, studies3: GitHub's job took the model's 53 groups, in its order
+ok      run 52006137250, studies1: GitHub's job took the model's 54 groups, in its order
+ok      run 52006137250, studies2: GitHub's job took the model's 53 groups, in its order
+ok      run 52014509749, studies2: GitHub's job took the model's 54 groups, in its order
+ok      run 52014509749, studies3: GitHub's job took the model's 53 groups, in its order
+ok      run 52014509749, studies1: GitHub's job took the model's 54 groups, in its order
+ok      run 52021100409, studies3: GitHub's job took the model's 56 groups, in its order
+ok      run 52021100409, studies1: GitHub's job took the model's 56 groups, in its order
+ok      run 52021100409, studies2: GitHub's job took the model's 56 groups, in its order
+ok      run 52022411147, studies2: GitHub's job took the model's 56 groups, in its order
+ok      run 52022411147, studies1: GitHub's job took the model's 56 groups, in its order
+ok      run 52022411147, studies3: GitHub's job took the model's 56 groups, in its order
+ok      run 52026704817, studies1: GitHub's job took the model's 57 groups, in its order
+ok      run 52026704817, studies3: GitHub's job took the model's 56 groups, in its order
+ok      run 52026704817, studies2: GitHub's job took the model's 56 groups, in its order
+ok      run 52035348908, studies2: GitHub's job took the model's 58 groups, in its order
+ok      run 52035348908, studies3: GitHub's job took the model's 58 groups, in its order
+ok      run 52035348908, studies1: GitHub's job took the model's 59 groups, in its order
+33 of 33 as expected

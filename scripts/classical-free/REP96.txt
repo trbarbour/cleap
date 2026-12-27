@@ -1,0 +1,3 @@
+# Step REP96 (doc/TASK-LEAN-AFTER-976.md): when an exact count of the searched term is that of the text, an experiment.
+Cleap/Bridge/REP96Exact.lean
+Cleap/Tests/REP96Client.lean

@@ -1,0 +1,148 @@
+keys,decisions,engine,round,milliseconds
+8 keys in groups,open,s,0,32.00055799993606
+8 keys in groups,open,t,0,103.0857499999911
+one key,open,t,0,1101.0335539999687
+8 keys in turns,open,s,0,42.35501900006966
+24 keys in turns,open,s,0,21.35228699989966
+8 keys in groups,key 0 decided,t,0,103.92704500009131
+all keys different,key 0 decided,s,0,23.462556999902517
+nothing,-,-,0,3.899144999877535
+all keys different,open,s,0,22.82679199993254
+all keys different,key 0 decided,t,0,25.77330099984465
+all keys different,open,t,0,26.064158000053794
+8 keys in turns,open,t,0,105.83949400006532
+one key,key 0 decided,t,0,1074.8742099999617
+one key,key 0 decided,s,0,40.97799199985275
+8 keys in turns,key 0 decided,t,0,131.8250709998665
+24 keys in turns,key 0 decided,s,0,22.44110800006638
+one key,open,s,0,24.950960000069244
+8 keys in groups,key 0 decided,s,0,32.04997800003184
+24 keys in turns,open,t,0,28.496721999999863
+24 keys in turns,key 0 decided,t,0,30.501843999900302
+8 keys in turns,key 0 decided,s,0,25.85586800000783
+all keys different,open,s,1,22.756728999866027
+24 keys in turns,key 0 decided,s,1,21.960593000130757
+one key,key 0 decided,s,1,23.785803000009764
+8 keys in turns,open,s,1,25.568778999968345
+one key,key 0 decided,t,1,1066.3480000000618
+8 keys in groups,key 0 decided,t,1,162.80476300016744
+8 keys in groups,open,s,1,31.91487899994172
+all keys different,key 0 decided,t,1,26.328023999894867
+8 keys in groups,open,t,1,102.03614300007757
+8 keys in turns,key 0 decided,s,1,26.350821000050928
+all keys different,key 0 decided,s,1,23.065141999950356
+24 keys in turns,open,s,1,21.87837499991474
+one key,open,t,1,1058.3230899999307
+8 keys in groups,key 0 decided,s,1,31.367519000014
+one key,open,s,1,24.973833999865747
+8 keys in turns,open,t,1,107.3270679999041
+all keys different,open,t,1,26.86185699985799
+8 keys in turns,key 0 decided,t,1,110.79912900004274
+24 keys in turns,key 0 decided,t,1,29.172313999879407
+24 keys in turns,open,t,1,28.161423000028662
+nothing,-,-,1,4.336553000030108
+one key,open,t,2,1070.1900180001758
+one key,key 0 decided,s,2,23.953783000024487
+24 keys in turns,key 0 decided,t,2,29.415089999929478
+8 keys in turns,key 0 decided,t,2,108.10536899998624
+all keys different,open,t,2,24.93184900004053
+8 keys in turns,open,t,2,104.79890400006298
+all keys different,open,s,2,22.50660100003188
+8 keys in groups,key 0 decided,t,2,102.96296599995003
+one key,key 0 decided,t,2,1083.2567960001143
+8 keys in groups,open,t,2,102.33714700007113
+one key,open,s,2,25.171173999979146
+24 keys in turns,open,t,2,29.323280000198793
+24 keys in turns,key 0 decided,s,2,21.870499999977255
+all keys different,key 0 decided,s,2,23.545599000044604
+24 keys in turns,open,s,2,21.928731999878437
+8 keys in groups,open,s,2,32.27199999992081
+8 keys in groups,key 0 decided,s,2,33.97462499992798
+8 keys in turns,open,s,2,26.86857899993811
+all keys different,key 0 decided,t,2,27.263309000090885
+nothing,-,-,2,3.8647829999263195
+8 keys in turns,key 0 decided,s,2,25.824681000131022
+all keys different,key 0 decided,t,3,26.538955999967584
+24 keys in turns,key 0 decided,s,3,22.16752300000735
+24 keys in turns,open,t,3,28.629531999968094
+all keys different,open,s,3,22.67911100011588
+8 keys in turns,key 0 decided,t,3,108.99717300003431
+8 keys in groups,key 0 decided,t,3,106.25675799997225
+8 keys in turns,key 0 decided,s,3,26.509934000159774
+8 keys in turns,open,t,3,107.41151899992474
+one key,open,t,3,1089.114847000019
+8 keys in groups,open,t,3,102.77339999993274
+one key,open,s,3,25.286613999924157
+nothing,-,-,3,4.385992999914379
+24 keys in turns,key 0 decided,t,3,29.239219999908528
+one key,key 0 decided,t,3,1082.2399690000566
+8 keys in groups,open,s,3,32.60017799993875
+all keys different,open,t,3,26.2144379998972
+24 keys in turns,open,s,3,22.83849599984933
+8 keys in turns,open,s,3,25.898142999949414
+all keys different,key 0 decided,s,3,24.582945000020118
+8 keys in groups,key 0 decided,s,3,32.189045999984955
+one key,key 0 decided,s,3,23.626951000096597
+all keys different,key 0 decided,t,4,36.61608399988836
+8 keys in turns,open,t,4,114.90990899983444
+one key,key 0 decided,t,4,1102.942831999826
+8 keys in groups,open,s,4,32.118731000082335
+8 keys in groups,key 0 decided,t,4,105.40875099991354
+all keys different,open,s,4,23.63299399985408
+one key,open,t,4,1086.9221220000327
+8 keys in groups,key 0 decided,s,4,52.21084599997994
+one key,open,s,4,43.14908700007436
+all keys different,key 0 decided,s,4,31.327543999850604
+8 keys in turns,open,s,4,30.628995999904873
+24 keys in turns,open,s,4,43.58503000003111
+24 keys in turns,open,t,4,54.32386500001485
+24 keys in turns,key 0 decided,s,4,23.472605999813823
+24 keys in turns,key 0 decided,t,4,32.80851099998472
+8 keys in turns,key 0 decided,t,4,108.98387900010675
+one key,key 0 decided,s,4,23.99226800002907
+all keys different,open,t,4,26.181982000025528
+8 keys in turns,key 0 decided,s,4,25.689708999834693
+nothing,-,-,4,5.388738999954512
+8 keys in groups,open,t,4,110.7079400001112
+24 keys in turns,key 0 decided,t,5,28.864193000117666
+8 keys in turns,open,s,5,24.96331499992266
+8 keys in turns,key 0 decided,t,5,108.40684499999043
+24 keys in turns,open,s,5,21.52312799989886
+one key,open,s,5,24.609242999986236
+8 keys in groups,key 0 decided,s,5,31.365708999828712
+8 keys in groups,open,s,5,32.150129999990895
+one key,key 0 decided,t,5,1082.0718660002058
+8 keys in turns,key 0 decided,s,5,41.08802900009323
+24 keys in turns,open,t,5,51.47013999999217
+one key,key 0 decided,s,5,24.870344999953886
+one key,open,t,5,1097.142438999981
+all keys different,open,t,5,26.506996000080107
+all keys different,key 0 decided,t,5,26.803294000046662
+all keys different,key 0 decided,s,5,24.094091000051776
+8 keys in turns,open,t,5,111.86735800015413
+8 keys in groups,open,t,5,105.13986000000841
+24 keys in turns,key 0 decided,s,5,34.5504350000283
+8 keys in groups,key 0 decided,t,5,193.5509559998536
+all keys different,open,s,5,23.139788999969824
+nothing,-,-,5,3.975792000119327
+24 keys in turns,key 0 decided,s,6,21.698965000041426
+one key,key 0 decided,s,6,23.673350999843024
+8 keys in groups,key 0 decided,t,6,104.297914999961
+8 keys in turns,open,s,6,25.927541000100973
+one key,open,t,6,1087.4871700000313
+one key,open,s,6,24.98351300005197
+24 keys in turns,key 0 decided,t,6,29.15235099999336
+8 keys in turns,key 0 decided,s,6,25.915117000067767
+8 keys in turns,open,t,6,106.35015999991992
+all keys different,key 0 decided,t,6,26.59210299998449
+all keys different,open,t,6,25.97062199993161
+8 keys in groups,open,t,6,107.24684100000559
+nothing,-,-,6,4.368414000055054
+all keys different,open,s,6,23.917032999861476
+one key,key 0 decided,t,6,1105.2196370001184
+24 keys in turns,open,s,6,22.748435000039535
+all keys different,key 0 decided,s,6,24.010173000078794
+24 keys in turns,open,t,6,28.87051600009727
+8 keys in turns,key 0 decided,t,6,108.79976999990504
+8 keys in groups,open,s,6,32.41428799992718
+8 keys in groups,key 0 decided,s,6,32.00352100020609

@@ -1,0 +1,17 @@
+compared: 10563 queries, each with eleven verdicts and five settled outcomes; 7 malformed requests refused
+lost: CA19F knows the status and the shorter list doesn't. gained: the other way round
+query | budget | asked | known by CA19F | short list, all draws | short list, the sum's | lost with all draws: cut | exhausted | lost with the sum's: cut | exhausted | gained with all draws | gained with the sum's | other skips
+b | 0 | 525 | 525 | 525 | 525 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+b | 1 | 525 | 419 | 419 | 419 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+b | 2 | 525 | 355 | 352 | 352 | 3 | 0 | 3 | 0 | 0 | 0 | 9
+b | 3 | 525 | 350 | 349 | 349 | 1 | 0 | 1 | 0 | 0 | 0 | 4
+b | 4 | 525 | 349 | 349 | 349 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+b | 5 | 525 | 349 | 349 | 349 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+b | 6 | 525 | 349 | 349 | 349 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+w | 0 | 984 | 984 | 984 | 984 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+w | 1 | 984 | 669 | 672 | 858 | 0 | 0 | 0 | 0 | 3 | 189 | 5
+w | 2 | 984 | 618 | 621 | 813 | 0 | 0 | 0 | 0 | 3 | 195 | 5
+w | 3 | 984 | 618 | 621 | 813 | 0 | 0 | 0 | 0 | 3 | 195 | 5
+w | 4 | 984 | 618 | 621 | 813 | 0 | 0 | 0 | 0 | 3 | 195 | 5
+w | 5 | 984 | 618 | 621 | 813 | 0 | 0 | 0 | 0 | 3 | 195 | 5
+w | 6 | 984 | 618 | 621 | 813 | 0 | 0 | 0 | 0 | 3 | 195 | 5

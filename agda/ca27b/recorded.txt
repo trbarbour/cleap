@@ -1,0 +1,13 @@
+compared: 13840 requests, each with four verdicts, two prices and the settled outcome; 7 malformed requests refused
+
+query | arguments | the longest way has all draws' keys | the sum's keys
+change, both draws in the sum | 140 | 140 | 140
+wider, an unused draw | 198 | 66 | 198
+bundle, a dependent draw | 72 | 36 | 36
+shown, a draw behind the test | 60 | 29 | 60
+
+query | requests | the search ends | then unknown to CA19F | to the short list with all draws | with the sum's
+change, both draws in the sum | 4300 | 1400 | 0 | 0 | 0
+wider, an unused draw | 5910 | 2970 | 774 | 762 | 0
+bundle, a dependent draw | 1980 | 990 | 216 | 216 | 216
+shown, a draw behind the test | 1650 | 755 | 124 | 124 | 0

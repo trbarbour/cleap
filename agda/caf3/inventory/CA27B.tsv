@@ -1,0 +1,11 @@
+# Step CA27B. ../gate.py explains the kinds.
+driver	ca27b/Main.agda	--cubical-compatible	CA27B.Program as a program; what ca27b/run.py compares
+library	ca27b/ca27b.agda-lib	name: cleap-agda-ca27b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27B/Chains.agda	--safe --cubical-compatible
+core-root	clients/CA27B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27B/Numbers.agda	--safe --cubical-compatible
+core-root	clients/CA27B/Path.agda	--safe --cubical-compatible
+support-root	clients/CA27B/Program.agda	--safe --cubical-compatible	answers requests with CA19F and CA20F as landed; what ca27b/run.py compares when compiled
+core-root	clients/CA27B/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA27B/BehindTest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27B/Dependent.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

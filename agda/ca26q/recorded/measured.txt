@@ -1,0 +1,34 @@
+the number is 56811, and 213526 where many answers are passed; the start of a process takes 4 ms (3 to 5)
+stores | what is done | desk | median ms (least to most) | allocated MB | most live MB | transitions charged
+lists | one opening | CA25I | 312 (263 to 335) | 588.1 | 0.48 | 56811
+lists | one opening | reserving | 309 (253 to 348) | 578.1 | 0.48 | 56811
+lists | one opening | sharing | 310 (244 to 320) | 578.1 | 0.48 | 56811
+lists | ten openings, each closed | CA25I | 2778 (2546 to 2981) | 5879.1 | 0.50 | 568110
+lists | ten openings, each closed | reserving | 3007 (2643 to 3119) | 5779.1 | 0.50 | 568110
+lists | ten openings, each closed | sharing | 2890 (2494 to 3787) | 5779.1 | 0.50 | 568110
+lists | ten openings, all kept | CA25I | 3389 (2963 to 4388) | 5879.8 | 3.97 | 568110
+lists | ten openings, all kept | reserving | 3302 (2858 to 3471) | 5779.8 | 3.97 | 568110
+lists | ten openings, all kept | sharing | 3275 (2941 to 3515) | 5779.8 | 3.97 | 568110
+lists | one opening, 5,000 pages of 1 | CA25I | 474 (415 to 515) | 2167.9 | 1.50 | 56811
+lists | one opening, 5,000 pages of 1 | reserving | 396 (324 to 443) | 909.1 | 1.28 | 56811
+lists | one opening, 5,000 pages of 1 | sharing | 397 (346 to 456) | 909.1 | 1.28 | 56811
+lists | one opening, many answers passed | CA25I | 1348 (1214 to 1381) | 571.1 | 1.63 | 213526
+lists | one opening, many answers passed | reserving | 1243 (1177 to 1318) | 533.6 | 0.35 | 213526
+lists | one opening, many answers passed | sharing | 1289 (1064 to 1471) | 533.6 | 0.35 | 213526
+compressed | one opening | CA25I | 200 (153 to 234) | 622.3 | 0.72 | 56811
+compressed | one opening | reserving | 196 (156 to 239) | 612.3 | 0.70 | 56811
+compressed | one opening | sharing | 206 (171 to 297) | 612.3 | 0.70 | 56811
+compressed | ten openings, each closed | CA25I | 1713 (1508 to 2068) | 6221.6 | 0.73 | 568110
+compressed | ten openings, each closed | reserving | 1764 (1550 to 2118) | 6121.6 | 0.72 | 568110
+compressed | ten openings, each closed | sharing | 1615 (1565 to 1899) | 6121.6 | 0.72 | 568110
+compressed | ten openings, all kept | CA25I | 2485 (2288 to 2723) | 6222.3 | 6.27 | 568110
+compressed | ten openings, all kept | reserving | 2415 (2099 to 2704) | 6122.3 | 6.26 | 568110
+compressed | ten openings, all kept | sharing | 2399 (2168 to 2768) | 6122.3 | 6.26 | 568110
+compressed | one opening, 5,000 pages of 1 | CA25I | 341 (288 to 364) | 2205.7 | 1.75 | 56811
+compressed | one opening, 5,000 pages of 1 | reserving | 266 (217 to 353) | 947.0 | 1.50 | 56811
+compressed | one opening, 5,000 pages of 1 | sharing | 292 (210 to 328) | 947.0 | 1.50 | 56811
+compressed | one opening, many answers passed | CA25I | 239 (196 to 277) | 718.0 | 1.79 | 213526
+compressed | one opening, many answers passed | reserving | 220 (184 to 269) | 680.5 | 0.58 | 213526
+compressed | one opening, many answers passed | sharing | 226 (180 to 253) | 680.5 | 0.58 | 213526
+lists | 300 openings of number 0, and a page of the last | CA25I | 20 (18 to 23) | 59.2 | 0.58 | 0
+lists | 300 openings of number 0, and a page of the last | reserving | 14 (12 to 18) | 30.3 | 0.58 | 0

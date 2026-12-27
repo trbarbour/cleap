@@ -1,0 +1,10 @@
+# Step CA26O. ../gate.py explains the kinds.
+driver	ca26o/Main.agda	--cubical-compatible	CA26O.Program as a program; what ca26o/run.py compares, counts and measures
+library	ca26o/ca26o.agda-lib	name: cleap-agda-ca26o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26O/Behind.agda	--safe --cubical-compatible
+core-root	clients/CA26O/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA26O/Program.agda	--safe --cubical-compatible	answers requests with the new client and the landed ones; what ca26o/run.py compares when compiled
+core-root	clients/CA26O/Right.agda	--safe --cubical-compatible
+core-root	clients/CA26O/Use.agda	--safe --cubical-compatible
+refused	test/refused/CA26O/FirstOfAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26O/ShortKeepsToo.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
