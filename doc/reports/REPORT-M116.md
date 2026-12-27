@@ -75,7 +75,7 @@ Whole commands, compiled, medians of three. The harness doesn't add the theorem.
 
 The largest single run: 6.4 s for the command, 6.3 s for the harness, and 13.4 s with the deeper reading, all on a chain of 402 lines that is wrong in line 399.
 
-The stages alone (one run each; ms and allocated MB):
+The stages alone (one run each; ms and millions of small allocations, which is what Lean's heartbeats count):
 
 | Request | Check by the kernel | Reading | Proof of the reason |
 | --- | --: | --: | --: |
@@ -83,11 +83,13 @@ The stages alone (one run each; ms and allocated MB):
 | number 3,301, wrong first line | 554, 2.7 | 600, 6.6 | 489, 2.7 |
 | chain of 402, wrong in line 399 | 3,884, 25 | 3,604, 53 | 3,832, 25 |
 
-So the proof of a reason costs as much as the check. These sizes count what Lean's heartbeats count, small allocations in units of 1,000.
+So the proof of a reason costs as much as the check. Bytes weren't measured.
 
 **The grid.** 30 requests under 32 choices of limits, 960 answers: no wrong claim. Accepted 72 (of 192 with right evidence, the others undecided), a proved reason 324, rejected without a reason 159, undecided 405.
 
 **Interruption.** Ten runs on chains of 402 lines, stopped after 50 to 2,500 ms: each ended as an interruption with no constant left. It arrived 17 to 1,008 ms late.
+
+After the review the run was repeated with every repetition kept (`PROTOCOL.md`, at the end). The answers were the same. The times here are those of the first run.
 
 By the protocol's rules the harness passes: no wrong claim, and no loss on accepted evidence.
 

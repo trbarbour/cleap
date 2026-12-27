@@ -52,7 +52,7 @@ def main(path: Path) -> int:
             ratios = [runs[tag, arm].middle / runs[tag, "command"].middle for tag in tags if runs[tag, "command"].group == group]
             print(f"command says {group}: {arm} / command, {len(ratios)} requests: median {median(ratios):.2f}, from {min(ratios):.2f} to {max(ratios):.2f}")
 
-    print("\nStages alone: answer, ms, kB")
+    print("\nStages alone: answer, ms, thousands of small allocations")
     for tag in tags:
         s = stages[tag]
         print(f"{tag}: " + "; ".join(f"{name} {s[i]} {int(s[i + 1]) / 1000:.0f} {s[i + 2]}" for name, i in (("check", 0), ("reading", 3), ("reason", 6))))
@@ -60,8 +60,10 @@ def main(path: Path) -> int:
     for rest in interrupts:
         print("interrupt", *rest)
     wrong = sum(r.group == "WRONG" for r in runs.values()) + sum(n for (_, g), n in grid.items() if g == "WRONG") + sum(r[2] == "WRONG" for r in interrupts)
-    print(f"\nWrong claims: {wrong}")
-    return 1 if wrong else 0
+    left = sum(r[2] != "interrupted" or r[4] != "0" for r in interrupts)
+    unsteady = sum("then" in r.group for r in runs.values())
+    print(f"\nWrong claims: {wrong}. Interruptions that failed or left a constant: {left}. Requests with two answers: {unsteady}")
+    return 1 if wrong or left or unsteady else 0
 
 
 if __name__ == "__main__":

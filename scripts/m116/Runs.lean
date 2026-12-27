@@ -69,16 +69,16 @@ def say (l : List String) : CommandElabM Unit := do
   out.putStrLn ("\t".intercalate l)
   out.flush
 
-/-- Three runs after one that isn't counted: microseconds in order, and the last answer. -/
+/-- Three runs after one that isn't counted: microseconds in order, and the answer. A wrong claim in any of the four stays, and so do two answers that differ. -/
 def timed (x : CommandElabM String) : CommandElabM (List Nat × String) := do
-  discard x
+  let mut answer ← x
   let mut ts := []
-  let mut last := ""
   for _ in [0:3] do
     let t ← IO.monoNanosNow
-    last ← x
+    let now ← x
     ts := ((← IO.monoNanosNow) - t) / 1000 :: ts
-  return (ts.mergeSort, last)
+    if now != answer then answer := if now == "WRONG" || answer == "WRONG" then "WRONG" else s!"{answer}, then {now}"
+  return (ts.mergeSort, answer)
 
 /-- The command itself. What it adds is taken back. -/
 def command (c : Case) : CommandElabM String := do
@@ -95,7 +95,7 @@ def command (c : Case) : CommandElabM String := do
 def harness (c : Case) (l : Limits) : CommandElabM String :=
   Cleap.Meta.Atomic.dryRun <| liftTermElabM do return ofOutcome c.truth (← run c.ans c.by_ l none)
 
-/-- One stage: microseconds and allocated kB, on this thread. -/
+/-- One stage: microseconds and thousands of small allocations (what heartbeats count), on this thread. -/
 def stage (x : MetaM String) : MetaM (List String) := do
   let (h, t) := (← IO.getNumHeartbeats, ← IO.monoNanosNow)
   let s ← x
