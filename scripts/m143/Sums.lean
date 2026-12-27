@@ -91,7 +91,8 @@ def fresh {α : Type} (part : Nat) (x : MetaM α) : MetaM α := do
 
 /-- The rows of a requested sum with the number of unknowns, and the requested number. -/
 def system (t : Target) (k : Known) : MetaM (Nat × List Con × Option Nat) := do
-  let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``M143Sums.sumRows #[k.nums, t.body, k.value]) | throwError "the rows aren't read"
+  let body ← mkAppM ``M143Flat.flat #[t.body]
+  let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``M143Sums.sumRows #[k.nums, body, k.value]) | throwError "the rows aren't read"
   let some m ← read? (Option Nat) k.value | throwError "the value isn't read"
   return (n, gs, m)
 
@@ -119,14 +120,14 @@ structure Subject where
   value : Option Nat
   found : Direct
 
-/-- The verdict on `d` as an answer to `s`, and the result of the term of `s` at the numbers of `d`. -/
+/-- The verdict on `d` as an answer to `s`, and the result of the plain sum of `s` at the numbers of `d`. -/
 def verdict (s : Subject) (d : Direct) : MetaM (String × Option Nat) := do
   let v ← match ← confirms? (← M143Sums.claim s.target s.known d) with
     | none => pure "accepted"
     | some .refused => pure "refused"
     | some w => pure (reprStr w)
   let r ← match d with
-    | .yes _ us _ => pure ((← read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, s.known.nums, s.target.body])).getD none)
+    | .yes _ us _ => pure ((← read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, s.known.nums, ← mkAppM ``M143Flat.flat #[s.target.body]])).getD none)
     | .no .. => pure none
   return (v, r)
 
@@ -150,7 +151,7 @@ elab "m143_judge " key:str "[" es:term,* "]" : command => asCommand do
     let target ← Target.of a
     let known ← target.known
     let (unknowns, rows, value) ← system target known
-    let .ok found ← fresh 1 (M143Sums.sum a) | throwError "no answer: {e}"
+    let .ok found ← fresh 1 (M143Sums.sum a (.outside .value)) | throwError "no answer: {e}"
     subjects := subjects.push { target, known, unknowns, rows, value, found }
   for s in subjects, i in [0:subjects.size] do
     line "SUBJECT" [("key", key.getString), ("i", toJson i), ("unknowns", toJson s.unknowns), ("rows", .arr (s.rows.map row).toArray), ("value", toJson s.value)]

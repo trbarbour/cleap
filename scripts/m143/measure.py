@@ -70,7 +70,8 @@ def ada() -> list[Request]:
 
     right = {h: lu3.with_total(lu3.BASE, h) for h in range(11)}
     # A plan times `m` is a plan. With 9 hours for Ada the other 13 cost at least 26, so 53 in all, and that is too much at every `m`.
-    return [ask(1, h, r) for h, r in right.items()] + [ask(m, h, right[h]) for m in (4, 10**9) for h in (7, 9)]
+    asked = [ask(1, h, r) for h, r in right.items()] + [ask(m, h, right[h]) for m in (4, 10**9) for h in (7, 9)]
+    return asked + [replace(r, group="ada by a guard", key=f"{r.key}, by a guard", term=r.term.replace("LU3Repeat.", "M143.Total."), module="Total", query="ada by a guard") for r in asked]
 
 
 UP = range(41)

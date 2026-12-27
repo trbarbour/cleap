@@ -1,6 +1,6 @@
 # Step M143: requested values of sums, outside the build. `measure.py` says how to use it. `Repeat` is step LU3's, for Ada's hours in all.
 name = "M143Sums"
-defaultTargets = ["Sums", "HeldSums", "Repeat"]
+defaultTargets = ["Sums", "HeldSums", "Total", "Repeat"]
 
 [leanOptions]
 autoImplicit = false
@@ -16,6 +16,9 @@ name = "Sums"
 
 [[lean_lib]]
 name = "HeldSums"
+
+[[lean_lib]]
+name = "Total"
 
 [[lean_lib]]
 name = "Repeat"

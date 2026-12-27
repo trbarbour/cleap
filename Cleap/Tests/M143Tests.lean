@@ -141,6 +141,40 @@ run_elab do
   logInfo m!"no steps: {first (← replied (← `(odd.reply (Request.value (odd.input 1) (.ofNat 6)) runO)) { limits with pivots := 0, divisors := 0 })}"
   logInfo m!"every rule: {first (← replied (← `(sum2.reply ⟨sum2.input 2, .ofNat 3, .ofNat 3, none, true⟩ run2)))}"
 
+/-! ## A total of three numbers
+
+`a + (b + c)` reaches the source language as `let t := b + c; a + t`, which the recogniser of step M5 doesn't take for a sum. -/
+
+/-- `a + (b + c)` with `lo ≤ a ≤ b ≤ c`. -/
+@[logic] def three : N :=
+  let lo : N := free; let a : N := free; let b : N := free; let c : N := free
+  atom!(lo ≤ a) &> atom!(a ≤ b) &> atom!(b ≤ c) &> Cleap.Std.add a (Cleap.Std.add b c)
+#guard_msgs (drop info) in #logic_graph three public lo
+#guard_msgs (drop info) in #logic_neg_table three rules [guardAtom, letFree, guardsClash]
+def run3 : RunReport three.ctx three.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+theorem three_reads : (AnyWitness.sumBody three.negQuery.body, AnyWitness.sumBody (M143Flat.flat three.negQuery.body)) = (false, true) := by decide +kernel
+
+/--
+info: this value is excluded, since these can't hold together:
+  guard 1: 2 ≤ a
+  guard 2: a ≤ b
+  guard 3: b ≤ c
+  the requested value: a + b + c ≤ 5
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+---
+info: has a result: 7, with a = 2, b = 2 and c = 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+---
+info: numbers with another total: refused
+-/
+#guard_msgs in
+run_elab do
+  let seven ← `(three.reply (Request.value (three.input 2) (.ofNat 7)) run3)
+  logInfo (← replied (← `(three.reply (Request.value (three.input 2) (.ofNat 5)) run3))).text
+  logInfo (← replied seven).text
+  logInfo m!"numbers with another total: {← verdict seven (.yes ["c", "b", "a"] [2, 2, 4] 7)}"
+
 /-! ## Used from outside: the rows decide the request
 
 `derives_iff` for `a + a + 1 = 2n`: whatever the input, no numbers satisfy the two rows, so no even number is a result. -/
@@ -183,6 +217,16 @@ info: 'Cleap.Bridge.M143Sums.sumExcludes_sound' depends on axioms: [propext, Quo
 -/
 #guard_msgs in
 #print axioms M143Sums.sumExcludes_sound
+/--
+info: 'Cleap.Bridge.M143Sums.sumShows_sound' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms M143Sums.sumShows_sound
+/--
+info: 'Cleap.Bridge.M143Flat.flat_derives' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms M143Flat.flat_derives
 /--
 info: 'Cleap.Tests.M143Tests.no_even' depends on axioms: [propext, Quot.sound]
 -/

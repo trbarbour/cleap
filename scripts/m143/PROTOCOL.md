@@ -40,3 +40,14 @@ to a held-out query or about Ada's hours in all had been made.
 - Each request whose median with `sums` is more than 100 ms above `find` is named, with `find again` beside it.
 - Worth adopting for speed or answers: said only of what was measured. Whether the command changes is Tim's decision.
 - Budget: 30 minutes of timing. If it doesn't suffice, Ada's third repeat goes first.
+
+## Changes after this was fixed
+
+- After the first run of the fallbacks, Ada and the held-out sums, before anything was timed: the 63 fallbacks had their answers, but neither Ada's hours nor any held-out total of three numbers (or of two with one repeated in a sum of
+  sums) did. The language binds an argument that is itself a sum with a `let`, and then nothing in the library takes the result for a sum (reason `Outside.form`). The rows alone, as in step M56 and in the review's
+  advice, therefore can't answer "seven hours in all". `M143Flat` was added, which reads such results, and everything was run again. The queries and the requested values of the held-out set are unchanged. They are no longer
+  unseen for the choice to add `M143Flat`, but nothing in it was fitted to them.
+- `Total.lean` was added at the same time: Ada's question with her total as an unknown of its own and a guard that says what it is. `#logic_neg_find` can read that today.
+- The first run is kept as `first` in the data.
+- Of the "others" one reply changes, `twiceOnce` at 5 (`a + a + b` with `2 ≤ a` and `2 ≤ b`), from "undecided" to "excluded". That is `M143Flat`'s doing and right, so the rule that a change stops the study wasn't applied.
+- The verdicts were asked twice. The first time `m143_judge` wrote down the rows of the query without `M143Flat`, so that `summary.py` compared with the wrong rows and stopped. The kernel's verdicts were the same both times.
