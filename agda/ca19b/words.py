@@ -276,7 +276,7 @@ def copy(root: Path) -> None:
     shutil.copytree(HERE / "src", root / "src", ignore=shutil.ignore_patterns("_build"))
     shutil.rmtree(root / "src" / "Univalence")
     (root / "src" / "Smoke.agda").unlink()
-    for step in ("CA13H", "CA14C", "CA15A", "CA18D", "CA19B"):
+    for step in ("CA13H", "CA14C", "CA15A", "CA18D", "CA19A", "CA19B"):
         shutil.copytree(HERE / "clients" / step, root / "clients" / step, ignore=shutil.ignore_patterns("_build"))
     shutil.copytree(HERE / "test" / "refused" / "CA19B", root / "refused" / "CA19B")
     (root / "made").mkdir()
@@ -323,8 +323,8 @@ def mutants(root: Path) -> list[str]:
     """Definitions that are wrong in one respect, on this copy. A general proof about them must fail, not only an example."""
     late = "enterC nothing  δ i b r = one-more (enter ((i , b) ∷ δ) r)"
     changes = {
-        "the store isn't told of repeated keys": ("Told", "Told", "told n δ ks = told-bits n δ ks ++ told-aliases n ks", "told n δ ks = told-bits n δ ks"),
-        "the store isn't told of decided keys": ("Told", "Told", "told n δ ks = told-bits n δ ks ++ told-aliases n ks", "told n δ ks = told-aliases n ks"),
+        "the store isn't told of keys": ("Told", "Told", "told = added", "told n δ ks = []"),
+        "the store isn't told of decided keys": ("Told", "Told", "told = added", "told n δ ks = added n [] ks"),
         "a conditional costs nothing": ("Plan", "Exact", late, "enterC nothing  δ i b r = enter ((i , b) ∷ δ) r"),
         "the bit of a conditional is forgotten": ("Plan", "Exact", late, "enterC nothing  δ i b r = one-more (enter δ r)"),
         "a route may go against a decision": ("Plan", "Exact", "= only-if (same-bit c b) (enter δ r)", "= enter δ r"),

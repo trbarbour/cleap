@@ -1,0 +1,8 @@
+# Step CA28A. ../gate.py explains the kinds.
+driver	ca28a/Main.agda	--cubical-compatible	CA28A.Program as a program; what ca28a/run.py compares, counts and times
+library	ca28a/ca28a.agda-lib	name: cleap-agda-ca28a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28A/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA28A/Program.agda	--safe --cubical-compatible	reads plans and prints answers, status, prices and numbers of conditions; what ca28a/run.py compares, counts and times when compiled
+refused	test/refused/CA28A/KeysNotTold.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28A/RefutedIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

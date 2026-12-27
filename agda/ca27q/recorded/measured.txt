@@ -1,0 +1,22 @@
+the number is 56811; the start of a process takes 3 ms (3 to 5); CA26Q's desk doesn't show new transitions
+stores | what is done | desk | median ms (least to most) | allocated MB | most live MB | made again | new
+lists | one opening and its replay | CA26Q | 250 (243 to 330) | 578.1 | 0.48 | 56811 | -
+lists | one opening and its replay | both limits | 313 (306 to 326) | 578.1 | 0.48 | 56811 | 0
+lists | a page of 50,000 | CA26Q | 610 (559 to 630) | 978.8 | 0.48 | 56811 | -
+lists | a page of 50,000 | both limits | 614 (605 to 628) | 978.8 | 0.48 | 56811 | 50000
+lists | 5,000 pages of 1 | CA26Q | 359 (329 to 413) | 961.4 | 1.28 | 56811 | -
+lists | 5,000 pages of 1 | both limits | 399 (318 to 446) | 963.9 | 1.28 | 56811 | 5000
+lists | five openings, all kept | CA26Q | 1579 (1293 to 1656) | 2890.0 | 2.03 | 284055 | -
+lists | five openings, all kept | both limits | 1615 (1267 to 1637) | 2890.0 | 2.03 | 284055 | 0
+lists | one opening and its replay | both limits, the replay at the cap | 304 (250 to 365) | 578.1 | 0.48 | 56811 | 0
+lists | five openings, all kept | both limits, the replays at the cap | 1479 (1311 to 1529) | 2889.9 | 0.48 | 284055 | 0
+compressed | one opening and its replay | CA26Q | 193 (157 to 208) | 612.3 | 0.70 | 56811 | -
+compressed | one opening and its replay | both limits | 193 (175 to 226) | 612.3 | 0.70 | 56811 | 0
+compressed | a page of 50,000 | CA26Q | 326 (263 to 346) | 1047.8 | 0.75 | 56811 | -
+compressed | a page of 50,000 | both limits | 320 (261 to 341) | 1047.8 | 0.75 | 56811 | 50000
+compressed | 5,000 pages of 1 | CA26Q | 267 (244 to 278) | 999.3 | 1.50 | 56811 | -
+compressed | 5,000 pages of 1 | both limits | 276 (211 to 390) | 1001.7 | 1.50 | 56811 | 5000
+compressed | five openings, all kept | CA26Q | 1067 (984 to 1126) | 3061.2 | 3.17 | 284055 | -
+compressed | five openings, all kept | both limits | 1135 (895 to 1209) | 3061.2 | 3.17 | 284055 | 0
+compressed | one opening and its replay | both limits, the replay at the cap | 196 (156 to 227) | 612.3 | 0.70 | 56811 | 0
+compressed | five openings, all kept | both limits, the replays at the cap | 883 (753 to 1005) | 3061.2 | 0.70 | 284055 | 0
