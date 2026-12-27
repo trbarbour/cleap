@@ -1,0 +1,3 @@
+clients/CA26Q/Desk.agda
+clients/CA26Q/Right.agda
+clients/CA26Q/Controls.agda

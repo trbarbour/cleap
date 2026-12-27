@@ -1,0 +1,180 @@
+REQUEST	0	qa (0, 7), (0, 7)	today	50414	463806	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	0	qa (0, 7), (0, 7)	steps	42240	433460	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	0	qa (0, 7), (0, 7)	tree	48237	441392	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	0	qa (2, 7), (2, 8)	today	70144	525610	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	0	qa (2, 7), (2, 8)	steps	71036	519728	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	0	qa (2, 7), (2, 8)	tree	65489	528311	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	0	qa (⊥, 7), (0, 7)	today	23835	200118	false	unattainable: no valuation of the domain has this input
+REQUEST	0	qa (⊥, 7), (0, 7)	steps	22657	198564	false	unattainable: no valuation of the domain has this input
+REQUEST	0	qa (⊥, 7), (0, 7)	tree	22502	198274	false	unattainable: no valuation of the domain has this input
+REQUEST	0	qt6 (0, 7), (0, 7)	today	72004	489886	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	0	qt6 (0, 7), (0, 7)	steps	61894	484216	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	0	qt6 (0, 7), (0, 7)	tree	62581	492832	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	0	qt6 (2, 7), (2, 8)	today	70360	535202	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	0	qt6 (2, 7), (2, 8)	steps	65685	534417	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	0	qt6 (2, 7), (2, 8)	tree	67673	542902	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	0	qt7 (2, 7), (2, 8)	today	63210	498005	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	0	qt7 (2, 7), (2, 8)	steps	64401	493456	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	0	qt7 (2, 7), (2, 8)	tree	62013	502001	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	0	qa (0, 10^30), any	today	1520443	23987170	false	FAILED maximum recursion depth has been reached
+REQUEST	0	qa (0, 10^30), any	steps	63148	513088	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	0	qa (0, 10^30), any	tree	62464	520484	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	0	qa (2, 10^30), any	today	1590397	23985767	false	FAILED maximum recursion depth has been reached
+REQUEST	0	qa (2, 10^30), any	steps	77238	593948	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	0	qa (2, 10^30), any	tree	73536	600934	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	0	qa (0, 3000), any	today	570652	6876191	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	0	qa (0, 3000), any	steps	62681	489650	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	0	qa (0, 3000), any	tree	64154	498293	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	0	qa (0, 10^30 below), any	today	1521281	23985201	false	FAILED maximum recursion depth has been reached
+REQUEST	0	qa (0, 10^30 below), any	steps	1315175	23984639	false	FAILED maximum recursion depth has been reached
+REQUEST	0	qa (0, 10^30 below), any	tree	1363077	23984570	false	FAILED maximum recursion depth has been reached
+REQUEST	1	qa (0, 7), (0, 7)	steps	48758	434404	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	1	qa (0, 7), (0, 7)	tree	46111	441301	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	1	qa (0, 7), (0, 7)	today	42868	436155	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	1	qa (2, 7), (2, 8)	steps	52654	521852	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	1	qa (2, 7), (2, 8)	tree	53338	528319	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	1	qa (2, 7), (2, 8)	today	54152	522457	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	1	qa (⊥, 7), (0, 7)	steps	20441	200229	false	unattainable: no valuation of the domain has this input
+REQUEST	1	qa (⊥, 7), (0, 7)	tree	18182	198297	false	unattainable: no valuation of the domain has this input
+REQUEST	1	qa (⊥, 7), (0, 7)	today	18012	198386	false	unattainable: no valuation of the domain has this input
+REQUEST	1	qt6 (0, 7), (0, 7)	steps	50509	486389	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	1	qt6 (0, 7), (0, 7)	tree	53293	492843	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	1	qt6 (0, 7), (0, 7)	today	52217	487427	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	1	qt6 (2, 7), (2, 8)	steps	53754	536594	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	1	qt6 (2, 7), (2, 8)	tree	54178	543045	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	1	qt6 (2, 7), (2, 8)	today	54049	531294	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	1	qt7 (2, 7), (2, 8)	steps	50413	495526	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	1	qt7 (2, 7), (2, 8)	tree	50629	502021	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	1	qt7 (2, 7), (2, 8)	today	53332	495830	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	1	qa (0, 10^30), any	steps	52671	513672	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	1	qa (0, 10^30), any	tree	51477	520493	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	1	qa (0, 10^30), any	today	1556734	23984553	false	FAILED maximum recursion depth has been reached
+REQUEST	1	qa (2, 10^30), any	steps	81261	594406	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	1	qa (2, 10^30), any	tree	75103	601048	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	1	qa (2, 10^30), any	today	1580666	23985070	false	FAILED maximum recursion depth has been reached
+REQUEST	1	qa (0, 3000), any	steps	64744	491376	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	1	qa (0, 3000), any	tree	61884	498278	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	1	qa (0, 3000), any	today	596142	6874065	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	1	qa (0, 10^30 below), any	steps	1603873	23985365	false	FAILED maximum recursion depth has been reached
+REQUEST	1	qa (0, 10^30 below), any	tree	1451495	23984504	false	FAILED maximum recursion depth has been reached
+REQUEST	1	qa (0, 10^30 below), any	today	1618849	23984376	false	FAILED maximum recursion depth has been reached
+REQUEST	2	qa (0, 7), (0, 7)	tree	50692	443456	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	2	qa (0, 7), (0, 7)	today	44984	436214	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	2	qa (0, 7), (0, 7)	steps	44421	432263	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	2	qa (2, 7), (2, 8)	tree	55425	530871	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	2	qa (2, 7), (2, 8)	today	54449	522441	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	2	qa (2, 7), (2, 8)	steps	53476	519288	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	2	qa (⊥, 7), (0, 7)	tree	19834	200191	false	unattainable: no valuation of the domain has this input
+REQUEST	2	qa (⊥, 7), (0, 7)	today	18854	198356	false	unattainable: no valuation of the domain has this input
+REQUEST	2	qa (⊥, 7), (0, 7)	steps	18585	198258	false	unattainable: no valuation of the domain has this input
+REQUEST	2	qt6 (0, 7), (0, 7)	tree	53666	495522	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	2	qt6 (0, 7), (0, 7)	today	50440	487384	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	2	qt6 (0, 7), (0, 7)	steps	49340	483793	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	2	qt6 (2, 7), (2, 8)	tree	56698	545671	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	2	qt6 (2, 7), (2, 8)	today	63920	531299	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	2	qt6 (2, 7), (2, 8)	steps	57037	533947	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	2	qt7 (2, 7), (2, 8)	tree	54819	504564	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	2	qt7 (2, 7), (2, 8)	today	50975	495900	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	2	qt7 (2, 7), (2, 8)	steps	50889	493033	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	2	qa (0, 10^30), any	tree	54907	522662	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	2	qa (0, 10^30), any	today	1406797	23984329	false	FAILED maximum recursion depth has been reached
+REQUEST	2	qa (0, 10^30), any	steps	53254	511365	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	2	qa (2, 10^30), any	tree	60233	603502	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	2	qa (2, 10^30), any	today	1544904	23987449	false	FAILED maximum recursion depth has been reached
+REQUEST	2	qa (2, 10^30), any	steps	78096	591762	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	2	qa (0, 3000), any	tree	66556	500489	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	2	qa (0, 3000), any	today	578583	6874161	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	2	qa (0, 3000), any	steps	65759	489105	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	2	qa (0, 10^30 below), any	tree	1619854	23985451	false	FAILED maximum recursion depth has been reached
+REQUEST	2	qa (0, 10^30 below), any	today	1638688	23984346	false	FAILED maximum recursion depth has been reached
+REQUEST	2	qa (0, 10^30 below), any	steps	1627900	23984464	false	FAILED maximum recursion depth has been reached
+REQUEST	3	qa (0, 7), (0, 7)	today	61864	437819	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	3	qa (0, 7), (0, 7)	steps	56935	432731	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	3	qa (0, 7), (0, 7)	tree	60668	441319	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	3	qa (2, 7), (2, 8)	today	71847	524564	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	3	qa (2, 7), (2, 8)	steps	68464	519693	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	3	qa (2, 7), (2, 8)	tree	70104	528293	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	3	qa (⊥, 7), (0, 7)	today	25166	200050	false	unattainable: no valuation of the domain has this input
+REQUEST	3	qa (⊥, 7), (0, 7)	steps	24211	198587	false	unattainable: no valuation of the domain has this input
+REQUEST	3	qa (⊥, 7), (0, 7)	tree	24199	198293	false	unattainable: no valuation of the domain has this input
+REQUEST	3	qt6 (0, 7), (0, 7)	today	71416	489655	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	3	qt6 (0, 7), (0, 7)	steps	67112	484175	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	3	qt6 (0, 7), (0, 7)	tree	67765	492896	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	3	qt6 (2, 7), (2, 8)	today	72561	533446	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	3	qt6 (2, 7), (2, 8)	steps	72392	534321	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	3	qt6 (2, 7), (2, 8)	tree	70038	542892	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	3	qt7 (2, 7), (2, 8)	today	65670	498015	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	3	qt7 (2, 7), (2, 8)	steps	63681	493408	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	3	qt7 (2, 7), (2, 8)	tree	67982	502111	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	3	qa (0, 10^30), any	today	1470669	23984932	false	FAILED maximum recursion depth has been reached
+REQUEST	3	qa (0, 10^30), any	steps	61514	512754	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	3	qa (0, 10^30), any	tree	55876	520528	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	3	qa (2, 10^30), any	today	1572184	23987827	false	FAILED maximum recursion depth has been reached
+REQUEST	3	qa (2, 10^30), any	steps	74509	593498	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	3	qa (2, 10^30), any	tree	80488	600891	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	3	qa (0, 3000), any	today	639950	6875773	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	3	qa (0, 3000), any	steps	81213	489579	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	3	qa (0, 3000), any	tree	67695	498168	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	3	qa (0, 10^30 below), any	today	1702122	23985275	false	FAILED maximum recursion depth has been reached
+REQUEST	3	qa (0, 10^30 below), any	steps	1678166	23984620	false	FAILED maximum recursion depth has been reached
+REQUEST	3	qa (0, 10^30 below), any	tree	1674870	23981975	false	FAILED maximum recursion depth has been reached
+REQUEST	4	qa (0, 7), (0, 7)	steps	53425	434383	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	4	qa (0, 7), (0, 7)	tree	46727	441311	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	4	qa (0, 7), (0, 7)	today	44675	436123	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+REQUEST	4	qa (2, 7), (2, 8)	steps	54685	521843	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	4	qa (2, 7), (2, 8)	tree	57470	528349	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	4	qa (2, 7), (2, 8)	today	55733	522394	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	4	qa (⊥, 7), (0, 7)	steps	19465	200192	false	unattainable: no valuation of the domain has this input
+REQUEST	4	qa (⊥, 7), (0, 7)	tree	19943	198301	false	unattainable: no valuation of the domain has this input
+REQUEST	4	qa (⊥, 7), (0, 7)	today	20020	198370	false	unattainable: no valuation of the domain has this input
+REQUEST	4	qt6 (0, 7), (0, 7)	steps	55182	486456	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	4	qt6 (0, 7), (0, 7)	tree	53853	492848	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	4	qt6 (0, 7), (0, 7)	today	52523	487400	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	4	qt6 (2, 7), (2, 8)	steps	62254	536609	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	4	qt6 (2, 7), (2, 8)	tree	61650	543009	true	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	4	qt6 (2, 7), (2, 8)	today	60822	531324	false	unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+REQUEST	4	qt7 (2, 7), (2, 8)	steps	55270	495555	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	4	qt7 (2, 7), (2, 8)	tree	55230	501974	true	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	4	qt7 (2, 7), (2, 8)	today	55788	495870	false	unanswered: no rule of the table applies (the checker is exact for the table at this input)
+REQUEST	4	qa (0, 10^30), any	steps	70795	513589	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	4	qa (0, 10^30), any	tree	72956	520561	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	4	qa (0, 10^30), any	today	1466408	23982174	false	FAILED maximum recursion depth has been reached
+REQUEST	4	qa (2, 10^30), any	steps	81412	594315	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	4	qa (2, 10^30), any	tree	77902	600942	true	unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+REQUEST	4	qa (2, 10^30), any	today	1642701	23987374	false	FAILED maximum recursion depth has been reached
+REQUEST	4	qa (0, 3000), any	steps	71275	491286	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	4	qa (0, 3000), any	tree	70524	498257	true	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	4	qa (0, 3000), any	today	611573	6874192	false	certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+REQUEST	4	qa (0, 10^30 below), any	steps	1381031	23985485	false	FAILED maximum recursion depth has been reached
+REQUEST	4	qa (0, 10^30 below), any	tree	1322868	23984306	false	FAILED maximum recursion depth has been reached
+REQUEST	4	qa (0, 10^30 below), any	today	1587918	23984494	false	FAILED maximum recursion depth has been reached
+PROOF	qa (0, 7), (0, 7)	today	none	501	2080
+PROOF	qa (0, 7), (0, 7)	steps	found	1477	15036	751	215	968	5477
+PROOF	qa (0, 7), (0, 7)	tree	found	1698	19089	711	205	1214	8016
+PROOF	qa (2, 7), (2, 8)	today	none	321	2064
+PROOF	qa (2, 7), (2, 8)	steps	found	1593	15060	751	219	703	5471
+PROOF	qa (2, 7), (2, 8)	tree	found	1316	19074	711	209	985	8023
+PROOF	qa (⊥, 7), (0, 7)	today	none	280	2064
+PROOF	qa (⊥, 7), (0, 7)	steps	none	170	1457
+PROOF	qa (⊥, 7), (0, 7)	tree	none	74	1170
+PROOF	qt6 (0, 7), (0, 7)	today	none	218	2065
+PROOF	qt6 (0, 7), (0, 7)	steps	found	1027	15047	751	215	679	5458
+PROOF	qt6 (0, 7), (0, 7)	tree	found	1336	19066	711	205	1004	8010
+PROOF	qt6 (2, 7), (2, 8)	today	none	224	2079
+PROOF	qt6 (2, 7), (2, 8)	steps	found	1106	15211	2683	254	1778	14672
+PROOF	qt6 (2, 7), (2, 8)	tree	found	1393	19024	2643	252	2074	17206
+PROOF	qt7 (2, 7), (2, 8)	today	none	276	2064
+PROOF	qt7 (2, 7), (2, 8)	steps	found	1020	15026	751	219	717	5465
+PROOF	qt7 (2, 7), (2, 8)	tree	found	1308	19059	711	209	977	8017
+PROOF	qa (0, 10^30), any	today	none	218	1911
+PROOF	qa (0, 10^30), any	steps	found	1029	15103	2279	242	868	6331
+PROOF	qa (0, 10^30), any	tree	found	1347	19139	2179	240	1170	8905
+PROOF	qa (2, 10^30), any	today	none	246	1914
+PROOF	qa (2, 10^30), any	steps	found	1069	15072	2279	246	930	6338
+PROOF	qa (2, 10^30), any	tree	found	1362	19134	2179	244	1087	8912
+PROOF	qa (0, 3000), any	today	none	188	1911
+PROOF	qa (0, 3000), any	steps	found	1002	14996	1769	223	783	6043
+PROOF	qa (0, 3000), any	tree	found	1328	19086	1729	221	1090	8617
+PROOF	qa (0, 10^30 below), any	today	none	281	1908
+PROOF	qa (0, 10^30 below), any	steps	none	147	1531
+PROOF	qa (0, 10^30 below), any	tree	none	75	1253

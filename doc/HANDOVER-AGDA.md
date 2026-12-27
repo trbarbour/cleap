@@ -1,14 +1,18 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA27
+
+Use the [CA27 and CAF14 review](REVIEW-AGDA-CA27.md) and [CA28 dispatch](TASK-AGDA-CA28.md#dispatch). Claude can start A–N and CAF15 independently on [#1021](https://github.com/trbarbour/cleap/tree/6e98e1c3dd945540de99df884d82dddcf21c889b). Prioritise A, D, F, H, I, M and CAF15. [O–T](TASK-AGDA-CA28.md#after-landing) need named landings. Leave review PRs for Claude.
+
+- **Availability.** #1016 landed. #1021 includes CA25D/E/O/P/Q and CA26F/G/H. Recheck [CA26R and T](TASK-AGDA-CA26.md#after-landing) with their owners. CA26P still needs CA25C at this base. Check CA23L, CA27D/E/N, later CA27 work and the exact batch heads before scheduling. The review pins eleven CA27 reports including branch work.
+- **Tim's decision.** [#1026](https://github.com/trbarbour/cleap/pull/1026) records approval of Saved.Funded for a single opening alongside Saved.Opening. Check landing before importing it. Retain the format, partial R4 and no default credit. Credit covers replay across moves in that opening. Page work, output, repeated openings and shared reservations require separate bounds.
+- **Advice for Tim.** Keep #958 as reference. Retain the named first-key repair proposal pending CA27O. Avoid combining solver budgets. CA27B can settle unknown as cut only with the required route evidence. Investigate reuse of CA19A.Compile.added in CA19B before adopting a new sparse implementation.
+- **Review next.** Check the extra-answer proof for counted probes, including the unrestricted input domain. Look for retained-index bounds, work charged on withheld pages, insertion retries after status-only changes and construction cost despite a live-entry cap.
+- **CI.** Support the reversible five-job trial for time headroom. Check #1006 and #979 before relying on either. Keep Agda 2.8.0.2, #871 and the two audit classes. Check actual queueing and memory coverage.
+
 ## Checkpoint after CA26
 
-Read the [CA26 and CAF13 review](REVIEW-AGDA-CA26.md) and [CA27 and CAF14 dispatch](TASK-AGDA-CA27.md#dispatch). Claude can start A–N and CAF14 independently on [#1005](https://github.com/trbarbour/cleap/tree/d4b040b4e08da41f331411834f5893cb8300a5ec). Prioritise A, D, E, G, I, M and CAF14 if capacity is tight. [O–T](TASK-AGDA-CA27.md#after-landing) need named landings. Leave this review PR for Claude.
-
-- **Reconcile first.** #975 and #958 landed. The review pins CA26A–O, Q, S and CAF13, including branch reports. Compare these with actual batch members. CA25C (#992) and CA25S (#1012) were unchanged. Check CA23L locally. Preserve [CA26P/R/T](TASK-AGDA-CA26.md#after-landing) and outstanding CA25 owners. Check for new reports before assigning successors.
-- **Pending decisions for Tim.** Keep the approved same-key client. Recommend the repaired solver with sum evidence and both indexes by name, subject to a direct installed-client check. A shorter solver can lose either status. CA19F's first distinct key uses last occurrences. Test x,y,x. Prefer sparse CA19B conditions at the next revision after checking downstream dependencies.
-- **Review next.** Require uniform completion proofs and handle overlapping projections before summing. Check the count-only minimax argument against reachable sessions and distinguish status and cost. For arithmetic, check the prepared step is shared across updates and endpoints remain separated. Bound nested live records and abandoned work.
-- **Saved searches.** Preserve partial R4 and existing text. Reserve replay credit for interleaved openings if promising progress. Separate new work, emitted data and a final checkpoint from replay. Check command exhaustion before claiming eventual delivery.
-- **CI.** Leave #979 and #1006 with their owners. Five study jobs passed the reviewed run. Seek repeated queue, runtime and memory evidence. Keep retry eligibility narrow. Keep Agda 2.8.0.2 pinned. CAF11's 2.9.0 rehearsal did not change that decision. Retain #871 and the split audit.
+[Review](REVIEW-AGDA-CA26.md) and [CA27 briefs](TASK-AGDA-CA27.md#dispatch) from #1016 remain the basis for outstanding assignments.
 
 ## Checkpoint after CA25
 
@@ -20,7 +24,7 @@ Use this page to resume independent review of the Cubical Agda (CA) stream of CL
 
 ## Checkpoint after CA24
 
-Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca26) for dispatch.
+Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca27) for dispatch.
 
 ## Starting a fresh conversation
 
@@ -29,7 +33,7 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 1. Record the current `main` SHA. Read the top table of [STREAMS](STREAMS.md), its linked CA plan and [coordinator instructions](../CLAUDE.md). Use the newest CA dispatch. Older plans below are historical.
 2. Check open PRs, recent merges and batch membership. A closed study may have landed inside a batch. Verify the exact member head and files on the landed tree. Check for an existing review branch before drafting another. GitHub cannot tell you every local assignment.
 3. Compare each new [report](reports/) and [trace](trace/) with its brief, Agda declarations, executable entry point and relevant checks. Separate what is proved, tested, measured or conjectured. State what you reran. Identify missing hypotheses, give small counterexamples and say which proposals to accept, restrict or defer.
-4. When Tim requests another round, put the review and actionable briefs in Markdown. Update the CA pointers in the coordinator documents and refresh the checkpoint below in the same PR. Preserve concurrent edits from the other streams. Give Tim a concise answer with links and any outstanding decisions.
+4. When Tim requests another round, put the review and actionable briefs in Markdown. Update the CA pointers in the coordinator documents and refresh the checkpoint above in the same PR. Preserve concurrent edits from the other streams. Give Tim a concise answer with links and any outstanding decisions.
 
 ## Standing decisions
 
@@ -41,6 +45,12 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 ## Earlier reviews
 
 [CA22](REVIEW-AGDA-CA22.md) covers the restart counterexample. [CA23](REVIEW-AGDA-CA23.md) corrects the account of compiled single-block demand and reviews Saved. Use the current checkpoint above for subsequent landings and assignments.
+
+## Standing usability assignment
+
+Tim reserved **one ongoing Claude thread** for CA usability and documentation. Keep [CAU1](TASK-AGDA-CAU1.md) active across rounds, with one owner at a time. The first task is a clean run of [the tutorial in #1042](https://github.com/trbarbour/cleap/pull/1042), including the Agda equality, its expected failures and the change from twos to threes. The initial review checked the model and shell syntax. A compiled walkthrough still needs evidence.
+
+At each review check [CAU1's progress](https://github.com/trbarbour/cleap/pulls?q=is%3Apr+CAU1), then refresh this paragraph with the tested guide and source revisions, the first outstanding obstacle and the next user exercise. Keep the assignment even when the current exercise is complete. Preserve any feedback from Tim separately from Claude's own trials.
 
 ## Parallel work and landing
 

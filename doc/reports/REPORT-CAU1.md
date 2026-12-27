@@ -1,0 +1,123 @@
+# CAU1: using the Agda study from its guide
+
+27 December 2026 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
+
+## 1. Result
+
+**The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
+
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5).
+
+This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
+
+| Revision | Commit |
+| --- | --- |
+| Guide, from PR 1042 | [`f9656b0f`](https://github.com/trbarbour/cleap/blob/f9656b0f4eafba639adfa1c7dac55818ddc2bc2e/doc/GETTING-STARTED-AGDA.md) |
+| Source that the guide selects | `73d6ec9bcf1d7d2f39282d86f8a846a5bebb0422` |
+| `main` for the second trial | `4cbef56521efa4fbb0a1fa604e8b1c8dad810cff` |
+
+## 2. Setup and times
+
+Ubuntu 24.04 on x86-64, 4 cores, 16 GB, Nix 2.35.4. The store held 73 paths and no Agda, Cubical or GHC. The copies held no Agda build products. The shell gave Agda 2.8.0.2; `toolchain.nix` asserts that version and Cubical 0.9, and the build called GHC 9.12.4.
+
+| Part | Time |
+| --- | ---: |
+| Fetch, copy and open the pinned shell, all downloads included | 40 s |
+| Compile and get the first answer | 45 s |
+| Check `MyPayment.agda` | 1 s |
+| Both existing proof files in step 4 | 2 min 29 s |
+| Rebuild with threes and get the answer | 15 s |
+
+The first two rows were timed with nothing else running. The proofs and the rebuild ran beside two other trials, so read those as rough figures. Everything came from the public Nix cache; a slower connection makes the first row longer.
+
+## 3. What was run
+
+The commands were taken from the guide's code blocks without change. The shell was opened once on a terminal, as a reader would. The later steps ran in the same pinned shell from a script.
+
+| What the brief asks | Outcome |
+| --- | --- |
+| Fuel 2, 3, 5, 6 at target 4, bounds 4 and 2 | `cut`; `cut (4,0)`; `cut (4,0) (2,1) (0,2)`; `exhausted` with the same three pairs |
+| Impossible payment, fuel 2 and 3 | `cut`, then `exhausted`, both without pairs |
+| The other store | `exhausted (4,0) (2,1) (0,2)` |
+| The independent draw | `exhausted (1,0) (0,0)`, against `(1,0)` when shared |
+| All of [`vectors.txt`](../../agda/ca11h/vectors.txt) | 25 requests on both stores: 50 of 50 the same in rows, order and status |
+| `MyPayment.agda` as given | Accepted |
+| Six changed to five | Refused: `cut != exhausted of type Status` |
+| Six restored | Accepted |
+| `CA11H/Exact.agda` and `CA19F/Controls.agda`, sources unchanged | Accepted |
+| Threes, built in `threes` | `exhausted (4,0) (1,1)` |
+| The old program afterwards | Still `exhausted (4,0) (2,1) (0,2)` |
+| The old prediction, with threes | Refused: `1 != 2 of type Nat`, which is in the rows |
+| The prediction `(4,0) (1,1)` | Accepted |
+| Example and prediction restored | Accepted |
+| The guide's regression test, `run.py check` | Passed, 23,070 runs, 1 min 50 s |
+
+Both refusals are Agda's error `UnequalTerms` at the `refl` of `four`, with exit code 42. Neither is a missing module or a failed tool.
+
+All of this up to the last row was repeated from a fresh copy of the same source, and again on `main`. The outputs didn't differ. The checkout from which the copies were made was unchanged at the end.
+
+**What still speaks of twos.** With the program changed to threes, `CA11H/Linked.agda` is still accepted, because it certifies whatever the source program is. `CA11H/Exact.agda` is refused: `Closed.agda`, below it, compares the search with loops that pay x+2y. So the link from source to search follows the edit, and the theorems about payments don't. The guide says the same.
+
+## 4. First friction, and the correction
+
+1. **The pinned shell has no editor.** Step 4 asks the reader to change 6 to 5 and stay in the shell, but `nix-shell --pure` hides `vi`, `vim`, `nano` and `emacs`. This was the first place that needed something the guide didn't say. The guide now says so and gives the `sed` commands.
+2. **The existing proofs take minutes.** The guide didn't say so, and in `CA19F/Controls.agda` the output pauses for up to 25 s. One sentence now says it.
+
+The new commands were run in another fresh copy: accepted, refused with `cut != exhausted`, and accepted again.
+
+## 5. A second problem
+
+**A reader can write a new problem without changing the study's files.** Claude filled a run of four with pieces of length one and three, and then charged one unit of connector for each long piece. The answers changed as predicted, from (4,0), (1,1) to (4,0), (0,1). This ran on `main` at `4cbef565`.
+
+| Request (target, bounds, fuel) | Outcome |
+| --- | --- |
+| Without connectors, 4 4 2 6 | `exhausted (4,0) (1,1)` |
+| With connectors, 4 4 2 6 | `exhausted (4,0) (0,1)` |
+| With connectors, 4 4 2 5 | `cut (4,0)` |
+| Without connectors, 3 2 1 3 | `exhausted (0,1)` |
+| With connectors, 3 2 1 3 | `exhausted`, no answer |
+| With connectors, 3 2 1 2 | `cut`, no answer |
+| A wrong prediction, (1,1) in place of (0,1) | Refused in the rows |
+
+Claude first expected both answers at fuel five. Agda refused that prediction. The answer (0,1) needs 4+2 decisions, as many as the empty path.
+
+What the author has to supply:
+
+| Part | Lines | What it takes |
+| --- | ---: | --- |
+| The problem, its generated programs and six checks | 46 | Eight imports; one call written by hand on lifted numbers |
+| A certificate that links the search to its source, at any lengths and fuel | 64 | `derive` for the query, and the coins' proofs for `minus` and `settled` |
+| The offer to prune the search (CA19F) | 18 | One generated declaration; the offer is accepted |
+
+The first part is step 6 of the guide, with four of the checks. Its commands were run as printed from fresh copies of the guide's source and of `main`: accepted, refused after the deliberate mistake, and accepted again. The other two parts were tried and aren't in the repository.
+
+**From the terminal.** A driver of 23 lines, with a library file of four, compiles the problem with connectors. It takes the parser and the printer from the coins' clients, and copies only the three lines for input and output. The guide has it at the end of step 6. Run from fresh copies of the guide's source and of `main` at `97e32c45`, it gave the answers of the checks above. For 10 10 3 13 and 40 40 10 50 it gave the pairs of an independent enumeration, in the same order. `4 4 2` and `x` were `not a request`.
+
+**Not done:** a general theorem about the answers, as `Exact.agda` has for the coins.
+
+**Friction.** The rule for a call with three numbers is private in `CA11H/Linked.agda`, so 20 lines of it had to be copied for the certificate. Sharing it would be a new shared interface. That is for its owner and Tim to decide, and nothing here depends on it.
+
+## 6. Stopping a search and going on
+
+**The coins' saved searches work from the terminal as they are.** The guide only pointed to their sources, and the requests were described only in comments of `Saved/Program.agda`. Its new step 7 stops a search after one answer and goes on in another process.
+
+| Tried | Outcome |
+| --- | --- |
+| One page of one answer | (4,0) after 20 steps, and a text |
+| The text in a new process, 20 steps and then three pages | (2,1), (0,2), then `exhausted` after 73 steps, as in a search that never stopped |
+| The same with the other store | The same answers and numbers |
+| Too few steps, or none | `missing`, with the number still needed |
+| Another query | `other query` |
+| A changed digit | `damaged` |
+| The program changed to threes | `other program` |
+
+**Friction.** A first reader would expect the text to continue at once. It has to be given the steps first, and the guide says why. The query and the text's limits must also be typed again.
+
+The step's commands were run as printed from fresh copies of the guide's source and of `main` at `00ab5f02`. The output was the same as printed, character for character.
+
+## 7. Next
+
+- **Open:** Tim's own first session.
+- **Next exercise:** the first obstacle that Tim reports. Without one, storing searches of the reader's own problem, after `Saved/Coins.agda`.
+
+To repeat this, take the guide at the revision above and run its blocks in order. Between them, make the edits that it describes in words.

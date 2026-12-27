@@ -1,0 +1,11 @@
+# Step CA27E. ../gate.py explains the kinds.
+driver	ca27e/Main.agda	--cubical-compatible	CA27E.Program as a program; what ca27e/run.py compares, counts and times
+library	ca27e/ca27e.agda-lib	name: cleap-agda-ca27e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27E/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA27E/Extend.agda	--safe --cubical-compatible
+support-root	clients/CA27E/Program.agda	--safe --cubical-compatible	reads requests and prints both numbers, the rows of a tuple and whether rows come back; what ca27e/run.py compares, counts and times when compiled
+refused	test/refused/CA27E/ImpossibleTuple.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27E/SignForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27E/TuplesForRows.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27E/WeightsIgnored.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

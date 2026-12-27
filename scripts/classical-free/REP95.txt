@@ -1,0 +1,7 @@
+# Step REP95 (doc/TASK-LEAN-AFTER-976.md): no table for six fields or more lacks a tail of three fields.
+Cleap/Bridge/REP95Walk.lean
+Cleap/Bridge/REP95Reduce.lean
+Cleap/Tests/REP95Data.lean
+Cleap/Tests/REP95First.lean
+Cleap/Tests/REP95Last.lean
+Cleap/Tests/REP95Three.lean

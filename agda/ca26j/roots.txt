@@ -1,0 +1,5 @@
+clients/CA26J/Words.agda
+clients/CA26J/Reached.agda
+clients/CA26J/Pairs.agda
+clients/CA26J/Owed.agda
+clients/CA26J/Controls.agda

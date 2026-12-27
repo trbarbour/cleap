@@ -1,0 +1,1 @@
+step M97: a restart begins with no larger number than the round before it had, for steps M30 and M41; step M76's check never refuses a restart

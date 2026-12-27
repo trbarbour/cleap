@@ -1,0 +1,154 @@
+== small: 6000 requests, 2946 with a row that has a common divisor
+  allowance 10
+    old      excluded 4439, point 1102, lost {}, gained {}; divisors 10684, median 0, 95% 10; steps 20684; µs 154361, median 10, 95% 100, 99% 208, most 1085
+    scan     excluded 4439, point 1102, lost {}, gained {}; divisors 10672, median 0, 95% 10; steps 20695; µs 156147, median 10, 95% 103, 99% 214, most 1218
+    row      excluded 4439, point 1105, lost {}, gained {'point': 3}; divisors 10670, median 0, 95% 10; steps 20680; µs 169777, median 10, 95% 116, 99% 230, most 1140
+    front    excluded 4439, point 1113, lost {}, gained {'point': 11}; divisors 10670, median 0, 95% 10; steps 20701; µs 163444, median 10, 95% 112, 99% 218, most 1239
+    wait     excluded 4439, point 1113, lost {}, gained {'point': 11}; divisors 9291, median 0, 95% 10; steps 21324; µs 208107, median 12, 95% 147, 99% 281, most 1591
+    divided  excluded 4439, point 1114, lost {'point': 2}, gained {'point': 14}; divisors 14468, median 1, 95% 10; steps 19626; µs 241284, median 26, 95% 114, 99% 235, most 1192 small:746 small:2966
+    both     excluded 4439, point 1114, lost {'point': 2}, gained {'point': 14}; divisors 14468, median 1, 95% 10; steps 19626; µs 185630, median 19, 95% 93, 99% 189, most 1045 small:746 small:2966
+  allowance 100
+    old      excluded 4439, point 1139, lost {}, gained {}; divisors 33121, median 0, 95% 40; steps 21524; µs 219735, median 9, 95% 180, 99% 438, most 1569
+    scan     excluded 4439, point 1139, lost {}, gained {}; divisors 21036, median 0, 95% 23; steps 21524; µs 186521, median 9, 95% 148, 99% 297, most 1584
+    row      excluded 4439, point 1139, lost {}, gained {}; divisors 21014, median 0, 95% 23; steps 21478; µs 216374, median 10, 95% 174, 99% 360, most 1626
+    front    excluded 4439, point 1140, lost {}, gained {'point': 1}; divisors 20996, median 0, 95% 23; steps 21481; µs 200047, median 9, 95% 163, 99% 332, most 1323
+    wait     excluded 4439, point 1140, lost {}, gained {'point': 1}; divisors 18678, median 0, 95% 23; steps 22128; µs 164920, median 8, 95% 137, 99% 276, most 1047
+    divided  excluded 4439, point 1139, lost {'point': 2}, gained {'point': 2}; divisors 23693, median 1, 95% 22; steps 20389; µs 276842, median 25, 95% 171, 99% 352, most 1548 small:746 small:2966
+    both     excluded 4439, point 1139, lost {'point': 2}, gained {'point': 2}; divisors 23693, median 1, 95% 22; steps 20414; µs 292062, median 25, 95% 191, 99% 374, most 1569 small:746 small:2966
+  allowance 1000
+    old      excluded 4439, point 1139, lost {}, gained {}; divisors 34100, median 0, 95% 40; steps 21524; µs 249345, median 10, 95% 204, 99% 506, most 2680
+    scan     excluded 4439, point 1139, lost {}, gained {}; divisors 21036, median 0, 95% 23; steps 21524; µs 162695, median 8, 95% 127, 99% 267, most 1074
+    row      excluded 4439, point 1139, lost {}, gained {}; divisors 21014, median 0, 95% 23; steps 21478; µs 216279, median 10, 95% 174, 99% 339, most 1642
+    front    excluded 4439, point 1140, lost {}, gained {'point': 1}; divisors 20996, median 0, 95% 23; steps 21481; µs 232490, median 11, 95% 187, 99% 390, most 1692
+    wait     excluded 4439, point 1140, lost {}, gained {'point': 1}; divisors 18678, median 0, 95% 23; steps 22128; µs 196336, median 9, 95% 164, 99% 347, most 1556
+    divided  excluded 4439, point 1139, lost {'point': 2}, gained {'point': 2}; divisors 23693, median 1, 95% 22; steps 20389; µs 265326, median 23, 95% 167, 99% 334, most 1600 small:746 small:2966
+    both     excluded 4439, point 1139, lost {'point': 2}, gained {'point': 2}; divisors 23693, median 1, 95% 22; steps 20414; µs 265181, median 23, 95% 165, 99% 342, most 1584 small:746 small:2966
+
+== modest: 4000 requests, 4000 with a row that has a common divisor
+  allowance 10
+    old      excluded 2926, point 413, lost {}, gained {}; divisors 10840, median 0, 95% 10; steps 18321; µs 122334, median 9, 95% 117, 99% 329, most 1052
+    scan     excluded 2926, point 413, lost {}, gained {}; divisors 10840, median 0, 95% 10; steps 18321; µs 158075, median 11, 95% 146, 99% 453, most 1462
+    row      excluded 2939, point 426, lost {'point': 1}, gained {'point': 14, 'excluded': 13}; divisors 10840, median 0, 95% 10; steps 17519; µs 155741, median 11, 95% 146, 99% 441, most 1422 modest:3782
+    front    excluded 2954, point 643, lost {'point': 8, 'excluded': 1}, gained {'point': 238, 'excluded': 29}; divisors 10840, median 0, 95% 10; steps 17376; µs 154118, median 11, 95% 140, 99% 380, most 1650 modest:298 modest:762 modest:1919
+    wait     excluded 2954, point 643, lost {'point': 8, 'excluded': 1}, gained {'point': 238, 'excluded': 29}; divisors 7665, median 0, 95% 10; steps 19810; µs 120104, median 9, 95% 119, 99% 291, most 1776 modest:298 modest:762 modest:1919
+    divided  excluded 2958, point 711, lost {'point': 7}, gained {'point': 305, 'excluded': 32}; divisors 23545, median 6, 95% 10; steps 12450; µs 181206, median 36, 95% 95, 99% 215, most 799 modest:307 modest:1605 modest:2474
+    both     excluded 2958, point 711, lost {'point': 7}, gained {'point': 305, 'excluded': 32}; divisors 23545, median 6, 95% 10; steps 12450; µs 157353, median 30, 95% 87, 99% 203, most 626 modest:307 modest:1605 modest:2474
+  allowance 100
+    old      excluded 2957, point 720, lost {}, gained {}; divisors 101752, median 0, 95% 100; steps 18834; µs 489207, median 10, 95% 545, 99% 887, most 3157
+    scan     excluded 2957, point 720, lost {}, gained {}; divisors 101521, median 0, 95% 100; steps 18871; µs 585066, median 12, 95% 660, 99% 997, most 4134
+    row      excluded 2960, point 725, lost {'point': 3}, gained {'point': 8, 'excluded': 3}; divisors 101513, median 0, 95% 100; steps 17246; µs 483896, median 10, 95% 554, 99% 838, most 3413 modest:189 modest:536 modest:3782
+    front    excluded 2962, point 765, lost {'point': 10}, gained {'point': 55, 'excluded': 5}; divisors 101447, median 0, 95% 100; steps 17438; µs 496195, median 10, 95% 574, 99% 865, most 2406 modest:42 modest:189 modest:534
+    wait     excluded 2962, point 767, lost {'point': 10}, gained {'point': 57, 'excluded': 5}; divisors 50696, median 0, 95% 100; steps 20068; µs 382746, median 11, 95% 667, 99% 994, most 3276 modest:42 modest:189 modest:534
+    divided  excluded 2963, point 772, lost {'point': 21}, gained {'point': 73, 'excluded': 6}; divisors 31648, median 6, 95% 26; steps 12982; µs 219796, median 35, 95% 176, 99% 348, most 1518 modest:0 modest:42 modest:189
+    both     excluded 2963, point 772, lost {'point': 21}, gained {'point': 73, 'excluded': 6}; divisors 31648, median 6, 95% 26; steps 12982; µs 176946, median 27, 95% 147, 99% 279, most 1341 modest:0 modest:42 modest:189
+  allowance 1000
+    old      excluded 2948, point 761, lost {}, gained {}; divisors 268005, median 0, 95% 464; steps 18761; µs 1257468, median 10, 95% 1957, 99% 4247, most 6863
+    scan     excluded 2948, point 761, lost {}, gained {}; divisors 201490, median 0, 95% 286; steps 18761; µs 1183254, median 12, 95% 1670, 99% 3618, most 4992
+    row      excluded 2949, point 759, lost {'point': 6}, gained {'point': 4, 'excluded': 1}; divisors 199977, median 0, 95% 282; steps 17208; µs 1323840, median 14, 95% 1861, 99% 3941, most 6082 modest:102 modest:181 modest:189
+    front    excluded 2951, point 778, lost {'point': 6}, gained {'excluded': 3, 'point': 23}; divisors 195991, median 0, 95% 272; steps 17429; µs 869885, median 9, 95% 1224, 99% 2508, most 4777 modest:189 modest:534 modest:536
+    wait     excluded 2955, point 778, lost {'point': 6}, gained {'excluded': 7, 'point': 23}; divisors 123012, median 0, 95% 254; steps 20291; µs 637163, median 9, 95% 1173, 99% 2622, most 4852 modest:189 modest:534 modest:536
+    divided  excluded 2963, point 772, lost {'point': 19}, gained {'excluded': 15, 'point': 30}; divisors 31648, median 6, 95% 26; steps 12982; µs 225394, median 36, 95% 178, 99% 347, most 1485 modest:0 modest:102 modest:189
+    both     excluded 2963, point 772, lost {'point': 19}, gained {'excluded': 15, 'point': 30}; divisors 31648, median 6, 95% 26; steps 12982; µs 226974, median 35, 95% 188, 99% 354, most 1626 modest:0 modest:102 modest:189
+
+== factor: 3000 requests, 3000 with a row that has a common divisor
+  allowance 10
+    old      excluded 2159, point 175, lost {}, gained {}; divisors 9020, median 0, 95% 10; steps 15681; µs 216353, median 13, 95% 285, 99% 872, most 2724
+    scan     excluded 2159, point 175, lost {}, gained {}; divisors 9020, median 0, 95% 10; steps 15681; µs 298532, median 18, 95% 389, 99% 1302, most 3749
+    row      excluded 2187, point 236, lost {}, gained {'excluded': 28, 'point': 61}; divisors 9020, median 0, 95% 10; steps 14354; µs 266062, median 17, 95% 343, 99% 1049, most 3823
+    front    excluded 2208, point 479, lost {'point': 1}, gained {'excluded': 49, 'point': 305}; divisors 9020, median 0, 95% 10; steps 14292; µs 167543, median 13, 95% 221, 99% 519, most 2782 factor:1505
+    wait     excluded 2208, point 479, lost {'point': 1}, gained {'excluded': 49, 'point': 305}; divisors 6319, median 0, 95% 10; steps 16187; µs 194681, median 15, 95% 279, 99% 627, most 3184 factor:1505
+    divided  excluded 2212, point 547, lost {'point': 2}, gained {'point': 374, 'excluded': 53}; divisors 18694, median 6, 95% 10; steps 9759; µs 106241, median 28, 95% 73, 99% 163, most 845 factor:1233 factor:1505
+    both     excluded 2212, point 547, lost {'point': 2}, gained {'point': 374, 'excluded': 53}; divisors 18694, median 6, 95% 10; steps 9759; µs 120797, median 31, 95% 88, 99% 198, most 966 factor:1233 factor:1505
+  allowance 100
+    old      excluded 2142, point 186, lost {}, gained {}; divisors 90200, median 0, 95% 100; steps 15936; µs 1252891, median 22, 95% 1919, 99% 3102, most 9356
+    scan     excluded 2142, point 186, lost {}, gained {}; divisors 90200, median 0, 95% 100; steps 15936; µs 756773, median 13, 95% 1158, 99% 1834, most 5621
+    row      excluded 2166, point 227, lost {'point': 2}, gained {'excluded': 24, 'point': 43}; divisors 90200, median 0, 95% 100; steps 12984; µs 959758, median 18, 95% 1459, 99% 2230, most 6059 factor:1467 factor:2908
+    front    excluded 2183, point 464, lost {'point': 2}, gained {'excluded': 41, 'point': 280}; divisors 90200, median 0, 95% 100; steps 13105; µs 867407, median 18, 95% 1302, 99% 1823, most 5031 factor:1467 factor:1505
+    wait     excluded 2195, point 474, lost {'point': 2}, gained {'excluded': 53, 'point': 290}; divisors 40249, median 0, 95% 100; steps 15494; µs 568152, median 19, 95% 1314, 99% 1956, most 5308 factor:1467 factor:1505
+    divided  excluded 2216, point 587, lost {'point': 2}, gained {'point': 403, 'excluded': 74}; divisors 25101, median 6, 95% 27; steps 10176; µs 146141, median 31, 95% 154, 99% 290, most 2345 factor:1467 factor:1505
+    both     excluded 2216, point 587, lost {'point': 2}, gained {'point': 403, 'excluded': 74}; divisors 25101, median 6, 95% 27; steps 10176; µs 156016, median 32, 95% 173, 99% 335, most 1705 factor:1467 factor:1505
+  allowance 1000
+    old      excluded 2140, point 208, lost {}, gained {}; divisors 901050, median 0, 95% 1000; steps 14906; µs 5342840, median 15, 95% 8375, 99% 9777, most 14232
+    scan     excluded 2140, point 208, lost {}, gained {}; divisors 901050, median 0, 95% 1000; steps 14906; µs 5120448, median 14, 95% 7747, 99% 9351, most 12703
+    row      excluded 2159, point 256, lost {'point': 1}, gained {'excluded': 19, 'point': 49}; divisors 901050, median 0, 95% 1000; steps 12255; µs 4651882, median 14, 95% 7011, 99% 8511, most 12466 factor:1009
+    front    excluded 2176, point 475, lost {'point': 3}, gained {'excluded': 36, 'point': 270}; divisors 901050, median 0, 95% 1000; steps 12766; µs 5026761, median 17, 95% 7491, 99% 9843, most 11913 factor:872 factor:1009 factor:1505
+    wait     excluded 2194, point 488, lost {'point': 2}, gained {'excluded': 54, 'point': 282}; divisors 379549, median 0, 95% 1000; steps 15351; µs 2210125, median 13, 95% 6015, 99% 8240, most 10465 factor:1009 factor:1505
+    divided  excluded 2216, point 587, lost {'point': 2}, gained {'point': 381, 'excluded': 76}; divisors 25101, median 6, 95% 27; steps 10176; µs 137894, median 29, 95% 146, 99% 267, most 1625 factor:1505 factor:2957
+    both     excluded 2216, point 587, lost {'point': 2}, gained {'point': 381, 'excluded': 76}; divisors 25101, median 6, 95% 27; steps 10176; µs 173691, median 35, 95% 196, 99% 370, most 2448 factor:1505 factor:2957
+
+== large: 3000 requests, 0 with a row that has a common divisor
+  allowance 10
+    old      excluded 2200, point 123, lost {}, gained {}; divisors 8600, median 0, 95% 10; steps 17180; µs 232934, median 12, 95% 283, 99% 1339, most 3428
+    scan     excluded 2200, point 123, lost {}, gained {}; divisors 8600, median 0, 95% 10; steps 17180; µs 249009, median 13, 95% 307, 99% 1484, most 3517
+    row      excluded 2200, point 123, lost {}, gained {}; divisors 8600, median 0, 95% 10; steps 17180; µs 243349, median 12, 95% 305, 99% 1476, most 3220
+    front    excluded 2200, point 123, lost {}, gained {}; divisors 8600, median 0, 95% 10; steps 17180; µs 265400, median 13, 95% 333, 99% 1566, most 3381
+    wait     excluded 2200, point 123, lost {}, gained {}; divisors 8600, median 0, 95% 10; steps 17180; µs 313416, median 16, 95% 394, 99% 1740, most 3961
+    divided  excluded 2200, point 123, lost {}, gained {}; divisors 8600, median 0, 95% 10; steps 17180; µs 282623, median 26, 95% 315, 99% 1550, most 3489
+    both     excluded 2200, point 123, lost {}, gained {}; divisors 8600, median 0, 95% 10; steps 17180; µs 275899, median 25, 95% 307, 99% 1376, most 3287
+  allowance 100
+    old      excluded 2208, point 138, lost {}, gained {}; divisors 86000, median 0, 95% 100; steps 16635; µs 894513, median 16, 95% 1294, 99% 3176, most 7709
+    scan     excluded 2208, point 138, lost {}, gained {}; divisors 86000, median 0, 95% 100; steps 16635; µs 760498, median 13, 95% 1106, 99% 2779, most 6486
+    row      excluded 2208, point 138, lost {}, gained {}; divisors 86000, median 0, 95% 100; steps 16635; µs 958190, median 16, 95% 1397, 99% 3197, most 7722
+    front    excluded 2208, point 138, lost {}, gained {}; divisors 86000, median 0, 95% 100; steps 16635; µs 1041494, median 17, 95% 1496, 99% 3548, most 9718
+    wait     excluded 2208, point 138, lost {}, gained {}; divisors 86000, median 0, 95% 100; steps 16635; µs 961036, median 16, 95% 1351, 99% 3276, most 8619
+    divided  excluded 2208, point 138, lost {}, gained {}; divisors 86000, median 0, 95% 100; steps 16635; µs 913477, median 29, 95% 1278, 99% 2968, most 7909
+    both     excluded 2208, point 138, lost {}, gained {}; divisors 86000, median 0, 95% 100; steps 16635; µs 1130020, median 35, 95% 1578, 99% 3608, most 9270
+  allowance 1000
+    old      excluded 2193, point 139, lost {}, gained {}; divisors 858288, median 0, 95% 1000; steps 14859; µs 4897690, median 13, 95% 7667, 99% 9154, most 11338
+    scan     excluded 2193, point 139, lost {}, gained {}; divisors 858288, median 0, 95% 1000; steps 14859; µs 4863719, median 14, 95% 7581, 99% 8942, most 11836
+    row      excluded 2193, point 139, lost {}, gained {}; divisors 858288, median 0, 95% 1000; steps 14859; µs 6629268, median 22, 95% 10215, 99% 12362, most 14229
+    front    excluded 2193, point 139, lost {}, gained {}; divisors 858288, median 0, 95% 1000; steps 14859; µs 4982846, median 14, 95% 7772, 99% 9188, most 10814
+    wait     excluded 2193, point 139, lost {}, gained {}; divisors 858288, median 0, 95% 1000; steps 14859; µs 5109583, median 15, 95% 7770, 99% 9626, most 19035
+    divided  excluded 2193, point 139, lost {}, gained {}; divisors 858288, median 0, 95% 1000; steps 14859; µs 5086216, median 27, 95% 7855, 99% 9898, most 14001
+    both     excluded 2193, point 139, lost {}, gained {}; divisors 858288, median 0, 95% 1000; steps 14859; µs 5432345, median 30, 95% 8319, 99% 10312, most 13632
+
+== mixed: 3000 requests, 3000 with a row that has a common divisor
+  allowance 10
+    old      excluded 2338, point 196, lost {}, gained {}; divisors 7240, median 0, 95% 10; steps 16004; µs 258269, median 12, 95% 409, 99% 1130, most 4537
+    scan     excluded 2338, point 196, lost {}, gained {}; divisors 7240, median 0, 95% 10; steps 16004; µs 270645, median 13, 95% 438, 99% 1147, most 4497
+    row      excluded 2351, point 238, lost {}, gained {'point': 42, 'excluded': 13}; divisors 7240, median 0, 95% 10; steps 15256; µs 351505, median 17, 95% 544, 99% 1646, most 4229
+    front    excluded 2367, point 368, lost {'point': 2}, gained {'point': 174, 'excluded': 29}; divisors 7240, median 0, 95% 10; steps 15015; µs 247823, median 16, 95% 383, 99% 931, most 2629 mixed:1784 mixed:2542
+    wait     excluded 2367, point 369, lost {'point': 2}, gained {'point': 175, 'excluded': 29}; divisors 5269, median 0, 95% 10; steps 16445; µs 259855, median 17, 95% 424, 99% 934, most 2897 mixed:1784 mixed:2542
+    divided  excluded 2371, point 397, lost {}, gained {'point': 201, 'excluded': 33}; divisors 18610, median 6, 95% 10; steps 11001; µs 169746, median 41, 95% 141, 99% 318, most 1147
+    both     excluded 2371, point 397, lost {}, gained {'point': 201, 'excluded': 33}; divisors 18610, median 6, 95% 10; steps 11001; µs 142478, median 33, 95% 123, 99% 289, most 909
+  allowance 100
+    old      excluded 2308, point 182, lost {}, gained {}; divisors 72400, median 0, 95% 100; steps 14875; µs 787669, median 15, 95% 1389, 99% 2327, most 9016
+    scan     excluded 2308, point 182, lost {}, gained {}; divisors 72400, median 0, 95% 100; steps 14875; µs 1000830, median 19, 95% 1766, 99% 3022, most 9562
+    row      excluded 2316, point 208, lost {}, gained {'point': 26, 'excluded': 8}; divisors 72400, median 0, 95% 100; steps 13260; µs 724142, median 15, 95% 1262, 99% 2174, most 6580
+    front    excluded 2332, point 346, lost {'excluded': 1, 'point': 2}, gained {'point': 166, 'excluded': 25}; divisors 72400, median 0, 95% 100; steps 13129; µs 613482, median 14, 95% 1075, 99% 1540, most 3076 mixed:76 mixed:1618 mixed:2542
+    wait     excluded 2351, point 361, lost {'excluded': 1, 'point': 2}, gained {'point': 181, 'excluded': 44}; divisors 35959, median 0, 95% 100; steps 15530; µs 386817, median 13, 95% 905, 99% 1518, most 2746 mixed:76 mixed:1618 mixed:2542
+    divided  excluded 2359, point 393, lost {'point': 2, 'excluded': 1}, gained {'point': 213, 'excluded': 52}; divisors 59087, median 6, 95% 100; steps 10458; µs 372658, median 38, 95% 696, 99% 1066, most 1982 mixed:323 mixed:1618 mixed:1638
+    both     excluded 2359, point 393, lost {'point': 2, 'excluded': 1}, gained {'point': 213, 'excluded': 52}; divisors 59087, median 6, 95% 100; steps 10458; µs 310772, median 30, 95% 573, 99% 866, most 2095 mixed:323 mixed:1618 mixed:1638
+  allowance 1000
+    old      excluded 2302, point 180, lost {}, gained {}; divisors 724000, median 0, 95% 1000; steps 14058; µs 5192451, median 20, 95% 9123, 99% 12644, most 14982
+    scan     excluded 2302, point 180, lost {}, gained {}; divisors 724000, median 0, 95% 1000; steps 14058; µs 4191125, median 14, 95% 7423, 99% 9671, most 11400
+    row      excluded 2312, point 206, lost {}, gained {'point': 26, 'excluded': 10}; divisors 724000, median 0, 95% 1000; steps 12524; µs 4202090, median 16, 95% 7374, 99% 10551, most 15636
+    front    excluded 2327, point 346, lost {'point': 2}, gained {'point': 168, 'excluded': 25}; divisors 724000, median 0, 95% 1000; steps 12768; µs 4272849, median 17, 95% 7332, 99% 9878, most 13342 mixed:1618 mixed:2542
+    wait     excluded 2351, point 364, lost {'point': 2}, gained {'point': 186, 'excluded': 49}; divisors 342859, median 0, 95% 1000; steps 15507; µs 1987898, median 13, 95% 5440, 99% 8132, most 12366 mixed:1618 mixed:2542
+    divided  excluded 2356, point 406, lost {'point': 1}, gained {'point': 227, 'excluded': 54}; divisors 364637, median 6, 95% 1000; steps 10218; µs 1721115, median 35, 95% 4764, 99% 5946, most 8573 mixed:1618
+    both     excluded 2356, point 406, lost {'point': 1}, gained {'point': 227, 'excluded': 54}; divisors 364637, median 6, 95% 1000; steps 10218; µs 2136191, median 42, 95% 5928, 99% 7285, most 8371 mixed:1618
+
+== answers in all sets
+  allowance 10: old 16071, scan 16071, row 16244, front 16894, wait 16895, divided 17072, both 17072
+  allowance 100: old 16419, scan 16419, row 16526, front 16977, wait 17035, divided 17214, both 17214
+  allowance 1000: old 16449, scan 16449, row 16551, front 16964, wait 17041, divided 17210, both 17210
+
+== the family, allowance 1000
+  old      divisors at most 1000, most µs 18132; stopped: d1000:1 (short r1/3 facts), d1009:1 (short r0/1002 facts), d1000000:1 (short r0/1002 facts), d~10^9:1 (short r0/1002 facts), d~10^30:1 (short r0/1002 facts), d~10^100:1 (short r0/1002 facts)
+  scan     divisors at most 1000, most µs 20077; stopped: d1000:1 (short r1/3 facts), d1009:1 (short r0/1002 facts), d1000000:1 (short r0/1002 facts), d~10^9:1 (short r0/1002 facts), d~10^30:1 (short r0/1002 facts), d~10^100:1 (short r0/1002 facts)
+  row      divisors at most 1000, most µs 13912; stopped: none
+  front    divisors at most 1000, most µs 9152; stopped: none
+  wait     divisors at most 2, most µs 135; stopped: none
+  divided  divisors at most 2, most µs 126; stopped: none
+  both     divisors at most 2, most µs 109; stopped: none
+
+== instructions, the empty file not taken off
+empty old 183134426
+large-first divided 5568453388
+large-first old 5537838347
+large-first scan 5537367164
+large-first wait 5577414960
+small-first divided 683354833
+small-first old 638512308
+small-first scan 571868884
+small-first wait 583186622

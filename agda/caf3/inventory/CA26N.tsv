@@ -1,0 +1,12 @@
+# Step CA26N. ../gate.py explains the kinds.
+driver	ca26n/Main.agda	--cubical-compatible	CA26N.Program as a program
+library	ca26n/ca26n.agda-lib	name: cleap-agda-ca26n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26N/Building.agda	--safe --cubical-compatible
+core-root	clients/CA26N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26N/Flow.agda	--safe --cubical-compatible
+support-root	clients/CA26N/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca26n/run.py measures
+core-root	clients/CA26N/Scoped.agda	--safe --cubical-compatible
+refused	test/refused/CA26N/AbandonedIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26N/CutForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26N/OverTheRoom.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26N/ShortRecord.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

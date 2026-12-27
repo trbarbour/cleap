@@ -1,0 +1,4 @@
+live MB, the most that a collection found
+client | 1,001 rows, 2 limits | 1,001 rows, 20 limits | 200,001 rows, 2 limits | 200,001 rows, 20 limits
+**insertions** | 0.12 | 0.13 | 17.73 | 20.62
+the whole list each time | 0.05 | 0.17 | 17.73 | 20.62

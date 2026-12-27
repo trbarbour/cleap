@@ -1,0 +1,156 @@
+KERNEL	0	Bridge.A4Tests.cs(1) any	core	fractions	54449:263852
+KERNEL	0	Bridge.A4Tests.cs(1) any	rest, evidence	fractions	10392:61573
+KERNEL	0	Bridge.A4Tests.cs(1) any	rest, run	fractions	10759:65343
+KERNEL	0	Bridge.A4Tests.cs(1) any	both, evidence	fractions	56067:307965
+KERNEL	0	Bridge.A4Tests.cs(1) any	both, run	fractions	58616:311608
+KERNEL	0	Bridge.A4Tests.cs(1) any	whole	fractions	59822:309098
+KERNEL	0	Bridge.M13Client.round3() any	core	run	2747129:13048465
+KERNEL	0	Bridge.M13Client.round3() any	rest, evidence	run	25009:152083
+KERNEL	0	Bridge.M13Client.round3() any	rest, run	run	24676:152083
+KERNEL	0	Bridge.M13Client.round3() any	both, evidence	run	2387014:13073528
+KERNEL	0	Bridge.M13Client.round3() any	both, run	run	2482932:13073528
+KERNEL	0	Bridge.M13Client.round3() any	whole	run	2503946:13070898
+KERNEL	0	Bridge.M13Client.pinned() 1	core	fractions	3302882:15075241
+KERNEL	0	Bridge.M13Client.pinned() 1	rest, evidence	fractions	24500:145954
+KERNEL	0	Bridge.M13Client.pinned() 1	rest, run	fractions	24258:146449
+KERNEL	0	Bridge.M13Client.pinned() 1	both, evidence	fractions	3219306:15099288
+KERNEL	0	Bridge.M13Client.pinned() 1	both, run	fractions	2987714:15099560
+KERNEL	0	Bridge.M13Client.pinned() 1	whole	fractions	2952976:15096411
+KERNEL	0	Bridge.M9Client.part(1000, 499, 499) any	core	run	537688:2712286
+KERNEL	0	Bridge.M9Client.part(1000, 499, 499) any	rest, evidence	run	304123:1734630
+KERNEL	0	Bridge.M9Client.part(1000, 499, 499) any	rest, run	run	310275:1734630
+KERNEL	0	Bridge.M9Client.part(1000, 499, 499) any	both, evidence	run	671934:3616341
+KERNEL	0	Bridge.M9Client.part(1000, 499, 499) any	both, run	run	662694:3616341
+KERNEL	0	Bridge.M9Client.part(1000, 499, 499) any	whole	run	630391:3613460
+KERNEL	0	Bridge.M9Client.part(100, 10, 10) any	core	run	301294:1409887
+KERNEL	0	Bridge.M9Client.part(100, 10, 10) any	rest, evidence	run	179860:1025588
+KERNEL	0	Bridge.M9Client.part(100, 10, 10) any	rest, run	run	178764:1025588
+KERNEL	0	Bridge.M9Client.part(100, 10, 10) any	both, evidence	run	449205:2313939
+KERNEL	0	Bridge.M9Client.part(100, 10, 10) any	both, run	run	445046:2313939
+KERNEL	0	Bridge.M9Client.part(100, 10, 10) any	whole	run	444721:2311058
+KERNEL	0	Bridge.M9Client.under(100, 200) 49	core	fractions	1085888:4803704
+KERNEL	0	Bridge.M9Client.under(100, 200) 49	rest, evidence	fractions	66641:390710
+KERNEL	0	Bridge.M9Client.under(100, 200) 49	rest, run	fractions	638387:3436827
+KERNEL	0	Bridge.M9Client.under(100, 200) 49	both, evidence	fractions	986053:4949517
+KERNEL	0	Bridge.M9Client.under(100, 200) 49	both, run	fractions	1614850:8009095
+KERNEL	0	Bridge.M9Client.under(100, 200) 49	whole	fractions	1563431:8005778
+KERNEL	0	Bridge.M11Client.three(4, 1) any	core	run	676060:3022993
+KERNEL	0	Bridge.M11Client.three(4, 1) any	rest, evidence	run	626289:3350658
+KERNEL	0	Bridge.M11Client.three(4, 1) any	rest, run	run	592260:3350658
+KERNEL	0	Bridge.M11Client.three(4, 1) any	both, evidence	run	1168914:6321404
+KERNEL	0	Bridge.M11Client.three(4, 1) any	both, run	run	1169583:6321404
+KERNEL	0	Bridge.M11Client.three(4, 1) any	whole	run	1172078:6318626
+KERNEL	0	Bridge.M11Client.three(100, 33) any	core	run	921003:3865209
+KERNEL	0	Bridge.M11Client.three(100, 33) any	rest, evidence	run	636708:3425866
+KERNEL	0	Bridge.M11Client.three(100, 33) any	rest, run	run	626778:3425866
+KERNEL	0	Bridge.M11Client.three(100, 33) any	both, evidence	run	1432566:7163422
+KERNEL	0	Bridge.M11Client.three(100, 33) any	both, run	run	1443527:7163422
+KERNEL	0	Bridge.M11Client.three(100, 33) any	whole	run	1440647:7160644
+KERNEL	0	Bridge.M13Client.halves() any	core	fractions	4706864:23144491
+KERNEL	0	Bridge.M13Client.halves() any	rest, evidence	fractions	5451:33391
+KERNEL	0	Bridge.M13Client.halves() any	rest, run	fractions	6014:33036
+KERNEL	0	Bridge.M13Client.halves() any	both, evidence	fractions	4403891:23148586
+KERNEL	0	Bridge.M13Client.halves() any	both, run	fractions	4409000:23147897
+KERNEL	0	Bridge.M13Client.halves() any	whole	fractions	4592273:23145234
+KERNEL	0	Bridge.M15Client.pinnedOff() 1	core	fractions	2044421:8695318
+KERNEL	0	Bridge.M15Client.pinnedOff() 1	rest, evidence	fractions	26748:144148
+KERNEL	0	Bridge.M15Client.pinnedOff() 1	rest, run	fractions	26824:144609
+KERNEL	0	Bridge.M15Client.pinnedOff() 1	both, evidence	fractions	1882465:8717959
+KERNEL	0	Bridge.M15Client.pinnedOff() 1	both, run	fractions	1896395:8718218
+KERNEL	0	Bridge.M15Client.pinnedOff() 1	whole	fractions	1924302:8715133
+KERNEL	0	Bridge.M15Client.chased() 1	core	fractions	373027:1857652
+KERNEL	0	Bridge.M15Client.chased() 1	rest, evidence	fractions	30072:154099
+KERNEL	0	Bridge.M15Client.chased() 1	rest, run	fractions	112852:577949
+KERNEL	0	Bridge.M15Client.chased() 1	both, evidence	fractions	370807:1969339
+KERNEL	0	Bridge.M15Client.chased() 1	both, run	fractions	464752:2394095
+KERNEL	0	Bridge.M15Client.chased() 1	whole	fractions	465306:2391008
+KERNEL	0	Bridge.M15Client.pinnedBy(1) 1	core	fractions	3352110:15111950
+KERNEL	0	Bridge.M15Client.pinnedBy(1) 1	rest, evidence	fractions	25529:146005
+KERNEL	0	Bridge.M15Client.pinnedBy(1) 1	rest, run	fractions	25193:146500
+KERNEL	0	Bridge.M15Client.pinnedBy(1) 1	both, evidence	fractions	3164176:15136145
+KERNEL	0	Bridge.M15Client.pinnedBy(1) 1	both, run	fractions	3171464:15136406
+KERNEL	0	Bridge.M15Client.pinnedBy(1) 1	whole	fractions	3098481:15133152
+KERNEL	0	Bridge.M15Client.pinnedSum() 1	core	fractions	545540:3240794
+KERNEL	0	Bridge.M15Client.pinnedSum() 1	rest, evidence	fractions	5587:34762
+KERNEL	0	Bridge.M15Client.pinnedSum() 1	rest, run	fractions	5443:34417
+KERNEL	0	Bridge.M15Client.pinnedSum() 1	both, evidence	fractions	513876:3244701
+KERNEL	0	Bridge.M15Client.pinnedSum() 1	both, run	fractions	524474:3243998
+KERNEL	0	Bridge.M15Client.pinnedSum() 1	whole	fractions	504099:3240861
+KERNEL	0	Bridge.M16Client.rounded() any	core	fractions	2029000:9988116
+KERNEL	0	Bridge.M16Client.rounded() any	rest, evidence	fractions	25618:151327
+KERNEL	0	Bridge.M16Client.rounded() any	rest, run	fractions	25042:151788
+KERNEL	0	Bridge.M16Client.rounded() any	both, evidence	fractions	1914308:10012891
+KERNEL	0	Bridge.M16Client.rounded() any	both, run	fractions	1938328:10013160
+KERNEL	0	Bridge.M16Client.rounded() any	whole	fractions	1956047:10010530
+KERNEL	0	Bridge.M21Client.priced(2, 3) 3	core	fractions	9478853:44177297
+KERNEL	0	Bridge.M21Client.priced(2, 3) 3	rest, evidence	fractions	25059:147397
+KERNEL	0	Bridge.M21Client.priced(2, 3) 3	rest, run	fractions	24743:147883
+KERNEL	0	Bridge.M21Client.priced(2, 3) 3	both, evidence	fractions	8899206:44201589
+KERNEL	0	Bridge.M21Client.priced(2, 3) 3	both, run	fractions	8838941:44201845
+KERNEL	0	Bridge.M21Client.priced(2, 3) 3	whole	fractions	8746587:44198518
+KERNEL	0	Bridge.M25Client.halves(7) 0	core	fractions	837729:4047527
+KERNEL	0	Bridge.M25Client.halves(7) 0	rest, evidence	fractions	20958:122071
+KERNEL	0	Bridge.M25Client.halves(7) 0	rest, run	fractions	20979:122640
+KERNEL	0	Bridge.M25Client.halves(7) 0	both, evidence	fractions	778317:4070419
+KERNEL	0	Bridge.M25Client.halves(7) 0	both, run	fractions	766694:4070787
+KERNEL	0	Bridge.M25Client.halves(7) 0	whole	fractions	771792:4067588
+KERNEL	0	Bridge.M4Tests.maxLo(2, 4) 1	core	fractions	123523:624485
+KERNEL	0	Bridge.M4Tests.maxLo(2, 4) 1	rest, evidence	fractions	16753:87805
+KERNEL	0	Bridge.M4Tests.maxLo(2, 4) 1	rest, run	fractions	18353:100616
+KERNEL	0	Bridge.M4Tests.maxLo(2, 4) 1	both, evidence	fractions	133474:680934
+KERNEL	0	Bridge.M4Tests.maxLo(2, 4) 1	both, run	fractions	141674:693334
+KERNEL	0	Bridge.M4Tests.maxLo(2, 4) 1	whole	fractions	133198:690065
+KERNEL	0	Bridge.M6Tests.twiceOnce(2) 5	core	fractions	85589:399999
+KERNEL	0	Bridge.M6Tests.twiceOnce(2) 5	rest, evidence	fractions	22852:128250
+KERNEL	0	Bridge.M6Tests.twiceOnce(2) 5	rest, run	fractions	71132:356093
+KERNEL	0	Bridge.M6Tests.twiceOnce(2) 5	both, evidence	fractions	97471:492064
+KERNEL	0	Bridge.M6Tests.twiceOnce(2) 5	both, run	fractions	139428:719104
+KERNEL	0	Bridge.M6Tests.twiceOnce(2) 5	whole	fractions	136584:716280
+KERNEL	0	Bridge.M8Client.sidesBare(3, 2) any	core	fractions	550173:2746385
+KERNEL	0	Bridge.M8Client.sidesBare(3, 2) any	rest, evidence	fractions	14646:83793
+KERNEL	0	Bridge.M8Client.sidesBare(3, 2) any	rest, run	fractions	15171:88301
+KERNEL	0	Bridge.M8Client.sidesBare(3, 2) any	both, evidence	fractions	528684:2807915
+KERNEL	0	Bridge.M8Client.sidesBare(3, 2) any	both, run	fractions	539905:2812666
+KERNEL	0	Bridge.M8Client.sidesBare(3, 2) any	whole	fractions	531000:2809910
+KERNEL	0	Bridge.M8Client.shared(100, 10) any	core	run	297913:1386637
+KERNEL	0	Bridge.M8Client.shared(100, 10) any	rest, evidence	run	177645:1012643
+KERNEL	0	Bridge.M8Client.shared(100, 10) any	rest, run	run	184034:1012643
+KERNEL	0	Bridge.M8Client.shared(100, 10) any	both, evidence	run	438164:2277559
+KERNEL	0	Bridge.M8Client.shared(100, 10) any	both, run	run	435522:2277559
+KERNEL	0	Bridge.M8Client.shared(100, 10) any	whole	run	439621:2274745
+KERNEL	0	Bridge.M9Client.nested(13, 12) any	core	run	766339:3857255
+KERNEL	0	Bridge.M9Client.nested(13, 12) any	rest, evidence	run	931499:5094322
+KERNEL	0	Bridge.M9Client.nested(13, 12) any	rest, run	run	939517:5094322
+KERNEL	0	Bridge.M9Client.nested(13, 12) any	both, evidence	run	1642623:8895391
+KERNEL	0	Bridge.M9Client.nested(13, 12) any	both, run	run	1726869:8895391
+KERNEL	0	Bridge.M9Client.nested(13, 12) any	whole	run	1580088:8892604
+KERNEL	0	Bridge.M9Client.part(64, 1, 1) any	core	run	296499:1341409
+KERNEL	0	Bridge.M9Client.part(64, 1, 1) any	rest, evidence	run	185265:997340
+KERNEL	0	Bridge.M9Client.part(64, 1, 1) any	rest, run	run	185304:997340
+KERNEL	0	Bridge.M9Client.part(64, 1, 1) any	both, evidence	run	444627:2245322
+KERNEL	0	Bridge.M9Client.part(64, 1, 1) any	both, run	run	436693:2245322
+KERNEL	0	Bridge.M9Client.part(64, 1, 1) any	whole	run	454671:2242439
+KERNEL	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	core	fractions	32170:138097
+KERNEL	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	rest, evidence	fractions	6643:34330
+KERNEL	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	rest, run	fractions	6678:37046
+KERNEL	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	both, evidence	fractions	32804:165568
+KERNEL	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	both, run	fractions	34702:168456
+KERNEL	0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	whole	fractions	33303:165366
+KERNEL	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	core	fractions	29450:128524
+KERNEL	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	rest, evidence	fractions	6506:34486
+KERNEL	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	rest, run	fractions	6931:37213
+KERNEL	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	both, evidence	fractions	31320:156381
+KERNEL	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	both, run	fractions	32010:159282
+KERNEL	0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	whole	fractions	31336:156150
+KERNEL	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	core	fractions	30352:130872
+KERNEL	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	rest, evidence	fractions	5957:32469
+KERNEL	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	rest, run	fractions	6188:35180
+KERNEL	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	both, evidence	fractions	31755:156280
+KERNEL	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	both, run	fractions	32814:159172
+KERNEL	0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	whole	fractions	32338:156089
+KERNEL	0	Bridge.R4Tests.twoPub(1, 3) 2	core	fractions	38838:165504
+KERNEL	0	Bridge.R4Tests.twoPub(1, 3) 2	rest, evidence	fractions	11216:60308
+KERNEL	0	Bridge.R4Tests.twoPub(1, 3) 2	rest, run	fractions	13437:72650
+KERNEL	0	Bridge.R4Tests.twoPub(1, 3) 2	both, evidence	fractions	40639:199331
+KERNEL	0	Bridge.R4Tests.twoPub(1, 3) 2	both, run	fractions	43065:211585
+KERNEL	0	Bridge.R4Tests.twoPub(1, 3) 2	whole	fractions	43799:208327

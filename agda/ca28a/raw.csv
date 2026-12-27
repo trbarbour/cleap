@@ -1,0 +1,183 @@
+keys,"request, conditions",round,milliseconds
+8 keys in turns,"r, before",0,29.14887600036309
+nothing,"-, before",0,3.59141599983559
+8 keys in turns,"r, now",0,11.137145000247983
+one key,"r, now",0,11.085805999755394
+"one key, first and last place differ","r, before",0,226.8871139995099
+all keys different,"r, before",0,12.943268000526587
+8 keys in turns,"e, now",0,6.739637000464427
+nothing,"-, now",0,3.7560159998974996
+"one key, first and last place differ","r, now",0,9.41920300010679
+all keys different,"e, now",0,8.054719000028854
+"one key, first and last place differ","e, now",0,4.214323999804037
+all keys different,"r, now",0,12.407580999933998
+one key,"e, now",0,4.040837000502506
+"one key too expensive, then one key","r, now",0,13.1531349998113
+one key,"e, before",0,3.9953439991222695
+"one key, decided before","r, before",0,219.11567699953594
+"one key too expensive, then one key","r, before",0,225.59792299944093
+"one key too expensive, then one key","e, before",0,8.645251999951142
+"one key, first and last place differ","e, before",0,4.196613000203797
+"one key, decided before","e, now",0,4.092785000466392
+"one key, decided before","r, now",0,9.804085000723717
+"one key, decided before","e, before",0,4.079852000359097
+all keys different,"e, before",0,7.879351000156021
+"one key too expensive, then one key","e, now",0,8.361259000594146
+one key,"r, before",0,223.68203200039716
+8 keys in turns,"e, before",0,6.036810999830777
+"one key, decided before","r, before",1,226.22617199976958
+all keys different,"e, before",1,8.305028999529895
+one key,"e, before",1,4.689687999416492
+"one key, first and last place differ","r, before",1,215.5848779993903
+one key,"e, now",1,4.146756000409368
+8 keys in turns,"e, now",1,4.084403999513597
+8 keys in turns,"e, before",1,3.9211309995152988
+"one key too expensive, then one key","r, before",1,221.496051000031
+8 keys in turns,"r, before",1,26.978317999237333
+"one key, decided before","e, before",1,4.120298000088951
+"one key too expensive, then one key","r, now",1,14.174384999932954
+"one key, decided before","e, now",1,4.48266999956104
+one key,"r, before",1,216.428055000506
+all keys different,"r, before",1,13.244172999293369
+all keys different,"r, now",1,12.65481100017496
+"one key, first and last place differ","r, now",1,9.53212500007794
+8 keys in turns,"r, now",1,10.974128000270866
+all keys different,"e, now",1,8.038587000555708
+nothing,"-, now",1,3.5423970002739225
+"one key, decided before","r, now",1,9.788265999304713
+one key,"r, now",1,10.3971319995253
+"one key too expensive, then one key","e, before",1,8.28471500062733
+"one key, first and last place differ","e, before",1,3.950729999814939
+"one key, first and last place differ","e, now",1,4.6934199999668635
+nothing,"-, before",1,3.4168250003858702
+"one key too expensive, then one key","e, now",1,8.368628999960492
+one key,"r, now",2,11.12088300033065
+one key,"e, before",2,4.304984000555123
+nothing,"-, before",2,3.5135800007992657
+"one key, first and last place differ","e, now",2,3.921946999980719
+"one key, decided before","r, now",2,9.928418000527017
+"one key, first and last place differ","r, now",2,9.513177999906475
+"one key, first and last place differ","r, before",2,217.4199300006876
+"one key, decided before","e, before",2,4.458641000383068
+nothing,"-, now",2,3.671540000141249
+"one key too expensive, then one key","r, now",2,13.749753000411147
+8 keys in turns,"r, now",2,11.653585000203748
+"one key, first and last place differ","e, before",2,4.029927999908978
+all keys different,"e, before",2,7.521083000028739
+8 keys in turns,"r, before",2,26.928935000796628
+"one key too expensive, then one key","e, before",2,8.30681600018579
+all keys different,"e, now",2,7.909171999926912
+all keys different,"r, before",2,12.573734000397963
+8 keys in turns,"e, before",2,4.046050000397372
+"one key, decided before","e, now",2,3.7826150000910275
+"one key, decided before","r, before",2,213.34613500039268
+"one key too expensive, then one key","e, now",2,8.590888000071573
+one key,"r, before",2,220.1260159999947
+8 keys in turns,"e, now",2,5.961093000223627
+all keys different,"r, now",2,13.494477000676852
+"one key too expensive, then one key","r, before",2,224.08731700033968
+one key,"e, now",2,4.2490949999773875
+"one key, decided before","e, now",3,4.45278999995935
+all keys different,"e, before",3,7.765561000269372
+all keys different,"r, now",3,12.931594000292534
+"one key, decided before","r, before",3,217.9869969995707
+"one key, first and last place differ","e, now",3,4.398638999191462
+all keys different,"e, now",3,7.925616999273188
+8 keys in turns,"e, now",3,4.1788199996517505
+nothing,"-, before",3,3.3311990000584046
+one key,"e, before",3,3.7613670001519495
+one key,"r, before",3,211.7775429996982
+"one key too expensive, then one key","r, before",3,220.5407749997903
+"one key too expensive, then one key","e, before",3,8.434784000201034
+"one key, first and last place differ","r, before",3,215.0174620001053
+one key,"e, now",3,4.673024000112491
+8 keys in turns,"r, before",3,28.64313200007018
+nothing,"-, now",3,3.7384309998742538
+8 keys in turns,"r, now",3,10.540097999182763
+"one key, first and last place differ","r, now",3,9.122667999690748
+"one key, first and last place differ","e, before",3,4.079184000147507
+"one key too expensive, then one key","r, now",3,13.426132999484253
+"one key, decided before","r, now",3,9.84617399990384
+one key,"r, now",3,10.479864999979327
+8 keys in turns,"e, before",3,4.2691429998740205
+"one key too expensive, then one key","e, now",3,8.083585999884235
+all keys different,"r, before",3,12.476355000217154
+"one key, decided before","e, before",3,3.7529490000451915
+"one key, decided before","e, now",4,3.9526010004919954
+"one key, first and last place differ","r, now",4,8.74306199966668
+one key,"e, now",4,3.756709999834129
+8 keys in turns,"r, before",4,25.77799599930586
+8 keys in turns,"e, now",4,4.370930000732187
+"one key, decided before","r, before",4,215.71506599957502
+one key,"e, before",4,4.2283700004190905
+all keys different,"e, now",4,7.829416000276979
+one key,"r, before",4,211.55754200026422
+"one key too expensive, then one key","e, before",4,8.40481599971099
+nothing,"-, before",4,3.560073000699049
+all keys different,"r, before",4,12.268956000298203
+8 keys in turns,"e, before",4,4.046985999593744
+all keys different,"r, now",4,12.519038000391447
+"one key too expensive, then one key","e, now",4,9.601642000234278
+"one key, first and last place differ","r, before",4,221.46344900011172
+"one key, first and last place differ","e, before",4,5.435751999357308
+"one key, decided before","r, now",4,10.884949999308446
+"one key too expensive, then one key","r, before",4,220.36845000002359
+"one key, decided before","e, before",4,4.163330000665155
+one key,"r, now",4,10.540195999965363
+8 keys in turns,"r, now",4,11.128131000077701
+all keys different,"e, before",4,8.196128999770735
+nothing,"-, now",4,3.6275860002206173
+"one key, first and last place differ","e, now",4,3.957404000175302
+"one key too expensive, then one key","r, now",4,13.466344000335084
+all keys different,"e, now",5,8.226458000535786
+"one key, first and last place differ","r, before",5,222.15466799934802
+"one key too expensive, then one key","e, now",5,8.539269999346288
+"one key, first and last place differ","e, now",5,4.295508999348385
+"one key too expensive, then one key","r, before",5,219.27811800014751
+all keys different,"r, before",5,13.058239000201866
+one key,"r, before",5,213.63593099977152
+8 keys in turns,"e, before",5,4.547274000287871
+"one key, decided before","e, now",5,4.034495000269089
+one key,"r, now",5,10.301827999683155
+"one key, decided before","r, now",5,10.25261899940233
+"one key too expensive, then one key","r, now",5,13.525927000046067
+8 keys in turns,"e, now",5,4.3854279992956435
+all keys different,"r, now",5,13.462713999615517
+one key,"e, now",5,4.271148000043468
+"one key, decided before","e, before",5,3.891326000484696
+nothing,"-, before",5,3.1842839998716954
+all keys different,"e, before",5,7.705120999162318
+"one key too expensive, then one key","e, before",5,8.01487900025677
+nothing,"-, now",5,3.4199690007881145
+8 keys in turns,"r, now",5,11.189443999683135
+"one key, first and last place differ","r, now",5,9.52929300001415
+8 keys in turns,"r, before",5,26.268976999745064
+"one key, decided before","r, before",5,215.71253899946896
+"one key, first and last place differ","e, before",5,4.170502999841119
+one key,"e, before",5,3.8794800002506236
+nothing,"-, now",6,3.3654649996606167
+all keys different,"e, before",6,7.725321999714652
+one key,"e, before",6,3.8102090002212208
+8 keys in turns,"e, now",6,4.028354000183754
+"one key, first and last place differ","r, before",6,215.32171099988773
+one key,"r, now",6,10.584535000816686
+one key,"r, before",6,213.7990830005947
+"one key, decided before","r, before",6,223.61966600055894
+"one key too expensive, then one key","e, before",6,12.234435000209487
+"one key, first and last place differ","e, now",6,4.9209230000997195
+"one key, first and last place differ","e, before",6,4.589946999658423
+8 keys in turns,"r, before",6,26.92918400043709
+all keys different,"e, now",6,8.857242999511072
+nothing,"-, before",6,3.5012790003747796
+"one key, decided before","e, now",6,3.8041580000935937
+one key,"e, now",6,3.710486999807472
+"one key, decided before","e, before",6,3.7268530004439526
+"one key too expensive, then one key","r, now",6,13.524668000172824
+"one key too expensive, then one key","r, before",6,222.1908159999657
+all keys different,"r, before",6,13.594312000350328
+8 keys in turns,"e, before",6,4.347590999714157
+"one key, decided before","r, now",6,10.277466999468743
+"one key too expensive, then one key","e, now",6,8.218672000111837
+all keys different,"r, now",6,12.48407999992196
+8 keys in turns,"r, now",6,11.420691999774135
+"one key, first and last place differ","r, now",6,9.553623000101652

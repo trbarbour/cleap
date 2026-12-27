@@ -1,0 +1,21 @@
+diff --git a/Cleap/Bridge/M19Confirm.lean b/Cleap/Bridge/M19Confirm.lean
+index 3de69bdc..460349d6 100644
+--- a/Cleap/Bridge/M19Confirm.lean
++++ b/Cleap/Bridge/M19Confirm.lean
+@@ -1,4 +1,5 @@
+ import Cleap.Bridge.M14Find
++import Cleap.Bridge.M107Read
+ import Cleap.Bridge.M19Cert
+ import Cleap.Bridge.M48Read
+ import Cleap.Bridge.NegTableGen
+@@ -198,7 +199,9 @@ def runConfirm (ans : Term) (w? : Option Term) (nm : Name) : TermElabM Report :=
+     instantiateMVars w
+   if w.hasMVar || w.hasFVar then refuse m!"the evidence isn't fully determined: {w}"
+   let ok ← try checked r w catch e =>
+-    let some why ← readRefusal (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w) | throw e
++    -- Read from an equal term with the public numbers written out, where there is one: `Meta` counts a unary number, and stops at some hundred. What can't be read ends as before.
++    let asked := (← M107Read.flatten r.tbl r.ρ r.body (r.point?.map (·.1)) w).getD (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w)
++    let some why ← readRefusal asked | throw e
+     refuse m!"this evidence is refused: {why.text}\nOther evidence may exist"
+   let proof ← match r.point? with
+     | some (_, total) => mkAppM ``M19Cert.ExcludedBy.of #[ok, total]

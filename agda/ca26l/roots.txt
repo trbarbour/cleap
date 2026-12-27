@@ -1,0 +1,7 @@
+# Step CA26L: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA26L/Closed.agda
+clients/CA26L/Controls.agda
+clients/CA26L/Model.agda
+clients/CA26L/Query.agda
+clients/CA26L/Right.agda

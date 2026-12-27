@@ -1,0 +1,85 @@
+ways of the client requests: {'proof': 208, 'mix': 6, 'test': 2} as predicted
+  mix: a pair, all numbers: 5
+  mix: a pair, with an unknown: 1
+  proof: all numbers: 183
+  proof: no input: 25
+  test: an unknown: 2
+to look for the proof and for the mix, mix: at the median 0.27 and 1.00 ms, most 0.33 and 1.40 ms
+to look for the proof and for the mix, proof: at the median 1.87 and 0.78 ms, most 2.80 and 1.55 ms
+to look for the proof and for the mix, test: at the median 0.27 and 0.31 ms, most 0.29 and 0.31 ms
+
+cases: 34 requests, 109 pairs; milliseconds as it is and by the three ways (median, longest)
+    123     128              128     158          mix    two as successors, 3; any: has a result: 4, with a = 2 and b = 2 (a witness g
+    112     120              120     126          mix    two as successors, 3; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+    179     182              123     140          mix    two as successors, 300; any: has a result: 4, with a = 2 and b = 2 (a witness g
+    179     217              132     171          mix    two as successors, 300; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+    660     767              121     128          mix    two as successors, 3000; any: has a result: 4, with a = 2 and b = 2 (a witness g
+    568     570               92      92          mix    two as successors, 3000; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+   1767    1900 gives up     121     121          mix    two as successors, 30000; any: has a result: 4, with a = 2 and b = 2 (a witness g
+   1761    1979 gives up     114     119          mix    two as successors, 30000; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+   2040    2167 gives up     159     173          mix    two as successors, 10^30; any: has a result: 4, with a = 2 and b = 2 (a witness g
+   1769    2405 gives up     118     121          mix    two as successors, 10^30; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+    271     277              187     191          mix    2, one more than 299; any: has a result: 4, with a = 2 and b = 2 (a witness g
+    151     155               98     101          mix    2, one more than 299; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+   1966    1981 gives up     143     148          mix    2, one more than 10^30; any: has a result: 4, with a = 2 and b = 2 (a witness g
+   2509    2657 gives up     137     138          mix    2, one more than 10^30; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+    186     283              187     251          mix    2, 300 as successors; any: has a result: 4, with a = 2 and b = 2 (a witness g
+    185     212              179     224          mix    2, 300 as successors; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+    634     691              651     747          mix    2, 3000 as successors; any: has a result: 4, with a = 2 and b = 2 (a witness g
+    696     713              630     702          mix    2, 3000 as successors; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+    662     683              667     675          test   two as successors, 3000 as successors; any: has a result: 4, with a = 2 and b = 2 (a witness g
+    780    1119              710     877          test   two as successors, 3000 as successors; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+   1754    2460 gives up     277     284          mix    300 as successors, 10^30; any: has a result: 600, with a = 300 and b = 300 (a wit
+   1884    2750 gives up     468     746          mix    300 as successors, 10^30; value: has a result: 600, with a = 300 and b = 300 (check
+   2551    2902 gives up      40      71          mix    an unknown, 10^30; any: unattainable: no valuation of the domain has this 
+   1808    2197 gives up      45      45          mix    an unknown, 10^30; value: unattainable: no valuation of the domain has this 
+     62      71               66      68          mix    10^30, an unknown; any: unattainable: no valuation of the domain has this 
+     34      48               35      41          mix    10^30, an unknown; value: unattainable: no valuation of the domain has this 
+    123     131              120     121          proof  2, 3; any: has a result: 4, with a = 2 and b = 2 (a witness g
+    117     122              114     133          proof  2, 3; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+    128     136              126     129          proof  2, 10^30; any: has a result: 4, with a = 2 and b = 2 (a witness g
+     98     129              119     126          proof  2, 10^30; value: has a result: 4, with a = 2 and b = 2 (checked: ev
+     41      48               44      44          mix    held out: qa (⊥, 10^30): unattainable: no valuation of the domain has this 
+   1857    2458 gives up      48      54          mix    held out: qa (10^30, ⊥): unattainable: no valuation of the domain has this 
+   1870    2374 gives up      94     110          mix    held out: qa (succ 0, 10^30): unanswered: no rule of the table applies (the chec
+   1801    2072 gives up      73      79          mix    held out: qa (0, 10^30): certified: no result at this input, by the rule gu
+
+client requests: 216, 728 pairs; stopped: 0
+as it is: all 139.0 s, median 173 ms, 95 in 100 under 2.6 s, longest 20.1 s
+by the three ways: all 137.6 s, median 169 ms, 95 in 100 under 2.5 s, longest 20.3 s
+proof: 208 requests, 138.54 -> 137.16 s; difference at the median -0.7 ms, from -532.9 to +344.5; heartbeats 5920168617 -> 5920182343, at most +0.007%
+mix: 6 requests, 0.41 -> 0.42 s; difference at the median +1.4 ms, from -3.1 to +5.9; heartbeats 7080923 -> 7440683, at most +11.176%
+test: 2 requests, 0.07 -> 0.07 s; difference at the median -0.2 ms, from -0.4 to +0.0; heartbeats 978136 -> 993055, at most +1.531%
+   +344.5 ms     3659.5 ->    4004.0  proof 10 pairs  heartbeats 32714113 -> 32715809  Bridge.M13Client.round3H() any
+   +191.0 ms     2140.5 ->    2331.4  proof 10 pairs  heartbeats 16470652 -> 16466735  Bridge.M9Client.nested(13, 12) any
+   +189.6 ms     5000.5 ->    5190.1  proof 10 pairs  heartbeats 44207093 -> 44196900  Bridge.M13Client.round3() any
+   +168.7 ms    20132.2 ->   20300.8  proof 10 pairs  heartbeats 154320997 -> 154325830  Bridge.M21Client.priced(2, 3) 3
+    +69.1 ms     2093.2 ->    2162.3  proof  2 pairs  heartbeats 16137372 -> 16134056  Bridge.M11Client.three(100, 33) any
+    +65.3 ms     1537.4 ->    1602.7  proof 10 pairs  heartbeats 13187071 -> 13184100  Bridge.M25Client.halves(7) 0
+    +62.7 ms      949.2 ->    1011.9  proof 10 pairs  heartbeats 8774370 -> 8771234  Bridge.M15Client.pinnedSum() 1
+    +55.9 ms     1900.0 ->    1955.9  proof 10 pairs  heartbeats 16363376 -> 16354162  Bridge.M9Client.under(100, 200) 49
+   -175.6 ms     2638.7 ->    2463.1  proof  2 pairs  heartbeats 23228739 -> 23226089  Bridge.M12Client.gapSum() any
+   -217.6 ms     4146.0 ->    3928.4  proof  2 pairs  heartbeats 33873713 -> 33868470  Bridge.M16Client.rounded() any
+   -332.1 ms     8959.6 ->    8627.5  proof  2 pairs  heartbeats 74755676 -> 74737260  Bridge.M13Client.halves() any
+   -408.2 ms     6778.2 ->    6370.0  proof  2 pairs  heartbeats 52742382 -> 52735718  Bridge.M13Client.pinned() 1
+   -532.9 ms     3724.1 ->    3191.2  proof  2 pairs  heartbeats 27452762 -> 27452158  Bridge.M12Client.gap() any
+    +55.9 ms     1900.0 ->    1955.9  proof 10 pairs  heartbeats 16363376 -> 16354162  Bridge.M9Client.under(100, 200) 49
+   -159.1 ms     6651.0 ->    6492.0  proof 10 pairs  heartbeats 52867962 -> 52873860  Bridge.M15Client.pinnedBy(1) 1
+    -42.5 ms     5491.0 ->    5448.6  proof 10 pairs  heartbeats 41612213 -> 41603425  Bridge.M13Client.round3H() 5
+   +168.7 ms    20132.2 ->   20300.8  proof 10 pairs  heartbeats 154320997 -> 154325830  Bridge.M21Client.priced(2, 3) 3
+     +1.0 ms       69.8 ->      70.8  mix    2 pairs  heartbeats 472311 -> 458785  Bridge.G4Tutorial.qa((0, 7)) (0, 7)
+     +2.7 ms       82.5 ->      85.2  mix    2 pairs  heartbeats 536185 -> 545276  Bridge.G4Tutorial.qa((2, 7)) (2, 8)
+     +5.9 ms       26.6 ->      32.5  mix   10 pairs  heartbeats 212925 -> 235451  Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)
+     +1.2 ms       79.7 ->      80.8  mix    2 pairs  heartbeats 501853 -> 510395  Bridge.R1Tests.qt6((0, 7)) (0, 7)
+     +1.6 ms       65.6 ->      67.2  mix    2 pairs  heartbeats 430630 -> 440342  Bridge.R1Tests.qt6((2, 7)) (2, 8)
+     -3.1 ms       84.1 ->      81.0  mix    2 pairs  heartbeats 510139 -> 519536  Bridge.R1Tests.qt7((2, 7)) (2, 8)
+     +0.0 ms       32.8 ->      32.8  test   2 pairs  heartbeats 246297 -> 247617  Bridge.M1Client.bounded(⊥) any
+     -0.4 ms       33.4 ->      33.0  test   2 pairs  heartbeats 245124 -> 246566  Bridge.M1Client.bounded(⊥) 0
+more than 100 ms slower: Bridge.M13Client.round3H() any (10 pairs) Bridge.M9Client.nested(13, 12) any (10 pairs) Bridge.M13Client.round3() any (10 pairs) Bridge.M21Client.priced(2, 3) 3 (10 pairs)
+the command against itself: Bridge.M13Client.round3() any: 5493 -> 5283 ms, at the median of the pairs +191, slower in 7 of 12
+the command against itself: Bridge.M13Client.round3H() any: 4402 -> 3923 ms, at the median of the pairs -356, slower in 4 of 12
+the command against itself: Bridge.M9Client.nested(13, 12) any: 2228 -> 2248 ms, at the median of the pairs +96, slower in 8 of 12
+the command against three ways: Bridge.M13Client.round3() any: 5347 -> 5351 ms, at the median of the pairs +109, slower in 6 of 12
+the command against three ways: Bridge.M13Client.round3H() any: 4132 -> 3767 ms, at the median of the pairs -138, slower in 6 of 12
+the command against three ways: Bridge.M9Client.nested(13, 12) any: 2154 -> 2213 ms, at the median of the pairs +148, slower in 7 of 12
+to repeat:

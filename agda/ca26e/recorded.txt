@@ -1,0 +1,43 @@
+compared: 5000 requests: the ordered rows by the links and by CA19B's conditions, whether any is left, both numbers of conditions, the comparisons and the price
+  impossible: 1865
+  a key with three places or more: 1920
+  a drawn key decided before: 1227
+  fewer conditions than before: 2179
+  as many conditions: 2821
+  fewer comparisons than pairs: 3059
+noticed: no condition for repeated keys, other rows at 2268 requests
+refused: 4 malformed requests
+for one block of 48 positions, no guard. The numbers by the program: conditions of CA19B, conditions here, keys compared here, price; CA19B compares 1128 pairs of keys
+  one key, open: 1128 47 47 1
+  one key, key 0 decided: 1176 48 0 0
+  all keys different, open: 0 0 1128 48
+  all keys different, key 0 decided: 1 1 1081 47
+  8 keys in turns, open: 120 40 208 8
+  8 keys in turns, key 0 decided: 126 41 161 7
+  8 keys in groups, open: 120 40 68 8
+  8 keys in groups, key 0 decided: 126 41 56 7
+  24 keys in turns, open: 24 24 576 24
+  24 keys in turns, key 0 decided: 26 25 529 23
+what one request enters: the search for a representative (CA26E.Linked.representative), CA19B's comparison (CA26E.Pairs.told-same), renaming conditions (CA14C.Program.map),
+conditions told to the store (CA13H.Store.tell) and steps along it (CA13H.Store.meet). s: links. t: CA19B's conditions
+keys, decisions, engine | representative | told-same | map | tell | meet
+one key, open, s | 48 | 0 | 0 | 47 | 1128
+one key, open, t | 0 | 1176 | 17392 | 1128 | 53016
+one key, key 0 decided, s | 0 | 0 | 0 | 48 | 1176
+one key, key 0 decided, t | 0 | 1176 | 18520 | 1176 | 56448
+all keys different, open, s | 1176 | 0 | 0 | 0 | 0
+all keys different, open, t | 0 | 1176 | 96 | 0 | 0
+all keys different, key 0 decided, s | 1128 | 0 | 0 | 1 | 48
+all keys different, key 0 decided, t | 0 | 1176 | 96 | 1 | 48
+8 keys in turns, open, s | 216 | 0 | 0 | 40 | 820
+8 keys in turns, open, t | 0 | 1176 | 1796 | 120 | 4380
+8 keys in turns, key 0 decided, s | 168 | 0 | 0 | 41 | 868
+8 keys in turns, key 0 decided, t | 0 | 1176 | 1916 | 126 | 4683
+8 keys in groups, open, s | 76 | 0 | 0 | 40 | 960
+8 keys in groups, open, t | 0 | 1176 | 2776 | 120 | 3120
+8 keys in groups, key 0 decided, s | 63 | 0 | 0 | 41 | 1008
+8 keys in groups, key 0 decided, t | 0 | 1176 | 2791 | 126 | 3423
+24 keys in turns, open, s | 600 | 0 | 0 | 24 | 300
+24 keys in turns, open, t | 0 | 1176 | 372 | 24 | 300
+24 keys in turns, key 0 decided, s | 552 | 0 | 0 | 25 | 348
+24 keys in turns, key 0 decided, t | 0 | 1176 | 396 | 26 | 397

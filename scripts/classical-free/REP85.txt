@@ -1,0 +1,4 @@
+# Step REP85 (doc/TASK-LEAN-AFTER-928.md): labels in the generator's order, an experiment.
+Cleap/Bridge/REP85Count.lean
+Cleap/Bridge/REP85Order.lean
+Cleap/Tests/REP85Client.lean

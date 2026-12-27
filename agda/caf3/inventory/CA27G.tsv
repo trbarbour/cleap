@@ -1,0 +1,9 @@
+# Step CA27G. ../gate.py explains the kinds.
+driver	ca27g/Main.agda	--cubical-compatible	CA27G.Program as a program; what ca27g/run.py compares, counts and times
+library	ca27g/ca27g.agda-lib	name: cleap-agda-ca27g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA27G/Index.agda	--safe --cubical-compatible
+support-root	clients/CA27G/Program.agda	--safe --cubical-compatible	reads requests and prints the answers of one index, of CA25F's selection started again on the same paths, and of CA25F's own, and what the index holds; what ca27g/run.py compares, counts and times when compiled
+refused	test/refused/CA27G/MoreFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27G/OneSide.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

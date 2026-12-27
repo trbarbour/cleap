@@ -176,3 +176,25 @@ Lean's side: its command has no saved searches yet, and this text would suit it,
 | The first limit comes from the text | The caller says: from the text, or exactly this one | CA23O |
 | R4 as a whole | **Met in part.** One changed character or two exchanged neighbours are always refused, by proof. One missing or added character isn't always: 3 of 2,657 deletions and 46 of 29,887 insertions were taken for another place ([report](reports/REPORT-SAVED.md), section 5) | A check number of two digits can't notice every change of the length. The format stays as it is |
 | A section in `ARCHITECTURE.md` | None | That document holds principles, and this adds none |
+
+## 10. Opening with a credit
+
+Tim chose on 27 December to offer this beside `Saved.Opening`, for one search alone. It is `Saved.Funded`, with its theorems in `Saved.FundedRight`. `Saved.Opening` and the texts don't change.
+
+**Why.** R6 limits each call. It doesn't limit their sum: a move to the other store makes all transitions again, also in the middle of a replay, and a client can move for ever. With a credit all replays of one opened text together have a limit ([CA23D](reports/REPORT-CA23D.md), [CA24O](reports/REPORT-CA24O.md)).
+
+| Name | What it does |
+| --- | --- |
+| `open-funded C limit w q h text` | As `open-text`. All replays together make at most C transitions |
+| `handle e r` | One event, with what is seen and what was charged |
+| `text-of r` | The text to store, when the search is at its number |
+
+**How to choose the credit.** The number in the text covers one replay and no move. Each move needs the number of its time once more. There is no default.
+
+**What a client must tell apart.** `declined` is about a move that would cost more than is left, and the search goes on as it was. `out-of-credit` is about the credit alone. Only `no-such-number` says that the number is wrong.
+
+**What is promised.** If the credit covers the number in the text, enough calls come to it, or refuse it, whatever was asked before (`decides`). What either way of opening stores is opened by the other (`opens-without`, `opens-with`).
+
+**What isn't.** New transitions for pages aren't charged. One credit isn't shared by several searches: the desks of CA25I and CA26Q are studies, and not offered.
+
+**Why it only re-exports.** The definitions stay in CA23D, CA24A, CA24O and CA25T, where their proofs and tests are. A copy would need both again. The compiled client is tested in `agda/ca25t/run.py`.

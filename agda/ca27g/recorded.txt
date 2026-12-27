@@ -1,0 +1,71 @@
+compared, each history: the answers of one index, of the selector that starts again on the paths, and of CA25F's; and what the index holds afterwards
+queries: 4065
+  without a success: 1537
+histories: 20325
+  numbers in them: 67727
+  numbers past the end: 31804
+noticed: an index made with one unit of fuel less, in 3027 histories
+refused: 10 malformed requests
+what one request enters: places of the search (search), and paths looked at for a key's bit: is the key drawn (drawn), a path halved
+(halved), one side taken (kept-one); then what the index holds: places, cells, paths in the cells
+request | engine | search | drawn | halved | kept-one | places | cells | paths
+16 keys, 16 paths, orders differ, one number | i | 31 | 160 | 156 | 38 | 16 | 5 | 19
+16 keys, 16 paths, orders differ, one number | p | 31 | 0 | 0 | 339 | - | - | -
+16 keys, 16 paths, orders differ, one number | s | 31 | 0 | 0 | 339 | - | - | -
+16 keys, 16 paths, orders differ, 32 times the same | i | 31 | 160 | 156 | 38 | 16 | 5 | 19
+16 keys, 16 paths, orders differ, 32 times the same | p | 31 | 0 | 0 | 10848 | - | - | -
+16 keys, 16 paths, orders differ, 32 neighbours | i | 31 | 168 | 156 | 96 | 24 | 13 | 12
+16 keys, 16 paths, orders differ, 32 neighbours | p | 31 | 0 | 0 | 10800 | - | - | -
+16 keys, 16 paths, orders differ, 32 far apart | i | 31 | 168 | 156 | 96 | 24 | 13 | 12
+16 keys, 16 paths, orders differ, 32 far apart | p | 31 | 0 | 0 | 10768 | - | - | -
+16 keys, 16 paths, orders differ, 32 far apart | s | 31 | 0 | 0 | 10768 | - | - | -
+64 keys, 16 paths, orders differ, one number | i | 31 | 784 | 780 | 38 | 64 | 5 | 19
+64 keys, 16 paths, orders differ, one number | p | 31 | 0 | 0 | 1491 | - | - | -
+64 keys, 16 paths, orders differ, one number | s | 31 | 0 | 0 | 1491 | - | - | -
+64 keys, 16 paths, orders differ, 32 times the same | i | 31 | 784 | 780 | 38 | 64 | 5 | 19
+64 keys, 16 paths, orders differ, 32 times the same | p | 31 | 0 | 0 | 47712 | - | - | -
+64 keys, 16 paths, orders differ, 32 neighbours | i | 31 | 792 | 780 | 96 | 72 | 13 | 12
+64 keys, 16 paths, orders differ, 32 neighbours | p | 31 | 0 | 0 | 47664 | - | - | -
+64 keys, 16 paths, orders differ, 32 far apart | i | 31 | 792 | 780 | 96 | 72 | 13 | 12
+64 keys, 16 paths, orders differ, 32 far apart | p | 31 | 0 | 0 | 47632 | - | - | -
+64 keys, 16 paths, orders differ, 32 far apart | s | 31 | 0 | 0 | 47632 | - | - | -
+256 keys, 16 paths, orders differ, one number | i | 31 | 3280 | 3276 | 38 | 256 | 5 | 19
+256 keys, 16 paths, orders differ, one number | p | 31 | 0 | 0 | 6099 | - | - | -
+256 keys, 16 paths, orders differ, one number | s | 31 | 0 | 0 | 6099 | - | - | -
+256 keys, 16 paths, orders differ, 32 times the same | i | 31 | 3280 | 3276 | 38 | 256 | 5 | 19
+256 keys, 16 paths, orders differ, 32 times the same | p | 31 | 0 | 0 | 195168 | - | - | -
+256 keys, 16 paths, orders differ, 32 neighbours | i | 31 | 3288 | 3276 | 96 | 264 | 13 | 12
+256 keys, 16 paths, orders differ, 32 neighbours | p | 31 | 0 | 0 | 195120 | - | - | -
+256 keys, 16 paths, orders differ, 32 far apart | i | 31 | 3288 | 3276 | 96 | 264 | 13 | 12
+256 keys, 16 paths, orders differ, 32 far apart | p | 31 | 0 | 0 | 195088 | - | - | -
+256 keys, 16 paths, orders differ, 32 far apart | s | 31 | 0 | 0 | 195088 | - | - | -
+256 keys, 16 paths, orders agree, one number | i | 31 | 508 | 504 | 32 | 256 | 5 | 19
+256 keys, 16 paths, orders agree, one number | p | 31 | 0 | 0 | 550 | - | - | -
+256 keys, 16 paths, orders agree, one number | s | 31 | 0 | 0 | 550 | - | - | -
+256 keys, 16 paths, orders agree, 32 times the same | i | 31 | 508 | 504 | 32 | 256 | 5 | 19
+256 keys, 16 paths, orders agree, 32 times the same | p | 31 | 0 | 0 | 17600 | - | - | -
+256 keys, 16 paths, orders agree, 32 neighbours | i | 31 | 508 | 504 | 32 | 256 | 5 | 19
+256 keys, 16 paths, orders agree, 32 neighbours | p | 31 | 0 | 0 | 17600 | - | - | -
+256 keys, 16 paths, orders agree, 32 far apart | i | 31 | 6063 | 6048 | 96 | 3039 | 16 | 12
+256 keys, 16 paths, orders agree, 32 far apart | p | 31 | 0 | 0 | 17576 | - | - | -
+256 keys, 16 paths, orders agree, 32 far apart | s | 31 | 0 | 0 | 17576 | - | - | -
+64 keys, 1024 paths, orders differ, one number | i | 2047 | 41536 | 41526 | 2558 | 64 | 11 | 1279
+64 keys, 1024 paths, orders differ, one number | p | 2047 | 0 | 0 | 86523 | - | - | -
+64 keys, 1024 paths, orders differ, one number | s | 2047 | 0 | 0 | 86523 | - | - | -
+64 keys, 1024 paths, orders differ, 32 times the same | i | 2047 | 41536 | 41526 | 2558 | 64 | 11 | 1279
+64 keys, 1024 paths, orders differ, 32 times the same | p | 2047 | 0 | 0 | 2768736 | - | - | -
+64 keys, 1024 paths, orders differ, 32 neighbours | i | 2047 | 41562 | 41526 | 2816 | 90 | 37 | 1248
+64 keys, 1024 paths, orders differ, 32 neighbours | p | 2047 | 0 | 0 | 2768752 | - | - | -
+64 keys, 1024 paths, orders differ, 32 far apart | i | 2047 | 41562 | 41526 | 2048 | 90 | 37 | 1248
+64 keys, 1024 paths, orders differ, 32 far apart | p | 2047 | 0 | 0 | 2752368 | - | - | -
+64 keys, 1024 paths, orders differ, 32 far apart | s | 2047 | 0 | 0 | 2752368 | - | - | -
+64 keys, 1024 paths, drawn keys spread, one number | i | 2047 | 6209 | 6199 | 3068 | 64 | 11 | 769
+64 keys, 1024 paths, drawn keys spread, one number | p | 2047 | 0 | 0 | 15360 | - | - | -
+64 keys, 1024 paths, drawn keys spread, one number | s | 2047 | 0 | 0 | 15360 | - | - | -
+64 keys, 1024 paths, drawn keys spread, 32 times the same | i | 2047 | 6209 | 6199 | 3068 | 64 | 11 | 769
+64 keys, 1024 paths, drawn keys spread, 32 times the same | p | 2047 | 0 | 0 | 491520 | - | - | -
+64 keys, 1024 paths, drawn keys spread, 32 neighbours | i | 2047 | 6209 | 6199 | 3068 | 64 | 11 | 769
+64 keys, 1024 paths, drawn keys spread, 32 neighbours | p | 2047 | 0 | 0 | 491520 | - | - | -
+64 keys, 1024 paths, drawn keys spread, 32 far apart | i | 2047 | 10100 | 10081 | 3070 | 124 | 20 | 1532
+64 keys, 1024 paths, drawn keys spread, 32 far apart | p | 2047 | 0 | 0 | 491136 | - | - | -
+64 keys, 1024 paths, drawn keys spread, 32 far apart | s | 2047 | 0 | 0 | 491136 | - | - | -

@@ -1,0 +1,7 @@
+nothing is changed, only the proofs are gone: 0 requests differ
+each call has the whole allowance: 1733 requests differ, first '1stcnv 3 4 1000000000 3 1 25 7 0 0' prints '....?8,3 .... cut\n....?8,3 .... cut\n....?8,3 .... cut\n'; expected '....?8,3 .... cut\n....?8,3 .... cut\n....?8,1 .... cut\n'
+only the first success is waited for: 970 requests differ, first 'wsvfnv 0 6 1000000000 3 1 9 0 0 0' prints '?0,0  exhausted\n?0,0  exhausted\n?0,0  exhausted\n'; expected ' exhausted\n exhausted\n exhausted\n'
+an inspection that didn't end counts as `no common key`: 1544 requests differ, first 'wstcnl 3 4 1000000000 3 1 6 9 0 0' prints '6,0 6,1 5,0 5,1 cut\n6,0 6,1 5,0 5,1 cut\n6,0 6,1 5,0 5,1 cut\n'; expected '6,0 6,1 5,0 5,1 4,0 4,1 0,0 0,1 cut\n6,0 6,1 5,0 5,1 4,0 4,1 0,0 0,1 cut\n6,0 6,1 5,0 5,1 4,0 4,1 0,0 0,1 cut\n'
+a cut of a success that was waited for is forgotten: 3303 requests differ, first 'wslc1l 2 3 1000000000 3 1 12 3 0 0' prints 'exhausted\nexhausted\nexhausted\n'; expected 'cut\ncut\ncut\n'
+there is an inspection after the last success: 4182 requests differ, first 'wstr0v 1 6 1000000000 3 1 45 30 0 0' prints '..?4,1  exhausted\n..?4,1  exhausted\n..?4,1  exhausted\n'; expected '.. exhausted\n.. exhausted\n.. exhausted\n'
+the limit for one inspection is forgotten: 968 requests differ, first '8Stcnv 3 4 1000000000 3 1 45 30 8 2' prints '....?8,3 .... cut\n....?8,3 .... cut\n....?8,3 .... cut\n'; expected '....?8,2 .... cut\n....?8,2 .... cut\n....?8,2 .... cut\n'

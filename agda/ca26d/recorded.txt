@@ -1,0 +1,64 @@
+compared: 6000 requests: the tuples by the walk, by the list and by prefixes; the solutions; the assignments
+  contradictions: 2869
+    with no position chosen: 1051
+  possible, with no position chosen: 871
+  a key repeated in the block: 2987
+  a drawn key decided before: 1640
+  fewer tuples than solutions: 1273
+  fewer solutions than assignments: 3131
+noticed: one factor for each chosen position, wrong at 4623 requests
+refused: 4 malformed requests
+what one request enters, for one block of 12 keys: starts of the solver (CA13H.Store.solve), steps along the store (CA13H.Store.meet), questions of CA21J (CA20E.Count.completions),
+rows built, whole or in part (CA13H.Enumerate.extend), looks at a coordinate (CA24K.Classes.mentions), comparisons of tuples (CA26D.Listed.found) and doublings (CA26D.Count.double^).
+d: the walk. p: CA21J's prefixes. l: the list
+guards, chosen positions, engine | answer | starts | steps | questions | rows | looks | comparisons | doublings
+no guard, 0, d | 1 4096 4096 | 1 | 0 | 0 | 0 | 24 | 0 | 27
+no guard, 0, p | 1 | 2 | 0 | 1 | 0 | 0 | 0 | 0
+no guard, 0, l | 1 4096 | 1 | 0 | 0 | 4095 | 0 | 4096 | 0
+no guard, 1, d | 2 4096 4096 | 1 | 0 | 0 | 0 | 46 | 0 | 28
+no guard, 1, p | 2 | 6 | 72 | 3 | 0 | 0 | 0 | 0
+no guard, 1, l | 2 4096 | 1 | 0 | 0 | 4095 | 0 | 4097 | 0
+no guard, 4, d | 16 4096 4096 | 1 | 0 | 0 | 0 | 100 | 0 | 31
+no guard, 4, p | 16 | 62 | 3018 | 31 | 0 | 0 | 0 | 0
+no guard, 4, l | 16 4096 | 1 | 0 | 0 | 4095 | 0 | 4216 | 0
+no guard, 8, d | 256 4096 4096 | 1 | 0 | 0 | 0 | 144 | 0 | 35
+no guard, 8, p | 256 | 1022 | 87570 | 511 | 0 | 0 | 0 | 0
+no guard, 8, l | 256 4096 | 1 | 0 | 0 | 4095 | 0 | 36736 | 0
+pairs equal, 0, d | 1 64 64 | 1 | 36 | 0 | 0 | 12 | 0 | 15
+pairs equal, 0, p | 1 | 2 | 108 | 1 | 0 | 0 | 0 | 0
+pairs equal, 0, l | 1 64 | 1 | 36 | 0 | 189 | 0 | 64 | 0
+pairs equal, 1, d | 2 64 64 | 1 | 36 | 0 | 0 | 22 | 0 | 16
+pairs equal, 1, p | 2 | 6 | 396 | 3 | 0 | 0 | 0 | 0
+pairs equal, 1, l | 2 64 | 1 | 36 | 0 | 189 | 0 | 65 | 0
+pairs equal, 4, d | 4 64 64 | 1 | 36 | 0 | 0 | 48 | 0 | 17
+pairs equal, 4, p | 4 | 38 | 3028 | 19 | 0 | 0 | 0 | 0
+pairs equal, 4, l | 4 64 | 1 | 36 | 0 | 189 | 0 | 70 | 0
+pairs equal, 8, d | 16 64 64 | 1 | 36 | 0 | 0 | 68 | 0 | 19
+pairs equal, 8, p | 16 | 182 | 20292 | 91 | 0 | 0 | 0 | 0
+pairs equal, 8, l | 16 64 | 1 | 36 | 0 | 189 | 0 | 184 | 0
+all equal, 0, d | 1 2 2 | 1 | 66 | 0 | 0 | 2 | 0 | 5
+all equal, 0, p | 1 | 2 | 198 | 1 | 0 | 0 | 0 | 0
+all equal, 0, l | 1 2 | 1 | 66 | 0 | 23 | 0 | 2 | 0
+all equal, 1, d | 2 2 2 | 1 | 66 | 0 | 0 | 2 | 0 | 6
+all equal, 1, p | 2 | 6 | 666 | 3 | 0 | 0 | 0 | 0
+all equal, 1, l | 2 2 | 1 | 66 | 0 | 23 | 0 | 3 | 0
+all equal, 4, d | 2 2 2 | 1 | 66 | 0 | 0 | 2 | 0 | 6
+all equal, 4, p | 2 | 30 | 3042 | 15 | 0 | 0 | 0 | 0
+all equal, 4, l | 2 2 | 1 | 66 | 0 | 23 | 0 | 3 | 0
+all equal, 8, d | 2 2 2 | 1 | 66 | 0 | 0 | 2 | 0 | 6
+all equal, 8, p | 2 | 62 | 7666 | 31 | 0 | 0 | 0 | 0
+all equal, 8, l | 2 2 | 1 | 66 | 0 | 23 | 0 | 3 | 0
+contradiction, 0, d | 0 0 0 | 1 | 78 | 0 | 0 | 0 | 0 | 0
+contradiction, 0, p | 0 | 2 | 156 | 1 | 0 | 0 | 0 | 0
+contradiction, 0, l | 0 0 | 1 | 78 | 0 | 0 | 0 | 0 | 0
+contradiction, 1, d | 0 0 0 | 1 | 78 | 0 | 0 | 0 | 0 | 0
+contradiction, 1, p | 0 | 2 | 156 | 1 | 0 | 0 | 0 | 0
+contradiction, 1, l | 0 0 | 1 | 78 | 0 | 0 | 0 | 0 | 0
+contradiction, 4, d | 0 0 0 | 1 | 78 | 0 | 0 | 0 | 0 | 0
+contradiction, 4, p | 0 | 2 | 156 | 1 | 0 | 0 | 0 | 0
+contradiction, 4, l | 0 0 | 1 | 78 | 0 | 0 | 0 | 0 | 0
+contradiction, 8, d | 0 0 0 | 1 | 78 | 0 | 0 | 0 | 0 | 0
+contradiction, 8, p | 0 | 2 | 156 | 1 | 0 | 0 | 0 | 0
+contradiction, 8, l | 0 0 | 1 | 78 | 0 | 0 | 0 | 0 | 0
+40 keys, pairs equal, 8, d | 16 1048576 1048576 | 1 | 400 | 0 | 0 | 320 | 0 | 47
+40 keys, pairs equal, 40, d | 1048576 1048576 1048576 | 1 | 400 | 0 | 0 | 800 | 0 | 63
