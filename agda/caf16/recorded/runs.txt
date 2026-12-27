@@ -1,0 +1,9 @@
+531 runs from 26 Dec 12:08 to 27 Dec 14:40 UTC, 5845 jobs that weren't skipped
+0 study jobs: 311 runs, Lean, documents, early builds and unfinished ones
+2 study jobs: 66 runs (1 failed, 65 used)
+3 study jobs: 77 runs (3 failed, 74 used)
+5 study jobs: 77 runs (1 cancelled, 76 used)
+run again: 2, with 10 jobs that GitHub only copied from the attempt before; 0 of these runs has study jobs
+not finished when recorded: 2
+cancelled jobs: 8; their 3198 seconds count as machine time
+machine time of failed and cancelled runs with study jobs: 25653 s of 1356678 s
