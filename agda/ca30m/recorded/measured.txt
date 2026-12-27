@@ -1,0 +1,50 @@
+the number is 56811; the start of a process takes 4 ms (4 to 5)
+stores | what is done | desk | median ms (least to most) | allocated MB | most live MB | symbols sent
+lists | a page of 1,000 | CA29K | 365 (350 to 519) | 587.8 | 3.16 | 79
+lists | a page of 1,000 | keeps if short | 363 (346 to 518) | 587.8 | 0.49 | 79
+lists | a page of 1,000 | declines if short | 355 (347 to 367) | 587.8 | 0.49 | 79
+lists | a page of 50,000 | CA29K | 1026 (994 to 1223) | 979.2 | 115.97 | 220
+lists | a page of 50,000 | keeps if short | 685 (680 to 816) | 979.2 | 0.49 | 220
+lists | a page of 50,000 | declines if short | 683 (680 to 735) | 979.2 | 0.49 | 220
+lists | a page of 50,000, not sent, and the end | CA29K | 1009 (988 to 1080) | 979.2 | 112.90 | 74
+lists | a page of 50,000, not sent, and the end | keeps if short | 1014 (1005 to 1054) | 1557.0 | 0.48 | 74
+lists | a page of 50,000, not sent, and the end | declines if short | 1056 (1032 to 1367) | 1557.0 | 0.48 | 74
+lists | the same with one credit less | CA29K | 1067 (1003 to 1475) | 979.2 | 112.90 | 74
+lists | the same with one credit less | keeps if short | 1022 (991 to 1131) | 979.2 | 112.91 | 74
+lists | the same with one credit less | declines if short | 350 (343 to 369) | 578.4 | 0.48 | 86
+lists | a page of 50,000, not sent, a replay, and a page of 1 | CA29K | 1006 (991 to 1249) | 979.4 | 115.90 | 88
+lists | a page of 50,000, not sent, a replay, and a page of 1 | keeps if short | 1060 (999 to 1480) | 1557.2 | 0.49 | 88
+lists | a page of 50,000, not sent, a replay, and a page of 1 | declines if short | 1027 (1001 to 1064) | 1557.2 | 0.49 | 88
+lists | 5,000 pages of 1 | CA29K | 579 (557 to 852) | 1113.6 | 1.29 | 60025
+lists | 5,000 pages of 1 | keeps if short | 562 (554 to 859) | 1118.4 | 1.28 | 60025
+lists | 5,000 pages of 1 | declines if short | 581 (554 to 785) | 1118.4 | 1.28 | 60025
+lists | five open, and 5,000 pages of 1 | CA29K | 2698 (2605 to 3916) | 5181.3 | 2.83 | 60065
+lists | five open, and 5,000 pages of 1 | keeps if short | 2644 (2596 to 3259) | 5186.3 | 2.83 | 60065
+lists | five open, and 5,000 pages of 1 | declines if short | 2661 (2583 to 2879) | 5186.3 | 2.83 | 60065
+lists | five open, and a page of 50,000 | CA29K | 2510 (2418 to 2550) | 3295.2 | 117.22 | 272
+lists | five open, and a page of 50,000 | keeps if short | 2197 (2122 to 3239) | 3295.2 | 2.03 | 272
+lists | five open, and a page of 50,000 | declines if short | 2237 (2149 to 2597) | 3295.2 | 2.03 | 272
+compressed | a page of 1,000 | CA29K | 210 (203 to 307) | 622.8 | 3.43 | 79
+compressed | a page of 1,000 | keeps if short | 218 (201 to 320) | 622.8 | 0.70 | 79
+compressed | a page of 1,000 | declines if short | 208 (202 to 322) | 622.8 | 0.70 | 79
+compressed | a page of 50,000 | CA29K | 687 (634 to 990) | 1048.2 | 115.72 | 220
+compressed | a page of 50,000 | keeps if short | 357 (346 to 417) | 1048.2 | 0.75 | 220
+compressed | a page of 50,000 | declines if short | 359 (343 to 475) | 1048.2 | 0.75 | 220
+compressed | a page of 50,000, not sent, and the end | CA29K | 694 (640 to 979) | 1048.1 | 115.72 | 74
+compressed | a page of 50,000, not sent, and the end | keeps if short | 539 (533 to 561) | 1660.2 | 0.76 | 74
+compressed | a page of 50,000, not sent, and the end | declines if short | 556 (531 to 844) | 1660.2 | 0.76 | 74
+compressed | the same with one credit less | CA29K | 634 (629 to 996) | 1048.1 | 115.72 | 74
+compressed | the same with one credit less | keeps if short | 647 (630 to 756) | 1048.1 | 115.70 | 74
+compressed | the same with one credit less | declines if short | 202 (197 to 285) | 612.7 | 0.70 | 86
+compressed | a page of 50,000, not sent, a replay, and a page of 1 | CA29K | 661 (631 to 915) | 1048.4 | 115.69 | 88
+compressed | a page of 50,000, not sent, a replay, and a page of 1 | keeps if short | 548 (534 to 824) | 1660.4 | 0.76 | 88
+compressed | a page of 50,000, not sent, a replay, and a page of 1 | declines if short | 638 (528 to 841) | 1660.4 | 0.76 | 88
+compressed | 5,000 pages of 1 | CA29K | 404 (398 to 464) | 1151.4 | 1.50 | 60025
+compressed | 5,000 pages of 1 | keeps if short | 415 (405 to 481) | 1156.2 | 1.50 | 60025
+compressed | 5,000 pages of 1 | declines if short | 405 (400 to 473) | 1156.2 | 1.50 | 60025
+compressed | five open, and 5,000 pages of 1 | CA29K | 2032 (1949 to 2073) | 5356.2 | 3.97 | 60065
+compressed | five open, and 5,000 pages of 1 | keeps if short | 2003 (1963 to 2653) | 5361.2 | 3.97 | 60065
+compressed | five open, and 5,000 pages of 1 | declines if short | 2134 (1948 to 3151) | 5361.2 | 3.97 | 60065
+compressed | five open, and a page of 50,000 | CA29K | 1643 (1608 to 2303) | 3501.2 | 116.56 | 272
+compressed | five open, and a page of 50,000 | keeps if short | 1376 (1358 to 1449) | 3501.2 | 3.23 | 272
+compressed | five open, and a page of 50,000 | declines if short | 1391 (1358 to 1681) | 3501.2 | 3.23 | 272
