@@ -1,0 +1,316 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"4 names each, all shown, another one fixed in each block",t,1,0.698,0.153
+1,"4 names each, half shown, the same image",u,1,0.773,0.198
+1,"4 names each, half shown, the same image",1,1,0.788,0.127
+1,"4 names each, half shown, the same image",2,1,0.668,0.137
+1,"4 names each, half shown, the same image",3,1,0.958,0.152
+1,"4 names each, half shown, the same image",t,1,0.836,0.145
+1,"8 names each, all shown, another one fixed in each block",u,1,1.381,0.429
+1,"8 names each, all shown, another one fixed in each block",1,1,0.771,0.151
+1,"8 names each, all shown, another one fixed in each block",2,1,0.758,0.185
+1,"8 names each, all shown, another one fixed in each block",3,1,0.739,0.246
+1,"8 names each, all shown, another one fixed in each block",t,1,3.716,1.772
+1,"8 names each, half shown, the same image",u,1,0.876,0.389
+1,"8 names each, half shown, the same image",1,1,0.709,0.154
+1,"8 names each, half shown, the same image",2,1,0.801,0.187
+1,"8 names each, half shown, the same image",3,1,0.617,0.240
+1,"8 names each, half shown, the same image",t,1,1.384,0.564
+1,"16 names each, all shown, another one fixed in each block",u,1,1.396,1.191
+1,"16 names each, all shown, another one fixed in each block",1,1,0.983,0.234
+1,"16 names each, all shown, another one fixed in each block",2,1,1.129,0.351
+1,"16 names each, all shown, another one fixed in each block",3,1,0.969,0.560
+1,"16 names each, half shown, the same image",u,1,1.249,1.100
+1,"16 names each, half shown, the same image",1,1,0.760,0.248
+1,"16 names each, half shown, the same image",2,1,1.224,0.367
+1,"16 names each, half shown, the same image",3,1,1.215,0.566
+1,"32 names each, all shown, another one fixed in each block",u,1,3.092,4.074
+1,"32 names each, all shown, another one fixed in each block",1,1,0.843,0.530
+1,"32 names each, all shown, another one fixed in each block",2,1,1.319,0.958
+1,"32 names each, all shown, another one fixed in each block",3,1,1.840,1.733
+1,"32 names each, half shown, the same image",u,1,3.127,3.812
+1,"32 names each, half shown, the same image",1,1,0.964,0.570
+1,"32 names each, half shown, the same image",2,1,1.159,1.024
+1,"32 names each, half shown, the same image",3,1,1.579,1.792
+1,"64 names each, all shown, another one fixed in each block",u,1,5.271,15.275
+1,"64 names each, all shown, another one fixed in each block",1,1,1.728,1.632
+1,"64 names each, all shown, another one fixed in each block",2,1,2.207,3.265
+1,"64 names each, all shown, another one fixed in each block",3,1,3.483,6.249
+1,"64 names each, half shown, the same image",u,1,5.299,14.392
+1,"64 names each, half shown, the same image",1,1,2.431,1.740
+1,"64 names each, half shown, the same image",2,1,2.257,3.510
+1,"64 names each, half shown, the same image",3,1,3.449,6.531
+1,start and stop,-,0,0.664,0.073
+1,"4 names each, all shown, another one fixed in each block",u,1,0.698,0.220
+1,"4 names each, all shown, another one fixed in each block",1,1,0.683,0.127
+1,"4 names each, all shown, another one fixed in each block",2,1,0.724,0.139
+1,"4 names each, all shown, another one fixed in each block",3,1,0.900,0.159
+2,"4 names each, half shown, the same image",t,1,0.654,0.145
+2,"8 names each, all shown, another one fixed in each block",u,1,0.857,0.429
+2,"8 names each, all shown, another one fixed in each block",1,1,0.700,0.151
+2,"8 names each, all shown, another one fixed in each block",2,1,0.967,0.185
+2,"8 names each, all shown, another one fixed in each block",3,1,1.069,0.246
+2,"8 names each, all shown, another one fixed in each block",t,1,3.700,1.772
+2,"8 names each, half shown, the same image",u,1,0.902,0.389
+2,"8 names each, half shown, the same image",1,1,0.944,0.154
+2,"8 names each, half shown, the same image",2,1,0.933,0.187
+2,"8 names each, half shown, the same image",3,1,0.945,0.240
+2,"8 names each, half shown, the same image",t,1,1.515,0.564
+2,"16 names each, all shown, another one fixed in each block",u,1,1.236,1.191
+2,"16 names each, all shown, another one fixed in each block",1,1,0.731,0.234
+2,"16 names each, all shown, another one fixed in each block",2,1,1.182,0.351
+2,"16 names each, all shown, another one fixed in each block",3,1,0.842,0.560
+2,"16 names each, half shown, the same image",u,1,1.276,1.100
+2,"16 names each, half shown, the same image",1,1,0.743,0.248
+2,"16 names each, half shown, the same image",2,1,0.881,0.367
+2,"16 names each, half shown, the same image",3,1,0.904,0.566
+2,"32 names each, all shown, another one fixed in each block",u,1,2.627,4.074
+2,"32 names each, all shown, another one fixed in each block",1,1,1.043,0.530
+2,"32 names each, all shown, another one fixed in each block",2,1,1.606,0.958
+2,"32 names each, all shown, another one fixed in each block",3,1,1.923,1.733
+2,"32 names each, half shown, the same image",u,1,3.537,3.812
+2,"32 names each, half shown, the same image",1,1,0.886,0.570
+2,"32 names each, half shown, the same image",2,1,1.116,1.024
+2,"32 names each, half shown, the same image",3,1,1.695,1.792
+2,"64 names each, all shown, another one fixed in each block",u,1,5.226,15.275
+2,"64 names each, all shown, another one fixed in each block",1,1,1.722,1.632
+2,"64 names each, all shown, another one fixed in each block",2,1,2.594,3.265
+2,"64 names each, all shown, another one fixed in each block",3,1,3.465,6.249
+2,"64 names each, half shown, the same image",u,1,5.050,14.392
+2,"64 names each, half shown, the same image",1,1,1.402,1.740
+2,"64 names each, half shown, the same image",2,1,2.572,3.510
+2,"64 names each, half shown, the same image",3,1,3.190,6.531
+2,start and stop,-,0,0.567,0.073
+2,"4 names each, all shown, another one fixed in each block",u,1,1.013,0.220
+2,"4 names each, all shown, another one fixed in each block",1,1,0.776,0.127
+2,"4 names each, all shown, another one fixed in each block",2,1,1.204,0.139
+2,"4 names each, all shown, another one fixed in each block",3,1,1.130,0.159
+2,"4 names each, all shown, another one fixed in each block",t,1,0.945,0.153
+2,"4 names each, half shown, the same image",u,1,0.962,0.198
+2,"4 names each, half shown, the same image",1,1,0.815,0.127
+2,"4 names each, half shown, the same image",2,1,0.768,0.137
+2,"4 names each, half shown, the same image",3,1,0.958,0.152
+3,"8 names each, all shown, another one fixed in each block",t,1,4.320,1.772
+3,"8 names each, half shown, the same image",u,1,0.884,0.389
+3,"8 names each, half shown, the same image",1,1,0.935,0.154
+3,"8 names each, half shown, the same image",2,1,0.683,0.187
+3,"8 names each, half shown, the same image",3,1,0.934,0.240
+3,"8 names each, half shown, the same image",t,1,1.449,0.564
+3,"16 names each, all shown, another one fixed in each block",u,1,1.430,1.191
+3,"16 names each, all shown, another one fixed in each block",1,1,0.751,0.234
+3,"16 names each, all shown, another one fixed in each block",2,1,0.918,0.351
+3,"16 names each, all shown, another one fixed in each block",3,1,1.078,0.560
+3,"16 names each, half shown, the same image",u,1,1.267,1.100
+3,"16 names each, half shown, the same image",1,1,0.615,0.248
+3,"16 names each, half shown, the same image",2,1,0.746,0.367
+3,"16 names each, half shown, the same image",3,1,1.034,0.566
+3,"32 names each, all shown, another one fixed in each block",u,1,2.788,4.074
+3,"32 names each, all shown, another one fixed in each block",1,1,0.906,0.530
+3,"32 names each, all shown, another one fixed in each block",2,1,1.088,0.958
+3,"32 names each, all shown, another one fixed in each block",3,1,1.759,1.733
+3,"32 names each, half shown, the same image",u,1,3.413,3.812
+3,"32 names each, half shown, the same image",1,1,0.807,0.570
+3,"32 names each, half shown, the same image",2,1,1.212,1.024
+3,"32 names each, half shown, the same image",3,1,1.641,1.792
+3,"64 names each, all shown, another one fixed in each block",u,1,5.489,15.275
+3,"64 names each, all shown, another one fixed in each block",1,1,1.766,1.632
+3,"64 names each, all shown, another one fixed in each block",2,1,2.493,3.265
+3,"64 names each, all shown, another one fixed in each block",3,1,3.233,6.249
+3,"64 names each, half shown, the same image",u,1,5.658,14.392
+3,"64 names each, half shown, the same image",1,1,1.570,1.740
+3,"64 names each, half shown, the same image",2,1,2.805,3.510
+3,"64 names each, half shown, the same image",3,1,3.406,6.531
+3,start and stop,-,0,0.649,0.073
+3,"4 names each, all shown, another one fixed in each block",u,1,0.793,0.220
+3,"4 names each, all shown, another one fixed in each block",1,1,0.822,0.127
+3,"4 names each, all shown, another one fixed in each block",2,1,0.689,0.139
+3,"4 names each, all shown, another one fixed in each block",3,1,0.817,0.159
+3,"4 names each, all shown, another one fixed in each block",t,1,1.085,0.153
+3,"4 names each, half shown, the same image",u,1,1.098,0.198
+3,"4 names each, half shown, the same image",1,1,0.650,0.127
+3,"4 names each, half shown, the same image",2,1,0.767,0.137
+3,"4 names each, half shown, the same image",3,1,0.715,0.152
+3,"4 names each, half shown, the same image",t,1,0.716,0.145
+3,"8 names each, all shown, another one fixed in each block",u,1,0.897,0.429
+3,"8 names each, all shown, another one fixed in each block",1,1,0.678,0.151
+3,"8 names each, all shown, another one fixed in each block",2,1,1.068,0.185
+3,"8 names each, all shown, another one fixed in each block",3,1,0.716,0.246
+4,"8 names each, half shown, the same image",t,1,1.163,0.564
+4,"16 names each, all shown, another one fixed in each block",u,1,1.370,1.191
+4,"16 names each, all shown, another one fixed in each block",1,1,0.932,0.234
+4,"16 names each, all shown, another one fixed in each block",2,1,0.688,0.351
+4,"16 names each, all shown, another one fixed in each block",3,1,1.000,0.560
+4,"16 names each, half shown, the same image",u,1,1.371,1.100
+4,"16 names each, half shown, the same image",1,1,0.759,0.248
+4,"16 names each, half shown, the same image",2,1,1.528,0.367
+4,"16 names each, half shown, the same image",3,1,1.017,0.566
+4,"32 names each, all shown, another one fixed in each block",u,1,2.731,4.074
+4,"32 names each, all shown, another one fixed in each block",1,1,0.890,0.530
+4,"32 names each, all shown, another one fixed in each block",2,1,1.364,0.958
+4,"32 names each, all shown, another one fixed in each block",3,1,1.570,1.733
+4,"32 names each, half shown, the same image",u,1,3.142,3.812
+4,"32 names each, half shown, the same image",1,1,0.879,0.570
+4,"32 names each, half shown, the same image",2,1,1.141,1.024
+4,"32 names each, half shown, the same image",3,1,1.959,1.792
+4,"64 names each, all shown, another one fixed in each block",u,1,5.535,15.275
+4,"64 names each, all shown, another one fixed in each block",1,1,1.794,1.632
+4,"64 names each, all shown, another one fixed in each block",2,1,2.045,3.265
+4,"64 names each, all shown, another one fixed in each block",3,1,3.300,6.249
+4,"64 names each, half shown, the same image",u,1,4.900,14.392
+4,"64 names each, half shown, the same image",1,1,1.473,1.740
+4,"64 names each, half shown, the same image",2,1,2.324,3.510
+4,"64 names each, half shown, the same image",3,1,3.113,6.531
+4,start and stop,-,0,0.903,0.073
+4,"4 names each, all shown, another one fixed in each block",u,1,0.764,0.220
+4,"4 names each, all shown, another one fixed in each block",1,1,0.623,0.127
+4,"4 names each, all shown, another one fixed in each block",2,1,0.720,0.139
+4,"4 names each, all shown, another one fixed in each block",3,1,0.731,0.159
+4,"4 names each, all shown, another one fixed in each block",t,1,0.753,0.153
+4,"4 names each, half shown, the same image",u,1,0.776,0.198
+4,"4 names each, half shown, the same image",1,1,0.754,0.127
+4,"4 names each, half shown, the same image",2,1,0.749,0.137
+4,"4 names each, half shown, the same image",3,1,0.661,0.152
+4,"4 names each, half shown, the same image",t,1,0.951,0.145
+4,"8 names each, all shown, another one fixed in each block",u,1,0.917,0.429
+4,"8 names each, all shown, another one fixed in each block",1,1,0.776,0.151
+4,"8 names each, all shown, another one fixed in each block",2,1,0.736,0.185
+4,"8 names each, all shown, another one fixed in each block",3,1,0.782,0.246
+4,"8 names each, all shown, another one fixed in each block",t,1,3.775,1.772
+4,"8 names each, half shown, the same image",u,1,1.196,0.389
+4,"8 names each, half shown, the same image",1,1,0.915,0.154
+4,"8 names each, half shown, the same image",2,1,0.875,0.187
+4,"8 names each, half shown, the same image",3,1,0.845,0.240
+5,"16 names each, half shown, the same image",u,1,1.470,1.100
+5,"16 names each, half shown, the same image",1,1,0.787,0.248
+5,"16 names each, half shown, the same image",2,1,1.068,0.367
+5,"16 names each, half shown, the same image",3,1,1.342,0.566
+5,"32 names each, all shown, another one fixed in each block",u,1,2.912,4.074
+5,"32 names each, all shown, another one fixed in each block",1,1,0.952,0.530
+5,"32 names each, all shown, another one fixed in each block",2,1,1.441,0.958
+5,"32 names each, all shown, another one fixed in each block",3,1,2.289,1.733
+5,"32 names each, half shown, the same image",u,1,2.696,3.812
+5,"32 names each, half shown, the same image",1,1,1.134,0.570
+5,"32 names each, half shown, the same image",2,1,1.267,1.024
+5,"32 names each, half shown, the same image",3,1,1.585,1.792
+5,"64 names each, all shown, another one fixed in each block",u,1,7.069,15.275
+5,"64 names each, all shown, another one fixed in each block",1,1,1.800,1.632
+5,"64 names each, all shown, another one fixed in each block",2,1,2.347,3.265
+5,"64 names each, all shown, another one fixed in each block",3,1,4.435,6.249
+5,"64 names each, half shown, the same image",u,1,5.108,14.392
+5,"64 names each, half shown, the same image",1,1,1.891,1.740
+5,"64 names each, half shown, the same image",2,1,2.363,3.510
+5,"64 names each, half shown, the same image",3,1,3.142,6.531
+5,start and stop,-,0,0.619,0.073
+5,"4 names each, all shown, another one fixed in each block",u,1,1.060,0.220
+5,"4 names each, all shown, another one fixed in each block",1,1,0.659,0.127
+5,"4 names each, all shown, another one fixed in each block",2,1,0.920,0.139
+5,"4 names each, all shown, another one fixed in each block",3,1,0.835,0.159
+5,"4 names each, all shown, another one fixed in each block",t,1,0.686,0.153
+5,"4 names each, half shown, the same image",u,1,1.096,0.198
+5,"4 names each, half shown, the same image",1,1,0.802,0.127
+5,"4 names each, half shown, the same image",2,1,0.773,0.137
+5,"4 names each, half shown, the same image",3,1,0.665,0.152
+5,"4 names each, half shown, the same image",t,1,0.663,0.145
+5,"8 names each, all shown, another one fixed in each block",u,1,1.462,0.429
+5,"8 names each, all shown, another one fixed in each block",1,1,0.614,0.151
+5,"8 names each, all shown, another one fixed in each block",2,1,0.848,0.185
+5,"8 names each, all shown, another one fixed in each block",3,1,0.953,0.246
+5,"8 names each, all shown, another one fixed in each block",t,1,3.840,1.772
+5,"8 names each, half shown, the same image",u,1,1.128,0.389
+5,"8 names each, half shown, the same image",1,1,0.694,0.154
+5,"8 names each, half shown, the same image",2,1,0.953,0.187
+5,"8 names each, half shown, the same image",3,1,0.679,0.240
+5,"8 names each, half shown, the same image",t,1,1.114,0.564
+5,"16 names each, all shown, another one fixed in each block",u,1,1.180,1.191
+5,"16 names each, all shown, another one fixed in each block",1,1,0.734,0.234
+5,"16 names each, all shown, another one fixed in each block",2,1,0.827,0.351
+5,"16 names each, all shown, another one fixed in each block",3,1,0.826,0.560
+6,"32 names each, all shown, another one fixed in each block",1,1,0.860,0.530
+6,"32 names each, all shown, another one fixed in each block",2,1,1.022,0.958
+6,"32 names each, all shown, another one fixed in each block",3,1,1.601,1.733
+6,"32 names each, half shown, the same image",u,1,2.683,3.812
+6,"32 names each, half shown, the same image",1,1,0.991,0.570
+6,"32 names each, half shown, the same image",2,1,1.102,1.024
+6,"32 names each, half shown, the same image",3,1,1.643,1.792
+6,"64 names each, all shown, another one fixed in each block",u,1,5.461,15.275
+6,"64 names each, all shown, another one fixed in each block",1,1,1.436,1.632
+6,"64 names each, all shown, another one fixed in each block",2,1,2.310,3.265
+6,"64 names each, all shown, another one fixed in each block",3,1,3.015,6.249
+6,"64 names each, half shown, the same image",u,1,5.456,14.392
+6,"64 names each, half shown, the same image",1,1,1.445,1.740
+6,"64 names each, half shown, the same image",2,1,2.528,3.510
+6,"64 names each, half shown, the same image",3,1,3.400,6.531
+6,start and stop,-,0,0.634,0.073
+6,"4 names each, all shown, another one fixed in each block",u,1,0.818,0.220
+6,"4 names each, all shown, another one fixed in each block",1,1,0.790,0.127
+6,"4 names each, all shown, another one fixed in each block",2,1,0.718,0.139
+6,"4 names each, all shown, another one fixed in each block",3,1,0.776,0.159
+6,"4 names each, all shown, another one fixed in each block",t,1,0.760,0.153
+6,"4 names each, half shown, the same image",u,1,0.696,0.198
+6,"4 names each, half shown, the same image",1,1,0.707,0.127
+6,"4 names each, half shown, the same image",2,1,0.634,0.137
+6,"4 names each, half shown, the same image",3,1,0.683,0.152
+6,"4 names each, half shown, the same image",t,1,0.657,0.145
+6,"8 names each, all shown, another one fixed in each block",u,1,0.829,0.429
+6,"8 names each, all shown, another one fixed in each block",1,1,0.649,0.151
+6,"8 names each, all shown, another one fixed in each block",2,1,0.780,0.185
+6,"8 names each, all shown, another one fixed in each block",3,1,0.780,0.246
+6,"8 names each, all shown, another one fixed in each block",t,1,4.113,1.772
+6,"8 names each, half shown, the same image",u,1,0.743,0.389
+6,"8 names each, half shown, the same image",1,1,0.642,0.154
+6,"8 names each, half shown, the same image",2,1,0.714,0.187
+6,"8 names each, half shown, the same image",3,1,0.733,0.240
+6,"8 names each, half shown, the same image",t,1,1.058,0.564
+6,"16 names each, all shown, another one fixed in each block",u,1,1.088,1.191
+6,"16 names each, all shown, another one fixed in each block",1,1,0.800,0.234
+6,"16 names each, all shown, another one fixed in each block",2,1,0.760,0.351
+6,"16 names each, all shown, another one fixed in each block",3,1,1.297,0.560
+6,"16 names each, half shown, the same image",u,1,1.346,1.100
+6,"16 names each, half shown, the same image",1,1,0.666,0.248
+6,"16 names each, half shown, the same image",2,1,0.871,0.367
+6,"16 names each, half shown, the same image",3,1,1.023,0.566
+6,"32 names each, all shown, another one fixed in each block",u,1,2.801,4.074
+7,"32 names each, half shown, the same image",2,1,1.174,1.024
+7,"32 names each, half shown, the same image",3,1,1.584,1.792
+7,"64 names each, all shown, another one fixed in each block",u,1,5.298,15.275
+7,"64 names each, all shown, another one fixed in each block",1,1,1.387,1.632
+7,"64 names each, all shown, another one fixed in each block",2,1,2.639,3.265
+7,"64 names each, all shown, another one fixed in each block",3,1,3.089,6.249
+7,"64 names each, half shown, the same image",u,1,5.468,14.392
+7,"64 names each, half shown, the same image",1,1,1.421,1.740
+7,"64 names each, half shown, the same image",2,1,2.260,3.510
+7,"64 names each, half shown, the same image",3,1,4.445,6.531
+7,start and stop,-,0,0.613,0.073
+7,"4 names each, all shown, another one fixed in each block",u,1,0.825,0.220
+7,"4 names each, all shown, another one fixed in each block",1,1,0.554,0.127
+7,"4 names each, all shown, another one fixed in each block",2,1,0.782,0.139
+7,"4 names each, all shown, another one fixed in each block",3,1,0.728,0.159
+7,"4 names each, all shown, another one fixed in each block",t,1,0.696,0.153
+7,"4 names each, half shown, the same image",u,1,1.059,0.198
+7,"4 names each, half shown, the same image",1,1,0.773,0.127
+7,"4 names each, half shown, the same image",2,1,0.812,0.137
+7,"4 names each, half shown, the same image",3,1,0.973,0.152
+7,"4 names each, half shown, the same image",t,1,0.882,0.145
+7,"8 names each, all shown, another one fixed in each block",u,1,0.908,0.429
+7,"8 names each, all shown, another one fixed in each block",1,1,0.850,0.151
+7,"8 names each, all shown, another one fixed in each block",2,1,0.716,0.185
+7,"8 names each, all shown, another one fixed in each block",3,1,2.232,0.246
+7,"8 names each, all shown, another one fixed in each block",t,1,4.698,1.772
+7,"8 names each, half shown, the same image",u,1,1.365,0.389
+7,"8 names each, half shown, the same image",1,1,1.512,0.154
+7,"8 names each, half shown, the same image",2,1,1.285,0.187
+7,"8 names each, half shown, the same image",3,1,0.727,0.240
+7,"8 names each, half shown, the same image",t,1,1.226,0.564
+7,"16 names each, all shown, another one fixed in each block",u,1,1.548,1.191
+7,"16 names each, all shown, another one fixed in each block",1,1,1.048,0.234
+7,"16 names each, all shown, another one fixed in each block",2,1,0.809,0.351
+7,"16 names each, all shown, another one fixed in each block",3,1,0.977,0.560
+7,"16 names each, half shown, the same image",u,1,1.161,1.100
+7,"16 names each, half shown, the same image",1,1,0.853,0.248
+7,"16 names each, half shown, the same image",2,1,0.939,0.367
+7,"16 names each, half shown, the same image",3,1,0.939,0.566
+7,"32 names each, all shown, another one fixed in each block",u,1,2.721,4.074
+7,"32 names each, all shown, another one fixed in each block",1,1,0.834,0.530
+7,"32 names each, all shown, another one fixed in each block",2,1,1.622,0.958
+7,"32 names each, all shown, another one fixed in each block",3,1,1.515,1.733
+7,"32 names each, half shown, the same image",u,1,2.701,3.812
+7,"32 names each, half shown, the same image",1,1,0.872,0.570
