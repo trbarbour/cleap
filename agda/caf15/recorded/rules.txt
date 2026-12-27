@@ -1,6 +1,8 @@
 ok      records: the median of the runs that finished
 ok      records: only a cancelled run gives no time
 ok      records: no run gives no time
+ok      records: one unknown figure makes the whole unknown
+ok      records: a group that checks an unmeasured module of another group is unknown
 ok      estimates: a group without a time gets the median of the others
 ok      estimates: none if no group has a time
 ok      in turn: by the names' bytes
@@ -26,4 +28,4 @@ ok      the cost: setup in each job, an empty one too
 ok      the cost: no way beats the least possible
 ok      memory: one process, at one moment, any order: each at most the next
 ok      least squares: exact on exact data
-28 of 28 as expected
+30 of 30 as expected

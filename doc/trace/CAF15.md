@@ -8,7 +8,7 @@ Source: CAF15 in `doc/TASK-AGDA-CA28.md` ([PR 1037](https://github.com/trbarbour
 | Round-robin against decreasing estimated duration with a penalty for large groups together | `sched.in_turn`, `sched.balanced` | `recorded/rules.txt`, `compare.txt` (four penalties) |
 | Deterministic | Names decide between equals, the first of equal jobs gets a group, the draws have fixed seeds | `rules`: the listing's order doesn't matter |
 | Landed measurements with provenance, synthetic fixtures labelled | CAF12's `whole.tsv`, CAF6's `cost.tsv` and `times.txt`; report, section 2 | `sched.landed` takes a figure only where the files are unchanged |
-| Unseen groups have an explicit fallback, unknown memory stays unknown | `sched.guess`, `Unknown`, `Memory.unknown` | `rules` |
+| Unseen groups have an explicit fallback, unknown memory stays unknown | `sched.whole`, `sched.guess`, `Unknown`, `Memory.unknown` | `rules` |
 | One assignment per file | `sched.faults` | `rules`: 1,705 files each once, both dealings, three and five jobs; a missing job, a doubled and a foreign file are named |
 | Insertions, a slow outlier, missing or cancelled runs | `sched.compare`, `sched.settle` | `recorded/compare.txt`, `rules.txt` |
 | Runner seconds with setup, critical path, concurrent peaks, three and five jobs | `sched.outcome`, `sched.least` | `recorded/compare.txt` |

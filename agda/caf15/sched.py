@@ -87,6 +87,15 @@ def settle(samples: Iterable[Sample]) -> Figure:
     return Known(statistics.median(done)) if done else Unknown("cancelled" if listed else "never run")
 
 
+Whole = tuple[float, ...] | Unknown
+
+
+def whole(figures: Mapping[str, Figure]) -> Whole:
+    """All of them, or none: a sum or a maximum that passes over an unknown figure would be too low and look known."""
+    missing = [m for m, f in figures.items() if isinstance(f, Unknown)]
+    return Unknown(f"not measured: {' '.join(sorted(missing))}") if missing else tuple(f.value for f in figures.values() if isinstance(f, Known))
+
+
 @dataclass(frozen=True)
 class Info:
     files: int
@@ -276,18 +285,20 @@ def landed() -> Landed:
     files, unchanged = dict[Group, tuple[str, ...]](), same_files(MEASURED, BASE)
     for g in assign.in_order(r.group for r in roots):
         files[g] = tuple(r.path for r in roots if r.group == g)
+    path_of = {assign.module_name(r.path): r.path for r in roots if r.kind == "accepted"}
     own = {g: {assign.module_name(r.path): r.path for r in roots if r.group == g and r.kind == "accepted"} for g in files}
 
-    def figures(records: Mapping[str, Sequence[Sample]], modules: Iterable[str]) -> list[Figure]:
-        return [settle(records.get(m, ())) for m in modules]
+    def figures(records: Mapping[str, Sequence[Sample]], modules: Iterable[str]) -> Whole:
+        return whole({m: settle(records.get(m, ())) if m not in path_of or unchanged(path_of[m]) else Unknown("changed") for m in modules})
 
     def parts(g: Group) -> tuple[float, float, float] | Unknown:
         """Its own modules, other groups' modules that it checks again, and its files."""
-        mine = figures(seconds, own[g])
-        missing = sum(isinstance(x, Unknown) for x in mine) + sum(not unchanged(p) for m, p in own[g].items() if m in seconds)
-        if missing:
-            return Unknown(f"{missing} of {len(mine)} modules not measured")
-        return (sum(x.value for x in mine if isinstance(x, Known)), sum(x.value for x in figures(seconds, beside[g]) if isinstance(x, Known)), float(len(files[g])))
+        mine, others = figures(seconds, own[g]), figures(seconds, beside[g])
+        if isinstance(mine, Unknown):
+            return mine
+        if isinstance(others, Unknown):
+            return Unknown(f"of other groups: {others.why}")
+        return sum(mine), sum(others), float(len(files[g]))
 
     measured = replay.costs()
     known = {g: p for g in files if not isinstance(p := parts(g), Unknown)}
@@ -298,8 +309,9 @@ def landed() -> Landed:
         p = parts(g)
         if isinstance(p, Unknown):
             return Info(len(files[g]), p, p)
-        peaks = [x.value for x in figures(peak, [*own[g], *beside[g]]) if isinstance(x, Known)]
-        return Info(len(files[g]), Known(max(0.1, a * p[0] + b * p[1] + c * p[2])), Known(max(peaks)) if peaks else Unknown("only refusals"))
+        peaks = figures(peak, [*own[g], *beside[g]])
+        mb = peaks if isinstance(peaks, Unknown) else Known(max(peaks)) if peaks else Unknown("only refusals")
+        return Info(len(files[g]), Known(max(0.1, a * p[0] + b * p[1] + c * p[2])), mb)
     study = {g: info(g) for g in files}
     return Landed(files, study, (a, b, c), tuple(measured[g].all / t.value for g in both if isinstance(t := study[g].seconds, Known)))
 
@@ -328,7 +340,9 @@ def estimate() -> int:
     r = sorted(here.ratios)
     print(f"Measured by estimated, for these groups: {r[0]:.2f} to {r[-1]:.2f}, median {statistics.median(r):.2f}; a tenth below {r[len(r) // 10]:.2f}, a tenth above {r[-1 - len(r) // 10]:.2f}.")
     print(f"{len(known)} groups have an estimate, {sum(known.values()):.0f} s of work; {len(here.study) - len(known)} have none and get the median, {guess(here.study):.0f} s:")
-    print("  " + " ".join(g for g in here.study if g not in known))
+    for g, i in here.study.items():
+        if isinstance(i.seconds, Unknown):
+            print(f"  {g}, {i.seconds.why}")
     print("The longest: " + ", ".join(f"{g} {s:.0f}" for g, s in sorted(known.items(), key=lambda x: -x[1])[:6]))
     print("The largest: " + ", ".join(f"{g} {m:.0f} MB" for g, m in sorted(((g, i.mb.value) for g, i in here.study.items() if isinstance(i.mb, Known)), key=lambda x: -x[1])[:6]))
     return 0
@@ -420,6 +434,8 @@ def rules() -> int:
         ("records: the median of the runs that finished", settle([Finished(3), Cancelled(1), Finished(5)]) == Known(4)),
         ("records: only a cancelled run gives no time", settle([Cancelled(1)]) == Unknown("cancelled")),
         ("records: no run gives no time", settle([]) == Unknown("never run")),
+        ("records: one unknown figure makes the whole unknown", whole({"A": Known(1), "B": Unknown("-")}) == Unknown("not measured: B") and whole({"A": Known(1), "B": Known(2)}) == (1, 2)),
+        ("records: a group that checks an unmeasured module of another group is unknown", all(isinstance(f, Unknown) for g in ("CA20F", "CA21L", "CA22L") for f in (here.study[g].seconds, here.study[g].mb))),
         ("estimates: a group without a time gets the median of the others", estimates(make(A=1, B=None, C=5, D=9)) == {"A": 1, "B": 5, "C": 5, "D": 9}),
         ("estimates: none if no group has a time", refuses(lambda: estimates(make(A=None)))),
         ("in turn: by the names' bytes", in_turn(make(b=1, B=1, a=1, A=1), 3) == {"A": 0, "B": 1, "a": 2, "b": 0}),

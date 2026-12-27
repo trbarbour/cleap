@@ -5,6 +5,7 @@ a file left out isn't named: exit 1, 1 failed, first: a job is missing: its file
 a file twice isn't named: exit 1, 1 failed, first: a file in two jobs is named
 a group starts when all have ended: exit 1, 1 failed, first: the clock: the next starts when one ends
 a group without a time counts as no work: exit 1, 2 failed, first: estimates: a group without a time gets the median of the others
+an unknown figure is passed over: exit 1, 2 failed, first: records: one unknown figure makes the whole unknown
 equal groups in the order of the listing: exit 1, 2 failed, first: balanced: names decide between equal times
 the penalty is left out: exit 1, 1 failed, first: balanced: a penalty separates them
 the setup is counted once for all jobs: exit 1, 2 failed, first: the cost: setup in each job, an empty one too
