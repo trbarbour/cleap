@@ -1,11 +1,13 @@
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.NegEvidence
+import Cleap.Bridge.NegSettled
 
 /-!
 # Cleap.Bridge.NegShow: what `#logic_neg_show` shows, read and confirmed as one record (step M81A)
 
 doc/reports/REPORT-M81.md, section 6; doc/trace/M81A.md. `M65Reply.valueReply` and `anyReply` say what is displayed for an answer, as one record. The
-command has four steps, and runs nothing of the search as a program:
+command has four steps, and runs nothing of the search as a program. Where the request writes every input as a number, a proof takes the place of the reply's test that they are total, in all four (`Asked.settle?`,
+step M103):
 
 1. **Reduce.** `normal` reduces that record in `Meta` until only constructors are left, all but its last part, the rule left out.
 2. **Decode.** A pure function reads this literal (`FromExpr`), and the message is a function of the data.
@@ -310,6 +312,7 @@ def coreOf (shown : Expr) : MetaM Expr := do
 structure Asked where
   answer : Expr
   isValue : Bool
+  type : Expr
   query : Expr
   table : Expr
   request : Expr
@@ -339,6 +342,33 @@ def evidenceClaim (a : Asked) (shown lit : Expr) (w : Evidence) : MetaM Claim :=
   vars[n - 2]!.mvarId!.assign equation
   vars[n - 1]!.mvarId!.assign absent
   return { statement, proof := ← instantiateMVars (mkAppN thm vars) }
+
+/-! ### Inputs written as numbers (step M103) -/
+
+/-- The proof that all values of an environment are total, where each is written `Val.ofNat n`, whatever `n` is. Definitions are unfolded up to there, and no number is counted. -/
+def writtenTotal? : Nat → Expr → MetaM (Option Expr)
+  | 0, _ => return none
+  | fuel + 1, ρ => do
+    let ρ ← whnfHeadPred ρ fun e => return !(e.isAppOf ``Cleap.Source.Env.cons || e.isAppOf ``Cleap.Source.Env.nil)
+    if ρ.isAppOfArity ``Cleap.Source.Env.nil 0 then return some (mkConst ``NegSettled.written_nil)
+    unless ρ.isAppOfArity ``Cleap.Source.Env.cons 4 do return none
+    let some v ← whnfUntil ρ.appFn!.appArg! ``Cleap.Source.Val.ofNat | return none
+    let some rest ← writtenTotal? fuel ρ.appArg! | return none
+    return some (← mkAppM ``NegSettled.written #[v.appArg!, rest])
+
+/-- **The answer without its test for total inputs**, and the proof that it is the same answer. `none` where an input isn't written as a number: then the test stays. -/
+def Asked.settle? (a : Asked) : MetaM (Option (Expr × Expr)) := do
+  let some total ← writtenTotal? readDepth (← a.env) | return none
+  let some reply ← whnfUntil a.answer ``replyG | return none
+  let (vars, _, concl) ← forallMetaTelescopeReducing (← inferType (mkConst ``NegSettled.settled_eq))
+  let some (_, lhs, rhs) := concl.eq? | return none
+  unless ← isDefEq lhs reply do return none
+  vars[vars.size - 3]!.mvarId!.assign (← mkAppOptM ``Iff.mpr #[none, none, ← mkAppOptM ``Inp.total_iff #[none, reply.getArg! 3], total])
+  return some (← instantiateMVars rhs, ← instantiateMVars (mkAppN (mkConst ``NegSettled.settled_eq) vars))
+
+/-- **The same claim about the user's own answer**: `own` is what it displays, and `same` says that the answer of the claim is the same. -/
+def Claim.about (c : Claim) (own same : Expr) : MetaM Claim :=
+  return { statement := ← mkEq own c.statement.appArg!, proof := ← mkEqTrans (← mkCongrArg own.appFn! same) c.proof }
 
 /-- The kernel's verdict on a claim, under the limits of the options, as for any declaration. The environment isn't changed. -/
 def confirms (c : Claim) : MetaM (Except MessageData Unit) := do
@@ -395,8 +425,8 @@ def Record.text (ops : List String) : Record → String
   | .value r => valueText ops r
   | .any r => anyText ops r
 
-/-- **The message for an answer**, read by reduction and confirmed by the kernel. -/
-def answerText (e : Term) : TermElabM String := do
+/-- Elaborate an answer and take it apart. -/
+def ask (e : Term) : TermElabM Asked := do
   let a ← Term.withoutErrToSorry do
     let a ← Term.elabTerm e none
     Term.synthesizeSyntheticMVarsNoPostponing
@@ -407,9 +437,19 @@ def answerText (e : Term) : TermElabM String := do
   unless isValue || ty.isAppOf ``AnyAnswer do
     throwError m!"{showCmd}: `{a}` is not an answer (`Cleap.Bridge.NegTable.Answer` or `Cleap.Bridge.NegTable.AnyAnswer`): {ty}"
   let args := ty.getAppArgs
-  let asked : Asked := { answer := a, isValue, query := args[4]!, table := args[5]!, request := args[6]! }
+  return { answer := a, isValue, type := ty, query := args[4]!, table := args[5]!, request := args[6]! }
+
+/-- **The message for an answer**, read by reduction and confirmed by the kernel: from the answer itself, or from a settled one with the proof that it is the same. -/
+def Asked.text (asked : Asked) (settled : Option (Expr × Expr)) : MetaM String := do
+  let isValue := asked.isValue
   -- The one way in which this fails is an answer over another library than the command's.
-  let shown ← try asked.shown catch _ => throwError m!"{showCmd}: the table's roots do not reduce"
+  let own ← try asked.shown catch _ => throwError m!"{showCmd}: the table's roots do not reduce"
+  let shown := match settled with
+    | some (reply, _) => mkApp own.appFn! reply
+    | none => own
+  let about (c : Claim) : MetaM Claim := match settled with
+    | some (_, same) => c.about own same
+    | none => return c
   let reduced (x : Expr) : MetaM Expr := withTransparency .all (normal readDepth x)
   let read (x : Expr) : MetaM (Expr × Record) := do
     let lit ← try reduced x catch x => throwError m!"{showCmd}: the reply does not reduce to data: {x.toMessageData}"
@@ -417,18 +457,23 @@ def answerText (e : Term) : TermElabM String := do
     if isValue then
       let some r := (from? readDepth lit : Option ValueReply) | unread
       return (lit, .value r)
-    let some b := (from? readDepth (← reduced (← whnf ty).getAppArgs[1]!) : Option Ty) | unread
+    let some b := (from? readDepth (← reduced (← whnf asked.type).getAppArgs[1]!) : Option Ty) | unread
     let some r := (from? readDepth lit : Option (AnyReply b)) | unread
     return (lit, .any r)
-  let ops ← operandNames args
+  let ops ← operandNames asked.type.getAppArgs
   let (lit, r) ← read (← coreOf shown)
   -- Evidence that can't be found, for whatever reason, leaves the whole record.
   if let some w ← if r.looks then tryCatchRuntimeEx (seek asked) fun _ => pure none else pure (some (.fractions [])) then
-    if (← confirms (← evidenceClaim asked shown lit w)) matches .ok _ then return r.text ops
+    if (← confirms (← about (← evidenceClaim asked shown lit w))) matches .ok _ then return r.text ops
   -- A rule is left out, or the evidence isn't accepted: the whole record says which.
   let (lit, r) ← read shown
-  match ← confirms (← wholeClaim shown lit) with
+  match ← confirms (← about (← wholeClaim shown lit)) with
   | .ok _ => return r.text ops
   | .error x => throwError m!"{showCmd}: the kernel does not confirm the reply read by reduction: {x}"
+
+/-- What the command shows. An answer that can't be settled, for whatever reason, is read with its test. -/
+def answerText (e : Term) : TermElabM String := do
+  let asked ← ask e
+  asked.text (← tryCatchRuntimeEx asked.settle? fun _ => return none)
 
 end Cleap.Bridge.NegShow

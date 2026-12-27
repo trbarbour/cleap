@@ -1,0 +1,20 @@
+# Step M103 (doc/TASK-LEAN-AFTER-867.md): the command with the test for total inputs and with a proof in its place, outside the build. PROTOCOL.md says how to use it.
+name = "M103Measure"
+defaultTargets = ["M103"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M33Measure"
+path = "../m33"
+
+[[require]]
+name = "M91Measure"
+path = "../m91"
+
+[[lean_lib]]
+name = "M103"
+roots = ["Command"]

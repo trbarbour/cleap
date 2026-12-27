@@ -69,8 +69,8 @@ example : at? (inputs 3 3) ≠ at? (inputs 2 3) := by decide +kernel
 
 /-- info: 'Cleap.Tests.M91Tests.large' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms large
-/-- info: 'Cleap.Bridge.M91Read.settled_eq' depends on axioms: [propext] -/
-#guard_msgs in #print axioms settled_eq
+/-- info: 'Cleap.Bridge.NegSettled.settled_eq' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Cleap.Bridge.NegSettled.settled_eq
 /-- info: 'Cleap.Bridge.M91Read.total_input' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms total_input
 
