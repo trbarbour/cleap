@@ -1,0 +1,15 @@
+# Step CA26T. ../gate.py explains the kinds.
+driver	ca26t/Main.agda	--cubical-compatible	CA26T.Program as a program; what ca26t/run.py compares, counts and times
+library	ca26t/ca26t.agda-lib	name: cleap-agda-ca26t; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26T/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26T/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA26T/Fibre.agda	--safe --cubical-compatible
+core-root	clients/CA26T/Paid.agda	--safe --cubical-compatible
+core-root	clients/CA26T/Prefixes.agda	--safe --cubical-compatible
+support-root	clients/CA26T/Program.agda	--safe --cubical-compatible	reads requests and prints counts and assignments; what ca26t/run.py compares, counts and times when compiled
+core-root	clients/CA26T/Same.agda	--safe --cubical-compatible
+refused	test/refused/CA26T/DisjunctionAlike.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26T/EveryPrefixAlike.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26T/ImpossibleSkipped.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26T/PrefixesForSolutions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26T/WeightsAlike.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
