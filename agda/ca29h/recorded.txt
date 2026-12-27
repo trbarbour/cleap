@@ -1,0 +1,162 @@
+compared: 22172 numbers, two past the end of each query: CA28H's selection and the four of this step with the account, and the capped powers
+compared: 21612 numbers with the last requested key left out: the five selections with each other
+queries: 4225
+  without a success: 1358
+  with a repeated key: 1415
+  with a requested key that was decided before: 3025
+  with a success whose path skips an open requested key: 2462
+noticed: capped at the rank itself, at 5692 numbers; stopped when the rows reach the rank, at 11428
+refused: 10 malformed requests
+what one request does. ends: ends of the search that were read; halving: paths looked at for a key's bit; added: numbers of paths added up
+or compared; widest: bits of the largest power of two; bits: of all powers of two that are made
+request | engine | ends | halving | added | widest | bits
+256 keys, 12 successful paths, crossed, rank 0 | h | 17 | 6091 | 3287 | 257 | 33153
+256 keys, 12 successful paths, crossed, rank 0 | f | 17 | 3050 | 3287 | 257 | 33153
+256 keys, 12 successful paths, crossed, rank 0 | s | 17 | 3043 | 256 | 257 | 33153
+256 keys, 12 successful paths, crossed, rank 0 | c | 17 | 3050 | 3287 | 1 | 257
+256 keys, 12 successful paths, crossed, rank 0 | b | 17 | 3043 | 256 | 1 | 257
+256 keys, 12 successful paths, crossed, rank 1,000 | h | 17 | 6099 | 3291 | 257 | 33153
+256 keys, 12 successful paths, crossed, rank 1,000 | f | 17 | 3110 | 3291 | 257 | 33153
+256 keys, 12 successful paths, crossed, rank 1,000 | s | 17 | 3088 | 341 | 257 | 33153
+256 keys, 12 successful paths, crossed, rank 1,000 | c | 17 | 3110 | 3291 | 10 | 2525
+256 keys, 12 successful paths, crossed, rank 1,000 | b | 17 | 3088 | 341 | 10 | 2525
+256 keys, 12 successful paths, crossed, in the middle | h | 17 | 6091 | 3287 | 257 | 33153
+256 keys, 12 successful paths, crossed, in the middle | f | 17 | 3062 | 3287 | 257 | 33153
+256 keys, 12 successful paths, crossed, in the middle | s | 17 | 3055 | 268 | 257 | 33153
+256 keys, 12 successful paths, crossed, in the middle | c | 17 | 3062 | 3287 | 255 | 33150
+256 keys, 12 successful paths, crossed, in the middle | b | 17 | 3055 | 268 | 255 | 33150
+256 keys, 12 successful paths, crossed, the last | h | 17 | 6100 | 3291 | 257 | 33153
+256 keys, 12 successful paths, crossed, the last | f | 17 | 6100 | 3291 | 257 | 33153
+256 keys, 12 successful paths, crossed, the last | s | 17 | 6100 | 3291 | 257 | 33153
+256 keys, 12 successful paths, crossed, the last | c | 17 | 6100 | 3291 | 256 | 33152
+256 keys, 12 successful paths, crossed, the last | b | 17 | 6100 | 3291 | 256 | 33152
+256 keys, 12 successful paths, crossed, one too many | h | 17 | 6100 | 3291 | 257 | 33153
+256 keys, 12 successful paths, crossed, one too many | f | 17 | 6100 | 3291 | 257 | 33153
+256 keys, 12 successful paths, crossed, one too many | s | 17 | 6100 | 3291 | 257 | 33153
+256 keys, 12 successful paths, crossed, one too many | c | 17 | 6100 | 3291 | 256 | 33152
+256 keys, 12 successful paths, crossed, one too many | b | 17 | 6100 | 3291 | 256 | 33152
+256 keys, 12 successful paths, matched, rank 0 | h | 17 | 548 | 518 | 257 | 33153
+256 keys, 12 successful paths, matched, rank 0 | f | 17 | 275 | 518 | 257 | 33153
+256 keys, 12 successful paths, matched, rank 0 | s | 17 | 275 | 256 | 257 | 33153
+256 keys, 12 successful paths, matched, rank 0 | c | 17 | 275 | 518 | 1 | 257
+256 keys, 12 successful paths, matched, rank 0 | b | 17 | 275 | 256 | 1 | 257
+256 keys, 12 successful paths, matched, rank 1,000 | h | 17 | 548 | 518 | 257 | 33153
+256 keys, 12 successful paths, matched, rank 1,000 | f | 17 | 281 | 518 | 257 | 33153
+256 keys, 12 successful paths, matched, rank 1,000 | s | 17 | 281 | 262 | 257 | 33153
+256 keys, 12 successful paths, matched, rank 1,000 | c | 17 | 281 | 518 | 10 | 2525
+256 keys, 12 successful paths, matched, rank 1,000 | b | 17 | 281 | 262 | 10 | 2525
+256 keys, 12 successful paths, matched, in the middle | h | 17 | 548 | 518 | 257 | 33153
+256 keys, 12 successful paths, matched, in the middle | f | 17 | 287 | 518 | 257 | 33153
+256 keys, 12 successful paths, matched, in the middle | s | 17 | 287 | 262 | 257 | 33153
+256 keys, 12 successful paths, matched, in the middle | c | 17 | 287 | 518 | 255 | 33150
+256 keys, 12 successful paths, matched, in the middle | b | 17 | 287 | 262 | 255 | 33150
+256 keys, 12 successful paths, matched, the last | h | 17 | 550 | 519 | 257 | 33153
+256 keys, 12 successful paths, matched, the last | f | 17 | 550 | 519 | 257 | 33153
+256 keys, 12 successful paths, matched, the last | s | 17 | 550 | 519 | 257 | 33153
+256 keys, 12 successful paths, matched, the last | c | 17 | 550 | 519 | 256 | 33152
+256 keys, 12 successful paths, matched, the last | b | 17 | 550 | 519 | 256 | 33152
+256 keys, 12 successful paths, matched, one too many | h | 17 | 550 | 519 | 257 | 33153
+256 keys, 12 successful paths, matched, one too many | f | 17 | 550 | 519 | 257 | 33153
+256 keys, 12 successful paths, matched, one too many | s | 17 | 550 | 519 | 257 | 33153
+256 keys, 12 successful paths, matched, one too many | c | 17 | 550 | 519 | 256 | 33152
+256 keys, 12 successful paths, matched, one too many | b | 17 | 550 | 519 | 256 | 33152
+256 keys, 192 successful paths, crossed, rank 0 | h | 257 | 95995 | 47999 | 257 | 33153
+256 keys, 192 successful paths, crossed, rank 0 | f | 257 | 48062 | 47999 | 257 | 33153
+256 keys, 192 successful paths, crossed, rank 0 | s | 257 | 47879 | 256 | 257 | 33153
+256 keys, 192 successful paths, crossed, rank 0 | c | 257 | 48062 | 47999 | 1 | 257
+256 keys, 192 successful paths, crossed, rank 0 | b | 257 | 47879 | 256 | 1 | 257
+256 keys, 192 successful paths, crossed, rank 1,000 | h | 257 | 95995 | 47999 | 257 | 33153
+256 keys, 192 successful paths, crossed, rank 1,000 | f | 257 | 48526 | 47999 | 257 | 33153
+256 keys, 192 successful paths, crossed, rank 1,000 | s | 257 | 48501 | 1088 | 257 | 33153
+256 keys, 192 successful paths, crossed, rank 1,000 | c | 257 | 48526 | 47999 | 10 | 2525
+256 keys, 192 successful paths, crossed, rank 1,000 | b | 257 | 48501 | 1088 | 10 | 2525
+256 keys, 192 successful paths, crossed, in the middle | h | 257 | 95995 | 47999 | 257 | 33153
+256 keys, 192 successful paths, crossed, in the middle | f | 257 | 48254 | 47999 | 257 | 33153
+256 keys, 192 successful paths, crossed, in the middle | s | 257 | 48071 | 448 | 257 | 33153
+256 keys, 192 successful paths, crossed, in the middle | c | 257 | 48254 | 47999 | 255 | 33150
+256 keys, 192 successful paths, crossed, in the middle | b | 257 | 48071 | 448 | 255 | 33150
+256 keys, 192 successful paths, crossed, the last | h | 257 | 96124 | 48063 | 257 | 33153
+256 keys, 192 successful paths, crossed, the last | f | 257 | 96124 | 48063 | 257 | 33153
+256 keys, 192 successful paths, crossed, the last | s | 257 | 96124 | 48063 | 257 | 33153
+256 keys, 192 successful paths, crossed, the last | c | 257 | 96124 | 48063 | 256 | 33152
+256 keys, 192 successful paths, crossed, the last | b | 257 | 96124 | 48063 | 256 | 33152
+256 keys, 192 successful paths, crossed, one too many | h | 257 | 96124 | 48063 | 257 | 33153
+256 keys, 192 successful paths, crossed, one too many | f | 257 | 96124 | 48063 | 257 | 33153
+256 keys, 192 successful paths, crossed, one too many | s | 257 | 96124 | 48063 | 257 | 33153
+256 keys, 192 successful paths, crossed, one too many | c | 257 | 96124 | 48063 | 256 | 33152
+256 keys, 192 successful paths, crossed, one too many | b | 257 | 96124 | 48063 | 256 | 33152
+256 keys, 192 successful paths, matched, rank 0 | h | 257 | 1260 | 694 | 257 | 33153
+256 keys, 192 successful paths, matched, rank 0 | f | 257 | 631 | 694 | 257 | 33153
+256 keys, 192 successful paths, matched, rank 0 | s | 257 | 631 | 256 | 257 | 33153
+256 keys, 192 successful paths, matched, rank 0 | c | 257 | 631 | 694 | 1 | 257
+256 keys, 192 successful paths, matched, rank 0 | b | 257 | 631 | 256 | 1 | 257
+256 keys, 192 successful paths, matched, rank 1,000 | h | 257 | 1260 | 694 | 257 | 33153
+256 keys, 192 successful paths, matched, rank 1,000 | f | 257 | 637 | 694 | 257 | 33153
+256 keys, 192 successful paths, matched, rank 1,000 | s | 257 | 637 | 262 | 257 | 33153
+256 keys, 192 successful paths, matched, rank 1,000 | c | 257 | 637 | 694 | 10 | 2525
+256 keys, 192 successful paths, matched, rank 1,000 | b | 257 | 637 | 262 | 10 | 2525
+256 keys, 192 successful paths, matched, in the middle | h | 257 | 1260 | 694 | 257 | 33153
+256 keys, 192 successful paths, matched, in the middle | f | 257 | 823 | 694 | 257 | 33153
+256 keys, 192 successful paths, matched, in the middle | s | 257 | 823 | 352 | 257 | 33153
+256 keys, 192 successful paths, matched, in the middle | c | 257 | 823 | 694 | 255 | 33150
+256 keys, 192 successful paths, matched, in the middle | b | 257 | 823 | 352 | 255 | 33150
+256 keys, 192 successful paths, matched, the last | h | 257 | 1262 | 695 | 257 | 33153
+256 keys, 192 successful paths, matched, the last | f | 257 | 1262 | 695 | 257 | 33153
+256 keys, 192 successful paths, matched, the last | s | 257 | 1262 | 695 | 257 | 33153
+256 keys, 192 successful paths, matched, the last | c | 257 | 1262 | 695 | 256 | 33152
+256 keys, 192 successful paths, matched, the last | b | 257 | 1262 | 695 | 256 | 33152
+256 keys, 192 successful paths, matched, one too many | h | 257 | 1262 | 695 | 257 | 33153
+256 keys, 192 successful paths, matched, one too many | f | 257 | 1262 | 695 | 257 | 33153
+256 keys, 192 successful paths, matched, one too many | s | 257 | 1262 | 695 | 257 | 33153
+256 keys, 192 successful paths, matched, one too many | c | 257 | 1262 | 695 | 256 | 33152
+256 keys, 192 successful paths, matched, one too many | b | 257 | 1262 | 695 | 256 | 33152
+256 keys, 256 successful paths, crossed, none fails, rank 0 | h | 257 | 127995 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, rank 0 | f | 257 | 63998 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, rank 0 | s | 1 | 256 | 256 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, rank 0 | c | 257 | 63998 | 63999 | 1 | 257
+256 keys, 256 successful paths, crossed, none fails, rank 0 | b | 1 | 256 | 256 | 1 | 257
+256 keys, 256 successful paths, crossed, none fails, rank 1,000 | h | 257 | 127995 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, rank 1,000 | f | 257 | 64974 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, rank 1,000 | s | 257 | 64949 | 1502 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, rank 1,000 | c | 257 | 64974 | 63999 | 10 | 2525
+256 keys, 256 successful paths, crossed, none fails, rank 1,000 | b | 257 | 64949 | 1502 | 10 | 2525
+256 keys, 256 successful paths, crossed, none fails, in the middle | h | 257 | 127995 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, in the middle | f | 257 | 64254 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, in the middle | s | 257 | 512 | 512 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, in the middle | c | 257 | 64254 | 63999 | 256 | 33152
+256 keys, 256 successful paths, crossed, none fails, in the middle | b | 257 | 512 | 512 | 256 | 33152
+256 keys, 256 successful paths, crossed, none fails, the last | h | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, the last | f | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, the last | s | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, the last | c | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, the last | b | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, one too many | h | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, one too many | f | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, one too many | s | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, one too many | c | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, crossed, none fails, one too many | b | 257 | 127996 | 63999 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, rank 0 | h | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, rank 0 | f | 257 | 758 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, rank 0 | s | 1 | 256 | 256 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, rank 0 | c | 257 | 758 | 759 | 1 | 257
+256 keys, 256 successful paths, matched, none fails, rank 0 | b | 1 | 256 | 256 | 1 | 257
+256 keys, 256 successful paths, matched, none fails, rank 1,000 | h | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, rank 1,000 | f | 257 | 764 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, rank 1,000 | s | 257 | 764 | 262 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, rank 1,000 | c | 257 | 764 | 759 | 10 | 2525
+256 keys, 256 successful paths, matched, none fails, rank 1,000 | b | 257 | 764 | 262 | 10 | 2525
+256 keys, 256 successful paths, matched, none fails, in the middle | h | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, in the middle | f | 257 | 1014 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, in the middle | s | 257 | 640 | 384 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, in the middle | c | 257 | 1014 | 759 | 256 | 33152
+256 keys, 256 successful paths, matched, none fails, in the middle | b | 257 | 640 | 384 | 256 | 33152
+256 keys, 256 successful paths, matched, none fails, the last | h | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, the last | f | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, the last | s | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, the last | c | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, the last | b | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, one too many | h | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, one too many | f | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, one too many | s | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, one too many | c | 257 | 1516 | 759 | 257 | 33153
+256 keys, 256 successful paths, matched, none fails, one too many | b | 257 | 1516 | 759 | 257 | 33153

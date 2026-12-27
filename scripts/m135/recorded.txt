@@ -1,0 +1,109 @@
+1273 different answers were checked on the original rows
+
+== the usual limits: the finder, today's search, and both
+  twos      86 finder: no 60, open 26; today: no 86; both 60, finder alone 0, TODAY ALONE 26, neither 0
+            12 misses: divisors+final+sum
+             8 misses: table-step
+             6 misses: table-start
+  strip     24 finder: no 14, open 10; today: open 24; both 0, finder alone 14, TODAY ALONE 0, neither 10
+            10 misses: divisors+rounds+skipped
+  purse    300 finder: yes 69, no 20, open 211; today: yes 99, open 201; both 51, finder alone 38, TODAY ALONE 48, neither 163
+           129 misses: divisors+facts+skipped+steps
+            81 misses: divisors+facts+skipped
+             1 misses: divisors+skipped+steps
+  crowd    300 finder: yes 149, no 151; today: yes 40, no 147, open 113; both 187, finder alone 113, TODAY ALONE 0, neither 0
+  circle   300 finder: yes 141, no 159; today: yes 141, no 159; both 300, finder alone 0, TODAY ALONE 0, neither 0
+  thick    300 finder: yes 2, no 150, open 148; today: yes 31, no 45, open 224; both 45, finder alone 107, TODAY ALONE 31, neither 117
+            67 misses: divisors+skipped+steps
+            38 misses: skipped+steps
+            19 misses: divisors+facts+skipped+steps
+            12 misses: facts+skipped+steps
+             9 misses: divisors+facts+skipped
+             2 misses: skipped+steps+sum
+  digits   300 finder: yes 19, no 52, open 229; today: yes 93, no 178, open 29; both 66, finder alone 5, TODAY ALONE 205, neither 24
+           125 misses: table-step
+            80 misses: final
+             7 misses: divisors+facts+skipped+sum
+             7 misses: divisors+sum
+             4 misses: divisors+facts+skipped
+             3 misses: divisors+sum+table-step
+  twos: missed at 10^77 10^77+1 10^78 10^78+1 10^79 10^79+1 10^100 10^100+1 10^150 10^150+1 10^153 10^153+1 10^154 10^154+1 10^155 10^155+1 10^200 10^200+1 10^307 10^307+1 10^308 10^308+1 10^309 10^309+1 10^400 10^400+1
+  strip: missed at 907 953 997 1009 1511 2003 5003 10007 1000003 1000000007
+
+== the work with the usual limits
+  986 answers: steps median 17, 95% 326, most 1994; divisors median 0, 95% 1000, most 1000
+    thousands of heartbeats median 20, 95% 1194, most 5223 of 200000
+  624 misses: steps median 1044, 95% 2000, most 2000; divisors median 1000, 95% 1000, most 1000
+    thousands of heartbeats median 1792, 95% 6661, most 11836 of 200000
+  today's search, 1019 answers: microseconds median 926, 95% 79561, most 935010; thousands of heartbeats median 14, 95% 2318, most 24310
+    310 of them where the finder misses: microseconds median 362, 95% 52656, most 136843; thousands of heartbeats median 6, 95% 733, most 1332
+
+== time in microseconds, one after another
+  compiled    twos    answers median 1227, 95% 12259, most 12768; misses median 13, 95% 1211, most 1233
+  compiled    strip   answers median 4304, 95% 12528, most 12528; misses median 30573, 95% 48157, most 48157
+  compiled    purse   answers median 17473, 95% 57594, most 57594; misses median 72316, 95% 101508, most 110414
+  compiled    crowd   answers median 1162, 95% 34885, most 70987; misses none
+  compiled    circle  answers median 1342, 95% 3018, most 3451; misses none
+  compiled    thick   answers median 696, 95% 17926, most 49068; misses median 384988, 95% 621641, most 696381
+  compiled    digits  answers median 152, 95% 32986, most 32986; misses median 111, 95% 53703, most 138339
+  compiled    all     misses median 32749, 95% 519169, most 696381
+  compiled    all     misses, thousands of heartbeats median 1203, 95% 6521, most 8555
+  interpreted twos    answers median 7456, 95% 79747, most 81301; misses median 133, 95% 7675, most 7710
+  interpreted strip   answers median 19392, 95% 49821, most 49821; misses median 194304, 95% 271884, most 271884
+  interpreted purse   answers median 127732, 95% 479445, most 479445; misses median 649615, 95% 1220474, most 1353293
+  interpreted crowd   answers median 7995, 95% 77378, most 213109; misses none
+  interpreted circle  answers median 8742, 95% 16599, most 23109; misses none
+  interpreted thick   answers median 1972, 95% 31063, most 305063; misses median 1100340, 95% 1839047, most 2196194
+  interpreted digits  answers median 443, 95% 122395, most 122395; misses median 376, 95% 183850, most 352440
+  interpreted all     misses median 197667, 95% 1368813, most 2196194
+  interpreted all     misses, thousands of heartbeats median 1204, 95% 6530, most 8570
+
+== one limit changed: answers, gained and lost against the usual, today's answers that are missed, the slowest
+  usual                  answers  986 +0 -0; today alone 310; slowest 1984357 us; skipped 381, divisors 350, steps 269, facts 262, table-step 138, final 92, sum 35, rounds 10, table-start 6
+    by kind: twos 60, strip 14, purse 89, crowd 300, circle 300, thick 152, digits 71
+  rounds=1               answers  716 +0 -270; today alone 435; slowest 893593 us; rounds 669, skipped 625, divisors 518, table-step 138, final 80, steps 51, sum 48, table-start 6
+    by kind: twos 0, strip 0, purse 4, crowd 213, circle 300, thick 138, digits 61
+  rounds=2               answers  971 +0 -15; today alone 313; slowest 1496119 us; skipped 396, divisors 365, facts 266, rounds 195, steps 174, table-step 138, final 92, sum 35, table-start 6
+    by kind: twos 60, strip 14, purse 78, crowd 300, circle 300, thick 150, digits 69
+  steps=10               answers  338 +0 -648; today alone 732; slowest 38704 us; steps 1033, skipped 255, table-step 138, final 92, sum 27, divisors 23, table-start 6
+    by kind: twos 60, strip 5, purse 6, crowd 116, circle 10, thick 78, digits 63
+  steps=50               answers  795 +0 -191; today alone 368; slowest 72605 us; steps 574, skipped 420, table-step 138, facts 102, final 92, divisors 40, sum 30, table-start 6
+    by kind: twos 60, strip 11, purse 26, crowd 192, circle 300, thick 140, digits 66
+  steps=200              answers  919 +0 -67; today alone 340; slowest 225351 us; skipped 448, steps 440, facts 295, divisors 177, table-step 138, final 92, sum 32, table-start 6
+    by kind: twos 60, strip 14, purse 38, crowd 290, circle 300, thick 146, digits 71
+  facts=15               answers  852 +5 -139; today alone 341; slowest 666913 us; skipped 515, facts 466, divisors 398, table-step 138, steps 134, final 92, sum 35, rounds 8, table-start 6
+    by kind: twos 60, strip 16, purse 48, crowd 213, circle 300, thick 144, digits 71
+  facts=30               answers  894 +3 -95; today alone 330; slowest 753245 us; skipped 473, divisors 376, facts 362, steps 259, table-step 138, final 92, sum 35, rounds 8, table-start 6
+    by kind: twos 60, strip 16, purse 63, crowd 234, circle 300, thick 150, digits 71
+  facts=120              answers 1011 +32 -7; today alone 298; slowest 2661769 us; skipped 328, divisors 326, steps 274, facts 220, table-step 138, final 92, sum 35, rounds 14, table-start 6
+    by kind: twos 60, strip 17, purse 108, crowd 300, circle 300, thick 154, digits 72
+  archive=20             answers  924 +0 -62; today alone 345; slowest 718842 us; skipped 443, archive 321, facts 295, table-step 138, steps 111, final 92, sum 35, divisors 24, table-start 6
+    by kind: twos 60, strip 14, purse 34, crowd 299, circle 300, thick 148, digits 69
+  archive=100            answers  950 +5 -41; today alone 331; slowest 1349133 us; skipped 417, facts 280, archive 263, table-step 138, steps 136, divisors 101, final 92, sum 35, table-start 6
+    by kind: twos 60, strip 14, purse 57, crowd 300, circle 300, thick 150, digits 69
+  divisors=0             answers  908 +3 -81; today alone 346; slowest 1097272 us; divisors 481, steps 281, table-step 138, final 92, rounds 69, facts 49, sum 34, table-start 6
+    by kind: twos 60, strip 0, purse 23, crowd 300, circle 300, thick 154, digits 71
+  divisors=10            answers  925 +5 -66; today alone 342; slowest 1362058 us; divisors 464, steps 275, table-step 138, final 92, rounds 62, facts 47, sum 35, table-start 6
+    by kind: twos 60, strip 5, purse 35, crowd 300, circle 300, thick 154, digits 71
+  divisors=100           answers  967 +7 -26; today alone 320; slowest 950679 us; skipped 388, divisors 369, facts 263, steps 242, table-step 138, final 92, sum 35, rounds 17, table-start 6
+    by kind: twos 60, strip 7, purse 77, crowd 300, circle 300, thick 152, digits 71
+  divisors=10000         answers 1011 +33 -8; today alone 300; slowest 1759312 us; skipped 356, facts 245, divisors 230, steps 211, table-step 138, final 92, sum 35, table-start 6, rounds 3
+    by kind: twos 60, strip 21, purse 107, crowd 300, circle 300, thick 152, digits 71
+  table=128              answers  855 +0 -131; today alone 380; slowest 1239292 us; table-start 267, table-step 261, skipped 229, divisors 227, facts 214, steps 132, rounds 10
+    by kind: twos 38, strip 14, purse 89, crowd 300, circle 300, thick 89, digits 25
+  table=256              answers  948 +0 -38; today alone 345; slowest 1627950 us; skipped 363, divisors 320, steps 254, facts 253, table-start 182, table-step 122, rounds 10
+    by kind: twos 48, strip 14, purse 89, crowd 300, circle 300, thick 152, digits 45
+  table=2048             answers  986 +0 -0; today alone 310; slowest 1273533 us; divisors 389, skipped 381, steps 269, facts 262, final 138, sum 75, table-step 68, rounds 10
+    by kind: twos 60, strip 14, purse 89, crowd 300, circle 300, thick 152, digits 71
+  sums=64                answers  978 +0 -8; today alone 314; slowest 1076806 us; skipped 379, divisors 359, steps 260, facts 253, sum 165, table-step 138, final 92, rounds 10, table-start 6
+    by kind: twos 60, strip 14, purse 89, crowd 300, circle 300, thick 149, digits 66
+  sums=256               answers  991 +5 -0; today alone 307; slowest 1048266 us; skipped 384, divisors 342, steps 269, facts 262, table-step 138, final 92, sum 25, rounds 10, table-start 6
+    by kind: twos 60, strip 14, purse 89, crowd 300, circle 300, thick 152, digits 76
+  sums=1024              answers  994 +8 -0; today alone 305; slowest 1285395 us; skipped 395, divisors 339, steps 269, facts 261, table-step 139, final 92, rounds 10, table-start 6
+    by kind: twos 60, strip 14, purse 89, crowd 300, circle 300, thick 152, digits 79
+  final=64               answers  885 +0 -101; today alone 369; slowest 1151795 us; skipped 394, divisors 375, steps 269, facts 262, final 193, table-step 138, sum 48, rounds 10, table-start 6
+    by kind: twos 38, strip 14, purse 89, crowd 300, circle 300, thick 112, digits 32
+  final=1024             answers 1078 +92 -0; today alone 221; slowest 1095769 us; skipped 381, divisors 338, steps 269, facts 262, table-step 138, sum 23, rounds 10, table-start 6
+    by kind: twos 72, strip 14, purse 89, crowd 300, circle 300, thick 152, digits 151
+  sums=1024,final=1024   answers 1086 +100 -0; today alone 216; slowest 1303718 us; skipped 383, divisors 327, steps 269, facts 261, table-step 139, rounds 10, table-start 6
+    by kind: twos 72, strip 14, purse 89, crowd 300, circle 300, thick 152, digits 159

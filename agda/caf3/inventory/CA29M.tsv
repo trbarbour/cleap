@@ -1,0 +1,17 @@
+# Step CA29M. ../gate.py explains the kinds.
+driver	ca29m/Main.agda	--cubical-compatible	CA29M.Program as a program
+library	ca29m/ca29m.agda-lib	name: cleap-agda-ca29m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29M/Balance.agda	--safe --cubical-compatible
+core-root	clients/CA29M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29M/Making.agda	--safe --cubical-compatible
+core-root	clients/CA29M/MakingRight.agda	--safe --cubical-compatible
+support-root	clients/CA29M/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca29m/run.py measures
+core-root	clients/CA29M/Scoped.agda	--safe --cubical-compatible
+core-root	clients/CA29M/ScopedRight.agda	--safe --cubical-compatible
+core-root	clients/CA29M/Tally.agda	--safe --cubical-compatible
+refused	test/refused/CA29M/CutForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29M/EmptyIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29M/GivenUpIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29M/OnePlaceShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29M/OneVisitShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29M/WorkComesBack.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

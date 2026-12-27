@@ -141,19 +141,6 @@ def Outcome.text : Outcome → String
 
 open Lean Meta
 
-deriving instance ToExpr for AbsCases.RootX
-deriving instance ToExpr for ValRule.ValRoot
-/-- A rule of the command's library as a term. -/
-instance : ToExpr libXV.Root where
-  toExpr
-    | .inl x => mkApp3 (mkConst ``Sum.inl [0, 0]) (mkConst ``AbsCases.RootX) (mkConst ``ValRule.ValRoot) (toExpr (α := AbsCases.RootX) x)
-    | .inr x => mkApp3 (mkConst ``Sum.inr [0, 0]) (mkConst ``AbsCases.RootX) (mkConst ``ValRule.ValRoot) (toExpr (α := ValRule.ValRoot) x)
-  toTypeExpr := mkApp2 (mkConst ``Sum [0, 0]) (mkConst ``AbsCases.RootX) (mkConst ``ValRule.ValRoot)
-deriving instance ToExpr for M23Round.Why
-deriving instance ToExpr for M23Round.Refused
-deriving instance ToExpr for M15Sum.Refusal
-deriving instance ToExpr for M19Cert.Refusal
-
 /-- What the kernel says about a statement that should hold by computation. -/
 inductive Verdict where
   | proved

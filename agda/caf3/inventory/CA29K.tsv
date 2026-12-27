@@ -1,0 +1,12 @@
+# Step CA29K. ../gate.py explains the kinds.
+driver	ca29k/Main.agda	--cubical-compatible	CA29K.Program as a program; what ca29k/run.py compares, counts and times
+library	ca29k/ca29k.agda-lib	name: cleap-agda-ca29k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29K/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA29K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29K/Frames.agda	--safe --cubical-compatible
+core-root	clients/CA29K/Right.agda	--safe --cubical-compatible
+core-root	clients/CA29K/Room.agda	--safe --cubical-compatible
+support-root	clients/CA29K/Program.agda	--safe --cubical-compatible	reads six limits and commands, and prints what is sent; what ca29k/run.py compares, counts and times when compiled
+refused	test/refused/CA29K/FirstCome.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29K/GrowsPast.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29K/PaidBack.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

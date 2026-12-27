@@ -1,0 +1,113 @@
+processors 4, load before 0.61
+milliseconds for 20 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+case, engine | time | allocated | live
+2 names, 0 bits shared, k | 3.98 (3.75 to 4.21) | 240456 | 53576
+2 names, 0 bits shared, c | 4.05 (3.87 to 4.36) | 242696 | 53576
+2 names, 0 bits shared, d | 3.78 (3.69 to 4.11) | 239656 | 53576
+4 names, 0 bits shared, k | 4.30 (3.72 to 4.75) | 286216 | 53576
+4 names, 0 bits shared, c | 4.05 (3.81 to 4.64) | 300296 | 53576
+4 names, 0 bits shared, d | 4.08 (3.96 to 4.36) | 288136 | 53576
+6 names, 0 bits shared, k | 4.00 (3.94 to 4.40) | 337160 | 53576
+6 names, 0 bits shared, c | 4.23 (3.87 to 4.37) | 362376 | 53576
+6 names, 0 bits shared, d | 4.30 (3.79 to 5.21) | 336616 | 53576
+8 names, 0 bits shared, k | 4.10 (3.90 to 4.36) | 389000 | 53576
+8 names, 0 bits shared, c | 4.38 (3.90 to 5.41) | 430696 | 53576
+8 names, 0 bits shared, d | 4.15 (3.83 to 5.05) | 391496 | 53576
+16 names, 0 bits shared, k | 3.99 (3.86 to 4.33) | 647400 | 53576
+16 names, 0 bits shared, c | 4.45 (4.05 to 4.69) | 768296 | 53576
+16 names, 0 bits shared, d | 4.25 (3.88 to 4.83) | 655976 | 53576
+64 names, 0 bits shared, k | 5.05 (4.91 to 5.68) | 2446448 | 53576
+64 names, 0 bits shared, c | 5.76 (5.36 to 6.15) | 3235008 | 53576
+64 names, 0 bits shared, d | 6.56 (6.26 to 7.20) | 2489408 | 53576
+2 names, 64 bits shared, k | 4.37 (4.05 to 4.87) | 896136 | 53576
+2 names, 64 bits shared, c | 4.62 (4.13 to 4.94) | 891736 | 53576
+2 names, 64 bits shared, d | 4.49 (4.20 to 5.66) | 888696 | 53576
+4 names, 64 bits shared, k | 4.72 (4.51 to 5.30) | 1606456 | 53576
+4 names, 64 bits shared, c | 4.95 (4.76 to 5.40) | 1685096 | 53576
+4 names, 64 bits shared, d | 5.01 (4.67 to 5.77) | 1601256 | 53576
+6 names, 64 bits shared, k | 5.26 (4.97 to 5.43) | 2325608 | 53576
+6 names, 64 bits shared, c | 5.23 (5.11 to 6.25) | 2416568 | 53576
+6 names, 64 bits shared, d | 5.54 (5.36 to 5.96) | 2319128 | 53576
+8 names, 64 bits shared, k | 5.68 (5.45 to 5.96) | 3056168 | 53576
+8 names, 64 bits shared, c | 5.96 (5.74 to 6.72) | 3162968 | 53576
+8 names, 64 bits shared, d | 6.11 (5.95 to 7.54) | 3052088 | 53576
+16 names, 64 bits shared, k | 6.83 (6.50 to 7.27) | 6005712 | 53576
+16 names, 64 bits shared, c | 7.49 (7.18 to 9.05) | 6185712 | 53576
+16 names, 64 bits shared, d | 8.69 (8.50 to 9.18) | 6001712 | 53576
+64 names, 64 bits shared, k | 11.08 (10.65 to 12.08) | 24065928 | 131896
+64 names, 64 bits shared, c | 13.63 (12.94 to 14.21) | 24892648 | 98400
+64 names, 64 bits shared, d | 41.53 (40.67 to 42.52) | 24075368 | 160024
+the empty name, 64 times, k | 4.60 (4.28 to 5.03) | 1184968 | 53576
+the empty name, 64 times, c | 4.69 (4.43 to 5.92) | 1432872 | 53576
+the empty name, 64 times, d | 4.59 (4.38 to 5.16) | 1391272 | 53576
+the empty name, 64 times, p | 5.39 (5.30 to 6.01) | 2569976 | 53576
+the empty name, 64 times, v | 5.62 (5.37 to 5.92) | 2727368 | 53576
+the empty name, 64 times, w | 5.75 (5.26 to 5.84) | 2685768 | 53576
+one name of 65 bits, 64 times, k | 10.39 (9.99 to 10.70) | 21820128 | 125408
+one name of 65 bits, 64 times, c | 11.69 (11.17 to 12.54) | 22061952 | 140712
+one name of 65 bits, 64 times, d | 11.51 (11.04 to 12.33) | 22020352 | 135896
+one name of 65 bits, 64 times, p | 6.83 (6.63 to 7.29) | 6905392 | 53576
+one name of 65 bits, 64 times, v | 12.01 (11.71 to 13.75) | 23356448 | 116232
+one name of 65 bits, 64 times, w | 12.53 (11.59 to 13.01) | 23314848 | 112608
+the 64 names behind 64 bits, k | 11.33 (10.56 to 11.69) | 24065928 | 131896
+the 64 names behind 64 bits, c | 13.61 (12.96 to 14.08) | 24892648 | 98400
+the 64 names behind 64 bits, d | 41.73 (40.52 to 43.35) | 24075368 | 160024
+the 64 names behind 64 bits, p | 6.89 (6.73 to 7.46) | 7151032 | 53576
+the 64 names behind 64 bits, v | 13.36 (12.91 to 15.01) | 24892648 | 98400
+the 64 names behind 64 bits, w | 41.48 (40.66 to 42.07) | 24075368 | 160024
+8 blocks: 32 names, 0 bits shared, answers wanted: 1, r | 13.77 (12.78 to 14.60) | 32210576 | 275616
+8 blocks: 32 names, 0 bits shared, answers wanted: 1, o | 13.64 (13.10 to 14.26) | 31902736 | 121200
+8 blocks: 32 names, 0 bits shared, answers wanted: 1, l | 13.46 (13.05 to 14.35) | 31899856 | 121200
+8 blocks: 32 names, 0 bits shared, answers wanted: 8, r | 31.69 (29.31 to 33.16) | 92882248 | 201960
+8 blocks: 32 names, 0 bits shared, answers wanted: 8, o | 33.10 (32.46 to 34.03) | 90161128 | 180184
+8 blocks: 32 names, 0 bits shared, answers wanted: 8, l | 32.71 (32.06 to 35.23) | 90145288 | 180176
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1, r | 15.39 (14.44 to 16.85) | 40715280 | 226200
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1, o | 15.15 (14.59 to 16.21) | 40639600 | 232616
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1, l | 15.07 (14.57 to 17.32) | 40636720 | 232616
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8, r | 45.03 (44.14 to 50.33) | 165436072 | 245944
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8, o | 45.17 (44.29 to 46.56) | 164654952 | 212720
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8, l | 44.69 (44.19 to 48.72) | 164639112 | 212680
+8 blocks: one name, 0 bits shared, answers wanted: 1, r | 15.00 (14.48 to 16.78) | 40392080 | 175880
+8 blocks: one name, 0 bits shared, answers wanted: 1, o | 15.02 (14.45 to 15.95) | 40351120 | 176808
+8 blocks: one name, 0 bits shared, answers wanted: 1, l | 15.06 (14.03 to 16.39) | 40348240 | 176968
+8 blocks: one name, 0 bits shared, answers wanted: 8, r | 43.88 (42.75 to 45.71) | 162819272 | 211152
+8 blocks: one name, 0 bits shared, answers wanted: 8, o | 43.35 (42.02 to 46.76) | 162390312 | 220384
+8 blocks: one name, 0 bits shared, answers wanted: 8, l | 43.55 (42.29 to 45.27) | 162374472 | 222016
+32 decisions and one block: 32 other names, 0 bits shared, r | 7.45 (7.18 to 8.09) | 4764888 | 53576
+32 decisions and one block: 32 other names, 0 bits shared, o | 8.23 (7.93 to 8.75) | 4107448 | 53576
+32 decisions and one block: 32 other names, 0 bits shared, l | 8.16 (7.94 to 8.56) | 4104568 | 53576
+32 decisions and one block: the newest decided name, 0 bits shared, r | 4.68 (4.45 to 5.73) | 1418584 | 53576
+32 decisions and one block: the newest decided name, 0 bits shared, o | 4.34 (4.22 to 5.00) | 1159224 | 53576
+32 decisions and one block: the newest decided name, 0 bits shared, l | 4.49 (4.11 to 5.07) | 1156344 | 53576
+32 decisions and one block: all decided names, 0 bits shared, r | 8.52 (8.10 to 8.78) | 10785648 | 53576
+32 decisions and one block: all decided names, 0 bits shared, o | 8.86 (8.41 to 9.38) | 10517008 | 53576
+32 decisions and one block: all decided names, 0 bits shared, l | 8.82 (8.55 to 9.99) | 10514128 | 53576
+8 blocks: 32 names, 64 bits shared, answers wanted: 1, r | 30.77 (29.40 to 32.01) | 60994352 | 319864
+8 blocks: 32 names, 64 bits shared, answers wanted: 1, o | 37.64 (36.68 to 39.48) | 60614832 | 355120
+8 blocks: 32 names, 64 bits shared, answers wanted: 1, l | 37.34 (36.55 to 41.32) | 60611952 | 355120
+8 blocks: 32 names, 64 bits shared, answers wanted: 8, r | 146.21 (145.08 to 152.52) | 183626824 | 519544
+8 blocks: 32 names, 64 bits shared, answers wanted: 8, o | 211.71 (206.69 to 217.91) | 180332264 | 579528
+8 blocks: 32 names, 64 bits shared, answers wanted: 8, l | 211.85 (207.66 to 218.60) | 180316424 | 581432
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1, r | 24.63 (23.71 to 26.06) | 69202584 | 546984
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1, o | 26.42 (24.67 to 27.67) | 69055224 | 548248
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1, l | 25.80 (24.78 to 28.33) | 69052344 | 548232
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8, r | 94.20 (91.86 to 98.53) | 254611536 | 560288
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8, o | 102.63 (97.74 to 108.54) | 253256976 | 519984
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8, l | 102.22 (99.00 to 105.04) | 253241136 | 520784
+8 blocks: one name, 64 bits shared, answers wanted: 1, r | 23.46 (22.82 to 25.40) | 68573464 | 553944
+8 blocks: one name, 64 bits shared, answers wanted: 1, o | 23.69 (22.68 to 24.91) | 68460824 | 555304
+8 blocks: one name, 64 bits shared, answers wanted: 1, l | 22.85 (22.15 to 25.28) | 68457944 | 555432
+8 blocks: one name, 64 bits shared, answers wanted: 8, r | 86.93 (82.28 to 93.20) | 249556336 | 525560
+8 blocks: one name, 64 bits shared, answers wanted: 8, o | 84.48 (82.15 to 89.00) | 248553936 | 526328
+8 blocks: one name, 64 bits shared, answers wanted: 8, l | 83.54 (81.70 to 90.30) | 248538096 | 527456
+32 decisions and one block: 32 other names, 64 bits shared, r | 36.15 (35.36 to 38.53) | 26445168 | 173712
+32 decisions and one block: 32 other names, 64 bits shared, o | 56.12 (55.18 to 57.94) | 25716048 | 196728
+32 decisions and one block: 32 other names, 64 bits shared, l | 56.04 (55.35 to 59.11) | 25713168 | 196976
+32 decisions and one block: the newest decided name, 64 bits shared, r | 9.42 (8.73 to 9.55) | 12475400 | 53576
+32 decisions and one block: the newest decided name, 64 bits shared, o | 5.97 (5.91 to 7.14) | 3912360 | 53576
+32 decisions and one block: the newest decided name, 64 bits shared, l | 6.07 (5.72 to 6.60) | 3909480 | 53576
+32 decisions and one block: all decided names, 64 bits shared, r | 22.31 (21.75 to 24.36) | 32343688 | 212864
+32 decisions and one block: all decided names, 64 bits shared, o | 36.51 (35.60 to 37.09) | 32003368 | 212944
+32 decisions and one block: all decided names, 64 bits shared, l | 36.24 (35.35 to 37.05) | 32000488 | 212928
+nothing, - | 3.87 (3.64 to 4.68) | 109152 | 53576

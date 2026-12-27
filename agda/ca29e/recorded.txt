@@ -1,0 +1,47 @@
+compared: 8197 triples of blocks: the seven numbers, the union, and how many of the seven are solved
+  3 solved: 1147
+  4 solved: 3235
+  6 solved: 499
+  7 solved: 3316
+  all seven solved, and the triple is empty: 13
+noticed: a second pair skipped because the first one is empty, in 1192 triples
+refused: 8 malformed requests
+what one request does. u solves all seven, v skips the empty ones. solves: blocks and joint blocks counted; names and conditions: of what is
+solved in all; tell and meet: conditions told to CA13H's store, and its steps along names; classes: steps of CA24K's count
+request | engine | solves | names | conditions | tell | meet | classes
+8 names, the same image | u | 7 | 96 | 52 | 52 | 392 | 103
+8 names, the same image | v | 7 | 96 | 52 | 52 | 392 | 103
+8 names, each two share, all three don't | u | 7 | 96 | 52 | 52 | 365 | 78
+8 names, each two share, all three don't | v | 7 | 96 | 52 | 52 | 365 | 78
+8 names, the first pair is empty | u | 7 | 96 | 52 | 51 | 354 | 61
+8 names, the first pair is empty | v | 6 | 72 | 33 | 33 | 176 | 61
+8 names, no two share | u | 7 | 96 | 60 | 59 | 461 | 27
+8 names, no two share | v | 6 | 72 | 39 | 39 | 240 | 27
+8 names, the first block is empty | u | 7 | 96 | 56 | 52 | 370 | 35
+8 names, the first block is empty | v | 4 | 40 | 14 | 14 | 68 | 35
+8 names, two blocks are empty | u | 7 | 96 | 60 | 53 | 386 | 9
+8 names, two blocks are empty | v | 3 | 24 | 5 | 5 | 22 | 9
+32 names, the same image | u | 7 | 384 | 172 | 172 | 4220 | 391
+32 names, the same image | v | 7 | 384 | 172 | 172 | 4220 | 391
+32 names, each two share, all three don't | u | 7 | 384 | 172 | 172 | 4097 | 294
+32 names, each two share, all three don't | v | 7 | 384 | 172 | 172 | 4097 | 294
+32 names, the first pair is empty | u | 7 | 384 | 172 | 171 | 4062 | 229
+32 names, the first pair is empty | v | 6 | 288 | 105 | 105 | 1820 | 229
+32 names, no two share | u | 7 | 384 | 180 | 179 | 4457 | 99
+32 names, no two share | v | 6 | 288 | 111 | 111 | 2052 | 99
+32 names, the first block is empty | u | 7 | 384 | 176 | 172 | 4126 | 131
+32 names, the first block is empty | v | 4 | 160 | 38 | 38 | 632 | 131
+32 names, two blocks are empty | u | 7 | 384 | 180 | 173 | 4190 | 33
+32 names, two blocks are empty | v | 3 | 96 | 5 | 5 | 70 | 33
+64 names, the same image | u | 7 | 768 | 332 | 332 | 15596 | 775
+64 names, the same image | v | 7 | 768 | 332 | 332 | 15596 | 775
+64 names, each two share, all three don't | u | 7 | 768 | 332 | 332 | 15345 | 582
+64 names, each two share, all three don't | v | 7 | 768 | 332 | 332 | 15345 | 582
+64 names, the first pair is empty | u | 7 | 768 | 332 | 331 | 15278 | 453
+64 names, the first pair is empty | v | 6 | 576 | 201 | 201 | 6700 | 453
+64 names, no two share | u | 7 | 768 | 340 | 339 | 16057 | 195
+64 names, no two share | v | 6 | 576 | 207 | 207 | 7156 | 195
+64 names, the first block is empty | u | 7 | 768 | 336 | 332 | 15406 | 259
+64 names, the first block is empty | v | 4 | 320 | 70 | 70 | 2280 | 259
+64 names, two blocks are empty | u | 7 | 768 | 340 | 333 | 15534 | 65
+64 names, two blocks are empty | v | 3 | 192 | 5 | 5 | 134 | 65

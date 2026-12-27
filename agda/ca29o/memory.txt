@@ -1,0 +1,10 @@
+live MB, the most that a collection found
+100 rows from number 400,000: checked | 0.05
+the same, made again and compared | 0.05
+the same, only made | 0.05
+10,000 rows from there: checked | 0.91
+the 10,000, made again and compared | 1.56
+the 10,000, only made | 0.36
+no rows, whether there are more: checked | 0.05
+10 of 31 rows by arithmetic: checked | 0.05
+the same page from the generated search: checked | 0.23

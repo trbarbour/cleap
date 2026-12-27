@@ -1,0 +1,2 @@
+# Step M139: a proof of a reason that is read after a stopped check. The theorems on the decision and the link to the command's refusal need no axiom of choice.
+Cleap/Bridge/M139Stop.lean
