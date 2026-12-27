@@ -3,7 +3,7 @@ import Cleap.Bridge.M48Read
 import Cleap.Bridge.PairSound
 
 /-!
-# Cleap.Bridge.M107Read: why a derivation is refused, also where a public number is large (step M107, an experiment)
+# Cleap.Bridge.M107Read: why a derivation is refused, also where a public number is large (steps M107, M107A)
 
 doc/TASK-LEAN-AFTER-928.md M107; doc/reports/REPORT-M107.md. `#logic_neg_confirm` lets the kernel check the evidence, and reads the reason of a refusal by reduction in `Meta`. A public number is
 a term `Val.ofNat 2001`, and the check first counts its 2,001 successors (`Val.num?`). The kernel does that. `Meta` reaches its depth limit there, before it sees a line. **So the check's answer
@@ -14,7 +14,7 @@ exists, and only its reading is lost.**
 * `confirm_at`, `confirmAny_at`: the same for acceptance. No repair of a message needs them.
 * `flatten`, `readPlace`: the readers in `Meta`. What they return becomes a message and nothing else.
 
-**No command, table or rule reads this module.** The patches under `scripts/m107` do, on a copy.
+**`#logic_neg_confirm` reads a refusal through `flatten`** since step M107A. No table, rule or theorem of a command depends on this module.
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total)
@@ -238,7 +238,8 @@ def flatten (tbl ρ body : Expr) (v? : Option Expr) (w : Expr) : MetaM (Option E
     return some (← mkAppM ``refusalAt #[tbl, toExpr ns, body, D, b])) fun _ => return none
 
 /-- **The place of the first error, by the kernel**, from the refusal as a term: the command's own or `flatten`'s. Nothing for evidence that isn't a derivation, nor for another refusal.
-`Kernel.whnf` has no limit on its depth, so on the command's own term a large public number costs memory. On `flatten`'s nothing is counted. -/
+`Kernel.whnf` has no limit on its depth, so on the command's own term a large public number costs memory. On `flatten`'s no public number is counted, but a number in the evidence
+can be a long computation too. So `#logic_neg_confirm` doesn't use this (step M107A). -/
 def readPlace (w refusal : Expr) : MetaM (Option String) := do
   let w ← withTransparency .all (whnf w)
   unless w.isAppOfArity ``Evidence.guards 1 || w.isAppOfArity ``Evidence.value 1 do return none

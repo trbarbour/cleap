@@ -2,14 +2,15 @@
 
 26 December 2026 · brief: `doc/TASK-LEAN-AFTER-928.md`, M107 (PR 976) · base: main 99c108b0, Lean 4.36.0 · readers and theory: `Cleap/Bridge/M107Read.lean` · tests: `M107Tests.lean` · trials: `scripts/m107` · trace: `doc/trace/M107.md`
 
-**`#logic_neg_confirm` finds the wrong line, and loses it when it reads the kernel's answer back. With the public numbers written out in the term that is read, line and reason are there at any size.**
+**`#logic_neg_confirm` finds the wrong line, and loses it when it reads the kernel's answer back. With the public numbers written out in the term that is read, line and reason are there at any size of those numbers.**
 
 - **It happens early.** For `boxes` the reason is lost from the public number 110 on.
-- **Step M98's `depth.patch` isn't the best repair.** It works up to 4,077. It takes twice as long. And it changes more than the message: right evidence that the command stops at today, from 4,082 on, is accepted with it.
-- **`scripts/m107/numbers.patch` is the repair that I recommend.** It gives the line and the reason at all sizes tried, takes no longer than today's failure, and accepts exactly what the command accepts today. In one request of 57, with 400 lines given by a function, it says the line only, and takes 8.5 seconds against 6.7.
+- **Step M98's `depth.patch` isn't the best repair.** It works up to 4,077 and takes twice as long. And it changes more than the message: right evidence that the command stops at, from 4,082 on, is accepted with it.
+- **`narrow.patch` is the repair that I recommend** (step M107A, section 6). It gives the line and the reason at all sizes tried, takes no longer than a failure took, and accepts exactly what the command accepted. What can't be read ends as it did.
+- **`numbers.patch`, the first proposal, has a fault** that the review found: where a public number is itself a long computation, it can use up the memory. It also doubles the time of a refusal with 400 generated lines.
 - **A second fault came to light**: right evidence isn't accepted from the number 4,082 on. This is a limit and nothing false. `confirmAny_at` proves that it could be lifted, and no patch does it.
 
-The command, its limits and its messages are unchanged. Adopting a patch is Tim's decision.
+Sections 1 to 5 describe the study at 99c108b0, where "today" is the command before step M107A.
 
 ## 1. Which phase loses the line
 
@@ -24,7 +25,7 @@ Two details matter for a repair. Lean's `try … catch` doesn't catch this error
 
 A long derivation has the same effect without a large number: 400 lines are too deep to read, 100 aren't.
 
-## 2. Three repairs
+## 2. The repairs
 
 | Copy | What it does | |
 | --- | --- | --- |
@@ -32,6 +33,7 @@ A long derivation has the same effect without a large number: 400 lines are too 
 | `reading` | raises the depth for reading the reason only | `reading.patch` |
 | `place` | where the reading fails, the kernel works out one number, the place of the first error | `place.patch` |
 | `numbers` | reads an equal term in which the public numbers are written as numbers. If that fails, the place | `numbers.patch` |
+| `narrow` | reads that equal term, and never asks for the place alone | `narrow.patch`, section 6 |
 
 Where a number can't be read, because it is itself a long computation, `numbers` falls back to the command's own term. So a missing table entry is still named. The review of this change found that the first version lost that reason. `M107Tests` has the case.
 
@@ -56,7 +58,8 @@ What the readers in `Meta` make becomes a message and nothing else. No theorem d
 
 Every line that was named is the one that was made wrong. Where the table lacks the entry, all copies say so at every size. In `M107Tests` the `numbers` reader also names the line and the reason at 1,000,000,001.
 
-**A caution about `place`:** the kernel function that it uses has no depth limit. While the repairs were written, a run with public numbers of 20,001 and 2,000,001 was killed for lack of memory; that run held other readings too. `numbers` asks for the place on the equal term, where nothing is counted.
+**A caution about `place`:** the kernel function that it uses has no depth limit. While the repairs were written, a run with public numbers of 20,001 and 2,000,001 was killed for lack of memory; that run held other readings too. This report first said that `numbers`
+always asks for the place on the equal term. **That was wrong.** Where a public number can't be written out there is no equal term, and `numbers` asks on the command's own (section 6).
 
 ## 4. What is accepted
 
@@ -80,13 +83,39 @@ Median of three runs of the whole command, in milliseconds.
 | 100 lines by a function, the last wrong | 491 | 503 | 510 | 504 | 502 |
 | 400 lines by a function, the last wrong | 4,616 | 6,705 | 6,723 | 8,340 | 8,500 |
 
-The last row is the loss. The reading fails, and the kernel works the lines out again. By the protocol's rule `numbers` should take no longer than `reading`, and here it does. Written out as a list, the same 400 lines were read with their reason in a trial before the counted run.
+The last row is the loss: `numbers` takes 8.5 seconds and today's command 4.6. The reading fails, and the kernel works the lines out again. By the protocol's rule `numbers` should take no longer than `reading`, and
+here it does. Written out as a list, the same 400 lines were read with their reason in a trial before the counted run.
 
 The machine did nothing else, and still the times moved between neighbouring requests, by up to half between copies that do the same (k = 16,001). Only the factors of two and more mean something. The largest times are in the output of `run.sh`.
 
-## 6. For Tim
+## 6. What is adopted (step M107A)
 
-Adopt `scripts/m107/numbers.patch` in the place of `depth.patch`? It would change `Cleap/Bridge/M19Confirm.lean` by a few lines and one pinned output of `M98Tests`. No limit, rule or default changes.
+Tim approved `numbers.patch` on 27 December 2026. The review of the study (package M123) held it back, and the runs show that it was right. Tim then approved the narrower form, `narrow.patch`, with the two side effects
+named below: one slower request and one changed message.
+
+**The fault of `numbers`.** Wrong evidence, and a public number that is itself a computation of so many steps. Each run is a process of its own, stopped after 100 seconds or at 10 GB. About 2.6 GB is the start.
+
+| Steps | before | `numbers` | `narrow` |
+| ---: | --- | --- | --- |
+| 200,001, public number | 5.0 s, 3.1 GB | no answer | 4.7 s, 3.1 GB |
+| 2,000,001, public number | 32 s, 6.9 GB | stopped at 10 GB | 32 s, 6.9 GB |
+| 200,001, in the evidence | 4.2 s, 3.0 GB | 6.6 s, 3.0 GB | 5.4 s, 3.0 GB |
+| 2,000,001, in the evidence | 30 s, 6.9 GB | 62 s, 6.9 GB | 34 s, 6.9 GB |
+
+The two last rows looked like a loss for `narrow`, so I repeated them in alternation. At 200,001 the medians of five were 4.4 seconds for both, and at 2,000,001 the two runs of each were 34 to 36 seconds.
+
+**The rule of `narrow`:** the refusal is read from the equal term, or from the command's own where there is none. If that fails, the error is the one that the command always gave.
+
+All 57 requests of the study ran again with every copy, and three more:
+
+- **Accepted:** the same as before in all 60, up to 4,081.
+- **Line and reason:** at every size of the public number, up to 20,000 in the search and 1,000,000,001 in the tests.
+- **Time:** as before where nothing new is said. 400 generated lines: 5.4 seconds against 5.8, and 10.5 with `numbers`.
+- **Slower where a reason appears that was lost:** 100 generated lines at the number 2,001 took 0.9 seconds against 0.7. In an earlier trial it was 1.3 against 0.7. This is the one request that is more than 100 ms slower.
+- **One message changes that wasn't meant to:** right evidence above 4,081 ends in "(kernel) deep recursion detected" and no longer in "maximum recursion depth has been reached".
+
+**One rule of the protocol is missed.** `reading` gives the reason for 300 and 400 generated lines, and `narrow` doesn't. It could, with the same depth for its reading. That took `reading` 8.2 seconds for 400 lines, against 5.8, so I left
+it out. Such derivations have come up only in tests.
 
 If right evidence with numbers above 4,081 matters, `confirmAny_at` is the way: the kernel would check the equal statement, and count nothing. That changes how the command's theorem is proved, so it would be a step of its own.
 
@@ -98,4 +127,4 @@ If right evidence with numbers above 4,081 matters, `confirmAny_at` is the way: 
 lake build && scripts/m107/run.sh /tmp/m107.txt
 ```
 
-It takes about 15 minutes on an idle machine. The copies of the command are made from the present source and the patches, under `scripts/m107/.lake`, and are not in git.
+It takes about 25 minutes on an idle machine. The copies of the command are made from its source at 99c108b0 and the patches, under `scripts/m107/.lake`, and are not in git.

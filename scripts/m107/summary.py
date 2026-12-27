@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from typing import Final, NamedTuple
 
-COPIES: Final = ["now", "depth", "reading", "place", "numbers"]
+COPIES: Final = ["now", "depth", "reading", "place", "numbers", "narrow"]
 PLACE: Final = {"first": "line 0 is the first", "second": "line 1 is the first", "end": "every line follows", "disabled": "doesn't have the rule"}
 
 
