@@ -1,0 +1,16 @@
+# Step M121 (doc/TASK-LEAN-AFTER-976.md): contradictions carried back through the eliminations, outside the build. `run.sh` says how to use it.
+name = "M121Measure"
+defaultTargets = ["m121"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m121"
+root = "Measure"
