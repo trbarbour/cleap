@@ -1,0 +1,120 @@
+names,engine,round,milliseconds
+"16 names, halves equal, 8 paid, the last",d,0,4.808519999642158
+"40 names, no guard, 4 paid, the first of the last prefix",n,0,15.424961000462645
+"16 names, no guard, 8 paid, the last",q,0,29.16990599987912
+"16 names, no guard, 8 paid, the first",l,0,4.737314000522019
+"16 names, opposite neighbours, 8 paid, the last",l,0,5.366014999708568
+"16 names, opposite neighbours, 8 paid, the last",q,0,24.547695999899588
+"16 names, no guard, 4 paid, the last",q,0,8.470894000311091
+"40 names, no guard, 4 paid, the first of the last prefix",d,0,5.6877799997892
+"16 names, halves equal, 8 paid, the last",l,0,5.675157999576186
+"16 names, no guard, 8 paid, the first",d,0,5.31977500031644
+"16 names, opposite neighbours, 8 paid, the last",d,0,4.759921000186296
+"16 names, no guard, 8 paid, the last",l,0,17.626728999857733
+"16 names, halves equal, 8 paid, the last",q,0,37.255163999361685
+nothing,-,0,4.033438000078604
+"16 names, no guard, 8 paid, the first",q,0,4.740069000035874
+"40 names, no guard, 4 paid, the first of the last prefix",q,0,15.239135000228998
+"16 names, no guard, 8 paid, the last",d,0,4.630489999726706
+"16 names, no guard, 8 paid, the first",l,1,4.470509000384482
+"16 names, no guard, 8 paid, the last",d,1,4.382535999866377
+nothing,-,1,4.4039770000381395
+"16 names, no guard, 8 paid, the last",l,1,18.528189000790007
+"16 names, opposite neighbours, 8 paid, the last",q,1,24.0981520000787
+"16 names, halves equal, 8 paid, the last",d,1,4.8275980007019825
+"16 names, halves equal, 8 paid, the last",l,1,5.674487999385747
+"16 names, no guard, 4 paid, the last",q,1,8.66639700052474
+"16 names, no guard, 8 paid, the first",q,1,5.589170000348531
+"40 names, no guard, 4 paid, the first of the last prefix",n,1,15.832786999453674
+"16 names, opposite neighbours, 8 paid, the last",l,1,5.642281999826082
+"16 names, no guard, 8 paid, the last",q,1,29.06080100001418
+"16 names, opposite neighbours, 8 paid, the last",d,1,4.947266999806743
+"40 names, no guard, 4 paid, the first of the last prefix",q,1,16.602708999926108
+"40 names, no guard, 4 paid, the first of the last prefix",d,1,5.967600000076345
+"16 names, no guard, 8 paid, the first",d,1,4.364997000266158
+"16 names, halves equal, 8 paid, the last",q,1,36.422070000298845
+"16 names, no guard, 8 paid, the last",l,2,18.07721400018636
+"16 names, no guard, 8 paid, the last",d,2,4.633065999769315
+nothing,-,2,4.383350000352948
+"16 names, no guard, 8 paid, the first",d,2,4.859466000198154
+"40 names, no guard, 4 paid, the first of the last prefix",d,2,5.752168999606511
+"16 names, halves equal, 8 paid, the last",l,2,6.042707000233349
+"16 names, halves equal, 8 paid, the last",q,2,58.887064999908034
+"16 names, no guard, 8 paid, the first",l,2,6.915288000527653
+"16 names, opposite neighbours, 8 paid, the last",d,2,5.432074000054854
+"16 names, no guard, 8 paid, the first",q,2,5.456622000565403
+"16 names, opposite neighbours, 8 paid, the last",l,2,5.398882999543275
+"16 names, no guard, 8 paid, the last",q,2,29.067643000416865
+"16 names, no guard, 4 paid, the last",q,2,8.5302600000432
+"40 names, no guard, 4 paid, the first of the last prefix",q,2,16.509349000443763
+"16 names, opposite neighbours, 8 paid, the last",q,2,25.642311999945377
+"16 names, halves equal, 8 paid, the last",d,2,5.134379000082845
+"40 names, no guard, 4 paid, the first of the last prefix",n,2,16.109048000544135
+"16 names, opposite neighbours, 8 paid, the last",q,3,25.51140400009899
+"16 names, no guard, 8 paid, the first",l,3,4.627813999832142
+"16 names, no guard, 8 paid, the first",d,3,4.613660999893909
+"16 names, opposite neighbours, 8 paid, the last",d,3,5.064046999905258
+nothing,-,3,4.5826330006093485
+"16 names, halves equal, 8 paid, the last",q,3,37.200576000032015
+"40 names, no guard, 4 paid, the first of the last prefix",n,3,15.704594000453653
+"16 names, no guard, 8 paid, the last",l,3,17.7934710000045
+"16 names, no guard, 8 paid, the last",q,3,28.564270000060787
+"16 names, halves equal, 8 paid, the last",d,3,5.348186000446731
+"16 names, no guard, 8 paid, the last",d,3,5.012798000279872
+"40 names, no guard, 4 paid, the first of the last prefix",d,3,5.60523900003318
+"16 names, halves equal, 8 paid, the last",l,3,6.449036000049091
+"40 names, no guard, 4 paid, the first of the last prefix",q,3,15.843268999560678
+"16 names, no guard, 4 paid, the last",q,3,8.679960999870673
+"16 names, no guard, 8 paid, the first",q,3,5.354081999939808
+"16 names, opposite neighbours, 8 paid, the last",l,3,5.379999999604479
+"16 names, opposite neighbours, 8 paid, the last",q,4,25.68820400028926
+"16 names, opposite neighbours, 8 paid, the last",d,4,4.856528999880538
+"16 names, no guard, 8 paid, the last",l,4,17.629730999942694
+"16 names, halves equal, 8 paid, the last",l,4,5.788192999716557
+"16 names, no guard, 4 paid, the last",q,4,8.554353999898012
+nothing,-,4,4.239930000039749
+"16 names, no guard, 8 paid, the last",d,4,4.658107999603089
+"40 names, no guard, 4 paid, the first of the last prefix",q,4,15.407986999889545
+"40 names, no guard, 4 paid, the first of the last prefix",d,4,5.4233390001172666
+"16 names, no guard, 8 paid, the last",q,4,28.65048100011336
+"16 names, no guard, 8 paid, the first",q,4,5.000418000236095
+"16 names, no guard, 8 paid, the first",l,4,4.29521800015209
+"16 names, halves equal, 8 paid, the last",q,4,36.32120400015992
+"40 names, no guard, 4 paid, the first of the last prefix",n,4,15.949081999679038
+"16 names, halves equal, 8 paid, the last",d,4,5.391831999986607
+"16 names, opposite neighbours, 8 paid, the last",l,4,5.280008000227099
+"16 names, no guard, 8 paid, the first",d,4,4.580191999593808
+"16 names, opposite neighbours, 8 paid, the last",l,5,5.084741999780817
+"16 names, halves equal, 8 paid, the last",l,5,5.743206000261125
+"16 names, halves equal, 8 paid, the last",d,5,4.868954999437847
+"40 names, no guard, 4 paid, the first of the last prefix",d,5,5.784302000392927
+"40 names, no guard, 4 paid, the first of the last prefix",n,5,15.598666000187222
+"16 names, halves equal, 8 paid, the last",q,5,40.34058399975038
+nothing,-,5,4.348468999523902
+"16 names, no guard, 8 paid, the last",q,5,29.96264300054463
+"16 names, opposite neighbours, 8 paid, the last",q,5,25.712302000101772
+"16 names, no guard, 8 paid, the first",q,5,5.569693999859737
+"16 names, no guard, 8 paid, the first",d,5,4.402169000059075
+"16 names, opposite neighbours, 8 paid, the last",d,5,4.848816000048828
+"16 names, no guard, 8 paid, the last",l,5,18.243411000185006
+"16 names, no guard, 4 paid, the last",q,5,8.698041999195993
+"16 names, no guard, 8 paid, the first",l,5,4.941792000863643
+"16 names, no guard, 8 paid, the last",d,5,4.871599000580318
+"40 names, no guard, 4 paid, the first of the last prefix",q,5,16.885039000044344
+"16 names, no guard, 8 paid, the last",d,6,5.579897000643541
+"40 names, no guard, 4 paid, the first of the last prefix",d,6,5.643544000122347
+"16 names, halves equal, 8 paid, the last",d,6,5.000932000257308
+"16 names, no guard, 8 paid, the first",l,6,5.414375000327709
+"16 names, no guard, 8 paid, the last",q,6,31.28502399977151
+"40 names, no guard, 4 paid, the first of the last prefix",q,6,16.582505999394925
+nothing,-,6,4.298589999962132
+"16 names, opposite neighbours, 8 paid, the last",d,6,5.069490000096266
+"16 names, opposite neighbours, 8 paid, the last",q,6,25.849611000012374
+"16 names, no guard, 8 paid, the first",d,6,4.814230999727442
+"16 names, halves equal, 8 paid, the last",q,6,38.272323999990476
+"16 names, halves equal, 8 paid, the last",l,6,7.818268999471911
+"16 names, no guard, 4 paid, the last",q,6,8.839367999826209
+"16 names, no guard, 8 paid, the first",q,6,5.553066000175022
+"16 names, opposite neighbours, 8 paid, the last",l,6,5.409162999967521
+"16 names, no guard, 8 paid, the last",l,6,18.874616000175592
+"40 names, no guard, 4 paid, the first of the last prefix",n,6,16.242802000306256
