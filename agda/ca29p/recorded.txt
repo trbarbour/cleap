@@ -1,0 +1,18 @@
+compared: 11766 requests: 2928 small lists by CA27L's comparison, the builtin, CA28T's two tests and counting, and 18 long or large ones without CA27L's
+  the small lines: targets 0 to 8, both bounds 0 to 5; the whole line, its ends, and every row changed, left out or doubled
+  of the small lists: 699 none, 106 ends, 903 whole, 1220 unknown
+  one test for at most, in the one or the other direction, would take 436 of the 1220 unknown ones
+entered: numbers compared by counting down / rows compared by CA27L / rows compared here
+request | rows | entered
+ow 1000 1000 1000 0 | 1001 | 1003002 / 1003 / 0
+fw 1000 1000 1000 0 | 1001 | 0 / 0 / 1003
+dw 1000 1000 1000 0 | 1001 | 0 / 0 / 1003
+ob 1000 1000 1000 1000 | 1001 | 1004005 / 1004 / 0
+fb 1000 1000 1000 1000 | 1001 | 0 / 0 / 1004
+db 1000 1000 1000 1000 | 1001 | 0 / 0 / 1004
+ob 1000 1000 1000 0 | 1001 | 2004 / 3 / 0
+fb 1000 1000 1000 0 | 1001 | 0 / 0 / 3
+db 1000 1000 1000 0 | 1001 | 0 / 0 / 3
+ow 20000 10050 10050 0 | 101 | 2020202 / 103 / 0
+fw 20000 10050 10050 0 | 101 | 0 / 0 / 103
+dw 20000 10050 10050 0 | 101 | 0 / 0 / 103
