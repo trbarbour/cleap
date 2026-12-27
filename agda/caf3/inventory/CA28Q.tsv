@@ -1,0 +1,13 @@
+# Step CA28Q. ../gate.py explains the kinds.
+driver	ca28q/Held.agda	--cubical-compatible	CA28Q.Program's sessions, copied once and counted in memory; what ca28q/run.py compares
+driver	ca28q/Main.agda	--cubical-compatible	CA28Q.Program as a program; what ca28q/run.py compares, counts and times
+library	ca28q/ca28q.agda-lib	name: cleap-agda-ca28q; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28Q/Bound.agda	--safe --cubical-compatible
+core-root	clients/CA28Q/Bounded.agda	--safe --cubical-compatible
+core-root	clients/CA28Q/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28Q/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA28Q/Forks.agda	--safe --cubical-compatible
+support-root	clients/CA28Q/Program.agda	--safe --cubical-compatible	Text in and out, the controls, and the sessions whose memory is counted; safe and compatible, as the library asks
+refused	test/refused/CA28Q/AllPathsBack.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28Q/CountsRows.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28Q/OneForTheTree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
