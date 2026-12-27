@@ -3,9 +3,9 @@
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
 
-**Latest Lean assignments after #928** · [Review](doc/REVIEW-LEAN-AFTER-928.md)
-and [briefs](doc/TASK-LEAN-AFTER-928.md#dispatch) supersede earlier Lean lists
-below. Fourteen studies start independently from #920. Eight wait for named
+**Latest Lean assignments after #976** · [Review](doc/REVIEW-LEAN-AFTER-976.md)
+and [briefs](doc/TASK-LEAN-AFTER-976.md#dispatch) supersede earlier Lean lists
+below. Fourteen studies start independently from #1005. Eight wait for named
 landings. Check local owners first.
 
 One coordinator manages separate threads and worktrees for

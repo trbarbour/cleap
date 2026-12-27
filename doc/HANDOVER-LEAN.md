@@ -1,6 +1,20 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #976
+
+[Review](REVIEW-LEAN-AFTER-976.md) · [Twenty-two briefs](TASK-LEAN-AFTER-976.md#dispatch) · [Main at #1005](https://github.com/trbarbour/cleap/tree/d4b040b4e08da41f331411834f5893cb8300a5ec)
+
+**Start here.** This supersedes earlier checkpoints and any outstanding request for an M103 timing decision. Tim [accepted M103 and both exceptions](https://github.com/trbarbour/cleap/pull/1015). Preserve the 100 ms reporting rule, M84 for compiled use and direct command measurements. Claude integrates both documents and implementation. Recheck [18 open report heads](REVIEW-LEAN-AFTER-976.md#evidence-and-status) and the batch record before relying on them.
+
+**Fourteen independent starts.** Prioritise M116, M117, M120, REP93, REP96 and REP97. M123–126 and REP100–103 wait for named landings. Keep M110, M113–115, REP89 and REP90 with existing owners. At this cut M114 needs M105 and M115 needs M103. M113, REP89 and REP90 have their named prerequisites.
+
+- **Command.** Prefer a bounded M107 numeral reader to raising depth. Resolve the original-term fallback and the 400-line timing miss before adoption. Keep M100's evidence search, M112's list baseline and M108–109 explanations on demand. M106's gcd-first policy remains experimental.
+- **Counting.** Require agreement with source, the correct world and starting place, adequate fuel and a final demand. REP91's protected client handles a fragment. Raw exactness can describe a truncated term.
+- **Orders.** Main has 6,396–6,438 for seven fields. REP78 raises the lower end to 6,397 at its head. REP89 targets 6,398. REP100 joins compatibility, gluing and restriction without assuming either extra occurs. REP83 rules out extending gluing to six. Keep the general four-field adaptive interval 17–57 and the two-field nine-probe conditions explicit.
+
 ## Current checkpoint after #928
+
+Historical snapshot. The checkpoint after #976 supersedes this section.
 
 [Review](REVIEW-LEAN-AFTER-928.md) · [Twenty-two briefs](TASK-LEAN-AFTER-928.md) · [Inspected main at #920](https://github.com/trbarbour/cleap/tree/aa683e364f5bcb4fb99c9f21cb377e7c0590e88b)
 
