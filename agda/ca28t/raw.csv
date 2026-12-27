@@ -1,0 +1,85 @@
+round,query,client,often in one process,own s,collections s,start s,allocated MB
+1,"2,001 rows","**patches, all arrive**",100,0.009318,0.000561,0.000249,54.415
+1,"2,001 rows","patches, a bad line, one more request",100,0.009017,0.000505,0.000223,55.931
+1,"2,001 rows","patches, each one vouched for",100,0.02427,0.001455,0.000242,107.397
+1,"2,001 rows","all rows each time, the client keeps them",100,0.04129,0.008226,0.000224,267.044
+1,"20,001 rows","**patches, all arrive**",1,0.00248,0.001492,0.000307,5.259
+1,"20,001 rows","patches, a bad line, one more request",1,0.002144,0.001245,0.000227,5.276
+1,"20,001 rows","patches, each one vouched for",1,0.003956,0.002905,0.000303,10.541
+1,"20,001 rows","all rows each time, the client keeps them",1,0.00999,0.008948,0.00024,28.669
+1,"200,001 rows","**patches, all arrive**",1,0.007935,0.007806,0.00025,51.344
+1,"200,001 rows","patches, a bad line, one more request",1,0.007661,0.008065,0.000237,51.362
+1,"200,001 rows","patches, each one vouched for",1,0.023635,0.027382,0.000267,104.146
+1,"200,001 rows","all rows each time, the client keeps them",1,0.128643,0.193167,0.000294,285.441
+2,"200,001 rows","all rows each time, the client keeps them",1,0.135652,0.216029,0.000334,285.441
+2,"200,001 rows","patches, each one vouched for",1,0.02524,0.030904,0.000354,104.146
+2,"200,001 rows","patches, a bad line, one more request",1,0.007983,0.009116,0.000235,51.362
+2,"200,001 rows","**patches, all arrive**",1,0.007981,0.008475,0.000254,51.344
+2,"20,001 rows","all rows each time, the client keeps them",1,0.008495,0.007982,0.000219,28.669
+2,"20,001 rows","patches, each one vouched for",1,0.003922,0.002502,0.000224,10.541
+2,"20,001 rows","patches, a bad line, one more request",1,0.001999,0.000742,0.000201,5.276
+2,"20,001 rows","**patches, all arrive**",1,0.001884,0.000754,0.000205,5.259
+2,"2,001 rows","all rows each time, the client keeps them",100,0.034339,0.006803,0.000311,267.044
+2,"2,001 rows","patches, each one vouched for",100,0.025567,0.001754,0.00035,107.397
+2,"2,001 rows","patches, a bad line, one more request",100,0.008984,0.000481,0.000208,55.931
+2,"2,001 rows","**patches, all arrive**",100,0.008131,0.000461,0.000183,54.415
+3,"2,001 rows","**patches, all arrive**",100,0.008616,0.000444,0.000227,54.415
+3,"2,001 rows","patches, a bad line, one more request",100,0.009515,0.000576,0.000314,55.931
+3,"2,001 rows","patches, each one vouched for",100,0.026532,0.001485,0.000239,107.397
+3,"2,001 rows","all rows each time, the client keeps them",100,0.070095,0.013769,0.000313,267.044
+3,"20,001 rows","**patches, all arrive**",1,0.002084,0.001263,0.000201,5.259
+3,"20,001 rows","patches, a bad line, one more request",1,0.001944,0.001059,0.000189,5.276
+3,"20,001 rows","patches, each one vouched for",1,0.004778,0.003099,0.000293,10.541
+3,"20,001 rows","all rows each time, the client keeps them",1,0.008454,0.008391,0.000199,28.669
+3,"200,001 rows","**patches, all arrive**",1,0.006758,0.008564,0.000192,51.344
+3,"200,001 rows","patches, a bad line, one more request",1,0.008238,0.008785,0.000261,51.362
+3,"200,001 rows","patches, each one vouched for",1,0.023838,0.03033,0.000222,104.146
+3,"200,001 rows","all rows each time, the client keeps them",1,0.128204,0.192053,0.000324,285.441
+4,"200,001 rows","all rows each time, the client keeps them",1,0.126835,0.194011,0.000232,285.441
+4,"200,001 rows","patches, each one vouched for",1,0.025499,0.030912,0.000309,104.146
+4,"200,001 rows","patches, a bad line, one more request",1,0.008063,0.008931,0.00025,51.362
+4,"200,001 rows","**patches, all arrive**",1,0.007571,0.008415,0.000201,51.344
+4,"20,001 rows","all rows each time, the client keeps them",1,0.010618,0.010828,0.000382,28.669
+4,"20,001 rows","patches, each one vouched for",1,0.004272,0.002491,0.000215,10.541
+4,"20,001 rows","patches, a bad line, one more request",1,0.002241,0.0012,0.000243,5.276
+4,"20,001 rows","**patches, all arrive**",1,0.002252,0.00117,0.000201,5.259
+4,"2,001 rows","all rows each time, the client keeps them",100,0.036784,0.007444,0.000248,267.044
+4,"2,001 rows","patches, each one vouched for",100,0.023177,0.00152,0.000202,107.397
+4,"2,001 rows","patches, a bad line, one more request",100,0.008441,0.000488,0.000274,55.931
+4,"2,001 rows","**patches, all arrive**",100,0.008694,0.000543,0.00021,54.415
+5,"2,001 rows","**patches, all arrive**",100,0.008325,0.000448,0.000246,54.415
+5,"2,001 rows","patches, a bad line, one more request",100,0.00923,0.000558,0.000219,55.931
+5,"2,001 rows","patches, each one vouched for",100,0.027324,0.001846,0.000244,107.397
+5,"2,001 rows","all rows each time, the client keeps them",100,0.038975,0.008021,0.000224,267.044
+5,"20,001 rows","**patches, all arrive**",1,0.002195,0.001389,0.000255,5.259
+5,"20,001 rows","patches, a bad line, one more request",1,0.002024,0.001257,0.000215,5.276
+5,"20,001 rows","patches, each one vouched for",1,0.004259,0.002905,0.000218,10.541
+5,"20,001 rows","all rows each time, the client keeps them",1,0.008263,0.00809,0.000211,28.669
+5,"200,001 rows","**patches, all arrive**",1,0.007925,0.008711,0.00027,51.344
+5,"200,001 rows","patches, a bad line, one more request",1,0.007623,0.010964,0.000244,51.362
+5,"200,001 rows","patches, each one vouched for",1,0.024686,0.031002,0.000281,104.146
+5,"200,001 rows","all rows each time, the client keeps them",1,0.128561,0.20482,0.000238,285.441
+6,"200,001 rows","all rows each time, the client keeps them",1,0.125567,0.192634,0.000267,285.441
+6,"200,001 rows","patches, each one vouched for",1,0.022991,0.027968,0.00023,104.146
+6,"200,001 rows","patches, a bad line, one more request",1,0.007714,0.008827,0.000313,51.362
+6,"200,001 rows","**patches, all arrive**",1,0.007896,0.010202,0.000241,51.344
+6,"20,001 rows","all rows each time, the client keeps them",1,0.008301,0.007632,0.000222,28.669
+6,"20,001 rows","patches, each one vouched for",1,0.003965,0.003111,0.000202,10.541
+6,"20,001 rows","patches, a bad line, one more request",1,0.002037,0.001262,0.000308,5.276
+6,"20,001 rows","**patches, all arrive**",1,0.001929,0.001057,0.000197,5.259
+6,"2,001 rows","all rows each time, the client keeps them",100,0.036773,0.007389,0.000201,267.044
+6,"2,001 rows","patches, each one vouched for",100,0.024561,0.001476,0.000255,107.397
+6,"2,001 rows","patches, a bad line, one more request",100,0.008896,0.0005,0.000234,55.931
+6,"2,001 rows","**patches, all arrive**",100,0.008521,0.000553,0.000204,54.415
+7,"2,001 rows","**patches, all arrive**",100,0.008341,0.000462,0.000211,54.415
+7,"2,001 rows","patches, a bad line, one more request",100,0.008966,0.000505,0.0002,55.931
+7,"2,001 rows","patches, each one vouched for",100,0.025711,0.001556,0.000199,107.397
+7,"2,001 rows","all rows each time, the client keeps them",100,0.038551,0.00782,0.000219,267.044
+7,"20,001 rows","**patches, all arrive**",1,0.002291,0.001312,0.00023,5.259
+7,"20,001 rows","patches, a bad line, one more request",1,0.002104,0.000955,0.000212,5.276
+7,"20,001 rows","patches, each one vouched for",1,0.004109,0.003102,0.000232,10.541
+7,"20,001 rows","all rows each time, the client keeps them",1,0.008628,0.008106,0.000252,28.669
+7,"200,001 rows","**patches, all arrive**",1,0.007833,0.008054,0.000305,51.344
+7,"200,001 rows","patches, a bad line, one more request",1,0.008143,0.008246,0.000238,51.362
+7,"200,001 rows","patches, each one vouched for",1,0.023963,0.028549,0.000254,104.146
+7,"200,001 rows","all rows each time, the client keeps them",1,0.120791,0.185633,0.000233,285.441

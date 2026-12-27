@@ -1,0 +1,6 @@
+live MB, the most that a collection found
+client | 2,001 rows | 20,001 rows | 200,001 rows
+**patches, all arrive** | 0.12 | 0.48 | 4.66
+patches, a bad line, one more request | 0.11 | 0.55 | 4.62
+patches, each one vouched for | 0.21 | 1.32 | 15.50
+all rows each time, the client keeps them | 0.37 | 4.02 | 40.07
