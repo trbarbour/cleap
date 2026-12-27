@@ -1,0 +1,8 @@
+nothing is changed but that the proofs are gone: 0 requests differ
+the purse isn't lighter after a record: 13 requests differ, first 'bccne 1 2 0 9 1' prints 'k5 r4 r2 \n'; expected 'k5 r4 x0 \n'
+work that is thrown away isn't taken from the purse: 33 requests differ, first 'becne 1 2 0 9 1' prints 'k7 x2 x2 x2 \n'; expected 'k7 x2 \n'
+a failure costs nothing: 30 requests differ, first 'bycne 1 1 0 9 1' prints 'k3 r1 \n'; expected 'k3 r3 \n'
+a record is still used after its scope: 27 requests differ, first 'bocnl 1 4 99 20 1' prints '0,0 0,1 1,0 1,1 2,0 2,1 3,0 3,1 4,0 4,1 5,0 5,1 cut\n'; expected '0,0 0,1 1,0 1,1 2,0 2,1 3,0 3,1 cut\n'
+the outer record is forgotten in an inner scope: 3 requests differ, first 'bocne 2 9 0 999 1' prints 'k31 r9 r9 r9 r9 r31 r9 r9 r9 r9 r31 \n'; expected 'k31 r9 r9 r9 r9 r31 r9 r9 r9 r9 \n'
+after the budget the search starts from the caller's decisions: 85 requests differ, first 'btrns 1 1 99 4 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+a record is made with the fuel of the success that needs it: 39 requests differ, first 'blcne 1 1 0 4 1' prints 'k3 r1 \n'; expected 'k3 x1 \n'

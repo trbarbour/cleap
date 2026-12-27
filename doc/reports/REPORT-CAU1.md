@@ -91,13 +91,33 @@ What the author has to supply:
 
 The first part is step 6 of the guide, with four of the checks. Its commands were run as printed from fresh copies of the guide's source and of `main`: accepted, refused after the deliberate mistake, and accepted again. The other two parts were tried and aren't in the repository.
 
-**Not done:** a general theorem about the answers, as `Exact.agda` has for the coins, and a compiled program that reads requests.
+**From the terminal.** A driver of 23 lines, with a library file of four, compiles the problem with connectors. It takes the parser and the printer from the coins' clients, and copies only the three lines for input and output. The guide has it at the end of step 6. Run from fresh copies of the guide's source and of `main` at `97e32c45`, it gave the answers of the checks above. For 10 10 3 13 and 40 40 10 50 it gave the pairs of an independent enumeration, in the same order. `4 4 2` and `x` were `not a request`.
+
+**Not done:** a general theorem about the answers, as `Exact.agda` has for the coins.
 
 **Friction.** The rule for a call with three numbers is private in `CA11H/Linked.agda`, so 20 lines of it had to be copied for the certificate. Sharing it would be a new shared interface. That is for its owner and Tim to decide, and nothing here depends on it.
 
-## 6. Next
+## 6. Stopping a search and going on
+
+**The coins' saved searches work from the terminal as they are.** The guide only pointed to their sources, and the requests were described only in comments of `Saved/Program.agda`. Its new step 7 stops a search after one answer and goes on in another process.
+
+| Tried | Outcome |
+| --- | --- |
+| One page of one answer | (4,0) after 20 steps, and a text |
+| The text in a new process, 20 steps and then three pages | (2,1), (0,2), then `exhausted` after 73 steps, as in a search that never stopped |
+| The same with the other store | The same answers and numbers |
+| Too few steps, or none | `missing`, with the number still needed |
+| Another query | `other query` |
+| A changed digit | `damaged` |
+| The program changed to threes | `other program` |
+
+**Friction.** A first reader would expect the text to continue at once. It has to be given the steps first, and the guide says why. The query and the text's limits must also be typed again.
+
+The step's commands were run as printed from fresh copies of the guide's source and of `main` at `00ab5f02`. The output was the same as printed, character for character.
+
+## 7. Next
 
 - **Open:** Tim's own first session.
-- **Next exercise:** the first obstacle that Tim reports. Without one, a compiled program for the second problem, so that its author can ask requests from a terminal as in step 2.
+- **Next exercise:** the first obstacle that Tim reports. Without one, storing searches of the reader's own problem, after `Saved/Coins.agda`.
 
 To repeat this, take the guide at the revision above and run its blocks in order. Between them, make the edits that it describes in words.

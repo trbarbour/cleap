@@ -224,16 +224,124 @@ AGDA
 - **`ask`** runs a generated program with three numbers. It is the same for every problem of this shape.
 - **The equations** are your predictions. The last two show an impossible run, with enough fuel and with too little.
 
-Change the answer `(0 , 1)` in `costed` to `(1 , 1)` and check again. Agda refuses it, since the piece of three with its connector already fills the run.
+Change the answer `(0 , 1)` in `costed` to `(1 , 1)` and check again. Agda refuses it, since the piece of three with its connector already fills the run. Restore `(0 , 1)` before going on, because the program below imports this file.
+
+```bash
+sed -i '/^costed :/s/(0 , 1)/(1 , 1)/' clients/Stock.agda
+(cd clients && agda Stock.agda)
+sed -i '/^costed :/s/(1 , 1)/(0 , 1)/' clients/Stock.agda
+(cd clients && agda Stock.agda)
+```
 
 As in step 4, these are single checks. They don't show that the search is right for every length. The study does that for the coins in [Linked.agda](../agda/clients/CA11H/Linked.agda) and [Exact.agda](../agda/clients/CA11H/Exact.agda), and a new problem needs its own versions.
+
+### Ask your problem from the terminal
+
+To use the problem as a program, give it a small driver of its own. This one reads four numbers: the run, the two bounds and the fuel. It borrows the reading and printing from the coin example.
+
+```bash
+mkdir stock
+cat > stock/stock.agda-lib <<'LIB'
+name: stock
+include: ../src ../clients .
+depend: cubical
+flags: -W error
+LIB
+cat > stock/Main.agda <<'AGDA'
+{-# OPTIONS --cubical-compatible #-}
+module Main where
+
+open import Kics.Base
+open import Meaning.Demand using (nat; _⊗_)
+open import Asking using (showOutcome)
+open import CA11H.Program using (numbers; refused)
+open import Agda.Builtin.IO
+open import Agda.Builtin.String using (String; primStringToList)
+open import Agda.Builtin.Unit
+open import Stock
+
+{-# FOREIGN GHC import qualified Data.Text.IO as T #-}
+postulate interact : (String → String) → IO ⊤
+{-# COMPILE GHC interact = T.interact #-}
+
+answer : String → String
+answer line with numbers 4 (primStringToList line)
+... | just (t ∷ b ∷ c ∷ fuel ∷ []) = showOutcome (nat ⊗ nat) (ask joinedᴸ t b c fuel)
+... | _                            = refused
+
+main : IO ⊤
+main = interact answer
+AGDA
+(cd stock && agda --compile --compile-dir=../stock-out Main.agda)
+for request in '4 4 2 6' '3 2 1 3' '10 10 3 13'; do
+  printf '%s\n' "$request" | ./stock-out/Main
+done
+```
+
+```text
+exhausted (4,0) (0,1)
+exhausted
+exhausted (10,0) (6,1) (2,2)
+```
+
+The first two lines are the predictions `costed` and `impossible`. The third is a new question. For another problem, change `joinedᴸ` in `answer` and the pattern of numbers above it. As with the coins, Agda doesn't verify the Haskell compiler or the reading and printing.
+
+## 7. Stop a search and go on later
+
+The study has a second program for the coins, which stops after each page of answers and prints a short text. A later process can go on from that text. Restore `Workload.agda` first if you haven't done so in step 5, because the program is built from it.
+
+```bash
+(cd saved && agda --compile --compile-dir=../saved-out Main.agda)
+printf '%s\n' 'n l 1 4 4 2 0 p1,99' | ./saved-out/Main
+```
+
+```text
+4,0 | 20 cut
+1.1.1206283723484961203.1.4.4.2.0.20.33.
+```
+
+The request begins a new search (`n`) with the list store (`l`). The query is `1 4 4 2`: shared draws, target four, at most four ones and two twos. This search raises the fuel by itself, starting here from 0. `p1,99` asks for a page of one answer, within 99 steps.
+
+The first line of the reply has the page, the steps made so far and the status. The second is the text to keep. It holds a number for the program, the query, the first fuel, the 20 steps and a check number.
+
+Now store the text, and go on in a new process:
+
+```bash
+text=$(printf '%s\n' 'n l 1 4 4 2 0 p1,99' | ./saved-out/Main | tail -n 1)
+printf '%s\n' "o l 90 - 1 4 4 2 $text a20 p1,99 p1,99 p1,99" | ./saved-out/Main
+```
+
+```text
+there
+2,1 | 46 cut
+0,2 | 59 cut
+| 73 exhausted
+1.1.1206283723484961203.1.4.4.2.0.73.3.
+```
+
+- `o l 90 -` opens a text of at most 90 characters and takes the first fuel from it. The query comes again, because a text never chooses what is run.
+- `a20` allows 20 steps. The text says how far the search had come and doesn't hold its state, so the program makes those steps again. Without enough of them it answers `missing` and the number that it still needs.
+- `there` means that the old place is reached. The next answer is (2,1), and nothing is lost or repeated.
+
+Try a text that belongs to another query, and one with a changed digit:
+
+```bash
+printf '%s\n' "o l 90 - 1 5 4 2 $text a20 p1,99" | ./saved-out/Main
+printf '%s\n' "o l 90 - 1 4 4 2 ${text/.20./.21.} a20 p1,99" | ./saved-out/Main
+```
+
+```text
+other query
+damaged
+```
+
+A program that has changed since is refused too, as `other program`. One changed digit is always noticed, but a few insertions and deletions aren't, so keep an intact copy. To store searches of your own problem, start from [Saved.Coins](../agda/clients/Saved/Coins.agda), the 34 lines that do it for the coins. [The design](DESIGN-SAVED-SEARCH.md) explains the format.
 
 Exit the shell with `exit`. The directory printed in step 1 is disposable.
 
 ## Where to go next
 
 - **Pruning.** Read [bundle](../agda/clients/CA19F/Queries.agda) and [pays-seven](../agda/clients/CA19F/Controls.agda). Here y is bounded by x. The test is x+2y+1+3z=7 and the result is (x+y,z). With bounds 2 and 2 the same three pairs appear as in step 1, for a different reason. [CA19F.Client](../agda/clients/CA19F/Client.agda) takes solver budget first, search fuel second. `ask-quick` may return `not-known` about status. Use `ask` for the reference status. An unsupported guard can fall back to ordinary search.
-- **Pausing and resuming.** Start with [Saved.Coins](../agda/clients/Saved/Coins.agda) and [the saved-search design](DESIGN-SAVED-SEARCH.md). The saved text allows replay to a position. Keep an intact original. Some insertions and deletions escape its check.
 - **Regression test.** With Python 3 on PATH, from the original repository root outside the pure shell run `nix-shell agda/toolchain.nix --run 'python3 agda/ca11h/run.py check'`. This compiles another copy and compares it with independent accounts. It does not test the threes edit.
 
 If you see `not a request`, check the four letters, four nonnegative numbers and single spaces. If Agda cannot find modules or the Cubical library, check that you entered the pinned shell and built from the indicated subdirectory. If the old output persists, check the edited source line and use `./threes/Main` for the new binary.

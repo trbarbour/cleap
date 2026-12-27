@@ -2113,6 +2113,51 @@ Reading it:
 - **Documents go between two tests** (Tim, 26 December, 22:41 UTC; #979). Until then each plan either waited for its turn or passed older changes and used up the one time that each of them may be passed. That forced landings of single changes.
 - **The Agda study jobs grow with the groups.** Each new study costs about 20 seconds in them, and their limit is 30 minutes. A third job came with #847. #1006 makes five of them.
 
+### 3.23 The rounds of PRs 1016 and 1017, by shared landings (27 December), from the API
+
+`scripts/merge-log.py`, run once for the 50 changes that landed from #961 to #1012 and once for the 75 from #1019 to #1115, in landing order. 125 changes landed between 02:38 and 10:54 UTC, all by `scripts/batch_pilot.py`: 111 in the 16 groups below, and 14 alone, which are #1032, #979, #1037, #1033, #1041, #1044, #1055, #1006, #1042, #1113, #1114, #1116, #1122 and #1050. The two lists together were compared with the first-parent history of `main`: no landing is missing. As in 3.22, the script's table of 26 columns isn't copied here.
+
+| | 3.22 | now |
+|---|---:|---:|
+| changes | 239 | 125 |
+| landings an hour | 9 | 15 |
+| first ready to landing, median, min | 191 | 213 |
+| the same, longest, min | 626 | 367 |
+| landed within 45 min of the first readiness | 19 of 239 | 9 of 125 |
+| ready changes in the queue, at most | 45 | 52 |
+| runner minutes on the landing head, median | 26 | 26 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #961, #966, #968, #971, #972, #984, #988, #989 | 27 Dec 02:38 | 30 | 95 | 4 | 1 | 30, 175 | 41 |
+| #969, #974, #973, #977, #978 | 27 Dec 03:09 | 19 | 34 | 9 | 1 | 19, 58 | 69 |
+| #981, #982, #983, #986, #985, #991, #994, #996 | 27 Dec 04:18 | 15 | 51 | 4 | 1 | 15, 91 | 31 |
+| #997, #1000, #1003, #1002, #1001, #1004, #1007, #1013 | 27 Dec 04:47 | 13 | 54 | 1 | 1 | 13, 106 | 28 |
+| #990, #992, #993, #987, #995, #999, #1009, #1008 | 27 Dec 05:36 | 23 | 110 | -3 | 1 | 23, 182 | 32 |
+| #1011, #1010, #1012, #1014, #1018 | 27 Dec 06:00 | 38 | 83 | 11 | 1 | 38, 133 | 45 |
+| #1019, #1022, #1036, #1034, #1035, #1025, #1040, #1023 | 27 Dec 06:38 | 15 | 48 | 1 | 1 | 15, 81 | 29 |
+| #1020, #1024, #1028, #1026, #1027, #1029, #1030, #1038 | 27 Dec 06:54 | 27 | 103 | 7 | 1 | 27, 196 | 29 |
+| #1039, #1047, #1069, #1070, #1068, #1074, #1073, #1072 | 27 Dec 07:22 | 22 | 97 | -4 | 1 | 22, 212 | 29 |
+| #1043, #1046, #1049, #1054 | 27 Dec 07:45 | 21 | 22 | 12 | 1 | 21, 36 | 61 |
+| #1053, #1052, #1051, #1045, #1057, #1058, #1059, #1061 | 27 Dec 08:26 | 14 | 50 | 4 | 1 | 14, 84 | 25 |
+| #1060, #1062, #1064, #1063, #1065, #1066, #1081, #1082 | 27 Dec 08:42 | 14 | 48 | 3 | 1 | 14, 91 | 22 |
+| #1071, #1076, #1077, #1084, #1083, #1087, #1088, #1089 | 27 Dec 08:57 | 24 | 114 | -16 | 1 | 24, 191 | 15 |
+| #1079, #1093, #1090, #1096, #1095, #1097, #1104 | 27 Dec 09:36 | 14 | 56 | 4 | 1 | 14, 87 | 12 |
+| #1091, #1092, #1098, #1100, #1099, #1102 | 27 Dec 09:56 | 23 | 93 | -8 | 1 | 23, 145 | 3 |
+| #1106, #1108, #1110, #1115 | 27 Dec 10:41 | 12 | 28 | 0 | 1 | 12, 44 | 27 |
+
+Reading it:
+
+- **The queue got shorter.** 47 changes were ready at 03:00 UTC, 52 at the most (05:35), 28 at 08:00 and 12 at 10:00. For the 58 changes that landed before 07:00 the median wait was 258 minutes, for the 67 after it 138. The wait is still nearly all for the front of the queue (a median of 196 minutes), and the target (N3: a median of 15) is met only by what arrives at an empty queue.
+- **Every group was green at its first run.** 16 groups took 324 minutes of the queue, against about 1,910 one after the other by the pilot's estimate, so about 26 hours less. The names that the waiting Lean changes declare were compared with `main` and with each other before the Lean groups (3.22 says why).
+- **Five study jobs for Agda** (#1006, 05:36 UTC). The slowest job of a group had come to 24 minutes, with a limit of 30. Since then it takes 17 to 19. To land first, #1006 had to pass older changes that had been passed once already, so these were held back for it: #987, #990, #992, #993 and #995 have five of the six longest waits of this section (339 to 367 minutes; the sixth is #1050, below).
+- **More jobs for each run need more machines.** An Agda run now starts about 14 jobs. With five such runs at once, the group under test at 06:04 waited 17 minutes for machines, and took 38 minutes in all. Since then the threads open their Agda changes one after the other.
+- **Documents went between two tests** (#979, in force since 04:08 UTC). Of the eleven documents in this section, eight landed within 40 minutes of their readiness, two within 50, and #1042 waited for its author and for Tim's word (321 minutes). No other change lost its turn by it.
+- **One change was red alone: #1050,** at 08:14 UTC. It changes the messages of `#logic_neg_confirm`, and `M116Tests`, which had landed in the meantime, expects the old ones. Its own run had been green on an older `main`. It was mended, and landed at 10:36. Whoever changes a command's messages should look for them in the tests of `main` and of the waiting changes first; the comparison of names doesn't see such a clash.
+- **Restarts cost some time.** The integrator's machine was restarted at 03:24 and 04:05, and each time the pilot had to be started again. Its journal let it go on with the group under test.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in

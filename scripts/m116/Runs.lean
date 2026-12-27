@@ -90,7 +90,7 @@ def command (c : Case) : CommandElabM String := do
       let said ← e.toMessageData.toString
       match said.splitOn "this evidence is refused: " with
       | [_, r] => return group c.truth false (some r) ""
-      | _ => return if (said.splitOn "maximum recursion depth").length > 1 || (said.splitOn "timeout").length > 1 then "limit" else "other"
+      | _ => return if ["maximum recursion depth", "deep recursion", "timeout"].any (fun w => (said.splitOn w).length > 1) then "limit" else "other"
 
 def harness (c : Case) (l : Limits) : CommandElabM String :=
   Cleap.Meta.Atomic.dryRun <| liftTermElabM do return ofOutcome c.truth (← run c.ans c.by_ l none)

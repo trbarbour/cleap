@@ -1,0 +1,1 @@
+one kernel check on a thread of its own, so that its heartbeat limit is its own; no command uses it (step M132)

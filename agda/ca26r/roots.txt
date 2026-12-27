@@ -1,0 +1,3 @@
+clients/CA26R/Client.agda
+clients/CA26R/Controls.agda
+clients/CA26R/Waits.agda

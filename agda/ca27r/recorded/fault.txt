@@ -1,0 +1,6 @@
+nothing is changed but that the proofs are gone: 0 requests differ
+`unknown` is taken as `shared-first`, whatever the caller wants: 1114 requests differ, first 'ccwne 0 0 1 1' prints '1\n'; expected '0\n'
+records are made where nothing comes after the shared draws: 219 requests differ, first 'ctyne 0 0 1 1' prints '1\n'; expected '0\n'
+the allowance is taken for the fuel in the stream: 2399 requests differ, first 'mhyns 0 0 2 2' prints 'exhausted 8 4 4\n'; expected 'cut 0 0 0\n'
+the caller's decisions are forgotten in the ordinary product: 1232 requests differ, first 'fhy0s 0 1 0 2' prints 'cut 0 0 0\n'; expected 'exhausted 4 4 2\n'
+the entries are counted for the ordinary product too: 1261 requests differ, first 'ccwne 0 0 1 1' prints '1\n'; expected '0\n'

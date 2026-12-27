@@ -1,0 +1,225 @@
+what is done,store,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"a page of 50,000",c,"all three, no page sent",0,702.08,703.21,1058.084
+"a page of 50,000",c,all three,0,624.93,626.31,1058.087
+"a page of 50,000",c,with a room (CA27I),0,673.48,674.16,1058.086
+"a page of 50,000",c,a credit alone (CA25T),0,329.77,329.89,1057.864
+"50 pages of 1,000",c,"all three, no page sent",0,219.26,219.40,690.063
+"50 pages of 1,000",c,all three,0,415.85,415.36,1062.964
+"50 pages of 1,000",c,with a room (CA27I),0,384.86,385.34,1062.931
+"50 pages of 1,000",c,a credit alone (CA25T),0,332.87,333.01,1058.183
+"5,000 pages of 1",c,all three,0,370.78,370.80,1125.745
+"5,000 pages of 1",c,with a room (CA27I),0,368.18,368.85,1122.464
+"5,000 pages of 1",c,a credit alone (CA25T),0,336.90,337.25,696.309
+"a replay, and a page of 1",c,all three,0,273.60,273.64,622.575
+"a replay, and a page of 1",c,with a room (CA27I),0,217.71,217.66,622.574
+"a replay, and a page of 1",c,a credit alone (CA25T),0,195.87,195.90,622.359
+"a page of 50,000",l,"all three, no page sent",0,989.93,990.46,989.111
+"a page of 50,000",l,all three,0,939.80,941.63,989.114
+"a page of 50,000",l,with a room (CA27I),0,1021.23,1022.65,989.112
+"a page of 50,000",l,a credit alone (CA25T),0,601.04,601.79,988.891
+"50 pages of 1,000",l,"all three, no page sent",0,375.20,375.82,650.926
+"50 pages of 1,000",l,all three,0,765.21,766.50,993.991
+"50 pages of 1,000",l,with a room (CA27I),0,928.72,929.96,993.957
+"50 pages of 1,000",l,a credit alone (CA25T),0,601.64,602.43,989.209
+"5,000 pages of 1",l,all three,0,505.50,505.76,1087.990
+"5,000 pages of 1",l,with a room (CA27I),0,498.45,499.08,1084.709
+"5,000 pages of 1",l,a credit alone (CA25T),0,434.94,432.69,658.555
+"a replay, and a page of 1",l,all three,0,319.64,320.08,588.320
+"a replay, and a page of 1",l,with a room (CA27I),0,446.53,446.92,588.318
+"a replay, and a page of 1",l,a credit alone (CA25T),0,304.33,304.18,588.104
+"a replay, and a page of 1",l,a credit alone (CA25T),1,321.34,321.67,588.104
+"a replay, and a page of 1",l,with a room (CA27I),1,320.78,321.13,588.318
+"a replay, and a page of 1",l,all three,1,297.08,296.92,588.320
+"5,000 pages of 1",l,a credit alone (CA25T),1,381.19,381.40,658.555
+"5,000 pages of 1",l,with a room (CA27I),1,503.33,503.53,1084.709
+"5,000 pages of 1",l,all three,1,509.61,510.06,1087.990
+"50 pages of 1,000",l,a credit alone (CA25T),1,570.79,571.82,989.209
+"50 pages of 1,000",l,with a room (CA27I),1,653.15,654.14,993.957
+"50 pages of 1,000",l,all three,1,653.87,654.80,993.991
+"50 pages of 1,000",l,"all three, no page sent",1,366.74,367.01,650.926
+"a page of 50,000",l,a credit alone (CA25T),1,629.11,629.64,988.891
+"a page of 50,000",l,with a room (CA27I),1,994.39,996.16,989.112
+"a page of 50,000",l,all three,1,969.34,970.55,989.114
+"a page of 50,000",l,"all three, no page sent",1,987.30,988.13,989.111
+"a replay, and a page of 1",c,a credit alone (CA25T),1,207.65,207.78,622.359
+"a replay, and a page of 1",c,with a room (CA27I),1,272.61,272.74,622.574
+"a replay, and a page of 1",c,all three,1,191.24,190.31,622.575
+"5,000 pages of 1",c,a credit alone (CA25T),1,251.95,251.79,696.309
+"5,000 pages of 1",c,with a room (CA27I),1,375.07,375.30,1122.464
+"5,000 pages of 1",c,all three,1,371.84,372.24,1125.745
+"50 pages of 1,000",c,a credit alone (CA25T),1,325.44,325.75,1058.183
+"50 pages of 1,000",c,with a room (CA27I),1,393.67,393.86,1062.931
+"50 pages of 1,000",c,all three,1,415.82,415.83,1062.964
+"50 pages of 1,000",c,"all three, no page sent",1,231.66,231.85,690.063
+"a page of 50,000",c,a credit alone (CA25T),1,392.78,393.16,1057.864
+"a page of 50,000",c,with a room (CA27I),1,818.01,819.14,1058.086
+"a page of 50,000",c,all three,1,686.64,688.03,1058.087
+"a page of 50,000",c,"all three, no page sent",1,644.31,645.76,1058.084
+"a page of 50,000",c,"all three, no page sent",2,655.01,655.90,1058.084
+"a page of 50,000",c,all three,2,640.26,640.86,1058.087
+"a page of 50,000",c,with a room (CA27I),2,689.81,690.71,1058.086
+"a page of 50,000",c,a credit alone (CA25T),2,327.18,327.58,1057.864
+"50 pages of 1,000",c,"all three, no page sent",2,322.38,322.13,690.063
+"50 pages of 1,000",c,all three,2,391.62,392.28,1062.964
+"50 pages of 1,000",c,with a room (CA27I),2,417.78,418.06,1062.931
+"50 pages of 1,000",c,a credit alone (CA25T),2,324.16,324.87,1058.183
+"5,000 pages of 1",c,all three,2,356.84,356.94,1125.745
+"5,000 pages of 1",c,with a room (CA27I),2,364.68,365.22,1122.464
+"5,000 pages of 1",c,a credit alone (CA25T),2,228.16,227.91,696.309
+"a replay, and a page of 1",c,all three,2,181.55,181.16,622.575
+"a replay, and a page of 1",c,with a room (CA27I),2,193.00,192.63,622.574
+"a replay, and a page of 1",c,a credit alone (CA25T),2,184.92,184.83,622.359
+"a page of 50,000",l,"all three, no page sent",2,1003.49,1005.37,989.111
+"a page of 50,000",l,all three,2,950.81,952.94,989.114
+"a page of 50,000",l,with a room (CA27I),2,1009.12,1010.49,989.112
+"a page of 50,000",l,a credit alone (CA25T),2,723.40,719.80,988.891
+"50 pages of 1,000",l,"all three, no page sent",2,375.72,376.09,650.926
+"50 pages of 1,000",l,all three,2,700.85,702.40,993.991
+"50 pages of 1,000",l,with a room (CA27I),2,664.51,665.10,993.957
+"50 pages of 1,000",l,a credit alone (CA25T),2,637.25,636.67,989.209
+"5,000 pages of 1",l,all three,2,504.07,505.36,1087.990
+"5,000 pages of 1",l,with a room (CA27I),2,490.92,491.93,1084.709
+"5,000 pages of 1",l,a credit alone (CA25T),2,486.59,486.82,658.555
+"a replay, and a page of 1",l,all three,2,318.52,318.66,588.320
+"a replay, and a page of 1",l,with a room (CA27I),2,317.70,317.94,588.318
+"a replay, and a page of 1",l,a credit alone (CA25T),2,316.14,316.18,588.104
+"a replay, and a page of 1",l,a credit alone (CA25T),3,434.41,434.70,588.104
+"a replay, and a page of 1",l,with a room (CA27I),3,323.20,322.40,588.318
+"a replay, and a page of 1",l,all three,3,318.67,318.62,588.320
+"5,000 pages of 1",l,a credit alone (CA25T),3,375.32,375.72,658.555
+"5,000 pages of 1",l,with a room (CA27I),3,498.79,498.32,1084.709
+"5,000 pages of 1",l,all three,3,529.41,527.55,1087.990
+"50 pages of 1,000",l,a credit alone (CA25T),3,611.12,609.56,989.209
+"50 pages of 1,000",l,with a room (CA27I),3,850.26,851.29,993.957
+"50 pages of 1,000",l,all three,3,669.25,669.60,993.991
+"50 pages of 1,000",l,"all three, no page sent",3,359.10,359.56,650.926
+"a page of 50,000",l,a credit alone (CA25T),3,834.29,836.24,988.891
+"a page of 50,000",l,with a room (CA27I),3,999.03,1000.35,989.112
+"a page of 50,000",l,all three,3,1013.86,1015.76,989.114
+"a page of 50,000",l,"all three, no page sent",3,1005.34,1007.13,989.111
+"a replay, and a page of 1",c,a credit alone (CA25T),3,186.45,186.32,622.359
+"a replay, and a page of 1",c,with a room (CA27I),3,188.66,188.95,622.574
+"a replay, and a page of 1",c,all three,3,183.81,183.64,622.575
+"5,000 pages of 1",c,a credit alone (CA25T),3,226.46,226.76,696.309
+"5,000 pages of 1",c,with a room (CA27I),3,393.90,385.58,1122.464
+"5,000 pages of 1",c,all three,3,355.48,355.68,1125.745
+"50 pages of 1,000",c,a credit alone (CA25T),3,355.35,354.56,1058.183
+"50 pages of 1,000",c,with a room (CA27I),3,565.56,566.04,1062.931
+"50 pages of 1,000",c,all three,3,554.82,555.30,1062.964
+"50 pages of 1,000",c,"all three, no page sent",3,257.91,257.68,690.063
+"a page of 50,000",c,a credit alone (CA25T),3,342.86,343.15,1057.864
+"a page of 50,000",c,with a room (CA27I),3,649.27,650.14,1058.086
+"a page of 50,000",c,all three,3,661.74,662.60,1058.087
+"a page of 50,000",c,"all three, no page sent",3,654.24,655.27,1058.084
+"a page of 50,000",c,"all three, no page sent",4,641.40,642.03,1058.084
+"a page of 50,000",c,all three,4,649.47,649.94,1058.087
+"a page of 50,000",c,with a room (CA27I),4,695.66,696.53,1058.086
+"a page of 50,000",c,a credit alone (CA25T),4,354.25,354.44,1057.864
+"50 pages of 1,000",c,"all three, no page sent",4,340.46,341.10,690.063
+"50 pages of 1,000",c,all three,4,383.54,384.32,1062.964
+"50 pages of 1,000",c,with a room (CA27I),4,575.51,576.46,1062.931
+"50 pages of 1,000",c,a credit alone (CA25T),4,331.04,331.15,1058.183
+"5,000 pages of 1",c,all three,4,424.32,424.47,1125.745
+"5,000 pages of 1",c,with a room (CA27I),4,377.20,377.36,1122.464
+"5,000 pages of 1",c,a credit alone (CA25T),4,244.47,244.60,696.309
+"a replay, and a page of 1",c,all three,4,182.34,181.73,622.575
+"a replay, and a page of 1",c,with a room (CA27I),4,202.77,202.61,622.574
+"a replay, and a page of 1",c,a credit alone (CA25T),4,197.30,197.26,622.359
+"a page of 50,000",l,"all three, no page sent",4,1008.44,1010.08,989.111
+"a page of 50,000",l,all three,4,1006.07,1006.82,989.114
+"a page of 50,000",l,with a room (CA27I),4,982.72,983.77,989.112
+"a page of 50,000",l,a credit alone (CA25T),4,641.07,641.88,988.891
+"50 pages of 1,000",l,"all three, no page sent",4,554.55,553.82,650.926
+"50 pages of 1,000",l,all three,4,699.99,701.00,993.991
+"50 pages of 1,000",l,with a room (CA27I),4,662.69,663.43,993.957
+"50 pages of 1,000",l,a credit alone (CA25T),4,647.63,648.78,989.209
+"5,000 pages of 1",l,all three,4,466.08,466.58,1087.990
+"5,000 pages of 1",l,with a room (CA27I),4,532.99,533.69,1084.709
+"5,000 pages of 1",l,a credit alone (CA25T),4,511.09,511.90,658.555
+"a replay, and a page of 1",l,all three,4,323.68,324.01,588.320
+"a replay, and a page of 1",l,with a room (CA27I),4,418.87,419.51,588.318
+"a replay, and a page of 1",l,a credit alone (CA25T),4,313.17,313.40,588.104
+"a replay, and a page of 1",l,a credit alone (CA25T),5,316.16,316.46,588.104
+"a replay, and a page of 1",l,with a room (CA27I),5,350.92,351.66,588.318
+"a replay, and a page of 1",l,all three,5,305.01,305.45,588.320
+"5,000 pages of 1",l,a credit alone (CA25T),5,384.26,384.45,658.555
+"5,000 pages of 1",l,with a room (CA27I),5,498.56,499.33,1084.709
+"5,000 pages of 1",l,all three,5,537.77,538.65,1087.990
+"50 pages of 1,000",l,a credit alone (CA25T),5,755.49,755.96,989.209
+"50 pages of 1,000",l,with a room (CA27I),5,697.89,698.31,993.957
+"50 pages of 1,000",l,all three,5,955.05,956.38,993.991
+"50 pages of 1,000",l,"all three, no page sent",5,510.75,511.78,650.926
+"a page of 50,000",l,a credit alone (CA25T),5,731.62,732.34,988.891
+"a page of 50,000",l,with a room (CA27I),5,1082.83,1084.06,989.112
+"a page of 50,000",l,all three,5,1020.77,1022.16,989.114
+"a page of 50,000",l,"all three, no page sent",5,1337.32,1339.64,989.111
+"a replay, and a page of 1",c,a credit alone (CA25T),5,195.29,195.36,622.359
+"a replay, and a page of 1",c,with a room (CA27I),5,189.28,189.36,622.574
+"a replay, and a page of 1",c,all three,5,282.89,283.26,622.575
+"5,000 pages of 1",c,a credit alone (CA25T),5,230.28,229.93,696.309
+"5,000 pages of 1",c,with a room (CA27I),5,367.02,367.25,1122.464
+"5,000 pages of 1",c,all three,5,362.73,362.93,1125.745
+"50 pages of 1,000",c,a credit alone (CA25T),5,338.00,338.22,1058.183
+"50 pages of 1,000",c,with a room (CA27I),5,426.77,427.11,1062.931
+"50 pages of 1,000",c,all three,5,563.58,564.24,1062.964
+"50 pages of 1,000",c,"all three, no page sent",5,371.90,372.37,690.063
+"a page of 50,000",c,a credit alone (CA25T),5,337.32,336.30,1057.864
+"a page of 50,000",c,with a room (CA27I),5,669.05,669.97,1058.086
+"a page of 50,000",c,all three,5,682.95,683.41,1058.087
+"a page of 50,000",c,"all three, no page sent",5,752.02,753.10,1058.084
+"a page of 50,000",c,"all three, no page sent",6,737.36,738.66,1058.084
+"a page of 50,000",c,all three,6,714.71,699.31,1058.087
+"a page of 50,000",c,with a room (CA27I),6,701.42,701.95,1058.086
+"a page of 50,000",c,a credit alone (CA25T),6,338.66,339.08,1057.864
+"50 pages of 1,000",c,"all three, no page sent",6,229.29,229.34,690.063
+"50 pages of 1,000",c,all three,6,424.76,424.29,1062.964
+"50 pages of 1,000",c,with a room (CA27I),6,386.50,386.84,1062.931
+"50 pages of 1,000",c,a credit alone (CA25T),6,347.58,347.28,1058.183
+"5,000 pages of 1",c,all three,6,369.47,369.37,1125.745
+"5,000 pages of 1",c,with a room (CA27I),6,370.77,369.67,1122.464
+"5,000 pages of 1",c,a credit alone (CA25T),6,227.98,228.51,696.309
+"a replay, and a page of 1",c,all three,6,191.83,191.59,622.575
+"a replay, and a page of 1",c,with a room (CA27I),6,215.18,215.43,622.574
+"a replay, and a page of 1",c,a credit alone (CA25T),6,193.55,193.61,622.359
+"a page of 50,000",l,"all three, no page sent",6,1006.06,994.61,989.111
+"a page of 50,000",l,all three,6,961.68,963.12,989.114
+"a page of 50,000",l,with a room (CA27I),6,967.03,968.64,989.112
+"a page of 50,000",l,a credit alone (CA25T),6,618.75,619.69,988.891
+"50 pages of 1,000",l,"all three, no page sent",6,526.72,527.65,650.926
+"50 pages of 1,000",l,all three,6,703.31,705.15,993.991
+"50 pages of 1,000",l,with a room (CA27I),6,649.09,650.12,993.957
+"50 pages of 1,000",l,a credit alone (CA25T),6,634.55,635.15,989.209
+"5,000 pages of 1",l,all three,6,495.03,496.02,1087.990
+"5,000 pages of 1",l,with a room (CA27I),6,532.04,532.60,1084.709
+"5,000 pages of 1",l,a credit alone (CA25T),6,409.54,410.15,658.555
+"a replay, and a page of 1",l,all three,6,323.56,323.31,588.320
+"a replay, and a page of 1",l,with a room (CA27I),6,334.78,333.83,588.318
+"a replay, and a page of 1",l,a credit alone (CA25T),6,300.68,300.65,588.104
+"a replay, and a page of 1",l,a credit alone (CA25T),7,319.86,319.87,588.104
+"a replay, and a page of 1",l,with a room (CA27I),7,457.32,457.91,588.318
+"a replay, and a page of 1",l,all three,7,322.54,322.93,588.320
+"5,000 pages of 1",l,a credit alone (CA25T),7,390.34,389.69,658.555
+"5,000 pages of 1",l,with a room (CA27I),7,502.97,503.10,1084.709
+"5,000 pages of 1",l,all three,7,511.88,512.93,1087.990
+"50 pages of 1,000",l,a credit alone (CA25T),7,622.35,623.22,989.209
+"50 pages of 1,000",l,with a room (CA27I),7,656.61,657.98,993.957
+"50 pages of 1,000",l,all three,7,663.38,664.54,993.991
+"50 pages of 1,000",l,"all three, no page sent",7,358.52,358.51,650.926
+"a page of 50,000",l,a credit alone (CA25T),7,612.61,614.37,988.891
+"a page of 50,000",l,with a room (CA27I),7,959.53,960.74,989.112
+"a page of 50,000",l,all three,7,1354.24,1356.56,989.114
+"a page of 50,000",l,"all three, no page sent",7,985.75,987.91,989.111
+"a replay, and a page of 1",c,a credit alone (CA25T),7,204.97,204.88,622.359
+"a replay, and a page of 1",c,with a room (CA27I),7,253.99,253.97,622.574
+"a replay, and a page of 1",c,all three,7,182.62,182.79,622.575
+"5,000 pages of 1",c,a credit alone (CA25T),7,229.65,229.48,696.309
+"5,000 pages of 1",c,with a room (CA27I),7,375.38,374.41,1122.464
+"5,000 pages of 1",c,all three,7,361.78,362.16,1125.745
+"50 pages of 1,000",c,a credit alone (CA25T),7,339.00,339.54,1058.183
+"50 pages of 1,000",c,with a room (CA27I),7,410.11,410.56,1062.931
+"50 pages of 1,000",c,all three,7,380.70,380.76,1062.964
+"50 pages of 1,000",c,"all three, no page sent",7,251.24,251.24,690.063
+"a page of 50,000",c,a credit alone (CA25T),7,444.85,445.08,1057.864
+"a page of 50,000",c,with a room (CA27I),7,676.52,677.36,1058.086
+"a page of 50,000",c,all three,7,693.89,694.96,1058.087
+"a page of 50,000",c,"all three, no page sent",7,1110.52,1112.76,1058.084
