@@ -1,0 +1,125 @@
+0	unread 3	asked	asked	same	594	18114	15481	16524	11122	30996	22149	6577	read
+1	unread 3	asked	asked	same	305	11847	13885	16502	16855	23109	31974	3889	read
+2	unread 3	asked	asked	same	357	14494	12866	13756	12021	23186	24226	5407	read
+3	unread 3	asked	asked	same	355	12737	13527	10068	12341	20532	20275	4355	read
+4	unread 3	asked	asked	same	250	12288	11250	12049	10569	22144	22150	3977	read
+0	unread 300	asked	asked	same	484	54553	14509	18927	17733	68229	36652	5430	read
+1	unread 300	asked	asked	same	464	61990	18800	15752	16541	61146	32918	6469	read
+2	unread 300	asked	asked	same	285	46233	16334	14415	11490	62005	27417	4251	read
+3	unread 300	asked	asked	same	356	42524	13111	12509	10914	83773	25424	5682	read
+4	unread 300	asked	asked	same	432	67909	16093	16170	15866	85124	34105	6216	read
+0	unread 3000	asked	asked	same	754	550512	18273	18527	16422	562404	33612	7332	read
+1	unread 3000	asked	asked	same	402	467694	18175	13198	13587	387862	23197	4577	read
+2	unread 3000	asked	asked	same	331	374822	13323	11936	12937	419663	25185	4645	read
+3	unread 3000	asked	asked	same	386	388324	17157	15403	18224	414049	27757	6884	read
+4	unread 3000	asked	asked	same	285	403686	14722	14363	12922	329902	22760	5558	read
+0	unread 10^30	stopped	asked	same	586	2828705	19539	18029	16428	3180405	34750	6905	read
+1	unread 10^30	stopped	asked	same	368	2195614	17835	10365	11272	2232901	20386	5571	read
+2	unread 10^30	stopped	asked	same	273	2176046	15257	11343	9959	2554710	36243	4323	read
+3	unread 10^30	stopped	asked	same	861	2403692	16967	15269	17819	3111210	29480	14485	read
+4	unread 10^30	stopped	asked	same	490	4163956	33984	21433	23123	3137621	41375	9002	read
+0	read 300	asked	asked	same	883	73874	16573	92855	16069	143558	34037	7837	read
+1	read 300	asked	asked	same	473	80945	20321	90656	18090	151927	32481	8432	read
+2	read 300	asked	asked	same	892	73335	17569	90520	16434	143677	33452	7161	read
+3	read 300	asked	asked	same	351	70614	17851	87485	17759	142864	34261	6207	read
+4	read 300	asked	asked	same	463	73782	16982	89803	16493	145446	33571	6447	read
+0	read 3000	asked	asked	same	635	442365	15448	599038	16779	903649	30899	6897	read
+1	read 3000	asked	asked	same	376	430968	17109	607368	15543	906845	30146	5913	read
+2	read 3000	asked	asked	same	408	432550	18386	606634	15701	917025	30635	5585	read
+3	read 3000	asked	asked	same	384	434918	16727	593843	15787	921658	31495	5944	read
+4	read 3000	asked	asked	same	428	441085	16592	598131	15203	912479	30515	5816	read
+0	read 10^30	stopped	asked	stopped	755	3860199	23383	748203	13779	3489999	38611	8284	read
+1	read 10^30	stopped	asked	stopped	798	3392978	19190	1020143	18690	2814132	37470	12230	read
+2	read 10^30	stopped	asked	stopped	998	2571745	19435	788337	16162	2667833	32587	6256	read
+3	read 10^30	stopped	asked	stopped	360	2721173	17816	820710	16400	2714845	33922	8104	read
+4	read 10^30	stopped	asked	stopped	1065	2672440	20129	821287	20172	2677657	34526	7351	read
+0	unread, 300 successors	asked	asked	same	630	43542	54598	14611	12771	65192	68382	67757	read
+1	unread, 300 successors	asked	asked	same	345	52003	55086	13501	14604	65538	68765	82082	read
+2	unread, 300 successors	asked	asked	same	338	59059	56423	16788	13158	69212	71195	97184	read
+3	unread, 300 successors	asked	asked	same	1003	54086	56115	13872	15081	67480	69655	85850	read
+4	unread, 300 successors	asked	asked	same	379	55646	55587	15020	13561	68555	69737	85435	read
+0	unread, 3000 successors	asked	asked	same	419	510395	495240	17291	16790	333463	354454	802886	read
+1	unread, 3000 successors	asked	asked	same	422	346813	397819	18662	22800	541837	545753	646887	read
+2	unread, 3000 successors	asked	asked	same	335	520530	525537	12377	9776	454094	463010	1050615	read
+3	unread, 3000 successors	asked	asked	same	339	327162	368780	16007	15737	370042	365536	1017425	read
+4	unread, 3000 successors	asked	asked	same	309	419725	423998	15757	13462	436975	439886	866160	read
+0	read, 300 successors	asked	asked	same	875	64858	63920	72851	76662	121071	124521	109441	read
+1	read, 300 successors	asked	asked	same	373	63019	65660	75551	74869	126305	127375	98128	read
+2	read, 300 successors	asked	asked	same	373	63804	64503	81653	78652	125514	130151	103427	read
+3	read, 300 successors	asked	asked	same	433	63889	68019	77969	79344	121618	128332	99909	read
+4	read, 300 successors	asked	asked	same	380	63801	64187	76147	77481	130204	132333	100020	read
+0	read, 3000 successors	asked	asked	same	750	418563	357395	788428	581472	791824	851109	921004	read
+1	read, 3000 successors	asked	asked	same	316	385188	456943	482019	469908	772930	778274	908080	read
+2	read, 3000 successors	asked	asked	same	288	603863	427333	420554	425086	638085	664896	876419	read
+3	read, 3000 successors	asked	asked	same	277	318179	328777	464773	435386	1054935	693791	624803	read
+4	read, 3000 successors	asked	asked	same	291	493954	474595	499494	420718	665959	724733	628812	read
+0	pair (3, unknown)	refused	undefined	-	0	1479	7767	0	0	1479	7767	3507	read
+1	pair (3, unknown)	refused	undefined	-	0	1656	8570	0	0	1656	8570	2369	read
+2	pair (3, unknown)	refused	undefined	-	0	1348	7192	0	0	1348	7192	2504	read
+3	pair (3, unknown)	refused	undefined	-	0	1421	7471	0	0	1421	7471	2281	read
+4	pair (3, unknown)	refused	undefined	-	0	1618	8016	0	0	1618	8016	2698	read
+0	pair (10^30, unknown)	stopped	undefined	-	0	2231972	10132	0	0	2231972	10132	3460	read
+1	pair (10^30, unknown)	stopped	undefined	-	0	1800314	8630	0	0	1800314	8630	4693	read
+2	pair (10^30, unknown)	stopped	undefined	-	0	2226695	12753	0	0	2226695	12753	2733	read
+3	pair (10^30, unknown)	stopped	undefined	-	0	2826497	12089	0	0	2826497	12089	10582	read
+4	pair (10^30, unknown)	stopped	undefined	-	0	2961657	15862	0	0	2961657	15862	5487	read
+0	pair (10^30, succ unknown)	stopped	undefined	-	0	1839080	13323	0	0	1839080	13323	5630	read
+1	pair (10^30, succ unknown)	stopped	undefined	-	0	1845028	8763	0	0	1845028	8763	4752	read
+2	pair (10^30, succ unknown)	stopped	undefined	-	0	2365343	11670	0	0	2365343	11670	3046	read
+3	pair (10^30, succ unknown)	stopped	undefined	-	0	1831365	8777	0	0	1831365	8777	7142	read
+4	pair (10^30, succ unknown)	stopped	undefined	-	0	1764928	10610	0	0	1764928	10610	4534	read
+0	pair (10^30, 10^30)	stopped	asked	same	0	3300369	14475	13738	11546	2499063	23070	7831	read
+1	pair (10^30, 10^30)	stopped	asked	same	0	2510256	11054	11081	10966	2297923	19708	6985	read
+2	pair (10^30, 10^30)	stopped	asked	same	0	2260578	14108	12123	8010	2341901	19405	4188	read
+3	pair (10^30, 10^30)	stopped	asked	same	0	2355478	11693	8470	10998	2363772	17797	7650	read
+4	pair (10^30, 10^30)	stopped	asked	same	0	2314470	11577	10695	8015	2354042	18725	5618	read
+0	an answer supplied, 3	refused	notAlone	-	0	516	28	0	0	516	28	228	read
+1	an answer supplied, 3	refused	notAlone	-	0	241	72	0	0	241	72	17	read
+2	an answer supplied, 3	refused	notAlone	-	0	304	17	0	0	304	17	66	read
+3	an answer supplied, 3	refused	notAlone	-	0	295	91	0	0	295	91	17	read
+4	an answer supplied, 3	refused	notAlone	-	0	264	13	0	0	264	13	60	read
+0	an answer supplied, 10^30	refused	notAlone	-	0	521	23	0	0	521	23	435	read
+1	an answer supplied, 10^30	refused	notAlone	-	0	202	66	0	0	202	66	12	read
+2	an answer supplied, 10^30	refused	notAlone	-	0	192	9	0	0	192	9	54	read
+3	an answer supplied, 10^30	refused	notAlone	-	0	261	48	0	0	261	48	13	read
+4	an answer supplied, 10^30	refused	notAlone	-	0	207	9	0	0	207	9	48	read
+0	a choice, 3	refused	term	-	0	10839	3970	0	0	10839	3970	1322	read
+1	a choice, 3	refused	term	-	0	6463	4587	0	0	6463	4587	818	read
+2	a choice, 3	refused	term	-	0	6404	4260	0	0	6404	4260	421	read
+3	a choice, 3	refused	term	-	0	6250	4961	0	0	6250	4961	610	read
+4	a choice, 3	refused	term	-	0	6727	4237	0	0	6727	4237	475	read
+0	a choice, 3000	refused	term	-	0	579204	6995	0	0	579204	6995	1236	read
+1	a choice, 3000	refused	term	-	0	453376	6683	0	0	453376	6683	683	read
+2	a choice, 3000	refused	term	-	0	296007	4828	0	0	296007	4828	593	read
+3	a choice, 3000	refused	term	-	0	292364	4877	0	0	292364	4877	545	read
+4	a choice, 3000	refused	term	-	0	308108	4596	0	0	308108	4596	509	read
+0	a choice, 10^30	stopped	term	-	0	2309235	9510	0	0	2309235	9510	1922	read
+1	a choice, 10^30	stopped	term	-	0	1930096	6810	0	0	1930096	6810	2281	read
+2	a choice, 10^30	stopped	term	-	0	1715733	6214	0	0	1715733	6214	474	read
+3	a choice, 10^30	stopped	term	-	0	1779950	4953	0	0	1779950	4953	4222	read
+4	a choice, 10^30	stopped	term	-	0	1857801	7261	0	0	1857801	7261	915	read
+0	held out: value 10^30, read 10^30	stopped	asked	stopped	0	1763644	13470	638959	18914	2462433	20759	5214	read
+1	held out: value 10^30, read 10^30	stopped	asked	stopped	0	1805637	10545	498356	15651	2166884	18413	5233	read
+2	held out: value 10^30, read 10^30	stopped	asked	stopped	0	2103483	18115	647180	15961	1817329	25757	5587	read
+3	held out: value 10^30, read 10^30	stopped	asked	stopped	0	1895207	10918	537711	16638	2287840	19531	6148	read
+4	held out: value 10^30, read 10^30	stopped	asked	stopped	0	3016270	17808	909077	23129	3156530	37136	5701	read
+0	held out: value 3000, read 3	asked	asked	same	0	627640	15430	671756	25193	603803	18846	7702	read
+1	held out: value 3000, read 3	asked	asked	same	0	459176	11961	412804	14838	425777	19687	4398	read
+2	held out: value 3000, read 3	asked	asked	same	0	384357	10141	403061	22949	422219	19421	3829	read
+3	held out: value 3000, read 3	asked	asked	same	0	425831	11468	411567	14076	448373	19689	4500	read
+4	held out: value 3000, read 3	asked	asked	same	0	380268	10403	423278	14646	442309	19557	4075	read
+0	held out: succ 10^1000, both	stopped	asked	stopped	538	2026683	14798	563296	34430	2106917	55840	29556	read
+1	held out: succ 10^1000, both	stopped	asked	stopped	392	1779465	17374	848245	33680	3181384	77956	24657	read
+2	held out: succ 10^1000, both	stopped	asked	stopped	634	1979622	20436	970901	51609	3127414	80277	40257	read
+3	held out: succ 10^1000, both	stopped	asked	stopped	766	3089673	19182	919228	53491	2311398	74183	42608	read
+4	held out: succ 10^1000, both	stopped	asked	stopped	644	1853750	13307	616387	35817	2212893	79251	27346	read
+0	held out: 25 above 10^30, unread	stopped	stopped	-	661	2553754	2611934	0	0	2553754	2611934	2642210	stopped
+1	held out: 25 above 10^30, unread	stopped	stopped	-	1040	2526892	2571868	0	0	2526892	2571868	2549953	stopped
+2	held out: 25 above 10^30, unread	stopped	stopped	-	352	1669650	2525540	0	0	1669650	2525540	2061572	stopped
+3	held out: 25 above 10^30, unread	stopped	stopped	-	966	1799424	2470985	0	0	1799424	2470985	2310269	stopped
+4	held out: 25 above 10^30, unread	stopped	stopped	-	531	2544203	2600200	0	0	2544203	2600200	2532719	stopped
+0	held out, third way: 10^30, both	stopped	asked	stopped	742	2977904	22576	900412	16157	3091969	37023	6517	read
+1	held out, third way: 10^30, both	stopped	asked	stopped	803	3050582	18610	893949	18602	2970521	35097	9279	read
+2	held out, third way: 10^30, both	stopped	asked	stopped	491	3107231	20073	1004331	16212	2777979	25850	6323	read
+3	held out, third way: 10^30, both	stopped	asked	stopped	677	1712955	12837	496749	11029	2369159	24050	5725	read
+4	held out, third way: 10^30, both	stopped	asked	stopped	976	3394909	21575	985515	17352	3402190	35926	7365	read
