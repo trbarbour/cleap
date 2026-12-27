@@ -403,6 +403,7 @@ class Waiting:
     ready: datetime | None          # None: not ready
     overtaken: int = 0
     blocked: str | None = None
+    documents: bool = False         # documents only: it lands between two tests
 
 
 @dataclass(frozen=True)
@@ -420,11 +421,13 @@ class Halt:
 def pick(waiting: Sequence[Waiting], allowed: Collection[int], by_hand: int | None,
          ahead: Mapping[int, str]) -> Pick | Halt | None:
     """K3. The next change: the oldest ready one that is not blocked, unless a change of `ahead` (with the reason: others
-    depend on it) is ready, or `by_hand` names it. `allowed`: the changes this run may land. A change that goes before
+    depend on it) is ready, or `by_hand` names it. Before them all goes the oldest one of documents only: it lands between
+    two tests, and its landing is no overtake (Tim, 26 December). `allowed`: the changes this run may land. A change that goes before
     an older one that is ready and not blocked overtakes it; one overtake for each change, the second halts the
     queue, and so does a change named by hand that is blocked. None: nothing to land."""
     age = {w.pr: (w.ready, w.pr) for w in waiting if w.ready is not None and w.blocked is None}
     mine = sorted((p for p in age if p in allowed), key=lambda p: age[p])
+    documents = {w.pr for w in waiting if w.documents}
     if by_hand is not None:
         chosen = by_hand
         by = next((w.blocked for w in waiting if w.pr == chosen), None)
@@ -433,7 +436,9 @@ def pick(waiting: Sequence[Waiting], allowed: Collection[int], by_hand: int | No
     else:
         if not mine:
             return None
-        chosen = next((p for p in mine if p in ahead), mine[0])
+        chosen = next((p for p in mine if p in documents), next((p for p in mine if p in ahead), mine[0]))
+    if chosen in documents:
+        return Pick(chosen, (), None)
     older = tuple(sorted((p for p in age if p != chosen and (chosen not in age or age[p] < age[chosen])),
                          key=lambda p: age[p]))
     twice = [w.pr for w in waiting if w.pr in older and w.overtaken >= 1]
@@ -547,6 +552,14 @@ def self_test() -> int:
     once = [replace(ws[0], overtaken=1), *ws[1:]]
     assert isinstance(pick(once, every, 3, {}), Halt) and isinstance(pick(once, every, None, {3: "x"}), Halt)
     assert pick(once, every, None, {}) == Pick(1, (), None)
+    # Documents only: before the older ones, before one of `ahead`, before one that was overtaken already, and nobody is
+    # overtaken by it. It still has to be ready, free of a block and this run's own. Between two such changes, age decides.
+    paper = [once[0], ws[1], replace(ws[2], documents=True), Waiting(5, T("10:15"), documents=True), ws[3]]
+    assert pick(paper, {*every, 5}, None, {2: "x"}) == Pick(3, (), None) == pick(paper, every, 3, {})
+    assert pick(paper, {1, 2, 5}, None, {}) == Pick(5, (), None) and pick(paper, {1, 2}, None, {}) == Pick(1, (), None)
+    assert pick([*paper[:2], replace(paper[2], blocked="PR 9")], every, None, {}) == Pick(1, (), None)
+    assert pick([*paper[:2], replace(paper[2], ready=None)], every, None, {}) == Pick(1, (), None)
+    assert isinstance(pick([replace(paper[2], blocked="PR 9")], every, 3, {}), Halt)
     # I13 T4: an overtake that would use up the older one's time needs a reason; so does one whose cost isn't known.
     cost = OvertakeCost(T("10:20"), 3, None, allowance_left(T("10:00"), T("10:20")), 24, 400, 200, 200, 400)
     assert cost.left_min == 25 and refuse_overtake(1, cost) is None

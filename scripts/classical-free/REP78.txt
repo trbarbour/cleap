@@ -1,0 +1,3 @@
+# Step REP78 (doc/TASK-LEAN-AFTER-867.md): the lower bound for seven shared fields.
+Cleap/Bridge/REP78Word.lean
+Cleap/Tests/REP78Seven.lean

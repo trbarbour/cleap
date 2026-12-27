@@ -1,0 +1,27 @@
+load | store | client | probes | transitions, with replays | median ms (least to most) | allocated MB | most live MB
+the 32,768th of 65,536 answers | l | halving, one session kept | 19 | 1802241 | 1022 (970 to 1267) | 576.1 | 7.14
+the 32,768th of 65,536 answers | l | going on | - | 98304 | 92 (75 to 114) | 56.7 | 0.04
+the 32,768th of 65,536 answers | l | one request, cost seen | 1 | 98304 | 86 (59 to 92) | 40.0 | 3.17
+the 32,768th of 65,536 answers | c | halving, one session kept | 19 | 1802241 | 437 (408 to 594) | 1657.5 | 7.14
+the 32,768th of 65,536 answers | c | going on | - | 98304 | 48 (42 to 60) | 115.7 | 0.05
+the 32,768th of 65,536 answers | c | one request, cost seen | 1 | 98304 | 41 (36 to 52) | 98.9 | 3.17
+the same, from the stored number 98,000 | l | halving, one session kept | 19 | 103592 | 88 (67 to 96) | 40.0 | 3.15
+the same, from the stored number 98,000 | l | halving, opened again for each probe | 19 | 1867592 | 1056 (981 to 1260) | 566.9 | 7.14
+the same, from the stored number 98,000 | l | going on | - | 98297 | 70 (62 to 88) | 38.4 | 3.15
+the same, from the stored number 98,000 | l | one request, cost seen | 1 | 98297 | 69 (63 to 88) | 38.4 | 3.15
+the same, from the stored number 98,000 | c | halving, one session kept | 19 | 103592 | 48 (37 to 54) | 102.1 | 3.16
+the same, from the stored number 98,000 | c | halving, opened again for each probe | 19 | 1867592 | 410 (398 to 552) | 1687.5 | 7.14
+the same, from the stored number 98,000 | c | going on | - | 98297 | 39 (35 to 52) | 97.4 | 3.17
+the same, from the stored number 98,000 | c | one request, cost seen | 1 | 98297 | 37 (34 to 48) | 97.4 | 3.16
+one answer after 2^17 nodes | l | halving, one session kept | 19 | 2490627 | 1744 (1553 to 1984) | 876.8 | 24.15
+one answer after 2^17 nodes | l | going on | - | 131087 | 170 (136 to 198) | 89.2 | 19.90
+one answer after 2^17 nodes | l | one request, cost seen | 1 | 131087 | 152 (132 to 169) | 65.1 | 19.89
+one answer after 2^17 nodes | c | halving, one session kept | 19 | 2490627 | 2788 (2519 to 2997) | 1826.6 | 35.26
+one answer after 2^17 nodes | c | going on | - | 131087 | 245 (227 to 370) | 139.2 | 30.52
+one answer after 2^17 nodes | c | one request, cost seen | 1 | 131087 | 284 (223 to 305) | 115.1 | 30.77
+a 70,000th answer that isn't there | l | halving, one session kept | 1 | 131071 | 63 (50 to 74) | 56.7 | 5.27
+a 70,000th answer that isn't there | l | going on | - | 131071 | 66 (56 to 93) | 78.2 | 0.04
+a 70,000th answer that isn't there | l | one request, cost seen | 1 | 131071 | 60 (45 to 72) | 56.7 | 1.60
+a 70,000th answer that isn't there | c | halving, one session kept | 1 | 131071 | 54 (44 to 70) | 80.3 | 5.27
+a 70,000th answer that isn't there | c | going on | - | 131071 | 59 (47 to 70) | 101.8 | 0.04
+a 70,000th answer that isn't there | c | one request, cost seen | 1 | 131071 | 41 (39 to 59) | 80.3 | 1.60

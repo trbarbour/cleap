@@ -1,0 +1,16 @@
+# Step M106 (doc/TASK-LEAN-AFTER-928.md): the orders of the divisors, outside the build. `run.sh` says how to use it.
+name = "M106Measure"
+defaultTargets = ["m106"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m106"
+root = "Measure"

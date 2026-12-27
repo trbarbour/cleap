@@ -1,0 +1,16 @@
+# Step M105 (doc/TASK-LEAN-AFTER-867.md): "no solution" carried through a stream of changes, outside the build. `run.sh` says how to use it.
+name = "M105Measure"
+defaultTargets = ["m105"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m105"
+root = "Measure"

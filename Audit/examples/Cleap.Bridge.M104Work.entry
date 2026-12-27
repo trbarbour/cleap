@@ -1,0 +1,1 @@
+step M104: a guaranteed bound for a simplex step's work, known before the step, and a prediction that is no bound (an experiment)

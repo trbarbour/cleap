@@ -1,0 +1,3 @@
+clients/CA26A/Queries.agda
+clients/CA26A/Right.agda
+clients/CA26A/Controls.agda
