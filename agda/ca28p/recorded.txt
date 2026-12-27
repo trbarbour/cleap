@@ -1,0 +1,57 @@
+compared: 8197 triples of blocks: the seven numbers and the union, the sizes of the joint blocks, and the union from all rows
+triples: 8197
+  with the same image, of more than one tuple: 1004
+  whose pairs all share a tuple, and the three don't: 9
+  where all three share a tuple: 3309
+  with an empty block beside one that isn't: 4258
+  with a name selected twice: 2885
+noticed: the triple left out, in 3309 triples; the triple guessed from the pairs, in 10
+refused: 8 malformed requests
+what one request does. Asked for: u all seven numbers and the union, 1 the first block's number, 2 the first pair's, 3 the triple's, t the
+union from all rows. names and conditions: of what is solved in all; tell and meet: conditions told to CA13H's store, and its steps along names;
+classes: steps of CA24K's count; look: names looked up in rows
+request | engine | names | conditions | tell | meet | classes | look
+4 names each, all shown, another one fixed in each block | u | 48 | 32 | 32 | 138 | 55 | 0
+4 names each, all shown, another one fixed in each block | 1 | 4 | 1 | 1 | 1 | 5 | 0
+4 names each, all shown, another one fixed in each block | 2 | 8 | 6 | 6 | 21 | 9 | 0
+4 names each, all shown, another one fixed in each block | 3 | 12 | 11 | 11 | 66 | 13 | 0
+4 names each, all shown, another one fixed in each block | t | 0 | 0 | 0 | 0 | 0 | 336
+4 names each, half shown, the same image | u | 48 | 26 | 26 | 115 | 55 | 0
+4 names each, half shown, the same image | 1 | 4 | 2 | 2 | 3 | 5 | 0
+4 names each, half shown, the same image | 2 | 8 | 6 | 6 | 21 | 9 | 0
+4 names each, half shown, the same image | 3 | 12 | 8 | 8 | 52 | 13 | 0
+4 names each, half shown, the same image | t | 0 | 0 | 0 | 0 | 0 | 392
+8 names each, all shown, another one fixed in each block | u | 96 | 52 | 52 | 364 | 103 | 0
+8 names each, all shown, another one fixed in each block | 1 | 8 | 1 | 1 | 1 | 9 | 0
+8 names each, all shown, another one fixed in each block | 2 | 16 | 10 | 10 | 55 | 17 | 0
+8 names each, all shown, another one fixed in each block | 3 | 24 | 19 | 19 | 190 | 25 | 0
+8 names each, all shown, another one fixed in each block | t | 0 | 0 | 0 | 0 | 0 | 15360
+8 names each, half shown, the same image | u | 96 | 52 | 52 | 434 | 103 | 0
+8 names each, half shown, the same image | 1 | 8 | 4 | 4 | 10 | 9 | 0
+8 names each, half shown, the same image | 2 | 16 | 12 | 12 | 78 | 17 | 0
+8 names each, half shown, the same image | 3 | 24 | 16 | 16 | 200 | 25 | 0
+8 names each, half shown, the same image | t | 0 | 0 | 0 | 0 | 0 | 14656
+16 names each, all shown, another one fixed in each block | u | 192 | 92 | 92 | 1152 | 199 | 0
+16 names each, all shown, another one fixed in each block | 1 | 16 | 1 | 1 | 1 | 17 | 0
+16 names each, all shown, another one fixed in each block | 2 | 32 | 18 | 18 | 171 | 33 | 0
+16 names each, all shown, another one fixed in each block | 3 | 48 | 35 | 35 | 630 | 49 | 0
+16 names each, half shown, the same image | u | 192 | 104 | 104 | 1684 | 199 | 0
+16 names each, half shown, the same image | 1 | 16 | 8 | 8 | 36 | 17 | 0
+16 names each, half shown, the same image | 2 | 32 | 24 | 24 | 300 | 33 | 0
+16 names each, half shown, the same image | 3 | 48 | 32 | 32 | 784 | 49 | 0
+32 names each, all shown, another one fixed in each block | u | 384 | 172 | 172 | 4072 | 391 | 0
+32 names each, all shown, another one fixed in each block | 1 | 32 | 1 | 1 | 1 | 33 | 0
+32 names each, all shown, another one fixed in each block | 2 | 64 | 34 | 34 | 595 | 65 | 0
+32 names each, all shown, another one fixed in each block | 3 | 96 | 67 | 67 | 2278 | 97 | 0
+32 names each, half shown, the same image | u | 384 | 208 | 208 | 6632 | 391 | 0
+32 names each, half shown, the same image | 1 | 32 | 16 | 16 | 136 | 33 | 0
+32 names each, half shown, the same image | 2 | 64 | 48 | 48 | 1176 | 65 | 0
+32 names each, half shown, the same image | 3 | 96 | 64 | 64 | 3104 | 97 | 0
+64 names each, all shown, another one fixed in each block | u | 768 | 332 | 332 | 15288 | 775 | 0
+64 names each, all shown, another one fixed in each block | 1 | 64 | 1 | 1 | 1 | 65 | 0
+64 names each, all shown, another one fixed in each block | 2 | 128 | 66 | 66 | 2211 | 129 | 0
+64 names each, all shown, another one fixed in each block | 3 | 192 | 131 | 131 | 8646 | 193 | 0
+64 names each, half shown, the same image | u | 768 | 416 | 416 | 26320 | 775 | 0
+64 names each, half shown, the same image | 1 | 64 | 32 | 32 | 528 | 65 | 0
+64 names each, half shown, the same image | 2 | 128 | 96 | 96 | 4656 | 129 | 0
+64 names each, half shown, the same image | 3 | 192 | 128 | 128 | 12352 | 193 | 0
