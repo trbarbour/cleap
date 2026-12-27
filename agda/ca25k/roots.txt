@@ -1,0 +1,8 @@
+clients/CA25K/Probing.agda
+clients/CA25K/Reading.agda
+clients/CA25K/Right.agda
+clients/CA25K/Costs.agda
+clients/CA25K/Blind.agda
+clients/CA25K/Needed.agda
+clients/CA25K/Monotone.agda
+clients/CA25K/Controls.agda
