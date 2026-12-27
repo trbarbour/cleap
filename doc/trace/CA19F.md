@@ -85,3 +85,18 @@ Tim chose on 27 December to offer step CA27O's improved mode by name, beside the
 **What was run once by hand.** CA27O's comparison with `Improved` in the place of its own function: all 610,200 replies agree, and the counts of searches, nodes, comparisons and index steps are those in `agda/ca27o/recorded.txt`. The driver there still calls CA27O's function, on which `Improved` is built.
 
 **A dependency to maintain.** `Improved` imports `CA27O.Use`, and `ImprovedRight` imports `CA27O.Right`. Through them they rest on CA25A and CA26O. A change to one of these is a change to this offer, and must keep `ImprovedRight`.
+
+## Later: one search for chains, by name (27 December)
+
+Tim approved the certified client of step CA28O for an offer by name (PR 1202, CA30A). It is `CA19F.Certified`. `Client` stays the default, and `Improved` stays beside it.
+
+| Requirement | Met by | Verified by |
+| --- | --- | --- |
+| One search, and always a status | `ask-chain`, and `ask-chain-after` for a call after decisions | `chain-right`, `chain-after-right`: the outcome of the ordinary search |
+| Only for a caller with evidence | `Drawn-all`, `Chain-offer`, both explicit | Refused `CA30A.Dependent`, `OtherBound`, `Computed` |
+| The outcome of the installed clients | | `CA30A.Agree.as-client`, `as-improved` |
+| How it is used | `CA30A.Caller` | `CA30A.Controls` |
+
+`Certified` is in the verified core, without builtins beyond the list. It has no definitions of its own.
+
+**A dependency to maintain.** `Certified` imports `CA27B.Chains`, `CA28O.Chains` and `CA28O.ChainsRight`. Through them it rests on CA27C. A change to one of these is a change to this offer, and must keep `CA30A.Agree`. No module of CA19F imports `Certified`, so there is no cycle.
