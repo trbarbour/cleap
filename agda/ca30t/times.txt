@@ -1,0 +1,137 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.43 (0.37-0.51) | 0.07 | 0.05
+64 keys, 1 block, 16 ends, 1 row | s | 1 | 0.77 (0.68-0.87) | 0.83 | 0.14
+64 keys, 1 block, 16 ends, 1 row | r | 1 | 0.95 (0.87-0.99) | 0.55 | 0.13
+64 keys, 1 block, 16 ends, 1 row | b | 1 | 0.96 (0.89-1.04) | 0.59 | 0.15
+64 keys, 1 block, 16 ends, 1 row | w | 1 | 0.94 (0.87-0.98) | 0.61 | 0.15
+64 keys, 1 block, 16 ends, 1 row | v | 1 | 0.73 (0.68-0.82) | 0.85 | 0.14
+64 keys, 1 block, 16 ends, 16 far apart | s | 1 | 1.04 (1.00-1.18) | 1.39 | 0.15
+64 keys, 1 block, 16 ends, 16 far apart | r | 1 | 2.32 (2.00-2.44) | 3.86 | 0.14
+64 keys, 1 block, 16 ends, 16 far apart | b | 1 | 2.28 (2.15-2.43) | 4.11 | 0.50
+64 keys, 1 block, 16 ends, 16 far apart | w | 1 | 2.35 (2.18-2.44) | 4.13 | 0.50
+64 keys, 1 block, 16 ends, 16 far apart | v | 1 | 1.03 (0.89-1.13) | 1.41 | 0.15
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | s | 1 | 7.43 (7.16-7.89) | 16.90 | 0.30
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | r | 1 | 11.81 (11.23-13.13) | 62.48 | 0.29
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | b | 1 | 10.72 (10.22-11.17) | 37.56 | 1.19
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | w | 1 | 10.88 (9.79-11.06) | 37.61 | 1.18
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | v | 1 | 7.27 (6.74-7.48) | 16.92 | 0.30
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | s | 1 | 6.75 (5.61-7.09) | 15.55 | 0.30
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | r | 1 | 11.76 (10.92-12.02) | 61.93 | 0.29
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | b | 1 | 20.74 (19.66-21.59) | 64.94 | 5.65
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | w | 1 | 11.58 (10.75-12.01) | 61.97 | 0.28
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | v | 1 | 6.88 (6.26-7.18) | 15.57 | 0.30
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | s | 1 | 7.05 (6.36-7.71) | 16.87 | 0.30
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | r | 1 | 11.80 (11.47-12.66) | 62.45 | 0.29
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | b | 1 | 14.57 (13.29-14.97) | 58.90 | 1.43
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | w | 1 | 11.53 (10.64-12.67) | 62.50 | 0.29
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | v | 1 | 7.56 (6.42-7.76) | 16.89 | 0.30
+64 keys, 1 block, 16 ends, 1 row 256 times | s | 1 | 5.92 (5.18-8.17) | 15.13 | 0.30
+64 keys, 1 block, 16 ends, 1 row 256 times | r | 1 | 11.40 (10.44-11.75) | 61.83 | 0.29
+64 keys, 1 block, 16 ends, 1 row 256 times | b | 1 | 6.67 (5.59-7.06) | 15.99 | 0.90
+64 keys, 1 block, 16 ends, 1 row 256 times | w | 1 | 6.28 (5.24-6.89) | 16.03 | 0.90
+64 keys, 1 block, 16 ends, 1 row 256 times | v | 1 | 6.31 (5.56-6.88) | 15.15 | 0.30
+64 keys, 1 block, 16 ends, 256 misses | s | 1 | 2.41 (1.99-2.49) | 4.12 | 0.29
+64 keys, 1 block, 16 ends, 256 misses | r | 1 | 2.68 (2.42-2.82) | 5.52 | 0.29
+64 keys, 1 block, 16 ends, 256 misses | b | 1 | 1.52 (1.34-1.73) | 2.04 | 0.29
+64 keys, 1 block, 16 ends, 256 misses | w | 1 | 1.45 (1.34-1.54) | 2.06 | 0.29
+64 keys, 1 block, 16 ends, 256 misses | v | 1 | 2.21 (1.89-2.40) | 4.14 | 0.29
+256 keys, 2 blocks, 32 ends, 1 row | s | 1 | 4.85 (4.19-5.69) | 10.14 | 0.94
+256 keys, 2 blocks, 32 ends, 1 row | r | 1 | 23.39 (21.91-23.72) | 5.83 | 0.92
+256 keys, 2 blocks, 32 ends, 1 row | b | 1 | 23.00 (22.00-23.62) | 5.94 | 1.03
+256 keys, 2 blocks, 32 ends, 1 row | w | 1 | 23.26 (21.92-23.64) | 6.07 | 1.03
+256 keys, 2 blocks, 32 ends, 1 row | v | 1 | 5.25 (4.04-5.71) | 10.19 | 0.94
+256 keys, 2 blocks, 32 ends, 16 far apart | s | 1 | 11.76 (11.70-12.76) | 13.21 | 0.97
+256 keys, 2 blocks, 32 ends, 16 far apart | r | 1 | 38.13 (36.27-39.20) | 51.36 | 0.95
+256 keys, 2 blocks, 32 ends, 16 far apart | b | 1 | 40.94 (39.28-43.01) | 50.82 | 2.74
+256 keys, 2 blocks, 32 ends, 16 far apart | w | 1 | 41.16 (38.73-42.93) | 50.95 | 2.74
+256 keys, 2 blocks, 32 ends, 16 far apart | v | 1 | 10.90 (9.41-10.99) | 13.25 | 0.97
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | s | 1 | 152.81 (148.61-153.47) | 94.51 | 1.58
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | r | 1 | 285.72 (279.61-296.46) | 800.70 | 1.55
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | b | 1 | 197.80 (188.93-204.78) | 416.75 | 6.12
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | w | 1 | 186.83 (178.88-191.45) | 416.91 | 6.11
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | v | 1 | 155.12 (147.73-158.77) | 94.56 | 1.58
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | s | 1 | 117.37 (112.05-119.86) | 79.50 | 1.57
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | r | 1 | 287.44 (279.47-295.21) | 797.24 | 1.55
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | b | 1 | 309.46 (298.85-311.75) | 785.38 | 29.41
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | w | 1 | 280.34 (272.26-291.26) | 797.40 | 1.53
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | v | 1 | 114.43 (111.79-119.83) | 79.54 | 1.58
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | s | 1 | 152.65 (149.48-158.73) | 94.33 | 1.57
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | r | 1 | 284.05 (275.30-294.94) | 800.49 | 1.54
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | b | 1 | 279.47 (270.10-293.09) | 753.55 | 7.03
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | w | 1 | 276.51 (269.22-280.30) | 800.65 | 1.53
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | v | 1 | 150.82 (148.69-156.21) | 94.37 | 1.57
+256 keys, 2 blocks, 32 ends, 1 row 256 times | s | 1 | 84.80 (83.39-89.74) | 70.90 | 1.58
+256 keys, 2 blocks, 32 ends, 1 row 256 times | r | 1 | 287.88 (280.22-310.44) | 797.00 | 1.55
+256 keys, 2 blocks, 32 ends, 1 row 256 times | b | 1 | 91.73 (89.62-94.12) | 79.95 | 3.82
+256 keys, 2 blocks, 32 ends, 1 row 256 times | w | 1 | 94.18 (92.86-96.45) | 80.11 | 3.82
+256 keys, 2 blocks, 32 ends, 1 row 256 times | v | 1 | 76.56 (74.05-79.11) | 70.95 | 1.58
+256 keys, 2 blocks, 32 ends, 256 misses | s | 1 | 9.79 (8.17-9.93) | 23.19 | 1.55
+256 keys, 2 blocks, 32 ends, 256 misses | r | 1 | 28.08 (25.94-28.47) | 42.59 | 1.55
+256 keys, 2 blocks, 32 ends, 256 misses | b | 1 | 21.84 (20.30-22.86) | 9.88 | 1.54
+256 keys, 2 blocks, 32 ends, 256 misses | w | 1 | 21.75 (20.77-22.59) | 10.01 | 1.53
+256 keys, 2 blocks, 32 ends, 256 misses | v | 1 | 9.37 (8.52-9.73) | 23.23 | 1.55
+64 keys, 32 blocks, 512 ends, 1 row | s | 1 | 3.19 (2.93-3.77) | 6.33 | 0.35
+64 keys, 32 blocks, 512 ends, 1 row | r | 1 | 4.30 (4.21-4.85) | 4.11 | 0.42
+64 keys, 32 blocks, 512 ends, 1 row | b | 1 | 4.57 (4.05-4.92) | 4.04 | 0.40
+64 keys, 32 blocks, 512 ends, 1 row | w | 1 | 4.58 (4.45-5.18) | 4.47 | 0.40
+64 keys, 32 blocks, 512 ends, 1 row | v | 1 | 4.89 (4.38-5.28) | 4.54 | 0.40
+64 keys, 32 blocks, 512 ends, 16 far apart | s | 1 | 17.84 (16.96-18.77) | 14.78 | 0.36
+64 keys, 32 blocks, 512 ends, 16 far apart | r | 1 | 8.81 (7.94-9.41) | 18.39 | 0.43
+64 keys, 32 blocks, 512 ends, 16 far apart | b | 1 | 7.81 (6.92-8.33) | 10.59 | 1.40
+64 keys, 32 blocks, 512 ends, 16 far apart | w | 1 | 7.58 (6.99-8.15) | 11.02 | 1.40
+64 keys, 32 blocks, 512 ends, 16 far apart | v | 1 | 7.30 (6.74-8.44) | 11.08 | 1.40
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | s | 1 | 385.19 (376.30-398.08) | 146.58 | 0.52
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | r | 1 | 64.22 (63.83-65.99) | 253.97 | 0.57
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | b | 1 | 32.09 (31.39-33.57) | 57.65 | 1.60
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | w | 1 | 31.19 (30.59-32.24) | 58.10 | 1.60
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | v | 1 | 31.93 (31.22-32.15) | 58.17 | 1.60
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | s | 1 | 240.61 (236.68-243.54) | 100.87 | 0.52
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | r | 1 | 65.08 (62.07-65.89) | 253.35 | 0.56
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | b | 1 | 64.35 (63.32-67.64) | 117.83 | 15.96
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | w | 1 | 62.15 (61.29-65.38) | 253.80 | 0.48
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | v | 1 | 62.30 (61.06-66.08) | 253.87 | 0.47
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | s | 1 | 381.96 (377.88-393.98) | 143.52 | 0.52
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | r | 1 | 65.38 (63.06-67.13) | 253.52 | 0.57
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | b | 1 | 35.40 (34.42-37.53) | 79.17 | 1.89
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | w | 1 | 62.92 (61.95-65.79) | 253.98 | 0.48
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | v | 1 | 62.22 (61.72-65.65) | 254.04 | 0.48
+64 keys, 32 blocks, 512 ends, 1 row 256 times | s | 1 | 25.28 (23.80-26.81) | 29.23 | 0.51
+64 keys, 32 blocks, 512 ends, 1 row 256 times | r | 1 | 62.72 (61.10-65.79) | 253.15 | 0.57
+64 keys, 32 blocks, 512 ends, 1 row 256 times | b | 1 | 26.00 (24.45-27.27) | 35.50 | 1.20
+64 keys, 32 blocks, 512 ends, 1 row 256 times | w | 1 | 25.40 (24.15-26.71) | 35.96 | 1.20
+64 keys, 32 blocks, 512 ends, 1 row 256 times | v | 1 | 25.58 (24.26-27.53) | 36.02 | 1.20
+64 keys, 32 blocks, 512 ends, 256 misses | s | 1 | 16.51 (15.69-17.15) | 29.26 | 0.50
+64 keys, 32 blocks, 512 ends, 256 misses | r | 1 | 17.83 (16.91-18.76) | 114.06 | 0.57
+64 keys, 32 blocks, 512 ends, 256 misses | b | 1 | 4.85 (4.37-5.39) | 5.30 | 0.52
+64 keys, 32 blocks, 512 ends, 256 misses | w | 1 | 4.64 (4.37-5.26) | 5.73 | 0.48
+64 keys, 32 blocks, 512 ends, 256 misses | v | 1 | 5.01 (4.66-5.20) | 5.79 | 0.48
+64 keys, 4 blocks, 2^64 ends, 1 row | r | 1 | 3.80 (3.62-4.03) | 1.87 | 0.34
+64 keys, 4 blocks, 2^64 ends, 1 row | b | 1 | 3.57 (3.44-3.81) | 2.03 | 0.40
+64 keys, 4 blocks, 2^64 ends, 1 row | w | 1 | 3.58 (3.40-3.82) | 2.09 | 0.40
+64 keys, 4 blocks, 2^64 ends, 1 row | v | 1 | 4.35 (4.17-4.53) | 2.48 | 0.40
+64 keys, 4 blocks, 2^64 ends, 16 far apart | r | 1 | 17.08 (16.02-17.34) | 11.39 | 0.35
+64 keys, 4 blocks, 2^64 ends, 16 far apart | b | 1 | 15.60 (14.27-16.07) | 13.05 | 1.30
+64 keys, 4 blocks, 2^64 ends, 16 far apart | w | 1 | 14.87 (14.35-16.03) | 13.11 | 1.30
+64 keys, 4 blocks, 2^64 ends, 16 far apart | v | 1 | 15.26 (14.89-16.19) | 13.49 | 1.30
+64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss | r | 1 | 166.84 (165.76-175.62) | 183.65 | 0.50
+64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss | b | 1 | 106.43 (102.97-109.01) | 165.55 | 2.32
+64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss | w | 1 | 105.40 (104.74-110.24) | 165.63 | 2.31
+64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss | v | 1 | 108.60 (104.45-109.34) | 166.02 | 2.31
+64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss | r | 1 | 169.08 (165.93-172.67) | 183.10 | 0.50
+64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss | b | 1 | 180.07 (174.01-181.89) | 207.18 | 14.80
+64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss | w | 1 | 168.29 (164.21-172.22) | 183.19 | 0.49
+64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss | v | 1 | 167.70 (165.47-172.18) | 183.58 | 0.49
+64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0 | r | 1 | 168.38 (164.89-172.78) | 183.58 | 0.50
+64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0 | b | 1 | 115.98 (110.52-118.17) | 188.08 | 2.65
+64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0 | w | 1 | 165.97 (164.82-172.83) | 183.67 | 0.49
+64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0 | v | 1 | 167.77 (166.19-172.66) | 184.06 | 0.49
+64 keys, 4 blocks, 2^64 ends, 1 row 256 times | r | 1 | 168.20 (164.42-171.07) | 183.00 | 0.50
+64 keys, 4 blocks, 2^64 ends, 1 row 256 times | b | 1 | 95.89 (92.29-104.80) | 142.54 | 1.82
+64 keys, 4 blocks, 2^64 ends, 1 row 256 times | w | 1 | 93.38 (92.93-97.76) | 142.62 | 1.82
+64 keys, 4 blocks, 2^64 ends, 1 row 256 times | v | 1 | 95.22 (93.14-96.23) | 143.01 | 1.82
+64 keys, 4 blocks, 2^64 ends, 256 misses | r | 1 | 6.33 (5.77-6.65) | 16.71 | 0.50
+64 keys, 4 blocks, 2^64 ends, 256 misses | b | 1 | 3.22 (2.96-3.37) | 3.01 | 0.50
+64 keys, 4 blocks, 2^64 ends, 256 misses | w | 1 | 3.04 (3.01-3.58) | 3.07 | 0.49
+64 keys, 4 blocks, 2^64 ends, 256 misses | v | 1 | 4.17 (3.99-4.33) | 3.46 | 0.49
