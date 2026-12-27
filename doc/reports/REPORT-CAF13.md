@@ -71,7 +71,7 @@ For the second row each call says what it needed in the run one at a time, and w
 
 **Only a lack of memory may be repeated**, once and alone, and only if Agda had said nothing about the file. An unexplained kill isn't repeated, though calls wait for memory. This is stricter than CAF12's experiment, which took every signal 9 for a lack of memory. The review of CA25 pointed that out.
 
-**Ten cases on a small study** with the real script ([`cases.txt`](../../agda/caf13/recorded/cases.txt)) hold this: a wrong client, a client and a refusal killed by nobody known, a kill by the kernel, two large clients at once with and without a repeated run, the same with one of them wrong, and a cancelled job. The wrong one stays refused after the repeated run.
+**Eleven cases on a small study** with the real script ([`cases.txt`](../../agda/caf13/recorded/cases.txt)) hold this: a wrong client, a client and a refusal killed by nobody known, a kill by the kernel, two large clients at once with and without a repeated run, the same with one of them wrong, and a job that is cancelled, also while a call waits for memory. The wrong one stays refused after the repeated run.
 
 ## 6. Limits
 

@@ -22,6 +22,7 @@ import subprocess
 import sys
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
 from types import FrameType
 from typing import Final, Literal
@@ -66,9 +67,15 @@ class Places:
             f.write(json.dumps(held))
             return ok
 
-    def wait(self, need: int) -> None:
-        while not self.change(need):
+    def wait(self, need: int, stopped: Callable[[], bool]) -> None:
+        """Until the memory is reserved, or nobody wants it any more."""
+        while not stopped() and not self.change(need):
             time.sleep(0.05)
+
+
+def record(to: Path, facts: dict[str, object]) -> None:
+    with open(f"{to}.json", "x", encoding="utf-8") as f:
+        f.write(json.dumps(facts))
 
 
 def main() -> int:
@@ -95,8 +102,13 @@ def main() -> int:
     while True:
         came = time.time()
         if budget:
-            places.wait(need)
+            places.wait(need, lambda: cancelled)
         name = f"{time.time_ns()}-{os.getpid()}-{attempt}"      # the time too: the system uses a process number again within a job
+        if cancelled:                   # before there was anything to stop
+            places.change(0)
+            record(out / name, {"place": here, "file": file, "attempt": attempt, "came": came, "begin": time.time(), "end": time.time(), "cpu": 0.0, "code": 128 + signal.SIGTERM,
+                                "cause": "cancelled", "rss": 0, "group": 0, "live": 0, "heap": 0, "checked": 0, "said": ""})
+            return 128 + signal.SIGTERM
         group, stats = parent / name, out / f"{name}.rts"
         group.mkdir()
 
@@ -105,6 +117,8 @@ def main() -> int:
         begin = time.time()
         child = subprocess.Popen([env["CAF13_AGDA"], *args], env={k: v for k, v in env.items() if not k.startswith("CAF13_")} | {"GHCRTS": f"-t{stats} --machine-readable"},
                                  stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, preexec_fn=enter)
+        if cancelled:                   # the signal came while Agda was being started
+            child.terminate()
         if file and file == env["CAF13_KILL"] and attempt == 1:
             threading.Timer(0.3, child.kill).start()
         assert child.stdout is not None
@@ -122,11 +136,9 @@ def main() -> int:
         rts = dict(re.findall(r'\("(\w+)", "([^"]*)"\)', stats.read_text())) if stats.exists() else {}
         stats.unlink(missing_ok=True)
         code = child.returncode if child.returncode >= 0 else 128 - child.returncode
-        record = {"place": here, "file": file, "attempt": attempt, "came": came, "begin": begin, "end": end, "cpu": usage.ru_utime + usage.ru_stime,
+        record(out / name, {"place": here, "file": file, "attempt": attempt, "came": came, "begin": begin, "end": end, "cpu": usage.ru_utime + usage.ru_stime,
                   "code": code, "cause": why, "rss": usage.ru_maxrss // 1024, "group": high >> 20, "live": int(rts.get("max_live_bytes", 0)) >> 20,
-                  "heap": int(rts.get("max_mem_in_use_bytes", 0)) >> 20, "checked": len(CHECKING.findall(said)), "said": CHECKING.sub("", said)[-600:]}
-        with open(out / f"{name}.json", "x", encoding="utf-8") as f:
-            f.write(json.dumps(record))
+                  "heap": int(rts.get("max_mem_in_use_bytes", 0)) >> 20, "checked": len(CHECKING.findall(said)), "said": CHECKING.sub("", said)[-600:]})
         if not (budget and may_repeat(why, attempt, said)):
             sys.stdout.write(said)
             return code

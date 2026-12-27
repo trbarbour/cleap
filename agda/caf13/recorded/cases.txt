@@ -8,4 +8,5 @@ ok      two large clients at once: the kernel kills one: exit 1; 1 by memory; 0 
 ok      the same, and the killed one is repeated alone: exit 0; 1 by memory; 1 repeated
 ok      the same, and one of them is wrong: exit 1; 1 by memory; 1 repeated
 ok      the job is cancelled: exit -15; 1 by cancelled; 0 repeated
-10 of 10 as expected
+ok      the job is cancelled while a call waits for memory: it never starts: exit -15; 2 by cancelled; 0 repeated
+11 of 11 as expected

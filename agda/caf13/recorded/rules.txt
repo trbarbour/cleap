@@ -8,4 +8,5 @@ ok      signal 15, 0 kills by the kernel, cancelled: cancelled
 ok      signal 9, 1 kills by the kernel, cancelled: cancelled
 ok      signal 0, 0 kills by the kernel, cancelled: cancelled
 ok      only a first run that the kernel killed, and that had said nothing, is repeated
-10 of 10 as expected
+ok      a repeated run counts once, and a file that is checked twice counts twice
+11 of 11 as expected

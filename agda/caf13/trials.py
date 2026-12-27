@@ -134,13 +134,24 @@ def run(agda: str, tree: Path, part: str, memory: int = 0, budget: int = 0, need
                         stopped = True
                     time.sleep(0.05)
             seconds = time.time() - start
-            while list(pids(group)):    # after a cancelled job the shims may still be writing
+            while stopped and alive(p.pid):     # after a cancelled job the shims may still be writing
                 time.sleep(0.05)
-            time.sleep(0.2 if stopped else 0)
             calls = tuple(sorted((Call(**json.loads(f.read_text())) for f in out.glob("*.json")), key=lambda c: c.begin))
             return Job(p.returncode, seconds, peak >> 20, resident >> 20, (Path(d) / "said").read_text(encoding="utf-8", errors="replace"), calls)
     finally:
         group.rmdir()
+
+
+def alive(session: int) -> bool:
+    """Whether a process of this session still runs; one that has ended and waits for its parent doesn't."""
+    for d in Path("/proc").iterdir():
+        try:
+            state, _, _, its = (d / "stat").read_text().rsplit(")", 1)[1].split()[:4] if d.name.isdigit() else ("Z", "", "", "0")
+        except OSError:
+            continue
+        if state != "Z" and int(its) == session:
+            return True
+    return False
 
 
 def pids(group: Path) -> list[str]:
@@ -215,6 +226,8 @@ def rules() -> int:
     causes: tuple[shim.Cause, ...] = ("", "memory", "cancelled", "unknown")
     t.add("only a first run that the kernel killed, and that had said nothing, is repeated",
           [(c, n, o) for c in causes for n in (1, 2) for o in (plain, wrong) if shim.may_repeat(c, n, o)] == [("memory", 1, plain)])
+    calls = [Call("group-G", f, n, 0, 0, 0, 0, 0, "", 0, 0, 0, 0, 0, "") for f, n in (("a", 1), ("a", 2), ("b", 1), ("b", 1))]
+    t.add("a repeated run counts once, and a file that is checked twice counts twice", first_runs(calls) == {"a": 1, "b": 2}, str(first_runs(calls)))
     return t.end()
 
 
@@ -265,7 +278,7 @@ class Case:
 
 A, D, BAD = "clients/A1/Good.agda", "clients/D1/Good.agda", "test/refused/A1/Bad.agda"
 SLOW: Final = module("A1.Good", more=LARGE)         # four seconds, and about a gigabyte
-CASES: Final = (
+PLAIN_CASES: Final = (
     Case("the small study as it is", 0, "studies1: 1 sources; groups", {A: ((0, ""),), D: ((0, ""),), BAD: ((42, ""),)}),
     Case("a client is wrong", 1, "a client was not accepted", {A: ((42, ""),)}, {A: module("A1.Good", "2 + 2 ≡ 5")}),
     Case("a client is killed, nobody knows by whom", 1, "a client was not accepted", {A: ((137, "unknown"),)}, {A: SLOW}, kill=A),
@@ -276,6 +289,23 @@ CASES: Final = (
     Case("the same, and the killed one is repeated alone", 0, "studies1: 1 sources; groups", {}, {A: module("A1.Good", more=LARGE), D: module("D1.Good", more=LARGE)}, memory=1500, budget=1500),
     Case("the same, and one of them is wrong", 1, "a client was not accepted", {}, {A: module("A1.Good", "2 + 2 ≡ 5", LARGE), D: module("D1.Good", more=LARGE)}, memory=1500, budget=1500),
     Case("the job is cancelled", -15, "", {A: ((143, "cancelled"),)}, {A: module("A1.Good", more=LARGE.replace("16", "20"))}, cancel=lambda out: len(list(out.glob("*.json"))) >= 4),
+)
+
+
+def soon_after(records: int, seconds: float) -> Callable[[Path], bool]:
+    seen: list[float] = []
+
+    def ask(out: Path) -> bool:
+        if not seen and len(list(out.glob("*.json"))) >= records:
+            seen.append(time.time())
+        return bool(seen) and time.time() - seen[0] >= seconds
+    return ask
+
+
+CASES: Final = (*PLAIN_CASES,
+    # The version and the source have run. One client runs, and the other waits for its memory.
+    Case("the job is cancelled while a call waits for memory: it never starts", -15, "", {A: ((143, "cancelled"),), D: ((143, "cancelled"),)},
+         {A: module("A1.Good", more=LARGE), D: module("D1.Good", more=LARGE)}, budget=1000, cancel=soon_after(2, 1.5)),
 )
 
 
@@ -296,6 +326,8 @@ def cases(agda: str) -> int:
         causes = Counter(x.cause for x in job.calls if x.cause)
         if "at once" in c.name or "the same" in c.name:
             ok = ok and causes["memory"] >= 1 and set(causes) == {"memory"}
+        if "waits for memory: it" in c.name:
+            ok = ok and sorted(x.cpu > 0 for x in job.calls if x.cause) == [False, True]
         t.add(f"{c.name}: exit {c.code}; {', '.join(f'{n} by {w}' for w, n in causes.items()) or 'no kill'}; {sum(x.attempt > 1 for x in job.calls)} repeated", ok, f"exit {job.code}\n{ends}\n{job.said[-1500:]}")
     return t.end()
 
@@ -311,7 +343,7 @@ def sources(agda: str, d: Path) -> int:
         job = run(agda, Path(tmp), "studies1")
     write(d / "sources.jsonl", "sources", job)
     print(f"exit {job.code}, {job.seconds:.0f} s, peak {job.peak} MB")
-    return 0 if job.code == 0 and job.said.strip().endswith("ready") else 1
+    return 0 if job.code == 0 and "ready" in job.said.splitlines() else 1
 
 
 def job(agda: str, d: Path, part: str, log: Path, only: Sequence[str], serial: bool, memory: int, budget: int, needs: Path | None) -> int:
@@ -330,6 +362,10 @@ def job(agda: str, d: Path, part: str, log: Path, only: Sequence[str], serial: b
     return 0 if r.code == 0 else 1
 
 
+def first_runs(calls: Sequence[Call]) -> Counter[str]:
+    return Counter(c.file for c in calls if c.attempt == 1)
+
+
 def dealt(logs: Sequence[Path]) -> int:
     """Against the files of the study, read here and not by the script."""
     names = subprocess.run(["git", "ls-files", "agda/clients", "agda/test/refused"], cwd=HERE.parent.parent, capture_output=True, text=True, check=True).stdout.split()
@@ -338,7 +374,7 @@ def dealt(logs: Sequence[Path]) -> int:
     count: Counter[str] = Counter()
     for log in map(read, logs):
         mine = grouped(log.calls)
-        count += Counter({c.file: 1 for c in mine if c.attempt == 1})
+        count += first_runs(mine)
         print(f"{log.name}: exit {log.code}, {len({c.place for c in mine})} groups, {len(mine)} calls, each once: {len({(c.file, c.attempt) for c in mine}) == len(mine)}")
     missing, extra, twice = files - beside - count.keys(), count.keys() - (files - beside), {f for f, n in count.items() if n > 1}
     print(f"{len(files)} files: {len(beside)} beside the directories, which the job `modules` has; {len(files - beside)} in the three jobs; missing {sorted(missing)}, unknown {sorted(extra)}, twice {sorted(twice)}")
