@@ -1,0 +1,15 @@
+# Step CA29C. ../gate.py explains the kinds.
+driver	ca29c/Main.agda	--cubical-compatible	CA29C.Program as a program; what ca29c/run.py compares, counts and times
+library	ca29c/ca29c.agda-lib	name: cleap-agda-ca29c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29C/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA29C/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA29C/Reader.agda	--safe --cubical-compatible
+core-root	clients/CA29C/Told.agda	--safe --cubical-compatible
+core-root	clients/CA29C/Whole.agda	--safe --cubical-compatible
+support-root	clients/CA29C/Program.agda	--safe --cubical-compatible	reads requests and prints answers, the status, steps along names, conditions and their places; what ca29c/run.py compares, counts and times when compiled
+refused	test/refused/CA29C/DecisionLost.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29C/FourNamesEnough.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29C/OneAnswerTooMany.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29C/OpeningForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29C/SamePlaces.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
