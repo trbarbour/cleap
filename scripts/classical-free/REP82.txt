@@ -1,0 +1,3 @@
+# Step REP82 (doc/TASK-LEAN-AFTER-928.md): two lists from the pairs that are left of them without each field.
+Cleap/Bridge/REP82Pairs.lean
+Cleap/Tests/REP82Glue.lean
