@@ -1,0 +1,16 @@
+# Step M119 (doc/TASK-LEAN-AFTER-976.md): which divisions stay done after a deletion, outside the build. `run.sh` says how to use it.
+name = "M119Measure"
+defaultTargets = ["m119"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m119"
+root = "Measure"
