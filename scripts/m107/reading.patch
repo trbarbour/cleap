@@ -1,0 +1,19 @@
+diff --git a/Cleap/Bridge/M19Confirm.lean b/Cleap/Bridge/M19Confirm.lean
+index 3de69bdc..180a119c 100644
+--- a/Cleap/Bridge/M19Confirm.lean
++++ b/Cleap/Bridge/M19Confirm.lean
+@@ -1,4 +1,5 @@
+ import Cleap.Bridge.M14Find
++import Cleap.Bridge.M107Read
+ import Cleap.Bridge.M19Cert
+ import Cleap.Bridge.M48Read
+ import Cleap.Bridge.NegTableGen
+@@ -198,7 +199,7 @@ def runConfirm (ans : Term) (w? : Option Term) (nm : Name) : TermElabM Report :=
+     instantiateMVars w
+   if w.hasMVar || w.hasFVar then refuse m!"the evidence isn't fully determined: {w}"
+   let ok ← try checked r w catch e =>
+-    let some why ← readRefusal (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w) | throw e
++    let some why ← M107Read.deeper (readRefusal (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w)) | throw e
+     refuse m!"this evidence is refused: {why.text}\nOther evidence may exist"
+   let proof ← match r.point? with
+     | some (_, total) => mkAppM ``M19Cert.ExcludedBy.of #[ok, total]

@@ -1,0 +1,4 @@
+# Step REP87 (doc/TASK-LEAN-AFTER-928.md): fields that settle each other, do nine tests decide.
+Cleap/Bridge/REP87Programs.lean
+Cleap/Bridge/REP87Settle.lean
+Cleap/Tests/REP87Mutual.lean

@@ -1,0 +1,100 @@
+kernel	oneField	200	200	200	68148	7019
+meta, smart	oneField	200	200	200	208384	12599
+meta, plain	oneField	200	200	200	208298	13319
+kernel	bound	200	200	200	69606	7215
+meta, smart	bound	200	200	200	218868	12967
+meta, plain	bound	200	200	200	215921	13628
+kernel	matched	200	200	200	69655	7195
+meta, smart	matched	200	200	200	219080	12806
+meta, plain	matched	200	200	200	216152	13636
+kernel	twoCalls	200	200	200	69604	7123
+meta, smart	twoCalls	200	200	200	218873	12731
+meta, plain	twoCalls	200	200	200	215921	13517
+kernel	apart	200	200	200	69619	7274
+meta, smart	apart	200	200	200	218960	12843
+meta, plain	apart	200	200	200	215976	13733
+kernel	continued	200	0	200	77631	6605
+meta, smart	continued	200	0	200	199777	11891
+meta, plain	continued	200	0	200	209097	13339
+kernel	sameNumber	200	201	200	69809	7238
+meta, smart	sameNumber	200	200	200	219256	12830
+meta, plain	sameNumber	200	200	200	216292	13596
+kernel	sameTest	200	400	400	115347	12543
+meta, smart	sameTest	200	400	200	328168	20220
+meta, plain	sameTest	200	400	200	333408	21919
+kernel	wrapped	200	400	400	114347	12425
+meta, smart	wrapped	200	400	400	329367	20471
+meta, plain	wrapped	200	400	400	334706	21856
+kernel	provedTest	200	400	200	127538	13405
+meta, smart	provedTest	200	400	200	372077	23109
+meta, plain	provedTest	200	400	200	376102	24452
+kernel	underBinder	200	200	200	63691	6676
+meta, smart	underBinder	200	200	200	187608	11386
+meta, plain	underBinder	200	200	200	191946	12375
+kernel	unused	200	200	200	68181	6815
+meta, smart	unused	200	200	200	208513	12405
+meta, plain	unused	200	200	200	208411	13059
+kernel	branchArgument	200	200	200	69657	6953
+meta, smart	branchArgument	200	200	200	219112	12804
+meta, plain	branchArgument	200	200	200	216155	13544
+kernel	branchBound	200	200	200	69651	7055
+meta, smart	branchBound	200	200	200	219067	12709
+meta, plain	branchBound	200	200	200	216113	13452
+kernel	provedTest, by its theorem	200	200	200	69606	7270
+kernel	twoCalls, two theorems	200	400	400	139208	14364
+kernel	twoCalls, reducible	200	200	200	69604	7045
+meta, plain	twoCalls, reducible	200	200	200	215116	13421
+meta, plain	twoCalls, reducible, all open	200	200	200	205420	12704
+kernel	twoCalls, irreducible	200	200	200	69604	7340
+meta, plain	twoCalls, irreducible	200	stuck
+meta, plain	twoCalls, irreducible, all open	200	200	200	205423	12806
+kernel	oneField	400	400	400	135548	14982
+meta, smart	oneField	400	400	400	415065	25478
+meta, plain	oneField	400	400	400	414022	26989
+kernel	bound	400	400	400	138406	15388
+meta, smart	bound	400	400	400	435469	26088
+meta, plain	bound	400	400	400	428809	27609
+kernel	matched	400	400	400	138455	15274
+meta, smart	matched	400	400	400	435680	25853
+meta, plain	matched	400	400	400	429047	27363
+kernel	twoCalls	400	400	400	138404	15552
+meta, smart	twoCalls	400	400	400	435472	25764
+meta, plain	twoCalls	400	400	400	428808	27117
+kernel	apart	400	400	400	138419	15415
+meta, smart	apart	400	400	400	435555	26037
+meta, plain	apart	400	400	400	428873	27484
+kernel	continued	400	0	400	154431	12951
+meta, smart	continued	400	0	400	398325	24193
+meta, plain	continued	400	0	400	416381	27019
+kernel	sameNumber	400	401	400	138609	15922
+meta, smart	sameNumber	400	400	400	435874	26111
+meta, plain	sameNumber	400	400	400	429177	27484
+kernel	sameTest	400	800	800	229747	27237
+meta, smart	sameTest	400	800	400	652425	41550
+meta, plain	sameTest	400	800	400	661820	45133
+kernel	wrapped	400	800	800	227747	46119
+meta, smart	wrapped	400	800	800	654769	41849
+meta, plain	wrapped	400	800	800	664119	45196
+kernel	provedTest	400	800	400	254138	30946
+meta, smart	provedTest	400	800	400	739809	48196
+meta, plain	provedTest	400	800	400	746829	52828
+kernel	underBinder	400	400	400	124491	13953
+meta, smart	underBinder	400	400	400	370464	23096
+meta, plain	underBinder	400	400	400	377337	25597
+kernel	unused	400	400	400	135581	16008
+meta, smart	unused	400	400	400	415198	25713
+meta, plain	unused	400	400	400	414133	28061
+kernel	branchArgument	400	400	400	138457	15983
+meta, smart	branchArgument	400	400	400	435761	26807
+meta, plain	branchArgument	400	400	400	429088	27960
+kernel	branchBound	400	400	400	138451	15659
+meta, smart	branchBound	400	400	400	435716	27242
+meta, plain	branchBound	400	400	400	429059	37281
+kernel	provedTest, by its theorem	400	400	400	138406	28686
+kernel	twoCalls, two theorems	400	800	800	276808	31535
+kernel	twoCalls, reducible	400	400	400	138404	15776
+meta, plain	twoCalls, reducible	400	400	400	427210	27773
+meta, plain	twoCalls, reducible, all open	400	400	400	407916	25868
+kernel	twoCalls, irreducible	400	400	400	138404	15618
+meta, plain	twoCalls, irreducible	400	stuck
+meta, plain	twoCalls, irreducible, all open	400	400	400	407914	26157
