@@ -1,0 +1,16 @@
+compared: 234850 requests: the verdicts on 108885 pages, each compared with the slice as well, and 17080 right pages printed, by arithmetic and from the generated search
+  8540 questions: targets 0 to 7, bounds 0 to 6 and 0 to 3, every fuel up to one more than both, every start up to two past the last row, 0 to 3 rows
+  verdicts: 62104 ok, 17080 question, 664 long, 873 row, 10424 next, 8540 status, 660 short, 8540 more
+  right pages: 264 with more rows and cut, 400 with more rows and ended, 5108 with none and cut, 2768 with none and ended
+  without the label, 13255 pages for another question would pass
+  taking `cut` for more rows is wrong for 5508 questions, and taking a full page for more rows for 2131
+entered: rows checked
+request | verdict | entered
+vg 2000 2000 1000 1500 400 50 0 | ok | 51
+vg 2000 2000 1000 1500 0 50 0 | ok | 51
+vg 2000 2000 1000 1500 400 0 0 | ok | 1
+vo 2000 2000 1000 1500 400 50 300 | long | 0
+vd 2000 2000 1000 1500 400 50 48 | row | 50
+vm 2000 2000 1000 1500 400 50 0 | row | 1
+vh 2000 2000 1000 1500 400 50 0 | short | 50
+vn 2000 2000 1000 1500 400 50 0 | next | 50
