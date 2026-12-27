@@ -1,0 +1,9 @@
+# Step CA28D. ../gate.py explains the kinds.
+driver	ca28d/Main.agda	--cubical-compatible	CA28D.Program as a program; what ca28d/run.py compares, counts and times
+library	ca28d/ca28d.agda-lib	name: cleap-agda-ca28d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28D/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA28D/Fused.agda	--safe --cubical-compatible
+support-root	clients/CA28D/Program.agda	--safe --cubical-compatible	reads requests and prints, for a sequence of increases, the new ends, the kept paths, how many of both, the rows with a result or a longer route, the patched table and all paths in order, by the single pass and by CA26G's two, and two wrong accounts; what ca28d/run.py compares, counts and times when compiled
+refused	test/refused/CA28D/KeepsOld.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28D/OneAfterOther.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
