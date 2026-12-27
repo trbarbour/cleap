@@ -1,6 +1,21 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1017
+
+[Review](REVIEW-LEAN-AFTER-1017.md) · [Twelve additional briefs](TASK-LEAN-AFTER-1017.md#dispatch) · [Main at #1021](https://github.com/trbarbour/cleap/tree/6e98e1c3dd945540de99df884d82dddcf21c889b)
+
+**Start here.** #960, #1015 and #1017 landed. Preserve [Tim's M103 exceptions and M102 decision](DECISION-M103.md). The [four new reports](REVIEW-LEAN-AFTER-1017.md#evidence-and-status) and the 18 heads in the previous review were open at inspection. Batch #1031 proposes M105, M104, M97, REP78 and M100. Verify landing before using them. Claude integrates.
+
+**Eight independent starts.** Prioritise M127, M128, REP104 and REP105. M129–130 and REP106–107 can also start on #1021. M131–133 and REP108 have separate prerequisites. Preserve the [existing assignments](TASK-LEAN-AFTER-976.md) and local owners. M114 awaits M105. Keep the fixed seven-field interval at 6,396–6,438 on this base, with REP78 targeting 6,397 and REP89 targeting 6,398.
+
+- **Decision for Tim.** Recommend distinguishing an unfinished evidence check from a rejection with no readable reason. No public wording approved yet. Keep M107 adoption separate from its study. Preserve interrupts and M123's bounded fallback work.
+- **M115.** Keep M103. A composed fallback predicts 208 original proofs, six mixed pair requests and two tests. The two new timing misses have no waiver.
+- **M119.** Clear attempts. Test the row check alone. Compare any reused archive with a fresh run before adoption.
+- **REP96.** Only justified counts promise source equality. Waiting mass bounds the term. Preserve typed world, root, agreement and reader requirements.
+
 ## Current checkpoint after #976
+
+Historical snapshot. Use the checkpoint after #1017 for current dispatch.
 
 [Review](REVIEW-LEAN-AFTER-976.md) · [Twenty-two briefs](TASK-LEAN-AFTER-976.md#dispatch) · [Main at #1005](https://github.com/trbarbour/cleap/tree/d4b040b4e08da41f331411834f5893cb8300a5ec)
 
