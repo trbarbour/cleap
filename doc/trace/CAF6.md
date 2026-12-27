@@ -54,3 +54,15 @@ The integrator asked for more room, because about twenty Agda changes wait and a
 | A part that fails still fails the check | The script's end, whose loop runs each study outside any condition | With stubs for the parts: when `modules`, `studies4` or `clients` fails, the script ends with 1 and never says that it passed |
 
 The end of the script now goes through `STUDIES` instead of naming each part. A sixth job needs its name in `STUDIES`, `PARTS` and the matrix, and its function.
+
+## Six study jobs (27 December, a change of its own)
+
+CAF16 measured the five jobs (`doc/reports/REPORT-CAF16.md`, PR 1151). The slowest one took 1,256 seconds at the median once the study had 2,100 files, and up to 1,419 of the 1,800 allowed. The coordinator asked to have a sixth one ready for when the study passes about 2,400 files. It had 2,250 at `a285efb5`.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Stay clear of the limit of 30 minutes, which stays as it is | `STUDIES` in `agda/scripts/check.sh` has six parts, and so has the matrix in `ci.yml`. By CAF16's replay the slowest job then takes 992 seconds at the median instead of 1,104, on the runs of that day | The times of the change's own run |
+| What it costs in machines | One job more for each run with Agda changes, about 260 seconds of setup. GitHub ran at most 40 of our jobs at once | CAF16's replay of 76 runs, six jobs against five. The median run is 102 seconds shorter, and the slowest tenth takes 124 longer (1,711 instead of 1,587). A job waits 6 seconds longer for a machine on average. The other runs of those hours take 1 second longer on average |
+| Enough memory for four groups at once on a machine of 16 GB | The dealing | The four largest groups of one job come to at least 9.3 GB, in `studies4`, by CAF12's measurements. With five jobs it is 10.5 GB. Newer groups aren't measured |
+| The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | On the tree of `a285efb5`, with the script's own functions: 2,250 files, each once. CI's list without `studies6`: refused |
+| A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies6` or `clients` fails, the script ends with 1 and never says that it passed |
