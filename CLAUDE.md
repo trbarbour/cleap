@@ -3,10 +3,10 @@
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
 
-**Latest Lean assignments after #976** · [Review](doc/REVIEW-LEAN-AFTER-976.md)
-and [briefs](doc/TASK-LEAN-AFTER-976.md#dispatch) supersede earlier Lean lists
-below. Fourteen studies start independently from #1005. Eight wait for named
-landings. Check local owners first.
+**Latest Lean assignments after #1017** · [Review](doc/REVIEW-LEAN-AFTER-1017.md)
+and [additional briefs](doc/TASK-LEAN-AFTER-1017.md#dispatch). Eight studies start
+independently on #1021. Four wait for named landings. Preserve owners and
+[unfinished assignments](doc/TASK-LEAN-AFTER-976.md#dispatch).
 
 One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
