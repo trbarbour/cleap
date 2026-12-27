@@ -72,6 +72,11 @@ def showFound {n : Nat} {gs : List Con} : M92Joint.Found n gs → String × Stri
   | .sums (.told (.whole (.replied (.point y ..)))) => ("yes", toString y)
   | _ => ("open", "-")
 
+/-- "Nothing new follows": the only miss that needs no barrier (`unnamed_closed`). -/
+def closes {n : Nat} {gs : List Con} : M92Joint.Found n gs → Bool
+  | .sums (.told (.whole (.replied (.stopped .closed)))) => true
+  | _ => false
+
 /-- Microseconds, and thousands of heartbeats. -/
 @[noinline] def timed {α : Type} (f : Unit → α) : IO (α × Nat × Nat) := do
   let h0 ← IO.getNumHeartbeats
@@ -99,7 +104,8 @@ def finder (lim : M92Joint.Limits) (name : String) (n : Nat) (guards : Guards) :
   unless showFound r.2.found = showFound c.found do throw (.userError s!"{name}: another reply with the count")
   let s := M135Miss.spent lim c
   unless s.steps ≤ 2 * lim.pivots ∧ s.divisors ≤ lim.divisors ∧ s.rounds ≤ 2 * lim.rounds do throw (.userError s!"{name}: over a proved bound")
-  if c.found.answers == !c.barriers.isEmpty then throw (.userError s!"{name}: a miss without a barrier, or an answer with one")
+  if c.found.answers && !c.barriers.isEmpty then throw (.userError s!"{name}: an answer with a barrier")
+  if !c.found.answers && c.barriers.isEmpty && !closes c.found then throw (.userError s!"{name}: a miss without a barrier that isn't closed")
   IO.println (line name r.1 (some s) c.barriers t h (showFound c.found).2)
 
 def table (name : String) (n : Nat) (guards : Guards) : IO Unit := do

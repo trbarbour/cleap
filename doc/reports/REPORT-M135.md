@@ -31,6 +31,9 @@ are proposed for the new command. The proofs hold for any limits, so only the tw
 So it always comes to an end, whether today's search has an answer or not. The factor 2 can't simply be dropped: `M135Tests.over` has a miss with four steps where three are allowed. The finder forgets the steps before a refused table
 (found in step M104), so the second half may use them again. The bounds count steps, not time: a step costs more with more guards, more unknowns and longer numbers.
 
+**There are misses that no limit causes.** `13a = 2b + 17c + 21` has solutions, but in both halves nothing new follows, and no limit is named (`M135Tests.closes`). More budget doesn't help there. None of the 1,610 requests of section 4 is
+of this kind.
+
 `Barrier` has one name for each limit, and keeps what the finder knew: which table and how many bits it needed, or which divisor of which guard was left out. The reply that the command reads (`Found`) has less. When a table was refused, for
 example, it doesn't say that divisors were left out as well.
 
@@ -135,3 +138,6 @@ before a compiled finder is proposed, and that belongs to the second part.
 `lake build`, then `scripts/m135/run.sh DIR` (25 minutes on four cores). The last part takes times, so nothing else should run. The output is in `scripts/m135/recorded.txt`. `scripts/m135/records.tsv` has every request with the reply for
 each setting, or the limits in the way, and the work with the usual limits. `python3 scripts/m135/records.py read scripts/m135/records.tsv` counts them again. For the other settings it has no steps or times. The requests, points and
 derivations are made again from the seed.
+
+The number of rounds in `records.tsv` was counted once more after the run, because the first version left out the round in which a half ends (found in the review of PR 1163). In that second run every reply, limit, number of steps and
+divisors, point and derivation was the same. No rounds are quoted in this report.

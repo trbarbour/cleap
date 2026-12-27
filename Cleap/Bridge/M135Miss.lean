@@ -392,10 +392,20 @@ structure Spent where
 /-- The finder, which also counts its steps. -/
 def counted (n : Nat) (gs : List Con) (lim : Limits) : Result n gs Nat Unit := find n gs lim steps 0 ()
 
+/-- The rounds that a half began, from those it had left. The finder hands back `0` when the rounds ran out, and otherwise still counts the round in which it ended. -/
+def begun (allowed left : Nat) : Nat := allowed - (left - 1)
+
+/-- `k + 1` of `d + k + 1` rounds left: `d` rounds went by, and one more was begun. -/
+theorem begun_during (d k : Nat) : begun (d + k + 1) (k + 1) = d + 1 := by unfold begun; omega
+
+theorem begun_all (allowed : Nat) : begun allowed 0 = allowed := by unfold begun; omega
+
+theorem begun_le (allowed left : Nat) : begun allowed left ≤ allowed := Nat.sub_le ..
+
 def spent (lim : Limits) (r : Result n gs Nat Unit) : Spent := match r.second with
-  | none => ⟨r.first.ending.last.tables, lim.divisors - r.first.ending.divisors, lim.rounds - r.first.ending.rounds⟩
+  | none => ⟨r.first.ending.last.tables, lim.divisors - r.first.ending.divisors, begun lim.rounds r.first.ending.rounds⟩
   | some b => ⟨b.ending.last.tables, (lim.divisors - r.first.ending.divisors) + (lim.second.getD r.first.ending.divisors - b.ending.divisors),
-      (lim.rounds - r.first.ending.rounds) + (lim.rounds - b.ending.rounds)⟩
+      begun lim.rounds r.first.ending.rounds + begun lim.rounds b.ending.rounds⟩
 
 section Bounds
 
@@ -465,9 +475,8 @@ theorem spent_rounds : (spent lim (counted n gs lim)).rounds ≤ 2 * lim.rounds 
   unfold counted M92Joint.find
   dsimp only
   split
-  · exact Nat.le_trans (Nat.sub_le ..) (by omega)
-  · show (lim.rounds - _) + (lim.rounds - _) ≤ _
-    omega
+  · exact Nat.le_trans (begun_le ..) (by omega)
+  · exact Nat.le_trans (Nat.add_le_add (begun_le ..) (begun_le ..)) (by omega)
 
 end Bounds
 

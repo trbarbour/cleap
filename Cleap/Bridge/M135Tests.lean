@@ -75,12 +75,20 @@ theorem displaced_start : ask usual 2 (twos (10 ^ 309)) = (false, [.table (.star
 /-- **Neither search answers**, and both come to an end. -/
 theorem neither : (ask { usual with divisors := 3 } 3 (family 5 1)).1 = false ∧ today 3 (family 5 1) = none := by decide +kernel
 
+/-- **A miss that no limit caused**: `13a = 2b + 17c + 21`. It has solutions, such as `(3, 9, 0)`, but nothing new follows. No limit is named. -/
+theorem closes : ask usual 3 [([-13, 2, 17], 21), ([13, -2, -17], -21)] = (false, []) := by decide +kernel
+
 /-! ## The work -/
 
 /-- **A miss can make more steps than the limit allows**: four in place of three, after a refused table in the first half. So `spent_steps` needs a factor above 1. -/
 theorem over : let lim : M92Joint.Limits := { pivots := 3, facts := 6, caps := { table := 7 } }
     let c := system (SumFibre.numIx .nil) 0 (query 3 (family 5 1))
     (counted c.1 c.2 lim).found.answers = false ∧ (spent lim (counted c.1 c.2 lim)).steps = 4 := by decide +kernel
+
+/-- **The round in which a half ends counts.** Both halves are allowed one round here and begin it. With the usual limits each half begins two. -/
+theorem rounds_counted : let c := system (SumFibre.numIx .nil) 0 (query 2 nested)
+    let one : M92Joint.Limits := { usual with rounds := 1 }
+    (spent one (counted c.1 c.2 one)).rounds = 2 ∧ (spent usual (counted c.1 c.2 usual)).rounds = 4 := by decide +kernel
 
 /-- `c = 99,999`. The first finder of step M30 tried every divisor of `2c`. -/
 theorem hundred_thousand : Excl .nil (query 2 (twos 99999)) := M113Look.seek_excl (lim := usual) (by decide +kernel)
