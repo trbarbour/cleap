@@ -1,0 +1,8 @@
+live MB, the most that a collection found
+one row at 500,000 of 1,000,001, checked | 0.05
+the same, looked up in the arithmetic list | 28.75
+one row at 15 of 31, checked | 0.05
+the same, looked up in the arithmetic list of 31 | 0.05
+the same, looked up in the generated search | 0.23
+a reply of 100,001 rows from 900,000 on, only made | 3.25
+the same, made and checked | 8.63
