@@ -1,0 +1,21 @@
+budgets that are asked / calls of the pruned search
+query | first lost | longest announcement | limit from the heights | one by one | halving | halving, longest announcement
+late, 100 choices | from 52 | 101 | 102 | 53 / 462 | 8 / 49 | 8 / 49
+the same, the sum's list | from 51 | 101 | 102 | 52 / 456 | 8 / 48 | 8 / 48
+large, lost at once | from 1 | 20 | 80 | 2 / 17378 | 8 / 14728 | 6 / 12220
+large, never lost | never | 10 | 40 | 41 / 18086 | 1 / 379 | 1 / 379
+repeated keys, never lost | never | 20 | 60 | 61 / 20145 | 1 / 317 | 1 / 317
+lost at the limit | from 1 | 1 | 2 | 2 / 13 | 2 / 12 | 1 / 6
+
+compared: 3390 queries, 183060 requests; 8 malformed requests refused
+the solver's keys | evidence | never lost | first lost at 1 | at 2 | at 3 | at the longest announcement | at the limit from the heights
+all draws | none | 1308 | 1808 | 257 | 17 | 223 | 49
+all draws | all draws | 2620 | 552 | 203 | 15 | 187 | 45
+all draws | the sum's | 2860 | 318 | 197 | 15 | 181 | 45
+the sum's | none | 1322 | 1803 | 256 | 9 | 214 | 49
+the sum's | all draws | 2626 | 549 | 208 | 7 | 182 | 45
+the sum's | the sum's | 2860 | 321 | 202 | 7 | 176 | 45
+the sum's, one more in front | none | 1308 | 1808 | 257 | 17 | 223 | 49
+the sum's, one more in front | all draws | 2620 | 552 | 203 | 15 | 187 | 45
+the sum's, one more in front | the sum's | 2860 | 318 | 197 | 15 | 181 | 45
+with all draws as evidence, the sum's list and the list of all draws have another first loss in 17 queries, and with one key more in front in none

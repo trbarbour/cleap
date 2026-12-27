@@ -1,0 +1,10 @@
+measured on Intel(R) Xeon(R) Processor @ 2.10GHz: 30 requests, one warm-up and 7 rounds, every output compared, none stopped
+the start of the program is in each time; `the limit from the heights` shows it
+ms: median (range); allocated MB; largest live MB
+query | one by one | halving | halving, longest announcement | the limit from the heights | the longest announcement
+late, 100 choices | 140.7 (113.0 to 153.4); 105.2; 0.27 | 58.7 (47.2 to 68.9); 29.8; 0.27 | 59.8 (51.7 to 66.9); 31.0; 0.27 | 5.6 (4.3 to 6.6); 0.1; 0.07 | 12.2 (11.2 to 13.1); 1.3; 0.09
+the same, the sum's list | 116.8 (109.0 to 134.3); 92.4; 0.26 | 55.0 (50.7 to 60.8); 27.1; 0.27 | 58.7 (53.2 to 65.5); 28.3; 0.27 | 5.3 (5.0 to 7.0); 0.1; 0.07 | 12.3 (10.8 to 13.5); 1.3; 0.09
+large, lost at once | 50.2 (40.4 to 57.6); 65.5; 2.18 | 251.1 (229.9 to 381.9); 841.0; 2.26 | 334.5 (312.6 to 413.0); 1009.7; 2.24 | 5.2 (4.9 to 6.6); 0.1; 0.07 | 135.2 (119.2 to 153.5); 396.0; 0.11
+large, never lost | 142.6 (121.9 to 170.3); 414.2; 0.44 | 12.3 (10.2 to 14.1); 10.5; 0.43 | 22.7 (18.4 to 24.0); 38.4; 0.43 | 5.4 (5.1 to 6.0); 0.1; 0.05 | 18.6 (17.9 to 19.2); 28.0; 0.08
+repeated keys, never lost | 116.4 (97.3 to 136.0); 291.0; 0.34 | 11.0 (9.3 to 11.9); 5.4; 0.34 | 12.4 (10.5 to 13.3); 9.9; 0.34 | 5.0 (4.5 to 8.0); 0.2; 0.08 | 9.8 (9.5 to 10.4); 4.9; 0.34
+lost at the limit | 5.5 (4.7 to 8.4); 0.1; 0.07 | 5.1 (4.7 to 5.7); 0.1; 0.07 | 5.0 (4.3 to 5.6); 0.1; 0.07 | 4.9 (4.4 to 5.2); 0.1; 0.05 | 5.0 (4.2 to 5.4); 0.1; 0.05
