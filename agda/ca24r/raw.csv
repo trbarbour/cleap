@@ -1,0 +1,428 @@
+block,engine,fuel,round,milliseconds
+the first six are true,b,9,0,4.068862000167428
+no row wins,b,9,0,4.496088999985659
+the first six are true,b,3,0,3.881582999838429
+the first six are true,t,9,0,39.84593800032599
+no row wins,t,9,0,41.62649699992471
+every row wins,t,0,0,4.196975000013481
+no row wins,e,0,0,4.080473000158236
+two rows win,t,0,0,4.045904000122391
+two rows win,e,0,0,4.299328999877616
+no row wins,e,9,0,43.32318499973553
+the first six are true,t,3,0,6.763439000224025
+no row wins,e,3,0,6.803312000101869
+two rows win,b,0,0,4.564517999824602
+no row wins,e,6,0,8.614189999661903
+two rows win,e,6,0,8.77559199989264
+every row wins,e,11,0,185.35192899980757
+the first six are true,t,6,0,8.913828999993711
+every row wins,t,6,0,8.945675000177289
+no row wins,b,3,0,4.127684999730263
+two rows win,e,11,0,175.35042400004386
+every row wins,b,6,0,3.9552939997520298
+two rows win,b,9,0,3.979465999691456
+nothing,-,0,0,3.45297700005176
+two rows win,e,3,0,5.207768000218493
+every row wins,b,9,0,3.5379759997340443
+the first six are true,e,3,0,4.087157999947522
+two rows win,e,9,0,42.050160999679065
+every row wins,e,3,0,4.359094999927038
+no row wins,b,6,0,3.841715999897133
+the first six are true,e,11,0,168.4346980000555
+no row wins,t,0,0,4.310161999910633
+every row wins,b,3,0,3.6102379999647383
+every row wins,t,9,0,42.22400399976323
+the first six are true,b,0,0,3.8022530002308486
+every row wins,e,9,0,43.062318000011146
+two rows win,t,3,0,4.78884999984075
+no row wins,t,3,0,4.753770000206714
+the first six are true,e,0,0,3.837205999843718
+the first six are true,e,6,0,8.21726200001649
+no row wins,b,0,0,4.085218999989593
+every row wins,t,11,0,185.28265599979932
+two rows win,t,6,0,9.040077999998175
+two rows win,t,9,0,41.72607300006348
+every row wins,e,0,0,3.819320999809861
+every row wins,b,0,0,3.495013999781804
+the first six are true,e,9,0,39.46233200031202
+no row wins,e,11,0,179.31369299958533
+no row wins,b,11,0,4.175108000254113
+no row wins,t,6,0,8.676904999902035
+the first six are true,t,11,0,167.6688960001229
+the first six are true,b,11,0,4.013517000203137
+the first six are true,b,6,0,3.833458999906725
+every row wins,e,6,0,8.448601000054623
+every row wins,t,3,0,4.286149000108708
+the first six are true,t,0,0,3.6114970002927294
+two rows win,b,11,0,3.704327000377816
+two rows win,t,11,0,174.3653630001063
+two rows win,b,6,0,4.170882999915193
+no row wins,t,11,0,175.6135710002127
+two rows win,b,3,0,4.1769590002331825
+every row wins,b,11,0,3.8624200001322606
+every row wins,t,6,1,8.971970999937184
+two rows win,b,6,1,3.9032750000842498
+the first six are true,b,9,1,3.9126410001699696
+the first six are true,b,6,1,3.8932960001147876
+the first six are true,b,3,1,3.6786209998354025
+every row wins,e,3,1,4.041435000090132
+no row wins,e,0,1,3.647311000349873
+every row wins,e,6,1,8.540252999864606
+two rows win,e,0,1,3.7050209998596983
+the first six are true,t,9,1,39.11838000021817
+no row wins,e,11,1,182.0841239996298
+two rows win,b,0,1,4.62353200009602
+two rows win,t,9,1,41.432452999742964
+no row wins,b,9,1,4.27438400038227
+every row wins,e,11,1,184.47955200008437
+every row wins,b,6,1,4.02386599989768
+the first six are true,e,6,1,8.13842100023976
+every row wins,e,0,1,3.6160980002932774
+the first six are true,t,0,1,3.7235870004224125
+no row wins,b,11,1,3.546163000009983
+two rows win,t,6,1,8.33993600008398
+every row wins,b,0,1,3.8288779996946687
+the first six are true,t,3,1,4.244413999913377
+no row wins,t,0,1,4.111012000066694
+every row wins,t,11,1,183.76739099994666
+the first six are true,b,0,1,4.382564000025013
+no row wins,t,3,1,4.653416000110155
+two rows win,e,11,1,177.62928999991345
+two rows win,b,3,1,4.1714549997777794
+two rows win,t,0,1,3.958888999932242
+two rows win,e,3,1,4.482438000195543
+two rows win,e,6,1,8.55630000023666
+two rows win,b,9,1,3.899581999576185
+every row wins,b,11,1,3.802029999860679
+no row wins,b,6,1,3.832332999991195
+two rows win,t,3,1,4.408120999869425
+the first six are true,e,0,1,3.40585200001442
+no row wins,t,6,1,8.530929000244214
+two rows win,e,9,1,41.960295000080805
+the first six are true,e,11,1,169.4557870000608
+the first six are true,t,6,1,8.551757999612164
+the first six are true,t,11,1,167.95219300001918
+no row wins,b,0,1,4.10032499985391
+no row wins,t,11,1,175.87345500032825
+the first six are true,e,3,1,4.368493000129092
+every row wins,t,9,1,42.44690499990611
+every row wins,b,3,1,3.880165999817109
+every row wins,e,9,1,43.13991199978773
+no row wins,e,3,1,4.604635999839957
+no row wins,t,9,1,41.41357300022719
+the first six are true,e,9,1,40.02208400015661
+no row wins,e,6,1,8.681515000262152
+no row wins,e,9,1,41.506588000174816
+two rows win,t,11,1,174.41297100003794
+no row wins,b,3,1,4.0879859998312895
+every row wins,t,3,1,4.36066700012816
+every row wins,t,0,1,3.8067469999987225
+every row wins,b,9,1,3.786436999689613
+two rows win,b,11,1,3.7501870001506177
+nothing,-,0,1,3.343277000112721
+the first six are true,b,11,1,3.5311349997755315
+the first six are true,e,9,2,39.315835000252264
+the first six are true,b,9,2,3.801882000061596
+every row wins,b,3,2,3.5769420001088292
+every row wins,t,3,2,4.1269110001849185
+the first six are true,b,11,2,3.4444210000401654
+no row wins,t,6,2,8.534451999821613
+the first six are true,t,6,2,8.272628000213444
+every row wins,e,9,2,43.17910800000391
+the first six are true,t,0,2,4.127074999814795
+the first six are true,b,6,2,3.8171599999259342
+two rows win,b,11,2,3.769122999983665
+no row wins,e,3,2,4.312849999678292
+no row wins,e,0,2,3.81352699969284
+two rows win,t,6,2,8.587046999764425
+every row wins,e,11,2,189.20185299975856
+the first six are true,e,6,2,9.217026999976952
+every row wins,t,0,2,3.9665629997216456
+two rows win,e,6,2,8.438348999789014
+the first six are true,t,11,2,168.25161099995967
+no row wins,b,11,2,4.419734999828506
+two rows win,e,9,2,42.49369299986938
+no row wins,e,9,2,42.41110300017681
+two rows win,t,0,2,3.985529999681603
+nothing,-,0,2,3.358808000029967
+two rows win,e,3,2,4.215327000110847
+no row wins,e,11,2,176.23524999999063
+the first six are true,b,0,2,3.914550999979838
+no row wins,t,0,2,3.9912160000312724
+two rows win,t,11,2,173.0625179998242
+every row wins,e,0,2,3.8035500001569744
+every row wins,t,9,2,42.195644000003085
+every row wins,t,11,2,183.38023299975248
+the first six are true,t,3,2,4.730265000034706
+every row wins,b,11,2,3.866825999921275
+the first six are true,e,0,2,3.7184980001256918
+the first six are true,b,3,2,4.0591330002826
+the first six are true,t,9,2,38.887077999788744
+two rows win,b,3,2,4.174622999926214
+no row wins,b,9,2,3.9835779998611542
+every row wins,e,6,2,8.959851999861712
+no row wins,b,6,2,4.058068999711395
+every row wins,b,0,2,3.684374999920692
+no row wins,e,6,2,8.39803100006975
+two rows win,t,3,2,4.541902999790182
+no row wins,b,3,2,3.8953949997448944
+every row wins,e,3,2,4.155373999765288
+every row wins,t,6,2,8.723264999844105
+no row wins,t,11,2,175.79211100019165
+two rows win,b,9,2,4.125853999994433
+no row wins,t,9,2,42.43464400042285
+two rows win,e,11,2,176.65161300010368
+two rows win,b,0,2,4.052604999742471
+two rows win,b,6,2,3.762754000035784
+no row wins,t,3,2,4.170779999640217
+every row wins,b,6,2,3.532766999796877
+the first six are true,e,11,2,167.53101899985268
+no row wins,b,0,2,4.0908500000114145
+every row wins,b,9,2,3.7238210002215055
+two rows win,t,9,2,41.792214999986754
+two rows win,e,0,2,3.924940000160859
+the first six are true,e,3,2,4.337853999913932
+no row wins,b,0,3,3.663370000140276
+two rows win,e,6,3,8.247379999829718
+two rows win,e,3,3,4.464590999759821
+every row wins,t,6,3,8.291586999803258
+no row wins,t,6,3,8.304503000090335
+two rows win,t,6,3,8.523779999904946
+two rows win,b,0,3,3.944822999983444
+two rows win,e,9,3,42.197199999918666
+the first six are true,t,11,3,168.98663500023758
+every row wins,e,3,3,4.436310000073718
+the first six are true,e,9,3,39.51409100000092
+every row wins,b,0,3,3.8202699997782474
+the first six are true,b,9,3,3.605906999837316
+no row wins,e,0,3,3.542218999882607
+two rows win,t,3,3,4.374513000129809
+every row wins,t,11,3,186.3138749999962
+every row wins,b,11,3,4.768036000314169
+the first six are true,b,3,3,3.987169000083668
+the first six are true,e,11,3,169.4283090000681
+the first six are true,e,0,3,3.968482999880507
+two rows win,e,11,3,175.6334820001939
+no row wins,e,9,3,42.505948999860266
+every row wins,b,9,3,4.024673999992956
+the first six are true,b,0,3,3.819565999947372
+the first six are true,t,3,3,4.2348150000179885
+two rows win,b,3,3,3.9519419997304794
+no row wins,b,9,3,3.8835440000184462
+the first six are true,e,3,3,4.477293000036298
+the first six are true,b,6,3,3.7696880003750266
+every row wins,e,9,3,43.240485999831435
+two rows win,b,11,3,4.050438999911421
+no row wins,b,3,3,3.890868999860686
+every row wins,e,0,3,3.5280860001876135
+two rows win,b,6,3,3.5050719998253044
+the first six are true,t,6,3,8.090407000054256
+two rows win,t,9,3,41.68377199994211
+the first six are true,b,11,3,4.118447000109882
+nothing,-,0,3,3.7541609999607317
+no row wins,e,3,3,4.3812210001306084
+two rows win,t,11,3,176.03241300002992
+every row wins,e,11,3,186.55959299985625
+no row wins,b,6,3,4.180076000011468
+no row wins,t,11,3,174.03982299993004
+the first six are true,e,6,3,8.948188999966078
+two rows win,t,0,3,4.32044599983783
+every row wins,t,9,3,43.07993200018245
+no row wins,e,11,3,178.09453700010636
+two rows win,b,9,3,4.264039999725355
+every row wins,t,0,3,3.757962000236148
+every row wins,e,6,3,8.693182000115485
+every row wins,b,3,3,3.577599999971426
+the first six are true,t,0,3,3.7374520002231293
+every row wins,b,6,3,3.673260999676131
+no row wins,b,11,3,3.61577000012403
+two rows win,e,0,3,3.5996720002913207
+the first six are true,t,9,3,38.95566300025166
+no row wins,t,9,3,41.53629700022066
+no row wins,e,6,3,8.902329000193276
+every row wins,t,3,3,4.47146500027884
+no row wins,t,0,3,3.795128000092518
+no row wins,t,3,3,4.410436999933154
+no row wins,b,0,4,3.6045659999217605
+no row wins,e,3,4,4.269624000244221
+every row wins,b,6,4,3.475829999842972
+the first six are true,e,0,4,3.4742469997581793
+no row wins,e,9,4,42.08314499965127
+two rows win,b,0,4,4.094391999842628
+every row wins,b,9,4,3.676723999888054
+every row wins,t,3,4,4.2745470000227215
+every row wins,e,3,4,4.117601999951148
+every row wins,e,0,4,3.479548000086652
+the first six are true,t,9,4,38.690284000040265
+two rows win,t,3,4,4.869242999575363
+no row wins,b,3,4,3.8239770001382567
+every row wins,b,3,4,3.4070349997818994
+every row wins,t,11,4,182.8340769998249
+two rows win,b,3,4,3.9997499998207786
+two rows win,e,3,4,4.324803999679716
+no row wins,t,6,4,8.283616999960941
+no row wins,t,0,4,3.9960479998626397
+every row wins,t,9,4,41.977529999712715
+the first six are true,e,11,4,175.3849500000797
+no row wins,e,0,4,4.703473999597918
+every row wins,e,11,4,185.20084600004338
+the first six are true,b,6,4,4.175075999683031
+two rows win,b,9,4,3.793555999891396
+two rows win,b,11,4,3.6357760000100825
+every row wins,b,11,4,3.476116000001639
+every row wins,e,9,4,43.351252999855205
+the first six are true,t,11,4,169.56239899991488
+the first six are true,b,3,4,4.074166000009427
+no row wins,t,3,4,4.456066999864561
+no row wins,b,11,4,3.5558029999265273
+two rows win,e,11,4,175.59091399971294
+no row wins,t,11,4,175.56631500019648
+two rows win,t,9,4,42.72405300025639
+every row wins,t,0,4,3.9614659999642754
+two rows win,t,0,4,3.987792999851081
+the first six are true,b,0,4,3.6217970000507194
+no row wins,b,6,4,3.6897390000376618
+two rows win,t,11,4,173.6959240001852
+two rows win,b,6,4,4.409493000366638
+every row wins,e,6,4,8.6499389999517
+the first six are true,t,6,4,8.474162999846158
+no row wins,b,9,4,4.020072999992408
+nothing,-,0,4,3.695785000218166
+every row wins,t,6,4,8.875498000179505
+two rows win,e,6,4,9.223470000051748
+two rows win,t,6,4,8.989902999928745
+the first six are true,e,9,4,40.10362500002884
+the first six are true,e,6,4,8.514471000125923
+every row wins,b,0,4,3.837542999917787
+no row wins,t,9,4,41.06329000023834
+the first six are true,b,9,4,3.969575999690278
+the first six are true,t,0,4,3.8188180001270666
+the first six are true,e,3,4,4.181475999757822
+two rows win,e,9,4,41.78802100022949
+no row wins,e,6,4,8.920921000026283
+the first six are true,t,3,4,4.480913999941549
+the first six are true,b,11,4,3.6805700001423247
+two rows win,e,0,4,3.5013140000046405
+no row wins,e,11,4,176.47891099977642
+two rows win,b,9,5,4.147877999912453
+no row wins,e,0,5,3.9412850001099287
+the first six are true,t,0,5,3.80134699980772
+no row wins,e,6,5,8.416320999913296
+the first six are true,t,3,5,4.295597999771417
+two rows win,t,11,5,174.17933999968227
+the first six are true,t,6,5,8.702357999936794
+the first six are true,e,11,5,195.36950500014427
+two rows win,t,9,5,54.1491210001368
+two rows win,b,3,5,3.9846250001573935
+every row wins,e,0,5,3.5696630002348684
+no row wins,t,11,5,185.87892100003955
+no row wins,b,0,5,4.796265999630123
+the first six are true,e,6,5,7.92043499995998
+every row wins,b,3,5,3.968448000250646
+every row wins,e,9,5,43.00767299992003
+every row wins,e,6,5,8.972201000233326
+no row wins,t,6,5,8.520313000190072
+two rows win,b,0,5,4.223655999794573
+the first six are true,b,3,5,3.786479999689618
+no row wins,b,9,5,3.8666780001221923
+two rows win,e,3,5,4.31732800007012
+every row wins,b,6,5,3.644881000127498
+two rows win,b,6,5,3.930547999971168
+the first six are true,b,9,5,3.7485370003196294
+every row wins,b,0,5,3.7516439997489215
+every row wins,e,11,5,185.60953399992286
+no row wins,t,9,5,42.53482799958874
+no row wins,t,0,5,4.353092000201286
+every row wins,t,9,5,42.607326000052126
+the first six are true,e,3,5,4.604308000125457
+no row wins,b,11,5,3.985504999945988
+two rows win,e,9,5,43.04552999974476
+every row wins,b,11,5,4.101659000298241
+every row wins,t,3,5,4.368272999727196
+no row wins,e,11,5,179.8434500001349
+every row wins,t,0,5,3.984946999935346
+every row wins,e,3,5,4.338424999787094
+no row wins,e,3,5,4.37980000015159
+the first six are true,b,11,5,3.810993000115559
+every row wins,t,11,5,184.9808359997951
+two rows win,e,11,5,176.17113000005702
+no row wins,b,6,5,4.02667400021528
+two rows win,t,3,5,4.420093000135239
+two rows win,t,0,5,3.9748450003571634
+two rows win,t,6,5,9.085338000204501
+two rows win,b,11,5,4.012654000234761
+the first six are true,e,0,5,3.7178889997449005
+no row wins,e,9,5,42.324727999584866
+no row wins,t,3,5,4.741113999898516
+no row wins,b,3,5,3.9332900000772497
+the first six are true,b,6,5,3.8566079997508496
+nothing,-,0,5,3.6472950000643323
+every row wins,t,6,5,8.941448999848944
+the first six are true,t,9,5,39.85830800002077
+every row wins,b,9,5,3.9710480000394455
+two rows win,e,6,5,8.619362999979785
+the first six are true,e,9,5,39.47850300028222
+the first six are true,b,0,5,4.290198000035161
+the first six are true,t,11,5,168.69591500017123
+two rows win,e,0,5,4.2829040003198315
+the first six are true,t,3,6,4.414580000229762
+two rows win,b,6,6,3.8838030000079016
+the first six are true,e,6,6,7.9850309998619196
+every row wins,t,3,6,4.394268999931228
+two rows win,e,0,6,3.850522999982786
+the first six are true,b,3,6,3.87770699990142
+no row wins,e,0,6,3.9029189997563662
+every row wins,t,0,6,3.579355000056239
+every row wins,b,0,6,3.7926740001239523
+every row wins,b,9,6,3.5196399999222194
+two rows win,b,11,6,3.8814099998489837
+two rows win,e,6,6,8.620847999736725
+two rows win,b,0,6,3.9529700002276513
+the first six are true,t,0,6,3.737174999969284
+no row wins,t,6,6,8.357716999853437
+no row wins,t,3,6,4.496988000028068
+every row wins,e,0,6,3.5650939998959075
+no row wins,t,0,6,3.851088999908825
+the first six are true,t,9,6,38.46483600000283
+every row wins,b,11,6,3.8233990003391227
+no row wins,t,9,6,41.10550099994725
+two rows win,e,3,6,4.662087999804498
+two rows win,b,9,6,3.994594999767287
+every row wins,b,6,6,3.8883019997228985
+two rows win,t,9,6,41.36247899987211
+two rows win,t,3,6,4.9387600001864485
+the first six are true,b,9,6,4.042216000016197
+the first six are true,b,11,6,3.647350999926857
+no row wins,b,11,6,4.017900000235386
+no row wins,b,6,6,3.8868560000082653
+the first six are true,t,6,6,8.302292999815108
+every row wins,t,9,6,44.14045500016073
+no row wins,e,9,6,42.79696900039198
+every row wins,e,11,6,184.87996300018494
+no row wins,e,11,6,186.00427199999103
+every row wins,t,6,6,10.037836000265088
+every row wins,t,11,6,185.59017600000516
+no row wins,e,6,6,8.954871000241837
+every row wins,b,3,6,4.1552420002517465
+the first six are true,e,3,6,4.60779500008357
+the first six are true,b,0,6,4.0771330000097805
+the first six are true,b,6,6,3.8222779999159684
+the first six are true,e,0,6,3.7643159998879128
+two rows win,t,11,6,174.94531800002733
+nothing,-,0,6,3.8386599999284954
+no row wins,t,11,6,176.91975199977605
+every row wins,e,6,6,9.506196000074851
+two rows win,t,0,6,4.295267000088643
+no row wins,b,3,6,4.007439999895723
+two rows win,e,9,6,42.823749000035605
+no row wins,e,3,6,4.791525000200636
+no row wins,b,0,6,4.036440000163566
+the first six are true,e,11,6,173.57153700004346
+two rows win,b,3,6,4.272647000107099
+two rows win,e,11,6,177.28840900008436
+every row wins,e,3,6,4.542072000276676
+the first six are true,t,11,6,168.6024380001072
+the first six are true,e,9,6,40.54397299978518
+two rows win,t,6,6,8.937044000049355
+every row wins,e,9,6,44.19757200003005
+no row wins,b,9,6,4.13369399984731
