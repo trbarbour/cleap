@@ -1,0 +1,16 @@
+machine: Intel(R) Xeon(R) Processor @ 2.30GHz, 4 processors, Linux 6.18.44-fc-v5796; limits 60 s, heap 4g; one warm-up, then 7 rounds; GHC's flags: Agda's own and -rtsopts
+measured: 12 requests, 7 times each, every output compared; none stopped or skipped
+request | ms, collections included, median (range) | allocated MB
+100 rows, then 100: one by one | 0.0560 (0.0548-0.0581) | 0.18 (0.18-0.18)
+100 rows, then 100: at once | 0.0548 (0.0544-0.0599) | 0.18 (0.18-0.18)
+5,000 rows, then 5,000: one by one | 2.90 (2.85-2.96) | 8.72 (8.72-8.72)
+5,000 rows, then 5,000: at once | 3.00 (2.93-4.23) | 8.61 (8.61-8.61)
+1 row, then 1: one by one | 0.0043 (0.0040-0.0047) | 0.0152 (0.0152-0.0152)
+1 row, then 1: at once | 0.0038 (0.0035-0.0040) | 0.0146 (0.0146-0.0146)
+no rows, twice: one by one | 0.0036 (0.0034-0.0039) | 0.0136 (0.0136-0.0136)
+no rows, twice: at once | 0.0029 (0.0027-0.0032) | 0.0120 (0.0120-0.0120)
+100 rows, then 100, wrong at row 2: one by one | 0.0115 (0.0097-0.0134) | 0.0437 (0.0437-0.0437)
+100 rows, then 100, wrong at row 2: at once | 0.0155 (0.0144-0.0178) | 0.0839 (0.0839-0.0839)
+100 rows, then 100 for more fuel: one by one | 0.0317 (0.0297-0.0387) | 0.0932 (0.0932-0.0932)
+100 rows, then 100 for more fuel: at once | 0.0046 (0.0043-0.0056) | 0.0106 (0.0106-0.0106)
+start of a process, ms: 0.19 (0.15-0.37)
