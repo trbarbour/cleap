@@ -1,0 +1,11 @@
+# Step CA28F. ../gate.py explains the kinds.
+driver	ca28f/Main.agda	--cubical-compatible	CA28F.Program as a program; what ca28f/run.py compares, counts and times
+library	ca28f/ca28f.agda-lib	name: cleap-agda-ca28f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28F/Inspect.agda	--safe --cubical-compatible
+core-root	clients/CA28F/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA28F/Program.agda	--safe --cubical-compatible	reads requests and prints the bounds, the status, the counted blocks, the closed splits and the unused units; what ca28f/run.py compares, counts and times when compiled
+refused	test/refused/CA28F/BoundsEndSearch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28F/DecidedCharged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28F/SidesUnparted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28F/WidestIsBest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
