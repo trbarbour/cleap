@@ -1,0 +1,30 @@
+each search is opened at 100 and replayed; the start of a process takes 5 ms (5 to 5)
+stores | what is done | desk | median ms (least to most) | allocated MB | most live MB | symbols sent
+lists | 1 open | CA29K | 6 (5 to 7) | 1.3 | 0.13 | 11
+lists | 1 open | sums kept | 6 (5 to 6) | 1.3 | 0.13 | 11
+lists | 10 open | CA29K | 15 (11 to 17) | 20.2 | 0.56 | 110
+lists | 10 open | sums kept | 12 (9 to 13) | 12.0 | 0.57 | 110
+lists | 100 open | CA29K | 319 (308 to 493) | 1029.0 | 5.05 | 1190
+lists | 100 open | sums kept | 52 (39 to 53) | 118.5 | 5.05 | 1190
+lists | 300 open | CA29K | 2913 (2464 to 4278) | 8641.2 | 15.02 | 3790
+lists | 300 open | sums kept | 126 (120 to 169) | 355.6 | 15.00 | 3790
+lists | 1 open, and 1,000 pages of 1 | CA29K | 58 (43 to 70) | 108.5 | 0.29 | 10112
+lists | 1 open, and 1,000 pages of 1 | sums kept | 43 (42 to 64) | 108.8 | 0.29 | 10112
+lists | 10 open, and 1,000 pages of 1 | CA29K | 397 (285 to 455) | 911.6 | 0.79 | 10110
+lists | 10 open, and 1,000 pages of 1 | sums kept | 73 (50 to 79) | 120.0 | 0.79 | 10110
+lists | 100 open, and 1,000 pages of 1 | CA29K | 4629 (3241 to 5297) | 11109.9 | 5.36 | 11190
+lists | 100 open, and 1,000 pages of 1 | sums kept | 117 (101 to 159) | 242.4 | 5.36 | 11190
+compressed | 1 open | CA29K | 6 (5 to 7) | 1.3 | 0.13 | 11
+compressed | 1 open | sums kept | 6 (5 to 12) | 1.3 | 0.13 | 11
+compressed | 10 open | CA29K | 15 (12 to 21) | 20.4 | 0.58 | 110
+compressed | 10 open | sums kept | 11 (10 to 13) | 12.2 | 0.58 | 110
+compressed | 100 open | CA29K | 340 (303 to 481) | 1031.1 | 5.26 | 1190
+compressed | 100 open | sums kept | 51 (41 to 59) | 120.6 | 5.25 | 1190
+compressed | 300 open | CA29K | 2867 (2529 to 3360) | 8647.5 | 15.64 | 3790
+compressed | 300 open | sums kept | 161 (119 to 179) | 361.9 | 15.61 | 3790
+compressed | 1 open, and 1,000 pages of 1 | CA29K | 59 (41 to 64) | 108.9 | 0.30 | 10112
+compressed | 1 open, and 1,000 pages of 1 | sums kept | 58 (41 to 65) | 109.1 | 0.30 | 10112
+compressed | 10 open, and 1,000 pages of 1 | CA29K | 311 (281 to 455) | 912.0 | 0.82 | 10110
+compressed | 10 open, and 1,000 pages of 1 | sums kept | 69 (50 to 80) | 120.4 | 0.82 | 10110
+compressed | 100 open, and 1,000 pages of 1 | CA29K | 3365 (3221 to 4937) | 11112.2 | 5.58 | 11190
+compressed | 100 open, and 1,000 pages of 1 | sums kept | 111 (103 to 153) | 244.7 | 5.57 | 11190
