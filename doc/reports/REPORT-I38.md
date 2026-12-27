@@ -106,7 +106,7 @@ Then `whole.py`, three rounds for each scenario, the two ways taking turns at go
 
 ## 6. Proposed rollout
 
-**Tim approved both stages on 25 December 2026.** Stage 1 is in place as check CB4 of `doc/CHECKS.md`. Stage 2 waits for its ten comparisons.
+**Tim approved both stages on 25 December 2026.** Both are done, and CI builds without `-o` since: check CB4 of `doc/CHECKS.md`. The result of the canary is at the end of stage 2.
 
 Neither stage should start inside the measuring window of the batching pilot (PR 587), since both change the length of a landing.
 
@@ -123,6 +123,30 @@ I ran these steps once on the whole library: both kept 1,168 records and 3,160 f
 - A refusal or a failed replay fails the job. It never goes over to `-o` by itself.
 - The old way is a new run with the input set back, from a fresh checkout and freshly restored stores.
 - Five ordinary jobs and five early builds, with no difference, successful consumers, and at least 40 s less in the build step at the median, lead to the switch. Any mismatch stops it.
+
+**Result of the canary** (26 December). All ten pairs hold the same store by content, and every run is green. The build step's seconds:
+
+| Pair | Commit | Compiled | With `-o` | Without | Saved |
+| --- | --- | --- | --- | --- | --- |
+| ordinary 1 | landing #805 | 0 | 121 | 1 | 120 |
+| ordinary 2 | landing #908 | 49 | 309 | 150 | 159 |
+| ordinary 3 | #913 merged into `884cd9af` | 154 | 551 | 429 | 122 |
+| ordinary 4 | #898 merged into `884cd9af` | 20 | 200 | 133 | 67 |
+| ordinary 5 | #917 merged into `884cd9af` | 18 | 175 | 105 | 70 |
+| early 1 | `dbb1bf36`, from #850 and #857 | 213 | 802 | 572 | 230 |
+| early 2 | the same | 213 | 687 | 687 | 0 |
+| early 3 | the same | 213 | 761 | 571 | 190 |
+| early 4 | the same | 213 | 690 | 610 | 80 |
+| early 5 | the same | 213 | 614 | 680 | -66 |
+
+The median saving is 120 s for ordinary builds and 80 s for early ones. The canary asked for 40. Collecting, pruning and the replay cost about 2 s more than the pruner of `-o`, up to 6 s.
+
+How far this goes:
+
+- The twins ran on different machines. In the early builds, which compile for ten minutes, that difference is as large as the saving, so their median is a rough figure.
+- The five early pairs are one commit, so they repeat one comparison of content.
+- Ordinary pairs 3 to 5 are test merges of waiting changes, since too few Lean landings had a base whose store is saved. The twins of pair 1 started from different stores, and neither compiled anything.
+- One more run, on an older head of #884, was red with `-o`: it declared names that its base has too. #917 took its place.
 
 `audit-full.yml` runs weekly and keeps `-o`. A new Lean version changes the version marks or the keys, and the reader then refuses until someone has looked at it, as the pruner does now.
 

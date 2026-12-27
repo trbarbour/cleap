@@ -1,0 +1,5 @@
+clients/CA26H/Paged.agda
+clients/CA26H/Compared.agda
+clients/CA26H/Quota.agda
+clients/CA26H/Right.agda
+clients/CA26H/Controls.agda

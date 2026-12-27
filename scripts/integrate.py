@@ -1149,7 +1149,7 @@ class Queue:
                 if noted != s.events:
                     log(self.logpath, {"pr": n, "event": "blocked" if by else "unblocked", "by": by})
                     self.save(n, noted)
-                out.append(record.Waiting(n, s.ready.at, len(record.overtakes_of(s.events)), by))
+                out.append(record.Waiting(n, s.ready.at, len(record.overtakes_of(s.events)), by, is_docs_only(change_files(main, head))))
             except OBSERVATION_ERRORS as e:
                 log(self.logpath, {"pr": n, "event": "record", "error": str(e)[:300]})
                 out.append(record.Waiting(n, None))

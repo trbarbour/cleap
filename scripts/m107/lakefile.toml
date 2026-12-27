@@ -1,0 +1,20 @@
+# Step M107 (doc/TASK-LEAN-AFTER-928.md): copies of the command with each repair, outside the build. `run.sh` says how to use it.
+name = "M107Trial"
+defaultTargets = ["Trial"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Trial"
+srcDir = ".lake/trials"
+globs = ["Trial.+"]
+
+[[lean_lib]]
+name = "Cases"

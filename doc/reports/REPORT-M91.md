@@ -94,7 +94,7 @@ They use at most `propext` and `Quot.sound`.
 
 ## 7. Proposals
 
-- **P1, for unread inputs: skip the test for totality where the request writes all inputs as numbers.** This is the smallest coherent change. The command would evaluate `settled` instead of the generated reply, with `total_input` as the evidence and `settled_eq` for the claim about the user's own reply. Inputs of another form keep today's test. No type, table or rule changes. The confirmation of the whole reply must go through `settled_eq` as well. I haven't built that, and I tried only the request for any result. Its cost for small inputs has to be measured on the 216 client requests of step M81.
+- **P1, for unread inputs: skip the test for totality where the request writes all inputs as numbers.** *Adopted:* Tim agreed on 26 December 2026, and step M103 built it (`REPORT-M103.md`). This is the smallest coherent change. The command would evaluate `settled` instead of the generated reply, with `total_input` as the evidence and `settled_eq` for the claim about the user's own reply. Inputs of another form keep today's test. No type, table or rule changes. The confirmation of the whole reply must go through `settled_eq` as well. I haven't built that, and I tried only the request for any result. Its cost for small inputs has to be measured on the 216 client requests of step M81.
 - **P2, for inputs that a guard reads: all readers of section 5, or none.** The natural form is to hand `Supplied Γ` (environment, numbers and proof) from the request to each reader instead of `Env Γ`. That touches about 125 definitions and their theorems. I don't recommend it until real requests with inputs in the thousands turn up. A finder alone, outside the command, can use `found?` today.
 
 ## 8. Limits

@@ -1,6 +1,35 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1017
+
+[Review](REVIEW-LEAN-AFTER-1017.md) · [Twelve additional briefs](TASK-LEAN-AFTER-1017.md#dispatch) · [Main at #1021](https://github.com/trbarbour/cleap/tree/6e98e1c3dd945540de99df884d82dddcf21c889b)
+
+**Start here.** #960, #1015 and #1017 landed. Preserve [Tim's M103 exceptions and M102 decision](DECISION-M103.md). The [four new reports](REVIEW-LEAN-AFTER-1017.md#evidence-and-status) and the 18 heads in the previous review were open at inspection. Batch #1031 proposes M105, M104, M97, REP78 and M100. Verify landing before using them. Claude integrates.
+
+**Eight independent starts.** Prioritise M127, M128, REP104 and REP105. M129–130 and REP106–107 can also start on #1021. M131–133 and REP108 have separate prerequisites. Preserve the [existing assignments](TASK-LEAN-AFTER-976.md) and local owners. M114 awaits M105. Keep the fixed seven-field interval at 6,396–6,438 on this base, with REP78 targeting 6,397 and REP89 targeting 6,398.
+
+- **M116 approved by Tim.** Implement the [stopped-check diagnostic](REVIEW-LEAN-AFTER-1017.md#m116--what-a-failed-check-tells-the-user) in `#logic_neg_confirm` when a confirmed limit stops checking and no independent refusal is established. A failure to read a rejection reason alone does not qualify. Preserve acceptance, limits and interrupt propagation. M107 adoption and M123's bounded fallback remain separate.
+- **M115.** Keep M103. A composed fallback predicts 208 original proofs, six mixed pair requests and two tests. The two new timing misses have no waiver.
+- **M119.** Clear attempts. Test the row check alone. Compare any reused archive with a fresh run before adoption.
+- **REP96.** Only justified counts promise source equality. Waiting mass bounds the term. Preserve typed world, root, agreement and reader requirements.
+
+## Current checkpoint after #976
+
+Historical snapshot. Use the checkpoint after #1017 for current dispatch.
+
+[Review](REVIEW-LEAN-AFTER-976.md) · [Twenty-two briefs](TASK-LEAN-AFTER-976.md#dispatch) · [Main at #1005](https://github.com/trbarbour/cleap/tree/d4b040b4e08da41f331411834f5893cb8300a5ec)
+
+**Start here.** This supersedes earlier checkpoints and any outstanding request for an M103 timing decision. Tim [accepted M103 and both exceptions](https://github.com/trbarbour/cleap/pull/1015). Preserve the 100 ms reporting rule, M84 for compiled use and direct command measurements. Claude integrates both documents and implementation. Recheck [18 open report heads](REVIEW-LEAN-AFTER-976.md#evidence-and-status) and the batch record before relying on them.
+
+**Fourteen independent starts.** Prioritise M116, M117, M120, REP93, REP96 and REP97. M123–126 and REP100–103 wait for named landings. Keep M110, M113–115, REP89 and REP90 with existing owners. At this cut M114 needs M105 and M115 needs M103. M113, REP89 and REP90 have their named prerequisites.
+
+- **Command.** Prefer a bounded M107 numeral reader to raising depth. Resolve the original-term fallback and the 400-line timing miss before adoption. Keep M100's evidence search, M112's list baseline and M108–109 explanations on demand. M106's gcd-first policy remains experimental.
+- **Counting.** Require agreement with source, the correct world and starting place, adequate fuel and a final demand. REP91's protected client handles a fragment. Raw exactness can describe a truncated term.
+- **Orders.** Main has 6,396–6,438 for seven fields. REP78 raises the lower end to 6,397 at its head. REP89 targets 6,398. REP100 joins compatibility, gluing and restriction without assuming either extra occurs. REP83 rules out extending gluing to six. Keep the general four-field adaptive interval 17–57 and the two-field nine-probe conditions explicit.
+
 ## Current checkpoint after #928
+
+Historical snapshot. The checkpoint after #976 supersedes this section.
 
 [Review](REVIEW-LEAN-AFTER-928.md) · [Twenty-two briefs](TASK-LEAN-AFTER-928.md) · [Inspected main at #920](https://github.com/trbarbour/cleap/tree/aa683e364f5bcb4fb99c9f21cb377e7c0590e88b)
 
@@ -10,9 +39,13 @@
 
 **Fourteen independent starts.** Prioritise M106, M107, M109, REP81, REP82 and REP85. M113–115 and REP88–92 have named prerequisites. Preserve M97, M100, M104 and REP78, including local owners. Reserve exclusive timing slots.
 
-- **Decisions.** #808, #867 and #913 landed. Preserve Curie's Principle and [M48 option A](DECISION-M48.md). M82 records approval for simplicity. Flag M103's two timing exceptions to Tim before #960 lands. Do not infer a waiver from heartbeat counts. M98's depth change is a proposal. Hold M84 for compiled use on M102's evidence.
+- **Decisions.** #808, #867 and #913 landed. Preserve Curie's Principle and [M48 option A](DECISION-M48.md). M82 records approval for simplicity. [Tim accepted M103 and both timing exceptions](DECISION-M103.md). #960 may proceed through normal integration. Keep the 100 ms reporting rule. Retain M84 for compiled use and leave its remaining optimisations out of the command per M102. Measure future proposals in the actual command. M98's depth change is a proposal.
 - **Proofs.** Separate stored-table bounds from intermediate widths. Prefer M53 as a fresh comparison for streams. Preserve original refusal diagnostics before compaction. Generated counting still needs agreement and a correct world.
 - **Orders.** On main, seven-field fixed orders need 6,396–6,440 tests. Target 6,398–6,438 after the pending proofs are joined. REP74 needs the exact REP62 completeness premise. The [two-surplus argument](NOTE-TWO-SURPLUS-WORDS.md) concerns the next size and is unproved. Keep REP75's tree feedback separate from agreement-only testing. REP80's nine probes require a condition.
+
+## First user session
+
+[Getting started](GETTING-STARTED.md) · [Tutorial](TUTORIAL.md) · [Assessment and outlook](LEAN-OUTLOOK.md). Keep the M2 and M9 exercises aligned with the commands and their expected messages. For a first external pilot, measure what a user must change outside a small scheduling problem. This suggestion leaves current assignments and adoption decisions in place.
 
 ## Standing review instructions
 
