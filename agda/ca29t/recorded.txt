@@ -1,0 +1,22 @@
+three draws with 12 places each: the reply / what is looked at: places, keys, nodes, nodes
+decisions | the bill | every open key | one ordinary search | ordinary searches
+nothing decided | 36 / 39 | 36 / 39 | exhausted / 4393 | 36 / 71280
+first value of the first draw | 24 / 27 | 35 / 39 | exhausted / 338 | 24 / 4106
+values in the middle | 18 / 21 | 33 / 39 | exhausted / 742 | 18 / 6097
+each draw went on 6 times | 18 / 39 | 18 / 39 | exhausted / 1027 | 18 / 9829
+
+compared: 3837 sequences of one to three draws, with three shapes of keys and four guards; 230220 requests, and 6591 whole queries; 11 malformed requests refused
+keys | guard | sequences | the bill is higher than the least fuel | by at most | the count of open keys is higher | by at most
+all different | none | 3837 | 0 | 0 | 1053 | 4
+all different | only 0 goes on | 3837 | 1290 | 4 | 1992 | 5
+all different | 0 doesn't | 3837 | 537 | 4 | 1541 | 4
+all different | the first draw must have its largest value | 3837 | 849 | 4 | 1817 | 4
+those of the first draw | none | 3837 | 425 | 4 | 843 | 4
+those of the first draw | only 0 goes on | 3837 | 425 | 4 | 843 | 4
+those of the first draw | 0 doesn't | 3837 | 531 | 4 | 948 | 4
+those of the first draw | the first draw must have its largest value | 3837 | 495 | 4 | 913 | 4
+one place later | none | 3837 | 324 | 2 | 1065 | 3
+one place later | only 0 goes on | 3837 | 830 | 4 | 1380 | 5
+one place later | 0 doesn't | 3837 | 733 | 4 | 1449 | 4
+one place later | the first draw must have its largest value | 3837 | 566 | 4 | 1281 | 4
+in `wider`, the bill of x and y is the least fuel in all cases, and with the unused draw it is higher in 2535 of 6591

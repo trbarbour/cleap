@@ -1,0 +1,11 @@
+# Step CA29T. ../gate.py explains the kinds.
+driver	ca29t/Main.agda	--cubical-compatible	CA29T.Program as a program; what ca29t/run.py compares, counts and measures
+library	ca29t/ca29t.agda-lib	name: cleap-agda-ca29t; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29T/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29T/Draws.agda	--safe --cubical-compatible
+core-root	clients/CA29T/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA29T/Price.agda	--safe --cubical-compatible
+support-root	clients/CA29T/Program.agda	--safe --cubical-compatible	answers requests with the bill and ordinary searches; what ca29t/run.py compares when compiled
+refused	test/refused/CA29T/SharedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29T/StopsEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29T/UnusedDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
