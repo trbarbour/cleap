@@ -1,0 +1,18 @@
+live MB, sampled by many collections, not timed
+case | certified chain | proposal, quick | proposal, settled | Improved, quick | Improved, settled | Client, quick | Client, settled | ordinary
+small | 0.05 | 0.05 | 0.05 | 0.05 | 0.05 | 0.05 | 0.05 | 0.05
+nothing pays, cut | 0.10 | 0.09 | 0.09 | 0.09 | 0.12 | 0.09 | 0.12 | 0.12
+some answers, cut | 0.15 | 0.13 | 0.13 | 0.13 | 0.13 | 0.14 | 0.14 | 0.12
+some answers, ends | 0.15 | 0.13 | 0.13 | 0.13 | 0.13 | 0.14 | 0.14 | 0.13
+long, nothing pays | 0.32 | 0.20 | 0.20 | 0.20 | 0.44 | 0.20 | 0.44 | 0.46
+one draw decided | 0.05 | 0.09 | 0.09 | 0.09 | 0.09 | 0.05 | 0.09 | 0.08
+30 decisions, cut | 0.12 | 0.12 | 0.12 | 0.12 | 0.14 | 0.12 | 0.14 | 0.13
+a dependent draw |  | 0.08 | 0.10 | 0.08 | 0.10 | 0.08 | 0.10 | 0.11
+no package | 0.12 | 0.12 | 0.12 | 0.12 | 0.12 | 0.12 | 0.12 | 0.12
+the target drawn | 0.38 | 0.38 | 0.38 | 0.38 | 0.38 | 0.38 | 0.38 | 0.38
+case | certified, from the start | proposal, from the start | proposal, one more | Improved settled, one more | Client settled, one more | ordinary
+5 decisions | 0.11 | 0.11 | 0.12 | 0.13 | 0.13 | 4.72
+20 decisions | 0.12 | 0.11 | 0.12 | 0.13 | 0.13 | 6.55
+20 decisions, answers | 0.22 | 0.21 | 0.21 | 0.21 | 0.21 | 6.54
+40 decisions, long | 0.16 | 0.14 | 0.17 | 0.21 | 0.21 | 31.93
+5 decisions, no package | 2.33 | 2.33 | 2.33 | 2.33 | 2.33 | 2.33
