@@ -15,7 +15,7 @@ doc/TASK-LEAN-AFTER-928.md M113; doc/reports/REPORT-M113.md.
 * `stored_covered`: **every number of the tables' contract has at most `2 * d + 1` bits**, those of the first refused step included, in each run.
 * `alone`, `alone_find`: a round is refused if the look says no. What it still answers is step M92's.
 
-**Nothing here is trusted**, and no rule, table or command reads this module.
+**Nothing here is trusted.** Of the commands only `#logic_neg_find` runs it (step LU4).
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)

@@ -1,0 +1,53 @@
+
+weeks 1: 26 requests
+  show    18 yes   8 no   0 open   0 at a limit; ms: median   1633  95%   4563  most   4824  sum   63.5 s
+  find    18 yes   8 no   0 open   0 at a limit; ms: median    302  95%    344  most    353  sum    7.6 s
+      26 direct
+
+weeks 4: 26 requests
+  show    13 yes   1 no   0 open  12 at a limit; ms: median   5461  95%  16134  most  16317  sum  258.9 s
+  find    18 yes   8 no   0 open   0 at a limit; ms: median    310  95%    323  most    359  sum    7.6 s
+      26 direct
+
+weeks 60: 26 requests
+  show    18 yes   0 no   0 open   8 at a limit; ms: median   7064  95%  16364  most  16564  sum  245.9 s
+  find    18 yes   8 no   0 open   0 at a limit; ms: median    308  95%    349  most    406  sum    7.6 s
+      26 direct
+
+places: 299 requests; 34 others aren't closed terms
+  show    99 yes 155 no  45 open   0 at a limit; ms: median    135  95%   3069  most  16809  sum  168.7 s
+  find   100 yes 186 no  13 open   0 at a limit; ms: median     52  95%    465  most   5478  sum   42.5 s
+     200 direct
+      49 the equation of the requested value isn't one that the fast search reads
+      36 the query isn't a plain list of guards with a sum as its result
+       7 the request supplies its own answer
+       4 an input isn't defined
+       3 the request asks for every rule that applies
+
+hard: 20 requests
+  show     4 yes   8 no   4 open   4 at a limit; ms: median    447  95%    795  most   1186  sum    9.0 s
+  find     6 yes  12 no   0 open   2 at a limit; ms: median     84  95%    783  most    789  sum    3.1 s
+      18 direct
+       2 -
+    2c·a = 2c·b + c, c = 1: show no 444 ms, find no 45 ms (direct)
+    (2c+1)·a = 2c·b + c with a < c, c = 1: show no 107 ms, find no 37 ms (direct)
+    2c·a = 2c·b + c, c = 1000: show no 444 ms, find no 36 ms (direct)
+    (2c+1)·a = 2c·b + c with a < c, c = 1000: show open 479 ms, find no 91 ms (direct)
+    2c·a = 2c·b + c, c = 100000: show no 439 ms, find no 83 ms (direct)
+    (2c+1)·a = 2c·b + c with a < c, c = 100000: show open 471 ms, find no 93 ms (direct)
+    2c·a = 2c·b + c, c = 1000000: show no 450 ms, find no 85 ms (direct)
+    (2c+1)·a = 2c·b + c with a < c, c = 1000000: show open 475 ms, find no 90 ms (direct)
+    2c·a = 2c·b + c, c = 1000000000000000000000000000000: show no 462 ms, find no 88 ms (direct)
+    (2c+1)·a = 2c·b + c with a < c, c = 1000000000000000000000000000000: show open 486 ms, find no 95 ms (direct)
+    an input that no guard reads, 1000: show yes 55 ms, find yes 29 ms (direct)
+    an input that no guard reads, 1000000000000000000000000000000: show yes 54 ms, find yes 28 ms (direct)
+    an input that a guard reads, 300: show yes 127 ms, find yes 35 ms (direct)
+    a requested value, 300: show no 206 ms, find no 86 ms (direct)
+    an input that a guard reads, 3000: show yes 662 ms, find yes 36 ms (direct)
+    a requested value, 3000: show no 1186 ms, find no 500 ms (direct)
+    an input that a guard reads, 10000: show limit 444 ms, find yes 36 ms (direct)
+    a requested value, 10000: show limit 777 ms, find limit 789 ms (-)
+    an input that a guard reads, 1000000000000000000000000000000: show limit 440 ms, find yes 36 ms (direct)
+    a requested value, 1000000000000000000000000000000: show limit 795 ms, find limit 783 ms (-)
+
+wrong or lost: none

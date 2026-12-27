@@ -14,7 +14,7 @@ doc/TASK-LEAN-AFTER-928.md M113; doc/reports/REPORT-M113.md. Steps M57, M76 and 
 * `Guard.settle`, `Guard.bound`: the method. `metered_settle`, `metered_bound`: with `metered` it is step M57's.
 * `Below e P G G'`: on the tables that `P` allows, `G` does what `G'` does, or, where `e` holds, stops. `Below.settle`, `Below.bound`: then the whole method does too, and it ends with a table that `P` allows.
 
-**Nothing here is trusted**, and no rule, table or command reads this module.
+**Nothing here is trusted.** Of the commands only `#logic_neg_find` runs it (step LU4).
 -/
 
 namespace Cleap.Bridge.M113Guard

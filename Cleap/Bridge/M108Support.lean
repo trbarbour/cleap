@@ -13,7 +13,7 @@ apart from them whether the equation of the requested value is used.
 * `replace_guards`, `replace_value`: **the moved derivation is accepted for the new term**, with the same claim: every value, or the one value.
 * `replace_support`: and it has the same support.
 
-**A support is enough for this contradiction. It needn't be the only one, nor the smallest.** No rule, table or command reads this module.
+**A support is enough for this contradiction. It needn't be the only one, nor the smallest.** No rule or table reads this module. `#logic_neg_find` uses `trim` (step LU4).
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)

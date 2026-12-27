@@ -3,7 +3,7 @@ import Lean
 /-!
 # Cleap.Bridge.M132Fresh: one kernel check with a count of its own (step M132, an experiment)
 
-doc/TASK-LEAN-AFTER-1017.md M132; doc/reports/REPORT-M132.md. No command uses this. The kernel counts heartbeats for each thread and goes on counting from check to check (step M116). So a check here has a thread of its own. This module needs only Lean, so that `scripts/m132` can also run it as machine code.
+doc/TASK-LEAN-AFTER-1017.md M132; doc/reports/REPORT-M132.md. `#logic_neg_find` uses `checkAnew` (step LU4). The kernel counts heartbeats for each thread and goes on counting from check to check (step M116). So a check here has a thread of its own. This module needs only Lean, so that `scripts/m132` can also run it as machine code.
 -/
 
 open Lean
