@@ -1,0 +1,28 @@
+Reading:
+  together  216 requests, all   81.6 s, median   91 ms,   749.4 million heartbeats; more than 100 ms slower than together: none
+  record    216 requests, all   81.0 s, median   92 ms,   741.6 million heartbeats; more than 100 ms slower than together: 1: Bridge.M15Client.pinnedOff() 1 1738 -> 1918
+  carry     216 requests, all   81.5 s, median   92 ms,   744.0 million heartbeats; more than 100 ms slower than together: 1: Bridge.M15Client.pinnedOff() 1 1738 -> 1886
+  apart     216 requests, all  169.6 s, median  161 ms,  1424.3 million heartbeats; more than 100 ms slower than together: 87: Bridge.M21Client.priced(2, 3) 3 12263 -> 26334, Bridge.M13Client.halves() any 5615 -> 12234, Bridge.M15Client.pinnedBy(1) 1 3934 -> 9400, Bridge.M13Client.pinned() 1 4204 -> 9030, Bridge.M13Client.round3H() 5 3127 -> 6778, Bridge.M13Client.round3() any 3254 -> 6599
+The parts, one after another with their caches kept:
+  outcome      0.02 s,    0.13 million heartbeats; most: Bridge.R1Tests.qt6((2, 7)) (2, 8), 0.02
+  record       0.01 s,    0.04 million heartbeats; most: Bridge.M2Client.between(3, 1) any, 0.00
+  status      82.80 s,  682.23 million heartbeats; most: Bridge.M21Client.priced(2, 3) 3, 109.53
+  detail       2.41 s,   20.23 million heartbeats; most: Bridge.M8Client.sides(3, 2) 1, 2.81
+  cuts         5.43 s,   38.28 million heartbeats; most: Bridge.M12Client.crowded(30) any, 0.27
+  names        0.05 s,    0.18 million heartbeats; most: Bridge.M5Tests.two2(2, 2, 5) any, 0.00
+  round        0.01 s,    0.09 million heartbeats; most: Bridge.A4Tests.cs(0) any, 0.00
+  leftOut      5.21 s,   46.94 million heartbeats; most: Bridge.M9Client.nested(13, 12) any, 11.79
+  answer       1.19 s,    9.68 million heartbeats; most: Bridge.M11Client.three(100, 40) 80, 0.18
+  operands     0.10 s,    0.15 million heartbeats; most: Bridge.M2Client.between(3, 1) any, 0.00
+  decode       0.09 s,    0.19 million heartbeats; most: Bridge.M2Client.between(3, 1) any, 0.00
+  text         0.05 s,    0.09 million heartbeats; most: Bridge.M7Max.maxF(3, 3) 5, 0.00
+  status: a share of the reading of 2% to 100%, 67% at the median
+  cuts: a share of the reading of 0% to 93%, 25% at the median
+  detail: a share of the reading of 0% to 41%, 1% at the median
+The kernel:
+  one       213 requests, all   79.9 s, median  108 ms,   335.7 million heartbeats; more than 100 ms slower than one: none
+  parts     213 requests, all   80.5 s, median  107 ms,   336.0 million heartbeats; more than 100 ms slower than one: 2: Bridge.M13Client.pinned() 1 3476 -> 4224, Bridge.M15Client.pinnedBy(1) 1 6117 -> 6632
+The whole command:
+  today     216 requests, all  137.0 s, median  166 ms,  1118.0 million heartbeats; more than 100 ms slower than today: none
+  record    216 requests, all  137.2 s, median  169 ms,  1116.9 million heartbeats; more than 100 ms slower than today: 1: Bridge.M21Client.priced(2, 3) 3 18627 -> 19156
+  carry     216 requests, all  136.9 s, median  167 ms,  1119.1 million heartbeats; more than 100 ms slower than today: 1: Bridge.M21Client.priced(2, 3) 3 18627 -> 18825

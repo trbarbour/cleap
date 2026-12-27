@@ -59,7 +59,7 @@ def arms(t: dict[str, dict[str, tuple[float, int]]], base: str) -> None:
         times, beats = [x for x, _ in v.values()], [b for _, b in v.values()]
         lost = sorted(((v[k][0] - t[base][k][0], k) for k in v), reverse=True)
         print(f"  {name:9} {len(v)} requests, all {sum(times) / 1000:6.1f} s, median {median(times):4.0f} ms, {sum(beats) / 1e6:7.1f} million heartbeats; more than 100 ms slower than {base}: "
-              + (", ".join(f"{k} {t[base][k][0]:.0f} -> {v[k][0]:.0f}" for d, k in lost if d > 100) or "none"))
+              + (f"{sum(d > 100 for d, _ in lost)}: " + ", ".join(f"{k} {t[base][k][0]:.0f} -> {v[k][0]:.0f}" for d, k in lost[:6] if d > 100) if lost[0][0] > 100 else "none"))
 
 
 def summary(out: Path) -> None:
@@ -72,6 +72,11 @@ def summary(out: Path) -> None:
             v = t[name]
             top = max(v, key=lambda k: v[k][1])
             print(f"  {name:9} {sum(x for x, _ in v.values()) / 1000:7.2f} s, {sum(b for _, b in v.values()) / 1e6:7.2f} million heartbeats; most: {top}, {v[top][1] / 1e6:.2f}")
+        keys = t["status"].keys()
+        reading = {k: sum(t[name][k][1] for name in ("outcome", "record", "status", "detail", "cuts", "names", "round")) for k in keys}
+        for name in ("status", "cuts", "detail"):
+            share = sorted((t[name][k][1] / reading[k], k) for k in keys)
+            print(f"  {name}: a share of the reading of {share[0][0]:.0%} to {share[-1][0]:.0%}, {median(x for x, _ in share):.0%} at the median")
         print("The kernel:")
         arms(table(out / "read.tsv", "KERNEL"), "one")
     if (out / "command.tsv").exists():
