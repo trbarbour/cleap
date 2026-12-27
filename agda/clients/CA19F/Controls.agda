@@ -21,8 +21,9 @@ open import CA15E.Sound using (nodes)
 open import CA18B.Syntax using (at; up; _⊕_; same-term)
 import CA18B.Payment as Payment
 open import CA19F.Program
-open import CA19F.Package
-open import CA19F.Right
+open import CA19F.Client
+open import CA19F.Right hiding (answers-right; told-right; outcome-right)
+open import CA19F.ClientRight using (answers-right; told-right; outcome-right)
 open import CA19F.Queries
 
 private variable
