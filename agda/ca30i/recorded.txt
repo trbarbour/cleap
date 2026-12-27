@@ -1,0 +1,121 @@
+compared: 2400 requests: the first answers by the index handed down, by one made anew for each block, by CA29C's reader and by CA23G's, the status by the first and the last, the price of each block, and the steps along names
+  with a split: 1265
+  with an earlier decision: 1461
+  a name decided twice: 300
+  a split behind another one on the same name: 400
+  a name repeated in a block: 1496
+  cut: 815
+  no answer: 1230
+  fewer steps for the history if it is handed down: 575
+  as many: 1825
+noticed: the index of the first side of a split used on both, other answers at 212 requests
+refused: 5 malformed requests
+steps along names, by the definitions: plan | to write the history anew for each block | handed down | questions at the splits | questions and writes in the blocks
+one block of 2 names, 0 bits shared | 0 | 0 | 0 | 3
+one block of 32 names, 0 bits shared | 0 | 0 | 0 | 289
+8 blocks of 32 names in a chain, 0 bits shared | 83 | 40 | 14 | 2735
+8 blocks of 2 names in a chain, 0 bits shared | 83 | 40 | 14 | 116
+33 blocks of 2 names in a chain, 0 bits shared | 2459 | 320 | 129 | 658
+32 blocks of 2 names in a full tree, 0 bits shared | 384 | 208 | 74 | 448
+32 decisions, one block of 2 names, 0 bits shared | 134 | 134 | 0 | 22
+32 decisions, one block of the newest decided name, 0 bits shared | 127 | 127 | 0 | 7
+32 decisions, 8 blocks of 2 names in a chain, 0 bits shared | 1247 | 204 | 35 | 176
+32 decisions, 8 blocks of the newest decided name, 0 bits shared | 1191 | 197 | 35 | 56
+one block of 2 names, 64 bits shared | 0 | 0 | 0 | 195
+one block of 32 names, 64 bits shared | 0 | 0 | 0 | 4321
+8 blocks of 32 names in a chain, 64 bits shared | 2259 | 936 | 398 | 35567
+8 blocks of 2 names in a chain, 64 bits shared | 2259 | 936 | 398 | 2228
+33 blocks of 2 names in a chain, 64 bits shared | 38235 | 4416 | 2113 | 9170
+32 blocks of 2 names in a full tree, 64 bits shared | 10624 | 4304 | 1994 | 8640
+32 decisions, one block of 2 names, 64 bits shared | 2182 | 2182 | 0 | 278
+32 decisions, one block of the newest decided name, 64 bits shared | 2175 | 2175 | 0 | 71
+32 decisions, 8 blocks of 2 names in a chain, 64 bits shared | 19871 | 3148 | 483 | 2224
+32 decisions, 8 blocks of the newest decided name, 64 bits shared | 19815 | 3141 | 483 | 568
+33 blocks of 2 names in a chain, 64 bits shared, one answer wanted | 38235 | 4416 | 2113 | 9170
+what one request enters: steps that compare two names (Kics.Runtime.sameID), steps along a label (CA11C.Compressed.meet), steps that copy a part of one (its common), writes (its put), nodes of the history seen by
+a block (CA30I.Known.retyped), solver starts (CA15A.Solve.store). Engines: k handed down, a anew for each block, i price by the list and conditions by an index, l the list for both
+case, engine | sameID | label | copy | put | nodes | solver
+one block of 2 names, 0 bits shared, k | 0 | 1 | 0 | 1 | 1 | 1
+one block of 2 names, 0 bits shared, a | 0 | 1 | 0 | 1 | 1 | 1
+one block of 2 names, 0 bits shared, i | 1 | 1 | 0 | 1 | 0 | 1
+one block of 2 names, 0 bits shared, l | 2 | 0 | 0 | 0 | 0 | 1
+one block of 32 names, 0 bits shared, k | 0 | 227 | 15 | 99 | 1 | 1
+one block of 32 names, 0 bits shared, a | 0 | 227 | 15 | 99 | 1 | 1
+one block of 32 names, 0 bits shared, i | 912 | 227 | 15 | 99 | 0 | 1
+one block of 32 names, 0 bits shared, l | 1824 | 0 | 0 | 0 | 0 | 1
+8 blocks of 32 names in a chain, 0 bits shared, k | 0 | 2306 | 107 | 897 | 62 | 8
+8 blocks of 32 names in a chain, 0 bits shared, a | 117 | 2320 | 122 | 931 | 62 | 8
+8 blocks of 32 names in a chain, 0 bits shared, i | 9688 | 2320 | 122 | 931 | 0 | 8
+8 blocks of 32 names in a chain, 0 bits shared, l | 19259 | 0 | 0 | 0 | 0 | 8
+8 blocks of 2 names in a chain, 0 bits shared, k | 0 | 97 | 11 | 36 | 38 | 8
+8 blocks of 2 names in a chain, 0 bits shared, a | 117 | 109 | 24 | 68 | 38 | 8
+8 blocks of 2 names in a chain, 0 bits shared, i | 253 | 109 | 24 | 68 | 0 | 8
+8 blocks of 2 names in a chain, 0 bits shared, l | 389 | 0 | 0 | 0 | 0 | 8
+33 blocks of 2 names in a chain, 0 bits shared, k | 0 | 647 | 27 | 225 | 259 | 33
+33 blocks of 2 names in a chain, 0 bits shared, a | 10752 | 1643 | 195 | 1381 | 259 | 33
+33 blocks of 2 names in a chain, 0 bits shared, i | 12922 | 1643 | 195 | 1381 | 0 | 33
+33 blocks of 2 names in a chain, 0 bits shared, l | 15092 | 0 | 0 | 0 | 0 | 33
+32 blocks of 2 names in a full tree, 0 bits shared, k | 0 | 414 | 28 | 150 | 160 | 32
+32 blocks of 2 names in a full tree, 0 bits shared, a | 480 | 448 | 96 | 288 | 160 | 32
+32 blocks of 2 names in a full tree, 0 bits shared, i | 1056 | 448 | 96 | 288 | 0 | 32
+32 blocks of 2 names in a full tree, 0 bits shared, l | 1632 | 0 | 0 | 0 | 0 | 32
+32 decisions, one block of 2 names, 0 bits shared, k | 0 | 91 | 7 | 82 | 9 | 1
+32 decisions, one block of 2 names, 0 bits shared, a | 0 | 91 | 7 | 82 | 9 | 1
+32 decisions, one block of 2 names, 0 bits shared, i | 122 | 91 | 7 | 82 | 0 | 1
+32 decisions, one block of 2 names, 0 bits shared, l | 244 | 0 | 0 | 0 | 0 | 1
+32 decisions, one block of the newest decided name, 0 bits shared, k | 0 | 64 | 5 | 58 | 6 | 1
+32 decisions, one block of the newest decided name, 0 bits shared, a | 0 | 64 | 5 | 58 | 6 | 1
+32 decisions, one block of the newest decided name, 0 bits shared, i | 7 | 64 | 5 | 58 | 0 | 1
+32 decisions, one block of the newest decided name, 0 bits shared, l | 14 | 0 | 0 | 0 | 0 | 1
+32 decisions, 8 blocks of 2 names in a chain, 0 bits shared, k | 0 | 277 | 14 | 163 | 72 | 8
+32 decisions, 8 blocks of 2 names in a chain, 0 bits shared, a | 2259 | 821 | 56 | 749 | 72 | 8
+32 decisions, 8 blocks of 2 names in a chain, 0 bits shared, i | 3363 | 821 | 56 | 749 | 0 | 8
+32 decisions, 8 blocks of 2 names in a chain, 0 bits shared, l | 4467 | 0 | 0 | 0 | 0 | 8
+32 decisions, 8 blocks of the newest decided name, 0 bits shared, k | 0 | 237 | 9 | 155 | 48 | 8
+32 decisions, 8 blocks of the newest decided name, 0 bits shared, a | 2259 | 587 | 40 | 539 | 48 | 8
+32 decisions, 8 blocks of the newest decided name, 0 bits shared, i | 2390 | 587 | 40 | 539 | 0 | 8
+32 decisions, 8 blocks of the newest decided name, 0 bits shared, l | 2521 | 0 | 0 | 0 | 0 | 8
+one block of 2 names, 64 bits shared, k | 0 | 65 | 0 | 1 | 1 | 1
+one block of 2 names, 64 bits shared, a | 0 | 65 | 0 | 1 | 1 | 1
+one block of 2 names, 64 bits shared, i | 65 | 65 | 0 | 1 | 0 | 1
+one block of 2 names, 64 bits shared, l | 130 | 0 | 0 | 0 | 0 | 1
+one block of 32 names, 64 bits shared, k | 0 | 4131 | 79 | 99 | 1 | 1
+one block of 32 names, 64 bits shared, a | 0 | 4131 | 79 | 99 | 1 | 1
+one block of 32 names, 64 bits shared, i | 32656 | 4131 | 79 | 99 | 0 | 1
+one block of 32 names, 64 bits shared, l | 65312 | 0 | 0 | 0 | 0 | 1
+8 blocks of 32 names in a chain, 64 bits shared, k | 0 | 35714 | 299 | 897 | 62 | 8
+8 blocks of 32 names in a chain, 64 bits shared, a | 5045 | 36304 | 634 | 931 | 62 | 8
+8 blocks of 32 names in a chain, 64 bits shared, i | 340248 | 36304 | 634 | 931 | 0 | 8
+8 blocks of 32 names in a chain, 64 bits shared, l | 675451 | 0 | 0 | 0 | 0 | 8
+8 blocks of 2 names in a chain, 64 bits shared, k | 0 | 2785 | 203 | 36 | 38 | 8
+8 blocks of 2 names in a chain, 64 bits shared, a | 5045 | 3373 | 536 | 68 | 38 | 8
+8 blocks of 2 names in a chain, 64 bits shared, i | 10173 | 3373 | 536 | 68 | 0 | 8
+8 blocks of 2 names in a chain, 64 bits shared, l | 15301 | 0 | 0 | 0 | 0 | 8
+33 blocks of 2 names in a chain, 64 bits shared, k | 0 | 12935 | 219 | 225 | 259 | 33
+33 blocks of 2 names in a chain, 64 bits shared, a | 391680 | 41707 | 2307 | 1381 | 259 | 33
+33 blocks of 2 names in a chain, 64 bits shared, i | 467642 | 41707 | 2307 | 1381 | 0 | 33
+33 blocks of 2 names in a chain, 64 bits shared, l | 543604 | 0 | 0 | 0 | 0 | 33
+32 blocks of 2 names in a full tree, 64 bits shared, k | 0 | 12318 | 284 | 150 | 160 | 32
+32 blocks of 2 names in a full tree, 64 bits shared, a | 20960 | 14784 | 2144 | 288 | 160 | 32
+32 blocks of 2 names in a full tree, 64 bits shared, i | 44064 | 14784 | 2144 | 288 | 0 | 32
+32 blocks of 2 names in a full tree, 64 bits shared, l | 67168 | 0 | 0 | 0 | 0 | 32
+32 decisions, one block of 2 names, 64 bits shared, k | 0 | 2267 | 71 | 82 | 9 | 1
+32 decisions, one block of 2 names, 64 bits shared, a | 0 | 2267 | 71 | 82 | 9 | 1
+32 decisions, one block of 2 names, 64 bits shared, i | 4282 | 2267 | 71 | 82 | 0 | 1
+32 decisions, one block of 2 names, 64 bits shared, l | 8564 | 0 | 0 | 0 | 0 | 1
+32 decisions, one block of the newest decided name, 64 bits shared, k | 0 | 2112 | 69 | 58 | 6 | 1
+32 decisions, one block of the newest decided name, 64 bits shared, a | 0 | 2112 | 69 | 58 | 6 | 1
+32 decisions, one block of the newest decided name, 64 bits shared, i | 71 | 2112 | 69 | 58 | 0 | 1
+32 decisions, one block of the newest decided name, 64 bits shared, l | 142 | 0 | 0 | 0 | 0 | 1
+32 decisions, 8 blocks of 2 names in a chain, 64 bits shared, k | 0 | 5141 | 78 | 163 | 72 | 8
+32 decisions, 8 blocks of 2 names in a chain, 64 bits shared, a | 78867 | 20469 | 568 | 749 | 72 | 8
+32 decisions, 8 blocks of 2 names in a chain, 64 bits shared, i | 117731 | 20469 | 568 | 749 | 0 | 8
+32 decisions, 8 blocks of 2 names in a chain, 64 bits shared, l | 156595 | 0 | 0 | 0 | 0 | 8
+32 decisions, 8 blocks of the newest decided name, 64 bits shared, k | 0 | 4077 | 73 | 155 | 48 | 8
+32 decisions, 8 blocks of the newest decided name, 64 bits shared, a | 78867 | 19211 | 552 | 539 | 48 | 8
+32 decisions, 8 blocks of the newest decided name, 64 bits shared, i | 81750 | 19211 | 552 | 539 | 0 | 8
+32 decisions, 8 blocks of the newest decided name, 64 bits shared, l | 84633 | 0 | 0 | 0 | 0 | 8
+33 blocks of 2 names in a chain, 64 bits shared, one answer wanted, k | 0 | 196 | 65 | 2 | 1 | 1
+33 blocks of 2 names in a chain, 64 bits shared, one answer wanted, a | 0 | 196 | 65 | 2 | 1 | 1
+33 blocks of 2 names in a chain, 64 bits shared, one answer wanted, i | 196 | 196 | 65 | 2 | 0 | 1
+33 blocks of 2 names in a chain, 64 bits shared, one answer wanted, l | 392 | 0 | 0 | 0 | 0 | 1
