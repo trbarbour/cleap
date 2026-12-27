@@ -1,0 +1,10 @@
+# Step CA25P. ../gate.py explains the kinds.
+driver	ca25p/Main.agda	--cubical-compatible	CA25P.Program as a program
+library	ca25p/ca25p.agda-lib	name: cleap-agda-ca25p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25P/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA25P/Program.agda	--safe --cubical-compatible	forces the answers while it adds them up; what ca25p/run.py measures
+core-root	clients/CA25P/Scoped.agda	--safe --cubical-compatible
+refused	test/refused/CA25P/FailureHidesCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25P/FuelOfTheRecord.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25P/KeyForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25P/WayOfAnother.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
