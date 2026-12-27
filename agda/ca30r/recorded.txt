@@ -1,0 +1,124 @@
+compared: 5197 families of up to 6 blocks, with every number of solves from none to all pairs and triples: the number is always between the limits
+families: 5197
+allowances: 44010
+  the limits meet before anything is solved: 1424
+  they meet with enough solves: 5186
+  they meet, and pairs are left unsolved: 4069
+  triples are solved: 20
+  the lower limit is above CA30D's: 3
+  the lower limit isn't the number: 0
+  one more solve makes the lower limit smaller: 64
+  one more solve makes the upper limit larger: 0
+  the sum of the blocks isn't the number, so unsolved pairs can't count as empty for the lower limit: 3654
+refused: 5 malformed requests
+what one request does. Engines: b both limits, u CA30E's upper limit alone, d CA30E's upper limit and then CA30D's lower limit
+solved: pairs and triples, without the single blocks; meet: steps along names in CA13H's store
+request | the number | engine | allowed | lower | upper | solved | meet
+10 blocks in a path | 176 | b | 0 | 32 | 320 | 0 | 855
+10 blocks in a path | 176 | b | 9 | 48 | 304 | 9 | 4967
+10 blocks in a path | 176 | b | 45 | 176 | 176 | 45 | 20799
+10 blocks in a path | 176 | b | 165 | 176 | 176 | 45 | 20799
+10 blocks in a path | 176 | u | 0 | - | 320 | 0 | 855
+10 blocks in a path | 176 | u | 9 | - | 304 | 9 | 4967
+10 blocks in a path | 176 | u | 45 | - | 176 | 45 | 20799
+10 blocks in a path | 176 | d | 45 | 176 | 176 | 126 | 87258
+10 blocks, the last holds the others | 16384 | b | 0 | 16384 | 16528 | 0 | 855
+10 blocks, the last holds the others | 16384 | b | 9 | 16384 | 16384 | 9 | 3915
+10 blocks, the last holds the others | 16384 | b | 45 | 16384 | 16384 | 9 | 3915
+10 blocks, the last holds the others | 16384 | b | 165 | 16384 | 16384 | 9 | 3915
+10 blocks, the last holds the others | 16384 | u | 0 | - | 16528 | 0 | 855
+10 blocks, the last holds the others | 16384 | u | 9 | - | 16384 | 9 | 3915
+10 blocks, the last holds the others | 16384 | u | 45 | - | 16384 | 9 | 3915
+10 blocks, the last holds the others | 16384 | d | 45 | 16384 | 16384 | 90 | 56826
+10 blocks with the same image | 256 | b | 0 | 256 | 2560 | 0 | 360
+10 blocks with the same image | 256 | b | 9 | 256 | 256 | 9 | 3060
+10 blocks with the same image | 256 | b | 45 | 256 | 256 | 9 | 3060
+10 blocks with the same image | 256 | b | 165 | 256 | 256 | 9 | 3060
+10 blocks with the same image | 256 | u | 0 | - | 2560 | 0 | 360
+10 blocks with the same image | 256 | u | 9 | - | 256 | 9 | 3060
+10 blocks with the same image | 256 | u | 45 | - | 256 | 9 | 3060
+10 blocks with the same image | 256 | d | 45 | 256 | 256 | 90 | 46440
+20 blocks in a path | 336 | b | 0 | 32 | 640 | 0 | 5510
+20 blocks in a path | 336 | b | 19 | 48 | 624 | 19 | 34237
+20 blocks in a path | 336 | b | 38 | 80 | 592 | 38 | 63029
+20 blocks in a path | 336 | b | 190 | 336 | 336 | 190 | 274189
+20 blocks in a path | 336 | b | 1330 | 336 | 336 | 190 | 274189
+20 blocks in a path | 336 | u | 0 | - | 640 | 0 | 5510
+20 blocks in a path | 336 | u | 19 | - | 624 | 19 | 34237
+20 blocks in a path | 336 | u | 38 | - | 608 | 38 | 63029
+20 blocks in a path | 336 | u | 190 | - | 336 | 190 | 274189
+20 blocks in a path | 336 | d | 190 | 336 | 336 | 551 | 1271138
+20 blocks, the last holds the others | 16777216 | b | 0 | 16777216 | 16777520 | 0 | 5510
+20 blocks, the last holds the others | 16777216 | b | 19 | 16777216 | 16777216 | 19 | 25840
+20 blocks, the last holds the others | 16777216 | b | 38 | 16777216 | 16777216 | 19 | 25840
+20 blocks, the last holds the others | 16777216 | b | 190 | 16777216 | 16777216 | 19 | 25840
+20 blocks, the last holds the others | 16777216 | b | 1330 | 16777216 | 16777216 | 19 | 25840
+20 blocks, the last holds the others | 16777216 | u | 0 | - | 16777520 | 0 | 5510
+20 blocks, the last holds the others | 16777216 | u | 19 | - | 16777216 | 19 | 25840
+20 blocks, the last holds the others | 16777216 | u | 38 | - | 16777216 | 19 | 25840
+20 blocks, the last holds the others | 16777216 | u | 190 | - | 16777216 | 19 | 25840
+20 blocks, the last holds the others | 16777216 | d | 190 | 16777216 | 16777216 | 380 | 788576
+20 blocks with the same image | 256 | b | 0 | 256 | 5120 | 0 | 720
+20 blocks with the same image | 256 | b | 19 | 256 | 256 | 19 | 6420
+20 blocks with the same image | 256 | b | 38 | 256 | 256 | 19 | 6420
+20 blocks with the same image | 256 | b | 190 | 256 | 256 | 19 | 6420
+20 blocks with the same image | 256 | b | 1330 | 256 | 256 | 19 | 6420
+20 blocks with the same image | 256 | u | 0 | - | 5120 | 0 | 720
+20 blocks with the same image | 256 | u | 19 | - | 256 | 19 | 6420
+20 blocks with the same image | 256 | u | 38 | - | 256 | 19 | 6420
+20 blocks with the same image | 256 | u | 190 | - | 256 | 19 | 6420
+20 blocks with the same image | 256 | d | 190 | 256 | 256 | 380 | 204360
+40 blocks in a path | 656 | b | 0 | 32 | 1280 | 0 | 38220
+40 blocks in a path | 656 | b | 39 | 48 | 1264 | 39 | 249677
+40 blocks in a path | 656 | b | 156 | 112 | 1200 | 156 | 882056
+40 blocks in a path | 656 | b | 780 | 656 | 656 | 780 | 3902769
+40 blocks in a path | 656 | b | 10660 | 656 | 656 | 780 | 3902769
+40 blocks in a path | 656 | u | 0 | - | 1280 | 0 | 38220
+40 blocks in a path | 656 | u | 39 | - | 1264 | 39 | 249677
+40 blocks in a path | 656 | u | 156 | - | 1216 | 156 | 882056
+40 blocks in a path | 656 | u | 780 | - | 656 | 780 | 3902769
+40 blocks in a path | 656 | d | 780 | 656 | 656 | 2301 | 19100848
+40 blocks, the last holds the others | 17592186044416 | b | 0 | 17592186044416 | 17592186045040 | 0 | 38220
+40 blocks, the last holds the others | 17592186044416 | b | 39 | 17592186044416 | 17592186044416 | 39 | 183690
+40 blocks, the last holds the others | 17592186044416 | b | 156 | 17592186044416 | 17592186044416 | 39 | 183690
+40 blocks, the last holds the others | 17592186044416 | b | 780 | 17592186044416 | 17592186044416 | 39 | 183690
+40 blocks, the last holds the others | 17592186044416 | b | 10660 | 17592186044416 | 17592186044416 | 39 | 183690
+40 blocks, the last holds the others | 17592186044416 | u | 0 | - | 17592186045040 | 0 | 38220
+40 blocks, the last holds the others | 17592186044416 | u | 39 | - | 17592186044416 | 39 | 183690
+40 blocks, the last holds the others | 17592186044416 | u | 156 | - | 17592186044416 | 39 | 183690
+40 blocks, the last holds the others | 17592186044416 | u | 780 | - | 17592186044416 | 39 | 183690
+40 blocks, the last holds the others | 17592186044416 | d | 780 | 17592186044416 | 17592186044416 | 1560 | 11560926
+40 blocks with the same image | 256 | b | 0 | 256 | 10240 | 0 | 1440
+40 blocks with the same image | 256 | b | 39 | 256 | 256 | 39 | 13140
+40 blocks with the same image | 256 | b | 156 | 256 | 256 | 39 | 13140
+40 blocks with the same image | 256 | b | 780 | 256 | 256 | 39 | 13140
+40 blocks with the same image | 256 | b | 10660 | 256 | 256 | 39 | 13140
+40 blocks with the same image | 256 | u | 0 | - | 10240 | 0 | 1440
+40 blocks with the same image | 256 | u | 39 | - | 256 | 39 | 13140
+40 blocks with the same image | 256 | u | 156 | - | 256 | 39 | 13140
+40 blocks with the same image | 256 | u | 780 | - | 256 | 39 | 13140
+40 blocks with the same image | 256 | d | 780 | 256 | 256 | 1560 | 856200
+3 blocks with one bit each | 896 | b | 0 | 512 | 1536 | 0 | 6
+3 blocks with one bit each | 896 | b | 2 | 768 | 1024 | 2 | 165
+3 blocks with one bit each | 896 | b | 3 | 768 | 1024 | 3 | 243
+3 blocks with one bit each | 896 | b | 4 | 896 | 1024 | 4 | 519
+3 blocks with one bit each | 896 | u | 0 | - | 1536 | 0 | 6
+3 blocks with one bit each | 896 | u | 2 | - | 1280 | 2 | 165
+3 blocks with one bit each | 896 | u | 3 | - | 1024 | 3 | 243
+3 blocks with one bit each | 896 | d | 3 | 896 | 1024 | 7 | 762
+6 blocks with one bit each | 1008 | b | 0 | 512 | 3072 | 0 | 21
+6 blocks with one bit each | 1008 | b | 5 | 768 | 1792 | 5 | 441
+6 blocks with one bit each | 1008 | b | 15 | 768 | 1792 | 15 | 1251
+6 blocks with one bit each | 1008 | b | 35 | 896 | 1792 | 25 | 4071
+6 blocks with one bit each | 1008 | u | 0 | - | 3072 | 0 | 21
+6 blocks with one bit each | 1008 | u | 5 | - | 2816 | 5 | 441
+6 blocks with one bit each | 1008 | u | 15 | - | 1792 | 15 | 1251
+6 blocks with one bit each | 1008 | d | 15 | 512 | 1792 | 40 | 5296
+10 blocks with one bit each | 1023 | b | 0 | 512 | 5120 | 0 | 55
+10 blocks with one bit each | 1023 | b | 9 | 768 | 2816 | 9 | 865
+10 blocks with one bit each | 1023 | b | 45 | 768 | 2816 | 45 | 3925
+10 blocks with one bit each | 1023 | b | 165 | 896 | 2816 | 81 | 14365
+10 blocks with one bit each | 1023 | u | 0 | - | 5120 | 0 | 55
+10 blocks with one bit each | 1023 | u | 9 | - | 4864 | 9 | 865
+10 blocks with one bit each | 1023 | u | 45 | - | 2816 | 45 | 3925
+10 blocks with one bit each | 1023 | d | 45 | 0 | 2816 | 126 | 18094
