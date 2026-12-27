@@ -1,0 +1,26 @@
+entries: 1764 requests, a process for each; the entries of the pruned search and of the settling searches are as expected
+way | requests | with an unknown verdict | nodes of the lists | nodes that are visited | of the ordinary search | requests above the ordinary search
+one report | 504 | 132 | 7110 | 7110 | 10648 | 0
+asked again | 504 | 132 | 7110 | 9879 | 10648 | 155
+CA23Q | 378 | 105 | 5435 | 6665 | 7986 | 78
+CA23Q, both indexes | 378 | 105 | 5435 | 6665 | 7986 | 78
+lists: 7992 queries, 31968 requests; 7 malformed requests refused
+case | client | asked | of these all nodes visited | nodes of both questions | nodes of the ordinary search
+nothing skipped | CA19F | 3759 | 3759 | 41147 | 41147
+nothing skipped | CA20F, no evidence | 3787 | 3787 | 41175 | 41175
+nothing skipped | CA20F, all draws | 3787 | 3787 | 41175 | 41175
+nothing skipped | CA20F, the sum's keys | 3787 | 3787 | 41175 | 41175
+known, cut | CA19F | 1324 | 0 | 8203 | 16385
+known, cut | CA20F, no evidence | 1324 | 0 | 8203 | 16385
+known, cut | CA20F, all draws | 1324 | 0 | 8203 | 16385
+known, cut | CA20F, the sum's keys | 1324 | 0 | 8203 | 16385
+known, exhausted | CA19F | 1746 | 0 | 15586 | 39936
+known, exhausted | CA20F, all draws | 1730 | 0 | 15586 | 39920
+known, exhausted | CA20F, the sum's keys | 2266 | 0 | 19547 | 51864
+unknown, settled as exhausted | CA19F | 548 | 548 | 11956 | 11956
+unknown, settled as exhausted | CA20F, no evidence | 2266 | 2266 | 51864 | 51864
+unknown, settled as exhausted | CA20F, all draws | 536 | 536 | 11944 | 11944
+unknown, settled as cut | CA19F | 615 | 473 | 5569 | 5875
+unknown, settled as cut | CA20F, no evidence | 615 | 473 | 5569 | 5875
+unknown, settled as cut | CA20F, all draws | 615 | 473 | 5569 | 5875
+unknown, settled as cut | CA20F, the sum's keys | 615 | 473 | 5569 | 5875
