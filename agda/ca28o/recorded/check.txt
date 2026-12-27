@@ -1,0 +1,22 @@
+searches with a solver / calls of them / constraints looked at / calls of the ordinary search
+case | reply | certified chain | path tried, always on | evidence alone | settled | CA19F, settled | evidence alone, budget zero | ordinary
+nothing pays, cut | c, 0 answers; the evidence says u | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 7191 | 1 / 1 / 2 / 7191 | 1 / 7843 / 0 / 0 | 0 / 0 / 0 / 7191
+some answers, cut | c, 3 answers; the evidence says u | 1 / 118 / 179 / 0 | 1 / 118 / 179 / 0 | 1 / 118 / 179 / 0 | 1 / 118 / 179 / 5634 | 1 / 118 / 179 / 5634 | 1 / 7861 / 0 / 0 | 0 / 0 / 0 / 7209
+some answers, ends | e, 3 answers; the evidence says e | 1 / 118 / 179 / 0 | 1 / 118 / 179 / 0 | 1 / 118 / 179 / 0 | 1 / 118 / 179 / 0 | 1 / 118 / 179 / 0 | 1 / 12072 / 0 / 0 | 0 / 0 / 0 / 11169
+cut on the way | c, 19 answers; the evidence says c | 1 / 1171 / 1053 / 0 | 1 / 1171 / 1053 / 0 | 1 / 1171 / 1053 / 0 | 1 / 1171 / 1053 / 0 | 1 / 1171 / 1053 / 0 | 1 / 8431 / 0 / 0 | 0 / 0 / 0 / 7779
+long, nothing pays | c, 0 answers; the evidence says u | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 160371 | 1 / 1 / 2 / 160371 | 1 / 165923 / 0 / 0 | 0 / 0 / 0 / 160371
+first draw decided | c, 0 answers; the evidence says u | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 151 | 1 / 1 / 2 / 151 | 1 / 168 / 0 / 0 | 0 / 0 / 0 / 152
+a dependent draw | c, 0 answers; the evidence says u |  | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 0 | 1 / 1 / 2 / 2531 | 1 / 1 / 2 / 2531 | 1 / 3109 / 0 / 0 | 0 / 0 / 0 / 2531
+
+compared: 259120 requests, 185472 of them after decisions; 11 malformed requests refused
+query | choices of arguments, decisions, budget and fuel | unknown by the evidence | then told as cut, always on | off at the first key | unknown although the search ends
+change | 3440 | 477 | 477 | 117 | 0
+wider | 3416 | 312 | 312 | 94 | 0
+bundle, a dependent draw | 1584 | 307 | 21 | 75 | 162
+weighed, a computed number | 528 | 45 | 0 | 0 | 0
+shown | 1320 | 175 | 175 | 175 | 0
+change, after decisions | 8064 | 1089 | 1089 | 852 | 0
+wider, after decisions | 6264 | 552 | 552 | 411 | 0
+bundle, a dependent draw, after decisions | 7776 | 903 | 527 | 565 | 48
+weighed, a computed number, after decisions | 2044 | 163 | 0 | 0 | 0
+shown, after decisions | 5220 | 477 | 477 | 477 | 0

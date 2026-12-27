@@ -1,0 +1,344 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,startup,,0.00342,0.00297,0.078
+1,"nothing pays, cut",c,0.00325,0.00301,0.627
+1,"nothing pays, cut",a,0.00349,0.00328,0.630
+1,"nothing pays, cut",e,0.00325,0.00313,0.627
+1,"nothing pays, cut",z,0.00870,0.00859,3.920
+1,"nothing pays, cut",l,0.00836,0.00830,3.965
+1,"nothing pays, cut",0,0.00839,0.00808,3.690
+1,"nothing pays, cut",o,0.01040,0.01002,19.936
+1,"some answers, cut",c,0.00638,0.00606,5.050
+1,"some answers, cut",a,0.00637,0.00575,5.054
+1,"some answers, cut",e,0.00719,0.00660,5.050
+1,"some answers, cut",z,0.00858,0.00832,7.399
+1,"some answers, cut",l,0.00877,0.00837,7.749
+1,"some answers, cut",0,0.00857,0.00841,3.966
+1,"some answers, cut",o,0.01053,0.01006,19.952
+1,"some answers, ends",c,0.00834,0.00773,5.051
+1,"some answers, ends",a,0.00642,0.00594,5.051
+1,"some answers, ends",e,0.00655,0.00624,5.051
+1,"some answers, ends",z,0.00622,0.00563,5.051
+1,"some answers, ends",l,0.00621,0.00572,5.402
+1,"some answers, ends",0,0.01302,0.01264,5.221
+1,"some answers, ends",o,0.01325,0.01320,24.812
+1,cut on the way,c,0.00932,0.00882,12.277
+1,cut on the way,a,0.00792,0.00778,12.277
+1,cut on the way,e,0.00877,0.00844,12.277
+1,cut on the way,z,0.00855,0.00838,12.277
+1,cut on the way,l,0.00858,0.00832,15.329
+1,cut on the way,0,0.00911,0.00898,3.692
+1,cut on the way,o,0.01101,0.01062,20.098
+1,"long, nothing pays",c,0.00565,0.00539,4.381
+1,"long, nothing pays",a,0.00563,0.00515,4.391
+1,"long, nothing pays",e,0.00712,0.00652,4.381
+1,"long, nothing pays",z,0.48436,0.48449,80.699
+1,"long, nothing pays",l,0.51788,0.51803,80.696
+1,"long, nothing pays",0,0.67207,0.67294,70.951
+1,"long, nothing pays",o,0.70690,0.70719,1301.283
+1,first draw decided,c,0.00439,0.00390,0.300
+1,first draw decided,a,0.00402,0.00358,0.293
+1,first draw decided,e,0.00466,0.00398,0.291
+1,first draw decided,z,0.00401,0.00384,0.371
+1,first draw decided,l,0.00383,0.00350,0.433
+1,first draw decided,0,0.00390,0.00327,0.362
+1,first draw decided,o,0.00391,0.00346,0.744
+1,a dependent draw,a,0.00444,0.00384,0.395
+1,a dependent draw,e,0.00338,0.00310,0.394
+1,a dependent draw,z,0.00384,0.00377,1.473
+1,a dependent draw,l,0.00380,0.00376,1.472
+1,a dependent draw,0,0.00382,0.00370,1.455
+1,a dependent draw,o,0.00570,0.00524,5.450
+2,startup,,0.00329,0.00287,0.078
+2,a dependent draw,o,0.00570,0.00536,5.450
+2,a dependent draw,0,0.00398,0.00393,1.455
+2,a dependent draw,l,0.00394,0.00375,1.472
+2,a dependent draw,z,0.00432,0.00382,1.473
+2,a dependent draw,e,0.00328,0.00323,0.394
+2,a dependent draw,a,0.00321,0.00292,0.395
+2,first draw decided,o,0.00409,0.00366,0.744
+2,first draw decided,0,0.00379,0.00324,0.362
+2,first draw decided,l,0.00385,0.00338,0.433
+2,first draw decided,z,0.00388,0.00353,0.371
+2,first draw decided,e,0.00384,0.00331,0.291
+2,first draw decided,a,0.00381,0.00320,0.293
+2,first draw decided,c,0.00327,0.00319,0.300
+2,"long, nothing pays",o,0.71448,0.71421,1301.283
+2,"long, nothing pays",0,0.48811,0.48762,70.951
+2,"long, nothing pays",l,0.48958,0.48762,80.696
+2,"long, nothing pays",z,0.48629,0.48553,80.699
+2,"long, nothing pays",e,0.00568,0.00564,4.381
+2,"long, nothing pays",a,0.00670,0.00602,4.391
+2,"long, nothing pays",c,0.01166,0.01068,4.381
+2,cut on the way,o,0.01348,0.01309,20.098
+2,cut on the way,0,0.01226,0.01197,3.692
+2,cut on the way,l,0.01133,0.00978,15.329
+2,cut on the way,z,0.00935,0.00899,12.277
+2,cut on the way,e,0.00987,0.00923,12.277
+2,cut on the way,a,0.00881,0.00860,12.277
+2,cut on the way,c,0.00871,0.00848,12.277
+2,"some answers, ends",o,0.01465,0.01452,24.812
+2,"some answers, ends",0,0.01629,0.01614,5.221
+2,"some answers, ends",l,0.00634,0.00626,5.402
+2,"some answers, ends",z,0.00684,0.00606,5.051
+2,"some answers, ends",e,0.00636,0.00600,5.051
+2,"some answers, ends",a,0.00659,0.00624,5.051
+2,"some answers, ends",c,0.00632,0.00582,5.051
+2,"some answers, cut",o,0.01342,0.01282,19.952
+2,"some answers, cut",0,0.01153,0.01113,3.966
+2,"some answers, cut",l,0.00997,0.00944,7.749
+2,"some answers, cut",z,0.00925,0.00919,7.399
+2,"some answers, cut",e,0.00637,0.00609,5.050
+2,"some answers, cut",a,0.00628,0.00593,5.054
+2,"some answers, cut",c,0.00622,0.00585,5.050
+2,"nothing pays, cut",o,0.01032,0.01026,19.936
+2,"nothing pays, cut",0,0.00863,0.00845,3.690
+2,"nothing pays, cut",l,0.00861,0.00849,3.965
+2,"nothing pays, cut",z,0.00949,0.00845,3.920
+2,"nothing pays, cut",e,0.00414,0.00365,0.627
+2,"nothing pays, cut",a,0.00404,0.00344,0.630
+2,"nothing pays, cut",c,0.00386,0.00332,0.627
+3,startup,,0.00337,0.00305,0.078
+3,"nothing pays, cut",c,0.00321,0.00310,0.627
+3,"nothing pays, cut",a,0.00321,0.00312,0.630
+3,"nothing pays, cut",e,0.00332,0.00303,0.627
+3,"nothing pays, cut",z,0.01042,0.01014,3.920
+3,"nothing pays, cut",l,0.01040,0.01023,3.965
+3,"nothing pays, cut",0,0.01071,0.01060,3.690
+3,"nothing pays, cut",o,0.01201,0.01150,19.936
+3,"some answers, cut",c,0.00773,0.00752,5.050
+3,"some answers, cut",a,0.00648,0.00602,5.054
+3,"some answers, cut",e,0.00630,0.00582,5.050
+3,"some answers, cut",z,0.00924,0.00886,7.399
+3,"some answers, cut",l,0.00987,0.00938,7.749
+3,"some answers, cut",0,0.00857,0.00850,3.966
+3,"some answers, cut",o,0.01055,0.01018,19.952
+3,"some answers, ends",c,0.00621,0.00583,5.051
+3,"some answers, ends",a,0.00975,0.00632,5.051
+3,"some answers, ends",e,0.00633,0.00589,5.051
+3,"some answers, ends",z,0.00621,0.00571,5.051
+3,"some answers, ends",l,0.00680,0.00610,5.402
+3,"some answers, ends",0,0.01466,0.01459,5.221
+3,"some answers, ends",o,0.01417,0.01373,24.812
+3,cut on the way,c,0.00968,0.00922,12.277
+3,cut on the way,a,0.01303,0.01281,12.277
+3,cut on the way,e,0.00918,0.00876,12.277
+3,cut on the way,z,0.00817,0.00781,12.277
+3,cut on the way,l,0.01043,0.00990,15.329
+3,cut on the way,0,0.01320,0.01297,3.692
+3,cut on the way,o,0.01533,0.01508,20.098
+3,"long, nothing pays",c,0.00678,0.00656,4.381
+3,"long, nothing pays",a,0.00570,0.00550,4.391
+3,"long, nothing pays",e,0.00571,0.00528,4.381
+3,"long, nothing pays",z,0.48470,0.48359,80.699
+3,"long, nothing pays",l,0.49020,0.48999,80.696
+3,"long, nothing pays",0,0.48394,0.48316,70.951
+3,"long, nothing pays",o,0.69069,0.69115,1301.283
+3,first draw decided,c,0.00444,0.00385,0.300
+3,first draw decided,a,0.00396,0.00365,0.293
+3,first draw decided,e,0.00451,0.00442,0.291
+3,first draw decided,z,0.00396,0.00345,0.371
+3,first draw decided,l,0.00374,0.00343,0.433
+3,first draw decided,0,0.00384,0.00332,0.362
+3,first draw decided,o,0.00375,0.00342,0.744
+3,a dependent draw,a,0.00334,0.00300,0.395
+3,a dependent draw,e,0.00330,0.00310,0.394
+3,a dependent draw,z,0.00459,0.00416,1.473
+3,a dependent draw,l,0.00440,0.00391,1.472
+3,a dependent draw,0,0.00437,0.00385,1.455
+3,a dependent draw,o,0.00560,0.00506,5.450
+4,startup,,0.00318,0.00279,0.078
+4,a dependent draw,o,0.00505,0.00494,5.450
+4,a dependent draw,0,0.00382,0.00376,1.455
+4,a dependent draw,l,0.00380,0.00372,1.472
+4,a dependent draw,z,0.00438,0.00383,1.473
+4,a dependent draw,e,0.00314,0.00289,0.394
+4,a dependent draw,a,0.00313,0.00279,0.395
+4,first draw decided,o,0.00339,0.00330,0.744
+4,first draw decided,0,0.00377,0.00341,0.362
+4,first draw decided,l,0.00378,0.00331,0.433
+4,first draw decided,z,0.00404,0.00361,0.371
+4,first draw decided,e,0.00386,0.00321,0.291
+4,first draw decided,a,0.00400,0.00339,0.293
+4,first draw decided,c,0.00404,0.00333,0.300
+4,"long, nothing pays",o,0.70440,0.70404,1301.283
+4,"long, nothing pays",0,0.48364,0.48375,70.951
+4,"long, nothing pays",l,0.48210,0.48214,80.696
+4,"long, nothing pays",z,0.48895,0.48916,80.699
+4,"long, nothing pays",e,0.00573,0.00565,4.381
+4,"long, nothing pays",a,0.00579,0.00564,4.391
+4,"long, nothing pays",c,0.00565,0.00521,4.381
+4,cut on the way,o,0.01085,0.01070,20.098
+4,cut on the way,0,0.00916,0.00887,3.692
+4,cut on the way,l,0.00968,0.00913,15.329
+4,cut on the way,z,0.00853,0.00841,12.277
+4,cut on the way,e,0.00884,0.00860,12.277
+4,cut on the way,a,0.00859,0.00837,12.277
+4,cut on the way,c,0.00857,0.00839,12.277
+4,"some answers, ends",o,0.01428,0.01355,24.812
+4,"some answers, ends",0,0.01265,0.01206,5.221
+4,"some answers, ends",l,0.00628,0.00573,5.402
+4,"some answers, ends",z,0.00639,0.00587,5.051
+4,"some answers, ends",e,0.00751,0.00712,5.051
+4,"some answers, ends",a,0.00790,0.00744,5.051
+4,"some answers, ends",c,0.00734,0.00703,5.051
+4,"some answers, cut",o,0.01308,0.01302,19.952
+4,"some answers, cut",0,0.00859,0.00847,3.966
+4,"some answers, cut",l,0.00931,0.00890,7.749
+4,"some answers, cut",z,0.00900,0.00847,7.399
+4,"some answers, cut",e,0.00617,0.00591,5.050
+4,"some answers, cut",a,0.00565,0.00549,5.054
+4,"some answers, cut",c,0.00613,0.00558,5.050
+4,"nothing pays, cut",o,0.01034,0.00986,19.936
+4,"nothing pays, cut",0,0.00850,0.00837,3.690
+4,"nothing pays, cut",l,0.00864,0.00798,3.965
+4,"nothing pays, cut",z,0.00861,0.00815,3.920
+4,"nothing pays, cut",e,0.00327,0.00321,0.627
+4,"nothing pays, cut",a,0.00333,0.00310,0.630
+4,"nothing pays, cut",c,0.00332,0.00324,0.627
+5,startup,,0.00321,0.00280,0.078
+5,"nothing pays, cut",c,0.00328,0.00310,0.627
+5,"nothing pays, cut",a,0.00324,0.00312,0.630
+5,"nothing pays, cut",e,0.00381,0.00322,0.627
+5,"nothing pays, cut",z,0.00824,0.00802,3.920
+5,"nothing pays, cut",l,0.00918,0.00856,3.965
+5,"nothing pays, cut",0,0.00933,0.00889,3.690
+5,"nothing pays, cut",o,0.00991,0.00981,19.936
+5,"some answers, cut",c,0.00596,0.00575,5.050
+5,"some answers, cut",a,0.00566,0.00544,5.054
+5,"some answers, cut",e,0.00642,0.00628,5.050
+5,"some answers, cut",z,0.00908,0.00859,7.399
+5,"some answers, cut",l,0.00863,0.00861,7.749
+5,"some answers, cut",0,0.00869,0.00819,3.966
+5,"some answers, cut",o,0.01050,0.01002,19.952
+5,"some answers, ends",c,0.00584,0.00551,5.051
+5,"some answers, ends",a,0.00559,0.00515,5.051
+5,"some answers, ends",e,0.00565,0.00545,5.051
+5,"some answers, ends",z,0.00547,0.00516,5.051
+5,"some answers, ends",l,0.00607,0.00559,5.402
+5,"some answers, ends",0,0.01154,0.01115,5.221
+5,"some answers, ends",o,0.01360,0.01322,24.812
+5,cut on the way,c,0.00871,0.00846,12.277
+5,cut on the way,a,0.00864,0.00823,12.277
+5,cut on the way,e,0.01171,0.01139,12.277
+5,cut on the way,z,0.00916,0.00855,12.277
+5,cut on the way,l,0.00992,0.00944,15.329
+5,cut on the way,0,0.00970,0.00907,3.692
+5,cut on the way,o,0.01168,0.01095,20.098
+5,"long, nothing pays",c,0.00520,0.00478,4.381
+5,"long, nothing pays",a,0.00515,0.00507,4.391
+5,"long, nothing pays",e,0.00615,0.00559,4.381
+5,"long, nothing pays",z,0.48727,0.48743,80.699
+5,"long, nothing pays",l,0.48603,0.48594,80.696
+5,"long, nothing pays",0,0.48768,0.48796,70.951
+5,"long, nothing pays",o,0.70055,0.69784,1301.283
+5,first draw decided,c,0.00393,0.00383,0.300
+5,first draw decided,a,0.00390,0.00362,0.293
+5,first draw decided,e,0.00377,0.00346,0.291
+5,first draw decided,z,0.00403,0.00338,0.371
+5,first draw decided,l,0.00483,0.00427,0.433
+5,first draw decided,0,0.00378,0.00332,0.362
+5,first draw decided,o,0.00381,0.00333,0.744
+5,a dependent draw,a,0.00324,0.00291,0.395
+5,a dependent draw,e,0.00337,0.00313,0.394
+5,a dependent draw,z,0.00445,0.00381,1.473
+5,a dependent draw,l,0.00382,0.00378,1.472
+5,a dependent draw,0,0.00447,0.00377,1.455
+5,a dependent draw,o,0.00567,0.00513,5.450
+6,startup,,0.00331,0.00280,0.078
+6,a dependent draw,o,0.00514,0.00494,5.450
+6,a dependent draw,0,0.00389,0.00380,1.455
+6,a dependent draw,l,0.00402,0.00377,1.472
+6,a dependent draw,z,0.00397,0.00383,1.473
+6,a dependent draw,e,0.00331,0.00297,0.394
+6,a dependent draw,a,0.00325,0.00306,0.395
+6,first draw decided,o,0.00375,0.00333,0.744
+6,first draw decided,0,0.00376,0.00322,0.362
+6,first draw decided,l,0.00380,0.00325,0.433
+6,first draw decided,z,0.00383,0.00347,0.371
+6,first draw decided,e,0.00334,0.00316,0.291
+6,first draw decided,a,0.00327,0.00343,0.293
+6,first draw decided,c,0.00572,0.00533,0.300
+6,"long, nothing pays",o,0.68699,0.68672,1301.283
+6,"long, nothing pays",0,0.48281,0.48115,70.951
+6,"long, nothing pays",l,0.48271,0.48272,80.696
+6,"long, nothing pays",z,0.49001,0.48919,80.699
+6,"long, nothing pays",e,0.00777,0.00732,4.381
+6,"long, nothing pays",a,0.00738,0.00679,4.391
+6,"long, nothing pays",c,0.00717,0.00654,4.381
+6,cut on the way,o,0.01563,0.01504,20.098
+6,cut on the way,0,0.01054,0.00989,3.692
+6,cut on the way,l,0.00977,0.00937,15.329
+6,cut on the way,z,0.00928,0.00876,12.277
+6,cut on the way,e,0.01074,0.01019,12.277
+6,cut on the way,a,0.00854,0.00817,12.277
+6,cut on the way,c,0.00915,0.00868,12.277
+6,"some answers, ends",o,0.01380,0.01343,24.812
+6,"some answers, ends",0,0.01185,0.01179,5.221
+6,"some answers, ends",l,0.00616,0.00608,5.402
+6,"some answers, ends",z,0.00629,0.00580,5.051
+6,"some answers, ends",e,0.00626,0.00577,5.051
+6,"some answers, ends",a,0.00618,0.00588,5.051
+6,"some answers, ends",c,0.00622,0.00573,5.051
+6,"some answers, cut",o,0.01122,0.01075,19.952
+6,"some answers, cut",0,0.00944,0.00934,3.966
+6,"some answers, cut",l,0.01266,0.01210,7.749
+6,"some answers, cut",z,0.00989,0.00965,7.399
+6,"some answers, cut",e,0.00675,0.00624,5.050
+6,"some answers, cut",a,0.00638,0.00621,5.054
+6,"some answers, cut",c,0.00766,0.00757,5.050
+6,"nothing pays, cut",o,0.01133,0.01096,19.936
+6,"nothing pays, cut",0,0.01013,0.00936,3.690
+6,"nothing pays, cut",l,0.00981,0.00919,3.965
+6,"nothing pays, cut",z,0.00921,0.00861,3.920
+6,"nothing pays, cut",e,0.00387,0.00347,0.627
+6,"nothing pays, cut",a,0.00382,0.00334,0.630
+6,"nothing pays, cut",c,0.00393,0.00335,0.627
+7,startup,,0.00401,0.00356,0.078
+7,"nothing pays, cut",c,0.00332,0.00317,0.627
+7,"nothing pays, cut",a,0.00397,0.00336,0.630
+7,"nothing pays, cut",e,0.00392,0.00335,0.627
+7,"nothing pays, cut",z,0.00884,0.00839,3.920
+7,"nothing pays, cut",l,0.00904,0.00849,3.965
+7,"nothing pays, cut",0,0.00859,0.00842,3.690
+7,"nothing pays, cut",o,0.01047,0.01037,19.936
+7,"some answers, cut",c,0.00633,0.00604,5.050
+7,"some answers, cut",a,0.00637,0.00609,5.054
+7,"some answers, cut",e,0.00635,0.00586,5.050
+7,"some answers, cut",z,0.00912,0.00876,7.399
+7,"some answers, cut",l,0.01227,0.01212,7.749
+7,"some answers, cut",0,0.00921,0.00893,3.966
+7,"some answers, cut",o,0.01089,0.01041,19.952
+7,"some answers, ends",c,0.00609,0.00598,5.051
+7,"some answers, ends",a,0.00623,0.00591,5.051
+7,"some answers, ends",e,0.00628,0.00585,5.051
+7,"some answers, ends",z,0.00840,0.00789,5.051
+7,"some answers, ends",l,0.00814,0.00756,5.402
+7,"some answers, ends",0,0.01188,0.01160,5.221
+7,"some answers, ends",o,0.01354,0.01297,24.812
+7,cut on the way,c,0.00925,0.00883,12.277
+7,cut on the way,a,0.00866,0.00858,12.277
+7,cut on the way,e,0.00976,0.00917,12.277
+7,cut on the way,z,0.00875,0.00838,12.277
+7,cut on the way,l,0.01038,0.00977,15.329
+7,cut on the way,0,0.00968,0.00933,3.692
+7,cut on the way,o,0.01183,0.01117,20.098
+7,"long, nothing pays",c,0.00619,0.00574,4.381
+7,"long, nothing pays",a,0.00718,0.00702,4.391
+7,"long, nothing pays",e,0.00638,0.00568,4.381
+7,"long, nothing pays",z,0.48962,0.48940,80.699
+7,"long, nothing pays",l,0.48474,0.48406,80.696
+7,"long, nothing pays",0,0.49018,0.48903,70.951
+7,"long, nothing pays",o,0.69504,0.69572,1301.283
+7,first draw decided,c,0.00422,0.00403,0.300
+7,first draw decided,a,0.00401,0.00341,0.293
+7,first draw decided,e,0.00403,0.00351,0.291
+7,first draw decided,z,0.00393,0.00355,0.371
+7,first draw decided,l,0.00394,0.00334,0.433
+7,first draw decided,0,0.00386,0.00348,0.362
+7,first draw decided,o,0.00377,0.00351,0.744
+7,a dependent draw,a,0.00347,0.00304,0.395
+7,a dependent draw,e,0.00318,0.00292,0.394
+7,a dependent draw,z,0.00388,0.00386,1.473
+7,a dependent draw,l,0.00528,0.00488,1.472
+7,a dependent draw,0,0.00444,0.00389,1.455
+7,a dependent draw,o,0.00559,0.00504,5.450

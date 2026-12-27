@@ -1,0 +1,12 @@
+# Step CA28B. ../gate.py explains the kinds.
+driver	ca28b/Main.agda	--cubical-compatible	CA28B.Program as a program; what ca28b/run.py compares, counts and measures
+library	ca28b/ca28b.agda-lib	name: cleap-agda-ca28b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28B/Limit.agda	--safe --cubical-compatible
+support-root	clients/CA28B/Program.agda	--safe --cubical-compatible	answers requests with the searches and the limits; what ca28b/run.py compares when compiled
+core-root	clients/CA28B/Right.agda	--safe --cubical-compatible
+core-root	clients/CA28B/Search.agda	--safe --cubical-compatible
+core-root	clients/CA28B/Use.agda	--safe --cubical-compatible
+refused	test/refused/CA28B/LowLimit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28B/OrderForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28B/StillKnown.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
