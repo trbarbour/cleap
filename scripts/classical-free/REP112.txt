@@ -1,0 +1,4 @@
+# Step REP112 (doc/TASK-LEAN-AFTER-1033.md): two surplus lists have at most three common fields.
+Cleap/Bridge/REP112Weigh.lean
+Cleap/Tests/REP112Data.lean
+Cleap/Tests/REP112Four.lean
