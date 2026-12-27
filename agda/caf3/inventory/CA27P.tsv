@@ -1,0 +1,13 @@
+# Step CA27P. ../gate.py explains the kinds.
+driver	ca27p/Main.agda	--cubical-compatible	CA27P.Program as a program; what ca27p/run.py compares, counts and times
+library	ca27p/ca27p.agda-lib	name: cleap-agda-ca27p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27P/Apart.agda	--safe --cubical-compatible
+core-root	clients/CA27P/Blocks.agda	--safe --cubical-compatible
+core-root	clients/CA27P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27P/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA27P/Merge.agda	--safe --cubical-compatible
+core-root	clients/CA27P/Order.agda	--safe --cubical-compatible
+support-root	clients/CA27P/Program.agda	--safe --cubical-compatible	what the compiled comparison prints; run.py
+refused	test/refused/CA27P/DecidedEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27P/Forgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27P/InTurn.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
