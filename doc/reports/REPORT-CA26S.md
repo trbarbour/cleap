@@ -24,7 +24,7 @@
 
 ## 2. A finding about the landed enumeration
 
-**CA25L's `line₂`, as compiled, looks for the step again at every solution,** three times. Its proofs aren't affected: the list is the right one. For coins of 1,000 and 1,001 a list of 1,001 solutions takes 3,002,000 tests instead of 1,000, and 172 ms instead of 0.7.
+**CA25L's `line₂`, as compiled, looks for the step again at every solution,** up to three times. Its proofs aren't affected: the list is the right one. For coins of 1,000 and 1,001 a list of 1,001 solutions takes 3,002,000 tests instead of 1,000, and 172 ms instead of 0.7.
 
 The cause is that the step is a definition with parameters, which GHC evaluates anew at each use. `Line.prepare` computes it once and hands it on. `points (prepare …)` is proved to be the same list (`Points.points-are`), so a client can use it instead. CA25L's report says "one step for each solution", which holds for steps of the walk, and not for the tests behind them.
 
