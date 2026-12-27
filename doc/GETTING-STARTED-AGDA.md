@@ -228,6 +228,57 @@ Change the answer `(0 , 1)` in `costed` to `(1 , 1)` and check again. Agda refus
 
 As in step 4, these are single checks. They don't show that the search is right for every length. The study does that for the coins in [Linked.agda](../agda/clients/CA11H/Linked.agda) and [Exact.agda](../agda/clients/CA11H/Exact.agda), and a new problem needs its own versions.
 
+### Ask your problem from the terminal
+
+To use the problem as a program, give it a small driver of its own. This one reads four numbers: the run, the two bounds and the fuel. It borrows the reading and printing from the coin example.
+
+```bash
+mkdir stock
+cat > stock/stock.agda-lib <<'LIB'
+name: stock
+include: ../src ../clients .
+depend: cubical
+flags: -W error
+LIB
+cat > stock/Main.agda <<'AGDA'
+{-# OPTIONS --cubical-compatible #-}
+module Main where
+
+open import Kics.Base
+open import Meaning.Demand using (nat; _⊗_)
+open import Asking using (showOutcome)
+open import CA11H.Program using (numbers; refused)
+open import Agda.Builtin.IO
+open import Agda.Builtin.String using (String; primStringToList)
+open import Agda.Builtin.Unit
+open import Stock
+
+{-# FOREIGN GHC import qualified Data.Text.IO as T #-}
+postulate interact : (String → String) → IO ⊤
+{-# COMPILE GHC interact = T.interact #-}
+
+answer : String → String
+answer line with numbers 4 (primStringToList line)
+... | just (t ∷ b ∷ c ∷ fuel ∷ []) = showOutcome (nat ⊗ nat) (ask joinedᴸ t b c fuel)
+... | _                            = refused
+
+main : IO ⊤
+main = interact answer
+AGDA
+(cd stock && agda --compile --compile-dir=../stock-out Main.agda)
+for request in '4 4 2 6' '3 2 1 3' '10 10 3 13'; do
+  printf '%s\n' "$request" | ./stock-out/Main
+done
+```
+
+```text
+exhausted (4,0) (0,1)
+exhausted
+exhausted (10,0) (6,1) (2,2)
+```
+
+The first two lines are the predictions `costed` and `impossible`. The third is a new question. For another problem, change `joinedᴸ` in `answer` and the pattern of numbers above it. As with the coins, Agda doesn't verify the Haskell compiler or the reading and printing.
+
 Exit the shell with `exit`. The directory printed in step 1 is disposable.
 
 ## Where to go next

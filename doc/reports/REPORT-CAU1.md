@@ -91,13 +91,15 @@ What the author has to supply:
 
 The first part is step 6 of the guide, with four of the checks. Its commands were run as printed from fresh copies of the guide's source and of `main`: accepted, refused after the deliberate mistake, and accepted again. The other two parts were tried and aren't in the repository.
 
-**Not done:** a general theorem about the answers, as `Exact.agda` has for the coins, and a compiled program that reads requests.
+**From the terminal.** A driver of 23 lines, with a library file of four, compiles the problem with connectors. It takes the parser and the printer from the coins' clients, and copies only the three lines for input and output. The guide has it at the end of step 6. Run from fresh copies of the guide's source and of `main` at `97e32c45`, it gave the answers of the checks above. For 10 10 3 13 and 40 40 10 50 it gave the pairs of an independent enumeration, in the same order. `4 4 2` and `x` were `not a request`.
+
+**Not done:** a general theorem about the answers, as `Exact.agda` has for the coins.
 
 **Friction.** The rule for a call with three numbers is private in `CA11H/Linked.agda`, so 20 lines of it had to be copied for the certificate. Sharing it would be a new shared interface. That is for its owner and Tim to decide, and nothing here depends on it.
 
 ## 6. Next
 
 - **Open:** Tim's own first session.
-- **Next exercise:** the first obstacle that Tim reports. Without one, a compiled program for the second problem, so that its author can ask requests from a terminal as in step 2.
+- **Next exercise:** the first obstacle that Tim reports. Without one, stopping a search and resuming it later from its saved text, which the guide so far only points to.
 
 To repeat this, take the guide at the revision above and run its blocks in order. Between them, make the edits that it describes in words.
