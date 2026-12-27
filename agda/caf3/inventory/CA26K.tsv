@@ -1,0 +1,5 @@
+# Step CA26K. ../gate.py explains the kinds.
+core-root	clients/CA26K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26K/Remember.agda	--safe --cubical-compatible
+refused	test/refused/CA26K/LostRow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26K/SameGrant.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

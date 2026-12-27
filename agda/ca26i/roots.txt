@@ -1,0 +1,6 @@
+clients/CA26I/Probing.agda
+clients/CA26I/Halving.agda
+clients/CA26I/Reading.agda
+clients/CA26I/Right.agda
+clients/CA26I/Wrong.agda
+clients/CA26I/Controls.agda
