@@ -103,19 +103,16 @@ local macro "bare% " k:term:max : term => `((boxesBare.replyAny (Request.any (bo
 
 /-! ## What the public command says -/
 
-/- **A wrong first line, and the reason is lost.** 2,001 needs 2 where the evidence says 1. -/
+/- **A wrong first line, with its reason** since step M107A. Before that it was lost at the depth limit. 2,001 needs 2 where the evidence says 1. -/
 /--
-error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
+error: #logic_neg_confirm: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] with the constant 2
+Other evidence may exist
 -/
 #guard_msgs in
 #logic_neg_confirm (boxes% 2001) by (.guards (by_ 1)) as wrong
-/- **Right evidence, and the check itself is stopped: the same words.** So a caller can't tell the two apart. -/
+/- **Right evidence, and the check itself is stopped.** The words are the kernel's own since step M107A. Before that they were those of a lost reason. -/
 /--
-error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
+error: (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit
 -/
 #guard_msgs in
 #logic_neg_confirm (boxes% 5001) by (.guards (by_ 3)) as right
