@@ -11,10 +11,10 @@ doc/REVIEW-LEAN-AFTER-1017.md, M116; doc/trace/M128A.md. Tim approved the messag
 | accepts | (not tried) | the theorem |
 | rejects | yes | refused, with the reason |
 | rejects | the reading stops | refused, and the reason can't be read |
-| stops | yes | refused, with the reason |
-| stops | no, or the reading stops | the check stopped, and nothing is decided |
+| stops | yes, and the kernel proves it | refused, with the reason |
+| stops | no, or the reading or the proof stops | the check stopped, and nothing is decided |
 
-The fourth row is as before: the reason is read from a term that is equal to the check (`M107Read.refusalAny?_at`), and only wrong evidence has one (`M19Cert.refusalAny?_none`). Everything runs under Lean's usual limits unless an option says otherwise.
+The fourth row asks for a proof since step M139A, which has the tests for it (`M139ATests`). Everything runs under Lean's usual limits unless an option says otherwise.
 -/
 
 open Cleap.Source (Val)
@@ -44,7 +44,7 @@ error: #logic_neg_confirm: The check stopped at the recursion depth limit. Wheth
 -/
 #guard_msgs in
 #logic_neg_confirm (boxes.replyAny (Request.any (boxes.input 5 (slow 5001))) runBoxes) by (.guards (by_ 2)) as r
-/- Where the number is written out, the reason of wrong evidence is read, although the kernel stopped. -/
+/- Where the number is written out, the reason of wrong evidence is read, and the kernel proves it, although the check stopped. -/
 /--
 error: #logic_neg_confirm: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.
 (kernel) deep recursion detected, use `set_option maxRecDepth <num>` to increase the limit

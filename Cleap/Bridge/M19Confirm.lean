@@ -1,6 +1,7 @@
 import Cleap.Bridge.M14Find
 import Cleap.Bridge.M107Read
 import Cleap.Bridge.M128Verdict
+import Cleap.Bridge.M139Link
 import Cleap.Bridge.M19Cert
 import Cleap.Bridge.M48Read
 import Cleap.Bridge.NegTableGen
@@ -29,7 +30,7 @@ runs as an ordinary program on the rows, outside the kernel; it is checked like 
 divides each coefficient, with the bound moved to the nearest integer inside. For integers that is exact: `2x ≤ 1` says `x ≤ 0`, and `2x ≥ 1` says `x ≥ 1`. `.guards D` is about the
 guards. It needs the entry `guardsClash` in the table and can exclude every value. `.value D` also uses the equation of the requested value. It needs `valueClash` and is
 about that value only. A refusal names the first line that doesn't follow, also where a public number is large (step M107A).
-Where a number is itself a long computation, or the reason is some hundred generated lines deep, the reason can't be read, and no line is named. **Where the kernel stops at a limit and no reason is read, the command says that nothing is decided** (step M128A). No finder of this command makes a derivation: they are always supplied.
+Where a number is itself a long computation, or the reason is some hundred generated lines deep, the reason can't be read, and no line is named. **Where the kernel stops at a limit, a reason is named only if the kernel proves it. Otherwise the command says that nothing is decided** (steps M128A, M139A). No finder of this command makes a derivation: they are always supplied.
 
 **Registration.** The computation is a lemma of its own, which the kernel checks once (as `decide +kernel` does). The theorem goes through
 `addGenTheorem`, which is unchanged. `#logic_neg_show` and `#logic_neg_table` are unchanged too.
@@ -189,6 +190,18 @@ def readReason (r : Asked) (w : Expr) : MetaM (Except Exception (Option M19Cert.
   tryCatchRuntimeEx (.ok <$> do readRefusal ((← M107Read.flatten r.tbl r.ρ r.body (r.point?.map (·.1)) w).getD (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w)))
     fun x => return .error x
 
+/-- **Whether the kernel proves that `why` is the refusal of `w`.** Nothing is added to the environment.
+
+The proof counts no public number where the evidence is a derivation (`M139Link`). For other evidence the kernel computes the whole refusal. `false` if it says otherwise, or if a limit is reached on the way. An interruption is thrown on. -/
+def proves (r : Asked) (w : Expr) (why : M19Cert.Refusal) : MetaM Bool := do
+  let made? ← tryCatchRuntimeEx (some <$> do
+      let some? ← mkAppM ``Option.some #[toExpr why]
+      let proof ← (← M139Link.linkedProof r.tbl r.ρ r.body (r.point?.map (·.1)) w why).getDM (mkEqRefl some?)
+      return (← mkEq (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w) some?, proof))
+    fun x => if x.isRuntime then return none else throw x
+  let some (statement, proof) := made? | return false
+  M128Verdict.holds statement proof
+
 /-- **`#logic_neg_confirm ans [by w] as name`.** -/
 def runConfirm (ans : Term) (w? : Option Term) (nm : Name) : TermElabM Report := do
   let r ← readAsked ans
@@ -214,11 +227,12 @@ def runConfirm (ans : Term) (w? : Option Term) (nm : Name) : TermElabM Report :=
       | .ok (some why) => refused why
       | .ok none => throw e
       | .error x => refuse m!"this evidence is refused, but the reason can't be read:\n{x.toMessageData}"
-    | .stopped limit e => match ← readReason r w with
-      | .ok (some why) => refused why
-      | _ =>
-        let advice := if limit == .heartbeats then ", use `set_option maxHeartbeats <num>` to increase the limit" else ""
-        refuse m!"The check stopped at {limit.text}. Whether this evidence is valid remains undecided.\n{e.toMessageData}{advice}"
+    | .stopped limit e =>
+      -- No kernel has decided anything yet, so a reason that is only read isn't enough.
+      if let .ok (some why) ← readReason r w then
+        if ← proves r w why then refused why
+      let advice := if limit == .heartbeats then ", use `set_option maxHeartbeats <num>` to increase the limit" else ""
+      refuse m!"The check stopped at {limit.text}. Whether this evidence is valid remains undecided.\n{e.toMessageData}{advice}"
   let proof ← match r.point? with
     | some (_, total) => mkAppM ``M19Cert.ExcludedBy.of #[ok, total]
     | none => mkAppM ``M19Cert.AbsentBy.of #[ok]
