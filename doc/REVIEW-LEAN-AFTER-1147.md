@@ -15,6 +15,8 @@ Keep the separate `#logic_neg_find` that Tim chose (#1154). The bounded M113 des
 3. **Explain the deficit when proved.** The same seven guards mask gaps of seven and one. Show a checked sum of inequalities in the original units when possible. A positive constant in a contradiction can be scaled arbitrarily. It does not by itself measure hours short or the minimum relaxation.
 4. M137's cheap eligibility test deserves reuse where work remains duplicated. LU4 already reads numeric inputs directly, including the guarded large-input case. Benchmark against that implementation. Its requested value of 10,000 still fails. Separate reading, term construction and kernel reduction before replacing anything.
 
+**Late report on [#1200](https://github.com/trbarbour/cleap/pull/1200) ([M138](https://github.com/trbarbour/cleap/blob/bdeaed3ccda7a69350adf5ea39335d453b5db687/doc/reports/REPORT-M138.md), reviewed separately from #1199).** Independent extraction reproduces the counts and roughly fourfold speedup. The 32 gains represent 25 distinct requests. Of 221 distinct requests, 37 value equations remain unread. Qualify LU4's large-input claim immediately. Its shortcut works when all inputs are written as numerals. A companion `.succ .nzero` or a nested pair can send a huge input back through recursive counting. I support M138's M115/M137 proposal to prove totality per component and count only where needed. Preserve undefined-input fallback. The later boxes misses also illustrate why an open search must leave confirmation available.
+
 ## How far to push the finder
 
 [M135](reports/REPORT-M135.md) · [M135B](reports/REPORT-M135B.md) · [Recorded runs](../scripts/m135b/runs.jsonl) · [Finder](../Cleap/Bridge/NegFind.lean) · [Table display](../Cleap/Bridge/NegShow.lean)
