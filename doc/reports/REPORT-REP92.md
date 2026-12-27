@@ -61,7 +61,7 @@ This doesn't show that an eighteenth order can be forced. In `outside` other ord
 
 ## 8. Checks and reproduction
 
-CHECKS
+On the submitted sources, all pass: `lake build --wfail` (2,849 jobs), `lake build --no-build --wfail`, `lake test` (43,257 declarations, no violations), `lake exe coverage`, `lake exe inventory`, the seven `check-*.sh` scripts, `gen-e3-company.py --check` and `value_readers.py`. In a first run two modules of the base (`REP62Six`, `REP72Six`) ran out of memory side by side on a machine with 16 GB, and they passed one after the other. The self-tests of the checks are left to CI.
 
 ```text
 lake build Cleap.Tests.REP92Third
