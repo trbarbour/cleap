@@ -7,7 +7,7 @@ doc/TASK-LEAN-AFTER-1033.md M139; doc/reports/REPORT-M139.md. No command uses th
 
 - `raw`: say it, as the command does;
 - `whole`: let the kernel compute the command's own refusal and compare (step M132's `recovered`). It counts the public numbers, as the check did, and mostly stops where the check stopped;
-- `linked`: let the kernel compute the *equal* refusal from the numbers (`M107Read.refusalAt`), and check the theorem that links the two. Nothing is counted.
+- `linked`: let the kernel compute the *equal* refusal from the numbers (`M107Read.refusalAt`), and check the theorem that links the two (`M139Link`). Nothing is counted.
 
 All three do the same after an accepted and after a rejected check. A reason that fails its proof isn't said: the answer is "undecided", as without a reason.
 -/
@@ -83,73 +83,13 @@ theorem stopped_unproved {s : Stop} (h : f why ≠ .proved) : proving (.stopped 
 
 end
 
-/-! ## The link: the command's refusal, from the numbers -/
-
-section
-variable {Γ : Ctx} {t : Ty} {ρ : Env Γ} {ns : List Nat} {u : Val t} {n : Nat}
-
-theorem reads_nil : Reads .nil [] := rfl
-
-/-- A value that isn't written with `Val.ofNat`: the kernel computes its number. -/
-theorem reads_cons (hn : u.num?.getD 0 = n) (h : Reads ρ ns) : Reads (.cons u ρ) (n :: ns) := ⟨hn, h⟩
-
-variable {a : Ty} {e : Tm Γ a} {v : Val a} {m : Option Nat} {D : Derivation} {tbl : Table libXV.Root} {why : Refusal}
-
-/-- **The command's own refusal, proved from the numbers**, for a request about every value. -/
-theorem linkAny (h : Reads ρ ns) (hw : refusalAt tbl ns e D .guards = some why) : refusalAny? tbl ρ e (.guards D) = some why := (M107Read.refusalAny?_at h).trans hw
-
-/-- The same about one value, with evidence about the guards. -/
-theorem linkGuards (h : Reads ρ ns) (hw : refusalAt tbl ns e D .guards = some why) : refusal? tbl ρ e v (.guards D) = some why := (M107Read.refusal?_at h).trans hw
-
-/-- The same with the value's equation. -/
-theorem linkValue (h : Reads ρ ns) (hv : v.num? = m) (hw : refusalAt tbl ns e D (.value m) = some why) : refusal? tbl ρ e v (.value D) = some why :=
-  (M107Read.refusal?_valueAt h hv).trans hw
-
-end
-
 open Lean Meta Elab
 open Cleap.Bridge.M19Confirm (Asked readRefusal confirmCmd refuse)
 open Cleap.Bridge.GraphGen (addGenThm)
 open Cleap.Bridge.NegTableGen (readDepth)
 
-/-- A proof of `Reads ρ ns`. A value written with `Val.ofNat` isn't counted. Nothing if the environment isn't built from its parts. -/
-def readsProof : List Nat → Expr → MetaM (Option Expr)
-  | [], ρ => do
-    unless (← withTransparency .all (whnf ρ)).isAppOfArity ``Env.nil 0 do return none
-    return some (mkConst ``reads_nil)
-  | n :: ns, ρ => do
-    let ρ ← withTransparency .all (whnf ρ)
-    unless ρ.isAppOfArity ``Env.cons 4 do return none
-    let some h ← readsProof ns ρ.appArg! | return none
-    let args := ρ.getAppArgs
-    if (← M107Read.numeral? readDepth args[2]!).isSome then
-      return some (mkApp5 (mkConst ``M107Read.Reads.numeral) args[0]! args[3]! (toExpr ns) (mkNatLit n) h)
-    let hn ← mkEqRefl (mkNatLit n)
-    return some (mkAppN (mkConst ``reads_cons) #[args[0]!, args[1]!, args[3]!, toExpr ns, args[2]!, mkNatLit n, hn, h])
-
-/-- **A proof of `whole = some why` that counts no public number**, for the kernel to check. `whole` is the command's own refusal at `w`. Nothing for evidence that isn't a derivation, and where a number can't be read. -/
-def linkedProof (r : Asked) (w : Expr) (why : Refusal) : MetaM (Option Expr) := do
-  let w ← withTransparency .all (whnf w)
-  -- Which link there is comes first: without one the environment isn't read, since that can stop.
-  let guards := w.isAppOfArity ``Evidence.guards 1
-  unless guards || (r.point?.isSome && w.isAppOfArity ``Evidence.value 1) do return none
-  let D := w.appArg!
-  let some ns ← M107Read.readNums readDepth r.ρ | return none
-  let some h ← readsProof ns r.ρ | return none
-  let hw ← mkEqRefl (← mkAppM ``Option.some #[toExpr why])
-  let whole (thm : Name) (v? : Option Expr) (extra : Array Expr) : MetaM Expr := do
-    let args := (← whnf (← inferType r.ρ)).getAppArgs
-    let ty ← whnf (← inferType r.body)
-    return mkAppN (mkConst thm) (#[args[0]!, r.ρ, toExpr ns, ty.getAppArgs[1]!, r.body] ++ v?.toArray ++ extra)
-  match r.point?, guards with
-  | none, _ => return some (← whole ``linkAny none #[D, r.tbl, toExpr why, h, hw])
-  | some (v, _), true => return some (← whole ``linkGuards (some v) #[D, r.tbl, toExpr why, h, hw])
-  | some (v, _), false =>
-    let some m ← M107Read.readNum v | return none
-    let hv ← match ← M107Read.numeral? readDepth v, m with
-      | some _, some n => pure (mkApp (mkConst ``PairSound.num?_ofNat) (mkNatLit n))
-      | _, _ => mkEqRefl (toExpr m)
-    return some (← whole ``linkValue (some v) #[toExpr m, D, r.tbl, toExpr why, h, hv, hw])
+/-- `M139Link.linkedProof` at a request. -/
+def linkedProof (r : Asked) (w : Expr) (why : Refusal) : MetaM (Option Expr) := M139Link.linkedProof r.tbl r.ρ r.body (r.point?.map (·.1)) w why
 
 /-! ## The phases -/
 

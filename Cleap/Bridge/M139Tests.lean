@@ -271,14 +271,14 @@ info: 'Cleap.Bridge.M139Stop.stopped_unproved' depends on axioms: [propext, Quot
 #guard_msgs in
 #print axioms stopped_unproved
 /--
-info: 'Cleap.Bridge.M139Stop.linkAny' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.M139Link.linkAny' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms linkAny
+#print axioms M139Link.linkAny
 /--
-info: 'Cleap.Bridge.M139Stop.linkValue' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.M139Link.linkValue' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms linkValue
+#print axioms M139Link.linkValue
 
 end Cleap.Bridge.M139Tests
