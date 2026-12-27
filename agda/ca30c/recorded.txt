@@ -1,0 +1,18 @@
+constructors read on the path / steps in an index / bits of keys compared. The last two are of the whole request
+case | reply | CA29S's test | one walk | one walk, indexed path | CA29S's client | this client | evidence alone | settled | ordinary
+weighed up to 40 | yes, u, c | 820 / 0 / 1010320 | 125 / 77280 / 0 | 125 / 77400 / 0 | 820 / 73840 / 1010320 | 125 / 80680 / 0 | 0 / 73840 / 0 | 0 / 73840 / 38920 | 0 / 0 / 38920
+weighed up to 120 | yes, u, c | 7260 / 0 / 73219760 | 365 / 1844640 / 0 | 365 / 1845000 / 0 | 7260 / 1815120 / 73219760 | 365 / 1874040 / 0 | 0 / 1815120 / 0 | 0 / 1815120 / 2461960 | 0 / 0 / 2461960
+weighed up to 120, last key missed | no, u, u | 7510 / 1815120 / 73895445 | 370 / 1872958 / 42843 | 370 / 1916394 / 0 | 7510 / 3630240 / 73895445 | 370 / 3731511 / 0 | 0 / 3630240 / 0 | 0 / 3630240 / 2461960 | 0 / 1815120 / 2461960
+weighed up to 120, path as 120 decisions | yes, u, c | 7260 / 1815120 / 90793680 | 365 / 3659760 / 1771800 | 365 / 3718320 / 0 | 7260 / 3630240 / 90793680 | 365 / 3747360 / 0 | 0 / 3630240 / 0 | 0 / 3630240 / 2461960 | 0 / 1815120 / 2461960
+change up to 120 and 60 | yes, u, c | 16350 / 0 / 2048860 | 243 / 40620 / 0 | 243 / 40860 / 0 | 16350 / 36120 / 2048860 | 243 / 76980 / 0 | 0 / 36120 / 0 | 0 / 36120 / 15936974 | 0 / 0 / 15936974
+kept-and-read up to 120 | yes, u, c | 7381 / 0 / 1757646 | 364 / 73208 / 0 | 364 / 73569 / 0 | 7381 / 43684 / 1757646 | 364 / 102613 / 0 | 0 / 43684 / 0 | 0 / 43684 / 3496582 | 0 / 0 / 3496582
+crossed, opposite occurrences | no, u, u | 10 / 0 / 36 | 10 / 27 / 0 | 10 / 32 / 0 | 10 / 23 / 36 | 10 / 52 / 0 | 0 / 23 / 0 | 0 / 23 / 57 | 0 / 0 / 57
+
+compared: 236280 requests, 146712 of them after decisions; 12 malformed requests refused
+query | paths | witnesses | a path that isn't one meets some of the keys, all but one | the client: status unknown by the evidence | then told as cut
+weighed, a computed number | 2443 | 1919 | 524, 187 | 2456 | 1428
+change, a chain | 4052 | 3374 | 678, 390 | 5930 | 4354
+bundle, a dependent draw | 3852 | 2834 | 1018, 728 | 5394 | 2394
+crossed, two draws that exclude each other | 477 | 384 | 93, 93 | 473 | 223
+kept-and-read | 1154 | 966 | 188, 100 | 1164 | 892
+kept-only | 1154 | 894 | 260, 88 | 2296 | 1056
