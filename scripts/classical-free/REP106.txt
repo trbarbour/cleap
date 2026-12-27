@@ -1,0 +1,3 @@
+# Step REP106 (doc/TASK-LEAN-AFTER-1017.md): a query that calls others against its text with the calls written out, an experiment.
+Cleap/Bridge/REP106Calls.lean
+Cleap/Tests/REP106Client.lean
