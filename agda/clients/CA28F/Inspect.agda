@@ -8,6 +8,7 @@
 module CA28F.Inspect where
 
 open import Kics.Base
+open import Agda.Builtin.Nat using (_<_)
 open import Kics.Runtime using (Decisions ; ID ; decided ; status)
 open import CA14C.Program using (Keys)
 open import CA19B.Plan using (Plan ; block ; split)
@@ -62,19 +63,16 @@ there j ws = or-first (is-there j ws) j
 leftmost : Order
 leftmost _ = 0
 
--- The first one that no other exceeds
+-- The first one that no other exceeds. The numbers are compared as machine numbers (`_<_` of Agda.Builtin.Nat):
+-- they grow as 2 to the number of open keys, so a comparison that counts down would not end.
 widest : Order
 widest []       = 0
 widest (w ∷ ws) = go w 0 1 ws
   where
-  exceeds : Nat → Nat → Bool
-  exceeds zero    _       = false
-  exceeds (suc _) zero    = true
-  exceeds (suc a) (suc b) = exceeds a b
   go  : (most at next : Nat) → List Nat → Nat
   goC : Bool → (most at next v : Nat) → List Nat → Nat
   go most at next []       = at
-  go most at next (v ∷ vs) = goC (exceeds v most) most at next v vs
+  go most at next (v ∷ vs) = goC (most < v) most at next v vs
   goC true  most at next v vs = go v next (suc next) vs
   goC false most at next v vs = go most at (suc next) vs
 

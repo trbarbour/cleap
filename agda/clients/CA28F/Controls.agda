@@ -96,6 +96,13 @@ narrow-first = refl , refl
 places : (widest (4 ∷ 2 ∷ 4 ∷ []) ≡ 0) × (widest (2 ∷ 4 ∷ 4 ∷ []) ≡ 1) × (widest [] ≡ 0) × (there 2 (5 ∷ 5 ∷ []) ≡ 0) × (there 1 (5 ∷ 5 ∷ []) ≡ 1)
 places = refl , refl , refl , refl , refl
 
+-- Numbers of rows of 65 and 66 bits. The first is given twice, so that a tie is among the large ones too.
+huge : Nat
+huge = 18446744073709551616
+
+large-places : (widest (huge ∷ huge ∷ []) ≡ 0) × (widest (huge ∷ huge ∷ huge + huge ∷ []) ≡ 2) × (widest (huge + 1 ∷ huge ∷ []) ≡ 0)
+large-places = refl , refl , refl
+
 -- An order that names no closed split opens the first one.
 far : Order
 far _ = 7

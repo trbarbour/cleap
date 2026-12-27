@@ -196,6 +196,12 @@ def full(depth: int) -> Query:
     return Query(0, tuple(range(depth + 1)), (), side(0))
 
 
+def two_wide(width: int) -> Query:
+    """Below the root two splits, and each row of `width` keys reaches one of them. A side wins if the split's bit is 1."""
+    side = Split(1, Block((), (Guard(False, 0, 1),)), Block((), ()))
+    return Query(0, tuple(range(width)), (), Split(0, side, side))
+
+
 def contradictory(width: int) -> Query:
     keys = tuple(range(1, width + 1))
     cycle = (*(Guard(True, k + 2, k + 3) for k in range(width - 1)), Guard(True, width + 1, 2))
@@ -214,6 +220,10 @@ def cases() -> Iterator[tuple[str, str, int, str, str]]:
         yield "a deep plan of 64 splits", "o", units, asked(deep(size), "o", units), want
         yield "a deep plan of 64 splits", "w", units, asked(deep(size), "w", units), want
     yield "a deep plan of 64 splits", "z", 64, asked(replace(deep(size), fuel=64), "z", 0), f"{2 ** 64 + 1} {2 ** 64 + 1} cut 65"
+    half = 2 ** 63
+    for units, want in ((1, f"0 {4 * half} cut 0 2 0"), (2, f"{half} {3 * half} cut 2 1 0"), (3, f"{2 * half} {2 * half} cut 4 0 0")):
+        for engine in "ow":
+            yield "two splits with 2^64 rows each", engine, units, asked(two_wide(65), engine, units), want
     for units in (0, 32, 255):
         for engine, wide in (("o", False), ("w", True)):
             yield "a full plan of 255 splits", engine, units, asked(full(8), engine, units), looked(full(8), units, wide).line()

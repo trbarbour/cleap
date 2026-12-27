@@ -32,4 +32,6 @@ Source: `doc/TASK-AGDA-CA28.md`, CA28F (PR 1037). Report `doc/reports/REPORT-CA2
 
 **Units that find nothing closed are handed back (R1).** So `account-of` is an equation and not a bound.
 
+**Numbers of rows are compared with `Agda.Builtin.Nat`'s `_<_` (R5).** The compiled program and the checker then compare machine numbers. No theorem depends on what an order answers.
+
 **The units aren't added to the search's fuel (R3).** The search would then find answers that nobody paid it for, and its status would change. The compiled comparison notices this at 1,633 requests.

@@ -88,7 +88,7 @@ Each has an accepted twin. I also put eight faults into copies of `Inspect`: one
 - With the same units, leftmost first is narrower 107 times and widest first 220 times.
 - If the units are given to the search instead, 1,633 requests report another status.
 
-**What one request enters,** by GHC's own counting. The deep plan has 64 splits in a row, each with a block on its right. The full plan has 255 splits and 256 blocks, each block wins for one value of a ninth key, and the request has 512 rows.
+**What one request enters,** by GHC's own counting. The two wide splits lie under a root, and 2^64 rows reach each. The deep plan has 64 splits in a row, each with a block on its right. The full plan has 255 splits and 256 blocks, each block wins for one value of a ninth key, and the request has 512 rows.
 
 | Plan | Order | Units | Bounds | Solver starts | Steps to the split opened | Numbers of rows made |
 | --- | --- | ---: | --- | ---: | ---: | ---: |
@@ -97,30 +97,36 @@ Each has an accepted twin. I also put eight faults into copies of `Inspect`: one
 | Deep | Either | 8 | Within 1/128 of all rows | 8 | 31 | 9 |
 | | Either | 64 | One number | 65 | 255 | 65 |
 | | CA25D with 64 units of fuel | | One number | 65 | | 130 |
+| Two wide splits | Leftmost | 3 | One number | 4 | 17 | 4 |
+| | Widest | 3 | One number | 4 | 17 | 12 |
 | Full | Leftmost | 32 | **28 to 484** | 28 | 1,531 | 33 |
 | | Widest | 32 | **0 to 512** | 0 | 1,337 | 248 |
 | | Leftmost | 255 | One number | 256 | 127,229 | 256 |
 | | Widest | 255 | One number | 256 | 87,125 | 1,272 |
 
+**The numbers of rows are compared as machine numbers.** They grow as 2 to the number of open keys, so a comparison that counts down would not end for the two wide splits. The first version of `widest` did that, and Codex found it in review. The control `large-places` has such numbers now.
+
 **A block is never counted twice.** Finding the place walks over the pieces before it, which is quadratic in the units for a balanced plan.
 
-**Times** in milliseconds for five equal requests in one new process: median (least to most) of seven rounds. A process without a request takes 3.46 (3.34 to 3.83).
+**Times** in milliseconds for five equal requests in one new process: median (least to most) of seven rounds. A process without a request takes 3.79 (3.63 to 4.23).
 
 | Plan | Way | Units | Time | Allocated |
 | --- | --- | ---: | ---: | ---: |
-| Two contradictory blocks | Leftmost | 0 | 3.98 (3.76 to 4.09) | 0.78 MB |
-| | | 1 | 4.40 (4.37 to 4.59) | 1.4 MB |
-| Deep | Leftmost | 0 | 6.79 (6.58 to 7.05) | 3.1 MB |
-| | | 8 | 21.3 (21.2 to 21.6) | 3.7 MB |
-| | | 64 | 120 (120 to 125) | 7.8 MB |
-| | CA25D, 64 units of fuel | | 126 (126 to 127) | 8.4 MB |
-| Full | Leftmost | 32 | 7.48 (7.18 to 8.43) | 8.8 MB |
-| | Widest | 32 | 8.89 (8.42 to 9.20) | 13.1 MB |
-| | Leftmost | 255 | 13.2 (12.9 to 13.5) | 23.6 MB |
-| | Widest | 255 | 23.0 (22.5 to 24.2) | 54.6 MB |
-| | CA25D, 8 units of fuel | | 11.8 (11.5 to 12.2) | 12.7 MB |
+| Two contradictory blocks | Leftmost | 0 | 4.23 (4.01 to 5.17) | 0.78 MB |
+| | | 1 | 4.66 (4.48 to 4.85) | 1.4 MB |
+| Deep | Leftmost | 0 | 7.18 (6.96 to 7.34) | 3.1 MB |
+| | | 8 | 21.5 (21.3 to 21.7) | 3.7 MB |
+| | | 64 | 121 (120 to 124) | 7.8 MB |
+| | CA25D, 64 units of fuel | | 127 (126 to 127) | 8.4 MB |
+| Two wide splits | Leftmost | 3 | 11.7 (11.4 to 12.0) | 1.5 MB |
+| | Widest | 3 | 15.4 (15.2 to 16.7) | 1.6 MB |
+| Full | Leftmost | 32 | 7.82 (7.58 to 9.50) | 8.8 MB |
+| | Widest | 32 | 8.22 (8.01 to 8.34) | 9.3 MB |
+| | Leftmost | 255 | 13.6 (13.4 to 14.1) | 23.6 MB |
+| | Widest | 255 | 17.7 (17.4 to 18.3) | 29.6 MB |
+| | CA25D, 8 units of fuel | | 12.4 (11.9 to 13.2) | 12.7 MB |
 
-Opening everything costs about what CA25D costs with fuel for all splits: 5% less in the deep plan, 11% more in the full one with leftmost first. The deep plan is slow in both, because its many keys are looked for in lists of decisions. The live data stays below 0.33 MB (`times.txt`, all rounds in `raw.csv`). Four processors, with nothing else of mine running, and a load of 1.08 before the start.
+Opening everything costs about what CA25D costs with fuel for all splits: 5% less in the deep plan, 9% more in the full one with leftmost first. The deep plan is slow in both, because its many keys are looked for in lists of decisions. The live data stays below 0.33 MB (`times.txt`, all rounds in `raw.csv`). Four processors, with my other jobs paused, and a load of 3.72 from them just before the start.
 
 ## 6. Limits
 
