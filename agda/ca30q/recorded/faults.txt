@@ -1,0 +1,6 @@
+nothing is changed | 0
+a refused path is taken for cut | 279 | bi/ 0 2 0 2 3 // c // e
+the second search forgets the decisions | 46 | bi0010/ 2 2 0 20 2 // c // c (1,0)
+the installed client is asked although decisions were made | 17441 | dc10/ 0 2 0 2 1 // c // e
+the named path isn't used: only the first reply shows it | 624 | cI/1 4 0 2 2 1 // c (0,2) // u (0,2)
+the page has the status of its first reply | 420 | =c; ko021/ 1 2 0 20 1; ro/01 0 2 0 0 3; bo1201/ 3 2 0 2 1; co/ 0 2 0 20 2; bo0000/ 4 2 0 20 2; bo0212/ 5 2 0 20 3; ko011/ 4 2 0 2 2; bo/001 6 1 1 20 4 // 4 e // 4 c
