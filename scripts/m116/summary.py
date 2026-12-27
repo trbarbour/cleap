@@ -62,8 +62,11 @@ def main(path: Path) -> int:
     wrong = sum(r.group == "WRONG" for r in runs.values()) + sum(n for (_, g), n in grid.items() if g == "WRONG") + sum(r[2] == "WRONG" for r in interrupts)
     left = sum(r[2] != "interrupted" or r[4] != "0" for r in interrupts)
     unsteady = sum("then" in r.group for r in runs.values())
-    print(f"\nWrong claims: {wrong}. Interruptions that failed or left a constant: {left}. Requests with two answers: {unsteady}")
-    return 1 if wrong or left or unsteady else 0
+    # The protocol's threshold: accepted evidence takes under 10% longer than with the command, at the median.
+    cost = median(runs[tag, "harness"].middle / runs[tag, "command"].middle for tag in tags if runs[tag, "command"].group == "accepted")
+    print(f"\nAccepted evidence, harness / command at the median: {cost:.2f}, {'under' if cost < 1.1 else 'NOT under'} 1.10")
+    print(f"Wrong claims: {wrong}. Interruptions that failed or left a constant: {left}. Requests with two answers: {unsteady}")
+    return 1 if wrong or left or unsteady or cost >= 1.1 else 0
 
 
 if __name__ == "__main__":
