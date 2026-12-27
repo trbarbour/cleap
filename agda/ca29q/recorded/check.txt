@@ -1,0 +1,33 @@
+searches with a solver / paths tried / numbers' nodes copied / tree nodes copied / calls of the ordinary search / certificates made
+case | certified chain | proposal, quick | proposal, settled | Improved, quick | Improved, settled | Client, quick | Client, settled | ordinary
+small, c | 1 / 0 / 36 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 / 34 / 0
+nothing pays, cut, c | 1 / 0 / 1152 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 7191 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 7191 / 0 | 0 / 0 / 0 / 0 / 7191 / 0
+some answers, cut, c | 1 / 0 / 1335 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 5634 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 5634 / 0 | 0 / 0 / 0 / 0 / 7209 / 0
+some answers, ends, e | 1 / 0 / 1335 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 / 11169 / 0
+long, nothing pays, c | 1 / 0 / 9452 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 160371 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 160371 / 0 | 0 / 0 / 0 / 0 / 160371 / 0
+one draw decided, c | 1 / 0 / 293 / 0 / 0 / 0 | 1 / 1 / 718 / 0 / 0 / 0 | 1 / 1 / 718 / 0 / 0 / 0 | 1 / 0 / 718 / 0 / 0 / 0 | 1 / 0 / 718 / 0 / 151 / 0 | 1 / 0 / 718 / 0 / 0 / 0 | 1 / 0 / 718 / 0 / 151 / 0 | 0 / 0 / 0 / 0 / 152 / 0
+30 decisions, cut, c | 1 / 0 / 1176 / 0 / 0 / 0 | 1 / 1 / 1359 / 0 / 0 / 0 | 1 / 1 / 1359 / 0 / 0 / 0 | 1 / 0 / 1359 / 0 / 0 / 0 | 1 / 0 / 1359 / 0 / 10792 / 0 | 1 / 0 / 1359 / 0 / 0 / 0 | 1 / 0 / 1359 / 0 / 10792 / 0 | 0 / 0 / 0 / 0 / 10858 / 0
+a dependent draw, c |  | 1 / 1 / 0 / 0 / 0 / 0 | 1 / 1 / 0 / 0 / 2531 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 2531 / 0 | 1 / 0 / 0 / 0 / 0 / 0 | 1 / 0 / 0 / 0 / 2531 / 0 | 0 / 0 / 0 / 0 / 2531 / 0
+no package, c | 0 / 0 / 0 / 177477 / 177477 / 0 | 0 / 0 / 0 / 0 / 177477 / 0 | 0 / 0 / 0 / 0 / 177477 / 0 | 0 / 0 / 0 / 0 / 177477 / 0 | 0 / 0 / 0 / 0 / 177477 / 0 | 0 / 0 / 0 / 0 / 177477 / 0 | 0 / 0 / 0 / 0 / 177477 / 0 | 0 / 0 / 0 / 0 / 177477 / 0
+the target drawn, c | 0 / 0 / 0 / 12533 / 12533 / 0 | 0 / 0 / 0 / 0 / 12533 / 0 | 0 / 0 / 0 / 0 / 12533 / 0 | 0 / 0 / 0 / 0 / 12533 / 0 | 0 / 0 / 0 / 0 / 12533 / 0 | 0 / 0 / 0 / 0 / 12533 / 0 | 0 / 0 / 0 / 0 / 12533 / 0 | 0 / 0 / 0 / 0 / 12533 / 0
+case | certified, from the start | proposal, from the start | proposal, one more | Improved settled, one more | Client settled, one more | ordinary
+5 decisions | 5 / 0 / 5165 / 0 / 0 / 0 | 5 / 5 / 5930 / 0 / 0 / 0 | 5 / 5 / 5920 / 0 / 0 / 0 | 5 / 0 / 5920 / 0 / 22355 / 0 | 5 / 0 / 5920 / 0 / 22355 / 0 | 0 / 0 / 0 / 0 / 22370 / 0
+20 decisions | 20 / 0 / 15760 / 0 / 0 / 0 | 20 / 20 / 18820 / 0 / 0 / 0 | 20 / 20 / 18630 / 0 / 0 / 0 | 20 / 0 / 18630 / 0 / 88815 / 0 | 20 / 0 / 18630 / 0 / 88815 / 0 | 0 / 0 / 0 / 0 / 89025 / 0
+20 decisions, answers | 20 / 0 / 23005 / 0 / 0 / 0 | 20 / 11 / 25365 / 0 / 0 / 0 | 20 / 11 / 24985 / 0 / 0 / 0 | 20 / 0 / 24985 / 0 / 31851 / 0 | 20 / 0 / 24985 / 0 / 31851 / 0 | 0 / 0 / 0 / 0 / 92700 / 0
+40 decisions, long | 40 / 0 / 59720 / 0 / 0 / 0 | 40 / 29 / 69440 / 0 / 0 / 0 | 40 / 29 / 68660 / 0 / 0 / 0 | 40 / 0 / 68660 / 0 / 606854 / 0 | 40 / 0 / 68660 / 0 / 606854 / 0 | 0 / 0 / 0 / 0 / 766965 / 0
+5 decisions, no package | 0 / 0 / 0 / 324 / 308 / 0 | 0 / 0 / 0 / 324 / 308 / 0 | 0 / 0 / 0 / 314 / 308 / 0 | 0 / 0 / 0 / 314 / 308 / 0 | 0 / 0 / 0 / 314 / 308 / 0 | 0 / 0 / 0 / 0 / 324 / 0
+
+compared: 251540 requests, 138146 of them after decisions and 27648 sessions; 11 malformed requests refused
+by way: certified chain 29136, proposal, quick 41808, proposal, settled 38224, Improved, quick 14248, Improved, settled 34640, Client, quick 14248, Client, settled 38224, ordinary 38224
+one reply each, by arguments, decisions, budget and fuel
+query | all | path refused | unknown to Client | to Improved | to the proposal | of these the search ends
+change | 3440 | 0 | 477 | 477 | 0 | 0
+wider | 3416 | 0 | 891 | 312 | 0 | 0
+bundle, a dependent draw | 1584 | 1404 | 307 | 307 | 286 | 162
+area, no package | 1576 | 0 | 0 | 0 | 0 | 0
+change, the target drawn | 648 | 0 | 0 | 0 | 0 | 0
+change, after decisions | 6480 | 0 | 667 | 667 | 0 | 0
+wider, after decisions | 4860 | 0 | 634 | 330 | 0 | 0
+bundle, a dependent draw, after decisions | 6480 | 1200 | 553 | 553 | 229 | 32
+area, no package, after decisions | 2430 | 0 | 0 | 0 | 0 | 0
+change, the target drawn, after decisions | 3726 | 0 | 0 | 0 | 0 | 0
