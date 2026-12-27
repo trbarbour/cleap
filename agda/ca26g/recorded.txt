@@ -1,0 +1,30 @@
+compared: 27136 pairs of fuel, 42870 updates and 30378 longer routes, the old table with both, and two tables compared
+compared: 1696 searches in five steps of one unit: with the stopped paths kept, found anew, and by two tables for each step
+queries: 1696
+pairs of fuel: 27136
+  with updates: 7014
+  with updates, and rows that are halted again: 1515
+  with halted rows and new units, but no update: 477
+  with updates in another order than the request's: 3485
+  with one winner among the updates: 714
+noticed: every changed end taken for a result, in 4489 pairs; numbers along the paths, in 5713
+refused: 10 malformed requests
+what one request enters: draws and ends of the tree looked at for stopped paths (stops) and for new ends (ends), positions of the request
+passed for numbers (spots), and nodes that assignments pass one by one (fate)
+request | engine | stops | ends | spots | fate
+8 keys, 4 steps, 8 finished paths | s | 29 | 8 | 61 | 0
+8 keys, 4 steps, 8 finished paths | r | 104 | 8 | 61 | 0
+8 keys, 4 steps, 8 finished paths | b | 0 | 0 | 0 | 4750
+11 keys, 4 steps, 64 finished paths | s | 147 | 8 | 76 | 0
+11 keys, 4 steps, 64 finished paths | r | 576 | 8 | 76 | 0
+11 keys, 4 steps, 64 finished paths | b | 0 | 0 | 0 | 49384
+14 keys, 4 steps, 8 finished paths | s | 41 | 8 | 91 | 0
+14 keys, 4 steps, 8 finished paths | r | 152 | 8 | 91 | 0
+14 keys, 4 steps, 8 finished paths | b | 0 | 0 | 0 | 295234
+14 keys, 4 steps, 512 finished paths | s | 1049 | 8 | 91 | 0
+14 keys, 4 steps, 512 finished paths | r | 4184 | 8 | 91 | 0
+14 keys, 4 steps, 512 finished paths | b | 0 | 0 | 0 | 491842
+64 keys, 4 steps, 8 finished paths | s | 141 | 8 | 341 | 0
+64 keys, 4 steps, 8 finished paths | r | 552 | 8 | 341 | 0
+64 keys, 4 steps, 512 finished paths | s | 1149 | 8 | 341 | 0
+64 keys, 4 steps, 512 finished paths | r | 4584 | 8 | 341 | 0

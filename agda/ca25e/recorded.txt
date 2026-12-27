@@ -1,0 +1,41 @@
+compared: 23856 requests, 1500 of them single blocks: the interval, the status, the prefixes and CA22I's interval; with one unit more, never wider
+  stopped by fuel: 5208
+    lower number above CA22I's: 2264
+    lower number above CA23F's: 516
+    upper number below CA23F's: 297
+    one number already: 1327
+noticed: every stopped prefix counted, above the final number at 1532 requests
+refused: 4 malformed requests
+what one request enters, for one block of 12 keys: starts of the solver (CA15A.Solve.store), questions to it (CA19B.Told.solved), rows built, whole or in part
+(CA13H.Enumerate.extend), and steps along the store (CA13H.Store.meet). e: both numbers and the prefixes. o: CA22I's two numbers
+guards, engine, fuel | answer | starts | questions | rows | steps
+no guard, e, 0 | 1 4096 cut 1 | 1 | 1 | 12 | 0
+no guard, o, 0 | 0 4096 | 1 | 1 | 12 | 0
+no guard, e, 4 | 16 4096 cut 16 | 16 | 16 | 192 | 672
+no guard, o, 4 | 0 4096 | 16 | 16 | 192 | 672
+no guard, e, 8 | 256 4096 cut 256 | 256 | 256 | 3072 | 17408
+no guard, o, 8 | 0 4096 | 256 | 256 | 3072 | 17408
+no guard, e, 11 | 2048 4096 cut 2048 | 2048 | 2048 | 24576 | 157696
+no guard, o, 11 | 0 4096 | 2048 | 2048 | 24576 | 157696
+no guard, e, 12 | 4096 4096 exhausted 0 | 0 | 0 | 0 | 0
+no guard, o, 12 | 4096 4096 | 0 | 0 | 0 | 0
+all equal, e, 0 | 1 4096 cut 1 | 1 | 1 | 12 | 66
+all equal, o, 0 | 0 4096 | 1 | 1 | 12 | 66
+all equal, e, 4 | 2 512 cut 2 | 16 | 16 | 24 | 1108
+all equal, o, 4 | 0 512 | 16 | 16 | 24 | 1108
+all equal, e, 8 | 2 32 cut 2 | 256 | 256 | 24 | 24032
+all equal, o, 8 | 0 32 | 256 | 256 | 24 | 24032
+all equal, e, 11 | 2 4 cut 2 | 2048 | 2048 | 24 | 210894
+all equal, o, 11 | 0 4 | 2048 | 2048 | 24 | 210894
+all equal, e, 12 | 2 2 exhausted 0 | 0 | 0 | 0 | 0
+all equal, o, 12 | 2 2 | 0 | 0 | 0 | 0
+first ones true, e, 0 | 1 4096 cut 1 | 1 | 1 | 12 | 42
+first ones true, o, 0 | 0 4096 | 1 | 1 | 12 | 42
+first ones true, e, 4 | 1 256 cut 1 | 16 | 16 | 12 | 1062
+first ones true, o, 4 | 0 256 | 16 | 16 | 12 | 1062
+first ones true, e, 8 | 16 256 cut 16 | 256 | 256 | 192 | 23648
+first ones true, o, 8 | 0 256 | 256 | 256 | 192 | 23648
+first ones true, e, 11 | 128 256 cut 128 | 2048 | 2048 | 1536 | 207616
+first ones true, o, 11 | 0 256 | 2048 | 2048 | 1536 | 207616
+first ones true, e, 12 | 256 256 exhausted 0 | 0 | 0 | 0 | 0
+first ones true, o, 12 | 256 256 | 0 | 0 | 0 | 0

@@ -1,0 +1,2 @@
+# Step M106 (doc/TASK-LEAN-AFTER-928.md): the orders of the divisors in the finder, an experiment.
+Cleap/Bridge/M106Order.lean

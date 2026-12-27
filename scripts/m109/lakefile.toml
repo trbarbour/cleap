@@ -1,0 +1,16 @@
+# Step M109 (doc/TASK-LEAN-AFTER-928.md): the guards behind a row that can't hold, outside the build. `run.sh` says how to use it.
+name = "M109Measure"
+defaultTargets = ["m109"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m109"
+root = "Measure"

@@ -1,0 +1,5 @@
+clients/CA25E/Against.agda
+clients/CA25E/Controls.agda
+clients/CA25E/Exact.agda
+clients/CA25E/Prefixes.agda
+clients/CA25E/Trees.agda

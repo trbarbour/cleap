@@ -1,0 +1,19 @@
+# Step M112 (doc/TASK-LEAN-AFTER-928.md): four ways to find a line, timed, outside the build. `run.sh` says how to use it.
+name = "M112Measure"
+defaultTargets = ["m112"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Asked"
+
+[[lean_exe]]
+name = "m112"
+root = "Measure"

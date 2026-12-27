@@ -1,0 +1,35 @@
+processors 4, load before 1.12
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+guards, engine, fuel | time | allocated | live
+no guard, e, 0 | 4.10 (3.91 to 4.44) | 346232 | 53576
+no guard, o, 0 | 4.07 (3.95 to 4.29) | 331792 | 53576
+no guard, e, 4 | 5.60 (5.45 to 6.06) | 2555904 | 53576
+no guard, o, 4 | 5.73 (5.30 to 6.03) | 2523080 | 53576
+no guard, e, 8 | 24.18 (23.30 to 24.79) | 57743440 | 211792
+no guard, o, 8 | 24.13 (23.71 to 24.68) | 57431144 | 205360
+no guard, e, 11 | 186.39 (182.89 to 187.45) | 572858552 | 1586416
+no guard, o, 11 | 187.23 (184.13 to 200.65) | 569974992 | 1510472
+no guard, e, 12 | 175.83 (172.93 to 180.21) | 119546168 | 4587216
+no guard, o, 12 | 172.21 (171.17 to 174.55) | 110855800 | 4324808
+all equal, e, 0 | 4.32 (4.20 to 4.72) | 732896 | 53576
+all equal, o, 0 | 4.34 (3.89 to 5.02) | 718456 | 53576
+all equal, e, 4 | 6.37 (5.59 to 6.70) | 3385800 | 53576
+all equal, o, 4 | 6.18 (5.47 to 6.42) | 3356208 | 53576
+all equal, e, 8 | 23.75 (23.38 to 24.73) | 65653056 | 202288
+all equal, o, 8 | 23.50 (23.27 to 24.31) | 65383464 | 195216
+all equal, e, 11 | 182.20 (179.39 to 182.74) | 639087816 | 1591064
+all equal, o, 11 | 179.86 (176.19 to 183.38) | 636534736 | 1515960
+all equal, e, 12 | 51.80 (51.31 to 52.90) | 77800448 | 2986280
+all equal, o, 12 | 51.37 (50.46 to 51.89) | 69110168 | 3112992
+first ones true, e, 0 | 4.29 (4.19 to 4.49) | 447400 | 53576
+first ones true, o, 0 | 4.10 (3.74 to 4.42) | 432960 | 53576
+first ones true, e, 4 | 5.65 (5.33 to 5.83) | 2667024 | 53576
+first ones true, o, 4 | 5.67 (5.51 to 6.08) | 2637592 | 53576
+first ones true, e, 8 | 22.37 (21.91 to 23.50) | 59607680 | 202744
+first ones true, o, 8 | 22.38 (22.06 to 23.12) | 59334856 | 205568
+first ones true, e, 11 | 173.97 (172.64 to 176.08) | 591850464 | 1587688
+first ones true, o, 11 | 171.38 (169.99 to 179.51) | 589275184 | 1512432
+first ones true, e, 12 | 61.53 (59.71 to 97.33) | 80267968 | 2989064
+first ones true, o, 12 | 59.22 (56.90 to 59.85) | 71577592 | 2959736
+nothing, -, 0 | 3.75 (3.65 to 3.91) | 73952 | 53576
