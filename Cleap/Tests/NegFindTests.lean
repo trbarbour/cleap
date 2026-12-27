@@ -117,7 +117,7 @@ cuts of the round, beside the outcome: none
 #guard_msgs in
 #logic_neg_find between.reply (Request.value (between.input 1 3) (.ofNat 2) (listAll := true)) full
 
-#guard_msgs (drop info) in #logic_neg_confirm (pinned.reply (Request.value pinned.input (.ofNat 1)) runP) as not1
+#guard_msgs (drop info) in #logic_neg_confirm (pinned.reply (Request.value pinned.input (.ofNat 1)) runP) as findNot1
 
 /-! **Evidence of the user's own is kept.** -/
 
@@ -128,7 +128,7 @@ searches of the table not exact at this input: valueClash (checker: libXVChecker
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
-#logic_neg_find pinned.reply (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩)) runP
+#logic_neg_find pinned.reply (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.findNot1.excluded⟩)) runP
 
 /-! The rows of a requested value are read only where the result is a difference (step M9). -/
 
