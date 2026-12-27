@@ -1,0 +1,19 @@
+# Step M101 (doc/TASK-LEAN-AFTER-867.md): lines that nothing uses, counted and timed, outside the build. `run.sh` says how to use it.
+name = "M101Measure"
+defaultTargets = ["m101"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Asked"
+
+[[lean_exe]]
+name = "m101"
+root = "Measure"
