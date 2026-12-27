@@ -24,28 +24,28 @@ def leaves {α : Type} (x : Command.CommandElabM α) : Command.CommandElabM (Exc
   return (o, ds.length, es.length)
 
 /-- One request by a policy, and what it says. -/
-def one (p : Policy) (s : Setup) (ans w : Term) (name : Name) : Command.CommandElabM String := do
+def one (p : Policy) (s : Setup) (ans w : Term) (name : Name) (reader : Expr → MetaM (Option Refusal) := M19Confirm.readRefusal) : Command.CommandElabM String := do
   let (o, ds, es) ← leaves <| Cleap.Meta.Atomic.atomically <| Command.liftTermElabM do
     let r ← M19Confirm.readAsked ans
     let w ← Term.elabTermEnsuringType w (mkConst ``Evidence)
     Term.synthesizeSyntheticMVarsNoPostponing
-    confirm p s r (← instantiateMVars w) (r.query ++ name)
+    confirm p s r (← instantiateMVars w) (r.query ++ name) reader
   let said ← match o with
     | .ok a => pure a.text
     | .error e => if e.isInterrupt then pure "interrupted" else e.toMessageData.toString
   return if ds + es = 0 then said else s!"{said}; {ds} declarations and {es} entries left"
 
 /-- Both policies, each in the environment from before. They are said once if they agree. -/
-def both (s : BaseIO Setup) (ans w : Term) : Command.CommandElabM Unit := do
-  let a ← Cleap.Meta.Atomic.restoringEnv do one .every (← s) ans w `asked
-  let b ← Cleap.Meta.Atomic.restoringEnv do one .recovered (← s) ans w `asked
+def both (s : Setup) (ans w : Term) (reader : Expr → MetaM (Option Refusal) := M19Confirm.readRefusal) : Command.CommandElabM Unit := do
+  let a ← Cleap.Meta.Atomic.restoringEnv do one .every s ans w `asked reader
+  let b ← Cleap.Meta.Atomic.restoringEnv do one .recovered s ans w `asked reader
   logInfo (if a == b then m!"both: {a}" else m!"every: {a}\nrecovered: {b}")
 
 syntax "#m132 " term:max " by " term:max (" [" m116_limit,* "]")? : command
 elab_rules : command
   | `(#m132 $ans by $w $[[$ls,*]]?) => do
     let l ← Command.liftTermElabM <| limits ((ls.map (·.getElems)).getD #[])
-    both (pure { limits := l }) ans w
+    both { limits := l } ans w
 
 local macro "boxes% " k:term:max : term => `((boxes.replyAny (Request.any (boxes.input 5 $k)) runBoxes))
 local macro "bare% " k:term:max : term => `((boxesBare.replyAny (Request.any (boxesBare.input 5 $k)) runBare))
@@ -129,7 +129,8 @@ info: both: refused, proved: line 0 is the first that doesn't follow: what follo
 The reader gives the reason of an earlier attempt: line 0 with the constant 7. Such a reader stands for any fault between the reduction and the message. -/
 
 def stale : Refusal := .derivation (.line 0 (.differs ([1, 1, -1], 7)))
-def staleSetup (check : M116Stops.Budget := {}) : BaseIO Setup := return { limits := { check }, reader := fun _ => return some stale }
+/-- Both policies with that reader. -/
+def bothStale (ans w : Term) (check : M116Stops.Budget := {}) : Command.CommandElabM Unit := both { limits := { check } } ans w fun _ => return some stale
 
 /- **After a rejection `every` notices and `recovered` repeats it.** -/
 /--
@@ -137,24 +138,24 @@ info: every: rejected, without a reason: the reason that was read isn't confirme
 recovered: refused, as read: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] with the constant 7
 -/
 #guard_msgs in
-run_cmd do both staleSetup (← `(boxes% 1)) (← `(.guards (by_ 2)))
+run_cmd do bothStale (← `(boxes% 1)) (← `(.guards (by_ 2)))
 /- After a stop both notice, for wrong evidence and for right evidence. -/
 /--
 info: both: undecided: the check stopped at the heartbeat limit
 -/
 #guard_msgs in
-run_cmd do both (staleSetup ⟨512, 1⟩) (← `(boxes% 1)) (← `(.guards (by_ 2)))
+run_cmd do bothStale (← `(boxes% 1)) (← `(.guards (by_ 2))) ⟨512, 1⟩
 /--
 info: both: undecided: the check stopped at the heartbeat limit
 -/
 #guard_msgs in
-run_cmd do both (staleSetup ⟨512, 1⟩) (← `(boxes% 1)) (← `(.guards (by_ 1)))
+run_cmd do bothStale (← `(boxes% 1)) (← `(.guards (by_ 1))) ⟨512, 1⟩
 /- Right evidence that is accepted: the reader isn't asked. -/
 /--
 info: both: accepted; 2 declarations and 4 entries left
 -/
 #guard_msgs in
-run_cmd do both staleSetup (← `(boxes% 1)) (← `(.guards (by_ 1)))
+run_cmd do bothStale (← `(boxes% 1)) (← `(.guards (by_ 1)))
 
 /-! ## Interruption between two phases -/
 

@@ -150,13 +150,11 @@ inductive Gap where
   | beforeInstall
   deriving DecidableEq
 
-/-- How the phases run. The last two are for tests. -/
+/-- How the phases run. -/
 structure Setup where
   limits : Limits := {}
-  /-- What happens between two phases. An interruption that arrives there is thrown there. -/
+  /-- For tests: what happens between two phases. An interruption that arrives there is thrown there. -/
   between : Gap → BaseIO Unit := fun _ => pure ()
-  /-- What reads a reason. -/
-  reader : Expr → MetaM (Option Refusal) := readRefusal
 
 def Setup.gap (s : Setup) (g : Gap) : MetaM Unit := do
   s.between g
@@ -179,13 +177,13 @@ def check (s : Setup) (statement : Expr) : MetaM (Check (Expr × Environment)) :
   | .error (.declTypeMismatch ..) => return .rejected
   | .error e => throwKernelException e
 
-/-- **The evidence `w` judged by a policy, and installed if it is accepted**: the theorem `name`, by the generators' own function, as `#logic_neg_confirm` does it. -/
-def confirm (p : Policy) (s : Setup) (r : Asked) (w : Expr) (name : Name) : MetaM (Answer Unit) := do
+/-- **The evidence `w` judged by a policy, and installed if it is accepted**: the theorem `name`, by the generators' own function, as `#logic_neg_confirm` does it. `reader` reads a reason, and tests give another one. -/
+def confirm (p : Policy) (s : Setup) (r : Asked) (w : Expr) (name : Name) (reader : Expr → MetaM (Option Refusal) := readRefusal) : MetaM (Answer Unit) := do
   if (← getEnv).contains name then refuse m!"`{name}` already exists; the generator does not overwrite or reuse it"
   let whole ← r.at_ ``refusal? ``refusalAny? w
   let answer ← judge p
     (check := do check s (← mkEq (← r.at_ ``M19Cert.confirm ``confirmAny w) (mkConst ``Bool.true)))
-    (read := do s.gap .beforeRead; M116Stops.within s.limits.read (← s.limits.token .read) (s.reader whole))
+    (read := do s.gap .beforeRead; M116Stops.within s.limits.read (← s.limits.token .read) (reader whole))
     (prove := fun why => do
       s.gap .beforeProof
       M116Stops.kernelSays s.limits.reason (← mkEq whole (← mkAppM ``Option.some #[toExpr why])) (← s.limits.token .reason))
