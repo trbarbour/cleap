@@ -1,0 +1,10 @@
+# Step REP74 (doc/TASK-LEAN-AFTER-867.md): an independent search for an absent surplus tail.
+Cleap/Bridge/REP74Check.lean
+Cleap/Bridge/REP74Find.lean
+Cleap/Bridge/REP74Reduce.lean
+Cleap/Bridge/REP74Sound.lean
+Cleap/Bridge/REP74Table.lean
+Cleap/Tests/REP74Absent.lean
+Cleap/Tests/REP74First.lean
+Cleap/Tests/REP74Last.lean
+Cleap/Tests/REP74Plan.lean
