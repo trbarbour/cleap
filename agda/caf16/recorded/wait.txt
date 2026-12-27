@@ -1,0 +1,21 @@
+At most 40 jobs ran at once. Seconds with so many: 35: 763, 36: 674, 37: 1168, 38: 1927, 39: 3974, 40: 5214
+5699 jobs of 499 CI runs: wait for a machine 4 to 1077, median 7; 682 waited longer than 60 s
+GitHub lists a job 0 to 2 s after the last job that it needs has ended, so the needs are right
+when one of these started, 31 to 39, median 38 others ran; at least 35 for 674 of 682
+
+## By the number of study jobs: runs with an Agda job that waited longer than a minute, and the delay on the deciding path
+2	11 of 65 runs	longest wait 7 to 482, median 19	on the path 16 to 508, median 22	mean 68
+3	27 of 74 runs	longest wait 7 to 406, median 22	on the path 18 to 630, median 33	mean 113
+5	21 of 76 runs	longest wait 7 to 1077, median 21	on the path 17 to 1206, median 24	mean 157
+
+## The queue replayed: all recorded jobs at their recorded times, with this many machines
+as it was, 40 machines, 7 s to get one: whole run, model by record, for 215 runs with study jobs: median 1.00, 0.82 to 1.45; 678 jobs wait longer than 60 s, 682 did
+the 37 runs with three jobs and more than 1,580 files, dealt to five by the model: the slowest job is 0.98 times what the line of the real five says (median)
+study jobs changed in the 76 runs that had five, 258 s of setup in each job:
+study jobs	slowest study job	runs with one over 1800 s	whole run	a tenth longer than	mean	study jobs together	the hours of 06:00 to 08:00
+3	1546	8	1668	1879	1651	4137	1585
+4	1276	0	1414	1563	1405	4395	1423
+5	1104	0	1240	1587	1278	4653	1425
+6	992	0	1138	1711	1216	4911	1411
+8	848	0	1106	1860	1211	5427	1557
+recorded			1240	1682	1278		1267 (25 runs)
