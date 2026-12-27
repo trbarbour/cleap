@@ -41,3 +41,10 @@ command's own search stops the whole command on some weeks, so a finder that run
 - **Choice**: `capped` keeps today's messages, so it is proposed if it answers what `first` answers and no week takes more than 2 s longer than with `first`. Otherwise `first`.
 
 The choice of the command's order stays Tim's. Changes after the first run are listed below, with their reason.
+
+## Added after the runs
+
+- Before this file was committed, `first` had answered two of the weeks (the base week and Ben without Tuesday or a Thursday hour) to see that the command works. Nothing else had run.
+- Set 2 counts each place where a request stands in `Client.lean`: 333 places, 34 of them not closed terms there. Step M33 counts 216 different requests.
+- **The rules chose `first`**: `capped` answers the same, and is up to 6.7 s slower on a week. The report proposes `first` under a name of its own, for a reason that I hadn't thought of here: 31 requests go
+  from "open" to "no", although "open" is what the answer object with its table says.
