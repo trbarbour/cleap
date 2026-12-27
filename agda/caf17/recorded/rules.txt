@@ -1,0 +1,27 @@
+ok      the longest job
+ok      a job stopped at the limit: at least so long, not a time
+ok      a job stopped at the limit: its machine time counts
+ok      a job that failed at once isn't a short one
+ok      a job that somebody cancelled wasn't stopped at the limit
+ok      a run without study jobs
+ok      a retry: the copied times aren't those of the new attempt
+ok      a retry: copied jobs cost nothing
+ok      even machines: the slower machine's job shrinks
+ok      even machines: the tools' time stays
+ok      two jobs of a run with the same group
+ok      the median and nine tenths
+ok      stopped jobs move the median, but have no end
+ok      no sample
+ok      limits for the median: the second and the ninth of ten
+ok      limits for the tail: ten runs give no upper one
+ok      limits: five runs give none for the median
+ok      limits: chances add up
+ok      the difference of two samples, and nothing drawn if all are equal
+ok      the difference: the same each time
+ok      like size: only what has a neighbour
+ok      a landing: its run counts once, the changes' own runs beside it
+ok      a landing: a change without a run of its own
+ok      a landing: two changes of one study
+ok      a landing: a study of no change
+ok      a landing: a landing isn't a change of its own
+26 of 26 as expected

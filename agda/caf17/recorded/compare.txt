@@ -1,0 +1,55 @@
+## Like size: runs that have one of the other kind within 25 files
+11 runs with five jobs, 2156 to 2191, median 2177 files; 13 with six, 2177 to 2203, median 2191 files
+seconds	quantile	five	five, limits	six	six, limits	six minus five	its limits
+longest study job	median	1,305	1,180 to 1,382	1,107	1,081 to 1,213	-198	-266 to -72
+longest study job	nine tenths	1,382	1,361 to unknown	1,281	1,153 to unknown	-101	-347 to +33
+the same on even machines (219 s for the sources)	median	1,089	1,076 to 1,121	1,002	970 to 1,037	-87	-128 to -56
+the same on even machines (219 s for the sources)	nine tenths	1,121	1,106 to unknown	1,058	1,028 to unknown	-63	-113 to -46
+longest wait of an Agda job for a machine	median	18	14 to 21	19	17 to 22	+1	-2 to +7
+longest wait of an Agda job for a machine	nine tenths	21	19 to unknown	122	21 to unknown	+101	-1 to +192
+waiting on the deciding path	median	20	19 to 21	31	21 to 45	+11	+2 to +19
+waiting on the deciding path	nine tenths	21	20 to unknown	72	37 to unknown	+51	+16 to +158
+whole run, to its verdict	median	1,337	1,213 to 1,413	1,210	1,135 to 1,280	-127	-235 to -4
+whole run, to its verdict	nine tenths	1,413	1,396 to unknown	1,316	1,233 to unknown	-97	-300 to +81
+machine time of the Agda jobs	median	8,413	7,837 to 8,708	8,599	8,389 to 8,928	+186	-109 to +611
+machine time of the Agda jobs	nine tenths	8,708	8,501 to unknown	9,038	8,766 to unknown	+330	-76 to +721
+
+## All runs, of any size
+80 runs with five jobs, 1705 to 2191, median 1966 files; 29 with six, 2177 to 2340, median 2234 files
+seconds	quantile	five	five, limits	six	six, limits	six minus five	its limits
+longest study job	median	1,116	1,092 to 1,179	1,113	1,090 to 1,208	-3	-65 to +63
+longest study job	nine tenths	1,305	1,247 to 1,382	1,356	1,222 to unknown	+51	-89 to +125
+the same on even machines (219 s for the sources)	median	1,009	987 to 1,026	1,027	992 to 1,050	+18	-25 to +42
+the same on even machines (219 s for the sources)	nine tenths	1,101	1,071 to 1,142	1,085	1,058 to unknown	-16	-50 to +64
+longest wait of an Agda job for a machine	median	21	18 to 21	18	17 to 21	-3	-3 to +1
+longest wait of an Agda job for a machine	nine tenths	460	112 to 927	37	21 to unknown	-423	-722 to +10
+waiting on the deciding path	median	22	21 to 28	22	20 to 28	+0	-4 to +6
+waiting on the deciding path	nine tenths	271	189 to 1,143	48	36 to unknown	-223	-980 to -77
+whole run, to its verdict	median	1,240	1,189 to 1,269	1,174	1,141 to 1,251	-66	-108 to +15
+whole run, to its verdict	nine tenths	1,551	1,389 to 1,998	1,390	1,280 to unknown	-161	-565 to +51
+machine time of the Agda jobs	median	7,532	7,381 to 7,746	8,599	8,413 to 8,880	+1,067	+855 to +1,336
+machine time of the Agda jobs	nine tenths	8,388	8,207 to 8,648	9,222	8,917 to unknown	+834	+479 to +1,074
+
+## Like size, by the number of study directories that differ from the base: median of the longest study job, five and six
+none	1,519 (1 runs)	1,095 (3 runs)
+one	1,244 (8 runs)	1,140 (8 runs)
+two or more	1,372 (2 runs)	1,120 (2 runs)
+
+## Like size, by the sort of run: median of the longest study job, five and six
+main	1,312 (2 runs)	1,130 (2 runs)
+landing	1,382 (1 runs)	1,086 (1 runs)
+change	1,265 (8 runs)	1,105 (10 runs)
+
+## How much of the scatter is the machines': the longest study job by the line through the runs of its number of jobs
+5 jobs, longest study job: 0.77 to 1.19, eight tenths within 0.90 to 1.09; +0.65 s for each file more, 1,419 s at 2,400 files
+5 jobs, the same on even machines (219 s for the sources): 0.93 to 1.20, eight tenths within 0.96 to 1.05; +0.39 s for each file more, 1,175 s at 2,400 files
+6 jobs, longest study job: 0.89 to 1.26, eight tenths within 0.89 to 1.19; +0.24 s for each file more, 1,155 s at 2,400 files
+6 jobs, the same on even machines (219 s for the sources): 0.92 to 1.11, eight tenths within 0.93 to 1.06; +0.28 s for each file more, 1,066 s at 2,400 files
+if each file more adds 5/6 of what it added to five jobs (0.55 s), a run as unlucky as the worst with six (1.26 times the line) reaches the limit at 2,894 files
+
+## On the deciding path, the last Agda job before a verdict
+5 jobs: 71 agda, 9 agda-roots
+6 jobs: 21 agda, 8 agda-roots
+
+## Runs needed
+an upper limit for the slowest tenth needs 36 runs
