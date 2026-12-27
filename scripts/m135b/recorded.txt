@@ -1,0 +1,160 @@
+77 requests in parts, 514 commands
+
+== the commands with the heartbeat limit 200000, times in ms
+  twos    show   15: no 15; median 708, most 1183
+  twos    find   15: no 15; median 132, most 1211
+          find: direct 8, the fast search reached one of its own limits 7
+  strip   show    6: open 6; median 3240, most 3826
+  strip   find    6: no 3, open 3; median 1756, most 3682
+          find: direct 3, the fast search reached one of its own limits 3
+  purse   show   12: yes 5, open 7; median 4804, most 15330
+  purse   find   12: yes 5, no 1, open 6; median 3611, most 16782
+          find: the fast search reached one of its own limits 8, direct 4
+  thick   show   12: yes 1, no 1, limit 10; median 22793, most 24288
+  thick   find   12: yes 1, no 6, limit 5; median 1191, most 25029
+          find: direct 6, - 5, the fast search reached one of its own limits 1
+  digits  show   24: yes 6, no 12, open 4, limit 2; median 563, most 31456
+  digits  find   24: yes 6, no 12, open 5, limit 1; median 434, most 30285
+          find: the fast search reached one of its own limits 18, direct 5, - 1
+  crowd   show    4: yes 1, limit 3; median 21166, most 22153
+  crowd   find    4: yes 2, no 2; median 424, most 456
+          find: direct 4
+  circle  show    4: yes 3, no 1; median 2428, most 18422
+  circle  find    4: yes 3, no 1; median 537, most 856
+          find: direct 4
+  week    show   26: yes 13, no 1, limit 12; median 7304, most 23933
+  week    table  26: yes 13, no 1, limit 12; median 7355, most 25532
+  only find replies, no: thick:0 (direct)
+  only find replies, no: thick:3 (direct)
+  only find replies, no: thick:4 (direct)
+  only find replies, no: thick:5 (direct)
+  only find replies, no: thick:6 (direct)
+  only find replies, open: digits:9 (the fast search reached one of its own limits)
+  only find replies, yes: crowd:0 (direct)
+  only find replies, no: crowd:2 (direct)
+  only find replies, no: crowd:3 (direct)
+
+== the commands with the heartbeat limit 20000, times in ms
+  twos    show   15: no 15; median 733, most 1466
+  twos    find   15: no 15; median 139, most 1199
+          find: direct 8, the fast search reached one of its own limits 7
+  strip   show    6: limit 6; median 3405, most 4533
+  strip   find    6: no 3, open 3; median 1792, most 3941
+          find: direct 3, the fast search reached one of its own limits 3
+  purse   show   12: yes 4, limit 8; median 2300, most 4983
+  purse   find   12: yes 5, no 1, limit 6; median 2473, most 3904
+          find: - 6, direct 4, the fast search reached one of its own limits 2
+  thick   show   12: yes 1, no 1, limit 10; median 2187, most 2492
+  thick   find   12: yes 1, no 6, limit 5; median 1108, most 2831
+          find: direct 6, - 5, the fast search reached one of its own limits 1
+  digits  show   24: yes 6, no 9, limit 9; median 588, most 2282
+  digits  find   24: yes 6, no 9, limit 9; median 436, most 2380
+          find: the fast search reached one of its own limits 10, - 9, direct 5
+  crowd   show    4: limit 4; median 2206, most 2867
+  crowd   find    4: yes 2, no 2; median 444, most 459
+          find: direct 4
+  circle  show    4: yes 2, limit 2; median 1835, most 3810
+  circle  find    4: yes 3, no 1; median 518, most 957
+          find: direct 4
+  only find replies, no: strip:5 (direct)
+  only find replies, no: strip:97 (direct)
+  only find replies, no: strip:809 (direct)
+  only find replies, open: strip:907 (the fast search reached one of its own limits)
+  only find replies, open: strip:1009 (the fast search reached one of its own limits)
+  only find replies, open: strip:10007 (the fast search reached one of its own limits)
+  only find replies, yes: purse:0 (direct)
+  only find replies, no: purse:6 (direct)
+  only find replies, no: thick:0 (direct)
+  only find replies, no: thick:3 (direct)
+  only find replies, no: thick:4 (direct)
+  only find replies, no: thick:5 (direct)
+  only find replies, no: thick:6 (direct)
+  only find replies, yes: crowd:0 (direct)
+  only find replies, yes: crowd:1 (direct)
+  only find replies, no: crowd:2 (direct)
+  only find replies, no: crowd:3 (direct)
+  only find replies, yes: circle:2 (direct)
+  only find replies, no: circle:3 (direct)
+
+== the commands with the heartbeat limit 10000, times in ms
+  twos    show   15: no 15; median 736, most 1173
+  twos    find   15: no 15; median 138, most 1520
+          find: direct 8, the fast search reached one of its own limits 7
+  strip   show    6: limit 6; median 1159, most 1562
+  strip   find    6: no 3, limit 3; median 648, most 1321
+          find: direct 3, - 3
+  purse   show   12: yes 2, limit 10; median 1189, most 2198
+  purse   find   12: yes 2, no 1, limit 9; median 1565, most 2408
+          find: - 9, direct 2, the fast search reached one of its own limits 1
+  thick   show   12: yes 1, limit 11; median 1085, most 1352
+  thick   find   12: no 6, limit 6; median 925, most 1548
+          find: direct 6, - 6
+  digits  show   24: yes 6, no 9, limit 9; median 613, most 1190
+  digits  find   24: yes 6, no 9, limit 9; median 433, most 1199
+          find: the fast search reached one of its own limits 10, - 9, direct 5
+  crowd   show    4: limit 4; median 1084, most 1099
+  crowd   find    4: yes 2, no 2; median 423, most 455
+          find: direct 4
+  circle  show    4: yes 1, limit 3; median 1033, most 1693
+  circle  find    4: yes 1, no 1, limit 2; median 792, most 1108
+          find: direct 2, - 2
+  only find replies, no: strip:5 (direct)
+  only find replies, no: strip:97 (direct)
+  only find replies, no: strip:809 (direct)
+  only find replies, no: purse:6 (direct)
+  only find replies, no: thick:0 (direct)
+  only find replies, no: thick:3 (direct)
+  only find replies, no: thick:4 (direct)
+  only find replies, no: thick:5 (direct)
+  only find replies, no: thick:6 (direct)
+  LOST thick:9: show yes, find limit
+  only find replies, no: thick:11 (direct)
+  only find replies, yes: crowd:0 (direct)
+  only find replies, yes: crowd:1 (direct)
+  only find replies, no: crowd:2 (direct)
+  only find replies, no: crowd:3 (direct)
+  only find replies, no: circle:3 (direct)
+
+== the usual limit, each request: `find` minus `show` in ms
+  twos      8 answers: median -629, most -529, more than 100 ms slower 0
+  twos      7 misses: median 18, most 72, more than 100 ms slower 0
+  strip     3 answers: median -3115, most -2902, more than 100 ms slower 0
+  strip     3 misses: median -63, most 472, more than 100 ms slower 1
+  purse     4 answers: median -3032, most -1041, more than 100 ms slower 0
+  purse     8 misses: median 541, most 2397, more than 100 ms slower 7
+  thick     6 answers: median -22678, most -2203, more than 100 ms slower 0
+  thick     6 misses: median 723, most 1406, more than 100 ms slower 5
+  digits    5 answers: median -105, most -84, more than 100 ms slower 0
+  digits   19 misses: median 30, most 426, more than 100 ms slower 4
+  crowd     4 answers: median -20788, most -2447, more than 100 ms slower 0
+  circle    4 answers: median -1709, most -470, more than 100 ms slower 0
+
+== the parts, with the command's own limits; thousands of heartbeats
+  twos      8 answers: ms: read median 26, most 37; search median 9, most 75; kernel median 31, most 39; table median 671, most 864. Beats: before the table at most 638, the table at most 6212
+  twos      7 misses: ms: read median 26, most 40; search median 1, most 10; kernel none; table median 735, most 1107. Beats: before the table at most 199, the table at most 6212
+  strip     3 answers: ms: read median 42, most 46; search median 19, most 59; kernel median 35, most 38; table median 3131, most 3144. Beats: before the table at most 632, the table at most 22383
+  strip     3 misses: ms: read median 30, most 33; search median 175, most 181; kernel none; table median 3076, most 3207. Beats: before the table at most 1403, the table at most 22377
+  purse     4 answers: ms: read median 75, most 110; search median 178, most 881; kernel median 80, most 106; table median 3185, most 7620. Beats: before the table at most 3989, the table at most 50298
+  purse     8 misses: ms: read median 66, most 114; search median 679, most 1382; kernel none; table median 5465, most 13630. Beats: before the table at most 5138, the table at most 114679
+  thick     6 answers: ms: read median 148, most 175; search median 3, most 6; kernel median 177, most 302; table median 21240, most 22538. Beats: before the table at most 1572, the table at most 200000
+  thick     6 misses: ms: read median 132, most 363; search median 877, most 1515; kernel none; table median 21180, most 22224. Beats: before the table at most 9831, the table at most 200000
+  digits    5 answers: ms: read median 41, most 53; search median 1, most 113; kernel median 40, most 48; table median 189, most 787. Beats: before the table at most 1438, the table at most 6420
+  digits   19 misses: ms: read median 51, most 66; search median 1, most 136; kernel none; table median 1081, most 28397. Beats: before the table at most 1186, the table at most 216108
+  crowd     4 answers: ms: read median 199, most 218; search median 10, most 19; kernel median 168, most 203; table median 19224, most 20382. Beats: before the table at most 2464, the table at most 200000
+  circle    4 answers: ms: read median 211, most 317; search median 6, most 14; kernel median 218, most 283; table median 2151, most 18141. Beats: before the table at most 4512, the table at most 171175
+
+== the settings: answers, of them not with the usual limits, and lost; misses that the table answers; misses of both
+  usual         34 +0 -0; table answers 23 of 43 misses, neither 20; causes {'limit': 43}; all parts at most 216643 thousand heartbeats at a miss
+  long          44 +10 -0; table answers 15 of 33 misses, neither 18; causes {'limit': 33}; all parts at most 216643 thousand heartbeats at a miss
+  steps=10      19 +0 -15; table answers 31 of 58 misses, neither 27; causes {'limit': 58}; all parts at most 216643 thousand heartbeats at a miss
+  divisors=0    27 +0 -7; table answers 26 of 50 misses, neither 24; causes {'limit': 50}; all parts at most 216643 thousand heartbeats at a miss
+  facts=15      33 +1 -2; table answers 25 of 44 misses, neither 19; causes {'limit': 44}; all parts at most 216643 thousand heartbeats at a miss
+  table=128     27 +0 -7; table answers 30 of 50 misses, neither 20; causes {'limit': 50}; all parts at most 216640 thousand heartbeats at a miss
+
+== the kernel's check of a derivation, by the longest number in it
+  usual     0 to   64 bits:  17 derivations of up to 3 lines; ms: median 123, most 302 (thick:3, 28 bits)
+  usual    64 to  256 bits:   7 derivations of up to 2 lines; ms: median 39, most 48 (digits:19, 152 bits)
+  long      0 to   64 bits:  17 derivations of up to 3 lines; ms: median 118, most 231 (circle:3, 1 bits)
+  long     64 to  256 bits:   7 derivations of up to 2 lines; ms: median 28, most 44 (digits:19, 152 bits)
+  long    256 to  512 bits:   8 derivations of up to 2 lines; ms: median 41, most 69 (digits:22, 494 bits)
+  long    512 to 1100 bits:   1 derivations of up to 1 lines; ms: median 94, most 94 (digits:14, 528 bits)
