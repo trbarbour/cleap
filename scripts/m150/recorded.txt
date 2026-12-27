@@ -1,0 +1,186 @@
+Reading, and what is in the checks, ms
+
+| Request | Lines | parse list | parse thin | elaborate list | elaborate thin | check load | check scan | check scan-raw |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| batches-10-12-1-reduced | 6 | 1 | 1 | 21 | 15 | 1 | 3 | 2 |
+| batches-28-12-1-reduced | 20 | 3 | 2 | 123 | 48 | 1 | 15 | 8 |
+| batches-56-12-1 | 45 | 10 | 5 | 1,142 | 150 | 3 | 68 | 39 |
+| batches-84-20-5 | 74 | 28 | 8 | 3,381 | 260 | 8 | 172 | 67 |
+| batches-91-24-7-reduced | 86 | 31 | 12 | 4,629 | 361 | 9 | 161 | 70 |
+| exams-5-4-written-reduced | 24 | 5 | 4 | 212 | 136 | 2 | 20 | 10 |
+| exams-7-6-written-reduced | 60 | 15 | 14 | 1,356 | 407 | 8 | 115 | 47 |
+| dense-64-1in16 | 24 | 9 | 29 | 936 | 1,408 | 4 | 78 | 35 |
+| dense-64-1in4 | 24 | 11 | 36 | 914 | 1,734 | 5 | 84 | 37 |
+| dense-64-1in2 | 24 | 10 | 56 | 956 | 2,168 | 4 | 57 | 29 |
+| dense-64-1in1 | 24 | 11 | 40 | 1,107 | 2,106 | 3 | 24 | 13 |
+| dense-16-1in1 | 24 | 5 | 12 | 172 | 305 | 2 | 6 | 4 |
+
+Kernel, check, ms
+
+| Request | Lines | list | packed | thin | packed-raw | thin-raw |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| batches-10-12-1-reduced | 6 | 25 | 15 | 13 | 14 | 12 |
+| batches-28-12-1-reduced | 20 | 155 | 71 | 62 | 61 | 53 |
+| batches-56-12-1 | 45 | 895 | 427 | 299 | 203 | 176 |
+| batches-84-20-5 | 74 | 1,731 | 737 | 505 | 496 | 447 |
+| batches-91-24-7-reduced | 86 | 2,010 | 857 | 704 | 622 | 529 |
+| exams-5-4-written-reduced | 24 | 187 | 150 | 140 | 121 | 132 |
+| exams-7-6-written-reduced | 60 | 1,121 | 805 | 760 | 769 | 695 |
+| dense-64-1in16 | 24 | 492 | 582 | 451 | 497 | 415 |
+| dense-64-1in4 | 24 | 425 | 658 | 536 | 707 | 667 |
+| dense-64-1in2 | 24 | 420 | 775 | 586 | 641 | 650 |
+| dense-64-1in1 | 24 | 283 | 719 | 541 | 587 | 508 |
+| dense-16-1in1 | 24 | 116 | 198 | 182 | 184 | 187 |
+
+Kernel, early, ms
+
+| Request | Lines | list | packed | thin | packed-raw | thin-raw |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| batches-10-12-1-reduced | 6 | 3 | 4 | 4 | 4 | 3 |
+| batches-28-12-1-reduced | 20 | 6 | 17 | 6 | 10 | 6 |
+| batches-56-12-1 | 45 | 12 | 57 | 14 | 38 | 11 |
+| batches-84-20-5 | 74 | 26 | 143 | 23 | 80 | 22 |
+| batches-91-24-7-reduced | 86 | 38 | 177 | 26 | 90 | 24 |
+| exams-5-4-written-reduced | 24 | 11 | 26 | 12 | 24 | 11 |
+| exams-7-6-written-reduced | 60 | 31 | 128 | 38 | 72 | 33 |
+| dense-64-1in16 | 24 | 30 | 172 | 81 | 125 | 76 |
+| dense-64-1in4 | 24 | 34 | 428 | 284 | 327 | 234 |
+| dense-64-1in2 | 24 | 23 | 467 | 371 | 430 | 397 |
+| dense-64-1in1 | 24 | 21 | 505 | 481 | 451 | 381 |
+| dense-16-1in1 | 24 | 13 | 76 | 46 | 63 | 46 |
+
+Kernel, late, ms
+
+| Request | Lines | list | packed | thin | packed-raw | thin-raw |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| batches-10-12-1-reduced | 6 | 27 | 18 | 16 | 16 | 14 |
+| batches-28-12-1-reduced | 20 | 142 | 75 | 64 | 58 | 55 |
+| batches-56-12-1 | 45 | 670 | 289 | 309 | 288 | 251 |
+| batches-84-20-5 | 74 | 2,072 | 704 | 458 | 442 | 375 |
+| batches-91-24-7-reduced | 86 | 2,043 | 820 | 714 | 737 | 541 |
+| exams-5-4-written-reduced | 24 | 186 | 132 | 120 | 155 | 116 |
+| exams-7-6-written-reduced | 60 | 1,341 | 1,095 | 1,008 | 1,029 | 1,008 |
+| dense-64-1in16 | 24 | 491 | 1,119 | 1,063 | 785 | 787 |
+| dense-64-1in4 | 24 | 470 | 1,348 | 1,299 | 1,362 | 1,216 |
+| dense-64-1in2 | 24 | 306 | 1,138 | 1,114 | 1,090 | 997 |
+| dense-64-1in1 | 24 | 245 | 1,092 | 895 | 1,003 | 1,033 |
+| dense-16-1in1 | 24 | 123 | 213 | 186 | 207 | 197 |
+
+Kernel, ratio to `list`
+
+| Request | Lines | packed | thin | packed-raw | thin-raw |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| batches-10-12-1-reduced | 6 | 0.60 | 0.55 | 0.56 | 0.50 |
+| batches-28-12-1-reduced | 20 | 0.46 | 0.40 | 0.39 | 0.34 |
+| batches-56-12-1 | 45 | 0.48 | 0.33 | 0.23 | 0.20 |
+| batches-84-20-5 | 74 | 0.43 | 0.29 | 0.29 | 0.26 |
+| batches-91-24-7-reduced | 86 | 0.43 | 0.35 | 0.31 | 0.26 |
+| exams-5-4-written-reduced | 24 | 0.80 | 0.75 | 0.65 | 0.71 |
+| exams-7-6-written-reduced | 60 | 0.72 | 0.68 | 0.69 | 0.62 |
+| dense-64-1in16 | 24 | 1.18 | 0.92 | 1.01 | 0.84 |
+| dense-64-1in4 | 24 | 1.55 | 1.26 | 1.66 | 1.57 |
+| dense-64-1in2 | 24 | 1.84 | 1.40 | 1.53 | 1.55 |
+| dense-64-1in1 | 24 | 2.54 | 1.91 | 2.07 | 1.79 |
+| dense-16-1in1 | 24 | 1.71 | 1.57 | 1.58 | 1.61 |
+
+Reading and checking together, ms, and ratio to `list`
+
+| Request | Lines | list, ms | packed | thin | packed-raw | thin-raw |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| batches-10-12-1-reduced | 6 | 46 | 0.79 | 0.64 | 0.77 | 0.61 |
+| batches-28-12-1-reduced | 20 | 281 | 0.70 | 0.40 | 0.66 | 0.37 |
+| batches-56-12-1 | 45 | 2,046 | 0.77 | 0.22 | 0.66 | 0.16 |
+| batches-84-20-5 | 74 | 5,139 | 0.81 | 0.15 | 0.76 | 0.14 |
+| batches-91-24-7-reduced | 86 | 6,670 | 0.83 | 0.16 | 0.79 | 0.14 |
+| exams-5-4-written-reduced | 24 | 403 | 0.91 | 0.69 | 0.84 | 0.67 |
+| exams-7-6-written-reduced | 60 | 2,492 | 0.87 | 0.47 | 0.86 | 0.45 |
+| dense-64-1in16 | 24 | 1,437 | 1.06 | 1.31 | 1.00 | 1.29 |
+| dense-64-1in4 | 24 | 1,349 | 1.17 | 1.71 | 1.21 | 1.81 |
+| dense-64-1in2 | 24 | 1,386 | 1.26 | 2.03 | 1.16 | 2.07 |
+| dense-64-1in1 | 24 | 1,401 | 1.31 | 1.92 | 1.22 | 1.89 |
+| dense-16-1in1 | 24 | 294 | 1.28 | 1.70 | 1.23 | 1.71 |
+
+100 ms slower: batches-84-20-5, early, packed: +117
+100 ms slower: batches-91-24-7-reduced, early, packed: +139
+100 ms slower: dense-64-1in16, early, packed: +142
+100 ms slower: dense-64-1in16, late, packed: +628
+100 ms slower: dense-64-1in16, late, thin: +572
+100 ms slower: dense-64-1in16, reading and checking, thin: +451
+100 ms slower: dense-64-1in16, late, packed-raw: +294
+100 ms slower: dense-64-1in16, late, thin-raw: +296
+100 ms slower: dense-64-1in16, reading and checking, thin-raw: +415
+100 ms slower: dense-64-1in4, check, packed: +233
+100 ms slower: dense-64-1in4, early, packed: +394
+100 ms slower: dense-64-1in4, late, packed: +878
+100 ms slower: dense-64-1in4, reading and checking, packed: +233
+100 ms slower: dense-64-1in4, check, thin: +111
+100 ms slower: dense-64-1in4, early, thin: +250
+100 ms slower: dense-64-1in4, late, thin: +828
+100 ms slower: dense-64-1in4, reading and checking, thin: +956
+100 ms slower: dense-64-1in4, check, packed-raw: +282
+100 ms slower: dense-64-1in4, early, packed-raw: +293
+100 ms slower: dense-64-1in4, late, packed-raw: +892
+100 ms slower: dense-64-1in4, reading and checking, packed-raw: +282
+100 ms slower: dense-64-1in4, check, thin-raw: +242
+100 ms slower: dense-64-1in4, early, thin-raw: +199
+100 ms slower: dense-64-1in4, late, thin-raw: +746
+100 ms slower: dense-64-1in4, reading and checking, thin-raw: +1087
+100 ms slower: dense-64-1in2, check, packed: +354
+100 ms slower: dense-64-1in2, early, packed: +444
+100 ms slower: dense-64-1in2, late, packed: +832
+100 ms slower: dense-64-1in2, reading and checking, packed: +354
+100 ms slower: dense-64-1in2, check, thin: +166
+100 ms slower: dense-64-1in2, early, thin: +348
+100 ms slower: dense-64-1in2, late, thin: +808
+100 ms slower: dense-64-1in2, reading and checking, thin: +1424
+100 ms slower: dense-64-1in2, check, packed-raw: +221
+100 ms slower: dense-64-1in2, early, packed-raw: +407
+100 ms slower: dense-64-1in2, late, packed-raw: +784
+100 ms slower: dense-64-1in2, reading and checking, packed-raw: +221
+100 ms slower: dense-64-1in2, check, thin-raw: +230
+100 ms slower: dense-64-1in2, early, thin-raw: +374
+100 ms slower: dense-64-1in2, late, thin-raw: +691
+100 ms slower: dense-64-1in2, reading and checking, thin-raw: +1488
+100 ms slower: dense-64-1in1, check, packed: +436
+100 ms slower: dense-64-1in1, early, packed: +484
+100 ms slower: dense-64-1in1, late, packed: +847
+100 ms slower: dense-64-1in1, reading and checking, packed: +436
+100 ms slower: dense-64-1in1, check, thin: +258
+100 ms slower: dense-64-1in1, early, thin: +459
+100 ms slower: dense-64-1in1, late, thin: +650
+100 ms slower: dense-64-1in1, reading and checking, thin: +1286
+100 ms slower: dense-64-1in1, check, packed-raw: +303
+100 ms slower: dense-64-1in1, early, packed-raw: +429
+100 ms slower: dense-64-1in1, late, packed-raw: +758
+100 ms slower: dense-64-1in1, reading and checking, packed-raw: +303
+100 ms slower: dense-64-1in1, check, thin-raw: +225
+100 ms slower: dense-64-1in1, early, thin-raw: +360
+100 ms slower: dense-64-1in1, late, thin-raw: +788
+100 ms slower: dense-64-1in1, reading and checking, thin-raw: +1252
+100 ms slower: dense-16-1in1, reading and checking, thin: +204
+100 ms slower: dense-16-1in1, reading and checking, thin-raw: +210
+
+Short derivations: the sum of the medians, ms, and ratios to it
+
+| Lines | Derivations | list | packed | thin | packed-raw | thin-raw |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 line | 489 | 2,686 | 0.883 | 0.851 | 0.832 | 0.803 |
+| 2 to 5 | 1019 | 9,480 | 0.953 | 0.897 | 0.904 | 0.864 |
+| 6 to 10 | 436 | 7,494 | 0.970 | 0.895 | 0.920 | 0.872 |
+| 11 to 15 | 26 | 757 | 1.004 | 0.913 | 0.956 | 0.895 |
+| all | 1970 | 20,417 | 0.952 | 0.891 | 0.902 | 0.860 |
+
+packed: ratio by derivation, median 0.943, 99% below 1.241, most 1.582; largest loss 8.5 ms
+thin: ratio by derivation, median 0.887, 99% below 1.160, most 1.480; largest loss 6.9 ms
+packed-raw: ratio by derivation, median 0.893, 99% below 1.112, most 1.538; largest loss 7.7 ms
+thin-raw: ratio by derivation, median 0.853, 99% below 1.064, most 1.487; largest loss 9.6 ms
+
+Peak of the process over one that only loads the evidence, MiB
+
+| Request | load, whole | list | packed | thin | packed-raw | thin-raw |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| batches-56-12-1 | 1,742 | +142 | +64 | +52 | +50 | +42 |
+| batches-91-24-7-reduced | 1,746 | +380 | +168 | +132 | +128 | +110 |
+| exams-7-6-written-reduced | 1,741 | +234 | +178 | +162 | +158 | +150 |
+| dense-64-1in1 | 1,741 | +63 | +117 | +103 | +109 | +101 |
+
