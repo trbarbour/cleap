@@ -1,0 +1,34 @@
+the number is 56811, and the credit is given in multiples of it; the start of a process takes 4 ms (3 to 5)
+what is done | credit | stores | client | median ms (least to most) | allocated MB | most live MB | transitions charged | ends with
+opened, a page | 1 | ll | guarded | 332 (322 to 425) | 588.0 | 0.5 | 56811 | a page
+a move and a page | 2 | ll | guarded | 607 (522 to 644) | 1175.8 | 0.5 | 113622 | a page
+a move and a page | 3/2 | ll | guarded | 322 (267 to 355) | 588.0 | 0.5 | 56811 | a page
+5,000 moves and a page | 3/2 | ll | guarded | 375 (355 to 391) | 915.6 | 0.9 | 56811 | a page
+opened, a page | 1 | ll | no guard (CA24O) | 311 (258 to 328) | 588.0 | 0.5 | 56811 | a page
+a move and a page | 2 | ll | no guard (CA24O) | 615 (530 to 640) | 1175.8 | 0.5 | 113622 | a page
+a move and a page | 3/2 | ll | no guard (CA24O) | 390 (376 to 623) | 903.3 | 0.5 | 85216 | no text
+5,000 moves and a page | 3/2 | ll | no guard (CA24O) | 443 (400 to 487) | 1166.3 | 1.0 | 85216 | no text
+opened, a page | 1 | lc | guarded | 323 (263 to 434) | 588.0 | 0.5 | 56811 | a page
+a move and a page | 2 | lc | guarded | 511 (453 to 549) | 1210.1 | 0.7 | 113622 | a page
+a move and a page | 3/2 | lc | guarded | 290 (256 to 320) | 588.0 | 0.5 | 56811 | a page
+5,000 moves and a page | 3/2 | lc | guarded | 341 (305 to 356) | 915.6 | 0.9 | 56811 | a page
+opened, a page | 1 | lc | no guard (CA24O) | 315 (256 to 325) | 588.0 | 0.5 | 56811 | a page
+a move and a page | 2 | lc | no guard (CA24O) | 483 (446 to 561) | 1210.1 | 0.7 | 113622 | a page
+a move and a page | 3/2 | lc | no guard (CA24O) | 413 (371 to 488) | 918.2 | 0.6 | 85216 | no text
+5,000 moves and a page | 3/2 | lc | no guard (CA24O) | 484 (435 to 571) | 1166.3 | 1.0 | 85216 | no text
+opened, a page | 1 | cl | guarded | 205 (179 to 273) | 622.3 | 0.7 | 56811 | a page
+a move and a page | 2 | cl | guarded | 534 (484 to 546) | 1210.1 | 0.7 | 113622 | a page
+a move and a page | 3/2 | cl | guarded | 183 (158 to 262) | 622.3 | 0.7 | 56811 | a page
+5,000 moves and a page | 3/2 | cl | guarded | 236 (203 to 328) | 949.9 | 1.2 | 56811 | a page
+opened, a page | 1 | cl | no guard (CA24O) | 198 (183 to 201) | 622.3 | 0.7 | 56811 | a page
+a move and a page | 2 | cl | no guard (CA24O) | 500 (436 to 536) | 1210.1 | 0.7 | 113622 | a page
+a move and a page | 3/2 | cl | no guard (CA24O) | 325 (283 to 437) | 937.5 | 0.7 | 85216 | no text
+5,000 moves and a page | 3/2 | cl | no guard (CA24O) | 317 (288 to 335) | 1215.5 | 1.2 | 85216 | no text
+opened, a page | 1 | cc | guarded | 196 (159 to 287) | 622.3 | 0.7 | 56811 | a page
+a move and a page | 2 | cc | guarded | 326 (303 to 389) | 1244.4 | 0.7 | 113622 | a page
+a move and a page | 3/2 | cc | guarded | 199 (153 to 291) | 622.3 | 0.7 | 56811 | a page
+5,000 moves and a page | 3/2 | cc | guarded | 228 (185 to 235) | 949.9 | 1.2 | 56811 | a page
+opened, a page | 1 | cc | no guard (CA24O) | 197 (165 to 214) | 622.3 | 0.7 | 56811 | a page
+a move and a page | 2 | cc | no guard (CA24O) | 446 (351 to 509) | 1244.4 | 0.7 | 113622 | a page
+a move and a page | 3/2 | cc | no guard (CA24O) | 276 (242 to 297) | 952.5 | 0.7 | 85216 | no text
+5,000 moves and a page | 3/2 | cc | no guard (CA24O) | 323 (263 to 433) | 1215.5 | 1.2 | 85216 | no text

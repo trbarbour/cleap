@@ -1,0 +1,3 @@
+# Step REP97 (doc/TASK-LEAN-AFTER-976.md): a typed count at another place than the root, an experiment.
+Cleap/Bridge/REP97Move.lean
+Cleap/Tests/REP97Client.lean

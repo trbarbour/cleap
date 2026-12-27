@@ -1,0 +1,12 @@
+# Step CA26D. ../gate.py explains the kinds.
+driver	ca26d/Main.agda	--cubical-compatible	CA26D.Program as a program; what ca26d/run.py compares, counts and times
+library	ca26d/ca26d.agda-lib	name: cleap-agda-ca26d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26D/Count.agda	--safe --cubical-compatible
+core-root	clients/CA26D/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA26D/Listed.agda	--safe --cubical-compatible
+support-root	clients/CA26D/Program.agda	--safe --cubical-compatible	reads requests and prints the tuples, the solutions and the assignments of a block; what ca26d/run.py compares, counts and times when compiled
+refused	test/refused/CA26D/ContradictionAsOne.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26D/CoordinatesCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26D/KeysForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26D/OutsideCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

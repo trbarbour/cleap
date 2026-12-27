@@ -1,0 +1,16 @@
+# Step M114 (doc/TASK-LEAN-AFTER-928.md): what to keep of "no solution", outside the build. `run.sh` says how to use it.
+name = "M114Measure"
+defaultTargets = ["m114"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m114"
+root = "Measure"

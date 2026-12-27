@@ -1,0 +1,216 @@
+0	Bridge.A4Tests.twoRows(0) any	731991	721074
+0	Bridge.A5Tests.threeRows(0) any	514342	551991
+0	Bridge.M13Client.round3() any	6164768	6521957
+0	Bridge.M9Client.under(100, 200) 49	2356599	2324854
+0	Bridge.M11Client.three(3, 1) any	564129	496518
+0	Bridge.M11Client.three(100, 40) any	2592195	2043202
+0	Bridge.M15Client.pinnedCap() 5	502761	544646
+0	Bridge.M15Client.pinnedBy(1) 1	7774354	7779253
+0	Bridge.M13Client.round3H() 5	9889477	10777574
+0	Bridge.M21Client.priced(2, 3) 3	23765083	26714007
+0	Bridge.M3Client.shifted(0, 3) any	108790	107687
+0	Bridge.M3Client.shifted(1, 3) 5	152165	148609
+0	Bridge.M5Client.sum2(2) 4	143199	137635
+0	Bridge.M5Client.sum2(2) 5	146119	139798
+0	Bridge.M5Tests.sum2U(2, 3) any	154066	154224
+0	Bridge.M7Client.odd(0) 5	121036	132448
+0	Bridge.M8Client.sides(2, 3) any	190893	174606
+0	Bridge.M8Client.tail() any	1256218	1245355
+0	Bridge.M8Client.readTwice(4) any	252900	256425
+0	Bridge.M9Client.part(5, 1, 1) any	289707	281025
+0	Bridge.M9Client.part(64, 1, 1) any	835908	798643
+0	Bridge.M9Client.evens(6) any	327526	333315
+0	Bridge.M9Client.upTo() 2	103570	97920
+0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	33371	31061
+0	Bridge.M1Client.bounded(⊥) 0	36286	33585
+0	Bridge.M19Client.summed() any	106819	106562
+0	Bridge.M19Client.raised() 0	161320	167146
+1	Bridge.A4Tests.twoRows(0) any	662769	690882
+1	Bridge.A5Tests.threeRows(0) any	510112	488212
+1	Bridge.M13Client.round3() any	5876462	5886052
+1	Bridge.M9Client.under(100, 200) 49	2198996	2272163
+1	Bridge.M11Client.three(3, 1) any	456041	429749
+1	Bridge.M11Client.three(100, 40) any	1779996	1630248
+1	Bridge.M15Client.pinnedCap() 5	446195	469826
+1	Bridge.M15Client.pinnedBy(1) 1	7429680	7024467
+1	Bridge.M13Client.round3H() 5	11061722	11577238
+1	Bridge.M21Client.priced(2, 3) 3	28323243	28560597
+1	Bridge.M3Client.shifted(0, 3) any	132003	135050
+1	Bridge.M3Client.shifted(1, 3) 5	194098	186442
+1	Bridge.M5Client.sum2(2) 4	179914	175403
+1	Bridge.M5Client.sum2(2) 5	145092	154124
+1	Bridge.M5Tests.sum2U(2, 3) any	162710	179764
+1	Bridge.M7Client.odd(0) 5	124534	130447
+1	Bridge.M8Client.sides(2, 3) any	180480	184404
+1	Bridge.M8Client.tail() any	1276726	1339732
+1	Bridge.M8Client.readTwice(4) any	258188	259490
+1	Bridge.M9Client.part(5, 1, 1) any	297808	319602
+1	Bridge.M9Client.part(64, 1, 1) any	883540	885067
+1	Bridge.M9Client.evens(6) any	351637	357045
+1	Bridge.M9Client.upTo() 2	100344	114645
+1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	32819	35809
+1	Bridge.M1Client.bounded(⊥) 0	36469	37165
+1	Bridge.M19Client.summed() any	103994	110928
+1	Bridge.M19Client.raised() 0	161001	164070
+2	Bridge.A4Tests.twoRows(0) any	716571	706822
+2	Bridge.A5Tests.threeRows(0) any	643991	777003
+2	Bridge.M13Client.round3() any	6085057	6035677
+2	Bridge.M9Client.under(100, 200) 49	2245396	2274270
+2	Bridge.M11Client.three(3, 1) any	515142	596528
+2	Bridge.M11Client.three(100, 40) any	1872220	1698443
+2	Bridge.M15Client.pinnedCap() 5	499912	489699
+2	Bridge.M15Client.pinnedBy(1) 1	7636883	7618164
+2	Bridge.M13Client.round3H() 5	8344989	10680815
+2	Bridge.M21Client.priced(2, 3) 3	28903518	25761305
+2	Bridge.M3Client.shifted(0, 3) any	112927	110272
+2	Bridge.M3Client.shifted(1, 3) 5	150053	147905
+2	Bridge.M5Client.sum2(2) 4	143226	152417
+2	Bridge.M5Client.sum2(2) 5	151588	142241
+2	Bridge.M5Tests.sum2U(2, 3) any	158199	175949
+2	Bridge.M7Client.odd(0) 5	125433	145980
+2	Bridge.M8Client.sides(2, 3) any	190434	188408
+2	Bridge.M8Client.tail() any	1334078	1308002
+2	Bridge.M8Client.readTwice(4) any	275008	271882
+2	Bridge.M9Client.part(5, 1, 1) any	323732	334924
+2	Bridge.M9Client.part(64, 1, 1) any	870687	849167
+2	Bridge.M9Client.evens(6) any	385400	345179
+2	Bridge.M9Client.upTo() 2	110362	110136
+2	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	36190	33808
+2	Bridge.M1Client.bounded(⊥) 0	38314	36952
+2	Bridge.M19Client.summed() any	121202	121340
+2	Bridge.M19Client.raised() 0	179198	178928
+3	Bridge.A4Tests.twoRows(0) any	696515	721277
+3	Bridge.A5Tests.threeRows(0) any	509291	510028
+3	Bridge.M13Client.round3() any	6973023	6132396
+3	Bridge.M9Client.under(100, 200) 49	2390242	2367369
+3	Bridge.M11Client.three(3, 1) any	470441	478511
+3	Bridge.M11Client.three(100, 40) any	1860425	1742949
+3	Bridge.M15Client.pinnedCap() 5	503321	525308
+3	Bridge.M15Client.pinnedBy(1) 1	7697765	7762627
+3	Bridge.M13Client.round3H() 5	9766281	8820910
+3	Bridge.M21Client.priced(2, 3) 3	25426242	26502174
+3	Bridge.M3Client.shifted(0, 3) any	110291	111065
+3	Bridge.M3Client.shifted(1, 3) 5	153073	154873
+3	Bridge.M5Client.sum2(2) 4	146651	141249
+3	Bridge.M5Client.sum2(2) 5	145610	149976
+3	Bridge.M5Tests.sum2U(2, 3) any	158495	162104
+3	Bridge.M7Client.odd(0) 5	154750	134434
+3	Bridge.M8Client.sides(2, 3) any	196490	200021
+3	Bridge.M8Client.tail() any	1379755	1486338
+3	Bridge.M8Client.readTwice(4) any	293748	277920
+3	Bridge.M9Client.part(5, 1, 1) any	446214	385516
+3	Bridge.M9Client.part(64, 1, 1) any	1239822	1234647
+3	Bridge.M9Client.evens(6) any	381890	497258
+3	Bridge.M9Client.upTo() 2	123562	110316
+3	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	32163	35591
+3	Bridge.M1Client.bounded(⊥) 0	37468	42198
+3	Bridge.M19Client.summed() any	110001	119634
+3	Bridge.M19Client.raised() 0	178868	175292
+4	Bridge.A4Tests.twoRows(0) any	763214	737108
+4	Bridge.A5Tests.threeRows(0) any	537758	568707
+4	Bridge.M13Client.round3() any	6816368	6090331
+4	Bridge.M9Client.under(100, 200) 49	2299298	2283005
+4	Bridge.M11Client.three(3, 1) any	463503	447178
+4	Bridge.M11Client.three(100, 40) any	1769241	1781502
+4	Bridge.M15Client.pinnedCap() 5	485554	504838
+4	Bridge.M15Client.pinnedBy(1) 1	7598748	7649954
+4	Bridge.M13Client.round3H() 5	9507965	8859019
+4	Bridge.M21Client.priced(2, 3) 3	27599605	26076417
+4	Bridge.M3Client.shifted(0, 3) any	114684	120926
+4	Bridge.M3Client.shifted(1, 3) 5	153529	153370
+4	Bridge.M5Client.sum2(2) 4	146493	139291
+4	Bridge.M5Client.sum2(2) 5	152780	144606
+4	Bridge.M5Tests.sum2U(2, 3) any	177848	165483
+4	Bridge.M7Client.odd(0) 5	120563	132721
+4	Bridge.M8Client.sides(2, 3) any	183551	185811
+4	Bridge.M8Client.tail() any	1302291	1319345
+4	Bridge.M8Client.readTwice(4) any	283952	271531
+4	Bridge.M9Client.part(5, 1, 1) any	293575	314363
+4	Bridge.M9Client.part(64, 1, 1) any	864230	870045
+4	Bridge.M9Client.evens(6) any	362466	365774
+4	Bridge.M9Client.upTo() 2	108432	111436
+4	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	36241	33893
+4	Bridge.M1Client.bounded(⊥) 0	39229	41021
+4	Bridge.M19Client.summed() any	121088	121931
+4	Bridge.M19Client.raised() 0	190244	180695
+5	Bridge.A4Tests.twoRows(0) any	678379	720931
+5	Bridge.A5Tests.threeRows(0) any	517738	512138
+5	Bridge.M13Client.round3() any	5908294	5929343
+5	Bridge.M9Client.under(100, 200) 49	2414683	2294164
+5	Bridge.M11Client.three(3, 1) any	456290	453529
+5	Bridge.M11Client.three(100, 40) any	1715642	1698277
+5	Bridge.M15Client.pinnedCap() 5	463123	477555
+5	Bridge.M15Client.pinnedBy(1) 1	7240465	7348412
+5	Bridge.M13Client.round3H() 5	11616832	9582099
+5	Bridge.M21Client.priced(2, 3) 3	23861378	28271713
+5	Bridge.M3Client.shifted(0, 3) any	99503	106011
+5	Bridge.M3Client.shifted(1, 3) 5	139118	140644
+5	Bridge.M5Client.sum2(2) 4	127498	130348
+5	Bridge.M5Client.sum2(2) 5	127842	133920
+5	Bridge.M5Tests.sum2U(2, 3) any	141907	145739
+5	Bridge.M7Client.odd(0) 5	110577	113786
+5	Bridge.M8Client.sides(2, 3) any	168546	186229
+5	Bridge.M8Client.tail() any	1225469	1179911
+5	Bridge.M8Client.readTwice(4) any	251813	251871
+5	Bridge.M9Client.part(5, 1, 1) any	284661	289672
+5	Bridge.M9Client.part(64, 1, 1) any	823028	840517
+5	Bridge.M9Client.evens(6) any	326899	330892
+5	Bridge.M9Client.upTo() 2	109888	106583
+5	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	33973	36384
+5	Bridge.M1Client.bounded(⊥) 0	36681	36950
+5	Bridge.M19Client.summed() any	108185	128707
+5	Bridge.M19Client.raised() 0	164693	167076
+6	Bridge.A4Tests.twoRows(0) any	726088	678279
+6	Bridge.A5Tests.threeRows(0) any	567393	513024
+6	Bridge.M13Client.round3() any	6190879	5874570
+6	Bridge.M9Client.under(100, 200) 49	2280937	2267747
+6	Bridge.M11Client.three(3, 1) any	743540	490851
+6	Bridge.M11Client.three(100, 40) any	3145134	3142604
+6	Bridge.M15Client.pinnedCap() 5	767993	555216
+6	Bridge.M15Client.pinnedBy(1) 1	8039509	9069471
+6	Bridge.M13Client.round3H() 5	10748086	10808418
+6	Bridge.M21Client.priced(2, 3) 3	23389139	21981361
+6	Bridge.M3Client.shifted(0, 3) any	103446	102409
+6	Bridge.M3Client.shifted(1, 3) 5	142777	142592
+6	Bridge.M5Client.sum2(2) 4	134852	137151
+6	Bridge.M5Client.sum2(2) 5	135853	133892
+6	Bridge.M5Tests.sum2U(2, 3) any	144286	146672
+6	Bridge.M7Client.odd(0) 5	122218	116770
+6	Bridge.M8Client.sides(2, 3) any	191888	174145
+6	Bridge.M8Client.tail() any	1230794	1895254
+6	Bridge.M8Client.readTwice(4) any	278425	281873
+6	Bridge.M9Client.part(5, 1, 1) any	328970	307415
+6	Bridge.M9Client.part(64, 1, 1) any	862128	1047800
+6	Bridge.M9Client.evens(6) any	451917	431234
+6	Bridge.M9Client.upTo() 2	130285	132313
+6	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	42909	38763
+6	Bridge.M1Client.bounded(⊥) 0	45822	44337
+6	Bridge.M19Client.summed() any	139076	148376
+6	Bridge.M19Client.raised() 0	184417	177602
+7	Bridge.A4Tests.twoRows(0) any	702049	710165
+7	Bridge.A5Tests.threeRows(0) any	547183	523037
+7	Bridge.M13Client.round3() any	6135093	6515784
+7	Bridge.M9Client.under(100, 200) 49	2284174	2264437
+7	Bridge.M11Client.three(3, 1) any	507487	461220
+7	Bridge.M11Client.three(100, 40) any	1780717	1728137
+7	Bridge.M15Client.pinnedCap() 5	473037	498383
+7	Bridge.M15Client.pinnedBy(1) 1	7730450	7642698
+7	Bridge.M13Client.round3H() 5	8579832	8584140
+7	Bridge.M21Client.priced(2, 3) 3	21792738	21835332
+7	Bridge.M3Client.shifted(0, 3) any	105457	104842
+7	Bridge.M3Client.shifted(1, 3) 5	146334	152693
+7	Bridge.M5Client.sum2(2) 4	136838	136154
+7	Bridge.M5Client.sum2(2) 5	132187	143304
+7	Bridge.M5Tests.sum2U(2, 3) any	147864	154516
+7	Bridge.M7Client.odd(0) 5	115729	117492
+7	Bridge.M8Client.sides(2, 3) any	175796	192580
+7	Bridge.M8Client.tail() any	1224670	1202716
+7	Bridge.M8Client.readTwice(4) any	250951	249965
+7	Bridge.M9Client.part(5, 1, 1) any	281636	281922
+7	Bridge.M9Client.part(64, 1, 1) any	818480	816785
+7	Bridge.M9Client.evens(6) any	320100	341356
+7	Bridge.M9Client.upTo() 2	106481	107296
+7	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	31443	33944
+7	Bridge.M1Client.bounded(⊥) 0	34436	35918
+7	Bridge.M19Client.summed() any	108093	113416
+7	Bridge.M19Client.raised() 0	168292	167772

@@ -1,0 +1,2 @@
+clients/CA25P/Controls.agda
+clients/CA25P/Scoped.agda

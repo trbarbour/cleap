@@ -6,3 +6,6 @@ clients/Saved/Opening.agda
 clients/Saved/OpeningRight.agda
 clients/Saved/Coins.agda
 clients/Saved/Controls.agda
+clients/Saved/Funded.agda
+clients/Saved/FundedRight.agda
+clients/Saved/FundedControls.agda

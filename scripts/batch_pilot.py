@@ -583,7 +583,9 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
     over = ended(measured(journal))
     offer = batch.offered(s, w)
     passed = frozenset(n for n in offer if record.overtakes_of(q.seen[n].events))
-    f = batch.form(offer.values(), now, params, s.landed, s.passed | passed, hub.joins)
+    # Documents land between two tests, alone and before everything else (Tim, 26 December), so no batch passes one: `choose` takes them.
+    papers = [w.pr for w in hub.waiting if w.documents and w.pr in offer]
+    f = None if papers else batch.form(offer.values(), now, params, s.landed, s.passed | passed, hub.joins)
     outside = hub.outside(f) if over is None and isinstance(f, Form) and enough(f) else []
     ages = {x.pr: (x.ready.timestamp(), x.pr) for x in hub.waiting if x.ready is not None}
     # Whoever is older than the oldest member is the queue's own case: `choose` weighs what an overtake would cost it.
@@ -599,7 +601,7 @@ def next_one(q: integrate.Queue, hub: GitHub, s: State, journal: File, params: P
             q.note(e.pr, record.Selected(datetime.now(timezone.utc), w.main, e.head))
         return None
     integrate.log(q.logpath, {"event": "alone", "ready": len(offer), "pilot": over or "goes on",
-                              "why": dict(f.left) if isinstance(f, Form) else {}, "first": {e.pr: e.alone for e in offer.values()}})
+                              "why": dict(f.left) if isinstance(f, Form) else {}, "documents": papers, "first": {e.pr: e.alone for e in offer.values()}})
     choice = q.choose()
     if choice is None:
         print(f"pilot: none of {q.left} is ready and free of a block", file=sys.stderr)

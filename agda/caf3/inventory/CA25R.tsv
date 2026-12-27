@@ -1,0 +1,11 @@
+# Step CA25R. ../gate.py explains the kinds.
+driver	ca25r/Main.agda	--cubical-compatible	CA25R.Program as a program; what ca25r/run.py compares, counts and times
+library	ca25r/ca25r.agda-lib	name: cleap-agda-ca25r; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25R/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25R/Decide.agda	--safe --cubical-compatible
+core-root	clients/CA25R/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA25R/Rank.agda	--safe --cubical-compatible
+core-root	clients/CA25R/Window.agda	--safe --cubical-compatible
+support-root	clients/CA25R/Program.agda	--safe --cubical-compatible	reads requests and prints whether a page is kept and in order, or its rows, by CA25R.Rank and Decide or by CA24Q; what ca25r/run.py compares, counts and times when compiled
+refused	test/refused/CA25R/KeptIsNotOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25R/OrderIsNotKept.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

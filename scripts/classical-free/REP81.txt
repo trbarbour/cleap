@@ -1,0 +1,3 @@
+# Step REP81 (doc/TASK-LEAN-AFTER-928.md): compatible pairs from two surplus tails.
+Cleap/Bridge/REP81Pairs.lean
+Cleap/Tests/REP81Two.lean

@@ -1,0 +1,2 @@
+# Step M100 (doc/TASK-LEAN-AFTER-867.md): the ways to confirm a displayed reply, a study.
+Cleap/Bridge/M100Paths.lean

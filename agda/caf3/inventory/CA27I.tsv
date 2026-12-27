@@ -1,0 +1,12 @@
+# Step CA27I. ../gate.py explains the kinds.
+driver	ca27i/Main.agda	--cubical-compatible	CA27I.Program as a program; what ca27i/run.py compares, counts and times
+library	ca27i/ca27i.agda-lib	name: cleap-agda-ca27i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27I/Bounded.agda	--safe --cubical-compatible
+core-root	clients/CA27I/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA27I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27I/Right.agda	--safe --cubical-compatible
+core-root	clients/CA27I/Wire.agda	--safe --cubical-compatible
+support-root	clients/CA27I/Program.agda	--safe --cubical-compatible	reads a credit, a room and events, and prints the bounded output or that of a wrong client; what ca27i/run.py compares, counts and times when compiled
+refused	test/refused/CA27I/AnswerPassed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27I/NoRoomForText.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27I/OneSymbolShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

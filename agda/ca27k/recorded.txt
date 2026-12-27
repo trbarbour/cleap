@@ -1,0 +1,12 @@
+compared: 433212 requests; every script of up to three replies for two queries, 172160, and 21120 random ones for 528 queries, under both rules
+  scripts in which the strict rule says taken: 139562, other: 17482, stale: 82564, gap: 134585, partly: 10624
+  the two rules end differently for 10232
+  a faulty client, without the test of the query: wrong for 8786, in the rows for 8756
+  a faulty client, without the test of the start: wrong for 96482, in the rows for 74989
+  a faulty client, without the test of the limit: wrong for 10595, in the rows for 0
+entered: spans computed / steps along their rows, with one at the end of each list / calls that pass over a row
+client | 1,001 rows, 10 updates | 20,001 rows, 100 updates | 200,001 rows, 10 updates
+**labels, all arrive** | 10 / 1,011 / 10 | 100 / 20,101 / 100 | 10 / 200,011 / 10
+labels, a bad line, one retry | 2 / 1,003 / 2 | 2 / 20,003 / 2 | 2 / 200,003 / 2
+all answers each time, labels | 10 / 5,507 / 4,506 | 100 / 1,010,052 / 990,051 | 10 / 1,100,007 / 900,006
+all answers each time, the client keeps them | 10 / 5,507 / 0 | 100 / 1,010,052 / 0 | 10 / 1,100,007 / 0

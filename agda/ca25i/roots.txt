@@ -1,0 +1,4 @@
+clients/CA25I/Desk.agda
+clients/CA25I/Compared.agda
+clients/CA25I/Right.agda
+clients/CA25I/Controls.agda

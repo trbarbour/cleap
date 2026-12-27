@@ -16,13 +16,13 @@ on:
         type: boolean
         default: false
       live-set:
-        # CB4, stage 2 (Tim, 25 December): `traces` builds without -o and takes the store's live set from Lake's trace
-        # files (scripts/prune-store.sh). No other run restores a manual run's published store. Its cache is seen by
-        # runs of the same branch only, so don't use it on main.
+        # CB4 (Tim, 25 December): `traces`, the way of every run, builds without -o and takes the store's live set from
+        # Lake's trace files (scripts/prune-store.sh). `recording` is the way before step I38, to compare or to go back.
+        # No other run restores a manual run's published store; its cache is seen by runs of the same branch only.
         description: "Where the store's live set comes from"
         type: choice
-        options: [recording, traces]
-        default: recording
+        options: [traces, recording]
+        default: traces
 
 permissions:
   contents: read
@@ -85,8 +85,8 @@ jobs:
     # went public); 90 still stops a build that hangs.
     timeout-minutes: 90
     env:
-      # CB4: the one switch of this workflow. Every run but a manual one takes the default, today's way.
-      LIVE_SET: ${{ inputs.live-set || 'recording' }}
+      # CB4: the one switch of this workflow, with the input's default above. Every run but a manual one takes it.
+      LIVE_SET: ${{ inputs.live-set || 'traces' }}
     outputs:
       store: ${{ steps.keys.outputs.store }}
     steps:
@@ -231,7 +231,7 @@ jobs:
           # CB1: the store steps above and below replace lean-action's cache.
           use-github-cache: false
 
-      # CB4: evidence that the build directory began empty, for the comparison after the build.
+      # CB4: evidence that the build directory began empty, without which its trace files count for nothing.
       - name: Note that the build starts afresh
         continue-on-error: ${{ env.LIVE_SET == 'recording' }}
         run: python3 scripts/lake_live.py begin "$RUNNER_TEMP/live-token"
@@ -303,9 +303,9 @@ jobs:
           path: ~/lake-store
           key: ${{ steps.keys.outputs.save }}
 
-      # CB4, stage 1 (Tim, 25 December; section 6 of doc/reports/REPORT-I38.md): would the trace files that Lake wrote have
-      #      given the same live set as -o? It only says so, in the log and the summary: the store is published and saved,
-      #      today's list has decided, and no failure of the comparison fails the job.
+      # CB4, a manual run with `recording` only: would the trace files that Lake wrote have given the same live set as
+      #      -o? It only says so, in the log and the summary: the store is published and saved, the list of -o has
+      #      decided, and no failure of the comparison fails the job.
       - name: Compare with the live set of Lake's trace files
         if: env.LIVE_SET == 'recording'
         continue-on-error: true
@@ -396,7 +396,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [modules, studies1, studies2, studies3, clients, generator, collision, routes]
+        part: [modules, studies1, studies2, studies3, studies4, studies5, clients, generator, collision, routes]
     steps:
       - uses: actions/checkout@v7
         with:

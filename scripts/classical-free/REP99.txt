@@ -1,0 +1,3 @@
+# Step REP99 (doc/TASK-LEAN-AFTER-976.md): labels of separately supplied pieces.
+Cleap/Bridge/REP99Labels.lean
+Cleap/Tests/REP99Pieces.lean

@@ -1,0 +1,13 @@
+# Step CA25N. ../gate.py explains the kinds.
+driver	ca25n/Main.agda	--cubical-compatible	CA25N.Program as a program
+library	ca25n/ca25n.agda-lib	name: cleap-agda-ca25n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25N/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA25N/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up; what ca25n/run.py measures
+core-root	clients/CA25N/Purse.agda	--safe --cubical-compatible
+core-root	clients/CA25N/Restored.agda	--safe --cubical-compatible
+core-root	clients/CA25N/Series.agda	--safe --cubical-compatible
+core-root	clients/CA25N/Shapes.agda	--safe --cubical-compatible
+refused	test/refused/CA25N/ComparisonsBack.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25N/FailureIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25N/LimitIsAGift.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25N/ReadsWithoutComparisons.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

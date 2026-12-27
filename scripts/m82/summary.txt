@@ -1,0 +1,76 @@
+
+Client, three rounds, and eight more of the requests timed again: 216 requests. Median, 95th percentile, most, of each request's median
+  shown: 216 before, 216 after
+  shown by both with one message: 216 of 216
+  whole    before       248    3,541   19,980   total   172.0 s
+  whole    after        248    3,514   19,473   total   168.2 s
+  reading  before        98    1,773   11,266   total    82.4 s
+  reading  after         97    1,770   10,840   total    80.5 s
+  kernel   before       130    1,623    8,642   total    83.9 s
+  kernel   after        128    1,626    8,616   total    82.5 s
+  over 100 ms slower: 0; over 100 ms faster: 4
+       -2,439 ms  of    7,543  Bridge.M13Client.round3H() 5
+         -507 ms  of   19,980  Bridge.M21Client.priced(2, 3) 3
+         -272 ms  of    5,706  Bridge.M16Client.rounded() any
+         -116 ms  of    3,025  Bridge.M9Client.nested(13, 12) any
+          -94 ms  of    3,785  Bridge.M15Client.pinnedOff() 1
+          +38 ms  of      956  Bridge.M9Client.part(100, 10, 10) any
+          +49 ms  of    2,350  Bridge.M11Client.three(4, 1) any
+          +59 ms  of    1,556  Bridge.M25Client.halves(7) 0
+          +72 ms  of    6,445  Bridge.M13Client.pinned() 1
+          +75 ms  of    2,195  Bridge.M9Client.chase() any
+
+Generated: 45 requests. Median, 95th percentile, most, of each request's median
+  shown: 44 before, 44 after
+  shown by both with one message: 44 of 44
+  whole    before       642   33,744   42,875   total   370.4 s
+  whole    after        651   32,319   41,999   total   370.1 s
+  reading  before       304   18,872   20,510   total   190.8 s
+  reading  after        310   17,793   20,737   total   190.4 s
+  kernel   before       304   15,102   22,346   total   178.5 s
+  kernel   after        304   14,572   21,240   total   178.6 s
+  over 100 ms slower: 5; over 100 ms faster: 4
+       -1,777 ms  of   33,744  wide:237() 3
+         -880 ms  of   30,154  equalities:74() 0
+         -877 ms  of   42,875  wide:33() any
+         -149 ms  of   32,468  wide:159() 3
+          -59 ms  of   13,685  equalities:363() 0
+         +149 ms  of   14,135  equalities:4() 0
+         +165 ms  of   21,521  equalities:71() any
+         +361 ms  of   26,269  wide:1() any
+         +988 ms  of   36,375  equalities:71-near() 0
+       +1,467 ms  of   24,369  narrow:2() 0
+
+wide:80, each pair of runs (whole, kernel)
+  wide:80() any       19,398 ->    19,343           0 ->         0
+  wide:80() any       19,372 ->    19,436           0 ->         0
+  wide:80() any       19,514 ->    23,915           0 ->         0
+  wide:80() any       19,502 ->    19,435           0 ->         0
+  wide:80() any       19,245 ->    19,191           0 ->         0
+
+Client, by the kind of reply: requests, seconds before and after
+  certified          96     50.2     47.5
+  excluded            1      0.1      0.1
+  has a result       75     24.0     23.9
+  tree                8      5.6      5.6
+  unanswered         33     92.0     91.0
+  unattainable        3      0.1      0.1
+
+Timed again, eight rounds: 4 requests. Median, 95th percentile, most, of each request's median
+  shown: 4 before, 4 after
+  shown by both with one message: 4 of 4
+  whole    before     6,600    7,479    7,479   total    24.2 s
+  whole    after      5,737    6,639    6,639   total    21.6 s
+  reading  before     3,212    4,153    4,153   total    11.9 s
+  reading  after      2,800    3,578    3,578   total    10.6 s
+  kernel   before     3,073    3,847    3,847   total    12.1 s
+  kernel   after      2,528    3,839    3,839   total    11.0 s
+  over 100 ms slower: 0; over 100 ms faster: 1
+       -2,399 ms  of    7,479  Bridge.M13Client.round3H() 5
+          -86 ms  of    6,725  Bridge.M13Client.round3() any
+          -81 ms  of    6,475  Bridge.M13Client.pinned() 1
+          -11 ms  of    3,514  Bridge.M11Client.odd() any
+       -2,399 ms  of    7,479  Bridge.M13Client.round3H() 5
+          -86 ms  of    6,725  Bridge.M13Client.round3() any
+          -81 ms  of    6,475  Bridge.M13Client.pinned() 1
+          -11 ms  of    3,514  Bridge.M11Client.odd() any

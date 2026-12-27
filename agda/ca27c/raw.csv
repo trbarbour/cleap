@@ -1,0 +1,295 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,"both tell, cut",k,0.0065,0.0061,7.593
+1,"both tell, cut",l,0.0061,0.0055,6.288
+1,"both tell, cut",e,0.0068,0.0064,7.593
+1,"both tell, cut",f,0.0061,0.0055,6.289
+1,"both tell, cut",s,0.0055,0.0053,6.292
+1,"both tell, cut",b,0.0079,0.0077,13.745
+1,"both tell, cut",t,0.0060,0.0055,6.288
+1,"both tell, exhausted",k,0.0066,0.0062,8.734
+1,"both tell, exhausted",l,0.0063,0.0058,7.335
+1,"both tell, exhausted",e,0.0073,0.0068,8.734
+1,"both tell, exhausted",f,0.0061,0.0057,7.335
+1,"both tell, exhausted",s,0.0054,0.0053,7.339
+1,"both tell, exhausted",b,0.0091,0.0087,15.932
+1,"both tell, exhausted",t,0.0061,0.0057,7.335
+1,only the smaller tells,k,0.0158,0.0153,21.866
+1,only the smaller tells,l,0.0078,0.0075,12.491
+1,only the smaller tells,e,0.0154,0.0152,21.866
+1,only the smaller tells,f,0.0182,0.0179,34.241
+1,only the smaller tells,s,0.0072,0.0069,9.891
+1,only the smaller tells,b,0.0182,0.0177,34.241
+1,only the smaller tells,t,0.0137,0.0133,15.963
+1,neither tells,k,0.0037,0.0034,1.180
+1,neither tells,l,0.0039,0.0033,1.149
+1,neither tells,e,0.0038,0.0036,2.208
+1,neither tells,f,0.0044,0.0037,2.208
+1,neither tells,s,0.0034,0.0033,1.149
+1,neither tells,b,0.0043,0.0037,2.208
+1,neither tells,t,0.0083,0.0081,4.434
+1,"one draw, repeated keys",k,0.0141,0.0138,29.108
+1,"one draw, repeated keys",l,0.0135,0.0133,29.950
+1,"one draw, repeated keys",e,0.0149,0.0143,29.108
+1,"one draw, repeated keys",f,0.0137,0.0135,29.950
+1,"one draw, repeated keys",s,0.0138,0.0136,29.950
+1,"one draw, repeated keys",b,0.0228,0.0221,58.938
+1,"one draw, repeated keys",t,0.0129,0.0128,29.950
+1,a budget of zero,k,0.0118,0.0112,5.218
+1,a budget of zero,l,0.0067,0.0062,7.335
+1,a budget of zero,e,0.0119,0.0114,5.218
+1,a budget of zero,f,0.0066,0.0064,7.335
+1,a budget of zero,s,0.0063,0.0061,7.335
+1,a budget of zero,b,0.0138,0.0133,12.414
+1,a budget of zero,t,0.0067,0.0061,7.335
+2,a budget of zero,t,0.0066,0.0063,7.335
+2,a budget of zero,b,0.0130,0.0128,12.414
+2,a budget of zero,s,0.0066,0.0062,7.335
+2,a budget of zero,f,0.0061,0.0058,7.335
+2,a budget of zero,e,0.0113,0.0112,5.218
+2,a budget of zero,l,0.0067,0.0063,7.335
+2,a budget of zero,k,0.0114,0.0111,5.218
+2,"one draw, repeated keys",t,0.0137,0.0134,29.950
+2,"one draw, repeated keys",b,0.0217,0.0215,58.938
+2,"one draw, repeated keys",s,0.0138,0.0136,29.950
+2,"one draw, repeated keys",f,0.0136,0.0132,29.950
+2,"one draw, repeated keys",e,0.0144,0.0139,29.108
+2,"one draw, repeated keys",l,0.0131,0.0127,29.950
+2,"one draw, repeated keys",k,0.0145,0.0139,29.108
+2,neither tells,t,0.0090,0.0084,4.434
+2,neither tells,b,0.0044,0.0041,2.208
+2,neither tells,s,0.0038,0.0034,1.149
+2,neither tells,f,0.0043,0.0040,2.208
+2,neither tells,e,0.0043,0.0038,2.208
+2,neither tells,l,0.0037,0.0032,1.149
+2,neither tells,k,0.0037,0.0032,1.180
+2,only the smaller tells,t,0.0141,0.0140,15.963
+2,only the smaller tells,b,0.0188,0.0185,34.241
+2,only the smaller tells,s,0.0077,0.0072,9.891
+2,only the smaller tells,f,0.0189,0.0185,34.241
+2,only the smaller tells,e,0.0159,0.0153,21.866
+2,only the smaller tells,l,0.0080,0.0076,12.491
+2,only the smaller tells,k,0.0147,0.0145,21.866
+2,"both tell, exhausted",t,0.0068,0.0065,7.335
+2,"both tell, exhausted",b,0.0084,0.0083,15.932
+2,"both tell, exhausted",s,0.0066,0.0060,7.339
+2,"both tell, exhausted",f,0.0055,0.0053,7.335
+2,"both tell, exhausted",e,0.0068,0.0068,8.734
+2,"both tell, exhausted",l,0.0061,0.0060,7.335
+2,"both tell, exhausted",k,0.0068,0.0062,8.734
+2,"both tell, cut",t,0.0060,0.0056,6.288
+2,"both tell, cut",b,0.0083,0.0081,13.745
+2,"both tell, cut",s,0.0061,0.0056,6.292
+2,"both tell, cut",f,0.0054,0.0051,6.289
+2,"both tell, cut",e,0.0061,0.0059,7.593
+2,"both tell, cut",l,0.0060,0.0056,6.288
+2,"both tell, cut",k,0.0060,0.0057,7.593
+3,"both tell, cut",k,0.0060,0.0058,7.593
+3,"both tell, cut",l,0.0060,0.0056,6.288
+3,"both tell, cut",e,0.0062,0.0060,7.593
+3,"both tell, cut",f,0.0060,0.0055,6.289
+3,"both tell, cut",s,0.0055,0.0052,6.292
+3,"both tell, cut",b,0.0079,0.0078,13.745
+3,"both tell, cut",t,0.0063,0.0057,6.288
+3,"both tell, exhausted",k,0.0068,0.0062,8.734
+3,"both tell, exhausted",l,0.0063,0.0059,7.335
+3,"both tell, exhausted",e,0.0072,0.0067,8.734
+3,"both tell, exhausted",f,0.0059,0.0056,7.335
+3,"both tell, exhausted",s,0.0062,0.0058,7.339
+3,"both tell, exhausted",b,0.0086,0.0083,15.932
+3,"both tell, exhausted",t,0.0056,0.0056,7.335
+3,only the smaller tells,k,0.0148,0.0143,21.866
+3,only the smaller tells,l,0.0080,0.0075,12.491
+3,only the smaller tells,e,0.0154,0.0149,21.866
+3,only the smaller tells,f,0.0189,0.0184,34.241
+3,only the smaller tells,s,0.0073,0.0068,9.891
+3,only the smaller tells,b,0.0179,0.0177,34.241
+3,only the smaller tells,t,0.0142,0.0141,15.963
+3,neither tells,k,0.0039,0.0036,1.180
+3,neither tells,l,0.0038,0.0033,1.149
+3,neither tells,e,0.0045,0.0040,2.208
+3,neither tells,f,0.0044,0.0039,2.208
+3,neither tells,s,0.0034,0.0033,1.149
+3,neither tells,b,0.0043,0.0039,2.208
+3,neither tells,t,0.0084,0.0080,4.434
+3,"one draw, repeated keys",k,0.0145,0.0141,29.108
+3,"one draw, repeated keys",l,0.0126,0.0125,29.950
+3,"one draw, repeated keys",e,0.0132,0.0131,29.108
+3,"one draw, repeated keys",f,0.0125,0.0123,29.950
+3,"one draw, repeated keys",s,0.0130,0.0125,29.950
+3,"one draw, repeated keys",b,0.0224,0.0221,58.938
+3,"one draw, repeated keys",t,0.0129,0.0128,29.950
+3,a budget of zero,k,0.0117,0.0112,5.218
+3,a budget of zero,l,0.0061,0.0055,7.335
+3,a budget of zero,e,0.0123,0.0119,5.218
+3,a budget of zero,f,0.0061,0.0057,7.335
+3,a budget of zero,s,0.0066,0.0062,7.335
+3,a budget of zero,b,0.0135,0.0133,12.414
+3,a budget of zero,t,0.0061,0.0059,7.335
+4,a budget of zero,t,0.0066,0.0061,7.335
+4,a budget of zero,b,0.0137,0.0131,12.414
+4,a budget of zero,s,0.0055,0.0052,7.335
+4,a budget of zero,f,0.0061,0.0060,7.335
+4,a budget of zero,e,0.0113,0.0111,5.218
+4,a budget of zero,l,0.0060,0.0058,7.335
+4,a budget of zero,k,0.0113,0.0112,5.218
+4,"one draw, repeated keys",t,0.0136,0.0131,29.950
+4,"one draw, repeated keys",b,0.0221,0.0216,58.938
+4,"one draw, repeated keys",s,0.0136,0.0134,29.950
+4,"one draw, repeated keys",f,0.0165,0.0159,29.950
+4,"one draw, repeated keys",e,0.0218,0.0217,29.108
+4,"one draw, repeated keys",l,0.0161,0.0157,29.950
+4,"one draw, repeated keys",k,0.0147,0.0144,29.108
+4,neither tells,t,0.0083,0.0082,4.434
+4,neither tells,b,0.0043,0.0041,2.208
+4,neither tells,s,0.0037,0.0033,1.149
+4,neither tells,f,0.0037,0.0037,2.208
+4,neither tells,e,0.0043,0.0038,2.208
+4,neither tells,l,0.0038,0.0033,1.149
+4,neither tells,k,0.0038,0.0033,1.180
+4,only the smaller tells,t,0.0136,0.0136,15.963
+4,only the smaller tells,b,0.0188,0.0184,34.241
+4,only the smaller tells,s,0.0073,0.0071,9.891
+4,only the smaller tells,f,0.0189,0.0183,34.241
+4,only the smaller tells,e,0.0155,0.0153,21.866
+4,only the smaller tells,l,0.0077,0.0077,12.491
+4,only the smaller tells,k,0.0148,0.0147,21.866
+4,"both tell, exhausted",t,0.0061,0.0056,7.335
+4,"both tell, exhausted",b,0.0091,0.0088,15.932
+4,"both tell, exhausted",s,0.0066,0.0061,7.339
+4,"both tell, exhausted",f,0.0060,0.0058,7.335
+4,"both tell, exhausted",e,0.0068,0.0067,8.734
+4,"both tell, exhausted",l,0.0061,0.0058,7.335
+4,"both tell, exhausted",k,0.0062,0.0061,8.734
+4,"both tell, cut",t,0.0060,0.0058,6.288
+4,"both tell, cut",b,0.0082,0.0078,13.745
+4,"both tell, cut",s,0.0060,0.0058,6.292
+4,"both tell, cut",f,0.0056,0.0051,6.289
+4,"both tell, cut",e,0.0065,0.0063,7.593
+4,"both tell, cut",l,0.0061,0.0060,6.288
+4,"both tell, cut",k,0.0067,0.0062,7.593
+5,"both tell, cut",k,0.0067,0.0064,7.593
+5,"both tell, cut",l,0.0060,0.0058,6.288
+5,"both tell, cut",e,0.0067,0.0062,7.593
+5,"both tell, cut",f,0.0061,0.0059,6.289
+5,"both tell, cut",s,0.0063,0.0058,6.292
+5,"both tell, cut",b,0.0083,0.0080,13.745
+5,"both tell, cut",t,0.0060,0.0058,6.288
+5,"both tell, exhausted",k,0.0067,0.0064,8.734
+5,"both tell, exhausted",l,0.0061,0.0059,7.335
+5,"both tell, exhausted",e,0.0071,0.0067,8.734
+5,"both tell, exhausted",f,0.0061,0.0057,7.335
+5,"both tell, exhausted",s,0.0060,0.0058,7.339
+5,"both tell, exhausted",b,0.0090,0.0084,15.932
+5,"both tell, exhausted",t,0.0061,0.0060,7.335
+5,only the smaller tells,k,0.0152,0.0146,21.866
+5,only the smaller tells,l,0.0077,0.0073,12.491
+5,only the smaller tells,e,0.0155,0.0150,21.866
+5,only the smaller tells,f,0.0182,0.0179,34.241
+5,only the smaller tells,s,0.0066,0.0063,9.891
+5,only the smaller tells,b,0.0189,0.0187,34.241
+5,only the smaller tells,t,0.0136,0.0135,15.963
+5,neither tells,k,0.0037,0.0032,1.180
+5,neither tells,l,0.0031,0.0031,1.149
+5,neither tells,e,0.0037,0.0035,2.208
+5,neither tells,f,0.0039,0.0034,2.208
+5,neither tells,s,0.0037,0.0032,1.149
+5,neither tells,b,0.0044,0.0038,2.208
+5,neither tells,t,0.0087,0.0080,4.434
+5,"one draw, repeated keys",k,0.0142,0.0139,29.108
+5,"one draw, repeated keys",l,0.0133,0.0130,29.950
+5,"one draw, repeated keys",e,0.0135,0.0133,29.108
+5,"one draw, repeated keys",f,0.0127,0.0127,29.950
+5,"one draw, repeated keys",s,0.0128,0.0122,29.950
+5,"one draw, repeated keys",b,0.0223,0.0218,58.938
+5,"one draw, repeated keys",t,0.0137,0.0134,29.950
+5,a budget of zero,k,0.0113,0.0112,5.218
+5,a budget of zero,l,0.0066,0.0059,7.335
+5,a budget of zero,e,0.0115,0.0114,5.218
+5,a budget of zero,f,0.0068,0.0063,7.335
+5,a budget of zero,s,0.0067,0.0062,7.335
+5,a budget of zero,b,0.0134,0.0131,12.414
+5,a budget of zero,t,0.0067,0.0062,7.335
+6,a budget of zero,t,0.0066,0.0061,7.335
+6,a budget of zero,b,0.0132,0.0132,12.414
+6,a budget of zero,s,0.0066,0.0063,7.335
+6,a budget of zero,f,0.0060,0.0058,7.335
+6,a budget of zero,e,0.0118,0.0114,5.218
+6,a budget of zero,l,0.0066,0.0061,7.335
+6,a budget of zero,k,0.0113,0.0109,5.218
+6,"one draw, repeated keys",t,0.0124,0.0123,29.950
+6,"one draw, repeated keys",b,0.0220,0.0216,58.938
+6,"one draw, repeated keys",s,0.0134,0.0128,29.950
+6,"one draw, repeated keys",f,0.0133,0.0130,29.950
+6,"one draw, repeated keys",e,0.0143,0.0142,29.108
+6,"one draw, repeated keys",l,0.0134,0.0132,29.950
+6,"one draw, repeated keys",k,0.0144,0.0141,29.108
+6,neither tells,t,0.0084,0.0084,4.434
+6,neither tells,b,0.0037,0.0038,2.208
+6,neither tells,s,0.0037,0.0033,1.149
+6,neither tells,f,0.0043,0.0038,2.208
+6,neither tells,e,0.0038,0.0037,2.208
+6,neither tells,l,0.0037,0.0033,1.149
+6,neither tells,k,0.0036,0.0031,1.180
+6,only the smaller tells,t,0.0147,0.0142,15.963
+6,only the smaller tells,b,0.0183,0.0182,34.241
+6,only the smaller tells,s,0.0077,0.0074,9.891
+6,only the smaller tells,f,0.0187,0.0184,34.241
+6,only the smaller tells,e,0.0159,0.0153,21.866
+6,only the smaller tells,l,0.0084,0.0078,12.491
+6,only the smaller tells,k,0.0153,0.0149,21.866
+6,"both tell, exhausted",t,0.0059,0.0056,7.335
+6,"both tell, exhausted",b,0.0083,0.0082,15.932
+6,"both tell, exhausted",s,0.0061,0.0060,7.339
+6,"both tell, exhausted",f,0.0061,0.0056,7.335
+6,"both tell, exhausted",e,0.0065,0.0063,8.734
+6,"both tell, exhausted",l,0.0065,0.0061,7.335
+6,"both tell, exhausted",k,0.0067,0.0063,8.734
+6,"both tell, cut",t,0.0060,0.0056,6.288
+6,"both tell, cut",b,0.0079,0.0078,13.745
+6,"both tell, cut",s,0.0060,0.0059,6.292
+6,"both tell, cut",f,0.0060,0.0056,6.289
+6,"both tell, cut",e,0.0060,0.0056,7.593
+6,"both tell, cut",l,0.0060,0.0057,6.288
+6,"both tell, cut",k,0.0060,0.0055,7.593
+7,"both tell, cut",k,0.0066,0.0062,7.593
+7,"both tell, cut",l,0.0054,0.0051,6.288
+7,"both tell, cut",e,0.0065,0.0062,7.593
+7,"both tell, cut",f,0.0056,0.0055,6.289
+7,"both tell, cut",s,0.0060,0.0054,6.292
+7,"both tell, cut",b,0.0078,0.0075,13.745
+7,"both tell, cut",t,0.0061,0.0057,6.288
+7,"both tell, exhausted",k,0.0066,0.0065,8.734
+7,"both tell, exhausted",l,0.0066,0.0060,7.335
+7,"both tell, exhausted",e,0.0071,0.0068,8.734
+7,"both tell, exhausted",f,0.0061,0.0060,7.335
+7,"both tell, exhausted",s,0.0061,0.0061,7.339
+7,"both tell, exhausted",b,0.0084,0.0082,15.932
+7,"both tell, exhausted",t,0.0066,0.0060,7.335
+7,only the smaller tells,k,0.0146,0.0143,21.866
+7,only the smaller tells,l,0.0084,0.0079,12.491
+7,only the smaller tells,e,0.0147,0.0145,21.866
+7,only the smaller tells,f,0.0187,0.0182,34.241
+7,only the smaller tells,s,0.0078,0.0074,9.891
+7,only the smaller tells,b,0.0186,0.0184,34.241
+7,only the smaller tells,t,0.0140,0.0138,15.963
+7,neither tells,k,0.0037,0.0034,1.180
+7,neither tells,l,0.0039,0.0033,1.149
+7,neither tells,e,0.0043,0.0039,2.208
+7,neither tells,f,0.0043,0.0038,2.208
+7,neither tells,s,0.0038,0.0033,1.149
+7,neither tells,b,0.0045,0.0039,2.208
+7,neither tells,t,0.0085,0.0081,4.434
+7,"one draw, repeated keys",k,0.0136,0.0135,29.108
+7,"one draw, repeated keys",l,0.0132,0.0126,29.950
+7,"one draw, repeated keys",e,0.0144,0.0139,29.108
+7,"one draw, repeated keys",f,0.0133,0.0130,29.950
+7,"one draw, repeated keys",s,0.0134,0.0128,29.950
+7,"one draw, repeated keys",b,0.0222,0.0218,58.938
+7,"one draw, repeated keys",t,0.0136,0.0135,29.950
+7,a budget of zero,k,0.0114,0.0109,5.218
+7,a budget of zero,l,0.0066,0.0063,7.335
+7,a budget of zero,e,0.0112,0.0109,5.218
+7,a budget of zero,f,0.0067,0.0063,7.335
+7,a budget of zero,s,0.0067,0.0062,7.335
+7,a budget of zero,b,0.0132,0.0131,12.414
+7,a budget of zero,t,0.0067,0.0063,7.335

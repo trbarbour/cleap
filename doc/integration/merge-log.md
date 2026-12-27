@@ -2038,6 +2038,81 @@ Reading it:
 - **The queue stopped by itself at 00:49, as it should.** The run on `main` after #692 failed because `release.lean-lang.org` couldn't be reached. `elan` makes that download itself, so the repeated tries of #617 don't cover it. The failed job was run again and was green three minutes later.
 - **What the Lean changes share.** All 85 Lean landings since 24 December that added an example edited `Audit/InventoryExamples.lean` and `Cleap/Bridge/AuditAllImports.lean`, both computed from other files. Without these and `Cleap/Bridge/E5Fixtures.lean`, 72% of the pairs at most eight landings apart share no file. Tim, 26 December: "A good principle is to not store derived files in revision control." At 01:18 UTC he chose that the build writes them (step I43, #695).
 
+### 3.22 The rounds of PRs 691 and 692 to 975 and 976, by shared landings (26 and 27 December), from the API
+
+`scripts/merge-log.py`, run once for the 145 changes from #692 to #813 and once for the 94 from #864 to #959, in landing order. 239 changes landed between 26 December 00:41 and 27 December 02:38 UTC, all by `scripts/batch_pilot.py` but for a few documents that were merged by hand. They are the packages of eight rounds of plans (#691 and #692; #724 and #726; #753 and #754; #811 and #813; #866 and #867; #927 and #928; #975 and #976, in part) and the integrator's own changes. The script's table has a line of 26 columns for each change. It isn't copied here, since anyone can compute it again: its input is the numbers in the table of groups below and in the list of changes that landed alone.
+
+| | 3.21 | now |
+|---|---:|---:|
+| changes | 31 | 239 |
+| first ready to landing, median, min | 72 | 191 |
+| the same, longest, min | 132 | 626 |
+| landed within 45 min of the first readiness | 10 of 31 | 19 of 239 |
+| ready changes in the queue, at most | 14 | 45 |
+| runner minutes on the landing head, median | 24 | 26 |
+
+The longest waits have causes of their own. #808 (626 minutes) waited for Tim's word, #813 (419) for #811, #847 (477) was joined with `main` and reviewed again, and #884 (413) came back from the red group.
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #699, #700 | 26 Dec 02:12 | 15 | 22 | -0 | 1 | 15, 29 | -7 |
+| #701, #704, #705 | 26 Dec 02:52 | 16 | 33 | -0 | 1 | 16, 50 | -9 |
+| #706, #707, #717, #721 | 26 Dec 03:49 | 18 | 38 | 5 | 1 | 18, 63 | 27 |
+| #709, #711, #710, #712 | 26 Dec 04:08 | 14 | 25 | 4 | 1 | 14, 42 | 41 |
+| #714, #713, #716, #719 | 26 Dec 04:22 | 13 | 28 | 2 | 1 | 13, 48 | 20 |
+| #720, #723, #722, #727 | 26 Dec 05:14 | 14 | 27 | 2 | 1 | 14, 42 | 48 |
+| #725, #729, #731, #736 | 26 Dec 05:29 | 22 | 44 | 3 | 1 | 22, 69 | 56 |
+| #730, #734, #735, #742 | 26 Dec 05:52 | 13 | 27 | 2 | 1 | 13, 44 | 50 |
+| #741, #718, #744, #743 | 26 Dec 06:06 | 21 | 36 | 5 | 1 | 21, 61 | 51 |
+| #740, #737, #749, #747 | 26 Dec 06:51 | 14 | 25 | 4 | 1 | 14, 43 | 54 |
+| #748, #745, #738, #751 | 26 Dec 07:05 | 22 | 42 | 8 | 1 | 22, 68 | 42 |
+| #755, #733, #750, #759 | 26 Dec 07:34 | 13 | 25 | 3 | 1 | 13, 40 | 46 |
+| #752, #757, #758, #762 | 26 Dec 07:48 | 22 | 39 | 3 | 1 | 22, 55 | 48 |
+| #760, #761 | 26 Dec 08:11 | 19 | 17 | 8 | 1 | 19, 23 | 435 |
+| #768, #767, #765, #772 | 26 Dec 09:22 | 24 | 40 | 10 | 1 | 24, 66 | 37 |
+| #771, #773, #770, #778 | 26 Dec 09:46 | 15 | 27 | 3 | 1 | 15, 43 | 47 |
+| #779, #774, #786, #788 | 26 Dec 10:02 | 15 | 29 | 4 | 1 | 15, 45 | 55 |
+| #777, #776 | 26 Dec 10:18 | 20 | 28 | 1 | 1 | 20, 37 | 129 |
+| #780, #782, #784 | 26 Dec 10:53 | 20 | 39 | 0 | 1 | 20, 56 | 64 |
+| #791, #789, #794, #796 | 26 Dec 11:39 | 13 | 27 | 2 | 1 | 13, 42 | 36 |
+| #792, #793, #799, #800 | 26 Dec 11:52 | 18 | 46 | 1 | 1 | 18, 70 | 50 |
+| #797, #804, #816, #817 | 26 Dec 12:12 | 15 | 31 | 3 | 1 | 15, 47 | 59 |
+| #801, #803 | 26 Dec 12:27 | 23 | 24 | 8 | 1 | 23, 32 | 83 |
+| #812, #815, #822, #826, #828, #834, #829, #836 | 26 Dec 13:42 | 24 | 82 | 5 | 1 | 24, 155 | 7 |
+| #818, #819, #820, #823, #825 | 26 Dec 14:06 | 13 | 33 | 2 | 1 | 13, 55 | 15 |
+| #827, #831, #833, #832, #835, #837, #840, #851 | 26 Dec 14:39 | 14 | 52 | 2 | 1 | 14, 91 | 16 |
+| #839, #838, #842, #843, #844, #845 | 26 Dec 14:54 | 22 | 66 | 5 | 1 | 22, 112 | 17 |
+| #852, #853, #854, #859, #860, #862 | 26 Dec 15:50 | 23 | 66 | 6 | 1 | 23, 112 | 6 |
+| #856, #857, #850, #848 | 26 Dec 16:14 | 14 | 28 | 3 | 1 | 14, 44 | 50 |
+| #864, #865, #869, #875, #874, #877, #881, #885 | 26 Dec 16:34 | 15 | 63 | 3 | 1 | 15, 118 | 33 |
+| #872, #876 | 26 Dec 16:56 | 25 | 34 | 0 | 1 | 25, 42 | 68 |
+| #873, #879, #878, #880, #883, #887, #886, #889 | 26 Dec 17:46 | 25 | 121 | 3 | 1 | 25, 211 | 19 |
+| #882, #884, #888, #893, #894, #895 (red) | 26 Dec 18:12 | 51 | 43 | 6 | 5 | 51, 82 | - |
+| #897, #898, #903, #890, #904, #905, #906, #910 | 26 Dec 19:54 | 15 | 49 | 4 | 1 | 15, 90 | 11 |
+| #896, #899 | 26 Dec 20:11 | 24 | 31 | 2 | 1 | 24, 40 | 139 |
+| #900, #902, #907, #911, #912, #914, #916, #915 | 26 Dec 20:41 | 22 | 106 | -3 | 1 | 22, 192 | 7 |
+| #884, #925, #932, #933, #934, #937, #940, #943 | 26 Dec 22:19 | 15 | 51 | 4 | 1 | 15, 92 | 27 |
+| #930, #935, #936, #938, #945, #941, #944, #951 | 26 Dec 22:48 | 37 | 81 | 17 | 2 | 37, 172 | - |
+| #950, #942, #956, #962, #964, #965, #967, #963 | 27 Dec 00:36 | 20 | 70 | 1 | 1 | 20, 110 | 38 |
+| #951, #952, #948, #953, #954, #958, #955, #957 | 27 Dec 00:57 | 24 | 108 | 1 | 1 | 24, 197 | 32 |
+
+
+#951 stands in two rows: it was a member of the group formed at 22:48, left it, and landed with the group of 00:57. The changes that aren't in the table landed alone: documents, workflows, the queue's own scripts, the audit's policy, changes near the root, and those that shared a file with an older one.
+
+Reading it:
+
+- **Shared landings carried the load.** 40 groups with 193 places, 782 minutes of the queue against about 3,030 one after the other by the pilot's estimate, so about 37 hours less. 186 changes landed by groups that were green, and 53 alone or after the red group was taken apart.
+- **People still wait longer than before.** The median from the first readiness to landing went from 72 minutes to 191, and the target (N3: a median of 15) is out of reach at this rate of supply. About nine changes landed an hour, over 26 hours, against five an hour over six hours in 3.21, and up to 45 were ready at once. The wait is nearly all for the front of the queue: a median of 176 minutes. The gates and the refresh add next to nothing (medians of 0).
+- **Up to eight changes in a group** (Tim, 26 December, 08:44 UTC; #806, in force from 13:01). Before, a group took four. The first group of eight took 24 minutes for 155 minutes' worth of changes.
+- **Lean changes share too, since the build writes the generated lists** (step I43, #695, 02:52 UTC). Before, nearly every Lean change edited the same two computed files, so Lean changes landed one at a time.
+- **One red group, of six Lean changes, at 18:20 UTC.** #884 declared names that `main` already had from another package written at the same time, and `AuditAllImports` imports every module. Each change was green by itself. The tool took the group apart as designed: 51 minutes in five runs, against 82 one at a time by its estimate. Since then the integrator compares the declared names of the waiting Lean changes with `main` and with each other before each Lean group. That takes about 20 seconds, and no later group was red. By rule 5 of `doc/CHECKS.md`, a second red group stops the shared landings until Tim decides.
+- **A stop rule fired by a false alarm at 08:33 UTC.** A restart of the integrator's machine was counted as time of the group #760 and #761, so a further member seemed to cost 435 seconds. Tim said to go on (09:20), and the counts began again with a new journal.
+- **A formed group can't be changed.** The integrator held #951 back while its group was in test, in order to form a better one. That only dropped #951 and began the test again, which cost about nine minutes. Leaving a released change off the pilot's list was a mistake of the same kind: #917 went alone because of #884.
+- **Documents go between two tests** (Tim, 26 December, 22:41 UTC; #979). Until then each plan either waited for its turn or passed older changes and used up the one time that each of them may be passed. That forced landings of single changes.
+- **The Agda study jobs grow with the groups.** Each new study costs about 20 seconds in them, and their limit is 30 minutes. A third job came with #847. #1006 makes five of them.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in

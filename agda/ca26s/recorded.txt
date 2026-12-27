@@ -1,0 +1,22 @@
+compared: 102448 requests, for 17064 small lines at every fuel up to one more than both bounds (185436 counts by each of four ways), and 14 larger ones
+  of the small lines 8464 are empty, 6346 have one solution and 631 have a tie; 2844 have equal coins
+  a faulty rule, the ends priced like the points between: wrong for 4793 lines
+  a faulty rule, the second worth as the step: wrong for 1036 lines
+  a faulty rule, one solution counted as two ends: wrong for 6346 lines
+  a faulty rule, a front, also if the price falls: wrong for 1025 lines
+entered: tests for the step / tests for the first solution / points made / steps of the walk
+coins; target; bounds | solutions | fuels | first search alone | with a count for each fuel | with a walk along CA25L's list | along the prepared points
+2, 3; 1200; 600, 400 | 201 | 11 | 2 / 1 / 0 / 0 | 2 / 1 / 22 / 0 | 1202 / 1 / 0 / 201 | 2 / 1 / 201 / 0
+3, 2; 1200; 400, 600 | 201 | 11 | 1 / 1 / 0 / 0 | 1 / 1 / 22 / 0 | 601 / 1 / 0 / 201 | 1 / 1 / 201 / 0
+1, 1; 500; 500, 500 | 501 | 11 | 0 / 1 / 0 / 0 | 0 / 1 / 22 / 0 | 0 / 1 / 0 / 501 | 0 / 1 / 501 / 0
+7, 7; 2100; 300, 200 | 201 | 11 | 1 / 1 / 0 / 0 | 1 / 1 / 22 / 0 | 602 / 1 / 0 / 202 | 1 / 1 / 201 / 0
+40, 60; 24000; 500, 500 | 167 | 11 | 3 / 3 / 0 / 0 | 3 / 3 / 22 / 0 | 1500 / 3 / 0 / 167 | 3 / 3 / 167 / 0
+60, 40; 24000; 500, 390 | 131 | 11 | 2 / 1 / 0 / 0 | 2 / 1 / 22 / 0 | 784 / 1 / 0 / 132 | 2 / 1 / 131 / 0
+101, 103; 90000; 800, 900 | 8 | 11 | 102 / 69 / 0 / 0 | 102 / 69 / 22 / 0 | 2346 / 69 / 0 / 8 | 102 / 69 / 8 / 0
+12, 18; 5555; 500, 500 | 0 | 11 | 3 / 3 / 0 / 0 | 3 / 3 / 0 / 0 | 3 / 3 / 0 / 0 | 3 / 3 / 0 / 0
+2, 3; 1200000; 600000, 400000 | 200001 | 11 | 2 / 1 / 0 / 0 | 2 / 1 / 22 / 0 | - | -
+3, 2; 1200000; 400000, 600000 | 200001 | 11 | 1 / 1 / 0 / 0 | 1 / 1 / 22 / 0 | - | -
+1, 1; 200000; 200000, 200000 | 200001 | 11 | 0 / 1 / 0 / 0 | 0 / 1 / 22 / 0 | - | -
+600, 1000; 120000000; 200000, 120000 | 40001 | 11 | 5 / 1 / 0 / 0 | 5 / 1 / 22 / 0 | - | -
+1000, 1001; 1001999999; 1002000, 1001000 | 1001 | 11 | 1000 / 1000 / 0 / 0 | 1000 / 1000 / 22 / 0 | 3002000 / 1000 / 0 / 1001 | 1000 / 1000 / 1001 / 0
+100000, 100001; 1010009999999; 10100100, 10100000 | 101 | 11 | 100000 / 100000 / 0 / 0 | 100000 / 100000 / 22 / 0 | 30200000 / 100000 / 0 / 101 | 100000 / 100000 / 101 / 0

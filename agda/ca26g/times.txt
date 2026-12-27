@@ -1,0 +1,20 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.88 (0.54-0.99) | 0.07 | 0.05
+8 keys, 4 steps, 8 finished paths | s | 1 | 1.09 (0.69-1.20) | 0.27 | 0.07
+8 keys, 4 steps, 8 finished paths | r | 1 | 0.79 (0.73-1.02) | 0.28 | 0.08
+8 keys, 4 steps, 8 finished paths | b | 1 | 3.31 (3.11-4.55) | 5.13 | 0.09
+11 keys, 4 steps, 64 finished paths | s | 1 | 1.06 (0.91-1.48) | 0.48 | 0.08
+11 keys, 4 steps, 64 finished paths | r | 1 | 1.18 (0.93-1.49) | 0.52 | 0.09
+11 keys, 4 steps, 64 finished paths | b | 1 | 17.36 (16.47-26.71) | 59.94 | 0.14
+14 keys, 4 steps, 8 finished paths | s | 1 | 1.13 (0.88-1.28) | 0.41 | 0.08
+14 keys, 4 steps, 8 finished paths | r | 1 | 1.15 (0.83-2.07) | 0.42 | 0.08
+14 keys, 4 steps, 8 finished paths | b | 1 | 81.35 (77.96-102.62) | 429.25 | 0.94
+14 keys, 4 steps, 512 finished paths | s | 1 | 2.14 (1.86-2.49) | 1.94 | 0.17
+14 keys, 4 steps, 512 finished paths | r | 1 | 3.50 (2.68-3.65) | 2.21 | 0.23
+14 keys, 4 steps, 512 finished paths | b | 1 | 207.08 (205.77-232.88) | 684.72 | 1.08
+64 keys, 4 steps, 8 finished paths | s | 1 | 8.63 (7.82-11.75) | 2.62 | 0.20
+64 keys, 4 steps, 8 finished paths | r | 1 | 9.64 (9.24-12.37) | 2.68 | 0.20
+64 keys, 4 steps, 512 finished paths | s | 1 | 11.75 (8.99-13.25) | 4.15 | 0.19
+64 keys, 4 steps, 512 finished paths | r | 1 | 10.89 (10.66-12.88) | 4.46 | 0.34

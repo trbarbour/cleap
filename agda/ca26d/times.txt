@@ -1,0 +1,55 @@
+processors 4, load before 0.76
+milliseconds for 100 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+guards, chosen positions, engine | time | allocated | live
+no guard, 0, d | 6.90 (6.23 to 7.04) | 4473656 | 53576
+no guard, 0, p | 6.65 (6.20 to 7.48) | 5220056 | 53576
+no guard, 0, l | 49.96 (48.16 to 97.27) | 206712784 | 370264
+no guard, 1, d | 6.95 (6.59 to 7.56) | 5258904 | 53576
+no guard, 1, p | 8.00 (7.63 to 8.40) | 10399040 | 53576
+no guard, 1, l | 289.95 (285.64 to 371.39) | 786766032 | 1897296
+no guard, 4, d | 7.80 (7.40 to 13.89) | 7843704 | 53576
+no guard, 4, p | 29.42 (28.07 to 31.46) | 117240768 | 83168
+no guard, 4, l | 697.00 (690.09 to 715.06) | 1878867136 | 2261304
+no guard, 8, d | 8.55 (8.15 to 11.84) | 11244640 | 53576
+no guard, 8, p | 479.17 (476.85 to 731.47) | 2589904000 | 84696
+no guard, 8, l | 1509.56 (1463.71 to 1543.07) | 3297994584 | 2855984
+pairs equal, 0, d | 7.90 (7.28 to 10.92) | 8485720 | 53576
+pairs equal, 0, p | 8.21 (7.91 to 11.95) | 11398984 | 53576
+pairs equal, 0, l | 7.97 (7.46 to 11.48) | 12719944 | 74016
+pairs equal, 1, d | 8.22 (7.40 to 11.20) | 9155720 | 53576
+pairs equal, 1, p | 10.69 (10.45 to 15.54) | 21899672 | 85728
+pairs equal, 1, l | 9.34 (8.75 to 10.96) | 21841944 | 103520
+pairs equal, 4, d | 8.89 (8.14 to 8.97) | 11397720 | 53576
+pairs equal, 4, p | 25.36 (24.80 to 34.09) | 94510472 | 87936
+pairs equal, 4, l | 13.42 (12.96 to 14.88) | 39155944 | 84504
+pairs equal, 8, d | 9.20 (9.14 to 9.90) | 14568944 | 84656
+pairs equal, 8, p | 108.73 (107.10 to 109.91) | 513425976 | 87232
+pairs equal, 8, l | 19.66 (18.85 to 20.28) | 56512944 | 91048
+all equal, 0, d | 8.48 (7.78 to 8.92) | 12011992 | 53576
+all equal, 0, p | 9.39 (8.94 to 9.86) | 16344080 | 85520
+all equal, 0, l | 8.22 (7.81 to 8.43) | 11666592 | 53576
+all equal, 1, d | 8.63 (8.14 to 16.76) | 12584392 | 53576
+all equal, 1, p | 12.33 (11.99 to 12.70) | 30766144 | 92392
+all equal, 1, l | 8.19 (7.78 to 11.00) | 12009392 | 53576
+all equal, 4, d | 9.06 (8.55 to 9.47) | 13019888 | 92440
+all equal, 4, p | 24.46 (23.66 to 26.30) | 91241416 | 89504
+all equal, 4, l | 8.24 (7.29 to 9.10) | 12315864 | 53576
+all equal, 8, d | 9.01 (8.87 to 9.45) | 13496688 | 87480
+all equal, 8, p | 45.91 (45.38 to 73.78) | 196731016 | 92048
+all equal, 8, l | 8.56 (8.14 to 9.30) | 12848888 | 91600
+contradiction, 0, d | 8.46 (7.98 to 8.89) | 11929864 | 53576
+contradiction, 0, p | 8.78 (8.36 to 15.24) | 13877880 | 90688
+contradiction, 0, l | 8.28 (8.01 to 12.08) | 11894064 | 53576
+contradiction, 1, d | 8.17 (7.97 to 8.55) | 11990264 | 53576
+contradiction, 1, p | 8.77 (8.06 to 9.77) | 13947880 | 93152
+contradiction, 1, l | 8.51 (7.93 to 10.94) | 11954464 | 53576
+contradiction, 4, d | 8.38 (7.68 to 10.85) | 12224264 | 53576
+contradiction, 4, p | 8.73 (7.92 to 9.01) | 14181880 | 91856
+contradiction, 4, l | 8.31 (7.86 to 8.95) | 12188464 | 53576
+contradiction, 8, d | 8.55 (8.01 to 12.83) | 12661288 | 70200
+contradiction, 8, p | 8.68 (8.25 to 13.43) | 14617080 | 92528
+contradiction, 8, l | 8.51 (8.13 to 9.55) | 12625488 | 69792
+40 keys, pairs equal, 8, d | 45.16 (43.78 to 45.95) | 115928632 | 150928
+40 keys, pairs equal, 40, d | 68.80 (68.53 to 111.75) | 241942520 | 164592
+nothing, 0, - | 3.96 (3.85 to 4.49) | 122112 | 53576
