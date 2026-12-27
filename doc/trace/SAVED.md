@@ -13,14 +13,15 @@ Tim adopted a stored format on 26 December. Design with requirements R1 to R10 a
 | R7. Any client, no central list | The record `Opening.Queries` | `Coins`, and `Controls.small` |
 | R8. The format can change | `format`, first in the text and judged first after the spelling | `Controls.wrong-but-valid` |
 | R9. One spelling | The comparison of the whole text | `only-own`; `Controls.not-a-text` |
-| R10. Errors when compiling | `Running q`, `Print f g`, `back`, the macro's own error | The six refused files |
+| R10. Errors when compiling | `Running q`, `Print f g`, `back`, the macro's own error | The refused files |
 | CA23O. An explicit choice for the first limit | `Header.First` | `own-exactly`, `as-wanted`; `Controls.first-limits` |
 | CA23O. Mismatched, malformed, in range but different, overrun, repeated moves | | `Controls` |
 | CA23O. The cost of reading, apart | | `run.py` part 5 |
+| Design, section 10. A limit on all replays of one opened text (27 December) | `Funded`, which gives the names of CA23D, CA24A, CA24O and CA25T in one place | `FundedRight`; `FundedControls`; `DeclinedForgotten` refused; `agda/ca25t/run.py` |
 
 ## Audit classes
 
-`Print`, `Check`, `Header`, `HeaderRight`, `Opening`, `OpeningRight`, `Coins` and `Controls` are verified core, `--safe --cubical-compatible`. `Program` is support, and `saved/Main` a driver with one postulate for input and output. No module declares a primitive or binds a builtin. `Print` uses Agda's reflection, which the core list has for `Link.Certify`.
+`Print`, `Check`, `Header`, `HeaderRight`, `Opening`, `OpeningRight`, `Coins`, `Controls`, `Funded`, `FundedRight` and `FundedControls` are verified core, `--safe --cubical-compatible`. `Program` is support, and `saved/Main` a driver with one postulate for input and output. No module declares a primitive or binds a builtin. `Print` uses Agda's reflection, which the core list has for `Link.Certify`.
 
 ## Decisions while building
 
@@ -33,3 +34,5 @@ Tim adopted a stored format on 26 December. Design with requirements R1 to R10 a
 **Stop at hidden code.** An `opaque` function looks like a postulate to reflection. A print that passed over it would stay the same when it changes. The same holds for a part that Agda hasn't solved when the macro runs (`NotSolved`). Literals count by their values, floats by their bits. The case for a word literal has no test: Agda 2.8 has no syntax for one, and stops with an internal error when a macro puts one in.
 
 Section 9 of the design has the other differences.
+
+**Opening with a credit stands beside `Opening`** (Tim, 27 December, after CA25T, #957). It adds a module and changes none. It is for one search alone.
