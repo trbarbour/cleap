@@ -57,7 +57,7 @@ The end of the script now goes through `STUDIES` instead of naming each part. A 
 
 ## Six study jobs (27 December, a change of its own)
 
-CAF16 measured the five jobs (`doc/reports/REPORT-CAF16.md`, PR 1151). The slowest one took 1,256 seconds at the median once the study had 2,100 files, and up to 1,419 of the 1,800 allowed. The coordinator asked to have a sixth one ready for when the study passes about 2,400 files. It had 2,250 at `a285efb5`.
+CAF16 measured the five jobs (`doc/reports/REPORT-CAF16.md`, PR 1151). The slowest one took 1,256 seconds at the median once the study had 2,100 files, and up to 1,419 of the 1,800 allowed. The coordinator asked to have a sixth one ready for when the study passes about 2,400 files. It had 2,250 at `a285efb5`. The integrator chose to land it at once, because the queue was empty and the next round's studies would fill it.
 
 | Requirement | Met by | Checked by |
 | --- | --- | --- |
