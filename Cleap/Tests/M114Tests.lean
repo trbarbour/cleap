@@ -103,11 +103,11 @@ def wasteful : Derivation := ⟨[⟨.sum [(1, .row 0), (1, .row 1)], ([1, -2, 1]
 def slip : Derivation := ⟨⟨.sum [(1, .row 0), (1, .row 1)], ([1, -2, 1], 0)⟩ :: wasteful.lines.drop 1, .line 2⟩
 
 /-- **The original refusal comes first**, with the line and the row that it should say, although the short derivation is accepted. -/
-theorem refused_first : (match admit 3 (consOf [low, side, mid, high]) slip with | .error r => some r | .ok _ => none) = some (.line 0 (.differs ([1, -2, 1], -1))) ∧
+theorem refused_first : (match gate 3 (consOf [low, side, mid, high]) slip with | .error r => some r | .ok _ => none) = some (.line 0 (.differs ([1, -2, 1], -1))) ∧
     check 3 (consOf [low, side, mid, high]) (compact slip) = none := by decide +kernel
 
 /-- What the short one keeps: three of the four rows, and two of the three lines. -/
-theorem kept_small : (match admit 3 (consOf [low, side, mid, high]) wasteful with | .error _ => none | .ok K => some (K.small.rows.map fun c => (c.cs, c.k), K.small.how.lines.length)) =
+theorem kept_small : (match gate 3 (consOf [low, side, mid, high]) wasteful with | .error _ => none | .ok K => some (K.small.rows.map fun c => (c.cs, c.k), K.small.how.lines.length)) =
     some ([low, mid, high], 2) := by decide +kernel
 
 def lost (K : Kept n) (rows : List Row) : Option Lost := match after K (consOf rows) with
@@ -115,7 +115,7 @@ def lost (K : Kept n) (rows : List Row) : Option Lost := match after K (consOf r
   | .ok _ => none
 
 /-- Why nothing is found, for the whole derivation and for the short one. -/
-def reasons (rows : List Row) : Option (Option Lost × Option Lost) := match admit 3 (consOf [low, side, mid, high]) wasteful with
+def reasons (rows : List Row) : Option (Option Lost × Option Lost) := match gate 3 (consOf [low, side, mid, high]) wasteful with
   | .error _ => none
   | .ok K => some (lost K rows, lost K.small rows)
 
@@ -166,9 +166,9 @@ end Cleap.Tests.M114Tests
 #guard_msgs in
 #print axioms Cleap.Bridge.M114Keep.write_check
 
-/-- info: 'Cleap.Bridge.M114Keep.admit_error' depends on axioms: [propext] -/
+/-- info: 'Cleap.Bridge.M114Keep.gate_error' depends on axioms: [propext] -/
 #guard_msgs in
-#print axioms Cleap.Bridge.M114Keep.admit_error
+#print axioms Cleap.Bridge.M114Keep.gate_error
 
 /-- info: 'Cleap.Bridge.M114Keep.placed_places' does not depend on any axioms -/
 #guard_msgs in

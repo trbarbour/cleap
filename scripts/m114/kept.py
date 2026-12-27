@@ -18,6 +18,8 @@ TOUCHING = ("bound", "weaker", "drop")
 Row = tuple[tuple[int, ...], int]
 Rows = tuple[Row, ...]
 Times = dict[tuple[str, str], Counter[str]]
+EDITS: dict[tuple[str, str], list[int]] = {}
+LINES: Counter[str] = Counter()
 
 
 @cache
@@ -62,6 +64,7 @@ def show(where: Path, name: str) -> tuple[Times, Counter[str]]:
                 if line[3]:
                     nanos[line[1], line[2]] = list(map(int, line[3].split(",")))
             for way, ts in nanos.items():
+                EDITS.setdefault(way, []).extend(ts[1:])
                 for (what, _), t in zip(moments, ts, strict=True):
                     ms[way][what] += t
             for w in KEPT:
@@ -103,6 +106,9 @@ def show(where: Path, name: str) -> tuple[Times, Counter[str]]:
                         for w in KEPT:
                             c[w] += trace[w][at][0] == "kept"
                         c["no solution by any"] += "gone" in now.values()
+                if at and trace["whole"][at][0] == trace["small"][at][0] == "kept" and trace["whole"][at - 1][0] == trace["small"][at - 1][0] == "first":
+                    LINES["both carried"] += 1
+                    LINES["small has fewer lines"] += int(seen["small", "shown"][at].split()[1]) < int(seen["whole", "shown"][at].split()[1])
                 if at:
                     why = {w: trace[w][at][2] for w in ("whole", "small")}
                     for w, x in why.items():
@@ -141,6 +147,11 @@ def main() -> None:
     for asked, a, b in (("reply", "small", "whole"), ("reply", "parents", "small"), ("reply", "parents", "nothing"), ("reply", "small", "nothing"), ("reply", "parents", "fresh"),
                         ("reply", "small", "fresh"), ("shown", "small", "whole"), ("shown", "small", "parents"), ("shown", "small", "fresh"), ("shown", "parents", "fresh")):
         print(f"  {asked}, {a} against {b}: {', '.join(f'{x:.2f}' for x in ratio(asked, a, b))}")
+    print("one edit in all sets, µs: median, 99 of 100 are below, largest")
+    for (w, asked), ts in EDITS.items():
+        xs = sorted(ts)
+        print(f"  {asked}, {w}: {xs[len(xs) // 2] / 1e3:.1f}, {xs[len(xs) * 99 // 100] / 1e3:.1f}, {xs[-1] / 1e3:.0f}")
+    print(f"unused lines: {dict(LINES)}")
     print("moments known, small against whole and parents against small:")
     for a, b in (("small", "whole"), ("parents", "small"), ("small", "fresh")):
         print(f"  {a} against {b}: {', '.join(f'{found[s][1][a] / found[s][1][b]:.3f}' for s in SETS)}")

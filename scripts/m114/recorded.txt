@@ -1,0 +1,279 @@
+fresh: 1474 streams, 526 left out
+unit: 1223 streams, 777 left out
+sparse: 1175 streams, 825 left out
+difference: 1000 streams, 0 left out
+later: 1563 streams, 437 left out
+long: 819 streams, 181 left out
+
+== fresh: 1474 streams, 25058 moments, no solution by any way in 8657
+  known: fresh 8625, nothing 3313, parents 3550, whole 3420, small 3523
+  misses what all others know: fresh 23, parents 11, whole 85, small 0
+  carried, after evidence in all three:
+    bound: 394 moments, parents 331, whole 357, small 356, no solution by any 367
+    weaker: 403 moments, parents 337, whole 364, small 366, no solution by any 384
+    stronger: 347 moments, parents 347, whole 347, small 347, no solution by any 347
+    drop: 399 moments, parents 302, whole 41, small 292, no solution by any 328
+    order: 386 moments, parents 386, whole 386, small 386, no solution by any 386
+    factor: 400 moments, parents 400, whole 44, small 303, no solution by any 400
+    bound, a used row: 166 moments, parents 106, whole 131, small 130, no solution by any 141
+    bound, others only: 228 moments, parents 225, whole 226, small 226, no solution by any 226
+    weaker, a used row: 94 moments, parents 31, whole 59, small 59, no solution by any 76
+    weaker, others only: 309 moments, parents 306, whole 305, small 307, no solution by any 308
+    drop, a used row: 85 moments, parents 6, whole 1, small 3, no solution by any 27
+    drop, others only: 314 moments, parents 296, whole 40, small 289, no solution by any 301
+  the old derivation: whole {'holds': 76, 'ok': 1543, 'row': 718}, small {'holds': 78, 'ok': 2112, 'row': 210} ; the same verdict where rows are found 313
+  numbers kept for new evidence: parents 4330 for 571, whole 42262 for 1111, small 11533 for 617
+  no derivation shown: fresh 2713, parents 22, whole 0, small 0
+  ms, reply: fresh 123.8, nothing 140.2, parents 135.8, whole 145.2, small 138.0
+    start: fresh 7.7, nothing 11.1, parents 10.2, whole 10.0, small 10.0
+    bound: fresh 13.8, nothing 20.5, parents 20.1, whole 21.5, small 20.3
+    weaker: fresh 13.7, nothing 20.4, parents 20.1, whole 21.6, small 20.3
+    stronger: fresh 13.7, nothing 20.3, parents 19.6, whole 21.1, small 20.0
+    drop: fresh 13.6, nothing 16.4, parents 16.2, whole 17.5, small 16.3
+    new: fresh 16.4, nothing 6.4, parents 6.2, whole 6.2, small 6.1
+    back: fresh 17.3, nothing 6.3, parents 6.2, whole 6.2, small 6.2
+    order: fresh 14.0, nothing 19.6, parents 18.8, whole 20.4, small 19.4
+    factor: fresh 13.7, nothing 19.1, parents 18.5, whole 20.7, small 19.4
+  ms, shown: fresh 161.7, parents 162.4, whole 148.5, small 139.8
+    start: fresh 8.9, parents 11.5, whole 10.7, small 10.7
+    bound: fresh 18.2, parents 23.2, whole 20.6, small 20.0
+    weaker: fresh 17.7, parents 22.8, whole 20.3, small 19.7
+    stronger: fresh 18.5, parents 22.8, whole 20.5, small 19.9
+    drop: fresh 17.5, parents 18.8, whole 18.6, small 16.2
+    new: fresh 21.6, parents 10.1, whole 8.3, small 7.8
+    back: fresh 22.9, parents 10.4, whole 8.5, small 7.6
+    order: fresh 18.4, parents 21.4, whole 19.1, small 18.6
+    factor: fresh 18.1, parents 21.3, whole 21.8, small 19.3
+  largest loss of a stream against nothing, µs: parents 62, whole 112, small 64
+
+== unit: 1223 streams, 20791 moments, no solution by any way in 9572
+  known: fresh 9556, nothing 8752, parents 8868, whole 8826, small 8864
+  misses what all others know: fresh 15, parents 18, whole 28, small 0
+  carried, after evidence in all three:
+    bound: 1010 moments, parents 812, whole 900, small 900, no solution by any 943
+    weaker: 1056 moments, parents 826, whole 925, small 923, no solution by any 974
+    stronger: 944 moments, parents 944, whole 944, small 944, no solution by any 944
+    drop: 1103 moments, parents 808, whole 176, small 782, no solution by any 900
+    order: 1005 moments, parents 1005, whole 1005, small 1005, no solution by any 1005
+    factor: 998 moments, parents 998, whole 167, small 674, no solution by any 998
+    bound, a used row: 506 moments, parents 314, whole 405, small 403, no solution by any 442
+    bound, others only: 504 moments, parents 498, whole 495, small 497, no solution by any 501
+    weaker, a used row: 273 moments, parents 55, whole 158, small 150, no solution by any 194
+    weaker, others only: 783 moments, parents 771, whole 767, small 773, no solution by any 780
+    drop, a used row: 263 moments, parents 26, whole 13, small 20, no solution by any 100
+    drop, others only: 840 moments, parents 782, whole 163, small 762, no solution by any 800
+  the old derivation: whole {'holds': 257, 'ok': 4125, 'row': 1747}, small {'holds': 259, 'ok': 5255, 'row': 637} ; the same verdict where rows are found 863
+  numbers kept for new evidence: parents 15064 for 1447, whole 122889 for 2718, small 42347 for 1614
+  no derivation shown: fresh 110, parents 10, whole 0, small 0
+  ms, reply: fresh 141.4, nothing 153.9, parents 132.5, whole 166.9, small 144.3
+    start: fresh 8.4, nothing 13.7, parents 12.3, whole 12.3, small 12.1
+    bound: fresh 15.3, nothing 23.2, parents 21.2, whole 24.9, small 21.8
+    weaker: fresh 15.2, nothing 22.2, parents 20.0, whole 24.3, small 21.2
+    stronger: fresh 15.5, nothing 22.6, parents 18.5, whole 23.5, small 20.6
+    drop: fresh 14.5, nothing 19.4, parents 17.7, whole 24.5, small 19.4
+    new: fresh 19.4, nothing 10.1, parents 9.7, whole 9.8, small 9.6
+    back: fresh 21.6, nothing 10.7, parents 10.4, whole 10.5, small 10.4
+    order: fresh 15.9, nothing 16.3, parents 11.3, whole 17.0, small 13.9
+    factor: fresh 15.4, nothing 15.6, parents 11.4, whole 20.3, small 15.3
+  ms, shown: fresh 238.1, parents 232.8, whole 177.1, small 150.7
+    start: fresh 12.6, parents 19.6, whole 16.2, small 16.0
+    bound: fresh 25.9, parents 32.2, whole 21.5, small 20.1
+    weaker: fresh 25.3, parents 30.4, whole 20.2, small 18.8
+    stronger: fresh 27.2, parents 30.5, whole 21.0, small 19.7
+    drop: fresh 23.1, parents 26.9, whole 27.0, small 18.0
+    new: fresh 33.3, parents 24.0, whole 16.2, small 14.8
+    back: fresh 38.2, parents 26.6, whole 17.8, small 15.8
+    order: fresh 26.7, parents 21.1, whole 12.5, small 11.2
+    factor: fresh 25.8, parents 21.7, whole 24.8, small 16.4
+  largest loss of a stream against nothing, µs: parents 74, whole 103, small 106
+
+== sparse: 1175 streams, 19975 moments, no solution by any way in 9978
+  known: fresh 9967, nothing 9169, parents 9280, whole 9246, small 9306
+  misses what all others know: fresh 11, parents 17, whole 43, small 0
+  carried, after evidence in all three:
+    bound: 1065 moments, parents 821, whole 941, small 942, no solution by any 992
+    weaker: 1093 moments, parents 873, whole 976, small 974, no solution by any 1028
+    stronger: 998 moments, parents 998, whole 998, small 998, no solution by any 998
+    drop: 1170 moments, parents 878, whole 133, small 856, no solution by any 972
+    order: 1075 moments, parents 1075, whole 1075, small 1075, no solution by any 1075
+    factor: 1075 moments, parents 1075, whole 119, small 767, no solution by any 1075
+    bound, a used row: 533 moments, parents 293, whole 415, small 415, no solution by any 460
+    bound, others only: 532 moments, parents 528, whole 526, small 527, no solution by any 532
+    weaker, a used row: 261 moments, parents 46, whole 153, small 149, no solution by any 196
+    weaker, others only: 832 moments, parents 827, whole 823, small 825, no solution by any 832
+    drop, a used row: 279 moments, parents 27, whole 7, small 13, no solution by any 106
+    drop, others only: 891 moments, parents 851, whole 126, small 843, no solution by any 866
+  the old derivation: whole {'holds': 252, 'ok': 4248, 'row': 1990}, small {'holds': 255, 'ok': 5657, 'row': 617} ; the same verdict where rows are found 813
+  numbers kept for new evidence: parents 19569 for 1457, whole 181466 for 2931, small 50468 for 1567
+  no derivation shown: fresh 85, parents 16, whole 0, small 0
+  ms, reply: fresh 246.0, nothing 318.2, parents 253.5, whole 328.0, small 271.8
+    start: fresh 15.6, nothing 30.5, parents 26.9, whole 26.5, small 26.4
+    bound: fresh 26.9, nothing 49.3, parents 42.6, whole 49.1, small 42.1
+    weaker: fresh 26.6, nothing 45.8, parents 37.4, whole 46.0, small 38.4
+    stronger: fresh 26.7, nothing 47.0, parents 35.3, whole 45.8, small 38.9
+    drop: fresh 26.0, nothing 40.6, parents 34.0, whole 50.5, small 36.5
+    new: fresh 33.5, nothing 19.4, parents 18.6, whole 18.5, small 18.5
+    back: fresh 35.9, nothing 19.1, parents 18.6, whole 18.7, small 18.4
+    order: fresh 27.6, nothing 33.8, parents 19.7, whole 30.8, small 23.9
+    factor: fresh 27.1, nothing 32.8, parents 20.4, whole 42.3, small 28.7
+  ms, shown: fresh 432.9, parents 427.6, whole 349.2, small 281.8
+    start: fresh 23.6, parents 41.7, whole 35.2, small 34.5
+    bound: fresh 47.3, parents 62.2, whole 43.0, small 39.4
+    weaker: fresh 46.9, parents 55.7, whole 38.4, small 34.6
+    stronger: fresh 48.4, parents 54.4, whole 39.4, small 36.3
+    drop: fresh 44.0, parents 50.1, whole 56.3, small 33.7
+    new: fresh 60.6, parents 43.6, whole 30.7, small 27.3
+    back: fresh 65.3, parents 45.1, whole 31.4, small 27.1
+    order: fresh 48.7, parents 36.9, whole 22.1, small 19.0
+    factor: fresh 48.2, parents 37.9, whole 52.7, small 29.9
+  largest loss of a stream against nothing, µs: parents 197, whole 255, small 301
+
+== difference: 1000 streams, 17000 moments, no solution by any way in 9009
+  known: fresh 9009, nothing 9009, parents 9009, whole 9009, small 9009
+  misses what all others know: fresh 0, parents 0, whole 0, small 0
+  carried, after evidence in all three:
+    bound: 1048 moments, parents 724, whole 950, small 954, no solution by any 984
+    weaker: 1078 moments, parents 829, whole 991, small 995, no solution by any 1012
+    stronger: 1014 moments, parents 1014, whole 1014, small 1014, no solution by any 1014
+    drop: 1142 moments, parents 831, whole 346, small 836, no solution by any 945
+    order: 1047 moments, parents 1047, whole 1047, small 1047, no solution by any 1047
+    factor: 1037 moments, parents 1037, whole 319, small 770, no solution by any 1037
+    bound, a used row: 613 moments, parents 294, whole 524, small 525, no solution by any 551
+    bound, others only: 435 moments, parents 430, whole 426, small 429, no solution by any 433
+    weaker, a used row: 257 moments, parents 20, whole 175, small 177, no solution by any 192
+    weaker, others only: 821 moments, parents 809, whole 816, small 818, no solution by any 820
+    drop, a used row: 276 moments, parents 23, whole 31, small 36, no solution by any 116
+    drop, others only: 866 moments, parents 808, whole 315, small 800, no solution by any 829
+  the old derivation: whole {'holds': 234, 'ok': 4667, 'row': 1465}, small {'holds': 225, 'ok': 5616, 'row': 525} ; the same verdict where rows are found 812
+  numbers kept for new evidence: parents 22180 for 1544, whole 147716 for 2359, small 45215 for 1410
+  no derivation shown: fresh 0, parents 0, whole 0, small 0
+  ms, reply: fresh 123.0, nothing 284.0, parents 201.8, whole 259.2, small 208.9
+    start: fresh 8.1, nothing 22.1, parents 20.4, whole 20.4, small 20.2
+    bound: fresh 13.5, nothing 42.9, parents 34.3, whole 36.2, small 30.2
+    weaker: fresh 13.4, nothing 41.9, parents 30.7, whole 35.4, small 29.1
+    stronger: fresh 13.4, nothing 42.6, parents 26.5, whole 34.5, small 28.9
+    drop: fresh 13.6, nothing 39.4, parents 29.6, whole 43.6, small 30.6
+    new: fresh 16.4, nothing 14.6, parents 14.3, whole 14.3, small 14.2
+    back: fresh 17.2, nothing 14.6, parents 14.4, whole 14.4, small 14.4
+    order: fresh 13.9, nothing 33.4, parents 15.5, whole 24.1, small 18.4
+    factor: fresh 13.6, nothing 32.6, parents 16.3, whole 36.2, small 23.0
+  ms, shown: fresh 217.5, parents 366.5, whole 275.3, small 217.8
+    start: fresh 12.6, parents 34.3, whole 28.9, small 28.5
+    bound: fresh 24.1, parents 54.3, whole 30.7, small 27.7
+    weaker: fresh 23.5, parents 47.7, whole 27.9, small 25.0
+    stronger: fresh 24.3, parents 44.3, whole 28.3, small 25.8
+    drop: fresh 22.5, parents 44.8, whole 48.2, small 28.5
+    new: fresh 29.6, parents 37.4, whole 24.1, small 21.3
+    back: fresh 32.4, parents 40.4, whole 25.7, small 22.4
+    order: fresh 24.5, parents 31.2, whole 16.8, small 14.2
+    factor: fresh 24.0, parents 32.2, whole 44.7, small 24.4
+  largest loss of a stream against nothing, µs: parents 108, whole 150, small 95
+
+== later: 1563 streams, 26571 moments, no solution by any way in 13733
+  known: fresh 13727, nothing 13313, parents 13335, whole 13337, small 13340
+  misses what all others know: fresh 6, parents 7, whole 3, small 0
+  carried, after evidence in all three:
+    bound: 1560 moments, parents 1110, whole 1390, small 1395, no solution by any 1458
+    weaker: 1574 moments, parents 1236, whole 1464, small 1460, no solution by any 1500
+    stronger: 1484 moments, parents 1484, whole 1484, small 1484, no solution by any 1484
+    drop: 1696 moments, parents 1254, whole 435, small 1265, no solution by any 1403
+    order: 1524 moments, parents 1524, whole 1524, small 1524, no solution by any 1524
+    factor: 1535 moments, parents 1535, whole 386, small 1101, no solution by any 1535
+    bound, a used row: 877 moments, parents 438, whole 717, small 717, no solution by any 775
+    bound, others only: 683 moments, parents 672, whole 673, small 678, no solution by any 683
+    weaker, a used row: 385 moments, parents 60, whole 283, small 280, no solution by any 312
+    weaker, others only: 1189 moments, parents 1176, whole 1181, small 1180, no solution by any 1188
+    drop, a used row: 407 moments, parents 35, whole 53, small 66, no solution by any 155
+    drop, others only: 1289 moments, parents 1219, whole 382, small 1199, no solution by any 1248
+  the old derivation: whole {'holds': 343, 'ok': 6688, 'row': 2348}, small {'holds': 342, 'ok': 8237, 'row': 803} ; the same verdict where rows are found 1197
+  numbers kept for new evidence: parents 31617 for 2219, whole 228893 for 3680, small 69006 for 2134
+  no derivation shown: fresh 42, parents 0, whole 0, small 0
+  ms, reply: fresh 220.4, nothing 419.8, parents 310.1, whole 396.1, small 323.8
+    start: fresh 14.2, nothing 34.7, parents 31.7, whole 31.6, small 31.2
+    bound: fresh 24.0, nothing 64.0, parents 53.0, whole 58.1, small 48.9
+    weaker: fresh 24.0, nothing 61.5, parents 46.2, whole 53.8, small 45.2
+    stronger: fresh 24.1, nothing 63.3, parents 42.5, whole 54.3, small 45.9
+    drop: fresh 23.9, nothing 57.1, parents 43.7, whole 64.2, small 45.5
+    new: fresh 29.6, nothing 22.7, parents 22.1, whole 22.1, small 21.9
+    back: fresh 31.5, nothing 22.3, parents 21.9, whole 22.0, small 21.8
+    order: fresh 24.9, nothing 47.9, parents 24.2, whole 36.9, small 28.7
+    factor: fresh 24.2, nothing 46.4, parents 24.7, whole 53.1, small 34.8
+  ms, shown: fresh 386.6, parents 548.6, whole 419.8, small 337.3
+    start: fresh 22.0, parents 52.0, whole 43.7, small 43.0
+    bound: fresh 42.2, parents 81.4, whole 49.1, small 44.8
+    weaker: fresh 41.8, parents 71.5, whole 43.2, small 39.4
+    stronger: fresh 43.8, parents 68.3, whole 45.6, small 41.9
+    drop: fresh 39.6, parents 65.8, whole 71.3, small 42.2
+    new: fresh 53.4, parents 55.6, whole 36.5, small 32.2
+    back: fresh 57.9, parents 59.0, whole 38.4, small 33.5
+    order: fresh 43.3, parents 46.4, whole 26.4, small 22.5
+    factor: fresh 42.6, parents 48.6, whole 65.6, small 37.7
+  largest loss of a stream against nothing, µs: parents 93, whole 148, small 87
+
+== long: 819 streams, 13923 moments, no solution by any way in 9284
+  known: fresh 9223, nothing 8247, parents 8354, whole 8328, small 8403
+  misses what all others know: fresh 56, parents 33, whole 52, small 0
+  carried, after evidence in all three:
+    bound: 986 moments, parents 684, whole 878, small 878, no solution by any 939
+    weaker: 976 moments, parents 817, whole 916, small 918, no solution by any 943
+    stronger: 925 moments, parents 925, whole 925, small 925, no solution by any 925
+    drop: 1012 moments, parents 799, whole 145, small 797, no solution by any 916
+    order: 972 moments, parents 972, whole 972, small 972, no solution by any 972
+    factor: 973 moments, parents 973, whole 141, small 785, no solution by any 973
+    bound, a used row: 557 moments, parents 261, whole 454, small 453, no solution by any 511
+    bound, others only: 429 moments, parents 423, whole 424, small 425, no solution by any 428
+    weaker, a used row: 168 moments, parents 13, whole 113, small 112, no solution by any 135
+    weaker, others only: 808 moments, parents 804, whole 803, small 806, no solution by any 808
+    drop, a used row: 190 moments, parents 12, whole 11, small 16, no solution by any 104
+    drop, others only: 822 moments, parents 787, whole 134, small 781, no solution by any 812
+  the old derivation: whole {'holds': 185, 'ok': 3995, 'row': 1688}, small {'holds': 183, 'ok': 5344, 'row': 389} ; the same verdict where rows are found 618
+  numbers kept for new evidence: parents 26174 for 1248, whole 279728 for 2439, small 53998 for 1146
+  no derivation shown: fresh 73, parents 0, whole 0, small 0
+  ms, reply: fresh 387.1, nothing 831.3, parents 538.1, whole 711.9, small 538.6
+    start: fresh 25.9, nothing 68.9, parents 64.6, whole 64.4, small 63.7
+    bound: fresh 42.9, nothing 128.5, parents 96.7, whole 98.8, small 81.7
+    weaker: fresh 42.7, nothing 125.8, parents 80.1, whole 92.9, small 75.2
+    stronger: fresh 42.7, nothing 126.3, parents 72.1, whole 89.5, small 73.3
+    drop: fresh 41.9, nothing 115.3, parents 75.7, whole 127.0, small 76.7
+    new: fresh 50.6, nothing 40.4, parents 39.3, whole 39.1, small 38.8
+    back: fresh 52.8, nothing 41.3, parents 40.4, whole 40.6, small 39.8
+    order: fresh 44.0, nothing 92.9, parents 33.9, whole 56.0, small 37.8
+    factor: fresh 43.6, nothing 91.8, parents 35.4, whole 103.6, small 51.5
+  ms, shown: fresh 701.0, parents 810.2, whole 744.1, small 553.4
+    start: fresh 42.9, parents 92.9, whole 83.1, small 82.3
+    bound: fresh 78.3, parents 132.7, whole 85.8, small 77.8
+    weaker: fresh 76.9, parents 107.5, whole 76.1, small 68.3
+    stronger: fresh 79.5, parents 100.1, whole 76.3, small 68.9
+    drop: fresh 74.8, parents 102.4, whole 143.8, small 74.5
+    new: fresh 91.8, parents 76.9, whole 57.5, small 50.0
+    back: fresh 96.7, parents 79.8, whole 59.9, small 51.2
+    order: fresh 80.3, parents 58.6, whole 36.8, small 29.4
+    factor: fresh 79.8, parents 59.3, whole 124.8, small 50.9
+  largest loss of a stream against nothing, µs: parents 406, whole 345, small 366
+
+times, for fresh, unit, sparse, difference, later, long:
+  reply, small against whole: 0.95, 0.86, 0.83, 0.81, 0.82, 0.76
+  reply, parents against small: 0.98, 0.92, 0.93, 0.97, 0.96, 1.00
+  reply, parents against nothing: 0.97, 0.86, 0.80, 0.71, 0.74, 0.65
+  reply, small against nothing: 0.98, 0.94, 0.85, 0.74, 0.77, 0.65
+  reply, parents against fresh: 1.10, 0.94, 1.03, 1.64, 1.41, 1.39
+  reply, small against fresh: 1.11, 1.02, 1.10, 1.70, 1.47, 1.39
+  shown, small against whole: 0.94, 0.85, 0.81, 0.79, 0.80, 0.74
+  shown, small against parents: 0.86, 0.65, 0.66, 0.59, 0.61, 0.68
+  shown, small against fresh: 0.86, 0.63, 0.65, 1.00, 0.87, 0.79
+  shown, parents against fresh: 1.00, 0.98, 0.99, 1.69, 1.42, 1.16
+one edit in all sets, µs: median, 99 of 100 are below, largest
+  reply, fresh: 6.7, 54.4, 181
+  shown, fresh: 10.1, 109.9, 381
+  reply, nothing: 9.6, 125.1, 356
+  reply, parents: 6.1, 109.8, 473
+  shown, parents: 12.6, 129.2, 679
+  reply, whole: 8.3, 121.9, 448
+  shown, whole: 8.1, 134.8, 524
+  reply, small: 5.9, 107.1, 459
+  shown, small: 5.8, 113.9, 430
+unused lines: {'both carried': 4334, 'small has fewer lines': 0}
+moments known, small against whole and parents against small:
+  small against whole: 1.030, 1.004, 1.006, 1.000, 1.000, 1.009
+  parents against small: 1.008, 1.000, 0.997, 1.000, 1.000, 0.994
+  small against fresh: 0.408, 0.928, 0.934, 1.000, 0.972, 0.911

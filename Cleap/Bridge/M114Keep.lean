@@ -9,7 +9,7 @@ doc/TASK-LEAN-AFTER-928.md M114; doc/reports/REPORT-M114.md. Step M105 keeps the
 can keep either of them**, so that they can be compared. No rule of the library, no table and no finder reads this module.
 
 * `write`: step M89's evidence as a derivation about the original rows, line by line. **`write_check`: step M23's check accepts it.**
-* `admit`: a derivation from outside is checked as it is, before anything is left out of it. **What it returns otherwise is the original refusal.** `Kept.small`: without the lines and the
+* `gate`: a derivation from outside is checked as it is, before anything is left out of it. **What it returns otherwise is the original refusal.** `Kept.small`: without the lines and the
   rows that aren't used.
 * `verdict`: **where the rows are found again, an edit can make only the end wrong, and only because it holds now.** `small_verdict`: `compact` has the same end with the same number.
 * `Keeper`: evidence for the rows of a moment, and what becomes of it when they change. `parents`: step M105's. `whole`, `small`: a derivation. `again?`: a derivation from the parents.
@@ -444,13 +444,13 @@ open Cleap.Bridge.M88Plan (named ruleRows rowOf)
 open Cleap.Bridge.M101Prune (compact compact_check needed needed_closed Closed lineOf ruleLines)
 
 /-- **A derivation from outside is checked as it is.** If it is refused, this is the refusal that `#logic_neg_confirm` shows, also where the wrong line is one that nothing uses. -/
-def admit (n : Nat) (gs : List Con) (D : Derivation) : Except Refused (Kept n) := match h : check n gs D with
+def gate (n : Nat) (gs : List Con) (D : Derivation) : Except Refused (Kept n) := match h : check n gs D with
   | some r => .error r
   | none => .ok ⟨gs, D, h⟩
 
 /-- **No refusal is lost, and none is new.** -/
-theorem admit_error {gs : List Con} {D : Derivation} {r : Refused} : admit n gs D = .error r ↔ check n gs D = some r := by
-  unfold admit
+theorem gate_error {gs : List Con} {D : Derivation} {r : Refused} : gate n gs D = .error r ↔ check n gs D = some r := by
+  unfold gate
   split
   · rename_i h; rw [h]; exact ⟨fun h => by cases h; rfl, fun h => by cases h; rfl⟩
   · rename_i h; exact ⟨nofun, fun h' => by rw [h] at h'; cases h'⟩
