@@ -1,0 +1,6 @@
+# Step CA28J. ../gate.py explains the kinds.
+core-root	clients/CA28J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA28J/Earliest.agda	--safe --cubical-compatible
+core-root	clients/CA28J/Roots.agda	--safe --cubical-compatible
+refused	test/refused/CA28J/AtTwo.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28J/ChoiceOver.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

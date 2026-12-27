@@ -1,0 +1,16 @@
+# Step M129 (doc/TASK-LEAN-AFTER-1017.md): a proof for inputs that are pairs of written numbers, outside the build. PROTOCOL.md says how to use it.
+name = "M129Measure"
+defaultTargets = ["M129"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "M129"
+roots = ["Pairs"]

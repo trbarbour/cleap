@@ -1,0 +1,161 @@
+stores,what is done,desk,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+compressed,"five openings, all kept","both limits, the replays at the cap",0,914.46,915.47,3061.186
+compressed,one opening and its replay,"both limits, the replay at the cap",0,190.56,190.36,612.329
+compressed,"five openings, all kept",both limits,0,944.79,945.82,3061.209
+compressed,"five openings, all kept",CA26Q,0,1133.08,1133.56,3061.209
+compressed,"5,000 pages of 1",both limits,0,268.06,268.28,1001.675
+compressed,"5,000 pages of 1",CA26Q,0,218.05,218.12,999.320
+compressed,"a page of 50,000",both limits,0,307.85,308.02,1047.807
+compressed,"a page of 50,000",CA26Q,0,347.12,347.04,1047.806
+compressed,one opening and its replay,both limits,0,174.07,173.91,612.332
+compressed,one opening and its replay,CA26Q,0,223.66,223.32,612.332
+lists,"five openings, all kept","both limits, the replays at the cap",0,1423.06,1424.35,2889.942
+lists,one opening and its replay,"both limits, the replay at the cap",0,304.61,304.48,578.080
+lists,"five openings, all kept",both limits,0,1362.24,1363.61,2889.966
+lists,"five openings, all kept",CA26Q,0,1620.23,1622.05,2889.965
+lists,"5,000 pages of 1",both limits,0,399.19,399.74,963.920
+lists,"5,000 pages of 1",CA26Q,0,394.78,394.90,961.434
+lists,"a page of 50,000",both limits,0,606.16,606.46,978.833
+lists,"a page of 50,000",CA26Q,0,604.09,604.88,978.832
+lists,one opening and its replay,both limits,0,305.04,305.24,578.083
+lists,one opening and its replay,CA26Q,0,281.11,281.41,578.083
+lists,one opening and its replay,CA26Q,1,242.72,242.49,578.083
+lists,one opening and its replay,both limits,1,305.81,305.63,578.083
+lists,"a page of 50,000",CA26Q,1,609.64,609.94,978.832
+lists,"a page of 50,000",both limits,1,613.58,614.17,978.833
+lists,"5,000 pages of 1",CA26Q,1,347.81,348.16,961.434
+lists,"5,000 pages of 1",both limits,1,445.75,446.36,963.920
+lists,"five openings, all kept",CA26Q,1,1656.44,1658.81,2889.965
+lists,"five openings, all kept",both limits,1,1267.44,1268.48,2889.966
+lists,one opening and its replay,"both limits, the replay at the cap",1,249.99,249.67,578.080
+lists,"five openings, all kept","both limits, the replays at the cap",1,1310.54,1311.91,2889.942
+compressed,one opening and its replay,CA26Q,1,157.31,157.11,612.332
+compressed,one opening and its replay,both limits,1,192.94,192.46,612.332
+compressed,"a page of 50,000",CA26Q,1,341.74,341.84,1047.806
+compressed,"a page of 50,000",both limits,1,284.25,283.94,1047.807
+compressed,"5,000 pages of 1",CA26Q,1,243.98,243.95,999.320
+compressed,"5,000 pages of 1",both limits,1,243.92,244.06,1001.675
+compressed,"five openings, all kept",CA26Q,1,1126.32,1127.71,3061.209
+compressed,"five openings, all kept",both limits,1,1139.57,1140.54,3061.209
+compressed,one opening and its replay,"both limits, the replay at the cap",1,196.21,196.15,612.329
+compressed,"five openings, all kept","both limits, the replays at the cap",1,948.21,949.42,3061.186
+compressed,"five openings, all kept","both limits, the replays at the cap",2,874.83,874.40,3061.186
+compressed,one opening and its replay,"both limits, the replay at the cap",2,226.83,227.11,612.329
+compressed,"five openings, all kept",both limits,2,895.27,895.29,3061.209
+compressed,"five openings, all kept",CA26Q,2,1066.62,1067.44,3061.209
+compressed,"5,000 pages of 1",both limits,2,270.73,270.64,1001.675
+compressed,"5,000 pages of 1",CA26Q,2,266.91,267.16,999.320
+compressed,"a page of 50,000",both limits,2,341.38,341.85,1047.807
+compressed,"a page of 50,000",CA26Q,2,346.11,345.91,1047.806
+compressed,one opening and its replay,both limits,2,193.83,193.45,612.332
+compressed,one opening and its replay,CA26Q,2,202.49,202.63,612.332
+lists,"five openings, all kept","both limits, the replays at the cap",2,1479.37,1480.95,2889.942
+lists,one opening and its replay,"both limits, the replay at the cap",2,304.17,304.52,578.080
+lists,"five openings, all kept",both limits,2,1487.66,1489.62,2889.966
+lists,"five openings, all kept",CA26Q,2,1463.92,1465.71,2889.965
+lists,"5,000 pages of 1",both limits,2,422.44,421.35,963.920
+lists,"5,000 pages of 1",CA26Q,2,402.32,402.75,961.434
+lists,"a page of 50,000",both limits,2,615.97,616.42,978.833
+lists,"a page of 50,000",CA26Q,2,558.64,558.76,978.832
+lists,one opening and its replay,both limits,2,309.77,310.14,578.083
+lists,one opening and its replay,CA26Q,2,314.17,314.17,578.083
+lists,one opening and its replay,CA26Q,3,329.74,329.79,578.083
+lists,one opening and its replay,both limits,3,326.03,326.11,578.083
+lists,"a page of 50,000",CA26Q,3,607.21,608.15,978.832
+lists,"a page of 50,000",both limits,3,604.51,605.44,978.833
+lists,"5,000 pages of 1",CA26Q,3,358.84,359.19,961.434
+lists,"5,000 pages of 1",both limits,3,392.83,393.35,963.920
+lists,"five openings, all kept",CA26Q,3,1483.25,1485.02,2889.965
+lists,"five openings, all kept",both limits,3,1615.44,1617.23,2889.966
+lists,one opening and its replay,"both limits, the replay at the cap",3,303.56,303.62,578.080
+lists,"five openings, all kept","both limits, the replays at the cap",3,1432.13,1433.93,2889.942
+compressed,one opening and its replay,CA26Q,3,200.09,200.09,612.332
+compressed,one opening and its replay,both limits,3,225.97,226.00,612.332
+compressed,"a page of 50,000",CA26Q,3,322.90,322.91,1047.806
+compressed,"a page of 50,000",both limits,3,317.31,317.43,1047.807
+compressed,"5,000 pages of 1",CA26Q,3,268.40,268.07,999.320
+compressed,"5,000 pages of 1",both limits,3,308.52,306.56,1001.675
+compressed,"five openings, all kept",CA26Q,3,984.33,983.91,3061.209
+compressed,"five openings, all kept",both limits,3,1208.87,1210.22,3061.209
+compressed,one opening and its replay,"both limits, the replay at the cap",3,156.09,156.05,612.329
+compressed,"five openings, all kept","both limits, the replays at the cap",3,944.01,945.04,3061.186
+compressed,"five openings, all kept","both limits, the replays at the cap",4,876.86,877.61,3061.186
+compressed,one opening and its replay,"both limits, the replay at the cap",4,222.68,222.53,612.329
+compressed,"five openings, all kept",both limits,4,1129.71,1131.06,3061.209
+compressed,"five openings, all kept",CA26Q,4,1035.59,1036.24,3061.209
+compressed,"5,000 pages of 1",both limits,4,389.70,389.85,1001.675
+compressed,"5,000 pages of 1",CA26Q,4,262.63,263.01,999.320
+compressed,"a page of 50,000",both limits,4,334.70,335.16,1047.807
+compressed,"a page of 50,000",CA26Q,4,320.45,320.68,1047.806
+compressed,one opening and its replay,both limits,4,204.69,204.90,612.332
+compressed,one opening and its replay,CA26Q,4,193.31,193.38,612.332
+lists,"five openings, all kept","both limits, the replays at the cap",4,1400.48,1402.72,2889.942
+lists,one opening and its replay,"both limits, the replay at the cap",4,310.88,310.28,578.080
+lists,"five openings, all kept",both limits,4,1628.51,1630.76,2889.966
+lists,"five openings, all kept",CA26Q,4,1578.59,1581.54,2889.965
+lists,"5,000 pages of 1",both limits,4,420.47,420.94,963.920
+lists,"5,000 pages of 1",CA26Q,4,399.91,400.20,961.434
+lists,"a page of 50,000",both limits,4,628.04,628.93,978.833
+lists,"a page of 50,000",CA26Q,4,606.10,606.80,978.832
+lists,one opening and its replay,both limits,4,312.37,311.94,578.083
+lists,one opening and its replay,CA26Q,4,270.68,270.54,578.083
+lists,one opening and its replay,CA26Q,5,250.07,250.13,578.083
+lists,one opening and its replay,both limits,5,313.35,313.05,578.083
+lists,"a page of 50,000",CA26Q,5,618.36,618.26,978.832
+lists,"a page of 50,000",both limits,5,616.85,616.38,978.833
+lists,"5,000 pages of 1",CA26Q,5,412.91,413.28,961.434
+lists,"5,000 pages of 1",both limits,5,397.07,397.20,963.920
+lists,"five openings, all kept",CA26Q,5,1614.44,1617.04,2889.965
+lists,"five openings, all kept",both limits,5,1594.31,1595.92,2889.966
+lists,one opening and its replay,"both limits, the replay at the cap",5,303.76,303.59,578.080
+lists,"five openings, all kept","both limits, the replays at the cap",5,1529.24,1529.98,2889.942
+compressed,one opening and its replay,CA26Q,5,207.74,207.46,612.332
+compressed,one opening and its replay,both limits,5,175.25,175.32,612.332
+compressed,"a page of 50,000",CA26Q,5,325.54,325.51,1047.806
+compressed,"a page of 50,000",both limits,5,319.86,320.18,1047.807
+compressed,"5,000 pages of 1",CA26Q,5,251.35,251.74,999.320
+compressed,"5,000 pages of 1",both limits,5,276.03,276.41,1001.675
+compressed,"five openings, all kept",CA26Q,5,1045.38,1046.55,3061.209
+compressed,"five openings, all kept",both limits,5,1129.92,1131.89,3061.209
+compressed,one opening and its replay,"both limits, the replay at the cap",5,194.39,194.55,612.329
+compressed,"five openings, all kept","both limits, the replays at the cap",5,883.25,883.98,3061.186
+compressed,"five openings, all kept","both limits, the replays at the cap",6,1005.26,1006.22,3061.186
+compressed,one opening and its replay,"both limits, the replay at the cap",6,159.16,159.40,612.329
+compressed,"five openings, all kept",both limits,6,1134.89,1135.99,3061.209
+compressed,"five openings, all kept",CA26Q,6,1124.20,1125.59,3061.209
+compressed,"5,000 pages of 1",both limits,6,309.71,309.41,1001.675
+compressed,"5,000 pages of 1",CA26Q,6,267.33,267.53,999.320
+compressed,"a page of 50,000",both limits,6,339.86,339.79,1047.807
+compressed,"a page of 50,000",CA26Q,6,341.26,341.27,1047.806
+compressed,one opening and its replay,both limits,6,192.60,192.70,612.332
+compressed,one opening and its replay,CA26Q,6,193.40,192.95,612.332
+lists,"five openings, all kept","both limits, the replays at the cap",6,1497.29,1499.48,2889.942
+lists,one opening and its replay,"both limits, the replay at the cap",6,365.32,365.82,578.080
+lists,"five openings, all kept",both limits,6,1631.55,1633.61,2889.966
+lists,"five openings, all kept",CA26Q,6,1610.22,1611.99,2889.965
+lists,"5,000 pages of 1",both limits,6,399.48,399.49,963.920
+lists,"5,000 pages of 1",CA26Q,6,330.00,330.20,961.434
+lists,"a page of 50,000",both limits,6,608.16,608.71,978.833
+lists,"a page of 50,000",CA26Q,6,610.03,610.55,978.832
+lists,one opening and its replay,both limits,6,316.54,316.48,578.083
+lists,one opening and its replay,CA26Q,6,248.52,248.35,578.083
+lists,one opening and its replay,CA26Q,7,246.47,246.47,578.083
+lists,one opening and its replay,both limits,7,314.06,314.49,578.083
+lists,"a page of 50,000",CA26Q,7,629.70,629.99,978.832
+lists,"a page of 50,000",both limits,7,613.98,614.11,978.833
+lists,"5,000 pages of 1",CA26Q,7,329.08,329.24,961.434
+lists,"5,000 pages of 1",both limits,7,317.87,317.85,963.920
+lists,"five openings, all kept",CA26Q,7,1293.28,1295.12,2889.965
+lists,"five openings, all kept",both limits,7,1636.93,1639.03,2889.966
+lists,one opening and its replay,"both limits, the replay at the cap",7,312.19,312.26,578.080
+lists,"five openings, all kept","both limits, the replays at the cap",7,1527.75,1529.51,2889.942
+compressed,one opening and its replay,CA26Q,7,191.48,191.23,612.332
+compressed,one opening and its replay,both limits,7,185.84,185.89,612.332
+compressed,"a page of 50,000",CA26Q,7,262.80,262.64,1047.806
+compressed,"a page of 50,000",both limits,7,261.34,261.51,1047.807
+compressed,"5,000 pages of 1",CA26Q,7,278.36,278.15,999.320
+compressed,"5,000 pages of 1",both limits,7,210.80,210.88,1001.675
+compressed,"five openings, all kept",CA26Q,7,1124.80,1122.61,3061.209
+compressed,"five openings, all kept",both limits,7,1151.37,1152.42,3061.209
+compressed,one opening and its replay,"both limits, the replay at the cap",7,197.06,197.09,612.329
+compressed,"five openings, all kept","both limits, the replays at the cap",7,753.37,753.95,3061.186

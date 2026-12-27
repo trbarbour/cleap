@@ -1,0 +1,50 @@
+The study at 6e98e1c3: 183 groups, 1705 files, without the files beside the directories.
+Fitted to CAF6's 55 groups: 1.18 times the seconds of its own modules, 0.13 times those of other groups' modules, 0.73 s for each file.
+Measured by estimated, for these groups: 0.30 to 1.57, median 1.01; a tenth below 0.53, a tenth above 1.39.
+139 groups have an estimate, 4693 s of work; 44 have none and get the median, 27 s:
+  CA19F, not measured: CA19F.Both CA19F.Client CA19F.ClientRight CA19F.Controls CA19F.Package
+  CA20F, of other groups: not measured: CA19F.Client CA19F.ClientRight CA19F.Controls CA19F.Package CA24P.Package CA24P.Right
+  CA20H, of other groups: not measured: CA19F.Package
+  CA21K, of other groups: not measured: CA19F.Package
+  CA21L, of other groups: not measured: CA19F.Client CA19F.ClientRight CA19F.Controls CA19F.Package CA24P.Package CA24P.Right
+  CA22L, of other groups: not measured: CA19F.Client CA19F.ClientRight CA19F.Controls CA19F.Package CA24P.Package CA24P.Right
+  CA22O, of other groups: not measured: CA19F.Client CA19F.ClientRight CA19F.Controls CA19F.Package CA24P.Package CA24P.Right
+  CA23Q, of other groups: not measured: CA19F.Client CA19F.ClientRight CA19F.Controls CA19F.Package CA24P.Package CA24P.Right
+  CA23R, not measured: CA23R.Controls CA23R.Program CA23R.Queries CA23R.Routes CA23R.Serve CA23R.Streams
+  CA24D, not measured: CA24D.Compiled CA24D.Controls CA24D.Notes CA24D.Pages CA24D.Projection
+  CA24F, not measured: CA24F.Controls CA24F.Jump CA24F.Program CA24F.Right
+  CA24H, not measured: CA24H.Client CA24H.Controls CA24H.Even CA24H.Joined CA24H.Program CA24H.Right
+  CA24J, not measured: CA24J.Controls CA24J.Count CA24J.Exact CA24J.Rows
+  CA24K, not measured: CA24K.Classes CA24K.Controls CA24K.Exact CA24K.Image
+  CA24M, not measured: CA24M.Controls CA24M.Program CA24M.Right CA24M.Settle
+  CA24N, not measured: CA24N.Controls CA24N.Program CA24N.Reach CA24N.Reuse CA24N.Shapes
+  CA24O, not measured: CA24O.Controls CA24O.Opening CA24O.Program CA24O.Right
+  CA24P, not measured: CA24P.Controls CA24P.Package CA24P.Program CA24P.Right
+  CA24Q, not measured: CA24Q.Controls CA24Q.Exact CA24Q.Interval CA24Q.Program CA24Q.Refine
+  CA24R, not measured: CA24R.Both CA24R.Compare CA24R.Controls CA24R.Program
+  CA24S, not measured: CA24S.Controls CA24S.Exact CA24S.Groups
+  CA25A, not measured: CA25A.Controls CA25A.Program CA25A.Queries CA25A.Right CA25A.Twins CA25A.Use
+  CA25B, not measured: CA25B.Controls CA25B.Right
+  CA25D, not measured: CA25D.Controls CA25D.Direct CA25D.Exact CA25D.Program
+  CA25E, not measured: CA25E.Against CA25E.Controls CA25E.Exact CA25E.Prefixes CA25E.Program CA25E.Trees
+  CA25F, not measured: CA25F.Controls CA25F.Exact CA25F.Program CA25F.Select
+  CA25G, not measured: CA25G.Client CA25G.Controls CA25G.Marked CA25G.Once CA25G.Program CA25G.Right
+  CA25H, not measured: CA25H.Controls CA25H.Exact CA25H.Follow CA25H.Program
+  CA25I, not measured: CA25I.Compared CA25I.Controls CA25I.Desk CA25I.Program CA25I.Right
+  CA25J, not measured: CA25J.Controls CA25J.Frugal CA25J.Program CA25J.Right CA25J.Wrong
+  CA25K, not measured: CA25K.Blind CA25K.Controls CA25K.Costs CA25K.Monotone CA25K.Needed CA25K.Probing CA25K.Reading CA25K.Right
+  CA25L, not measured: CA25L.Controls CA25L.Direction CA25L.Draws CA25L.Enumerate CA25L.Right CA25L.Special
+  CA25M, not measured: CA25M.Client CA25M.Controls CA25M.Program CA25M.Right CA25M.Updates CA25M.Work
+  CA25N, not measured: CA25N.Controls CA25N.Program CA25N.Purse CA25N.Restored CA25N.Series CA25N.Shapes
+  CA25O, not measured: CA25O.Client CA25O.Controls CA25O.Delay CA25O.Program
+  CA25P, not measured: CA25P.Controls CA25P.Program CA25P.Scoped
+  CA25Q, not measured: CA25Q.Compressed CA25Q.Controls CA25Q.Doubled CA25Q.Forms
+  CA25R, not measured: CA25R.Controls CA25R.Decide CA25R.Exact CA25R.Program CA25R.Rank CA25R.Window
+  CA25T, not measured: CA25T.Compared CA25T.Controls CA25T.Opening CA25T.Program CA25T.Right
+  CA26F, not measured: CA26F.Block CA26F.Controls CA26F.Digits CA26F.Exact CA26F.Program
+  CA26G, not measured: CA26G.Controls CA26G.Exact CA26G.Program CA26G.Update
+  CA26H, not measured: CA26H.Compared CA26H.Controls CA26H.Paged CA26H.Program CA26H.Quota CA26H.Right
+  CA9A, not measured: CA9A.Structured
+  CA9B, not measured: CA9B.Quotient
+The longest: CA16E 160, CA12F 147, CA14E 125, CA11J 114, CA13F 105, CA11G 85
+The largest: CA16E 3753 MB, CA12F 3558 MB, CA13F 2808 MB, CA12E 2219 MB, CA11G 1811 MB, CA12G 1711 MB

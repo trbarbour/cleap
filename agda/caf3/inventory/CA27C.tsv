@@ -1,0 +1,10 @@
+# Step CA27C. ../gate.py explains the kinds.
+driver	ca27c/Main.agda	--cubical-compatible	CA27C.Program as a program; what ca27c/run.py compares, counts and measures
+library	ca27c/ca27c.agda-lib	name: cleap-agda-ca27c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA27C/Ahead.agda	--safe --cubical-compatible
+core-root	clients/CA27C/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA27C/Program.agda	--safe --cubical-compatible	answers requests with each way to spend two budgets; what ca27c/run.py compares when compiled
+core-root	clients/CA27C/Right.agda	--safe --cubical-compatible
+core-root	clients/CA27C/Use.agda	--safe --cubical-compatible
+refused	test/refused/CA27C/LargerKnows.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27C/MixedFuels.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

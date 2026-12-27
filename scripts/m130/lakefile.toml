@@ -1,0 +1,20 @@
+# Step M130 (doc/TASK-LEAN-AFTER-1017.md): facts at the start of a search, outside the build. `run.sh` says how to use it.
+name = "M130Measure"
+defaultTargets = ["m130"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m130"
+root = "Measure"
+
+[[lean_exe]]
+name = "search130"
+root = "Search"
