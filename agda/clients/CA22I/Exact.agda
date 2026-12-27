@@ -355,7 +355,7 @@ private
 no-result : (f : Nat) (δ : Decisions) (p : Plan A) (α : ID → Bool) → Respects α δ → (x : Marked A) → x ∈ checked f δ p → fst x ≡ false → snd x ≡ fate α f δ (tree p)
           → result-under α p ≡ nothing
 no-result f δ (block n ks gs g) α h x q e own = if-fails (satisfies n gs (draws n α ks)) _ λ s → true≢false
-  (trans (sym (feasible-if n ks gs α _ (respects-fate α f δ (program n ks gs g) h) s)) (trans (cong (λ z → feasible n ks gs (follow δ (fst z))) (sym own)) (trans (sym (of-marked (feasible n ks gs) δ _ x q)) e)))
+  (trans (sym (feasible-if n ks gs α (follow δ (fst (fate α f δ (program n ks gs g)))) (respects-fate α f δ (program n ks gs g) h) s)) (trans (cong (λ z → feasible n ks gs (follow δ (fst z))) (sym own)) (trans (sym (of-marked (feasible n ks gs) δ _ x q)) e)))
 no-result {A} f δ (split i p q) α h x j e own = go (decided i δ) refl f j own
   where
   go : (c : Maybe Bool) → decided i δ ≡ c → (f : Nat) → x ∈ checkedC c f δ i p q → snd x ≡ fateC α c f δ i (tree p) (tree q) → side (α i) (result-under α p) (result-under α q) ≡ nothing
@@ -599,7 +599,7 @@ private
   feasible-sees : (m : Nat) (ws : Keys m) (δ : Decisions) (n : Nat) (ks : Keys n) (gs : Guards n) (g : Bits n → A) → Covers m ws δ (program n ks gs g) → Sees (feasible n ks gs) δ (program n ks gs g)
   feasible-sees m ws δ n ks gs g h f r v q = let ρ , own , ok , ends-so = won-row m ws δ (program n ks gs g) h f r v q ; α = assigned m ws δ ρ in
     trans (cong (λ e → feasible n ks gs (follow δ (fst e))) own)
-      (feasible-if n ks gs α _ (respects-fate α f δ (program n ks gs g) ok) (if-just (satisfies n gs (draws n α ks)) (g (draws n α ks)) v (trans (sym (runs-tree α (block n ks gs g))) ends-so)))
+      (feasible-if n ks gs α (follow δ (fst (fate α f δ (program n ks gs g)))) (respects-fate α f δ (program n ks gs g) ok) (if-just (satisfies n gs (draws n α ks)) (g (draws n α ks)) v (trans (sym (runs-tree α (block n ks gs g))) ends-so)))
 
 checked-nested : (m : Nat) (ws : Keys m) (f : Nat) (δ : Decisions) (p : Plan A) → Covers m ws δ (tree p)
                → (fst (checked-interval m ws f δ p) ≤ fst (checked-interval m ws (suc f) δ p)) × (snd (checked-interval m ws (suc f) δ p) ≤ snd (checked-interval m ws f δ p))

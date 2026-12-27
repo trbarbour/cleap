@@ -152,13 +152,13 @@ def cases() -> Iterator[tuple[str, str, str, str, str]]:
                 yield shape, start, engine, Query(given, keys, ()).text(engine), "possible"
 
 
-COUNTED: Final = (("CA26E.Linked", "representative"), ("CA19B.Told", "told'45'same"), ("CA14C.Program", "map"), ("CA13H.Store", "tell"), ("CA13H.Store", "meet"))
+COUNTED: Final = (("CA26E.Linked", "representative"), ("CA26E.Pairs", "told'45'same"), ("CA14C.Program", "map"), ("CA13H.Store", "tell"), ("CA13H.Store", "meet"))
 
 
 def counted(program) -> list[str]:
     lines = [f"for one block of {WIDTH} positions, no guard. The numbers by the program: conditions of CA19B, conditions here, keys compared here, price; CA19B compares {WIDTH * (WIDTH - 1) // 2} pairs of keys",
              *(f"  {shape}, {start}: {numbers(Query(given, keys, ())).line()}" for shape, keys in SHAPES.items() for start, given in GIVEN.items()),
-             "what one request enters: the search for a representative (CA26E.Linked.representative), CA19B's comparison (CA19B.Told.told-same), renaming conditions (CA14C.Program.map),",
+             "what one request enters: the search for a representative (CA26E.Linked.representative), CA19B's comparison (CA26E.Pairs.told-same), renaming conditions (CA14C.Program.map),",
              "conditions told to the store (CA13H.Store.tell) and steps along it (CA13H.Store.meet). s: links. t: CA19B's conditions", "keys, decisions, engine | representative | told-same | map | tell | meet"]
     if [line.split(": ")[1] for line in lines[1:1 + 2 * len(SHAPES)]] != program.ask([Query(given, keys, ()).text("n") for keys in SHAPES.values() for given in GIVEN.values()], program.path.parent / "all.tix"):
         fail("the numbers of the large blocks differ")

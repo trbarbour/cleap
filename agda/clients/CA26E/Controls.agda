@@ -9,13 +9,13 @@ open import CA14C.Program using (Keys ; Bits ; Guards ; Var ; var ; bit ; _≐_ 
 open import CA15A.Solve using (by-store)
 open import CA15C.Finite using (size)
 open import CA18D.Word using (need)
-open import CA19B.Told using (told ; told-bits ; solved)
+open import CA26E.Pairs using (told ; told-bits ; solved-by-pairs)
 open import CA20C.Controls using (x ; y ; z)
 open import CA26E.Linked
 
 ------------------------------------------------------------------------
--- 1. Six positions. How many conditions CA19B tells and how many are told here; how many keys are
--- compared here, where CA19B compares 15 pairs; and the price.
+-- 1. Six positions. How many conditions CA19B told and how many are told here; how many keys are
+-- compared here, where it compared 15 pairs; and the price.
 
 p₀ : {n : Nat} → Var (suc n)
 p₁ : {n : Nat} → Var (suc (suc n))
@@ -81,7 +81,7 @@ rows-by-hand : (solved-by-links 3 [] xyx [] ≡ row false false false ∷ row fa
              × (solved-by-links 3 ((x , true) ∷ []) xyx (var p₂ ≐ bit false ∷ []) ≡ [])
 rows-by-hand = refl , refl , refl , refl , refl
 
-as-before : (solved 3 [] xyx [] ≡ solved-by-links 3 [] xyx []) × (solved 6 [] one-key [] ≡ solved-by-links 6 [] one-key [])
+as-before : (solved-by-pairs 3 [] xyx [] ≡ solved-by-links 3 [] xyx []) × (solved-by-pairs 6 [] one-key [] ≡ solved-by-links 6 [] one-key [])
 as-before = refl , refl
 
 ------------------------------------------------------------------------

@@ -1,0 +1,80 @@
+## If the estimates were right: seconds with the setup, and MB
+jobs	way	order in a job	each job	slowest	least possible	all jobs	one process	at one moment	any order	groups of unknown memory
+3	in turn	script's	880 931 862	931	840	2672	3753	6704	9494	44
+3	in turn	longest first	845 869 818	869	840	2532	3753	8832	9494	44
+3	balanced, 0 s/GB	script's	898 879 914	914	840	2690	3753	6022	9494	44
+3	balanced, 0 s/GB	longest first	844 842 845	845	840	2530	3753	8100	9494	44
+3	balanced, 10 s/GB	script's	877 849 911	911	840	2638	3753	6022	8965	44
+3	balanced, 10 s/GB	longest first	834 843 852	852	840	2530	3753	7929	8965	44
+3	balanced, 30 s/GB	script's	858 843 926	926	840	2628	3753	6495	8770	44
+3	balanced, 30 s/GB	longest first	852 806 869	869	840	2528	3753	7734	8770	44
+3	balanced, 100 s/GB	script's	824 950 859	950	840	2633	3753	6066	7914	44
+3	balanced, 100 s/GB	longest first	825 903 803	903	840	2531	3753	7164	7914	44
+5	in turn	script's	663 749 670 639 701	749	644	3422	3753	7590	10470	44
+5	in turn	longest first	633 689 638 627 650	689	644	3238	3753	9359	10470	44
+5	balanced, 0 s/GB	script's	664 685 654 723 702	723	644	3429	3753	5760	8020	44
+5	balanced, 0 s/GB	longest first	647 649 651 650 648	651	644	3245	3753	7460	8020	44
+5	balanced, 10 s/GB	script's	647 665 655 714 646	714	644	3326	3753	6982	7070	44
+5	balanced, 10 s/GB	longest first	644 643 651 662 644	662	644	3245	3753	6801	7070	44
+5	balanced, 30 s/GB	script's	614 643 668 719 661	719	644	3305	3753	6635	7763	44
+5	balanced, 30 s/GB	longest first	606 641 668 672 651	672	644	3239	3753	7494	7763	44
+5	balanced, 100 s/GB	script's	656 725 622 737 617	737	644	3357	3753	6066	7091	44
+5	balanced, 100 s/GB	longest first	648 723 606 680 580	723	644	3236	3753	6549	7091	44
+From here on, balanced means 10 s/GB.
+
+## Synthetic: the times differ from the estimates as CAF6's did, 200 draws
+jobs	way	slowest	a tenth above	all jobs	sooner than today's way
+3	in turn, script's order	835 to 1033, median 922	968	2457 to 2777, median 2632	-
+3	in turn, longest first	813 to 919, median 861	885	2401 to 2588, median 2495	199
+3	balanced, script's order	840 to 1011, median 910	953	2453 to 2736, median 2612	147
+3	balanced, longest first	811 to 904, median 852	875	2399 to 2587, median 2495	200
+5	in turn, script's order	672 to 825, median 751	797	3184 to 3552, median 3391	-
+5	in turn, longest first	637 to 743, median 682	711	3106 to 3296, median 3205	200
+5	balanced, script's order	653 to 783, median 714	758	3172 to 3460, median 3321	186
+5	balanced, longest first	632 to 703, median 664	681	3112 to 3301, median 3206	200
+
+## Synthetic: one new directory, whose time and memory nobody knows, at each place; it takes the median: 184 cases
+jobs	way	slowest	any order, MB	files that change their job
+3	in turn, script's order	904 to 966, median 929	9115 to 11824, median 9494	0 to 1705, median 727
+3	in turn, longest first	858 to 899, median 868	9115 to 11824, median 9494	0 to 1705, median 727
+3	balanced, script's order	915 to 921, median 917	8965 to 8965, median 8965	479 to 852, median 819
+3	balanced, longest first	853 to 853, median 853	8965 to 8965, median 8965	479 to 852, median 819
+5	in turn, script's order	699 to 759, median 751	8864 to 11809, median 10470	0 to 1705, median 727
+5	in turn, longest first	663 to 695, median 688	8864 to 11809, median 10470	0 to 1705, median 727
+5	balanced, script's order	714 to 724, median 718	7070 to 7070, median 7070	594 to 967, median 934
+5	balanced, longest first	662 to 662, median 662	7070 to 7070, median 7070	594 to 967, median 934
+
+## Synthetic: one slow directory of 600 s and 6000 MB at each place, known as such: 184 cases
+jobs	way	slowest	any order, MB	files that change their job
+3	in turn, script's order	950 to 1415, median 1128	10556 to 16119, median 13677	0 to 1705, median 727
+3	in turn, longest first	950 to 1042, median 990	10556 to 16119, median 13677	0 to 1705, median 727
+3	balanced, script's order	958 to 1338, median 1112	9299 to 9299, median 9299	1283 to 1283, median 1283
+3	balanced, longest first	950 to 950, median 950	9299 to 9299, median 9299	1283 to 1283, median 1283
+5	in turn, script's order	950 to 1231, median 1043	9614 to 16119, median 10954	0 to 1705, median 727
+5	in turn, longest first	950 to 950, median 950	9614 to 16119, median 10954	0 to 1705, median 727
+5	balanced, script's order	950 to 1111, median 1016	7852 to 7852, median 7852	1308 to 1308, median 1308
+5	balanced, longest first	950 to 950, median 950	7852 to 7852, median 7852	1308 to 1308, median 1308
+
+## Synthetic: the same, but nobody knows it yet; MB without it: 184 cases
+jobs	way	slowest	any order, MB	files that change their job
+3	in turn, script's order	950 to 1415, median 1128	9115 to 11824, median 9494	0 to 1705, median 727
+3	in turn, longest first	1168 to 1364, median 1240	9115 to 11824, median 9494	0 to 1705, median 727
+3	balanced, script's order	1001 to 1425, median 1125	8965 to 8965, median 8965	479 to 852, median 819
+3	balanced, longest first	1222 to 1333, median 1226	8965 to 8965, median 8965	479 to 852, median 819
+5	in turn, script's order	950 to 1231, median 1043	8864 to 11809, median 10470	0 to 1705, median 727
+5	in turn, longest first	1048 to 1215, median 1119	8864 to 11809, median 10470	0 to 1705, median 727
+5	balanced, script's order	950 to 1222, median 1067	7070 to 7070, median 7070	594 to 967, median 934
+5	balanced, longest first	1097 to 1189, median 1110	7070 to 7070, median 7070	594 to 967, median 934
+
+## One directory whose records are lost, each in turn: 183 cases
+jobs	way	slowest	any order, MB	files that change their job
+3	in turn, script's order	931 to 931, median 931	9367 to 9494, median 9494	0 to 0, median 0
+3	in turn, longest first	863 to 870, median 869	9367 to 9494, median 9494	0 to 0, median 0
+3	balanced, script's order	904 to 940, median 912	8136 to 9767, median 8965	0 to 1254, median 512
+3	balanced, longest first	845 to 878, median 852	8136 to 9767, median 8965	0 to 1254, median 512
+5	in turn, script's order	749 to 749, median 749	7330 to 10470, median 10470	0 to 0, median 0
+5	in turn, longest first	687 to 691, median 689	7330 to 10470, median 10470	0 to 0, median 0
+5	balanced, script's order	709 to 748, median 715	6523 to 8036, median 7070	0 to 1496, median 505
+5	balanced, longest first	652 to 684, median 662	6523 to 8036, median 7070	0 to 1496, median 505
+
+Files change their job in the last one only because an estimate changed: no file was added.

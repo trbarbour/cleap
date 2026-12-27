@@ -1,0 +1,9 @@
+# Step CA27T. ../gate.py explains the kinds.
+core-root	clients/CA27T/Balanced.agda	--safe --cubical-compatible
+core-root	clients/CA27T/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA27T/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA27T/Family.agda	--safe --cubical-compatible
+core-root	clients/CA27T/Needed.agda	--safe --cubical-compatible
+core-root	clients/CA27T/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA27T/StatusAfter.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA27T/TwoProbes.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

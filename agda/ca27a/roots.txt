@@ -1,0 +1,5 @@
+clients/CA27A/Steps.agda
+clients/CA27A/Family.agda
+clients/CA27A/Walk.agda
+clients/CA27A/Right.agda
+clients/CA27A/Controls.agda

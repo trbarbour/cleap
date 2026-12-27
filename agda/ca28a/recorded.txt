@@ -1,0 +1,36 @@
+compared: 3000 requests, now and with the conditions before: the first answers with route and row, the status, the price of each block and its conditions
+  with an earlier decision: 1482
+  with a block that no longer can be reached: 826
+  with a split: 1611
+  cut: 1120
+  answers and cut: 201
+  no answer: 1205
+  fewer conditions in some block: 1218
+refused: 5 malformed requests
+what one request enters: the solver (CA15A.Solve.store), conditions told to the store (CA13H.Store.tell), steps along it (its meet), renaming (CA14C.Program.map) and comparing names
+(Kics.Runtime.sameID). r: at most two answers. e: the status
+keys, request, conditions | store | tell | meet | map | sameID
+one key, r, before | 1 | 1128 | 53016 | 17392 | 1175
+one key, r, now | 1 | 47 | 1128 | 0 | 94
+one key, e, before | 0 | 0 | 0 | 0 | 47
+one key, e, now | 0 | 0 | 0 | 0 | 47
+one key, decided before, r, before | 1 | 1176 | 56448 | 18520 | 1224
+one key, decided before, r, now | 1 | 48 | 1176 | 0 | 96
+one key, decided before, e, before | 0 | 0 | 0 | 0 | 48
+one key, decided before, e, now | 0 | 0 | 0 | 0 | 48
+one key, first and last place differ, r, before | 1 | 1129 | 53064 | 17392 | 1175
+one key, first and last place differ, r, now | 1 | 48 | 1176 | 0 | 94
+one key, first and last place differ, e, before | 0 | 0 | 0 | 0 | 47
+one key, first and last place differ, e, now | 0 | 0 | 0 | 0 | 47
+8 keys in turns, r, before | 1 | 120 | 4380 | 1796 | 4248
+8 keys in turns, r, now | 1 | 40 | 820 | 0 | 1368
+8 keys in turns, e, before | 0 | 0 | 0 | 0 | 684
+8 keys in turns, e, now | 0 | 0 | 0 | 0 | 684
+all keys different, r, before | 1 | 0 | 0 | 96 | 36848
+all keys different, r, now | 1 | 0 | 0 | 0 | 36848
+all keys different, e, before | 0 | 0 | 0 | 0 | 18424
+all keys different, e, now | 0 | 0 | 0 | 0 | 18424
+one key too expensive, then one key, r, before | 1 | 1176 | 56448 | 18524 | 19649
+one key too expensive, then one key, r, now | 1 | 48 | 1176 | 4 | 18521
+one key too expensive, then one key, e, before | 0 | 0 | 0 | 1 | 18425
+one key too expensive, then one key, e, now | 0 | 0 | 0 | 1 | 18425

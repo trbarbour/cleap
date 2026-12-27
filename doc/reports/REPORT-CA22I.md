@@ -86,6 +86,8 @@ The wrong account that gives up blocks too early falls below the final number at
 | Two rows win, 11 | 0 to 4,096 | 1,218,560 | 0 to 4 | 1,968,988 and 3,200,681 |
 | Two rows win, all 12 | 2 to 2 | 513,636 | the same | none by the solver |
 
+_Added on 27 December 2026, with CA28A: `CA19B.Told` now takes its conditions from `CA19A.Compile`, which `run.py` counts as a module of the solver too. All keys of these blocks are different, so the number of conditions hasn't changed. Only their computation has: the renaming of conditions, twice for each position, is gone. The solver's entries fall by 1 to 13%, and those of the search by 4 to 8%, for example to 1,806,336 and 2,553,857 in the second row. `recorded.txt` has the new numbers. The intervals are the same. The table above and the times below are from before._
+
 **Times.** Seven rounds after a warm-up, interleaved, a new process each time, with 5 equal requests in it, on an otherwise idle container with four processors. The time is that of the whole process, and starting and stopping alone take 1.09 ms.
 
 | 5 requests | Basic: median ms (least to most) | Checked: median ms (least to most) | Finishing the search: median ms |
