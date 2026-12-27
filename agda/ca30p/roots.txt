@@ -1,0 +1,3 @@
+clients/CA30P/Shared.agda
+clients/CA30P/Exact.agda
+clients/CA30P/Controls.agda
