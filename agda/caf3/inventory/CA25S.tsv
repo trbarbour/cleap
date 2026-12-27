@@ -1,0 +1,9 @@
+# Step CA25S. ../gate.py explains the kinds.
+core-root	clients/CA25S/Classes.agda	--safe --cubical-compatible
+core-root	clients/CA25S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25S/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA25S/Free.agda	--safe --cubical-compatible
+refused	test/refused/CA25S/ContradictionOneCase.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25S/KnownAsked.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25S/NamesForClasses.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25S/SignForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
