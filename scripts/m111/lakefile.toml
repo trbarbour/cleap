@@ -1,0 +1,15 @@
+# Step M111 (doc/TASK-LEAN-AFTER-928.md): how often a search runs, outside the build. `run.sh` says how to use it.
+name = "M111Measure"
+defaultTargets = ["m111"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m111"
+root = "Compiled"

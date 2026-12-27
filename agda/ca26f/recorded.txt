@@ -1,0 +1,48 @@
+compared: 18878 pages, 13719 rows: by their numbers, with the number of each row, from the table, and from the solver's list
+compared: 3600 counts, and the number or its absence for each of 18000 assignments
+queries: 3600
+  covered: 2583
+  with a requested key that the block doesn't draw: 2772
+  with winners beside losers: 491
+  without a winner, though there are assignments: 1768
+noticed: CA22G's numbers along the paths, in 987 of 13643 covered pages
+refused: 10 malformed requests
+what one request enters: equations told to the store (tell), steps from a number to a row (unrank), assignments tested against the
+block (satisfies on the carried or the block's own guards, once for each guard and the end), and steps of the solver's list (grown)
+request | engine | tell | unrank | tested | grown
+8 keys, 8 rows, first | p | 2 | 72 | 0 | 0
+8 keys, 8 rows, first | t | 0 | 0 | 136 | 90
+8 keys, 8 rows, first | l | 2 | 0 | 0 | 12
+8 keys, 8 rows, across the middle | p | 2 | 72 | 0 | 0
+8 keys, 8 rows, across the middle | t | 0 | 0 | 252 | 151
+8 keys, 8 rows, across the middle | l | 2 | 0 | 0 | 43
+8 keys, 8 rows, last | p | 2 | 72 | 0 | 0
+8 keys, 8 rows, last | t | 0 | 0 | 336 | 177
+8 keys, 8 rows, last | l | 2 | 0 | 0 | 69
+12 keys, 8 rows, first | p | 3 | 104 | 0 | 0
+12 keys, 8 rows, first | t | 0 | 0 | 2272 | 1357
+12 keys, 8 rows, first | l | 3 | 0 | 0 | 16
+12 keys, 8 rows, across the middle | p | 3 | 104 | 0 | 0
+12 keys, 8 rows, across the middle | t | 0 | 0 | 4304 | 2378
+12 keys, 8 rows, across the middle | l | 3 | 0 | 0 | 275
+12 keys, 8 rows, last | p | 3 | 104 | 0 | 0
+12 keys, 8 rows, last | t | 0 | 0 | 5440 | 2754
+12 keys, 8 rows, last | l | 3 | 0 | 0 | 525
+16 keys, 8 rows, first | p | 4 | 136 | 0 | 0
+16 keys, 8 rows, first | t | 0 | 0 | 39720 | 21776
+16 keys, 8 rows, first | l | 4 | 0 | 0 | 20
+16 keys, 8 rows, across the middle | p | 4 | 136 | 0 | 0
+16 keys, 8 rows, across the middle | t | 0 | 0 | 72468 | 38157
+16 keys, 8 rows, across the middle | l | 4 | 0 | 0 | 2079
+16 keys, 8 rows, last | p | 4 | 136 | 0 | 0
+16 keys, 8 rows, last | t | 0 | 0 | 87296 | 43779
+16 keys, 8 rows, last | l | 4 | 0 | 0 | 4125
+64 keys, 8 rows, first | p | 16 | 520 | 0 | 0
+64 keys, 8 rows, across the middle | p | 16 | 520 | 0 | 0
+64 keys, 8 rows, last | p | 16 | 520 | 0 | 0
+256 keys, 8 rows, first | p | 64 | 2056 | 0 | 0
+256 keys, 8 rows, across the middle | p | 64 | 2056 | 0 | 0
+256 keys, 8 rows, last | p | 64 | 2056 | 0 | 0
+64 keys, 32 rows, first | p | 16 | 2080 | 0 | 0
+64 keys, 32 rows, across the middle | p | 16 | 2080 | 0 | 0
+64 keys, 32 rows, last | p | 16 | 2080 | 0 | 0

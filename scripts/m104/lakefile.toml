@@ -1,0 +1,16 @@
+# Step M104 (doc/TASK-LEAN-AFTER-867.md): the time of a finder against what is known before each step, outside the build. `run.sh` says how to use it.
+name = "M104Measure"
+defaultTargets = ["m104"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m104"
+root = "Measure"

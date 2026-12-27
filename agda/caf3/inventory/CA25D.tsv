@@ -1,0 +1,11 @@
+# Step CA25D. ../gate.py explains the kinds.
+driver	ca25d/Main.agda	--cubical-compatible	CA25D.Program as a program; what ca25d/run.py compares, counts and times
+library	ca25d/ca25d.agda-lib	name: cleap-agda-ca25d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25D/Direct.agda	--safe --cubical-compatible
+core-root	clients/CA25D/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA25D/Program.agda	--safe --cubical-compatible	reads requests and prints the bounds, the status and the starts; what ca25d/run.py compares, counts and times when compiled
+refused	test/refused/CA25D/ContradictionCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25D/OutsideForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25D/PositionsCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25D/SplitCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

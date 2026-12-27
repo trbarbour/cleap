@@ -1,0 +1,16 @@
+# Step M100 (doc/TASK-LEAN-AFTER-867.md): what each part of confirming a whole reply costs, outside the build. `run.sh` says how to use it.
+name = "M100Measure"
+defaultTargets = ["M100"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M81Measure"
+path = "../m81"
+
+[[lean_lib]]
+name = "M100"
+roots = ["Costs"]

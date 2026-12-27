@@ -1,0 +1,11 @@
+# Step CA25O. ../gate.py explains the kinds.
+driver	ca25o/Main.agda	--cubical-compatible	CA25O.Program as a program
+library	ca25o/ca25o.agda-lib	name: cleap-agda-ca25o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25O/Client.agda	--safe --cubical-compatible
+core-root	clients/CA25O/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25O/Delay.agda	--safe --cubical-compatible
+support-root	clients/CA25O/Program.agda	--safe --cubical-compatible	forces the answers while it adds them up; what ca25o/run.py measures
+refused	test/refused/CA25O/AskedTooEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25O/CutForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25O/NeverAsks.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25O/PatienceEnds.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

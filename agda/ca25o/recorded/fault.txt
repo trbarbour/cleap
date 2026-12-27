@@ -1,0 +1,4 @@
+CA23R's order: only the first success is waited for: 0 requests differ
+the notes are made with a patience of one: 331 requests differ, first 'Alcv 1 1 0 1' prints '?r cut\n'; expected ' cut\n'
+the client gets the caller's decisions only: 972 requests differ, first 'Ocrs 1 1 0 2' prints 'cut 0 0 0\n'; expected 'cut 2 0 0\n'
+the record is used whatever the check says: 534 requests differ, first 'Otfs 1 2 1 2' prints 'cut 2 4 0\n'; expected 'exhausted 2 4 0\n'

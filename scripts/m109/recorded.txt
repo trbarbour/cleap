@@ -1,0 +1,62 @@
+== known: 45 requests, two orders; {'complete': 40, 'complete, found': 3, 'residual': 15, 'residual, no link': 32}
+  no case, ms: run 0.313, traced 0.312, plan 0.315 ; traced/run 0.997
+  3 cases, 3 with a magnitude above 1; links up to 3
+  named 7 of 13 rows (0.538); per case median 0.50, 95th percentile 0.50, largest 0.60; all rows 0; most 3
+  shrunk to 7; 0 cases with a row that can go, 0 such rows; 7 rows needed in small numbers, 3 cases with all needed
+  found again 3
+  ms: run 0.011, traced 0.015, plan 0.024, again 0.008 ; against run: traced 1.319, plan 2.126, again 0.670 ; traced/plan 0.620
+  traced/run per case: median 1.33, 95th percentile 1.33, largest 1.33 ; largest loss 0.0019 ms; slower 3, faster 0
+  traced against plan: slower 0 faster 3
+  again/run per case: median 0.65, 95th percentile 0.65, largest 0.70
+  objects against run: traced 1.364, plan 2.172, again 0.623
+
+== fresh: 2000 requests, two orders; {'at the start': 1392, 'complete': 1007, 'complete, found': 891, 'residual': 199, 'residual, found': 231, 'residual, found, no link': 720, 'residual, no link': 951, 'wide, found': 1}
+  no case, ms: run 5.868, traced 5.860, plan 5.853 ; traced/run 0.999
+  451 cases, 296 with a magnitude above 1; links up to 3
+  named 928 of 2155 rows (0.431); per case median 0.40, 95th percentile 0.67, largest 1.00; all rows 3; most 3
+  shrunk to 925; 3 cases with a row that can go, 3 such rows; 918 rows needed in small numbers, 441 cases with all needed
+  found again 451
+  ms: run 1.569, traced 1.907, plan 3.177, again 0.848 ; against run: traced 1.215, plan 2.025, again 0.540 ; traced/plan 0.600
+  traced/run per case: median 1.24, 95th percentile 1.38, largest 1.48 ; largest loss 0.0036 ms; slower 449, faster 2
+  traced against plan: slower 0 faster 451
+  again/run per case: median 0.58, 95th percentile 0.95, largest 1.67
+  objects against run: traced 1.222, plan 2.091, again 0.454
+
+== wide: 2000 requests, two orders; {'at the start': 1296, 'complete': 546, 'complete, found': 349, 'residual': 165, 'residual, found': 108, 'residual, found, no link': 1054, 'residual, no link': 1778}
+  no case, ms: run 8.440, traced 8.402, plan 8.381 ; traced/run 0.996
+  215 cases, 81 with a magnitude above 1; links up to 2
+  named 432 of 1004 rows (0.430); per case median 0.40, 95th percentile 0.67, largest 0.67; all rows 0; most 3
+  shrunk to 432; 0 cases with a row that can go, 0 such rows; 337 rows needed in small numbers, 127 cases with all needed
+  found again 215
+  ms: run 0.856, traced 1.032, plan 1.711, again 0.506 ; against run: traced 1.205, plan 1.998, again 0.591 ; traced/plan 0.603
+  traced/run per case: median 1.21, 95th percentile 1.35, largest 1.55 ; largest loss 0.0036 ms; slower 215, faster 0
+  traced against plan: slower 0 faster 215
+  again/run per case: median 0.60, 95th percentile 1.01, largest 1.59
+  objects against run: traced 1.209, plan 2.089, again 0.483
+
+== m45: 4345 requests, two orders; {'at the start': 3144, 'complete': 2045, 'complete, found': 1912, 'residual': 446, 'residual, found': 420, 'residual, found, no link': 1508, 'residual, no link': 2354, 'wide': 1, 'wide, found': 4}
+  no case, ms: run 18.879, traced 18.766, plan 18.748 ; traced/run 0.994
+  700 cases, 484 with a magnitude above 1; links up to 3
+  named 1433 of 3412 rows (0.420); per case median 0.40, 95th percentile 0.67, largest 1.00; all rows 4; most 4
+  shrunk to 1429; 4 cases with a row that can go, 5 such rows; 1411 rows needed in small numbers, 681 cases with all needed
+  found again 700
+  ms: run 3.459, traced 4.161, plan 6.843, again 1.849 ; against run: traced 1.203, plan 1.978, again 0.534 ; traced/plan 0.608
+  traced/run per case: median 1.22, 95th percentile 1.37, largest 1.55 ; largest loss 0.0051 ms; slower 699, faster 1
+  traced against plan: slower 0 faster 700
+  again/run per case: median 0.56, 95th percentile 0.96, largest 1.70
+  objects against run: traced 1.227, plan 2.107, again 0.465
+
+== thousands: 1000 requests, two orders; {'at the start': 536, 'complete': 128, 'complete, found': 24, 'residual': 49, 'residual, found': 21, 'residual, found, no link': 491, 'residual, no link': 1287}
+  no case, ms: run 15.849, traced 15.791, plan 15.764 ; traced/run 0.996
+
+== mixed: 2000 requests, two orders; {'complete': 1295, 'complete, found': 502, 'residual': 555, 'residual, found': 311, 'residual, found, no link': 225, 'residual, no link': 1104, 'wide': 4, 'wide, found': 4}
+  no case, ms: run 20.075, traced 20.002, plan 20.027 ; traced/run 0.996
+  1042 cases, 812 with a magnitude above 1; links up to 4
+  named 2207 of 7658 rows (0.288); per case median 0.29, 95th percentile 0.43, largest 0.80; all rows 0; most 4
+  shrunk to 2198; 8 cases with a row that can go, 9 such rows; 2179 rows needed in small numbers, 1021 cases with all needed
+  found again 1042
+  ms: run 10.078, traced 12.321, plan 20.694, again 3.761 ; against run: traced 1.223, plan 2.053, again 0.373 ; traced/plan 0.595
+  traced/run per case: median 1.23, 95th percentile 1.37, largest 1.66 ; largest loss 0.0082 ms; slower 1034, faster 8
+  traced against plan: slower 0 faster 1042
+  again/run per case: median 0.41, 95th percentile 0.74, largest 1.40
+  objects against run: traced 1.232, plan 2.123, again 0.325
