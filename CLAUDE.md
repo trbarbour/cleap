@@ -3,10 +3,10 @@
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
 
-**Latest Lean assignments after #976** · [Review](doc/REVIEW-LEAN-AFTER-976.md)
-and [briefs](doc/TASK-LEAN-AFTER-976.md#dispatch) supersede earlier Lean lists
-below. Fourteen studies start independently from #1005. Eight wait for named
-landings. Check local owners first.
+**Latest Lean assignments after #1017** · [Review](doc/REVIEW-LEAN-AFTER-1017.md)
+and [additional briefs](doc/TASK-LEAN-AFTER-1017.md#dispatch). Eight studies start
+independently on #1021. Four wait for named landings. Preserve owners and
+[unfinished assignments](doc/TASK-LEAN-AFTER-976.md#dispatch).
 
 One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
@@ -24,9 +24,9 @@ Seven wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Use the [Agda plan](doc/STREAMS.md#agda-after-ca26) and [CA27 briefs](doc/TASK-AGDA-CA27.md#dispatch).
-CA27A–N and CAF14 can start independently on #1005. CA27O–T wait for
-their named landings. Preserve existing owners, including CA26P/R/T.
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca27) and [CA28 briefs](doc/TASK-AGDA-CA28.md#dispatch).
+CA28A–N and CAF15 can start independently on #1021. CA28O–T wait for
+their named landings. Preserve earlier owners and recheck CA26R and T.
 Claude chooses concurrency. Stagger full checks and reserve exclusive timing slots across streams.
 
 Reserve one Claude thread for [Agda usability and documentation](doc/TASK-AGDA-CAU1.md).
