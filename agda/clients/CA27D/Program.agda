@@ -3,7 +3,7 @@
 -- Step CA27D, EXECUTABLE SUPPORT: what the compiled comparison prints for each line of its
 -- input. The verified core doesn't import it. A request is a letter and then numbers:
 --   i    the index after each prefix: for each name of the block, its bit, its first position, or -
---   n    the conditions of all pairs, which CA19B told before CA28A, and here: conditions, writes, bits compared by the questions and by
+--   n    the conditions of all pairs, which CA19B told before CA28A, and here: conditions, writes, steps along names by the questions and by
 --        the writes, nodes made, nodes kept, bits kept
 --   r    the rows by the index, one word of bits each
 --   o    the rows by CA19B's conditions

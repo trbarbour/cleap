@@ -114,6 +114,11 @@ spaced = zeros 20 one-bit , zeros 21 one-bit , zeros 22 one-bit , zeros 23 one-b
 far-apart : counted 4 [] spaced ≡ counts 0 4 66 7 21
 far-apart = refl
 
+-- With 2^20 decided, the open key 2^21 parts from it at bit 21. The question compares 21 bits. The write does so again,
+-- and goes through them once more to copy the 20 that they share.
+parted : (asking 1 ((zeros 20 one-bit , false) ∷ []) (zeros 21 one-bit , tt) ≡ 21) × (writing 1 ((zeros 20 one-bit , false) ∷ []) (zeros 21 one-bit , tt) ≡ 42)
+parted = refl , refl
+
 ------------------------------------------------------------------------
 -- 5. What goes wrong
 

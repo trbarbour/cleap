@@ -97,19 +97,21 @@ class Names:
     def words(self) -> set[str]:
         return self.names | {shared(a, b) for a, b in itertools.combinations(self.names, 2)}
 
-    def way(self, name: str) -> tuple[int, int]:
-        """The bits compared on the way to a name, one more for each label, and the nodes that a write of it makes"""
+    def way(self, name: str) -> tuple[int, int, int]:
+        """The bits compared on the way to a name, one more for each label; the steps in which a write copies the bits before the point
+        where a label and the name part; and the nodes that the write makes"""
         words, begin, steps, passed = self.words(), "", 0, 0
         while True:
             below = [w for w in words if w.startswith(begin)]
             if not below:
-                return steps, passed + 1
+                return steps, 0, passed + 1
             word = min(below, key=len)              # the node that all of these are below
-            steps += len(shared(word, name)) - len(begin) + 1
+            here = len(shared(word, name)) - len(begin) + 1
+            steps += here
             if word == name:
-                return steps, passed + 1
+                return steps, 0, passed + 1
             if not name.startswith(word):
-                return steps, passed + (2 if word.startswith(name) else 3)
+                return (steps, 0, passed + 2) if word.startswith(name) else (steps, here, passed + 3)
             begin, passed = name[:len(word) + 1], passed + 1
 
     def kept(self) -> tuple[int, int]:
@@ -124,10 +126,10 @@ def numbers(q: Query) -> tuple[int, ...]:
     asking = writing = making = writes = 0
     for k in q.keys:
         name = bits_of(k)
-        steps, nodes = index.way(name)
+        steps, again, nodes = index.way(name)
         asking += steps
         if name not in index.names:
-            writing, making, writes = writing + steps, making + nodes, writes + 1
+            writing, making, writes = writing + steps + again, making + nodes, writes + 1
             index.names.add(name)
     places = [q.keys.count(k) for k in dict.fromkeys(q.keys)]
     return (sum(k in known for k in q.keys) + sum(p * (p - 1) // 2 for p in places), len(q.keys) - writes, writes, asking, writing, making, *index.kept())
@@ -170,7 +172,7 @@ def compared(program) -> list[str]:
                 fail(f"{q.text(engine)}: the program prints {got!r}; expected {w!r}")
     for q, (_, conditions, writes, asking, writing, making, nodes, bits) in zip(queries, want):
         opened, decided = {bits_of(k) for k in q.keys} - {bits_of(k) for k, _ in q.given}, [bits_of(k) for k, _ in q.given]
-        if not (conditions + writes == len(q.keys) and writes == len(opened) and asking <= sum(len(bits_of(k)) + 1 for k in q.keys) and writing <= sum(len(w) + 1 for w in opened)
+        if not (conditions + writes == len(q.keys) and writes == len(opened) and asking <= sum(len(bits_of(k)) + 1 for k in q.keys) and writing <= sum(2 * len(w) + 1 for w in opened)
                 and making <= sum(len(w) + 2 for w in opened) and nodes <= 2 * (len(opened) + len(decided)) and bits <= sum(map(len, [*opened, *decided]))):
             fail(f"a bound is broken: {q.text('n')}")
     if refused := [line for line in program.ask(["r", "r 0", "r 0 1 0 0 1", "q 0 0 0"], every) if line != "not a request"]:
@@ -207,18 +209,18 @@ def cases() -> Iterator[tuple[str, str, str, str, str]]:
             yield shape, start, engine, q.text(engine), want
 
 
-COUNTED: Final = (("Kics.Runtime", "sameID"), ("CA11C.Compressed", "meet"), ("CA11C.Compressed", "put"), ("CA14C.Program", "map"), ("CA13H.Store", "tell"), ("CA13H.Store", "meet"))
+COUNTED: Final = (("Kics.Runtime", "sameID"), ("CA11C.Compressed", "meet"), ("CA11C.Compressed", "common"), ("CA11C.Compressed", "put"), ("CA14C.Program", "map"), ("CA13H.Store", "tell"), ("CA13H.Store", "meet"))
 
 
 def counted(program) -> list[str]:
-    lines = [f"for one block of {WIDTH} positions, no guard. By the program: conditions of all pairs; here: conditions, writes, bits compared by the questions and by the writes, nodes made, nodes kept, bits kept"]
+    lines = [f"for one block of {WIDTH} positions, no guard. By the program: conditions of all pairs; here: conditions, writes, steps along names by the questions and by the writes, nodes made, nodes kept, bits kept"]
     for (shape, start, q), got in zip(blocks(), program.ask([q.text("n") for _, _, q in blocks()], program.path.parent / "all.tix"), strict=True):
         if got != "".join(f"{n} " for n in numbers(q)):
             fail(f"{shape}, {start}: {got}")
         lines.append(f"  {shape}, {start}: {got.rstrip()}")
-    lines += ["what one request enters: steps that compare two names (Kics.Runtime.sameID), steps along a label (CA11C.Compressed.meet), writes to the index (its put),",
+    lines += ["what one request enters: steps that compare two names (Kics.Runtime.sameID), steps along a label (CA11C.Compressed.meet), steps that copy a part of one (its common), writes (its put),",
               "renaming conditions (CA14C.Program.map), conditions told to the store (CA13H.Store.tell), steps along it (its meet).",
-              "a: the index's conditions alone. b: those of all pairs, as CA19B had them before CA28A. d: CA19B's. s, t, u: the same and the solver", "keys, decisions, engine | sameID | label | put | map | tell | meet"]
+              "a: the index's conditions alone. b: those of all pairs, as CA19B had them before CA28A. d: CA19B's. s, t, u: the same and the solver", "keys, decisions, engine | sameID | label | copy | put | map | tell | meet"]
     for shape, start, engine, text, want in cases():
         answer, counts = program.work(text)
         if answer != want:

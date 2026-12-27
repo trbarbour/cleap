@@ -46,7 +46,7 @@ For all blocks, decisions and guards. With n positions, d different open keys an
 | Writes for positions = d, which is the price of the draws | `writes-exact` |
 | Conditions + writes = n | `conditions` |
 | The questions compare at most the length of each position's name and one, summed over the positions; so n(L + 1) if no name has more than L bits | `asking-≤`, `asking-within` |
-| The writes compare at most the length of each different open name and one, and make at most two nodes more than its length | `writing-≤`, `making-≤` |
+| The writes take at most twice the length of each different open name and one more step along it, the copy of a parted label included. They make at most two nodes more than its length | `writing-≤`, `making-≤` |
 | **The finished index has at most 2(d + p) nodes** | `nodes-≤` |
 | Its labels have at most as many bits as the d open names and the p decided ones | `bits-≤` |
 
@@ -70,6 +70,8 @@ The counts of `Cost` are counts of the definitions. They say nothing about time.
 | The names 1 to 8 | 0 | 0 | 8 | 16 | 11 | 2 |
 | 2^20, 2^21, 2^22, 2^23 | 0 | 0 | 4 | 66 | 7 | 21 |
 
+With 2^20 decided and 2^21 open, the question compares 21 bits. The write compares them again and takes 21 steps to copy the 20 shared ones, 42 in all (`parted`).
+
 | Wrong account | Refused file |
 | --- | --- |
 | An index without the decisions | `PresetsForgotten`: 4 rows, not 2 |
@@ -88,14 +90,14 @@ Each has an accepted twin beside it. I also put eight faults into copies of the 
 | Keys | Steps that compare names: all pairs, CA19B, here | Conditions: all pairs, CA19B, here | Steps along the solver's store: all pairs, CA19B, here |
 | --- | --- | --- | --- |
 | One key | 16,256, 254, 254 | 8,128, 127, 127 | 1,032,256, 8,128, 8,128 |
-| 8 keys in turns | 14,488, 1,123, **467** | 960, 120, 120 | 111,840, 7,260, 7,260 |
-| 1 to 128 | 15,607, 15,607, **1,328** | None | None |
-| Multiples of 2^20 | 178,167, 178,167, **6,388** | None | None |
-| 2^0 to 2^127 | 349,504, 349,504, **16,129** | None | None |
+| 8 keys in turns | 14,488, 1,123, **470** | 960, 120, 120 | 111,840, 7,260, 7,260 |
+| 1 to 128 | 15,607, 15,607, **1,360** | None | None |
+| Multiples of 2^20 | 178,167, 178,167, **6,440** | None | None |
+| 2^0 to 2^127 | 349,504, 349,504, **16,255** | None | None |
 | One key, decided | 16,512, 256, 256 | 8,256, 128, 128 | 1,056,768, 8,256, 8,256 |
-| 1 to 128, all decided | 32,119, 32,119, **1,617** | 128, 128, 128 | 8,256, 8,256, 8,256 |
+| 1 to 128, all decided | 32,119, 32,119, **1,681** | 128, 128, 128 | 8,256, 8,256, 8,256 |
 
-A step compares one bit, in a name or in a label. The questions and the writes are counted together here. A write that no later question needs isn't made, since the program is lazy.
+A step compares one bit, in a name or in a label. The questions and the writes are counted together here, and so are the steps that copy the shared bits when a write parts a label from a name (3 to 126 of them in these cases). A write that no later question needs isn't made, since the program is lazy.
 
 **Times** in milliseconds for 20 equal requests in one new process: median (least to most) of seven rounds after a warm-up, the order mixed. A process without a request takes 3.64 (3.57 to 3.85).
 

@@ -41,6 +41,20 @@ comparedM (beyond false i) l r = compared l i
 comparedM (beyond true i)  l r = compared r i
 comparedM _                l r = 0
 
+-- Steps of `common`, which a write takes to copy the shared bits if it parts a label from the key. It goes
+-- through the same bits as `meet` once more, and through one that ends it.
+copied  : Trie V → ID → Nat
+copiedM : Meet → ID → ID → Trie V → Trie V → Nat
+copied leaf           i = 0
+copied (node w _ l r) i = copiedM (meet w i) w i l r
+copiedM (beyond false j) w i l r = copied l j
+copiedM (beyond true j)  w i l r = copied r j
+copiedM (apart _ _ _)    w i l r = meets w i
+copiedM _                w i l r = 0
+
+written : Trie V → ID → Nat
+written T i = compared T i + copied T i
+
 -- The nodes that a write makes. All others are shared with the old trie.
 made  : ID → Trie V → Nat
 madeM : Meet → Trie V → Trie V → Nat
@@ -67,6 +81,55 @@ compared-≤ (node w _ l r) i = along w i
   along (true ∷ w)  (true ∷ i)  = along w i
   along (false ∷ w) (true ∷ i)  = tt
   along (true ∷ w)  (false ∷ i) = tt
+
+private
+  rest : Meet → Nat
+  rest (beyond _ j) = long j
+  rest _            = 0
+
+  rest-shorter : (w i : ID) → rest (meet w i) ≤ long i
+  rest-shorter []          []          = tt
+  rest-shorter []          (b ∷ i)     = ≤-suc (long i) (long i) (≤-refl (long i))
+  rest-shorter (false ∷ w) []          = tt
+  rest-shorter (true ∷ w)  []          = tt
+  rest-shorter (false ∷ w) (false ∷ i) = ≤-suc (rest (meet w i)) (long i) (rest-shorter w i)
+  rest-shorter (true ∷ w)  (true ∷ i)  = ≤-suc (rest (meet w i)) (long i) (rest-shorter w i)
+  rest-shorter (false ∷ w) (true ∷ i)  = tt
+  rest-shorter (true ∷ w)  (false ∷ i) = tt
+
+  if-apart : Meet → Nat → Nat
+  if-apart (apart _ _ _) n = n
+  if-apart _             n = 0
+
+  one-more : (M : Meet) (n k : Nat) → if-apart M n ≤ k → if-apart M (suc n) ≤ suc k
+  one-more same          n k h = tt
+  one-more (beyond _ _)  n k h = tt
+  one-more (inside _ _)  n k h = tt
+  one-more (apart _ _ _) n k h = h
+
+  before-end : (w i : ID) → if-apart (meet w i) (meets w i) ≤ long i
+  before-end []          []          = tt
+  before-end []          (b ∷ i)     = tt
+  before-end (false ∷ w) []          = tt
+  before-end (true ∷ w)  []          = tt
+  before-end (false ∷ w) (false ∷ i) = one-more (meet w i) (meets w i) (long i) (before-end w i)
+  before-end (true ∷ w)  (true ∷ i)  = one-more (meet w i) (meets w i) (long i) (before-end w i)
+  before-end (false ∷ w) (true ∷ i)  = tt
+  before-end (true ∷ w)  (false ∷ i) = tt
+
+copied-≤ : (T : Trie V) (i : ID) → copied T i ≤ long i
+copied-≤ leaf           i = tt
+copied-≤ (node w _ l r) i = by (meet w i) refl
+  where
+  by : (M : Meet) → meet w i ≡ M → copiedM M w i l r ≤ long i
+  by same             e = tt
+  by (inside _ _)     e = tt
+  by (beyond false j) e = ≤-trans (copied l j) (long j) (long i) (copied-≤ l j) (subst (λ M → rest M ≤ long i) e (rest-shorter w i))
+  by (beyond true j)  e = ≤-trans (copied r j) (long j) (long i) (copied-≤ r j) (subst (λ M → rest M ≤ long i) e (rest-shorter w i))
+  by (apart b u j)    e = subst (λ M → if-apart M (meets w i) ≤ long i) e (before-end w i)
+
+written-≤ : (T : Trie V) (i : ID) → written T i ≤ suc (long i) + long i
+written-≤ T i = +-mono (compared T i) (suc (long i)) (copied T i) (long i) (compared-≤ T i) (copied-≤ T i)
 
 made-≤ : (i : ID) (T : Trie V) → made i T ≤ 2 + long i
 made-≤ i leaf           = tt
@@ -95,10 +158,10 @@ if-new : (ID → Index m → Nat) → Maybe (Term m) → ID → Index m → Nat
 if-new g (just _) i T = 0
 if-new g nothing  i T = g i T
 
--- Bits compared by the questions and by the writes, the writes, and the nodes that they make
+-- Steps along the bits of names by the questions and by the writes, the writes, and the nodes that they make
 asking writing writes making : (n : Nat) → Decisions → Keys n → Nat
 asking  n δ ks = spent (λ _ i T → compared T i) n (λ x → x) (decisions δ) ks
-writing n δ ks = spent (if-new (λ i T → compared T i)) n (λ x → x) (decisions δ) ks
+writing n δ ks = spent (if-new (λ i T → written T i)) n (λ x → x) (decisions δ) ks
 writes  n δ ks = spent (if-new (λ _ _ → 1)) n (λ x → x) (decisions δ) ks
 making  n δ ks = spent (if-new (λ i T → made i T)) n (λ x → x) (decisions δ) ks
 
@@ -160,8 +223,8 @@ private
 writes-exact : (n : Nat) (δ : Decisions) (ks : Keys n) → writes n δ ks ≡ need n δ ks
 writes-exact n δ ks = trans (spent-new (λ _ → 1) n (λ x → x) (decisions δ) ks) (trans (total-one _) (cong length (open-from n δ ks)))
 
--- What is compared: at most the bits of each name and one more, once for each position, and once
--- more for each different open key
+-- What is compared: at most the bits of each name and one more, once for each position. A write
+-- compares as much once more, and may copy the shared bits.
 asking-≤ : (n : Nat) (δ : Decisions) (ks : Keys n) → asking n δ ks ≤ total (λ i → suc (long i)) (each-key n ks)
 asking-≤ n δ ks = subst (asking n δ ks ≤_) (spent-all (λ i → suc (long i)) n (λ x → x) (decisions δ) ks)
   (spent-≤ _ _ (λ _ i T → compared-≤ T i) n (λ x → x) (decisions δ) ks)
@@ -176,8 +239,8 @@ private
   by-new f g p n δ ks = subst (spent (if-new f) n (λ x → x) (decisions δ) ks ≤_) (trans (spent-new g n (λ x → x) (decisions δ) ks) (cong (total g) (open-from n δ ks)))
     (spent-≤ (if-new f) (if-new (λ i _ → g i)) (new-≤ f g p) n (λ x → x) (decisions δ) ks)
 
-writing-≤ : (n : Nat) (δ : Decisions) (ks : Keys n) → writing n δ ks ≤ total (λ i → suc (long i)) (open-keys n (shut δ) ks)
-writing-≤ = by-new (λ i T → compared T i) (λ i → suc (long i)) (λ i T → compared-≤ T i)
+writing-≤ : (n : Nat) (δ : Decisions) (ks : Keys n) → writing n δ ks ≤ total (λ i → suc (long i) + long i) (open-keys n (shut δ) ks)
+writing-≤ = by-new (λ i T → written T i) (λ i → suc (long i) + long i) (λ i T → written-≤ T i)
 
 making-≤ : (n : Nat) (δ : Decisions) (ks : Keys n) → making n δ ks ≤ total (λ i → 2 + long i) (open-keys n (shut δ) ks)
 making-≤ = by-new (λ i T → made i T) (λ i → 2 + long i) (λ i T → made-≤ i T)
