@@ -5,6 +5,7 @@
     measure.py DIR cases      the large cases both ways in turned order, a new process for each request, three rounds; DIR/cases.tsv
     measure.py DIR client     the 216 client requests both ways, two rounds; DIR/client.tsv
     measure.py DIR KEY…       eight more rounds of these requests; DIR/repeats.tsv
+    measure.py DIR null       twelve more rounds of the three requests in UNCLEAR, each time the command against itself and against the three ways; DIR/null.tsv
     measure.py DIR summary    what came of it, and which requests to repeat
 
 It needs `lake build` here and in scripts/m33 (`M33` and `m33`), and LEAN_PATH from `lake env`. Nothing else may run meanwhile. Each run adds the largest resident size of its processes so far to DIR/memory.tsv."""
@@ -27,6 +28,9 @@ MISSED = "300 as successors, 10^30; value"
 PREDICTED = {"proof": 208, "mix": 6, "test": 2}
 # Slower in step M115, and the two exceptions with which step M103 was accepted.
 WATCHED = ["Bridge.M15Client.pinnedBy(1) 1", "Bridge.M9Client.under(100, 200) 49", "Bridge.M21Client.priced(2, 3) 3", "Bridge.M13Client.round3H() 5"]
+
+# More than 100 ms slower after ten runs, and slower in at least seven of them, though the proof settles them.
+UNCLEAR = ["Bridge.M9Client.nested(13, 12) any", "Bridge.M13Client.round3H() any", "Bridge.M13Client.round3() any"]
 
 
 def requests() -> list[tuple[str, str]]:
@@ -76,6 +80,20 @@ def client(out: Path, name: str, rounds: int, only: list[str]) -> None:
             made = m115.runs(r.out)
             assert len(made) == (len(only) if only else 216)
             print(*made, sep="\n", file=f, flush=True)
+
+
+def null(out: Path) -> None:
+    with (out / "null.tsv").open("w") as f:
+        for i in range(12):
+            # Half of the rounds begin with the null comparison.
+            commands = [f"m131_null {i}", f"m131_both {i}"][:: 1 if i // 2 % 2 == 0 else -1]
+            text = "\n".join(s for c in commands for s in m115.m65.sections(c, UNCLEAR))
+            r = m115.m65.lean(out, f"import Composed\nimport Client\n{text}\n", 3600)
+            made = m115.runs(r.out)
+            assert r.code == 0 and len(made) == 2 * len(UNCLEAR), r.out[-3000:]
+            for j, x in enumerate(made):
+                n, key, rest = x.split("\t", 2)
+                print(n, f"{'itself' if commands[j // len(UNCLEAR)].startswith('m131_null') else 'three ways'}: {key}", rest, sep="\t", file=f, flush=True)
 
 
 def summary(out: Path) -> None:
@@ -129,6 +147,11 @@ def summary(out: Path) -> None:
         print(f"{d:+9.1f} ms  {old[k]:9.1f} -> {new[k]:9.1f}  {way[k]:5} {len(made[k]):2} pairs  heartbeats {made[k][0].old_beats} -> {made[k][0].new_beats}  {k}")
     print("more than 100 ms slower:", *(f"{k} ({len(made[k])} pairs)" for d, k in lost if d > 100))
     again = {k for d, k in lost if (d > 100 or d > 0.05 * old[k]) and len(made[k]) == 2} | {k for k in WATCHED if len(made[k]) == 2}
+    made = defaultdict(list)
+    for r in m115.rows(out / "null.tsv"):
+        made[r.key].append(r)
+    for k, v in sorted(made.items()):
+        print(f"the command against {k}: {median(r.old for r in v):.0f} -> {median(r.new for r in v):.0f} ms, at the median of the pairs {median(r.new - r.old for r in v):+.0f}, slower in {sum(r.new > r.old for r in v)} of {len(v)}")
     print("to repeat:", *sorted(again), sep="\n")
 
 
@@ -142,10 +165,12 @@ if __name__ == "__main__":
             cases(here)
         case ["client"]:
             client(here, "client.tsv", 2, [])
+        case ["null"]:
+            null(here)
         case ["summary"]:
             summary(here)
             sys.exit()
         case keys:
             assert keys, __doc__
             client(here, "repeats.tsv", 8, keys)
-    memory(here, " ".join(sys.argv[2:3]) if len(sys.argv) == 3 and sys.argv[2] in ("routes", "cases", "client") else "repeats")
+    memory(here, " ".join(sys.argv[2:3]) if len(sys.argv) == 3 and sys.argv[2] in ("routes", "cases", "client", "null") else "repeats")

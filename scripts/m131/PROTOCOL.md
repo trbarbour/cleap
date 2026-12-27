@@ -20,3 +20,8 @@ Brief: `doc/TASK-LEAN-AFTER-1017.md`, M131. Written before the first measurement
 - **The two requests of M115 that were slower**, `pinnedBy(1) 1` and `under(100, 200) 49`, and the two that M103 was accepted with, `priced(2, 3) 3` and `round3H() 5`, get the ten runs whatever the first two say.
 - **A case that ends the process** or takes more than two minutes counts as a failure of the run, and is reported.
 - Memory: the largest resident size of each process is recorded. Time for all: about 25 minutes.
+
+## Added after the ten runs
+
+**`null`.** After ten runs four requests are more than 100 ms slower, all of them settled by the proof, so with the same steps in both ways. One, `nested(13, 12) any`, was slower in all ten. Is that chance, or does the method favour one side? Three of the four (all but `priced(2, 3) 3`, which was slower in only three of ten) are run twelve
+more times against the three ways, and in the same processes twelve times **the command against itself**. These runs explain the four; they stay in the report as slower.
