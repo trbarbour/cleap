@@ -81,15 +81,17 @@ The first row needs a program that sets the token. On the command line Lean itse
 
 `scripts/m127/run.sh`: each command interrupted at 20 moments spread evenly over its time, with and without the boundary. The claim was fixed before (`PROTOCOL.md`).
 
-| Command | Something left without the boundary | Among it a theorem that only the elaborator lists | The same request then gives something else | With `isolated`: any of these | ms without | ms with |
+| Command | Something left without the boundary | Among it a theorem that only the elaborator lists | The same request then fails, or gives something else | With `isolated`: any of these | ms without | ms with |
 | --- | --: | --: | --: | --: | --: | --: |
-| `@[logic] def` | 20 of 20 | 1 | 20 | 0 of 20 | 285 | 278 |
-| `#logic_graph` | 19 of 20 | 1 | 18 | 0 of 20 | 255 | 252 |
-| `#logic_neg_table` | 20 of 20 | 0 | 17 | 0 of 20 | 97 | 97 |
-| `#logic_neg_confirm` | 18 of 20 | 17 | 17 | 0 of 20 | 14 | 14 |
+| `@[logic] def` | 20 of 20 | 0 | 20 (19 fail) | 0 of 20 | 277 | 276 |
+| `#logic_graph` | 19 of 20 | 0 | 17 (all fail) | 0 of 20 | 247 | 247 |
+| `#logic_neg_table` | 20 of 20 | 1 | 20 (all fail) | 0 of 20 | 113 | 113 |
+| `#logic_neg_confirm` | 18 of 20 | 15 | 15 (none fails) | 0 of 20 | 16.9 | 16.9 |
 
-All 160 were interrupted, 1 ms late at the median and 42 ms at most. Times are medians of five on an idle machine: the boundary costs nothing that can be measured. "Something else" leaves out the counters for fresh names, which differ after nearly every interruption without
+All 160 were interrupted, 1 ms late at the median and 48 ms at most. Times are medians of five on an idle machine: the boundary costs nothing that can be measured. "Something else" leaves out the counters for fresh names, which differ after nearly every interruption without
 the boundary.
+
+These are the numbers after Codex's review of PR 1045. Until then the runs looked only at what the repeated request left, not at whether it failed, so three failures of `#logic_neg_table` were missed. The limit of 5% for the cost was printed and not enforced. Both now count. The run before gave the same 77 of 80 and 0 of 80.
 
 An earlier run, on a slower moment of the machine, gave the same picture: 65 of 68 interrupted runs without the boundary left something, and none of 80 runs with it. There 22 of the 160 finished before the interruption came.
 

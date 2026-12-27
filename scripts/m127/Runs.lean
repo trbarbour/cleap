@@ -32,14 +32,17 @@ structure Undisturbed where
   names : List Name
   after : UInt64 × UInt64
 
-/-- One run: how it ended, its milliseconds, the constants and the extensions with entries left, the names that only the elaborator has, and what the same request gives then: `same` as undisturbed, the same but for the `counters` of fresh names, or something `else`. -/
+/-- One run: how it ended, its microseconds, the constants and the extensions with entries left, the names that only the elaborator has, and what the same request gives then: `same` as undisturbed, the same but for the `counters` of fresh names, something `else`, or `fails` if it throws or logs an error, whatever it leaves. -/
 structure Seen where
   how : String
-  ms : Nat
+  us : Nat
   names : Nat
   records : Nat
   listed : Nat
   again : String
+
+/-- The errors logged so far. -/
+def errors : CommandElabM Nat := return ((← get).messages.toList.filter (·.severity == .error)).length
 
 /-- `cmd` in this state, interrupted after `ms` milliseconds if that is given. -/
 def once (cmd : Syntax) (guarded : Bool) (ms? : Option Nat) (expected : Undisturbed) : CommandElabM Seen := scratch do
@@ -47,16 +50,18 @@ def once (cmd : Syntax) (guarded : Bool) (ms? : Option Nat) (expected : Undistur
   let t ← IO.CancelToken.new
   let x : CommandElabM Unit := withReader ({ · with cancelTk? := some t }) (elabCommand cmd)
   if let some ms := ms? then discard <| IO.asTask (prio := .dedicated) (do IO.sleep ms.toUInt32; t.set)
-  let start ← IO.monoMsNow
+  let start ← IO.monoNanosNow
   let o ← caught (if guarded then isolated x else x)
-  let took := (← IO.monoMsNow) - start
+  let took := ((← IO.monoNanosNow) - start) / 1000
   let how := match o with | .ok () => "finished" | .error e => if e.isInterrupt then "interrupted" else "other"
   let (ds, es) := gained before (← exported)
   let env ← getEnv
   let listed := (expected.names.filter fun n => (env.find? n).isSome && (env.toKernelEnv.find? n).isNone).length
-  if how != "finished" then discard <| caught (elabCommand cmd)
+  let logged ← errors
+  let retry ← if how != "finished" then caught (elabCommand cmd) else pure (.ok ())
+  let failed := retry matches .error _ || (← errors) > logged
   let now ← print
-  let again := if now == expected.after then "same" else if now.1 == expected.after.1 then "counters" else "else"
+  let again := if failed then "fails" else if now == expected.after then "same" else if now.1 == expected.after.1 then "counters" else "else"
   return ⟨how, took, ds.length, es.length, listed, again⟩
 
 def median (xs : List Nat) : Nat := (xs.mergeSort (· ≤ ·))[xs.length / 2]!
@@ -73,22 +78,25 @@ def study (tag : String) (cmd : Syntax) (moments : Nat) : CommandElabM (Nat × N
     for guarded in (if i % 2 = 0 then [false, true] else [true, false]) do
       let r ← once cmd guarded none expected
       unless r.how == "finished" && r.again == "same" do throwError "{tag}: an undisturbed run differs"
-      if guarded then boxed := r.ms :: boxed else bare := r.ms :: bare
+      if guarded then boxed := r.us :: boxed else bare := r.us :: bare
   let (a, b) := (median bare, median boxed)
   IO.println s!"time\t{tag}\t{a}\t{b}"
   let mut bad := 0
+  if b * 100 ≥ a * 105 then
+    IO.println s!"cost\t{tag}\tthe boundary costs 5% or more"
+    bad := bad + 1
   let mut stays := 0
   for i in [0:moments] do
-    let ms := a * (i + 1) / (moments + 1)
+    let ms := a * (i + 1) / (moments + 1) / 1000
     for guarded in [false, true] do
       let r ← once cmd guarded (some ms) expected
-      IO.println s!"run\t{tag}\t{if guarded then "isolated" else "bare"}\t{ms}\t{r.how}\t{r.ms}\t{r.names}\t{r.records}\t{r.listed}\t{r.again}"
+      IO.println s!"run\t{tag}\t{if guarded then "isolated" else "bare"}\t{ms}\t{r.how}\t{r.us}\t{r.names}\t{r.records}\t{r.listed}\t{r.again}"
       if r.how == "interrupted" && r.names + r.records + r.listed > 0 && !guarded then stays := stays + 1
       if guarded && (r.how == "other" || r.again != "same" || (r.how == "interrupted" && r.names + r.records + r.listed > 0)) then bad := bad + 1
       if r.how == "other" then bad := bad + 1
-  let errors := (← get).messages.hasErrors
+  let logged ← errors
   elabCommand cmd
-  if (← get).messages.hasErrors && !errors then throwError "{tag}: the command fails"
+  if (← errors) > logged then throwError "{tag}: the command fails"
   return (bad, stays)
 
 /-- `#study n in cmd*`: every command in turn, interrupted at `n` moments. -/
