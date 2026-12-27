@@ -1,0 +1,5 @@
+clients/CA25R/Rank.agda
+clients/CA25R/Decide.agda
+clients/CA25R/Window.agda
+clients/CA25R/Exact.agda
+clients/CA25R/Controls.agda

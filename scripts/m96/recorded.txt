@@ -1,0 +1,9 @@
+requests, digits, answers | limit: answers kept by bound, precise, before, tables
+finder, 16, 424 | 32: 383 402 424 424, 64: 424 424 424 424, 128: 424 424 424 424, 256: 424 424 424 424 | bound too long by 0, 1, 2 digits: 120 184 120; products at twice the tables, or one digit less: 0
+finder, 32, 426 | 32: 112 113 112 114, 64: 426 426 426 426, 128: 426 426 426 426, 256: 426 426 426 426 | bound too long by 0, 1, 2 digits: 142 174 110; products at twice the tables, or one digit less: 0
+finder, 64, 417 | 32: 0 0 0 0, 64: 98 99 98 100, 128: 417 417 417 417, 256: 417 417 417 417 | bound too long by 0, 1, 2 digits: 119 192 106; products at twice the tables, or one digit less: 0
+finder, 128, 437 | 32: 0 0 0 0, 64: 0 0 0 0, 128: 93 99 93 101, 256: 437 437 437 437 | bound too long by 0, 1, 2 digits: 122 203 112; products at twice the tables, or one digit less: 0
+method, 3, 500 | 32: 500 500 500 500, 64: 500 500 500 500, 128: 500 500 500 500, 256: 500 500 500 500 | bound too long by 0, 1, 2 digits: 138 245 117; products at twice the tables, or one digit less: 18
+method, 16, 500 | 32: 96 171 96 188, 64: 278 308 432 480, 128: 491 493 500 500, 256: 500 500 500 500 | bound too long by 0, 1, 2 digits: 155 256 89; products at twice the tables, or one digit less: 16
+method, 32, 500 | 32: 61 61 61 61, 64: 74 165 75 172, 128: 260 293 422 464, 256: 491 493 500 500 | bound too long by 0, 1, 2 digits: 146 255 99; products at twice the tables, or one digit less: 16
+method, 64, 500 | 32: 0 0 0 0, 64: 75 75 75 75, 128: 90 149 90 161, 256: 247 287 418 462 | bound too long by 0, 1, 2 digits: 162 249 89; products at twice the tables, or one digit less: 22

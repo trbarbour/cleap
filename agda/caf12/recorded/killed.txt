@@ -1,0 +1,15 @@
+run 1 of CA12F.Programs, 99850 MB: it was killed
+run 2 of CA12F.Programs, 399850 MB: accepted
+run 1 of CA13F.Mistaken, 99850 MB: it was killed
+run 2 of CA13F.Mistaken, 399850 MB: accepted
+run 1 of CA16E.Programs, 99850 MB: it was killed
+run 2 of CA16E.Programs, 399850 MB: accepted
+run 1 of CA16E.Rotated, 99850 MB: it was killed
+run 2 of CA16E.Rotated, 399850 MB: accepted
+run 1 of Coverage, 99850 MB: it was killed
+run 2 of Coverage, 399850 MB: accepted
+run 1 of Link.Alike, 99850 MB: it was killed
+run 2 of Link.Alike, 399850 MB: accepted
+run 1 of Link.OneWay, 99850 MB: it was killed
+run 2 of Link.OneWay, 399850 MB: accepted
+40 modules, 4500 MB from the kernel: 7 of 47 runs killed, 40 modules accepted, 461 s

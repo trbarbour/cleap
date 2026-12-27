@@ -1,0 +1,4 @@
+# Step REP76 (doc/TASK-LEAN-AFTER-867.md): a generated proof that a query agrees with its source, an experiment.
+Cleap/Bridge/REP76Agree.lean
+Cleap/Bridge/REP76Text.lean
+Cleap/Tests/REP76Client.lean
