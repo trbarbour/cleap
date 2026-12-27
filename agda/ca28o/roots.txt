@@ -1,0 +1,8 @@
+clients/CA28O/Preset.agda
+clients/CA28O/Way.agda
+clients/CA28O/Use.agda
+clients/CA28O/PresetRight.agda
+clients/CA28O/Right.agda
+clients/CA28O/Chains.agda
+clients/CA28O/ChainsRight.agda
+clients/CA28O/Controls.agda

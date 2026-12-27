@@ -2,9 +2,9 @@
 
 25 December 2026 UTC · [Coordinator instructions](../CLAUDE.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md)
 
-**Latest Lean dispatch after #1017** · [Review](REVIEW-LEAN-AFTER-1017.md) · [Twelve briefs](TASK-LEAN-AFTER-1017.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-1017)
+**Latest Lean dispatch after #1033** · [Review](REVIEW-LEAN-AFTER-1033.md) · [Eighteen briefs](TASK-LEAN-AFTER-1033.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-1033)
 
-M127–130 and REP104–107 can start on #1021. M131–133 and REP108 wait for named landings. Preserve the [unfinished assignments](TASK-LEAN-AFTER-976.md#dispatch) and check local owners.
+LU3, M134–142 and REP109–116 start independently on #1143. This replaces earlier Lean start lists. Preserve local owners and the pending M128A change.
 
 Keep one repository and one coordinator. Develop and review work in parallel. When authorised to merge, use one integrator for `main`. A research question in one stream should hold up another only when its answer is a real dependency.
 
