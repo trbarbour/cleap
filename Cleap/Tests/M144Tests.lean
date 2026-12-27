@@ -163,19 +163,19 @@ def outcomes (e : Term) (lim : M92Joint.Limits) (stages : List Stage) (under : M
 /--
 info: request
   interrupt: interrupted
-  beats: both: the fast way used up its share of Lean's heartbeat limit, while the request was read | Lean's heartbeat limit (200000), while the names of the unknowns were read, without cuts
+  beats: both: the fast way used up its share of Lean's heartbeat limit, while the request was read | Lean's heartbeat limit (200000), while a proof was looked for that its inputs are defined, without cuts
   depth: the table's reply, since the fast way met Lean's recursion depth limit
   other: thrown: a fault
 ---
 info: search
   interrupt: interrupted
-  beats: both: the fast way used up its share of Lean's heartbeat limit, while the search ran | Lean's heartbeat limit (200000), while its search round was read, without cuts
+  beats: both: the fast way used up its share of Lean's heartbeat limit, while the search ran | Lean's heartbeat limit (200000), while a proof was looked for that its inputs are defined, without cuts
   depth: the table's reply, since the fast way met Lean's recursion depth limit
   other: thrown: a fault
 ---
 info: check
   interrupt: interrupted
-  beats: both: the fast way used up its share of Lean's heartbeat limit, while what the search found was checked | Lean's heartbeat limit (200000), while its search round was read, without cuts
+  beats: both: the fast way used up its share of Lean's heartbeat limit, while what the search found was checked | Lean's heartbeat limit (200000), while a proof was looked for that its inputs are defined, without cuts
   depth: the table's reply, since the fast way met Lean's recursion depth limit
   other: thrown: a fault
 -/
@@ -185,9 +185,15 @@ run_elab do outcomes (← `(nested.replyAny (Request.any nested.input) runN)) Ne
 /-! The table, after a search that stopped. -/
 
 /--
+info: settle
+  interrupt: interrupted
+  beats: both: the fast search reached one of its own limits (the number of rounds) | Lean's heartbeat limit (200000), while a proof was looked for that its inputs are defined, without cuts
+  depth: the table's reply, since the fast search reached one of its own limits
+  other: thrown: a fault
+---
 info: names
   interrupt: interrupted
-  beats: both: the fast search reached one of its own limits (the number of rounds) | Lean's heartbeat limit (200000), while its search round was read, without cuts
+  beats: both: the fast search reached one of its own limits (the number of rounds) | Lean's heartbeat limit (200000), while the names of the unknowns were read, without cuts
   depth: both: the fast search reached one of its own limits (the number of rounds) | Lean's recursion depth limit (16384), while the names of the unknowns were read, without cuts
   other: thrown: a fault
 ---
@@ -210,7 +216,19 @@ info: evidence
   other: thrown: a fault
 -/
 #guard_msgs in
-run_elab do outcomes (← `(odd.replyAny (Request.any odd.input) runO)) idle [.names, .round, .reply, .evidence]
+run_elab do outcomes (← `(odd.replyAny (Request.any odd.input) runO)) idle [.settle, .names, .round, .reply, .evidence]
+
+/-! The command goes on without what `seek` looks for if that stops, and then reads the whole record. If the heartbeats are gone, this can't end well, and the stage that used them up is named. -/
+
+/--
+info: seek
+  interrupt: interrupted
+  beats: both: the fast search reached one of its own limits (the number of rounds) | Lean's heartbeat limit (200000), while a rule left out was looked for, with cuts
+  depth: the table's reply, since the fast search reached one of its own limits
+  other: thrown: a fault
+-/
+#guard_msgs in
+run_elab do outcomes (← `(strip.replyAny (Request.any strip.input) runS)) idle [.seek]
 
 /-! ## The kernel's own limit
 

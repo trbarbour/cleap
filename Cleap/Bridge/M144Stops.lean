@@ -28,7 +28,7 @@ open Cleap.Bridge.M135Miss (Barrier)
 /-- The parts of the work, in their order. The first three are the fast way, the others the table's. -/
 inductive Stage where
   | request | search | check
-  | names | round | reply | evidence | whole | confirm
+  | settle | names | round | reply | seek | evidence | whole | confirm
   deriving DecidableEq, Repr
 
 /-- What was going on, after "while". -/
@@ -36,9 +36,11 @@ def Stage.text : Stage → String
   | .request => "the request was read"
   | .search => "the search ran"
   | .check => "what the search found was checked"
+  | .settle => "a proof was looked for that its inputs are defined"
   | .names => "the names of the unknowns were read"
   | .round => "its search round was read"
   | .reply => "its reply was read"
+  | .seek => "a rule left out was looked for"
   | .evidence => "the parts of its reply were checked"
   | .whole => "its reply was read with the rules beside the table"
   | .confirm => "the kernel checked its reply"
@@ -148,6 +150,12 @@ def within {α ε : Type} (stop : Resource → MetaM ε) (x : MetaM α) : Except
     | some r => return .error (← stop r)
     | none => throw e
 
+/-- `x`, or `none` where a limit of Lean's stopped it. This is for the parts that the command can do without. Any other error, and an interruption, is thrown on. -/
+def orNone {α : Type} (x : MetaM (Option α)) : MetaM (Option α) := do
+  match ← (within pure x).run with
+  | .ok y => return y
+  | .error _ => return none
+
 /-- With the value that it has here. -/
 def Limit.of : Resource → CoreM Limit
   | .heartbeats => return .heartbeats ((← readThe Core.Context).maxHeartbeats / 1000)
@@ -156,12 +164,12 @@ def Limit.of : Resource → CoreM Limit
 /-- Called at the start of each stage. -/
 abbrev Watch := Stage → MetaM Unit
 
-/-! ## The fast way -/
-
 /-- Whether the heartbeats are used up already. A pure computation isn't stopped by them, and the next part of the work then is. -/
 def over : CoreM Bool := do
   let c ← readThe Core.Context
   return c.maxHeartbeats != 0 && (← IO.getNumHeartbeats) - c.initHeartbeats > c.maxHeartbeats
+
+/-! ## The fast way -/
 
 /-- **`NegFind.direct`, with the stage of each end.** -/
 def direct (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM Direct := do
@@ -215,10 +223,20 @@ def kernelLimit? : Kernel.Exception → Option M128Verdict.Limit
   | .excessiveMemory => some .memory
   | _ => none
 
-/-- **`Asked.record` after the names, with the stage of each stop.** The first parts of the reply are read one after the other, as `normal` does, so the cuts are known before the answer is. -/
-def table (watch : Watch) (a : Asked) (settled : Option (Expr × Expr)) : ExceptT Stopped MetaM (List String × Record) := do
-  let stage {α : Type} (s : Stage) (cuts : Option (List KicsLean.Graph.CutEvent)) (x : MetaM α) : ExceptT Stopped MetaM α :=
-    within (fun r => return ⟨s, ← Limit.of r, cuts⟩) (do watch s; x)
+/-- The table's work. The state is **the stage that used up the heartbeats**, once one has: a later stage may be the one in which Lean notices it. -/
+abbrev TableM : Type → Type := StateT (Option Stage) (ExceptT Stopped MetaM)
+
+/-- `x` as this stage. -/
+def TableM.stage {α : Type} (s : Stage) (cuts : Option (List KicsLean.Graph.CutEvent)) (x : MetaM α) : TableM α := fun late => do
+  let y ← within (fun r => return ⟨if r = .heartbeats then late.getD s else s, ← Limit.of r, cuts⟩) x
+  return (y, late <|> if ← over then some s else none)
+
+/-- **`Asked.record` after the names, with the stage of each stop.** The first parts of the reply are read one after the other, as `normal` does, so the cuts are known before the answer is.
+Two parts may stop and the command goes on without them, `settle` and `seek`. So does this. -/
+def table (watch : Watch) (a : Asked) : TableM (List String × Record) := do
+  let stage {α : Type} (s : Stage) (cuts : Option (List KicsLean.Graph.CutEvent)) (x : MetaM α) : TableM α := .stage s cuts (do watch s; x)
+  let optional {α : Type} (s : Stage) (cuts : Option (List KicsLean.Graph.CutEvent)) (x : MetaM (Option α)) : TableM (Option α) := .stage s cuts (orNone (do watch s; x))
+  let settled ← optional .settle none do if let some s ← a.settle? then return some s else M115Parts.mix? a
   let ops ← stage .names none (operandNames a.type.getAppArgs)
   let reduced (x : Expr) : MetaM Expr := do
     try withTransparency .all (normal readDepth x) catch x => throwError m!"{showCmd}: the reply does not reduce to data: {x.toMessageData}"
@@ -247,8 +265,9 @@ def table (watch : Watch) (a : Asked) (settled : Option (Expr × Expr)) : Except
     let rest ← (core.getAppArgs.extract (core.getAppNumArgs - 3) core.getAppNumArgs).mapM reduced
     let lit := mkAppN core.getAppFn (head ++ lits ++ rest)
     return (lit, ← decode lit)
+  let left ← if r.looks then optional .seek cuts (NegShow.seek a) else pure (some (.fractions []))
   let accepted ← stage .evidence cuts do
-    let some w ← if r.looks then tryCatchRuntimeEx (NegShow.seek a) fun _ => pure none else pure (some (.fractions [])) | return false
+    let some w := left | return false
     return (← confirms (← about (← NegShow.evidenceClaim a shown lit w))) matches .ok _
   if accepted then return (ops, r)
   let (lit, r) ← stage .whole cuts do
@@ -267,9 +286,8 @@ def after (watch : Watch) (a : Asked) (ended : Except First Direct) : MetaM Repl
   match ended with
   | .ok d => return .done (.direct d)
   | .error first =>
-    let settled ← tryCatchRuntimeEx (do if let some s ← a.settle? then return some s else M115Parts.mix? a) fun _ => return none
-    match ← (table watch a settled).run with
-    | .ok (ops, r) => return .done (.table first.why ops r)
+    match ← ((table watch a).run none).run with
+    | .ok ((ops, r), _) => return .done (.table first.why ops r)
     | .error s => return .both first s
 
 /-- **`NegFind.reply`, and both stops where the table stops too.** -/

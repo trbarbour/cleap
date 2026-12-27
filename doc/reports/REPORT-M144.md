@@ -29,7 +29,8 @@ Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 - **Only limits are caught:** Lean's heartbeats and recursion depth, and in the kernel depth, heartbeats and memory. They are recognised by constructor or tag, never by text. An interruption and any other error are thrown on.
 - **The cuts are read before the answer.** Today's command reads the parts of the table's record in this order already. The version keeps the first parts when a later one stops. The kernel hasn't checked them, and the message says so.
 - **The message is a pure function of the data**, so it needs none of the heartbeats that just ran out. It is still an error of Lean's kind (`Exception.isRuntime`), as today.
-- **Heartbeats of the search are counted to the search.** Lean notices them only in the next stage, because the search is one pure computation (step M135B).
+- **Heartbeats of the search are counted to the search.** Lean notices them only in the next stage, because the search is one pure computation (step M135B). The table's stages do the same: the stage named is the one after which the heartbeats were gone.
+- **Two parts of the table's work are optional**, the proof that the inputs are defined and the search for a rule left out. The command goes on without them if a limit stops them, and so does this. If the heartbeats are gone, a later part stops, and the message names the optional one (found by Codex in the review).
 
 ## 3. The measurement
 
@@ -73,14 +74,14 @@ The `thick` requests stop at the same limit in both commands, so they do the sam
 
 ## 4. The awkward cases
 
-All in `M144Tests`, by making the trouble at the start of each of the nine stages:
+All in `M144Tests`, by making the trouble at the start of each of the eleven stages:
 
 | Trouble | What happens |
 | --- | --- |
 | An interruption | Thrown on, in each stage |
 | An error that is no limit | Thrown on unchanged, in each stage |
 | The heartbeats or the depth run out in the fast way | A reason to ask the table |
-| The same in the table | Both reasons, with the cuts from the stage on in which they are known |
+| The same in the table | Both reasons, with the cuts from the stage on in which they are known. If the depth runs out in one of the two optional parts, the reply comes without it, as today |
 | The kernel rejects what the search found, and the table stops | Both are said |
 | The kernel stops in both checks | Both are said, and none is called a refusal |
 | Nothing of the limit is left when the message is made | The message is complete |
@@ -95,7 +96,8 @@ Neither happened in the 870 measured commands. The version has both put right fo
 ## 5. What this doesn't show
 
 - In all 72 double stops the table stopped at Lean's heartbeats. The recursion depth and the kernel's limits as the second stop are only tested, not met in a measured request.
-- The stage is the one in which Lean noticed the limit. A stage that checks nothing can pass it on to the next one.
+- If the fast way has used up the whole limit and not only its share, the table stops in its first stage.
+- An error in an optional part that is no limit is thrown on. Today's command drops it. No measured request had one.
 - Whether the longer message helps users wasn't asked.
 - A limit that is reached before the fast way begins, while the request itself is elaborated, still gives Lean's message alone.
 - First unmet obligation: a proof that every request ends with a reply, both reasons, or an error that isn't a limit. The stages are tested one by one.
@@ -106,7 +108,7 @@ Neither happened in the 870 measured commands. The version has both put right fo
 
 **The scripts need main 087b1f36** (commit 923da8a7 of this change): they use step M135B's `Probe.lean`, which reads a field that step LU4 has since replaced.
 
-**After step LU4**, which changed how `#logic_neg_find` reads its request, `direct` and `after` follow the command again. With step M135B's program adapted for the occasion, each of the 281 pairs of request and limit ran once more with both commands. All 562 have the same bytes as in `texts.json`: again 209 complete replies and 72 double stops. The times weren't measured again.
+**After step LU4**, which changed how `#logic_neg_find` reads its request, `direct` and `after` follow the command again. With step M135B's program adapted for the occasion, each of the 281 pairs of request and limit ran once more with both commands, and with this one again after the last repair of the stages. Every reply has the same bytes as in `texts.json`: again 209 complete replies and 72 double stops. The times weren't measured again.
 
 ## 7. Checks
 
