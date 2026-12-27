@@ -1,0 +1,3 @@
+# Step REP107 (doc/TASK-LEAN-AFTER-1017.md): failures that stay failures, an experiment.
+Cleap/Bridge/REP107Fail.lean
+Cleap/Tests/REP107Client.lean
