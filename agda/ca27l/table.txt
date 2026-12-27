@@ -1,0 +1,11 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors, Linux 6.18.44-fc-v5705; limits 60 s, heap 4g; one warm-up, then 7 rounds; GHC's flags: Agda's own and -rtsopts
+measured: 8 requests, 7 times each, every output compared; none stopped or skipped
+ms, collections included, median (range)
+client | 1,001 rows, 2 limits | 1,001 rows, 20 limits | 200,001 rows, 2 limits | 200,001 rows, 20 limits
+**insertions** | 0.0897 (0.0716-0.1049) | 0.0993 (0.0819-0.1100) | 64.7 (57.8-81.7) | 58.5 (55.8-66.3)
+the whole list each time | 0.0707 (0.0614-0.0991) | 0.44 (0.41-0.64) | 55.9 (52.8-74.9) | 551 (541-790)
+allocated MB
+client | 1,001 rows, 2 limits | 1,001 rows, 20 limits | 200,001 rows, 2 limits | 200,001 rows, 20 limits
+**insertions** | 0.28 (0.28-0.28) | 0.31 (0.31-0.31) | 56.2 (56.2-56.2) | 56.2 (56.2-56.2)
+the whole list each time | 0.23 (0.23-0.23) | 3.27 (3.27-3.27) | 45.0 (45.0-45.0) | 679 (679-679)
+start of a process, ms: 0.29 (0.20-0.56)
