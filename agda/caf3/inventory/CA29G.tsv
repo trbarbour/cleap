@@ -1,0 +1,9 @@
+# Step CA29G. ../gate.py explains the kinds.
+driver	ca29g/Main.agda	--cubical-compatible	CA29G.Program as a program; what ca29g/run.py compares, counts and times
+library	ca29g/ca29g.agda-lib	name: cleap-agda-ca29g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA29G/Route.agda	--safe --cubical-compatible
+support-root	clients/CA29G/Program.agda	--safe --cubical-compatible	the reader of requests and the printed answers; the verified core doesn't import it
+refused	test/refused/CA29G/Forgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29G/Free.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
