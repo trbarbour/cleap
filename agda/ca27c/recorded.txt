@@ -1,0 +1,19 @@
+searches with a solver / calls of the search / constraints looked at / calls of the ordinary search
+query | budgets | told by each | the smaller | the larger | smaller, then larger | larger, then smaller | one search with both | always both | the larger, settled
+both tell, cut | 1, 8 | cc | 1 / 1318 / 478 / 0 | 1 / 403 / 362 / 0 | 1 / 1318 / 478 / 0 | 1 / 403 / 362 / 0 | 1 / 403 / 362 / 0 | 2 / 1721 / 840 / 0 | 1 / 403 / 362 / 0
+both tell, exhausted | 1, 8 | ee | 1 / 1349 / 533 / 0 | 1 / 423 / 404 / 0 | 1 / 1349 / 533 / 0 | 1 / 423 / 404 / 0 | 1 / 423 / 404 / 0 | 2 / 1772 / 937 / 0 | 1 / 423 / 404 / 0
+only the smaller tells | 1, 4 | eu | 1 / 12229 / 2623 / 0 | 1 / 842 / 1468 / 0 | 1 / 12229 / 2623 / 0 | 2 / 13071 / 4091 / 0 | 1 / 576 / 1128 / 0 | 2 / 13071 / 4091 / 0 | 1 / 842 / 1468 / 10596
+neither tells | 1, 8 | uu | 1 / 11 / 11 / 0 | 1 / 9 / 8 / 0 | 2 / 20 / 19 / 0 | 2 / 20 / 19 / 0 | 1 / 9 / 8 / 0 | 2 / 20 / 19 / 0 | 1 / 9 / 8 / 7187
+one draw, repeated keys | 1, 32 | ee | 1 / 1904 / 121 / 0 | 1 / 1027 / 324 / 0 | 1 / 1904 / 121 / 0 | 1 / 1027 / 324 / 0 | 1 / 1027 / 324 / 0 | 2 / 2931 / 445 / 0 | 1 / 1027 / 324 / 0
+a budget of zero | 0, 8 | ee | 1 / 12241 / 0 / 0 | 1 / 423 / 404 / 0 | 1 / 12241 / 0 / 0 | 1 / 423 / 404 / 0 | 1 / 423 / 404 / 0 | 2 / 12664 / 404 / 0 | 1 / 423 / 404 / 0
+
+compared: 156240 requests, 7 ways for each of 22320 choices of query, budgets and fuel; 7 malformed requests refused
+two different budgets: 14880; a larger one that knows or visits more: 0
+  both tell: 11556
+  only the smaller tells: 1524
+  neither tells: 1800
+  larger first visits fewer nodes than the smaller alone: 5396
+  larger first visits more nodes than the smaller alone: 1491
+  one search with both budgets is silent although the larger tells: 3
+  the larger looks at fewer constraints: 2065
+  the larger looks at more constraints: 7025
