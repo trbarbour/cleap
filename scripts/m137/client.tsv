@@ -1,0 +1,1080 @@
+0	Bridge.M2Client.between(3, 1) any	asked	asked	same	577	9262	7933	11777	10028	18361	17816	4003	read
+0	Bridge.M2Client.between(3, 1) 2	asked	asked	same	653	13963	11348	19294	19553	26074	24428	3696	read
+0	Bridge.M2Client.between(1, 3) 4	asked	asked	same	426	14156	11397	20871	19713	22123	23844	3423	read
+0	Bridge.M2Client.between(1, 3) any	asked	asked	same	325	9791	8188	11221	10409	18127	18342	3037	read
+0	Bridge.A4Tests.par2(3) any	asked	asked	same	318	8774	7578	8146	7685	16085	17663	2454	read
+0	Bridge.A4Tests.par2(3) 3	asked	asked	same	569	15315	12497	19076	17826	21445	23703	2920	read
+0	Bridge.A4Tests.cs(0) any	refused	term	-	276	7181	5317	0	0	7181	5317	1027	read
+0	Bridge.A4Tests.cs(1) any	refused	term	-	274	7637	5566	0	0	7637	5566	984	read
+0	Bridge.A4Tests.three(0) any	asked	asked	same	267	9815	9170	11093	10808	18989	19446	2959	read
+0	Bridge.A4Tests.threeH(0) any	asked	asked	same	270	9842	9097	11094	11090	20056	19797	2679	read
+0	Bridge.A4Tests.twoRows(0) any	asked	asked	same	350	9107	8380	9895	9391	17262	17688	2878	read
+0	Bridge.A5Tests.threeRows(0) any	asked	asked	same	328	11243	9257	11081	10264	20173	19877	3198	read
+0	Bridge.A5Tests.twoSat(0) any	asked	asked	same	277	9322	8632	9491	10665	17490	17598	2623	read
+0	Bridge.A5Tests.cutFull(0) any	asked	asked	same	322	9285	8686	10027	9358	17510	17689	2630	read
+0	Bridge.A5Tests.cutLess(0) any	asked	asked	same	315	9252	8686	9961	9337	17293	17771	2596	read
+0	Bridge.A5Tests.badHint(0) any	asked	asked	same	285	12701	13752	12753	11020	19788	19853	2869	read
+0	Bridge.M13Client.round3() any	asked	asked	same	303	13961	13591	15806	16599	45251	46027	2753	read
+0	Bridge.M13Client.pinned() 1	asked	asked	same	687	22247	21050	32969	29266	29983	33896	4722	read
+0	Bridge.M9Client.part(64, 100, 100) any	asked	asked	same	282	25290	15221	34026	18005	55086	29673	4666	read
+0	Bridge.M9Client.part(100, 10, 200) any	asked	asked	same	617	38106	13473	45306	17421	74639	30292	4759	read
+0	Bridge.M9Client.part(100, 200, 10) any	asked	asked	same	315	34708	13392	45062	16744	70319	29631	4560	read
+0	Bridge.M9Client.part(100, 60, 60) any	asked	asked	same	288	24095	13099	29616	15638	48548	29339	4338	read
+0	Bridge.M9Client.part(1000, 499, 499) any	asked	asked	same	323	118780	14083	159665	16552	240818	29039	4479	read
+0	Bridge.M9Client.part(100, 10, 10) any	asked	asked	same	318	23712	13166	28753	15410	47535	28721	4313	read
+0	Bridge.M10Client.grow() any	asked	asked	same	309	12796	11658	11447	10820	23771	23351	1978	read
+0	Bridge.M10Client.later(1) any	asked	asked	same	469	14675	13179	16200	18531	31500	31331	3508	read
+0	Bridge.M9Client.under(100, 200) 60	asked	asked	same	550	45030	16950	58347	31426	78354	42165	5592	read
+0	Bridge.M9Client.under(100, 200) 49	asked	asked	same	523	42923	16828	57242	32751	79360	41092	4791	read
+0	Bridge.M11Client.doubled(5) any	asked	asked	same	314	13938	12256	16801	11746	23944	23026	2992	read
+0	Bridge.M11Client.doubled(4) any	asked	asked	same	320	13187	11562	13128	11960	23956	23010	2996	read
+0	Bridge.M11Client.three(3, 1) any	asked	asked	same	317	15943	14517	19752	18307	33208	32865	4651	read
+0	Bridge.M11Client.three(4, 1) any	asked	asked	same	350	16099	15503	21801	18149	34141	33402	4690	read
+0	Bridge.M11Client.three(100, 40) any	asked	asked	same	274	25598	15405	33754	19337	55038	33597	4711	read
+0	Bridge.M11Client.three(3, 1) 2	refused	term	-	436	23567	19810	0	0	23567	19810	2704	read
+0	Bridge.M10Client.later(0) any	asked	asked	same	293	14225	15607	17677	14661	27545	28020	3406	read
+0	Bridge.M12Client.crowded(30) 1	refused	term	-	458	31584	25300	0	0	31584	25300	4157	read
+0	Bridge.M11Client.three(100, 40) 80	refused	term	-	525	41090	19819	0	0	41090	19819	2631	read
+0	Bridge.M12Client.crowded(30) any	asked	asked	same	293	20393	16490	28370	23640	46935	40494	5727	read
+0	Bridge.M11Client.three(100, 33) any	asked	asked	same	310	25578	14621	32463	18905	58162	34076	4688	read
+0	Bridge.M12Client.gap() any	asked	asked	same	334	14069	13088	14705	13527	37767	26275	2516	read
+0	Bridge.M12Client.gapSum() any	asked	asked	same	289	14631	12975	15135	13768	26618	26139	2545	read
+0	Bridge.M13Client.round3H() any	asked	asked	same	278	14353	13467	16065	15314	28328	28599	2717	read
+0	Bridge.M13Client.control() any	asked	asked	same	310	16143	15043	19357	18661	33976	39898	3070	read
+0	Bridge.M13Client.halves() any	asked	asked	same	343	16802	15581	22893	22335	38986	41923	4436	read
+0	Bridge.M13Client.pinned() 0	asked	asked	same	496	18598	16908	30663	26480	30981	43701	3193	read
+0	Bridge.M15Client.pinnedCap() 5	asked	asked	same	484	20262	18328	29916	30262	34309	37773	3171	read
+0	Bridge.M15Client.pinnedOff() 1	asked	asked	same	462	19907	16549	26931	26401	31227	34293	3284	read
+0	Bridge.M15Client.chased() 1	asked	asked	same	469	16837	15019	23533	22847	28449	31558	2455	read
+0	Bridge.M15Client.pinned2() 1	asked	asked	same	528	20718	17375	29096	29287	31197	37345	2979	read
+0	Bridge.M15Client.pinnedBy(1) 1	asked	asked	same	447	20107	19668	28649	28469	34630	39666	4084	read
+0	Bridge.M15Client.pinnedBy(2) 1	asked	asked	same	433	19203	17643	30895	33763	38580	40182	3990	read
+0	Bridge.M15Client.pinnedSum() 1	refused	term	-	453	24174	21953	0	0	24174	21953	2624	read
+0	Bridge.M13Client.round3H() 5	refused	term	-	460	24471	23578	0	0	24471	23578	2140	read
+0	Bridge.M16Client.rounded() any	asked	asked	same	324	12768	11691	18166	17193	28345	26926	2769	read
+0	Bridge.M1Client.bounded(2) any	refused	notAlone	-	278	230	122	0	0	230	122	250	read
+0	Bridge.M1Client.bounded(2) 4	asked	asked	same	386	13629	11624	19038	17995	21638	24578	2762	read
+0	Bridge.M1Client.bounded(4) any	asked	asked	same	434	9472	11552	10439	10597	18236	16600	3151	read
+0	Bridge.M1Client.bounded(3) 2	asked	asked	same	444	13660	13640	18432	18672	23973	22807	2700	read
+0	Bridge.M1Client.bounded(3) 4	asked	asked	same	433	13650	11312	20032	22054	28104	22901	2757	read
+0	Bridge.M1Tests.nb(4) 4	asked	asked	same	426	13845	11905	18824	21470	21638	22856	2639	read
+0	Bridge.M21Client.priced(2, 3) 3	asked	asked	same	465	19048	16245	30731	30078	36029	40149	4935	read
+0	Bridge.M25Client.halves(7) 0	asked	asked	same	595	18789	18591	28586	25959	31115	32930	5392	read
+0	Bridge.M2Client.between(1, 3) 0	asked	asked	same	441	13608	11616	19501	19837	22210	24248	3460	read
+0	Bridge.M2Client.between(2, 2) any	asked	asked	same	280	9134	8130	11091	10084	17791	17829	2940	read
+0	Bridge.M2Client.between(2, 2) 1	asked	asked	same	428	13027	11411	20157	18967	21807	24920	3124	read
+0	Bridge.M2Client.between(2, 2) 3	asked	asked	same	400	13373	11605	19528	19828	22131	23976	3690	read
+0	Bridge.M2Client.between'(3, 1) any	asked	asked	same	269	8985	8084	10965	10152	18270	17986	3208	read
+0	Bridge.M2Client.between'(1, 3) 4	asked	asked	same	403	13829	11700	20433	19457	23242	24400	3601	read
+0	Bridge.M2Client.between'(2, 2) 1	asked	asked	same	436	13307	11570	19166	19512	21958	23912	3404	read
+0	Bridge.M3Client.shifted(0, 3) any	asked	asked	same	307	12541	9666	13101	10827	19662	20378	4357	read
+0	Bridge.M3Client.shifted(0, 3) 0	asked	asked	same	443	15243	13068	22467	21062	26037	25923	3276	read
+0	Bridge.M3Client.shifted(1, 3) any	asked	asked	same	348	10510	10822	11482	10934	19742	22261	3211	read
+0	Bridge.M3Client.shifted(1, 3) 5	asked	asked	same	405	16157	16065	21563	20575	24425	25994	3745	read
+0	Bridge.M3Client.shifted(3, 1) any	asked	asked	same	276	10403	10440	11444	10789	19772	27731	3065	read
+0	Bridge.M3Client.shifted(2, 2) any	asked	asked	same	369	15375	12554	11572	10713	19995	19402	4297	read
+0	Bridge.M3Client.shifted(3, 1) 2	asked	asked	same	413	15450	12775	20642	20290	23087	25224	3547	read
+0	Bridge.M3Client.shifted'(1, 3) any	asked	asked	same	306	10206	9287	11501	10405	19287	19422	3312	read
+0	Bridge.M3Client.shifted'(0, 3) 0	asked	asked	same	404	14502	12731	20861	23060	23464	26449	3689	read
+0	Bridge.M3Client.shifted'(1, 3) 5	asked	asked	same	466	16175	12631	22820	21072	24051	26218	3777	read
+0	Bridge.M3Client.shifted'(3, 1) any	asked	asked	same	301	10861	9416	11273	10297	24553	19741	3287	read
+0	Bridge.M3Client.shifted(2, 2) 2	asked	asked	same	488	16247	13400	22149	22222	25251	25506	3190	read
+0	Bridge.M3Client.shifted(2, 2) 4	asked	asked	same	412	14448	12631	22202	21905	24289	27153	3279	read
+0	Bridge.M3Client.shifted(0, 3) 5	asked	asked	same	607	16731	13239	23236	23538	26144	26091	3574	read
+0	Bridge.M3Client.shifted(1, 3) 0	asked	asked	same	410	14275	12769	21430	20455	25406	27287	3393	read
+0	Bridge.M3Client.shifted(2, 2) 0	asked	asked	same	474	15323	13863	23451	22448	24386	27284	3311	read
+0	Bridge.M3Client.shifted(2, 2) 5	asked	asked	same	468	15296	18058	26029	20191	23263	25725	3378	read
+0	Bridge.M3Client.shifted(3, 1) 0	asked	asked	same	420	14484	17889	26326	22667	23672	27063	3431	read
+0	Bridge.M3Client.shifted(3, 1) 5	asked	asked	same	458	21461	15985	22067	20444	24374	26941	3453	read
+0	Bridge.M4Client.plusLo(2, 4) any	asked	asked	same	318	12960	13698	15842	15611	24409	36506	3483	read
+0	Bridge.M4Client.plusLo(2, 4) 1	asked	asked	same	431	19214	17025	26075	24669	26995	33229	3662	read
+0	Bridge.M4Client.plusLo(2, 4) 2	asked	asked	same	458	17728	15693	24721	25737	29326	37307	3342	read
+0	Bridge.M4Client.plusLo(2, 4) 7	asked	asked	same	471	24759	16155	24895	24159	27958	28404	4554	read
+0	Bridge.M4Client.plusLo(4, 2) any	asked	asked	same	330	12557	11618	11620	12265	25795	32663	3246	read
+0	Bridge.M4Client.plusLo(2, 4) 4	asked	asked	same	713	19315	15927	23813	25324	32447	38486	4212	read
+0	Bridge.M4Client.plusLo(2, 4) 6	asked	asked	same	436	19249	18099	35031	24959	27880	30355	3737	read
+0	Bridge.M4Client.plusLo(3, 3) any	asked	asked	same	274	12223	11424	13297	10309	23495	21415	3201	read
+0	Bridge.M4Client.plusLo(3, 3) 2	asked	asked	same	406	17991	15583	23648	23611	26253	28224	3482	read
+0	Bridge.M4Client.plusLo(3, 3) 5	asked	asked	same	485	19541	15924	25662	24911	28752	28502	3386	read
+0	Bridge.M4Client.plusLo(3, 3) 7	asked	asked	same	421	17971	15550	24380	23130	28655	28347	3480	read
+0	Bridge.M4Tests.plusLoR(2, 4) 2	asked	asked	same	417	17720	15517	23763	23121	26530	28810	3551	read
+0	Bridge.M4Tests.retLo(2, 4) any	asked	asked	same	309	9324	8329	11647	10632	20107	21230	2999	read
+0	Bridge.M4Tests.retLo(2, 4) 3	asked	asked	same	453	14874	11831	20177	20135	23601	26131	3473	read
+0	Bridge.M4Tests.retLo(2, 4) 2	asked	asked	same	483	14349	12413	21570	20635	23551	26272	3216	read
+0	Bridge.M4Tests.maxLo(2, 4) 1	refused	term	-	480	8464	6225	0	0	8464	6225	1258	read
+0	Bridge.M5Client.sum2(2) any	asked	asked	same	341	13177	11826	12083	10680	22305	21925	3078	read
+0	Bridge.M5Client.sum2(2) 0	refused	term	-	456	19415	19368	0	0	19415	19368	1410	read
+0	Bridge.M5Client.sum2(2) 3	refused	term	-	444	20167	16330	0	0	20167	16330	1385	read
+0	Bridge.M5Client.sum2(2) 4	refused	term	-	426	19645	17062	0	0	19645	17062	1341	read
+0	Bridge.M5Client.sum2(2) 1	refused	term	-	419	20757	17031	0	0	20757	17031	1499	read
+0	Bridge.M5Client.sum2(2) 2	refused	term	-	414	19371	18083	0	0	19371	18083	1406	read
+0	Bridge.M5Client.sum2(2) 5	refused	term	-	467	23513	21489	0	0	23513	21489	1389	read
+0	Bridge.M5Client.sum2(0) any	asked	asked	same	280	13185	11868	11254	10494	21801	21819	2970	read
+0	Bridge.M5Tests.sum2U(2, 3) any	asked	asked	same	256	14702	13697	17395	15782	29241	28903	3990	read
+0	Bridge.M5Tests.sum2U(2, 3) 3	refused	term	-	412	21016	19283	0	0	21016	19283	1990	read
+0	Bridge.M5Tests.sum2U(2, 3) 7	refused	term	-	600	21877	17809	0	0	21877	17809	2976	read
+0	Bridge.M5Tests.sum2U(3, 2) any	asked	asked	same	288	16039	15473	16330	16079	28942	29489	4234	read
+0	Bridge.M5Tests.dbl(2) 3	refused	term	-	404	18131	14653	0	0	18131	14653	1463	read
+0	Bridge.M5Tests.sumSS(2) 1	refused	term	-	453	21101	18921	0	0	21101	18921	1425	read
+0	Bridge.M5Tests.sumSS(2) 5	refused	term	-	413	23333	19777	0	0	23333	19777	1471	read
+0	Bridge.M5Tests.two2(1, 3, 5) any	asked	asked	same	263	10313	9256	15411	18266	29502	23179	3824	read
+0	Bridge.M5Tests.two2(3, 1, 5) any	asked	asked	same	658	10617	9525	14348	13655	22990	22638	3918	read
+0	Bridge.M5Tests.two2(2, 2, 5) any	asked	asked	same	314	10320	9176	14069	13204	22419	22469	3516	read
+0	Bridge.M5Tests.rel2(2) 5	refused	term	-	500	20279	16019	0	0	20279	16019	1397	read
+0	Bridge.M6Client.capped(2, 5) 5	refused	term	-	431	21388	17025	0	0	21388	17025	1981	read
+0	Bridge.M6Client.capped(2, 4) 5	refused	term	-	474	20707	17075	0	0	20707	17075	1882	read
+0	Bridge.M6Client.capped(2, 4) 4	refused	term	-	450	22537	17105	0	0	22537	17105	1823	read
+0	Bridge.M6Client.upTo(2) 5	refused	term	-	416	19843	17134	0	0	19843	17134	1390	read
+0	Bridge.M6Client.upTo(2) 3	refused	term	-	452	20385	16839	0	0	20385	16839	1326	read
+0	Bridge.M6Client.downTo(10) 3	refused	term	-	433	22759	17187	0	0	22759	17187	1414	read
+0	Bridge.M6Client.coins(12) 5	refused	term	-	414	20516	19344	0	0	20516	19344	1371	read
+0	Bridge.M6Client.coins(12) 7	refused	term	-	410	19808	15188	0	0	19808	15188	1230	read
+0	Bridge.M6Client.parity(10) 3	refused	term	-	449	24704	20467	0	0	24704	20467	1374	read
+0	Bridge.M5Tests.sum2U(2, 3) 6	refused	term	-	465	22969	18125	0	0	22969	18125	2064	read
+0	Bridge.M6Tests.twiceOnce(2) 5	refused	term	-	451	9751	7681	0	0	9751	7681	1785	read
+0	Bridge.M7Max.maxF(9, 3) 5	refused	term	-	426	11357	7761	0	0	11357	7761	1902	read
+0	Bridge.M7Max.maxF(3, 9) 5	refused	term	-	369	11978	7817	0	0	11978	7817	1694	read
+0	Bridge.M7Max.maxF(3, 3) 5	refused	term	-	385	10006	8952	0	0	10006	8952	1659	read
+0	Bridge.M7Max.maxF(3, 3) any	refused	term	-	244	9922	7788	0	0	9922	7788	1645	read
+0	Bridge.M7Max.exchanged(3, 9) 5	refused	term	-	418	10850	7659	0	0	10850	7659	1802	read
+0	Bridge.M7Max.exchanged(9, 9) 5	refused	term	-	417	10779	7901	0	0	10779	7901	1725	read
+0	Bridge.M7Max.oneList(3, 9) 5	refused	term	-	412	12413	9644	0	0	12413	9644	1658	read
+0	Bridge.M7Max.oneList(9, 9) 5	refused	term	-	369	12758	9518	0	0	12758	9518	1744	read
+0	Bridge.M7Max.twiceChosen(1) 3	refused	term	-	374	7139	4904	0	0	7139	4904	1017	read
+0	Bridge.M7Max.once(1) 3	refused	term	-	478	7202	5204	0	0	7202	5204	740	read
+0	Bridge.M7Client.twice(3, 9) 4	refused	term	-	441	17885	13273	0	0	17885	13273	1341	read
+0	Bridge.M7Client.twice(0, 9) 5	refused	term	-	406	17368	12878	0	0	17368	12878	1258	read
+0	Bridge.M7Client.odd(0) 4	refused	term	-	463	16151	13708	0	0	16151	13708	1045	read
+0	Bridge.M7Client.odd(0) 0	refused	term	-	400	15868	13328	0	0	15868	13328	1108	read
+0	Bridge.M7Client.twiceBeside(2) 4	refused	term	-	458	18647	14730	0	0	18647	14730	1438	read
+0	Bridge.M7Client.capped(2, 4) any	asked	asked	same	280	14496	13759	16051	15364	28404	27528	4190	read
+0	Bridge.M7Client.capped(2, 3) any	asked	asked	same	268	14304	13193	16149	15026	35237	27841	3860	read
+0	Bridge.M7Client.ordered(3, 1) any	asked	asked	same	274	15136	12900	14518	14049	29546	26010	4416	read
+0	Bridge.M7Client.ordered(1, 3) any	asked	asked	same	277	14032	12860	14462	13602	26385	26765	3639	read
+0	Bridge.M7Client.climb(0) any	asked	asked	same	300	13370	12654	13202	12318	24373	25517	3019	read
+0	Bridge.M7Client.parity(0) any	asked	asked	same	352	12277	11833	11660	11110	22034	22552	2829	read
+0	Bridge.M7Client.together(5) any	asked	asked	same	268	13425	11732	11058	10336	22933	22104	2782	read
+0	Bridge.M7Client.together(0) any	asked	asked	same	326	13086	12091	10779	9724	21160	22419	2857	read
+0	Bridge.M7Client.twice(0, 9) 4	refused	term	-	467	17390	12767	0	0	17390	12767	1294	read
+0	Bridge.M7Client.odd(0) 5	refused	term	-	481	18833	13923	0	0	18833	13923	1124	read
+0	Bridge.M7Client.twiceBeside(1) 4	refused	term	-	475	18105	15018	0	0	18105	15018	1369	read
+0	Bridge.M7Client.twiceBeside(2) 7	refused	term	-	426	19830	16060	0	0	19830	16060	1495	read
+0	Bridge.M8Client.sides(3, 2) any	refused	term	-	266	9456	6301	0	0	9456	6301	2324	read
+0	Bridge.M8Client.sides(2, 3) any	refused	term	-	318	9969	8233	0	0	9969	8233	1992	read
+0	Bridge.M8Client.unreadSide(3, 2) any	refused	term	-	380	11426	8118	0	0	11426	8118	2832	read
+0	Bridge.M8Client.sidesBare(3, 2) any	refused	term	-	336	11567	8029	0	0	11567	8029	2479	read
+0	Bridge.M8Client.level(2) any	asked	asked	same	331	14081	12441	13855	12451	25827	24163	3706	read
+0	Bridge.M8Client.chain(3, 5) any	asked	asked	same	262	13597	12518	23142	21540	37617	33892	4721	read
+0	Bridge.M8Client.chain(5, 3) any	asked	asked	same	323	13967	12636	23213	22119	36716	33866	4675	read
+0	Bridge.M8Client.tail() any	asked	asked	same	282	12239	12354	17625	16661	27146	30663	2450	read
+0	Bridge.M8Client.shared(2, 1) any	asked	asked	same	283	14182	13386	14980	13769	26791	26831	3847	read
+0	Bridge.M8Client.sharedTwice(3, 2) any	asked	asked	same	316	16136	15186	20580	19697	34770	34938	4944	read
+0	Bridge.M8Client.shared(5, 1) any	asked	asked	same	303	14695	12903	15407	15091	27047	26780	3773	read
+0	Bridge.M8Client.shared(100, 10) any	asked	asked	same	311	26741	13606	28956	14117	61029	32976	3813	read
+0	Bridge.M8Client.threeUp(1) any	asked	asked	same	275	12877	11739	11490	12762	24471	23961	3085	read
+0	Bridge.M8Client.sides(3, 2) 1	refused	term	-	417	8937	6435	0	0	8937	6435	1724	read
+0	Bridge.M8Client.readTwice(4) any	refused	term	-	326	7661	5800	0	0	7661	5800	1087	read
+0	Bridge.M7Client.climb(0) 3	refused	term	-	396	19788	17749	0	0	19788	17749	1451	read
+0	Bridge.M8Client.shared(100, 90) any	asked	asked	same	295	23875	12839	29866	16868	73098	41437	3935	read
+0	Bridge.M9Client.part(5, 1, 1) any	asked	asked	same	467	22668	19979	26099	25493	45852	45969	6665	read
+0	Bridge.M9Client.part(5, 1, 4) any	asked	asked	same	423	24280	21207	28870	26076	48137	49020	7156	read
+0	Bridge.M9Client.nested(2, 1) any	asked	asked	same	524	28322	25184	37688	37507	63027	62531	8832	read
+0	Bridge.M9Client.nested(2, 2) any	asked	asked	same	297	20385	16186	22763	22266	38494	38168	5498	read
+0	Bridge.M9Client.evens(1) any	asked	asked	same	342	12680	11606	11744	11153	22699	22652	3071	read
+0	Bridge.M9Client.nested(13, 12) any	asked	asked	same	332	19326	16567	24926	22757	41067	42536	6193	read
+0	Bridge.M9Client.part(64, 1, 1) any	asked	asked	same	294	22614	14713	25803	16369	50376	32269	4564	read
+0	Bridge.M9Client.upTo() any	asked	asked	same	325	8141	7401	6848	6261	13180	13504	1516	read
+0	Bridge.M9Client.under(5, 9) any	asked	asked	same	326	14077	12287	21313	18814	32952	32205	4372	read
+0	Bridge.M9Client.underOr(5, 7) 2	refused	term	-	418	10497	7840	0	0	10497	7840	2392	read
+0	Bridge.M9Client.underOr(5, 2) 2	refused	term	-	456	10539	7961	0	0	10539	7961	2216	read
+0	Bridge.M9Client.underOr(5, 7) 3	refused	term	-	470	10523	7421	0	0	10523	7421	2346	read
+0	Bridge.M11Client.odd() any	asked	asked	same	293	13356	12115	11947	11062	23508	22999	2138	read
+0	Bridge.M9Client.partBare(5, 1, 1) any	asked	asked	same	304	16209	15132	19460	18132	33750	30938	4530	read
+0	Bridge.M9Client.evens(6) any	asked	asked	same	286	13564	11501	12675	10751	23746	21815	2964	read
+0	Bridge.M9Client.chase() any	asked	asked	same	275	14634	13533	16438	15966	30126	29048	2630	read
+0	Bridge.M9Client.under(5, 9) 2	asked	asked	same	463	20025	17259	33567	32663	37471	39613	4556	read
+0	Bridge.M9Client.under(5, 9) 3	asked	asked	same	441	20364	17267	32097	30644	37242	46703	4619	read
+0	Bridge.M9Client.upTo() 2	asked	asked	same	474	14162	12011	16699	17518	20264	21777	1960	read
+0	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	refused	term	-	441	3734	1399	0	0	3734	1399	845	read
+0	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	refused	term	-	416	3592	1445	0	0	3592	1445	792	read
+0	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	refused	term	-	460	1003	2271	0	0	1003	2271	947	read
+0	Bridge.R1Tests.qt6((0, 7)) (0, 7)	refused	term	-	446	4926	1609	0	0	4926	1609	1043	read
+0	Bridge.R1Tests.qt6((2, 7)) (2, 8)	refused	notAlone	-	414	163	100	0	0	163	100	158	read
+0	Bridge.R1Tests.qt7((2, 7)) (2, 8)	refused	term	-	327	4104	1762	0	0	4104	1762	798	read
+0	Bridge.M1Client.bounded(⊥) any	refused	undefined	-	255	678	10162	0	0	678	10162	3206	read
+0	Bridge.M1Client.bounded(⊥) 0	refused	undefined	-	398	606	15625	0	0	606	15625	2664	read
+0	Bridge.M1Client.bounded(4) 4	asked	asked	same	574	20060	16191	27031	25668	30143	31693	3668	read
+0	Bridge.R4Tests.twoPub(3, 1) any	asked	asked	same	373	11238	9456	10885	9754	18898	18771	3966	read
+0	Bridge.R4Tests.twoPub(1, 3) 2	asked	asked	same	617	15098	12459	20293	20584	24207	25298	4307	read
+0	Bridge.R4Tests.mutLo(1, 3) 2	asked	asked	same	552	20662	17297	29210	28860	34607	36716	5121	read
+0	Bridge.R4Tests.mutLo(3, 1) 3	asked	asked	same	571	20914	17375	30457	29307	32492	27659	4925	read
+0	Bridge.R4Tests.mutLo(3, 1) 2	asked	asked	same	505	15514	12495	21559	19268	24418	27751	3767	read
+0	Bridge.R4Tests.mutLo(1, 3) 1	asked	asked	same	466	15810	12558	20579	20738	22819	24931	3384	read
+0	Bridge.M19Client.equation() any	asked	asked	same	281	10421	9512	14310	13027	22156	23037	2247	read
+0	Bridge.M19Client.raised() any	asked	asked	same	286	8881	7666	8697	7264	15626	18332	1347	read
+0	Bridge.M19Client.summed() any	asked	asked	same	262	8991	9562	9732	9335	17421	17356	1401	read
+0	Bridge.M19Client.raised() 0	refused	notAlone	-	456	115	23	0	0	115	23	87	read
+1	Bridge.M2Client.between(3, 1) any	asked	asked	same	873	11574	14151	14478	16050	25763	25899	4809	read
+1	Bridge.M2Client.between(3, 1) 2	asked	asked	same	833	16917	18384	27013	27515	32351	33946	4809	read
+1	Bridge.M2Client.between(1, 3) 4	asked	asked	same	631	17009	18936	28105	29148	34276	35203	4968	read
+1	Bridge.M2Client.between(1, 3) any	asked	asked	same	486	12742	13842	15268	15610	27128	26957	4366	read
+1	Bridge.A4Tests.par2(3) any	asked	asked	same	422	11287	13182	11426	12665	21994	22808	3669	read
+1	Bridge.A4Tests.par2(3) 3	asked	asked	same	754	18347	21081	25308	27691	21478	24166	3959	read
+1	Bridge.A4Tests.cs(0) any	refused	term	-	377	6202	6306	0	0	6202	6306	1016	read
+1	Bridge.A4Tests.cs(1) any	refused	term	-	302	6114	6261	0	0	6114	6261	982	read
+1	Bridge.A4Tests.three(0) any	asked	asked	same	254	8998	10551	10326	11724	19414	19740	2547	read
+1	Bridge.A4Tests.threeH(0) any	asked	asked	same	350	8988	10418	10662	11362	19335	19564	2656	read
+1	Bridge.A4Tests.twoRows(0) any	asked	asked	same	352	8614	10310	10872	10229	18526	18665	2495	read
+1	Bridge.A5Tests.threeRows(0) any	asked	asked	same	374	9687	12471	10835	12085	20756	20862	2700	read
+1	Bridge.A5Tests.twoSat(0) any	asked	asked	same	320	8689	9946	9306	10018	17323	17530	2616	read
+1	Bridge.A5Tests.cutFull(0) any	asked	asked	same	339	8314	9684	9164	10483	17427	17970	2674	read
+1	Bridge.A5Tests.cutLess(0) any	asked	asked	same	308	8543	9630	9325	10360	18745	18415	2719	read
+1	Bridge.A5Tests.badHint(0) any	asked	asked	same	326	9576	11347	10885	11899	20295	20942	2686	read
+1	Bridge.M13Client.round3() any	asked	asked	same	323	13724	15703	15530	16605	29953	29709	2927	read
+1	Bridge.M13Client.pinned() 1	asked	asked	same	512	17711	18764	28519	29945	30222	35204	3371	read
+1	Bridge.M9Client.part(64, 100, 100) any	asked	asked	same	297	23200	14409	29414	16558	48655	28573	4394	read
+1	Bridge.M9Client.part(100, 10, 200) any	asked	asked	same	324	33198	15027	44424	17590	67790	32189	4857	read
+1	Bridge.M9Client.part(100, 200, 10) any	asked	asked	same	284	32751	14565	42574	17454	72069	34776	4522	read
+1	Bridge.M9Client.part(100, 60, 60) any	asked	asked	same	304	29489	14147	36249	17665	56590	31749	4841	read
+1	Bridge.M9Client.part(1000, 499, 499) any	asked	asked	same	368	120892	19388	157855	17828	237957	30140	4605	read
+1	Bridge.M9Client.part(100, 10, 10) any	asked	asked	same	285	24297	14470	27307	16980	46990	27849	4465	read
+1	Bridge.M10Client.grow() any	asked	asked	same	324	11921	13255	11159	12653	25154	22809	2011	read
+1	Bridge.M10Client.later(1) any	asked	asked	same	347	13013	13862	13938	14663	26131	28232	3040	read
+1	Bridge.M9Client.under(100, 200) 60	asked	asked	same	469	44186	18180	57875	37990	75597	39748	4358	read
+1	Bridge.M9Client.under(100, 200) 49	asked	asked	same	454	46594	18245	54635	29884	76363	38524	4454	read
+1	Bridge.M11Client.doubled(5) any	asked	asked	same	262	11979	12915	12150	12398	24236	22698	2617	read
+1	Bridge.M11Client.doubled(4) any	asked	asked	same	298	11615	11989	11744	12365	23568	22675	2682	read
+1	Bridge.M11Client.three(3, 1) any	asked	asked	same	269	15178	15027	18874	18163	32393	32743	4476	read
+1	Bridge.M11Client.three(4, 1) any	asked	asked	same	291	15417	15825	19293	21326	33402	32015	4797	read
+1	Bridge.M11Client.three(100, 40) any	asked	asked	same	311	25131	20013	33076	20046	56773	34922	4425	read
+1	Bridge.M11Client.three(3, 1) 2	refused	term	-	519	23237	22356	0	0	23237	22356	2877	read
+1	Bridge.M10Client.later(0) any	asked	asked	same	296	13499	14917	18501	16195	26398	31942	3227	read
+1	Bridge.M12Client.crowded(30) 1	refused	term	-	454	29825	26298	0	0	29825	26298	4097	read
+1	Bridge.M11Client.three(100, 40) 80	refused	term	-	513	50910	23822	0	0	50910	23822	4243	read
+1	Bridge.M12Client.crowded(30) any	asked	asked	same	413	30313	26436	27138	30424	48772	39827	9172	read
+1	Bridge.M11Client.three(100, 33) any	asked	asked	same	294	23905	15884	30562	18328	55322	33970	4505	read
+1	Bridge.M12Client.gap() any	asked	asked	same	268	12408	13621	12778	13710	25154	25009	2454	read
+1	Bridge.M12Client.gapSum() any	asked	asked	same	278	12206	13290	13203	13901	25072	25736	2499	read
+1	Bridge.M13Client.round3H() any	asked	asked	same	273	13205	14602	14662	16065	27758	28115	2610	read
+1	Bridge.M13Client.control() any	asked	asked	same	266	20699	17028	18900	21864	35903	36228	3368	read
+1	Bridge.M13Client.halves() any	asked	asked	same	286	16037	16986	21892	23518	36599	41454	4309	read
+1	Bridge.M13Client.pinned() 0	asked	asked	same	431	17404	18409	26283	27174	32401	36606	3064	read
+1	Bridge.M15Client.pinnedCap() 5	asked	asked	same	480	24362	20891	31694	34561	37431	41240	3171	read
+1	Bridge.M15Client.pinnedOff() 1	asked	asked	same	433	17986	18868	27104	26884	37330	38308	2952	read
+1	Bridge.M15Client.chased() 1	asked	asked	same	437	16017	16532	24376	29822	28840	34098	3140	read
+1	Bridge.M15Client.pinned2() 1	asked	asked	same	450	18547	18444	28958	29982	32624	38290	3357	read
+1	Bridge.M15Client.pinnedBy(1) 1	asked	asked	same	479	22550	19347	28932	36050	36863	39238	3929	read
+1	Bridge.M15Client.pinnedBy(2) 1	asked	asked	same	464	19217	18628	29862	30796	41052	48287	3983	read
+1	Bridge.M15Client.pinnedSum() 1	refused	term	-	665	23528	30392	0	0	23528	30392	2895	read
+1	Bridge.M13Client.round3H() 5	refused	term	-	436	25476	23412	0	0	25476	23412	2174	read
+1	Bridge.M16Client.rounded() any	asked	asked	same	379	11630	13014	17964	19988	28752	29070	2901	read
+1	Bridge.M1Client.bounded(2) any	refused	notAlone	-	294	259	261	0	0	259	261	95	read
+1	Bridge.M1Client.bounded(2) 4	asked	asked	same	364	12961	13173	19059	19575	21285	23893	2702	read
+1	Bridge.M1Client.bounded(4) any	asked	asked	same	310	8396	9153	9629	9713	17857	17790	2294	read
+1	Bridge.M1Client.bounded(3) 2	asked	asked	same	453	13508	13301	19152	18856	21332	26745	2904	read
+1	Bridge.M1Client.bounded(3) 4	asked	asked	same	393	12662	12785	18845	19014	21639	22939	2730	read
+1	Bridge.M1Tests.nb(4) 4	asked	asked	same	418	12412	13139	18269	18592	26292	23466	2474	read
+1	Bridge.M21Client.priced(2, 3) 3	asked	asked	same	428	19077	20213	29634	34573	35495	39416	5401	read
+1	Bridge.M25Client.halves(7) 0	asked	asked	same	415	15128	16007	25962	26414	32897	34718	3563	read
+1	Bridge.M2Client.between(1, 3) 0	asked	asked	same	442	12059	13394	18845	19808	22075	25011	3271	read
+1	Bridge.M2Client.between(2, 2) any	asked	asked	same	312	8152	9265	10444	11562	17996	18827	2746	read
+1	Bridge.M2Client.between(2, 2) 1	asked	asked	same	395	12621	12861	18506	19342	20921	23297	3288	read
+1	Bridge.M2Client.between(2, 2) 3	asked	asked	same	467	12056	12462	18342	19160	21250	22790	2946	read
+1	Bridge.M2Client.between'(3, 1) any	asked	asked	same	298	8199	9178	10236	10855	17871	17829	2997	read
+1	Bridge.M2Client.between'(1, 3) 4	asked	asked	same	441	12318	13194	18961	19248	22172	24312	3364	read
+1	Bridge.M2Client.between'(2, 2) 1	asked	asked	same	428	11588	12256	17911	19404	21659	23673	3255	read
+1	Bridge.M3Client.shifted(0, 3) any	asked	asked	same	282	9828	10079	10542	11359	19487	19606	2868	read
+1	Bridge.M3Client.shifted(0, 3) 0	asked	asked	same	403	12629	13823	19606	19985	22615	24167	2919	read
+1	Bridge.M3Client.shifted(1, 3) any	asked	asked	same	272	9333	10372	10204	10676	19228	19565	2684	read
+1	Bridge.M3Client.shifted(1, 3) 5	asked	asked	same	421	13715	14568	20676	21235	23607	25269	3274	read
+1	Bridge.M3Client.shifted(3, 1) any	asked	asked	same	285	9129	10347	10434	10756	19224	19257	2677	read
+1	Bridge.M3Client.shifted(2, 2) any	asked	asked	same	310	12180	10510	10234	11052	19201	19447	2708	read
+1	Bridge.M3Client.shifted(3, 1) 2	asked	asked	same	435	16175	15207	21719	26099	22910	24618	4593	read
+1	Bridge.M3Client.shifted'(1, 3) any	asked	asked	same	344	9714	10961	10338	10774	18734	18758	3077	read
+1	Bridge.M3Client.shifted'(0, 3) 0	asked	asked	same	410	13274	14081	25427	21371	24429	26331	3314	read
+1	Bridge.M3Client.shifted'(1, 3) 5	asked	asked	same	418	13580	15646	21331	21779	25745	27296	3456	read
+1	Bridge.M3Client.shifted'(3, 1) any	asked	asked	same	302	9945	11936	10171	11141	18762	18826	3065	read
+1	Bridge.M3Client.shifted(2, 2) 2	asked	asked	same	402	14675	14005	20403	20749	22824	25312	2955	read
+1	Bridge.M3Client.shifted(2, 2) 4	asked	asked	same	403	13985	13629	20051	20999	28988	26124	3282	read
+1	Bridge.M3Client.shifted(0, 3) 5	asked	asked	same	413	13195	14201	20533	21935	23377	25319	3272	read
+1	Bridge.M3Client.shifted(1, 3) 0	asked	asked	same	441	12556	13849	19828	21443	22689	24290	3155	read
+1	Bridge.M3Client.shifted(2, 2) 0	asked	asked	same	399	13579	13813	21446	22222	22808	24343	3068	read
+1	Bridge.M3Client.shifted(2, 2) 5	asked	asked	same	470	13883	14840	20376	20529	30192	30325	3011	read
+1	Bridge.M3Client.shifted(3, 1) 0	asked	asked	same	413	12781	14523	20404	20960	23484	25691	3167	read
+1	Bridge.M3Client.shifted(3, 1) 5	asked	asked	same	428	13880	14442	20422	21386	23676	25625	3530	read
+1	Bridge.M4Client.plusLo(2, 4) any	asked	asked	same	277	11487	13220	11113	11546	22431	22802	3126	read
+1	Bridge.M4Client.plusLo(2, 4) 1	asked	asked	same	499	17000	18322	23375	26812	31495	30803	3773	read
+1	Bridge.M4Client.plusLo(2, 4) 2	asked	asked	same	420	16586	17241	23883	24960	28518	30272	3299	read
+1	Bridge.M4Client.plusLo(2, 4) 7	asked	asked	same	438	17144	18057	24521	27357	30023	30092	4003	read
+1	Bridge.M4Client.plusLo(4, 2) any	asked	asked	same	292	12365	13121	11210	11777	25315	23130	3172	read
+1	Bridge.M4Client.plusLo(2, 4) 4	asked	asked	same	689	19044	22571	24274	26563	30961	33113	3696	read
+1	Bridge.M4Client.plusLo(2, 4) 6	asked	asked	same	494	24941	21411	28523	28567	29825	34533	4242	read
+1	Bridge.M4Client.plusLo(3, 3) any	asked	asked	same	296	12074	13611	11449	11903	26451	28971	3172	read
+1	Bridge.M4Client.plusLo(3, 3) 2	asked	asked	same	481	18641	19207	25426	28217	29065	31766	3642	read
+1	Bridge.M4Client.plusLo(3, 3) 5	asked	asked	same	523	18364	19519	27837	29285	34548	36396	3593	read
+1	Bridge.M4Client.plusLo(3, 3) 7	asked	asked	same	489	20478	22487	38679	29711	38569	40281	3944	read
+1	Bridge.M4Tests.plusLoR(2, 4) 2	asked	asked	same	782	21838	27908	24552	33520	27873	30148	4394	read
+1	Bridge.M4Tests.retLo(2, 4) any	asked	asked	same	292	10656	9782	11617	12063	28777	24822	3110	read
+1	Bridge.M4Tests.retLo(2, 4) 3	asked	asked	same	637	15761	20349	33093	29772	28864	33853	3477	read
+1	Bridge.M4Tests.retLo(2, 4) 2	asked	asked	same	488	16117	15018	22991	23861	23319	25428	3486	read
+1	Bridge.M4Tests.maxLo(2, 4) 1	refused	term	-	456	8259	7344	0	0	8259	7344	1286	read
+1	Bridge.M5Client.sum2(2) any	asked	asked	same	304	13396	13307	11100	11777	24005	22977	2824	read
+1	Bridge.M5Client.sum2(2) 0	refused	term	-	552	25644	24345	0	0	25644	24345	2184	read
+1	Bridge.M5Client.sum2(2) 3	refused	term	-	630	26397	25801	0	0	26397	25801	1512	read
+1	Bridge.M5Client.sum2(2) 4	refused	term	-	464	28562	24706	0	0	28562	24706	2274	read
+1	Bridge.M5Client.sum2(2) 1	refused	term	-	653	28459	28068	0	0	28459	28068	2353	read
+1	Bridge.M5Client.sum2(2) 2	refused	term	-	719	28762	28414	0	0	28762	28414	2017	read
+1	Bridge.M5Client.sum2(2) 5	refused	term	-	556	27457	22223	0	0	27457	22223	2170	read
+1	Bridge.M5Client.sum2(0) any	asked	asked	same	403	18488	20890	16117	17677	35449	35882	4384	read
+1	Bridge.M5Tests.sum2U(2, 3) any	asked	asked	same	461	21436	23375	25012	25876	46757	46994	6162	read
+1	Bridge.M5Tests.sum2U(2, 3) 3	refused	term	-	666	31317	30164	0	0	31317	30164	3320	read
+1	Bridge.M5Tests.sum2U(2, 3) 7	refused	term	-	740	33535	29742	0	0	33535	29742	3290	read
+1	Bridge.M5Tests.sum2U(3, 2) any	asked	asked	same	404	22829	23847	24802	26623	47469	46864	6244	read
+1	Bridge.M5Tests.dbl(2) 3	refused	term	-	641	26236	24726	0	0	26236	24726	2294	read
+1	Bridge.M5Tests.sumSS(2) 1	refused	term	-	649	31718	30717	0	0	31718	30717	2385	read
+1	Bridge.M5Tests.sumSS(2) 5	refused	term	-	632	31182	30327	0	0	31182	30327	2273	read
+1	Bridge.M5Tests.two2(1, 3, 5) any	asked	asked	same	389	14811	16163	20936	23075	36175	35409	5798	read
+1	Bridge.M5Tests.two2(3, 1, 5) any	asked	asked	same	456	14675	15884	20830	21920	35016	35586	5887	read
+1	Bridge.M5Tests.two2(2, 2, 5) any	asked	asked	same	365	15688	16457	21224	21333	36738	35959	5700	read
+1	Bridge.M5Tests.rel2(2) 5	refused	term	-	667	29185	27567	0	0	29185	27567	2260	read
+1	Bridge.M6Client.capped(2, 5) 5	refused	term	-	683	30219	28521	0	0	30219	28521	3027	read
+1	Bridge.M6Client.capped(2, 4) 5	refused	term	-	729	30632	28946	0	0	30632	28946	3150	read
+1	Bridge.M6Client.capped(2, 4) 4	refused	term	-	620	29563	29732	0	0	29563	29732	2986	read
+1	Bridge.M6Client.upTo(2) 5	refused	term	-	686	28824	27422	0	0	28824	27422	2269	read
+1	Bridge.M6Client.upTo(2) 3	refused	term	-	613	27794	28604	0	0	27794	28604	2135	read
+1	Bridge.M6Client.downTo(10) 3	refused	term	-	623	29825	27721	0	0	29825	27721	2158	read
+1	Bridge.M6Client.coins(12) 5	refused	term	-	677	29790	26747	0	0	29790	26747	1962	read
+1	Bridge.M6Client.coins(12) 7	refused	term	-	629	29700	25122	0	0	29700	25122	1940	read
+1	Bridge.M6Client.parity(10) 3	refused	term	-	686	29189	26156	0	0	29189	26156	2199	read
+1	Bridge.M5Tests.sum2U(2, 3) 6	refused	term	-	657	31420	29974	0	0	31420	29974	3305	read
+1	Bridge.M6Tests.twiceOnce(2) 5	refused	term	-	655	13324	13176	0	0	13324	13176	2652	read
+1	Bridge.M7Max.maxF(9, 3) 5	refused	term	-	612	14618	12822	0	0	14618	12822	2727	read
+1	Bridge.M7Max.maxF(3, 9) 5	refused	term	-	595	15141	12485	0	0	15141	12485	2687	read
+1	Bridge.M7Max.maxF(3, 3) 5	refused	term	-	600	13746	12740	0	0	13746	12740	2531	read
+1	Bridge.M7Max.maxF(3, 3) any	refused	term	-	396	13809	12538	0	0	13809	12538	2786	read
+1	Bridge.M7Max.exchanged(3, 9) 5	refused	term	-	641	15313	12863	0	0	15313	12863	2743	read
+1	Bridge.M7Max.exchanged(9, 9) 5	refused	term	-	618	15076	13114	0	0	15076	13114	2806	read
+1	Bridge.M7Max.oneList(3, 9) 5	refused	term	-	614	17768	15662	0	0	17768	15662	2793	read
+1	Bridge.M7Max.oneList(9, 9) 5	refused	term	-	549	17207	15979	0	0	17207	15979	2534	read
+1	Bridge.M7Max.twiceChosen(1) 3	refused	term	-	583	8568	8544	0	0	8568	8544	1589	read
+1	Bridge.M7Max.once(1) 3	refused	term	-	551	8361	8199	0	0	8361	8199	1128	read
+1	Bridge.M7Client.twice(3, 9) 4	refused	term	-	580	24143	21067	0	0	24143	21067	1909	read
+1	Bridge.M7Client.twice(0, 9) 5	refused	term	-	641	24325	18440	0	0	24325	18440	2098	read
+1	Bridge.M7Client.odd(0) 4	refused	term	-	568	22899	22640	0	0	22899	22640	1552	read
+1	Bridge.M7Client.odd(0) 0	refused	term	-	642	21579	21750	0	0	21579	21750	1622	read
+1	Bridge.M7Client.twiceBeside(2) 4	refused	term	-	585	25294	23630	0	0	25294	23630	2162	read
+1	Bridge.M7Client.capped(2, 4) any	asked	asked	same	428	20144	21136	23081	24427	44568	41730	5803	read
+1	Bridge.M7Client.capped(2, 3) any	asked	asked	same	504	20928	22435	23212	23052	43446	42910	5771	read
+1	Bridge.M7Client.ordered(3, 1) any	asked	asked	same	414	20531	19032	22018	22915	45036	41981	5535	read
+1	Bridge.M7Client.ordered(1, 3) any	asked	asked	same	484	22218	24906	23186	24605	45293	46514	6612	read
+1	Bridge.M7Client.climb(0) any	asked	asked	same	421	21468	24807	22329	23077	43923	44194	5096	read
+1	Bridge.M7Client.parity(0) any	asked	asked	same	523	21468	23838	19566	21998	39530	40939	4889	read
+1	Bridge.M7Client.together(5) any	asked	asked	same	503	17794	22861	16688	16748	34956	33808	4345	read
+1	Bridge.M7Client.together(0) any	asked	asked	same	508	17784	20708	14347	16234	33417	34899	4212	read
+1	Bridge.M7Client.twice(0, 9) 4	refused	term	-	782	28822	24873	0	0	28822	24873	2204	read
+1	Bridge.M7Client.odd(0) 5	refused	term	-	754	26680	26093	0	0	26680	26093	1826	read
+1	Bridge.M7Client.twiceBeside(1) 4	refused	term	-	754	31537	28530	0	0	31537	28530	2471	read
+1	Bridge.M7Client.twiceBeside(2) 7	refused	term	-	842	31207	31065	0	0	31207	31065	2386	read
+1	Bridge.M8Client.sides(3, 2) any	refused	term	-	423	13138	11090	0	0	13138	11090	2877	read
+1	Bridge.M8Client.sides(2, 3) any	refused	term	-	500	13109	12497	0	0	13109	12497	3015	read
+1	Bridge.M8Client.unreadSide(3, 2) any	refused	term	-	448	13322	12836	0	0	13322	12836	3497	read
+1	Bridge.M8Client.sidesBare(3, 2) any	refused	term	-	479	13311	12654	0	0	13311	12654	2871	read
+1	Bridge.M8Client.level(2) any	asked	asked	same	525	22735	24586	22478	23281	44478	42251	4875	read
+1	Bridge.M8Client.chain(3, 5) any	asked	asked	same	539	23063	25413	40332	39972	59427	59704	7822	read
+1	Bridge.M8Client.chain(5, 3) any	asked	asked	same	505	20569	23655	37168	37853	58265	57305	7656	read
+1	Bridge.M8Client.tail() any	asked	asked	same	468	18007	20558	26926	28567	45952	45743	3881	read
+1	Bridge.M8Client.shared(2, 1) any	asked	asked	same	491	21825	24537	22844	23855	42519	43368	5918	read
+1	Bridge.M8Client.sharedTwice(3, 2) any	asked	asked	same	464	25086	27375	32264	33529	56456	57427	7816	read
+1	Bridge.M8Client.shared(5, 1) any	asked	asked	same	413	21124	22977	23446	24071	43999	43092	5816	read
+1	Bridge.M8Client.shared(100, 10) any	asked	asked	same	456	40703	22957	49535	23629	83576	44291	5838	read
+1	Bridge.M8Client.threeUp(1) any	asked	asked	same	457	18336	20413	13512	14681	22255	26347	3936	read
+1	Bridge.M8Client.sides(3, 2) 1	refused	term	-	413	7174	6656	0	0	7174	6656	1699	read
+1	Bridge.M8Client.readTwice(4) any	refused	term	-	288	6748	6358	0	0	6748	6358	1027	read
+1	Bridge.M7Client.climb(0) 3	refused	term	-	402	17209	17774	0	0	17209	17774	1420	read
+1	Bridge.M8Client.shared(100, 90) any	asked	asked	same	272	21817	13434	30115	15065	46125	28606	3702	read
+1	Bridge.M9Client.part(5, 1, 1) any	asked	asked	same	279	13296	14907	16233	16556	27710	28430	4076	read
+1	Bridge.M9Client.part(5, 1, 4) any	asked	asked	same	270	12923	14121	15760	16137	27946	28713	4214	read
+1	Bridge.M9Client.nested(2, 1) any	asked	asked	same	299	14511	15821	20527	21365	35688	35645	4907	read
+1	Bridge.M9Client.nested(2, 2) any	asked	asked	same	264	15905	15907	20678	22030	35191	35506	5336	read
+1	Bridge.M9Client.evens(1) any	asked	asked	same	301	11009	12419	9954	10931	20455	21272	2751	read
+1	Bridge.M9Client.nested(13, 12) any	asked	asked	same	250	16208	16044	35072	33637	57584	57156	6436	read
+1	Bridge.M9Client.part(64, 1, 1) any	asked	asked	same	413	32261	22388	38921	26443	67487	44834	6783	read
+1	Bridge.M9Client.upTo() any	asked	asked	same	501	10144	11759	8460	9584	18002	18391	1810	read
+1	Bridge.M9Client.under(5, 9) any	asked	asked	same	423	19388	19022	30274	30145	47986	44501	6486	read
+1	Bridge.M9Client.underOr(5, 7) 2	refused	term	-	627	13989	12040	0	0	13989	12040	3628	read
+1	Bridge.M9Client.underOr(5, 2) 2	refused	term	-	618	13475	12585	0	0	13475	12585	3549	read
+1	Bridge.M9Client.underOr(5, 7) 3	refused	term	-	585	13678	12040	0	0	13678	12040	3821	read
+1	Bridge.M11Client.odd() any	asked	asked	same	379	17809	19716	16506	17688	32657	34227	3359	read
+1	Bridge.M9Client.partBare(5, 1, 1) any	asked	asked	same	441	21091	22603	25797	26814	46181	47131	6997	read
+1	Bridge.M9Client.evens(6) any	asked	asked	same	437	18965	20206	18175	17890	35421	34875	4458	read
+1	Bridge.M9Client.chase() any	asked	asked	same	405	21773	24237	25451	26380	48698	48245	4397	read
+1	Bridge.M9Client.under(5, 9) 2	asked	asked	same	648	33190	31810	50746	51772	58092	64291	8255	read
+1	Bridge.M9Client.under(5, 9) 3	asked	asked	same	711	32358	31552	52564	52880	64313	65768	7725	read
+1	Bridge.M9Client.upTo() 2	asked	asked	same	663	18525	19117	23215	25289	28606	31759	2861	read
+1	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	refused	term	-	589	5593	3064	0	0	5593	3064	1326	read
+1	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	refused	term	-	683	5468	2830	0	0	5468	2830	1263	read
+1	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	refused	term	-	678	1359	3130	0	0	1359	3130	1252	read
+1	Bridge.R1Tests.qt6((0, 7)) (0, 7)	refused	term	-	593	5622	3027	0	0	5622	3027	1252	read
+1	Bridge.R1Tests.qt6((2, 7)) (2, 8)	refused	notAlone	-	636	255	232	0	0	255	232	115	read
+1	Bridge.R1Tests.qt7((2, 7)) (2, 8)	refused	term	-	592	5518	3173	0	0	5518	3173	1234	read
+1	Bridge.M1Client.bounded(⊥) any	refused	undefined	-	471	1022	17048	0	0	1022	17048	3588	read
+1	Bridge.M1Client.bounded(⊥) 0	refused	undefined	-	655	1071	22308	0	0	1071	22308	3697	read
+1	Bridge.M1Client.bounded(4) 4	asked	asked	same	677	21430	22115	30789	31108	36205	38035	3938	read
+1	Bridge.R4Tests.twoPub(3, 1) any	asked	asked	same	436	11951	13240	12339	12940	21418	23065	4457	read
+1	Bridge.R4Tests.twoPub(1, 3) 2	asked	asked	same	641	14913	16385	21418	23213	26548	27501	4576	read
+1	Bridge.R4Tests.mutLo(1, 3) 2	asked	asked	same	649	20608	21382	31592	34176	35186	39631	5558	read
+1	Bridge.R4Tests.mutLo(3, 1) 3	asked	asked	same	591	19241	20912	31185	31702	36497	38515	4936	read
+1	Bridge.R4Tests.mutLo(3, 1) 2	asked	asked	same	608	20704	22434	31296	34968	36088	38650	5717	read
+1	Bridge.R4Tests.mutLo(1, 3) 1	asked	asked	same	649	20886	22431	24300	33424	23151	25247	4952	read
+1	Bridge.M19Client.equation() any	asked	asked	same	287	9644	11025	12402	13454	25858	25392	1897	read
+1	Bridge.M19Client.raised() any	asked	asked	same	325	7434	8854	7802	8602	16990	16749	1299	read
+1	Bridge.M19Client.summed() any	asked	asked	same	279	7716	8679	7980	10030	14773	15994	1637	read
+1	Bridge.M19Client.raised() 0	refused	notAlone	-	416	124	111	0	0	124	111	26	read
+2	Bridge.M2Client.between(3, 1) any	asked	asked	same	590	9616	8932	11658	10221	18195	17637	3829	read
+2	Bridge.M2Client.between(3, 1) 2	asked	asked	same	537	13325	11069	19321	18834	21444	23707	3401	read
+2	Bridge.M2Client.between(1, 3) 4	asked	asked	same	435	13229	11171	19098	19227	21821	23682	3450	read
+2	Bridge.M2Client.between(1, 3) any	asked	asked	same	316	9039	7920	10958	10075	17781	18078	2934	read
+2	Bridge.A4Tests.par2(3) any	asked	asked	same	262	8584	7480	7876	7296	14696	14736	2387	read
+2	Bridge.A4Tests.par2(3) 3	asked	asked	same	383	14218	13039	17759	17175	20969	22940	2574	read
+2	Bridge.A4Tests.cs(0) any	refused	term	-	325	6919	5166	0	0	6919	5166	991	read
+2	Bridge.A4Tests.cs(1) any	refused	term	-	311	6957	5119	0	0	6957	5119	999	read
+2	Bridge.A4Tests.three(0) any	asked	asked	same	258	9727	9032	11150	10370	19056	19357	2684	read
+2	Bridge.A4Tests.threeH(0) any	asked	asked	same	274	9832	9076	11048	10327	18827	18765	2687	read
+2	Bridge.A4Tests.twoRows(0) any	asked	asked	same	276	9019	8393	9743	9127	16994	17363	2572	read
+2	Bridge.A5Tests.threeRows(0) any	asked	asked	same	269	9930	9035	10883	10328	18839	19106	2777	read
+2	Bridge.A5Tests.twoSat(0) any	asked	asked	same	268	8959	8253	9411	8777	16711	17019	2505	read
+2	Bridge.A5Tests.cutFull(0) any	asked	asked	same	274	9045	8360	9817	9160	17145	17840	2603	read
+2	Bridge.A5Tests.cutLess(0) any	asked	asked	same	278	9127	8455	9576	9141	16915	17295	2500	read
+2	Bridge.A5Tests.badHint(0) any	asked	asked	same	298	9814	10062	11161	10485	19618	19821	2723	read
+2	Bridge.M13Client.round3() any	asked	asked	same	293	14006	13069	15400	14604	27232	27467	2592	read
+2	Bridge.M13Client.pinned() 1	asked	asked	same	454	17355	15385	24872	24711	29338	32957	2789	read
+2	Bridge.M9Client.part(64, 100, 100) any	asked	asked	same	275	23029	12705	28529	15290	50056	28638	4311	read
+2	Bridge.M9Client.part(100, 10, 200) any	asked	asked	same	314	32398	12936	41079	15744	67551	28952	4494	read
+2	Bridge.M9Client.part(100, 200, 10) any	asked	asked	same	285	33016	12925	41716	15947	69122	28598	4511	read
+2	Bridge.M9Client.part(100, 60, 60) any	asked	asked	same	276	23385	12796	29304	15634	47486	28125	4267	read
+2	Bridge.M9Client.part(1000, 499, 499) any	asked	asked	same	269	114126	13011	156205	16855	240008	31218	4198	read
+2	Bridge.M9Client.part(100, 10, 10) any	asked	asked	same	349	24558	13511	29251	16319	48953	30929	4664	read
+2	Bridge.M10Client.grow() any	asked	asked	same	301	13388	12352	12098	11446	23694	24636	2156	read
+2	Bridge.M10Client.later(1) any	asked	asked	same	338	14665	14100	16034	15071	28860	28782	3446	read
+2	Bridge.M9Client.under(100, 200) 60	asked	asked	same	551	46281	17333	58734	30962	76579	40829	4868	read
+2	Bridge.M9Client.under(100, 200) 49	asked	asked	same	514	44343	17624	59795	31425	77598	39905	4770	read
+2	Bridge.M11Client.doubled(5) any	asked	asked	same	333	13760	11803	13358	11826	24248	23858	3266	read
+2	Bridge.M11Client.doubled(4) any	asked	asked	same	319	13100	11665	13005	11515	24034	23653	2979	read
+2	Bridge.M11Client.three(3, 1) any	asked	asked	same	301	16236	15037	20101	18246	33639	33759	4695	read
+2	Bridge.M11Client.three(4, 1) any	asked	asked	same	302	15960	14815	19129	18268	33442	32165	4786	read
+2	Bridge.M11Client.three(100, 40) any	asked	asked	same	286	25076	14353	31597	17584	52013	32161	4620	read
+2	Bridge.M11Client.three(3, 1) 2	refused	term	-	437	23273	19476	0	0	23273	19476	3159	read
+2	Bridge.M10Client.later(0) any	asked	asked	same	393	13986	12992	15202	14606	27179	28259	3461	read
+2	Bridge.M12Client.crowded(30) 1	refused	term	-	439	30781	24428	0	0	30781	24428	4348	read
+2	Bridge.M11Client.three(100, 40) 80	refused	term	-	511	44130	23187	0	0	44130	23187	2776	read
+2	Bridge.M12Client.crowded(30) any	asked	asked	same	365	23163	16119	27895	23105	45237	39137	8710	read
+2	Bridge.M11Client.three(100, 33) any	asked	asked	same	283	25102	14160	30615	17480	51561	31837	4495	read
+2	Bridge.M12Client.gap() any	asked	asked	same	316	13137	12428	13916	13271	25571	25253	2459	read
+2	Bridge.M12Client.gapSum() any	asked	asked	same	292	13017	12363	13683	12950	25134	25968	2474	read
+2	Bridge.M13Client.round3H() any	asked	asked	same	303	14063	13659	16101	15637	30462	31093	2563	read
+2	Bridge.M13Client.control() any	asked	asked	same	312	15601	14486	18660	18005	32502	32478	3037	read
+2	Bridge.M13Client.halves() any	asked	asked	same	314	16028	15175	22070	21007	36281	36479	4529	read
+2	Bridge.M13Client.pinned() 0	asked	asked	same	417	18116	17186	25741	25997	29131	33039	2815	read
+2	Bridge.M15Client.pinnedCap() 5	asked	asked	same	480	19256	16974	29527	28748	33347	36054	3221	read
+2	Bridge.M15Client.pinnedOff() 1	asked	asked	same	424	17892	15995	25877	24945	29430	33425	2946	read
+2	Bridge.M15Client.chased() 1	asked	asked	same	471	15995	14214	22136	21787	25524	28418	2442	read
+2	Bridge.M15Client.pinned2() 1	asked	asked	same	426	17451	15681	25592	25163	29339	34043	2830	read
+2	Bridge.M15Client.pinnedBy(1) 1	asked	asked	same	447	21428	16491	29486	28974	34338	38829	4357	read
+2	Bridge.M15Client.pinnedBy(2) 1	asked	asked	same	440	19788	17583	29739	28652	32084	39921	4627	read
+2	Bridge.M15Client.pinnedSum() 1	refused	term	-	411	23526	21215	0	0	23526	21215	2550	read
+2	Bridge.M13Client.round3H() 5	refused	term	-	461	24462	21790	0	0	24462	21790	2083	read
+2	Bridge.M16Client.rounded() any	asked	asked	same	333	15064	14027	17902	15364	27450	25572	2687	read
+2	Bridge.M1Client.bounded(2) any	refused	notAlone	-	278	206	84	0	0	206	84	240	read
+2	Bridge.M1Client.bounded(2) 4	asked	asked	same	360	13455	10979	18288	17625	20637	22136	2821	read
+2	Bridge.M1Client.bounded(4) any	asked	asked	same	273	9956	8277	10296	9807	18213	17861	2385	read
+2	Bridge.M1Client.bounded(3) 2	asked	asked	same	386	14243	11724	19424	19118	22272	23855	2996	read
+2	Bridge.M1Client.bounded(3) 4	asked	asked	same	501	13966	11432	19652	22062	20910	22085	3263	read
+2	Bridge.M1Tests.nb(4) 4	asked	asked	same	389	17853	11219	18487	18039	22583	23533	2584	read
+2	Bridge.M21Client.priced(2, 3) 3	asked	asked	same	454	19938	17320	31884	32531	53260	44053	5140	read
+2	Bridge.M25Client.halves(7) 0	asked	asked	same	563	18017	15070	29930	28579	32649	39568	4515	read
+2	Bridge.M2Client.between(1, 3) 0	asked	asked	same	682	15146	12556	21379	20862	27738	34274	4815	read
+2	Bridge.M2Client.between(2, 2) any	asked	asked	same	329	10034	9560	12176	10652	19551	19458	3019	read
+2	Bridge.M2Client.between(2, 2) 1	asked	asked	same	454	14590	13221	21298	26629	23647	26018	3260	read
+2	Bridge.M2Client.between(2, 2) 3	asked	asked	same	423	14569	12776	21562	20867	25459	26433	3446	read
+2	Bridge.M2Client.between'(3, 1) any	asked	asked	same	340	9838	8839	11861	11291	19694	20402	3420	read
+2	Bridge.M2Client.between'(1, 3) 4	asked	asked	same	481	14808	12287	23252	20276	24160	32919	4120	read
+2	Bridge.M2Client.between'(2, 2) 1	asked	asked	same	657	14128	12282	20726	20934	24530	26580	4514	read
+2	Bridge.M3Client.shifted(0, 3) any	asked	asked	same	321	11875	10305	12107	11857	21518	21894	4688	read
+2	Bridge.M3Client.shifted(0, 3) 0	asked	asked	same	423	18704	14069	26669	32095	31527	29368	3407	read
+2	Bridge.M3Client.shifted(1, 3) any	asked	asked	same	301	11543	11007	13448	11690	21040	21017	3295	read
+2	Bridge.M3Client.shifted(1, 3) 5	asked	asked	same	505	16106	14388	23573	22460	25441	27011	3604	read
+2	Bridge.M3Client.shifted(3, 1) any	asked	asked	same	300	10959	10659	11930	11208	22347	21744	3310	read
+2	Bridge.M3Client.shifted(2, 2) any	asked	asked	same	300	10780	10460	13113	10847	20516	20962	3036	read
+2	Bridge.M3Client.shifted(3, 1) 2	asked	asked	same	499	16661	17482	28898	23426	25667	30314	3737	read
+2	Bridge.M3Client.shifted'(1, 3) any	asked	asked	same	325	10865	10217	11955	10717	23226	24046	3484	read
+2	Bridge.M3Client.shifted'(0, 3) 0	asked	asked	same	511	15987	14638	24975	23780	26735	28706	3745	read
+2	Bridge.M3Client.shifted'(1, 3) 5	asked	asked	same	555	16486	14030	23066	25202	29143	25642	4076	read
+2	Bridge.M3Client.shifted'(3, 1) any	asked	asked	same	269	10689	10094	12066	10869	23371	23814	3287	read
+2	Bridge.M3Client.shifted(2, 2) 2	asked	asked	same	474	14788	13171	22064	22694	25897	33000	3129	read
+2	Bridge.M3Client.shifted(2, 2) 4	asked	asked	same	560	18158	29605	24056	23471	26174	25912	3845	read
+2	Bridge.M3Client.shifted(0, 3) 5	asked	asked	same	419	15084	13720	24591	27566	26358	29728	3454	read
+2	Bridge.M3Client.shifted(1, 3) 0	asked	asked	same	487	17227	14936	26923	23609	37022	28241	3617	read
+2	Bridge.M3Client.shifted(2, 2) 0	asked	asked	same	656	21240	19658	31669	29381	26383	26371	4916	read
+2	Bridge.M3Client.shifted(2, 2) 5	asked	asked	same	477	16298	13667	21067	21740	25498	27336	3189	read
+2	Bridge.M3Client.shifted(3, 1) 0	asked	asked	same	438	14617	13273	21348	20509	23222	27879	3432	read
+2	Bridge.M3Client.shifted(3, 1) 5	asked	asked	same	493	18963	13628	21827	21366	28159	27903	4058	read
+2	Bridge.M4Client.plusLo(2, 4) any	asked	asked	same	285	12479	11146	11467	10224	22158	23128	3236	read
+2	Bridge.M4Client.plusLo(2, 4) 1	asked	asked	same	449	18193	20044	25696	24310	26194	27711	3517	read
+2	Bridge.M4Client.plusLo(2, 4) 2	asked	asked	same	441	17528	15017	23643	22218	27286	29920	3282	read
+2	Bridge.M4Client.plusLo(2, 4) 7	asked	asked	same	452	18235	15513	24294	25860	30434	29727	3600	read
+2	Bridge.M4Client.plusLo(4, 2) any	asked	asked	same	263	12300	11603	11490	10490	23887	22521	3338	read
+2	Bridge.M4Client.plusLo(2, 4) 4	asked	asked	same	425	17514	15810	23471	22228	25942	27583	3465	read
+2	Bridge.M4Client.plusLo(2, 4) 6	asked	asked	same	443	17783	15283	23991	23351	26987	27790	3551	read
+2	Bridge.M4Client.plusLo(3, 3) any	asked	asked	same	277	12242	11279	11357	10411	21342	20891	3054	read
+2	Bridge.M4Client.plusLo(3, 3) 2	asked	asked	same	405	17317	15501	24397	23482	26091	26980	3432	read
+2	Bridge.M4Client.plusLo(3, 3) 5	asked	asked	same	430	17782	15447	23141	22991	26627	28159	3400	read
+2	Bridge.M4Client.plusLo(3, 3) 7	asked	asked	same	420	18969	15822	24234	24210	26828	28266	3422	read
+2	Bridge.M4Tests.plusLoR(2, 4) 2	asked	asked	same	432	18085	16146	26417	26306	30985	32327	3459	read
+2	Bridge.M4Tests.retLo(2, 4) any	asked	asked	same	336	9855	9720	13062	11757	19702	22541	3829	read
+2	Bridge.M4Tests.retLo(2, 4) 3	asked	asked	same	414	14090	12733	23514	20724	24017	27424	3511	read
+2	Bridge.M4Tests.retLo(2, 4) 2	asked	asked	same	511	16168	15126	29787	26017	27306	27220	3911	read
+2	Bridge.M4Tests.maxLo(2, 4) 1	refused	term	-	454	8879	6501	0	0	8879	6501	1313	read
+2	Bridge.M5Client.sum2(2) any	asked	asked	same	282	13229	12119	12372	10925	24230	24243	2901	read
+2	Bridge.M5Client.sum2(2) 0	refused	term	-	475	21456	17156	0	0	21456	17156	1496	read
+2	Bridge.M5Client.sum2(2) 3	refused	term	-	493	22717	17789	0	0	22717	17789	1859	read
+2	Bridge.M5Client.sum2(2) 4	refused	term	-	458	22032	16218	0	0	22032	16218	1540	read
+2	Bridge.M5Client.sum2(2) 1	refused	term	-	437	19456	17114	0	0	19456	17114	1412	read
+2	Bridge.M5Client.sum2(2) 2	refused	term	-	579	24532	16619	0	0	24532	16619	1604	read
+2	Bridge.M5Client.sum2(2) 5	refused	term	-	425	21546	16994	0	0	21546	16994	1423	read
+2	Bridge.M5Client.sum2(0) any	asked	asked	same	276	13219	12199	12026	12154	25687	23509	3100	read
+2	Bridge.M5Tests.sum2U(2, 3) any	asked	asked	same	322	16592	15485	17941	21213	48051	33952	4232	read
+2	Bridge.M5Tests.sum2U(2, 3) 3	refused	term	-	498	22746	18164	0	0	22746	18164	2062	read
+2	Bridge.M5Tests.sum2U(2, 3) 7	refused	term	-	475	22428	18384	0	0	22428	18384	2013	read
+2	Bridge.M5Tests.sum2U(3, 2) any	asked	asked	same	282	14966	14934	16879	16554	31141	33224	3984	read
+2	Bridge.M5Tests.dbl(2) 3	refused	term	-	575	20439	16212	0	0	20439	16212	1677	read
+2	Bridge.M5Tests.sumSS(2) 1	refused	term	-	500	23282	20355	0	0	23282	20355	1524	read
+2	Bridge.M5Tests.sumSS(2) 5	refused	term	-	558	24986	31997	0	0	24986	31997	1640	read
+2	Bridge.M5Tests.two2(1, 3, 5) any	asked	asked	same	471	13952	12796	17561	14633	26067	29870	6288	read
+2	Bridge.M5Tests.two2(3, 1, 5) any	asked	asked	same	344	12242	11603	15602	15154	26013	28574	5000	read
+2	Bridge.M5Tests.two2(2, 2, 5) any	asked	asked	same	486	12347	11902	17799	14891	26327	25592	4086	read
+2	Bridge.M5Tests.rel2(2) 5	refused	term	-	480	23866	18969	0	0	23866	18969	1732	read
+2	Bridge.M6Client.capped(2, 5) 5	refused	term	-	512	23326	17697	0	0	23326	17697	1978	read
+2	Bridge.M6Client.capped(2, 4) 5	refused	term	-	489	26132	25897	0	0	26132	25897	1881	read
+2	Bridge.M6Client.capped(2, 4) 4	refused	term	-	657	36168	22994	0	0	36168	22994	3263	read
+2	Bridge.M6Client.upTo(2) 5	refused	term	-	621	22773	18492	0	0	22773	18492	1629	read
+2	Bridge.M6Client.upTo(2) 3	refused	term	-	505	22702	25083	0	0	22702	25083	1428	read
+2	Bridge.M6Client.downTo(10) 3	refused	term	-	514	23577	19273	0	0	23577	19273	1462	read
+2	Bridge.M6Client.coins(12) 5	refused	term	-	562	30279	20116	0	0	30279	20116	1525	read
+2	Bridge.M6Client.coins(12) 7	refused	term	-	518	26956	19765	0	0	26956	19765	1414	read
+2	Bridge.M6Client.parity(10) 3	refused	term	-	536	23521	18649	0	0	23521	18649	1484	read
+2	Bridge.M5Tests.sum2U(2, 3) 6	refused	term	-	469	28748	24500	0	0	28748	24500	2205	read
+2	Bridge.M6Tests.twiceOnce(2) 5	refused	term	-	653	19082	14101	0	0	19082	14101	3170	read
+2	Bridge.M7Max.maxF(9, 3) 5	refused	term	-	500	13160	9404	0	0	13160	9404	1940	read
+2	Bridge.M7Max.maxF(3, 9) 5	refused	term	-	502	13157	8745	0	0	13157	8745	1988	read
+2	Bridge.M7Max.maxF(3, 3) 5	refused	term	-	606	15273	11278	0	0	15273	11278	2606	read
+2	Bridge.M7Max.maxF(3, 3) any	refused	term	-	339	10854	8410	0	0	10854	8410	1823	read
+2	Bridge.M7Max.exchanged(3, 9) 5	refused	term	-	505	12032	8009	0	0	12032	8009	1822	read
+2	Bridge.M7Max.exchanged(9, 9) 5	refused	term	-	661	13056	8955	0	0	13056	8955	2679	read
+2	Bridge.M7Max.oneList(3, 9) 5	refused	term	-	533	13511	9593	0	0	13511	9593	1908	read
+2	Bridge.M7Max.oneList(9, 9) 5	refused	term	-	476	12905	9813	0	0	12905	9813	1822	read
+2	Bridge.M7Max.twiceChosen(1) 3	refused	term	-	463	6952	5068	0	0	6952	5068	1097	read
+2	Bridge.M7Max.once(1) 3	refused	term	-	418	6721	4982	0	0	6721	4982	855	read
+2	Bridge.M7Client.twice(3, 9) 4	refused	term	-	405	18489	13364	0	0	18489	13364	1429	read
+2	Bridge.M7Client.twice(0, 9) 5	refused	term	-	473	19779	16041	0	0	19779	16041	1415	read
+2	Bridge.M7Client.odd(0) 4	refused	term	-	485	17139	13762	0	0	17139	13762	1107	read
+2	Bridge.M7Client.odd(0) 0	refused	term	-	481	16628	15314	0	0	16628	15314	1299	read
+2	Bridge.M7Client.twiceBeside(2) 4	refused	term	-	481	19283	16347	0	0	19283	16347	1440	read
+2	Bridge.M7Client.capped(2, 4) any	asked	asked	same	298	17027	16859	16633	14710	29465	31140	4135	read
+2	Bridge.M7Client.capped(2, 3) any	asked	asked	same	366	16327	14881	17644	16648	36574	31210	4313	read
+2	Bridge.M7Client.ordered(3, 1) any	asked	asked	same	343	14706	13328	15013	14879	32881	36095	3771	read
+2	Bridge.M7Client.ordered(1, 3) any	asked	asked	same	304	14886	13239	14852	13696	26331	26695	3861	read
+2	Bridge.M7Client.climb(0) any	asked	asked	same	276	13789	12738	13200	12877	26643	26490	3077	read
+2	Bridge.M7Client.parity(0) any	asked	asked	same	298	12891	11930	12212	12116	24406	23984	2888	read
+2	Bridge.M7Client.together(5) any	asked	asked	same	337	13386	11732	12173	9472	23487	20412	2997	read
+2	Bridge.M7Client.together(0) any	asked	asked	same	262	12902	11817	11359	9926	21443	27283	2706	read
+2	Bridge.M7Client.twice(0, 9) 4	refused	term	-	596	20151	13715	0	0	20151	13715	1794	read
+2	Bridge.M7Client.odd(0) 5	refused	term	-	432	17923	14424	0	0	17923	14424	1036	read
+2	Bridge.M7Client.twiceBeside(1) 4	refused	term	-	522	19716	14937	0	0	19716	14937	1564	read
+2	Bridge.M7Client.twiceBeside(2) 7	refused	term	-	435	18624	14637	0	0	18624	14637	1372	read
+2	Bridge.M8Client.sides(3, 2) any	refused	term	-	315	8654	6109	0	0	8654	6109	1704	read
+2	Bridge.M8Client.sides(2, 3) any	refused	term	-	288	8829	6447	0	0	8829	6447	1754	read
+2	Bridge.M8Client.unreadSide(3, 2) any	refused	term	-	316	8907	6430	0	0	8907	6430	2043	read
+2	Bridge.M8Client.sidesBare(3, 2) any	refused	term	-	253	8706	6005	0	0	8706	6005	1843	read
+2	Bridge.M8Client.level(2) any	asked	asked	same	259	15110	12665	14086	13362	28006	26623	3225	read
+2	Bridge.M8Client.chain(3, 5) any	asked	asked	same	352	14593	13056	23862	22749	39505	33734	6671	read
+2	Bridge.M8Client.chain(5, 3) any	asked	asked	same	265	14506	13202	26585	23988	35384	35110	4625	read
+2	Bridge.M8Client.tail() any	asked	asked	same	425	14312	14515	20171	18542	29662	29301	3672	read
+2	Bridge.M8Client.shared(2, 1) any	asked	asked	same	327	15189	16590	14960	14001	28093	27976	4096	read
+2	Bridge.M8Client.sharedTwice(3, 2) any	asked	asked	same	275	16512	14986	20865	20017	37560	38872	4943	read
+2	Bridge.M8Client.shared(5, 1) any	asked	asked	same	306	16279	14518	17034	15316	27790	27165	3787	read
+2	Bridge.M8Client.shared(100, 10) any	asked	asked	same	282	24335	14839	31534	14265	51330	34793	3885	read
+2	Bridge.M8Client.threeUp(1) any	asked	asked	same	318	18657	17171	17570	12988	22564	22607	3329	read
+2	Bridge.M8Client.sides(3, 2) 1	refused	term	-	459	8381	5964	0	0	8381	5964	1717	read
+2	Bridge.M8Client.readTwice(4) any	refused	term	-	273	7660	5369	0	0	7660	5369	1103	read
+2	Bridge.M7Client.climb(0) 3	refused	term	-	408	19574	16567	0	0	19574	16567	1468	read
+2	Bridge.M8Client.shared(100, 90) any	asked	asked	same	321	23431	13023	27204	14224	47594	29670	3747	read
+2	Bridge.M9Client.part(5, 1, 1) any	asked	asked	same	268	14716	13226	16934	15252	28306	28368	4379	read
+2	Bridge.M9Client.part(5, 1, 4) any	asked	asked	same	311	13998	13246	16441	15477	27700	27692	4446	read
+2	Bridge.M9Client.nested(2, 1) any	asked	asked	same	295	17634	15639	21445	20346	35669	35437	5204	read
+2	Bridge.M9Client.nested(2, 2) any	asked	asked	same	292	17512	16018	27652	25826	38510	38617	5031	read
+2	Bridge.M9Client.evens(1) any	asked	asked	same	358	12147	11447	11482	10434	21673	26192	2965	read
+2	Bridge.M9Client.nested(13, 12) any	asked	asked	same	265	17438	14859	24252	24221	55269	38608	5733	read
+2	Bridge.M9Client.part(64, 1, 1) any	asked	asked	same	353	24446	16920	31239	20484	50287	32144	4819	read
+2	Bridge.M9Client.upTo() any	asked	asked	same	388	9416	6867	8603	6282	12044	12026	1687	read
+2	Bridge.M9Client.under(5, 9) any	asked	asked	same	301	12807	11151	20650	19628	31111	30253	4108	read
+2	Bridge.M9Client.underOr(5, 7) 2	refused	term	-	401	10299	7368	0	0	10299	7368	2342	read
+2	Bridge.M9Client.underOr(5, 2) 2	refused	term	-	405	12696	12139	0	0	12696	12139	2375	read
+2	Bridge.M9Client.underOr(5, 7) 3	refused	term	-	533	16728	11192	0	0	16728	11192	3240	read
+2	Bridge.M11Client.odd() any	asked	asked	same	428	20925	14859	12726	17043	22252	23741	3216	read
+2	Bridge.M9Client.partBare(5, 1, 1) any	asked	asked	same	341	16058	14044	17580	18582	34466	36343	4525	read
+2	Bridge.M9Client.evens(6) any	asked	asked	same	350	14143	12287	13003	11655	23080	27312	3107	read
+2	Bridge.M9Client.chase() any	asked	asked	same	474	15502	16101	16661	17657	30281	32027	4243	read
+2	Bridge.M9Client.under(5, 9) 2	asked	asked	same	473	23255	21122	37340	46181	40987	44893	5696	read
+2	Bridge.M9Client.under(5, 9) 3	asked	asked	same	453	21978	18316	43832	41696	44531	49845	4786	read
+2	Bridge.M9Client.upTo() 2	asked	asked	same	579	15202	11311	16093	17528	20442	22674	2744	read
+2	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	refused	term	-	478	3961	1502	0	0	3961	1502	887	read
+2	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	refused	term	-	456	3934	1530	0	0	3934	1530	861	read
+2	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	refused	term	-	494	936	2592	0	0	936	2592	887	read
+2	Bridge.R1Tests.qt6((0, 7)) (0, 7)	refused	term	-	458	4997	2161	0	0	4997	2161	1264	read
+2	Bridge.R1Tests.qt6((2, 7)) (2, 8)	refused	notAlone	-	375	175	103	0	0	175	103	152	read
+2	Bridge.R1Tests.qt7((2, 7)) (2, 8)	refused	term	-	370	4016	1542	0	0	4016	1542	881	read
+2	Bridge.M1Client.bounded(⊥) any	refused	undefined	-	257	680	10666	0	0	680	10666	2822	read
+2	Bridge.M1Client.bounded(⊥) 0	refused	undefined	-	420	556	14150	0	0	556	14150	2545	read
+2	Bridge.M1Client.bounded(4) 4	asked	asked	same	461	15183	15291	23401	19560	22593	30255	2524	read
+2	Bridge.R4Tests.twoPub(3, 1) any	asked	asked	same	410	12202	9684	8460	7128	14229	13798	3998	read
+2	Bridge.R4Tests.twoPub(1, 3) 2	asked	asked	same	461	11668	9733	15805	15604	21878	23263	3099	read
+2	Bridge.R4Tests.mutLo(1, 3) 2	asked	asked	same	463	14567	14067	27268	26831	27716	29515	3660	read
+2	Bridge.R4Tests.mutLo(3, 1) 3	asked	asked	same	422	16736	12810	22125	20621	27472	36339	3336	read
+2	Bridge.R4Tests.mutLo(3, 1) 2	asked	asked	same	415	15479	13127	24658	25142	25099	27055	3824	read
+2	Bridge.R4Tests.mutLo(1, 3) 1	asked	asked	same	638	16422	13489	23568	23123	26381	29457	3749	read
+2	Bridge.M19Client.equation() any	asked	asked	same	385	11819	11468	14970	13388	23429	26200	2216	read
+2	Bridge.M19Client.raised() any	asked	asked	same	331	8820	7869	8758	8175	15509	15467	1502	read
+2	Bridge.M19Client.summed() any	asked	asked	same	336	8508	7615	8707	7637	15595	16587	1395	read
+2	Bridge.M19Client.raised() 0	refused	notAlone	-	463	119	23	0	0	119	23	85	read
+3	Bridge.M2Client.between(3, 1) any	asked	asked	same	872	12538	15106	15028	17032	26642	26772	5177	read
+3	Bridge.M2Client.between(3, 1) 2	asked	asked	same	818	18091	19182	27561	29597	31551	34410	5192	read
+3	Bridge.M2Client.between(1, 3) 4	asked	asked	same	660	17918	18245	27333	28593	31528	33735	4437	read
+3	Bridge.M2Client.between(1, 3) any	asked	asked	same	406	11682	13062	15372	16946	26030	26678	4102	read
+3	Bridge.A4Tests.par2(3) any	asked	asked	same	406	10838	12297	10484	11696	21513	21286	3325	read
+3	Bridge.A4Tests.par2(3) 3	asked	asked	same	588	18696	19103	24751	26639	31668	33745	3686	read
+3	Bridge.A4Tests.cs(0) any	refused	term	-	456	8914	8745	0	0	8914	8745	1459	read
+3	Bridge.A4Tests.cs(1) any	refused	term	-	371	8640	8892	0	0	8640	8892	1499	read
+3	Bridge.A4Tests.three(0) any	asked	asked	same	417	12772	15124	14568	16839	27404	27265	3999	read
+3	Bridge.A4Tests.threeH(0) any	asked	asked	same	410	13184	14963	14948	16506	28707	28602	3784	read
+3	Bridge.A4Tests.twoRows(0) any	asked	asked	same	352	11574	13333	12539	14078	24327	25136	3600	read
+3	Bridge.A5Tests.threeRows(0) any	asked	asked	same	393	13789	15199	15182	16901	27868	28052	3640	read
+3	Bridge.A5Tests.twoSat(0) any	asked	asked	same	367	12102	13924	12846	14073	24325	25080	3430	read
+3	Bridge.A5Tests.cutFull(0) any	asked	asked	same	393	11672	14021	12970	14357	24983	25586	3394	read
+3	Bridge.A5Tests.cutLess(0) any	asked	asked	same	365	12177	13829	13610	15413	24561	25997	3752	read
+3	Bridge.A5Tests.badHint(0) any	asked	asked	same	381	13247	14780	15327	16794	28423	29441	3435	read
+3	Bridge.M13Client.round3() any	asked	asked	same	442	18431	21516	21277	22827	44615	42800	3890	read
+3	Bridge.M13Client.pinned() 1	asked	asked	same	592	25288	27459	38321	39897	43239	50502	4378	read
+3	Bridge.M9Client.part(64, 100, 100) any	asked	asked	same	432	36203	21802	44451	25615	72548	41366	6913	read
+3	Bridge.M9Client.part(100, 10, 200) any	asked	asked	same	413	50956	21299	63275	23928	103193	42762	6546	read
+3	Bridge.M9Client.part(100, 200, 10) any	asked	asked	same	429	52137	21038	62486	26408	73536	38229	7025	read
+3	Bridge.M9Client.part(100, 60, 60) any	asked	asked	same	326	25192	15154	36025	18544	50588	37394	4416	read
+3	Bridge.M9Client.part(1000, 499, 499) any	asked	asked	same	426	122984	15573	156108	17232	244161	31483	5343	read
+3	Bridge.M9Client.part(100, 10, 10) any	asked	asked	same	506	24891	14412	33457	17978	47106	31312	4205	read
+3	Bridge.M10Client.grow() any	asked	asked	same	283	11993	12731	10595	11758	21640	22202	2142	read
+3	Bridge.M10Client.later(1) any	asked	asked	same	322	15401	13916	14352	15095	28498	28844	3207	read
+3	Bridge.M9Client.under(100, 200) 60	asked	asked	same	451	51389	19139	66668	31089	75441	42369	4796	read
+3	Bridge.M9Client.under(100, 200) 49	asked	asked	same	607	45101	19235	58230	33383	89621	39461	4462	read
+3	Bridge.M11Client.doubled(5) any	asked	asked	same	273	12148	12936	12263	12518	23442	24803	2725	read
+3	Bridge.M11Client.doubled(4) any	asked	asked	same	278	11927	12738	12210	16077	24709	23728	2800	read
+3	Bridge.M11Client.three(3, 1) any	asked	asked	same	282	26990	16356	27810	27560	37777	33739	6903	read
+3	Bridge.M11Client.three(4, 1) any	asked	asked	same	274	14774	15848	17712	18643	32353	33319	4399	read
+3	Bridge.M11Client.three(100, 40) any	asked	asked	same	308	23693	15791	29736	19092	53207	32813	4400	read
+3	Bridge.M11Client.three(3, 1) 2	refused	term	-	438	21920	21190	0	0	21920	21190	2676	read
+3	Bridge.M10Client.later(0) any	asked	asked	same	269	13154	14562	14672	15582	30261	29177	4094	read
+3	Bridge.M12Client.crowded(30) 1	refused	term	-	512	29882	26334	0	0	29882	26334	4508	read
+3	Bridge.M11Client.three(100, 40) 80	refused	term	-	489	43048	21344	0	0	43048	21344	2791	read
+3	Bridge.M12Client.crowded(30) any	asked	asked	same	398	18135	19060	27272	24278	45448	39360	5709	read
+3	Bridge.M11Client.three(100, 33) any	asked	asked	same	293	23747	15274	29387	17924	52418	32000	4583	read
+3	Bridge.M12Client.gap() any	asked	asked	same	323	12534	13714	13084	14002	25397	25906	2468	read
+3	Bridge.M12Client.gapSum() any	asked	asked	same	304	12634	13739	14360	14103	25721	28102	2498	read
+3	Bridge.M13Client.round3H() any	asked	asked	same	321	13480	14601	15703	16846	30338	30202	2624	read
+3	Bridge.M13Client.control() any	asked	asked	same	279	16171	17235	18020	20421	35674	32734	3201	read
+3	Bridge.M13Client.halves() any	asked	asked	same	306	15109	16411	21539	22421	38015	38404	4164	read
+3	Bridge.M13Client.pinned() 0	asked	asked	same	471	17006	17762	25263	26770	29594	33923	2832	read
+3	Bridge.M15Client.pinnedCap() 5	asked	asked	same	409	18273	17928	27428	28007	32151	35575	2987	read
+3	Bridge.M15Client.pinnedOff() 1	asked	asked	same	483	16182	16824	24687	26741	29546	33219	2729	read
+3	Bridge.M15Client.chased() 1	asked	asked	same	479	14781	17550	21921	23063	25830	30726	2334	read
+3	Bridge.M15Client.pinned2() 1	asked	asked	same	442	16155	17018	24832	25881	30745	32698	2775	read
+3	Bridge.M15Client.pinnedBy(1) 1	asked	asked	same	531	20142	21021	28122	32837	32137	37162	4136	read
+3	Bridge.M15Client.pinnedBy(2) 1	asked	asked	same	480	16704	17595	26909	30788	33005	35597	3651	read
+3	Bridge.M15Client.pinnedSum() 1	refused	term	-	463	22618	23944	0	0	22618	23944	2639	read
+3	Bridge.M13Client.round3H() 5	refused	term	-	456	22888	22896	0	0	22888	22896	2175	read
+3	Bridge.M16Client.rounded() any	asked	asked	same	304	10087	11647	15935	16330	25281	26462	2370	read
+3	Bridge.M1Client.bounded(2) any	refused	notAlone	-	270	227	285	0	0	227	285	88	read
+3	Bridge.M1Client.bounded(2) 4	asked	asked	same	400	12978	13491	18828	19971	21888	23566	2781	read
+3	Bridge.M1Client.bounded(4) any	asked	asked	same	324	8409	9278	9817	9639	16672	17636	2573	read
+3	Bridge.M1Client.bounded(3) 2	asked	asked	same	421	12407	13357	18108	18422	20831	22728	2697	read
+3	Bridge.M1Client.bounded(3) 4	asked	asked	same	406	12266	12668	17597	18481	20566	22034	2623	read
+3	Bridge.M1Tests.nb(4) 4	asked	asked	same	384	13063	12594	17490	18295	21894	21942	2438	read
+3	Bridge.M21Client.priced(2, 3) 3	asked	asked	same	479	17043	17767	29676	30986	35618	39668	4615	read
+3	Bridge.M25Client.halves(7) 0	asked	asked	same	472	15293	15961	25709	26402	30258	32463	3584	read
+3	Bridge.M2Client.between(1, 3) 0	asked	asked	same	390	13960	13189	19356	20665	23032	25400	3803	read
+3	Bridge.M2Client.between(2, 2) any	asked	asked	same	280	9364	9696	10481	12442	18260	18710	2843	read
+3	Bridge.M2Client.between(2, 2) 1	asked	asked	same	428	12310	13927	18296	20122	22419	23588	3069	read
+3	Bridge.M2Client.between(2, 2) 3	asked	asked	same	420	12259	13303	19326	19790	23526	24589	3051	read
+3	Bridge.M2Client.between'(3, 1) any	asked	asked	same	324	8574	9441	10675	11538	19428	20546	3307	read
+3	Bridge.M2Client.between'(1, 3) 4	asked	asked	same	520	13310	13531	19508	20658	22887	26559	3475	read
+3	Bridge.M2Client.between'(2, 2) 1	asked	asked	same	397	12009	12729	18749	19664	22145	25016	3281	read
+3	Bridge.M3Client.shifted(0, 3) any	asked	asked	same	325	14220	11348	10733	11542	19868	22809	3077	read
+3	Bridge.M3Client.shifted(0, 3) 0	asked	asked	same	407	13151	14720	19751	20551	22395	24656	3096	read
+3	Bridge.M3Client.shifted(1, 3) any	asked	asked	same	265	9459	10360	10205	10882	19400	18893	2887	read
+3	Bridge.M3Client.shifted(1, 3) 5	asked	asked	same	527	13715	14456	20221	21324	26093	29871	3295	read
+3	Bridge.M3Client.shifted(3, 1) any	asked	asked	same	286	10449	13993	18432	13697	27203	21018	2950	read
+3	Bridge.M3Client.shifted(2, 2) any	asked	asked	same	376	11549	13570	12007	12943	18983	19275	3712	read
+3	Bridge.M3Client.shifted(3, 1) 2	asked	asked	same	436	13671	14152	20036	21207	23212	25601	3728	read
+3	Bridge.M3Client.shifted'(1, 3) any	asked	asked	same	302	9555	10341	10380	11140	20202	19919	3122	read
+3	Bridge.M3Client.shifted'(0, 3) 0	asked	asked	same	480	13816	14195	21516	22524	27669	26586	3354	read
+3	Bridge.M3Client.shifted'(1, 3) 5	asked	asked	same	455	13967	14930	23750	24601	24319	25696	3621	read
+3	Bridge.M3Client.shifted'(3, 1) any	asked	asked	same	387	11622	12019	10490	11159	20224	19774	3179	read
+3	Bridge.M3Client.shifted(2, 2) 2	asked	asked	same	461	13431	14729	21004	20760	23620	26311	2903	read
+3	Bridge.M3Client.shifted(2, 2) 4	asked	asked	same	462	15251	14969	20135	21341	24783	25192	3278	read
+3	Bridge.M3Client.shifted(0, 3) 5	asked	asked	same	714	14178	17789	21056	21951	24587	25961	3426	read
+3	Bridge.M3Client.shifted(1, 3) 0	asked	asked	same	409	13491	15006	20291	22139	28022	25900	3309	read
+3	Bridge.M3Client.shifted(2, 2) 0	asked	asked	same	469	12899	14049	20153	22710	23527	25615	3034	read
+3	Bridge.M3Client.shifted(2, 2) 5	asked	asked	same	421	14432	14982	20362	21408	23411	25144	3109	read
+3	Bridge.M3Client.shifted(3, 1) 0	asked	asked	same	475	13513	14349	21962	22481	23770	25785	3254	read
+3	Bridge.M3Client.shifted(3, 1) 5	asked	asked	same	467	14346	14172	21143	22559	25395	26677	3246	read
+3	Bridge.M4Client.plusLo(2, 4) any	asked	asked	same	312	11669	12569	11284	11319	21737	22677	3079	read
+3	Bridge.M4Client.plusLo(2, 4) 1	asked	asked	same	452	16484	17359	24102	25520	26345	29013	3513	read
+3	Bridge.M4Client.plusLo(2, 4) 2	asked	asked	same	426	16381	17109	24379	24961	26941	29740	3419	read
+3	Bridge.M4Client.plusLo(2, 4) 7	asked	asked	same	454	16251	17216	22683	23212	28640	28011	3428	read
+3	Bridge.M4Client.plusLo(4, 2) any	asked	asked	same	282	13763	12300	10627	11247	22414	22369	3232	read
+3	Bridge.M4Client.plusLo(2, 4) 4	asked	asked	same	433	21083	21766	23039	23786	26865	28543	3371	read
+3	Bridge.M4Client.plusLo(2, 4) 6	asked	asked	same	467	16952	17249	23434	23562	26406	27734	3506	read
+3	Bridge.M4Client.plusLo(3, 3) any	asked	asked	same	258	11163	12298	10385	10772	21378	21137	2891	read
+3	Bridge.M4Client.plusLo(3, 3) 2	asked	asked	same	411	16110	17083	24645	23634	26643	28206	3224	read
+3	Bridge.M4Client.plusLo(3, 3) 5	asked	asked	same	428	16368	17555	22997	23654	27522	27810	3257	read
+3	Bridge.M4Client.plusLo(3, 3) 7	asked	asked	same	436	17347	17820	24367	25264	25979	29390	3440	read
+3	Bridge.M4Tests.plusLoR(2, 4) 2	asked	asked	same	444	16690	19453	22468	23208	26251	28148	3321	read
+3	Bridge.M4Tests.retLo(2, 4) any	asked	asked	same	286	8388	9371	10717	11167	18540	18618	2885	read
+3	Bridge.M4Tests.retLo(2, 4) 3	asked	asked	same	408	17503	15183	20272	21985	23653	25469	3447	read
+3	Bridge.M4Tests.retLo(2, 4) 2	asked	asked	same	461	13601	14051	19420	21027	22689	24988	3342	read
+3	Bridge.M4Tests.maxLo(2, 4) 1	refused	term	-	409	7987	7310	0	0	7987	7310	1393	read
+3	Bridge.M5Client.sum2(2) any	asked	asked	same	268	12661	15469	10359	12298	22195	20937	2809	read
+3	Bridge.M5Client.sum2(2) 0	refused	term	-	454	20507	20441	0	0	20507	20441	1478	read
+3	Bridge.M5Client.sum2(2) 3	refused	term	-	573	18125	18090	0	0	18125	18090	1370	read
+3	Bridge.M5Client.sum2(2) 4	refused	term	-	399	23593	18725	0	0	23593	18725	1982	read
+3	Bridge.M5Client.sum2(2) 1	refused	term	-	844	17623	20187	0	0	17623	20187	1392	read
+3	Bridge.M5Client.sum2(2) 2	refused	term	-	418	17214	17037	0	0	17214	17037	1383	read
+3	Bridge.M5Client.sum2(2) 5	refused	term	-	434	17845	17116	0	0	17845	17116	1307	read
+3	Bridge.M5Client.sum2(0) any	asked	asked	same	296	18088	14743	15276	17499	27135	30710	4076	read
+3	Bridge.M5Tests.sum2U(2, 3) any	asked	asked	same	355	13494	16019	16610	16331	29404	30898	3686	read
+3	Bridge.M5Tests.sum2U(2, 3) 3	refused	term	-	412	19486	18500	0	0	19486	18500	1958	read
+3	Bridge.M5Tests.sum2U(2, 3) 7	refused	term	-	587	20041	18760	0	0	20041	18760	1978	read
+3	Bridge.M5Tests.sum2U(3, 2) any	asked	asked	same	285	13617	14590	15487	16662	29263	29109	3767	read
+3	Bridge.M5Tests.dbl(2) 3	refused	term	-	453	18086	15997	0	0	18086	15997	1584	read
+3	Bridge.M5Tests.sumSS(2) 1	refused	term	-	442	21875	21221	0	0	21875	21221	1894	read
+3	Bridge.M5Tests.sumSS(2) 5	refused	term	-	443	21079	19679	0	0	21079	19679	2001	read
+3	Bridge.M5Tests.two2(1, 3, 5) any	asked	asked	same	457	10119	14902	18258	15377	22322	26791	3582	read
+3	Bridge.M5Tests.two2(3, 1, 5) any	asked	asked	same	292	9827	10409	15045	16773	23480	24113	3944	read
+3	Bridge.M5Tests.two2(2, 2, 5) any	asked	asked	same	277	9841	10632	14106	14080	24797	22842	3490	read
+3	Bridge.M5Tests.rel2(2) 5	refused	term	-	468	20218	19151	0	0	20218	19151	1407	read
+3	Bridge.M6Client.capped(2, 5) 5	refused	term	-	467	19606	18413	0	0	19606	18413	1939	read
+3	Bridge.M6Client.capped(2, 4) 5	refused	term	-	413	25747	19040	0	0	25747	19040	1830	read
+3	Bridge.M6Client.capped(2, 4) 4	refused	term	-	408	21933	17700	0	0	21933	17700	1914	read
+3	Bridge.M6Client.upTo(2) 5	refused	term	-	596	18236	17865	0	0	18236	17865	1407	read
+3	Bridge.M6Client.upTo(2) 3	refused	term	-	427	17577	17083	0	0	17577	17083	1358	read
+3	Bridge.M6Client.downTo(10) 3	refused	term	-	458	24027	19876	0	0	24027	19876	1348	read
+3	Bridge.M6Client.coins(12) 5	refused	term	-	434	18411	16525	0	0	18411	16525	1287	read
+3	Bridge.M6Client.coins(12) 7	refused	term	-	611	21889	17098	0	0	21889	17098	1261	read
+3	Bridge.M6Client.parity(10) 3	refused	term	-	461	19369	17473	0	0	19369	17473	1429	read
+3	Bridge.M5Tests.sum2U(2, 3) 6	refused	term	-	431	25691	19107	0	0	25691	19107	2900	read
+3	Bridge.M6Tests.twiceOnce(2) 5	refused	term	-	497	11812	11603	0	0	11812	11603	2315	read
+3	Bridge.M7Max.maxF(9, 3) 5	refused	term	-	535	13289	11673	0	0	13289	11673	2444	read
+3	Bridge.M7Max.maxF(3, 9) 5	refused	term	-	537	13152	11340	0	0	13152	11340	2452	read
+3	Bridge.M7Max.maxF(3, 3) 5	refused	term	-	477	11907	11370	0	0	11907	11370	2396	read
+3	Bridge.M7Max.maxF(3, 3) any	refused	term	-	330	11999	11210	0	0	11999	11210	2446	read
+3	Bridge.M7Max.exchanged(3, 9) 5	refused	term	-	492	13306	11396	0	0	13306	11396	2413	read
+3	Bridge.M7Max.exchanged(9, 9) 5	refused	term	-	536	13172	11530	0	0	13172	11530	2435	read
+3	Bridge.M7Max.oneList(3, 9) 5	refused	term	-	525	15340	13575	0	0	15340	13575	2513	read
+3	Bridge.M7Max.oneList(9, 9) 5	refused	term	-	527	15210	13642	0	0	15210	13642	2493	read
+3	Bridge.M7Max.twiceChosen(1) 3	refused	term	-	528	7966	7759	0	0	7966	7759	1473	read
+3	Bridge.M7Max.once(1) 3	refused	term	-	564	7694	7734	0	0	7694	7734	1055	read
+3	Bridge.M7Client.twice(3, 9) 4	refused	term	-	510	21131	19162	0	0	21131	19162	1821	read
+3	Bridge.M7Client.twice(0, 9) 5	refused	term	-	530	21308	19167	0	0	21308	19167	1803	read
+3	Bridge.M7Client.odd(0) 4	refused	term	-	524	20055	19622	0	0	20055	19622	1433	read
+3	Bridge.M7Client.odd(0) 0	refused	term	-	528	19225	19322	0	0	19225	19322	1449	read
+3	Bridge.M7Client.twiceBeside(2) 4	refused	term	-	503	22309	21515	0	0	22309	21515	1925	read
+3	Bridge.M7Client.capped(2, 4) any	asked	asked	same	373	18203	19024	19634	21785	37078	37281	5055	read
+3	Bridge.M7Client.capped(2, 3) any	asked	asked	same	339	17501	19202	19391	20396	36923	38378	4991	read
+3	Bridge.M7Client.ordered(3, 1) any	asked	asked	same	387	17695	19404	18360	19447	35730	36034	4972	read
+3	Bridge.M7Client.ordered(1, 3) any	asked	asked	same	343	17626	19143	18836	19479	36273	36071	4926	read
+3	Bridge.M7Client.climb(0) any	asked	asked	same	388	16657	18991	16161	18126	32995	33806	3975	read
+3	Bridge.M7Client.parity(0) any	asked	asked	same	365	15874	17819	14704	16159	30576	32301	3713	read
+3	Bridge.M7Client.together(5) any	asked	asked	same	394	15570	16293	13006	12951	27731	31902	3412	read
+3	Bridge.M7Client.together(0) any	asked	asked	same	365	14832	16674	11954	13286	25951	27152	3418	read
+3	Bridge.M7Client.twice(0, 9) 4	refused	term	-	570	21108	19275	0	0	21108	19275	1802	read
+3	Bridge.M7Client.odd(0) 5	refused	term	-	559	20856	19843	0	0	20856	19843	1406	read
+3	Bridge.M7Client.twiceBeside(1) 4	refused	term	-	579	22934	22111	0	0	22934	22111	1898	read
+3	Bridge.M7Client.twiceBeside(2) 7	refused	term	-	585	23436	22874	0	0	23436	22874	1918	read
+3	Bridge.M8Client.sides(3, 2) any	refused	term	-	393	10100	9727	0	0	10100	9727	2432	read
+3	Bridge.M8Client.sides(2, 3) any	refused	term	-	320	10241	9343	0	0	10241	9343	2448	read
+3	Bridge.M8Client.unreadSide(3, 2) any	refused	term	-	361	10292	9345	0	0	10292	9345	2924	read
+3	Bridge.M8Client.sidesBare(3, 2) any	refused	term	-	331	10487	9293	0	0	10487	9293	2469	read
+3	Bridge.M8Client.level(2) any	asked	asked	same	355	17268	18490	16530	17539	33407	33323	3876	read
+3	Bridge.M8Client.chain(3, 5) any	asked	asked	same	379	17809	19173	29954	30879	47431	46875	6547	read
+3	Bridge.M8Client.chain(5, 3) any	asked	asked	same	356	18024	19318	30732	31124	47740	48552	7022	read
+3	Bridge.M8Client.tail() any	asked	asked	same	394	15113	16687	21905	23351	36971	37113	3287	read
+3	Bridge.M8Client.shared(2, 1) any	asked	asked	same	351	17572	19452	18696	19954	35227	36738	5122	read
+3	Bridge.M8Client.sharedTwice(3, 2) any	asked	asked	same	343	21011	22140	27166	28333	47272	47523	6723	read
+3	Bridge.M8Client.shared(5, 1) any	asked	asked	same	374	18263	19300	19591	21010	37333	36627	5063	read
+3	Bridge.M8Client.shared(100, 10) any	asked	asked	same	370	32379	19135	37936	20256	65112	37127	5032	read
+3	Bridge.M8Client.threeUp(1) any	asked	asked	same	359	15941	18090	14929	15418	30858	31070	3876	read
+3	Bridge.M8Client.sides(3, 2) 1	refused	term	-	572	11028	9655	0	0	11028	9655	2529	read
+3	Bridge.M8Client.readTwice(4) any	refused	term	-	358	10578	8746	0	0	10578	8746	1569	read
+3	Bridge.M7Client.climb(0) 3	refused	term	-	571	26687	25519	0	0	26687	25519	2177	read
+3	Bridge.M8Client.shared(100, 90) any	asked	asked	same	329	33355	20031	38464	21283	64638	37314	5180	read
+3	Bridge.M9Client.part(5, 1, 1) any	asked	asked	same	355	18784	20041	21755	22899	38755	39746	5883	read
+3	Bridge.M9Client.part(5, 1, 4) any	asked	asked	same	361	18800	19994	22490	23200	39948	41887	6200	read
+3	Bridge.M9Client.nested(2, 1) any	asked	asked	same	352	21065	22764	28600	29512	48279	48628	7486	read
+3	Bridge.M9Client.nested(2, 2) any	asked	asked	same	345	20752	22259	27661	28912	48420	48787	7228	read
+3	Bridge.M9Client.evens(1) any	asked	asked	same	405	15345	16419	13891	14786	28540	28816	4000	read
+3	Bridge.M9Client.nested(13, 12) any	asked	asked	same	388	22429	22426	30198	29996	51524	48778	7675	read
+3	Bridge.M9Client.part(64, 1, 1) any	asked	asked	same	347	26739	19412	33119	22583	56336	40051	5785	read
+3	Bridge.M9Client.upTo() any	asked	asked	same	426	9105	10748	9187	8917	16339	17152	1625	read
+3	Bridge.M9Client.under(5, 9) any	asked	asked	same	386	16847	17747	26299	25875	40983	40069	5582	read
+3	Bridge.M9Client.underOr(5, 7) 2	refused	term	-	523	12187	10442	0	0	12187	10442	3171	read
+3	Bridge.M9Client.underOr(5, 2) 2	refused	term	-	544	11672	10626	0	0	11672	10626	3140	read
+3	Bridge.M9Client.underOr(5, 7) 3	refused	term	-	511	12247	10379	0	0	12247	10379	3187	read
+3	Bridge.M11Client.odd() any	asked	asked	same	366	15026	16970	14082	14912	29142	29698	2615	read
+3	Bridge.M9Client.partBare(5, 1, 1) any	asked	asked	same	369	18523	19716	21631	22750	39483	40023	5743	read
+3	Bridge.M9Client.evens(6) any	asked	asked	same	395	16150	18026	15402	15498	30453	29774	3795	read
+3	Bridge.M9Client.chase() any	asked	asked	same	345	17993	19662	20662	22407	38753	39218	3686	read
+3	Bridge.M9Client.under(5, 9) 2	asked	asked	same	591	25052	25114	43897	42874	49795	52041	6092	read
+3	Bridge.M9Client.under(5, 9) 3	asked	asked	same	558	25186	24984	42590	42809	50470	52083	6048	read
+3	Bridge.M9Client.upTo() 2	asked	asked	same	570	14495	15255	18700	19974	22210	24573	2398	read
+3	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	refused	term	-	536	4583	2396	0	0	4583	2396	1079	read
+3	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	refused	term	-	491	4428	2403	0	0	4428	2403	1014	read
+3	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	refused	term	-	479	1057	2602	0	0	1057	2602	986	read
+3	Bridge.R1Tests.qt6((0, 7)) (0, 7)	refused	term	-	434	4658	2565	0	0	4658	2565	965	read
+3	Bridge.R1Tests.qt6((2, 7)) (2, 8)	refused	notAlone	-	487	225	188	0	0	225	188	126	read
+3	Bridge.R1Tests.qt7((2, 7)) (2, 8)	refused	term	-	411	4485	2440	0	0	4485	2440	927	read
+3	Bridge.M1Client.bounded(⊥) any	refused	undefined	-	345	840	13435	0	0	840	13435	2590	read
+3	Bridge.M1Client.bounded(⊥) 0	refused	undefined	-	600	818	17366	0	0	818	17366	2791	read
+3	Bridge.M1Client.bounded(4) 4	asked	asked	same	466	16549	16985	24020	24468	28654	29721	3233	read
+3	Bridge.R4Tests.twoPub(3, 1) any	asked	asked	same	409	8872	10651	9672	10601	17879	18239	3305	read
+3	Bridge.R4Tests.twoPub(1, 3) 2	asked	asked	same	514	12697	13657	18264	19967	22029	23633	3822	read
+3	Bridge.R4Tests.mutLo(1, 3) 2	asked	asked	same	530	16625	17791	25785	27379	30632	33462	4359	read
+3	Bridge.R4Tests.mutLo(3, 1) 3	asked	asked	same	551	17076	17840	27039	28331	31000	32794	4152	read
+3	Bridge.R4Tests.mutLo(3, 1) 2	asked	asked	same	512	17081	18242	25346	28862	30192	32788	4306	read
+3	Bridge.R4Tests.mutLo(1, 3) 1	asked	asked	same	549	17128	17729	25489	27038	30055	32553	4520	read
+3	Bridge.M19Client.equation() any	asked	asked	same	399	13129	14305	17155	18169	29712	29494	2566	read
+3	Bridge.M19Client.raised() any	asked	asked	same	328	9746	11292	9690	10801	19409	20316	1670	read
+3	Bridge.M19Client.summed() any	asked	asked	same	324	9948	11173	9825	11207	19186	19311	1683	read
+3	Bridge.M19Client.raised() 0	refused	notAlone	-	502	158	92	0	0	158	92	34	read
+4	Bridge.M2Client.between(3, 1) any	asked	asked	same	768	12957	10915	15586	14002	26942	27118	5627	read
+4	Bridge.M2Client.between(3, 1) 2	asked	asked	same	793	20298	16966	29092	28650	32695	35900	5310	read
+4	Bridge.M2Client.between(1, 3) 4	asked	asked	same	651	18189	14951	25807	24781	29102	31391	4823	read
+4	Bridge.M2Client.between(1, 3) any	asked	asked	same	413	12145	10327	14867	13272	23892	24944	4011	read
+4	Bridge.A4Tests.par2(3) any	asked	asked	same	340	12359	10785	11741	10446	20979	20794	3461	read
+4	Bridge.A4Tests.par2(3) 3	asked	asked	same	550	20009	16855	25224	24127	29527	31212	3660	read
+4	Bridge.A4Tests.cs(0) any	refused	term	-	360	9536	7068	0	0	9536	7068	1448	read
+4	Bridge.A4Tests.cs(1) any	refused	term	-	374	9323	6819	0	0	9323	6819	1469	read
+4	Bridge.A4Tests.three(0) any	asked	asked	same	386	13314	12064	14944	13489	25363	25541	3633	read
+4	Bridge.A4Tests.threeH(0) any	asked	asked	same	364	12899	11714	14314	13307	24353	25324	3544	read
+4	Bridge.A4Tests.twoRows(0) any	asked	asked	same	351	12358	10685	12564	11889	23577	25817	3453	read
+4	Bridge.A5Tests.threeRows(0) any	asked	asked	same	359	17244	16137	19164	17634	33786	33871	4300	read
+4	Bridge.A5Tests.twoSat(0) any	asked	asked	same	384	16329	14850	16268	15080	28615	29706	4065	read
+4	Bridge.A5Tests.cutFull(0) any	asked	asked	same	429	16577	14784	16527	15465	30841	30807	4416	read
+4	Bridge.A5Tests.cutLess(0) any	asked	asked	same	422	17200	15088	16551	12878	24154	24111	4597	read
+4	Bridge.A5Tests.badHint(0) any	asked	asked	same	399	13962	12804	15502	14295	26866	27555	3897	read
+4	Bridge.M13Client.round3() any	asked	asked	same	399	20134	18255	21900	16794	32554	28330	4659	read
+4	Bridge.M13Client.pinned() 1	asked	asked	same	423	17893	17877	25510	27567	33420	33807	2852	read
+4	Bridge.M9Client.part(64, 100, 100) any	asked	asked	same	312	23354	14139	32220	15578	51651	28916	4356	read
+4	Bridge.M9Client.part(100, 10, 200) any	asked	asked	same	287	33427	13596	49240	16904	77230	32217	5084	read
+4	Bridge.M9Client.part(100, 200, 10) any	asked	asked	same	376	37667	14804	47188	17518	73131	29446	4679	read
+4	Bridge.M9Client.part(100, 60, 60) any	asked	asked	same	311	23079	12547	28618	17184	48565	28212	4233	read
+4	Bridge.M9Client.part(1000, 499, 499) any	asked	asked	same	269	115760	13605	156815	15973	248825	29689	4161	read
+4	Bridge.M9Client.part(100, 10, 10) any	asked	asked	same	425	24550	13502	30884	16109	48994	29828	4412	read
+4	Bridge.M10Client.grow() any	asked	asked	same	285	12570	11458	11725	12690	22960	22884	2038	read
+4	Bridge.M10Client.later(1) any	asked	asked	same	310	15217	13531	15712	15065	29535	28246	3509	read
+4	Bridge.M9Client.under(100, 200) 60	asked	asked	same	474	44468	17723	62881	30521	84256	40577	4625	read
+4	Bridge.M9Client.under(100, 200) 49	asked	asked	same	537	48290	17924	63889	30820	94606	46536	5036	read
+4	Bridge.M11Client.doubled(5) any	asked	asked	same	396	15376	12552	18741	13932	25439	24606	3384	read
+4	Bridge.M11Client.doubled(4) any	asked	asked	same	277	16578	14401	13909	12907	27336	23503	3116	read
+4	Bridge.M11Client.three(3, 1) any	asked	asked	same	352	22392	20284	20940	19054	44114	48517	4750	read
+4	Bridge.M11Client.three(4, 1) any	asked	asked	same	417	24210	20631	28959	27881	49397	50546	7307	read
+4	Bridge.M11Client.three(100, 40) any	asked	asked	same	522	49217	25122	56733	33207	101144	57215	7410	read
+4	Bridge.M11Client.three(3, 1) 2	refused	term	-	758	41670	35782	0	0	41670	35782	4892	read
+4	Bridge.M10Client.later(0) any	asked	asked	same	555	21821	18797	24321	27494	45932	48286	5820	read
+4	Bridge.M12Client.crowded(30) 1	refused	term	-	656	47937	39365	0	0	47937	39365	6957	read
+4	Bridge.M11Client.three(100, 40) 80	refused	term	-	805	72834	30997	0	0	72834	30997	4479	read
+4	Bridge.M12Client.crowded(30) any	asked	asked	same	519	35998	19370	40374	31898	53555	42299	11535	read
+4	Bridge.M11Client.three(100, 33) any	asked	asked	same	392	35550	16182	35620	19696	63911	36432	6387	read
+4	Bridge.M12Client.gap() any	asked	asked	same	270	13367	12489	13845	13399	27664	26753	2533	read
+4	Bridge.M12Client.gapSum() any	asked	asked	same	265	16337	13531	14358	13596	27794	26692	2811	read
+4	Bridge.M13Client.round3H() any	asked	asked	same	280	14224	13136	15864	14647	28275	28463	2720	read
+4	Bridge.M13Client.control() any	asked	asked	same	361	16601	14900	18832	19583	37639	35775	3180	read
+4	Bridge.M13Client.halves() any	asked	asked	same	295	16647	15897	22886	22020	38892	38132	4496	read
+4	Bridge.M13Client.pinned() 0	asked	asked	same	518	18133	20407	25824	25911	29763	33427	2923	read
+4	Bridge.M15Client.pinnedCap() 5	asked	asked	same	457	21849	19128	29201	27412	32774	35962	3266	read
+4	Bridge.M15Client.pinnedOff() 1	asked	asked	same	426	17236	15501	25650	26833	29780	33159	2791	read
+4	Bridge.M15Client.chased() 1	asked	asked	same	434	15850	13994	22861	23130	25382	28467	2418	read
+4	Bridge.M15Client.pinned2() 1	asked	asked	same	424	17237	15765	25380	25300	29111	33204	2838	read
+4	Bridge.M15Client.pinnedBy(1) 1	asked	asked	same	450	17998	16152	27098	26915	31715	35610	3635	read
+4	Bridge.M15Client.pinnedBy(2) 1	asked	asked	same	494	18514	16324	28132	27103	32024	36913	3844	read
+4	Bridge.M15Client.pinnedSum() 1	refused	term	-	433	23344	21337	0	0	23344	21337	2746	read
+4	Bridge.M13Client.round3H() 5	refused	term	-	462	28926	20277	0	0	28926	20277	2089	read
+4	Bridge.M16Client.rounded() any	asked	asked	same	260	10793	10047	16314	16806	28902	35128	2635	read
+4	Bridge.M1Client.bounded(2) any	refused	notAlone	-	447	366	173	0	0	366	173	303	read
+4	Bridge.M1Client.bounded(2) 4	asked	asked	same	579	21557	17692	29295	27578	32469	34447	4272	read
+4	Bridge.M1Client.bounded(4) any	asked	asked	same	404	14453	12563	15877	13776	26818	25528	3672	read
+4	Bridge.M1Client.bounded(3) 2	asked	asked	same	622	20688	17315	28443	27566	32179	35077	4170	read
+4	Bridge.M1Client.bounded(3) 4	asked	asked	same	609	21488	17683	29157	27731	32836	35105	4547	read
+4	Bridge.M1Tests.nb(4) 4	asked	asked	same	671	21293	17371	29293	27381	32054	34267	3927	read
+4	Bridge.M21Client.priced(2, 3) 3	asked	asked	same	646	29864	25632	50121	48733	56519	64176	7949	read
+4	Bridge.M25Client.halves(7) 0	asked	asked	same	721	27076	23450	44080	41106	50413	53545	6089	read
+4	Bridge.M2Client.between(1, 3) 0	asked	asked	same	642	21033	17986	30709	29985	27351	23875	5495	read
+4	Bridge.M2Client.between(2, 2) any	asked	asked	same	310	8835	7887	10726	10002	17572	17639	2828	read
+4	Bridge.M2Client.between(2, 2) 1	asked	asked	same	383	12952	11155	19005	18891	21446	23491	3124	read
+4	Bridge.M2Client.between(2, 2) 3	asked	asked	same	434	13202	11304	20424	19787	21875	23626	3130	read
+4	Bridge.M2Client.between'(3, 1) any	asked	asked	same	265	11165	9782	12397	10242	17874	19962	3372	read
+4	Bridge.M2Client.between'(1, 3) 4	asked	asked	same	400	13378	11607	19352	19016	22067	24286	3659	read
+4	Bridge.M2Client.between'(2, 2) 1	asked	asked	same	404	13016	11324	18992	19011	21765	23782	3414	read
+4	Bridge.M3Client.shifted(0, 3) any	asked	asked	same	268	10211	9350	11979	10410	20031	22906	3095	read
+4	Bridge.M3Client.shifted(0, 3) 0	asked	asked	same	428	14633	13378	21043	20852	23302	27850	3181	read
+4	Bridge.M3Client.shifted(1, 3) any	asked	asked	same	304	10635	14227	13457	10494	19444	19383	3012	read
+4	Bridge.M3Client.shifted(1, 3) 5	asked	asked	same	445	14988	12782	21155	20508	23527	25226	3398	read
+4	Bridge.M3Client.shifted(3, 1) any	asked	asked	same	284	10123	9244	11098	10206	19466	19144	3005	read
+4	Bridge.M3Client.shifted(2, 2) any	asked	asked	same	254	10015	9829	11136	10180	18831	19149	2823	read
+4	Bridge.M3Client.shifted(3, 1) 2	asked	asked	same	423	14985	12756	20834	21254	25568	28274	3452	read
+4	Bridge.M3Client.shifted'(1, 3) any	asked	asked	same	263	10702	9562	11736	10659	19343	19487	3391	read
+4	Bridge.M3Client.shifted'(0, 3) 0	asked	asked	same	406	14607	12804	22887	23271	23894	25152	3522	read
+4	Bridge.M3Client.shifted'(1, 3) 5	asked	asked	same	404	14732	13561	27156	23288	24202	25847	3645	read
+4	Bridge.M3Client.shifted'(3, 1) any	asked	asked	same	265	10289	9727	11279	10194	19343	19120	3291	read
+4	Bridge.M3Client.shifted(2, 2) 2	asked	asked	same	445	14128	12209	20281	19947	22889	24839	2976	read
+4	Bridge.M3Client.shifted(2, 2) 4	asked	asked	same	437	14503	12444	20887	20665	23142	24980	3102	read
+4	Bridge.M3Client.shifted(0, 3) 5	asked	asked	same	433	14832	12430	20850	20215	23590	25808	3377	read
+4	Bridge.M3Client.shifted(1, 3) 0	asked	asked	same	428	14976	12519	21352	20383	23411	24622	3339	read
+4	Bridge.M3Client.shifted(2, 2) 0	asked	asked	same	420	13765	12487	20333	20020	23045	25689	3101	read
+4	Bridge.M3Client.shifted(2, 2) 5	asked	asked	same	575	14656	12460	21479	20331	23658	25625	3421	read
+4	Bridge.M3Client.shifted(3, 1) 0	asked	asked	same	453	14300	12451	20382	20294	23038	24998	3431	read
+4	Bridge.M3Client.shifted(3, 1) 5	asked	asked	same	515	14902	12649	21063	20277	23459	25178	4407	read
+4	Bridge.M4Client.plusLo(2, 4) any	asked	asked	same	301	12332	11218	11600	10383	21299	21607	3215	read
+4	Bridge.M4Client.plusLo(2, 4) 1	asked	asked	same	474	17589	15416	23730	25563	26480	28021	3614	read
+4	Bridge.M4Client.plusLo(2, 4) 2	asked	asked	same	439	17196	15496	23211	22522	25986	28825	3258	read
+4	Bridge.M4Client.plusLo(2, 4) 7	asked	asked	same	396	17964	15526	23772	24183	26567	28128	3616	read
+4	Bridge.M4Client.plusLo(4, 2) any	asked	asked	same	304	12434	11201	11874	10279	21839	22893	3194	read
+4	Bridge.M4Client.plusLo(2, 4) 4	asked	asked	same	420	18081	15247	24130	23334	26138	28103	3540	read
+4	Bridge.M4Client.plusLo(2, 4) 6	asked	asked	same	466	17855	15532	23511	23084	26250	28134	3602	read
+4	Bridge.M4Client.plusLo(3, 3) any	asked	asked	same	258	12040	10917	10822	9983	21213	21142	2976	read
+4	Bridge.M4Client.plusLo(3, 3) 2	asked	asked	same	434	17068	15072	23370	22816	26088	27680	3309	read
+4	Bridge.M4Client.plusLo(3, 3) 5	asked	asked	same	427	17503	15141	23994	22965	25811	27899	3396	read
+4	Bridge.M4Client.plusLo(3, 3) 7	asked	asked	same	451	17971	15016	23926	23927	30789	30551	3376	read
+4	Bridge.M4Tests.plusLoR(2, 4) 2	asked	asked	same	422	18712	15411	23996	22927	26690	28194	3506	read
+4	Bridge.M4Tests.retLo(2, 4) any	asked	asked	same	255	9189	8146	11480	10361	19764	18022	2981	read
+4	Bridge.M4Tests.retLo(2, 4) 3	asked	asked	same	429	14505	11670	20109	19407	22710	24957	3363	read
+4	Bridge.M4Tests.retLo(2, 4) 2	asked	asked	same	404	13583	11553	19728	21006	22747	23995	3374	read
+4	Bridge.M4Tests.maxLo(2, 4) 1	refused	term	-	393	8534	6331	0	0	8534	6331	1217	read
+4	Bridge.M5Client.sum2(2) any	asked	asked	same	281	12992	11959	12958	10754	23039	22617	2775	read
+4	Bridge.M5Client.sum2(2) 0	refused	term	-	421	19761	16328	0	0	19761	16328	1474	read
+4	Bridge.M5Client.sum2(2) 3	refused	term	-	444	19418	17005	0	0	19418	17005	1337	read
+4	Bridge.M5Client.sum2(2) 4	refused	term	-	427	20461	15707	0	0	20461	15707	1459	read
+4	Bridge.M5Client.sum2(2) 1	refused	term	-	451	19355	16105	0	0	19355	16105	1354	read
+4	Bridge.M5Client.sum2(2) 2	refused	term	-	455	19767	15923	0	0	19767	15923	1313	read
+4	Bridge.M5Client.sum2(2) 5	refused	term	-	403	19365	16595	0	0	19365	16595	1383	read
+4	Bridge.M5Client.sum2(0) any	asked	asked	same	311	12438	11737	11371	11488	22843	25224	3069	read
+4	Bridge.M5Tests.sum2U(2, 3) any	asked	asked	same	270	14857	15235	17435	18697	31761	33037	3937	read
+4	Bridge.M5Tests.sum2U(2, 3) 3	refused	term	-	517	22313	17958	0	0	22313	17958	2046	read
+4	Bridge.M5Tests.sum2U(2, 3) 7	refused	term	-	493	26337	25180	0	0	26337	25180	2081	read
+4	Bridge.M5Tests.sum2U(3, 2) any	asked	asked	same	290	15130	15357	17939	19050	30516	29398	3950	read
+4	Bridge.M5Tests.dbl(2) 3	refused	term	-	467	18463	14640	0	0	18463	14640	1385	read
+4	Bridge.M5Tests.sumSS(2) 1	refused	term	-	460	20976	18091	0	0	20976	18091	1406	read
+4	Bridge.M5Tests.sumSS(2) 5	refused	term	-	402	21595	18237	0	0	21595	18237	1380	read
+4	Bridge.M5Tests.two2(1, 3, 5) any	asked	asked	same	258	10756	9469	15113	13433	22555	22465	3866	read
+4	Bridge.M5Tests.two2(3, 1, 5) any	asked	asked	same	258	10287	9277	14396	13375	22683	23702	3713	read
+4	Bridge.M5Tests.two2(2, 2, 5) any	asked	asked	same	274	10395	9358	13986	15136	22231	22406	3568	read
+4	Bridge.M5Tests.rel2(2) 5	refused	term	-	405	21431	15828	0	0	21431	15828	1374	read
+4	Bridge.M6Client.capped(2, 5) 5	refused	term	-	457	20492	16289	0	0	20492	16289	1743	read
+4	Bridge.M6Client.capped(2, 4) 5	refused	term	-	619	20742	16875	0	0	20742	16875	1945	read
+4	Bridge.M6Client.capped(2, 4) 4	refused	term	-	427	20467	16573	0	0	20467	16573	1822	read
+4	Bridge.M6Client.upTo(2) 5	refused	term	-	458	20691	17194	0	0	20691	17194	1428	read
+4	Bridge.M6Client.upTo(2) 3	refused	term	-	465	19238	15887	0	0	19238	15887	1312	read
+4	Bridge.M6Client.downTo(10) 3	refused	term	-	458	21785	16052	0	0	21785	16052	1375	read
+4	Bridge.M6Client.coins(12) 5	refused	term	-	448	19769	15071	0	0	19769	15071	1280	read
+4	Bridge.M6Client.coins(12) 7	refused	term	-	424	19781	15421	0	0	19781	15421	1275	read
+4	Bridge.M6Client.parity(10) 3	refused	term	-	455	19930	15923	0	0	19930	15923	1332	read
+4	Bridge.M5Tests.sum2U(2, 3) 6	refused	term	-	394	22158	17405	0	0	22158	17405	2019	read
+4	Bridge.M6Tests.twiceOnce(2) 5	refused	term	-	422	9917	7556	0	0	9917	7556	1627	read
+4	Bridge.M7Max.maxF(9, 3) 5	refused	term	-	415	10667	7558	0	0	10667	7558	1630	read
+4	Bridge.M7Max.maxF(3, 9) 5	refused	term	-	372	10271	7517	0	0	10271	7517	1612	read
+4	Bridge.M7Max.maxF(3, 3) 5	refused	term	-	467	9836	7516	0	0	9836	7516	1808	read
+4	Bridge.M7Max.maxF(3, 3) any	refused	term	-	238	9574	7508	0	0	9574	7508	1598	read
+4	Bridge.M7Max.exchanged(3, 9) 5	refused	term	-	374	10494	7640	0	0	10494	7640	1669	read
+4	Bridge.M7Max.exchanged(9, 9) 5	refused	term	-	374	10583	7407	0	0	10583	7407	1676	read
+4	Bridge.M7Max.oneList(3, 9) 5	refused	term	-	382	12274	9158	0	0	12274	9158	1949	read
+4	Bridge.M7Max.oneList(9, 9) 5	refused	term	-	435	12340	9135	0	0	12340	9135	1778	read
+4	Bridge.M7Max.twiceChosen(1) 3	refused	term	-	364	6662	4869	0	0	6662	4869	1046	read
+4	Bridge.M7Max.once(1) 3	refused	term	-	415	6913	4776	0	0	6913	4776	737	read
+4	Bridge.M7Client.twice(3, 9) 4	refused	term	-	345	17443	13294	0	0	17443	13294	1254	read
+4	Bridge.M7Client.twice(0, 9) 5	refused	term	-	430	17004	12608	0	0	17004	12608	1246	read
+4	Bridge.M7Client.odd(0) 4	refused	term	-	471	16983	13395	0	0	16983	13395	1117	read
+4	Bridge.M7Client.odd(0) 0	refused	term	-	474	16052	14126	0	0	16052	14126	1064	read
+4	Bridge.M7Client.twiceBeside(2) 4	refused	term	-	381	18406	15112	0	0	18406	15112	1419	read
+4	Bridge.M7Client.capped(2, 4) any	asked	asked	same	294	14397	13157	15780	14327	27499	27184	3955	read
+4	Bridge.M7Client.capped(2, 3) any	asked	asked	same	319	13952	12861	15430	14756	27666	27574	3747	read
+4	Bridge.M7Client.ordered(3, 1) any	asked	asked	same	271	14000	12982	14493	13392	26633	26870	3705	read
+4	Bridge.M7Client.ordered(1, 3) any	asked	asked	same	261	13851	12865	15234	13489	26612	26224	3721	read
+4	Bridge.M7Client.climb(0) any	asked	asked	same	275	13494	12501	13138	12583	24335	25055	2930	read
+4	Bridge.M7Client.parity(0) any	asked	asked	same	303	12652	11824	11935	11789	22924	23669	2834	read
+4	Bridge.M7Client.together(5) any	asked	asked	same	257	13184	11525	11265	9636	25179	19743	2841	read
+4	Bridge.M7Client.together(0) any	asked	asked	same	308	11718	10858	9457	8881	19221	19572	2652	read
+4	Bridge.M7Client.twice(0, 9) 4	refused	term	-	453	17084	12527	0	0	17084	12527	1297	read
+4	Bridge.M7Client.odd(0) 5	refused	term	-	457	16139	12946	0	0	16139	12946	1011	read
+4	Bridge.M7Client.twiceBeside(1) 4	refused	term	-	467	18226	15813	0	0	18226	15813	1324	read
+4	Bridge.M7Client.twiceBeside(2) 7	refused	term	-	423	18018	14417	0	0	18018	14417	1340	read
+4	Bridge.M8Client.sides(3, 2) any	refused	term	-	318	8523	6029	0	0	8523	6029	1699	read
+4	Bridge.M8Client.sides(2, 3) any	refused	term	-	247	8264	5890	0	0	8264	5890	1715	read
+4	Bridge.M8Client.unreadSide(3, 2) any	refused	term	-	281	8244	6077	0	0	8244	6077	1888	read
+4	Bridge.M8Client.sidesBare(3, 2) any	refused	term	-	273	8335	5918	0	0	8335	5918	1641	read
+4	Bridge.M8Client.level(2) any	asked	asked	same	239	13619	12429	13267	12290	24817	24933	2984	read
+4	Bridge.M8Client.chain(3, 5) any	asked	asked	same	273	13739	12560	23073	21593	34363	33630	4688	read
+4	Bridge.M8Client.chain(5, 3) any	asked	asked	same	303	14088	12807	22998	21473	34682	34025	4731	read
+4	Bridge.M8Client.tail() any	asked	asked	same	314	11634	10960	17075	16216	26961	27182	2362	read
+4	Bridge.M8Client.shared(2, 1) any	asked	asked	same	266	13849	13425	15053	13938	26146	26468	3793	read
+4	Bridge.M8Client.sharedTwice(3, 2) any	asked	asked	same	272	16038	14937	20426	19437	39226	35249	4793	read
+4	Bridge.M8Client.shared(5, 1) any	asked	asked	same	281	14822	13552	15665	14495	27099	26718	3774	read
+4	Bridge.M8Client.shared(100, 10) any	asked	asked	same	281	26890	13436	27556	13930	46493	26869	3892	read
+4	Bridge.M8Client.threeUp(1) any	asked	asked	same	257	12397	11774	11212	10814	22274	21939	3001	read
+4	Bridge.M8Client.sides(3, 2) 1	refused	term	-	449	8162	5987	0	0	8162	5987	1763	read
+4	Bridge.M8Client.readTwice(4) any	refused	term	-	246	7798	5501	0	0	7798	5501	1119	read
+4	Bridge.M7Client.climb(0) 3	refused	term	-	430	19527	17126	0	0	19527	17126	1432	read
+4	Bridge.M8Client.shared(100, 90) any	asked	asked	same	269	23974	13041	27497	14490	45860	26177	3881	read
+4	Bridge.M9Client.part(5, 1, 1) any	asked	asked	same	254	14195	13219	16453	15495	28159	28984	4216	read
+4	Bridge.M9Client.part(5, 1, 4) any	asked	asked	same	275	14170	13079	17619	16840	28728	29228	4391	read
+4	Bridge.M9Client.nested(2, 1) any	asked	asked	same	288	16122	14793	21585	20643	36612	35675	5343	read
+4	Bridge.M9Client.nested(2, 2) any	asked	asked	same	265	16950	14794	21263	20518	35175	34946	5136	read
+4	Bridge.M9Client.evens(1) any	asked	asked	same	279	11752	10748	10715	10206	20525	20448	2836	read
+4	Bridge.M9Client.nested(13, 12) any	asked	asked	same	252	16936	15021	22872	20460	37943	35825	5388	read
+4	Bridge.M9Client.part(64, 1, 1) any	asked	asked	same	259	20266	13012	24470	15494	40347	30055	4233	read
+4	Bridge.M9Client.upTo() any	asked	asked	same	267	7354	6622	7234	6358	12387	13722	1276	read
+4	Bridge.M9Client.under(5, 9) any	asked	asked	same	258	13045	11920	21081	18567	31021	30750	4106	read
+4	Bridge.M9Client.underOr(5, 7) 2	refused	term	-	403	9620	6957	0	0	9620	6957	2146	read
+4	Bridge.M9Client.underOr(5, 2) 2	refused	term	-	391	9337	6796	0	0	9337	6796	2103	read
+4	Bridge.M9Client.underOr(5, 7) 3	refused	term	-	360	9453	6754	0	0	9453	6754	2155	read
+4	Bridge.M11Client.odd() any	asked	asked	same	257	12186	11253	10838	12654	21894	20966	1968	read
+4	Bridge.M9Client.partBare(5, 1, 1) any	asked	asked	same	256	14155	12884	16531	15642	28561	31323	4207	read
+4	Bridge.M9Client.evens(6) any	asked	asked	same	252	12309	10929	11921	10308	21850	20755	2848	read
+4	Bridge.M9Client.chase() any	asked	asked	same	295	13933	13062	15659	14901	28022	29223	2528	read
+4	Bridge.M9Client.under(5, 9) 2	asked	asked	same	455	19357	16552	32080	30192	36354	37771	4475	read
+4	Bridge.M9Client.under(5, 9) 3	asked	asked	same	446	19319	16792	33558	30375	36231	38136	4436	read
+4	Bridge.M9Client.upTo() 2	asked	asked	same	425	12112	9893	14642	14332	16440	17881	1976	read
+4	Bridge.G4Tutorial.qa((0, 7)) (0, 7)	refused	term	-	395	3610	1372	0	0	3610	1372	844	read
+4	Bridge.G4Tutorial.qa((2, 7)) (2, 8)	refused	term	-	418	3584	1382	0	0	3584	1382	947	read
+4	Bridge.G4Tutorial.qa((⊥, 7)) (0, 7)	refused	term	-	364	814	1697	0	0	814	1697	745	read
+4	Bridge.R1Tests.qt6((0, 7)) (0, 7)	refused	term	-	334	3554	1417	0	0	3554	1417	750	read
+4	Bridge.R1Tests.qt6((2, 7)) (2, 8)	refused	notAlone	-	334	149	60	0	0	149	60	133	read
+4	Bridge.R1Tests.qt7((2, 7)) (2, 8)	refused	term	-	365	3748	1507	0	0	3748	1507	648	read
+4	Bridge.M1Client.bounded(⊥) any	refused	undefined	-	243	570	9113	0	0	570	9113	2513	read
+4	Bridge.M1Client.bounded(⊥) 0	refused	undefined	-	342	573	12865	0	0	573	12865	2371	read
+4	Bridge.M1Client.bounded(4) 4	asked	asked	same	365	13217	10863	18484	17703	20868	21890	2387	read
+4	Bridge.R4Tests.twoPub(3, 1) any	asked	asked	same	260	7651	6572	7970	7054	13090	13166	2764	read
+4	Bridge.R4Tests.twoPub(1, 3) 2	asked	asked	same	429	10413	8822	14223	13710	17101	18865	3002	read
+4	Bridge.R4Tests.mutLo(1, 3) 2	asked	asked	same	460	13494	12300	22600	30342	34837	38481	3972	read
+4	Bridge.R4Tests.mutLo(3, 1) 3	asked	asked	same	666	22011	18493	31624	25057	22736	25282	5002	read
+4	Bridge.R4Tests.mutLo(3, 1) 2	asked	asked	same	387	14334	11909	20094	19569	22624	26246	3754	read
+4	Bridge.R4Tests.mutLo(1, 3) 1	asked	asked	same	423	13726	11967	19864	29334	35453	24416	3510	read
+4	Bridge.M19Client.equation() any	asked	asked	same	313	10506	9394	14084	13718	22583	21820	1932	read
+4	Bridge.M19Client.raised() any	asked	asked	same	291	8034	7111	7957	7284	14503	14962	1320	read
+4	Bridge.M19Client.summed() any	asked	asked	same	269	8691	7856	8397	8285	15229	14948	1338	read
+4	Bridge.M19Client.raised() 0	refused	notAlone	-	467	128	23	0	0	128	23	82	read
