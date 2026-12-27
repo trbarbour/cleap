@@ -1,0 +1,49 @@
+what is done,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"five abandoned, and one",credit: 1 times the number,0,581.37,582.11,805.320
+"five abandoned, and one",credit: 2 times the number,0,965.69,965.64,1610.436
+"five abandoned, and one",credit: 6 times the number,0,3226.89,3226.97,4830.529
+"five abandoned, and one","Saved, no credit",0,2728.93,2730.66,4830.512
+one replay,credit: the number,0,408.60,409.29,805.255
+one replay,"Saved, no credit",0,417.88,418.08,805.252
+one replay,"Saved, no credit",1,572.21,572.77,805.252
+one replay,credit: the number,1,488.29,488.45,805.255
+"five abandoned, and one","Saved, no credit",1,2995.37,3000.36,4830.512
+"five abandoned, and one",credit: 6 times the number,1,3281.59,3286.83,4830.529
+"five abandoned, and one",credit: 2 times the number,1,1098.48,1099.43,1610.436
+"five abandoned, and one",credit: 1 times the number,1,394.51,394.61,805.320
+"five abandoned, and one",credit: 1 times the number,2,495.50,495.93,805.320
+"five abandoned, and one",credit: 2 times the number,2,855.42,857.00,1610.436
+"five abandoned, and one",credit: 6 times the number,2,2359.39,2362.76,4830.529
+"five abandoned, and one","Saved, no credit",2,2366.87,2370.37,4830.512
+one replay,credit: the number,2,509.82,509.40,805.255
+one replay,"Saved, no credit",2,406.54,406.67,805.252
+one replay,"Saved, no credit",3,391.26,391.54,805.252
+one replay,credit: the number,3,404.60,404.30,805.255
+"five abandoned, and one","Saved, no credit",3,2871.21,2875.08,4830.512
+"five abandoned, and one",credit: 6 times the number,3,3270.52,3273.09,4830.529
+"five abandoned, and one",credit: 2 times the number,3,831.56,832.58,1610.436
+"five abandoned, and one",credit: 1 times the number,3,427.19,427.23,805.320
+"five abandoned, and one",credit: 1 times the number,4,627.02,628.18,805.320
+"five abandoned, and one",credit: 2 times the number,4,1071.71,1073.19,1610.436
+"five abandoned, and one",credit: 6 times the number,4,2734.50,2740.54,4830.529
+"five abandoned, and one","Saved, no credit",4,3355.43,3360.37,4830.512
+one replay,credit: the number,4,449.35,449.58,805.255
+one replay,"Saved, no credit",4,449.61,450.04,805.252
+one replay,"Saved, no credit",5,414.78,415.32,805.252
+one replay,credit: the number,5,533.07,533.78,805.255
+"five abandoned, and one","Saved, no credit",5,2878.45,2882.20,4830.512
+"five abandoned, and one",credit: 6 times the number,5,2455.37,2458.08,4830.529
+"five abandoned, and one",credit: 2 times the number,5,807.47,808.30,1610.436
+"five abandoned, and one",credit: 1 times the number,5,397.41,397.77,805.320
+"five abandoned, and one",credit: 1 times the number,6,410.45,410.55,805.320
+"five abandoned, and one",credit: 2 times the number,6,822.17,823.48,1610.436
+"five abandoned, and one",credit: 6 times the number,6,2386.27,2389.05,4830.529
+"five abandoned, and one","Saved, no credit",6,2395.79,2400.76,4830.512
+one replay,credit: the number,6,406.14,406.45,805.255
+one replay,"Saved, no credit",6,467.71,467.35,805.252
+one replay,"Saved, no credit",7,502.91,503.16,805.252
+one replay,credit: the number,7,512.52,513.04,805.255
+"five abandoned, and one","Saved, no credit",7,2833.45,2833.70,4830.512
+"five abandoned, and one",credit: 6 times the number,7,2768.91,2769.50,4830.529
+"five abandoned, and one",credit: 2 times the number,7,912.44,912.92,1610.436
+"five abandoned, and one",credit: 1 times the number,7,668.50,669.51,805.320

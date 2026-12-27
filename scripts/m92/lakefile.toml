@@ -1,0 +1,16 @@
+# Step M92 (doc/TASK-LEAN-AFTER-811.md): one finder with a limit before each stage, outside the build. `run.sh` says how to use it.
+name = "M92Measure"
+defaultTargets = ["m92"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m92"
+root = "Measure"

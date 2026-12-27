@@ -1,0 +1,10 @@
+# Step CA24O. ../gate.py explains the kinds.
+driver	ca24o/Main.agda	--cubical-compatible	CA24O.Program as a program; what ca24o/run.py compares, counts and times
+library	ca24o/ca24o.agda-lib	name: cleap-agda-ca24o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA24O/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24O/Opening.agda	--safe --cubical-compatible
+core-root	clients/CA24O/Right.agda	--safe --cubical-compatible
+support-root	clients/CA24O/Program.agda	--safe --cubical-compatible	opens stored coin searches with a credit as a compiled client; what ca24o/run.py compares, counts and times
+refused	test/refused/CA24O/CreditIsText.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24O/MoveIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24O/PendingIsRefused.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

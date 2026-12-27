@@ -1,0 +1,14 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.72 (0.61-0.90) | 0.07 | 0.05
+64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps | u | 1 | 15.41 (14.96-19.75) | 35.69 | 0.41
+64 keys, 64 rows, all halted until the end, 1 to 16 units in 15 steps | r | 1 | 40.51 (38.63-64.42) | 49.12 | 0.48
+64 keys, 64 rows, all finished, 1 to 16 units in 15 steps | u | 1 | 9.64 (8.59-13.13) | 23.47 | 0.30
+64 keys, 64 rows, all finished, 1 to 16 units in 15 steps | r | 1 | 30.15 (28.62-36.10) | 34.39 | 0.33
+64 keys, 64 rows, all halted, 15 units and then 1 | u | 1 | 8.63 (6.73-10.21) | 7.59 | 0.33
+64 keys, 64 rows, all halted, 15 units and then 1 | r | 1 | 10.93 (9.93-12.54) | 9.08 | 0.39
+64 keys, 64 rows, all halted, no step | u | 1 | 6.47 (5.99-7.29) | 4.59 | 0.27
+64 keys, 64 rows, all halted, no step | r | 1 | 6.35 (5.78-7.62) | 4.57 | 0.38
+256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps | u | 1 | 76.96 (75.41-101.84) | 74.31 | 1.21
+256 keys, 8 rows, all halted until the end, 1 to 64 units in 63 steps | r | 1 | 2292.09 (2241.84-2484.64) | 137.57 | 1.25

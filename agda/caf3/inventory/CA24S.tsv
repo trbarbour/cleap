@@ -1,0 +1,8 @@
+# Step CA24S. ../gate.py explains the kinds.
+core-root	clients/CA24S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24S/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA24S/Groups.agda	--safe --cubical-compatible
+refused	test/refused/CA24S/CasePerClause.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24S/ContradictionCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24S/SameOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24S/SignForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
