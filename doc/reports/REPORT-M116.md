@@ -50,7 +50,7 @@ the test that repeats one check twelve times. `checkHere` is therefore a functio
 
 ## 4. Tests
 
-`Cleap/Bridge/M116Tests.lean`: the same words for right and wrong evidence; each stage stopped by depth and by heartbeats; a check that stops and a reason that is still proved; an entry that is missing; evidence of another scope; a
+`Cleap/Bridge/M116Tests.lean`: the command's words for right and wrong evidence (the same until step M107A); each stage stopped by depth and by heartbeats; a check that stops and a reason that is still proved; an entry that is missing; evidence of another scope; a
 requested value; a public number given by a computation (`counted 300`); a computed derivation of 102 lines, wrong early, late or not at all; an interruption at each stage; and the same name after a refusal, a stop and an
 interruption. A second theorem of that name is refused.
 
@@ -97,7 +97,8 @@ By the protocol's rules the harness passes: no wrong claim, and no loss on accep
 
 - Two queries, one of them for a single request, and synthetic derivations. "Never a wrong line" is proved for the harness. For the command it is an observation.
 - The times vary by a third between runs, so the 0.93 isn't a gain.
-- M107's `numbers.patch` will read the reason at every number tried here. The first two rows of the test file's pins then change. Right evidence above the depth limit still ends in an error, and it is then the kernel's own.
+- **Changed since by step M107A** (PR 1050, the narrower form of M107's `numbers.patch`). The command now reads the reason at large public numbers. Right evidence above the depth limit still ends in an error, and it is
+  now the kernel's own: "(kernel) deep recursion detected". The first two pins of the test file say so. The counts and times in this report are from before, and weren't taken again.
 
 ## 7. First unmet obligation
 

@@ -181,16 +181,15 @@ Other evidence may exist
 #guard_msgs in
 #logic_neg_confirm (oddSame.replyAny (Request.any oddSame.input) runSame) by (.guards even2) as r
 
-/- **A large public number can hide the reason.** `full` is evidence for each `k` from 1 to 2,000 (the bound is moved to `1` for all of them), and not for 2,001. The command finds that out in the kernel, and then reads
-the reason by reduction, with Lean's usual limit on the depth. Nothing is proved by this. -/
+/- **A large public number doesn't hide the reason** (since step M107A; `M107ATests` has larger ones). `full` is evidence for each `k` from 1 to 2,000 (the bound is moved to `1` for all of them), and not for 2,001.
+The command finds that out in the kernel, and then reads the reason from an equal term with the numbers written out. Nothing is proved by the reading. -/
 /--
-error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
+error: #logic_neg_confirm: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] with the constant 2
+Other evidence may exist
 -/
 #guard_msgs in
 #logic_neg_confirm (boxes.replyAny (Request.any (boxes.input 5 2001)) runBoxes) by (.guards full) as r
-/- With a larger limit the reason is there. -/
+/- With a larger limit it is the same. -/
 /--
 error: #logic_neg_confirm: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] with the constant 2
 Other evidence may exist
