@@ -1,0 +1,11 @@
+# Step CA29J. ../gate.py explains the kinds.
+driver	ca29j/Main.agda	--cubical-compatible	CA29J.Program as a program; what ca29j/run.py compares, counts and times
+library	ca29j/ca29j.agda-lib	name: cleap-agda-ca29j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29J/Ask.agda	--safe --cubical-compatible
+core-root	clients/CA29J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29J/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA29J/Program.agda	--safe --cubical-compatible	reads requests and prints the verdict or the bounds, the units left, the status, the counted blocks and the closed splits; what ca29j/run.py compares, counts and times when compiled
+refused	test/refused/CA29J/AllUnitsSpent.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29J/DecisionEndsSearch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29J/StateForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29J/TopIsMissed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
