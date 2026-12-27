@@ -3,15 +3,17 @@
 -- Step CA27D, EXECUTABLE SUPPORT: what the compiled comparison prints for each line of its
 -- input. The verified core doesn't import it. A request is a letter and then numbers:
 --   i    the index after each prefix: for each name of the block, its bit, its first position, or -
---   n    CA19B's conditions, and here: conditions, writes, bits compared by the questions and by
+--   n    the conditions of all pairs, which CA19B told before CA28A, and here: conditions, writes, bits compared by the questions and by
 --        the writes, nodes made, nodes kept, bits kept
 --   r    the rows by the index, one word of bits each
 --   o    the rows by CA19B's conditions
 --   x    wrong on purpose: the rows by an index without the decisions
 --   s    whether any row is left, by the index, without listing
---   t    the same by CA19B's conditions
+--   t    the same by the conditions of all pairs
+--   u    the same by CA19B's conditions
 --   a    how many conditions the index gives, and nothing else
---   b    the same for CA19B's
+--   b    the same for all pairs
+--   d    the same for CA19B's
 -- The numbers: how many keys are decided, each with its name and 0 or 1, how many positions, their
 -- names, how many guards, and the guards as in CA23F's program. A name is read in binary.
 module CA27D.Program where
@@ -25,6 +27,7 @@ open import CA14C.Program using (Keys ; Bits ; Guards ; Var ; Term ; var ; bit)
 open import CA15A.Solve using (store ; by-store)
 open import CA18D.Word using (length)
 open import CA19B.Told using (told ; solved)
+import CA26E.Pairs as Pairs
 open import CA23F.Program using (Reader ; one ; several ; guard ; numbers ; truth ; _>>=_)
 open import CA27D.Cost
 open import CA27D.Index
@@ -102,14 +105,16 @@ shown (n ∷ ns) = primShowNat n & " " & shown ns
 
 served : Char → Request → String
 served 'i' (request δ n ks gs) = prefixes (suc n) 0 n δ ks
-served 'n' (request δ n ks gs) = shown (length (told n δ ks) ∷ length (indexed n δ ks) ∷ writes n δ ks ∷ asking n δ ks ∷ writing n δ ks ∷ making n δ ks ∷ nodes (index n δ ks) ∷ bits (index n δ ks) ∷ [])
+served 'n' (request δ n ks gs) = shown (length (Pairs.told n δ ks) ∷ length (indexed n δ ks) ∷ writes n δ ks ∷ asking n δ ks ∷ writing n δ ks ∷ making n δ ks ∷ nodes (index n δ ks) ∷ bits (index n δ ks) ∷ [])
 served 'r' (request δ n ks gs) = rows-shown n (solved-by-index n δ ks gs)
 served 'o' (request δ n ks gs) = rows-shown n (solved n δ ks gs)
 served 'x' (request δ n ks gs) = rows-shown n (by-store n (indexed n [] ks ++ gs))
 served 's' (request δ n ks gs) = possible (store n (indexed n δ ks ++ gs))
-served 't' (request δ n ks gs) = possible (store n (told n δ ks ++ gs))
+served 't' (request δ n ks gs) = possible (store n (Pairs.told n δ ks ++ gs))
+served 'u' (request δ n ks gs) = possible (store n (told n δ ks ++ gs))
 served 'a' (request δ n ks gs) = primShowNat (length (indexed n δ ks)) & "\n"
-served 'b' (request δ n ks gs) = primShowNat (length (told n δ ks)) & "\n"
+served 'b' (request δ n ks gs) = primShowNat (length (Pairs.told n δ ks)) & "\n"
+served 'd' (request δ n ks gs) = primShowNat (length (told n δ ks)) & "\n"
 served _   _                   = "not a request\n"
 
 line : List Char → String

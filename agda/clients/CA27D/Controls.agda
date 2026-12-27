@@ -11,7 +11,8 @@ open import CA13A.Trees using (next-name)
 open import CA14C.Program using (Keys ; Bits ; Guards ; Var ; var ; bit ; _≐_ ; _≠_)
 open import CA15A.Solve using (by-store)
 open import CA18D.Word using (length ; need)
-open import CA19B.Told using (told ; solved)
+open import CA19B.Told using (solved)
+open import CA26E.Pairs using (told)
 open import CA20C.Controls using (x ; y ; z)
 open import CA27D.Cost
 open import CA27D.Exact using (first-in)
@@ -100,7 +101,7 @@ zeros : Nat → ID → ID
 zeros zero    i = i
 zeros (suc n) i = false ∷ zeros n i
 
--- Eight positions. CA19B tells 28 conditions for one key, and 0 if all keys differ.
+-- Eight positions. With all pairs, as CA19B told them before CA28A, there are 28 conditions for one key, and 0 if all keys differ.
 eight : (counted 8 [] (from 8 one-bit) ≡ counts 0 8 16 11 2) × (counted 8 [] (copies 8 one-bit) ≡ counts 7 1 14 1 1)
       × (length (told 8 [] (from 8 one-bit)) ≡ 0) × (length (told 8 [] (copies 8 one-bit)) ≡ 28)
 eight = refl , refl , refl , refl

@@ -162,8 +162,8 @@ def compared(program) -> list[str]:
     every = program.path.parent / "all.tix"
     want_rows, want = [rows(q) for q in queries], [numbers(q) for q in queries]
     found = ["possible" if r or not q.keys and all(g.holds(()) for g in q.guards) else "impossible" for q, r in zip(queries, want_rows)]
-    wants = {"r": want_rows, "o": want_rows, "x": [rows(q, False) for q in queries], "s": found, "t": found, "i": [answers(q) for q in queries],
-             "n": ["".join(f"{n} " for n in w) for w in want], "a": [str(w[1]) for w in want], "b": [str(w[0]) for w in want]}
+    wants = {"r": want_rows, "o": want_rows, "x": [rows(q, False) for q in queries], "s": found, "t": found, "u": found, "i": [answers(q) for q in queries],
+             "n": ["".join(f"{n} " for n in w) for w in want], "a": [str(w[1]) for w in want], "b": [str(w[0]) for w in want], "d": [str(w[1]) for w in want]}
     for engine, expected in wants.items():
         for q, w, got in zip(queries, expected, program.ask([q.text(engine) for q in queries], every), strict=True):
             if got != w:
@@ -178,10 +178,10 @@ def compared(program) -> list[str]:
     wrong = sum(w != r for w, r in zip(wants["x"], want_rows))
     seen = {"no row is left": found.count("impossible"), "a key with three places or more": sum(max(map(q.keys.count, q.keys), default=0) > 2 for q in queries),
             "a drawn key decided before": sum(bool(set(q.keys) & q.known().keys()) for q in queries), "one key decided twice, each way": sum(len({k for k, _ in q.given}) < len(set(q.given)) for q in queries),
-            "fewer conditions than CA19B's": sum(w[1] < w[0] for w in want), "a name above a million": sum(max(q.keys, default=0) > 10 ** 6 for q in queries)}
+            "fewer conditions than with all pairs": sum(w[1] < w[0] for w in want), "a name above a million": sum(max(q.keys, default=0) > 10 ** 6 for q in queries)}
     if not (wrong and all(seen.values())):
         fail("the cases are too weak")
-    return [f"compared: {len(queries)} requests: the index after each prefix, the ordered rows by the index and by CA19B's conditions, whether any is left, and the eight numbers",
+    return [f"compared: {len(queries)} requests: the index after each prefix, the ordered rows by the index and by CA19B's conditions, whether any is left, also with all pairs, and the eight numbers",
             *(f"  {what}: {n}" for what, n in seen.items()), f"noticed: an index without the decisions, other rows at {wrong} requests", "refused: 4 malformed requests"]
 
 
@@ -203,7 +203,7 @@ def blocks() -> Iterator[tuple[str, str, Query]]:
 def cases() -> Iterator[tuple[str, str, str, str, str]]:
     for shape, start, q in blocks():
         told, conditions = numbers(q)[:2]
-        for engine, want in {"a": str(conditions), "b": str(told), "s": "possible", "t": "possible"}.items():
+        for engine, want in {"a": str(conditions), "b": str(told), "d": str(conditions), "s": "possible", "t": "possible", "u": "possible"}.items():
             yield shape, start, engine, q.text(engine), want
 
 
@@ -211,14 +211,14 @@ COUNTED: Final = (("Kics.Runtime", "sameID"), ("CA11C.Compressed", "meet"), ("CA
 
 
 def counted(program) -> list[str]:
-    lines = [f"for one block of {WIDTH} positions, no guard. By the program: conditions of CA19B; here: conditions, writes, bits compared by the questions and by the writes, nodes made, nodes kept, bits kept"]
+    lines = [f"for one block of {WIDTH} positions, no guard. By the program: conditions of all pairs; here: conditions, writes, bits compared by the questions and by the writes, nodes made, nodes kept, bits kept"]
     for (shape, start, q), got in zip(blocks(), program.ask([q.text("n") for _, _, q in blocks()], program.path.parent / "all.tix"), strict=True):
         if got != "".join(f"{n} " for n in numbers(q)):
             fail(f"{shape}, {start}: {got}")
         lines.append(f"  {shape}, {start}: {got.rstrip()}")
     lines += ["what one request enters: steps that compare two names (Kics.Runtime.sameID), steps along a label (CA11C.Compressed.meet), writes to the index (its put),",
               "renaming conditions (CA14C.Program.map), conditions told to the store (CA13H.Store.tell), steps along it (its meet).",
-              "a: the index's conditions alone. b: CA19B's alone. s, t: the same and the solver", "keys, decisions, engine | sameID | label | put | map | tell | meet"]
+              "a: the index's conditions alone. b: those of all pairs, as CA19B had them before CA28A. d: CA19B's. s, t, u: the same and the solver", "keys, decisions, engine | sameID | label | put | map | tell | meet"]
     for shape, start, engine, text, want in cases():
         answer, counts = program.work(text)
         if answer != want:

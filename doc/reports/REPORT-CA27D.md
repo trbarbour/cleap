@@ -10,6 +10,8 @@
 
 **The index is small:** at most two nodes for each different open key and each decision, and no more bits in its labels than these names have. The four names 2^20 to 2^23 need 7 nodes with 21 bits. A table up to the largest one would have more than eight million places.
 
+**The gain is in blocks with many different keys.** When this step began, CA19B told every pair of places with one key. CA28A has changed that: CA19B now has one link for each later place, as many conditions as here. Against that, 128 different names take 1.7 to 5 times as long as with the index, and blocks of few names gain nothing. Below, "all pairs" are the earlier conditions (`CA26E.Pairs.told`), and "CA19B" is CA19B as it is now.
+
 ## 2. How it works
 
 The index gives a term for a key: the bit, if it was decided, or else the variable of its first position.
@@ -62,7 +64,7 @@ The counts of `Cost` are counts of the definitions. They say nothing about time.
 
 **Counts for eight positions, and four spaced names:**
 
-| Keys | CA19B's conditions | Here | Writes | Bits compared by questions | Nodes | Bits kept |
+| Keys | Conditions of all pairs | Here, and in CA19B | Writes | Bits compared by questions | Nodes | Bits kept |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | One name | 28 | 7 | 1 | 14 | 1 | 1 |
 | The names 1 to 8 | 0 | 0 | 8 | 16 | 11 | 2 |
@@ -79,53 +81,63 @@ Each has an accepted twin beside it. I also put eight faults into copies of the 
 
 ## 5. Compiled
 
-[`agda/ca27d/run.py`](../../agda/ca27d/run.py) compares the program with an account in Python that tries every row and describes the trie by the set of its names and the points where two of them part. **5,000 requests agree** in the index after each prefix, in the ordered rows by the index and by CA19B's conditions, and in all eight numbers. The bounds of section 3 hold in each. The blocks have up to seven positions. In 1,943 a key has three places or more, 2,255 draw a decided key, 753 decide a key both ways, 1,623 have a name above a million, and 1,888 have no row. An index without the decisions gives other rows in 1,461, so the comparison would notice it.
+[`agda/ca27d/run.py`](../../agda/ca27d/run.py) compares the program with an account in Python that tries every row and describes the trie by the set of its names and the points where two of them part. **5,000 requests agree** in the index after each prefix, in the ordered rows by the index and by CA19B's conditions, in whether a row is left, also with all pairs, and in the numbers. The bounds of section 3 hold in each. The blocks have up to seven positions. In 1,943 a key has three places or more, 2,255 draw a decided key, 753 decide a key both ways, 1,623 have a name above a million, and 1,888 have no row. An index without the decisions gives other rows in 1,461, so the comparison would notice it.
 
 **What one request enters,** by GHC's own counting, for 128 positions without a guard:
 
-| Keys | Steps that compare names: CA19B, here | Conditions: CA19B, here | Steps along the solver's store: CA19B, here |
+| Keys | Steps that compare names: all pairs, CA19B, here | Conditions: all pairs, CA19B, here | Steps along the solver's store: all pairs, CA19B, here |
 | --- | --- | --- | --- |
-| One key | 16,256, **254** | 8,128, 127 | 1,032,256, **8,128** |
-| 8 keys in turns | 14,488, 467 | 960, 120 | 111,840, 7,260 |
-| 1 to 128 | 15,607, **1,328** | 0, 0 | 0, 0 |
-| Multiples of 2^20 | 178,167, 6,388 | 0, 0 | 0, 0 |
-| 2^0 to 2^127 | 349,504, 16,129 | 0, 0 | 0, 0 |
-| One key, decided | 16,512, 256 | 8,256, 128 | 1,056,768, 8,256 |
-| 1 to 128, all decided | 32,119, 1,617 | 128, 128 | 8,256, 8,256 |
+| One key | 16,256, 254, 254 | 8,128, 127, 127 | 1,032,256, 8,128, 8,128 |
+| 8 keys in turns | 14,488, 1,123, **467** | 960, 120, 120 | 111,840, 7,260, 7,260 |
+| 1 to 128 | 15,607, 15,607, **1,328** | None | None |
+| Multiples of 2^20 | 178,167, 178,167, **6,388** | None | None |
+| 2^0 to 2^127 | 349,504, 349,504, **16,129** | None | None |
+| One key, decided | 16,512, 256, 256 | 8,256, 128, 128 | 1,056,768, 8,256, 8,256 |
+| 1 to 128, all decided | 32,119, 32,119, **1,617** | 128, 128, 128 | 8,256, 8,256, 8,256 |
 
 A step compares one bit, in a name or in a label. The questions and the writes are counted together here. A write that no later question needs isn't made, since the program is lazy.
 
-**Times** in milliseconds for 20 equal requests in one new process: median (least to most) of seven rounds after a warm-up, the order mixed. A process without a request takes 3.87 (3.75 to 4.04).
+**Times** in milliseconds for 20 equal requests in one new process: median (least to most) of seven rounds after a warm-up, the order mixed. A process without a request takes 3.64 (3.57 to 3.85).
 
-| Keys | Conditions alone: CA19B | Here | With the solver: CA19B | Here |
-| --- | ---: | ---: | ---: | ---: |
-| One key | 185.49 (181.96 to 190.88) | **5.43** (5.05 to 6.01) | 9,110.13 (8,943.10 to 9,635.59) | **64.35** (63.14 to 68.91) |
-| 8 keys in turns | 17.10 (16.85 to 18.22) | 5.80 (5.72 to 5.93) | 1,035.62 (1,004.42 to 1,054.42) | 67.19 (66.96 to 71.91) |
-| 1 to 128 | 13.64 (13.31 to 14.17) | **7.10** (6.38 to 7.33) | 13.64 (13.15 to 13.94) | 7.11 (6.88 to 7.36) |
-| Multiples of 2^20 | 51.09 (50.42 to 51.27) | 10.66 (10.23 to 11.00) | 50.95 (50.32 to 52.89) | 10.67 (10.51 to 10.89) |
-| 2^0 to 2^127 | 102.98 (102.41 to 105.22) | 22.97 (22.06 to 23.99) | 103.19 (101.91 to 109.10) | 22.83 (22.46 to 23.48) |
-| One key, decided | 178.78 (169.77 to 183.85) | 5.37 (5.18 to 5.47) | 9,205.29 (9,116.04 to 9,375.00) | 60.67 (59.86 to 62.95) |
-| 1 to 128, all decided | 22.34 (21.77 to 22.67) | 9.09 (8.19 to 9.44) | 81.85 (81.08 to 84.83) | 64.48 (63.92 to 65.19) |
+| Keys | Conditions alone: all pairs | CA19B | Here |
+| --- | ---: | ---: | ---: |
+| One key | 173.87 (170.48 to 179.36) | 5.17 (5.10 to 5.99) | 5.13 (4.88 to 5.36) |
+| 8 keys in turns | 16.94 (16.59 to 17.31) | 6.00 (5.70 to 6.13) | 5.66 (5.23 to 5.97) |
+| 1 to 128 | 12.97 (12.65 to 13.21) | 11.38 (11.23 to 11.76) | **6.67** (6.43 to 6.85) |
+| Multiples of 2^20 | 50.28 (49.71 to 50.69) | 52.46 (51.73 to 53.03) | **10.36** (10.03 to 10.74) |
+| 2^0 to 2^127 | 100.83 (99.79 to 101.62) | 98.20 (96.91 to 99.48) | **22.42** (21.69 to 22.87) |
+| One key, decided | 168.59 (163.31 to 173.46) | 5.26 (5.00 to 5.47) | 5.17 (5.00 to 5.71) |
+| 1 to 128, all decided | 21.03 (20.76 to 21.44) | 18.88 (18.30 to 19.42) | **8.34** (8.18 to 8.45) |
 
-"Conditions alone" asks for their number, which includes building the index and leaves out writing the variables. Reading the request is part of each time. In all 14 pairs the slowest run with the index is faster than the fastest run with CA19B's conditions.
+| Keys | With the solver: all pairs | CA19B | Here |
+| --- | ---: | ---: | ---: |
+| One key | 8,822.92 (8,713.18 to 8,984.48) | 62.41 (61.35 to 63.19) | 62.36 (62.09 to 63.52) |
+| 8 keys in turns | 977.90 (962.65 to 993.75) | 65.61 (64.77 to 66.77) | 65.44 (64.46 to 65.86) |
+| 1 to 128 | 13.17 (12.93 to 13.56) | 11.40 (10.93 to 11.58) | **6.73** (6.55 to 7.07) |
+| Multiples of 2^20 | 50.44 (49.64 to 50.64) | 52.60 (51.98 to 53.89) | **10.31** (10.06 to 10.48) |
+| 2^0 to 2^127 | 101.29 (100.13 to 104.70) | 98.53 (95.25 to 100.57) | **22.59** (21.65 to 23.32) |
+| One key, decided | 8,790.93 (8,716.13 to 8,908.24) | 62.68 (61.50 to 63.58) | 58.76 (58.65 to 59.51) |
+| 1 to 128, all decided | 78.83 (77.67 to 81.25) | 72.44 (72.07 to 73.17) | **62.66** (62.06 to 63.77) |
 
-**Memory.** For one key with the solver the 20 requests allocate 331 MB instead of 42 GB. The index allocates less for all keys but the names 2^0 to 2^127, where it is 67 MB against 61 MB. There each name lies below all the shorter ones in the trie, so a write copies up to 128 nodes. The most live data that a collection saw is at most 0.18 MB with the index and 12.4 MB with CA19B's conditions. This is what GHC reports with `-t`, and it depends on when a collection runs.
+"Conditions alone" asks for their number, which includes building the index and leaves out writing the variables. Reading the request is part of each time. For one open key and for 8 keys in turns the index and CA19B can't be told apart: the ranges overlap. For the different names the slowest run with the index is faster than the fastest one with CA19B's conditions. In no case is the index slower.
 
-All rows are in `times.txt`, all rounds in `raw.csv`. Four processors, no other work of mine, a load of 0.82 before the start.
+**Memory.** The index allocates more than CA19B's conditions for different names: 7.0 MB against 5.2 MB for 1 to 128, and 67 MB against 46 MB for 2^0 to 2^127, where each name lies below all the shorter ones in the trie, so that a write copies up to 128 nodes. With one key and the solver both allocate 331 MB, and all pairs 42 GB. The most live data that a collection saw is under 0.3 MB for both. This is what GHC reports with `-t`, and it depends on when a collection runs.
+
+All rows are in `times.txt`, all rounds in `raw.csv`. Four processors, no other work of mine, a load of 0.96 before the start.
 
 ## 6. Limits
 
 - **The cost depends on the lengths of the names.** Few names that are long and part late can cost more here than a comparison of each pair. I didn't time such a case.
 - A position's variable is a unary number, so writing out n conditions takes a number of steps that grows with n². This is the same for CA19B and isn't changed.
-- Where a block has few different open keys, a list of the names seen is simpler. CA19A's `added` works like that and has the same number of conditions. The index is worth its proof only for blocks with many different names.
+- Where a block has few different open keys, a list of the names seen is simpler and as fast. CA19B works like that now. The index is worth its proof only for blocks with many different names.
 - The store may define its names in another way than with CA19B's conditions. Only the rows are proved equal.
-- CA19B and its users are unchanged. This is a private input of the solver.
+- CA19B is unchanged by this step. The index is a private input of the solver.
 
 ## 7. Checks
 
 | Command | Result |
 | --- | --- |
-| `CLEAP_AGDA_BASE=d4b040b4e08da41f331411834f5893cb8300a5ec agda/scripts/check.sh` | Passed. The parts were run separately on one machine, side by side with other checks |
+| `CLEAP_AGDA_BASE=d4b040b4e08da41f331411834f5893cb8300a5ec agda/scripts/check.sh` | Passed. The parts were run separately on one machine, side by side with other checks. After CA19B changed, the program and the controls were adapted, and their modules, the refused files and section 5 checked again |
 | `agda/caf2/run.sh roots $(cat agda/ca27d/roots.txt)` | Passed. The four modules reach only the core's builtins |
 | `nix-shell agda/toolchain.nix --run 'python3 agda/ca27d/run.py check'`, and `time` | As in section 5. By hand, not in CI |
 | `scripts/check-trace.sh` | Passed |

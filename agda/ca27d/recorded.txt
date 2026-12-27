@@ -1,13 +1,13 @@
-compared: 5000 requests: the index after each prefix, the ordered rows by the index and by CA19B's conditions, whether any is left, and the eight numbers
+compared: 5000 requests: the index after each prefix, the ordered rows by the index and by CA19B's conditions, whether any is left, also with all pairs, and the eight numbers
   no row is left: 1888
   a key with three places or more: 1943
   a drawn key decided before: 2255
   one key decided twice, each way: 753
-  fewer conditions than CA19B's: 2441
+  fewer conditions than with all pairs: 2441
   a name above a million: 1623
 noticed: an index without the decisions, other rows at 1461 requests
 refused: 4 malformed requests
-for one block of 128 positions, no guard. By the program: conditions of CA19B; here: conditions, writes, bits compared by the questions and by the writes, nodes made, nodes kept, bits kept
+for one block of 128 positions, no guard. By the program: conditions of all pairs; here: conditions, writes, bits compared by the questions and by the writes, nodes made, nodes kept, bits kept
   one key, open: 8128 127 1 254 0 1 1 1
   8 keys in turns, open: 960 120 8 451 16 27 11 2
   all different: 1 to 128, open: 0 0 128 712 712 873 161 32
@@ -17,33 +17,47 @@ for one block of 128 positions, no guard. By the program: conditions of CA19B; h
   all different: 1 to 128, all decided: 128 128 0 905 0 0 161 32
 what one request enters: steps that compare two names (Kics.Runtime.sameID), steps along a label (CA11C.Compressed.meet), writes to the index (its put),
 renaming conditions (CA14C.Program.map), conditions told to the store (CA13H.Store.tell), steps along it (its meet).
-a: the index's conditions alone. b: CA19B's alone. s, t: the same and the solver
+a: the index's conditions alone. b: those of all pairs, as CA19B had them before CA28A. d: CA19B's. s, t, u: the same and the solver
 keys, decisions, engine | sameID | label | put | map | tell | meet
 one key, open, a | 0 | 254 | 1 | 0 | 0 | 0
 one key, open, b | 16256 | 0 | 0 | 341632 | 0 | 0
+one key, open, d | 254 | 0 | 0 | 0 | 0 | 0
 one key, open, s | 0 | 254 | 1 | 0 | 127 | 8128
 one key, open, t | 16256 | 0 | 0 | 341632 | 8128 | 1032256
+one key, open, u | 254 | 0 | 0 | 0 | 127 | 8128
 8 keys in turns, open, a | 0 | 467 | 21 | 0 | 0 | 0
 8 keys in turns, open, b | 14488 | 0 | 0 | 39456 | 0 | 0
+8 keys in turns, open, d | 1123 | 0 | 0 | 0 | 0 | 0
 8 keys in turns, open, s | 0 | 467 | 21 | 0 | 120 | 7260
 8 keys in turns, open, t | 14488 | 0 | 0 | 39456 | 960 | 111840
+8 keys in turns, open, u | 1123 | 0 | 0 | 0 | 120 | 7260
 all different: 1 to 128, open, a | 0 | 1328 | 663 | 0 | 0 | 0
 all different: 1 to 128, open, b | 15607 | 0 | 0 | 256 | 0 | 0
+all different: 1 to 128, open, d | 15607 | 0 | 0 | 0 | 0 | 0
 all different: 1 to 128, open, s | 0 | 1328 | 663 | 0 | 0 | 0
 all different: 1 to 128, open, t | 15607 | 0 | 0 | 256 | 0 | 0
+all different: 1 to 128, open, u | 15607 | 0 | 0 | 0 | 0 | 0
 all different: multiples of 2^20, open, a | 0 | 6388 | 663 | 0 | 0 | 0
 all different: multiples of 2^20, open, b | 178167 | 0 | 0 | 256 | 0 | 0
+all different: multiples of 2^20, open, d | 178167 | 0 | 0 | 0 | 0 | 0
 all different: multiples of 2^20, open, s | 0 | 6388 | 663 | 0 | 0 | 0
 all different: multiples of 2^20, open, t | 178167 | 0 | 0 | 256 | 0 | 0
+all different: multiples of 2^20, open, u | 178167 | 0 | 0 | 0 | 0 | 0
 all different: 2^0 to 2^127, open, a | 0 | 16129 | 8002 | 0 | 0 | 0
 all different: 2^0 to 2^127, open, b | 349504 | 0 | 0 | 256 | 0 | 0
+all different: 2^0 to 2^127, open, d | 349504 | 0 | 0 | 0 | 0 | 0
 all different: 2^0 to 2^127, open, s | 0 | 16129 | 8002 | 0 | 0 | 0
 all different: 2^0 to 2^127, open, t | 349504 | 0 | 0 | 256 | 0 | 0
+all different: 2^0 to 2^127, open, u | 349504 | 0 | 0 | 0 | 0 | 0
 one key, all decided, a | 0 | 256 | 1 | 0 | 0 | 0
 one key, all decided, b | 16512 | 0 | 0 | 349760 | 0 | 0
+one key, all decided, d | 256 | 0 | 0 | 0 | 0 | 0
 one key, all decided, s | 0 | 256 | 1 | 0 | 128 | 8256
 one key, all decided, t | 16512 | 0 | 0 | 349760 | 8256 | 1056768
+one key, all decided, u | 256 | 0 | 0 | 0 | 128 | 8256
 all different: 1 to 128, all decided, a | 0 | 1617 | 713 | 0 | 0 | 0
 all different: 1 to 128, all decided, b | 32119 | 0 | 0 | 8384 | 0 | 0
+all different: 1 to 128, all decided, d | 32119 | 0 | 0 | 0 | 0 | 0
 all different: 1 to 128, all decided, s | 0 | 1617 | 713 | 0 | 128 | 8256
 all different: 1 to 128, all decided, t | 32119 | 0 | 0 | 8384 | 128 | 8256
+all different: 1 to 128, all decided, u | 32119 | 0 | 0 | 0 | 128 | 8256
