@@ -1,4 +1,5 @@
 import Cleap.Bridge.M14Find
+import Cleap.Bridge.M107Read
 import Cleap.Bridge.M19Cert
 import Cleap.Bridge.M48Read
 import Cleap.Bridge.NegTableGen
@@ -26,7 +27,8 @@ runs as an ordinary program on the rows, outside the kernel; it is checked like 
 **Derivations with exact integer bound tightening** (step M48, doc/DECISION-M48.md). `D` is a `M23Round.Derivation`: rows added up, and rows divided by a number that
 divides each coefficient, with the bound moved to the nearest integer inside. For integers that is exact: `2x ≤ 1` says `x ≤ 0`, and `2x ≥ 1` says `x ≥ 1`. `.guards D` is about the
 guards. It needs the entry `guardsClash` in the table and can exclude every value. `.value D` also uses the equation of the requested value. It needs `valueClash` and is
-about that value only. A refusal names the first line that doesn't follow. No finder of this command makes a derivation: they are always supplied.
+about that value only. A refusal names the first line that doesn't follow, also where a public number is large (step M107A).
+Where a number is itself a long computation, or the reason is some hundred generated lines deep, the refusal ends in Lean's "maximum recursion depth", and no line is named. No finder of this command makes a derivation: they are always supplied.
 
 **Registration.** The computation is a lemma of its own, which the kernel checks once (as `decide +kernel` does). The theorem goes through
 `addGenTheorem`, which is unchanged. `#logic_neg_show` and `#logic_neg_table` are unchanged too.
@@ -198,7 +200,9 @@ def runConfirm (ans : Term) (w? : Option Term) (nm : Name) : TermElabM Report :=
     instantiateMVars w
   if w.hasMVar || w.hasFVar then refuse m!"the evidence isn't fully determined: {w}"
   let ok ← try checked r w catch e =>
-    let some why ← readRefusal (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w) | throw e
+    -- Read from an equal term with the public numbers written out, where there is one: `Meta` counts a unary number, and stops at some hundred. What can't be read ends as before.
+    let asked := (← M107Read.flatten r.tbl r.ρ r.body (r.point?.map (·.1)) w).getD (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w)
+    let some why ← readRefusal asked | throw e
     refuse m!"this evidence is refused: {why.text}\nOther evidence may exist"
   let proof ← match r.point? with
     | some (_, total) => mkAppM ``M19Cert.ExcludedBy.of #[ok, total]

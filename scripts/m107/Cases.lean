@@ -1,4 +1,5 @@
 import Trial.Depth
+import Trial.Narrow
 import Trial.Now
 import Trial.Numbers
 import Trial.Place
@@ -8,7 +9,7 @@ import Cleap.Bridge.M48Tests
 import Cleap.Bridge.M98Client
 
 /-!
-# Step M107: requests with a public number of each size, given to the command and to its four repaired copies
+# Step M107: requests with a public number of each size, given to the command and to its repaired copies
 
 doc/TASK-LEAN-AFTER-928.md M107. `trial TAG ANS by W` runs the same request through each copy, prints a line for each, and puts the environment back. PROTOCOL.md says what is compared.
 -/
@@ -48,7 +49,8 @@ elab "trial " tag:str ans:term:max " by " w:term:max : command => do
   let id := mkIdent `m107
   let now ← `(#confirm_now $ans by $w as $id)
   let copies : List (String × Syntax) := [("now", now), ("depth", ← `(#confirm_depth $ans by $w as $id)), ("reading", ← `(#confirm_reading $ans by $w as $id)),
-    ("place", ← `(#confirm_place $ans by $w as $id)), ("numbers", ← `(#confirm_numbers $ans by $w as $id))]
+    ("place", ← `(#confirm_place $ans by $w as $id)), ("numbers", ← `(#confirm_numbers $ans by $w as $id)),
+    ("narrow", ← `(#confirm_narrow $ans by $w as $id))]
   discard <| run now nm
   let mut times : List (String × List Nat × Bool × String) := []
   for (name, cmd) in copies do
@@ -96,14 +98,15 @@ elab "size " k:num : command => do
 /-- `edge TAG HI right`, `edge TAG HI wrong`: the largest number up to `HI` at which a copy still accepts right evidence, or names the wrong line, by halving. -/
 elab "edge " tag:str hi:num w:ident : command => do
   let right := w.getId == `right
-  for name in ["now", "depth", "reading", "place", "numbers"] do
+  for name in ["now", "depth", "reading", "place", "numbers", "narrow"] do
     let ok (n : Nat) : CommandElabM Bool := do
       let ask ← `((boxes.replyAny (Request.any (boxes.input 5 $(quote n))) runBoxes))
       let ev ← `((.guards (by_ $(quote (if right then part n else part n + 1)))))
       let id := mkIdent `m107
       let cmd ← match name with
         | "now" => `(#confirm_now $ask by $ev as $id) | "depth" => `(#confirm_depth $ask by $ev as $id) | "reading" => `(#confirm_reading $ask by $ev as $id)
-        | "place" => `(#confirm_place $ask by $ev as $id) | _ => `(#confirm_numbers $ask by $ev as $id)
+        | "place" => `(#confirm_place $ask by $ev as $id) | "numbers" => `(#confirm_numbers $ask by $ev as $id)
+        | _ => `(#confirm_narrow $ask by $ev as $id)
       let (_, there, said) ← run cmd `Cleap.Bridge.M98Client.boxes.m107
       return if right then there else (said.splitOn "line 0 is the first").length == 2
     let mut lo := 1

@@ -5,8 +5,8 @@ import Cleap.Bridge.M98Client
 /-!
 # Cleap.Bridge.M107Tests: a refusal read where the public number is large (step M107)
 
-doc/TASK-LEAN-AFTER-928.md M107; doc/reports/REPORT-M107.md. The requests are those of public commands. The readers run on them in `Meta` with Lean's usual depth limit. The command itself is unchanged,
-and `Cleap/Bridge/M98Tests.lean` pins what it says today. Lines, rows and unknowns are counted from 0.
+doc/TASK-LEAN-AFTER-928.md M107; doc/reports/REPORT-M107.md. The requests are those of public commands. The readers run on them in `Meta` with Lean's usual depth limit. `command` is the reading that
+the command had before step M107A. `Cleap/Bridge/M107ATests.lean` pins what it says since. Lines, rows and unknowns are counted from 0.
 -/
 
 open Cleap.Source (Val)
