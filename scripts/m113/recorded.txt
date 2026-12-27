@@ -1,0 +1,34 @@
+plain: 2000 requests; free/256 1993, each/129 1993, each/513 1993, each/64 1993, mixed/64 1993, alone/64 1300, tables/64 1993, half/64 1993, each/256 1993, mixed/256 1993, alone/256 1993, tables/256 1993, half/256 1993, each/1024 1993, mixed/1024 1993, alone/1024 1993, tables/1024 1993, half/1024 1993
+equal: 1000 requests; free/256 1000, each/129 1000, each/513 1000, each/64 1000, mixed/64 1000, alone/64 997, tables/64 1000, half/64 1000, each/256 1000, mixed/256 1000, alone/256 1000, tables/256 1000, half/256 1000, each/1024 1000, mixed/1024 1000, alone/1024 1000, tables/1024 1000, half/1024 1000
+medium: 1000 requests; free/256 964, each/129 964, each/513 964, each/64 747, mixed/64 747, alone/64 1, tables/64 956, half/64 956, each/256 964, mixed/256 964, alone/256 964, tables/256 964, half/256 964, each/1024 964, mixed/1024 964, alone/1024 964, tables/1024 964, half/1024 964
+long: 1000 requests; free/256 933, each/129 574, each/513 933, each/64 313, mixed/64 313, alone/64 0, tables/64 338, half/64 338, each/256 911, mixed/256 911, alone/256 274, tables/256 933, half/256 933, each/1024 933, mixed/1024 933, alone/1024 933, tables/1024 933, half/1024 933
+longer: 1000 requests; free/256 846, each/129 328, each/513 843, each/64 140, mixed/64 140, alone/64 0, tables/64 140, half/64 140, each/256 598, mixed/256 598, alone/256 0, tables/256 829, half/256 829, each/1024 846, mixed/1024 846, alone/1024 846, tables/1024 846, half/1024 846
+stretched: 500 requests; free/256 494, each/129 222, each/513 494, each/64 82, mixed/64 82, alone/64 0, tables/64 90, half/64 90, each/256 427, mixed/256 427, alone/256 6, tables/256 494, half/256 494, each/1024 494, mixed/1024 494, alone/1024 494, tables/1024 494, half/1024 494
+wide: 300 requests; free/256 299, each/129 299, each/513 299, each/64 299, mixed/64 299, alone/64 0, tables/64 299, half/64 299, each/256 299, mixed/256 299, alone/256 299, tables/256 299, half/256 299, each/1024 299, mixed/1024 299, alone/1024 299, tables/1024 299, half/1024 299
+
+the look, for each set: rounds and pivots that it covers, of all
+  mixed/64: plain 57.6% of 3642, 31.4% of 49548; equal 99.4% of 1560, 97.5% of 10282; medium 0.1% of 1624, 0.1% of 6138; long 0.0% of 1696, 0.0% of 471; longer 0.0% of 1326, 0.0% of 8; stretched 0.0% of 918, 0.0% of 137; wide 0.0% of 577, 0.0% of 17428
+  mixed/256: plain 100.0% of 3642, 100.0% of 49548; equal 100.0% of 1560, 100.0% of 10282; medium 100.0% of 2000, 100.0% of 25500; long 22.1% of 2052, 5.9% of 28341; longer 0.0% of 1759, 0.0% of 8514; stretched 0.8% of 748, 0.3% of 3936; wide 100.0% of 577, 100.0% of 17428
+  mixed/1024: plain 100.0% of 3642, 100.0% of 49548; equal 100.0% of 1560, 100.0% of 10282; medium 100.0% of 2000, 100.0% of 25500; long 100.0% of 2098, 100.0% of 31872; longer 100.0% of 2290, 100.0% of 61574; stretched 100.0% of 826, 100.0% of 7865; wide 100.0% of 577, 100.0% of 17428
+  half/64: plain 100.0% of 3642, 100.0% of 49548; equal 100.0% of 1560, 100.0% of 10282; medium 38.3% of 1976, 13.8% of 23935; long 0.1% of 1697, 0.1% of 2421; longer 0.0% of 1326, 0.0% of 1200; stretched 0.0% of 911, 0.0% of 1005; wide 31.7% of 577, 21.1% of 17428
+  half/256: plain 100.0% of 3642, 100.0% of 49548; equal 100.0% of 1560, 100.0% of 10282; medium 100.0% of 2000, 100.0% of 25500; long 100.0% of 2098, 100.0% of 31872; longer 35.9% of 2245, 10.5% of 53664; stretched 58.6% of 826, 39.3% of 7865; wide 100.0% of 577, 100.0% of 17428
+  half/1024: plain 100.0% of 3642, 100.0% of 49548; equal 100.0% of 1560, 100.0% of 10282; medium 100.0% of 2000, 100.0% of 25500; long 100.0% of 2098, 100.0% of 31872; longer 100.0% of 2290, 100.0% of 61574; stretched 100.0% of 826, 100.0% of 7865; wide 100.0% of 577, 100.0% of 17428
+
+answers, by group
+  ordinary: free/256 2993, each/129 2993, each/513 2993, each/64 2993, mixed/64 2993, alone/64 2297, tables/64 2993, half/64 2993, each/256 2993, mixed/256 2993, alone/256 2993, tables/256 2993, half/256 2993, each/1024 2993, mixed/1024 2993, alone/1024 2993, tables/1024 2993, half/1024 2993
+  long: free/256 3237, each/129 2088, each/513 3234, each/64 1282, mixed/64 1282, alone/64 1, tables/64 1524, half/64 1524, each/256 2900, mixed/256 2900, alone/256 1244, tables/256 3220, half/256 3220, each/1024 3237, mixed/1024 3237, alone/1024 3237, tables/1024 3237, half/1024 3237
+  wide: free/256 299, each/129 299, each/513 299, each/64 299, mixed/64 299, alone/64 0, tables/64 299, half/64 299, each/256 299, mixed/256 299, alone/256 299, tables/256 299, half/256 299, each/1024 299, mixed/1024 299, alone/1024 299, tables/1024 299, half/1024 299
+  all but wide: free/256 6230, each/129 5081, each/513 6227, each/64 4275, mixed/64 4275, alone/64 2298, tables/64 4517, half/64 4517, each/256 5893, mixed/256 5893, alone/256 4237, tables/256 6213, half/256 6213, each/1024 6230, mixed/1024 6230, alone/1024 6230, tables/1024 6230, half/1024 6230
+
+instructions, less those of reading, in millions, against free/256
+  ordinary: alone/256 2383 (+0.5%), each/256 2700 (+13.9%), free/256 2371 (+0.0%), half/256 2420 (+2.1%), mixed/256 2383 (+0.5%), tables/256 2660 (+12.2%)
+  long: alone/256 15050 (-87.1%), each/256 54304 (-53.5%), each/513 130362 (+11.6%), each/1024 133211 (+14.0%), free/256 116828 (+0.0%), half/256 119822 (+2.6%), mixed/256 53335 (-54.3%), mixed/1024 117633 (+0.7%), tables/256 123045 (+5.3%)
+  wide: alone/256 4040 (+0.2%), each/256 4518 (+12.1%), free/256 4031 (+0.0%), half/256 4040 (+0.2%), mixed/256 4040 (+0.2%), tables/256 4671 (+15.9%)
+  all but wide: alone/256 17434 (-85.4%), each/256 57004 (-52.2%), free/256 119200 (+0.0%), half/256 122242 (+2.6%), mixed/256 55718 (-53.3%), tables/256 125705 (+5.5%)
+  plain: alone/256 +0.4%, each/256 +13.7%, free/256 +0.0%, half/256 +1.3%, mixed/256 +0.4%, tables/256 +12.0%
+  equal: alone/256 +0.9%, each/256 +14.7%, free/256 +0.0%, half/256 +4.7%, mixed/256 +0.9%, tables/256 +12.9%
+  medium: alone/256 +0.1%, each/256 +6.7%, each/513 +6.7%, each/1024 +6.7%, free/256 +0.0%, half/256 +0.5%, mixed/256 +0.1%, mixed/1024 +1.1%, tables/256 +4.1%
+  long: alone/256 -95.3%, each/256 -5.4%, each/513 +13.3%, each/1024 +13.3%, free/256 +0.0%, half/256 +0.3%, mixed/256 -5.6%, mixed/1024 +0.7%, tables/256 +8.4%
+  longer: alone/256 -100.0%, each/256 -87.3%, each/513 +11.7%, each/1024 +16.3%, free/256 +0.0%, half/256 +3.1%, mixed/256 -87.3%, mixed/1024 +0.5%, tables/256 +3.6%
+  stretched: alone/256 -99.8%, each/256 -53.9%, each/513 +12.5%, each/1024 +12.5%, free/256 +0.0%, half/256 +6.7%, mixed/256 -53.9%, mixed/1024 +1.2%, tables/256 +8.7%
+  wide: alone/256 +0.2%, each/256 +12.1%, free/256 +0.0%, half/256 +0.2%, mixed/256 +0.2%, tables/256 +15.9%
