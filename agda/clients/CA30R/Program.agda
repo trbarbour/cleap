@@ -1,0 +1,147 @@
+{-# OPTIONS --safe --cubical-compatible #-}
+
+-- Step CA30R, EXECUTABLE SUPPORT: what the compiled comparison prints for each line of its
+-- input. The verified core doesn't import it. A request is a letter and then numbers:
+--   b    both limits, and how many pairs and triples were solved
+--   t    both limits for each allowance from 0 to the given one
+--   u    CA30E's upper limit alone
+--   d    CA30E's upper limit, and then CA30D's lower limit along the plan that was chosen
+-- The numbers are how many solves are allowed (for `d` and `u`: pairs for the upper limit), the
+-- number of positions and the number of blocks. Then for each block how many names it has, the
+-- name at each position, how many conditions it has, and each condition: 0 or 1 and a name for
+-- "is 0" or "is 1", 2 or 3 and two names for "equal" or "different". Name 0 is the newest one.
+module CA30R.Program where
+
+open import Kics.Base
+open import CA12D.Program using (lines)
+open import CA13H.Language using (Var ; Atom ; Problem ; _is_ ; _≐_ ; _≢_)
+open import CA21J.Tuples using (Selection)
+open import CA26F.Program using (_&_ ; numbers)
+open import CA27F.Union using (Block ; block ; joint ; tuples)
+open import CA29D.Forest using (Family)
+open import CA30D.Triples using (prefixes) renaming (module Blocks to Triples)
+open import CA30E.Best using () renaming (module Blocks to Upper)
+open import CA30E.Grow using (each ; Grown ; grown)
+open import CA30E.Plan using (forest-of ; in-order ; parts)
+open import CA30R.Ledger
+open import CA30R.Spend
+open import Agda.Builtin.Char using (Char)
+open import Agda.Builtin.Nat using (_-_)
+open import Agda.Builtin.String using (String ; primStringToList ; primShowNat)
+
+record Request : Set where
+  constructor request
+  field
+    positions blocks : Nat
+    family : Family (Block positions) blocks
+
+private
+  infixl 4 _then_
+  _then_ : {A B : Set} → Maybe (A × List Nat) → (A → List Nat → Maybe B) → Maybe B
+  nothing       then f = nothing
+  just (x , ns) then f = f x ns
+
+  a-number : List Nat → Maybe (Nat × List Nat)
+  a-number []       = nothing
+  a-number (n ∷ ns) = just (n , ns)
+
+  name : (w : Nat) → List Nat → Maybe (Var w × List Nat)
+  name w ns = a-number ns then λ x ns → found w x ns
+    where
+    found : (w : Nat) → Nat → List Nat → Maybe (Var w × List Nat)
+    found zero    _       ns = nothing
+    found (suc w) zero    ns = just (inl tt , ns)
+    found (suc w) (suc x) ns = found w x ns then λ y ns → just (inr y , ns)
+
+  -- The last position is read first.
+  selection : (w j : Nat) → List Nat → Maybe (Selection w j × List Nat)
+  selection w zero    ns = just (tt , ns)
+  selection w (suc j) ns = name w ns then λ x ns → selection w j ns then λ s ns → just ((s , x) , ns)
+
+  condition : (w : Nat) → Nat → List Nat → Maybe (Atom w × List Nat)
+  condition w 0 ns = name w ns then λ x ns → just (x is false , ns)
+  condition w 1 ns = name w ns then λ x ns → just (x is true , ns)
+  condition w 2 ns = name w ns then λ x ns → name w ns then λ y ns → just (x ≐ y , ns)
+  condition w 3 ns = name w ns then λ x ns → name w ns then λ y ns → just (x ≢ y , ns)
+  condition w _ ns = nothing
+
+  conditions : (w k : Nat) → List Nat → Maybe (Problem w × List Nat)
+  conditions w zero    ns = just ([] , ns)
+  conditions w (suc k) ns = a-number ns then λ r ns → condition w r ns then λ c ns → conditions w k ns then λ cs ns → just (c ∷ cs , ns)
+
+  a-block : (j : Nat) → List Nat → Maybe (Block j × List Nat)
+  a-block j ns = a-number ns then λ w ns → selection w j ns then λ s ns → a-number ns then λ k ns → conditions w k ns then λ cs ns → just (block w s cs , ns)
+
+  a-family : (j n : Nat) → List Nat → Maybe (Family (Block j) n × List Nat)
+  a-family j zero    ns = just (tt , ns)
+  a-family j (suc n) ns = a-family j n ns then λ as ns → a-block j ns then λ a ns → just ((as , a) , ns)
+
+  finished : Request → List Nat → Maybe Request
+  finished q []      = just q
+  finished q (_ ∷ _) = nothing
+
+  read : List Nat → Maybe Request
+  read ns = a-number ns then λ j ns → a-number ns then λ n ns → a-family j n ns then λ as ns → finished (request j n as) ns
+
+shown : List Nat → String
+shown []       = "\n"
+shown (n ∷ []) = primShowNat n & "\n"
+shown (n ∷ ns) = primShowNat n & " " & shown ns
+
+module _ {j n : Nat} (as : Family (Block j) n) where
+
+  spent : Nat → List Nat
+  spent allowed = by (each tuples as)
+    where
+    by : Family Nat n → List Nat
+    by ns = told (Solve.run joint tuples as ns allowed)
+      where
+      told : Solve.Run joint tuples as ns → List Nat
+      told (Solve.run-of s (from-to l h)) = l ∷ h ∷ (allowed - left s) ∷ []
+
+  every-allowance : Nat → List Nat
+  every-allowance zero    = with-this (Blocks.bounded 0 as)
+    where
+    with-this : Limits → List Nat
+    with-this (from-to l h) = l ∷ h ∷ []
+  every-allowance (suc k) = every-allowance k ++ with-this (Blocks.bounded (suc k) as)
+    where
+    with-this : Limits → List Nat
+    with-this (from-to l h) = l ∷ h ∷ []
+
+  -- The forest is chosen once, and serves both.
+  one-after-the-other : Nat → List Nat
+  one-after-the-other allowed = by (each tuples as)
+    where
+    both-limits : Nat → Grown 0 n n → List Nat
+    both-limits all (grown P ws _ _) = Triples.corrected (prefixes (forest-of P)) (in-order P as) ∷ (all - parts ws) ∷ []
+    by : Family Nat n → List Nat
+    by ns = both-limits (parts ns) (Upper.chosen allowed ns as)
+
+served : Char → Nat → Request → String
+served 'b' allowed (request j n as) = shown (spent as allowed)
+served 't' allowed (request j n as) = shown (every-allowance as allowed)
+served 'u' allowed (request j n as) = shown (Upper.limit allowed as ∷ [])
+served 'd' allowed (request j n as) = shown (one-after-the-other as allowed)
+served _   _       _                = "not a request\n"
+
+line : List Char → String
+line []       = ""
+line (e ∷ cs) = by (numbers (suc (length cs)) cs)
+  where
+  length : List Char → Nat
+  length []       = 0
+  length (_ ∷ cs) = suc (length cs)
+  ask : Nat → Maybe Request → String
+  ask allowed nothing  = "not a request\n"
+  ask allowed (just q) = served e allowed q
+  by : Maybe (List Nat) → String
+  by (just (allowed ∷ ns)) = ask allowed (read ns)
+  by _                     = "not a request\n"
+
+program : String → String
+program input = every (lines (primStringToList input))
+  where
+  every : List (List Char) → String
+  every []       = ""
+  every (l ∷ ls) = line l & every ls
