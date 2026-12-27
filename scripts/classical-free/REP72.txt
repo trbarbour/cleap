@@ -1,0 +1,7 @@
+# Step REP72 (doc/TASK-LEAN-AFTER-867.md): tables with bijective deletions and without the empty tail.
+Cleap/Bridge/REP72Family.lean
+Cleap/Bridge/REP72Search.lean
+Cleap/Tests/REP72Example.lean
+Cleap/Tests/REP72Seven.lean
+Cleap/Tests/REP72Six.lean
+Cleap/Tests/REP72Small.lean
