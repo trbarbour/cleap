@@ -2,9 +2,9 @@
 
 25 December 2026 UTC · [Coordinator instructions](../CLAUDE.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md)
 
-**Latest Lean dispatch after #1017** · [Review](REVIEW-LEAN-AFTER-1017.md) · [Twelve briefs](TASK-LEAN-AFTER-1017.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-1017)
+**Latest Lean dispatch after #1033** · [Review](REVIEW-LEAN-AFTER-1033.md) · [Eighteen briefs](TASK-LEAN-AFTER-1033.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-1033)
 
-M127–130 and REP104–107 can start on #1021. M131–133 and REP108 wait for named landings. Preserve the [unfinished assignments](TASK-LEAN-AFTER-976.md#dispatch) and check local owners.
+LU3, M134–142 and REP109–116 start independently on #1143. This replaces earlier Lean start lists. Preserve local owners and the pending M128A change.
 
 Keep one repository and one coordinator. Develop and review work in parallel. When authorised to merge, use one integrator for `main`. A research question in one stream should hold up another only when its answer is a real dependency.
 
@@ -15,7 +15,7 @@ M95–101 and REP71–77 start independently from #926. Prioritise M95, M96, M98
 | Stream | Current assignment | Decisions to bring back to Tim |
 | --- | --- | --- |
 | Architecture and Lean | Update the [Lean handover](HANDOVER-LEAN.md) in every Lean review PR. Lean 4.36.0 remains the production pin. [Pace new work](#lean-after-811) against the shared queue. | Changes to the public contract, solver defaults, exception scope, production pin or audit guarantees |
-| Cubical Agda (CA) | [CA28 and CAF15](#agda-after-ca27) from #1021 alongside outstanding work. Update the [Agda handover](HANDOVER-AGDA.md) with each CA review. Primary proofs stay compatible. Full and erased Cubical evidence remains provisional. | Strict depth first remains the reference. The two-class gate is active. Tim decides adoption and changes of host or pin. |
+| Cubical Agda (CA) | [CA29 and CAF16](#agda-after-ca28) from #1143 alongside outstanding work. Update the [Agda handover](HANDOVER-AGDA.md) with each CA review. Primary proofs stay compatible. Full and erased Cubical evidence remains provisional. | Strict depth first remains the reference. The two-class gate is active. Tim decides adoption and changes of host or pin. |
 | Compilation of univalent transport (CU) | [CU0](reports/REPORT-CU0.md) and CA7 together answer CU1’s main question. Keep explicit maps. No separate CU task is assigned. | Reopen for a concrete unmet client need. Tim decides compiler work and upstream contact. |
 | Foundations and upstream | [Constructive recursion](TASK-CONSTRUCTIVE-RECURSION.md) is studied ([I17D](reports/REPORT-I17D.md)) and [reviewed](REVIEW-I17D.md), and [the review of the Lean work](REVIEW-LEAN-THROUGH-399.md) accepts the result and holds the pin. [I17E](reports/REPORT-I17E.md) closed the gaps of the judge. Nothing is assigned now. A port to a stable 4.38 would start from its list of open claims. | Changes to L13 or D29, adoption of a replay checker, external release or contact |
 
@@ -25,7 +25,7 @@ For the foundations and Agda discussions, see [When are two proofs the same?](NO
 
 ## How to coordinate
 
-* Tim reserved one ongoing Claude thread within CA for [usability and documentation](TASK-AGDA-CAU1.md). Start with the first-use test of the coin tutorial. This assignment continues when the numbered CA dispatch changes.
+* Tim reserved one ongoing Claude thread within CA for [usability and documentation](TASK-AGDA-CAU1.md). Follow the [CAU1 report](reports/REPORT-CAU1.md) and prioritise Tim’s first obstacle. This assignment continues when the numbered CA dispatch changes.
 * Give each stream its own discussion, branch and worktree per active task. Keep the CA implementation and CU experiments independent of the Lean build. Keep caches, lock files and toolchain pins independent.
 * Record each assignment's owner, base revision, files in scope, dependencies and expected evidence in its brief or PR. Name one owner for overlapping changes, especially workflows, integration scripts and shared specifications. Resolve conflicts before assigning concurrent edits.
 * Use the repository for handoffs. Link the brief, PR, exact revision, report, tests, unresolved decisions and relevant counterexamples. Distinguish proposed work from merged decisions. Keep reports under `doc/reports/` and decision traces under `doc/trace/`. Each thread must be able to resume from those links.
@@ -160,6 +160,12 @@ Leave the production interfaces fixed. On the selected combined tree the integra
 - Use the paths in the brief. Each owner supplies their own per-module records, examples, classical-free list and required imports. Keep edits to common inventory, registration and test entry points additive. The integrator resolves overlaps on the selected branch, regenerates affected records and verifies the combined tree. Leave shared design documents and other threads' tests to the coordinator.
 - For a command emitting declarations include registration, injected failure, clean rollback and successful retry. Run `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory` and the applicable text, audit and self-tests. Record exact commands, local results and checks left to CI. Require the repository's checks for the selected change.
 - For step S return `doc/reports/REPORT-S.md` and `doc/trace/S.md`, substituting the step name. Link each acceptance test to declarations or reproducible evidence, identify trusted inputs and unresolved cases, and separate measurements from proofs. If a proposed theorem fails, preserve the smallest counterexample, prove the useful restriction and report the remaining gap. Do not weaken the observation or silently narrow the task.
+
+## Agda after CA28
+
+[Review](REVIEW-AGDA-CA28.md) · [Dispatch](TASK-AGDA-CA29.md#dispatch) · [Checkpoint](HANDOVER-AGDA.md#checkpoint-after-ca28)
+
+Use this list for new assignments. CA29A–P and CAF16 can start independently on #1143. [Four follow-ups](TASK-AGDA-CA29.md#after-landing) need named landings. Keep one CAU1 thread in addition to the studies. Claude checks ownership and chooses concurrency. Proposed shared changes await Tim.
 
 ## Agda after CA27
 
@@ -437,6 +443,7 @@ CA0 to CA3 are done. CA4 is reported in two steps ([CA4A](reports/REPORT-CA4A.md
 | CA10 | [Joint report](reports/REPORT-CA10J.md). [Seven compatible-core investigations and a parallel CAF2 audit](#agda-after-the-joint-review). Test the smaller certificate, a second scheduler, progress, store cost, shared workloads and dependent sequencing. |
 | CA12 | [Nine independent experiments](#independent-agda-work-during-ci) from landed #488 while CA11 integrates. |
 | CA11 and CAF3 | [Parallel assignments](#agda-after-ca10j) after the [independent review](REVIEW-AGDA-THROUGH-474.md). Test application use, responsiveness, provenance and proof coverage. |
+| CA29 | [Client proofs, counting, saved sessions and cost bounds](#agda-after-ca28). |
 | CA28 | [Solver decisions, funded pages, selection and probe bounds](#agda-after-ca27). |
 | CA27 | [Solver guarantees, projection, resource limits and CI placement](#agda-after-ca26). |
 | CA26 | [Verdicts, updates, records and memory measurements](#agda-after-ca25). |

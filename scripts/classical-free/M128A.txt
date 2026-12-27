@@ -1,0 +1,2 @@
+# Step M128A: what `#logic_neg_confirm` says when its check stops at a limit. `Lean.Exception` is a parameter of the types, so that they need no axiom of choice.
+Cleap/Bridge/M128Verdict.lean

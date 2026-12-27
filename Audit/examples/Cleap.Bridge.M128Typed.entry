@@ -1,1 +1,1 @@
-an adapter that keeps the kernel's answer by its constructor: accepted, rejected, or stopped and at which limit; no command uses it (step M128)
+the experiment behind the message for a stopped check: the kernel's answer first, then the reason, compared with the old route through `addDecl`; the command has its types and check from here (steps M128, M128A)
