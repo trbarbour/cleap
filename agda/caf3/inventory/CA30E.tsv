@@ -1,0 +1,14 @@
+# Step CA30E. ../gate.py explains the kinds.
+driver	ca30e/Main.agda	--cubical-compatible	prints what CA30E.Program says of each line, for the comparison, the counts and the times
+library	ca30e/ca30e.agda-lib	name: cleap-agda-ca30e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30E/Best.agda	--safe --cubical-compatible
+core-root	clients/CA30E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA30E/Fewest.agda	--safe --cubical-compatible
+core-root	clients/CA30E/Grow.agda	--safe --cubical-compatible
+core-root	clients/CA30E/OfBlocks.agda	--safe --cubical-compatible
+core-root	clients/CA30E/Orders.agda	--safe --cubical-compatible
+core-root	clients/CA30E/Plan.agda	--safe --cubical-compatible
+support-root	clients/CA30E/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+core-root	clients/CA30E/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA30E/NotSolved.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30E/TooEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
