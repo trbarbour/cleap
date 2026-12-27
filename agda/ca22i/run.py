@@ -257,7 +257,7 @@ def loads() -> Iterator[Load]:
         yield load(f"{name}, all paid", 12, 12, guards, (last, 0, 0, last))
 
 
-SOLVER: Final = ("CA13H.Store", "CA13H.Enumerate", "CA15A.Translate", "CA15A.Solve", "CA19B.Told")
+SOLVER: Final = ("CA13H.Store", "CA13H.Enumerate", "CA15A.Translate", "CA15A.Solve", "CA19A.Compile", "CA19B.Told")
 SEARCH: Final = ("Kics.Runtime", "CA14C.Program", "CA20C.Ends")
 
 

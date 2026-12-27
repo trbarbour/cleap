@@ -47,7 +47,7 @@ I checked every module that reaches `CA19B.Told`, directly or not.
 | CA26E's study | Its comparison with CA19B | The earlier conditions and their proof are in `CA26E.Pairs` |
 | `agda/ca19b/words.py` | Two of six wrong definitions name the old code | They name the new code |
 | `agda/ca19b/closure.txt` | The modules that `Told` reaches | One more: `CA19A.Compile` |
-| `agda/ca22i/recorded.txt` | Entries of the solver | 13 to 57% fewer. Its intervals are the same |
+| `agda/ca22i/recorded.txt` | Entries of the solver | 1 to 13% fewer, although all its keys are different: no condition is renamed any more. `run.py` counts `CA19A.Compile` with the solver now. The intervals are the same |
 
 No client looks into a store in a way that depends on the conditions. CA25D counts a store's open names, and its theorem holds for any store of these rows. I also made the recorded texts of 18 later studies again (CA21E, G; CA22F, G, H; CA23F, G, H, J, P; CA24I, L, Q, R; CA25F, G, H, R), and none changed.
 
