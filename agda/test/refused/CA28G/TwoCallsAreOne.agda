@@ -11,5 +11,5 @@ open import CA28G.Once
 accepted : additions-power-of 3 ≡ 3
 accepted = refl
 
-refused : additions-twice^ 3 ≡ 3
+refused : additions-two-calls 3 ≡ 3
 refused = refl
