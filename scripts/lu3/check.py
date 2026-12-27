@@ -121,6 +121,10 @@ class Ask:
     desk: Desk | None = None
     """For the plan or the guards that are shown."""
     commands: tuple[str, ...] = COMMANDS
+    given: frozenset[int] = frozenset()
+    """Guards of `desk` that stand for a requested value. A "no" may use them without naming them."""
+    besides: Row | None = None
+    """A plan that must not be shown."""
     limits: str = ""
     """Lean's limits set higher for this one, as its message advises."""
 
@@ -144,14 +148,14 @@ def asks() -> list[Ask]:
     out = [Ask(f"desks x{m}", k, f"{d.times(m).lean()}.plan", possible(d.times(m)), d.times(m)) for m in (1, 4) for k, d in DESKS.items()]
     for h in (0, 2, 4):
         d = replace(BASE, least=put(BASE.least, aMon=h), most=put(BASE.most, aMon=h))
-        out.append(Ask("value", f"Ada {h} on Monday", f"base.adaMonday {h}", possible(d)))
+        out.append(Ask("value", f"Ada {h} on Monday", f"base.adaMonday {h}", possible(d), d, given=frozenset({1, 2})))
     out += [Ask("value of a sum", f"Ada {h} in all", f"LU3Repeat.hours base {h}", with_total(BASE, h)) for h in (7, 9)]
     d1 = DESKS["D1 Cyn away on Tuesday"]
-    out.append(Ask("rule left out", "D1", f"{d1.lean()}.bare", possible(d1)))
+    out.append(Ask("rule left out", "D1", f"{d1.lean()}.bare", possible(d1), d1))
     fixed = replace(BASE, least=SHOWN, most=SHOWN)
     for name, d in (("base", BASE), ("only one plan", fixed)):
         parts = moved(d, SHOWN)
-        out.append(Ask("another, by choices", name, f"LU3Repeat.another {d.lean()} {hours(SHOWN)}", any(possible(x) for _, x in parts)))
+        out.append(Ask("another, by choices", name, f"LU3Repeat.another {d.lean()} {hours(SHOWN)}", any(possible(x) for _, x in parts), d, besides=SHOWN))
         out += [Ask(f"another, by bounds: {name}", k, f"{x.lean()}.plan", possible(x), x, ("find",)) for k, x in parts]
     # Thursday alone: 5 hours are needed, Ada and Ben have 2 each. Both queries are meant to say no.
     out += [Ask("brackets", q, f"LU3Repeat.{q}.replyAny (Request.any (LU3Repeat.{q}.input 5 2 {mb})) LU3Repeat.run{q.title()}", mb == 4) for q in ("tight", "loose") for mb in (2, 4)]
@@ -199,14 +203,16 @@ def tables(out: Path) -> None:
         said = verdict(r["said"])
         problem = "" if said in ("open", "limit") or (said == "yes") == a.truth else "  WRONG"
         found = {k: int(v) for k, v in re.findall(r"([abc](?:Mon|Tue|Wed|Thu)) = (\d+)", r["said"])}
-        if a.desk and said == "yes" and len(found) == 12:
+        if a.desk and said == "yes":
             checked["plans"] += 1
-            if not a.desk.allows(tuple(found[c] for c in CELLS)):
+            plan = tuple(found[c] for c in CELLS)
+            result = re.search(r"has a result: (\d+)", r["said"])
+            if not a.desk.allows(plan) or plan == a.besides or not result or int(result[1]) != plan[0]:
                 problem += "  NOT A PLAN"
         guards = {int(g) for g in re.findall(r"^  guard (\d+):", r["said"], re.M)}
         if a.desk and said == "no" and guards:
             checked["conflicts"] += 1
-            if possible(a.desk.only(guards)):
+            if possible(a.desk.only(guards | a.given)):
                 problem += "  NOT A CONFLICT"
         wrong += bool(problem)
         if a.group != group:

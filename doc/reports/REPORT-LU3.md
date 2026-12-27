@@ -40,7 +40,7 @@ With all hours and the budget times four the rest is the same. "Limit" is Lean's
 | the same, times 4 | 932, 1,346 | 14,044, 14,649 |
 | 3 values for Ada's Monday | 939, 966 | 4,595, 7,620 |
 
-**Each answer was checked again.** All 29 plans that came with a direct answer or from `#logic_neg_show` on a desk satisfy every constraint. For all 44 replies with named constraints, those alone have no solution.
+**Each answer was checked again.** All 35 plans that were shown for the desk satisfy every constraint, the requested value included, and a plan "besides" the first differs from it. For all 46 replies with named constraints, those alone have no solution. With wrong numbers put into the recorded replies, `check.py` reports them.
 
 **No loss above 100 ms.** One request looked slower by 163 ms with `find` (the first of its file). Run five times, the medians are 332 and 325 ms.
 
