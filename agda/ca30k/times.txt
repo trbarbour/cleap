@@ -1,0 +1,60 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+history | way | histories | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.60 (0.49-0.74) | 0.07 | 0.05
+last keys drawn: one number, then forks that ask it twice | budget 256, nobody gives up | 1 | 20.34 (19.38-21.72) | 26.37 | 1.19
+last keys drawn: one number, then forks that ask it twice | budget 2048, nobody gives up | 1 | 20.42 (19.98-22.45) | 26.37 | 1.20
+last keys drawn: one number, then forks that ask it twice | budget 2048, the oldest are given up | 1 | 21.32 (19.67-23.40) | 26.37 | 1.20
+last keys drawn: one number, then forks that ask it twice | budget 16384, nobody gives up | 1 | 21.07 (17.83-21.75) | 26.38 | 1.19
+last keys drawn: one number, then forks that ask it twice | budget 2048, CA29I, nobody gives up | 1 | 468.58 (446.47-492.49) | 51.44 | 1.19
+last keys drawn: one number, then forks that ask it twice | budget 2048, CA29I, the oldest give up | 1 | 615.31 (593.14-658.63) | 60.58 | 1.37
+last keys drawn: one number, then forks that ask it twice | budget 16384, CA29I, nobody gives up | 1 | 21.48 (18.93-22.45) | 25.51 | 1.19
+last keys drawn: one number, then forks that ask one of their own twice | budget 256, nobody gives up | 1 | 23.21 (21.26-25.32) | 24.16 | 1.19
+last keys drawn: one number, then forks that ask one of their own twice | budget 2048, nobody gives up | 1 | 23.77 (22.42-25.31) | 24.14 | 1.23
+last keys drawn: one number, then forks that ask one of their own twice | budget 2048, the oldest are given up | 1 | 307.24 (299.81-320.94) | 41.34 | 1.74
+last keys drawn: one number, then forks that ask one of their own twice | budget 16384, nobody gives up | 1 | 24.07 (21.96-31.32) | 24.08 | 1.39
+last keys drawn: one number, then forks that ask one of their own twice | budget 2048, CA29I, nobody gives up | 1 | 460.94 (449.25-496.81) | 50.55 | 1.19
+last keys drawn: one number, then forks that ask one of their own twice | budget 2048, CA29I, the oldest give up | 1 | 599.23 (585.10-609.15) | 59.92 | 1.34
+last keys drawn: one number, then forks that ask one of their own twice | budget 16384, CA29I, nobody gives up | 1 | 23.12 (21.66-38.25) | 23.69 | 1.39
+last keys drawn: cold forks that ask the same twice | budget 256, nobody gives up | 1 | 590.08 (562.21-603.22) | 59.24 | 1.20
+last keys drawn: cold forks that ask the same twice | budget 2048, nobody gives up | 1 | 536.49 (518.90-568.70) | 55.55 | 1.35
+last keys drawn: cold forks that ask the same twice | budget 2048, the oldest are given up | 1 | 606.51 (578.09-664.41) | 60.39 | 1.84
+last keys drawn: cold forks that ask the same twice | budget 16384, nobody gives up | 1 | 310.09 (295.39-474.62) | 42.87 | 1.84
+last keys drawn: cold forks that ask the same twice | budget 2048, CA29I, nobody gives up | 1 | 530.57 (510.20-636.90) | 54.91 | 1.34
+last keys drawn: cold forks that ask the same twice | budget 2048, CA29I, the oldest give up | 1 | 614.16 (584.50-692.71) | 60.00 | 1.35
+last keys drawn: cold forks that ask the same twice | budget 16384, CA29I, nobody gives up | 1 | 311.29 (298.72-320.63) | 41.89 | 1.83
+last keys drawn: a fork, two numbers, release | budget 256, nobody gives up | 1 | 309.47 (298.66-312.83) | 42.83 | 1.18
+last keys drawn: a fork, two numbers, release | budget 2048, nobody gives up | 1 | 307.61 (298.77-337.43) | 42.83 | 1.18
+last keys drawn: a fork, two numbers, release | budget 2048, the oldest are given up | 1 | 311.62 (301.58-395.82) | 42.83 | 1.18
+last keys drawn: a fork, two numbers, release | budget 16384, nobody gives up | 1 | 310.77 (299.14-319.22) | 42.83 | 1.18
+last keys drawn: a fork, two numbers, release | budget 2048, CA29I, nobody gives up | 1 | 308.11 (297.30-311.80) | 41.85 | 1.19
+last keys drawn: a fork, two numbers, release | budget 2048, CA29I, the oldest give up | 1 | 302.76 (296.02-306.16) | 41.85 | 1.19
+last keys drawn: a fork, two numbers, release | budget 16384, CA29I, nobody gives up | 1 | 305.47 (295.33-397.22) | 41.85 | 1.19
+first keys drawn: one number, then forks that ask it twice | budget 256, nobody gives up | 1 | 9.67 (8.93-10.22) | 21.79 | 1.09
+first keys drawn: one number, then forks that ask it twice | budget 2048, nobody gives up | 1 | 9.64 (7.39-13.83) | 21.79 | 1.09
+first keys drawn: one number, then forks that ask it twice | budget 2048, the oldest are given up | 1 | 9.17 (9.00-10.77) | 21.79 | 1.09
+first keys drawn: one number, then forks that ask it twice | budget 16384, nobody gives up | 1 | 8.90 (8.41-10.38) | 21.79 | 1.09
+first keys drawn: one number, then forks that ask it twice | budget 2048, CA29I, nobody gives up | 1 | 11.19 (9.24-11.76) | 25.50 | 1.09
+first keys drawn: one number, then forks that ask it twice | budget 2048, CA29I, the oldest give up | 1 | 12.51 (11.50-14.42) | 27.78 | 1.16
+first keys drawn: one number, then forks that ask it twice | budget 16384, CA29I, nobody gives up | 1 | 9.20 (8.51-12.43) | 21.55 | 1.08
+first keys drawn: one number, then forks that ask one of their own twice | budget 256, nobody gives up | 1 | 11.92 (10.21-13.51) | 26.66 | 1.08
+first keys drawn: one number, then forks that ask one of their own twice | budget 2048, nobody gives up | 1 | 11.77 (10.82-15.53) | 26.43 | 1.11
+first keys drawn: one number, then forks that ask one of their own twice | budget 2048, the oldest are given up | 1 | 12.97 (12.71-14.24) | 27.54 | 1.32
+first keys drawn: one number, then forks that ask one of their own twice | budget 16384, nobody gives up | 1 | 10.72 (9.66-13.11) | 24.42 | 1.32
+first keys drawn: one number, then forks that ask one of their own twice | budget 2048, CA29I, nobody gives up | 1 | 11.85 (10.18-16.43) | 26.77 | 1.08
+first keys drawn: one number, then forks that ask one of their own twice | budget 2048, CA29I, the oldest give up | 1 | 12.78 (12.48-13.75) | 27.85 | 1.14
+first keys drawn: one number, then forks that ask one of their own twice | budget 16384, CA29I, nobody gives up | 1 | 10.95 (8.98-12.16) | 23.79 | 1.33
+first keys drawn: cold forks that ask the same twice | budget 256, nobody gives up | 1 | 11.88 (10.85-12.23) | 26.93 | 1.08
+first keys drawn: cold forks that ask the same twice | budget 2048, nobody gives up | 1 | 11.84 (10.74-12.23) | 26.38 | 1.14
+first keys drawn: cold forks that ask the same twice | budget 2048, the oldest are given up | 1 | 13.68 (11.47-21.93) | 27.63 | 1.35
+first keys drawn: cold forks that ask the same twice | budget 16384, nobody gives up | 1 | 11.80 (11.10-13.83) | 24.45 | 1.35
+first keys drawn: cold forks that ask the same twice | budget 2048, CA29I, nobody gives up | 1 | 12.15 (10.26-13.74) | 25.82 | 1.14
+first keys drawn: cold forks that ask the same twice | budget 2048, CA29I, the oldest give up | 1 | 12.30 (9.76-13.32) | 27.24 | 1.14
+first keys drawn: cold forks that ask the same twice | budget 16384, CA29I, nobody gives up | 1 | 11.23 (10.58-11.90) | 23.79 | 1.35
+first keys drawn: a fork, two numbers, release | budget 256, nobody gives up | 1 | 10.66 (8.91-12.56) | 24.42 | 1.08
+first keys drawn: a fork, two numbers, release | budget 2048, nobody gives up | 1 | 9.84 (8.69-14.68) | 24.42 | 1.08
+first keys drawn: a fork, two numbers, release | budget 2048, the oldest are given up | 1 | 10.45 (9.38-11.21) | 24.42 | 1.08
+first keys drawn: a fork, two numbers, release | budget 16384, nobody gives up | 1 | 12.05 (10.22-16.61) | 24.42 | 1.08
+first keys drawn: a fork, two numbers, release | budget 2048, CA29I, nobody gives up | 1 | 10.54 (9.28-10.88) | 23.75 | 1.08
+first keys drawn: a fork, two numbers, release | budget 2048, CA29I, the oldest give up | 1 | 10.69 (9.93-11.34) | 23.75 | 1.08
+first keys drawn: a fork, two numbers, release | budget 16384, CA29I, nobody gives up | 1 | 9.51 (8.26-11.02) | 23.75 | 1.08
