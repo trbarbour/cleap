@@ -42,6 +42,8 @@ Isolate P3 in the table command. Trace settlement, recording, naming and renderi
 
 ### M147 — Large requested values
 
+First reproduce [M138 §5](https://github.com/trbarbour/cleap/pull/1200) from landed M115, M129 and M131 examples without importing that PR. Compare a huge numeral alone, beside `.succ .nzero`, and inside a pair. Use M115 and M137 to establish totality component by component, counting only where needed. Preserve the undefined-input route. Distinguish this from a large requested value.
+
 Trace LU4 at 3,000 and 10,000 separately for public inputs and requested numbers. Locate the first failing phase. Compare M137's numeric reading with the current path. Prove a bridge from a numeric test to the original term for one failing family, or identify the exact reduction still required. Bound time and memory externally. Include nonliteral numbers and a wrong witness. Leave sum support to M143.
 
 ### M148 — A checked shortfall
