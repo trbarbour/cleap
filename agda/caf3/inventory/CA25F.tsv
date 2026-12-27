@@ -1,0 +1,9 @@
+# Step CA25F. ../gate.py explains the kinds.
+driver	ca25f/Main.agda	--cubical-compatible	CA25F.Program as a program; what ca25f/run.py compares, counts and times
+library	ca25f/ca25f.agda-lib	name: cleap-agda-ca25f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25F/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA25F/Select.agda	--safe --cubical-compatible
+support-root	clients/CA25F/Program.agda	--safe --cubical-compatible	reads requests and prints a success in the order of the request, by CA25F.Select, from CA24L's table or by CA23P, and the counts; what ca25f/run.py compares, counts and times when compiled
+refused	test/refused/CA25F/FreeDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25F/PathOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

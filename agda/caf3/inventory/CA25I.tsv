@@ -1,0 +1,10 @@
+# Step CA25I. ../gate.py explains the kinds.
+driver	ca25i/Main.agda	--cubical-compatible	CA25I.Program as a program; what ca25i/run.py compares, counts and times
+library	ca25i/ca25i.agda-lib	name: cleap-agda-ca25i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA25I/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA25I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25I/Desk.agda	--safe --cubical-compatible
+core-root	clients/CA25I/Right.agda	--safe --cubical-compatible
+support-root	clients/CA25I/Program.agda	--safe --cubical-compatible	reads two allowances and commands, and prints what the desk shows and charges; what ca25i/run.py compares, counts and times when compiled
+refused	test/refused/CA25I/CreditCopied.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25I/InputPerText.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

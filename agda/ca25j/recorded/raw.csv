@@ -1,0 +1,577 @@
+load,calls for each replay,stores,client,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"65,535 different answers, depth first",1,ll,this client,0,279.15,279.39,82.980
+"65,535 different answers, depth first",1,ll,CA24A's client,0,350.52,350.84,153.233
+"65,535 different answers, depth first",1,cc,this client,0,92.03,91.51,322.056
+"65,535 different answers, depth first",1,cc,CA24A's client,0,157.31,156.94,389.164
+"65,535 different answers, depth first",1,lc,this client,0,146.44,145.27,202.518
+"65,535 different answers, depth first",1,lc,CA24A's client,0,183.13,182.89,271.198
+"65,535 different answers, depth first",1,ll,CA24A's client,1,239.47,239.66,153.233
+"65,535 different answers, depth first",1,cc,this client,1,130.61,130.60,322.056
+"65,535 different answers, depth first",1,cc,CA24A's client,1,140.65,140.10,389.164
+"65,535 different answers, depth first",1,lc,this client,1,126.02,126.07,202.518
+"65,535 different answers, depth first",1,lc,CA24A's client,1,190.20,189.66,271.198
+"65,535 different answers, depth first",1,ll,this client,1,275.78,275.96,82.980
+"65,535 different answers, depth first",1,cc,this client,2,100.45,99.92,322.056
+"65,535 different answers, depth first",1,cc,CA24A's client,2,206.15,206.09,389.164
+"65,535 different answers, depth first",1,lc,this client,2,144.04,143.70,202.518
+"65,535 different answers, depth first",1,lc,CA24A's client,2,199.93,200.05,271.198
+"65,535 different answers, depth first",1,ll,this client,2,213.42,212.78,82.980
+"65,535 different answers, depth first",1,ll,CA24A's client,2,345.66,345.95,153.233
+"65,535 different answers, depth first",1,cc,CA24A's client,3,138.88,138.92,389.164
+"65,535 different answers, depth first",1,lc,this client,3,144.71,144.54,202.518
+"65,535 different answers, depth first",1,lc,CA24A's client,3,277.57,277.65,271.198
+"65,535 different answers, depth first",1,ll,this client,3,209.07,208.99,82.980
+"65,535 different answers, depth first",1,ll,CA24A's client,3,322.79,323.14,153.233
+"65,535 different answers, depth first",1,cc,this client,3,95.07,94.72,322.056
+"65,535 different answers, depth first",1,lc,this client,4,145.38,143.21,202.518
+"65,535 different answers, depth first",1,lc,CA24A's client,4,274.86,274.68,271.198
+"65,535 different answers, depth first",1,ll,this client,4,209.71,208.93,82.980
+"65,535 different answers, depth first",1,ll,CA24A's client,4,243.49,244.12,153.233
+"65,535 different answers, depth first",1,cc,this client,4,115.61,115.79,322.056
+"65,535 different answers, depth first",1,cc,CA24A's client,4,179.24,178.80,389.164
+"65,535 different answers, depth first",1,lc,CA24A's client,5,267.15,267.30,271.198
+"65,535 different answers, depth first",1,ll,this client,5,277.09,277.32,82.980
+"65,535 different answers, depth first",1,ll,CA24A's client,5,260.55,260.98,153.233
+"65,535 different answers, depth first",1,cc,this client,5,94.38,94.22,322.056
+"65,535 different answers, depth first",1,cc,CA24A's client,5,120.82,120.50,389.164
+"65,535 different answers, depth first",1,lc,this client,5,169.64,170.08,202.518
+"65,535 different answers, depth first",1,ll,this client,6,285.21,285.04,82.980
+"65,535 different answers, depth first",1,ll,CA24A's client,6,263.88,264.16,153.233
+"65,535 different answers, depth first",1,cc,this client,6,94.07,93.90,322.056
+"65,535 different answers, depth first",1,cc,CA24A's client,6,157.34,157.19,389.164
+"65,535 different answers, depth first",1,lc,this client,6,148.68,147.42,202.518
+"65,535 different answers, depth first",1,lc,CA24A's client,6,247.62,247.03,271.198
+"65,535 different answers, depth first",1,ll,CA24A's client,7,341.96,342.02,153.233
+"65,535 different answers, depth first",1,cc,this client,7,129.64,129.76,322.056
+"65,535 different answers, depth first",1,cc,CA24A's client,7,136.20,136.54,389.164
+"65,535 different answers, depth first",1,lc,this client,7,159.88,159.98,202.518
+"65,535 different answers, depth first",1,lc,CA24A's client,7,275.62,275.12,271.198
+"65,535 different answers, depth first",1,ll,this client,7,204.73,203.44,82.980
+"65,535 different answers, depth first",10,ll,this client,0,250.75,250.80,83.076
+"65,535 different answers, depth first",10,ll,CA24A's client,0,232.62,232.73,153.330
+"65,535 different answers, depth first",10,cc,this client,0,84.21,83.95,322.152
+"65,535 different answers, depth first",10,cc,CA24A's client,0,103.52,103.33,389.260
+"65,535 different answers, depth first",10,lc,this client,0,175.34,175.43,202.614
+"65,535 different answers, depth first",10,lc,CA24A's client,0,237.41,237.97,271.295
+"65,535 different answers, depth first",10,ll,CA24A's client,1,303.31,302.89,153.330
+"65,535 different answers, depth first",10,cc,this client,1,86.40,86.22,322.152
+"65,535 different answers, depth first",10,cc,CA24A's client,1,110.23,110.09,389.260
+"65,535 different answers, depth first",10,lc,this client,1,144.29,144.01,202.614
+"65,535 different answers, depth first",10,lc,CA24A's client,1,171.21,171.42,271.295
+"65,535 different answers, depth first",10,ll,this client,1,186.53,186.60,83.076
+"65,535 different answers, depth first",10,cc,this client,2,86.04,85.67,322.152
+"65,535 different answers, depth first",10,cc,CA24A's client,2,113.59,113.00,389.260
+"65,535 different answers, depth first",10,lc,this client,2,143.98,144.08,202.614
+"65,535 different answers, depth first",10,lc,CA24A's client,2,163.24,163.16,271.295
+"65,535 different answers, depth first",10,ll,this client,2,222.75,219.12,83.076
+"65,535 different answers, depth first",10,ll,CA24A's client,2,213.87,213.69,153.330
+"65,535 different answers, depth first",10,cc,CA24A's client,3,150.87,150.92,389.260
+"65,535 different answers, depth first",10,lc,this client,3,161.46,161.64,202.614
+"65,535 different answers, depth first",10,lc,CA24A's client,3,211.76,211.76,271.295
+"65,535 different answers, depth first",10,ll,this client,3,202.82,203.09,83.076
+"65,535 different answers, depth first",10,ll,CA24A's client,3,229.35,227.63,153.330
+"65,535 different answers, depth first",10,cc,this client,3,86.98,86.86,322.152
+"65,535 different answers, depth first",10,lc,this client,4,149.33,149.46,202.614
+"65,535 different answers, depth first",10,lc,CA24A's client,4,232.68,232.57,271.295
+"65,535 different answers, depth first",10,ll,this client,4,283.32,283.44,83.076
+"65,535 different answers, depth first",10,ll,CA24A's client,4,225.95,225.06,153.330
+"65,535 different answers, depth first",10,cc,this client,4,118.35,118.50,322.152
+"65,535 different answers, depth first",10,cc,CA24A's client,4,147.97,147.54,389.260
+"65,535 different answers, depth first",10,lc,CA24A's client,5,145.69,145.89,271.295
+"65,535 different answers, depth first",10,ll,this client,5,166.84,166.62,83.076
+"65,535 different answers, depth first",10,ll,CA24A's client,5,214.13,214.35,153.330
+"65,535 different answers, depth first",10,cc,this client,5,97.96,96.09,322.152
+"65,535 different answers, depth first",10,cc,CA24A's client,5,106.17,105.29,389.260
+"65,535 different answers, depth first",10,lc,this client,5,142.12,141.41,202.614
+"65,535 different answers, depth first",10,ll,this client,6,203.26,203.34,83.076
+"65,535 different answers, depth first",10,ll,CA24A's client,6,235.72,236.07,153.330
+"65,535 different answers, depth first",10,cc,this client,6,122.92,122.57,322.152
+"65,535 different answers, depth first",10,cc,CA24A's client,6,111.91,111.71,389.260
+"65,535 different answers, depth first",10,lc,this client,6,195.48,195.96,202.614
+"65,535 different answers, depth first",10,lc,CA24A's client,6,158.26,158.23,271.295
+"65,535 different answers, depth first",10,ll,CA24A's client,7,211.16,210.91,153.330
+"65,535 different answers, depth first",10,cc,this client,7,117.80,117.96,322.152
+"65,535 different answers, depth first",10,cc,CA24A's client,7,102.01,101.65,389.260
+"65,535 different answers, depth first",10,lc,this client,7,147.11,146.93,202.614
+"65,535 different answers, depth first",10,lc,CA24A's client,7,224.44,224.67,271.295
+"65,535 different answers, depth first",10,ll,this client,7,282.91,283.13,83.076
+"65,535 different answers, depth first",1000,ll,this client,0,191.52,189.72,92.475
+"65,535 different answers, depth first",1000,ll,CA24A's client,0,230.32,225.04,162.840
+"65,535 different answers, depth first",1000,cc,this client,0,94.81,94.06,331.551
+"65,535 different answers, depth first",1000,cc,CA24A's client,0,101.94,98.86,398.770
+"65,535 different answers, depth first",1000,lc,this client,0,167.98,167.30,212.013
+"65,535 different answers, depth first",1000,lc,CA24A's client,0,171.59,171.67,280.805
+"65,535 different answers, depth first",1000,ll,CA24A's client,1,312.48,312.80,162.840
+"65,535 different answers, depth first",1000,cc,this client,1,93.91,93.63,331.551
+"65,535 different answers, depth first",1000,cc,CA24A's client,1,122.95,118.64,398.770
+"65,535 different answers, depth first",1000,lc,this client,1,197.77,197.22,212.013
+"65,535 different answers, depth first",1000,lc,CA24A's client,1,199.03,198.63,280.805
+"65,535 different answers, depth first",1000,ll,this client,1,215.60,215.07,92.475
+"65,535 different answers, depth first",1000,cc,this client,2,80.00,79.41,331.551
+"65,535 different answers, depth first",1000,cc,CA24A's client,2,118.03,118.13,398.770
+"65,535 different answers, depth first",1000,lc,this client,2,203.57,203.49,212.013
+"65,535 different answers, depth first",1000,lc,CA24A's client,2,222.48,222.29,280.805
+"65,535 different answers, depth first",1000,ll,this client,2,240.53,240.78,92.475
+"65,535 different answers, depth first",1000,ll,CA24A's client,2,260.15,260.52,162.840
+"65,535 different answers, depth first",1000,cc,CA24A's client,3,104.93,104.46,398.770
+"65,535 different answers, depth first",1000,lc,this client,3,176.10,176.31,212.013
+"65,535 different answers, depth first",1000,lc,CA24A's client,3,155.36,155.35,280.805
+"65,535 different answers, depth first",1000,ll,this client,3,210.73,210.95,92.475
+"65,535 different answers, depth first",1000,ll,CA24A's client,3,219.86,219.92,162.840
+"65,535 different answers, depth first",1000,cc,this client,3,104.87,102.05,331.551
+"65,535 different answers, depth first",1000,lc,this client,4,174.73,174.99,212.013
+"65,535 different answers, depth first",1000,lc,CA24A's client,4,180.46,180.65,280.805
+"65,535 different answers, depth first",1000,ll,this client,4,320.60,320.78,92.475
+"65,535 different answers, depth first",1000,ll,CA24A's client,4,228.74,229.06,162.840
+"65,535 different answers, depth first",1000,cc,this client,4,126.03,125.88,331.551
+"65,535 different answers, depth first",1000,cc,CA24A's client,4,122.43,122.18,398.770
+"65,535 different answers, depth first",1000,lc,CA24A's client,5,167.76,166.82,280.805
+"65,535 different answers, depth first",1000,ll,this client,5,209.21,209.40,92.475
+"65,535 different answers, depth first",1000,ll,CA24A's client,5,211.48,211.84,162.840
+"65,535 different answers, depth first",1000,cc,this client,5,111.74,111.36,331.551
+"65,535 different answers, depth first",1000,cc,CA24A's client,5,144.09,143.87,398.770
+"65,535 different answers, depth first",1000,lc,this client,5,211.54,211.37,212.013
+"65,535 different answers, depth first",1000,ll,this client,6,211.65,211.25,92.475
+"65,535 different answers, depth first",1000,ll,CA24A's client,6,250.31,250.71,162.840
+"65,535 different answers, depth first",1000,cc,this client,6,116.49,110.47,331.551
+"65,535 different answers, depth first",1000,cc,CA24A's client,6,143.76,143.81,398.770
+"65,535 different answers, depth first",1000,lc,this client,6,200.92,200.59,212.013
+"65,535 different answers, depth first",1000,lc,CA24A's client,6,219.55,219.20,280.805
+"65,535 different answers, depth first",1000,ll,CA24A's client,7,219.88,219.86,162.840
+"65,535 different answers, depth first",1000,cc,this client,7,87.22,86.75,331.551
+"65,535 different answers, depth first",1000,cc,CA24A's client,7,93.13,93.25,398.770
+"65,535 different answers, depth first",1000,lc,this client,7,139.55,139.25,212.013
+"65,535 different answers, depth first",1000,lc,CA24A's client,7,207.74,207.90,280.805
+"65,535 different answers, depth first",1000,ll,this client,7,259.20,258.99,92.475
+"65,535 equal answers, depth first",1,ll,this client,0,58.84,58.60,59.872
+"65,535 equal answers, depth first",1,ll,CA24A's client,0,63.90,63.59,107.057
+"65,535 equal answers, depth first",1,cc,this client,0,30.84,30.43,110.210
+"65,535 equal answers, depth first",1,cc,CA24A's client,0,49.63,49.09,154.250
+"65,535 equal answers, depth first",1,lc,this client,0,40.03,39.52,85.041
+"65,535 equal answers, depth first",1,lc,CA24A's client,0,56.82,56.68,130.653
+"65,535 equal answers, depth first",1,ll,CA24A's client,1,81.68,81.70,107.057
+"65,535 equal answers, depth first",1,cc,this client,1,30.15,29.96,110.210
+"65,535 equal answers, depth first",1,cc,CA24A's client,1,52.06,51.57,154.250
+"65,535 equal answers, depth first",1,lc,this client,1,46.90,46.48,85.041
+"65,535 equal answers, depth first",1,lc,CA24A's client,1,55.47,55.24,130.653
+"65,535 equal answers, depth first",1,ll,this client,1,53.63,53.58,59.872
+"65,535 equal answers, depth first",1,cc,this client,2,41.66,41.49,110.210
+"65,535 equal answers, depth first",1,cc,CA24A's client,2,48.36,48.10,154.250
+"65,535 equal answers, depth first",1,lc,this client,2,41.91,41.21,85.041
+"65,535 equal answers, depth first",1,lc,CA24A's client,2,57.32,57.05,130.653
+"65,535 equal answers, depth first",1,ll,this client,2,43.26,43.09,59.872
+"65,535 equal answers, depth first",1,ll,CA24A's client,2,67.68,67.25,107.057
+"65,535 equal answers, depth first",1,cc,CA24A's client,3,52.55,52.00,154.250
+"65,535 equal answers, depth first",1,lc,this client,3,41.40,40.82,85.041
+"65,535 equal answers, depth first",1,lc,CA24A's client,3,60.03,59.74,130.653
+"65,535 equal answers, depth first",1,ll,this client,3,43.70,43.18,59.872
+"65,535 equal answers, depth first",1,ll,CA24A's client,3,63.55,63.55,107.057
+"65,535 equal answers, depth first",1,cc,this client,3,48.96,48.71,110.210
+"65,535 equal answers, depth first",1,lc,this client,4,40.59,40.21,85.041
+"65,535 equal answers, depth first",1,lc,CA24A's client,4,72.96,72.66,130.653
+"65,535 equal answers, depth first",1,ll,this client,4,49.60,48.92,59.872
+"65,535 equal answers, depth first",1,ll,CA24A's client,4,66.02,65.72,107.057
+"65,535 equal answers, depth first",1,cc,this client,4,43.94,43.87,110.210
+"65,535 equal answers, depth first",1,cc,CA24A's client,4,51.96,51.64,154.250
+"65,535 equal answers, depth first",1,lc,CA24A's client,5,53.44,53.02,130.653
+"65,535 equal answers, depth first",1,ll,this client,5,61.17,60.73,59.872
+"65,535 equal answers, depth first",1,ll,CA24A's client,5,65.10,64.75,107.057
+"65,535 equal answers, depth first",1,cc,this client,5,44.32,43.81,110.210
+"65,535 equal answers, depth first",1,cc,CA24A's client,5,60.90,60.60,154.250
+"65,535 equal answers, depth first",1,lc,this client,5,51.26,50.68,85.041
+"65,535 equal answers, depth first",1,ll,this client,6,48.68,48.49,59.872
+"65,535 equal answers, depth first",1,ll,CA24A's client,6,61.37,60.85,107.057
+"65,535 equal answers, depth first",1,cc,this client,6,46.01,45.28,110.210
+"65,535 equal answers, depth first",1,cc,CA24A's client,6,50.64,50.25,154.250
+"65,535 equal answers, depth first",1,lc,this client,6,41.33,40.57,85.041
+"65,535 equal answers, depth first",1,lc,CA24A's client,6,60.44,60.07,130.653
+"65,535 equal answers, depth first",1,ll,CA24A's client,7,67.04,66.81,107.057
+"65,535 equal answers, depth first",1,cc,this client,7,35.43,35.37,110.210
+"65,535 equal answers, depth first",1,cc,CA24A's client,7,49.83,49.68,154.250
+"65,535 equal answers, depth first",1,lc,this client,7,37.98,37.48,85.041
+"65,535 equal answers, depth first",1,lc,CA24A's client,7,77.53,77.30,130.653
+"65,535 equal answers, depth first",1,ll,this client,7,55.25,54.32,59.872
+"65,535 equal answers, depth first",10,ll,this client,0,61.12,60.48,59.967
+"65,535 equal answers, depth first",10,ll,CA24A's client,0,74.33,74.08,107.154
+"65,535 equal answers, depth first",10,cc,this client,0,36.73,36.16,110.305
+"65,535 equal answers, depth first",10,cc,CA24A's client,0,60.49,59.91,154.346
+"65,535 equal answers, depth first",10,lc,this client,0,35.39,35.06,85.136
+"65,535 equal answers, depth first",10,lc,CA24A's client,0,46.30,46.26,130.750
+"65,535 equal answers, depth first",10,ll,CA24A's client,1,60.58,60.33,107.154
+"65,535 equal answers, depth first",10,cc,this client,1,45.00,44.64,110.305
+"65,535 equal answers, depth first",10,cc,CA24A's client,1,45.23,45.29,154.346
+"65,535 equal answers, depth first",10,lc,this client,1,37.96,36.11,85.136
+"65,535 equal answers, depth first",10,lc,CA24A's client,1,54.49,54.47,130.750
+"65,535 equal answers, depth first",10,ll,this client,1,60.06,54.74,59.967
+"65,535 equal answers, depth first",10,cc,this client,2,44.88,44.51,110.305
+"65,535 equal answers, depth first",10,cc,CA24A's client,2,45.41,44.74,154.346
+"65,535 equal answers, depth first",10,lc,this client,2,53.61,53.19,85.136
+"65,535 equal answers, depth first",10,lc,CA24A's client,2,54.78,54.15,130.750
+"65,535 equal answers, depth first",10,ll,this client,2,48.94,48.49,59.967
+"65,535 equal answers, depth first",10,ll,CA24A's client,2,59.78,59.65,107.154
+"65,535 equal answers, depth first",10,cc,CA24A's client,3,45.33,45.13,154.346
+"65,535 equal answers, depth first",10,lc,this client,3,43.51,42.68,85.136
+"65,535 equal answers, depth first",10,lc,CA24A's client,3,55.88,55.39,130.750
+"65,535 equal answers, depth first",10,ll,this client,3,47.59,47.49,59.967
+"65,535 equal answers, depth first",10,ll,CA24A's client,3,91.86,91.40,107.154
+"65,535 equal answers, depth first",10,cc,this client,3,34.78,34.55,110.305
+"65,535 equal answers, depth first",10,lc,this client,4,52.04,51.52,85.136
+"65,535 equal answers, depth first",10,lc,CA24A's client,4,47.39,46.41,130.750
+"65,535 equal answers, depth first",10,ll,this client,4,42.12,41.48,59.967
+"65,535 equal answers, depth first",10,ll,CA24A's client,4,73.90,73.32,107.154
+"65,535 equal answers, depth first",10,cc,this client,4,48.68,48.32,110.305
+"65,535 equal answers, depth first",10,cc,CA24A's client,4,60.53,59.85,154.346
+"65,535 equal answers, depth first",10,lc,CA24A's client,5,72.19,71.66,130.750
+"65,535 equal answers, depth first",10,ll,this client,5,51.45,50.91,59.967
+"65,535 equal answers, depth first",10,ll,CA24A's client,5,61.92,61.98,107.154
+"65,535 equal answers, depth first",10,cc,this client,5,33.31,33.32,110.305
+"65,535 equal answers, depth first",10,cc,CA24A's client,5,59.27,59.16,154.346
+"65,535 equal answers, depth first",10,lc,this client,5,44.05,43.73,85.136
+"65,535 equal answers, depth first",10,ll,this client,6,62.83,62.50,59.967
+"65,535 equal answers, depth first",10,ll,CA24A's client,6,75.50,74.88,107.154
+"65,535 equal answers, depth first",10,cc,this client,6,35.46,35.22,110.305
+"65,535 equal answers, depth first",10,cc,CA24A's client,6,61.65,61.15,154.346
+"65,535 equal answers, depth first",10,lc,this client,6,42.37,41.37,85.136
+"65,535 equal answers, depth first",10,lc,CA24A's client,6,51.17,50.76,130.750
+"65,535 equal answers, depth first",10,ll,CA24A's client,7,61.08,59.90,107.154
+"65,535 equal answers, depth first",10,cc,this client,7,45.87,45.38,110.305
+"65,535 equal answers, depth first",10,cc,CA24A's client,7,55.97,55.90,154.346
+"65,535 equal answers, depth first",10,lc,this client,7,34.18,34.14,85.136
+"65,535 equal answers, depth first",10,lc,CA24A's client,7,82.13,82.08,130.750
+"65,535 equal answers, depth first",10,ll,this client,7,66.51,66.17,59.967
+"65,535 equal answers, depth first",1000,ll,this client,0,46.64,45.85,69.330
+"65,535 equal answers, depth first",1000,ll,CA24A's client,0,74.66,74.36,116.625
+"65,535 equal answers, depth first",1000,cc,this client,0,36.26,36.02,119.668
+"65,535 equal answers, depth first",1000,cc,CA24A's client,0,46.55,46.00,163.817
+"65,535 equal answers, depth first",1000,lc,this client,0,53.54,52.93,94.499
+"65,535 equal answers, depth first",1000,lc,CA24A's client,0,55.24,55.14,140.221
+"65,535 equal answers, depth first",1000,ll,CA24A's client,1,61.20,60.68,116.625
+"65,535 equal answers, depth first",1000,cc,this client,1,42.76,42.16,119.668
+"65,535 equal answers, depth first",1000,cc,CA24A's client,1,41.72,41.18,163.817
+"65,535 equal answers, depth first",1000,lc,this client,1,44.64,43.86,94.499
+"65,535 equal answers, depth first",1000,lc,CA24A's client,1,71.84,71.66,140.221
+"65,535 equal answers, depth first",1000,ll,this client,1,50.27,49.82,69.330
+"65,535 equal answers, depth first",1000,cc,this client,2,36.20,35.92,119.668
+"65,535 equal answers, depth first",1000,cc,CA24A's client,2,40.87,40.76,163.817
+"65,535 equal answers, depth first",1000,lc,this client,2,45.29,44.98,94.499
+"65,535 equal answers, depth first",1000,lc,CA24A's client,2,50.49,49.91,140.221
+"65,535 equal answers, depth first",1000,ll,this client,2,51.40,50.74,69.330
+"65,535 equal answers, depth first",1000,ll,CA24A's client,2,57.20,56.92,116.625
+"65,535 equal answers, depth first",1000,cc,CA24A's client,3,39.87,39.20,163.817
+"65,535 equal answers, depth first",1000,lc,this client,3,44.25,44.26,94.499
+"65,535 equal answers, depth first",1000,lc,CA24A's client,3,82.66,82.07,140.221
+"65,535 equal answers, depth first",1000,ll,this client,3,51.84,51.27,69.330
+"65,535 equal answers, depth first",1000,ll,CA24A's client,3,59.86,59.32,116.625
+"65,535 equal answers, depth first",1000,cc,this client,3,39.71,39.42,119.668
+"65,535 equal answers, depth first",1000,lc,this client,4,45.16,44.63,94.499
+"65,535 equal answers, depth first",1000,lc,CA24A's client,4,66.46,66.22,140.221
+"65,535 equal answers, depth first",1000,ll,this client,4,65.80,65.51,69.330
+"65,535 equal answers, depth first",1000,ll,CA24A's client,4,80.18,79.87,116.625
+"65,535 equal answers, depth first",1000,cc,this client,4,46.28,45.66,119.668
+"65,535 equal answers, depth first",1000,cc,CA24A's client,4,62.58,62.06,163.817
+"65,535 equal answers, depth first",1000,lc,CA24A's client,5,54.44,54.15,140.221
+"65,535 equal answers, depth first",1000,ll,this client,5,44.09,43.55,69.330
+"65,535 equal answers, depth first",1000,ll,CA24A's client,5,76.45,76.00,116.625
+"65,535 equal answers, depth first",1000,cc,this client,5,37.32,37.08,119.668
+"65,535 equal answers, depth first",1000,cc,CA24A's client,5,37.55,37.09,163.817
+"65,535 equal answers, depth first",1000,lc,this client,5,39.56,39.42,94.499
+"65,535 equal answers, depth first",1000,ll,this client,6,58.39,58.25,69.330
+"65,535 equal answers, depth first",1000,ll,CA24A's client,6,53.71,53.10,116.625
+"65,535 equal answers, depth first",1000,cc,this client,6,32.65,32.46,119.668
+"65,535 equal answers, depth first",1000,cc,CA24A's client,6,39.00,38.88,163.817
+"65,535 equal answers, depth first",1000,lc,this client,6,54.33,53.54,94.499
+"65,535 equal answers, depth first",1000,lc,CA24A's client,6,51.50,51.11,140.221
+"65,535 equal answers, depth first",1000,ll,CA24A's client,7,64.08,63.61,116.625
+"65,535 equal answers, depth first",1000,cc,this client,7,39.18,38.91,119.668
+"65,535 equal answers, depth first",1000,cc,CA24A's client,7,62.20,61.76,163.817
+"65,535 equal answers, depth first",1000,lc,this client,7,52.31,51.59,94.499
+"65,535 equal answers, depth first",1000,lc,CA24A's client,7,67.84,67.37,140.221
+"65,535 equal answers, depth first",1000,ll,this client,7,51.43,51.11,69.330
+"a wide frontier, no answer yet",1,ll,this client,0,101.67,101.56,50.959
+"a wide frontier, no answer yet",1,ll,CA24A's client,0,113.58,113.12,74.030
+"a wide frontier, no answer yet",1,cc,this client,0,152.83,152.35,99.200
+"a wide frontier, no answer yet",1,cc,CA24A's client,0,168.69,168.54,122.271
+"a wide frontier, no answer yet",1,lc,this client,0,109.39,109.63,74.555
+"a wide frontier, no answer yet",1,lc,CA24A's client,0,138.25,138.08,97.626
+"a wide frontier, no answer yet",1,ll,CA24A's client,1,105.35,105.12,74.030
+"a wide frontier, no answer yet",1,cc,this client,1,157.36,157.38,99.200
+"a wide frontier, no answer yet",1,cc,CA24A's client,1,173.96,173.91,122.271
+"a wide frontier, no answer yet",1,lc,this client,1,121.09,120.93,74.555
+"a wide frontier, no answer yet",1,lc,CA24A's client,1,131.04,130.81,97.626
+"a wide frontier, no answer yet",1,ll,this client,1,132.37,131.87,50.959
+"a wide frontier, no answer yet",1,cc,this client,2,132.77,132.68,99.200
+"a wide frontier, no answer yet",1,cc,CA24A's client,2,152.52,152.50,122.271
+"a wide frontier, no answer yet",1,lc,this client,2,102.81,102.90,74.555
+"a wide frontier, no answer yet",1,lc,CA24A's client,2,138.50,137.98,97.626
+"a wide frontier, no answer yet",1,ll,this client,2,98.89,98.57,50.959
+"a wide frontier, no answer yet",1,ll,CA24A's client,2,122.42,122.31,74.030
+"a wide frontier, no answer yet",1,cc,CA24A's client,3,184.99,185.23,122.271
+"a wide frontier, no answer yet",1,lc,this client,3,117.15,117.07,74.555
+"a wide frontier, no answer yet",1,lc,CA24A's client,3,154.85,154.38,97.626
+"a wide frontier, no answer yet",1,ll,this client,3,98.73,98.17,50.959
+"a wide frontier, no answer yet",1,ll,CA24A's client,3,109.65,109.39,74.030
+"a wide frontier, no answer yet",1,cc,this client,3,144.77,144.44,99.200
+"a wide frontier, no answer yet",1,lc,this client,4,112.69,112.82,74.555
+"a wide frontier, no answer yet",1,lc,CA24A's client,4,117.80,117.56,97.626
+"a wide frontier, no answer yet",1,ll,this client,4,84.58,84.09,50.959
+"a wide frontier, no answer yet",1,ll,CA24A's client,4,93.24,93.17,74.030
+"a wide frontier, no answer yet",1,cc,this client,4,160.90,160.57,99.200
+"a wide frontier, no answer yet",1,cc,CA24A's client,4,178.74,178.66,122.271
+"a wide frontier, no answer yet",1,lc,CA24A's client,5,136.27,135.84,97.626
+"a wide frontier, no answer yet",1,ll,this client,5,100.32,98.26,50.959
+"a wide frontier, no answer yet",1,ll,CA24A's client,5,109.81,109.23,74.030
+"a wide frontier, no answer yet",1,cc,this client,5,147.08,146.59,99.200
+"a wide frontier, no answer yet",1,cc,CA24A's client,5,184.65,184.54,122.271
+"a wide frontier, no answer yet",1,lc,this client,5,119.59,119.13,74.555
+"a wide frontier, no answer yet",1,ll,this client,6,98.37,97.95,50.959
+"a wide frontier, no answer yet",1,ll,CA24A's client,6,109.46,108.84,74.030
+"a wide frontier, no answer yet",1,cc,this client,6,146.28,146.69,99.200
+"a wide frontier, no answer yet",1,cc,CA24A's client,6,172.96,172.85,122.271
+"a wide frontier, no answer yet",1,lc,this client,6,189.45,189.79,74.555
+"a wide frontier, no answer yet",1,lc,CA24A's client,6,139.31,139.19,97.626
+"a wide frontier, no answer yet",1,ll,CA24A's client,7,106.97,106.90,74.030
+"a wide frontier, no answer yet",1,cc,this client,7,154.18,154.14,99.200
+"a wide frontier, no answer yet",1,cc,CA24A's client,7,177.57,177.53,122.271
+"a wide frontier, no answer yet",1,lc,this client,7,106.60,106.44,74.555
+"a wide frontier, no answer yet",1,lc,CA24A's client,7,165.56,165.59,97.626
+"a wide frontier, no answer yet",1,ll,this client,7,102.03,101.86,50.959
+"a wide frontier, no answer yet",10,ll,this client,0,108.22,107.89,51.048
+"a wide frontier, no answer yet",10,ll,CA24A's client,0,103.25,102.40,74.120
+"a wide frontier, no answer yet",10,cc,this client,0,166.78,166.33,99.289
+"a wide frontier, no answer yet",10,cc,CA24A's client,0,188.72,188.40,122.361
+"a wide frontier, no answer yet",10,lc,this client,0,168.19,168.48,74.644
+"a wide frontier, no answer yet",10,lc,CA24A's client,0,144.77,142.01,97.716
+"a wide frontier, no answer yet",10,ll,CA24A's client,1,151.36,151.38,74.120
+"a wide frontier, no answer yet",10,cc,this client,1,170.25,167.25,99.289
+"a wide frontier, no answer yet",10,cc,CA24A's client,1,172.30,172.30,122.361
+"a wide frontier, no answer yet",10,lc,this client,1,166.61,166.49,74.644
+"a wide frontier, no answer yet",10,lc,CA24A's client,1,131.45,131.28,97.716
+"a wide frontier, no answer yet",10,ll,this client,1,102.60,102.58,51.048
+"a wide frontier, no answer yet",10,cc,this client,2,224.66,224.40,99.289
+"a wide frontier, no answer yet",10,cc,CA24A's client,2,175.86,175.74,122.361
+"a wide frontier, no answer yet",10,lc,this client,2,156.30,156.27,74.644
+"a wide frontier, no answer yet",10,lc,CA24A's client,2,144.81,144.38,97.716
+"a wide frontier, no answer yet",10,ll,this client,2,124.65,124.39,51.048
+"a wide frontier, no answer yet",10,ll,CA24A's client,2,127.65,117.50,74.120
+"a wide frontier, no answer yet",10,cc,CA24A's client,3,246.45,245.95,122.361
+"a wide frontier, no answer yet",10,lc,this client,3,126.94,126.79,74.644
+"a wide frontier, no answer yet",10,lc,CA24A's client,3,138.08,138.15,97.716
+"a wide frontier, no answer yet",10,ll,this client,3,99.52,98.85,51.048
+"a wide frontier, no answer yet",10,ll,CA24A's client,3,109.78,109.87,74.120
+"a wide frontier, no answer yet",10,cc,this client,3,145.97,145.29,99.289
+"a wide frontier, no answer yet",10,lc,this client,4,117.08,116.73,74.644
+"a wide frontier, no answer yet",10,lc,CA24A's client,4,179.45,179.41,97.716
+"a wide frontier, no answer yet",10,ll,this client,4,131.76,130.35,51.048
+"a wide frontier, no answer yet",10,ll,CA24A's client,4,144.30,144.16,74.120
+"a wide frontier, no answer yet",10,cc,this client,4,140.07,139.89,99.289
+"a wide frontier, no answer yet",10,cc,CA24A's client,4,185.25,185.37,122.361
+"a wide frontier, no answer yet",10,lc,CA24A's client,5,144.41,143.77,97.716
+"a wide frontier, no answer yet",10,ll,this client,5,129.52,129.26,51.048
+"a wide frontier, no answer yet",10,ll,CA24A's client,5,103.38,101.97,74.120
+"a wide frontier, no answer yet",10,cc,this client,5,166.45,163.23,99.289
+"a wide frontier, no answer yet",10,cc,CA24A's client,5,169.54,169.42,122.361
+"a wide frontier, no answer yet",10,lc,this client,5,142.34,142.12,74.644
+"a wide frontier, no answer yet",10,ll,this client,6,118.59,118.16,51.048
+"a wide frontier, no answer yet",10,ll,CA24A's client,6,115.68,116.01,74.120
+"a wide frontier, no answer yet",10,cc,this client,6,172.01,172.05,99.289
+"a wide frontier, no answer yet",10,cc,CA24A's client,6,185.98,186.01,122.361
+"a wide frontier, no answer yet",10,lc,this client,6,129.09,129.16,74.644
+"a wide frontier, no answer yet",10,lc,CA24A's client,6,159.21,158.79,97.716
+"a wide frontier, no answer yet",10,ll,CA24A's client,7,121.82,121.42,74.120
+"a wide frontier, no answer yet",10,cc,this client,7,151.66,150.53,99.289
+"a wide frontier, no answer yet",10,cc,CA24A's client,7,284.99,285.14,122.361
+"a wide frontier, no answer yet",10,lc,this client,7,119.63,119.12,74.644
+"a wide frontier, no answer yet",10,lc,CA24A's client,7,139.15,139.18,97.716
+"a wide frontier, no answer yet",10,ll,this client,7,134.84,134.64,51.048
+"a wide frontier, no answer yet",1000,ll,this client,0,90.58,90.26,59.748
+"a wide frontier, no answer yet",1000,ll,CA24A's client,0,109.37,108.67,82.929
+"a wide frontier, no answer yet",1000,cc,this client,0,160.06,160.14,107.989
+"a wide frontier, no answer yet",1000,cc,CA24A's client,0,180.37,180.23,131.170
+"a wide frontier, no answer yet",1000,lc,this client,0,157.47,157.24,83.344
+"a wide frontier, no answer yet",1000,lc,CA24A's client,0,150.86,150.86,106.525
+"a wide frontier, no answer yet",1000,ll,CA24A's client,1,122.23,122.30,82.929
+"a wide frontier, no answer yet",1000,cc,this client,1,156.28,156.66,107.989
+"a wide frontier, no answer yet",1000,cc,CA24A's client,1,192.16,192.29,131.170
+"a wide frontier, no answer yet",1000,lc,this client,1,153.82,153.81,83.344
+"a wide frontier, no answer yet",1000,lc,CA24A's client,1,133.75,133.50,106.525
+"a wide frontier, no answer yet",1000,ll,this client,1,103.35,103.25,59.748
+"a wide frontier, no answer yet",1000,cc,this client,2,217.69,217.89,107.989
+"a wide frontier, no answer yet",1000,cc,CA24A's client,2,173.25,173.10,131.170
+"a wide frontier, no answer yet",1000,lc,this client,2,145.58,145.83,83.344
+"a wide frontier, no answer yet",1000,lc,CA24A's client,2,173.16,173.31,106.525
+"a wide frontier, no answer yet",1000,ll,this client,2,137.40,137.01,59.748
+"a wide frontier, no answer yet",1000,ll,CA24A's client,2,124.89,124.83,82.929
+"a wide frontier, no answer yet",1000,cc,CA24A's client,3,158.34,158.19,131.170
+"a wide frontier, no answer yet",1000,lc,this client,3,149.48,149.38,83.344
+"a wide frontier, no answer yet",1000,lc,CA24A's client,3,151.83,151.90,106.525
+"a wide frontier, no answer yet",1000,ll,this client,3,107.20,106.84,59.748
+"a wide frontier, no answer yet",1000,ll,CA24A's client,3,121.12,120.89,82.929
+"a wide frontier, no answer yet",1000,cc,this client,3,154.49,154.35,107.989
+"a wide frontier, no answer yet",1000,lc,this client,4,202.43,202.15,83.344
+"a wide frontier, no answer yet",1000,lc,CA24A's client,4,204.14,203.94,106.525
+"a wide frontier, no answer yet",1000,ll,this client,4,100.16,99.98,59.748
+"a wide frontier, no answer yet",1000,ll,CA24A's client,4,116.25,115.83,82.929
+"a wide frontier, no answer yet",1000,cc,this client,4,169.56,169.19,107.989
+"a wide frontier, no answer yet",1000,cc,CA24A's client,4,164.18,164.34,131.170
+"a wide frontier, no answer yet",1000,lc,CA24A's client,5,150.97,150.45,106.525
+"a wide frontier, no answer yet",1000,ll,this client,5,98.89,98.51,59.748
+"a wide frontier, no answer yet",1000,ll,CA24A's client,5,117.41,117.52,82.929
+"a wide frontier, no answer yet",1000,cc,this client,5,159.63,159.28,107.989
+"a wide frontier, no answer yet",1000,cc,CA24A's client,5,164.29,164.15,131.170
+"a wide frontier, no answer yet",1000,lc,this client,5,198.51,197.34,83.344
+"a wide frontier, no answer yet",1000,ll,this client,6,105.17,104.87,59.748
+"a wide frontier, no answer yet",1000,ll,CA24A's client,6,128.14,128.14,82.929
+"a wide frontier, no answer yet",1000,cc,this client,6,168.06,167.91,107.989
+"a wide frontier, no answer yet",1000,cc,CA24A's client,6,172.64,172.45,131.170
+"a wide frontier, no answer yet",1000,lc,this client,6,151.69,151.63,83.344
+"a wide frontier, no answer yet",1000,lc,CA24A's client,6,143.97,143.54,106.525
+"a wide frontier, no answer yet",1000,ll,CA24A's client,7,142.65,142.48,82.929
+"a wide frontier, no answer yet",1000,cc,this client,7,166.92,166.98,107.989
+"a wide frontier, no answer yet",1000,cc,CA24A's client,7,226.01,225.77,131.170
+"a wide frontier, no answer yet",1000,lc,this client,7,152.98,152.96,83.344
+"a wide frontier, no answer yet",1000,lc,CA24A's client,7,193.01,192.81,106.525
+"a wide frontier, no answer yet",1000,ll,this client,7,102.64,102.20,59.748
+"a wide frontier, and 32,768 answers",1,ll,this client,0,122.08,121.65,60.920
+"a wide frontier, and 32,768 answers",1,ll,CA24A's client,0,133.99,133.72,96.050
+"a wide frontier, and 32,768 answers",1,cc,this client,0,228.28,228.54,109.685
+"a wide frontier, and 32,768 answers",1,cc,CA24A's client,0,199.86,199.67,143.242
+"a wide frontier, and 32,768 answers",1,lc,this client,0,132.07,132.18,85.303
+"a wide frontier, and 32,768 answers",1,lc,CA24A's client,0,205.25,205.03,119.646
+"a wide frontier, and 32,768 answers",1,ll,CA24A's client,1,133.42,132.97,96.050
+"a wide frontier, and 32,768 answers",1,cc,this client,1,183.01,183.11,109.685
+"a wide frontier, and 32,768 answers",1,cc,CA24A's client,1,202.24,202.29,143.242
+"a wide frontier, and 32,768 answers",1,lc,this client,1,137.06,136.74,85.303
+"a wide frontier, and 32,768 answers",1,lc,CA24A's client,1,158.08,158.09,119.646
+"a wide frontier, and 32,768 answers",1,ll,this client,1,121.74,121.40,60.920
+"a wide frontier, and 32,768 answers",1,cc,this client,2,195.21,191.02,109.685
+"a wide frontier, and 32,768 answers",1,cc,CA24A's client,2,198.57,198.59,143.242
+"a wide frontier, and 32,768 answers",1,lc,this client,2,135.06,135.05,85.303
+"a wide frontier, and 32,768 answers",1,lc,CA24A's client,2,160.88,160.62,119.646
+"a wide frontier, and 32,768 answers",1,ll,this client,2,131.36,131.05,60.920
+"a wide frontier, and 32,768 answers",1,ll,CA24A's client,2,149.34,149.48,96.050
+"a wide frontier, and 32,768 answers",1,cc,CA24A's client,3,217.08,217.11,143.242
+"a wide frontier, and 32,768 answers",1,lc,this client,3,137.06,136.71,85.303
+"a wide frontier, and 32,768 answers",1,lc,CA24A's client,3,156.18,156.38,119.646
+"a wide frontier, and 32,768 answers",1,ll,this client,3,118.17,117.83,60.920
+"a wide frontier, and 32,768 answers",1,ll,CA24A's client,3,135.00,135.19,96.050
+"a wide frontier, and 32,768 answers",1,cc,this client,3,180.27,179.82,109.685
+"a wide frontier, and 32,768 answers",1,lc,this client,4,193.82,193.71,85.303
+"a wide frontier, and 32,768 answers",1,lc,CA24A's client,4,159.79,158.51,119.646
+"a wide frontier, and 32,768 answers",1,ll,this client,4,112.72,112.34,60.920
+"a wide frontier, and 32,768 answers",1,ll,CA24A's client,4,139.48,139.26,96.050
+"a wide frontier, and 32,768 answers",1,cc,this client,4,186.33,185.72,109.685
+"a wide frontier, and 32,768 answers",1,cc,CA24A's client,4,197.40,197.21,143.242
+"a wide frontier, and 32,768 answers",1,lc,CA24A's client,5,155.39,155.18,119.646
+"a wide frontier, and 32,768 answers",1,ll,this client,5,108.92,107.44,60.920
+"a wide frontier, and 32,768 answers",1,ll,CA24A's client,5,117.68,117.71,96.050
+"a wide frontier, and 32,768 answers",1,cc,this client,5,159.48,159.33,109.685
+"a wide frontier, and 32,768 answers",1,cc,CA24A's client,5,202.30,201.70,143.242
+"a wide frontier, and 32,768 answers",1,lc,this client,5,139.76,139.61,85.303
+"a wide frontier, and 32,768 answers",1,ll,this client,6,115.79,114.93,60.920
+"a wide frontier, and 32,768 answers",1,ll,CA24A's client,6,133.75,133.65,96.050
+"a wide frontier, and 32,768 answers",1,cc,this client,6,191.97,191.75,109.685
+"a wide frontier, and 32,768 answers",1,cc,CA24A's client,6,263.61,263.90,143.242
+"a wide frontier, and 32,768 answers",1,lc,this client,6,142.27,142.28,85.303
+"a wide frontier, and 32,768 answers",1,lc,CA24A's client,6,150.74,150.78,119.646
+"a wide frontier, and 32,768 answers",1,ll,CA24A's client,7,139.57,139.13,96.050
+"a wide frontier, and 32,768 answers",1,cc,this client,7,188.60,188.41,109.685
+"a wide frontier, and 32,768 answers",1,cc,CA24A's client,7,211.34,211.66,143.242
+"a wide frontier, and 32,768 answers",1,lc,this client,7,143.52,143.28,85.303
+"a wide frontier, and 32,768 answers",1,lc,CA24A's client,7,153.40,153.36,119.646
+"a wide frontier, and 32,768 answers",1,ll,this client,7,120.75,120.19,60.920
+"a wide frontier, and 32,768 answers",10,ll,this client,0,125.50,125.76,61.010
+"a wide frontier, and 32,768 answers",10,ll,CA24A's client,0,140.25,140.01,96.140
+"a wide frontier, and 32,768 answers",10,cc,this client,0,178.53,178.53,109.775
+"a wide frontier, and 32,768 answers",10,cc,CA24A's client,0,209.33,209.24,143.332
+"a wide frontier, and 32,768 answers",10,lc,this client,0,147.77,147.21,85.392
+"a wide frontier, and 32,768 answers",10,lc,CA24A's client,0,179.51,179.69,119.736
+"a wide frontier, and 32,768 answers",10,ll,CA24A's client,1,133.33,133.03,96.140
+"a wide frontier, and 32,768 answers",10,cc,this client,1,202.69,202.63,109.775
+"a wide frontier, and 32,768 answers",10,cc,CA24A's client,1,198.25,198.11,143.332
+"a wide frontier, and 32,768 answers",10,lc,this client,1,186.36,186.24,85.392
+"a wide frontier, and 32,768 answers",10,lc,CA24A's client,1,140.24,140.32,119.736
+"a wide frontier, and 32,768 answers",10,ll,this client,1,111.55,110.92,61.010
+"a wide frontier, and 32,768 answers",10,cc,this client,2,189.51,189.61,109.775
+"a wide frontier, and 32,768 answers",10,cc,CA24A's client,2,202.87,202.60,143.332
+"a wide frontier, and 32,768 answers",10,lc,this client,2,137.48,137.53,85.392
+"a wide frontier, and 32,768 answers",10,lc,CA24A's client,2,157.94,158.03,119.736
+"a wide frontier, and 32,768 answers",10,ll,this client,2,110.91,110.97,61.010
+"a wide frontier, and 32,768 answers",10,ll,CA24A's client,2,131.51,131.09,96.140
+"a wide frontier, and 32,768 answers",10,cc,CA24A's client,3,197.86,198.19,143.332
+"a wide frontier, and 32,768 answers",10,lc,this client,3,175.64,175.79,85.392
+"a wide frontier, and 32,768 answers",10,lc,CA24A's client,3,161.47,160.26,119.736
+"a wide frontier, and 32,768 answers",10,ll,this client,3,166.35,166.21,61.010
+"a wide frontier, and 32,768 answers",10,ll,CA24A's client,3,138.38,138.28,96.140
+"a wide frontier, and 32,768 answers",10,cc,this client,3,261.09,260.82,109.775
+"a wide frontier, and 32,768 answers",10,lc,this client,4,145.30,144.69,85.392
+"a wide frontier, and 32,768 answers",10,lc,CA24A's client,4,222.40,222.26,119.736
+"a wide frontier, and 32,768 answers",10,ll,this client,4,125.61,125.73,61.010
+"a wide frontier, and 32,768 answers",10,ll,CA24A's client,4,130.61,130.06,96.140
+"a wide frontier, and 32,768 answers",10,cc,this client,4,173.96,174.08,109.775
+"a wide frontier, and 32,768 answers",10,cc,CA24A's client,4,197.41,197.47,143.332
+"a wide frontier, and 32,768 answers",10,lc,CA24A's client,5,172.17,172.17,119.736
+"a wide frontier, and 32,768 answers",10,ll,this client,5,116.32,116.35,61.010
+"a wide frontier, and 32,768 answers",10,ll,CA24A's client,5,133.30,133.21,96.140
+"a wide frontier, and 32,768 answers",10,cc,this client,5,184.01,183.66,109.775
+"a wide frontier, and 32,768 answers",10,cc,CA24A's client,5,206.65,206.54,143.332
+"a wide frontier, and 32,768 answers",10,lc,this client,5,174.90,174.95,85.392
+"a wide frontier, and 32,768 answers",10,ll,this client,6,156.90,157.11,61.010
+"a wide frontier, and 32,768 answers",10,ll,CA24A's client,6,135.88,134.77,96.140
+"a wide frontier, and 32,768 answers",10,cc,this client,6,187.27,186.32,109.775
+"a wide frontier, and 32,768 answers",10,cc,CA24A's client,6,221.71,221.70,143.332
+"a wide frontier, and 32,768 answers",10,lc,this client,6,140.02,140.00,85.392
+"a wide frontier, and 32,768 answers",10,lc,CA24A's client,6,204.58,204.51,119.736
+"a wide frontier, and 32,768 answers",10,ll,CA24A's client,7,139.83,139.70,96.140
+"a wide frontier, and 32,768 answers",10,cc,this client,7,167.17,166.49,109.775
+"a wide frontier, and 32,768 answers",10,cc,CA24A's client,7,205.18,204.89,143.332
+"a wide frontier, and 32,768 answers",10,lc,this client,7,144.95,144.67,85.392
+"a wide frontier, and 32,768 answers",10,lc,CA24A's client,7,170.07,169.73,119.736
+"a wide frontier, and 32,768 answers",10,ll,this client,7,118.25,118.22,61.010
+"a wide frontier, and 32,768 answers",1000,ll,this client,0,123.42,123.03,69.720
+"a wide frontier, and 32,768 answers",1000,ll,CA24A's client,0,186.41,184.39,104.960
+"a wide frontier, and 32,768 answers",1000,cc,this client,0,207.97,207.85,118.485
+"a wide frontier, and 32,768 answers",1000,cc,CA24A's client,0,222.38,221.38,152.152
+"a wide frontier, and 32,768 answers",1000,lc,this client,0,159.66,159.64,94.103
+"a wide frontier, and 32,768 answers",1000,lc,CA24A's client,0,243.44,243.28,128.556
+"a wide frontier, and 32,768 answers",1000,ll,CA24A's client,1,137.63,137.17,104.960
+"a wide frontier, and 32,768 answers",1000,cc,this client,1,190.47,190.22,118.485
+"a wide frontier, and 32,768 answers",1000,cc,CA24A's client,1,197.29,197.11,152.152
+"a wide frontier, and 32,768 answers",1000,lc,this client,1,171.73,171.89,94.103
+"a wide frontier, and 32,768 answers",1000,lc,CA24A's client,1,188.95,188.89,128.556
+"a wide frontier, and 32,768 answers",1000,ll,this client,1,124.95,124.65,69.720
+"a wide frontier, and 32,768 answers",1000,cc,this client,2,220.54,217.84,118.485
+"a wide frontier, and 32,768 answers",1000,cc,CA24A's client,2,202.69,202.02,152.152
+"a wide frontier, and 32,768 answers",1000,lc,this client,2,147.12,146.89,94.103
+"a wide frontier, and 32,768 answers",1000,lc,CA24A's client,2,175.37,175.51,128.556
+"a wide frontier, and 32,768 answers",1000,ll,this client,2,128.05,128.23,69.720
+"a wide frontier, and 32,768 answers",1000,ll,CA24A's client,2,192.88,192.94,104.960
+"a wide frontier, and 32,768 answers",1000,cc,CA24A's client,3,206.90,206.70,152.152
+"a wide frontier, and 32,768 answers",1000,lc,this client,3,153.78,153.80,94.103
+"a wide frontier, and 32,768 answers",1000,lc,CA24A's client,3,181.21,181.11,128.556
+"a wide frontier, and 32,768 answers",1000,ll,this client,3,131.93,130.21,69.720
+"a wide frontier, and 32,768 answers",1000,ll,CA24A's client,3,145.03,143.37,104.960
+"a wide frontier, and 32,768 answers",1000,cc,this client,3,254.66,254.66,118.485
+"a wide frontier, and 32,768 answers",1000,lc,this client,4,169.77,169.55,94.103
+"a wide frontier, and 32,768 answers",1000,lc,CA24A's client,4,186.50,185.69,128.556
+"a wide frontier, and 32,768 answers",1000,ll,this client,4,139.93,128.83,69.720
+"a wide frontier, and 32,768 answers",1000,ll,CA24A's client,4,165.15,164.99,104.960
+"a wide frontier, and 32,768 answers",1000,cc,this client,4,201.07,201.04,118.485
+"a wide frontier, and 32,768 answers",1000,cc,CA24A's client,4,207.55,207.71,152.152
+"a wide frontier, and 32,768 answers",1000,lc,CA24A's client,5,169.72,169.48,128.556
+"a wide frontier, and 32,768 answers",1000,ll,this client,5,135.50,135.35,69.720
+"a wide frontier, and 32,768 answers",1000,ll,CA24A's client,5,143.21,142.88,104.960
+"a wide frontier, and 32,768 answers",1000,cc,this client,5,186.90,186.68,118.485
+"a wide frontier, and 32,768 answers",1000,cc,CA24A's client,5,202.82,202.95,152.152
+"a wide frontier, and 32,768 answers",1000,lc,this client,5,182.10,182.20,94.103
+"a wide frontier, and 32,768 answers",1000,ll,this client,6,119.81,119.41,69.720
+"a wide frontier, and 32,768 answers",1000,ll,CA24A's client,6,144.90,144.19,104.960
+"a wide frontier, and 32,768 answers",1000,cc,this client,6,179.25,178.81,118.485
+"a wide frontier, and 32,768 answers",1000,cc,CA24A's client,6,189.88,189.03,152.152
+"a wide frontier, and 32,768 answers",1000,lc,this client,6,156.66,156.47,94.103
+"a wide frontier, and 32,768 answers",1000,lc,CA24A's client,6,182.88,182.47,128.556
+"a wide frontier, and 32,768 answers",1000,ll,CA24A's client,7,145.83,145.46,104.960
+"a wide frontier, and 32,768 answers",1000,cc,this client,7,276.71,276.64,118.485
+"a wide frontier, and 32,768 answers",1000,cc,CA24A's client,7,204.59,204.33,152.152
+"a wide frontier, and 32,768 answers",1000,lc,this client,7,160.83,159.77,94.103
+"a wide frontier, and 32,768 answers",1000,lc,CA24A's client,7,173.49,173.24,128.556
+"a wide frontier, and 32,768 answers",1000,ll,this client,7,128.76,128.78,69.720

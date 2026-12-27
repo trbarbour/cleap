@@ -1,0 +1,7 @@
+# Step REP80 (doc/TASK-LEAN-AFTER-867.md): two fields, do nine tests with two runs decide.
+Cleap/Bridge/REP80Nine.lean
+Cleap/Bridge/REP80Pieces.lean
+Cleap/Bridge/REP80Programs.lean
+Cleap/Bridge/REP80Trees.lean
+Cleap/Bridge/REP80World.lean
+Cleap/Tests/REP80Decide.lean

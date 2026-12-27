@@ -1,0 +1,69 @@
+compared: 21906 requests, both intervals, the two better ends, and starts and rows by the account of Both
+  equal: 20081
+  CA23F's inside CA22I's: 1697
+  CA22I's inside CA23F's: 0
+  neither: 128
+refused: 4 malformed requests
+what one request enters, for a block of 12 keys: calls of the solver (CA19B.Told.solved), rows it builds, whole or in part
+(CA13H.Enumerate.extend), and draws of the runtime's search (CA20C.Ends.endsC)
+block, engine, fuel | answer | solver | rows | draws
+every row wins, b, 0 | 1 4096 | 1 | 12 | 0
+every row wins, e, 0 | 0 4096 | 1 | 12 | 1
+every row wins, t, 0 | 1 4096 | 2 | 24 | 1
+every row wins, b, 3 | 1 4096 | 1 | 12 | 0
+every row wins, e, 3 | 0 4096 | 8 | 96 | 15
+every row wins, t, 3 | 1 4096 | 9 | 108 | 15
+every row wins, b, 6 | 1 4096 | 1 | 12 | 0
+every row wins, e, 6 | 0 4096 | 64 | 768 | 127
+every row wins, t, 6 | 1 4096 | 65 | 780 | 127
+every row wins, b, 9 | 1 4096 | 1 | 12 | 0
+every row wins, e, 9 | 0 4096 | 512 | 6144 | 1023
+every row wins, t, 9 | 1 4096 | 513 | 6156 | 1023
+every row wins, b, 11 | 1 4096 | 1 | 12 | 0
+every row wins, e, 11 | 0 4096 | 2048 | 24576 | 4095
+every row wins, t, 11 | 1 4096 | 2049 | 24588 | 4095
+no row wins, b, 0 | 0 0 | 1 | 0 | 0
+no row wins, e, 0 | 0 0 | 1 | 0 | 1
+no row wins, t, 0 | 0 0 | 2 | 0 | 1
+no row wins, b, 3 | 0 0 | 1 | 0 | 0
+no row wins, e, 3 | 0 0 | 8 | 0 | 15
+no row wins, t, 3 | 0 0 | 9 | 0 | 15
+no row wins, b, 6 | 0 0 | 1 | 0 | 0
+no row wins, e, 6 | 0 0 | 64 | 0 | 127
+no row wins, t, 6 | 0 0 | 65 | 0 | 127
+no row wins, b, 9 | 0 0 | 1 | 0 | 0
+no row wins, e, 9 | 0 0 | 512 | 0 | 1023
+no row wins, t, 9 | 0 0 | 513 | 0 | 1023
+no row wins, b, 11 | 0 0 | 1 | 0 | 0
+no row wins, e, 11 | 0 0 | 2048 | 0 | 4095
+no row wins, t, 11 | 0 0 | 2049 | 0 | 4095
+two rows win, b, 0 | 1 4096 | 1 | 12 | 0
+two rows win, e, 0 | 0 4096 | 1 | 12 | 1
+two rows win, t, 0 | 1 4096 | 2 | 24 | 1
+two rows win, b, 3 | 1 4096 | 1 | 12 | 0
+two rows win, e, 3 | 0 1024 | 8 | 24 | 15
+two rows win, t, 3 | 1 1024 | 9 | 36 | 15
+two rows win, b, 6 | 1 4096 | 1 | 12 | 0
+two rows win, e, 6 | 0 128 | 64 | 24 | 127
+two rows win, t, 6 | 1 128 | 65 | 36 | 127
+two rows win, b, 9 | 1 4096 | 1 | 12 | 0
+two rows win, e, 9 | 0 16 | 512 | 24 | 1023
+two rows win, t, 9 | 1 16 | 513 | 36 | 1023
+two rows win, b, 11 | 1 4096 | 1 | 12 | 0
+two rows win, e, 11 | 0 4 | 2048 | 24 | 4095
+two rows win, t, 11 | 1 4 | 2049 | 36 | 4095
+the first six are true, b, 0 | 1 4096 | 1 | 12 | 0
+the first six are true, e, 0 | 0 4096 | 1 | 12 | 1
+the first six are true, t, 0 | 1 4096 | 2 | 24 | 1
+the first six are true, b, 3 | 1 4096 | 1 | 12 | 0
+the first six are true, e, 3 | 0 512 | 8 | 12 | 15
+the first six are true, t, 3 | 1 512 | 9 | 24 | 15
+the first six are true, b, 6 | 1 4096 | 1 | 12 | 0
+the first six are true, e, 6 | 0 64 | 64 | 12 | 127
+the first six are true, t, 6 | 1 64 | 65 | 24 | 127
+the first six are true, b, 9 | 1 4096 | 1 | 12 | 0
+the first six are true, e, 9 | 0 64 | 512 | 96 | 1023
+the first six are true, t, 9 | 1 64 | 513 | 108 | 1023
+the first six are true, b, 11 | 1 4096 | 1 | 12 | 0
+the first six are true, e, 11 | 0 64 | 2048 | 384 | 4095
+the first six are true, t, 11 | 1 64 | 2049 | 396 | 4095

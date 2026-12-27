@@ -1,0 +1,16 @@
+# Step M102 (doc/TASK-LEAN-AFTER-867.md): the command before and after the one-pass search, outside the build. `run.sh` says how to use it.
+name = "M102Measure"
+defaultTargets = ["M102"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M81Measure"
+path = "../m81"
+
+[[lean_lib]]
+name = "M102"
+roots = ["Clock102"]
