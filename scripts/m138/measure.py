@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step M138: step LU2's experiment again. PROTOCOL.md has the rules.
 
-    python3 scripts/m138/measure.py typed DIR           # what each request is and what is answered, as data; three processes
+    python3 scripts/m138/measure.py typed DIR [SET …]   # what each request is and what is answered, as data; three processes
     python3 scripts/m138/measure.py judge DIR           # evidence put to other requests, and changed evidence; three processes
     python3 scripts/m138/measure.py time DIR REPEAT     # the commands timed, one process at a time; REPEAT is 0, 1 or 2
 
@@ -178,11 +178,11 @@ def split(xs: Sequence[Request], jobs: int) -> list[Sequence[Request]]:
     return [xs[k::jobs] for k in range(jobs)]
 
 
-def typed(out: Path) -> None:
+def typed(out: Path, only: Sequence[str]) -> None:
     sets = {"places": [request(p) for p in distinct(places(M33)).values()], "later": [request(p) for p in later()],
             "weeks": [w for s in SCALES for w in weeks(s)], "held": [r for r, _ in held()], "held weeks": [*weeks(7), *random_weeks(), *weeks(10**12)[:5]],
             "plans": plans()}
-    jobs = [(name, f"typed-{name}-{k}", part) for name, xs in sets.items() for k, part in enumerate(split(xs, 3))]
+    jobs = [(name, f"typed-{name}-{k}", part) for name, xs in sets.items() if not only or name in only for k, part in enumerate(split(xs, 3))]
 
     def one(job: tuple[str, str, Sequence[Request]]) -> list[dict[str, Any]]:
         name, file, part = job
@@ -193,7 +193,8 @@ def typed(out: Path) -> None:
 
     with ThreadPoolExecutor(3) as pool:
         found = [r for rs in pool.map(one, jobs) for r in rs]
-    write(out / "typed.jsonl", found)
+    kept = [r for r in load(out / "typed.jsonl") if r["set"] not in only] if only else []
+    write(out / "typed.jsonl", [*kept, *found])
     print(f"{len(found)} requests")
 
 
@@ -205,7 +206,7 @@ def unique(out: Path, name: str) -> list[dict[str, Any]]:
     """The first request of each identity, among those that Lean can ask."""
     seen: dict[str, dict[str, Any]] = {}
     for r in load(out / "typed.jsonl"):
-        if r["set"] == name and "left out" not in r:
+        if r["set"] == name and "query" in r:
             seen.setdefault(identity(r), r)
     return list(seen.values())
 
@@ -283,10 +284,11 @@ def timed(out: Path, repeat: int) -> None:
 
 def main(args: list[str]) -> None:
     match args:
-        case ["typed" | "judge" as what, directory]:
-            out = Path(directory).resolve()
-            out.mkdir(parents=True, exist_ok=True)
-            (typed if what == "typed" else judge)(out)
+        case ["typed", directory, *only]:
+            Path(directory).mkdir(parents=True, exist_ok=True)
+            typed(Path(directory).resolve(), only)
+        case ["judge", directory]:
+            judge(Path(directory).resolve())
         case ["time", directory, repeat]:
             timed(Path(directory).resolve(), int(repeat))
         case _:

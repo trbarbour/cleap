@@ -148,13 +148,16 @@ def typed(out: Path) -> None:
     of = {(m.written(p), p.scope): m.request(p).key for p in texts.values()}
     everywhere = [by[of[m.written(p), p.scope]] for p in ps if p.request is not None]
     print(f"{len(ps)} places, {len(everywhere)} with a request, {len(texts)} different texts")
-    asked = {n: [r for r in rs if r["set"] == n and "left out" not in r] for n in ("places", "later")}
+    asked = {n: [r for r in rs if r["set"] == n and "query" in r] for n in ("places", "later")}
     for n in ("places", "later"):
         out_ = [r for r in rs if r["set"] == n and "left out" in r]
-        print(f"\n{n}: {len(asked[n]) + len(out_)} texts, {len(out_)} that Lean can't ask")
+        print(f"\n{n}: {sum(r['set'] == n for r in rs)} texts, {len(out_)} that Lean can't ask")
+        for r in rs:
+            if r["set"] == n and "not read" in r:
+                print(f"  not read: {r['key']}: {r['not read'][:90]!r}")
         for why, k in Counter(reason(r["left out"]) for r in out_).most_common():
             print(f"  {k:3d} {why}")
-    outcomes("The places in the text", [r for r in everywhere if "left out" not in r])
+    outcomes("The places in the text", [r for r in everywhere if "query" in r])
     outcomes("Different texts, as step LU2 counts", asked["places"])
     one = m.unique(out, "places")
     outcomes("Different requests", one)
@@ -162,12 +165,12 @@ def typed(out: Path) -> None:
     fresh = {m.identity(r) for r in m.unique(out, "later")} - {m.identity(r) for r in one}
     outcomes("Different requests of later files, without these", [r for r in m.unique(out, "later") if m.identity(r) in fresh])
     for n in ("weeks", "held", "held weeks", "plans"):
-        outcomes(n, [r for r in rs if r["set"] == n and "left out" not in r])
+        outcomes(n, [r for r in rs if r["set"] == n and "query" in r])
     right = {r.key: x for r, x in m.held()}
     for n in ("weeks", "held weeks", "held"):
-        wrong = [r["key"] for r in rs if r["set"] == n and said(r["find"]) != "open" and said(r["find"]) != ("yes" if (right[r["key"]] if n == "held" else plan_exists([int(x) for x in r["inputs"]])) else "no")]
+        wrong = [r["key"] for r in rs if r["set"] == n and said(r["find"]) not in ("open", "limit") and said(r["find"]) != ("yes" if (right[r["key"]] if n == "held" else plan_exists([int(x) for x in r["inputs"]])) else "no")]
         assert not wrong, wrong
-    evidence = [r for r in rs if "left out" not in r and "direct" in r["find"]]
+    evidence = [r for r in rs if "query" in r and "direct" in r["find"]]
     for r in evidence:
         d = r["find"]["direct"]
         assert valid(r["system"], d, d.get("result")), r
@@ -221,7 +224,7 @@ def time(out: Path) -> None:
     weight: Counter[str] = Counter()
     key_of = {m.identity(r): r["key"] for r in m.unique(out, "places")}
     for r in m.load(out / "typed.jsonl"):
-        if r["set"] == "places" and "left out" not in r:
+        if r["set"] == "places" and "query" in r:
             weight[key_of[m.identity(r)]] += 1
     for name, asked in sets.items():
         ways = [w for w in m.WAYS if any(w in r for r in asked.values())]

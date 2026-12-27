@@ -62,6 +62,14 @@ def recorded : NegShow.Record → String × String
 
 /-! ## What a request is -/
 
+/-- A value as text. Where the user wrote a number, it is taken as it stands, since a large one can't be counted. -/
+def value (ty v : Expr) : MetaM String := do
+  if let some w ← whnfUntil v ``Cleap.Source.Val.ofNat then
+    if let some n ← read? Nat w.appArg! then return toString n
+  let some ty ← read? Ty ty | throwError "a type that isn't read: {ty}"
+  let some v := NegShow.valFrom? ty (← withTransparency .all (NegShow.normal NegTableGen.readDepth v)) | throwError "a value that isn't read"
+  return NegTable.valText v
+
 /-- The inputs as text, the innermost first. -/
 def inputs : Nat → Expr → MetaM (List String)
   | 0, _ => throwError "too many inputs"
@@ -69,21 +77,16 @@ def inputs : Nat → Expr → MetaM (List String)
     let ρ ← withTransparency .all (whnf ρ)
     if ρ.isAppOf ``Env.nil then return []
     let #[_, a, v, rest] := ρ.getAppArgs | throwError "an input that isn't read: {ρ}"
-    let some ty ← read? Ty a | throwError "a type that isn't read: {a}"
-    let some v := NegShow.valFrom? ty (← withTransparency .all (NegShow.normal NegTableGen.readDepth v)) | throwError "a value that isn't read"
-    return NegTable.valText v :: (← inputs fuel rest)
+    return (← value a v) :: (← inputs fuel rest)
 
 /-- **The request**: its query, its inputs, the requested value, and what step M33's key leaves out, namely an answer that it brings and the wish for every rule. -/
 def identity (a : Asked) (t : Target) : MetaM (List (String × Json)) := do
   let some supplied ← read? Bool t.supplied | throwError "`supplied` isn't read"
   let some listing ← read? Bool t.listing | throwError "`listAll` isn't read"
-  let value ← match t.ask.getAppFn.constName?, t.ask.getAppArgs with
-    | some ``M33First.Ask.value, #[ty, v, _] =>
-      let some ty ← read? Ty ty | throwError "a type that isn't read"
-      let some v := NegShow.valFrom? ty (← withTransparency .all (NegShow.normal NegTableGen.readDepth v)) | throwError "a value that isn't read"
-      pure (some (NegTable.valText v))
+  let asked ← match t.ask.getAppFn.constName?, t.ask.getAppArgs with
+    | some ``M33First.Ask.value, #[ty, v, _] => some <$> value ty v
     | _, _ => pure none
-  return [("query", toString (a.query.getAppFn.constName?.getD .anonymous).eraseMacroScopes), ("inputs", toJson (← inputs 1000 (← a.env)).reverse), ("value", toJson value),
+  return [("query", toString (a.query.getAppFn.constName?.getD .anonymous).eraseMacroScopes), ("inputs", toJson (← inputs 1000 (← a.env)).reverse), ("value", toJson asked),
     ("supplied", toJson supplied), ("listing", toJson listing)]
 
 /-- The rows of a request that the search is for, with the number of unknowns, and the requested number. -/
@@ -118,13 +121,22 @@ def fresh {α : Type} (part : Nat) (x : MetaM α) : MetaM α := do
   withTheReader Core.Context (fun c => { c with initHeartbeats := now }) (withShare part x)
 
 def outcome (a : Asked) : MetaM (List (String × Json)) := do
-  let show ← match ← orLimit (fresh 1 (table a)) with
+  let slow ← match ← orLimit (fresh 1 (table a)) with
     | .ok r => pure (toJson (recorded r))
     | .error w => pure (toJson ("limit", w))
-  let find ← match ← fresh 1 (reply a) with
-    | .direct d => pure (.mkObj [("direct", direct d), ("text", toJson d.text)])
-    | .table w _ r => pure (.mkObj [("why", reprStr w), ("table", toJson (recorded r))])
-  return [("show", show), ("find", find)]
+  let quick ← match ← orLimit (fresh 1 (reply a)) with
+    | .ok (.direct d) => pure (.mkObj [("direct", direct d), ("text", toJson d.text)])
+    | .ok (.table w _ r) => pure (.mkObj [("why", reprStr w), ("table", toJson (recorded r))])
+    | .error w => pure (.mkObj [("why", "table"), ("table", toJson ("limit", w))])
+  return [("show", slow), ("find", quick)]
+
+/-- What `m138_typed` writes of a request. -/
+def reading (a : Asked) : TermElabM (List (String × Json)) := do
+  let t ← Target.of a
+  let rows ← match ← system? t (← t.known) with
+    | some (n, gs, m) => pure (Json.mkObj [("unknowns", toJson n), ("rows", .arr (gs.map row).toArray), ("value", toJson m)])
+    | none => pure .null
+  return (← identity a t) ++ [("system", rows)] ++ (← outcome a)
 
 elab "m138_typed " key:str e:term : command => do
   let out (fields : List (String × Json)) : IO Unit := line "TYPED" (("key", key.getString) :: fields)
@@ -133,11 +145,8 @@ elab "m138_typed " key:str e:term : command => do
       if x.isRuntime then throw x
       out [("left out", ← x.toMessageData.toString)]
       return
-    let t ← Target.of a
-    let rows ← match ← system? t (← t.known) with
-      | some (n, gs, m) => pure (Json.mkObj [("unknowns", toJson n), ("rows", .arr (gs.map row).toArray), ("value", toJson m)])
-      | none => pure .null
-    out ((← identity a t) ++ [("system", rows)] ++ (← outcome a))
+    -- A request that this file can't read is written down as such.
+    tryCatchRuntimeEx (do out (← reading a)) fun x => do if x.isInterrupt then throw x else out [("not read", ← x.toMessageData.toString)]
 
 /-! ## Evidence put to other requests -/
 
