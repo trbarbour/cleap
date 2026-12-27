@@ -1,0 +1,9 @@
+# Step CA26G. ../gate.py explains the kinds.
+driver	ca26g/Main.agda	--cubical-compatible	CA26G.Program as a program; what ca26g/run.py compares, counts and times
+library	ca26g/ca26g.agda-lib	name: cleap-agda-ca26g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA26G/Update.agda	--safe --cubical-compatible
+support-root	clients/CA26G/Program.agda	--safe --cubical-compatible	reads requests and prints the newly settled rows, the longer routes, the patched table, steps of one unit with the stopped paths kept or found anew, the same by two tables, and two wrong accounts; what ca26g/run.py compares, counts and times when compiled
+refused	test/refused/CA26G/AnyChange.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26G/PathNumbers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

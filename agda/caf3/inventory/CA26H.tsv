@@ -1,0 +1,11 @@
+# Step CA26H. ../gate.py explains the kinds.
+driver	ca26h/Main.agda	--cubical-compatible	CA26H.Program as a program; what ca26h/run.py compares, counts and times
+library	ca26h/ca26h.agda-lib	name: cleap-agda-ca26h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26H/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA26H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA26H/Paged.agda	--safe --cubical-compatible
+core-root	clients/CA26H/Quota.agda	--safe --cubical-compatible
+core-root	clients/CA26H/Right.agda	--safe --cubical-compatible
+support-root	clients/CA26H/Program.agda	--safe --cubical-compatible	reads a text, a credit, an allowance and events, and prints what is seen and both charges; what ca26h/run.py compares, counts and times when compiled
+refused	test/refused/CA26H/CalledCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26H/QuotaCharged.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
