@@ -1,6 +1,6 @@
 # Report: step REP89 (seven shared fields need 6,398 tests)
 
-27 December 2026 · Claude for Timothy Barbour · Brief [REP89](../TASK-LEAN-AFTER-928.md) · Base `@BASE@` · Lean 4.36.0 · Tests `Cleap/Tests/REP89Join.lean` · Trace [REP89](../trace/REP89.md)
+27 December 2026 · Claude for Timothy Barbour · Brief [REP89](../TASK-LEAN-AFTER-928.md) · Base `aa817e4eb0526e7fd7623692e32dd1c2dc7b997b` (`main` with #1034 and #1061) · Lean 4.36.0 · Tests `Cleap/Tests/REP89Join.lean` · Trace [REP89](../trace/REP89.md)
 
 ## 1. Answer
 
@@ -43,7 +43,7 @@ REP74 has six tables, made by a program and checked in Lean to be normal and tig
 
 ## 5. What is left
 
-* **The gap.** 6,398 orders are needed, and REP79 has 6,438 that are enough (1,959 and 1,999 tails). REP90, which isn't used here, brings the second number to 6,433 (1,994 tails).
+* **The gap.** 6,398 orders are needed, and REP90 has 6,433 that are enough. For tails: 1,959 and 1,994.
 * **1,959 tails**, so a surplus of two, is open. REP81 to REP87 and REP94 to REP100 are about that.
 * **Not covered:** clients that toss coins (section 4), clients that choose the next field by what they have seen, results of other types than a bit, and clients that run the piece at each use. That CLeaP's generator is C6's translation is not proved.
 
