@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- Step CA26E, the part that runs. CA19B's conditions say for EVERY pair of positions with one key
--- that their bits are equal. Here the positions are gone through once, and each one gets at most
+-- Step CA26E, the part that runs. CA19B's first conditions (Pairs) say for EVERY pair of
+-- positions with one key that their bits are equal. Here the positions are gone through once, and each one gets at most
 -- one condition: the bit that was decided for its key, or, if the key is open and was seen, a
 -- link to its first position. That one is found in a list of the open keys seen so far. There is
 -- no proof here.
@@ -73,7 +73,7 @@ comparisonsL new       n δ at seen i is = steps i seen + comparisons n δ (λ x
 compared : (n : Nat) → Decisions → Keys n → Nat
 compared n δ ks = comparisons n δ (λ x → x) [] ks
 
--- CA19B compares each position with each later one.
+-- Pairs compares each position with each later one.
 pairs : Nat → Nat
 pairs zero    = 0
 pairs (suc n) = n + pairs n
