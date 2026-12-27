@@ -22,15 +22,15 @@ Each request ran in a process of its own, step by step, watched from outside (12
 
 Each failure is Lean's limit on depth, 16,384 inside the commands. Outside a command, in a `def`, the limit is 512 and 3,000 fails already.
 
-- **Reading** the numbers, the test whether the search applies and the rows: about 25 ms together, at every size.
-- **The kernel**: about 25 ms at every size with the new proof. With `rfl` it is 311 ms at 3,000, since the kernel counts again when it checks the request.
+- **Reading** the numbers, the test whether the search applies and the rows: 26 ms together at the median, and no more at 10^30.
+- **The kernel**: about 25 ms at every size with the new proof. With `rfl` it is 294 ms at 3,000, since the kernel counts again when it checks the request.
 - **How the number is written** makes no difference: `.ofNat n`, `.succ (.ofNat n)`, a sum, a definition for the number or for the value.
 - **What still fails**: 10,000 successors made by a function, which nothing but counting can read; and `a + a + 1` at a large value, which goes to the table because the search doesn't read sums. Step M143 has the way for sums (PR 1216).
 
 ## 2. The repair for large inputs (step M138, section 5)
 
 Four requests with 10^30 beside another input, `.succ .nzero` included, now get the right answer from `#logic_neg_find`: three from the search, one from the table since its result is a sum. So the gap that M138 reported is closed by #1205. **`#logic_neg_show` still fails on three of the
-four**, after 1.8 s: it doesn't have the second attempt that #1205 gave to `#logic_neg_find` (`M115Parts.mix?`).
+four**, after 1.8 s: it doesn't have the second attempt that #1205 gave to `#logic_neg_find` (`M115Parts.mix?`). The steps of the two commands are recorded separately, and each ends as the whole command does.
 
 ## 3. What is proved
 
@@ -63,8 +63,8 @@ Whole commands, one process for each request, medians of five, in ms:
 
 No median is more than 100 ms slower with the new proof; the largest difference is 82 ms, at 10,000 successors that nothing but counting can read, where both fail. Every answer agrees with the one known beforehand. The other ways of writing the number are in `scripts/m147/summary.txt`.
 
-**Step M137's reading** takes 3 to 5 ms and the same time at 10^30, where the present steps take 23 to 31 ms together. Both give the same number of rows in every request. Its milliseconds flatter it, since it ran after the others in the same process. At large values it changes nothing, so
-this step gives no new reason to adopt it.
+**Step M137's reading** takes 4 ms at the median, also at 10^30, where the present steps take 26 ms together. For 3,000 successors that only counting can read, it is 7 ms against 450. Both give the same number of rows in every request. Its milliseconds flatter it, since it ran after the others in the same process. It answers nothing more at
+large values written as numbers, so this step gives no new reason to adopt it.
 
 ## 6. Which proof should the request use?
 

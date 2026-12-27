@@ -170,7 +170,8 @@ def tables(d: Path) -> None:
     for r in load(d / "phases.jsonl.xz"):
         size = "10^30" if r["size"] == 10**30 else str(r["size"])
         search = [s for s in r["steps"] if s["step"][1] == " " and s["step"][0] in "12345678"]
-        table = [s for s in r["steps"] if s["step"][:2] in ("9 ", "10")]
+        old = [s for s in r["steps"] if s["step"][:2] in ("9 ", "10")]
+        table = [s for s in r["steps"] if s["step"][:2] in ("11", "12")]
         def first(ss: list[dict[str, Any]]) -> str:
             bad = [f"{s['step']}: {s['end']}" for s in ss if not s["ok"]]
             return bad[0] if bad else "-"
@@ -179,9 +180,14 @@ def tables(d: Path) -> None:
         assert "ACCEPTED" not in wrong, r
         long = max(r["steps"], key=lambda s: s["us"], default=None)
         slow = f"{long['step']} {long['us'] / 1000:.0f}" if long else ""
-        print(f"{r['group']} | {size} | search: {first(search)} | {done[0][:14] if done else '-'} | table: {first(table)} | {table[-1]['end'] if table else '-'} | longest {slow} | {r['end']}, {r['MB']} MB")
+        print(f"{r['group']} | {size} | search: {first(search)} | {done[0][:14] if done else '-'} | show: {first(old)} | {old[-1]['end'] if old else '-'} | find's table: {first(table)} | {table[-1]['end'] if table else '-'} | longest {slow} | {r['end']}, {r['MB']} MB")
     if not (d / "time.jsonl.xz").exists():
         return
+    # The steps end as the whole commands do.
+    ends = {(r["group"], r["term"], r["size"]): r["steps"][-1 if r["steps"][-1]["step"][:2] == "1 " else -3] for r in load(d / "phases.jsonl.xz") if not r["group"].endswith("the lemma")}
+    whole = [answer(r["runs"][0]["said"]) for r in load(d / "time.jsonl.xz") if r["way"] == "show"]
+    for (key, s), w in zip(ends.items(), whole, strict=True):
+        assert s["ok"] == (not w.startswith("fail") and not (w == "refused")) and (s["ok"] is False or w in s["end"] or w == "undefined"), (key, s["end"], w)
     print("\n## Whole commands: median of five, ms (heartbeats)")
     rows = load(d / "time.jsonl.xz")
     for find, show in zip(rows[::2], rows[1::2], strict=True):

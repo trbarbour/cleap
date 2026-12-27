@@ -9,7 +9,7 @@ import Cleap.Tests.M115Tests
 /-!
 # Where a large number stops a request (step M147)
 
-`m147_phases KEY e` takes the request `e` through the steps of `#logic_neg_find`, and then through those of `#logic_neg_show`. Each step has a full count of heartbeats of its own, and the depth of the commands. It writes
+`m147_phases KEY e` takes the request `e` through the steps of `#logic_neg_find`, then through those of `#logic_neg_show`, and through the table of `#logic_neg_find`. Each step has a full count of heartbeats of its own, and the depth of the commands. It writes
 a line of JSON for each: how it ended, its microseconds and its heartbeats. A step that needs another one's result is left out if that one failed.
 
 `m147_time KEY c`: the command `c`, its microseconds, its heartbeats and its messages.
@@ -81,8 +81,12 @@ elab "m147_phases " key:str e:term : command => withScope (fun s => { s with opt
           discard <| step k "8 kernel, wrong evidence" (judged wrong) fun s => if s.startsWith "accepted" then "ACCEPTED" else s
   -- Step M137's reading: one test of the term, and the rows from an ordinary program.
   discard <| step k "M137 reading" (do M137Cheap.know (← M137Cheap.Target.of a)) fun | .refused w => s!"refused: {w.text}" | .rows _ gs => s!"{gs.length} rows"
-  let settled ← step k "9 table: inputs" (do if let some s ← a.settle? then return some s else M115Parts.mix? a) fun s => if s.isSome then "proved" else "to be tested"
-  discard <| step k "10 table: reply" (a.record settled.join) recorded
+  -- `#logic_neg_show`, as `NegShow.answerText` goes: inputs that aren't settled are tested in the reply.
+  let settled ← step k "9 show: inputs" a.settle? fun s => if s.isSome then "proved" else "to be tested"
+  discard <| step k "10 show: reply" (a.record settled.join) recorded
+  -- The table of `#logic_neg_find`, which has a second attempt for the inputs (`M115Parts.mix?`).
+  let settled ← step k "11 find's table: inputs" (do if let some s ← tryCatchRuntimeEx a.settle? fun _ => return none then return some s else M115Parts.mix? a) fun s => if s.isSome then "proved" else "to be tested"
+  discard <| step k "12 find's table: reply" (a.record settled.join) recorded
 
 elab "m147_time " key:str c:command : command => do
   let before := (← get).messages

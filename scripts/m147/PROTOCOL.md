@@ -33,3 +33,4 @@ whole commands, five runs each, medians.
 - The table's part fails at 10,000 with every proof. `Val.num? (.ofNat n)` was then reduced by itself at the command's depth: 3,000 passes, 5,000 fails.
 - One proposal, `default.patch`, was applied to a copy of the project and the whole project built there. `Trial.lean` and `trial.txt` are requests written as today, on that copy.
 - The lemma alone is asked in the phases and not in the times.
+- The review of the pull request found that the table's steps were those of `#logic_neg_find`, which tries more for the inputs than `#logic_neg_show`. All requests were traced again with both. `measure.py tables` now checks that the steps of `#logic_neg_show` end as the whole command does.
