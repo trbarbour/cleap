@@ -1,0 +1,257 @@
+stores,what is done,desk,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+lists,"300 openings of number 0, and a page of the last",reserving,0,16.06,15.44,30.270
+lists,"300 openings of number 0, and a page of the last",CA25I,0,21.50,21.30,59.174
+compressed,"one opening, many answers passed",sharing,0,221.79,221.40,680.487
+compressed,"one opening, many answers passed",reserving,0,225.26,224.98,680.487
+compressed,"one opening, many answers passed",CA25I,0,296.13,296.14,718.021
+compressed,"one opening, 5,000 pages of 1",sharing,0,377.70,377.86,946.979
+compressed,"one opening, 5,000 pages of 1",reserving,0,221.32,221.18,946.979
+compressed,"one opening, 5,000 pages of 1",CA25I,0,340.68,339.83,2205.687
+compressed,"ten openings, all kept",sharing,0,2638.38,2640.71,6122.298
+compressed,"ten openings, all kept",reserving,0,2411.09,2412.69,6122.300
+compressed,"ten openings, all kept",CA25I,0,3492.53,3492.87,6222.310
+compressed,"ten openings, each closed",sharing,0,1915.33,1917.09,6121.621
+compressed,"ten openings, each closed",reserving,0,2775.40,2780.40,6121.622
+compressed,"ten openings, each closed",CA25I,0,1837.04,1839.43,6221.589
+compressed,one opening,sharing,0,217.29,209.61,612.330
+compressed,one opening,reserving,0,210.69,210.32,612.330
+compressed,one opening,CA25I,0,169.68,169.32,622.320
+lists,"one opening, many answers passed",sharing,0,1303.20,1303.62,533.570
+lists,"one opening, many answers passed",reserving,0,1701.17,1703.80,533.570
+lists,"one opening, many answers passed",CA25I,0,1687.01,1689.49,571.150
+lists,"one opening, 5,000 pages of 1",sharing,0,535.90,536.20,909.093
+lists,"one opening, 5,000 pages of 1",reserving,0,353.38,353.24,909.093
+lists,"one opening, 5,000 pages of 1",CA25I,0,514.78,514.98,2167.932
+lists,"ten openings, all kept",sharing,0,4059.79,4063.37,5779.811
+lists,"ten openings, all kept",reserving,0,3685.52,3679.64,5779.812
+lists,"ten openings, all kept",CA25I,0,4374.11,4313.30,5879.824
+lists,"ten openings, each closed",sharing,0,2906.06,2903.81,5779.134
+lists,"ten openings, each closed",reserving,0,2863.96,2870.01,5779.135
+lists,"ten openings, each closed",CA25I,0,3039.40,3040.78,5879.103
+lists,one opening,sharing,0,308.46,308.50,578.081
+lists,one opening,reserving,0,315.28,315.63,578.081
+lists,one opening,CA25I,0,294.85,294.60,588.072
+lists,one opening,CA25I,1,326.98,326.75,588.072
+lists,one opening,reserving,1,348.11,348.08,578.081
+lists,one opening,sharing,1,243.50,242.75,578.081
+lists,"ten openings, each closed",CA25I,1,2961.93,2967.18,5879.103
+lists,"ten openings, each closed",reserving,1,3026.32,3029.51,5779.135
+lists,"ten openings, each closed",sharing,1,3404.94,3399.49,5779.134
+lists,"ten openings, all kept",CA25I,1,4388.40,4390.21,5879.824
+lists,"ten openings, all kept",reserving,1,3039.07,3038.33,5779.812
+lists,"ten openings, all kept",sharing,1,3514.63,3516.71,5779.811
+lists,"one opening, 5,000 pages of 1",CA25I,1,515.08,514.47,2167.932
+lists,"one opening, 5,000 pages of 1",reserving,1,324.23,323.83,909.093
+lists,"one opening, 5,000 pages of 1",sharing,1,455.97,453.23,909.093
+lists,"one opening, many answers passed",CA25I,1,1238.35,1232.16,571.150
+lists,"one opening, many answers passed",reserving,1,1240.54,1240.16,533.570
+lists,"one opening, many answers passed",sharing,1,1471.43,1473.41,533.570
+compressed,one opening,CA25I,1,195.36,195.42,622.320
+compressed,one opening,reserving,1,189.81,189.46,612.330
+compressed,one opening,sharing,1,296.72,296.98,612.330
+compressed,"ten openings, each closed",CA25I,1,2068.17,2070.91,6221.589
+compressed,"ten openings, each closed",reserving,1,1573.65,1576.55,6121.622
+compressed,"ten openings, each closed",sharing,1,1899.16,1901.06,6121.621
+compressed,"ten openings, all kept",CA25I,1,2722.58,2725.36,6222.310
+compressed,"ten openings, all kept",reserving,1,2704.45,2709.35,6122.300
+compressed,"ten openings, all kept",sharing,1,2733.11,2736.12,6122.298
+compressed,"one opening, 5,000 pages of 1",CA25I,1,350.13,350.53,2205.687
+compressed,"one opening, 5,000 pages of 1",reserving,1,289.30,289.39,946.979
+compressed,"one opening, 5,000 pages of 1",sharing,1,292.15,292.06,946.979
+compressed,"one opening, many answers passed",CA25I,1,236.10,236.03,718.021
+compressed,"one opening, many answers passed",reserving,1,268.55,268.73,680.487
+compressed,"one opening, many answers passed",sharing,1,224.58,224.47,680.487
+lists,"300 openings of number 0, and a page of the last",CA25I,1,19.82,19.42,59.174
+lists,"300 openings of number 0, and a page of the last",reserving,1,13.77,13.50,30.270
+lists,"300 openings of number 0, and a page of the last",reserving,2,13.56,12.91,30.270
+lists,"300 openings of number 0, and a page of the last",CA25I,2,19.66,19.19,59.174
+compressed,"one opening, many answers passed",sharing,2,234.09,234.25,680.487
+compressed,"one opening, many answers passed",reserving,2,224.60,224.90,680.487
+compressed,"one opening, many answers passed",CA25I,2,245.13,244.58,718.021
+compressed,"one opening, 5,000 pages of 1",sharing,2,327.73,327.48,946.979
+compressed,"one opening, 5,000 pages of 1",reserving,2,266.23,266.24,946.979
+compressed,"one opening, 5,000 pages of 1",CA25I,2,311.63,312.12,2205.687
+compressed,"ten openings, all kept",sharing,2,2167.97,2172.03,6122.298
+compressed,"ten openings, all kept",reserving,2,2580.20,2583.26,6122.300
+compressed,"ten openings, all kept",CA25I,2,2287.82,2292.11,6222.310
+compressed,"ten openings, each closed",sharing,2,1689.06,1690.89,6121.621
+compressed,"ten openings, each closed",reserving,2,1764.38,1765.91,6121.622
+compressed,"ten openings, each closed",CA25I,2,1678.02,1679.97,6221.589
+compressed,one opening,sharing,2,170.50,170.42,612.330
+compressed,one opening,reserving,2,211.98,211.61,612.330
+compressed,one opening,CA25I,2,234.32,234.22,622.320
+lists,"one opening, many answers passed",sharing,2,1127.60,1128.63,533.570
+lists,"one opening, many answers passed",reserving,2,1299.32,1301.12,533.570
+lists,"one opening, many answers passed",CA25I,2,1380.75,1382.29,571.150
+lists,"one opening, 5,000 pages of 1",sharing,2,401.64,401.74,909.093
+lists,"one opening, 5,000 pages of 1",reserving,2,442.57,442.49,909.093
+lists,"one opening, 5,000 pages of 1",CA25I,2,461.94,461.69,2167.932
+lists,"ten openings, all kept",sharing,2,3407.15,3411.28,5779.811
+lists,"ten openings, all kept",reserving,2,3336.72,3342.86,5779.812
+lists,"ten openings, all kept",CA25I,2,2963.14,2968.33,5879.824
+lists,"ten openings, each closed",sharing,2,3786.91,3791.34,5779.134
+lists,"ten openings, each closed",reserving,2,2917.18,2919.95,5779.135
+lists,"ten openings, each closed",CA25I,2,2588.57,2592.16,5879.103
+lists,one opening,sharing,2,312.73,311.96,578.081
+lists,one opening,reserving,2,315.74,315.72,578.081
+lists,one opening,CA25I,2,286.18,286.14,588.072
+lists,one opening,CA25I,3,262.59,262.19,588.072
+lists,one opening,reserving,3,308.78,308.94,578.081
+lists,one opening,sharing,3,309.87,309.68,578.081
+lists,"ten openings, each closed",CA25I,3,2787.07,2791.04,5879.103
+lists,"ten openings, each closed",reserving,3,3119.26,3125.12,5779.135
+lists,"ten openings, each closed",sharing,3,2493.94,2498.27,5779.134
+lists,"ten openings, all kept",CA25I,3,3338.25,3344.26,5879.824
+lists,"ten openings, all kept",reserving,3,2858.34,2861.82,5779.812
+lists,"ten openings, all kept",sharing,3,3274.50,3278.69,5779.811
+lists,"one opening, 5,000 pages of 1",CA25I,3,474.46,474.52,2167.932
+lists,"one opening, 5,000 pages of 1",reserving,3,424.27,423.67,909.093
+lists,"one opening, 5,000 pages of 1",sharing,3,381.09,380.88,909.093
+lists,"one opening, many answers passed",CA25I,3,1213.71,1215.52,571.150
+lists,"one opening, many answers passed",reserving,3,1304.06,1303.67,533.570
+lists,"one opening, many answers passed",sharing,3,1288.72,1289.85,533.570
+compressed,one opening,CA25I,3,199.76,199.13,622.320
+compressed,one opening,reserving,3,197.05,196.90,612.330
+compressed,one opening,sharing,3,208.24,208.06,612.330
+compressed,"ten openings, each closed",CA25I,3,1508.07,1509.69,6221.589
+compressed,"ten openings, each closed",reserving,3,1699.35,1701.36,6121.622
+compressed,"ten openings, each closed",sharing,3,1564.94,1566.69,6121.621
+compressed,"ten openings, all kept",CA25I,3,2484.88,2487.87,6222.310
+compressed,"ten openings, all kept",reserving,3,2246.21,2247.58,6122.300
+compressed,"ten openings, all kept",sharing,3,2399.22,2402.98,6122.298
+compressed,"one opening, 5,000 pages of 1",CA25I,3,346.21,346.56,2205.687
+compressed,"one opening, 5,000 pages of 1",reserving,3,225.82,225.94,946.979
+compressed,"one opening, 5,000 pages of 1",sharing,3,272.02,272.30,946.979
+compressed,"one opening, many answers passed",CA25I,3,199.63,199.16,718.021
+compressed,"one opening, many answers passed",reserving,3,184.38,184.19,680.487
+compressed,"one opening, many answers passed",sharing,3,253.46,253.24,680.487
+lists,"300 openings of number 0, and a page of the last",CA25I,3,19.01,18.68,59.174
+lists,"300 openings of number 0, and a page of the last",reserving,3,13.48,13.30,30.270
+lists,"300 openings of number 0, and a page of the last",reserving,4,18.05,17.92,30.270
+lists,"300 openings of number 0, and a page of the last",CA25I,4,23.02,22.56,59.174
+compressed,"one opening, many answers passed",sharing,4,226.53,226.46,680.487
+compressed,"one opening, many answers passed",reserving,4,228.78,227.73,680.487
+compressed,"one opening, many answers passed",CA25I,4,276.59,276.27,718.021
+compressed,"one opening, 5,000 pages of 1",sharing,4,314.71,314.87,946.979
+compressed,"one opening, 5,000 pages of 1",reserving,4,249.06,249.20,946.979
+compressed,"one opening, 5,000 pages of 1",CA25I,4,323.60,322.90,2205.687
+compressed,"ten openings, all kept",sharing,4,2440.47,2443.49,6122.298
+compressed,"ten openings, all kept",reserving,4,2374.12,2376.24,6122.300
+compressed,"ten openings, all kept",CA25I,4,2343.44,2344.75,6222.310
+compressed,"ten openings, each closed",sharing,4,1609.21,1610.68,6121.621
+compressed,"ten openings, each closed",reserving,4,2118.07,2120.51,6121.622
+compressed,"ten openings, each closed",CA25I,4,1882.28,1881.51,6221.589
+compressed,one opening,sharing,4,186.33,186.49,612.330
+compressed,one opening,reserving,4,191.71,191.75,612.330
+compressed,one opening,CA25I,4,199.81,199.59,622.320
+lists,"one opening, many answers passed",sharing,4,1063.81,1065.39,533.570
+lists,"one opening, many answers passed",reserving,4,1177.20,1178.43,533.570
+lists,"one opening, many answers passed",CA25I,4,1221.64,1223.08,571.150
+lists,"one opening, 5,000 pages of 1",sharing,4,396.59,396.88,909.093
+lists,"one opening, 5,000 pages of 1",reserving,4,342.44,342.75,909.093
+lists,"one opening, 5,000 pages of 1",CA25I,4,433.97,434.19,2167.932
+lists,"ten openings, all kept",sharing,4,2940.62,2941.89,5779.811
+lists,"ten openings, all kept",reserving,4,3469.94,3475.34,5779.812
+lists,"ten openings, all kept",CA25I,4,3418.53,3424.84,5879.824
+lists,"ten openings, each closed",sharing,4,2999.99,3006.18,5779.134
+lists,"ten openings, each closed",reserving,4,3027.23,3031.19,5779.135
+lists,"ten openings, each closed",CA25I,4,2778.41,2781.37,5879.103
+lists,one opening,sharing,4,314.00,314.27,578.081
+lists,one opening,reserving,4,253.13,253.26,578.081
+lists,one opening,CA25I,4,311.83,312.22,588.072
+lists,one opening,CA25I,5,315.21,314.86,588.072
+lists,one opening,reserving,5,253.38,253.51,578.081
+lists,one opening,sharing,5,277.77,277.44,578.081
+lists,"ten openings, each closed",CA25I,5,2980.58,2985.81,5879.103
+lists,"ten openings, each closed",reserving,5,3006.78,3009.71,5779.135
+lists,"ten openings, each closed",sharing,5,2732.93,2736.21,5779.134
+lists,"ten openings, all kept",CA25I,5,3389.38,3395.20,5879.824
+lists,"ten openings, all kept",reserving,5,3289.59,3295.91,5779.812
+lists,"ten openings, all kept",sharing,5,3082.71,3077.70,5779.811
+lists,"one opening, 5,000 pages of 1",CA25I,5,477.71,478.07,2167.932
+lists,"one opening, 5,000 pages of 1",reserving,5,395.79,396.15,909.093
+lists,"one opening, 5,000 pages of 1",sharing,5,397.84,398.14,909.093
+lists,"one opening, many answers passed",CA25I,5,1369.61,1371.76,571.150
+lists,"one opening, many answers passed",reserving,5,1242.91,1243.06,533.570
+lists,"one opening, many answers passed",sharing,5,1292.59,1294.08,533.570
+compressed,one opening,CA25I,5,212.77,212.46,622.320
+compressed,one opening,reserving,5,238.75,238.56,612.330
+compressed,one opening,sharing,5,198.53,198.77,612.330
+compressed,"ten openings, each closed",CA25I,5,1637.43,1639.37,6221.589
+compressed,"ten openings, each closed",reserving,5,1938.36,1936.01,6121.622
+compressed,"ten openings, each closed",sharing,5,1582.06,1584.81,6121.621
+compressed,"ten openings, all kept",CA25I,5,2661.07,2664.51,6222.310
+compressed,"ten openings, all kept",reserving,5,2539.10,2542.94,6122.300
+compressed,"ten openings, all kept",sharing,5,2292.38,2296.17,6122.298
+compressed,"one opening, 5,000 pages of 1",CA25I,5,363.97,364.07,2205.687
+compressed,"one opening, 5,000 pages of 1",reserving,5,352.85,353.04,946.979
+compressed,"one opening, 5,000 pages of 1",sharing,5,250.15,250.51,946.979
+compressed,"one opening, many answers passed",CA25I,5,239.45,239.54,718.021
+compressed,"one opening, many answers passed",reserving,5,219.81,219.65,680.487
+compressed,"one opening, many answers passed",sharing,5,222.15,222.06,680.487
+lists,"300 openings of number 0, and a page of the last",CA25I,5,19.75,19.35,59.174
+lists,"300 openings of number 0, and a page of the last",reserving,5,13.36,13.11,30.270
+lists,"300 openings of number 0, and a page of the last",reserving,6,12.24,11.81,30.270
+lists,"300 openings of number 0, and a page of the last",CA25I,6,18.48,17.97,59.174
+compressed,"one opening, many answers passed",sharing,6,180.38,180.02,680.487
+compressed,"one opening, many answers passed",reserving,6,201.90,201.93,680.487
+compressed,"one opening, many answers passed",CA25I,6,241.81,241.53,718.021
+compressed,"one opening, 5,000 pages of 1",sharing,6,314.16,313.93,946.979
+compressed,"one opening, 5,000 pages of 1",reserving,6,217.41,217.37,946.979
+compressed,"one opening, 5,000 pages of 1",CA25I,6,287.67,287.10,2205.687
+compressed,"ten openings, all kept",sharing,6,2767.55,2771.68,6122.298
+compressed,"ten openings, all kept",reserving,6,2099.24,2103.44,6122.300
+compressed,"ten openings, all kept",CA25I,6,2492.52,2494.56,6222.310
+compressed,"ten openings, each closed",sharing,6,1700.38,1701.15,6121.621
+compressed,"ten openings, each closed",reserving,6,1550.14,1552.54,6121.622
+compressed,"ten openings, each closed",CA25I,6,1712.62,1714.53,6221.589
+compressed,one opening,sharing,6,205.53,203.16,612.330
+compressed,one opening,reserving,6,156.48,155.99,612.330
+compressed,one opening,CA25I,6,153.40,153.20,622.320
+lists,"one opening, many answers passed",sharing,6,1284.43,1285.71,533.570
+lists,"one opening, many answers passed",reserving,6,1317.88,1319.51,533.570
+lists,"one opening, many answers passed",CA25I,6,1348.26,1350.27,571.150
+lists,"one opening, 5,000 pages of 1",sharing,6,346.09,345.70,909.093
+lists,"one opening, 5,000 pages of 1",reserving,6,397.58,397.75,909.093
+lists,"one opening, 5,000 pages of 1",CA25I,6,414.63,414.84,2167.932
+lists,"ten openings, all kept",sharing,6,3355.54,3361.96,5779.811
+lists,"ten openings, all kept",reserving,6,3470.50,3476.88,5779.812
+lists,"ten openings, all kept",CA25I,6,3203.66,3194.52,5879.824
+lists,"ten openings, each closed",sharing,6,2855.55,2859.49,5779.134
+lists,"ten openings, each closed",reserving,6,2914.43,2917.53,5779.135
+lists,"ten openings, each closed",CA25I,6,2755.46,2760.00,5879.103
+lists,one opening,sharing,6,319.66,319.74,578.081
+lists,one opening,reserving,6,344.00,340.43,578.081
+lists,one opening,CA25I,6,335.46,335.32,588.072
+lists,one opening,CA25I,7,281.26,281.15,588.072
+lists,one opening,reserving,7,284.29,284.47,578.081
+lists,one opening,sharing,7,255.32,255.31,578.081
+lists,"ten openings, each closed",CA25I,7,2546.28,2550.91,5879.103
+lists,"ten openings, each closed",reserving,7,2642.99,2644.66,5779.135
+lists,"ten openings, each closed",sharing,7,2889.51,2891.87,5779.134
+lists,"ten openings, all kept",CA25I,7,3698.13,3702.01,5879.824
+lists,"ten openings, all kept",reserving,7,3302.07,3306.35,5779.812
+lists,"ten openings, all kept",sharing,7,3169.51,3175.87,5779.811
+lists,"one opening, 5,000 pages of 1",CA25I,7,478.03,478.50,2167.932
+lists,"one opening, 5,000 pages of 1",reserving,7,325.93,326.21,909.093
+lists,"one opening, 5,000 pages of 1",sharing,7,378.30,378.85,909.093
+lists,"one opening, many answers passed",CA25I,7,1350.95,1353.31,571.150
+lists,"one opening, many answers passed",reserving,7,1234.13,1235.81,533.570
+lists,"one opening, many answers passed",sharing,7,1301.17,1303.00,533.570
+compressed,one opening,CA25I,7,179.71,179.46,622.320
+compressed,one opening,reserving,7,196.06,195.87,612.330
+compressed,one opening,sharing,7,218.60,218.32,612.330
+compressed,"ten openings, each closed",CA25I,7,1964.22,1954.70,6221.589
+compressed,"ten openings, each closed",reserving,7,1855.28,1858.25,6121.622
+compressed,"ten openings, each closed",sharing,7,1615.47,1617.08,6121.621
+compressed,"ten openings, all kept",CA25I,7,2383.48,2387.03,6222.310
+compressed,"ten openings, all kept",reserving,7,2414.71,2414.09,6122.300
+compressed,"ten openings, all kept",sharing,7,2322.40,2326.45,6122.298
+compressed,"one opening, 5,000 pages of 1",CA25I,7,340.77,340.90,2205.687
+compressed,"one opening, 5,000 pages of 1",reserving,7,265.73,265.78,946.979
+compressed,"one opening, 5,000 pages of 1",sharing,7,210.37,210.18,946.979
+compressed,"one opening, many answers passed",CA25I,7,196.36,196.27,718.021
+compressed,"one opening, many answers passed",reserving,7,219.36,219.38,680.487
+compressed,"one opening, many answers passed",sharing,7,225.97,225.50,680.487
+lists,"300 openings of number 0, and a page of the last",CA25I,7,19.74,19.58,59.174
+lists,"300 openings of number 0, and a page of the last",reserving,7,15.65,14.96,30.270
