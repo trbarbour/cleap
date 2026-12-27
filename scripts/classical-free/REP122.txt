@@ -1,0 +1,6 @@
+# Step REP122 (doc/TASK-LEAN-AFTER-1147.md): four runs or more with one value, do nine tests decide.
+Cleap/Bridge/REP122Runs.lean
+Cleap/Bridge/REP122Tiles.lean
+Cleap/Bridge/REP122Weigh.lean
+Cleap/Tests/REP122Runs.lean
+Cleap/Tests/REP122Small.lean
