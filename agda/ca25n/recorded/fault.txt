@@ -1,0 +1,4 @@
+the comparisons are given back before each call: 207 requests differ, 0 of them in the answers, first 'ai 10 4 0 5 3 d2:9' prints 'apart 0 0\nno-looks 0 4\nno-looks 0 4\n'; expected 'apart 0 0\nno-compares 0 0\nno-compares 0 0\n'
+everything is given back before each call: 221 requests differ, 0 of them in the answers, first 'ai 10 4 0 5 3 d2:9' prints 'apart 0 0\napart 0 0\napart 0 0\n'; expected 'apart 0 0\nno-compares 0 0\nno-compares 0 0\n'
+the limit for one test is forgotten: 804 requests differ, 0 of them in the answers, first 'gi 10 4 0 5 1 d2:9' prints 'apart 0 0\n'; expected 'no-looks 10 4\n'
+each search gets one unit of fuel too little: 3937 requests differ, 3937 of them in the answers, first 'ft 0 0 0 5 1 d2:9' prints '2,2:6:00 2,1:5:010 2,0:5:110 1,2:5:001 1,1:4:0101 1,0:4:1101 0,2:5:011 0,1:4:0111 0,0:4:1111 exhausted\n'; expected '2,2:7:00 2,1:6:010 2,0:6:110 1,2:6:001 1,1:5:0101 1,0:5:1101 0,2:6:011 0,1:5:0111 0,0:5:1111 exhausted\n'
