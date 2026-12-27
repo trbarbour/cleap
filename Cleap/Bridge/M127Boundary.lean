@@ -1,5 +1,4 @@
 import Cleap.Meta.Atomic
-library_module bridge
 
 /-!
 # Cleap.Bridge.M127Boundary: a caller that goes on after an interruption (step M127, an experiment)

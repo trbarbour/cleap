@@ -23,7 +23,7 @@ def print : CommandElabM (UInt64 × UInt64) := do
   let env ← getEnv
   let e ← exported
   let decls := (e.decls.qsort Name.lt).map fun n => match env.find? n with
-    | some c => mixHash n.hash (mixHash c.type.hash ((c.value? (allowOpaque := true)).elim 0 (·.hash)))
+    | some c => mixHash n.hash (mixHash c.type.hash ((Cleap.Meta.valueOrProof? c).elim 0 (·.hash)))
     | none => n.hash
   return (hash (decls, e.entries.map (·.2)), hash ((← get).ngen.idx, (← get).nextMacroScope))
 
