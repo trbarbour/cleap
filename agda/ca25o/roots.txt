@@ -1,0 +1,3 @@
+clients/CA25O/Client.agda
+clients/CA25O/Controls.agda
+clients/CA25O/Delay.agda
