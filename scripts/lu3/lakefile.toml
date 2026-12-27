@@ -1,0 +1,19 @@
+# Step LU3: the questions of the desk that need a query of their own, and the clock of step LU4. Outside the build.
+name = "LU3Desk"
+defaultTargets = ["Clock", "Repeat"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Clock"
+srcDir = "../lu4"
+
+[[lean_lib]]
+name = "Repeat"

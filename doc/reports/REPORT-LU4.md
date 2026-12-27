@@ -57,7 +57,7 @@ Of the 299, **200 were answered directly** and 99 went to the table: 49 ask for 
 | a requested value of 3,000 | no, 1.2 s | no, 0.5 s |
 | a requested value of 10,000 | fails | fails |
 
-**A public input may now have any size.** My first version counted an input's successors like `#logic_neg_show`, and took 1.6 s to give up on the unused 10^30. The command now takes a number as it is written, with a proof that it is the request's (`Reading`, on the lemmas of steps M74 and M91).
+**Where the search is asked, a public input may now have any size.** A query with choices goes to the table, which still fails at 10^30. My first version counted an input's successors like `#logic_neg_show`, and took 1.6 s to give up on the unused 10^30. The command now takes a number as it is written, with a proof that it is the request's (`Reading`, on the lemmas of steps M74 and M91).
 
 The last row isn't the command's: writing `Request.value … (.ofNat 10000)` already fails, since Lean proves there that the value is total by counting it.
 
