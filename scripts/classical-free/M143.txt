@@ -1,0 +1,4 @@
+# Step M143 (doc/TASK-LEAN-AFTER-1147.md): requested values of sums by the rows of step M56, a private variant that no command uses.
+Cleap/Bridge/M143Flat.lean
+Cleap/Bridge/M143Sums.lean
+Cleap/Tests/M143Tests.lean
