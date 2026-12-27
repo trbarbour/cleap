@@ -16,7 +16,7 @@ search. `Cleap/Bridge/M92Stages.lean` says how long the numbers get at each stag
 * `seek_excl`, `seekValue_excl`, `seek_result`: what the answers say of the original term, for all limits.
 
 **A refused table ends its half**, as in step M76. A refused sum of the rounds is left out, as in step M83. Neither says anything about the rows.
-**Nothing here is trusted**, and no rule, table or command reads this module.
+**Nothing here is trusted.** Of the commands only `#logic_neg_find` runs it (step LU4).
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)

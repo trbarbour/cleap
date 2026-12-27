@@ -5,7 +5,7 @@ import Cleap.Bridge.NegSettled
 # Cleap.Bridge.M91Read: where a found point reads the public inputs (step M91, a study)
 
 doc/TASK-LEAN-AFTER-811.md M91; doc/reports/REPORT-M91.md. Step M50A checks found numbers in binary, and step M74 gives that check the client's inputs as numbers. The search before it, the test that the
-input is total, and the rules still count each input's successors. **No rule, table or command reads this module.**
+input is total, and the rules still count each input's successors. **No rule or table reads this module.** `#logic_neg_find` uses `ix` and `numIx_eq` (step LU4).
 
 * `ix`, `numIx_eq`: **every search reads the inputs through the one function `numIx ρ`**, and with known numbers it is a lookup.
 * `leastFrom`, `found?`: the first search of the command for any result, with its two readings as arguments: one for the search and one for the check. `leastOf_eq`: the command's.

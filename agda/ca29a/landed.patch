@@ -1,0 +1,195 @@
+diff --git a/clients/CA11H/Linked.agda b/clients/CA11H/Linked.agda
+index 7431af1..ea365d2 100644
+--- a/clients/CA11H/Linked.agda
++++ b/clients/CA11H/Linked.agda
+@@ -11,6 +11,7 @@ open import Kics.Supplies using (sides; within; below-left)
+ open import Kics.Examples using (upToᴱ; +ᴱ; _+ᴸ_)
+ open import Kics.Types
+ open import Link.Places
++open import Link.Spine using (Spine; ε⁺; _▹⁺_; call-of)
+ open import Link.Read using (Envᴸ)
+ open import Link.Translate
+ open import Link.Correct using (closed-correct)
+@@ -71,28 +72,15 @@ private
+   given : (t b c : Nat) → Args ∅ Three
+   given t b c = ε ▹ numᴱ t ▹ numᴱ b ▹ numᴱ c
+ 
+-  -- The study has rules for calls with one and with two arguments. This is the one for three
+-  -- numerals, at the places that the generator would take.
+-  three-numbers : (t b c : Nat) (s : Supply) → Tr* ∅ Three (given t b c) (λ _ → ((tt , numᴸ t) , numᴸ b) , numᴸ c) (below s)
+-  three-numbers t b c s = in* all
+-    (_▹ᵗ_ {apart = third} (_▹ᵗ_ {apart = second} (_▹ᵗ_ {apart = λ i ()} εᵗ (numᵗ t (left s))) (numᵗ b (left (right s)))) (numᵗ c (left (right (right s)))))
+-    where
+-    all : ((nowhere ∪ below (left s)) ∪ below (left (right s))) ∪ below (left (right (right s))) ⊆ below s
+-    all i (inl (inl (inr p))) = below-left s p
+-    all i (inl (inr p))       = within (false ∷ true ∷ []) s i p
+-    all i (inr p)             = within (false ∷ true ∷ true ∷ []) s i p
+-    second : Apart (nowhere ∪ below (left s)) (below (left (right s)))
+-    second i (inr p) q = sides [] (false ∷ []) s i p q
+-    third : Apart ((nowhere ∪ below (left s)) ∪ below (left (right s))) (below (left (right (right s))))
+-    third i (inl (inr p)) q = sides [] (false ∷ true ∷ []) s i p q
+-    third i (inr p)       q = sides [] (false ∷ []) (right s) i p q
++  numbers : (t b c : Nat) {s : Supply} → Spine ∅ s Three (given t b c) (λ _ → ((tt , numᴸ t) , numᴸ b) , numᴸ c)
++  numbers t b c = ε⁺ ▹⁺ numᵗ t _ ▹⁺ numᵗ b _ ▹⁺ numᵗ c _
+ 
+ source-of : Query → (t b c : Nat) → Exp ∅ (nat ⊗ nat)
+ source-of q t b c = call (definition q) (given t b c)
+ 
+ translated : (q : Query) (t b c : Nat) → Translates {∅} {nat ⊗ nat} (source-of q t b c) (program q t b c)
+-translated tied  t b c s = call⁺ s (three-numbers t b c (right s)) (changeᵗ (left s))
+-translated loose t b c s = call⁺ s (three-numbers t b c (right s)) (redrawnᵗ (left s))
++translated tied  t b c s = call-of s (numbers t b c) changeᵗ
++translated loose t b c s = call-of s (numbers t b c) redrawnᵗ
+ 
+ translation-of : (q : Query) (t b c : Nat) → Translation {nat ⊗ nat} (source-of q t b c) (tree q t b c)
+ translation-of q t b c = closed-correct (program q t b c) (translated q t b c [])
+diff --git a/clients/CA21O/Source.agda b/clients/CA21O/Source.agda
+index acf986f..4a0b75a 100644
+--- a/clients/CA21O/Source.agda
++++ b/clients/CA21O/Source.agda
+@@ -8,10 +8,10 @@ module CA21O.Source where
+ 
+ open import Kics.Base
+ open import Kics.Runtime
+-open import Kics.Supplies using (sides; within; below-left)
+ open import Kics.Examples using (upToᴱ; +ᴱ)
+ open import Kics.Types using (Pairᴸ; observePair)
+ open import Link.Places
++open import Link.Spine using (Spine; ε⁺; _▹⁺_; call-of)
+ open import Link.Translate
+ open import Link.Correct using (closed-correct)
+ open import Link.Derive using (derive; Certificates)
+@@ -36,20 +36,8 @@ private
+   given : (t b c : Nat) → Args ∅ Three
+   given t b c = ε ▹ numᴱ t ▹ numᴱ b ▹ numᴱ c
+ 
+-  -- Three numerals at the places that the generator would take. CA11H's own is private.
+-  three-numbers : (t b c : Nat) (s : Supply) → Tr* ∅ Three (given t b c) (λ _ → ((tt , numᴸ t) , numᴸ b) , numᴸ c) (below s)
+-  three-numbers t b c s = in* all
+-    (_▹ᵗ_ {apart = third} (_▹ᵗ_ {apart = second} (_▹ᵗ_ {apart = λ i ()} εᵗ (numᵗ t (left s))) (numᵗ b (left (right s)))) (numᵗ c (left (right (right s)))))
+-    where
+-    all : ((nowhere ∪ below (left s)) ∪ below (left (right s))) ∪ below (left (right (right s))) ⊆ below s
+-    all i (inl (inl (inr p))) = below-left s p
+-    all i (inl (inr p))       = within (false ∷ true ∷ []) s i p
+-    all i (inr p)             = within (false ∷ true ∷ true ∷ []) s i p
+-    second : Apart (nowhere ∪ below (left s)) (below (left (right s)))
+-    second i (inr p) q = sides [] (false ∷ []) s i p q
+-    third : Apart ((nowhere ∪ below (left s)) ∪ below (left (right s))) (below (left (right (right s))))
+-    third i (inl (inr p)) q = sides [] (false ∷ true ∷ []) s i p q
+-    third i (inr p)       q = sides [] (false ∷ []) (right s) i p q
++  numbers : (t b c : Nat) {s : Supply} → Spine ∅ s Three (given t b c) (λ _ → ((tt , numᴸ t) , numᴸ b) , numᴸ c)
++  numbers t b c = ε⁺ ▹⁺ numᵗ t _ ▹⁺ numᵗ b _ ▹⁺ numᵗ c _
+ 
+ -- The call of the generated term with a target and two bounds
+ source-of : (t b c : Nat) → Exp ∅ (nat ⊗ nat)
+@@ -59,7 +47,7 @@ program : (t b c : Nat) → Supply → Pairᴸ
+ program t b c s = withFeeᴸ (left s) (numᴸ t) (numᴸ b) (numᴸ c)
+ 
+ translated : (t b c : Nat) → Translates {∅} {nat ⊗ nat} (source-of t b c) (program t b c)
+-translated t b c s = call⁺ s (three-numbers t b c (right s)) (withFeeᵗ (left s))
++translated t b c s = call-of s (numbers t b c) withFeeᵗ
+ 
+ -- `tree-of` is what CA18B searches.
+ translation-of : (t b c : Nat) → Translation {nat ⊗ nat} (source-of t b c) (tree-of t b c)
+diff --git a/clients/CA23N/Query.agda b/clients/CA23N/Query.agda
+index f9b55b8..9cad421 100644
+--- a/clients/CA23N/Query.agda
++++ b/clients/CA23N/Query.agda
+@@ -9,11 +9,11 @@ module CA23N.Query where
+ open import Kics.Base
+ open import Kics.Source
+ open import Kics.Runtime
+-open import Kics.Supplies using (sides; within; below-left)
+ open import Kics.Examples
+ open import Kics.Types using (Pairᴸ; observePair)
+ open import Link.Certify
+ open import Link.Places
++open import Link.Spine using (Spine; ε⁺; _▹⁺_; call-of)
+ open import Link.Translate
+ open import Link.Correct using (closed-correct)
+ open import Link.Derive using (derive)
+@@ -45,20 +45,8 @@ private
+   given : (t b c : Nat) → Args ∅ Three
+   given t b c = ε ▹ numᴱ t ▹ numᴱ b ▹ numᴱ c
+ 
+-  -- Three numerals at the places that the generator would take, as in CA21O, where it is private
+-  three-numbers : (t b c : Nat) (s : Supply) → Tr* ∅ Three (given t b c) (λ _ → ((tt , numᴸ t) , numᴸ b) , numᴸ c) (below s)
+-  three-numbers t b c s = in* all
+-    (_▹ᵗ_ {apart = third} (_▹ᵗ_ {apart = second} (_▹ᵗ_ {apart = λ i ()} εᵗ (numᵗ t (left s))) (numᵗ b (left (right s)))) (numᵗ c (left (right (right s)))))
+-    where
+-    all : ((nowhere ∪ below (left s)) ∪ below (left (right s))) ∪ below (left (right (right s))) ⊆ below s
+-    all i (inl (inl (inr p))) = below-left s p
+-    all i (inl (inr p))       = within (false ∷ true ∷ []) s i p
+-    all i (inr p)             = within (false ∷ true ∷ true ∷ []) s i p
+-    second : Apart (nowhere ∪ below (left s)) (below (left (right s)))
+-    second i (inr p) q = sides [] (false ∷ []) s i p q
+-    third : Apart ((nowhere ∪ below (left s)) ∪ below (left (right s))) (below (left (right (right s))))
+-    third i (inl (inr p)) q = sides [] (false ∷ true ∷ []) s i p q
+-    third i (inr p)       q = sides [] (false ∷ []) (right s) i p q
++  numbers : (t b c : Nat) {s : Supply} → Spine ∅ s Three (given t b c) (λ _ → ((tt , numᴸ t) , numᴸ b) , numᴸ c)
++  numbers t b c = ε⁺ ▹⁺ numᵗ t _ ▹⁺ numᵗ b _ ▹⁺ numᵗ c _
+ 
+ -- The call of the generated term with a target and two bounds
+ source-of : (t b c : Nat) → Exp ∅ (nat ⊗ nat)
+@@ -72,7 +60,7 @@ tree-of     t b c = observePair (program t b c [])
+ turned-tree t b c = observePair (turnedᴸ (left []) (numᴸ t) (numᴸ b) (numᴸ c))
+ 
+ translated : (t b c : Nat) → Translates {∅} {nat ⊗ nat} (source-of t b c) (program t b c)
+-translated t b c s = call⁺ s (three-numbers t b c (right s)) (addingᵗ (left s))
++translated t b c s = call-of s (numbers t b c) addingᵗ
+ 
+ result turned-result : (t b c fuel : Nat) → Outcome (Nat × Nat)
+ result        t b c fuel = search fuel [] (tree-of t b c)
+diff --git a/clients/CA26L/Query.agda b/clients/CA26L/Query.agda
+index c1aa0b0..ab6d3a7 100644
+--- a/clients/CA26L/Query.agda
++++ b/clients/CA26L/Query.agda
+@@ -8,11 +8,11 @@ module CA26L.Query where
+ open import Kics.Base
+ open import Kics.Source
+ open import Kics.Runtime
+-open import Kics.Supplies using (sides; within; below-left)
+ open import Kics.Examples
+ open import Kics.Types using (Natᴸ; Pairᴸ; observePair)
+ open import Link.Certify
+ open import Link.Places
++open import Link.Spine using (Spine; ε⁺; _▹⁺_; call-of)
+ open import Link.Translate
+ open import Link.Correct using (closed-correct)
+ open import Link.Derive using (derive; Certificates)
+@@ -65,20 +65,8 @@ private
+   given : (t b c : Nat) → Args ∅ Three
+   given t b c = ε ▹ numᴱ t ▹ numᴱ b ▹ numᴱ c
+ 
+-  -- Three numerals at the places that the generator would take, as in CA21O, where it is private
+-  three-numbers : (t b c : Nat) (s : Supply) → Tr* ∅ Three (given t b c) (λ _ → ((tt , numᴸ t) , numᴸ b) , numᴸ c) (below s)
+-  three-numbers t b c s = in* all
+-    (_▹ᵗ_ {apart = third} (_▹ᵗ_ {apart = second} (_▹ᵗ_ {apart = λ i ()} εᵗ (numᵗ t (left s))) (numᵗ b (left (right s)))) (numᵗ c (left (right (right s)))))
+-    where
+-    all : ((nowhere ∪ below (left s)) ∪ below (left (right s))) ∪ below (left (right (right s))) ⊆ below s
+-    all i (inl (inl (inr p))) = below-left s p
+-    all i (inl (inr p))       = within (false ∷ true ∷ []) s i p
+-    all i (inr p)             = within (false ∷ true ∷ true ∷ []) s i p
+-    second : Apart (nowhere ∪ below (left s)) (below (left (right s)))
+-    second i (inr p) q = sides [] (false ∷ []) s i p q
+-    third : Apart ((nowhere ∪ below (left s)) ∪ below (left (right s))) (below (left (right (right s))))
+-    third i (inl (inr p)) q = sides [] (false ∷ true ∷ []) s i p q
+-    third i (inr p)       q = sides [] (false ∷ []) (right s) i p q
++  numbers : (t b c : Nat) {s : Supply} → Spine ∅ s Three (given t b c) (λ _ → ((tt , numᴸ t) , numᴸ b) , numᴸ c)
++  numbers t b c = ε⁺ ▹⁺ numᵗ t _ ▹⁺ numᵗ b _ ▹⁺ numᵗ c _
+ 
+   definition : Form → Exp Three (nat ⊗ nat)
+   definition small-first   = offerᴱ
+@@ -101,9 +89,9 @@ tree-of : Form → (t b c : Nat) → Tree (Nat × Nat)
+ tree-of q t b c = observePair (program q t b c [])
+ 
+ translated : (q : Form) (t b c : Nat) → Translates {∅} {nat ⊗ nat} (source-of q t b c) (program q t b c)
+-translated small-first   t b c s = call⁺ s (three-numbers t b c (right s)) (offerᵗ (left s))
+-translated large-first   t b c s = call⁺ s (three-numbers t b c (right s)) (turnedᵗ (left s))
+-translated bindings-only t b c s = call⁺ s (three-numbers t b c (right s)) (swappedᵗ (left s))
++translated small-first   t b c s = call-of s (numbers t b c) offerᵗ
++translated large-first   t b c s = call-of s (numbers t b c) turnedᵗ
++translated bindings-only t b c s = call-of s (numbers t b c) swappedᵗ
+ 
+ result : Form → (t b c fuel : Nat) → Outcome (Nat × Nat)
+ result q t b c fuel = search fuel [] (tree-of q t b c)

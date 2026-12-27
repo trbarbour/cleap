@@ -42,6 +42,36 @@ Look past the messages about generated declarations. Find the following phrases 
 
 The last examples deliberately give the search zero nodes. A budget cut can appear alongside a checked answer. That combination is expected. [The tutorial](TUTORIAL.md) explains why and shows how to change the question.
 
+## Ask about the query itself
+
+The commands above ask the example's **table**, the list of proof rules that its author allowed. `#logic_neg_find` asks about the **query**. It is the quicker first question: a search over whole numbers looks for a result or for guards that can't hold together, and Lean's kernel checks what it found, the numbers included. You need a checkout that has the file [NegFind.lean](../Cleap/Bridge/NegFind.lean).
+
+```sh
+lake build Cleap.Bridge.NegFind
+cat > /tmp/Find.lean <<'LEAN'
+import Cleap.Bridge.M2Client
+import Cleap.Bridge.NegFind
+open Cleap.Bridge.NegTable Cleap.Bridge.M2Client
+
+#logic_neg_find between.replyAny at13 full
+#logic_neg_find between.replyAny at31 full
+#logic_neg_find between.replyAny (Request.any (between.input 1 1000000)) full
+LEAN
+lake env lean /tmp/Find.lean
+```
+
+The second message names the two guards that conflict:
+
+```text
+no result at this input, since these can't hold together:
+  guard 1: 3 ≤ y
+  guard 2: y ≤ 1
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+```
+
+- Where the search isn't made for a request, the message begins with **asked the query's table**, gives the reason, and then shows what `#logic_neg_show` says. Queries with choices are the usual case.
+- The command declares no theorem and adds nothing to the table. [The tutorial](TUTORIAL.md#ask-the-query-in-place-of-its-table) has a query whose table can't answer although the query has no result.
+
 ## If something goes wrong
 
 - **Missing module or object file.** Run the targeted build first. Check that it succeeded and that you used `lake env lean` from the same checkout.

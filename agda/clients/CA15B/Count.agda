@@ -62,9 +62,15 @@ tally p (x ∷ xs) = if (p x) (tally p xs) (suc (tally p xs))
 count : (n : Nat) → (Bits n → Bool) → Partial n → Nat
 count n p σ = tally p (fill n σ)
 
+-- The smaller power is computed once and added to itself (CA28G). As twice^ k + twice^ k it would be two calls, and
+-- 2^k additions. The two sides are equal by computation, so proofs may use either.
+private
+  double : Nat → Nat
+  double n = n + n
+
 twice^ : Nat → Nat
 twice^ zero    = 1
-twice^ (suc k) = twice^ k + twice^ k
+twice^ (suc k) = double (twice^ k)
 
 private
   +-assoc : (a b c : Nat) → (a + b) + c ≡ a + (b + c)

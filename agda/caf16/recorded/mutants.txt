@@ -1,0 +1,17 @@
+Each fault was put into a disposable copy of ends.py, and `rules` ran there.
+
+a job copied into a second attempt counts again: exit 1, 1 failed, first: a retry: copied jobs take no machine, both runs of the failed one do
+a run again is compared: exit 1, 1 failed, first: a retry: not in the comparison
+an unfinished run is compared: exit 1, 1 failed, first: an incomplete run: not in the comparison
+a cancelled run is compared as failed: exit 1, 1 failed, first: a cancelled job: not in the comparison, but its machine time counts
+waiting for other jobs counts as waiting for a machine: exit 2, rules stopped: no verdict: run 1: the path doesn't add up
+the path follows the first job that ended: exit 1, 4 failed, first: a run: the path, whose parts add up
+the verdict on the roots doesn't wait for them: exit 1, 5 failed, first: the needs are the workflow's
+the whole run starts at the first job's machine: exit 2, rules stopped: no verdict: run 1: the path doesn't add up
+runs of any size are alike: exit 1, 1 failed, first: like sizes: only what has a neighbour
+a line through the mean slope: exit 1, 1 failed, first: a line: one outlier doesn't bend it
+any change counts as a landing: exit 1, 1 failed, first: the same files twice: the landing that main merged, no other change
+the queue has one machine more: exit 1, 1 failed, first: the queue: two machines, first come first served
+a job waits for one of the jobs that it needs only: exit 1, rules stopped: KeyError: ('a', 'agda-roots (1)')
+setup is paid once for all jobs: exit 1, 3 failed, first: another number of jobs: the same work, one setup for each
+the jobs' own work is not shared out: exit 1, 3 failed, first: another number of jobs: the same work, one setup for each

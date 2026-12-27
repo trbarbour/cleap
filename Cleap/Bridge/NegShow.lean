@@ -425,8 +425,8 @@ def Record.text (ops : List String) : Record → String
   | .value r => valueText ops r
   | .any r => anyText ops r
 
-/-- Elaborate an answer and take it apart. -/
-def ask (e : Term) : TermElabM Asked := do
+/-- Elaborate an answer and take it apart. `cmd` is the command that a refusal names. -/
+def ask (e : Term) (cmd : Name := showCmd) : TermElabM Asked := do
   let a ← Term.withoutErrToSorry do
     let a ← Term.elabTerm e none
     Term.synthesizeSyntheticMVarsNoPostponing
@@ -435,12 +435,12 @@ def ask (e : Term) : TermElabM Asked := do
   let ty := (← instantiateMVars (← inferType a)).headBeta
   let isValue := ty.isAppOf ``Answer
   unless isValue || ty.isAppOf ``AnyAnswer do
-    throwError m!"{showCmd}: `{a}` is not an answer (`Cleap.Bridge.NegTable.Answer` or `Cleap.Bridge.NegTable.AnyAnswer`): {ty}"
+    throwError m!"{cmd}: `{a}` is not an answer (`Cleap.Bridge.NegTable.Answer` or `Cleap.Bridge.NegTable.AnyAnswer`): {ty}"
   let args := ty.getAppArgs
   return { answer := a, isValue, type := ty, query := args[4]!, table := args[5]!, request := args[6]! }
 
-/-- **The message for an answer**, read by reduction and confirmed by the kernel: from the answer itself, or from a settled one with the proof that it is the same. -/
-def Asked.text (asked : Asked) (settled : Option (Expr × Expr)) : MetaM String := do
+/-- **What the table replies**, read by reduction and confirmed by the kernel: from the answer itself, or from a settled one with the proof that it is the same. -/
+def Asked.record (asked : Asked) (settled : Option (Expr × Expr)) : MetaM Record := do
   let isValue := asked.isValue
   -- The one way in which this fails is an answer over another library than the command's.
   let own ← try asked.shown catch _ => throwError m!"{showCmd}: the table's roots do not reduce"
@@ -460,16 +460,20 @@ def Asked.text (asked : Asked) (settled : Option (Expr × Expr)) : MetaM String 
     let some b := (from? readDepth (← reduced (← whnf asked.type).getAppArgs[1]!) : Option Ty) | unread
     let some r := (from? readDepth lit : Option (AnyReply b)) | unread
     return (lit, .any r)
-  let ops ← operandNames asked.type.getAppArgs
   let (lit, r) ← read (← coreOf shown)
   -- Evidence that can't be found, for whatever reason, leaves the whole record.
   if let some w ← if r.looks then tryCatchRuntimeEx (seek asked) fun _ => pure none else pure (some (.fractions [])) then
-    if (← confirms (← about (← evidenceClaim asked shown lit w))) matches .ok _ then return r.text ops
+    if (← confirms (← about (← evidenceClaim asked shown lit w))) matches .ok _ then return r
   -- A rule is left out, or the evidence isn't accepted: the whole record says which.
   let (lit, r) ← read shown
   match ← confirms (← about (← wholeClaim shown lit)) with
-  | .ok _ => return r.text ops
+  | .ok _ => return r
   | .error x => throwError m!"{showCmd}: the kernel does not confirm the reply read by reduction: {x}"
+
+/-- The message for an answer. -/
+def Asked.text (asked : Asked) (settled : Option (Expr × Expr)) : MetaM String := do
+  let r ← asked.record settled
+  return r.text (← operandNames asked.type.getAppArgs)
 
 /-- What the command shows. An answer that can't be settled, for whatever reason, is read with its test. -/
 def answerText (e : Term) : TermElabM String := do
