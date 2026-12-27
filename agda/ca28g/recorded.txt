@@ -1,0 +1,37 @@
+compared with Python's powers: 238 requests, exponents to 4096 with power-of and to 16 with twice^; 5 malformed requests refused
+calls in the compiled program, by GHC's own counting
+request | calls of power-of | calls of twice^
+o 0 | 1 | 0
+o 1 | 2 | 0
+o 8 | 9 | 0
+o 16 | 17 | 0
+t 0 | 0 | 1
+t 1 | 0 | 3
+t 8 | 0 | 511
+t 16 | 0 | 131071
+o 64 | 65 | 0
+o 4096 | 4097 | 0
+c 16 | 17 | 0
+d 16 | 0 | 131071
+c 64 | 65 | 0
+e 64 | 2 | 0
+f 64 | 0 | 3
+z 64 | 0 | 0
+the Haskell code that Agda generates, without the numbers of the names and most of the coercions
+CA27F.Union: 1 recursive call
+  d_power'45'of :: Integer -> Integer
+  d_power'45'of v0
+    = case v0 of
+        0 -> (1 :: Integer)
+        _ -> let v1 = subInt (v0) ((1 :: Integer)) in
+             (du_double (d_power'45'of (v1)))
+CA15B.Count: 2 recursive calls
+  d_twice'94' :: Integer -> Integer
+  d_twice'94' v0
+    = case v0 of
+        0 -> (1 :: Integer)
+        _ -> let v1 = subInt (v0) ((1 :: Integer)) in
+             coe
+               (coe
+                  addInt (d_twice'94' (v1))
+                  (d_twice'94' (v1)))
