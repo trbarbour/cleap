@@ -16,3 +16,18 @@ Source: `doc/TASK-AGDA-CA19.md`, CA19B, and "Common acceptance". Report `doc/rep
 | Refute padding by a free bit | `Controls.not-padded` | `PaddedRow`; the script |
 | Refute charging the maximum depth in advance | `Controls.not-deepest` | `DepthInAdvance`; the script |
 | Identify the induction needed for a second conditional | Carried out: `Exact.exact-plan`, by induction on the plan; `any-tree` | `nested-by-fuel`, `other-key-found`; the random plans |
+
+## Later: one link for each later place of a key (27 December)
+
+Tim adopted what step CA26E had proposed: the solver isn't told any more of every pair of positions with one key, but of one link for each later position (`doc/reports/REPORT-CA26E.md`).
+
+| Requirement | Met by | Verified by |
+| --- | --- | --- |
+| One condition at most for each position | `Told.told` is CA19A's `added` | `CA19A.Compile.number`: conditions and price together are the number of positions |
+| The meaning stays | `told-right` is CA19A's `added-test`; its type is unchanged | `solved-models`, `fixed-word` and all later theorems, unchanged |
+| Modules that rely on how `told` reduces | Two arguments written out in `CA22I.Exact` | All modules that reach `Told` are accepted |
+| The comparison with the earlier conditions stays | They are in `CA26E.Pairs`, with their proof | `CA26E.Exact.same-models`, `same-rows`; `CA20B.Controls.conditions`; both `SameConditions` files |
+
+**CA19A's conditions, and not CA26E's own.** Both have one condition for each position that costs nothing. CA19A's were there already, with their proof, so shared code gets no second version of the same thing. They differ only for a repeated key that was decided before: CA19A links the later positions to the first, and CA26E tells each one the bit. In a run of CA26E's timed cases the two can't be told apart.
+
+`later-term`, `later` and `first` stay in `Told`, because controls of CA19B and CA23G use them.

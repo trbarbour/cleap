@@ -48,7 +48,7 @@ exact-plan : (p : Plan A) (f : Nat) (δ : Decisions) → search f δ (tree p) �
 | For the conditional draw, the completions of its paths in order are the table of both keys | `table` |
 | Two open, different keys and results that are all 7: fuel 1 gives `7` and a cut, and more gives `7 7 7` | `Controls.early-alone`, `all-three` |
 
-**What the solver is told of the keys.** CA15A's solver sees positions and guards but no keys. A position with a decided key gets a constant, and two positions with one key get an equality. In the conditional draw this matters if `y` is `x` or was decided before. Without it the solver would offer `0` and `1` for a second draw of `x`, where only `1` is possible (`solver-alone`). CA19A studies this translation for its own sake. The short version here is private and doesn't depend on it.
+**What the solver is told of the keys.** CA15A's solver sees positions and guards but no keys. The first position of a decided key gets a constant, and each later position with that key a link to the first one. Until 27 December 2026 every two positions with one key got an equality. In the conditional draw this matters if `y` is `x` or was decided before. Without it the solver would offer `0` and `1` for a second draw of `x`, where only `1` is possible (`solver-alone`). CA19A studies this translation for its own sake. Since 27 December its conditions are the ones used here.
 
 **Where the induction needs care.** At a split on an open key with fuel left, both sides go on with one unit less and one more decision, so the statement must hold for all fuels and decisions. With no fuel left the search returns a cut at once. The store's account must then find a branch that stops, and it does because every plan has a branch that can be entered, whatever was decided (`entered-some`). At a split on a decided key, all branches of the other side must vanish, also as stopped ones (`lost`).
 
@@ -93,7 +93,7 @@ In each of the 90 cases Agda also counts two completions for the early path. Tha
 
 **Wrong accounts.** Seven were refused: the free bit, the greatest depth as everybody's price, stopping only for successful words, stopping against a decision, a second key that is always another one, one charge for all conditionals of a path, and the late branch first.
 
-**Wrong definitions.** On a copy, six changes were each refused by a general proof: the store not told of repeated keys, or of decided keys, a conditional that costs nothing, a forgotten bit of a conditional, a route against a decision, and a price without the route.
+**Wrong definitions.** On a copy, six changes were each refused by a general proof: the store not told of keys, or of decided keys, a conditional that costs nothing, a forgotten bit of a conditional, a route against a decision, and a price without the route.
 
 ## 6. Trust and limits
 

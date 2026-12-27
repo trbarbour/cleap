@@ -1,0 +1,30 @@
+processors 4, load before 5.77
+milliseconds for 20 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+keys, request, conditions | time | allocated | live
+one key, r, before | 213.80 (211.56 to 223.68) | 1031714632 | 799992
+one key, r, now | 10.54 (10.30 to 11.12) | 28390264 | 85560
+one key, e, before | 4.00 (3.76 to 4.69) | 914728 | 53576
+one key, e, now | 4.15 (3.71 to 4.67) | 914728 | 53576
+one key, decided before, r, before | 217.99 (213.35 to 226.23) | 1017459632 | 779304
+one key, decided before, r, now | 9.93 (9.79 to 10.88) | 26528224 | 82704
+one key, decided before, e, before | 4.08 (3.73 to 4.46) | 950888 | 53576
+one key, decided before, e, now | 4.03 (3.78 to 4.48) | 950888 | 53576
+one key, first and last place differ, r, before | 217.42 (215.02 to 226.89) | 1027776336 | 799416
+one key, first and last place differ, r, now | 9.51 (8.74 to 9.55) | 23226528 | 83152
+one key, first and last place differ, e, before | 4.17 (3.95 to 5.44) | 1043536 | 53576
+one key, first and last place differ, e, now | 4.30 (3.92 to 4.92) | 1043536 | 53576
+8 keys in turns, r, before | 26.93 (25.78 to 29.15) | 111660392 | 166224
+8 keys in turns, r, now | 11.14 (10.54 to 11.65) | 30311064 | 87040
+8 keys in turns, e, before | 4.27 (3.92 to 6.04) | 1157768 | 53576
+8 keys in turns, e, now | 4.37 (4.03 to 6.74) | 1157768 | 53576
+all keys different, r, before | 12.94 (12.27 to 13.59) | 9193960 | 53576
+all keys different, r, now | 12.65 (12.41 to 13.49) | 7096040 | 53576
+all keys different, e, before | 7.77 (7.52 to 8.31) | 2725208 | 53576
+all keys different, e, now | 8.04 (7.83 to 8.86) | 2725208 | 53576
+one key too expensive, then one key, r, before | 221.50 (219.28 to 225.60) | 1019983480 | 774176
+one key too expensive, then one key, r, now | 13.52 (13.15 to 14.17) | 29052072 | 85488
+one key too expensive, then one key, e, before | 8.40 (8.01 to 12.23) | 3369440 | 53576
+one key too expensive, then one key, e, now | 8.37 (8.08 to 9.60) | 3369440 | 53576
+nothing, -, before | 3.50 (3.18 to 3.59) | 109152 | 53576
+nothing, -, now | 3.63 (3.37 to 3.76) | 109152 | 53576
