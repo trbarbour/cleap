@@ -1,0 +1,764 @@
+case,engine,round,milliseconds
+nothing,-,0,3.837068999928306
+the 64 names behind 64 bits,c,0,13.473856000018714
+"8 blocks: one name, 64 bits shared, answers wanted: 8",o,0,84.47922699997434
+the 64 names behind 64 bits,w,0,40.953239999907964
+"4 names, 0 bits shared",d,0,4.142813000044043
+"64 names, 64 bits shared",k,0,10.896374000139986
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",l,0,45.133557000099245
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",l,0,15.066764000039257
+the 64 names behind 64 bits,p,0,6.964074000052278
+"the empty name, 64 times",d,0,4.454243999816754
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",o,0,14.884789000007004
+"one name of 65 bits, 64 times",p,0,6.767721999949572
+"32 decisions and one block: 32 other names, 0 bits shared",l,0,7.9978620001384115
+"8 names, 64 bits shared",k,0,5.611778999991657
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",o,0,44.291056000020035
+"64 names, 0 bits shared",d,0,6.56346300002042
+"the empty name, 64 times",k,0,4.313827000032688
+"8 blocks: one name, 64 bits shared, answers wanted: 1",r,0,22.81820999996853
+"16 names, 0 bits shared",k,0,4.067742999950497
+"32 decisions and one block: all decided names, 0 bits shared",o,0,8.893653000086488
+"16 names, 64 bits shared",d,0,8.660684000005858
+"8 blocks: one name, 0 bits shared, answers wanted: 1",l,0,15.045515000110754
+"32 decisions and one block: the newest decided name, 0 bits shared",l,0,4.486219000000347
+"2 names, 64 bits shared",k,0,4.317920999937996
+"the empty name, 64 times",p,0,5.317346000083489
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",r,0,94.19915700004822
+"8 names, 0 bits shared",k,0,4.14314599993304
+"one name of 65 bits, 64 times",k,0,10.110285000109798
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",r,0,15.50114599990593
+"8 blocks: one name, 0 bits shared, answers wanted: 8",l,0,43.04911899998842
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",l,0,38.094273000069734
+"32 decisions and one block: all decided names, 64 bits shared",o,0,36.739798000098745
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",o,0,13.638103999937812
+"the empty name, 64 times",v,0,5.6200249998710206
+"6 names, 64 bits shared",d,0,5.402292999860947
+"8 blocks: one name, 0 bits shared, answers wanted: 8",o,0,43.35079099996619
+"8 blocks: one name, 64 bits shared, answers wanted: 8",l,0,83.43579500001397
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",l,0,13.464260000091599
+"8 blocks: one name, 0 bits shared, answers wanted: 1",r,0,14.916948000063712
+"32 decisions and one block: the newest decided name, 64 bits shared",o,0,5.940486999861605
+"6 names, 0 bits shared",c,0,3.9449920000151906
+"2 names, 0 bits shared",c,0,3.8701989999481157
+"8 names, 0 bits shared",d,0,3.834925000091971
+"32 decisions and one block: 32 other names, 64 bits shared",o,0,56.12363700015521
+"2 names, 0 bits shared",k,0,4.026568999961455
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",r,0,45.031682999933764
+the 64 names behind 64 bits,v,0,13.362085999915507
+"32 decisions and one block: the newest decided name, 0 bits shared",o,0,4.309135999847058
+"4 names, 64 bits shared",k,0,4.510059000040201
+"64 names, 0 bits shared",k,0,5.042022999987239
+"one name of 65 bits, 64 times",v,0,11.761524999883477
+"2 names, 64 bits shared",d,0,4.1970409999976255
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",l,0,210.62554099989939
+"32 decisions and one block: 32 other names, 0 bits shared",r,0,8.09054000001197
+"4 names, 0 bits shared",c,0,4.273004999959085
+"32 decisions and one block: all decided names, 0 bits shared",r,0,8.587278000049992
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",l,0,104.86792899996544
+"16 names, 0 bits shared",d,0,4.422371000146086
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",l,0,33.13945400009288
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",o,0,37.64197400005287
+"64 names, 64 bits shared",c,0,13.807014000121853
+"8 names, 64 bits shared",c,0,6.021760000066934
+"32 decisions and one block: the newest decided name, 64 bits shared",l,0,6.067992999987837
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",o,0,33.9186090000112
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",r,0,32.217494000178704
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",o,0,27.66545800000131
+"16 names, 64 bits shared",c,0,7.5670500000342145
+"6 names, 0 bits shared",k,0,4.317311000022528
+"2 names, 64 bits shared",c,0,4.852540999991106
+"64 names, 64 bits shared",d,0,42.52125899984094
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",o,0,217.9063370001586
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",r,0,25.18497699998079
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",r,0,150.25799600016398
+"32 decisions and one block: all decided names, 0 bits shared",l,0,9.168934999934208
+the 64 names behind 64 bits,k,0,11.687034999795287
+"16 names, 0 bits shared",c,0,4.693732000077944
+"32 decisions and one block: 32 other names, 64 bits shared",r,0,37.461093999809236
+"one name of 65 bits, 64 times",w,0,13.014435000059166
+"2 names, 0 bits shared",d,0,4.0933750001386215
+"32 decisions and one block: the newest decided name, 0 bits shared",r,0,4.716172999906121
+"6 names, 64 bits shared",c,0,5.653472999938458
+"32 decisions and one block: all decided names, 64 bits shared",r,0,24.35929000012038
+"8 names, 0 bits shared",c,0,4.3820920000143815
+"one name of 65 bits, 64 times",c,0,12.232706000077087
+"the empty name, 64 times",c,0,5.9248249999654945
+"32 decisions and one block: all decided names, 64 bits shared",l,0,37.0465849998709
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",l,0,27.194764000114446
+"the empty name, 64 times",w,0,5.7875700001659425
+"4 names, 64 bits shared",c,0,5.115530000011859
+"8 blocks: one name, 0 bits shared, answers wanted: 1",o,0,15.731935999838242
+"6 names, 0 bits shared",d,0,4.94607099994937
+the 64 names behind 64 bits,d,0,42.58725299996513
+"16 names, 64 bits shared",k,0,7.048753999924884
+"64 names, 0 bits shared",c,0,5.933506000019406
+"8 blocks: one name, 64 bits shared, answers wanted: 8",r,0,90.58693200017842
+"8 blocks: one name, 64 bits shared, answers wanted: 1",l,0,25.206303999993906
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",o,0,106.37130400004935
+"8 blocks: one name, 0 bits shared, answers wanted: 8",r,0,43.88045900009274
+"8 blocks: one name, 64 bits shared, answers wanted: 1",o,0,24.26388400022006
+"8 names, 64 bits shared",d,0,6.711181000127908
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",r,0,32.006004000095345
+"32 decisions and one block: 32 other names, 64 bits shared",l,0,57.58331500010172
+"6 names, 64 bits shared",k,0,5.427310999948531
+"one name of 65 bits, 64 times",d,0,11.571021999998266
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",r,0,14.601991000063208
+"32 decisions and one block: 32 other names, 0 bits shared",o,0,8.225314000128492
+"4 names, 0 bits shared",k,0,3.9925670000684477
+"32 decisions and one block: the newest decided name, 64 bits shared",r,0,9.539627999856748
+"4 names, 64 bits shared",d,0,5.008537000094293
+"64 names, 0 bits shared",d,1,6.68355200014048
+"32 decisions and one block: 32 other names, 0 bits shared",r,1,7.412552999994659
+"32 decisions and one block: the newest decided name, 64 bits shared",r,1,9.2095130000871
+"8 blocks: one name, 64 bits shared, answers wanted: 8",o,1,89.00398099990525
+"6 names, 0 bits shared",d,1,5.2075280000281055
+"16 names, 64 bits shared",d,1,9.183232999930624
+"64 names, 0 bits shared",k,1,5.618647999881432
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",r,1,46.71370100004424
+"32 decisions and one block: all decided names, 64 bits shared",r,1,23.129970999889338
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",r,1,32.197234000022945
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",r,1,16.84870300005059
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",l,1,38.94799299996521
+the 64 names behind 64 bits,k,1,11.328488000117432
+"6 names, 64 bits shared",d,1,5.749650000097972
+"16 names, 0 bits shared",k,1,4.32904499984943
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",l,1,15.958228000044983
+"4 names, 0 bits shared",k,1,4.301648999899044
+the 64 names behind 64 bits,c,1,14.032739999947808
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",o,1,14.262455999869417
+"32 decisions and one block: the newest decided name, 0 bits shared",l,1,5.074638999985837
+"2 names, 0 bits shared",k,1,4.211689999920054
+"32 decisions and one block: 32 other names, 64 bits shared",r,1,36.94930000006025
+"64 names, 64 bits shared",c,1,13.634934000037902
+"8 names, 64 bits shared",d,1,6.112110000003668
+"32 decisions and one block: the newest decided name, 0 bits shared",r,1,4.645847000119829
+"16 names, 0 bits shared",c,1,4.445912999926804
+"the empty name, 64 times",v,1,5.727185999830908
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",l,1,103.64204400002563
+"2 names, 0 bits shared",d,1,4.106998999986899
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",r,1,30.765979999841875
+"8 blocks: one name, 0 bits shared, answers wanted: 8",r,1,44.68090199998187
+"2 names, 0 bits shared",c,1,4.081574999872828
+"8 blocks: one name, 64 bits shared, answers wanted: 8",r,1,86.93267099988589
+"8 names, 64 bits shared",k,1,5.959681999911481
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",r,1,13.769188999958715
+"32 decisions and one block: all decided names, 0 bits shared",o,1,9.380799999917144
+"8 blocks: one name, 0 bits shared, answers wanted: 1",o,1,14.92086799999015
+"8 names, 64 bits shared",c,1,6.248845999834884
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",l,1,13.90154699993218
+"32 decisions and one block: 32 other names, 64 bits shared",l,1,56.50239800002055
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",o,1,212.75040200021067
+"one name of 65 bits, 64 times",d,1,11.671678999846336
+"8 blocks: one name, 0 bits shared, answers wanted: 1",l,1,15.17482100007328
+"8 blocks: one name, 0 bits shared, answers wanted: 8",l,1,43.94603300011113
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",o,1,33.10350100014148
+"the empty name, 64 times",c,1,4.690231000040512
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",l,1,32.7066110000942
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",l,1,25.803985000038665
+"8 blocks: one name, 64 bits shared, answers wanted: 1",l,1,22.972912000113865
+the 64 names behind 64 bits,w,1,41.88207900006091
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",o,1,45.55183599995871
+"64 names, 64 bits shared",d,1,42.09510000009686
+"the empty name, 64 times",w,1,5.754933999924106
+"6 names, 0 bits shared",k,1,4.404252000085762
+"8 names, 0 bits shared",d,1,5.050049000146828
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",o,1,39.48095900000226
+"one name of 65 bits, 64 times",v,1,13.754873000152656
+"2 names, 64 bits shared",k,1,4.412962999822412
+"6 names, 0 bits shared",c,1,4.232397999885507
+"one name of 65 bits, 64 times",w,1,12.533007000001817
+"4 names, 64 bits shared",k,1,5.267273000072237
+the 64 names behind 64 bits,v,1,14.015293000056772
+"one name of 65 bits, 64 times",p,1,7.146868999825529
+"32 decisions and one block: the newest decided name, 64 bits shared",o,1,6.054564000123719
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",r,1,151.58726699996805
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",o,1,102.63354099993194
+"one name of 65 bits, 64 times",k,1,10.390670999868235
+"8 blocks: one name, 64 bits shared, answers wanted: 1",o,1,23.980651000101716
+"2 names, 64 bits shared",c,1,4.9357850000433245
+the 64 names behind 64 bits,p,1,7.4581650001164235
+"32 decisions and one block: all decided names, 0 bits shared",r,1,8.522162000190292
+"16 names, 64 bits shared",c,1,7.621431999950801
+"one name of 65 bits, 64 times",c,1,11.598693999985699
+"6 names, 64 bits shared",c,1,5.172845000060988
+"32 decisions and one block: all decided names, 0 bits shared",l,1,8.553310000024794
+"16 names, 64 bits shared",k,1,6.8265019999671495
+"32 decisions and one block: all decided names, 64 bits shared",o,1,36.178699000174674
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",r,1,26.0584640000161
+"32 decisions and one block: 32 other names, 64 bits shared",o,1,57.935114999963844
+"32 decisions and one block: the newest decided name, 0 bits shared",o,1,4.9983789999714645
+"4 names, 0 bits shared",d,1,4.048194999995758
+"32 decisions and one block: 32 other names, 0 bits shared",l,1,8.159960999819305
+nothing,-,1,3.8696560000062163
+"4 names, 64 bits shared",c,1,4.7607159999643045
+"6 names, 64 bits shared",k,1,5.138636000083352
+"8 blocks: one name, 0 bits shared, answers wanted: 1",r,1,14.996337999946263
+"32 decisions and one block: all decided names, 64 bits shared",l,1,35.9283149998646
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",l,1,213.9908760000253
+"16 names, 0 bits shared",d,1,4.517996000004132
+"64 names, 0 bits shared",c,1,5.612848000055237
+"32 decisions and one block: 32 other names, 0 bits shared",o,1,8.748025999921083
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",l,1,48.717069999838714
+"8 blocks: one name, 64 bits shared, answers wanted: 1",r,1,24.205290999816498
+"8 blocks: one name, 0 bits shared, answers wanted: 8",o,1,46.76288099994963
+"8 blocks: one name, 64 bits shared, answers wanted: 8",l,1,90.29523599997447
+the 64 names behind 64 bits,d,1,42.534447000207365
+"the empty name, 64 times",d,1,5.0809509998543945
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",o,1,26.485484999966502
+"64 names, 64 bits shared",k,1,11.627401999930953
+"the empty name, 64 times",k,1,5.004943000130879
+"4 names, 0 bits shared",c,1,4.054383000038797
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",r,1,97.21271400007936
+"2 names, 64 bits shared",d,1,5.655325000134326
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",o,1,15.66601699983039
+"8 names, 0 bits shared",c,1,4.388175000030969
+"32 decisions and one block: the newest decided name, 64 bits shared",l,1,6.112329000188765
+"8 names, 0 bits shared",k,1,4.1002350001235754
+"4 names, 64 bits shared",d,1,5.029612000043926
+"the empty name, 64 times",p,1,5.460167999899568
+nothing,-,2,4.6825029999126855
+"6 names, 0 bits shared",c,2,4.05832499995995
+"8 names, 0 bits shared",d,2,4.011452999975518
+"8 names, 0 bits shared",c,2,4.845820999889838
+"one name of 65 bits, 64 times",v,2,12.198548000014853
+"4 names, 64 bits shared",k,2,5.298834000086572
+"8 blocks: one name, 64 bits shared, answers wanted: 1",o,2,24.909891999868705
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",o,2,217.40879699996185
+"the empty name, 64 times",p,2,6.007031000081042
+"16 names, 64 bits shared",d,2,9.124977000055878
+"32 decisions and one block: the newest decided name, 0 bits shared",l,2,4.609880000089106
+"8 names, 64 bits shared",k,2,5.915724000033151
+"8 blocks: one name, 64 bits shared, answers wanted: 8",l,2,87.32963800002835
+"4 names, 0 bits shared",c,2,4.644442999961029
+"32 decisions and one block: 32 other names, 0 bits shared",l,2,8.559588000025542
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",r,2,25.712384000144084
+"2 names, 64 bits shared",d,2,4.581080999969345
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",o,2,14.256244000080187
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",r,2,31.77349499992488
+the 64 names behind 64 bits,d,2,43.349004999981844
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",l,2,47.2952580000765
+"one name of 65 bits, 64 times",w,2,12.921307999931742
+"8 blocks: one name, 0 bits shared, answers wanted: 8",r,2,45.710223000014594
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",l,2,14.346447999969314
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",o,2,46.555152000109956
+"64 names, 64 bits shared",c,2,14.214486999890141
+"8 blocks: one name, 64 bits shared, answers wanted: 1",l,2,25.281100000029255
+"4 names, 0 bits shared",k,2,4.69313400003557
+"32 decisions and one block: the newest decided name, 64 bits shared",l,2,6.370355999933963
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",l,2,35.23075499992956
+"the empty name, 64 times",v,2,5.92258500000753
+the 64 names behind 64 bits,k,2,11.51959200001329
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",r,2,14.374095999983183
+"8 blocks: one name, 0 bits shared, answers wanted: 1",o,2,15.949696000006952
+"32 decisions and one block: the newest decided name, 64 bits shared",o,2,7.137499000009484
+"8 blocks: one name, 0 bits shared, answers wanted: 8",l,2,45.27250399996774
+"4 names, 64 bits shared",c,2,5.399930999828939
+"16 names, 64 bits shared",k,2,7.108051999921372
+"8 names, 64 bits shared",d,2,6.552552999892214
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",r,2,98.53107200001432
+"32 decisions and one block: 32 other names, 0 bits shared",r,2,7.846848999861322
+"the empty name, 64 times",w,2,5.839401999992333
+"8 blocks: one name, 0 bits shared, answers wanted: 1",l,2,16.393986000139193
+"64 names, 0 bits shared",d,2,7.199614999990445
+"32 decisions and one block: all decided names, 0 bits shared",l,2,9.990657000116698
+"4 names, 64 bits shared",d,2,5.425041000080455
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",r,2,33.15705299996807
+"8 names, 64 bits shared",c,2,6.718810999927882
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",l,2,28.330588000017087
+"6 names, 64 bits shared",d,2,5.963939999901413
+"8 blocks: one name, 64 bits shared, answers wanted: 1",r,2,25.40400599991699
+"64 names, 64 bits shared",k,2,12.077190000127302
+"8 blocks: one name, 64 bits shared, answers wanted: 8",r,2,93.20400599995082
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",r,2,50.33248399990953
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",r,2,16.650818000016443
+"the empty name, 64 times",c,2,5.482485999891651
+"8 blocks: one name, 0 bits shared, answers wanted: 1",r,2,16.779311000163943
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",o,2,108.53874100007488
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",o,2,16.212709999990693
+"32 decisions and one block: all decided names, 64 bits shared",r,2,23.91388600017308
+"32 decisions and one block: 32 other names, 64 bits shared",l,2,59.11067300007744
+"6 names, 64 bits shared",c,2,6.248130000130914
+"one name of 65 bits, 64 times",p,2,7.286725000085426
+"8 blocks: one name, 0 bits shared, answers wanted: 8",o,2,44.88332999994782
+"32 decisions and one block: the newest decided name, 0 bits shared",r,2,5.72845600004257
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",l,2,17.317915999910838
+"64 names, 0 bits shared",k,2,5.679360999920391
+"16 names, 64 bits shared",c,2,9.05209500001547
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",o,2,26.415431000032186
+"one name of 65 bits, 64 times",d,2,12.33303000003616
+"32 decisions and one block: 32 other names, 64 bits shared",r,2,38.52951799990478
+"the empty name, 64 times",d,2,5.155735000016648
+the 64 names behind 64 bits,v,2,15.009363999979541
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",r,2,152.52486200006388
+"64 names, 64 bits shared",d,2,41.627386000072875
+"the empty name, 64 times",k,2,4.604633999861107
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",l,2,41.320261999999275
+"32 decisions and one block: 32 other names, 64 bits shared",o,2,57.86369899988131
+"32 decisions and one block: the newest decided name, 64 bits shared",r,2,9.52251399985471
+"32 decisions and one block: all decided names, 64 bits shared",l,2,36.79326199994648
+the 64 names behind 64 bits,c,2,14.083578000054331
+"32 decisions and one block: all decided names, 0 bits shared",o,2,9.108871000080399
+"one name of 65 bits, 64 times",c,2,12.535417999970377
+"4 names, 0 bits shared",d,2,4.232007999917187
+"2 names, 64 bits shared",c,2,4.624752000154331
+"6 names, 0 bits shared",d,2,4.303989999925761
+"one name of 65 bits, 64 times",k,2,10.703572000011263
+"8 names, 0 bits shared",k,2,4.359137999927043
+"32 decisions and one block: 32 other names, 0 bits shared",o,2,8.424504000004163
+"64 names, 0 bits shared",c,2,6.132260999947903
+"32 decisions and one block: all decided names, 0 bits shared",r,2,8.782879000136745
+"6 names, 64 bits shared",k,2,5.388429999811706
+"2 names, 64 bits shared",k,2,4.870181000114826
+"16 names, 0 bits shared",c,2,4.571808000036981
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",o,2,39.40650300000925
+"32 decisions and one block: all decided names, 64 bits shared",o,2,37.087209999981496
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",l,2,218.59810499995547
+the 64 names behind 64 bits,w,2,42.06823799995618
+the 64 names behind 64 bits,p,2,7.312942999988081
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",o,2,34.025228000018615
+"2 names, 0 bits shared",c,2,4.359654999916529
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",l,2,102.21658199998274
+"8 blocks: one name, 64 bits shared, answers wanted: 8",o,2,87.29926000000887
+"2 names, 0 bits shared",k,2,4.137803000048734
+"32 decisions and one block: the newest decided name, 0 bits shared",o,2,4.565617000025668
+"6 names, 0 bits shared",k,2,4.38944700022148
+"16 names, 0 bits shared",k,2,4.0892459999213315
+"2 names, 0 bits shared",d,2,3.916068000080486
+"16 names, 0 bits shared",d,2,4.8260539999773755
+"16 names, 64 bits shared",k,3,6.705300000021452
+"32 decisions and one block: the newest decided name, 0 bits shared",r,3,4.684657000098014
+"8 blocks: one name, 0 bits shared, answers wanted: 8",r,3,44.321567999986655
+"64 names, 0 bits shared",c,3,6.151996999960829
+"one name of 65 bits, 64 times",w,3,12.605059999941659
+"32 decisions and one block: the newest decided name, 0 bits shared",l,3,4.64597799987132
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",r,3,15.329976000202805
+"32 decisions and one block: all decided names, 0 bits shared",l,3,8.895593000033841
+"32 decisions and one block: 32 other names, 0 bits shared",l,3,8.290607000162709
+"6 names, 0 bits shared",d,3,4.000431999884313
+"32 decisions and one block: the newest decided name, 64 bits shared",o,3,6.1236190001636714
+"2 names, 0 bits shared",c,3,4.046708999794646
+"32 decisions and one block: the newest decided name, 64 bits shared",r,3,9.55102100010663
+"64 names, 64 bits shared",k,3,11.076676999891788
+"8 blocks: one name, 0 bits shared, answers wanted: 8",o,3,43.21288099981757
+"8 names, 64 bits shared",d,3,7.539598999983355
+"6 names, 64 bits shared",k,3,5.256596999970498
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",o,3,103.79993500009732
+"8 blocks: one name, 64 bits shared, answers wanted: 8",r,3,87.28888400014512
+"32 decisions and one block: all decided names, 64 bits shared",o,3,36.64528900003461
+"8 blocks: one name, 64 bits shared, answers wanted: 1",o,3,23.311856999953307
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",r,3,97.74025800015806
+the 64 names behind 64 bits,d,3,41.73178599990024
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",r,3,31.333515999904193
+"2 names, 64 bits shared",c,3,4.885088000037285
+"8 blocks: one name, 64 bits shared, answers wanted: 1",r,3,24.299250000012762
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",o,3,211.71163000008164
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",r,3,145.0765390000015
+"8 blocks: one name, 0 bits shared, answers wanted: 1",r,3,15.217025000083595
+the 64 names behind 64 bits,c,3,13.608280999960698
+"8 blocks: one name, 64 bits shared, answers wanted: 8",o,3,84.0703599999415
+"32 decisions and one block: 32 other names, 64 bits shared",r,3,36.14706500002285
+"2 names, 64 bits shared",d,3,4.673284999853422
+"32 decisions and one block: all decided names, 64 bits shared",l,3,36.533168999994814
+"4 names, 0 bits shared",d,3,4.364425999938248
+"the empty name, 64 times",d,3,4.383064999956332
+"4 names, 0 bits shared",k,3,4.035916000020734
+"64 names, 64 bits shared",c,3,13.717028999963077
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",r,3,24.516451999943456
+"32 decisions and one block: all decided names, 0 bits shared",o,3,8.789515999978903
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",r,3,13.41253400005371
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",l,3,211.01148999991892
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",l,3,13.833921000014016
+"64 names, 0 bits shared",d,3,6.751341000153843
+"one name of 65 bits, 64 times",v,3,12.008446999971056
+"16 names, 0 bits shared",k,3,3.9468820000365668
+"2 names, 0 bits shared",d,3,3.685907000090083
+"8 blocks: one name, 64 bits shared, answers wanted: 8",l,3,83.53894299989406
+"16 names, 64 bits shared",c,3,7.319602000052328
+"16 names, 0 bits shared",c,3,4.057654999996885
+"32 decisions and one block: all decided names, 64 bits shared",r,3,22.310578999849895
+"one name of 65 bits, 64 times",c,3,11.445108999851072
+"8 names, 64 bits shared",k,3,5.679334999967978
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",l,3,25.35939899985351
+"the empty name, 64 times",v,3,5.619292999881509
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",o,3,37.68431599996802
+"6 names, 64 bits shared",d,3,5.565035000017815
+"16 names, 64 bits shared",d,3,8.68526799990832
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",l,3,105.04059300001245
+"the empty name, 64 times",k,3,5.025345000149173
+"4 names, 64 bits shared",c,3,4.949699000007968
+"8 blocks: one name, 0 bits shared, answers wanted: 8",l,3,45.259736999923916
+"the empty name, 64 times",c,3,4.632446999949025
+the 64 names behind 64 bits,v,3,13.386657000182822
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",o,3,44.701916000121855
+"16 names, 0 bits shared",d,3,4.252511000004233
+"4 names, 64 bits shared",k,3,4.719619000070452
+"32 decisions and one block: all decided names, 0 bits shared",r,3,8.095801000081337
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",l,3,44.694095000068046
+"32 decisions and one block: 32 other names, 0 bits shared",o,3,8.069599000009475
+"8 names, 0 bits shared",c,3,3.9037960000314342
+"32 decisions and one block: the newest decided name, 0 bits shared",o,3,4.324520000182019
+"32 decisions and one block: the newest decided name, 64 bits shared",l,3,6.5954029998920305
+"6 names, 0 bits shared",k,3,4.000813999937236
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",l,3,33.54992899994613
+"8 blocks: one name, 0 bits shared, answers wanted: 1",l,3,15.54471300005389
+"2 names, 64 bits shared",k,3,4.720210999948904
+"6 names, 0 bits shared",c,3,4.273452000006728
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",l,3,15.41781500009165
+"64 names, 0 bits shared",k,3,5.407000000104745
+"32 decisions and one block: 32 other names, 64 bits shared",l,3,55.35451400010061
+"one name of 65 bits, 64 times",d,3,11.295414999949571
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",l,3,37.20433400008005
+nothing,-,3,3.797783999971216
+"8 names, 0 bits shared",d,3,4.20501400003559
+"6 names, 64 bits shared",c,3,5.407363000131227
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",o,3,13.725238999995781
+"4 names, 0 bits shared",c,3,4.114943999866227
+"2 names, 0 bits shared",k,3,3.9261689998966176
+"8 names, 0 bits shared",k,3,3.9936549999310955
+the 64 names behind 64 bits,k,3,11.103846999958478
+the 64 names behind 64 bits,p,3,6.819524999855275
+"32 decisions and one block: 32 other names, 0 bits shared",r,3,7.443325999929584
+"the empty name, 64 times",w,3,5.755158000056326
+the 64 names behind 64 bits,w,3,42.04087600010098
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",r,3,31.685344999914378
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",r,3,45.733991000133756
+"8 names, 64 bits shared",c,3,5.80257999990863
+"64 names, 64 bits shared",d,3,41.44886399990355
+"8 blocks: one name, 64 bits shared, answers wanted: 1",l,3,22.747187000049962
+"32 decisions and one block: 32 other names, 64 bits shared",o,3,55.727395999838336
+"one name of 65 bits, 64 times",k,3,10.483739999926911
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",o,3,26.64019299982101
+"one name of 65 bits, 64 times",p,3,7.04233600004045
+"8 blocks: one name, 0 bits shared, answers wanted: 1",o,3,15.230198000153905
+"4 names, 64 bits shared",d,3,5.771980999952575
+"the empty name, 64 times",p,3,5.6857229999423
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",o,3,32.57707399984611
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",o,3,15.950661000033506
+"16 names, 64 bits shared",k,4,7.272996000210696
+"the empty name, 64 times",d,4,4.5861300000069605
+"16 names, 0 bits shared",c,4,4.526744999793664
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",l,4,102.22261399985655
+the 64 names behind 64 bits,d,4,41.295999999874766
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",o,4,15.149281000049086
+"2 names, 64 bits shared",c,4,4.340478000131043
+"8 names, 0 bits shared",d,4,4.648890999987998
+"6 names, 0 bits shared",d,4,3.877601000112918
+"2 names, 0 bits shared",d,4,3.7797799998315895
+the 64 names behind 64 bits,p,4,6.733743000040704
+"8 blocks: one name, 0 bits shared, answers wanted: 8",o,4,42.85135800000717
+"the empty name, 64 times",c,4,4.849493000165239
+"6 names, 0 bits shared",c,4,4.36803399998098
+"8 names, 64 bits shared",c,4,5.7699479998518655
+"8 blocks: one name, 0 bits shared, answers wanted: 1",r,4,15.348474999882455
+"8 blocks: one name, 0 bits shared, answers wanted: 1",l,4,15.062901999954192
+"one name of 65 bits, 64 times",v,4,12.10073100014597
+"64 names, 64 bits shared",d,4,41.52654199992867
+"4 names, 64 bits shared",c,4,4.951302000108626
+"32 decisions and one block: all decided names, 64 bits shared",o,4,36.51433000004545
+"64 names, 64 bits shared",k,4,11.182813000004899
+"8 names, 64 bits shared",k,4,5.544826999994257
+"4 names, 0 bits shared",k,4,4.7357370001464005
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",o,4,37.566462000086176
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",r,4,24.62864900007844
+"64 names, 64 bits shared",c,4,13.384508999934042
+"6 names, 64 bits shared",k,4,5.260288000044966
+"4 names, 64 bits shared",k,4,4.771124000171767
+"the empty name, 64 times",p,4,5.390545999944152
+"8 blocks: one name, 64 bits shared, answers wanted: 8",r,4,84.81559899996682
+"one name of 65 bits, 64 times",w,4,11.985855000148149
+"32 decisions and one block: 32 other names, 64 bits shared",l,4,56.041408000055526
+"one name of 65 bits, 64 times",c,4,12.12705099987943
+the 64 names behind 64 bits,c,4,13.79850900002566
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",o,4,45.859461999953055
+"16 names, 64 bits shared",c,4,7.494965999967462
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",l,4,26.352086999850144
+"32 decisions and one block: 32 other names, 0 bits shared",r,4,7.594155000106184
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",r,4,15.39232200002516
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",r,4,93.67451899993284
+"32 decisions and one block: the newest decided name, 0 bits shared",o,4,4.725429000018266
+"32 decisions and one block: all decided names, 64 bits shared",l,4,35.51648699999532
+"2 names, 0 bits shared",k,4,3.9831990000038786
+"32 decisions and one block: all decided names, 0 bits shared",r,4,8.466816000009203
+"32 decisions and one block: all decided names, 0 bits shared",o,4,8.534743999916827
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",r,4,13.324354000133098
+the 64 names behind 64 bits,k,4,10.727647000067009
+"16 names, 64 bits shared",d,4,8.668844000112585
+"16 names, 0 bits shared",k,4,3.963501000043834
+"6 names, 64 bits shared",d,4,5.479853999986517
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",l,4,211.84518399991248
+"8 blocks: one name, 64 bits shared, answers wanted: 1",r,4,23.457927999970707
+"2 names, 64 bits shared",k,4,4.36723300003905
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",r,4,31.024813999920298
+"8 blocks: one name, 64 bits shared, answers wanted: 1",o,4,23.686327000177698
+"8 names, 0 bits shared",c,4,5.406059000051755
+"16 names, 0 bits shared",d,4,4.210510999882899
+"32 decisions and one block: the newest decided name, 64 bits shared",r,4,9.25702800009276
+"64 names, 0 bits shared",c,4,5.7552159998977
+"32 decisions and one block: 32 other names, 64 bits shared",r,4,35.628105999876425
+"4 names, 0 bits shared",d,4,4.076265000094281
+"32 decisions and one block: the newest decided name, 64 bits shared",o,4,5.973801999971329
+"8 names, 64 bits shared",d,4,5.949378999957844
+"the empty name, 64 times",v,4,5.429620999848339
+"64 names, 0 bits shared",d,4,6.434610000042085
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",l,4,37.21695800004454
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",r,4,146.2078960000781
+nothing,-,4,4.018294000161404
+"32 decisions and one block: all decided names, 0 bits shared",l,4,8.815091999849756
+"8 names, 0 bits shared",k,4,4.132969000011144
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",l,4,32.22064900000987
+"4 names, 0 bits shared",c,4,3.9059870000528463
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",o,4,33.3924039998692
+"32 decisions and one block: 32 other names, 0 bits shared",o,4,7.973337000066749
+the 64 names behind 64 bits,w,4,41.065570999990086
+"32 decisions and one block: the newest decided name, 0 bits shared",r,4,4.693570999961594
+"8 blocks: one name, 0 bits shared, answers wanted: 1",o,4,15.020278000065446
+"8 blocks: one name, 64 bits shared, answers wanted: 8",o,4,85.37790299988046
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",o,4,24.796024000124817
+"4 names, 64 bits shared",d,4,4.702953999867532
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",o,4,13.2938510000713
+the 64 names behind 64 bits,v,4,13.092554000195378
+"2 names, 64 bits shared",d,4,4.485953000084919
+"8 blocks: one name, 0 bits shared, answers wanted: 8",r,4,42.75078399996346
+"6 names, 0 bits shared",k,4,3.942090000009557
+"32 decisions and one block: all decided names, 64 bits shared",r,4,22.0171799999207
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",o,4,209.1969870000412
+"2 names, 0 bits shared",c,4,4.098818000102256
+"8 blocks: one name, 64 bits shared, answers wanted: 1",l,4,22.846766999919055
+"32 decisions and one block: 32 other names, 64 bits shared",o,4,55.70655299993632
+"32 decisions and one block: the newest decided name, 64 bits shared",l,4,5.72156500015808
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",r,4,44.479191999926115
+"8 blocks: one name, 0 bits shared, answers wanted: 8",l,4,43.54763499986802
+"8 blocks: one name, 64 bits shared, answers wanted: 8",l,4,83.86903600012374
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",o,4,99.59275500000331
+"the empty name, 64 times",k,4,4.6668929999214015
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",r,4,30.677962000027037
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",l,4,44.2075250000471
+"64 names, 0 bits shared",k,4,4.993970999976227
+"32 decisions and one block: the newest decided name, 0 bits shared",l,4,4.443553000101019
+"6 names, 64 bits shared",c,4,5.192070000020976
+"one name of 65 bits, 64 times",p,4,6.625583000186452
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",l,4,14.996244000030856
+"one name of 65 bits, 64 times",k,4,9.99322799998481
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",l,4,13.31425299986222
+"one name of 65 bits, 64 times",d,4,11.505019000196626
+"the empty name, 64 times",w,4,5.470222999974794
+"32 decisions and one block: 32 other names, 0 bits shared",l,4,8.164213000100062
+"32 decisions and one block: all decided names, 0 bits shared",o,5,8.857298999828345
+"16 names, 64 bits shared",d,5,8.998642000051404
+"8 blocks: one name, 64 bits shared, answers wanted: 1",o,5,23.30010300011054
+"one name of 65 bits, 64 times",p,5,6.829179000078511
+"32 decisions and one block: 32 other names, 64 bits shared",l,5,55.62556199993196
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",o,5,24.910379999937504
+"32 decisions and one block: all decided names, 64 bits shared",o,5,35.599698999931206
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",l,5,36.55296100009764
+"8 blocks: one name, 0 bits shared, answers wanted: 1",o,5,14.450440000018716
+"4 names, 0 bits shared",k,5,4.750065000052928
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",l,5,32.567341999993005
+"16 names, 64 bits shared",c,5,7.180999999945925
+"32 decisions and one block: the newest decided name, 64 bits shared",l,5,5.836298000076567
+"6 names, 0 bits shared",k,5,3.9400569999088475
+"2 names, 64 bits shared",d,5,4.436424999994415
+"16 names, 0 bits shared",d,5,3.8783330001024297
+"one name of 65 bits, 64 times",w,5,11.772352999969371
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",r,5,14.647127999978693
+"8 blocks: one name, 64 bits shared, answers wanted: 8",o,5,82.14584899997135
+the 64 names behind 64 bits,k,5,11.662529999966864
+"8 blocks: one name, 0 bits shared, answers wanted: 8",r,5,43.30957699994542
+"16 names, 0 bits shared",c,5,4.243828999960897
+"32 decisions and one block: 32 other names, 0 bits shared",o,5,8.368591000134984
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",r,5,92.83736900010808
+"2 names, 0 bits shared",c,5,3.898055000036038
+"8 names, 64 bits shared",k,5,5.453127000009772
+the 64 names behind 64 bits,v,5,12.905650999982754
+"64 names, 64 bits shared",d,5,40.67641400001776
+"4 names, 64 bits shared",d,5,4.666975000191087
+the 64 names behind 64 bits,c,5,12.958176999973148
+"32 decisions and one block: the newest decided name, 64 bits shared",r,5,8.726255000055971
+"8 names, 0 bits shared",k,5,3.9271309999548976
+"64 names, 0 bits shared",d,5,6.264605000069423
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",l,5,13.05302099990513
+"64 names, 0 bits shared",c,5,5.362091999813856
+"32 decisions and one block: 32 other names, 0 bits shared",l,5,7.944524999857094
+"2 names, 0 bits shared",k,5,3.818838999904983
+"32 decisions and one block: 32 other names, 0 bits shared",r,5,7.183159999840427
+"6 names, 64 bits shared",d,5,5.361704000051759
+"8 blocks: one name, 64 bits shared, answers wanted: 8",r,5,82.28161800002454
+"4 names, 64 bits shared",k,5,4.5755399999052315
+"8 blocks: one name, 0 bits shared, answers wanted: 1",l,5,14.034328999969148
+"the empty name, 64 times",c,5,4.428930999893055
+"the empty name, 64 times",v,5,5.372279000084745
+"6 names, 64 bits shared",c,5,5.109003999905326
+"8 blocks: one name, 0 bits shared, answers wanted: 8",o,5,42.0193580000614
+"8 names, 0 bits shared",d,5,4.1532750001351815
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",o,5,97.74399399998401
+"one name of 65 bits, 64 times",d,5,11.035157999913281
+"16 names, 0 bits shared",k,5,3.862722999883772
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",r,5,29.31008599989582
+"6 names, 64 bits shared",k,5,5.078077000007397
+"2 names, 64 bits shared",c,5,4.128995999963081
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",r,5,146.00426900005914
+"32 decisions and one block: all decided names, 0 bits shared",l,5,8.548049999944851
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",r,5,44.14019800015012
+"8 names, 0 bits shared",c,5,4.1312600001219835
+"32 decisions and one block: the newest decided name, 0 bits shared",l,5,4.1088509999553935
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",l,5,207.66447099981633
+"4 names, 0 bits shared",c,5,3.8702429999375454
+"32 decisions and one block: 32 other names, 64 bits shared",o,5,55.17689299995254
+"32 decisions and one block: the newest decided name, 0 bits shared",r,5,4.446032999794625
+"the empty name, 64 times",d,5,4.386609999983193
+"8 blocks: one name, 0 bits shared, answers wanted: 1",r,5,14.591403999929753
+"8 blocks: one name, 0 bits shared, answers wanted: 8",l,5,42.2878159999982
+"one name of 65 bits, 64 times",v,5,11.707367999861162
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",l,5,24.782578999975158
+nothing,-,5,3.6409710000953055
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",l,5,99.00323400006528
+"4 names, 64 bits shared",c,5,4.774891999886677
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",l,5,44.20463699989341
+"16 names, 64 bits shared",k,5,6.549421000045186
+"32 decisions and one block: all decided names, 0 bits shared",r,5,8.222844000101759
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",l,5,14.737064000200917
+"32 decisions and one block: all decided names, 64 bits shared",r,5,21.749093999915203
+"64 names, 64 bits shared",c,5,13.205851000066104
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",r,5,29.399488999843015
+"32 decisions and one block: 32 other names, 64 bits shared",r,5,35.36204900001394
+"6 names, 0 bits shared",d,5,4.304434999994555
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",o,5,14.587535999908141
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",r,5,12.775987000168243
+"32 decisions and one block: all decided names, 64 bits shared",l,5,35.34698099997513
+"8 blocks: one name, 64 bits shared, answers wanted: 8",l,5,81.69744199994966
+"8 names, 64 bits shared",d,5,6.095690999927683
+"32 decisions and one block: the newest decided name, 0 bits shared",o,5,4.217003999883673
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",r,5,24.190743999952247
+"32 decisions and one block: the newest decided name, 64 bits shared",o,5,5.9063150001748
+the 64 names behind 64 bits,w,5,41.478200000028664
+"2 names, 64 bits shared",k,5,4.311934000043038
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",o,5,45.17019800005073
+"8 blocks: one name, 64 bits shared, answers wanted: 1",r,5,22.883503000002747
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",o,5,13.586990000021615
+"4 names, 0 bits shared",d,5,3.9583190000485047
+"8 blocks: one name, 64 bits shared, answers wanted: 1",l,5,22.372116000042297
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",o,5,32.460920999938025
+"one name of 65 bits, 64 times",k,5,10.116785000036543
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",o,5,208.1076879999273
+"6 names, 0 bits shared",c,5,3.8683230000060576
+the 64 names behind 64 bits,d,5,40.51909899999373
+"64 names, 64 bits shared",k,5,10.688742000183993
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",o,5,36.683445000107895
+"the empty name, 64 times",w,5,5.470330999969519
+"64 names, 0 bits shared",k,5,4.90613600004508
+"8 names, 64 bits shared",c,5,5.741216999922472
+"one name of 65 bits, 64 times",c,5,11.169159000019135
+"2 names, 0 bits shared",d,5,3.758397999945373
+"the empty name, 64 times",k,5,4.282038000155808
+"the empty name, 64 times",p,5,5.351996999934272
+the 64 names behind 64 bits,p,5,6.88513599993712
+"32 decisions and one block: 32 other names, 64 bits shared",l,6,55.799954999883994
+"32 decisions and one block: 32 other names, 0 bits shared",o,6,7.9254170000240265
+"32 decisions and one block: all decided names, 64 bits shared",r,6,22.07465800006503
+"8 names, 0 bits shared",c,6,3.9524920000530983
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",l,6,14.571244000080696
+"8 blocks: one name, 64 bits shared, answers wanted: 8",o,6,82.16843200011681
+"64 names, 64 bits shared",k,6,10.64993099998901
+"4 names, 0 bits shared",c,6,3.806884999903559
+"2 names, 0 bits shared",k,6,3.7453889999596868
+"2 names, 64 bits shared",k,6,4.04522700000598
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",r,6,145.8333450000282
+"32 decisions and one block: the newest decided name, 0 bits shared",r,6,4.621129000042856
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",r,6,14.435546999948201
+"8 blocks: one name, 64 bits shared, answers wanted: 1",o,6,22.682378000126846
+"one name of 65 bits, 64 times",w,6,11.592494000069564
+"the empty name, 64 times",v,6,5.394299000045066
+"2 names, 0 bits shared",d,6,3.702724000049784
+"64 names, 64 bits shared",c,6,12.942796000061207
+"32 decisions and one block: the newest decided name, 64 bits shared",l,6,5.928265999955329
+"6 names, 64 bits shared",c,6,5.233459000010043
+the 64 names behind 64 bits,v,6,13.181522999957451
+"8 blocks: one name, 0 bits shared, answers wanted: 1",l,6,14.382134000015867
+"8 blocks: one name, 0 bits shared, answers wanted: 8",r,6,42.81338200007667
+"16 names, 0 bits shared",k,6,3.9872279999144666
+"6 names, 64 bits shared",k,6,4.967043000078775
+"32 decisions and one block: 32 other names, 0 bits shared",r,6,7.450796999819431
+"8 blocks: one name, 0 bits shared, answers wanted: 8",o,6,43.35251299994525
+"32 decisions and one block: the newest decided name, 64 bits shared",r,6,9.421054999847911
+"32 decisions and one block: all decided names, 0 bits shared",r,6,8.72956900002464
+"8 names, 0 bits shared",d,6,3.903065000031347
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",r,6,14.48457700007566
+"one name of 65 bits, 64 times",k,6,10.413032000087696
+"32 decisions and one block: all decided names, 0 bits shared",o,6,8.412765000002764
+"one name of 65 bits, 64 times",v,6,11.976309999909063
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",o,6,24.670363000041107
+"16 names, 64 bits shared",d,6,8.496393999848806
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",l,6,13.240952999922229
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",o,6,206.69119099989075
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",l,6,24.961822999785
+"the empty name, 64 times",c,6,4.5453970001290145
+"8 blocks: one name, 0 bits shared, answers wanted: 8",l,6,42.50276500010841
+"4 names, 0 bits shared",d,6,4.026544999987891
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",o,6,37.42337300013787
+"32 decisions and one block: the newest decided name, 64 bits shared",o,6,5.905071999904976
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",r,6,91.85543700004928
+"8 blocks: one name, 64 bits shared, answers wanted: 8",l,6,82.71696600013456
+"32 decisions and one block: all decided names, 64 bits shared",l,6,36.244613999997455
+"the empty name, 64 times",k,6,4.388543999993999
+"the empty name, 64 times",w,6,5.264119999992545
+"one name of 65 bits, 64 times",d,6,11.471778999975868
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",r,6,30.41302200017526
+the 64 names behind 64 bits,p,6,6.861873000161722
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",o,6,44.61482499982594
+"2 names, 0 bits shared",c,6,3.9253649999864137
+"8 blocks: one name, 64 bits shared, answers wanted: 1",r,6,23.21008199987773
+"4 names, 64 bits shared",d,6,4.854091999959564
+"64 names, 0 bits shared",k,6,5.048836000014489
+"the empty name, 64 times",d,6,4.953279999881488
+"8 names, 64 bits shared",k,6,5.6827389998943545
+"2 names, 64 bits shared",c,6,4.622866000090653
+"4 names, 64 bits shared",c,6,4.829816999972536
+"8 blocks: 32 names, 64 bits shared, answers wanted: 8",l,6,216.32151300013902
+"6 names, 0 bits shared",c,6,4.295245999855979
+"8 blocks: one name, 0 bits shared, answers wanted: 1",o,6,14.685283000062554
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",l,6,37.34237599996959
+"one name of 65 bits, 64 times",c,6,11.691230999986146
+"8 blocks: 32 names, 64 bits shared, answers wanted: 1",r,6,29.813891999992848
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1",r,6,23.70789699989473
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",l,6,44.192973999997776
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",o,6,32.50589899994338
+"64 names, 0 bits shared",d,6,6.420855999976993
+the 64 names behind 64 bits,c,6,13.254846999871006
+"8 blocks: one name, 64 bits shared, answers wanted: 8",r,6,84.05729499986592
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8",r,6,44.41006699994432
+"16 names, 64 bits shared",k,6,6.501164000155768
+"16 names, 0 bits shared",d,6,4.127417999825411
+"6 names, 0 bits shared",d,6,3.7897009999596776
+"16 names, 0 bits shared",c,6,4.048689000001104
+"6 names, 64 bits shared",d,6,5.539100000078179
+the 64 names behind 64 bits,d,6,41.47070699991673
+"8 names, 64 bits shared",c,6,5.9630369999013055
+the 64 names behind 64 bits,k,6,10.564872000031755
+"64 names, 0 bits shared",c,6,5.580634999887479
+"32 decisions and one block: 32 other names, 64 bits shared",o,6,56.29987399993297
+"6 names, 0 bits shared",k,6,3.9817589999984193
+"one name of 65 bits, 64 times",p,6,6.766564999907132
+"8 blocks: one name, 0 bits shared, answers wanted: 1",r,6,14.475052000079813
+"2 names, 64 bits shared",d,6,4.286711000077048
+"32 decisions and one block: all decided names, 64 bits shared",o,6,35.76815499991426
+"the empty name, 64 times",p,6,5.2972309999859135
+"8 names, 0 bits shared",k,6,3.897853000125906
+"32 decisions and one block: the newest decided name, 0 bits shared",o,6,4.336461999855601
+"8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1",o,6,14.981819000013274
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",o,6,100.21745899985035
+nothing,-,6,3.933443000050829
+"8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8",l,6,99.08568299988474
+"4 names, 64 bits shared",k,6,4.698608000126114
+"32 decisions and one block: all decided names, 0 bits shared",l,6,8.623218000138877
+"8 names, 64 bits shared",d,6,6.011098999806563
+"16 names, 64 bits shared",c,6,7.265162000066994
+"64 names, 64 bits shared",d,6,40.66823700009081
+"8 blocks: 32 names, 0 bits shared, answers wanted: 8",l,6,32.063674000028186
+"32 decisions and one block: 32 other names, 0 bits shared",l,6,8.048809000001711
+"4 names, 0 bits shared",k,6,3.7238919999253994
+"8 blocks: 32 names, 0 bits shared, answers wanted: 1",o,6,13.104430000112188
+"8 blocks: one name, 64 bits shared, answers wanted: 1",l,6,22.154294000074515
+"32 decisions and one block: 32 other names, 64 bits shared",r,6,35.735467999984394
+"32 decisions and one block: the newest decided name, 0 bits shared",l,6,4.217671000105838
+the 64 names behind 64 bits,w,6,40.656408999893756
