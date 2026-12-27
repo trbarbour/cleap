@@ -1,0 +1,10 @@
+coefficients up to 9, constants up to 40: 2615 of 10000 requests have a second round, 3169 restarts
+  44 requests: a later first table has a larger number than the first one
+  206 requests: a later round's tables have a larger number than those of the round before
+  0 restarts: the new first table has a larger number than the round before. 0: the same largest number
+  0 restarts after a round without a pivot
+coefficients up to 3, constants up to 9: 1394 of 10000 requests have a second round, 1471 restarts
+  45 requests: a later first table has a larger number than the first one
+  64 requests: a later round's tables have a larger number than those of the round before
+  0 restarts: the new first table has a larger number than the round before. 2: the same largest number
+  0 restarts after a round without a pivot
