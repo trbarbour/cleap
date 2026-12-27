@@ -2158,6 +2158,49 @@ Reading it:
 - **One change was red alone: #1050,** at 08:14 UTC. It changes the messages of `#logic_neg_confirm`, and `M116Tests`, which had landed in the meantime, expects the old ones. Its own run had been green on an older `main`. It was mended, and landed at 10:36. Whoever changes a command's messages should look for them in the tests of `main` and of the waiting changes first; the comparison of names doesn't see such a clash.
 - **Restarts cost some time.** The integrator's machine was restarted at 03:24 and 04:05, and each time the pilot had to be started again. Its journal let it go on with the group under test.
 
+### 3.24 The rounds of PRs 1033, 1037, 1147 and 1148, by shared landings (27 December), from the API
+
+`scripts/merge-log.py`, for the changes that landed from #1103 to #1196, in landing order. 67 changes landed between 11:19 and 19:10 UTC, all by `scripts/batch_pilot.py`: 58 in the 15 groups below, and 9 alone, which are #1132, #1144, #1147, #1148, #1140, #1153, #1152, #1154 and #1189. The list was compared with the first-parent history of `main`: no landing is missing. As in 3.23, the script's table of 26 columns isn't copied here.
+
+| | 3.23 | now |
+|---|---:|---:|
+| changes | 125 | 67 |
+| landings an hour | 15 | 8 |
+| first ready to landing, median, min | 213 | 53 |
+| the same, longest, min | 367 | 265 |
+| landed within 45 min of the first readiness | 9 of 125 | 28 of 67 |
+| ready changes in the queue, at most | 52 | 17 |
+| runner minutes on the landing head, median | 26 | 127 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #1103, #1107, #1112, #1111, #1118, #1119, #1123, #1120 | 27 Dec 10:53 | 24 | 99 | -2 | 1 | 24, 172 | 5 |
+| #1125, #1124, #1127 | 27 Dec 11:19 | 25 | 43 | 5 | 1 | 25, 64 | 27 |
+| #1080, #1128 | 27 Dec 11:49 | 11 | 14 | 2 | 1 | 11, 19 | 26 |
+| #1130, #1131, #1134 | 27 Dec 12:01 | 20 | 40 | 0 | 1 | 20, 63 | -6 |
+| #1136, #1133 | 27 Dec 12:21 | 26 | 32 | 5 | 1 | 26, 44 | -10 |
+| #1139, #1141 | 27 Dec 12:48 | 22 | 34 | -1 | 1 | 22, 45 | -6 |
+| #1145, #1146 | 27 Dec 13:57 | 25 | 31 | 6 | 1 | 25, 42 | 24 |
+| #1155, #1156 | 27 Dec 15:25 | 12 | 15 | 3 | 1 | 12, 21 | 11 |
+| #1149, #1151, #1157, #1158 | 27 Dec 16:00 | 24 | 61 | 2 | 1 | 24, 95 | 22 |
+| #1161, #1166, #1165, #1163, #1162, #1167, #1168, #1160 | 27 Dec 16:45 | 14 | 52 | 3 | 1 | 14, 94 | 12 |
+| #1164, #1170, #1171, #1175, #1176 | 27 Dec 17:00 | 21 | 71 | -0 | 1 | 21, 114 | 21 |
+| #1169, #1172, #1174, #1181 | 27 Dec 17:22 | 16 | 33 | 4 | 1 | 16, 53 | 18 |
+| #1177, #1178, #1179, #1182, #1184 | 27 Dec 17:39 | 20 | 64 | -0 | 1 | 20, 108 | 10 |
+| #1185, #1187, #1188 | 27 Dec 18:00 | 22 | 43 | 1 | 1 | 22, 68 | 28 |
+| #1191, #1192, #1194, #1195, #1196 | 27 Dec 18:45 | 25 | 64 | 4 | 1 | 25, 106 | 5 |
+
+Reading it:
+
+- **The queue kept up with the work.** It was empty at 13:11 UTC, and held 17 ready changes at the most (16:23). The median wait fell from 213 minutes to 53, most of it still for the front of the queue (a median of 40 minutes). Landings an hour are fewer than in 3.23 because fewer changes were ready.
+- **Every group was green at its first run.** The 15 groups took 307 minutes of the queue, against about 1108 one after the other by the pilot's estimate, so about 13 hours less.
+- **Three of the four longest waits were not the queue's.** #1080 (265 minutes) waited for #1050, which had to be mended first. #1140 (136) and #1149 (130) waited for Tim's answers.
+- **A sixth study job for Agda** (#1152, 16:00 UTC). In the four Agda groups after it that were read, the six jobs took between 11 and 18 minutes each, with a limit of 30.
+- **Agda changes need more of GitHub's machines.** The median of runner minutes rose from 26 to 127, because most changes of this section are Agda's, and each Agda run starts about 15 jobs. Until 16:47 UTC the threads looked for a free moment themselves and overtook each other. Since then the integrator gives them their turns, in the order in which they asked.
+- **One group waited for a late member.** The last group started 9 minutes after the landing before it, so that #1196, whose own run was ending, could join. A landing of its own would have cost about 20 minutes more.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
