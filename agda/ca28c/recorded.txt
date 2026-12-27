@@ -1,0 +1,17 @@
+a draw with 200 places: the price / what is looked at: places, keys, nodes
+decisions | what is left to pay | every open key | ordinary searches
+nothing decided | 200 / 201 | 200 / 201 | 200 / 40000
+first value selected | 0 / 1 | 199 / 201 | 0 / 2
+a value in the middle | 100 / 101 | 199 / 201 | 100 / 10202
+went on 100 times, then a value | 50 / 151 | 99 / 201 | 50 / 7702
+
+compared: 1093 rows of decisions for up to 6 places, each in two orders; 15302 requests about prices and keys, 16402 ordinary searches, 1200 whole queries; 9 malformed requests refused
+places | rows of decisions | the count of open keys is too high | by at most
+0 | 1 | 0 | 0
+1 | 3 | 0 | 0
+2 | 9 | 1 | 1
+3 | 27 | 7 | 2
+4 | 81 | 33 | 3
+5 | 243 | 131 | 4
+6 | 729 | 473 | 5
+in `change`, CA20F's price is higher than the least fuel in 24 of 120 cases

@@ -1,0 +1,5 @@
+clients/CA28C/Price.agda
+clients/CA28C/Hides.agda
+clients/CA28C/Exact.agda
+clients/CA28C/Draw.agda
+clients/CA28C/Controls.agda

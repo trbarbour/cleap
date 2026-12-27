@@ -1,0 +1,8 @@
+measured on Intel(R) Xeon(R) Processor @ 2.10GHz: 12 requests, one warm-up and 7 rounds, every output compared, none stopped
+the start of the program is in each time
+ms: median (range); allocated MB; largest live MB
+decisions | what is left to pay | every open key | ordinary searches
+nothing decided | 4.7 (4.2 to 5.7); 0.2; 0.07 | 5.5 (4.3 to 6.0); 0.2; 0.10 | 735.7 (684.7 to 856.1); 6.4; 0.58
+first value selected | 5.2 (4.9 to 5.8); 0.1; 0.07 | 5.5 (4.5 to 6.4); 0.6; 0.10 | 5.1 (4.8 to 5.4); 0.2; 0.07
+a value in the middle | 5.2 (4.4 to 7.0); 0.2; 0.07 | 5.7 (5.5 to 6.4); 0.6; 0.10 | 65.8 (54.1 to 72.4); 2.2; 0.44
+went on 100 times, then a value | 11.6 (10.8 to 12.9); 0.2; 0.08 | 15.2 (13.9 to 16.3); 0.6; 0.10 | 221.4 (195.2 to 302.6); 0.8; 0.18
