@@ -159,34 +159,36 @@ run_cmd do bothStale (← `(boxes% 1)) (← `(.guards (by_ 1)))
 
 /-! ## Interruption between two phases -/
 
-/-- A request whose token is set at `g`. -/
+/-- A request whose token is set at `g`. It says so if the request never came to `g`. -/
 def stopAt (g : Gap) (check : M116Stops.Budget := {}) (ans w : Term) : Command.CommandElabM Unit := do
   let say (p : Policy) : Command.CommandElabM String := do
     let t ← IO.CancelToken.new
-    withReader ({ · with cancelTk? := some t }) <| one p { limits := { check }, between := fun h => if h == g then t.set else pure () } ans w `stopped
+    let said ← withReader ({ · with cancelTk? := some t }) <| one p { limits := { check }, between := fun h => if h == g then t.set else pure () } ans w `cut
+    return if ← t.isSet then said else s!"{said} (never came there)"
   let (a, b) := (← Cleap.Meta.Atomic.restoringEnv (say .every), ← Cleap.Meta.Atomic.restoringEnv (say .recovered))
   logInfo (if a == b then m!"both: {a}" else m!"every: {a}\nrecovered: {b}")
 
 /--
-info: both: #logic_neg_confirm: `Cleap.Bridge.M98Client.boxes.stopped` already exists; the generator does not overwrite or reuse it
+info: both: interrupted
 -/
 #guard_msgs in
 run_cmd do stopAt .beforeRead {} (← `(boxes% 1)) (← `(.guards (by_ 2)))
 /- `recovered` has no such point after a rejection, and is done. -/
 /--
-info: both: #logic_neg_confirm: `Cleap.Bridge.M98Client.boxes.stopped` already exists; the generator does not overwrite or reuse it
+info: every: interrupted
+recovered: refused, as read: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] with the constant 1 (never came there)
 -/
 #guard_msgs in
 run_cmd do stopAt .beforeProof {} (← `(boxes% 1)) (← `(.guards (by_ 2)))
 /- After a stop it has. -/
 /--
-info: both: #logic_neg_confirm: `Cleap.Bridge.M98Client.boxes.stopped` already exists; the generator does not overwrite or reuse it
+info: both: interrupted
 -/
 #guard_msgs in
 run_cmd do stopAt .beforeProof ⟨512, 1⟩ (← `(boxes% 1)) (← `(.guards (by_ 2)))
 /- **Between the check and the installation**: nothing is left, not even the lemma. -/
 /--
-info: both: #logic_neg_confirm: `Cleap.Bridge.M98Client.boxes.stopped` already exists; the generator does not overwrite or reuse it
+info: both: interrupted
 -/
 #guard_msgs in
 run_cmd do stopAt .beforeInstall {} (← `(boxes% 1)) (← `(.guards (by_ 1)))

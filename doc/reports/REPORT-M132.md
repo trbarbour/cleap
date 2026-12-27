@@ -93,7 +93,7 @@ Medians of three, then the median over the requests, with the range. Lean's own 
 
 - **A stale reason.** A reader that gives line 0 of an earlier attempt. After a rejection: `every` says "the reason that was read isn't confirmed", `recovered` repeats the wrong constant. After a stop: both undecided, for wrong and for right evidence. For accepted evidence the reader isn't asked.
 - **Interruption between phases**: before the reading, before the proof, before the installation. It is thrown on each time and leaves nothing, not even the lemma of the accepted check: the environment with the lemma is put in place only after the last look at the token. `recovered` has no point "before the
-  proof" after a rejection.
+  proof" after a rejection. The test says if a request never came to its point: until Codex's review of PR 1090 these four tests used a name that was taken, and tested nothing.
 - **The same check again and again**: twelve whole requests under a limit that one needs most of, by each policy: always the same answer.
 - **The installed theorem**: its type, its axioms (`propext`, `Quot.sound`), and the name refused the second time.
 
