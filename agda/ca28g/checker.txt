@@ -1,0 +1,19 @@
+processors 4, load before 1.81
+checker: milliseconds for `agda` to accept one equation with its number, everything imported being checked before; median (least to most) of 7 rounds after a warm-up
+term | time
+o 0 | 1268.0 (1227.2 to 1294.3)
+o 12 | 1267.1 (1235.2 to 1343.4)
+o 16 | 1277.0 (1240.6 to 1285.5)
+o 18 | 1259.0 (1239.8 to 1323.2)
+o 1024 | 1283.8 (1256.6 to 1331.2)
+o 4096 | 1299.1 (1214.9 to 1365.1)
+t 12 | 1319.0 (1218.0 to 1338.8)
+t 16 | 1329.2 (1250.5 to 1363.4)
+t 18 | 1492.2 (1420.4 to 1530.2)
+c 12 | 1280.8 (1239.6 to 1312.7)
+c 16 | 1281.0 (1241.7 to 1311.5)
+c 64 | 1318.5 (1262.2 to 1404.5)
+d 12 | 1302.7 (1266.4 to 1333.6)
+d 16 | 1330.1 (1280.1 to 1372.6)
+t 30 | stopped after 10 s
+d 30 | stopped after 10 s
