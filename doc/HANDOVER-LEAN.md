@@ -8,7 +8,7 @@
 
 **Eight independent starts.** Prioritise M127, M128, REP104 and REP105. M129–130 and REP106–107 can also start on #1021. M131–133 and REP108 have separate prerequisites. Preserve the [existing assignments](TASK-LEAN-AFTER-976.md) and local owners. M114 awaits M105. Keep the fixed seven-field interval at 6,396–6,438 on this base, with REP78 targeting 6,397 and REP89 targeting 6,398.
 
-- **Decision for Tim.** Recommend distinguishing an unfinished evidence check from a rejection with no readable reason. No public wording approved yet. Keep M107 adoption separate from its study. Preserve interrupts and M123's bounded fallback work.
+- **M116 approved by Tim.** Implement the [stopped-check diagnostic](REVIEW-LEAN-AFTER-1017.md#m116--what-a-failed-check-tells-the-user) in `#logic_neg_confirm` when a confirmed limit stops checking and no independent refusal is established. A failure to read a rejection reason alone does not qualify. Preserve acceptance, limits and interrupt propagation. M107 adoption and M123's bounded fallback remain separate.
 - **M115.** Keep M103. A composed fallback predicts 208 original proofs, six mixed pair requests and two tests. The two new timing misses have no waiver.
 - **M119.** Clear attempts. Test the row check alone. Compare any reused archive with a fresh run before adoption.
 - **REP96.** Only justified counts promise source equality. Waiting mass bounds the term. Preserve typed world, root, agreement and reader requirements.
