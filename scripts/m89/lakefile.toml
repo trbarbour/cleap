@@ -1,0 +1,16 @@
+# Step M89 (doc/TASK-LEAN-AFTER-811.md): eliminations that end at a row that can't hold, outside the build. `run.sh` says how to use it.
+name = "M89Measure"
+defaultTargets = ["m89"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m89"
+root = "Measure"

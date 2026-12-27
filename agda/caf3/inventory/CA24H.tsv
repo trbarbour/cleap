@@ -1,0 +1,11 @@
+# Step CA24H. ../gate.py explains the kinds.
+driver	ca24h/Main.agda	--cubical-compatible	prints what CA24H.Program says of each line, for the comparison, the counts and the times
+library	ca24h/ca24h.agda-lib	name: cleap-agda-ca24h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA24H/Client.agda	--safe --cubical-compatible
+core-root	clients/CA24H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA24H/Even.agda	--safe --cubical-compatible
+core-root	clients/CA24H/Joined.agda	--safe --cubical-compatible
+support-root	clients/CA24H/Program.agda	--safe --cubical-compatible	The program takes characters and strings and prints numbers
+core-root	clients/CA24H/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA24H/InteriorFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA24H/WholeButCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

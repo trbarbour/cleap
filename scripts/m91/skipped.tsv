@@ -1,0 +1,9 @@
+M91	show skipped	2	3	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	164577	-
+M91	show skipped	2	300	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	164262	-
+M91	show skipped	2	3000	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	160857	-
+M91	show skipped	2	30000	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	157647	-
+M91	show skipped	2	1000000000000000000000000000000	has a result: 4, with a = 2 and b = 2 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	163497	-
+M91	show skipped	300	3	has a result: 600, with a = 300 and b = 300 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	472218	-
+M91	show skipped	3000	3	has a result: 6000, with a = 3000 and b = 3000 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)	3408347	-
+M91	show skipped	30000	3	maximum recursion depth has been reached	635491	-
+M91	show skipped	1000000000000000000000000000000	3	maximum recursion depth has been reached	649426	-

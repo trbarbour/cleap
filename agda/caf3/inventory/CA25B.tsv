@@ -1,0 +1,5 @@
+# Step CA25B. ../gate.py explains the kinds.
+core-root	clients/CA25B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA25B/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA25B/OtherWay.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA25B/RepeatedKey.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

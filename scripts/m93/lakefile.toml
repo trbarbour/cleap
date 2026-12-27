@@ -1,0 +1,16 @@
+# Step M93 (doc/TASK-LEAN-AFTER-811.md): reuse of refused and completed sums, outside the build. `run.sh` says how to use it.
+name = "M93Measure"
+defaultTargets = ["m93"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m93"
+root = "Measure"
