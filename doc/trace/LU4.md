@@ -9,6 +9,7 @@ Source: Tim's choice of 27 December 2026 on `doc/reports/REPORT-LU2.md`, section
 | `Outside`, `outside`, `outside_none` | C1 (all other requests keep their path, by M39's test) | the theorem; one test for each reason |
 | `Shown`, `shows_sound`, `Excluded`, `excludes_sound` | C2 (the numbers and rows that are shown are in the checked statement) | `NegFindTests`, "What is shown is what was checked" |
 | `Reading`, `rows`, `Target.known` | C3 (large numerals), LU2 (inputs from 10,000 fail) | `NegFindTests`, input 10^30; report, section 3 |
+| `partNums`, `reads_parts`, `Reading.any`, `Reading.wanted`, `Known.total` | C3 and `REPORT-M138.md`, section 6 (a large number beside an input that isn't written as one) | `NegFindTests`, "Also beside an input" |
 | `limits`, `End`, `withShare` | C3 (the whole work is bounded, and the table keeps its share) | `NegFindTests`, each limit by itself |
 | `limited`, `confirms?`, `Resource` | C3 and C4 (an interruption is thrown on, a kernel limit is no refusal) | `NegFindTests`, "An interruption stops the command" |
 | `Why`, `Direct`, `Reply`, `NegShow.Asked.record` | C4 (typed causes, and the table's own reply with its cuts) | `NegFindTests`, `short` reads the constructors |

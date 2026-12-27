@@ -1,6 +1,22 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1147
+
+[Review](REVIEW-LEAN-AFTER-1147.md) · [Nineteen briefs](TASK-LEAN-AFTER-1147.md#dispatch) · [Main through #1199](https://github.com/trbarbour/cleap/tree/087b1f369ed54d39dcb70968ec6951830119a4de)
+
+**Start here.** The #1147 round has results. Claude checks local ownership, schedules and merges. LU5, M143–151 and REP117–125 can all start independently. Reserve LU5 for first use. Prioritise M143–145, REP117–118 and REP123.
+
+- Tim chose a separate `#logic_neg_find`. [LU4](reports/REPORT-LU4.md) landed in #1154 using bounded M30 descendants with kernel checks on the query and table fallback. Keep `#logic_neg_show` and [M48](DECISION-M48.md) confirmation distinct. [LU3](reports/REPORT-LU3.md) gets 20/20 desk trials. Next support requested sums, including the distinction between excluding a value and excluding every result.
+- [M138 on #1200](https://github.com/trbarbour/cleap/pull/1200) was reviewed separately from main. It repeats the roughly fourfold gain and narrows LU4's large-input claim to all-numeral inputs. Prioritise M147 for mixed representations using M115 and M137. Keep #1200 with its owner.
+- **Advice for Tim, pending.** Recommend an explicit grouping warning and preserving both causes on a double stop. Prepare earlier name reading separately. Trial 1,024-bit round and final sums before changing defaults. [M135B](reports/REPORT-M135B.md) has 57/77 answers including all 45 table answers. Ten extra direct successes could add only two net answers. Keep all six double stops and 17 costly misses in view.
+- #1140 and #1181 landed. [M139A](reports/REPORT-M139A.md) proves reasons recovered after a stop. If proof fails, validity remains undecided. A named line after completed rejection still relies on the reader. Preserve the timing policy and [M103](DECISION-M103.md).
+- REP109–112 leave seven support sizes at 1,959 tails. Fixed orders remain 6,398–6,433. Try tight five-field restrictions across both supports in a common order. REP113 leaves 244 finite environments outside the sufficient conditions. REP114–116 lead to path intersections, branch-local agreement and a call-preserving reader.
+
+Earlier checkpoints are historical. This dispatch supersedes their start lists.
+
 ## Current checkpoint after #1033
+
+Historical checkpoint.
 
 [Review](REVIEW-LEAN-AFTER-1033.md) · [Eighteen briefs](TASK-LEAN-AFTER-1033.md#dispatch) · [Main at #1143](https://github.com/trbarbour/cleap/tree/b19ded70933e805712f383c5b68402905aaaf960)
 

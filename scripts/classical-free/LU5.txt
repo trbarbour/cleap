@@ -1,0 +1,3 @@
+# Step LU5 (doc/TASK-LEAN-AFTER-1147.md): where a choice ends the guards before it.
+Cleap/Bridge/LU5Scope.lean
+Cleap/Tests/LU5Tests.lean
