@@ -1,0 +1,10 @@
+# Step CA26P. ../gate.py explains the kinds.
+driver	ca26p/Main.agda	--cubical-compatible	CA26P.Program as a program; what ca26p/run.py compares, counts and measures
+library	ca26p/ca26p.agda-lib	name: cleap-agda-ca26p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA26P/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA26P/Program.agda	--safe --cubical-compatible	answers demands with the handle and the installed client; what ca26p/run.py compares when compiled
+core-root	clients/CA26P/Right.agda	--safe --cubical-compatible
+core-root	clients/CA26P/Session.agda	--safe --cubical-compatible
+refused	test/refused/CA26P/WrongBudget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26P/WrongFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA26P/WrongQuery.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,28 @@
+compared: 8640 queries, 155520 lines, 440640 replies; 7 malformed lines refused
+of the queries, 4233 have skipped subtrees, 1163 have a status that isn't told, and 648 have no package
+reports made / nodes of the pruned search / nodes of the ordinary search / tests of the evidence / times the keys were gathered
+query | skipped | told | way | q | o | qo | oq | ooq | oqoq
+partly refuted | 250 | unknown | one handle | 1 / 1254 / 0 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1
+partly refuted | 250 | unknown | installed, asked again | 1 / 1254 / 0 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 2 / 2508 / 10630 / 2 / 2 | 2 / 2508 / 10630 / 2 / 2 | 3 / 3762 / 21260 / 3 / 3 | 4 / 5016 / 21260 / 4 / 4
+partly refuted | 250 | unknown | two values | 1 / 1254 / 0 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1 | 1 / 1254 / 10630 / 1 / 1
+large frontier | 1375 | unknown | one handle | 1 / 6879 / 0 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1
+large frontier | 1375 | unknown | installed, asked again | 1 / 6879 / 0 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 2 / 13758 / 141325 / 2 / 2 | 2 / 13758 / 141325 / 2 / 2 | 3 / 20637 / 282650 / 3 / 3 | 4 / 27516 / 282650 / 4 / 4
+large frontier | 1375 | unknown | two values | 1 / 6879 / 0 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1 | 1 / 6879 / 141325 / 1 / 1
+refuted at once | 1 | unknown | one handle | 1 / 1 / 0 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 1 / 1 / 11151 / 1 / 1
+refuted at once | 1 | unknown | installed, asked again | 1 / 1 / 0 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 2 / 2 / 11151 / 2 / 2 | 2 / 2 / 11151 / 2 / 2 | 3 / 3 / 22302 / 3 / 3 | 4 / 4 / 22302 / 4 / 4
+refuted at once | 1 | unknown | two values | 1 / 1 / 0 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 1 / 1 / 11151 / 1 / 1 | 1 / 1 / 11151 / 1 / 1
+nothing skipped | 0 | exhausted | one handle | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0
+nothing skipped | 0 | exhausted | installed, asked again | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 2 / 8 / 0 / 0 / 0 | 2 / 8 / 0 / 0 / 0 | 3 / 12 / 0 / 0 / 0 | 4 / 16 / 0 / 0 / 0
+nothing skipped | 0 | exhausted | two values | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0 | 1 / 4 / 0 / 0 / 0
+no budget | 0 | exhausted | one handle | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1
+no budget | 0 | exhausted | installed, asked again | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 2 / 25448 / 0 / 0 / 2 | 2 / 25448 / 0 / 0 / 2 | 3 / 38172 / 0 / 0 / 3 | 4 / 50896 / 0 / 0 / 4
+no budget | 0 | exhausted | two values | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1 | 1 / 12724 / 0 / 0 / 1
+carried, cut | 250 | cut | one handle | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1
+carried, cut | 250 | cut | installed, asked again | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 2 / 3720 / 0 / 0 / 2 | 2 / 3720 / 0 / 0 / 2 | 3 / 5580 / 0 / 0 / 3 | 4 / 7440 / 0 / 0 / 4
+carried, cut | 250 | cut | two values | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1 | 1 / 1860 / 0 / 0 / 1
+small | 7 | unknown | one handle | 1 / 39 / 0 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 1 / 39 / 37 / 1 / 1
+small | 7 | unknown | installed, asked again | 1 / 39 / 0 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 2 / 78 / 37 / 2 / 2 | 2 / 78 / 37 / 2 / 2 | 3 / 117 / 74 / 3 / 3 | 4 / 156 / 74 / 4 / 4
+small | 7 | unknown | two values | 1 / 39 / 0 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 1 / 39 / 37 / 1 / 1 | 1 / 39 / 37 / 1 / 1
+no package | 0 | exhausted | one handle | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0
+no package | 0 | exhausted | installed, asked again | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 119804 / 0 / 0 | 0 / 0 / 119804 / 0 / 0 | 0 / 0 / 179706 / 0 / 0 | 0 / 0 / 239608 / 0 / 0
+no package | 0 | exhausted | two values | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0 | 0 / 0 / 59902 / 0 / 0
