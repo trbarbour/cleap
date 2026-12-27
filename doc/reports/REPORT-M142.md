@@ -2,8 +2,8 @@
 
 27 December 2026 · brief: `doc/TASK-LEAN-AFTER-1033.md`, M142 (PR 1147) · base: main b19ded70933e805712f383c5b68402905aaaf960, Lean 4.36.0 · theory: `Cleap/Bridge/M142Edits.lean` · tests: `Cleap/Tests/M142Tests.lean` · measurement: `scripts/m142` · trace: `doc/trace/M142.md`
 
-**Keep the names of the rows at once, and a derivation from the first time that someone asks for one.** I call this way `both`. It is as good as the better of the two for each workload, so nobody has to say
-beforehand which one it is.
+**Keep the names of the rows at once, and a derivation from the first time that someone asks for one.** I call this way `both`. It is about as good as the better of the two for each workload, so nobody has
+to say beforehand which one it is.
 
 | Someone asks for a derivation | Time, a new run each time = 1: names | derivation | **both** |
 | --- | ---: | ---: | ---: |
@@ -11,11 +11,11 @@ beforehand which one it is.
 | at 10% of the moments | 0.66 | 0.68 | **0.65** |
 | always | 0.71 | 0.49 | **0.50** |
 
-- **Lost answers:** a new run each time misses 1,808 of 58,322 contradictions (3.1%) that some way knows. `both` misses 100, and 24 if someone always asks.
+- **Lost answers:** a new run each time misses 1,808 of 58,322 contradictions (3.1%) that some way knows. `both` misses 100, and 23 if someone always asks.
 - **Memory** for a contradiction: 0.4 to 0.6 KB for names, up to 1.5 KB for a derivation, up to 1.6 KB for both.
 - **Step M130's displaced seed** costs step M51 its answer. A kept derivation stays (`M142Tests.seed`, `seed_beside`).
 - **Two rules fixed before were not met.** One of them was missed by `both`: 1.058 for a limit of 1.05, in one set and one run. Section 4 has them all.
-- The gain is small in absolute terms: a stream of 17 to 21 moments takes 0.07 to 0.15 ms, and at most 3 ms.
+- The gain is small in absolute terms: a stream of 17 to 21 moments takes 0.07 to 0.15 ms, and at most 3.2 ms.
 
 No rule, table, command or default is changed. No command keeps anything through edits today.
 
@@ -45,7 +45,7 @@ checked. A row that isn't named may do anything.
 | The reply's type is a derivation **that the check accepts** for the rows of the moment | a derivation with a test | a stale one can't be passed on |
 | Rows are known by their places | by what they say | after `turns` the same row stands somewhere else, and copies stay apart |
 | A run for the names is on the named rows alone | on all rows | these are few, and all rows are tried only if this finds nothing |
-| Names at once after a run | when an edit wants them | step M125: it takes the same time, and the outcome is 6 to 20 times as large |
+| Names at once after a run | when an edit wants them | step M125: it takes the same time, and the outcome is 5 to 19 times as large |
 
 ## 2. The cases of the brief
 
@@ -96,10 +96,10 @@ The small objects follow the time within a few hundredths, and are in `recorded/
 | no derivation, someone always asks | 216 | **373** | 238 | 286 |
 | **known and replayed, someone always asks** | 56,298 | 57,849 | 57,928 | **58,017** |
 
-- **Names and derivations survive different edits.** After a row got weaker 72 to 81% of the names stay, and 88 to 91% of the derivations. After a row was multiplied all names stay, and 78% of the derivations.
+- **Names and derivations survive different edits.** After a row got weaker 72 to 79% of the names stay, and 88 to 92% of the derivations. After a row was multiplied all names stay, and 78% of the derivations.
 - **More missing derivations is no loss here.** `fresh` has fewer because it doesn't know these contradictions at all. Two reasons are left, and both have a test: a condition on remainders, and names whose rows
   got so much stronger that step M53 ends with two rows about its last unknown instead of a contradiction.
-- `both` can know less than `names`, in 16 of 60,633 moments of the kind `edit` and `turns` and `seeds` if someone always asks: when only its derivation is left, and the next edit takes that.
+- `both` can know less than `names`, in 16 moments if someone always asks: when only its derivation is left, and the next edit takes that.
 
 **With at most 20 rows** a new run each time misses 1,996 of 34,542 contradictions (5.8%), `names` 117, `how` 5. After a seed was added `fresh` has 3,394 of 3,712, the others all.
 
@@ -110,8 +110,8 @@ The small objects follow the time within a few hundredths, and are in `recorded/
 | KB for a contradiction | 0.35 to 0.56 | 0.96 to 1.45 | 1.14 to 1.56 |
 | numbers | 13 to 16 | 24 to 29 | 36 to 44 |
 
-**The tail.** Among the streams where `fresh` takes 0.1 ms or more, the 95th percentile of `both` against `fresh` is 1.03 to 1.07. Up to a third of all streams are slower, mostly those without a contradiction, where every way does
-the same. The largest loss is 0.27 ms, for `names`, and 0.12 ms for `both`. The largest gain is 3 ms. No median loss is near 100 ms.
+**The tail.** Among the streams where `fresh` takes 0.1 ms or more, the 95th percentile of `both` against `fresh` is 1.03 to 1.07. With `both` 26 to 28% of the streams are slower
+than with `fresh`. In nine of ten of these there is never a contradiction, and every way does the same. The largest loss is 0.28 ms, for `names`, and 0.12 ms for `both`. The largest gain is 3 ms. No median loss is near 100 ms.
 
 ## 4. The rules fixed before
 
@@ -138,9 +138,9 @@ For `turns`, `seeds` and `edit` in each set, 21 ratios for each rule.
 ## 5. What this suggests
 
 - **P1. If something keeps "no solution" through edits, take `both`.** For yes or no alone it is step M125's `eager`, with the same runs. It needs no switch for the workload.
-- **P2. For guards that only get stronger** nothing is better than the names: no edit takes them away, and a run is needed only while there is no contradiction. Whether they are worked out at once or when asked for wasn't measured
-  again. By step M125 it makes no difference in time.
-- **P3, not tried:** a derivation can go through an edit that takes the names away, and the names could then be read off it again. That would close the 16 moments above.
+- **P2. For guards that only get stronger** no edit takes the names away, and a run is needed only while there is no contradiction. The review of PR 1147 wants nothing worked out there until someone asks. This wasn't measured
+  again: step M125 found that it saves 2 to 5% in such streams, and keeps the whole outcome for it.
+- **P3, not tried:** a derivation can go through an edit that takes the names away, and the names could then be read off it again. That should close the 16 moments above.
 
 ## 6. Checks, and what is open
 
@@ -155,5 +155,5 @@ objects of every stream and what happened at every moment. `PROTOCOL.md` was com
 
 - The requests and edits are generated. How often real edits come back to the same place isn't known.
 - The order of the unknowns is step M125's, which leaves the first one. With all of them in the order step M53 would find some of the contradictions that `fresh` misses here, and `fresh` would look better in coverage.
-- Memory was measured at the start of the streams. A kept derivation doesn't get longer through edits, because it is worked out on the same lines.
+- Memory was measured at the start of the streams. A kept derivation keeps its number of lines through edits, but its numbers can grow.
 - **First unmet obligation:** nothing proves that step M53 finds the contradiction again on the named rows alone. `no_derivation` and `names_only` show that a derivation from names can fail, so `names` needs a reply without one.
