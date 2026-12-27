@@ -1,0 +1,113 @@
+870 commands, 127 requests
+
+== heartbeat limit 200000: 127 requests
+  #logic_neg_find complete, #m144_find complete: 104
+  #logic_neg_find bare, #m144_find both: 23
+  rule A, complete replies with other words: none
+  the same command said two things: none
+  where the table stopped:
+     23 Lean's heartbeat limit (200000), while its reply was read; cuts of the round, read but not checked by the kernel
+  the first reason:
+     12 the fast search reached one of its own limits (the number of rounds)
+      6 the fast search reached one of its own limits (a divisor wasn't tried; the number of steps)
+      3 the fast search reached one of its own limits (a divisor wasn't tried; the number of facts; the number of steps)
+      1 the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the number of steps)
+      1 the fast search reached one of its own limits (the length of the last sum, about 500 bits)
+  ms, median of each command, and of the paired differences (new - old):
+    twos          15:      112      114      +0.9   (-80 to +67)
+    strip          6:     1463     1416     +10.4   (-202 to +311)
+      over 100 ms: strip:907 -202 of 2973, runs [2852, 3186, 2973] and [2701, 2985, 2629]
+      over 100 ms: strip:1009 -110 of 2948, runs [2948, 3225, 2774] and [2837, 2989, 3085]
+      over 100 ms: strip:10007 +311 of 2826, runs [2741, 2826, 2857] and [3052, 3376, 2873]
+    purse         12:     3077     3123      -0.6   (-2724 to +135)
+      over 100 ms: purse:1 +134 of 13255, runs [13246, 14448, 13255] and [13783, 13999, 13388]
+      over 100 ms: purse:3 -2724 of 16137, runs [16137, 16473, 13848] and [12925, 13749, 12500]
+      over 100 ms: purse:5 -259 of 1452, runs [1426, 1452, 1689] and [1167, 1214, 1251]
+      over 100 ms: purse:7 +110 of 3557, runs [3631, 3451, 3557] and [3450, 3561, 3723]
+      over 100 ms: purse:9 +135 of 4494, runs [4494, 5188, 4375] and [4629, 4769, 4756]
+      over 100 ms: purse:10 -140 of 2597, runs [2824, 2317, 2597] and [2685, 3473, 2413]
+    thick         12:      994      983     +11.6   (-453 to +1366)
+      over 100 ms: thick:1 +112 of 22236, runs [21333, 36863, 22236] and [21445, 20559, 22393]
+      over 100 ms: thick:2 +160 of 22310, runs [21355, 22310, 25940] and [21515, 23884, 24503]
+      over 100 ms: thick:7 +349 of 22044, runs [22044, 21724, 27935] and [23394, 22074, 20672]
+      over 100 ms: thick:8 +1366 of 22611, runs [22611, 21347, 26387] and [27325, 22713, 20846]
+      over 100 ms: thick:10 -453 of 20910, runs [20228, 21294, 20910] and [20393, 20611, 20457]
+    digits        24:      505      492      -2.7   (-7306 to +65)
+      over 100 ms: digits:4 -221 of 18579, runs [20616, 18579, 18256] and [18363, 18729, 18035]
+      over 100 ms: digits:6 -509 of 16874, runs [18523, 16742, 16874] and [16649, 19116, 16365]
+      over 100 ms: digits:9 -7306 of 37189, runs [37189, 31956, 38184] and [29883, 36084, 30586]
+      over 100 ms: digits:11 -899 of 16468, runs [17805, 16468, 15817] and [16906, 15176, 16484]
+      over 100 ms: digits:14 -551 of 19983, runs [21565, 19219, 19983] and [19772, 19829, 19431]
+      over 100 ms: digits:15 -310 of 1568, runs [2046, 1524, 1568] and [1239, 1214, 1496]
+      over 100 ms: digits:22 -1304 of 20711, runs [20711, 20951, 19287] and [19407, 18686, 18223]
+    crowd          4:      374      377      -2.1   (-5 to +22)
+    circle         4:      483      445      -0.7   (-6 to +12)
+    held-thick    12:      470      373     -17.3   (-463 to +458)
+      over 100 ms: held-thick:2 -132 of 18445, runs [18445] and [18313]
+      over 100 ms: held-thick:4 +458 of 19261, runs [19261] and [19720]
+      over 100 ms: held-thick:6 -463 of 19908, runs [19908] and [19445]
+      over 100 ms: held-thick:11 -199 of 19780, runs [19780] and [19582]
+    held-digits   12:      231      192      +1.6   (-100 to +2432)
+      over 100 ms: held-digits:11 +2432 of 35510, runs [35510] and [37942]
+    week          26:     6332     6339    -121.7   (-677 to +764)
+      over 100 ms: week:base -424 of 6291, runs [6291] and [5867]
+      over 100 ms: week:need-1 +123 of 1499, runs [1499] and [1622]
+      over 100 ms: week:adaWeek-1 -381 of 18809, runs [18809] and [18428]
+      over 100 ms: week:adaWeek+1 -289 of 6123, runs [6123] and [5834]
+      over 100 ms: week:benWeek-1 -612 of 18434, runs [18434] and [17821]
+      over 100 ms: week:benWeek+1 +150 of 6241, runs [6241] and [6391]
+      over 100 ms: week:adaTue-1 +274 of 4946, runs [4946] and [5220]
+      over 100 ms: week:adaTue+1 -360 of 6096, runs [6096] and [5736]
+      over 100 ms: week:adaWed+1 +587 of 18254, runs [18254] and [18841]
+      over 100 ms: week:adaThu-1 +747 of 18761, runs [18761] and [19508]
+      over 100 ms: week:adaThu+1 +764 of 17939, runs [17939] and [18703]
+      over 100 ms: week:adaFri-1 -387 of 18226, runs [18226] and [17838]
+      over 100 ms: week:adaFri+1 +101 of 6158, runs [6158] and [6258]
+      over 100 ms: week:benMon-1 -171 of 4885, runs [4885] and [4714]
+      over 100 ms: week:benMon+1 +240 of 18297, runs [18297] and [18537]
+      over 100 ms: week:benTue-1 -505 of 18736, runs [18736] and [18231]
+      over 100 ms: week:benWed-1 +409 of 18463, runs [18463] and [18872]
+      over 100 ms: week:benWed+1 -154 of 6011, runs [6011] and [5857]
+      over 100 ms: week:benThu-1 -677 of 18157, runs [18157] and [17480]
+      over 100 ms: week:benThu+1 -204 of 18590, runs [18590] and [18386]
+      over 100 ms: week:benFri+1 -159 of 6196, runs [6196] and [6037]
+      over 100 ms: week:benTue=0 -445 of 19042, runs [19042] and [18597]
+
+== heartbeat limit 20000: 77 requests
+  #logic_neg_find complete, #m144_find complete: 57
+  #logic_neg_find bare, #m144_find both: 20
+  rule A, complete replies with other words: none
+  the same command said two things: none
+  where the table stopped:
+     20 Lean's heartbeat limit (20000), while its reply was read; cuts of the round, read but not checked by the kernel
+  the first reason:
+      6 the fast search reached one of its own limits (the length of the numbers in a table)
+      4 the fast search reached one of its own limits (a divisor wasn't tried; the number of facts; the number of steps)
+      3 the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+      3 the fast search reached one of its own limits (a divisor wasn't tried; the number of steps)
+      1 the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the number of steps)
+      1 the fast search reached one of its own limits (the length of the last sum, about 529 bits)
+      1 the fast search reached one of its own limits (the length of the last sum, about 500 bits)
+      1 the fast search reached one of its own limits (the length of the last sum, about 366 bits)
+
+== heartbeat limit 10000: 77 requests
+  #logic_neg_find complete, #m144_find complete: 48
+  #logic_neg_find bare, #m144_find both: 29
+  rule A, complete replies with other words: none
+  the same command said two things: none
+  where the table stopped:
+     28 Lean's heartbeat limit (10000), while its reply was read; cuts of the round, read but not checked by the kernel
+      1 Lean's heartbeat limit (10000), while its search round was read; cuts of the round
+  the first reason:
+      6 the fast search reached one of its own limits (the length of the numbers in a table)
+      5 the fast search reached one of its own limits (a divisor wasn't tried; the number of facts; the number of steps)
+      4 the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+      3 the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
+      3 the fast search reached one of its own limits (a divisor wasn't tried; the number of steps)
+      2 the fast way used up its share of Lean's heartbeat limit, while the search ran
+      1 the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the number of steps)
+      1 the fast search reached one of its own limits (the length of the last sum, about 529 bits)
+      1 the fast search reached one of its own limits (the length of the last sum, about 500 bits)
+      1 the fast search reached one of its own limits (the length of the last sum, about 366 bits)
+      1 the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+      1 the fast way used up its share of Lean's heartbeat limit, while the request was read
