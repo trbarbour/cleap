@@ -4,6 +4,7 @@ import Cleap.Bridge.M9Client
 import Cleap.Bridge.M13Client
 import Cleap.Bridge.M19Confirm
 import Cleap.Bridge.NegFind
+import Cleap.Tests.M115Tests
 
 /-!
 # Cleap.Tests.NegFindTests: `#logic_neg_find`, its answers, and each way in which it asks the table instead (step LU4)
@@ -73,6 +74,53 @@ found by a search over whole numbers, not with the table, and checked by the ker
 -/
 #guard_msgs in
 #logic_neg_find between.replyAny (Request.any (between.input 1 (10 ^ 30))) full
+
+/-! **Also beside an input that isn't written as a number**, or as a successor of one (step M138 found that this failed: all inputs were counted as soon as one had to be). -/
+
+/--
+info: has a result: 4, with a = 2 and b = 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find Cleap.Tests.M115Tests.spare.replyAny (Request.any (.cons (.ofNat (10 ^ 30)) (.cons (.succ (.succ .nzero)) .nil))) Cleap.Tests.M115Tests.run
+/--
+info: has a result: 2000000000000000000000000000002, with a = 1000000000000000000000000000001 and b = 1000000000000000000000000000001
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find Cleap.Tests.M115Tests.spare.replyAny (Request.any (.cons (.succ .nzero) (.cons (.succ (.ofNat (10 ^ 30))) .nil))) Cleap.Tests.M115Tests.run
+/--
+info: has a result: 1, with y = 1
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find between.replyAny (Request.any (.cons (.succ (.ofNat (10 ^ 30))) (.cons (.succ .nzero) .nil))) full
+/--
+info: this value is excluded, since these can't hold together:
+  guard 1: 1000000000000000000000000000000 ≤ y
+  guard 2: y ≤ 1
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find between.reply (Request.value (.cons (.succ .nzero) (.cons (.ofNat (10 ^ 30)) .nil)) (.succ (.succ .nzero))) full
+
+/-! The table is asked in the same way: beside an input that isn't defined, and in a pair. -/
+
+/--
+info: asked the query's table, as `#logic_neg_show` does, since an input isn't defined:
+unattainable: no valuation of the domain has this input
+cuts of the round, beside the outcome: budget cut at stage 2
+-/
+#guard_msgs in
+#logic_neg_find Cleap.Tests.M115Tests.spare.replyAny (Request.any (.cons (.ofNat (10 ^ 30)) (.cons (.succ .bot) .nil))) Cleap.Tests.M115Tests.run
+open Cleap.Bridge.R1Client in
+/--
+info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; every total output excluded)
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_find G4Tutorial.qa.replyAny (Request.any (.pair (.ofNat 0) (.ofNat (10 ^ 30)))) round1
 
 /-! ## The table isn't used: here it has no rule for guards that clash, and `#logic_neg_show` says so -/
 

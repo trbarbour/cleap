@@ -57,7 +57,9 @@ Of the 299, **200 were answered directly** and 99 went to the table: 49 ask for 
 | a requested value of 3,000 | no, 1.2 s | no, 0.5 s |
 | a requested value of 10,000 | fails | fails |
 
-**Where the search is asked, a public input may now have any size.** A query with choices goes to the table, which still fails at 10^30. My first version counted an input's successors like `#logic_neg_show`, and took 1.6 s to give up on the unused 10^30. The command now takes a number as it is written, with a proof that it is the request's (`Reading`, on the lemmas of steps M74 and M91).
+**Where the search is asked, a public input may now have any size.** A query with choices goes to the table, which still fails at 10^30 where a guard reads the number. My first version counted an input's successors like `#logic_neg_show`, and took 1.6 s to give up on the unused 10^30. The command now takes a number as it is written, with a proof that it is the request's (`Reading`, on the lemmas of steps M74 and M91).
+
+**Corrected on 27 December, evening.** As it landed, this held only if *every* input was written as a number. With 10^30 beside `.succ .nzero`, or in a pair, the command failed at the recursion depth, since it then counted all inputs. Step M138 found it. Now each input is read by itself, by step M115's parts: a number, a successor of one, or something that is counted. The same goes for the test whether the inputs are defined, also when the table is asked. The tests have six such requests. All 431 requests above, asked again of the old and the new command, get the same replies word for word. None is 100 ms slower. The weeks take 5 to 7% longer, about 20 ms each.
 
 The last row isn't the command's: writing `Request.value … (.ofNat 10000)` already fails, since Lean proves there that the value is total by counting it.
 
