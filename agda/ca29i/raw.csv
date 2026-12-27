@@ -1,0 +1,302 @@
+round,history,way,histories,elapsed ms,allocated MB
+1,"256 keys, 16 paths: cold forks, two rounds","budget 8192, nobody gives up",1,189.201,41.890
+1,"256 keys, 16 paths: cold forks, two rounds",from the start,1,8343.898,140.980
+1,"256 keys, 16 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,311.354,59.182
+1,"256 keys, 16 paths: cold forks, one round, then four of them","budget 256, nobody gives up",1,311.098,59.183
+1,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,312.910,59.172
+1,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, the oldest gives up",1,161.274,42.230
+1,"256 keys, 16 paths: cold forks, one round, then four of them","budget 8192, nobody gives up",1,161.030,41.836
+1,"256 keys, 16 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,306.514,59.992
+1,"256 keys, 16 paths: one number, then forks, two rounds","budget 256, nobody gives up",1,351.511,58.980
+1,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,266.888,51.439
+1,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, the oldest gives up",1,334.770,60.581
+1,"256 keys, 16 paths: one number, then forks, two rounds","budget 8192, nobody gives up",1,14.902,25.506
+1,"256 keys, 16 paths: a fork, two numbers, release","budget 0, nobody gives up",1,343.755,59.017
+1,"256 keys, 16 paths: a fork, two numbers, release","budget 256, nobody gives up",1,191.484,41.853
+1,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,184.205,41.853
+1,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, the oldest gives up",1,181.745,41.853
+1,"256 keys, 16 paths: a fork, two numbers, release","budget 8192, nobody gives up",1,180.210,41.853
+1,"64 keys, 256 paths: cold forks, two rounds","budget 0, nobody gives up",1,529.615,105.068
+1,"64 keys, 256 paths: cold forks, two rounds","budget 64, nobody gives up",1,525.398,103.548
+1,"64 keys, 256 paths: cold forks, two rounds","budget 512, nobody gives up",1,466.401,92.893
+1,"64 keys, 256 paths: cold forks, two rounds","budget 512, the oldest gives up",1,533.737,105.828
+1,"64 keys, 256 paths: cold forks, two rounds","budget 2048, nobody gives up",1,271.676,56.335
+1,"64 keys, 256 paths: cold forks, two rounds",from the start,1,3529.931,445.002
+1,"64 keys, 256 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,537.828,105.013
+1,"64 keys, 256 paths: cold forks, one round, then four of them","budget 64, nobody gives up",1,536.987,105.014
+1,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, nobody gives up",1,529.766,105.003
+1,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, the oldest gives up",1,267.784,56.674
+1,"64 keys, 256 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,271.458,56.281
+1,"64 keys, 256 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,548.262,106.642
+1,"64 keys, 256 paths: one number, then forks, two rounds","budget 64, nobody gives up",1,528.563,103.668
+1,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, nobody gives up",1,405.175,82.396
+1,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, the oldest gives up",1,527.171,106.249
+1,"64 keys, 256 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,13.412,9.382
+1,"64 keys, 256 paths: a fork, two numbers, release","budget 0, nobody gives up",1,529.113,104.836
+1,"64 keys, 256 paths: a fork, two numbers, release","budget 64, nobody gives up",1,272.852,56.287
+1,"64 keys, 256 paths: a fork, two numbers, release","budget 512, nobody gives up",1,271.946,56.287
+1,"64 keys, 256 paths: a fork, two numbers, release","budget 512, the oldest gives up",1,273.911,56.287
+1,"64 keys, 256 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,272.510,56.287
+1,start and stop,-,0,0.566,0.073
+1,"256 keys, 16 paths: cold forks, two rounds","budget 0, nobody gives up",1,359.551,59.237
+1,"256 keys, 16 paths: cold forks, two rounds","budget 256, nobody gives up",1,348.432,58.698
+1,"256 keys, 16 paths: cold forks, two rounds","budget 2048, nobody gives up",1,311.785,54.909
+1,"256 keys, 16 paths: cold forks, two rounds","budget 2048, the oldest gives up",1,356.522,59.998
+2,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, the oldest gives up",1,161.909,42.230
+2,"256 keys, 16 paths: cold forks, one round, then four of them","budget 8192, nobody gives up",1,161.104,41.836
+2,"256 keys, 16 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,310.047,59.992
+2,"256 keys, 16 paths: one number, then forks, two rounds","budget 256, nobody gives up",1,354.194,58.980
+2,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,267.555,51.439
+2,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, the oldest gives up",1,333.106,60.581
+2,"256 keys, 16 paths: one number, then forks, two rounds","budget 8192, nobody gives up",1,15.274,25.506
+2,"256 keys, 16 paths: a fork, two numbers, release","budget 0, nobody gives up",1,346.666,59.017
+2,"256 keys, 16 paths: a fork, two numbers, release","budget 256, nobody gives up",1,192.430,41.853
+2,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,179.994,41.853
+2,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, the oldest gives up",1,184.219,41.853
+2,"256 keys, 16 paths: a fork, two numbers, release","budget 8192, nobody gives up",1,181.415,41.853
+2,"64 keys, 256 paths: cold forks, two rounds","budget 0, nobody gives up",1,529.579,105.068
+2,"64 keys, 256 paths: cold forks, two rounds","budget 64, nobody gives up",1,523.246,103.548
+2,"64 keys, 256 paths: cold forks, two rounds","budget 512, nobody gives up",1,466.211,92.893
+2,"64 keys, 256 paths: cold forks, two rounds","budget 512, the oldest gives up",1,529.692,105.828
+2,"64 keys, 256 paths: cold forks, two rounds","budget 2048, nobody gives up",1,411.647,56.335
+2,"64 keys, 256 paths: cold forks, two rounds",from the start,1,3590.537,445.002
+2,"64 keys, 256 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,541.844,105.013
+2,"64 keys, 256 paths: cold forks, one round, then four of them","budget 64, nobody gives up",1,533.485,105.014
+2,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, nobody gives up",1,689.662,105.003
+2,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, the oldest gives up",1,268.663,56.674
+2,"64 keys, 256 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,271.227,56.281
+2,"64 keys, 256 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,539.986,106.642
+2,"64 keys, 256 paths: one number, then forks, two rounds","budget 64, nobody gives up",1,534.439,103.668
+2,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, nobody gives up",1,405.311,82.396
+2,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, the oldest gives up",1,528.937,106.249
+2,"64 keys, 256 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,12.645,9.382
+2,"64 keys, 256 paths: a fork, two numbers, release","budget 0, nobody gives up",1,532.457,104.836
+2,"64 keys, 256 paths: a fork, two numbers, release","budget 64, nobody gives up",1,269.790,56.287
+2,"64 keys, 256 paths: a fork, two numbers, release","budget 512, nobody gives up",1,271.206,56.287
+2,"64 keys, 256 paths: a fork, two numbers, release","budget 512, the oldest gives up",1,268.065,56.287
+2,"64 keys, 256 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,268.764,56.287
+2,start and stop,-,0,0.535,0.073
+2,"256 keys, 16 paths: cold forks, two rounds","budget 0, nobody gives up",1,355.648,59.237
+2,"256 keys, 16 paths: cold forks, two rounds","budget 256, nobody gives up",1,347.056,58.698
+2,"256 keys, 16 paths: cold forks, two rounds","budget 2048, nobody gives up",1,315.661,54.909
+2,"256 keys, 16 paths: cold forks, two rounds","budget 2048, the oldest gives up",1,357.305,59.998
+2,"256 keys, 16 paths: cold forks, two rounds","budget 8192, nobody gives up",1,186.698,41.890
+2,"256 keys, 16 paths: cold forks, two rounds",from the start,1,8607.994,140.980
+2,"256 keys, 16 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,336.668,59.182
+2,"256 keys, 16 paths: cold forks, one round, then four of them","budget 256, nobody gives up",1,311.225,59.183
+2,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,310.241,59.172
+3,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, the oldest gives up",1,332.181,60.581
+3,"256 keys, 16 paths: one number, then forks, two rounds","budget 8192, nobody gives up",1,14.428,25.506
+3,"256 keys, 16 paths: a fork, two numbers, release","budget 0, nobody gives up",1,343.291,59.017
+3,"256 keys, 16 paths: a fork, two numbers, release","budget 256, nobody gives up",1,189.411,41.853
+3,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,182.783,41.853
+3,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, the oldest gives up",1,181.510,41.853
+3,"256 keys, 16 paths: a fork, two numbers, release","budget 8192, nobody gives up",1,186.117,41.853
+3,"64 keys, 256 paths: cold forks, two rounds","budget 0, nobody gives up",1,533.956,105.068
+3,"64 keys, 256 paths: cold forks, two rounds","budget 64, nobody gives up",1,522.869,103.548
+3,"64 keys, 256 paths: cold forks, two rounds","budget 512, nobody gives up",1,465.945,92.893
+3,"64 keys, 256 paths: cold forks, two rounds","budget 512, the oldest gives up",1,526.946,105.828
+3,"64 keys, 256 paths: cold forks, two rounds","budget 2048, nobody gives up",1,267.966,56.335
+3,"64 keys, 256 paths: cold forks, two rounds",from the start,1,3505.606,445.002
+3,"64 keys, 256 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,724.336,105.013
+3,"64 keys, 256 paths: cold forks, one round, then four of them","budget 64, nobody gives up",1,547.524,105.014
+3,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, nobody gives up",1,537.533,105.003
+3,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, the oldest gives up",1,549.148,56.674
+3,"64 keys, 256 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,270.223,56.281
+3,"64 keys, 256 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,535.909,106.642
+3,"64 keys, 256 paths: one number, then forks, two rounds","budget 64, nobody gives up",1,521.923,103.668
+3,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, nobody gives up",1,408.041,82.396
+3,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, the oldest gives up",1,531.529,106.249
+3,"64 keys, 256 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,12.472,9.382
+3,"64 keys, 256 paths: a fork, two numbers, release","budget 0, nobody gives up",1,529.619,104.836
+3,"64 keys, 256 paths: a fork, two numbers, release","budget 64, nobody gives up",1,268.154,56.287
+3,"64 keys, 256 paths: a fork, two numbers, release","budget 512, nobody gives up",1,269.826,56.287
+3,"64 keys, 256 paths: a fork, two numbers, release","budget 512, the oldest gives up",1,272.237,56.287
+3,"64 keys, 256 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,272.668,56.287
+3,start and stop,-,0,0.636,0.073
+3,"256 keys, 16 paths: cold forks, two rounds","budget 0, nobody gives up",1,356.674,59.237
+3,"256 keys, 16 paths: cold forks, two rounds","budget 256, nobody gives up",1,354.324,58.698
+3,"256 keys, 16 paths: cold forks, two rounds","budget 2048, nobody gives up",1,316.230,54.909
+3,"256 keys, 16 paths: cold forks, two rounds","budget 2048, the oldest gives up",1,360.233,59.998
+3,"256 keys, 16 paths: cold forks, two rounds","budget 8192, nobody gives up",1,194.733,41.890
+3,"256 keys, 16 paths: cold forks, two rounds",from the start,1,9050.404,140.980
+3,"256 keys, 16 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,312.416,59.182
+3,"256 keys, 16 paths: cold forks, one round, then four of them","budget 256, nobody gives up",1,310.626,59.183
+3,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,318.788,59.172
+3,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, the oldest gives up",1,166.020,42.230
+3,"256 keys, 16 paths: cold forks, one round, then four of them","budget 8192, nobody gives up",1,162.567,41.836
+3,"256 keys, 16 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,303.148,59.992
+3,"256 keys, 16 paths: one number, then forks, two rounds","budget 256, nobody gives up",1,349.068,58.980
+3,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,270.199,51.439
+4,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, the oldest gives up",1,183.735,41.853
+4,"256 keys, 16 paths: a fork, two numbers, release","budget 8192, nobody gives up",1,182.364,41.853
+4,"64 keys, 256 paths: cold forks, two rounds","budget 0, nobody gives up",1,597.342,105.068
+4,"64 keys, 256 paths: cold forks, two rounds","budget 64, nobody gives up",1,556.289,103.548
+4,"64 keys, 256 paths: cold forks, two rounds","budget 512, nobody gives up",1,470.557,92.893
+4,"64 keys, 256 paths: cold forks, two rounds","budget 512, the oldest gives up",1,934.086,105.828
+4,"64 keys, 256 paths: cold forks, two rounds","budget 2048, nobody gives up",1,268.103,56.335
+4,"64 keys, 256 paths: cold forks, two rounds",from the start,1,4137.669,445.002
+4,"64 keys, 256 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,545.009,105.013
+4,"64 keys, 256 paths: cold forks, one round, then four of them","budget 64, nobody gives up",1,539.593,105.014
+4,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, nobody gives up",1,538.933,105.003
+4,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, the oldest gives up",1,272.242,56.674
+4,"64 keys, 256 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,274.302,56.281
+4,"64 keys, 256 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,541.217,106.642
+4,"64 keys, 256 paths: one number, then forks, two rounds","budget 64, nobody gives up",1,522.383,103.668
+4,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, nobody gives up",1,408.569,82.396
+4,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, the oldest gives up",1,534.956,106.249
+4,"64 keys, 256 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,13.537,9.382
+4,"64 keys, 256 paths: a fork, two numbers, release","budget 0, nobody gives up",1,533.267,104.836
+4,"64 keys, 256 paths: a fork, two numbers, release","budget 64, nobody gives up",1,274.015,56.287
+4,"64 keys, 256 paths: a fork, two numbers, release","budget 512, nobody gives up",1,277.282,56.287
+4,"64 keys, 256 paths: a fork, two numbers, release","budget 512, the oldest gives up",1,273.451,56.287
+4,"64 keys, 256 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,288.627,56.287
+4,start and stop,-,0,0.514,0.073
+4,"256 keys, 16 paths: cold forks, two rounds","budget 0, nobody gives up",1,375.811,59.237
+4,"256 keys, 16 paths: cold forks, two rounds","budget 256, nobody gives up",1,355.611,58.698
+4,"256 keys, 16 paths: cold forks, two rounds","budget 2048, nobody gives up",1,314.297,54.909
+4,"256 keys, 16 paths: cold forks, two rounds","budget 2048, the oldest gives up",1,360.251,59.998
+4,"256 keys, 16 paths: cold forks, two rounds","budget 8192, nobody gives up",1,184.516,41.890
+4,"256 keys, 16 paths: cold forks, two rounds",from the start,1,8206.249,140.980
+4,"256 keys, 16 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,365.570,59.182
+4,"256 keys, 16 paths: cold forks, one round, then four of them","budget 256, nobody gives up",1,313.320,59.183
+4,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,317.510,59.172
+4,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, the oldest gives up",1,164.020,42.230
+4,"256 keys, 16 paths: cold forks, one round, then four of them","budget 8192, nobody gives up",1,163.216,41.836
+4,"256 keys, 16 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,305.500,59.992
+4,"256 keys, 16 paths: one number, then forks, two rounds","budget 256, nobody gives up",1,355.843,58.980
+4,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,270.152,51.439
+4,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, the oldest gives up",1,336.896,60.581
+4,"256 keys, 16 paths: one number, then forks, two rounds","budget 8192, nobody gives up",1,14.879,25.506
+4,"256 keys, 16 paths: a fork, two numbers, release","budget 0, nobody gives up",1,343.763,59.017
+4,"256 keys, 16 paths: a fork, two numbers, release","budget 256, nobody gives up",1,194.785,41.853
+4,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,186.178,41.853
+5,"64 keys, 256 paths: cold forks, two rounds","budget 512, the oldest gives up",1,677.070,105.828
+5,"64 keys, 256 paths: cold forks, two rounds","budget 2048, nobody gives up",1,341.966,56.335
+5,"64 keys, 256 paths: cold forks, two rounds",from the start,1,3518.792,445.002
+5,"64 keys, 256 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,536.659,105.013
+5,"64 keys, 256 paths: cold forks, one round, then four of them","budget 64, nobody gives up",1,538.751,105.014
+5,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, nobody gives up",1,530.585,105.003
+5,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, the oldest gives up",1,270.513,56.674
+5,"64 keys, 256 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,270.193,56.281
+5,"64 keys, 256 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,542.584,106.642
+5,"64 keys, 256 paths: one number, then forks, two rounds","budget 64, nobody gives up",1,527.908,103.668
+5,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, nobody gives up",1,410.733,82.396
+5,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, the oldest gives up",1,530.239,106.249
+5,"64 keys, 256 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,12.960,9.382
+5,"64 keys, 256 paths: a fork, two numbers, release","budget 0, nobody gives up",1,531.296,104.836
+5,"64 keys, 256 paths: a fork, two numbers, release","budget 64, nobody gives up",1,269.038,56.287
+5,"64 keys, 256 paths: a fork, two numbers, release","budget 512, nobody gives up",1,271.823,56.287
+5,"64 keys, 256 paths: a fork, two numbers, release","budget 512, the oldest gives up",1,270.022,56.287
+5,"64 keys, 256 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,269.778,56.287
+5,start and stop,-,0,0.508,0.073
+5,"256 keys, 16 paths: cold forks, two rounds","budget 0, nobody gives up",1,354.430,59.237
+5,"256 keys, 16 paths: cold forks, two rounds","budget 256, nobody gives up",1,349.608,58.698
+5,"256 keys, 16 paths: cold forks, two rounds","budget 2048, nobody gives up",1,311.538,54.909
+5,"256 keys, 16 paths: cold forks, two rounds","budget 2048, the oldest gives up",1,360.802,59.998
+5,"256 keys, 16 paths: cold forks, two rounds","budget 8192, nobody gives up",1,184.210,41.890
+5,"256 keys, 16 paths: cold forks, two rounds",from the start,1,8256.438,140.980
+5,"256 keys, 16 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,312.920,59.182
+5,"256 keys, 16 paths: cold forks, one round, then four of them","budget 256, nobody gives up",1,310.483,59.183
+5,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,319.963,59.172
+5,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, the oldest gives up",1,165.003,42.230
+5,"256 keys, 16 paths: cold forks, one round, then four of them","budget 8192, nobody gives up",1,163.745,41.836
+5,"256 keys, 16 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,309.298,59.992
+5,"256 keys, 16 paths: one number, then forks, two rounds","budget 256, nobody gives up",1,353.050,58.980
+5,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,269.517,51.439
+5,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, the oldest gives up",1,332.733,60.581
+5,"256 keys, 16 paths: one number, then forks, two rounds","budget 8192, nobody gives up",1,14.489,25.506
+5,"256 keys, 16 paths: a fork, two numbers, release","budget 0, nobody gives up",1,345.196,59.017
+5,"256 keys, 16 paths: a fork, two numbers, release","budget 256, nobody gives up",1,202.520,41.853
+5,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,182.548,41.853
+5,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, the oldest gives up",1,181.012,41.853
+5,"256 keys, 16 paths: a fork, two numbers, release","budget 8192, nobody gives up",1,182.015,41.853
+5,"64 keys, 256 paths: cold forks, two rounds","budget 0, nobody gives up",1,534.517,105.068
+5,"64 keys, 256 paths: cold forks, two rounds","budget 64, nobody gives up",1,528.715,103.548
+5,"64 keys, 256 paths: cold forks, two rounds","budget 512, nobody gives up",1,467.798,92.893
+6,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, nobody gives up",1,534.111,105.003
+6,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, the oldest gives up",1,271.747,56.674
+6,"64 keys, 256 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,273.488,56.281
+6,"64 keys, 256 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,546.947,106.642
+6,"64 keys, 256 paths: one number, then forks, two rounds","budget 64, nobody gives up",1,525.833,103.668
+6,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, nobody gives up",1,407.153,82.396
+6,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, the oldest gives up",1,530.394,106.249
+6,"64 keys, 256 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,12.961,9.382
+6,"64 keys, 256 paths: a fork, two numbers, release","budget 0, nobody gives up",1,530.613,104.836
+6,"64 keys, 256 paths: a fork, two numbers, release","budget 64, nobody gives up",1,269.524,56.287
+6,"64 keys, 256 paths: a fork, two numbers, release","budget 512, nobody gives up",1,269.595,56.287
+6,"64 keys, 256 paths: a fork, two numbers, release","budget 512, the oldest gives up",1,268.786,56.287
+6,"64 keys, 256 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,267.659,56.287
+6,start and stop,-,0,0.584,0.073
+6,"256 keys, 16 paths: cold forks, two rounds","budget 0, nobody gives up",1,353.255,59.237
+6,"256 keys, 16 paths: cold forks, two rounds","budget 256, nobody gives up",1,351.185,58.698
+6,"256 keys, 16 paths: cold forks, two rounds","budget 2048, nobody gives up",1,311.602,54.909
+6,"256 keys, 16 paths: cold forks, two rounds","budget 2048, the oldest gives up",1,359.939,59.998
+6,"256 keys, 16 paths: cold forks, two rounds","budget 8192, nobody gives up",1,184.683,41.890
+6,"256 keys, 16 paths: cold forks, two rounds",from the start,1,8339.164,140.980
+6,"256 keys, 16 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,309.451,59.182
+6,"256 keys, 16 paths: cold forks, one round, then four of them","budget 256, nobody gives up",1,307.036,59.183
+6,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,307.111,59.172
+6,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, the oldest gives up",1,162.687,42.230
+6,"256 keys, 16 paths: cold forks, one round, then four of them","budget 8192, nobody gives up",1,161.834,41.836
+6,"256 keys, 16 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,309.648,59.992
+6,"256 keys, 16 paths: one number, then forks, two rounds","budget 256, nobody gives up",1,350.779,58.980
+6,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,269.842,51.439
+6,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, the oldest gives up",1,336.753,60.581
+6,"256 keys, 16 paths: one number, then forks, two rounds","budget 8192, nobody gives up",1,14.891,25.506
+6,"256 keys, 16 paths: a fork, two numbers, release","budget 0, nobody gives up",1,348.196,59.017
+6,"256 keys, 16 paths: a fork, two numbers, release","budget 256, nobody gives up",1,194.251,41.853
+6,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,183.319,41.853
+6,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, the oldest gives up",1,187.955,41.853
+6,"256 keys, 16 paths: a fork, two numbers, release","budget 8192, nobody gives up",1,183.565,41.853
+6,"64 keys, 256 paths: cold forks, two rounds","budget 0, nobody gives up",1,538.325,105.068
+6,"64 keys, 256 paths: cold forks, two rounds","budget 64, nobody gives up",1,532.789,103.548
+6,"64 keys, 256 paths: cold forks, two rounds","budget 512, nobody gives up",1,473.001,92.893
+6,"64 keys, 256 paths: cold forks, two rounds","budget 512, the oldest gives up",1,536.196,105.828
+6,"64 keys, 256 paths: cold forks, two rounds","budget 2048, nobody gives up",1,275.495,56.335
+6,"64 keys, 256 paths: cold forks, two rounds",from the start,1,3617.490,445.002
+6,"64 keys, 256 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,589.201,105.013
+6,"64 keys, 256 paths: cold forks, one round, then four of them","budget 64, nobody gives up",1,536.689,105.014
+7,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, nobody gives up",1,406.882,82.396
+7,"64 keys, 256 paths: one number, then forks, two rounds","budget 512, the oldest gives up",1,532.223,106.249
+7,"64 keys, 256 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,13.206,9.382
+7,"64 keys, 256 paths: a fork, two numbers, release","budget 0, nobody gives up",1,529.412,104.836
+7,"64 keys, 256 paths: a fork, two numbers, release","budget 64, nobody gives up",1,269.299,56.287
+7,"64 keys, 256 paths: a fork, two numbers, release","budget 512, nobody gives up",1,268.205,56.287
+7,"64 keys, 256 paths: a fork, two numbers, release","budget 512, the oldest gives up",1,267.892,56.287
+7,"64 keys, 256 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,268.314,56.287
+7,start and stop,-,0,0.538,0.073
+7,"256 keys, 16 paths: cold forks, two rounds","budget 0, nobody gives up",1,400.218,59.237
+7,"256 keys, 16 paths: cold forks, two rounds","budget 256, nobody gives up",1,348.553,58.698
+7,"256 keys, 16 paths: cold forks, two rounds","budget 2048, nobody gives up",1,311.381,54.909
+7,"256 keys, 16 paths: cold forks, two rounds","budget 2048, the oldest gives up",1,357.139,59.998
+7,"256 keys, 16 paths: cold forks, two rounds","budget 8192, nobody gives up",1,186.118,41.890
+7,"256 keys, 16 paths: cold forks, two rounds",from the start,1,8140.063,140.980
+7,"256 keys, 16 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,309.444,59.182
+7,"256 keys, 16 paths: cold forks, one round, then four of them","budget 256, nobody gives up",1,310.027,59.183
+7,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,338.400,59.172
+7,"256 keys, 16 paths: cold forks, one round, then four of them","budget 2048, the oldest gives up",1,163.588,42.230
+7,"256 keys, 16 paths: cold forks, one round, then four of them","budget 8192, nobody gives up",1,162.820,41.836
+7,"256 keys, 16 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,302.898,59.992
+7,"256 keys, 16 paths: one number, then forks, two rounds","budget 256, nobody gives up",1,349.196,58.980
+7,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, nobody gives up",1,278.580,51.439
+7,"256 keys, 16 paths: one number, then forks, two rounds","budget 2048, the oldest gives up",1,334.476,60.581
+7,"256 keys, 16 paths: one number, then forks, two rounds","budget 8192, nobody gives up",1,15.658,25.506
+7,"256 keys, 16 paths: a fork, two numbers, release","budget 0, nobody gives up",1,346.301,59.017
+7,"256 keys, 16 paths: a fork, two numbers, release","budget 256, nobody gives up",1,189.920,41.853
+7,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, nobody gives up",1,184.579,41.853
+7,"256 keys, 16 paths: a fork, two numbers, release","budget 2048, the oldest gives up",1,184.905,41.853
+7,"256 keys, 16 paths: a fork, two numbers, release","budget 8192, nobody gives up",1,181.462,41.853
+7,"64 keys, 256 paths: cold forks, two rounds","budget 0, nobody gives up",1,532.518,105.068
+7,"64 keys, 256 paths: cold forks, two rounds","budget 64, nobody gives up",1,528.433,103.548
+7,"64 keys, 256 paths: cold forks, two rounds","budget 512, nobody gives up",1,461.861,92.893
+7,"64 keys, 256 paths: cold forks, two rounds","budget 512, the oldest gives up",1,529.056,105.828
+7,"64 keys, 256 paths: cold forks, two rounds","budget 2048, nobody gives up",1,267.928,56.335
+7,"64 keys, 256 paths: cold forks, two rounds",from the start,1,3529.243,445.002
+7,"64 keys, 256 paths: cold forks, one round, then four of them","budget 0, nobody gives up",1,534.772,105.013
+7,"64 keys, 256 paths: cold forks, one round, then four of them","budget 64, nobody gives up",1,533.487,105.014
+7,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, nobody gives up",1,539.805,105.003
+7,"64 keys, 256 paths: cold forks, one round, then four of them","budget 512, the oldest gives up",1,269.627,56.674
+7,"64 keys, 256 paths: cold forks, one round, then four of them","budget 2048, nobody gives up",1,265.717,56.281
+7,"64 keys, 256 paths: one number, then forks, two rounds","budget 0, nobody gives up",1,531.798,106.642
+7,"64 keys, 256 paths: one number, then forks, two rounds","budget 64, nobody gives up",1,517.048,103.668

@@ -1,0 +1,65 @@
+compared, each history: what is told with both rules, and by names and requests alone with a selection from the start for each number; how many
+places all sessions hold after each command; and the distinct places in memory at the end. `k`: nobody gives up places. `o`: the oldest ones do.
+requests: 2135
+k: sessions that gave up places for another one: 0
+histories, each with both rules: 8540
+  commands in them: 204960
+  told `no slot`: 24941
+  told `no session`: 37238
+  told `none`: 58298
+k: forks that begin with places: 13383
+k: forks that begin without places: 1311
+k: places charged at the end: 14363
+k: places in memory at the end: 11844
+o: sessions that gave up places for another one: 3893
+o: forks that begin with places: 13757
+o: forks that begin without places: 937
+o: places charged at the end: 14161
+o: places in memory at the end: 11829
+noticed: forks that aren't charged pass the budget in 968 histories
+refused: 11 malformed requests
+what one history enters: paths looked at for a key's bit (is it drawn, a path halved, one side taken); then the most places that are charged
+after a command; and for the last pool: places charged, distinct places in memory, distinct objects, and their size in kB, request and paths included
+history | way | paths looked at | most charged | charged at the end | in memory | objects | kB
+256 keys, 16 paths: cold forks, two rounds | budget 0, nobody gives up | 422016 | 0 | 0 | 0 | 37956 | 913
+256 keys, 16 paths: cold forks, two rounds | budget 256, nobody gives up | 415422 | 256 | 256 | 256 | 38999 | 936
+256 keys, 16 paths: cold forks, two rounds | budget 2048, nobody gives up | 369264 | 2048 | 2048 | 2048 | 46084 | 1099
+256 keys, 16 paths: cold forks, two rounds | budget 2048, the oldest gives up | 422016 | 2048 | 2048 | 2048 | 46153 | 1101
+256 keys, 16 paths: cold forks, two rounds | budget 8192, nobody gives up | 211008 | 8192 | 8192 | 8192 | 70368 | 1658
+256 keys, 16 paths: cold forks, two rounds | from the start | 390336 | - | - | - | - | -
+256 keys, 16 paths: cold forks, one round, then four of them | budget 0, nobody gives up | 422016 | 0 | 0 | 0 | 37956 | 913
+256 keys, 16 paths: cold forks, one round, then four of them | budget 256, nobody gives up | 422016 | 256 | 256 | 256 | 38999 | 936
+256 keys, 16 paths: cold forks, one round, then four of them | budget 2048, nobody gives up | 422016 | 2048 | 2048 | 2048 | 46083 | 1099
+256 keys, 16 paths: cold forks, one round, then four of them | budget 2048, the oldest gives up | 211008 | 2048 | 2048 | 2048 | 46152 | 1101
+256 keys, 16 paths: cold forks, one round, then four of them | budget 8192, nobody gives up | 211008 | 8192 | 8192 | 8192 | 70367 | 1658
+256 keys, 16 paths: one number, then forks, two rounds | budget 0, nobody gives up | 428610 | 0 | 0 | 0 | 37956 | 913
+256 keys, 16 paths: one number, then forks, two rounds | budget 256, nobody gives up | 415422 | 256 | 256 | 256 | 39089 | 939
+256 keys, 16 paths: one number, then forks, two rounds | budget 2048, nobody gives up | 323106 | 2048 | 2048 | 256 | 39069 | 938
+256 keys, 16 paths: one number, then forks, two rounds | budget 2048, the oldest gives up | 422016 | 2048 | 2048 | 2048 | 46153 | 1101
+256 keys, 16 paths: one number, then forks, two rounds | budget 8192, nobody gives up | 6594 | 8192 | 8192 | 256 | 38996 | 936
+256 keys, 16 paths: a fork, two numbers, release | budget 0, nobody gives up | 422016 | 0 | 0 | 0 | 37832 | 909
+256 keys, 16 paths: a fork, two numbers, release | budget 256, nobody gives up | 211008 | 256 | 0 | 0 | 37832 | 909
+256 keys, 16 paths: a fork, two numbers, release | budget 2048, nobody gives up | 211008 | 256 | 0 | 0 | 37832 | 909
+256 keys, 16 paths: a fork, two numbers, release | budget 2048, the oldest gives up | 211008 | 256 | 0 | 0 | 37832 | 909
+256 keys, 16 paths: a fork, two numbers, release | budget 8192, nobody gives up | 211008 | 256 | 0 | 0 | 37832 | 909
+64 keys, 256 paths: cold forks, two rounds | budget 0, nobody gives up | 1424768 | 0 | 0 | 0 | 21218 | 508
+64 keys, 256 paths: cold forks, two rounds | budget 64, nobody gives up | 1402506 | 64 | 64 | 64 | 22161 | 530
+64 keys, 256 paths: cold forks, two rounds | budget 512, nobody gives up | 1246672 | 512 | 512 | 512 | 28546 | 676
+64 keys, 256 paths: cold forks, two rounds | budget 512, the oldest gives up | 1424768 | 512 | 512 | 512 | 28615 | 678
+64 keys, 256 paths: cold forks, two rounds | budget 2048, nobody gives up | 712384 | 2048 | 2048 | 2048 | 50430 | 1179
+64 keys, 256 paths: cold forks, two rounds | from the start | 1433280 | - | - | - | - | -
+64 keys, 256 paths: cold forks, one round, then four of them | budget 0, nobody gives up | 1424768 | 0 | 0 | 0 | 21218 | 508
+64 keys, 256 paths: cold forks, one round, then four of them | budget 64, nobody gives up | 1424768 | 64 | 64 | 64 | 22161 | 530
+64 keys, 256 paths: cold forks, one round, then four of them | budget 512, nobody gives up | 1424768 | 512 | 512 | 512 | 28545 | 676
+64 keys, 256 paths: cold forks, one round, then four of them | budget 512, the oldest gives up | 712384 | 512 | 512 | 512 | 28614 | 678
+64 keys, 256 paths: cold forks, one round, then four of them | budget 2048, nobody gives up | 712384 | 2048 | 2048 | 2048 | 50429 | 1179
+64 keys, 256 paths: one number, then forks, two rounds | budget 0, nobody gives up | 1447030 | 0 | 0 | 0 | 21218 | 508
+64 keys, 256 paths: one number, then forks, two rounds | budget 64, nobody gives up | 1402506 | 64 | 64 | 64 | 22251 | 532
+64 keys, 256 paths: one number, then forks, two rounds | budget 512, nobody gives up | 1090838 | 512 | 512 | 64 | 22231 | 532
+64 keys, 256 paths: one number, then forks, two rounds | budget 512, the oldest gives up | 1424768 | 512 | 512 | 512 | 28615 | 678
+64 keys, 256 paths: one number, then forks, two rounds | budget 2048, nobody gives up | 22262 | 2048 | 2048 | 64 | 22158 | 530
+64 keys, 256 paths: a fork, two numbers, release | budget 0, nobody gives up | 1424768 | 0 | 0 | 0 | 21094 | 505
+64 keys, 256 paths: a fork, two numbers, release | budget 64, nobody gives up | 712384 | 64 | 0 | 0 | 21094 | 505
+64 keys, 256 paths: a fork, two numbers, release | budget 512, nobody gives up | 712384 | 64 | 0 | 0 | 21094 | 505
+64 keys, 256 paths: a fork, two numbers, release | budget 512, the oldest gives up | 712384 | 64 | 0 | 0 | 21094 | 505
+64 keys, 256 paths: a fork, two numbers, release | budget 2048, nobody gives up | 712384 | 64 | 0 | 0 | 21094 | 505

@@ -1,0 +1,46 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+history | way | histories | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.54 (0.51-0.64) | 0.07 | 0.05
+256 keys, 16 paths: cold forks, two rounds | budget 0, nobody gives up | 1 | 356.67 (353.25-400.22) | 59.24 | 1.20
+256 keys, 16 paths: cold forks, two rounds | budget 256, nobody gives up | 1 | 349.61 (347.06-355.61) | 58.70 | 1.20
+256 keys, 16 paths: cold forks, two rounds | budget 2048, nobody gives up | 1 | 311.78 (311.38-316.23) | 54.91 | 1.34
+256 keys, 16 paths: cold forks, two rounds | budget 2048, the oldest gives up | 1 | 359.94 (356.52-360.80) | 60.00 | 1.35
+256 keys, 16 paths: cold forks, two rounds | budget 8192, nobody gives up | 1 | 186.12 (184.21-194.73) | 41.89 | 1.83
+256 keys, 16 paths: cold forks, two rounds | from the start | 1 | 8339.16 (8140.06-9050.40) | 140.98 | 1.32
+256 keys, 16 paths: cold forks, one round, then four of them | budget 0, nobody gives up | 1 | 312.42 (309.44-365.57) | 59.18 | 1.18
+256 keys, 16 paths: cold forks, one round, then four of them | budget 256, nobody gives up | 1 | 310.63 (307.04-313.32) | 59.18 | 1.20
+256 keys, 16 paths: cold forks, one round, then four of them | budget 2048, nobody gives up | 1 | 317.51 (307.11-338.40) | 59.17 | 1.34
+256 keys, 16 paths: cold forks, one round, then four of them | budget 2048, the oldest gives up | 1 | 163.59 (161.27-166.02) | 42.23 | 1.35
+256 keys, 16 paths: cold forks, one round, then four of them | budget 8192, nobody gives up | 1 | 162.57 (161.03-163.75) | 41.84 | 1.84
+256 keys, 16 paths: one number, then forks, two rounds | budget 0, nobody gives up | 1 | 306.51 (302.90-310.05) | 59.99 | 1.19
+256 keys, 16 paths: one number, then forks, two rounds | budget 256, nobody gives up | 1 | 351.51 (349.07-355.84) | 58.98 | 1.20
+256 keys, 16 paths: one number, then forks, two rounds | budget 2048, nobody gives up | 1 | 269.84 (266.89-278.58) | 51.44 | 1.19
+256 keys, 16 paths: one number, then forks, two rounds | budget 2048, the oldest gives up | 1 | 334.48 (332.18-336.90) | 60.58 | 1.37
+256 keys, 16 paths: one number, then forks, two rounds | budget 8192, nobody gives up | 1 | 14.89 (14.43-15.66) | 25.51 | 1.19
+256 keys, 16 paths: a fork, two numbers, release | budget 0, nobody gives up | 1 | 345.20 (343.29-348.20) | 59.02 | 1.19
+256 keys, 16 paths: a fork, two numbers, release | budget 256, nobody gives up | 1 | 192.43 (189.41-202.52) | 41.85 | 1.19
+256 keys, 16 paths: a fork, two numbers, release | budget 2048, nobody gives up | 1 | 183.32 (179.99-186.18) | 41.85 | 1.19
+256 keys, 16 paths: a fork, two numbers, release | budget 2048, the oldest gives up | 1 | 183.74 (181.01-187.96) | 41.85 | 1.19
+256 keys, 16 paths: a fork, two numbers, release | budget 8192, nobody gives up | 1 | 182.02 (180.21-186.12) | 41.85 | 1.19
+64 keys, 256 paths: cold forks, two rounds | budget 0, nobody gives up | 1 | 533.96 (529.58-597.34) | 105.07 | 0.68
+64 keys, 256 paths: cold forks, two rounds | budget 64, nobody gives up | 1 | 528.43 (522.87-556.29) | 103.55 | 0.68
+64 keys, 256 paths: cold forks, two rounds | budget 512, nobody gives up | 1 | 466.40 (461.86-473.00) | 92.89 | 0.81
+64 keys, 256 paths: cold forks, two rounds | budget 512, the oldest gives up | 1 | 533.74 (526.95-934.09) | 105.83 | 0.82
+64 keys, 256 paths: cold forks, two rounds | budget 2048, nobody gives up | 1 | 271.68 (267.93-411.65) | 56.34 | 1.30
+64 keys, 256 paths: cold forks, two rounds | from the start | 1 | 3529.93 (3505.61-4137.67) | 445.00 | 1.06
+64 keys, 256 paths: cold forks, one round, then four of them | budget 0, nobody gives up | 1 | 541.84 (534.77-724.34) | 105.01 | 0.68
+64 keys, 256 paths: cold forks, one round, then four of them | budget 64, nobody gives up | 1 | 536.99 (533.49-547.52) | 105.01 | 0.68
+64 keys, 256 paths: cold forks, one round, then four of them | budget 512, nobody gives up | 1 | 537.53 (529.77-689.66) | 105.00 | 0.82
+64 keys, 256 paths: cold forks, one round, then four of them | budget 512, the oldest gives up | 1 | 270.51 (267.78-549.15) | 56.67 | 0.82
+64 keys, 256 paths: cold forks, one round, then four of them | budget 2048, nobody gives up | 1 | 271.23 (265.72-274.30) | 56.28 | 1.29
+64 keys, 256 paths: one number, then forks, two rounds | budget 0, nobody gives up | 1 | 541.22 (531.80-548.26) | 106.64 | 0.67
+64 keys, 256 paths: one number, then forks, two rounds | budget 64, nobody gives up | 1 | 525.83 (517.05-534.44) | 103.67 | 0.67
+64 keys, 256 paths: one number, then forks, two rounds | budget 512, nobody gives up | 1 | 407.15 (405.18-410.73) | 82.40 | 0.68
+64 keys, 256 paths: one number, then forks, two rounds | budget 512, the oldest gives up | 1 | 530.39 (527.17-534.96) | 106.25 | 0.84
+64 keys, 256 paths: one number, then forks, two rounds | budget 2048, nobody gives up | 1 | 12.96 (12.47-13.54) | 9.38 | 0.67
+64 keys, 256 paths: a fork, two numbers, release | budget 0, nobody gives up | 1 | 530.61 (529.11-533.27) | 104.84 | 0.68
+64 keys, 256 paths: a fork, two numbers, release | budget 64, nobody gives up | 1 | 269.52 (268.15-274.01) | 56.29 | 0.68
+64 keys, 256 paths: a fork, two numbers, release | budget 512, nobody gives up | 1 | 271.21 (268.21-277.28) | 56.29 | 0.68
+64 keys, 256 paths: a fork, two numbers, release | budget 512, the oldest gives up | 1 | 270.02 (267.89-273.91) | 56.29 | 0.68
+64 keys, 256 paths: a fork, two numbers, release | budget 2048, nobody gives up | 1 | 269.78 (267.66-288.63) | 56.29 | 0.68

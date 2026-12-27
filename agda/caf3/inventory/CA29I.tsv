@@ -1,0 +1,12 @@
+# Step CA29I. ../gate.py explains the kinds.
+driver	ca29i/Held.agda	--cubical-compatible	CA29I.Program's last pools, copied once and counted in memory; what ca29i/run.py compares
+driver	ca29i/Main.agda	--cubical-compatible	CA29I.Program as a program; what ca29i/run.py compares, counts and times
+library	ca29i/ca29i.agda-lib	name: cleap-agda-ca29i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29I/Fresh.agda	--safe --cubical-compatible
+core-root	clients/CA29I/Pool.agda	--safe --cubical-compatible
+core-root	clients/CA29I/Within.agda	--safe --cubical-compatible
+support-root	clients/CA29I/Program.agda	--safe --cubical-compatible	Text in and out, the wrong pool, and the pools whose memory is counted; safe and compatible, as the library asks
+refused	test/refused/CA29I/ForksForFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29I/NamesAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29I/SharedOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,146 @@
+compared: 2400 requests: the first answers by the reader with the index, with CA19B's conditions and by CA23G's, the status, the steps along names for each block and up to the last answer, the conditions and their places
+  with a split: 1266
+  with an earlier decision: 1416
+  cut: 858
+  no answer: 1202
+  the reader stops before the last block that costs something: 1300
+  blocks where the list looks at fewer bits: 2040
+  the same: 579
+  the index looks at fewer: 1727
+  the two bind other places: 462
+noticed: conditions without the decisions, other answers at 586 requests
+refused: 5 malformed requests
+the crossing, by the definitions: names, bits shared | steps by the list | by the index, all of its writes made
+1, 0 | 0 | 0
+2, 0 | 1 | 3
+3, 0 | 4 | 7
+4, 0 | 8 | 12
+5, 0 | 14 | 16
+6, 0 | 22 | 22
+8, 0 | 43 | 35
+16, 0 | 202 | 95
+64, 0 | 3768 | 607
+1, 8 | 0 | 0
+2, 8 | 9 | 27
+3, 8 | 28 | 47
+4, 8 | 56 | 68
+5, 8 | 94 | 88
+6, 8 | 142 | 110
+8, 8 | 267 | 155
+16, 8 | 1162 | 343
+64, 8 | 19896 | 1623
+1, 64 | 0 | 0
+2, 64 | 65 | 195
+3, 64 | 196 | 327
+4, 64 | 392 | 460
+5, 64 | 654 | 592
+6, 64 | 982 | 726
+8, 64 | 1835 | 995
+16, 64 | 7882 | 2079
+64, 64 | 132792 | 8735
+whole plans, by the definitions, up to the last answer: plan | by the list / by the index
+8 blocks: 32 names, 0 bits shared, answers wanted: 1 | 951/255
+8 blocks: 32 names, 0 bits shared, answers wanted: 8 | 9254/2261
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1 | 155/103
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8 | 1423/934
+8 blocks: one name, 0 bits shared, answers wanted: 1 | 63/65
+8 blocks: one name, 0 bits shared, answers wanted: 8 | 546/610
+32 decisions and one block: 32 other names, 0 bits shared | 2879/496
+32 decisions and one block: the newest decided name, 0 bits shared | 2/136
+32 decisions and one block: all decided names, 0 bits shared | 1945/301
+8 blocks: 32 names, 64 bits shared, answers wanted: 1 | 34743/4415
+8 blocks: 32 names, 64 bits shared, answers wanted: 8 | 334886/37269
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1 | 5275/2471
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8 | 49295/21606
+8 blocks: one name, 64 bits shared, answers wanted: 1 | 2111/2241
+8 blocks: one name, 64 bits shared, answers wanted: 8 | 18658/19746
+32 decisions and one block: 32 other names, 64 bits shared | 100159/6640
+32 decisions and one block: the newest decided name, 64 bits shared | 66/2248
+32 decisions and one block: all decided names, 64 bits shared | 67481/4397
+what one request enters: steps that compare two names (Kics.Runtime.sameID), steps along a label (CA11C.Compressed.meet), steps that copy a part of one (its common), writes (its put), solver starts
+(CA15A.Solve.store), steps along the store (CA13H.Store.meet). Engines as in the program
+case, engine | sameID | label | copy | put | solver | store
+2 names, 0 bits shared, c | 0 | 1 | 0 | 1 | 0 | 0
+2 names, 0 bits shared, d | 1 | 0 | 0 | 0 | 0 | 0
+4 names, 0 bits shared, c | 0 | 7 | 1 | 3 | 0 | 0
+4 names, 0 bits shared, d | 8 | 0 | 0 | 0 | 0 | 0
+6 names, 0 bits shared, c | 0 | 16 | 2 | 7 | 0 | 0
+6 names, 0 bits shared, d | 22 | 0 | 0 | 0 | 0 | 0
+8 names, 0 bits shared, c | 0 | 26 | 2 | 12 | 0 | 0
+8 names, 0 bits shared, d | 43 | 0 | 0 | 0 | 0 | 0
+16 names, 0 bits shared, c | 0 | 78 | 4 | 38 | 0 | 0
+16 names, 0 bits shared, d | 202 | 0 | 0 | 0 | 0 | 0
+64 names, 0 bits shared, c | 0 | 542 | 16 | 270 | 0 | 0
+64 names, 0 bits shared, d | 3768 | 0 | 0 | 0 | 0 | 0
+2 names, 64 bits shared, c | 0 | 65 | 0 | 1 | 0 | 0
+2 names, 64 bits shared, d | 65 | 0 | 0 | 0 | 0 | 0
+4 names, 64 bits shared, c | 0 | 327 | 65 | 3 | 0 | 0
+4 names, 64 bits shared, d | 392 | 0 | 0 | 0 | 0 | 0
+6 names, 64 bits shared, c | 0 | 592 | 66 | 7 | 0 | 0
+6 names, 64 bits shared, d | 982 | 0 | 0 | 0 | 0 | 0
+8 names, 64 bits shared, c | 0 | 858 | 66 | 12 | 0 | 0
+8 names, 64 bits shared, d | 1835 | 0 | 0 | 0 | 0 | 0
+16 names, 64 bits shared, c | 0 | 1934 | 68 | 38 | 0 | 0
+16 names, 64 bits shared, d | 7882 | 0 | 0 | 0 | 0 | 0
+64 names, 64 bits shared, c | 0 | 8542 | 80 | 270 | 0 | 0
+64 names, 64 bits shared, d | 132792 | 0 | 0 | 0 | 0 | 0
+the empty name, 64 times, c | 0 | 63 | 0 | 1 | 0 | 0
+the empty name, 64 times, d | 63 | 0 | 0 | 0 | 0 | 0
+one name of 65 bits, 64 times, c | 0 | 4158 | 0 | 1 | 0 | 0
+one name of 65 bits, 64 times, d | 4158 | 0 | 0 | 0 | 0 | 0
+the 64 names behind 64 bits, c | 0 | 8542 | 80 | 270 | 0 | 0
+the 64 names behind 64 bits, d | 132792 | 0 | 0 | 0 | 0 | 0
+8 blocks: 32 names, 0 bits shared, answers wanted: 1, r | 951 | 222 | 8 | 109 | 1 | 528
+8 blocks: 32 names, 0 bits shared, answers wanted: 1, o | 1902 | 0 | 0 | 0 | 1 | 528
+8 blocks: 32 names, 0 bits shared, answers wanted: 1, l | 1902 | 0 | 0 | 0 | 1 | 528
+8 blocks: 32 names, 0 bits shared, answers wanted: 8, r | 9371 | 1990 | 71 | 955 | 8 | 4224
+8 blocks: 32 names, 0 bits shared, answers wanted: 8, o | 18625 | 0 | 0 | 0 | 8 | 4224
+8 blocks: 32 names, 0 bits shared, answers wanted: 8, l | 18625 | 0 | 0 | 0 | 8 | 4224
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1, r | 155 | 100 | 3 | 10 | 1 | 1452
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1, o | 310 | 0 | 0 | 0 | 1 | 1452
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 1, l | 310 | 0 | 0 | 0 | 1 | 1452
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8, r | 1540 | 897 | 31 | 150 | 8 | 11616
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8, o | 2963 | 0 | 0 | 0 | 8 | 11616
+8 blocks: 4 names in turns, 0 bits shared, answers wanted: 8, l | 2963 | 0 | 0 | 0 | 8 | 11616
+8 blocks: one name, 0 bits shared, answers wanted: 1, r | 63 | 64 | 1 | 2 | 1 | 1551
+8 blocks: one name, 0 bits shared, answers wanted: 1, o | 126 | 0 | 0 | 0 | 1 | 1551
+8 blocks: one name, 0 bits shared, answers wanted: 1, l | 126 | 0 | 0 | 0 | 1 | 1551
+8 blocks: one name, 0 bits shared, answers wanted: 8, r | 663 | 561 | 13 | 58 | 8 | 12408
+8 blocks: one name, 0 bits shared, answers wanted: 8, o | 1209 | 0 | 0 | 0 | 8 | 12408
+8 blocks: one name, 0 bits shared, answers wanted: 8, l | 1209 | 0 | 0 | 0 | 8 | 12408
+32 decisions and one block: 32 other names, 0 bits shared, r | 2879 | 428 | 19 | 248 | 1 | 0
+32 decisions and one block: 32 other names, 0 bits shared, o | 5758 | 0 | 0 | 0 | 1 | 0
+32 decisions and one block: 32 other names, 0 bits shared, l | 5758 | 0 | 0 | 0 | 1 | 0
+32 decisions and one block: the newest decided name, 0 bits shared, r | 2 | 48 | 2 | 47 | 1 | 1
+32 decisions and one block: the newest decided name, 0 bits shared, o | 4 | 0 | 0 | 0 | 1 | 1
+32 decisions and one block: the newest decided name, 0 bits shared, l | 4 | 0 | 0 | 0 | 1 | 1
+32 decisions and one block: all decided names, 0 bits shared, r | 1056 | 285 | 16 | 119 | 1 | 528
+32 decisions and one block: all decided names, 0 bits shared, o | 3001 | 0 | 0 | 0 | 1 | 528
+32 decisions and one block: all decided names, 0 bits shared, l | 3001 | 0 | 0 | 0 | 1 | 528
+8 blocks: 32 names, 64 bits shared, answers wanted: 1, r | 34743 | 4254 | 72 | 109 | 1 | 528
+8 blocks: 32 names, 64 bits shared, answers wanted: 1, o | 69486 | 0 | 0 | 0 | 1 | 528
+8 blocks: 32 names, 64 bits shared, answers wanted: 1, l | 69486 | 0 | 0 | 0 | 1 | 528
+8 blocks: 32 names, 64 bits shared, answers wanted: 8, r | 339931 | 35974 | 583 | 955 | 8 | 4224
+8 blocks: 32 names, 64 bits shared, answers wanted: 8, o | 674817 | 0 | 0 | 0 | 8 | 4224
+8 blocks: 32 names, 64 bits shared, answers wanted: 8, l | 674817 | 0 | 0 | 0 | 8 | 4224
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1, r | 5275 | 2404 | 67 | 10 | 1 | 1452
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1, o | 10550 | 0 | 0 | 0 | 1 | 1452
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 1, l | 10550 | 0 | 0 | 0 | 1 | 1452
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8, r | 54340 | 21057 | 543 | 150 | 8 | 11616
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8, o | 103635 | 0 | 0 | 0 | 8 | 11616
+8 blocks: 4 names in turns, 64 bits shared, answers wanted: 8, l | 103635 | 0 | 0 | 0 | 8 | 11616
+8 blocks: one name, 64 bits shared, answers wanted: 1, r | 2111 | 2176 | 65 | 2 | 1 | 1551
+8 blocks: one name, 64 bits shared, answers wanted: 1, o | 4222 | 0 | 0 | 0 | 1 | 1551
+8 blocks: one name, 64 bits shared, answers wanted: 1, l | 4222 | 0 | 0 | 0 | 1 | 1551
+8 blocks: one name, 64 bits shared, answers wanted: 8, r | 23703 | 19185 | 525 | 58 | 8 | 12408
+8 blocks: one name, 64 bits shared, answers wanted: 8, o | 42361 | 0 | 0 | 0 | 8 | 12408
+8 blocks: one name, 64 bits shared, answers wanted: 8, l | 42361 | 0 | 0 | 0 | 8 | 12408
+32 decisions and one block: 32 other names, 64 bits shared, r | 100159 | 6444 | 83 | 248 | 1 | 0
+32 decisions and one block: 32 other names, 64 bits shared, o | 200318 | 0 | 0 | 0 | 1 | 0
+32 decisions and one block: 32 other names, 64 bits shared, l | 200318 | 0 | 0 | 0 | 1 | 0
+32 decisions and one block: the newest decided name, 64 bits shared, r | 66 | 2096 | 66 | 47 | 1 | 1
+32 decisions and one block: the newest decided name, 64 bits shared, o | 132 | 0 | 0 | 0 | 1 | 1
+32 decisions and one block: the newest decided name, 64 bits shared, l | 132 | 0 | 0 | 0 | 1 | 1
+32 decisions and one block: all decided names, 64 bits shared, r | 34848 | 4317 | 80 | 119 | 1 | 528
+32 decisions and one block: all decided names, 64 bits shared, o | 102329 | 0 | 0 | 0 | 1 | 528
+32 decisions and one block: all decided names, 64 bits shared, l | 102329 | 0 | 0 | 0 | 1 | 528

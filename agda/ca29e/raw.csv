@@ -1,0 +1,260 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"8 names, the first pair is empty",u,20,2.607,5.066
+1,"8 names, the first pair is empty",v,20,2.096,3.845
+1,"8 names, no two share",u,20,2.204,4.397
+1,"8 names, no two share",v,20,1.748,2.994
+1,"8 names, the first block is empty",u,20,2.649,4.322
+1,"8 names, the first block is empty",v,20,1.406,2.311
+1,"8 names, two blocks are empty",u,20,2.159,3.575
+1,"8 names, two blocks are empty",v,20,0.914,1.170
+1,"32 names, the same image",u,20,12.879,79.807
+1,"32 names, the same image",v,20,12.316,79.809
+1,"32 names, each two share, all three don't",u,20,11.287,66.709
+1,"32 names, each two share, all three don't",v,20,11.366,66.711
+1,"32 names, the first pair is empty",u,20,9.497,57.844
+1,"32 names, the first pair is empty",v,20,8.244,43.601
+1,"32 names, no two share",u,20,7.861,42.639
+1,"32 names, no two share",v,20,5.744,27.745
+1,"32 names, the first block is empty",u,20,8.670,46.172
+1,"32 names, the first block is empty",v,20,5.217,24.362
+1,"32 names, two blocks are empty",u,20,6.187,34.498
+1,"32 names, two blocks are empty",v,20,2.747,8.903
+1,"64 names, the same image",u,20,45.767,304.177
+1,"64 names, the same image",v,20,48.397,304.178
+1,"64 names, each two share, all three don't",u,20,39.810,252.197
+1,"64 names, each two share, all three don't",v,20,39.612,252.199
+1,"64 names, the first pair is empty",u,20,48.203,218.282
+1,"64 names, the first pair is empty",v,20,28.039,164.600
+1,"64 names, no two share",u,20,25.670,155.301
+1,"64 names, no two share",v,20,17.737,100.343
+1,"64 names, the first block is empty",u,20,27.870,171.967
+1,"64 names, the first block is empty",v,20,16.391,91.073
+1,"64 names, two blocks are empty",u,20,19.867,125.648
+1,"64 names, two blocks are empty",v,20,6.885,31.148
+1,start and stop,-,0,0.449,0.073
+1,"8 names, the same image",u,20,2.521,6.623
+1,"8 names, the same image",v,20,2.361,6.624
+1,"8 names, each two share, all three don't",u,20,2.632,5.785
+1,"8 names, each two share, all three don't",v,20,2.280,5.787
+2,"8 names, the first block is empty",v,20,1.446,2.311
+2,"8 names, two blocks are empty",u,20,1.769,3.575
+2,"8 names, two blocks are empty",v,20,0.909,1.170
+2,"32 names, the same image",u,20,13.117,79.807
+2,"32 names, the same image",v,20,13.099,79.809
+2,"32 names, each two share, all three don't",u,20,11.234,66.709
+2,"32 names, each two share, all three don't",v,20,11.166,66.711
+2,"32 names, the first pair is empty",u,20,10.153,57.844
+2,"32 names, the first pair is empty",v,20,7.952,43.601
+2,"32 names, no two share",u,20,8.275,42.639
+2,"32 names, no two share",v,20,6.035,27.745
+2,"32 names, the first block is empty",u,20,8.099,46.172
+2,"32 names, the first block is empty",v,20,5.269,24.362
+2,"32 names, two blocks are empty",u,20,6.215,34.498
+2,"32 names, two blocks are empty",v,20,3.150,8.903
+2,"64 names, the same image",u,20,45.534,304.177
+2,"64 names, the same image",v,20,46.859,304.178
+2,"64 names, each two share, all three don't",u,20,42.202,252.197
+2,"64 names, each two share, all three don't",v,20,40.036,252.199
+2,"64 names, the first pair is empty",u,20,34.933,218.282
+2,"64 names, the first pair is empty",v,20,28.208,164.600
+2,"64 names, no two share",u,20,24.585,155.301
+2,"64 names, no two share",v,20,18.968,100.343
+2,"64 names, the first block is empty",u,20,28.352,171.967
+2,"64 names, the first block is empty",v,20,26.498,91.073
+2,"64 names, two blocks are empty",u,20,23.087,125.648
+2,"64 names, two blocks are empty",v,20,6.968,31.148
+2,start and stop,-,0,0.528,0.073
+2,"8 names, the same image",u,20,2.791,6.623
+2,"8 names, the same image",v,20,2.350,6.624
+2,"8 names, each two share, all three don't",u,20,2.596,5.785
+2,"8 names, each two share, all three don't",v,20,2.296,5.787
+2,"8 names, the first pair is empty",u,20,2.334,5.066
+2,"8 names, the first pair is empty",v,20,2.148,3.845
+2,"8 names, no two share",u,20,2.231,4.397
+2,"8 names, no two share",v,20,1.773,2.994
+2,"8 names, the first block is empty",u,20,2.246,4.322
+3,"32 names, each two share, all three don't",u,20,12.078,66.709
+3,"32 names, each two share, all three don't",v,20,11.350,66.711
+3,"32 names, the first pair is empty",u,20,10.402,57.844
+3,"32 names, the first pair is empty",v,20,7.706,43.601
+3,"32 names, no two share",u,20,8.382,42.639
+3,"32 names, no two share",v,20,6.005,27.745
+3,"32 names, the first block is empty",u,20,8.156,46.172
+3,"32 names, the first block is empty",v,20,4.966,24.362
+3,"32 names, two blocks are empty",u,20,6.511,34.498
+3,"32 names, two blocks are empty",v,20,3.489,8.903
+3,"64 names, the same image",u,20,48.503,304.177
+3,"64 names, the same image",v,20,69.785,304.178
+3,"64 names, each two share, all three don't",u,20,41.186,252.197
+3,"64 names, each two share, all three don't",v,20,39.379,252.199
+3,"64 names, the first pair is empty",u,20,34.271,218.282
+3,"64 names, the first pair is empty",v,20,27.751,164.600
+3,"64 names, no two share",u,20,25.250,155.301
+3,"64 names, no two share",v,20,17.519,100.343
+3,"64 names, the first block is empty",u,20,28.192,171.967
+3,"64 names, the first block is empty",v,20,17.058,91.073
+3,"64 names, two blocks are empty",u,20,21.006,125.648
+3,"64 names, two blocks are empty",v,20,7.897,31.148
+3,start and stop,-,0,0.495,0.073
+3,"8 names, the same image",u,20,2.341,6.623
+3,"8 names, the same image",v,20,3.474,6.624
+3,"8 names, each two share, all three don't",u,20,4.101,5.785
+3,"8 names, each two share, all three don't",v,20,3.122,5.787
+3,"8 names, the first pair is empty",u,20,2.543,5.066
+3,"8 names, the first pair is empty",v,20,1.926,3.845
+3,"8 names, no two share",u,20,2.204,4.397
+3,"8 names, no two share",v,20,1.742,2.994
+3,"8 names, the first block is empty",u,20,2.070,4.322
+3,"8 names, the first block is empty",v,20,1.503,2.311
+3,"8 names, two blocks are empty",u,20,1.895,3.575
+3,"8 names, two blocks are empty",v,20,0.948,1.170
+3,"32 names, the same image",u,20,13.122,79.807
+3,"32 names, the same image",v,20,13.984,79.809
+4,"32 names, no two share",v,20,7.891,27.745
+4,"32 names, the first block is empty",u,20,8.715,46.172
+4,"32 names, the first block is empty",v,20,5.729,24.362
+4,"32 names, two blocks are empty",u,20,6.774,34.498
+4,"32 names, two blocks are empty",v,20,3.072,8.903
+4,"64 names, the same image",u,20,47.456,304.177
+4,"64 names, the same image",v,20,50.698,304.178
+4,"64 names, each two share, all three don't",u,20,41.626,252.197
+4,"64 names, each two share, all three don't",v,20,39.691,252.199
+4,"64 names, the first pair is empty",u,20,36.877,218.282
+4,"64 names, the first pair is empty",v,20,27.438,164.600
+4,"64 names, no two share",u,20,25.467,155.301
+4,"64 names, no two share",v,20,17.996,100.343
+4,"64 names, the first block is empty",u,20,28.813,171.967
+4,"64 names, the first block is empty",v,20,16.245,91.073
+4,"64 names, two blocks are empty",u,20,20.974,125.648
+4,"64 names, two blocks are empty",v,20,6.873,31.148
+4,start and stop,-,0,0.505,0.073
+4,"8 names, the same image",u,20,2.910,6.623
+4,"8 names, the same image",v,20,2.808,6.624
+4,"8 names, each two share, all three don't",u,20,2.526,5.785
+4,"8 names, each two share, all three don't",v,20,4.157,5.787
+4,"8 names, the first pair is empty",u,20,2.082,5.066
+4,"8 names, the first pair is empty",v,20,2.128,3.845
+4,"8 names, no two share",u,20,3.212,4.397
+4,"8 names, no two share",v,20,1.807,2.994
+4,"8 names, the first block is empty",u,20,2.382,4.322
+4,"8 names, the first block is empty",v,20,1.401,2.311
+4,"8 names, two blocks are empty",u,20,1.992,3.575
+4,"8 names, two blocks are empty",v,20,0.941,1.170
+4,"32 names, the same image",u,20,12.942,79.807
+4,"32 names, the same image",v,20,13.600,79.809
+4,"32 names, each two share, all three don't",u,20,11.386,66.709
+4,"32 names, each two share, all three don't",v,20,10.692,66.711
+4,"32 names, the first pair is empty",u,20,10.038,57.844
+4,"32 names, the first pair is empty",v,20,7.798,43.601
+4,"32 names, no two share",u,20,8.341,42.639
+5,"64 names, the same image",u,20,46.437,304.177
+5,"64 names, the same image",v,20,46.178,304.178
+5,"64 names, each two share, all three don't",u,20,40.424,252.197
+5,"64 names, each two share, all three don't",v,20,38.674,252.199
+5,"64 names, the first pair is empty",u,20,34.346,218.282
+5,"64 names, the first pair is empty",v,20,28.430,164.600
+5,"64 names, no two share",u,20,27.644,155.301
+5,"64 names, no two share",v,20,18.336,100.343
+5,"64 names, the first block is empty",u,20,28.454,171.967
+5,"64 names, the first block is empty",v,20,16.293,91.073
+5,"64 names, two blocks are empty",u,20,20.011,125.648
+5,"64 names, two blocks are empty",v,20,6.718,31.148
+5,start and stop,-,0,0.464,0.073
+5,"8 names, the same image",u,20,2.413,6.623
+5,"8 names, the same image",v,20,2.842,6.624
+5,"8 names, each two share, all three don't",u,20,4.209,5.785
+5,"8 names, each two share, all three don't",v,20,2.544,5.787
+5,"8 names, the first pair is empty",u,20,3.106,5.066
+5,"8 names, the first pair is empty",v,20,2.012,3.845
+5,"8 names, no two share",u,20,2.282,4.397
+5,"8 names, no two share",v,20,1.755,2.994
+5,"8 names, the first block is empty",u,20,2.204,4.322
+5,"8 names, the first block is empty",v,20,1.429,2.311
+5,"8 names, two blocks are empty",u,20,2.179,3.575
+5,"8 names, two blocks are empty",v,20,1.121,1.170
+5,"32 names, the same image",u,20,14.984,79.807
+5,"32 names, the same image",v,20,13.239,79.809
+5,"32 names, each two share, all three don't",u,20,11.589,66.709
+5,"32 names, each two share, all three don't",v,20,15.768,66.711
+5,"32 names, the first pair is empty",u,20,9.546,57.844
+5,"32 names, the first pair is empty",v,20,8.394,43.601
+5,"32 names, no two share",u,20,8.208,42.639
+5,"32 names, no two share",v,20,5.641,27.745
+5,"32 names, the first block is empty",u,20,7.981,46.172
+5,"32 names, the first block is empty",v,20,5.348,24.362
+5,"32 names, two blocks are empty",u,20,6.443,34.498
+5,"32 names, two blocks are empty",v,20,2.581,8.903
+6,"64 names, the first pair is empty",v,20,26.749,164.600
+6,"64 names, no two share",u,20,29.737,155.301
+6,"64 names, no two share",v,20,23.068,100.343
+6,"64 names, the first block is empty",u,20,39.946,171.967
+6,"64 names, the first block is empty",v,20,17.077,91.073
+6,"64 names, two blocks are empty",u,20,20.350,125.648
+6,"64 names, two blocks are empty",v,20,6.094,31.148
+6,start and stop,-,0,0.520,0.073
+6,"8 names, the same image",u,20,2.285,6.623
+6,"8 names, the same image",v,20,2.745,6.624
+6,"8 names, each two share, all three don't",u,20,2.128,5.785
+6,"8 names, each two share, all three don't",v,20,2.730,5.787
+6,"8 names, the first pair is empty",u,20,2.668,5.066
+6,"8 names, the first pair is empty",v,20,1.789,3.845
+6,"8 names, no two share",u,20,2.347,4.397
+6,"8 names, no two share",v,20,1.453,2.994
+6,"8 names, the first block is empty",u,20,2.304,4.322
+6,"8 names, the first block is empty",v,20,1.690,2.311
+6,"8 names, two blocks are empty",u,20,1.774,3.575
+6,"8 names, two blocks are empty",v,20,0.985,1.170
+6,"32 names, the same image",u,20,13.657,79.807
+6,"32 names, the same image",v,20,14.425,79.809
+6,"32 names, each two share, all three don't",u,20,16.340,66.709
+6,"32 names, each two share, all three don't",v,20,15.686,66.711
+6,"32 names, the first pair is empty",u,20,14.112,57.844
+6,"32 names, the first pair is empty",v,20,8.230,43.601
+6,"32 names, no two share",u,20,7.621,42.639
+6,"32 names, no two share",v,20,5.515,27.745
+6,"32 names, the first block is empty",u,20,8.531,46.172
+6,"32 names, the first block is empty",v,20,5.519,24.362
+6,"32 names, two blocks are empty",u,20,7.313,34.498
+6,"32 names, two blocks are empty",v,20,3.389,8.903
+6,"64 names, the same image",u,20,47.661,304.177
+6,"64 names, the same image",v,20,51.367,304.178
+6,"64 names, each two share, all three don't",u,20,39.784,252.197
+6,"64 names, each two share, all three don't",v,20,40.456,252.199
+6,"64 names, the first pair is empty",u,20,35.002,218.282
+7,"64 names, two blocks are empty",u,20,20.246,125.648
+7,"64 names, two blocks are empty",v,20,6.903,31.148
+7,start and stop,-,0,0.501,0.073
+7,"8 names, the same image",u,20,2.645,6.623
+7,"8 names, the same image",v,20,2.898,6.624
+7,"8 names, each two share, all three don't",u,20,2.345,5.785
+7,"8 names, each two share, all three don't",v,20,2.518,5.787
+7,"8 names, the first pair is empty",u,20,2.634,5.066
+7,"8 names, the first pair is empty",v,20,2.064,3.845
+7,"8 names, no two share",u,20,2.172,4.397
+7,"8 names, no two share",v,20,1.632,2.994
+7,"8 names, the first block is empty",u,20,2.207,4.322
+7,"8 names, the first block is empty",v,20,1.421,2.311
+7,"8 names, two blocks are empty",u,20,1.854,3.575
+7,"8 names, two blocks are empty",v,20,0.921,1.170
+7,"32 names, the same image",u,20,12.520,79.807
+7,"32 names, the same image",v,20,12.353,79.809
+7,"32 names, each two share, all three don't",u,20,10.581,66.709
+7,"32 names, each two share, all three don't",v,20,11.579,66.711
+7,"32 names, the first pair is empty",u,20,10.105,57.844
+7,"32 names, the first pair is empty",v,20,7.923,43.601
+7,"32 names, no two share",u,20,7.458,42.639
+7,"32 names, no two share",v,20,5.460,27.745
+7,"32 names, the first block is empty",u,20,8.672,46.172
+7,"32 names, the first block is empty",v,20,5.499,24.362
+7,"32 names, two blocks are empty",u,20,6.567,34.498
+7,"32 names, two blocks are empty",v,20,2.552,8.903
+7,"64 names, the same image",u,20,46.454,304.177
+7,"64 names, the same image",v,20,48.188,304.178
+7,"64 names, each two share, all three don't",u,20,38.668,252.197
+7,"64 names, each two share, all three don't",v,20,39.217,252.199
+7,"64 names, the first pair is empty",u,20,34.089,218.282
+7,"64 names, the first pair is empty",v,20,28.919,164.600
+7,"64 names, no two share",u,20,24.918,155.301
+7,"64 names, no two share",v,20,17.539,100.343
+7,"64 names, the first block is empty",u,20,27.627,171.967
+7,"64 names, the first block is empty",v,20,16.410,91.073
