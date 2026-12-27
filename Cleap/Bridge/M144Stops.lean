@@ -170,8 +170,7 @@ def direct (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   let read : Except Why (Target × Known × Nat × List Con × List String) ← stage .request do
     let t ← Target.of a
     let k ← t.known
-    let total ← if k.written then pure (mkConst ``true) else mkDecide (← mkAppM ``NegTable.Inp.Total #[t.input])
-    let some w ← NegFind.read? (Option NegFind.Outside) (← mkAppM ``NegFind.outside #[t.supplied, t.listing, total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
+    let some w ← NegFind.read? (Option NegFind.Outside) (← mkAppM ``NegFind.outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
     if let some w := w then return .error (.outside w)
     let some (n, gs) ← NegFind.read? (Nat × List Con) (← mkAppM ``NegFind.rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
     return .ok (t, k, n, gs, NegFind.privateNames n (← operandNames a.type.getAppArgs))
@@ -268,7 +267,7 @@ def after (watch : Watch) (a : Asked) (ended : Except First Direct) : MetaM Repl
   match ended with
   | .ok d => return .done (.direct d)
   | .error first =>
-    let settled ← tryCatchRuntimeEx a.settle? fun _ => return none
+    let settled ← tryCatchRuntimeEx (do if let some s ← a.settle? then return some s else M115Parts.mix? a) fun _ => return none
     match ← (table watch a settled).run with
     | .ok (ops, r) => return .done (.table first.why ops r)
     | .error s => return .both first s

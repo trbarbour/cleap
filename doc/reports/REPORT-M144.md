@@ -104,6 +104,10 @@ Neither happened in the 870 measured commands. The version has both put right fo
 
 `lake build Cleap.Tests.M144Tests Cleap.Bridge.LU1Client`, then `scripts/m144/run.sh DIR` on an idle machine (about an hour). `python3 scripts/m144/summary.py` prints `recorded.txt` again from `runs.tsv` and `texts.json`, which have every run and every message in full.
 
+**The scripts need main 087b1f36** (commit 923da8a7 of this change): they use step M135B's `Probe.lean`, which reads a field that step LU4 has since replaced.
+
+**After step LU4**, which changed how `#logic_neg_find` reads its request, `direct` and `after` follow the command again. With step M135B's program adapted for the occasion, each of the 281 pairs of request and limit ran once more with both commands. All 562 have the same bytes as in `texts.json`: again 209 complete replies and 72 double stops. The times weren't measured again.
+
 ## 7. Checks
 
-On the base, all exit 0: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, `value_readers.py`, `import-bounds.py`, and `mypy --strict` for the two programs. `look_search` uses `propext` and `Quot.sound`. Left to CI: `scripts/test-checks.sh`.
+On main 973a0253 with step LU4, all exit 0: `lake build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the seven `scripts/check-*.sh`, `value_readers.py`, `import-bounds.py`, and `mypy --strict` for the two programs. `look_search` uses `propext` and `Quot.sound`. Left to CI: `scripts/test-checks.sh`.
