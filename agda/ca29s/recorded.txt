@@ -1,0 +1,34 @@
+calls of the search with a solver / constraints looked at / constructors read on the path / calls of the ordinary search
+case | reply | with the witness | path tried | CA28O, same path | evidence alone | settled | ordinary
+weighed, nothing pays, cut | c, 0 answers; the evidence says u | 1 / 2 / 0 / 0 | 1 / 2 / 820 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 461 | 0 / 0 / 0 / 461
+weighed, one answer, cut | c, 1 answers; the evidence says c | 277 / 90 / 0 / 0 | 277 / 90 / 0 / 0 | 277 / 90 / 0 / 0 | 277 / 90 / 0 / 0 | 277 / 90 / 0 / 0 | 0 / 0 / 0 / 479
+weighed, long, cut | c, 0 answers; the evidence says u | 1 / 2 / 0 / 0 | 1 / 2 / 7260 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 3781 | 0 / 0 / 0 / 3781
+weighed, long, ends | e, 0 answers; the evidence says e | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 0 | 0 / 0 / 0 / 15001
+kept-and-read, cut | c, 0 answers; the evidence says u |  | 1 / 2 / 861 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 649 | 0 / 0 / 0 / 649
+change, cut | c, 0 answers; the evidence says u |  | 1 / 2 / 1850 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 0 | 1 / 2 / 0 / 1751 | 0 / 0 / 0 / 1751
+
+compared: 166881 requests, 136226 of them after decisions; 11 malformed requests refused
+query | choices of arguments, decisions, budget and fuel | unknown by the evidence | then told as cut here | by CA28O | unknown although the search ends
+weighed, a computed number | 1200 | 135 | 135 | 0 | 0
+change, a chain | 1312 | 156 | 156 | 156 | 0
+bundle, a dependent draw | 972 | 169 | 21 | 21 | 54
+crossed, two draws that exclude each other | 100 | 23 | 0 | 0 | 15
+kept-and-read | 528 | 39 | 39 | 39 | 0
+kept-only | 528 | 143 | 143 | 143 | 0
+weighed, a computed number, after decisions | 4964 | 363 | 363 | 0 | 0
+change, a chain, after decisions | 8064 | 1089 | 1089 | 1089 | 0
+bundle, a dependent draw, after decisions | 7776 | 903 | 555 | 527 | 48
+crossed, two draws that exclude each other, after decisions | 1200 | 96 | 65 | 65 | 12
+kept-and-read, after decisions | 2496 | 236 | 236 | 236 | 0
+kept-only, after decisions | 2496 | 256 | 256 | 256 | 0
+query | a path is a witness | the path that goes on is one | cut with fuel for all keys but one | queries
+bundle, a dependent draw | no | no | no | 34
+bundle, a dependent draw | yes | no | yes | 106
+bundle, a dependent draw | yes | yes | yes | 313
+change, a chain | yes | yes | yes | 512
+weighed, a computed number | yes | yes | yes | 281
+kept-only | yes | yes | yes | 130
+kept-and-read | yes | yes | yes | 162
+crossed, two draws that exclude each other | no | no | no | 9
+crossed, two draws that exclude each other | yes | no | yes | 8
+crossed, two draws that exclude each other | yes | yes | yes | 48

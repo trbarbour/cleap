@@ -1,0 +1,246 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,startup,,0.00440,0.00394,0.078
+1,"weighed, nothing pays, cut",c,0.01312,0.01298,24.238
+1,"weighed, nothing pays, cut",a,0.02294,0.02262,25.641
+1,"weighed, nothing pays, cut",n,0.01289,0.01241,24.240
+1,"weighed, nothing pays, cut",e,0.01249,0.01206,24.238
+1,"weighed, nothing pays, cut",z,0.01331,0.01262,24.573
+1,"weighed, nothing pays, cut",o,0.00555,0.00520,2.839
+1,"weighed, one answer, cut",c,0.01687,0.01619,34.309
+1,"weighed, one answer, cut",a,0.01595,0.01598,34.309
+1,"weighed, one answer, cut",n,0.01683,0.01623,34.309
+1,"weighed, one answer, cut",e,0.01837,0.01821,34.309
+1,"weighed, one answer, cut",z,0.01838,0.01817,34.309
+1,"weighed, one answer, cut",o,0.00563,0.00560,2.893
+1,"weighed, long, cut",c,0.19746,0.18300,593.318
+1,"weighed, long, cut",a,0.55921,0.55951,624.481
+1,"weighed, long, cut",n,0.17293,0.17239,593.323
+1,"weighed, long, cut",e,0.17012,0.16999,593.318
+1,"weighed, long, cut",z,0.19381,0.19249,596.163
+1,"weighed, long, cut",o,0.02721,0.02658,62.761
+1,"weighed, long, ends",c,0.24923,0.24913,593.321
+1,"weighed, long, ends",a,0.18217,0.17979,593.321
+1,"weighed, long, ends",n,0.17873,0.17858,593.321
+1,"weighed, long, ends",e,0.16465,0.16464,593.321
+1,"weighed, long, ends",z,0.17413,0.17376,593.321
+1,"weighed, long, ends",o,0.21398,0.21364,128.740
+1,"kept-and-read, cut",a,0.00604,0.00537,1.189
+1,"kept-and-read, cut",n,0.00490,0.00470,1.126
+1,"kept-and-read, cut",e,0.00532,0.00515,1.120
+1,"kept-and-read, cut",z,0.00549,0.00487,1.549
+1,"kept-and-read, cut",o,0.00627,0.00591,2.069
+1,"change, cut",a,0.00483,0.00464,0.753
+1,"change, cut",n,0.00467,0.00423,0.708
+1,"change, cut",e,0.00441,0.00421,0.704
+1,"change, cut",z,0.00576,0.00539,1.704
+1,"change, cut",o,0.00722,0.00685,6.177
+2,startup,,0.00396,0.00388,0.078
+2,"change, cut",o,0.00864,0.00842,6.177
+2,"change, cut",z,0.00592,0.00553,1.704
+2,"change, cut",e,0.00562,0.00502,0.704
+2,"change, cut",n,0.00481,0.00445,0.708
+2,"change, cut",a,0.00556,0.00508,0.753
+2,"kept-and-read, cut",o,0.00499,0.00484,2.069
+2,"kept-and-read, cut",z,0.00558,0.00530,1.549
+2,"kept-and-read, cut",e,0.00549,0.00523,1.120
+2,"kept-and-read, cut",n,0.00567,0.00498,1.126
+2,"kept-and-read, cut",a,0.00550,0.00491,1.189
+2,"weighed, long, ends",o,0.22150,0.22075,128.740
+2,"weighed, long, ends",z,0.17384,0.17369,593.321
+2,"weighed, long, ends",e,0.25255,0.24991,593.321
+2,"weighed, long, ends",n,0.23594,0.23566,593.321
+2,"weighed, long, ends",a,0.17535,0.17498,593.321
+2,"weighed, long, ends",c,0.16737,0.16689,593.321
+2,"weighed, long, cut",o,0.03127,0.03102,62.761
+2,"weighed, long, cut",z,0.24031,0.24041,596.163
+2,"weighed, long, cut",e,0.17029,0.16957,593.318
+2,"weighed, long, cut",n,0.25975,0.25964,593.323
+2,"weighed, long, cut",a,0.56703,0.56707,624.481
+2,"weighed, long, cut",c,0.17209,0.17099,593.318
+2,"weighed, one answer, cut",o,0.00608,0.00567,2.893
+2,"weighed, one answer, cut",z,0.01790,0.01765,34.309
+2,"weighed, one answer, cut",e,0.01644,0.01617,34.309
+2,"weighed, one answer, cut",n,0.02417,0.02392,34.309
+2,"weighed, one answer, cut",a,0.02978,0.02937,34.309
+2,"weighed, one answer, cut",c,0.01818,0.01792,34.309
+2,"weighed, nothing pays, cut",o,0.00606,0.00552,2.839
+2,"weighed, nothing pays, cut",z,0.01820,0.01768,24.573
+2,"weighed, nothing pays, cut",e,0.01388,0.01338,24.238
+2,"weighed, nothing pays, cut",n,0.01837,0.01775,24.240
+2,"weighed, nothing pays, cut",a,0.01892,0.01839,25.641
+2,"weighed, nothing pays, cut",c,0.01214,0.01195,24.238
+3,startup,,0.00506,0.00471,0.078
+3,"weighed, nothing pays, cut",c,0.01427,0.01382,24.238
+3,"weighed, nothing pays, cut",a,0.02437,0.02355,25.641
+3,"weighed, nothing pays, cut",n,0.01340,0.01322,24.240
+3,"weighed, nothing pays, cut",e,0.01470,0.01469,24.238
+3,"weighed, nothing pays, cut",z,0.01732,0.01716,24.573
+3,"weighed, nothing pays, cut",o,0.00547,0.00524,2.839
+3,"weighed, one answer, cut",c,0.01837,0.01801,34.309
+3,"weighed, one answer, cut",a,0.01852,0.01818,34.309
+3,"weighed, one answer, cut",n,0.02090,0.02051,34.309
+3,"weighed, one answer, cut",e,0.01960,0.01786,34.309
+3,"weighed, one answer, cut",z,0.01819,0.01774,34.309
+3,"weighed, one answer, cut",o,0.00680,0.00643,2.893
+3,"weighed, long, cut",c,0.17497,0.17422,593.318
+3,"weighed, long, cut",a,0.57663,0.57689,624.481
+3,"weighed, long, cut",n,0.17705,0.17723,593.323
+3,"weighed, long, cut",e,0.18785,0.18827,593.318
+3,"weighed, long, cut",z,0.18607,0.18611,596.163
+3,"weighed, long, cut",o,0.02739,0.02687,62.761
+3,"weighed, long, ends",c,0.17102,0.16983,593.321
+3,"weighed, long, ends",a,0.19689,0.19667,593.321
+3,"weighed, long, ends",n,0.26077,0.26064,593.321
+3,"weighed, long, ends",e,0.17467,0.17472,593.321
+3,"weighed, long, ends",z,0.17467,0.17448,593.321
+3,"weighed, long, ends",o,0.21896,0.21874,128.740
+3,"kept-and-read, cut",a,0.00571,0.00541,1.189
+3,"kept-and-read, cut",n,0.00567,0.00502,1.126
+3,"kept-and-read, cut",e,0.00579,0.00558,1.120
+3,"kept-and-read, cut",z,0.00582,0.00496,1.549
+3,"kept-and-read, cut",o,0.00603,0.00543,2.069
+3,"change, cut",a,0.00491,0.00474,0.753
+3,"change, cut",n,0.00606,0.00592,0.708
+3,"change, cut",e,0.00569,0.00521,0.704
+3,"change, cut",z,0.00713,0.00674,1.704
+3,"change, cut",o,0.00671,0.00640,6.177
+4,startup,,0.00449,0.00378,0.078
+4,"change, cut",o,0.00746,0.00661,6.177
+4,"change, cut",z,0.00584,0.00547,1.704
+4,"change, cut",e,0.00460,0.00418,0.704
+4,"change, cut",n,0.00504,0.00444,0.708
+4,"change, cut",a,0.00565,0.00528,0.753
+4,"kept-and-read, cut",o,0.00692,0.00651,2.069
+4,"kept-and-read, cut",z,0.00495,0.00490,1.549
+4,"kept-and-read, cut",e,0.00484,0.00488,1.120
+4,"kept-and-read, cut",n,0.00443,0.00434,1.126
+4,"kept-and-read, cut",a,0.00552,0.00476,1.189
+4,"weighed, long, ends",o,0.21810,0.21722,128.740
+4,"weighed, long, ends",z,0.26775,0.26805,593.321
+4,"weighed, long, ends",e,0.18119,0.17922,593.321
+4,"weighed, long, ends",n,0.22143,0.21913,593.321
+4,"weighed, long, ends",a,0.17328,0.17253,593.321
+4,"weighed, long, ends",c,0.17494,0.17342,593.321
+4,"weighed, long, cut",o,0.02693,0.02638,62.761
+4,"weighed, long, cut",z,0.18393,0.18396,596.163
+4,"weighed, long, cut",e,0.17905,0.17899,593.318
+4,"weighed, long, cut",n,0.17468,0.17474,593.323
+4,"weighed, long, cut",a,0.55361,0.55523,624.481
+4,"weighed, long, cut",c,0.17243,0.17232,593.318
+4,"weighed, one answer, cut",o,0.00718,0.00683,2.893
+4,"weighed, one answer, cut",z,0.02529,0.02470,34.309
+4,"weighed, one answer, cut",e,0.01838,0.01801,34.309
+4,"weighed, one answer, cut",n,0.02949,0.02877,34.309
+4,"weighed, one answer, cut",a,0.02499,0.02432,34.309
+4,"weighed, one answer, cut",c,0.02482,0.02463,34.309
+4,"weighed, nothing pays, cut",o,0.00833,0.00811,2.839
+4,"weighed, nothing pays, cut",z,0.01975,0.01912,24.573
+4,"weighed, nothing pays, cut",e,0.01346,0.01314,24.238
+4,"weighed, nothing pays, cut",n,0.01848,0.01810,24.240
+4,"weighed, nothing pays, cut",a,0.02678,0.02632,25.641
+4,"weighed, nothing pays, cut",c,0.01441,0.01370,24.238
+5,startup,,0.00577,0.00546,0.078
+5,"weighed, nothing pays, cut",c,0.01327,0.01285,24.238
+5,"weighed, nothing pays, cut",a,0.02033,0.01994,25.641
+5,"weighed, nothing pays, cut",n,0.01570,0.01546,24.240
+5,"weighed, nothing pays, cut",e,0.01452,0.01406,24.238
+5,"weighed, nothing pays, cut",z,0.01541,0.01510,24.573
+5,"weighed, nothing pays, cut",o,0.00577,0.00548,2.839
+5,"weighed, one answer, cut",c,0.02536,0.02525,34.309
+5,"weighed, one answer, cut",a,0.02154,0.02107,34.309
+5,"weighed, one answer, cut",n,0.01692,0.01662,34.309
+5,"weighed, one answer, cut",e,0.02532,0.02480,34.309
+5,"weighed, one answer, cut",z,0.03251,0.03206,34.309
+5,"weighed, one answer, cut",o,0.00707,0.00645,2.893
+5,"weighed, long, cut",c,0.18322,0.18282,593.318
+5,"weighed, long, cut",a,0.57099,0.57144,624.481
+5,"weighed, long, cut",n,0.17718,0.17633,593.323
+5,"weighed, long, cut",e,0.16995,0.16968,593.318
+5,"weighed, long, cut",z,0.18828,0.18847,596.163
+5,"weighed, long, cut",o,0.02737,0.02700,62.761
+5,"weighed, long, ends",c,0.17535,0.17550,593.321
+5,"weighed, long, ends",a,0.17085,0.17063,593.321
+5,"weighed, long, ends",n,0.24418,0.24437,593.321
+5,"weighed, long, ends",e,0.28094,0.28076,593.321
+5,"weighed, long, ends",z,0.17543,0.17524,593.321
+5,"weighed, long, ends",o,0.22142,0.22098,128.740
+5,"kept-and-read, cut",a,0.00575,0.00532,1.189
+5,"kept-and-read, cut",n,0.00617,0.00557,1.126
+5,"kept-and-read, cut",e,0.00518,0.00442,1.120
+5,"kept-and-read, cut",z,0.00564,0.00522,1.549
+5,"kept-and-read, cut",o,0.00517,0.00487,2.069
+5,"change, cut",a,0.00495,0.00445,0.753
+5,"change, cut",n,0.00438,0.00402,0.708
+5,"change, cut",e,0.00437,0.00396,0.704
+5,"change, cut",z,0.00574,0.00531,1.704
+5,"change, cut",o,0.00751,0.00682,6.177
+6,startup,,0.00428,0.00398,0.078
+6,"change, cut",o,0.00879,0.00811,6.177
+6,"change, cut",z,0.00557,0.00544,1.704
+6,"change, cut",e,0.00503,0.00469,0.704
+6,"change, cut",n,0.00502,0.00441,0.708
+6,"change, cut",a,0.00550,0.00493,0.753
+6,"kept-and-read, cut",o,0.00561,0.00506,2.069
+6,"kept-and-read, cut",z,0.00643,0.00573,1.549
+6,"kept-and-read, cut",e,0.00500,0.00472,1.120
+6,"kept-and-read, cut",n,0.00499,0.00448,1.126
+6,"kept-and-read, cut",a,0.00626,0.00598,1.189
+6,"weighed, long, ends",o,0.21728,0.21759,128.740
+6,"weighed, long, ends",z,0.16992,0.16966,593.321
+6,"weighed, long, ends",e,0.25599,0.25600,593.321
+6,"weighed, long, ends",n,0.17547,0.17565,593.321
+6,"weighed, long, ends",a,0.18402,0.18394,593.321
+6,"weighed, long, ends",c,0.25477,0.25395,593.321
+6,"weighed, long, cut",o,0.04077,0.04040,62.761
+6,"weighed, long, cut",z,0.21836,0.21791,596.163
+6,"weighed, long, cut",e,0.17561,0.17518,593.318
+6,"weighed, long, cut",n,0.23673,0.23699,593.323
+6,"weighed, long, cut",a,0.59847,0.59932,624.481
+6,"weighed, long, cut",c,0.25587,0.25583,593.318
+6,"weighed, one answer, cut",o,0.00629,0.00573,2.893
+6,"weighed, one answer, cut",z,0.02513,0.02462,34.309
+6,"weighed, one answer, cut",e,0.02111,0.02082,34.309
+6,"weighed, one answer, cut",n,0.01792,0.01745,34.309
+6,"weighed, one answer, cut",a,0.01904,0.01861,34.309
+6,"weighed, one answer, cut",c,0.02069,0.02050,34.309
+6,"weighed, nothing pays, cut",o,0.00635,0.00617,2.839
+6,"weighed, nothing pays, cut",z,0.01397,0.01394,24.573
+6,"weighed, nothing pays, cut",e,0.01394,0.01348,24.238
+6,"weighed, nothing pays, cut",n,0.01365,0.01308,24.240
+6,"weighed, nothing pays, cut",a,0.01792,0.01751,25.641
+6,"weighed, nothing pays, cut",c,0.01573,0.01537,24.238
+7,startup,,0.00442,0.00391,0.078
+7,"weighed, nothing pays, cut",c,0.01634,0.01620,24.238
+7,"weighed, nothing pays, cut",a,0.02723,0.02687,25.641
+7,"weighed, nothing pays, cut",n,0.01457,0.01384,24.240
+7,"weighed, nothing pays, cut",e,0.01728,0.01693,24.238
+7,"weighed, nothing pays, cut",z,0.01920,0.01889,24.573
+7,"weighed, nothing pays, cut",o,0.00562,0.00527,2.839
+7,"weighed, one answer, cut",c,0.02519,0.02474,34.309
+7,"weighed, one answer, cut",a,0.01982,0.01934,34.309
+7,"weighed, one answer, cut",n,0.01847,0.01798,34.309
+7,"weighed, one answer, cut",e,0.01916,0.01839,34.309
+7,"weighed, one answer, cut",z,0.02757,0.02725,34.309
+7,"weighed, one answer, cut",o,0.00612,0.00571,2.893
+7,"weighed, long, cut",c,0.18287,0.18291,593.318
+7,"weighed, long, cut",a,0.73807,0.73899,624.481
+7,"weighed, long, cut",n,0.19278,0.19266,593.323
+7,"weighed, long, cut",e,0.18377,0.18364,593.318
+7,"weighed, long, cut",z,0.26460,0.26446,596.163
+7,"weighed, long, cut",o,0.03372,0.03348,62.761
+7,"weighed, long, ends",c,0.17463,0.17467,593.321
+7,"weighed, long, ends",a,0.17553,0.17576,593.321
+7,"weighed, long, ends",n,0.17959,0.17911,593.321
+7,"weighed, long, ends",e,0.27031,0.27004,593.321
+7,"weighed, long, ends",z,0.26138,0.26144,593.321
+7,"weighed, long, ends",o,0.21446,0.21463,128.740
+7,"kept-and-read, cut",a,0.00706,0.00656,1.189
+7,"kept-and-read, cut",n,0.00528,0.00482,1.126
+7,"kept-and-read, cut",e,0.00526,0.00474,1.120
+7,"kept-and-read, cut",z,0.00575,0.00561,1.549
+7,"kept-and-read, cut",o,0.00521,0.00506,2.069
+7,"change, cut",a,0.00508,0.00477,0.753
+7,"change, cut",n,0.00524,0.00507,0.708
+7,"change, cut",e,0.00516,0.00480,0.704
+7,"change, cut",z,0.00754,0.00697,1.704
+7,"change, cut",o,0.00693,0.00670,6.177

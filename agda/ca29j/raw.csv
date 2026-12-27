@@ -1,0 +1,190 @@
+case,engine,round,milliseconds
+a full plan of 255 splits,"257, one more than win",o,0,22.371379000105662
+a deep plan of 64 splits,all rows,o,0,11.141468999994686
+a full plan of 255 splits,"257, one more than win",b,0,13.738172000103077
+a full plan of 255 splits,0,b,0,14.138875999833544
+a full plan of 255 splits,128 of 256,p,0,13.017302999969615
+a full plan of 255 splits,"512, all rows",b,0,14.627058999849396
+a full plan of 255 splits,"512, all rows",o,0,7.926964000034786
+nothing,-,-,0,4.535756999985097
+a full plan of 255 splits,256 of 256,o,0,21.27570399989054
+a deep plan of 64 splits,2^64,o,0,234.11879200011754
+a full plan of 255 splits,256 of 256,p,0,22.825453999985257
+a full plan of 255 splits,128 of 256,o,0,13.234176999958436
+a deep plan of 64 splits,"2^64 + 2, one more than win",o,0,225.47956200014596
+a full plan of 255 splits,0,p,0,7.664050999892424
+a full plan of 255 splits,1,b,0,14.066401000036421
+a deep plan of 64 splits,all rows,b,0,120.44641699981185
+a deep plan of 64 splits,"2^64 + 2, one more than win",b,0,122.04057999997531
+a deep plan of 64 splits,a quarter of the rows,o,0,9.700529999918217
+a deep plan of 64 splits,a quarter of the rows,b,0,122.88026800001717
+a deep plan of 64 splits,2^64,b,0,122.21553900008075
+a full plan of 255 splits,128 of 256,b,0,14.97185699986403
+a full plan of 255 splits,0,o,0,7.760182999845711
+a full plan of 255 splits,1,p,0,7.771457999979248
+a full plan of 255 splits,"512, all rows",p,0,7.886689999850205
+a full plan of 255 splits,256 of 256,b,0,15.154210999980933
+a full plan of 255 splits,"257, one more than win",p,0,21.967133000089234
+a full plan of 255 splits,1,o,0,7.621669999934966
+a full plan of 255 splits,1,b,1,14.650917999915691
+a deep plan of 64 splits,a quarter of the rows,o,1,9.579019000057087
+a deep plan of 64 splits,all rows,o,1,12.274442000034469
+a full plan of 255 splits,0,p,1,8.05298499994933
+a full plan of 255 splits,128 of 256,p,1,13.58733500001108
+a full plan of 255 splits,1,o,1,8.672294000007241
+a full plan of 255 splits,"512, all rows",o,1,9.031181999944238
+a full plan of 255 splits,"257, one more than win",p,1,21.751165000068795
+a deep plan of 64 splits,2^64,o,1,230.83769799995935
+a full plan of 255 splits,"257, one more than win",o,1,23.493246000043655
+a full plan of 255 splits,128 of 256,o,1,13.090859000158162
+a deep plan of 64 splits,2^64,b,1,121.05716699988989
+a full plan of 255 splits,128 of 256,b,1,14.749602999927447
+a full plan of 255 splits,0,o,1,7.61395800009268
+a full plan of 255 splits,"512, all rows",b,1,14.439913000160232
+a full plan of 255 splits,"512, all rows",p,1,7.857069000010597
+a full plan of 255 splits,256 of 256,o,1,21.874539000009463
+a full plan of 255 splits,"257, one more than win",b,1,13.804216999915297
+a deep plan of 64 splits,a quarter of the rows,b,1,121.43514700005653
+nothing,-,-,1,3.968915999848832
+a full plan of 255 splits,1,p,1,7.947967999825778
+a full plan of 255 splits,0,b,1,13.959034999970754
+a deep plan of 64 splits,"2^64 + 2, one more than win",o,1,225.8713590001662
+a full plan of 255 splits,256 of 256,b,1,14.87052299989955
+a full plan of 255 splits,256 of 256,p,1,22.16136400011237
+a deep plan of 64 splits,all rows,b,1,121.88495300006252
+a deep plan of 64 splits,"2^64 + 2, one more than win",b,1,121.58646499983661
+a full plan of 255 splits,0,b,2,14.932147000081386
+a full plan of 255 splits,0,p,2,7.740802999933294
+a deep plan of 64 splits,all rows,b,2,123.58607000010124
+a full plan of 255 splits,256 of 256,p,2,20.907100999920658
+a full plan of 255 splits,1,p,2,7.971854999823336
+a deep plan of 64 splits,2^64,b,2,120.89887799993448
+a full plan of 255 splits,256 of 256,o,2,21.504808999907254
+a full plan of 255 splits,128 of 256,p,2,13.004907999857096
+a full plan of 255 splits,128 of 256,o,2,12.984396999854653
+nothing,-,-,2,3.943424999988565
+a deep plan of 64 splits,"2^64 + 2, one more than win",o,2,226.89529899980698
+a full plan of 255 splits,"257, one more than win",b,2,14.886848000060127
+a full plan of 255 splits,256 of 256,b,2,14.173757999969894
+a deep plan of 64 splits,a quarter of the rows,o,2,9.208103999981176
+a full plan of 255 splits,"257, one more than win",o,2,22.086034000039945
+a deep plan of 64 splits,"2^64 + 2, one more than win",b,2,122.27645699999812
+a deep plan of 64 splits,a quarter of the rows,b,2,121.70141199999307
+a full plan of 255 splits,"512, all rows",b,2,14.026800999999978
+a full plan of 255 splits,"257, one more than win",p,2,22.756719999961206
+a full plan of 255 splits,128 of 256,b,2,14.638310000009369
+a full plan of 255 splits,1,b,2,14.396289999922374
+a deep plan of 64 splits,all rows,o,2,10.911895999925036
+a full plan of 255 splits,0,o,2,7.168706000129532
+a full plan of 255 splits,"512, all rows",o,2,7.799279999971986
+a full plan of 255 splits,"512, all rows",p,2,7.503659999883894
+a deep plan of 64 splits,2^64,o,2,224.88055899998471
+a full plan of 255 splits,1,o,2,8.226637000007031
+a full plan of 255 splits,128 of 256,b,3,13.871409000103085
+a deep plan of 64 splits,a quarter of the rows,o,3,9.158442000170908
+a full plan of 255 splits,"512, all rows",p,3,7.675680000147622
+a full plan of 255 splits,1,b,3,13.427982000166594
+a full plan of 255 splits,256 of 256,p,3,21.407393000117736
+a deep plan of 64 splits,a quarter of the rows,b,3,120.93308499993327
+a full plan of 255 splits,"512, all rows",o,3,7.747293999955218
+a deep plan of 64 splits,all rows,b,3,121.43800500007274
+a full plan of 255 splits,0,p,3,7.548228999894491
+a full plan of 255 splits,0,o,3,7.306661000029635
+a deep plan of 64 splits,2^64,o,3,225.2126959999714
+a full plan of 255 splits,128 of 256,p,3,13.917902999992293
+a full plan of 255 splits,"512, all rows",b,3,15.313131000084468
+a full plan of 255 splits,1,o,3,8.043016000101488
+a full plan of 255 splits,"257, one more than win",b,3,15.20014200013975
+a deep plan of 64 splits,"2^64 + 2, one more than win",o,3,230.94295399982911
+nothing,-,-,3,4.60197600000356
+a full plan of 255 splits,"257, one more than win",p,3,23.856274999843663
+a full plan of 255 splits,256 of 256,o,3,23.935889000085808
+a full plan of 255 splits,256 of 256,b,3,17.058425999948668
+a full plan of 255 splits,"257, one more than win",o,3,24.579950000088502
+a full plan of 255 splits,1,p,3,8.577263000006496
+a full plan of 255 splits,0,b,3,16.01202300003024
+a deep plan of 64 splits,"2^64 + 2, one more than win",b,3,123.0222760000288
+a deep plan of 64 splits,2^64,b,3,122.66239099994891
+a deep plan of 64 splits,all rows,o,3,11.37361799987957
+a full plan of 255 splits,128 of 256,o,3,13.087314999893351
+a full plan of 255 splits,128 of 256,b,4,14.322919000051115
+a full plan of 255 splits,256 of 256,o,4,22.433800000044357
+a full plan of 255 splits,1,o,4,8.60842700012654
+a deep plan of 64 splits,"2^64 + 2, one more than win",b,4,121.60230900008173
+a full plan of 255 splits,"257, one more than win",o,4,21.672687999853224
+a full plan of 255 splits,"512, all rows",o,4,8.076526000195372
+a full plan of 255 splits,1,b,4,13.992934000043533
+a full plan of 255 splits,0,p,4,7.601102000080573
+a deep plan of 64 splits,a quarter of the rows,b,4,123.8059570000587
+a full plan of 255 splits,0,o,4,7.990178000000014
+a deep plan of 64 splits,"2^64 + 2, one more than win",o,4,226.915297000005
+a deep plan of 64 splits,all rows,b,4,123.58137299997907
+a full plan of 255 splits,"512, all rows",b,4,15.622842000084347
+a full plan of 255 splits,"257, one more than win",p,4,23.874904999956925
+a full plan of 255 splits,"512, all rows",p,4,8.342345000073692
+a deep plan of 64 splits,all rows,o,4,11.362199999894074
+a full plan of 255 splits,128 of 256,p,4,13.409375000037471
+a full plan of 255 splits,256 of 256,b,4,15.799380999851564
+a full plan of 255 splits,1,p,4,8.27227300010236
+a deep plan of 64 splits,2^64,o,4,235.7620349998797
+a full plan of 255 splits,128 of 256,o,4,13.589024000111749
+a full plan of 255 splits,0,b,4,15.015112000128283
+a full plan of 255 splits,"257, one more than win",b,4,15.92367800003558
+a deep plan of 64 splits,a quarter of the rows,o,4,10.091875999933109
+nothing,-,-,4,4.150354000103107
+a full plan of 255 splits,256 of 256,p,4,23.917487000062465
+a deep plan of 64 splits,2^64,b,4,126.26217199999701
+a deep plan of 64 splits,a quarter of the rows,b,5,123.10566700011805
+a full plan of 255 splits,128 of 256,p,5,13.74559600003522
+a deep plan of 64 splits,"2^64 + 2, one more than win",b,5,121.19036900003266
+a full plan of 255 splits,256 of 256,p,5,22.985683000115387
+a deep plan of 64 splits,"2^64 + 2, one more than win",o,5,226.54578800006675
+a deep plan of 64 splits,2^64,o,5,229.32368800002223
+a full plan of 255 splits,"512, all rows",b,5,15.259839000009379
+a full plan of 255 splits,0,o,5,8.28644000011991
+a full plan of 255 splits,"257, one more than win",p,5,23.30561899998429
+a full plan of 255 splits,128 of 256,b,5,15.459075000080702
+a full plan of 255 splits,0,b,5,15.335093999965466
+a full plan of 255 splits,1,p,5,8.872759000041697
+a deep plan of 64 splits,2^64,b,5,122.32102100006159
+a full plan of 255 splits,"512, all rows",o,5,8.222095000064655
+a full plan of 255 splits,"512, all rows",p,5,7.989242000121521
+a full plan of 255 splits,1,o,5,8.064538000098764
+a full plan of 255 splits,128 of 256,o,5,13.497907000100895
+a deep plan of 64 splits,all rows,b,5,124.57970299988119
+a deep plan of 64 splits,a quarter of the rows,o,5,9.707000999924276
+a deep plan of 64 splits,all rows,o,5,11.535309000009875
+nothing,-,-,5,4.385922999972536
+a full plan of 255 splits,"257, one more than win",b,5,14.995636999856288
+a full plan of 255 splits,256 of 256,o,5,21.956762999934654
+a full plan of 255 splits,"257, one more than win",o,5,22.30053600010251
+a full plan of 255 splits,1,b,5,14.28339800008871
+a full plan of 255 splits,256 of 256,b,5,14.58395899999232
+a full plan of 255 splits,0,p,5,7.674158000099851
+a deep plan of 64 splits,all rows,b,6,121.21929200020531
+a deep plan of 64 splits,a quarter of the rows,o,6,9.604606999801035
+a full plan of 255 splits,0,p,6,7.56490600019788
+a full plan of 255 splits,"512, all rows",o,6,7.99438699982602
+a full plan of 255 splits,128 of 256,p,6,14.073470999846904
+a full plan of 255 splits,0,b,6,14.391668000143909
+a full plan of 255 splits,0,o,6,8.283137000034912
+a full plan of 255 splits,1,b,6,14.549993999935396
+nothing,-,-,6,4.175348999979178
+a deep plan of 64 splits,"2^64 + 2, one more than win",b,6,123.0404880000151
+a full plan of 255 splits,256 of 256,p,6,24.283554000021468
+a full plan of 255 splits,256 of 256,b,6,15.730589999975564
+a full plan of 255 splits,"257, one more than win",o,6,23.24417199997697
+a deep plan of 64 splits,2^64,o,6,225.1509170000645
+a deep plan of 64 splits,a quarter of the rows,b,6,121.13419000002068
+a full plan of 255 splits,128 of 256,b,6,14.615639999874475
+a full plan of 255 splits,1,o,6,8.079651999878479
+a full plan of 255 splits,128 of 256,o,6,13.359234999825276
+a deep plan of 64 splits,"2^64 + 2, one more than win",o,6,225.91445900002327
+a deep plan of 64 splits,2^64,b,6,121.37823900002331
+a full plan of 255 splits,"512, all rows",b,6,14.325788999940414
+a full plan of 255 splits,"257, one more than win",p,6,21.67124499987949
+a full plan of 255 splits,1,p,6,11.866146999864213
+a deep plan of 64 splits,all rows,o,6,20.0955770001201
+a full plan of 255 splits,"512, all rows",p,6,9.90876999981083
+a full plan of 255 splits,"257, one more than win",b,6,17.592902999922444
+a full plan of 255 splits,256 of 256,o,6,28.360122000094634
