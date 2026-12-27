@@ -24,8 +24,10 @@ example : proved7 = none7 := by
   fail_if_success rfl
   exact proved_eq
 
-/-- A search that finds something, in both forms. -/
-example : (search (Nat.beq · 5) 0 10, searchK (Nat.beq · 5) 0 10 Found.mk) = (⟨5, 10⟩, ⟨5, 10⟩) := rfl
+/-- A search that finds something, in both forms. Of 2 and 5, which both pass, the greater one is found. -/
+example : (search (fun n => Nat.beq n 2 || Nat.beq n 5) 0 10, searchK (fun n => Nat.beq n 2 || Nat.beq n 5) 0 10 Found.mk) = (⟨5, 10⟩, ⟨5, 10⟩) := rfl
+/-- Over other numbers: from 1 on, two of them. -/
+example : (search (fun n => Nat.beq n 2 || Nat.beq n 5) 1 2, searchK (fun n => Nat.beq n 2 || Nat.beq n 5) 1 2 Found.mk) = (⟨2, 2⟩, ⟨2, 2⟩) := rfl
 
 /-! ## How often the kernel runs the search -/
 

@@ -9,13 +9,13 @@ Nothing here depends on the rest of the library, and **no table and no command r
 
 namespace Cleap.Bridge.M111Share
 
-/-- What the search returns: the least number that satisfies the test (0 if there is none), and how many were looked at. -/
+/-- What the search returns: the greatest number that satisfies the test (0 if there is none), and how many were looked at. -/
 structure Found where
   best : Nat
   looked : Nat
   deriving DecidableEq, Repr
 
-/-- One step: this number is looked at, and it is smaller than those before it. -/
+/-- One step: this number is looked at, after all smaller ones. If it passes, it takes their place. -/
 @[noinline] def step (p : Nat → Bool) (n : Nat) (r : Found) : Found :=
   bif p n then ⟨n, r.looked + 1⟩ else ⟨r.best, r.looked + 1⟩
 

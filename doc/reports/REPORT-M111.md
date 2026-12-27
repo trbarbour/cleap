@@ -13,7 +13,7 @@ A study: no table and no command changes.
 
 ## 1. One search, written in fourteen ways
 
-`search` looks at `n` numbers and returns two things: the least one that passes a test, and how many it looked at. No number passes, so each search looks at all. All fourteen ways give the same number. That is proved (`way_eq`), so only the cost can differ.
+`search` looks at `n` numbers and returns two things: the greatest one that passes a test, and how many it looked at. No number passes, so each search looks at all. All fourteen ways give the same number. That is proved (`way_eq`), so only the cost can differ.
 
 How many searches are run:
 
