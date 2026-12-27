@@ -176,7 +176,7 @@ Use the [CA26 review](REVIEW-AGDA-CA26.md), [dispatch](TASK-AGDA-CA27.md#dispatc
 
 ## Agda after CA24
 
-[Review](REVIEW-AGDA-CA24.md) · [Task briefs](TASK-AGDA-CA25.md#dispatch) · [Checkpoint](HANDOVER-AGDA.md#current-checkpoint-after-ca24). Fifteen independent starts from #926. Check local owners and preserve earlier studies. Claude chooses concurrency. Earlier dispatch lists are historical.
+[Review](REVIEW-AGDA-CA24.md) · [Task briefs](TASK-AGDA-CA25.md#dispatch) · [Checkpoint](HANDOVER-AGDA.md#checkpoint-after-ca24). Fifteen independent starts from #926. Check local owners and preserve earlier studies. Claude chooses concurrency. Earlier dispatch lists are historical.
 
 | Work | Studies |
 | --- | --- |
