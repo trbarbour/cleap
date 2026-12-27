@@ -75,8 +75,8 @@ do exactly the same.
 | always: known, without a derivation | 421 | 253 | 317 | 343 |
 
 - **More moments without a derivation is no loss.** The 26 more are part of the 38 that `both` doesn't know at all.
-- **What `how` knows and `regain` doesn't:** 394 moments in all kinds. In 383 of them nobody had asked, so there was no derivation. In the other 11, all in kind `edit`, `how` had lost its derivation earlier and found another one by a new run, while `regain` still had its names.
-- `shared` and `regain` know the same number of moments in every kind and set, though their first names needn't be the same.
+- **What `how` knows and `regain` doesn't:** 394 moments in all kinds. In 383 of them nobody had asked, so there was no derivation. In the other 11 both had a derivation, but not the same one: in 7 `how` had lost its own earlier and found another by a new run, while `regain` still had names. In 4 `regain` had made its own only when someone asked.
+- `shared` and `regain` know the same at every moment, though their first names needn't be the same.
 
 **Growth of the evidence**, 18,461 derivations if someone always asks, 16,452 of them through an edit:
 
@@ -137,5 +137,5 @@ The late way saves working the names out once. But it doesn't know which rows ma
 moment, and in `summary.txt` the rules of the second run. `PROTOCOL.md` was committed before the first run. Afterwards only the types in `cases.py` were put right; it writes the same streams.
 
 - The requests and edits are generated. Five of the streams were known to have lost moments when the protocol was written, and it says so.
-- That `shared` and `regain` know equally much is counted, not proved. Their first names can differ.
+- That `shared` and `regain` know the same is counted, not proved. Their first names can differ.
 - **First unmet obligation:** nothing says when a derivation can be found again for names that are still there. In 343 moments there is a true "no solution" that nobody can replay.
