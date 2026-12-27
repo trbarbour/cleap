@@ -2,11 +2,11 @@
 
 [Main at #1021](https://github.com/trbarbour/cleap/tree/6e98e1c3dd945540de99df884d82dddcf21c889b) · [New briefs](TASK-LEAN-AFTER-1017.md) · [Handover](HANDOVER-LEAN.md)
 
-**Recommend a distinct message for a stopped check.** Keep mixed totality proofs and retained division attempts experimental. Use REP96's three conclusions for future counts. One correction to M115 affects which requests a fallback would touch.
+**Tim approved the M116 diagnostic change for a stopped check.** Keep mixed totality proofs and retained division attempts experimental. Use REP96's three conclusions for future counts. One correction to M115 affects which requests a fallback would touch.
 
 ## M116 — what a failed check tells the user
 
-I support the proposed wording in principle, subject to Tim's decision on the public message. For a confirmed resource stop without an independently established refusal, say “The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.” Substitute the actual limit. A failed attempt to read a diagnostic cannot establish that the check itself stopped.
+Tim approved this public diagnostic for `#logic_neg_confirm`. For a confirmed resource stop without an independently established refusal, say “The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.” Substitute the actual limit. A failed attempt to read a diagnostic cannot establish that the check itself stopped.
 
 Of the 25 indistinguishable limit messages in 46 requests, the harness distinguishes 17 rejections with no explanation and eight undecided cases, including two valid submissions. Deeper reading recovers the 17 reasons but leaves eight undecided. The benefit comes from knowing which stage failed.
 
@@ -15,7 +15,7 @@ Of the 25 indistinguishable limit messages in 46 requests, the harness distingui
 - Preserve cancellation and discard the interrupted environment. A caller catching an interrupt and continuing needs its own rollback test. The report gives no evidence of a persisted axiom in a file. Keep the repeated-check test for heartbeat accounting, including compiled execution.
 - Avoid adopting the whole harness now. Proven reasons cost about 39% extra in the twelve ordinary refusals. The harness omits theorem installation. Measure the final command including that step. Memory exhaustion was untested.
 
-[#994](https://github.com/trbarbour/cleap/pull/994) is the M107 study. Its landing alone does not install the numeral reader. Keep M123's bounded fallback and long-chain controls. Test the message against the actual command and separately against any proposed reader. No approval to change public output is implied here.
+[#994](https://github.com/trbarbour/cleap/pull/994) is the M107 study. Its landing alone does not install the numeral reader. Keep M123's bounded fallback and long-chain controls. Test the message against the actual command and separately against any proposed reader. The approval covers the M116 message only. Preserve acceptance, limits and cancellation. Test valid and invalid evidence stopped at the same limit, a genuine refusal whose explanation fails, and a successful retry.
 
 ## M115 — count the paths before proposing a fallback
 
