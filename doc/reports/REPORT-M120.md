@@ -67,6 +67,7 @@ What can still be read if something can't be computed (`M120Tests.missing`):
 | too little depth | cuts, status, detail, rule left out |
 | (an unknown input, `⊥`) | none: "unattainable" is a status |
 
+- **All 216 client requests** give every part, also the rule left out (`each.tsv`).
 - **The command shows a message only if all parts can be read.** With an uncomputable schedule the status could be shown, but the message names the cuts, and the kernel confirms the whole. I'd keep that.
 - **One part is never displayed:** the number of the round. It costs nothing that counts.
 
@@ -76,7 +77,7 @@ Faster reading needs a cheaper computation of the status. Another order or anoth
 
 ## 6. Checks
 
-**Commands:** `scripts/m120/measure.py DIR read 3`, `command 2`, the repeats, and `summary`; about an hour on a quiet machine. **Raw data:** `read.tsv`, `command.tsv`, `summary.txt` there.
+**Commands:** `scripts/m120/measure.py DIR read 3`, `command 2`, the repeats, and `summary`; about an hour on a quiet machine. **Raw data:** `read.tsv`, `command.tsv`, `each.tsv`, `summary.txt` there.
 
 **Axioms:** `value_whole` and `any_parts` depend on `propext` and `Quot.sound`. **Assumptions:** none beyond the theorems' own.
 
