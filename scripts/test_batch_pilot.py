@@ -268,7 +268,8 @@ class Line_(integrate.Queue):
             if p.state == "open" and not integrate.is_batch_branch(p.ref):
                 self.seen.setdefault(n, integrate.Seen(p.head, None, (), ())).head = p.head
                 hidden = bool(self.site.merges) and (n in self.unready or self.dark > 0)
-                out.append(record.Waiting(n, None) if hidden else record.Waiting(n, self.anew.get(n, START + timedelta(minutes=n)), 0, integrate.blocker_text(self.blocked[n]) if n in self.blocked else None))
+                out.append(record.Waiting(n, None) if hidden else record.Waiting(n, self.anew.get(n, START + timedelta(minutes=n)), 0, integrate.blocker_text(self.blocked[n]) if n in self.blocked else None,
+                                                                                      integrate.is_docs_only(integrate.change_files(self.site.main(), p.head))))
         return out
 
     def look_at(self, number: int, head: str) -> integrate.Seen:
@@ -469,6 +470,12 @@ def test_landings() -> None:
         with mock.patch.object(Line_, "look", crash_when(lambda: q.alone == [1], Line_.look)), contextlib.suppress(Crash):
             go(q, journal, [1, 2, 3])
         assert q.alone == [1] and go(q, journal, [1, 2, 3]) == (0, "") and q.alone == [1, 2, 3]
+
+    # Documents land before the older changes, between two tests: the group stays whole, and nobody was overtaken.
+    site = Site()
+    with world(site, {**agda(1, 2, 3, 4), 5: "doc/plan.md", 6: "doc/other.md"}) as (q, journal):
+        assert go(q, journal, range(1, 7)) == (0, "") and q.alone == [5, 6] and tested(journal) == [(1, 2, 3, 4)]
+        assert not any(isinstance(e, (record.Overtaken, record.OvertakeCost)) for n in range(1, 5) for e in q.seen[n].events)
 
     # A refresh kept its readiness, and its own checks still run: it is no member yet.
     site = Site(pending=frozenset({2}))
