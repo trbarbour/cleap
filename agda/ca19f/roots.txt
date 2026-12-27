@@ -10,3 +10,4 @@ clients/CA19F/Controls.agda
 clients/CA19F/Improved.agda
 clients/CA19F/ImprovedRight.agda
 clients/CA19F/ImprovedControls.agda
+clients/CA19F/Certified.agda
