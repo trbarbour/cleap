@@ -1,0 +1,146 @@
+# From a constraint to a Lean theorem
+
+Start with [the first session](GETTING-STARTED.md). Keep the same shell at the root of the checkout. You will change an input, use a theorem about **every** input, and see why a request can remain unanswered even when you can see the contradiction.
+
+## 1. Make your own query
+
+Imagine booking a job on a day numbered from zero. Its earliest possible day is `lo` and its deadline is `hi`. Which day `y` could you offer?
+
+The following shell block writes a small version of [the interval example](../Cleap/Bridge/M2Client.lean) in a fresh scratch directory. It leaves the checked example untouched. If you prefer an editor, the Lean file is the part between the two `LEAN` markers.
+
+```sh
+work=$(mktemp -d scripts/PracticeXXXXXXXX)
+echo "$work"
+cat > "$work/FirstQuery.lean" <<'LEAN'
+import Cleap.Bridge.GraphGenPair
+import Cleap.Bridge.NegTableGen
+
+open Cleap.Std (N)
+open Cleap.Source (Val Total Derives)
+open Cleap.Bridge.NegTable
+
+namespace FirstQuery
+
+@[logic] def between : N :=
+  let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> y
+
+#logic_graph between public lo hi
+#logic_graph_sound between
+#logic_graph_covers between
+#logic_neg_table between rules [guardAtom, letFree, valueGuard]
+
+def full : RunReport between.ctx between.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+def at13 : AnyRequest between.negQuery.body := Request.any (between.input 1 3)
+def at13v4 : Request between.negQuery.body := Request.value (between.input 1 3) (.ofNat 4)
+def at31 : AnyRequest between.negQuery.body := Request.any (between.input 3 1)
+
+#logic_neg_show between.replyAny at13 full
+#logic_neg_show between.reply at13v4 full
+#logic_neg_show between.replyAny at31 full
+
+example : ∀ lo hi v : Nat, Cleap.Bridge.Graph.selGraph between.sel between.body
+    (.ofNat lo, .ofNat hi, ()) (.ofNat v) ↔ lo ≤ v ∧ v ≤ hi := between.graph_iff
+
+end FirstQuery
+LEAN
+lake env lean "$work/FirstQuery.lean"
+```
+
+Read the definition of `between` from left to right.
+
+1. `N` is CLeaP's type for natural numbers in a logic definition. Each `free` introduces an unknown. Each occurrence of `y` refers to the same unknown.
+2. `atom!(lo ≤ y)` and `atom!(y ≤ hi)` are guards. The expression after the last `&>` returns the chosen day.
+3. `#logic_graph between public lo hi` makes the endpoints the public inputs. The day remains private. The declaration specifies a relation even though its source has no ordinary function arguments.
+4. `#logic_graph_sound` and `#logic_graph_covers` request proofs about search. `#logic_neg_table` selects the root rules that can certify negative answers. Library rules may still occur inside a proof.
+5. `full` describes the example run. Its name is local shorthand. The default schedule at stage 2 still has a finite budget.
+
+### Read the answers
+
+`replyAny` asks whether **some** day works. At (1, 3) the system supplies day 1. The timetable also admits days 2 and 3. This command need only show one witness.
+
+`reply` asks about **one proposed day**. At (1, 3) day 4 violates the second guard. At (3, 1) there can be no day at all. The last request proves this stronger claim.
+
+### Change the question
+
+Before `end FirstQuery`, insert the following. Try predicting both replies before running the file again.
+
+```lean
+def at22 : AnyRequest between.negQuery.body := Request.any (between.input 2 2)
+def at22v1 : Request between.negQuery.body := Request.value (between.input 2 2) (.ofNat 1)
+#logic_neg_show between.replyAny at22 full
+#logic_neg_show between.reply at22v1 full
+```
+
+```sh
+lake env lean "$work/FirstQuery.lean"
+```
+
+You should see a witness of 2 and the exclusion of 1. Now change the two endpoints in `at22` to 4 and 3. Only the first of the two new requests should change. The name `at22` has no effect on what the request means.
+
+## 2. Use the generated mathematics
+
+Read the last `example` in the file. The right side of the equivalence is ordinary Lean arithmetic. The left side says that the graph admits result `v` at the supplied endpoints. The generated theorem `between.graph_iff` proves the equivalence for **all** natural numbers.
+
+Insert these lines before `end FirstQuery`.
+
+```lean
+#check between.graph_iff
+#print axioms between.coversAtRead
+
+example : Cleap.Bridge.Graph.selGraph between.sel between.body
+    (.ofNat 1, .ofNat 3, ()) (.ofNat 2) :=
+  (between.graph_iff 1 3 2).mpr (by decide)
+```
+
+Run the file again. The new example proves that day 2 works even though the command displayed day 1. The reverse direction of the equivalence, `.mpr`, turns the two true inequalities into graph membership. Lean accepts a successful `example` quietly. As a negative control, change **both** occurrences of the proposed day 2 in this example to 4. The arithmetic proof should fail. Restore 2.
+
+The axiom check for `coversAtRead` should list `propext` and `Quot.sound`, as in [the regression tests](../Cleap/Bridge/M2Tests.lean). Read the theorem type as well. A dependency list alone says nothing about its hypotheses. Coverage describes eventual representation under the stated conditions. It does not promise a printed list of every day in this run.
+
+## 3. What if the search runs out of work?
+
+Add this before the closing namespace and rerun the file.
+
+```lean
+def zero : RunReport between.ctx between.L :=
+  ⟨0, Cleap.Bridge.ISchedule.noNodes Cleap.Bridge.defaultSchedule, 0⟩
+#logic_neg_show between.replyAny at31 zero
+#logic_neg_show between.replyAny at13 zero
+```
+
+The search reports a budget cut at stage 0. The contradiction at (3, 1) still has a proof, and the lower endpoint at (1, 3) still provides a witness. Read the **outcome** and **cuts** separately. A cut describes work left undone. It cannot by itself establish impossibility.
+
+## 4. Make a proof rule matter
+
+A job needs at least five hours across two days. The hours available on the two days are capped separately. The [second client](../Cleap/Bridge/M9Client.lean) defines `part` and `partBare` with the same arithmetic and different permitted rules. The arguments are the required hours and the two caps.
+
+```sh
+lake build Cleap.Bridge.M9Client
+cat > "$work/Hours.lean" <<'LEAN'
+import Cleap.Bridge.M9Client
+open Cleap.Bridge.NegTable
+open Cleap.Bridge.M9Client
+
+#logic_neg_show part.replyAny (Request.any (part.input 5 1 1)) runP
+#logic_neg_show part.replyAny (Request.any (part.input 5 1 4)) runP
+#logic_neg_show partBare.replyAny (Request.any (partBare.input 5 1 1)) runB
+LEAN
+lake env lean "$work/Hours.lean"
+```
+
+| Request | Expected outcome | Explanation |
+| --- | --- | --- |
+| `part 5 1 1` | Certified absence | At most two hours are available. The certificate refutes all six ways of allocating the required five hours. |
+| `part 5 1 4` | Witness of 5 | One hour on the first day and four on the second work. |
+| `partBare 5 1 1` | Unanswered | This table omits the root rule `guardsClash`. The explanation can describe a contradiction without authorising its certification. |
+
+All three runs report a budget cut at stage 2. [The expected messages](../Cleap/Bridge/M9Tests.lean) show the distinction in full. The notation in the table abbreviates the requests above.
+
+**Try your own case.** Can you change only the second day's cap to make the job possible? With a first-day cap of one, four is the smallest sufficient second cap. Try three, then four. If you need help, keep the entire output including the reason and cut.
+
+## Where to go next
+
+- [A public pair](../Cleap/Bridge/G4Tutorial.lean) takes the same graph idea to a result with two fields.
+- [Recursion](../Cleap/Bridge/V5Client.lean) builds multiples of six and asks for the generated correctness claims. Start with the short [README version](../README.md#an-example).
+- [Supplied evidence](../Cleap/Bridge/M48ConfirmTests.lean) shows how `#logic_neg_confirm` checks a proposed derivation and names a theorem. Its negative tests deliberately exercise refusals.
+
+Keep your scratch files for later or move them out of the checkout. They are personal experiments outside the project's registered regression tests.
