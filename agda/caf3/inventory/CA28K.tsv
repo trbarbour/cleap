@@ -1,0 +1,10 @@
+# Step CA28K. ../gate.py explains the kinds.
+driver	ca28k/Main.agda	--cubical-compatible	prints what CA28K.Program says of each line, for the comparison, the counts and the times
+library	ca28k/ca28k.agda-lib	name: cleap-agda-ca28k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA28K/Check.agda	--safe --cubical-compatible
+core-root	clients/CA28K/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA28K/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+core-root	clients/CA28K/Right.agda	--safe --cubical-compatible
+core-root	clients/CA28K/Work.agda	--safe --cubical-compatible
+refused	test/refused/CA28K/RowsAreEnough.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA28K/TwiceInARow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

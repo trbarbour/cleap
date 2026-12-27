@@ -1,0 +1,302 @@
+keys,decisions,engine,round,milliseconds
+all different: 2^0 to 2^127,open,a,0,22.41894200005845
+all different: 2^0 to 2^127,open,d,0,98.54217500003415
+one key,open,d,0,5.221186999960992
+all different: 1 to 128,open,t,0,12.984830000050351
+one key,all decided,d,0,5.342731000041567
+one key,all decided,b,0,167.76549099995464
+all different: 2^0 to 2^127,open,b,0,100.83290199997919
+all different: multiples of 2^20,open,b,0,50.69398000000547
+one key,all decided,a,0,5.166602000031162
+all different: multiples of 2^20,open,t,0,50.21003800004564
+all different: 1 to 128,open,b,0,12.969937999969261
+8 keys in turns,open,d,0,5.831359000012526
+8 keys in turns,open,s,0,65.01994799998556
+one key,open,t,0,8953.864002000046
+nothing,-,-,0,3.656356000078631
+one key,open,s,0,62.21245500000805
+one key,all decided,u,0,63.583686000015405
+all different: 1 to 128,all decided,a,0,8.341396999981043
+all different: 1 to 128,all decided,b,0,21.031429999993634
+all different: 1 to 128,open,u,0,11.362188000020979
+one key,all decided,s,0,58.71525800000654
+all different: 1 to 128,all decided,u,0,72.48779700000796
+all different: 2^0 to 2^127,open,u,0,97.9319040000064
+one key,all decided,t,0,8908.237976999999
+all different: 2^0 to 2^127,open,s,0,23.320126000044183
+all different: 1 to 128,all decided,t,0,79.63564099998166
+8 keys in turns,open,t,0,985.4667529999688
+all different: 1 to 128,open,s,0,6.948351000005459
+all different: 2^0 to 2^127,open,t,0,102.03655600003003
+one key,open,b,0,179.05038499998227
+one key,open,u,0,62.40763499999957
+8 keys in turns,open,a,0,5.6568439999864495
+all different: 1 to 128,open,a,0,6.828026999983194
+all different: multiples of 2^20,open,s,0,10.373291999940193
+all different: multiples of 2^20,open,a,0,10.358472999996593
+8 keys in turns,open,b,0,17.018551999967713
+all different: 1 to 128,open,d,0,11.669244000017898
+all different: multiples of 2^20,open,d,0,52.51856899997165
+all different: multiples of 2^20,open,u,0,53.27297099995576
+one key,open,a,0,5.361167000046407
+all different: 1 to 128,all decided,s,0,63.17529500006458
+8 keys in turns,open,u,0,66.77188999992723
+all different: 1 to 128,all decided,d,0,19.019740999965506
+8 keys in turns,open,d,1,5.897888000049534
+all different: 1 to 128,all decided,a,1,8.445284000003994
+one key,open,t,1,8984.475815999986
+all different: 1 to 128,open,t,1,13.368883999987702
+8 keys in turns,open,b,1,17.312119000052917
+one key,all decided,b,1,173.46156899998277
+all different: 2^0 to 2^127,open,t,1,104.69757900000332
+one key,all decided,a,1,5.7147379999378245
+all different: 2^0 to 2^127,open,a,1,22.774475999995047
+all different: 1 to 128,open,b,1,13.210741000079906
+8 keys in turns,open,a,1,5.965669000033813
+all different: 1 to 128,all decided,b,1,21.04192299998431
+one key,open,a,1,5.104752000079316
+all different: 1 to 128,all decided,u,1,72.89829599994846
+all different: 2^0 to 2^127,open,d,1,98.20049399991149
+all different: 1 to 128,open,a,1,6.776693999995587
+one key,all decided,s,1,59.50995499995315
+all different: multiples of 2^20,open,b,1,50.49930400002722
+one key,all decided,t,1,8859.777528000108
+one key,all decided,u,1,62.878375999957825
+all different: multiples of 2^20,open,t,1,50.62298100006046
+all different: 1 to 128,open,d,1,11.762717000010525
+nothing,-,-,1,3.776033000008283
+all different: 1 to 128,all decided,d,1,18.72930100000758
+all different: multiples of 2^20,open,a,1,10.276158000010582
+one key,open,s,1,62.08873399998538
+8 keys in turns,open,t,1,993.7496039999587
+all different: multiples of 2^20,open,u,1,52.18418900005872
+all different: 1 to 128,open,s,1,7.074183999975503
+all different: multiples of 2^20,open,s,1,10.307196999974622
+all different: 1 to 128,all decided,s,1,63.76699300005839
+all different: multiples of 2^20,open,d,1,52.4561539999695
+all different: 2^0 to 2^127,open,u,1,100.56876000010107
+one key,all decided,d,1,5.468273000019508
+all different: 1 to 128,open,u,1,11.419160000059492
+8 keys in turns,open,s,1,65.74942100007775
+one key,open,u,1,62.800616000004084
+all different: 2^0 to 2^127,open,s,1,22.929004000047826
+all different: 1 to 128,all decided,t,1,81.24815400003627
+one key,open,b,1,179.36352399999578
+8 keys in turns,open,u,1,65.57996699996238
+one key,open,d,1,5.165588999943793
+all different: 2^0 to 2^127,open,b,1,101.61764800000128
+one key,open,s,2,62.25171899995985
+one key,open,u,2,62.185279999994236
+all different: 1 to 128,all decided,u,2,72.43823499993596
+all different: multiples of 2^20,open,u,2,52.43875799999387
+8 keys in turns,open,t,2,977.9011539999374
+all different: multiples of 2^20,open,b,2,50.27714300001662
+all different: 1 to 128,open,t,2,13.173142000027838
+all different: 1 to 128,open,b,2,13.134851000017989
+one key,open,d,2,5.988771000033921
+all different: 1 to 128,all decided,d,2,18.881123999904048
+all different: 2^0 to 2^127,open,s,2,22.58946899996772
+all different: 2^0 to 2^127,open,b,2,100.7614420000209
+one key,all decided,b,2,172.60858700001336
+all different: 1 to 128,all decided,s,2,63.21485099999791
+one key,all decided,d,2,5.45445699992797
+all different: 1 to 128,all decided,a,2,8.353751000072407
+8 keys in turns,open,u,2,65.97353999995903
+all different: 1 to 128,open,u,2,11.57875100000183
+all different: 1 to 128,open,d,2,11.508127999945827
+all different: 2^0 to 2^127,open,t,2,101.545050000027
+8 keys in turns,open,d,2,5.995836000010968
+one key,open,b,2,173.87483000004522
+one key,open,a,2,5.185220000043955
+all different: 2^0 to 2^127,open,d,2,98.48339799998485
+all different: 2^0 to 2^127,open,a,2,22.614936999957536
+one key,all decided,s,2,59.29096499994557
+all different: 1 to 128,open,a,2,6.665772000019388
+one key,all decided,u,2,62.80894700000772
+all different: multiples of 2^20,open,a,2,10.481472000037684
+all different: multiples of 2^20,open,t,2,50.643027000091934
+one key,all decided,t,2,8835.51495900008
+all different: 1 to 128,open,s,2,6.913918000009289
+all different: 2^0 to 2^127,open,u,2,98.52779999994254
+nothing,-,-,2,3.639184999997269
+8 keys in turns,open,s,2,64.63784800007488
+all different: multiples of 2^20,open,d,2,51.95353999999952
+all different: multiples of 2^20,open,s,2,10.388428000055683
+one key,all decided,a,2,5.128491000050417
+8 keys in turns,open,a,2,5.664242000079867
+one key,open,t,2,8822.916208000039
+all different: 1 to 128,all decided,t,2,78.83114800006297
+all different: 1 to 128,all decided,b,2,20.956616000034956
+8 keys in turns,open,b,2,16.623150999976133
+all different: 1 to 128,open,s,3,6.545802999994521
+all different: 1 to 128,all decided,b,3,20.75765200004298
+one key,all decided,t,3,8753.42333399999
+8 keys in turns,open,d,3,6.077568000023348
+all different: multiples of 2^20,open,u,3,53.88843399998677
+one key,all decided,a,3,5.116258000043672
+one key,open,t,3,8847.21919800006
+one key,open,a,3,5.179049999924246
+all different: 1 to 128,all decided,u,3,72.07078500005082
+all different: 1 to 128,open,t,3,12.932709999972758
+all different: 1 to 128,open,d,3,11.255781999921055
+all different: 1 to 128,open,a,3,6.5750089999028205
+all different: multiples of 2^20,open,t,3,49.63617900000372
+nothing,-,-,3,3.6441029999423336
+all different: 1 to 128,open,u,3,11.143398999934107
+all different: 2^0 to 2^127,open,d,3,98.09371099993314
+all different: 2^0 to 2^127,open,t,3,101.28862499993829
+all different: 2^0 to 2^127,open,u,3,98.66281099994012
+one key,all decided,b,3,168.58525700001792
+all different: multiples of 2^20,open,d,3,53.027326000005814
+all different: 1 to 128,all decided,a,3,8.40954700004204
+8 keys in turns,open,b,3,16.637275999983103
+all different: 1 to 128,all decided,d,3,19.155017999992197
+all different: 1 to 128,all decided,t,3,78.57157399996595
+one key,all decided,s,3,58.898249999970176
+all different: 2^0 to 2^127,open,a,3,22.20097800000076
+one key,all decided,u,3,62.67593699999452
+one key,open,d,3,5.196953999984544
+all different: 2^0 to 2^127,open,b,3,101.19380900005126
+all different: 2^0 to 2^127,open,s,3,23.040883000021495
+8 keys in turns,open,s,3,65.65686999999798
+all different: multiples of 2^20,open,a,3,10.282437000000755
+all different: multiples of 2^20,open,b,3,50.28436099996725
+8 keys in turns,open,u,3,65.49429599999712
+8 keys in turns,open,t,3,978.5277920000226
+all different: multiples of 2^20,open,s,3,10.188997999989624
+all different: 1 to 128,all decided,s,3,62.66092100008791
+one key,open,u,3,62.685795999982474
+one key,open,s,3,62.363254000047164
+8 keys in turns,open,a,3,5.7691150000209745
+one key,open,b,3,173.80744599995523
+one key,all decided,d,3,5.260922999923423
+all different: 1 to 128,open,b,3,13.002680999989025
+all different: 1 to 128,open,s,4,6.647942999961742
+all different: multiples of 2^20,open,b,4,49.71008799998344
+8 keys in turns,open,a,4,5.63696799997615
+all different: 2^0 to 2^127,open,b,4,101.04792599997836
+one key,all decided,a,4,5.4377660000000105
+8 keys in turns,open,s,4,65.43641500002195
+one key,open,u,4,62.12643999992906
+one key,open,t,4,8817.869145000031
+one key,open,b,4,173.06496900005186
+all different: 1 to 128,all decided,s,4,62.06151200001386
+all different: multiples of 2^20,open,a,4,10.735902999954305
+one key,open,s,4,62.68156400005864
+8 keys in turns,open,b,4,16.940938999937316
+all different: 1 to 128,open,t,4,13.029393000010714
+all different: 1 to 128,open,u,4,11.402220000036323
+8 keys in turns,open,u,4,65.60946000001877
+8 keys in turns,open,d,4,6.111242999963906
+all different: 2^0 to 2^127,open,a,4,22.215339000013046
+all different: 1 to 128,all decided,a,4,8.18003699998826
+one key,all decided,b,4,165.86628699997163
+all different: 2^0 to 2^127,open,d,4,96.90552000006392
+all different: 1 to 128,all decided,t,4,78.18886100005784
+one key,open,a,4,5.127906999973675
+all different: multiples of 2^20,open,t,4,50.2906519999442
+all different: 1 to 128,all decided,u,4,73.17194500001278
+all different: multiples of 2^20,open,s,4,10.14696099991852
+one key,all decided,s,4,58.64684499999839
+all different: 1 to 128,all decided,b,4,21.43804199999977
+one key,all decided,u,4,62.45574399997622
+8 keys in turns,open,t,4,973.214578000011
+all different: 2^0 to 2^127,open,s,4,22.078054999951746
+all different: 2^0 to 2^127,open,u,4,96.09750699996766
+one key,all decided,t,4,8716.129139000032
+nothing,-,-,4,3.8524340000094526
+all different: 1 to 128,open,a,4,6.489062000014201
+all different: 2^0 to 2^127,open,t,4,101.17840899999919
+all different: 1 to 128,open,d,4,11.227697999970587
+all different: 1 to 128,open,b,4,12.648726999941573
+one key,all decided,d,4,4.998417000024347
+all different: 1 to 128,all decided,d,4,18.299393999996028
+all different: multiples of 2^20,open,u,4,51.98064500007149
+one key,open,d,4,5.112440999937462
+all different: multiples of 2^20,open,d,4,51.73436699999456
+all different: 1 to 128,all decided,s,5,62.09924000006595
+all different: 1 to 128,open,t,5,13.556190000031165
+all different: multiples of 2^20,open,t,5,50.52224799999294
+one key,all decided,s,5,58.7612369999988
+one key,open,b,5,170.4753310000342
+all different: 2^0 to 2^127,open,u,5,95.25144099995941
+all different: 1 to 128,open,s,5,6.734484999924462
+one key,open,s,5,62.50872900000104
+8 keys in turns,open,t,5,962.6497870000321
+8 keys in turns,open,b,5,16.593087999922318
+all different: multiples of 2^20,open,u,5,52.87201799990271
+one key,all decided,a,5,4.99624299993684
+all different: 2^0 to 2^127,open,s,5,21.65003700008583
+nothing,-,-,5,3.5688909999862517
+all different: 1 to 128,open,a,5,6.430561000001944
+all different: 1 to 128,open,u,5,10.928798999998435
+one key,all decided,u,5,61.49511099999927
+all different: multiples of 2^20,open,a,5,10.033738000061021
+all different: 1 to 128,all decided,b,5,20.774234999976215
+one key,open,a,5,4.935550999903171
+8 keys in turns,open,a,5,5.234997000002295
+all different: 1 to 128,open,b,5,12.679889999958505
+8 keys in turns,open,d,5,5.704822999973658
+one key,open,u,5,61.34799899996324
+all different: 2^0 to 2^127,open,t,5,100.12545699999009
+all different: multiples of 2^20,open,b,5,50.0875290000522
+one key,open,d,5,5.104146000007859
+one key,open,t,5,8713.17507799995
+8 keys in turns,open,s,5,64.46367199998804
+all different: 1 to 128,open,d,5,11.378598999954193
+all different: 2^0 to 2^127,open,a,5,21.6948049999246
+all different: 1 to 128,all decided,u,5,72.06523699994705
+8 keys in turns,open,u,5,64.76669899996068
+one key,all decided,d,5,5.033879000052366
+all different: multiples of 2^20,open,s,5,10.056181999971159
+all different: 2^0 to 2^127,open,d,5,97.35770700001467
+all different: 1 to 128,all decided,t,5,77.67117000003054
+all different: 1 to 128,all decided,d,5,18.677972999967096
+one key,all decided,b,5,163.31012300008751
+all different: 1 to 128,all decided,a,5,8.341651000023376
+all different: 2^0 to 2^127,open,b,5,99.78739300004236
+one key,all decided,t,5,8746.556261000023
+all different: multiples of 2^20,open,d,5,52.70819100007884
+all different: 1 to 128,all decided,a,6,8.338581999964845
+one key,open,u,6,63.19046900000558
+one key,all decided,b,6,168.60194000003048
+all different: 1 to 128,open,t,6,13.322434999963662
+one key,open,d,6,5.149455000037051
+one key,open,a,6,4.879952000010235
+8 keys in turns,open,s,6,65.85836600004313
+one key,all decided,a,6,5.188696000004711
+all different: multiples of 2^20,open,u,6,52.59567600000992
+all different: multiples of 2^20,open,d,6,52.22081099998377
+one key,open,b,6,174.57215299998552
+all different: 1 to 128,open,u,6,11.422184000025482
+all different: 1 to 128,open,s,6,6.639837000079751
+all different: 2^0 to 2^127,open,b,6,100.1981890000252
+8 keys in turns,open,a,6,5.7774759999347225
+one key,all decided,t,6,8790.927462000014
+all different: 1 to 128,open,b,6,12.913590000039221
+all different: 1 to 128,all decided,t,6,80.18252600004416
+all different: 2^0 to 2^127,open,u,6,100.35333700000137
+all different: multiples of 2^20,open,s,6,10.476328999970974
+one key,open,s,6,63.516786999912256
+all different: 2^0 to 2^127,open,t,6,101.14352300001883
+all different: multiples of 2^20,open,a,6,10.675474999970902
+all different: 2^0 to 2^127,open,a,6,22.868109000000914
+8 keys in turns,open,d,6,6.13155899998219
+all different: 1 to 128,all decided,d,6,19.416664999994282
+all different: 2^0 to 2^127,open,d,6,99.480207000056
+8 keys in turns,open,t,6,976.2758770000346
+one key,all decided,d,6,5.216818000008061
+all different: 1 to 128,all decided,u,6,72.34644799996204
+all different: 1 to 128,open,a,6,6.848010999988219
+all different: 2^0 to 2^127,open,s,6,22.173657999928764
+one key,open,t,6,8800.564310000027
+8 keys in turns,open,b,6,17.03116900000623
+all different: 1 to 128,open,d,6,11.365303999923526
+all different: multiples of 2^20,open,t,6,50.43779400000403
+all different: 1 to 128,all decided,s,6,62.379702000043835
+8 keys in turns,open,u,6,65.87328200009779
+all different: multiples of 2^20,open,b,6,50.64742399997613
+all different: 1 to 128,all decided,b,6,21.434413000065433
+nothing,-,-,6,3.580350999982329
+one key,all decided,u,6,62.01097400003164
+one key,all decided,s,6,58.73702400003822

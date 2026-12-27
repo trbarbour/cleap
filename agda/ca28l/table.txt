@@ -1,0 +1,13 @@
+machine: Intel(R) Xeon(R) Processor @ 2.10GHz, 4 processors, Linux 6.18.44-fc-v5796; limits 60 s, heap 4g; one warm-up, then 7 rounds; GHC's flags: Agda's own and -rtsopts
+measured: 9 requests, 7 times each, every output compared; none stopped or skipped
+request | ms, collections included, median (range) | allocated MB
+2 and 3, 500,001 solutions: the search for the line only | 0.0026 (0.0024-0.0036) | 0.0105 (0.0105-0.0105)
+the line and the least fuel for 250,000 | 0.0033 (0.0024-0.0041) | 0.0097 (0.0097-0.0097)
+the same by halving | 0.0162 (0.0118-0.0205) | 0.0357 (0.0357-0.0357)
+the same by the list | 148 (130-169) | 129 (129-129)
+the line and 1,001 fuels, for 250,000 and up | 0.87 (0.67-0.99) | 5.51 (5.51-5.51)
+1,000 and 1,001, 101 solutions: the search for the line only | 0.0847 (0.0762-0.1110) | 0.20 (0.20-0.20)
+the line and the least fuel for 50 | 0.10 (0.08-0.11) | 0.20 (0.20-0.20)
+1 and 2, 31 solutions: the line and the least fuel for 16 | 0.0021 (0.0016-0.0026) | 0.0057 (0.0057-0.0057)
+the generated search once, with that fuel | 25.7 (23.4-33.7) | 68.4 (68.4-68.4)
+start of a process, ms: 0.33 (0.20-0.55)

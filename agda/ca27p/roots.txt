@@ -1,0 +1,6 @@
+clients/CA27P/Apart.agda
+clients/CA27P/Blocks.agda
+clients/CA27P/Controls.agda
+clients/CA27P/Exact.agda
+clients/CA27P/Merge.agda
+clients/CA27P/Order.agda

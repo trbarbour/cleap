@@ -1,0 +1,18 @@
+compared: 406503 requests: 120890 rows by the check, by the arithmetic list and by the generated search, 14610 replies made, checked, and with one row twice, and 3 rows of a long line
+  the 255 small lines: every fuel up to one more than both bounds, every number up to two past the end, every pair up to one past the bounds
+  verdicts: ok 1140, rank 98507, sum 19406, range 538, dear 1299
+  a faulty check, a payment within the fuel, whatever its number: takes 3092 wrong rows and refuses 0 right ones
+  a faulty check, a payment with this number, whatever it costs: takes 1299 wrong rows and refuses 0 right ones
+  a faulty check, the number of coins taken for the row's number: takes 516 wrong rows and refuses 707 right ones
+entered: checks of a row / spans computed / steps along a list of answers
+2000 with 2000 ones and 1000 twos, fuel 3000, 1001 answers: request | from number | entered
+one row, checked | 0 | 1 / 0 / 0
+one row, looked up in the list | 0 | 0 / 1 / 1
+one row, checked | 10 | 1 / 0 / 0
+one row, looked up in the list | 10 | 0 / 1 / 11
+one row, checked | 1000 | 1 / 0 / 0
+one row, looked up in the list | 1000 | 0 / 1 / 1001
+a reply, made and checked | 0 | 1002 / 1 / 1002
+a reply, only made | 0 | 0 / 1 / 1002
+a reply, made and checked | 990 | 12 / 1 / 12
+a reply, only made | 990 | 0 / 1 / 12

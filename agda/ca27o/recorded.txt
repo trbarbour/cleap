@@ -1,0 +1,77 @@
+searches with a solver / calls of them / calls of the ordinary search / comparisons of keys, in bits / steps in an index, looking / putting in
+query | keys of all draws, of the sum, with one more | client | told | quick | quick, then settled if unknown | quick, three times
+unused draw, fuel for the sum | 80, 60, 60 | installed | unknown | 1 / 1254 / 0 / 276938 / 22620 / 7260 | 2 / 2508 / 10630 / 1742332 / 45240 / 14520 | 3 / 3762 / 0 / 830814 / 67860 / 21780
+unused draw, fuel for the sum | 80, 60, 60 | exact, both indexes | unknown: too little fuel | 1 / 1254 / 0 / 277060 / 27160 / 10800 | 2 / 2508 / 10630 / 1742576 / 54320 / 21600 | 3 / 3762 / 0 / 831180 / 81480 / 32400
+unused draw, fuel for the sum | 80, 60, 60 | improved, no index | exhausted | 1 / 1254 / 0 / 1041920 / 0 / 0 | 1 / 1254 / 0 / 1041920 / 0 / 0 | 3 / 3762 / 0 / 3125760 / 0 / 0
+unused draw, fuel for the sum | 80, 60, 60 | improved, both, key from the list | exhausted | 1 / 1254 / 0 / 337800 / 22160 / 5880 | 1 / 1254 / 0 / 337800 / 22160 / 5880 | 3 / 3762 / 0 / 1013400 / 66480 / 17640
+unused draw, fuel for the sum | 80, 60, 60 | improved, both, key by a walk | exhausted | 1 / 1254 / 0 / 277220 / 22160 / 5880 | 1 / 1254 / 0 / 277220 / 22160 / 5880 | 3 / 3762 / 0 / 831660 / 66480 / 17640
+unused draw, fuel for the sum | 80, 60, 60 | improved, both, key by an index | exhausted | 1 / 1254 / 0 / 277060 / 24660 / 8340 | 1 / 1254 / 0 / 277060 / 24660 / 8340 | 3 / 3762 / 0 / 831180 / 73980 / 25020
+the same, 200 unused keys | 260, 60, 60 | installed | unknown | 1 / 1254 / 0 / 276938 / 62260 / 67980 | 2 / 2508 / 10630 / 1742332 / 124520 / 135960 | 3 / 3762 / 0 / 830814 / 186780 / 203940
+the same, 200 unused keys | 260, 60, 60 | exact, both indexes | unknown: too little fuel | 1 / 1254 / 0 / 277060 / 106440 / 89760 | 2 / 2508 / 10630 / 1742576 / 212880 / 179520 | 3 / 3762 / 0 / 831180 / 319320 / 269280
+the same, 200 unused keys | 260, 60, 60 | improved, no index | exhausted | 1 / 1254 / 0 / 1042280 / 0 / 0 | 1 / 1254 / 0 / 1042280 / 0 / 0 | 3 / 3762 / 0 / 3126840 / 0 / 0
+the same, 200 unused keys | 260, 60, 60 | improved, both, key from the list | exhausted | 1 / 1254 / 0 / 3369900 / 22160 / 5880 | 1 / 1254 / 0 / 3369900 / 22160 / 5880 | 3 / 3762 / 0 / 10109700 / 66480 / 17640
+the same, 200 unused keys | 260, 60, 60 | improved, both, key by a walk | exhausted | 1 / 1254 / 0 / 277580 / 22160 / 5880 | 1 / 1254 / 0 / 277580 / 22160 / 5880 | 3 / 3762 / 0 / 832740 / 66480 / 17640
+the same, 200 unused keys | 260, 60, 60 | improved, both, key by an index | exhausted | 1 / 1254 / 0 / 277060 / 64300 / 47820 | 1 / 1254 / 0 / 277060 / 64300 / 47820 | 3 / 3762 / 0 / 831180 / 192900 / 143460
+the same, too little fuel | 80, 60, 60 | installed | unknown | 1 / 1254 / 0 / 276938 / 22620 / 7260 | 2 / 2508 / 10320 / 1697838 / 45240 / 14520 | 3 / 3762 / 0 / 830814 / 67860 / 21780
+the same, too little fuel | 80, 60, 60 | exact, both indexes | unknown: too little fuel | 1 / 1254 / 0 / 277060 / 27160 / 10800 | 2 / 2508 / 10320 / 1698082 / 54320 / 21600 | 3 / 3762 / 0 / 831180 / 81480 / 32400
+the same, too little fuel | 80, 60, 60 | improved, no index | unknown: too little fuel | 1 / 1254 / 0 / 1041920 / 0 / 0 | 2 / 2508 / 10320 / 3227802 / 0 / 0 | 3 / 3762 / 0 / 3125760 / 0 / 0
+the same, too little fuel | 80, 60, 60 | improved, both, key from the list | unknown: too little fuel | 1 / 1254 / 0 / 337800 / 22160 / 5880 | 2 / 2508 / 10320 / 1819562 / 44320 / 11760 | 3 / 3762 / 0 / 1013400 / 66480 / 17640
+the same, too little fuel | 80, 60, 60 | improved, both, key by a walk | unknown: too little fuel | 1 / 1254 / 0 / 277220 / 22160 / 5880 | 2 / 2508 / 10320 / 1698402 / 44320 / 11760 | 3 / 3762 / 0 / 831660 / 66480 / 17640
+the same, too little fuel | 80, 60, 60 | improved, both, key by an index | unknown: too little fuel | 1 / 1254 / 0 / 277060 / 24660 / 8340 | 2 / 2508 / 10320 / 1698082 / 49320 / 16680 | 3 / 3762 / 0 / 831180 / 73980 / 25020
+x, y, x | 80, 80, 80 | installed | exhausted | 1 / 3871 / 0 / 1930393 / 414753 / 9812 | 1 / 3871 / 0 / 1930393 / 414753 / 9812 | 3 / 11613 / 0 / 5791179 / 1244259 / 29436
+x, y, x | 80, 80, 80 | exact, both indexes | exhausted | 1 / 3871 / 0 / 1930555 / 421353 / 16292 | 1 / 3871 / 0 / 1930555 / 421353 / 16292 | 3 / 11613 / 0 / 5791665 / 1264059 / 48876
+x, y, x | 80, 80, 80 | improved, no index | exhausted | 1 / 3871 / 0 / 19329375 / 0 / 0 | 1 / 3871 / 0 / 19329375 / 0 / 0 | 3 / 11613 / 0 / 57988125 / 0 / 0
+x, y, x | 80, 80, 80 | improved, both, key from the list | exhausted | 1 / 3871 / 0 / 2017515 / 414793 / 9812 | 1 / 3871 / 0 / 2017515 / 414793 / 9812 | 3 / 11613 / 0 / 6052545 / 1244379 / 29436
+x, y, x | 80, 80, 80 | improved, both, key by a walk | exhausted | 1 / 3871 / 0 / 1930714 / 414793 / 9812 | 1 / 3871 / 0 / 1930714 / 414793 / 9812 | 3 / 11613 / 0 / 5792142 / 1244379 / 29436
+x, y, x | 80, 80, 80 | improved, both, key by an index | exhausted | 1 / 3871 / 0 / 1930555 / 418073 / 13052 | 1 / 3871 / 0 / 1930555 / 418073 / 13052 | 3 / 11613 / 0 / 5791665 / 1254219 / 39156
+empty sum, 60 keys | 60, 0, 1 | installed | exhausted | 1 / 2011 / 0 / 1340840 / 11040 / 7260 | 1 / 2011 / 0 / 1340840 / 11040 / 7260 | 3 / 6033 / 0 / 4022520 / 33120 / 21780
+empty sum, 60 keys | 60, 0, 1 | exact, both indexes | exhausted | 1 / 2011 / 0 / 1340840 / 3960 / 3543 | 1 / 2011 / 0 / 1340840 / 3960 / 3543 | 3 / 6033 / 0 / 4022520 / 11880 / 10629
+empty sum, 60 keys | 60, 0, 1 | improved, no index | exhausted | 1 / 2011 / 0 / 1341200 / 0 / 0 | 1 / 2011 / 0 / 1341200 / 0 / 0 | 3 / 6033 / 0 / 4023600 / 0 / 0
+empty sum, 60 keys | 60, 0, 1 | improved, both, key from the list | exhausted | 1 / 2011 / 0 / 1412820 / 360 / 3 | 1 / 2011 / 0 / 1412820 / 360 / 3 | 3 / 6033 / 0 / 4238460 / 1080 / 9
+empty sum, 60 keys | 60, 0, 1 | improved, both, key by a walk | exhausted | 1 / 2011 / 0 / 1340958 / 360 / 3 | 1 / 2011 / 0 / 1340958 / 360 / 3 | 3 / 6033 / 0 / 4022874 / 1080 / 9
+empty sum, 60 keys | 60, 0, 1 | improved, both, key by an index | exhausted | 1 / 2011 / 0 / 1340840 / 3960 / 3543 | 1 / 2011 / 0 / 1340840 / 3960 / 3543 | 3 / 6033 / 0 / 4022520 / 11880 / 10629
+sum without keys, refuted | 200, 0, 1 | installed | unknown | 1 / 1 / 0 / 0 / 40000 / 39800 | 2 / 2 / 1 / 0 / 80000 / 79600 | 3 / 3 / 0 / 0 / 120000 / 119400
+sum without keys, refuted | 200, 0, 1 | exact, both indexes | unknown: too little fuel | 1 / 1 / 0 / 0 / 80000 / 79600 | 2 / 2 / 1 / 0 / 160000 / 159200 | 3 / 3 / 0 / 0 / 240000 / 238800
+sum without keys, refuted | 200, 0, 1 | improved, no index | exhausted | 1 / 1 / 0 / 398 / 0 / 0 | 1 / 1 / 0 / 398 / 0 / 0 | 3 / 3 / 0 / 1194 / 0 / 0
+sum without keys, refuted | 200, 0, 1 | improved, both, key from the list | exhausted | 1 / 1 / 0 / 2666600 / 0 / 0 | 1 / 1 / 0 / 2666600 / 0 / 0 | 3 / 3 / 0 / 7999800 / 0 / 0
+sum without keys, refuted | 200, 0, 1 | improved, both, key by a walk | exhausted | 1 / 1 / 0 / 398 / 0 / 0 | 1 / 1 / 0 / 398 / 0 / 0 | 3 / 3 / 0 / 1194 / 0 / 0
+sum without keys, refuted | 200, 0, 1 | improved, both, key by an index | exhausted | 1 / 1 / 0 / 0 / 40000 / 39800 | 1 / 1 / 0 / 0 / 40000 / 39800 | 3 / 3 / 0 / 0 / 120000 / 119400
+different branches | 121, 121, 121 | installed | unknown | 1 / 3936 / 0 / 2839050 / 22866 / 15063 | 2 / 7872 / 500 / 5718420 / 45732 / 30126 | 3 / 11808 / 0 / 8517150 / 68598 / 45189
+different branches | 121, 121, 121 | exact, both indexes | unknown: too little fuel | 1 / 3936 / 0 / 2839294 / 37866 / 29823 | 2 / 7872 / 500 / 5718908 / 75732 / 59646 | 3 / 11808 / 0 / 8517882 / 113598 / 89469
+different branches | 121, 121, 121 | improved, no index | unknown: too little fuel | 1 / 3936 / 0 / 4349701 / 0 / 0 | 2 / 7872 / 500 / 8739722 / 0 / 0 | 3 / 11808 / 0 / 13049103 / 0 / 0
+different branches | 121, 121, 121 | improved, both, key from the list | unknown: too little fuel | 1 / 3936 / 0 / 3138254 / 22866 / 15063 | 2 / 7872 / 500 / 6316828 / 45732 / 30126 | 3 / 11808 / 0 / 9414762 / 68598 / 45189
+different branches | 121, 121, 121 | improved, both, key by a walk | unknown: too little fuel | 1 / 3936 / 0 / 2839535 / 22866 / 15063 | 2 / 7872 / 500 / 5719390 / 45732 / 30126 | 3 / 11808 / 0 / 8518605 / 68598 / 45189
+different branches | 121, 121, 121 | improved, both, key by an index | unknown: too little fuel | 1 / 3936 / 0 / 2839294 / 30366 / 22443 | 2 / 7872 / 500 / 5718908 / 60732 / 44886 | 3 / 11808 / 0 / 8517882 / 91098 / 67329
+repeated keys | 40, 40, 40 | installed | exhausted | 1 / 1027 / 0 / 306212 / 79013 / 4641 | 1 / 1027 / 0 / 306212 / 79013 / 4641 | 3 / 3081 / 0 / 918636 / 237039 / 13923
+repeated keys | 40, 40, 40 | exact, both indexes | exhausted | 1 / 1027 / 0 / 306293 / 223333 / 8001 | 1 / 1027 / 0 / 306293 / 223333 / 8001 | 3 / 3081 / 0 / 918879 / 669999 / 24003
+repeated keys | 40, 40, 40 | improved, no index | exhausted | 1 / 1027 / 0 / 3265282 / 0 / 0 | 1 / 1027 / 0 / 3265282 / 0 / 0 | 3 / 3081 / 0 / 9795846 / 0 / 0
+repeated keys | 40, 40, 40 | improved, both, key from the list | exhausted | 1 / 1027 / 0 / 1293613 / 79013 / 4641 | 1 / 1027 / 0 / 1293613 / 79013 / 4641 | 3 / 3081 / 0 / 3880839 / 237039 / 13923
+repeated keys | 40, 40, 40 | improved, both, key by a walk | exhausted | 1 / 1027 / 0 / 2167811 / 79013 / 4641 | 1 / 1027 / 0 / 2167811 / 79013 / 4641 | 3 / 3081 / 0 / 6503433 / 237039 / 13923
+repeated keys | 40, 40, 40 | improved, both, key by an index | exhausted | 1 / 1027 / 0 / 306293 / 151173 / 6321 | 1 / 1027 / 0 / 306293 / 151173 / 6321 | 3 / 3081 / 0 / 918879 / 453519 / 18963
+first key not in the sum | 82, 81, 82 | installed | exhausted | 1 / 3486 / 0 / 3862726 / 19863 / 13223 | 1 / 3486 / 0 / 3862726 / 19863 / 13223 | 3 / 10458 / 0 / 11588178 / 59589 / 39669
+first key not in the sum | 82, 81, 82 | exact, both indexes | exhausted | 1 / 3486 / 0 / 3862890 / 32674 / 25874 | 1 / 3486 / 0 / 3862890 / 32674 / 25874 | 3 / 10458 / 0 / 11588670 / 98022 / 77622
+first key not in the sum | 82, 81, 82 | improved, no index | exhausted | 1 / 3486 / 0 / 4730692 / 0 / 0 | 1 / 3486 / 0 / 4730692 / 0 / 0 | 3 / 10458 / 0 / 14192076 / 0 / 0
+first key not in the sum | 82, 81, 82 | improved, both, key from the list | exhausted | 1 / 3486 / 0 / 4033856 / 19860 / 13220 | 1 / 3486 / 0 / 4033856 / 19860 / 13220 | 3 / 10458 / 0 / 12101568 / 59580 / 39660
+first key not in the sum | 82, 81, 82 | improved, both, key by a walk | exhausted | 1 / 3486 / 0 / 3863054 / 19860 / 13220 | 1 / 3486 / 0 / 3863054 / 19860 / 13220 | 3 / 10458 / 0 / 11589162 / 59580 / 39660
+first key not in the sum | 82, 81, 82 | improved, both, key by an index | exhausted | 1 / 3486 / 0 / 3862890 / 26267 / 19547 | 1 / 3486 / 0 / 3862890 / 26267 / 19547 | 3 / 10458 / 0 / 11588670 / 78801 / 58641
+small | 8, 6, 6 | installed | unknown | 1 / 39 / 0 / 224 / 198 / 114 | 2 / 78 / 37 / 637 / 396 / 228 | 3 / 117 / 0 / 672 / 594 / 342
+small | 8, 6, 6 | exact, both indexes | unknown: too little fuel | 1 / 39 / 0 / 238 / 256 / 144 | 2 / 78 / 37 / 665 / 512 / 288 | 3 / 117 / 0 / 714 / 768 / 432
+small | 8, 6, 6 | improved, no index | exhausted | 1 / 39 / 0 / 842 / 0 / 0 | 1 / 39 / 0 / 842 / 0 / 0 | 3 / 117 / 0 / 2526 / 0 / 0
+small | 8, 6, 6 | improved, both, key from the list | exhausted | 1 / 39 / 0 / 324 / 188 / 84 | 1 / 39 / 0 / 324 / 188 / 84 | 3 / 117 / 0 / 972 / 564 / 252
+small | 8, 6, 6 | improved, both, key by a walk | exhausted | 1 / 39 / 0 / 254 / 188 / 84 | 1 / 39 / 0 / 254 / 188 / 84 | 3 / 117 / 0 / 762 / 564 / 252
+small | 8, 6, 6 | improved, both, key by an index | exhausted | 1 / 39 / 0 / 238 / 222 / 114 | 1 / 39 / 0 / 238 / 222 / 114 | 3 / 117 / 0 / 714 / 666 / 342
+
+compared: 16950 queries, 610200 requests; 10 malformed requests refused
+query | asked | known to the installed client | exact: other than installed | improved: lost | improved: gained | gained and exhausted | the repaired search visits fewer / more nodes
+an unused draw | 3645 | 2763 | 0 | 0 | 522 | 522 | 0 / 0
+a draw for the answer only | 3645 | 3137 | 0 | 0 | 212 | 212 | 0 / 0
+a number computed from a draw | 870 | 765 | 0 | 0 | 0 | 0 | 0 / 0
+a dependent draw | 1440 | 1251 | 0 | 0 | 0 | 0 | 0 / 0
+x, y, x in the sum | 990 | 877 | 0 | 0 | 0 | 0 | 0 / 0
+an empty sum | 200 | 200 | 0 | 0 | 0 | 0 | 0 / 0
+keys on different branches | 1160 | 834 | 0 | 0 | 0 | 0 | 0 / 0
+CA25A, late | 1000 | 901 | 0 | 0 | 0 | 0 | 0 / 0
+late, twice | 1000 | 894 | 0 | 0 | 0 | 0 | 0 / 0
+early | 1000 | 899 | 0 | 0 | 0 | 0 | 0 / 0
+spare | 1000 | 741 | 0 | 0 | 160 | 160 | 0 / 0
+shown | 1000 | 841 | 0 | 0 | 60 | 60 | 0 / 0
