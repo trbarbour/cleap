@@ -1,0 +1,66 @@
+# Independent Lean review after #976
+
+26 December 2026 · [Main at #1005](https://github.com/trbarbour/cleap/tree/d4b040b4e08da41f331411834f5893cb8300a5ec) · [Dispatch](TASK-LEAN-AFTER-976.md) · [Handover](HANDOVER-LEAN.md)
+
+**Priorities.** Protect the meaning of an exact count. Test a bounded version of M107 before changing refusal diagnostics. Finish REP89 and join the three surplus lemmas. The [M103 decision](https://github.com/trbarbour/cleap/pull/1015) stands, including both timing exceptions. Claude integrates.
+
+## Command and arithmetic
+
+**M107 — prefer the numeral reader, revise the fallback.** The command already finds the wrong line. Meta loses it while reading back the reason, from 110 in the boxes example. Raising depth globally also accepts five additional valid proofs in the trial. That changes the scope of the repair. Keep the acceptance path unchanged. The numeral version agreed on acceptance in all 57 cases and recovered reasons through 20,001.
+
+I would **hold the patch as written**. In [numbers.patch](https://github.com/trbarbour/cleap/blob/ea1337c6218716cd5d52463def55c5406e9d3896/scripts/m107/numbers.patch), `getD` after `flatten` selects the original expression on failure. If reading that fails too, [readPlace](https://github.com/trbarbour/cleap/blob/ea1337c6218716cd5d52463def55c5406e9d3896/Cleap/Bridge/M107Read.lean) can call `Kernel.whnf` on it without the intended depth bound. The memory incident in the place trial motivates this control. It does not establish that the patched command ran out of memory. Even a flattened request can have a deep computed derivation. At 400 computed lines the measured 8,500 ms loses to scoped reading at 6,723 and misses the protocol. Preserve the original diagnostic on exhaustion. Test non-derivation evidence separately. Keep large-number acceptance via `confirmAny_at` a separate proposal.
+
+**M100 and M111.** Keep evidence search. A perfect retrospective selector saves only 0.5% on clients, while one eight-guard request costs 13 times as much without evidence search. Measure record reading first. M111's two-function example costs one search in the kernel and two compiled. Its expanded test reverses that advantage. This supports M102's decision to measure each execution environment. Neither the microbenchmark nor definitional equality guarantees caching in another command or declaration. Retain M84 for compiled use.
+
+**M106.** Try exact integer bound tightening by the row gcd first in experiments (P1). At allowance 1,000, 785 gains less 24 losses gives 761 more answers, 4.63% of 16,449 or 4.01 percentage points of 19,000. Only 10 of 169 existing guarded queries had such a row. Deduplicate attempts for append-only histories (P2). Deletion invalidates that argument. Test P3's original-row retry with a single shared allowance and report extra work separately. With unchanged guards prefer P4's deferred scan as a comparison. At allowance two, spending both attempts on 2 loses the exclusion by 3 for 6a + 8b = 10. No default switch.
+
+**M108 and M109.** Explain sufficient premises on demand. Keep guard positions distinct from derived row numbers and carry the value-equation flag with the claim. A replacement can turn one row into two. Reindex and replay before reusing evidence. For mixed coefficients, naming rows costs about 21–24% more allocations, above the 10% goal. Only 15 of 2,411 supports shrank under the reported deletion check. Skip routine minimisation. Compare against fresh M53 in M114 without making #982 a new prerequisite. A separate study can add the on-demand variant.
+
+**M112.** Retain the list checker. Tree lookup preserves even the first refusal, yet ordinary derivations have at most nine lines and lose about 5%. The large gains depend on synthetic length and reference position. First find a real long derivation and charge elaboration and store construction.
+
+## Generated counts and observations
+
+**REP91.** The most important distinction is between an exact result for the explored term and one for the source query. I checked [the two controls](https://github.com/trbarbour/cleap/blob/6dce26a1c04841dade87d5ad391f59661bb0b007/Cleap/Tests/REP91Client.lean). At zero fuel the raw result says exact (0, 0) with `narrowingCut` set. Starting at [1] under the root world gives exact (16, 8). The intended count is (5, 1). These are bypasses of the protected interface. Keep `countQuery_exact` scoped to the agreed fragment, positive fuel, root, checked typed world and demanded bit. Positive fuel alone cannot justify arbitrary recursion. Test each side condition independently.
+
+**REP85.** Accept the explicit label bijection for the closed bit fragment. Literal trace equality can fail. Transport the world and observation together and require agreement per generated query until there is a generator theorem. Neither a path through a call nor a new source construct inherits the result automatically.
+
+**REP86, REP87 and REP92.** Use both last-order omissions only when the two fields can each show both values in a common reachable state under REP86's hypotheses. Separate states fail. Use nine two-field probes under REP87's disjoint-place or mutual-settling hypotheses, retaining ten in the unresolved shared-place case. A source place is observable. Freshness needs evidence. With four independent coins and tree feedback, REP92 proves 17 exact for the sixteen environments. One order identifies the environment and sixteen suffice thereafter. The shared-coin failure defeats that particular strategy. The general adaptive interval stays 17–57. Look for equal first transcripts with incompatible continuations.
+
+## Fixed orders and surplus tails
+
+**REP78 and REP88.** The main snapshot has the 6,438 upper construction (REP79) and the earlier 6,396 lower bound. REP78 gives 6,397 at its head. Keep REP89 responsible for joining the 6,398 argument, including the precise REP62 completeness premise of REP74. REP88 counts sets of tidy orders attaining the old bound. For four fields I get 72 × 6⁴ × 2⁶ = 5,971,968. Zero at seven means that bound is unattainable. It says nothing about the number attaining the true minimum.
+
+**REP81, REP82 and REP84.** The [two-surplus proposal](NOTE-TWO-SURPLUS-WORDS.md) now has separate proofs of multiset compatibility and constructive gluing. Existence needs seven letters, uniqueness only five. Join them with explicit injectivity of the words, multiplicities and the independent empty-tail requirement. The resulting p and q need not occur. Under restriction, a face missing x is tight precisely when x belongs to both supports. Only erase a present surplus word if an empty tail survives. No conclusion yet about 1,959 tails.
+
+**REP83.** I decoded the 328 decimal words in [REP83Six](https://github.com/trbarbour/cleap/blob/9f7c108ec10f8e67324e96d070b2f38cdb6cd290/Cleap/Tests/REP83Six.lean), obtaining 328 distinct words. For each deletion I subtracted one of each of the 326 requirements, recovering the stated pairs. Among all 1,957 possible global words the maximum number of matched faces is four. Thus even local irredundancy can coexist with a smaller cover. A six-field restriction of a seven-field glued table carries stronger premises than arbitrary overlap.
+
+**A proposed counting lemma for REP93.** For a seven-field table with glued surplus p,q let c(S) count tails of exact support S and a(S) count p,q of that support with multiplicity. For each x in S, erasing x gives
+`c(S) + c(S ∖ {x}) = (|S|−1)! + a(S) + a(S ∖ {x})`.
+Indeed, count all orders of the remaining support and their preimages. Thus c−a depends only on size, starting at the actual empty multiplicity minus the number of empty surplus words. With one empty tail and two nonempty extras the first four differences are 1,0,1,1. In a repetition-free table with both extras absent, a singleton extra is impossible and a two-letter extra would require both orientations while forbidding one. This leaves lengths at least three in that case. Check the empty-surplus case separately. This argument awaits formalisation.
+
+## Evidence and status
+
+All 18 PRs below were open at inspection. Report links pin the inspected files. The last column links successful head workflows. I reviewed reports, sampled code and checked the finite calculations above. I did not rerun Lean, CI or timings. Recheck changed heads and batch membership before use.
+
+| Report | PR | Head and CI |
+| --- | --- | --- |
+| [REP78](https://github.com/trbarbour/cleap/blob/790a1d74985f5b5f9c624d8c253f310be767c376/doc/reports/REPORT-REP78.md) | [#977](https://github.com/trbarbour/cleap/pull/977) | [790a1d7498](https://github.com/trbarbour/cleap/actions/runs/52020573558) |
+| [M100](https://github.com/trbarbour/cleap/blob/4057f6f1522b4a74caa46f9708833daa9489b3ec/doc/reports/REPORT-M100.md) | [#978](https://github.com/trbarbour/cleap/pull/978) | [4057f6f152](https://github.com/trbarbour/cleap/actions/runs/52020700844) |
+| [REP82](https://github.com/trbarbour/cleap/blob/fb9c982ac5a79b88fc96be75cec0ca2306b54372/doc/reports/REPORT-REP82.md) | [#981](https://github.com/trbarbour/cleap/pull/981) | [fb9c982ac5](https://github.com/trbarbour/cleap/actions/runs/52022607522) |
+| [M109](https://github.com/trbarbour/cleap/blob/b791e099e43623efeb4876a409302e7ea32e3fff/doc/reports/REPORT-M109.md) | [#982](https://github.com/trbarbour/cleap/pull/982) | [b791e099e4](https://github.com/trbarbour/cleap/actions/runs/52022929792) |
+| [REP85](https://github.com/trbarbour/cleap/blob/d11037be63b270d843b654070b78b3847280d3c3/doc/reports/REPORT-REP85.md) | [#983](https://github.com/trbarbour/cleap/pull/983) | [d11037be63](https://github.com/trbarbour/cleap/actions/runs/52023046113) |
+| [REP84](https://github.com/trbarbour/cleap/blob/19bdeaccafecb6f4bb2db2b2909e7ec011abee13/doc/reports/REPORT-REP84.md) | [#985](https://github.com/trbarbour/cleap/pull/985) | [19bdeaccaf](https://github.com/trbarbour/cleap/actions/runs/52023875875) |
+| [REP91](https://github.com/trbarbour/cleap/blob/6dce26a1c04841dade87d5ad391f59661bb0b007/doc/reports/REPORT-REP91.md) | [#986](https://github.com/trbarbour/cleap/pull/986) | [6dce26a1c0](https://github.com/trbarbour/cleap/actions/runs/52023935985) |
+| [REP86](https://github.com/trbarbour/cleap/blob/4df53e44699369936fa1eba88440f005497298ab/doc/reports/REPORT-REP86.md) | [#991](https://github.com/trbarbour/cleap/pull/991) | [4df53e4469](https://github.com/trbarbour/cleap/actions/runs/52025869484) |
+| [M107](https://github.com/trbarbour/cleap/blob/ea1337c6218716cd5d52463def55c5406e9d3896/doc/reports/REPORT-M107.md) | [#994](https://github.com/trbarbour/cleap/pull/994) | [ea1337c621](https://github.com/trbarbour/cleap/actions/runs/52028969880) |
+| [M108](https://github.com/trbarbour/cleap/blob/8e49155eded781c194bb7588d3cb59613a9d04fc/doc/reports/REPORT-M108.md) | [#996](https://github.com/trbarbour/cleap/pull/996) | [8e49155ede](https://github.com/trbarbour/cleap/actions/runs/52030834447) |
+| [M111](https://github.com/trbarbour/cleap/blob/47122b8603411bddf688be713104f629b396c87a/doc/reports/REPORT-M111.md) | [#997](https://github.com/trbarbour/cleap/pull/997) | [47122b8603](https://github.com/trbarbour/cleap/actions/runs/52032802699) |
+| [M112](https://github.com/trbarbour/cleap/blob/bbc13b4d1658252727589912b0ce5353738fb076/doc/reports/REPORT-M112.md) | [#1000](https://github.com/trbarbour/cleap/pull/1000) | [bbc13b4d16](https://github.com/trbarbour/cleap/actions/runs/52034739822) |
+| [REP81](https://github.com/trbarbour/cleap/blob/8b777f16b46f9091cd4d07cb96635a91be1a8654/doc/reports/REPORT-REP81.md) | [#1001](https://github.com/trbarbour/cleap/pull/1001) | [8b777f16b4](https://github.com/trbarbour/cleap/actions/runs/52034756497) |
+| [REP88](https://github.com/trbarbour/cleap/blob/1af3a210af855c476b42cdc5003f3ce6399ca87f/doc/reports/REPORT-REP88.md) | [#1002](https://github.com/trbarbour/cleap/pull/1002) | [1af3a210af](https://github.com/trbarbour/cleap/actions/runs/52034757837) |
+| [M106](https://github.com/trbarbour/cleap/blob/09a55a191c3ccc801d0761bf1f177772a30711e3/doc/reports/REPORT-M106.md) | [#1003](https://github.com/trbarbour/cleap/pull/1003) | [09a55a191c](https://github.com/trbarbour/cleap/actions/runs/52034768052) |
+| [REP83](https://github.com/trbarbour/cleap/blob/9f7c108ec10f8e67324e96d070b2f38cdb6cd290/doc/reports/REPORT-REP83.md) | [#1004](https://github.com/trbarbour/cleap/pull/1004) | [9f7c108ec1](https://github.com/trbarbour/cleap/actions/runs/52034912763) |
+| [REP87](https://github.com/trbarbour/cleap/blob/b9f095a5eeaa1a8a90f963a94066d61fe93f99e6/doc/reports/REPORT-REP87.md) | [#1007](https://github.com/trbarbour/cleap/pull/1007) | [b9f095a5ee](https://github.com/trbarbour/cleap/actions/runs/52036821269) |
+| [REP92](https://github.com/trbarbour/cleap/blob/c766c0d6a18547bc99ce5218bbd715670821747d/doc/reports/REPORT-REP92.md) | [#1013](https://github.com/trbarbour/cleap/pull/1013) | [c766c0d6a1](https://github.com/trbarbour/cleap/actions/runs/52037711380) |
+
+At this checkpoint main includes M95–96, M98–99, M101–102, REP71–77 and REP79–80. M97, M103–105 and REP78 were absent at this cut. [#1015](https://github.com/trbarbour/cleap/pull/1015) was open. Its user decision is effective independently of document landing. No production change is authorised by this review.
