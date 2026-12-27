@@ -54,10 +54,8 @@ All choices are at place 1, in the environments and in the pieces. So every toss
 | Environments | Number | Tosses on a way |
 | --- | --- | --- |
 | `bend` | 1 | up to 7 |
-| 3 runs of `x₂`, up to 7 ways to read both fields | 214 | up to 5 |
-| 4 runs, up to 6 ways | 82 | up to 5 |
-| 5 runs, up to 7 ways | 138 | up to 5 |
-| 3 to 5 runs, up to 8 ways | 178 | up to 4 |
+| 3 to 5 runs of `x₂`, up to 7 ways to read both fields | 214 | up to 5 |
+| 3 or 4 runs, up to 8 ways | 178, of which 76 are in the row above | up to 5 |
 
 The counts leave out environments in which ends can't be too few. In all of them `x₁` begins with the choices of `x₂`. The solver isn't part of this change, and its answer is no proof.
 
