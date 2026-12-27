@@ -116,6 +116,12 @@ def Found.check? (t : Target) (f : Found) : MetaM (Option Checked) := do
 
 /-! ## The message -/
 
+/-- **A name for each of the `n` private unknowns**, innermost first. A query that wasn't generated brings no names, and its unknowns are then numbered from the outermost one. So no
+term of a row is left out for want of a name. -/
+def privateNames (n : Nat) (ops : List String) : List String := (List.range n).map fun j => ops[j]?.getD s!"unknown {n - j}"
+
+theorem privateNames_length {n : Nat} {ops : List String} : (privateNames n ops).length = n := by simp [privateNames]
+
 /-- `2·x + y + 3`, or `0`. -/
 def sideText (names : List String) (cs : List Nat) (k : Nat) : String :=
   let terms := (cs.zip names).filterMap fun (c, x) => if c = 0 then none else if c = 1 then some x else some s!"{c}·{x}"
@@ -172,8 +178,7 @@ def finder (a : Asked) (t : Target) : MetaM (Option String × Stages) := do
   let (c, k) ← clocked fun _ => f.check? t
   let stages := { rows := r, search := s, kernel := k }
   let some c := c | return (none, stages)
-  let ops ← NegTableGen.operandNames a.type.getAppArgs
-  let ops := ops.take n
+  let ops := privateNames n (← NegTableGen.operandNames a.type.getAppArgs)
   match c.found with
   | .stopped => return (none, stages)
   | .no D => return (some (noText ops gs D (if a.isValue then "this value is excluded" else "no result at this input")), stages)

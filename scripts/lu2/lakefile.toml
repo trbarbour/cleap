@@ -13,4 +13,4 @@ path = "../.."
 
 [[lean_lib]]
 name = "LU2"
-roots = ["Order", "Command"]
+roots = ["Order", "Command", "Check"]

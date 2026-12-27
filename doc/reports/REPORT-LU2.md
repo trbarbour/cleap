@@ -62,6 +62,7 @@ If it is wanted inside `#logic_neg_show` all the same, the finder should go firs
 - Step M124's second search isn't in. It concerns guards with a common divisor, and these requests never needed it.
 - The names of the guards in a "no" are enough for the contradiction. They needn't be the fewest.
 - The finder's words and the guards that it writes out are made from the checked evidence and from rows read by reduction. As in today's command, the step from data to words isn't checked by the kernel.
+- A query that wasn't generated brings no names for its unknowns. The first version left their terms out of the guards that it writes. Codex found this in review. Now they are numbered, as in today's command. All replies of `first` to section 2's requests are word for word the same with the correction, and the times are from before it.
 - `capped` recognises an answer by the first words of today's text. A real change would use the status itself.
 
 ## 6. Checks
