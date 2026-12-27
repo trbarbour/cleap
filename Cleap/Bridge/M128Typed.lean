@@ -3,7 +3,7 @@ import Cleap.Bridge.M19Confirm
 /-!
 # Cleap.Bridge.M128Typed: the kernel's reason for a failed check, kept (step M128, an experiment)
 
-doc/TASK-LEAN-AFTER-1017.md M128; doc/reports/REPORT-M128.md. No command uses this. The kernel says by a constructor of `Kernel.Exception` why it doesn't add a declaration. `Lean.addDecl` turns every one of them but `interrupted` into the text of an ordinary error.
+doc/TASK-LEAN-AFTER-1017.md M128; doc/reports/REPORT-M128.md. `#logic_neg_find` uses `checkFresh` and `Verdict` (step LU4), and no other command does. The kernel says by a constructor of `Kernel.Exception` why it doesn't add a declaration. `Lean.addDecl` turns every one of them but `interrupted` into the text of an ordinary error.
 So `#logic_neg_confirm`, which catches that error, can't tell a check that ran out of depth from evidence that is wrong.
 
 `checked` asks the kernel once, as `M19Confirm.checked` does, and keeps the constructor. Each failure also has the exception that `addDecl` throws for it. `outcome` then reads a reason only after a rejection, and a reader that stops doesn't replace the verdict.
