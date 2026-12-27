@@ -1,0 +1,49 @@
+this value is excluded, since these can't hold together:
+  guard 2: y ≤ 2
+  the requested value: 10000 ≤ y
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+has a result: 1000000000000000000000000000000, with y = 1000000000000000000000000000000
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+this value is excluded, since these can't hold together:
+  guard 2: y ≤ 2
+  the requested value: 1000000000000000000000000000000 ≤ y
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+this value is excluded, since these can't hold together:
+  guard 2: y ≤ 2
+  the requested value: 10000 ≤ y
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+this value is excluded, since these can't hold together:
+  guard 2: y ≤ 2
+  the requested value: 5 ≤ y
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+this value is excluded, since these can't hold together:
+  guard 2: y ≤ 2
+  the requested value: 1000 ≤ y
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+"refused:"
+Trial.lean:23:34: error: could not synthesize default value for parameter 'h' using tactics
+Trial.lean:23:34: error: Tactic `rfl` failed: The left-hand side
+  isTotal Val.bot
+is not definitionally equal to the right-hand side
+  true
+
+⊢ isTotal Val.bot = true
+Trial.lean:24:34: error: could not synthesize default value for parameter 'h' using tactics
+Trial.lean:24:34: error: Tactic `rfl` failed: The left-hand side
+  isTotal Val.bot.succ
+is not definitionally equal to the right-hand side
+  true
+
+⊢ isTotal Val.bot.succ = true
+Trial.lean:25:34: error: could not synthesize default value for parameter 'h' using tactics
+Trial.lean:25:34: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Trial.lean:26:49: error: could not synthesize default value for parameter 'h' using tactics
+Trial.lean:26:49: error: Tactic `rfl` failed: The left-hand side
+  isTotal v
+is not definitionally equal to the right-hand side
+  true
+
+v : Val Ty.nat
+⊢ isTotal v = true

@@ -1,0 +1,219 @@
+## The first step that fails, and the steps that take longest (ms)
+M138: a large input | 10^30 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 140 | ended, 803 MB
+M138: a large input | 10^30 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 113 | ended, 804 MB
+M138: a large input | 10^30 | search: - | - | table: - | yes | longest 10 table: reply 147 | ended, 803 MB
+M138: a large input | 10^30 | search: - | accepted: yes, | table: 10 table: reply: depth | depth | longest 10 table: reply 548 | ended, 803 MB
+input, any result | 3 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 78 | ended, 803 MB
+input, the value 2 | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 142 | ended, 803 MB
+value, a number, as it is | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 115 | ended, 803 MB
+value, a number, total_value | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 116 | ended, 803 MB
+value, a number, the lemma | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 114 | ended, 803 MB
+value, a successor, as it is | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 117 | ended, 803 MB
+value, a successor, total_value | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 113 | ended, 803 MB
+value, a sum, as it is | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 118 | ended, 803 MB
+value, a sum, total_value | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 118 | ended, 803 MB
+value, a sum, the lemma | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 111 | ended, 803 MB
+value, a named number, as it is | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 115 | ended, 803 MB
+value, a named number, total_value | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 111 | ended, 803 MB
+value, a named number, the lemma | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 113 | ended, 803 MB
+value, a named value, as it is | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 116 | ended, 803 MB
+value, a named value, total_value | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 123 | ended, 803 MB
+value, a named value, the lemma | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 116 | ended, 803 MB
+value, only countable, as it is | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 118 | ended, 803 MB
+value, only countable, total_value | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 114 | ended, 803 MB
+value, a number, structure written out | 3 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 113 | ended, 803 MB
+value and input, as it is | 3 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 71 | ended, 803 MB
+value and input, total_value | 3 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 72 | ended, 803 MB
+value of a sum, total_value | 3 | search: - | - | table: - | yes | longest 10 table: reply 85 | ended, 803 MB
+input, any result | 300 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 194 | ended, 803 MB
+input, the value 2 | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 180 | ended, 803 MB
+value, a number, as it is | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 206 | ended, 803 MB
+value, a number, total_value | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 191 | ended, 803 MB
+value, a number, the lemma | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 188 | ended, 803 MB
+value, a successor, as it is | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 204 | ended, 803 MB
+value, a successor, total_value | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 193 | ended, 803 MB
+value, a sum, as it is | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 229 | ended, 803 MB
+value, a sum, total_value | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 186 | ended, 803 MB
+value, a sum, the lemma | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 195 | ended, 803 MB
+value, a named number, as it is | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 211 | ended, 807 MB
+value, a named number, total_value | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 205 | ended, 803 MB
+value, a named number, the lemma | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 188 | ended, 803 MB
+value, a named value, as it is | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 220 | ended, 803 MB
+value, a named value, total_value | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 195 | ended, 803 MB
+value, a named value, the lemma | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 189 | ended, 803 MB
+value, only countable, as it is | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 169 | ended, 803 MB
+value, only countable, total_value | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 165 | ended, 803 MB
+value, a number, structure written out | 300 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 185 | ended, 803 MB
+value and input, as it is | 300 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 162 | ended, 803 MB
+value and input, total_value | 300 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 143 | ended, 803 MB
+value of a sum, total_value | 300 | search: - | - | table: - | no | longest 10 table: reply 244 | ended, 803 MB
+input, any result | 3000 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 1358 | ended, 803 MB
+input, the value 2 | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 892 | ended, 803 MB
+value, a number, as it is | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 1226 | ended, 803 MB
+value, a number, total_value | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 982 | ended, 803 MB
+value, a number, the lemma | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 966 | ended, 803 MB
+value, a successor, as it is | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 1196 | ended, 803 MB
+value, a successor, total_value | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 940 | ended, 803 MB
+value, a sum, as it is | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 1193 | ended, 805 MB
+value, a sum, total_value | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 908 | ended, 805 MB
+value, a sum, the lemma | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 989 | ended, 803 MB
+value, a named number, as it is | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 1253 | ended, 803 MB
+value, a named number, total_value | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 948 | ended, 803 MB
+value, a named number, the lemma | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 941 | ended, 806 MB
+value, a named value, as it is | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 1193 | ended, 803 MB
+value, a named value, total_value | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 932 | ended, 803 MB
+value, a named value, the lemma | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 919 | ended, 803 MB
+value, only countable, as it is | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 827 | ended, 803 MB
+value, only countable, total_value | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 691 | ended, 803 MB
+value, a number, structure written out | 3000 | search: - | accepted: no,  | table: - | no | longest 10 table: reply 965 | ended, 803 MB
+value and input, as it is | 3000 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 1124 | ended, 803 MB
+value and input, total_value | 3000 | search: - | accepted: yes, | table: - | yes | longest 10 table: reply 940 | ended, 803 MB
+value of a sum, total_value | 3000 | search: - | - | table: - | no | longest 10 table: reply 865 | ended, 803 MB
+input, any result | 10000 | search: - | accepted: yes, | table: 10 table: reply: depth | depth | longest 10 table: reply 499 | ended, 803 MB
+input, the value 2 | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 545 | ended, 803 MB
+value, a number, as it is | 10000 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 945 | ended, 803 MB
+value, a number, total_value | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 502 | ended, 803 MB
+value, a number, the lemma | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 492 | ended, 803 MB
+value, a successor, as it is | 10000 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 860 | ended, 803 MB
+value, a successor, total_value | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 506 | ended, 803 MB
+value, a sum, as it is | 10000 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 984 | ended, 803 MB
+value, a sum, total_value | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 511 | ended, 803 MB
+value, a sum, the lemma | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 512 | ended, 803 MB
+value, a named number, as it is | 10000 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 944 | ended, 803 MB
+value, a named number, total_value | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 516 | ended, 803 MB
+value, a named number, the lemma | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 559 | ended, 803 MB
+value, a named value, as it is | 10000 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 924 | ended, 803 MB
+value, a named value, total_value | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 526 | ended, 803 MB
+value, a named value, the lemma | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 524 | ended, 803 MB
+value, only countable, as it is | 10000 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 981 | ended, 803 MB
+value, only countable, total_value | 10000 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 953 | ended, 803 MB
+value, a number, structure written out | 10000 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 517 | ended, 803 MB
+value and input, as it is | 10000 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 858 | ended, 803 MB
+value and input, total_value | 10000 | search: - | accepted: yes, | table: 10 table: reply: depth | depth | longest 10 table: reply 508 | ended, 803 MB
+value of a sum, total_value | 10000 | search: - | - | table: 10 table: reply: depth | depth | longest 10 table: reply 509 | ended, 806 MB
+input, any result | 10^30 | search: - | accepted: yes, | table: 10 table: reply: depth | depth | longest 10 table: reply 543 | ended, 803 MB
+input, the value 2 | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 525 | ended, 803 MB
+value, a number, as it is | 10^30 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 864 | ended, 803 MB
+value, a number, total_value | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 516 | ended, 803 MB
+value, a number, the lemma | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 541 | ended, 803 MB
+value, a successor, as it is | 10^30 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 892 | ended, 803 MB
+value, a successor, total_value | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 505 | ended, 803 MB
+value, a sum, as it is | 10^30 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 873 | ended, 803 MB
+value, a sum, total_value | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 512 | ended, 803 MB
+value, a sum, the lemma | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 494 | ended, 803 MB
+value, a named number, as it is | 10^30 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 861 | ended, 803 MB
+value, a named number, total_value | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 495 | ended, 803 MB
+value, a named number, the lemma | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 528 | ended, 803 MB
+value, a named value, as it is | 10^30 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 892 | ended, 803 MB
+value, a named value, total_value | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 503 | ended, 803 MB
+value, a named value, the lemma | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 495 | ended, 805 MB
+value, a number, structure written out | 10^30 | search: - | accepted: no,  | table: 10 table: reply: depth | depth | longest 10 table: reply 489 | ended, 803 MB
+value and input, as it is | 10^30 | search: 1 elaborate: depth | - | table: - | - | longest 1 elaborate 918 | ended, 803 MB
+value and input, total_value | 10^30 | search: - | accepted: yes, | table: 10 table: reply: depth | depth | longest 10 table: reply 511 | ended, 803 MB
+value of a sum, total_value | 10^30 | search: - | - | table: 10 table: reply: depth | depth | longest 10 table: reply 488 | ended, 803 MB
+undefined value .bot, as it is | 3 | search: 1 elaborate: error: Tactic `rfl` failed: The left-hand side | - | table: - | - | longest 1 elaborate 7 | ended, 803 MB
+undefined value .bot, total_value | 3 | search: 1 elaborate: error: total_value: this value isn't defined throughout: Cleap.Source.Val.bot | - | table: - | - | longest 1 elaborate 3 | ended, 807 MB
+undefined value (.succ .bot), as it is | 3 | search: 1 elaborate: error: Tactic `rfl` failed: The left-hand side | - | table: - | - | longest 1 elaborate 13 | ended, 803 MB
+undefined value (.succ .bot), total_value | 3 | search: 1 elaborate: error: total_value: this value isn't defined throughout: Cleap.Source.Val.bot.succ | - | table: - | - | longest 1 elaborate 9 | ended, 803 MB
+undefined input, large value, structure | 10^30 | search: - | - | table: - | not defined | longest 10 table: reply 35 | ended, 806 MB
+undefined input, large value, total_value | 10^30 | search: - | - | table: - | not defined | longest 10 table: reply 31 | ended, 803 MB
+
+## Whole commands: median of five, ms (heartbeats)
+M138: a large input | 10^30 | find: yes 55 (339) | show: fails: depth 1775 (24113)
+M138: a large input | 10^30 | find: yes 52 (329) | show: yes 120 (1000)
+M138: a large input | 10^30 | find: yes 122 (1030) | show: fails: depth 1774 (24130)
+M138: a large input | 10^30 | find: yes 46 (287) | show: fails: depth 1823 (24023)
+input, any result | 3 | find: yes 44 (249) | show: yes 75 (638)
+input, the value 2 | 3 | find: no 48 (227) | show: no 109 (844)
+value, a number, as it is | 3 | find: no 48 (229) | show: no 110 (899)
+value, a number, total_value | 3 | find: no 47 (218) | show: no 106 (888)
+value, a successor, as it is | 3 | find: no 46 (229) | show: no 107 (898)
+value, a successor, total_value | 3 | find: no 44 (221) | show: no 110 (890)
+value, a sum, as it is | 3 | find: no 46 (240) | show: no 115 (911)
+value, a sum, total_value | 3 | find: no 48 (229) | show: no 110 (900)
+value, a named number, as it is | 3 | find: no 50 (229) | show: no 115 (899)
+value, a named number, total_value | 3 | find: no 46 (218) | show: no 108 (888)
+value, a named value, as it is | 3 | find: no 49 (229) | show: no 109 (899)
+value, a named value, total_value | 3 | find: no 45 (218) | show: no 111 (888)
+value, only countable, as it is | 3 | find: no 52 (239) | show: no 117 (905)
+value, only countable, total_value | 3 | find: no 49 (238) | show: no 117 (906)
+value, a number, structure written out | 3 | find: no 45 (224) | show: no 117 (892)
+value and input, as it is | 3 | find: yes 46 (283) | show: yes 82 (649)
+value and input, total_value | 3 | find: yes 46 (272) | show: yes 81 (639)
+value of a sum, total_value | 3 | find: yes 100 (790) | show: yes 95 (726)
+input, any result | 300 | find: yes 41 (249) | show: yes 183 (1895)
+input, the value 2 | 300 | find: no 49 (227) | show: no 178 (1604)
+value, a number, as it is | 300 | find: no 104 (708) | show: no 242 (2324)
+value, a number, total_value | 300 | find: no 54 (218) | show: no 193 (1669)
+value, a successor, as it is | 300 | find: no 109 (710) | show: no 239 (2323)
+value, a successor, total_value | 300 | find: no 54 (222) | show: no 191 (1672)
+value, a sum, as it is | 300 | find: no 113 (720) | show: no 242 (2336)
+value, a sum, total_value | 300 | find: no 52 (229) | show: no 189 (1681)
+value, a named number, as it is | 300 | find: no 107 (708) | show: no 246 (2324)
+value, a named number, total_value | 300 | find: no 51 (218) | show: no 187 (1669)
+value, a named value, as it is | 300 | find: no 103 (708) | show: no 245 (2324)
+value, a named value, total_value | 300 | find: no 50 (218) | show: no 192 (1670)
+value, only countable, as it is | 300 | find: no 190 (1252) | show: no 257 (2334)
+value, only countable, total_value | 300 | find: no 176 (1257) | show: no 241 (2350)
+value, a number, structure written out | 300 | find: no 51 (224) | show: no 189 (1674)
+value and input, as it is | 300 | find: yes 105 (763) | show: yes 208 (2054)
+value and input, total_value | 300 | find: yes 46 (272) | show: yes 145 (1399)
+value of a sum, total_value | 300 | find: no 200 (1652) | show: no 172 (1587)
+input, any result | 3000 | find: yes 43 (249) | show: yes 1309 (13333)
+input, the value 2 | 3000 | find: no 52 (227) | show: no 871 (8525)
+value, a number, as it is | 3000 | find: no 654 (5053) | show: no 1557 (15286)
+value, a number, total_value | 3000 | find: no 50 (218) | show: no 945 (8777)
+value, a successor, as it is | 3000 | find: no 687 (5055) | show: no 1614 (15283)
+value, a successor, total_value | 3000 | find: no 52 (222) | show: no 926 (8777)
+value, a sum, as it is | 3000 | find: no 735 (5065) | show: no 1578 (15299)
+value, a sum, total_value | 3000 | find: no 54 (229) | show: no 975 (8789)
+value, a named number, as it is | 3000 | find: no 650 (5054) | show: no 1535 (15287)
+value, a named number, total_value | 3000 | find: no 47 (218) | show: no 890 (8777)
+value, a named value, as it is | 3000 | find: no 631 (5053) | show: no 1549 (15295)
+value, a named value, total_value | 3000 | find: no 47 (218) | show: no 936 (8786)
+value, only countable, as it is | 3000 | find: no 1448 (10374) | show: no 1778 (15334)
+value, only countable, total_value | 3000 | find: no 1373 (10387) | show: no 1493 (15399)
+value, a number, structure written out | 3000 | find: no 48 (224) | show: no 938 (8790)
+value and input, as it is | 3000 | find: yes 631 (5108) | show: yes 1477 (14833)
+value and input, total_value | 3000 | find: yes 47 (272) | show: yes 820 (8321)
+value of a sum, total_value | 3000 | find: no 855 (8593) | show: no 853 (8523)
+input, any result | 10000 | find: yes 44 (249) | show: fails: depth 545 (6703)
+input, the value 2 | 10000 | find: no 48 (227) | show: fails: depth 536 (6674)
+value, a number, as it is | 10000 | find: fails: depth 951 (13175) | show: fails: depth 948 (13175)
+value, a number, total_value | 10000 | find: no 45 (218) | show: fails: depth 504 (6628)
+value, a successor, as it is | 10000 | find: fails: depth 919 (13175) | show: fails: depth 953 (13175)
+value, a successor, total_value | 10000 | find: no 48 (222) | show: fails: depth 546 (6629)
+value, a sum, as it is | 10000 | find: fails: depth 948 (13186) | show: fails: depth 942 (13186)
+value, a sum, total_value | 10000 | find: no 47 (229) | show: fails: depth 528 (6640)
+value, a named number, as it is | 10000 | find: fails: depth 965 (13175) | show: fails: depth 954 (13175)
+value, a named number, total_value | 10000 | find: no 51 (218) | show: fails: depth 528 (6627)
+value, a named value, as it is | 10000 | find: fails: depth 968 (13174) | show: fails: depth 993 (13174)
+value, a named value, total_value | 10000 | find: no 50 (218) | show: fails: depth 534 (6626)
+value, only countable, as it is | 10000 | find: fails: depth 963 (13225) | show: fails: depth 957 (13225)
+value, only countable, total_value | 10000 | find: fails: depth 1032 (13255) | show: fails: depth 1039 (13255)
+value, a number, structure written out | 10000 | find: no 49 (224) | show: fails: depth 526 (6633)
+value and input, as it is | 10000 | find: fails: depth 927 (13175) | show: fails: depth 952 (13175)
+value and input, total_value | 10000 | find: yes 48 (272) | show: fails: depth 524 (6627)
+value of a sum, total_value | 10000 | find: fails: depth 545 (6805) | show: fails: depth 548 (6730)
+input, any result | 10^30 | find: yes 45 (249) | show: fails: depth 554 (6715)
+input, the value 2 | 10^30 | find: no 53 (227) | show: fails: depth 552 (6687)
+value, a number, as it is | 10^30 | find: fails: depth 965 (13200) | show: fails: depth 965 (13200)
+value, a number, total_value | 10^30 | find: no 50 (218) | show: fails: depth 569 (6640)
+value, a successor, as it is | 10^30 | find: fails: depth 955 (13199) | show: fails: depth 951 (13199)
+value, a successor, total_value | 10^30 | find: no 49 (223) | show: fails: depth 513 (6641)
+value, a sum, as it is | 10^30 | find: fails: depth 953 (13211) | show: fails: depth 982 (13211)
+value, a sum, total_value | 10^30 | find: no 60 (230) | show: fails: depth 545 (6653)
+value, a named number, as it is | 10^30 | find: fails: depth 1011 (13199) | show: fails: depth 1022 (13199)
+value, a named number, total_value | 10^30 | find: no 58 (219) | show: fails: depth 542 (6639)
+value, a named value, as it is | 10^30 | find: fails: depth 1008 (13199) | show: fails: depth 1009 (13199)
+value, a named value, total_value | 10^30 | find: no 48 (218) | show: fails: depth 544 (6639)
+value, a number, structure written out | 10^30 | find: no 57 (225) | show: fails: depth 545 (6645)
+value and input, as it is | 10^30 | find: fails: depth 989 (13200) | show: fails: depth 976 (13200)
+value and input, total_value | 10^30 | find: yes 50 (273) | show: fails: depth 539 (6640)
+value of a sum, total_value | 10^30 | find: fails: depth 576 (6817) | show: fails: depth 757 (6742)
+undefined value .bot, as it is | 3 | find: refused 2 (19) | show: refused 2 (19)
+undefined value .bot, total_value | 3 | find: refused 2 (14) | show: refused 2 (14)
+undefined value (.succ .bot), as it is | 3 | find: refused 2 (22) | show: refused 2 (22)
+undefined value (.succ .bot), total_value | 3 | find: refused 2 (16) | show: refused 2 (16)
+undefined input, large value, structure | 10^30 | find: undefined 34 (309) | show: undefined 29 (278)
+undefined input, large value, total_value | 10^30 | find: undefined 37 (304) | show: undefined 31 (274)
