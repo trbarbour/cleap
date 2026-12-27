@@ -1,0 +1,11 @@
+# Step CA29N. ../gate.py explains the kinds.
+driver	ca29n/Main.agda	--cubical-compatible	CA29N.Program as a program
+library	ca29n/ca29n.agda-lib	name: cleap-agda-ca29n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA29N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA29N/Kept.agda	--safe --cubical-compatible
+core-root	clients/CA29N/KeptRight.agda	--safe --cubical-compatible
+support-root	clients/CA29N/Program.agda	--safe --cubical-compatible	uses CA28M.Program, which forces the pairs while it adds them up; what ca29n/run.py measures
+refused	test/refused/CA29N/AnswerKeptTooLong.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29N/CutForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29N/IrrelevantIsRelevant.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA29N/NotRestored.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
