@@ -1,0 +1,34 @@
+calls of the search with a solver / calls of the ordinary search; before them the status after the first search
+case | the search | evidence, CA29Q's path, named path | certified, first | certified | asking, first | asking | indexed, first | indexed | ordinary
+chain, long, cut | c | egy | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 0 / 39651
+chain, some answers, cut | c | egy | c 403 / 0 | c 403 / 0 | c 403 / 0 | c 403 / 0 | c 403 / 0 | c 403 / 0 | c 0 / 4658
+chain, enough fuel | e | egy | e 1 / 0 | e 1 / 0 | e 1 / 0 | e 1 / 0 | e 1 / 0 | e 1 / 0 | e 0 / 11151
+chain, 30 of 60 decisions made, cut | c | egy | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 0 / 846
+computed, up to 40, cut | c | -ry | u 1 / 0 | u 1 / 461 | u 1 / 0 | u 1 / 461 | c 1 / 0 | c 1 / 0 | c 0 / 461
+computed, up to 120, cut | c | -ry | u 1 / 0 | u 1 / 3781 | u 1 / 0 | u 1 / 3781 | c 1 / 0 | c 1 / 0 | c 0 / 3781
+may be hidden, cut | c | -gy | u 1 / 0 | u 1 / 5549 | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 1 / 0 | c 0 / 5549
+dependent, ends, path refused | e | -rn | u 1 / 0 | u 1 / 38861 | u 1 / 0 | u 1 / 38861 | u 1 / 0 | u 1 / 38861 | e 0 / 38861
+dependent, some answers, ends | e | -rn | u 7627 / 0 | u 7627 / 33735 | u 7627 / 0 | u 7627 / 33735 | u 7627 / 0 | u 7627 / 40755 | e 0 / 40755
+dependent, cut, path refused | c | -rn | u 1 / 0 | u 1 / 7439 | u 1 / 0 | u 1 / 7439 | u 1 / 0 | u 1 / 7439 | c 0 / 7439
+dependent, cut, path to be named | c | -rn | u 1 / 0 | u 1 / 29906 | u 1 / 0 | u 1 / 29906 | u 1 / 0 | u 1 / 29906 | c 0 / 29906
+the same with the path named | c | -ry | u 1 / 0 | u 1 / 29906 | u 1 / 0 | u 1 / 29906 | c 1 / 0 | c 1 / 0 | c 0 / 29906
+no package | e | -hy | e 0 / 44585 | e 0 / 44585 | e 0 / 44585 | e 0 / 44585 | e 0 / 44585 | e 0 / 44585 | e 0 / 44585
+
+compared: 156306 requests, 103076 of them after decisions; 300 pages with each of the four policies; 12 malformed requests refused
+How often the status is unknown after the first search, and how often the search ends then. In the last column the best of the named paths is taken
+question | choices of arguments, decisions, budget and fuel | certified | asking | indexed | indexed, path named
+change, a chain | 1032 | 0, 0 end | 0, 0 end | 0, 0 end | 0, 0 end
+weighed, a computed number | 558 | 70, 0 end | 70, 0 end | 0, 0 end | 0, 0 end
+bundle, a dependent draw | 809 | 152, 52 end | 138, 52 end | 138, 52 end | 96, 52 end
+crossed, two draws that exclude each other | 107 | 28, 18 end | 28, 18 end | 28, 18 end | 28, 18 end
+kept-and-read, a draw that may be hidden | 460 | 42, 0 end | 0, 0 end | 0, 0 end | 0, 0 end
+kept-only, the same | 460 | 140, 0 end | 0, 0 end | 0, 0 end | 0, 0 end
+area, no package | 669 | 0, 0 end | 0, 0 end | 0, 0 end | 0, 0 end
+change, a chain, after decisions | 1248 | 0, 0 end | 0, 0 end | 0, 0 end | 0, 0 end
+weighed, a computed number, after decisions | 288 | 0, 0 end | 24, 0 end | 0, 0 end | 0, 0 end
+bundle, a dependent draw, after decisions | 6400 | 0, 0 end | 264, 16 end | 240, 16 end | 30, 16 end
+crossed, two draws that exclude each other, after decisions | 832 | 0, 0 end | 13, 0 end | 13, 0 end | 0, 0 end
+kept-and-read, a draw that may be hidden, after decisions | 1664 | 0, 0 end | 0, 0 end | 0, 0 end | 0, 0 end
+kept-only, the same, after decisions | 1664 | 0, 0 end | 0, 0 end | 0, 0 end | 0, 0 end
+area, no package, after decisions | 2400 | 0, 0 end | 0, 0 end | 0, 0 end | 0, 0 end
+Without evidence the certified policy asks CA19F.Client, and after decisions the ordinary search, which always knows

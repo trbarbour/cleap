@@ -1,0 +1,16 @@
+live MB, sampled at small collections (-G1 -A256k -F0.1), and the number of collections
+case | certified | asking | indexed | ordinary
+chain, long, cut | 0.31, 19 | 0.26, 22 | 0.31, 25 | 0.23, 1612
+chain, some answers, cut | 0.19, 24 | 0.17, 24 | 0.19, 24 | 0.12, 55
+chain, enough fuel | 0.10, 3 | 0.09, 3 | 0.11, 3 | 0.13, 96
+chain, 30 of 60 decisions made, cut | 0.12, 2 | 0.12, 3 | 0.12, 3 | 0.09, 8
+computed, up to 40, cut | 0.12, 86 | 0.12, 88 | 0.75, 94 | 0.10, 11
+computed, up to 120, cut | 0.57, 2104 | 0.57, 2119 | 15.41, 917 | 0.27, 241
+may be hidden, cut | 0.75, 41 | 0.75, 31 | 0.96, 40 | 0.19, 186
+dependent, ends, path refused | 0.26, 63 | 0.26, 64 | 0.31, 394 | 0.28, 390
+dependent, some answers, ends | 0.67, 944 | 0.70, 944 | 0.76, 1292 | 0.32, 397
+dependent, cut, path refused | 0.20, 18 | 0.20, 18 | 0.31, 113 | 0.16, 109
+dependent, cut, path to be named | 1.75, 91 | 1.75, 97 | 1.91, 1240 | 0.42, 1208
+the same with the path named | 1.71, 91 | 1.71, 98 | 1.96, 49 | 0.42, 1209
+no package | 0.09, 829 | 0.09, 829 | 0.09, 845 | 0.09, 829
+the page: all but the unnamed one | 3.00, 4008 | 2.57, 4042 | 15.46, 3788 | 1.06, 5132
