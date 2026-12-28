@@ -144,10 +144,8 @@ error: agreement%: the text is outside the fragment:
 -/
 #guard_msgs (substring := true) in
 example := agreement% drawBelow
-/-- The library's reader takes no match whose bit is itself a match, unless that has a name. -/
-example : True := by
-  fail_if_success have := agreement% orElse
-  trivial
+/-- The library's reader takes a match whose bit is itself a match, with or without a name. -/
+example := agreement% orElse
 
 /-- The text that `ofTm` would give for `bothBranches` without its check. -/
 def bothR : Raw 0 := .bind .free (.test (.var 0) (.or (.lit false) (.lit true)) (.or (.lit false) (.lit true)))

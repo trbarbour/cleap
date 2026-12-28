@@ -53,6 +53,9 @@ that reads the recursive parameter are refused. A checked conditional is read on
 `CheckedOp` instance proves, against `Op2.eval`, that its condition and callee compute the
 operation (`Cleap.Bridge.CheckedOp`); the reader trusts no callee name.
 
+**Annotations** (step REP145). Lean puts `save_info` around a `match` on an expression, for the editor. A definition is read
+without its annotations (`bare`), so a `match` may stand inside another one without a name of its own.
+
 A pair match is a `let` of its scrutinee because a `match` evaluates the scrutinee once: the
 two pattern variables must observe one value (call-time choice). A `match` also demands the
 pair, which a source `let` does not; the two agree only when the body inspects a field before
@@ -147,6 +150,11 @@ def natCtors? (ty : Expr) : MetaM (Option (Name × Name)) := do
     if n₁ == 0 && (← succLike c₀) then return some (c₁, c₀)
     return none
   | _ => return none
+
+/-- A definition's value without its annotations, which mean nothing. -/
+def bare (e : Expr) : CoreM Expr := Core.transform e (pre := fun
+  | .mdata _ e => return .visit e
+  | _ => return .continue)
 
 /-- The source type of a skeleton type. Structural on a depth bound, as every recursion here
 is: the metaprograms of this library are total (check C1 exempts none of them). -/
@@ -434,7 +442,7 @@ def recCallOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (c : 
   let some info := Structural.eqnInfoExt.find? env c | throwError "source%: internal error, no recursion info for `{c}`"
   unless info.declNames.size == 1 do
     throwError "source%: mutual recursion (`{c}` with {info.declNames.toList.erase c}) is not in the fragment"
-  let value := info.value.instantiateLevelParams info.levelParams ls
+  let value ← bare (info.value.instantiateLevelParams info.levelParams ls)
   let k := info.recArgPos
   -- Bind every argument that is not a variable, once, then read the call on variables.
   unless args.all (isBoundVar s ·) do
@@ -555,7 +563,7 @@ def callOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (c : Nam
   -- Messages name the declaration as the user wrote it, not its skeleton.
   let c := Cleap.Meta.publicName (← getEnv) c
   let some v := ci.value? | throwError "source%: `{c}` has no value, so its call can't be read"
-  let v := v.instantiateLevelParams ci.levelParams ls
+  let v ← bare (v.instantiateLevelParams ci.levelParams ls)
   let ty := ci.type.instantiateLevelParams ci.levelParams ls
   let arity ← forallTelescopeReducing ty fun ps _ => do
     for p in ps do
@@ -754,7 +762,7 @@ def ofDeclWith (n : Name) : MetaM (Expr × Array Expr) := do
   let some v := ci.value? | throwError "source%: `{skel}` has no value"
   unless (← whnf ci.type).isForall == false do
     throwError "source%: `{n}` has parameters (functions are not in the fragment)"
-  (tmOf [] v).run #[]
+  (tmOf [] (← bare v)).run #[]
 
 /-- The source term of the declaration `n`, read from its skeleton. -/
 def ofDecl (n : Name) : MetaM Expr := return (← ofDeclWith n).1
@@ -777,7 +785,7 @@ def ofDeclOpenWith (n : Name) : MetaM (Expr × Array Expr) := do
       unless (← p.fvarId!.getBinderInfo).isExplicit do
         throwError "source%: `{n}` has an implicit or instance parameter (not in the fragment)"
     return ps.size
-  lambdaBoundedTelescope v arity fun xs body => do
+  lambdaBoundedTelescope (← bare v) arity fun xs body => do
     unless xs.size == arity do
       throwError "source%: the value of `{skel}` is not a `fun` over its {arity} parameters"
     let mut sc : Scope := []

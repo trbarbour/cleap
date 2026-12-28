@@ -3,9 +3,9 @@ import Cleap.Bridge.REP124Auto
 /-!
 # Cleap.Bridge.REP134Read: late agreement for a match on an expression with a match in it (step REP134, an experiment)
 
-doc/TASK-LEAN-AFTER-1201.md, "REP134"; doc/reports/REPORT-REP134.md. `source%` refuses a match on `let y := free; match y …`.
-The refusal isn't about the scopes: Lean puts an annotation (`mdata`, for the editor) around a match on an expression, and the
-reader has no case for an annotation. **`nested% q`** is the reader of `source%`, on the same term
+doc/TASK-LEAN-AFTER-1201.md, "REP134"; doc/reports/REPORT-REP134.md. `source%` refused a match on `let y := free; match y …`
+until step REP145's change was adopted. The refusal wasn't about the scopes: Lean puts an annotation (`mdata`, for the editor)
+around a match on an expression, and the reader had no case for an annotation. It reads these queries itself now. **`nested% q`** is the reader of `source%`, on the same term
 without its annotations.
 
 * `bare` takes the annotations off. An annotation binds nothing, so every index keeps its meaning. The kernel compares the result
@@ -15,7 +15,7 @@ without its annotations.
 * **`nested_agreement% q`** proves `LateFollows q.L (textOf (nested% q))` with `proveFollows` of step REP124, or for each value
   of a bit from outside. So the text is checked against the generated program, labels included. The reader is not trusted.
 
-`source%`, `agreement%` and `late_agreement%` are unchanged. **No command, rule or table reads this module.**
+This step changed none of `source%`, `agreement%` and `late_agreement%`. **No command, rule or table reads this module.**
 -/
 
 namespace Cleap.REP134

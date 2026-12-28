@@ -11,7 +11,7 @@ import Cleap.Tests.REP134Queries
 doc/TASK-LEAN-AFTER-1201.md, "REP134"; `Cleap/Bridge/REP134Read.lean`; doc/reports/REPORT-REP134.md. The queries are in
 `Cleap/Tests/REP134Queries.lean` and in those of steps REP107, REP115 and REP124. This module imports them.
 
-1. What `source%` refuses, and the text that `nested%` reads there. Where `source%` reads, the two terms are the same.
+1. The text that `nested%` reads. `source%` reads the same term, since step REP145 also for nested matches.
 2. The agreement with the generated program, by `nested_agreement%`, the labels, and the typed counts from runs. One query is
    counted for both bits from outside.
 3. **A count isn't a name**: a program with two labels exchanged has every count right, and there is no proof for it.
@@ -35,16 +35,9 @@ open KicsLean (Program Supply NonDet)
 
 /-! ## The reader -/
 
-/--
-error: source%: unsupported construct
--/
-#guard_msgs (substring := true) in
-example := source% nested
-/--
-error: source%: unsupported construct
--/
-#guard_msgs (substring := true) in
-example := source% branchDraw
+/-! `source%` takes the annotations off itself, so it reads what `nested%` reads. -/
+example : textOf (source% nested) = textOf (nested% nested) := rfl
+example : textOf (source% branchDraw) = textOf (nested% branchDraw) := rfl
 
 abbrev nestedS := textOf (nested% nested)
 abbrev shadowS := textOf (nested% shadow)
