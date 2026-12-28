@@ -1,0 +1,176 @@
+round,request,engine and parts,requests,elapsed ms,allocated MB
+1,40 blocks in a chain,"no sweep, 0 | 20 x 39",1,23.334,59.264
+1,40 blocks in a chain,"near sweep, 0 | 20 x 39",1,44.986,66.790
+1,40 blocks in a chain,"no sweep, 39 | 20 x 39",1,32.377,59.266
+1,40 blocks in a chain,"near sweep, 39 | 20 x 39",1,28.189,66.792
+1,40 blocks in two chains,"no sweep, 0 | 20 x 39",1,66.390,247.726
+1,40 blocks in two chains,"near sweep, 0 | 20 x 39",1,129.658,267.958
+1,40 blocks in two chains,"no sweep, 39 | 20 x 39",1,150.751,295.882
+1,40 blocks in two chains,"near sweep, 39 | 20 x 39",1,160.410,290.006
+1,40 blocks with two images,"no sweep, 0 | 20 x 39",1,38.060,125.137
+1,40 blocks with two images,"near sweep, 0 | 20 x 39",1,56.423,65.015
+1,40 blocks with two images,"no sweep, 39 | 20 x 39",1,17.250,19.544
+1,40 blocks with two images,"near sweep, 39 | 20 x 39",1,66.179,69.382
+1,"40 blocks with two images, 24 names each","no sweep, 0 | 20 x 39",1,197.451,846.132
+1,"40 blocks with two images, 24 names each","near sweep, 0 | 20 x 39",1,97.684,141.677
+1,"40 blocks with two images, 24 names each","no sweep, 39 | 20 x 39",1,43.411,109.370
+1,"40 blocks with two images, 24 names each","near sweep, 39 | 20 x 39",1,88.478,146.044
+1,40 blocks with eight images,"no sweep, 0 | 20 x 39",1,38.777,132.413
+1,40 blocks with eight images,"near sweep, 0 | 20 x 39",1,151.402,92.054
+1,40 blocks with eight images,"no sweep, 39 | 20 x 39",1,39.999,64.908
+1,40 blocks with eight images,"near sweep, 39 | 20 x 39",1,102.475,98.173
+1,start and stop,- | -,0,0.827,0.073
+1,40 blocks in a path,"no sweep, 0 | 20 x 39",1,208.937,860.286
+1,40 blocks in a path,"near sweep, 0 | 20 x 39",1,266.557,908.669
+1,40 blocks in a path,"no sweep, 39 | 20 x 39",1,258.660,882.113
+1,40 blocks in a path,"near sweep, 39 | 20 x 39",1,307.114,930.460
+2,40 blocks in two chains,"near sweep, 0 | 20 x 39",1,130.881,267.958
+2,40 blocks in two chains,"no sweep, 39 | 20 x 39",1,163.695,295.882
+2,40 blocks in two chains,"near sweep, 39 | 20 x 39",1,172.881,290.006
+2,40 blocks with two images,"no sweep, 0 | 20 x 39",1,37.238,125.137
+2,40 blocks with two images,"near sweep, 0 | 20 x 39",1,58.153,65.015
+2,40 blocks with two images,"no sweep, 39 | 20 x 39",1,17.750,19.544
+2,40 blocks with two images,"near sweep, 39 | 20 x 39",1,65.009,69.382
+2,"40 blocks with two images, 24 names each","no sweep, 0 | 20 x 39",1,200.956,846.132
+2,"40 blocks with two images, 24 names each","near sweep, 0 | 20 x 39",1,89.417,141.677
+2,"40 blocks with two images, 24 names each","no sweep, 39 | 20 x 39",1,46.840,109.370
+2,"40 blocks with two images, 24 names each","near sweep, 39 | 20 x 39",1,98.092,146.044
+2,40 blocks with eight images,"no sweep, 0 | 20 x 39",1,38.866,132.413
+2,40 blocks with eight images,"near sweep, 0 | 20 x 39",1,105.067,92.054
+2,40 blocks with eight images,"no sweep, 39 | 20 x 39",1,63.009,64.908
+2,40 blocks with eight images,"near sweep, 39 | 20 x 39",1,172.864,98.173
+2,start and stop,- | -,0,0.963,0.073
+2,40 blocks in a path,"no sweep, 0 | 20 x 39",1,236.466,860.286
+2,40 blocks in a path,"near sweep, 0 | 20 x 39",1,299.135,908.669
+2,40 blocks in a path,"no sweep, 39 | 20 x 39",1,289.014,882.113
+2,40 blocks in a path,"near sweep, 39 | 20 x 39",1,336.142,930.460
+2,40 blocks in a chain,"no sweep, 0 | 20 x 39",1,27.908,59.264
+2,40 blocks in a chain,"near sweep, 0 | 20 x 39",1,30.466,66.790
+2,40 blocks in a chain,"no sweep, 39 | 20 x 39",1,29.284,59.266
+2,40 blocks in a chain,"near sweep, 39 | 20 x 39",1,32.558,66.792
+2,40 blocks in two chains,"no sweep, 0 | 20 x 39",1,72.718,247.726
+3,40 blocks with two images,"no sweep, 39 | 20 x 39",1,17.370,19.544
+3,40 blocks with two images,"near sweep, 39 | 20 x 39",1,104.593,69.382
+3,"40 blocks with two images, 24 names each","no sweep, 0 | 20 x 39",1,323.851,846.132
+3,"40 blocks with two images, 24 names each","near sweep, 0 | 20 x 39",1,84.080,141.677
+3,"40 blocks with two images, 24 names each","no sweep, 39 | 20 x 39",1,42.622,109.370
+3,"40 blocks with two images, 24 names each","near sweep, 39 | 20 x 39",1,98.007,146.044
+3,40 blocks with eight images,"no sweep, 0 | 20 x 39",1,37.714,132.413
+3,40 blocks with eight images,"near sweep, 0 | 20 x 39",1,95.773,92.054
+3,40 blocks with eight images,"no sweep, 39 | 20 x 39",1,45.652,64.908
+3,40 blocks with eight images,"near sweep, 39 | 20 x 39",1,101.006,98.173
+3,start and stop,- | -,0,0.804,0.073
+3,40 blocks in a path,"no sweep, 0 | 20 x 39",1,214.928,860.286
+3,40 blocks in a path,"near sweep, 0 | 20 x 39",1,265.287,908.669
+3,40 blocks in a path,"no sweep, 39 | 20 x 39",1,459.830,882.113
+3,40 blocks in a path,"near sweep, 39 | 20 x 39",1,317.171,930.460
+3,40 blocks in a chain,"no sweep, 0 | 20 x 39",1,26.655,59.264
+3,40 blocks in a chain,"near sweep, 0 | 20 x 39",1,29.687,66.790
+3,40 blocks in a chain,"no sweep, 39 | 20 x 39",1,26.344,59.266
+3,40 blocks in a chain,"near sweep, 39 | 20 x 39",1,31.229,66.792
+3,40 blocks in two chains,"no sweep, 0 | 20 x 39",1,66.827,247.726
+3,40 blocks in two chains,"near sweep, 0 | 20 x 39",1,135.947,267.958
+3,40 blocks in two chains,"no sweep, 39 | 20 x 39",1,155.656,295.882
+3,40 blocks in two chains,"near sweep, 39 | 20 x 39",1,183.673,290.006
+3,40 blocks with two images,"no sweep, 0 | 20 x 39",1,38.141,125.137
+3,40 blocks with two images,"near sweep, 0 | 20 x 39",1,59.772,65.015
+4,"40 blocks with two images, 24 names each","near sweep, 39 | 20 x 39",1,91.694,146.044
+4,40 blocks with eight images,"no sweep, 0 | 20 x 39",1,38.998,132.413
+4,40 blocks with eight images,"near sweep, 0 | 20 x 39",1,97.889,92.054
+4,40 blocks with eight images,"no sweep, 39 | 20 x 39",1,38.994,64.908
+4,40 blocks with eight images,"near sweep, 39 | 20 x 39",1,107.931,98.173
+4,start and stop,- | -,0,0.900,0.073
+4,40 blocks in a path,"no sweep, 0 | 20 x 39",1,208.854,860.286
+4,40 blocks in a path,"near sweep, 0 | 20 x 39",1,475.805,908.669
+4,40 blocks in a path,"no sweep, 39 | 20 x 39",1,446.606,882.113
+4,40 blocks in a path,"near sweep, 39 | 20 x 39",1,310.127,930.460
+4,40 blocks in a chain,"no sweep, 0 | 20 x 39",1,24.790,59.264
+4,40 blocks in a chain,"near sweep, 0 | 20 x 39",1,30.557,66.790
+4,40 blocks in a chain,"no sweep, 39 | 20 x 39",1,26.674,59.266
+4,40 blocks in a chain,"near sweep, 39 | 20 x 39",1,31.603,66.792
+4,40 blocks in two chains,"no sweep, 0 | 20 x 39",1,71.578,247.726
+4,40 blocks in two chains,"near sweep, 0 | 20 x 39",1,135.200,267.958
+4,40 blocks in two chains,"no sweep, 39 | 20 x 39",1,158.842,295.882
+4,40 blocks in two chains,"near sweep, 39 | 20 x 39",1,173.144,290.006
+4,40 blocks with two images,"no sweep, 0 | 20 x 39",1,39.446,125.137
+4,40 blocks with two images,"near sweep, 0 | 20 x 39",1,58.620,65.015
+4,40 blocks with two images,"no sweep, 39 | 20 x 39",1,25.384,19.544
+4,40 blocks with two images,"near sweep, 39 | 20 x 39",1,70.053,69.382
+4,"40 blocks with two images, 24 names each","no sweep, 0 | 20 x 39",1,200.232,846.132
+4,"40 blocks with two images, 24 names each","near sweep, 0 | 20 x 39",1,89.767,141.677
+4,"40 blocks with two images, 24 names each","no sweep, 39 | 20 x 39",1,45.624,109.370
+5,start and stop,- | -,0,1.330,0.073
+5,40 blocks in a path,"no sweep, 0 | 20 x 39",1,210.411,860.286
+5,40 blocks in a path,"near sweep, 0 | 20 x 39",1,276.028,908.669
+5,40 blocks in a path,"no sweep, 39 | 20 x 39",1,269.941,882.113
+5,40 blocks in a path,"near sweep, 39 | 20 x 39",1,308.845,930.460
+5,40 blocks in a chain,"no sweep, 0 | 20 x 39",1,24.600,59.264
+5,40 blocks in a chain,"near sweep, 0 | 20 x 39",1,28.851,66.790
+5,40 blocks in a chain,"no sweep, 39 | 20 x 39",1,25.235,59.266
+5,40 blocks in a chain,"near sweep, 39 | 20 x 39",1,29.230,66.792
+5,40 blocks in two chains,"no sweep, 0 | 20 x 39",1,98.219,247.726
+5,40 blocks in two chains,"near sweep, 0 | 20 x 39",1,135.224,267.958
+5,40 blocks in two chains,"no sweep, 39 | 20 x 39",1,153.461,295.882
+5,40 blocks in two chains,"near sweep, 39 | 20 x 39",1,162.605,290.006
+5,40 blocks with two images,"no sweep, 0 | 20 x 39",1,37.088,125.137
+5,40 blocks with two images,"near sweep, 0 | 20 x 39",1,59.123,65.015
+5,40 blocks with two images,"no sweep, 39 | 20 x 39",1,15.810,19.544
+5,40 blocks with two images,"near sweep, 39 | 20 x 39",1,62.704,69.382
+5,"40 blocks with two images, 24 names each","no sweep, 0 | 20 x 39",1,193.196,846.132
+5,"40 blocks with two images, 24 names each","near sweep, 0 | 20 x 39",1,82.002,141.677
+5,"40 blocks with two images, 24 names each","no sweep, 39 | 20 x 39",1,44.222,109.370
+5,"40 blocks with two images, 24 names each","near sweep, 39 | 20 x 39",1,93.052,146.044
+5,40 blocks with eight images,"no sweep, 0 | 20 x 39",1,68.882,132.413
+5,40 blocks with eight images,"near sweep, 0 | 20 x 39",1,93.226,92.054
+5,40 blocks with eight images,"no sweep, 39 | 20 x 39",1,39.505,64.908
+5,40 blocks with eight images,"near sweep, 39 | 20 x 39",1,96.695,98.173
+6,40 blocks in a chain,"no sweep, 0 | 20 x 39",1,23.857,59.264
+6,40 blocks in a chain,"near sweep, 0 | 20 x 39",1,28.311,66.790
+6,40 blocks in a chain,"no sweep, 39 | 20 x 39",1,40.507,59.266
+6,40 blocks in a chain,"near sweep, 39 | 20 x 39",1,47.692,66.792
+6,40 blocks in two chains,"no sweep, 0 | 20 x 39",1,64.985,247.726
+6,40 blocks in two chains,"near sweep, 0 | 20 x 39",1,124.274,267.958
+6,40 blocks in two chains,"no sweep, 39 | 20 x 39",1,147.249,295.882
+6,40 blocks in two chains,"near sweep, 39 | 20 x 39",1,161.159,290.006
+6,40 blocks with two images,"no sweep, 0 | 20 x 39",1,36.536,125.137
+6,40 blocks with two images,"near sweep, 0 | 20 x 39",1,55.244,65.015
+6,40 blocks with two images,"no sweep, 39 | 20 x 39",1,15.430,19.544
+6,40 blocks with two images,"near sweep, 39 | 20 x 39",1,63.181,69.382
+6,"40 blocks with two images, 24 names each","no sweep, 0 | 20 x 39",1,196.234,846.132
+6,"40 blocks with two images, 24 names each","near sweep, 0 | 20 x 39",1,80.871,141.677
+6,"40 blocks with two images, 24 names each","no sweep, 39 | 20 x 39",1,43.658,109.370
+6,"40 blocks with two images, 24 names each","near sweep, 39 | 20 x 39",1,142.453,146.044
+6,40 blocks with eight images,"no sweep, 0 | 20 x 39",1,62.879,132.413
+6,40 blocks with eight images,"near sweep, 0 | 20 x 39",1,176.940,92.054
+6,40 blocks with eight images,"no sweep, 39 | 20 x 39",1,37.853,64.908
+6,40 blocks with eight images,"near sweep, 39 | 20 x 39",1,95.950,98.173
+6,start and stop,- | -,0,0.785,0.073
+6,40 blocks in a path,"no sweep, 0 | 20 x 39",1,208.298,860.286
+6,40 blocks in a path,"near sweep, 0 | 20 x 39",1,278.111,908.669
+6,40 blocks in a path,"no sweep, 39 | 20 x 39",1,262.509,882.113
+6,40 blocks in a path,"near sweep, 39 | 20 x 39",1,312.116,930.460
+7,40 blocks in two chains,"near sweep, 0 | 20 x 39",1,132.458,267.958
+7,40 blocks in two chains,"no sweep, 39 | 20 x 39",1,152.953,295.882
+7,40 blocks in two chains,"near sweep, 39 | 20 x 39",1,169.646,290.006
+7,40 blocks with two images,"no sweep, 0 | 20 x 39",1,39.826,125.137
+7,40 blocks with two images,"near sweep, 0 | 20 x 39",1,63.620,65.015
+7,40 blocks with two images,"no sweep, 39 | 20 x 39",1,16.677,19.544
+7,40 blocks with two images,"near sweep, 39 | 20 x 39",1,66.914,69.382
+7,"40 blocks with two images, 24 names each","no sweep, 0 | 20 x 39",1,255.513,846.132
+7,"40 blocks with two images, 24 names each","near sweep, 0 | 20 x 39",1,151.045,141.677
+7,"40 blocks with two images, 24 names each","no sweep, 39 | 20 x 39",1,52.530,109.370
+7,"40 blocks with two images, 24 names each","near sweep, 39 | 20 x 39",1,138.973,146.044
+7,40 blocks with eight images,"no sweep, 0 | 20 x 39",1,37.786,132.413
+7,40 blocks with eight images,"near sweep, 0 | 20 x 39",1,101.544,92.054
+7,40 blocks with eight images,"no sweep, 39 | 20 x 39",1,41.959,64.908
+7,40 blocks with eight images,"near sweep, 39 | 20 x 39",1,114.875,98.173
+7,start and stop,- | -,0,0.866,0.073
+7,40 blocks in a path,"no sweep, 0 | 20 x 39",1,217.230,860.286
+7,40 blocks in a path,"near sweep, 0 | 20 x 39",1,285.729,908.669
+7,40 blocks in a path,"no sweep, 39 | 20 x 39",1,271.889,882.113
+7,40 blocks in a path,"near sweep, 39 | 20 x 39",1,348.449,930.460
+7,40 blocks in a chain,"no sweep, 0 | 20 x 39",1,28.107,59.264
+7,40 blocks in a chain,"near sweep, 0 | 20 x 39",1,31.884,66.790
+7,40 blocks in a chain,"no sweep, 39 | 20 x 39",1,32.342,59.266
+7,40 blocks in a chain,"near sweep, 39 | 20 x 39",1,33.953,66.792
+7,40 blocks in two chains,"no sweep, 0 | 20 x 39",1,71.415,247.726

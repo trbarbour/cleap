@@ -1,0 +1,115 @@
+compared: 8197 families of up to 6 blocks
+clients compared, with four divisions each: 65576
+CA30R's rounds first, looks between the rounds, no sweep: solves paid: 39089
+CA30R's rounds first, looks between the rounds, no sweep: the number is known in the end: 7723
+CA30R's rounds first, looks between the rounds, near sweep: solves paid: 36970
+CA30R's rounds first, looks between the rounds, near sweep: the number is known in the end: 7723
+CA30R's rounds first, looks between the rounds, near sweep: fewer solves than without: 1109
+CA30R's rounds first, looks between the rounds, near sweep: more solves than without: 0
+CA30R's rounds first, looks between the rounds, near sweep: the last limits are wider than without: 0
+CA30R's rounds first, looks between the rounds, near sweep: at some point the limits are wider than without: 0
+CA30R's rounds first, looks between the rounds, sweep over all pairs: solves paid: 36970
+CA30R's rounds first, looks between the rounds, sweep over all pairs: the number is known in the end: 7723
+CA30R's rounds first, looks between the rounds, sweep over all pairs: fewer solves than without: 1109
+CA30R's rounds first, looks between the rounds, sweep over all pairs: more solves than without: 0
+CA30R's rounds first, looks between the rounds, sweep over all pairs: the last limits are wider than without: 0
+CA30R's rounds first, looks between the rounds, sweep over all pairs: at some point the limits are wider than without: 0
+CA30R's rounds first, a look after each 1, no sweep: solves paid: 38156
+CA30R's rounds first, a look after each 1, no sweep: the number is known in the end: 7730
+CA30R's rounds first, a look after each 1, near sweep: solves paid: 36308
+CA30R's rounds first, a look after each 1, near sweep: the number is known in the end: 7731
+CA30R's rounds first, a look after each 1, near sweep: fewer solves than without: 959
+CA30R's rounds first, a look after each 1, near sweep: more solves than without: 15
+CA30R's rounds first, a look after each 1, near sweep: the last limits are wider than without: 0
+CA30R's rounds first, a look after each 1, near sweep: at some point the limits are wider than without: 88
+CA30R's rounds first, a look after each 1, sweep over all pairs: solves paid: 36308
+CA30R's rounds first, a look after each 1, sweep over all pairs: the number is known in the end: 7731
+CA30R's rounds first, a look after each 1, sweep over all pairs: fewer solves than without: 959
+CA30R's rounds first, a look after each 1, sweep over all pairs: more solves than without: 15
+CA30R's rounds first, a look after each 1, sweep over all pairs: the last limits are wider than without: 0
+CA30R's rounds first, a look after each 1, sweep over all pairs: at some point the limits are wider than without: 88
+CA30R's rounds first, a look after each 3, no sweep: solves paid: 38764
+CA30R's rounds first, a look after each 3, no sweep: the number is known in the end: 7723
+CA30R's rounds first, a look after each 3, near sweep: solves paid: 36759
+CA30R's rounds first, a look after each 3, near sweep: the number is known in the end: 7723
+CA30R's rounds first, a look after each 3, near sweep: fewer solves than without: 1054
+CA30R's rounds first, a look after each 3, near sweep: more solves than without: 7
+CA30R's rounds first, a look after each 3, near sweep: the last limits are wider than without: 0
+CA30R's rounds first, a look after each 3, near sweep: at some point the limits are wider than without: 43
+CA30R's rounds first, a look after each 3, sweep over all pairs: solves paid: 36759
+CA30R's rounds first, a look after each 3, sweep over all pairs: the number is known in the end: 7723
+CA30R's rounds first, a look after each 3, sweep over all pairs: fewer solves than without: 1054
+CA30R's rounds first, a look after each 3, sweep over all pairs: more solves than without: 7
+CA30R's rounds first, a look after each 3, sweep over all pairs: the last limits are wider than without: 0
+CA30R's rounds first, a look after each 3, sweep over all pairs: at some point the limits are wider than without: 43
+the round for the upper limit early, looks between the rounds, no sweep: solves paid: 39073
+the round for the upper limit early, looks between the rounds, no sweep: the number is known in the end: 7723
+the round for the upper limit early, looks between the rounds, near sweep: solves paid: 36954
+the round for the upper limit early, looks between the rounds, near sweep: the number is known in the end: 7723
+the round for the upper limit early, looks between the rounds, near sweep: fewer solves than without: 1109
+the round for the upper limit early, looks between the rounds, near sweep: more solves than without: 0
+the round for the upper limit early, looks between the rounds, near sweep: the last limits are wider than without: 0
+the round for the upper limit early, looks between the rounds, near sweep: at some point the limits are wider than without: 0
+the round for the upper limit early, looks between the rounds, sweep over all pairs: solves paid: 36954
+the round for the upper limit early, looks between the rounds, sweep over all pairs: the number is known in the end: 7723
+the round for the upper limit early, looks between the rounds, sweep over all pairs: fewer solves than without: 1109
+the round for the upper limit early, looks between the rounds, sweep over all pairs: more solves than without: 0
+the round for the upper limit early, looks between the rounds, sweep over all pairs: the last limits are wider than without: 0
+the round for the upper limit early, looks between the rounds, sweep over all pairs: at some point the limits are wider than without: 0
+the round for the upper limit early, a look after each 1, no sweep: solves paid: 38109
+the round for the upper limit early, a look after each 1, no sweep: the number is known in the end: 7730
+the round for the upper limit early, a look after each 1, near sweep: solves paid: 36260
+the round for the upper limit early, a look after each 1, near sweep: the number is known in the end: 7731
+the round for the upper limit early, a look after each 1, near sweep: fewer solves than without: 959
+the round for the upper limit early, a look after each 1, near sweep: more solves than without: 15
+the round for the upper limit early, a look after each 1, near sweep: the last limits are wider than without: 0
+the round for the upper limit early, a look after each 1, near sweep: at some point the limits are wider than without: 88
+the round for the upper limit early, a look after each 1, sweep over all pairs: solves paid: 36260
+the round for the upper limit early, a look after each 1, sweep over all pairs: the number is known in the end: 7731
+the round for the upper limit early, a look after each 1, sweep over all pairs: fewer solves than without: 959
+the round for the upper limit early, a look after each 1, sweep over all pairs: more solves than without: 15
+the round for the upper limit early, a look after each 1, sweep over all pairs: the last limits are wider than without: 0
+the round for the upper limit early, a look after each 1, sweep over all pairs: at some point the limits are wider than without: 88
+the round for the upper limit early, a look after each 3, no sweep: solves paid: 38739
+the round for the upper limit early, a look after each 3, no sweep: the number is known in the end: 7723
+the round for the upper limit early, a look after each 3, near sweep: solves paid: 36735
+the round for the upper limit early, a look after each 3, near sweep: the number is known in the end: 7723
+the round for the upper limit early, a look after each 3, near sweep: fewer solves than without: 1054
+the round for the upper limit early, a look after each 3, near sweep: more solves than without: 8
+the round for the upper limit early, a look after each 3, near sweep: the last limits are wider than without: 0
+the round for the upper limit early, a look after each 3, near sweep: at some point the limits are wider than without: 43
+the round for the upper limit early, a look after each 3, sweep over all pairs: solves paid: 36735
+the round for the upper limit early, a look after each 3, sweep over all pairs: the number is known in the end: 7723
+the round for the upper limit early, a look after each 3, sweep over all pairs: fewer solves than without: 1054
+the round for the upper limit early, a look after each 3, sweep over all pairs: more solves than without: 8
+the round for the upper limit early, a look after each 3, sweep over all pairs: the last limits are wider than without: 0
+the round for the upper limit early, a look after each 3, sweep over all pairs: at some point the limits are wider than without: 43
+refused: 6 malformed requests
+what one request does. The number after the rule says after how many solves there is a checkpoint inside a round, with 0 none
+solved: pairs and triples; known after: solves after which the limits are those of the end; looks: how often the limits are computed;
+tried: ordered pairs that a sweep looks at; passed on: those that told something; meet: steps along names in CA13H's store
+request | the number | rule, checkpoints | parts | lower | upper | left | solved | known after | looks | tried | passed on | meet
+40 blocks in a path | 656 | no sweep, 0 | 20 x 39 | 656 | 656 | 0 | 780 | 780 | 3 | 0 | 0 | 3902769
+40 blocks in a path | 656 | near sweep, 0 | 20 x 39 | 656 | 656 | 0 | 780 | 780 | 3 | 126360 | 0 | 3902769
+40 blocks in a path | 656 | no sweep, 39 | 20 x 39 | 656 | 656 | 0 | 780 | 780 | 22 | 0 | 0 | 3902769
+40 blocks in a path | 656 | near sweep, 39 | 20 x 39 | 656 | 656 | 0 | 780 | 780 | 22 | 126360 | 0 | 3902769
+40 blocks in a chain | 8796093022208 | no sweep, 0 | 20 x 39 | 8796093022208 | 8796093022208 | 741 | 39 | 39 | 2 | 0 | 0 | 128913
+40 blocks in a chain | 8796093022208 | near sweep, 0 | 20 x 39 | 8796093022208 | 8796093022208 | 741 | 39 | 39 | 2 | 6318 | 1 | 128913
+40 blocks in a chain | 8796093022208 | no sweep, 39 | 20 x 39 | 8796093022208 | 8796093022208 | 741 | 39 | 39 | 2 | 0 | 0 | 128913
+40 blocks in a chain | 8796093022208 | near sweep, 39 | 20 x 39 | 8796093022208 | 8796093022208 | 741 | 39 | 39 | 2 | 6318 | 1 | 128913
+40 blocks in two chains | 16777216 | no sweep, 0 | 20 x 39 | 16777216 | 16777216 | 0 | 780 | 780 | 3 | 0 | 0 | 825800
+40 blocks in two chains | 16777216 | near sweep, 0 | 20 x 39 | 16777216 | 16777216 | 380 | 400 | 400 | 3 | 64800 | 246 | 537570
+40 blocks in two chains | 16777216 | no sweep, 39 | 20 x 39 | 16777216 | 16777216 | 39 | 741 | 741 | 21 | 0 | 0 | 767381
+40 blocks in two chains | 16777216 | near sweep, 39 | 20 x 39 | 16777216 | 16777216 | 390 | 390 | 390 | 12 | 63180 | 244 | 516740
+40 blocks with two images | 512 | no sweep, 0 | 20 x 39 | 512 | 512 | 0 | 780 | 780 | 3 | 0 | 0 | 295040
+40 blocks with two images | 512 | near sweep, 0 | 20 x 39 | 512 | 512 | 722 | 58 | 58 | 3 | 9396 | 248 | 24252
+40 blocks with two images | 512 | no sweep, 39 | 20 x 39 | 512 | 512 | 702 | 78 | 78 | 4 | 0 | 0 | 31412
+40 blocks with two images | 512 | near sweep, 39 | 20 x 39 | 512 | 512 | 722 | 58 | 58 | 4 | 9396 | 248 | 24252
+40 blocks with two images, 24 names each | 33554432 | no sweep, 0 | 20 x 39 | 33554432 | 33554432 | 0 | 780 | 780 | 3 | 0 | 0 | 2154400
+40 blocks with two images, 24 names each | 33554432 | near sweep, 0 | 20 x 39 | 33554432 | 33554432 | 722 | 58 | 58 | 3 | 9396 | 248 | 176044
+40 blocks with two images, 24 names each | 33554432 | no sweep, 39 | 20 x 39 | 33554432 | 33554432 | 702 | 78 | 78 | 4 | 0 | 0 | 228004
+40 blocks with two images, 24 names each | 33554432 | near sweep, 39 | 20 x 39 | 33554432 | 33554432 | 722 | 58 | 58 | 4 | 9396 | 248 | 176044
+40 blocks with eight images | 2048 | no sweep, 0 | 20 x 39 | 2048 | 2048 | 0 | 780 | 780 | 3 | 0 | 0 | 412080
+40 blocks with eight images | 2048 | near sweep, 0 | 20 x 39 | 2048 | 2048 | 608 | 172 | 172 | 3 | 27864 | 341 | 94992
+40 blocks with eight images | 2048 | no sweep, 39 | 20 x 39 | 2048 | 2048 | 468 | 312 | 312 | 10 | 0 | 0 | 167295
+40 blocks with eight images | 2048 | near sweep, 39 | 20 x 39 | 2048 | 2048 | 608 | 172 | 172 | 7 | 27864 | 341 | 94992
