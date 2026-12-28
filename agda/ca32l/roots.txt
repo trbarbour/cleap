@@ -1,0 +1,3 @@
+clients/CA32L/Thrift.agda
+clients/CA32L/Kept.agda
+clients/CA32L/Controls.agda
