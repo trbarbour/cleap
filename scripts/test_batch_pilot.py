@@ -24,7 +24,7 @@ from typing import Any, Final
 from unittest import mock
 
 import batch_pilot as pilot
-from batch_pilot import (KINDS, PARAMS, File, GitHub, Job, Measured, build, encode, ended, enough, exactly, measure, message, report, serially,
+from batch_pilot import (KINDS, PARAMS, File, GitHub, Idle, Job, Measured, Pulse, build, encode, ended, enough, exactly, measure, message, report, serially,
                          why_red)
 import batch
 import integrate
@@ -83,12 +83,23 @@ def test_pure() -> None:
 
     # The journal: every kind of line reads back, and a batch is measured from it.
     def candidate(*prs: int) -> Candidate:
-        return Candidate("b", tuple(Member(n, f"h{n}", f"r{n}") for n in prs), "c", "t", ("all green",), "p")
+        return Candidate("b", tuple(Member(n, f"h{n}", f"r{n}") for n in prs), "c" + "".join(map(str, prs)), "t", ("all green",), "p")
     c = candidate(1, 2, 3, 4)
     clean: list[Line] = [batch.Formed(0.0, (1, 2, 3, 4), (9,)), batch.Built(5.0, c), batch.Testing(10.0, c.key, 1), batch.Landing(700.0, c.key, "7"),
                          batch.Landed(710.0, c.key, "m")]
-    got = measure(clean, lambda r: 600.0, lambda n: 500.0)
+    got = measure(clean, [], lambda c: [(50.0, 650.0)], lambda n: 500.0)
     assert got == Measured((1, 2, 3, 4), 0.0, (710.0,) * 4, serially([500.0] * 4), 710.0, 4 * 584.0, False, 1, 110.0)
+
+    # Time in which the program didn't run (Tim, 28 December). The run took from 50 to 650, the batch from 0 to 710.
+    def idle(*spans: tuple[float, float]) -> tuple[float | None, float]:
+        m = measure(clean, [Idle(b, a) for a, b in spans], lambda c: [(50.0, 650.0)], lambda n: 500.0)
+        assert replace(m, around=got.around, whole=got.whole) == got, "nothing else changes"
+        return m.around, m.whole
+    assert idle((100.0, 600.0)) == (110.0, 710.0), "a sleep during the run costs nothing, and gives nothing back"
+    assert idle((640.0, 700.0)) == (60.0, 660.0), "only what lies after the run"
+    assert idle((-500.0, 20.0), (705.0, 900.0)) == (85.0, 685.0), "only what lies within the batch"
+    assert idle((660.0, 690.0), (670.0, 700.0), (660.0, 690.0)) == (70.0, 670.0), "what is noted twice counts once"
+    assert idle((-1.0, 800.0)) == (0.0, 600.0), "the run itself still counts"
     older, younger = candidate(1, 2), candidate(3)
     split: list[Line] = [*clean[:3], batch.Split(600.0, c.key, "7", "audit"), batch.Built(601.0, older), batch.Testing(602.0, older.key, 1),
                          batch.Landing(1200.0, older.key, "8"), batch.Landed(1210.0, older.key, "m"), batch.Built(1211.0, candidate(3, 4)),
@@ -97,12 +108,39 @@ def test_pure() -> None:
                          batch.Testing(2402.0, candidate(4).key, 1), batch.Landing(3000.0, candidate(4).key, "11"), batch.Landed(3010.0, candidate(4).key, "m")]
     state = batch.fold(split)
     assert state.active is None and not state.pending and state.landed == {1, 2, 4} and state.returned == {(3, "h3")}
-    got = measure(split, lambda r: 600.0, lambda n: 500.0)
+    ci = {"c1234": [(10.0, 600.0)], "c12": [(602.0, 1200.0)], "c34": [(1212.0, 1800.0)], "c3": [(1802.0, 2400.0)], "c4": [(2402.0, 3000.0)]}
+    assert measure(split, [Idle(1206.0, 600.0)], ci.__getitem__, lambda n: 500.0).whole == 3010.0 - 8.0, "a red batch too: 2 s before the run, 6 after"
+    # `main` moved while the first candidate was in test, so it was given up: a sleep during its run delayed nothing either.
+    stale: list[Line] = [*clean[:3], batch.Stale(660.0, c.key, "moved"), batch.Built(661.0, older), batch.Testing(662.0, older.key, 1),
+                         batch.Landing(1300.0, older.key, "8"), batch.Landed(1310.0, older.key, "m")]
+    ran = {"c1234": [(20.0, 300.0), (310.0, 650.0)], "c12": [(670.0, 1290.0)]}
+    assert measure(stale, [Idle(600.0, 100.0)], ran.__getitem__, lambda n: 500.0).whole == 1310.0 - 10.0, "only the time between its two attempts"
+    assert measure(stale, [Idle(600.0, 100.0)], {**ran, "c1234": []}.__getitem__, lambda n: 500.0).whole == 1310.0 - 500.0, "a test that never began"
+    got = measure(split, [], ci.__getitem__, lambda n: 500.0)
     assert got.red and got.tests == 5 and got.seconds == (1210.0, 1210.0, 3010.0) and got.around is None and got.each is None
     assert (got.whole, got.serial) == (3010.0, 4 * 584.0), "the one that went back counts too"
+    # The signs of life: a gap is noted by the program that slept, or by the next one.
+    with tempfile.TemporaryDirectory() as d:
+        now = [1000.0]
+        slept = File(Path(d) / "j")
+        pulse = Pulse(slept, lambda: now[0])
+        for step in (0.0, 5.0, pilot.LATE, pilot.LATE + 1):
+            now[0] += step
+            pulse.beat()
+        assert slept.every() == [Idle(1126.0, 1065.0)] and slept.read() == [], "only a gap longer than LATE; the scheduler doesn't see it"
+        now[0] += 900.0
+        with Pulse(slept, lambda: now[0]).going():
+            assert slept.every()[1:] == [Idle(2026.0, 1126.0)], "a new start notes how long the program was away"
+        now[0] += 1.0
+        with mock.patch.object(pilot, "BEAT", 0.01), pulse.going():
+            until = time.monotonic() + 30
+            while float(pulse.path.read_text()) != 2027.0 + 1000.0 and time.monotonic() < until:
+                now[0] = 3027.0
+                time.sleep(0.01)
+        assert slept.every()[2:] == [Idle(3027.0, 2027.0)], "and a sleep while it goes on"
     with tempfile.TemporaryDirectory() as d:
         journal = File(Path(d) / "j")
-        others: list[Line | pilot.Ours] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got, pilot.Noted(1.0, "k"), pilot.Order(1.0, (1, 2), (0.5, 0.7))]
+        others: list[Line | pilot.Ours] = [batch.NotMerged(1.0, "k", "no"), batch.Stale(1.0, "k", "moved"), batch.Halted(1.0, "x"), batch.Resumed(1.0), got, pilot.Noted(1.0, "k"), pilot.Order(1.0, (1, 2), (0.5, 0.7)), Idle(9.0, 1.0)]
         for line in [*split, *others]:
             journal.path.write_text("") if line is split[0] else None
             with journal.path.open("a") as f:
@@ -212,6 +250,11 @@ class Site:
         if m := re.fullmatch(r"commits/(\w+)", path):
             self.git("fetch", "-q", "origin", "main")
             return {"parents": [{"sha": s} for s in self.git("rev-parse", f"{m[1]}^@").split()]}
+        if m := re.fullmatch(r"actions/runs\?head_sha=(\w+)&event=pull_request&per_page=50", path):
+            return {"workflow_runs": [{"id": r, "name": "CI", "run_attempt": n} for r, (c, n) in self.runs.items() if c == m[1]]}
+        if m := re.fullmatch(r"actions/runs/(\d+)/attempts/(\d+)", path):
+            assert 1 <= int(m[2]) <= self.runs[int(m[1])][1]
+            return {"run_started_at": "2026-12-25T00:00:00Z", "updated_at": "2026-12-25T00:10:00Z"}
         if m := re.fullmatch(r"actions/runs/(\d+)", path):
             move, self.move = self.move, None
             if move is not None:
@@ -397,6 +440,19 @@ def test_landings() -> None:
         assert [type(e).__name__ for e in q.seen[2].events] == ["Selected", "Landed"]
         assert [(m.prs, m.red, m.tests) for m in pilot.measured(journal)] == [(EIGHT, False, 1), ((9, 10), False, 1)]
         assert all(m.around is not None for m in pilot.measured(journal))
+
+    # The machine sleeps after the landing, and the loop wakes before the thread that gives the signs of life.
+    site = Site()
+    with world(site, agda(1, 2)) as (q, journal):
+        def beat_late(p: Pulse) -> None:
+            if site.merges and not any(isinstance(l, Idle) for l in journal.every()):
+                p.path.write_text(repr(time.time() - 900.0))
+            on_time(p)
+        on_time = Pulse.beat
+        with mock.patch.object(Pulse, "beat", beat_late):
+            assert go(q, journal, [1, 2]) == (0, "")
+        kinds = [type(l).__name__ for l in journal.every() if isinstance(l, (Idle, Measured))]
+        assert kinds == ["Idle", "Measured"], "noted before the batch is measured"
 
     # One of two fails: the other lands, by itself, and the first goes back.
     site = Site(bad=frozenset({1}))

@@ -1,0 +1,400 @@
+case,engine,round,milliseconds
+"32 blocks of 4 names in a tree, the last row",r 16,0,393.3838069997364
+"one block of 18 names, the last row",p 0,0,13.99088300013318
+"32 blocks of 4 names in a tree, a third of the rows",p 16,0,335.3295199999593
+"one block of 18 names, the last row",r 16,0,38.230047000070044
+"one block of 4 names, a third of the rows",r 0,0,11.17228500015699
+"one block of 18 names, a third of the rows",r 0,0,19.631894000212924
+"33 blocks of 2 names in a chain, a third of the rows",z,0,25.173452000217367
+"33 blocks of 2 names in a chain, a third of the rows",p 0,0,88.32083900006182
+"one block of 18 names, the last row",z,0,55.148125999949116
+"one block of 18 names, a third of the rows",r 16,0,39.341183999567875
+"33 blocks of 2 names in a chain, a third of the rows",r 0,0,75.9192030000122
+"one block of 18 names, the last row",t,0,35.24126999991495
+"33 blocks of 2 names in a chain, the last row",r 0,0,87.54709699996965
+"one block of 4 names, the last row",p 16,0,13.179615000353806
+"32 blocks of 4 names in a tree, the last row",t,0,291.0684090002178
+"one block of 4 names, the last row",t,0,12.356279999949038
+"one block of 18 names, a third of the rows",z,0,39.28112299990971
+"33 blocks of 2 names in a chain, the last row",p 16,0,252.24894699977085
+"one block of 4 names, a third of the rows",p 16,0,13.073531999907573
+"32 blocks of 4 names in a tree, the last row",r 0,0,90.66931100005604
+"33 blocks of 2 names in a chain, a third of the rows",p 16,0,247.23679100043228
+"one block of 4 names, the last row",r 0,0,10.252704999857087
+"32 blocks of 4 names in a tree, a third of the rows",r 16,0,390.77507299998615
+"33 blocks of 2 names in a chain, the last row",p 0,0,61.6645069999322
+"one block of 4 names, a third of the rows",z,0,6.984440999985964
+"one block of 18 names, the last row",n,0,14.718478000304458
+"one block of 18 names, a third of the rows",t,0,46.46098399962284
+"one block of 18 names, a third of the rows",p 0,0,13.626268000280106
+"one block of 4 names, a third of the rows",p 0,0,7.157595000080619
+"one block of 4 names, the last row",z,0,5.341946000044118
+"32 blocks of 4 names in a tree, a third of the rows",t,0,298.44684299996516
+"one block of 4 names, the last row",p 0,0,7.737722000001668
+"33 blocks of 2 names in a chain, the last row",t,0,298.3613249998598
+"one block of 18 names, a third of the rows",p 16,0,50.047135000113485
+"33 blocks of 2 names in a chain, a third of the rows",r 16,0,335.0629480000862
+"33 blocks of 2 names in a chain, a third of the rows",t,0,230.53237300018736
+"32 blocks of 4 names in a tree, a third of the rows",z,0,39.52409699968484
+"one block of 18 names, a third of the rows",n,0,14.93585600019287
+"32 blocks of 4 names in a tree, a third of the rows",r 0,0,85.55533300022944
+"33 blocks of 2 names in a chain, the last row",z,0,25.065323000035278
+"one block of 4 names, a third of the rows",t,0,12.049135000324895
+"one block of 4 names, a third of the rows",n,0,7.896950000031211
+"33 blocks of 2 names in a chain, the last row",r 16,0,242.6565349996963
+"one block of 18 names, the last row",p 16,0,45.99537399963083
+"32 blocks of 4 names in a tree, a third of the rows",p 0,0,43.33965000023454
+"32 blocks of 4 names in a tree, the last row",z,0,39.20889500022895
+nothing,-,0,4.122672999983479
+"one block of 18 names, the last row",r 0,0,16.81361700002526
+"one block of 4 names, the last row",n,0,6.727173999934166
+"one block of 4 names, a third of the rows",r 16,0,12.888789000044198
+"32 blocks of 4 names in a tree, the last row",p 16,0,319.3592859997807
+"32 blocks of 4 names in a tree, the last row",n,0,42.53592799977923
+"32 blocks of 4 names in a tree, the last row",p 0,0,42.50709400002961
+"33 blocks of 2 names in a chain, the last row",n,0,59.805083999890485
+"33 blocks of 2 names in a chain, a third of the rows",n,0,57.80758600030822
+"32 blocks of 4 names in a tree, a third of the rows",n,0,43.55181500022809
+"one block of 4 names, the last row",r 16,0,14.828359000148339
+"one block of 4 names, the last row",t,1,15.785494999818184
+"33 blocks of 2 names in a chain, the last row",t,1,312.71211000012045
+"32 blocks of 4 names in a tree, the last row",r 16,1,361.10605600015333
+"32 blocks of 4 names in a tree, the last row",r 0,1,89.48589999999967
+"32 blocks of 4 names in a tree, a third of the rows",p 16,1,311.29547000000457
+"one block of 4 names, a third of the rows",z,1,6.115698000030534
+"one block of 18 names, a third of the rows",r 0,1,14.559429000200907
+"one block of 4 names, the last row",n,1,6.663660000413074
+"33 blocks of 2 names in a chain, a third of the rows",p 0,1,60.77826399996411
+"33 blocks of 2 names in a chain, a third of the rows",n,1,58.46592199986844
+"33 blocks of 2 names in a chain, a third of the rows",r 0,1,58.26778900018326
+"33 blocks of 2 names in a chain, the last row",p 16,1,253.7414319999698
+"one block of 18 names, the last row",p 0,1,13.3490130001519
+"one block of 4 names, the last row",p 16,1,12.662265000017214
+"one block of 4 names, a third of the rows",p 16,1,16.723236000416364
+"32 blocks of 4 names in a tree, the last row",p 0,1,43.676551999851654
+"one block of 4 names, a third of the rows",t,1,12.6836069998717
+"32 blocks of 4 names in a tree, a third of the rows",r 0,1,83.04744099996242
+"one block of 18 names, the last row",p 16,1,39.79602100025659
+"one block of 4 names, a third of the rows",n,1,7.167786000081833
+"32 blocks of 4 names in a tree, a third of the rows",r 16,1,350.10106099980476
+"one block of 18 names, a third of the rows",p 0,1,13.91366999996535
+"one block of 18 names, a third of the rows",n,1,12.124202999984846
+"32 blocks of 4 names in a tree, a third of the rows",n,1,42.88840900017021
+"one block of 18 names, a third of the rows",p 16,1,37.31069200011916
+"33 blocks of 2 names in a chain, the last row",r 16,1,237.43580400014253
+"33 blocks of 2 names in a chain, the last row",r 0,1,64.24416800018662
+"32 blocks of 4 names in a tree, a third of the rows",z,1,37.12954000002355
+"33 blocks of 2 names in a chain, a third of the rows",z,1,25.389049999830604
+"33 blocks of 2 names in a chain, the last row",n,1,57.74471299992001
+"33 blocks of 2 names in a chain, a third of the rows",t,1,253.0314239998006
+"one block of 4 names, the last row",r 16,1,17.433645999972214
+"one block of 18 names, the last row",n,1,11.276628999894456
+"33 blocks of 2 names in a chain, a third of the rows",r 16,1,236.17590499998187
+"32 blocks of 4 names in a tree, a third of the rows",t,1,307.52907900023274
+"one block of 18 names, the last row",r 16,1,40.19474899996567
+"32 blocks of 4 names in a tree, the last row",t,1,294.8509660000127
+"32 blocks of 4 names in a tree, the last row",n,1,45.39145099988673
+"33 blocks of 2 names in a chain, a third of the rows",p 16,1,247.13665299987042
+"one block of 18 names, a third of the rows",t,1,34.8793109997132
+"one block of 18 names, a third of the rows",r 16,1,39.49188200022036
+"one block of 4 names, the last row",z,1,6.762197999705677
+"one block of 4 names, a third of the rows",p 0,1,7.073954000134108
+"one block of 4 names, the last row",p 0,1,6.741653000062797
+"one block of 18 names, a third of the rows",z,1,40.52166799965562
+"32 blocks of 4 names in a tree, the last row",p 16,1,320.11349799995514
+"32 blocks of 4 names in a tree, the last row",z,1,36.71187500003725
+"33 blocks of 2 names in a chain, the last row",z,1,35.9418790003474
+"one block of 18 names, the last row",r 0,1,15.855414999805362
+"32 blocks of 4 names in a tree, a third of the rows",p 0,1,43.05542499969306
+"33 blocks of 2 names in a chain, the last row",p 0,1,62.098504999994475
+"one block of 4 names, a third of the rows",r 16,1,13.414904000001115
+"one block of 4 names, a third of the rows",r 0,1,8.067326999935176
+"one block of 4 names, the last row",r 0,1,7.520601999658538
+"one block of 18 names, the last row",t,1,33.88632399992275
+nothing,-,1,3.8519159998031682
+"one block of 18 names, the last row",z,1,51.070558999981586
+"32 blocks of 4 names in a tree, the last row",p 16,2,314.79640899988226
+"32 blocks of 4 names in a tree, the last row",r 16,2,348.29976099990745
+"one block of 4 names, a third of the rows",p 0,2,7.263806000082695
+"one block of 4 names, a third of the rows",r 16,2,17.3481219999303
+"32 blocks of 4 names in a tree, the last row",z,2,36.87449100016238
+"one block of 18 names, the last row",r 0,2,15.166202999807865
+"one block of 4 names, the last row",p 0,2,8.9939479998975
+"32 blocks of 4 names in a tree, a third of the rows",r 16,2,355.9722469999542
+"32 blocks of 4 names in a tree, a third of the rows",n,2,46.49307099998623
+"one block of 18 names, a third of the rows",r 16,2,50.86901200002103
+"one block of 18 names, a third of the rows",r 0,2,16.230222000103822
+"33 blocks of 2 names in a chain, the last row",p 0,2,62.027874999785126
+"one block of 4 names, the last row",p 16,2,14.096286000039981
+"32 blocks of 4 names in a tree, a third of the rows",p 0,2,58.291664000080345
+"one block of 4 names, a third of the rows",r 0,2,7.513302000006661
+"33 blocks of 2 names in a chain, the last row",r 0,2,64.85894199977338
+"32 blocks of 4 names in a tree, the last row",t,2,322.38775299992994
+"one block of 18 names, the last row",p 16,2,41.03846699990754
+"one block of 18 names, the last row",z,2,54.22219599995515
+"33 blocks of 2 names in a chain, a third of the rows",z,2,32.61518099998284
+"32 blocks of 4 names in a tree, the last row",r 0,2,88.43123999986346
+"33 blocks of 2 names in a chain, a third of the rows",p 16,2,236.80205300024681
+"33 blocks of 2 names in a chain, a third of the rows",n,2,61.198711000088224
+"33 blocks of 2 names in a chain, the last row",p 16,2,346.3674069998888
+"one block of 18 names, a third of the rows",p 0,2,13.42825299980177
+"32 blocks of 4 names in a tree, a third of the rows",p 16,2,312.4682929997107
+"33 blocks of 2 names in a chain, the last row",z,2,36.36266600005911
+"one block of 4 names, a third of the rows",n,2,8.485841000037908
+"one block of 4 names, the last row",z,2,5.715902999781974
+"one block of 18 names, a third of the rows",n,2,12.061491000167734
+"33 blocks of 2 names in a chain, the last row",r 16,2,246.74373400011973
+"one block of 4 names, the last row",r 16,2,16.17342000008648
+"32 blocks of 4 names in a tree, a third of the rows",r 0,2,83.89679099991554
+"32 blocks of 4 names in a tree, a third of the rows",z,2,41.222657000162144
+"32 blocks of 4 names in a tree, the last row",p 0,2,46.44220000000132
+"33 blocks of 2 names in a chain, a third of the rows",r 16,2,293.47387799998614
+"one block of 18 names, the last row",t,2,33.95739899997352
+"one block of 4 names, the last row",n,2,7.647685000392812
+"32 blocks of 4 names in a tree, the last row",n,2,43.15282599964121
+"33 blocks of 2 names in a chain, a third of the rows",t,2,209.91847000004782
+"one block of 18 names, a third of the rows",p 16,2,39.47933800009196
+"one block of 18 names, the last row",r 16,2,38.067533999765146
+"33 blocks of 2 names in a chain, a third of the rows",p 0,2,60.08833900023092
+"33 blocks of 2 names in a chain, a third of the rows",r 0,2,57.573635000153445
+"one block of 4 names, the last row",t,2,15.348586000072828
+"32 blocks of 4 names in a tree, a third of the rows",t,2,304.61607600000207
+"33 blocks of 2 names in a chain, the last row",t,2,237.4703780001255
+"33 blocks of 2 names in a chain, the last row",n,2,59.301491000042006
+"one block of 4 names, the last row",r 0,2,9.92973999973401
+"one block of 18 names, the last row",p 0,2,13.230174000000261
+nothing,-,2,5.298706999838032
+"one block of 4 names, a third of the rows",p 16,2,13.431846000003134
+"one block of 4 names, a third of the rows",z,2,7.3552489998292
+"one block of 18 names, a third of the rows",z,2,39.991462000216416
+"one block of 18 names, a third of the rows",t,2,35.85605000034775
+"one block of 4 names, a third of the rows",t,2,15.777042000081565
+"one block of 18 names, the last row",n,2,13.511467000171251
+"one block of 18 names, a third of the rows",t,3,47.371634999763046
+"33 blocks of 2 names in a chain, the last row",r 0,3,74.50536499982263
+"33 blocks of 2 names in a chain, a third of the rows",p 16,3,247.00226000004477
+"one block of 4 names, the last row",t,3,12.562058999719738
+"one block of 18 names, the last row",r 0,3,15.484147999814013
+"33 blocks of 2 names in a chain, the last row",p 0,3,63.02975399967181
+"33 blocks of 2 names in a chain, a third of the rows",r 0,3,60.06778499977372
+"33 blocks of 2 names in a chain, the last row",r 16,3,283.9759439998488
+"32 blocks of 4 names in a tree, the last row",p 16,3,319.2447970000103
+"one block of 4 names, a third of the rows",z,3,7.0698229997105955
+"32 blocks of 4 names in a tree, the last row",r 0,3,100.95157499972629
+"one block of 4 names, a third of the rows",n,3,7.07504499996503
+"32 blocks of 4 names in a tree, the last row",t,3,329.83343000023524
+"one block of 18 names, a third of the rows",r 0,3,15.503428000101849
+"33 blocks of 2 names in a chain, the last row",n,3,57.857410999986314
+"one block of 18 names, a third of the rows",n,3,15.12242300032085
+"one block of 4 names, the last row",r 16,3,13.650970000071538
+"32 blocks of 4 names in a tree, a third of the rows",r 0,3,111.6052369998215
+"32 blocks of 4 names in a tree, the last row",r 16,3,355.41675700005726
+"32 blocks of 4 names in a tree, a third of the rows",n,3,42.017201999897225
+"33 blocks of 2 names in a chain, the last row",z,3,31.83095099984712
+"one block of 18 names, the last row",z,3,51.95869800036235
+"one block of 4 names, the last row",r 0,3,7.724935000169353
+"33 blocks of 2 names in a chain, the last row",p 16,3,251.10613400011061
+"32 blocks of 4 names in a tree, a third of the rows",z,3,37.38244400028634
+"one block of 18 names, the last row",p 0,3,17.6491359998181
+"32 blocks of 4 names in a tree, the last row",p 0,3,43.54822000004788
+"32 blocks of 4 names in a tree, a third of the rows",p 0,3,44.095578999986174
+"one block of 18 names, the last row",n,3,12.139555999965523
+"33 blocks of 2 names in a chain, a third of the rows",p 0,3,61.993662000077165
+"one block of 4 names, a third of the rows",r 0,3,7.928058999823406
+"one block of 4 names, a third of the rows",r 16,3,12.99271299967586
+"one block of 18 names, the last row",p 16,3,39.86747599992668
+"one block of 18 names, a third of the rows",z,3,39.78606900000159
+"one block of 4 names, a third of the rows",t,3,11.85770699976274
+"33 blocks of 2 names in a chain, a third of the rows",z,3,24.308982999627915
+"33 blocks of 2 names in a chain, a third of the rows",t,3,220.12299400012125
+"32 blocks of 4 names in a tree, the last row",z,3,49.372150999715814
+nothing,-,3,4.196109000076831
+"32 blocks of 4 names in a tree, the last row",n,3,44.68375799979185
+"one block of 4 names, the last row",p 16,3,13.259068000024854
+"one block of 18 names, a third of the rows",p 0,3,11.998723000033351
+"one block of 4 names, the last row",z,3,5.278315999930783
+"33 blocks of 2 names in a chain, the last row",t,3,236.52772699961133
+"33 blocks of 2 names in a chain, a third of the rows",n,3,57.928706999973656
+"one block of 4 names, the last row",n,3,8.153557000241562
+"one block of 18 names, the last row",r 16,3,39.05927000005249
+"32 blocks of 4 names in a tree, a third of the rows",p 16,3,316.6762010000639
+"one block of 18 names, the last row",t,3,35.17738599975928
+"one block of 18 names, a third of the rows",p 16,3,38.193690000298375
+"one block of 18 names, a third of the rows",r 16,3,38.72087600029772
+"one block of 4 names, a third of the rows",p 0,3,9.300899000209029
+"one block of 4 names, a third of the rows",p 16,3,12.942635999934282
+"one block of 4 names, the last row",p 0,3,7.238942000185489
+"32 blocks of 4 names in a tree, a third of the rows",t,3,315.4296389998308
+"32 blocks of 4 names in a tree, a third of the rows",r 16,3,360.71848800020234
+"33 blocks of 2 names in a chain, a third of the rows",r 16,3,239.36718899994958
+"one block of 18 names, a third of the rows",t,4,34.65115200015134
+"one block of 18 names, a third of the rows",r 16,4,40.346992000195314
+"one block of 4 names, a third of the rows",p 16,4,18.60480200002712
+"32 blocks of 4 names in a tree, a third of the rows",z,4,37.04999999990832
+"one block of 18 names, the last row",z,4,53.797025000221765
+"33 blocks of 2 names in a chain, a third of the rows",r 0,4,60.344518999954744
+"one block of 4 names, the last row",r 0,4,8.95278000007238
+"one block of 4 names, a third of the rows",r 16,4,13.410271999873657
+"one block of 4 names, a third of the rows",z,4,5.856571000094846
+"one block of 4 names, a third of the rows",t,4,12.098880999928951
+"32 blocks of 4 names in a tree, the last row",p 0,4,44.220832999599224
+"33 blocks of 2 names in a chain, the last row",n,4,55.766531999779545
+"one block of 18 names, a third of the rows",z,4,39.36825900018448
+"one block of 4 names, a third of the rows",p 0,4,7.705149999765126
+"one block of 18 names, a third of the rows",n,4,13.237005000064528
+"33 blocks of 2 names in a chain, a third of the rows",r 16,4,233.0496999998104
+"33 blocks of 2 names in a chain, a third of the rows",p 16,4,245.33686899985696
+"one block of 18 names, the last row",r 0,4,15.813156999683997
+"one block of 18 names, a third of the rows",p 0,4,13.805580999814993
+"one block of 4 names, the last row",z,4,5.725766000068688
+"32 blocks of 4 names in a tree, the last row",r 16,4,353.0729809999684
+"one block of 18 names, a third of the rows",r 0,4,15.102378999927168
+"one block of 4 names, the last row",p 16,4,12.357126999631873
+"32 blocks of 4 names in a tree, a third of the rows",r 16,4,359.3453059997955
+"32 blocks of 4 names in a tree, a third of the rows",p 0,4,44.370089000040025
+"33 blocks of 2 names in a chain, the last row",p 0,4,62.168029000076785
+"33 blocks of 2 names in a chain, the last row",t,4,238.75413300038417
+"32 blocks of 4 names in a tree, the last row",n,4,48.12590099982117
+"32 blocks of 4 names in a tree, the last row",t,4,311.47265699974014
+"33 blocks of 2 names in a chain, a third of the rows",n,4,61.45757800004503
+"one block of 18 names, a third of the rows",p 16,4,41.5256659998704
+"33 blocks of 2 names in a chain, the last row",z,4,37.078967000070406
+"33 blocks of 2 names in a chain, the last row",r 0,4,89.38960499972382
+"one block of 4 names, a third of the rows",r 0,4,9.08617899995079
+"32 blocks of 4 names in a tree, the last row",p 16,4,365.68568700022297
+"one block of 4 names, the last row",p 0,4,7.401479000236577
+"one block of 4 names, the last row",r 16,4,16.279424999993353
+"33 blocks of 2 names in a chain, a third of the rows",z,4,25.09194499998557
+"one block of 4 names, the last row",n,4,7.100924000042141
+"33 blocks of 2 names in a chain, a third of the rows",t,4,222.98475300021892
+"32 blocks of 4 names in a tree, a third of the rows",r 0,4,86.80007799966916
+nothing,-,4,4.231973999594629
+"32 blocks of 4 names in a tree, a third of the rows",p 16,4,316.74367300001904
+"33 blocks of 2 names in a chain, the last row",p 16,4,261.2453749998167
+"one block of 4 names, the last row",t,4,12.311761000091792
+"32 blocks of 4 names in a tree, a third of the rows",n,4,44.67095500012874
+"one block of 4 names, a third of the rows",n,4,6.909497999913583
+"one block of 18 names, the last row",p 0,4,20.532744999854913
+"one block of 18 names, the last row",p 16,4,39.121178000186774
+"32 blocks of 4 names in a tree, a third of the rows",t,4,304.4937750000827
+"one block of 18 names, the last row",t,4,34.97215800007325
+"32 blocks of 4 names in a tree, the last row",r 0,4,86.45494700022027
+"one block of 18 names, the last row",r 16,4,43.08654900023612
+"32 blocks of 4 names in a tree, the last row",z,4,54.24570800005313
+"33 blocks of 2 names in a chain, the last row",r 16,4,277.9083529999298
+"33 blocks of 2 names in a chain, a third of the rows",p 0,4,64.14823900013289
+"one block of 18 names, the last row",n,4,12.64199200022631
+"33 blocks of 2 names in a chain, the last row",z,5,25.502109000171913
+"one block of 18 names, a third of the rows",r 0,5,19.86496099971191
+"32 blocks of 4 names in a tree, a third of the rows",r 16,5,335.69939000017257
+"one block of 18 names, the last row",t,5,34.385349999865866
+"32 blocks of 4 names in a tree, the last row",t,5,312.6680390000729
+"32 blocks of 4 names in a tree, a third of the rows",r 0,5,86.15373299971907
+"32 blocks of 4 names in a tree, the last row",r 16,5,362.69266099998276
+"33 blocks of 2 names in a chain, the last row",p 16,5,261.31083199970817
+"33 blocks of 2 names in a chain, a third of the rows",r 16,5,238.7645630001316
+"one block of 4 names, a third of the rows",t,5,12.54010599996036
+"33 blocks of 2 names in a chain, a third of the rows",t,5,316.06108799996946
+"one block of 18 names, a third of the rows",t,5,36.98157500002708
+"32 blocks of 4 names in a tree, the last row",n,5,43.37849200010169
+"one block of 4 names, a third of the rows",p 0,5,6.727481999860174
+"one block of 4 names, the last row",p 0,5,7.074974000261136
+"one block of 4 names, the last row",n,5,6.6006600000037
+"one block of 18 names, the last row",r 0,5,14.916519000053086
+"33 blocks of 2 names in a chain, a third of the rows",r 0,5,58.715141999982734
+"32 blocks of 4 names in a tree, a third of the rows",p 0,5,42.80398599985347
+"one block of 18 names, the last row",p 0,5,14.879898999879515
+"33 blocks of 2 names in a chain, a third of the rows",p 16,5,236.86058799967213
+"one block of 4 names, a third of the rows",p 16,5,13.223858999936056
+"33 blocks of 2 names in a chain, the last row",p 0,5,92.41516100018998
+"one block of 4 names, a third of the rows",n,5,8.604045000083715
+"one block of 4 names, the last row",p 16,5,12.736131000110618
+"one block of 18 names, the last row",r 16,5,40.39020800018989
+"one block of 4 names, the last row",t,5,12.328244999935123
+"one block of 4 names, a third of the rows",r 16,5,13.29034699983822
+"one block of 18 names, the last row",p 16,5,50.020227000004525
+"33 blocks of 2 names in a chain, the last row",r 0,5,65.49431499979619
+"one block of 4 names, the last row",r 16,5,13.433868999982224
+"32 blocks of 4 names in a tree, a third of the rows",z,5,37.760215000162134
+"33 blocks of 2 names in a chain, a third of the rows",n,5,58.749649000219506
+"one block of 4 names, a third of the rows",r 0,5,7.893622000210598
+"one block of 4 names, a third of the rows",z,5,5.484277000050497
+"one block of 18 names, a third of the rows",r 16,5,37.910301000010804
+"one block of 18 names, the last row",n,5,12.495539000155986
+"one block of 18 names, a third of the rows",n,5,11.914655000055063
+"32 blocks of 4 names in a tree, the last row",z,5,36.22924100000091
+"one block of 18 names, a third of the rows",z,5,38.9384930003871
+"32 blocks of 4 names in a tree, a third of the rows",p 16,5,296.230893000029
+"32 blocks of 4 names in a tree, the last row",p 16,5,295.2708689999781
+"32 blocks of 4 names in a tree, a third of the rows",t,5,294.92355000002135
+"33 blocks of 2 names in a chain, a third of the rows",p 0,5,59.23295699994924
+"one block of 18 names, a third of the rows",p 16,5,38.275608999811084
+"33 blocks of 2 names in a chain, the last row",r 16,5,244.4823779997023
+"one block of 4 names, the last row",z,5,5.762236999999004
+"one block of 18 names, a third of the rows",p 0,5,13.198880999880203
+"one block of 18 names, the last row",z,5,55.40351199988436
+"33 blocks of 2 names in a chain, a third of the rows",z,5,24.252997000075993
+"one block of 4 names, the last row",r 0,5,7.5546170000961865
+nothing,-,5,3.8506500000039523
+"32 blocks of 4 names in a tree, the last row",p 0,5,42.28547200000321
+"33 blocks of 2 names in a chain, the last row",n,5,57.99498799979119
+"32 blocks of 4 names in a tree, a third of the rows",n,5,44.17675100012275
+"33 blocks of 2 names in a chain, the last row",t,5,240.08518900018316
+"32 blocks of 4 names in a tree, the last row",r 0,5,82.87379200010037
+"32 blocks of 4 names in a tree, the last row",t,6,308.7679299997035
+"33 blocks of 2 names in a chain, the last row",t,6,236.601563000022
+"32 blocks of 4 names in a tree, the last row",p 0,6,44.05311200025608
+"one block of 4 names, a third of the rows",r 16,6,14.018552999914391
+"33 blocks of 2 names in a chain, a third of the rows",p 0,6,63.042800999937754
+"32 blocks of 4 names in a tree, a third of the rows",p 16,6,313.9058360002309
+"one block of 18 names, a third of the rows",r 0,6,14.998047000062797
+"one block of 4 names, a third of the rows",r 0,6,7.876815000145143
+"one block of 4 names, a third of the rows",n,6,7.23990300002697
+"one block of 4 names, the last row",r 0,6,8.068322999861266
+"32 blocks of 4 names in a tree, a third of the rows",n,6,45.439832999818464
+"33 blocks of 2 names in a chain, the last row",r 0,6,67.20523900003172
+"33 blocks of 2 names in a chain, a third of the rows",r 0,6,58.95431800036022
+"one block of 18 names, the last row",r 0,6,16.061685000295256
+"one block of 18 names, a third of the rows",p 16,6,39.609860999917146
+"one block of 4 names, a third of the rows",t,6,13.079177999770764
+"one block of 18 names, a third of the rows",p 0,6,13.332701999843266
+"32 blocks of 4 names in a tree, the last row",r 16,6,364.3257389999235
+"one block of 4 names, the last row",r 16,6,17.45628599974225
+"one block of 18 names, the last row",r 16,6,39.0781330002028
+"33 blocks of 2 names in a chain, a third of the rows",p 16,6,244.63826799956223
+"32 blocks of 4 names in a tree, the last row",p 16,6,314.6651759998349
+"one block of 4 names, a third of the rows",p 16,6,16.294115999698988
+"33 blocks of 2 names in a chain, the last row",p 0,6,63.078664999920875
+nothing,-,6,4.197809000288544
+"32 blocks of 4 names in a tree, the last row",z,6,36.985322999953496
+"one block of 18 names, the last row",p 16,6,39.256074000149965
+"one block of 4 names, the last row",p 16,6,12.79137300025468
+"one block of 4 names, the last row",p 0,6,7.010666000041965
+"32 blocks of 4 names in a tree, the last row",n,6,42.24950900015756
+"one block of 4 names, the last row",z,6,5.765770999914821
+"one block of 18 names, the last row",z,6,52.09928099975514
+"33 blocks of 2 names in a chain, a third of the rows",t,6,216.8135510000866
+"one block of 4 names, the last row",t,6,12.137357000028715
+"one block of 18 names, a third of the rows",n,6,12.251621999894269
+"one block of 4 names, a third of the rows",p 0,6,7.2744979997878545
+"33 blocks of 2 names in a chain, the last row",n,6,58.88396399996054
+"32 blocks of 4 names in a tree, a third of the rows",r 16,6,367.50709700027073
+"one block of 18 names, the last row",n,6,12.560715000290656
+"33 blocks of 2 names in a chain, the last row",p 16,6,255.4568890000155
+"32 blocks of 4 names in a tree, a third of the rows",z,6,36.352148999867495
+"32 blocks of 4 names in a tree, a third of the rows",p 0,6,44.090416000017285
+"one block of 4 names, the last row",n,6,6.978430000344815
+"one block of 18 names, the last row",p 0,6,13.208235000092827
+"one block of 18 names, a third of the rows",z,6,38.46413400015081
+"32 blocks of 4 names in a tree, a third of the rows",t,6,312.5142529997902
+"one block of 18 names, a third of the rows",r 16,6,38.393404000089504
+"one block of 18 names, a third of the rows",t,6,35.280490000332065
+"32 blocks of 4 names in a tree, the last row",r 0,6,81.28794899994318
+"33 blocks of 2 names in a chain, the last row",z,6,25.12635900029636
+"33 blocks of 2 names in a chain, the last row",r 16,6,237.44834799981618
+"one block of 4 names, a third of the rows",z,6,5.654427000081341
+"33 blocks of 2 names in a chain, a third of the rows",r 16,6,221.08683000033125
+"32 blocks of 4 names in a tree, a third of the rows",r 0,6,84.68910700003107
+"33 blocks of 2 names in a chain, a third of the rows",z,6,23.649410999951215
+"33 blocks of 2 names in a chain, a third of the rows",n,6,59.706676000132575
+"one block of 18 names, the last row",t,6,34.177271999851655
