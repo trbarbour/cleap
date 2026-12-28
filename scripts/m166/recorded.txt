@@ -1,0 +1,116 @@
+## Whole command
+
+Medians in ms, ratios of medians, and the smallest and largest ratio in one round
+
+| Request | Lines | today | picked | rows | rows / today | picked / today | rows / picked | rows / today, rounds | picked / today, rounds | rows / picked, rounds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-28 | 29 | 539 | 425 | 336 | 0.62 | 0.79 | 0.79 | 0.62 to 0.74 | 0.77 to 0.90 | 0.75 to 0.93 |
+| exams-5 | 25 | 474 | 424 | 379 | 0.80 | 0.89 | 0.89 | 0.62 to 0.86 | 0.73 to 1.04 | 0.77 to 1.12 |
+| exams-7 | 61 | 2,809 | 2,355 | 2,010 | 0.72 | 0.84 | 0.85 | 0.70 to 0.81 | 0.75 to 0.88 | 0.81 to 1.08 |
+| dense-64-50 | 20 | 2,279 | 2,034 | 2,202 | 0.97 | 0.89 | 1.08 | 0.92 to 1.02 | 0.87 to 1.00 | 1.00 to 1.11 |
+| bakery-45 | 46 | 1,751 | 1,365 | 1,324 | 0.76 | 0.78 | 0.97 | 0.66 to 0.89 | 0.68 to 0.95 | 0.85 to 1.08 |
+| bakery-70 | 71 | 4,055 | 3,421 | 3,111 | 0.77 | 0.84 | 0.91 | 0.70 to 0.88 | 0.81 to 0.89 | 0.86 to 0.99 |
+| bakery-91 | 92 | 6,934 | 5,822 | 5,282 | 0.76 | 0.84 | 0.91 | 0.72 to 0.78 | 0.75 to 0.86 | 0.91 to 0.96 |
+| dense-24-10 | 20 | 336 | 359 | 380 | 1.13 | 1.07 | 1.06 | 1.06 to 1.20 | 0.99 to 1.09 | 1.00 to 1.16 |
+| dense-48-100 | 20 | 1,956 | 2,029 | 2,026 | 1.04 | 1.04 | 1.00 | 0.93 to 1.05 | 0.92 to 1.08 | 0.97 to 1.01 |
+| dense-80-35 | 20 | 2,699 | 2,765 | 2,593 | 0.96 | 1.02 | 0.94 | 0.91 to 1.02 | 0.90 to 1.09 | 0.92 to 1.11 |
+| exams-9 | 113 | 9,451 | 8,013 | 7,388 | 0.78 | 0.85 | 0.92 | 0.75 to 0.84 | 0.83 to 0.94 | 0.90 to 0.93 |
+| dense-72-90 | 20 | 3,844 | 3,696 | 3,769 | 0.98 | 0.96 | 1.02 | 0.97 to 1.11 | 0.86 to 1.10 | 1.02 to 1.13 |
+
+## The kernel's check of the evidence
+
+Medians in ms, ratios of medians, and the smallest and largest ratio in one round
+
+| Request | Lines | today | picked | rows | packed | made | rows / picked | made / packed | rows / picked, rounds | made / packed, rounds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-28 | 29 | 347 | 244 | 200 | 248 | 202 | 0.82 | 0.81 | 0.78 to 0.85 | 0.79 to 0.92 |
+| exams-5 | 25 | 322 | 280 | 247 | 278 | 212 | 0.88 | 0.76 | 0.84 to 0.90 | 0.74 to 0.88 |
+| exams-7 | 61 | 1,777 | 1,364 | 1,128 | 1,312 | 1,110 | 0.83 | 0.85 | 0.74 to 0.95 | 0.73 to 0.90 |
+| dense-64-50 | 20 | 1,786 | 1,745 | 1,752 | 1,991 | 1,122 | 1.00 | 0.56 | 0.94 to 1.14 | 0.48 to 0.60 |
+| bakery-45 | 46 | 885 | 534 | 429 | 598 | 430 | 0.80 | 0.72 | 0.78 to 0.86 | 0.59 to 0.80 |
+| bakery-70 | 71 | 1,856 | 1,084 | 864 | 1,121 | 904 | 0.80 | 0.81 | 0.69 to 0.84 | 0.65 to 0.96 |
+| bakery-91 | 92 | 3,111 | 1,869 | 1,461 | 1,914 | 1,413 | 0.78 | 0.74 | 0.66 to 0.86 | 0.72 to 0.80 |
+| dense-24-10 | 20 | 216 | 230 | 221 | 223 | 194 | 0.96 | 0.87 | 0.96 to 1.07 | 0.80 to 0.92 |
+| dense-48-100 | 20 | 1,798 | 1,771 | 1,617 | 1,980 | 1,087 | 0.91 | 0.55 | 0.86 to 1.08 | 0.55 to 0.58 |
+| dense-80-35 | 20 | 2,149 | 2,039 | 2,027 | 2,293 | 1,334 | 0.99 | 0.58 | 0.90 to 1.12 | 0.54 to 0.60 |
+| exams-9 | 113 | 5,872 | 4,583 | 4,032 | 4,480 | 3,937 | 0.88 | 0.88 | 0.87 to 0.90 | 0.83 to 0.97 |
+| dense-72-90 | 20 | 3,212 | 3,217 | 3,139 | 3,468 | 1,650 | 0.98 | 0.48 | 0.90 to 1.06 | 0.43 to 0.55 |
+
+## Making all rows of the request
+
+Medians in ms, ratios of medians, and the smallest and largest ratio in one round
+
+| Request | Lines | today | rows | rows / today | rows / today, rounds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| bakery-28 | 29 | 164 | 117 | 0.71 | 0.69 to 0.73 |
+| exams-5 | 25 | 150 | 104 | 0.70 | 0.68 to 0.74 |
+| exams-7 | 61 | 685 | 383 | 0.56 | 0.55 to 0.62 |
+| dense-64-50 | 20 | 1,312 | 530 | 0.40 | 0.35 to 0.44 |
+| bakery-45 | 46 | 310 | 212 | 0.68 | 0.55 to 0.78 |
+| bakery-70 | 71 | 801 | 490 | 0.61 | 0.60 to 0.69 |
+| bakery-91 | 92 | 1,316 | 761 | 0.58 | 0.50 to 0.71 |
+| dense-24-10 | 20 | 113 | 78 | 0.69 | 0.68 to 0.73 |
+| dense-48-100 | 20 | 1,499 | 561 | 0.37 | 0.34 to 0.41 |
+| dense-80-35 | 20 | 1,839 | 703 | 0.38 | 0.37 to 0.42 |
+| exams-9 | 113 | 1,943 | 979 | 0.50 | 0.41 to 0.53 |
+| dense-72-90 | 20 | 2,742 | 854 | 0.31 | 0.30 to 0.33 |
+
+## The last line wrong, one run
+
+Medians in ms, ratios of medians, and the smallest and largest ratio in one round
+
+| Request | Lines | today | picked | rows | rows / today | rows / picked | rows / today, rounds | rows / picked, rounds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-28 | 29 | 714 | 741 | 757 | 1.06 | 1.02 | 1.06 to 1.06 | 1.02 to 1.02 |
+| exams-5 | 25 | 815 | 750 | 722 | 0.89 | 0.96 | 0.89 to 0.89 | 0.96 to 0.96 |
+| exams-7 | 61 | 4,696 | 4,189 | 3,640 | 0.78 | 0.87 | 0.78 to 0.78 | 0.87 to 0.87 |
+| dense-64-50 | 20 | 4,083 | 4,031 | 4,027 | 0.99 | 1.00 | 0.99 to 0.99 | 1.00 to 1.00 |
+| bakery-45 | 46 | 2,417 | 1,930 | 2,008 | 0.83 | 1.04 | 0.83 to 0.83 | 1.04 to 1.04 |
+| bakery-70 | 71 | 5,610 | 4,625 | 4,830 | 0.86 | 1.04 | 0.86 to 0.86 | 1.04 to 1.04 |
+| bakery-91 | 92 | 9,089 | 8,443 | 8,017 | 0.88 | 0.95 | 0.88 to 0.88 | 0.95 to 0.95 |
+| dense-24-10 | 20 | 605 | 546 | 597 | 0.99 | 1.09 | 0.99 to 0.99 | 1.09 to 1.09 |
+| dense-48-100 | 20 | 3,444 | 3,765 | 3,632 | 1.05 | 0.96 | 1.05 to 1.05 | 0.96 to 0.96 |
+| dense-80-35 | 20 | 4,639 | 4,427 | 4,370 | 0.94 | 0.99 | 0.94 to 0.94 | 0.99 to 0.99 |
+| exams-9 | 113 | 15,969 | 15,067 | 12,811 | 0.80 | 0.85 | 0.80 to 0.80 | 0.85 to 0.85 |
+| dense-72-90 | 20 | 3,972 | 4,245 | 4,014 | 1.01 | 0.95 | 1.01 to 1.01 | 0.95 to 0.95 |
+
+## Short evidence, whole command
+
+Sums of the medians
+
+whole, 623: today 23,428 ms; rows / today 0.962, largest loss 14 ms; rows / picked 0.968, largest loss 11 ms
+line 0 wrong, 623: today 29,873 ms; rows / today 0.997, largest loss 30 ms; rows / picked 0.984, largest loss 30 ms
+last line wrong, 623: today 40,130 ms; rows / today 0.980, largest loss 39 ms; rows / picked 0.981, largest loss 35 ms
+
+## A guard that is named again
+
+The kernel's check, medians in ms, and µs for each more line from 0 to 128
+
+| Request | Named | today, 0 | today, 32 | today, 128 | packed, 0 | packed, 32 | packed, 128 | made, 0 | made, 32 | made, 128 | today, each | packed, each | made, each |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-45 | one row | 827 | 872 | 865 | 463 | 559 | 592 | 421 | 449 | 502 | 300 | 1,004 | 631 |
+| bakery-45 | many rows | 714 | 946 | 1,077 | 472 | 555 | 688 | 416 | 477 | 501 | 2,839 | 1,685 | 665 |
+| exams-6 | one row | 856 | 844 | 871 | 621 | 622 | 681 | 540 | 475 | 599 | 120 | 471 | 458 |
+| exams-6 | many rows | 833 | 870 | 1,000 | 577 | 632 | 760 | 545 | 532 | 620 | 1,304 | 1,425 | 585 |
+| dense-24-35 | one row | 342 | 339 | 404 | 414 | 390 | 453 | 321 | 302 | 389 | 487 | 305 | 531 |
+| dense-24-35 | many rows | 344 | 386 | 435 | 406 | 463 | 499 | 323 | 383 | 432 | 713 | 728 | 845 |
+
+## Peak memory of a process
+
+Median of three, MiB; in brackets what is above `load`
+
+| Request | load | today | picked | rows |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-91 | 1,913 | 2,572 (660) | 2,332 (419) | 2,253 (340) |
+| exams-9 | 1,895 | 3,123 (1,228) | 2,834 (938) | 2,723 (828) |
+| dense-80-35 | 1,894 | 2,300 (406) | 2,300 (405) | 2,298 (404) |
+
+## Medians more than 100 ms slower
+
+- dense-64-50, whole (5 runs): rows is 168 ms slower than picked, 2,034 ms
+- bakery-45, line 0 wrong (1 runs): rows is 100 ms slower than today, 891 ms
+- bakery-70, last line wrong (1 runs): rows is 205 ms slower than picked, 4,625 ms
+- bakery-91, line 0 wrong (1 runs): rows is 356 ms slower than today, 3,338 ms
+- bakery-91, line 0 wrong (1 runs): rows is 117 ms slower than picked, 3,577 ms
+- dense-48-100, last line wrong (1 runs): rows is 187 ms slower than today, 3,444 ms
+

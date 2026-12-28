@@ -90,10 +90,6 @@ example : (rowsOf (Inp.env (bakery.input 48)) bakery.negQuery.body).2.2.2 = true
 
 /-- Step M121's demand in `bakery`, the innermost unknown first. -/
 def ten : List Nat := [40, 50, 61, 37, 71, 47, 52, 66, 43, 58]
-/-- `#m166_confirm` without the rule of step M159: the rows are always the new ones. -/
-elab "#always " ans:term:max &" by " w:term:max " as " t:ident : command =>
-  GraphGen.atomically (M159Confirm.runWith (.mkSimple "#always") rowsCheck ans (some w) t.getId)
-
 /--
 info: #m166_confirm Cleap.Tests.M166Tests.twice: Cleap.Tests.M166Tests.twice.rows: there is no result at this input
 evidence: Evidence.guards
@@ -142,9 +138,8 @@ def same (query : Name) (ans : Term) (w? : Option Term) : CommandElabM String :=
   let two ← left `«#m166_confirm» (fun t => match w? with
     | some w => `(#m166_confirm $ans by $w as $t) | none => `(#m166_confirm $ans as $t)) query
   set s
-  let three ← match w? with
-    | some w => left `«#always» (fun t => `(#always $ans by $w as $t)) query
-    | none => pure two
+  let three ← left `«#m166_always» (fun t => match w? with
+    | some w => `(#m166_always $ans by $w as $t) | none => `(#m166_always $ans as $t)) query
   set s
   unless one == two && one == three do throwError "not the same:\n{one.1}\n{two.1}\n{three.1}"
   unless one.2.2.2 do throwError "something is left behind"

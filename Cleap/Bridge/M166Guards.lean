@@ -8,7 +8,7 @@ doc/TASK-LEAN-AFTER-1258.md M166; doc/reports/REPORT-M166.md. Step M150's packed
 * `gather`: the terms of a guard at their places, added up, without zeros. `gather_eq`: **it is today's row, packed**, for any terms: a position twice, out of order, terms that cancel, public positions.
 * `atomThin`, `thinRows`: an inequality gives one row and an equation two, as `atomCons` and `system` have them (`thinRows_eq`).
 * `checkRows`: step M150's packed check on such rows. `checkRows_eq`: **it is `check`**, with the same first wrong line and reason.
-* `#m166_confirm`: a private confirmation command with it. The evidence and the theorem are today's.
+* `#m166_confirm`, `#m166_always`: private confirmation commands with it, with step M159's rule and without. The evidence and the theorem are today's.
 
 **No rule, table or public command reads this module.**
 -/
@@ -270,5 +270,14 @@ syntax (name := m166Confirm) "#m166_confirm " term:max (&" by " term:max)? " as 
 @[command_elab m166Confirm]
 def elabM166Confirm : Command.CommandElab := fun stx =>
   atomically (runWith rowsCmd pickedRows ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId)
+
+def alwaysCmd : Name := .mkSimple "#m166_always"
+
+/-- `#m166_always ans [by w] as name`: the same without the rule. Every derivation is checked on rows without zeros, also a dense one. Experimental (step M166). -/
+syntax (name := m166Always) "#m166_always " term:max (&" by " term:max)? " as " ident : command
+
+@[command_elab m166Always]
+def elabM166Always : Command.CommandElab := fun stx =>
+  atomically (runWith alwaysCmd rowsCheck ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId)
 
 end Cleap.Bridge.M166Guards
