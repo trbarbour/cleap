@@ -4,7 +4,7 @@
     summary.py --pack DIR     packs the runs in DIR into the .tsv files beside this program
     summary.py                prints the tables from those
 
-Each line of first.tsv, held.tsv and short.tsv has a request, its number of lines, and `what=microseconds,…` for each thing measured."""
+Each line of first.tsv, held.tsv, again.tsv and short.tsv has a request, its number of lines, and `what=microseconds,…` for each thing measured."""
 import statistics
 import sys
 from pathlib import Path
@@ -17,7 +17,7 @@ Key = tuple[str, int]
 
 
 def pack(out: Path) -> None:
-    for name in ["first", "held", "short"]:
+    for name in ["first", "held", "again", "short"]:
         found: dict[tuple[str, str], dict[str, list[str]]] = {}
         for line in (out / f"{name}.txt").read_text(encoding="utf-8").splitlines():
             request, lines, what, _, us = line.split("\t")
@@ -108,11 +108,23 @@ def usual() -> None:
     print()
 
 
+def before() -> None:
+    """The run before the rule was repaired. It was stopped in the held-out set."""
+    print("## The first run, whose rule overlooked long lists\n\nThe whole command with parsing, ratio to `today`\n")
+    rows = []
+    for name in ["first-run-1.tsv", "held-run-1.tsv"]:
+        for k, t in read(name).items():
+            rows.append([k[0], f"{total(t, 'today'):,.0f}", *(f"{total(t, w) / total(t, 'today'):.2f}" for w in WAYS[1:])])
+    table(["Request", "today, ms", *WAYS[1:]], rows)
+
+
 def main() -> int:
     if len(sys.argv) > 1:
         pack(Path(sys.argv[2]))
     long("The first set", read("first.tsv"))
     long("Held out", read("held.tsv"))
+    long("Held out again, for the repaired rule", read("again.tsv"))
+    before()
     short(read("short.tsv"))
     memory()
     usual()

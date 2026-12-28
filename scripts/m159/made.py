@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Step M159: the long requests and the made ones, as lines for Runs.lean.
 
-    made.py first|held OUT
+    made.py first|held|again OUT
 
 The bakeries and the exams are step M121's, each with a derivation that has no line to spare: for a bakery one division a day and the sum, for the exams the one that `apps.py` writes.
 
-The others are made. Every guard says that a sum with coefficients of at least 0 is below zero. The first line takes guard 0, and each other line adds one more guard, so the last line is a contradiction. `first` and `held` have other seeds and other sizes.
+The others are made. Every guard says that a sum with coefficients of at least 0 is below zero. The first line takes guard 0, and each other line adds one more guard, so the last line is a contradiction. `first`, `held` and `again` have other seeds and other sizes.
 
 * `dense-N-S`: S of 100 numbers in each guard aren't zero, over N unknowns.
 * `fill-N-L`: each guard has its own N / L unknowns, so line i is full in the first i / L of its places."""
@@ -61,11 +61,12 @@ def exams(slots: int) -> str:
     return text(f"exams-{slots + 1}", apps.exams(slots), apps.exams_proof(slots))
 
 
-BAKERIES = {"first": [(10, 12, 1), (28, 12, 1), (56, 12, 1), (84, 20, 5)], "held": [(14, 12, 21), (45, 20, 22), (70, 12, 6), (91, 24, 7)]}
-SLOTS = {"first": [4, 6], "held": [5, 7]}
-WIDTHS = {"first": (8, 16, 32, 64), "held": (6, 12, 24, 48, 80)}
-SHARES = {"first": (5, 25, 50, 100), "held": (10, 35, 70, 100)}
-FILLS = {"first": [(16, 15), (32, 15), (64, 15), (64, 31)], "held": [(20, 19), (48, 15), (80, 19)]}
+BAKERIES = {"first": [(10, 12, 1), (28, 12, 1), (56, 12, 1), (84, 20, 5)], "held": [(14, 12, 21), (45, 20, 22), (70, 12, 6), (91, 24, 7)],
+            "again": [(20, 12, 31), (50, 20, 32), (63, 12, 33), (77, 24, 34)]}
+SLOTS = {"first": [4, 6], "held": [5, 7], "again": [3, 8]}
+WIDTHS = {"first": (8, 16, 32, 64), "held": (6, 12, 24, 48, 80), "again": (10, 20, 40, 72)}
+SHARES = {"first": (5, 25, 50, 100), "held": (10, 35, 70, 100), "again": (4, 15, 45, 90)}
+FILLS = {"first": [(16, 15), (32, 15), (64, 15), (64, 31)], "held": [(20, 19), (48, 15), (80, 19)], "again": [(24, 23), (40, 19), (72, 17)]}
 
 
 def main() -> None:

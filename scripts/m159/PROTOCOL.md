@@ -30,3 +30,12 @@ The limits are off, so that slow requests can be compared. Then once with Lean's
 
 **The trial**, on the first set and 99 short ones: the whole command by `packed` took 0.75 to 0.83 of the time on the bakeries from 28 days on, 0.79 to 0.81 on the exams, and 1.00 on the short ones. The dense ones took 1.06 to 1.24, and the ones that fill up 1.00 to 1.13. Sorted by the share of zeros in the lines, all with half or more were at most 1.00, and nearly all with less were slower. So the rule has one half.
 **Expected:** `picked` passes both thresholds, and has no loss of 100 ms that isn't scatter.
+
+## Added after the first counted run
+
+**What happened.** The first run was stopped in the held-out set, because `picked` did not pack the wide bakeries, against its own rule. Lean elaborates a list of more than about forty elements as parts bound by `let`, and the program that counts the numbers did not look into those. It counted none, and evidence without a written number is checked as today. The trial had not shown it: it measured `today` and `packed`, and the rule was worked out from the texts.
+
+**What changed.** The count looks into `let`. The rule itself, half of the numbers in the lines, is the same. The commands `today` and `packed` are the same. `Runs.lean` now compares the count with the text for each request, and stops at a difference.
+
+**What is run again.** The first and the held-out set, both in full. The held-out set is no longer unseen for `picked`, so there is a third set, `made.py again`, never run before this was written: bakeries of 20, 50, 63 and 77 days, 4 and 9 exams, 16 dense ones over 10 to 72 unknowns, 3 that fill up. Thresholds and expectations are the same, for all three sets. The short ones stand from the first run, if `Runs.lean` (mode `seen`) finds none that Lean cut into parts: for those the count is the same program as before.
+The times of the first run are kept in `first-run-1.tsv` and `held-run-1.tsv`, the last without the request during which it was stopped.

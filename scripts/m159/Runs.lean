@@ -17,7 +17,7 @@ open Lean Meta Elab Command
 open Cleap.Bridge
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M23Round M121Measure
-open Cleap.Bridge.M159Confirm (Part Check runWith packedCheck pickedCheck)
+open Cleap.Bridge.M159Confirm (written Part Check runWith packedCheck pickedCheck)
 open Cleap.Source (Ty Ctx)
 
 namespace M159Runs
@@ -171,8 +171,23 @@ def compare (h : IO.FS.Handle) (x : Asked) (what : String) (D : Derivation) (goo
       unless said == first do throwError "{x.name}, {what}, {way}: {said.messages} in place of {first.messages}"
       put h x s!"{what} {way}" run us
 
+/-- The evidence as the commands see it. -/
+def made (x : Asked) : CommandElabM Expr := do
+  let stx ← parse (text "#logic_neg_confirm" x.D)
+  liftTermElabM do instantiateMVars (← Term.withSynthesize <| Term.elabTermEnsuringType stx[2][1] (mkConst ``M19Cert.Evidence))
+
+/-- Whether Lean cut a long list into parts bound by `let`. -/
+def cut (x : Asked) : CommandElabM Bool := return ((← made x).find? (·.isLet)).isSome
+
+/-- The rule has to see every number of the evidence, whatever Lean makes of the text. -/
+def seen (x : Asked) : CommandElabM Unit := do
+  let w ← made x
+  let cs := x.D.lines.flatMap (·.says.1)
+  unless written w == (cs.length, cs.countP (· == 0)) do throwError "{x.name}: the rule sees {written w} numbers and noughts of {(cs.length, cs.countP (· == 0))}"
+
 def measure (h : IO.FS.Handle) (x : Asked) (short : Bool) : CommandElabM Unit := do
   let s ← get
+  seen x
   declare x
   compare h x "whole" x.D true 3
   for run in [0:3] do
@@ -224,6 +239,10 @@ elab "measured" : command => do
     let h ← IO.FS.Handle.mk (← env "M159_OUT") .write
     if mode == "all" then public_ h
     for x in xs do measure h x (mode == "short")
+  else if mode == "seen" then
+    for x in xs do seen x
+    let cuts ← xs.filterM cut
+    logInfo m!"the rule sees every number of {xs.size} derivations; Lean cut {cuts.size} of them into parts"
   else if mode == "usual" then
     let h ← IO.FS.Handle.mk (← env "M159_OUT") .write
     for x in xs do usual h x

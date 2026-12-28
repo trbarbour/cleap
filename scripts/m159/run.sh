@@ -8,15 +8,18 @@ options=(-Dbackward.match.sparseCases=false -DautoImplicit=false)
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here/../m121"
 lake build m121 KicsLean/Cleap.Bridge.M159Confirm KicsLean/Cleap.Bridge.M121Client KicsLean/Cleap.Bridge.M121Long > /dev/null
-for set in first held; do python3 -B "$here/made.py" $set "$out/$set.in"; done
+for set in first held again; do python3 -B "$here/made.py" $set "$out/$set.in"; done
 python3 -B "$here/../m141/short.py" "$out/every.in"
 awk 'NR % 3 == 0 && NR % 20 != 1' "$out/every.in" > "$out/short.in"
 turn() { M159_MODE=$1 M159_FILE="$out/$2.in" M159_OUT="$out/$3" lake env lean "${options[@]}" "$here/Runs.lean"; }
-turn short short short.txt
+turn seen short seen.txt
+[ -s "$out/short.txt" ] || turn short short short.txt
 turn all first first.txt
 turn all held held.txt
-cat "$out/first.in" "$out/held.in" > "$out/both.in"
-turn usual both usual.tsv
+turn all again again.txt
+cat "$out/first.in" "$out/held.in" "$out/again.in" > "$out/long.in"
+# These two measure no time, so they share the machine.
+turn usual long usual.tsv & usual=$!
 : > "$out/memory.tsv"
 for name in bakery-91 exams-8 dense-80-100; do
   for _ in 1 2 3; do
@@ -26,4 +29,5 @@ for name in bakery-91 exams-8 dense-80-100; do
     done
   done
 done
+wait "$usual"
 python3 -B "$here/summary.py" --pack "$out" > "$here/recorded.txt"

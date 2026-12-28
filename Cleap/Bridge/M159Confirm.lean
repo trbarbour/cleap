@@ -86,10 +86,12 @@ def isNought : Expr → Bool
   | .app (.const ``Int.ofNat _) (.lit (.natVal 0)) => true
   | _ => false
 
-/-- The numbers in the lists of integers that are written out in a term, and how many of them are 0. In evidence these are the coefficients of its lines. -/
+/-- The numbers in the lists of integers that are written out in a term, and how many of them are 0. In evidence these are the coefficients of its lines.
+Lean elaborates a long list as parts bound by `let`, so those are looked at too. Each part is used once. -/
 def written : Expr → Nat × Nat
   | .app (.app (.app (.const ``List.cons _) (.const ``Int _)) x) xs => let (all, noughts) := written xs; (all + 1, if isNought x then noughts + 1 else noughts)
   | .app f x => let (a, b) := (written f, written x); (a.1 + b.1, a.2 + b.2)
+  | .letE _ _ e body _ => let (a, b) := (written e, written body); (a.1 + b.1, a.2 + b.2)
   | .mdata _ e => written e
   | _ => (0, 0)
 
