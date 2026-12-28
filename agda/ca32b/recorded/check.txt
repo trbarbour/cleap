@@ -1,0 +1,26 @@
+calls of the search with a solver / calls of the ordinary search
+case | charge | reply | dispatched | variable program
+tiny: run 4, 4 short, 2 long | 0 | e, 2 pairs | 37 / 0 | 0 / 113
+tiny: run 4, 4 short, 2 long | 1 | e, 2 pairs | 43 / 0 | 0 / 113
+tiny: run 4, 4 short, 2 long | 2 | e, 1 pairs | 28 / 0 | 0 / 107
+tiny: run 4, 4 short, 2 long | 3 | e, 1 pairs | 0 / 107 | 0 / 107
+run 20, 10 short, 5 long | 0 | e, 2 pairs | 49 / 0 | 0 / 803
+run 20, 10 short, 5 long | 1 | e, 3 pairs | 84 / 0 | 0 / 817
+run 20, 10 short, 5 long | 2 | e, 3 pairs | 108 / 0 | 0 / 817
+run 20, 10 short, 5 long | 3 | e, 2 pairs | 0 / 810 | 0 / 810
+run 100, 100 short, 30 long | 0 | e, 31 pairs | 3731 / 0 | 0 / 158167
+run 100, 100 short, 30 long | 1 | e, 26 pairs | 4061 / 0 | 0 / 158051
+run 100, 100 short, 30 long | 2 | e, 21 pairs | 4047 / 0 | 0 / 157756
+run 100, 100 short, 30 long | 3 | e, 17 pairs | 0 / 157469 | 0 / 157469
+run 999, 120 short, 60 long, fuel 60 | 0 | c, 0 pairs | 1 / 0 | 0 / 111631
+run 999, 120 short, 60 long, fuel 60 | 1 | c, 0 pairs | 1 / 0 | 0 / 111631
+run 999, 120 short, 60 long, fuel 60 | 2 | c, 0 pairs | 1 / 0 | 0 / 111631
+run 999, 120 short, 60 long, fuel 60 | 3 | c, 0 pairs | 0 / 111631 | 0 / 111631
+
+compared: 110319 requests; 8 malformed requests refused
+charge | dispatched, fresh | dispatched, after decisions | cut | with pairs
+0 | 2100 | 8766 | 4330 | 2060
+1 | 2480 | 10352 | 5256 | 2020
+2 | 2860 | 11902 | 5892 | 2148
+3 | 3240 | 13208 | 6704 | 2060
+4 | 3620 | 15018 | 7648 | 2126
