@@ -1,0 +1,16 @@
+# Step M160 (doc/TASK-LEAN-AFTER-1201.md): replay after edits, outside the build. `run.sh` says how to use it.
+name = "M160Measure"
+defaultTargets = ["m160"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m160"
+root = "Measure"
