@@ -1,0 +1,687 @@
+round,request,engine,elapsed ms,allocated MB
+1,"32 blocks of 4 draws, 255 neighbours and row 0",k 15,30.931,74.279
+1,"32 blocks of 4 draws, 255 neighbours and row 0",i 0,45.622,230.194
+1,"32 blocks of 4 draws, 255 neighbours and row 0",i 15,25.794,73.801
+1,"32 blocks of 4 draws, 255 neighbours and row 0",i 9999,23.321,59.401
+1,"32 blocks of 4 draws, 255 neighbours and row 0",a 0,52.585,234.952
+1,"32 blocks of 4 draws, 255 neighbours and row 0",a 15,27.046,75.505
+1,"32 blocks of 4 draws, 255 neighbours and row 0",j 15 3,26.066,77.395
+1,"32 blocks of 4 draws, 255 neighbours and row 0",l 15 3,45.489,96.981
+1,"32 blocks of 4 draws, 256 far apart",b,58.972,111.811
+1,"32 blocks of 4 draws, 256 far apart",c 0,50.518,231.940
+1,"32 blocks of 4 draws, 256 far apart",c 15,46.416,122.354
+1,"32 blocks of 4 draws, 256 far apart",k 0,51.405,113.863
+1,"32 blocks of 4 draws, 256 far apart",k 15,52.714,112.562
+1,"32 blocks of 4 draws, 256 far apart",i 0,40.842,216.500
+1,"32 blocks of 4 draws, 256 far apart",i 15,36.595,107.992
+1,"32 blocks of 4 draws, 256 far apart",i 9999,54.894,98.099
+1,"32 blocks of 4 draws, 256 far apart",a 0,49.781,221.399
+1,"32 blocks of 4 draws, 256 far apart",a 15,36.628,108.699
+1,"32 blocks of 4 draws, 256 far apart",j 15 3,39.138,111.902
+1,"32 blocks of 4 draws, 256 far apart",l 15 3,57.778,131.298
+1,"32 blocks of 4 draws, 1 row 256 times",b,21.485,29.489
+1,"32 blocks of 4 draws, 1 row 256 times",c 15,24.402,41.345
+1,"32 blocks of 4 draws, 1 row 256 times",k 15,21.675,29.751
+1,"32 blocks of 4 draws, 1 row 256 times",i 15,15.508,27.538
+1,"32 blocks of 4 draws, 1 row 256 times",a 15,16.126,27.828
+1,"32 blocks of 4 draws, 2048 far apart",b,519.598,850.798
+1,"32 blocks of 4 draws, 2048 far apart",c 15,350.977,961.866
+1,"32 blocks of 4 draws, 2048 far apart",k 15,435.036,858.019
+1,"32 blocks of 4 draws, 2048 far apart",i 15,264.223,846.702
+1,"32 blocks of 4 draws, 2048 far apart",a 15,268.469,852.673
+1,"4 blocks of 62 draws, 255 neighbours and row 0",b,101.392,167.886
+1,"4 blocks of 62 draws, 255 neighbours and row 0",c 0,128.197,207.395
+1,"4 blocks of 62 draws, 255 neighbours and row 0",c 15,117.936,175.816
+1,"4 blocks of 62 draws, 255 neighbours and row 0",k 0,125.323,181.081
+1,"4 blocks of 62 draws, 255 neighbours and row 0",k 15,117.256,173.208
+1,"4 blocks of 62 draws, 255 neighbours and row 0",i 0,56.445,108.529
+1,"4 blocks of 62 draws, 255 neighbours and row 0",i 15,55.107,83.227
+1,"4 blocks of 62 draws, 255 neighbours and row 0",i 9999,54.912,80.332
+1,"4 blocks of 62 draws, 255 neighbours and row 0",a 0,97.388,198.382
+1,"4 blocks of 62 draws, 255 neighbours and row 0",a 15,66.304,104.374
+1,"4 blocks of 62 draws, 255 neighbours and row 0",j 15 3,93.570,331.460
+1,"4 blocks of 62 draws, 255 neighbours and row 0",l 15 3,200.766,515.358
+1,"4 blocks of 62 draws, 256 far apart",b,152.822,186.981
+1,"4 blocks of 62 draws, 256 far apart",c 0,134.792,205.368
+1,"4 blocks of 62 draws, 256 far apart",c 15,148.467,189.318
+1,"4 blocks of 62 draws, 256 far apart",k 0,136.813,188.881
+1,"4 blocks of 62 draws, 256 far apart",k 15,147.980,187.819
+1,"4 blocks of 62 draws, 256 far apart",i 0,56.155,106.501
+1,"4 blocks of 62 draws, 256 far apart",i 15,59.194,91.291
+1,"4 blocks of 62 draws, 256 far apart",i 9999,65.144,89.691
+1,"4 blocks of 62 draws, 256 far apart",a 0,97.926,196.354
+1,"4 blocks of 62 draws, 256 far apart",a 15,67.873,111.739
+1,"4 blocks of 62 draws, 256 far apart",j 15 3,97.891,339.471
+1,"4 blocks of 62 draws, 256 far apart",l 15 3,230.441,528.807
+1,"4 blocks of 62 draws, 1 row 256 times",b,85.804,122.345
+1,"4 blocks of 62 draws, 1 row 256 times",c 15,87.130,127.253
+1,"4 blocks of 62 draws, 1 row 256 times",k 15,86.091,123.316
+1,"4 blocks of 62 draws, 1 row 256 times",i 15,46.467,40.347
+1,"4 blocks of 62 draws, 1 row 256 times",a 15,48.366,45.694
+1,"4 blocks of 62 draws, 2048 far apart",b,1267.089,1478.169
+1,"4 blocks of 62 draws, 2048 far apart",c 15,1174.213,1506.497
+1,"4 blocks of 62 draws, 2048 far apart",k 15,1209.988,1489.882
+1,"4 blocks of 62 draws, 2048 far apart",i 15,439.756,712.527
+1,"4 blocks of 62 draws, 2048 far apart",a 15,527.207,885.276
+1,"512 blocks of 4 draws, 255 neighbours and row 0",b,95.866,184.670
+1,"512 blocks of 4 draws, 255 neighbours and row 0",c 0,1179.637,2742.138
+1,"512 blocks of 4 draws, 255 neighbours and row 0",c 15,207.439,384.446
+1,"512 blocks of 4 draws, 255 neighbours and row 0",k 0,95.363,187.917
+1,"512 blocks of 4 draws, 255 neighbours and row 0",k 15,96.085,185.525
+1,"512 blocks of 4 draws, 255 neighbours and row 0",i 0,1283.513,2717.934
+1,"512 blocks of 4 draws, 255 neighbours and row 0",i 15,187.847,361.038
+1,"512 blocks of 4 draws, 255 neighbours and row 0",i 9999,83.449,161.831
+1,"512 blocks of 4 draws, 255 neighbours and row 0",a 0,1296.837,2725.035
+1,"512 blocks of 4 draws, 255 neighbours and row 0",a 15,189.642,364.274
+1,"512 blocks of 4 draws, 255 neighbours and row 0",j 15 3,187.822,364.951
+1,"512 blocks of 4 draws, 255 neighbours and row 0",l 15 3,234.136,397.181
+1,"512 blocks of 4 draws, 256 far apart",b,540.281,691.490
+1,"512 blocks of 4 draws, 256 far apart",c 0,1159.527,2546.276
+1,"512 blocks of 4 draws, 256 far apart",c 15,590.943,844.174
+1,"512 blocks of 4 draws, 256 far apart",k 0,465.723,694.162
+1,"512 blocks of 4 draws, 256 far apart",k 15,560.987,692.288
+1,"512 blocks of 4 draws, 256 far apart",i 0,1157.918,2520.465
+1,"512 blocks of 4 draws, 256 far apart",i 15,515.499,820.016
+1,"512 blocks of 4 draws, 256 far apart",i 9999,567.650,668.027
+1,"512 blocks of 4 draws, 256 far apart",a 0,1174.794,2529.173
+1,"512 blocks of 4 draws, 256 far apart",a 15,524.605,820.967
+1,"512 blocks of 4 draws, 256 far apart",j 15 3,528.965,824.246
+1,"512 blocks of 4 draws, 256 far apart",l 15 3,571.116,857.283
+1,"512 blocks of 4 draws, 1 row 256 times",b,86.004,134.237
+1,"512 blocks of 4 draws, 1 row 256 times",c 15,152.155,274.738
+1,"512 blocks of 4 draws, 1 row 256 times",k 15,79.915,134.535
+1,"512 blocks of 4 draws, 1 row 256 times",i 15,136.322,251.143
+1,"512 blocks of 4 draws, 1 row 256 times",a 15,138.433,251.657
+1,start and stop,-,0.530,0.064
+1,"32 blocks of 4 draws, 255 neighbours and row 0",b,31.826,73.109
+1,"32 blocks of 4 draws, 255 neighbours and row 0",c 0,55.710,245.493
+1,"32 blocks of 4 draws, 255 neighbours and row 0",c 15,36.322,88.392
+1,"32 blocks of 4 draws, 255 neighbours and row 0",k 0,30.559,76.582
+2,"32 blocks of 4 draws, 255 neighbours and row 0",a 15,28.850,75.505
+2,"32 blocks of 4 draws, 255 neighbours and row 0",j 15 3,28.731,77.395
+2,"32 blocks of 4 draws, 255 neighbours and row 0",l 15 3,47.444,96.981
+2,"32 blocks of 4 draws, 256 far apart",b,62.805,111.811
+2,"32 blocks of 4 draws, 256 far apart",c 0,53.293,231.940
+2,"32 blocks of 4 draws, 256 far apart",c 15,48.144,122.354
+2,"32 blocks of 4 draws, 256 far apart",k 0,52.030,113.863
+2,"32 blocks of 4 draws, 256 far apart",k 15,54.111,112.562
+2,"32 blocks of 4 draws, 256 far apart",i 0,42.584,216.500
+2,"32 blocks of 4 draws, 256 far apart",i 15,38.874,107.992
+2,"32 blocks of 4 draws, 256 far apart",i 9999,58.698,98.099
+2,"32 blocks of 4 draws, 256 far apart",a 0,51.508,221.399
+2,"32 blocks of 4 draws, 256 far apart",a 15,41.031,108.699
+2,"32 blocks of 4 draws, 256 far apart",j 15 3,41.562,111.902
+2,"32 blocks of 4 draws, 256 far apart",l 15 3,62.128,131.298
+2,"32 blocks of 4 draws, 1 row 256 times",b,23.798,29.489
+2,"32 blocks of 4 draws, 1 row 256 times",c 15,25.823,41.345
+2,"32 blocks of 4 draws, 1 row 256 times",k 15,23.027,29.751
+2,"32 blocks of 4 draws, 1 row 256 times",i 15,16.127,27.538
+2,"32 blocks of 4 draws, 1 row 256 times",a 15,17.194,27.828
+2,"32 blocks of 4 draws, 2048 far apart",b,544.587,850.798
+2,"32 blocks of 4 draws, 2048 far apart",c 15,365.260,961.866
+2,"32 blocks of 4 draws, 2048 far apart",k 15,443.158,858.019
+2,"32 blocks of 4 draws, 2048 far apart",i 15,277.651,846.702
+2,"32 blocks of 4 draws, 2048 far apart",a 15,286.006,852.673
+2,"4 blocks of 62 draws, 255 neighbours and row 0",b,110.367,167.886
+2,"4 blocks of 62 draws, 255 neighbours and row 0",c 0,136.812,207.395
+2,"4 blocks of 62 draws, 255 neighbours and row 0",c 15,124.832,175.816
+2,"4 blocks of 62 draws, 255 neighbours and row 0",k 0,147.438,181.081
+2,"4 blocks of 62 draws, 255 neighbours and row 0",k 15,124.373,173.208
+2,"4 blocks of 62 draws, 255 neighbours and row 0",i 0,59.543,108.529
+2,"4 blocks of 62 draws, 255 neighbours and row 0",i 15,57.482,83.227
+2,"4 blocks of 62 draws, 255 neighbours and row 0",i 9999,58.953,80.332
+2,"4 blocks of 62 draws, 255 neighbours and row 0",a 0,102.807,198.382
+2,"4 blocks of 62 draws, 255 neighbours and row 0",a 15,70.129,104.374
+2,"4 blocks of 62 draws, 255 neighbours and row 0",j 15 3,99.381,331.460
+2,"4 blocks of 62 draws, 255 neighbours and row 0",l 15 3,210.168,515.358
+2,"4 blocks of 62 draws, 256 far apart",b,164.937,186.981
+2,"4 blocks of 62 draws, 256 far apart",c 0,138.174,205.368
+2,"4 blocks of 62 draws, 256 far apart",c 15,150.563,189.318
+2,"4 blocks of 62 draws, 256 far apart",k 0,142.504,188.881
+2,"4 blocks of 62 draws, 256 far apart",k 15,158.070,187.819
+2,"4 blocks of 62 draws, 256 far apart",i 0,59.501,106.501
+2,"4 blocks of 62 draws, 256 far apart",i 15,62.336,91.291
+2,"4 blocks of 62 draws, 256 far apart",i 9999,68.742,89.691
+2,"4 blocks of 62 draws, 256 far apart",a 0,103.277,196.354
+2,"4 blocks of 62 draws, 256 far apart",a 15,72.671,111.739
+2,"4 blocks of 62 draws, 256 far apart",j 15 3,104.644,339.471
+2,"4 blocks of 62 draws, 256 far apart",l 15 3,239.399,528.807
+2,"4 blocks of 62 draws, 1 row 256 times",b,90.571,122.345
+2,"4 blocks of 62 draws, 1 row 256 times",c 15,91.825,127.253
+2,"4 blocks of 62 draws, 1 row 256 times",k 15,89.127,123.316
+2,"4 blocks of 62 draws, 1 row 256 times",i 15,47.066,40.347
+2,"4 blocks of 62 draws, 1 row 256 times",a 15,51.664,45.694
+2,"4 blocks of 62 draws, 2048 far apart",b,1310.920,1478.169
+2,"4 blocks of 62 draws, 2048 far apart",c 15,1177.718,1506.497
+2,"4 blocks of 62 draws, 2048 far apart",k 15,1234.935,1489.882
+2,"4 blocks of 62 draws, 2048 far apart",i 15,461.322,712.527
+2,"4 blocks of 62 draws, 2048 far apart",a 15,537.170,885.276
+2,"512 blocks of 4 draws, 255 neighbours and row 0",b,95.035,184.670
+2,"512 blocks of 4 draws, 255 neighbours and row 0",c 0,1298.464,2742.138
+2,"512 blocks of 4 draws, 255 neighbours and row 0",c 15,225.818,384.446
+2,"512 blocks of 4 draws, 255 neighbours and row 0",k 0,98.986,187.917
+2,"512 blocks of 4 draws, 255 neighbours and row 0",k 15,100.012,185.525
+2,"512 blocks of 4 draws, 255 neighbours and row 0",i 0,1517.968,2717.934
+2,"512 blocks of 4 draws, 255 neighbours and row 0",i 15,196.932,361.038
+2,"512 blocks of 4 draws, 255 neighbours and row 0",i 9999,87.173,161.831
+2,"512 blocks of 4 draws, 255 neighbours and row 0",a 0,1353.186,2725.035
+2,"512 blocks of 4 draws, 255 neighbours and row 0",a 15,203.345,364.274
+2,"512 blocks of 4 draws, 255 neighbours and row 0",j 15 3,216.274,364.951
+2,"512 blocks of 4 draws, 255 neighbours and row 0",l 15 3,250.216,397.181
+2,"512 blocks of 4 draws, 256 far apart",b,553.307,691.490
+2,"512 blocks of 4 draws, 256 far apart",c 0,1152.996,2546.276
+2,"512 blocks of 4 draws, 256 far apart",c 15,606.820,844.174
+2,"512 blocks of 4 draws, 256 far apart",k 0,549.785,694.162
+2,"512 blocks of 4 draws, 256 far apart",k 15,491.057,692.288
+2,"512 blocks of 4 draws, 256 far apart",i 0,1208.136,2520.465
+2,"512 blocks of 4 draws, 256 far apart",i 15,534.420,820.016
+2,"512 blocks of 4 draws, 256 far apart",i 9999,560.379,668.027
+2,"512 blocks of 4 draws, 256 far apart",a 0,1168.493,2529.173
+2,"512 blocks of 4 draws, 256 far apart",a 15,535.497,820.967
+2,"512 blocks of 4 draws, 256 far apart",j 15 3,565.261,824.246
+2,"512 blocks of 4 draws, 256 far apart",l 15 3,609.224,857.283
+2,"512 blocks of 4 draws, 1 row 256 times",b,85.201,134.237
+2,"512 blocks of 4 draws, 1 row 256 times",c 15,160.797,274.738
+2,"512 blocks of 4 draws, 1 row 256 times",k 15,83.099,134.535
+2,"512 blocks of 4 draws, 1 row 256 times",i 15,146.837,251.143
+2,"512 blocks of 4 draws, 1 row 256 times",a 15,148.617,251.657
+2,start and stop,-,0.574,0.064
+2,"32 blocks of 4 draws, 255 neighbours and row 0",b,32.576,73.109
+2,"32 blocks of 4 draws, 255 neighbours and row 0",c 0,55.109,245.493
+2,"32 blocks of 4 draws, 255 neighbours and row 0",c 15,35.528,88.392
+2,"32 blocks of 4 draws, 255 neighbours and row 0",k 0,30.116,76.582
+2,"32 blocks of 4 draws, 255 neighbours and row 0",k 15,30.920,74.279
+2,"32 blocks of 4 draws, 255 neighbours and row 0",i 0,47.257,230.194
+2,"32 blocks of 4 draws, 255 neighbours and row 0",i 15,26.392,73.801
+2,"32 blocks of 4 draws, 255 neighbours and row 0",i 9999,24.669,59.401
+2,"32 blocks of 4 draws, 255 neighbours and row 0",a 0,56.043,234.952
+3,"32 blocks of 4 draws, 256 far apart",c 15,48.029,122.354
+3,"32 blocks of 4 draws, 256 far apart",k 0,54.527,113.863
+3,"32 blocks of 4 draws, 256 far apart",k 15,56.202,112.562
+3,"32 blocks of 4 draws, 256 far apart",i 0,44.462,216.500
+3,"32 blocks of 4 draws, 256 far apart",i 15,39.963,107.992
+3,"32 blocks of 4 draws, 256 far apart",i 9999,63.212,98.099
+3,"32 blocks of 4 draws, 256 far apart",a 0,51.476,221.399
+3,"32 blocks of 4 draws, 256 far apart",a 15,40.171,108.699
+3,"32 blocks of 4 draws, 256 far apart",j 15 3,41.276,111.902
+3,"32 blocks of 4 draws, 256 far apart",l 15 3,61.128,131.298
+3,"32 blocks of 4 draws, 1 row 256 times",b,23.073,29.489
+3,"32 blocks of 4 draws, 1 row 256 times",c 15,24.979,41.345
+3,"32 blocks of 4 draws, 1 row 256 times",k 15,21.690,29.751
+3,"32 blocks of 4 draws, 1 row 256 times",i 15,16.629,27.538
+3,"32 blocks of 4 draws, 1 row 256 times",a 15,16.768,27.828
+3,"32 blocks of 4 draws, 2048 far apart",b,546.477,850.798
+3,"32 blocks of 4 draws, 2048 far apart",c 15,368.004,961.866
+3,"32 blocks of 4 draws, 2048 far apart",k 15,451.084,858.019
+3,"32 blocks of 4 draws, 2048 far apart",i 15,283.670,846.702
+3,"32 blocks of 4 draws, 2048 far apart",a 15,282.811,852.673
+3,"4 blocks of 62 draws, 255 neighbours and row 0",b,109.917,167.886
+3,"4 blocks of 62 draws, 255 neighbours and row 0",c 0,133.472,207.395
+3,"4 blocks of 62 draws, 255 neighbours and row 0",c 15,122.660,175.816
+3,"4 blocks of 62 draws, 255 neighbours and row 0",k 0,133.393,181.081
+3,"4 blocks of 62 draws, 255 neighbours and row 0",k 15,122.743,173.208
+3,"4 blocks of 62 draws, 255 neighbours and row 0",i 0,59.618,108.529
+3,"4 blocks of 62 draws, 255 neighbours and row 0",i 15,57.911,83.227
+3,"4 blocks of 62 draws, 255 neighbours and row 0",i 9999,59.359,80.332
+3,"4 blocks of 62 draws, 255 neighbours and row 0",a 0,103.176,198.382
+3,"4 blocks of 62 draws, 255 neighbours and row 0",a 15,72.368,104.374
+3,"4 blocks of 62 draws, 255 neighbours and row 0",j 15 3,98.312,331.460
+3,"4 blocks of 62 draws, 255 neighbours and row 0",l 15 3,208.978,515.358
+3,"4 blocks of 62 draws, 256 far apart",b,162.545,186.981
+3,"4 blocks of 62 draws, 256 far apart",c 0,135.272,205.368
+3,"4 blocks of 62 draws, 256 far apart",c 15,150.799,189.318
+3,"4 blocks of 62 draws, 256 far apart",k 0,142.061,188.881
+3,"4 blocks of 62 draws, 256 far apart",k 15,154.105,187.819
+3,"4 blocks of 62 draws, 256 far apart",i 0,59.193,106.501
+3,"4 blocks of 62 draws, 256 far apart",i 15,61.026,91.291
+3,"4 blocks of 62 draws, 256 far apart",i 9999,74.316,89.691
+3,"4 blocks of 62 draws, 256 far apart",a 0,100.526,196.354
+3,"4 blocks of 62 draws, 256 far apart",a 15,70.531,111.739
+3,"4 blocks of 62 draws, 256 far apart",j 15 3,102.234,339.471
+3,"4 blocks of 62 draws, 256 far apart",l 15 3,238.486,528.807
+3,"4 blocks of 62 draws, 1 row 256 times",b,89.787,122.345
+3,"4 blocks of 62 draws, 1 row 256 times",c 15,91.277,127.253
+3,"4 blocks of 62 draws, 1 row 256 times",k 15,90.414,123.316
+3,"4 blocks of 62 draws, 1 row 256 times",i 15,49.552,40.347
+3,"4 blocks of 62 draws, 1 row 256 times",a 15,50.873,45.694
+3,"4 blocks of 62 draws, 2048 far apart",b,1307.258,1478.169
+3,"4 blocks of 62 draws, 2048 far apart",c 15,1147.570,1506.497
+3,"4 blocks of 62 draws, 2048 far apart",k 15,1195.598,1489.882
+3,"4 blocks of 62 draws, 2048 far apart",i 15,444.656,712.527
+3,"4 blocks of 62 draws, 2048 far apart",a 15,539.309,885.276
+3,"512 blocks of 4 draws, 255 neighbours and row 0",b,97.708,184.670
+3,"512 blocks of 4 draws, 255 neighbours and row 0",c 0,1299.377,2742.138
+3,"512 blocks of 4 draws, 255 neighbours and row 0",c 15,216.289,384.446
+3,"512 blocks of 4 draws, 255 neighbours and row 0",k 0,99.833,187.917
+3,"512 blocks of 4 draws, 255 neighbours and row 0",k 15,100.283,185.525
+3,"512 blocks of 4 draws, 255 neighbours and row 0",i 0,1297.550,2717.934
+3,"512 blocks of 4 draws, 255 neighbours and row 0",i 15,195.712,361.038
+3,"512 blocks of 4 draws, 255 neighbours and row 0",i 9999,86.997,161.831
+3,"512 blocks of 4 draws, 255 neighbours and row 0",a 0,1218.625,2725.035
+3,"512 blocks of 4 draws, 255 neighbours and row 0",a 15,194.237,364.274
+3,"512 blocks of 4 draws, 255 neighbours and row 0",j 15 3,193.869,364.951
+3,"512 blocks of 4 draws, 255 neighbours and row 0",l 15 3,234.399,397.181
+3,"512 blocks of 4 draws, 256 far apart",b,550.807,691.490
+3,"512 blocks of 4 draws, 256 far apart",c 0,1144.942,2546.276
+3,"512 blocks of 4 draws, 256 far apart",c 15,558.029,844.174
+3,"512 blocks of 4 draws, 256 far apart",k 0,530.849,694.162
+3,"512 blocks of 4 draws, 256 far apart",k 15,575.647,692.288
+3,"512 blocks of 4 draws, 256 far apart",i 0,1623.534,2520.465
+3,"512 blocks of 4 draws, 256 far apart",i 15,531.864,820.016
+3,"512 blocks of 4 draws, 256 far apart",i 9999,557.654,668.027
+3,"512 blocks of 4 draws, 256 far apart",a 0,1168.971,2529.173
+3,"512 blocks of 4 draws, 256 far apart",a 15,520.497,820.967
+3,"512 blocks of 4 draws, 256 far apart",j 15 3,534.441,824.246
+3,"512 blocks of 4 draws, 256 far apart",l 15 3,584.416,857.283
+3,"512 blocks of 4 draws, 1 row 256 times",b,84.025,134.237
+3,"512 blocks of 4 draws, 1 row 256 times",c 15,150.879,274.738
+3,"512 blocks of 4 draws, 1 row 256 times",k 15,80.248,134.535
+3,"512 blocks of 4 draws, 1 row 256 times",i 15,136.645,251.143
+3,"512 blocks of 4 draws, 1 row 256 times",a 15,142.890,251.657
+3,start and stop,-,0.801,0.064
+3,"32 blocks of 4 draws, 255 neighbours and row 0",b,32.681,73.109
+3,"32 blocks of 4 draws, 255 neighbours and row 0",c 0,55.320,245.493
+3,"32 blocks of 4 draws, 255 neighbours and row 0",c 15,35.950,88.392
+3,"32 blocks of 4 draws, 255 neighbours and row 0",k 0,30.543,76.582
+3,"32 blocks of 4 draws, 255 neighbours and row 0",k 15,30.988,74.279
+3,"32 blocks of 4 draws, 255 neighbours and row 0",i 0,46.328,230.194
+3,"32 blocks of 4 draws, 255 neighbours and row 0",i 15,26.096,73.801
+3,"32 blocks of 4 draws, 255 neighbours and row 0",i 9999,24.242,59.401
+3,"32 blocks of 4 draws, 255 neighbours and row 0",a 0,55.122,234.952
+3,"32 blocks of 4 draws, 255 neighbours and row 0",a 15,28.491,75.505
+3,"32 blocks of 4 draws, 255 neighbours and row 0",j 15 3,28.572,77.395
+3,"32 blocks of 4 draws, 255 neighbours and row 0",l 15 3,47.327,96.981
+3,"32 blocks of 4 draws, 256 far apart",b,60.891,111.811
+3,"32 blocks of 4 draws, 256 far apart",c 0,53.157,231.940
+4,"32 blocks of 4 draws, 256 far apart",i 9999,60.206,98.099
+4,"32 blocks of 4 draws, 256 far apart",a 0,52.266,221.399
+4,"32 blocks of 4 draws, 256 far apart",a 15,40.307,108.699
+4,"32 blocks of 4 draws, 256 far apart",j 15 3,41.236,111.902
+4,"32 blocks of 4 draws, 256 far apart",l 15 3,60.713,131.298
+4,"32 blocks of 4 draws, 1 row 256 times",b,23.526,29.489
+4,"32 blocks of 4 draws, 1 row 256 times",c 15,25.519,41.345
+4,"32 blocks of 4 draws, 1 row 256 times",k 15,22.033,29.751
+4,"32 blocks of 4 draws, 1 row 256 times",i 15,17.014,27.538
+4,"32 blocks of 4 draws, 1 row 256 times",a 15,17.124,27.828
+4,"32 blocks of 4 draws, 2048 far apart",b,548.677,850.798
+4,"32 blocks of 4 draws, 2048 far apart",c 15,357.656,961.866
+4,"32 blocks of 4 draws, 2048 far apart",k 15,445.375,858.019
+4,"32 blocks of 4 draws, 2048 far apart",i 15,280.363,846.702
+4,"32 blocks of 4 draws, 2048 far apart",a 15,283.630,852.673
+4,"4 blocks of 62 draws, 255 neighbours and row 0",b,109.280,167.886
+4,"4 blocks of 62 draws, 255 neighbours and row 0",c 0,135.648,207.395
+4,"4 blocks of 62 draws, 255 neighbours and row 0",c 15,126.528,175.816
+4,"4 blocks of 62 draws, 255 neighbours and row 0",k 0,133.559,181.081
+4,"4 blocks of 62 draws, 255 neighbours and row 0",k 15,123.627,173.208
+4,"4 blocks of 62 draws, 255 neighbours and row 0",i 0,58.790,108.529
+4,"4 blocks of 62 draws, 255 neighbours and row 0",i 15,58.414,83.227
+4,"4 blocks of 62 draws, 255 neighbours and row 0",i 9999,58.109,80.332
+4,"4 blocks of 62 draws, 255 neighbours and row 0",a 0,102.430,198.382
+4,"4 blocks of 62 draws, 255 neighbours and row 0",a 15,69.617,104.374
+4,"4 blocks of 62 draws, 255 neighbours and row 0",j 15 3,98.580,331.460
+4,"4 blocks of 62 draws, 255 neighbours and row 0",l 15 3,213.576,515.358
+4,"4 blocks of 62 draws, 256 far apart",b,160.810,186.981
+4,"4 blocks of 62 draws, 256 far apart",c 0,136.423,205.368
+4,"4 blocks of 62 draws, 256 far apart",c 15,149.333,189.318
+4,"4 blocks of 62 draws, 256 far apart",k 0,141.718,188.881
+4,"4 blocks of 62 draws, 256 far apart",k 15,154.766,187.819
+4,"4 blocks of 62 draws, 256 far apart",i 0,57.789,106.501
+4,"4 blocks of 62 draws, 256 far apart",i 15,60.241,91.291
+4,"4 blocks of 62 draws, 256 far apart",i 9999,68.240,89.691
+4,"4 blocks of 62 draws, 256 far apart",a 0,102.016,196.354
+4,"4 blocks of 62 draws, 256 far apart",a 15,71.690,111.739
+4,"4 blocks of 62 draws, 256 far apart",j 15 3,102.178,339.471
+4,"4 blocks of 62 draws, 256 far apart",l 15 3,237.443,528.807
+4,"4 blocks of 62 draws, 1 row 256 times",b,89.225,122.345
+4,"4 blocks of 62 draws, 1 row 256 times",c 15,90.195,127.253
+4,"4 blocks of 62 draws, 1 row 256 times",k 15,89.189,123.316
+4,"4 blocks of 62 draws, 1 row 256 times",i 15,49.003,40.347
+4,"4 blocks of 62 draws, 1 row 256 times",a 15,51.299,45.694
+4,"4 blocks of 62 draws, 2048 far apart",b,1288.601,1478.169
+4,"4 blocks of 62 draws, 2048 far apart",c 15,1159.555,1506.497
+4,"4 blocks of 62 draws, 2048 far apart",k 15,1212.371,1489.882
+4,"4 blocks of 62 draws, 2048 far apart",i 15,444.129,712.527
+4,"4 blocks of 62 draws, 2048 far apart",a 15,535.315,885.276
+4,"512 blocks of 4 draws, 255 neighbours and row 0",b,97.141,184.670
+4,"512 blocks of 4 draws, 255 neighbours and row 0",c 0,1274.884,2742.138
+4,"512 blocks of 4 draws, 255 neighbours and row 0",c 15,216.943,384.446
+4,"512 blocks of 4 draws, 255 neighbours and row 0",k 0,94.516,187.917
+4,"512 blocks of 4 draws, 255 neighbours and row 0",k 15,98.035,185.525
+4,"512 blocks of 4 draws, 255 neighbours and row 0",i 0,1320.195,2717.934
+4,"512 blocks of 4 draws, 255 neighbours and row 0",i 15,192.719,361.038
+4,"512 blocks of 4 draws, 255 neighbours and row 0",i 9999,85.328,161.831
+4,"512 blocks of 4 draws, 255 neighbours and row 0",a 0,1262.124,2725.035
+4,"512 blocks of 4 draws, 255 neighbours and row 0",a 15,199.565,364.274
+4,"512 blocks of 4 draws, 255 neighbours and row 0",j 15 3,199.011,364.951
+4,"512 blocks of 4 draws, 255 neighbours and row 0",l 15 3,236.425,397.181
+4,"512 blocks of 4 draws, 256 far apart",b,551.897,691.490
+4,"512 blocks of 4 draws, 256 far apart",c 0,1124.121,2546.276
+4,"512 blocks of 4 draws, 256 far apart",c 15,551.647,844.174
+4,"512 blocks of 4 draws, 256 far apart",k 0,520.809,694.162
+4,"512 blocks of 4 draws, 256 far apart",k 15,551.416,692.288
+4,"512 blocks of 4 draws, 256 far apart",i 0,1103.096,2520.465
+4,"512 blocks of 4 draws, 256 far apart",i 15,531.638,820.016
+4,"512 blocks of 4 draws, 256 far apart",i 9999,554.839,668.027
+4,"512 blocks of 4 draws, 256 far apart",a 0,1138.994,2529.173
+4,"512 blocks of 4 draws, 256 far apart",a 15,525.608,820.967
+4,"512 blocks of 4 draws, 256 far apart",j 15 3,536.976,824.246
+4,"512 blocks of 4 draws, 256 far apart",l 15 3,587.244,857.283
+4,"512 blocks of 4 draws, 1 row 256 times",b,84.590,134.237
+4,"512 blocks of 4 draws, 1 row 256 times",c 15,157.029,274.738
+4,"512 blocks of 4 draws, 1 row 256 times",k 15,82.213,134.535
+4,"512 blocks of 4 draws, 1 row 256 times",i 15,142.034,251.143
+4,"512 blocks of 4 draws, 1 row 256 times",a 15,146.986,251.657
+4,start and stop,-,0.494,0.064
+4,"32 blocks of 4 draws, 255 neighbours and row 0",b,33.142,73.109
+4,"32 blocks of 4 draws, 255 neighbours and row 0",c 0,55.906,245.493
+4,"32 blocks of 4 draws, 255 neighbours and row 0",c 15,36.131,88.392
+4,"32 blocks of 4 draws, 255 neighbours and row 0",k 0,30.735,76.582
+4,"32 blocks of 4 draws, 255 neighbours and row 0",k 15,31.511,74.279
+4,"32 blocks of 4 draws, 255 neighbours and row 0",i 0,46.243,230.194
+4,"32 blocks of 4 draws, 255 neighbours and row 0",i 15,26.174,73.801
+4,"32 blocks of 4 draws, 255 neighbours and row 0",i 9999,23.859,59.401
+4,"32 blocks of 4 draws, 255 neighbours and row 0",a 0,54.860,234.952
+4,"32 blocks of 4 draws, 255 neighbours and row 0",a 15,28.557,75.505
+4,"32 blocks of 4 draws, 255 neighbours and row 0",j 15 3,28.693,77.395
+4,"32 blocks of 4 draws, 255 neighbours and row 0",l 15 3,47.021,96.981
+4,"32 blocks of 4 draws, 256 far apart",b,59.791,111.811
+4,"32 blocks of 4 draws, 256 far apart",c 0,51.706,231.940
+4,"32 blocks of 4 draws, 256 far apart",c 15,47.552,122.354
+4,"32 blocks of 4 draws, 256 far apart",k 0,53.084,113.863
+4,"32 blocks of 4 draws, 256 far apart",k 15,56.151,112.562
+4,"32 blocks of 4 draws, 256 far apart",i 0,43.523,216.500
+4,"32 blocks of 4 draws, 256 far apart",i 15,39.634,107.992
+5,"32 blocks of 4 draws, 1 row 256 times",b,23.494,29.489
+5,"32 blocks of 4 draws, 1 row 256 times",c 15,25.351,41.345
+5,"32 blocks of 4 draws, 1 row 256 times",k 15,23.182,29.751
+5,"32 blocks of 4 draws, 1 row 256 times",i 15,17.007,27.538
+5,"32 blocks of 4 draws, 1 row 256 times",a 15,17.141,27.828
+5,"32 blocks of 4 draws, 2048 far apart",b,543.134,850.798
+5,"32 blocks of 4 draws, 2048 far apart",c 15,362.091,961.866
+5,"32 blocks of 4 draws, 2048 far apart",k 15,452.770,858.019
+5,"32 blocks of 4 draws, 2048 far apart",i 15,278.831,846.702
+5,"32 blocks of 4 draws, 2048 far apart",a 15,283.217,852.673
+5,"4 blocks of 62 draws, 255 neighbours and row 0",b,107.790,167.886
+5,"4 blocks of 62 draws, 255 neighbours and row 0",c 0,134.600,207.395
+5,"4 blocks of 62 draws, 255 neighbours and row 0",c 15,123.045,175.816
+5,"4 blocks of 62 draws, 255 neighbours and row 0",k 0,130.221,181.081
+5,"4 blocks of 62 draws, 255 neighbours and row 0",k 15,123.088,173.208
+5,"4 blocks of 62 draws, 255 neighbours and row 0",i 0,59.182,108.529
+5,"4 blocks of 62 draws, 255 neighbours and row 0",i 15,57.836,83.227
+5,"4 blocks of 62 draws, 255 neighbours and row 0",i 9999,57.790,80.332
+5,"4 blocks of 62 draws, 255 neighbours and row 0",a 0,103.384,198.382
+5,"4 blocks of 62 draws, 255 neighbours and row 0",a 15,69.616,104.374
+5,"4 blocks of 62 draws, 255 neighbours and row 0",j 15 3,97.697,331.460
+5,"4 blocks of 62 draws, 255 neighbours and row 0",l 15 3,210.070,515.358
+5,"4 blocks of 62 draws, 256 far apart",b,161.770,186.981
+5,"4 blocks of 62 draws, 256 far apart",c 0,135.892,205.368
+5,"4 blocks of 62 draws, 256 far apart",c 15,149.097,189.318
+5,"4 blocks of 62 draws, 256 far apart",k 0,140.788,188.881
+5,"4 blocks of 62 draws, 256 far apart",k 15,153.872,187.819
+5,"4 blocks of 62 draws, 256 far apart",i 0,58.451,106.501
+5,"4 blocks of 62 draws, 256 far apart",i 15,61.431,91.291
+5,"4 blocks of 62 draws, 256 far apart",i 9999,67.914,89.691
+5,"4 blocks of 62 draws, 256 far apart",a 0,102.323,196.354
+5,"4 blocks of 62 draws, 256 far apart",a 15,73.420,111.739
+5,"4 blocks of 62 draws, 256 far apart",j 15 3,104.235,339.471
+5,"4 blocks of 62 draws, 256 far apart",l 15 3,238.734,528.807
+5,"4 blocks of 62 draws, 1 row 256 times",b,89.404,122.345
+5,"4 blocks of 62 draws, 1 row 256 times",c 15,91.050,127.253
+5,"4 blocks of 62 draws, 1 row 256 times",k 15,90.526,123.316
+5,"4 blocks of 62 draws, 1 row 256 times",i 15,49.155,40.347
+5,"4 blocks of 62 draws, 1 row 256 times",a 15,51.072,45.694
+5,"4 blocks of 62 draws, 2048 far apart",b,1301.832,1478.169
+5,"4 blocks of 62 draws, 2048 far apart",c 15,1156.279,1506.497
+5,"4 blocks of 62 draws, 2048 far apart",k 15,1225.636,1489.882
+5,"4 blocks of 62 draws, 2048 far apart",i 15,460.079,712.527
+5,"4 blocks of 62 draws, 2048 far apart",a 15,542.280,885.276
+5,"512 blocks of 4 draws, 255 neighbours and row 0",b,97.676,184.670
+5,"512 blocks of 4 draws, 255 neighbours and row 0",c 0,1341.202,2742.138
+5,"512 blocks of 4 draws, 255 neighbours and row 0",c 15,225.728,384.446
+5,"512 blocks of 4 draws, 255 neighbours and row 0",k 0,98.635,187.917
+5,"512 blocks of 4 draws, 255 neighbours and row 0",k 15,99.226,185.525
+5,"512 blocks of 4 draws, 255 neighbours and row 0",i 0,1332.570,2717.934
+5,"512 blocks of 4 draws, 255 neighbours and row 0",i 15,203.072,361.038
+5,"512 blocks of 4 draws, 255 neighbours and row 0",i 9999,88.853,161.831
+5,"512 blocks of 4 draws, 255 neighbours and row 0",a 0,1328.429,2725.035
+5,"512 blocks of 4 draws, 255 neighbours and row 0",a 15,209.266,364.274
+5,"512 blocks of 4 draws, 255 neighbours and row 0",j 15 3,208.504,364.951
+5,"512 blocks of 4 draws, 255 neighbours and row 0",l 15 3,249.837,397.181
+5,"512 blocks of 4 draws, 256 far apart",b,559.104,691.490
+5,"512 blocks of 4 draws, 256 far apart",c 0,1172.330,2546.276
+5,"512 blocks of 4 draws, 256 far apart",c 15,549.018,844.174
+5,"512 blocks of 4 draws, 256 far apart",k 0,462.119,694.162
+5,"512 blocks of 4 draws, 256 far apart",k 15,573.788,692.288
+5,"512 blocks of 4 draws, 256 far apart",i 0,1145.643,2520.465
+5,"512 blocks of 4 draws, 256 far apart",i 15,516.290,820.016
+5,"512 blocks of 4 draws, 256 far apart",i 9999,563.305,668.027
+5,"512 blocks of 4 draws, 256 far apart",a 0,1147.698,2529.173
+5,"512 blocks of 4 draws, 256 far apart",a 15,508.073,820.967
+5,"512 blocks of 4 draws, 256 far apart",j 15 3,511.216,824.246
+5,"512 blocks of 4 draws, 256 far apart",l 15 3,577.275,857.283
+5,"512 blocks of 4 draws, 1 row 256 times",b,84.904,134.237
+5,"512 blocks of 4 draws, 1 row 256 times",c 15,155.524,274.738
+5,"512 blocks of 4 draws, 1 row 256 times",k 15,81.951,134.535
+5,"512 blocks of 4 draws, 1 row 256 times",i 15,137.307,251.143
+5,"512 blocks of 4 draws, 1 row 256 times",a 15,142.309,251.657
+5,start and stop,-,0.542,0.064
+5,"32 blocks of 4 draws, 255 neighbours and row 0",b,32.790,73.109
+5,"32 blocks of 4 draws, 255 neighbours and row 0",c 0,55.574,245.493
+5,"32 blocks of 4 draws, 255 neighbours and row 0",c 15,35.598,88.392
+5,"32 blocks of 4 draws, 255 neighbours and row 0",k 0,29.766,76.582
+5,"32 blocks of 4 draws, 255 neighbours and row 0",k 15,31.310,74.279
+5,"32 blocks of 4 draws, 255 neighbours and row 0",i 0,47.003,230.194
+5,"32 blocks of 4 draws, 255 neighbours and row 0",i 15,27.022,73.801
+5,"32 blocks of 4 draws, 255 neighbours and row 0",i 9999,24.208,59.401
+5,"32 blocks of 4 draws, 255 neighbours and row 0",a 0,54.875,234.952
+5,"32 blocks of 4 draws, 255 neighbours and row 0",a 15,27.489,75.505
+5,"32 blocks of 4 draws, 255 neighbours and row 0",j 15 3,29.405,77.395
+5,"32 blocks of 4 draws, 255 neighbours and row 0",l 15 3,46.780,96.981
+5,"32 blocks of 4 draws, 256 far apart",b,62.558,111.811
+5,"32 blocks of 4 draws, 256 far apart",c 0,53.253,231.940
+5,"32 blocks of 4 draws, 256 far apart",c 15,48.124,122.354
+5,"32 blocks of 4 draws, 256 far apart",k 0,53.828,113.863
+5,"32 blocks of 4 draws, 256 far apart",k 15,56.576,112.562
+5,"32 blocks of 4 draws, 256 far apart",i 0,43.152,216.500
+5,"32 blocks of 4 draws, 256 far apart",i 15,39.558,107.992
+5,"32 blocks of 4 draws, 256 far apart",i 9999,60.978,98.099
+5,"32 blocks of 4 draws, 256 far apart",a 0,52.019,221.399
+5,"32 blocks of 4 draws, 256 far apart",a 15,39.789,108.699
+5,"32 blocks of 4 draws, 256 far apart",j 15 3,41.235,111.902
+5,"32 blocks of 4 draws, 256 far apart",l 15 3,60.992,131.298
+6,"32 blocks of 4 draws, 2048 far apart",b,545.172,850.798
+6,"32 blocks of 4 draws, 2048 far apart",c 15,366.543,961.866
+6,"32 blocks of 4 draws, 2048 far apart",k 15,449.498,858.019
+6,"32 blocks of 4 draws, 2048 far apart",i 15,280.667,846.702
+6,"32 blocks of 4 draws, 2048 far apart",a 15,280.840,852.673
+6,"4 blocks of 62 draws, 255 neighbours and row 0",b,106.548,167.886
+6,"4 blocks of 62 draws, 255 neighbours and row 0",c 0,135.374,207.395
+6,"4 blocks of 62 draws, 255 neighbours and row 0",c 15,121.546,175.816
+6,"4 blocks of 62 draws, 255 neighbours and row 0",k 0,131.763,181.081
+6,"4 blocks of 62 draws, 255 neighbours and row 0",k 15,122.025,173.208
+6,"4 blocks of 62 draws, 255 neighbours and row 0",i 0,57.846,108.529
+6,"4 blocks of 62 draws, 255 neighbours and row 0",i 15,57.566,83.227
+6,"4 blocks of 62 draws, 255 neighbours and row 0",i 9999,58.149,80.332
+6,"4 blocks of 62 draws, 255 neighbours and row 0",a 0,102.333,198.382
+6,"4 blocks of 62 draws, 255 neighbours and row 0",a 15,69.137,104.374
+6,"4 blocks of 62 draws, 255 neighbours and row 0",j 15 3,97.253,331.460
+6,"4 blocks of 62 draws, 255 neighbours and row 0",l 15 3,205.962,515.358
+6,"4 blocks of 62 draws, 256 far apart",b,159.299,186.981
+6,"4 blocks of 62 draws, 256 far apart",c 0,134.749,205.368
+6,"4 blocks of 62 draws, 256 far apart",c 15,151.388,189.318
+6,"4 blocks of 62 draws, 256 far apart",k 0,139.708,188.881
+6,"4 blocks of 62 draws, 256 far apart",k 15,155.113,187.819
+6,"4 blocks of 62 draws, 256 far apart",i 0,58.946,106.501
+6,"4 blocks of 62 draws, 256 far apart",i 15,61.955,91.291
+6,"4 blocks of 62 draws, 256 far apart",i 9999,68.466,89.691
+6,"4 blocks of 62 draws, 256 far apart",a 0,102.648,196.354
+6,"4 blocks of 62 draws, 256 far apart",a 15,72.010,111.739
+6,"4 blocks of 62 draws, 256 far apart",j 15 3,102.978,339.471
+6,"4 blocks of 62 draws, 256 far apart",l 15 3,231.421,528.807
+6,"4 blocks of 62 draws, 1 row 256 times",b,90.254,122.345
+6,"4 blocks of 62 draws, 1 row 256 times",c 15,91.413,127.253
+6,"4 blocks of 62 draws, 1 row 256 times",k 15,91.567,123.316
+6,"4 blocks of 62 draws, 1 row 256 times",i 15,50.922,40.347
+6,"4 blocks of 62 draws, 1 row 256 times",a 15,50.761,45.694
+6,"4 blocks of 62 draws, 2048 far apart",b,1311.465,1478.169
+6,"4 blocks of 62 draws, 2048 far apart",c 15,1154.006,1506.497
+6,"4 blocks of 62 draws, 2048 far apart",k 15,1199.154,1489.882
+6,"4 blocks of 62 draws, 2048 far apart",i 15,434.787,712.527
+6,"4 blocks of 62 draws, 2048 far apart",a 15,529.226,885.276
+6,"512 blocks of 4 draws, 255 neighbours and row 0",b,94.215,184.670
+6,"512 blocks of 4 draws, 255 neighbours and row 0",c 0,1243.186,2742.138
+6,"512 blocks of 4 draws, 255 neighbours and row 0",c 15,206.320,384.446
+6,"512 blocks of 4 draws, 255 neighbours and row 0",k 0,98.218,187.917
+6,"512 blocks of 4 draws, 255 neighbours and row 0",k 15,97.719,185.525
+6,"512 blocks of 4 draws, 255 neighbours and row 0",i 0,1270.054,2717.934
+6,"512 blocks of 4 draws, 255 neighbours and row 0",i 15,190.971,361.038
+6,"512 blocks of 4 draws, 255 neighbours and row 0",i 9999,87.600,161.831
+6,"512 blocks of 4 draws, 255 neighbours and row 0",a 0,1254.663,2725.035
+6,"512 blocks of 4 draws, 255 neighbours and row 0",a 15,196.808,364.274
+6,"512 blocks of 4 draws, 255 neighbours and row 0",j 15 3,199.894,364.951
+6,"512 blocks of 4 draws, 255 neighbours and row 0",l 15 3,231.237,397.181
+6,"512 blocks of 4 draws, 256 far apart",b,552.407,691.490
+6,"512 blocks of 4 draws, 256 far apart",c 0,1176.812,2546.276
+6,"512 blocks of 4 draws, 256 far apart",c 15,539.709,844.174
+6,"512 blocks of 4 draws, 256 far apart",k 0,541.278,694.162
+6,"512 blocks of 4 draws, 256 far apart",k 15,576.322,692.288
+6,"512 blocks of 4 draws, 256 far apart",i 0,1183.389,2520.465
+6,"512 blocks of 4 draws, 256 far apart",i 15,529.807,820.016
+6,"512 blocks of 4 draws, 256 far apart",i 9999,562.290,668.027
+6,"512 blocks of 4 draws, 256 far apart",a 0,1167.164,2529.173
+6,"512 blocks of 4 draws, 256 far apart",a 15,535.777,820.967
+6,"512 blocks of 4 draws, 256 far apart",j 15 3,534.064,824.246
+6,"512 blocks of 4 draws, 256 far apart",l 15 3,588.289,857.283
+6,"512 blocks of 4 draws, 1 row 256 times",b,86.840,134.237
+6,"512 blocks of 4 draws, 1 row 256 times",c 15,156.049,274.738
+6,"512 blocks of 4 draws, 1 row 256 times",k 15,82.811,134.535
+6,"512 blocks of 4 draws, 1 row 256 times",i 15,146.350,251.143
+6,"512 blocks of 4 draws, 1 row 256 times",a 15,147.129,251.657
+6,start and stop,-,0.538,0.064
+6,"32 blocks of 4 draws, 255 neighbours and row 0",b,33.164,73.109
+6,"32 blocks of 4 draws, 255 neighbours and row 0",c 0,56.180,245.493
+6,"32 blocks of 4 draws, 255 neighbours and row 0",c 15,36.604,88.392
+6,"32 blocks of 4 draws, 255 neighbours and row 0",k 0,30.938,76.582
+6,"32 blocks of 4 draws, 255 neighbours and row 0",k 15,30.510,74.279
+6,"32 blocks of 4 draws, 255 neighbours and row 0",i 0,46.918,230.194
+6,"32 blocks of 4 draws, 255 neighbours and row 0",i 15,26.827,73.801
+6,"32 blocks of 4 draws, 255 neighbours and row 0",i 9999,23.535,59.401
+6,"32 blocks of 4 draws, 255 neighbours and row 0",a 0,56.014,234.952
+6,"32 blocks of 4 draws, 255 neighbours and row 0",a 15,28.984,75.505
+6,"32 blocks of 4 draws, 255 neighbours and row 0",j 15 3,27.658,77.395
+6,"32 blocks of 4 draws, 255 neighbours and row 0",l 15 3,46.346,96.981
+6,"32 blocks of 4 draws, 256 far apart",b,62.610,111.811
+6,"32 blocks of 4 draws, 256 far apart",c 0,53.781,231.940
+6,"32 blocks of 4 draws, 256 far apart",c 15,49.308,122.354
+6,"32 blocks of 4 draws, 256 far apart",k 0,55.368,113.863
+6,"32 blocks of 4 draws, 256 far apart",k 15,56.944,112.562
+6,"32 blocks of 4 draws, 256 far apart",i 0,43.615,216.500
+6,"32 blocks of 4 draws, 256 far apart",i 15,40.270,107.992
+6,"32 blocks of 4 draws, 256 far apart",i 9999,64.718,98.099
+6,"32 blocks of 4 draws, 256 far apart",a 0,52.653,221.399
+6,"32 blocks of 4 draws, 256 far apart",a 15,39.893,108.699
+6,"32 blocks of 4 draws, 256 far apart",j 15 3,42.483,111.902
+6,"32 blocks of 4 draws, 256 far apart",l 15 3,61.962,131.298
+6,"32 blocks of 4 draws, 1 row 256 times",b,23.911,29.489
+6,"32 blocks of 4 draws, 1 row 256 times",c 15,25.861,41.345
+6,"32 blocks of 4 draws, 1 row 256 times",k 15,23.015,29.751
+6,"32 blocks of 4 draws, 1 row 256 times",i 15,17.418,27.538
+6,"32 blocks of 4 draws, 1 row 256 times",a 15,17.689,27.828
+7,"4 blocks of 62 draws, 255 neighbours and row 0",b,111.034,167.886
+7,"4 blocks of 62 draws, 255 neighbours and row 0",c 0,136.605,207.395
+7,"4 blocks of 62 draws, 255 neighbours and row 0",c 15,125.334,175.816
+7,"4 blocks of 62 draws, 255 neighbours and row 0",k 0,134.230,181.081
+7,"4 blocks of 62 draws, 255 neighbours and row 0",k 15,124.851,173.208
+7,"4 blocks of 62 draws, 255 neighbours and row 0",i 0,59.673,108.529
+7,"4 blocks of 62 draws, 255 neighbours and row 0",i 15,58.985,83.227
+7,"4 blocks of 62 draws, 255 neighbours and row 0",i 9999,60.226,80.332
+7,"4 blocks of 62 draws, 255 neighbours and row 0",a 0,104.108,198.382
+7,"4 blocks of 62 draws, 255 neighbours and row 0",a 15,69.924,104.374
+7,"4 blocks of 62 draws, 255 neighbours and row 0",j 15 3,99.908,331.460
+7,"4 blocks of 62 draws, 255 neighbours and row 0",l 15 3,212.832,515.358
+7,"4 blocks of 62 draws, 256 far apart",b,162.079,186.981
+7,"4 blocks of 62 draws, 256 far apart",c 0,137.948,205.368
+7,"4 blocks of 62 draws, 256 far apart",c 15,150.227,189.318
+7,"4 blocks of 62 draws, 256 far apart",k 0,141.134,188.881
+7,"4 blocks of 62 draws, 256 far apart",k 15,156.791,187.819
+7,"4 blocks of 62 draws, 256 far apart",i 0,58.140,106.501
+7,"4 blocks of 62 draws, 256 far apart",i 15,61.145,91.291
+7,"4 blocks of 62 draws, 256 far apart",i 9999,69.142,89.691
+7,"4 blocks of 62 draws, 256 far apart",a 0,104.451,196.354
+7,"4 blocks of 62 draws, 256 far apart",a 15,71.694,111.739
+7,"4 blocks of 62 draws, 256 far apart",j 15 3,103.277,339.471
+7,"4 blocks of 62 draws, 256 far apart",l 15 3,239.954,528.807
+7,"4 blocks of 62 draws, 1 row 256 times",b,90.263,122.345
+7,"4 blocks of 62 draws, 1 row 256 times",c 15,91.871,127.253
+7,"4 blocks of 62 draws, 1 row 256 times",k 15,90.731,123.316
+7,"4 blocks of 62 draws, 1 row 256 times",i 15,48.295,40.347
+7,"4 blocks of 62 draws, 1 row 256 times",a 15,51.767,45.694
+7,"4 blocks of 62 draws, 2048 far apart",b,1302.440,1478.169
+7,"4 blocks of 62 draws, 2048 far apart",c 15,1159.157,1506.497
+7,"4 blocks of 62 draws, 2048 far apart",k 15,1227.571,1489.882
+7,"4 blocks of 62 draws, 2048 far apart",i 15,458.496,712.527
+7,"4 blocks of 62 draws, 2048 far apart",a 15,544.917,885.276
+7,"512 blocks of 4 draws, 255 neighbours and row 0",b,99.561,184.670
+7,"512 blocks of 4 draws, 255 neighbours and row 0",c 0,1313.931,2742.138
+7,"512 blocks of 4 draws, 255 neighbours and row 0",c 15,214.431,384.446
+7,"512 blocks of 4 draws, 255 neighbours and row 0",k 0,99.558,187.917
+7,"512 blocks of 4 draws, 255 neighbours and row 0",k 15,98.297,185.525
+7,"512 blocks of 4 draws, 255 neighbours and row 0",i 0,1282.418,2717.934
+7,"512 blocks of 4 draws, 255 neighbours and row 0",i 15,191.603,361.038
+7,"512 blocks of 4 draws, 255 neighbours and row 0",i 9999,86.971,161.831
+7,"512 blocks of 4 draws, 255 neighbours and row 0",a 0,1264.239,2725.035
+7,"512 blocks of 4 draws, 255 neighbours and row 0",a 15,196.568,364.274
+7,"512 blocks of 4 draws, 255 neighbours and row 0",j 15 3,199.380,364.951
+7,"512 blocks of 4 draws, 255 neighbours and row 0",l 15 3,232.607,397.181
+7,"512 blocks of 4 draws, 256 far apart",b,553.617,691.490
+7,"512 blocks of 4 draws, 256 far apart",c 0,1135.842,2546.276
+7,"512 blocks of 4 draws, 256 far apart",c 15,551.464,844.174
+7,"512 blocks of 4 draws, 256 far apart",k 0,524.947,694.162
+7,"512 blocks of 4 draws, 256 far apart",k 15,488.623,692.288
+7,"512 blocks of 4 draws, 256 far apart",i 0,1145.916,2520.465
+7,"512 blocks of 4 draws, 256 far apart",i 15,526.101,820.016
+7,"512 blocks of 4 draws, 256 far apart",i 9999,563.022,668.027
+7,"512 blocks of 4 draws, 256 far apart",a 0,1154.004,2529.173
+7,"512 blocks of 4 draws, 256 far apart",a 15,531.802,820.967
+7,"512 blocks of 4 draws, 256 far apart",j 15 3,535.715,824.246
+7,"512 blocks of 4 draws, 256 far apart",l 15 3,580.107,857.283
+7,"512 blocks of 4 draws, 1 row 256 times",b,85.108,134.237
+7,"512 blocks of 4 draws, 1 row 256 times",c 15,156.002,274.738
+7,"512 blocks of 4 draws, 1 row 256 times",k 15,80.770,134.535
+7,"512 blocks of 4 draws, 1 row 256 times",i 15,143.728,251.143
+7,"512 blocks of 4 draws, 1 row 256 times",a 15,137.038,251.657
+7,start and stop,-,0.532,0.064
+7,"32 blocks of 4 draws, 255 neighbours and row 0",b,32.861,73.109
+7,"32 blocks of 4 draws, 255 neighbours and row 0",c 0,54.784,245.493
+7,"32 blocks of 4 draws, 255 neighbours and row 0",c 15,35.854,88.392
+7,"32 blocks of 4 draws, 255 neighbours and row 0",k 0,30.897,76.582
+7,"32 blocks of 4 draws, 255 neighbours and row 0",k 15,30.792,74.279
+7,"32 blocks of 4 draws, 255 neighbours and row 0",i 0,45.440,230.194
+7,"32 blocks of 4 draws, 255 neighbours and row 0",i 15,26.468,73.801
+7,"32 blocks of 4 draws, 255 neighbours and row 0",i 9999,24.029,59.401
+7,"32 blocks of 4 draws, 255 neighbours and row 0",a 0,55.204,234.952
+7,"32 blocks of 4 draws, 255 neighbours and row 0",a 15,27.767,75.505
+7,"32 blocks of 4 draws, 255 neighbours and row 0",j 15 3,28.448,77.395
+7,"32 blocks of 4 draws, 255 neighbours and row 0",l 15 3,46.391,96.981
+7,"32 blocks of 4 draws, 256 far apart",b,60.703,111.811
+7,"32 blocks of 4 draws, 256 far apart",c 0,51.639,231.940
+7,"32 blocks of 4 draws, 256 far apart",c 15,47.718,122.354
+7,"32 blocks of 4 draws, 256 far apart",k 0,53.247,113.863
+7,"32 blocks of 4 draws, 256 far apart",k 15,55.120,112.562
+7,"32 blocks of 4 draws, 256 far apart",i 0,43.820,216.500
+7,"32 blocks of 4 draws, 256 far apart",i 15,38.269,107.992
+7,"32 blocks of 4 draws, 256 far apart",i 9999,58.313,98.099
+7,"32 blocks of 4 draws, 256 far apart",a 0,50.837,221.399
+7,"32 blocks of 4 draws, 256 far apart",a 15,39.187,108.699
+7,"32 blocks of 4 draws, 256 far apart",j 15 3,39.886,111.902
+7,"32 blocks of 4 draws, 256 far apart",l 15 3,58.982,131.298
+7,"32 blocks of 4 draws, 1 row 256 times",b,22.811,29.489
+7,"32 blocks of 4 draws, 1 row 256 times",c 15,24.845,41.345
+7,"32 blocks of 4 draws, 1 row 256 times",k 15,22.531,29.751
+7,"32 blocks of 4 draws, 1 row 256 times",i 15,16.774,27.538
+7,"32 blocks of 4 draws, 1 row 256 times",a 15,16.135,27.828
+7,"32 blocks of 4 draws, 2048 far apart",b,537.796,850.798
+7,"32 blocks of 4 draws, 2048 far apart",c 15,358.807,961.866
+7,"32 blocks of 4 draws, 2048 far apart",k 15,443.540,858.019
+7,"32 blocks of 4 draws, 2048 far apart",i 15,281.087,846.702
+7,"32 blocks of 4 draws, 2048 far apart",a 15,274.283,852.673

@@ -1,0 +1,113 @@
+compared: 5760 queries: all together, and in chunks of 1, 2, 3, 9 numbers; and going on for 0, 1, 3 results from each reply
+queries: 5760
+  with a first decision: 4320
+  where the next number and the next answer differ: 3478
+  without a number: 660
+  with a number twice in a row: 3571
+  with a miss between two rows: 1194
+  with a cut search: 1157
+numbers: 25051
+noticed, in chunks of 2: an index of the search without its first decisions, in 1752 queries
+refused: 15 malformed requests
+what one request does: names compared (sameID), names written into an index (put), names found in a row (source), rows' bits read there (value-of),
+draws followed without an index, and labels looked through for the halves of the blocks (going)
+Engines: b all together, c in chunks of one number more, k the same with what GHC keeps, i with one index, a with an index anew for each chunk,
+j as i, and three results from each reply with the same index, l as c, and three results with an index anew for each reply
+request | engine | compared | written | found | read | followed | going
+32 blocks of 4 draws, 255 neighbours and row 0 | b | 5386562 | 0 | 0 | 0 | 256 | 10849
+32 blocks of 4 draws, 255 neighbours and row 0 | c 0 | 5548372 | 0 | 0 | 0 | 2304 | 771433
+32 blocks of 4 draws, 255 neighbours and row 0 | c 15 | 5462060 | 0 | 0 | 0 | 1302 | 114706
+32 blocks of 4 draws, 255 neighbours and row 0 | k 0 | 5548372 | 0 | 0 | 0 | 2304 | 771433
+32 blocks of 4 draws, 255 neighbours and row 0 | k 15 | 5462060 | 0 | 0 | 0 | 1302 | 114706
+32 blocks of 4 draws, 255 neighbours and row 0 | i 0 | 2934084 | 322 | 2278 | 3328 | 0 | 771433
+32 blocks of 4 draws, 255 neighbours and row 0 | i 15 | 2934084 | 322 | 2278 | 3328 | 0 | 114706
+32 blocks of 4 draws, 255 neighbours and row 0 | i 9999 | 2934084 | 322 | 2278 | 3328 | 0 | 10849
+32 blocks of 4 draws, 255 neighbours and row 0 | a 0 | 5376852 | 4352 | 81920 | 3328 | 0 | 771433
+32 blocks of 4 draws, 255 neighbours and row 0 | a 15 | 3660864 | 2613 | 26634 | 3328 | 0 | 114706
+32 blocks of 4 draws, 255 neighbours and row 0 | j 15 3 | 3013444 | 1858 | 2278 | 6912 | 0 | 114706
+32 blocks of 4 draws, 255 neighbours and row 0 | l 15 3 | 8047660 | 5888 | 81920 | 3584 | 1302 | 114706
+32 blocks of 4 draws, 256 far apart | b | 5379552 | 0 | 0 | 0 | 72 | 458229
+32 blocks of 4 draws, 256 far apart | c 0 | 5548372 | 0 | 0 | 0 | 2304 | 555348
+32 blocks of 4 draws, 256 far apart | c 15 | 5411231 | 0 | 0 | 0 | 752 | 500832
+32 blocks of 4 draws, 256 far apart | k 0 | 5548372 | 0 | 0 | 0 | 2304 | 555348
+32 blocks of 4 draws, 256 far apart | k 15 | 5411231 | 0 | 0 | 0 | 752 | 500832
+32 blocks of 4 draws, 256 far apart | i 0 | 2888778 | 74 | 635 | 3328 | 0 | 555348
+32 blocks of 4 draws, 256 far apart | i 15 | 2888778 | 74 | 635 | 3328 | 0 | 500832
+32 blocks of 4 draws, 256 far apart | i 9999 | 2888778 | 74 | 635 | 3328 | 0 | 458229
+32 blocks of 4 draws, 256 far apart | a 0 | 5376852 | 4352 | 81920 | 3328 | 0 | 555348
+32 blocks of 4 draws, 256 far apart | a 15 | 3159008 | 1117 | 10006 | 3328 | 0 | 500832
+32 blocks of 4 draws, 256 far apart | j 15 3 | 2968138 | 1995 | 635 | 6912 | 0 | 500832
+32 blocks of 4 draws, 256 far apart | l 15 3 | 7996831 | 6475 | 81920 | 3584 | 752 | 500832
+32 blocks of 4 draws, 1 row 256 times | b | 5377522 | 0 | 0 | 0 | 9 | 2047
+32 blocks of 4 draws, 1 row 256 times | c 15 | 5387572 | 0 | 0 | 0 | 144 | 32752
+32 blocks of 4 draws, 1 row 256 times | k 15 | 5387572 | 0 | 0 | 0 | 144 | 32752
+32 blocks of 4 draws, 1 row 256 times | i 15 | 2880402 | 17 | 320 | 3328 | 0 | 32752
+32 blocks of 4 draws, 1 row 256 times | a 15 | 3027252 | 272 | 5120 | 3328 | 0 | 32752
+32 blocks of 4 draws, 2048 far apart | b | 40466912 | 0 | 0 | 0 | 72 | 3462901
+32 blocks of 4 draws, 2048 far apart | c 15 | 40738485 | 0 | 0 | 0 | 6010 | 4092706
+32 blocks of 4 draws, 2048 far apart | k 15 | 40738485 | 0 | 0 | 0 | 6010 | 4092706
+32 blocks of 4 draws, 2048 far apart | i 15 | 20432458 | 74 | 635 | 26624 | 0 | 4092706
+32 blocks of 4 draws, 2048 far apart | a 15 | 22715100 | 8882 | 79796 | 26624 | 0 | 4092706
+4 blocks of 62 draws, 255 neighbours and row 0 | b | 24467553 | 0 | 0 | 0 | 762 | 3053
+4 blocks of 62 draws, 255 neighbours and row 0 | c 0 | 34845874 | 0 | 0 | 0 | 16384 | 121709
+4 blocks of 62 draws, 255 neighbours and row 0 | c 15 | 29566268 | 0 | 0 | 0 | 7696 | 21634
+4 blocks of 62 draws, 255 neighbours and row 0 | k 0 | 34845874 | 0 | 0 | 0 | 16384 | 121709
+4 blocks of 62 draws, 255 neighbours and row 0 | k 15 | 29566268 | 0 | 0 | 0 | 7696 | 21634
+4 blocks of 62 draws, 255 neighbours and row 0 | i 0 | 12122066 | 7570 | 8003 | 32256 | 0 | 121709
+4 blocks of 62 draws, 255 neighbours and row 0 | i 15 | 12122066 | 7570 | 8003 | 32256 | 0 | 21634
+4 blocks of 62 draws, 255 neighbours and row 0 | i 9999 | 12122066 | 7570 | 8003 | 32256 | 0 | 3053
+4 blocks of 62 draws, 255 neighbours and row 0 | a 0 | 23663794 | 484608 | 532480 | 32256 | 0 | 121709
+4 blocks of 62 draws, 255 neighbours and row 0 | a 15 | 14714546 | 121120 | 128048 | 32256 | 0 | 21634
+4 blocks of 62 draws, 255 neighbours and row 0 | j 15 3 | 12154578 | 491666 | 8003 | 49152 | 0 | 21634
+4 blocks of 62 draws, 255 neighbours and row 0 | l 15 3 | 41313340 | 968704 | 532480 | 16896 | 7696 | 21634
+4 blocks of 62 draws, 256 far apart | b | 34805972 | 0 | 0 | 0 | 14288 | 73765
+4 blocks of 62 draws, 256 far apart | c 0 | 34845874 | 0 | 0 | 0 | 16384 | 88480
+4 blocks of 62 draws, 256 far apart | c 15 | 34825593 | 0 | 0 | 0 | 15248 | 80245
+4 blocks of 62 draws, 256 far apart | k 0 | 34845874 | 0 | 0 | 0 | 16384 | 88480
+4 blocks of 62 draws, 256 far apart | k 15 | 34825593 | 0 | 0 | 0 | 15248 | 80245
+4 blocks of 62 draws, 256 far apart | i 0 | 12122066 | 7570 | 8003 | 32256 | 0 | 88480
+4 blocks of 62 draws, 256 far apart | i 15 | 12122066 | 7570 | 8003 | 32256 | 0 | 80245
+4 blocks of 62 draws, 256 far apart | i 9999 | 12122066 | 7570 | 8003 | 32256 | 0 | 73765
+4 blocks of 62 draws, 256 far apart | a 0 | 23663794 | 484608 | 532480 | 32256 | 0 | 88480
+4 blocks of 62 draws, 256 far apart | a 15 | 14631218 | 117336 | 124142 | 32256 | 0 | 80245
+4 blocks of 62 draws, 256 far apart | j 15 3 | 12154578 | 491666 | 8003 | 49152 | 0 | 80245
+4 blocks of 62 draws, 256 far apart | l 15 3 | 46572665 | 968704 | 532480 | 16896 | 15248 | 80245
+4 blocks of 62 draws, 1 row 256 times | b | 23707474 | 0 | 0 | 0 | 64 | 323
+4 blocks of 62 draws, 1 row 256 times | c 15 | 24362674 | 0 | 0 | 0 | 1024 | 5168
+4 blocks of 62 draws, 1 row 256 times | k 15 | 24362674 | 0 | 0 | 0 | 1024 | 5168
+4 blocks of 62 draws, 1 row 256 times | i 15 | 11994994 | 1893 | 2080 | 32256 | 0 | 5168
+4 blocks of 62 draws, 1 row 256 times | a 15 | 12681394 | 30288 | 33280 | 32256 | 0 | 5168
+4 blocks of 62 draws, 2048 far apart | b | 276511037 | 0 | 0 | 0 | 108112 | 559397
+4 blocks of 62 draws, 2048 far apart | c 15 | 276958915 | 0 | 0 | 0 | 121833 | 655482
+4 blocks of 62 draws, 2048 far apart | k 15 | 276958915 | 0 | 0 | 0 | 121833 | 655482
+4 blocks of 62 draws, 2048 far apart | i 15 | 94123986 | 7570 | 8003 | 258048 | 0 | 655482
+4 blocks of 62 draws, 2048 far apart | a 15 | 115323698 | 934904 | 989230 | 258048 | 0 | 655482
+512 blocks of 4 draws, 255 neighbours and row 0 | b | 17346929 | 0 | 0 | 0 | 1280 | 118113
+512 blocks of 4 draws, 255 neighbours and row 0 | c 0 | 17778444 | 0 | 0 | 0 | 3328 | 11202377
+512 blocks of 4 draws, 255 neighbours and row 0 | c 15 | 17617193 | 0 | 0 | 0 | 2136 | 1443830
+512 blocks of 4 draws, 255 neighbours and row 0 | k 0 | 17778444 | 0 | 0 | 0 | 3328 | 11202377
+512 blocks of 4 draws, 255 neighbours and row 0 | k 15 | 17617193 | 0 | 0 | 0 | 2136 | 1443830
+512 blocks of 4 draws, 255 neighbours and row 0 | i 0 | 13509284 | 3579 | 18736 | 4352 | 0 | 11202377
+512 blocks of 4 draws, 255 neighbours and row 0 | i 15 | 13509284 | 3579 | 18736 | 4352 | 0 | 1443830
+512 blocks of 4 draws, 255 neighbours and row 0 | i 9999 | 13509284 | 3579 | 18736 | 4352 | 0 | 118113
+512 blocks of 4 draws, 255 neighbours and row 0 | a 0 | 17215244 | 11008 | 140800 | 4352 | 0 | 11202377
+512 blocks of 4 draws, 255 neighbours and row 0 | a 15 | 15148755 | 8202 | 71242 | 4352 | 0 | 1443830
+512 blocks of 4 draws, 255 neighbours and row 0 | j 15 3 | 13647524 | 5115 | 18736 | 9984 | 0 | 1443830
+512 blocks of 4 draws, 255 neighbours and row 0 | l 15 3 | 21984553 | 12544 | 140800 | 5632 | 2136 | 1443830
+512 blocks of 4 draws, 256 far apart | b | 17221110 | 0 | 0 | 0 | 76 | 6569941
+512 blocks of 4 draws, 256 far apart | c 0 | 17778444 | 0 | 0 | 0 | 3328 | 8079700
+512 blocks of 4 draws, 256 far apart | c 15 | 17294240 | 0 | 0 | 0 | 832 | 7236841
+512 blocks of 4 draws, 256 far apart | k 0 | 17778444 | 0 | 0 | 0 | 3328 | 8079700
+512 blocks of 4 draws, 256 far apart | k 15 | 17294240 | 0 | 0 | 0 | 832 | 7236841
+512 blocks of 4 draws, 256 far apart | i 0 | 13011020 | 116 | 865 | 4352 | 0 | 8079700
+512 blocks of 4 draws, 256 far apart | i 15 | 13011020 | 116 | 865 | 4352 | 0 | 7236841
+512 blocks of 4 draws, 256 far apart | i 9999 | 13011020 | 116 | 865 | 4352 | 0 | 6569941
+512 blocks of 4 draws, 256 far apart | a 0 | 17215244 | 11008 | 140800 | 4352 | 0 | 8079700
+512 blocks of 4 draws, 256 far apart | a 15 | 13378020 | 1762 | 13548 | 4352 | 0 | 7236841
+512 blocks of 4 draws, 256 far apart | j 15 3 | 13149260 | 2037 | 865 | 9984 | 0 | 7236841
+512 blocks of 4 draws, 256 far apart | l 15 3 | 21661600 | 13279 | 140800 | 5632 | 832 | 7236841
+512 blocks of 4 draws, 1 row 256 times | b | 17217444 | 0 | 0 | 0 | 13 | 29759
+512 blocks of 4 draws, 1 row 256 times | c 15 | 17250444 | 0 | 0 | 0 | 208 | 476144
+512 blocks of 4 draws, 1 row 256 times | k 15 | 17250444 | 0 | 0 | 0 | 208 | 476144
+512 blocks of 4 draws, 1 row 256 times | i 15 | 13002644 | 43 | 550 | 4352 | 0 | 476144
+512 blocks of 4 draws, 1 row 256 times | a 15 | 13250444 | 688 | 8800 | 4352 | 0 | 476144
