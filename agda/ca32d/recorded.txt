@@ -1,0 +1,155 @@
+compared: 9697 families of up to 7 blocks, with every number of solves from none to all pairs and triples: the number is always between the limits
+families: 9697
+allowances: 312184
+with everything solved, along the plan: CA31D's limit isn't the number: 687
+  with all earlier blocks it isn't either: 632
+  with those that gain it isn't either: 325
+  with the best choice for each block it isn't either: 149
+  all earlier blocks are better than CA31D: 472
+  those that gain are better than all: 161
+  the best choice is better than those that gain: 17
+the programs: CA31D's upper limit isn't the number, with enough solves: 687
+  those that gain are worse than all, because of what isn't solved: 0
+  all: triples are solved after CA31D's way: 425
+  all: and they make the upper limit smaller than without: 255
+  those that gain: triples are solved after CA31D's way: 447
+  those that gain: and they make the upper limit smaller than without: 304
+refused: 7 malformed requests
+families of five sets of four things, in the order given, with everything solved: 1048576
+  CA31D's limit is the number: 1035952
+  with all earlier sets it is: 1046992
+  with those that gain it is: 1047616
+  all earlier sets are better than CA31D: 11040
+  those that gain are better than all: 624
+  all are better than those that gain: 0
+  a limit is below the number: 0
+what one request does. Engines: b CA31D's limits, a those of this step with all earlier blocks, g with those that gain
+solved: pairs and triples, without the single blocks; by CA31D: of these, those solved by its way; meet: steps along names in CA13H's store;
+cells: looked up in the ledger; high: how often a high number of a triple is asked for; low: how often what is certain of one is
+request | the number | engine | allowed | lower | upper | solved | by CA31D | meet | cells | high | low
+10 blocks in a path | 176 | b | 0 | 32 | 320 | 0 | 0 | 855 | 360 | 0 | 0
+10 blocks in a path | 176 | a | 0 | 32 | 320 | 0 | 0 | 855 | 495 | 0 | 0
+10 blocks in a path | 176 | g | 0 | 32 | 320 | 0 | 0 | 855 | 495 | 0 | 0
+10 blocks in a path | 176 | b | 45 | 176 | 176 | 45 | 45 | 20799 | 723 | 0 | 44
+10 blocks in a path | 176 | a | 45 | 176 | 176 | 45 | 45 | 20799 | 723 | 0 | 44
+10 blocks in a path | 176 | g | 45 | 176 | 176 | 45 | 45 | 20799 | 723 | 0 | 44
+10 blocks in a path | 176 | b | 165 | 176 | 176 | 45 | 45 | 20799 | 741 | 0 | 44
+10 blocks in a path | 176 | a | 165 | 176 | 176 | 45 | 45 | 20799 | 741 | 0 | 44
+10 blocks in a path | 176 | g | 165 | 176 | 176 | 45 | 45 | 20799 | 741 | 0 | 44
+10 blocks in a ring | 160 | b | 0 | 32 | 320 | 0 | 0 | 716 | 360 | 0 | 0
+10 blocks in a ring | 160 | a | 0 | 32 | 320 | 0 | 0 | 716 | 495 | 0 | 0
+10 blocks in a ring | 160 | g | 0 | 32 | 320 | 0 | 0 | 716 | 495 | 0 | 0
+10 blocks in a ring | 160 | b | 45 | 160 | 160 | 45 | 45 | 17963 | 1161 | 1 | 87
+10 blocks in a ring | 160 | a | 45 | 160 | 160 | 45 | 45 | 17963 | 1161 | 1 | 87
+10 blocks in a ring | 160 | g | 45 | 160 | 160 | 45 | 45 | 17963 | 1161 | 1 | 87
+10 blocks in a ring | 160 | b | 165 | 160 | 160 | 45 | 45 | 17963 | 1980 | 1 | 159
+10 blocks in a ring | 160 | a | 165 | 160 | 160 | 45 | 45 | 17963 | 1980 | 1 | 159
+10 blocks in a ring | 160 | g | 165 | 160 | 160 | 45 | 45 | 17963 | 1980 | 1 | 159
+2 rows and 8 columns | 624 | b | 0 | 64 | 640 | 0 | 0 | 282 | 360 | 0 | 0
+2 rows and 8 columns | 624 | a | 0 | 64 | 640 | 0 | 0 | 282 | 495 | 0 | 0
+2 rows and 8 columns | 624 | g | 0 | 64 | 640 | 0 | 0 | 282 | 495 | 0 | 0
+2 rows and 8 columns | 624 | b | 45 | 624 | 624 | 45 | 45 | 11202 | 1167 | 7 | 87
+2 rows and 8 columns | 624 | a | 45 | 624 | 624 | 45 | 45 | 11202 | 1167 | 7 | 87
+2 rows and 8 columns | 624 | g | 45 | 624 | 624 | 45 | 45 | 11202 | 1167 | 7 | 87
+2 rows and 8 columns | 624 | b | 165 | 624 | 624 | 45 | 45 | 11202 | 1986 | 7 | 159
+2 rows and 8 columns | 624 | a | 165 | 624 | 624 | 45 | 45 | 11202 | 1986 | 7 | 159
+2 rows and 8 columns | 624 | g | 165 | 624 | 624 | 45 | 45 | 11202 | 1986 | 7 | 159
+5 rows and 5 columns | 615 | b | 0 | 64 | 640 | 0 | 0 | 390 | 360 | 0 | 0
+5 rows and 5 columns | 615 | a | 0 | 64 | 640 | 0 | 0 | 390 | 495 | 0 | 0
+5 rows and 5 columns | 615 | g | 0 | 64 | 640 | 0 | 0 | 390 | 495 | 0 | 0
+5 rows and 5 columns | 615 | b | 45 | 615 | 627 | 45 | 45 | 12420 | 1667 | 12 | 138
+5 rows and 5 columns | 615 | a | 45 | 615 | 615 | 45 | 45 | 12420 | 1801 | 56 | 138
+5 rows and 5 columns | 615 | g | 45 | 615 | 615 | 45 | 45 | 12420 | 1841 | 96 | 138
+5 rows and 5 columns | 615 | b | 165 | 615 | 627 | 45 | 45 | 12420 | 2486 | 12 | 210
+5 rows and 5 columns | 615 | a | 165 | 615 | 615 | 45 | 45 | 12420 | 2620 | 56 | 210
+5 rows and 5 columns | 615 | g | 165 | 615 | 615 | 45 | 45 | 12420 | 2660 | 96 | 210
+10 blocks with the same image | 256 | b | 0 | 256 | 2560 | 0 | 0 | 360 | 360 | 0 | 0
+10 blocks with the same image | 256 | a | 0 | 256 | 2560 | 0 | 0 | 360 | 495 | 0 | 0
+10 blocks with the same image | 256 | g | 0 | 256 | 2560 | 0 | 0 | 360 | 495 | 0 | 0
+10 blocks with the same image | 256 | b | 45 | 256 | 256 | 9 | 9 | 3060 | 459 | 0 | 36
+10 blocks with the same image | 256 | a | 45 | 256 | 256 | 9 | 9 | 3060 | 459 | 0 | 36
+10 blocks with the same image | 256 | g | 45 | 256 | 256 | 9 | 9 | 3060 | 459 | 0 | 36
+10 blocks with the same image | 256 | b | 165 | 256 | 256 | 9 | 9 | 3060 | 459 | 0 | 36
+10 blocks with the same image | 256 | a | 165 | 256 | 256 | 9 | 9 | 3060 | 459 | 0 | 36
+10 blocks with the same image | 256 | g | 165 | 256 | 256 | 9 | 9 | 3060 | 459 | 0 | 36
+4 + 3 + 3 planes | 2068 | b | 0 | 256 | 2560 | 0 | 0 | 244 | 360 | 0 | 0
+4 + 3 + 3 planes | 2068 | a | 0 | 256 | 2560 | 0 | 0 | 244 | 495 | 0 | 0
+4 + 3 + 3 planes | 2068 | g | 0 | 256 | 2560 | 0 | 0 | 244 | 495 | 0 | 0
+4 + 3 + 3 planes | 2068 | b | 45 | 2032 | 2320 | 45 | 45 | 9830 | 1710 | 18 | 143
+4 + 3 + 3 planes | 2068 | a | 45 | 2032 | 2320 | 45 | 45 | 9830 | 2369 | 172 | 188
+4 + 3 + 3 planes | 2068 | g | 45 | 2032 | 2192 | 45 | 45 | 9830 | 2450 | 211 | 194
+4 + 3 + 3 planes | 2068 | b | 165 | 2044 | 2320 | 57 | 57 | 17822 | 2529 | 18 | 215
+4 + 3 + 3 planes | 2068 | a | 165 | 2044 | 2068 | 81 | 57 | 33806 | 4260 | 276 | 383
+4 + 3 + 3 planes | 2068 | g | 165 | 2044 | 2068 | 81 | 57 | 33806 | 4848 | 402 | 449
+40 blocks in a path | 656 | b | 0 | 32 | 1280 | 0 | 0 | 38220 | 6240 | 0 | 0
+40 blocks in a path | 656 | a | 0 | 32 | 1280 | 0 | 0 | 38220 | 8580 | 0 | 0
+40 blocks in a path | 656 | g | 0 | 32 | 1280 | 0 | 0 | 38220 | 8580 | 0 | 0
+40 blocks in a path | 656 | b | 780 | 656 | 656 | 780 | 780 | 3902769 | 12513 | 0 | 779
+40 blocks in a path | 656 | a | 780 | 656 | 656 | 780 | 780 | 3902769 | 12513 | 0 | 779
+40 blocks in a path | 656 | g | 780 | 656 | 656 | 780 | 780 | 3902769 | 12513 | 0 | 779
+40 blocks in a path | 656 | b | 10660 | 656 | 656 | 780 | 780 | 3902769 | 12591 | 0 | 779
+40 blocks in a path | 656 | a | 10660 | 656 | 656 | 780 | 780 | 3902769 | 12591 | 0 | 779
+40 blocks in a path | 656 | g | 10660 | 656 | 656 | 780 | 780 | 3902769 | 12591 | 0 | 779
+40 blocks in a ring | 640 | b | 0 | 32 | 1280 | 0 | 0 | 36461 | 6240 | 0 | 0
+40 blocks in a ring | 640 | a | 0 | 32 | 1280 | 0 | 0 | 36461 | 8580 | 0 | 0
+40 blocks in a ring | 640 | g | 0 | 32 | 1280 | 0 | 0 | 36461 | 8580 | 0 | 0
+40 blocks in a ring | 640 | b | 780 | 640 | 640 | 780 | 780 | 3745473 | 20301 | 1 | 1557
+40 blocks in a ring | 640 | a | 780 | 640 | 640 | 780 | 780 | 3745473 | 20301 | 1 | 1557
+40 blocks in a ring | 640 | g | 780 | 640 | 640 | 780 | 780 | 3745473 | 20301 | 1 | 1557
+40 blocks in a ring | 640 | b | 10660 | 640 | 640 | 780 | 780 | 3745473 | 36135 | 1 | 3039
+40 blocks in a ring | 640 | a | 10660 | 640 | 640 | 780 | 780 | 3745473 | 36135 | 1 | 3039
+40 blocks in a ring | 640 | g | 10660 | 640 | 640 | 780 | 780 | 3745473 | 36135 | 1 | 3039
+2 rows and 38 columns | 2484 | b | 0 | 64 | 2560 | 0 | 0 | 912 | 6240 | 0 | 0
+2 rows and 38 columns | 2484 | a | 0 | 64 | 2560 | 0 | 0 | 912 | 8580 | 0 | 0
+2 rows and 38 columns | 2484 | g | 0 | 64 | 2560 | 0 | 0 | 912 | 8580 | 0 | 0
+2 rows and 38 columns | 2484 | b | 780 | 2484 | 2484 | 780 | 780 | 176982 | 20337 | 37 | 1557
+2 rows and 38 columns | 2484 | a | 780 | 2484 | 2484 | 780 | 780 | 176982 | 20337 | 37 | 1557
+2 rows and 38 columns | 2484 | g | 780 | 2484 | 2484 | 780 | 780 | 176982 | 20337 | 37 | 1557
+2 rows and 38 columns | 2484 | b | 10660 | 2484 | 2484 | 780 | 780 | 176982 | 36171 | 37 | 3039
+2 rows and 38 columns | 2484 | a | 10660 | 2484 | 2484 | 780 | 780 | 176982 | 36171 | 37 | 3039
+2 rows and 38 columns | 2484 | g | 10660 | 2484 | 2484 | 780 | 780 | 176982 | 36171 | 37 | 3039
+20 rows and 20 columns | 2160 | b | 0 | 64 | 2560 | 0 | 0 | 1560 | 6240 | 0 | 0
+20 rows and 20 columns | 2160 | a | 0 | 64 | 2560 | 0 | 0 | 1560 | 8580 | 0 | 0
+20 rows and 20 columns | 2160 | g | 0 | 64 | 2560 | 0 | 0 | 1560 | 8580 | 0 | 0
+20 rows and 20 columns | 2160 | b | 780 | 2160 | 2502 | 780 | 780 | 210380 | 31367 | 57 | 2793
+20 rows and 20 columns | 2160 | a | 780 | 2160 | 2160 | 780 | 780 | 210380 | 36556 | 3686 | 2793
+20 rows and 20 columns | 2160 | g | 780 | 2160 | 2160 | 780 | 780 | 210380 | 40166 | 7296 | 2793
+20 rows and 20 columns | 2160 | b | 10660 | 2160 | 2502 | 780 | 780 | 210380 | 47201 | 57 | 4275
+20 rows and 20 columns | 2160 | a | 10660 | 2160 | 2160 | 780 | 780 | 210380 | 52390 | 3686 | 4275
+20 rows and 20 columns | 2160 | g | 10660 | 2160 | 2160 | 780 | 780 | 210380 | 56000 | 7296 | 4275
+40 blocks with the same image | 256 | b | 0 | 256 | 10240 | 0 | 0 | 1440 | 6240 | 0 | 0
+40 blocks with the same image | 256 | a | 0 | 256 | 10240 | 0 | 0 | 1440 | 8580 | 0 | 0
+40 blocks with the same image | 256 | g | 0 | 256 | 10240 | 0 | 0 | 1440 | 8580 | 0 | 0
+40 blocks with the same image | 256 | b | 780 | 256 | 256 | 39 | 39 | 13140 | 8424 | 0 | 741
+40 blocks with the same image | 256 | a | 780 | 256 | 256 | 39 | 39 | 13140 | 8424 | 0 | 741
+40 blocks with the same image | 256 | g | 780 | 256 | 256 | 39 | 39 | 13140 | 8424 | 0 | 741
+40 blocks with the same image | 256 | b | 10660 | 256 | 256 | 39 | 39 | 13140 | 8424 | 0 | 741
+40 blocks with the same image | 256 | a | 10660 | 256 | 256 | 39 | 39 | 13140 | 8424 | 0 | 741
+40 blocks with the same image | 256 | g | 10660 | 256 | 256 | 39 | 39 | 13140 | 8424 | 0 | 741
+14 + 13 + 13 planes | 4078 | b | 0 | 256 | 10240 | 0 | 0 | 1024 | 6240 | 0 | 0
+14 + 13 + 13 planes | 4078 | a | 0 | 256 | 10240 | 0 | 0 | 1024 | 8580 | 0 | 0
+14 + 13 + 13 planes | 4078 | g | 0 | 256 | 10240 | 0 | 0 | 1024 | 8580 | 0 | 0
+14 + 13 + 13 planes | 4078 | b | 780 | 3824 | 9200 | 780 | 780 | 169235 | 32130 | 78 | 2898
+14 + 13 + 13 planes | 4078 | a | 780 | 3824 | 9200 | 780 | 780 | 169235 | 52399 | 11207 | 3743
+14 + 13 + 13 planes | 4078 | g | 780 | 3824 | 4432 | 780 | 780 | 169235 | 55610 | 13781 | 3834
+14 + 13 + 13 planes | 4078 | b | 10660 | 4006 | 9200 | 962 | 962 | 290447 | 47964 | 78 | 4380
+14 + 13 + 13 planes | 4078 | a | 10660 | 4006 | 4078 | 3146 | 962 | 1744991 | 167525 | 20826 | 17003
+14 + 13 + 13 planes | 4078 | g | 10660 | 4006 | 4078 | 3146 | 962 | 1744991 | 214273 | 29172 | 22489
+5 rows and 7 columns five times | 733 | b | 0 | 64 | 2560 | 0 | 0 | 1020 | 6240 | 0 | 0
+5 rows and 7 columns five times | 733 | a | 0 | 64 | 2560 | 0 | 0 | 1020 | 8580 | 0 | 0
+5 rows and 7 columns five times | 733 | g | 0 | 64 | 2560 | 0 | 0 | 1020 | 8580 | 0 | 0
+5 rows and 7 columns five times | 733 | b | 780 | 733 | 751 | 780 | 780 | 188835 | 33677 | 1278 | 2949
+5 rows and 7 columns five times | 733 | a | 780 | 733 | 733 | 780 | 780 | 188835 | 36383 | 2424 | 2949
+5 rows and 7 columns five times | 733 | g | 780 | 733 | 733 | 780 | 780 | 188835 | 35965 | 2006 | 2949
+5 rows and 7 columns five times | 733 | b | 10660 | 733 | 751 | 780 | 780 | 188835 | 49503 | 1278 | 4431
+5 rows and 7 columns five times | 733 | a | 10660 | 733 | 733 | 780 | 780 | 188835 | 52209 | 2424 | 4431
+5 rows and 7 columns five times | 733 | g | 10660 | 733 | 733 | 780 | 780 | 188835 | 51791 | 2006 | 4431
+10 blocks with one bit each | 1023 | b | 0 | 512 | 5120 | 0 | 0 | 55 | 360 | 0 | 0
+10 blocks with one bit each | 1023 | a | 0 | 512 | 5120 | 0 | 0 | 55 | 495 | 0 | 0
+10 blocks with one bit each | 1023 | g | 0 | 512 | 5120 | 0 | 0 | 55 | 495 | 0 | 0
+10 blocks with one bit each | 1023 | b | 45 | 768 | 2816 | 45 | 45 | 3925 | 2901 | 360 | 264
+10 blocks with one bit each | 1023 | a | 45 | 768 | 2816 | 45 | 45 | 3925 | 3833 | 843 | 302
+10 blocks with one bit each | 1023 | g | 45 | 768 | 2816 | 45 | 45 | 3925 | 3672 | 675 | 303
+10 blocks with one bit each | 1023 | b | 165 | 896 | 1792 | 165 | 165 | 38305 | 3885 | 480 | 336
+10 blocks with one bit each | 1023 | a | 165 | 896 | 1792 | 165 | 165 | 38305 | 5340 | 960 | 456
+10 blocks with one bit each | 1023 | g | 165 | 896 | 1792 | 165 | 165 | 38305 | 4908 | 864 | 408
