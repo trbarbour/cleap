@@ -1,0 +1,18 @@
+the start of a process takes 4 ms (4 to 4)
+stores | what is done | desk | median ms (least to most) | allocated MB | most live MB | symbols sent
+lists | one open, and 1,000 pages of 1 | CA30S | 55 (55 to 56) | 153.1 | 0.29 | 10112
+lists | one open, and 1,000 pages of 1 | here | 42 (41 to 43) | 109.7 | 0.29 | 10112
+lists | 100 open, and 1,000 pages of 1 | CA30S | 113 (111 to 115) | 293.2 | 5.31 | 11114
+lists | 100 open, and 1,000 pages of 1 | here | 99 (95 to 107) | 242.2 | 5.31 | 11114
+lists | a page of 50,000 that isn't sent, and the end | CA30S | 998 (957 to 1082) | 1557.0 | 0.48 | 74
+lists | a page of 50,000 that isn't sent, and the end | here | 1001 (954 to 1076) | 1557.0 | 0.48 | 74
+lists | eight open, small pages in turn, and two of 50,000 between them | CA30S | 1148 (1096 to 1200) | 1517.8 | 1.07 | 15275
+lists | eight open, small pages in turn, and two of 50,000 between them | here | 1118 (1107 to 1167) | 1454.0 | 1.07 | 15275
+compressed | one open, and 1,000 pages of 1 | CA30S | 55 (55 to 57) | 153.4 | 0.29 | 10112
+compressed | one open, and 1,000 pages of 1 | here | 42 (41 to 43) | 110.1 | 0.29 | 10112
+compressed | 100 open, and 1,000 pages of 1 | CA30S | 116 (114 to 116) | 295.5 | 5.52 | 11114
+compressed | 100 open, and 1,000 pages of 1 | here | 100 (98 to 106) | 244.4 | 5.52 | 11114
+compressed | a page of 50,000 that isn't sent, and the end | CA30S | 528 (517 to 577) | 1660.3 | 0.75 | 74
+compressed | a page of 50,000 that isn't sent, and the end | here | 522 (515 to 538) | 1660.2 | 0.74 | 74
+compressed | eight open, small pages in turn, and two of 50,000 between them | CA30S | 581 (571 to 601) | 1623.5 | 1.35 | 15275
+compressed | eight open, small pages in turn, and two of 50,000 between them | here | 553 (537 to 572) | 1559.6 | 1.35 | 15275
