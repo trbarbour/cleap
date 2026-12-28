@@ -1,0 +1,16 @@
+# Step M169 (doc/TASK-LEAN-AFTER-1258.md): replay and coverage through edits, outside the build. `run.sh` says how to use it.
+name = "M169Measure"
+defaultTargets = ["m169"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m169"
+root = "Measure"
