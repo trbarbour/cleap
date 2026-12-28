@@ -2,6 +2,8 @@
 
 Brief: `doc/TASK-LEAN-AFTER-1258.md`, M166 (PR 1314). Base: be9e3a710e05983cd126d2d6187236abf04083e6. Theory and commands: `Cleap/Bridge/M166Guards.lean`. Tests: `M166Tests.lean`. Trace: `doc/trace/M166.md`. Measurement and plan: `scripts/m166`. **No public command, limit, default or form of evidence changes.**
 
+**Adopted** by Tim on 28 December 2026 without the rule: `#logic_neg_confirm` has this check since [step M166A](REPORT-M166A.md). The theory is in `Cleap/Bridge/M166Rows.lean` now. Below, "today" is the time before.
+
 ## 1. Result
 
 **The kernel can make a guard's row without zeros from the guard itself, and it is proved to be today's row with the zeros left out.** This takes 29 to 69% less time than making today's row and packing it. The packed check of steps M150 and M159 becomes 12 to 28% faster on bakeries and exams, and 13 to 52% faster on dense evidence.

@@ -1,0 +1,70 @@
+# The counted run
+  1 wrong evidence: refused, reason not read -> refused, reason not read
+ 22 wrong evidence: refused, with a reason -> refused, with a reason
+  2 wrong evidence: undecided -> undecided
+  4 right evidence: accepted -> accepted
+  8 right evidence: undecided -> undecided
+request, ms before, ms after, ratio
+right-1	17.1	22.1	1.290
+first-1	25.2	23.6	0.937
+second-1	39.5	31.4	0.794
+end-1	39.7	33.6	0.847
+right-2001	227.3	232.2	1.022
+first-2001	214.6	255.1	1.189
+second-2001	231.2	271.3	1.173
+end-2001	224.1	251.5	1.122
+right-5001	433.2	648.2	1.496
+first-5001	424.7	450.1	1.060
+second-5001	504.8	465.9	0.923
+end-5001	477.3	512.2	1.073
+right-7001	487.6	530.1	1.087
+first-7001	506.9	534.6	1.055
+second-7001	532.7	604.1	1.134
+end-7001	525.2	591.5	1.126
+right-20001	502.7	577.2	1.148
+first-20001	502.7	579.4	1.153
+second-20001	503.4	521.8	1.037
+end-20001	500.0	502.2	1.004
+right-1000000001	441.8	665.9	1.507
+first-1000000001	505.5	528.3	1.045
+second-1000000001	465.0	518.7	1.115
+end-1000000001	493.2	470.1	0.953
+chain-100	246.5	302.2	1.226
+chainbad-100	530.5	613.0	1.155
+chain-400	3830.1	3902.8	1.019
+chainbad-400	5205.1	5049.5	0.970
+stop-chain-50	635.1	641.8	1.011
+stop-chainbad-50	697.1	715.0	1.026
+stop-chain-100	819.6	796.3	0.972
+stop-chainbad-100	1078.7	1052.1	0.975
+stop-value	491.5	497.6	1.012
+computed-right-5001	500.7	550.2	1.099
+computed-first-5001	504.7	559.5	1.109
+beats-right	96.1	94.2	0.980
+beats-first	107.5	95.3	0.887
+right-5001: more than 100 ms longer
+right-1000000001: more than 100 ms longer
+
+# Repeated, ONLY=right, 1
+  2 right evidence: accepted -> accepted
+  4 right evidence: undecided -> undecided
+request, ms before, ms after, ratio
+right-1	19.9	26.3	1.325
+right-2001	254.6	250.7	0.985
+right-5001	566.8	648.2	1.144
+right-7001	511.7	659.7	1.289
+right-20001	572.0	604.1	1.056
+right-1000000001	622.8	528.2	0.848
+right-7001: more than 100 ms longer
+
+# Repeated, ONLY=right, 2
+  2 right evidence: accepted -> accepted
+  4 right evidence: undecided -> undecided
+request, ms before, ms after, ratio
+right-1	22.9	21.9	0.958
+right-2001	288.4	263.1	0.912
+right-5001	652.4	540.9	0.829
+right-7001	546.9	489.7	0.895
+right-20001	563.9	527.8	0.936
+right-1000000001	539.7	534.8	0.991
+every claim holds
