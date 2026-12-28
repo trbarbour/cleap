@@ -1,0 +1,8 @@
+nodes visited to find keys: for one call that asks for the first pair, and for 20 of them
+trees | keys | nodes | at once | at once, too large | promised | promised, too large | 20: keeps nothing | 20: at once | 20: promised, never settled | 20: promised, settled after the first
+nested 40 | 43 | 655 | 655 | 655 | 0 | 0 | 0 | 655 | 0 | 655
+loose 40 | 80 | 1721 | 1721 | 1721 | 0 | 0 | 0 | 1721 | 0 | 1721
+captured 40 | 80 | 1721 | 1721 | 1721 | 0 | 0 | 0 | 1721 | 0 | 1721
+triangle 60 | 120 | 3781 | 3781 | 3781 | 0 | 0 | 0 | 3781 | 0 | 3781
+common-last 5 | 10 | 2047 | 2047 | 2047 | 0 | 0 | 0 | 2047 | 0 | 2047
+woven 6 | 12 | 8191 | 8191 | 8191 | 0 | 0 | 0 | 8191 | 0 | 8191

@@ -1,0 +1,105 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+first reply: from the start of the program until the first reply is flushed; elapsed: the whole process, reading and printing included; live: the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | first reply ms: median (range) | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.00 (0.00-0.00) | 0.74 (0.68-1.05) | 0.06 | 0.05
+512 blocks, splits on the last keys, 255 neighbours and row 0 | b | 69.15 (66.72-109.34) | 132.46 (130.41-180.14) | 184.67 | 7.37
+512 blocks, splits on the last keys, 255 neighbours and row 0 | k 15 | 70.34 (65.92-105.87) | 135.40 (126.64-180.83) | 185.53 | 6.05
+512 blocks, splits on the last keys, 255 neighbours and row 0 | i 15 | 71.31 (67.47-109.94) | 318.07 (291.86-414.47) | 361.04 | 6.90
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 15 0 | 101.82 (66.52-144.38) | 219.01 (178.62-288.87) | 258.66 | 6.11
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 15 1 | 68.24 (64.89-124.04) | 189.88 (171.00-244.97) | 257.56 | 6.12
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 15 2 | 68.20 (64.18-125.91) | 183.99 (166.99-308.84) | 256.45 | 6.14
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 15 4 | 67.68 (66.29-125.28) | 183.82 (179.83-245.17) | 253.01 | 6.17
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 0 | 67.54 (63.74-73.70) | 187.34 (173.51-208.41) | 259.40 | 6.11
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 1 | 67.35 (64.52-78.52) | 118.20 (111.33-130.96) | 184.46 | 5.45
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 2 | 66.19 (63.39-92.78) | 114.06 (104.55-139.73) | 172.98 | 4.82
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 4 | 69.41 (65.05-118.67) | 117.56 (109.81-221.87) | 172.99 | 4.83
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 64 | 70.89 (64.55-132.49) | 118.64 (110.23-224.81) | 173.13 | 4.90
+512 blocks, splits on the last keys, 255 neighbours and row 0 | i 0 | 69.07 (67.27-135.49) | 2213.44 (2050.90-2656.29) | 2717.93 | 5.52
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 0 4 | 67.90 (64.13-78.59) | 429.45 (372.95-444.22) | 923.00 | 4.81
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 0 4 | 66.68 (64.11-127.47) | 119.63 (114.70-225.56) | 199.60 | 4.73
+512 blocks, splits on the last keys, 256 far apart | b | 67.53 (65.55-186.86) | 842.25 (825.28-1573.02) | 691.49 | 158.29
+512 blocks, splits on the last keys, 256 far apart | k 15 | 68.71 (67.49-120.99) | 844.89 (765.76-892.19) | 692.28 | 155.19
+512 blocks, splits on the last keys, 256 far apart | i 15 | 71.69 (69.63-85.10) | 806.58 (784.50-936.57) | 819.67 | 14.92
+512 blocks, splits on the last keys, 256 far apart | t 15 0 | 68.37 (67.08-83.49) | 697.80 (670.61-839.71) | 717.57 | 14.12
+512 blocks, splits on the last keys, 256 far apart | t 15 1 | 67.31 (65.69-144.46) | 669.57 (607.84-1000.66) | 716.46 | 14.13
+512 blocks, splits on the last keys, 256 far apart | t 15 2 | 70.17 (65.87-116.81) | 689.49 (636.96-920.02) | 715.36 | 14.18
+512 blocks, splits on the last keys, 256 far apart | t 15 4 | 67.46 (65.32-155.30) | 682.95 (642.57-807.88) | 709.06 | 14.31
+512 blocks, splits on the last keys, 256 far apart | u 15 0 | 68.55 (65.87-113.66) | 704.57 (683.44-734.49) | 718.30 | 14.13
+512 blocks, splits on the last keys, 256 far apart | u 15 1 | 68.59 (66.24-70.72) | 694.28 (660.43-710.31) | 717.07 | 14.16
+512 blocks, splits on the last keys, 256 far apart | u 15 2 | 68.40 (65.44-71.89) | 679.03 (667.13-711.22) | 716.28 | 14.22
+512 blocks, splits on the last keys, 256 far apart | u 15 4 | 67.88 (64.18-71.05) | 682.03 (644.35-712.44) | 708.81 | 14.36
+512 blocks, splits on the last keys, 256 far apart | u 15 64 | 67.93 (66.41-125.72) | 688.32 (676.55-1022.13) | 685.17 | 16.45
+512 blocks, splits on the last keys, 256 far apart | i 0 | 78.38 (71.14-130.29) | 1944.70 (1844.73-2263.12) | 2520.47 | 5.25
+512 blocks, splits on the last keys, 256 far apart | t 0 4 | 69.55 (66.53-132.11) | 350.93 (313.51-624.91) | 725.42 | 4.59
+512 blocks, splits on the last keys, 256 far apart | u 0 4 | 68.25 (65.29-128.42) | 358.27 (350.40-458.90) | 716.65 | 4.73
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | b | 69.56 (67.77-132.86) | 130.08 (127.18-248.62) | 181.90 | 6.77
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | k 15 | 69.94 (68.09-101.66) | 129.11 (126.63-159.20) | 182.24 | 5.36
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | i 15 | 72.07 (68.58-123.21) | 292.03 (280.38-366.34) | 357.34 | 6.26
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 15 0 | 68.87 (66.46-108.05) | 183.62 (169.10-223.70) | 254.93 | 5.46
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 15 1 | 70.11 (66.20-132.15) | 189.24 (179.57-246.18) | 253.82 | 5.48
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 15 2 | 72.68 (66.16-104.56) | 185.45 (173.43-216.26) | 252.72 | 5.49
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 15 4 | 69.07 (65.92-73.94) | 184.25 (171.70-197.50) | 249.28 | 5.51
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 0 | 68.90 (65.73-74.32) | 186.28 (179.62-193.11) | 255.66 | 5.46
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 1 | 107.82 (66.13-198.92) | 176.94 (125.05-388.65) | 198.59 | 4.33
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 2 | 67.56 (64.59-71.76) | 118.76 (112.39-125.88) | 184.01 | 4.33
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 4 | 68.22 (65.02-73.72) | 119.99 (117.83-127.99) | 184.19 | 4.34
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 64 | 68.48 (65.38-107.56) | 120.79 (114.12-210.11) | 184.36 | 4.34
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | i 0 | 69.20 (66.76-185.42) | 2100.99 (2008.61-2228.47) | 2719.12 | 5.53
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 0 4 | 69.99 (66.07-122.05) | 428.67 (406.38-471.22) | 924.08 | 4.79
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 0 4 | 68.33 (66.24-73.69) | 447.11 (416.37-472.84) | 963.92 | 4.73
+512 blocks, splits on the first keys, 255 neighbours and row 0 | b | 44.20 (42.32-89.99) | 67.42 (63.34-118.55) | 208.94 | 4.77
+512 blocks, splits on the first keys, 255 neighbours and row 0 | k 15 | 44.00 (42.13-62.58) | 64.49 (61.02-95.70) | 209.54 | 4.31
+512 blocks, splits on the first keys, 255 neighbours and row 0 | i 15 | 45.52 (44.67-60.24) | 166.37 (161.42-257.05) | 309.50 | 5.11
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 15 0 | 43.17 (41.34-64.22) | 64.13 (59.45-92.01) | 207.12 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 15 1 | 44.63 (41.54-59.89) | 65.85 (59.70-91.76) | 206.57 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 15 2 | 43.91 (43.07-59.19) | 63.30 (61.84-89.59) | 206.14 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 15 4 | 43.16 (42.30-70.20) | 61.52 (60.39-101.88) | 205.82 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 0 | 45.07 (42.25-68.85) | 67.11 (62.41-105.10) | 207.53 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 1 | 46.04 (43.68-61.82) | 66.74 (62.58-91.79) | 213.97 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 2 | 44.24 (43.51-48.79) | 64.12 (62.53-71.98) | 214.55 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 4 | 45.41 (43.08-57.59) | 66.04 (62.96-84.55) | 215.08 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 64 | 45.32 (42.92-60.93) | 67.22 (62.77-88.84) | 215.51 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | i 0 | 44.79 (42.93-47.36) | 1333.99 (1304.29-1423.09) | 1970.04 | 5.11
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 0 4 | 46.64 (42.35-62.05) | 62.23 (56.60-91.02) | 214.45 | 4.30
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 0 4 | 43.70 (42.22-61.05) | 65.02 (63.11-93.37) | 227.51 | 4.30
+512 blocks, splits on the first keys, 256 far apart | b | 44.15 (42.54-59.98) | 89.83 (86.57-115.47) | 216.74 | 9.23
+512 blocks, splits on the first keys, 256 far apart | k 15 | 43.68 (41.79-51.78) | 74.08 (70.01-80.35) | 217.40 | 6.24
+512 blocks, splits on the first keys, 256 far apart | i 15 | 45.21 (42.95-61.93) | 173.49 (163.74-229.83) | 319.51 | 5.51
+512 blocks, splits on the first keys, 256 far apart | t 15 0 | 43.92 (41.24-60.42) | 76.07 (69.84-107.37) | 217.42 | 4.49
+512 blocks, splits on the first keys, 256 far apart | t 15 1 | 43.64 (42.32-53.01) | 73.36 (69.88-85.06) | 216.87 | 4.50
+512 blocks, splits on the first keys, 256 far apart | t 15 2 | 44.27 (42.89-46.27) | 74.53 (71.56-75.58) | 216.32 | 4.51
+512 blocks, splits on the first keys, 256 far apart | t 15 4 | 49.59 (42.33-61.83) | 80.59 (70.39-92.19) | 215.36 | 4.53
+512 blocks, splits on the first keys, 256 far apart | u 15 0 | 44.67 (41.47-89.81) | 79.16 (72.73-145.77) | 217.83 | 4.49
+512 blocks, splits on the first keys, 256 far apart | u 15 1 | 44.20 (42.31-48.24) | 74.95 (71.92-78.18) | 217.34 | 4.49
+512 blocks, splits on the first keys, 256 far apart | u 15 2 | 47.29 (43.27-64.89) | 84.26 (72.59-107.95) | 216.96 | 4.51
+512 blocks, splits on the first keys, 256 far apart | u 15 4 | 43.99 (43.15-86.36) | 73.74 (72.26-146.02) | 216.50 | 4.53
+512 blocks, splits on the first keys, 256 far apart | u 15 64 | 44.78 (42.47-60.21) | 73.26 (69.38-101.42) | 216.35 | 4.60
+512 blocks, splits on the first keys, 256 far apart | i 0 | 44.38 (42.78-59.81) | 1390.56 (1359.00-1681.28) | 1972.68 | 5.54
+512 blocks, splits on the first keys, 256 far apart | t 0 4 | 43.33 (41.60-49.16) | 69.84 (66.99-81.46) | 216.92 | 4.30
+512 blocks, splits on the first keys, 256 far apart | u 0 4 | 43.99 (42.21-86.79) | 73.68 (70.61-149.40) | 219.47 | 4.30
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | b | 43.17 (42.54-104.41) | 64.79 (62.44-172.65) | 208.29 | 4.78
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | k 15 | 43.50 (42.46-48.07) | 63.60 (62.62-78.23) | 208.81 | 4.24
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | i 15 | 44.46 (42.64-52.21) | 156.91 (151.87-179.50) | 308.49 | 5.05
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 15 0 | 42.73 (42.49-58.51) | 62.84 (61.64-81.49) | 206.08 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 15 1 | 43.24 (42.19-49.30) | 62.68 (60.38-74.37) | 205.53 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 15 2 | 44.40 (42.29-57.81) | 64.00 (60.33-85.89) | 205.10 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 15 4 | 43.02 (41.12-58.33) | 60.67 (57.81-90.00) | 204.78 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 0 | 44.11 (41.71-90.08) | 64.35 (60.70-147.43) | 206.49 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 1 | 43.48 (42.15-51.92) | 65.23 (62.82-73.13) | 214.36 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 2 | 42.44 (41.78-48.05) | 62.73 (61.51-69.43) | 214.14 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 4 | 45.03 (42.27-55.87) | 66.34 (62.48-79.07) | 214.36 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 64 | 43.12 (41.09-87.18) | 63.39 (60.21-109.99) | 214.53 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | i 0 | 44.15 (42.92-66.66) | 1308.01 (1223.11-2413.69) | 1969.43 | 5.05
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 0 4 | 43.30 (42.81-55.92) | 57.97 (57.33-76.24) | 213.82 | 4.23
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 0 4 | 42.46 (41.71-45.52) | 61.66 (59.89-71.02) | 221.52 | 4.23
+32 blocks, splits on the last keys, 2048 far apart | b | 9.11 (8.01-12.05) | 704.14 (656.73-758.93) | 850.80 | 116.80
+32 blocks, splits on the last keys, 2048 far apart | k 15 | 9.58 (8.36-14.49) | 593.92 (565.77-736.36) | 858.00 | 98.80
+32 blocks, splits on the last keys, 2048 far apart | i 15 | 8.79 (8.48-11.42) | 376.47 (371.90-440.43) | 846.72 | 2.67
+32 blocks, splits on the last keys, 2048 far apart | t 15 0 | 8.98 (8.05-10.97) | 356.80 (353.33-381.44) | 795.30 | 2.61
+32 blocks, splits on the last keys, 2048 far apart | t 15 1 | 8.70 (8.32-11.74) | 352.34 (344.34-369.46) | 794.71 | 2.61
+32 blocks, splits on the last keys, 2048 far apart | t 15 2 | 9.36 (8.21-12.18) | 356.78 (346.14-465.44) | 794.12 | 2.61
+32 blocks, splits on the last keys, 2048 far apart | t 15 4 | 9.12 (8.53-15.72) | 359.21 (348.03-718.09) | 790.76 | 2.62
+32 blocks, splits on the last keys, 2048 far apart | u 15 0 | 9.67 (8.55-11.86) | 350.28 (343.51-389.60) | 796.29 | 2.61
+32 blocks, splits on the last keys, 2048 far apart | u 15 1 | 8.66 (8.48-11.91) | 348.24 (337.68-527.70) | 798.14 | 2.61
+32 blocks, splits on the last keys, 2048 far apart | u 15 2 | 8.89 (8.39-18.39) | 352.65 (337.28-468.81) | 798.60 | 2.62
+32 blocks, splits on the last keys, 2048 far apart | u 15 4 | 8.93 (8.40-12.18) | 363.03 (351.04-389.94) | 799.03 | 2.62

@@ -1,0 +1,14 @@
+live MB, sampled at small collections (-G1 -A256k -F0.1); k labels that differ in their fuel, each with all nodes
+trees | k | nodes charged | no room | all kept | bytes for a node
+nested 40 | 1 | 655 | 3.71 | 3.77 | 89
+nested 40 | 8 | 5240 | 3.71 | 4.13 | 80
+loose 40 | 1 | 1721 | 7.19 | 7.43 | 137
+loose 40 | 8 | 13768 | 7.05 | 10.11 | 222
+captured 40 | 1 | 1721 | 5.03 | 5.43 | 232
+captured 40 | 8 | 13768 | 5.01 | 7.94 | 213
+triangle 60 | 1 | 3781 | 1.21 | 2.29 | 286
+triangle 60 | 8 | 30248 | 1.21 | 9.82 | 284
+common-last 5 | 1 | 2047 | 10.27 | 10.41 | 68
+common-last 5 | 8 | 16376 | 10.38 | 11.18 | 49
+woven 6 | 1 | 8191 | 14.30 | 14.34 | 5
+woven 6 | 8 | 65528 | 14.14 | 17.35 | 49
