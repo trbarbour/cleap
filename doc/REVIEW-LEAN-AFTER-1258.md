@@ -43,7 +43,7 @@ The 227-request aggregate used the wider limits. Only the smaller final comparis
 
 [REP126](reports/REPORT-REP126.md) · [REP127](reports/REPORT-REP127.md) · [REP128](reports/REPORT-REP128.md) · [REP129](reports/REPORT-REP129.md) · [REP130](reports/REPORT-REP130.md) · [REP131](reports/REPORT-REP131.md) · [REP131B](reports/REPORT-REP131B.md)
 
-**Seven fields now require 6,399–6,433 fixed orders.** [REP129Join.next_bound](../Cleap/Tests/REP129Join.lean) closes the lower bound without a classification hypothesis. REP127 and REP128 complete the 14 and 21 longer lists. REP126, REP131 and REP131B exclude 18 + 168 + 124 = 310 representatives. The earlier 220 count agrees with Lean but the bound bypasses the extra run filter. REP130's 185 middle combinations provide an independent weight method. Retire the two-surplus search. Try 1,960 tails and a fresh upper-bound construction in parallel.
+**Seven fields now require 6,399–6,433 fixed orders.** [Cleap.Tests.REP129.next_bound](../Cleap/Tests/REP129Join.lean) closes the lower bound without a classification hypothesis. REP127 and REP128 complete the 14 and 21 longer lists. REP126, REP131 and REP131B exclude 18 + 168 + 124 = 310 representatives. The earlier 220 count agrees with Lean but the bound bypasses the extra run filter. REP130's 185 middle combinations provide an independent weight method. Retire the two-surplus search. Try 1,960 tails and a fresh upper-bound construction in parallel.
 
 ### Why three spare words are different
 
