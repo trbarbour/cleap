@@ -1,0 +1,11 @@
+# Step CA31M. ../gate.py explains the kinds.
+driver	ca31m/Main.agda	--cubical-compatible	CA31M.Program as a program; what ca31m/run.py compares, counts and times
+library	ca31m/ca31m.agda-lib	name: cleap-agda-ca31m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31M/Adding.agda	--safe --cubical-compatible
+core-root	clients/CA31M/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA31M/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA31M/Program.agda	--safe --cubical-compatible	reads six limits and commands, and prints what is sent; what ca31m/run.py compares, counts and times when compiled
+core-root	clients/CA31M/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA31M/OneLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31M/OntoRest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31M/Twice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,53 @@
+processors 4, load before 0.75
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+target; demands; engine | time | allocated | live
+early, 1 row; 255 demands of 1; q | 10.23 (10.02 to 12.04) | 27350448 | 686496
+early, 1 row; 255 demands of 1; c | 10.81 (9.98 to 11.60) | 28079648 | 518184
+early, 1 row; 255 demands of 1; e | 45.30 (44.41 to 46.40) | 28171008 | 505424
+early, 1 row; 255 demands of 1; u | 9.91 (9.10 to 10.85) | 26107448 | 324224
+early, 1 row; 255 demands of 1; o | 9.25 (8.78 to 10.56) | 20868296 | 278080
+early, 1 row; 2 demands; q | 9.43 (8.86 to 10.30) | 20031376 | 389768
+early, 1 row; 2 demands; c | 9.61 (9.01 to 10.26) | 20033936 | 389616
+early, 1 row; 2 demands; e | 10.20 (9.59 to 11.37) | 20034216 | 389576
+early, 1 row; 2 demands; u | 8.48 (8.22 to 9.46) | 18314736 | 329456
+early, 1 row; 2 demands; o | 9.66 (8.93 to 10.95) | 20025064 | 389976
+early, 1 row; 255 demands of 0, then 255; q | 10.61 (9.12 to 11.44) | 27771208 | 586560
+early, 1 row; 255 demands of 0, then 255; c | 10.92 (10.12 to 11.66) | 28107488 | 505488
+early, 1 row; 255 demands of 0, then 255; e | 44.29 (42.78 to 46.02) | 28199208 | 492728
+early, 1 row; 255 demands of 0, then 255; u | 10.08 (9.27 to 10.96) | 26134288 | 319480
+early, 1 row; 255 demands of 0, then 255; o | 9.66 (8.67 to 9.80) | 20853656 | 283688
+half way, 128 of 256; 255 demands of 1; q | 17.73 (15.71 to 18.62) | 40551504 | 426544
+half way, 128 of 256; 255 demands of 1; c | 18.16 (17.96 to 19.96) | 47053664 | 446576
+half way, 128 of 256; 255 demands of 1; e | 51.93 (51.57 to 56.74) | 47145024 | 512304
+half way, 128 of 256; 255 demands of 1; u | 17.10 (16.34 to 18.07) | 47203848 | 298096
+half way, 128 of 256; 255 demands of 1; o | 14.53 (14.11 to 15.46) | 29902880 | 309160
+half way, 128 of 256; 2 demands; q | 13.94 (13.44 to 14.60) | 29130264 | 388984
+half way, 128 of 256; 2 demands; c | 13.70 (13.12 to 14.37) | 29129624 | 388984
+half way, 128 of 256; 2 demands; e | 14.35 (13.26 to 15.84) | 29129904 | 388984
+half way, 128 of 256; 2 demands; u | 13.56 (12.15 to 14.28) | 27468424 | 594856
+half way, 128 of 256; 2 demands; o | 14.39 (13.82 to 16.04) | 29059648 | 398744
+half way, 128 of 256; 255 demands of 0, then 255; q | 15.66 (15.24 to 19.94) | 36805792 | 278632
+half way, 128 of 256; 255 demands of 0, then 255; c | 15.50 (15.00 to 21.53) | 37142072 | 297368
+half way, 128 of 256; 255 demands of 0, then 255; e | 50.09 (48.92 to 52.21) | 37233792 | 371128
+half way, 128 of 256; 255 demands of 0, then 255; u | 17.71 (15.44 to 19.31) | 47514872 | 635320
+half way, 128 of 256; 255 demands of 0, then 255; o | 14.53 (13.34 to 15.38) | 29888240 | 313096
+late, 257 of 256; 255 demands of 1; q | 30.70 (28.67 to 32.32) | 76762088 | 1023792
+late, 257 of 256; 255 demands of 1; c | 31.46 (29.09 to 33.12) | 76700888 | 1007296
+late, 257 of 256; 255 demands of 1; e | 66.06 (63.70 to 71.15) | 76792248 | 1124280
+late, 257 of 256; 255 demands of 1; u | 31.94 (29.20 to 34.77) | 108729840 | 292352
+late, 257 of 256; 255 demands of 1; o | 21.58 (20.48 to 22.14) | 52702280 | 621376
+late, 257 of 256; 2 demands; q | 22.38 (21.23 to 23.34) | 51929528 | 299536
+late, 257 of 256; 2 demands; c | 21.59 (21.10 to 22.37) | 51928888 | 299536
+late, 257 of 256; 2 demands; e | 22.60 (21.98 to 24.18) | 51929168 | 324520
+late, 257 of 256; 2 demands; u | 21.70 (20.91 to 23.13) | 50328728 | 355168
+late, 257 of 256; 2 demands; o | 21.77 (21.30 to 22.91) | 51859048 | 302568
+late, 257 of 256; 255 demands of 0, then 255; q | 22.51 (20.67 to 25.27) | 59574592 | 315192
+late, 257 of 256; 255 demands of 0, then 255; c | 23.11 (22.36 to 27.27) | 59910872 | 586336
+late, 257 of 256; 255 demands of 0, then 255; e | 58.62 (56.85 to 62.93) | 60002592 | 400256
+late, 257 of 256; 255 demands of 0, then 255; u | 30.23 (29.74 to 32.99) | 129425416 | 295360
+late, 257 of 256; 255 demands of 0, then 255; o | 21.23 (20.84 to 22.82) | 52687640 | 621608
+another target in the code; 255 demands of 1; q | 9.36 (8.21 to 9.94) | 20357352 | 386208
+another target in the code; 255 demands of 1; c | 9.14 (8.67 to 9.86) | 20357352 | 386208
+another target in the code; 255 demands of 1; e | 9.41 (8.20 to 10.24) | 20357352 | 386208
+nothing; -; - | 3.40 (2.97 to 3.72) | 73952 | 53576

@@ -1,5 +1,5 @@
 import Cleap.Bridge.AddRefRec
-import Cleap.Bridge.M144Stops
+import Cleap.Bridge.NegFind
 
 /-!
 # Cleap.Tests.M144Tests: both reasons after two stops (step M144)
@@ -34,14 +34,13 @@ Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 set_option maxHeartbeats 2000 in
 #m144_find far.replyAny (Request.any far.input) runFar
 
-/-! What the command says today. -/
+/-! `#logic_neg_find` has this form since step M143A. -/
 
 /--
-error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000) has been reached
-
-Note: Use `set_option maxHeartbeats <num>` to set the limit.
-
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: #logic_neg_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the length of the last sum, about 257 bits),
+and it stopped at Lean's heartbeat limit (2000), while its reply was read.
+cuts of the round, read but not checked by the kernel: none
+Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 -/
 #guard_msgs in
 set_option maxHeartbeats 2000 in
@@ -189,7 +188,7 @@ info: settle
   interrupt: interrupted
   beats: both: the fast search reached one of its own limits (the number of rounds) | Lean's heartbeat limit (200000), while a proof was looked for that its inputs are defined, without cuts
   depth: the table's reply, since the fast search reached one of its own limits
-  other: thrown: a fault
+  other: the table's reply, since the fast search reached one of its own limits
 ---
 info: names
   interrupt: interrupted
@@ -218,14 +217,14 @@ info: evidence
 #guard_msgs in
 run_elab do outcomes (← `(odd.replyAny (Request.any odd.input) runO)) idle [.settle, .names, .round, .reply, .evidence]
 
-/-! The command goes on without what `seek` looks for if that stops, and then reads the whole record. If the heartbeats are gone, this can't end well, and the stage that used them up is named. -/
+/-! The command goes on without what `seek` looks for if that fails or stops, and then reads the whole record. If the heartbeats are gone, this can't end well, and the stage that used them up is named. -/
 
 /--
 info: seek
   interrupt: interrupted
   beats: both: the fast search reached one of its own limits (the number of rounds) | Lean's heartbeat limit (200000), while a rule left out was looked for, with cuts
   depth: the table's reply, since the fast search reached one of its own limits
-  other: thrown: a fault
+  other: the table's reply, since the fast search reached one of its own limits
 -/
 #guard_msgs in
 run_elab do outcomes (← `(strip.replyAny (Request.any strip.input) runS)) idle [.seek]
@@ -270,9 +269,12 @@ run_elab do
   -- Without `withShare`, which would give `Meta` the kernel's limit.
   for lim in [NegFind.limits, idle] do logInfo (← fresh do return (← tight do after (fun _ => pure ()) a (← (direct (fun _ => pure ()) a lim).run)).text)
 
-/-! Today this looks like a refusal by the kernel, which hasn't decided anything. -/
+/-! `#logic_neg_show` in the same place. Before step M143A this looked like a refusal by the kernel, which hasn't decided anything. -/
 
-/-- info: #logic_neg_show: the kernel does not confirm the reply read by reduction: (kernel) deterministic timeout -/
+/--
+info: #logic_neg_show: undecided: the kernel's check of the reply read by reduction stopped at the heartbeat limit
+Use `set_option maxHeartbeats <num>` to raise it.
+-/
 #guard_msgs in
 run_elab do
   let a ← asked (← `(odd.replyAny (Request.any odd.input) runO))
@@ -313,9 +315,9 @@ run_elab do
 
 /-! ## An interruption while the kernel checks the table's reply
 
-`#logic_neg_show` turns it into an ordinary error, that the kernel doesn't confirm the reply. Here it is thrown on. -/
+It is thrown on. Before step M143A, `#logic_neg_show` turned it into an ordinary error, that the kernel doesn't confirm the reply. -/
 
-/-- info: here: interrupted; `NegShow.confirms`: not accepted -/
+/-- info: `NegShow.confirms`: interrupted -/
 #guard_msgs in
 run_elab do
   let token ← IO.CancelToken.new
@@ -323,8 +325,7 @@ run_elab do
   let c : NegShow.Claim := { statement := ← mkEq (mkNatLit 2) (mkNatLit 2), proof := ← mkEqRefl (mkNatLit 2) }
   let said (x : MetaM String) : TermElabM String := fresh (token? := token) fun c s => fun c' s' => do
     try x c s c' s' catch e => return if e.isInterrupt then "interrupted" else "an error"
-  logInfo m!"here: {← said do return if (← M144Stops.confirms c) matches .ok _ then "accepted" else "not accepted"}; \
-    `NegShow.confirms`: {← said do return if (← NegShow.confirms c) matches .ok _ then "accepted" else "not accepted"}"
+  logInfo m!"`NegShow.confirms`: {← said do return if (← NegShow.confirms c) matches .ok _ then "accepted" else "not accepted"}"
 
 end Data
 

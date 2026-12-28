@@ -1,0 +1,9 @@
+# Step REP128 (doc/TASK-LEAN-AFTER-1201.md): the lists of six fields that a six-field table can lack are exactly 21.
+Cleap/Bridge/REP128Open.lean
+Cleap/Tests/REP128Data.lean
+Cleap/Tests/REP128Five.lean
+Cleap/Tests/REP128Four.lean
+Cleap/Tests/REP128One.lean
+Cleap/Tests/REP128Six.lean
+Cleap/Tests/REP128Three.lean
+Cleap/Tests/REP128Two.lean

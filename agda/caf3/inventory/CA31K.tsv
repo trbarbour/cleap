@@ -1,0 +1,11 @@
+# Step CA31K. ../gate.py explains the kinds.
+driver	ca31k/Main.agda	--cubical-compatible	CA31K.Program as a program; what ca31k/run.py compares, counts and times
+library	ca31k/ca31k.agda-lib	name: cleap-agda-ca31k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA31K/Rows.agda	--safe --cubical-compatible
+core-root	clients/CA31K/Same.agda	--safe --cubical-compatible
+core-root	clients/CA31K/Table.agda	--safe --cubical-compatible
+support-root	clients/CA31K/Program.agda	--safe --cubical-compatible	Text in and out, and the wrong table; safe and compatible, as the library asks
+refused	test/refused/CA31K/ForkUncounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31K/GivenBackEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31K/StaleRow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
