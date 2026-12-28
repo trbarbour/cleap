@@ -6,7 +6,7 @@ import Cleap.Bridge.M159Confirm
 doc/TASK-LEAN-AFTER-1258.md M165; doc/reports/REPORT-M165.md. Step M159's `#m159_picked` looks at the evidence first, and then has the kernel run the packed check or today's. Here the two parts can be taken apart, so that the look alone can be measured.
 
 * `ruledCheck` looks and then always runs today's check, or also packs where the look says so. `#m165_selected` always runs today's check.
-* **The look takes objects from the command's heartbeats**, about three for each number in the lines. So evidence that today's command accepts at its limit with nothing to spare stops when the look comes before the same check. `uncounted` gives them back. `#m165_uncounted` is `#m159_picked` with it.
+* **The look makes objects, and they count as heartbeats of the command**: some hundred for 100 to 300 numbers. So evidence that today's command accepts at its limit with nothing to spare stops when the look comes before the same check. `uncounted` gives them back. `#m165_uncounted` is `#m159_picked` with it.
 -/
 
 namespace Cleap.Bridge.M165Limits

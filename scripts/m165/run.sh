@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Step M165 (doc/TASK-LEAN-AFTER-1258.md): the runs behind doc/reports/REPORT-M165.md. Outside the build and CI. PROTOCOL.md says what is measured.
 #   LAKE_ARTIFACT_CACHE=false scripts/m165/run.sh DIR
-# Use a machine that does nothing else, with 16 GB. It takes about an hour and a half.
+# Use a machine that does nothing else, with 16 GB. It takes about two hours.
 set -euo pipefail
 out=$(mkdir -p "$1" && cd "$1" && pwd)
 options=(-Dbackward.match.sparseCases=false -DautoImplicit=false)
@@ -35,5 +35,7 @@ named 'bakery-77|dense-(56-50|76-100|80-35)' > "$out/wrong-last.in"
 M165_MODE=times M165_FILE="$out/again.in" M165_OUT="$out/again.txt" M165_RUNS=10 lake env lean "${options[@]}" "$here/Runs.lean"
 turn wrong-first wrong-first
 turn wrong-last wrong-last
+named 'bakery-(45|70|84)|exams-(7|8|9)' > "$out/first.in"
+turn check-first first
 cat "$out"/wrong-{first,last}.txt > "$out/wrong.txt"
 python3 -B "$here/summary.py" --pack "$out" > "$here/recorded.txt"

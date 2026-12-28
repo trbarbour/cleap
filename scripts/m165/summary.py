@@ -22,7 +22,7 @@ Record = dict[str, tuple[Said, list[int]]]
 def pack(out: Path) -> None:
     said: dict[Said, int] = {}
     other: list[str] = []
-    for name in [*RUNS, "needs"]:
+    for name in [*RUNS, "needs", "first"]:
         found: dict[tuple[Key, Said], dict[str, list[str]]] = {}
         for line in (out / f"{name}.txt").read_text(encoding="utf-8").splitlines():
             request, lines, what, way, _, *rest = line.split("\t")
@@ -144,6 +144,16 @@ def needs() -> None:
         [*k, f"{int(v['spent', 'today'][0]) // 1000:,}", *(f"{int(v['spent', w][1]) // 1000:,}" for w in ["today", "picked"])] for k, v in limits.items() if ("heartbeats", "today") not in v])
 
 
+def first() -> None:
+    print("## The kernel's check alone, where line 0 is wrong\n\nMedians in ms, smallest and largest in brackets\n")
+    found: dict[tuple[str, str], dict[str, list[int]]] = {}
+    for line in (HERE / "needs.tsv").read_text(encoding="utf-8").splitlines():
+        run, request, n, what, way, *rest = line.split("\t")
+        if run == "first":
+            found.setdefault((request, n), {}).setdefault(way, []).append(int(rest[0]) // 1000)
+    table(["Request", "Lines", "today", "picked"], [[*k, *(f"{statistics.median(v[w]):,.0f} ({min(v[w])} to {max(v[w])})" for w in ["today", "picked"])] for k, v in found.items()])
+
+
 def large(records: dict[Key, Record]) -> None:
     print("## Where the ordinary limits stop a command\n")
     table(["Request", "Lines", *WAYS], [[k[0], k[1], *(r[w][0][0][:60].replace("|", "/") for w in WAYS)] for k, r in records.items()])
@@ -168,6 +178,7 @@ def main() -> int:
     times("Long evidence, Lean's ordinary limits", found["times"], "right")
     times("Repeated after the counted run", found["again"], "right")
     times("Wrong lines that looked slower in one run, repeated", found["wrong"], "line 0 wrong", "last line wrong")
+    first()
     short(found["short"])
     needs()
     large(found["large"])

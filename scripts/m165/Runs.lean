@@ -13,6 +13,7 @@ import Cleap.Bridge.M98Client
 
 * `times`: the whole commands in turns, `M165_RUNS` times, the look at the evidence alone, and wrong evidence;
 * `wrong-first`, `wrong-last`: one kind of wrong evidence, `M165_RUNS` times;
+* `check-first`: the kernel's check alone, where line 0 is wrong, `M165_RUNS` times;
 * `forms`: the same evidence written in other ways;
 * `needs`: how many heartbeats each part takes, and the smallest limits under which each command accepts; `near`: also what each says just below, at and just above those limits;
 * `spent`: only the heartbeats, and what each command says under the ordinary limits;
@@ -228,6 +229,21 @@ def spent (check : Check) (ev : String) : CommandElabM (Nat × Nat) := do
   set s
   at_.get
 
+/-- The kernel's check alone, in microseconds, whether the evidence is accepted or refused. -/
+def checkTime (check : Check) (ev : String) : CommandElabM Nat := do
+  let s ← get
+  let took ← IO.mkRef 0
+  let stx ← parse (text "#logic_neg_confirm" ev)
+  let probe : Check := fun r w => do
+    let start ← IO.monoNanosNow
+    let v ← check r w
+    took.set (((← IO.monoNanosNow) - start) / 1000)
+    return v
+  withScope (fun s => { s with opts := Elab.async.set s.opts false }) <| liftTermElabM do
+    try discard <| runWith `probe probe ⟨stx[1]⟩ (some ⟨stx[2][1]⟩) `t catch _ => pure ()
+  set s
+  took.get
+
 /-- The smallest `n` in `(lo, hi]` with `ok n`, if `ok` holds at `hi` and from the first such `n` on. -/
 partial def least (ok : Nat → CommandElabM Bool) (lo hi : Nat) : CommandElabM Nat := do
   if hi ≤ lo + 1 then return hi
@@ -312,6 +328,9 @@ elab "measured" : command => do
       if x.D.lines.length > 1 then turns put "last line wrong" (evidence (raised (x.D.lines.length - 1) x.D)) 1
     else if mode == "wrong-first" then turns put "line 0 wrong" (evidence (raised 0 x.D)) (← env "M165_RUNS").toNat!
     else if mode == "wrong-last" then turns put "last line wrong" (evidence (raised (x.D.lines.length - 1) x.D)) (← env "M165_RUNS").toNat!
+    else if mode == "check-first" then
+      for run in [0:(← env "M165_RUNS").toNat!] do
+        for (way, how) in turned [("today", M19Confirm.checked), ("picked", pickedCheck)] run do put "check, line 0 wrong" way run s!"{← checkTime how (evidence (raised 0 x.D))}"
     else if mode == "spent" then
       for (way, how) in [("today", M19Confirm.checked), ("picked", pickedCheck)] do
         try

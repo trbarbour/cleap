@@ -42,6 +42,12 @@ times	dense-56-5	20	look	counted	1356	1024	true	1120	769
 times	dense-56-5	20	look	uncounted	1424	0	true	1120	769
 times	dense-76-100	20	look	counted	2125	1184	false	1520	0
 times	dense-76-100	20	look	uncounted	1705	0	false	1520	0
+again	bakery-50	51	look	counted	3047	2065	true	2550	2500
+again	bakery-50	51	look	uncounted	3095	0	true	2550	2500
+again	exams-9	113	look	counted	14136	9040	true	8136	7464
+again	exams-9	113	look	uncounted	15420	0	true	8136	7464
+again	dense-56-50	20	look	counted	1341	1024	false	1120	35
+again	dense-56-50	20	look	uncounted	1328	0	false	1120	35
 short	m23 A:237 0	4	look	counted	143	193	true	16	9
 short	m23 A:237 0	4	look	uncounted	134	0	true	16	9
 short	m23 A:375 0	7	look	counted	162	318	true	28	18
@@ -1648,3 +1654,63 @@ needs	dense-72-90	20	heartbeats	picked	28136
 needs	dense-72-90	20	depth	picked	51
 needs	dense-72-90	20	spent	uncounted	8899716	27956646
 needs	dense-72-90	20	heartbeats	uncounted	28135
+first	bakery-84	85	check, line 0 wrong	today	103079
+first	bakery-84	85	check, line 0 wrong	picked	172262
+first	bakery-84	85	check, line 0 wrong	picked	165462
+first	bakery-84	85	check, line 0 wrong	today	107210
+first	bakery-84	85	check, line 0 wrong	today	127390
+first	bakery-84	85	check, line 0 wrong	picked	230077
+first	bakery-84	85	check, line 0 wrong	picked	222679
+first	bakery-84	85	check, line 0 wrong	today	104504
+first	bakery-84	85	check, line 0 wrong	today	103801
+first	bakery-84	85	check, line 0 wrong	picked	169430
+first	exams-7	61	check, line 0 wrong	today	76976
+first	exams-7	61	check, line 0 wrong	picked	116992
+first	exams-7	61	check, line 0 wrong	picked	109024
+first	exams-7	61	check, line 0 wrong	today	77139
+first	exams-7	61	check, line 0 wrong	today	76373
+first	exams-7	61	check, line 0 wrong	picked	111098
+first	exams-7	61	check, line 0 wrong	picked	111920
+first	exams-7	61	check, line 0 wrong	today	75970
+first	exams-7	61	check, line 0 wrong	today	79903
+first	exams-7	61	check, line 0 wrong	picked	108072
+first	bakery-45	46	check, line 0 wrong	today	50707
+first	bakery-45	46	check, line 0 wrong	picked	67258
+first	bakery-45	46	check, line 0 wrong	picked	72223
+first	bakery-45	46	check, line 0 wrong	today	46714
+first	bakery-45	46	check, line 0 wrong	today	51708
+first	bakery-45	46	check, line 0 wrong	picked	70971
+first	bakery-45	46	check, line 0 wrong	picked	72203
+first	bakery-45	46	check, line 0 wrong	today	56226
+first	bakery-45	46	check, line 0 wrong	today	46953
+first	bakery-45	46	check, line 0 wrong	picked	70687
+first	bakery-70	71	check, line 0 wrong	today	106914
+first	bakery-70	71	check, line 0 wrong	picked	171950
+first	bakery-70	71	check, line 0 wrong	picked	134367
+first	bakery-70	71	check, line 0 wrong	today	80677
+first	bakery-70	71	check, line 0 wrong	today	77257
+first	bakery-70	71	check, line 0 wrong	picked	134857
+first	bakery-70	71	check, line 0 wrong	picked	127030
+first	bakery-70	71	check, line 0 wrong	today	80180
+first	bakery-70	71	check, line 0 wrong	today	91045
+first	bakery-70	71	check, line 0 wrong	picked	125955
+first	exams-8	85	check, line 0 wrong	today	98810
+first	exams-8	85	check, line 0 wrong	picked	174507
+first	exams-8	85	check, line 0 wrong	picked	168770
+first	exams-8	85	check, line 0 wrong	today	91382
+first	exams-8	85	check, line 0 wrong	today	100580
+first	exams-8	85	check, line 0 wrong	picked	153107
+first	exams-8	85	check, line 0 wrong	picked	161933
+first	exams-8	85	check, line 0 wrong	today	96406
+first	exams-8	85	check, line 0 wrong	today	96689
+first	exams-8	85	check, line 0 wrong	picked	153338
+first	exams-9	113	check, line 0 wrong	today	121322
+first	exams-9	113	check, line 0 wrong	picked	323141
+first	exams-9	113	check, line 0 wrong	picked	248077
+first	exams-9	113	check, line 0 wrong	today	177560
+first	exams-9	113	check, line 0 wrong	today	197931
+first	exams-9	113	check, line 0 wrong	picked	242736
+first	exams-9	113	check, line 0 wrong	picked	249983
+first	exams-9	113	check, line 0 wrong	today	135444
+first	exams-9	113	check, line 0 wrong	today	175336
+first	exams-9	113	check, line 0 wrong	picked	243117
