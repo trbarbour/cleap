@@ -1,5 +1,19 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1258 and #1260
+
+28 December 2026 · [Review](REVIEW-LEAN-AFTER-1258.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1258.md#dispatch) · [Main through #1312](https://github.com/trbarbour/cleap/tree/be9e3a710e05983cd126d2d6187236abf04083e6)
+
+**Start here.** All twenty assignments have results. LU7, M161–169 and REP136–146 start independently. Reserve LU7 for usability. Prioritise M161, M163, M165, REP136–139 and REP142. Claude checks owners, schedules and integrates.
+
+- **Try it now.** [LU6 desk tutorial](../scripts/lu6/TRY.md) and [answers](../scripts/lu6/ANSWERS.md). Scripted rehearsal only. Keep independent reader feedback separate.
+- **Shipped.** #1295 ([M143A](reports/REPORT-M143A.md), covering M152, M153 and M156) implements M143, M144 and M146. The isolated name-order rerun included multi-command files. The finder settled 864/941 against 783. No M145 timing exception used.
+- **Reopen M145 with Tim.** The [original approval](DECISION-M143-M146.md) preceded [M155](reports/REPORT-M155.md). At 60 facts, widening every sum loses a settled answer on back:293. Main remains at 1,024/128/256 bits for table/round/final. Recommend 1,024/128/1,024 instead, with M161 checking the final candidate. Defer automatic retry. Preserve the 100 ms rule.
+- **Other advice pending.** Favour M154 any-result sums subject to expansion and naming checks and a specific decision on boxes (5,1), +247 ms. Favour M159 selective packing after an ordinary-limit comparison. Keep M157–158 explanations and M160 replay experimental.
+- **Proofs.** [REP129](reports/REPORT-REP129.md) closes 1,959 tails. Seven fields now need 6,399–6,433 fixed orders. For 1,960 tails the review gives compatible triples that cannot glue and a proposed way to exclude that obstruction for actual covers. Neither new step is yet a Lean result. REP132 settles 62/64 previous environments. REP133–135 lead to nested failure paths, metadata and two shared arguments.
+
+Earlier dispatches and pending decisions below are historical.
+
 ## Current checkpoint after #1201
 
 [Review](REVIEW-LEAN-AFTER-1201.md) · [Twenty briefs](TASK-LEAN-AFTER-1201.md#dispatch) · [Main through #1257](https://github.com/trbarbour/cleap/tree/c0e7d49f9158c8249a417565d5e62a1fa2ca18a7)
