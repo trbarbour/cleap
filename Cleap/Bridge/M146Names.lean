@@ -3,7 +3,7 @@ import Cleap.Bridge.NegShow
 /-!
 # Cleap.Bridge.M146Names: when `#logic_neg_show` reads the names of the unknowns (step M146, an experiment)
 
-doc/TASK-LEAN-AFTER-1147.md M146; doc/reports/REPORT-M146.md. The command settles the answer, records the table's reply with the kernel's check, reads the names, and writes the text. Reading the names is short, and it looks at the heartbeat limit. So a reply that was just checked can
+doc/TASK-LEAN-AFTER-1147.md M146; doc/reports/REPORT-M146.md. Since step M143A the command reads the names before the record. Before that it settled the answer, recorded the table's reply with the kernel's check, read the names, and wrote the text. Reading the names is short, and it looks at the heartbeat limit. So a reply that was just checked could
 be lost there, with Lean's message about the limit in its place. No command uses this module.
 
 * `Order`, `textBy`, `text`: the same functions in three orders: the names last (`now`), before the record, and before the answer is settled.
@@ -22,9 +22,9 @@ open Cleap.Bridge.NegTableGen (operandNames)
 
 /-- Where the names are read. -/
 inductive Order where
-  /-- After the record: today's order. -/
+  /-- After the record: the command's order until step M143A. -/
   | now
-  /-- After the answer is settled, before the record. -/
+  /-- After the answer is settled, before the record: the command's order since step M143A. -/
   | record
   /-- Before the answer is settled. -/
   | settle
@@ -37,7 +37,9 @@ def settled (a : Asked) : MetaM (Option (Expr × Expr)) := tryCatchRuntimeEx a.s
 def textBy (settle : Asked → MetaM (Option (Expr × Expr))) (o : Order) (a : Asked) : MetaM String := do
   let names := operandNames a.type.getAppArgs
   match o with
-  | .now => a.text (← settle a)
+  | .now =>
+    let r ← a.record (← settle a)
+    return r.text (← names)
   | .record =>
     let s ← settle a
     let ops ← names
@@ -46,7 +48,7 @@ def textBy (settle : Asked → MetaM (Option (Expr × Expr))) (o : Order) (a : A
     let ops ← names
     return (← a.record (← settle a)).text ops
 
-/-- With `now` it is `NegShow.answerText`'s. -/
+/-- With `record` it is `NegShow.answerText`'s. -/
 def text : Order → Asked → MetaM String := textBy settled
 
 /-! ## Work under a limit -/

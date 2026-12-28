@@ -1,0 +1,30 @@
+live MB, sampled at small collections (-G1 -A256k -F0.1), in 20 calls
+trees | way | first pair | all pairs
+nested 40 | keeps nothing | 0.12 | 3.75
+nested 40 | at once, shelf | 0.23 | 3.74
+nested 40 | at once, no shelf | 0.19 | 3.72
+nested 40 | for later, shelf | 0.24 | 3.73
+loose 40 | keeps nothing | 0.09 | 7.46
+loose 40 | at once, shelf | 0.70 | 7.66
+loose 40 | at once, no shelf | 0.70 | 7.73
+loose 40 | for later, shelf | 0.69 | 7.40
+captured 40 | keeps nothing | 0.09 | 5.11
+captured 40 | at once, shelf | 0.47 | 5.12
+captured 40 | at once, no shelf | 0.47 | 5.12
+captured 40 | for later, shelf | 0.46 | 5.08
+triangle 60 | keeps nothing | 0.09 | 1.26
+triangle 60 | at once, shelf | 1.19 | 1.19
+triangle 60 | at once, no shelf | 1.23 | 1.23
+triangle 60 | for later, shelf | 1.19 | 1.23
+common-last 5 | keeps nothing | 0.09 | 10.39
+common-last 5 | at once, shelf | 0.21 | 10.38
+common-last 5 | at once, no shelf | 0.22 | 10.44
+common-last 5 | for later, shelf | 0.21 | 10.38
+woven 6 | keeps nothing | 0.09 | 14.27
+woven 6 | at once, shelf | 1.70 | 14.20
+woven 6 | at once, no shelf | 1.69 | 14.29
+woven 6 | for later, shelf | 1.69 | 14.20
+captured 40 and loose 40 in turn | room for 2 | 1.05 | 7.51
+captured 40 and loose 40 in turn | room for 1 | 1.05 | 7.70
+captured 40 after a decision, one place | the same | 0.13 | 0.48
+captured 40 after a decision, one place | the opposite in turn | 0.48 | 4.77

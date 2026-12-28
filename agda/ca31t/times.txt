@@ -1,0 +1,101 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+elapsed: the whole process, reading and printing included; live: the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.54 (0.49-0.80) | 0.06 | 0.05
+32 blocks of 4 draws, 255 neighbours and row 0 | b | 32.79 (31.83-33.16) | 73.11 | 1.86
+32 blocks of 4 draws, 255 neighbours and row 0 | c 0 | 55.57 (54.78-56.18) | 245.49 | 0.60
+32 blocks of 4 draws, 255 neighbours and row 0 | c 15 | 35.95 (35.53-36.60) | 88.39 | 0.78
+32 blocks of 4 draws, 255 neighbours and row 0 | k 0 | 30.56 (29.77-30.94) | 76.58 | 0.93
+32 blocks of 4 draws, 255 neighbours and row 0 | k 15 | 30.93 (30.51-31.51) | 74.28 | 1.04
+32 blocks of 4 draws, 255 neighbours and row 0 | i 0 | 46.33 (45.44-47.26) | 230.19 | 0.63
+32 blocks of 4 draws, 255 neighbours and row 0 | i 15 | 26.39 (25.79-27.02) | 73.80 | 0.77
+32 blocks of 4 draws, 255 neighbours and row 0 | i 9999 | 24.03 (23.32-24.67) | 59.40 | 1.80
+32 blocks of 4 draws, 255 neighbours and row 0 | a 0 | 55.12 (52.59-56.04) | 234.95 | 0.60
+32 blocks of 4 draws, 255 neighbours and row 0 | a 15 | 28.49 (27.05-28.98) | 75.51 | 0.78
+32 blocks of 4 draws, 255 neighbours and row 0 | j 15 3 | 28.57 (26.07-29.41) | 77.39 | 0.78
+32 blocks of 4 draws, 255 neighbours and row 0 | l 15 3 | 46.78 (45.49-47.44) | 96.98 | 0.78
+32 blocks of 4 draws, 256 far apart | b | 60.89 (58.97-62.80) | 111.81 | 15.77
+32 blocks of 4 draws, 256 far apart | c 0 | 53.16 (50.52-53.78) | 231.94 | 0.60
+32 blocks of 4 draws, 256 far apart | c 15 | 48.03 (46.42-49.31) | 122.35 | 1.58
+32 blocks of 4 draws, 256 far apart | k 0 | 53.25 (51.41-55.37) | 113.86 | 13.33
+32 blocks of 4 draws, 256 far apart | k 15 | 56.15 (52.71-56.94) | 112.56 | 13.45
+32 blocks of 4 draws, 256 far apart | i 0 | 43.52 (40.84-44.46) | 216.50 | 0.61
+32 blocks of 4 draws, 256 far apart | i 15 | 39.56 (36.60-40.27) | 107.99 | 1.56
+32 blocks of 4 draws, 256 far apart | i 9999 | 60.21 (54.89-64.72) | 98.10 | 15.94
+32 blocks of 4 draws, 256 far apart | a 0 | 51.51 (49.78-52.65) | 221.40 | 0.60
+32 blocks of 4 draws, 256 far apart | a 15 | 39.89 (36.63-41.03) | 108.70 | 1.56
+32 blocks of 4 draws, 256 far apart | j 15 3 | 41.24 (39.14-42.48) | 111.90 | 1.56
+32 blocks of 4 draws, 256 far apart | l 15 3 | 60.99 (57.78-62.13) | 131.30 | 1.58
+32 blocks of 4 draws, 1 row 256 times | b | 23.49 (21.48-23.91) | 29.49 | 1.17
+32 blocks of 4 draws, 1 row 256 times | c 15 | 25.35 (24.40-25.86) | 41.34 | 0.64
+32 blocks of 4 draws, 1 row 256 times | k 15 | 22.53 (21.68-23.18) | 29.75 | 0.59
+32 blocks of 4 draws, 1 row 256 times | i 15 | 16.77 (15.51-17.42) | 27.54 | 0.64
+32 blocks of 4 draws, 1 row 256 times | a 15 | 17.12 (16.13-17.69) | 27.83 | 0.64
+32 blocks of 4 draws, 2048 far apart | b | 544.59 (519.60-548.68) | 850.80 | 118.20
+32 blocks of 4 draws, 2048 far apart | c 15 | 362.09 (350.98-368.00) | 961.87 | 2.69
+32 blocks of 4 draws, 2048 far apart | k 15 | 445.38 (435.04-452.77) | 858.02 | 98.60
+32 blocks of 4 draws, 2048 far apart | i 15 | 280.36 (264.22-283.67) | 846.70 | 2.67
+32 blocks of 4 draws, 2048 far apart | a 15 | 282.81 (268.47-286.01) | 852.67 | 2.67
+4 blocks of 62 draws, 255 neighbours and row 0 | b | 109.28 (101.39-111.03) | 167.89 | 2.56
+4 blocks of 62 draws, 255 neighbours and row 0 | c 0 | 135.37 (128.20-136.81) | 207.39 | 0.57
+4 blocks of 62 draws, 255 neighbours and row 0 | c 15 | 123.05 (117.94-126.53) | 175.82 | 0.90
+4 blocks of 62 draws, 255 neighbours and row 0 | k 0 | 133.39 (125.32-147.44) | 181.08 | 0.86
+4 blocks of 62 draws, 255 neighbours and row 0 | k 15 | 123.09 (117.26-124.85) | 173.21 | 1.19
+4 blocks of 62 draws, 255 neighbours and row 0 | i 0 | 59.18 (56.45-59.67) | 108.53 | 0.67
+4 blocks of 62 draws, 255 neighbours and row 0 | i 15 | 57.84 (55.11-58.98) | 83.23 | 0.78
+4 blocks of 62 draws, 255 neighbours and row 0 | i 9999 | 58.15 (54.91-60.23) | 80.33 | 1.74
+4 blocks of 62 draws, 255 neighbours and row 0 | a 0 | 102.81 (97.39-104.11) | 198.38 | 0.57
+4 blocks of 62 draws, 255 neighbours and row 0 | a 15 | 69.62 (66.30-72.37) | 104.37 | 0.78
+4 blocks of 62 draws, 255 neighbours and row 0 | j 15 3 | 98.31 (93.57-99.91) | 331.46 | 0.79
+4 blocks of 62 draws, 255 neighbours and row 0 | l 15 3 | 210.07 (200.77-213.58) | 515.36 | 0.91
+4 blocks of 62 draws, 256 far apart | b | 161.77 (152.82-164.94) | 186.98 | 14.71
+4 blocks of 62 draws, 256 far apart | c 0 | 135.89 (134.75-138.17) | 205.37 | 0.57
+4 blocks of 62 draws, 256 far apart | c 15 | 150.23 (148.47-151.39) | 189.32 | 1.43
+4 blocks of 62 draws, 256 far apart | k 0 | 141.13 (136.81-142.50) | 188.88 | 4.60
+4 blocks of 62 draws, 256 far apart | k 15 | 154.77 (147.98-158.07) | 187.82 | 5.24
+4 blocks of 62 draws, 256 far apart | i 0 | 58.45 (56.15-59.50) | 106.50 | 0.67
+4 blocks of 62 draws, 256 far apart | i 15 | 61.14 (59.19-62.34) | 91.29 | 1.08
+4 blocks of 62 draws, 256 far apart | i 9999 | 68.47 (65.14-74.32) | 89.69 | 7.16
+4 blocks of 62 draws, 256 far apart | a 0 | 102.32 (97.93-104.45) | 196.35 | 0.57
+4 blocks of 62 draws, 256 far apart | a 15 | 71.69 (67.87-73.42) | 111.74 | 1.08
+4 blocks of 62 draws, 256 far apart | j 15 3 | 102.98 (97.89-104.64) | 339.47 | 1.09
+4 blocks of 62 draws, 256 far apart | l 15 3 | 238.49 (230.44-239.95) | 528.81 | 1.45
+4 blocks of 62 draws, 1 row 256 times | b | 89.79 (85.80-90.57) | 122.34 | 1.73
+4 blocks of 62 draws, 1 row 256 times | c 15 | 91.28 (87.13-91.87) | 127.25 | 0.63
+4 blocks of 62 draws, 1 row 256 times | k 15 | 90.41 (86.09-91.57) | 123.32 | 0.62
+4 blocks of 62 draws, 1 row 256 times | i 15 | 49.00 (46.47-50.92) | 40.35 | 0.60
+4 blocks of 62 draws, 1 row 256 times | a 15 | 51.07 (48.37-51.77) | 45.69 | 0.60
+4 blocks of 62 draws, 2048 far apart | b | 1302.44 (1267.09-1311.47) | 1478.17 | 108.75
+4 blocks of 62 draws, 2048 far apart | c 15 | 1159.16 (1147.57-1177.72) | 1506.50 | 2.54
+4 blocks of 62 draws, 2048 far apart | k 15 | 1212.37 (1195.60-1234.93) | 1489.88 | 33.02
+4 blocks of 62 draws, 2048 far apart | i 15 | 444.66 (434.79-461.32) | 712.53 | 2.19
+4 blocks of 62 draws, 2048 far apart | a 15 | 537.17 (527.21-544.92) | 885.28 | 2.19
+512 blocks of 4 draws, 255 neighbours and row 0 | b | 97.14 (94.21-99.56) | 184.67 | 7.38
+512 blocks of 4 draws, 255 neighbours and row 0 | c 0 | 1298.46 (1179.64-1341.20) | 2742.14 | 5.24
+512 blocks of 4 draws, 255 neighbours and row 0 | c 15 | 216.29 (206.32-225.82) | 384.45 | 6.64
+512 blocks of 4 draws, 255 neighbours and row 0 | k 0 | 98.64 (94.52-99.83) | 187.92 | 5.92
+512 blocks of 4 draws, 255 neighbours and row 0 | k 15 | 98.30 (96.09-100.28) | 185.52 | 6.05
+512 blocks of 4 draws, 255 neighbours and row 0 | i 0 | 1297.55 (1270.05-1517.97) | 2717.93 | 5.52
+512 blocks of 4 draws, 255 neighbours and row 0 | i 15 | 192.72 (187.85-203.07) | 361.04 | 6.72
+512 blocks of 4 draws, 255 neighbours and row 0 | i 9999 | 87.00 (83.45-88.85) | 161.83 | 8.02
+512 blocks of 4 draws, 255 neighbours and row 0 | a 0 | 1264.24 (1218.62-1353.19) | 2725.04 | 5.24
+512 blocks of 4 draws, 255 neighbours and row 0 | a 15 | 196.81 (189.64-209.27) | 364.27 | 6.66
+512 blocks of 4 draws, 255 neighbours and row 0 | j 15 3 | 199.38 (187.82-216.27) | 364.95 | 6.73
+512 blocks of 4 draws, 255 neighbours and row 0 | l 15 3 | 234.40 (231.24-250.22) | 397.18 | 6.65
+512 blocks of 4 draws, 256 far apart | b | 552.41 (540.28-559.10) | 691.49 | 156.02
+512 blocks of 4 draws, 256 far apart | c 0 | 1153.00 (1124.12-1176.81) | 2546.28 | 5.24
+512 blocks of 4 draws, 256 far apart | c 15 | 551.65 (539.71-606.82) | 844.17 | 14.97
+512 blocks of 4 draws, 256 far apart | k 0 | 524.95 (462.12-549.78) | 694.16 | 156.47
+512 blocks of 4 draws, 256 far apart | k 15 | 560.99 (488.62-576.32) | 692.29 | 157.42
+512 blocks of 4 draws, 256 far apart | i 0 | 1157.92 (1103.10-1623.53) | 2520.47 | 5.25
+512 blocks of 4 draws, 256 far apart | i 15 | 529.81 (515.50-534.42) | 820.02 | 14.87
+512 blocks of 4 draws, 256 far apart | i 9999 | 562.29 (554.84-567.65) | 668.03 | 160.70
+512 blocks of 4 draws, 256 far apart | a 0 | 1167.16 (1138.99-1174.79) | 2529.17 | 5.24
+512 blocks of 4 draws, 256 far apart | a 15 | 525.61 (508.07-535.78) | 820.97 | 14.93
+512 blocks of 4 draws, 256 far apart | j 15 3 | 534.44 (511.22-565.26) | 824.25 | 14.96
+512 blocks of 4 draws, 256 far apart | l 15 3 | 584.42 (571.12-609.22) | 857.28 | 14.97
+512 blocks of 4 draws, 1 row 256 times | b | 85.11 (84.03-86.84) | 134.24 | 5.06
+512 blocks of 4 draws, 1 row 256 times | c 15 | 156.00 (150.88-160.80) | 274.74 | 5.27
+512 blocks of 4 draws, 1 row 256 times | k 15 | 81.95 (79.92-83.10) | 134.54 | 4.43
+512 blocks of 4 draws, 1 row 256 times | i 15 | 142.03 (136.32-146.84) | 251.14 | 5.26
+512 blocks of 4 draws, 1 row 256 times | a 15 | 142.89 (137.04-148.62) | 251.66 | 5.25

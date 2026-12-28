@@ -1,0 +1,2 @@
+compared: 1500 sequences with 7452 calls, 789 served from the shelf; 2890 after a decision; 13 with results written by hand; none differs
+neighbours with the same name: another decision 602, other fuel 2009, the same label 991

@@ -1,0 +1,12 @@
+# Step CA31G. ../gate.py explains the kinds.
+driver	ca31g/Main.agda	--cubical-compatible	CA31G.Program as a program; what ca31g/run.py compares, counts and times
+library	ca31g/ca31g.agda-lib	name: cleap-agda-ca31g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31G/Combine.agda	--safe --cubical-compatible
+core-root	clients/CA31G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA31G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA31G/OfBlocks.agda	--safe --cubical-compatible
+support-root	clients/CA31G/Program.agda	--safe --cubical-compatible	reads blocks with weights and prints masses, limits or a tuple with two weights; what ca31g/run.py compares, counts and times when compiled
+refused	test/refused/CA31G/AnyWeight.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31G/ByCount.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31G/HiddenCompletions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31G/NotTurned.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

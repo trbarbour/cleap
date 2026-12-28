@@ -186,24 +186,24 @@ def again (n : Nat) (check : Environment → Declaration → Except Kernel.Excep
 #guard_msgs in
 #eval again 5 fun env d => checkFresh env 5000 5000 d none
 
-/-! ## An interruption that becomes a message
+/-! ## An interruption that became a message
 
-`NegShow.confirms`, which `#logic_neg_show` uses, asks the kernel itself and turns every constructor into text, `interrupted` too. So there an interruption counts as a claim that isn't confirmed. -/
+`NegShow.confirms`, which `#logic_neg_show` uses, asks the kernel itself. It turned every constructor into text, `interrupted` too, so an interruption counted as a claim that isn't confirmed. Since step M143A it is thrown on. -/
 
 /-- `True`, which the kernel would accept, with the token set. -/
 def shown : CommandElabM Unit := do
   let t ← IO.CancelToken.new
   t.set
   let o ← scratch do
-    let x : MetaM (Except MessageData Unit) := withTheReader Core.Context ({ · with cancelTk? := some t }) do
+    let x : MetaM (Except (NegShow.Unconfirmed MessageData) Unit) := withTheReader Core.Context ({ · with cancelTk? := some t }) do
       NegShow.confirms { statement := mkConst ``True, proof := mkConst ``True.intro }
     match ← x with
     | .ok () => return "confirmed"
-    | .error m => return s!"not confirmed: {← m.toString}"
+    | .error m => return s!"not confirmed: {← m!"{m}".toString}"
   match o with | .ok s => logInfo s | .error e => logInfo s!"throws {← look e}"
 
 /--
-info: not confirmed: (kernel) interrupted
+info: throws the interruption
 -/
 #guard_msgs in
 #eval shown

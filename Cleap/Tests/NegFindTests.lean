@@ -179,12 +179,14 @@ cuts of the round, beside the outcome: none
 #guard_msgs in
 #logic_neg_find pinned.reply (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.findNot1.excluded⟩)) runP
 
-/-! The rows of a requested value are read only where the result is a difference (step M9). -/
+/-! **A requested value of a sum** has an answer since step M143A. The table has none. -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the equation of the requested value isn't one that the fast search reads:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-cuts of the round, beside the outcome: budget cut at stage 2
+info: this value is excluded, since these can't hold together:
+  guard 1: 5 ≤ a + b
+  guard 2: a ≤ 1
+  guard 3: b ≤ 1
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find M9Client.partBare.reply (Request.value (M9Client.partBare.input 5 1 1) (.ofNat 9)) M9Client.runB
