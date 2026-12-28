@@ -1,0 +1,92 @@
+compared: 5760 queries: one by one, all together, and in chunks of 1, 2, 3, 5, 9 numbers
+queries: 5760
+  without a number: 660
+  with a number twice in a row: 3571
+  with a miss between two rows: 1194
+  with a cut search: 1157
+numbers: 25051
+noticed, in chunks of 2: a miss taken for the end, in 3430 queries; a repeat left out between chunks, in 2427
+refused: 11 malformed requests
+what one request does: how many batches, the halvings of the blocks, the labels looked through for them (going), and draws followed (draws)
+Engines: r one by one, b all together, c in chunks of one number more, k the same with what GHC keeps from chunk to chunk
+request | engine | batches | halvings | going | draws
+32 blocks of 4 draws, 255 neighbours and row 0 | r | 0 | 16384 | 1030784 | 2304
+32 blocks of 4 draws, 255 neighbours and row 0 | c 0 | 256 | 16384 | 771433 | 2304
+32 blocks of 4 draws, 255 neighbours and row 0 | c 3 | 64 | 8444 | 385333 | 1826
+32 blocks of 4 draws, 255 neighbours and row 0 | c 15 | 16 | 2944 | 114706 | 1302
+32 blocks of 4 draws, 255 neighbours and row 0 | c 63 | 4 | 1170 | 34521 | 785
+32 blocks of 4 draws, 255 neighbours and row 0 | k 0 | 256 | 16384 | 771433 | 2304
+32 blocks of 4 draws, 255 neighbours and row 0 | k 15 | 16 | 2944 | 114706 | 1302
+32 blocks of 4 draws, 255 neighbours and row 0 | b | 1 | 428 | 10849 | 256
+32 blocks of 4 draws, 256 neighbours in order | r | 0 | 16384 | 1030784 | 2304
+32 blocks of 4 draws, 256 neighbours in order | c 0 | 256 | 16384 | 545152 | 2304
+32 blocks of 4 draws, 256 neighbours in order | c 3 | 64 | 4160 | 136832 | 1408
+32 blocks of 4 draws, 256 neighbours in order | c 15 | 16 | 1200 | 35664 | 1280
+32 blocks of 4 draws, 256 neighbours in order | c 63 | 4 | 484 | 11112 | 636
+32 blocks of 4 draws, 256 neighbours in order | k 0 | 256 | 16384 | 545152 | 2304
+32 blocks of 4 draws, 256 neighbours in order | k 15 | 16 | 1200 | 35664 | 1280
+32 blocks of 4 draws, 256 neighbours in order | b | 1 | 311 | 5271 | 159
+32 blocks of 4 draws, 256 far apart | r | 0 | 16384 | 1030767 | 2304
+32 blocks of 4 draws, 256 far apart | c 0 | 256 | 16384 | 555348 | 2304
+32 blocks of 4 draws, 256 far apart | c 3 | 64 | 15727 | 526110 | 1392
+32 blocks of 4 draws, 256 far apart | c 15 | 16 | 15199 | 500832 | 752
+32 blocks of 4 draws, 256 far apart | c 63 | 4 | 14720 | 477006 | 280
+32 blocks of 4 draws, 256 far apart | k 0 | 256 | 16384 | 555348 | 2304
+32 blocks of 4 draws, 256 far apart | k 15 | 16 | 15199 | 500832 | 752
+32 blocks of 4 draws, 256 far apart | b | 1 | 14337 | 458229 | 72
+32 blocks of 4 draws, 256 far apart in order | r | 0 | 16384 | 1030767 | 2304
+32 blocks of 4 draws, 256 far apart in order | c 15 | 16 | 14400 | 461100 | 592
+32 blocks of 4 draws, 256 far apart in order | k 15 | 16 | 14400 | 461100 | 592
+32 blocks of 4 draws, 256 far apart in order | b | 1 | 14337 | 458229 | 72
+32 blocks of 4 draws, 1 row 256 times | r | 0 | 16384 | 1030656 | 2304
+32 blocks of 4 draws, 1 row 256 times | c 15 | 16 | 1024 | 32752 | 144
+32 blocks of 4 draws, 1 row 256 times | k 15 | 16 | 1024 | 32752 | 144
+32 blocks of 4 draws, 1 row 256 times | b | 1 | 64 | 2047 | 9
+32 blocks of 4 draws, 255 neighbours in order, a miss in the middle | r | 0 | 16384 | 1026757 | 2295
+32 blocks of 4 draws, 255 neighbours in order, a miss in the middle | c 15 | 16 | 1239 | 36644 | 1308
+32 blocks of 4 draws, 255 neighbours in order, a miss in the middle | k 15 | 16 | 1239 | 36644 | 1308
+32 blocks of 4 draws, 255 neighbours in order, a miss in the middle | b | 1 | 311 | 5269 | 159
+32 blocks of 4 draws, 2048 far apart | r | 0 | 131072 | 8246127 | 18432
+32 blocks of 4 draws, 2048 far apart | c 15 | 128 | 121314 | 4092706 | 6010
+32 blocks of 4 draws, 2048 far apart | k 15 | 128 | 121314 | 4092706 | 6010
+32 blocks of 4 draws, 2048 far apart | b | 1 | 108545 | 3462901 | 72
+4 blocks of 62 draws, 255 neighbours and row 0 | r | 0 | 16384 | 162432 | 16384
+4 blocks of 62 draws, 255 neighbours and row 0 | c 0 | 256 | 16384 | 121709 | 16384
+4 blocks of 62 draws, 255 neighbours and row 0 | c 3 | 64 | 8259 | 61554 | 13073
+4 blocks of 62 draws, 255 neighbours and row 0 | c 15 | 16 | 2939 | 21634 | 7696
+4 blocks of 62 draws, 255 neighbours and row 0 | c 63 | 4 | 1145 | 8217 | 2492
+4 blocks of 62 draws, 255 neighbours and row 0 | k 0 | 256 | 16384 | 121709 | 16384
+4 blocks of 62 draws, 255 neighbours and row 0 | k 15 | 16 | 2939 | 21634 | 7696
+4 blocks of 62 draws, 255 neighbours and row 0 | b | 1 | 428 | 3053 | 762
+4 blocks of 62 draws, 256 neighbours in order | r | 0 | 16384 | 162432 | 16384
+4 blocks of 62 draws, 256 neighbours in order | c 0 | 256 | 16384 | 87424 | 16384
+4 blocks of 62 draws, 256 neighbours in order | c 3 | 64 | 4160 | 22400 | 16064
+4 blocks of 62 draws, 256 neighbours in order | c 15 | 16 | 1200 | 6800 | 4080
+4 blocks of 62 draws, 256 neighbours in order | c 63 | 4 | 484 | 3080 | 1180
+4 blocks of 62 draws, 256 neighbours in order | k 0 | 256 | 16384 | 87424 | 16384
+4 blocks of 62 draws, 256 neighbours in order | k 15 | 16 | 1200 | 6800 | 4080
+4 blocks of 62 draws, 256 neighbours in order | b | 1 | 311 | 2195 | 479
+4 blocks of 62 draws, 256 far apart | r | 0 | 16384 | 162415 | 16384
+4 blocks of 62 draws, 256 far apart | c 0 | 256 | 16384 | 88480 | 16384
+4 blocks of 62 draws, 256 far apart | c 3 | 64 | 15766 | 84350 | 15860
+4 blocks of 62 draws, 256 far apart | c 15 | 16 | 15201 | 80245 | 15248
+4 blocks of 62 draws, 256 far apart | c 63 | 4 | 14733 | 76740 | 14725
+4 blocks of 62 draws, 256 far apart | k 0 | 256 | 16384 | 88480 | 16384
+4 blocks of 62 draws, 256 far apart | k 15 | 16 | 15201 | 80245 | 15248
+4 blocks of 62 draws, 256 far apart | b | 1 | 14337 | 73765 | 14288
+4 blocks of 62 draws, 256 far apart in order | r | 0 | 16384 | 162415 | 16384
+4 blocks of 62 draws, 256 far apart in order | c 15 | 16 | 14400 | 74200 | 14585
+4 blocks of 62 draws, 256 far apart in order | k 15 | 16 | 14400 | 74200 | 14585
+4 blocks of 62 draws, 256 far apart in order | b | 1 | 14337 | 73765 | 14288
+4 blocks of 62 draws, 1 row 256 times | r | 0 | 16384 | 162304 | 16384
+4 blocks of 62 draws, 1 row 256 times | c 15 | 16 | 1024 | 5168 | 1024
+4 blocks of 62 draws, 1 row 256 times | k 15 | 16 | 1024 | 5168 | 1024
+4 blocks of 62 draws, 1 row 256 times | b | 1 | 64 | 323 | 64
+4 blocks of 62 draws, 255 neighbours in order, a miss in the middle | r | 0 | 16384 | 161797 | 16320
+4 blocks of 62 draws, 255 neighbours in order, a miss in the middle | c 15 | 16 | 1239 | 7132 | 4103
+4 blocks of 62 draws, 255 neighbours in order, a miss in the middle | k 15 | 16 | 1239 | 7132 | 4103
+4 blocks of 62 draws, 255 neighbours in order, a miss in the middle | b | 1 | 311 | 2193 | 479
+4 blocks of 62 draws, 2048 far apart | r | 0 | 131072 | 1299311 | 131072
+4 blocks of 62 draws, 2048 far apart | c 15 | 128 | 121391 | 655482 | 121833
+4 blocks of 62 draws, 2048 far apart | k 15 | 128 | 121391 | 655482 | 121833
+4 blocks of 62 draws, 2048 far apart | b | 1 | 108545 | 559397 | 108112

@@ -1,0 +1,5 @@
+# Step REP132 (doc/TASK-LEAN-AFTER-1201.md): five runs with one value, do nine tests decide.
+Cleap/Bridge/REP132Low.lean
+Cleap/Bridge/REP132Same.lean
+Cleap/Bridge/REP132Settle.lean
+Cleap/Tests/REP132Runs.lean

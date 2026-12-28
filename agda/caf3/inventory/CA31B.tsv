@@ -1,0 +1,11 @@
+# Step CA31B. ../gate.py explains the kinds.
+driver	ca31b/Main.agda	--cubical-compatible	CA31B.Program as a program; what ca31b/run.py compares, counts and measures
+library	ca31b/ca31b.agda-lib	name: cleap-agda-ca31b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA31B/Desk.agda	--safe --cubical-compatible
+core-root	clients/CA31B/Right.agda	--safe --cubical-compatible
+core-root	clients/CA31B/Settle.agda	--safe --cubical-compatible
+core-root	clients/CA31B/Visits.agda	--safe --cubical-compatible
+support-root	clients/CA31B/Program.agda	--safe --cubical-compatible	answers CA30Q's requests, with this step's client as one way more; what ca31b/run.py compares when compiled
+refused	test/refused/CA31B/RefusedIsCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31B/RefusedIsEnded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

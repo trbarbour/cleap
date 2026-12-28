@@ -1,0 +1,8 @@
+live MB, sampled at small collections (-G1 -A256k -F0.1), and the number of collections
+case | certified | installed | the guide's search
+run 999, up to 120 short and 60 long, fuel 60 | 0.47, 23 | 0.47, 240 | 0.55, 5738
+run 99, up to 2 short and 200 long, enough fuel | 3.92, 72 | 3.92, 72 | 4.02, 6628
+run 100, up to 100 short and 30 long, enough fuel | 0.60, 292 | 0.60, 292 | 0.41, 3456
+the same without connector | 0.62, 272 | 0.62, 272 | 0.34, 2169
+the same with two units | 0.57, 291 | 0.57, 291 | 0.41, 4896
+the same with one unit, not more than 40 short | 0.25, 81 |  | 0.27, 831

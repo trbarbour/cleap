@@ -1,0 +1,4 @@
+clients/CA31K/Table.agda
+clients/CA31K/Rows.agda
+clients/CA31K/Same.agda
+clients/CA31K/Controls.agda

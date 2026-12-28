@@ -1,0 +1,65 @@
+compared: 5197 families of up to 6 blocks, with checkpoints between the rounds, and also after each solve or each three
+clients compared, with six divisions each: 15591
+families, one solve after the other: 5197
+  the limits of CA30R from the start again get wider at some point: 64
+  the limits for the moment get wider at some point: 64
+  with a look after each solve, fewer are paid in the end: 101
+  the same with a look after three: 20
+  with a look after each solve, more are paid in the end: 0
+  solves paid with looks between the rounds only: 8169
+  after each three solves: 8103
+  after each solve: 7967
+refused: 6 malformed requests
+what one request does. Engines: r the client, f CA30R from the start again after each part, b CA30R once. The number says after how many
+solves there is a checkpoint inside a round, with 0 none. single: blocks numbered alone; solved: pairs and triples; limits: how often both
+limits are computed; meet: steps along names in CA13H's store
+request | the number | engine | parts | lower | upper | left | single | solved | limits | meet
+20 blocks in a path | 336 | r 0 | 10 x 19 | 336 | 336 | 0 | 20 | 190 | 3 | 274189
+20 blocks in a path | 336 | r 1 | 10 x 19 | 336 | 336 | 0 | 20 | 190 | 192 | 274189
+20 blocks in a path | 336 | r 10 | 10 x 19 | 336 | 336 | 0 | 20 | 190 | 21 | 274189
+20 blocks in a path | 336 | r 19 | 10 x 19 | 336 | 336 | 0 | 20 | 190 | 12 | 274189
+20 blocks in a path | 336 | r 0 | 190 | 336 | 336 | 0 | 20 | 190 | 3 | 274189
+20 blocks in a path | 336 | f 0 | 10 x 19 | 336 | 336 | 0 | 220 | 1045 | 30 | 1575394
+20 blocks in a path | 336 | b 0 | 190 | 336 | 336 | 0 | 20 | 190 | 3 | 274189
+20 blocks, the last holds the others | 16777216 | r 0 | 10 x 19 | 16777216 | 16777216 | 171 | 20 | 19 | 2 | 25840
+20 blocks, the last holds the others | 16777216 | r 1 | 10 x 19 | 16777216 | 16777216 | 171 | 20 | 19 | 20 | 25840
+20 blocks, the last holds the others | 16777216 | r 10 | 10 x 19 | 16777216 | 16777216 | 171 | 20 | 19 | 3 | 25840
+20 blocks, the last holds the others | 16777216 | r 19 | 10 x 19 | 16777216 | 16777216 | 171 | 20 | 19 | 2 | 25840
+20 blocks, the last holds the others | 16777216 | r 0 | 190 | 16777216 | 16777216 | 171 | 20 | 19 | 2 | 25840
+20 blocks, the last holds the others | 16777216 | f 0 | 10 x 19 | 16777216 | 16777216 | 171 | 220 | 190 | 21 | 263910
+20 blocks, the last holds the others | 16777216 | b 0 | 190 | 16777216 | 16777216 | 171 | 20 | 19 | 2 | 25840
+20 blocks with two images | 512 | r 0 | 10 x 19 | 512 | 512 | 0 | 20 | 190 | 3 | 72320
+20 blocks with two images | 512 | r 1 | 10 x 19 | 512 | 512 | 153 | 20 | 37 | 39 | 14954
+20 blocks with two images | 512 | r 10 | 10 x 19 | 512 | 512 | 151 | 20 | 39 | 5 | 15706
+20 blocks with two images | 512 | r 19 | 10 x 19 | 512 | 512 | 152 | 20 | 38 | 4 | 15312
+20 blocks with two images | 512 | r 0 | 190 | 512 | 512 | 0 | 20 | 190 | 3 | 72320
+20 blocks with two images | 512 | f 0 | 10 x 19 | 512 | 512 | 0 | 220 | 1045 | 30 | 403806
+20 blocks with two images | 512 | b 0 | 190 | 512 | 512 | 0 | 20 | 190 | 3 | 72320
+40 blocks in a path | 656 | r 0 | 20 x 39 | 656 | 656 | 0 | 40 | 780 | 3 | 3902769
+40 blocks in a path | 656 | r 1 | 20 x 39 | 656 | 656 | 0 | 40 | 780 | 782 | 3902769
+40 blocks in a path | 656 | r 10 | 20 x 39 | 656 | 656 | 0 | 40 | 780 | 80 | 3902769
+40 blocks in a path | 656 | r 39 | 20 x 39 | 656 | 656 | 0 | 40 | 780 | 22 | 3902769
+40 blocks in a path | 656 | r 0 | 780 | 656 | 656 | 0 | 40 | 780 | 3 | 3902769
+40 blocks in a path | 656 | f 0 | 20 x 39 | 656 | 656 | 0 | 840 | 8190 | 60 | 42823779
+40 blocks in a path | 656 | b 0 | 780 | 656 | 656 | 0 | 40 | 780 | 3 | 3902769
+40 blocks, the last holds the others | 17592186044416 | r 0 | 20 x 39 | 17592186044416 | 17592186044416 | 741 | 40 | 39 | 2 | 183690
+40 blocks, the last holds the others | 17592186044416 | r 1 | 20 x 39 | 17592186044416 | 17592186044416 | 741 | 40 | 39 | 40 | 183690
+40 blocks, the last holds the others | 17592186044416 | r 10 | 20 x 39 | 17592186044416 | 17592186044416 | 741 | 40 | 39 | 5 | 183690
+40 blocks, the last holds the others | 17592186044416 | r 39 | 20 x 39 | 17592186044416 | 17592186044416 | 741 | 40 | 39 | 2 | 183690
+40 blocks, the last holds the others | 17592186044416 | r 0 | 780 | 17592186044416 | 17592186044416 | 741 | 40 | 39 | 2 | 183690
+40 blocks, the last holds the others | 17592186044416 | f 0 | 20 x 39 | 17592186044416 | 17592186044416 | 741 | 840 | 780 | 41 | 3712020
+40 blocks, the last holds the others | 17592186044416 | b 0 | 780 | 17592186044416 | 17592186044416 | 741 | 40 | 39 | 2 | 183690
+40 blocks with two images | 512 | r 0 | 20 x 39 | 512 | 512 | 0 | 40 | 780 | 3 | 295040
+40 blocks with two images | 512 | r 1 | 20 x 39 | 512 | 512 | 703 | 40 | 77 | 79 | 31054
+40 blocks with two images | 512 | r 10 | 20 x 39 | 512 | 512 | 701 | 40 | 79 | 9 | 31806
+40 blocks with two images | 512 | r 39 | 20 x 39 | 512 | 512 | 702 | 40 | 78 | 4 | 31412
+40 blocks with two images | 512 | r 0 | 780 | 512 | 512 | 0 | 40 | 780 | 3 | 295040
+40 blocks with two images | 512 | f 0 | 20 x 39 | 512 | 512 | 0 | 840 | 8190 | 60 | 3121188
+40 blocks with two images | 512 | b 0 | 780 | 512 | 512 | 0 | 40 | 780 | 3 | 295040
+10 blocks with one bit each | 1023 | r 0 | 18 x 9 | 896 | 2816 | 81 | 10 | 81 | 4 | 14365
+10 blocks with one bit each | 1023 | r 1 | 18 x 9 | 896 | 2816 | 81 | 10 | 81 | 85 | 14365
+10 blocks with one bit each | 1023 | r 10 | 18 x 9 | 896 | 2816 | 81 | 10 | 81 | 10 | 14365
+10 blocks with one bit each | 1023 | r 9 | 18 x 9 | 896 | 2816 | 81 | 10 | 81 | 13 | 14365
+10 blocks with one bit each | 1023 | r 0 | 162 | 896 | 2816 | 81 | 10 | 81 | 4 | 14365
+10 blocks with one bit each | 1023 | f 0 | 18 x 9 | 896 | 2816 | 81 | 190 | 1134 | 67 | 183133
+10 blocks with one bit each | 1023 | b 0 | 162 | 896 | 2816 | 81 | 10 | 81 | 4 | 14365

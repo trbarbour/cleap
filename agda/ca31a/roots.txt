@@ -1,0 +1,4 @@
+clients/CA31A/Stock.agda
+clients/CA31A/Same.agda
+clients/CA31A/Controls.agda
+clients/CA31A/Charge.agda
