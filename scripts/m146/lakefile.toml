@@ -1,0 +1,15 @@
+# Step M146: `#logic_neg_show` with its names read earlier, outside the build. `run.sh` says how to use it.
+name = "M146Measure"
+defaultTargets = ["Names"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Names"
