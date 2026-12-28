@@ -42,4 +42,5 @@ Brief: `doc/TASK-LEAN-AFTER-1258.md`, M166 (PR 1314). Base: be9e3a710e05983cd126
 **Added while the counted run was going on, after its dense controls.** There `made`, which packs every derivation, took about 0.6 of the time of today's check on dense evidence, where step M159's `packed` was slower than today's. The rule exists only because of those dense ones. So one more command has no rule, `#m166_always`, and is compared with today's (`always`): the whole command, the kernel's check, and the heartbeats of the command until the check ends.
 
 - *Requests*: every dense and progressively filling one of step M159 (62), five rounds; and the 623 short ones, three rounds. On the bakeries and exams it is the command `rows`, because the rule packs those.
+- *Depth*: the smallest `maxRecDepth` of each command on nine requests of every kind, added last.
 - *Conditions*, fixed before this run: the same message, theorem and axioms; the dense ones together at most 1.00 of today's time and none more than 100 ms slower at the median; the short ones together at most 1.02; **no request needs more heartbeats than today**, since that would be an acceptance lost at a limit.

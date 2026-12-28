@@ -105,6 +105,36 @@ Median of three, MiB; in brackets what is above `load`
 | exams-9 | 1,895 | 3,123 (1,228) | 2,834 (938) | 2,723 (828) |
 | dense-80-35 | 1,894 | 2,300 (406) | 2,300 (405) | 2,298 (404) |
 
+## Without the rule: dense requests and ones that fill up
+
+whole, 62: today 61,365 ms, always 47,698 ms, ratio 0.777; medians from 0.56 (dense-80-100) to 1.08 (dense-12-100); largest loss 80 ms (fill-80-19)
+check, 62: today 45,106 ms, always 31,996 ms, ratio 0.709; medians from 0.51 (dense-72-90) to 1.14 (dense-6-100); largest loss 28 ms (dense-10-90)
+line 0 wrong, 62: today 30,864 ms, always 30,195 ms, ratio 0.978; medians from 0.76 (dense-80-10) to 1.29 (fill-40-19); largest loss 102 ms (dense-64-25)
+last line wrong, 62: today 95,838 ms, always 81,105 ms, ratio 0.846; medians from 0.58 (dense-80-70) to 1.44 (dense-20-45); largest loss 319 ms (dense-20-45)
+heartbeats until the check ends, 62: the largest difference is 82,664, objects, ratios from 0.632 to 1.037
+
+## Without the rule: short ones
+
+whole, 623: today 26,165 ms, always 25,179 ms, ratio 0.962; medians from 0.61 (m23 E:8069 any) to 1.50 (m23 E:4099 any); largest loss 32 ms (m23 E:4099 any)
+check, 623: today 16,257 ms, always 15,167 ms, ratio 0.933; medians from 0.54 (m23 A:15162 any) to 1.32 (m23 E:7951 any); largest loss 9 ms (m23 E:7951 any)
+line 0 wrong, 623: today 32,893 ms, always 32,817 ms, ratio 0.998; medians from 0.63 (m30 B:17342 3) to 2.23 (m23 C:5389 any); largest loss 51 ms (m23 C:5389 any)
+last line wrong, 623: today 44,533 ms, always 43,792 ms, ratio 0.983; medians from 0.70 (m30 A:3791 0) to 1.72 (m30 A:11022 3); largest loss 37 ms (m30 A:11022 3)
+heartbeats until the check ends, 623: the largest difference is 1,966, objects, ratios from 0.912 to 1.007
+
+## The smallest recursion depth
+
+| Request | today | picked | rows | always |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-10 | 40 | 40 | 40 | 40 |
+| bakery-28 | 76 | 76 | 76 | 76 |
+| exams-5 | 61 | 61 | 61 | 61 |
+| dense-16-100 | 52 | 52 | 52 | 52 |
+| fill-32-15 | 63 | 63 | 63 | 63 |
+| dense-6-100 | 42 | 42 | 42 | 42 |
+| dense-12-100 | 48 | 48 | 48 | 48 |
+| dense-24-35 | 60 | 60 | 60 | 60 |
+| dense-48-100 | 50 | 50 | 50 | 50 |
+
 ## Medians more than 100 ms slower
 
 - dense-64-50, whole (5 runs): rows is 168 ms slower than picked, 2,034 ms
@@ -113,4 +143,13 @@ Median of three, MiB; in brackets what is above `load`
 - bakery-91, line 0 wrong (1 runs): rows is 356 ms slower than today, 3,338 ms
 - bakery-91, line 0 wrong (1 runs): rows is 117 ms slower than picked, 3,577 ms
 - dense-48-100, last line wrong (1 runs): rows is 187 ms slower than today, 3,444 ms
+
+
+
+- dense-64-25, line 0 wrong (1 runs): always is 102 ms slower than today, 831 ms
+- dense-20-45, last line wrong (1 runs): always is 319 ms slower than today, 725 ms
+- dense-40-15, last line wrong (1 runs): always is 146 ms slower than today, 1,370 ms
+- dense-40-45, last line wrong (1 runs): always is 255 ms slower than today, 1,828 ms
+- fill-72-17, last line wrong (1 runs): always is 279 ms slower than today, 2,505 ms
+
 

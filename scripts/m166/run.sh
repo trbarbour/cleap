@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Step M166 (doc/TASK-LEAN-AFTER-1258.md): the runs behind doc/reports/REPORT-M166.md. Outside the build and CI. PROTOCOL.md says what is measured.
 #   LAKE_ARTIFACT_CACHE=false scripts/m166/run.sh DIR
-# Use a machine that does nothing else, with 16 GB. It takes about an hour and a half.
+# Use a machine that does nothing else, with 16 GB. It takes about two hours.
 set -euo pipefail
 out=$(mkdir -p "$1" && cd "$1" && pwd)
 options=(-Dbackward.match.sparseCases=false -DautoImplicit=false)
@@ -30,4 +30,6 @@ pick '(dense|fill)-.*' > "$out/dense.in"
 cp "$out/short.in" "$out/always.in"
 turn always dense 5
 turn always always 3
+pick 'bakery-(10|28)|exams-5|dense-(6-100|16-100|12-100|24-35|48-100)|fill-32-15' > "$out/depth.in"
+turn depth depth 1
 python3 -B "$here/summary.py" --pack "$out" > "$here/recorded.txt"

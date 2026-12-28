@@ -8,7 +8,7 @@ import Cleap.Bridge.M166Guards
 # Step M166: rows made from the guards without their zeros, in the kernel's check and in the whole command
 
 `run.sh` runs this in step M121's package, whose `Measure` reads requests and derivations. `PROTOCOL.md` says what is measured. The queries and the evidence are made as in step M159's `Runs.lean`, from which the first half is copied.
-`M166_FILE` has one request with its derivation a line, and `M166_OUT` gets the records. `M166_MODE` is `all`, `short` (without the parts), `refs` (one guard named by many lines), `always` (without the rule, against today's), or a way: then one whole command for the request `M166_NAME`, or none for `load`, so that the memory of the process can be measured.
+`M166_FILE` has one request with its derivation a line, and `M166_OUT` gets the records. `M166_MODE` is `all`, `short` (without the parts), `refs` (one guard named by many lines), `always` (without the rule, against today's), `depth` (the smallest recursion depth), or a way: then one whole command for the request `M166_NAME`, or none for `load`, so that the memory of the process can be measured.
 **Where the commands don't say the same, or don't leave the same theorem, the run ends.** Lean's ordinary limits hold for all that is measured.
 -/
 
@@ -222,12 +222,22 @@ def env (name : String) : IO String := do
   let some value ← IO.getEnv name | throw <| .userError s!"{name} isn't set"
   return value
 
+/-- The smallest `maxRecDepth` with which `cmd` accepts, if that is at most Lean's ordinary 512. -/
+def depth (cmd : String) (stx : Syntax) : CommandElabM Nat := do
+  let mut lo := 0
+  let mut hi := 512
+  while hi > lo + 1 do
+    let mid := (lo + hi) / 2
+    let (said, _) ← withScope (fun s => { s with opts := maxRecDepth.set s.opts mid }) do command cmd stx
+    if said.statement.isSome then hi := mid else lo := mid
+  return hi
+
 def unlimited (o : Options) : Options := maxRecDepth.set (maxHeartbeats.set o 0) 100000
 
 elab "measured" : command => do
   let xs ← (← IO.FS.lines (← env "M166_FILE")).mapM fun s => ofExcept (Asked.read s)
   let mode ← env "M166_MODE"
-  if mode == "all" || mode == "short" || mode == "refs" || mode == "always" then
+  if mode == "all" || mode == "short" || mode == "refs" || mode == "always" || mode == "depth" then
     let runs := (← env "M166_RUNS").toNat!
     let h ← IO.FS.Handle.mk (← env "M166_OUT") .write
     for x in xs do
@@ -236,6 +246,11 @@ elab "measured" : command => do
       let put := out h x
       if mode == "refs" then
         refs put x runs
+        set s
+        h.flush
+        continue
+      if mode == "depth" then
+        for (way, cmd, _) in ways ++ rowWays.drop 1 do put "depth" way 0 (← depth cmd (← parse (text cmd (evidence x.D))))
         set s
         h.flush
         continue

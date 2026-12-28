@@ -4,14 +4,14 @@
     summary.py --pack DIR     packs the runs in DIR into the .tsv files beside this program
     summary.py                prints the tables from those
 
-A line of long.tsv, short.tsv, refs.tsv, dense.tsv and always.tsv has a request, its number of lines, what was timed, and for each way its microseconds in the order of the runs, or heartbeats where those were counted. A line of memory.tsv has a request, a way, a run and KiB."""
+A line of long.tsv, short.tsv, refs.tsv, dense.tsv and always.tsv has a request, its number of lines, what was timed, and for each way its microseconds in the order of the runs, or heartbeats or the depth where those were asked. A line of memory.tsv has a request, a way, a run and KiB."""
 import statistics
 import sys
 from pathlib import Path
 from typing import Final
 
 HERE: Final = Path(__file__).resolve().parent
-RUNS: Final = ["long", "short", "refs", "dense", "always"]
+RUNS: Final = ["long", "short", "refs", "dense", "always", "depth"]
 PARTS: Final = ["today", "picked", "rows", "packed", "made"]
 Key = tuple[str, str, str]
 Record = dict[str, list[int]]
@@ -128,7 +128,7 @@ def main() -> None:
             pass
         case _:
             sys.exit(__doc__)
-    long_, short_, refs_, dense, always = (read(n) for n in RUNS)
+    long_, short_, refs_, dense, always, depth = (read(n) for n in RUNS)
     timed("Whole command", long_, "whole", PARTS[:3], [("rows", "today"), ("picked", "today"), ("rows", "picked")])
     timed("The kernel's check of the evidence", long_, "check", PARTS, [("rows", "picked"), ("made", "packed")])
     timed("Making all rows of the request", long_, "construct", ["today", "rows"], [("rows", "today")])
@@ -138,6 +138,9 @@ def main() -> None:
     memory()
     without("dense requests and ones that fill up", dense)
     without("short ones", always)
+    print("## The smallest recursion depth\n")
+    ways = [*PARTS[:3], "always"]
+    table(["Request", *ways], [[k[0], *(str(r[w][0]) for w in ways)] for k, r in depth.items()])
     print("## Medians more than 100 ms slower\n")
     for records in [long_, short_, refs_, dense, always]:
         losses(records)
