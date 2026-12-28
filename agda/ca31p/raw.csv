@@ -1,0 +1,792 @@
+round,request,order | allowed,requests,elapsed ms,allocated MB
+1,"20 blocks in a path, in order",along the path | 19,1,4.995,12.903
+1,"20 blocks in a path, in order",shuffled | 19,1,5.283,10.333
+1,"20 blocks in a path, in order",CA30R's star | 38,1,6.198,17.321
+1,"20 blocks in a path, in order",along the path | 38,1,8.509,19.518
+1,"20 blocks in a path, in order",shuffled | 38,1,8.774,17.062
+1,"20 blocks in a path, in order",CA30R's star | 76,1,11.580,29.766
+1,"20 blocks in a path, in order",along the path | 76,1,9.775,31.791
+1,"20 blocks in a path, in order",shuffled | 76,1,8.348,29.523
+1,"20 blocks in a path, in order",CA30R's star | 190,1,15.128,65.196
+1,"20 blocks in a path, in order",along the path | 190,1,15.071,65.237
+1,"20 blocks in a path, in order",shuffled | 190,1,14.073,65.192
+1,"20 blocks in a path, in order",hints only: none | 0,1,2.117,2.211
+1,"20 blocks in a path, in order",hints only: along | 0,1,1.999,2.251
+1,"20 blocks in a path, changed round",CA30R's star | 0,1,2.618,4.145
+1,"20 blocks in a path, changed round",along the path | 0,1,4.151,4.181
+1,"20 blocks in a path, changed round",as they stand | 0,1,2.568,4.181
+1,"20 blocks in a path, changed round",shuffled | 0,1,2.994,4.181
+1,"20 blocks in a path, changed round",CA30R's star | 19,1,4.412,10.808
+1,"20 blocks in a path, changed round",along the path | 19,1,5.830,12.896
+1,"20 blocks in a path, changed round",as they stand | 19,1,4.048,10.294
+1,"20 blocks in a path, changed round",shuffled | 19,1,4.669,10.625
+1,"20 blocks in a path, changed round",CA30R's star | 38,1,5.452,16.773
+1,"20 blocks in a path, changed round",along the path | 38,1,7.525,19.302
+1,"20 blocks in a path, changed round",as they stand | 38,1,7.246,16.926
+1,"20 blocks in a path, changed round",shuffled | 38,1,6.321,17.125
+1,"20 blocks in a path, changed round",CA30R's star | 76,1,11.071,29.015
+1,"20 blocks in a path, changed round",along the path | 76,1,12.236,30.917
+1,"20 blocks in a path, changed round",as they stand | 76,1,9.395,29.075
+1,"20 blocks in a path, changed round",shuffled | 76,1,9.148,29.030
+1,"20 blocks in a path, changed round",CA30R's star | 190,1,14.960,65.874
+1,"20 blocks in a path, changed round",along the path | 190,1,18.173,65.915
+1,"20 blocks in a path, changed round",as they stand | 190,1,16.964,65.795
+1,"20 blocks in a path, changed round",shuffled | 190,1,18.227,65.779
+1,"20 blocks in a path, changed round",hints only: none | 0,1,1.953,2.211
+1,"20 blocks in a path, changed round",hints only: along | 0,1,1.529,2.251
+1,20 blocks apart,CA30R's star | 0,1,1.270,1.071
+1,20 blocks apart,as they stand | 0,1,1.172,1.107
+1,20 blocks apart,shuffled | 0,1,1.246,1.107
+1,20 blocks apart,CA30R's star | 19,1,2.005,2.333
+1,20 blocks apart,as they stand | 19,1,1.763,2.308
+1,20 blocks apart,shuffled | 19,1,2.281,2.382
+1,20 blocks apart,CA30R's star | 38,1,3.113,3.565
+1,20 blocks apart,as they stand | 38,1,2.555,3.523
+1,20 blocks apart,shuffled | 38,1,2.609,3.586
+1,20 blocks apart,CA30R's star | 76,1,3.634,5.582
+1,20 blocks apart,as they stand | 76,1,3.500,5.501
+1,20 blocks apart,shuffled | 76,1,3.550,5.538
+1,20 blocks apart,CA30R's star | 190,1,4.931,11.700
+1,20 blocks apart,as they stand | 190,1,5.117,11.596
+1,20 blocks apart,shuffled | 190,1,5.002,11.628
+1,20 blocks apart,hints only: none | 0,1,1.061,0.581
+1,20 blocks apart,hints only: along | 0,1,0.941,0.621
+1,"40 blocks in a path, in order",CA30R's star | 0,1,9.639,23.923
+1,"40 blocks in a path, in order",along the path | 0,1,11.013,24.043
+1,"40 blocks in a path, in order",shuffled | 0,1,10.946,24.043
+1,"40 blocks in a path, in order",CA30R's star | 39,1,19.538,69.569
+1,"40 blocks in a path, in order",along the path | 39,1,22.510,84.176
+1,"40 blocks in a path, in order",shuffled | 39,1,18.333,66.109
+1,"40 blocks in a path, in order",CA30R's star | 78,1,28.570,115.184
+1,"40 blocks in a path, in order",along the path | 78,1,38.547,130.663
+1,"40 blocks in a path, in order",shuffled | 78,1,30.569,112.032
+1,"40 blocks in a path, in order",CA30R's star | 156,1,37.725,204.074
+1,"40 blocks in a path, in order",along the path | 156,1,46.989,219.142
+1,"40 blocks in a path, in order",shuffled | 156,1,46.148,201.497
+1,"40 blocks in a path, in order",CA30R's star | 780,1,153.323,859.909
+1,"40 blocks in a path, in order",along the path | 780,1,185.671,860.042
+1,"40 blocks in a path, in order",shuffled | 780,1,171.128,859.419
+1,"40 blocks in a path, in order",hints only: none | 0,1,10.782,12.337
+1,"40 blocks in a path, in order",hints only: along | 0,1,7.553,12.464
+1,"40 blocks in a path, changed round",CA30R's star | 0,1,10.081,23.923
+1,"40 blocks in a path, changed round",along the path | 0,1,8.638,24.043
+1,"40 blocks in a path, changed round",as they stand | 0,1,14.451,24.043
+1,"40 blocks in a path, changed round",shuffled | 0,1,10.552,24.043
+1,"40 blocks in a path, changed round",CA30R's star | 39,1,18.887,61.894
+1,"40 blocks in a path, changed round",along the path | 39,1,33.091,84.081
+1,"40 blocks in a path, changed round",as they stand | 39,1,17.269,67.095
+1,"40 blocks in a path, changed round",shuffled | 39,1,27.141,65.769
+1,"40 blocks in a path, changed round",CA30R's star | 78,1,32.707,106.850
+1,"40 blocks in a path, changed round",along the path | 78,1,37.699,121.903
+1,"40 blocks in a path, changed round",as they stand | 78,1,27.514,105.188
+1,"40 blocks in a path, changed round",shuffled | 78,1,39.052,103.803
+1,"40 blocks in a path, changed round",CA30R's star | 156,1,46.004,186.444
+1,"40 blocks in a path, changed round",along the path | 156,1,53.380,199.519
+1,"40 blocks in a path, changed round",as they stand | 156,1,40.955,184.418
+1,"40 blocks in a path, changed round",shuffled | 156,1,42.911,183.228
+1,"40 blocks in a path, changed round",CA30R's star | 780,1,241.765,865.404
+1,"40 blocks in a path, changed round",along the path | 780,1,210.618,865.555
+1,"40 blocks in a path, changed round",as they stand | 780,1,219.573,864.343
+1,"40 blocks in a path, changed round",shuffled | 780,1,168.988,864.512
+1,"40 blocks in a path, changed round",hints only: none | 0,1,9.090,12.337
+1,"40 blocks in a path, changed round",hints only: along | 0,1,8.257,12.464
+1,40 blocks apart,CA30R's star | 0,1,3.126,2.536
+1,40 blocks apart,as they stand | 0,1,3.314,2.689
+1,40 blocks apart,shuffled | 0,1,3.191,2.689
+1,40 blocks apart,CA30R's star | 39,1,5.355,5.725
+1,40 blocks apart,as they stand | 39,1,6.665,5.745
+1,40 blocks apart,shuffled | 39,1,5.830,5.879
+1,40 blocks apart,CA30R's star | 78,1,7.645,8.795
+1,40 blocks apart,as they stand | 78,1,6.119,8.731
+1,40 blocks apart,shuffled | 78,1,6.894,8.847
+1,40 blocks apart,CA30R's star | 156,1,7.234,13.127
+1,40 blocks apart,as they stand | 156,1,7.717,12.894
+1,40 blocks apart,shuffled | 156,1,7.781,13.023
+1,40 blocks apart,CA30R's star | 780,1,14.295,49.198
+1,40 blocks apart,as they stand | 780,1,12.359,48.190
+1,40 blocks apart,shuffled | 780,1,13.730,48.445
+1,40 blocks apart,hints only: none | 0,1,1.216,1.052
+1,40 blocks apart,hints only: along | 0,1,1.321,1.212
+1,start and stop,- | -,0,0.847,0.073
+1,"20 blocks in a path, in order",CA30R's star | 0,1,2.825,4.145
+1,"20 blocks in a path, in order",along the path | 0,1,3.339,4.181
+1,"20 blocks in a path, in order",shuffled | 0,1,2.753,4.181
+1,"20 blocks in a path, in order",CA30R's star | 19,1,5.415,10.722
+2,"20 blocks in a path, in order",CA30R's star | 76,1,11.412,29.766
+2,"20 blocks in a path, in order",along the path | 76,1,9.320,31.791
+2,"20 blocks in a path, in order",shuffled | 76,1,10.093,29.523
+2,"20 blocks in a path, in order",CA30R's star | 190,1,17.998,65.196
+2,"20 blocks in a path, in order",along the path | 190,1,14.248,65.237
+2,"20 blocks in a path, in order",shuffled | 190,1,20.341,65.192
+2,"20 blocks in a path, in order",hints only: none | 0,1,1.938,2.211
+2,"20 blocks in a path, in order",hints only: along | 0,1,1.747,2.251
+2,"20 blocks in a path, changed round",CA30R's star | 0,1,3.724,4.145
+2,"20 blocks in a path, changed round",along the path | 0,1,3.432,4.181
+2,"20 blocks in a path, changed round",as they stand | 0,1,3.121,4.181
+2,"20 blocks in a path, changed round",shuffled | 0,1,3.546,4.181
+2,"20 blocks in a path, changed round",CA30R's star | 19,1,6.450,10.808
+2,"20 blocks in a path, changed round",along the path | 19,1,5.472,12.896
+2,"20 blocks in a path, changed round",as they stand | 19,1,4.943,10.294
+2,"20 blocks in a path, changed round",shuffled | 19,1,6.977,10.625
+2,"20 blocks in a path, changed round",CA30R's star | 38,1,6.542,16.773
+2,"20 blocks in a path, changed round",along the path | 38,1,7.171,19.302
+2,"20 blocks in a path, changed round",as they stand | 38,1,7.221,16.926
+2,"20 blocks in a path, changed round",shuffled | 38,1,8.746,17.125
+2,"20 blocks in a path, changed round",CA30R's star | 76,1,11.442,29.015
+2,"20 blocks in a path, changed round",along the path | 76,1,9.113,30.917
+2,"20 blocks in a path, changed round",as they stand | 76,1,7.670,29.075
+2,"20 blocks in a path, changed round",shuffled | 76,1,11.681,29.030
+2,"20 blocks in a path, changed round",CA30R's star | 190,1,20.914,65.874
+2,"20 blocks in a path, changed round",along the path | 190,1,19.796,65.915
+2,"20 blocks in a path, changed round",as they stand | 190,1,14.235,65.795
+2,"20 blocks in a path, changed round",shuffled | 190,1,21.800,65.779
+2,"20 blocks in a path, changed round",hints only: none | 0,1,1.818,2.211
+2,"20 blocks in a path, changed round",hints only: along | 0,1,1.877,2.251
+2,20 blocks apart,CA30R's star | 0,1,1.777,1.071
+2,20 blocks apart,as they stand | 0,1,1.859,1.107
+2,20 blocks apart,shuffled | 0,1,1.350,1.107
+2,20 blocks apart,CA30R's star | 19,1,2.467,2.333
+2,20 blocks apart,as they stand | 19,1,1.983,2.308
+2,20 blocks apart,shuffled | 19,1,2.676,2.382
+2,20 blocks apart,CA30R's star | 38,1,3.203,3.565
+2,20 blocks apart,as they stand | 38,1,2.829,3.523
+2,20 blocks apart,shuffled | 38,1,3.675,3.586
+2,20 blocks apart,CA30R's star | 76,1,4.621,5.582
+2,20 blocks apart,as they stand | 76,1,4.586,5.501
+2,20 blocks apart,shuffled | 76,1,4.453,5.538
+2,20 blocks apart,CA30R's star | 190,1,5.025,11.700
+2,20 blocks apart,as they stand | 190,1,5.273,11.596
+2,20 blocks apart,shuffled | 190,1,6.495,11.628
+2,20 blocks apart,hints only: none | 0,1,1.068,0.581
+2,20 blocks apart,hints only: along | 0,1,1.117,0.621
+2,"40 blocks in a path, in order",CA30R's star | 0,1,12.996,23.923
+2,"40 blocks in a path, in order",along the path | 0,1,13.976,24.043
+2,"40 blocks in a path, in order",shuffled | 0,1,9.873,24.043
+2,"40 blocks in a path, in order",CA30R's star | 39,1,18.885,69.569
+2,"40 blocks in a path, in order",along the path | 39,1,32.234,84.176
+2,"40 blocks in a path, in order",shuffled | 39,1,19.105,66.109
+2,"40 blocks in a path, in order",CA30R's star | 78,1,30.702,115.184
+2,"40 blocks in a path, in order",along the path | 78,1,34.582,130.663
+2,"40 blocks in a path, in order",shuffled | 78,1,60.831,112.032
+2,"40 blocks in a path, in order",CA30R's star | 156,1,44.806,204.074
+2,"40 blocks in a path, in order",along the path | 156,1,75.119,219.142
+2,"40 blocks in a path, in order",shuffled | 156,1,42.698,201.497
+2,"40 blocks in a path, in order",CA30R's star | 780,1,170.608,859.909
+2,"40 blocks in a path, in order",along the path | 780,1,155.270,860.042
+2,"40 blocks in a path, in order",shuffled | 780,1,140.883,859.419
+2,"40 blocks in a path, in order",hints only: none | 0,1,8.045,12.337
+2,"40 blocks in a path, in order",hints only: along | 0,1,4.978,12.464
+2,"40 blocks in a path, changed round",CA30R's star | 0,1,10.086,23.923
+2,"40 blocks in a path, changed round",along the path | 0,1,7.921,24.043
+2,"40 blocks in a path, changed round",as they stand | 0,1,8.833,24.043
+2,"40 blocks in a path, changed round",shuffled | 0,1,9.215,24.043
+2,"40 blocks in a path, changed round",CA30R's star | 39,1,23.224,61.894
+2,"40 blocks in a path, changed round",along the path | 39,1,23.165,84.081
+2,"40 blocks in a path, changed round",as they stand | 39,1,19.316,67.095
+2,"40 blocks in a path, changed round",shuffled | 39,1,18.788,65.769
+2,"40 blocks in a path, changed round",CA30R's star | 78,1,27.630,106.850
+2,"40 blocks in a path, changed round",along the path | 78,1,30.312,121.903
+2,"40 blocks in a path, changed round",as they stand | 78,1,28.715,105.188
+2,"40 blocks in a path, changed round",shuffled | 78,1,44.870,103.803
+2,"40 blocks in a path, changed round",CA30R's star | 156,1,44.747,186.444
+2,"40 blocks in a path, changed round",along the path | 156,1,49.010,199.519
+2,"40 blocks in a path, changed round",as they stand | 156,1,58.886,184.418
+2,"40 blocks in a path, changed round",shuffled | 156,1,40.008,183.228
+2,"40 blocks in a path, changed round",CA30R's star | 780,1,182.694,865.404
+2,"40 blocks in a path, changed round",along the path | 780,1,158.553,865.555
+2,"40 blocks in a path, changed round",as they stand | 780,1,165.074,864.343
+2,"40 blocks in a path, changed round",shuffled | 780,1,163.211,864.512
+2,"40 blocks in a path, changed round",hints only: none | 0,1,5.758,12.337
+2,"40 blocks in a path, changed round",hints only: along | 0,1,6.147,12.464
+2,40 blocks apart,CA30R's star | 0,1,2.723,2.536
+2,40 blocks apart,as they stand | 0,1,2.532,2.689
+2,40 blocks apart,shuffled | 0,1,2.640,2.689
+2,40 blocks apart,CA30R's star | 39,1,4.362,5.725
+2,40 blocks apart,as they stand | 39,1,4.724,5.745
+2,40 blocks apart,shuffled | 39,1,4.667,5.879
+2,40 blocks apart,CA30R's star | 78,1,6.089,8.795
+2,40 blocks apart,as they stand | 78,1,5.943,8.731
+2,40 blocks apart,shuffled | 78,1,5.796,8.847
+2,40 blocks apart,CA30R's star | 156,1,8.353,13.127
+2,40 blocks apart,as they stand | 156,1,7.056,12.894
+2,40 blocks apart,shuffled | 156,1,6.728,13.023
+2,40 blocks apart,CA30R's star | 780,1,14.063,49.198
+2,40 blocks apart,as they stand | 780,1,13.223,48.190
+2,40 blocks apart,shuffled | 780,1,13.388,48.445
+2,40 blocks apart,hints only: none | 0,1,1.045,1.052
+2,40 blocks apart,hints only: along | 0,1,1.137,1.212
+2,start and stop,- | -,0,0.865,0.073
+2,"20 blocks in a path, in order",CA30R's star | 0,1,2.987,4.145
+2,"20 blocks in a path, in order",along the path | 0,1,3.048,4.181
+2,"20 blocks in a path, in order",shuffled | 0,1,2.855,4.181
+2,"20 blocks in a path, in order",CA30R's star | 19,1,5.038,10.722
+2,"20 blocks in a path, in order",along the path | 19,1,7.541,12.903
+2,"20 blocks in a path, in order",shuffled | 19,1,5.262,10.333
+2,"20 blocks in a path, in order",CA30R's star | 38,1,7.186,17.321
+2,"20 blocks in a path, in order",along the path | 38,1,7.513,19.518
+2,"20 blocks in a path, in order",shuffled | 38,1,5.976,17.062
+3,"20 blocks in a path, in order",shuffled | 190,1,14.921,65.192
+3,"20 blocks in a path, in order",hints only: none | 0,1,2.259,2.211
+3,"20 blocks in a path, in order",hints only: along | 0,1,1.829,2.251
+3,"20 blocks in a path, changed round",CA30R's star | 0,1,2.552,4.145
+3,"20 blocks in a path, changed round",along the path | 0,1,3.546,4.181
+3,"20 blocks in a path, changed round",as they stand | 0,1,2.773,4.181
+3,"20 blocks in a path, changed round",shuffled | 0,1,2.972,4.181
+3,"20 blocks in a path, changed round",CA30R's star | 19,1,4.586,10.808
+3,"20 blocks in a path, changed round",along the path | 19,1,6.046,12.896
+3,"20 blocks in a path, changed round",as they stand | 19,1,4.889,10.294
+3,"20 blocks in a path, changed round",shuffled | 19,1,5.699,10.625
+3,"20 blocks in a path, changed round",CA30R's star | 38,1,6.300,16.773
+3,"20 blocks in a path, changed round",along the path | 38,1,7.358,19.302
+3,"20 blocks in a path, changed round",as they stand | 38,1,5.949,16.926
+3,"20 blocks in a path, changed round",shuffled | 38,1,6.221,17.125
+3,"20 blocks in a path, changed round",CA30R's star | 76,1,8.754,29.015
+3,"20 blocks in a path, changed round",along the path | 76,1,9.326,30.917
+3,"20 blocks in a path, changed round",as they stand | 76,1,8.002,29.075
+3,"20 blocks in a path, changed round",shuffled | 76,1,9.187,29.030
+3,"20 blocks in a path, changed round",CA30R's star | 190,1,19.688,65.874
+3,"20 blocks in a path, changed round",along the path | 190,1,15.854,65.915
+3,"20 blocks in a path, changed round",as they stand | 190,1,18.090,65.795
+3,"20 blocks in a path, changed round",shuffled | 190,1,14.850,65.779
+3,"20 blocks in a path, changed round",hints only: none | 0,1,1.746,2.211
+3,"20 blocks in a path, changed round",hints only: along | 0,1,2.047,2.251
+3,20 blocks apart,CA30R's star | 0,1,1.496,1.071
+3,20 blocks apart,as they stand | 0,1,1.428,1.107
+3,20 blocks apart,shuffled | 0,1,1.220,1.107
+3,20 blocks apart,CA30R's star | 19,1,2.836,2.333
+3,20 blocks apart,as they stand | 19,1,2.179,2.308
+3,20 blocks apart,shuffled | 19,1,2.075,2.382
+3,20 blocks apart,CA30R's star | 38,1,2.611,3.565
+3,20 blocks apart,as they stand | 38,1,2.693,3.523
+3,20 blocks apart,shuffled | 38,1,2.766,3.586
+3,20 blocks apart,CA30R's star | 76,1,4.421,5.582
+3,20 blocks apart,as they stand | 76,1,3.988,5.501
+3,20 blocks apart,shuffled | 76,1,3.614,5.538
+3,20 blocks apart,CA30R's star | 190,1,4.929,11.700
+3,20 blocks apart,as they stand | 190,1,5.194,11.596
+3,20 blocks apart,shuffled | 190,1,4.560,11.628
+3,20 blocks apart,hints only: none | 0,1,1.099,0.581
+3,20 blocks apart,hints only: along | 0,1,0.943,0.621
+3,"40 blocks in a path, in order",CA30R's star | 0,1,9.994,23.923
+3,"40 blocks in a path, in order",along the path | 0,1,9.956,24.043
+3,"40 blocks in a path, in order",shuffled | 0,1,9.265,24.043
+3,"40 blocks in a path, in order",CA30R's star | 39,1,21.248,69.569
+3,"40 blocks in a path, in order",along the path | 39,1,22.112,84.176
+3,"40 blocks in a path, in order",shuffled | 39,1,19.119,66.109
+3,"40 blocks in a path, in order",CA30R's star | 78,1,30.156,115.184
+3,"40 blocks in a path, in order",along the path | 78,1,35.226,130.663
+3,"40 blocks in a path, in order",shuffled | 78,1,36.211,112.032
+3,"40 blocks in a path, in order",CA30R's star | 156,1,44.360,204.074
+3,"40 blocks in a path, in order",along the path | 156,1,62.774,219.142
+3,"40 blocks in a path, in order",shuffled | 156,1,43.149,201.497
+3,"40 blocks in a path, in order",CA30R's star | 780,1,161.583,859.909
+3,"40 blocks in a path, in order",along the path | 780,1,226.030,860.042
+3,"40 blocks in a path, in order",shuffled | 780,1,156.685,859.419
+3,"40 blocks in a path, in order",hints only: none | 0,1,5.550,12.337
+3,"40 blocks in a path, in order",hints only: along | 0,1,7.652,12.464
+3,"40 blocks in a path, changed round",CA30R's star | 0,1,9.145,23.923
+3,"40 blocks in a path, changed round",along the path | 0,1,10.350,24.043
+3,"40 blocks in a path, changed round",as they stand | 0,1,8.047,24.043
+3,"40 blocks in a path, changed round",shuffled | 0,1,9.451,24.043
+3,"40 blocks in a path, changed round",CA30R's star | 39,1,17.919,61.894
+3,"40 blocks in a path, changed round",along the path | 39,1,25.209,84.081
+3,"40 blocks in a path, changed round",as they stand | 39,1,19.043,67.095
+3,"40 blocks in a path, changed round",shuffled | 39,1,19.802,65.769
+3,"40 blocks in a path, changed round",CA30R's star | 78,1,29.249,106.850
+3,"40 blocks in a path, changed round",along the path | 78,1,34.462,121.903
+3,"40 blocks in a path, changed round",as they stand | 78,1,28.948,105.188
+3,"40 blocks in a path, changed round",shuffled | 78,1,28.324,103.803
+3,"40 blocks in a path, changed round",CA30R's star | 156,1,58.788,186.444
+3,"40 blocks in a path, changed round",along the path | 156,1,51.996,199.519
+3,"40 blocks in a path, changed round",as they stand | 156,1,36.163,184.418
+3,"40 blocks in a path, changed round",shuffled | 156,1,49.830,183.228
+3,"40 blocks in a path, changed round",CA30R's star | 780,1,208.904,865.404
+3,"40 blocks in a path, changed round",along the path | 780,1,163.650,865.555
+3,"40 blocks in a path, changed round",as they stand | 780,1,162.072,864.343
+3,"40 blocks in a path, changed round",shuffled | 780,1,167.375,864.512
+3,"40 blocks in a path, changed round",hints only: none | 0,1,5.171,12.337
+3,"40 blocks in a path, changed round",hints only: along | 0,1,7.439,12.464
+3,40 blocks apart,CA30R's star | 0,1,3.130,2.536
+3,40 blocks apart,as they stand | 0,1,2.950,2.689
+3,40 blocks apart,shuffled | 0,1,3.280,2.689
+3,40 blocks apart,CA30R's star | 39,1,4.882,5.725
+3,40 blocks apart,as they stand | 39,1,4.821,5.745
+3,40 blocks apart,shuffled | 39,1,7.489,5.879
+3,40 blocks apart,CA30R's star | 78,1,6.133,8.795
+3,40 blocks apart,as they stand | 78,1,6.146,8.731
+3,40 blocks apart,shuffled | 78,1,5.421,8.847
+3,40 blocks apart,CA30R's star | 156,1,7.705,13.127
+3,40 blocks apart,as they stand | 156,1,7.663,12.894
+3,40 blocks apart,shuffled | 156,1,7.860,13.023
+3,40 blocks apart,CA30R's star | 780,1,14.577,49.198
+3,40 blocks apart,as they stand | 780,1,13.927,48.190
+3,40 blocks apart,shuffled | 780,1,16.799,48.445
+3,40 blocks apart,hints only: none | 0,1,1.198,1.052
+3,40 blocks apart,hints only: along | 0,1,1.070,1.212
+3,start and stop,- | -,0,0.792,0.073
+3,"20 blocks in a path, in order",CA30R's star | 0,1,2.639,4.145
+3,"20 blocks in a path, in order",along the path | 0,1,2.647,4.181
+3,"20 blocks in a path, in order",shuffled | 0,1,3.415,4.181
+3,"20 blocks in a path, in order",CA30R's star | 19,1,5.997,10.722
+3,"20 blocks in a path, in order",along the path | 19,1,5.946,12.903
+3,"20 blocks in a path, in order",shuffled | 19,1,4.524,10.333
+3,"20 blocks in a path, in order",CA30R's star | 38,1,5.701,17.321
+3,"20 blocks in a path, in order",along the path | 38,1,6.265,19.518
+3,"20 blocks in a path, in order",shuffled | 38,1,7.886,17.062
+3,"20 blocks in a path, in order",CA30R's star | 76,1,7.630,29.766
+3,"20 blocks in a path, in order",along the path | 76,1,14.053,31.791
+3,"20 blocks in a path, in order",shuffled | 76,1,8.468,29.523
+3,"20 blocks in a path, in order",CA30R's star | 190,1,13.880,65.196
+3,"20 blocks in a path, in order",along the path | 190,1,13.714,65.237
+4,"20 blocks in a path, changed round",as they stand | 0,1,2.664,4.181
+4,"20 blocks in a path, changed round",shuffled | 0,1,3.728,4.181
+4,"20 blocks in a path, changed round",CA30R's star | 19,1,6.454,10.808
+4,"20 blocks in a path, changed round",along the path | 19,1,5.221,12.896
+4,"20 blocks in a path, changed round",as they stand | 19,1,5.017,10.294
+4,"20 blocks in a path, changed round",shuffled | 19,1,4.728,10.625
+4,"20 blocks in a path, changed round",CA30R's star | 38,1,8.735,16.773
+4,"20 blocks in a path, changed round",along the path | 38,1,9.821,19.302
+4,"20 blocks in a path, changed round",as they stand | 38,1,6.598,16.926
+4,"20 blocks in a path, changed round",shuffled | 38,1,6.828,17.125
+4,"20 blocks in a path, changed round",CA30R's star | 76,1,8.416,29.015
+4,"20 blocks in a path, changed round",along the path | 76,1,9.262,30.917
+4,"20 blocks in a path, changed round",as they stand | 76,1,8.983,29.075
+4,"20 blocks in a path, changed round",shuffled | 76,1,7.612,29.030
+4,"20 blocks in a path, changed round",CA30R's star | 190,1,13.244,65.874
+4,"20 blocks in a path, changed round",along the path | 190,1,16.504,65.915
+4,"20 blocks in a path, changed round",as they stand | 190,1,16.290,65.795
+4,"20 blocks in a path, changed round",shuffled | 190,1,19.948,65.779
+4,"20 blocks in a path, changed round",hints only: none | 0,1,1.474,2.211
+4,"20 blocks in a path, changed round",hints only: along | 0,1,1.504,2.251
+4,20 blocks apart,CA30R's star | 0,1,1.160,1.071
+4,20 blocks apart,as they stand | 0,1,1.310,1.107
+4,20 blocks apart,shuffled | 0,1,1.177,1.107
+4,20 blocks apart,CA30R's star | 19,1,2.369,2.333
+4,20 blocks apart,as they stand | 19,1,1.812,2.308
+4,20 blocks apart,shuffled | 19,1,1.920,2.382
+4,20 blocks apart,CA30R's star | 38,1,2.885,3.565
+4,20 blocks apart,as they stand | 38,1,2.828,3.523
+4,20 blocks apart,shuffled | 38,1,3.034,3.586
+4,20 blocks apart,CA30R's star | 76,1,3.464,5.582
+4,20 blocks apart,as they stand | 76,1,3.635,5.501
+4,20 blocks apart,shuffled | 76,1,3.911,5.538
+4,20 blocks apart,CA30R's star | 190,1,4.700,11.700
+4,20 blocks apart,as they stand | 190,1,5.027,11.596
+4,20 blocks apart,shuffled | 190,1,5.381,11.628
+4,20 blocks apart,hints only: none | 0,1,1.057,0.581
+4,20 blocks apart,hints only: along | 0,1,0.994,0.621
+4,"40 blocks in a path, in order",CA30R's star | 0,1,9.514,23.923
+4,"40 blocks in a path, in order",along the path | 0,1,9.964,24.043
+4,"40 blocks in a path, in order",shuffled | 0,1,10.638,24.043
+4,"40 blocks in a path, in order",CA30R's star | 39,1,27.601,69.569
+4,"40 blocks in a path, in order",along the path | 39,1,24.406,84.176
+4,"40 blocks in a path, in order",shuffled | 39,1,16.588,66.109
+4,"40 blocks in a path, in order",CA30R's star | 78,1,28.477,115.184
+4,"40 blocks in a path, in order",along the path | 78,1,35.481,130.663
+4,"40 blocks in a path, in order",shuffled | 78,1,40.996,112.032
+4,"40 blocks in a path, in order",CA30R's star | 156,1,47.146,204.074
+4,"40 blocks in a path, in order",along the path | 156,1,51.088,219.142
+4,"40 blocks in a path, in order",shuffled | 156,1,62.412,201.497
+4,"40 blocks in a path, in order",CA30R's star | 780,1,160.607,859.909
+4,"40 blocks in a path, in order",along the path | 780,1,148.161,860.042
+4,"40 blocks in a path, in order",shuffled | 780,1,159.510,859.419
+4,"40 blocks in a path, in order",hints only: none | 0,1,7.718,12.337
+4,"40 blocks in a path, in order",hints only: along | 0,1,8.792,12.464
+4,"40 blocks in a path, changed round",CA30R's star | 0,1,12.536,23.923
+4,"40 blocks in a path, changed round",along the path | 0,1,13.467,24.043
+4,"40 blocks in a path, changed round",as they stand | 0,1,11.928,24.043
+4,"40 blocks in a path, changed round",shuffled | 0,1,9.273,24.043
+4,"40 blocks in a path, changed round",CA30R's star | 39,1,18.299,61.894
+4,"40 blocks in a path, changed round",along the path | 39,1,30.358,84.081
+4,"40 blocks in a path, changed round",as they stand | 39,1,17.765,67.095
+4,"40 blocks in a path, changed round",shuffled | 39,1,24.435,65.769
+4,"40 blocks in a path, changed round",CA30R's star | 78,1,39.332,106.850
+4,"40 blocks in a path, changed round",along the path | 78,1,47.322,121.903
+4,"40 blocks in a path, changed round",as they stand | 78,1,28.686,105.188
+4,"40 blocks in a path, changed round",shuffled | 78,1,33.753,103.803
+4,"40 blocks in a path, changed round",CA30R's star | 156,1,43.224,186.444
+4,"40 blocks in a path, changed round",along the path | 156,1,42.884,199.519
+4,"40 blocks in a path, changed round",as they stand | 156,1,52.488,184.418
+4,"40 blocks in a path, changed round",shuffled | 156,1,41.897,183.228
+4,"40 blocks in a path, changed round",CA30R's star | 780,1,152.599,865.404
+4,"40 blocks in a path, changed round",along the path | 780,1,153.161,865.555
+4,"40 blocks in a path, changed round",as they stand | 780,1,180.150,864.343
+4,"40 blocks in a path, changed round",shuffled | 780,1,181.347,864.512
+4,"40 blocks in a path, changed round",hints only: none | 0,1,5.981,12.337
+4,"40 blocks in a path, changed round",hints only: along | 0,1,8.298,12.464
+4,40 blocks apart,CA30R's star | 0,1,2.507,2.536
+4,40 blocks apart,as they stand | 0,1,3.381,2.689
+4,40 blocks apart,shuffled | 0,1,2.144,2.689
+4,40 blocks apart,CA30R's star | 39,1,4.758,5.725
+4,40 blocks apart,as they stand | 39,1,4.566,5.745
+4,40 blocks apart,shuffled | 39,1,6.058,5.879
+4,40 blocks apart,CA30R's star | 78,1,5.869,8.795
+4,40 blocks apart,as they stand | 78,1,5.869,8.731
+4,40 blocks apart,shuffled | 78,1,6.116,8.847
+4,40 blocks apart,CA30R's star | 156,1,9.369,13.127
+4,40 blocks apart,as they stand | 156,1,7.277,12.894
+4,40 blocks apart,shuffled | 156,1,6.977,13.023
+4,40 blocks apart,CA30R's star | 780,1,13.686,49.198
+4,40 blocks apart,as they stand | 780,1,13.988,48.190
+4,40 blocks apart,shuffled | 780,1,19.306,48.445
+4,40 blocks apart,hints only: none | 0,1,1.428,1.052
+4,40 blocks apart,hints only: along | 0,1,1.288,1.212
+4,start and stop,- | -,0,0.867,0.073
+4,"20 blocks in a path, in order",CA30R's star | 0,1,3.539,4.145
+4,"20 blocks in a path, in order",along the path | 0,1,2.846,4.181
+4,"20 blocks in a path, in order",shuffled | 0,1,3.245,4.181
+4,"20 blocks in a path, in order",CA30R's star | 19,1,6.569,10.722
+4,"20 blocks in a path, in order",along the path | 19,1,5.534,12.903
+4,"20 blocks in a path, in order",shuffled | 19,1,5.541,10.333
+4,"20 blocks in a path, in order",CA30R's star | 38,1,8.545,17.321
+4,"20 blocks in a path, in order",along the path | 38,1,9.345,19.518
+4,"20 blocks in a path, in order",shuffled | 38,1,6.647,17.062
+4,"20 blocks in a path, in order",CA30R's star | 76,1,9.100,29.766
+4,"20 blocks in a path, in order",along the path | 76,1,9.357,31.791
+4,"20 blocks in a path, in order",shuffled | 76,1,9.016,29.523
+4,"20 blocks in a path, in order",CA30R's star | 190,1,14.027,65.196
+4,"20 blocks in a path, in order",along the path | 190,1,15.134,65.237
+4,"20 blocks in a path, in order",shuffled | 190,1,16.428,65.192
+4,"20 blocks in a path, in order",hints only: none | 0,1,1.799,2.211
+4,"20 blocks in a path, in order",hints only: along | 0,1,1.625,2.251
+4,"20 blocks in a path, changed round",CA30R's star | 0,1,3.530,4.145
+4,"20 blocks in a path, changed round",along the path | 0,1,3.195,4.181
+5,"20 blocks in a path, changed round",shuffled | 19,1,5.793,10.625
+5,"20 blocks in a path, changed round",CA30R's star | 38,1,6.595,16.773
+5,"20 blocks in a path, changed round",along the path | 38,1,6.881,19.302
+5,"20 blocks in a path, changed round",as they stand | 38,1,6.955,16.926
+5,"20 blocks in a path, changed round",shuffled | 38,1,7.946,17.125
+5,"20 blocks in a path, changed round",CA30R's star | 76,1,11.869,29.015
+5,"20 blocks in a path, changed round",along the path | 76,1,10.719,30.917
+5,"20 blocks in a path, changed round",as they stand | 76,1,8.349,29.075
+5,"20 blocks in a path, changed round",shuffled | 76,1,8.929,29.030
+5,"20 blocks in a path, changed round",CA30R's star | 190,1,18.965,65.874
+5,"20 blocks in a path, changed round",along the path | 190,1,14.216,65.915
+5,"20 blocks in a path, changed round",as they stand | 190,1,19.128,65.795
+5,"20 blocks in a path, changed round",shuffled | 190,1,15.721,65.779
+5,"20 blocks in a path, changed round",hints only: none | 0,1,2.082,2.211
+5,"20 blocks in a path, changed round",hints only: along | 0,1,1.799,2.251
+5,20 blocks apart,CA30R's star | 0,1,1.573,1.071
+5,20 blocks apart,as they stand | 0,1,1.409,1.107
+5,20 blocks apart,shuffled | 0,1,1.495,1.107
+5,20 blocks apart,CA30R's star | 19,1,2.518,2.333
+5,20 blocks apart,as they stand | 19,1,2.389,2.308
+5,20 blocks apart,shuffled | 19,1,2.766,2.382
+5,20 blocks apart,CA30R's star | 38,1,3.578,3.565
+5,20 blocks apart,as they stand | 38,1,3.142,3.523
+5,20 blocks apart,shuffled | 38,1,2.872,3.586
+5,20 blocks apart,CA30R's star | 76,1,3.714,5.582
+5,20 blocks apart,as they stand | 76,1,3.608,5.501
+5,20 blocks apart,shuffled | 76,1,4.329,5.538
+5,20 blocks apart,CA30R's star | 190,1,5.253,11.700
+5,20 blocks apart,as they stand | 190,1,6.566,11.596
+5,20 blocks apart,shuffled | 190,1,4.344,11.628
+5,20 blocks apart,hints only: none | 0,1,0.884,0.581
+5,20 blocks apart,hints only: along | 0,1,1.215,0.621
+5,"40 blocks in a path, in order",CA30R's star | 0,1,14.049,23.923
+5,"40 blocks in a path, in order",along the path | 0,1,11.076,24.043
+5,"40 blocks in a path, in order",shuffled | 0,1,13.849,24.043
+5,"40 blocks in a path, in order",CA30R's star | 39,1,29.503,69.569
+5,"40 blocks in a path, in order",along the path | 39,1,22.764,84.176
+5,"40 blocks in a path, in order",shuffled | 39,1,23.801,66.109
+5,"40 blocks in a path, in order",CA30R's star | 78,1,30.336,115.184
+5,"40 blocks in a path, in order",along the path | 78,1,35.335,130.663
+5,"40 blocks in a path, in order",shuffled | 78,1,28.390,112.032
+5,"40 blocks in a path, in order",CA30R's star | 156,1,50.747,204.074
+5,"40 blocks in a path, in order",along the path | 156,1,56.808,219.142
+5,"40 blocks in a path, in order",shuffled | 156,1,46.047,201.497
+5,"40 blocks in a path, in order",CA30R's star | 780,1,163.511,859.909
+5,"40 blocks in a path, in order",along the path | 780,1,155.885,860.042
+5,"40 blocks in a path, in order",shuffled | 780,1,155.801,859.419
+5,"40 blocks in a path, in order",hints only: none | 0,1,6.107,12.337
+5,"40 blocks in a path, in order",hints only: along | 0,1,5.305,12.464
+5,"40 blocks in a path, changed round",CA30R's star | 0,1,10.001,23.923
+5,"40 blocks in a path, changed round",along the path | 0,1,8.110,24.043
+5,"40 blocks in a path, changed round",as they stand | 0,1,7.970,24.043
+5,"40 blocks in a path, changed round",shuffled | 0,1,9.943,24.043
+5,"40 blocks in a path, changed round",CA30R's star | 39,1,18.910,61.894
+5,"40 blocks in a path, changed round",along the path | 39,1,23.771,84.081
+5,"40 blocks in a path, changed round",as they stand | 39,1,24.858,67.095
+5,"40 blocks in a path, changed round",shuffled | 39,1,19.139,65.769
+5,"40 blocks in a path, changed round",CA30R's star | 78,1,27.355,106.850
+5,"40 blocks in a path, changed round",along the path | 78,1,36.415,121.903
+5,"40 blocks in a path, changed round",as they stand | 78,1,30.205,105.188
+5,"40 blocks in a path, changed round",shuffled | 78,1,31.723,103.803
+5,"40 blocks in a path, changed round",CA30R's star | 156,1,58.293,186.444
+5,"40 blocks in a path, changed round",along the path | 156,1,45.641,199.519
+5,"40 blocks in a path, changed round",as they stand | 156,1,37.535,184.418
+5,"40 blocks in a path, changed round",shuffled | 156,1,44.350,183.228
+5,"40 blocks in a path, changed round",CA30R's star | 780,1,158.532,865.404
+5,"40 blocks in a path, changed round",along the path | 780,1,168.711,865.555
+5,"40 blocks in a path, changed round",as they stand | 780,1,163.144,864.343
+5,"40 blocks in a path, changed round",shuffled | 780,1,156.207,864.512
+5,"40 blocks in a path, changed round",hints only: none | 0,1,5.859,12.337
+5,"40 blocks in a path, changed round",hints only: along | 0,1,5.447,12.464
+5,40 blocks apart,CA30R's star | 0,1,2.296,2.536
+5,40 blocks apart,as they stand | 0,1,2.350,2.689
+5,40 blocks apart,shuffled | 0,1,2.598,2.689
+5,40 blocks apart,CA30R's star | 39,1,6.986,5.725
+5,40 blocks apart,as they stand | 39,1,5.126,5.745
+5,40 blocks apart,shuffled | 39,1,5.168,5.879
+5,40 blocks apart,CA30R's star | 78,1,6.510,8.795
+5,40 blocks apart,as they stand | 78,1,5.986,8.731
+5,40 blocks apart,shuffled | 78,1,8.828,8.847
+5,40 blocks apart,CA30R's star | 156,1,6.919,13.127
+5,40 blocks apart,as they stand | 156,1,6.722,12.894
+5,40 blocks apart,shuffled | 156,1,10.485,13.023
+5,40 blocks apart,CA30R's star | 780,1,18.230,49.198
+5,40 blocks apart,as they stand | 780,1,13.563,48.190
+5,40 blocks apart,shuffled | 780,1,19.633,48.445
+5,40 blocks apart,hints only: none | 0,1,1.175,1.052
+5,40 blocks apart,hints only: along | 0,1,1.245,1.212
+5,start and stop,- | -,0,0.974,0.073
+5,"20 blocks in a path, in order",CA30R's star | 0,1,2.636,4.145
+5,"20 blocks in a path, in order",along the path | 0,1,2.801,4.181
+5,"20 blocks in a path, in order",shuffled | 0,1,3.180,4.181
+5,"20 blocks in a path, in order",CA30R's star | 19,1,5.396,10.722
+5,"20 blocks in a path, in order",along the path | 19,1,5.720,12.903
+5,"20 blocks in a path, in order",shuffled | 19,1,5.172,10.333
+5,"20 blocks in a path, in order",CA30R's star | 38,1,5.697,17.321
+5,"20 blocks in a path, in order",along the path | 38,1,7.149,19.518
+5,"20 blocks in a path, in order",shuffled | 38,1,5.678,17.062
+5,"20 blocks in a path, in order",CA30R's star | 76,1,8.560,29.766
+5,"20 blocks in a path, in order",along the path | 76,1,11.235,31.791
+5,"20 blocks in a path, in order",shuffled | 76,1,9.247,29.523
+5,"20 blocks in a path, in order",CA30R's star | 190,1,15.309,65.196
+5,"20 blocks in a path, in order",along the path | 190,1,21.681,65.237
+5,"20 blocks in a path, in order",shuffled | 190,1,19.962,65.192
+5,"20 blocks in a path, in order",hints only: none | 0,1,1.896,2.211
+5,"20 blocks in a path, in order",hints only: along | 0,1,1.766,2.251
+5,"20 blocks in a path, changed round",CA30R's star | 0,1,2.530,4.145
+5,"20 blocks in a path, changed round",along the path | 0,1,3.578,4.181
+5,"20 blocks in a path, changed round",as they stand | 0,1,2.782,4.181
+5,"20 blocks in a path, changed round",shuffled | 0,1,2.588,4.181
+5,"20 blocks in a path, changed round",CA30R's star | 19,1,6.702,10.808
+5,"20 blocks in a path, changed round",along the path | 19,1,7.043,12.896
+5,"20 blocks in a path, changed round",as they stand | 19,1,5.795,10.294
+6,"20 blocks in a path, changed round",CA30R's star | 76,1,7.846,29.015
+6,"20 blocks in a path, changed round",along the path | 76,1,9.807,30.917
+6,"20 blocks in a path, changed round",as they stand | 76,1,8.293,29.075
+6,"20 blocks in a path, changed round",shuffled | 76,1,8.003,29.030
+6,"20 blocks in a path, changed round",CA30R's star | 190,1,15.107,65.874
+6,"20 blocks in a path, changed round",along the path | 190,1,14.628,65.915
+6,"20 blocks in a path, changed round",as they stand | 190,1,19.735,65.795
+6,"20 blocks in a path, changed round",shuffled | 190,1,15.240,65.779
+6,"20 blocks in a path, changed round",hints only: none | 0,1,1.492,2.211
+6,"20 blocks in a path, changed round",hints only: along | 0,1,1.907,2.251
+6,20 blocks apart,CA30R's star | 0,1,1.513,1.071
+6,20 blocks apart,as they stand | 0,1,1.530,1.107
+6,20 blocks apart,shuffled | 0,1,1.506,1.107
+6,20 blocks apart,CA30R's star | 19,1,1.995,2.333
+6,20 blocks apart,as they stand | 19,1,1.972,2.308
+6,20 blocks apart,shuffled | 19,1,2.157,2.382
+6,20 blocks apart,CA30R's star | 38,1,3.476,3.565
+6,20 blocks apart,as they stand | 38,1,3.795,3.523
+6,20 blocks apart,shuffled | 38,1,3.033,3.586
+6,20 blocks apart,CA30R's star | 76,1,4.573,5.582
+6,20 blocks apart,as they stand | 76,1,4.365,5.501
+6,20 blocks apart,shuffled | 76,1,4.801,5.538
+6,20 blocks apart,CA30R's star | 190,1,4.823,11.700
+6,20 blocks apart,as they stand | 190,1,4.920,11.596
+6,20 blocks apart,shuffled | 190,1,4.891,11.628
+6,20 blocks apart,hints only: none | 0,1,0.867,0.581
+6,20 blocks apart,hints only: along | 0,1,1.022,0.621
+6,"40 blocks in a path, in order",CA30R's star | 0,1,9.641,23.923
+6,"40 blocks in a path, in order",along the path | 0,1,13.987,24.043
+6,"40 blocks in a path, in order",shuffled | 0,1,14.251,24.043
+6,"40 blocks in a path, in order",CA30R's star | 39,1,20.044,69.569
+6,"40 blocks in a path, in order",along the path | 39,1,22.695,84.176
+6,"40 blocks in a path, in order",shuffled | 39,1,27.827,66.109
+6,"40 blocks in a path, in order",CA30R's star | 78,1,39.515,115.184
+6,"40 blocks in a path, in order",along the path | 78,1,33.107,130.663
+6,"40 blocks in a path, in order",shuffled | 78,1,29.619,112.032
+6,"40 blocks in a path, in order",CA30R's star | 156,1,39.854,204.074
+6,"40 blocks in a path, in order",along the path | 156,1,50.851,219.142
+6,"40 blocks in a path, in order",shuffled | 156,1,46.180,201.497
+6,"40 blocks in a path, in order",CA30R's star | 780,1,153.845,859.909
+6,"40 blocks in a path, in order",along the path | 780,1,161.574,860.042
+6,"40 blocks in a path, in order",shuffled | 780,1,150.437,859.419
+6,"40 blocks in a path, in order",hints only: none | 0,1,6.106,12.337
+6,"40 blocks in a path, in order",hints only: along | 0,1,5.896,12.464
+6,"40 blocks in a path, changed round",CA30R's star | 0,1,9.788,23.923
+6,"40 blocks in a path, changed round",along the path | 0,1,10.351,24.043
+6,"40 blocks in a path, changed round",as they stand | 0,1,15.251,24.043
+6,"40 blocks in a path, changed round",shuffled | 0,1,13.219,24.043
+6,"40 blocks in a path, changed round",CA30R's star | 39,1,16.722,61.894
+6,"40 blocks in a path, changed round",along the path | 39,1,23.945,84.081
+6,"40 blocks in a path, changed round",as they stand | 39,1,20.384,67.095
+6,"40 blocks in a path, changed round",shuffled | 39,1,27.853,65.769
+6,"40 blocks in a path, changed round",CA30R's star | 78,1,27.896,106.850
+6,"40 blocks in a path, changed round",along the path | 78,1,33.320,121.903
+6,"40 blocks in a path, changed round",as they stand | 78,1,29.240,105.188
+6,"40 blocks in a path, changed round",shuffled | 78,1,27.537,103.803
+6,"40 blocks in a path, changed round",CA30R's star | 156,1,44.269,186.444
+6,"40 blocks in a path, changed round",along the path | 156,1,46.793,199.519
+6,"40 blocks in a path, changed round",as they stand | 156,1,33.287,184.418
+6,"40 blocks in a path, changed round",shuffled | 156,1,53.153,183.228
+6,"40 blocks in a path, changed round",CA30R's star | 780,1,167.082,865.404
+6,"40 blocks in a path, changed round",along the path | 780,1,164.338,865.555
+6,"40 blocks in a path, changed round",as they stand | 780,1,220.120,864.343
+6,"40 blocks in a path, changed round",shuffled | 780,1,156.379,864.512
+6,"40 blocks in a path, changed round",hints only: none | 0,1,5.924,12.337
+6,"40 blocks in a path, changed round",hints only: along | 0,1,6.029,12.464
+6,40 blocks apart,CA30R's star | 0,1,3.237,2.536
+6,40 blocks apart,as they stand | 0,1,2.398,2.689
+6,40 blocks apart,shuffled | 0,1,2.307,2.689
+6,40 blocks apart,CA30R's star | 39,1,4.500,5.725
+6,40 blocks apart,as they stand | 39,1,4.550,5.745
+6,40 blocks apart,shuffled | 39,1,4.707,5.879
+6,40 blocks apart,CA30R's star | 78,1,5.669,8.795
+6,40 blocks apart,as they stand | 78,1,5.555,8.731
+6,40 blocks apart,shuffled | 78,1,6.063,8.847
+6,40 blocks apart,CA30R's star | 156,1,7.022,13.127
+6,40 blocks apart,as they stand | 156,1,6.999,12.894
+6,40 blocks apart,shuffled | 156,1,5.890,13.023
+6,40 blocks apart,CA30R's star | 780,1,14.782,49.198
+6,40 blocks apart,as they stand | 780,1,14.114,48.190
+6,40 blocks apart,shuffled | 780,1,14.393,48.445
+6,40 blocks apart,hints only: none | 0,1,1.221,1.052
+6,40 blocks apart,hints only: along | 0,1,1.237,1.212
+6,start and stop,- | -,0,0.558,0.073
+6,"20 blocks in a path, in order",CA30R's star | 0,1,2.848,4.145
+6,"20 blocks in a path, in order",along the path | 0,1,2.797,4.181
+6,"20 blocks in a path, in order",shuffled | 0,1,2.682,4.181
+6,"20 blocks in a path, in order",CA30R's star | 19,1,4.533,10.722
+6,"20 blocks in a path, in order",along the path | 19,1,4.968,12.903
+6,"20 blocks in a path, in order",shuffled | 19,1,4.935,10.333
+6,"20 blocks in a path, in order",CA30R's star | 38,1,9.338,17.321
+6,"20 blocks in a path, in order",along the path | 38,1,6.549,19.518
+6,"20 blocks in a path, in order",shuffled | 38,1,6.307,17.062
+6,"20 blocks in a path, in order",CA30R's star | 76,1,8.340,29.766
+6,"20 blocks in a path, in order",along the path | 76,1,8.913,31.791
+6,"20 blocks in a path, in order",shuffled | 76,1,8.997,29.523
+6,"20 blocks in a path, in order",CA30R's star | 190,1,14.163,65.196
+6,"20 blocks in a path, in order",along the path | 190,1,14.435,65.237
+6,"20 blocks in a path, in order",shuffled | 190,1,15.093,65.192
+6,"20 blocks in a path, in order",hints only: none | 0,1,1.767,2.211
+6,"20 blocks in a path, in order",hints only: along | 0,1,2.204,2.251
+6,"20 blocks in a path, changed round",CA30R's star | 0,1,3.094,4.145
+6,"20 blocks in a path, changed round",along the path | 0,1,2.857,4.181
+6,"20 blocks in a path, changed round",as they stand | 0,1,3.363,4.181
+6,"20 blocks in a path, changed round",shuffled | 0,1,2.394,4.181
+6,"20 blocks in a path, changed round",CA30R's star | 19,1,5.149,10.808
+6,"20 blocks in a path, changed round",along the path | 19,1,5.699,12.896
+6,"20 blocks in a path, changed round",as they stand | 19,1,4.593,10.294
+6,"20 blocks in a path, changed round",shuffled | 19,1,4.688,10.625
+6,"20 blocks in a path, changed round",CA30R's star | 38,1,6.002,16.773
+6,"20 blocks in a path, changed round",along the path | 38,1,6.855,19.302
+6,"20 blocks in a path, changed round",as they stand | 38,1,6.516,16.926
+6,"20 blocks in a path, changed round",shuffled | 38,1,6.131,17.125
+7,"20 blocks in a path, changed round",along the path | 190,1,18.682,65.915
+7,"20 blocks in a path, changed round",as they stand | 190,1,15.347,65.795
+7,"20 blocks in a path, changed round",shuffled | 190,1,14.836,65.779
+7,"20 blocks in a path, changed round",hints only: none | 0,1,1.941,2.211
+7,"20 blocks in a path, changed round",hints only: along | 0,1,1.811,2.251
+7,20 blocks apart,CA30R's star | 0,1,1.415,1.071
+7,20 blocks apart,as they stand | 0,1,1.509,1.107
+7,20 blocks apart,shuffled | 0,1,1.173,1.107
+7,20 blocks apart,CA30R's star | 19,1,1.992,2.333
+7,20 blocks apart,as they stand | 19,1,2.027,2.308
+7,20 blocks apart,shuffled | 19,1,2.104,2.382
+7,20 blocks apart,CA30R's star | 38,1,2.656,3.565
+7,20 blocks apart,as they stand | 38,1,2.823,3.523
+7,20 blocks apart,shuffled | 38,1,2.807,3.586
+7,20 blocks apart,CA30R's star | 76,1,3.510,5.582
+7,20 blocks apart,as they stand | 76,1,3.493,5.501
+7,20 blocks apart,shuffled | 76,1,3.492,5.538
+7,20 blocks apart,CA30R's star | 190,1,4.599,11.700
+7,20 blocks apart,as they stand | 190,1,4.317,11.596
+7,20 blocks apart,shuffled | 190,1,4.102,11.628
+7,20 blocks apart,hints only: none | 0,1,1.114,0.581
+7,20 blocks apart,hints only: along | 0,1,0.875,0.621
+7,"40 blocks in a path, in order",CA30R's star | 0,1,9.164,23.923
+7,"40 blocks in a path, in order",along the path | 0,1,10.730,24.043
+7,"40 blocks in a path, in order",shuffled | 0,1,9.266,24.043
+7,"40 blocks in a path, in order",CA30R's star | 39,1,18.864,69.569
+7,"40 blocks in a path, in order",along the path | 39,1,20.411,84.176
+7,"40 blocks in a path, in order",shuffled | 39,1,23.774,66.109
+7,"40 blocks in a path, in order",CA30R's star | 78,1,29.573,115.184
+7,"40 blocks in a path, in order",along the path | 78,1,35.425,130.663
+7,"40 blocks in a path, in order",shuffled | 78,1,25.653,112.032
+7,"40 blocks in a path, in order",CA30R's star | 156,1,46.326,204.074
+7,"40 blocks in a path, in order",along the path | 156,1,62.985,219.142
+7,"40 blocks in a path, in order",shuffled | 156,1,42.570,201.497
+7,"40 blocks in a path, in order",CA30R's star | 780,1,218.685,859.909
+7,"40 blocks in a path, in order",along the path | 780,1,161.869,860.042
+7,"40 blocks in a path, in order",shuffled | 780,1,206.612,859.419
+7,"40 blocks in a path, in order",hints only: none | 0,1,6.195,12.337
+7,"40 blocks in a path, in order",hints only: along | 0,1,6.013,12.464
+7,"40 blocks in a path, changed round",CA30R's star | 0,1,10.570,23.923
+7,"40 blocks in a path, changed round",along the path | 0,1,14.154,24.043
+7,"40 blocks in a path, changed round",as they stand | 0,1,12.925,24.043
+7,"40 blocks in a path, changed round",shuffled | 0,1,9.830,24.043
+7,"40 blocks in a path, changed round",CA30R's star | 39,1,17.640,61.894
+7,"40 blocks in a path, changed round",along the path | 39,1,29.413,84.081
+7,"40 blocks in a path, changed round",as they stand | 39,1,20.472,67.095
+7,"40 blocks in a path, changed round",shuffled | 39,1,19.654,65.769
+7,"40 blocks in a path, changed round",CA30R's star | 78,1,36.084,106.850
+7,"40 blocks in a path, changed round",along the path | 78,1,36.190,121.903
+7,"40 blocks in a path, changed round",as they stand | 78,1,28.125,105.188
+7,"40 blocks in a path, changed round",shuffled | 78,1,27.385,103.803
+7,"40 blocks in a path, changed round",CA30R's star | 156,1,44.741,186.444
+7,"40 blocks in a path, changed round",along the path | 156,1,41.699,199.519
+7,"40 blocks in a path, changed round",as they stand | 156,1,35.873,184.418
+7,"40 blocks in a path, changed round",shuffled | 156,1,51.023,183.228
+7,"40 blocks in a path, changed round",CA30R's star | 780,1,222.363,865.404
+7,"40 blocks in a path, changed round",along the path | 780,1,170.573,865.555
+7,"40 blocks in a path, changed round",as they stand | 780,1,213.245,864.343
+7,"40 blocks in a path, changed round",shuffled | 780,1,136.184,864.512
+7,"40 blocks in a path, changed round",hints only: none | 0,1,8.203,12.337
+7,"40 blocks in a path, changed round",hints only: along | 0,1,8.353,12.464
+7,40 blocks apart,CA30R's star | 0,1,2.701,2.536
+7,40 blocks apart,as they stand | 0,1,2.194,2.689
+7,40 blocks apart,shuffled | 0,1,3.170,2.689
+7,40 blocks apart,CA30R's star | 39,1,5.238,5.725
+7,40 blocks apart,as they stand | 39,1,4.915,5.745
+7,40 blocks apart,shuffled | 39,1,5.235,5.879
+7,40 blocks apart,CA30R's star | 78,1,8.623,8.795
+7,40 blocks apart,as they stand | 78,1,7.155,8.731
+7,40 blocks apart,shuffled | 78,1,8.563,8.847
+7,40 blocks apart,CA30R's star | 156,1,9.702,13.127
+7,40 blocks apart,as they stand | 156,1,6.532,12.894
+7,40 blocks apart,shuffled | 156,1,6.853,13.023
+7,40 blocks apart,CA30R's star | 780,1,15.603,49.198
+7,40 blocks apart,as they stand | 780,1,18.422,48.190
+7,40 blocks apart,shuffled | 780,1,19.122,48.445
+7,40 blocks apart,hints only: none | 0,1,1.393,1.052
+7,40 blocks apart,hints only: along | 0,1,1.283,1.212
+7,start and stop,- | -,0,0.748,0.073
+7,"20 blocks in a path, in order",CA30R's star | 0,1,3.433,4.145
+7,"20 blocks in a path, in order",along the path | 0,1,3.923,4.181
+7,"20 blocks in a path, in order",shuffled | 0,1,2.903,4.181
+7,"20 blocks in a path, in order",CA30R's star | 19,1,7.363,10.722
+7,"20 blocks in a path, in order",along the path | 19,1,7.004,12.903
+7,"20 blocks in a path, in order",shuffled | 19,1,6.651,10.333
+7,"20 blocks in a path, in order",CA30R's star | 38,1,7.359,17.321
+7,"20 blocks in a path, in order",along the path | 38,1,9.118,19.518
+7,"20 blocks in a path, in order",shuffled | 38,1,6.867,17.062
+7,"20 blocks in a path, in order",CA30R's star | 76,1,7.663,29.766
+7,"20 blocks in a path, in order",along the path | 76,1,8.336,31.791
+7,"20 blocks in a path, in order",shuffled | 76,1,8.231,29.523
+7,"20 blocks in a path, in order",CA30R's star | 190,1,14.919,65.196
+7,"20 blocks in a path, in order",along the path | 190,1,15.563,65.237
+7,"20 blocks in a path, in order",shuffled | 190,1,13.521,65.192
+7,"20 blocks in a path, in order",hints only: none | 0,1,2.065,2.211
+7,"20 blocks in a path, in order",hints only: along | 0,1,1.894,2.251
+7,"20 blocks in a path, changed round",CA30R's star | 0,1,2.647,4.145
+7,"20 blocks in a path, changed round",along the path | 0,1,2.539,4.181
+7,"20 blocks in a path, changed round",as they stand | 0,1,2.959,4.181
+7,"20 blocks in a path, changed round",shuffled | 0,1,3.647,4.181
+7,"20 blocks in a path, changed round",CA30R's star | 19,1,4.540,10.808
+7,"20 blocks in a path, changed round",along the path | 19,1,5.183,12.896
+7,"20 blocks in a path, changed round",as they stand | 19,1,4.338,10.294
+7,"20 blocks in a path, changed round",shuffled | 19,1,4.790,10.625
+7,"20 blocks in a path, changed round",CA30R's star | 38,1,5.831,16.773
+7,"20 blocks in a path, changed round",along the path | 38,1,6.996,19.302
+7,"20 blocks in a path, changed round",as they stand | 38,1,6.040,16.926
+7,"20 blocks in a path, changed round",shuffled | 38,1,6.801,17.125
+7,"20 blocks in a path, changed round",CA30R's star | 76,1,10.782,29.015
+7,"20 blocks in a path, changed round",along the path | 76,1,11.775,30.917
+7,"20 blocks in a path, changed round",as they stand | 76,1,10.370,29.075
+7,"20 blocks in a path, changed round",shuffled | 76,1,13.031,29.030
+7,"20 blocks in a path, changed round",CA30R's star | 190,1,14.991,65.874
