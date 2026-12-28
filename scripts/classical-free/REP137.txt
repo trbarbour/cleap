@@ -1,0 +1,3 @@
+# Step REP137 (doc/TASK-LEAN-AFTER-1258.md): the odd one of three words, and classes of questions.
+Cleap/Bridge/REP137Minority.lean
+Cleap/Tests/REP137Classes.lean
