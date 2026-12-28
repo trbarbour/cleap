@@ -1,0 +1,8 @@
+# Step REP126 (doc/TASK-LEAN-AFTER-1201.md): with seven fields, no two extra lists of four fields.
+Cleap/Bridge/REP126Parts.lean
+Cleap/Bridge/REP126Quiet.lean
+Cleap/Tests/REP126Data.lean
+Cleap/Tests/REP126Four.lean
+Cleap/Tests/REP126One.lean
+Cleap/Tests/REP126Three.lean
+Cleap/Tests/REP126Two.lean

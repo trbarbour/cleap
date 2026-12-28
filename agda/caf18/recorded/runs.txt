@@ -1,0 +1,6 @@
+63 runs with six study jobs, 27 Dec 14:57 to 28 Dec 00:53 UTC, 2177 to 2496 files: 63 used
+by sort: 40 change, 11 landing, 12 main
+started again: 0; study jobs cancelled: 0, failed: 0, stopped at the limit: 0, of 378
+longest study job: 1,394 s
+of like size, within 25 files of a middle: 19 at the most (2340 to 2390 files); 17 fewer than the 36 needed
+36 runs lie within 156 files (2340 to 2496)

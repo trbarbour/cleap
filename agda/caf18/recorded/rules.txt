@@ -1,0 +1,26 @@
+ok      like size: the most runs within a width
+ok      like size: the edge counts
+ok      like size: the least width for so many runs
+ok      like size: too few runs
+ok      brought to one size: runs on the line land on it
+ok      brought to one size: a run stays as far off as a share
+ok      a time without an end isn't drawn into a line
+ok      a time with an end is
+ok      limits: the same each time, around the quantile
+ok      limits: no scatter, no width
+ok      none of 63: fewer than 4.7% in truth
+ok      a kind of job: its line and how far off its jobs were
+ok      a kind of job: other numbers of jobs
+ok      jobs in time: the edge counts
+ok      runs in time: all of their jobs
+ok      runs in time: the study grows
+ok      the longest job of a run, by its jobs
+ok      more jobs share the work, not the setup
+ok      the deciding job: a study job
+ok      the deciding job: a share of the roots
+ok      the deciding job: stopped at the limit
+ok      a landing: each run in one place
+ok      a landing: the total is that of its runs, once each
+ok      a landing: other changes than it says
+ok      a landing: a commit of two changes counts once, as the one that landed
+25 of 25 as expected
