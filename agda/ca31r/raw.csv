@@ -1,0 +1,386 @@
+round,request,engine and parts,requests,elapsed ms,allocated MB
+1,40 blocks in a path,b 0 | 780,1,150.323,859.910
+1,40 blocks in a ring,r 0 | 20 x 39,1,160.012,835.111
+1,40 blocks in a ring,r 39 | 20 x 39,1,189.772,857.117
+1,40 blocks in a ring,e 39 | 20 x 39,1,165.872,863.252
+1,40 blocks in a ring,f 0 | 20 x 39,1,1730.151,9139.108
+1,40 blocks in a ring,b 0 | 780,1,159.313,836.914
+1,2 rows and 38 columns,r 0 | 20 x 39,1,17.949,60.057
+1,2 rows and 38 columns,r 39 | 20 x 39,1,51.901,86.695
+1,2 rows and 38 columns,e 39 | 20 x 39,1,52.403,97.121
+1,2 rows and 38 columns,f 0 | 20 x 39,1,252.498,678.038
+1,2 rows and 38 columns,b 0 | 780,1,18.743,62.939
+1,20 rows and 20 columns,r 0 | 20 x 39,1,33.441,85.288
+1,20 rows and 20 columns,r 39 | 20 x 39,1,91.669,144.369
+1,20 rows and 20 columns,e 39 | 20 x 39,1,77.237,135.077
+1,20 rows and 20 columns,f 0 | 20 x 39,1,405.133,828.357
+1,20 rows and 20 columns,b 0 | 780,1,26.908,73.543
+1,"40 blocks, the last holds the others",r 0 | 20 x 39,1,15.024,55.768
+1,"40 blocks, the last holds the others",r 39 | 20 x 39,1,17.632,55.770
+1,"40 blocks, the last holds the others",e 39 | 20 x 39,1,17.905,55.811
+1,"40 blocks, the last holds the others",f 0 | 20 x 39,1,195.654,887.632
+1,"40 blocks, the last holds the others",b 0 | 780,1,16.148,55.638
+1,40 blocks with two images,r 0 | 20 x 39,1,25.243,125.009
+1,40 blocks with two images,r 39 | 20 x 39,1,11.449,19.310
+1,40 blocks with two images,e 39 | 20 x 39,1,12.618,19.228
+1,40 blocks with two images,f 0 | 20 x 39,1,272.493,1317.348
+1,40 blocks with two images,b 0 | 780,1,25.025,124.573
+1,10 blocks with one bit each,r 0 | 19 x 9,1,12.911,28.073
+1,10 blocks with one bit each,r 9 | 19 x 9,1,14.928,28.737
+1,10 blocks with one bit each,r 1 | 19 x 9,1,24.028,40.627
+1,10 blocks with one bit each,u 9 | 19 x 9,1,14.837,28.661
+1,10 blocks with one bit each,u 1 | 19 x 9,1,26.258,40.627
+1,10 blocks with one bit each,e 9 | 19 x 9,1,4.788,10.135
+1,10 blocks with one bit each,f 0 | 19 x 9,1,51.703,216.178
+1,10 blocks with one bit each,b 0 | 171,1,7.016,23.292
+1,"4 blocks, even sums",r 0 | 4 x 3,1,1.479,0.391
+1,"4 blocks, even sums",r 3 | 4 x 3,1,0.830,0.427
+1,"4 blocks, even sums",r 1 | 4 x 3,1,1.178,0.509
+1,"4 blocks, even sums",u 3 | 4 x 3,1,0.921,0.416
+1,"4 blocks, even sums",u 1 | 4 x 3,1,1.152,0.510
+1,"4 blocks, even sums",e 3 | 4 x 3,1,0.953,0.369
+1,"4 blocks, even sums",f 0 | 4 x 3,1,1.410,0.862
+1,"4 blocks, even sums",b 0 | 12,1,1.110,0.373
+1,"4 blocks, odd sums",r 0 | 4 x 3,1,0.891,0.391
+1,"4 blocks, odd sums",r 3 | 4 x 3,1,0.941,0.427
+1,"4 blocks, odd sums",r 1 | 4 x 3,1,0.944,0.509
+1,"4 blocks, odd sums",u 3 | 4 x 3,1,0.805,0.416
+1,"4 blocks, odd sums",u 1 | 4 x 3,1,1.027,0.510
+1,"4 blocks, odd sums",e 3 | 4 x 3,1,0.893,0.369
+1,"4 blocks, odd sums",f 0 | 4 x 3,1,1.346,0.862
+1,"4 blocks, odd sums",b 0 | 12,1,0.761,0.373
+1,start and stop,- | -,0,0.603,0.073
+1,40 blocks in a path,r 0 | 20 x 39,1,145.141,860.158
+1,40 blocks in a path,r 39 | 20 x 39,1,169.400,881.985
+1,40 blocks in a path,e 39 | 20 x 39,1,167.348,879.325
+1,40 blocks in a path,f 0 | 20 x 39,1,1640.700,9308.166
+2,40 blocks in a ring,b 0 | 780,1,157.587,836.914
+2,2 rows and 38 columns,r 0 | 20 x 39,1,19.811,60.057
+2,2 rows and 38 columns,r 39 | 20 x 39,1,45.899,86.695
+2,2 rows and 38 columns,e 39 | 20 x 39,1,50.773,97.121
+2,2 rows and 38 columns,f 0 | 20 x 39,1,249.853,678.038
+2,2 rows and 38 columns,b 0 | 780,1,19.864,62.939
+2,20 rows and 20 columns,r 0 | 20 x 39,1,33.310,85.288
+2,20 rows and 20 columns,r 39 | 20 x 39,1,74.951,144.369
+2,20 rows and 20 columns,e 39 | 20 x 39,1,79.987,135.077
+2,20 rows and 20 columns,f 0 | 20 x 39,1,380.863,828.357
+2,20 rows and 20 columns,b 0 | 780,1,21.946,73.543
+2,"40 blocks, the last holds the others",r 0 | 20 x 39,1,18.350,55.768
+2,"40 blocks, the last holds the others",r 39 | 20 x 39,1,19.326,55.770
+2,"40 blocks, the last holds the others",e 39 | 20 x 39,1,18.259,55.811
+2,"40 blocks, the last holds the others",f 0 | 20 x 39,1,187.639,887.632
+2,"40 blocks, the last holds the others",b 0 | 780,1,16.826,55.638
+2,40 blocks with two images,r 0 | 20 x 39,1,29.356,125.009
+2,40 blocks with two images,r 39 | 20 x 39,1,10.143,19.310
+2,40 blocks with two images,e 39 | 20 x 39,1,9.946,19.228
+2,40 blocks with two images,f 0 | 20 x 39,1,317.370,1317.348
+2,40 blocks with two images,b 0 | 780,1,29.306,124.573
+2,10 blocks with one bit each,r 0 | 19 x 9,1,14.289,28.073
+2,10 blocks with one bit each,r 9 | 19 x 9,1,12.053,28.737
+2,10 blocks with one bit each,r 1 | 19 x 9,1,26.103,40.627
+2,10 blocks with one bit each,u 9 | 19 x 9,1,15.510,28.661
+2,10 blocks with one bit each,u 1 | 19 x 9,1,27.122,40.627
+2,10 blocks with one bit each,e 9 | 19 x 9,1,4.679,10.135
+2,10 blocks with one bit each,f 0 | 19 x 9,1,43.423,216.178
+2,10 blocks with one bit each,b 0 | 171,1,7.236,23.292
+2,"4 blocks, even sums",r 0 | 4 x 3,1,1.116,0.391
+2,"4 blocks, even sums",r 3 | 4 x 3,1,0.934,0.427
+2,"4 blocks, even sums",r 1 | 4 x 3,1,1.021,0.509
+2,"4 blocks, even sums",u 3 | 4 x 3,1,0.928,0.416
+2,"4 blocks, even sums",u 1 | 4 x 3,1,1.020,0.510
+2,"4 blocks, even sums",e 3 | 4 x 3,1,0.816,0.369
+2,"4 blocks, even sums",f 0 | 4 x 3,1,1.259,0.862
+2,"4 blocks, even sums",b 0 | 12,1,0.783,0.373
+2,"4 blocks, odd sums",r 0 | 4 x 3,1,0.833,0.391
+2,"4 blocks, odd sums",r 3 | 4 x 3,1,0.987,0.427
+2,"4 blocks, odd sums",r 1 | 4 x 3,1,0.963,0.509
+2,"4 blocks, odd sums",u 3 | 4 x 3,1,0.938,0.416
+2,"4 blocks, odd sums",u 1 | 4 x 3,1,1.007,0.510
+2,"4 blocks, odd sums",e 3 | 4 x 3,1,0.890,0.369
+2,"4 blocks, odd sums",f 0 | 4 x 3,1,1.056,0.862
+2,"4 blocks, odd sums",b 0 | 12,1,0.961,0.373
+2,start and stop,- | -,0,0.580,0.073
+2,40 blocks in a path,r 0 | 20 x 39,1,138.099,860.158
+2,40 blocks in a path,r 39 | 20 x 39,1,199.480,881.985
+2,40 blocks in a path,e 39 | 20 x 39,1,191.640,879.325
+2,40 blocks in a path,f 0 | 20 x 39,1,1723.402,9308.166
+2,40 blocks in a path,b 0 | 780,1,157.192,859.910
+2,40 blocks in a ring,r 0 | 20 x 39,1,155.588,835.111
+2,40 blocks in a ring,r 39 | 20 x 39,1,245.153,857.117
+2,40 blocks in a ring,e 39 | 20 x 39,1,171.957,863.252
+2,40 blocks in a ring,f 0 | 20 x 39,1,1642.183,9139.108
+3,2 rows and 38 columns,b 0 | 780,1,28.422,62.939
+3,20 rows and 20 columns,r 0 | 20 x 39,1,32.678,85.288
+3,20 rows and 20 columns,r 39 | 20 x 39,1,92.856,144.369
+3,20 rows and 20 columns,e 39 | 20 x 39,1,73.050,135.077
+3,20 rows and 20 columns,f 0 | 20 x 39,1,355.024,828.357
+3,20 rows and 20 columns,b 0 | 780,1,26.448,73.543
+3,"40 blocks, the last holds the others",r 0 | 20 x 39,1,18.777,55.768
+3,"40 blocks, the last holds the others",r 39 | 20 x 39,1,17.056,55.770
+3,"40 blocks, the last holds the others",e 39 | 20 x 39,1,16.715,55.811
+3,"40 blocks, the last holds the others",f 0 | 20 x 39,1,196.257,887.632
+3,"40 blocks, the last holds the others",b 0 | 780,1,18.669,55.638
+3,40 blocks with two images,r 0 | 20 x 39,1,29.641,125.009
+3,40 blocks with two images,r 39 | 20 x 39,1,18.266,19.310
+3,40 blocks with two images,e 39 | 20 x 39,1,10.801,19.228
+3,40 blocks with two images,f 0 | 20 x 39,1,431.974,1317.348
+3,40 blocks with two images,b 0 | 780,1,24.012,124.573
+3,10 blocks with one bit each,r 0 | 19 x 9,1,14.860,28.073
+3,10 blocks with one bit each,r 9 | 19 x 9,1,15.344,28.737
+3,10 blocks with one bit each,r 1 | 19 x 9,1,24.138,40.627
+3,10 blocks with one bit each,u 9 | 19 x 9,1,13.227,28.661
+3,10 blocks with one bit each,u 1 | 19 x 9,1,33.325,40.627
+3,10 blocks with one bit each,e 9 | 19 x 9,1,4.956,10.135
+3,10 blocks with one bit each,f 0 | 19 x 9,1,51.125,216.178
+3,10 blocks with one bit each,b 0 | 171,1,6.890,23.292
+3,"4 blocks, even sums",r 0 | 4 x 3,1,0.983,0.391
+3,"4 blocks, even sums",r 3 | 4 x 3,1,1.333,0.427
+3,"4 blocks, even sums",r 1 | 4 x 3,1,1.144,0.509
+3,"4 blocks, even sums",u 3 | 4 x 3,1,0.959,0.416
+3,"4 blocks, even sums",u 1 | 4 x 3,1,1.136,0.510
+3,"4 blocks, even sums",e 3 | 4 x 3,1,0.854,0.369
+3,"4 blocks, even sums",f 0 | 4 x 3,1,1.286,0.862
+3,"4 blocks, even sums",b 0 | 12,1,0.845,0.373
+3,"4 blocks, odd sums",r 0 | 4 x 3,1,0.925,0.391
+3,"4 blocks, odd sums",r 3 | 4 x 3,1,1.018,0.427
+3,"4 blocks, odd sums",r 1 | 4 x 3,1,1.532,0.509
+3,"4 blocks, odd sums",u 3 | 4 x 3,1,1.052,0.416
+3,"4 blocks, odd sums",u 1 | 4 x 3,1,1.096,0.510
+3,"4 blocks, odd sums",e 3 | 4 x 3,1,0.895,0.369
+3,"4 blocks, odd sums",f 0 | 4 x 3,1,1.223,0.862
+3,"4 blocks, odd sums",b 0 | 12,1,0.823,0.373
+3,start and stop,- | -,0,0.632,0.073
+3,40 blocks in a path,r 0 | 20 x 39,1,146.606,860.158
+3,40 blocks in a path,r 39 | 20 x 39,1,185.303,881.985
+3,40 blocks in a path,e 39 | 20 x 39,1,213.030,879.325
+3,40 blocks in a path,f 0 | 20 x 39,1,1565.564,9308.166
+3,40 blocks in a path,b 0 | 780,1,134.211,859.910
+3,40 blocks in a ring,r 0 | 20 x 39,1,154.531,835.111
+3,40 blocks in a ring,r 39 | 20 x 39,1,195.368,857.117
+3,40 blocks in a ring,e 39 | 20 x 39,1,192.529,863.252
+3,40 blocks in a ring,f 0 | 20 x 39,1,1670.121,9139.108
+3,40 blocks in a ring,b 0 | 780,1,145.817,836.914
+3,2 rows and 38 columns,r 0 | 20 x 39,1,19.629,60.057
+3,2 rows and 38 columns,r 39 | 20 x 39,1,45.364,86.695
+3,2 rows and 38 columns,e 39 | 20 x 39,1,51.334,97.121
+3,2 rows and 38 columns,f 0 | 20 x 39,1,240.029,678.038
+4,20 rows and 20 columns,b 0 | 780,1,26.580,73.543
+4,"40 blocks, the last holds the others",r 0 | 20 x 39,1,16.242,55.768
+4,"40 blocks, the last holds the others",r 39 | 20 x 39,1,19.864,55.770
+4,"40 blocks, the last holds the others",e 39 | 20 x 39,1,18.603,55.811
+4,"40 blocks, the last holds the others",f 0 | 20 x 39,1,184.793,887.632
+4,"40 blocks, the last holds the others",b 0 | 780,1,18.640,55.638
+4,40 blocks with two images,r 0 | 20 x 39,1,30.282,125.009
+4,40 blocks with two images,r 39 | 20 x 39,1,11.353,19.310
+4,40 blocks with two images,e 39 | 20 x 39,1,10.825,19.228
+4,40 blocks with two images,f 0 | 20 x 39,1,323.320,1317.348
+4,40 blocks with two images,b 0 | 780,1,28.249,124.573
+4,10 blocks with one bit each,r 0 | 19 x 9,1,13.574,28.073
+4,10 blocks with one bit each,r 9 | 19 x 9,1,14.018,28.737
+4,10 blocks with one bit each,r 1 | 19 x 9,1,23.348,40.627
+4,10 blocks with one bit each,u 9 | 19 x 9,1,15.306,28.661
+4,10 blocks with one bit each,u 1 | 19 x 9,1,24.317,40.627
+4,10 blocks with one bit each,e 9 | 19 x 9,1,4.801,10.135
+4,10 blocks with one bit each,f 0 | 19 x 9,1,51.142,216.178
+4,10 blocks with one bit each,b 0 | 171,1,7.038,23.292
+4,"4 blocks, even sums",r 0 | 4 x 3,1,0.832,0.391
+4,"4 blocks, even sums",r 3 | 4 x 3,1,0.870,0.427
+4,"4 blocks, even sums",r 1 | 4 x 3,1,1.027,0.509
+4,"4 blocks, even sums",u 3 | 4 x 3,1,1.203,0.416
+4,"4 blocks, even sums",u 1 | 4 x 3,1,1.129,0.510
+4,"4 blocks, even sums",e 3 | 4 x 3,1,0.828,0.369
+4,"4 blocks, even sums",f 0 | 4 x 3,1,1.135,0.862
+4,"4 blocks, even sums",b 0 | 12,1,0.896,0.373
+4,"4 blocks, odd sums",r 0 | 4 x 3,1,0.855,0.391
+4,"4 blocks, odd sums",r 3 | 4 x 3,1,0.847,0.427
+4,"4 blocks, odd sums",r 1 | 4 x 3,1,0.988,0.509
+4,"4 blocks, odd sums",u 3 | 4 x 3,1,0.851,0.416
+4,"4 blocks, odd sums",u 1 | 4 x 3,1,1.124,0.510
+4,"4 blocks, odd sums",e 3 | 4 x 3,1,0.843,0.369
+4,"4 blocks, odd sums",f 0 | 4 x 3,1,1.125,0.862
+4,"4 blocks, odd sums",b 0 | 12,1,0.921,0.373
+4,start and stop,- | -,0,0.547,0.073
+4,40 blocks in a path,r 0 | 20 x 39,1,149.635,860.158
+4,40 blocks in a path,r 39 | 20 x 39,1,179.590,881.985
+4,40 blocks in a path,e 39 | 20 x 39,1,190.679,879.325
+4,40 blocks in a path,f 0 | 20 x 39,1,1464.747,9308.166
+4,40 blocks in a path,b 0 | 780,1,152.585,859.910
+4,40 blocks in a ring,r 0 | 20 x 39,1,155.945,835.111
+4,40 blocks in a ring,r 39 | 20 x 39,1,189.880,857.117
+4,40 blocks in a ring,e 39 | 20 x 39,1,158.949,863.252
+4,40 blocks in a ring,f 0 | 20 x 39,1,1502.925,9139.108
+4,40 blocks in a ring,b 0 | 780,1,159.316,836.914
+4,2 rows and 38 columns,r 0 | 20 x 39,1,24.077,60.057
+4,2 rows and 38 columns,r 39 | 20 x 39,1,50.845,86.695
+4,2 rows and 38 columns,e 39 | 20 x 39,1,53.196,97.121
+4,2 rows and 38 columns,f 0 | 20 x 39,1,253.495,678.038
+4,2 rows and 38 columns,b 0 | 780,1,20.850,62.939
+4,20 rows and 20 columns,r 0 | 20 x 39,1,34.803,85.288
+4,20 rows and 20 columns,r 39 | 20 x 39,1,90.592,144.369
+4,20 rows and 20 columns,e 39 | 20 x 39,1,74.709,135.077
+4,20 rows and 20 columns,f 0 | 20 x 39,1,377.702,828.357
+5,"40 blocks, the last holds the others",b 0 | 780,1,16.310,55.638
+5,40 blocks with two images,r 0 | 20 x 39,1,32.641,125.009
+5,40 blocks with two images,r 39 | 20 x 39,1,12.573,19.310
+5,40 blocks with two images,e 39 | 20 x 39,1,10.793,19.228
+5,40 blocks with two images,f 0 | 20 x 39,1,324.316,1317.348
+5,40 blocks with two images,b 0 | 780,1,29.319,124.573
+5,10 blocks with one bit each,r 0 | 19 x 9,1,14.540,28.073
+5,10 blocks with one bit each,r 9 | 19 x 9,1,15.128,28.737
+5,10 blocks with one bit each,r 1 | 19 x 9,1,24.120,40.627
+5,10 blocks with one bit each,u 9 | 19 x 9,1,15.097,28.661
+5,10 blocks with one bit each,u 1 | 19 x 9,1,27.265,40.627
+5,10 blocks with one bit each,e 9 | 19 x 9,1,4.770,10.135
+5,10 blocks with one bit each,f 0 | 19 x 9,1,47.379,216.178
+5,10 blocks with one bit each,b 0 | 171,1,7.246,23.292
+5,"4 blocks, even sums",r 0 | 4 x 3,1,1.036,0.391
+5,"4 blocks, even sums",r 3 | 4 x 3,1,1.036,0.427
+5,"4 blocks, even sums",r 1 | 4 x 3,1,1.005,0.509
+5,"4 blocks, even sums",u 3 | 4 x 3,1,0.954,0.416
+5,"4 blocks, even sums",u 1 | 4 x 3,1,1.015,0.510
+5,"4 blocks, even sums",e 3 | 4 x 3,1,0.923,0.369
+5,"4 blocks, even sums",f 0 | 4 x 3,1,1.208,0.862
+5,"4 blocks, even sums",b 0 | 12,1,1.090,0.373
+5,"4 blocks, odd sums",r 0 | 4 x 3,1,0.926,0.391
+5,"4 blocks, odd sums",r 3 | 4 x 3,1,0.860,0.427
+5,"4 blocks, odd sums",r 1 | 4 x 3,1,1.059,0.509
+5,"4 blocks, odd sums",u 3 | 4 x 3,1,0.856,0.416
+5,"4 blocks, odd sums",u 1 | 4 x 3,1,1.049,0.510
+5,"4 blocks, odd sums",e 3 | 4 x 3,1,1.052,0.369
+5,"4 blocks, odd sums",f 0 | 4 x 3,1,1.286,0.862
+5,"4 blocks, odd sums",b 0 | 12,1,0.924,0.373
+5,start and stop,- | -,0,0.613,0.073
+5,40 blocks in a path,r 0 | 20 x 39,1,137.940,860.158
+5,40 blocks in a path,r 39 | 20 x 39,1,169.844,881.985
+5,40 blocks in a path,e 39 | 20 x 39,1,170.717,879.325
+5,40 blocks in a path,f 0 | 20 x 39,1,1493.537,9308.166
+5,40 blocks in a path,b 0 | 780,1,161.887,859.910
+5,40 blocks in a ring,r 0 | 20 x 39,1,155.575,835.111
+5,40 blocks in a ring,r 39 | 20 x 39,1,189.716,857.117
+5,40 blocks in a ring,e 39 | 20 x 39,1,160.222,863.252
+5,40 blocks in a ring,f 0 | 20 x 39,1,1558.823,9139.108
+5,40 blocks in a ring,b 0 | 780,1,142.172,836.914
+5,2 rows and 38 columns,r 0 | 20 x 39,1,20.224,60.057
+5,2 rows and 38 columns,r 39 | 20 x 39,1,52.122,86.695
+5,2 rows and 38 columns,e 39 | 20 x 39,1,72.761,97.121
+5,2 rows and 38 columns,f 0 | 20 x 39,1,251.132,678.038
+5,2 rows and 38 columns,b 0 | 780,1,22.405,62.939
+5,20 rows and 20 columns,r 0 | 20 x 39,1,33.211,85.288
+5,20 rows and 20 columns,r 39 | 20 x 39,1,84.219,144.369
+5,20 rows and 20 columns,e 39 | 20 x 39,1,76.438,135.077
+5,20 rows and 20 columns,f 0 | 20 x 39,1,375.085,828.357
+5,20 rows and 20 columns,b 0 | 780,1,22.775,73.543
+5,"40 blocks, the last holds the others",r 0 | 20 x 39,1,18.405,55.768
+5,"40 blocks, the last holds the others",r 39 | 20 x 39,1,15.967,55.770
+5,"40 blocks, the last holds the others",e 39 | 20 x 39,1,19.093,55.811
+5,"40 blocks, the last holds the others",f 0 | 20 x 39,1,203.165,887.632
+6,40 blocks with two images,b 0 | 780,1,29.437,124.573
+6,10 blocks with one bit each,r 0 | 19 x 9,1,14.681,28.073
+6,10 blocks with one bit each,r 9 | 19 x 9,1,14.628,28.737
+6,10 blocks with one bit each,r 1 | 19 x 9,1,25.096,40.627
+6,10 blocks with one bit each,u 9 | 19 x 9,1,14.914,28.661
+6,10 blocks with one bit each,u 1 | 19 x 9,1,24.741,40.627
+6,10 blocks with one bit each,e 9 | 19 x 9,1,4.537,10.135
+6,10 blocks with one bit each,f 0 | 19 x 9,1,48.380,216.178
+6,10 blocks with one bit each,b 0 | 171,1,9.455,23.292
+6,"4 blocks, even sums",r 0 | 4 x 3,1,0.906,0.391
+6,"4 blocks, even sums",r 3 | 4 x 3,1,1.102,0.427
+6,"4 blocks, even sums",r 1 | 4 x 3,1,1.010,0.509
+6,"4 blocks, even sums",u 3 | 4 x 3,1,1.152,0.416
+6,"4 blocks, even sums",u 1 | 4 x 3,1,0.972,0.510
+6,"4 blocks, even sums",e 3 | 4 x 3,1,0.955,0.369
+6,"4 blocks, even sums",f 0 | 4 x 3,1,1.240,0.862
+6,"4 blocks, even sums",b 0 | 12,1,0.937,0.373
+6,"4 blocks, odd sums",r 0 | 4 x 3,1,0.927,0.391
+6,"4 blocks, odd sums",r 3 | 4 x 3,1,0.921,0.427
+6,"4 blocks, odd sums",r 1 | 4 x 3,1,1.058,0.509
+6,"4 blocks, odd sums",u 3 | 4 x 3,1,0.969,0.416
+6,"4 blocks, odd sums",u 1 | 4 x 3,1,1.036,0.510
+6,"4 blocks, odd sums",e 3 | 4 x 3,1,0.948,0.369
+6,"4 blocks, odd sums",f 0 | 4 x 3,1,1.166,0.862
+6,"4 blocks, odd sums",b 0 | 12,1,0.942,0.373
+6,start and stop,- | -,0,0.601,0.073
+6,40 blocks in a path,r 0 | 20 x 39,1,215.843,860.158
+6,40 blocks in a path,r 39 | 20 x 39,1,169.049,881.985
+6,40 blocks in a path,e 39 | 20 x 39,1,190.054,879.325
+6,40 blocks in a path,f 0 | 20 x 39,1,1705.219,9308.166
+6,40 blocks in a path,b 0 | 780,1,162.917,859.910
+6,40 blocks in a ring,r 0 | 20 x 39,1,155.912,835.111
+6,40 blocks in a ring,r 39 | 20 x 39,1,189.952,857.117
+6,40 blocks in a ring,e 39 | 20 x 39,1,183.673,863.252
+6,40 blocks in a ring,f 0 | 20 x 39,1,1581.216,9139.108
+6,40 blocks in a ring,b 0 | 780,1,156.293,836.914
+6,2 rows and 38 columns,r 0 | 20 x 39,1,19.780,60.057
+6,2 rows and 38 columns,r 39 | 20 x 39,1,53.243,86.695
+6,2 rows and 38 columns,e 39 | 20 x 39,1,53.139,97.121
+6,2 rows and 38 columns,f 0 | 20 x 39,1,251.340,678.038
+6,2 rows and 38 columns,b 0 | 780,1,22.035,62.939
+6,20 rows and 20 columns,r 0 | 20 x 39,1,29.866,85.288
+6,20 rows and 20 columns,r 39 | 20 x 39,1,93.041,144.369
+6,20 rows and 20 columns,e 39 | 20 x 39,1,104.452,135.077
+6,20 rows and 20 columns,f 0 | 20 x 39,1,349.834,828.357
+6,20 rows and 20 columns,b 0 | 780,1,22.218,73.543
+6,"40 blocks, the last holds the others",r 0 | 20 x 39,1,18.732,55.768
+6,"40 blocks, the last holds the others",r 39 | 20 x 39,1,19.159,55.770
+6,"40 blocks, the last holds the others",e 39 | 20 x 39,1,18.508,55.811
+6,"40 blocks, the last holds the others",f 0 | 20 x 39,1,185.445,887.632
+6,"40 blocks, the last holds the others",b 0 | 780,1,18.962,55.638
+6,40 blocks with two images,r 0 | 20 x 39,1,26.636,125.009
+6,40 blocks with two images,r 39 | 20 x 39,1,10.274,19.310
+6,40 blocks with two images,e 39 | 20 x 39,1,11.851,19.228
+6,40 blocks with two images,f 0 | 20 x 39,1,321.463,1317.348
+7,10 blocks with one bit each,u 1 | 19 x 9,1,21.265,40.627
+7,10 blocks with one bit each,e 9 | 19 x 9,1,4.445,10.135
+7,10 blocks with one bit each,f 0 | 19 x 9,1,39.652,216.178
+7,10 blocks with one bit each,b 0 | 171,1,7.265,23.292
+7,"4 blocks, even sums",r 0 | 4 x 3,1,1.046,0.391
+7,"4 blocks, even sums",r 3 | 4 x 3,1,1.200,0.427
+7,"4 blocks, even sums",r 1 | 4 x 3,1,1.067,0.509
+7,"4 blocks, even sums",u 3 | 4 x 3,1,0.877,0.416
+7,"4 blocks, even sums",u 1 | 4 x 3,1,1.049,0.510
+7,"4 blocks, even sums",e 3 | 4 x 3,1,0.892,0.369
+7,"4 blocks, even sums",f 0 | 4 x 3,1,1.389,0.862
+7,"4 blocks, even sums",b 0 | 12,1,0.714,0.373
+7,"4 blocks, odd sums",r 0 | 4 x 3,1,1.144,0.391
+7,"4 blocks, odd sums",r 3 | 4 x 3,1,0.906,0.427
+7,"4 blocks, odd sums",r 1 | 4 x 3,1,1.129,0.509
+7,"4 blocks, odd sums",u 3 | 4 x 3,1,1.005,0.416
+7,"4 blocks, odd sums",u 1 | 4 x 3,1,1.270,0.510
+7,"4 blocks, odd sums",e 3 | 4 x 3,1,0.912,0.369
+7,"4 blocks, odd sums",f 0 | 4 x 3,1,1.076,0.862
+7,"4 blocks, odd sums",b 0 | 12,1,0.781,0.373
+7,start and stop,- | -,0,0.553,0.073
+7,40 blocks in a path,r 0 | 20 x 39,1,166.617,860.158
+7,40 blocks in a path,r 39 | 20 x 39,1,161.970,881.985
+7,40 blocks in a path,e 39 | 20 x 39,1,169.996,879.325
+7,40 blocks in a path,f 0 | 20 x 39,1,1533.270,9308.166
+7,40 blocks in a path,b 0 | 780,1,183.990,859.910
+7,40 blocks in a ring,r 0 | 20 x 39,1,135.321,835.111
+7,40 blocks in a ring,r 39 | 20 x 39,1,152.890,857.117
+7,40 blocks in a ring,e 39 | 20 x 39,1,188.620,863.252
+7,40 blocks in a ring,f 0 | 20 x 39,1,1511.465,9139.108
+7,40 blocks in a ring,b 0 | 780,1,182.290,836.914
+7,2 rows and 38 columns,r 0 | 20 x 39,1,21.531,60.057
+7,2 rows and 38 columns,r 39 | 20 x 39,1,42.953,86.695
+7,2 rows and 38 columns,e 39 | 20 x 39,1,61.122,97.121
+7,2 rows and 38 columns,f 0 | 20 x 39,1,249.099,678.038
+7,2 rows and 38 columns,b 0 | 780,1,22.917,62.939
+7,20 rows and 20 columns,r 0 | 20 x 39,1,32.798,85.288
+7,20 rows and 20 columns,r 39 | 20 x 39,1,91.787,144.369
+7,20 rows and 20 columns,e 39 | 20 x 39,1,77.036,135.077
+7,20 rows and 20 columns,f 0 | 20 x 39,1,385.350,828.357
+7,20 rows and 20 columns,b 0 | 780,1,25.729,73.543
+7,"40 blocks, the last holds the others",r 0 | 20 x 39,1,15.685,55.768
+7,"40 blocks, the last holds the others",r 39 | 20 x 39,1,15.655,55.770
+7,"40 blocks, the last holds the others",e 39 | 20 x 39,1,17.583,55.811
+7,"40 blocks, the last holds the others",f 0 | 20 x 39,1,188.491,887.632
+7,"40 blocks, the last holds the others",b 0 | 780,1,15.488,55.638
+7,40 blocks with two images,r 0 | 20 x 39,1,30.122,125.009
+7,40 blocks with two images,r 39 | 20 x 39,1,13.041,19.310
+7,40 blocks with two images,e 39 | 20 x 39,1,13.841,19.228
+7,40 blocks with two images,f 0 | 20 x 39,1,316.884,1317.348
+7,40 blocks with two images,b 0 | 780,1,29.698,124.573
+7,10 blocks with one bit each,r 0 | 19 x 9,1,13.886,28.073
+7,10 blocks with one bit each,r 9 | 19 x 9,1,15.046,28.737
+7,10 blocks with one bit each,r 1 | 19 x 9,1,21.152,40.627
+7,10 blocks with one bit each,u 9 | 19 x 9,1,13.738,28.661

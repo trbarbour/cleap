@@ -1,0 +1,58 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | parts | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | - | 0 | 0.60 (0.55-0.63) | 0.07 | 0.05
+40 blocks in a path | r 0 | 20 x 39 | 1 | 146.61 (137.94-215.84) | 860.16 | 1.64
+40 blocks in a path | r 39 | 20 x 39 | 1 | 169.84 (161.97-199.48) | 881.99 | 1.62
+40 blocks in a path | e 39 | 20 x 39 | 1 | 190.05 (167.35-213.03) | 879.33 | 1.63
+40 blocks in a path | f 0 | 20 x 39 | 1 | 1565.56 (1464.75-1723.40) | 9308.17 | 1.64
+40 blocks in a path | b 0 | 780 | 1 | 157.19 (134.21-183.99) | 859.91 | 1.64
+40 blocks in a ring | r 0 | 20 x 39 | 1 | 155.59 (135.32-160.01) | 835.11 | 1.60
+40 blocks in a ring | r 39 | 20 x 39 | 1 | 189.88 (152.89-245.15) | 857.12 | 1.59
+40 blocks in a ring | e 39 | 20 x 39 | 1 | 171.96 (158.95-192.53) | 863.25 | 1.58
+40 blocks in a ring | f 0 | 20 x 39 | 1 | 1581.22 (1502.92-1730.15) | 9139.11 | 1.60
+40 blocks in a ring | b 0 | 780 | 1 | 157.59 (142.17-182.29) | 836.91 | 1.60
+2 rows and 38 columns | r 0 | 20 x 39 | 1 | 19.81 (17.95-24.08) | 60.06 | 0.40
+2 rows and 38 columns | r 39 | 20 x 39 | 1 | 50.84 (42.95-53.24) | 86.69 | 0.40
+2 rows and 38 columns | e 39 | 20 x 39 | 1 | 53.14 (50.77-72.76) | 97.12 | 0.40
+2 rows and 38 columns | f 0 | 20 x 39 | 1 | 251.13 (240.03-253.50) | 678.04 | 0.40
+2 rows and 38 columns | b 0 | 780 | 1 | 22.04 (18.74-28.42) | 62.94 | 0.39
+20 rows and 20 columns | r 0 | 20 x 39 | 1 | 33.21 (29.87-34.80) | 85.29 | 0.41
+20 rows and 20 columns | r 39 | 20 x 39 | 1 | 91.67 (74.95-93.04) | 144.37 | 0.42
+20 rows and 20 columns | e 39 | 20 x 39 | 1 | 77.04 (73.05-104.45) | 135.08 | 0.42
+20 rows and 20 columns | f 0 | 20 x 39 | 1 | 377.70 (349.83-405.13) | 828.36 | 0.41
+20 rows and 20 columns | b 0 | 780 | 1 | 25.73 (21.95-26.91) | 73.54 | 0.41
+40 blocks, the last holds the others | r 0 | 20 x 39 | 1 | 18.35 (15.02-18.78) | 55.77 | 1.58
+40 blocks, the last holds the others | r 39 | 20 x 39 | 1 | 17.63 (15.65-19.86) | 55.77 | 1.58
+40 blocks, the last holds the others | e 39 | 20 x 39 | 1 | 18.26 (16.71-19.09) | 55.81 | 1.59
+40 blocks, the last holds the others | f 0 | 20 x 39 | 1 | 188.49 (184.79-203.17) | 887.63 | 1.59
+40 blocks, the last holds the others | b 0 | 780 | 1 | 16.83 (15.49-18.96) | 55.64 | 1.59
+40 blocks with two images | r 0 | 20 x 39 | 1 | 29.64 (25.24-32.64) | 125.01 | 0.52
+40 blocks with two images | r 39 | 20 x 39 | 1 | 11.45 (10.14-18.27) | 19.31 | 0.52
+40 blocks with two images | e 39 | 20 x 39 | 1 | 10.82 (9.95-13.84) | 19.23 | 0.52
+40 blocks with two images | f 0 | 20 x 39 | 1 | 321.46 (272.49-431.97) | 1317.35 | 0.52
+40 blocks with two images | b 0 | 780 | 1 | 29.31 (24.01-29.70) | 124.57 | 0.51
+10 blocks with one bit each | r 0 | 19 x 9 | 1 | 14.29 (12.91-14.86) | 28.07 | 0.11
+10 blocks with one bit each | r 9 | 19 x 9 | 1 | 14.93 (12.05-15.34) | 28.74 | 0.11
+10 blocks with one bit each | r 1 | 19 x 9 | 1 | 24.12 (21.15-26.10) | 40.63 | 0.11
+10 blocks with one bit each | u 9 | 19 x 9 | 1 | 14.91 (13.23-15.51) | 28.66 | 0.11
+10 blocks with one bit each | u 1 | 19 x 9 | 1 | 26.26 (21.27-33.33) | 40.63 | 0.11
+10 blocks with one bit each | e 9 | 19 x 9 | 1 | 4.77 (4.45-4.96) | 10.13 | 0.11
+10 blocks with one bit each | f 0 | 19 x 9 | 1 | 48.38 (39.65-51.70) | 216.18 | 0.10
+10 blocks with one bit each | b 0 | 171 | 1 | 7.24 (6.89-9.46) | 23.29 | 0.11
+4 blocks, even sums | r 0 | 4 x 3 | 1 | 1.04 (0.83-1.48) | 0.39 | 0.08
+4 blocks, even sums | r 3 | 4 x 3 | 1 | 1.04 (0.83-1.33) | 0.43 | 0.08
+4 blocks, even sums | r 1 | 4 x 3 | 1 | 1.03 (1.01-1.18) | 0.51 | 0.08
+4 blocks, even sums | u 3 | 4 x 3 | 1 | 0.95 (0.88-1.20) | 0.42 | 0.07
+4 blocks, even sums | u 1 | 4 x 3 | 1 | 1.05 (0.97-1.15) | 0.51 | 0.08
+4 blocks, even sums | e 3 | 4 x 3 | 1 | 0.89 (0.82-0.95) | 0.37 | 0.08
+4 blocks, even sums | f 0 | 4 x 3 | 1 | 1.26 (1.14-1.41) | 0.86 | 0.08
+4 blocks, even sums | b 0 | 12 | 1 | 0.90 (0.71-1.11) | 0.37 | 0.08
+4 blocks, odd sums | r 0 | 4 x 3 | 1 | 0.93 (0.83-1.14) | 0.39 | 0.08
+4 blocks, odd sums | r 3 | 4 x 3 | 1 | 0.92 (0.85-1.02) | 0.43 | 0.08
+4 blocks, odd sums | r 1 | 4 x 3 | 1 | 1.06 (0.94-1.53) | 0.51 | 0.08
+4 blocks, odd sums | u 3 | 4 x 3 | 1 | 0.94 (0.81-1.05) | 0.42 | 0.07
+4 blocks, odd sums | u 1 | 4 x 3 | 1 | 1.05 (1.01-1.27) | 0.51 | 0.08
+4 blocks, odd sums | e 3 | 4 x 3 | 1 | 0.90 (0.84-1.05) | 0.37 | 0.08
+4 blocks, odd sums | f 0 | 4 x 3 | 1 | 1.17 (1.06-1.35) | 0.86 | 0.08
+4 blocks, odd sums | b 0 | 12 | 1 | 0.92 (0.76-0.96) | 0.37 | 0.08

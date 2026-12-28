@@ -1,0 +1,12 @@
+# Step CA31L. ../gate.py explains the kinds.
+driver	ca31l/Held.agda	--cubical-compatible	CA31L.Program's last pools, copied once and counted in memory; what ca31l/run.py compares
+driver	ca31l/Main.agda	--cubical-compatible	CA31L.Program as a program; what ca31l/run.py compares, counts and times
+library	ca31l/ca31l.agda-lib	name: cleap-agda-ca31l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31L/Common.agda	--safe --cubical-compatible
+core-root	clients/CA31L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA31L/Cover.agda	--safe --cubical-compatible
+core-root	clients/CA31L/Kept.agda	--safe --cubical-compatible
+support-root	clients/CA31L/Program.agda	--safe --cubical-compatible	Text in and out, the wrong pool, and the pools whose memory is counted; safe and compatible, as the library asks
+refused	test/refused/CA31L/AlikeSoFar.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31L/NeitherServes.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31L/OthersForgotten.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
