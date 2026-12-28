@@ -1,0 +1,7 @@
+nothing is changed | 0 | none
+charge 0 goes to the offer for 1 | 664 | d 3 0 1 0 0 1 // e // e (0,1)
+charge 2 goes to the offer for 1 | 870 | d 4 0 1 2 0 1 // e (0,1) // e
+charge 3 goes to the offer for 2 | 920 | d 5 0 1 3 0 1 // e (0,1) // e
+charge 1 goes to the offer for 2 after decisions | 1200 | d0 4 0 1 1 0 1 // e // e (0,1)
+charge 1 forgets the decisions | 5600 | d2 0 0 1 1 0 0 // c // e (0,0)
+charge 1 isn't dispatched | 0 | charge 1, tiny: run 4, 4 short, 2 long: 0 and 113

@@ -1,0 +1,11 @@
+# Step CA32B. ../gate.py explains the kinds.
+driver	ca32b/Main.agda	--cubical-compatible	CA32B.Program as a program; what ca32b/run.py runs
+library	ca32b/ca32b.agda-lib	name: cleap-agda-ca32b; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32B/Charges.agda	--safe --cubical-compatible
+core-root	clients/CA32B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32B/Dispatch.agda	--safe --cubical-compatible
+core-root	clients/CA32B/Prices.agda	--safe --cubical-compatible
+support-root	clients/CA32B/Program.agda	--safe --cubical-compatible	reads the requests and prints the replies
+refused	test/refused/CA32B/NotTheSameProgram.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32B/WrongOffer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32B/WrongPrice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

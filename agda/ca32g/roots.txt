@@ -1,0 +1,3 @@
+clients/CA32G/Controls.agda
+clients/CA32G/Exact.agda
+clients/CA32G/Product.agda

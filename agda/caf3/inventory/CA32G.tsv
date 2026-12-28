@@ -1,0 +1,11 @@
+# Step CA32G. ../gate.py explains the kinds.
+driver	ca32g/Main.agda	--cubical-compatible	CA32G.Program as a program; what ca32g/run.py compares, counts and times
+library	ca32g/ca32g.agda-lib	name: cleap-agda-ca32g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA32G/Product.agda	--safe --cubical-compatible
+support-root	clients/CA32G/Program.agda	--safe --cubical-compatible	reads blocks and weights and prints masses as products or from lists; what ca32g/run.py compares, counts and times when compiled
+refused	test/refused/CA32G/HiddenTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32G/NotTurned.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32G/PositionsApart.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32G/WeightNoProduct.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
