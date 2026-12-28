@@ -8,7 +8,7 @@ import Cleap.Bridge.M166Guards
 # Step M166: rows made from the guards without their zeros, in the kernel's check and in the whole command
 
 `run.sh` runs this in step M121's package, whose `Measure` reads requests and derivations. `PROTOCOL.md` says what is measured. The queries and the evidence are made as in step M159's `Runs.lean`, from which the first half is copied.
-`M166_FILE` has one request with its derivation a line, and `M166_OUT` gets the records. `M166_MODE` is `all`, `short` (without the parts), `refs` (one guard named by many lines), or a way: then one whole command for the request `M166_NAME`, or none for `load`, so that the memory of the process can be measured.
+`M166_FILE` has one request with its derivation a line, and `M166_OUT` gets the records. `M166_MODE` is `all`, `short` (without the parts), `refs` (one guard named by many lines), `always` (without the rule, against today's), or a way: then one whole command for the request `M166_NAME`, or none for `load`, so that the memory of the process can be measured.
 **Where the commands don't say the same, or don't leave the same theorem, the run ends.** Lean's ordinary limits hold for all that is measured.
 -/
 
@@ -146,13 +146,14 @@ def put (h : IO.FS.Handle) (x : Asked) (what : String) (run us : Nat) : CommandE
 /-! ## The commands -/
 
 def ways : List (String × String × Check) := [("today", "#logic_neg_confirm", M19Confirm.checked), ("picked", "#m159_picked", pickedCheck), ("rows", "#m166_confirm", pickedRows)]
+def rowWays : List (String × String × Check) := [("today", "#logic_neg_confirm", M19Confirm.checked), ("always", "#m166_always", rowsCheck)]
 def text (cmd ev : String) : String := s!"{cmd} asked.ans by {ev} as t"
 
 abbrev Out := String → String → Nat → Nat → CommandElabM Unit
 def out (h : IO.FS.Handle) (x : Asked) : Out := fun what way run us => h.putStrLn s!"{x.name}\t{x.D.lines.length}\t{what}\t{way}\t{run}\t{us}"
 
 /-- The commands in turns, after one that isn't counted, and whether they say the same. -/
-def turns (put : Out) (x : Asked) (what : String) (D : Derivation) (good : Bool) (runs : Nat) : CommandElabM Unit := do
+def turns (put : Out) (x : Asked) (what : String) (D : Derivation) (good : Bool) (runs : Nat) (ways := ways) : CommandElabM Unit := do
   let stxs ← ways.mapM fun (way, cmd, _) => return (way, cmd, ← parse (text cmd (evidence D)))
   let some (_, cmd, stx) := stxs.head? | return
   let (first, _) ← command cmd stx
@@ -163,17 +164,19 @@ def turns (put : Out) (x : Asked) (what : String) (D : Derivation) (good : Bool)
       unless said == first do throwError "{x.name}, {what}, {way}: {said.messages} in place of {first.messages}"
       put what way run us
 
-/-- The kernel's check of the evidence alone, in microseconds. -/
-def checkTime (check : Check) (stx : Syntax) : CommandElabM Nat := do
+/-- The kernel's check of the evidence alone, in microseconds, and the heartbeats of the whole command until it ends. -/
+def checkTime (check : Check) (stx : Syntax) : CommandElabM (Nat × Nat) := do
   let s ← get
   let ends ← IO.mkRef (0, 0)
+  let beats ← IO.mkRef 0
+  let start ← IO.getNumHeartbeats
   let done (p : Part) : BaseIO Unit := do
     let now ← IO.monoNanosNow
-    match p with | .evidence => ends.set (now, 0) | .check => ends.modify fun e => (e.1, now) | _ => pure ()
+    match p with | .evidence => ends.set (now, 0) | .check => do ends.modify fun e => (e.1, now); beats.set ((← IO.getNumHeartbeats) - start) | _ => pure ()
   withScope (fun s => { s with opts := Elab.async.set s.opts false }) <| liftTermElabM do discard <| runWith `parts check ⟨stx[1]⟩ (some ⟨stx[2][1]⟩) `t done
   set s
   let (a, b) ← ends.get
-  return (b - a) / 1000
+  return ((b - a) / 1000, ← beats.get)
 
 /-! ## The rows alone
 
@@ -211,7 +214,7 @@ def refs (put : Out) (x : Asked) (runs : Nat) : CommandElabM Unit := do
     for k in [0, 32, 128] do
       let stx ← parse (text "#logic_neg_confirm" (evidence (again x one k)))
       for run in [0:runs] do
-        for (way, how) in turned [("today", M19Confirm.checked), ("packed", packedCheck), ("made", rowsCheck)] run do put s!"{which}, {k} more" way run (← checkTime how stx)
+        for (way, how) in turned [("today", M19Confirm.checked), ("packed", packedCheck), ("made", rowsCheck)] run do put s!"{which}, {k} more" way run (← checkTime how stx).1
 
 /-! ## Running -/
 
@@ -224,7 +227,7 @@ def unlimited (o : Options) : Options := maxRecDepth.set (maxHeartbeats.set o 0)
 elab "measured" : command => do
   let xs ← (← IO.FS.lines (← env "M166_FILE")).mapM fun s => ofExcept (Asked.read s)
   let mode ← env "M166_MODE"
-  if mode == "all" || mode == "short" || mode == "refs" then
+  if mode == "all" || mode == "short" || mode == "refs" || mode == "always" then
     let runs := (← env "M166_RUNS").toNat!
     let h ← IO.FS.Handle.mk (← env "M166_OUT") .write
     for x in xs do
@@ -236,11 +239,24 @@ elab "measured" : command => do
         set s
         h.flush
         continue
+      if mode == "always" then
+        turns put x "whole" x.D true runs rowWays
+        let stx ← parse (text "#logic_neg_confirm" (evidence x.D))
+        for run in [0:runs] do
+          for (way, _, how) in turned rowWays run do
+            let (us, beats) ← checkTime how stx
+            put "check" way run us
+            put "heartbeats" way run beats
+        turns put x "line 0 wrong" (raised 0 x.D) false 1 rowWays
+        turns put x "last line wrong" (raised (x.D.lines.length - 1) x.D) false 1 rowWays
+        set s
+        h.flush
+        continue
       turns put x "whole" x.D true runs
       if mode == "all" then
         let stx ← parse (text "#logic_neg_confirm" (evidence x.D))
         for run in [0:runs] do
-          for (way, _, how) in turned (ways ++ [("packed", "", packedCheck), ("made", "", rowsCheck)]) run do put "check" way run (← checkTime how stx)
+          for (way, _, how) in turned (ways ++ [("packed", "", packedCheck), ("made", "", rowsCheck)]) run do put "check" way run (← checkTime how stx).1
         withScope (fun s => { s with opts := unlimited s.opts }) do construct put x runs
       turns put x "line 0 wrong" (raised 0 x.D) false 1
       turns put x "last line wrong" (raised (x.D.lines.length - 1) x.D) false 1

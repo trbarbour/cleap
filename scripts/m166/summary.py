@@ -4,14 +4,14 @@
     summary.py --pack DIR     packs the runs in DIR into the .tsv files beside this program
     summary.py                prints the tables from those
 
-A line of long.tsv, short.tsv and refs.tsv has a request, its number of lines, what was timed, and for each way its microseconds in the order of the runs. A line of memory.tsv has a request, a way, a run and KiB."""
+A line of long.tsv, short.tsv, refs.tsv, dense.tsv and always.tsv has a request, its number of lines, what was timed, and for each way its microseconds in the order of the runs, or heartbeats where those were counted. A line of memory.tsv has a request, a way, a run and KiB."""
 import statistics
 import sys
 from pathlib import Path
 from typing import Final
 
 HERE: Final = Path(__file__).resolve().parent
-RUNS: Final = ["long", "short", "refs"]
+RUNS: Final = ["long", "short", "refs", "dense", "always"]
 PARTS: Final = ["today", "picked", "rows", "packed", "made"]
 Key = tuple[str, str, str]
 Record = dict[str, list[int]]
@@ -64,9 +64,10 @@ def timed(title: str, records: dict[Key, Record], what: str, ways: list[str], pa
 
 
 def losses(records: dict[Key, Record]) -> None:
-    print("## Medians more than 100 ms slower\n")
     for (name, _, what), r in records.items():
-        for new, olds in {"rows": ["today", "picked"], "made": ["packed"]}.items():
+        if what == "heartbeats":
+            continue
+        for new, olds in {"rows": ["today", "picked"], "made": ["packed"], "always": ["today"]}.items():
             for old in olds:
                 if new in r and old in r and (more := mid(r, new) - mid(r, old)) > 100:
                     print(f"- {name}, {what} ({len(r[new])} runs): {new} is {more:,.0f} ms slower than {old}, {mid(r, old):,.0f} ms")
@@ -107,6 +108,18 @@ def memory() -> None:
     table(["Request", "load", *PARTS[:3]], rows)
 
 
+def without(title: str, records: dict[Key, Record]) -> None:
+    print(f"## Without the rule: {title}\n")
+    for what in ["whole", "check", "line 0 wrong", "last line wrong"]:
+        found = {k[0]: r for k, r in records.items() if k[2] == what}
+        ratios = sorted((mid(r, "always") / mid(r, "today"), name) for name, r in found.items())
+        sums = {w: sum(mid(r, w) for r in found.values()) for w in ["today", "always"]}
+        more = max((mid(r, "always") - mid(r, "today"), name) for name, r in found.items())
+        print(f"{what}, {len(found)}: today {sums['today']:,.0f} ms, always {sums['always']:,.0f} ms, ratio {sums['always'] / sums['today']:.3f}; medians from {ratios[0][0]:.2f} ({ratios[0][1]}) to {ratios[-1][0]:.2f} ({ratios[-1][1]}); largest loss {more[0]:.0f} ms ({more[1]})")
+    beats = {k[0]: (max(r["always"][1:]) - min(r["today"][1:]), max(r["always"][1:]) / min(r["today"][1:])) for k, r in records.items() if k[2] == "heartbeats"}
+    print(f"heartbeats until the check ends, {len(beats)}: the largest difference is {max(b[0] for b in beats.values()):,}, objects, ratios from {min(b[1] for b in beats.values()):.3f} to {max(b[1] for b in beats.values()):.3f}\n")
+
+
 def main() -> None:
     match sys.argv[1:]:
         case ["--pack", out]:
@@ -115,7 +128,7 @@ def main() -> None:
             pass
         case _:
             sys.exit(__doc__)
-    long_, short_, refs_ = (read(n) for n in RUNS)
+    long_, short_, refs_, dense, always = (read(n) for n in RUNS)
     timed("Whole command", long_, "whole", PARTS[:3], [("rows", "today"), ("picked", "today"), ("rows", "picked")])
     timed("The kernel's check of the evidence", long_, "check", PARTS, [("rows", "picked"), ("made", "packed")])
     timed("Making all rows of the request", long_, "construct", ["today", "rows"], [("rows", "today")])
@@ -123,7 +136,11 @@ def main() -> None:
     short(short_)
     refs(refs_)
     memory()
-    losses(long_ | short_ | refs_)
+    without("dense requests and ones that fill up", dense)
+    without("short ones", always)
+    print("## Medians more than 100 ms slower\n")
+    for records in [long_, short_, refs_, dense, always]:
+        losses(records)
 
 
 if __name__ == "__main__":

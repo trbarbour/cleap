@@ -36,3 +36,10 @@ Brief: `doc/TASK-LEAN-AFTER-1258.md`, M166 (PR 1314). Base: be9e3a710e05983cd126
 5. Every median that is over 100 ms slower than `today` or `picked` is named.
 
 **The trial** had `bakery-10`, `bakery-45`, `exams-6` and `dense-24-10` with two rounds. It gave 0.65 to 0.80 for `construct`, and about 0.9 to 1.0 for `whole` against `picked`. **Expected:** 1, 3, 4 hold; 2 holds on the exams and may fail on the bakeries, where the rows are a smaller part of the command.
+
+## Without the rule
+
+**Added while the counted run was going on, after its dense controls.** There `made`, which packs every derivation, took about 0.6 of the time of today's check on dense evidence, where step M159's `packed` was slower than today's. The rule exists only because of those dense ones. So one more command has no rule, `#m166_always`, and is compared with today's (`always`): the whole command, the kernel's check, and the heartbeats of the command until the check ends.
+
+- *Requests*: every dense and progressively filling one of step M159 (62), five rounds; and the 623 short ones, three rounds. On the bakeries and exams it is the command `rows`, because the rule packs those.
+- *Conditions*, fixed before this run: the same message, theorem and axioms; the dense ones together at most 1.00 of today's time and none more than 100 ms slower at the median; the short ones together at most 1.02; **no request needs more heartbeats than today**, since that would be an acceptance lost at a limit.
