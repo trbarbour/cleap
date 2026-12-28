@@ -1,0 +1,24 @@
+processors 4, load before 1.00
+milliseconds for one request in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+family; engine | time | allocated | live
+3 blocks with the same 256 tuples; l | 5.28 (4.93 to 5.79) | 1740024 | 53576
+3 blocks with the same 256 tuples; k | 332.89 (331.18 to 337.18) | 1865556888 | 100504
+3 blocks with the same 256 tuples; e | 44.99 (43.88 to 46.66) | 170605360 | 102512
+3 blocks, two images of 128 tuples in turn; l | 4.79 (4.37 to 5.47) | 1117888 | 53576
+3 blocks, two images of 128 tuples in turn; k | 129.02 (125.94 to 140.57) | 675762496 | 102392
+3 blocks, two images of 128 tuples in turn; e | 38.07 (37.95 to 40.94) | 152735816 | 102888
+10 blocks with the same 256 tuples; l | 11.29 (10.25 to 12.01) | 23875816 | 122336
+10 blocks with the same 256 tuples; k | 5279.14 (5125.34 to 7272.13) | 29896102840 | 177680
+10 blocks with the same 256 tuples; e | 140.82 (139.78 to 271.80) | 580592304 | 145128
+10 blocks, two images of 128 tuples in turn; l | 9.78 (9.19 to 10.36) | 18732040 | 117752
+10 blocks, two images of 128 tuples in turn; k | 2056.83 (1991.84 to 2347.85) | 11448090344 | 166752
+10 blocks, two images of 128 tuples in turn; e | 114.89 (112.12 to 117.60) | 511765264 | 143144
+20 blocks with the same 256 tuples; l | 24.88 (24.18 to 26.20) | 101226176 | 155608
+20 blocks with the same 256 tuples; e | 279.99 (277.22 to 331.13) | 1166287664 | 198064
+20 blocks, two images of 128 tuples in turn; l | 22.43 (21.58 to 26.69) | 85595336 | 163016
+20 blocks, two images of 128 tuples in turn; e | 224.04 (219.00 to 231.09) | 1026536640 | 199008
+3 blocks of 16 positions; l | 7.26 (7.05 to 10.35) | 7024096 | 53576
+3 blocks of 32 positions; l | 12.12 (11.40 to 12.94) | 26754128 | 290560
+3 blocks of 64 positions; l | 33.90 (31.57 to 35.17) | 104747592 | 961728
+nothing; - | 3.95 (3.68 to 4.39) | 72520 | 53576
