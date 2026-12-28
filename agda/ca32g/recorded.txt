@@ -1,0 +1,41 @@
+compared: 3000 families of blocks with two weights for each position: the masses of blocks, edges, pairs and triples and both limits, as products and from lists, the mass of the union, and the sizes
+  a block shows one name at two positions: 1035
+  a block has a name that isn't shown: 2536
+  two names differ by a condition: 1318
+  a position has the weight 0 for one bit: 993
+  pairs have tuples in common, and all of these weigh 0: 377
+  no pair has a tuple in common: 424
+noticed: hidden classes count with the weights 1 and 1, other limits for 1213 families
+refused: 8 malformed requests
+what one request enters: joint blocks made (CA27F.Union.joint), conditions told to the store (CA13H.Store.tell), steps along lists of tuples to add up weights (CA18H.Lists.total), and steps along the positions:
+for the weights of a class (CA32G.Product.seen-pair), for the table of the others (its others), and to put an older name in (CA24K.Classes.older). l the limits as products, k from lists, e the mass of the listed union
+family; engine | joint | tell | total | seen-pair | others | older
+3 blocks with the same 256 tuples; l | 7 | 208 | 0 | 864 | 768 | 2432
+3 blocks with the same 256 tuples; k | 7 | 298640 | 3084 | 0 | 0 | 0
+3 blocks with the same 256 tuples; e | 0 | 46044 | 257 | 0 | 0 | 0
+3 blocks, two images of 128 tuples in turn; l | 4 | 158 | 0 | 504 | 448 | 1280
+3 blocks, two images of 128 tuples in turn; k | 4 | 161204 | 1034 | 0 | 0 | 0
+3 blocks, two images of 128 tuples in turn; e | 0 | 49110 | 257 | 0 | 0 | 0
+10 blocks with the same 256 tuples; l | 126 | 2896 | 0 | 7920 | 7040 | 30208
+10 blocks with the same 256 tuples; k | 126 | 3748632 | 28270 | 0 | 0 | 0
+10 blocks with the same 256 tuples; e | 0 | 153480 | 257 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn; l | 109 | 2762 | 0 | 3780 | 3360 | 14336
+10 blocks, two images of 128 tuples in turn; k | 109 | 1768516 | 7781 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn; e | 0 | 163700 | 257 | 0 | 0 | 0
+20 blocks with the same 256 tuples; l | 551 | 12176 | 0 | 30240 | 26880 | 124288
+20 blocks with the same 256 tuples; e | 0 | 306960 | 257 | 0 | 0 | 0
+20 blocks, two images of 128 tuples in turn; l | 514 | 12347 | 0 | 13860 | 12320 | 60416
+20 blocks, two images of 128 tuples in turn; e | 0 | 327400 | 257 | 0 | 0 | 0
+3 blocks of 16 positions; l | 7 | 492 | 0 | 2448 | 2304 | 9728
+3 blocks of 32 positions; l | 7 | 984 | 0 | 9504 | 9216 | 38912
+3 blocks of 64 positions; l | 7 | 1968 | 0 | 37440 | 36864 | 155648
+over all pairs of a family: names of the joint blocks | their conditions | their free classes that are seen | their tuples | digits of the greatest limit
+3 blocks with the same 256 tuples | 96 | 72 | 24 | 768 | 4
+3 blocks, two images of 128 tuples in turn | 96 | 78 | 7 | 128 | 4
+10 blocks with the same 256 tuples | 1440 | 1080 | 360 | 11520 | 4
+10 blocks, two images of 128 tuples in turn | 1440 | 1170 | 140 | 2560 | 4
+20 blocks with the same 256 tuples | 6080 | 4560 | 1520 | 48640 | 4
+20 blocks, two images of 128 tuples in turn | 6080 | 4940 | 630 | 11520 | 4
+3 blocks of 16 positions | 192 | 168 | 36 | 12288 | 8
+3 blocks of 32 positions | 384 | 336 | 72 | 50331648 | 15
+3 blocks of 64 positions | 768 | 672 | 144 | 844424930131968 | 29
