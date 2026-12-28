@@ -1,0 +1,31 @@
+measured on Intel(R) Xeon(R) Processor @ 2.10GHz: 57 sequences, one warm-up and 7 rounds, every output compared, none stopped
+startup 4.5 ms, taken off. ms for a call in a sequence of 20: median (range); allocated MB for a call
+trees | way | first pair | all pairs
+nested 40 | keeps nothing | 0.16 (0.12 to 0.20); 0.10 | 17.72 (17.15 to 18.05); 21.62
+nested 40 | at once, shelf | 0.35 (0.29 to 0.43); 0.27 | 16.62 (15.45 to 17.28); 21.39
+nested 40 | at once, no shelf | 0.72 (0.71 to 0.98); 0.53 | 17.68 (16.25 to 22.03); 21.66
+nested 40 | for later, shelf | 0.36 (0.32 to 0.53); 0.26 | 17.06 (14.21 to 18.51); 21.40
+loose 40 | keeps nothing | 0.06 (-0.02 to 0.13); 0.03 | 24.55 (21.60 to 25.72); 27.10
+loose 40 | at once, shelf | 2.75 (2.69 to 3.06); 0.67 | 16.18 (14.36 to 16.82); 25.97
+loose 40 | at once, no shelf | 8.57 (8.33 to 8.77); 1.73 | 22.72 (20.91 to 33.55); 27.19
+loose 40 | for later, shelf | 2.60 (2.04 to 2.93); 0.64 | 16.56 (15.60 to 21.48); 26.03
+captured 40 | keeps nothing | 0.03 (0.01 to 0.10); 0.03 | 30.91 (29.22 to 31.58); 20.46
+captured 40 | at once, shelf | 0.51 (0.37 to 0.73); 0.12 | 24.40 (20.21 to 26.15); 19.24
+captured 40 | at once, no shelf | 6.37 (4.90 to 7.88); 1.18 | 30.04 (26.13 to 34.00); 20.46
+captured 40 | for later, shelf | 0.52 (0.45 to 0.67); 0.11 | 23.94 (23.34 to 25.04); 19.30
+triangle 60 | keeps nothing | 0.04 (-0.01 to 0.10); 0.03 | 48.47 (47.76 to 66.56); 6.79
+triangle 60 | at once, shelf | 2.03 (1.56 to 2.29); 0.23 | 19.97 (19.84 to 22.60); 3.48
+triangle 60 | at once, no shelf | 28.30 (22.66 to 29.65); 3.05 | 47.79 (42.17 to 49.06); 6.85
+triangle 60 | for later, shelf | 1.97 (1.58 to 2.60); 0.22 | 21.64 (16.94 to 23.53); 3.65
+common-last 5 | keeps nothing | 0.02 (-0.01 to 0.07); 0.03 | 31.23 (29.52 to 32.87); 53.61
+common-last 5 | at once, shelf | 0.09 (0.06 to 0.19); 0.09 | 30.26 (28.53 to 31.29); 52.89
+common-last 5 | at once, no shelf | 0.69 (0.49 to 0.76); 0.79 | 30.33 (27.02 to 33.11); 53.63
+common-last 5 | for later, shelf | 0.07 (0.05 to 0.21); 0.09 | 29.04 (27.29 to 31.33); 52.93
+woven 6 | keeps nothing | 0.02 (-0.02 to 0.08); 0.03 | 46.01 (42.69 to 49.27); 66.94
+woven 6 | at once, shelf | 1.95 (1.73 to 2.60); 2.93 | 41.13 (35.54 to 42.60); 64.35
+woven 6 | at once, no shelf | 4.16 (3.34 to 5.80); 5.78 | 42.64 (36.68 to 45.21); 67.38
+woven 6 | for later, shelf | 1.84 (1.66 to 2.47); 2.79 | 40.36 (38.32 to 42.02); 64.48
+captured 40 and loose 40 in turn | room for 2 | 2.01 (1.95 to 2.19); 0.45 | 20.80 (18.83 to 21.36); 22.67
+captured 40 and loose 40 in turn | room for 1 | 7.44 (6.21 to 7.58); 1.47 | 26.42 (25.41 to 27.02); 23.83
+captured 40 after a decision, one place | the same | 0.18 (0.15 to 0.31); 0.06 | 0.86 (0.66 to 1.29); 1.34
+captured 40 after a decision, one place | the opposite in turn | 3.19 (3.05 to 3.95); 0.63 | 15.29 (14.67 to 16.22); 10.25

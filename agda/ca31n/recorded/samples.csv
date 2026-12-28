@@ -1,0 +1,400 @@
+round,trees,way,demand,elapsed s,cpu s,allocated MB
+1,startup,,,0.00356,0.00348,0.073
+1,nested 40,keeps nothing,1,0.00830,0.00813,1.973
+1,nested 40,keeps nothing,s,0.36241,0.36203,432.498
+1,nested 40,"at once, shelf",1,0.01208,0.01150,5.398
+1,nested 40,"at once, shelf",s,0.35017,0.35027,427.814
+1,nested 40,"at once, no shelf",1,0.01860,0.01798,10.528
+1,nested 40,"at once, no shelf",s,0.35599,0.35640,433.202
+1,nested 40,"for later, shelf",1,0.01091,0.01056,5.248
+1,nested 40,"for later, shelf",s,0.28865,0.28888,428.070
+1,loose 40,keeps nothing,1,0.00412,0.00369,0.544
+1,loose 40,keeps nothing,s,0.44016,0.44021,542.059
+1,loose 40,"at once, shelf",1,0.05827,0.05794,13.444
+1,loose 40,"at once, shelf",s,0.29165,0.29148,519.366
+1,loose 40,"at once, no shelf",1,0.17984,0.17979,34.677
+1,loose 40,"at once, no shelf",s,0.45918,0.45895,543.893
+1,loose 40,"for later, shelf",1,0.04543,0.04504,12.864
+1,loose 40,"for later, shelf",s,0.31644,0.31682,520.579
+1,captured 40,keeps nothing,1,0.00466,0.00453,0.557
+1,captured 40,keeps nothing,s,0.62260,0.62147,409.223
+1,captured 40,"at once, shelf",1,0.01179,0.01159,2.319
+1,captured 40,"at once, shelf",s,0.46453,0.46480,384.771
+1,captured 40,"at once, no shelf",1,0.13556,0.13509,23.587
+1,captured 40,"at once, no shelf",s,0.61019,0.61122,409.299
+1,captured 40,"for later, shelf",1,0.01340,0.01333,2.296
+1,captured 40,"for later, shelf",s,0.49531,0.49584,386.070
+1,triangle 60,keeps nothing,1,0.00535,0.00468,0.635
+1,triangle 60,keeps nothing,s,0.96978,0.97147,135.797
+1,triangle 60,"at once, shelf",1,0.05017,0.04987,4.514
+1,triangle 60,"at once, shelf",s,0.40288,0.40292,69.531
+1,triangle 60,"at once, no shelf",1,0.57164,0.57252,60.988
+1,triangle 60,"at once, no shelf",s,0.96095,0.96267,136.959
+1,triangle 60,"for later, shelf",1,0.04525,0.04479,4.479
+1,triangle 60,"for later, shelf",s,0.43067,0.43084,73.025
+1,common-last 5,keeps nothing,1,0.00586,0.00518,0.581
+1,common-last 5,keeps nothing,s,0.64799,0.64895,1072.144
+1,common-last 5,"at once, shelf",1,0.00835,0.00783,1.752
+1,common-last 5,"at once, shelf",s,0.62103,0.62182,1057.756
+1,common-last 5,"at once, no shelf",1,0.01533,0.01471,15.768
+1,common-last 5,"at once, no shelf",s,0.64547,0.64580,1072.694
+1,common-last 5,"for later, shelf",1,0.00864,0.00833,1.734
+1,common-last 5,"for later, shelf",s,0.62238,0.62330,1058.519
+1,woven 6,keeps nothing,1,0.00483,0.00443,0.518
+1,woven 6,keeps nothing,s,0.98994,0.99146,1338.807
+1,woven 6,"at once, shelf",1,0.04262,0.04209,58.572
+1,woven 6,"at once, shelf",s,0.71525,0.71602,1286.949
+1,woven 6,"at once, no shelf",1,0.08770,0.08710,115.549
+1,woven 6,"at once, no shelf",s,0.90862,0.90981,1347.617
+1,woven 6,"for later, shelf",1,0.04118,0.04058,55.826
+1,woven 6,"for later, shelf",s,0.80826,0.80896,1289.676
+1,captured 40 and loose 40 in turn,room for 2,1,0.04430,0.04424,9.020
+1,captured 40 and loose 40 in turn,room for 2,s,0.42324,0.42340,453.378
+1,captured 40 and loose 40 in turn,room for 1,1,0.15422,0.15422,29.361
+1,captured 40 and loose 40 in turn,room for 1,s,0.53285,0.53297,476.678
+1,"captured 40 after a decision, one place",the same,1,0.00983,0.00973,1.246
+1,"captured 40 after a decision, one place",the same,s,0.03021,0.02956,26.815
+1,"captured 40 after a decision, one place",the opposite in turn,1,0.08340,0.08316,12.606
+1,"captured 40 after a decision, one place",the opposite in turn,s,0.32878,0.32906,205.089
+2,"captured 40 after a decision, one place",the opposite in turn,s,0.31485,0.31498,205.089
+2,"captured 40 after a decision, one place",the opposite in turn,1,0.06840,0.06811,12.606
+2,"captured 40 after a decision, one place",the same,s,0.02165,0.02125,26.815
+2,"captured 40 after a decision, one place",the same,1,0.00749,0.00690,1.246
+2,captured 40 and loose 40 in turn,room for 1,s,0.52416,0.52434,476.678
+2,captured 40 and loose 40 in turn,room for 1,1,0.15598,0.15570,29.361
+2,captured 40 and loose 40 in turn,room for 2,s,0.38114,0.38127,453.378
+2,captured 40 and loose 40 in turn,room for 2,1,0.04441,0.04424,9.020
+2,woven 6,"for later, shelf",s,0.77089,0.77171,1289.676
+2,woven 6,"for later, shelf",1,0.04122,0.04066,55.826
+2,woven 6,"at once, no shelf",s,0.88887,0.88976,1347.617
+2,woven 6,"at once, no shelf",1,0.07915,0.07916,115.549
+2,woven 6,"at once, shelf",s,0.80816,0.80939,1286.949
+2,woven 6,"at once, shelf",1,0.03914,0.03905,58.572
+2,woven 6,keeps nothing,s,0.91146,0.91285,1338.807
+2,woven 6,keeps nothing,1,0.00432,0.00412,0.518
+2,common-last 5,"for later, shelf",s,0.58523,0.58645,1058.519
+2,common-last 5,"for later, shelf",1,0.00547,0.00516,1.734
+2,common-last 5,"at once, no shelf",s,0.66663,0.66693,1072.694
+2,common-last 5,"at once, no shelf",1,0.01436,0.01402,15.768
+2,common-last 5,"at once, shelf",s,0.62718,0.62794,1057.756
+2,common-last 5,"at once, shelf",1,0.00726,0.00666,1.752
+2,common-last 5,keeps nothing,s,0.59485,0.59530,1072.144
+2,common-last 5,keeps nothing,1,0.00472,0.00438,0.581
+2,triangle 60,"for later, shelf",s,0.47501,0.47556,73.025
+2,triangle 60,"for later, shelf",1,0.03615,0.03572,4.479
+2,triangle 60,"at once, no shelf",s,0.98565,0.98483,136.959
+2,triangle 60,"at once, no shelf",1,0.45759,0.45792,60.988
+2,triangle 60,"at once, shelf",s,0.40137,0.40206,69.531
+2,triangle 60,"at once, shelf",1,0.04869,0.04806,4.514
+2,triangle 60,keeps nothing,s,0.95973,0.96094,135.797
+2,triangle 60,keeps nothing,1,0.00586,0.00558,0.635
+2,captured 40,"for later, shelf",s,0.48331,0.48348,386.070
+2,captured 40,"for later, shelf",1,0.01391,0.01341,2.296
+2,captured 40,"at once, no shelf",s,0.60536,0.60620,409.299
+2,captured 40,"at once, no shelf",1,0.10246,0.10212,23.587
+2,captured 40,"at once, shelf",s,0.40866,0.40909,384.771
+2,captured 40,"at once, shelf",1,0.01427,0.01396,2.319
+2,captured 40,keeps nothing,s,0.62394,0.62451,409.223
+2,captured 40,keeps nothing,1,0.00570,0.00515,0.557
+2,loose 40,"for later, shelf",s,0.32919,0.32948,520.579
+2,loose 40,"for later, shelf",1,0.06135,0.06106,12.864
+2,loose 40,"at once, no shelf",s,0.45890,0.45948,543.893
+2,loose 40,"at once, no shelf",1,0.17863,0.17830,34.677
+2,loose 40,"at once, shelf",s,0.33174,0.33211,519.366
+2,loose 40,"at once, shelf",1,0.05912,0.05878,13.444
+2,loose 40,keeps nothing,s,0.50946,0.50949,542.059
+2,loose 40,keeps nothing,1,0.00567,0.00498,0.544
+2,nested 40,"for later, shelf",s,0.37463,0.37516,428.070
+2,nested 40,"for later, shelf",1,0.01513,0.01458,5.248
+2,nested 40,"at once, no shelf",s,0.44512,0.44599,433.202
+2,nested 40,"at once, no shelf",1,0.01872,0.01845,10.528
+2,nested 40,"at once, shelf",s,0.32717,0.32712,427.814
+2,nested 40,"at once, shelf",1,0.01063,0.01047,5.398
+2,nested 40,keeps nothing,s,0.35882,0.35913,432.498
+2,nested 40,keeps nothing,1,0.00750,0.00706,1.973
+2,startup,,,0.00533,0.00459,0.073
+3,startup,,,0.00468,0.00409,0.073
+3,nested 40,keeps nothing,1,0.00683,0.00667,1.973
+3,nested 40,keeps nothing,s,0.34748,0.34800,432.498
+3,nested 40,"at once, shelf",1,0.01018,0.01002,5.398
+3,nested 40,"at once, shelf",s,0.34219,0.34258,427.814
+3,nested 40,"at once, no shelf",1,0.01979,0.01951,10.528
+3,nested 40,"at once, no shelf",s,0.32939,0.32984,433.202
+3,nested 40,"for later, shelf",1,0.01160,0.01091,5.248
+3,nested 40,"for later, shelf",s,0.33161,0.33171,428.070
+3,loose 40,keeps nothing,1,0.00474,0.00432,0.544
+3,loose 40,keeps nothing,s,0.47696,0.47772,542.059
+3,loose 40,"at once, shelf",1,0.05941,0.05906,13.444
+3,loose 40,"at once, shelf",s,0.33132,0.33152,519.366
+3,loose 40,"at once, no shelf",1,0.17641,0.17592,34.677
+3,loose 40,"at once, no shelf",s,0.44761,0.44801,543.893
+3,loose 40,"for later, shelf",1,0.04519,0.04518,12.864
+3,loose 40,"for later, shelf",s,0.34510,0.34536,520.579
+3,captured 40,keeps nothing,1,0.00499,0.00402,0.557
+3,captured 40,keeps nothing,s,0.63604,0.63685,409.223
+3,captured 40,"at once, shelf",1,0.01539,0.01506,2.319
+3,captured 40,"at once, shelf",s,0.51575,0.51630,384.771
+3,captured 40,"at once, no shelf",1,0.16205,0.16152,23.587
+3,captured 40,"at once, no shelf",s,0.54351,0.54168,409.299
+3,captured 40,"for later, shelf",1,0.01481,0.01416,2.296
+3,captured 40,"for later, shelf",s,0.50519,0.50523,386.070
+3,triangle 60,keeps nothing,1,0.00457,0.00432,0.635
+3,triangle 60,keeps nothing,s,1.21407,1.21526,135.797
+3,triangle 60,"at once, shelf",1,0.04500,0.04428,4.514
+3,triangle 60,"at once, shelf",s,0.40392,0.40406,69.531
+3,triangle 60,"at once, no shelf",1,0.59755,0.59853,60.988
+3,triangle 60,"at once, no shelf",s,0.98173,0.98272,136.959
+3,triangle 60,"for later, shelf",1,0.04396,0.04360,4.479
+3,triangle 60,"for later, shelf",s,0.34324,0.34341,73.025
+3,common-last 5,keeps nothing,1,0.00568,0.00516,0.581
+3,common-last 5,keeps nothing,s,0.66197,0.66279,1072.144
+3,common-last 5,"at once, shelf",1,0.00574,0.00538,1.752
+3,common-last 5,"at once, shelf",s,0.60187,0.60270,1057.756
+3,common-last 5,"at once, no shelf",1,0.01826,0.01773,15.768
+3,common-last 5,"at once, no shelf",s,0.62237,0.62370,1072.694
+3,common-last 5,"for later, shelf",1,0.00732,0.00659,1.734
+3,common-last 5,"for later, shelf",s,0.58486,0.58530,1058.519
+3,woven 6,keeps nothing,1,0.00430,0.00424,0.518
+3,woven 6,keeps nothing,s,0.92471,0.92568,1338.807
+3,woven 6,"at once, shelf",1,0.04868,0.04831,58.572
+3,woven 6,"at once, shelf",s,0.85647,0.85758,1286.949
+3,woven 6,"at once, no shelf",1,0.10171,0.10162,115.549
+3,woven 6,"at once, no shelf",s,0.90117,0.90229,1347.617
+3,woven 6,"for later, shelf",1,0.04318,0.04297,55.826
+3,woven 6,"for later, shelf",s,0.81159,0.81089,1289.676
+3,captured 40 and loose 40 in turn,room for 2,1,0.04820,0.04640,9.020
+3,captured 40 and loose 40 in turn,room for 2,s,0.39751,0.39788,453.378
+3,captured 40 and loose 40 in turn,room for 1,1,0.13979,0.13963,29.361
+3,captured 40 and loose 40 in turn,room for 1,s,0.53527,0.53548,476.678
+3,"captured 40 after a decision, one place",the same,1,0.01060,0.00993,1.246
+3,"captured 40 after a decision, one place",the same,s,0.02321,0.02291,26.815
+3,"captured 40 after a decision, one place",the opposite in turn,1,0.06820,0.06771,12.606
+3,"captured 40 after a decision, one place",the opposite in turn,s,0.29795,0.29808,205.089
+4,"captured 40 after a decision, one place",the opposite in turn,s,0.30292,0.30297,205.089
+4,"captured 40 after a decision, one place",the opposite in turn,1,0.06685,0.06668,12.606
+4,"captured 40 after a decision, one place",the same,s,0.02205,0.02144,26.815
+4,"captured 40 after a decision, one place",the same,1,0.00803,0.00742,1.246
+4,captured 40 and loose 40 in turn,room for 1,s,0.53652,0.53718,476.678
+4,captured 40 and loose 40 in turn,room for 1,1,0.15335,0.15300,29.361
+4,captured 40 and loose 40 in turn,room for 2,s,0.41894,0.41938,453.378
+4,captured 40 and loose 40 in turn,room for 2,1,0.04496,0.04451,9.020
+4,woven 6,"for later, shelf",s,0.84065,0.84152,1289.676
+4,woven 6,"for later, shelf",1,0.04102,0.04056,55.826
+4,woven 6,"at once, no shelf",s,0.85729,0.85968,1347.617
+4,woven 6,"at once, no shelf",1,0.10632,0.10617,115.549
+4,woven 6,"at once, shelf",s,0.85399,0.85519,1286.949
+4,woven 6,"at once, shelf",1,0.04489,0.04446,58.572
+4,woven 6,keeps nothing,s,0.93222,0.92388,1338.807
+4,woven 6,keeps nothing,1,0.00480,0.00447,0.518
+4,common-last 5,"for later, shelf",s,0.61097,0.60490,1058.519
+4,common-last 5,"for later, shelf",1,0.00587,0.00541,1.734
+4,common-last 5,"at once, no shelf",s,0.54480,0.54540,1072.694
+4,common-last 5,"at once, no shelf",1,0.01970,0.01905,15.768
+4,common-last 5,"at once, shelf",s,0.60977,0.61091,1057.756
+4,common-last 5,"at once, shelf",1,0.00699,0.00629,1.752
+4,common-last 5,keeps nothing,s,0.62897,0.62343,1072.144
+4,common-last 5,keeps nothing,1,0.00493,0.00468,0.581
+4,triangle 60,"for later, shelf",s,0.43945,0.43931,73.025
+4,triangle 60,"for later, shelf",1,0.03752,0.03687,4.479
+4,triangle 60,"at once, no shelf",s,0.84779,0.84822,136.959
+4,triangle 60,"at once, no shelf",1,0.58944,0.59024,60.988
+4,triangle 60,"at once, shelf",s,0.40255,0.40328,69.531
+4,triangle 60,"at once, shelf",1,0.03558,0.03551,4.514
+4,triangle 60,keeps nothing,s,1.33402,1.33598,135.797
+4,triangle 60,keeps nothing,1,0.00645,0.00624,0.635
+4,captured 40,"for later, shelf",s,0.47137,0.47147,386.070
+4,captured 40,"for later, shelf",1,0.01785,0.01731,2.296
+4,captured 40,"at once, no shelf",s,0.61232,0.61230,409.299
+4,captured 40,"at once, no shelf",1,0.13178,0.13122,23.587
+4,captured 40,"at once, shelf",s,0.49637,0.49615,384.771
+4,captured 40,"at once, shelf",1,0.01458,0.01405,2.319
+4,captured 40,keeps nothing,s,0.58890,0.58968,409.223
+4,captured 40,keeps nothing,1,0.00637,0.00570,0.557
+4,loose 40,"for later, shelf",s,0.31788,0.31765,520.579
+4,loose 40,"for later, shelf",1,0.06306,0.06238,12.864
+4,loose 40,"at once, no shelf",s,0.42272,0.42287,543.893
+4,loose 40,"at once, no shelf",1,0.17533,0.17549,34.677
+4,loose 40,"at once, shelf",s,0.32810,0.32847,519.366
+4,loose 40,"at once, shelf",1,0.05937,0.05902,13.444
+4,loose 40,keeps nothing,s,0.51882,0.51945,542.059
+4,loose 40,keeps nothing,1,0.00557,0.00520,0.544
+4,nested 40,"for later, shelf",s,0.34958,0.34967,428.070
+4,nested 40,"for later, shelf",1,0.01088,0.01076,5.248
+4,nested 40,"at once, no shelf",s,0.37465,0.37459,433.202
+4,nested 40,"at once, no shelf",1,0.01895,0.01889,10.528
+4,nested 40,"at once, shelf",s,0.34298,0.34230,427.814
+4,nested 40,"at once, shelf",1,0.01132,0.01098,5.398
+4,nested 40,keeps nothing,s,0.36408,0.36437,432.498
+4,nested 40,keeps nothing,1,0.00791,0.00760,1.973
+4,startup,,,0.00407,0.00399,0.073
+5,startup,,,0.00447,0.00370,0.073
+5,nested 40,keeps nothing,1,0.00753,0.00703,1.973
+5,nested 40,keeps nothing,s,0.34973,0.34800,432.498
+5,nested 40,"at once, shelf",1,0.01300,0.01231,5.398
+5,nested 40,"at once, shelf",s,0.31349,0.31354,427.814
+5,nested 40,"at once, no shelf",1,0.01904,0.01862,10.528
+5,nested 40,"at once, no shelf",s,0.34684,0.34656,433.202
+5,nested 40,"for later, shelf",1,0.01149,0.01114,5.248
+5,nested 40,"for later, shelf",s,0.33527,0.33620,428.070
+5,loose 40,keeps nothing,1,0.00568,0.00528,0.544
+5,loose 40,keeps nothing,s,0.49545,0.49543,542.059
+5,loose 40,"at once, shelf",1,0.05908,0.05863,13.444
+5,loose 40,"at once, shelf",s,0.31865,0.31858,519.366
+5,loose 40,"at once, no shelf",1,0.17105,0.17115,34.677
+5,loose 40,"at once, no shelf",s,0.67545,0.67634,543.893
+5,loose 40,"for later, shelf",1,0.05666,0.05644,12.864
+5,loose 40,"for later, shelf",s,0.33576,0.33604,520.579
+5,captured 40,keeps nothing,1,0.00515,0.00461,0.557
+5,captured 40,keeps nothing,s,0.61211,0.61272,409.223
+5,captured 40,"at once, shelf",1,0.01906,0.01835,2.319
+5,captured 40,"at once, shelf",s,0.52743,0.52693,384.771
+5,captured 40,"at once, no shelf",1,0.12906,0.12910,23.587
+5,captured 40,"at once, no shelf",s,0.68456,0.68498,409.299
+5,captured 40,"for later, shelf",1,0.01665,0.01665,2.296
+5,captured 40,"for later, shelf",s,0.47911,0.47954,386.070
+5,triangle 60,keeps nothing,1,0.00575,0.00550,0.635
+5,triangle 60,keeps nothing,s,1.33562,1.33776,135.797
+5,triangle 60,"at once, shelf",1,0.04454,0.04444,4.514
+5,triangle 60,"at once, shelf",s,0.45645,0.45620,69.531
+5,triangle 60,"at once, no shelf",1,0.57048,0.57060,60.988
+5,triangle 60,"at once, no shelf",s,0.96022,0.96140,136.959
+5,triangle 60,"for later, shelf",1,0.03646,0.03602,4.479
+5,triangle 60,"for later, shelf",s,0.41381,0.41416,73.025
+5,common-last 5,keeps nothing,1,0.00529,0.00475,0.581
+5,common-last 5,keeps nothing,s,0.62074,0.62119,1072.144
+5,common-last 5,"at once, shelf",1,0.00626,0.00543,1.752
+5,common-last 5,"at once, shelf",s,0.63031,0.63011,1057.756
+5,common-last 5,"at once, no shelf",1,0.01974,0.01904,15.768
+5,common-last 5,"at once, no shelf",s,0.61104,0.61154,1072.694
+5,common-last 5,"for later, shelf",1,0.00633,0.00567,1.734
+5,common-last 5,"for later, shelf",s,0.63105,0.63180,1058.519
+5,woven 6,keeps nothing,1,0.00412,0.00402,0.518
+5,woven 6,keeps nothing,s,0.85828,0.85930,1338.807
+5,woven 6,"at once, shelf",1,0.05644,0.05604,58.572
+5,woven 6,"at once, shelf",s,0.80397,0.80503,1286.949
+5,woven 6,"at once, no shelf",1,0.12052,0.12041,115.549
+5,woven 6,"at once, no shelf",s,0.81902,0.82013,1347.617
+5,woven 6,"for later, shelf",1,0.03992,0.03891,55.826
+5,woven 6,"for later, shelf",s,0.84484,0.84552,1289.676
+5,captured 40 and loose 40 in turn,room for 2,1,0.04577,0.04520,9.020
+5,captured 40 and loose 40 in turn,room for 2,s,0.42056,0.42074,453.378
+5,captured 40 and loose 40 in turn,room for 1,1,0.15444,0.15454,29.361
+5,captured 40 and loose 40 in turn,room for 1,s,0.51272,0.51359,476.678
+5,"captured 40 after a decision, one place",the same,1,0.00805,0.00786,1.246
+5,"captured 40 after a decision, one place",the same,s,0.02093,0.02058,26.815
+5,"captured 40 after a decision, one place",the opposite in turn,1,0.07014,0.07010,12.606
+5,"captured 40 after a decision, one place",the opposite in turn,s,0.30869,0.30878,205.089
+6,"captured 40 after a decision, one place",the opposite in turn,s,0.31827,0.31857,205.089
+6,"captured 40 after a decision, one place",the opposite in turn,1,0.06547,0.06511,12.606
+6,"captured 40 after a decision, one place",the same,s,0.02045,0.01989,26.815
+6,"captured 40 after a decision, one place",the same,1,0.00781,0.00717,1.246
+6,captured 40 and loose 40 in turn,room for 1,s,0.53030,0.53096,476.678
+6,captured 40 and loose 40 in turn,room for 1,1,0.15053,0.15020,29.361
+6,captured 40 and loose 40 in turn,room for 2,s,0.42124,0.42128,453.378
+6,captured 40 and loose 40 in turn,room for 2,1,0.04473,0.04454,9.020
+6,woven 6,"for later, shelf",s,0.80318,0.80346,1289.676
+6,woven 6,"for later, shelf",1,0.05390,0.05346,55.826
+6,woven 6,"at once, no shelf",s,0.73799,0.73842,1347.617
+6,woven 6,"at once, no shelf",1,0.07128,0.07097,115.549
+6,woven 6,"at once, shelf",s,0.84299,0.84360,1286.949
+6,woven 6,"at once, shelf",1,0.04340,0.04296,58.572
+6,woven 6,keeps nothing,s,0.93152,0.93272,1338.807
+6,woven 6,keeps nothing,1,0.00577,0.00547,0.518
+6,common-last 5,"for later, shelf",s,0.55021,0.55139,1058.519
+6,common-last 5,"for later, shelf",1,0.00580,0.00525,1.734
+6,common-last 5,"at once, no shelf",s,0.60255,0.60353,1072.694
+6,common-last 5,"at once, no shelf",1,0.01960,0.01915,15.768
+6,common-last 5,"at once, shelf",s,0.57501,0.57567,1057.756
+6,common-last 5,"at once, shelf",1,0.00564,0.00524,1.752
+6,common-last 5,keeps nothing,s,0.63577,0.63687,1072.144
+6,common-last 5,keeps nothing,1,0.00434,0.00409,0.581
+6,triangle 60,"for later, shelf",s,0.44525,0.44532,73.025
+6,triangle 60,"for later, shelf",1,0.05413,0.05366,4.479
+6,triangle 60,"at once, no shelf",s,0.95677,0.95849,136.959
+6,triangle 60,"at once, no shelf",1,0.55696,0.55741,60.988
+6,triangle 60,"at once, shelf",s,0.40880,0.40910,69.531
+6,triangle 60,"at once, shelf",1,0.04406,0.04387,4.514
+6,triangle 60,keeps nothing,s,0.97396,0.97358,135.797
+6,triangle 60,keeps nothing,1,0.00510,0.00468,0.635
+6,captured 40,"for later, shelf",s,0.49191,0.49259,386.070
+6,captured 40,"for later, shelf",1,0.01685,0.01650,2.296
+6,captured 40,"at once, no shelf",s,0.52712,0.52751,409.299
+6,captured 40,"at once, no shelf",1,0.12620,0.12616,23.587
+6,captured 40,"at once, shelf",s,0.41605,0.41555,384.771
+6,captured 40,"at once, shelf",1,0.01486,0.01454,2.319
+6,captured 40,keeps nothing,s,0.60014,0.60106,409.223
+6,captured 40,keeps nothing,1,0.00513,0.00494,0.557
+6,loose 40,"for later, shelf",s,0.43400,0.43463,520.579
+6,loose 40,"for later, shelf",1,0.05654,0.05618,12.864
+6,loose 40,"at once, no shelf",s,0.49343,0.48703,543.893
+6,loose 40,"at once, no shelf",1,0.17592,0.17567,34.677
+6,loose 40,"at once, shelf",s,0.34082,0.34042,519.366
+6,loose 40,"at once, shelf",1,0.06564,0.06505,13.444
+6,loose 40,keeps nothing,s,0.51309,0.51381,542.059
+6,loose 40,keeps nothing,1,0.00470,0.00457,0.544
+6,nested 40,"for later, shelf",s,0.34569,0.34570,428.070
+6,nested 40,"for later, shelf",1,0.01480,0.01449,5.248
+6,nested 40,"at once, no shelf",s,0.37044,0.37038,433.202
+6,nested 40,"at once, no shelf",1,0.02408,0.02380,10.528
+6,nested 40,"at once, shelf",s,0.33696,0.33685,427.814
+6,nested 40,"at once, shelf",1,0.01178,0.01127,5.398
+6,nested 40,keeps nothing,s,0.36545,0.36572,432.498
+6,nested 40,keeps nothing,1,0.00837,0.00782,1.973
+6,startup,,,0.00551,0.00493,0.073
+7,startup,,,0.00409,0.00378,0.073
+7,nested 40,keeps nothing,1,0.00777,0.00712,1.973
+7,nested 40,keeps nothing,s,0.34981,0.34989,432.498
+7,nested 40,"at once, shelf",1,0.01148,0.01109,5.398
+7,nested 40,"at once, shelf",s,0.33373,0.33391,427.814
+7,nested 40,"at once, no shelf",1,0.01867,0.01853,10.528
+7,nested 40,"at once, no shelf",s,0.35802,0.35817,433.202
+7,nested 40,"for later, shelf",1,0.01243,0.01217,5.248
+7,nested 40,"for later, shelf",s,0.34844,0.34855,428.070
+7,loose 40,keeps nothing,1,0.00704,0.00626,0.544
+7,loose 40,keeps nothing,s,0.43644,0.43596,542.059
+7,loose 40,"at once, shelf",1,0.06165,0.06149,13.444
+7,loose 40,"at once, shelf",s,0.32135,0.32166,519.366
+7,loose 40,"at once, no shelf",1,0.17455,0.17439,34.677
+7,loose 40,"at once, no shelf",s,0.44809,0.44753,543.893
+7,loose 40,"for later, shelf",1,0.04815,0.04758,12.864
+7,loose 40,"for later, shelf",s,0.34333,0.34363,520.579
+7,captured 40,keeps nothing,1,0.00470,0.00438,0.557
+7,captured 40,keeps nothing,s,0.63298,0.63395,409.223
+7,captured 40,"at once, shelf",1,0.01455,0.01458,2.319
+7,captured 40,"at once, shelf",s,0.49253,0.49341,384.771
+7,captured 40,"at once, no shelf",1,0.13456,0.13454,23.587
+7,captured 40,"at once, no shelf",s,0.60118,0.60187,409.299
+7,captured 40,"for later, shelf",1,0.01391,0.01360,2.296
+7,captured 40,"for later, shelf",s,0.47727,0.47774,386.070
+7,triangle 60,keeps nothing,1,0.00433,0.00381,0.635
+7,triangle 60,keeps nothing,s,0.96706,0.96872,135.797
+7,triangle 60,"at once, shelf",1,0.04835,0.04761,4.514
+7,triangle 60,"at once, shelf",s,0.41691,0.41722,69.531
+7,triangle 60,"at once, no shelf",1,0.56758,0.56831,60.988
+7,triangle 60,"at once, no shelf",s,0.94808,0.95032,136.959
+7,triangle 60,"for later, shelf",1,0.05639,0.05638,4.479
+7,triangle 60,"for later, shelf",s,0.43729,0.43747,73.025
+7,common-last 5,keeps nothing,1,0.00421,0.00423,0.581
+7,common-last 5,keeps nothing,s,0.61103,0.61184,1072.144
+7,common-last 5,"at once, shelf",1,0.00598,0.00552,1.752
+7,common-last 5,"at once, shelf",s,0.59274,0.59340,1057.756
+7,common-last 5,"at once, no shelf",1,0.01708,0.01678,15.768
+7,common-last 5,"at once, no shelf",s,0.56532,0.56607,1072.694
+7,common-last 5,"for later, shelf",1,0.00593,0.00548,1.734
+7,common-last 5,"for later, shelf",s,0.55241,0.55254,1058.519
+7,woven 6,keeps nothing,1,0.00600,0.00537,0.518
+7,woven 6,keeps nothing,s,0.89006,0.89118,1338.807
+7,woven 6,"at once, shelf",1,0.04224,0.04178,58.572
+7,woven 6,"at once, shelf",s,0.82713,0.82842,1286.949
+7,woven 6,"at once, no shelf",1,0.08612,0.08624,115.549
+7,woven 6,"at once, no shelf",s,0.82753,0.82879,1347.617
+7,woven 6,"for later, shelf",1,0.03760,0.03721,55.826
+7,woven 6,"for later, shelf",s,0.83623,0.83802,1289.676
+7,captured 40 and loose 40 in turn,room for 2,1,0.04356,0.04329,9.020
+7,captured 40 and loose 40 in turn,room for 2,s,0.43159,0.43206,453.378
+7,captured 40 and loose 40 in turn,room for 1,1,0.12870,0.12880,29.361
+7,captured 40 and loose 40 in turn,room for 1,s,0.54479,0.54440,476.678
+7,"captured 40 after a decision, one place",the same,1,0.01006,0.00969,1.246
+7,"captured 40 after a decision, one place",the same,s,0.01765,0.01757,26.815
+7,"captured 40 after a decision, one place",the opposite in turn,1,0.06735,0.06695,12.606
+7,"captured 40 after a decision, one place",the opposite in turn,s,0.31017,0.31065,205.089
