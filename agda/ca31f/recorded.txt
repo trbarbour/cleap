@@ -1,0 +1,106 @@
+compared: 5197 families of up to 6 blocks, with every number of solves from none to all pairs and triples: the number is always between the limits,
+and every pair's number between its low and its high one
+families: 5197
+allowances, with three rules each: 44010
+  solved without a sweep: 8169
+  solved with the near sweep: 7821
+  solved with the sweep over all pairs: 7821
+  families with fewer solves with the near sweep: 184
+  families with more solves with the near sweep: 0
+  families where the two sweeps differ in the end, in limits or solves: 0
+  families where a sweep changes the limits in the end: 0
+  the difference of the limits, over all allowances, without a sweep: 22192
+  the same with the near sweep: 21734
+  allowances where the near sweep gives wider limits: 6
+  ledgers that are closed in the end without a sweep: 1677
+  ledgers that are closed with the near sweep: 5197
+  ledgers that are closed with the sweep over all pairs: 5197
+refused: 5 malformed requests
+what one request does. Engine and rule: c 0 CA30R's own run, b 0 no sweep, b 1 the near sweep, b 5 over all pairs, at most four times. Then the solves allowed
+solved: pairs and triples, without the single blocks; tried: ordered pairs that a sweep or its last test looks at; passed on: those that told something;
+meet: steps along names in CA13H's store
+request | the number | engine, rule, allowed | lower | upper | solved | tried | passed on | meet
+20 blocks in a path | 336 | c 0 1330 | 336 | 336 | 190 | 0 | 0 | 274189
+20 blocks in a path | 336 | b 0 38 | 80 | 592 | 38 | 0 | 0 | 63029
+20 blocks in a path | 336 | b 1 38 | 80 | 592 | 38 | 3116 | 0 | 63029
+20 blocks in a path | 336 | b 5 38 | 80 | 592 | 38 | 15200 | 0 | 63029
+20 blocks in a path | 336 | b 0 1330 | 336 | 336 | 190 | 0 | 0 | 274189
+20 blocks in a path | 336 | b 1 1330 | 336 | 336 | 190 | 15580 | 0 | 274189
+20 blocks in a path | 336 | b 5 1330 | 336 | 336 | 190 | 76000 | 0 | 274189
+20 blocks in a chain | 8388608 | c 0 1330 | 8388608 | 8388608 | 19 | 0 | 0 | 19043
+20 blocks in a chain | 8388608 | b 0 38 | 8388608 | 8388608 | 19 | 0 | 0 | 19043
+20 blocks in a chain | 8388608 | b 1 38 | 8388608 | 8388608 | 19 | 1558 | 1 | 19043
+20 blocks in a chain | 8388608 | b 5 38 | 8388608 | 8388608 | 19 | 8021 | 1 | 19043
+20 blocks in a chain | 8388608 | b 0 1330 | 8388608 | 8388608 | 19 | 0 | 0 | 19043
+20 blocks in a chain | 8388608 | b 1 1330 | 8388608 | 8388608 | 19 | 1558 | 1 | 19043
+20 blocks in a chain | 8388608 | b 5 1330 | 8388608 | 8388608 | 19 | 8021 | 1 | 19043
+20 blocks in two chains | 16384 | c 0 1330 | 16384 | 16384 | 190 | 0 | 0 | 73300
+20 blocks in two chains | 16384 | b 0 38 | 15376 | 17392 | 38 | 0 | 0 | 12165
+20 blocks in two chains | 16384 | b 1 38 | 16384 | 16624 | 38 | 3116 | 61 | 13910
+20 blocks in two chains | 16384 | b 5 38 | 16384 | 16624 | 38 | 28253 | 61 | 13910
+20 blocks in two chains | 16384 | b 0 1330 | 16384 | 16384 | 190 | 0 | 0 | 73300
+20 blocks in two chains | 16384 | b 1 1330 | 16384 | 16384 | 100 | 8200 | 71 | 46960
+20 blocks in two chains | 16384 | b 5 1330 | 16384 | 16384 | 100 | 60088 | 71 | 46960
+20 blocks with two images | 512 | c 0 1330 | 512 | 512 | 190 | 0 | 0 | 72320
+20 blocks with two images | 512 | b 0 38 | 512 | 512 | 38 | 0 | 0 | 15312
+20 blocks with two images | 512 | b 1 38 | 512 | 512 | 28 | 2296 | 73 | 11732
+20 blocks with two images | 512 | b 5 38 | 512 | 512 | 28 | 22612 | 145 | 11732
+20 blocks with two images | 512 | b 0 1330 | 512 | 512 | 190 | 0 | 0 | 72320
+20 blocks with two images | 512 | b 1 1330 | 512 | 512 | 28 | 2296 | 73 | 11732
+20 blocks with two images | 512 | b 5 1330 | 512 | 512 | 28 | 22612 | 145 | 11732
+20 blocks with eight images | 2048 | c 0 1330 | 2048 | 2048 | 190 | 0 | 0 | 100926
+20 blocks with eight images | 2048 | b 0 38 | 512 | 4096 | 38 | 0 | 0 | 21654
+20 blocks with eight images | 2048 | b 1 38 | 1024 | 4096 | 38 | 3116 | 31 | 21693
+20 blocks with eight images | 2048 | b 5 38 | 1024 | 4096 | 38 | 27144 | 33 | 21693
+20 blocks with eight images | 2048 | b 0 1330 | 2048 | 2048 | 190 | 0 | 0 | 100926
+20 blocks with eight images | 2048 | b 1 1330 | 2048 | 2048 | 74 | 6068 | 64 | 40902
+20 blocks with eight images | 2048 | b 5 1330 | 2048 | 2048 | 74 | 55556 | 68 | 40902
+40 blocks in a path | 656 | c 0 10660 | 656 | 656 | 780 | 0 | 0 | 3902769
+40 blocks in a path | 656 | b 0 78 | 80 | 1232 | 78 | 0 | 0 | 461259
+40 blocks in a path | 656 | b 1 78 | 80 | 1232 | 78 | 12636 | 0 | 461259
+40 blocks in a path | 656 | b 5 78 | 80 | 1232 | 78 | 124800 | 0 | 461259
+40 blocks in a path | 656 | b 0 10660 | 656 | 656 | 780 | 0 | 0 | 3902769
+40 blocks in a path | 656 | b 1 10660 | 656 | 656 | 780 | 126360 | 0 | 3902769
+40 blocks in a path | 656 | b 5 10660 | 656 | 656 | 780 | 1248000 | 0 | 3902769
+40 blocks in a chain | 8796093022208 | c 0 10660 | 8796093022208 | 8796093022208 | 39 | 0 | 0 | 128913
+40 blocks in a chain | 8796093022208 | b 0 78 | 8796093022208 | 8796093022208 | 39 | 0 | 0 | 128913
+40 blocks in a chain | 8796093022208 | b 1 78 | 8796093022208 | 8796093022208 | 39 | 6318 | 1 | 128913
+40 blocks in a chain | 8796093022208 | b 5 78 | 8796093022208 | 8796093022208 | 39 | 64041 | 1 | 128913
+40 blocks in a chain | 8796093022208 | b 0 10660 | 8796093022208 | 8796093022208 | 39 | 0 | 0 | 128913
+40 blocks in a chain | 8796093022208 | b 1 10660 | 8796093022208 | 8796093022208 | 39 | 6318 | 1 | 128913
+40 blocks in a chain | 8796093022208 | b 5 10660 | 8796093022208 | 8796093022208 | 39 | 64041 | 1 | 128913
+40 blocks in two chains | 16777216 | c 0 10660 | 16777216 | 16777216 | 780 | 0 | 0 | 825800
+40 blocks in two chains | 16777216 | b 0 78 | 16515088 | 17039344 | 78 | 0 | 0 | 60628
+40 blocks in two chains | 16777216 | b 1 78 | 16777216 | 16842736 | 78 | 12636 | 220 | 68438
+40 blocks in two chains | 16777216 | b 5 78 | 16777216 | 16842736 | 78 | 223555 | 220 | 68438
+40 blocks in two chains | 16777216 | b 0 10660 | 16777216 | 16777216 | 780 | 0 | 0 | 825800
+40 blocks in two chains | 16777216 | b 1 10660 | 16777216 | 16777216 | 400 | 64800 | 246 | 537570
+40 blocks in two chains | 16777216 | b 5 10660 | 16777216 | 16777216 | 400 | 808578 | 246 | 537570
+40 blocks with two images | 512 | c 0 10660 | 512 | 512 | 780 | 0 | 0 | 295040
+40 blocks with two images | 512 | b 0 78 | 512 | 512 | 78 | 0 | 0 | 31412
+40 blocks with two images | 512 | b 1 78 | 512 | 512 | 58 | 9396 | 248 | 24252
+40 blocks with two images | 512 | b 5 78 | 512 | 512 | 58 | 186432 | 590 | 24252
+40 blocks with two images | 512 | b 0 10660 | 512 | 512 | 780 | 0 | 0 | 295040
+40 blocks with two images | 512 | b 1 10660 | 512 | 512 | 58 | 9396 | 248 | 24252
+40 blocks with two images | 512 | b 5 10660 | 512 | 512 | 58 | 186432 | 590 | 24252
+40 blocks with eight images | 2048 | c 0 10660 | 2048 | 2048 | 780 | 0 | 0 | 412080
+40 blocks with eight images | 2048 | b 0 78 | 512 | 8192 | 78 | 0 | 0 | 44448
+40 blocks with eight images | 2048 | b 1 78 | 1024 | 8192 | 78 | 12636 | 146 | 44565
+40 blocks with eight images | 2048 | b 5 78 | 1024 | 8192 | 78 | 238712 | 158 | 44565
+40 blocks with eight images | 2048 | b 0 10660 | 2048 | 2048 | 780 | 0 | 0 | 412080
+40 blocks with eight images | 2048 | b 1 10660 | 2048 | 2048 | 172 | 27864 | 341 | 94992
+40 blocks with eight images | 2048 | b 5 10660 | 2048 | 2048 | 172 | 555616 | 389 | 94992
+40 blocks with two images, 24 names each | 33554432 | c 0 10660 | 33554432 | 33554432 | 780 | 0 | 0 | 2154400
+40 blocks with two images, 24 names each | 33554432 | b 0 78 | 33554432 | 33554432 | 78 | 0 | 0 | 228004
+40 blocks with two images, 24 names each | 33554432 | b 1 78 | 33554432 | 33554432 | 58 | 9396 | 248 | 176044
+40 blocks with two images, 24 names each | 33554432 | b 5 78 | 33554432 | 33554432 | 58 | 186432 | 590 | 176044
+40 blocks with two images, 24 names each | 33554432 | b 0 10660 | 33554432 | 33554432 | 780 | 0 | 0 | 2154400
+40 blocks with two images, 24 names each | 33554432 | b 1 10660 | 33554432 | 33554432 | 58 | 9396 | 248 | 176044
+40 blocks with two images, 24 names each | 33554432 | b 5 10660 | 33554432 | 33554432 | 58 | 186432 | 590 | 176044
+10 blocks with one bit each | 1023 | c 0 165 | 896 | 2816 | 81 | 0 | 0 | 14365
+10 blocks with one bit each | 1023 | b 0 18 | 768 | 2816 | 18 | 0 | 0 | 1663
+10 blocks with one bit each | 1023 | b 1 18 | 768 | 2816 | 18 | 756 | 0 | 1663
+10 blocks with one bit each | 1023 | b 5 18 | 768 | 2816 | 18 | 1800 | 0 | 1663
+10 blocks with one bit each | 1023 | b 0 165 | 896 | 2816 | 81 | 0 | 0 | 14365
+10 blocks with one bit each | 1023 | b 1 165 | 896 | 2816 | 81 | 1890 | 0 | 14365
+10 blocks with one bit each | 1023 | b 5 165 | 896 | 2816 | 81 | 4500 | 0 | 14365

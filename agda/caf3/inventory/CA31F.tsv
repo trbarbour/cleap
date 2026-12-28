@@ -1,0 +1,9 @@
+# Step CA31F. ../gate.py explains the kinds.
+driver	ca31f/Main.agda	--cubical-compatible	prints what CA31F.Program says of each line, for the comparison, the counts and the times
+library	ca31f/ca31f.agda-lib	name: cleap-agda-ca31f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31F/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA31F/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+core-root	clients/CA31F/Right.agda	--safe --cubical-compatible
+core-root	clients/CA31F/Sweep.agda	--safe --cubical-compatible
+refused	test/refused/CA31F/OtherWay.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31F/SameSize.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
