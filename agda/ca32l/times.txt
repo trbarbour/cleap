@@ -1,0 +1,58 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A1m -F0.1
+history | way | histories | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.65 (0.58-0.91) | 0.07 | 0.05
+2 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies only | 1 | 47.73 (46.82-49.98) | 282.09 | 1.56
+2 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies and charge | 1 | 48.75 (46.84-50.21) | 292.50 | 1.57
+2 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies only | 1 | 45.73 (42.73-62.65) | 281.86 | 1.57
+2 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies and charge | 1 | 45.52 (40.83-64.65) | 289.95 | 1.57
+2 sessions: all ask for a clear, then 2,048 lookups | all named, replies only | 1 | 44.67 (43.87-75.18) | 281.79 | 1.57
+2 sessions: all ask for a clear, then 2,048 lookups | all named, replies and charge | 1 | 56.61 (45.56-68.64) | 289.87 | 1.57
+2 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies only | 1 | 9.67 (7.68-10.01) | 25.14 | 0.39
+2 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies and charge | 1 | 10.53 (9.98-13.54) | 32.79 | 0.39
+2 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies only | 1 | 8.25 (7.53-10.20) | 25.68 | 0.45
+2 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies and charge | 1 | 9.58 (8.43-16.12) | 33.29 | 0.45
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies only | 1 | 46.02 (44.20-61.27) | 282.57 | 1.57
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies and charge | 1 | 46.63 (43.99-64.48) | 290.66 | 1.57
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies only | 1 | 1303.77 (1268.43-1367.21) | 504.92 | 1.57
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies and charge | 1 | 1329.91 (1280.07-1690.96) | 513.01 | 1.57
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies only | 1 | 46.66 (42.99-62.75) | 282.57 | 1.57
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies and charge | 1 | 47.05 (44.26-58.25) | 290.66 | 1.57
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies only | 1 | 47.74 (44.72-63.09) | 282.57 | 1.57
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies and charge | 1 | 47.48 (45.13-64.63) | 290.66 | 1.57
+32 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies only | 1 | 68.73 (65.97-80.92) | 301.11 | 1.74
+32 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies and charge | 1 | 85.91 (80.80-114.87) | 321.17 | 1.74
+32 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies only | 1 | 48.72 (46.02-62.05) | 297.30 | 1.61
+32 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies and charge | 1 | 49.70 (47.90-67.04) | 311.50 | 1.62
+32 sessions: all ask for a clear, then 2,048 lookups | all named, replies only | 1 | 46.89 (44.17-67.84) | 291.60 | 1.62
+32 sessions: all ask for a clear, then 2,048 lookups | all named, replies and charge | 1 | 52.69 (47.70-57.26) | 305.49 | 1.62
+32 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies only | 1 | 25.90 (22.26-32.24) | 35.82 | 0.46
+32 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies and charge | 1 | 39.09 (37.62-54.87) | 49.25 | 0.46
+32 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies only | 1 | 10.85 (9.17-13.58) | 33.99 | 0.52
+32 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies and charge | 1 | 16.73 (12.43-19.82) | 47.42 | 0.52
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies only | 1 | 48.34 (47.35-60.94) | 294.16 | 1.63
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies and charge | 1 | 53.46 (47.50-65.90) | 302.74 | 1.63
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies only | 1 | 1336.06 (1271.17-1440.88) | 516.51 | 1.64
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies and charge | 1 | 1330.77 (1251.85-1760.44) | 525.09 | 1.64
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies only | 1 | 47.65 (43.88-61.82) | 294.16 | 1.63
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies and charge | 1 | 48.46 (46.03-64.70) | 302.74 | 1.63
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies only | 1 | 46.55 (44.68-56.94) | 294.19 | 1.64
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies and charge | 1 | 48.82 (46.74-65.25) | 302.77 | 1.65
+256 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies only | 1 | 386.38 (364.89-493.90) | 474.04 | 2.82
+256 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies and charge | 1 | 1187.80 (1111.31-1549.38) | 573.01 | 2.83
+256 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies only | 1 | 62.18 (60.21-84.84) | 425.26 | 1.74
+256 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies and charge | 1 | 87.88 (80.28-112.30) | 506.37 | 1.74
+256 sessions: all ask for a clear, then 2,048 lookups | all named, replies only | 1 | 59.48 (57.32-77.64) | 370.18 | 1.74
+256 sessions: all ask for a clear, then 2,048 lookups | all named, replies and charge | 1 | 80.29 (76.55-90.18) | 443.57 | 1.74
+256 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies only | 1 | 707.00 (693.02-944.45) | 132.33 | 0.54
+256 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies and charge | 1 | 1408.71 (1365.71-1675.52) | 205.23 | 0.54
+256 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies only | 1 | 29.19 (26.51-38.48) | 107.86 | 0.56
+256 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies and charge | 1 | 55.47 (46.43-75.44) | 180.77 | 0.56
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies only | 1 | 51.93 (48.82-63.11) | 380.54 | 1.76
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies and charge | 1 | 57.01 (52.95-77.15) | 398.17 | 1.77
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies only | 1 | 1331.22 (1275.80-1381.54) | 602.88 | 1.76
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies and charge | 1 | 1322.46 (1290.94-1479.28) | 620.51 | 1.77
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies only | 1 | 50.58 (47.62-54.08) | 380.52 | 1.76
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies and charge | 1 | 55.54 (50.35-77.21) | 398.12 | 1.77
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies only | 1 | 51.48 (48.15-71.79) | 380.88 | 1.78
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies and charge | 1 | 56.32 (55.34-79.50) | 398.39 | 1.79
