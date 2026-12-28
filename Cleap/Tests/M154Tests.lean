@@ -174,6 +174,7 @@ another result: refused
 another order: refused
 one unknown too few: refused
 one guard too few: refused
+a requested value: refused
 one guard twice: refused
 another query: refused
 -/
@@ -191,7 +192,7 @@ run_elab do
   let mut out := #[]
   for (what, e, d) in [("its own input", big, yes), ("its own input", small, no), ("another input", small, yes), ("another input", big, no), ("another result", big, .yes names us (r + 1)),
       ("another order", big, .yes names us.reverse r), ("one unknown too few", big, .yes names us.tail r), ("one guard too few", small, .no names gs.tail m D),
-      ("one guard twice", small, .no names (gs ++ gs.take 1) m D), ("another query", ← `(hidden.replyAny (Request.any (hidden.input 3 10)) runH), no)] do
+      ("a requested value", small, .no names gs (some 9) D), ("one guard twice", small, .no names (gs ++ gs.take 1) m D), ("another query", ← `(hidden.replyAny (Request.any (hidden.input 3 10)) runH), no)] do
     out := out.push s!"{what}: {← verdict e d}"
   logInfo ("\n".intercalate out.toList)
 

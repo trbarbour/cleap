@@ -252,7 +252,7 @@ def valid(s: dict[str, Any], d: dict[str, Any]) -> bool:
     if d["answer"] == "yes":
         x = tuple(d["us"])
         return len(x) == q.unknowns and q.holds(i, x) and q.result(i, x) == d["result"]
-    return len(d["names"]) == q.unknowns and d["rows"] == s["rows"] and contradiction(system(d), q.unknowns, d["derivation"])
+    return len(d["names"]) == q.unknowns and d["value"] is None and d["rows"] == s["rows"] and contradiction(system(d), q.unknowns, d["derivation"])
 
 
 def rows_agree(s: dict[str, Any]) -> bool:

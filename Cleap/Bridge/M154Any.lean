@@ -109,11 +109,12 @@ structure Excluded (input : Inp Γ) (e : Tm Γ a) (n : Nat) (gs : List Con) : Pr
   rows : ∃ e', plain e Sum.var = some e' ∧ system (SumFibre.numIx (Inp.env input)) 0 e' = (n, gs)
   no : ¬ Yes (Inp.env input) e .any
 
-/-- The rows are the query's own, and the derivation is replayed on them. -/
-def excludes (ns : Nums Γ) (e : Tm Γ a) (n : Nat) (gs : List Con) (D : Derivation) : Bool := decide (anyRows ns e = some (n, gs)) && (M23Round.check n gs D).isNone
+/-- The rows are the query's own, and the derivation is replayed on them. `m` is the requested value that the evidence names: there must be none, as the message would speak of it. -/
+def excludes (ns : Nums Γ) (e : Tm Γ a) (n : Nat) (gs : List Con) (m : Option Nat) (D : Derivation) : Bool :=
+  m.isNone && (decide (anyRows ns e = some (n, gs)) && (M23Round.check n gs D).isNone)
 
-theorem excludes_sound {n : Nat} {gs : List Con} {D : Derivation} (h : Reading input (.any : Ask a) ns none) (hs : excludes ns e n gs D = true) : Excluded input e n gs := by
-  obtain ⟨hr, hd⟩ := Bool.and_eq_true_iff.mp hs
+theorem excludes_sound {n : Nat} {gs : List Con} {m : Option Nat} {D : Derivation} (h : Reading input (.any : Ask a) ns none) (hs : excludes ns e n gs m D = true) : Excluded input e n gs := by
+  obtain ⟨hr, hd⟩ := Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp hs).2
   obtain ⟨e', he, hs⟩ := Option.map_eq_some_iff.mp (of_decide_eq_true hr)
   rw [← numIx_eq h.inputs] at hs
   refine ⟨⟨e', he, hs⟩, fun ⟨v, hv, hy⟩ => ?_⟩
@@ -134,9 +135,9 @@ def claim (t : Target) (k : Known) (found : NegFind.Direct) : MetaM Claim := do
   | .yes _ us r =>
     let args := #[toExpr us, mkRawNatLit r]
     claim ``shows_sound (← mkAppM ``shows (#[k.nums, t.body] ++ args)) (← mkAppM ``Shown (#[t.input, t.body] ++ args))
-  | .no names gs _ D =>
+  | .no names gs m D =>
     let args := #[mkRawNatLit names.length, toExpr gs]
-    claim ``excludes_sound (← mkAppM ``excludes (#[k.nums, t.body] ++ args.push (toExpr D))) (← mkAppM ``Excluded (#[t.input, t.body] ++ args))
+    claim ``excludes_sound (← mkAppM ``excludes (#[k.nums, t.body] ++ args ++ #[toExpr m, toExpr D])) (← mkAppM ``Excluded (#[t.input, t.body] ++ args))
 
 /-- The names of all the private unknowns that a definition binds before its result, outermost first. As `GraphGen.leadingUnknowns`, but named sums and guards may stand between them. -/
 def unknowns : Expr → List Name
