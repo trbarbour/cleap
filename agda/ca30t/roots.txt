@@ -1,0 +1,3 @@
+clients/CA30T/Switch.agda
+clients/CA30T/Exact.agda
+clients/CA30T/Controls.agda
