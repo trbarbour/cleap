@@ -117,7 +117,8 @@ def times(runs: Runs) -> None:
         some = {k: x for k, x in by.items() if group(k) == g}
         for o in ORDERS:
             print(f"  {g:9} {o:7} {len(some):3}: {dict(Counter(x[o][0]['verdict'] for x in some.values()).most_common())}; ms: {spread([median(r['us'] for r in x[o]) / 1000 for x in some.values()])}")
-    replies = differ = 0
+    replies = differ = slower = faster = 0
+    most = 0.0
     for k, x in by.items():
         for o in ORDERS:
             if len({r["text"] for r in x[o]}) > 1:
@@ -131,9 +132,14 @@ def times(runs: Runs) -> None:
                 differ += replied
                 print(f"  {'DIFFERENT' if replied else 'changed'}: {k}: now {now['verdict']} ({now['beats']}), {o} {other['verdict']} ({other['beats']})")
             d = (median(r["us"] for r in x[o]) - median(r["us"] for r in x["now"])) / 1000
+            work = median(r["beats"] for r in x[o]) - median(r["beats"] for r in x["now"])
+            most = max(most, abs(work))
+            faster += d < -100
+            slower += d > 100
             if d > 100:
-                print(f"  slower: {k}, {o}: {d:.0f} ms more than {median(r['us'] for r in x['now']) / 1000:.0f}")
+                print(f"  slower: {k}, {o}: {d:.0f} ms more than {median(r['us'] for r in x['now']) / 1000:.0f}, {work:+.0f} thousand heartbeats of {now['beats']}")
     print(f"  {replies} requests have a reply today, and in the other orders {differ} of {2 * replies} texts differ from it")
+    print(f"  {slower} medians are more than 100 ms higher than today's and {faster} more than 100 ms lower; the medians of the heartbeats differ by at most {most:.0f} thousand")
 
 
 def edges(runs: Runs) -> None:

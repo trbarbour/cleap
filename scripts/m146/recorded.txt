@@ -1,0 +1,240 @@
+== the parts in today's order
+  sample, 77 requests, 77 settled, 14 stopped in the record, up to 29 names
+    ask     ms: median 2.2, 95% 2.8, most 4.6; thousands of heartbeats: median 11.0, 95% 12.0, most 12.0
+    settle  ms: median 2.3, 95% 3.4, most 5.2; thousands of heartbeats: median 13.0, 95% 14.0, most 14.0
+    record  ms: median 2629.4, 95% 20205.1, most 29737.3; thousands of heartbeats: median 22519.0, 95% 200000.0, most 216528.0
+    names   ms: median 0.4, 95% 1.0, most 1.1; thousands of heartbeats: median 0.0, 95% 0.0, most 0.0
+    render  ms: median 0.4, 95% 1.2, most 2.9; thousands of heartbeats: median 0.0, 95% 1.0, most 2.0
+  hard, 16 requests, 16 settled, 0 stopped in the record, up to 3 names
+    ask     ms: median 1.9, 95% 36.7, most 383.5; thousands of heartbeats: median 11.0, 95% 500.0, most 4846.0
+    settle  ms: median 2.0, 95% 2.5, most 3.9; thousands of heartbeats: median 13.0, 95% 15.0, most 15.0
+    record  ms: median 648.8, 95% 1022.2, most 1333.4; thousands of heartbeats: median 5330.0, 95% 8272.0, most 10425.0
+    names   ms: median 0.3, 95% 0.6, most 1.8; thousands of heartbeats: median 0.0, 95% 0.0, most 0.0
+    render  ms: median 0.2, 95% 0.8, most 1.3; thousands of heartbeats: median 0.0, 95% 0.0, most 1.0
+  places, 299 requests, 284 settled, 0 stopped in the record, up to 7 names
+    ask     ms: median 2.4, 95% 6.0, most 25.8; thousands of heartbeats: median 19.0, 95% 39.0, most 160.0
+    settle  ms: median 2.1, 95% 3.1, most 11.0; thousands of heartbeats: median 15.0, 95% 15.0, most 16.0
+    record  ms: median 163.5, 95% 4012.5, most 21753.2; thousands of heartbeats: median 1024.0, 95% 29948.0, most 154271.0
+    names   ms: median 0.4, 95% 0.8, most 3.6; thousands of heartbeats: median 0.0, 95% 0.0, most 1.0
+    render  ms: median 0.2, 95% 0.7, most 2.7; thousands of heartbeats: median 0.0, 95% 0.0, most 1.0
+  weeks 1, 26 requests, 26 settled, 0 stopped in the record, up to 23 names
+    ask     ms: median 2.1, 95% 3.0, most 3.7; thousands of heartbeats: median 11.0, 95% 11.0, most 11.0
+    settle  ms: median 3.6, 95% 4.1, most 5.8; thousands of heartbeats: median 21.0, 95% 21.0, most 22.0
+    record  ms: median 2726.6, 95% 7732.9, most 9418.9; thousands of heartbeats: median 17324.5, 95% 58351.0, most 59928.0
+    names   ms: median 1.1, 95% 2.0, most 2.6; thousands of heartbeats: median 1.0, 95% 1.0, most 2.0
+    render  ms: median 0.5, 95% 1.1, most 1.5; thousands of heartbeats: median 0.0, 95% 1.0, most 1.0
+  weeks 4, 26 requests, 26 settled, 12 stopped in the record, up to 23 names
+    ask     ms: median 2.4, 95% 2.8, most 3.6; thousands of heartbeats: median 11.0, 95% 11.0, most 11.0
+    settle  ms: median 3.7, 95% 4.3, most 6.2; thousands of heartbeats: median 21.0, 95% 21.0, most 21.0
+    record  ms: median 9632.7, 95% 27191.1, most 28541.7; thousands of heartbeats: median 56109.5, 95% 200000.0, most 200000.0
+    names   ms: median 1.1, 95% 1.8, most 1.9; thousands of heartbeats: median 1.0, 95% 1.0, most 1.0
+    render  ms: median 0.2, 95% 0.6, most 0.7; thousands of heartbeats: median 0.0, 95% 0.0, most 1.0
+  weeks 60, 26 requests, 26 settled, 8 stopped in the record, up to 23 names
+    ask     ms: median 2.5, 95% 3.5, most 4.0; thousands of heartbeats: median 11.0, 95% 11.0, most 11.0
+    settle  ms: median 3.3, 95% 4.4, most 4.6; thousands of heartbeats: median 21.0, 95% 21.0, most 21.0
+    record  ms: median 8976.7, 95% 23133.1, most 27633.4; thousands of heartbeats: median 70115.5, 95% 200000.0, most 200000.0
+    names   ms: median 1.3, 95% 1.9, most 2.2; thousands of heartbeats: median 1.0, 95% 1.0, most 1.0
+    render  ms: median 0.3, 95% 0.6, most 0.6; thousands of heartbeats: median 0.0, 95% 0.0, most 0.0
+
+== the commands at Lean's usual limit
+  sample    now      77: {'no': 29, 'open': 17, 'yes': 16, 'limit at whnf': 15}; ms: median 3028.4, 95% 22565.9, most 31237.9
+  sample    record   77: {'no': 29, 'open': 18, 'yes': 16, 'limit at whnf': 14}; ms: median 3003.4, 95% 22413.9, most 32179.9
+  sample    settle   77: {'no': 29, 'open': 18, 'yes': 16, 'limit at whnf': 14}; ms: median 3076.4, 95% 22468.0, most 30994.3
+  hard      now      20: {'no': 8, 'open': 4, 'yes': 4, 'depth': 4}; ms: median 665.4, 95% 1137.9, most 1786.1
+  hard      record   20: {'no': 8, 'open': 4, 'yes': 4, 'depth': 4}; ms: median 656.4, 95% 1137.2, most 1790.6
+  hard      settle   20: {'no': 8, 'open': 4, 'yes': 4, 'depth': 4}; ms: median 665.9, 95% 1137.8, most 1732.5
+  places    now     333: {'no': 155, 'yes': 99, 'open': 45, 'error': 34}; ms: median 150.6, 95% 4047.7, most 27324.8
+  places    record  333: {'no': 155, 'yes': 99, 'open': 45, 'error': 34}; ms: median 151.1, 95% 3686.7, most 29060.6
+  places    settle  333: {'no': 155, 'yes': 99, 'open': 45, 'error': 34}; ms: median 154.5, 95% 3986.0, most 23272.0
+  weeks 1   now      26: {'yes': 18, 'no': 8}; ms: median 2496.7, 95% 7611.8, most 8733.8
+  weeks 1   record   26: {'yes': 18, 'no': 8}; ms: median 2580.3, 95% 6387.4, most 8888.7
+  weeks 1   settle   26: {'yes': 18, 'no': 8}; ms: median 2845.7, 95% 6440.8, most 6885.2
+  weeks 4   now      26: {'yes': 13, 'limit at whnf': 12, 'no': 1}; ms: median 10633.3, 95% 27777.5, most 30591.6
+  weeks 4   record   26: {'yes': 13, 'limit at whnf': 12, 'no': 1}; ms: median 10165.1, 95% 32257.8, most 33889.4
+  weeks 4   settle   26: {'yes': 13, 'limit at whnf': 12, 'no': 1}; ms: median 10716.0, 95% 34261.8, most 35414.5
+  weeks 60  now      26: {'yes': 18, 'limit at whnf': 8}; ms: median 9625.4, 95% 22350.6, most 30705.1
+  weeks 60  record   26: {'yes': 18, 'limit at whnf': 8}; ms: median 10242.8, 95% 22753.1, most 31283.2
+  weeks 60  settle   26: {'yes': 18, 'limit at whnf': 8}; ms: median 9440.4, 95% 23289.1, most 28552.7
+  slower: sample|twos:10^77, record: 368 ms more than 719, -1 thousand heartbeats of 6280
+  slower: sample|twos:10^308, settle: 253 ms more than 687, +1 thousand heartbeats of 6285
+  slower: sample|twos:100001, record: 103 ms more than 738, +1 thousand heartbeats of 5441
+  slower: sample|strip:809, settle: 129 ms more than 3028, +1 thousand heartbeats of 22549
+  slower: sample|strip:907, record: 459 ms more than 3166, +4 thousand heartbeats of 22544
+  slower: sample|purse:1, record: 958 ms more than 15311, +7 thousand heartbeats of 115129
+  slower: sample|purse:4, record: 1764 ms more than 6414, +0 thousand heartbeats of 49039
+  slower: sample|purse:6, settle: 111 ms more than 6171, -3 thousand heartbeats of 50590
+  slower: sample|thick:0, record: 213 ms more than 21680, +0 thousand heartbeats of 200000
+  slower: sample|thick:3, settle: 421 ms more than 22245, +0 thousand heartbeats of 200000
+  slower: sample|thick:4, record: 552 ms more than 20905, +0 thousand heartbeats of 200000
+  slower: sample|thick:4, settle: 717 ms more than 20905, +0 thousand heartbeats of 200000
+  slower: sample|thick:5, record: 558 ms more than 22178, +0 thousand heartbeats of 200000
+  slower: sample|thick:8, record: 142 ms more than 22515, +0 thousand heartbeats of 200000
+  slower: sample|thick:8, settle: 854 ms more than 22515, +0 thousand heartbeats of 200000
+  slower: sample|thick:10, settle: 2321 ms more than 24045, +0 thousand heartbeats of 200000
+  changed: sample|digits:9: now limit at whnf (216552), record open (216522)
+  slower: sample|digits:9, record: 942 ms more than 31238, -30 thousand heartbeats of 216552
+  changed: sample|digits:9: now limit at whnf (216552), settle open (216585)
+  slower: sample|digits:11, settle: 586 ms more than 17247, +1 thousand heartbeats of 123714
+  slower: sample|digits:19, record: 144 ms more than 816, +0 thousand heartbeats of 6576
+  slower: sample|digits:22, record: 595 ms more than 21459, +0 thousand heartbeats of 200000
+  slower: sample|digits:22, settle: 558 ms more than 21459, +0 thousand heartbeats of 200000
+  slower: sample|crowd:2, record: 302 ms more than 20344, +0 thousand heartbeats of 200000
+  slower: sample|crowd:2, settle: 163 ms more than 20344, +0 thousand heartbeats of 200000
+  slower: places|89 round3 (Request.any round3.input), settle: 321 ms more than 5974, -1 thousand heartbeats of 44210
+  slower: places|162 round3 (Request.any round3.input), settle: 429 ms more than 7113, -1 thousand heartbeats of 44212
+  slower: places|165 halves (Request.any halves.input), record: 1030 ms more than 10296, +3 thousand heartbeats of 74743
+  slower: places|165 halves (Request.any halves.input), settle: 1035 ms more than 10296, +14 thousand heartbeats of 74743
+  slower: places|633 M11Client.odd (Request.any M11Client.odd.input), settle: 109 ms more than 2893, +1 thousand heartbeats of 20684
+  slower: places|747 round3 (Request.any round3.input), record: 229 ms more than 6341, +0 thousand heartbeats of 44219
+  slower: places|747 round3 (Request.any round3.input), settle: 231 ms more than 6341, +1 thousand heartbeats of 44219
+  slower: places|748 pinned (Request.value pinned.input (.ofNat 1)), record: 428 ms more than 7699, +3 thousand heartbeats of 52755
+  slower: places|748 pinned (Request.value pinned.input (.ofNat 1)), settle: 408 ms more than 7699, +3 thousand heartbeats of 52755
+  slower: places|749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩)), record: 289 ms more than 7363, -6 thousand heartbeats of 52628
+  slower: places|749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩)), settle: 785 ms more than 7363, +0 thousand heartbeats of 52628
+  slower: places|111 later (Request.any (later.input 1)), settle: 217 ms more than 1514, +0 thousand heartbeats of 9348
+  slower: places|145 crowded (Request.value (crowded.input 30) (.ofNat 1)), settle: 190 ms more than 1550, +2 thousand heartbeats of 10150
+  slower: places|147 crowded (Request.any (crowded.input 30)), record: 225 ms more than 1429, +0 thousand heartbeats of 10720
+  slower: places|147 crowded (Request.any (crowded.input 30)), settle: 244 ms more than 1429, +0 thousand heartbeats of 10720
+  slower: places|149 gap (Request.any gap.input), settle: 641 ms more than 4564, -1 thousand heartbeats of 27460
+  slower: places|182 pinned (Request.value pinned.input (.ofNat 1)), record: 1303 ms more than 8666, -4 thousand heartbeats of 52753
+  slower: places|182 pinned (Request.value pinned.input (.ofNat 1)), settle: 239 ms more than 8666, -6 thousand heartbeats of 52753
+  slower: places|188 pinnedBy (Request.value (pinnedBy.input 1) (.ofNat 1)), settle: 379 ms more than 8067, -2 thousand heartbeats of 52882
+  slower: places|250 priced (Request.value (priced.input 2 3) (.ofNat 3)), record: 1736 ms more than 27325, +3 thousand heartbeats of 154325
+  slower: places|582 sides (Request.any (sides.input 3 2)), settle: 246 ms more than 1302, +0 thousand heartbeats of 9626
+  slower: places|585 unreadSide (Request.any (unreadSide.input 3 2)), record: 120 ms more than 284, +0 thousand heartbeats of 1936
+  slower: places|585 unreadSide (Request.any (unreadSide.input 3 2)), settle: 105 ms more than 284, +0 thousand heartbeats of 1936
+  slower: places|588 M7Client.parity (Request.any (M7Client.parity.input 0)), record: 292 ms more than 989, +0 thousand heartbeats of 7183
+  slower: places|588 M7Client.parity (Request.any (M7Client.parity.input 0)), settle: 182 ms more than 989, +0 thousand heartbeats of 7183
+  slower: places|592 tail (Request.any tail.input), record: 175 ms more than 1276, -1 thousand heartbeats of 9415
+  slower: places|600 sides (Request.value (sides.input 3 2) (.ofNat 1)), record: 103 ms more than 1463, +0 thousand heartbeats of 9832
+  slower: places|600 sides (Request.value (sides.input 3 2) (.ofNat 1)), settle: 323 ms more than 1463, +0 thousand heartbeats of 9832
+  slower: places|603 M7Client.climb (Request.value (M7Client.climb.input 0) (.ofNat 3)), record: 213 ms more than 904, +1 thousand heartbeats of 6309
+  slower: weeks 1|adaWeek+1, record: 143 ms more than 1914, +1 thousand heartbeats of 15487
+  slower: weeks 1|benWeek+1, settle: 129 ms more than 2116, +1 thousand heartbeats of 17360
+  slower: weeks 1|adaFri-1, record: 1469 ms more than 7117, +7 thousand heartbeats of 59955
+  slower: weeks 1|benMon-1, settle: 494 ms more than 2229, +1 thousand heartbeats of 17353
+  slower: weeks 1|benTue-1, settle: 200 ms more than 2601, +4 thousand heartbeats of 19637
+  slower: weeks 1|benThu-1, record: 2428 ms more than 6461, +3 thousand heartbeats of 56833
+  slower: weeks 1|benFri+1, record: 898 ms more than 2065, +2 thousand heartbeats of 15670
+  slower: weeks 4|base, record: 134 ms more than 6945, +4 thousand heartbeats of 52391
+  slower: weeks 4|need+1, settle: 939 ms more than 6392, +5 thousand heartbeats of 59683
+  slower: weeks 4|adaWeek+1, record: 2223 ms more than 7249, +4 thousand heartbeats of 51713
+  slower: weeks 4|adaWeek+1, settle: 352 ms more than 7249, +11 thousand heartbeats of 51713
+  slower: weeks 4|benWeek+1, record: 1041 ms more than 7832, -5 thousand heartbeats of 52410
+  slower: weeks 4|benWeek+1, settle: 1661 ms more than 7832, -4 thousand heartbeats of 52410
+  slower: weeks 4|adaTue+1, record: 117 ms more than 7483, -4 thousand heartbeats of 52369
+  slower: weeks 4|adaTue+1, settle: 1183 ms more than 7483, -5 thousand heartbeats of 52369
+  slower: weeks 4|adaThu-1, record: 4643 ms more than 23400, +0 thousand heartbeats of 200000
+  slower: weeks 4|adaThu-1, settle: 10861 ms more than 23400, +0 thousand heartbeats of 200000
+  slower: weeks 4|adaFri-1, settle: 7345 ms more than 27767, +0 thousand heartbeats of 200000
+  slower: weeks 4|benMon-1, record: 654 ms more than 7136, +3 thousand heartbeats of 43332
+  slower: weeks 4|benWed-1, record: 3663 ms more than 24910, +0 thousand heartbeats of 200000
+  slower: weeks 4|benFri+1, record: 1617 ms more than 7416, +0 thousand heartbeats of 52613
+  slower: weeks 60|base, record: 892 ms more than 10701, +2 thousand heartbeats of 70001
+  slower: weeks 60|base, settle: 403 ms more than 10701, +2 thousand heartbeats of 70001
+  slower: weeks 60|need+1, record: 578 ms more than 30705, +0 thousand heartbeats of 200000
+  slower: weeks 60|adaWeek+1, record: 1419 ms more than 9045, +2 thousand heartbeats of 67501
+  slower: weeks 60|adaWeek+1, settle: 384 ms more than 9045, +2 thousand heartbeats of 67501
+  slower: weeks 60|benWeek+1, record: 1343 ms more than 9171, +0 thousand heartbeats of 70232
+  slower: weeks 60|benWeek+1, settle: 411 ms more than 9171, -1 thousand heartbeats of 70232
+  slower: weeks 60|adaThu-1, settle: 2259 ms more than 21066, +0 thousand heartbeats of 200000
+  slower: weeks 60|adaFri-1, record: 552 ms more than 21028, +0 thousand heartbeats of 200000
+  slower: weeks 60|benTue-1, record: 978 ms more than 9900, +0 thousand heartbeats of 76597
+  slower: weeks 60|benThu-1, record: 444 ms more than 21114, +0 thousand heartbeats of 200000
+  slower: weeks 60|benThu-1, settle: 601 ms more than 21114, +0 thousand heartbeats of 200000
+  slower: weeks 60|benFri+1, record: 513 ms more than 8956, +11 thousand heartbeats of 70055
+  slower: weeks 60|benFri+1, settle: 293 ms more than 8956, +14 thousand heartbeats of 70055
+  slower: weeks 1|need-1, record: 516 ms more than 1929, -1 thousand heartbeats of 13343
+  slower: weeks 1|adaMon-1, settle: 775 ms more than 1936, +1 thousand heartbeats of 15543
+  slower: weeks 1|adaTue-1, settle: 770 ms more than 2175, -1 thousand heartbeats of 15578
+  slower: weeks 1|adaWed+1, record: 312 ms more than 2565, +4 thousand heartbeats of 20480
+  slower: weeks 1|adaWed+1, settle: 226 ms more than 2565, +3 thousand heartbeats of 20480
+  slower: weeks 1|adaFri+1, settle: 894 ms more than 2301, -1 thousand heartbeats of 17360
+  slower: weeks 1|benTue+1, record: 483 ms more than 2630, +0 thousand heartbeats of 17359
+  slower: weeks 1|benTue+1, settle: 652 ms more than 2630, +1 thousand heartbeats of 17359
+  slower: weeks 1|benWed+1, record: 510 ms more than 2459, +3 thousand heartbeats of 17354
+  slower: weeks 1|benThu+1, record: 134 ms more than 2216, +2 thousand heartbeats of 16875
+  slower: weeks 1|benThu+1, settle: 675 ms more than 2216, +4 thousand heartbeats of 16875
+  slower: weeks 4|adaWeek-1, record: 2945 ms more than 26404, +0 thousand heartbeats of 200000
+  slower: weeks 4|benWeek-1, record: 6647 ms more than 27243, +0 thousand heartbeats of 200000
+  slower: weeks 4|adaTue-1, record: 136 ms more than 6241, +8 thousand heartbeats of 42068
+  slower: weeks 4|adaTue-1, settle: 276 ms more than 6241, +3 thousand heartbeats of 42068
+  slower: weeks 4|adaThu+1, record: 7642 ms more than 25865, +0 thousand heartbeats of 200000
+  slower: weeks 4|benMon+1, record: 4985 ms more than 25307, +0 thousand heartbeats of 200000
+  slower: weeks 4|benWed+1, settle: 1615 ms more than 10325, +6 thousand heartbeats of 52353
+  slower: weeks 4|benThu+1, record: 8158 ms more than 24100, +0 thousand heartbeats of 200000
+  slower: weeks 4|benThu+1, settle: 11315 ms more than 24100, +0 thousand heartbeats of 200000
+  slower: weeks 4|benTue=0, record: 858 ms more than 23468, +0 thousand heartbeats of 200000
+  slower: weeks 4|benTue=0, settle: 1707 ms more than 23468, +0 thousand heartbeats of 200000
+  slower: weeks 60|benWeek-1, record: 5394 ms more than 22351, +0 thousand heartbeats of 200000
+  slower: weeks 60|adaMon-1, settle: 617 ms more than 4365, +7 thousand heartbeats of 32368
+  slower: weeks 60|adaTue-1, record: 261 ms more than 7984, +1 thousand heartbeats of 62513
+  slower: weeks 60|adaTue-1, settle: 573 ms more than 7984, +2 thousand heartbeats of 62513
+  slower: weeks 60|adaWed+1, record: 232 ms more than 10502, +0 thousand heartbeats of 80973
+  slower: weeks 60|adaWed+1, settle: 125 ms more than 10502, +1 thousand heartbeats of 80973
+  slower: weeks 60|adaThu+1, record: 144 ms more than 9879, -1 thousand heartbeats of 78767
+  slower: weeks 60|adaThu+1, settle: 242 ms more than 9879, -3 thousand heartbeats of 78767
+  slower: weeks 60|benThu+1, record: 124 ms more than 8945, -5 thousand heartbeats of 70834
+  slower: weeks 60|benThu+1, settle: 167 ms more than 8945, -1 thousand heartbeats of 70834
+  slower: weeks 60|benTue=0, record: 501 ms more than 21663, +0 thousand heartbeats of 200000
+  slower: weeks 60|benTue=0, settle: 161 ms more than 21663, +0 thousand heartbeats of 200000
+  435 requests have a reply today, and in the other orders 0 of 870 texts differ from it
+  121 medians are more than 100 ms higher than today's and 137 more than 100 ms lower; the medians of the heartbeats differ by at most 40 thousand
+
+== at the edge: the least limits, and what each order says there
+  sample|digits:9: now 216553, record 151104, settle 151104
+     151103: now limit at whnf (216553); record limit at whnf (151103); settle limit at whnf (151103)
+     151104: now limit at whnf (216553); record open (216553); settle open (216553)
+     151105: now limit at whnf (216553); record open (216553); settle open (216553)
+     216552: now limit at whnf (216553); record open (216553); settle open (216553)
+     216553: now open (216553); record open (216553); settle open (216553)
+     216554: now open (216553); record open (216553); settle open (216553)
+  sample|twos:10^5: now 5443, record 3836, settle 3836
+       3835: now limit at whnf (3835); record limit at isDefEq (3835); settle limit at isDefEq (3835)
+       3836: now limit at whnf (5442); record no (5443); settle no (5443)
+       3837: now limit at whnf (5442); record no (5443); settle no (5443)
+       5442: now limit at whnf (5442); record no (5443); settle no (5443)
+       5443: now no (5443); record no (5443); settle no (5443)
+       5444: now no (5443); record no (5443); settle no (5443)
+  sample|twos:10^308: now 6284, record 4018, settle 4018
+       4017: now limit at whnf (6284); record limit at whnf (4017); settle limit at whnf (4017)
+       4018: now limit at whnf (6284); record no (6286); settle no (6286)
+       4019: now limit at whnf (6284); record no (6286); settle no (6286)
+       6283: now limit at whnf (6284); record no (6286); settle no (6286)
+       6284: now no (6286); record no (6286); settle no (6286)
+       6285: now no (6286); record no (6286); settle no (6286)
+  sample|strip:5: now 22546, record 15990, settle 15990
+      15989: now limit at whnf (22545); record limit at whnf (15989); settle limit at whnf (15989)
+      15990: now limit at whnf (22545); record open (22546); settle open (22546)
+      15991: now limit at whnf (22545); record open (22546); settle open (22546)
+      22545: now limit at whnf (22545); record open (22546); settle open (22546)
+      22546: now open (22546); record open (22546); settle open (22546)
+      22547: now open (22546); record open (22546); settle open (22546)
+  sample|digits:0: now 925, record 622, settle 622
+        621: now limit at whnf (621); record limit at isDefEq (621); settle limit at isDefEq (621)
+        622: now limit at whnf (925); record yes (925); settle yes (925)
+        623: now limit at whnf (925); record yes (925); settle yes (925)
+        924: now limit at whnf (925); record yes (925); settle yes (925)
+        925: now yes (925); record yes (925); settle yes (925)
+        926: now yes (925); record yes (925); settle yes (925)
+  sample|digits:14: now 148578, record 103676, settle 103676
+     103675: now limit at whnf (103675); record limit at isDefEq (103675); settle limit at isDefEq (103675)
+     103676: now limit at whnf (148577); record open (148578); settle open (148578)
+     103677: now limit at whnf (148577); record open (148578); settle open (148578)
+     148577: now limit at whnf (148577); record open (148578); settle open (148578)
+     148578: now open (148578); record open (148578); settle open (148578)
+     148579: now open (148578); record open (148578); settle open (148578)
+  sample|purse:0: now 34742, record 23347, settle 23347
+      23346: now limit at whnf (23346); record limit at whnf (23346); settle limit at whnf (23346)
+      23347: now limit at whnf (34741); record yes (34742); settle yes (34742)
+      23348: now limit at whnf (34741); record yes (34742); settle yes (34742)
+      34741: now limit at whnf (34741); record yes (34742); settle yes (34742)
+      34742: now yes (34742); record yes (34742); settle yes (34742)
+      34743: now yes (34742); record yes (34742); settle yes (34742)
+  sample|circle:0: now 7111, record 4628, settle 4628
+       4627: now limit at whnf (7110); record limit at whnf (4627); settle limit at whnf (4627)
+       4628: now limit at whnf (7110); record yes (7111); settle yes (7111)
+       4629: now limit at whnf (7110); record yes (7111); settle yes (7111)
+       7110: now limit at whnf (7110); record yes (7111); settle yes (7111)
+       7111: now yes (7111); record yes (7111); settle yes (7111)
+       7112: now yes (7111); record yes (7111); settle yes (7111)
