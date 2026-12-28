@@ -5,9 +5,9 @@ import Cleap.Bridge.M166Guards
 import Cleap.Bridge.M98Client
 
 /-!
-# Cleap.Tests.M166Tests: rows made from the guards without their zeros, against today's rows and today's command (step M166)
+# Cleap.Tests.M166Tests: rows made from the guards without their zeros, against `system`'s rows and the command's former check (step M166)
 
-doc/TASK-LEAN-AFTER-1258.md M166; doc/reports/REPORT-M166.md. `gather_eq`, `thinRows_eq` and `checkGuardRows_eq` prove for every guard, body and piece of evidence what is shown here for some. Everything runs under Lean's usual limits unless an option says otherwise. Lines and positions are counted from 0.
+doc/TASK-LEAN-AFTER-1258.md M166; doc/reports/REPORT-M166.md. `gather_eq`, `thinRows_eq` and `checkGuardRows_eq` prove for every guard, body and piece of evidence what is shown here for some. `#logic_neg_confirm` has this check since step M166A, and `#m159_before` has the one from before. In the words of this step "today" is the time before. Everything runs under Lean's usual limits unless an option says otherwise. Lines and positions are counted from 0.
 -/
 
 open Cleap.Source (Val)
@@ -20,7 +20,7 @@ open Cleap.Bridge.M121Client Cleap.Bridge.M13Client Cleap.Bridge.M98Client
 open Cleap.Bridge.M121Long (baked)
 open Cleap.Bridge.LeastPoint (Con coefs system)
 open Cleap.Bridge.M150Sparse (pack packRow)
-open Cleap.Bridge.M166Guards
+open Cleap.Bridge.M166Rows
 open Lean Meta Elab Command
 
 namespace Cleap.Tests.M166Tests
@@ -129,7 +129,7 @@ def left (cmd : Name) (mk : Ident → CommandElabM Syntax) (query : Name) : Comm
   set s
   return out
 
-/-- Runs today's command, this step's, and this step's without the rule, with this answer and evidence, and shows what they all say. -/
+/-- Runs today's command, this step's, this step's without the rule, and the command as it was before step M166A, with this answer and evidence, and shows what they all say. -/
 def same (query : Name) (ans : Term) (w? : Option Term) : CommandElabM String := do
   let s ← get
   let one ← left `«#logic_neg_confirm» (fun t => match w? with
@@ -141,7 +141,10 @@ def same (query : Name) (ans : Term) (w? : Option Term) : CommandElabM String :=
   let three ← left `«#m166_always» (fun t => match w? with
     | some w => `(#m166_always $ans by $w as $t) | none => `(#m166_always $ans as $t)) query
   set s
-  unless one == two && one == three do throwError "not the same:\n{one.1}\n{two.1}\n{three.1}"
+  let four ← left `«#m159_before» (fun t => match w? with
+    | some w => `(#m159_before $ans by $w as $t) | none => `(#m159_before $ans as $t)) query
+  set s
+  unless one == two && one == three && one == four do throwError "not the same:\n{one.1}\n{two.1}\n{three.1}\n{four.1}"
   unless one.2.2.2 do throwError "something is left behind"
   return if one.2.1.isSome then s!"accepted, by {one.2.2.1}" else (one.1.splitOn "\n").head!
 
@@ -266,13 +269,13 @@ set_option maxHeartbeats 100 in
 
 /-! ## Axioms -/
 
-/-- info: 'Cleap.Bridge.M166Guards.confirmRows_eq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M166Rows.confirmRows_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms confirmRows_eq
-/-- info: 'Cleap.Bridge.M166Guards.confirmRowsAny_eq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M166Rows.confirmRowsAny_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms confirmRowsAny_eq
-/-- info: 'Cleap.Bridge.M166Guards.thinRows_eq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M166Rows.thinRows_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms thinRows_eq
 

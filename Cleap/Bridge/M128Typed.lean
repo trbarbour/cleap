@@ -22,7 +22,7 @@ at 0 when a task begins, so the check is a task. `Lean.addDecl` gets the same wi
 def checkFresh (env : Environment) (beats depth : USize) (decl : Declaration) (cancelTk? : Option IO.CancelToken) : Except Kernel.Exception Environment :=
   (Task.spawn fun _ => env.addDeclCore beats depth decl cancelTk?).get
 
-/-- The route of the command until step M128A: Lean's `mkAuxLemma`, which turns the kernel's answer into an error's text. -/
+/-- The route of the command until step M128A: Lean's `mkAuxLemma`, which turns the kernel's answer into an error's text. The statement is the one that the command asked the kernel until step M166A. -/
 def byLean (r : Asked) (w : Expr) : MetaM Expr := do
   return mkConst (← mkAuxLemma [] (← mkEq (← r.at_ ``M19Cert.confirm ``M19Cert.confirmAny w) (mkConst ``Bool.true)) (← mkEqRefl (mkConst ``Bool.true)))
 

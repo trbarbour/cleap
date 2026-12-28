@@ -17,7 +17,7 @@ open Lean Meta Elab Command
 open Cleap.Bridge
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M23Round M121Measure
-open Cleap.Bridge.M159Confirm (written Part Check runWith packedCheck pickedCheck)
+open Cleap.Bridge.M159Confirm (written Part Check runWith packedCheck pickedCheck plainCheck)
 open Cleap.Source (Ty Ctx)
 
 namespace M159Runs
@@ -149,7 +149,7 @@ def parts (check : Check) (ans by_ : Term) : CommandElabM (List (String × Nat))
     before := now
   return out
 
-def ways : List (String × String × Check) := [("today", "#logic_neg_confirm", M19Confirm.checked), ("packed", "#m159_confirm", packedCheck), ("picked", "#m159_picked", pickedCheck)]
+def ways : List (String × String × Check) := [("today", "#m159_before", plainCheck), ("packed", "#m159_confirm", packedCheck), ("picked", "#m159_picked", pickedCheck)]
 /-- Another order for each run. -/
 def turned {α : Type} (xs : List α) (k : Nat) : List α := let k := k % max 1 xs.length; xs.drop k ++ xs.take k
 def text (cmd : String) (D : Derivation) : String := s!"{cmd} asked.ans by {evidence D} as t"
@@ -173,7 +173,7 @@ def compare (h : IO.FS.Handle) (x : Asked) (what : String) (D : Derivation) (goo
 
 /-- The evidence as the commands see it. -/
 def made (x : Asked) : CommandElabM Expr := do
-  let stx ← parse (text "#logic_neg_confirm" x.D)
+  let stx ← parse (text "#m159_before" x.D)
   liftTermElabM do instantiateMVars (← Term.withSynthesize <| Term.elabTermEnsuringType stx[2][1] (mkConst ``M19Cert.Evidence))
 
 /-- Whether Lean cut a long list into parts bound by `let`. -/
@@ -192,9 +192,9 @@ def measure (h : IO.FS.Handle) (x : Asked) (short : Bool) : CommandElabM Unit :=
   compare h x "whole" x.D true 3
   for run in [0:3] do
     unless short do
-      let (_, us) ← timed (parse (text "#logic_neg_confirm" x.D))
+      let (_, us) ← timed (parse (text "#m159_before" x.D))
       put h x "parse" run us
-    let stx ← parse (text "#logic_neg_confirm" x.D)
+    let stx ← parse (text "#m159_before" x.D)
     for (way, _, how) in turned ways run do
       for (part, us) in ← parts how ⟨stx[1]⟩ ⟨stx[2][1]⟩ do
         if !short || part == "check" then put h x s!"{part} {way}" run us
@@ -257,7 +257,7 @@ elab "measured" : command => do
     let name ← env "M159_NAME"
     for x in xs do if x.name == name then
       declare x
-      let cmd := ((ways.find? (·.1 == mode)).map (·.2.1)).getD "#logic_neg_confirm"
+      let cmd := ((ways.find? (·.1 == mode)).map (·.2.1)).getD "#m159_before"
       let stx ← parse (text cmd x.D)
       unless mode == "load" do
         unless (← command cmd stx).1.statement.isSome do throwError "{x.name}: refused"
