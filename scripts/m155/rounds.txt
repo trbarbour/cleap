@@ -1,0 +1,148 @@
+twos:10^38: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: nothing new; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 1
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^38+1: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: ANSWER by contradiction; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 1
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^39: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: nothing new; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^39+1: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: ANSWER by contradiction; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^40: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: nothing new; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^40+1: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: ANSWER by contradiction; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^60: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: nothing new; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^60+1: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: ANSWER by contradiction; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^75: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: nothing new; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^75+1: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: ANSWER by contradiction; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^76: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: nothing new; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+twos:10^76+1: now n, all n
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [2], divisors left [1000], refused sums 1000
+    all: ANSWER by contradiction; facts [2, 60], divisors left [1000, 942], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [2, 4], divisors left [0, 0], refused sums 2
+    all: ANSWER by contradiction; facts [2, 60], divisors left [942, 0], refused sums 0
+digits:113: now n, all n
+  first half: first other start: round 2
+    now: nothing new; facts [4, 60], divisors left [1000, 944], refused sums 4
+    all: no place; facts [4, 60], divisors left [1000, 946], refused sums 0
+  second half: first other start: round 1, in the divisors only; of 3 facts of today's contradiction 3 follow there
+    now: ANSWER by contradiction; facts [4, 60], divisors left [944, 0], refused sums 4
+    all: ANSWER by contradiction; facts [4, 60], divisors left [946, 0], refused sums 0
+thick:n212: now n, all n
+  first half: first other start: round 2; of 13 facts of today's contradiction 13 follow there
+    now: ANSWER by contradiction; facts [20, 60], divisors left [1000, 971], refused sums 1
+    all: ANSWER by contradiction; facts [20, 60], divisors left [1000, 972], refused sums 0
+digits:n82: now y, all y
+  first half: first other start: round 2
+    now: nothing new; facts [3, 60], divisors left [1000, 944], refused sums 6
+    all: nothing new; facts [3, 60], divisors left [1000, 947], refused sums 0
+  second half: first other start: round 1, in the divisors only
+    now: ANSWER by point; facts [3, 60], divisors left [944, 0], refused sums 15
+    all: ANSWER by point; facts [3, 60], divisors left [947, 0], refused sums 0
+digits:n113: now y, all y
+  first half: first other start: none
+    now: nothing new; facts [3, 60], divisors left [1000, 943], refused sums 0
+    all: nothing new; facts [3, 60], divisors left [1000, 943], refused sums 0
+  second half: first other start: round 2
+    now: ANSWER by point; facts [3, 60, 60], divisors left [943, 0, 0], refused sums 6
+    all: ANSWER by point; facts [3, 60, 60], divisors left [943, 0, 0], refused sums 0
+digits:n130: now n, all n
+  first half: first other start: round 2; of 2 facts of today's contradiction 2 follow there
+    now: ANSWER by contradiction; facts [7, 60], divisors left [1000, 948], refused sums 2
+    all: ANSWER by contradiction; facts [7, 60], divisors left [1000, 950], refused sums 0
+digits:n144: now y, all y
+  first half: first other start: none
+    now: nothing new; facts [4, 60], divisors left [1000, 944], refused sums 0
+    all: nothing new; facts [4, 60], divisors left [1000, 944], refused sums 0
+  second half: first other start: round 2
+    now: ANSWER by point; facts [4, 60], divisors left [944, 0], refused sums 2
+    all: ANSWER by point; facts [4, 60], divisors left [944, 0], refused sums 0
+digits:n256: now y, all y
+  first half: first other start: none
+    now: nothing new; facts [5, 60], divisors left [1000, 945], refused sums 0
+    all: nothing new; facts [5, 60], divisors left [1000, 945], refused sums 0
+  second half: first other start: round 2
+    now: ANSWER by point; facts [5, 60], divisors left [945, 0], refused sums 4
+    all: ANSWER by point; facts [5, 60], divisors left [945, 0], refused sums 0
+digits:17: now -, all -
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [3], divisors left [1000], refused sums 1000
+    all: nothing new; facts [3, 60], divisors left [1000, 943], refused sums 0
+  second half: first other start: round 1, in the divisors only
+    now: nothing new; facts [3, 7], divisors left [0, 0], refused sums 10
+    all: a long table; facts [3, 60], divisors left [943, 0], refused sums 0
+back:84: now y, all -
+  first half: first other start: round 2
+    now: nothing new; facts [4, 15], divisors left [1000, 0], refused sums 986
+    all: nothing new; facts [4, 60], divisors left [1000, 941], refused sums 0
+  second half: first other start: round 1, in the divisors only
+    now: ANSWER by point; facts [4, 10], divisors left [0, 0], refused sums 4
+    all: no place; facts [4, 60], divisors left [941, 0], refused sums 0
+front:286: now y, all -
+  first half: first other start: round 2, which one side doesn't have
+    now: nothing new; facts [3], divisors left [1000], refused sums 1000
+    all: nothing new; facts [3, 60], divisors left [1000, 943], refused sums 0
+  second half: first other start: round 1, in the divisors only
+    now: ANSWER by point; facts [3, 10], divisors left [0, 0], refused sums 4
+    all: no place; facts [3, 60], divisors left [943, 0], refused sums 0
