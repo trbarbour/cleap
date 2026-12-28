@@ -53,7 +53,7 @@ def verdict(text: str, error: bool) -> tuple[str, bool]:
 
 def pack(out: Path) -> None:
     runs: dict[tuple[str, str, str], Run] = {}
-    for f in sorted((out / "commands").glob("*.out")):
+    for f in sorted(f for d in ("commands", "rest") for f in (out / d).glob("*.out")):
         for line in f.read_text().splitlines():
             match line.split("\t"):
                 case ["TIME", key, way, text]:

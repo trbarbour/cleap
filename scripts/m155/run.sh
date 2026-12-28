@@ -22,9 +22,11 @@ if [ ! -d "$out/commands" ]; then
   python3 -B ask.py "$out"
   { python3 -B summary.py outside "$out"; grep '^digits:17	' "$out/sample/digits.in"; sed -n 's/^lost //p' "$out/held.in"; } > "$out/traced.in"
   $bin/rounds "$out/traced.in" > "$out/rounds.txt"
-  sed -n 's/^lost //p' "$out/held.in" | split -l1 - "$out/lost.part."
-  for part in "$out"/lost.part.*; do echo "$part"; done | xargs -P"$(nproc)" -I{} sh -c "$bin/shrink \"\$1\" > \"\$1.small\"" sh {}
-  cat "$out"/lost.part.*.small > "$out/small.in"
 fi
 python3 -B lean.py "$out/commands"
+[ -d "$out/rest" ] || python3 -B ask.py "$out" rest
+for k in $(seq 4); do echo "$k"; done | xargs -P4 -I{} python3 -B lean.py "$out/rest" {}
+sed -n 's/^lost //p' "$out/held.in" | split -l1 - "$out/lost.part."
+for part in "$out"/lost.part.*; do echo "$part"; done | xargs -P"$(nproc)" -I{} sh -c "$bin/shrink \"\$1\" > \"\$1.small\"" sh {}
+cat "$out"/lost.part.*.small > "$out/small.in"
 python3 -B summary.py pack "$out" > "$out/recorded.txt"

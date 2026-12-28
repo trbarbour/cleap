@@ -2,6 +2,7 @@
 """Step M155: writes the Lean files of the comparison, as PROTOCOL.md describes them.
 
     ask.py DIR        # reads DIR/{sample/*,fresh}.in and DIR/fresh.finder, writes DIR/held.in and DIR/commands/*.lean
+    ask.py DIR rest   # added after the run: the whole commands for every fresh request that `all` or `again` answers and `last` doesn't, in DIR/rest/*.lean
 """
 import re
 import sys
@@ -52,11 +53,11 @@ def query(text: str, innermost: bool) -> tuple[str, str, str]:
         f"({q}.replyAny (Request.any {q}.input) (⟨0, Cleap.Bridge.defaultSchedule, 2⟩ : RunReport {q}.ctx {q}.L))"
 
 
-def asked(key: str, term: str, turn: int, within: str = "") -> str:
+def asked(key: str, term: str, turn: int, within: str = "", repeats: int = REPEATS) -> str:
     key = key.replace("\\", "\\\\").replace('"', '\\"')
     k = turn % 4
     text = "".join(f'{within}m155_time "{key}" "{w}" {term}\n' for w in WAYS[k:] + WAYS[:k])
-    for r in range(REPEATS):
+    for r in range(repeats):
         k = (turn + r) % 4
         text += "".join(f'{within}m155_fast "{key}" "{w}" {term}\n' for w in WAYS[k:] + WAYS[:k])
     return text
@@ -90,12 +91,26 @@ def held(texts: dict[str, str], told: dict[str, Told]) -> Iterator[str]:
         yield from (f"{group} {texts[k]}" for k in names)
 
 
+def rest(out: Path, texts: dict[str, str], told: dict[str, Told]) -> None:
+    (out / "rest").mkdir()
+    names = [k for k, t in told.items() if t.ways["last"][0] == "-" and (t.ways["all"][0], t.ways["again"][0]) != ("-", "-")]
+    for i, some in enumerate(batched(enumerate(names), 8)):
+        text = HEAD
+        for turn, k in some:
+            name, declared, term = query(texts[k], True)
+            text += declared + asked(f"rest|{name}", term, turn, repeats=0)
+        (out / "rest" / f"rest{i:02}.lean").write_text(text)
+
+
 def main() -> None:
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ["rest"]):
         sys.exit(__doc__)
     out = Path(sys.argv[1])
     texts = {line.split("\t")[0]: line for line in (out / "fresh.in").read_text().splitlines()}
-    chosen = list(held(texts, finder((out / "fresh.finder").read_text().splitlines())))
+    told = finder((out / "fresh.finder").read_text().splitlines())
+    if sys.argv[2:]:
+        return rest(out, texts, told)
+    chosen = list(held(texts, told))
     (out / "held.in").write_text("\n".join(chosen) + "\n")
     (out / "commands").mkdir()
     every = [("sample", t) for t in queries.chosen(out / "sample")] + [("held", t) for t in chosen]

@@ -1,0 +1,541 @@
+== the finder alone, fresh: 4500 requests
+  front   1500: answers now 1390 (+0 -0), last 1415 (+25 -0), all 1462 (+73 -1), again 1463 (+73 -0); today's that the theorem of step M145 doesn't keep 91; at most 69 search twice
+  mixed   1500: answers now 1402 (+0 -0), last 1415 (+13 -0), all 1460 (+58 -0), again 1460 (+58 -0); today's that the theorem of step M145 doesn't keep 96; at most 73 search twice
+  back    1500: answers now 1410 (+0 -0), last 1415 (+5 -0), all 1469 (+60 -1), again 1470 (+60 -0); today's that the theorem of step M145 doesn't keep 100; at most 66 search twice
+    lost with all: back:84
+    lost with all: front:286
+    now    compiled, ms: median 0.1, 95% 27.7, most 257.2, sum 21.3 s
+    last   compiled, ms: median 0.0, 95% 27.9, most 383.2, sum 21.5 s
+    all    compiled, ms: median 0.0, 95% 36.5, most 563.2, sum 31.9 s
+    again  compiled, ms: median 0.0, 95% 39.8, most 590.1, sum 32.8 s
+== the finder alone, old: 3110 requests
+  twos      86: answers now 60 (+0 -0), last 72 (+12 -0), all 72 (+12 -0), again 72 (+12 -0); today's that the theorem of step M145 doesn't keep 12; at most 0 search twice
+  strip     24: answers now 14 (+0 -0), last 14 (+0 -0), all 14 (+0 -0), again 14 (+0 -0); today's that the theorem of step M145 doesn't keep 0; at most 0 search twice
+  purse    600: answers now 178 (+0 -0), last 178 (+0 -0), all 178 (+0 -0), again 178 (+0 -0); today's that the theorem of step M145 doesn't keep 0; at most 0 search twice
+  crowd    600: answers now 598 (+0 -0), last 598 (+0 -0), all 598 (+0 -0), again 598 (+0 -0); today's that the theorem of step M145 doesn't keep 0; at most 0 search twice
+  circle   600: answers now 600 (+0 -0), last 600 (+0 -0), all 600 (+0 -0), again 600 (+0 -0); today's that the theorem of step M145 doesn't keep 0; at most 0 search twice
+  thick    600: answers now 323 (+0 -0), last 323 (+0 -0), all 323 (+0 -0), again 323 (+0 -0); today's that the theorem of step M145 doesn't keep 1; at most 5 search twice
+  digits   600: answers now 130 (+0 -0), last 273 (+143 -0), all 293 (+163 -0), again 293 (+163 -0); today's that the theorem of step M145 doesn't keep 6; at most 42 search twice
+    now    compiled, ms: median 1.0, 95% 356.6, most 1287.3, sum 156.2 s
+    last   compiled, ms: median 1.0, 95% 358.8, most 1222.8, sum 156.5 s
+    all    compiled, ms: median 1.0, 95% 359.0, most 1183.9, sum 158.0 s
+    again  compiled, ms: median 1.0, 95% 359.0, most 1291.8, sum 161.4 s
+
+== the whole commands at Lean's usual limit
+  sample   now     77: directly 34; {'no': 40, 'yes': 17, 'open': 14, 'limit': 6}; all together 403 s
+  sample   last    77: directly 43; {'no': 42, 'yes': 17, 'open': 13, 'limit': 5}; all together 319 s
+  sample   all     77: directly 44; {'no': 42, 'yes': 17, 'open': 13, 'limit': 5}; all together 341 s
+  sample   again   77: directly 44; {'no': 42, 'yes': 17, 'open': 13, 'limit': 5}; all together 328 s
+  held     now     34: directly 2; {'yes': 22, 'no': 8, 'limit': 3, 'open': 1}; all together 112 s
+  held     last    34: directly 11; {'yes': 22, 'no': 9, 'limit': 2, 'open': 1}; all together 77 s
+  held     all     34: directly 24; {'yes': 23, 'no': 9, 'limit': 2}; all together 59 s
+  held     again   34: directly 26; {'yes': 23, 'no': 9, 'limit': 2}; all together 68 s
+  hard     now     20: directly 20; {'no': 14, 'yes': 6}; all together 2 s
+  hard     last    20: directly 20; {'no': 14, 'yes': 6}; all together 2 s
+  hard     all     20: directly 20; {'no': 14, 'yes': 6}; all together 2 s
+  hard     again   20: directly 20; {'no': 14, 'yes': 6}; all together 2 s
+  places   now    333: directly 200; {'no': 186, 'yes': 100, 'error': 34, 'open': 13}; all together 59 s
+  places   last   333: directly 200; {'no': 186, 'yes': 100, 'error': 34, 'open': 13}; all together 57 s
+  places   all    333: directly 200; {'no': 186, 'yes': 100, 'error': 34, 'open': 13}; all together 56 s
+  places   again  333: directly 200; {'no': 186, 'yes': 100, 'error': 34, 'open': 13}; all together 56 s
+  weeks 1  now     26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 1  last    26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 1  all     26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 1  again   26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 4  now     26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 4  last    26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 4  all     26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 4  again   26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 60 now     26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 60 last    26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 60 all     26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  weeks 60 again   26: directly 26; {'yes': 18, 'no': 8}; all together 11 s
+  rest     now    148: directly 0; {'yes': 145, 'open': 3}; all together 144 s
+  rest     last   148: directly 0; {'yes': 145, 'open': 3}; all together 145 s
+  rest     all    148: directly 148; {'yes': 148}; all together 36 s
+  rest     again  148: directly 148; {'yes': 148}; all together 45 s
+  changed: sample|twos:10^77, last: no by the table -> no directly
+  changed: sample|twos:10^77, all: no by the table -> no directly
+  changed: sample|twos:10^77, again: no by the table -> no directly
+  changed: sample|twos:10^100, last: no by the table -> no directly
+  changed: sample|twos:10^100, all: no by the table -> no directly
+  changed: sample|twos:10^100, again: no by the table -> no directly
+  changed: sample|twos:10^153, last: no by the table -> no directly
+  changed: sample|twos:10^153, all: no by the table -> no directly
+  changed: sample|twos:10^153, again: no by the table -> no directly
+  changed: sample|digits:2, last: no by the table -> no directly
+  changed: sample|digits:2, all: no by the table -> no directly
+  changed: sample|digits:2, again: no by the table -> no directly
+  changed: sample|digits:3, last: no by the table -> no directly
+  changed: sample|digits:3, all: no by the table -> no directly
+  changed: sample|digits:3, again: no by the table -> no directly
+  changed: sample|digits:5, all: yes by the table -> yes directly
+  changed: sample|digits:5, again: yes by the table -> yes directly
+  gained: sample|digits:14, last: open by the table -> no directly
+  gained: sample|digits:14, all: open by the table -> no directly
+  gained: sample|digits:14, again: open by the table -> no directly
+  changed: sample|digits:21, last: no by the table -> no directly
+  changed: sample|digits:21, all: no by the table -> no directly
+  changed: sample|digits:21, again: no by the table -> no directly
+  gained: sample|digits:22, last: limit by the table -> no directly
+  gained: sample|digits:22, all: limit by the table -> no directly
+  gained: sample|digits:22, again: limit by the table -> no directly
+  changed: sample|digits:23, last: no by the table -> no directly
+  changed: sample|digits:23, all: no by the table -> no directly
+  changed: sample|digits:23, again: no by the table -> no directly
+  changed: held|lost back:84, all: yes directly -> yes by the table
+  changed: held|lost front:286, all: yes directly -> yes by the table
+  changed: held|gained front:76, last: no by the table -> no directly
+  changed: held|gained front:76, all: no by the table -> no directly
+  changed: held|gained front:76, again: no by the table -> no directly
+  changed: held|gained front:244, all: yes by the table -> yes directly
+  changed: held|gained front:244, again: yes by the table -> yes directly
+  changed: held|gained front:248, all: yes by the table -> yes directly
+  changed: held|gained front:248, again: yes by the table -> yes directly
+  changed: held|gained front:516, all: yes by the table -> yes directly
+  changed: held|gained front:516, again: yes by the table -> yes directly
+  changed: held|gained front:596, all: yes by the table -> yes directly
+  changed: held|gained front:596, again: yes by the table -> yes directly
+  changed: held|gained front:612, all: yes by the table -> yes directly
+  changed: held|gained front:612, again: yes by the table -> yes directly
+  changed: held|gained front:864, all: yes by the table -> yes directly
+  changed: held|gained front:864, again: yes by the table -> yes directly
+  changed: held|gained front:936, all: yes by the table -> yes directly
+  changed: held|gained front:936, again: yes by the table -> yes directly
+  changed: held|gained front:1000, last: no by the table -> no directly
+  changed: held|gained front:1000, all: no by the table -> no directly
+  changed: held|gained front:1000, again: no by the table -> no directly
+  changed: held|gained front:1044, last: no by the table -> no directly
+  changed: held|gained front:1044, all: no by the table -> no directly
+  changed: held|gained front:1044, again: no by the table -> no directly
+  changed: held|gained front:1088, all: yes by the table -> yes directly
+  changed: held|gained front:1088, again: yes by the table -> yes directly
+  changed: held|gained front:1236, all: yes by the table -> yes directly
+  changed: held|gained front:1236, again: yes by the table -> yes directly
+  changed: held|gained front:1436, last: no by the table -> no directly
+  changed: held|gained front:1436, all: no by the table -> no directly
+  changed: held|gained front:1436, again: no by the table -> no directly
+  changed: held|gained front:1492, last: no by the table -> no directly
+  changed: held|gained front:1492, all: no by the table -> no directly
+  changed: held|gained front:1492, again: no by the table -> no directly
+  changed: held|gained mixed:28, all: yes by the table -> yes directly
+  changed: held|gained mixed:28, again: yes by the table -> yes directly
+  changed: held|gained mixed:216, last: no by the table -> no directly
+  changed: held|gained mixed:216, all: no by the table -> no directly
+  changed: held|gained mixed:216, again: no by the table -> no directly
+  gained: held|gained mixed:236, all: open by the table -> yes directly
+  gained: held|gained mixed:236, again: open by the table -> yes directly
+  changed: held|gained mixed:280, last: no by the table -> no directly
+  changed: held|gained mixed:280, all: no by the table -> no directly
+  changed: held|gained mixed:280, again: no by the table -> no directly
+  changed: held|gained mixed:336, last: no by the table -> no directly
+  changed: held|gained mixed:336, all: no by the table -> no directly
+  changed: held|gained mixed:336, again: no by the table -> no directly
+  gained: held|gained mixed:340, last: limit by the table -> no directly
+  gained: held|gained mixed:340, all: limit by the table -> no directly
+  gained: held|gained mixed:340, again: limit by the table -> no directly
+  changed: held|gained mixed:432, all: yes by the table -> yes directly
+  changed: held|gained mixed:432, again: yes by the table -> yes directly
+  changed: held|gained mixed:508, all: yes by the table -> yes directly
+  changed: held|gained mixed:508, again: yes by the table -> yes directly
+  changed: held|gained mixed:612, all: yes by the table -> yes directly
+  changed: held|gained mixed:612, again: yes by the table -> yes directly
+  changed: held|gained mixed:628, all: yes by the table -> yes directly
+  changed: held|gained mixed:628, again: yes by the table -> yes directly
+  changed: rest|front:244, all: yes by the table -> yes directly
+  changed: rest|front:244, again: yes by the table -> yes directly
+  changed: rest|front:248, all: yes by the table -> yes directly
+  changed: rest|front:248, again: yes by the table -> yes directly
+  changed: rest|front:516, all: yes by the table -> yes directly
+  changed: rest|front:516, again: yes by the table -> yes directly
+  changed: rest|front:596, all: yes by the table -> yes directly
+  changed: rest|front:596, again: yes by the table -> yes directly
+  changed: rest|front:612, all: yes by the table -> yes directly
+  changed: rest|front:612, again: yes by the table -> yes directly
+  changed: rest|front:864, all: yes by the table -> yes directly
+  changed: rest|front:864, again: yes by the table -> yes directly
+  changed: rest|front:936, all: yes by the table -> yes directly
+  changed: rest|front:936, again: yes by the table -> yes directly
+  changed: rest|front:1088, all: yes by the table -> yes directly
+  changed: rest|front:1088, again: yes by the table -> yes directly
+  changed: rest|front:1236, all: yes by the table -> yes directly
+  changed: rest|front:1236, again: yes by the table -> yes directly
+  changed: rest|mixed:28, all: yes by the table -> yes directly
+  changed: rest|mixed:28, again: yes by the table -> yes directly
+  gained: rest|mixed:236, all: open by the table -> yes directly
+  gained: rest|mixed:236, again: open by the table -> yes directly
+  changed: rest|mixed:432, all: yes by the table -> yes directly
+  changed: rest|mixed:432, again: yes by the table -> yes directly
+  changed: rest|mixed:508, all: yes by the table -> yes directly
+  changed: rest|mixed:508, again: yes by the table -> yes directly
+  changed: rest|mixed:612, all: yes by the table -> yes directly
+  changed: rest|mixed:612, again: yes by the table -> yes directly
+  changed: rest|mixed:628, all: yes by the table -> yes directly
+  changed: rest|mixed:628, again: yes by the table -> yes directly
+  changed: rest|mixed:740, all: yes by the table -> yes directly
+  changed: rest|mixed:740, again: yes by the table -> yes directly
+  changed: rest|mixed:804, all: yes by the table -> yes directly
+  changed: rest|mixed:804, again: yes by the table -> yes directly
+  changed: rest|mixed:888, all: yes by the table -> yes directly
+  changed: rest|mixed:888, again: yes by the table -> yes directly
+  changed: rest|mixed:1248, all: yes by the table -> yes directly
+  changed: rest|mixed:1248, again: yes by the table -> yes directly
+  changed: rest|mixed:1300, all: yes by the table -> yes directly
+  changed: rest|mixed:1300, again: yes by the table -> yes directly
+  changed: rest|mixed:1384, all: yes by the table -> yes directly
+  changed: rest|mixed:1384, again: yes by the table -> yes directly
+  changed: rest|back:52, all: yes by the table -> yes directly
+  changed: rest|back:52, again: yes by the table -> yes directly
+  changed: rest|back:304, all: yes by the table -> yes directly
+  changed: rest|back:304, again: yes by the table -> yes directly
+  changed: rest|back:352, all: yes by the table -> yes directly
+  changed: rest|back:352, again: yes by the table -> yes directly
+  changed: rest|back:372, all: yes by the table -> yes directly
+  changed: rest|back:372, again: yes by the table -> yes directly
+  changed: rest|back:576, all: yes by the table -> yes directly
+  changed: rest|back:576, again: yes by the table -> yes directly
+  changed: rest|back:608, all: yes by the table -> yes directly
+  changed: rest|back:608, again: yes by the table -> yes directly
+  changed: rest|back:668, all: yes by the table -> yes directly
+  changed: rest|back:668, again: yes by the table -> yes directly
+  changed: rest|back:788, all: yes by the table -> yes directly
+  changed: rest|back:788, again: yes by the table -> yes directly
+  changed: rest|back:1204, all: yes by the table -> yes directly
+  changed: rest|back:1204, again: yes by the table -> yes directly
+  changed: rest|back:1416, all: yes by the table -> yes directly
+  changed: rest|back:1416, again: yes by the table -> yes directly
+  changed: rest|back:1468, all: yes by the table -> yes directly
+  changed: rest|back:1468, again: yes by the table -> yes directly
+  changed: rest|back:1480, all: yes by the table -> yes directly
+  changed: rest|back:1480, again: yes by the table -> yes directly
+  changed: rest|front:29, all: yes by the table -> yes directly
+  changed: rest|front:29, again: yes by the table -> yes directly
+  changed: rest|front:105, all: yes by the table -> yes directly
+  changed: rest|front:105, again: yes by the table -> yes directly
+  changed: rest|front:229, all: yes by the table -> yes directly
+  changed: rest|front:229, again: yes by the table -> yes directly
+  changed: rest|front:405, all: yes by the table -> yes directly
+  changed: rest|front:405, again: yes by the table -> yes directly
+  changed: rest|front:497, all: yes by the table -> yes directly
+  changed: rest|front:497, again: yes by the table -> yes directly
+  changed: rest|front:617, all: yes by the table -> yes directly
+  changed: rest|front:617, again: yes by the table -> yes directly
+  changed: rest|front:885, all: yes by the table -> yes directly
+  changed: rest|front:885, again: yes by the table -> yes directly
+  changed: rest|front:921, all: yes by the table -> yes directly
+  changed: rest|front:921, again: yes by the table -> yes directly
+  changed: rest|front:1249, all: yes by the table -> yes directly
+  changed: rest|front:1249, again: yes by the table -> yes directly
+  changed: rest|front:1309, all: yes by the table -> yes directly
+  changed: rest|front:1309, again: yes by the table -> yes directly
+  changed: rest|mixed:37, all: yes by the table -> yes directly
+  changed: rest|mixed:37, again: yes by the table -> yes directly
+  changed: rest|mixed:293, all: yes by the table -> yes directly
+  changed: rest|mixed:293, again: yes by the table -> yes directly
+  changed: rest|mixed:565, all: yes by the table -> yes directly
+  changed: rest|mixed:565, again: yes by the table -> yes directly
+  changed: rest|mixed:773, all: yes by the table -> yes directly
+  changed: rest|mixed:773, again: yes by the table -> yes directly
+  changed: rest|mixed:825, all: yes by the table -> yes directly
+  changed: rest|mixed:825, again: yes by the table -> yes directly
+  changed: rest|mixed:881, all: yes by the table -> yes directly
+  changed: rest|mixed:881, again: yes by the table -> yes directly
+  changed: rest|mixed:905, all: yes by the table -> yes directly
+  changed: rest|mixed:905, again: yes by the table -> yes directly
+  changed: rest|mixed:1021, all: yes by the table -> yes directly
+  changed: rest|mixed:1021, again: yes by the table -> yes directly
+  changed: rest|mixed:1125, all: yes by the table -> yes directly
+  changed: rest|mixed:1125, again: yes by the table -> yes directly
+  changed: rest|mixed:1177, all: yes by the table -> yes directly
+  changed: rest|mixed:1177, again: yes by the table -> yes directly
+  changed: rest|mixed:1201, all: yes by the table -> yes directly
+  changed: rest|mixed:1201, again: yes by the table -> yes directly
+  changed: rest|mixed:1265, all: yes by the table -> yes directly
+  changed: rest|mixed:1265, again: yes by the table -> yes directly
+  changed: rest|mixed:1293, all: yes by the table -> yes directly
+  changed: rest|mixed:1293, again: yes by the table -> yes directly
+  changed: rest|back:209, all: yes by the table -> yes directly
+  changed: rest|back:209, again: yes by the table -> yes directly
+  changed: rest|back:265, all: yes by the table -> yes directly
+  changed: rest|back:265, again: yes by the table -> yes directly
+  changed: rest|back:477, all: yes by the table -> yes directly
+  changed: rest|back:477, again: yes by the table -> yes directly
+  changed: rest|back:541, all: yes by the table -> yes directly
+  changed: rest|back:541, again: yes by the table -> yes directly
+  changed: rest|back:661, all: yes by the table -> yes directly
+  changed: rest|back:661, again: yes by the table -> yes directly
+  changed: rest|back:701, all: yes by the table -> yes directly
+  changed: rest|back:701, again: yes by the table -> yes directly
+  changed: rest|back:721, all: yes by the table -> yes directly
+  changed: rest|back:721, again: yes by the table -> yes directly
+  changed: rest|back:821, all: yes by the table -> yes directly
+  changed: rest|back:821, again: yes by the table -> yes directly
+  changed: rest|back:1049, all: yes by the table -> yes directly
+  changed: rest|back:1049, again: yes by the table -> yes directly
+  changed: rest|back:1117, all: yes by the table -> yes directly
+  changed: rest|back:1117, again: yes by the table -> yes directly
+  changed: rest|back:1189, all: yes by the table -> yes directly
+  changed: rest|back:1189, again: yes by the table -> yes directly
+  changed: rest|back:1297, all: yes by the table -> yes directly
+  changed: rest|back:1297, again: yes by the table -> yes directly
+  changed: rest|back:1325, all: yes by the table -> yes directly
+  changed: rest|back:1325, again: yes by the table -> yes directly
+  changed: rest|back:1437, all: yes by the table -> yes directly
+  changed: rest|back:1437, again: yes by the table -> yes directly
+  changed: rest|front:70, all: yes by the table -> yes directly
+  changed: rest|front:70, again: yes by the table -> yes directly
+  changed: rest|front:210, all: yes by the table -> yes directly
+  changed: rest|front:210, again: yes by the table -> yes directly
+  changed: rest|front:350, all: yes by the table -> yes directly
+  changed: rest|front:350, again: yes by the table -> yes directly
+  changed: rest|front:486, all: yes by the table -> yes directly
+  changed: rest|front:486, again: yes by the table -> yes directly
+  changed: rest|front:570, all: yes by the table -> yes directly
+  changed: rest|front:570, again: yes by the table -> yes directly
+  changed: rest|front:882, all: yes by the table -> yes directly
+  changed: rest|front:882, again: yes by the table -> yes directly
+  changed: rest|front:938, all: yes by the table -> yes directly
+  changed: rest|front:938, again: yes by the table -> yes directly
+  changed: rest|front:946, all: yes by the table -> yes directly
+  changed: rest|front:946, again: yes by the table -> yes directly
+  changed: rest|front:990, all: yes by the table -> yes directly
+  changed: rest|front:990, again: yes by the table -> yes directly
+  changed: rest|front:1002, all: yes by the table -> yes directly
+  changed: rest|front:1002, again: yes by the table -> yes directly
+  changed: rest|front:1038, all: yes by the table -> yes directly
+  changed: rest|front:1038, again: yes by the table -> yes directly
+  changed: rest|front:1078, all: yes by the table -> yes directly
+  changed: rest|front:1078, again: yes by the table -> yes directly
+  changed: rest|front:1094, all: yes by the table -> yes directly
+  changed: rest|front:1094, again: yes by the table -> yes directly
+  changed: rest|front:1134, all: yes by the table -> yes directly
+  changed: rest|front:1134, again: yes by the table -> yes directly
+  changed: rest|front:1154, all: yes by the table -> yes directly
+  changed: rest|front:1154, again: yes by the table -> yes directly
+  changed: rest|front:1314, all: yes by the table -> yes directly
+  changed: rest|front:1314, again: yes by the table -> yes directly
+  changed: rest|front:1390, all: yes by the table -> yes directly
+  changed: rest|front:1390, again: yes by the table -> yes directly
+  changed: rest|front:1450, all: yes by the table -> yes directly
+  changed: rest|front:1450, again: yes by the table -> yes directly
+  changed: rest|front:1498, all: yes by the table -> yes directly
+  changed: rest|front:1498, again: yes by the table -> yes directly
+  changed: rest|mixed:106, all: yes by the table -> yes directly
+  changed: rest|mixed:106, again: yes by the table -> yes directly
+  changed: rest|mixed:162, all: yes by the table -> yes directly
+  changed: rest|mixed:162, again: yes by the table -> yes directly
+  changed: rest|mixed:174, all: yes by the table -> yes directly
+  changed: rest|mixed:174, again: yes by the table -> yes directly
+  changed: rest|mixed:178, all: yes by the table -> yes directly
+  changed: rest|mixed:178, again: yes by the table -> yes directly
+  changed: rest|mixed:462, all: yes by the table -> yes directly
+  changed: rest|mixed:462, again: yes by the table -> yes directly
+  changed: rest|mixed:542, all: yes by the table -> yes directly
+  changed: rest|mixed:542, again: yes by the table -> yes directly
+  changed: rest|mixed:590, all: yes by the table -> yes directly
+  changed: rest|mixed:590, again: yes by the table -> yes directly
+  changed: rest|mixed:702, all: yes by the table -> yes directly
+  changed: rest|mixed:702, again: yes by the table -> yes directly
+  changed: rest|mixed:1050, all: yes by the table -> yes directly
+  changed: rest|mixed:1050, again: yes by the table -> yes directly
+  changed: rest|mixed:1242, all: yes by the table -> yes directly
+  changed: rest|mixed:1242, again: yes by the table -> yes directly
+  changed: rest|mixed:1282, all: yes by the table -> yes directly
+  changed: rest|mixed:1282, again: yes by the table -> yes directly
+  changed: rest|mixed:1286, all: yes by the table -> yes directly
+  changed: rest|mixed:1286, again: yes by the table -> yes directly
+  changed: rest|back:102, all: yes by the table -> yes directly
+  changed: rest|back:102, again: yes by the table -> yes directly
+  changed: rest|back:122, all: yes by the table -> yes directly
+  changed: rest|back:122, again: yes by the table -> yes directly
+  changed: rest|back:126, all: yes by the table -> yes directly
+  changed: rest|back:126, again: yes by the table -> yes directly
+  changed: rest|back:158, all: yes by the table -> yes directly
+  changed: rest|back:158, again: yes by the table -> yes directly
+  changed: rest|back:170, all: yes by the table -> yes directly
+  changed: rest|back:170, again: yes by the table -> yes directly
+  changed: rest|back:446, all: yes by the table -> yes directly
+  changed: rest|back:446, again: yes by the table -> yes directly
+  changed: rest|back:494, all: yes by the table -> yes directly
+  changed: rest|back:494, again: yes by the table -> yes directly
+  gained: rest|back:718, all: open by the table -> yes directly
+  gained: rest|back:718, again: open by the table -> yes directly
+  changed: rest|back:910, all: yes by the table -> yes directly
+  changed: rest|back:910, again: yes by the table -> yes directly
+  changed: rest|back:926, all: yes by the table -> yes directly
+  changed: rest|back:926, again: yes by the table -> yes directly
+  changed: rest|back:1042, all: yes by the table -> yes directly
+  changed: rest|back:1042, again: yes by the table -> yes directly
+  changed: rest|back:1082, all: yes by the table -> yes directly
+  changed: rest|back:1082, again: yes by the table -> yes directly
+  changed: rest|back:1406, all: yes by the table -> yes directly
+  changed: rest|back:1406, again: yes by the table -> yes directly
+  changed: rest|front:339, all: yes by the table -> yes directly
+  changed: rest|front:339, again: yes by the table -> yes directly
+  changed: rest|front:375, all: yes by the table -> yes directly
+  changed: rest|front:375, again: yes by the table -> yes directly
+  changed: rest|front:423, all: yes by the table -> yes directly
+  changed: rest|front:423, again: yes by the table -> yes directly
+  changed: rest|front:523, all: yes by the table -> yes directly
+  changed: rest|front:523, again: yes by the table -> yes directly
+  gained: rest|front:527, all: open by the table -> yes directly
+  gained: rest|front:527, again: open by the table -> yes directly
+  changed: rest|front:615, all: yes by the table -> yes directly
+  changed: rest|front:615, again: yes by the table -> yes directly
+  changed: rest|front:695, all: yes by the table -> yes directly
+  changed: rest|front:695, again: yes by the table -> yes directly
+  changed: rest|front:1003, all: yes by the table -> yes directly
+  changed: rest|front:1003, again: yes by the table -> yes directly
+  changed: rest|front:1011, all: yes by the table -> yes directly
+  changed: rest|front:1011, again: yes by the table -> yes directly
+  changed: rest|front:1035, all: yes by the table -> yes directly
+  changed: rest|front:1035, again: yes by the table -> yes directly
+  changed: rest|mixed:79, all: yes by the table -> yes directly
+  changed: rest|mixed:79, again: yes by the table -> yes directly
+  changed: rest|mixed:203, all: yes by the table -> yes directly
+  changed: rest|mixed:203, again: yes by the table -> yes directly
+  changed: rest|mixed:235, all: yes by the table -> yes directly
+  changed: rest|mixed:235, again: yes by the table -> yes directly
+  changed: rest|mixed:547, all: yes by the table -> yes directly
+  changed: rest|mixed:547, again: yes by the table -> yes directly
+  changed: rest|mixed:603, all: yes by the table -> yes directly
+  changed: rest|mixed:603, again: yes by the table -> yes directly
+  changed: rest|mixed:863, all: yes by the table -> yes directly
+  changed: rest|mixed:863, again: yes by the table -> yes directly
+  changed: rest|mixed:1219, all: yes by the table -> yes directly
+  changed: rest|mixed:1219, again: yes by the table -> yes directly
+  changed: rest|mixed:1243, all: yes by the table -> yes directly
+  changed: rest|mixed:1243, again: yes by the table -> yes directly
+  changed: rest|back:15, all: yes by the table -> yes directly
+  changed: rest|back:15, again: yes by the table -> yes directly
+  changed: rest|back:103, all: yes by the table -> yes directly
+  changed: rest|back:103, again: yes by the table -> yes directly
+  changed: rest|back:131, all: yes by the table -> yes directly
+  changed: rest|back:131, again: yes by the table -> yes directly
+  changed: rest|back:215, all: yes by the table -> yes directly
+  changed: rest|back:215, again: yes by the table -> yes directly
+  changed: rest|back:419, all: yes by the table -> yes directly
+  changed: rest|back:419, again: yes by the table -> yes directly
+  changed: rest|back:435, all: yes by the table -> yes directly
+  changed: rest|back:435, again: yes by the table -> yes directly
+  changed: rest|back:451, all: yes by the table -> yes directly
+  changed: rest|back:451, again: yes by the table -> yes directly
+  changed: rest|back:595, all: yes by the table -> yes directly
+  changed: rest|back:595, again: yes by the table -> yes directly
+  changed: rest|back:655, all: yes by the table -> yes directly
+  changed: rest|back:655, again: yes by the table -> yes directly
+  changed: rest|back:843, all: yes by the table -> yes directly
+  changed: rest|back:843, again: yes by the table -> yes directly
+  changed: rest|back:927, all: yes by the table -> yes directly
+  changed: rest|back:927, again: yes by the table -> yes directly
+  changed: rest|back:987, all: yes by the table -> yes directly
+  changed: rest|back:987, again: yes by the table -> yes directly
+  changed: rest|back:991, all: yes by the table -> yes directly
+  changed: rest|back:991, again: yes by the table -> yes directly
+  changed: rest|back:1011, all: yes by the table -> yes directly
+  changed: rest|back:1011, again: yes by the table -> yes directly
+  changed: rest|back:1271, all: yes by the table -> yes directly
+  changed: rest|back:1271, again: yes by the table -> yes directly
+  changed: rest|back:1355, all: yes by the table -> yes directly
+  changed: rest|back:1355, again: yes by the table -> yes directly
+
+== the fast way alone, three times: ms, and thousands of heartbeats
+  sample   now     77: median 132, 95% 992, most 1907, sum 24.9 s; most heartbeats 9845
+  sample   last    77: median 163, 95% 944, most 1539, sum 24.9 s; most heartbeats 9845
+  sample   all     77: median 154, 95% 1083, most 1588, sum 25.6 s; most heartbeats 9845
+  sample   again   77: median 165, 95% 890, most 1948, sum 25.8 s; most heartbeats 11728
+  held     now     34: median 79, 95% 325, most 494, sum 4.3 s; most heartbeats 3040
+  held     last    34: median 112, 95% 394, most 490, sum 4.9 s; most heartbeats 3040
+  held     all     34: median 221, 95% 927, most 1632, sum 11.6 s; most heartbeats 9058
+  held     again   34: median 238, 95% 1153, most 1758, sum 14.2 s; most heartbeats 10112
+  hard     now     20: median 60, 95% 132, most 139, sum 1.5 s; most heartbeats 669
+  hard     last    20: median 54, 95% 131, most 141, sum 1.5 s; most heartbeats 669
+  hard     all     20: median 56, 95% 130, most 141, sum 1.5 s; most heartbeats 669
+  hard     again   20: median 55, 95% 131, most 135, sum 1.5 s; most heartbeats 669
+  places   now    299: median 53, 95% 88, most 112, sum 14.3 s; most heartbeats 599
+  places   last   299: median 54, 95% 88, most 105, sum 14.4 s; most heartbeats 599
+  places   all    299: median 53, 95% 89, most 117, sum 14.4 s; most heartbeats 599
+  places   again  299: median 54, 95% 89, most 111, sum 14.5 s; most heartbeats 599
+  weeks 1  now     26: median 422, 95% 494, most 555, sum 10.9 s; most heartbeats 2509
+  weeks 1  last    26: median 421, 95% 477, most 491, sum 10.4 s; most heartbeats 2509
+  weeks 1  all     26: median 426, 95% 507, most 558, sum 10.8 s; most heartbeats 2509
+  weeks 1  again   26: median 422, 95% 499, most 561, sum 10.7 s; most heartbeats 2509
+  weeks 4  now     26: median 427, 95% 483, most 511, sum 10.7 s; most heartbeats 2509
+  weeks 4  last    26: median 429, 95% 470, most 501, sum 10.6 s; most heartbeats 2509
+  weeks 4  all     26: median 426, 95% 475, most 490, sum 10.6 s; most heartbeats 2509
+  weeks 4  again   26: median 427, 95% 478, most 623, sum 10.8 s; most heartbeats 2509
+  weeks 60 now     26: median 424, 95% 479, most 501, sum 10.7 s; most heartbeats 2509
+  weeks 60 last    26: median 425, 95% 511, most 583, sum 10.9 s; most heartbeats 2509
+  weeks 60 all     26: median 428, 95% 501, most 615, sum 10.8 s; most heartbeats 2509
+  weeks 60 again   26: median 432, 95% 500, most 511, sum 10.7 s; most heartbeats 2509
+  all slower than now: sample|twos:10^153: 35 -> 136 ms, heartbeats 209 -> 657
+  slower than now: sample|purse:0: 503 -> 609 ms, heartbeats 3046 -> 3046
+  slower than now: sample|purse:9: 519 -> 731 ms, heartbeats 2488 -> 2488
+  slower than all: sample|purse:9: 613 -> 731 ms, heartbeats 2488 -> 2488
+  all slower than now: sample|thick:2: 808 -> 1276 ms, heartbeats 5523 -> 5523
+  slower than now: sample|thick:7: 1066 -> 1948 ms, heartbeats 7095 -> 11728
+  slower than all: sample|thick:7: 1103 -> 1948 ms, heartbeats 7097 -> 11728
+  slower than now: sample|thick:8: 1582 -> 1763 ms, heartbeats 9845 -> 9845
+  slower than all: sample|thick:8: 1588 -> 1763 ms, heartbeats 9845 -> 9845
+  slower than now: sample|digits:5: 181 -> 373 ms, heartbeats 1200 -> 2338
+  slower than all: sample|digits:5: 235 -> 373 ms, heartbeats 1427 -> 2338
+  slower than now: sample|digits:17: 72 -> 173 ms, heartbeats 389 -> 1282
+  slower than now: sample|digits:23: 60 -> 163 ms, heartbeats 464 -> 466
+  slower than now: sample|crowd:0: 456 -> 571 ms, heartbeats 2479 -> 2479
+  all slower than now: held|lost back:84: 124 -> 388 ms, heartbeats 614 -> 2484
+  all slower than now: held|lost front:286: 126 -> 311 ms, heartbeats 587 -> 1836
+  slower than now: held|missed mixed:327: 192 -> 1758 ms, heartbeats 1563 -> 10112
+  slower than all: held|missed mixed:327: 1632 -> 1758 ms, heartbeats 9058 -> 10112
+  all slower than now: held|missed mixed:327: 192 -> 1632 ms, heartbeats 1563 -> 9058
+  slower than now: held|missed back:686: 196 -> 1495 ms, heartbeats 1522 -> 8103
+  slower than all: held|missed back:686: 1274 -> 1495 ms, heartbeats 7110 -> 8103
+  all slower than now: held|missed back:686: 196 -> 1274 ms, heartbeats 1522 -> 7110
+  slower than now: held|missed front:184: 184 -> 1153 ms, heartbeats 1389 -> 6395
+  slower than all: held|missed front:184: 927 -> 1153 ms, heartbeats 5400 -> 6395
+  all slower than now: held|missed front:184: 184 -> 927 ms, heartbeats 1389 -> 5400
+  slower than now: held|missed back:524: 396 -> 940 ms, heartbeats 2570 -> 5765
+  slower than all: held|missed back:524: 595 -> 940 ms, heartbeats 3583 -> 5765
+  all slower than now: held|missed back:524: 396 -> 595 ms, heartbeats 2570 -> 3583
+  slower than now: held|missed mixed:116: 494 -> 773 ms, heartbeats 3040 -> 4839
+  slower than all: held|missed mixed:116: 345 -> 773 ms, heartbeats 2309 -> 4839
+  slower than now: held|missed front:366: 325 -> 620 ms, heartbeats 2176 -> 4111
+  slower than all: held|missed front:366: 342 -> 620 ms, heartbeats 2271 -> 4111
+  slower than now: held|missed mixed:539: 234 -> 950 ms, heartbeats 1593 -> 4031
+  slower than all: held|missed mixed:539: 434 -> 950 ms, heartbeats 2787 -> 4031
+  all slower than now: held|missed mixed:539: 234 -> 434 ms, heartbeats 1593 -> 2787
+  slower than now: held|missed front:1072: 116 -> 803 ms, heartbeats 724 -> 4260
+  slower than all: held|missed front:1072: 698 -> 803 ms, heartbeats 4036 -> 4260
+  all slower than now: held|missed front:1072: 116 -> 698 ms, heartbeats 724 -> 4036
+  slower than now: held|gained front:244: 253 -> 558 ms, heartbeats 882 -> 2219
+  slower than all: held|gained front:244: 289 -> 558 ms, heartbeats 1804 -> 2219
+  slower than now: held|gained front:248: 134 -> 323 ms, heartbeats 762 -> 2020
+  all slower than now: held|gained front:248: 134 -> 253 ms, heartbeats 762 -> 1728
+  slower than now: held|gained front:516: 77 -> 320 ms, heartbeats 535 -> 1840
+  all slower than now: held|gained front:516: 77 -> 310 ms, heartbeats 535 -> 1749
+  slower than now: held|gained front:596: 43 -> 147 ms, heartbeats 281 -> 848
+  all slower than now: held|gained front:596: 43 -> 161 ms, heartbeats 281 -> 819
+  slower than now: held|gained front:612: 70 -> 292 ms, heartbeats 458 -> 1613
+  all slower than now: held|gained front:612: 70 -> 347 ms, heartbeats 458 -> 1513
+  slower than now: held|gained front:864: 153 -> 429 ms, heartbeats 1253 -> 2890
+  all slower than now: held|gained front:864: 153 -> 345 ms, heartbeats 1253 -> 2109
+  slower than now: held|gained front:936: 74 -> 225 ms, heartbeats 487 -> 1600
+  all slower than now: held|gained front:936: 74 -> 212 ms, heartbeats 487 -> 1475
+  slower than now: held|gained front:1088: 67 -> 215 ms, heartbeats 426 -> 1381
+  all slower than now: held|gained front:1088: 67 -> 201 ms, heartbeats 426 -> 1293
+  slower than now: held|gained front:1236: 163 -> 305 ms, heartbeats 1245 -> 2190
+  slower than all: held|gained front:1236: 181 -> 305 ms, heartbeats 1257 -> 2190
+  slower than now: held|gained mixed:236: 57 -> 209 ms, heartbeats 368 -> 1110
+  all slower than now: held|gained mixed:236: 57 -> 175 ms, heartbeats 368 -> 1069
+  slower than now: held|gained mixed:336: 63 -> 170 ms, heartbeats 525 -> 527
+  all slower than now: held|gained mixed:336: 63 -> 163 ms, heartbeats 525 -> 527
+  slower than now: held|gained mixed:432: 96 -> 606 ms, heartbeats 625 -> 3510
+  all slower than now: held|gained mixed:432: 96 -> 580 ms, heartbeats 625 -> 3373
+  slower than now: held|gained mixed:508: 134 -> 301 ms, heartbeats 744 -> 1944
+  slower than now: held|gained mixed:612: 73 -> 231 ms, heartbeats 463 -> 1574
+  all slower than now: held|gained mixed:612: 73 -> 200 ms, heartbeats 463 -> 1454
+  slower than now: held|gained mixed:628: 81 -> 245 ms, heartbeats 541 -> 1559
+  all slower than now: held|gained mixed:628: 81 -> 224 ms, heartbeats 541 -> 1451
+  slower than all: weeks 1|adaTue-1: 446 -> 561 ms, heartbeats 2508 -> 2508
+  slower than now: weeks 4|adaMon-1: 511 -> 623 ms, heartbeats 2508 -> 2508
+  slower than all: weeks 4|adaMon-1: 443 -> 623 ms, heartbeats 2508 -> 2508
+  all slower than now: weeks 60|benMon+1: 501 -> 615 ms, heartbeats 2508 -> 2508

@@ -5,7 +5,7 @@ import Common
 
     shrink FILE
 
-From each request of FILE that has an answer today and none with 1,024 bits for every sum: a guard or an unknown is left out, or a number gets smaller, as long as this stays so. Then no such step is left.
+From each request of FILE that has an answer today and none with 1,024 bits for every sum: a guard or an unknown is left out, or a number gets smaller, as long as this stays so. Then no such step is left. A long number is halved at the least, not made smaller by one.
 -/
 
 open Cleap.Bridge
@@ -15,7 +15,7 @@ def lost (r : Request) : Bool :=
   (M113Look.run r.n r.guards now).found.answers && !(M113Look.run r.n r.guards all).found.answers
 
 def smaller (x : Int) : List Int :=
-  (([0, x.sign] ++ [64, 16, 4, 1].map fun k => x.tdiv (2 ^ k)) ++ [x - x.sign]).filter (·.natAbs < x.natAbs) |>.eraseDups
+  (([0, x.sign] ++ [64, 16, 4, 1].map fun k => x.tdiv (2 ^ k)) ++ if x.natAbs ≤ 100 then [x - x.sign] else []).filter (·.natAbs < x.natAbs) |>.eraseDups
 
 def steps (r : Request) : List Request :=
   (List.range r.rows.length).map (fun i => { r with rows := r.rows.eraseIdx i }) ++
