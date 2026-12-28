@@ -1,0 +1,4 @@
+# Step REP130 (doc/TASK-LEAN-AFTER-1201.md): weights for a known pair of surplus lists.
+Cleap/Bridge/REP130Fixed.lean
+Cleap/Tests/REP130Data.lean
+Cleap/Tests/REP130Middle.lean
