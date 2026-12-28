@@ -12,6 +12,8 @@ The Agda study runs in seven CI jobs since [PR 1262](https://github.com/trbarbou
 4. **The room lasts to about 3,200 files.** With what is known now, 1% of the runs would have a job at the limit at 3,000 and 3,100 files, 3% at 3,200 and 9% at 3,300 (section 3). `main` has 2,649.
 5. **`agda-roots` is no danger yet.** Its two jobs grow by 0.18 seconds for each file, the study jobs by 0.47. They decided when 9 of the 42 runs ended. Their longest took 1,306 seconds here, and 1,485 in CAF18's runs.
 
+> **Corrected the same afternoon: don't wait, the eighth job comes now.** At 16:31 UTC a landing got a machine slower than any recorded here, and a study job took 1,700 of the 1,800 seconds. With that run and ten others since, 1% of the runs with seven jobs would have a job at the limit at 2,900 files and 2% at 3,000. With eight jobs it is none at either. The reasons and numbers are in [CAF6's trace](../trace/CAF6.md#eight-study-jobs-28-december-a-change-of-its-own). The rest of this report is as it was written, on its 42 runs.
+
 **I recommend no change now.** The next look is due at 3,000 files, and an eighth study job before 3,200. By the same estimate it moves the point where runs start to be stopped by 200 to 300 files. This step changes no workflow.
 
 **Which count?** 2,649 is CAF17's count, the files that the study jobs share, and all sizes here are in it. All Agda files under `agda/clients` and `agda/test/refused` are 2,727. The other 78 belong to the jobs `modules` and `clients`.

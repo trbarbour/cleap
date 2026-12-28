@@ -10,7 +10,7 @@ Source: CAF19 in `doc/TASK-AGDA-CA32.md` ([PR 1315](https://github.com/trbarbour
 | Matched samples | `shards.alike`, `tail.widest` | `recorded/times.txt`: 7 against 15; `recorded/runs.txt`: 20 of 36 |
 | Retries, censoring and tail uncertainty | `margin.show_runs`; `shards.limits`; draws of whole runs in `show_room` | `rules`; `recorded/runs.txt`: none started again or stopped |
 | One group of log section 3.26 without double counting | `tail.bill`, `recorded/members.tsv` | `tail.py rules`; `recorded/group.txt` |
-| The next observation | Report, section 1: 3,000 files | `recorded/room.txt` |
+| The next observation | Report, section 1: 3,000 files, corrected there the same day (`doc/trace/CAF6.md`, eight study jobs) | `recorded/room.txt` |
 | No dispatch, timeout or workflow change | GET requests only | The change's list of files |
 
 No Agda module, no assumption and no audited root is added, so there is no inventory entry. The check, the pin and CI are unchanged.
