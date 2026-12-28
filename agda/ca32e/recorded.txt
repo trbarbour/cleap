@@ -1,0 +1,67 @@
+compared: 8197 families of up to 6 blocks, with random hints and weights. Engines: n without tests, x by position, w by weight
+families: 8197
+pairs: 53296
+  apart: 24250
+  apart, and neither block is empty: 8876
+  proved by position: 4703
+    and neither block is empty: 3147
+  proved by random weights: 1662
+looks between the rounds, n: solves paid: 39731
+looks between the rounds, n: the number is known in the end: 7725
+looks between the rounds, n: the number is known without a solve: 1391
+looks between the rounds, x: solves paid: 36712
+looks between the rounds, x: the number is known in the end: 7728
+looks between the rounds, x: the number is known without a solve: 1455
+looks between the rounds, w: solves paid: 39048
+looks between the rounds, w: the number is known in the end: 7726
+looks between the rounds, w: the number is known without a solve: 1434
+looks between the rounds: fewer solves with proofs by position than without tests: 1715
+looks between the rounds: more solves: 0
+looks between the rounds: the last limits are wider with proofs than without: 0
+a look after each solve, n: solves paid: 38593
+a look after each solve, n: the number is known in the end: 7732
+a look after each solve, n: the number is known without a solve: 1391
+a look after each solve, x: solves paid: 35690
+a look after each solve, x: the number is known in the end: 7733
+a look after each solve, x: the number is known without a solve: 1455
+a look after each solve, w: solves paid: 37959
+a look after each solve, w: the number is known in the end: 7732
+a look after each solve, w: the number is known without a solve: 1434
+a look after each solve: fewer solves with proofs by position than without tests: 1686
+a look after each solve: more solves: 0
+a look after each solve: the last limits are wider with proofs than without: 0
+refused: 7 malformed requests
+what one request does. Engines: n without tests, x by position, w by weight, with a look after each part's number of solves; p, v only the tests
+proved: pairs with a proof, of all pairs; solved: pairs and triples; known after: solves after which the limits are those of the end;
+marks: how often a name's bit is noted or a position is read; compared: positions, or intervals; meet: steps along names in CA13H's store
+request | the number | engine | parts | proved | pairs | lower | upper | left | solved | known after | marks | compared | meet
+40 blocks in a path | 656 | n | 20 x 39 | 0 | 780 | 656 | 656 | 0 | 780 | 780 | 0 | 0 | 3902769
+40 blocks in a path | 656 | x | 20 x 39 | 741 | 780 | 656 | 656 | 741 | 39 | 39 | 3360 | 15340 | 315588
+40 blocks in a path | 656 | w | 20 x 39 | 741 | 780 | 656 | 656 | 741 | 39 | 39 | 3360 | 780 | 315588
+40 blocks in a path | 656 | p | tests only | 741 | 780 | - | - | - | - | - | 3360 | 15340 | 0
+40 blocks in a path | 656 | v | tests only | 741 | 780 | - | - | - | - | - | 3360 | 780 | 0
+40 blocks in a path, changed round | 656 | n | 20 x 39 | 0 | 780 | 656 | 656 | 0 | 780 | 780 | 0 | 0 | 3931531
+40 blocks in a path, changed round | 656 | x | 20 x 39 | 741 | 780 | 656 | 656 | 741 | 39 | 39 | 3360 | 15340 | 315588
+40 blocks in a path, changed round | 656 | w | 20 x 39 | 741 | 780 | 656 | 656 | 741 | 39 | 39 | 3360 | 780 | 315588
+40 blocks in a path, changed round | 656 | p | tests only | 741 | 780 | - | - | - | - | - | 3360 | 15340 | 0
+40 blocks in a path, changed round | 656 | v | tests only | 741 | 780 | - | - | - | - | - | 3360 | 780 | 0
+40 blocks in a ring | 640 | n | 20 x 39 | 0 | 780 | 640 | 640 | 0 | 780 | 780 | 0 | 0 | 3745473
+40 blocks in a ring | 640 | x | 20 x 39 | 703 | 780 | 640 | 640 | 703 | 77 | 77 | 3280 | 16042 | 500425
+40 blocks in a ring | 640 | w | 20 x 39 | 703 | 780 | 640 | 640 | 703 | 77 | 77 | 3280 | 780 | 500425
+40 blocks in a ring | 640 | p | tests only | 703 | 780 | - | - | - | - | - | 3280 | 16042 | 0
+40 blocks in a ring | 640 | v | tests only | 703 | 780 | - | - | - | - | - | 3280 | 780 | 0
+20 rows and 20 columns | 2160 | n | 20 x 39 | 0 | 780 | 2160 | 2502 | 0 | 780 | 780 | 0 | 0 | 210380
+20 rows and 20 columns | 2160 | x | 20 x 39 | 380 | 780 | 2160 | 2502 | 380 | 400 | 400 | 760 | 7020 | 121560
+20 rows and 20 columns | 2160 | w | 20 x 39 | 190 | 780 | 2160 | 2502 | 190 | 590 | 590 | 760 | 780 | 162550
+20 rows and 20 columns | 2160 | p | tests only | 380 | 780 | - | - | - | - | - | 760 | 7020 | 0
+20 rows and 20 columns | 2160 | v | tests only | 190 | 780 | - | - | - | - | - | 760 | 780 | 0
+40 blocks with two images | 512 | n | 20 x 39 | 0 | 780 | 512 | 512 | 702 | 78 | 78 | 0 | 0 | 31412
+40 blocks with two images | 512 | x | 20 x 39 | 400 | 780 | 512 | 512 | 722 | 58 | 58 | 760 | 7400 | 24972
+40 blocks with two images | 512 | w | 20 x 39 | 400 | 780 | 512 | 512 | 722 | 58 | 58 | 760 | 780 | 24972
+40 blocks with two images | 512 | p | tests only | 400 | 780 | - | - | - | - | - | 760 | 7400 | 0
+40 blocks with two images | 512 | v | tests only | 400 | 780 | - | - | - | - | - | 760 | 780 | 0
+10 blocks with one bit each | 1023 | n | 5 x 9 | 0 | 45 | 768 | 2816 | 0 | 45 | 9 | 0 | 0 | 3925
+10 blocks with one bit each | 1023 | x | 5 x 9 | 0 | 45 | 768 | 2816 | 0 | 45 | 9 | 120 | 495 | 3925
+10 blocks with one bit each | 1023 | w | 5 x 9 | 0 | 45 | 768 | 2816 | 0 | 45 | 9 | 120 | 45 | 3925
+10 blocks with one bit each | 1023 | p | tests only | 0 | 45 | - | - | - | - | - | 120 | 495 | 0
+10 blocks with one bit each | 1023 | v | tests only | 0 | 45 | - | - | - | - | - | 120 | 45 | 0
