@@ -55,3 +55,5 @@ about that one can be `x ≥ 8` and `x ≤ 0`, which step M53 doesn't put togeth
 - **S3:** the 95th percentile against `kept` is at most 1.10 for the same four kinds, where `kept` takes 0.1 ms or more.
 - **S4:** each request about a known contradiction has a derivation, with at most 64 bits.
 - Reported only: what `spare` still adds with `all`, how the ways part.
+
+**The same day, after both runs of both questions:** `why.py` asks where a new run stops at the moments that it misses, for the kind `edit`. There was no rule for it, and it only explains. `repeat.py` is rule R0.

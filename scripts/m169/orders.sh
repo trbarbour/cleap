@@ -13,6 +13,6 @@ each() {
 }
 follow() { "$m169" all trace "$out/streams/$1.$2" "$3"; }
 clock() { "$m169" orders "$out/streams/$1.$2" "$3" 5; }
-each follow | xz -6 > "$out/trace-all.tsv.xz"
+each follow | python3 -B "$here/pack.py" | xz -9e > "$out/trace-all.tsv.xz"
 each clock | xz -9 > "$out/times-orders.tsv.xz"
 python3 -B "$here/orders.py" "$out"

@@ -290,6 +290,18 @@ def hold (streams : Array Stream) (way : String) (asked : Bool) (copies edits : 
   let after ← resident
   IO.println s!"{way}\t{if asked then 1 else 0}\t{edits}\t{gone}\t{after - before}\t{held.size}"
 
+/-- **Where a new run stops**, at each moment of a stream: `!` for a contradiction, `c` if all unknowns of the order are out and nothing shows, `r` beside a condition on remainders, `w` over the limit of rows. -/
+def ends (limit : Nat) (s : Stream) : IO Unit := do
+  let letter := fun (rows : List Row) =>
+    let o := run limit s.unknowns s.order rows
+    if M125Lazy.shows o then "!" else match o.fin with
+      | .complete => "c"
+      | .residual .. => "r"
+      | .wide .. => "w"
+      | .absent _ => "a"
+  let moments := s.edits.foldl (fun (rows, said) e => (e.2.1.on rows, said ++ letter (e.2.1.on rows))) (s.start, letter s.start)
+  IO.println s!"{s.name}\t{moments.2}"
+
 def main (args : List String) : IO Unit := do
   let (all, args) := match args with
     | "all" :: rest => (true, rest)
@@ -298,10 +310,11 @@ def main (args : List String) : IO Unit := do
   let numeral := fun (s : String) => IO.ofExcept (number s)
   match args with
   | ["trace", file, limit] => for (s, j) in (← streams file).zipIdx do trace (← numeral limit) j s
+  | ["ends", file, limit] => for s in ← streams file do ends (← numeral limit) s
   | ["hold", file, way, asked, copies, edits] => hold (← streams file) way (asked == "1") (← numeral copies) (← numeral edits)
   | ["orders", file, limit, times] => for (s, j) in (← streams file).zipIdx do measure both (← numeral limit) (← numeral times) j s
   | [file, limit, times] => for (s, j) in (← streams file).zipIdx do measure (ways.map (·, none)) (← numeral limit) (← numeral times) j s
-  | _ => throw (.userError "m169 [all] FILE LIMIT TIMES | m169 orders FILE LIMIT TIMES | m169 trace FILE LIMIT | m169 hold FILE WAY 0|1 COPIES EDITS")
+  | _ => throw (.userError "m169 [all] FILE LIMIT TIMES | m169 orders FILE LIMIT TIMES | m169 [all] trace FILE LIMIT | m169 [all] ends FILE LIMIT | m169 hold FILE WAY 0|1 COPIES EDITS")
 
 end M169Measure
 

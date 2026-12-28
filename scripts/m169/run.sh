@@ -2,6 +2,8 @@
 # Step M169 (doc/TASK-LEAN-AFTER-1258.md): the measurement behind doc/reports/REPORT-M169.md. Outside the build and CI. PROTOCOL.md says what is compared.
 #   scripts/m169/run.sh DIR    after `lake build`, and `pip install z3-solver`, on a machine that does nothing else. Everything but the times and the memory is the same in each run.
 #   scripts/m169/evidence.py scripts/m169/recorded    reads the recorded run again
+#   scripts/m169/repeat.py DIR DIR    rule R0 on two runs
+#   scripts/m169/why.py DIR    where a new run stops at what it misses, for the kind `edit`
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 out=$(mkdir -p "$1" && cd "$1" && pwd)
@@ -18,7 +20,7 @@ follow() { "$m169" trace "$out/streams/$1.$2" "$3"; }
 clock() { "$m169" "$out/streams/$1.$2" "$3" 5; }
 hold() { "$m169" hold "$out/streams/$1.$2" "$3" "$4" "$5" "$6" | sed "s/^/$1\t$2\t/"; }
 [ -e "$out/truth.tsv.xz" ] || python3 -B "$here/truth.py" "$out"
-each follow | xz -6 > "$out/trace.tsv.xz"
+each follow | python3 -B "$here/pack.py" | xz -9e > "$out/trace.tsv.xz"
 each clock | xz -9 > "$out/times.tsv.xz"
 for set in $sets; do
   for asked in 0 1; do

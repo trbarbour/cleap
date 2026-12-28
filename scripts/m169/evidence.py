@@ -9,6 +9,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import NamedTuple
 
+from pack import unpack
+
 BEFORE = ("fresh", "unit", "sparse", "difference", "mixed", "later", "held", "drawn")
 SETS = (*BEFORE, "coarse", "unseen")
 Part = tuple[str, str]
@@ -56,7 +58,8 @@ def moment(code: str) -> Moment:
 
 
 class Parting(NamedTuple):
-    """Where one way still knows and the other doesn't: the kind of the stream, the class of the edit, what either had before."""
+    """Where one way still knows and the other doesn't: whether the set is one of step M160's, the kind of the stream, the class of the edit, what either had before."""
+    old: bool
     kind: str
     edit: str
     before: str
@@ -69,7 +72,7 @@ def truths(where: Path) -> dict[tuple[str, str, str], str]:
 def follow(where: Path, partings: dict[tuple[str, str], Counter[Parting]], moments: dict[tuple[str, str], Counter[Parting]], trace: str = "trace.tsv.xz") -> dict[Where, Counter[str]]:
     """What happened at each moment. The ways of a stream and a rate stand one after the other."""
     out: dict[Where, Counter[str]] = {}
-    source = lines(where / trace)
+    source = unpack(lines(where / trace))
     truth = truths(where)
     for head in source:
         group = [head, *(next(source) for _ in WAYS[1:])]
@@ -85,7 +88,7 @@ def follow(where: Path, partings: dict[tuple[str, str], Counter[Parting]], momen
                 if one.known != "." and two.known == ".":
                     if parted is None:
                         assert i > 0 and seen[a][i - 1].known != "." and seen[b][i - 1].known != ".", "the two part only at an edit, and both knew before"
-                        parted = Parting(kind, edits[i - 1], seen[a][i - 1].known + seen[b][i - 1].known)
+                        parted = Parting(name != "unseen", kind, edits[i - 1], seen[a][i - 1].known + seen[b][i - 1].known)
                         partings.setdefault((a, b), Counter())[parted] += 1
                     moments.setdefault((a, b), Counter())[parted] += 1
                 else:
@@ -186,9 +189,9 @@ def main() -> None:
     print("\n== where two ways part: which one still knows and which one doesn't, by the edit at which they part")
     for a, b in PAIRS:
         n, m = partings.get((a, b), Counter()), moments.get((a, b), Counter())
-        print(f"  {a} and not {b}: {sum(m.values())} moments, {sum(n.values())} places")
+        print(f"  {a} and not {b}: {sum(m.values())} moments, {sum(n.values())} places. In step M160's sets: {sum(k for p, k in m.items() if p.old)} moments, {sum(k for p, k in n.items() if p.old)} places")
         for p, k in sorted(m.items(), key=lambda x: -x[1]):
-            print(f"    {k} moments, {n[p]} places: {p.kind}, {p.edit}, before {p.before}")
+            print(f"    {k} moments, {n[p]} places: {"step M160's sets" if p.old else "unseen"}, {p.kind}, {p.edit}, before {p.before}")
 
     for part in PARTS:
         print(f"\n== {part[0]}, at most {part[1]} rows, all sets")

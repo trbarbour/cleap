@@ -1,0 +1,194 @@
+
+== step M160's sets, all kinds
+  0%: moments 609399, no solution 405033; known by any without the first unknown 236465, with it 247877
+    fresh: knows 219848, with all 229049; misses 185185, with all 175984; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 609399, with all 609399
+    names: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 404055, with all 394413
+    how: knows 233463, with all 244554; misses 171570, with all 160479; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 403421, with all 394037
+    both: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 404055, with all 394413
+    regain: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 404055, with all 394413
+    shared: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 404055, with all 394413
+    late: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 404055, with all 394413
+    kept: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 404055, with all 394413
+    rebuilt: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 404055, with all 394413
+    once: knows 219848, with all 229049; misses 185185, with all 175984; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 609399, with all 609399
+    early: knows 236425, with all 247835; misses 168608, with all 157198; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 398360, with all 388460
+    spare: knows 236392, with all 247805; misses 168641, with all 157228; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 402985, with all 393284
+  10%: moments 609399, no solution 405033; known by any without the first unknown 236494, with it 247908
+    fresh: knows 219848, with all 229049; misses 185185, with all 175984; asked and missed 18576, with all 17645; without a derivation 57, with all 57; runs 609399, with all 609399
+    names: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 17033, with all 15907; without a derivation 420, with all 402; runs 404055, with all 394413
+    how: knows 233463, with all 244554; misses 171570, with all 160479; asked and missed 17177, with all 16082; without a derivation 81, with all 77; runs 403423, with all 394039
+    both: knows 235317, with all 246723; misses 169716, with all 158310; asked and missed 17010, with all 15883; without a derivation 381, with all 370; runs 401735, with all 391928
+    regain: knows 235468, with all 246896; misses 169565, with all 158137; asked and missed 16998, with all 15867; without a derivation 388, with all 380; runs 401457, with all 391618
+    shared: knows 235468, with all 246896; misses 169565, with all 158137; asked and missed 16998, with all 15867; without a derivation 388, with all 380; runs 401457, with all 391618
+    late: knows 235499, with all 246897; misses 169534, with all 158136; asked and missed 16997, with all 15868; without a derivation 361, with all 361; runs 401426, with all 391615
+    kept: knows 235866, with all 247233; misses 169167, with all 157800; asked and missed 16972, with all 15844; without a derivation 0, with all 0; runs 401012, with all 391221
+    rebuilt: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 17033, with all 15907; without a derivation 0, with all 0; runs 404055, with all 394413
+    once: knows 219848, with all 229049; misses 185185, with all 175984; asked and missed 18576, with all 17645; without a derivation 0, with all 0; runs 609399, with all 609399
+    early: knows 236453, with all 247863; misses 168580, with all 157170; asked and missed 16887, with all 15757; without a derivation 0, with all 0; runs 398318, with all 388419
+    spare: knows 236441, with all 247856; misses 168592, with all 157177; asked and missed 16888, with all 15758; without a derivation 0, with all 0; runs 400565, with all 390747
+  100%: moments 609399, no solution 405033; known by any without the first unknown 236537, with it 247973
+    fresh: knows 219848, with all 229049; misses 185185, with all 175984; asked and missed 185185, with all 175984; without a derivation 511, with all 511; runs 609399, with all 609399
+    names: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 169991, with all 158671; without a derivation 4245, with all 4115; runs 404055, with all 394413
+    how: knows 233446, with all 244537; misses 171587, with all 160496; asked and missed 171587, with all 160496; without a derivation 730, with all 708; runs 403441, with all 394057
+    both: knows 235677, with all 247047; misses 169356, with all 157986; asked and missed 169356, with all 157986; without a derivation 2790, with all 2824; runs 399422, with all 389604
+    regain: knows 236109, with all 247521; misses 168924, with all 157512; asked and missed 168924, with all 157512; without a derivation 3113, with all 3160; runs 398736, with all 388840
+    shared: knows 236109, with all 247521; misses 168924, with all 157512; asked and missed 168924, with all 157512; without a derivation 3113, with all 3157; runs 398736, with all 388840
+    late: knows 236109, with all 247521; misses 168924, with all 157512; asked and missed 168924, with all 157512; without a derivation 3113, with all 3160; runs 398736, with all 388840
+    kept: knows 236374, with all 247723; misses 168659, with all 157310; asked and missed 168659, with all 157310; without a derivation 0, with all 0; runs 398537, with all 388710
+    rebuilt: knows 235042, with all 246362; misses 169991, with all 158671; asked and missed 169991, with all 158671; without a derivation 0, with all 0; runs 404055, with all 394413
+    once: knows 219848, with all 229049; misses 185185, with all 175984; asked and missed 185185, with all 175984; without a derivation 0, with all 0; runs 609399, with all 609399
+    early: knows 236497, with all 247929; misses 168536, with all 157104; asked and missed 168536, with all 157104; without a derivation 0, with all 0; runs 398228, with all 388296
+    spare: knows 236490, with all 247932; misses 168543, with all 157101; asked and missed 168543, with all 157101; without a derivation 0, with all 0; runs 398443, with all 388534
+
+== the unseen set, all kinds
+  0%: moments 76500, no solution 54451; known by any without the first unknown 28049, with it 30874
+    fresh: knows 25217, with all 27336; misses 29234, with all 27115; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 76500, with all 76500
+    names: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 52142, with all 49723
+    how: knows 27465, with all 30202; misses 26986, with all 24249; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 52171, with all 49765
+    both: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 52142, with all 49723
+    regain: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 52142, with all 49723
+    shared: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 52142, with all 49723
+    late: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 52142, with all 49723
+    kept: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 52142, with all 49723
+    rebuilt: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 52142, with all 49723
+    once: knows 25217, with all 27336; misses 29234, with all 27115; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 76500, with all 76500
+    early: knows 28041, with all 30866; misses 26410, with all 23585; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 51397, with all 48865
+    spare: knows 28040, with all 30865; misses 26411, with all 23586; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 51914, with all 49434
+  10%: moments 76500, no solution 54451; known by any without the first unknown 28049, with it 30875
+    fresh: knows 25217, with all 27336; misses 29234, with all 27115; asked and missed 2917, with all 2687; without a derivation 1, with all 1; runs 76500, with all 76500
+    names: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 2664, with all 2373; without a derivation 58, with all 59; runs 52142, with all 49723
+    how: knows 27465, with all 30202; misses 26986, with all 24249; asked and missed 2700, with all 2410; without a derivation 1, with all 1; runs 52171, with all 49765
+    both: knows 27870, with all 30671; misses 26581, with all 23780; asked and missed 2660, with all 2365; without a derivation 51, with all 52; runs 51825, with all 49325
+    regain: knows 27888, with all 30692; misses 26563, with all 23759; asked and missed 2658, with all 2362; without a derivation 53, with all 54; runs 51804, with all 49300
+    shared: knows 27888, with all 30692; misses 26563, with all 23759; asked and missed 2658, with all 2362; without a derivation 53, with all 54; runs 51804, with all 49300
+    late: knows 27888, with all 30694; misses 26563, with all 23757; asked and missed 2658, with all 2362; without a derivation 52, with all 53; runs 51804, with all 49297
+    kept: knows 27947, with all 30733; misses 26504, with all 23718; asked and missed 2654, with all 2360; without a derivation 0, with all 0; runs 51731, with all 49243
+    rebuilt: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 2664, with all 2373; without a derivation 0, with all 0; runs 52142, with all 49723
+    once: knows 25217, with all 27336; misses 29234, with all 27115; asked and missed 2917, with all 2687; without a derivation 0, with all 0; runs 76500, with all 76500
+    early: knows 28041, with all 30866; misses 26410, with all 23585; asked and missed 2643, with all 2345; without a derivation 0, with all 0; runs 51396, with all 48864
+    spare: knows 28040, with all 30865; misses 26411, with all 23586; asked and missed 2643, with all 2345; without a derivation 0, with all 0; runs 51653, with all 49135
+  100%: moments 76500, no solution 54451; known by any without the first unknown 28049, with it 30882
+    fresh: knows 25217, with all 27336; misses 29234, with all 27115; asked and missed 29234, with all 27115; without a derivation 13, with all 13; runs 76500, with all 76500
+    names: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 26679, with all 23933; without a derivation 595, with all 606; runs 52142, with all 49723
+    how: knows 27465, with all 30202; misses 26986, with all 24249; asked and missed 26986, with all 24249; without a derivation 12, with all 12; runs 52170, with all 49764
+    both: knows 27891, with all 30708; misses 26560, with all 23743; asked and missed 26560, with all 23743; without a derivation 389, with all 399; runs 51570, with all 49047
+    regain: knows 27977, with all 30801; misses 26474, with all 23650; asked and missed 26474, with all 23650; without a derivation 464, with all 464; runs 51468, with all 48937
+    shared: knows 27977, with all 30801; misses 26474, with all 23650; asked and missed 26474, with all 23650; without a derivation 462, with all 462; runs 51468, with all 48937
+    late: knows 27977, with all 30801; misses 26474, with all 23650; asked and missed 26474, with all 23650; without a derivation 464, with all 464; runs 51468, with all 48937
+    kept: knows 28023, with all 30806; misses 26428, with all 23645; asked and missed 26428, with all 23645; without a derivation 0, with all 0; runs 51416, with all 48927
+    rebuilt: knows 27772, with all 30518; misses 26679, with all 23933; asked and missed 26679, with all 23933; without a derivation 0, with all 0; runs 52142, with all 49723
+    once: knows 25217, with all 27336; misses 29234, with all 27115; asked and missed 29234, with all 27115; without a derivation 0, with all 0; runs 76500, with all 76500
+    early: knows 28045, with all 30878; misses 26406, with all 23573; asked and missed 26406, with all 23573; without a derivation 0, with all 0; runs 51383, with all 48840
+    spare: knows 28045, with all 30878; misses 26406, with all 23573; asked and missed 26406, with all 23573; without a derivation 0, with all 0; runs 51397, with all 48864
+
+== everything, all kinds
+  0%: moments 685899, no solution 459484; known by any without the first unknown 264514, with it 278751
+    fresh: knows 245065, with all 256385; misses 214419, with all 203099; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 685899, with all 685899
+    names: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 456197, with all 444136
+    how: knows 260928, with all 274756; misses 198556, with all 184728; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 455592, with all 443802
+    both: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 456197, with all 444136
+    regain: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 456197, with all 444136
+    shared: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 456197, with all 444136
+    late: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 456197, with all 444136
+    kept: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 456197, with all 444136
+    rebuilt: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 456197, with all 444136
+    once: knows 245065, with all 256385; misses 214419, with all 203099; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 685899, with all 685899
+    early: knows 264466, with all 278701; misses 195018, with all 180783; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 449757, with all 437325
+    spare: knows 264432, with all 278670; misses 195052, with all 180814; asked and missed 0, with all 0; without a derivation 0, with all 0; runs 454899, with all 442718
+  10%: moments 685899, no solution 459484; known by any without the first unknown 264543, with it 278783
+    fresh: knows 245065, with all 256385; misses 214419, with all 203099; asked and missed 21493, with all 20332; without a derivation 58, with all 58; runs 685899, with all 685899
+    names: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 19697, with all 18280; without a derivation 478, with all 461; runs 456197, with all 444136
+    how: knows 260928, with all 274756; misses 198556, with all 184728; asked and missed 19877, with all 18492; without a derivation 82, with all 78; runs 455594, with all 443804
+    both: knows 263187, with all 277394; misses 196297, with all 182090; asked and missed 19670, with all 18248; without a derivation 432, with all 422; runs 453560, with all 441253
+    regain: knows 263356, with all 277588; misses 196128, with all 181896; asked and missed 19656, with all 18229; without a derivation 441, with all 434; runs 453261, with all 440918
+    shared: knows 263356, with all 277588; misses 196128, with all 181896; asked and missed 19656, with all 18229; without a derivation 441, with all 434; runs 453261, with all 440918
+    late: knows 263387, with all 277591; misses 196097, with all 181893; asked and missed 19655, with all 18230; without a derivation 413, with all 414; runs 453230, with all 440912
+    kept: knows 263813, with all 277966; misses 195671, with all 181518; asked and missed 19626, with all 18204; without a derivation 0, with all 0; runs 452743, with all 440464
+    rebuilt: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 19697, with all 18280; without a derivation 0, with all 0; runs 456197, with all 444136
+    once: knows 245065, with all 256385; misses 214419, with all 203099; asked and missed 21493, with all 20332; without a derivation 0, with all 0; runs 685899, with all 685899
+    early: knows 264494, with all 278729; misses 194990, with all 180755; asked and missed 19530, with all 18102; without a derivation 0, with all 0; runs 449714, with all 437283
+    spare: knows 264481, with all 278721; misses 195003, with all 180763; asked and missed 19531, with all 18103; without a derivation 0, with all 0; runs 452218, with all 439882
+  100%: moments 685899, no solution 459484; known by any without the first unknown 264586, with it 278855
+    fresh: knows 245065, with all 256385; misses 214419, with all 203099; asked and missed 214419, with all 203099; without a derivation 524, with all 524; runs 685899, with all 685899
+    names: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 196670, with all 182604; without a derivation 4840, with all 4721; runs 456197, with all 444136
+    how: knows 260911, with all 274739; misses 198573, with all 184745; asked and missed 198573, with all 184745; without a derivation 742, with all 720; runs 455611, with all 443821
+    both: knows 263568, with all 277755; misses 195916, with all 181729; asked and missed 195916, with all 181729; without a derivation 3179, with all 3223; runs 450992, with all 438651
+    regain: knows 264086, with all 278322; misses 195398, with all 181162; asked and missed 195398, with all 181162; without a derivation 3577, with all 3624; runs 450204, with all 437777
+    shared: knows 264086, with all 278322; misses 195398, with all 181162; asked and missed 195398, with all 181162; without a derivation 3575, with all 3619; runs 450204, with all 437777
+    late: knows 264086, with all 278322; misses 195398, with all 181162; asked and missed 195398, with all 181162; without a derivation 3577, with all 3624; runs 450204, with all 437777
+    kept: knows 264397, with all 278529; misses 195087, with all 180955; asked and missed 195087, with all 180955; without a derivation 0, with all 0; runs 449953, with all 437637
+    rebuilt: knows 262814, with all 276880; misses 196670, with all 182604; asked and missed 196670, with all 182604; without a derivation 0, with all 0; runs 456197, with all 444136
+    once: knows 245065, with all 256385; misses 214419, with all 203099; asked and missed 214419, with all 203099; without a derivation 0, with all 0; runs 685899, with all 685899
+    early: knows 264542, with all 278807; misses 194942, with all 180677; asked and missed 194942, with all 180677; without a derivation 0, with all 0; runs 449611, with all 437136
+    spare: knows 264535, with all 278810; misses 194949, with all 180674; asked and missed 194949, with all 180674; without a derivation 0, with all 0; runs 449840, with all 437398
+
+== where two ways part, with all
+  shared and not kept: 282 moments, 64 places
+  kept and not shared: 867 moments, 213 places
+  shared and not early: 54 moments, 18 places
+  kept and not early: 34 moments, 8 places
+  early and not shared: 3501 moments, 1012 places
+  early and not kept: 2896 moments, 845 places
+  shared and not spare: 37 moments, 15 places
+  kept and not spare: 0 moments, 0 places
+  early and not spare: 70 moments, 26 places
+  spare and not early: 34 moments, 8 places
+
+== with all: lines and bits
+  turns, 200: fresh lines 2.59, at most 12, bits 79, shared lines 2.67, at most 12, bits 80, kept lines 2.23, at most 12, bits 80, spare lines 2.23, at most 12, bits 80
+  seeds, 200: fresh lines 2.51, at most 9, bits 108, shared lines 2.56, at most 9, bits 79, kept lines 2.07, at most 9, bits 79, spare lines 2.07, at most 9, bits 79
+  edit, 200: fresh lines 2.56, at most 11, bits 108, shared lines 2.68, at most 11, bits 79, kept lines 2.59, at most 12, bits 79, spare lines 2.59, at most 12, bits 79
+  adds, 200: fresh lines 2.28, at most 8, bits 79, shared lines 2.56, at most 8, bits 79, kept lines 2.01, at most 8, bits 79, spare lines 2.01, at most 8, bits 79
+  grow, 200: fresh lines 2.38, at most 9, bits 79, shared lines 2.56, at most 8, bits 80, kept lines 2.06, at most 8, bits 80, spare lines 2.06, at most 8, bits 80
+  rise, 200: fresh lines 2.43, at most 11, bits 80, shared lines 2.58, at most 11, bits 80, kept lines 2.12, at most 11, bits 80, spare lines 2.12, at most 11, bits 80
+  recast, 200: fresh lines 3.10, at most 16, bits 188, shared lines 3.14, at most 16, bits 188, kept lines 3.79, at most 18, bits 188, spare lines 3.82, at most 18, bits 188
+  turns, 20: fresh lines 2.45, at most 9, bits 49, shared lines 2.52, at most 9, bits 47, kept lines 2.11, at most 11, bits 47, spare lines 2.12, at most 11, bits 47
+  seeds, 20: fresh lines 2.29, at most 8, bits 52, shared lines 2.37, at most 8, bits 47, kept lines 1.94, at most 8, bits 47, spare lines 1.94, at most 8, bits 47
+
+== time against fresh without the first unknown: fresh, shared, kept, spare, fresh, all, shared, all, kept, all, spare, all
+  turns, 200, 0%: 1.000 0.714 0.711 0.813 1.126 0.767 0.763 0.890; objects 1.000 0.702 0.704 0.795 1.090 0.733 0.736 0.848
+  turns, 200, 10%: 1.000 0.725 0.724 0.812 1.145 0.794 0.791 0.903; objects 1.000 0.707 0.707 0.791 1.104 0.751 0.751 0.855
+  turns, 200, 100%: 1.000 0.557 0.553 0.605 1.197 0.629 0.618 0.683; objects 1.000 0.541 0.527 0.577 1.174 0.600 0.577 0.638
+  seeds, 200, 0%: 1.000 0.640 0.639 0.659 1.132 0.679 0.677 0.702; objects 1.000 0.635 0.636 0.654 1.089 0.655 0.656 0.678
+  seeds, 200, 10%: 1.000 0.633 0.629 0.646 1.149 0.680 0.674 0.695; objects 1.000 0.623 0.619 0.637 1.101 0.650 0.645 0.666
+  seeds, 200, 100%: 1.000 0.466 0.463 0.473 1.193 0.511 0.501 0.513; objects 1.000 0.456 0.442 0.453 1.159 0.489 0.468 0.481
+  edit, 200, 0%: 1.000 0.611 0.609 0.626 1.144 0.650 0.646 0.667; objects 1.000 0.602 0.603 0.619 1.098 0.620 0.621 0.640
+  edit, 200, 10%: 1.000 0.621 0.614 0.629 1.160 0.674 0.662 0.679; objects 1.000 0.607 0.600 0.615 1.112 0.637 0.627 0.646
+  edit, 200, 100%: 1.000 0.474 0.471 0.479 1.204 0.531 0.519 0.526; objects 1.000 0.459 0.440 0.449 1.175 0.501 0.472 0.483
+  adds, 200, 0%: 1.000 0.353 0.352 0.351 1.090 0.361 0.359 0.357; objects 1.000 0.351 0.352 0.352 1.054 0.350 0.351 0.351
+  adds, 200, 10%: 1.000 0.361 0.358 0.357 1.096 0.377 0.373 0.371; objects 1.000 0.354 0.352 0.353 1.059 0.358 0.356 0.357
+  adds, 200, 100%: 1.000 0.278 0.277 0.275 1.108 0.298 0.290 0.288; objects 1.000 0.272 0.262 0.262 1.081 0.284 0.268 0.269
+  grow, 200, 0%: 1.000 0.496 0.495 0.494 1.149 0.519 0.517 0.517; objects 1.000 0.488 0.490 0.491 1.092 0.497 0.499 0.500
+  grow, 200, 10%: 1.000 0.518 0.513 0.510 1.157 0.556 0.550 0.547; objects 1.000 0.505 0.500 0.502 1.105 0.527 0.521 0.523
+  grow, 200, 100%: 1.000 0.382 0.375 0.372 1.179 0.423 0.407 0.403; objects 1.000 0.374 0.358 0.359 1.148 0.404 0.380 0.381
+  rise, 200, 0%: 1.000 0.530 0.528 0.529 1.128 0.543 0.542 0.543; objects 1.000 0.515 0.516 0.518 1.090 0.518 0.519 0.520
+  rise, 200, 10%: 1.000 0.545 0.536 0.535 1.144 0.572 0.562 0.561; objects 1.000 0.527 0.517 0.520 1.104 0.541 0.531 0.533
+  rise, 200, 100%: 1.000 0.396 0.389 0.388 1.190 0.431 0.416 0.414; objects 1.000 0.380 0.362 0.363 1.165 0.407 0.381 0.382
+  recast, 200, 0%: 1.000 0.574 0.571 0.601 1.132 0.602 0.598 0.638; objects 1.000 0.567 0.568 0.592 1.082 0.579 0.581 0.613
+  recast, 200, 10%: 1.000 0.611 0.594 0.615 1.148 0.663 0.638 0.667; objects 1.000 0.597 0.577 0.601 1.097 0.629 0.604 0.634
+  recast, 200, 100%: 1.000 0.498 0.512 0.524 1.201 0.565 0.558 0.575; objects 1.000 0.485 0.468 0.483 1.167 0.538 0.501 0.521
+  turns, 20, 0%: 1.000 0.754 0.751 0.860 1.080 0.794 0.791 0.929; objects 1.000 0.746 0.748 0.847 1.057 0.768 0.771 0.894
+  turns, 20, 10%: 1.000 0.768 0.766 0.860 1.094 0.826 0.823 0.942; objects 1.000 0.755 0.754 0.847 1.067 0.790 0.790 0.905
+  turns, 20, 100%: 1.000 0.600 0.594 0.653 1.137 0.661 0.648 0.720; objects 1.000 0.584 0.568 0.624 1.116 0.631 0.606 0.676
+  seeds, 20, 0%: 1.000 0.706 0.704 0.727 1.064 0.730 0.730 0.758; objects 1.000 0.705 0.707 0.728 1.046 0.717 0.718 0.744
+  seeds, 20, 10%: 1.000 0.705 0.701 0.719 1.079 0.741 0.734 0.758; objects 1.000 0.699 0.695 0.716 1.054 0.719 0.714 0.739
+  seeds, 20, 100%: 1.000 0.538 0.535 0.548 1.115 0.574 0.564 0.580; objects 1.000 0.528 0.512 0.526 1.094 0.553 0.531 0.548
+
+== rules
+  S1 kept with all misses at most half, 0%: False, 182604 of 196670
+  S1 kept with all misses at most half, 10%: False, 181518 of 195671
+  S1 kept with all misses at most half, 100%: False, 180955 of 195087
+  S2 kept with all against kept, 1.02, 0%: False, from 0.967 to 1.207, 22 of 40 fail: {'fresh turns': 1.095, 'unit turns': 1.207, 'sparse turns': 1.171, 'difference turns': 1.145, 'mixed turns': 1.094, 'later turns': 1.026, 'unseen turns': 1.033, 'fresh seeds': 1.094, 'unit seeds': 1.185, 'sparse seeds': 1.162, 'difference seeds': 1.156, 'mixed seeds': 1.073, 'fresh edit': 1.107, 'unit edit': 1.196, 'sparse edit': 1.172, 'difference edit': 1.162, 'mixed edit': 1.064, 'fresh recast': 1.055, 'unit recast': 1.149, 'sparse recast': 1.107, 'difference recast': 1.194, 'mixed recast': 1.069}
+  S2 kept with all against kept, 1.02, 10%: False, from 0.996 to 1.205, 31 of 40 fail: {'fresh turns': 1.114, 'unit turns': 1.198, 'sparse turns': 1.184, 'difference turns': 1.138, 'mixed turns': 1.123, 'later turns': 1.063, 'held turns': 1.026, 'drawn turns': 1.041, 'coarse turns': 1.037, 'unseen turns': 1.072, 'fresh seeds': 1.097, 'unit seeds': 1.186, 'sparse seeds': 1.163, 'difference seeds': 1.144, 'mixed seeds': 1.09, 'later seeds': 1.021, 'unseen seeds': 1.033, 'fresh edit': 1.119, 'unit edit': 1.205, 'sparse edit': 1.172, 'difference edit': 1.159, 'mixed edit': 1.087, 'later edit': 1.02, 'unseen edit': 1.041, 'fresh recast': 1.08, 'unit recast': 1.172, 'sparse recast': 1.132, 'difference recast': 1.202, 'mixed recast': 1.099, 'later recast': 1.031, 'unseen recast': 1.026}
+  S2 kept with all against kept, 1.02, 100%: False, from 1.011 to 1.221, 36 of 40 fail: {'fresh turns': 1.137, 'unit turns': 1.2, 'sparse turns': 1.216, 'difference turns': 1.112, 'mixed turns': 1.16, 'later turns': 1.121, 'held turns': 1.03, 'drawn turns': 1.098, 'coarse turns': 1.059, 'unseen turns': 1.12, 'fresh seeds': 1.101, 'unit seeds': 1.173, 'sparse seeds': 1.177, 'difference seeds': 1.116, 'mixed seeds': 1.102, 'later seeds': 1.06, 'drawn seeds': 1.027, 'coarse seeds': 1.027, 'unseen seeds': 1.054, 'fresh edit': 1.127, 'unit edit': 1.221, 'sparse edit': 1.188, 'difference edit': 1.137, 'mixed edit': 1.113, 'later edit': 1.075, 'drawn edit': 1.043, 'unseen edit': 1.1, 'fresh recast': 1.096, 'unit recast': 1.199, 'sparse recast': 1.141, 'difference recast': 1.158, 'mixed recast': 1.119, 'later recast': 1.057, 'drawn recast': 1.054, 'coarse recast': 1.027, 'unseen recast': 1.058}
+  S3 kept with all against kept, 95th percentile, 1.10, 0%: False, from 1.362 to 1.462, 4 of 4 fail: {'turns': 1.362, 'seeds': 1.438, 'edit': 1.462, 'recast': 1.454}
+  S3 kept with all against kept, 95th percentile, 1.10, 10%: False, from 1.386 to 1.478, 4 of 4 fail: {'turns': 1.386, 'seeds': 1.466, 'edit': 1.459, 'recast': 1.478}
+  S3 kept with all against kept, 95th percentile, 1.10, 100%: False, from 1.455 to 1.500, 4 of 4 fail: {'turns': 1.5, 'seeds': 1.463, 'edit': 1.455, 'recast': 1.472}
+  S2 spare with all against kept, 1.02, 0%: False, from 0.982 to 1.521, 31 of 40 fail: {'fresh turns': 1.369, 'unit turns': 1.521, 'sparse turns': 1.408, 'difference turns': 1.307, 'mixed turns': 1.298, 'later turns': 1.164, 'held turns': 1.129, 'drawn turns': 1.147, 'coarse turns': 1.12, 'unseen turns': 1.227, 'fresh seeds': 1.176, 'unit seeds': 1.275, 'sparse seeds': 1.21, 'difference seeds': 1.209, 'mixed seeds': 1.124, 'unseen seeds': 1.036, 'fresh edit': 1.169, 'unit edit': 1.243, 'sparse edit': 1.208, 'difference edit': 1.224, 'mixed edit': 1.099, 'unseen edit': 1.049, 'fresh recast': 1.143, 'unit recast': 1.319, 'sparse recast': 1.224, 'difference recast': 1.329, 'mixed recast': 1.119, 'later recast': 1.036, 'held recast': 1.026, 'drawn recast': 1.031, 'unseen recast': 1.037}
+  S2 spare with all against kept, 1.02, 10%: False, from 1.005 to 1.484, 38 of 40 fail: {'fresh turns': 1.355, 'unit turns': 1.484, 'sparse turns': 1.389, 'difference turns': 1.284, 'mixed turns': 1.306, 'later turns': 1.177, 'held turns': 1.122, 'drawn turns': 1.157, 'coarse turns': 1.138, 'unseen turns': 1.238, 'fresh seeds': 1.173, 'unit seeds': 1.269, 'sparse seeds': 1.198, 'difference seeds': 1.191, 'mixed seeds': 1.125, 'later seeds': 1.03, 'held seeds': 1.021, 'coarse seeds': 1.026, 'unseen seeds': 1.055, 'fresh edit': 1.17, 'unit edit': 1.243, 'sparse edit': 1.206, 'difference edit': 1.205, 'mixed edit': 1.111, 'later edit': 1.032, 'held edit': 1.028, 'coarse edit': 1.03, 'unseen edit': 1.07, 'fresh recast': 1.152, 'unit recast': 1.305, 'sparse recast': 1.211, 'difference recast': 1.286, 'mixed recast': 1.135, 'later recast': 1.047, 'held recast': 1.039, 'drawn recast': 1.034, 'coarse recast': 1.04, 'unseen recast': 1.062}
+  S2 spare with all against kept, 1.02, 100%: False, from 1.025 to 1.423, 40 of 40 fail: {'fresh turns': 1.324, 'unit turns': 1.423, 'sparse turns': 1.375, 'difference turns': 1.224, 'mixed turns': 1.302, 'later turns': 1.202, 'held turns': 1.106, 'drawn turns': 1.173, 'coarse turns': 1.128, 'unseen turns': 1.241, 'fresh seeds': 1.168, 'unit seeds': 1.239, 'sparse seeds': 1.21, 'difference seeds': 1.155, 'mixed seeds': 1.133, 'later seeds': 1.068, 'held seeds': 1.026, 'drawn seeds': 1.032, 'coarse seeds': 1.026, 'unseen seeds': 1.077, 'fresh edit': 1.169, 'unit edit': 1.244, 'sparse edit': 1.206, 'difference edit': 1.163, 'mixed edit': 1.133, 'later edit': 1.081, 'held edit': 1.029, 'drawn edit': 1.045, 'coarse edit': 1.025, 'unseen edit': 1.111, 'fresh recast': 1.144, 'unit recast': 1.28, 'sparse recast': 1.196, 'difference recast': 1.199, 'mixed recast': 1.146, 'later recast': 1.075, 'held recast': 1.031, 'drawn recast': 1.065, 'coarse recast': 1.035, 'unseen recast': 1.093}
+  S3 spare with all against kept, 95th percentile, 1.10, 0%: False, from 1.502 to 1.928, 4 of 4 fail: {'turns': 1.928, 'seeds': 1.502, 'edit': 1.563, 'recast': 1.702}
+  S3 spare with all against kept, 95th percentile, 1.10, 10%: False, from 1.532 to 1.996, 4 of 4 fail: {'turns': 1.996, 'seeds': 1.564, 'edit': 1.532, 'recast': 1.718}
+  S3 spare with all against kept, 95th percentile, 1.10, 100%: False, from 1.522 to 1.854, 4 of 4 fail: {'turns': 1.854, 'seeds': 1.621, 'edit': 1.522, 'recast': 1.669}
+  most lost by kept with all against kept in a stream: 696 us, most won 773 us
+  S4 no request without a derivation: True; largest number 188 bits
