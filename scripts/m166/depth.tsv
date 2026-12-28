@@ -1,0 +1,9 @@
+bakery-10	11	depth	today=40	picked=40	rows=40	always=40
+bakery-28	29	depth	today=76	picked=76	rows=76	always=76
+exams-5	25	depth	today=61	picked=61	rows=61	always=61
+dense-16-100	20	depth	today=52	picked=52	rows=52	always=52
+fill-32-15	15	depth	today=63	picked=63	rows=63	always=63
+dense-6-100	20	depth	today=42	picked=42	rows=42	always=42
+dense-12-100	20	depth	today=48	picked=48	rows=48	always=48
+dense-24-35	20	depth	today=60	picked=60	rows=60	always=60
+dense-48-100	20	depth	today=50	picked=50	rows=50	always=50
