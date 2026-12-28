@@ -190,9 +190,11 @@ FAULTS: Final = (
 def faults() -> None:
     with tempfile.TemporaryDirectory() as name:
         first = Path(name) / "right"
-        print(f"nothing is changed | {len(differing(program_of(first)))}", flush=True)
+        if bad := differing(program_of(first)):
+            fail(f"nothing is changed, and {len(bad)} requests differ, first {bad[0]}")
+        print("nothing is changed | 0", flush=True)
 
-        def one(n: int) -> str:
+        def one(n: int) -> tuple[bool, str]:
             what, part, instead = FAULTS[n]
             root = Path(name) / str(n)
             shutil.copytree(first, root)
@@ -201,10 +203,14 @@ def faults() -> None:
                 fail(f"the source doesn't have this once: {part}")
             stock.write_text(stock.read_text().replace(part, instead))
             bad = differing(program_of(root))
-            return f"{what} | {len(bad)} | " + (" // ".join(bad[0]) if bad else "NOT SEEN")
+            return bool(bad), f"{what} | {len(bad)} | " + (" // ".join(bad[0]) if bad else "NOT SEEN")
         with ThreadPoolExecutor(3) as pool:
-            for line in pool.map(one, range(len(FAULTS))):
+            seen = []
+            for noticed, line in pool.map(one, range(len(FAULTS))):
                 print(line, flush=True)
+                seen.append(noticed)
+        if not all(seen):
+            fail(f"{seen.count(False)} wrong programs aren't noticed")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
