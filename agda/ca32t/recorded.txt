@@ -1,0 +1,75 @@
+compared: 12000 requests with keys, 36109 row numbers. One process gives each row its text, equal to the account's text; 14227 texts go to a new process with keys of its own,
+with the account's status, answers from there, and rows with texts for its own numbers. The same by the number again, and by reading from the start
+  a number without a row: 21882
+  a place behind a split: 7696
+  a place with a first decision: 8400
+  a block that is cut behind the place: 1082
+  the other process has other keys: 10963
+wrong on purpose, the number of the row is taken for the number of answers before it. The keys are
+  in the plan's order: rows 2758, another place 1230, other answers from there 1230
+  in the reversed order: rows 2868, another place 1685, other answers from there 1685
+  one more, that nobody draws: rows 3356, another place 2441, other answers from there 2441
+  without one: rows 2428, another place 1192, other answers from there 1192
+  mixed, one of them twice: rows 2817, another place 1474, other answers from there 1474
+refused: 42681 texts, for another plan 14227, another fuel 14227, another first decision 14227
+refused: 9 malformed requests
+what one request enters: solver starts (CA15A.Solve.store), steps to a next row (CA23G.Cursor.next-in), writes to an index (CA11C.Compressed.put), digits read, digits written, symbols compared (CA22B.Text)
+Engines: n 16 rows by number, t the same with their texts; and in another process, for one answer from the first of these rows: r with its text, p by its number and the first keys again,
+z from the start with the number of answers before it. Behind r and p: so many rows by number, with texts, for the keys in the plan's own order
+case, engine | symbols in the text | solver | rows | put | read | written | compared
+one block of 4 names, a third of the rows, n | 619 | 1 | 0 | 3 | 623 | 309 | 612
+one block of 4 names, a third of the rows, t | 619 | 1 | 0 | 3 | 623 | 5317 | 612
+one block of 4 names, a third of the rows, r 0 | 619 | 1 | 0 | 3 | 920 | 622 | 1232
+one block of 4 names, a third of the rows, p 0 | 619 | 2 | 0 | 9 | 901 | 309 | 612
+one block of 4 names, a third of the rows, z | 619 | 1 | 18 | 3 | 312 | 309 | 612
+one block of 4 names, a third of the rows, r 16 | 619 | 2 | 0 | 6 | 943 | 5630 | 1232
+one block of 4 names, a third of the rows, p 16 | 619 | 3 | 0 | 12 | 924 | 5317 | 612
+one block of 4 names, the last row, n | 619 | 1 | 0 | 3 | 629 | 309 | 612
+one block of 4 names, the last row, t | 619 | 1 | 0 | 3 | 629 | 5317 | 612
+one block of 4 names, the last row, r 0 | 619 | 1 | 0 | 3 | 920 | 622 | 1232
+one block of 4 names, the last row, p 0 | 619 | 2 | 0 | 9 | 902 | 309 | 612
+one block of 4 names, the last row, z | 619 | 1 | 26 | 3 | 312 | 309 | 612
+one block of 4 names, the last row, r 16 | 619 | 2 | 0 | 6 | 943 | 5630 | 1232
+one block of 4 names, the last row, p 16 | 619 | 3 | 0 | 12 | 925 | 5317 | 612
+one block of 18 names, a third of the rows, n | 2718 | 1 | 0 | 43 | 2758 | 1357 | 2682
+one block of 18 names, a third of the rows, t | 2718 | 1 | 0 | 43 | 2758 | 23373 | 2682
+one block of 18 names, a third of the rows, r 0 | 2718 | 1 | 0 | 43 | 4054 | 2733 | 5401
+one block of 18 names, a third of the rows, p 0 | 2718 | 2 | 0 | 129 | 3999 | 1357 | 2682
+one block of 18 names, a third of the rows, z | 2718 | 1 | 349515 | 43 | 1364 | 1357 | 2682
+one block of 18 names, a third of the rows, r 16 | 2718 | 2 | 0 | 86 | 4135 | 24749 | 5401
+one block of 18 names, a third of the rows, p 16 | 2718 | 3 | 0 | 172 | 4080 | 23373 | 2682
+one block of 18 names, the last row, n | 2718 | 1 | 0 | 43 | 2774 | 1357 | 2682
+one block of 18 names, the last row, t | 2718 | 1 | 0 | 43 | 2774 | 23373 | 2682
+one block of 18 names, the last row, r 0 | 2718 | 1 | 0 | 43 | 4054 | 2733 | 5401
+one block of 18 names, the last row, p 0 | 2718 | 2 | 0 | 129 | 4000 | 1357 | 2682
+one block of 18 names, the last row, z | 2718 | 1 | 524268 | 43 | 1364 | 1357 | 2682
+one block of 18 names, the last row, r 16 | 2718 | 2 | 0 | 86 | 4089 | 24749 | 5401
+one block of 18 names, the last row, p 16 | 2718 | 3 | 0 | 172 | 4035 | 23373 | 2682
+33 blocks of 2 names in a chain, a third of the rows, n | 15204 | 33 | 0 | 9 | 10251 | 7498 | 14895
+33 blocks of 2 names in a chain, a third of the rows, t | 15204 | 33 | 0 | 9 | 10251 | 129654 | 14895
+33 blocks of 2 names in a chain, a third of the rows, r 0 | 15204 | 1 | 0 | 223 | 17745 | 15152 | 30100
+33 blocks of 2 names in a chain, a third of the rows, p 0 | 15204 | 34 | 0 | 229 | 12689 | 7498 | 14895
+33 blocks of 2 names in a chain, a third of the rows, z | 15204 | 2 | 8 | 225 | 7500 | 7498 | 14895
+33 blocks of 2 names in a chain, a third of the rows, r 16 | 15204 | 34 | 0 | 225 | 17906 | 136384 | 30100
+33 blocks of 2 names in a chain, a third of the rows, p 16 | 15204 | 67 | 0 | 231 | 12850 | 128730 | 14895
+33 blocks of 2 names in a chain, the last row, n | 19811 | 33 | 0 | 113 | 10267 | 7498 | 14895
+33 blocks of 2 names in a chain, the last row, t | 19811 | 33 | 0 | 113 | 10267 | 138622 | 14895
+33 blocks of 2 names in a chain, the last row, r 0 | 19811 | 1 | 0 | 109 | 20064 | 17471 | 34707
+33 blocks of 2 names in a chain, the last row, p 0 | 19811 | 34 | 0 | 327 | 12690 | 7498 | 14895
+33 blocks of 2 names in a chain, the last row, z | 19811 | 33 | 228 | 225 | 7502 | 7498 | 14895
+33 blocks of 2 names in a chain, the last row, r 16 | 19811 | 34 | 0 | 220 | 20104 | 141099 | 34707
+33 blocks of 2 names in a chain, the last row, p 16 | 19811 | 67 | 0 | 438 | 12730 | 131126 | 14895
+32 blocks of 4 names in a tree, a third of the rows, n | 24076 | 32 | 0 | 190 | 12459 | 11772 | 23382
+32 blocks of 4 names in a tree, a third of the rows, t | 24076 | 32 | 0 | 190 | 12459 | 205724 | 23382
+32 blocks of 4 names in a tree, a third of the rows, r 0 | 24076 | 1 | 0 | 221 | 24533 | 23894 | 47459
+32 blocks of 4 names in a tree, a third of the rows, p 0 | 24076 | 33 | 0 | 251 | 13048 | 11772 | 23382
+32 blocks of 4 names in a tree, a third of the rows, z | 24076 | 11 | 328 | 318 | 11776 | 11772 | 23382
+32 blocks of 4 names in a tree, a third of the rows, r 16 | 24076 | 33 | 0 | 283 | 24582 | 217846 | 47459
+32 blocks of 4 names in a tree, a third of the rows, p 16 | 24076 | 65 | 0 | 313 | 13097 | 205724 | 23382
+32 blocks of 4 names in a tree, the last row, n | 24076 | 32 | 0 | 190 | 12459 | 11772 | 23382
+32 blocks of 4 names in a tree, the last row, t | 24076 | 32 | 0 | 190 | 12459 | 205724 | 23382
+32 blocks of 4 names in a tree, the last row, r 0 | 24076 | 1 | 0 | 15 | 24533 | 23894 | 47459
+32 blocks of 4 names in a tree, the last row, p 0 | 24076 | 33 | 0 | 45 | 13048 | 11772 | 23382
+32 blocks of 4 names in a tree, the last row, z | 24076 | 32 | 987 | 318 | 11776 | 11772 | 23382
+32 blocks of 4 names in a tree, the last row, r 16 | 24076 | 33 | 0 | 84 | 24565 | 217846 | 47459
+32 blocks of 4 names in a tree, the last row, p 16 | 24076 | 65 | 0 | 114 | 13080 | 205724 | 23382
