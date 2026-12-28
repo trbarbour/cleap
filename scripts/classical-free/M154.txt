@@ -1,0 +1,4 @@
+# Step M154 (doc/TASK-LEAN-AFTER-1201.md): any result of a query with nested or named sums, a private variant that no command uses.
+Cleap/Bridge/M154Any.lean
+Cleap/Bridge/M154Named.lean
+Cleap/Tests/M154Tests.lean
