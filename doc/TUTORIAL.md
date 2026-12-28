@@ -145,6 +145,14 @@ All three runs report a budget cut at stage 2. [The expected messages](../Cleap/
 
 It says that there is no result, since `5 ≤ a + b`, `a ≤ 1` and `b ≤ 1` can't hold together. Both messages are right. `#logic_neg_show` tells you what the table's author allowed a program to conclude, and `#logic_neg_find` what is true of the query. The second one gives the program no certificate.
 
+The result of `partBare` is the total of both days, so you can ask for one total. With two hours at most on the first day and four on the second, seven is too much:
+
+```lean
+#logic_neg_find partBare.reply (Request.value (partBare.input 5 2 4) (.ofNat 7)) runB
+```
+
+It says that this value is excluded, and names the two caps and the requested value `7 ≤ a + b`. Ask for 6 and you get a plan.
+
 **Try your own case.** Can you change only the second day's cap to make the job possible? With a first-day cap of one, four is the smallest sufficient second cap. Try three, then four. If you need help, keep the entire output including the reason and cut.
 
 ## Where to go next

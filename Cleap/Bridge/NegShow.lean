@@ -1,4 +1,5 @@
 import Cleap.Bridge.GraphGenPair
+import Cleap.Bridge.M128Verdict
 import Cleap.Bridge.NegEvidence
 import Cleap.Bridge.NegSettled
 
@@ -370,12 +371,55 @@ def Asked.settle? (a : Asked) : MetaM (Option (Expr × Expr)) := do
 def Claim.about (c : Claim) (own same : Expr) : MetaM Claim :=
   return { statement := ← mkEq own c.statement.appArg!, proof := ← mkEqTrans (← mkCongrArg own.appFn! same) c.proof }
 
-/-- The kernel's verdict on a claim, under the limits of the options, as for any declaration. The environment isn't changed. -/
-def confirms (c : Claim) : MetaM (Except MessageData Unit) := do
+/-- **Why the kernel didn't confirm a claim.** Only the first of these says anything about the claim. -/
+inductive Unconfirmed where
+  | refused (why : MessageData)
+  /-- The check wasn't finished, so nothing is decided. -/
+  | stopped (limit : M128Verdict.Limit) (why : MessageData)
+
+instance : ToMessageData Unconfirmed := ⟨fun | .refused m | .stopped _ m => m⟩
+
+/-- How a kernel check ended that didn't accept. -/
+inductive Ending where
+  | interrupted
+  | stopped (limit : M128Verdict.Limit)
+  | refused
+
+/-- **By the kernel's constructor, never by text.** Every constructor that isn't an interruption or one of the three limits is a refusal. -/
+def Ending.of : Kernel.Exception → Ending
+  | .interrupted => .interrupted
+  | .deepRecursion => .stopped .depth
+  | .deterministicTimeout => .stopped .heartbeats
+  | .excessiveMemory => .stopped .memory
+  | _ => .refused
+
+/-- An interruption is thrown on. -/
+def Unconfirmed.of (x : Kernel.Exception) : MetaM Unconfirmed := do
+  let why := x.toMessageData (← getOptions)
+  match Ending.of x with
+  | .interrupted => throwInterruptException
+  | .stopped l => return .stopped l why
+  | .refused => return .refused why
+
+/-- The option that raises a limit of the kernel. -/
+def remedy? : M128Verdict.Limit → Option String
+  | .heartbeats => some "`set_option maxHeartbeats <num>`"
+  | .depth => some "`set_option maxRecDepth <num>`"
+  | .memory => none
+
+/-- The error where the kernel hasn't confirmed what is about to be shown. **A check that stopped is undecided**, and no refusal. -/
+def Unconfirmed.text : Unconfirmed → MessageData
+  | .refused why => m!"{showCmd}: the kernel does not confirm the reply read by reduction: {why}"
+  | .stopped l _ =>
+    let more := ((remedy? l).map fun o => s!"\nUse {o} to raise it.").getD ""
+    m!"{showCmd}: undecided: the kernel's check of the reply read by reduction stopped at {l.text}{more}"
+
+/-- The kernel's verdict on a claim, under the limits of the options, as for any declaration. The environment isn't changed. An interruption is thrown on. -/
+def confirms (c : Claim) : MetaM (Except Unconfirmed Unit) := do
   let opts ← getOptions
   let decl := .thmDecl { name := `_logicNegShow, levelParams := [], type := c.statement, value := c.proof }
   match (← getEnv).addDeclCore (Core.getMaxHeartbeats opts).toUSize (maxRecDepth.get opts).toUSize decl (← readThe Core.Context).cancelTk? with
-  | .error x => return .error (x.toMessageData opts)
+  | .error x => return .error (← Unconfirmed.of x)
   | .ok _ => return .ok ()
 
 /-- **The options of a read.** Smart unfolding is off: with it, a match inside `List.append` is tried with instances only, and the test for a cut doesn't
@@ -468,12 +512,12 @@ def Asked.record (asked : Asked) (settled : Option (Expr × Expr)) : MetaM Recor
   let (lit, r) ← read shown
   match ← confirms (← about (← wholeClaim shown lit)) with
   | .ok _ => return r
-  | .error x => throwError m!"{showCmd}: the kernel does not confirm the reply read by reduction: {x}"
+  | .error x => throwError x.text
 
-/-- The message for an answer. -/
+/-- The message for an answer. **The names are read first** (step M146): the kernel's check may use up the heartbeats, and then nothing more can be read. -/
 def Asked.text (asked : Asked) (settled : Option (Expr × Expr)) : MetaM String := do
-  let r ← asked.record settled
-  return r.text (← operandNames asked.type.getAppArgs)
+  let ops ← operandNames asked.type.getAppArgs
+  return (← asked.record settled).text ops
 
 /-- What the command shows. An answer that can't be settled, for whatever reason, is read with its test. -/
 def answerText (e : Term) : TermElabM String := do

@@ -11,9 +11,9 @@ open Cleap.Bridge Cleap.Bridge.NegTable Cleap.Bridge.NegFind
 
 namespace Cleap.Tests.M135BTests
 
-/-! ## A miss with the command's own limits, which the table answers
+/-! ## A miss with the command's limits of that time
 
-`2c·a = 2c·b + c` for `c = 10⁷⁷`. The last sum of the derivation needs 257 bits, and 256 are allowed. -/
+`2c·a = 2c·b + c` for `c = 10⁷⁷`. The last sum of the derivation needs 257 bits, and 256 were allowed, so the table answered. Since step M143A 1,024 are, and the search answers. -/
 
 @[logic] def far : N :=
   let a : N := free; let b : N := free
@@ -24,10 +24,10 @@ namespace Cleap.Tests.M135BTests
 def runFar : RunReport far.ctx far.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
-certified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)
-reason: the guards contradict one another: b ≥ a (guard 1 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000), a ≥ b + 1 (guard 1 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000); together b ≥ b + 1
-cuts of the round, beside the outcome: none
+info: no result at this input, since these can't hold together:
+  guard 1: 200000000000000000000000000000000000000000000000000000000000000000000000000000·a ≤ 200000000000000000000000000000000000000000000000000000000000000000000000000000·b + 100000000000000000000000000000000000000000000000000000000000000000000000000000
+  guard 1: 200000000000000000000000000000000000000000000000000000000000000000000000000000·b + 100000000000000000000000000000000000000000000000000000000000000000000000000000 ≤ 200000000000000000000000000000000000000000000000000000000000000000000000000000·a
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find far.replyAny (Request.any far.input) runFar
