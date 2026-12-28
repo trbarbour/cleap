@@ -1,0 +1,18 @@
+live MB, sampled at small collections (-G1 -A256k -F0.1), for one call
+case | charge | dispatched | variable program
+tiny: run 4, 4 short, 2 long | 0 | 0.05 | 0.05
+tiny: run 4, 4 short, 2 long | 1 | 0.05 | 0.05
+tiny: run 4, 4 short, 2 long | 2 | 0.05 | 0.05
+tiny: run 4, 4 short, 2 long | 3 | 0.05 | 0.05
+run 20, 10 short, 5 long | 0 | 0.08 | 0.08
+run 20, 10 short, 5 long | 1 | 0.08 | 0.08
+run 20, 10 short, 5 long | 2 | 0.08 | 0.08
+run 20, 10 short, 5 long | 3 | 0.08 | 0.08
+run 100, 100 short, 30 long | 0 | 0.62 | 0.42
+run 100, 100 short, 30 long | 1 | 0.60 | 0.42
+run 100, 100 short, 30 long | 2 | 0.57 | 0.41
+run 100, 100 short, 30 long | 3 | 0.42 | 0.42
+run 999, 120 short, 60 long, fuel 60 | 0 | 0.33 | 0.55
+run 999, 120 short, 60 long, fuel 60 | 1 | 0.47 | 0.58
+run 999, 120 short, 60 long, fuel 60 | 2 | 0.52 | 0.61
+run 999, 120 short, 60 long, fuel 60 | 3 | 0.64 | 0.64
