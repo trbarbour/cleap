@@ -1,0 +1,8 @@
+visits before the first pair, and calls of `known` in 20 calls that ask for the first pair only
+trees | keys | visits for them | visits for the record, with carried keys | keeps nothing | at once, shelf | at once, no shelf | for later, shelf
+nested 40 | 43 | 655 | 655 | 0 | 3151 | 29580 | 3063
+loose 40 | 80 | 1721 | 1721 | 0 | 36840 | 706020 | 36759
+captured 40 | 80 | 1721 | 82 | 0 | 38440 | 707620 | 38279
+triangle 60 | 120 | 3781 | 122 | 0 | 117630 | 2307000 | 117510
+common-last 5 | 10 | 2047 | 68 | 0 | 3936 | 42620 | 3841
+woven 6 | 12 | 8191 | 8191 | 0 | 8438 | 163820 | 8425

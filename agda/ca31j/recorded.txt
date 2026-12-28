@@ -1,0 +1,63 @@
+compared: 4257 lists of up to 6 demands of 0 to 3 units: each reply and the last one, in a batch with short steps and with CA30J's, one by one with the code and without, and as one demand
+  about one question: 696
+  about two: 3561
+  without a demand: 598
+  with a demand of no unit: 2520
+  with two of them in a row: 726
+  one question, not decided at the end: 58
+  one question, with demands after the end: 445
+  another code without a demand, refused by a batch only: 500
+noticed: the first question's reply goes on as the second question, other replies in 695 lists
+refused: 6 malformed requests
+what one request enters for a full plan with 255 splits, whose code has 2,316 numbers: steps over two codes (CA30J.Tied.same-code), starts of the solver (CA15A.Solve.store), steps to the split that is opened
+(CA28F.Inspect.open-at), bounds of a piece that are added (its bounds-in), steps over the pieces for their rows (its widths). Engines: q batch with short steps, c batch with CA30J's steps, e one by one with the code,
+u one by one by CA29J without a ticket, o all in one demand
+target; demands; engine | same-code | starts | open-at | bounds-in | widths
+early, 1 row; 255 demands of 1; q | 2317 | 2 | 8 | 81 | 18
+early, 1 row; 255 demands of 1; c | 2317 | 2 | 8 | 2304 | 18
+early, 1 row; 255 demands of 1; e | 590835 | 2 | 8 | 2304 | 18
+early, 1 row; 255 demands of 1; u | 0 | 2 | 8 | 2304 | 18
+early, 1 row; 255 demands of 1; o | 2317 | 2 | 8 | 46 | 18
+early, 1 row; 2 demands; q | 2317 | 2 | 8 | 46 | 18
+early, 1 row; 2 demands; c | 2317 | 2 | 8 | 55 | 18
+early, 1 row; 2 demands; e | 4634 | 2 | 8 | 55 | 18
+early, 1 row; 2 demands; u | 0 | 2 | 8 | 55 | 18
+early, 1 row; 2 demands; o | 2317 | 2 | 8 | 46 | 18
+early, 1 row; 255 demands of 0, then 255; q | 2317 | 2 | 8 | 46 | 18
+early, 1 row; 255 demands of 0, then 255; c | 2317 | 2 | 8 | 301 | 18
+early, 1 row; 255 demands of 0, then 255; e | 593152 | 2 | 8 | 301 | 18
+early, 1 row; 255 demands of 0, then 255; u | 0 | 2 | 8 | 301 | 18
+early, 1 row; 255 demands of 0, then 255; o | 2317 | 2 | 8 | 46 | 18
+half way, 128 of 256; 255 demands of 1; q | 2317 | 128 | 7808 | 16641 | 7938
+half way, 128 of 256; 255 demands of 1; c | 2317 | 128 | 7808 | 33024 | 7938
+half way, 128 of 256; 255 demands of 1; e | 590835 | 128 | 7808 | 33024 | 7938
+half way, 128 of 256; 255 demands of 1; u | 0 | 128 | 7808 | 33024 | 7938
+half way, 128 of 256; 255 demands of 1; o | 2317 | 128 | 7808 | 8386 | 7938
+half way, 128 of 256; 2 demands; q | 2317 | 128 | 7808 | 8514 | 7938
+half way, 128 of 256; 2 demands; c | 2317 | 128 | 7808 | 8514 | 7938
+half way, 128 of 256; 2 demands; e | 4634 | 128 | 7808 | 8514 | 7938
+half way, 128 of 256; 2 demands; u | 0 | 128 | 7808 | 8514 | 7938
+half way, 128 of 256; 2 demands; o | 2317 | 128 | 7808 | 8386 | 7938
+half way, 128 of 256; 255 demands of 0, then 255; q | 2317 | 128 | 7808 | 8386 | 7938
+half way, 128 of 256; 255 demands of 0, then 255; c | 2317 | 128 | 7808 | 8641 | 7938
+half way, 128 of 256; 255 demands of 0, then 255; e | 593152 | 128 | 7808 | 8641 | 7938
+half way, 128 of 256; 255 demands of 0, then 255; u | 0 | 128 | 7808 | 8641 | 7938
+half way, 128 of 256; 255 demands of 0, then 255; o | 2317 | 128 | 7808 | 8386 | 7938
+late, 257 of 256; 255 demands of 1; q | 2317 | 256 | 31871 | 65536 | 32128
+late, 257 of 256; 255 demands of 1; c | 2317 | 256 | 31871 | 65536 | 32128
+late, 257 of 256; 255 demands of 1; e | 590835 | 256 | 31871 | 65536 | 32128
+late, 257 of 256; 255 demands of 1; u | 0 | 256 | 31871 | 65536 | 32128
+late, 257 of 256; 255 demands of 1; o | 2317 | 256 | 31871 | 32897 | 32128
+late, 257 of 256; 2 demands; q | 2317 | 256 | 31871 | 33025 | 32128
+late, 257 of 256; 2 demands; c | 2317 | 256 | 31871 | 33025 | 32128
+late, 257 of 256; 2 demands; e | 4634 | 256 | 31871 | 33025 | 32128
+late, 257 of 256; 2 demands; u | 0 | 256 | 31871 | 33025 | 32128
+late, 257 of 256; 2 demands; o | 2317 | 256 | 31871 | 32897 | 32128
+late, 257 of 256; 255 demands of 0, then 255; q | 2317 | 256 | 31871 | 32897 | 32128
+late, 257 of 256; 255 demands of 0, then 255; c | 2317 | 256 | 31871 | 33152 | 32128
+late, 257 of 256; 255 demands of 0, then 255; e | 593152 | 256 | 31871 | 33152 | 32128
+late, 257 of 256; 255 demands of 0, then 255; u | 0 | 256 | 31871 | 33152 | 32128
+late, 257 of 256; 255 demands of 0, then 255; o | 2317 | 256 | 31871 | 32897 | 32128
+another target in the code; 255 demands of 1; q | 2 | 0 | 0 | 0 | 0
+another target in the code; 255 demands of 1; c | 2 | 0 | 0 | 0 | 0
+another target in the code; 255 demands of 1; e | 2 | 0 | 0 | 0 | 0

@@ -1,0 +1,17 @@
+20000 rows; the start of a process takes 4 ms (4 to 4)
+rows in a page | how | median ms (least to most) | allocated MB | most live MB
+1 | page by page | 49.1 (48.1 to 51.6) | 109.4 | 1.53
+1 | asked for in turn | 34.8 (33.8 to 35.4) | 68.8 | 1.17
+1 | joined, then once | 3313.6 (3248.2 to 3387.1) | 17602.1 | 4.71
+10 | page by page | 15.5 (15.3 to 15.9) | 31.3 | 0.24
+10 | asked for in turn | 13.7 (13.6 to 14.9) | 21.8 | 0.13
+10 | joined, then once | 225.6 (222.4 to 240.2) | 1474.5 | 1.98
+100 | page by page | 12.3 (11.4 to 12.8) | 23.1 | 0.10
+100 | asked for in turn | 11.3 (10.7 to 12.3) | 17.0 | 0.09
+100 | joined, then once | 29.4 (28.4 to 30.8) | 134.4 | 1.83
+1000 | page by page | 11.8 (11.3 to 12.0) | 22.0 | 0.16
+1000 | asked for in turn | 11.0 (10.7 to 11.5) | 16.5 | 0.16
+1000 | joined, then once | 18.5 (17.8 to 19.0) | 32.7 | 1.82
+20000 | page by page | 15.3 (14.8 to 15.5) | 17.1 | 1.82
+20000 | asked for in turn | 15.5 (14.6 to 15.7) | 17.1 | 1.79
+20000 | joined, then once | 15.0 (14.8 to 15.9) | 17.1 | 1.82

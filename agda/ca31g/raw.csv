@@ -1,0 +1,155 @@
+family,engine,round,milliseconds
+"10 blocks, two images of 128 tuples in turn",d,0,9.272030999909475
+10 blocks with their own weights for 256 tuples,o,0,2272.839342000225
+3 blocks with the same 256 tuples,e,0,43.159544999980426
+10 blocks with the same 256 tuples,e,0,201.69160200020997
+20 blocks with the same 256 tuples,d,0,20.853677000104653
+20 blocks with the same 256 tuples,e,0,277.5553419996868
+nothing,-,0,5.228223999893089
+20 blocks with the same 256 tuples,l,0,21123.113272999944
+"20 blocks, two images of 128 tuples in turn",l,0,8708.61272000002
+"3 blocks, two images of 128 tuples in turn",e,0,35.44745499993951
+10 blocks with the same 256 tuples,l,0,4799.747710999782
+"3 blocks, two images of 128 tuples in turn",d,0,4.547900000034133
+10 blocks with the same 256 tuples,d,0,8.998902999792335
+"3 blocks, two images of 128 tuples in turn",l,0,119.97645100018417
+3 blocks with the same 256 tuples,d,0,4.423857999881875
+"10 blocks, two images of 128 tuples in turn",e,0,102.69723400006114
+"20 blocks, two images of 128 tuples in turn",d,0,18.516438999995444
+3 blocks with the same 256 tuples,l,0,318.33392900034596
+3 blocks with their own weights for 256 tuples,o,0,155.60380099987015
+"20 blocks, two images of 128 tuples in turn",e,0,210.17531100005726
+20 blocks with their own weights for 256 tuples,o,0,9105.54920200002
+"10 blocks, two images of 128 tuples in turn",l,0,1853.1439539997336
+"3 blocks, two images of 128 tuples in turn",e,1,35.494291999839334
+"20 blocks, two images of 128 tuples in turn",e,1,202.18441499991968
+3 blocks with the same 256 tuples,d,1,4.297058000247489
+10 blocks with the same 256 tuples,e,1,151.84208100026808
+"3 blocks, two images of 128 tuples in turn",l,1,115.64492099978452
+20 blocks with the same 256 tuples,e,1,253.9749539996592
+20 blocks with the same 256 tuples,l,1,20961.739411000053
+10 blocks with the same 256 tuples,l,1,4879.879835999873
+"10 blocks, two images of 128 tuples in turn",l,1,1845.7027649997144
+3 blocks with their own weights for 256 tuples,o,1,148.80372800007535
+"20 blocks, two images of 128 tuples in turn",l,1,8718.551552999998
+3 blocks with the same 256 tuples,e,1,41.69693400035612
+20 blocks with the same 256 tuples,d,1,20.909168000343925
+3 blocks with the same 256 tuples,l,1,307.1597609996388
+"10 blocks, two images of 128 tuples in turn",d,1,8.527864999905432
+"10 blocks, two images of 128 tuples in turn",e,1,111.79686199966454
+nothing,-,1,3.865185999984533
+20 blocks with their own weights for 256 tuples,o,1,9166.757608999887
+10 blocks with the same 256 tuples,d,1,12.548087000141095
+10 blocks with their own weights for 256 tuples,o,1,2153.450206999878
+"3 blocks, two images of 128 tuples in turn",d,1,4.380653999760398
+"20 blocks, two images of 128 tuples in turn",d,1,19.101687000329548
+3 blocks with the same 256 tuples,e,2,39.63848700004746
+3 blocks with the same 256 tuples,d,2,4.194890999769996
+20 blocks with their own weights for 256 tuples,o,2,9230.38956299979
+"10 blocks, two images of 128 tuples in turn",e,2,101.76486899990778
+"3 blocks, two images of 128 tuples in turn",d,2,4.178318999947805
+10 blocks with the same 256 tuples,d,2,8.867567999914172
+10 blocks with the same 256 tuples,e,2,131.57323999985238
+20 blocks with the same 256 tuples,d,2,20.750731000134692
+"3 blocks, two images of 128 tuples in turn",l,2,114.96996300002138
+20 blocks with the same 256 tuples,l,2,20740.454202000365
+3 blocks with the same 256 tuples,l,2,311.2316639999335
+"10 blocks, two images of 128 tuples in turn",d,2,9.443314000236569
+"20 blocks, two images of 128 tuples in turn",d,2,18.646145000275283
+3 blocks with their own weights for 256 tuples,o,2,149.51288000020213
+20 blocks with the same 256 tuples,e,2,269.72337699999116
+10 blocks with the same 256 tuples,l,2,4806.474449000234
+"20 blocks, two images of 128 tuples in turn",l,2,8635.231827000098
+"3 blocks, two images of 128 tuples in turn",e,2,34.78089100008219
+"10 blocks, two images of 128 tuples in turn",l,2,1867.932729000131
+10 blocks with their own weights for 256 tuples,o,2,2186.9881840002563
+nothing,-,2,3.4304349997000827
+"20 blocks, two images of 128 tuples in turn",e,2,219.0082860001894
+10 blocks with the same 256 tuples,l,3,4845.176061000075
+"20 blocks, two images of 128 tuples in turn",e,3,210.08291699990878
+"20 blocks, two images of 128 tuples in turn",l,3,8643.33957000008
+"3 blocks, two images of 128 tuples in turn",e,3,40.21386399972471
+"10 blocks, two images of 128 tuples in turn",e,3,103.22360500003924
+20 blocks with the same 256 tuples,e,3,259.81907699997464
+3 blocks with the same 256 tuples,d,3,4.363542000191956
+10 blocks with the same 256 tuples,d,3,8.123364999846672
+3 blocks with the same 256 tuples,l,3,317.89923899987116
+nothing,-,3,4.159268999956112
+20 blocks with their own weights for 256 tuples,o,3,9227.639466000255
+10 blocks with the same 256 tuples,e,3,128.9161189997685
+"3 blocks, two images of 128 tuples in turn",l,3,116.76833899991834
+20 blocks with the same 256 tuples,l,3,21042.625133
+"10 blocks, two images of 128 tuples in turn",d,3,9.361793999687507
+"20 blocks, two images of 128 tuples in turn",d,3,19.744790000004286
+3 blocks with their own weights for 256 tuples,o,3,154.68566699973962
+"10 blocks, two images of 128 tuples in turn",l,3,1968.6804240000129
+"3 blocks, two images of 128 tuples in turn",d,3,4.821593999622564
+20 blocks with the same 256 tuples,d,3,22.56613899999138
+10 blocks with their own weights for 256 tuples,o,3,2278.6951069997485
+3 blocks with the same 256 tuples,e,3,42.35125099967263
+10 blocks with the same 256 tuples,l,4,4969.508194000355
+10 blocks with the same 256 tuples,d,4,9.786262999568862
+"3 blocks, two images of 128 tuples in turn",l,4,121.86600099994394
+"10 blocks, two images of 128 tuples in turn",d,4,8.95074600020962
+20 blocks with the same 256 tuples,e,4,275.2551990001848
+"3 blocks, two images of 128 tuples in turn",e,4,36.29749699985041
+3 blocks with the same 256 tuples,d,4,4.768250999859447
+3 blocks with the same 256 tuples,e,4,41.08551700028329
+3 blocks with the same 256 tuples,l,4,318.5455909997472
+3 blocks with their own weights for 256 tuples,o,4,155.82044800021322
+10 blocks with the same 256 tuples,e,4,134.80842699982531
+20 blocks with the same 256 tuples,d,4,21.532320999995136
+10 blocks with their own weights for 256 tuples,o,4,2250.842005999857
+"20 blocks, two images of 128 tuples in turn",d,4,20.32583300024271
+"3 blocks, two images of 128 tuples in turn",d,4,5.691884000043501
+"20 blocks, two images of 128 tuples in turn",l,4,9054.456848999962
+20 blocks with the same 256 tuples,l,4,21189.150432000133
+20 blocks with their own weights for 256 tuples,o,4,9696.065347000058
+"20 blocks, two images of 128 tuples in turn",e,4,221.0609389999263
+"10 blocks, two images of 128 tuples in turn",l,4,1925.521217000096
+"10 blocks, two images of 128 tuples in turn",e,4,122.13811500032534
+nothing,-,4,3.871828000228561
+"20 blocks, two images of 128 tuples in turn",d,5,17.764278999948147
+10 blocks with the same 256 tuples,e,5,133.6349399998653
+"10 blocks, two images of 128 tuples in turn",e,5,110.23638899996513
+20 blocks with the same 256 tuples,d,5,21.454761999848415
+3 blocks with the same 256 tuples,l,5,316.8479760001901
+20 blocks with the same 256 tuples,l,5,21246.19580699982
+10 blocks with the same 256 tuples,l,5,4919.886334000239
+"10 blocks, two images of 128 tuples in turn",l,5,1943.7830870001562
+"20 blocks, two images of 128 tuples in turn",l,5,8943.338589000177
+3 blocks with the same 256 tuples,d,5,4.737600999760616
+3 blocks with the same 256 tuples,e,5,41.80581599985089
+"3 blocks, two images of 128 tuples in turn",d,5,4.377024999939749
+20 blocks with the same 256 tuples,e,5,268.0918460000612
+"3 blocks, two images of 128 tuples in turn",l,5,119.11916700000802
+3 blocks with their own weights for 256 tuples,o,5,150.86437799982377
+"3 blocks, two images of 128 tuples in turn",e,5,36.41144000039276
+10 blocks with their own weights for 256 tuples,o,5,2195.5027560002236
+10 blocks with the same 256 tuples,d,5,13.858898000307818
+nothing,-,5,3.6137440001766663
+"20 blocks, two images of 128 tuples in turn",e,5,211.11514999984138
+"10 blocks, two images of 128 tuples in turn",d,5,8.474543999909656
+20 blocks with their own weights for 256 tuples,o,5,9243.148155999734
+"20 blocks, two images of 128 tuples in turn",e,6,207.8782210001009
+3 blocks with the same 256 tuples,d,6,4.882834999989427
+20 blocks with the same 256 tuples,e,6,258.38030599970807
+10 blocks with the same 256 tuples,e,6,132.8162820000216
+3 blocks with the same 256 tuples,e,6,42.50299500017718
+3 blocks with the same 256 tuples,l,6,317.3789309998938
+"3 blocks, two images of 128 tuples in turn",e,6,39.34151999965252
+"10 blocks, two images of 128 tuples in turn",l,6,1860.58093299971
+10 blocks with the same 256 tuples,d,6,9.790112000246154
+10 blocks with the same 256 tuples,l,6,4781.139626999902
+"10 blocks, two images of 128 tuples in turn",e,6,104.63051800024914
+"3 blocks, two images of 128 tuples in turn",d,6,4.238959999838698
+20 blocks with the same 256 tuples,l,6,20733.46204399968
+20 blocks with the same 256 tuples,d,6,20.435630999600107
+"20 blocks, two images of 128 tuples in turn",d,6,18.764472000384558
+"3 blocks, two images of 128 tuples in turn",l,6,118.98483099957957
+"20 blocks, two images of 128 tuples in turn",l,6,8681.150759000047
+3 blocks with their own weights for 256 tuples,o,6,151.4949140000681
+nothing,-,6,7.6534659997378185
+"10 blocks, two images of 128 tuples in turn",d,6,7.495517000279506
+10 blocks with their own weights for 256 tuples,o,6,2209.3163950003145
+20 blocks with their own weights for 256 tuples,o,6,9455.531002000043
