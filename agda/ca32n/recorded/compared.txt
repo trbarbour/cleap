@@ -1,0 +1,1 @@
+compared: 1500 sequences with 7507 calls, 330 served from the shelf, and 1934 settlings; 12 with results written by hand; none differs
