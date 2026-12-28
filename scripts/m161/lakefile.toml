@@ -1,0 +1,35 @@
+# Step M161: `#logic_neg_find` with a longer last sum, beside the command itself. Outside the build. `run.sh` says how to use it.
+name = "M161"
+defaultTargets = ["Trial", "Sums", "HeldSums", "Total", "Repeat"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Trial"
+
+[[lean_lib]]
+name = "Names"
+srcDir = "../m146"
+
+[[lean_lib]]
+name = "Sums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "HeldSums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Total"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Repeat"
+srcDir = "../lu3"
