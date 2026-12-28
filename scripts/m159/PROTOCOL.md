@@ -38,4 +38,5 @@ The limits are off, so that slow requests can be compared. Then once with Lean's
 **What changed.** The count looks into `let`. The rule itself, half of the numbers in the lines, is the same. The commands `today` and `packed` are the same. `Runs.lean` now compares the count with the text for each request, and stops at a difference.
 
 **What is run again.** The first and the held-out set, both in full. The held-out set is no longer unseen for `picked`, so there is a third set, `made.py again`, never run before this was written: bakeries of 20, 50, 63 and 77 days, 4 and 9 exams, 16 dense ones over 10 to 72 unknowns, 3 that fill up. Thresholds and expectations are the same, for all three sets. The short ones stand from the first run, if `Runs.lean` (mode `seen`) finds none that Lean cut into parts: for those the count is the same program as before.
+After the second run one part was added: a wrong line 0, five times, on the five long requests where the single runs with it had looked slower (`early.tsv`).
 The times of the first run are kept in `first-run-1.tsv` and `held-run-1.tsv`, the last without the request during which it was stopped.

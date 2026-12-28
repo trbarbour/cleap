@@ -243,6 +243,13 @@ elab "measured" : command => do
     for x in xs do seen x
     let cuts ← xs.filterM cut
     logInfo m!"the rule sees every number of {xs.size} derivations; Lean cut {cuts.size} of them into parts"
+  else if mode == "early" then
+    let h ← IO.FS.Handle.mk (← env "M159_OUT") .write
+    for x in xs do
+      let s ← get
+      declare x
+      compare h x "early" (raised 0 x.D) false 5
+      set s
   else if mode == "usual" then
     let h ← IO.FS.Handle.mk (← env "M159_OUT") .write
     for x in xs do usual h x

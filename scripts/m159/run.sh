@@ -17,6 +17,8 @@ turn seen short seen.txt
 turn all first first.txt
 turn all held held.txt
 turn all again again.txt
+cat "$out"/{first,held,again}.in | grep -E '^(exams-7|exams-8|bakery-50|bakery-70|bakery-77)\b' > "$out/early.in"
+turn early early early.txt
 cat "$out/first.in" "$out/held.in" "$out/again.in" > "$out/long.in"
 # These two measure no time, so they share the machine.
 turn usual long usual.tsv & usual=$!
