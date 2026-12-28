@@ -64,7 +64,7 @@ three_orders plainAnswer
 
 /-! ## Names that can't be read
 
-`forged` has the names' record and no source. All orders have the same error. Today it comes after the reply was checked. -/
+`forged` has the names' record and no source. All orders have the same error. With `now` it comes after the reply was checked. -/
 
 namespace forged
 noncomputable def negQuery := unusual.negQuery
