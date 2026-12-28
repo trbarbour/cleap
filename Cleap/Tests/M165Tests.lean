@@ -40,10 +40,10 @@ The kernel checked the evidence, and no search. That the table's reply holds thi
 #guard_msgs in
 #m165_uncounted (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (baked 12 ten 48)) as uncounted
 #guard_msgs (drop info) in
-#logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (baked 12 ten 48)) as today
+#logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (baked 12 ten 48)) as unchanged
 /-- **It is the same theorem.** -/
-example : type_of% bakery.today := bakery.selected
-example : type_of% bakery.today := bakery.uncounted
+example : type_of% bakery.unchanged := bakery.selected
+example : type_of% bakery.unchanged := bakery.uncounted
 /-- info: 'Cleap.Bridge.M121Client.bakery.selected' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms bakery.selected

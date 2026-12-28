@@ -156,7 +156,7 @@ So the rule loses the gain in three of these ways, and never the answer: each wa
     LAKE_ARTIFACT_CACHE=false scripts/m165/run.sh DIR      # about two hours, on an idle machine
     python3 -B scripts/m165/summary.py                     # the tables, from the .tsv files
 
-@@CHECKS@@
+Done here on the base above: the whole build (3,492 jobs, no warning), `lake test`, `coverage`, `inventory`, the seven `scripts/check-*.sh`, `value_readers.py`, `import-bounds.py` and `mypy --strict` on both programs (with `MYPYPATH=scripts/m121:scripts/m159`). Left to CI: the self-tests of the checks (`scripts/test-checks.sh`), the second kernel and the combined build with current `main`.
 
 ## 7. First unmet obligation
 
