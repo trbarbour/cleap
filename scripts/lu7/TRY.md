@@ -1,6 +1,6 @@
 # A second desk session: totals, one changed rule, and "only one of two days"
 
-You ask for the hours of a whole desk in two ways, change one number and read four kinds of reply, and find a missing bracket. [The first desk session](../lu6/TRY.md) is a good start but isn't needed: every file here is whole.
+You ask for the hours of a whole desk in two ways, change one number and watch the reply change, find a missing bracket, and meet a reply that proves nothing. [The first desk session](../lu6/TRY.md) is a good start but isn't needed: every file here is whole.
 
 **We'd like to know where it is hard.** Please write down each place where you stop, what you typed, and what came back. [The readers' log](READERS.md) says what helps. You don't have to finish.
 
@@ -82,7 +82,7 @@ has a result: 9, with aMon = 1, aTue = 2, bMon = 4 and bTue = 2
 
 It is the same plan. `named` also shows the total by its name.
 
-## Change one number, read four replies
+## Change one number
 
 **A plan.** You have just seen one: Monday needs 5 hours, and 9 in all are enough.
 
@@ -113,26 +113,23 @@ this value is excluded, since these can't hold together:
 
 No: 6 and 4 make 10. The direct question has a shorter reason, because there is no rule about `total` to go through. This is a no to **9 hours**, not to every plan.
 
-**An open reply.** So is there any plan? `Request.any` asks for any result:
+**Any plan.** So is there a plan at all? `Request.any` asks for any result:
 
 ```sh
 cat >> "$work/Hours.lean" <<'LEAN'
-#logic_neg_find direct.replyAny (Request.any (direct.input (needMon := 6))) runDirect
 #logic_neg_find named.replyAny (Request.any (named.input (needMon := 6))) runNamed
+#logic_neg_find direct.replyAny (Request.any (direct.input (needMon := 6))) runDirect
 LEAN
 lake env lean "$work/Hours.lean"
-```
-
-```text
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
 ```
 
 ```text
 has a result: 10, with aMon = 2, aTue = 2, bMon = 4, bTue = 2 and total = 10
 ```
 
-The first reply, from `direct`, **is not a no**. The command doesn't read "any result" of a sum of more than two numbers yet, and says so. The same question to `named` has a plan.
+```text
+has a result: 10, with aMon = 2, aTue = 2, bMon = 4 and bTue = 2
+```
 
 **No plan.** Last, Monday needs 9 hours:
 
@@ -160,14 +157,22 @@ this value is excluded, since these can't hold together:
 
 `named` says that there is no plan at all. `direct` was asked about 13 hours only, so it answers about 13 only. But look at its list: **the requested value isn't in it**. These three rules conflict by themselves, so no other total can work either.
 
-| Reply | What it means | Here |
-| --- | --- | --- |
-| `has a result` | Proved: this plan keeps every rule. | Monday needs 5, 9 hours in all |
-| `this value is excluded` | Proved: no plan has **this** result. | Monday needs 6, 9 hours in all |
-| `no result at this input` | Proved: there is **no plan at all**. | Monday needs 9 |
-| `unanswered`, `undecided` | **Open.** Nothing is proved either way. | `direct`, any result |
+**How much is too much?** Name the input that you could change, before the request:
 
-**Which of the two should you write?** `direct` is shorter to write and to read when you ask about one total. Take `named` when you also ask "is there any plan?", or when you want to see the total by its name.
+```sh
+cat >> "$work/Hours.lean" <<'LEAN'
+#logic_neg_find (changing := needMon) named.replyAny (Request.any (named.input (needMon := 9))) runNamed
+LEAN
+lake env lean "$work/Hours.lean"
+```
+
+One line is new:
+
+```text
+needMon: exactly 1 less is enough (8)
+```
+
+**Which of the two should you write?** `direct` is shorter to write and to read. Take `named` when you want to see the total by its name, or when you ask how an input has to change: that isn't read for a sum of more than two numbers.
 
 ## Ben comes on one day only
 
@@ -244,8 +249,42 @@ has a result: 8, with aMon = 4, aTue = 4, bMon = 1 and bTue = 0
 
 All three replies begin with `asked the query's table`, because the quick search doesn't read choices.
 
+## A reply that proves nothing
+
+In that plan Ada works 8 hours. Can she do with 4 in all? And with 5?
+
+```sh
+cat >> "$work/OneDay.lean" <<'LEAN'
+#logic_neg_find tight.reply (Request.value (tight.input (adaDay := 4) (benDay := 4)) (.ofNat 4)) runTight
+#logic_neg_find tight.reply (Request.value (tight.input (adaDay := 4) (benDay := 4)) (.ofNat 5)) runTight
+LEAN
+lake env lean "$work/OneDay.lean"
+```
+
+Lean gives the same reply to both:
+
+```text
+unanswered: no rule of the table applies (the checker is exact for the table at this input)
+reason: alternative 2 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
+```
+
+```text
+unanswered: no rule of the table applies (the checker is exact for the table at this input)
+reason: alternative 2 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
+```
+
+But the truth isn't the same. With 5 hours there is a plan: Ada 1 and 4, Ben 4 and 0. With 4 there is none: if Ben is away on Monday, Ada needs 5 hours that day, and if Ben is away on Tuesday, Ada needs all 4 there and Ben can't do Monday's 5 alone. **An open reply is neither a no nor a yes.** It says only that this question wasn't settled.
+
+| Reply | What it means | Here |
+| --- | --- | --- |
+| `has a result` | Proved: this plan keeps every rule. | Monday needs 5, 9 hours in all |
+| `this value is excluded` | Proved: no plan has **this** result. | Monday needs 6, 9 hours in all |
+| `no result at this input` | Proved: there is **no plan at all**. | Monday needs 9 |
+| `unanswered`, `undecided` | **Open.** Nothing is proved either way. | Ada's 4 hours, and her 5 |
+
 ## Good to know
 
+- `changing` takes one input at a time. Its answer is about the one number that it names: "8 is enough, and 9 isn't".
 - `add` comes from `open Cleap.Std`. In a result write `add a b`; inside `atom!(…)` write `a + b`.
 - There is no minus inside a rule: move the term to the other side.
 
@@ -254,9 +293,9 @@ All three replies begin with `asked the query's table`, because the quick search
 A baker makes loaves, rolls and cakes. A loaf takes 4 places in the oven, a cake 2 and a roll 1, and the oven has `oven` places. The baker wants at least 2 loaves, 6 rolls and 1 cake. The result is the number of things baked.
 
 1. The oven has 24 places. Can the baker make 17 things? And 18? Ask with a direct sum.
-2. Is there any plan with 24 places? Your direct query leaves this open. What do you change to get an answer?
-3. Now the oven has 15 places. Is there a plan?
-4. The oven has 19 places, and the baker also wants at least 4 loaves **or** at least 3 cakes. Is there a plan? For this one let the result be the number of loaves.
-5. Which of your replies are a no to one number, and which a no to everything?
+2. Now the oven has 15 places. Is there a plan? If not, how many more places does it need?
+3. The oven has 19 places, and the baker also wants at least 4 loaves **or** at least 3 cakes. Is there a plan? For this one let the result be the number of loaves.
+4. Which of your replies are a no to one number, and which a no to everything?
+5. *A harder one, back at the desk.* Lean left open whether Ada can do with 4 hours. Which rule can you add to `tight`, so that Lean settles it when you ask for any result?
 
 Write `$work/Baker.lean` yourself, beginning with the same six lines as `Hours.lean`. When you have an answer, compare it with [the answers](ANSWERS.md).
