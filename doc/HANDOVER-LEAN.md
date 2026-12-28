@@ -1,5 +1,18 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1201
+
+[Review](REVIEW-LEAN-AFTER-1201.md) · [Twenty briefs](TASK-LEAN-AFTER-1201.md#dispatch) · [Main through #1257](https://github.com/trbarbour/cleap/tree/c0e7d49f9158c8249a417565d5e62a1fa2ca18a7)
+
+**Start here.** All nineteen #1201 assignments have reports on main. LU6, M152–160 and REP126–135 start independently. Reserve LU6 for usability. Prioritise M152, M153, M155, REP126–128 and REP131. Claude checks ownership, schedules and integrates.
+
+- **Landed.** #1205 fixes mixed large inputs for the finder. #1234 enables the grouping warning without changing precedence. #1255 gives numeral totality proofs to both request constructors. LU5 is a rehearsal. LU6 should provide an exercise someone can run now with an explicit total guard.
+- **For Tim, pending.** Recommend M143 requested sums and M144 double-stop diagnostics with shared cancellation and limit handling. Favour M145 equal 1,024-bit caps with explicit consideration of `digits:17` (246 to 361 ms). Prefer M146 naming after settlement but before recording, subject to a quiet rerun and disclosure of changed failure order. No exception granted. Keep [M103](DECISION-M103.md) and [M48](DECISION-M48.md) scoped as before.
+- **Experiments.** Exercise M148 on real finder evidence, M149 on value rows, M150 internal packing on a command and M151 shared names with replay tracked separately. Keep public formats unchanged.
+- **Proofs.** Fixed orders remain 6,398–6,433. REP118 proves common order. REP119 finds no extra exclusion from the five-field tests. REP120 leaves 47 ordered patterns for three common fields. REP121 plus REP119 gives a conditional 220 pairs by independent enumeration. The five- and six-letter classifications and seven-field exclusions still need proofs. Start with the two singleton cases. REP122 settles all 244 earlier residual environments. Keep ten tests outside its hypotheses. REP123–125 lead to failure extraction, nested matches and shared argument substitution.
+
+Earlier dispatches and decision queues are historical.
+
 ## Current checkpoint after #1147
 
 [Review](REVIEW-LEAN-AFTER-1147.md) · [Nineteen briefs](TASK-LEAN-AFTER-1147.md#dispatch) · [Main through #1199](https://github.com/trbarbour/cleap/tree/087b1f369ed54d39dcb70968ec6951830119a4de)
