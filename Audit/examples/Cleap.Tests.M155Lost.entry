@@ -1,0 +1,1 @@
+step M155: with the command's own limits longer sums lose a contradiction (58 guards, by the kernel) and a solution (two guards, by the program)

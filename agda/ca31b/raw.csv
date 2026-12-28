@@ -1,0 +1,393 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,startup,,0.00450,0.00394,0.077
+1,"dependent, no answers, ends",I,0.00502,0.00443,1.310
+1,"dependent, no answers, ends",s,0.01980,0.01947,16.501
+1,"dependent, no answers, ends",i,0.03717,0.03717,102.431
+1,"dependent, no answers, ends",a,0.02015,0.01953,16.417
+1,"dependent, no answers, ends",o,0.04042,0.04026,101.238
+1,"dependent, no answers, cut",I,0.00594,0.00548,1.310
+1,"dependent, no answers, cut",s,0.00836,0.00817,4.771
+1,"dependent, no answers, cut",i,0.01088,0.01078,29.315
+1,"dependent, no answers, cut",a,0.00810,0.00788,4.685
+1,"dependent, no answers, cut",o,0.01050,0.00997,28.122
+1,"dependent, 62 answers, ends",I,0.07363,0.07314,234.271
+1,"dependent, 62 answers, ends",s,0.08722,0.08709,246.593
+1,"dependent, 62 answers, ends",i,0.11133,0.11113,337.040
+1,"dependent, 62 answers, ends",a,0.08485,0.08441,246.442
+1,"dependent, 62 answers, ends",o,0.04286,0.04235,103.034
+1,"dependent, 28 answers, ends",I,0.03860,0.03804,102.252
+1,"dependent, 28 answers, ends",s,0.05166,0.05127,114.279
+1,"dependent, 28 answers, ends",i,0.07098,0.07098,204.044
+1,"dependent, 28 answers, ends",a,0.05218,0.05177,114.144
+1,"dependent, 28 answers, ends",o,0.05288,0.05250,101.951
+1,"dependent, 62 answers, cut",I,0.07506,0.07450,234.270
+1,"dependent, 62 answers, cut",s,0.07631,0.07562,235.164
+1,"dependent, 62 answers, cut",i,0.10240,0.10224,329.352
+1,"dependent, 62 answers, cut",a,0.07663,0.07620,235.013
+1,"dependent, 62 answers, cut",o,0.03580,0.03549,95.346
+1,"dependent, long, cut",I,0.00994,0.00953,8.349
+1,"dependent, long, cut",s,0.33147,0.33134,24.211
+1,"dependent, long, cut",i,0.35957,0.35975,322.727
+1,"dependent, long, cut",a,0.32745,0.32785,25.238
+1,"dependent, long, cut",o,0.35889,0.35945,314.522
+1,"the same, with a good path",I,0.02477,0.02454,12.872
+1,"the same, with a good path",s,0.01832,0.01810,12.872
+1,"the same, with a good path",i,0.01768,0.01734,12.872
+1,"the same, with a good path",a,0.33924,0.33558,25.378
+1,"the same, with a good path",o,0.36872,0.36633,314.662
+1,"computed, up to 120, path good",I,0.26385,0.26355,596.134
+1,"computed, up to 120, path good",s,0.18770,0.18742,596.133
+1,"computed, up to 120, path good",i,0.19250,0.19195,596.134
+1,"computed, up to 120, path good",a,0.18551,0.18561,554.814
+1,"computed, up to 120, path good",o,0.02955,0.02931,62.761
+1,"computed, up to 120, path refused",I,0.63033,0.63105,624.383
+1,"computed, up to 120, path refused",s,0.64765,0.64767,627.229
+1,"computed, up to 120, path refused",i,0.75877,0.75968,686.999
+1,"computed, up to 120, path refused",a,0.66722,0.66798,585.879
+1,"computed, up to 120, path refused",o,0.48044,0.48050,93.826
+1,"computed, 30 decided, path refused",I,0.66491,0.66515,285.770
+1,"computed, 30 decided, path refused",s,0.63880,0.63869,288.040
+1,"computed, 30 decided, path refused",i,0.67186,0.67249,371.619
+1,"computed, 30 decided, path refused",a,0.68154,0.68241,290.337
+1,"computed, 30 decided, path refused",o,0.53902,0.53965,117.067
+1,"a chain, cut",I,0.01219,0.01136,6.374
+1,"a chain, cut",s,0.00846,0.00777,6.374
+1,"a chain, cut",i,0.00776,0.00751,6.374
+1,"a chain, cut",a,0.00727,0.00712,5.833
+1,"a chain, cut",o,0.19038,0.19003,419.541
+2,"a chain, cut",o,0.28267,0.28274,419.541
+2,"a chain, cut",a,0.00748,0.00738,5.833
+2,"a chain, cut",i,0.00744,0.00739,6.374
+2,"a chain, cut",s,0.01080,0.01074,6.374
+2,"a chain, cut",I,0.00757,0.00735,6.374
+2,"computed, 30 decided, path refused",o,0.54142,0.54177,117.067
+2,"computed, 30 decided, path refused",a,0.67287,0.67351,290.337
+2,"computed, 30 decided, path refused",i,0.67015,0.67115,371.619
+2,"computed, 30 decided, path refused",s,0.64444,0.64455,288.040
+2,"computed, 30 decided, path refused",I,0.58602,0.58685,285.770
+2,"computed, up to 120, path refused",o,0.48113,0.48104,93.826
+2,"computed, up to 120, path refused",a,0.61583,0.61622,585.879
+2,"computed, up to 120, path refused",i,0.73183,0.73251,686.999
+2,"computed, up to 120, path refused",s,0.65157,0.65047,627.229
+2,"computed, up to 120, path refused",I,0.63325,0.63314,624.383
+2,"computed, up to 120, path good",o,0.02912,0.02858,62.761
+2,"computed, up to 120, path good",a,0.16686,0.16653,554.814
+2,"computed, up to 120, path good",i,0.18838,0.18814,596.134
+2,"computed, up to 120, path good",s,0.18622,0.18636,596.133
+2,"computed, up to 120, path good",I,0.18932,0.18895,596.134
+2,"the same, with a good path",o,0.36220,0.36223,314.662
+2,"the same, with a good path",a,0.33816,0.33834,25.378
+2,"the same, with a good path",i,0.01946,0.01920,12.872
+2,"the same, with a good path",s,0.02575,0.02556,12.872
+2,"the same, with a good path",I,0.01957,0.01904,12.872
+2,"dependent, long, cut",o,0.35521,0.35519,314.522
+2,"dependent, long, cut",a,0.32729,0.32761,25.238
+2,"dependent, long, cut",i,0.35882,0.35903,322.727
+2,"dependent, long, cut",s,0.32684,0.32705,24.211
+2,"dependent, long, cut",I,0.01032,0.01007,8.349
+2,"dependent, 62 answers, cut",o,0.03663,0.03595,95.346
+2,"dependent, 62 answers, cut",a,0.11094,0.11062,235.013
+2,"dependent, 62 answers, cut",i,0.10293,0.10244,329.352
+2,"dependent, 62 answers, cut",s,0.07621,0.07583,235.164
+2,"dependent, 62 answers, cut",I,0.07639,0.07602,234.270
+2,"dependent, 28 answers, ends",o,0.03759,0.03704,101.951
+2,"dependent, 28 answers, ends",a,0.05175,0.05132,114.144
+2,"dependent, 28 answers, ends",i,0.07092,0.07062,204.044
+2,"dependent, 28 answers, ends",s,0.05390,0.05389,114.279
+2,"dependent, 28 answers, ends",I,0.05369,0.05311,102.252
+2,"dependent, 62 answers, ends",o,0.03891,0.03873,103.034
+2,"dependent, 62 answers, ends",a,0.08639,0.08605,246.442
+2,"dependent, 62 answers, ends",i,0.10897,0.10846,337.040
+2,"dependent, 62 answers, ends",s,0.08988,0.08930,246.593
+2,"dependent, 62 answers, ends",I,0.07382,0.07343,234.271
+2,"dependent, no answers, cut",o,0.01393,0.01288,28.122
+2,"dependent, no answers, cut",a,0.00998,0.00959,4.685
+2,"dependent, no answers, cut",i,0.01110,0.01063,29.315
+2,"dependent, no answers, cut",s,0.00841,0.00792,4.771
+2,"dependent, no answers, cut",I,0.00522,0.00462,1.310
+2,"dependent, no answers, ends",o,0.05420,0.05412,101.238
+2,"dependent, no answers, ends",a,0.02097,0.02067,16.417
+2,"dependent, no answers, ends",i,0.03774,0.03756,102.431
+2,"dependent, no answers, ends",s,0.02076,0.02026,16.501
+2,"dependent, no answers, ends",I,0.00522,0.00466,1.310
+2,startup,,0.00402,0.00376,0.077
+3,startup,,0.00511,0.00496,0.077
+3,"dependent, no answers, ends",I,0.00511,0.00458,1.310
+3,"dependent, no answers, ends",s,0.02096,0.02024,16.501
+3,"dependent, no answers, ends",i,0.04215,0.04208,102.431
+3,"dependent, no answers, ends",a,0.02050,0.01994,16.417
+3,"dependent, no answers, ends",o,0.03726,0.03688,101.238
+3,"dependent, no answers, cut",I,0.00603,0.00589,1.310
+3,"dependent, no answers, cut",s,0.00879,0.00824,4.771
+3,"dependent, no answers, cut",i,0.01127,0.01091,29.315
+3,"dependent, no answers, cut",a,0.00871,0.00849,4.685
+3,"dependent, no answers, cut",o,0.01097,0.01030,28.122
+3,"dependent, 62 answers, ends",I,0.07363,0.07359,234.271
+3,"dependent, 62 answers, ends",s,0.12184,0.12133,246.593
+3,"dependent, 62 answers, ends",i,0.11050,0.11000,337.040
+3,"dependent, 62 answers, ends",a,0.08529,0.08497,246.442
+3,"dependent, 62 answers, ends",o,0.04091,0.04084,103.034
+3,"dependent, 28 answers, ends",I,0.03780,0.03767,102.252
+3,"dependent, 28 answers, ends",s,0.05306,0.05279,114.279
+3,"dependent, 28 answers, ends",i,0.07047,0.07000,204.044
+3,"dependent, 28 answers, ends",a,0.04973,0.04977,114.144
+3,"dependent, 28 answers, ends",o,0.03754,0.03735,101.951
+3,"dependent, 62 answers, cut",I,0.07690,0.07685,234.270
+3,"dependent, 62 answers, cut",s,0.07902,0.07870,235.164
+3,"dependent, 62 answers, cut",i,0.10487,0.10490,329.352
+3,"dependent, 62 answers, cut",a,0.07790,0.07800,235.013
+3,"dependent, 62 answers, cut",o,0.03394,0.03354,95.346
+3,"dependent, long, cut",I,0.00997,0.00986,8.349
+3,"dependent, long, cut",s,0.32967,0.32982,24.211
+3,"dependent, long, cut",i,0.41587,0.41007,322.727
+3,"dependent, long, cut",a,0.32767,0.32759,25.238
+3,"dependent, long, cut",o,0.35490,0.35513,314.522
+3,"the same, with a good path",I,0.01921,0.01900,12.872
+3,"the same, with a good path",s,0.01843,0.01801,12.872
+3,"the same, with a good path",i,0.01671,0.01634,12.872
+3,"the same, with a good path",a,0.33808,0.33798,25.378
+3,"the same, with a good path",o,0.37180,0.37158,314.662
+3,"computed, up to 120, path good",I,0.18660,0.18674,596.134
+3,"computed, up to 120, path good",s,0.19327,0.19328,596.133
+3,"computed, up to 120, path good",i,0.18604,0.18592,596.134
+3,"computed, up to 120, path good",a,0.16831,0.16854,554.814
+3,"computed, up to 120, path good",o,0.02870,0.02820,62.761
+3,"computed, up to 120, path refused",I,0.64203,0.64243,624.383
+3,"computed, up to 120, path refused",s,0.64825,0.64917,627.229
+3,"computed, up to 120, path refused",i,0.65139,0.65205,686.999
+3,"computed, up to 120, path refused",a,0.61831,0.61896,585.879
+3,"computed, up to 120, path refused",o,0.48008,0.48064,93.826
+3,"computed, 30 decided, path refused",I,0.59051,0.59121,285.770
+3,"computed, 30 decided, path refused",s,0.63683,0.63730,288.040
+3,"computed, 30 decided, path refused",i,0.67120,0.67204,371.619
+3,"computed, 30 decided, path refused",a,0.64730,0.64723,290.337
+3,"computed, 30 decided, path refused",o,0.54472,0.54547,117.067
+3,"a chain, cut",I,0.01068,0.00998,6.374
+3,"a chain, cut",s,0.01084,0.01029,6.374
+3,"a chain, cut",i,0.00834,0.00811,6.374
+3,"a chain, cut",a,0.00710,0.00690,5.833
+3,"a chain, cut",o,0.18985,0.18995,419.541
+4,"a chain, cut",o,0.19123,0.19105,419.541
+4,"a chain, cut",a,0.00776,0.00761,5.833
+4,"a chain, cut",i,0.00735,0.00706,6.374
+4,"a chain, cut",s,0.00827,0.00803,6.374
+4,"a chain, cut",I,0.00859,0.00841,6.374
+4,"computed, 30 decided, path refused",o,0.54420,0.54494,117.067
+4,"computed, 30 decided, path refused",a,0.64407,0.64417,290.337
+4,"computed, 30 decided, path refused",i,0.67174,0.67239,371.619
+4,"computed, 30 decided, path refused",s,0.63151,0.63189,288.040
+4,"computed, 30 decided, path refused",I,0.58599,0.58666,285.770
+4,"computed, up to 120, path refused",o,0.47774,0.47796,93.826
+4,"computed, up to 120, path refused",a,0.61832,0.61845,585.879
+4,"computed, up to 120, path refused",i,0.65428,0.65408,686.999
+4,"computed, up to 120, path refused",s,0.73330,0.73169,627.229
+4,"computed, up to 120, path refused",I,0.63263,0.63163,624.383
+4,"computed, up to 120, path good",o,0.02920,0.02887,62.761
+4,"computed, up to 120, path good",a,0.17677,0.17642,554.814
+4,"computed, up to 120, path good",i,0.18691,0.18675,596.134
+4,"computed, up to 120, path good",s,0.18771,0.18767,596.133
+4,"computed, up to 120, path good",I,0.18658,0.18659,596.134
+4,"the same, with a good path",o,0.47725,0.47739,314.662
+4,"the same, with a good path",a,0.33449,0.33375,25.378
+4,"the same, with a good path",i,0.01818,0.01769,12.872
+4,"the same, with a good path",s,0.01871,0.01817,12.872
+4,"the same, with a good path",I,0.01781,0.01738,12.872
+4,"dependent, long, cut",o,0.35497,0.35493,314.522
+4,"dependent, long, cut",a,0.32739,0.32750,25.238
+4,"dependent, long, cut",i,0.35451,0.35464,322.727
+4,"dependent, long, cut",s,0.32852,0.32841,24.211
+4,"dependent, long, cut",I,0.00973,0.00910,8.349
+4,"dependent, 62 answers, cut",o,0.03961,0.03901,95.346
+4,"dependent, 62 answers, cut",a,0.07368,0.07374,235.013
+4,"dependent, 62 answers, cut",i,0.10357,0.10349,329.352
+4,"dependent, 62 answers, cut",s,0.07656,0.07614,235.164
+4,"dependent, 62 answers, cut",I,0.07329,0.07302,234.270
+4,"dependent, 28 answers, ends",o,0.04427,0.04358,101.951
+4,"dependent, 28 answers, ends",a,0.05367,0.05349,114.144
+4,"dependent, 28 answers, ends",i,0.06976,0.06929,204.044
+4,"dependent, 28 answers, ends",s,0.05123,0.05076,114.279
+4,"dependent, 28 answers, ends",I,0.03787,0.03747,102.252
+4,"dependent, 62 answers, ends",o,0.04159,0.04108,103.034
+4,"dependent, 62 answers, ends",a,0.08456,0.08435,246.442
+4,"dependent, 62 answers, ends",i,0.10668,0.10632,337.040
+4,"dependent, 62 answers, ends",s,0.08654,0.08632,246.593
+4,"dependent, 62 answers, ends",I,0.07411,0.07368,234.271
+4,"dependent, no answers, cut",o,0.01107,0.01095,28.122
+4,"dependent, no answers, cut",a,0.00867,0.00843,4.685
+4,"dependent, no answers, cut",i,0.01149,0.01085,29.315
+4,"dependent, no answers, cut",s,0.00749,0.00715,4.771
+4,"dependent, no answers, cut",I,0.00460,0.00404,1.310
+4,"dependent, no answers, ends",o,0.03594,0.03538,101.238
+4,"dependent, no answers, ends",a,0.02002,0.01986,16.417
+4,"dependent, no answers, ends",i,0.03829,0.03786,102.431
+4,"dependent, no answers, ends",s,0.02070,0.02005,16.501
+4,"dependent, no answers, ends",I,0.00519,0.00448,1.310
+4,startup,,0.00398,0.00363,0.077
+5,startup,,0.00403,0.00374,0.077
+5,"dependent, no answers, ends",I,0.00466,0.00443,1.310
+5,"dependent, no answers, ends",s,0.01946,0.01931,16.501
+5,"dependent, no answers, ends",i,0.04093,0.04052,102.431
+5,"dependent, no answers, ends",a,0.02518,0.02439,16.417
+5,"dependent, no answers, ends",o,0.04329,0.04274,101.238
+5,"dependent, no answers, cut",I,0.00559,0.00513,1.310
+5,"dependent, no answers, cut",s,0.00887,0.00843,4.771
+5,"dependent, no answers, cut",i,0.01132,0.01094,29.315
+5,"dependent, no answers, cut",a,0.00904,0.00866,4.685
+5,"dependent, no answers, cut",o,0.01118,0.01087,28.122
+5,"dependent, 62 answers, ends",I,0.07386,0.07332,234.271
+5,"dependent, 62 answers, ends",s,0.12436,0.12408,246.593
+5,"dependent, 62 answers, ends",i,0.10877,0.10871,337.040
+5,"dependent, 62 answers, ends",a,0.08520,0.08491,246.442
+5,"dependent, 62 answers, ends",o,0.04037,0.03972,103.034
+5,"dependent, 28 answers, ends",I,0.03780,0.03777,102.252
+5,"dependent, 28 answers, ends",s,0.05493,0.05465,114.279
+5,"dependent, 28 answers, ends",i,0.10445,0.10378,204.044
+5,"dependent, 28 answers, ends",a,0.05176,0.05113,114.144
+5,"dependent, 28 answers, ends",o,0.05094,0.05032,101.951
+5,"dependent, 62 answers, cut",I,0.11404,0.11372,234.270
+5,"dependent, 62 answers, cut",s,0.07997,0.07973,235.164
+5,"dependent, 62 answers, cut",i,0.15157,0.15171,329.352
+5,"dependent, 62 answers, cut",a,0.11490,0.11440,235.013
+5,"dependent, 62 answers, cut",o,0.04189,0.04150,95.346
+5,"dependent, long, cut",I,0.01127,0.01065,8.349
+5,"dependent, long, cut",s,0.33294,0.33286,24.211
+5,"dependent, long, cut",i,0.47919,0.47937,322.727
+5,"dependent, long, cut",a,0.33206,0.33186,25.238
+5,"dependent, long, cut",o,0.35141,0.35197,314.522
+5,"the same, with a good path",I,0.01875,0.01820,12.872
+5,"the same, with a good path",s,0.01871,0.01832,12.872
+5,"the same, with a good path",i,0.01808,0.01769,12.872
+5,"the same, with a good path",a,0.33705,0.33712,25.378
+5,"the same, with a good path",o,0.36093,0.36081,314.662
+5,"computed, up to 120, path good",I,0.18562,0.18558,596.134
+5,"computed, up to 120, path good",s,0.20009,0.19994,596.133
+5,"computed, up to 120, path good",i,0.22907,0.22906,596.134
+5,"computed, up to 120, path good",a,0.16597,0.16606,554.814
+5,"computed, up to 120, path good",o,0.02813,0.02756,62.761
+5,"computed, up to 120, path refused",I,0.65999,0.66097,624.383
+5,"computed, up to 120, path refused",s,0.64527,0.64571,627.229
+5,"computed, up to 120, path refused",i,0.65136,0.65227,686.999
+5,"computed, up to 120, path refused",a,0.62007,0.62067,585.879
+5,"computed, up to 120, path refused",o,0.56434,0.56423,93.826
+5,"computed, 30 decided, path refused",I,0.76483,0.76524,285.770
+5,"computed, 30 decided, path refused",s,0.63631,0.63602,288.040
+5,"computed, 30 decided, path refused",i,0.67072,0.67137,371.619
+5,"computed, 30 decided, path refused",a,0.68147,0.68202,290.337
+5,"computed, 30 decided, path refused",o,0.61808,0.61698,117.067
+5,"a chain, cut",I,0.00771,0.00716,6.374
+5,"a chain, cut",s,0.01061,0.01001,6.374
+5,"a chain, cut",i,0.00759,0.00728,6.374
+5,"a chain, cut",a,0.00949,0.00917,5.833
+5,"a chain, cut",o,0.19666,0.19564,419.541
+6,"a chain, cut",o,0.19273,0.19229,419.541
+6,"a chain, cut",a,0.00982,0.00941,5.833
+6,"a chain, cut",i,0.00854,0.00791,6.374
+6,"a chain, cut",s,0.00987,0.00937,6.374
+6,"a chain, cut",I,0.00773,0.00764,6.374
+6,"computed, 30 decided, path refused",o,0.53877,0.53928,117.067
+6,"computed, 30 decided, path refused",a,0.74304,0.74303,290.337
+6,"computed, 30 decided, path refused",i,0.67402,0.67472,371.619
+6,"computed, 30 decided, path refused",s,0.63571,0.63593,288.040
+6,"computed, 30 decided, path refused",I,0.59154,0.59218,285.770
+6,"computed, up to 120, path refused",o,0.48024,0.48058,93.826
+6,"computed, up to 120, path refused",a,0.61925,0.61959,585.879
+6,"computed, up to 120, path refused",i,0.67662,0.67700,686.999
+6,"computed, up to 120, path refused",s,0.65220,0.65104,627.229
+6,"computed, up to 120, path refused",I,0.63038,0.63017,624.383
+6,"computed, up to 120, path good",o,0.02913,0.02887,62.761
+6,"computed, up to 120, path good",a,0.16620,0.16571,554.814
+6,"computed, up to 120, path good",i,0.19385,0.19336,596.134
+6,"computed, up to 120, path good",s,0.19087,0.19064,596.133
+6,"computed, up to 120, path good",I,0.29835,0.29834,596.134
+6,"the same, with a good path",o,0.42211,0.42024,314.662
+6,"the same, with a good path",a,0.33865,0.33893,25.378
+6,"the same, with a good path",i,0.01796,0.01769,12.872
+6,"the same, with a good path",s,0.02483,0.02461,12.872
+6,"the same, with a good path",I,0.01829,0.01801,12.872
+6,"dependent, long, cut",o,0.35614,0.35631,314.522
+6,"dependent, long, cut",a,0.41213,0.41179,25.238
+6,"dependent, long, cut",i,0.35886,0.35898,322.727
+6,"dependent, long, cut",s,0.43611,0.43476,24.211
+6,"dependent, long, cut",I,0.01184,0.01161,8.349
+6,"dependent, 62 answers, cut",o,0.03752,0.03722,95.346
+6,"dependent, 62 answers, cut",a,0.07869,0.07828,235.013
+6,"dependent, 62 answers, cut",i,0.10386,0.10344,329.352
+6,"dependent, 62 answers, cut",s,0.07667,0.07655,235.164
+6,"dependent, 62 answers, cut",I,0.07653,0.07653,234.270
+6,"dependent, 28 answers, ends",o,0.03768,0.03757,101.951
+6,"dependent, 28 answers, ends",a,0.05181,0.05164,114.144
+6,"dependent, 28 answers, ends",i,0.07139,0.07109,204.044
+6,"dependent, 28 answers, ends",s,0.05190,0.05132,114.279
+6,"dependent, 28 answers, ends",I,0.03741,0.03708,102.252
+6,"dependent, 62 answers, ends",o,0.04059,0.04056,103.034
+6,"dependent, 62 answers, ends",a,0.08852,0.08793,246.442
+6,"dependent, 62 answers, ends",i,0.10885,0.10858,337.040
+6,"dependent, 62 answers, ends",s,0.08820,0.08774,246.593
+6,"dependent, 62 answers, ends",I,0.07644,0.07597,234.271
+6,"dependent, no answers, cut",o,0.01423,0.01385,28.122
+6,"dependent, no answers, cut",a,0.00897,0.00846,4.685
+6,"dependent, no answers, cut",i,0.01059,0.01009,29.315
+6,"dependent, no answers, cut",s,0.01147,0.01098,4.771
+6,"dependent, no answers, cut",I,0.00653,0.00574,1.310
+6,"dependent, no answers, ends",o,0.03584,0.03547,101.238
+6,"dependent, no answers, ends",a,0.02007,0.01970,16.417
+6,"dependent, no answers, ends",i,0.03975,0.03930,102.431
+6,"dependent, no answers, ends",s,0.02054,0.02022,16.501
+6,"dependent, no answers, ends",I,0.00513,0.00484,1.310
+6,startup,,0.00439,0.00404,0.077
+7,startup,,0.00401,0.00379,0.077
+7,"dependent, no answers, ends",I,0.00578,0.00550,1.310
+7,"dependent, no answers, ends",s,0.02074,0.02045,16.501
+7,"dependent, no answers, ends",i,0.03807,0.03773,102.431
+7,"dependent, no answers, ends",a,0.02686,0.02663,16.417
+7,"dependent, no answers, ends",o,0.03670,0.03656,101.238
+7,"dependent, no answers, cut",I,0.00517,0.00472,1.310
+7,"dependent, no answers, cut",s,0.00748,0.00739,4.771
+7,"dependent, no answers, cut",i,0.01157,0.01092,29.315
+7,"dependent, no answers, cut",a,0.00834,0.00796,4.685
+7,"dependent, no answers, cut",o,0.01395,0.01379,28.122
+7,"dependent, 62 answers, ends",I,0.11140,0.11123,234.271
+7,"dependent, 62 answers, ends",s,0.08799,0.08747,246.593
+7,"dependent, 62 answers, ends",i,0.10777,0.10744,337.040
+7,"dependent, 62 answers, ends",a,0.08995,0.08966,246.442
+7,"dependent, 62 answers, ends",o,0.04034,0.03974,103.034
+7,"dependent, 28 answers, ends",I,0.04044,0.03979,102.252
+7,"dependent, 28 answers, ends",s,0.05230,0.05182,114.279
+7,"dependent, 28 answers, ends",i,0.06917,0.06860,204.044
+7,"dependent, 28 answers, ends",a,0.05265,0.05242,114.144
+7,"dependent, 28 answers, ends",o,0.03835,0.03776,101.951
+7,"dependent, 62 answers, cut",I,0.07497,0.07440,234.270
+7,"dependent, 62 answers, cut",s,0.07588,0.07559,235.164
+7,"dependent, 62 answers, cut",i,0.10291,0.10289,329.352
+7,"dependent, 62 answers, cut",a,0.07503,0.07467,235.013
+7,"dependent, 62 answers, cut",o,0.03898,0.03833,95.346
+7,"dependent, long, cut",I,0.00995,0.00973,8.349
+7,"dependent, long, cut",s,0.33001,0.33030,24.211
+7,"dependent, long, cut",i,0.35989,0.35988,322.727
+7,"dependent, long, cut",a,0.36520,0.36556,25.238
+7,"dependent, long, cut",o,0.35650,0.35676,314.522
+7,"the same, with a good path",I,0.02623,0.02557,12.872
+7,"the same, with a good path",s,0.01887,0.01821,12.872
+7,"the same, with a good path",i,0.02352,0.02280,12.872
+7,"the same, with a good path",a,0.33708,0.33713,25.378
+7,"the same, with a good path",o,0.36763,0.36771,314.662
+7,"computed, up to 120, path good",I,0.18461,0.18468,596.134
+7,"computed, up to 120, path good",s,0.18652,0.18659,596.133
+7,"computed, up to 120, path good",i,0.24508,0.24516,596.134
+7,"computed, up to 120, path good",a,0.17161,0.17138,554.814
+7,"computed, up to 120, path good",o,0.02941,0.02919,62.761
+7,"computed, up to 120, path refused",I,0.62862,0.62929,624.383
+7,"computed, up to 120, path refused",s,0.64666,0.64721,627.229
+7,"computed, up to 120, path refused",i,0.65279,0.65344,686.999
+7,"computed, up to 120, path refused",a,0.61623,0.61708,585.879
+7,"computed, up to 120, path refused",o,0.47751,0.47804,93.826
+7,"computed, 30 decided, path refused",I,0.58816,0.58868,285.770
+7,"computed, 30 decided, path refused",s,0.63063,0.63086,288.040
+7,"computed, 30 decided, path refused",i,0.67147,0.67190,371.619
+7,"computed, 30 decided, path refused",a,0.64428,0.64533,290.337
+7,"computed, 30 decided, path refused",o,0.53963,0.54040,117.067
+7,"a chain, cut",I,0.01061,0.01033,6.374
+7,"a chain, cut",s,0.00808,0.00745,6.374
+7,"a chain, cut",i,0.00729,0.00691,6.374
+7,"a chain, cut",a,0.00721,0.00688,5.833
+7,"a chain, cut",o,0.19088,0.19053,419.541

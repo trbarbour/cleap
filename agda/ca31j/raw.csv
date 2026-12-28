@@ -1,0 +1,344 @@
+target,demands,engine,round,milliseconds
+"half way, 128 of 256",2 demands,o,0,14.988077999987581
+"half way, 128 of 256","255 demands of 0, then 255",c,0,15.466329999981099
+"early, 1 row",255 demands of 1,e,0,46.20690999990984
+"half way, 128 of 256",255 demands of 1,c,0,19.959674999881827
+"late, 257 of 256",255 demands of 1,e,0,68.09357799988902
+"late, 257 of 256",255 demands of 1,c,0,33.11925799994242
+"half way, 128 of 256","255 demands of 0, then 255",q,0,15.34695999998803
+"half way, 128 of 256",255 demands of 1,o,0,14.526154999884966
+"late, 257 of 256",255 demands of 1,q,0,31.528774999969755
+"half way, 128 of 256",2 demands,e,0,15.836218999993434
+"late, 257 of 256",2 demands,e,0,22.25722200000746
+"early, 1 row","255 demands of 0, then 255",u,0,9.31312100010473
+"late, 257 of 256","255 demands of 0, then 255",o,0,20.84279299992886
+"early, 1 row",2 demands,u,0,9.14265999995223
+"half way, 128 of 256",255 demands of 1,u,0,16.339413999958197
+"late, 257 of 256",2 demands,q,0,21.23046500014425
+"early, 1 row",2 demands,c,0,9.825485000192202
+another target in the code,255 demands of 1,q,0,8.415518999981941
+"half way, 128 of 256","255 demands of 0, then 255",o,0,13.337758000034228
+"half way, 128 of 256",255 demands of 1,e,0,51.91854000008789
+"late, 257 of 256",2 demands,o,0,21.30229999988842
+"late, 257 of 256","255 demands of 0, then 255",e,0,57.419936000087546
+"late, 257 of 256","255 demands of 0, then 255",c,0,23.406983000086257
+"early, 1 row",255 demands of 1,o,0,9.248350000007122
+"early, 1 row",2 demands,o,0,8.925962999910553
+"early, 1 row",255 demands of 1,u,0,9.391272000129902
+another target in the code,255 demands of 1,c,0,9.409741000126814
+"half way, 128 of 256",2 demands,c,0,13.426811000044836
+"early, 1 row","255 demands of 0, then 255",q,0,10.096648000171626
+"half way, 128 of 256",255 demands of 1,q,0,15.710873999978503
+"late, 257 of 256","255 demands of 0, then 255",q,0,20.67109199992956
+"half way, 128 of 256",2 demands,u,0,13.117131999933918
+"early, 1 row","255 demands of 0, then 255",c,0,10.381589999951757
+"late, 257 of 256",2 demands,u,0,21.702476999962528
+"early, 1 row",2 demands,q,0,8.99374200002967
+nothing,-,-,0,2.9655490000095597
+"half way, 128 of 256",2 demands,q,0,13.6048159999973
+"late, 257 of 256",255 demands of 1,o,0,22.083264999992025
+"late, 257 of 256",255 demands of 1,u,0,31.936999999970794
+"early, 1 row",2 demands,e,0,9.585312999888629
+another target in the code,255 demands of 1,e,0,8.94427999992331
+"half way, 128 of 256","255 demands of 0, then 255",e,0,50.04717399992842
+"early, 1 row",255 demands of 1,q,0,10.805151999875307
+"early, 1 row","255 demands of 0, then 255",e,0,45.232817999931285
+"late, 257 of 256",2 demands,c,0,22.001057999887053
+"early, 1 row","255 demands of 0, then 255",o,0,9.496364999904472
+"half way, 128 of 256","255 demands of 0, then 255",u,0,15.439831000094273
+"early, 1 row",255 demands of 1,c,0,9.980720000157817
+"late, 257 of 256","255 demands of 0, then 255",u,0,30.22837999992589
+"early, 1 row",2 demands,u,1,9.457620999910432
+"late, 257 of 256",2 demands,c,1,22.328528999878472
+"early, 1 row",255 demands of 1,o,1,9.159453999927791
+"half way, 128 of 256",255 demands of 1,c,1,18.54504400012047
+"early, 1 row",2 demands,e,1,10.5527160001202
+"late, 257 of 256",255 demands of 1,c,1,29.71205199992255
+"half way, 128 of 256","255 demands of 0, then 255",u,1,19.308784000031665
+"late, 257 of 256",255 demands of 1,q,1,29.015584000035233
+"half way, 128 of 256",2 demands,o,1,14.089321000028576
+"early, 1 row","255 demands of 0, then 255",u,1,10.0811329998578
+"early, 1 row",2 demands,c,1,9.614781999971456
+"late, 257 of 256","255 demands of 0, then 255",u,1,29.742115000090052
+"early, 1 row",255 demands of 1,c,1,11.044378000178767
+"late, 257 of 256","255 demands of 0, then 255",q,1,22.726496999894152
+"half way, 128 of 256","255 demands of 0, then 255",e,1,49.01849699990635
+"early, 1 row",255 demands of 1,q,1,12.043796999932965
+"late, 257 of 256","255 demands of 0, then 255",e,1,58.618877000071734
+"half way, 128 of 256",255 demands of 1,e,1,51.93352700007381
+"half way, 128 of 256",2 demands,u,1,13.5578209999494
+"half way, 128 of 256","255 demands of 0, then 255",q,1,15.385560000140686
+"late, 257 of 256","255 demands of 0, then 255",o,1,20.948187000158214
+"half way, 128 of 256",255 demands of 1,u,1,17.22493299985217
+"early, 1 row",255 demands of 1,u,1,9.098947999973461
+"early, 1 row","255 demands of 0, then 255",q,1,11.105047999990347
+"late, 257 of 256",255 demands of 1,u,1,34.76971800000683
+"late, 257 of 256",2 demands,q,1,23.34487899997839
+"late, 257 of 256","255 demands of 0, then 255",c,1,22.799926999823583
+"half way, 128 of 256",2 demands,q,1,13.441060000104699
+"late, 257 of 256",2 demands,e,1,22.59950600000593
+"half way, 128 of 256",2 demands,e,1,13.90588399999615
+"early, 1 row","255 demands of 0, then 255",e,1,44.18110300002809
+"late, 257 of 256",2 demands,u,1,21.78690599998845
+"late, 257 of 256",2 demands,o,1,21.62982999993801
+"half way, 128 of 256",255 demands of 1,o,1,14.429877000111446
+nothing,-,-,1,3.50706800008993
+"half way, 128 of 256","255 demands of 0, then 255",c,1,15.497367000079976
+"late, 257 of 256",255 demands of 1,o,1,20.644790999995166
+"late, 257 of 256",255 demands of 1,e,1,65.30848500005959
+"early, 1 row","255 demands of 0, then 255",c,1,11.144592000164266
+"early, 1 row","255 demands of 0, then 255",o,1,9.801846999835107
+another target in the code,255 demands of 1,q,1,8.722555000076682
+"early, 1 row",2 demands,q,1,8.887038000011671
+another target in the code,255 demands of 1,e,1,8.196993999945335
+"half way, 128 of 256","255 demands of 0, then 255",o,1,14.43216100005884
+"half way, 128 of 256",2 demands,c,1,14.36602200010384
+"early, 1 row",2 demands,o,1,9.599192999985462
+another target in the code,255 demands of 1,c,1,9.136447999935626
+"half way, 128 of 256",255 demands of 1,q,1,18.62492099985502
+"early, 1 row",255 demands of 1,e,1,46.40455000003385
+"early, 1 row",255 demands of 1,u,2,10.665902000027927
+"early, 1 row",2 demands,q,2,8.861967000029836
+another target in the code,255 demands of 1,e,2,8.19623600000341
+"half way, 128 of 256",2 demands,u,2,12.146531000098548
+"early, 1 row","255 demands of 0, then 255",q,2,9.11599899995963
+"late, 257 of 256","255 demands of 0, then 255",e,2,58.64122499997393
+"half way, 128 of 256",255 demands of 1,o,2,15.111712999896554
+"half way, 128 of 256",255 demands of 1,c,2,18.14272699994035
+"late, 257 of 256",2 demands,u,2,20.94527099984589
+"early, 1 row","255 demands of 0, then 255",u,2,9.317910999925516
+"late, 257 of 256","255 demands of 0, then 255",q,2,21.73756299998786
+"early, 1 row",255 demands of 1,e,2,44.90152499988653
+"late, 257 of 256","255 demands of 0, then 255",o,2,21.231921999969927
+"half way, 128 of 256","255 demands of 0, then 255",e,2,50.08979000012914
+"half way, 128 of 256","255 demands of 0, then 255",q,2,15.240773999948942
+"late, 257 of 256",255 demands of 1,e,2,65.26910999991742
+another target in the code,255 demands of 1,q,2,9.780688000091686
+"half way, 128 of 256","255 demands of 0, then 255",u,2,18.031066000048668
+"late, 257 of 256","255 demands of 0, then 255",c,2,23.139124000181255
+"early, 1 row",2 demands,u,2,8.456918000092628
+"late, 257 of 256",255 demands of 1,c,2,29.744172999926377
+"early, 1 row",255 demands of 1,c,2,10.354026999948474
+"early, 1 row",255 demands of 1,q,2,10.423053000067739
+"early, 1 row","255 demands of 0, then 255",c,2,10.120856999947137
+"early, 1 row","255 demands of 0, then 255",o,2,8.672594000017853
+"late, 257 of 256",2 demands,c,2,21.098969999911787
+"early, 1 row","255 demands of 0, then 255",e,2,42.777705999924365
+"late, 257 of 256",2 demands,o,2,22.634505000041827
+"late, 257 of 256",255 demands of 1,q,2,29.487233000054403
+another target in the code,255 demands of 1,c,2,8.86640399994576
+"half way, 128 of 256",255 demands of 1,e,2,51.74252799997703
+"late, 257 of 256","255 demands of 0, then 255",u,2,30.79419699997743
+"early, 1 row",2 demands,e,2,11.059616000011374
+"half way, 128 of 256",2 demands,q,2,13.935666999941532
+"half way, 128 of 256","255 demands of 0, then 255",c,2,15.218322999999145
+"late, 257 of 256",2 demands,e,2,21.989163000171175
+"half way, 128 of 256",255 demands of 1,u,2,16.74163799998496
+"half way, 128 of 256",2 demands,c,2,13.116351999997278
+"late, 257 of 256",255 demands of 1,o,2,20.475018999832173
+"half way, 128 of 256","255 demands of 0, then 255",o,2,14.534456000092177
+"early, 1 row",2 demands,o,2,9.653523999986646
+"half way, 128 of 256",2 demands,e,2,13.264196999898559
+"early, 1 row",255 demands of 1,o,2,8.780454000088866
+"half way, 128 of 256",255 demands of 1,q,2,16.086000999848693
+"early, 1 row",2 demands,c,2,9.006174000205647
+"late, 257 of 256",2 demands,q,2,22.136121999892566
+nothing,-,-,2,3.0856070000027103
+"late, 257 of 256",255 demands of 1,u,2,29.30665299982138
+"half way, 128 of 256",2 demands,o,2,14.769749999913984
+"half way, 128 of 256",255 demands of 1,q,3,16.930237999986275
+"late, 257 of 256",2 demands,e,3,23.80816799995955
+"late, 257 of 256",255 demands of 1,o,3,22.05645000003642
+"early, 1 row",2 demands,u,3,8.483421999926577
+"half way, 128 of 256",2 demands,u,3,14.279148000014175
+"late, 257 of 256",2 demands,u,3,20.90526500001033
+"late, 257 of 256",255 demands of 1,q,3,31.393929999921966
+"late, 257 of 256","255 demands of 0, then 255",q,3,22.62773699999343
+another target in the code,255 demands of 1,e,3,10.239863000151672
+"early, 1 row",255 demands of 1,o,3,9.073929000123826
+"late, 257 of 256","255 demands of 0, then 255",u,3,29.90638999995099
+"early, 1 row",255 demands of 1,q,3,10.044652000033238
+"late, 257 of 256","255 demands of 0, then 255",e,3,59.911402000125236
+"half way, 128 of 256",255 demands of 1,c,3,18.155918000047677
+"early, 1 row","255 demands of 0, then 255",o,3,9.743570999944495
+"early, 1 row","255 demands of 0, then 255",e,3,46.021424999935334
+"late, 257 of 256",2 demands,c,3,21.58526199991684
+"late, 257 of 256",255 demands of 1,e,3,71.14885900000445
+"late, 257 of 256",255 demands of 1,u,3,32.63792799998555
+"half way, 128 of 256",2 demands,q,3,14.449622000029194
+"half way, 128 of 256","255 demands of 0, then 255",e,3,50.912327000105506
+"late, 257 of 256",2 demands,o,3,22.90576499990493
+"early, 1 row",2 demands,e,3,10.200861999919653
+"half way, 128 of 256","255 demands of 0, then 255",o,3,14.139187999944625
+"half way, 128 of 256","255 demands of 0, then 255",u,3,18.673771000067063
+"late, 257 of 256",2 demands,q,3,22.29751300001226
+"late, 257 of 256",255 demands of 1,c,3,31.491511000012906
+"late, 257 of 256","255 demands of 0, then 255",c,3,22.3592390000249
+"early, 1 row",255 demands of 1,e,3,45.076999000002616
+"early, 1 row",2 demands,q,3,9.426696999980777
+"half way, 128 of 256",255 demands of 1,u,3,17.10321600012321
+"early, 1 row",255 demands of 1,c,3,10.813525999992635
+"early, 1 row",2 demands,o,3,10.139492999996946
+"half way, 128 of 256",2 demands,c,3,13.5990280000442
+"early, 1 row","255 demands of 0, then 255",u,3,9.269818999882773
+another target in the code,255 demands of 1,c,3,8.668053000064901
+"half way, 128 of 256",2 demands,o,3,14.389722000032634
+"half way, 128 of 256","255 demands of 0, then 255",c,3,15.003029000126844
+"late, 257 of 256","255 demands of 0, then 255",o,3,21.039352000116196
+"early, 1 row",2 demands,c,3,9.455650000063542
+"early, 1 row","255 demands of 0, then 255",q,3,10.606506999920384
+another target in the code,255 demands of 1,q,3,8.208364999973128
+"half way, 128 of 256",255 demands of 1,o,3,14.898054000013872
+"half way, 128 of 256",2 demands,e,3,13.949149000154648
+"early, 1 row",255 demands of 1,u,3,9.231987000021036
+"half way, 128 of 256",255 demands of 1,e,3,51.56936600019435
+"early, 1 row","255 demands of 0, then 255",c,3,10.91973000006874
+nothing,-,-,3,3.3994460000030813
+"half way, 128 of 256","255 demands of 0, then 255",q,3,19.939754999995785
+"half way, 128 of 256",255 demands of 1,q,4,17.729360999965138
+"half way, 128 of 256",255 demands of 1,o,4,15.457269000080487
+"early, 1 row",2 demands,c,4,10.010393000129625
+"half way, 128 of 256","255 demands of 0, then 255",q,4,15.987164999842207
+"late, 257 of 256",255 demands of 1,q,4,32.31538300019565
+"early, 1 row",2 demands,o,4,10.949373999892487
+"early, 1 row",2 demands,q,4,10.300703000211797
+"early, 1 row",255 demands of 1,o,4,9.640097999863428
+"early, 1 row",255 demands of 1,c,4,10.859454000183177
+another target in the code,255 demands of 1,q,4,9.362059999830308
+"late, 257 of 256",2 demands,q,4,23.19107200014514
+"half way, 128 of 256",255 demands of 1,u,4,18.070904999831328
+"early, 1 row",255 demands of 1,u,4,10.243760999856022
+"early, 1 row","255 demands of 0, then 255",o,4,8.793817999958264
+"late, 257 of 256",255 demands of 1,u,4,29.20456399988325
+"half way, 128 of 256",2 demands,u,4,13.93090199985636
+"half way, 128 of 256",255 demands of 1,e,4,56.741810999938025
+"early, 1 row","255 demands of 0, then 255",c,4,11.65962999994008
+"half way, 128 of 256","255 demands of 0, then 255",c,4,15.556568999954834
+"late, 257 of 256",2 demands,c,4,22.365745999877618
+"early, 1 row",2 demands,u,4,9.323250000079497
+another target in the code,255 demands of 1,c,4,9.30744000015693
+"early, 1 row",255 demands of 1,q,4,10.225569000112955
+"half way, 128 of 256",2 demands,q,4,14.60245299995222
+"half way, 128 of 256","255 demands of 0, then 255",u,4,16.720749000114665
+"half way, 128 of 256",2 demands,o,4,13.823846999912348
+"half way, 128 of 256","255 demands of 0, then 255",e,4,48.92035900002156
+"late, 257 of 256","255 demands of 0, then 255",e,4,56.852024000136225
+"late, 257 of 256","255 demands of 0, then 255",u,4,29.925790999868696
+"late, 257 of 256",2 demands,o,4,21.77452599994467
+"late, 257 of 256",255 demands of 1,c,4,31.45841599985033
+"early, 1 row",255 demands of 1,e,4,46.28587199999856
+"early, 1 row","255 demands of 0, then 255",q,4,11.441848999993454
+"early, 1 row","255 demands of 0, then 255",e,4,44.288039999855755
+"late, 257 of 256",255 demands of 1,o,4,21.576655999979266
+"half way, 128 of 256","255 demands of 0, then 255",o,4,15.19221400008064
+"late, 257 of 256",255 demands of 1,e,4,68.1466209998689
+"early, 1 row","255 demands of 0, then 255",u,4,10.96041999994668
+"early, 1 row",2 demands,e,4,10.018360000003668
+"late, 257 of 256","255 demands of 0, then 255",c,4,27.272862000017994
+"late, 257 of 256","255 demands of 0, then 255",q,4,22.508171000026778
+another target in the code,255 demands of 1,e,4,9.563658000161013
+"late, 257 of 256","255 demands of 0, then 255",o,4,22.82429100000627
+nothing,-,-,4,3.331785000000309
+"half way, 128 of 256",255 demands of 1,c,4,17.96367899987672
+"half way, 128 of 256",2 demands,c,4,13.886188000014954
+"late, 257 of 256",2 demands,e,4,24.179714999945645
+"half way, 128 of 256",2 demands,e,4,14.841441000044142
+"late, 257 of 256",2 demands,u,4,22.602520999953413
+"late, 257 of 256",2 demands,o,5,22.625390000030166
+"half way, 128 of 256",255 demands of 1,c,5,18.12332100007552
+"half way, 128 of 256",2 demands,e,5,14.35482800002319
+"late, 257 of 256","255 demands of 0, then 255",o,5,22.792430999970748
+"late, 257 of 256","255 demands of 0, then 255",c,5,23.106596000161517
+"late, 257 of 256",255 demands of 1,u,5,33.045013999981165
+"early, 1 row",255 demands of 1,c,5,11.59587699999065
+"half way, 128 of 256","255 demands of 0, then 255",o,5,14.541069999950196
+"half way, 128 of 256",255 demands of 1,q,5,18.32237400003578
+"early, 1 row",255 demands of 1,u,5,9.906769000053828
+"early, 1 row","255 demands of 0, then 255",q,5,11.388011999997616
+"early, 1 row",2 demands,e,5,9.754803000078027
+"half way, 128 of 256",2 demands,u,5,12.353507999932845
+"late, 257 of 256",255 demands of 1,q,5,28.669408000041585
+"late, 257 of 256","255 demands of 0, then 255",q,5,25.274991000060254
+"half way, 128 of 256",2 demands,o,5,16.042378000065582
+"early, 1 row",2 demands,c,5,10.259786999995413
+"late, 257 of 256",255 demands of 1,o,5,22.14435600012621
+"early, 1 row",255 demands of 1,q,5,10.021040999845354
+"late, 257 of 256",2 demands,c,5,21.286513999939416
+"late, 257 of 256",255 demands of 1,e,5,63.69519700001547
+"early, 1 row","255 demands of 0, then 255",u,5,10.17056900013813
+"early, 1 row",2 demands,u,5,8.375939999950788
+"early, 1 row",2 demands,q,5,9.906903000000966
+"late, 257 of 256","255 demands of 0, then 255",u,5,30.888221999930465
+"early, 1 row","255 demands of 0, then 255",e,5,44.129472000122405
+"half way, 128 of 256","255 demands of 0, then 255",q,5,15.881962999856114
+"early, 1 row",255 demands of 1,e,5,44.406143999822234
+"early, 1 row",255 demands of 1,o,5,9.607406999975865
+"half way, 128 of 256",255 demands of 1,o,5,14.10724700008359
+"early, 1 row","255 demands of 0, then 255",o,5,9.774511999921742
+"half way, 128 of 256",2 demands,q,5,13.936376000174278
+"half way, 128 of 256",255 demands of 1,e,5,53.87000399991848
+"late, 257 of 256",2 demands,q,5,22.376216000111526
+"half way, 128 of 256","255 demands of 0, then 255",e,5,50.64347200004704
+"late, 257 of 256",255 demands of 1,c,5,32.26677600014227
+nothing,-,-,5,3.72146899985637
+another target in the code,255 demands of 1,q,5,9.939584999983708
+"half way, 128 of 256",2 demands,c,5,13.697954999997819
+"late, 257 of 256",2 demands,u,5,23.133195999889722
+another target in the code,255 demands of 1,e,5,9.412586999815176
+another target in the code,255 demands of 1,c,5,9.134309000046414
+"late, 257 of 256","255 demands of 0, then 255",e,5,58.25459200013938
+"half way, 128 of 256","255 demands of 0, then 255",c,5,21.532002999947508
+"half way, 128 of 256","255 demands of 0, then 255",u,5,17.71238700007416
+"late, 257 of 256",2 demands,e,5,23.56522800005223
+"early, 1 row",2 demands,o,5,9.664782999834642
+"half way, 128 of 256",255 demands of 1,u,5,17.934136000121725
+"early, 1 row","255 demands of 0, then 255",c,5,10.340068000004976
+"late, 257 of 256",2 demands,c,6,21.29021899986583
+"early, 1 row",2 demands,q,6,9.789178000119136
+"late, 257 of 256",255 demands of 1,c,6,29.091420999975526
+"half way, 128 of 256",255 demands of 1,c,6,18.330015999936222
+"early, 1 row",255 demands of 1,e,6,45.303056999955515
+"early, 1 row",255 demands of 1,q,6,10.154808999914167
+"early, 1 row",2 demands,o,6,10.385089999999764
+"late, 257 of 256",2 demands,e,6,21.983851999948456
+"late, 257 of 256",255 demands of 1,q,6,30.70439700013594
+"half way, 128 of 256",2 demands,u,6,13.913715000171578
+"half way, 128 of 256",2 demands,q,6,13.974685999983194
+"early, 1 row",255 demands of 1,c,6,10.38185000015801
+"half way, 128 of 256",255 demands of 1,e,6,53.337767999892094
+another target in the code,255 demands of 1,c,6,9.855974999936734
+"early, 1 row","255 demands of 0, then 255",e,6,45.81456899995828
+"half way, 128 of 256","255 demands of 0, then 255",c,6,16.479134000064732
+"early, 1 row",2 demands,c,6,9.321355000110998
+"late, 257 of 256",255 demands of 1,o,6,21.47179899998264
+"half way, 128 of 256",255 demands of 1,u,6,16.765044000067064
+nothing,-,-,6,3.462757000079364
+"half way, 128 of 256",2 demands,e,6,14.610511999990194
+"half way, 128 of 256","255 demands of 0, then 255",q,6,15.664738999930705
+"late, 257 of 256",2 demands,o,6,21.700094000152603
+"early, 1 row",2 demands,u,6,8.21598300012738
+"half way, 128 of 256",2 demands,c,6,14.116820000026564
+"half way, 128 of 256",255 demands of 1,o,6,14.271769000060885
+"half way, 128 of 256",2 demands,o,6,14.213858999937656
+"late, 257 of 256","255 demands of 0, then 255",o,6,22.28083299996797
+"early, 1 row","255 demands of 0, then 255",u,6,10.21953300005407
+"early, 1 row","255 demands of 0, then 255",q,6,10.103016999892134
+"half way, 128 of 256","255 demands of 0, then 255",u,6,16.626100000166844
+"early, 1 row","255 demands of 0, then 255",c,6,11.39190999992934
+"late, 257 of 256",2 demands,u,6,21.688089000008404
+"half way, 128 of 256","255 demands of 0, then 255",e,6,52.21280599994316
+"early, 1 row",2 demands,e,6,11.367988999836598
+"half way, 128 of 256","255 demands of 0, then 255",o,6,15.383759999849644
+"late, 257 of 256","255 demands of 0, then 255",c,6,22.99390199982554
+"early, 1 row",255 demands of 1,u,6,10.846715999832668
+"late, 257 of 256",255 demands of 1,u,6,31.943192999960957
+"early, 1 row",255 demands of 1,o,6,10.557608999988588
+"late, 257 of 256",2 demands,q,6,22.983393999993496
+"late, 257 of 256","255 demands of 0, then 255",u,6,32.985879000079876
+"late, 257 of 256","255 demands of 0, then 255",e,6,62.9294480002045
+"half way, 128 of 256",255 demands of 1,q,6,18.289762999984305
+"late, 257 of 256","255 demands of 0, then 255",q,6,21.96739299984074
+another target in the code,255 demands of 1,q,6,9.696276000113357
+"early, 1 row","255 demands of 0, then 255",o,6,9.664132999887443
+"late, 257 of 256",255 demands of 1,e,6,66.05936300002213
+another target in the code,255 demands of 1,e,6,9.763070999952106

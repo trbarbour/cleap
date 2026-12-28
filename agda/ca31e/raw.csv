@@ -1,0 +1,351 @@
+round,request,engine and parts,requests,elapsed ms,allocated MB
+1,20 blocks in a path,r 0 | 190,1,14.214,65.211
+1,20 blocks in a path,f 0 | 10 x 19,1,60.856,366.071
+1,20 blocks in a path,b 0 | 190,1,14.451,65.197
+1,"20 blocks, the last holds the others",r 0 | 10 x 19,1,4.235,9.191
+1,"20 blocks, the last holds the others",r 1 | 10 x 19,1,8.324,12.870
+1,"20 blocks, the last holds the others",r 10 | 10 x 19,1,4.711,9.395
+1,"20 blocks, the last holds the others",r 19 | 10 x 19,1,5.606,9.192
+1,"20 blocks, the last holds the others",r 0 | 190,1,5.278,9.143
+1,"20 blocks, the last holds the others",f 0 | 10 x 19,1,20.490,72.841
+1,"20 blocks, the last holds the others",b 0 | 190,1,8.531,9.139
+1,20 blocks with two images,r 0 | 10 x 19,1,8.152,29.821
+1,20 blocks with two images,r 1 | 10 x 19,1,11.605,15.992
+1,20 blocks with two images,r 10 | 10 x 19,1,4.759,8.679
+1,20 blocks with two images,r 19 | 10 x 19,1,4.588,8.285
+1,20 blocks with two images,r 0 | 190,1,6.912,29.786
+1,20 blocks with two images,f 0 | 10 x 19,1,38.541,165.734
+1,20 blocks with two images,b 0 | 190,1,11.156,29.773
+1,40 blocks in a path,r 0 | 20 x 39,1,172.401,860.043
+1,40 blocks in a path,r 1 | 20 x 39,1,1068.981,1659.390
+1,40 blocks in a path,r 10 | 20 x 39,1,255.581,939.770
+1,40 blocks in a path,r 39 | 20 x 39,1,161.317,879.326
+1,40 blocks in a path,r 0 | 780,1,132.273,859.960
+1,40 blocks in a path,f 0 | 20 x 39,1,1531.146,9275.562
+1,40 blocks in a path,b 0 | 780,1,131.322,859.910
+1,"40 blocks, the last holds the others",r 0 | 20 x 39,1,15.954,55.809
+1,"40 blocks, the last holds the others",r 1 | 20 x 39,1,65.416,86.072
+1,"40 blocks, the last holds the others",r 10 | 20 x 39,1,20.825,58.188
+1,"40 blocks, the last holds the others",r 39 | 20 x 39,1,20.973,55.812
+1,"40 blocks, the last holds the others",r 0 | 780,1,17.032,55.645
+1,"40 blocks, the last holds the others",f 0 | 20 x 39,1,226.263,885.982
+1,"40 blocks, the last holds the others",b 0 | 780,1,18.821,55.638
+1,40 blocks with two images,r 0 | 20 x 39,1,29.971,124.706
+1,40 blocks with two images,r 1 | 20 x 39,1,84.164,86.771
+1,40 blocks with two images,r 10 | 20 x 39,1,17.790,23.880
+1,40 blocks with two images,r 39 | 20 x 39,1,12.644,19.229
+1,40 blocks with two images,r 0 | 780,1,26.222,124.619
+1,40 blocks with two images,f 0 | 20 x 39,1,317.596,1314.150
+1,40 blocks with two images,b 0 | 780,1,26.412,124.573
+1,10 blocks with one bit each,r 0 | 18 x 9,1,4.326,9.592
+1,10 blocks with one bit each,r 1 | 18 x 9,1,8.201,14.357
+1,10 blocks with one bit each,r 10 | 18 x 9,1,4.120,9.953
+1,10 blocks with one bit each,r 9 | 18 x 9,1,4.755,10.130
+1,10 blocks with one bit each,r 0 | 162,1,3.907,9.522
+1,10 blocks with one bit each,f 0 | 18 x 9,1,28.289,124.315
+1,10 blocks with one bit each,b 0 | 162,1,3.800,9.516
+1,start and stop,- | -,0,0.656,0.073
+1,20 blocks in a path,r 0 | 10 x 19,1,13.851,65.244
+1,20 blocks in a path,r 1 | 10 x 19,1,49.123,108.886
+1,20 blocks in a path,r 10 | 10 x 19,1,17.912,69.501
+1,20 blocks in a path,r 19 | 10 x 19,1,16.118,67.315
+2,"20 blocks, the last holds the others",r 10 | 10 x 19,1,5.476,9.395
+2,"20 blocks, the last holds the others",r 19 | 10 x 19,1,4.150,9.192
+2,"20 blocks, the last holds the others",r 0 | 190,1,3.938,9.143
+2,"20 blocks, the last holds the others",f 0 | 10 x 19,1,19.728,72.841
+2,"20 blocks, the last holds the others",b 0 | 190,1,4.100,9.139
+2,20 blocks with two images,r 0 | 10 x 19,1,8.012,29.821
+2,20 blocks with two images,r 1 | 10 x 19,1,12.089,15.992
+2,20 blocks with two images,r 10 | 10 x 19,1,4.840,8.679
+2,20 blocks with two images,r 19 | 10 x 19,1,4.816,8.285
+2,20 blocks with two images,r 0 | 190,1,9.901,29.786
+2,20 blocks with two images,f 0 | 10 x 19,1,42.018,165.734
+2,20 blocks with two images,b 0 | 190,1,8.837,29.773
+2,40 blocks in a path,r 0 | 20 x 39,1,142.077,860.043
+2,40 blocks in a path,r 1 | 20 x 39,1,1102.550,1659.390
+2,40 blocks in a path,r 10 | 20 x 39,1,242.546,939.770
+2,40 blocks in a path,r 39 | 20 x 39,1,195.118,879.326
+2,40 blocks in a path,r 0 | 780,1,170.193,859.960
+2,40 blocks in a path,f 0 | 20 x 39,1,1467.366,9275.562
+2,40 blocks in a path,b 0 | 780,1,133.329,859.910
+2,"40 blocks, the last holds the others",r 0 | 20 x 39,1,17.726,55.809
+2,"40 blocks, the last holds the others",r 1 | 20 x 39,1,60.204,86.072
+2,"40 blocks, the last holds the others",r 10 | 20 x 39,1,23.501,58.188
+2,"40 blocks, the last holds the others",r 39 | 20 x 39,1,19.750,55.812
+2,"40 blocks, the last holds the others",r 0 | 780,1,18.522,55.645
+2,"40 blocks, the last holds the others",f 0 | 20 x 39,1,197.057,885.982
+2,"40 blocks, the last holds the others",b 0 | 780,1,21.089,55.638
+2,40 blocks with two images,r 0 | 20 x 39,1,29.889,124.706
+2,40 blocks with two images,r 1 | 20 x 39,1,94.647,86.771
+2,40 blocks with two images,r 10 | 20 x 39,1,17.272,23.880
+2,40 blocks with two images,r 39 | 20 x 39,1,9.032,19.229
+2,40 blocks with two images,r 0 | 780,1,30.134,124.619
+2,40 blocks with two images,f 0 | 20 x 39,1,293.781,1314.150
+2,40 blocks with two images,b 0 | 780,1,29.700,124.573
+2,10 blocks with one bit each,r 0 | 18 x 9,1,4.000,9.592
+2,10 blocks with one bit each,r 1 | 18 x 9,1,7.606,14.357
+2,10 blocks with one bit each,r 10 | 18 x 9,1,3.785,9.953
+2,10 blocks with one bit each,r 9 | 18 x 9,1,5.022,10.130
+2,10 blocks with one bit each,r 0 | 162,1,4.520,9.522
+2,10 blocks with one bit each,f 0 | 18 x 9,1,28.749,124.315
+2,10 blocks with one bit each,b 0 | 162,1,4.414,9.516
+2,start and stop,- | -,0,0.710,0.073
+2,20 blocks in a path,r 0 | 10 x 19,1,14.716,65.244
+2,20 blocks in a path,r 1 | 10 x 19,1,50.988,108.886
+2,20 blocks in a path,r 10 | 10 x 19,1,17.479,69.501
+2,20 blocks in a path,r 19 | 10 x 19,1,20.300,67.315
+2,20 blocks in a path,r 0 | 190,1,15.975,65.211
+2,20 blocks in a path,f 0 | 10 x 19,1,74.946,366.071
+2,20 blocks in a path,b 0 | 190,1,14.873,65.197
+2,"20 blocks, the last holds the others",r 0 | 10 x 19,1,6.558,9.191
+2,"20 blocks, the last holds the others",r 1 | 10 x 19,1,8.360,12.870
+3,20 blocks with two images,r 0 | 10 x 19,1,9.835,29.821
+3,20 blocks with two images,r 1 | 10 x 19,1,11.993,15.992
+3,20 blocks with two images,r 10 | 10 x 19,1,4.771,8.679
+3,20 blocks with two images,r 19 | 10 x 19,1,4.989,8.285
+3,20 blocks with two images,r 0 | 190,1,8.597,29.786
+3,20 blocks with two images,f 0 | 10 x 19,1,36.013,165.734
+3,20 blocks with two images,b 0 | 190,1,8.928,29.773
+3,40 blocks in a path,r 0 | 20 x 39,1,162.594,860.043
+3,40 blocks in a path,r 1 | 20 x 39,1,1026.638,1659.390
+3,40 blocks in a path,r 10 | 20 x 39,1,410.672,939.770
+3,40 blocks in a path,r 39 | 20 x 39,1,168.831,879.326
+3,40 blocks in a path,r 0 | 780,1,164.772,859.960
+3,40 blocks in a path,f 0 | 20 x 39,1,1718.800,9275.562
+3,40 blocks in a path,b 0 | 780,1,175.589,859.910
+3,"40 blocks, the last holds the others",r 0 | 20 x 39,1,23.104,55.809
+3,"40 blocks, the last holds the others",r 1 | 20 x 39,1,64.829,86.072
+3,"40 blocks, the last holds the others",r 10 | 20 x 39,1,33.675,58.188
+3,"40 blocks, the last holds the others",r 39 | 20 x 39,1,19.420,55.812
+3,"40 blocks, the last holds the others",r 0 | 780,1,21.454,55.645
+3,"40 blocks, the last holds the others",f 0 | 20 x 39,1,224.402,885.982
+3,"40 blocks, the last holds the others",b 0 | 780,1,14.283,55.638
+3,40 blocks with two images,r 0 | 20 x 39,1,37.974,124.706
+3,40 blocks with two images,r 1 | 20 x 39,1,110.400,86.771
+3,40 blocks with two images,r 10 | 20 x 39,1,16.248,23.880
+3,40 blocks with two images,r 39 | 20 x 39,1,15.477,19.229
+3,40 blocks with two images,r 0 | 780,1,29.796,124.619
+3,40 blocks with two images,f 0 | 20 x 39,1,316.826,1314.150
+3,40 blocks with two images,b 0 | 780,1,29.371,124.573
+3,10 blocks with one bit each,r 0 | 18 x 9,1,4.176,9.592
+3,10 blocks with one bit each,r 1 | 18 x 9,1,8.685,14.357
+3,10 blocks with one bit each,r 10 | 18 x 9,1,4.395,9.953
+3,10 blocks with one bit each,r 9 | 18 x 9,1,5.812,10.130
+3,10 blocks with one bit each,r 0 | 162,1,4.027,9.522
+3,10 blocks with one bit each,f 0 | 18 x 9,1,29.561,124.315
+3,10 blocks with one bit each,b 0 | 162,1,4.448,9.516
+3,start and stop,- | -,0,0.577,0.073
+3,20 blocks in a path,r 0 | 10 x 19,1,15.928,65.244
+3,20 blocks in a path,r 1 | 10 x 19,1,54.730,108.886
+3,20 blocks in a path,r 10 | 10 x 19,1,25.181,69.501
+3,20 blocks in a path,r 19 | 10 x 19,1,15.853,67.315
+3,20 blocks in a path,r 0 | 190,1,13.163,65.211
+3,20 blocks in a path,f 0 | 10 x 19,1,74.440,366.071
+3,20 blocks in a path,b 0 | 190,1,15.763,65.197
+3,"20 blocks, the last holds the others",r 0 | 10 x 19,1,4.840,9.191
+3,"20 blocks, the last holds the others",r 1 | 10 x 19,1,8.822,12.870
+3,"20 blocks, the last holds the others",r 10 | 10 x 19,1,5.016,9.395
+3,"20 blocks, the last holds the others",r 19 | 10 x 19,1,4.891,9.192
+3,"20 blocks, the last holds the others",r 0 | 190,1,4.246,9.143
+3,"20 blocks, the last holds the others",f 0 | 10 x 19,1,18.335,72.841
+3,"20 blocks, the last holds the others",b 0 | 190,1,5.212,9.139
+4,20 blocks with two images,f 0 | 10 x 19,1,39.565,165.734
+4,20 blocks with two images,b 0 | 190,1,8.236,29.773
+4,40 blocks in a path,r 0 | 20 x 39,1,150.335,860.043
+4,40 blocks in a path,r 1 | 20 x 39,1,1066.274,1659.390
+4,40 blocks in a path,r 10 | 20 x 39,1,282.941,939.770
+4,40 blocks in a path,r 39 | 20 x 39,1,177.559,879.326
+4,40 blocks in a path,r 0 | 780,1,160.274,859.960
+4,40 blocks in a path,f 0 | 20 x 39,1,1657.651,9275.562
+4,40 blocks in a path,b 0 | 780,1,166.993,859.910
+4,"40 blocks, the last holds the others",r 0 | 20 x 39,1,19.885,55.809
+4,"40 blocks, the last holds the others",r 1 | 20 x 39,1,76.214,86.072
+4,"40 blocks, the last holds the others",r 10 | 20 x 39,1,23.191,58.188
+4,"40 blocks, the last holds the others",r 39 | 20 x 39,1,21.465,55.812
+4,"40 blocks, the last holds the others",r 0 | 780,1,18.640,55.645
+4,"40 blocks, the last holds the others",f 0 | 20 x 39,1,216.548,885.982
+4,"40 blocks, the last holds the others",b 0 | 780,1,17.977,55.638
+4,40 blocks with two images,r 0 | 20 x 39,1,29.294,124.706
+4,40 blocks with two images,r 1 | 20 x 39,1,105.447,86.771
+4,40 blocks with two images,r 10 | 20 x 39,1,20.087,23.880
+4,40 blocks with two images,r 39 | 20 x 39,1,17.240,19.229
+4,40 blocks with two images,r 0 | 780,1,28.990,124.619
+4,40 blocks with two images,f 0 | 20 x 39,1,298.497,1314.150
+4,40 blocks with two images,b 0 | 780,1,25.253,124.573
+4,10 blocks with one bit each,r 0 | 18 x 9,1,4.459,9.592
+4,10 blocks with one bit each,r 1 | 18 x 9,1,8.272,14.357
+4,10 blocks with one bit each,r 10 | 18 x 9,1,4.502,9.953
+4,10 blocks with one bit each,r 9 | 18 x 9,1,4.656,10.130
+4,10 blocks with one bit each,r 0 | 162,1,4.305,9.522
+4,10 blocks with one bit each,f 0 | 18 x 9,1,28.317,124.315
+4,10 blocks with one bit each,b 0 | 162,1,4.207,9.516
+4,start and stop,- | -,0,0.545,0.073
+4,20 blocks in a path,r 0 | 10 x 19,1,15.108,65.244
+4,20 blocks in a path,r 1 | 10 x 19,1,56.039,108.886
+4,20 blocks in a path,r 10 | 10 x 19,1,20.338,69.501
+4,20 blocks in a path,r 19 | 10 x 19,1,17.389,67.315
+4,20 blocks in a path,r 0 | 190,1,14.666,65.211
+4,20 blocks in a path,f 0 | 10 x 19,1,75.114,366.071
+4,20 blocks in a path,b 0 | 190,1,12.793,65.197
+4,"20 blocks, the last holds the others",r 0 | 10 x 19,1,3.413,9.191
+4,"20 blocks, the last holds the others",r 1 | 10 x 19,1,7.883,12.870
+4,"20 blocks, the last holds the others",r 10 | 10 x 19,1,6.337,9.395
+4,"20 blocks, the last holds the others",r 19 | 10 x 19,1,4.541,9.192
+4,"20 blocks, the last holds the others",r 0 | 190,1,4.250,9.143
+4,"20 blocks, the last holds the others",f 0 | 10 x 19,1,19.749,72.841
+4,"20 blocks, the last holds the others",b 0 | 190,1,4.209,9.139
+4,20 blocks with two images,r 0 | 10 x 19,1,8.288,29.821
+4,20 blocks with two images,r 1 | 10 x 19,1,9.898,15.992
+4,20 blocks with two images,r 10 | 10 x 19,1,4.802,8.679
+4,20 blocks with two images,r 19 | 10 x 19,1,3.924,8.285
+4,20 blocks with two images,r 0 | 190,1,7.219,29.786
+5,40 blocks in a path,r 39 | 20 x 39,1,160.244,879.326
+5,40 blocks in a path,r 0 | 780,1,167.733,859.960
+5,40 blocks in a path,f 0 | 20 x 39,1,1714.123,9275.562
+5,40 blocks in a path,b 0 | 780,1,150.792,859.910
+5,"40 blocks, the last holds the others",r 0 | 20 x 39,1,19.884,55.809
+5,"40 blocks, the last holds the others",r 1 | 20 x 39,1,52.195,86.072
+5,"40 blocks, the last holds the others",r 10 | 20 x 39,1,24.075,58.188
+5,"40 blocks, the last holds the others",r 39 | 20 x 39,1,17.635,55.812
+5,"40 blocks, the last holds the others",r 0 | 780,1,16.597,55.645
+5,"40 blocks, the last holds the others",f 0 | 20 x 39,1,220.235,885.982
+5,"40 blocks, the last holds the others",b 0 | 780,1,16.401,55.638
+5,40 blocks with two images,r 0 | 20 x 39,1,25.932,124.706
+5,40 blocks with two images,r 1 | 20 x 39,1,105.542,86.771
+5,40 blocks with two images,r 10 | 20 x 39,1,15.756,23.880
+5,40 blocks with two images,r 39 | 20 x 39,1,9.914,19.229
+5,40 blocks with two images,r 0 | 780,1,26.589,124.619
+5,40 blocks with two images,f 0 | 20 x 39,1,331.864,1314.150
+5,40 blocks with two images,b 0 | 780,1,25.974,124.573
+5,10 blocks with one bit each,r 0 | 18 x 9,1,4.555,9.592
+5,10 blocks with one bit each,r 1 | 18 x 9,1,8.169,14.357
+5,10 blocks with one bit each,r 10 | 18 x 9,1,4.028,9.953
+5,10 blocks with one bit each,r 9 | 18 x 9,1,3.741,10.130
+5,10 blocks with one bit each,r 0 | 162,1,3.998,9.522
+5,10 blocks with one bit each,f 0 | 18 x 9,1,28.596,124.315
+5,10 blocks with one bit each,b 0 | 162,1,4.187,9.516
+5,start and stop,- | -,0,0.613,0.073
+5,20 blocks in a path,r 0 | 10 x 19,1,13.472,65.244
+5,20 blocks in a path,r 1 | 10 x 19,1,47.961,108.886
+5,20 blocks in a path,r 10 | 10 x 19,1,20.276,69.501
+5,20 blocks in a path,r 19 | 10 x 19,1,15.785,67.315
+5,20 blocks in a path,r 0 | 190,1,15.703,65.211
+5,20 blocks in a path,f 0 | 10 x 19,1,61.490,366.071
+5,20 blocks in a path,b 0 | 190,1,21.363,65.197
+5,"20 blocks, the last holds the others",r 0 | 10 x 19,1,4.204,9.191
+5,"20 blocks, the last holds the others",r 1 | 10 x 19,1,6.985,12.870
+5,"20 blocks, the last holds the others",r 10 | 10 x 19,1,4.380,9.395
+5,"20 blocks, the last holds the others",r 19 | 10 x 19,1,3.620,9.192
+5,"20 blocks, the last holds the others",r 0 | 190,1,4.275,9.143
+5,"20 blocks, the last holds the others",f 0 | 10 x 19,1,19.878,72.841
+5,"20 blocks, the last holds the others",b 0 | 190,1,3.876,9.139
+5,20 blocks with two images,r 0 | 10 x 19,1,7.387,29.821
+5,20 blocks with two images,r 1 | 10 x 19,1,9.935,15.992
+5,20 blocks with two images,r 10 | 10 x 19,1,4.111,8.679
+5,20 blocks with two images,r 19 | 10 x 19,1,3.701,8.285
+5,20 blocks with two images,r 0 | 190,1,8.398,29.786
+5,20 blocks with two images,f 0 | 10 x 19,1,38.205,165.734
+5,20 blocks with two images,b 0 | 190,1,8.739,29.773
+5,40 blocks in a path,r 0 | 20 x 39,1,142.321,860.043
+5,40 blocks in a path,r 1 | 20 x 39,1,1088.282,1659.390
+5,40 blocks in a path,r 10 | 20 x 39,1,266.218,939.770
+6,"40 blocks, the last holds the others",r 1 | 20 x 39,1,59.492,86.072
+6,"40 blocks, the last holds the others",r 10 | 20 x 39,1,22.840,58.188
+6,"40 blocks, the last holds the others",r 39 | 20 x 39,1,26.163,55.812
+6,"40 blocks, the last holds the others",r 0 | 780,1,18.123,55.645
+6,"40 blocks, the last holds the others",f 0 | 20 x 39,1,224.435,885.982
+6,"40 blocks, the last holds the others",b 0 | 780,1,15.482,55.638
+6,40 blocks with two images,r 0 | 20 x 39,1,30.496,124.706
+6,40 blocks with two images,r 1 | 20 x 39,1,85.598,86.771
+6,40 blocks with two images,r 10 | 20 x 39,1,15.946,23.880
+6,40 blocks with two images,r 39 | 20 x 39,1,9.912,19.229
+6,40 blocks with two images,r 0 | 780,1,31.297,124.619
+6,40 blocks with two images,f 0 | 20 x 39,1,280.827,1314.150
+6,40 blocks with two images,b 0 | 780,1,30.650,124.573
+6,10 blocks with one bit each,r 0 | 18 x 9,1,4.628,9.592
+6,10 blocks with one bit each,r 1 | 18 x 9,1,8.043,14.357
+6,10 blocks with one bit each,r 10 | 18 x 9,1,4.078,9.953
+6,10 blocks with one bit each,r 9 | 18 x 9,1,3.983,10.130
+6,10 blocks with one bit each,r 0 | 162,1,3.464,9.522
+6,10 blocks with one bit each,f 0 | 18 x 9,1,29.664,124.315
+6,10 blocks with one bit each,b 0 | 162,1,3.539,9.516
+6,start and stop,- | -,0,0.610,0.073
+6,20 blocks in a path,r 0 | 10 x 19,1,15.566,65.244
+6,20 blocks in a path,r 1 | 10 x 19,1,50.661,108.886
+6,20 blocks in a path,r 10 | 10 x 19,1,23.725,69.501
+6,20 blocks in a path,r 19 | 10 x 19,1,19.929,67.315
+6,20 blocks in a path,r 0 | 190,1,14.878,65.211
+6,20 blocks in a path,f 0 | 10 x 19,1,76.458,366.071
+6,20 blocks in a path,b 0 | 190,1,16.051,65.197
+6,"20 blocks, the last holds the others",r 0 | 10 x 19,1,4.443,9.191
+6,"20 blocks, the last holds the others",r 1 | 10 x 19,1,8.699,12.870
+6,"20 blocks, the last holds the others",r 10 | 10 x 19,1,4.266,9.395
+6,"20 blocks, the last holds the others",r 19 | 10 x 19,1,4.238,9.192
+6,"20 blocks, the last holds the others",r 0 | 190,1,5.088,9.143
+6,"20 blocks, the last holds the others",f 0 | 10 x 19,1,24.552,72.841
+6,"20 blocks, the last holds the others",b 0 | 190,1,5.870,9.139
+6,20 blocks with two images,r 0 | 10 x 19,1,7.811,29.821
+6,20 blocks with two images,r 1 | 10 x 19,1,12.441,15.992
+6,20 blocks with two images,r 10 | 10 x 19,1,4.546,8.679
+6,20 blocks with two images,r 19 | 10 x 19,1,4.106,8.285
+6,20 blocks with two images,r 0 | 190,1,8.754,29.786
+6,20 blocks with two images,f 0 | 10 x 19,1,34.434,165.734
+6,20 blocks with two images,b 0 | 190,1,8.609,29.773
+6,40 blocks in a path,r 0 | 20 x 39,1,161.847,860.043
+6,40 blocks in a path,r 1 | 20 x 39,1,1033.541,1659.390
+6,40 blocks in a path,r 10 | 20 x 39,1,268.703,939.770
+6,40 blocks in a path,r 39 | 20 x 39,1,171.838,879.326
+6,40 blocks in a path,r 0 | 780,1,147.482,859.960
+6,40 blocks in a path,f 0 | 20 x 39,1,1697.084,9275.562
+6,40 blocks in a path,b 0 | 780,1,150.379,859.910
+6,"40 blocks, the last holds the others",r 0 | 20 x 39,1,19.952,55.809
+7,"40 blocks, the last holds the others",b 0 | 780,1,15.960,55.638
+7,40 blocks with two images,r 0 | 20 x 39,1,30.347,124.706
+7,40 blocks with two images,r 1 | 20 x 39,1,99.374,86.771
+7,40 blocks with two images,r 10 | 20 x 39,1,16.975,23.880
+7,40 blocks with two images,r 39 | 20 x 39,1,13.419,19.229
+7,40 blocks with two images,r 0 | 780,1,29.926,124.619
+7,40 blocks with two images,f 0 | 20 x 39,1,318.251,1314.150
+7,40 blocks with two images,b 0 | 780,1,38.071,124.573
+7,10 blocks with one bit each,r 0 | 18 x 9,1,5.483,9.592
+7,10 blocks with one bit each,r 1 | 18 x 9,1,8.545,14.357
+7,10 blocks with one bit each,r 10 | 18 x 9,1,4.015,9.953
+7,10 blocks with one bit each,r 9 | 18 x 9,1,3.674,10.130
+7,10 blocks with one bit each,r 0 | 162,1,3.944,9.522
+7,10 blocks with one bit each,f 0 | 18 x 9,1,28.822,124.315
+7,10 blocks with one bit each,b 0 | 162,1,4.039,9.516
+7,start and stop,- | -,0,0.740,0.073
+7,20 blocks in a path,r 0 | 10 x 19,1,16.298,65.244
+7,20 blocks in a path,r 1 | 10 x 19,1,55.653,108.886
+7,20 blocks in a path,r 10 | 10 x 19,1,27.377,69.501
+7,20 blocks in a path,r 19 | 10 x 19,1,17.072,67.315
+7,20 blocks in a path,r 0 | 190,1,20.494,65.211
+7,20 blocks in a path,f 0 | 10 x 19,1,77.466,366.071
+7,20 blocks in a path,b 0 | 190,1,19.142,65.197
+7,"20 blocks, the last holds the others",r 0 | 10 x 19,1,5.341,9.191
+7,"20 blocks, the last holds the others",r 1 | 10 x 19,1,8.638,12.870
+7,"20 blocks, the last holds the others",r 10 | 10 x 19,1,6.336,9.395
+7,"20 blocks, the last holds the others",r 19 | 10 x 19,1,4.752,9.192
+7,"20 blocks, the last holds the others",r 0 | 190,1,4.986,9.143
+7,"20 blocks, the last holds the others",f 0 | 10 x 19,1,20.564,72.841
+7,"20 blocks, the last holds the others",b 0 | 190,1,3.742,9.139
+7,20 blocks with two images,r 0 | 10 x 19,1,7.947,29.821
+7,20 blocks with two images,r 1 | 10 x 19,1,15.780,15.992
+7,20 blocks with two images,r 10 | 10 x 19,1,4.226,8.679
+7,20 blocks with two images,r 19 | 10 x 19,1,3.883,8.285
+7,20 blocks with two images,r 0 | 190,1,7.646,29.786
+7,20 blocks with two images,f 0 | 10 x 19,1,38.563,165.734
+7,20 blocks with two images,b 0 | 190,1,8.994,29.773
+7,40 blocks in a path,r 0 | 20 x 39,1,161.993,860.043
+7,40 blocks in a path,r 1 | 20 x 39,1,925.552,1659.390
+7,40 blocks in a path,r 10 | 20 x 39,1,230.309,939.770
+7,40 blocks in a path,r 39 | 20 x 39,1,156.305,879.326
+7,40 blocks in a path,r 0 | 780,1,163.936,859.960
+7,40 blocks in a path,f 0 | 20 x 39,1,1734.020,9275.562
+7,40 blocks in a path,b 0 | 780,1,163.144,859.910
+7,"40 blocks, the last holds the others",r 0 | 20 x 39,1,17.553,55.809
+7,"40 blocks, the last holds the others",r 1 | 20 x 39,1,99.695,86.072
+7,"40 blocks, the last holds the others",r 10 | 20 x 39,1,27.333,58.188
+7,"40 blocks, the last holds the others",r 39 | 20 x 39,1,20.077,55.812
+7,"40 blocks, the last holds the others",r 0 | 780,1,15.788,55.645
+7,"40 blocks, the last holds the others",f 0 | 20 x 39,1,219.434,885.982

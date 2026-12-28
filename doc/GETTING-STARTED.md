@@ -71,7 +71,9 @@ found by a search over whole numbers, not with the table, and checked by the ker
 ```
 
 - The last line asks whether one value is a result. Inputs and requested values can be large. Write them as numbers: a value that Lean has to count, such as a long chain of successors, stops at a few thousand.
+- A result can be a sum, such as all the hours of a week. Ask then for one value of it with `Request.value`: can the total be 7? The message has a plan with that total, or the guards that exclude it. This is only for a requested value. "Any result" of a sum of more than two numbers goes to the table.
 - Where the search isn't made for a request, the message begins with **asked the query's table**, gives the reason, and then shows what `#logic_neg_show` says. Queries with choices are the usual case.
+- If the table is asked and stops at one of Lean's limits, the message begins with **undecided** and has both reasons: why the search had no answer, and where the table stopped. It says nothing about the query. The last line names the option that raises the limit.
 - The command declares no theorem and adds nothing to the table. [The tutorial](TUTORIAL.md#ask-the-query-in-place-of-its-table) has a query whose table can't answer although the query has no result.
 
 ## If something goes wrong

@@ -1,0 +1,12 @@
+# Step CA31I. ../gate.py explains the kinds.
+driver	ca31i/Main.agda	--cubical-compatible	CA31I.Program as a program; what ca31i/run.py compares, counts and times
+library	ca31i/ca31i.agda-lib	name: cleap-agda-ca31i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA31I/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA31I/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA31I/Place.agda	--safe --cubical-compatible
+support-root	clients/CA31I/Program.agda	--safe --cubical-compatible	reads requests and prints the answers page by page with readers that are kept or made again; what ca31i/run.py compares, counts and times when compiled
+refused	test/refused/CA31I/ChangedSlip.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31I/KeptIndex.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31I/OtherDecisions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31I/WholeStatus.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

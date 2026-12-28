@@ -1,0 +1,8 @@
+nothing is changed: 0 sequences differ
+a summary is found by its name and fuel, whatever was decided: 186 sequences differ
+a summary that is used isn't taken from its old place: 391 sequences differ
+a summary that doesn't fit stays: 319 sequences differ
+the number of summaries has no limit: 465 sequences differ
+the first one that was kept goes first, and not the last one used: 6 sequences differ
+keys for later cost nothing: 970 sequences differ
+visits that found no keys cost nothing: 386 sequences differ

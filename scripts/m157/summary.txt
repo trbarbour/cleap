@@ -1,0 +1,54 @@
+group        asked  yes other value |   no always suited exact | exactly short open never withheld unused | divided, suited
+desks x1         5    2     0     0 |    3      0      3     3 |      16     2    0     0        0     78 | 0, 0
+desks x4         5    2     0     0 |    3      0      3     3 |      16     2    0     0        0     78 | 0, 0
+weeks x1        26   18     0     0 |    8      0      8     8 |      25     2    0     0        0     77 | 0, 0
+weeks x4        26   18     0     0 |    8      0      8     8 |      25     2    0     0        0     77 | 0, 0
+weeks x60       26   18     0     0 |    8      0      8     8 |      25     2    0     0        0     77 | 0, 0
+places         333   67   133    67 |   66     33     33    33 |      65     0    0     0       14      0 | 11, 0
+new desks       60    0     0     0 |   60      0     60    43 |     158    94    0     1        0   1667 | 0, 0
+new weeks       60    0     0     0 |   60      0     60    50 |     115    80    0     0        0    585 | 0, 0
+systems         60    1     0     0 |   59      0     47    16 |      21    47    0    30        4    145 | 1, 0
+halves          60   27     0     0 |   33      0     30    25 |      27     7    0     0       56     40 | 33, 30
+
+withheld, without the inputs that the derivation doesn't use:
+    16 halves: (refused (Refused.line · (Why.remainder · (·))))
+    40 halves: (refused (Refused.line · (Why.remainder · ·)))
+    14 places: (M·Short.noInput (·))
+     1 systems: (refused (Refused.line · (Why.remainder · (·))))
+     3 systems: (refused (Refused.line · (Why.remainder · ·)))
+
+no amount for any input:
+  systems, systems5 (((-3, -5, 3), 1), ((3, 4, -1), 1), ((-2, 2, -1), -1)) (3, 11, 19): [0, 5, 4] 0
+  systems, systems8 (((5, -4), 1), ((5, -4), -1), ((-4, -4), 1), ((5, 2), 1), ((5, 5), -1)) (2, 3, 13, 12, 20): [0, 2, 1, 0, 0] 0
+  systems, systems12 (((5, -2, -5), -1), ((-4, -1, 4), -1), ((5, -1, 5), -1), ((0, -3, -5), 1), ((4, 4, 5), 1)) (5, 20, 13, 10, 18): [1, 1, 0, 0, 0] 0
+  systems, systems27 (((1, -3, -1), 1), ((4, -2, 5), 1), ((5, 4, -3), 1), ((-4, 5, 4), 1)) (5, 2, 16, 2): [0, 17, 13, 14] 0
+  systems, systems50 (((3, -1), -1), ((1, -2), 1), ((0, -5), 1), ((1, 4), 1), ((-1, 3), 1)) (8, 5, 5, 15, 8): [0, 1, 0, 2, 0] 0
+  systems, systems60 (((-2, 5, 2), 1), ((2, -4, 4), 1), ((-1, 5, 2), 1), ((-3, 2, -2), 1), ((4, -2, 4), 1)) (5, 10, 11, 7, 16): [0, 0, 0, 1, 1] 0
+  systems, systems76 (((5, -3, 4), -1), ((-4, 5, 4), -1), ((4, 3, -3), -1), ((-1, -4, -4), 1)) (11, 17, 4, 18): (refused (Refused.line 2 (Why.remainder 3 (4))))
+  systems, systems77 (((-2, 2, 5), 1), ((-1, 2, 5), 1), ((-5, -4, 4), -1), ((2, 1, 2), 1)) (7, 18, 13, 18): [1, 0, 2, 0] 0
+  systems, systems83 (((0, -5, -4), 1), ((5, 5, 1), 1), ((4, 3, 0), -1)) (16, 2, 10): [0, 4, 1] 0
+  systems, systems84 (((5, -1), 1), ((-5, -2), 1), ((4, 1), 1), ((-5, -2), -1)) (12, 7, 2, 4): [0, 1, 0, 1] 0
+  systems, systems98 (((-1, 5), 1), ((5, -5), 1), ((-5, 0), -1), ((0, 2), 1)) (13, 10, 1, 9): [0, 0, 1, 5] 0
+  systems, systems101 (((1, -4), 1), ((1, 5), 1), ((-4, -3), -1)) (3, 9, 18): [0, 4, 5] 0
+  halves, halves4275 (((-5, -4, -4), 1), ((3, -1, 3), -1), ((-1, 3, -3), 1)) (3, 19, 19): (refused (Refused.line 2 (Why.remainder 3 (1))))
+  halves, halves6266 (((4, 4), -1), ((4, -2), -1), ((-4, -1), 1)) (20, 12, 15): (refused (Refused.line 2 (Why.remainder 2 (1))))
+  halves, halves6720 (((-2, -3, 4), 1), ((4, 5, -3), -1), ((-5, -1, -2), -1), ((-1, -4, -1), 1)) (10, 17, 2, 12): (refused (Refused.line 2 (Why.remainder 5 (Int.negSucc 3))))
+
+not answered by the search:
+     4 places: an input isn't defined
+     1 places: error: Application type mismatch: The argument
+  Cleap.Bridge.NegTable.Request.any (Cleap.Source.Val.ofNat 2)
+
+     1 places: error: Unknown identifier `areq`
+     4 places: error: Unknown identifier `hi`
+     4 places: error: Unknown identifier `i`
+     2 places: error: Unknown identifier `k`
+     2 places: error: Unknown identifier `lo`
+     1 places: error: Unknown identifier `req`
+    19 places: error: Unknown identifier `v`
+    49 places: the equation of the requested value isn't one that the fast search reads
+    36 places: the query isn't a plain list of guards with a sum as its result
+     3 places: the request asks for every rule that applies
+     7 places: the request supplies its own answer
+
+wrong: 0

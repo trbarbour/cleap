@@ -1,0 +1,58 @@
+## Waiting for a machine, all sizes: seconds
+	median	its limits	nine tenths	its limits	most
+longest wait of an Agda job	20	18 to 21	46	27 to 124	211
+waiting on the deciding path	23	21 to 27	45	35 to 72	178
+
+## The deciding Agda job
+47 agda, 16 agda-roots
+
+## The 36 runs of 2340 to 2496 files, as they were: seconds
+	median	its limits	nine tenths	its limits	most
+longest study job	1,280	1,196 to 1,310	1,363	1,343 to 1,373	1,373
+deciding Agda job	1,280	1,196 to 1,330	1,364	1,345 to 1,485	1,485
+whole run, to its verdict	1,329	1,299 to 1,370	1,399	1,386 to 1,613	1,613
+machine time of the Agda jobs	9,171	8,973 to 9,411	9,724	9,485 to 10,302	10,302
+
+## All 63 runs, brought to one size by the line through them: seconds (limits)
+	for each file	files	median	nine tenths	the worst seen
+longest study job	+0.76	2,496	1,336 (1,290 to 1,378)	1,480 (1,411 to 1,522)	1,693
+longest study job	+0.76	2,900	1,641 (1,501 to 1,765)	1,818 (1,660 to 1,939)	2,081
+deciding Agda job	+0.75	2,496	1,333 (1,291 to 1,373)	1,486 (1,417 to 1,564)	1,689
+deciding Agda job	+0.75	2,900	1,635 (1,507 to 1,740)	1,822 (1,685 to 1,944)	2,071
+whole run, to its verdict	+0.65	2,496	1,387 (1,342 to 1,418)	1,497 (1,449 to 1,596)	1,728
+whole run, to its verdict	+0.65	2,900	1,647 (1,524 to 1,756)	1,779 (1,642 to 1,936)	2,052
+machine time of the Agda jobs	+3.22	2,496	9,506 (9,240 to 9,766)	10,014 (9,769 to 10,273)	10,690
+machine time of the Agda jobs	+3.22	2,900	10,809 (10,093 to 11,605)	11,386 (10,654 to 12,216)	12,155
+
+## Without the runs of `main`, which check a landing's files again, brought to one size by the line through them: seconds (limits)
+	for each file	files	median	nine tenths	the worst seen
+longest study job	+0.84	2,496	1,356 (1,297 to 1,402)	1,502 (1,419 to 1,563)	1,727
+longest study job	+0.84	2,900	1,695 (1,528 to 1,841)	1,878 (1,685 to 2,030)	2,159
+deciding Agda job	+0.79	2,496	1,348 (1,292 to 1,390)	1,495 (1,419 to 1,588)	1,708
+deciding Agda job	+0.79	2,900	1,669 (1,514 to 1,788)	1,851 (1,678 to 2,013)	2,114
+whole run, to its verdict	+0.72	2,496	1,403 (1,365 to 1,441)	1,519 (1,461 to 1,685)	1,760
+whole run, to its verdict	+0.72	2,900	1,695 (1,549 to 1,833)	1,835 (1,668 to 2,069)	2,126
+machine time of the Agda jobs	+3.63	2,496	9,576 (9,265 to 9,964)	10,108 (9,797 to 10,381)	10,738
+machine time of the Agda jobs	+3.63	2,900	11,044 (10,216 to 12,053)	11,657 (10,801 to 12,602)	12,384
+
+## Every kind of Agda job, against the limit of 1,800 s
+	jobs	median	most	for each file	line at 2,496	line at 2,900
+study	378	950	1,394	+0.49	1,070	1,267
+agda-roots	126	896	1,485	+0.13	927	981
+others	378	171	447
+
+## Runs with a job at the limit, by the 378 study jobs and 126 of `agda-roots`
+check: the longest study job of 6 runs of 63 is above what the model gives for nine tenths; expected 6
+the slowest study job was at 1.52 times the line, the slowest of `agda-roots` at 1.63
+a study job's setup, median: 259 s
+files	longest job, median	nine tenths	runs with a job at the limit	its limits	with seven study jobs: nine tenths	runs with a job at the limit
+2,496	1,295	1,460	0.0%	0.0% to 0.0%	1,309	0.0%
+2,600	1,355	1,529	0.0%	0.0% to 0.0%	1,364	0.0%
+2,700	1,414	1,563	0.0%	0.0% to 3.1%	1,421	0.0%
+2,800	1,473	1,628	1.6%	0.0% to 6.2%	1,478	0.0%
+2,900	1,532	1,693	3.1%	0.0% to 13.5%	1,535	0.0%
+3,000	1,591	1,759	6.2%	0.0% to 31.4%	1,592	0.0%
+3,100	1,649	1,824	13.5%	1.6% to 54.9%	1,645	1.8%
+3,200	1,708	1,889	27.8%	3.1% to 76.9%	1,702	3.6%
+
+no run of 63 was stopped: with 95% certainty fewer than 4.6% of such runs are

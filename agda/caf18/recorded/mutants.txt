@@ -1,0 +1,19 @@
+Each fault was put into a disposable copy of tail.py, and `rules` ran there.
+
+the width of like size leaves out its edge: exit 1, 1 failed, first: like size: the most runs within a width
+the least width holds one run too few: exit 1, 1 failed, first: like size: the least width for so many runs
+a time without an end goes into the line: exit 1, 1 failed, first: a time without an end isn't drawn into a line
+a run keeps its distance in seconds, not as a share: exit 1, 1 failed, first: brought to one size: a run stays as far off as a share
+other draws each time: exit 1, 1 failed, first: limits: the same each time, around the quantile
+the certainty is the other side's: exit 1, 1 failed, first: none of 63: fewer than 4.7% in truth
+a job at the edge is late: exit 1, rules stopped: ValueError: min() iterable argument is empty
+a run counts one of its jobs: exit 1, 3 failed, first: runs in time: all of their jobs
+the pools' line goes through the slowest jobs: exit 1, 2 failed, first: a kind of job: its line and how far off its jobs were
+more jobs share the setup too: exit 1, 1 failed, first: more jobs share the work, not the setup
+the longest job of a run is that of one job: exit 1, 1 failed, first: the longest job of a run, by its jobs
+the verdict on the roots decides: exit 1, 1 failed, first: the deciding job: a share of the roots
+a stopped run was decided by its path: exit 1, 1 failed, first: the deciding job: stopped at the limit
+the landing's run isn't in the total: exit 1, 1 failed, first: a landing: the total is that of its runs, once each
+a landed commit is an older one too: exit 2, rules stopped: no verdict: a run in two places
+a run of `main` is a change's own: exit 1, 2 failed, first: a landing: each run in one place
+other changes than the landing's: exit 1, 1 failed, first: a landing: other changes than it says

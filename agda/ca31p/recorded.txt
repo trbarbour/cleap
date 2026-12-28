@@ -1,0 +1,123 @@
+compared: 5197 families of up to 6 blocks, each with random hints: the number is always between the limits, each pair's cell has the true number or claims nothing,
+and hints that come again, reversed or with one block change neither the limits nor the solves
+allowances: 31661
+  the hints give closer limits than CA30R's first round: 573
+  they give wider ones: 1470
+hints given: 19772
+  of these twice, reversed or a block with itself: 12488
+refused: 7 malformed requests
+what one request does. The order gives the hints: its neighbours. CA30R's star is the run without hints
+solved: pairs and triples, without the single blocks; meet: steps along names in CA13H's store
+request | the number | order | allowed | lower | upper | solved | meet
+20 blocks in a path, in order | 336 | CA30R's star | 0 | 32 | 640 | 0 | 5510
+20 blocks in a path, in order | 336 | along the path | 0 | 32 | 640 | 0 | 5510
+20 blocks in a path, in order | 336 | shuffled | 0 | 32 | 640 | 0 | 5510
+20 blocks in a path, in order | 336 | CA30R's star | 19 | 48 | 624 | 19 | 34237
+20 blocks in a path, in order | 336 | along the path | 19 | 48 | 336 | 19 | 42598
+20 blocks in a path, in order | 336 | shuffled | 19 | 32 | 640 | 19 | 31936
+20 blocks in a path, in order | 336 | CA30R's star | 38 | 80 | 592 | 38 | 63029
+20 blocks in a path, in order | 336 | along the path | 38 | 80 | 336 | 38 | 71229
+20 blocks in a path, in order | 336 | shuffled | 38 | 64 | 608 | 38 | 61643
+20 blocks in a path, in order | 336 | CA30R's star | 76 | 112 | 560 | 76 | 119306
+20 blocks in a path, in order | 336 | along the path | 76 | 112 | 336 | 76 | 127134
+20 blocks in a path, in order | 336 | shuffled | 76 | 96 | 576 | 76 | 118232
+20 blocks in a path, in order | 336 | CA30R's star | 190 | 336 | 336 | 190 | 274189
+20 blocks in a path, in order | 336 | along the path | 190 | 336 | 336 | 190 | 274189
+20 blocks in a path, in order | 336 | shuffled | 190 | 336 | 336 | 190 | 274571
+20 blocks in a path, in order | - | hints only: none | 0 | 0 hints, nothing solved
+20 blocks in a path, in order | - | hints only: along | 0 | 19 hints, nothing solved
+20 blocks in a path, changed round | 336 | CA30R's star | 0 | 32 | 640 | 0 | 5510
+20 blocks in a path, changed round | 336 | along the path | 0 | 32 | 640 | 0 | 5510
+20 blocks in a path, changed round | 336 | as they stand | 0 | 32 | 640 | 0 | 5510
+20 blocks in a path, changed round | 336 | shuffled | 0 | 32 | 640 | 0 | 5510
+20 blocks in a path, changed round | 336 | CA30R's star | 19 | 48 | 608 | 19 | 34444
+20 blocks in a path, changed round | 336 | along the path | 19 | 48 | 336 | 19 | 42598
+20 blocks in a path, changed round | 336 | as they stand | 19 | 64 | 624 | 19 | 31413
+20 blocks in a path, changed round | 336 | shuffled | 19 | 32 | 608 | 19 | 33094
+20 blocks in a path, changed round | 336 | CA30R's star | 38 | 80 | 576 | 38 | 59300
+20 blocks in a path, changed round | 336 | along the path | 38 | 48 | 336 | 38 | 70062
+20 blocks in a path, changed round | 336 | as they stand | 38 | 64 | 592 | 38 | 60390
+20 blocks in a path, changed round | 336 | shuffled | 38 | 48 | 576 | 38 | 61287
+20 blocks in a path, changed round | 336 | CA30R's star | 76 | 144 | 528 | 76 | 114118
+20 blocks in a path, changed round | 336 | along the path | 76 | 80 | 336 | 76 | 122050
+20 blocks in a path, changed round | 336 | as they stand | 76 | 112 | 528 | 76 | 114629
+20 blocks in a path, changed round | 336 | shuffled | 76 | 112 | 544 | 76 | 114549
+20 blocks in a path, changed round | 336 | CA30R's star | 190 | 336 | 336 | 190 | 277727
+20 blocks in a path, changed round | 336 | along the path | 190 | 336 | 336 | 190 | 277727
+20 blocks in a path, changed round | 336 | as they stand | 190 | 336 | 336 | 190 | 277878
+20 blocks in a path, changed round | 336 | shuffled | 190 | 336 | 336 | 190 | 277562
+20 blocks in a path, changed round | - | hints only: none | 0 | 0 hints, nothing solved
+20 blocks in a path, changed round | - | hints only: along | 0 | 19 hints, nothing solved
+20 blocks apart | 320 | CA30R's star | 0 | 16 | 320 | 0 | 900
+20 blocks apart | 320 | as they stand | 0 | 16 | 320 | 0 | 900
+20 blocks apart | 320 | shuffled | 0 | 16 | 320 | 0 | 900
+20 blocks apart | 320 | CA30R's star | 19 | 32 | 320 | 19 | 4675
+20 blocks apart | 320 | as they stand | 19 | 32 | 320 | 19 | 4339
+20 blocks apart | 320 | shuffled | 19 | 16 | 320 | 19 | 4759
+20 blocks apart | 320 | CA30R's star | 38 | 64 | 320 | 38 | 8450
+20 blocks apart | 320 | as they stand | 38 | 64 | 320 | 38 | 8135
+20 blocks apart | 320 | shuffled | 38 | 48 | 320 | 38 | 8513
+20 blocks apart | 320 | CA30R's star | 76 | 96 | 320 | 76 | 16042
+20 blocks apart | 320 | as they stand | 76 | 96 | 320 | 76 | 15727
+20 blocks apart | 320 | shuffled | 76 | 80 | 320 | 76 | 15937
+20 blocks apart | 320 | CA30R's star | 190 | 320 | 320 | 190 | 38440
+20 blocks apart | 320 | as they stand | 190 | 320 | 320 | 190 | 38440
+20 blocks apart | 320 | shuffled | 190 | 320 | 320 | 190 | 38440
+20 blocks apart | - | hints only: none | 0 | 0 hints, nothing solved
+20 blocks apart | - | hints only: along | 0 | 19 hints, nothing solved
+40 blocks in a path, in order | 656 | CA30R's star | 0 | 32 | 1280 | 0 | 38220
+40 blocks in a path, in order | 656 | along the path | 0 | 32 | 1280 | 0 | 38220
+40 blocks in a path, in order | 656 | shuffled | 0 | 32 | 1280 | 0 | 38220
+40 blocks in a path, in order | 656 | CA30R's star | 39 | 48 | 1264 | 39 | 249677
+40 blocks in a path, in order | 656 | along the path | 39 | 48 | 656 | 39 | 315588
+40 blocks in a path, in order | 656 | shuffled | 39 | 32 | 1280 | 39 | 228885
+40 blocks in a path, in order | 656 | CA30R's star | 78 | 80 | 1232 | 78 | 461259
+40 blocks in a path, in order | 656 | along the path | 78 | 80 | 656 | 78 | 526869
+40 blocks in a path, in order | 656 | shuffled | 78 | 64 | 1248 | 78 | 442834
+40 blocks in a path, in order | 656 | CA30R's star | 156 | 112 | 1200 | 156 | 882056
+40 blocks in a path, in order | 656 | along the path | 156 | 112 | 656 | 156 | 946974
+40 blocks in a path, in order | 656 | shuffled | 156 | 96 | 1216 | 156 | 868010
+40 blocks in a path, in order | 656 | CA30R's star | 780 | 656 | 656 | 780 | 3902769
+40 blocks in a path, in order | 656 | along the path | 780 | 656 | 656 | 780 | 3902769
+40 blocks in a path, in order | 656 | shuffled | 780 | 656 | 656 | 780 | 3904366
+40 blocks in a path, in order | - | hints only: none | 0 | 0 hints, nothing solved
+40 blocks in a path, in order | - | hints only: along | 0 | 39 hints, nothing solved
+40 blocks in a path, changed round | 656 | CA30R's star | 0 | 32 | 1280 | 0 | 38220
+40 blocks in a path, changed round | 656 | along the path | 0 | 32 | 1280 | 0 | 38220
+40 blocks in a path, changed round | 656 | as they stand | 0 | 32 | 1280 | 0 | 38220
+40 blocks in a path, changed round | 656 | shuffled | 0 | 32 | 1280 | 0 | 38220
+40 blocks in a path, changed round | 656 | CA30R's star | 39 | 48 | 1248 | 39 | 203077
+40 blocks in a path, changed round | 656 | along the path | 39 | 48 | 656 | 39 | 315588
+40 blocks in a path, changed round | 656 | as they stand | 39 | 64 | 1280 | 39 | 234635
+40 blocks in a path, changed round | 656 | shuffled | 39 | 32 | 1280 | 39 | 226889
+40 blocks in a path, changed round | 656 | CA30R's star | 78 | 80 | 1216 | 78 | 410124
+40 blocks in a path, changed round | 656 | along the path | 78 | 48 | 656 | 78 | 476010
+40 blocks in a path, changed round | 656 | as they stand | 78 | 64 | 1248 | 78 | 401450
+40 blocks in a path, changed round | 656 | shuffled | 78 | 48 | 1248 | 78 | 393363
+40 blocks in a path, changed round | 656 | CA30R's star | 156 | 144 | 1168 | 156 | 775148
+40 blocks in a path, changed round | 656 | along the path | 156 | 80 | 656 | 156 | 831610
+40 blocks in a path, changed round | 656 | as they stand | 156 | 112 | 1200 | 156 | 765398
+40 blocks in a path, changed round | 656 | shuffled | 156 | 112 | 1200 | 156 | 758456
+40 blocks in a path, changed round | 656 | CA30R's star | 780 | 656 | 656 | 780 | 3932048
+40 blocks in a path, changed round | 656 | along the path | 780 | 656 | 656 | 780 | 3932048
+40 blocks in a path, changed round | 656 | as they stand | 780 | 656 | 656 | 780 | 3932549
+40 blocks in a path, changed round | 656 | shuffled | 780 | 656 | 656 | 780 | 3932057
+40 blocks in a path, changed round | - | hints only: none | 0 | 0 hints, nothing solved
+40 blocks in a path, changed round | - | hints only: along | 0 | 39 hints, nothing solved
+40 blocks apart | 640 | CA30R's star | 0 | 16 | 640 | 0 | 1800
+40 blocks apart | 640 | as they stand | 0 | 16 | 640 | 0 | 1800
+40 blocks apart | 640 | shuffled | 0 | 16 | 640 | 0 | 1800
+40 blocks apart | 640 | CA30R's star | 39 | 32 | 640 | 39 | 9594
+40 blocks apart | 640 | as they stand | 39 | 32 | 640 | 39 | 8859
+40 blocks apart | 640 | shuffled | 39 | 16 | 640 | 39 | 9636
+40 blocks apart | 640 | CA30R's star | 78 | 64 | 640 | 78 | 17388
+40 blocks apart | 640 | as they stand | 78 | 64 | 640 | 78 | 16674
+40 blocks apart | 640 | shuffled | 78 | 48 | 640 | 78 | 17367
+40 blocks apart | 640 | CA30R's star | 156 | 96 | 640 | 156 | 33018
+40 blocks apart | 640 | as they stand | 156 | 96 | 640 | 156 | 32304
+40 blocks apart | 640 | shuffled | 156 | 80 | 640 | 156 | 33060
+40 blocks apart | 640 | CA30R's star | 780 | 640 | 640 | 780 | 157260
+40 blocks apart | 640 | as they stand | 780 | 640 | 640 | 780 | 157260
+40 blocks apart | 640 | shuffled | 780 | 640 | 640 | 780 | 157260
+40 blocks apart | - | hints only: none | 0 | 0 hints, nothing solved
+40 blocks apart | - | hints only: along | 0 | 39 hints, nothing solved

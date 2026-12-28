@@ -1,0 +1,10 @@
+# Step CA31N. ../gate.py explains the kinds.
+driver	ca31n/Main.agda	--cubical-compatible	CA31N.Program as a program; what ca31n/run.py runs
+library	ca31n/ca31n.agda-lib	name: cleap-agda-ca31n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31N/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA31N/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up, through CA29M.Program
+core-root	clients/CA31N/Shelf.agda	--safe --cubical-compatible
+core-root	clients/CA31N/ShelfRight.agda	--safe --cubical-compatible
+refused	test/refused/CA31N/ChangedMeaning.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31N/OneTooMany.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31N/OtherDecisions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
