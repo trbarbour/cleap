@@ -60,7 +60,7 @@ The step is about five times as fast as step REP121's. The programs use recursor
 
 ## 7. Checks and reproduction
 
-On the base above, all with success: `lake build --wfail`, `lake build --no-build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check` and `value_readers.py`. The self-tests are left to CI.
+Here, on the base above, with success: `lake build --wfail Cleap.Tests.REP128Six` and the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check`, `import-bounds.py` and `value_readers.py`. The full build, `lake test`, `lake exe coverage`, `lake exe inventory` and the self-tests are left to CI.
 
 ```text
 lake build Cleap.Tests.REP128Six                             # about 14 minutes
