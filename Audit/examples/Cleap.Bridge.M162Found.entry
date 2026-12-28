@@ -1,0 +1,1 @@
+step M162: every whole corner that the search of `#logic_neg_find` reaches is its answer, in both halves, as long as no fact is evicted
