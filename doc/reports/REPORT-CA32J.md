@@ -10,7 +10,7 @@
 
 **A caller can stop behind any piece.** It then has the replies and the ticket of a batch with just those demands. Units of later pieces were never granted. Going on from that ticket with the other demands completes the batch.
 
-**Pieces save memory, and hardly any time.** For 4,096 grants of one unit the replies of a batch that is kept take 634 kB beside the 734 kB of the request. In pieces they add nothing that shows. The times are close, 13.4 ms against 14.5 in that case. A code check for each piece of 16 would cost 7 to 10 ms.
+**Pieces save memory, and hardly any time.** For 4,096 grants of one unit the replies of a batch that is kept take 646 kB beside the 734 kB of the request. In pieces they add nothing that shows. The times are close, 13.1 ms against 14.8 in that case. A code check for each piece of 16 would cost 7 to 10 ms.
 
 **Recommendation:** use pieces where a caller handles thousands of replies one after the other, or wants to stop between them. For the length take what suits the caller: 16 and 256 cost the same. A caller that wants all replies at once can stay with CA31J's batch.
 
@@ -92,51 +92,55 @@ On purpose wrong, going on from the ticket of the start after a stop: other repl
 | A code check for each piece of 256 | 37,072 | 256 |
 | A code check for each piece of 16 | 593,152 | 256 |
 
-The steps along the plan are the same in all ways.
+The steps along the plan are the same in all these ways.
+
+**The list is divided only as far as pieces are taken.** For the first piece of 16 the program enters the division (`fill`) 16 times, and for all pieces 4,096 times. My first version took each pair apart as soon as it had it, and so went through all 4,096 demands before the first piece. The review found that. No theorem tells the two apart, so `recorded.txt` now counts these steps.
 
 **Times and memory.** The program adds up all replies (how many of each verdict, the bounds, the units left) and prints the last one. "Kept" works all replies out and holds them before it uses the first.
 
-Milliseconds for one request of 4,096 demands in a new process: median (least to most) of seven rounds after a warm-up, the order mixed. A process without a request takes 3.99 (3.72 to 4.35).
+Milliseconds for one request of 4,096 demands in a new process: median (least to most) of seven rounds after a warm-up, the order mixed. A process without a request takes 3.99 (3.42 to 4.65).
 
-| Demands | Pieces of 256 | Pieces of 16 | Stop half way, 256 | Code check for each 256 | Code check for each 16 | One batch, used as it comes | One batch, kept |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 128 rows wanted, one unit in each sixteenth demand | 10.0 (9.4 to 13.7) | 9.8 (9.6 to 11.1) | 10.2 (10.0 to 10.4) | 10.6 (10.3 to 11.1) | 17.4 (16.7 to 18.5) | 10.3 (9.8 to 14.9) | 10.5 (9.8 to 10.8) |
-| 128 rows wanted, one unit in each | 10.2 (9.7 to 10.8) | 10.2 (9.7 to 10.6) | 10.5 (10.0 to 10.8) | 11.1 (10.6 to 12.3) | 17.9 (17.5 to 19.7) | 10.3 (10.1 to 11.4) | 10.7 (10.3 to 12.3) |
-| 257 wanted, one unit in each sixteenth demand | 12.4 (12.3 to 12.8) | 12.8 (12.1 to 13.2) | 12.9 (12.3 to 13.2) | 14.0 (13.5 to 15.4) | 21.0 (20.7 to 37.1) | 13.3 (13.1 to 14.3) | 13.9 (13.5 to 14.8) |
-| 257 wanted, one unit in each | 13.4 (13.1 to 14.7) | 13.1 (12.7 to 13.3) | 13.8 (12.9 to 14.2) | 16.5 (15.9 to 17.2) | 23.1 (22.2 to 24.0) | 15.6 (14.9 to 15.8) | 14.5 (14.2 to 15.4) |
-| 257 wanted, no unit | 8.3 (8.0 to 8.6) | 8.5 (8.1 to 8.7) | 8.7 (8.3 to 9.4) | 9.1 (8.5 to 9.5) | 15.3 (15.1 to 16.0) | 8.4 (8.1 to 8.9) | 8.3 (8.1 to 8.6) |
+| Demands | Pieces of 256 | Pieces of 16 | Only the first piece of 16 | Stop half way and go on, 256 | Code check for each 256 | Code check for each 16 | One batch, used as it comes | One batch, kept |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 rows wanted, one unit in each sixteenth demand | 9.5 (9.2 to 10.1) | 9.7 (9.2 to 10.7) | 7.8 (7.2 to 8.6) | 9.9 (9.7 to 10.3) | 10.2 (9.6 to 11.2) | 16.7 (16.0 to 18.8) | 9.4 (8.6 to 10.5) | 9.8 (9.4 to 10.5) |
+| 128 rows wanted, one unit in each | 9.5 (8.8 to 10.4) | 10.2 (9.3 to 10.8) | 7.7 (7.1 to 8.7) | 9.9 (9.5 to 11.0) | 10.2 (10.0 to 11.3) | 17.5 (16.7 to 18.0) | 10.2 (9.8 to 12.5) | 9.9 (9.5 to 11.0) |
+| 257 wanted, one unit in each sixteenth demand | 12.0 (11.3 to 13.8) | 12.6 (11.6 to 13.5) | 7.8 (7.0 to 8.4) | 12.2 (11.5 to 18.9) | 14.1 (12.9 to 14.5) | 20.4 (18.7 to 22.0) | 13.1 (11.8 to 15.0) | 13.3 (12.2 to 14.6) |
+| 257 wanted, one unit in each | 13.1 (12.3 to 14.3) | 12.0 (11.3 to 13.2) | 7.8 (7.1 to 10.0) | 13.4 (12.9 to 13.8) | 15.9 (14.8 to 19.2) | 22.1 (21.0 to 22.5) | 14.6 (14.2 to 15.1) | 14.8 (13.1 to 15.3) |
+| 257 wanted, no unit | 8.2 (7.6 to 8.7) | 7.9 (7.6 to 8.6) | 7.6 (7.0 to 8.5) | 8.8 (8.1 to 9.3) | 8.8 (8.1 to 11.6) | 15.2 (14.9 to 16.4) | 8.0 (7.5 to 9.4) | 8.0 (7.8 to 9.4) |
 
 Most live data that a collection saw, in a separate run with a nursery of 64 kB:
 
 | Demands | Pieces of 256 | Code check for each 256 | One batch, used as it comes | One batch, kept |
 | --- | ---: | ---: | ---: | ---: |
-| 128 rows wanted, one unit in each sixteenth demand | 734 kB | 807 kB | 734 kB | 749 kB |
-| 128 rows wanted, one unit in each | 734 kB | 998 kB | 995 kB | 906 kB |
-| 257 wanted, one unit in each sixteenth demand | 734 kB | 864 kB | 841 kB | 1,010 kB |
-| 257 wanted, one unit in each | 734 kB | 1,409 kB | 1,537 kB | 1,368 kB |
-| 257 wanted, no unit | 734 kB | 807 kB | 734 kB | 734 kB |
+| 128 rows wanted, one unit in each sixteenth demand | 734 kB | 827 kB | 734 kB | 749 kB |
+| 128 rows wanted, one unit in each | 734 kB | 1,002 kB | 995 kB | 906 kB |
+| 257 wanted, one unit in each sixteenth demand | 734 kB | 962 kB | 841 kB | 998 kB |
+| 257 wanted, one unit in each | 734 kB | 1,129 kB | 1,537 kB | 1,379 kB |
+| 257 wanted, no unit | 734 kB | 827 kB | 734 kB | 734 kB |
 
 **What this says:**
 
 - **734 kB is the request itself,** its list of units and two copies of the code, as the case without a unit shows. In pieces the replies never come on top of it.
-- **Kept replies cost up to 634 kB more,** about 155 bytes for each. That is the case where nearly all bounds differ or units come back.
-- **A batch that is used as it comes isn't smaller than a kept one.** It allocates twice as much in the case with a unit in each and 257 rows wanted (37.8 MB against 18.5). I didn't look for the cause. The last ticket stands beside the list there, and may hold on to it.
-- **The times are close.** Pieces, a stop, and a kept batch differ by 1.5 ms at most in the medians. Only a code check for each piece of 16 shows, with 7 to 10 ms more.
+- **Kept replies cost up to 646 kB more,** about 158 bytes for each. That is the case where nearly all bounds differ or units come back.
+- **A batch that is used as it comes isn't smaller than a kept one.** It allocates twice as much in the case with a unit in each and 257 rows wanted (37.8 MB against 18.7 in pieces). I didn't look for the cause. The last ticket stands beside the list there, and may hold on to it.
+- **The times are close.** The medians of a kept batch are at most 2.8 ms above those of pieces, and mostly within the spread. Only a code check for each piece of 16 shows, with 7 to 10 ms more.
+- **A caller that stops early pays for what it takes.** After the first piece of 16 the time no longer depends on the demands: it is that of the request itself.
 
-Four processors, a load of 1.00 before the start. While the timing ran I only edited files on that machine. All cases are in `times.txt`, and all rounds in `raw.csv`.
+Four processors, a load of 1.09 before the start. While the timing ran I only edited files on that machine. All cases are in `times.txt`, and all rounds in `raw.csv`.
 
 ## 6. Limits
 
 - The list of units itself is there from the start. Demands that arrive one by one would need another interface.
+- `other-pieces` divides the list again up to the stop. A caller that keeps the rest of its list doesn't need it.
 - A stop is behind a piece, not inside one. Pieces of one demand give a stop anywhere.
-- That a used piece is let go holds for a caller that keeps no reply. It comes from Haskell's laziness and is measured, not proved.
+- That the list is divided no further than needed, and that a used piece is let go, holds for a caller that keeps no reply. It comes from Haskell's laziness and is measured, not proved.
 - As with CA30J, a ticket lives in one process, and one fixed function gives the questions of the codes.
 
 ## 7. Checks
 
 | Command | Result |
 | --- | --- |
-| `CLEAP_AGDA_BASE=be9e3a710e05983cd126d2d6187236abf04083e6 agda/scripts/check.sh` | Passed, all 13 parts, in one tree with the files of CA32I and CA32G, which share nothing with these |
+| `CLEAP_AGDA_BASE=be9e3a710e05983cd126d2d6187236abf04083e6 agda/scripts/check.sh` | Passed, all 13 parts, in one tree with the files of CA32I and CA32G, which share nothing with these. That was before the review's change to three helper lines of `Pieces`. After it I ran the step's modules, refused files, faults, roots and comparison again, and left the whole check to CI |
 | `agda/caf2/run.sh roots $(cat agda/ca32j/roots.txt)` | Passed. The three modules reach only the core's builtins |
 | `nix-shell agda/toolchain.nix --run 'python3 agda/ca32j/run.py check'`, and `time` | As in section 5. By hand, not in CI |
 | `scripts/check-trace.sh` | Passed |

@@ -11,7 +11,7 @@ Source: `doc/TASK-AGDA-CA32.md`, CA32J (PR 1315). Report `doc/reports/REPORT-CA3
 | R5. Split equivalence for validated input | `PIECES`, for any division and any step | Its proof, by CA31J's `two-batches` |
 | R6. Zero grants | Nothing special | `in-threes`; 4,096 demands of 0 |
 | R7. Decisive early results | Nothing special | `no-news`; `in-threes`; "decided on the way" |
-| R8. Cancellation after a prefix | `taken`, `stopped` | `TAKEN`, `stopped-is-batch`, `goes-on-as-batch`; `after-one`; `StoppedCredit` refused; engines `s`, `g`, `w` |
+| R8. Cancellation after a prefix | `taken`, `stopped` | `TAKEN`, `stopped-is-batch`, `goes-on-as-batch`; `after-one`; `StoppedCredit` refused; engines `s`, `g`, `w`; the `fill` column for `S` in `recorded.txt` |
 | R9. Retained and streamed replies for thousands of demands | Engines `P`, `R`, `B` | `times.txt` |
 
 ## Audit classes
@@ -36,3 +36,5 @@ Source: `doc/TASK-AGDA-CA32.md`, CA32J (PR 1315). Report `doc/reports/REPORT-CA3
 **A stopped caller compares again when it comes back (R8).** Between the two calls the ticket was out of the desk's hands.
 
 **Strict sums in the program (R9).** Without them the sums themselves could hold on to replies, in every way alike, and nothing about pieces would show.
+
+**The division takes a pair apart only where its parts are used (R1, R8).** Matching on the pair made the first piece wait for the whole list. The review of PR 1361 found it.

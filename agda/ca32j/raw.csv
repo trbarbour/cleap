@@ -1,302 +1,386 @@
 case,way,round,milliseconds
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,0,20.740994000334467
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,0,13.04975299990474
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,0,10.307820000434731
-"half way, 128 of 256; 4096 demands of 0",G 256,0,8.498876999965432
-"late, 257 of 256; 4096 demands of 1",I 256,0,15.94957199995406
-"late, 257 of 256; 4096 demands of 1",I 16,0,23.439333999704104
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,0,13.695704999918235
-"half way, 128 of 256; 4096 demands of 0",B 4096,0,8.185189999949216
-"late, 257 of 256; 4096 demands of 1",G 256,0,13.579892000052496
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,0,12.396543000249949
-"half way, 128 of 256; 4096 demands of 1",R 4096,0,10.649307999756275
-"half way, 128 of 256; 4096 demands of 1",P 256,0,9.680356999979267
-"half way, 128 of 256; 4096 demands of 1",G 256,0,10.418505999950867
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,0,10.629194999637548
-nothing,-,0,3.716977000294719
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,0,16.678930999660224
-"late, 257 of 256; 4096 demands of 0",P 16,0,8.134613000038371
-"late, 257 of 256; 4096 demands of 0",P 256,0,7.96488199966916
-"late, 257 of 256; 4096 demands of 0",G 256,0,8.282377000341512
-"half way, 128 of 256; 4096 demands of 0",I 16,0,15.218003999962093
-"late, 257 of 256; 4096 demands of 1",B 4096,0,14.881062999847927
-"late, 257 of 256; 4096 demands of 0",R 4096,0,8.280125000055705
-"late, 257 of 256; 4096 demands of 1",P 256,0,13.221409999914613
-"late, 257 of 256; 4096 demands of 1",R 4096,0,14.236916999834648
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,0,13.767896999979712
-"late, 257 of 256; 4096 demands of 0",B 4096,0,8.089455000117596
-"half way, 128 of 256; 4096 demands of 1",I 16,0,17.483358999925258
-"half way, 128 of 256; 4096 demands of 0",P 256,0,8.354409000276064
-"late, 257 of 256; 4096 demands of 1",P 16,0,12.671845999648212
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,0,9.709828000268317
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,0,9.869739999885496
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,0,9.91507000026104
-"half way, 128 of 256; 4096 demands of 1",B 4096,0,10.089721999975154
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,0,12.047236999933375
-"half way, 128 of 256; 4096 demands of 0",I 256,0,8.432325999820023
-"half way, 128 of 256; 4096 demands of 1",P 16,0,9.704041999611945
-"half way, 128 of 256; 4096 demands of 0",P 16,0,8.241210000051069
-"half way, 128 of 256; 4096 demands of 0",R 4096,0,8.19399700003487
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,0,12.351373999990756
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,0,9.837291999701847
-"late, 257 of 256; 4096 demands of 0",I 256,0,8.573556000101235
-"half way, 128 of 256; 4096 demands of 1",I 256,0,10.6065279996983
-"late, 257 of 256; 4096 demands of 0",I 16,0,15.331842999785295
-"half way, 128 of 256; 4096 demands of 1",P 256,1,10.08051400003751
-"late, 257 of 256; 4096 demands of 0",P 256,1,8.526478000021598
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,1,10.451303999616357
-"half way, 128 of 256; 4096 demands of 0",G 256,1,8.912130999760848
-"half way, 128 of 256; 4096 demands of 1",P 16,1,10.275377999732882
-"late, 257 of 256; 4096 demands of 1",I 16,1,23.152556999775697
-"late, 257 of 256; 4096 demands of 1",P 16,1,12.761750000208849
-"late, 257 of 256; 4096 demands of 1",G 256,1,13.283604999742238
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,1,20.98329399996146
-"half way, 128 of 256; 4096 demands of 1",R 4096,1,10.550218999924255
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,1,10.188187999574438
-"late, 257 of 256; 4096 demands of 0",G 256,1,8.344244999989314
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,1,9.664419000273483
-"late, 257 of 256; 4096 demands of 0",R 4096,1,8.10688499996104
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,1,13.055477000307292
-"half way, 128 of 256; 4096 demands of 1",B 4096,1,10.321574000045075
-"late, 257 of 256; 4096 demands of 1",B 4096,1,15.213282999866351
-"half way, 128 of 256; 4096 demands of 0",B 4096,1,8.220446999985143
-"late, 257 of 256; 4096 demands of 1",R 4096,1,14.253002000259585
-"late, 257 of 256; 4096 demands of 0",P 16,1,8.509402000072441
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,1,12.342001999968488
-"half way, 128 of 256; 4096 demands of 0",P 16,1,8.35820300017076
-nothing,-,1,3.850470000088535
-"late, 257 of 256; 4096 demands of 0",I 16,1,15.30357699994056
-"half way, 128 of 256; 4096 demands of 0",I 256,1,8.867555000051652
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,1,16.986699999961274
-"half way, 128 of 256; 4096 demands of 1",I 16,1,17.943060000106925
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,1,13.213057000029949
-"half way, 128 of 256; 4096 demands of 0",P 256,1,8.773779999955877
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,1,12.745594000080018
-"late, 257 of 256; 4096 demands of 0",I 256,1,9.325733999958175
-"half way, 128 of 256; 4096 demands of 0",R 4096,1,8.738269999867043
-"late, 257 of 256; 4096 demands of 1",P 256,1,14.67232499999227
-"late, 257 of 256; 4096 demands of 1",I 256,1,16.47590799984755
-"half way, 128 of 256; 4096 demands of 0",I 16,1,15.36388700014868
-"half way, 128 of 256; 4096 demands of 1",G 256,1,10.27465100014524
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,1,14.873421000174858
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,1,13.60739099982311
-"late, 257 of 256; 4096 demands of 0",B 4096,1,8.51511099972413
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,1,9.787000999949669
-"half way, 128 of 256; 4096 demands of 1",I 256,1,10.803714999838121
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,1,9.987465999984124
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,1,13.98880199985797
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,2,17.63125499974194
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,2,9.775078000075155
-"late, 257 of 256; 4096 demands of 0",R 4096,2,8.315689000028215
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,2,12.856494000061502
-"half way, 128 of 256; 4096 demands of 1",I 16,2,17.544447000091168
-"half way, 128 of 256; 4096 demands of 0",B 4096,2,8.237730000018928
-"half way, 128 of 256; 4096 demands of 0",G 256,2,8.189562000097794
-"half way, 128 of 256; 4096 demands of 1",R 4096,2,10.56641499963007
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,2,10.129950000191457
-"late, 257 of 256; 4096 demands of 0",I 16,2,15.131682000173896
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,2,14.229601999886654
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,2,14.004946000113705
-"late, 257 of 256; 4096 demands of 1",I 16,2,22.17376799990234
-"late, 257 of 256; 4096 demands of 0",I 256,2,8.53290700024445
-"late, 257 of 256; 4096 demands of 1",I 256,2,15.86411100015539
-"late, 257 of 256; 4096 demands of 0",P 256,2,8.105387999876257
-"half way, 128 of 256; 4096 demands of 1",I 256,2,10.84823300016069
-"half way, 128 of 256; 4096 demands of 0",I 16,2,15.086696000253141
-"half way, 128 of 256; 4096 demands of 0",P 16,2,8.370480999928986
-"late, 257 of 256; 4096 demands of 1",P 16,2,12.887778999811417
-"half way, 128 of 256; 4096 demands of 1",P 256,2,10.155592000046454
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,2,9.970954999971582
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,2,9.58774499986248
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,2,13.569416999871464
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,2,21.011307999742712
-"late, 257 of 256; 4096 demands of 1",B 4096,2,15.677299999879324
-"half way, 128 of 256; 4096 demands of 1",B 4096,2,11.3911849998658
-"late, 257 of 256; 4096 demands of 0",P 16,2,8.591553999849566
-"half way, 128 of 256; 4096 demands of 0",I 256,2,8.876796000095055
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,2,12.433742000212078
-"late, 257 of 256; 4096 demands of 1",R 4096,2,14.769203000014386
-"half way, 128 of 256; 4096 demands of 0",P 256,2,8.29323200014187
-"late, 257 of 256; 4096 demands of 1",P 256,2,13.443730000290088
-nothing,-,2,4.053711999858933
-"half way, 128 of 256; 4096 demands of 1",G 256,2,10.790517999794247
-"half way, 128 of 256; 4096 demands of 0",R 4096,2,8.685797999987699
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,2,13.12495799993485
-"late, 257 of 256; 4096 demands of 1",G 256,2,13.97751900003641
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,2,10.64466599973457
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,2,10.726361999786604
-"late, 257 of 256; 4096 demands of 0",B 4096,2,8.242248999977164
-"late, 257 of 256; 4096 demands of 0",G 256,2,8.694782000020496
-"half way, 128 of 256; 4096 demands of 1",P 16,2,10.218150999662612
-"half way, 128 of 256; 4096 demands of 0",P 256,3,8.369569000024057
-"late, 257 of 256; 4096 demands of 0",G 256,3,9.42305899980056
-"late, 257 of 256; 4096 demands of 1",R 4096,3,14.496752000013657
-"half way, 128 of 256; 4096 demands of 1",P 256,3,10.037201999693934
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,3,12.39214399993216
-"late, 257 of 256; 4096 demands of 1",G 256,3,13.750143999914144
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,3,10.291595000126108
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,3,9.73426800010202
-"late, 257 of 256; 4096 demands of 0",R 4096,3,8.172622000074625
-"half way, 128 of 256; 4096 demands of 0",G 256,3,8.369759999823145
-"half way, 128 of 256; 4096 demands of 0",P 16,3,8.234042999902158
-"half way, 128 of 256; 4096 demands of 1",B 4096,3,10.24018900034207
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,3,12.350871999842639
-nothing,-,3,3.842239999812591
-"half way, 128 of 256; 4096 demands of 0",I 16,3,15.118671999971411
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,3,13.317775999894366
-"late, 257 of 256; 4096 demands of 1",P 16,3,13.331397999991168
-"late, 257 of 256; 4096 demands of 1",P 256,3,13.053118000243558
-"late, 257 of 256; 4096 demands of 1",I 16,3,22.797367999828566
-"half way, 128 of 256; 4096 demands of 0",R 4096,3,8.678256000166584
-"late, 257 of 256; 4096 demands of 0",P 256,3,8.594988000368176
-"half way, 128 of 256; 4096 demands of 1",P 16,3,10.550338000030024
-"late, 257 of 256; 4096 demands of 0",I 16,3,16.010584000014205
-"late, 257 of 256; 4096 demands of 0",B 4096,3,8.893309000086447
-"late, 257 of 256; 4096 demands of 1",B 4096,3,15.76559500017538
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,3,37.1408450000672
-"late, 257 of 256; 4096 demands of 0",P 16,3,8.486704999995709
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,3,10.166455000216956
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,3,14.448933000039688
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,3,14.162716000100772
-"half way, 128 of 256; 4096 demands of 1",G 256,3,10.479311999915808
-"half way, 128 of 256; 4096 demands of 0",I 256,3,9.40086499986137
-"half way, 128 of 256; 4096 demands of 0",B 4096,3,8.456850000129634
-"half way, 128 of 256; 4096 demands of 1",I 256,3,11.061759999847709
-"half way, 128 of 256; 4096 demands of 1",I 16,3,19.664693999857263
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,3,13.147793999905844
-"late, 257 of 256; 4096 demands of 0",I 256,3,9.469370999795501
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,3,11.848848999761685
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,3,18.518424999911076
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,3,10.766514999886567
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,3,13.729672999943432
-"late, 257 of 256; 4096 demands of 1",I 256,3,17.166638000162493
-"half way, 128 of 256; 4096 demands of 1",R 4096,3,12.354791999769077
-"half way, 128 of 256; 4096 demands of 0",P 256,4,8.74757600013254
-"half way, 128 of 256; 4096 demands of 0",B 4096,4,8.967611999651126
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,4,10.563857999841275
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,4,15.416906000154995
-"late, 257 of 256; 4096 demands of 1",G 256,4,14.187483000114298
-"half way, 128 of 256; 4096 demands of 1",G 256,4,10.576667999885103
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,4,10.340388000258827
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,4,11.13409799972942
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,4,10.17512499993245
-"late, 257 of 256; 4096 demands of 0",I 256,4,9.213928000008309
-"half way, 128 of 256; 4096 demands of 0",I 256,4,12.882633999652171
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,4,17.51379799998176
-"half way, 128 of 256; 4096 demands of 1",P 16,4,10.338734000015393
-"half way, 128 of 256; 4096 demands of 0",G 256,4,9.298614999806887
-"half way, 128 of 256; 4096 demands of 0",I 16,4,15.522541999871464
-"half way, 128 of 256; 4096 demands of 1",I 256,4,11.390431000108947
-"half way, 128 of 256; 4096 demands of 1",P 256,4,10.171381000418478
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,4,20.909003999804554
-"late, 257 of 256; 4096 demands of 0",P 256,4,8.341158999883191
-"late, 257 of 256; 4096 demands of 1",I 16,4,23.095720999663172
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,4,13.513164999949367
-"late, 257 of 256; 4096 demands of 0",B 4096,4,8.760878999964916
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,4,10.059716000341723
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,4,12.785613000232843
-"late, 257 of 256; 4096 demands of 0",R 4096,4,8.455177000087133
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,4,12.836958000207233
-"late, 257 of 256; 4096 demands of 1",B 4096,4,15.656402999866259
-"late, 257 of 256; 4096 demands of 0",G 256,4,8.727391999855172
-"late, 257 of 256; 4096 demands of 0",P 16,4,8.675996999954805
-"half way, 128 of 256; 4096 demands of 1",I 16,4,17.92515299985098
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,4,13.898219000111567
-"late, 257 of 256; 4096 demands of 1",P 256,4,14.111770999988948
-"late, 257 of 256; 4096 demands of 1",R 4096,4,15.434372000072472
-nothing,-,4,4.000140000243846
-"half way, 128 of 256; 4096 demands of 1",B 4096,4,10.319272999822715
-"late, 257 of 256; 4096 demands of 1",P 16,4,13.07251099979112
-"half way, 128 of 256; 4096 demands of 0",P 16,4,8.556771000257868
-"half way, 128 of 256; 4096 demands of 1",R 4096,4,10.719504000007873
-"late, 257 of 256; 4096 demands of 1",I 256,4,16.655828999773803
-"late, 257 of 256; 4096 demands of 0",I 16,4,15.78318500014575
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,4,12.991549999696872
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,4,10.373466999681114
-"half way, 128 of 256; 4096 demands of 0",R 4096,4,8.445975000086037
-"late, 257 of 256; 4096 demands of 0",I 256,5,9.123098000145546
-"half way, 128 of 256; 4096 demands of 0",G 256,5,8.638974999939819
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,5,12.75709099991218
-"late, 257 of 256; 4096 demands of 1",B 4096,5,15.587965000122495
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,5,10.138789999928122
-"late, 257 of 256; 4096 demands of 1",P 256,5,13.286355000218464
-"half way, 128 of 256; 4096 demands of 0",P 256,5,8.25780000013765
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,5,17.27313499986849
-"half way, 128 of 256; 4096 demands of 1",I 16,5,17.960069999844563
-"half way, 128 of 256; 4096 demands of 1",P 16,5,9.883531000014045
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,5,13.164105999749154
-"late, 257 of 256; 4096 demands of 1",G 256,5,13.845940999999584
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,5,14.766949999739154
-nothing,-,5,4.3516440000530565
-"half way, 128 of 256; 4096 demands of 1",B 4096,5,10.761387999991712
-"half way, 128 of 256; 4096 demands of 0",I 16,5,15.763674000027095
-"late, 257 of 256; 4096 demands of 0",P 16,5,8.54764800033081
-"half way, 128 of 256; 4096 demands of 0",I 256,5,9.307629999966593
-"late, 257 of 256; 4096 demands of 0",G 256,5,8.947791000082361
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,5,10.576091999610071
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,5,10.458553000262327
-"half way, 128 of 256; 4096 demands of 1",R 4096,5,10.706745999868872
-"half way, 128 of 256; 4096 demands of 1",P 256,5,10.751714999969408
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,5,11.042410999834829
-"late, 257 of 256; 4096 demands of 1",P 16,5,13.169261000257393
-"half way, 128 of 256; 4096 demands of 0",B 4096,5,8.478518999709195
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,5,10.305791000064346
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,5,11.048197000036453
-"half way, 128 of 256; 4096 demands of 1",G 256,5,10.558475999914663
-"half way, 128 of 256; 4096 demands of 0",P 16,5,8.30165900015345
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,5,21.676088999811327
-"late, 257 of 256; 4096 demands of 0",R 4096,5,8.567539000068791
-"half way, 128 of 256; 4096 demands of 1",I 256,5,12.008814999717288
-"late, 257 of 256; 4096 demands of 1",I 256,5,16.603779999968538
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,5,12.713211000118463
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,5,13.160549000076571
-"late, 257 of 256; 4096 demands of 0",B 4096,5,8.296522000364348
-"late, 257 of 256; 4096 demands of 0",I 16,5,15.61984299996766
-"late, 257 of 256; 4096 demands of 1",I 16,5,23.999406999791972
-"late, 257 of 256; 4096 demands of 0",P 256,5,8.29080600033194
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,5,13.598633999663434
-"late, 257 of 256; 4096 demands of 1",R 4096,5,14.387663999968936
-"half way, 128 of 256; 4096 demands of 0",R 4096,5,8.315154999763763
-"late, 257 of 256; 4096 demands of 0",P 256,6,8.272689000023092
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,6,10.034438999809936
-"late, 257 of 256; 4096 demands of 1",I 16,6,22.379706000265287
-"half way, 128 of 256; 4096 demands of 0",G 256,6,8.672443000250496
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,6,9.961343000213674
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,6,11.127265000141051
-"half way, 128 of 256; 4096 demands of 1",G 256,6,9.996718999900622
-"late, 257 of 256; 4096 demands of 1",G 256,6,12.952408000273863
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,6,12.406901999838738
-"half way, 128 of 256; 4096 demands of 0",R 4096,6,8.021132000067155
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,6,9.434524999960558
-"half way, 128 of 256; 4096 demands of 0",I 16,6,15.203215000383352
-"half way, 128 of 256; 4096 demands of 0",P 256,6,7.780861999890476
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,6,13.544129999900179
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,6,9.8035890000574
-"late, 257 of 256; 4096 demands of 1",R 4096,6,14.461023999956524
-"half way, 128 of 256; 4096 demands of 1",R 4096,6,10.312822999821947
-"late, 257 of 256; 4096 demands of 0",B 4096,6,8.359961000223848
-"late, 257 of 256; 4096 demands of 1",P 256,6,14.270321000367403
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,6,13.026631999764504
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,6,17.40111400022215
-"late, 257 of 256; 4096 demands of 1",P 16,6,13.260005000120145
-"half way, 128 of 256; 4096 demands of 0",I 256,6,8.866362999924604
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,6,20.71411499991882
-"half way, 128 of 256; 4096 demands of 1",P 256,6,10.228742999970564
-"late, 257 of 256; 4096 demands of 0",I 16,6,15.278059999673133
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,6,14.348217000133445
-"half way, 128 of 256; 4096 demands of 1",I 16,6,17.682973999853857
-"late, 257 of 256; 4096 demands of 1",I 256,6,16.12293799962572
-"late, 257 of 256; 4096 demands of 0",R 4096,6,8.244014999945648
-"half way, 128 of 256; 4096 demands of 1",B 4096,6,10.30863699998008
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,6,13.498642000286054
-"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,6,10.289740999724017
-"half way, 128 of 256; 4096 demands of 1",P 16,6,10.02560300003097
-"half way, 128 of 256; 4096 demands of 0",P 16,6,8.356060000096477
-"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,6,12.66208800007007
-"late, 257 of 256; 4096 demands of 0",I 256,6,8.86600300009377
-"half way, 128 of 256; 4096 demands of 1",I 256,6,12.299080999582657
-"half way, 128 of 256; 4096 demands of 0",B 4096,6,13.848547999714356
-"late, 257 of 256; 4096 demands of 0",G 256,6,8.867655999893032
-nothing,-,6,3.992109000137134
-"late, 257 of 256; 4096 demands of 0",P 16,6,8.48665900002743
-"late, 257 of 256; 4096 demands of 1",B 4096,6,15.33653799970125
+nothing,-,0,4.031601999940904
+"half way, 128 of 256; 4096 demands of 0",R 4096,0,8.41842700003781
+"late, 257 of 256; 4096 demands of 0",I 16,0,16.409965000093507
+"half way, 128 of 256; 4096 demands of 0",S 256,0,8.342932000005021
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,0,10.14705700004015
+"half way, 128 of 256; 4096 demands of 1",S 16,0,8.675694999965344
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,0,13.22058800008108
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,0,14.447380999968118
+"half way, 128 of 256; 4096 demands of 0",S 16,0,8.390838000082113
+"half way, 128 of 256; 4096 demands of 0",P 256,0,8.623515000067528
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,0,20.389556000054654
+"half way, 128 of 256; 4096 demands of 0",I 256,0,8.798378000051343
+"late, 257 of 256; 4096 demands of 1",P 256,0,12.572094999995898
+"half way, 128 of 256; 4096 demands of 1",I 256,0,10.477523000076872
+"late, 257 of 256; 4096 demands of 0",S 16,0,7.59414399999514
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 256,0,8.256948999928682
+"half way, 128 of 256; 4096 demands of 0",P 16,0,8.349178000003121
+"late, 257 of 256; 4096 demands of 1",I 16,0,22.090764999916246
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,0,10.334534999969947
+"late, 257 of 256; 4096 demands of 0",I 256,0,8.314327999983107
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 16,0,7.711571999948319
+"half way, 128 of 256; 4096 demands of 1",P 16,0,9.30832400001691
+"late, 257 of 256; 4096 demands of 0",P 16,0,7.791446000055657
+"late, 257 of 256; 4096 demands of 1",P 16,0,11.57477700007803
+"half way, 128 of 256; 4096 demands of 0",B 4096,0,7.798179000019445
+"late, 257 of 256; 4096 demands of 0",B 4096,0,7.5125690000277245
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,0,12.019809999969766
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,0,11.769170999968992
+"half way, 128 of 256; 4096 demands of 0",I 16,0,15.255422999985058
+"half way, 128 of 256; 4096 demands of 1",P 256,0,9.501691000082246
+"half way, 128 of 256; 4096 demands of 1",R 4096,0,9.952313999974649
+"half way, 128 of 256; 4096 demands of 1",S 256,0,9.113476000038645
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,0,16.66893499998423
+"half way, 128 of 256; 4096 demands of 1",G 256,0,9.870798000065406
+"late, 257 of 256; 4096 demands of 1",B 4096,0,14.16172300002927
+"late, 257 of 256; 4096 demands of 0",P 256,0,8.410512000068593
+"late, 257 of 256; 4096 demands of 0",G 256,0,8.150332000013805
+"late, 257 of 256; 4096 demands of 1",S 256,0,11.75636800007851
+"late, 257 of 256; 4096 demands of 0",S 256,0,7.606155000075887
+"half way, 128 of 256; 4096 demands of 1",B 4096,0,10.261909000064406
+"half way, 128 of 256; 4096 demands of 0",G 256,0,8.973007000008693
+"late, 257 of 256; 4096 demands of 1",R 4096,0,13.844816999949217
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,0,10.194285000011405
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,0,9.406581999996888
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 256,0,7.456962999981442
+"late, 257 of 256; 4096 demands of 0",R 4096,0,7.787450000023455
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,0,9.206839000057698
+"late, 257 of 256; 4096 demands of 1",G 256,0,13.330836000022828
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,0,9.881102999997893
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 16,0,8.105831999955626
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,0,12.669541000036588
+"late, 257 of 256; 4096 demands of 1",S 16,0,7.602771999927427
+"late, 257 of 256; 4096 demands of 1",I 256,0,15.311068999949384
+"half way, 128 of 256; 4096 demands of 1",I 16,0,16.76363499996114
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,0,12.235345999897618
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 256,1,7.585941999991519
+"late, 257 of 256; 4096 demands of 1",P 16,1,11.713906000068164
+"late, 257 of 256; 4096 demands of 0",R 4096,1,7.814034000034553
+"late, 257 of 256; 4096 demands of 0",I 16,1,15.20974799996111
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,1,10.08258100000603
+"half way, 128 of 256; 4096 demands of 1",S 16,1,7.329172000027029
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 16,1,7.441650000032496
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,1,13.503917999969417
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,1,12.030731999971067
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,1,21.443153999939568
+"late, 257 of 256; 4096 demands of 1",B 4096,1,15.057996999985335
+"half way, 128 of 256; 4096 demands of 0",R 4096,1,8.102698000016062
+"half way, 128 of 256; 4096 demands of 1",I 256,1,9.95516199998292
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,1,9.811209000076815
+"late, 257 of 256; 4096 demands of 0",G 256,1,8.904046999987258
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,1,9.33302199996433
+"late, 257 of 256; 4096 demands of 1",S 16,1,7.956723999996029
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,1,12.587321000069096
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,1,9.383319999983541
+"late, 257 of 256; 4096 demands of 0",P 256,1,7.91316499999084
+"half way, 128 of 256; 4096 demands of 1",S 256,1,9.264648999987912
+"half way, 128 of 256; 4096 demands of 1",B 4096,1,9.878607000018746
+"late, 257 of 256; 4096 demands of 1",S 256,1,11.678571999937049
+"half way, 128 of 256; 4096 demands of 0",G 256,1,8.226521999972647
+"late, 257 of 256; 4096 demands of 0",S 256,1,7.105414000079691
+"late, 257 of 256; 4096 demands of 0",P 16,1,7.623219000038262
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,1,11.468161999914628
+"late, 257 of 256; 4096 demands of 1",I 256,1,14.805954999928872
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 16,1,7.608361999928093
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 256,1,7.386298000028546
+"half way, 128 of 256; 4096 demands of 1",I 16,1,16.679204000070058
+"half way, 128 of 256; 4096 demands of 0",I 16,1,15.03938299993024
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,1,12.534412999912092
+"late, 257 of 256; 4096 demands of 1",R 4096,1,13.210734000040247
+"half way, 128 of 256; 4096 demands of 0",S 16,1,7.312536999961594
+"late, 257 of 256; 4096 demands of 0",I 256,1,8.318736999967768
+"late, 257 of 256; 4096 demands of 0",S 16,1,6.984039000030862
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,1,13.273341999934019
+"half way, 128 of 256; 4096 demands of 1",R 4096,1,9.491916000001765
+"half way, 128 of 256; 4096 demands of 0",P 16,1,7.356952000009187
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,1,8.570879999979297
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,1,15.972411000007014
+"half way, 128 of 256; 4096 demands of 1",P 256,1,8.981864000020323
+"half way, 128 of 256; 4096 demands of 0",B 4096,1,7.482084999992367
+"half way, 128 of 256; 4096 demands of 0",P 256,1,7.942543000012847
+"late, 257 of 256; 4096 demands of 0",B 4096,1,8.51482500002021
+"late, 257 of 256; 4096 demands of 1",P 256,1,13.121358999910626
+"half way, 128 of 256; 4096 demands of 0",I 256,1,8.775215000014214
+"late, 257 of 256; 4096 demands of 1",G 256,1,13.435340000000906
+"half way, 128 of 256; 4096 demands of 1",P 16,1,9.369798999955492
+nothing,-,1,3.5603750000063883
+"late, 257 of 256; 4096 demands of 1",I 16,1,21.436652000033973
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,1,9.797059999982594
+"half way, 128 of 256; 4096 demands of 1",G 256,1,9.598394000022381
+"half way, 128 of 256; 4096 demands of 0",S 256,1,7.334353000032934
+nothing,-,2,3.422955000019101
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,2,16.62720900003478
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,2,9.379406999983075
+"late, 257 of 256; 4096 demands of 0",S 16,2,7.265221000011479
+"half way, 128 of 256; 4096 demands of 0",B 4096,2,7.454894999909811
+"half way, 128 of 256; 4096 demands of 1",P 256,2,8.794796000074712
+"late, 257 of 256; 4096 demands of 0",G 256,2,8.075232999999571
+"late, 257 of 256; 4096 demands of 1",R 4096,2,13.075490999995054
+"half way, 128 of 256; 4096 demands of 0",P 256,2,7.639504000053421
+"half way, 128 of 256; 4096 demands of 1",S 16,2,7.059448999939377
+"late, 257 of 256; 4096 demands of 1",G 256,2,12.937747000023592
+"half way, 128 of 256; 4096 demands of 1",I 256,2,10.103323000066666
+"late, 257 of 256; 4096 demands of 1",S 256,2,11.862052999958905
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,2,10.103929000024436
+"late, 257 of 256; 4096 demands of 1",P 256,2,12.474481000026572
+"late, 257 of 256; 4096 demands of 0",I 256,2,8.048823999956767
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,2,11.59176999999545
+"half way, 128 of 256; 4096 demands of 0",S 16,2,7.046300999945743
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,2,11.816036000027452
+"late, 257 of 256; 4096 demands of 0",B 4096,2,7.525582999960534
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 16,2,7.041665999963698
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,2,11.286247000043659
+"late, 257 of 256; 4096 demands of 1",P 16,2,11.335335000012492
+"half way, 128 of 256; 4096 demands of 1",S 256,2,8.70581599997422
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,2,12.179795999941234
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,2,9.48345500000869
+"late, 257 of 256; 4096 demands of 0",I 16,2,15.074331999926471
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,2,9.253045000036764
+"half way, 128 of 256; 4096 demands of 1",G 256,2,9.543383999925936
+"half way, 128 of 256; 4096 demands of 1",B 4096,2,9.74616199994216
+"late, 257 of 256; 4096 demands of 1",I 16,2,21.02977600009126
+"half way, 128 of 256; 4096 demands of 1",I 16,2,16.732451000052606
+"late, 257 of 256; 4096 demands of 1",S 16,2,7.058147999941866
+"late, 257 of 256; 4096 demands of 0",P 16,2,7.750412999939726
+"late, 257 of 256; 4096 demands of 0",R 4096,2,7.7464849999842045
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,2,12.915538000015658
+"half way, 128 of 256; 4096 demands of 0",G 256,2,8.04311100000632
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 16,2,7.178511999995862
+"late, 257 of 256; 4096 demands of 0",P 256,2,7.6247440000543065
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,2,18.725326999970093
+"late, 257 of 256; 4096 demands of 1",B 4096,2,14.390258000048561
+"half way, 128 of 256; 4096 demands of 0",P 16,2,7.8632490000245525
+"late, 257 of 256; 4096 demands of 1",I 256,2,15.22923000004539
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 256,2,7.7564979999351635
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 256,2,7.303807999960554
+"half way, 128 of 256; 4096 demands of 0",R 4096,2,7.260524999992413
+"half way, 128 of 256; 4096 demands of 0",I 256,2,7.95834999996714
+"half way, 128 of 256; 4096 demands of 0",S 256,2,7.32199899994157
+"late, 257 of 256; 4096 demands of 0",S 256,2,7.254587000034007
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,2,9.439951999979712
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,2,9.581682000089131
+"half way, 128 of 256; 4096 demands of 0",I 16,2,14.675280000005841
+"half way, 128 of 256; 4096 demands of 1",P 16,2,10.755839000012202
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,2,12.220492999972521
+"half way, 128 of 256; 4096 demands of 1",R 4096,2,9.864802000038253
+"half way, 128 of 256; 4096 demands of 1",R 4096,3,10.295926000026157
+"late, 257 of 256; 4096 demands of 1",P 256,3,12.316022000049998
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 16,3,8.190308000052937
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 256,3,7.606743999986065
+"half way, 128 of 256; 4096 demands of 0",B 4096,3,7.969238999976369
+"late, 257 of 256; 4096 demands of 1",G 256,3,13.386067000055846
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,3,19.620176999978867
+"late, 257 of 256; 4096 demands of 1",I 256,3,16.168488999937836
+"late, 257 of 256; 4096 demands of 0",S 256,3,7.67026200003329
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,3,10.15412499998547
+"late, 257 of 256; 4096 demands of 0",I 256,3,8.994992999987517
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,3,10.657440999921164
+"late, 257 of 256; 4096 demands of 0",I 16,3,14.857876000064607
+"half way, 128 of 256; 4096 demands of 1",S 16,3,7.684780999966279
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 256,3,7.800886000040919
+"half way, 128 of 256; 4096 demands of 1",B 4096,3,10.157301000049301
+"half way, 128 of 256; 4096 demands of 1",I 16,3,18.024468000021443
+"late, 257 of 256; 4096 demands of 1",R 4096,3,14.75908099996559
+"late, 257 of 256; 4096 demands of 0",S 16,3,8.099289000028875
+"late, 257 of 256; 4096 demands of 0",G 256,3,8.796518000053766
+"late, 257 of 256; 4096 demands of 0",P 256,3,8.219962999987729
+"half way, 128 of 256; 4096 demands of 0",S 16,3,7.879080999941834
+"half way, 128 of 256; 4096 demands of 1",P 16,3,10.586967999984154
+"late, 257 of 256; 4096 demands of 1",I 16,3,21.751369000071463
+"half way, 128 of 256; 4096 demands of 0",G 256,3,8.965088999957516
+"late, 257 of 256; 4096 demands of 0",P 16,3,8.439609999982167
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,3,12.567225999987386
+"late, 257 of 256; 4096 demands of 1",B 4096,3,14.232661000050939
+"late, 257 of 256; 4096 demands of 1",S 256,3,12.32272799995826
+"late, 257 of 256; 4096 demands of 0",B 4096,3,7.973960999947849
+"late, 257 of 256; 4096 demands of 1",S 16,3,7.837120999965919
+"half way, 128 of 256; 4096 demands of 0",I 16,3,14.694656999949984
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,3,9.683622000011383
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,3,9.341789000018252
+"half way, 128 of 256; 4096 demands of 0",P 16,3,7.9688869999472445
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,3,9.19560400006958
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,3,12.401091000015185
+"half way, 128 of 256; 4096 demands of 0",R 4096,3,8.1613480000442
+"late, 257 of 256; 4096 demands of 0",R 4096,3,8.01126299995758
+nothing,-,3,3.8022350000801453
+"late, 257 of 256; 4096 demands of 1",P 16,3,11.977125000043998
+"half way, 128 of 256; 4096 demands of 1",G 256,3,10.19211700008782
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,3,9.834848999958012
+"half way, 128 of 256; 4096 demands of 1",I 256,3,10.183487999938734
+"half way, 128 of 256; 4096 demands of 0",S 256,3,7.767293000028985
+"half way, 128 of 256; 4096 demands of 1",P 256,3,9.391321999942193
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 16,3,7.354839999948126
+"half way, 128 of 256; 4096 demands of 0",I 256,3,8.013258000005408
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,3,11.880428999916148
+"half way, 128 of 256; 4096 demands of 1",S 256,3,9.239560999958485
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,3,14.552393000030861
+"half way, 128 of 256; 4096 demands of 0",P 256,3,8.046172000035767
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,3,16.64835100007167
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,3,13.07156899997608
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,3,12.968139000008705
+"half way, 128 of 256; 4096 demands of 1",R 4096,4,9.788925000066229
+"half way, 128 of 256; 4096 demands of 0",P 256,4,9.038794000048256
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,4,9.538019999922653
+"late, 257 of 256; 4096 demands of 0",P 256,4,7.643601999916427
+"half way, 128 of 256; 4096 demands of 0",S 16,4,7.2881830000142145
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,4,20.400963000042793
+"half way, 128 of 256; 4096 demands of 1",P 16,4,9.581826000044202
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,4,9.25929000004544
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,4,10.08455999999569
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,4,9.766595999963101
+"late, 257 of 256; 4096 demands of 0",B 4096,4,8.218722000037815
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 256,4,7.578018000003794
+"half way, 128 of 256; 4096 demands of 0",P 16,4,7.566966000013053
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,4,16.987391000043317
+"half way, 128 of 256; 4096 demands of 1",B 4096,4,9.951000999990356
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,4,13.734847000023365
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 16,4,7.962131999988742
+"half way, 128 of 256; 4096 demands of 0",B 4096,4,7.904961999997795
+"half way, 128 of 256; 4096 demands of 1",S 256,4,8.893620999970153
+"half way, 128 of 256; 4096 demands of 1",G 256,4,9.74254799996288
+"late, 257 of 256; 4096 demands of 0",S 16,4,7.266888999993171
+"half way, 128 of 256; 4096 demands of 1",S 16,4,7.741591000012704
+"half way, 128 of 256; 4096 demands of 1",I 256,4,10.126416000048266
+"late, 257 of 256; 4096 demands of 0",P 16,4,7.8764129999626675
+"half way, 128 of 256; 4096 demands of 0",S 256,4,7.660238999960711
+"half way, 128 of 256; 4096 demands of 0",G 256,4,8.225335000020095
+"late, 257 of 256; 4096 demands of 1",S 256,4,11.52770499993494
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 256,4,7.074636999959694
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,4,11.727871000061896
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,4,11.95193000000927
+"late, 257 of 256; 4096 demands of 1",G 256,4,12.975825000012264
+"late, 257 of 256; 4096 demands of 0",G 256,4,8.15311600001678
+"late, 257 of 256; 4096 demands of 0",I 16,4,15.116657000021405
+"half way, 128 of 256; 4096 demands of 0",I 256,4,8.766884000010577
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,4,11.985369999933937
+"late, 257 of 256; 4096 demands of 1",S 16,4,7.224768000014592
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,4,9.927134999998088
+"half way, 128 of 256; 4096 demands of 1",P 256,4,10.080480999931751
+"half way, 128 of 256; 4096 demands of 1",I 16,4,17.514527999992424
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 16,4,7.781438999927559
+"late, 257 of 256; 4096 demands of 1",R 4096,4,14.962910000008378
+"late, 257 of 256; 4096 demands of 1",B 4096,4,14.974916999904053
+nothing,-,4,4.650728999990861
+"late, 257 of 256; 4096 demands of 0",R 4096,4,8.228328999962287
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,4,14.156501000002208
+"late, 257 of 256; 4096 demands of 0",I 256,4,8.830242000044564
+"late, 257 of 256; 4096 demands of 0",S 256,4,7.878023999978723
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,4,9.737496000070678
+"late, 257 of 256; 4096 demands of 1",I 256,4,19.168254999954115
+"half way, 128 of 256; 4096 demands of 0",I 16,4,16.38295299994752
+"half way, 128 of 256; 4096 demands of 0",R 4096,4,8.401332000062212
+"late, 257 of 256; 4096 demands of 1",P 16,4,12.72638199998255
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,4,15.03960900004131
+"late, 257 of 256; 4096 demands of 1",P 256,4,13.261139000064759
+"late, 257 of 256; 4096 demands of 1",I 16,4,22.49938700003895
+"late, 257 of 256; 4096 demands of 1",I 16,5,22.389792000012676
+"half way, 128 of 256; 4096 demands of 1",S 16,5,7.937666000088939
+"late, 257 of 256; 4096 demands of 0",G 256,5,9.297174000039377
+"half way, 128 of 256; 4096 demands of 0",I 256,5,8.91214000000673
+"late, 257 of 256; 4096 demands of 0",B 4096,5,7.863208000003397
+"late, 257 of 256; 4096 demands of 1",S 256,5,12.054654999928971
+"late, 257 of 256; 4096 demands of 0",S 16,5,7.865654000056566
+"late, 257 of 256; 4096 demands of 1",B 4096,5,14.564704999997957
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,5,13.312775000031252
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,5,9.654073999968205
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,5,12.700496999968891
+"half way, 128 of 256; 4096 demands of 1",R 4096,5,10.339802000089549
+"late, 257 of 256; 4096 demands of 0",I 16,5,15.189147000000958
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,5,17.042190999973172
+"half way, 128 of 256; 4096 demands of 1",P 256,5,9.938470999941273
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 16,5,8.323316999963026
+"half way, 128 of 256; 4096 demands of 0",B 4096,5,8.321359999968081
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,5,20.62358500006667
+"late, 257 of 256; 4096 demands of 1",S 16,5,8.118033999949148
+"half way, 128 of 256; 4096 demands of 0",R 4096,5,8.352839999929529
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 16,5,7.770555999968565
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,5,10.539440000002287
+"late, 257 of 256; 4096 demands of 1",P 16,5,13.098111999966022
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,5,9.736205999956837
+"late, 257 of 256; 4096 demands of 1",G 256,5,13.832167999908052
+"late, 257 of 256; 4096 demands of 0",P 256,5,8.714391000012256
+"half way, 128 of 256; 4096 demands of 1",I 256,5,11.269791000017904
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 256,5,8.0513749999227
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,5,10.299858999928801
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 256,5,8.312949000014669
+"half way, 128 of 256; 4096 demands of 1",I 16,5,18.034736999993584
+"half way, 128 of 256; 4096 demands of 0",S 256,5,7.5989890000300875
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,5,9.853101999965475
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,5,11.219029000017144
+"half way, 128 of 256; 4096 demands of 0",P 256,5,8.909524000046076
+"half way, 128 of 256; 4096 demands of 0",G 256,5,9.089736000078119
+"half way, 128 of 256; 4096 demands of 1",B 4096,5,10.62183500005176
+"half way, 128 of 256; 4096 demands of 0",I 16,5,16.00211900006343
+"half way, 128 of 256; 4096 demands of 1",S 256,5,9.672525000041787
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,5,14.509330999999293
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,5,13.807202999942092
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,5,13.569298999982493
+"late, 257 of 256; 4096 demands of 1",R 4096,5,15.206823999960761
+"half way, 128 of 256; 4096 demands of 0",S 16,5,8.513070999924821
+"late, 257 of 256; 4096 demands of 0",R 4096,5,8.29884100005529
+"late, 257 of 256; 4096 demands of 1",I 256,5,16.814895000038632
+"late, 257 of 256; 4096 demands of 0",S 256,5,8.184250999988762
+"late, 257 of 256; 4096 demands of 1",P 256,5,13.360038000087116
+"late, 257 of 256; 4096 demands of 0",P 16,5,8.594140000013795
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,5,13.471228000071278
+"late, 257 of 256; 4096 demands of 0",I 256,5,11.630734999926062
+nothing,-,5,4.143595999948957
+"half way, 128 of 256; 4096 demands of 1",P 16,5,10.401199999932942
+"half way, 128 of 256; 4096 demands of 0",P 16,5,8.97673899999063
+"half way, 128 of 256; 4096 demands of 1",G 256,5,10.735380000028272
+"late, 257 of 256; 4096 demands of 0",B 4096,6,9.355354000035732
+"late, 257 of 256; 4096 demands of 1",P 16,6,13.222514000062802
+"late, 257 of 256; 4096 demands of 0",S 16,6,8.488822000003893
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",B 4096,6,10.50266400000055
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 256,6,14.071825000087301
+"late, 257 of 256; 4096 demands of 0",I 16,6,16.013191999945775
+"half way, 128 of 256; 4096 demands of 1",S 16,6,8.301623000079417
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",G 256,6,10.347697999918637
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 16,6,10.502975000008519
+"half way, 128 of 256; 4096 demands of 1",P 16,6,10.191328000018984
+"late, 257 of 256; 4096 demands of 1",R 4096,6,15.27873300005922
+"late, 257 of 256; 4096 demands of 1",P 256,6,14.32785800000147
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",I 16,6,21.978436000040347
+"half way, 128 of 256; 4096 demands of 0",B 4096,6,8.70484100005342
+"half way, 128 of 256; 4096 demands of 0",G 256,6,9.600025000054302
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",P 256,6,10.062790999995741
+"half way, 128 of 256; 4096 demands of 1",S 256,6,9.775275000038164
+nothing,-,6,3.990728999951898
+"half way, 128 of 256; 4096 demands of 1",I 16,6,17.86991400001625
+"half way, 128 of 256; 4096 demands of 0",S 256,6,8.967032999976254
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 16,6,8.397571999921638
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",R 4096,6,10.453842000060831
+"late, 257 of 256; 4096 demands of 0",S 256,6,8.421448000035525
+"late, 257 of 256; 4096 demands of 0",I 256,6,9.624379000001682
+"half way, 128 of 256; 4096 demands of 0",I 16,6,16.007960000024468
+"half way, 128 of 256; 4096 demands of 0",S 16,6,8.185480000065581
+"half way, 128 of 256; 4096 demands of 0",P 256,6,8.371232999934364
+"late, 257 of 256; 4096 demands of 1",S 256,6,12.836162999974476
+"late, 257 of 256; 4096 demands of 0",G 256,6,8.760935000054815
+"half way, 128 of 256; 4096 demands of 1",I 256,6,11.204338999959873
+"half way, 128 of 256; 4096 demands of 1",P 256,6,10.391145999960827
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",S 256,6,8.184476999986146
+"half way, 128 of 256; 4096 demands of 1",G 256,6,11.000579999972615
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",G 256,6,18.85746699997526
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 256,6,8.308653000085542
+"half way, 128 of 256; 4096 demands of 1",B 4096,6,12.461340000072596
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 16,6,18.812623000030726
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",R 4096,6,14.025089000028856
+"late, 257 of 256; 4096 demands of 0",P 16,6,8.614659000045322
+"half way, 128 of 256; 4096 demands of 0",P 16,6,9.285804000001008
+"late, 257 of 256; 4096 demands of 0",P 256,6,8.725832999971317
+"late, 257 of 256; 4096 demands of 1",S 16,6,9.958151999967413
+"half way, 128 of 256; 4096 demands of 1",R 4096,6,10.955342999977802
+"half way, 128 of 256; 4096 demands of 0",R 4096,6,8.757471999956579
+"late, 257 of 256; 4096 demands of 0",R 4096,6,9.436054999923726
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",S 16,6,8.61774999998488
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",B 4096,6,13.12978999999359
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 256,6,12.482632000001104
+"half way, 128 of 256; 4096 demands of 0",I 256,6,8.568532000026607
+"late, 257 of 256; 4096 demands of 1",B 4096,6,15.020074999938515
+"late, 257 of 256; 4096 demands of 1",I 16,6,22.132754000040222
+"late, 257 of 256; 4096 demands of 1",I 256,6,15.902196000070035
+"half way, 128 of 256; 4096 demands, one unit in each sixteenth",I 256,6,10.525454000003265
+"late, 257 of 256; 4096 demands of 1",G 256,6,13.35605500003112
+"late, 257 of 256; 4096 demands, one unit in each sixteenth",P 16,6,12.638098000024911

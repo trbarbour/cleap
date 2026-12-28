@@ -124,7 +124,7 @@ def compared(program) -> list[str]:
 
 MANY: Final = 4096
 LISTS: Final[dict[str, list[int]]] = {f"{MANY} demands, one unit in each sixteenth": [int(x % 16 == 15) for x in range(MANY)], f"{MANY} demands of 1": [1] * MANY, f"{MANY} demands of 0": [0] * MANY}
-WAYS: Final = (("P", 16), ("P", 256), ("G", 256), ("I", 16), ("I", 256), ("B", MANY), ("R", MANY))
+WAYS: Final = (("P", 16), ("P", 256), ("G", 256), ("I", 16), ("I", 256), ("B", MANY), ("R", MANY), ("S", 16), ("S", 256))
 
 
 def cases() -> Iterator[tuple[str, str, str, str]]:
@@ -134,15 +134,18 @@ def cases() -> Iterator[tuple[str, str, str, str]]:
         for units_are, units in LISTS.items():
             want = large(ask, units)
             for engine, length in WAYS:
-                yield f"{what}; {units_are}", f"{engine} {length}", text(engine, length, MANY // length // 2, units, ask, ask), want
+                if engine == "S":
+                    yield f"{what}; {units_are}", f"{engine} {length}", text(engine, length, 1, units, ask, ask), large(ask, units[:length])
+                else:
+                    yield f"{what}; {units_are}", f"{engine} {length}", text(engine, length, MANY // length // 2, units, ask, ask), want
 
 
-COUNTED: Final = (("CA30J.Tied", "same'45'code"), ("CA15A.Solve", "store"), ("CA28F.Inspect", "open'45'at"), ("CA28F.Inspect", "bounds'45'in"))
+COUNTED: Final = (("CA32J.Pieces", "fill"), ("CA30J.Tied", "same'45'code"), ("CA15A.Solve", "store"), ("CA28F.Inspect", "open'45'at"), ("CA28F.Inspect", "bounds'45'in"))
 
 
 def counted(program) -> list[str]:
-    lines = ["what one request enters: steps over two codes (CA30J.Tied.same-code), starts of the solver (CA15A.Solve.store), steps to the split that is opened (CA28F.Inspect.open-at), bounds of a piece that are added (its bounds-in).",
-             "Ways, with the length of a piece: P in pieces, G in pieces with a stop half way, I each piece with a code check, B one batch used as it comes, R one batch kept and then used", "target; demands | way | same-code | starts | open-at | bounds-in"]
+    lines = ["what one request enters: demands put into pieces (CA32J.Pieces.fill), steps over two codes (CA30J.Tied.same-code), starts of the solver (CA15A.Solve.store), steps to the split that is opened (CA28F.Inspect.open-at), bounds of a piece that are added (its bounds-in).",
+             "Ways, with the length of a piece: P in pieces, G in pieces with a stop half way, I each piece with a code check, B one batch used as it comes, R one batch kept and then used, S in pieces, stopped after the first one", "target; demands | way | fill | same-code | starts | open-at | bounds-in"]
     for what, way, request, want in cases():
         answer, counts = program.work(request)
         if answer != want:

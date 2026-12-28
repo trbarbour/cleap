@@ -16,24 +16,25 @@ private variable
 ------------------------------------------------------------------------
 -- 1. Pieces of at most n + 1 demands, none of them empty
 
--- With room for r more in the piece that is open: the rest of this piece, and the later ones
+-- With room for r more in the piece that is open: the rest of this piece, and the later ones. The pair behind
+-- is only taken apart where its parts are used. So the first piece is there before the list is read any further.
 fill : {X : Set} (n r : Nat) → List X → List X × List (List X)
 fill n r       []       = [] , []
 fill n zero    (x ∷ xs) = by (fill n n xs)
   where
   by : List _ × List (List _) → List _ × List (List _)
-  by (c , cs) = [] , ((x ∷ c) ∷ cs)
+  by p = [] , ((x ∷ fst p) ∷ snd p)
 fill n (suc r) (x ∷ xs) = by (fill n r xs)
   where
   by : List _ × List (List _) → List _ × List (List _)
-  by (c , cs) = (x ∷ c) , cs
+  by p = (x ∷ fst p) , snd p
 
 in-pieces : {X : Set} → Nat → List X → List (List X)
 in-pieces n []       = []
 in-pieces n (x ∷ xs) = by (fill n n xs)
   where
   by : List _ × List (List _) → List (List _)
-  by (c , cs) = (x ∷ c) ∷ cs
+  by p = (x ∷ fst p) ∷ snd p
 
 ------------------------------------------------------------------------
 -- 2. The demands of each piece, one after the other, on a saved reply

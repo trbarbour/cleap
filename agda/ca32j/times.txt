@@ -1,47 +1,59 @@
-processors 4, load before 1.00
+processors 4, load before 1.09
 milliseconds for one request in a new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
 the order mixed in each round; bytes allocated, and the most live data that a collection saw in a separate run with a nursery of 64 kB (+RTS -A64k). Ways as in recorded.txt
 target; demands | way | time | allocated | live
-half way, 128 of 256; 4096 demands, one unit in each sixteenth | P 16 | 9.84 (9.59 to 11.13) | 10798136 | 733688
-half way, 128 of 256; 4096 demands, one unit in each sixteenth | P 256 | 9.97 (9.43 to 13.73) | 10782672 | 733616
-half way, 128 of 256; 4096 demands, one unit in each sixteenth | G 256 | 10.17 (9.96 to 10.37) | 11701136 | 733616
-half way, 128 of 256; 4096 demands, one unit in each sixteenth | I 16 | 17.40 (16.68 to 18.52) | 10814280 | 779168
-half way, 128 of 256; 4096 demands, one unit in each sixteenth | I 256 | 10.63 (10.29 to 11.13) | 10783456 | 807024
-half way, 128 of 256; 4096 demands, one unit in each sixteenth | B 4096 | 10.34 (9.78 to 14.87) | 10552136 | 733640
-half way, 128 of 256; 4096 demands, one unit in each sixteenth | R 4096 | 10.46 (9.80 to 10.77) | 10877560 | 749032
-half way, 128 of 256; 4096 demands of 1 | P 16 | 10.22 (9.70 to 10.55) | 11476048 | 733688
-half way, 128 of 256; 4096 demands of 1 | P 256 | 10.16 (9.68 to 10.75) | 11460584 | 733616
-half way, 128 of 256; 4096 demands of 1 | G 256 | 10.48 (10.00 to 10.79) | 12379048 | 733616
-half way, 128 of 256; 4096 demands of 1 | I 16 | 17.93 (17.48 to 19.66) | 11787104 | 973584
-half way, 128 of 256; 4096 demands of 1 | I 256 | 11.06 (10.61 to 12.30) | 11756280 | 998464
-half way, 128 of 256; 4096 demands of 1 | B 4096 | 10.32 (10.09 to 11.39) | 11524960 | 994784
-half way, 128 of 256; 4096 demands of 1 | R 4096 | 10.65 (10.31 to 12.35) | 11557632 | 906432
-half way, 128 of 256; 4096 demands of 0 | P 16 | 8.36 (8.23 to 8.56) | 8060232 | 733688
-half way, 128 of 256; 4096 demands of 0 | P 256 | 8.35 (7.78 to 8.77) | 8044768 | 733616
-half way, 128 of 256; 4096 demands of 0 | G 256 | 8.64 (8.19 to 9.30) | 8963232 | 733616
-half way, 128 of 256; 4096 demands of 0 | I 16 | 15.22 (15.09 to 15.76) | 8076376 | 783488
-half way, 128 of 256; 4096 demands of 0 | I 256 | 8.88 (8.43 to 12.88) | 8045552 | 807024
-half way, 128 of 256; 4096 demands of 0 | B 4096 | 8.46 (8.19 to 13.85) | 7814232 | 733640
-half way, 128 of 256; 4096 demands of 0 | R 4096 | 8.45 (8.02 to 8.74) | 8076456 | 734264
-late, 257 of 256; 4096 demands, one unit in each sixteenth | P 16 | 12.84 (12.05 to 13.15) | 17696480 | 733688
-late, 257 of 256; 4096 demands, one unit in each sixteenth | P 256 | 12.43 (12.34 to 12.79) | 17681016 | 733616
-late, 257 of 256; 4096 demands, one unit in each sixteenth | G 256 | 12.86 (12.35 to 13.21) | 18599480 | 733616
-late, 257 of 256; 4096 demands, one unit in each sixteenth | I 16 | 20.98 (20.71 to 37.14) | 17712624 | 830480
-late, 257 of 256; 4096 demands, one unit in each sixteenth | I 256 | 13.99 (13.54 to 15.42) | 17681800 | 864248
-late, 257 of 256; 4096 demands, one unit in each sixteenth | B 4096 | 13.32 (13.05 to 14.35) | 17450480 | 841064
-late, 257 of 256; 4096 demands, one unit in each sixteenth | R 4096 | 13.90 (13.50 to 14.77) | 17775904 | 1009512
-late, 257 of 256; 4096 demands of 1 | P 16 | 13.07 (12.67 to 13.33) | 18375296 | 733688
-late, 257 of 256; 4096 demands of 1 | P 256 | 13.44 (13.05 to 14.67) | 18359832 | 733616
-late, 257 of 256; 4096 demands of 1 | G 256 | 13.75 (12.95 to 14.19) | 19278296 | 733616
-late, 257 of 256; 4096 demands of 1 | I 16 | 23.10 (22.17 to 24.00) | 38019472 | 1547464
-late, 257 of 256; 4096 demands of 1 | I 256 | 16.48 (15.86 to 17.17) | 37988648 | 1409432
-late, 257 of 256; 4096 demands of 1 | B 4096 | 15.59 (14.88 to 15.77) | 37757328 | 1537256
-late, 257 of 256; 4096 demands of 1 | R 4096 | 14.46 (14.24 to 15.43) | 18456880 | 1367640
-late, 257 of 256; 4096 demands of 0 | P 16 | 8.51 (8.13 to 8.68) | 8060264 | 733688
-late, 257 of 256; 4096 demands of 0 | P 256 | 8.29 (7.96 to 8.59) | 8044800 | 733616
-late, 257 of 256; 4096 demands of 0 | G 256 | 8.73 (8.28 to 9.42) | 8963264 | 733616
-late, 257 of 256; 4096 demands of 0 | I 16 | 15.33 (15.13 to 16.01) | 8076408 | 783440
-late, 257 of 256; 4096 demands of 0 | I 256 | 9.12 (8.53 to 9.47) | 8045584 | 806928
-late, 257 of 256; 4096 demands of 0 | B 4096 | 8.36 (8.09 to 8.89) | 7814264 | 733640
-late, 257 of 256; 4096 demands of 0 | R 4096 | 8.28 (8.11 to 8.57) | 8076488 | 734272
-nothing | - | 3.99 (3.72 to 4.35) | 72520 | 53576
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | P 16 | 9.74 (9.25 to 10.66) | 11156536 | 733688
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | P 256 | 9.48 (9.20 to 10.06) | 11142992 | 733616
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | G 256 | 9.93 (9.68 to 10.35) | 12454752 | 733616
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | I 16 | 16.67 (15.97 to 18.81) | 11172680 | 818480
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | I 256 | 10.15 (9.58 to 11.22) | 11143776 | 826656
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | B 4096 | 9.38 (8.57 to 10.50) | 10552136 | 733640
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | R 4096 | 9.83 (9.44 to 10.54) | 10877560 | 749032
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | S 16 | 7.78 (7.18 to 8.62) | 6679624 | 733592
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | S 256 | 7.61 (7.07 to 8.31) | 6887184 | 733616
+half way, 128 of 256; 4096 demands of 1 | P 16 | 10.19 (9.31 to 10.76) | 11834448 | 733688
+half way, 128 of 256; 4096 demands of 1 | P 256 | 9.50 (8.79 to 10.39) | 11820904 | 733616
+half way, 128 of 256; 4096 demands of 1 | G 256 | 9.87 (9.54 to 11.00) | 13132664 | 733616
+half way, 128 of 256; 4096 demands of 1 | I 16 | 17.51 (16.68 to 18.03) | 12145504 | 1012496
+half way, 128 of 256; 4096 demands of 1 | I 256 | 10.18 (9.96 to 11.27) | 12116600 | 1001536
+half way, 128 of 256; 4096 demands of 1 | B 4096 | 10.16 (9.75 to 12.46) | 11524960 | 994784
+half way, 128 of 256; 4096 demands of 1 | R 4096 | 9.95 (9.49 to 10.96) | 11557632 | 906432
+half way, 128 of 256; 4096 demands of 1 | S 16 | 7.74 (7.06 to 8.68) | 6769496 | 733592
+half way, 128 of 256; 4096 demands of 1 | S 256 | 9.24 (8.71 to 9.78) | 9468600 | 733616
+half way, 128 of 256; 4096 demands of 0 | P 16 | 7.97 (7.36 to 9.29) | 8418632 | 733688
+half way, 128 of 256; 4096 demands of 0 | P 256 | 8.37 (7.64 to 9.04) | 8405088 | 733616
+half way, 128 of 256; 4096 demands of 0 | G 256 | 8.97 (8.04 to 9.60) | 9716848 | 733616
+half way, 128 of 256; 4096 demands of 0 | I 16 | 15.26 (14.68 to 16.38) | 8434776 | 817192
+half way, 128 of 256; 4096 demands of 0 | I 256 | 8.77 (7.96 to 8.91) | 8405872 | 826656
+half way, 128 of 256; 4096 demands of 0 | B 4096 | 7.90 (7.45 to 8.70) | 7814232 | 733640
+half way, 128 of 256; 4096 demands of 0 | R 4096 | 8.35 (7.26 to 8.76) | 8076456 | 734264
+half way, 128 of 256; 4096 demands of 0 | S 16 | 7.88 (7.05 to 8.51) | 6674800 | 733592
+half way, 128 of 256; 4096 demands of 0 | S 256 | 7.66 (7.32 to 8.97) | 6790472 | 733616
+late, 257 of 256; 4096 demands, one unit in each sixteenth | P 16 | 12.57 (11.59 to 13.47) | 18054880 | 733688
+late, 257 of 256; 4096 demands, one unit in each sixteenth | P 256 | 12.02 (11.29 to 13.81) | 18041336 | 733616
+late, 257 of 256; 4096 demands, one unit in each sixteenth | G 256 | 12.24 (11.47 to 18.86) | 19353096 | 733616
+late, 257 of 256; 4096 demands, one unit in each sixteenth | I 16 | 20.40 (18.73 to 21.98) | 18071024 | 925944
+late, 257 of 256; 4096 demands, one unit in each sixteenth | I 256 | 14.07 (12.92 to 14.51) | 18042120 | 962048
+late, 257 of 256; 4096 demands, one unit in each sixteenth | B 4096 | 13.13 (11.82 to 15.04) | 17450480 | 841064
+late, 257 of 256; 4096 demands, one unit in each sixteenth | R 4096 | 13.31 (12.18 to 14.55) | 17775904 | 997752
+late, 257 of 256; 4096 demands, one unit in each sixteenth | S 16 | 7.77 (7.04 to 8.40) | 6679656 | 733592
+late, 257 of 256; 4096 demands, one unit in each sixteenth | S 256 | 7.76 (7.39 to 8.31) | 6887216 | 733616
+late, 257 of 256; 4096 demands of 1 | P 16 | 11.98 (11.34 to 13.22) | 18733696 | 733688
+late, 257 of 256; 4096 demands of 1 | P 256 | 13.12 (12.32 to 14.33) | 18720152 | 733616
+late, 257 of 256; 4096 demands of 1 | G 256 | 13.36 (12.94 to 13.83) | 20031912 | 733616
+late, 257 of 256; 4096 demands of 1 | I 16 | 22.09 (21.03 to 22.50) | 38377872 | 1111384
+late, 257 of 256; 4096 demands of 1 | I 256 | 15.90 (14.81 to 19.17) | 38348968 | 1129336
+late, 257 of 256; 4096 demands of 1 | B 4096 | 14.56 (14.16 to 15.06) | 37757328 | 1537256
+late, 257 of 256; 4096 demands of 1 | R 4096 | 14.76 (13.08 to 15.28) | 18456880 | 1379400
+late, 257 of 256; 4096 demands of 1 | S 16 | 7.84 (7.06 to 9.96) | 6769528 | 733592
+late, 257 of 256; 4096 demands of 1 | S 256 | 11.86 (11.53 to 12.84) | 16367120 | 974048
+late, 257 of 256; 4096 demands of 0 | P 16 | 7.88 (7.62 to 8.61) | 8418664 | 733688
+late, 257 of 256; 4096 demands of 0 | P 256 | 8.22 (7.62 to 8.73) | 8405120 | 733616
+late, 257 of 256; 4096 demands of 0 | G 256 | 8.76 (8.08 to 9.30) | 9716880 | 733616
+late, 257 of 256; 4096 demands of 0 | I 16 | 15.19 (14.86 to 16.41) | 8434808 | 818392
+late, 257 of 256; 4096 demands of 0 | I 256 | 8.83 (8.05 to 11.63) | 8405904 | 826656
+late, 257 of 256; 4096 demands of 0 | B 4096 | 7.97 (7.51 to 9.36) | 7814264 | 733640
+late, 257 of 256; 4096 demands of 0 | R 4096 | 8.01 (7.75 to 9.44) | 8076488 | 734272
+late, 257 of 256; 4096 demands of 0 | S 16 | 7.59 (6.98 to 8.49) | 6674832 | 733592
+late, 257 of 256; 4096 demands of 0 | S 256 | 7.67 (7.11 to 8.42) | 6790504 | 733616
+nothing | - | 3.99 (3.42 to 4.65) | 72520 | 53576
