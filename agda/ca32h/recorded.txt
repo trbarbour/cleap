@@ -1,0 +1,120 @@
+compared: 5760 queries: all together, and in chunks of 1, 2, 3, 9 numbers, with 0, 1, 2, 9 levels in both ways
+queries: 5760
+  with a first decision: 4320
+  without a number: 483
+  with a number twice in a row: 3961
+  with a miss between two rows: 1705
+  with a cut search: 1067
+numbers: 33838
+largest tree with 0 levels, where numbers part: 0 levels with both halves, 6 passed, 6 blocks in its lists
+largest tree with 1 levels, where numbers part: 1 levels with both halves, 10 passed, 16 blocks in its lists
+largest tree with 2 levels, where numbers part: 3 levels with both halves, 12 passed, 32 blocks in its lists
+largest tree with 9 levels, where numbers part: 7 levels with both halves, 12 passed, 43 blocks in its lists
+noticed, in chunks of 2 with 2 levels: a tree of the search without its first decisions, in 1774 queries
+refused: 15 malformed requests
+what one request does: labels looked through for the halves of the blocks (going), labels put aside for the root (aside), rows made (row);
+and what a tree between two chunks has at most: levels with both halves, levels passed, blocks in its lists
+Engines: b all together, k in chunks of one number more with what GHC keeps, i with one index and no level,
+t with the first levels kept, as many as the last number says, u with levels kept where the numbers part
+request | engine | going | aside | rows | both halves | passed | blocks
+512 blocks, splits on the last keys, 255 neighbours and row 0 | b | 118113 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | k 15 | 1443762 | 524288 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | i 15 | 1443762 | 524288 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 15 0 | 1443762 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 15 1 | 1428372 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 15 2 | 1405287 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 15 4 | 1359117 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 0 | 1451970 | 32768 | 16384 | 0 | 0 | 512
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 1 | 320295 | 32768 | 16384 | 1 | 112 | 1152
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 2 | 146889 | 32768 | 16384 | 3 | 112 | 1920
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 4 | 132527 | 32768 | 16384 | 15 | 123 | 2424
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 15 64 | 122740 | 32768 | 16384 | 126 | 122 | 3270
+512 blocks, splits on the last keys, 255 neighbours and row 0 | i 0 | 11202377 | 8388608 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | t 0 4 | 10421591 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 255 neighbours and row 0 | u 0 4 | 339786 | 32768 | 16384 | 14 | 117 | 2424
+512 blocks, splits on the last keys, 256 far apart | b | 6569941 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | k 15 | 7232224 | 524288 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | i 15 | 7232224 | 524288 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | t 15 0 | 7232224 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | t 15 1 | 7216834 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | t 15 2 | 7193749 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | t 15 4 | 7106539 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | u 15 0 | 7240432 | 32768 | 16384 | 0 | 0 | 512
+512 blocks, splits on the last keys, 256 far apart | u 15 1 | 7210165 | 32768 | 16384 | 1 | 2 | 1536
+512 blocks, splits on the last keys, 256 far apart | u 15 2 | 7195801 | 32768 | 16384 | 3 | 5 | 3584
+512 blocks, splits on the last keys, 256 far apart | u 15 4 | 7084993 | 32768 | 16384 | 15 | 13 | 15872
+512 blocks, splits on the last keys, 256 far apart | u 15 64 | 6766933 | 32768 | 16384 | 128 | 15 | 131584
+512 blocks, splits on the last keys, 256 far apart | i 0 | 8079700 | 8388608 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | t 0 4 | 7300453 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, 256 far apart | u 0 4 | 7154761 | 32768 | 16384 | 15 | 7 | 15872
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | b | 90406 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | k 15 | 1396640 | 524288 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | i 15 | 1396640 | 524288 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 15 0 | 1396640 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 15 1 | 1381250 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 15 2 | 1358165 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 15 4 | 1311995 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 0 | 1404848 | 32768 | 16384 | 0 | 0 | 512
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 1 | 559663 | 32768 | 16384 | 1 | 120 | 768
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 2 | 326895 | 32768 | 16384 | 3 | 120 | 1024
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 4 | 326234 | 32768 | 16384 | 15 | 120 | 1536
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 15 64 | 325929 | 32768 | 16384 | 255 | 120 | 2560
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | i 0 | 11230336 | 8388608 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | t 0 4 | 10448011 | 32768 | 16384 | - | - | -
+512 blocks, splits on the last keys, the first 128 and the last 128 in turn | u 0 4 | 11034883 | 32768 | 16384 | 1 | 0 | 1536
+512 blocks, splits on the first keys, 255 neighbours and row 0 | b | 4129 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | k 15 | 49543 | 524288 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | i 15 | 49543 | 524288 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 15 0 | 49543 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 15 1 | 34153 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 15 2 | 22588 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 15 4 | 13858 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 0 | 57751 | 32768 | 16384 | 0 | 0 | 512
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 1 | 11031 | 32768 | 16384 | 1 | 112 | 769
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 2 | 7313 | 32768 | 16384 | 3 | 113 | 900
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 4 | 6927 | 32768 | 16384 | 15 | 125 | 918
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 15 64 | 5693 | 32768 | 16384 | 132 | 130 | 1158
+512 blocks, splits on the first keys, 255 neighbours and row 0 | i 0 | 437406 | 8388608 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | t 0 4 | 70254 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 255 neighbours and row 0 | u 0 4 | 16640 | 32768 | 16384 | 13 | 116 | 1024
+512 blocks, splits on the first keys, 256 far apart | b | 38689 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | k 15 | 111644 | 524288 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | i 15 | 111644 | 524288 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | t 15 0 | 111644 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | t 15 1 | 96254 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | t 15 2 | 80834 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | t 15 4 | 54168 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | u 15 0 | 119852 | 32768 | 16384 | 0 | 0 | 512
+512 blocks, splits on the first keys, 256 far apart | u 15 1 | 104478 | 32768 | 16384 | 1 | 0 | 1024
+512 blocks, splits on the first keys, 256 far apart | u 15 2 | 89154 | 32768 | 16384 | 3 | 1 | 1536
+512 blocks, splits on the first keys, 256 far apart | u 15 4 | 59560 | 32768 | 16384 | 15 | 10 | 2544
+512 blocks, splits on the first keys, 256 far apart | u 15 64 | 44398 | 32768 | 16384 | 131 | 13 | 4016
+512 blocks, splits on the first keys, 256 far apart | i 0 | 424739 | 8388608 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | t 0 4 | 58689 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, 256 far apart | u 0 4 | 72737 | 32768 | 16384 | 15 | 6 | 2560
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | b | 3756 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | k 15 | 47040 | 524288 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | i 15 | 47040 | 524288 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 15 0 | 47040 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 15 1 | 31650 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 15 2 | 20085 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 15 4 | 11355 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 0 | 55248 | 32768 | 16384 | 0 | 0 | 512
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 1 | 21998 | 32768 | 16384 | 1 | 120 | 514
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 2 | 12966 | 32768 | 16384 | 3 | 120 | 518
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 4 | 13020 | 32768 | 16384 | 15 | 120 | 542
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 15 64 | 12890 | 32768 | 16384 | 255 | 120 | 1022
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | i 0 | 438016 | 8388608 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | t 0 4 | 70219 | 32768 | 16384 | - | - | -
+512 blocks, splits on the first keys, the first 128 and the last 128 in turn | u 0 4 | 242563 | 32768 | 16384 | 1 | 0 | 1024
+32 blocks, splits on the last keys, 2048 far apart | b | 3462901 | 2048 | 131072 | - | - | -
+32 blocks, splits on the last keys, 2048 far apart | k 15 | 4092937 | 262144 | 131072 | - | - | -
+32 blocks, splits on the last keys, 2048 far apart | i 15 | 4092937 | 262144 | 131072 | - | - | -
+32 blocks, splits on the last keys, 2048 far apart | t 15 0 | 4092937 | 2048 | 131072 | - | - | -
+32 blocks, splits on the last keys, 2048 far apart | t 15 1 | 4084555 | 2048 | 131072 | - | - | -
+32 blocks, splits on the last keys, 2048 far apart | t 15 2 | 4071982 | 2048 | 131072 | - | - | -
+32 blocks, splits on the last keys, 2048 far apart | t 15 4 | 4024000 | 2048 | 131072 | - | - | -
+32 blocks, splits on the last keys, 2048 far apart | u 15 0 | 4097161 | 2048 | 131072 | 0 | 0 | 32
+32 blocks, splits on the last keys, 2048 far apart | u 15 1 | 4080430 | 2048 | 131072 | 1 | 2 | 96
+32 blocks, splits on the last keys, 2048 far apart | u 15 2 | 4072048 | 2048 | 131072 | 3 | 4 | 224
+32 blocks, splits on the last keys, 2048 far apart | u 15 4 | 4008721 | 2048 | 131072 | 15 | 23 | 992
