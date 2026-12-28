@@ -1,0 +1,13 @@
+# Step CA30J. ../gate.py explains the kinds.
+driver	ca30j/Main.agda	--cubical-compatible	CA30J.Program as a program; what ca30j/run.py compares, counts and times
+library	ca30j/ca30j.agda-lib	name: cleap-agda-ca30j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA30J/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA30J/Tied.agda	--safe --cubical-compatible
+support-root	clients/CA30J/Program.agda	--safe --cubical-compatible	reads two questions and prints the reply to a demand from a ticket, or that it belongs to another question; what ca30j/run.py compares, counts and times when compiled
+refused	test/refused/CA30J/EqualBounds.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30J/OtherDecisions.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30J/OtherFuel.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30J/OtherOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30J/OtherPlan.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30J/OtherTarget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

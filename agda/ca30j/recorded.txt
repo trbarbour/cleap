@@ -1,0 +1,48 @@
+compared: 4257 demands of 0 to 7 units after an earlier one: from a ticket, in one demand, one unit at a time from a ticket and without one: verdict or bounds, units left, status, counted blocks, closed splits
+what differs between the two questions | pairs | refused | at equal bounds | then a wrong reply, if equal bounds were enough | and a wrong verdict or other bounds
+nothing | 696 | 0 | 696 | 0 | 0
+the plan | 699 | 699 | 357 | 30 | 22
+the decisions | 697 | 697 | 411 | 22 | 4
+the fuel | 701 | 701 | 602 | 51 | 13
+the target | 700 | 700 | 690 | 0 | 0
+the order | 764 | 764 | 742 | 34 | 10
+refused: 6 malformed requests
+what one request enters: steps over two codes (CA30J.Tied.same-code), starts of the solver (CA15A.Solve.store), steps to the split that is opened (CA28F.Inspect.open-at),
+bounds of a piece that are added (its bounds-in), steps over the pieces for their rows (its widths), numbers of rows (CA18D.Word.need). o: one demand. p: a ticket and one
+more demand. e: a ticket, and each unit in a demand of its own. u: as e, by CA29J without a ticket. b: all units first, and the verdict afterwards
+plan; target; engine | reply | same-code | starts | open-at | bounds-in | widths | need
+a full plan, 255 splits; early, 1 row; o | yes 247 cut 2 7 | 0 | 2 | 8 | 45 | 18 | 17
+a full plan, 255 splits; early, 1 row; p | yes 247 cut 2 7 | 2317 | 2 | 8 | 54 | 18 | 17
+a full plan, 255 splits; early, 1 row; e | yes 247 cut 2 7 | 590835 | 2 | 8 | 2304 | 18 | 17
+a full plan, 255 splits; early, 1 row; u | yes 247 cut 2 7 | 0 | 2 | 8 | 2304 | 18 | 17
+a full plan, 255 splits; early, 1 row; b | yes 0 cut 256 0 | 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan, 255 splits; half way, 128 of 256; o | yes 127 cut 128 1 | 0 | 128 | 7808 | 8385 | 7938 | 257
+a full plan, 255 splits; half way, 128 of 256; p | yes 127 cut 128 1 | 2317 | 128 | 7808 | 8513 | 7938 | 257
+a full plan, 255 splits; half way, 128 of 256; e | yes 127 cut 128 1 | 590835 | 128 | 7808 | 33024 | 7938 | 257
+a full plan, 255 splits; half way, 128 of 256; u | yes 127 cut 128 1 | 0 | 128 | 7808 | 33024 | 7938 | 257
+a full plan, 255 splits; half way, 128 of 256; b | yes 0 cut 256 0 | 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan, 255 splits; late, 256 of 256; o | yes 0 cut 256 0 | 0 | 256 | 31871 | 32896 | 32128 | 511
+a full plan, 255 splits; late, 256 of 256; p | yes 0 cut 256 0 | 2317 | 256 | 31871 | 33024 | 32128 | 511
+a full plan, 255 splits; late, 256 of 256; e | yes 0 cut 256 0 | 590835 | 256 | 31871 | 65536 | 32128 | 511
+a full plan, 255 splits; late, 256 of 256; u | yes 0 cut 256 0 | 0 | 256 | 31871 | 65536 | 32128 | 511
+a full plan, 255 splits; late, 256 of 256; b | yes 0 cut 256 0 | 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan, 255 splits; late, 257 of 256; o | no 0 cut 256 0 | 0 | 256 | 31871 | 32896 | 32128 | 511
+a full plan, 255 splits; late, 257 of 256; p | no 0 cut 256 0 | 2317 | 256 | 31871 | 33024 | 32128 | 511
+a full plan, 255 splits; late, 257 of 256; e | no 0 cut 256 0 | 590835 | 256 | 31871 | 65536 | 32128 | 511
+a full plan, 255 splits; late, 257 of 256; u | no 0 cut 256 0 | 0 | 256 | 31871 | 65536 | 32128 | 511
+a full plan, 255 splits; late, 257 of 256; b | no 0 cut 256 0 | 0 | 256 | 31871 | 256 | 32128 | 256
+a full plan, 255 splits; early, all 512 rows; o | no 247 cut 2 7 | 0 | 2 | 8 | 45 | 18 | 17
+a full plan, 255 splits; early, all 512 rows; p | no 247 cut 2 7 | 2317 | 2 | 8 | 54 | 18 | 17
+a full plan, 255 splits; early, all 512 rows; e | no 247 cut 2 7 | 590835 | 2 | 8 | 2304 | 18 | 17
+a full plan, 255 splits; early, all 512 rows; u | no 247 cut 2 7 | 0 | 2 | 8 | 2304 | 18 | 17
+a full plan, 255 splits; early, all 512 rows; b | no 0 cut 256 0 | 0 | 256 | 31871 | 256 | 32128 | 256
+a deep plan, 64 splits; early, a quarter of the rows; o | yes 63 cut 1 1 | 0 | 1 | 1 | 3 | 4 | 2
+a deep plan, 64 splits; early, a quarter of the rows; p | yes 63 cut 1 1 | 650 | 1 | 1 | 5 | 4 | 2
+a deep plan, 64 splits; early, a quarter of the rows; e | yes 63 cut 1 1 | 41600 | 1 | 1 | 130 | 4 | 2
+a deep plan, 64 splits; early, a quarter of the rows; u | yes 63 cut 1 1 | 0 | 1 | 1 | 130 | 4 | 2
+a deep plan, 64 splits; early, a quarter of the rows; b | yes 0 cut 65 0 | 0 | 65 | 64 | 65 | 130 | 65
+a deep plan, 64 splits; late, one more than win; o | no 0 cut 65 0 | 0 | 65 | 64 | 2145 | 130 | 129
+a deep plan, 64 splits; late, one more than win; p | no 0 cut 65 0 | 650 | 65 | 64 | 2178 | 130 | 129
+a deep plan, 64 splits; late, one more than win; e | no 0 cut 65 0 | 41600 | 65 | 64 | 4225 | 130 | 129
+a deep plan, 64 splits; late, one more than win; u | no 0 cut 65 0 | 0 | 65 | 64 | 4225 | 130 | 129
+a deep plan, 64 splits; late, one more than win; b | no 0 cut 65 0 | 0 | 65 | 64 | 65 | 130 | 65
