@@ -12,7 +12,7 @@
 4. **The room is enough now and gone at about 3,000 files** (section 3). At 2,900 files about 3% of the runs would have a job at the limit (0% to 14%), at 3,100 about 14% (2% to 55%).
 5. **The longest Agda job of all was not a study job.** One share of `agda-roots` took 1,485 seconds. Its limit is 1,800 too. In 16 of the 63 runs a share of `agda-roots` decided when the run ended.
 
-**I recommend no change now, and a decision before the study passes about 2,800 files.** At the pace of that evening those are 11 hours of work away. The natural step is a seventh study job. By the same estimate it moves the point where runs start to be stopped by about 300 files. A higher limit or other work for `agda-roots` are the alternatives. The choice is Tim's, and this step changes no workflow.
+**I recommend no change now, and a decision before the study passes about 2,800 files.** At the pace of that evening those are 11 hours of work away. The natural step is a seventh study job. By the same estimate it moves the point where runs start to be stopped by about 300 files. The coordinator has asked for it as a change of its own. A higher limit would be Tim's to choose. This step changes no workflow.
 
 ## 2. The four times apart
 
