@@ -1,0 +1,393 @@
+case,engine,round,milliseconds
+"8 blocks of 32 names in a chain, pages of 1",z,0,65.68791499989857
+"32 decisions, one block of 8 names, pages of 1",z,0,22.499672000094506
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",l,0,33.043997000049785
+"32 decisions, one block of 8 names, pages of 16",r,0,14.201207000041904
+"one block of 2 names, pages of 1",s,0,3.8084259999777714
+"32 decisions, one block of 2 names, pages of 1",r,0,6.302461999894149
+"33 blocks of 2 names in a chain, pages of 1",s,0,82.63786800011985
+"33 blocks of 2 names in a chain, pages of 1",r,0,71.9689400000334
+"32 decisions, one block of 8 names, pages of 16",k,0,9.683580000000802
+"32 decisions, one block of 2 names, pages of 1",z,0,5.856377999862161
+"33 blocks of 2 names in a chain, pages of 1",k,0,10.663478999958897
+"32 decisions, one block of 8 names, pages of 1",s,0,136.49449500007904
+"33 blocks of 2 names in a chain, pages of 16",s,0,17.389871999967
+"one block of 8 names, pages of 16",l,0,8.206938000057562
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",z,0,10.651524000195423
+"one block of 8 names, pages of 1",l,0,7.0725180000863475
+"32 decisions, one block of 2 names, pages of 1",l,0,6.609176999972988
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",k,0,8.293730999866966
+"one block of 8 names, pages of 1",r,0,33.730316999935894
+"8 blocks of 32 names in a chain, pages of 1",k,0,31.428805000132343
+"33 blocks of 2 names in a chain, pages of 1",z,0,57.157958000061626
+"one block of 8 names, pages of 1",z,0,20.054123000136315
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",r,0,11.801523000031011
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",l,0,32.35475500014218
+"one block of 2 names, pages of 1",z,0,3.3743330000106653
+"32 decisions, one block of 8 names, pages of 16",l,0,12.125528000069608
+"32 decisions, one block of 8 names, pages of 16",s,0,18.41348600009951
+"32 decisions, one block of 8 names, pages of 1",r,0,82.99759199985601
+"one block of 8 names, pages of 16",k,0,7.9607900001974485
+"32 decisions, one block of 2 names, pages of 1",k,0,5.56434200007061
+"32 decisions, one block of 2 names, pages of 1",s,0,7.2534390001237625
+"one block of 2 names, pages of 1",l,0,3.3883780001815467
+"one block of 8 names, pages of 16",r,0,8.363446999965163
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",s,0,84.42411299984087
+"32 decisions, one block of 8 names, pages of 16",z,0,11.115731000018059
+"33 blocks of 2 names in a chain, pages of 1",l,0,64.49906699981511
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",r,0,57.35731599997962
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",s,0,15.012484999942899
+"8 blocks of 32 names in a chain, pages of 1",s,0,45.49976799989963
+"one block of 8 names, pages of 16",z,0,8.91872100010005
+"33 blocks of 2 names in a chain, pages of 16",l,0,63.41192099989712
+"one block of 2 names, pages of 1",k,0,3.464296999936778
+"one block of 8 names, pages of 16",s,0,10.517144000004919
+"33 blocks of 2 names in a chain, pages of 16",z,0,15.670878000037192
+"33 blocks of 2 names in a chain, pages of 16",r,0,15.557526000065991
+"one block of 2 names, pages of 1",r,0,3.3692330000576476
+"32 decisions, one block of 8 names, pages of 1",k,0,8.553497000093557
+"32 decisions, one block of 8 names, pages of 1",l,0,12.038651000011669
+"one block of 8 names, pages of 1",s,0,53.84033900008944
+"33 blocks of 2 names in a chain, pages of 16",k,0,11.387736000187942
+"8 blocks of 32 names in a chain, pages of 1",r,0,43.98655499994675
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",k,0,9.235680999836404
+"one block of 8 names, pages of 1",k,0,7.243767000090884
+nothing,-,0,3.2216560000506433
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",z,0,34.45736000003308
+"8 blocks of 32 names in a chain, pages of 1",l,0,98.12749700017775
+"one block of 8 names, pages of 1",l,1,8.420591000003697
+"33 blocks of 2 names in a chain, pages of 16",r,1,15.340588999833926
+"8 blocks of 32 names in a chain, pages of 1",r,1,43.35563499989803
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",l,1,33.635685000035664
+"one block of 2 names, pages of 1",z,1,3.5226969998802815
+"32 decisions, one block of 2 names, pages of 1",r,1,7.11926000008134
+"one block of 8 names, pages of 1",s,1,54.544771000109904
+"33 blocks of 2 names in a chain, pages of 1",r,1,73.57803300010346
+"32 decisions, one block of 8 names, pages of 16",l,1,13.89157499988869
+"33 blocks of 2 names in a chain, pages of 1",k,1,11.875786000018707
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",r,1,56.196707000026436
+"32 decisions, one block of 8 names, pages of 1",z,1,23.187619000054838
+"one block of 8 names, pages of 16",l,1,8.089189000202168
+"one block of 8 names, pages of 1",r,1,33.411065000109375
+"8 blocks of 32 names in a chain, pages of 1",s,1,43.898882999883426
+"one block of 2 names, pages of 1",r,1,3.592796000020826
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",z,1,34.27060800004256
+"32 decisions, one block of 8 names, pages of 16",s,1,18.718301000035353
+"one block of 2 names, pages of 1",k,1,3.6170009998386377
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",s,1,14.692716000126893
+"32 decisions, one block of 2 names, pages of 1",s,1,7.348629000034634
+"one block of 8 names, pages of 16",z,1,8.484427999974287
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",s,1,85.97630700000991
+"32 decisions, one block of 8 names, pages of 1",k,1,9.977678000041124
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",k,1,9.631314999978713
+"33 blocks of 2 names in a chain, pages of 16",s,1,17.29899099996146
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",r,1,12.242784999898504
+"33 blocks of 2 names in a chain, pages of 1",s,1,81.00402800005213
+"33 blocks of 2 names in a chain, pages of 16",k,1,11.902567000106501
+"32 decisions, one block of 8 names, pages of 16",z,1,10.717317999933584
+"one block of 8 names, pages of 16",s,1,10.33450099998845
+"32 decisions, one block of 8 names, pages of 1",r,1,82.82986400013215
+"33 blocks of 2 names in a chain, pages of 1",l,1,64.96362699999736
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",l,1,33.090379999975994
+"32 decisions, one block of 8 names, pages of 16",r,1,14.481363999948371
+"8 blocks of 32 names in a chain, pages of 1",k,1,31.301759000143647
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",z,1,11.350618000051327
+"33 blocks of 2 names in a chain, pages of 1",z,1,57.46651899994504
+"32 decisions, one block of 2 names, pages of 1",k,1,6.322022999938781
+"32 decisions, one block of 2 names, pages of 1",z,1,6.6148229998361785
+"one block of 8 names, pages of 16",r,1,8.623274000001402
+"one block of 2 names, pages of 1",l,1,3.4203449999949953
+"one block of 8 names, pages of 16",k,1,7.388090999938868
+"32 decisions, one block of 2 names, pages of 1",l,1,6.51545900018391
+"8 blocks of 32 names in a chain, pages of 1",z,1,67.21354499995869
+"8 blocks of 32 names in a chain, pages of 1",l,1,98.45264399996267
+"33 blocks of 2 names in a chain, pages of 16",z,1,15.779401000145299
+"32 decisions, one block of 8 names, pages of 1",l,1,13.138842999978806
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",k,1,9.759435999967536
+"33 blocks of 2 names in a chain, pages of 16",l,1,63.47871799994209
+"one block of 8 names, pages of 1",k,1,7.8999450001902005
+"one block of 2 names, pages of 1",s,1,3.8406119999763177
+"one block of 8 names, pages of 1",z,1,19.476729999951203
+"32 decisions, one block of 8 names, pages of 1",s,1,137.44431499981147
+nothing,-,1,3.266624999923806
+"32 decisions, one block of 8 names, pages of 16",k,1,9.115192000081151
+nothing,-,2,2.936687999863352
+"8 blocks of 32 names in a chain, pages of 1",z,2,63.96902300002694
+"one block of 2 names, pages of 1",l,2,3.5021279998090904
+"one block of 8 names, pages of 1",k,2,6.85160300008647
+"8 blocks of 32 names in a chain, pages of 1",s,2,44.308082000043214
+"32 decisions, one block of 8 names, pages of 1",l,2,12.306946000080643
+"one block of 8 names, pages of 16",k,2,7.790053999997326
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",s,2,13.85889500011217
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",s,2,83.73387800020282
+"32 decisions, one block of 2 names, pages of 1",z,2,6.742052999925363
+"32 decisions, one block of 2 names, pages of 1",r,2,6.679914999949688
+"33 blocks of 2 names in a chain, pages of 16",l,2,64.54228600000533
+"one block of 8 names, pages of 16",l,2,8.038472999942314
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",z,2,34.2493129999184
+"one block of 2 names, pages of 1",s,2,3.9495409998835385
+"33 blocks of 2 names in a chain, pages of 16",s,2,16.33189900007892
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",z,2,10.97642999980053
+"32 decisions, one block of 8 names, pages of 16",s,2,18.084498999996867
+"32 decisions, one block of 8 names, pages of 16",k,2,8.505377000119552
+"33 blocks of 2 names in a chain, pages of 1",s,2,79.86096599984194
+"8 blocks of 32 names in a chain, pages of 1",k,2,33.64589100010562
+"33 blocks of 2 names in a chain, pages of 1",z,2,59.441553999931784
+"32 decisions, one block of 8 names, pages of 16",l,2,13.160847999870384
+"33 blocks of 2 names in a chain, pages of 16",r,2,15.369146000011824
+"32 decisions, one block of 2 names, pages of 1",s,2,7.262838000087868
+"33 blocks of 2 names in a chain, pages of 1",l,2,62.686547000112114
+"one block of 2 names, pages of 1",r,2,3.6201679999976477
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",l,2,32.65354099994511
+"one block of 2 names, pages of 1",k,2,3.3573880000403733
+"one block of 8 names, pages of 16",r,2,9.490426999946067
+"one block of 8 names, pages of 16",z,2,7.9720520000137185
+"33 blocks of 2 names in a chain, pages of 16",z,2,14.62188700020306
+"one block of 8 names, pages of 16",s,2,9.872187000155463
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",l,2,32.71546699988903
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",k,2,8.987376000050062
+"8 blocks of 32 names in a chain, pages of 1",r,2,43.480572000135
+"33 blocks of 2 names in a chain, pages of 1",r,2,72.65202399980808
+"32 decisions, one block of 8 names, pages of 1",k,2,9.553170999879512
+"one block of 8 names, pages of 1",s,2,54.33685000002697
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",r,2,12.11693599998398
+"33 blocks of 2 names in a chain, pages of 1",k,2,11.787208999976428
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",r,2,55.28910599991832
+"32 decisions, one block of 2 names, pages of 1",l,2,6.501852999917901
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",k,2,8.873945000004824
+"33 blocks of 2 names in a chain, pages of 16",k,2,10.605081999983668
+"one block of 8 names, pages of 1",l,2,7.2754350001105195
+"32 decisions, one block of 8 names, pages of 1",z,2,22.088015000008454
+"32 decisions, one block of 8 names, pages of 1",s,2,136.53366600010486
+"32 decisions, one block of 8 names, pages of 16",r,2,14.36252999997123
+"8 blocks of 32 names in a chain, pages of 1",l,2,97.95902099995146
+"one block of 8 names, pages of 1",r,2,33.98215100014568
+"one block of 2 names, pages of 1",z,2,3.4603029998834245
+"32 decisions, one block of 8 names, pages of 1",r,2,84.77001799997197
+"one block of 8 names, pages of 1",z,2,19.93908300005387
+"32 decisions, one block of 8 names, pages of 16",z,2,9.889381999983016
+"32 decisions, one block of 2 names, pages of 1",k,2,5.320767000057458
+"32 decisions, one block of 2 names, pages of 1",k,3,6.29340599994066
+"33 blocks of 2 names in a chain, pages of 16",s,3,16.39474699982202
+"33 blocks of 2 names in a chain, pages of 1",z,3,59.11260599987145
+"one block of 8 names, pages of 1",l,3,7.9985749998741085
+"32 decisions, one block of 8 names, pages of 1",l,3,12.565171999995073
+"33 blocks of 2 names in a chain, pages of 16",l,3,62.752350999971895
+"33 blocks of 2 names in a chain, pages of 1",k,3,11.567175999971369
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",k,3,8.361158999832696
+"8 blocks of 32 names in a chain, pages of 1",z,3,64.72815000006449
+"one block of 2 names, pages of 1",z,3,3.2745250000516535
+"8 blocks of 32 names in a chain, pages of 1",k,3,30.37245099994834
+"one block of 2 names, pages of 1",k,3,3.4092159999090654
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",z,3,10.73927599986746
+"32 decisions, one block of 2 names, pages of 1",r,3,6.210449000036533
+"33 blocks of 2 names in a chain, pages of 16",k,3,10.308612000017092
+"one block of 8 names, pages of 16",z,3,8.457614999997531
+"one block of 8 names, pages of 16",s,3,9.68741300016518
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",l,3,32.21140799996647
+"8 blocks of 32 names in a chain, pages of 1",l,3,97.78226200000972
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",r,3,56.25409200001741
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",k,3,9.473567999975785
+"32 decisions, one block of 8 names, pages of 16",k,3,8.858019999934186
+"one block of 8 names, pages of 1",z,3,19.38189600014084
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",l,3,34.10772799998085
+"33 blocks of 2 names in a chain, pages of 1",l,3,63.92336399994747
+"32 decisions, one block of 8 names, pages of 16",s,3,18.85252900001433
+"32 decisions, one block of 8 names, pages of 16",z,3,10.329944999966756
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",s,3,87.5199160000193
+"33 blocks of 2 names in a chain, pages of 16",z,3,16.16100599994752
+"8 blocks of 32 names in a chain, pages of 1",r,3,43.14640899997357
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",z,3,34.99418000001242
+"32 decisions, one block of 8 names, pages of 1",r,3,83.58638200002133
+"one block of 2 names, pages of 1",s,3,4.333340999892243
+"one block of 8 names, pages of 1",k,3,7.037718999981735
+"32 decisions, one block of 2 names, pages of 1",l,3,6.757134999816117
+"one block of 2 names, pages of 1",r,3,3.2245849999981147
+"33 blocks of 2 names in a chain, pages of 1",r,3,72.35406699987834
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",s,3,14.586821999955646
+"8 blocks of 32 names in a chain, pages of 1",s,3,44.11892100006298
+nothing,-,3,3.0536919998667145
+"33 blocks of 2 names in a chain, pages of 16",r,3,15.182025000058275
+"one block of 8 names, pages of 16",r,3,8.884093000006033
+"32 decisions, one block of 8 names, pages of 16",l,3,12.80083899996498
+"one block of 8 names, pages of 1",r,3,32.89371200003188
+"one block of 8 names, pages of 16",l,3,7.319831000131671
+"32 decisions, one block of 2 names, pages of 1",z,3,5.985846999919886
+"one block of 8 names, pages of 1",s,3,53.613455999993676
+"32 decisions, one block of 8 names, pages of 16",r,3,13.701335999940056
+"32 decisions, one block of 8 names, pages of 1",s,3,136.5537570000015
+"32 decisions, one block of 8 names, pages of 1",z,3,23.14824499990209
+"33 blocks of 2 names in a chain, pages of 1",s,3,80.67736099997092
+"32 decisions, one block of 8 names, pages of 1",k,3,9.559179999996559
+"one block of 2 names, pages of 1",l,3,3.6439720001908427
+"one block of 8 names, pages of 16",k,3,7.989251000026343
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",r,3,12.864852999882714
+"32 decisions, one block of 2 names, pages of 1",s,3,7.367412000121476
+"32 decisions, one block of 2 names, pages of 1",k,4,5.645768000022144
+"32 decisions, one block of 2 names, pages of 1",z,4,5.581811999945785
+"one block of 8 names, pages of 1",r,4,34.04836999993677
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",r,4,11.815145000127814
+"32 decisions, one block of 8 names, pages of 16",k,4,8.738287000142009
+"33 blocks of 2 names in a chain, pages of 1",k,4,10.76028900001802
+"one block of 8 names, pages of 1",z,4,19.712518999995154
+"one block of 8 names, pages of 1",k,4,6.873508999888145
+"one block of 2 names, pages of 1",z,4,3.1349759999557136
+"one block of 2 names, pages of 1",r,4,3.1229070000335923
+"8 blocks of 32 names in a chain, pages of 1",r,4,43.625689000009515
+"33 blocks of 2 names in a chain, pages of 16",k,4,11.735983999869859
+"32 decisions, one block of 2 names, pages of 1",l,4,6.561424000210536
+"one block of 2 names, pages of 1",l,4,3.074021999964316
+"one block of 8 names, pages of 16",z,4,7.7289450000535
+"33 blocks of 2 names in a chain, pages of 1",l,4,62.77137299980495
+"33 blocks of 2 names in a chain, pages of 1",z,4,58.688108000069406
+"32 decisions, one block of 8 names, pages of 1",l,4,13.12563900000896
+"32 decisions, one block of 2 names, pages of 1",s,4,7.424154000091221
+"one block of 8 names, pages of 16",r,4,8.44339500008573
+"8 blocks of 32 names in a chain, pages of 1",l,4,97.5052669998604
+"32 decisions, one block of 2 names, pages of 1",r,4,7.413653999947201
+"one block of 8 names, pages of 16",l,4,7.197233999931996
+"8 blocks of 32 names in a chain, pages of 1",s,4,44.637874000045485
+"33 blocks of 2 names in a chain, pages of 16",z,4,16.062379999993937
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",k,4,8.878629000037108
+"one block of 8 names, pages of 1",l,4,7.1851980001156335
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",z,4,33.929722000038964
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",l,4,32.12788599989835
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",z,4,10.523792999947545
+"32 decisions, one block of 8 names, pages of 16",r,4,13.4236469998541
+"32 decisions, one block of 8 names, pages of 1",k,4,8.991695000077016
+"33 blocks of 2 names in a chain, pages of 16",l,4,63.056295000023965
+"33 blocks of 2 names in a chain, pages of 16",r,4,16.05347300005633
+"one block of 2 names, pages of 1",s,4,3.8298950000807963
+"8 blocks of 32 names in a chain, pages of 1",z,4,66.2894919998962
+"one block of 8 names, pages of 16",k,4,7.939619000126186
+"one block of 8 names, pages of 16",s,4,10.530675999916639
+"33 blocks of 2 names in a chain, pages of 1",r,4,71.81176399990363
+"one block of 8 names, pages of 1",s,4,54.87341399998513
+"32 decisions, one block of 8 names, pages of 16",s,4,19.066097999939302
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",s,4,83.96811200009324
+"33 blocks of 2 names in a chain, pages of 16",s,4,24.347679999891625
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",s,4,15.310058000068238
+"33 blocks of 2 names in a chain, pages of 1",s,4,80.24083899999823
+"32 decisions, one block of 8 names, pages of 16",z,4,10.845645000017612
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",l,4,33.09472899991306
+"one block of 2 names, pages of 1",k,4,3.492002999792021
+"8 blocks of 32 names in a chain, pages of 1",k,4,31.34986200007006
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",k,4,8.765025000002424
+nothing,-,4,3.2144379999863304
+"32 decisions, one block of 8 names, pages of 1",r,4,82.2074860000157
+"32 decisions, one block of 8 names, pages of 1",s,4,137.9245439998158
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",r,4,57.31372100012777
+"32 decisions, one block of 8 names, pages of 16",l,4,12.472649999835994
+"32 decisions, one block of 8 names, pages of 1",z,4,23.200912999982393
+"33 blocks of 2 names in a chain, pages of 16",z,5,17.712294999910227
+"32 decisions, one block of 2 names, pages of 1",r,5,6.584303999943586
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",s,5,14.414084000009098
+"32 decisions, one block of 8 names, pages of 1",s,5,137.03347000000576
+"8 blocks of 32 names in a chain, pages of 1",k,5,32.377796999981
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",z,5,33.88291400005983
+"8 blocks of 32 names in a chain, pages of 1",l,5,98.11323600001742
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",r,5,56.31214400000317
+"33 blocks of 2 names in a chain, pages of 1",l,5,64.35236500010433
+"one block of 2 names, pages of 1",r,5,3.69878699984838
+"32 decisions, one block of 8 names, pages of 16",z,5,9.806612999909703
+"32 decisions, one block of 2 names, pages of 1",k,5,6.218170000011014
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",l,5,32.98538300009568
+"one block of 2 names, pages of 1",l,5,3.199946999984604
+"one block of 8 names, pages of 16",k,5,6.852173999959632
+"one block of 8 names, pages of 1",s,5,54.87043800007996
+"32 decisions, one block of 8 names, pages of 1",l,5,12.829998999905001
+"33 blocks of 2 names in a chain, pages of 1",k,5,11.571666000008918
+"8 blocks of 32 names in a chain, pages of 1",r,5,44.2142800000056
+"32 decisions, one block of 8 names, pages of 1",z,5,22.84078699995007
+"33 blocks of 2 names in a chain, pages of 1",z,5,59.968533000073876
+"one block of 8 names, pages of 1",r,5,34.032538000019485
+"33 blocks of 2 names in a chain, pages of 16",s,5,18.22136300006605
+"one block of 2 names, pages of 1",k,5,3.565322999975251
+"one block of 8 names, pages of 16",l,5,7.877863999965484
+"33 blocks of 2 names in a chain, pages of 1",r,5,79.64775999994345
+"one block of 8 names, pages of 1",l,5,9.313668999993752
+"one block of 8 names, pages of 1",k,5,8.317393999959677
+"32 decisions, one block of 8 names, pages of 16",s,5,19.739888999993127
+"33 blocks of 2 names in a chain, pages of 16",r,5,16.742351000175404
+"one block of 8 names, pages of 16",s,5,12.223364999954356
+"32 decisions, one block of 8 names, pages of 16",l,5,13.36532300001636
+"one block of 2 names, pages of 1",s,5,3.993062000063219
+"one block of 2 names, pages of 1",z,5,3.661445999796342
+"32 decisions, one block of 2 names, pages of 1",z,5,6.762562000176331
+"32 decisions, one block of 8 names, pages of 1",r,5,86.95656199984114
+"one block of 8 names, pages of 16",z,5,9.118986999965273
+"8 blocks of 32 names in a chain, pages of 1",s,5,45.058761000063896
+"32 decisions, one block of 2 names, pages of 1",l,5,6.519823000189717
+"33 blocks of 2 names in a chain, pages of 1",s,5,80.11594799995692
+"8 blocks of 32 names in a chain, pages of 1",z,5,67.16008000012152
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",s,5,84.79128799990576
+"32 decisions, one block of 8 names, pages of 16",k,5,9.964930000023742
+"32 decisions, one block of 8 names, pages of 1",k,5,9.318261000089478
+nothing,-,5,2.940086000080555
+"one block of 8 names, pages of 16",r,5,8.825364999893281
+"32 decisions, one block of 2 names, pages of 1",s,5,7.762231000015163
+"32 decisions, one block of 8 names, pages of 16",r,5,13.69894699996621
+"33 blocks of 2 names in a chain, pages of 16",l,5,63.43244499998946
+"one block of 8 names, pages of 1",z,5,19.365994000054343
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",k,5,9.200029000112409
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",r,5,11.406342000100267
+"33 blocks of 2 names in a chain, pages of 16",k,5,10.943989999987025
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",l,5,32.36183900003198
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",z,5,10.579429000017626
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",k,5,8.761921000086659
+"8 blocks of 32 names in a chain, pages of 1",k,6,31.406279000066206
+"33 blocks of 2 names in a chain, pages of 16",r,6,16.297381999947902
+"8 blocks of 32 names in a chain, pages of 1",s,6,44.78511199999957
+"one block of 8 names, pages of 1",k,6,7.54343600010543
+"33 blocks of 2 names in a chain, pages of 1",r,6,72.50733499995476
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",l,6,33.37417400007325
+"32 decisions, one block of 2 names, pages of 1",r,6,6.9113439999455295
+"one block of 2 names, pages of 1",s,6,4.2537270001048455
+"one block of 2 names, pages of 1",k,6,3.4302520000437653
+"one block of 8 names, pages of 1",z,6,19.98498600005405
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",s,6,84.95168900003591
+"33 blocks of 2 names in a chain, pages of 16",s,6,16.731585000115956
+"33 blocks of 2 names in a chain, pages of 1",k,6,12.066613999877518
+"32 decisions, one block of 8 names, pages of 1",l,6,12.616898000032961
+"32 decisions, one block of 8 names, pages of 1",k,6,8.734627999956501
+"one block of 2 names, pages of 1",r,6,3.2928869998158916
+"32 decisions, one block of 2 names, pages of 1",s,6,8.214470999973855
+"8 blocks of 32 names in a chain, pages of 1",r,6,42.92905900001642
+"one block of 8 names, pages of 16",s,6,10.799092000070232
+"32 decisions, one block of 8 names, pages of 16",r,6,13.329213000133677
+"33 blocks of 2 names in a chain, pages of 1",z,6,58.33242999983668
+"33 blocks of 2 names in a chain, pages of 16",k,6,10.985151999875598
+"one block of 8 names, pages of 1",r,6,33.2126989999324
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",z,6,34.2830680001498
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",z,6,10.824959999808925
+"32 decisions, one block of 8 names, pages of 1",r,6,85.55079400002796
+"32 decisions, one block of 8 names, pages of 16",k,6,10.52684199999021
+"32 decisions, one block of 2 names, pages of 1",z,6,6.438754000100744
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",l,6,33.205582999926264
+nothing,-,6,3.1619380001757236
+"one block of 8 names, pages of 16",l,6,7.4114379999628
+"one block of 8 names, pages of 16",k,6,8.195069000066724
+"8 blocks of 32 names in a chain, pages of 1",z,6,67.39044300002206
+"one block of 8 names, pages of 16",r,6,9.61305100008758
+"32 decisions, one block of 8 names, pages of 16",z,6,11.24455199988006
+"one block of 8 names, pages of 1",l,6,7.6189690000774135
+"one block of 8 names, pages of 16",z,6,9.57400599986613
+"one block of 2 names, pages of 1",l,6,3.4769199999118428
+"33 blocks of 2 names in a chain, pages of 1",l,6,64.68659999995907
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",r,6,12.779873999988922
+"32 decisions, one block of 2 names, pages of 1",l,6,6.547741000076712
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",s,6,15.028604999997697
+"33 blocks of 2 names in a chain, pages of 16",l,6,65.43596599999546
+"32 decisions, one block of 2 names, pages of 1",k,6,6.234443000039391
+"32 decisions, one block of 8 names, pages of 1",z,6,22.402671000008922
+"8 blocks of 32 names in a chain, pages of 1",l,6,99.0918889999648
+"one block of 8 names, pages of 1",s,6,54.63622099978238
+"33 blocks of 2 names in a chain, pages of 1",s,6,83.44671200006815
+"32 decisions, one block of 8 names, pages of 16",l,6,13.448659000005136
+"32 decisions, one block of 8 names, pages of 1",s,6,137.38412499992592
+"32 decisions, 8 blocks of 4 names in a chain, pages of 16",k,6,9.628225000142265
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",k,6,9.850649999862071
+"32 decisions, 8 blocks of 4 names in a chain, pages of 1",r,6,55.6421839999075
+"one block of 2 names, pages of 1",z,6,3.7427919999117876
+"33 blocks of 2 names in a chain, pages of 16",z,6,14.785632999974041
+"32 decisions, one block of 8 names, pages of 16",s,6,20.351066000102946
