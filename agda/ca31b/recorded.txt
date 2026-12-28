@@ -1,0 +1,23 @@
+calls of the search with a solver / constructors read on the path / calls of the ordinary search
+case | the search; after the first reply | first reply | settled from the report | searched again | CA29Q's client | ordinary
+dependent, no answers, ends | e, 0 answers; u | 1 / 96 / 0 | 1 / 96 / 38861 | 1 / 96 / 38861 | 1 / 0 / 38861 | 0 / 0 / 38861
+dependent, no answers, cut | c, 0 answers; u | 1 / 96 / 0 | 1 / 96 / 7439 | 1 / 96 / 7439 | 1 / 0 / 7439 | 0 / 0 / 7439
+dependent, 62 answers, ends | e, 62 answers; u | 7627 / 96 / 0 | 7627 / 96 / 33735 | 7627 / 96 / 40755 | 7627 / 0 / 33735 | 0 / 0 / 40755
+dependent, 28 answers, ends | e, 28 answers; u | 4802 / 96 / 0 | 4802 / 96 / 35590 | 4802 / 96 / 39995 | 4802 / 0 / 35590 | 0 / 0 / 39995
+dependent, 62 answers, cut | c, 62 answers; u | 7627 / 96 / 0 | 7627 / 96 / 2622 | 7627 / 96 / 35559 | 7627 / 0 / 2622 | 0 / 0 / 35559
+dependent, long, cut | c, 0 answers; u | 1 / 459 / 0 | 1 / 459 / 29906 | 1 / 459 / 29906 | 1 / 0 / 29906 | 0 / 0 / 29906
+the same, with a good path | c, 0 answers; known | 1 / 462 / 0 | 1 / 462 / 0 | 1 / 462 / 0 | 1 / 0 / 29906 | 0 / 0 / 29906
+computed, up to 120, path good | c, 0 answers; known | 1 / 365 / 0 | 1 / 365 / 0 | 1 / 365 / 0 | 1 / 0 / 3781 | 0 / 0 / 3781
+computed, up to 120, path refused | c, 0 answers; u | 1 / 488 / 0 | 1 / 488 / 3781 | 1 / 488 / 3781 | 1 / 0 / 3781 | 0 / 0 / 3781
+computed, 30 decided, path refused | c, 0 answers; u | 1 / 368 / 0 | 1 / 368 / 3781 | 1 / 368 / 7411 | 1 / 0 / 3781 | 0 / 0 / 7411
+a chain, cut | c, 0 answers; known | 1 / 243 / 0 | 1 / 243 / 0 | 1 / 243 / 0 | 1 / 0 / 0 | 0 / 0 / 39651
+
+compared: 30360 requests, 14496 of them after decisions; 12 malformed requests refused
+question | arguments, decisions, paths, budget and fuel | settled by a second search: it ends, it is cut | nodes: the first search, the skipped, the ordinary search
+change, a chain | 5538 | 0, 194 | 760, 1820, 2580
+weighed, a computed number | 2004 | 0, 84 | 90, 408, 498
+bundle, a dependent draw | 9504 | 230, 500 | 4934, 12072, 17684
+crossed, two draws that exclude each other | 1164 | 48, 44 | 353, 669, 1040
+kept-and-read, a draw that may be hidden | 3414 | 0, 42 | 100, 374, 474
+kept-only, the same | 3414 | 0, 262 | 172, 938, 1110
+area, no package | 5322 | 0, 0 | 0, 0, 0
