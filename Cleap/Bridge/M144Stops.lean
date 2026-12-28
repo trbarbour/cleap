@@ -1,4 +1,4 @@
-import Cleap.Bridge.NegFind
+import Cleap.Bridge.NegFindParts
 import Cleap.Bridge.M135Miss
 
 /-!
@@ -8,7 +8,7 @@ doc/TASK-LEAN-AFTER-1147.md M144; doc/reports/REPORT-M144.md. `#logic_neg_find` 
 
 * `First`: **how the fast way ended**, as a value that is there before the table is asked: the command's own `Why`, the stage, and every limit of the search that was in the way (step M135's `Barrier`).
 * `Stopped`: **where the table stopped**: the stage, the limit, and the cuts of its round if they had been read.
-* `resource?`: the only errors that count as a stop are Lean's two limits, and in the kernel its three (`M128Verdict.Limit`). An interruption and every other error are thrown on.
+* `resource?`: the only errors that count as a stop are Lean's two limits, and in the kernel its three (`M128Verdict.Limit`). An interruption is thrown on, and so is every other error, except in the two parts that the command can do without.
 * `Reply.text`: a pure function. **So the message needs none of the budget that has just run out.**
 
 The parts are read in the order of `#logic_neg_find`, by the same functions. `watch` runs at the start of each stage. It does nothing in the command, and the tests use it to interrupt a stage, to use up its budget, or to fail in it.
@@ -101,9 +101,9 @@ def Limit.text : Limit → String
 
 /-- What the user can do. The search's own limits have no option. -/
 def Limit.remedy : Limit → Option String
-  | .heartbeats _ | .kernel .heartbeats => some "`set_option maxHeartbeats <num>`"
-  | .depth _ | .kernel .depth => some "`set_option maxRecDepth <num>`"
-  | .kernel .memory => none
+  | .heartbeats _ => NegShow.remedy? .heartbeats
+  | .depth _ => NegShow.remedy? .depth
+  | .kernel l => NegShow.remedy? l
 
 def Stopped.cutsText (s : Stopped) : String := match s.cuts with
   | some cs => s!"cuts of the round, read but not checked by the kernel: {NegShow.cutsText cs}"
@@ -150,11 +150,8 @@ def within {α ε : Type} (stop : Resource → MetaM ε) (x : MetaM α) : Except
     | some r => return .error (← stop r)
     | none => throw e
 
-/-- `x`, or `none` where a limit of Lean's stopped it. This is for the parts that the command can do without. Any other error, and an interruption, is thrown on. -/
-def orNone {α : Type} (x : MetaM (Option α)) : MetaM (Option α) := do
-  match ← (within pure x).run with
-  | .ok y => return y
-  | .error _ => return none
+/-- `x`, or `none` where it has an error. This is for the parts that the command can do without, and it always went on without them. Only an interruption is thrown on. (Step M144 threw every error on that is no limit. Step M143A didn't take that over, since it is another question.) -/
+def orNone {α : Type} (x : MetaM (Option α)) : MetaM (Option α) := tryCatchRuntimeEx x fun _ => return none
 
 /-- With the value that it has here. -/
 def Limit.of : Resource → CoreM Limit
@@ -207,22 +204,6 @@ def direct (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
 
 /-! ## The table -/
 
-/-- The kernel's verdict on a claim about the table's reply, as `NegShow.confirms` asks for it. An interruption is thrown on. -/
-def confirms (c : Claim) : MetaM (Except Kernel.Exception Unit) := do
-  let opts ← getOptions
-  let decl := .thmDecl { name := `_m144Find, levelParams := [], type := c.statement, value := c.proof }
-  match (← getEnv).addDeclCore (Core.getMaxHeartbeats opts).toUSize (maxRecDepth.get opts).toUSize decl (← readThe Core.Context).cancelTk? with
-  | .error .interrupted => throwInterruptException
-  | .error x => return .error x
-  | .ok _ => return .ok ()
-
-/-- A limit of the kernel, by the constructor. -/
-def kernelLimit? : Kernel.Exception → Option M128Verdict.Limit
-  | .deepRecursion => some .depth
-  | .deterministicTimeout => some .heartbeats
-  | .excessiveMemory => some .memory
-  | _ => none
-
 /-- The table's work. The state is **the stage that used up the heartbeats**, once one has: a later stage may be the one in which Lean notices it. -/
 abbrev TableM : Type → Type := StateT (Option Stage) (ExceptT Stopped MetaM)
 
@@ -268,16 +249,15 @@ def table (watch : Watch) (a : Asked) : TableM (List String × Record) := do
   let left ← if r.looks then optional .seek cuts (NegShow.seek a) else pure (some (.fractions []))
   let accepted ← stage .evidence cuts do
     let some w := left | return false
-    return (← confirms (← about (← NegShow.evidenceClaim a shown lit w))) matches .ok _
+    return (← NegShow.confirms (← about (← NegShow.evidenceClaim a shown lit w))) matches .ok _
   if accepted then return (ops, r)
   let (lit, r) ← stage .whole cuts do
     let lit ← reduced shown
     return (lit, ← decode lit)
-  match ← stage .confirm cuts do confirms (← about (← NegShow.wholeClaim shown lit)) with
+  match ← stage .confirm cuts do NegShow.confirms (← about (← NegShow.wholeClaim shown lit)) with
   | .ok _ => return (ops, r)
-  | .error x =>
-    if let some l := kernelLimit? x then throwThe Stopped ⟨.confirm, .kernel l, cuts⟩
-    throwError m!"{showCmd}: the kernel does not confirm the reply read by reduction: {x.toMessageData (← getOptions)}"
+  | .error (.stopped l _) => throwThe Stopped ⟨.confirm, .kernel l, cuts⟩
+  | .error x => throwError x.text
 
 /-! ## The command -/
 
@@ -297,10 +277,10 @@ def reply (a : Asked) (lim : M92Joint.Limits := NegFind.limits) (part : Nat := 4
 def findCmd : Name := .mkSimple "#m144_find"
 
 /-- **Both stops are an error, as a stop is today**, and one that Lean's own `isRuntime` still knows, unless the kernel stopped. -/
-def Reply.say : Reply → MetaM Unit
+def Reply.say (r : Reply) (cmd : Name := findCmd) : MetaM Unit := match r with
   | .done r => logInfo r.text
   | .both f s => do
-    let m := m!"{findCmd}: {bothText f s}"
+    let m := m!"{cmd}: {bothText f s}"
     throw <| .error (← getRef) <| match s.limit with
       | .heartbeats _ => .tagged `runtime.maxHeartbeats m
       | .depth _ => .tagged `runtime.maxRecDepth m

@@ -1,0 +1,3 @@
+# Step M143A (doc/DECISION-M143-M146.md): the studies M143 to M146 in the two commands.
+Cleap/Bridge/NegFindParts.lean
+Cleap/Tests/M143ATests.lean
