@@ -1,0 +1,568 @@
+round,request,way and allowance,requests,elapsed ms,allocated MB
+1,20 rows and 20 columns,"those that gain, zeros | 780",1,65.065,74.174
+1,20 rows and 20 columns,CA31R | 10660,1,114.774,153.062
+1,20 rows and 20 columns,"CA31R, zeros | 10660",1,66.644,98.075
+1,20 rows and 20 columns,those that gain | 10660,1,101.056,123.973
+1,20 rows and 20 columns,"all earlier, zeros | 10660",1,58.087,73.423
+1,20 rows and 20 columns,"those that gain, zeros | 10660",1,64.078,74.175
+1,40 blocks in a ring,CA31R | 780,1,218.034,857.035
+1,40 blocks in a ring,"CA31R, zeros | 780",1,44.842,144.332
+1,40 blocks in a ring,those that gain | 780,1,247.310,857.102
+1,40 blocks in a ring,"all earlier, zeros | 780",1,43.049,144.340
+1,40 blocks in a ring,"those that gain, zeros | 780",1,43.788,144.342
+1,40 blocks in a ring,CA31R | 10660,1,215.647,857.036
+1,40 blocks in a ring,"CA31R, zeros | 10660",1,44.989,144.333
+1,40 blocks in a ring,those that gain | 10660,1,214.297,857.103
+1,40 blocks in a ring,"all earlier, zeros | 10660",1,43.808,144.341
+1,40 blocks in a ring,"those that gain, zeros | 10660",1,43.505,144.343
+1,40 blocks in a path,CA31R | 780,1,218.485,881.903
+1,40 blocks in a path,"CA31R, zeros | 780",1,32.237,95.930
+1,40 blocks in a path,those that gain | 780,1,218.923,881.967
+1,40 blocks in a path,"all earlier, zeros | 780",1,34.619,95.936
+1,40 blocks in a path,"those that gain, zeros | 780",1,33.869,95.938
+1,40 blocks in a path,CA31R | 10660,1,221.362,881.904
+1,40 blocks in a path,"CA31R, zeros | 10660",1,32.773,95.930
+1,40 blocks in a path,those that gain | 10660,1,217.928,881.968
+1,40 blocks in a path,"all earlier, zeros | 10660",1,35.370,95.937
+1,40 blocks in a path,"those that gain, zeros | 10660",1,34.746,95.939
+1,14 + 13 + 13 planes,CA31R | 780,1,139.967,144.879
+1,14 + 13 + 13 planes,"CA31R, zeros | 780",1,86.945,169.068
+1,14 + 13 + 13 planes,those that gain | 780,1,111.682,146.953
+1,14 + 13 + 13 planes,"all earlier, zeros | 780",1,124.394,188.473
+1,14 + 13 + 13 planes,"those that gain, zeros | 780",1,137.883,189.151
+1,14 + 13 + 13 planes,CA31R | 10660,1,124.351,203.262
+1,14 + 13 + 13 planes,"CA31R, zeros | 10660",1,87.752,169.069
+1,14 + 13 + 13 planes,those that gain | 10660,1,906.694,888.618
+1,14 + 13 + 13 planes,"all earlier, zeros | 10660",1,658.358,843.981
+1,14 + 13 + 13 planes,"those that gain, zeros | 10660",1,981.704,855.002
+1,40 blocks with two images,CA31R | 780,1,13.710,19.226
+1,40 blocks with two images,"CA31R, zeros | 780",1,13.909,21.839
+1,40 blocks with two images,those that gain | 780,1,13.793,19.241
+1,40 blocks with two images,"all earlier, zeros | 780",1,13.204,21.852
+1,40 blocks with two images,"those that gain, zeros | 780",1,13.379,21.853
+1,40 blocks with two images,CA31R | 10660,1,14.062,19.227
+1,40 blocks with two images,"CA31R, zeros | 10660",1,13.730,21.840
+1,40 blocks with two images,those that gain | 10660,1,13.754,19.242
+1,40 blocks with two images,"all earlier, zeros | 10660",1,14.057,21.853
+1,40 blocks with two images,"those that gain, zeros | 10660",1,13.749,21.853
+1,10 blocks with one bit each,CA31R | 45,1,3.459,4.291
+1,10 blocks with one bit each,"CA31R, zeros | 45",1,3.365,4.352
+1,10 blocks with one bit each,those that gain | 45,1,3.239,4.317
+1,10 blocks with one bit each,"all earlier, zeros | 45",1,3.428,4.395
+1,10 blocks with one bit each,"those that gain, zeros | 45",1,3.572,4.378
+1,10 blocks with one bit each,CA31R | 165,1,15.148,28.589
+1,10 blocks with one bit each,"CA31R, zeros | 165",1,15.332,28.650
+1,10 blocks with one bit each,those that gain | 165,1,16.625,29.011
+1,10 blocks with one bit each,"all earlier, zeros | 165",1,17.046,29.222
+1,10 blocks with one bit each,"those that gain, zeros | 165",1,16.428,29.072
+1,even sums,CA31R | 6,1,0.839,0.278
+1,even sums,"CA31R, zeros | 6",1,0.874,0.283
+1,even sums,those that gain | 6,1,1.008,0.281
+1,even sums,"all earlier, zeros | 6",1,0.899,0.286
+1,even sums,"those that gain, zeros | 6",1,0.847,0.286
+1,even sums,CA31R | 10,1,0.952,0.410
+1,even sums,"CA31R, zeros | 10",1,1.005,0.415
+1,even sums,those that gain | 10,1,1.220,0.428
+1,even sums,"all earlier, zeros | 10",1,1.078,0.432
+1,even sums,"those that gain, zeros | 10",1,1.015,0.434
+1,odd sums,CA31R | 6,1,0.853,0.278
+1,odd sums,"CA31R, zeros | 6",1,0.967,0.283
+1,odd sums,those that gain | 6,1,0.925,0.281
+1,odd sums,"all earlier, zeros | 6",1,1.011,0.286
+1,odd sums,"those that gain, zeros | 6",1,0.913,0.286
+1,odd sums,CA31R | 10,1,1.037,0.410
+1,odd sums,"CA31R, zeros | 10",1,1.077,0.415
+1,odd sums,those that gain | 10,1,1.043,0.428
+1,odd sums,"all earlier, zeros | 10",1,1.087,0.432
+1,odd sums,"those that gain, zeros | 10",1,1.165,0.434
+1,start and stop,- | -,0,0.647,0.073
+1,20 rows and 20 columns,CA31R | 780,1,116.805,153.061
+1,20 rows and 20 columns,"CA31R, zeros | 780",1,67.335,98.074
+1,20 rows and 20 columns,those that gain | 780,1,98.119,123.972
+1,20 rows and 20 columns,"all earlier, zeros | 780",1,55.833,73.422
+2,20 rows and 20 columns,"those that gain, zeros | 10660",1,63.449,74.175
+2,40 blocks in a ring,CA31R | 780,1,218.682,857.035
+2,40 blocks in a ring,"CA31R, zeros | 780",1,45.672,144.332
+2,40 blocks in a ring,those that gain | 780,1,215.997,857.102
+2,40 blocks in a ring,"all earlier, zeros | 780",1,43.470,144.340
+2,40 blocks in a ring,"those that gain, zeros | 780",1,44.163,144.342
+2,40 blocks in a ring,CA31R | 10660,1,216.103,857.036
+2,40 blocks in a ring,"CA31R, zeros | 10660",1,44.772,144.333
+2,40 blocks in a ring,those that gain | 10660,1,219.505,857.103
+2,40 blocks in a ring,"all earlier, zeros | 10660",1,44.841,144.341
+2,40 blocks in a ring,"those that gain, zeros | 10660",1,45.207,144.343
+2,40 blocks in a path,CA31R | 780,1,225.015,881.903
+2,40 blocks in a path,"CA31R, zeros | 780",1,35.124,95.930
+2,40 blocks in a path,those that gain | 780,1,223.338,881.967
+2,40 blocks in a path,"all earlier, zeros | 780",1,34.995,95.936
+2,40 blocks in a path,"those that gain, zeros | 780",1,35.975,95.938
+2,40 blocks in a path,CA31R | 10660,1,219.404,881.904
+2,40 blocks in a path,"CA31R, zeros | 10660",1,34.885,95.930
+2,40 blocks in a path,those that gain | 10660,1,225.694,881.968
+2,40 blocks in a path,"all earlier, zeros | 10660",1,33.728,95.937
+2,40 blocks in a path,"those that gain, zeros | 10660",1,34.411,95.939
+2,14 + 13 + 13 planes,CA31R | 780,1,102.522,144.879
+2,14 + 13 + 13 planes,"CA31R, zeros | 780",1,86.725,169.068
+2,14 + 13 + 13 planes,those that gain | 780,1,112.710,146.953
+2,14 + 13 + 13 planes,"all earlier, zeros | 780",1,127.852,188.473
+2,14 + 13 + 13 planes,"those that gain, zeros | 780",1,136.703,189.151
+2,14 + 13 + 13 planes,CA31R | 10660,1,126.084,203.262
+2,14 + 13 + 13 planes,"CA31R, zeros | 10660",1,89.587,169.069
+2,14 + 13 + 13 planes,those that gain | 10660,1,901.820,888.618
+2,14 + 13 + 13 planes,"all earlier, zeros | 10660",1,665.265,843.981
+2,14 + 13 + 13 planes,"those that gain, zeros | 10660",1,878.527,855.002
+2,40 blocks with two images,CA31R | 780,1,13.542,19.226
+2,40 blocks with two images,"CA31R, zeros | 780",1,13.260,21.839
+2,40 blocks with two images,those that gain | 780,1,14.077,19.241
+2,40 blocks with two images,"all earlier, zeros | 780",1,13.850,21.852
+2,40 blocks with two images,"those that gain, zeros | 780",1,13.674,21.853
+2,40 blocks with two images,CA31R | 10660,1,13.591,19.227
+2,40 blocks with two images,"CA31R, zeros | 10660",1,13.844,21.840
+2,40 blocks with two images,those that gain | 10660,1,13.691,19.242
+2,40 blocks with two images,"all earlier, zeros | 10660",1,13.862,21.853
+2,40 blocks with two images,"those that gain, zeros | 10660",1,13.301,21.853
+2,10 blocks with one bit each,CA31R | 45,1,3.524,4.291
+2,10 blocks with one bit each,"CA31R, zeros | 45",1,3.458,4.352
+2,10 blocks with one bit each,those that gain | 45,1,3.460,4.317
+2,10 blocks with one bit each,"all earlier, zeros | 45",1,3.519,4.395
+2,10 blocks with one bit each,"those that gain, zeros | 45",1,3.551,4.378
+2,10 blocks with one bit each,CA31R | 165,1,15.224,28.589
+2,10 blocks with one bit each,"CA31R, zeros | 165",1,15.680,28.650
+2,10 blocks with one bit each,those that gain | 165,1,16.716,29.011
+2,10 blocks with one bit each,"all earlier, zeros | 165",1,17.243,29.222
+2,10 blocks with one bit each,"those that gain, zeros | 165",1,17.356,29.072
+2,even sums,CA31R | 6,1,0.907,0.278
+2,even sums,"CA31R, zeros | 6",1,0.922,0.283
+2,even sums,those that gain | 6,1,0.873,0.281
+2,even sums,"all earlier, zeros | 6",1,0.897,0.286
+2,even sums,"those that gain, zeros | 6",1,1.007,0.286
+2,even sums,CA31R | 10,1,1.083,0.410
+2,even sums,"CA31R, zeros | 10",1,1.132,0.415
+2,even sums,those that gain | 10,1,1.096,0.428
+2,even sums,"all earlier, zeros | 10",1,1.147,0.432
+2,even sums,"those that gain, zeros | 10",1,1.078,0.434
+2,odd sums,CA31R | 6,1,1.093,0.278
+2,odd sums,"CA31R, zeros | 6",1,0.987,0.283
+2,odd sums,those that gain | 6,1,0.885,0.281
+2,odd sums,"all earlier, zeros | 6",1,0.848,0.286
+2,odd sums,"those that gain, zeros | 6",1,1.034,0.286
+2,odd sums,CA31R | 10,1,1.003,0.410
+2,odd sums,"CA31R, zeros | 10",1,1.164,0.415
+2,odd sums,those that gain | 10,1,1.107,0.428
+2,odd sums,"all earlier, zeros | 10",1,1.195,0.432
+2,odd sums,"those that gain, zeros | 10",1,1.039,0.434
+2,start and stop,- | -,0,0.661,0.073
+2,20 rows and 20 columns,CA31R | 780,1,114.754,153.061
+2,20 rows and 20 columns,"CA31R, zeros | 780",1,66.569,98.074
+2,20 rows and 20 columns,those that gain | 780,1,98.965,123.972
+2,20 rows and 20 columns,"all earlier, zeros | 780",1,57.138,73.422
+2,20 rows and 20 columns,"those that gain, zeros | 780",1,64.033,74.174
+2,20 rows and 20 columns,CA31R | 10660,1,116.083,153.062
+2,20 rows and 20 columns,"CA31R, zeros | 10660",1,66.737,98.075
+2,20 rows and 20 columns,those that gain | 10660,1,98.865,123.973
+2,20 rows and 20 columns,"all earlier, zeros | 10660",1,57.618,73.423
+3,40 blocks in a ring,"those that gain, zeros | 780",1,46.028,144.342
+3,40 blocks in a ring,CA31R | 10660,1,224.932,857.036
+3,40 blocks in a ring,"CA31R, zeros | 10660",1,44.930,144.333
+3,40 blocks in a ring,those that gain | 10660,1,225.799,857.103
+3,40 blocks in a ring,"all earlier, zeros | 10660",1,45.801,144.341
+3,40 blocks in a ring,"those that gain, zeros | 10660",1,47.547,144.343
+3,40 blocks in a path,CA31R | 780,1,224.454,881.903
+3,40 blocks in a path,"CA31R, zeros | 780",1,34.391,95.930
+3,40 blocks in a path,those that gain | 780,1,226.497,881.967
+3,40 blocks in a path,"all earlier, zeros | 780",1,36.422,95.936
+3,40 blocks in a path,"those that gain, zeros | 780",1,39.628,95.938
+3,40 blocks in a path,CA31R | 10660,1,228.911,881.904
+3,40 blocks in a path,"CA31R, zeros | 10660",1,36.642,95.930
+3,40 blocks in a path,those that gain | 10660,1,227.604,881.968
+3,40 blocks in a path,"all earlier, zeros | 10660",1,36.482,95.937
+3,40 blocks in a path,"those that gain, zeros | 10660",1,36.048,95.939
+3,14 + 13 + 13 planes,CA31R | 780,1,102.761,144.879
+3,14 + 13 + 13 planes,"CA31R, zeros | 780",1,89.940,169.068
+3,14 + 13 + 13 planes,those that gain | 780,1,114.647,146.953
+3,14 + 13 + 13 planes,"all earlier, zeros | 780",1,129.002,188.473
+3,14 + 13 + 13 planes,"those that gain, zeros | 780",1,137.735,189.151
+3,14 + 13 + 13 planes,CA31R | 10660,1,130.391,203.262
+3,14 + 13 + 13 planes,"CA31R, zeros | 10660",1,93.293,169.069
+3,14 + 13 + 13 planes,those that gain | 10660,1,906.592,888.618
+3,14 + 13 + 13 planes,"all earlier, zeros | 10660",1,654.899,843.981
+3,14 + 13 + 13 planes,"those that gain, zeros | 10660",1,874.080,855.002
+3,40 blocks with two images,CA31R | 780,1,15.972,19.226
+3,40 blocks with two images,"CA31R, zeros | 780",1,14.261,21.839
+3,40 blocks with two images,those that gain | 780,1,13.766,19.241
+3,40 blocks with two images,"all earlier, zeros | 780",1,13.471,21.852
+3,40 blocks with two images,"those that gain, zeros | 780",1,13.887,21.853
+3,40 blocks with two images,CA31R | 10660,1,13.909,19.227
+3,40 blocks with two images,"CA31R, zeros | 10660",1,14.129,21.840
+3,40 blocks with two images,those that gain | 10660,1,13.473,19.242
+3,40 blocks with two images,"all earlier, zeros | 10660",1,14.063,21.853
+3,40 blocks with two images,"those that gain, zeros | 10660",1,13.708,21.853
+3,10 blocks with one bit each,CA31R | 45,1,3.444,4.291
+3,10 blocks with one bit each,"CA31R, zeros | 45",1,3.636,4.352
+3,10 blocks with one bit each,those that gain | 45,1,3.532,4.317
+3,10 blocks with one bit each,"all earlier, zeros | 45",1,3.461,4.395
+3,10 blocks with one bit each,"those that gain, zeros | 45",1,3.517,4.378
+3,10 blocks with one bit each,CA31R | 165,1,15.381,28.589
+3,10 blocks with one bit each,"CA31R, zeros | 165",1,15.657,28.650
+3,10 blocks with one bit each,those that gain | 165,1,16.952,29.011
+3,10 blocks with one bit each,"all earlier, zeros | 165",1,17.407,29.222
+3,10 blocks with one bit each,"those that gain, zeros | 165",1,16.979,29.072
+3,even sums,CA31R | 6,1,0.874,0.278
+3,even sums,"CA31R, zeros | 6",1,0.859,0.283
+3,even sums,those that gain | 6,1,0.934,0.281
+3,even sums,"all earlier, zeros | 6",1,0.912,0.286
+3,even sums,"those that gain, zeros | 6",1,0.867,0.286
+3,even sums,CA31R | 10,1,1.023,0.410
+3,even sums,"CA31R, zeros | 10",1,1.025,0.415
+3,even sums,those that gain | 10,1,0.978,0.428
+3,even sums,"all earlier, zeros | 10",1,1.040,0.432
+3,even sums,"those that gain, zeros | 10",1,1.068,0.434
+3,odd sums,CA31R | 6,1,0.964,0.278
+3,odd sums,"CA31R, zeros | 6",1,0.950,0.283
+3,odd sums,those that gain | 6,1,0.907,0.281
+3,odd sums,"all earlier, zeros | 6",1,0.807,0.286
+3,odd sums,"those that gain, zeros | 6",1,0.984,0.286
+3,odd sums,CA31R | 10,1,0.986,0.410
+3,odd sums,"CA31R, zeros | 10",1,1.042,0.415
+3,odd sums,those that gain | 10,1,1.032,0.428
+3,odd sums,"all earlier, zeros | 10",1,1.089,0.432
+3,odd sums,"those that gain, zeros | 10",1,1.019,0.434
+3,start and stop,- | -,0,0.556,0.073
+3,20 rows and 20 columns,CA31R | 780,1,112.325,153.061
+3,20 rows and 20 columns,"CA31R, zeros | 780",1,64.653,98.074
+3,20 rows and 20 columns,those that gain | 780,1,96.149,123.972
+3,20 rows and 20 columns,"all earlier, zeros | 780",1,55.212,73.422
+3,20 rows and 20 columns,"those that gain, zeros | 780",1,63.075,74.174
+3,20 rows and 20 columns,CA31R | 10660,1,110.476,153.062
+3,20 rows and 20 columns,"CA31R, zeros | 10660",1,66.278,98.075
+3,20 rows and 20 columns,those that gain | 10660,1,97.147,123.973
+3,20 rows and 20 columns,"all earlier, zeros | 10660",1,55.948,73.423
+3,20 rows and 20 columns,"those that gain, zeros | 10660",1,63.464,74.175
+3,40 blocks in a ring,CA31R | 780,1,218.751,857.035
+3,40 blocks in a ring,"CA31R, zeros | 780",1,44.865,144.332
+3,40 blocks in a ring,those that gain | 780,1,214.536,857.102
+3,40 blocks in a ring,"all earlier, zeros | 780",1,43.886,144.340
+4,40 blocks in a ring,"those that gain, zeros | 10660",1,44.993,144.343
+4,40 blocks in a path,CA31R | 780,1,219.327,881.903
+4,40 blocks in a path,"CA31R, zeros | 780",1,34.331,95.930
+4,40 blocks in a path,those that gain | 780,1,221.514,881.967
+4,40 blocks in a path,"all earlier, zeros | 780",1,36.341,95.936
+4,40 blocks in a path,"those that gain, zeros | 780",1,35.730,95.938
+4,40 blocks in a path,CA31R | 10660,1,220.984,881.904
+4,40 blocks in a path,"CA31R, zeros | 10660",1,34.873,95.930
+4,40 blocks in a path,those that gain | 10660,1,222.242,881.968
+4,40 blocks in a path,"all earlier, zeros | 10660",1,34.069,95.937
+4,40 blocks in a path,"those that gain, zeros | 10660",1,38.137,95.939
+4,14 + 13 + 13 planes,CA31R | 780,1,102.453,144.879
+4,14 + 13 + 13 planes,"CA31R, zeros | 780",1,89.381,169.068
+4,14 + 13 + 13 planes,those that gain | 780,1,115.687,146.953
+4,14 + 13 + 13 planes,"all earlier, zeros | 780",1,128.561,188.473
+4,14 + 13 + 13 planes,"those that gain, zeros | 780",1,138.011,189.151
+4,14 + 13 + 13 planes,CA31R | 10660,1,127.591,203.262
+4,14 + 13 + 13 planes,"CA31R, zeros | 10660",1,89.847,169.069
+4,14 + 13 + 13 planes,those that gain | 10660,1,905.964,888.618
+4,14 + 13 + 13 planes,"all earlier, zeros | 10660",1,654.273,843.981
+4,14 + 13 + 13 planes,"those that gain, zeros | 10660",1,867.786,855.002
+4,40 blocks with two images,CA31R | 780,1,13.497,19.226
+4,40 blocks with two images,"CA31R, zeros | 780",1,13.430,21.839
+4,40 blocks with two images,those that gain | 780,1,13.475,19.241
+4,40 blocks with two images,"all earlier, zeros | 780",1,13.175,21.852
+4,40 blocks with two images,"those that gain, zeros | 780",1,13.154,21.853
+4,40 blocks with two images,CA31R | 10660,1,13.066,19.227
+4,40 blocks with two images,"CA31R, zeros | 10660",1,13.865,21.840
+4,40 blocks with two images,those that gain | 10660,1,13.419,19.242
+4,40 blocks with two images,"all earlier, zeros | 10660",1,13.364,21.853
+4,40 blocks with two images,"those that gain, zeros | 10660",1,13.495,21.853
+4,10 blocks with one bit each,CA31R | 45,1,3.569,4.291
+4,10 blocks with one bit each,"CA31R, zeros | 45",1,3.441,4.352
+4,10 blocks with one bit each,those that gain | 45,1,3.504,4.317
+4,10 blocks with one bit each,"all earlier, zeros | 45",1,3.340,4.395
+4,10 blocks with one bit each,"those that gain, zeros | 45",1,3.443,4.378
+4,10 blocks with one bit each,CA31R | 165,1,15.548,28.589
+4,10 blocks with one bit each,"CA31R, zeros | 165",1,15.413,28.650
+4,10 blocks with one bit each,those that gain | 165,1,16.430,29.011
+4,10 blocks with one bit each,"all earlier, zeros | 165",1,16.326,29.222
+4,10 blocks with one bit each,"those that gain, zeros | 165",1,16.333,29.072
+4,even sums,CA31R | 6,1,0.908,0.278
+4,even sums,"CA31R, zeros | 6",1,0.910,0.283
+4,even sums,those that gain | 6,1,0.838,0.281
+4,even sums,"all earlier, zeros | 6",1,0.848,0.286
+4,even sums,"those that gain, zeros | 6",1,0.909,0.286
+4,even sums,CA31R | 10,1,0.977,0.410
+4,even sums,"CA31R, zeros | 10",1,0.984,0.415
+4,even sums,those that gain | 10,1,1.017,0.428
+4,even sums,"all earlier, zeros | 10",1,1.003,0.432
+4,even sums,"those that gain, zeros | 10",1,1.072,0.434
+4,odd sums,CA31R | 6,1,0.865,0.278
+4,odd sums,"CA31R, zeros | 6",1,0.888,0.283
+4,odd sums,those that gain | 6,1,0.881,0.281
+4,odd sums,"all earlier, zeros | 6",1,1.004,0.286
+4,odd sums,"those that gain, zeros | 6",1,0.886,0.286
+4,odd sums,CA31R | 10,1,1.066,0.410
+4,odd sums,"CA31R, zeros | 10",1,1.049,0.415
+4,odd sums,those that gain | 10,1,1.137,0.428
+4,odd sums,"all earlier, zeros | 10",1,1.074,0.432
+4,odd sums,"those that gain, zeros | 10",1,1.035,0.434
+4,start and stop,- | -,0,0.581,0.073
+4,20 rows and 20 columns,CA31R | 780,1,113.542,153.061
+4,20 rows and 20 columns,"CA31R, zeros | 780",1,65.746,98.074
+4,20 rows and 20 columns,those that gain | 780,1,97.487,123.972
+4,20 rows and 20 columns,"all earlier, zeros | 780",1,54.760,73.422
+4,20 rows and 20 columns,"those that gain, zeros | 780",1,63.144,74.174
+4,20 rows and 20 columns,CA31R | 10660,1,112.916,153.062
+4,20 rows and 20 columns,"CA31R, zeros | 10660",1,64.627,98.075
+4,20 rows and 20 columns,those that gain | 10660,1,95.664,123.973
+4,20 rows and 20 columns,"all earlier, zeros | 10660",1,55.550,73.423
+4,20 rows and 20 columns,"those that gain, zeros | 10660",1,62.283,74.175
+4,40 blocks in a ring,CA31R | 780,1,212.320,857.035
+4,40 blocks in a ring,"CA31R, zeros | 780",1,42.867,144.332
+4,40 blocks in a ring,those that gain | 780,1,211.577,857.102
+4,40 blocks in a ring,"all earlier, zeros | 780",1,43.247,144.340
+4,40 blocks in a ring,"those that gain, zeros | 780",1,44.600,144.342
+4,40 blocks in a ring,CA31R | 10660,1,216.498,857.036
+4,40 blocks in a ring,"CA31R, zeros | 10660",1,44.020,144.333
+4,40 blocks in a ring,those that gain | 10660,1,216.457,857.103
+4,40 blocks in a ring,"all earlier, zeros | 10660",1,43.619,144.341
+5,40 blocks in a path,"those that gain, zeros | 780",1,34.224,95.938
+5,40 blocks in a path,CA31R | 10660,1,227.863,881.904
+5,40 blocks in a path,"CA31R, zeros | 10660",1,34.535,95.930
+5,40 blocks in a path,those that gain | 10660,1,224.613,881.968
+5,40 blocks in a path,"all earlier, zeros | 10660",1,35.062,95.937
+5,40 blocks in a path,"those that gain, zeros | 10660",1,35.797,95.939
+5,14 + 13 + 13 planes,CA31R | 780,1,101.899,144.879
+5,14 + 13 + 13 planes,"CA31R, zeros | 780",1,87.851,169.068
+5,14 + 13 + 13 planes,those that gain | 780,1,111.766,146.953
+5,14 + 13 + 13 planes,"all earlier, zeros | 780",1,124.926,188.473
+5,14 + 13 + 13 planes,"those that gain, zeros | 780",1,135.553,189.151
+5,14 + 13 + 13 planes,CA31R | 10660,1,122.806,203.262
+5,14 + 13 + 13 planes,"CA31R, zeros | 10660",1,87.314,169.069
+5,14 + 13 + 13 planes,those that gain | 10660,1,895.682,888.618
+5,14 + 13 + 13 planes,"all earlier, zeros | 10660",1,647.742,843.981
+5,14 + 13 + 13 planes,"those that gain, zeros | 10660",1,862.512,855.002
+5,40 blocks with two images,CA31R | 780,1,13.489,19.226
+5,40 blocks with two images,"CA31R, zeros | 780",1,13.235,21.839
+5,40 blocks with two images,those that gain | 780,1,13.573,19.241
+5,40 blocks with two images,"all earlier, zeros | 780",1,13.213,21.852
+5,40 blocks with two images,"those that gain, zeros | 780",1,13.446,21.853
+5,40 blocks with two images,CA31R | 10660,1,13.516,19.227
+5,40 blocks with two images,"CA31R, zeros | 10660",1,13.407,21.840
+5,40 blocks with two images,those that gain | 10660,1,13.247,19.242
+5,40 blocks with two images,"all earlier, zeros | 10660",1,13.604,21.853
+5,40 blocks with two images,"those that gain, zeros | 10660",1,13.474,21.853
+5,10 blocks with one bit each,CA31R | 45,1,3.465,4.291
+5,10 blocks with one bit each,"CA31R, zeros | 45",1,3.414,4.352
+5,10 blocks with one bit each,those that gain | 45,1,3.317,4.317
+5,10 blocks with one bit each,"all earlier, zeros | 45",1,3.415,4.395
+5,10 blocks with one bit each,"those that gain, zeros | 45",1,3.378,4.378
+5,10 blocks with one bit each,CA31R | 165,1,15.193,28.589
+5,10 blocks with one bit each,"CA31R, zeros | 165",1,15.038,28.650
+5,10 blocks with one bit each,those that gain | 165,1,16.198,29.011
+5,10 blocks with one bit each,"all earlier, zeros | 165",1,16.140,29.222
+5,10 blocks with one bit each,"those that gain, zeros | 165",1,16.135,29.072
+5,even sums,CA31R | 6,1,0.837,0.278
+5,even sums,"CA31R, zeros | 6",1,0.861,0.283
+5,even sums,those that gain | 6,1,0.820,0.281
+5,even sums,"all earlier, zeros | 6",1,0.839,0.286
+5,even sums,"those that gain, zeros | 6",1,0.779,0.286
+5,even sums,CA31R | 10,1,0.949,0.410
+5,even sums,"CA31R, zeros | 10",1,0.879,0.415
+5,even sums,those that gain | 10,1,0.957,0.428
+5,even sums,"all earlier, zeros | 10",1,0.882,0.432
+5,even sums,"those that gain, zeros | 10",1,0.943,0.434
+5,odd sums,CA31R | 6,1,0.792,0.278
+5,odd sums,"CA31R, zeros | 6",1,0.796,0.283
+5,odd sums,those that gain | 6,1,0.882,0.281
+5,odd sums,"all earlier, zeros | 6",1,0.844,0.286
+5,odd sums,"those that gain, zeros | 6",1,0.804,0.286
+5,odd sums,CA31R | 10,1,0.916,0.410
+5,odd sums,"CA31R, zeros | 10",1,0.919,0.415
+5,odd sums,those that gain | 10,1,0.973,0.428
+5,odd sums,"all earlier, zeros | 10",1,0.983,0.432
+5,odd sums,"those that gain, zeros | 10",1,0.929,0.434
+5,start and stop,- | -,0,0.609,0.073
+5,20 rows and 20 columns,CA31R | 780,1,111.320,153.061
+5,20 rows and 20 columns,"CA31R, zeros | 780",1,65.742,98.074
+5,20 rows and 20 columns,those that gain | 780,1,94.990,123.972
+5,20 rows and 20 columns,"all earlier, zeros | 780",1,54.168,73.422
+5,20 rows and 20 columns,"those that gain, zeros | 780",1,62.742,74.174
+5,20 rows and 20 columns,CA31R | 10660,1,112.826,153.062
+5,20 rows and 20 columns,"CA31R, zeros | 10660",1,64.167,98.075
+5,20 rows and 20 columns,those that gain | 10660,1,94.331,123.973
+5,20 rows and 20 columns,"all earlier, zeros | 10660",1,55.052,73.423
+5,20 rows and 20 columns,"those that gain, zeros | 10660",1,62.098,74.175
+5,40 blocks in a ring,CA31R | 780,1,212.273,857.035
+5,40 blocks in a ring,"CA31R, zeros | 780",1,43.189,144.332
+5,40 blocks in a ring,those that gain | 780,1,215.391,857.102
+5,40 blocks in a ring,"all earlier, zeros | 780",1,44.059,144.340
+5,40 blocks in a ring,"those that gain, zeros | 780",1,44.052,144.342
+5,40 blocks in a ring,CA31R | 10660,1,213.259,857.036
+5,40 blocks in a ring,"CA31R, zeros | 10660",1,43.747,144.333
+5,40 blocks in a ring,those that gain | 10660,1,212.648,857.103
+5,40 blocks in a ring,"all earlier, zeros | 10660",1,45.162,144.341
+5,40 blocks in a ring,"those that gain, zeros | 10660",1,43.642,144.343
+5,40 blocks in a path,CA31R | 780,1,221.190,881.903
+5,40 blocks in a path,"CA31R, zeros | 780",1,35.442,95.930
+5,40 blocks in a path,those that gain | 780,1,226.945,881.967
+5,40 blocks in a path,"all earlier, zeros | 780",1,34.899,95.936
+6,40 blocks in a path,"those that gain, zeros | 10660",1,35.421,95.939
+6,14 + 13 + 13 planes,CA31R | 780,1,101.323,144.879
+6,14 + 13 + 13 planes,"CA31R, zeros | 780",1,88.737,169.068
+6,14 + 13 + 13 planes,those that gain | 780,1,112.781,146.953
+6,14 + 13 + 13 planes,"all earlier, zeros | 780",1,126.109,188.473
+6,14 + 13 + 13 planes,"those that gain, zeros | 780",1,132.800,189.151
+6,14 + 13 + 13 planes,CA31R | 10660,1,123.965,203.262
+6,14 + 13 + 13 planes,"CA31R, zeros | 10660",1,85.764,169.069
+6,14 + 13 + 13 planes,those that gain | 10660,1,893.030,888.618
+6,14 + 13 + 13 planes,"all earlier, zeros | 10660",1,655.900,843.981
+6,14 + 13 + 13 planes,"those that gain, zeros | 10660",1,871.020,855.002
+6,40 blocks with two images,CA31R | 780,1,13.450,19.226
+6,40 blocks with two images,"CA31R, zeros | 780",1,13.727,21.839
+6,40 blocks with two images,those that gain | 780,1,14.194,19.241
+6,40 blocks with two images,"all earlier, zeros | 780",1,14.274,21.852
+6,40 blocks with two images,"those that gain, zeros | 780",1,14.277,21.853
+6,40 blocks with two images,CA31R | 10660,1,14.187,19.227
+6,40 blocks with two images,"CA31R, zeros | 10660",1,13.849,21.840
+6,40 blocks with two images,those that gain | 10660,1,13.440,19.242
+6,40 blocks with two images,"all earlier, zeros | 10660",1,13.599,21.853
+6,40 blocks with two images,"those that gain, zeros | 10660",1,13.412,21.853
+6,10 blocks with one bit each,CA31R | 45,1,3.292,4.291
+6,10 blocks with one bit each,"CA31R, zeros | 45",1,3.293,4.352
+6,10 blocks with one bit each,those that gain | 45,1,3.314,4.317
+6,10 blocks with one bit each,"all earlier, zeros | 45",1,3.462,4.395
+6,10 blocks with one bit each,"those that gain, zeros | 45",1,3.500,4.378
+6,10 blocks with one bit each,CA31R | 165,1,15.272,28.589
+6,10 blocks with one bit each,"CA31R, zeros | 165",1,15.587,28.650
+6,10 blocks with one bit each,those that gain | 165,1,16.773,29.011
+6,10 blocks with one bit each,"all earlier, zeros | 165",1,16.762,29.222
+6,10 blocks with one bit each,"those that gain, zeros | 165",1,17.175,29.072
+6,even sums,CA31R | 6,1,1.008,0.278
+6,even sums,"CA31R, zeros | 6",1,1.022,0.283
+6,even sums,those that gain | 6,1,0.959,0.281
+6,even sums,"all earlier, zeros | 6",1,0.929,0.286
+6,even sums,"those that gain, zeros | 6",1,1.006,0.286
+6,even sums,CA31R | 10,1,0.961,0.410
+6,even sums,"CA31R, zeros | 10",1,1.029,0.415
+6,even sums,those that gain | 10,1,1.006,0.428
+6,even sums,"all earlier, zeros | 10",1,1.177,0.432
+6,even sums,"those that gain, zeros | 10",1,1.085,0.434
+6,odd sums,CA31R | 6,1,0.966,0.278
+6,odd sums,"CA31R, zeros | 6",1,0.929,0.283
+6,odd sums,those that gain | 6,1,0.873,0.281
+6,odd sums,"all earlier, zeros | 6",1,0.926,0.286
+6,odd sums,"those that gain, zeros | 6",1,0.841,0.286
+6,odd sums,CA31R | 10,1,0.961,0.410
+6,odd sums,"CA31R, zeros | 10",1,0.968,0.415
+6,odd sums,those that gain | 10,1,1.006,0.428
+6,odd sums,"all earlier, zeros | 10",1,0.974,0.432
+6,odd sums,"those that gain, zeros | 10",1,1.006,0.434
+6,start and stop,- | -,0,0.627,0.073
+6,20 rows and 20 columns,CA31R | 780,1,115.647,153.061
+6,20 rows and 20 columns,"CA31R, zeros | 780",1,67.678,98.074
+6,20 rows and 20 columns,those that gain | 780,1,100.207,123.972
+6,20 rows and 20 columns,"all earlier, zeros | 780",1,57.657,73.422
+6,20 rows and 20 columns,"those that gain, zeros | 780",1,66.925,74.174
+6,20 rows and 20 columns,CA31R | 10660,1,114.274,153.062
+6,20 rows and 20 columns,"CA31R, zeros | 10660",1,67.655,98.075
+6,20 rows and 20 columns,those that gain | 10660,1,99.235,123.973
+6,20 rows and 20 columns,"all earlier, zeros | 10660",1,56.845,73.423
+6,20 rows and 20 columns,"those that gain, zeros | 10660",1,64.242,74.175
+6,40 blocks in a ring,CA31R | 780,1,218.726,857.035
+6,40 blocks in a ring,"CA31R, zeros | 780",1,45.663,144.332
+6,40 blocks in a ring,those that gain | 780,1,222.914,857.102
+6,40 blocks in a ring,"all earlier, zeros | 780",1,44.583,144.340
+6,40 blocks in a ring,"those that gain, zeros | 780",1,44.500,144.342
+6,40 blocks in a ring,CA31R | 10660,1,214.750,857.036
+6,40 blocks in a ring,"CA31R, zeros | 10660",1,42.391,144.333
+6,40 blocks in a ring,those that gain | 10660,1,217.021,857.103
+6,40 blocks in a ring,"all earlier, zeros | 10660",1,46.627,144.341
+6,40 blocks in a ring,"those that gain, zeros | 10660",1,47.240,144.343
+6,40 blocks in a path,CA31R | 780,1,232.883,881.903
+6,40 blocks in a path,"CA31R, zeros | 780",1,35.010,95.930
+6,40 blocks in a path,those that gain | 780,1,232.701,881.967
+6,40 blocks in a path,"all earlier, zeros | 780",1,35.595,95.936
+6,40 blocks in a path,"those that gain, zeros | 780",1,36.720,95.938
+6,40 blocks in a path,CA31R | 10660,1,227.330,881.904
+6,40 blocks in a path,"CA31R, zeros | 10660",1,35.451,95.930
+6,40 blocks in a path,those that gain | 10660,1,220.861,881.968
+6,40 blocks in a path,"all earlier, zeros | 10660",1,35.540,95.937
+7,14 + 13 + 13 planes,"those that gain, zeros | 780",1,135.685,189.151
+7,14 + 13 + 13 planes,CA31R | 10660,1,123.293,203.262
+7,14 + 13 + 13 planes,"CA31R, zeros | 10660",1,87.813,169.069
+7,14 + 13 + 13 planes,those that gain | 10660,1,900.077,888.618
+7,14 + 13 + 13 planes,"all earlier, zeros | 10660",1,649.689,843.981
+7,14 + 13 + 13 planes,"those that gain, zeros | 10660",1,873.116,855.002
+7,40 blocks with two images,CA31R | 780,1,13.155,19.226
+7,40 blocks with two images,"CA31R, zeros | 780",1,13.289,21.839
+7,40 blocks with two images,those that gain | 780,1,13.216,19.241
+7,40 blocks with two images,"all earlier, zeros | 780",1,13.994,21.852
+7,40 blocks with two images,"those that gain, zeros | 780",1,14.557,21.853
+7,40 blocks with two images,CA31R | 10660,1,13.341,19.227
+7,40 blocks with two images,"CA31R, zeros | 10660",1,13.551,21.840
+7,40 blocks with two images,those that gain | 10660,1,13.553,19.242
+7,40 blocks with two images,"all earlier, zeros | 10660",1,14.115,21.853
+7,40 blocks with two images,"those that gain, zeros | 10660",1,13.928,21.853
+7,10 blocks with one bit each,CA31R | 45,1,3.395,4.291
+7,10 blocks with one bit each,"CA31R, zeros | 45",1,3.525,4.352
+7,10 blocks with one bit each,those that gain | 45,1,3.456,4.317
+7,10 blocks with one bit each,"all earlier, zeros | 45",1,3.494,4.395
+7,10 blocks with one bit each,"those that gain, zeros | 45",1,3.492,4.378
+7,10 blocks with one bit each,CA31R | 165,1,15.801,28.589
+7,10 blocks with one bit each,"CA31R, zeros | 165",1,15.340,28.650
+7,10 blocks with one bit each,those that gain | 165,1,16.524,29.011
+7,10 blocks with one bit each,"all earlier, zeros | 165",1,16.694,29.222
+7,10 blocks with one bit each,"those that gain, zeros | 165",1,16.275,29.072
+7,even sums,CA31R | 6,1,0.822,0.278
+7,even sums,"CA31R, zeros | 6",1,0.832,0.283
+7,even sums,those that gain | 6,1,0.985,0.281
+7,even sums,"all earlier, zeros | 6",1,0.885,0.286
+7,even sums,"those that gain, zeros | 6",1,0.938,0.286
+7,even sums,CA31R | 10,1,1.128,0.410
+7,even sums,"CA31R, zeros | 10",1,0.957,0.415
+7,even sums,those that gain | 10,1,1.092,0.428
+7,even sums,"all earlier, zeros | 10",1,1.036,0.432
+7,even sums,"those that gain, zeros | 10",1,1.015,0.434
+7,odd sums,CA31R | 6,1,1.039,0.278
+7,odd sums,"CA31R, zeros | 6",1,1.039,0.283
+7,odd sums,those that gain | 6,1,0.865,0.281
+7,odd sums,"all earlier, zeros | 6",1,1.085,0.286
+7,odd sums,"those that gain, zeros | 6",1,0.891,0.286
+7,odd sums,CA31R | 10,1,1.041,0.410
+7,odd sums,"CA31R, zeros | 10",1,1.088,0.415
+7,odd sums,those that gain | 10,1,1.040,0.428
+7,odd sums,"all earlier, zeros | 10",1,1.109,0.432
+7,odd sums,"those that gain, zeros | 10",1,1.181,0.434
+7,start and stop,- | -,0,0.720,0.073
+7,20 rows and 20 columns,CA31R | 780,1,113.181,153.061
+7,20 rows and 20 columns,"CA31R, zeros | 780",1,64.120,98.074
+7,20 rows and 20 columns,those that gain | 780,1,96.285,123.972
+7,20 rows and 20 columns,"all earlier, zeros | 780",1,54.919,73.422
+7,20 rows and 20 columns,"those that gain, zeros | 780",1,62.717,74.174
+7,20 rows and 20 columns,CA31R | 10660,1,112.576,153.062
+7,20 rows and 20 columns,"CA31R, zeros | 10660",1,66.234,98.075
+7,20 rows and 20 columns,those that gain | 10660,1,97.120,123.973
+7,20 rows and 20 columns,"all earlier, zeros | 10660",1,53.795,73.423
+7,20 rows and 20 columns,"those that gain, zeros | 10660",1,61.134,74.175
+7,40 blocks in a ring,CA31R | 780,1,213.392,857.035
+7,40 blocks in a ring,"CA31R, zeros | 780",1,43.800,144.332
+7,40 blocks in a ring,those that gain | 780,1,213.948,857.102
+7,40 blocks in a ring,"all earlier, zeros | 780",1,44.220,144.340
+7,40 blocks in a ring,"those that gain, zeros | 780",1,44.430,144.342
+7,40 blocks in a ring,CA31R | 10660,1,221.855,857.036
+7,40 blocks in a ring,"CA31R, zeros | 10660",1,47.791,144.333
+7,40 blocks in a ring,those that gain | 10660,1,219.532,857.103
+7,40 blocks in a ring,"all earlier, zeros | 10660",1,43.937,144.341
+7,40 blocks in a ring,"those that gain, zeros | 10660",1,44.342,144.343
+7,40 blocks in a path,CA31R | 780,1,224.910,881.903
+7,40 blocks in a path,"CA31R, zeros | 780",1,33.565,95.930
+7,40 blocks in a path,those that gain | 780,1,221.040,881.967
+7,40 blocks in a path,"all earlier, zeros | 780",1,33.741,95.936
+7,40 blocks in a path,"those that gain, zeros | 780",1,34.937,95.938
+7,40 blocks in a path,CA31R | 10660,1,217.992,881.904
+7,40 blocks in a path,"CA31R, zeros | 10660",1,32.698,95.930
+7,40 blocks in a path,those that gain | 10660,1,227.429,881.968
+7,40 blocks in a path,"all earlier, zeros | 10660",1,35.373,95.937
+7,40 blocks in a path,"those that gain, zeros | 10660",1,35.211,95.939
+7,14 + 13 + 13 planes,CA31R | 780,1,101.560,144.879
+7,14 + 13 + 13 planes,"CA31R, zeros | 780",1,88.066,169.068
+7,14 + 13 + 13 planes,those that gain | 780,1,114.000,146.953
+7,14 + 13 + 13 planes,"all earlier, zeros | 780",1,128.022,188.473
