@@ -1,0 +1,122 @@
+compared: 8000 families of four blocks
+requests: 360000
+0 solves and 0 more, a question for the four: the client knows the number: 57
+0 solves and 0 more, a question for the four: the number is known in the end: 57
+0 solves and 0 more, a question for the four: the four were asked for: 0
+0 solves and 0 more, a question for the four: known without asking for the four: 0
+0 solves and 0 more, a question for the four: solves in the way out: 0
+0 solves and 4 more, a question for the four: the client knows the number: 57
+0 solves and 4 more, a question for the four: the number is known in the end: 3405
+0 solves and 4 more, a question for the four: the four were asked for: 0
+0 solves and 4 more, a question for the four: known without asking for the four: 3348
+0 solves and 4 more, a question for the four: solves in the way out: 28291
+0 solves and 10 more, a question for the four: the client knows the number: 57
+0 solves and 10 more, a question for the four: the number is known in the end: 8000
+0 solves and 10 more, a question for the four: the four were asked for: 486
+0 solves and 10 more, a question for the four: known without asking for the four: 7457
+0 solves and 10 more, a question for the four: solves in the way out: 42348
+3 solves and 0 more, a question for the four: the client knows the number: 3301
+3 solves and 0 more, a question for the four: the number is known in the end: 3301
+3 solves and 0 more, a question for the four: the four were asked for: 0
+3 solves and 0 more, a question for the four: known without asking for the four: 0
+3 solves and 0 more, a question for the four: solves in the way out: 0
+3 solves and 4 more, a question for the four: the client knows the number: 3301
+3 solves and 4 more, a question for the four: the number is known in the end: 6879
+3 solves and 4 more, a question for the four: the four were asked for: 62
+3 solves and 4 more, a question for the four: known without asking for the four: 3516
+3 solves and 4 more, a question for the four: solves in the way out: 15580
+3 solves and 10 more, a question for the four: the client knows the number: 3301
+3 solves and 10 more, a question for the four: the number is known in the end: 8000
+3 solves and 10 more, a question for the four: the four were asked for: 486
+3 solves and 10 more, a question for the four: known without asking for the four: 4213
+3 solves and 10 more, a question for the four: solves in the way out: 17378
+6 solves and 0 more, a question for the four: the client knows the number: 5949
+6 solves and 0 more, a question for the four: the number is known in the end: 5949
+6 solves and 0 more, a question for the four: the four were asked for: 0
+6 solves and 0 more, a question for the four: known without asking for the four: 0
+6 solves and 0 more, a question for the four: solves in the way out: 0
+6 solves and 4 more, a question for the four: the client knows the number: 5949
+6 solves and 4 more, a question for the four: the number is known in the end: 8000
+6 solves and 4 more, a question for the four: the four were asked for: 486
+6 solves and 4 more, a question for the four: known without asking for the four: 1565
+6 solves and 4 more, a question for the four: solves in the way out: 3801
+6 solves and 10 more, a question for the four: the client knows the number: 5949
+6 solves and 10 more, a question for the four: the number is known in the end: 8000
+6 solves and 10 more, a question for the four: the four were asked for: 486
+6 solves and 10 more, a question for the four: known without asking for the four: 1565
+6 solves and 10 more, a question for the four: solves in the way out: 3801
+8 solves and 0 more, a question for the four: the client knows the number: 7562
+8 solves and 0 more, a question for the four: the number is known in the end: 7693
+8 solves and 0 more, a question for the four: the four were asked for: 0
+8 solves and 0 more, a question for the four: known without asking for the four: 131
+8 solves and 0 more, a question for the four: solves in the way out: 0
+8 solves and 4 more, a question for the four: the client knows the number: 7562
+8 solves and 4 more, a question for the four: the number is known in the end: 8000
+8 solves and 4 more, a question for the four: the four were asked for: 176
+8 solves and 4 more, a question for the four: known without asking for the four: 262
+8 solves and 4 more, a question for the four: solves in the way out: 614
+8 solves and 10 more, a question for the four: the client knows the number: 7562
+8 solves and 10 more, a question for the four: the number is known in the end: 8000
+8 solves and 10 more, a question for the four: the four were asked for: 176
+8 solves and 10 more, a question for the four: known without asking for the four: 262
+8 solves and 10 more, a question for the four: solves in the way out: 614
+10 solves and 0 more, a question for the four: the client knows the number: 7706
+10 solves and 0 more, a question for the four: the number is known in the end: 8000
+10 solves and 0 more, a question for the four: the four were asked for: 104
+10 solves and 0 more, a question for the four: known without asking for the four: 190
+10 solves and 0 more, a question for the four: solves in the way out: 77
+10 solves and 4 more, a question for the four: the client knows the number: 7706
+10 solves and 4 more, a question for the four: the number is known in the end: 8000
+10 solves and 4 more, a question for the four: the four were asked for: 104
+10 solves and 4 more, a question for the four: known without asking for the four: 190
+10 solves and 4 more, a question for the four: solves in the way out: 77
+10 solves and 10 more, a question for the four: the client knows the number: 7706
+10 solves and 10 more, a question for the four: the number is known in the end: 8000
+10 solves and 10 more, a question for the four: the four were asked for: 104
+10 solves and 10 more, a question for the four: known without asking for the four: 190
+10 solves and 10 more, a question for the four: solves in the way out: 77
+refused: 7 malformed requests
+what one request does. The client has ten solves, and the way out one question for the four and no more solves
+blocks: how many were numbered, with the four single ones; rows: marked in the table; meet: steps along names in CA13H's store
+request | the number | way | lower | upper | solves left | questions left | blocks | rows | meet
+even sums, 0 more bits | 7 | the client | 7 | 8 | 0 | 0 | 14 | 0 | 281
+even sums, 0 more bits | 7 | with the way out | 7 | 7 | 0 | 0 | 15 | 0 | 372
+even sums, 0 more bits | 7 | table of all rows | 7 | 7 | - | - | 0 | 16 | 0
+odd sums, 0 more bits | 8 | the client | 7 | 8 | 0 | 0 | 14 | 0 | 281
+odd sums, 0 more bits | 8 | with the way out | 8 | 8 | 0 | 0 | 15 | 0 | 372
+odd sums, 0 more bits | 8 | table of all rows | 8 | 8 | - | - | 0 | 16 | 0
+one of four bits, 0 more bits | 15 | the client | 14 | 16 | 0 | 0 | 14 | 0 | 418
+one of four bits, 0 more bits | 15 | with the way out | 15 | 15 | 0 | 0 | 15 | 0 | 554
+one of four bits, 0 more bits | 15 | table of all rows | 15 | 15 | - | - | 0 | 32 | 0
+even sums, 5 more bits | 224 | the client | 224 | 256 | 0 | 0 | 14 | 0 | 1101
+even sums, 5 more bits | 224 | with the way out | 224 | 224 | 0 | 0 | 15 | 0 | 1512
+even sums, 5 more bits | 224 | table of all rows | 224 | 224 | - | - | 0 | 512 | 0
+odd sums, 5 more bits | 256 | the client | 224 | 256 | 0 | 0 | 14 | 0 | 1101
+odd sums, 5 more bits | 256 | with the way out | 256 | 256 | 0 | 0 | 15 | 0 | 1512
+odd sums, 5 more bits | 256 | table of all rows | 256 | 256 | - | - | 0 | 512 | 0
+one of four bits, 5 more bits | 480 | the client | 448 | 512 | 0 | 0 | 14 | 0 | 1348
+one of four bits, 5 more bits | 480 | with the way out | 480 | 480 | 0 | 0 | 15 | 0 | 1844
+one of four bits, 5 more bits | 480 | table of all rows | 480 | 480 | - | - | 0 | 1024 | 0
+even sums, 9 more bits | 3584 | the client | 3584 | 4096 | 0 | 0 | 14 | 0 | 2153
+even sums, 9 more bits | 3584 | with the way out | 3584 | 3584 | 0 | 0 | 15 | 0 | 2982
+even sums, 9 more bits | 3584 | table of all rows | 3584 | 3584 | - | - | 0 | 8192 | 0
+odd sums, 9 more bits | 4096 | the client | 3584 | 4096 | 0 | 0 | 14 | 0 | 2153
+odd sums, 9 more bits | 4096 | with the way out | 4096 | 4096 | 0 | 0 | 15 | 0 | 2982
+odd sums, 9 more bits | 4096 | table of all rows | 4096 | 4096 | - | - | 0 | 8192 | 0
+one of four bits, 9 more bits | 7680 | the client | 7168 | 8192 | 0 | 0 | 14 | 0 | 2488
+one of four bits, 9 more bits | 7680 | with the way out | 7680 | 7680 | 0 | 0 | 15 | 0 | 3434
+one of four bits, 9 more bits | 7680 | table of all rows | 7680 | 7680 | - | - | 0 | 16384 | 0
+even sums, 13 more bits | 57344 | the client | 57344 | 65536 | 0 | 0 | 14 | 0 | 3557
+even sums, 13 more bits | 57344 | with the way out | 57344 | 57344 | 0 | 0 | 15 | 0 | 4948
+even sums, 13 more bits | 57344 | table of all rows | 57344 | 57344 | - | - | 0 | 131072 | 0
+odd sums, 13 more bits | 65536 | the client | 57344 | 65536 | 0 | 0 | 14 | 0 | 3557
+odd sums, 13 more bits | 65536 | with the way out | 65536 | 65536 | 0 | 0 | 15 | 0 | 4948
+odd sums, 13 more bits | 65536 | table of all rows | 65536 | 65536 | - | - | 0 | 131072 | 0
+one of four bits, 13 more bits | 122880 | the client | 114688 | 131072 | 0 | 0 | 14 | 0 | 3980
+one of four bits, 13 more bits | 122880 | with the way out | 122880 | 122880 | 0 | 0 | 15 | 0 | 5520
+even sums, 60 more bits | 8070450532247928832 | the client | 8070450532247928832 | 9223372036854775808 | 0 | 0 | 14 | 0 | 46421
+even sums, 60 more bits | 8070450532247928832 | with the way out | 8070450532247928832 | 8070450532247928832 | 0 | 0 | 15 | 0 | 65202
+odd sums, 60 more bits | 9223372036854775808 | the client | 8070450532247928832 | 9223372036854775808 | 0 | 0 | 14 | 0 | 46421
+odd sums, 60 more bits | 9223372036854775808 | with the way out | 9223372036854775808 | 9223372036854775808 | 0 | 0 | 15 | 0 | 65202
+one of four bits, 60 more bits | 17293822569102704640 | the client | 16140901064495857664 | 18446744073709551616 | 0 | 0 | 14 | 0 | 47878
+one of four bits, 60 more bits | 17293822569102704640 | with the way out | 17293822569102704640 | 17293822569102704640 | 0 | 0 | 15 | 0 | 67184
