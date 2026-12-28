@@ -1,7 +1,7 @@
 import Cleap.Bridge.Extract
 
 /-!
-# Cleap.Bridge.REP145Copy: private copies of the reader of `source%`, each with one change (step REP145, an experiment)
+# Cleap.Bridge.REP145Copy: private copies of the reader of `source%`, with changes (step REP145, an experiment)
 
 doc/TASK-LEAN-AFTER-1258.md, "REP145"; doc/reports/REPORT-REP145.md. The reader of `source%` can't be extended from outside, and a
 copy by hand would soon be out of date. **`reader_copy NS "token% " edits`** makes the copy from the text of
@@ -11,7 +11,7 @@ copy by hand would soon be out of date. **`reader_copy NS "token% " edits`** mak
 * Each edit must fit at exactly one place of the text, or the copy isn't made (`edited`).
 * The copy differs in nothing else. Its messages still say `source%`, so they can be compared with the original's.
 
-The public reader is unchanged. **No command, rule or table reads this module.**
+`old%` is the reader before step REP145's change of it was adopted. **No command, rule or table reads this module.**
 -/
 
 namespace Cleap.REP145
@@ -68,25 +68,13 @@ elab "reader_copy " ns:ident token:str " [" es:sepBy(editStx, ",") "]" : command
 
 /-! ## The copies -/
 
--- **One case**: the rule for a term looks through an annotation.
-reader_copy Case "case% " [
-  "  let e ← instantiateMVars e\n  -- The lifter writes" =>
-  "  let e ← instantiateMVars e\n  if let .mdata _ e := e then return ← rec' s e\n  -- The lifter writes"]
-
--- **At the entry**: a definition is read without its annotations, wherever the reader takes one up.
-reader_copy Entry "entry% " [
-  "/-- The source type of a skeleton type. Structural" =>
-  "/-- A definition's value without its annotations, which mean nothing. -/
-def bare (e : Expr) : CoreM Expr := Core.transform e (pre := fun
-  | .mdata _ e => return .visit e
-  | _ => return .continue)
-
-/-- The source type of a skeleton type. Structural",
-  "let value := info.value.instantiateLevelParams info.levelParams ls" =>
-  "let value ← bare (info.value.instantiateLevelParams info.levelParams ls)",
-  "let v := v.instantiateLevelParams ci.levelParams ls" => "let v ← bare (v.instantiateLevelParams ci.levelParams ls)",
-  "(tmOf [] v).run #[]" => "(tmOf [] (← bare v)).run #[]",
-  "lambdaBoundedTelescope v arity" => "lambdaBoundedTelescope (← bare v) arity"]
+-- **The reader as it was** before Tim adopted the reading without annotations (28 December 2026), to compare with.
+reader_copy Old "old% " [
+  "let value ← bare (info.value.instantiateLevelParams info.levelParams ls)" =>
+  "let value := info.value.instantiateLevelParams info.levelParams ls",
+  "let v ← bare (v.instantiateLevelParams ci.levelParams ls)" => "let v := v.instantiateLevelParams ci.levelParams ls",
+  "(tmOf [] (← bare v)).run #[]" => "(tmOf [] v).run #[]",
+  "lambdaBoundedTelescope (← bare v) arity" => "lambdaBoundedTelescope v arity"]
 
 -- **No change**, as a control of the copying itself.
 reader_copy Same "same% " []

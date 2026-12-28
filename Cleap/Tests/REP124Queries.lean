@@ -35,7 +35,7 @@ namespace Cleap.Tests.REP124Queries
 /-- Two bits from outside. -/
 @[logic] def twoInputs (b c : Bool) : Bool := (b =:= c) &> true
 
-/-- **A nested term that the reader doesn't take**: a match on a match that draws. -/
+/-- **A nested term**: a match on a match that draws. The reader takes it since step REP145. -/
 @[logic] def nested : Bool :=
   let x : Bool := free
   match (let y : Bool := free; match y with | true => x | false => true) with

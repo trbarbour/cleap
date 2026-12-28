@@ -192,10 +192,8 @@ example := late_agreement% otherType
 /-- error: late_agreement%: `twoInputs` has more than one input -/
 #guard_msgs in
 example := late_agreement% twoInputs
-/-- **An unsupported nested term** is refused by the reader of the source, before there is a text. -/
-example : True := by
-  fail_if_success have := late_agreement% nested
-  trivial
+/-- **A nested term** has a text, since the reader of the source takes the annotations off. -/
+example := late_agreement% nested
 
 /-- A text with a draw from a list. No query of the reader has it, and there is no rule for it. -/
 def drawn : Option (Raw 0) := some (.pick true [false])

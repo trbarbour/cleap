@@ -1,6 +1,8 @@
 # Report: step REP145 (annotations at the reader boundary)
 
-28 December 2026 · Claude for Timothy Barbour · Brief [REP145](../TASK-LEAN-AFTER-1258.md) (PR 1314) · Base `be9e3a71` (PR 1312), which has [REP134](REPORT-REP134.md) (PR 1275) · Lean 4.36.0 · New module `Cleap/Bridge/REP145Copy.lean` · Tests `Cleap/Tests/REP145Queries.lean`, `Cleap/Tests/REP145Client.lean` · Patches as data `scripts/rep145/` · Trace [REP145](../trace/REP145.md)
+28 December 2026 · Claude for Timothy Barbour · Brief [REP145](../TASK-LEAN-AFTER-1258.md) (PR 1314) · Base `be9e3a71` (PR 1312), which has [REP134](REPORT-REP134.md) (PR 1275) · Lean 4.36.0 · New module `Cleap/Bridge/REP145Copy.lean` · Tests `Cleap/Tests/REP145Queries.lean`, `Cleap/Tests/REP145Client.lean` · Sweep `scripts/rep145/sweep.lean` · Trace [REP145](../trace/REP145.md)
+
+**Adopted.** Tim chose on 28 December 2026 to change the public reader as proposed here. Sections 1 to 7 describe the experiment before that, and section 8 the change. The patches named below are in the [commit of the experiment](https://github.com/trbarbour/cleap/tree/2f1f8e1f75c9192895e1fd256fcde312477749ca/scripts/rep145), as are `case%` and `entry%`.
 
 ## 1. Answer
 
@@ -101,3 +103,14 @@ A separate worktree of the base, with `scripts/rep145/entry.patch` applied to th
 * **Build time: no measurable change.** The 125 files of `Cleap` that name the reader and are the same in both trees were compiled with and without the patch, one after the other, in two rounds. Together they took 732.0 s without and 733.6 s with it in the first round, and 655.9 s and 656.3 s in the second (CPU time). That is 0.2% and 0.1% more, below the 10% by which the rounds differ. A whole build without the patch wasn't timed beside it.
 
 An earlier version of this report said that one test file would change. That was read off the text; the build found three.
+
+## 8. The adopted change
+
+* **`source%` reads a match inside another match**, and so does everything that asks it. `Cleap/Bridge/Extract.lean` has the change of `entry.patch`, and the three test files have that of `tests.patch`.
+* **The tests of this step** compare `source%` with `old%` now, a copy of the reader without the change. `case%` and `entry%` are gone. The numbers are those of section 3: of 21 refused queries, 15 are read or refused for a better reason, and the 28 others are read as before.
+* **`nested%`** (REP134) asks the public reader for the query without annotations. So it now also reads a nested match in a called definition.
+* **The other commands** (`Cleap/Tests/REP145Commands.lean`):
+  * For a nested query on numbers, `#logic_print`, `#logic_pairing`, `#logic_derive_claims`, `#logic_graph`, `#logic_graph_sound` and `#logic_graph_covers` all succeed. The search is proved correct for what the reader says (`nestedN.correct`; `propext` and `Quot.sound`).
+  * `#logic_pairing` and `#logic_graph` still refuse a result that is a bit, and `#logic_pair_source` a pair with a recursive field. The words are those for the same query with a name for the inner match.
+* **Not tested on nested matches:** `#logic_claims_table`, and the experimental readers of REP125 and REP135.
+* **Checks:** with success, on `d131e82a` with this change: `lake build --wfail` (3,588 jobs), `lake build --no-build --wfail`, `lake test`, `lake exe coverage`, `lake exe inventory`, the scripts of section 6 and `scripts/rep145/sweep.lean`.

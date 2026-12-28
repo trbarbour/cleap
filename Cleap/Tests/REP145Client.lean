@@ -10,14 +10,14 @@ import Cleap.Tests.REP145Queries
 /-!
 # Cleap.Tests.REP145Client: annotations at the boundary of the reader (step REP145)
 
-doc/TASK-LEAN-AFTER-1258.md, "REP145"; `Cleap/Bridge/REP145Copy.lean`; doc/reports/REPORT-REP145.md. Four ways to read a query are
-compared: `source%` as it is, the wrapper `nested%` of step REP134, and the private copies `case%` (one case for an annotation)
-and `entry%` (a definition is read without its annotations).
+doc/TASK-LEAN-AFTER-1258.md, "REP145"; `Cleap/Bridge/REP145Copy.lean`; doc/reports/REPORT-REP145.md. `source%` reads a definition
+without its annotations since Tim adopted this step's proposal. It is compared with `old%`, the reader before that, and with the
+wrapper `nested%` of step REP134.
 
 1. The seven nested queries of step REP134, and the one with a name in place of the nested term: one term, and the agreement with
    the generated program by step REP124's `late_agreement%`, unchanged.
 2. **Where the ways differ**: a nested match in a definition that is called, in a recursion, and below a match on a pair.
-3. **Every query of the imported modules**: what `source%` reads is read as before, and what it refuses is refused in the same
+3. **Every query of the imported modules**: what `old%` reads is read as before, and what it refuses is refused in the same
    words, unless the query has an annotation.
 4. **Annotations at every place of a term**, and binders that are malformed.
 5. Where a refusal is reported.
@@ -33,36 +33,32 @@ open Cleap.Tests.REP115Queries Cleap.Tests.REP124Queries Cleap.Tests.REP134Queri
 /-! ## The nested queries -/
 
 /-- **One term, whichever way it is read.** -/
-theorem nested_terms : (case% nested) = nested% nested ∧ (case% shadow) = nested% shadow ∧ (case% apart) = nested% apart ∧
-    (case% branchDraw) = nested% branchDraw ∧ (case% three) = nested% three ∧ (case% outsideIn) = nested% outsideIn ∧
-    (case% leftOpen) = nested% leftOpen := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-theorem entry_terms : (entry% nested) = nested% nested ∧ (entry% shadow) = nested% shadow ∧ (entry% apart) = nested% apart ∧
-    (entry% branchDraw) = nested% branchDraw ∧ (entry% three) = nested% three ∧ (entry% outsideIn) = nested% outsideIn ∧
-    (entry% leftOpen) = nested% leftOpen := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-/-- **The named form**, which `source%` reads itself. -/
-theorem named_terms : (case% named) = source% named ∧ (entry% named) = source% named ∧ (nested% named) = source% named :=
-  ⟨rfl, rfl, rfl⟩
+theorem entry_terms : (source% nested) = nested% nested ∧ (source% shadow) = nested% shadow ∧ (source% apart) = nested% apart ∧
+    (source% branchDraw) = nested% branchDraw ∧ (source% three) = nested% three ∧ (source% outsideIn) = nested% outsideIn ∧
+    (source% leftOpen) = nested% leftOpen := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+/-- **The named form**, which `old%` reads itself. -/
+theorem named_terms : (source% named) = old% named ∧ (nested% named) = old% named := ⟨rfl, rfl⟩
 
 /-- **The generated programs follow these texts, with the generator's own labels.** The proofs are step REP124's, and the reader
 is not trusted for them. -/
-theorem nested_follows : LateFollows nested.L (textOf (entry% nested)) := late_agreement% nested for textOf (entry% nested)
-theorem shadow_follows : LateFollows shadow.L (textOf (entry% shadow)) := late_agreement% shadow for textOf (entry% shadow)
-theorem apart_follows : LateFollows apart.L (textOf (entry% apart)) := late_agreement% apart for textOf (entry% apart)
-theorem branch_follows : LateFollows branchDraw.L (textOf (entry% branchDraw)) :=
-  late_agreement% branchDraw for textOf (entry% branchDraw)
-theorem three_follows : LateFollows three.L (textOf (entry% three)) := late_agreement% three for textOf (entry% three)
-theorem open_follows : LateFollows leftOpen.L (textOf (entry% leftOpen)) := late_agreement% leftOpen for textOf (entry% leftOpen)
-theorem named_follows : LateFollows named.L (textOf (entry% named)) := late_agreement% named for textOf (entry% named)
+theorem nested_follows : LateFollows nested.L (textOf (source% nested)) := late_agreement% nested
+theorem shadow_follows : LateFollows shadow.L (textOf (source% shadow)) := late_agreement% shadow
+theorem apart_follows : LateFollows apart.L (textOf (source% apart)) := late_agreement% apart
+theorem branch_follows : LateFollows branchDraw.L (textOf (source% branchDraw)) := late_agreement% branchDraw
+theorem three_follows : LateFollows three.L (textOf (source% three)) := late_agreement% three
+theorem open_follows : LateFollows leftOpen.L (textOf (source% leftOpen)) := late_agreement% leftOpen
+theorem named_follows : LateFollows named.L (textOf (source% named)) := late_agreement% named
 
 /-! ## The four ways -/
 
 /-- A way to read a query. -/
 abbrev Way := Name → MetaM (Expr × Array Expr)
 
-def original : Way := Cleap.Bridge.Extract.ofDeclOpenWith
+def original : Way := Old.ofDeclOpenWith
+def current : Way := Cleap.Bridge.Extract.ofDeclOpenWith
 def wrapper : Way := fun q => return (← REP134.readBare q, #[])
-def ways : List (String × Way) := [("source%", original), ("same%", Same.ofDeclOpenWith), ("case%", Case.ofDeclOpenWith),
-  ("entry%", Entry.ofDeclOpenWith), ("nested%", wrapper)]
+def ways : List (String × Way) := [("old%", original), ("source%", current), ("same%", Same.ofDeclOpenWith),
+  ("nested%", wrapper)]
 
 /-- What comes of it: a term, or the words of the refusal. -/
 def read (w : Way) (q : Name) : MetaM (Except String Expr) := do
@@ -88,35 +84,33 @@ def table (q : Name) : MetaM MessageData := do
       | none => rows.push (o, #[n])
   return MessageData.joinSep (rows.toList.map fun (o, l) => m!"{", ".intercalate l.toList}: {o}") "\n"
 
-/-- **A definition that is called.** The wrapper takes the annotations off the query alone. -/
-theorem caller_term : (case% caller) = entry% caller := rfl
+-- **A definition that is called.**
 /--
-info: source%, same%, nested%: source%: the call of `Cleap.Tests.REP145Queries.helper` is not in the fragment: …
-case%, entry%: read
+info: old%: source%: the call of `Cleap.Tests.REP145Queries.helper` is not in the fragment: …
+source%, same%, nested%: read
 -/
 #guard_msgs in
 run_meta logInfo (← table (at_ ``caller.L))
-/-- **A recursion that is called.** -/
-theorem runner_term : (case% runner) = entry% runner := rfl
+-- **A recursion that is called.**
 /--
-info: source%, same%, nested%: source%: unsupported construct
-case%, entry%: read
+info: old%: source%: unsupported construct
+source%, same%, nested%: read
 -/
 #guard_msgs in
 run_meta logInfo (← table (at_ ``runner.L))
 
-/-- **Below a match on a pair.** The body looks at a field first, and the one case doesn't see it: the annotation hides the match
-from the rule that decides this. So its reason is wrong. -/
-theorem field_term : (entry% fieldFirst) = nested% fieldFirst := rfl
+/-- **Below a match on a pair.** The body looks at a field first, and the annotation hid the match from the rule that decides
+this. So the old reason was wrong. -/
+theorem field_term : (source% fieldFirst) = nested% fieldFirst := rfl
 /--
-info: source%, same%, case%: source%: a pair `match` whose body does not first inspect a field is not in the …
-entry%, nested%: read
+info: old%: source%: a pair `match` whose body does not first inspect a field is not in the …
+source%, same%, nested%: read
 -/
 #guard_msgs in
 run_meta logInfo (← table (at_ ``fieldFirst.L))
 -- **Where the body really looks elsewhere first**, all refuse.
 /--
-info: source%, same%, case%, entry%, nested%: source%: a pair `match` whose body does not first inspect a field is not in the …
+info: old%, source%, same%, nested%: source%: a pair `match` whose body does not first inspect a field is not in the …
 -/
 #guard_msgs in
 run_meta logInfo (← table (at_ ``fieldLater.L))
@@ -176,20 +170,19 @@ def survey : MetaM String := do
 #guard_msgs in
 run_meta logInfo (repr (← survey))
 
-/-- **What was read is read as before, by every way.** Of the 21 refused queries, `case%` says something new for 14, `entry%` for
-15 and the wrapper for 14. -/
+/-- **What was read is read as before, by every way.** Of the 21 refused queries, `source%` says something new for
+15 and the wrapper for 16: `hidden` has another name there. -/
 def sweeps : MetaM (List (String × Nat × Nat × Nat)) := ways.mapM fun (n, w) => do
   let (yes, no, new) ← sweep w
   return (n, yes, no, new.size)
 
-/-- info: [("source%", 28, 21, 0), ("same%", 28, 21, 0), ("case%", 28, 21, 14), ("entry%", 28, 21, 15), ("nested%", 28, 21, 14)]
--/
+/-- info: [("old%", 28, 21, 0), ("source%", 28, 21, 15), ("same%", 28, 21, 15), ("nested%", 28, 21, 16)] -/
 #guard_msgs in
 run_meta logInfo (repr (← sweeps))
 
 -- **Nothing new without an annotation**, in the query or in what it calls. The wrapper isn't asked: see `hidden` below.
 run_meta do
-  for (n, w) in ways.take 4 do
+  for (n, w) in ways.take 3 do
     for q in (← sweep w).2.2 do
       let called := [``caller.L, ``runner.L].map at_
       if (← marksOf q).isEmpty && !called.contains q then throwError "{n} says something new about `{q}`"
@@ -213,7 +206,7 @@ def flat (o : Except String Expr) : Except String Expr := o.mapError fun m =>
   " ".intercalate ((m.split Char.isWhitespace).toStringList.filter (· ≠ ""))
 
 /-- For every query that isn't a recursion: whether the reading of the annotated term, or the words of its refusal, are those of
-`entry%` for the query itself. There are 47, and the refusal of `hidden` has its name in it. Lean's kernel says each time that the
+`source%` for the query itself. There are 47, and the refusal of `hidden` has its name in it. Lean's kernel says each time that the
 two terms mean the same. -/
 def annotated : MetaM (List (String × Nat)) := ways.mapM fun (n, w) => do
   let mut count := 0
@@ -222,10 +215,10 @@ def annotated : MetaM (List (String × Nat)) := ways.mapM fun (n, w) => do
     if (Structural.eqnInfoExt.find? (← getEnv) d.name).isSome then continue
     let v ← everywhere d.value
     let .ok true := Kernel.isDefEq (← getEnv) {} d.value v | throwError "`{q}` means something else now"
-    if alike (flat (← read Entry.ofDeclOpenWith q)) (flat (← readValue w `strange d.type v)) then count := count + 1
+    if alike (flat (← read current q)) (flat (← readValue w `strange d.type v)) then count := count + 1
   return (n, count)
 
-/-- info: [("source%", 0), ("same%", 0), ("case%", 1), ("entry%", 46), ("nested%", 44)] -/
+/-- info: [("old%", 0), ("source%", 46), ("same%", 46), ("nested%", 46)] -/
 #guard_msgs in
 run_meta logInfo (repr (← annotated))
 
@@ -258,21 +251,21 @@ def byHands : MetaM MessageData := do
   return MessageData.joinSep rows "\n"
 
 /--
-info: suspension: source%: the right operand of `<|>` is not a suspension | entry%, nested%
-alternative: source%: unsupported alternative | entry%, nested%
-function: source%: unsupported type | case%, entry%, nested%
-constant: source%: unsupported constant `Bool.not` (calls to other definitions are not in … | entry%, nested%
-redex: read | entry%, nested%
-well: read | entry%, nested%
+info: suspension: source%: the right operand of `<|>` is not a suspension | source%, same%, nested%
+alternative: source%: unsupported alternative | source%, same%, nested%
+function: source%: unsupported type | source%, same%, nested%
+constant: source%: unsupported constant `Bool.not` (calls to other definitions are not in … | source%, same%, nested%
+redex: read | source%, same%, nested%
+well: read | source%, same%, nested%
 -/
 #guard_msgs in
 run_meta logInfo (← byHands)
 
 /-! ## Where a refusal is reported, and in what words -/
 
--- **The annotation hides the reason.** `source%` shows the outer match, which is fine, and `entry%` the inner one, which isn't.
+-- **The annotation hides the reason.** `old%` shows the outer match, which is fine, and `source%` the inner one, which isn't.
 /--
-@ +1:11...28
+@ +1:11...25
 error: source%: unsupported construct
   match
     have y := Logic.free;
@@ -283,34 +276,34 @@ error: source%: unsupported construct
   | false => x
 -/
 #guard_msgs (positions := true) in
-example := source% twoAtOnce
+example := old% twoAtOnce
 /--
-@ +1:11...27
+@ +1:11...28
 error: source%: only a `match` on one scrutinee is in the fragment
   match x, y with
   | true, true => true
   | x, x_1 => false
 -/
 #guard_msgs (positions := true) in
-example := entry% twoAtOnce
+example := source% twoAtOnce
 
 -- **The place is that of the query's name or of the reading**, as before. The annotation `save_info` holds no place.
+/--
+@ +1:16...23
+error: source%: `missing` is not a `@[logic]` definition (no `missing.L`)
+-/
+#guard_msgs (positions := true) in
+example := old% missing
 /--
 @ +1:19...26
 error: source%: `missing` is not a `@[logic]` definition (no `missing.L`)
 -/
 #guard_msgs (positions := true) in
 example := source% missing
-/--
-@ +1:18...25
-error: source%: `missing` is not a `@[logic]` definition (no `missing.L`)
--/
-#guard_msgs (positions := true) in
-example := entry% missing
 
 /-- error: source%: `Cleap.Tests.REP145Queries.hidden` has an implicit or instance parameter (not in the fragment) -/
 #guard_msgs in
-example := entry% hidden
+example := source% hidden
 -- **The wrapper names a definition that nobody wrote.**
 /-- error: source%: `Cleap.Tests.REP145Queries.hidden.bare` has an implicit or instance parameter (not in the fragment) -/
 #guard_msgs in
@@ -318,17 +311,17 @@ example := nested% hidden
 
 /-! ## Nothing new is trusted -/
 
-/-- **The copies don't reach the commands**: those still ask the public reader, which refuses the query. -/
+/-- **The copies don't reach the commands**: those ask the public reader, which reads the query. -/
 def hooked : MetaM Bool := do
   let some f := (← Cleap.Meta.sourceReaderHook.get) | return false
-  return (← read (fun q => return ((← f q).1, #[])) (at_ ``shadow.L)) matches .error _
+  return alike (← read (fun q => return ((← f q).1, #[])) (at_ ``shadow.L)) (← read current (at_ ``shadow.L))
 
-run_meta unless ← hooked do throwError "the public reader reads `shadow`"
+run_meta unless ← hooked do throwError "the commands have another reader"
 
 /-- **A text with a wrong label or a captured name isn't accepted** for the program: here the text of another query with the same
 unknowns. -/
 example : True := by
-  fail_if_success have := late_agreement% shadow for textOf (entry% nested)
+  fail_if_success have := late_agreement% shadow for textOf (source% nested)
   trivial
 
 /-! ## Axioms (pinned) -/
