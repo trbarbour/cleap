@@ -1,1 +1,1 @@
-the smallest change of one input, a lower bound, or none that helps, from the search's own derivation; no command uses it (step M157)
+the smallest change of one input, a lower bound, or none that helps, from the search's own derivation; `#logic_neg_find` uses only `put` (step M157)

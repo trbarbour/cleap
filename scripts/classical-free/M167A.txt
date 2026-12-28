@@ -1,0 +1,2 @@
+# Step M167A (Tim, 28 December 2026): how a named input has to change, in `#logic_neg_find`.
+Cleap/Bridge/NegFindChange.lean

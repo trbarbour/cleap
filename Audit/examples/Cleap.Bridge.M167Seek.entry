@@ -1,1 +1,1 @@
-the search for that number, with the chosen input open and the limits of the command for no result; no command uses it (step M167)
+the search for that number, with the chosen input open and the limits of the command for no result; `#logic_neg_find` uses it for a named input (step M167)
