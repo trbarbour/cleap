@@ -1,0 +1,4 @@
+# Step REP146 (doc/TASK-LEAN-AFTER-1258.md): calls with several shared arguments, an experiment.
+Cleap/Bridge/REP146Inputs.lean
+Cleap/Bridge/REP146Read.lean
+Cleap/Tests/REP146Client.lean

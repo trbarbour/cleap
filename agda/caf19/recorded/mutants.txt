@@ -1,0 +1,14 @@
+Each fault was put into a disposable copy of margin.py, and `rules` ran there.
+
+a run in two records counts twice: exit 1, 1 failed, first: records: a run in two of them
+the newer records are left out: exit 1, 1 failed, first: records: joined in order
+runs with any number of study jobs: exit 1, 1 failed, first: runs by their number of study jobs, without failed ones
+failed runs are used: exit 1, 1 failed, first: runs by their number of study jobs, without failed ones
+the setup is shared too: exit 1, 2 failed, first: redealt: the setup stays, the work is shared
+the work is dealt the other way: exit 1, 3 failed, first: redealt: the setup stays, the work is shared
+the line goes through the slowest jobs: exit 1, 1 failed, first: one number of study jobs: CAF18's pools
+a run has as many jobs as it had, not as asked: exit 1, 1 failed, first: other numbers of study jobs, redealt: each job counts once
+the roots are redealt too: exit 1, 1 failed, first: more study jobs, the same roots
+runs below the estimate are counted: exit 1, 2 failed, first: the estimate against the runs it is made from: none above all
+the roots don't count for the longest job: exit 1, 1 failed, first: the longest job may be one of the roots
+a stopped run has an end: exit 1, 1 failed, first: the longest job: stopped at the limit

@@ -1,0 +1,17 @@
+Both hunts make the same list of keys, which looks keys up too. So what a lookup takes is the difference between the two programs.
+case | says; choices passed | list: calls of sameID | index: calls of find; of insert, and if every index was made completely
+long, 1 probe loses | s; 453 | 3421357 | 68710; 23103, 46206
+long, 2 probes find a path | p; 607 | 4546926 | 91228; 46210, 92414
+twice as long, 1 probe loses | s; 903 | 27182707 | 272410; 91203, 182406
+half as long, 1 probe loses | s; 228 | 433807 | 17485; 5928, 11856
+computed, up to 120, 1 probe | p; 120 | 575960 | 14400; 14640, 29280
+no path, 2 probes | s; 372 | 448135 | 22617; 7701, 15396
+no path, 128 probes | s; 8432 | 6131706 | 392373; 30776, 46124
+short, no path, 2 probes | s; 162 | 21059 | 2979; 1183, 2360
+short, no path, 128 probes | s; 4758 | 366645 | 66049; 18646, 32520
+both-after, 2 probes | s; 81 | 42803 | 3206; 3127, 6810
+very short, 9 probes | p; 23 | 194 | 124; 74, 142
+
+compared: 145168 hunts, 128000 after decisions, 64000 of these with the decisions there from the start; 12 malformed requests refused
+a path 104268, none 16442, stopped 24458
+with an index, of 23639 hunts that pass a choice: fewer calls to look up than with a list 3357, as many 1557, more 18725

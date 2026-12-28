@@ -1,0 +1,15 @@
+ok      records: joined in order
+ok      records: a run in two of them
+ok      runs by their number of study jobs, without failed ones
+ok      a run's jobs by kind
+ok      redealt: the setup stays, the work is shared
+ok      redealt to as many: nothing changes
+ok      the longest job may be one of the roots
+ok      the longest job: stopped at the limit
+ok      the estimate against the runs it is made from: none above all
+ok      the estimate against slower runs: all above
+ok      one number of study jobs: CAF18's pools
+ok      other numbers of study jobs, redealt: each job counts once
+ok      more study jobs, the same roots
+ok      more study jobs: the estimate is that of redealt runs
+14 of 14 as expected

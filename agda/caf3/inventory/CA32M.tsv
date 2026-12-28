@@ -1,0 +1,11 @@
+# Step CA32M. ../gate.py explains the kinds.
+driver	ca32m/Main.agda	--cubical-compatible	CA32M.Program as a program; what ca32m/run.py compares, counts and times
+library	ca32m/ca32m.agda-lib	name: cleap-agda-ca32m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32M/Moving.agda	--safe --cubical-compatible
+support-root	clients/CA32M/Program.agda	--safe --cubical-compatible	reads budgets, a text and pages, and prints what each desk says; what ca32m/run.py compares, counts and times when compiled
+core-root	clients/CA32M/Right.agda	--safe --cubical-compatible
+core-root	clients/CA32M/Steps.agda	--safe --cubical-compatible
+refused	test/refused/CA32M/CreditT.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32M/OneLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32M/OtherQuery.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -28,7 +28,7 @@ Source: `doc/TASK-AGDA-CA31.md` (PR 1259), CA31S. Report `doc/reports/REPORT-CA3
 
 **CA31K's table is used unchanged.** Two operations are new, and both are short: `extended` is CA31K's `without` for one identity, and `for-all` is its `entered` with a number of references.
 
-**The table is brought up to date with each command.** At first it was put off until somebody read it, and the unevaluated work held on to old lists of sessions: 70 MB with 1,024 slots, against 7 MB for the scan. `for-all` and `onward` now distinguish zero from other numbers and say the same in both cases (`for-all-is`, `onward-is`), so a compiled program must have the number. Agda's `primForce` would do the same. It was not taken, since two cases need only `refl`, and no primitive comes into the core. CA31K's table has the same fault, smaller (report, section 5). Its sources are unchanged here.
+**The table is brought up to date with each command.** At first it was put off until somebody read it, and the unevaluated work held on to old lists of sessions: 70 MB with 1,024 slots, against 7 MB for the scan. `for-all` and `onward` now distinguish zero from other numbers and say the same in both cases (`for-all-is`, `onward-is`), so a compiled program must have the number. Agda's `primForce` would do the same. It was not taken, since two cases need only `refl`, and no primitive comes into the core. CA31K's table had the same fault, smaller, and is repaired by a change of its own.
 
 **The invariant is CA31K's `Right` for the sessions without their families.** The table needn't know families. A table with one row for each family was rejected: after a clear a family has two indexes.
 

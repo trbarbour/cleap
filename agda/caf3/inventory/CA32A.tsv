@@ -1,0 +1,9 @@
+# Step CA32A. ../gate.py explains the kinds.
+core-root	clients/CA32A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32A/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA32A/Loops.agda	--safe --cubical-compatible
+core-root	clients/CA32A/Problems.agda	--safe --cubical-compatible
+core-root	clients/CA32A/Sums.agda	--safe --cubical-compatible
+refused	test/refused/CA32A/AboutTheDraws.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32A/OneQuestionShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32A/WrongPrediction.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
