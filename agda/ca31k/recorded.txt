@@ -32,10 +32,14 @@ history | way | rows met by lookups | rows met by updates | sessions met by sear
 32 slots: one entry, then one each | scan (CA30K), replies only | 0 | 0 | 974988 | - | -
 32 slots: one entry, then one each | table, replies and charge | 378 | 409 | 0 | 283 | 283
 32 slots: one entry, then one each | scan (CA30K), replies and charge | 0 | 0 | 1943126 | 283 | 283
-32 slots: one entry, 2,048 times a fork and its release | table, replies only | 0 | 0 | 0 | - | -
+32 slots: one entry, 2,048 times a fork and its release | table, replies only | 0 | 4126 | 0 | - | -
 32 slots: one entry, 2,048 times a fork and its release | scan (CA30K), replies only | 0 | 0 | 0 | - | -
 32 slots: one entry, 2,048 times a fork and its release | table, replies and charge | 0 | 4126 | 0 | 8 | 8
 32 slots: one entry, 2,048 times a fork and its release | scan (CA30K), replies and charge | 0 | 0 | 129520 | 8 | 8
+32 slots: one entry, then one each, all released | table, replies only | 378 | 855 | 0 | - | -
+32 slots: one entry, then one each, all released | scan (CA30K), replies only | 0 | 0 | 974988 | - | -
+32 slots: one entry, then one each, all released | table, replies and charge | 378 | 855 | 0 | 283 | 0
+32 slots: one entry, then one each, all released | scan (CA30K), replies and charge | 0 | 0 | 1948094 | 283 | 0
 32 slots: one entry, then one each, room for about half, the oldest go | table, replies only | 258 | 29307 | 0 | - | -
 32 slots: one entry, then one each, room for about half, the oldest go | scan (CA30K), replies only | 0 | 0 | 1354982 | - | -
 32 slots: one entry, then one each, room for about half, the oldest go | table, replies and charge | 258 | 29307 | 0 | 128 | 128
@@ -48,10 +52,14 @@ history | way | rows met by lookups | rows met by updates | sessions met by sear
 256 slots: one entry, then one each | scan (CA30K), replies only | 0 | 0 | 58371198 | - | -
 256 slots: one entry, then one each | table, replies and charge | 23005 | 23260 | 0 | 2191 | 2191
 256 slots: one entry, then one each | scan (CA30K), replies and charge | 0 | 0 | 112899970 | 2191 | 2191
-256 slots: one entry, 2,048 times a fork and its release | table, replies only | 0 | 0 | 0 | - | -
+256 slots: one entry, 2,048 times a fork and its release | table, replies only | 0 | 4350 | 0 | - | -
 256 slots: one entry, 2,048 times a fork and its release | scan (CA30K), replies only | 0 | 0 | 0 | - | -
 256 slots: one entry, 2,048 times a fork and its release | table, replies and charge | 0 | 4350 | 0 | 8 | 8
 256 slots: one entry, 2,048 times a fork and its release | scan (CA30K), replies and charge | 0 | 0 | 1079168 | 8 | 8
+256 slots: one entry, then one each, all released | table, replies only | 23005 | 50801 | 0 | - | -
+256 slots: one entry, then one each, all released | scan (CA30K), replies only | 0 | 0 | 58371198 | - | -
+256 slots: one entry, then one each, all released | table, replies and charge | 23005 | 50801 | 0 | 2191 | 0
+256 slots: one entry, then one each, all released | scan (CA30K), replies and charge | 0 | 0 | 115272560 | 2191 | 0
 256 slots: one entry, then one each, room for about half, the oldest go | table, replies only | 16450 | 216427 | 0 | - | -
 256 slots: one entry, then one each, room for about half, the oldest go | scan (CA30K), replies only | 0 | 0 | 82532897 | - | -
 256 slots: one entry, then one each, room for about half, the oldest go | table, replies and charge | 16450 | 216427 | 0 | 1024 | 1024
@@ -64,7 +72,11 @@ history | way | rows met by lookups | rows met by updates | sessions met by sear
 1024 slots: one entry, then one each | scan (CA30K), replies only | 0 | 0 | 997554140 | - | -
 1024 slots: one entry, then one each | table, replies and charge | 365085 | 366108 | 0 | 8719 | 8719
 1024 slots: one entry, then one each | scan (CA30K), replies and charge | 0 | 0 | 1747224126 | 8719 | 8719
-1024 slots: one entry, 2,048 times a fork and its release | table, replies only | 0 | 0 | 0 | - | -
+1024 slots: one entry, 2,048 times a fork and its release | table, replies only | 0 | 5118 | 0 | - | -
 1024 slots: one entry, 2,048 times a fork and its release | scan (CA30K), replies only | 0 | 0 | 0 | - | -
 1024 slots: one entry, 2,048 times a fork and its release | table, replies and charge | 0 | 5118 | 0 | 8 | 8
 1024 slots: one entry, 2,048 times a fork and its release | scan (CA30K), replies and charge | 0 | 0 | 4716032 | 8 | 8
+1024 slots: one entry, then one each, all released | table, replies only | 365085 | 803953 | 0 | - | -
+1024 slots: one entry, then one each, all released | scan (CA30K), replies only | 0 | 0 | 997554140 | - | -
+1024 slots: one entry, then one each, all released | table, replies and charge | 365085 | 803953 | 0 | 8719 | 0
+1024 slots: one entry, then one each, all released | scan (CA30K), replies and charge | 0 | 0 | 1897048876 | 8719 | 0

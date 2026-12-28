@@ -1,344 +1,428 @@
 round,history,way,histories,elapsed ms,allocated MB
-1,32 slots: one entry for all,"table, replies only",1,18.855,84.256
-1,32 slots: one entry for all,"scan (CA30K), replies only",1,24.663,84.461
-1,32 slots: one entry for all,"table, replies and charge",1,17.030,89.407
-1,32 slots: one entry for all,"scan (CA30K), replies and charge",1,16.581,89.743
-1,"32 slots: one entry, then one each","table, replies only",1,17.466,86.896
-1,"32 slots: one entry, then one each","scan (CA30K), replies only",1,24.971,87.964
-1,"32 slots: one entry, then one each","table, replies and charge",1,18.858,96.777
-1,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,37.260,98.854
-1,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,15.386,102.705
-1,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,15.472,102.011
-1,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,16.031,121.867
-1,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,17.315,120.678
-1,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,43.669,120.147
-1,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,57.492,118.447
-1,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,43.605,130.028
-1,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,70.127,128.947
-1,256 slots: one entry for all,"table, replies only",1,24.281,135.204
-1,256 slots: one entry for all,"scan (CA30K), replies only",1,36.244,149.775
-1,256 slots: one entry for all,"table, replies and charge",1,35.510,141.418
-1,256 slots: one entry for all,"scan (CA30K), replies and charge",1,48.847,170.800
-1,"256 slots: one entry, then one each","table, replies only",1,29.398,139.101
-1,"256 slots: one entry, then one each","scan (CA30K), replies only",1,457.954,159.965
-1,"256 slots: one entry, then one each","table, replies and charge",1,28.470,153.744
-1,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,906.806,195.994
-1,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,19.344,124.123
-1,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,16.038,123.259
-1,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,18.600,145.300
-1,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,39.198,173.168
-1,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,169.270,256.894
-1,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,850.467,274.970
-1,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,165.821,271.537
-1,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1247.481,308.343
-1,1024 slots: one entry for all,"table, replies only",1,65.697,326.869
-1,1024 slots: one entry for all,"scan (CA30K), replies only",1,107.090,393.953
-1,1024 slots: one entry for all,"table, replies and charge",1,65.375,337.458
-1,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,172.254,488.625
-1,"1024 slots: one entry, then one each","table, replies only",1,84.610,348.439
-1,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7509.387,454.301
-1,"1024 slots: one entry, then one each","table, replies and charge",1,78.012,372.080
-1,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,12858.815,583.019
-1,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,44.242,217.437
-1,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,55.356,216.404
-1,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,49.170,246.347
-1,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,151.761,395.859
-1,start and stop,-,0,0.779,0.073
-1,1 slot: one entry for all,"table, replies only",1,14.588,77.952
-1,1 slot: one entry for all,"scan (CA30K), replies only",1,13.227,77.706
-1,1 slot: one entry for all,"table, replies and charge",1,14.589,82.964
-1,1 slot: one entry for all,"scan (CA30K), replies and charge",1,14.364,82.718
-2,"32 slots: one entry, then one each","scan (CA30K), replies only",1,24.361,87.964
-2,"32 slots: one entry, then one each","table, replies and charge",1,16.646,96.777
-2,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,35.666,98.854
-2,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,19.620,102.705
-2,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,14.873,102.011
-2,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,14.902,121.867
-2,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,19.012,120.678
-2,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,43.176,120.147
-2,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,60.206,118.447
-2,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,45.426,130.028
-2,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,63.943,128.947
-2,256 slots: one entry for all,"table, replies only",1,23.884,135.204
-2,256 slots: one entry for all,"scan (CA30K), replies only",1,37.778,149.775
-2,256 slots: one entry for all,"table, replies and charge",1,25.367,141.418
-2,256 slots: one entry for all,"scan (CA30K), replies and charge",1,48.232,170.800
-2,"256 slots: one entry, then one each","table, replies only",1,28.254,139.101
-2,"256 slots: one entry, then one each","scan (CA30K), replies only",1,485.570,159.965
-2,"256 slots: one entry, then one each","table, replies and charge",1,28.359,153.744
-2,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,905.071,195.994
-2,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,17.488,124.123
-2,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,16.974,123.259
-2,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,22.099,145.300
-2,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,42.047,173.168
-2,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,203.001,256.894
-2,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,923.003,274.970
-2,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,163.049,271.537
-2,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1251.824,308.343
-2,1024 slots: one entry for all,"table, replies only",1,63.526,326.869
-2,1024 slots: one entry for all,"scan (CA30K), replies only",1,105.595,393.953
-2,1024 slots: one entry for all,"table, replies and charge",1,65.577,337.458
-2,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,171.758,488.625
-2,"1024 slots: one entry, then one each","table, replies only",1,76.892,348.439
-2,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7144.562,454.301
-2,"1024 slots: one entry, then one each","table, replies and charge",1,80.336,372.080
-2,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13175.262,583.019
-2,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,45.573,217.437
-2,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,44.849,216.404
-2,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,50.399,246.347
-2,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,194.203,395.859
-2,start and stop,-,0,1.098,0.073
-2,1 slot: one entry for all,"table, replies only",1,18.179,77.952
-2,1 slot: one entry for all,"scan (CA30K), replies only",1,13.670,77.706
-2,1 slot: one entry for all,"table, replies and charge",1,19.660,82.964
-2,1 slot: one entry for all,"scan (CA30K), replies and charge",1,13.367,82.718
-2,32 slots: one entry for all,"table, replies only",1,13.154,84.256
-2,32 slots: one entry for all,"scan (CA30K), replies only",1,17.680,84.461
-2,32 slots: one entry for all,"table, replies and charge",1,16.160,89.407
-2,32 slots: one entry for all,"scan (CA30K), replies and charge",1,17.420,89.743
-2,"32 slots: one entry, then one each","table, replies only",1,19.982,86.896
-3,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,12.896,121.867
-3,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,16.779,120.678
-3,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,42.582,120.147
-3,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,62.580,118.447
-3,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,72.841,130.028
-3,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,64.238,128.947
-3,256 slots: one entry for all,"table, replies only",1,23.009,135.204
-3,256 slots: one entry for all,"scan (CA30K), replies only",1,42.224,149.775
-3,256 slots: one entry for all,"table, replies and charge",1,28.349,141.418
-3,256 slots: one entry for all,"scan (CA30K), replies and charge",1,81.901,170.800
-3,"256 slots: one entry, then one each","table, replies only",1,34.470,139.101
-3,"256 slots: one entry, then one each","scan (CA30K), replies only",1,464.768,159.965
-3,"256 slots: one entry, then one each","table, replies and charge",1,40.476,153.744
-3,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,912.603,195.994
-3,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,26.479,124.123
-3,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,18.642,123.259
-3,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,20.372,145.300
-3,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,39.993,173.168
-3,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,161.088,256.894
-3,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,810.465,274.970
-3,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,169.000,271.537
-3,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1215.315,308.343
-3,1024 slots: one entry for all,"table, replies only",1,65.176,326.869
-3,1024 slots: one entry for all,"scan (CA30K), replies only",1,107.647,393.953
-3,1024 slots: one entry for all,"table, replies and charge",1,65.347,337.458
-3,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,169.227,488.625
-3,"1024 slots: one entry, then one each","table, replies only",1,73.706,348.439
-3,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7344.090,454.301
-3,"1024 slots: one entry, then one each","table, replies and charge",1,81.615,372.080
-3,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,12730.977,583.019
-3,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,58.797,217.437
-3,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,60.298,216.404
-3,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,77.083,246.347
-3,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,213.243,395.859
-3,start and stop,-,0,0.860,0.073
-3,1 slot: one entry for all,"table, replies only",1,18.091,77.952
-3,1 slot: one entry for all,"scan (CA30K), replies only",1,16.353,77.706
-3,1 slot: one entry for all,"table, replies and charge",1,15.201,82.964
-3,1 slot: one entry for all,"scan (CA30K), replies and charge",1,15.188,82.718
-3,32 slots: one entry for all,"table, replies only",1,18.306,84.256
-3,32 slots: one entry for all,"scan (CA30K), replies only",1,17.141,84.461
-3,32 slots: one entry for all,"table, replies and charge",1,21.138,89.407
-3,32 slots: one entry for all,"scan (CA30K), replies and charge",1,17.803,89.743
-3,"32 slots: one entry, then one each","table, replies only",1,16.638,86.896
-3,"32 slots: one entry, then one each","scan (CA30K), replies only",1,27.304,87.964
-3,"32 slots: one entry, then one each","table, replies and charge",1,18.042,96.777
-3,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,37.008,98.854
-3,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,16.115,102.705
-3,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,15.671,102.011
-4,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,65.019,128.947
-4,256 slots: one entry for all,"table, replies only",1,24.982,135.204
-4,256 slots: one entry for all,"scan (CA30K), replies only",1,37.840,149.775
-4,256 slots: one entry for all,"table, replies and charge",1,25.467,141.418
-4,256 slots: one entry for all,"scan (CA30K), replies and charge",1,45.783,170.800
-4,"256 slots: one entry, then one each","table, replies only",1,26.103,139.101
-4,"256 slots: one entry, then one each","scan (CA30K), replies only",1,459.063,159.965
-4,"256 slots: one entry, then one each","table, replies and charge",1,30.549,153.744
-4,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,1448.030,195.994
-4,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,19.377,124.123
-4,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,17.812,123.259
-4,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,21.113,145.300
-4,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,43.833,173.168
-4,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,155.972,256.894
-4,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,842.481,274.970
-4,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,203.233,271.537
-4,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1284.247,308.343
-4,1024 slots: one entry for all,"table, replies only",1,65.120,326.869
-4,1024 slots: one entry for all,"scan (CA30K), replies only",1,169.428,393.953
-4,1024 slots: one entry for all,"table, replies and charge",1,66.904,337.458
-4,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,175.440,488.625
-4,"1024 slots: one entry, then one each","table, replies only",1,80.876,348.439
-4,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7578.242,454.301
-4,"1024 slots: one entry, then one each","table, replies and charge",1,79.989,372.080
-4,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13186.936,583.019
-4,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,44.822,217.437
-4,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,52.876,216.404
-4,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,49.222,246.347
-4,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,154.752,395.859
-4,start and stop,-,0,0.777,0.073
-4,1 slot: one entry for all,"table, replies only",1,15.301,77.952
-4,1 slot: one entry for all,"scan (CA30K), replies only",1,14.885,77.706
-4,1 slot: one entry for all,"table, replies and charge",1,13.685,82.964
-4,1 slot: one entry for all,"scan (CA30K), replies and charge",1,14.467,82.718
-4,32 slots: one entry for all,"table, replies only",1,15.240,84.256
-4,32 slots: one entry for all,"scan (CA30K), replies only",1,16.496,84.461
-4,32 slots: one entry for all,"table, replies and charge",1,21.823,89.407
-4,32 slots: one entry for all,"scan (CA30K), replies and charge",1,17.629,89.743
-4,"32 slots: one entry, then one each","table, replies only",1,17.272,86.896
-4,"32 slots: one entry, then one each","scan (CA30K), replies only",1,25.424,87.964
-4,"32 slots: one entry, then one each","table, replies and charge",1,17.495,96.777
-4,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,34.266,98.854
-4,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,14.663,102.705
-4,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,14.353,102.011
-4,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,12.858,121.867
-4,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,17.427,120.678
-4,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,43.705,120.147
-4,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,60.313,118.447
-4,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,45.343,130.028
-5,"256 slots: one entry, then one each","table, replies only",1,25.745,139.101
-5,"256 slots: one entry, then one each","scan (CA30K), replies only",1,492.506,159.965
-5,"256 slots: one entry, then one each","table, replies and charge",1,43.154,153.744
-5,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,987.217,195.994
-5,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,20.774,124.123
-5,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,16.854,123.259
-5,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,20.362,145.300
-5,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,40.869,173.168
-5,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,168.108,256.894
-5,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,859.251,274.970
-5,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,164.243,271.537
-5,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1243.294,308.343
-5,1024 slots: one entry for all,"table, replies only",1,60.659,326.869
-5,1024 slots: one entry for all,"scan (CA30K), replies only",1,115.831,393.953
-5,1024 slots: one entry for all,"table, replies and charge",1,62.053,337.458
-5,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,199.473,488.625
-5,"1024 slots: one entry, then one each","table, replies only",1,80.802,348.439
-5,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7559.278,454.301
-5,"1024 slots: one entry, then one each","table, replies and charge",1,76.902,372.080
-5,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13004.929,583.019
-5,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,45.254,217.437
-5,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,42.217,216.404
-5,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,51.136,246.347
-5,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,151.572,395.859
-5,start and stop,-,0,0.712,0.073
-5,1 slot: one entry for all,"table, replies only",1,18.523,77.952
-5,1 slot: one entry for all,"scan (CA30K), replies only",1,13.900,77.706
-5,1 slot: one entry for all,"table, replies and charge",1,13.490,82.964
-5,1 slot: one entry for all,"scan (CA30K), replies and charge",1,13.841,82.718
-5,32 slots: one entry for all,"table, replies only",1,14.417,84.256
-5,32 slots: one entry for all,"scan (CA30K), replies only",1,15.656,84.461
-5,32 slots: one entry for all,"table, replies and charge",1,14.942,89.407
-5,32 slots: one entry for all,"scan (CA30K), replies and charge",1,15.698,89.743
-5,"32 slots: one entry, then one each","table, replies only",1,13.825,86.896
-5,"32 slots: one entry, then one each","scan (CA30K), replies only",1,25.744,87.964
-5,"32 slots: one entry, then one each","table, replies and charge",1,17.727,96.777
-5,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,34.945,98.854
-5,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,15.332,102.705
-5,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,14.036,102.011
-5,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,14.882,121.867
-5,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,16.634,120.678
-5,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,43.884,120.147
-5,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,58.241,118.447
-5,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,44.725,130.028
-5,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,66.930,128.947
-5,256 slots: one entry for all,"table, replies only",1,25.128,135.204
-5,256 slots: one entry for all,"scan (CA30K), replies only",1,33.050,149.775
-5,256 slots: one entry for all,"table, replies and charge",1,25.884,141.418
-5,256 slots: one entry for all,"scan (CA30K), replies and charge",1,47.426,170.800
-6,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,17.867,123.259
-6,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,20.147,145.300
-6,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,40.170,173.168
-6,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,165.575,256.894
-6,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,814.233,274.970
-6,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,159.346,271.537
-6,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1267.007,308.343
-6,1024 slots: one entry for all,"table, replies only",1,65.025,326.869
-6,1024 slots: one entry for all,"scan (CA30K), replies only",1,106.363,393.953
-6,1024 slots: one entry for all,"table, replies and charge",1,61.322,337.458
-6,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,163.377,488.625
-6,"1024 slots: one entry, then one each","table, replies only",1,72.850,348.439
-6,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7389.382,454.301
-6,"1024 slots: one entry, then one each","table, replies and charge",1,80.001,372.080
-6,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,12559.963,583.019
-6,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,45.451,217.437
-6,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,45.524,216.404
-6,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,47.056,246.347
-6,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,150.789,395.859
-6,start and stop,-,0,0.737,0.073
-6,1 slot: one entry for all,"table, replies only",1,13.749,77.952
-6,1 slot: one entry for all,"scan (CA30K), replies only",1,13.624,77.706
-6,1 slot: one entry for all,"table, replies and charge",1,12.623,82.964
-6,1 slot: one entry for all,"scan (CA30K), replies and charge",1,14.025,82.718
-6,32 slots: one entry for all,"table, replies only",1,14.421,84.256
-6,32 slots: one entry for all,"scan (CA30K), replies only",1,15.989,84.461
-6,32 slots: one entry for all,"table, replies and charge",1,16.337,89.407
-6,32 slots: one entry for all,"scan (CA30K), replies and charge",1,17.340,89.743
-6,"32 slots: one entry, then one each","table, replies only",1,14.749,86.896
-6,"32 slots: one entry, then one each","scan (CA30K), replies only",1,26.265,87.964
-6,"32 slots: one entry, then one each","table, replies and charge",1,15.960,96.777
-6,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,36.966,98.854
-6,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,14.315,102.705
-6,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,13.198,102.011
-6,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,15.913,121.867
-6,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,19.477,120.678
-6,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,44.536,120.147
-6,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,58.009,118.447
-6,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,46.327,130.028
-6,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,76.795,128.947
-6,256 slots: one entry for all,"table, replies only",1,23.172,135.204
-6,256 slots: one entry for all,"scan (CA30K), replies only",1,33.943,149.775
-6,256 slots: one entry for all,"table, replies and charge",1,24.544,141.418
-6,256 slots: one entry for all,"scan (CA30K), replies and charge",1,46.516,170.800
-6,"256 slots: one entry, then one each","table, replies only",1,27.270,139.101
-6,"256 slots: one entry, then one each","scan (CA30K), replies only",1,485.632,159.965
-6,"256 slots: one entry, then one each","table, replies and charge",1,29.881,153.744
-6,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,865.708,195.994
-6,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,18.021,124.123
-7,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,163.971,271.537
-7,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1186.291,308.343
-7,1024 slots: one entry for all,"table, replies only",1,61.271,326.869
-7,1024 slots: one entry for all,"scan (CA30K), replies only",1,109.152,393.953
-7,1024 slots: one entry for all,"table, replies and charge",1,64.883,337.458
-7,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,168.119,488.625
-7,"1024 slots: one entry, then one each","table, replies only",1,72.404,348.439
-7,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7492.566,454.301
-7,"1024 slots: one entry, then one each","table, replies and charge",1,79.138,372.080
-7,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13075.890,583.019
-7,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,45.368,217.437
-7,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,44.466,216.404
-7,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,46.955,246.347
-7,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,150.826,395.859
-7,start and stop,-,0,0.643,0.073
-7,1 slot: one entry for all,"table, replies only",1,13.485,77.952
-7,1 slot: one entry for all,"scan (CA30K), replies only",1,14.220,77.706
-7,1 slot: one entry for all,"table, replies and charge",1,13.318,82.964
-7,1 slot: one entry for all,"scan (CA30K), replies and charge",1,13.907,82.718
-7,32 slots: one entry for all,"table, replies only",1,14.490,84.256
-7,32 slots: one entry for all,"scan (CA30K), replies only",1,20.490,84.461
-7,32 slots: one entry for all,"table, replies and charge",1,15.756,89.407
-7,32 slots: one entry for all,"scan (CA30K), replies and charge",1,17.311,89.743
-7,"32 slots: one entry, then one each","table, replies only",1,14.065,86.896
-7,"32 slots: one entry, then one each","scan (CA30K), replies only",1,25.049,87.964
-7,"32 slots: one entry, then one each","table, replies and charge",1,16.750,96.777
-7,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,35.071,98.854
-7,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,15.026,102.705
-7,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,15.975,102.011
-7,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,15.603,121.867
-7,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,16.205,120.678
-7,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,43.552,120.147
-7,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,56.675,118.447
-7,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,47.633,130.028
-7,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,67.861,128.947
-7,256 slots: one entry for all,"table, replies only",1,21.951,135.204
-7,256 slots: one entry for all,"scan (CA30K), replies only",1,35.447,149.775
-7,256 slots: one entry for all,"table, replies and charge",1,24.946,141.418
-7,256 slots: one entry for all,"scan (CA30K), replies and charge",1,45.201,170.800
-7,"256 slots: one entry, then one each","table, replies only",1,25.510,139.101
-7,"256 slots: one entry, then one each","scan (CA30K), replies only",1,508.914,159.965
-7,"256 slots: one entry, then one each","table, replies and charge",1,29.804,153.744
-7,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,909.644,195.994
-7,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,18.295,124.123
-7,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,15.983,123.259
-7,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,18.578,145.300
-7,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,38.379,173.168
-7,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,164.842,256.894
-7,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,854.457,274.970
+1,32 slots: one entry for all,"table, replies only",1,14.769,84.256
+1,32 slots: one entry for all,"scan (CA30K), replies only",1,22.523,84.461
+1,32 slots: one entry for all,"table, replies and charge",1,16.744,89.407
+1,32 slots: one entry for all,"scan (CA30K), replies and charge",1,20.735,89.743
+1,"32 slots: one entry, then one each","table, replies only",1,17.503,86.896
+1,"32 slots: one entry, then one each","scan (CA30K), replies only",1,25.591,87.964
+1,"32 slots: one entry, then one each","table, replies and charge",1,25.267,96.777
+1,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,36.137,98.854
+1,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,13.009,103.332
+1,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,13.011,102.011
+1,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,14.284,121.867
+1,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,15.956,120.678
+1,"32 slots: one entry, then one each, all released","table, replies only",1,26.212,87.623
+1,"32 slots: one entry, then one each, all released","scan (CA30K), replies only",1,25.951,88.673
+1,"32 slots: one entry, then one each, all released","table, replies and charge",1,17.600,97.763
+1,"32 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,34.075,99.829
+1,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,45.904,120.148
+1,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,59.934,118.447
+1,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,45.581,130.028
+1,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,106.864,128.947
+1,256 slots: one entry for all,"table, replies only",1,31.950,135.204
+1,256 slots: one entry for all,"scan (CA30K), replies only",1,36.348,149.775
+1,256 slots: one entry for all,"table, replies and charge",1,33.272,141.418
+1,256 slots: one entry for all,"scan (CA30K), replies and charge",1,61.477,170.800
+1,"256 slots: one entry, then one each","table, replies only",1,44.402,139.101
+1,"256 slots: one entry, then one each","scan (CA30K), replies only",1,655.119,159.965
+1,"256 slots: one entry, then one each","table, replies and charge",1,44.530,153.744
+1,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,1431.000,195.994
+1,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,22.725,124.784
+1,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,26.128,123.259
+1,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,20.326,145.300
+1,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,62.308,173.168
+1,"256 slots: one entry, then one each, all released","table, replies only",1,30.889,148.219
+1,"256 slots: one entry, then one each, all released","scan (CA30K), replies only",1,494.416,168.365
+1,"256 slots: one entry, then one each, all released","table, replies and charge",1,29.694,165.809
+1,"256 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,948.709,207.779
+1,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,161.160,256.894
+1,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,1031.059,274.970
+1,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,165.154,271.537
+1,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1679.925,308.343
+1,1024 slots: one entry for all,"table, replies only",1,103.330,326.836
+1,1024 slots: one entry for all,"scan (CA30K), replies only",1,111.726,393.953
+1,1024 slots: one entry for all,"table, replies and charge",1,67.493,337.458
+1,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,173.401,488.625
+1,"1024 slots: one entry, then one each","table, replies only",1,75.742,348.407
+1,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,8663.922,454.301
+1,"1024 slots: one entry, then one each","table, replies and charge",1,108.622,372.080
+1,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13357.449,583.019
+1,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,72.608,218.280
+1,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,43.037,216.404
+1,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,45.199,246.347
+1,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,159.270,395.859
+1,"1024 slots: one entry, then one each, all released","table, replies only",1,106.955,434.152
+1,"1024 slots: one entry, then one each, all released","scan (CA30K), replies only",1,8002.442,527.116
+1,"1024 slots: one entry, then one each, all released","table, replies and charge",1,93.404,476.318
+1,"1024 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,14374.233,709.791
+1,start and stop,-,0,0.803,0.073
+1,1 slot: one entry for all,"table, replies only",1,15.572,77.952
+1,1 slot: one entry for all,"scan (CA30K), replies only",1,17.215,77.706
+1,1 slot: one entry for all,"table, replies and charge",1,22.966,82.964
+1,1 slot: one entry for all,"scan (CA30K), replies and charge",1,13.731,82.718
+2,"32 slots: one entry, then one each","scan (CA30K), replies only",1,41.726,87.964
+2,"32 slots: one entry, then one each","table, replies and charge",1,24.165,96.777
+2,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,36.327,98.854
+2,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,14.773,103.332
+2,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,19.421,102.011
+2,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,15.232,121.867
+2,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,16.488,120.678
+2,"32 slots: one entry, then one each, all released","table, replies only",1,16.301,87.623
+2,"32 slots: one entry, then one each, all released","scan (CA30K), replies only",1,24.106,88.673
+2,"32 slots: one entry, then one each, all released","table, replies and charge",1,17.670,97.763
+2,"32 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,37.301,99.829
+2,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,43.228,120.148
+2,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,59.582,118.447
+2,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,62.767,130.028
+2,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,69.618,128.947
+2,256 slots: one entry for all,"table, replies only",1,26.179,135.204
+2,256 slots: one entry for all,"scan (CA30K), replies only",1,36.008,149.775
+2,256 slots: one entry for all,"table, replies and charge",1,25.630,141.418
+2,256 slots: one entry for all,"scan (CA30K), replies and charge",1,49.027,170.800
+2,"256 slots: one entry, then one each","table, replies only",1,29.070,139.101
+2,"256 slots: one entry, then one each","scan (CA30K), replies only",1,503.480,159.965
+2,"256 slots: one entry, then one each","table, replies and charge",1,30.324,153.744
+2,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,914.291,195.994
+2,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,18.806,124.784
+2,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,18.896,123.259
+2,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,21.113,145.300
+2,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,42.977,173.168
+2,"256 slots: one entry, then one each, all released","table, replies only",1,29.922,148.219
+2,"256 slots: one entry, then one each, all released","scan (CA30K), replies only",1,579.702,168.365
+2,"256 slots: one entry, then one each, all released","table, replies and charge",1,32.328,165.809
+2,"256 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,940.574,207.779
+2,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,320.003,256.894
+2,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,1186.039,274.970
+2,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,176.586,271.537
+2,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1245.861,308.343
+2,1024 slots: one entry for all,"table, replies only",1,62.150,326.836
+2,1024 slots: one entry for all,"scan (CA30K), replies only",1,109.313,393.953
+2,1024 slots: one entry for all,"table, replies and charge",1,67.040,337.458
+2,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,170.647,488.625
+2,"1024 slots: one entry, then one each","table, replies only",1,80.402,348.407
+2,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7535.521,454.301
+2,"1024 slots: one entry, then one each","table, replies and charge",1,81.940,372.080
+2,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,12851.164,583.019
+2,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,46.023,218.280
+2,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,44.752,216.404
+2,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,46.836,246.347
+2,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,159.619,395.859
+2,"1024 slots: one entry, then one each, all released","table, replies only",1,155.565,434.152
+2,"1024 slots: one entry, then one each, all released","scan (CA30K), replies only",1,8034.718,527.116
+2,"1024 slots: one entry, then one each, all released","table, replies and charge",1,97.859,476.318
+2,"1024 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,14544.817,709.791
+2,start and stop,-,0,0.686,0.073
+2,1 slot: one entry for all,"table, replies only",1,14.856,77.952
+2,1 slot: one entry for all,"scan (CA30K), replies only",1,13.592,77.706
+2,1 slot: one entry for all,"table, replies and charge",1,19.787,82.964
+2,1 slot: one entry for all,"scan (CA30K), replies and charge",1,12.941,82.718
+2,32 slots: one entry for all,"table, replies only",1,15.946,84.256
+2,32 slots: one entry for all,"scan (CA30K), replies only",1,17.863,84.461
+2,32 slots: one entry for all,"table, replies and charge",1,17.617,89.407
+2,32 slots: one entry for all,"scan (CA30K), replies and charge",1,18.778,89.743
+2,"32 slots: one entry, then one each","table, replies only",1,19.791,86.896
+3,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,18.973,121.867
+3,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,19.201,120.678
+3,"32 slots: one entry, then one each, all released","table, replies only",1,17.553,87.623
+3,"32 slots: one entry, then one each, all released","scan (CA30K), replies only",1,25.660,88.673
+3,"32 slots: one entry, then one each, all released","table, replies and charge",1,16.587,97.763
+3,"32 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,35.560,99.829
+3,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,44.377,120.148
+3,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,59.295,118.447
+3,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,59.045,130.028
+3,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,68.856,128.947
+3,256 slots: one entry for all,"table, replies only",1,27.113,135.204
+3,256 slots: one entry for all,"scan (CA30K), replies only",1,35.006,149.775
+3,256 slots: one entry for all,"table, replies and charge",1,33.816,141.418
+3,256 slots: one entry for all,"scan (CA30K), replies and charge",1,77.032,170.800
+3,"256 slots: one entry, then one each","table, replies only",1,29.038,139.101
+3,"256 slots: one entry, then one each","scan (CA30K), replies only",1,728.111,159.965
+3,"256 slots: one entry, then one each","table, replies and charge",1,40.416,153.744
+3,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,925.060,195.994
+3,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,25.650,124.784
+3,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,26.022,123.259
+3,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,21.340,145.300
+3,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,70.988,173.168
+3,"256 slots: one entry, then one each, all released","table, replies only",1,32.098,148.219
+3,"256 slots: one entry, then one each, all released","scan (CA30K), replies only",1,490.975,168.365
+3,"256 slots: one entry, then one each, all released","table, replies and charge",1,41.498,165.809
+3,"256 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,918.653,207.779
+3,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,324.783,256.894
+3,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,858.543,274.970
+3,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,196.929,271.537
+3,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1242.083,308.343
+3,1024 slots: one entry for all,"table, replies only",1,67.011,326.836
+3,1024 slots: one entry for all,"scan (CA30K), replies only",1,111.285,393.953
+3,1024 slots: one entry for all,"table, replies and charge",1,89.535,337.458
+3,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,211.473,488.625
+3,"1024 slots: one entry, then one each","table, replies only",1,76.452,348.407
+3,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7835.133,454.301
+3,"1024 slots: one entry, then one each","table, replies and charge",1,84.036,372.080
+3,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13043.703,583.019
+3,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,47.480,218.280
+3,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,57.765,216.404
+3,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,49.779,246.347
+3,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,156.417,395.859
+3,"1024 slots: one entry, then one each, all released","table, replies only",1,91.344,434.152
+3,"1024 slots: one entry, then one each, all released","scan (CA30K), replies only",1,8196.905,527.116
+3,"1024 slots: one entry, then one each, all released","table, replies and charge",1,92.709,476.318
+3,"1024 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,14657.292,709.791
+3,start and stop,-,0,0.778,0.073
+3,1 slot: one entry for all,"table, replies only",1,22.314,77.952
+3,1 slot: one entry for all,"scan (CA30K), replies only",1,22.115,77.706
+3,1 slot: one entry for all,"table, replies and charge",1,23.157,82.964
+3,1 slot: one entry for all,"scan (CA30K), replies and charge",1,21.343,82.718
+3,32 slots: one entry for all,"table, replies only",1,15.829,84.256
+3,32 slots: one entry for all,"scan (CA30K), replies only",1,21.302,84.461
+3,32 slots: one entry for all,"table, replies and charge",1,15.661,89.407
+3,32 slots: one entry for all,"scan (CA30K), replies and charge",1,24.090,89.743
+3,"32 slots: one entry, then one each","table, replies only",1,15.993,86.896
+3,"32 slots: one entry, then one each","scan (CA30K), replies only",1,27.103,87.964
+3,"32 slots: one entry, then one each","table, replies and charge",1,23.567,96.777
+3,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,37.937,98.854
+3,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,17.573,103.332
+3,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,15.708,102.011
+4,"32 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,36.458,99.829
+4,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,42.897,120.148
+4,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,60.640,118.447
+4,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,43.703,130.028
+4,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,62.818,128.947
+4,256 slots: one entry for all,"table, replies only",1,25.619,135.204
+4,256 slots: one entry for all,"scan (CA30K), replies only",1,36.573,149.775
+4,256 slots: one entry for all,"table, replies and charge",1,23.211,141.418
+4,256 slots: one entry for all,"scan (CA30K), replies and charge",1,45.456,170.800
+4,"256 slots: one entry, then one each","table, replies only",1,27.166,139.101
+4,"256 slots: one entry, then one each","scan (CA30K), replies only",1,740.485,159.965
+4,"256 slots: one entry, then one each","table, replies and charge",1,31.149,153.744
+4,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,903.661,195.994
+4,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,25.553,124.784
+4,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,18.810,123.259
+4,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,20.563,145.300
+4,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,43.448,173.168
+4,"256 slots: one entry, then one each, all released","table, replies only",1,32.501,148.219
+4,"256 slots: one entry, then one each, all released","scan (CA30K), replies only",1,487.746,168.365
+4,"256 slots: one entry, then one each, all released","table, replies and charge",1,42.536,165.809
+4,"256 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,959.334,207.779
+4,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,163.456,256.894
+4,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,884.582,274.970
+4,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,161.457,271.537
+4,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1534.719,308.343
+4,1024 slots: one entry for all,"table, replies only",1,63.759,326.836
+4,1024 slots: one entry for all,"scan (CA30K), replies only",1,108.321,393.953
+4,1024 slots: one entry for all,"table, replies and charge",1,84.552,337.458
+4,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,195.117,488.625
+4,"1024 slots: one entry, then one each","table, replies only",1,79.281,348.407
+4,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7586.740,454.301
+4,"1024 slots: one entry, then one each","table, replies and charge",1,102.229,372.080
+4,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13455.669,583.019
+4,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,67.368,218.280
+4,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,43.349,216.404
+4,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,65.180,246.347
+4,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,152.020,395.859
+4,"1024 slots: one entry, then one each, all released","table, replies only",1,104.233,434.152
+4,"1024 slots: one entry, then one each, all released","scan (CA30K), replies only",1,8833.706,527.116
+4,"1024 slots: one entry, then one each, all released","table, replies and charge",1,102.904,476.318
+4,"1024 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,14028.364,709.791
+4,start and stop,-,0,0.916,0.073
+4,1 slot: one entry for all,"table, replies only",1,19.327,77.952
+4,1 slot: one entry for all,"scan (CA30K), replies only",1,18.944,77.706
+4,1 slot: one entry for all,"table, replies and charge",1,15.027,82.964
+4,1 slot: one entry for all,"scan (CA30K), replies and charge",1,13.738,82.718
+4,32 slots: one entry for all,"table, replies only",1,14.082,84.256
+4,32 slots: one entry for all,"scan (CA30K), replies only",1,16.749,84.461
+4,32 slots: one entry for all,"table, replies and charge",1,14.617,89.407
+4,32 slots: one entry for all,"scan (CA30K), replies and charge",1,19.852,89.743
+4,"32 slots: one entry, then one each","table, replies only",1,17.258,86.896
+4,"32 slots: one entry, then one each","scan (CA30K), replies only",1,25.911,87.964
+4,"32 slots: one entry, then one each","table, replies and charge",1,25.793,96.777
+4,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,36.448,98.854
+4,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,13.666,103.332
+4,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,18.682,102.011
+4,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,16.260,121.867
+4,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,17.075,120.678
+4,"32 slots: one entry, then one each, all released","table, replies only",1,16.124,87.623
+4,"32 slots: one entry, then one each, all released","scan (CA30K), replies only",1,26.260,88.673
+4,"32 slots: one entry, then one each, all released","table, replies and charge",1,19.627,97.763
+5,256 slots: one entry for all,"table, replies only",1,27.027,135.204
+5,256 slots: one entry for all,"scan (CA30K), replies only",1,36.496,149.775
+5,256 slots: one entry for all,"table, replies and charge",1,26.004,141.418
+5,256 slots: one entry for all,"scan (CA30K), replies and charge",1,75.114,170.800
+5,"256 slots: one entry, then one each","table, replies only",1,27.233,139.101
+5,"256 slots: one entry, then one each","scan (CA30K), replies only",1,479.873,159.965
+5,"256 slots: one entry, then one each","table, replies and charge",1,39.972,153.744
+5,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,916.966,195.994
+5,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,29.717,124.784
+5,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,18.139,123.259
+5,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,28.117,145.300
+5,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,47.073,173.168
+5,"256 slots: one entry, then one each, all released","table, replies only",1,30.155,148.219
+5,"256 slots: one entry, then one each, all released","scan (CA30K), replies only",1,489.276,168.365
+5,"256 slots: one entry, then one each, all released","table, replies and charge",1,31.959,165.809
+5,"256 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,930.373,207.779
+5,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,170.561,256.894
+5,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,868.517,274.970
+5,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,327.868,271.537
+5,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1249.510,308.343
+5,1024 slots: one entry for all,"table, replies only",1,62.345,326.836
+5,1024 slots: one entry for all,"scan (CA30K), replies only",1,108.757,393.953
+5,1024 slots: one entry for all,"table, replies and charge",1,64.446,337.458
+5,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,192.260,488.625
+5,"1024 slots: one entry, then one each","table, replies only",1,88.933,348.407
+5,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7490.219,454.301
+5,"1024 slots: one entry, then one each","table, replies and charge",1,83.174,372.080
+5,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13293.380,583.019
+5,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,64.415,218.280
+5,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,61.145,216.404
+5,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,75.197,246.347
+5,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,249.738,395.859
+5,"1024 slots: one entry, then one each, all released","table, replies only",1,97.318,434.152
+5,"1024 slots: one entry, then one each, all released","scan (CA30K), replies only",1,10083.330,527.116
+5,"1024 slots: one entry, then one each, all released","table, replies and charge",1,124.730,476.318
+5,"1024 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,14811.384,709.791
+5,start and stop,-,0,0.908,0.073
+5,1 slot: one entry for all,"table, replies only",1,14.981,77.952
+5,1 slot: one entry for all,"scan (CA30K), replies only",1,19.441,77.706
+5,1 slot: one entry for all,"table, replies and charge",1,12.969,82.964
+5,1 slot: one entry for all,"scan (CA30K), replies and charge",1,15.598,82.718
+5,32 slots: one entry for all,"table, replies only",1,14.573,84.256
+5,32 slots: one entry for all,"scan (CA30K), replies only",1,15.903,84.461
+5,32 slots: one entry for all,"table, replies and charge",1,15.964,89.407
+5,32 slots: one entry for all,"scan (CA30K), replies and charge",1,18.456,89.743
+5,"32 slots: one entry, then one each","table, replies only",1,16.104,86.896
+5,"32 slots: one entry, then one each","scan (CA30K), replies only",1,25.389,87.964
+5,"32 slots: one entry, then one each","table, replies and charge",1,17.032,96.777
+5,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,37.023,98.854
+5,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,15.174,103.332
+5,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,13.263,102.011
+5,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,17.152,121.867
+5,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,19.131,120.678
+5,"32 slots: one entry, then one each, all released","table, replies only",1,18.203,87.623
+5,"32 slots: one entry, then one each, all released","scan (CA30K), replies only",1,25.953,88.673
+5,"32 slots: one entry, then one each, all released","table, replies and charge",1,16.707,97.763
+5,"32 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,35.697,99.829
+5,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,42.820,120.148
+5,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,56.618,118.447
+5,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,45.822,130.028
+5,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,67.249,128.947
+6,"256 slots: one entry, then one each","scan (CA30K), replies only",1,491.220,159.965
+6,"256 slots: one entry, then one each","table, replies and charge",1,39.086,153.744
+6,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,897.948,195.994
+6,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,30.847,124.784
+6,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,18.236,123.259
+6,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,26.671,145.300
+6,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,58.376,173.168
+6,"256 slots: one entry, then one each, all released","table, replies only",1,30.561,148.219
+6,"256 slots: one entry, then one each, all released","scan (CA30K), replies only",1,488.300,168.365
+6,"256 slots: one entry, then one each, all released","table, replies and charge",1,30.187,165.809
+6,"256 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,924.669,207.779
+6,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,163.768,256.894
+6,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,850.579,274.970
+6,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,164.692,271.537
+6,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1242.821,308.343
+6,1024 slots: one entry for all,"table, replies only",1,80.457,326.836
+6,1024 slots: one entry for all,"scan (CA30K), replies only",1,109.962,393.953
+6,1024 slots: one entry for all,"table, replies and charge",1,63.335,337.458
+6,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,169.486,488.625
+6,"1024 slots: one entry, then one each","table, replies only",1,77.254,348.407
+6,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7610.959,454.301
+6,"1024 slots: one entry, then one each","table, replies and charge",1,81.353,372.080
+6,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,12900.133,583.019
+6,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,44.580,218.280
+6,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,43.570,216.404
+6,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,53.095,246.347
+6,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,153.721,395.859
+6,"1024 slots: one entry, then one each, all released","table, replies only",1,90.321,434.152
+6,"1024 slots: one entry, then one each, all released","scan (CA30K), replies only",1,7534.844,527.116
+6,"1024 slots: one entry, then one each, all released","table, replies and charge",1,131.910,476.318
+6,"1024 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,14166.441,709.791
+6,start and stop,-,0,0.753,0.073
+6,1 slot: one entry for all,"table, replies only",1,14.666,77.952
+6,1 slot: one entry for all,"scan (CA30K), replies only",1,14.001,77.706
+6,1 slot: one entry for all,"table, replies and charge",1,15.860,82.964
+6,1 slot: one entry for all,"scan (CA30K), replies and charge",1,14.274,82.718
+6,32 slots: one entry for all,"table, replies only",1,15.243,84.256
+6,32 slots: one entry for all,"scan (CA30K), replies only",1,16.455,84.461
+6,32 slots: one entry for all,"table, replies and charge",1,13.949,89.407
+6,32 slots: one entry for all,"scan (CA30K), replies and charge",1,16.103,89.743
+6,"32 slots: one entry, then one each","table, replies only",1,15.056,86.896
+6,"32 slots: one entry, then one each","scan (CA30K), replies only",1,24.665,87.964
+6,"32 slots: one entry, then one each","table, replies and charge",1,17.298,96.777
+6,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,34.422,98.854
+6,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,15.124,103.332
+6,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,13.074,102.011
+6,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,14.736,121.867
+6,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,17.199,120.678
+6,"32 slots: one entry, then one each, all released","table, replies only",1,16.077,87.623
+6,"32 slots: one entry, then one each, all released","scan (CA30K), replies only",1,25.646,88.673
+6,"32 slots: one entry, then one each, all released","table, replies and charge",1,17.550,97.763
+6,"32 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,34.917,99.829
+6,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,43.696,120.148
+6,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,57.703,118.447
+6,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,45.268,130.028
+6,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,68.816,128.947
+6,256 slots: one entry for all,"table, replies only",1,23.226,135.204
+6,256 slots: one entry for all,"scan (CA30K), replies only",1,35.043,149.775
+6,256 slots: one entry for all,"table, replies and charge",1,25.836,141.418
+6,256 slots: one entry for all,"scan (CA30K), replies and charge",1,47.697,170.800
+6,"256 slots: one entry, then one each","table, replies only",1,28.696,139.101
+7,"256 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,20.302,145.300
+7,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,42.041,173.168
+7,"256 slots: one entry, then one each, all released","table, replies only",1,29.004,148.219
+7,"256 slots: one entry, then one each, all released","scan (CA30K), replies only",1,484.671,168.365
+7,"256 slots: one entry, then one each, all released","table, replies and charge",1,37.858,165.809
+7,"256 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,1039.355,207.779
+7,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,228.268,256.894
+7,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,814.202,274.970
+7,"256 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,166.464,271.537
+7,"256 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,1198.497,308.343
+7,1024 slots: one entry for all,"table, replies only",1,64.043,326.836
+7,1024 slots: one entry for all,"scan (CA30K), replies only",1,108.243,393.953
+7,1024 slots: one entry for all,"table, replies and charge",1,66.408,337.458
+7,1024 slots: one entry for all,"scan (CA30K), replies and charge",1,172.684,488.625
+7,"1024 slots: one entry, then one each","table, replies only",1,103.290,348.407
+7,"1024 slots: one entry, then one each","scan (CA30K), replies only",1,7656.384,454.301
+7,"1024 slots: one entry, then one each","table, replies and charge",1,82.783,372.080
+7,"1024 slots: one entry, then one each","scan (CA30K), replies and charge",1,13125.337,583.019
+7,"1024 slots: one entry, 2,048 times a fork and its release","table, replies only",1,56.774,218.280
+7,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,47.799,216.404
+7,"1024 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,48.533,246.347
+7,"1024 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,150.402,395.859
+7,"1024 slots: one entry, then one each, all released","table, replies only",1,100.287,434.152
+7,"1024 slots: one entry, then one each, all released","scan (CA30K), replies only",1,7318.132,527.116
+7,"1024 slots: one entry, then one each, all released","table, replies and charge",1,96.984,476.318
+7,"1024 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,14303.796,709.791
+7,start and stop,-,0,0.673,0.073
+7,1 slot: one entry for all,"table, replies only",1,13.669,77.952
+7,1 slot: one entry for all,"scan (CA30K), replies only",1,14.437,77.706
+7,1 slot: one entry for all,"table, replies and charge",1,13.269,82.964
+7,1 slot: one entry for all,"scan (CA30K), replies and charge",1,14.010,82.718
+7,32 slots: one entry for all,"table, replies only",1,16.030,84.256
+7,32 slots: one entry for all,"scan (CA30K), replies only",1,15.913,84.461
+7,32 slots: one entry for all,"table, replies and charge",1,16.289,89.407
+7,32 slots: one entry for all,"scan (CA30K), replies and charge",1,17.925,89.743
+7,"32 slots: one entry, then one each","table, replies only",1,16.968,86.896
+7,"32 slots: one entry, then one each","scan (CA30K), replies only",1,26.823,87.964
+7,"32 slots: one entry, then one each","table, replies and charge",1,17.719,96.777
+7,"32 slots: one entry, then one each","scan (CA30K), replies and charge",1,34.532,98.854
+7,"32 slots: one entry, 2,048 times a fork and its release","table, replies only",1,13.825,103.332
+7,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,15.310,102.011
+7,"32 slots: one entry, 2,048 times a fork and its release","table, replies and charge",1,14.654,121.867
+7,"32 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies and charge",1,16.350,120.678
+7,"32 slots: one entry, then one each, all released","table, replies only",1,15.730,87.623
+7,"32 slots: one entry, then one each, all released","scan (CA30K), replies only",1,25.778,88.673
+7,"32 slots: one entry, then one each, all released","table, replies and charge",1,16.615,97.763
+7,"32 slots: one entry, then one each, all released","scan (CA30K), replies and charge",1,36.061,99.829
+7,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies only",1,44.300,120.148
+7,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies only",1,57.279,118.447
+7,"32 slots: one entry, then one each, room for about half, the oldest go","table, replies and charge",1,45.272,130.028
+7,"32 slots: one entry, then one each, room for about half, the oldest go","scan (CA30K), replies and charge",1,68.980,128.947
+7,256 slots: one entry for all,"table, replies only",1,24.262,135.204
+7,256 slots: one entry for all,"scan (CA30K), replies only",1,34.023,149.775
+7,256 slots: one entry for all,"table, replies and charge",1,26.174,141.418
+7,256 slots: one entry for all,"scan (CA30K), replies and charge",1,47.755,170.800
+7,"256 slots: one entry, then one each","table, replies only",1,28.159,139.101
+7,"256 slots: one entry, then one each","scan (CA30K), replies only",1,481.852,159.965
+7,"256 slots: one entry, then one each","table, replies and charge",1,29.089,153.744
+7,"256 slots: one entry, then one each","scan (CA30K), replies and charge",1,894.574,195.994
+7,"256 slots: one entry, 2,048 times a fork and its release","table, replies only",1,18.993,124.784
+7,"256 slots: one entry, 2,048 times a fork and its release","scan (CA30K), replies only",1,18.775,123.259
