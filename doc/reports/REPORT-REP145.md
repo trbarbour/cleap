@@ -1,0 +1,92 @@
+# Report: step REP145 (annotations at the reader boundary)
+
+28 December 2026 · Claude for Timothy Barbour · Brief [REP145](../TASK-LEAN-AFTER-1258.md) (PR 1314) · Base `be9e3a71` (PR 1312), which has [REP134](REPORT-REP134.md) (PR 1275) · Lean 4.36.0 · New module `Cleap/Bridge/REP145Copy.lean` · Tests `Cleap/Tests/REP145Queries.lean`, `Cleap/Tests/REP145Client.lean` · Patches as data `scripts/rep145/` · Trace [REP145](../trace/REP145.md)
+
+## 1. Answer
+
+**One case for annotations in `source%` is enough for the nested queries of REP134, but it isn't the best place.** Taking the annotations off where the reader takes up a definition reads more, and its refusals are right in every test.
+
+| Way | Nested queries | Match in a called definition or recursion | Match below a pair | Refusals |
+| --- | --- | --- | --- | --- |
+| `source%` as it is | refused | refused | refused | hides the reason |
+| `case%`: one case, 1 line | read | read | **refused, with a wrong reason** | the reason, but for that one |
+| `entry%`: at the entry, 4 changed lines and a function of 3 | read | read | read | the reason |
+| `nested%`: REP134's wrapper | read | **refused** | read | can name `q.bare`, which nobody wrote |
+
+* **All old queries stay the same**, term for term, by every way.
+* **All annotations are safe to ignore** for the meaning, since Lean's kernel ignores them. The only one that occurs is `save_info`.
+
+**Proposal for Tim, not applied:** `scripts/rep145/entry.patch`, if nested matches should be read by `source%`. The public reader is unchanged.
+
+**Axioms.** `propext` and `Quot.sound` at most, pinned.
+
+## 2. How the ways were compared
+
+* **The copies are made from the reader's own text** when `REP145Copy.lean` is built. `reader_copy` makes the edits in the text of `Extract.lean`, declares the result in a namespace of its own, and gives it a token of its own. An edit that doesn't fit at exactly one place stops the build. So a copy can't fall behind the original, and it differs in the edits only.
+* **`same%`** is a copy without an edit. It agrees with `source%` everywhere, words included, so the copying itself changes nothing.
+* **The copies don't reach the commands.** Those ask the public reader through a hook, and the copies don't set it (`hooked`).
+
+## 3. The tests
+
+**The nested queries.** For the seven of REP134, `case%`, `entry%` and `nested%` give one term, by `rfl` (`nested_terms`, `entry_terms`). The form with a name in place of the nested term gives the term of `source%` (`named_terms`).
+
+**The labels.** For six of them and the named form, REP124's `late_agreement%` proves that the generated program follows the text of `entry%`, with the generator's own labels. The seventh, with a bit from outside, has the term that REP134 proved this for. The prover is unchanged, so the reader isn't trusted, and no new assumption about the generator enters.
+
+**Where the ways differ:**
+
+* **A called definition or recursion** (`caller`, `runner`): the wrapper takes the annotations off the query's own term only, so it meets them again in what the query calls.
+* **Below a match on a pair** (`fieldFirst`): the reader allows such a match if its body looks at a field first. That test looks at the shape of the body, and the annotation hides it. So `case%` says that the body doesn't look at a field first, and it does.
+* **Where the body really doesn't** (`fieldLater`), all ways refuse.
+
+**Old queries:**
+
+| Queries | Number | Read by `source%` | With an annotation | New with `case%` | New with `entry%` |
+| --- | --- | --- | --- | --- | --- |
+| of the modules that the test imports | 49 | 28 | 14 | 14 | 15 |
+| of the library and all its tests | 1,975 | 1,483 | 27 | 27 | 28 |
+
+"New" counts the refused queries for which a copy says something else: a term, or a better reason. No query that was read is read differently, and nothing changes for a query without an annotation in it or in what it calls.
+
+* **13 of the 28 are older than REP134**, in the tests of REP6, REP8, REP11 and REP67. The copies read all of them.
+* **The wrapper says something new for 59.** Besides the queries with annotations these are refusals with its own name `q.bare` in them, such as that of `hidden`.
+
+**Annotations everywhere.** Each query's term gets an unknown annotation around every part, also around functions and binders. There are 47 without the recursions.
+
+| Way | Same result as without them |
+| --- | --- |
+| `source%` | 0 |
+| `case%` | 1 |
+| `entry%` | 46, and the last refusal differs in the name of the query only |
+| `nested%` | 44 |
+
+Lean itself doesn't put annotations at such places today. The test shows which way depends on where they are.
+
+**Malformed binders** (`byHands`): a suspension and an alternative that use the variable that they must not use, a `let` of a function, and an unknown constant. `entry%` refuses each in the words of `source%`, with and without annotations.
+
+**Refusals:**
+
+* **The reason:** for a nested match on two scrutinees `source%` says "unsupported construct" and shows the outer match, which is fine. `entry%` says that only one scrutinee is allowed and shows the inner match.
+* **The place** in the file is the same as before. `save_info` holds no place, so none is lost.
+
+## 4. Which annotations are safe
+
+* **For the meaning:** every one. Lean's kernel ignores annotations, and it was asked for each annotated term of the test.
+* **For the generator:** it looks through annotations already. Its own mark for a call is used while it writes a program, and no declared query has one.
+* **For the editor:** `save_info` is used by Lean before the definition is stored. The reader made no use of it.
+
+## 5. What is not claimed
+
+* **The patches weren't built into the library.** They apply to the base (`git apply --check`), and the copies have their code. The one test that pins the old refusal is in `Cleap/Tests/REP134Client.lean`, and it would have to change with the patch.
+* **The commands** that ask the public reader would then see more queries. That isn't tested.
+* **First unmet obligation:** the agreement for the queries with a call. `late_agreement%` has no rule for calls, so `caller` and `runner` are read and not proved.
+
+## 6. Checks and reproduction
+
+On the base above, all with success: `lake build --wfail` (3,494 jobs), `lake build --no-build --wfail`, `lake test` (rule R9 checked 104,139 declarations), `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check` and `import-bounds.py`. The self-tests are left to CI.
+
+```text
+lake build Cleap.Tests.REP145Client
+lake env lean scripts/rep145/sweep.lean
+```
+
+The second command needs the whole build and takes about 40 seconds. The three modules are registered as examples, by their own entry files. The queries have pins of their own under `Audit/pins`. No line in `CleapTests.lean`, and no library module, command, setting or CI file changed.
