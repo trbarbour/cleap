@@ -1,0 +1,26 @@
+# Step M154: any result of a nested sum, outside the build. `measure.py` says how to use it. `Sums` is step M143's, for the evidence as JSON and the clock; `HeldOut` is step M138's, for two choices.
+name = "M154Any"
+defaultTargets = ["Named", "HeldAny", "HeldOut"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Named"
+
+[[lean_lib]]
+name = "HeldAny"
+
+[[lean_lib]]
+name = "Sums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "HeldOut"
+srcDir = "../m138"

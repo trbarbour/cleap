@@ -1,0 +1,150 @@
+## Answers
+
+set | requests | direct: find | direct: any | answered: show | find | any | new answers
+nested | 6 | 0 | 6 | 1 | 1 | 6 | 5
+named | 28 | 0 | 27 | 0 | 0 | 27 | 27
+other | 6 | 0 | 0 | 0 | 0 | 0 | 0
+existing | 20 | 0 | 0 | 18 | 18 | 18 | 0
+all 60: no wrong answer, none lost
+
+not answered directly, with the reason:
+  named boxes(5, 1): Cleap.Bridge.NegFind.Why.stopped (Cleap.Bridge.NegFind.End.limit); open
+  other chosen(2, 2): Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); open
+  other chosen(0, 5): Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); open
+  other capped(3, 2): Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); open
+  existing A4Tests.lean:188:cs.any: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  existing M7MaxTests.lean:56:maxF.any: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+  existing M8Tests.lean:41:sides.any: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+  existing M8Tests.lean:45:sidesBare.any: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); open
+  existing either0: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+  existing either2: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  existing either10: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+  existing split0: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+  existing split7: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+  existing split13: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  other chosen(3, 2): Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); open
+  other capped(2, 2): Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); open
+  other capped(0, 5): Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); open
+  existing A4Tests.lean:190:cs.any: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); open
+  existing M8Tests.lean:40:sides.any: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  existing M8Tests.lean:44:unreadSide.any: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  existing M8Tests.lean:251:readTwice.any: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  existing either1: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  existing either7: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  existing either24: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+  existing split4: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); no
+  existing split10: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+  existing split35: Cleap.Bridge.NegFind.Why.outside (Cleap.Bridge.NegFind.Outside.form); yes
+
+## Verdicts
+
+33 requests, 445 verdicts, all as Python says
+  as found: accepted 33, refused 0
+  another result: accepted 0, refused 17
+  numbers + 1: accepted 0, refused 17
+  the first number + 1: accepted 0, refused 17
+  turned round: accepted 8, refused 9
+  one number left out: accepted 0, refused 17
+  all zero: accepted 3, refused 14
+  another request: accepted 0, refused 166
+  no last line: accepted 0, refused 16
+  another multiplier: accepted 0, refused 16
+  a negative multiplier: accepted 0, refused 16
+  a line says more: accepted 0, refused 16
+  another row: accepted 0, refused 16
+  rows turned round: accepted 0, refused 16
+  another value: accepted 0, refused 16
+  a name left out: accepted 0, refused 16
+  it ends at a row: accepted 0, refused 16
+
+## Times, medians of 3
+
+set | requests | way | median ms | 90% | most | sum s | sum of kilo-heartbeats
+nested | 6 | show | 1080 | 1609 | 1609 | 6.2 | 56009
+nested | 6 | find | 1057 | 1595 | 1595 | 6.1 | 56334
+nested | 6 | any | 149 | 155 | 155 | 0.8 | 4133
+nested | 6 | find again | 1106 | 1645 | 1645 | 6.3 | 56329
+named | 28 | show | 210 | 273 | 276 | 5.8 | 44916
+named | 28 | find | 212 | 273 | 286 | 5.9 | 45449
+named | 28 | any | 146 | 225 | 464 | 4.5 | 21532
+named | 28 | find again | 213 | 282 | 286 | 6.0 | 45449
+other | 6 | show | 231 | 281 | 281 | 1.4 | 10356
+other | 6 | find | 235 | 295 | 295 | 1.4 | 10565
+other | 6 | any | 248 | 309 | 309 | 1.5 | 11272
+other | 6 | find again | 239 | 290 | 290 | 1.4 | 10565
+existing | 20 | show | 182 | 358 | 1120 | 5.8 | 45659
+existing | 20 | find | 188 | 381 | 1130 | 6.0 | 46759
+existing | 20 | any | 202 | 383 | 1138 | 6.1 | 47879
+existing | 20 | find again | 194 | 379 | 1138 | 6.0 | 46758
+answered directly by `any` | 33 | show | 214 | 621 | 1609 | 11.8 | 99285
+answered directly by `any` | 33 | find | 215 | 595 | 1595 | 11.8 | 100124
+answered directly by `any` | 33 | any | 147 | 202 | 235 | 4.9 | 22413
+answered directly by `any` | 33 | find again | 214 | 626 | 1645 | 12.0 | 100119
+left to the table by `any` | 27 | show | 187 | 358 | 1120 | 7.4 | 57655
+left to the table by `any` | 27 | find | 194 | 381 | 1130 | 7.6 | 58983
+left to the table by `any` | 27 | any | 206 | 464 | 1138 | 8.1 | 62403
+left to the table by `any` | 27 | find again | 197 | 379 | 1138 | 7.7 | 58982
+
+each request: ms show, find, any, find again; kilo-heartbeats find, any; more than 100 ms above `find` is marked
+  nested trio(0, 0): 1596, 1518, 147, 1645; 13485, 762
+  nested trio(2, 2): 1539, 1595, 154, 1613; 13532, 763
+  nested trio(3, 2): 218, 216, 115, 214; 1789, 538
+  nested trio(4, 9): 1609, 1563, 151, 1585; 13552, 769
+  nested trio(1000000000000000000000000000000, 7): 585, 595, 120, 582; 6989, 537
+  nested trio(1000000000000000000000000000000, 1000000000000000000000000000000): 621, 595, 155, 626; 6987, 764
+  named packs(31, 3): 217, 210, 142, 219; 1715, 717
+  named packs(31, 2): 209, 213, 105, 211; 1715, 496
+  named packs(29, 9): 217, 210, 112, 227; 1715, 502
+  named packs(47, 5): 210, 212, 151, 214; 1715, 717
+  named packs(47, 4): 210, 215, 124, 212; 1715, 502
+  named packs(60, 4): 213, 216, 157, 219; 1715, 711
+  named packs(60, 3): 209, 215, 106, 211; 1715, 496
+  named week(0, 0, 0): 256, 264, 220, 282; 2212, 1097
+  named week(12, 28, 8): 270, 268, 225, 278; 2215, 1114
+  named week(12, 27, 8): 274, 271, 184, 277; 2215, 771
+  named week(13, 31, 8): 276, 273, 235, 286; 2215, 1118
+  named week(13, 30, 8): 264, 286, 178, 283; 2215, 771
+  named week(12, 28, 1): 273, 280, 174, 277; 2215, 771
+  named week(9, 23, 1): 271, 271, 202, 264; 2215, 803
+  named steps(0, 0): 147, 151, 126, 152; 1098, 561
+  named steps(0, 1): 150, 150, 179, 159; 1099, 844
+  named steps(3, 11): 153, 157, 185, 150; 1100, 849
+  named steps(3, 10): 145, 147, 136, 157; 1099, 566
+  named steps(8, 40): 151, 153, 183, 165; 1099, 849
+  named evens(0,): 172, 177, 126, 176; 1245, 556
+  named evens(1,): 198, 195, 91, 199; 1245, 384
+  named evens(6,): 185, 195, 124, 177; 1245, 559
+  named evens(7,): 172, 176, 95, 179; 1245, 384
+  named evens(1000000000000000000000000000000,): 176, 177, 129, 179; 1245, 559
+  named evens(1000000000000000000000000000001,): 168, 169, 91, 176; 1245, 385
+  named boxes(5, 0): 214, 224, 149, 235; 1659, 701
+  named boxes(5, 1): 216, 217, 464, 225; 1659, 3252 LOSS
+  named boxes(0, 1999): 216, 216, 112, 214; 1659, 497
+  other chosen(2, 2): 281, 282, 309, 281; 2094, 2211
+  other chosen(3, 2): 272, 295, 303, 288; 2096, 2212
+  other chosen(0, 5): 272, 276, 290, 290; 2096, 2212
+  other capped(2, 2): 187, 184, 207, 182; 1425, 1545
+  other capped(3, 2): 190, 194, 205, 192; 1427, 1546
+  other capped(0, 5): 184, 185, 202, 197; 1427, 1546
+  existing A4Tests.lean:188:cs.any: 142, 156, 151, 141; 967, 1015
+  existing A4Tests.lean:190:cs.any: 146, 140, 151, 146; 946, 993
+  existing M7MaxTests.lean:56:maxF.any: 178, 187, 199, 191; 1327, 1402
+  existing M8Tests.lean:40:sides.any: 1099, 1130, 1111, 1110; 9692, 9749
+  existing M8Tests.lean:41:sides.any: 165, 169, 172, 174; 1200, 1257
+  existing M8Tests.lean:44:unreadSide.any: 258, 278, 279, 272; 1999, 2056
+  existing M8Tests.lean:45:sidesBare.any: 1120, 1101, 1138, 1138; 9733, 9790
+  existing M8Tests.lean:251:readTwice.any: 228, 234, 242, 230; 1690, 1739
+  existing either0: 136, 149, 157, 142; 997, 1062
+  existing either1: 348, 357, 383, 379; 2955, 3020
+  existing either2: 348, 365, 366, 374; 2957, 3022
+  existing either7: 358, 381, 381, 371; 3052, 3116
+  existing either10: 179, 187, 198, 186; 1395, 1460
+  existing either24: 185, 188, 206, 197; 1407, 1472
+  existing split0: 116, 120, 124, 120; 822, 870
+  existing split4: 186, 197, 205, 198; 1330, 1377
+  existing split7: 157, 165, 173, 164; 1136, 1183
+  existing split10: 122, 131, 137, 131; 868, 916
+  existing split13: 198, 215, 208, 207; 1353, 1400
+  existing split35: 124, 133, 134, 137; 933, 980
+
+errors: {'show': 6, 'find': 6, 'find again': 6}
