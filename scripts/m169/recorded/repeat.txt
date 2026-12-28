@@ -1,0 +1,5 @@
+truth: the same: True
+trace: the same: True
+trace-all: the same: True
+the ways: objects the same: True; 4200 ratios, 0 differ by more than 0.03, the largest: 0.020 rebuilt/kept mixed turns 100%; 0.019 early/both unseen turns 0%; 0.018 spare/shared unit edit 10%
+the orders: objects the same: True; 240 ratios, 1 differ by more than 0.03, the largest: 0.036 spare, all/kept later edit 10%; 0.020 spare, all/kept unit edit 10%; 0.019 spare, all/kept later edit 100%

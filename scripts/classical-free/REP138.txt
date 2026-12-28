@@ -1,0 +1,3 @@
+# Step REP138 (doc/TASK-LEAN-AFTER-1258.md): three words from their parts and an assignment of slots.
+Cleap/Bridge/REP138Slots.lean
+Cleap/Tests/REP138Three.lean

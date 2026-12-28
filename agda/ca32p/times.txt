@@ -1,0 +1,45 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | - | 0 | 0.81 (0.79-1.12) | 0.07 | 0.05
+even sums, 0 more bits | the client | 1 | 1.22 (1.03-1.90) | 0.38 | 0.08
+even sums, 0 more bits | with the way out | 1 | 1.23 (1.19-1.33) | 0.44 | 0.08
+even sums, 0 more bits | table of all rows | 1 | 0.94 (0.78-1.42) | 0.15 | 0.07
+odd sums, 0 more bits | the client | 1 | 1.22 (1.03-1.79) | 0.38 | 0.08
+odd sums, 0 more bits | with the way out | 1 | 1.33 (1.14-1.46) | 0.43 | 0.08
+odd sums, 0 more bits | table of all rows | 1 | 0.90 (0.77-1.12) | 0.15 | 0.07
+one of four bits, 0 more bits | the client | 1 | 1.21 (1.04-1.41) | 0.47 | 0.08
+one of four bits, 0 more bits | with the way out | 1 | 1.33 (1.18-1.66) | 0.54 | 0.08
+one of four bits, 0 more bits | table of all rows | 1 | 0.95 (0.80-1.08) | 0.18 | 0.07
+even sums, 5 more bits | the client | 1 | 1.50 (1.40-1.79) | 1.05 | 0.08
+even sums, 5 more bits | with the way out | 1 | 1.73 (1.58-2.01) | 1.27 | 0.08
+even sums, 5 more bits | table of all rows | 1 | 1.50 (1.47-1.91) | 1.30 | 0.16
+odd sums, 5 more bits | the client | 1 | 1.46 (1.36-1.79) | 1.05 | 0.08
+odd sums, 5 more bits | with the way out | 1 | 1.64 (1.47-1.93) | 1.21 | 0.08
+odd sums, 5 more bits | table of all rows | 1 | 1.55 (1.45-1.74) | 1.30 | 0.15
+one of four bits, 5 more bits | the client | 1 | 1.59 (1.53-1.87) | 1.21 | 0.08
+one of four bits, 5 more bits | with the way out | 1 | 1.92 (1.69-2.19) | 1.47 | 0.08
+one of four bits, 5 more bits | table of all rows | 1 | 2.61 (2.42-2.87) | 2.68 | 0.24
+even sums, 9 more bits | the client | 1 | 2.04 (1.91-2.48) | 1.88 | 0.09
+even sums, 9 more bits | with the way out | 1 | 2.43 (2.21-2.65) | 2.31 | 0.09
+even sums, 9 more bits | table of all rows | 1 | 17.13 (16.11-25.04) | 26.19 | 1.52
+odd sums, 9 more bits | the client | 1 | 2.14 (1.94-2.73) | 1.88 | 0.09
+odd sums, 9 more bits | with the way out | 1 | 2.11 (1.99-2.51) | 2.18 | 0.09
+odd sums, 9 more bits | table of all rows | 1 | 17.22 (16.75-19.56) | 26.36 | 1.40
+one of four bits, 9 more bits | the client | 1 | 2.31 (2.00-2.66) | 2.11 | 0.09
+one of four bits, 9 more bits | with the way out | 1 | 2.56 (2.29-2.91) | 2.59 | 0.09
+one of four bits, 9 more bits | table of all rows | 1 | 44.37 (41.49-47.31) | 56.31 | 2.89
+even sums, 13 more bits | the client | 1 | 2.73 (2.49-3.03) | 3.01 | 0.10
+even sums, 13 more bits | with the way out | 1 | 3.15 (3.01-3.87) | 3.71 | 0.10
+even sums, 13 more bits | table of all rows | 1 | 876.55 (868.25-953.85) | 543.68 | 23.65
+odd sums, 13 more bits | the client | 1 | 2.64 (2.44-3.37) | 3.01 | 0.10
+odd sums, 13 more bits | with the way out | 1 | 3.00 (2.79-3.48) | 3.49 | 0.10
+odd sums, 13 more bits | table of all rows | 1 | 917.87 (882.64-1006.12) | 545.54 | 21.75
+one of four bits, 13 more bits | the client | 1 | 2.79 (2.67-3.52) | 3.31 | 0.11
+one of four bits, 13 more bits | with the way out | 1 | 3.26 (3.01-3.64) | 4.08 | 0.11
+even sums, 60 more bits | the client | 1 | 11.47 (11.19-12.56) | 38.14 | 0.45
+even sums, 60 more bits | with the way out | 1 | 12.84 (12.09-16.18) | 47.54 | 0.45
+odd sums, 60 more bits | the client | 1 | 11.29 (10.94-12.24) | 38.14 | 0.45
+odd sums, 60 more bits | with the way out | 1 | 13.62 (12.09-18.61) | 44.11 | 0.45
+one of four bits, 60 more bits | the client | 1 | 12.03 (11.35-17.22) | 39.21 | 0.47
+one of four bits, 60 more bits | with the way out | 1 | 13.93 (12.75-14.17) | 48.87 | 0.47

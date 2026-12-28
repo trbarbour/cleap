@@ -1,0 +1,512 @@
+case,engine,round,milliseconds
+"32 decisions, one block of 8 names, after 0 answers",z,0,17.110952999701112
+"32 decisions, one block of 8 names, after 128 answers",z,0,18.217731999811804
+"one block of 2 names, after 2 answers",z,0,5.403326999839919
+"one block of 10 names, after 1023 answers",z,0,7.266758999776357
+"33 blocks of 2 names in a chain, after 66 answers",z,0,26.40198400013105
+"33 blocks of 2 names in a chain, after 0 answers",s,0,32.86711700002343
+"32 decisions, one block of 8 names, after 0 answers",d,0,15.091143000063312
+"one block of 14 names, after 0 answers",s,0,9.296879999965313
+"33 blocks of 2 names in a chain, after 0 answers",z,0,25.746863999756897
+"one block of 14 names, after 16383 answers",z,0,12.458019999940007
+"one block of 14 names, after 0 answers",z,0,9.257780000098137
+"32 decisions, one block of 8 names, after 255 answers",z,0,11.889136000263534
+"32 decisions, one block of 8 names, after 255 answers",s,0,16.060920000199985
+"one block of 8 names, after 0 answers",z,0,8.535908999874664
+"one block of 10 names, after 1023 answers",r,0,9.439209999982268
+"one block of 2 names, after 3 answers",r,0,6.480070999714371
+"one block of 8 names, after 128 answers",s,0,7.293261000086204
+"33 blocks of 2 names in a chain, after 66 answers",r,0,54.64424499996312
+"32 decisions, one block of 8 names, after 0 answers",r,0,18.99360900006286
+"one block of 2 names, after 2 answers",s,0,5.398585999955685
+"one block of 14 names, after 0 answers",d,0,8.552089000204433
+"33 blocks of 2 names in a chain, after 66 answers",s,0,33.62173899995469
+"one block of 8 names, after 128 answers",r,0,9.346669000024121
+"one block of 10 names, after 1023 answers",s,0,8.660213999974076
+"33 blocks of 2 names in a chain, after 0 answers",d,0,35.91196400020635
+"33 blocks of 2 names in a chain, after 131 answers",r,0,62.97841100013102
+"one block of 2 names, after 3 answers",z,0,4.904712000097788
+"one block of 8 names, after 128 answers",d,0,7.295795000118233
+"33 blocks of 2 names in a chain, after 131 answers",d,0,44.4023750001179
+"one block of 2 names, after 2 answers",r,0,7.10007499992571
+"one block of 8 names, after 255 answers",z,0,6.663456000296719
+"one block of 10 names, after 512 answers",s,0,8.20726600022681
+"one block of 10 names, after 1023 answers",d,0,8.183550000012474
+"one block of 14 names, after 16383 answers",r,0,11.979527000221424
+"one block of 8 names, after 255 answers",s,0,15.149518999805878
+"one block of 10 names, after 0 answers",d,0,9.702856999865617
+"one block of 8 names, after 255 answers",r,0,9.551440999985061
+"32 decisions, one block of 8 names, after 255 answers",d,0,15.514624000388721
+"one block of 14 names, after 8192 answers",z,0,11.385682999843993
+"one block of 10 names, after 512 answers",r,0,9.886209000342205
+"32 decisions, one block of 8 names, after 0 answers",s,0,15.691824999976234
+"one block of 2 names, after 0 answers",d,0,5.726005000269652
+"one block of 10 names, after 0 answers",z,0,7.4377930000082415
+"one block of 10 names, after 512 answers",z,0,7.286839999778749
+"one block of 8 names, after 128 answers",z,0,6.90568899972277
+"one block of 2 names, after 0 answers",r,0,6.230463000065356
+"one block of 2 names, after 0 answers",s,0,5.282328000248526
+"one block of 8 names, after 255 answers",d,0,7.163733000197681
+"one block of 8 names, after 0 answers",r,0,8.846823000112636
+"one block of 14 names, after 16383 answers",d,0,9.551718999773584
+"one block of 14 names, after 8192 answers",s,0,11.524458000167215
+"one block of 14 names, after 0 answers",r,0,11.554800000340038
+"33 blocks of 2 names in a chain, after 66 answers",d,0,37.28102700006275
+"32 decisions, one block of 8 names, after 128 answers",s,0,16.864846000316902
+"one block of 8 names, after 0 answers",d,0,7.491840000056982
+"one block of 2 names, after 3 answers",s,0,5.5294600001616345
+"one block of 2 names, after 2 answers",d,0,5.316190000030474
+"33 blocks of 2 names in a chain, after 131 answers",z,0,24.866867000127968
+"one block of 2 names, after 3 answers",d,0,5.031632999816793
+"one block of 14 names, after 8192 answers",r,0,11.720299999979034
+"one block of 2 names, after 0 answers",z,0,4.951165999955265
+"one block of 10 names, after 512 answers",d,0,7.371008000063739
+"one block of 14 names, after 16383 answers",s,0,13.057636999747047
+"one block of 8 names, after 0 answers",s,0,7.18593100009457
+"32 decisions, one block of 8 names, after 255 answers",r,0,19.140046999837068
+"one block of 10 names, after 0 answers",s,0,7.678891000068688
+"32 decisions, one block of 8 names, after 128 answers",r,0,19.286248000298656
+"one block of 14 names, after 8192 answers",d,0,8.539815000403905
+"32 decisions, one block of 8 names, after 128 answers",d,0,14.572286999737116
+nothing,-,0,3.7789049997627444
+"33 blocks of 2 names in a chain, after 131 answers",s,0,34.767865000048914
+"one block of 10 names, after 0 answers",r,0,9.632852999857278
+"33 blocks of 2 names in a chain, after 0 answers",r,0,53.90988199997082
+"one block of 8 names, after 128 answers",z,1,6.451874000049429
+"one block of 2 names, after 3 answers",r,1,5.727218999709294
+"one block of 10 names, after 1023 answers",r,1,9.102422000069055
+"one block of 8 names, after 0 answers",d,1,6.9716160001007665
+"33 blocks of 2 names in a chain, after 0 answers",d,1,32.334465999610984
+"32 decisions, one block of 8 names, after 255 answers",z,1,11.530026999935217
+"33 blocks of 2 names in a chain, after 0 answers",r,1,54.79832300034104
+"32 decisions, one block of 8 names, after 0 answers",r,1,19.832253999993554
+"one block of 10 names, after 0 answers",s,1,8.014868999907776
+"one block of 8 names, after 0 answers",r,1,8.95243200011464
+"one block of 10 names, after 512 answers",d,1,7.5248719999763125
+"one block of 2 names, after 0 answers",z,1,4.799166999873705
+"33 blocks of 2 names in a chain, after 66 answers",d,1,35.97636200038323
+"32 decisions, one block of 8 names, after 128 answers",z,1,11.378117999811366
+"one block of 10 names, after 0 answers",r,1,9.222846999819012
+"one block of 10 names, after 0 answers",d,1,7.352475000061531
+"one block of 14 names, after 0 answers",s,1,8.839583999815659
+"33 blocks of 2 names in a chain, after 66 answers",z,1,24.047563999829435
+"32 decisions, one block of 8 names, after 0 answers",z,1,12.079783999979554
+"one block of 2 names, after 0 answers",r,1,6.171025999719859
+"one block of 14 names, after 16383 answers",r,1,11.188865999884001
+"one block of 10 names, after 512 answers",r,1,9.561421999933373
+nothing,-,1,3.85402099982457
+"one block of 14 names, after 16383 answers",s,1,12.64284500030044
+"one block of 8 names, after 0 answers",s,1,6.899693000377738
+"one block of 14 names, after 0 answers",z,1,7.751671000278293
+"one block of 2 names, after 2 answers",s,1,5.200023999805126
+"one block of 8 names, after 255 answers",r,1,8.710858000085864
+"33 blocks of 2 names in a chain, after 0 answers",z,1,25.369898000008106
+"32 decisions, one block of 8 names, after 128 answers",r,1,19.45882400013943
+"one block of 14 names, after 8192 answers",d,1,8.651481000015337
+"one block of 14 names, after 8192 answers",z,1,9.985627000332897
+"one block of 10 names, after 1023 answers",s,1,7.626426999649993
+"32 decisions, one block of 8 names, after 255 answers",d,1,14.612969000154408
+"32 decisions, one block of 8 names, after 255 answers",s,1,15.205187999981717
+"one block of 8 names, after 0 answers",z,1,7.225189000109822
+"33 blocks of 2 names in a chain, after 66 answers",s,1,34.73201599990716
+"one block of 14 names, after 8192 answers",s,1,11.440059000051406
+"one block of 10 names, after 1023 answers",z,1,7.5567439998849295
+"32 decisions, one block of 8 names, after 128 answers",d,1,15.493740999772854
+"32 decisions, one block of 8 names, after 0 answers",d,1,14.979486999891378
+"33 blocks of 2 names in a chain, after 0 answers",s,1,32.92906300021059
+"32 decisions, one block of 8 names, after 0 answers",s,1,15.278076999948098
+"one block of 2 names, after 2 answers",d,1,5.117955000059737
+"one block of 2 names, after 3 answers",d,1,5.2222110002730915
+"one block of 10 names, after 512 answers",z,1,6.734896000125445
+"one block of 8 names, after 255 answers",z,1,6.514626000353019
+"one block of 14 names, after 0 answers",r,1,10.813180999775795
+"32 decisions, one block of 8 names, after 255 answers",r,1,18.89113500010353
+"one block of 14 names, after 8192 answers",r,1,11.129917999824102
+"one block of 2 names, after 3 answers",z,1,4.796504000296409
+"one block of 14 names, after 0 answers",d,1,8.790286000021297
+"one block of 14 names, after 16383 answers",d,1,8.643533999929787
+"one block of 10 names, after 512 answers",s,1,7.86845299990091
+"one block of 2 names, after 0 answers",d,1,4.827994000152103
+"one block of 2 names, after 2 answers",z,1,4.391816999941511
+"one block of 8 names, after 255 answers",s,1,6.882773000143061
+"one block of 8 names, after 128 answers",s,1,7.097792999957164
+"33 blocks of 2 names in a chain, after 131 answers",s,1,35.30592600009186
+"one block of 8 names, after 128 answers",d,1,7.524028999796428
+"one block of 8 names, after 255 answers",d,1,6.761313999959384
+"33 blocks of 2 names in a chain, after 131 answers",r,1,59.66067100007422
+"33 blocks of 2 names in a chain, after 131 answers",d,1,42.061734999606415
+"32 decisions, one block of 8 names, after 128 answers",s,1,15.577500000290456
+"one block of 2 names, after 3 answers",s,1,5.6347350000578444
+"33 blocks of 2 names in a chain, after 131 answers",z,1,25.789003999761917
+"one block of 2 names, after 0 answers",s,1,5.56133600002795
+"one block of 8 names, after 128 answers",r,1,9.416260999842052
+"one block of 2 names, after 2 answers",r,1,6.884859999900073
+"one block of 10 names, after 0 answers",z,1,7.0310420001078455
+"one block of 14 names, after 16383 answers",z,1,12.69910599967261
+"one block of 10 names, after 1023 answers",d,1,7.823176000329113
+"33 blocks of 2 names in a chain, after 66 answers",r,1,56.55828599992674
+"one block of 2 names, after 2 answers",d,2,5.135437000262755
+"one block of 2 names, after 3 answers",d,2,4.843176999656862
+"one block of 2 names, after 3 answers",s,2,5.138669999723788
+"one block of 14 names, after 16383 answers",s,2,13.065729000118154
+"one block of 8 names, after 255 answers",z,2,7.1645130001343205
+"one block of 14 names, after 0 answers",d,2,9.076356999685231
+"one block of 10 names, after 1023 answers",r,2,9.694458000012673
+"one block of 10 names, after 0 answers",d,2,7.744709999769839
+"one block of 2 names, after 2 answers",r,2,6.187329999647773
+"one block of 8 names, after 255 answers",r,2,8.763168999848858
+"33 blocks of 2 names in a chain, after 66 answers",z,2,24.606144999779644
+"one block of 14 names, after 8192 answers",r,2,11.365293999915593
+"one block of 10 names, after 0 answers",z,2,7.133786999929725
+"32 decisions, one block of 8 names, after 0 answers",d,2,15.578528999867558
+"33 blocks of 2 names in a chain, after 131 answers",z,2,25.00021299965738
+"32 decisions, one block of 8 names, after 128 answers",d,2,17.750535999766726
+"33 blocks of 2 names in a chain, after 66 answers",s,2,58.44930400007797
+"one block of 8 names, after 255 answers",d,2,7.2466010001335235
+"one block of 10 names, after 1023 answers",s,2,7.936411999708071
+"one block of 10 names, after 512 answers",r,2,9.345521999875928
+"32 decisions, one block of 8 names, after 255 answers",r,2,19.04027499995209
+"one block of 8 names, after 128 answers",z,2,6.259788999614102
+"one block of 2 names, after 0 answers",s,2,5.082716000288201
+"one block of 2 names, after 0 answers",z,2,4.54335499989611
+"32 decisions, one block of 8 names, after 255 answers",z,2,11.300951000066561
+"one block of 10 names, after 512 answers",z,2,7.066677999773674
+"33 blocks of 2 names in a chain, after 0 answers",d,2,33.103637999829516
+"one block of 10 names, after 0 answers",r,2,9.122817999923427
+"33 blocks of 2 names in a chain, after 0 answers",s,2,31.902532999993127
+"one block of 10 names, after 1023 answers",z,2,7.2785669999575475
+"33 blocks of 2 names in a chain, after 131 answers",s,2,34.84836699999505
+"one block of 10 names, after 1023 answers",d,2,7.70982299991374
+"33 blocks of 2 names in a chain, after 131 answers",d,2,41.759336999803054
+"one block of 8 names, after 0 answers",d,2,7.653936999759026
+"one block of 8 names, after 0 answers",s,2,8.039507999910711
+"32 decisions, one block of 8 names, after 0 answers",z,2,11.208711000108451
+"33 blocks of 2 names in a chain, after 0 answers",z,2,27.121546000216767
+"32 decisions, one block of 8 names, after 255 answers",s,2,16.305908000049385
+"one block of 14 names, after 0 answers",r,2,11.69961499999772
+"one block of 2 names, after 3 answers",r,2,6.36831700012408
+"32 decisions, one block of 8 names, after 128 answers",r,2,19.773238000198035
+"32 decisions, one block of 8 names, after 0 answers",r,2,20.75821399967026
+"one block of 8 names, after 128 answers",r,2,9.423024000170699
+"33 blocks of 2 names in a chain, after 131 answers",r,2,63.49320599974817
+"32 decisions, one block of 8 names, after 255 answers",d,2,15.180147999672045
+"one block of 2 names, after 2 answers",z,2,5.450289999771485
+"one block of 14 names, after 0 answers",s,2,9.060051999767893
+"33 blocks of 2 names in a chain, after 0 answers",r,2,54.07959700005449
+"one block of 8 names, after 0 answers",z,2,7.070309000027919
+"one block of 10 names, after 512 answers",d,2,8.122963000005257
+"one block of 10 names, after 512 answers",s,2,8.34951499973613
+"32 decisions, one block of 8 names, after 128 answers",s,2,15.439490000062506
+"one block of 8 names, after 128 answers",s,2,7.50800799960416
+"one block of 14 names, after 16383 answers",d,2,9.518691999801376
+"one block of 8 names, after 128 answers",d,2,7.602427000165335
+"one block of 10 names, after 0 answers",s,2,7.936693999909039
+"one block of 14 names, after 16383 answers",r,2,11.398032999750285
+"one block of 8 names, after 0 answers",r,2,9.18773399962447
+"one block of 14 names, after 8192 answers",z,2,10.186128999976063
+"32 decisions, one block of 8 names, after 128 answers",z,2,12.179127999843331
+nothing,-,2,4.3861760000254435
+"one block of 14 names, after 8192 answers",s,2,11.926799000320898
+"one block of 14 names, after 8192 answers",d,2,9.384749000219017
+"one block of 2 names, after 0 answers",d,2,6.645150000167632
+"33 blocks of 2 names in a chain, after 66 answers",d,2,37.6366020000205
+"33 blocks of 2 names in a chain, after 66 answers",r,2,60.233680000237655
+"one block of 2 names, after 3 answers",z,2,5.03019999996468
+"one block of 14 names, after 16383 answers",z,2,12.111260999972728
+"one block of 8 names, after 255 answers",s,2,7.644976999927167
+"32 decisions, one block of 8 names, after 0 answers",s,2,15.77773500002877
+"one block of 2 names, after 2 answers",s,2,5.809461999888299
+"one block of 14 names, after 0 answers",z,2,7.729473999916081
+"one block of 2 names, after 0 answers",r,2,6.3350870000249415
+"one block of 10 names, after 512 answers",s,3,7.898051999745803
+"33 blocks of 2 names in a chain, after 131 answers",z,3,25.356786999964243
+"one block of 8 names, after 128 answers",r,3,8.839228999931947
+"one block of 14 names, after 16383 answers",d,3,8.869649000189384
+"33 blocks of 2 names in a chain, after 0 answers",r,3,53.9248069999303
+"one block of 2 names, after 3 answers",r,3,6.473288999586657
+"one block of 2 names, after 0 answers",z,3,5.636298999888822
+"33 blocks of 2 names in a chain, after 131 answers",r,3,65.34937399965202
+"one block of 10 names, after 1023 answers",z,3,7.408239000142203
+"one block of 10 names, after 512 answers",z,3,7.223941000120249
+"one block of 8 names, after 0 answers",r,3,9.216741000273032
+"one block of 14 names, after 16383 answers",z,3,12.924685000143654
+nothing,-,3,3.950287999941793
+"one block of 10 names, after 1023 answers",s,3,8.159017000252788
+"32 decisions, one block of 8 names, after 128 answers",z,3,12.28505499966559
+"one block of 10 names, after 1023 answers",d,3,7.743706999917777
+"33 blocks of 2 names in a chain, after 66 answers",z,3,27.166253000359575
+"one block of 10 names, after 0 answers",z,3,8.488767000017106
+"one block of 14 names, after 8192 answers",r,3,14.464423999925202
+"one block of 2 names, after 3 answers",z,3,7.992419999936828
+"one block of 8 names, after 0 answers",s,3,7.677521999994497
+"32 decisions, one block of 8 names, after 128 answers",s,3,16.258359999937966
+"32 decisions, one block of 8 names, after 255 answers",s,3,15.630866999799764
+"33 blocks of 2 names in a chain, after 66 answers",r,3,58.665614999881655
+"one block of 10 names, after 0 answers",r,3,11.255817000346724
+"33 blocks of 2 names in a chain, after 131 answers",d,3,42.49946700019791
+"one block of 2 names, after 0 answers",r,3,6.189357000039308
+"one block of 14 names, after 8192 answers",s,3,11.629437999999936
+"one block of 2 names, after 2 answers",r,3,6.5776710002865
+"one block of 2 names, after 3 answers",s,3,5.750245999934123
+"one block of 14 names, after 0 answers",z,3,11.792698999670392
+"one block of 2 names, after 0 answers",s,3,5.8775620000233175
+"one block of 8 names, after 128 answers",d,3,7.845469000130834
+"33 blocks of 2 names in a chain, after 66 answers",s,3,34.74476900009904
+"one block of 8 names, after 128 answers",z,3,6.8081970002822345
+"32 decisions, one block of 8 names, after 255 answers",r,3,19.112764000055904
+"32 decisions, one block of 8 names, after 0 answers",r,3,19.63385599992762
+"one block of 10 names, after 0 answers",d,3,7.7742749999742955
+"32 decisions, one block of 8 names, after 128 answers",d,3,15.30440400028965
+"one block of 10 names, after 512 answers",r,3,9.618156999749772
+"33 blocks of 2 names in a chain, after 66 answers",d,3,36.751005000041914
+"one block of 8 names, after 255 answers",d,3,7.509678000133135
+"one block of 2 names, after 0 answers",d,3,5.861516999630112
+"one block of 14 names, after 0 answers",d,3,9.162479999758943
+"one block of 14 names, after 16383 answers",r,3,11.152909999964322
+"one block of 8 names, after 0 answers",d,3,7.629512000221439
+"one block of 2 names, after 2 answers",s,3,5.672315000083472
+"one block of 10 names, after 1023 answers",r,3,10.022480999850814
+"one block of 8 names, after 255 answers",z,3,6.853645999854052
+"one block of 8 names, after 0 answers",z,3,7.089596999776404
+"one block of 8 names, after 255 answers",r,3,9.92168099992341
+"32 decisions, one block of 8 names, after 0 answers",s,3,16.336668000349164
+"one block of 10 names, after 512 answers",d,3,8.254430999841134
+"33 blocks of 2 names in a chain, after 131 answers",s,3,34.585352999783936
+"33 blocks of 2 names in a chain, after 0 answers",s,3,31.510149000041565
+"one block of 2 names, after 3 answers",d,3,5.177238999749534
+"one block of 8 names, after 255 answers",s,3,7.383493999896018
+"one block of 2 names, after 2 answers",d,3,5.144861000189849
+"32 decisions, one block of 8 names, after 128 answers",r,3,19.441561000348884
+"one block of 2 names, after 2 answers",z,3,4.605771000115055
+"one block of 14 names, after 8192 answers",d,3,8.63765699978103
+"one block of 14 names, after 16383 answers",s,3,12.479759999678208
+"32 decisions, one block of 8 names, after 0 answers",z,3,11.06594499970015
+"one block of 14 names, after 0 answers",r,3,11.219757000162645
+"one block of 14 names, after 8192 answers",z,3,10.147488999791676
+"32 decisions, one block of 8 names, after 0 answers",d,3,14.08926399972188
+"one block of 8 names, after 128 answers",s,3,7.036413000150787
+"one block of 10 names, after 0 answers",s,3,7.480873000076826
+"32 decisions, one block of 8 names, after 255 answers",z,3,11.130110000067361
+"one block of 14 names, after 0 answers",s,3,9.081616000003123
+"32 decisions, one block of 8 names, after 255 answers",d,3,14.616927000133728
+"33 blocks of 2 names in a chain, after 0 answers",z,3,24.34653399996023
+"33 blocks of 2 names in a chain, after 0 answers",d,3,31.742602000122133
+"one block of 10 names, after 512 answers",s,4,7.827616000213311
+"one block of 14 names, after 0 answers",s,4,8.693385000242415
+"one block of 8 names, after 0 answers",z,4,6.360333999964496
+"32 decisions, one block of 8 names, after 0 answers",s,4,14.461351000136347
+"33 blocks of 2 names in a chain, after 0 answers",z,4,23.93056200025967
+"one block of 8 names, after 128 answers",d,4,6.982385000355862
+"one block of 2 names, after 3 answers",d,4,4.72490900028788
+"one block of 2 names, after 3 answers",r,4,5.480819000240444
+"one block of 2 names, after 0 answers",s,4,4.9598669997976685
+"32 decisions, one block of 8 names, after 0 answers",d,4,13.796795999951428
+"one block of 10 names, after 1023 answers",d,4,7.3325839998688025
+"32 decisions, one block of 8 names, after 255 answers",s,4,14.280125000368571
+"one block of 8 names, after 128 answers",s,4,7.32335399970907
+"33 blocks of 2 names in a chain, after 0 answers",d,4,32.14995700000145
+"32 decisions, one block of 8 names, after 0 answers",r,4,19.00092500000028
+"one block of 2 names, after 0 answers",d,4,4.9795720001384325
+"one block of 8 names, after 0 answers",s,4,7.221143999686319
+"one block of 10 names, after 1023 answers",z,4,7.008448999840766
+"one block of 10 names, after 1023 answers",s,4,7.463979000021936
+"one block of 8 names, after 255 answers",d,4,7.208515999991505
+"one block of 8 names, after 128 answers",z,4,6.2497839999196
+"32 decisions, one block of 8 names, after 0 answers",z,4,10.946430999865697
+"33 blocks of 2 names in a chain, after 66 answers",s,4,32.85692099962034
+"one block of 2 names, after 2 answers",s,4,5.317875999935495
+"one block of 8 names, after 128 answers",r,4,8.340654000221548
+"33 blocks of 2 names in a chain, after 131 answers",s,4,33.49209799989694
+"one block of 2 names, after 0 answers",z,4,4.664710999804811
+"one block of 14 names, after 8192 answers",z,4,9.501130999979068
+"33 blocks of 2 names in a chain, after 131 answers",r,4,58.17351000041526
+"32 decisions, one block of 8 names, after 128 answers",r,4,19.351791000190133
+"one block of 8 names, after 0 answers",r,4,8.44096199989508
+"one block of 2 names, after 3 answers",s,4,4.730176000066422
+"33 blocks of 2 names in a chain, after 66 answers",d,4,34.39377299991975
+"33 blocks of 2 names in a chain, after 0 answers",r,4,52.68126900000425
+"32 decisions, one block of 8 names, after 128 answers",z,4,11.390832999950362
+"one block of 2 names, after 2 answers",z,4,4.505401000187703
+"one block of 8 names, after 255 answers",z,4,6.568753000010474
+"one block of 10 names, after 0 answers",r,4,9.460809999836783
+"one block of 10 names, after 1023 answers",r,4,9.630670999740687
+"one block of 8 names, after 0 answers",d,4,6.724645999838685
+"33 blocks of 2 names in a chain, after 131 answers",z,4,23.97231000031752
+"32 decisions, one block of 8 names, after 128 answers",d,4,14.00390199978574
+"one block of 10 names, after 512 answers",d,4,7.580491000226175
+"33 blocks of 2 names in a chain, after 66 answers",z,4,24.146844999904715
+"33 blocks of 2 names in a chain, after 66 answers",r,4,55.73346299979676
+"one block of 10 names, after 0 answers",s,4,7.414622999931453
+"one block of 14 names, after 8192 answers",d,4,8.653525999761769
+"one block of 2 names, after 3 answers",z,4,6.263395000132732
+"one block of 2 names, after 0 answers",r,4,8.561638000173843
+"one block of 10 names, after 0 answers",z,4,7.06400199987911
+"one block of 14 names, after 0 answers",d,4,8.945776000018668
+"33 blocks of 2 names in a chain, after 131 answers",d,4,43.30699399997684
+"one block of 14 names, after 16383 answers",r,4,11.340085000028921
+"32 decisions, one block of 8 names, after 255 answers",d,4,21.773709999706625
+"one block of 14 names, after 16383 answers",d,4,9.04654100031621
+"one block of 8 names, after 255 answers",s,4,7.162311000229238
+"one block of 14 names, after 0 answers",r,4,11.060737000207155
+"one block of 10 names, after 0 answers",d,4,8.019903999866074
+"one block of 2 names, after 2 answers",d,4,5.0077769997187715
+"one block of 10 names, after 512 answers",r,4,9.58660099968256
+"32 decisions, one block of 8 names, after 255 answers",z,4,11.843798999962019
+"one block of 2 names, after 2 answers",r,4,6.558868999945844
+"32 decisions, one block of 8 names, after 128 answers",s,4,15.226893000090058
+"33 blocks of 2 names in a chain, after 0 answers",s,4,32.468850999975984
+"one block of 14 names, after 16383 answers",s,4,13.187908999952924
+"one block of 8 names, after 255 answers",r,4,8.65996400034419
+"one block of 14 names, after 8192 answers",s,4,10.964201999740908
+"one block of 14 names, after 0 answers",z,4,7.8949490002742095
+nothing,-,4,4.002580000360467
+"one block of 14 names, after 8192 answers",r,4,11.065645000144286
+"one block of 14 names, after 16383 answers",z,4,11.775882000165439
+"one block of 10 names, after 512 answers",z,4,7.770111000354518
+"32 decisions, one block of 8 names, after 255 answers",r,4,18.55456300017977
+"one block of 10 names, after 1023 answers",r,5,9.742626999923232
+"one block of 14 names, after 16383 answers",z,5,11.658111000087956
+"33 blocks of 2 names in a chain, after 66 answers",d,5,35.8813069997268
+"one block of 2 names, after 0 answers",d,5,5.014477999793598
+"32 decisions, one block of 8 names, after 255 answers",d,5,14.475612000296678
+"one block of 10 names, after 512 answers",d,5,7.790114000272297
+"one block of 2 names, after 2 answers",s,5,5.12365199983833
+"one block of 8 names, after 255 answers",r,5,8.368062999579706
+"one block of 8 names, after 0 answers",s,5,6.9832609997320105
+"one block of 14 names, after 16383 answers",d,5,8.287898999697063
+"one block of 10 names, after 512 answers",s,5,7.552294999641163
+"32 decisions, one block of 8 names, after 128 answers",d,5,14.491120999991836
+"one block of 8 names, after 0 answers",d,5,6.934871000339626
+"one block of 10 names, after 0 answers",r,5,9.29892900012419
+"one block of 10 names, after 1023 answers",s,5,7.951360999868484
+"33 blocks of 2 names in a chain, after 66 answers",s,5,32.72037699980501
+"one block of 14 names, after 0 answers",r,5,11.357140999734838
+"33 blocks of 2 names in a chain, after 0 answers",r,5,52.825955000116664
+"one block of 2 names, after 0 answers",r,5,6.098409000060201
+"one block of 14 names, after 16383 answers",s,5,12.255869999989955
+"one block of 8 names, after 0 answers",z,5,6.605838999803382
+"one block of 10 names, after 0 answers",s,5,7.221146999654593
+"one block of 8 names, after 128 answers",z,5,6.346702999962872
+"one block of 2 names, after 3 answers",d,5,5.119233999721473
+"33 blocks of 2 names in a chain, after 131 answers",r,5,60.70864899993467
+"one block of 2 names, after 3 answers",s,5,5.182719999993424
+"one block of 2 names, after 2 answers",r,5,5.871613000181242
+"one block of 2 names, after 3 answers",r,5,6.126203000349051
+"one block of 14 names, after 0 answers",d,5,9.114498000144522
+"one block of 14 names, after 16383 answers",r,5,10.832916000254045
+"one block of 10 names, after 512 answers",r,5,8.989342999939254
+"33 blocks of 2 names in a chain, after 131 answers",d,5,40.01509099998657
+"one block of 14 names, after 8192 answers",z,5,9.788417999970989
+"32 decisions, one block of 8 names, after 128 answers",s,5,14.429023000047891
+"one block of 14 names, after 8192 answers",d,5,8.610050000243064
+"32 decisions, one block of 8 names, after 128 answers",r,5,19.06114500025069
+"one block of 14 names, after 0 answers",z,5,7.462936000138143
+"33 blocks of 2 names in a chain, after 0 answers",d,5,31.367732000035176
+"one block of 10 names, after 1023 answers",d,5,7.556222000403068
+"one block of 8 names, after 128 answers",s,5,6.996794000315276
+"33 blocks of 2 names in a chain, after 66 answers",z,5,24.205276999964553
+"one block of 8 names, after 0 answers",r,5,8.63378299982287
+"32 decisions, one block of 8 names, after 0 answers",s,5,15.093183999852045
+"one block of 14 names, after 8192 answers",s,5,11.413254999752098
+"one block of 8 names, after 255 answers",z,5,9.323784999651252
+nothing,-,5,3.9286729997911607
+"32 decisions, one block of 8 names, after 255 answers",z,5,11.489929999697779
+"one block of 2 names, after 2 answers",z,5,4.827167000257759
+"one block of 8 names, after 255 answers",s,5,7.056224999814731
+"32 decisions, one block of 8 names, after 0 answers",d,5,14.509808999719098
+"33 blocks of 2 names in a chain, after 131 answers",s,5,33.609678000175336
+"one block of 2 names, after 3 answers",z,5,4.8139049999917916
+"one block of 14 names, after 0 answers",s,5,8.870372999808751
+"32 decisions, one block of 8 names, after 0 answers",z,5,11.097694999989471
+"32 decisions, one block of 8 names, after 255 answers",r,5,19.609304000368866
+"one block of 10 names, after 0 answers",z,5,7.187845999851561
+"32 decisions, one block of 8 names, after 128 answers",z,5,11.513593000017863
+"one block of 14 names, after 8192 answers",r,5,11.185693999777868
+"one block of 2 names, after 0 answers",z,5,4.804917999990721
+"33 blocks of 2 names in a chain, after 0 answers",s,5,32.919310000124824
+"one block of 8 names, after 128 answers",r,5,8.529627999905642
+"one block of 10 names, after 512 answers",z,5,7.3801100002128805
+"one block of 8 names, after 128 answers",d,5,7.17367600009311
+"one block of 10 names, after 0 answers",d,5,7.454985000094894
+"one block of 10 names, after 1023 answers",z,5,7.101592000253731
+"33 blocks of 2 names in a chain, after 66 answers",r,5,56.52411800019763
+"one block of 2 names, after 0 answers",s,5,5.090784000003623
+"one block of 8 names, after 255 answers",d,5,6.966515999920375
+"33 blocks of 2 names in a chain, after 0 answers",z,5,24.633296000047267
+"33 blocks of 2 names in a chain, after 131 answers",z,5,24.48500500031514
+"32 decisions, one block of 8 names, after 0 answers",r,5,19.361108999873977
+"one block of 2 names, after 2 answers",d,5,5.077913000150147
+"32 decisions, one block of 8 names, after 255 answers",s,5,14.440788999763754
+"one block of 2 names, after 3 answers",s,6,5.467252000016742
+"33 blocks of 2 names in a chain, after 0 answers",s,6,31.50067400019907
+"one block of 10 names, after 1023 answers",z,6,7.260524999765039
+"one block of 2 names, after 2 answers",r,6,6.197392000103719
+"one block of 2 names, after 0 answers",r,6,5.830937999689922
+"one block of 8 names, after 128 answers",s,6,7.059620999825711
+"33 blocks of 2 names in a chain, after 0 answers",r,6,54.10691599990969
+"one block of 14 names, after 16383 answers",d,6,8.619551999800024
+"one block of 14 names, after 8192 answers",r,6,10.878502000196022
+"one block of 2 names, after 0 answers",s,6,5.0255589999324
+"one block of 8 names, after 128 answers",z,6,6.122496999978466
+"one block of 10 names, after 512 answers",d,6,8.284521999939898
+"32 decisions, one block of 8 names, after 0 answers",d,6,14.024521999999706
+"one block of 8 names, after 0 answers",r,6,9.118858999954682
+"one block of 14 names, after 16383 answers",s,6,12.423148999914702
+"32 decisions, one block of 8 names, after 128 answers",d,6,14.66374400024506
+"one block of 10 names, after 0 answers",s,6,7.610135000049922
+"one block of 10 names, after 1023 answers",s,6,7.667603999834682
+"32 decisions, one block of 8 names, after 255 answers",z,6,11.794672000178252
+"one block of 14 names, after 8192 answers",d,6,8.526659999915864
+"one block of 2 names, after 2 answers",s,6,4.921661000025779
+"32 decisions, one block of 8 names, after 255 answers",d,6,14.628670999627502
+"one block of 14 names, after 0 answers",r,6,10.919844000000012
+"one block of 10 names, after 1023 answers",d,6,7.720074000189925
+"one block of 14 names, after 16383 answers",r,6,10.840375000043423
+"32 decisions, one block of 8 names, after 255 answers",s,6,14.88690200039855
+"one block of 8 names, after 128 answers",r,6,9.30392899999788
+"one block of 14 names, after 8192 answers",s,6,11.692252999637276
+"one block of 14 names, after 0 answers",d,6,8.55006699976002
+"32 decisions, one block of 8 names, after 128 answers",z,6,11.134468999898672
+"one block of 2 names, after 2 answers",z,6,4.426125999998476
+"one block of 10 names, after 0 answers",d,6,7.167277999997168
+"one block of 8 names, after 255 answers",z,6,6.335752999802935
+"one block of 14 names, after 16383 answers",z,6,11.487566000141669
+"one block of 8 names, after 255 answers",d,6,6.86205100009829
+"32 decisions, one block of 8 names, after 255 answers",r,6,21.02460300011444
+"33 blocks of 2 names in a chain, after 66 answers",z,6,23.99158499974874
+"one block of 10 names, after 512 answers",r,6,9.053048999703606
+"32 decisions, one block of 8 names, after 128 answers",r,6,18.920784999863827
+"33 blocks of 2 names in a chain, after 66 answers",s,6,32.66412999983004
+"33 blocks of 2 names in a chain, after 66 answers",d,6,34.983009999905335
+"32 decisions, one block of 8 names, after 128 answers",s,6,14.970143000027747
+"one block of 10 names, after 512 answers",s,6,7.770504999825789
+"one block of 2 names, after 0 answers",z,6,5.4910580001887865
+"one block of 10 names, after 1023 answers",r,6,9.147744000074454
+"33 blocks of 2 names in a chain, after 0 answers",z,6,23.655795000195212
+"one block of 14 names, after 0 answers",z,6,7.223863000035635
+"one block of 8 names, after 255 answers",r,6,8.368928999971104
+"one block of 2 names, after 3 answers",d,6,4.625358999874152
+"one block of 8 names, after 0 answers",d,6,6.753600000138249
+"one block of 14 names, after 8192 answers",z,6,9.469437999996444
+"32 decisions, one block of 8 names, after 0 answers",s,6,14.443549000134226
+"32 decisions, one block of 8 names, after 0 answers",z,6,11.081911000019318
+"33 blocks of 2 names in a chain, after 66 answers",r,6,54.09162000023571
+"33 blocks of 2 names in a chain, after 131 answers",r,6,58.99764200012214
+"one block of 10 names, after 0 answers",r,6,8.870478999597253
+"one block of 2 names, after 2 answers",d,6,4.9035849997380865
+"one block of 8 names, after 0 answers",z,6,6.293212999935349
+"33 blocks of 2 names in a chain, after 131 answers",z,6,22.986584000136645
+"32 decisions, one block of 8 names, after 0 answers",r,6,18.608387999847764
+"one block of 2 names, after 3 answers",z,6,4.657016999772168
+"one block of 10 names, after 512 answers",z,6,6.469629999628523
+"33 blocks of 2 names in a chain, after 131 answers",d,6,47.236526000233425
+"one block of 2 names, after 3 answers",r,6,5.962261000149738
+"33 blocks of 2 names in a chain, after 131 answers",s,6,33.70930600021893
+"one block of 2 names, after 0 answers",d,6,5.235037000147713
+"one block of 10 names, after 0 answers",z,6,6.3749790001566
+"one block of 8 names, after 0 answers",s,6,6.73419200029457
+"33 blocks of 2 names in a chain, after 0 answers",d,6,30.885162000231503
+"one block of 14 names, after 0 answers",s,6,8.445742999811046
+"one block of 8 names, after 128 answers",d,6,6.989399999838497
+"one block of 8 names, after 255 answers",s,6,6.906494000304519
+nothing,-,6,3.561818999969546

@@ -1,0 +1,33 @@
+measured on Intel(R) Xeon(R) Processor @ 2.80GHz: 61 sequences, one warm-up and 7 rounds, every output compared, none stopped
+startup 4.2 ms, taken off. ms for a call in a sequence of 20: median (range); allocated MB for a call
+trees | way | first pair | all pairs
+nested 40 | keeps nothing | 0.17 (0.14 to 0.20); 0.10 | 19.82 (19.01 to 22.13); 21.62
+nested 40 | at once | 0.37 (0.34 to 0.41); 0.27 | 19.49 (17.15 to 20.08); 21.39
+nested 40 | promised, never settled | 0.17 (0.16 to 0.20); 0.11 | 19.04 (18.22 to 21.16); 21.63
+nested 40 | promised, settled after the first | 0.35 (0.34 to 0.43); 0.26 | 18.46 (17.71 to 22.49); 21.40
+loose 40 | keeps nothing | 0.02 (0.01 to 0.04); 0.03 | 29.30 (26.73 to 30.24); 27.10
+loose 40 | at once | 2.86 (2.80 to 3.05); 0.67 | 18.55 (17.65 to 19.56); 25.97
+loose 40 | promised, never settled | 0.05 (0.02 to 0.06); 0.03 | 27.72 (26.30 to 30.55); 27.11
+loose 40 | promised, settled after the first | 2.85 (2.70 to 2.94); 0.64 | 19.05 (17.00 to 20.46); 26.03
+captured 40 | keeps nothing | 0.03 (0.02 to 0.08); 0.03 | 35.63 (32.90 to 38.10); 20.46
+captured 40 | at once | 0.52 (0.50 to 1.17); 0.11 | 28.46 (24.74 to 29.83); 19.24
+captured 40 | promised, never settled | 0.02 (0.01 to 0.06); 0.04 | 35.38 (32.30 to 37.25); 20.47
+captured 40 | promised, settled after the first | 0.53 (0.47 to 0.56); 0.11 | 27.50 (25.28 to 30.46); 19.30
+triangle 60 | keeps nothing | 0.03 (0.01 to 0.07); 0.03 | 51.23 (50.03 to 53.74); 6.79
+triangle 60 | at once | 2.03 (2.01 to 2.29); 0.22 | 21.34 (20.29 to 22.45); 3.48
+triangle 60 | promised, never settled | 0.05 (0.03 to 0.06); 0.04 | 52.85 (50.08 to 60.87); 6.80
+triangle 60 | promised, settled after the first | 2.04 (2.02 to 2.16); 0.22 | 22.56 (21.77 to 23.29); 3.65
+common-last 5 | keeps nothing | 0.03 (0.01 to 0.06); 0.03 | 32.97 (31.52 to 37.52); 53.61
+common-last 5 | at once | 0.08 (0.05 to 0.10); 0.09 | 30.89 (29.36 to 36.18); 52.89
+common-last 5 | promised, never settled | 0.04 (0.01 to 0.09); 0.03 | 32.68 (30.57 to 36.37); 53.61
+common-last 5 | promised, settled after the first | 0.09 (0.04 to 0.11); 0.09 | 32.02 (29.58 to 35.24); 52.93
+woven 6 | keeps nothing | 0.01 (0.01 to 0.07); 0.03 | 48.34 (42.84 to 51.85); 66.94
+woven 6 | at once | 1.95 (1.81 to 2.21); 2.93 | 44.08 (39.35 to 51.39); 64.35
+woven 6 | promised, never settled | 0.03 (0.01 to 0.05); 0.03 | 49.27 (41.73 to 64.75); 66.94
+woven 6 | promised, settled after the first | 1.87 (1.73 to 1.99); 2.79 | 44.49 (39.80 to 50.60); 64.48
+nested 40 | at once, one node short | 0.72 (0.71 to 0.81); 0.53 | 19.78 (17.54 to 23.48); 21.66
+loose 40 | at once, one node short | 9.28 (8.83 to 12.10); 1.73 | 25.61 (22.78 to 26.82); 27.19
+captured 40 | at once, one node short | 6.70 (6.57 to 7.88); 1.18 | 35.86 (31.26 to 43.43); 20.46
+triangle 60 | at once, one node short | 31.29 (29.30 to 34.99); 3.05 | 51.90 (49.51 to 53.60); 6.85
+common-last 5 | at once, one node short | 0.55 (0.49 to 0.57); 0.79 | 33.57 (30.76 to 35.09); 53.63
+woven 6 | at once, one node short | 4.21 (4.06 to 4.52); 5.78 | 49.12 (43.62 to 63.69); 67.38

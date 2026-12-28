@@ -1,0 +1,3 @@
+clients/CA32S/Indexed.agda
+clients/CA32S/Agree.agda
+clients/CA32S/Controls.agda

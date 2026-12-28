@@ -1,0 +1,3 @@
+clients/CA32J/Controls.agda
+clients/CA32J/Exact.agda
+clients/CA32J/Pieces.agda

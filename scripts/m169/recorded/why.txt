@@ -1,0 +1,21 @@
+moments without a solution, kind edit, limit 200: how a new run ends, first without the first unknown, then with all
+  fresh: 3218, shown 1877 and 1912, in fractions there is one in 85
+  unit: 2253, shown 2047 and 2211, in fractions there is one in 1
+  sparse: 2524, shown 2320 and 2463, in fractions there is one in 0
+  difference: 4401, shown 4331 and 4401, in fractions there is one in 0
+  mixed: 4776, shown 2429 and 2670, in fractions there is one in 134
+  later: 6080, shown 3163 and 3438, in fractions there is one in 76
+  held: 7426, shown 3157 and 3214, in fractions there is one in 77
+  drawn: 6721, shown 2760 and 3015, in fractions there is one in 96
+  coarse: 6963, shown 2414 and 2473, in fractions there is one in 152
+  unseen: 6087, shown 2801 and 3030, in fractions there is one in 158
+  everything: 50449, shown 27299 and 28827, in fractions there is one in 779
+
+no solution in fractions either: 49670
+  without the first unknown: shown 27151, all taken out, nothing shows 1476, stops at a condition on remainders 21008, stops at the limit of rows 35
+  all: shown 28617, all taken out, nothing shows 0, stops at a condition on remainders 21008, stops at the limit of rows 45
+
+a solution in fractions, none in whole numbers: 779
+  without the first unknown: shown 148, all taken out, nothing shows 62, stops at a condition on remainders 569, stops at the limit of rows 0
+  all: shown 210, all taken out, nothing shows 0, stops at a condition on remainders 569, stops at the limit of rows 0
+

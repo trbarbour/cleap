@@ -1,0 +1,3 @@
+# Step REP139 (doc/TASK-LEAN-AFTER-1258.md): the spare words of tails for seven fields have at most three classes.
+Cleap/Bridge/REP139Present.lean
+Cleap/Tests/REP139Classes.lean

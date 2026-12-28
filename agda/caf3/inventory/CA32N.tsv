@@ -1,0 +1,10 @@
+# Step CA32N. ../gate.py explains the kinds.
+driver	ca32n/Main.agda	--cubical-compatible	CA32N.Program as a program; what ca32n/run.py runs
+library	ca32n/ca32n.agda-lib	name: cleap-agda-ca32n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32N/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA32N/Program.agda	--safe --cubical-compatible	forces the pairs while it adds them up, through CA29M.Program
+core-root	clients/CA32N/Shelf.agda	--safe --cubical-compatible
+core-root	clients/CA32N/ShelfRight.agda	--safe --cubical-compatible
+refused	test/refused/CA32N/PromiseIsNoSummary.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32N/SmallerSize.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32N/TooManyNodes.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

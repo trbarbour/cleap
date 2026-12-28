@@ -1,0 +1,113 @@
+compared, each history: what is told, by the map with its table and by CA32L's list; after each act the total and every row of the table, with its identity,
+references and places; for the map the number of sessions and nodes, and each session's family, entry and places; for the list the charge and each session; and
+what is told if each session that asks clears for itself as in CA31L, with room for everything.
+requests: 2135
+clears without an index: 20125
+clears left right after another one that was left: 537
+clears with a name that is given twice: 9874
+clears that name the one that asks: 23894
+clears while the family has several indexes: 631
+histories: 8540
+acts in them: 204960
+clears left, since another session keeps the index: 1624
+clears left, since nothing would be given back: 3566
+clears by several sessions that give places back: 1211
+clears by the only one that give places back: 1803
+noticed: if names are counted and not sessions, the table is another one in 85 histories
+refused: 13 malformed requests
+8 keys, 16 paths. What one history enters. Names: how often a node or a session, or an end, is met by a search for a name or by a change under one name.
+Choosing: how often a name, a row, or a session, or an end, is met to find who keeps an index. Passes: how often a node or a session is met when an index is handed to
+the family and its members are counted. Identities: how often a session is met by a search for an identity, which the list needs for its charge.
+history | way | names | choosing | passes | identities | most charged | charged at the end
+2 sessions: 2,048 clears by one session, in vain | map and table, replies only | 2052 | 4096 | 4 | 0 | - | -
+2 sessions: 2,048 clears by one session, in vain | list (CA32L), replies only | 2051 | 6144 | 0 | 0 | - | -
+2 sessions: 2,048 clears by one session, in vain | map and table, replies and charge | 2052 | 4096 | 4 | 0 | 8 | 8
+2 sessions: 2,048 clears by one session, in vain | list (CA32L), replies and charge | 2051 | 6144 | 0 | 4099 | 8 | 8
+2 sessions: 16 clears that name all but one, in vain | map and table, replies only | 20 | 32 | 4 | 0 | - | -
+2 sessions: 16 clears that name all but one, in vain | list (CA32L), replies only | 19 | 48 | 0 | 0 | - | -
+2 sessions: 16 clears that name all but one, in vain | map and table, replies and charge | 20 | 32 | 4 | 0 | 8 | 8
+2 sessions: 16 clears that name all but one, in vain | list (CA32L), replies and charge | 19 | 48 | 0 | 35 | 8 | 8
+2 sessions: one clear by all, then 2,048 lookups | map and table, replies only | 3081 | 3 | 23 | 0 | - | -
+2 sessions: one clear by all, then 2,048 lookups | list (CA32L), replies only | 4099 | 3 | 2 | 0 | - | -
+2 sessions: one clear by all, then 2,048 lookups | map and table, replies and charge | 3081 | 3 | 23 | 0 | 8 | 8
+2 sessions: one clear by all, then 2,048 lookups | list (CA32L), replies and charge | 4099 | 3 | 2 | 4101 | 8 | 8
+2 sessions: the siblings go, with a clear after each release | map and table, replies only | 11 | 4 | 9 | 0 | - | -
+2 sessions: the siblings go, with a clear after each release | list (CA32L), replies only | 7 | 4 | 0 | 0 | - | -
+2 sessions: the siblings go, with a clear after each release | map and table, replies and charge | 11 | 4 | 9 | 0 | 8 | 0
+2 sessions: the siblings go, with a clear after each release | list (CA32L), replies and charge | 7 | 4 | 0 | 7 | 8 | 0
+2 sessions: one of them grows and gives back, 1,024 times | map and table, replies only | 2051 | 2048 | 20475 | 0 | - | -
+2 sessions: one of them grows and gives back, 1,024 times | list (CA32L), replies only | 2049 | 2048 | 2047 | 0 | - | -
+2 sessions: one of them grows and gives back, 1,024 times | map and table, replies and charge | 2051 | 2048 | 20475 | 0 | 8 | 0
+2 sessions: one of them grows and gives back, 1,024 times | list (CA32L), replies and charge | 2049 | 2048 | 2048 | 4096 | 8 | 0
+2 sessions: each has its own index and gives it back | map and table, replies only | 9 | 6 | 35 | 0 | - | -
+2 sessions: each has its own index and gives it back | list (CA32L), replies only | 8 | 4 | 3 | 1 | - | -
+2 sessions: each has its own index and gives it back | map and table, replies and charge | 9 | 6 | 35 | 0 | 16 | 0
+2 sessions: each has its own index and gives it back | list (CA32L), replies and charge | 8 | 4 | 4 | 12 | 16 | 0
+32 sessions: 2,048 clears by one session, in vain | map and table, replies only | 8683 | 4096 | 6 | 0 | - | -
+32 sessions: 2,048 clears by one session, in vain | list (CA32L), replies only | 63551 | 129024 | 0 | 0 | - | -
+32 sessions: 2,048 clears by one session, in vain | map and table, replies and charge | 8683 | 4096 | 6 | 0 | 8 | 8
+32 sessions: 2,048 clears by one session, in vain | list (CA32L), replies and charge | 63551 | 129024 | 0 | 66064 | 8 | 8
+32 sessions: 16 clears that name all but one, in vain | map and table, replies only | 4119 | 512 | 6 | 0 | - | -
+32 sessions: 16 clears that name all but one, in vain | list (CA32L), replies only | 79 | 8448 | 0 | 0 | - | -
+32 sessions: 16 clears that name all but one, in vain | map and table, replies and charge | 4119 | 512 | 6 | 0 | 8 | 8
+32 sessions: 16 clears that name all but one, in vain | list (CA32L), replies and charge | 79 | 8448 | 0 | 1040 | 8 | 8
+32 sessions: one clear by all, then 2,048 lookups | map and table, replies only | 9061 | 33 | 233 | 0 | - | -
+32 sessions: one clear by all, then 2,048 lookups | list (CA32L), replies only | 65569 | 528 | 62 | 0 | - | -
+32 sessions: one clear by all, then 2,048 lookups | map and table, replies and charge | 9061 | 33 | 233 | 0 | 8 | 8
+32 sessions: one clear by all, then 2,048 lookups | list (CA32L), replies and charge | 65569 | 528 | 62 | 66096 | 8 | 8
+32 sessions: the siblings go, with a clear after each release | map and table, replies only | 467 | 64 | 9 | 0 | - | -
+32 sessions: the siblings go, with a clear after each release | list (CA32L), replies only | 622 | 1024 | 0 | 0 | - | -
+32 sessions: the siblings go, with a clear after each release | map and table, replies and charge | 467 | 64 | 9 | 0 | 8 | 0
+32 sessions: the siblings go, with a clear after each release | list (CA32L), replies and charge | 622 | 1024 | 0 | 1552 | 8 | 0
+32 sessions: one of them grows and gives back, 1,024 times | map and table, replies only | 2183 | 2048 | 266175 | 0 | - | -
+32 sessions: one of them grows and gives back, 1,024 times | list (CA32L), replies only | 2079 | 32768 | 63457 | 0 | - | -
+32 sessions: one of them grows and gives back, 1,024 times | map and table, replies and charge | 2183 | 2048 | 266175 | 0 | 8 | 0
+32 sessions: one of them grows and gives back, 1,024 times | list (CA32L), replies and charge | 2079 | 32768 | 63488 | 65536 | 8 | 0
+32 sessions: each has its own index and gives it back | map and table, replies only | 405 | 1056 | 8255 | 0 | - | -
+32 sessions: each has its own index and gives it back | list (CA32L), replies only | 2048 | 1024 | 1953 | 10416 | - | -
+32 sessions: each has its own index and gives it back | map and table, replies and charge | 405 | 1056 | 8255 | 0 | 256 | 0
+32 sessions: each has its own index and gives it back | list (CA32L), replies and charge | 2048 | 1024 | 1984 | 38752 | 256 | 0
+256 sessions: 2,048 clears by one session, in vain | map and table, replies only | 16422 | 4096 | 6 | 0 | - | -
+256 sessions: 2,048 clears by one session, in vain | list (CA32L), replies only | 522751 | 1046528 | 0 | 0 | - | -
+256 sessions: 2,048 clears by one session, in vain | map and table, replies and charge | 16422 | 4096 | 6 | 0 | 8 | 8
+256 sessions: 2,048 clears by one session, in vain | list (CA32L), replies and charge | 522751 | 1046528 | 0 | 557184 | 8 | 8
+256 sessions: 16 clears that name all but one, in vain | map and table, replies only | 58970 | 4096 | 6 | 0 | - | -
+256 sessions: 16 clears that name all but one, in vain | list (CA32L), replies only | 527 | 526336 | 0 | 0 | - | -
+256 sessions: 16 clears that name all but one, in vain | map and table, replies and charge | 58970 | 4096 | 6 | 0 | 8 | 8
+256 sessions: 16 clears that name all but one, in vain | list (CA32L), replies and charge | 527 | 526336 | 0 | 36992 | 8 | 8
+256 sessions: one clear by all, then 2,048 lookups | map and table, replies only | 20041 | 257 | 1801 | 0 | - | -
+256 sessions: one clear by all, then 2,048 lookups | list (CA32L), replies only | 524545 | 32896 | 510 | 0 | - | -
+256 sessions: one clear by all, then 2,048 lookups | map and table, replies and charge | 20041 | 257 | 1801 | 0 | 8 | 8
+256 sessions: one clear by all, then 2,048 lookups | list (CA32L), replies and charge | 524545 | 32896 | 510 | 557440 | 8 | 8
+256 sessions: the siblings go, with a clear after each release | map and table, replies only | 5916 | 512 | 9 | 0 | - | -
+256 sessions: the siblings go, with a clear after each release | list (CA32L), replies only | 33662 | 65536 | 0 | 0 | - | -
+256 sessions: the siblings go, with a clear after each release | map and table, replies and charge | 5916 | 512 | 9 | 0 | 8 | 0
+256 sessions: the siblings go, with a clear after each release | list (CA32L), replies and charge | 33662 | 65536 | 0 | 98432 | 8 | 0
+256 sessions: one of them grows and gives back, 1,024 times | map and table, replies only | 3850 | 2048 | 2100735 | 0 | - | -
+256 sessions: one of them grows and gives back, 1,024 times | list (CA32L), replies only | 2303 | 262144 | 521985 | 0 | - | -
+256 sessions: one of them grows and gives back, 1,024 times | map and table, replies and charge | 3850 | 2048 | 2100735 | 0 | 8 | 0
+256 sessions: one of them grows and gives back, 1,024 times | list (CA32L), replies and charge | 2303 | 262144 | 522240 | 524288 | 8 | 0
+256 sessions: each has its own index and gives it back | map and table, replies only | 5406 | 65792 | 524799 | 0 | - | -
+256 sessions: each has its own index and gives it back | list (CA32L), replies only | 131072 | 65536 | 130305 | 5559680 | - | -
+256 sessions: each has its own index and gives it back | map and table, replies and charge | 5406 | 65792 | 524799 | 0 | 2048 | 0
+256 sessions: each has its own index and gives it back | list (CA32L), replies and charge | 131072 | 65536 | 130560 | 19606272 | 2048 | 0
+4096 sessions: 2,048 clears by one session, in vain | map and table, replies only | 67611 | 4096 | 6 | 0 | - | -
+4096 sessions: 2,048 clears by one session, in vain | list (CA32L), replies only | 8392704 | 16775168 | 0 | 0 | - | -
+4096 sessions: 2,048 clears by one session, in vain | map and table, replies and charge | 67611 | 4096 | 6 | 0 | 8 | 8
+4096 sessions: 2,048 clears by one session, in vain | list (CA32L), replies and charge | 8392704 | 16775168 | 0 | 16779264 | 8 | 8
+4096 sessions: 16 clears that name all but one, in vain | map and table, replies only | 1489918 | 65536 | 6 | 0 | - | -
+4096 sessions: 16 clears that name all but one, in vain | list (CA32L), replies only | 8207 | 134250496 | 0 | 0 | - | -
+4096 sessions: 16 clears that name all but one, in vain | map and table, replies and charge | 1489918 | 65536 | 6 | 0 | 8 | 8
+4096 sessions: 16 clears that name all but one, in vain | list (CA32L), replies and charge | 8207 | 134250496 | 0 | 8456192 | 8 | 8
+4096 sessions: one clear by all, then 2,048 lookups | map and table, replies only | 159720 | 4097 | 26633 | 0 | - | -
+4096 sessions: one clear by all, then 2,048 lookups | list (CA32L), replies only | 8392705 | 8390656 | 8190 | 0 | - | -
+4096 sessions: one clear by all, then 2,048 lookups | map and table, replies and charge | 159720 | 4097 | 26633 | 0 | 8 | 8
+4096 sessions: one clear by all, then 2,048 lookups | list (CA32L), replies and charge | 8392705 | 8390656 | 8190 | 16783360 | 8 | 8
+4096 sessions: the siblings go, with a clear after each release | map and table, replies only | 143400 | 8192 | 9 | 0 | - | -
+4096 sessions: the siblings go, with a clear after each release | list (CA32L), replies only | 8402942 | 16777216 | 0 | 0 | - | -
+4096 sessions: the siblings go, with a clear after each release | map and table, replies and charge | 143400 | 8192 | 9 | 0 | 8 | 0
+4096 sessions: the siblings go, with a clear after each release | list (CA32L), replies and charge | 8402942 | 16777216 | 0 | 25167872 | 8 | 0
+4096 sessions: one of them grows and gives back, 1,024 times | map and table, replies only | 47118 | 2048 | 33550335 | 0 | - | -
+4096 sessions: one of them grows and gives back, 1,024 times | list (CA32L), replies only | 6143 | 4194304 | 8382465 | 0 | - | -
+4096 sessions: one of them grows and gives back, 1,024 times | map and table, replies and charge | 47118 | 2048 | 33550335 | 0 | 8 | 0
+4096 sessions: one of them grows and gives back, 1,024 times | list (CA32L), replies and charge | 6143 | 4194304 | 8386560 | 8388608 | 8 | 0

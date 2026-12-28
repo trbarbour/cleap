@@ -1,0 +1,12 @@
+# Step CA32I. ../gate.py explains the kinds.
+driver	ca32i/Main.agda	--cubical-compatible	CA32I.Program as a program; what ca32i/run.py compares, counts and times
+library	ca32i/ca32i.agda-lib	name: cleap-agda-ca32i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32I/Codec.agda	--safe --cubical-compatible
+core-root	clients/CA32I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32I/Right.agda	--safe --cubical-compatible
+core-root	clients/CA32I/Saved.agda	--safe --cubical-compatible
+support-root	clients/CA32I/Program.agda	--safe --cubical-compatible	reads saved texts and prints the text of a place, or what follows from one, so that one process can write and another go on; what ca32i/run.py compares, counts and times when compiled
+refused	test/refused/CA32I/ChangedPlan.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32I/CutOff.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32I/History.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32I/OutsideRow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

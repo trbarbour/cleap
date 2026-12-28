@@ -1,0 +1,10 @@
+# Step CA32J. ../gate.py explains the kinds.
+driver	ca32j/Main.agda	--cubical-compatible	CA32J.Program as a program; what ca32j/run.py compares, counts and times
+library	ca32j/ca32j.agda-lib	name: cleap-agda-ca32j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32J/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA32J/Pieces.agda	--safe --cubical-compatible
+support-root	clients/CA32J/Program.agda	--safe --cubical-compatible	reads requests and serves thousands of demands in pieces, in one batch, or with a stop, and prints the replies or sums over them; what ca32j/run.py compares, counts and times when compiled
+refused	test/refused/CA32J/CheckedByPiece.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32J/OtherQuestion.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32J/StoppedCredit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

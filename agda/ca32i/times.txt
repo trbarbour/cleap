@@ -1,0 +1,77 @@
+processors 4, load before 1.00
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw. Engines as in recorded.txt
+case, engine | time | allocated | live
+one block of 2 names, after 0 answers, r | 6.19 (5.83 to 8.56) | 3735928 | 53576
+one block of 2 names, after 0 answers, z | 4.80 (4.54 to 5.64) | 1419984 | 53576
+one block of 2 names, after 0 answers, s | 5.09 (4.96 to 5.88) | 2183648 | 53576
+one block of 2 names, after 0 answers, d | 5.24 (4.83 to 6.65) | 2186656 | 53576
+one block of 2 names, after 2 answers, r | 6.56 (5.87 to 7.10) | 3736160 | 53576
+one block of 2 names, after 2 answers, z | 4.61 (4.39 to 5.45) | 1421896 | 53576
+one block of 2 names, after 2 answers, s | 5.32 (4.92 to 5.81) | 2185648 | 53576
+one block of 2 names, after 2 answers, d | 5.12 (4.90 to 5.32) | 2186976 | 53576
+one block of 2 names, after 3 answers, r | 6.13 (5.48 to 6.48) | 3736248 | 53576
+one block of 2 names, after 3 answers, z | 4.90 (4.66 to 7.99) | 1422504 | 53576
+one block of 2 names, after 3 answers, s | 5.47 (4.73 to 5.75) | 2186488 | 53576
+one block of 2 names, after 3 answers, d | 5.03 (4.63 to 5.22) | 2187296 | 53576
+one block of 8 names, after 0 answers, r | 8.95 (8.44 to 9.22) | 13831944 | 123960
+one block of 8 names, after 0 answers, z | 7.07 (6.29 to 8.54) | 5134472 | 53576
+one block of 8 names, after 0 answers, s | 7.19 (6.73 to 8.04) | 8074440 | 53576
+one block of 8 names, after 0 answers, d | 6.97 (6.72 to 7.65) | 8080856 | 53576
+one block of 8 names, after 128 answers, r | 9.30 (8.34 to 9.42) | 13832176 | 124016
+one block of 8 names, after 128 answers, z | 6.35 (6.12 to 6.91) | 5275128 | 53576
+one block of 8 names, after 128 answers, s | 7.10 (7.00 to 7.51) | 8215184 | 53576
+one block of 8 names, after 128 answers, d | 7.30 (6.98 to 7.85) | 8081176 | 53576
+one block of 8 names, after 255 answers, r | 8.71 (8.37 to 9.92) | 13833224 | 123864
+one block of 8 names, after 255 answers, z | 6.66 (6.34 to 9.32) | 5409496 | 53576
+one block of 8 names, after 255 answers, s | 7.16 (6.88 to 15.15) | 8350744 | 53576
+one block of 8 names, after 255 answers, d | 7.16 (6.76 to 7.51) | 8083416 | 53576
+one block of 10 names, after 0 answers, r | 9.30 (8.87 to 11.26) | 17169408 | 133864
+one block of 10 names, after 0 answers, z | 7.13 (6.37 to 8.49) | 6384480 | 53576
+one block of 10 names, after 0 answers, s | 7.61 (7.22 to 8.01) | 10049536 | 53576
+one block of 10 names, after 0 answers, d | 7.74 (7.17 to 9.70) | 10062792 | 53576
+one block of 10 names, after 512 answers, r | 9.56 (8.99 to 9.89) | 17169640 | 133920
+one block of 10 names, after 512 answers, z | 7.22 (6.47 to 7.77) | 6939928 | 53576
+one block of 10 names, after 512 answers, s | 7.87 (7.55 to 8.35) | 10605072 | 53576
+one block of 10 names, after 512 answers, d | 7.79 (7.37 to 8.28) | 10063112 | 53576
+one block of 10 names, after 1023 answers, r | 9.63 (9.10 to 10.02) | 17171008 | 133864
+one block of 10 names, after 1023 answers, z | 7.27 (7.01 to 7.56) | 7489344 | 53576
+one block of 10 names, after 1023 answers, s | 7.94 (7.46 to 8.66) | 11156008 | 53576
+one block of 10 names, after 1023 answers, d | 7.72 (7.33 to 8.18) | 10065992 | 53576
+one block of 14 names, after 0 answers, r | 11.22 (10.81 to 11.70) | 24662064 | 173832
+one block of 14 names, after 0 answers, z | 7.75 (7.22 to 11.79) | 9378504 | 53576
+one block of 14 names, after 0 answers, s | 8.87 (8.45 to 9.30) | 14503456 | 107368
+one block of 14 names, after 0 answers, d | 8.95 (8.55 to 9.16) | 14527592 | 106488
+one block of 14 names, after 8192 answers, r | 11.19 (10.88 to 14.46) | 24662296 | 173888
+one block of 14 names, after 8192 answers, z | 9.99 (9.47 to 11.39) | 18231544 | 108488
+one block of 14 names, after 8192 answers, s | 11.52 (10.96 to 11.93) | 23354768 | 113616
+one block of 14 names, after 8192 answers, d | 8.64 (8.53 to 9.38) | 14527912 | 106488
+one block of 14 names, after 16383 answers, r | 11.19 (10.83 to 11.98) | 24664304 | 173952
+one block of 14 names, after 16383 answers, z | 12.11 (11.49 to 12.92) | 27073840 | 108432
+one block of 14 names, after 16383 answers, s | 12.64 (12.26 to 13.19) | 32199216 | 85464
+one block of 14 names, after 16383 answers, d | 8.87 (8.29 to 9.55) | 14532072 | 106496
+32 decisions, one block of 8 names, after 0 answers, r | 19.36 (18.61 to 20.76) | 53060096 | 387784
+32 decisions, one block of 8 names, after 0 answers, z | 11.10 (10.95 to 17.11) | 24793832 | 280768
+32 decisions, one block of 8 names, after 0 answers, s | 15.28 (14.44 to 16.34) | 38769928 | 179920
+32 decisions, one block of 8 names, after 0 answers, d | 14.51 (13.80 to 15.58) | 38690448 | 161880
+32 decisions, one block of 8 names, after 128 answers, r | 19.35 (18.92 to 19.77) | 53060328 | 387840
+32 decisions, one block of 8 names, after 128 answers, z | 11.51 (11.13 to 18.22) | 24934480 | 283144
+32 decisions, one block of 8 names, after 128 answers, s | 15.44 (14.43 to 16.86) | 38910664 | 180320
+32 decisions, one block of 8 names, after 128 answers, d | 14.66 (14.00 to 17.75) | 38690768 | 161880
+32 decisions, one block of 8 names, after 255 answers, r | 19.11 (18.55 to 21.02) | 53061376 | 387640
+32 decisions, one block of 8 names, after 255 answers, z | 11.53 (11.13 to 11.89) | 25068848 | 286552
+32 decisions, one block of 8 names, after 255 answers, s | 15.21 (14.28 to 16.31) | 39046224 | 179296
+32 decisions, one block of 8 names, after 255 answers, d | 14.63 (14.48 to 21.77) | 38693008 | 161840
+33 blocks of 2 names in a chain, after 0 answers, r | 53.92 (52.68 to 54.80) | 173066328 | 1171304
+33 blocks of 2 names in a chain, after 0 answers, z | 24.63 (23.66 to 27.12) | 65541672 | 551064
+33 blocks of 2 names in a chain, after 0 answers, s | 32.47 (31.50 to 32.93) | 101357216 | 855800
+33 blocks of 2 names in a chain, after 0 answers, d | 32.15 (30.89 to 35.91) | 101967072 | 870352
+33 blocks of 2 names in a chain, after 66 answers, r | 56.52 (54.09 to 60.23) | 183349864 | 1185464
+33 blocks of 2 names in a chain, after 66 answers, z | 24.21 (23.99 to 27.17) | 65626232 | 553824
+33 blocks of 2 names in a chain, after 66 answers, s | 33.62 (32.66 to 58.45) | 107908344 | 863224
+33 blocks of 2 names in a chain, after 66 answers, d | 35.98 (34.39 to 37.64) | 118652384 | 881368
+33 blocks of 2 names in a chain, after 131 answers, r | 60.71 (58.17 to 65.35) | 193313272 | 1319752
+33 blocks of 2 names in a chain, after 131 answers, z | 24.87 (22.99 to 25.79) | 65709408 | 476648
+33 blocks of 2 names in a chain, after 131 answers, s | 34.59 (33.49 to 35.31) | 114036360 | 628352
+33 blocks of 2 names in a chain, after 131 answers, d | 42.50 (40.02 to 47.24) | 134756256 | 909528
+nothing, - | 3.93 (3.56 to 4.39) | 73952 | 53576

@@ -1,0 +1,715 @@
+round,request,engine,first reply ms,elapsed ms,allocated MB
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 1,64.893,170.996,257.555
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 2,64.181,166.994,256.449
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 4,81.965,186.773,253.010
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 0,63.744,173.514,259.397
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 1,64.520,111.330,184.461
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 2,63.387,104.552,172.980
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 4,79.250,124.644,172.994
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 64,64.547,110.230,173.132
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 0,67.270,2050.903,2717.934
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 0 4,64.127,372.946,922.998
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 0 4,65.001,115.456,199.601
+1,"512 blocks, splits on the last keys, 256 far apart",b,65.555,842.255,691.490
+1,"512 blocks, splits on the last keys, 256 far apart",k 15,96.807,850.785,692.278
+1,"512 blocks, splits on the last keys, 256 far apart",i 15,75.368,796.994,819.670
+1,"512 blocks, splits on the last keys, 256 far apart",t 15 0,67.547,691.759,717.566
+1,"512 blocks, splits on the last keys, 256 far apart",t 15 1,65.970,607.843,716.462
+1,"512 blocks, splits on the last keys, 256 far apart",t 15 2,65.866,636.957,715.356
+1,"512 blocks, splits on the last keys, 256 far apart",t 15 4,65.324,642.572,709.059
+1,"512 blocks, splits on the last keys, 256 far apart",u 15 0,113.658,704.571,718.304
+1,"512 blocks, splits on the last keys, 256 far apart",u 15 1,67.552,694.279,717.074
+1,"512 blocks, splits on the last keys, 256 far apart",u 15 2,69.427,679.652,716.276
+1,"512 blocks, splits on the last keys, 256 far apart",u 15 4,67.883,682.034,708.809
+1,"512 blocks, splits on the last keys, 256 far apart",u 15 64,66.448,676.553,685.172
+1,"512 blocks, splits on the last keys, 256 far apart",i 0,86.798,1878.596,2520.465
+1,"512 blocks, splits on the last keys, 256 far apart",t 0 4,112.306,464.676,725.424
+1,"512 blocks, splits on the last keys, 256 far apart",u 0 4,128.415,458.901,716.655
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",b,69.560,130.083,181.898
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",k 15,68.089,126.626,182.240
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 15,72.067,295.350,357.338
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 0,108.048,223.699,254.928
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 1,132.155,246.178,253.824
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 2,73.750,189.740,252.717
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 4,69.067,189.261,249.277
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 0,68.896,188.691,255.659
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 1,118.660,246.322,198.595
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 2,67.556,118.758,184.006
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 4,65.022,119.236,184.190
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 64,68.479,120.557,184.362
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 0,69.181,2108.038,2719.119
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 0 4,121.891,449.963,924.079
+1,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 0 4,67.987,452.940,963.922
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",b,44.203,67.418,208.943
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",k 15,43.428,64.278,209.539
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 15,60.237,257.053,309.501
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 0,64.219,83.122,207.120
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 1,41.543,59.699,206.568
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 2,52.775,72.785,206.138
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 4,50.000,67.888,205.817
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 0,57.071,87.243,207.530
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 1,44.765,65.582,213.966
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 2,43.687,63.990,214.548
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 4,45.027,65.319,215.084
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 64,45.528,67.225,215.506
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 0,44.788,1372.909,1970.040
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 0 4,46.019,61.849,214.448
+1,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 0 4,42.221,63.767,227.509
+1,"512 blocks, splits on the first keys, 256 far apart",b,59.982,115.470,216.736
+1,"512 blocks, splits on the first keys, 256 far apart",k 15,43.682,75.290,217.395
+1,"512 blocks, splits on the first keys, 256 far apart",i 15,45.209,176.147,319.513
+1,"512 blocks, splits on the first keys, 256 far apart",t 15 0,43.917,76.073,217.423
+1,"512 blocks, splits on the first keys, 256 far apart",t 15 1,43.325,73.355,216.871
+1,"512 blocks, splits on the first keys, 256 far apart",t 15 2,44.827,75.518,216.319
+1,"512 blocks, splits on the first keys, 256 far apart",t 15 4,55.883,84.345,215.364
+1,"512 blocks, splits on the first keys, 256 far apart",u 15 0,58.035,103.479,217.829
+1,"512 blocks, splits on the first keys, 256 far apart",u 15 1,47.150,76.802,217.338
+1,"512 blocks, splits on the first keys, 256 far apart",u 15 2,43.889,73.339,216.965
+1,"512 blocks, splits on the first keys, 256 far apart",u 15 4,43.959,72.955,216.498
+1,"512 blocks, splits on the first keys, 256 far apart",u 15 64,44.142,72.992,216.351
+1,"512 blocks, splits on the first keys, 256 far apart",i 0,44.216,1381.924,1972.683
+1,"512 blocks, splits on the first keys, 256 far apart",t 0 4,41.851,68.006,216.922
+1,"512 blocks, splits on the first keys, 256 far apart",u 0 4,43.933,71.349,219.468
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",b,56.712,86.305,208.289
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",k 15,43.222,63.253,208.806
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 15,42.636,151.955,308.493
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 0,44.068,64.017,206.082
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 1,44.431,62.509,205.530
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 2,54.289,80.570,205.100
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 4,41.294,59.061,204.779
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 0,47.904,76.950,206.485
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 1,44.715,66.727,214.364
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 2,47.623,68.208,214.141
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 4,42.270,62.476,214.356
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 64,41.086,60.206,214.533
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 0,44.404,1223.107,1969.435
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 0 4,43.029,57.325,213.821
+1,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 0 4,42.250,61.657,221.521
+1,"32 blocks, splits on the last keys, 2048 far apart",b,8.007,656.728,850.798
+1,"32 blocks, splits on the last keys, 2048 far apart",k 15,8.713,581.393,857.995
+1,"32 blocks, splits on the last keys, 2048 far apart",i 15,11.419,440.431,846.717
+1,"32 blocks, splits on the last keys, 2048 far apart",t 15 0,8.658,355.186,795.295
+1,"32 blocks, splits on the last keys, 2048 far apart",t 15 1,8.697,344.341,794.713
+1,"32 blocks, splits on the last keys, 2048 far apart",t 15 2,11.784,356.775,794.124
+1,"32 blocks, splits on the last keys, 2048 far apart",t 15 4,8.527,359.212,790.765
+1,"32 blocks, splits on the last keys, 2048 far apart",u 15 0,8.872,350.283,796.287
+1,"32 blocks, splits on the last keys, 2048 far apart",u 15 1,8.478,348.240,798.144
+1,"32 blocks, splits on the last keys, 2048 far apart",u 15 2,12.020,468.808,798.605
+1,"32 blocks, splits on the last keys, 2048 far apart",u 15 4,12.177,389.937,799.034
+1,start and stop,-,0.000,0.730,0.064
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",b,69.359,133.811,184.670
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",k 15,66.028,129.549,185.535
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 15,72.063,414.471,361.040
+1,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 0,101.819,219.606,258.660
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 2,87.653,135.350,172.980
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 4,67.759,114.117,172.994
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 64,66.993,112.904,173.132
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 0,68.163,2052.743,2717.934
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 0 4,66.545,419.565,922.998
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 0 4,65.901,118.838,199.601
+2,"512 blocks, splits on the last keys, 256 far apart",b,67.151,830.839,691.490
+2,"512 blocks, splits on the last keys, 256 far apart",k 15,67.562,840.415,692.278
+2,"512 blocks, splits on the last keys, 256 far apart",i 15,69.626,784.500,819.670
+2,"512 blocks, splits on the last keys, 256 far apart",t 15 0,69.324,708.972,717.566
+2,"512 blocks, splits on the last keys, 256 far apart",t 15 1,75.761,680.133,716.462
+2,"512 blocks, splits on the last keys, 256 far apart",t 15 2,66.634,680.111,715.356
+2,"512 blocks, splits on the last keys, 256 far apart",t 15 4,66.528,682.951,709.059
+2,"512 blocks, splits on the last keys, 256 far apart",u 15 0,68.549,684.713,718.304
+2,"512 blocks, splits on the last keys, 256 far apart",u 15 1,66.237,679.621,717.074
+2,"512 blocks, splits on the last keys, 256 far apart",u 15 2,68.208,688.525,716.276
+2,"512 blocks, splits on the last keys, 256 far apart",u 15 4,66.638,672.661,708.809
+2,"512 blocks, splits on the last keys, 256 far apart",u 15 64,66.410,691.905,685.172
+2,"512 blocks, splits on the last keys, 256 far apart",i 0,78.379,1951.138,2520.465
+2,"512 blocks, splits on the last keys, 256 far apart",t 0 4,69.554,372.110,725.424
+2,"512 blocks, splits on the last keys, 256 far apart",u 0 4,68.254,355.154,716.654
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",b,68.759,128.220,181.898
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",k 15,69.801,127.369,182.240
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 15,73.881,289.990,357.338
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 0,68.869,180.175,254.927
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 1,69.325,189.238,253.823
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 2,66.156,173.433,252.717
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 4,69.606,184.728,249.277
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 0,66.104,183.238,255.659
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 1,67.958,131.279,198.594
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 2,65.478,116.424,184.006
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 4,66.060,117.832,184.190
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 64,72.745,128.182,184.362
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 0,121.099,2100.988,2719.119
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 0 4,122.048,471.221,924.079
+2,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 0 4,67.442,430.586,963.922
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",b,45.549,69.904,208.943
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",k 15,45.028,61.024,209.539
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 15,45.972,163.548,309.501
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 0,41.896,60.686,207.120
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 1,47.120,66.546,206.568
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 2,43.069,61.845,206.138
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 4,42.300,60.543,205.817
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 0,43.327,63.406,207.530
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 1,43.681,62.584,213.966
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 2,44.173,64.121,214.548
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 4,57.587,84.546,215.084
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 64,60.930,88.839,215.506
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 0,43.729,1304.294,1970.040
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 0 4,48.048,64.634,214.448
+2,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 0 4,45.236,65.015,227.509
+2,"512 blocks, splits on the first keys, 256 far apart",b,44.153,92.489,216.736
+2,"512 blocks, splits on the first keys, 256 far apart",k 15,51.782,80.355,217.395
+2,"512 blocks, splits on the first keys, 256 far apart",i 15,52.089,182.553,319.513
+2,"512 blocks, splits on the first keys, 256 far apart",t 15 0,47.882,78.910,217.423
+2,"512 blocks, splits on the first keys, 256 far apart",t 15 1,53.009,85.063,216.871
+2,"512 blocks, splits on the first keys, 256 far apart",t 15 2,44.272,74.531,216.319
+2,"512 blocks, splits on the first keys, 256 far apart",t 15 4,49.586,80.591,215.364
+2,"512 blocks, splits on the first keys, 256 far apart",u 15 0,44.672,79.158,217.829
+2,"512 blocks, splits on the first keys, 256 far apart",u 15 1,44.958,74.949,217.338
+2,"512 blocks, splits on the first keys, 256 far apart",u 15 2,64.892,107.949,216.965
+2,"512 blocks, splits on the first keys, 256 far apart",u 15 4,86.362,146.021,216.498
+2,"512 blocks, splits on the first keys, 256 far apart",u 15 64,45.965,75.889,216.351
+2,"512 blocks, splits on the first keys, 256 far apart",i 0,48.124,1429.484,1972.683
+2,"512 blocks, splits on the first keys, 256 far apart",t 0 4,43.332,69.840,216.922
+2,"512 blocks, splits on the first keys, 256 far apart",u 0 4,42.209,70.607,219.468
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",b,42.535,62.442,208.289
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",k 15,46.443,66.708,208.806
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 15,43.614,156.912,308.493
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 0,42.492,62.274,206.082
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 1,42.193,60.379,205.530
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 2,42.564,61.717,205.100
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 4,41.121,58.497,204.779
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 0,42.347,61.780,206.485
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 1,42.148,62.818,214.364
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 2,41.849,61.634,214.141
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 4,42.781,64.030,214.356
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 64,87.182,109.991,214.533
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 0,42.923,1308.012,1969.435
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 0 4,43.302,57.967,213.821
+2,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 0 4,41.709,59.890,221.521
+2,"32 blocks, splits on the last keys, 2048 far apart",b,9.112,681.774,850.798
+2,"32 blocks, splits on the last keys, 2048 far apart",k 15,10.729,602.763,857.996
+2,"32 blocks, splits on the last keys, 2048 far apart",i 15,8.789,375.378,846.717
+2,"32 blocks, splits on the last keys, 2048 far apart",t 15 0,8.981,360.578,795.295
+2,"32 blocks, splits on the last keys, 2048 far apart",t 15 1,8.642,344.734,794.713
+2,"32 blocks, splits on the last keys, 2048 far apart",t 15 2,9.118,349.425,794.124
+2,"32 blocks, splits on the last keys, 2048 far apart",t 15 4,8.527,355.501,790.765
+2,"32 blocks, splits on the last keys, 2048 far apart",u 15 0,8.703,348.896,796.287
+2,"32 blocks, splits on the last keys, 2048 far apart",u 15 1,8.686,337.680,798.144
+2,"32 blocks, splits on the last keys, 2048 far apart",u 15 2,8.621,337.978,798.605
+2,"32 blocks, splits on the last keys, 2048 far apart",u 15 4,8.558,351.452,799.033
+2,start and stop,-,0.000,0.685,0.064
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",b,68.743,132.073,184.670
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",k 15,66.148,126.781,185.535
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 15,67.471,291.858,361.040
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 0,66.517,178.623,258.660
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 1,68.236,179.277,257.555
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 2,69.762,189.415,256.449
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 4,67.682,183.623,253.010
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 0,66.316,184.595,259.397
+2,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 1,70.467,123.296,184.461
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 0 4,66.682,119.634,199.601
+3,"512 blocks, splits on the last keys, 256 far apart",b,66.912,825.277,691.490
+3,"512 blocks, splits on the last keys, 256 far apart",k 15,68.707,765.765,692.278
+3,"512 blocks, splits on the last keys, 256 far apart",i 15,71.116,810.833,819.670
+3,"512 blocks, splits on the last keys, 256 far apart",t 15 0,68.888,735.684,717.566
+3,"512 blocks, splits on the last keys, 256 far apart",t 15 1,66.729,648.907,716.462
+3,"512 blocks, splits on the last keys, 256 far apart",t 15 2,116.813,920.025,715.357
+3,"512 blocks, splits on the last keys, 256 far apart",t 15 4,155.298,781.878,709.060
+3,"512 blocks, splits on the last keys, 256 far apart",u 15 0,68.085,727.703,718.304
+3,"512 blocks, splits on the last keys, 256 far apart",u 15 1,70.715,702.486,717.074
+3,"512 blocks, splits on the last keys, 256 far apart",u 15 2,67.404,670.246,716.276
+3,"512 blocks, splits on the last keys, 256 far apart",u 15 4,69.537,712.440,708.809
+3,"512 blocks, splits on the last keys, 256 far apart",u 15 64,67.928,681.972,685.172
+3,"512 blocks, splits on the last keys, 256 far apart",i 0,130.290,2263.123,2520.466
+3,"512 blocks, splits on the last keys, 256 far apart",t 0 4,132.109,624.905,725.424
+3,"512 blocks, splits on the last keys, 256 far apart",u 0 4,69.361,362.188,716.654
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",b,121.119,186.949,181.899
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",k 15,70.864,136.851,182.240
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 15,123.211,366.344,357.339
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 0,69.077,183.488,254.927
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 1,68.717,183.431,253.823
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 2,77.586,185.454,252.717
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 4,72.621,184.247,249.277
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 0,65.733,179.625,255.659
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 1,130.124,256.073,198.595
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 2,69.998,123.740,184.006
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 4,68.581,121.388,184.190
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 64,70.166,125.110,184.362
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 0,185.423,2208.418,2719.119
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 0 4,68.825,418.581,924.078
+3,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 0 4,68.862,416.370,963.922
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",b,44.115,65.382,208.943
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",k 15,44.002,65.539,209.539
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 15,45.116,168.031,309.501
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 0,43.930,64.404,207.120
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 1,45.011,66.034,206.568
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 2,43.908,63.901,206.138
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 4,43.149,61.520,205.817
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 0,42.252,62.411,207.530
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 1,45.808,65.466,213.966
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 2,43.514,62.532,214.548
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 4,43.078,62.957,215.084
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 64,42.924,62.772,215.506
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 0,42.932,1327.885,1970.040
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 0 4,46.639,62.234,214.448
+3,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 0 4,42.536,64.544,227.509
+3,"512 blocks, splits on the first keys, 256 far apart",b,44.705,89.835,216.736
+3,"512 blocks, splits on the first keys, 256 far apart",k 15,44.636,74.078,217.395
+3,"512 blocks, splits on the first keys, 256 far apart",i 15,43.432,166.899,319.513
+3,"512 blocks, splits on the first keys, 256 far apart",t 15 0,41.866,70.131,217.423
+3,"512 blocks, splits on the first keys, 256 far apart",t 15 1,42.400,72.079,216.871
+3,"512 blocks, splits on the first keys, 256 far apart",t 15 2,43.048,71.558,216.319
+3,"512 blocks, splits on the first keys, 256 far apart",t 15 4,42.328,70.385,215.364
+3,"512 blocks, splits on the first keys, 256 far apart",u 15 0,41.466,72.729,217.829
+3,"512 blocks, splits on the first keys, 256 far apart",u 15 1,43.270,73.672,217.338
+3,"512 blocks, splits on the first keys, 256 far apart",u 15 2,47.286,84.261,216.965
+3,"512 blocks, splits on the first keys, 256 far apart",u 15 4,43.992,72.993,216.498
+3,"512 blocks, splits on the first keys, 256 far apart",u 15 64,42.467,69.384,216.351
+3,"512 blocks, splits on the first keys, 256 far apart",i 0,44.382,1390.557,1972.683
+3,"512 blocks, splits on the first keys, 256 far apart",t 0 4,43.268,68.479,216.922
+3,"512 blocks, splits on the first keys, 256 far apart",u 0 4,42.685,72.041,219.468
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",b,43.169,64.056,208.289
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",k 15,43.619,63.604,208.806
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 15,45.551,157.655,308.493
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 0,42.726,62.840,206.082
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 1,43.237,62.976,205.530
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 2,42.961,61.303,205.100
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 4,43.022,60.675,204.779
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 0,44.114,64.348,206.485
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 1,43.484,65.235,214.364
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 2,42.435,62.731,214.141
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 4,55.869,79.066,214.356
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 64,41.952,62.044,214.533
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 0,47.684,1300.341,1969.435
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 0 4,55.915,76.244,213.821
+3,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 0 4,43.785,63.478,221.521
+3,"32 blocks, splits on the last keys, 2048 far apart",b,10.162,716.224,850.799
+3,"32 blocks, splits on the last keys, 2048 far apart",k 15,8.361,571.472,857.995
+3,"32 blocks, splits on the last keys, 2048 far apart",i 15,8.676,371.905,846.717
+3,"32 blocks, splits on the last keys, 2048 far apart",t 15 0,10.778,356.803,795.296
+3,"32 blocks, splits on the last keys, 2048 far apart",t 15 1,8.776,365.823,794.713
+3,"32 blocks, splits on the last keys, 2048 far apart",t 15 2,12.183,373.120,794.124
+3,"32 blocks, splits on the last keys, 2048 far apart",t 15 4,8.794,348.029,790.765
+3,"32 blocks, splits on the last keys, 2048 far apart",u 15 0,9.669,353.878,796.287
+3,"32 blocks, splits on the last keys, 2048 far apart",u 15 1,8.575,345.538,798.144
+3,"32 blocks, splits on the last keys, 2048 far apart",u 15 2,8.393,337.282,798.605
+3,"32 blocks, splits on the last keys, 2048 far apart",u 15 4,8.615,351.042,799.033
+3,start and stop,-,0.000,0.792,0.064
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",b,84.141,149.978,184.670
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",k 15,70.337,135.397,185.535
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 15,71.311,304.464,361.040
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 0,122.252,246.473,258.660
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 1,70.072,200.445,257.555
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 2,65.051,174.390,256.449
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 4,125.281,245.171,253.010
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 0,67.543,189.248,259.397
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 1,66.003,115.056,184.461
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 2,66.506,112.457,172.980
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 4,65.054,109.815,172.994
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 64,66.562,113.590,173.132
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 0,69.074,2255.536,2717.934
+3,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 0 4,66.369,435.369,922.998
+4,"512 blocks, splits on the last keys, 256 far apart",t 15 1,120.183,723.491,716.462
+4,"512 blocks, splits on the last keys, 256 far apart",t 15 2,67.090,662.581,715.356
+4,"512 blocks, splits on the last keys, 256 far apart",t 15 4,67.118,648.221,709.059
+4,"512 blocks, splits on the last keys, 256 far apart",u 15 0,65.872,688.737,718.304
+4,"512 blocks, splits on the last keys, 256 far apart",u 15 1,66.632,660.428,717.074
+4,"512 blocks, splits on the last keys, 256 far apart",u 15 2,71.891,667.127,716.276
+4,"512 blocks, splits on the last keys, 256 far apart",u 15 4,64.180,644.348,708.809
+4,"512 blocks, splits on the last keys, 256 far apart",u 15 64,69.908,688.321,685.172
+4,"512 blocks, splits on the last keys, 256 far apart",i 0,71.140,1926.232,2520.465
+4,"512 blocks, splits on the last keys, 256 far apart",t 0 4,67.187,349.809,725.424
+4,"512 blocks, splits on the last keys, 256 far apart",u 0 4,65.291,354.989,716.654
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",b,67.772,127.402,181.898
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",k 15,71.919,130.384,182.240
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 15,68.584,280.381,357.338
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 0,66.457,169.099,254.927
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 1,100.359,214.039,253.824
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 2,104.563,216.263,252.718
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 4,65.923,171.704,249.277
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 0,69.225,186.279,255.659
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 1,66.125,125.054,198.594
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 2,64.591,112.392,184.006
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 4,68.216,118.489,184.190
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 64,66.586,120.793,184.362
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 0,66.760,2044.186,2719.119
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 0 4,66.066,406.380,924.078
+4,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 0 4,69.411,451.678,963.922
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",b,42.318,63.335,208.943
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",k 15,42.126,62.201,209.539
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 15,45.517,166.368,309.501
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 0,43.168,64.131,207.120
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 1,44.635,65.850,206.568
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 2,44.111,63.295,206.138
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 4,42.667,60.390,205.817
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 0,47.337,68.677,207.530
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 1,47.173,78.637,213.966
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 2,44.236,62.849,214.548
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 4,45.411,65.994,215.084
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 64,43.900,64.402,215.506
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 0,43.231,1312.151,1970.040
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 0 4,51.087,70.234,214.448
+4,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 0 4,43.703,63.113,227.509
+4,"512 blocks, splits on the first keys, 256 far apart",b,44.022,89.224,216.736
+4,"512 blocks, splits on the first keys, 256 far apart",k 15,41.792,70.006,217.395
+4,"512 blocks, splits on the first keys, 256 far apart",i 15,43.951,163.740,319.513
+4,"512 blocks, splits on the first keys, 256 far apart",t 15 0,56.119,99.420,217.423
+4,"512 blocks, splits on the first keys, 256 far apart",t 15 1,42.325,69.879,216.871
+4,"512 blocks, splits on the first keys, 256 far apart",t 15 2,43.690,73.619,216.319
+4,"512 blocks, splits on the first keys, 256 far apart",t 15 4,44.528,72.976,215.364
+4,"512 blocks, splits on the first keys, 256 far apart",u 15 0,57.477,104.231,217.829
+4,"512 blocks, splits on the first keys, 256 far apart",u 15 1,44.204,73.316,217.338
+4,"512 blocks, splits on the first keys, 256 far apart",u 15 2,56.537,85.954,216.965
+4,"512 blocks, splits on the first keys, 256 far apart",u 15 4,43.751,73.740,216.498
+4,"512 blocks, splits on the first keys, 256 far apart",u 15 64,44.777,73.262,216.351
+4,"512 blocks, splits on the first keys, 256 far apart",i 0,45.566,1370.190,1972.683
+4,"512 blocks, splits on the first keys, 256 far apart",t 0 4,44.385,70.904,216.922
+4,"512 blocks, splits on the first keys, 256 far apart",u 0 4,61.001,104.027,219.468
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",b,42.959,64.792,208.289
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",k 15,42.461,63.179,208.806
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 15,43.596,151.883,308.493
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 0,42.513,62.130,206.082
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 1,42.594,62.676,205.530
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 2,42.294,60.326,205.100
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 4,43.339,61.359,204.779
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 0,41.714,60.695,206.485
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 1,43.125,63.671,214.364
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 2,42.396,61.905,214.141
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 4,45.256,66.337,214.356
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 64,41.739,61.018,214.533
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 0,43.201,1315.573,1969.435
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 0 4,43.339,58.099,213.821
+4,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 0 4,42.057,61.018,221.521
+4,"32 blocks, splits on the last keys, 2048 far apart",b,8.163,691.023,850.798
+4,"32 blocks, splits on the last keys, 2048 far apart",k 15,8.491,565.766,857.995
+4,"32 blocks, splits on the last keys, 2048 far apart",i 15,8.783,373.465,846.717
+4,"32 blocks, splits on the last keys, 2048 far apart",t 15 0,10.969,373.451,795.296
+4,"32 blocks, splits on the last keys, 2048 far apart",t 15 1,8.585,352.336,794.713
+4,"32 blocks, splits on the last keys, 2048 far apart",t 15 2,9.364,346.144,794.124
+4,"32 blocks, splits on the last keys, 2048 far apart",t 15 4,12.207,510.478,790.765
+4,"32 blocks, splits on the last keys, 2048 far apart",u 15 0,8.554,343.514,796.287
+4,"32 blocks, splits on the last keys, 2048 far apart",u 15 1,8.656,351.891,798.144
+4,"32 blocks, splits on the last keys, 2048 far apart",u 15 2,8.595,346.584,798.605
+4,"32 blocks, splits on the last keys, 2048 far apart",u 15 4,8.398,353.965,799.033
+4,start and stop,-,0.000,0.748,0.064
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",b,66.716,130.412,184.670
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",k 15,65.919,126.637,185.535
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 15,69.730,308.308,361.040
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 0,67.344,186.777,258.660
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 1,68.158,189.876,257.555
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 2,64.857,169.699,256.449
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 4,66.889,183.825,253.010
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 0,70.165,187.342,259.397
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 1,69.848,124.790,184.461
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 2,92.781,139.728,172.980
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 4,68.016,115.160,172.994
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 64,70.893,118.635,173.132
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 0,67.820,2126.898,2717.934
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 0 4,67.896,425.238,922.998
+4,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 0 4,64.113,114.704,199.601
+4,"512 blocks, splits on the last keys, 256 far apart",b,68.112,832.536,691.490
+4,"512 blocks, splits on the last keys, 256 far apart",k 15,67.489,845.559,692.278
+4,"512 blocks, splits on the last keys, 256 far apart",i 15,71.693,791.012,819.670
+4,"512 blocks, splits on the last keys, 256 far apart",t 15 0,68.373,670.614,717.566
+5,"512 blocks, splits on the last keys, 256 far apart",u 15 2,68.550,711.215,716.276
+5,"512 blocks, splits on the last keys, 256 far apart",u 15 4,67.006,685.455,708.809
+5,"512 blocks, splits on the last keys, 256 far apart",u 15 64,121.102,1022.134,685.173
+5,"512 blocks, splits on the last keys, 256 far apart",i 0,71.426,1944.704,2520.465
+5,"512 blocks, splits on the last keys, 256 far apart",t 0 4,66.529,313.508,725.424
+5,"512 blocks, splits on the last keys, 256 far apart",u 0 4,66.375,350.396,716.654
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",b,132.862,248.617,181.899
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",k 15,68.382,127.246,182.240
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 15,69.878,290.521,357.338
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 0,72.446,191.527,254.927
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 1,72.999,197.963,253.823
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 2,72.685,194.407,252.717
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 4,73.943,197.501,249.277
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 0,74.322,193.107,255.659
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 1,107.823,176.940,198.595
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 2,71.761,125.885,184.006
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 4,73.716,127.989,184.190
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 64,107.563,210.113,184.363
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 0,91.188,2228.475,2719.119
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 0 4,71.731,448.589,924.078
+5,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 0 4,73.688,472.837,963.922
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",b,76.068,118.546,208.943
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",k 15,61.948,95.704,209.539
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 15,51.647,201.864,309.501
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 0,61.083,92.011,207.120
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 1,59.891,91.756,206.568
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 2,59.194,89.588,206.138
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 4,70.202,101.883,205.817
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 0,68.852,105.098,207.530
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 1,61.818,91.790,213.966
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 2,48.794,71.985,214.548
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 4,49.310,70.597,215.084
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 64,46.699,69.217,215.506
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 0,46.846,1423.089,1970.040
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 0 4,62.053,91.023,214.448
+5,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 0 4,61.053,93.374,227.509
+5,"512 blocks, splits on the first keys, 256 far apart",b,47.057,100.359,216.736
+5,"512 blocks, splits on the first keys, 256 far apart",k 15,45.097,75.980,217.395
+5,"512 blocks, splits on the first keys, 256 far apart",i 15,61.932,229.829,319.513
+5,"512 blocks, splits on the first keys, 256 far apart",t 15 0,60.421,107.367,217.423
+5,"512 blocks, splits on the first keys, 256 far apart",t 15 1,43.801,73.896,216.871
+5,"512 blocks, splits on the first keys, 256 far apart",t 15 2,44.775,75.246,216.319
+5,"512 blocks, splits on the first keys, 256 far apart",t 15 4,53.632,82.703,215.364
+5,"512 blocks, splits on the first keys, 256 far apart",u 15 0,89.815,145.768,217.829
+5,"512 blocks, splits on the first keys, 256 far apart",u 15 1,48.245,78.178,217.338
+5,"512 blocks, splits on the first keys, 256 far apart",u 15 2,59.131,91.571,216.965
+5,"512 blocks, splits on the first keys, 256 far apart",u 15 4,57.673,97.584,216.498
+5,"512 blocks, splits on the first keys, 256 far apart",u 15 64,58.095,99.479,216.351
+5,"512 blocks, splits on the first keys, 256 far apart",i 0,59.808,1681.281,1972.683
+5,"512 blocks, splits on the first keys, 256 far apart",t 0 4,49.155,81.464,216.922
+5,"512 blocks, splits on the first keys, 256 far apart",u 0 4,65.267,114.136,219.468
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",b,104.405,172.653,208.289
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",k 15,48.069,78.231,208.806
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 15,52.207,179.501,308.493
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 0,45.317,66.133,206.082
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 1,49.300,74.366,205.530
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 2,50.407,72.687,205.100
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 4,49.219,68.156,204.779
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 0,47.217,70.444,206.485
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 1,47.027,68.639,214.364
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 2,48.053,69.429,214.141
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 4,49.111,74.283,214.356
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 64,48.407,70.937,214.533
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 0,66.663,2413.688,1969.435
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 0 4,44.342,59.660,213.821
+5,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 0 4,45.515,71.016,221.521
+5,"32 blocks, splits on the last keys, 2048 far apart",b,9.238,758.928,850.798
+5,"32 blocks, splits on the last keys, 2048 far apart",k 15,9.581,622.082,857.995
+5,"32 blocks, splits on the last keys, 2048 far apart",i 15,9.322,384.488,846.717
+5,"32 blocks, splits on the last keys, 2048 far apart",t 15 0,10.503,381.441,795.296
+5,"32 blocks, splits on the last keys, 2048 far apart",t 15 1,11.737,369.463,794.713
+5,"32 blocks, splits on the last keys, 2048 far apart",t 15 2,11.748,465.445,794.124
+5,"32 blocks, splits on the last keys, 2048 far apart",t 15 4,9.120,348.464,790.765
+5,"32 blocks, splits on the last keys, 2048 far apart",u 15 0,11.864,369.556,796.288
+5,"32 blocks, splits on the last keys, 2048 far apart",u 15 1,11.911,386.864,798.145
+5,"32 blocks, splits on the last keys, 2048 far apart",u 15 2,18.385,411.097,798.605
+5,"32 blocks, splits on the last keys, 2048 far apart",u 15 4,10.079,373.096,799.034
+5,start and stop,-,0.000,0.711,0.064
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",b,69.145,132.460,184.670
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",k 15,92.099,180.832,185.535
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 15,109.941,352.604,361.041
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 0,144.380,288.870,258.660
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 1,124.043,244.971,257.556
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 2,125.912,308.842,256.450
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 4,66.290,179.829,253.010
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 0,70.312,191.616,259.397
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 1,67.350,118.198,184.461
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 2,66.189,112.106,172.980
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 4,118.668,221.865,172.994
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 64,128.606,218.761,173.133
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 0,135.491,2656.288,2717.934
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 0 4,68.711,429.452,922.998
+5,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 0 4,69.171,123.370,199.601
+5,"512 blocks, splits on the last keys, 256 far apart",b,186.860,1573.020,691.491
+5,"512 blocks, splits on the last keys, 256 far apart",k 15,120.986,892.191,692.278
+5,"512 blocks, splits on the last keys, 256 far apart",i 15,71.020,808.888,819.670
+5,"512 blocks, splits on the last keys, 256 far apart",t 15 0,67.082,697.795,717.566
+5,"512 blocks, splits on the last keys, 256 far apart",t 15 1,65.687,669.570,716.462
+5,"512 blocks, splits on the last keys, 256 far apart",t 15 2,70.172,707.724,715.356
+5,"512 blocks, splits on the last keys, 256 far apart",t 15 4,67.813,687.540,709.059
+5,"512 blocks, splits on the last keys, 256 far apart",u 15 0,70.626,734.486,718.304
+5,"512 blocks, splits on the last keys, 256 far apart",u 15 1,69.744,697.937,717.074
+6,"512 blocks, splits on the last keys, 256 far apart",u 0 4,67.311,358.274,716.654
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",b,68.103,127.184,181.898
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",k 15,101.658,159.204,182.241
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 15,78.365,296.064,357.338
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 0,68.013,187.965,254.927
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 1,66.199,179.570,253.823
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 2,70.493,182.144,252.717
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 4,68.489,181.803,249.277
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 0,70.372,186.970,255.659
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 1,198.918,388.651,198.595
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 2,66.987,116.144,184.006
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 4,66.884,120.655,184.190
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 64,65.376,114.122,184.362
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 0,69.203,2008.612,2719.119
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 0 4,67.824,416.692,924.078
+6,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 0 4,66.239,435.056,963.922
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",b,43.700,66.391,208.943
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",k 15,42.206,64.495,209.539
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 15,44.665,163.239,309.501
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 0,43.025,63.465,207.120
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 1,44.362,64.059,206.568
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 2,43.147,61.938,206.138
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 4,44.379,63.154,205.817
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 0,43.311,63.985,207.530
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 1,60.260,89.865,213.966
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 2,47.867,71.608,214.548
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 4,46.205,67.529,215.084
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 64,44.044,65.034,215.506
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 0,45.903,1333.986,1970.040
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 0 4,42.352,56.604,214.448
+6,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 0 4,42.692,65.190,227.509
+6,"512 blocks, splits on the first keys, 256 far apart",b,43.007,89.072,216.736
+6,"512 blocks, splits on the first keys, 256 far apart",k 15,43.341,73.960,217.395
+6,"512 blocks, splits on the first keys, 256 far apart",i 15,53.286,173.486,319.513
+6,"512 blocks, splits on the first keys, 256 far apart",t 15 0,41.235,69.841,217.423
+6,"512 blocks, splits on the first keys, 256 far apart",t 15 1,43.644,72.423,216.871
+6,"512 blocks, splits on the first keys, 256 far apart",t 15 2,46.269,75.585,216.319
+6,"512 blocks, splits on the first keys, 256 far apart",t 15 4,61.828,92.185,215.364
+6,"512 blocks, splits on the first keys, 256 far apart",u 15 0,42.532,73.467,217.829
+6,"512 blocks, splits on the first keys, 256 far apart",u 15 1,42.306,71.918,217.338
+6,"512 blocks, splits on the first keys, 256 far apart",u 15 2,43.267,72.590,216.965
+6,"512 blocks, splits on the first keys, 256 far apart",u 15 4,50.007,79.212,216.498
+6,"512 blocks, splits on the first keys, 256 far apart",u 15 64,43.486,71.260,216.351
+6,"512 blocks, splits on the first keys, 256 far apart",i 0,42.785,1358.999,1972.683
+6,"512 blocks, splits on the first keys, 256 far apart",t 0 4,41.597,66.992,216.922
+6,"512 blocks, splits on the first keys, 256 far apart",u 0 4,86.791,149.395,219.468
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",b,43.004,63.585,208.289
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",k 15,42.498,62.615,208.806
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 15,44.462,151.866,308.493
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 0,42.544,61.640,206.082
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 1,42.681,62.453,205.530
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 2,57.809,85.892,205.100
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 4,41.120,57.815,204.779
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 0,43.235,63.593,206.485
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 1,51.922,73.130,214.364
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 2,41.781,61.512,214.141
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 4,44.488,66.184,214.356
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 64,43.115,63.391,214.533
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 0,44.152,1306.288,1969.435
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 0 4,43.189,57.856,213.821
+6,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 0 4,42.461,61.615,221.521
+6,"32 blocks, splits on the last keys, 2048 far apart",b,8.386,704.141,850.798
+6,"32 blocks, splits on the last keys, 2048 far apart",k 15,12.121,736.355,857.996
+6,"32 blocks, splits on the last keys, 2048 far apart",i 15,8.945,382.666,846.717
+6,"32 blocks, splits on the last keys, 2048 far apart",t 15 0,8.749,356.353,795.295
+6,"32 blocks, splits on the last keys, 2048 far apart",t 15 1,11.713,355.048,794.713
+6,"32 blocks, splits on the last keys, 2048 far apart",t 15 2,8.838,348.844,794.124
+6,"32 blocks, splits on the last keys, 2048 far apart",t 15 4,11.521,413.406,790.765
+6,"32 blocks, splits on the last keys, 2048 far apart",u 15 0,9.692,348.719,796.287
+6,"32 blocks, splits on the last keys, 2048 far apart",u 15 1,8.655,346.175,798.144
+6,"32 blocks, splits on the last keys, 2048 far apart",u 15 2,8.886,352.653,798.605
+6,"32 blocks, splits on the last keys, 2048 far apart",u 15 4,8.930,363.035,799.033
+6,start and stop,-,0.000,0.738,0.064
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",b,67.187,131.087,184.670
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",k 15,105.875,168.370,185.535
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 15,97.954,330.753,361.040
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 0,104.717,219.012,258.660
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 1,66.337,183.661,257.555
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 2,68.197,183.989,256.449
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 4,66.594,181.946,253.010
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 0,65.752,186.054,259.397
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 1,66.168,117.999,184.461
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 2,64.387,114.065,172.980
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 4,69.414,117.561,172.994
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 64,71.666,119.489,173.132
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 0,79.045,2213.441,2717.934
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 0 4,74.561,443.541,922.998
+6,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 0 4,126.005,194.709,199.602
+6,"512 blocks, splits on the last keys, 256 far apart",b,67.528,877.767,691.490
+6,"512 blocks, splits on the last keys, 256 far apart",k 15,67.572,787.933,692.278
+6,"512 blocks, splits on the last keys, 256 far apart",i 15,73.971,806.583,819.670
+6,"512 blocks, splits on the last keys, 256 far apart",t 15 0,67.517,688.157,717.566
+6,"512 blocks, splits on the last keys, 256 far apart",t 15 1,67.313,639.567,716.462
+6,"512 blocks, splits on the last keys, 256 far apart",t 15 2,70.570,689.486,715.356
+6,"512 blocks, splits on the last keys, 256 far apart",t 15 4,67.457,673.919,709.059
+6,"512 blocks, splits on the last keys, 256 far apart",u 15 0,68.205,683.441,718.304
+6,"512 blocks, splits on the last keys, 256 far apart",u 15 1,69.929,710.314,717.074
+6,"512 blocks, splits on the last keys, 256 far apart",u 15 2,65.443,679.029,716.276
+6,"512 blocks, splits on the last keys, 256 far apart",u 15 4,71.046,653.511,708.809
+6,"512 blocks, splits on the last keys, 256 far apart",u 15 64,125.716,712.517,685.173
+6,"512 blocks, splits on the last keys, 256 far apart",i 0,73.120,1844.734,2520.465
+6,"512 blocks, splits on the last keys, 256 far apart",t 0 4,67.907,346.742,725.424
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 1,70.107,186.509,253.823
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 2,71.384,184.877,252.717
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 4,68.338,181.604,249.277
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 0,67.904,184.393,255.659
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 1,81.398,145.949,198.594
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 2,67.945,121.251,184.006
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 4,68.846,119.990,184.190
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 15 64,66.989,119.525,184.362
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 0,69.097,2089.582,2719.119
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 0 4,69.989,428.675,924.078
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",u 0 4,68.327,447.106,963.922
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",b,89.992,111.736,208.943
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",k 15,62.580,93.176,209.539
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 15,45.499,161.416,309.501
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 0,41.336,59.450,207.120
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 1,43.498,63.387,206.568
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 2,43.613,63.012,206.138
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 15 4,43.164,61.248,205.817
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 0,45.074,67.112,207.530
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 1,46.044,66.740,213.966
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 2,45.695,64.943,214.548
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 4,44.350,66.044,215.084
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 15 64,45.323,67.513,215.506
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",i 0,47.363,1370.592,1970.040
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",t 0 4,43.136,58.022,214.448
+7,"512 blocks, splits on the first keys, 255 neighbours and row 0",u 0 4,53.041,75.138,227.509
+7,"512 blocks, splits on the first keys, 256 far apart",b,42.544,86.573,216.736
+7,"512 blocks, splits on the first keys, 256 far apart",k 15,42.736,70.895,217.395
+7,"512 blocks, splits on the first keys, 256 far apart",i 15,42.951,171.729,319.513
+7,"512 blocks, splits on the first keys, 256 far apart",t 15 0,41.339,70.844,217.423
+7,"512 blocks, splits on the first keys, 256 far apart",t 15 1,44.494,74.282,216.871
+7,"512 blocks, splits on the first keys, 256 far apart",t 15 2,42.887,72.513,216.319
+7,"512 blocks, splits on the first keys, 256 far apart",t 15 4,42.454,70.715,215.364
+7,"512 blocks, splits on the first keys, 256 far apart",u 15 0,42.214,74.930,217.829
+7,"512 blocks, splits on the first keys, 256 far apart",u 15 1,44.184,75.163,217.338
+7,"512 blocks, splits on the first keys, 256 far apart",u 15 2,45.082,73.619,216.965
+7,"512 blocks, splits on the first keys, 256 far apart",u 15 4,43.152,72.261,216.498
+7,"512 blocks, splits on the first keys, 256 far apart",u 15 64,60.214,101.422,216.351
+7,"512 blocks, splits on the first keys, 256 far apart",i 0,43.820,1407.837,1972.683
+7,"512 blocks, splits on the first keys, 256 far apart",t 0 4,43.427,70.889,216.922
+7,"512 blocks, splits on the first keys, 256 far apart",u 0 4,43.991,73.682,219.468
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",b,46.041,67.377,208.289
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",k 15,43.502,64.624,208.806
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 15,46.132,161.372,308.493
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 0,58.510,81.494,206.082
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 1,43.571,64.337,205.530
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 2,44.396,63.997,205.100
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 15 4,58.330,89.999,204.779
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 0,90.081,147.427,206.485
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 1,42.989,63.622,214.364
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 2,43.010,64.618,214.141
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 4,45.028,67.272,214.356
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 15 64,43.940,64.490,214.533
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",i 0,43.205,1309.128,1969.435
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",t 0 4,42.806,57.497,213.821
+7,"512 blocks, splits on the first keys, the first 128 and the last 128 in turn",u 0 4,42.849,61.935,221.521
+7,"32 blocks, splits on the last keys, 2048 far apart",b,12.045,729.147,850.799
+7,"32 blocks, splits on the last keys, 2048 far apart",k 15,14.487,593.924,857.996
+7,"32 blocks, splits on the last keys, 2048 far apart",i 15,8.478,376.471,846.717
+7,"32 blocks, splits on the last keys, 2048 far apart",t 15 0,8.048,353.331,795.295
+7,"32 blocks, splits on the last keys, 2048 far apart",t 15 1,8.318,345.887,794.713
+7,"32 blocks, splits on the last keys, 2048 far apart",t 15 2,8.211,375.143,794.124
+7,"32 blocks, splits on the last keys, 2048 far apart",t 15 4,15.722,718.094,790.765
+7,"32 blocks, splits on the last keys, 2048 far apart",u 15 0,9.677,389.596,796.287
+7,"32 blocks, splits on the last keys, 2048 far apart",u 15 1,10.052,527.701,798.145
+7,"32 blocks, splits on the last keys, 2048 far apart",u 15 2,8.904,372.901,798.605
+7,"32 blocks, splits on the last keys, 2048 far apart",u 15 4,9.033,382.808,799.033
+7,start and stop,-,0.000,1.050,0.064
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",b,109.339,180.136,184.670
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",k 15,81.103,152.594,185.535
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 15,70.219,318.068,361.040
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 0,66.884,190.226,258.660
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 1,71.494,192.847,257.555
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 2,74.329,196.911,256.449
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 15 4,68.707,192.241,253.010
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 0,73.702,208.405,259.397
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 1,78.515,130.961,184.461
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 2,65.362,116.353,172.980
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 4,77.348,131.328,172.994
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 15 64,132.492,224.809,173.133
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",i 0,72.346,2363.863,2717.934
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",t 0 4,78.587,444.224,922.998
+7,"512 blocks, splits on the last keys, 255 neighbours and row 0",u 0 4,127.470,225.564,199.602
+7,"512 blocks, splits on the last keys, 256 far apart",b,79.426,924.718,691.490
+7,"512 blocks, splits on the last keys, 256 far apart",k 15,70.682,844.891,692.278
+7,"512 blocks, splits on the last keys, 256 far apart",i 15,85.097,936.570,819.670
+7,"512 blocks, splits on the last keys, 256 far apart",t 15 0,83.489,839.714,717.566
+7,"512 blocks, splits on the last keys, 256 far apart",t 15 1,144.462,1000.661,716.462
+7,"512 blocks, splits on the last keys, 256 far apart",t 15 2,81.045,801.240,715.356
+7,"512 blocks, splits on the last keys, 256 far apart",t 15 4,98.700,807.880,709.059
+7,"512 blocks, splits on the last keys, 256 far apart",u 15 0,68.560,719.947,718.304
+7,"512 blocks, splits on the last keys, 256 far apart",u 15 1,68.594,680.156,717.074
+7,"512 blocks, splits on the last keys, 256 far apart",u 15 2,68.401,674.587,716.276
+7,"512 blocks, splits on the last keys, 256 far apart",u 15 4,69.665,692.324,708.809
+7,"512 blocks, splits on the last keys, 256 far apart",u 15 64,67.369,678.545,685.172
+7,"512 blocks, splits on the last keys, 256 far apart",i 0,103.116,1974.564,2520.466
+7,"512 blocks, splits on the last keys, 256 far apart",t 0 4,81.299,350.925,725.424
+7,"512 blocks, splits on the last keys, 256 far apart",u 0 4,71.217,372.387,716.654
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",b,74.869,151.604,181.898
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",k 15,69.939,129.110,182.240
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",i 15,71.766,292.031,357.338
+7,"512 blocks, splits on the last keys, the first 128 and the last 128 in turn",t 15 0,68.405,183.618,254.927

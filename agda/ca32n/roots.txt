@@ -1,0 +1,3 @@
+clients/CA32N/Shelf.agda
+clients/CA32N/ShelfRight.agda
+clients/CA32N/Controls.agda
