@@ -1,0 +1,3 @@
+clients/CA32O/Schedule.agda
+clients/CA32O/Right.agda
+clients/CA32O/Controls.agda

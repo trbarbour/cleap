@@ -1,0 +1,17 @@
+Cleap.Tests.REP146Queries.beside.L: validated
+Cleap.Tests.REP146Queries.besideSame.L: validated
+Cleap.Tests.REP146Queries.deep.L: validated
+Cleap.Tests.REP146Queries.direct.L: validated
+Cleap.Tests.REP146Queries.fresh.L: validated
+Cleap.Tests.REP146Queries.independent.L: validated
+Cleap.Tests.REP146Queries.late.G: validated
+Cleap.Tests.REP146Queries.later.G: validated
+Cleap.Tests.REP146Queries.latest.L: validated
+Cleap.Tests.REP146Queries.layers.L: validated
+Cleap.Tests.REP146Queries.opposite.L: validated
+Cleap.Tests.REP146Queries.ordered.L: validated
+Cleap.Tests.REP146Queries.same.L: validated
+Cleap.Tests.REP146Queries.swapped.L: validated
+Cleap.Tests.REP146Queries.threeArgs.L: validated
+Cleap.Tests.REP146Queries.tooLate.L: validated
+Cleap.Tests.REP146Queries.unread.L: validated

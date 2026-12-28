@@ -1,0 +1,3 @@
+# Step REP140 (doc/TASK-LEAN-AFTER-1258.md): 1,960 tails for seven fields, and what 6,400 orders need.
+Cleap/Bridge/REP140Three.lean
+Cleap/Tests/REP140Seven.lean

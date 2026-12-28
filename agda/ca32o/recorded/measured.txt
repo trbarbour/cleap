@@ -1,0 +1,16 @@
+20000 rows; the start of a process takes 5 ms (4 to 5)
+grants | reader | median ms (least to most) | allocated MB | most live MB
+20,000 of 1 | here | 56.5 (52.7 to 65.3) | 77.2 | 1.22
+20,000 of 1 | CA31O, the pages are given | 68.3 (63.6 to 77.1) | 109.4 | 1.53
+2,000 of 10 | here | 19.0 (17.6 to 19.9) | 22.9 | 0.24
+2,000 of 10 | CA31O, the pages are given | 21.3 (19.1 to 22.9) | 31.3 | 0.24
+1 and 19 in turn | here | 18.1 (18.0 to 19.8) | 22.7 | 0.20
+1 and 19 in turn | CA31O, the pages are given | 22.2 (18.8 to 23.3) | 31.1 | 0.20
+1, 2, 3 and so on to 199, and 100 | here | 15.2 (14.3 to 31.4) | 17.1 | 0.10
+1, 2, 3 and so on to 199, and 100 | CA31O, the pages are given | 16.5 (15.6 to 17.9) | 23.1 | 0.10
+one of 20,000 | here | 22.8 (21.1 to 24.5) | 17.1 | 1.82
+one of 20,000 | CA31O, the pages are given | 22.6 (21.6 to 26.9) | 17.1 | 1.82
+20,000 of 1 | CA31O, equal pages | 49.2 (44.5 to 62.9) | 68.8 | 1.17
+2,000 of 10 | CA31O, equal pages | 19.2 (18.4 to 21.6) | 21.8 | 0.13
+one of 20,000 | CA31O, equal pages | 22.4 (21.2 to 23.0) | 17.1 | 1.79
+2,000 of 10, each with a 0 before it that is taken out | here | 20.0 (19.6 to 24.7) | 24.0 | 0.34

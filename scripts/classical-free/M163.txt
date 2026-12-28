@@ -1,0 +1,4 @@
+# Step M163 (doc/TASK-LEAN-AFTER-1258.md): named sums read with one coefficient for each unknown, a private variant that no command uses.
+Cleap/Bridge/M163Any.lean
+Cleap/Bridge/M163Plan.lean
+Cleap/Tests/M163Tests.lean

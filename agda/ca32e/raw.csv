@@ -1,0 +1,218 @@
+round,request,engine and parts,requests,elapsed ms,allocated MB
+1,40 blocks in a path,v | tests only,1,12.215,24.810
+1,"40 blocks in a path, changed round",n | 20 x 39,1,258.356,903.134
+1,"40 blocks in a path, changed round",x | 20 x 39,1,36.410,93.791
+1,"40 blocks in a path, changed round",w | 20 x 39,1,37.208,93.712
+1,"40 blocks in a path, changed round",p | tests only,1,12.604,24.898
+1,"40 blocks in a path, changed round",v | tests only,1,12.699,24.819
+1,40 blocks in a ring,n | 20 x 39,1,266.731,876.283
+1,40 blocks in a ring,x | 20 x 39,1,52.207,145.345
+1,40 blocks in a ring,w | 20 x 39,1,51.531,145.251
+1,40 blocks in a ring,p | tests only,1,11.551,23.719
+1,40 blocks in a ring,v | tests only,1,10.247,23.625
+1,20 rows and 20 columns,n | 20 x 39,1,114.921,145.317
+1,20 rows and 20 columns,x | 20 x 39,1,64.449,90.331
+1,20 rows and 20 columns,w | 20 x 39,1,84.215,110.857
+1,20 rows and 20 columns,p | tests only,1,4.336,5.698
+1,20 rows and 20 columns,v | tests only,1,3.335,4.120
+1,40 blocks with two images,n | 20 x 39,1,16.365,20.255
+1,40 blocks with two images,x | 20 x 39,1,15.296,22.862
+1,40 blocks with two images,w | 20 x 39,1,16.671,22.783
+1,40 blocks with two images,p | tests only,1,4.505,6.823
+1,40 blocks with two images,v | tests only,1,4.593,6.745
+1,10 blocks with one bit each,n | 5 x 9,1,3.985,4.413
+1,10 blocks with one bit each,x | 5 x 9,1,4.211,4.473
+1,10 blocks with one bit each,w | 5 x 9,1,4.186,4.476
+1,10 blocks with one bit each,p | tests only,1,1.305,0.317
+1,10 blocks with one bit each,v | tests only,1,0.963,0.320
+1,start and stop,- | -,0,0.813,0.073
+1,40 blocks in a path,n | 20 x 39,1,277.406,901.231
+1,40 blocks in a path,x | 20 x 39,1,34.793,93.964
+1,40 blocks in a path,w | 20 x 39,1,34.407,93.884
+1,40 blocks in a path,p | tests only,1,12.666,24.889
+2,"40 blocks in a path, changed round",v | tests only,1,11.067,24.819
+2,40 blocks in a ring,n | 20 x 39,1,259.960,876.283
+2,40 blocks in a ring,x | 20 x 39,1,52.617,145.345
+2,40 blocks in a ring,w | 20 x 39,1,50.157,145.251
+2,40 blocks in a ring,p | tests only,1,10.848,23.719
+2,40 blocks in a ring,v | tests only,1,10.217,23.625
+2,20 rows and 20 columns,n | 20 x 39,1,111.227,145.317
+2,20 rows and 20 columns,x | 20 x 39,1,62.592,90.331
+2,20 rows and 20 columns,w | 20 x 39,1,78.145,110.857
+2,20 rows and 20 columns,p | tests only,1,3.681,5.698
+2,20 rows and 20 columns,v | tests only,1,3.193,4.120
+2,40 blocks with two images,n | 20 x 39,1,14.921,20.255
+2,40 blocks with two images,x | 20 x 39,1,15.196,22.862
+2,40 blocks with two images,w | 20 x 39,1,15.226,22.783
+2,40 blocks with two images,p | tests only,1,4.080,6.823
+2,40 blocks with two images,v | tests only,1,4.145,6.745
+2,10 blocks with one bit each,n | 5 x 9,1,3.779,4.413
+2,10 blocks with one bit each,x | 5 x 9,1,3.421,4.473
+2,10 blocks with one bit each,w | 5 x 9,1,3.408,4.476
+2,10 blocks with one bit each,p | tests only,1,0.915,0.317
+2,10 blocks with one bit each,v | tests only,1,0.872,0.320
+2,start and stop,- | -,0,0.593,0.073
+2,40 blocks in a path,n | 20 x 39,1,261.234,901.231
+2,40 blocks in a path,x | 20 x 39,1,34.998,93.964
+2,40 blocks in a path,w | 20 x 39,1,34.968,93.884
+2,40 blocks in a path,p | tests only,1,12.276,24.889
+2,40 blocks in a path,v | tests only,1,10.759,24.810
+2,"40 blocks in a path, changed round",n | 20 x 39,1,260.440,903.134
+2,"40 blocks in a path, changed round",x | 20 x 39,1,32.538,93.791
+2,"40 blocks in a path, changed round",w | 20 x 39,1,32.349,93.712
+2,"40 blocks in a path, changed round",p | tests only,1,11.003,24.898
+3,40 blocks in a ring,v | tests only,1,9.125,23.625
+3,20 rows and 20 columns,n | 20 x 39,1,106.934,145.317
+3,20 rows and 20 columns,x | 20 x 39,1,61.000,90.331
+3,20 rows and 20 columns,w | 20 x 39,1,80.132,110.857
+3,20 rows and 20 columns,p | tests only,1,3.554,5.698
+3,20 rows and 20 columns,v | tests only,1,3.172,4.120
+3,40 blocks with two images,n | 20 x 39,1,14.625,20.255
+3,40 blocks with two images,x | 20 x 39,1,15.340,22.862
+3,40 blocks with two images,w | 20 x 39,1,14.608,22.783
+3,40 blocks with two images,p | tests only,1,3.973,6.823
+3,40 blocks with two images,v | tests only,1,3.914,6.745
+3,10 blocks with one bit each,n | 5 x 9,1,3.681,4.413
+3,10 blocks with one bit each,x | 5 x 9,1,3.666,4.473
+3,10 blocks with one bit each,w | 5 x 9,1,3.873,4.476
+3,10 blocks with one bit each,p | tests only,1,0.966,0.317
+3,10 blocks with one bit each,v | tests only,1,0.970,0.320
+3,start and stop,- | -,0,0.699,0.073
+3,40 blocks in a path,n | 20 x 39,1,263.422,901.231
+3,40 blocks in a path,x | 20 x 39,1,33.457,93.964
+3,40 blocks in a path,w | 20 x 39,1,33.782,93.884
+3,40 blocks in a path,p | tests only,1,12.419,24.889
+3,40 blocks in a path,v | tests only,1,11.846,24.810
+3,"40 blocks in a path, changed round",n | 20 x 39,1,260.500,903.134
+3,"40 blocks in a path, changed round",x | 20 x 39,1,34.808,93.791
+3,"40 blocks in a path, changed round",w | 20 x 39,1,34.402,93.712
+3,"40 blocks in a path, changed round",p | tests only,1,11.755,24.898
+3,"40 blocks in a path, changed round",v | tests only,1,10.781,24.819
+3,40 blocks in a ring,n | 20 x 39,1,258.359,876.283
+3,40 blocks in a ring,x | 20 x 39,1,47.894,145.345
+3,40 blocks in a ring,w | 20 x 39,1,48.572,145.251
+3,40 blocks in a ring,p | tests only,1,11.163,23.719
+4,20 rows and 20 columns,v | tests only,1,2.846,4.120
+4,40 blocks with two images,n | 20 x 39,1,15.650,20.255
+4,40 blocks with two images,x | 20 x 39,1,15.395,22.862
+4,40 blocks with two images,w | 20 x 39,1,15.409,22.783
+4,40 blocks with two images,p | tests only,1,4.124,6.823
+4,40 blocks with two images,v | tests only,1,3.966,6.745
+4,10 blocks with one bit each,n | 5 x 9,1,3.494,4.413
+4,10 blocks with one bit each,x | 5 x 9,1,3.561,4.473
+4,10 blocks with one bit each,w | 5 x 9,1,3.494,4.476
+4,10 blocks with one bit each,p | tests only,1,0.857,0.317
+4,10 blocks with one bit each,v | tests only,1,0.802,0.320
+4,start and stop,- | -,0,0.681,0.073
+4,40 blocks in a path,n | 20 x 39,1,263.399,901.231
+4,40 blocks in a path,x | 20 x 39,1,37.213,93.964
+4,40 blocks in a path,w | 20 x 39,1,38.455,93.884
+4,40 blocks in a path,p | tests only,1,13.580,24.889
+4,40 blocks in a path,v | tests only,1,14.239,24.810
+4,"40 blocks in a path, changed round",n | 20 x 39,1,265.127,903.134
+4,"40 blocks in a path, changed round",x | 20 x 39,1,34.045,93.791
+4,"40 blocks in a path, changed round",w | 20 x 39,1,35.373,93.712
+4,"40 blocks in a path, changed round",p | tests only,1,11.832,24.898
+4,"40 blocks in a path, changed round",v | tests only,1,11.950,24.819
+4,40 blocks in a ring,n | 20 x 39,1,255.188,876.283
+4,40 blocks in a ring,x | 20 x 39,1,48.907,145.345
+4,40 blocks in a ring,w | 20 x 39,1,48.555,145.251
+4,40 blocks in a ring,p | tests only,1,11.653,23.719
+4,40 blocks in a ring,v | tests only,1,11.104,23.625
+4,20 rows and 20 columns,n | 20 x 39,1,114.679,145.317
+4,20 rows and 20 columns,x | 20 x 39,1,62.439,90.331
+4,20 rows and 20 columns,w | 20 x 39,1,79.680,110.857
+4,20 rows and 20 columns,p | tests only,1,3.537,5.698
+5,40 blocks with two images,v | tests only,1,4.115,6.745
+5,10 blocks with one bit each,n | 5 x 9,1,3.614,4.413
+5,10 blocks with one bit each,x | 5 x 9,1,4.592,4.473
+5,10 blocks with one bit each,w | 5 x 9,1,3.646,4.476
+5,10 blocks with one bit each,p | tests only,1,0.848,0.317
+5,10 blocks with one bit each,v | tests only,1,0.868,0.320
+5,start and stop,- | -,0,0.667,0.073
+5,40 blocks in a path,n | 20 x 39,1,291.978,901.231
+5,40 blocks in a path,x | 20 x 39,1,36.849,93.964
+5,40 blocks in a path,w | 20 x 39,1,34.150,93.884
+5,40 blocks in a path,p | tests only,1,11.558,24.889
+5,40 blocks in a path,v | tests only,1,11.127,24.810
+5,"40 blocks in a path, changed round",n | 20 x 39,1,261.473,903.134
+5,"40 blocks in a path, changed round",x | 20 x 39,1,36.766,93.791
+5,"40 blocks in a path, changed round",w | 20 x 39,1,34.468,93.712
+5,"40 blocks in a path, changed round",p | tests only,1,11.278,24.898
+5,"40 blocks in a path, changed round",v | tests only,1,11.236,24.819
+5,40 blocks in a ring,n | 20 x 39,1,255.439,876.283
+5,40 blocks in a ring,x | 20 x 39,1,50.505,145.345
+5,40 blocks in a ring,w | 20 x 39,1,52.545,145.251
+5,40 blocks in a ring,p | tests only,1,10.483,23.719
+5,40 blocks in a ring,v | tests only,1,9.771,23.625
+5,20 rows and 20 columns,n | 20 x 39,1,110.095,145.317
+5,20 rows and 20 columns,x | 20 x 39,1,64.285,90.331
+5,20 rows and 20 columns,w | 20 x 39,1,79.207,110.857
+5,20 rows and 20 columns,p | tests only,1,3.531,5.698
+5,20 rows and 20 columns,v | tests only,1,3.083,4.120
+5,40 blocks with two images,n | 20 x 39,1,16.013,20.255
+5,40 blocks with two images,x | 20 x 39,1,15.378,22.862
+5,40 blocks with two images,w | 20 x 39,1,14.959,22.783
+5,40 blocks with two images,p | tests only,1,4.464,6.823
+6,10 blocks with one bit each,v | tests only,1,1.005,0.320
+6,start and stop,- | -,0,0.720,0.073
+6,40 blocks in a path,n | 20 x 39,1,275.987,901.231
+6,40 blocks in a path,x | 20 x 39,1,39.452,93.964
+6,40 blocks in a path,w | 20 x 39,1,37.263,93.884
+6,40 blocks in a path,p | tests only,1,14.181,24.889
+6,40 blocks in a path,v | tests only,1,12.962,24.810
+6,"40 blocks in a path, changed round",n | 20 x 39,1,285.022,903.134
+6,"40 blocks in a path, changed round",x | 20 x 39,1,44.092,93.791
+6,"40 blocks in a path, changed round",w | 20 x 39,1,40.095,93.712
+6,"40 blocks in a path, changed round",p | tests only,1,15.891,24.898
+6,"40 blocks in a path, changed round",v | tests only,1,13.955,24.819
+6,40 blocks in a ring,n | 20 x 39,1,269.868,876.283
+6,40 blocks in a ring,x | 20 x 39,1,52.681,145.345
+6,40 blocks in a ring,w | 20 x 39,1,51.287,145.251
+6,40 blocks in a ring,p | tests only,1,13.112,23.719
+6,40 blocks in a ring,v | tests only,1,12.243,23.625
+6,20 rows and 20 columns,n | 20 x 39,1,112.561,145.317
+6,20 rows and 20 columns,x | 20 x 39,1,63.075,90.331
+6,20 rows and 20 columns,w | 20 x 39,1,79.898,110.857
+6,20 rows and 20 columns,p | tests only,1,3.742,5.698
+6,20 rows and 20 columns,v | tests only,1,3.055,4.120
+6,40 blocks with two images,n | 20 x 39,1,15.360,20.255
+6,40 blocks with two images,x | 20 x 39,1,16.240,22.862
+6,40 blocks with two images,w | 20 x 39,1,15.321,22.783
+6,40 blocks with two images,p | tests only,1,4.433,6.823
+6,40 blocks with two images,v | tests only,1,4.167,6.745
+6,10 blocks with one bit each,n | 5 x 9,1,3.524,4.413
+6,10 blocks with one bit each,x | 5 x 9,1,3.631,4.473
+6,10 blocks with one bit each,w | 5 x 9,1,3.794,4.476
+6,10 blocks with one bit each,p | tests only,1,0.940,0.317
+7,40 blocks in a path,p | tests only,1,13.704,24.889
+7,40 blocks in a path,v | tests only,1,13.439,24.810
+7,"40 blocks in a path, changed round",n | 20 x 39,1,273.108,903.134
+7,"40 blocks in a path, changed round",x | 20 x 39,1,40.830,93.791
+7,"40 blocks in a path, changed round",w | 20 x 39,1,42.246,93.712
+7,"40 blocks in a path, changed round",p | tests only,1,13.901,24.898
+7,"40 blocks in a path, changed round",v | tests only,1,13.650,24.819
+7,40 blocks in a ring,n | 20 x 39,1,257.533,876.283
+7,40 blocks in a ring,x | 20 x 39,1,49.072,145.345
+7,40 blocks in a ring,w | 20 x 39,1,48.208,145.251
+7,40 blocks in a ring,p | tests only,1,11.805,23.719
+7,40 blocks in a ring,v | tests only,1,10.499,23.625
+7,20 rows and 20 columns,n | 20 x 39,1,112.911,145.317
+7,20 rows and 20 columns,x | 20 x 39,1,67.455,90.331
+7,20 rows and 20 columns,w | 20 x 39,1,81.508,110.857
+7,20 rows and 20 columns,p | tests only,1,4.009,5.698
+7,20 rows and 20 columns,v | tests only,1,3.258,4.120
+7,40 blocks with two images,n | 20 x 39,1,16.028,20.255
+7,40 blocks with two images,x | 20 x 39,1,16.050,22.862
+7,40 blocks with two images,w | 20 x 39,1,16.346,22.783
+7,40 blocks with two images,p | tests only,1,4.179,6.823
+7,40 blocks with two images,v | tests only,1,4.331,6.745
+7,10 blocks with one bit each,n | 5 x 9,1,3.721,4.413
+7,10 blocks with one bit each,x | 5 x 9,1,3.864,4.473
+7,10 blocks with one bit each,w | 5 x 9,1,3.945,4.476
+7,10 blocks with one bit each,p | tests only,1,0.940,0.317
+7,10 blocks with one bit each,v | tests only,1,0.969,0.320
+7,start and stop,- | -,0,0.618,0.073
+7,40 blocks in a path,n | 20 x 39,1,277.650,901.231
+7,40 blocks in a path,x | 20 x 39,1,38.330,93.964
+7,40 blocks in a path,w | 20 x 39,1,34.820,93.884

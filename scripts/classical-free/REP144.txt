@@ -1,0 +1,4 @@
+# Step REP144 (doc/TASK-LEAN-AFTER-1258.md): failing paths of texts with unknown pairs, an experiment.
+Cleap/Bridge/REP144Walk.lean
+Cleap/Bridge/REP144Runs.lean
+Cleap/Tests/REP144Client.lean

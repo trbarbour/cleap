@@ -1,0 +1,4 @@
+# Step REP141 (doc/TASK-LEAN-AFTER-1258.md): a table with three extra lists, by its faces, and how long the lists can be.
+Cleap/Bridge/REP141Faces.lean
+Cleap/Tests/REP141Places.lean
+Cleap/Tests/REP141Sizes.lean
