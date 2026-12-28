@@ -20,7 +20,7 @@ open Cleap.Bridge.NegShow (Asked)
 open Cleap.Bridge.NegFind (Direct Target Why)
 
 /-- The reply to `e`, with the depth of the command. -/
-def replied (e : Term) (way : Asked → MetaM NegFind.Reply := fun a => M154Any.reply a) : TermElabM NegFind.Reply := do
+def replied (e : Term) (way : Asked → MetaM M144Stops.Reply := fun a => M154Any.respond a) : TermElabM M144Stops.Reply := do
   let a ← NegShow.ask e NegFind.findCmd
   let deep (c : Core.Context) : Core.Context := { c with maxRecDepth := max c.maxRecDepth NegTableGen.showDepth }
   withOptions NegShow.options (withTheReader Core.Context deep (way a))
@@ -183,7 +183,7 @@ run_elab do
   let big ← `(early.replyAny (Request.any (early.input 5)) runE)
   let small ← `(early.replyAny (Request.any (early.input 2)) runE)
   let get (e : Term) : TermElabM Direct := do
-    let .ok d ← M154Any.direct (← NegShow.ask e NegFind.findCmd) | throwError "no answer"
+    let .ok d ← (M154Any.answer (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.limits).run | throwError "no answer"
     return d
   let yes ← get big
   let no ← get small
@@ -210,7 +210,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 run_elab do
   for e in [← `(early.reply (Request.value (early.input 5) (.ofNat 9)) runE), ← `(Cleap.Bridge.M7Client.twice.replyAny (Request.any (Cleap.Bridge.M7Client.twice.input 2 5)) ⟨0, Cleap.Bridge.defaultSchedule, 2⟩)] do
-    let old ← replied e fun a => NegFind.reply a
+    let old ← replied e fun a => NegFind.respond a
     let new ← replied e
     logInfo (if old.text == new.text then new.text else s!"different: {old.text}\n{new.text}")
 

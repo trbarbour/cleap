@@ -3,7 +3,7 @@
 Question: how much does `#logic_neg_find` gain on "any result" if it also reads queries whose result is a nested sum, or that give names to sums? The gain is over what the command does today, which is to ask the
 query's table.
 
-Base: main c0e7d49f (#1257) for the proofs and the tests. The times wait until step M143's totals are in the public command, and are then taken on that `main`. Its commit is added here before the first run.
+Base: main c0e7d49f (#1257) for the proofs and the tests. The times wait until step M143's totals are in the public command, and are then taken on that `main`: 9a0837b0 (#1304), which has step M143A (#1295).
 
 Seen while the files were written: the nine requests of `Cleap/Tests/M154Tests.lean` had been answered, and sums that double a name five times or more had failed in `#logic_graph`, before any request. No request
 of `HeldAny.lean` had been asked, and nothing had been timed.
@@ -32,3 +32,9 @@ of `HeldAny.lean` had been asked, and nothing had been timed.
 - Each request where `any` is more than 100 ms slower than `find` is named.
 - **Worth it** if `any` answers directly all requests of 1 and 2 but `boxes`, with less time in all than `find`, and the requests of 3 and 4 have no median loss above 100 ms.
 - Budget: 30 minutes.
+
+## Changes
+
+- After a first run of the answers and the verdicts on c0e7d49f, evidence that names a requested value is refused for "any result". The kernel had accepted 16 such changes, since the statement didn't mention the value.
+- Step M143A divided `NegFind` into parts. The variant now takes the place of its `problem`, and the rest is the command's program word for word. The requests, the ways and the rules are as they were. Everything was run
+  again on 9a0837b0, and only that run is reported.

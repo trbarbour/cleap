@@ -1,5 +1,5 @@
-import Cleap.Bridge.M143Sums
 import Cleap.Bridge.M154Named
+import Cleap.Bridge.NegFind
 
 /-!
 # Cleap.Bridge.M154Any: whether a query with named or nested sums has any result, asked in `#logic_neg_find`'s way (step M154, a private variant)
@@ -9,7 +9,7 @@ its inner sum, and neither is a query that names a sum itself. Here the rows are
 
 * `any_iff`: **the query has a result at the actual input exactly when some numbers satisfy the rows.**
 * `Shown`, `Excluded`: what the kernel checks for the two messages. Both are about the query as it was written.
-* `direct`, `reply`: `NegFind`'s, and this way only where they give up on "any result" because of the query's form. So every other request is treated as before, by the same program.
+* `problem`, `answer`, `respond`: `NegFind`'s, and this reading only where `NegFind.problem` gives up on "any result" because of the query's form. Every other request is read as before.
 
 **No command, rule or table reads this module.**
 -/
@@ -31,7 +31,8 @@ open Cleap.Bridge.M23Round (Derivation)
 open Cleap.Bridge.M50Numbers (Nums Reads)
 open Cleap.Bridge.M91Read (ix numIx_eq)
 open Cleap.Bridge.M33First (Ask Yes)
-open Cleap.Bridge.NegFind (Reading Why Target Known Reply)
+open Cleap.Bridge.NegFind (Reading Why Target Known Problem)
+open Cleap.Bridge.M144Stops (Watch First Stage Reply within over look after)
 
 /-! ## The query without names is one that the search reads -/
 
@@ -91,9 +92,6 @@ theorem any_iff (h : Reads ρ ns) (hρ : EnvTotal ρ) {n : Nat} {gs : List Con} 
 
 /-- **The message "has a result"**: at the private numbers `us`, in the query's own order, the result is `r`. -/
 def Shown (input : Inp Γ) (e : Tm Γ a) (us : List Nat) (r : Nat) : Prop := ∃ v : Val a, v.num? = some r ∧ Total v ∧ At us (Inp.env input) e v
-
-/-- The result at private numbers, the outermost first. -/
-def numberOf (us : List Nat) (ns : Nums Γ) (e : Tm Γ a) : Option Nat := (plain e Sum.var).bind (NegFind.numberOf us ns)
 
 def shows (ns : Nums Γ) (e : Tm Γ a) (us : List Nat) (r : Nat) : Bool := (plain e Sum.var).any fun e' => NegFind.shows ns e' none us r
 
@@ -164,36 +162,49 @@ def privateNames (n : Nat) (args : Array Expr) : MetaM (List String) := do
     if names.length = n then return names.reverse
   return NegFind.privateNames n []
 
-/-- **Any result of a query with names for sums.** `why` is why `NegFind` gave up, and it stays the reason if the query isn't of this form either. -/
-def any (a : Asked) (why : Why) (lim : M92Joint.Limits := NegFind.limits) : MetaM (Except Why NegFind.Direct) := do
-  let t ← Target.of a
-  let k ← t.known
-  let some rows ← NegFind.read? (Option (Nat × List Con)) (← mkAppM ``anyRows #[k.nums, t.body]) | return .error (.unread "guards")
-  let some (n, gs) := rows | return .error why
-  let names ← privateNames n a.type.getAppArgs
-  let found ← match NegFind.search n gs lim with
-    | .stopped why => return .error (.stopped why)
-    | .no D => pure (NegFind.Direct.no names gs none D)
-    | .yes y =>
-      let us := y.reverse
-      let some (some r) ← NegFind.read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, k.nums, t.body]) | return .error (.unread "result")
-      pure (NegFind.Direct.yes names us r)
-  match ← NegFind.confirms? (← claim t k found) with
-  | none => return .ok found
-  | some w => return .error w
+/-- The query without names, where it has that form. -/
+def body {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Tm Γ a := (plain e Sum.var).getD e
 
-/-- `NegFind.direct`, and `any` only where that gives up on "any result" because of the query's form. -/
-def direct (a : Asked) (lim : M92Joint.Limits := NegFind.limits) : MetaM (Except Why NegFind.Direct) := do
-  match ← NegFind.direct a lim with
-  | .error (.outside .form) => if a.isValue then return .error (.outside .form) else any a (.outside .form) lim
+/-- **`NegFind.problem`, and one more reading where it gives up on "any result" because of the query's form.** If the query isn't of this form either, the reason stays. -/
+def problem (a : Asked) : MetaM (Except Why (Problem × NegFind.Meaning)) := do
+  match ← NegFind.problem a with
+  | .error (.outside .form) =>
+    if a.isValue then return .error (.outside .form)
+    let t ← Target.of a
+    let k ← t.known
+    let some rows ← NegFind.read? (Option (Nat × List Con)) (← mkAppM ``anyRows #[k.nums, t.body]) | return .error (.unread "guards")
+    let some (n, gs) := rows | return .error (.outside .form)
+    return .ok (⟨k, ← mkAppM ``body #[t.body], ← privateNames n a.type.getAppArgs, gs⟩, claim t k)
   | r => return r
 
-/-- `NegFind.reply` with `direct` above: the same share of the heartbeat limit, and the same way to the table with its cuts. -/
-def reply (a : Asked) (lim : M92Joint.Limits := NegFind.limits) (part : Nat := 4) : MetaM Reply := do
-  match ← NegFind.limited (NegFind.withShare part (direct a lim)) with
-  | .ok d => return .direct d
-  | .error w =>
-    let settled ← tryCatchRuntimeEx (do if let some s ← a.settle? then return some s else M115Parts.mix? a) fun _ => return none
-    return .table w (← NegTableGen.operandNames a.type.getAppArgs) (← a.record settled)
+/-- `NegFind.answer`, word for word, but with `problem` above. -/
+def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Direct := do
+  let stage {α : Type} (s : Stage) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, s, []⟩) (do watch s; x)
+  let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
+  let (p, claim) ← match ← stage .request (problem a) with
+    | .ok p => pure p
+    | .error w => ended .request w
+  let ((found, barriers), spent) ← stage .search do
+    let r := look p.names.length p.rows lim ()
+    return (r, ← over)
+  let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
+  let found ← match found with
+    | .stopped why => ended .search (.stopped why) barriers
+    | .no D =>
+      check (watch .check)
+      let some m ← check (NegFind.read? (Option Nat) p.known.value) | ended .check (.unread "requested value")
+      pure (NegFind.Direct.no p.names p.rows m D)
+    | .yes y =>
+      check (watch .check)
+      let us := y.reverse
+      let some (some r) ← check do NegFind.read? (Option Nat) (← mkAppM ``NegFind.numberOf #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
+      pure (NegFind.Direct.yes p.names us r)
+  match ← check do NegFind.confirms? (← claim found) with
+  | none => return found
+  | some w => ended .check w
+
+/-- `NegFind.respond` with `answer` above. -/
+def respond (a : Asked) (lim : M92Joint.Limits := NegFind.limits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM Reply := do
+  after watch a (← NegFind.withShare part (answer watch a lim).run)
 
 end Cleap.Bridge.M154Any
