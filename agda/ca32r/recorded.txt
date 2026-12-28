@@ -1,0 +1,171 @@
+compared: 8197 families of up to 6 blocks, after every number of solves
+families: 8197
+three rounds first, looks between the rounds: CA31R: solves paid: 39105
+three rounds first, looks between the rounds: CA31R: the number is known in the end: 7666
+three rounds first, looks between the rounds: CA31R: the upper limit is the number in the end: 7884
+three rounds first, looks between the rounds: all earlier: solves paid: 39487
+three rounds first, looks between the rounds: all earlier: the number is known in the end: 7738
+three rounds first, looks between the rounds: all earlier: the upper limit is the number in the end: 7983
+three rounds first, looks between the rounds: those that gain: solves paid: 39603
+three rounds first, looks between the rounds: those that gain: the number is known in the end: 7756
+three rounds first, looks between the rounds: those that gain: the upper limit is the number in the end: 8021
+three rounds first, looks between the rounds: CA31R, zeros: solves paid: 36164
+three rounds first, looks between the rounds: CA31R, zeros: the number is known in the end: 7670
+three rounds first, looks between the rounds: CA31R, zeros: the upper limit is the number in the end: 7884
+three rounds first, looks between the rounds: all earlier, zeros: solves paid: 36543
+three rounds first, looks between the rounds: all earlier, zeros: the number is known in the end: 7742
+three rounds first, looks between the rounds: all earlier, zeros: the upper limit is the number in the end: 7983
+three rounds first, looks between the rounds: those that gain, zeros: solves paid: 36659
+three rounds first, looks between the rounds: those that gain, zeros: the number is known in the end: 7760
+three rounds first, looks between the rounds: those that gain, zeros: the upper limit is the number in the end: 8021
+three rounds first, looks between the rounds: all earlier, zeros: at some allowance behind CA31R without zeros: 0
+three rounds first, looks between the rounds: all earlier, zeros: and in the end: 0
+three rounds first, looks between the rounds: all earlier, zeros: more solves than CA31R without zeros: 144
+three rounds first, looks between the rounds: all earlier, zeros: more solves, and the same limits: 102
+three rounds first, looks between the rounds: all earlier: more solves with zeros than without: 0
+three rounds first, looks between the rounds: those that gain, zeros: at some allowance behind CA31R without zeros: 0
+three rounds first, looks between the rounds: those that gain, zeros: and in the end: 0
+three rounds first, looks between the rounds: those that gain, zeros: more solves than CA31R without zeros: 189
+three rounds first, looks between the rounds: those that gain, zeros: more solves, and the same limits: 115
+three rounds first, looks between the rounds: those that gain: more solves with zeros than without: 0
+the upper limit first, looks between the rounds: CA31R: solves paid: 39144
+the upper limit first, looks between the rounds: CA31R: the number is known in the end: 7666
+the upper limit first, looks between the rounds: CA31R: the upper limit is the number in the end: 7884
+the upper limit first, looks between the rounds: all earlier: solves paid: 39483
+the upper limit first, looks between the rounds: all earlier: the number is known in the end: 7738
+the upper limit first, looks between the rounds: all earlier: the upper limit is the number in the end: 7983
+the upper limit first, looks between the rounds: those that gain: solves paid: 39600
+the upper limit first, looks between the rounds: those that gain: the number is known in the end: 7756
+the upper limit first, looks between the rounds: those that gain: the upper limit is the number in the end: 8021
+the upper limit first, looks between the rounds: CA31R, zeros: solves paid: 36203
+the upper limit first, looks between the rounds: CA31R, zeros: the number is known in the end: 7670
+the upper limit first, looks between the rounds: CA31R, zeros: the upper limit is the number in the end: 7884
+the upper limit first, looks between the rounds: all earlier, zeros: solves paid: 36539
+the upper limit first, looks between the rounds: all earlier, zeros: the number is known in the end: 7742
+the upper limit first, looks between the rounds: all earlier, zeros: the upper limit is the number in the end: 7983
+the upper limit first, looks between the rounds: those that gain, zeros: solves paid: 36656
+the upper limit first, looks between the rounds: those that gain, zeros: the number is known in the end: 7760
+the upper limit first, looks between the rounds: those that gain, zeros: the upper limit is the number in the end: 8021
+the upper limit first, looks between the rounds: all earlier, zeros: at some allowance behind CA31R without zeros: 0
+the upper limit first, looks between the rounds: all earlier, zeros: and in the end: 0
+the upper limit first, looks between the rounds: all earlier, zeros: more solves than CA31R without zeros: 129
+the upper limit first, looks between the rounds: all earlier, zeros: more solves, and the same limits: 92
+the upper limit first, looks between the rounds: all earlier: more solves with zeros than without: 0
+the upper limit first, looks between the rounds: those that gain, zeros: at some allowance behind CA31R without zeros: 0
+the upper limit first, looks between the rounds: those that gain, zeros: and in the end: 0
+the upper limit first, looks between the rounds: those that gain, zeros: more solves than CA31R without zeros: 179
+the upper limit first, looks between the rounds: those that gain, zeros: more solves, and the same limits: 110
+the upper limit first, looks between the rounds: those that gain: more solves with zeros than without: 0
+the upper limit first, looks after each solve: CA31R: solves paid: 38179
+the upper limit first, looks after each solve: CA31R: the number is known in the end: 7673
+the upper limit first, looks after each solve: CA31R: the upper limit is the number in the end: 7884
+the upper limit first, looks after each solve: all earlier: solves paid: 38513
+the upper limit first, looks after each solve: all earlier: the number is known in the end: 7746
+the upper limit first, looks after each solve: all earlier: the upper limit is the number in the end: 7983
+the upper limit first, looks after each solve: those that gain: solves paid: 38629
+the upper limit first, looks after each solve: those that gain: the number is known in the end: 7764
+the upper limit first, looks after each solve: those that gain: the upper limit is the number in the end: 8021
+the upper limit first, looks after each solve: CA31R, zeros: solves paid: 35332
+the upper limit first, looks after each solve: CA31R, zeros: the number is known in the end: 7675
+the upper limit first, looks after each solve: CA31R, zeros: the upper limit is the number in the end: 7884
+the upper limit first, looks after each solve: all earlier, zeros: solves paid: 35664
+the upper limit first, looks after each solve: all earlier, zeros: the number is known in the end: 7748
+the upper limit first, looks after each solve: all earlier, zeros: the upper limit is the number in the end: 7983
+the upper limit first, looks after each solve: those that gain, zeros: solves paid: 35780
+the upper limit first, looks after each solve: those that gain, zeros: the number is known in the end: 7766
+the upper limit first, looks after each solve: those that gain, zeros: the upper limit is the number in the end: 8021
+the upper limit first, looks after each solve: all earlier, zeros: at some allowance behind CA31R without zeros: 0
+the upper limit first, looks after each solve: all earlier, zeros: and in the end: 0
+the upper limit first, looks after each solve: all earlier, zeros: more solves than CA31R without zeros: 128
+the upper limit first, looks after each solve: all earlier, zeros: more solves, and the same limits: 92
+the upper limit first, looks after each solve: all earlier: more solves with zeros than without: 0
+the upper limit first, looks after each solve: those that gain, zeros: at some allowance behind CA31R without zeros: 0
+the upper limit first, looks after each solve: those that gain, zeros: and in the end: 0
+the upper limit first, looks after each solve: those that gain, zeros: more solves than CA31R without zeros: 179
+the upper limit first, looks after each solve: those that gain, zeros: more solves, and the same limits: 108
+the upper limit first, looks after each solve: those that gain: more solves with zeros than without: 0
+refused: 7 malformed requests
+what one request does. The upper limit first, a look after as many solves as there are further blocks; zeros: all pairs are tested by position
+proved: pairs with a proof; paid: pairs and triples; numbered: those whose answer is looked at (none after the last look is); known after: solves after which the limits are those of the end;
+cells: looked up in the ledger; high: how often a high number of a triple is asked for; low: how often what is certain of one is; meet: steps along names in CA13H's store
+request | the number | way | allowed | proved | lower | upper | paid | numbered | known after | cells | high | low | meet
+20 rows and 20 columns | 2160 | CA31R | 780 | 0 | 2160 | 2502 | 780 | 780 | 780 | 214010 | 24676 | 17359 | 210380
+20 rows and 20 columns | 2160 | CA31R, zeros | 780 | 380 | 2160 | 2502 | 400 | 400 | 400 | 110579 | 185 | 9759 | 121560
+20 rows and 20 columns | 2160 | those that gain | 780 | 0 | 2160 | 2160 | 780 | 780 | 780 | 193333 | 38748 | 14395 | 210380
+20 rows and 20 columns | 2160 | all earlier, zeros | 780 | 380 | 2160 | 2160 | 400 | 400 | 400 | 103334 | 20084 | 7536 | 121560
+20 rows and 20 columns | 2160 | those that gain, zeros | 780 | 380 | 2160 | 2160 | 400 | 400 | 400 | 123309 | 40059 | 7536 | 121560
+20 rows and 20 columns | 2160 | CA31R | 10660 | 0 | 2160 | 2502 | 780 | 780 | 780 | 214010 | 24676 | 17359 | 210380
+20 rows and 20 columns | 2160 | CA31R, zeros | 10660 | 380 | 2160 | 2502 | 400 | 400 | 400 | 110579 | 185 | 9759 | 121560
+20 rows and 20 columns | 2160 | those that gain | 10660 | 0 | 2160 | 2160 | 780 | 780 | 780 | 193333 | 38748 | 14395 | 210380
+20 rows and 20 columns | 2160 | all earlier, zeros | 10660 | 380 | 2160 | 2160 | 400 | 400 | 400 | 103334 | 20084 | 7536 | 121560
+20 rows and 20 columns | 2160 | those that gain, zeros | 10660 | 380 | 2160 | 2160 | 400 | 400 | 400 | 123309 | 40059 | 7536 | 121560
+40 blocks in a ring | 640 | CA31R | 780 | 0 | 640 | 640 | 780 | 780 | 780 | 114630 | 1 | 8687 | 3745473
+40 blocks in a ring | 640 | CA31R, zeros | 780 | 703 | 640 | 640 | 77 | 77 | 77 | 18016 | 1 | 891 | 500425
+40 blocks in a ring | 640 | those that gain | 780 | 0 | 640 | 640 | 780 | 780 | 780 | 114631 | 2 | 8687 | 3745473
+40 blocks in a ring | 640 | all earlier, zeros | 780 | 703 | 640 | 640 | 77 | 77 | 77 | 18016 | 1 | 891 | 500425
+40 blocks in a ring | 640 | those that gain, zeros | 780 | 703 | 640 | 640 | 77 | 77 | 77 | 18017 | 2 | 891 | 500425
+40 blocks in a ring | 640 | CA31R | 10660 | 0 | 640 | 640 | 780 | 780 | 780 | 114630 | 1 | 8687 | 3745473
+40 blocks in a ring | 640 | CA31R, zeros | 10660 | 703 | 640 | 640 | 77 | 77 | 77 | 18016 | 1 | 891 | 500425
+40 blocks in a ring | 640 | those that gain | 10660 | 0 | 640 | 640 | 780 | 780 | 780 | 114631 | 2 | 8687 | 3745473
+40 blocks in a ring | 640 | all earlier, zeros | 10660 | 703 | 640 | 640 | 77 | 77 | 77 | 18016 | 1 | 891 | 500425
+40 blocks in a ring | 640 | those that gain, zeros | 10660 | 703 | 640 | 640 | 77 | 77 | 77 | 18017 | 2 | 891 | 500425
+40 blocks in a path | 656 | CA31R | 780 | 0 | 656 | 656 | 780 | 780 | 780 | 111094 | 0 | 8182 | 3902769
+40 blocks in a path | 656 | CA31R, zeros | 780 | 741 | 656 | 656 | 39 | 39 | 39 | 14891 | 0 | 779 | 315588
+40 blocks in a path | 656 | those that gain | 780 | 0 | 656 | 656 | 780 | 780 | 780 | 111094 | 0 | 8182 | 3902769
+40 blocks in a path | 656 | all earlier, zeros | 780 | 741 | 656 | 656 | 39 | 39 | 39 | 14891 | 0 | 779 | 315588
+40 blocks in a path | 656 | those that gain, zeros | 780 | 741 | 656 | 656 | 39 | 39 | 39 | 14891 | 0 | 779 | 315588
+40 blocks in a path | 656 | CA31R | 10660 | 0 | 656 | 656 | 780 | 780 | 780 | 111094 | 0 | 8182 | 3902769
+40 blocks in a path | 656 | CA31R, zeros | 10660 | 741 | 656 | 656 | 39 | 39 | 39 | 14891 | 0 | 779 | 315588
+40 blocks in a path | 656 | those that gain | 10660 | 0 | 656 | 656 | 780 | 780 | 780 | 111094 | 0 | 8182 | 3902769
+40 blocks in a path | 656 | all earlier, zeros | 10660 | 741 | 656 | 656 | 39 | 39 | 39 | 14891 | 0 | 779 | 315588
+40 blocks in a path | 656 | those that gain, zeros | 10660 | 741 | 656 | 656 | 39 | 39 | 39 | 14891 | 0 | 779 | 315588
+14 + 13 + 13 planes | 4078 | CA31R | 780 | 0 | 3824 | 9200 | 780 | 780 | 780 | 224551 | 41883 | 17113 | 169235
+14 + 13 + 13 planes | 4078 | CA31R, zeros | 780 | 247 | 4006 | 9200 | 715 | 715 | 715 | 167530 | 394 | 15369 | 242486
+14 + 13 + 13 planes | 4078 | those that gain | 780 | 0 | 3824 | 4432 | 780 | 780 | 780 | 258463 | 75795 | 17113 | 169235
+14 + 13 + 13 planes | 4078 | all earlier, zeros | 780 | 247 | 4006 | 6694 | 780 | 754 | 715 | 271312 | 82129 | 17930 | 268460
+14 + 13 + 13 planes | 4078 | those that gain, zeros | 780 | 247 | 4006 | 4390 | 780 | 754 | 715 | 296998 | 96440 | 19555 | 268460
+14 + 13 + 13 planes | 4078 | CA31R | 10660 | 0 | 4006 | 9200 | 962 | 962 | 962 | 268488 | 42039 | 21168 | 290447
+14 + 13 + 13 planes | 4078 | CA31R, zeros | 10660 | 247 | 4006 | 9200 | 715 | 715 | 715 | 167530 | 394 | 15369 | 242486
+14 + 13 + 13 planes | 4078 | those that gain | 10660 | 0 | 4006 | 4078 | 3146 | 3146 | 3146 | 1517133 | 638929 | 91745 | 1744991
+14 + 13 + 13 planes | 4078 | all earlier, zeros | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 2899 | 1146381 | 404294 | 74974 | 1697030
+14 + 13 + 13 planes | 4078 | those that gain, zeros | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 2899 | 1434069 | 615178 | 85946 | 1697030
+40 blocks with two images | 512 | CA31R | 780 | 0 | 512 | 512 | 78 | 78 | 78 | 23102 | 0 | 1824 | 31412
+40 blocks with two images | 512 | CA31R, zeros | 780 | 400 | 512 | 512 | 58 | 58 | 58 | 16925 | 20 | 1273 | 24972
+40 blocks with two images | 512 | those that gain | 780 | 0 | 512 | 512 | 78 | 78 | 78 | 23102 | 0 | 1824 | 31412
+40 blocks with two images | 512 | all earlier, zeros | 780 | 400 | 512 | 512 | 58 | 58 | 58 | 16945 | 40 | 1273 | 24972
+40 blocks with two images | 512 | those that gain, zeros | 780 | 400 | 512 | 512 | 58 | 58 | 58 | 16945 | 40 | 1273 | 24972
+40 blocks with two images | 512 | CA31R | 10660 | 0 | 512 | 512 | 78 | 78 | 78 | 23102 | 0 | 1824 | 31412
+40 blocks with two images | 512 | CA31R, zeros | 10660 | 400 | 512 | 512 | 58 | 58 | 58 | 16925 | 20 | 1273 | 24972
+40 blocks with two images | 512 | those that gain | 10660 | 0 | 512 | 512 | 78 | 78 | 78 | 23102 | 0 | 1824 | 31412
+40 blocks with two images | 512 | all earlier, zeros | 10660 | 400 | 512 | 512 | 58 | 58 | 58 | 16945 | 40 | 1273 | 24972
+40 blocks with two images | 512 | those that gain, zeros | 10660 | 400 | 512 | 512 | 58 | 58 | 58 | 16945 | 40 | 1273 | 24972
+10 blocks with one bit each | 1023 | CA31R | 45 | 0 | 768 | 2816 | 45 | 45 | 9 | 3415 | 347 | 254 | 3925
+10 blocks with one bit each | 1023 | CA31R, zeros | 45 | 0 | 768 | 2816 | 45 | 45 | 9 | 3415 | 347 | 254 | 3925
+10 blocks with one bit each | 1023 | those that gain | 45 | 0 | 768 | 2816 | 45 | 45 | 9 | 3541 | 473 | 254 | 3925
+10 blocks with one bit each | 1023 | all earlier, zeros | 45 | 0 | 768 | 2816 | 45 | 45 | 9 | 3761 | 693 | 254 | 3925
+10 blocks with one bit each | 1023 | those that gain, zeros | 45 | 0 | 768 | 2816 | 45 | 45 | 9 | 3541 | 473 | 254 | 3925
+10 blocks with one bit each | 1023 | CA31R | 165 | 0 | 896 | 1792 | 165 | 165 | 53 | 52038 | 7666 | 5005 | 38305
+10 blocks with one bit each | 1023 | CA31R, zeros | 165 | 0 | 896 | 1792 | 165 | 165 | 53 | 52038 | 7666 | 5005 | 38305
+10 blocks with one bit each | 1023 | those that gain | 165 | 0 | 896 | 1792 | 165 | 165 | 53 | 55254 | 10288 | 5077 | 38305
+10 blocks with one bit each | 1023 | all earlier, zeros | 165 | 0 | 896 | 1792 | 165 | 165 | 53 | 57394 | 12092 | 5125 | 38305
+10 blocks with one bit each | 1023 | those that gain, zeros | 165 | 0 | 896 | 1792 | 165 | 165 | 53 | 55254 | 10288 | 5077 | 38305
+even sums | 7 | CA31R | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 239 | 9 | 14 | 101
+even sums | 7 | CA31R, zeros | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 239 | 9 | 14 | 101
+even sums | 7 | those that gain | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 245 | 15 | 14 | 101
+even sums | 7 | all earlier, zeros | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 247 | 17 | 14 | 101
+even sums | 7 | those that gain, zeros | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 245 | 15 | 14 | 101
+even sums | 7 | CA31R | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 467 | 24 | 31 | 281
+even sums | 7 | CA31R, zeros | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 467 | 24 | 31 | 281
+even sums | 7 | those that gain | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 549 | 52 | 37 | 281
+even sums | 7 | all earlier, zeros | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 531 | 48 | 35 | 281
+even sums | 7 | those that gain, zeros | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 549 | 52 | 37 | 281
+odd sums | 8 | CA31R | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 239 | 9 | 14 | 101
+odd sums | 8 | CA31R, zeros | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 239 | 9 | 14 | 101
+odd sums | 8 | those that gain | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 245 | 15 | 14 | 101
+odd sums | 8 | all earlier, zeros | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 247 | 17 | 14 | 101
+odd sums | 8 | those that gain, zeros | 6 | 0 | 6 | 10 | 6 | 6 | 3 | 245 | 15 | 14 | 101
+odd sums | 8 | CA31R | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 467 | 24 | 31 | 281
+odd sums | 8 | CA31R, zeros | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 467 | 24 | 31 | 281
+odd sums | 8 | those that gain | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 549 | 52 | 37 | 281
+odd sums | 8 | all earlier, zeros | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 531 | 48 | 35 | 281
+odd sums | 8 | those that gain, zeros | 10 | 0 | 7 | 8 | 10 | 10 | 8 | 549 | 52 | 37 | 281
