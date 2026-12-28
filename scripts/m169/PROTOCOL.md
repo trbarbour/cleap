@@ -42,3 +42,16 @@ New ones:
 
 **The chosen one is recommended in place of `kept` for experiments that need a derivation each time** if K1, Q2, Q3 and Q4 hold for it and it misses none of R4 to R7 that `kept` meets. No command keeps anything through edits, and whether one should isn't
 decided here.
+
+## A second question, written after the first run and before anything was run for it
+
+The first run counted, by `truth.py`, 459,484 moments without a solution, and no way knows more than 264,586 of them. The rest is no matter of edits. Since step M125 the search takes out **all unknowns but the first**, and what is left
+about that one can be `x ≥ 8` and `x ≤ 0`, which step M53 doesn't put together. So Q2 couldn't be met by any fallback. Here **the first unknown is taken out too, as the last one** (`all`). The search, the proofs and the ways are the same.
+
+`fresh`, `shared`, `kept` and `spare` in both orders, in one run with the ways in turn, twice; and what happens at each moment with `all`. The rules are for `kept` with `all` against `kept` as before:
+
+- **S1:** it misses at most half as many contradictions, at each rate. This is Q2 again.
+- **S2:** it takes at most 1.02 of the time at each rate, for `turns`, `seeds`, `edit` and `recast` in each set (40 ratios).
+- **S3:** the 95th percentile against `kept` is at most 1.10 for the same four kinds, where `kept` takes 0.1 ms or more.
+- **S4:** each request about a known contradiction has a derivation, with at most 64 bits.
+- Reported only: what `spare` still adds with `all`, how the ways part.

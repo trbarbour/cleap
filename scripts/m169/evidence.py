@@ -66,10 +66,10 @@ def truths(where: Path) -> dict[tuple[str, str, str], str]:
     return {(name, kind, stream): said for name, kind, stream, said in lines(where / "truth.tsv.xz")}
 
 
-def follow(where: Path, partings: dict[tuple[str, str], Counter[Parting]], moments: dict[tuple[str, str], Counter[Parting]]) -> dict[Where, Counter[str]]:
+def follow(where: Path, partings: dict[tuple[str, str], Counter[Parting]], moments: dict[tuple[str, str], Counter[Parting]], trace: str = "trace.tsv.xz") -> dict[Where, Counter[str]]:
     """What happened at each moment. The ways of a stream and a rate stand one after the other."""
     out: dict[Where, Counter[str]] = {}
-    source = lines(where / "trace.tsv.xz")
+    source = lines(where / trace)
     truth = truths(where)
     for head in source:
         group = [head, *(next(source) for _ in WAYS[1:])]

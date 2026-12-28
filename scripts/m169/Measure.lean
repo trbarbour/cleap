@@ -5,6 +5,7 @@ import Cleap.Bridge.M169Rescue
 
 `m169 FILE LIMIT TIMES` answers each stream of FILE in all ways of `PROTOCOL.md`, and prints a line for each stream and rate. `m169 trace FILE LIMIT` prints what happens at each moment.
 `m169 hold FILE WAY 0|1 COPIES EDITS` keeps the states of all streams after so many edits and prints how much the process grew.
+With `all` before that, step M53 takes out the first unknown too. `m169 orders FILE LIMIT TIMES` compares both orders.
 -/
 
 open Cleap.Bridge.LeastPoint hiding Row
@@ -30,6 +31,8 @@ def readRow (s : String) : Except String Row := do
 structure Stream where
   name : String
   unknowns : Nat
+  /-- The unknowns that step M53 takes out, in this order. -/
+  order : List Nat
   start : List Row
   edits : List (String × { e : Edit // EditWide unknowns e })
   wide : Wide unknowns start
@@ -41,16 +44,17 @@ def readEdit (s : String) : Except String (String × Edit) := do
   | [kind, "put", i, r] => return (kind, .put (← number i) (← readRow r))
   | _ => throw s
 
-def readStream (s : String) : Except String Stream := do
+/-- Steps M125 to M160 take out all unknowns but the first. With `all` that one is taken out too, at the end. -/
+def orderOf (all : Bool) (n : Nat) : List Nat := List.range' 1 (n - 1) ++ if all then [0] else []
+
+def readStream (all : Bool) (s : String) : Except String Stream := do
   let name :: n :: start :: edits := s.splitOn "\t" | throw s
   let n ← number n
   let start ← (start.splitOn ";").mapM readRow
   let edits ← edits.mapM fun e => do
     let (kind, e) ← readEdit e
     if h : EditWide n e then pure (kind, (⟨e, h⟩ : { e : Edit // EditWide n e })) else throw s!"{name}: an edit with a wrong number of unknowns"
-  if h : Wide n start then return ⟨name, n, start, edits, h⟩ else throw s!"{name}: a row with a wrong number of unknowns"
-
-def order (n : Nat) : List Nat := List.range' 1 (n - 1)
+  if h : Wide n start then return ⟨name, n, orderOf all n, start, edits, h⟩ else throw s!"{name}: a row with a wrong number of unknowns"
 
 /-- **A way to go through edits.** The states are its own, but the type of a derivation is the same for all: step M23's check accepts it for the rows of the moment. Each row is about the `n` unknowns. That is
 checked once, when a stream is read. -/
@@ -173,7 +177,7 @@ def go (w : Way) (every j : Nat) : List (String × { e : Edit // EditWide n e })
     go w every j es (i + 1) hw' st (sum + (w.gone st).toNat + replays d)
 
 def whole (w : Way) (every limit j : Nat) (s : Stream) : Nat :=
-  let (st, d) := w.start (asks every j 0) limit s.unknowns (M169Measure.order s.unknowns) s.start s.wide
+  let (st, d) := w.start (asks every j 0) limit s.unknowns s.order s.start s.wide
   go w every j s.edits 1 s.wide st ((w.gone st).toNat + replays d)
 
 @[noinline] def force {α : Type} (f : Unit → α) : IO α := pure (f ())
@@ -190,17 +194,22 @@ def counted {α : Type} (f : Unit → α) : IO Nat := do
 
 def median (xs : List Nat) : Nat := (xs.toArray.qsort (· < ·))[xs.length / 2]?.getD 0
 
-def measure (limit times j : Nat) (s : Stream) : IO Unit := do
+/-- A line for each rate. In each place there is a way, and whether the first unknown is taken out too; `none` leaves the order as it was read. -/
+def measure (cases : Array (Way × Option Bool)) (limit times j : Nat) (s : Stream) : IO Unit := do
+  let ordered (all : Option Bool) : Stream := all.elim s fun all => { s with order := orderOf all s.unknowns }
   for (rate, every) in rates do
-    let mut ts : Array (List Nat) := ways.map fun _ => []
+    let mut ts : Array (List Nat) := cases.map fun _ => []
     for turn in List.range times do
-      for k in List.range ways.size do
-        let at_ := (k + turn) % ways.size
-        if h : at_ < ways.size then
-          let t ← timed fun _ => whole ways[at_] every limit j s
+      for k in List.range cases.size do
+        let at_ := (k + turn) % cases.size
+        if h : at_ < cases.size then
+          let t ← timed fun _ => whole cases[at_].1 every limit j (ordered cases[at_].2)
           ts := ts.modify at_ (t :: ·)
-    let objects ← ways.toList.mapM fun w => counted fun _ => whole w every limit j s
+    let objects ← cases.toList.mapM fun (w, all) => counted fun _ => whole w every limit j (ordered all)
     IO.println ("\t".intercalate ([s.name, rate] ++ ts.toList.map (toString ∘ median) ++ objects.map toString))
+
+/-- Both orders in one run: the ways that `orders` compares. -/
+def both : Array (Way × Option Bool) := [false, true].toArray.flatMap fun all => (ways.filter fun w => ["fresh", "shared", "kept", "spare"].contains w.name).map (·, some all)
 
 /-! ## What happens -/
 
@@ -244,7 +253,7 @@ def trace (limit j : Nat) (s : Stream) : IO Unit := do
           let ran := w.runs e.1 hw hw' st
           let (st, d) := w.turn (asks every j i) e.1 hw hw' st
           loop es (i + 1) hw' st ((← one ran (asks every j i) st d) :: out)
-      let (st, d) := w.start (asks every j 0) limit s.unknowns (M169Measure.order s.unknowns) s.start s.wide
+      let (st, d) := w.start (asks every j 0) limit s.unknowns s.order s.start s.wide
       let out ← loop s.edits 1 s.wide st [← one "r" (asks every j 0) st d]
       IO.println ("\t".intercalate [s.name, rate, w.name, " ".intercalate out, " ".intercalate (s.edits.map (·.1))])
 
@@ -274,7 +283,7 @@ def hold (streams : Array Stream) (way : String) (asked : Bool) (copies edits : 
   let mut gone := 0
   for _ in List.range copies do
     for s in streams do
-      let h ← force fun _ => after w asked (s.edits.take edits) s.wide (w.start asked 200 s.unknowns (M169Measure.order s.unknowns) s.start s.wide).1
+      let h ← force fun _ => after w asked (s.edits.take edits) s.wide (w.start asked 200 s.unknowns s.order s.start s.wide).1
       if w.gone h.st then
         gone := gone + 1
         if way != "nothing" then held := held.push h
@@ -282,13 +291,17 @@ def hold (streams : Array Stream) (way : String) (asked : Bool) (copies edits : 
   IO.println s!"{way}\t{if asked then 1 else 0}\t{edits}\t{gone}\t{after - before}\t{held.size}"
 
 def main (args : List String) : IO Unit := do
-  let streams := fun (file : String) => do (← IO.FS.lines file).mapM fun t => IO.ofExcept (readStream t)
+  let (all, args) := match args with
+    | "all" :: rest => (true, rest)
+    | _ => (false, args)
+  let streams := fun (file : String) => do (← IO.FS.lines file).mapM fun t => IO.ofExcept (readStream all t)
   let numeral := fun (s : String) => IO.ofExcept (number s)
   match args with
   | ["trace", file, limit] => for (s, j) in (← streams file).zipIdx do trace (← numeral limit) j s
   | ["hold", file, way, asked, copies, edits] => hold (← streams file) way (asked == "1") (← numeral copies) (← numeral edits)
-  | [file, limit, times] => for (s, j) in (← streams file).zipIdx do measure (← numeral limit) (← numeral times) j s
-  | _ => throw (.userError "m169 FILE LIMIT TIMES | m169 trace FILE LIMIT | m169 hold FILE WAY 0|1 COPIES EDITS")
+  | ["orders", file, limit, times] => for (s, j) in (← streams file).zipIdx do measure both (← numeral limit) (← numeral times) j s
+  | [file, limit, times] => for (s, j) in (← streams file).zipIdx do measure (ways.map (·, none)) (← numeral limit) (← numeral times) j s
+  | _ => throw (.userError "m169 [all] FILE LIMIT TIMES | m169 orders FILE LIMIT TIMES | m169 trace FILE LIMIT | m169 hold FILE WAY 0|1 COPIES EDITS")
 
 end M169Measure
 
