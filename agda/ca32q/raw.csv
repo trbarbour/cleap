@@ -1,0 +1,624 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,startup,,0.00384,0.00324,0.077
+1,"computed, up to 120, cut",at once,0.15772,0.15753,596.164
+1,"computed, up to 120, cut",2 probes with a list,0.15399,0.15365,594.657
+1,"computed, up to 120, cut",2 probes,0.14852,0.14843,595.455
+1,"computed, up to 120, cut",128 probes,0.14922,0.14887,595.455
+1,"computed, up to 120, cut","credit 1,000",0.16136,0.16118,596.231
+1,"computed, up to 120, cut","credit 20,000",0.16344,0.16289,597.168
+1,"computed, up to 120, cut","credit 200,000",0.15264,0.15251,595.456
+1,"computed, up to 120, cut",ordinary,0.02170,0.02109,62.762
+1,"the same, a guide that misses",at once,0.48153,0.48165,627.166
+1,"the same, a guide that misses",2 probes with a list,0.47148,0.47114,625.730
+1,"the same, a guide that misses",2 probes,0.46274,0.46263,626.497
+1,"the same, a guide that misses",128 probes,0.46186,0.46209,626.497
+1,"the same, a guide that misses","credit 1,000",0.47210,0.47215,627.273
+1,"the same, a guide that misses","credit 20,000",0.47583,0.47546,628.209
+1,"the same, a guide that misses","credit 200,000",0.46610,0.46635,626.498
+1,"the same, a guide that misses",ordinary,0.34097,0.34106,93.792
+1,"dependent, long, cut",at once,0.24095,0.24059,24.152
+1,"dependent, long, cut",2 probes with a list,0.03044,0.02985,14.522
+1,"dependent, long, cut",2 probes,0.01010,0.00993,16.958
+1,"dependent, long, cut",128 probes,0.01183,0.01153,16.959
+1,"dependent, long, cut","credit 1,000",0.23798,0.23780,24.223
+1,"dependent, long, cut","credit 20,000",0.23498,0.23485,25.149
+1,"dependent, long, cut","credit 200,000",0.01040,0.01030,16.959
+1,"dependent, long, cut",ordinary,0.25705,0.25660,314.523
+1,"dependent, up to 2, no path, cut",at once,0.01791,0.01716,6.531
+1,"dependent, up to 2, no path, cut",2 probes with a list,0.02206,0.02186,7.762
+1,"dependent, up to 2, no path, cut",2 probes,0.01752,0.01737,8.400
+1,"dependent, up to 2, no path, cut",128 probes,0.02532,0.02492,29.796
+1,"dependent, up to 2, no path, cut","credit 1,000",0.02065,0.01998,6.593
+1,"dependent, up to 2, no path, cut","credit 20,000",0.01748,0.01704,7.530
+1,"dependent, up to 2, no path, cut","credit 200,000",0.02053,0.02014,17.143
+1,"dependent, up to 2, no path, cut",ordinary,0.02200,0.02149,42.354
+1,"dependent, no answers, ends",at once,0.01846,0.01794,16.399
+1,"dependent, no answers, ends",2 probes with a list,0.01578,0.01550,16.761
+1,"dependent, no answers, ends",2 probes,0.01470,0.01448,16.721
+1,"dependent, no answers, ends",128 probes,0.01599,0.01552,23.551
+1,"dependent, no answers, ends","credit 1,000",0.01486,0.01461,16.459
+1,"dependent, no answers, ends","credit 20,000",0.01442,0.01412,17.669
+1,"dependent, no answers, ends","credit 200,000",0.02170,0.02134,33.508
+1,"dependent, no answers, ends",ordinary,0.02700,0.02663,101.238
+1,"dependent, no answers, cut",at once,0.00669,0.00611,4.669
+1,"dependent, no answers, cut",2 probes with a list,0.00607,0.00589,5.031
+1,"dependent, no answers, cut",2 probes,0.00600,0.00570,4.991
+1,"dependent, no answers, cut",128 probes,0.00784,0.00766,11.821
+1,"dependent, no answers, cut","credit 1,000",0.00612,0.00567,4.729
+1,"dependent, no answers, cut","credit 20,000",0.00667,0.00635,5.938
+1,"dependent, no answers, cut","credit 200,000",0.01189,0.01170,21.780
+1,"dependent, no answers, cut",ordinary,0.00794,0.00764,28.123
+1,"dependent, 62 answers, cut",at once,0.05912,0.05864,235.062
+1,"dependent, 62 answers, cut",2 probes with a list,0.05966,0.05935,235.424
+1,"dependent, 62 answers, cut",2 probes,0.05969,0.05933,235.384
+1,"dependent, 62 answers, cut",128 probes,0.06243,0.06203,242.193
+1,"dependent, 62 answers, cut","credit 1,000",0.05986,0.05945,235.122
+1,"dependent, 62 answers, cut","credit 20,000",0.06082,0.06055,236.332
+1,"dependent, 62 answers, cut","credit 200,000",0.06598,0.06555,252.145
+1,"dependent, 62 answers, cut",ordinary,0.02593,0.02535,95.346
+1,"both-after, ends",at once,0.00623,0.00629,0.986
+1,"both-after, ends",2 probes with a list,0.00434,0.00390,1.366
+1,"both-after, ends",2 probes,0.00392,0.00379,1.501
+1,"both-after, ends",128 probes,0.00446,0.00399,1.817
+1,"both-after, ends","credit 1,000",0.00407,0.00362,1.051
+1,"both-after, ends","credit 20,000",0.00384,0.00366,1.817
+1,"both-after, ends","credit 200,000",0.00371,0.00364,1.818
+1,"both-after, ends",ordinary,0.00306,0.00286,0.169
+1,"both-after, cut",at once,0.00381,0.00339,0.963
+1,"both-after, cut",2 probes with a list,0.00381,0.00341,1.342
+1,"both-after, cut",2 probes,0.00377,0.00343,1.477
+1,"both-after, cut",128 probes,0.00359,0.00347,1.793
+1,"both-after, cut","credit 1,000",0.00380,0.00323,1.027
+1,"both-after, cut","credit 20,000",0.00434,0.00367,1.794
+1,"both-after, cut","credit 200,000",0.00381,0.00361,1.794
+1,"both-after, cut",ordinary,0.00386,0.00346,0.156
+1,"two-hidden, cut",at once,0.00662,0.00586,3.156
+1,"two-hidden, cut",2 probes with a list,0.00606,0.00579,3.354
+1,"two-hidden, cut",2 probes,0.00600,0.00578,3.421
+1,"two-hidden, cut",128 probes,0.00424,0.00384,1.979
+1,"two-hidden, cut","credit 1,000",0.00594,0.00579,3.222
+1,"two-hidden, cut","credit 20,000",0.00372,0.00354,1.979
+1,"two-hidden, cut","credit 200,000",0.00424,0.00368,1.979
+1,"two-hidden, cut",ordinary,0.00545,0.00519,2.315
+1,"two-hidden, long, cut",at once,0.13200,0.13200,56.393
+1,"two-hidden, long, cut",2 probes with a list,0.13841,0.13785,57.782
+1,"two-hidden, long, cut",2 probes,0.13558,0.13498,58.558
+1,"two-hidden, long, cut",128 probes,0.01046,0.00990,14.303
+1,"two-hidden, long, cut","credit 1,000",0.13379,0.13343,56.474
+1,"two-hidden, long, cut","credit 20,000",0.13372,0.13335,57.408
+1,"two-hidden, long, cut","credit 200,000",0.01029,0.00966,14.303
+1,"two-hidden, long, cut",ordinary,0.12846,0.12833,50.410
+2,"two-hidden, long, cut",ordinary,0.12879,0.12844,50.410
+2,"two-hidden, long, cut","credit 200,000",0.01054,0.00994,14.303
+2,"two-hidden, long, cut","credit 20,000",0.13564,0.13538,57.408
+2,"two-hidden, long, cut","credit 1,000",0.13404,0.13363,56.474
+2,"two-hidden, long, cut",128 probes,0.00951,0.00915,14.303
+2,"two-hidden, long, cut",2 probes,0.13684,0.13696,58.558
+2,"two-hidden, long, cut",2 probes with a list,0.13850,0.13844,57.782
+2,"two-hidden, long, cut",at once,0.13893,0.13890,56.393
+2,"two-hidden, cut",ordinary,0.00621,0.00611,2.315
+2,"two-hidden, cut","credit 200,000",0.00452,0.00419,1.979
+2,"two-hidden, cut","credit 20,000",0.00437,0.00402,1.979
+2,"two-hidden, cut","credit 1,000",0.00674,0.00619,3.222
+2,"two-hidden, cut",128 probes,0.00487,0.00450,1.979
+2,"two-hidden, cut",2 probes,0.00611,0.00607,3.421
+2,"two-hidden, cut",2 probes with a list,0.00682,0.00629,3.354
+2,"two-hidden, cut",at once,0.00665,0.00611,3.156
+2,"both-after, cut",ordinary,0.00322,0.00304,0.156
+2,"both-after, cut","credit 200,000",0.00381,0.00370,1.794
+2,"both-after, cut","credit 20,000",0.00381,0.00369,1.794
+2,"both-after, cut","credit 1,000",0.00378,0.00334,1.027
+2,"both-after, cut",128 probes,0.00448,0.00393,1.793
+2,"both-after, cut",2 probes,0.00378,0.00357,1.477
+2,"both-after, cut",2 probes with a list,0.00397,0.00350,1.342
+2,"both-after, cut",at once,0.00372,0.00311,0.963
+2,"both-after, ends",ordinary,0.00328,0.00291,0.169
+2,"both-after, ends","credit 200,000",0.00437,0.00383,1.818
+2,"both-after, ends","credit 20,000",0.00445,0.00385,1.817
+2,"both-after, ends","credit 1,000",0.00387,0.00345,1.051
+2,"both-after, ends",128 probes,0.00433,0.00374,1.817
+2,"both-after, ends",2 probes,0.00380,0.00380,1.501
+2,"both-after, ends",2 probes with a list,0.00432,0.00377,1.366
+2,"both-after, ends",at once,0.00383,0.00338,0.986
+2,"dependent, 62 answers, cut",ordinary,0.02435,0.02413,95.346
+2,"dependent, 62 answers, cut","credit 200,000",0.06512,0.06485,252.145
+2,"dependent, 62 answers, cut","credit 20,000",0.05994,0.05995,236.332
+2,"dependent, 62 answers, cut","credit 1,000",0.05960,0.05908,235.122
+2,"dependent, 62 answers, cut",128 probes,0.06367,0.06331,242.193
+2,"dependent, 62 answers, cut",2 probes,0.05973,0.05920,235.384
+2,"dependent, 62 answers, cut",2 probes with a list,0.05831,0.05815,235.424
+2,"dependent, 62 answers, cut",at once,0.06090,0.06057,235.062
+2,"dependent, no answers, cut",ordinary,0.00858,0.00836,28.123
+2,"dependent, no answers, cut","credit 200,000",0.01373,0.01320,21.780
+2,"dependent, no answers, cut","credit 20,000",0.00668,0.00638,5.938
+2,"dependent, no answers, cut","credit 1,000",0.00661,0.00617,4.729
+2,"dependent, no answers, cut",128 probes,0.00846,0.00800,11.821
+2,"dependent, no answers, cut",2 probes,0.00665,0.00615,4.991
+2,"dependent, no answers, cut",2 probes with a list,0.00659,0.00616,5.031
+2,"dependent, no answers, cut",at once,0.00608,0.00562,4.669
+2,"dependent, no answers, ends",ordinary,0.02648,0.02603,101.238
+2,"dependent, no answers, ends","credit 200,000",0.02146,0.02091,33.508
+2,"dependent, no answers, ends","credit 20,000",0.01483,0.01438,17.669
+2,"dependent, no answers, ends","credit 1,000",0.01423,0.01380,16.459
+2,"dependent, no answers, ends",128 probes,0.01709,0.01688,23.551
+2,"dependent, no answers, ends",2 probes,0.01518,0.01452,16.721
+2,"dependent, no answers, ends",2 probes with a list,0.01411,0.01404,16.761
+2,"dependent, no answers, ends",at once,0.01531,0.01483,16.399
+2,"dependent, up to 2, no path, cut",ordinary,0.02280,0.02269,42.354
+2,"dependent, up to 2, no path, cut","credit 200,000",0.02109,0.02067,17.143
+2,"dependent, up to 2, no path, cut","credit 20,000",0.01782,0.01746,7.530
+2,"dependent, up to 2, no path, cut","credit 1,000",0.01755,0.01732,6.593
+2,"dependent, up to 2, no path, cut",128 probes,0.02606,0.02588,29.796
+2,"dependent, up to 2, no path, cut",2 probes,0.01815,0.01766,8.400
+2,"dependent, up to 2, no path, cut",2 probes with a list,0.01995,0.01951,7.762
+2,"dependent, up to 2, no path, cut",at once,0.01839,0.01789,6.531
+2,"dependent, long, cut",ordinary,0.25683,0.25680,314.523
+2,"dependent, long, cut","credit 200,000",0.01229,0.01222,16.959
+2,"dependent, long, cut","credit 20,000",0.23208,0.23219,25.149
+2,"dependent, long, cut","credit 1,000",0.23312,0.23318,24.223
+2,"dependent, long, cut",128 probes,0.01285,0.01241,16.959
+2,"dependent, long, cut",2 probes,0.01270,0.01230,16.958
+2,"dependent, long, cut",2 probes with a list,0.03049,0.02997,14.522
+2,"dependent, long, cut",at once,0.23301,0.23254,24.152
+2,"the same, a guide that misses",ordinary,0.33723,0.33689,93.792
+2,"the same, a guide that misses","credit 200,000",0.46111,0.46114,626.498
+2,"the same, a guide that misses","credit 20,000",0.47155,0.47120,628.209
+2,"the same, a guide that misses","credit 1,000",0.46750,0.46768,627.273
+2,"the same, a guide that misses",128 probes,0.45259,0.45279,626.497
+2,"the same, a guide that misses",2 probes,0.45589,0.45538,626.497
+2,"the same, a guide that misses",2 probes with a list,0.45782,0.45794,625.730
+2,"the same, a guide that misses",at once,0.51443,0.51444,627.166
+2,"computed, up to 120, cut",ordinary,0.02148,0.02091,62.762
+2,"computed, up to 120, cut","credit 200,000",0.14627,0.14574,595.456
+2,"computed, up to 120, cut","credit 20,000",0.16887,0.16884,597.168
+2,"computed, up to 120, cut","credit 1,000",0.15803,0.15764,596.231
+2,"computed, up to 120, cut",128 probes,0.14881,0.14888,595.455
+2,"computed, up to 120, cut",2 probes,0.15700,0.15693,595.455
+2,"computed, up to 120, cut",2 probes with a list,0.15160,0.15106,594.657
+2,"computed, up to 120, cut",at once,0.15999,0.15984,596.164
+2,startup,,0.00324,0.00302,0.077
+3,startup,,0.00330,0.00284,0.077
+3,"computed, up to 120, cut",at once,0.16137,0.16108,596.164
+3,"computed, up to 120, cut",2 probes with a list,0.15414,0.15418,594.657
+3,"computed, up to 120, cut",2 probes,0.15326,0.15295,595.455
+3,"computed, up to 120, cut",128 probes,0.14921,0.14903,595.455
+3,"computed, up to 120, cut","credit 1,000",0.16176,0.16142,596.231
+3,"computed, up to 120, cut","credit 20,000",0.16391,0.16394,597.168
+3,"computed, up to 120, cut","credit 200,000",0.14549,0.14560,595.456
+3,"computed, up to 120, cut",ordinary,0.02175,0.02158,62.762
+3,"the same, a guide that misses",at once,0.47693,0.47672,627.166
+3,"the same, a guide that misses",2 probes with a list,0.46690,0.46716,625.730
+3,"the same, a guide that misses",2 probes,0.48262,0.48261,626.497
+3,"the same, a guide that misses",128 probes,0.45500,0.45469,626.497
+3,"the same, a guide that misses","credit 1,000",0.46556,0.46579,627.273
+3,"the same, a guide that misses","credit 20,000",0.48007,0.47973,628.209
+3,"the same, a guide that misses","credit 200,000",0.47247,0.47277,626.498
+3,"the same, a guide that misses",ordinary,0.33957,0.33941,93.792
+3,"dependent, long, cut",at once,0.23763,0.23765,24.152
+3,"dependent, long, cut",2 probes with a list,0.02992,0.02973,14.522
+3,"dependent, long, cut",2 probes,0.01190,0.01162,16.958
+3,"dependent, long, cut",128 probes,0.01006,0.00994,16.959
+3,"dependent, long, cut","credit 1,000",0.23067,0.23034,24.223
+3,"dependent, long, cut","credit 20,000",0.23575,0.23547,25.149
+3,"dependent, long, cut","credit 200,000",0.01203,0.01182,16.959
+3,"dependent, long, cut",ordinary,0.25638,0.25598,314.523
+3,"dependent, up to 2, no path, cut",at once,0.01730,0.01667,6.531
+3,"dependent, up to 2, no path, cut",2 probes with a list,0.01931,0.01921,7.762
+3,"dependent, up to 2, no path, cut",2 probes,0.01786,0.01758,8.400
+3,"dependent, up to 2, no path, cut",128 probes,0.02454,0.02452,29.796
+3,"dependent, up to 2, no path, cut","credit 1,000",0.01732,0.01694,6.593
+3,"dependent, up to 2, no path, cut","credit 20,000",0.01754,0.01736,7.530
+3,"dependent, up to 2, no path, cut","credit 200,000",0.02048,0.02041,17.143
+3,"dependent, up to 2, no path, cut",ordinary,0.02227,0.02204,42.354
+3,"dependent, no answers, ends",at once,0.01458,0.01443,16.399
+3,"dependent, no answers, ends",2 probes with a list,0.01528,0.01514,16.761
+3,"dependent, no answers, ends",2 probes,0.01463,0.01411,16.721
+3,"dependent, no answers, ends",128 probes,0.01582,0.01559,23.551
+3,"dependent, no answers, ends","credit 1,000",0.01528,0.01470,16.459
+3,"dependent, no answers, ends","credit 20,000",0.01461,0.01423,17.669
+3,"dependent, no answers, ends","credit 200,000",0.02104,0.02079,33.508
+3,"dependent, no answers, ends",ordinary,0.02680,0.02664,101.238
+3,"dependent, no answers, cut",at once,0.00606,0.00566,4.669
+3,"dependent, no answers, cut",2 probes with a list,0.00661,0.00624,5.031
+3,"dependent, no answers, cut",2 probes,0.00660,0.00604,4.991
+3,"dependent, no answers, cut",128 probes,0.00780,0.00737,11.821
+3,"dependent, no answers, cut","credit 1,000",0.00613,0.00592,4.729
+3,"dependent, no answers, cut","credit 20,000",0.00717,0.00658,5.938
+3,"dependent, no answers, cut","credit 200,000",0.01348,0.01288,21.780
+3,"dependent, no answers, cut",ordinary,0.00772,0.00758,28.123
+3,"dependent, 62 answers, cut",at once,0.05909,0.05861,235.062
+3,"dependent, 62 answers, cut",2 probes with a list,0.05895,0.05841,235.424
+3,"dependent, 62 answers, cut",2 probes,0.05859,0.05807,235.384
+3,"dependent, 62 answers, cut",128 probes,0.06155,0.06134,242.193
+3,"dependent, 62 answers, cut","credit 1,000",0.05971,0.05931,235.122
+3,"dependent, 62 answers, cut","credit 20,000",0.05980,0.05945,236.332
+3,"dependent, 62 answers, cut","credit 200,000",0.06517,0.06507,252.145
+3,"dependent, 62 answers, cut",ordinary,0.02559,0.02504,95.346
+3,"both-after, ends",at once,0.00433,0.00378,0.986
+3,"both-after, ends",2 probes with a list,0.00427,0.00391,1.366
+3,"both-after, ends",2 probes,0.00434,0.00374,1.501
+3,"both-after, ends",128 probes,0.00377,0.00380,1.817
+3,"both-after, ends","credit 1,000",0.00375,0.00343,1.051
+3,"both-after, ends","credit 20,000",0.00367,0.00349,1.817
+3,"both-after, ends","credit 200,000",0.00429,0.00373,1.818
+3,"both-after, ends",ordinary,0.00310,0.00276,0.169
+3,"both-after, cut",at once,0.00370,0.00311,0.963
+3,"both-after, cut",2 probes with a list,0.00369,0.00327,1.342
+3,"both-after, cut",2 probes,0.00372,0.00334,1.477
+3,"both-after, cut",128 probes,0.00379,0.00330,1.793
+3,"both-after, cut","credit 1,000",0.00323,0.00317,1.027
+3,"both-after, cut","credit 20,000",0.00367,0.00324,1.794
+3,"both-after, cut","credit 200,000",0.00371,0.00350,1.794
+3,"both-after, cut",ordinary,0.00319,0.00264,0.156
+3,"two-hidden, cut",at once,0.00610,0.00560,3.156
+3,"two-hidden, cut",2 probes with a list,0.00607,0.00558,3.354
+3,"two-hidden, cut",2 probes,0.00672,0.00615,3.421
+3,"two-hidden, cut",128 probes,0.00366,0.00361,1.979
+3,"two-hidden, cut","credit 1,000",0.00595,0.00560,3.222
+3,"two-hidden, cut","credit 20,000",0.00368,0.00354,1.979
+3,"two-hidden, cut","credit 200,000",0.00426,0.00372,1.979
+3,"two-hidden, cut",ordinary,0.00537,0.00501,2.315
+3,"two-hidden, long, cut",at once,0.13255,0.13235,56.393
+3,"two-hidden, long, cut",2 probes with a list,0.13555,0.13532,57.782
+3,"two-hidden, long, cut",2 probes,0.13307,0.13284,58.558
+3,"two-hidden, long, cut",128 probes,0.00953,0.00936,14.303
+3,"two-hidden, long, cut","credit 1,000",0.13112,0.13109,56.474
+3,"two-hidden, long, cut","credit 20,000",0.13231,0.13191,57.408
+3,"two-hidden, long, cut","credit 200,000",0.00892,0.00844,14.303
+3,"two-hidden, long, cut",ordinary,0.12514,0.12514,50.410
+4,"two-hidden, long, cut",ordinary,0.12711,0.12681,50.410
+4,"two-hidden, long, cut","credit 200,000",0.00963,0.00934,14.303
+4,"two-hidden, long, cut","credit 20,000",0.13182,0.13182,57.408
+4,"two-hidden, long, cut","credit 1,000",0.13259,0.13242,56.474
+4,"two-hidden, long, cut",128 probes,0.00990,0.00967,14.303
+4,"two-hidden, long, cut",2 probes,0.13483,0.13475,58.558
+4,"two-hidden, long, cut",2 probes with a list,0.13396,0.13369,57.782
+4,"two-hidden, long, cut",at once,0.13202,0.13168,56.393
+4,"two-hidden, cut",ordinary,0.00548,0.00528,2.315
+4,"two-hidden, cut","credit 200,000",0.00420,0.00372,1.979
+4,"two-hidden, cut","credit 20,000",0.00428,0.00388,1.979
+4,"two-hidden, cut","credit 1,000",0.00596,0.00585,3.222
+4,"two-hidden, cut",128 probes,0.00365,0.00358,1.979
+4,"two-hidden, cut",2 probes,0.00607,0.00562,3.421
+4,"two-hidden, cut",2 probes with a list,0.00611,0.00575,3.354
+4,"two-hidden, cut",at once,0.00624,0.00574,3.156
+4,"both-after, cut",ordinary,0.00329,0.00276,0.156
+4,"both-after, cut","credit 200,000",0.00368,0.00343,1.794
+4,"both-after, cut","credit 20,000",0.00373,0.00349,1.794
+4,"both-after, cut","credit 1,000",0.00311,0.00307,1.027
+4,"both-after, cut",128 probes,0.00365,0.00355,1.793
+4,"both-after, cut",2 probes,0.00365,0.00321,1.477
+4,"both-after, cut",2 probes with a list,0.00380,0.00356,1.342
+4,"both-after, cut",at once,0.00323,0.00304,0.963
+4,"both-after, ends",ordinary,0.00316,0.00271,0.169
+4,"both-after, ends","credit 200,000",0.00366,0.00343,1.818
+4,"both-after, ends","credit 20,000",0.00365,0.00359,1.817
+4,"both-after, ends","credit 1,000",0.00368,0.00331,1.051
+4,"both-after, ends",128 probes,0.00373,0.00349,1.817
+4,"both-after, ends",2 probes,0.00367,0.00321,1.501
+4,"both-after, ends",2 probes with a list,0.00364,0.00345,1.366
+4,"both-after, ends",at once,0.00378,0.00345,0.986
+4,"dependent, 62 answers, cut",ordinary,0.02461,0.02449,95.346
+4,"dependent, 62 answers, cut","credit 200,000",0.06581,0.06546,252.145
+4,"dependent, 62 answers, cut","credit 20,000",0.05902,0.05884,236.332
+4,"dependent, 62 answers, cut","credit 1,000",0.05923,0.05907,235.122
+4,"dependent, 62 answers, cut",128 probes,0.06223,0.06151,242.193
+4,"dependent, 62 answers, cut",2 probes,0.05987,0.05964,235.384
+4,"dependent, 62 answers, cut",2 probes with a list,0.05987,0.05973,235.424
+4,"dependent, 62 answers, cut",at once,0.05905,0.05862,235.062
+4,"dependent, no answers, cut",ordinary,0.00861,0.00838,28.123
+4,"dependent, no answers, cut","credit 200,000",0.01298,0.01291,21.780
+4,"dependent, no answers, cut","credit 20,000",0.00671,0.00643,5.938
+4,"dependent, no answers, cut","credit 1,000",0.00656,0.00627,4.729
+4,"dependent, no answers, cut",128 probes,0.00785,0.00772,11.821
+4,"dependent, no answers, cut",2 probes,0.00660,0.00599,4.991
+4,"dependent, no answers, cut",2 probes with a list,0.00609,0.00575,5.031
+4,"dependent, no answers, cut",at once,0.00592,0.00566,4.669
+4,"dependent, no answers, ends",ordinary,0.02691,0.02681,101.238
+4,"dependent, no answers, ends","credit 200,000",0.02081,0.02055,33.508
+4,"dependent, no answers, ends","credit 20,000",0.01485,0.01462,17.669
+4,"dependent, no answers, ends","credit 1,000",0.01434,0.01423,16.459
+4,"dependent, no answers, ends",128 probes,0.01589,0.01579,23.551
+4,"dependent, no answers, ends",2 probes,0.01500,0.01481,16.721
+4,"dependent, no answers, ends",2 probes with a list,0.01459,0.01410,16.761
+4,"dependent, no answers, ends",at once,0.01472,0.01438,16.399
+4,"dependent, up to 2, no path, cut",ordinary,0.02156,0.02128,42.354
+4,"dependent, up to 2, no path, cut","credit 200,000",0.02021,0.01976,17.143
+4,"dependent, up to 2, no path, cut","credit 20,000",0.01823,0.01761,7.530
+4,"dependent, up to 2, no path, cut","credit 1,000",0.01655,0.01650,6.593
+4,"dependent, up to 2, no path, cut",128 probes,0.02460,0.02417,29.796
+4,"dependent, up to 2, no path, cut",2 probes,0.01750,0.01719,8.400
+4,"dependent, up to 2, no path, cut",2 probes with a list,0.01900,0.01856,7.762
+4,"dependent, up to 2, no path, cut",at once,0.01682,0.01671,6.531
+4,"dependent, long, cut",ordinary,0.25337,0.25328,314.523
+4,"dependent, long, cut","credit 200,000",0.01188,0.01159,16.959
+4,"dependent, long, cut","credit 20,000",0.23326,0.23313,25.149
+4,"dependent, long, cut","credit 1,000",0.24072,0.24035,24.223
+4,"dependent, long, cut",128 probes,0.01136,0.01114,16.959
+4,"dependent, long, cut",2 probes,0.01177,0.01154,16.958
+4,"dependent, long, cut",2 probes with a list,0.03008,0.02994,14.522
+4,"dependent, long, cut",at once,0.23437,0.23449,24.152
+4,"the same, a guide that misses",ordinary,0.34068,0.34047,93.792
+4,"the same, a guide that misses","credit 200,000",0.46507,0.46447,626.498
+4,"the same, a guide that misses","credit 20,000",0.47757,0.47734,628.209
+4,"the same, a guide that misses","credit 1,000",0.47664,0.47655,627.273
+4,"the same, a guide that misses",128 probes,0.47162,0.47119,626.497
+4,"the same, a guide that misses",2 probes,0.47067,0.47081,626.497
+4,"the same, a guide that misses",2 probes with a list,0.46708,0.46671,625.730
+4,"the same, a guide that misses",at once,0.47568,0.47559,627.166
+4,"computed, up to 120, cut",ordinary,0.02125,0.02111,62.762
+4,"computed, up to 120, cut","credit 200,000",0.14903,0.14877,595.456
+4,"computed, up to 120, cut","credit 20,000",0.15995,0.15953,597.168
+4,"computed, up to 120, cut","credit 1,000",0.15978,0.15932,596.231
+4,"computed, up to 120, cut",128 probes,0.14908,0.14863,595.455
+4,"computed, up to 120, cut",2 probes,0.14615,0.14585,595.455
+4,"computed, up to 120, cut",2 probes with a list,0.15580,0.15574,594.657
+4,"computed, up to 120, cut",at once,0.16921,0.16869,596.164
+4,startup,,0.00330,0.00315,0.077
+5,startup,,0.00317,0.00278,0.077
+5,"computed, up to 120, cut",at once,0.16221,0.16202,596.164
+5,"computed, up to 120, cut",2 probes with a list,0.15286,0.15268,594.657
+5,"computed, up to 120, cut",2 probes,0.15024,0.15030,595.455
+5,"computed, up to 120, cut",128 probes,0.22701,0.22641,595.455
+5,"computed, up to 120, cut","credit 1,000",0.23016,0.22998,596.231
+5,"computed, up to 120, cut","credit 20,000",0.16746,0.16736,597.168
+5,"computed, up to 120, cut","credit 200,000",0.15459,0.15454,595.456
+5,"computed, up to 120, cut",ordinary,0.02160,0.02129,62.762
+5,"the same, a guide that misses",at once,0.47603,0.47584,627.166
+5,"the same, a guide that misses",2 probes with a list,0.46521,0.46529,625.730
+5,"the same, a guide that misses",2 probes,0.46846,0.46867,626.497
+5,"the same, a guide that misses",128 probes,0.46095,0.46088,626.497
+5,"the same, a guide that misses","credit 1,000",0.47660,0.47674,627.273
+5,"the same, a guide that misses","credit 20,000",0.47542,0.47537,628.209
+5,"the same, a guide that misses","credit 200,000",0.47184,0.47168,626.498
+5,"the same, a guide that misses",ordinary,0.34425,0.34414,93.792
+5,"dependent, long, cut",at once,0.23824,0.23786,24.152
+5,"dependent, long, cut",2 probes with a list,0.03165,0.03155,14.522
+5,"dependent, long, cut",2 probes,0.01227,0.01169,16.958
+5,"dependent, long, cut",128 probes,0.01260,0.01202,16.959
+5,"dependent, long, cut","credit 1,000",0.24082,0.24064,24.223
+5,"dependent, long, cut","credit 20,000",0.24086,0.23870,25.149
+5,"dependent, long, cut","credit 200,000",0.01260,0.01205,16.959
+5,"dependent, long, cut",ordinary,0.25498,0.25487,314.523
+5,"dependent, up to 2, no path, cut",at once,0.01757,0.01717,6.531
+5,"dependent, up to 2, no path, cut",2 probes with a list,0.01990,0.01930,7.762
+5,"dependent, up to 2, no path, cut",2 probes,0.01766,0.01758,8.400
+5,"dependent, up to 2, no path, cut",128 probes,0.02529,0.02506,29.796
+5,"dependent, up to 2, no path, cut","credit 1,000",0.01699,0.01680,6.593
+5,"dependent, up to 2, no path, cut","credit 20,000",0.01750,0.01722,7.530
+5,"dependent, up to 2, no path, cut","credit 200,000",0.02078,0.02061,17.143
+5,"dependent, up to 2, no path, cut",ordinary,0.02190,0.02133,42.354
+5,"dependent, no answers, ends",at once,0.01582,0.01562,16.399
+5,"dependent, no answers, ends",2 probes with a list,0.01582,0.01544,16.761
+5,"dependent, no answers, ends",2 probes,0.01535,0.01487,16.721
+5,"dependent, no answers, ends",128 probes,0.01734,0.01705,23.551
+5,"dependent, no answers, ends","credit 1,000",0.01534,0.01513,16.459
+5,"dependent, no answers, ends","credit 20,000",0.01569,0.01501,17.669
+5,"dependent, no answers, ends","credit 200,000",0.02210,0.02194,33.508
+5,"dependent, no answers, ends",ordinary,0.02722,0.02704,101.238
+5,"dependent, no answers, cut",at once,0.00679,0.00636,4.669
+5,"dependent, no answers, cut",2 probes with a list,0.00681,0.00646,5.031
+5,"dependent, no answers, cut",2 probes,0.00680,0.00664,4.991
+5,"dependent, no answers, cut",128 probes,0.00869,0.00837,11.821
+5,"dependent, no answers, cut","credit 1,000",0.00692,0.00639,4.729
+5,"dependent, no answers, cut","credit 20,000",0.00670,0.00619,5.938
+5,"dependent, no answers, cut","credit 200,000",0.01324,0.01275,21.780
+5,"dependent, no answers, cut",ordinary,0.00810,0.00778,28.123
+5,"dependent, 62 answers, cut",at once,0.06061,0.06028,235.062
+5,"dependent, 62 answers, cut",2 probes with a list,0.06064,0.06043,235.424
+5,"dependent, 62 answers, cut",2 probes,0.05978,0.05947,235.384
+5,"dependent, 62 answers, cut",128 probes,0.06289,0.06227,242.193
+5,"dependent, 62 answers, cut","credit 1,000",0.07096,0.07050,235.122
+5,"dependent, 62 answers, cut","credit 20,000",0.06147,0.06133,236.332
+5,"dependent, 62 answers, cut","credit 200,000",0.06611,0.06581,252.145
+5,"dependent, 62 answers, cut",ordinary,0.02471,0.02455,95.346
+5,"both-after, ends",at once,0.00382,0.00377,0.986
+5,"both-after, ends",2 probes with a list,0.00441,0.00396,1.366
+5,"both-after, ends",2 probes,0.00429,0.00371,1.501
+5,"both-after, ends",128 probes,0.00442,0.00384,1.817
+5,"both-after, ends","credit 1,000",0.00407,0.00362,1.051
+5,"both-after, ends","credit 20,000",0.00432,0.00386,1.817
+5,"both-after, ends","credit 200,000",0.00441,0.00384,1.818
+5,"both-after, ends",ordinary,0.00309,0.00285,0.169
+5,"both-after, cut",at once,0.00369,0.00326,0.963
+5,"both-after, cut",2 probes with a list,0.00375,0.00363,1.342
+5,"both-after, cut",2 probes,0.00389,0.00356,1.477
+5,"both-after, cut",128 probes,0.00383,0.00379,1.793
+5,"both-after, cut","credit 1,000",0.00367,0.00320,1.027
+5,"both-after, cut","credit 20,000",0.00427,0.00370,1.794
+5,"both-after, cut","credit 200,000",0.00373,0.00356,1.794
+5,"both-after, cut",ordinary,0.00321,0.00283,0.156
+5,"two-hidden, cut",at once,0.00613,0.00588,3.156
+5,"two-hidden, cut",2 probes with a list,0.00617,0.00589,3.354
+5,"two-hidden, cut",2 probes,0.00657,0.00610,3.421
+5,"two-hidden, cut",128 probes,0.00378,0.00359,1.979
+5,"two-hidden, cut","credit 1,000",0.00604,0.00573,3.222
+5,"two-hidden, cut","credit 20,000",0.00375,0.00366,1.979
+5,"two-hidden, cut","credit 200,000",0.00379,0.00365,1.979
+5,"two-hidden, cut",ordinary,0.00546,0.00541,2.315
+5,"two-hidden, long, cut",at once,0.13422,0.13423,56.393
+5,"two-hidden, long, cut",2 probes with a list,0.14109,0.14050,57.782
+5,"two-hidden, long, cut",2 probes,0.13410,0.13405,58.558
+5,"two-hidden, long, cut",128 probes,0.01069,0.01017,14.303
+5,"two-hidden, long, cut","credit 1,000",0.13403,0.13387,56.474
+5,"two-hidden, long, cut","credit 20,000",0.13642,0.13574,57.408
+5,"two-hidden, long, cut","credit 200,000",0.01056,0.01016,14.303
+5,"two-hidden, long, cut",ordinary,0.12960,0.12910,50.410
+6,"two-hidden, long, cut",ordinary,0.12890,0.12861,50.410
+6,"two-hidden, long, cut","credit 200,000",0.01061,0.01016,14.303
+6,"two-hidden, long, cut","credit 20,000",0.13685,0.13672,57.408
+6,"two-hidden, long, cut","credit 1,000",0.13538,0.13478,56.474
+6,"two-hidden, long, cut",128 probes,0.00936,0.00909,14.303
+6,"two-hidden, long, cut",2 probes,0.13661,0.13623,58.558
+6,"two-hidden, long, cut",2 probes with a list,0.13934,0.13906,57.782
+6,"two-hidden, long, cut",at once,0.13663,0.13653,56.393
+6,"two-hidden, cut",ordinary,0.00620,0.00586,2.315
+6,"two-hidden, cut","credit 200,000",0.00432,0.00378,1.979
+6,"two-hidden, cut","credit 20,000",0.00448,0.00391,1.979
+6,"two-hidden, cut","credit 1,000",0.00631,0.00588,3.222
+6,"two-hidden, cut",128 probes,0.00456,0.00400,1.979
+6,"two-hidden, cut",2 probes,0.00701,0.00675,3.421
+6,"two-hidden, cut",2 probes with a list,0.00673,0.00626,3.354
+6,"two-hidden, cut",at once,0.00618,0.00588,3.156
+6,"both-after, cut",ordinary,0.00315,0.00288,0.156
+6,"both-after, cut","credit 200,000",0.00385,0.00359,1.794
+6,"both-after, cut","credit 20,000",0.00379,0.00366,1.794
+6,"both-after, cut","credit 1,000",0.00371,0.00319,1.027
+6,"both-after, cut",128 probes,0.00372,0.00361,1.793
+6,"both-after, cut",2 probes,0.00374,0.00321,1.477
+6,"both-after, cut",2 probes with a list,0.00370,0.00348,1.342
+6,"both-after, cut",at once,0.00378,0.00323,0.963
+6,"both-after, ends",ordinary,0.00311,0.00280,0.169
+6,"both-after, ends","credit 200,000",0.00373,0.00359,1.818
+6,"both-after, ends","credit 20,000",0.00370,0.00360,1.817
+6,"both-after, ends","credit 1,000",0.00366,0.00333,1.051
+6,"both-after, ends",128 probes,0.00432,0.00369,1.817
+6,"both-after, ends",2 probes,0.00376,0.00342,1.501
+6,"both-after, ends",2 probes with a list,0.00379,0.00369,1.366
+6,"both-after, ends",at once,0.00368,0.00325,0.986
+6,"dependent, 62 answers, cut",ordinary,0.02568,0.02535,95.346
+6,"dependent, 62 answers, cut","credit 200,000",0.06779,0.06744,252.145
+6,"dependent, 62 answers, cut","credit 20,000",0.06069,0.06068,236.332
+6,"dependent, 62 answers, cut","credit 1,000",0.06136,0.06112,235.122
+6,"dependent, 62 answers, cut",128 probes,0.06144,0.06121,242.193
+6,"dependent, 62 answers, cut",2 probes,0.06113,0.06073,235.384
+6,"dependent, 62 answers, cut",2 probes with a list,0.06242,0.06234,235.424
+6,"dependent, 62 answers, cut",at once,0.06189,0.06159,235.062
+6,"dependent, no answers, cut",ordinary,0.00893,0.00844,28.123
+6,"dependent, no answers, cut","credit 200,000",0.01341,0.01277,21.780
+6,"dependent, no answers, cut","credit 20,000",0.00665,0.00636,5.938
+6,"dependent, no answers, cut","credit 1,000",0.00631,0.00585,4.729
+6,"dependent, no answers, cut",128 probes,0.00791,0.00770,11.821
+6,"dependent, no answers, cut",2 probes,0.00600,0.00566,4.991
+6,"dependent, no answers, cut",2 probes with a list,0.00719,0.00671,5.031
+6,"dependent, no answers, cut",at once,0.00604,0.00560,4.669
+6,"dependent, no answers, ends",ordinary,0.02691,0.02676,101.238
+6,"dependent, no answers, ends","credit 200,000",0.02079,0.02043,33.508
+6,"dependent, no answers, ends","credit 20,000",0.01555,0.01535,17.669
+6,"dependent, no answers, ends","credit 1,000",0.01564,0.01507,16.459
+6,"dependent, no answers, ends",128 probes,0.01806,0.01726,23.551
+6,"dependent, no answers, ends",2 probes,0.01539,0.01520,16.721
+6,"dependent, no answers, ends",2 probes with a list,0.01495,0.01468,16.761
+6,"dependent, no answers, ends",at once,0.01551,0.01486,16.399
+6,"dependent, up to 2, no path, cut",ordinary,0.02208,0.02174,42.354
+6,"dependent, up to 2, no path, cut","credit 200,000",0.02062,0.02046,17.143
+6,"dependent, up to 2, no path, cut","credit 20,000",0.01708,0.01699,7.530
+6,"dependent, up to 2, no path, cut","credit 1,000",0.01734,0.01711,6.593
+6,"dependent, up to 2, no path, cut",128 probes,0.02591,0.02525,29.796
+6,"dependent, up to 2, no path, cut",2 probes,0.01751,0.01737,8.400
+6,"dependent, up to 2, no path, cut",2 probes with a list,0.01986,0.01943,7.762
+6,"dependent, up to 2, no path, cut",at once,0.01667,0.01660,6.531
+6,"dependent, long, cut",ordinary,0.25511,0.25477,314.523
+6,"dependent, long, cut","credit 200,000",0.01263,0.01211,16.959
+6,"dependent, long, cut","credit 20,000",0.23922,0.23903,25.149
+6,"dependent, long, cut","credit 1,000",0.24077,0.24050,24.223
+6,"dependent, long, cut",128 probes,0.01323,0.01312,16.959
+6,"dependent, long, cut",2 probes,0.01246,0.01191,16.958
+6,"dependent, long, cut",2 probes with a list,0.02968,0.02949,14.522
+6,"dependent, long, cut",at once,0.24055,0.23996,24.152
+6,"the same, a guide that misses",ordinary,0.34292,0.34268,93.792
+6,"the same, a guide that misses","credit 200,000",0.46400,0.46443,626.498
+6,"the same, a guide that misses","credit 20,000",0.50960,0.50844,628.209
+6,"the same, a guide that misses","credit 1,000",0.48617,0.48579,627.273
+6,"the same, a guide that misses",128 probes,0.47124,0.47090,626.497
+6,"the same, a guide that misses",2 probes,0.46689,0.46690,626.497
+6,"the same, a guide that misses",2 probes with a list,0.47408,0.47403,625.730
+6,"the same, a guide that misses",at once,0.48541,0.48559,627.166
+6,"computed, up to 120, cut",ordinary,0.02183,0.02128,62.762
+6,"computed, up to 120, cut","credit 200,000",0.15336,0.15304,595.456
+6,"computed, up to 120, cut","credit 20,000",0.16692,0.16688,597.168
+6,"computed, up to 120, cut","credit 1,000",0.16392,0.16401,596.231
+6,"computed, up to 120, cut",128 probes,0.15406,0.15407,595.455
+6,"computed, up to 120, cut",2 probes,0.14758,0.14743,595.455
+6,"computed, up to 120, cut",2 probes with a list,0.15457,0.15456,594.657
+6,"computed, up to 120, cut",at once,0.16188,0.16170,596.164
+6,startup,,0.00329,0.00313,0.077
+7,startup,,0.00334,0.00291,0.077
+7,"computed, up to 120, cut",at once,0.16469,0.16422,596.164
+7,"computed, up to 120, cut",2 probes with a list,0.15399,0.15394,594.657
+7,"computed, up to 120, cut",2 probes,0.14692,0.14661,595.455
+7,"computed, up to 120, cut",128 probes,0.15240,0.15188,595.455
+7,"computed, up to 120, cut","credit 1,000",0.16718,0.16685,596.231
+7,"computed, up to 120, cut","credit 20,000",0.16496,0.16501,597.168
+7,"computed, up to 120, cut","credit 200,000",0.15400,0.15357,595.456
+7,"computed, up to 120, cut",ordinary,0.02188,0.02133,62.762
+7,"the same, a guide that misses",at once,0.47950,0.47953,627.166
+7,"the same, a guide that misses",2 probes with a list,0.47452,0.47428,625.730
+7,"the same, a guide that misses",2 probes,0.46499,0.46489,626.497
+7,"the same, a guide that misses",128 probes,0.47384,0.47230,626.497
+7,"the same, a guide that misses","credit 1,000",0.47328,0.47286,627.273
+7,"the same, a guide that misses","credit 20,000",0.47322,0.47307,628.209
+7,"the same, a guide that misses","credit 200,000",0.45583,0.45577,626.498
+7,"the same, a guide that misses",ordinary,0.33969,0.33930,93.792
+7,"dependent, long, cut",at once,0.23557,0.23543,24.152
+7,"dependent, long, cut",2 probes with a list,0.03073,0.03023,14.522
+7,"dependent, long, cut",2 probes,0.01169,0.01134,16.958
+7,"dependent, long, cut",128 probes,0.01054,0.01037,16.959
+7,"dependent, long, cut","credit 1,000",0.23667,0.23628,24.223
+7,"dependent, long, cut","credit 20,000",0.23491,0.23462,25.149
+7,"dependent, long, cut","credit 200,000",0.01147,0.01132,16.959
+7,"dependent, long, cut",ordinary,0.25564,0.25526,314.523
+7,"dependent, up to 2, no path, cut",at once,0.01703,0.01665,6.531
+7,"dependent, up to 2, no path, cut",2 probes with a list,0.01946,0.01912,7.762
+7,"dependent, up to 2, no path, cut",2 probes,0.01770,0.01718,8.400
+7,"dependent, up to 2, no path, cut",128 probes,0.02517,0.02464,29.796
+7,"dependent, up to 2, no path, cut","credit 1,000",0.01708,0.01664,6.593
+7,"dependent, up to 2, no path, cut","credit 20,000",0.01701,0.01682,7.530
+7,"dependent, up to 2, no path, cut","credit 200,000",0.02096,0.02041,17.143
+7,"dependent, up to 2, no path, cut",ordinary,0.02237,0.02192,42.354
+7,"dependent, no answers, ends",at once,0.01532,0.01492,16.399
+7,"dependent, no answers, ends",2 probes with a list,0.01557,0.01514,16.761
+7,"dependent, no answers, ends",2 probes,0.01475,0.01427,16.721
+7,"dependent, no answers, ends",128 probes,0.01661,0.01626,23.551
+7,"dependent, no answers, ends","credit 1,000",0.01470,0.01437,16.459
+7,"dependent, no answers, ends","credit 20,000",0.01528,0.01474,17.669
+7,"dependent, no answers, ends","credit 200,000",0.02192,0.02157,33.508
+7,"dependent, no answers, ends",ordinary,0.02686,0.02663,101.238
+7,"dependent, no answers, cut",at once,0.00607,0.00581,4.669
+7,"dependent, no answers, cut",2 probes with a list,0.00666,0.00636,5.031
+7,"dependent, no answers, cut",2 probes,0.00683,0.00622,4.991
+7,"dependent, no answers, cut",128 probes,0.00913,0.00858,11.821
+7,"dependent, no answers, cut","credit 1,000",0.00608,0.00598,4.729
+7,"dependent, no answers, cut","credit 20,000",0.00658,0.00628,5.938
+7,"dependent, no answers, cut","credit 200,000",0.01229,0.01203,21.780
+7,"dependent, no answers, cut",ordinary,0.00824,0.00784,28.123
+7,"dependent, 62 answers, cut",at once,0.05995,0.05983,235.062
+7,"dependent, 62 answers, cut",2 probes with a list,0.06032,0.06025,235.424
+7,"dependent, 62 answers, cut",2 probes,0.06201,0.06166,235.384
+7,"dependent, 62 answers, cut",128 probes,0.06280,0.06233,242.193
+7,"dependent, 62 answers, cut","credit 1,000",0.06016,0.05971,235.122
+7,"dependent, 62 answers, cut","credit 20,000",0.05956,0.05950,236.332
+7,"dependent, 62 answers, cut","credit 200,000",0.06639,0.06630,252.145
+7,"dependent, 62 answers, cut",ordinary,0.02480,0.02444,95.346
+7,"both-after, ends",at once,0.00389,0.00378,0.986
+7,"both-after, ends",2 probes with a list,0.00505,0.00447,1.366
+7,"both-after, ends",2 probes,0.00386,0.00373,1.501
+7,"both-after, ends",128 probes,0.00442,0.00383,1.817
+7,"both-after, ends","credit 1,000",0.00373,0.00365,1.051
+7,"both-after, ends","credit 20,000",0.00430,0.00389,1.817
+7,"both-after, ends","credit 200,000",0.00429,0.00374,1.818
+7,"both-after, ends",ordinary,0.00311,0.00284,0.169
+7,"both-after, cut",at once,0.00368,0.00324,0.963
+7,"both-after, cut",2 probes with a list,0.00379,0.00347,1.342
+7,"both-after, cut",2 probes,0.00380,0.00337,1.477
+7,"both-after, cut",128 probes,0.00428,0.00372,1.793
+7,"both-after, cut","credit 1,000",0.00368,0.00312,1.027
+7,"both-after, cut","credit 20,000",0.00361,0.00341,1.794
+7,"both-after, cut","credit 200,000",0.00374,0.00359,1.794
+7,"both-after, cut",ordinary,0.00314,0.00279,0.156
+7,"two-hidden, cut",at once,0.00607,0.00571,3.156
+7,"two-hidden, cut",2 probes with a list,0.00605,0.00587,3.354
+7,"two-hidden, cut",2 probes,0.00603,0.00588,3.421
+7,"two-hidden, cut",128 probes,0.00368,0.00360,1.979
+7,"two-hidden, cut","credit 1,000",0.00608,0.00567,3.222
+7,"two-hidden, cut","credit 20,000",0.00375,0.00342,1.979
+7,"two-hidden, cut","credit 200,000",0.00426,0.00365,1.979
+7,"two-hidden, cut",ordinary,0.00548,0.00513,2.315
+7,"two-hidden, long, cut",at once,0.13400,0.13356,56.393
+7,"two-hidden, long, cut",2 probes with a list,0.13866,0.13867,57.782
+7,"two-hidden, long, cut",2 probes,0.13577,0.13518,58.558
+7,"two-hidden, long, cut",128 probes,0.00979,0.00948,14.303
+7,"two-hidden, long, cut","credit 1,000",0.13771,0.13723,56.474
+7,"two-hidden, long, cut","credit 20,000",0.13600,0.13569,57.408
+7,"two-hidden, long, cut","credit 200,000",0.00921,0.00912,14.303
+7,"two-hidden, long, cut",ordinary,0.12843,0.12797,50.410
