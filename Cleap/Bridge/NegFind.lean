@@ -15,7 +15,7 @@ It says that the query has a result, with the private numbers, or that it has no
 used.** So it can answer where the table, as `#logic_neg_show` displays it, has no rule that applies.
 
 * **The request** is read in rows (`problem`). A requested value of a result that is a sum, a total for instance, has rows too (step M143).
-* **The search** is an untrusted program with limits of its own (`limits`). **Lean's kernel checks what the message says**, on the query's own term and input.
+* **The search** is an untrusted program with limits of its own (`commandLimits`). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **How one input has to change** is added where the user names it (step M167A), and only there:
 
 ```
@@ -93,7 +93,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   | some w => ended .check w
 
 /-- **The reply.** The fast way has one part in `part` of the heartbeat limit, and the rest is kept for the table. -/
-def respond (a : Asked) (lim : M92Joint.Limits := limits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
+def respond (a : Asked) (lim : M92Joint.Limits := commandLimits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
   after watch a (← withShare part (answer watch a lim).run)
 
 /-- `#logic_neg_find e`, for an answer `e`: whether the query has a result at the request's input, or whether the requested value is one. It has the recursion depth of
@@ -110,7 +110,7 @@ syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ")
         | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
         | _ => pure none
       match ← respond a, input with
-      | .done r, some (name, i) => logInfo (← Change.replyText a name i r limits)
+      | .done r, some (name, i) => logInfo (← Change.replyText a name i r commandLimits)
       | r, _ => r.say findCmd
 
 end Cleap.Bridge.NegFind

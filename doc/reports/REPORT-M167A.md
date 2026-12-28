@@ -1,6 +1,6 @@
 # Report: step M167A (`#logic_neg_find` says how a named input has to change)
 
-28 December 2026 · decision: Tim's choice "Only when asked" on a card, 28 December · base: main d131e82a, Lean 4.36.0 · code: `Cleap/Bridge/NegFindChange.lean`, and the last lines of `NegFind.lean` · tests: `Cleap/Tests/M167ATests.lean` · check: `scripts/m167a` · trace: `doc/trace/M167A.md`
+28 December 2026 · decision: Tim's choice "Only when asked" on a card, 28 December · base: main d131e82a with step M155's new limits, Lean 4.36.0 · code: `Cleap/Bridge/NegFindChange.lean`, and the last lines of `NegFind.lean` · tests: `Cleap/Tests/M167ATests.lean` · check: `scripts/m167a` · trace: `doc/trace/M167A.md`
 
 **Where a query has no result, the user can name one input and gets the nearest number that has one.**
 
@@ -48,6 +48,8 @@ Nothing, unless an input is named. Then it is step M167's time on top of the pla
 The size of an input costs nothing, as for the plain reply. Step M167 counted the inputs' successors. Here its check works on the numbers as they are written, and `answerN_eq` proves that it is the same check.
 
 If one of Lean's limits stops the extra search, the plain reply is still given.
+
+The search has the limits of the command (`commandLimits`, with step M155's 1,024 bits for the last sum), so both parts of a reply can go equally far. The comparison of section 4 was made again with them.
 
 ## 4. How it was checked
 
