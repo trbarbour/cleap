@@ -127,7 +127,7 @@ The last two rows differ in the size of the problem as well as in the shelf, bec
 
 **Live memory** in 20 calls is at most 1.7 MB for first pairs (`woven 6`), and 0.1 MB when nothing is kept. For all pairs the call itself dominates, and the shelf makes no difference that shows. These are highest values at small collections. They include the making of the keys, and so don't isolate what the shelf holds.
 
-**`for-later` costs a sequence little here,** because one of 20 calls finds keys twice. The program prints no shelf for the timed requests, so the keys are found when the next call looks.
+**`for-later` costs a sequence little here,** because one of 20 calls finds keys twice. The program prints no shelf for the timed requests, so the keys are found when the next call looks. A single such call in `triangle 60` that asks for its first pair allocates 135 kB, as `nothing-kept` does, and `at-once` 3,175 kB.
 
 ## 7. Limits
 
@@ -139,8 +139,8 @@ The last two rows differ in the size of the problem as well as in the shelf, bec
 
 ## 8. Recommendation
 
-1. **Keep nothing for callers who read the first pair only.** It is the fastest in all six problems, by 2 to 50 times.
-2. **For callers who read everything and name their trees, `for-later` with a small shelf is the best choice.** The first call's first pair stays quick, and later calls save the keys.
+1. **Keep nothing for callers who read the first pair only.** It is the fastest in all six problems, by a factor of two or more.
+2. **For callers who read everything and name their trees, `for-later` with a small shelf is the best choice.** The first call's first pair stays quick, and later calls save the keys, but pay for their first record before their first pair.
 3. **Don't install it yet.** It pays only if a caller repeats a name with the same fuel and decisions. A limit in nodes should come before that.
 
 Nothing is installed by this step.
