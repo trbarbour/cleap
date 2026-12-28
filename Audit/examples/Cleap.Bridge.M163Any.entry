@@ -1,1 +1,1 @@
-step M163: any result of a query with named or nested sums, a private variant of `#logic_neg_find` in bounded work
+step M163: any result of a query with named or nested sums, in bounded work; `#logic_neg_find` uses it (step M163A)

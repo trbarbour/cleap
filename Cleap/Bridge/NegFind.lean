@@ -1,11 +1,12 @@
 import Cleap.Bridge.M143Sums
 import Cleap.Bridge.M144Stops
+import Cleap.Bridge.M163Any
 import Cleap.Bridge.NegFindChange
 
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md; doc/reports/REPORT-M143A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -14,7 +15,8 @@ doc/trace/LU4.md, doc/trace/M143A.md; doc/reports/REPORT-M143A.md. For an answer
 It says that the query has a result, with the private numbers, or that it has none, with the guards that can't hold together. **It asks about the query, and its table isn't
 used.** So it can answer where the table, as `#logic_neg_show` displays it, has no rule that applies.
 
-* **The request** is read in rows (`problem`). A requested value of a result that is a sum, a total for instance, has rows too (step M143).
+* **The request** is read in rows (`problem`). A requested value of a result that is a sum, a total for instance, has rows too (step M143). For any result, a query may give names to sums, also between
+  its guards, and use them again (step M163).
 * **The search** is an untrusted program with limits of its own (`commandLimits`). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **How one input has to change** is added where the user names it (step M167A), and only there:
 
@@ -42,23 +44,30 @@ structure Problem where
   known : Known
   /-- The query, with its result as one plain sum where the requested value needs that. -/
   body : Expr
+  /-- What computes the result from the private numbers, the inputs and `body`. -/
+  number : Name
   names : List String
   rows : List Con
 
 /-- What an answer of the search means: the statement for the kernel, with its proof. -/
 abbrev Meaning := Direct → MetaM Claim
 
-/-- The request in rows, or why the search isn't for it. **A requested value whose equation isn't read as it stands, or whose result is no sum, is read once more with the result as one plain sum.** -/
+/-- The request in rows, or why the search isn't for it. **A requested value whose equation isn't read as it stands, or whose result is no sum, is read once more with the result as one plain sum.**
+For any result, a query that isn't a plain list of guards is read once more with its names for sums (step M163). -/
 def problem (a : Asked) : MetaM (Except Why (Problem × Meaning)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
   let finish (body rows : Expr) (claim : Meaning) : MetaM (Except Why (Problem × Meaning)) := do
     let some (n, gs) ← read? (Nat × List Con) rows | return .error (.unread "guards")
-    return .ok (⟨k, body, privateNames n (← operandNames a.type.getAppArgs), gs⟩, claim)
+    return .ok (⟨k, body, ``numberOf, privateNames n (← operandNames a.type.getAppArgs), gs⟩, claim)
   match w with
   | none => finish t.body (← mkAppM ``rows #[k.nums, t.body, k.value]) fun d => d.claim t k
   | some w =>
+    if !a.isValue && w == .form then
+      let some rows ← read? (Option (Nat × List Con)) (← mkAppM ``M163Any.anyRows #[k.nums, t.body]) | return .error (.unread "guards")
+      let some (n, gs) := rows | return .error (.outside w)
+      return .ok (⟨k, t.body, ``M163Any.numberOf, ← allNames n a.type.getAppArgs, gs⟩, M163Any.claim t k)
     unless a.isValue && (w == .value || w == .form) do return .error (.outside w)
     let body ← mkAppM ``M143Flat.flat #[t.body]
     let some isSum ← read? Bool (← mkAppM ``AnyWitness.sumBody #[body]) | return .error (.unread "query")
@@ -86,7 +95,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
     | .yes y =>
       check (watch .check)
       let us := y.reverse
-      let some (some r) ← check do read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
+      let some (some r) ← check do read? (Option Nat) (← mkAppM p.number #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
       pure (Direct.yes p.names us r)
   match ← check do confirms? (← claim found) with
   | none => return found

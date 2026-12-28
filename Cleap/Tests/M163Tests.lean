@@ -42,7 +42,7 @@ run_elab do
     ← `(M154Tests.early.reply (Request.value (M154Tests.early.input 5) (.ofNat 9)) runE)]
   for e in es do
     let old ← replied e
-    let new ← replied e fun a => M163Any.respond a
+    let new ← replied e fun a => NegFind.respond a
     unless new.text == old.text do logError m!"{e}: {new.text}\nnot: {old.text}"
   logInfo m!"{es.size} replies, the same as step M154's"
 
@@ -93,14 +93,14 @@ found by a search over whole numbers, not with the table, and checked by the ker
 -/
 #guard_msgs in
 run_elab do
-  logInfo (← replied (← `(names.replyAny (Request.any (names.input 4)) runN)) fun a => M163Any.respond a).text
-  logInfo (← replied (← `(bounded.replyAny (Request.any (bounded.input 3 6)) runB)) fun a => M163Any.respond a).text
-  logInfo (← replied (← `(bounded.replyAny (Request.any (bounded.input 3 5)) runB)) fun a => M163Any.respond a).text
+  logInfo (← replied (← `(names.replyAny (Request.any (names.input 4)) runN)) fun a => NegFind.respond a).text
+  logInfo (← replied (← `(bounded.replyAny (Request.any (bounded.input 3 6)) runB)) fun a => NegFind.respond a).text
+  logInfo (← replied (← `(bounded.replyAny (Request.any (bounded.input 3 5)) runB)) fun a => NegFind.respond a).text
 
 /-- Where the number of unknowns isn't the one in the definition, no name is given at all. -/
 def namesFor (n : Nat) : TermElabM (List String) := do
   let a ← NegShow.ask (← `(names.replyAny (Request.any (names.input 4)) runN)) NegFind.findCmd
-  M154Any.privateNames n a.type.getAppArgs
+  NegFind.allNames n a.type.getAppArgs
 
 /--
 info: [x#2, _idle, x]; [unknown 2, unknown 1]; [unknown 4, unknown 3, unknown 2, unknown 1]
@@ -171,7 +171,7 @@ run_elab do
   let big ← `(bounded.replyAny (Request.any (bounded.input 3 6)) runB)
   let small ← `(bounded.replyAny (Request.any (bounded.input 3 5)) runB)
   let get (e : Term) : TermElabM Direct := do
-    let .ok d ← (M163Any.answer (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.limits).run | throwError "no answer"
+    let .ok d ← (NegFind.answer (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.limits).run | throwError "no answer"
     return d
   let yes ← get big
   let no ← get small

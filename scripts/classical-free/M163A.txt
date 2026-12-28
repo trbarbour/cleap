@@ -1,0 +1,2 @@
+# Step M163A: `#logic_neg_find` reads named and nested sums for any result.
+Cleap/Tests/M163ATests.lean
