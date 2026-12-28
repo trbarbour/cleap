@@ -4,7 +4,7 @@ Brief: `doc/TASK-LEAN-AFTER-1258.md`, M167. Tree: main be9e3a71, whose `#logic_n
 
 **The question.** Step M157 opens an input after the search. So an input whose guard the search divides gets no amount. Here the input is chosen first and the search runs with it open. For how many inputs does that say how they have to change, and what does it cost?
 
-**Known before this was written.** Both desks of step M157 (Wednesday needs 10; a budget of 49), the shifts with (need, budget) = (7, 18) and (9, 20), and the parity query, each for one to four inputs. LU3's desks at scale 1 were tried while the scripts were written, and one new desk and one new week for the time. No other generated request was asked in this way.
+**Known before this was written.** Both desks of step M157 (Wednesday needs 10; a budget of 49), the shifts with (need, budget) = (7, 18) and (9, 20), and the parity query, each for one to four inputs. LU3's desks at scale 1 were tried while the scripts were written. No other generated request was asked in this way.
 
 ## What is asked
 
@@ -39,3 +39,8 @@ Step M157's `places` are left out: they have no list of inputs to judge by.
 `m167_time`, one process at a time after everything else: for each new desk the budget, and for each new week Ada's hours, five rounds of the plain fast way, the repair upwards and the repair downwards, in turn. The median of each. No threshold: nothing is slower unless it is asked for.
 
 One JSON line for each request is kept in `runs.jsonl`, and in `times.jsonl`.
+
+## Changes after the runs
+
+- **The time mode's name for Ada's hours.** The committed program looked for an input `ada` in a week, whose name is `adaWeek`, and stopped before anything was asked. It is corrected. The protocol had said that one new desk and one new week were tried for the time. They weren't, for this reason, and the sentence is gone.
+- **The list of slow repairs.** `tables` also names every repair that takes more than 100 ms. This was added after the times were recorded.

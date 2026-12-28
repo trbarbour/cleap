@@ -93,7 +93,7 @@ def ask(out: Path, group: str) -> None:
 def time(out: Path, count: int) -> None:
     chosen: list[tuple[int, Ask]] = []
     text = HEAD + OPENED
-    for group, name in (("new desks", "budget"), ("new weeks", "ada")):
+    for group, name in (("new desks", "budget"), ("new weeks", "adaWeek")):
         for i, a in [x for x in enumerate(asks()) if x[1].group == group][:count]:
             chosen.append((i, a))
             text += f'm167_time "{i}" {a.names.index(name)} {a.lean}\n'
@@ -215,6 +215,11 @@ def time_table(rows: list[dict[str, Any]]) -> None:
         mine = [r for r in rows if r["group"] == group]
         for part in ("plain", "up", "down"):
             print(f"  {group}, {part:5s} {shown(median(r[part]) / 1e6 for r in mine)}")
+    print("\nrepairs that take more than 100 ms on top of the plain reply, ms up and down:")
+    for r in rows:
+        up, down = (median(r[part]) / 1e6 for part in ("up", "down"))
+        if max(up, down) > 100:
+            print(f"  {r['group']}, {r['key']}: {up:.0f} {down:.0f}")
 
 
 def main(args: list[str]) -> None:
