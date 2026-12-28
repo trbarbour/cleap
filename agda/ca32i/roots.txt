@@ -1,0 +1,4 @@
+clients/CA32I/Codec.agda
+clients/CA32I/Controls.agda
+clients/CA32I/Right.agda
+clients/CA32I/Saved.agda
