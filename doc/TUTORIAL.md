@@ -153,7 +153,30 @@ The result of `partBare` is the total of both days, so you can ask for one total
 
 It says that this value is excluded, and names the two caps and the requested value `7 ≤ a + b`. Ask for 6 and you get a plan.
 
+For any result, the command also reads queries that give a name to a sum, such as `let t : N := Cleap.Std.add a b`, and use it in several guards. [The expected messages](../Cleap/Tests/M163ATests.lean) have examples, one of them with two unknowns called `x`.
+
 **Try your own case.** Can you change only the second day's cap to make the job possible? With a first-day cap of one, four is the smallest sufficient second cap. Try three, then four. If you need help, keep the entire output including the reason and cut.
+
+### Ask how much is missing
+
+Lean can find that number for you. Name one input before the request, by the name that it has after `public` in the query's `#logic_graph` line. For `partBare` these are `k`, the required hours, and the caps `g` and `h`:
+
+```lean
+#logic_neg_find (changing := h) partBare.replyAny (Request.any (partBare.input 5 1 1)) runB
+```
+
+After the guards that conflict there is one more line:
+
+```text
+h: exactly 3 more is enough (4)
+```
+
+The kernel checks both halves of it: a second cap of 4 has a plan, and 1, 2 and 3 have none. The other inputs stay as they are. Now name `k` instead: how many hours would the caps of 1 and 1 allow?
+
+- **The line is about the one number that it names.** Here a larger cap works too, but in another query a larger number can fail again.
+- **"No number helps"** means that this input can't make a result possible alone. Try another input.
+- **"Undecided"** in this line means that a search stopped. As everywhere, it isn't a no.
+- You can name one input at a time, and only ask it of a request for any result. The query has to be a plain list of rules without names for sums, and its result may add two numbers at most. Otherwise the line says that the change isn't read.
 
 ## Where to go next
 

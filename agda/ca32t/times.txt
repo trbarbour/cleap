@@ -1,0 +1,63 @@
+processors 4, load before 1.12
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw.
+Engines: n 16 rows by number, t the same with their texts; and in another process, for one answer from the first of these rows: r with its text, p by its number and the first keys again,
+z from the start with the number of answers before it. Behind r and p: so many rows by number, with texts, for the keys in the plan's own order
+case, engine | time | allocated | live
+one block of 4 names, a third of the rows, n | 7.24 (6.91 to 8.60) | 4602592 | 53576
+one block of 4 names, a third of the rows, t | 12.54 (11.86 to 15.78) | 29984968 | 123552
+one block of 4 names, a third of the rows, r 0 | 7.93 (7.51 to 11.17) | 8335576 | 53576
+one block of 4 names, a third of the rows, p 0 | 7.26 (6.73 to 9.30) | 5441232 | 53576
+one block of 4 names, a third of the rows, z | 6.12 (5.48 to 7.36) | 2676816 | 53576
+one block of 4 names, a third of the rows, r 16 | 13.41 (12.89 to 17.35) | 34653688 | 141736
+one block of 4 names, a third of the rows, p 16 | 13.43 (12.94 to 18.60) | 31759296 | 132680
+one block of 4 names, the last row, n | 6.98 (6.60 to 8.15) | 4683928 | 53576
+one block of 4 names, the last row, t | 12.36 (12.14 to 15.79) | 30070304 | 123704
+one block of 4 names, the last row, r 0 | 8.07 (7.52 to 10.25) | 8335824 | 53576
+one block of 4 names, the last row, p 0 | 7.24 (6.74 to 8.99) | 5443888 | 53576
+one block of 4 names, the last row, z | 5.73 (5.28 to 6.76) | 2681424 | 53576
+one block of 4 names, the last row, r 16 | 16.17 (13.43 to 17.46) | 34655568 | 141136
+one block of 4 names, the last row, p 16 | 12.79 (12.36 to 14.10) | 31763584 | 132680
+one block of 18 names, a third of the rows, n | 12.25 (11.91 to 15.12) | 21595352 | 132096
+one block of 18 names, a third of the rows, t | 35.86 (34.65 to 47.37) | 134390112 | 342744
+one block of 18 names, a third of the rows, r 0 | 15.50 (14.56 to 19.86) | 37725024 | 238816
+one block of 18 names, a third of the rows, p 0 | 13.43 (12.00 to 13.91) | 25306288 | 246872
+one block of 18 names, a third of the rows, z | 39.37 (38.46 to 40.52) | 200644496 | 119416
+one block of 18 names, a third of the rows, r 16 | 39.34 (37.91 to 50.87) | 154908880 | 411600
+one block of 18 names, a third of the rows, p 16 | 39.48 (37.31 to 50.05) | 142621160 | 446744
+one block of 18 names, the last row, n | 12.56 (11.28 to 14.72) | 21681632 | 99384
+one block of 18 names, the last row, t | 34.39 (33.89 to 35.24) | 134495912 | 342304
+one block of 18 names, the last row, r 0 | 15.81 (14.92 to 16.81) | 37726392 | 238648
+one block of 18 names, the last row, p 0 | 13.99 (13.21 to 20.53) | 25314064 | 246072
+one block of 18 names, the last row, z | 53.80 (51.07 to 55.40) | 295012384 | 119416
+one block of 18 names, the last row, r 16 | 39.08 (38.07 to 43.09) | 154764336 | 414360
+one block of 18 names, the last row, p 16 | 39.87 (39.12 to 50.02) | 142483032 | 427632
+33 blocks of 2 names in a chain, a third of the rows, n | 58.75 (57.81 to 61.46) | 120439440 | 840976
+33 blocks of 2 names in a chain, a third of the rows, t | 222.98 (209.92 to 316.06) | 739044944 | 1779112
+33 blocks of 2 names in a chain, a third of the rows, r 0 | 58.95 (57.57 to 75.92) | 185861552 | 1211864
+33 blocks of 2 names in a chain, a third of the rows, p 0 | 61.99 (59.23 to 88.32) | 127758968 | 786528
+33 blocks of 2 names in a chain, a third of the rows, z | 25.09 (23.65 to 32.62) | 65547424 | 551008
+33 blocks of 2 names in a chain, a third of the rows, r 16 | 238.76 (221.09 to 335.06) | 846488688 | 1981344
+33 blocks of 2 names in a chain, a third of the rows, p 16 | 245.34 (236.80 to 247.24) | 788386096 | 1770008
+33 blocks of 2 names in a chain, the last row, n | 57.99 (55.77 to 59.81) | 120972440 | 817400
+33 blocks of 2 names in a chain, the last row, t | 238.75 (236.53 to 312.71) | 784496704 | 1849896
+33 blocks of 2 names in a chain, the last row, r 0 | 67.21 (64.24 to 89.39) | 205669296 | 1428336
+33 blocks of 2 names in a chain, the last row, p 0 | 62.17 (61.66 to 92.42) | 127593752 | 789888
+33 blocks of 2 names in a chain, the last row, z | 31.83 (25.07 to 37.08) | 65709248 | 476648
+33 blocks of 2 names in a chain, the last row, r 16 | 244.48 (237.44 to 283.98) | 878727936 | 2254472
+33 blocks of 2 names in a chain, the last row, p 16 | 255.46 (251.11 to 346.37) | 800652384 | 1763368
+32 blocks of 4 names in a tree, a third of the rows, n | 44.18 (42.02 to 46.49) | 108896120 | 1117440
+32 blocks of 4 names in a tree, a third of the rows, t | 304.62 (294.92 to 315.43) | 1093710776 | 2513656
+32 blocks of 4 names in a tree, a third of the rows, r 0 | 85.56 (83.05 to 111.61) | 276560128 | 1877648
+32 blocks of 4 names in a tree, a third of the rows, p 0 | 44.09 (42.80 to 58.29) | 110924792 | 1028016
+32 blocks of 4 names in a tree, a third of the rows, z | 37.38 (36.35 to 41.22) | 102830960 | 1235984
+32 blocks of 4 names in a tree, a third of the rows, r 16 | 359.35 (335.70 to 390.78) | 1271448576 | 2938632
+32 blocks of 4 names in a tree, a third of the rows, p 16 | 313.91 (296.23 to 335.33) | 1105812752 | 2502616
+32 blocks of 4 names in a tree, the last row, n | 43.38 (42.25 to 48.13) | 108915408 | 1116496
+32 blocks of 4 names in a tree, the last row, t | 311.47 (291.07 to 329.83) | 1093737744 | 2412160
+32 blocks of 4 names in a tree, the last row, r 0 | 88.43 (81.29 to 100.95) | 276019096 | 1598216
+32 blocks of 4 names in a tree, the last row, p 0 | 43.68 (42.29 to 46.44) | 110370440 | 1028016
+32 blocks of 4 names in a tree, the last row, z | 36.99 (36.23 to 54.25) | 103234648 | 1226152
+32 blocks of 4 names in a tree, the last row, r 16 | 361.11 (348.30 to 393.38) | 1270892520 | 2734032
+32 blocks of 4 names in a tree, the last row, p 16 | 319.24 (295.27 to 365.69) | 1105243384 | 2504416
+nothing, - | 4.20 (3.85 to 5.30) | 73952 | 53576

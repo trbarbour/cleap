@@ -11,7 +11,7 @@ chosen first.** It is one more unknown of the rows, the other inputs are numbers
 * `Answer`: the nearest number with a result, a number that has to be reached at least, or none in this direction. `Answer.Means` is the statement.
 * `answer?`: the answer from a proposed number, a derivation and perhaps a plan. All is checked here: `answer_ok`. **Without a plan at the number itself the word is never "exactly".**
 
-Inputs are counted from 0, the last public one first. No rule, table, command or message reads this module.
+Inputs are counted from 0, the last public one first. `#logic_neg_find` uses this for an input that the user names (step M167A, `NegFindChange`). No rule or table reads it.
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)

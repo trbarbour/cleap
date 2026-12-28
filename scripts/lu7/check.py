@@ -136,13 +136,13 @@ def facts() -> Iterator[tuple[str, bool]]:
     things = {sum(p) for p in baker(24)}
     yield "Monday needs 5: 9 hours in all", 9 in totals(5)
     yield "Monday needs 6: 10 hours, and not 9", 10 in totals(6) and 9 not in totals(6)
-    yield "Monday needs 9: no plan", not totals(9)
+    yield "Monday needs 9: no plan, and one with 8", not totals(9) and bool(totals(8))
     yield "Ben on one day, without the brackets: nobody works", Plan(0, 0, 0, 0) in one_day(3, 4, False)
     yield "with them: no plan", not one_day(3, 4, True)
     yield "with 4 hours for Ada: 4, 4, 1 and 0", Plan(4, 4, 1, 0) in one_day(4, 4, True)
+    yield "Ada's hours in all: 5, and not 4", min(p.a_mon + p.a_tue for p in one_day(4, 4, True)) == 5
     yield "17 things from 24 places, and not 18", 17 in things and 18 not in things
-    yield "9 things from 24 places", (2, 6, 1) in baker(24)
-    yield "none from 15", not baker(15)
+    yield "none from 15, and some from 16", not baker(15) and bool(baker(16))
     yield "none from 19 with the wish", not baker(19, True)
     yield "2 loaves, 6 rolls and 3 cakes from 20", (2, 6, 3) in baker(20, True)
 

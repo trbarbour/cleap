@@ -1,0 +1,140 @@
+## Replies
+
+941 recorded requests: 932 have the same reply, 9 another; answers lost or turned round: 0 []
+another reply, and the query wasn't a plain list of guards: 0, {}
+another reply for another reason: sample|twos:10^77
+  was asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+  now no result at this input, since these can't hold together:
+another reply for another reason: sample|twos:10^100
+  was asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+  now no result at this input, since these can't hold together:
+another reply for another reason: sample|twos:10^153
+  was asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+  now no result at this input, since these can't hold together:
+another reply for another reason: sample|digits:2
+  was asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+  now no result at this input, since these can't hold together:
+another reply for another reason: sample|digits:3
+  was asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+  now no result at this input, since these can't hold together:
+another reply for another reason: sample|digits:14
+  was asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+  now no result at this input, since these can't hold together:
+another reply for another reason: sample|digits:21
+  was asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+  now no result at this input, since these can't hold together:
+another reply for another reason: sample|digits:22
+  was #logic_neg_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the last sum, about 500 bits),
+  now no result at this input, since these can't hold together:
+another reply for another reason: sample|digits:23
+  was asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+  now no result at this input, since these can't hold together:
+still not read: 79
+
+## Step M163's requests
+
+93 requests, 93 with the text of step M163's reader; others: []
+names read from the text alone: 58 replies, all right
+answers before and now: open to yes: 32, no to no: 10, open to no: 25, open to open: 17, yes to yes: 9
+
+## Times, medians of 5
+
+requests | number | before, s | now, s | before again, s | before, kilo-heartbeats | now, kilo-heartbeats
+answered by the search | 58 | 20.3 | 7.1 | 20.5 | 134614 | 30010
+the table's | 35 | 11.1 | 13.4 | 11.2 | 73250 | 87873
+all | 93 | 31.4 | 20.5 | 31.8 | 207864 | 117883
+
+each request, ms before, now, before again; kilo-heartbeats before, now
+  trio(0, 0): 1841, 108, 1878; 13485, 560
+  trio(2, 2): 2008, 112, 1965; 13528, 564
+  trio(3, 2): 272, 91, 260; 1789, 363
+  trio(4, 9): 1907, 117, 1942; 13549, 573
+  trio(1000000000000000000000000000000, 7): 779, 92, 792; 6990, 362
+  trio(1000000000000000000000000000000, 1000000000000000000000000000000): 1073, 122, 1002; 6987, 564
+  packs(31, 3): 264, 116, 267; 1715, 561
+  packs(31, 2): 281, 88, 283; 1715, 345
+  packs(29, 9): 257, 101, 345; 1715, 351
+  packs(47, 5): 253, 113, 265; 1715, 562
+  packs(47, 4): 260, 115, 344; 1715, 351
+  packs(60, 4): 258, 117, 253; 1715, 555
+  packs(60, 3): 264, 87, 257; 1715, 345
+  week(0, 0, 0): 319, 174, 315; 2212, 825
+  week(12, 28, 8): 325, 171, 331; 2215, 852
+  week(12, 27, 8): 317, 131, 349; 2215, 509
+  week(13, 31, 8): 314, 200, 319; 2215, 856
+  week(13, 30, 8): 324, 129, 324; 2215, 509
+  week(12, 28, 1): 361, 125, 382; 2215, 509
+  week(9, 23, 1): 407, 168, 363; 2215, 541
+  steps(0, 0): 188, 108, 200; 1098, 372
+  steps(0, 1): 194, 137, 191; 1099, 641
+  steps(3, 11): 192, 147, 187; 1100, 645
+  steps(3, 10): 183, 103, 193; 1099, 378
+  steps(8, 40): 183, 142, 215; 1100, 645
+  evens(0,): 209, 104, 204; 1245, 445
+  evens(1,): 207, 76, 208; 1245, 275
+  evens(6,): 214, 104, 228; 1245, 448
+  evens(7,): 203, 78, 208; 1245, 275
+  evens(1000000000000000000000000000000,): 199, 116, 201; 1245, 448
+  evens(1000000000000000000000000000001,): 198, 79, 201; 1245, 275
+  boxes(5, 0): 253, 109, 270; 1659, 536
+  boxes(5, 1): 267, 504, 284; 1659, 3107  MORE THAN 100 ms SLOWER
+  boxes(0, 1999): 249, 87, 249; 1659, 343
+  chosen(2, 2): 333, 360, 333; 2094, 2225
+  chosen(3, 2): 332, 357, 399; 2096, 2229
+  chosen(0, 5): 341, 349, 326; 2096, 2229
+  capped(2, 2): 227, 254, 221; 1425, 1593
+  capped(3, 2): 225, 251, 226; 1427, 1597
+  capped(0, 5): 224, 250, 226; 1427, 1597
+  A4Tests.lean:188:cs.any: 162, 173, 166; 967, 1001
+  A4Tests.lean:190:cs.any: 160, 168, 162; 946, 980
+  M7MaxTests.lean:56:maxF.any: 217, 232, 212; 1328, 1421
+  M8Tests.lean:40:sides.any: 1300, 1300, 1289; 9692, 9733
+  M8Tests.lean:41:sides.any: 199, 206, 199; 1200, 1241
+  M8Tests.lean:44:unreadSide.any: 327, 324, 335; 1999, 2040
+  M8Tests.lean:45:sidesBare.any: 1290, 1304, 1288; 9733, 9774
+  M8Tests.lean:251:readTwice.any: 275, 293, 285; 1690, 1737
+  either0: 164, 175, 167; 997, 1071
+  either1: 428, 430, 432; 2955, 3028
+  either2: 432, 441, 442; 2957, 3030
+  either7: 448, 453, 443; 3052, 3125
+  either10: 235, 255, 237; 1395, 1469
+  either24: 229, 242, 235; 1407, 1481
+  split0: 147, 157, 146; 822, 856
+  split4: 229, 232, 229; 1330, 1364
+  split7: 200, 200, 199; 1136, 1170
+  split10: 154, 160, 154; 868, 902
+  split13: 231, 239, 233; 1353, 1387
+  split35: 163, 166, 157; 933, 967
+  tiers(10, 2): 249, 125, 249; 1629, 608
+  tiers(5, 2): 251, 124, 253; 1629, 608
+  tiers(4, 2): 259, 99, 257; 1629, 370
+  tiers(1, 0): 248, 126, 254; 1629, 603
+  tiers(0, 0): 257, 101, 245; 1627, 365
+  shades(3, 11): 192, 170, 195; 1161, 790
+  shades(3, 10): 192, 137, 196; 1161, 452
+  shades(0, 3): 191, 168, 186; 1161, 784
+  shades(0, 2): 187, 134, 189; 1161, 447
+  shades(10, 100): 187, 170, 190; 1161, 795
+  turns(5, 9): 201, 141, 191; 1135, 639
+  turns(5, 8): 185, 110, 201; 1135, 373
+  turns(0, 0): 203, 154, 195; 1134, 631
+  turns(40, 45): 192, 142, 204; 1135, 640
+  turns(40, 44): 207, 106, 192; 1135, 372
+  quoted(3, 17): 193, 149, 196; 1102, 672
+  quoted(3, 16): 179, 109, 180; 1102, 399
+  quoted(0, 5): 185, 148, 187; 1102, 667
+  quoted(0, 4): 184, 107, 190; 1102, 396
+  spare(5, 4): 267, 115, 262; 1663, 531
+  spare(7, 4): 273, 102, 265; 1663, 325
+  spare(0, 1): 269, 82, 254; 1663, 325
+  spare(0, 2): 254, 113, 261; 1663, 528
+  boxes(5, 2): 253, 511, 257; 1660, 3097  MORE THAN 100 ms SLOWER
+  boxes(5, 7): 259, 486, 271; 1660, 3034  MORE THAN 100 ms SLOWER
+  boxes(50, 3): 261, 531, 262; 1660, 3086  MORE THAN 100 ms SLOWER
+  boxes(0, 1): 257, 490, 257; 1660, 3109  MORE THAN 100 ms SLOWER
+  crates(5, 0): 308, 138, 309; 2122, 694
+  crates(5, 1): 296, 467, 305; 2122, 3525  MORE THAN 100 ms SLOWER
+  crates(9, 4): 305, 463, 310; 2122, 3504  MORE THAN 100 ms SLOWER
+  trays(5, 0): 255, 131, 256; 1691, 613
+  trays(5, 1): 260, 507, 261; 1691, 3153  MORE THAN 100 ms SLOWER
+  trays(12, 7): 257, 464, 253; 1691, 3011  MORE THAN 100 ms SLOWER

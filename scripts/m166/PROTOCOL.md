@@ -44,3 +44,5 @@ Brief: `doc/TASK-LEAN-AFTER-1258.md`, M166 (PR 1314). Base: be9e3a710e05983cd126
 - *Requests*: every dense and progressively filling one of step M159 (62), five rounds; and the 623 short ones, three rounds. On the bakeries and exams it is the command `rows`, because the rule packs those.
 - *Depth*: the smallest `maxRecDepth` of each command on nine requests of every kind, added last.
 - *Conditions*, fixed before this run: the same message, theorem and axioms; the dense ones together at most 1.00 of today's time and none more than 100 ms slower at the median; the short ones together at most 1.02; **no request needs more heartbeats than today**, since that would be an acceptance lost at a limit.
+
+**Since step M166A** the command that is called `today` here is `#m159_before`, because `#logic_neg_confirm` has the check of step M166. The recorded runs used `#logic_neg_confirm` as it was then.

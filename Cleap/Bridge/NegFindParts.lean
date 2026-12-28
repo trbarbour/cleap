@@ -16,7 +16,7 @@ doc/reports/REPORT-LU2.md, section 4; doc/trace/LU4.md. The command is in `Cleap
    nothing unchecked is shown.
 4. **The words**, and the reasons to ask the table (`Why`).
 
-`limits`, `direct` and `reply` are the command as step LU4 had it, without requested sums, with shorter sums in the search, and with one reason after two stops. **The studies M143 to M145 compare with them. The command has its own.**
+`limits`, `direct` and `reply` are the command as step LU4 had it, without requested sums, with shorter sums in the search, and with one reason after two stops. **The studies M143 to M145 compare with them. The command has its own** (`commandLimits`).
 -/
 
 namespace Cleap.Bridge.NegFind
@@ -220,8 +220,12 @@ inductive Found where
   | yes (y : List Nat)
   | stopped (why : End)
 
-/-- Step M92's limits, with step M113's 1,024 bits for the tables: step LU4's setting. The command's is `evenLimits`. -/
+/-- Step M92's limits, with step M113's 1,024 bits for the tables: step LU4's setting. The command's is `commandLimits`. -/
 def limits : M92Joint.Limits := { caps := { table := 1024 } }
+
+/-- **The command's limits**: `limits`, with 1,024 bits for the last sum of a derivation too. The sums of the rounds stay at 128, since longer ones can push out a fact that an answer needs (step M155).
+No answer is lost: `command_keeps` in `Cleap/Tests/M155Limits.lean`. -/
+def commandLimits : M92Joint.Limits := { limits with caps := { limits.caps with final := 1024 } }
 
 /-- **The search**, a program without effects. Rows that a sum takes 0 times are left out of the evidence. -/
 def search (n : Nat) (gs : List Con) (lim : M92Joint.Limits := limits) : Found := match (M113Look.run n gs lim).found with
@@ -239,6 +243,31 @@ def privateNames (n : Nat) (ops : List String) : List String := (List.range n).m
 
 /-- No term of a row is left out for want of a name. -/
 theorem privateNames_length {n : Nat} {ops : List String} : (privateNames n ops).length = n := by simp [privateNames]
+
+/-- The names of all the private unknowns that a definition binds before its result, outermost first. As `GraphGen.leadingUnknowns`, but named sums and guards may stand between them. -/
+def unknowns : Expr → List Name
+  | .letE x _ val body _ => if val.getAppFn.isConstOf ``Logic.free then x.eraseMacroScopes :: unknowns body else unknowns body
+  | .mdata _ e => unknowns e
+  | e@(.app _ body) => if e.isAppOf ``Logic.ensure then unknowns body else []
+  | _ => []
+
+/-- The same names, each different: the second `b` is `b#2`. -/
+def apart (names : List Name) : List String :=
+  names.zipIdx.map fun (x, i) => match (names.take i).count x with
+    | 0 => toString x
+    | k + 1 => s!"{x}#{k + 2}"
+
+/-- **A name for each of the `n` private unknowns**, innermost first. `operandNames` knows the ones at the front of the query only, so here they are read from the whole definition. If their number isn't `n`,
+the unknowns are numbered, so no name is given to the wrong one. -/
+def allNames (n : Nat) (args : Array Expr) : MetaM (List String) := do
+  for x in args do
+    let some (.str q "negQuery") := x.getAppFn.constName? | continue
+    unless (← getEnv).contains (q ++ `pubs) do break
+    let inputs := (← GraphGen.readPubs q).map (·.pos)
+    let some body := Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q)) | break
+    let names := (apart (unknowns body)).zipIdx.filterMap fun (x, j) => if j ∈ inputs then none else some x
+    if names.length = n then return names.reverse
+  return privateNames n []
 
 /-- `2·x + y + 3`, or `0`. The names and coefficients have the outermost unknown first. -/
 def sumText (names : List String) (cs : List Nat) (k : Nat) : String :=

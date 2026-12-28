@@ -34,17 +34,25 @@ Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 set_option maxHeartbeats 2000 in
 #m144_find far.replyAny (Request.any far.input) runFar
 
-/-! `#logic_neg_find` has this form since step M143A. -/
+/-! `#logic_neg_find` has this form since step M143A. Since step M155 it answers `far` directly, so the number is longer here, `10¹⁵⁴`. -/
+
+@[logic] def farther : N :=
+  let a : N := free; let b : N := free
+  atom!(20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * a =
+    20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * b + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) &> a
+#guard_msgs (drop info) in #logic_graph farther
+#guard_msgs (drop info) in #logic_neg_table farther rules [guardAtom, letFree, guardsClash]
+def runFarther : RunReport farther.ctx farther.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-error: #logic_neg_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the length of the last sum, about 257 bits),
+error: #logic_neg_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the numbers in a table),
 and it stopped at Lean's heartbeat limit (2000), while its reply was read.
 cuts of the round, read but not checked by the kernel: none
 Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 -/
 #guard_msgs in
 set_option maxHeartbeats 2000 in
-#logic_neg_find far.replyAny (Request.any far.input) runFar
+#logic_neg_find farther.replyAny (Request.any farther.input) runFarther
 
 /-! ## Other requests -/
 

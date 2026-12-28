@@ -11,9 +11,9 @@ open Cleap.Bridge Cleap.Bridge.NegTable Cleap.Bridge.NegFind
 
 namespace Cleap.Tests.M135BTests
 
-/-! ## A miss with the command's own limits, which the table answers
+/-! ## Long sums: an answer with the command's own limits, and a miss that the table answers
 
-`2c·a = 2c·b + c` for `c = 10⁷⁷`. The last sum of the derivation needs 257 bits, and 256 are allowed. -/
+`2c·a = 2c·b + c`. For `c = 10⁷⁷` the last sum of the derivation needs 257 bits. The command allows 1,024 since step M155, and 256 before. For `c = 10¹⁵⁴` the numbers of the search's tables go beyond 1,024 bits. -/
 
 @[logic] def far : N :=
   let a : N := free; let b : N := free
@@ -24,13 +24,30 @@ namespace Cleap.Tests.M135BTests
 def runFar : RunReport far.ctx far.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
-certified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)
-reason: the guards contradict one another: b ≥ a (guard 1 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000), a ≥ b + 1 (guard 1 divided by 200000000000000000000000000000000000000000000000000000000000000000000000000000); together b ≥ b + 1
-cuts of the round, beside the outcome: none
+info: no result at this input, since these can't hold together:
+  guard 1: 200000000000000000000000000000000000000000000000000000000000000000000000000000·a ≤ 200000000000000000000000000000000000000000000000000000000000000000000000000000·b + 100000000000000000000000000000000000000000000000000000000000000000000000000000
+  guard 1: 200000000000000000000000000000000000000000000000000000000000000000000000000000·b + 100000000000000000000000000000000000000000000000000000000000000000000000000000 ≤ 200000000000000000000000000000000000000000000000000000000000000000000000000000·a
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find far.replyAny (Request.any far.input) runFar
+
+@[logic] def farther : N :=
+  let a : N := free; let b : N := free
+  atom!(20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * a =
+    20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * b + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) &> a
+#guard_msgs (drop info) in #logic_graph farther
+#guard_msgs (drop info) in #logic_neg_table farther rules [guardAtom, letFree, guardsClash]
+def runFarther : RunReport farther.ctx farther.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+certified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)
+reason: the guards contradict one another: b ≥ a (guard 1 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), a ≥ b + 1 (guard 1 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); together b ≥ b + 1
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_find farther.replyAny (Request.any farther.input) runFarther
 
 /-! ## Each limit by itself, and what the user then gets -/
 
@@ -97,12 +114,16 @@ run_elab do
   logInfo m!"usual: {← short e}"
   logInfo m!"no divisors: {← short e { limits with divisors := 0 }}"
 
-/-! **Longer sums, the kernel still checks them.** With 1,024 bits for the last sum `far` has the same kind of answer as with small numbers. -/
+/-! **Longer sums, the kernel still checks them.** With 1,024 bits for the last sum `far` has the same kind of answer as with small numbers, and with step LU4's 256 it goes to the table. -/
 
 /--
+info: the table, for Cleap.Bridge.NegFind.Why.stopped (Cleap.Bridge.NegFind.End.limit), certified
+---
 info: itself, no result at this input, since these can't hold together
 -/
 #guard_msgs in
-run_elab do logInfo (← short (← `(far.replyAny (Request.any far.input) runFar)) (caps ({ · with final := 1024 })))
+run_elab do
+  logInfo (← short (← `(far.replyAny (Request.any far.input) runFar)))
+  logInfo (← short (← `(far.replyAny (Request.any far.input) runFar)) commandLimits)
 
 end Cleap.Tests.M135BTests
