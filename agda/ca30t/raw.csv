@@ -1,0 +1,939 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"64 keys, 1 block, 16 ends, 1 row",v,1,0.818,0.849
+1,"64 keys, 1 block, 16 ends, 16 far apart",s,1,1.097,1.390
+1,"64 keys, 1 block, 16 ends, 16 far apart",r,1,2.334,3.860
+1,"64 keys, 1 block, 16 ends, 16 far apart",b,1,2.395,4.109
+1,"64 keys, 1 block, 16 ends, 16 far apart",w,1,2.341,4.128
+1,"64 keys, 1 block, 16 ends, 16 far apart",v,1,1.003,1.411
+1,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",s,1,7.543,16.897
+1,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",r,1,11.806,62.482
+1,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",b,1,11.173,37.562
+1,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",w,1,10.879,37.606
+1,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",v,1,7.484,16.918
+1,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",s,1,7.091,15.547
+1,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",r,1,12.021,61.931
+1,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",b,1,21.590,64.941
+1,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",w,1,12.005,61.975
+1,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",v,1,7.175,15.567
+1,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",s,1,7.708,16.866
+1,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",r,1,12.660,62.452
+1,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",b,1,14.975,58.899
+1,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",w,1,12.210,62.496
+1,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",v,1,7.763,16.887
+1,"64 keys, 1 block, 16 ends, 1 row 256 times",s,1,6.721,15.130
+1,"64 keys, 1 block, 16 ends, 1 row 256 times",r,1,11.750,61.833
+1,"64 keys, 1 block, 16 ends, 1 row 256 times",b,1,6.898,15.986
+1,"64 keys, 1 block, 16 ends, 1 row 256 times",w,1,6.284,16.030
+1,"64 keys, 1 block, 16 ends, 1 row 256 times",v,1,6.876,15.150
+1,"64 keys, 1 block, 16 ends, 256 misses",s,1,2.493,4.118
+1,"64 keys, 1 block, 16 ends, 256 misses",r,1,2.805,5.524
+1,"64 keys, 1 block, 16 ends, 256 misses",b,1,1.695,2.042
+1,"64 keys, 1 block, 16 ends, 256 misses",w,1,1.489,2.059
+1,"64 keys, 1 block, 16 ends, 256 misses",v,1,2.326,4.138
+1,"256 keys, 2 blocks, 32 ends, 1 row",s,1,4.931,10.145
+1,"256 keys, 2 blocks, 32 ends, 1 row",r,1,23.718,5.828
+1,"256 keys, 2 blocks, 32 ends, 1 row",b,1,23.287,5.937
+1,"256 keys, 2 blocks, 32 ends, 1 row",w,1,23.414,6.069
+1,"256 keys, 2 blocks, 32 ends, 1 row",v,1,5.347,10.187
+1,"256 keys, 2 blocks, 32 ends, 16 far apart",s,1,11.759,13.207
+1,"256 keys, 2 blocks, 32 ends, 16 far apart",r,1,38.348,51.356
+1,"256 keys, 2 blocks, 32 ends, 16 far apart",b,1,40.797,50.818
+1,"256 keys, 2 blocks, 32 ends, 16 far apart",w,1,39.942,50.951
+1,"256 keys, 2 blocks, 32 ends, 16 far apart",v,1,10.638,13.249
+1,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",s,1,153.472,94.515
+1,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",r,1,296.461,800.701
+1,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",b,1,188.931,416.754
+1,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",w,1,180.605,416.912
+1,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",v,1,147.727,94.557
+1,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",s,1,114.807,79.499
+1,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",r,1,287.436,797.243
+1,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",b,1,300.680,785.380
+1,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",w,1,272.258,797.401
+1,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",v,1,111.792,79.541
+1,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",s,1,158.044,94.326
+1,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",r,1,294.935,800.495
+1,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",b,1,279.883,753.553
+1,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",w,1,269.299,800.653
+1,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",v,1,149.233,94.368
+1,"256 keys, 2 blocks, 32 ends, 1 row 256 times",s,1,84.801,70.903
+1,"256 keys, 2 blocks, 32 ends, 1 row 256 times",r,1,285.587,796.999
+1,"256 keys, 2 blocks, 32 ends, 1 row 256 times",b,1,89.643,79.953
+1,"256 keys, 2 blocks, 32 ends, 1 row 256 times",w,1,92.858,80.112
+1,"256 keys, 2 blocks, 32 ends, 1 row 256 times",v,1,74.045,70.946
+1,"256 keys, 2 blocks, 32 ends, 256 misses",s,1,8.166,23.189
+1,"256 keys, 2 blocks, 32 ends, 256 misses",r,1,25.938,42.594
+1,"256 keys, 2 blocks, 32 ends, 256 misses",b,1,21.543,9.880
+1,"256 keys, 2 blocks, 32 ends, 256 misses",w,1,20.768,10.011
+1,"256 keys, 2 blocks, 32 ends, 256 misses",v,1,8.515,23.231
+1,"64 keys, 32 blocks, 512 ends, 1 row",s,1,2.933,6.330
+1,"64 keys, 32 blocks, 512 ends, 1 row",r,1,4.210,4.110
+1,"64 keys, 32 blocks, 512 ends, 1 row",b,1,4.052,4.044
+1,"64 keys, 32 blocks, 512 ends, 1 row",w,1,4.853,4.474
+1,"64 keys, 32 blocks, 512 ends, 1 row",v,1,4.375,4.537
+1,"64 keys, 32 blocks, 512 ends, 16 far apart",s,1,16.965,14.778
+1,"64 keys, 32 blocks, 512 ends, 16 far apart",r,1,7.937,18.389
+1,"64 keys, 32 blocks, 512 ends, 16 far apart",b,1,6.923,10.588
+1,"64 keys, 32 blocks, 512 ends, 16 far apart",w,1,7.581,11.020
+1,"64 keys, 32 blocks, 512 ends, 16 far apart",v,1,6.740,11.082
+1,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",s,1,385.186,146.576
+1,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",r,1,64.229,253.966
+1,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",b,1,33.570,57.647
+1,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",w,1,32.242,58.104
+1,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",v,1,32.151,58.166
+1,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",s,1,243.536,100.872
+1,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",r,1,65.102,253.348
+1,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",b,1,64.450,117.832
+1,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",w,1,61.287,253.805
+1,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",v,1,61.063,253.867
+1,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",s,1,380.818,143.519
+1,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",r,1,63.061,253.524
+1,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",b,1,34.417,79.165
+1,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",w,1,62.922,253.980
+1,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",v,1,62.049,254.043
+1,"64 keys, 32 blocks, 512 ends, 1 row 256 times",s,1,23.800,29.225
+1,"64 keys, 32 blocks, 512 ends, 1 row 256 times",r,1,61.982,253.154
+1,"64 keys, 32 blocks, 512 ends, 1 row 256 times",b,1,24.454,35.504
+1,"64 keys, 32 blocks, 512 ends, 1 row 256 times",w,1,25.446,35.960
+1,"64 keys, 32 blocks, 512 ends, 1 row 256 times",v,1,24.261,36.023
+1,"64 keys, 32 blocks, 512 ends, 256 misses",s,1,15.692,29.257
+1,"64 keys, 32 blocks, 512 ends, 256 misses",r,1,17.055,114.056
+1,"64 keys, 32 blocks, 512 ends, 256 misses",b,1,4.366,5.298
+1,"64 keys, 32 blocks, 512 ends, 256 misses",w,1,4.459,5.728
+1,"64 keys, 32 blocks, 512 ends, 256 misses",v,1,5.066,5.791
+1,"64 keys, 4 blocks, 2^64 ends, 1 row",r,1,3.618,1.869
+1,"64 keys, 4 blocks, 2^64 ends, 1 row",b,1,3.437,2.034
+1,"64 keys, 4 blocks, 2^64 ends, 1 row",w,1,3.501,2.091
+1,"64 keys, 4 blocks, 2^64 ends, 1 row",v,1,4.314,2.479
+1,"64 keys, 4 blocks, 2^64 ends, 16 far apart",r,1,16.255,11.386
+1,"64 keys, 4 blocks, 2^64 ends, 16 far apart",b,1,14.270,13.047
+1,"64 keys, 4 blocks, 2^64 ends, 16 far apart",w,1,14.345,13.106
+1,"64 keys, 4 blocks, 2^64 ends, 16 far apart",v,1,15.218,13.494
+1,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",r,1,166.845,183.655
+1,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",b,1,106.785,165.550
+1,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",w,1,105.288,165.634
+1,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",v,1,108.604,166.023
+1,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",r,1,168.320,183.103
+1,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",b,1,180.074,207.181
+1,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",w,1,172.048,183.187
+1,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",v,1,170.195,183.576
+1,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",r,1,164.886,183.584
+1,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",b,1,110.523,188.079
+1,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",w,1,164.817,183.669
+1,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",v,1,166.188,184.057
+1,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",r,1,164.421,182.996
+1,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",b,1,93.357,142.538
+1,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",w,1,92.931,142.622
+1,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",v,1,93.144,143.010
+1,"64 keys, 4 blocks, 2^64 ends, 256 misses",r,1,6.298,16.713
+1,"64 keys, 4 blocks, 2^64 ends, 256 misses",b,1,3.220,3.011
+1,"64 keys, 4 blocks, 2^64 ends, 256 misses",w,1,3.040,3.068
+1,"64 keys, 4 blocks, 2^64 ends, 256 misses",v,1,3.987,3.456
+1,start and stop,-,0,0.367,0.073
+1,"64 keys, 1 block, 16 ends, 1 row",s,1,0.778,0.828
+1,"64 keys, 1 block, 16 ends, 1 row",r,1,0.928,0.555
+1,"64 keys, 1 block, 16 ends, 1 row",b,1,0.890,0.593
+1,"64 keys, 1 block, 16 ends, 1 row",w,1,0.916,0.610
+2,"64 keys, 1 block, 16 ends, 16 far apart",v,1,1.001,1.411
+2,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",s,1,7.157,16.897
+2,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",r,1,11.909,62.482
+2,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",b,1,10.624,37.562
+2,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",w,1,10.004,37.606
+2,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",v,1,6.738,16.918
+2,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",s,1,5.800,15.547
+2,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",r,1,11.320,61.931
+2,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",b,1,19.678,64.941
+2,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",w,1,10.749,61.975
+2,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",v,1,6.256,15.567
+2,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",s,1,6.363,16.866
+2,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",r,1,11.650,62.452
+2,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",b,1,13.287,58.899
+2,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",w,1,10.641,62.496
+2,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",v,1,6.421,16.887
+2,"64 keys, 1 block, 16 ends, 1 row 256 times",s,1,5.176,15.130
+2,"64 keys, 1 block, 16 ends, 1 row 256 times",r,1,10.437,61.833
+2,"64 keys, 1 block, 16 ends, 1 row 256 times",b,1,6.169,15.986
+2,"64 keys, 1 block, 16 ends, 1 row 256 times",w,1,5.244,16.030
+2,"64 keys, 1 block, 16 ends, 1 row 256 times",v,1,5.564,15.150
+2,"64 keys, 1 block, 16 ends, 256 misses",s,1,1.993,4.118
+2,"64 keys, 1 block, 16 ends, 256 misses",r,1,2.820,5.524
+2,"64 keys, 1 block, 16 ends, 256 misses",b,1,1.337,2.042
+2,"64 keys, 1 block, 16 ends, 256 misses",w,1,1.339,2.059
+2,"64 keys, 1 block, 16 ends, 256 misses",v,1,1.888,4.138
+2,"256 keys, 2 blocks, 32 ends, 1 row",s,1,4.850,10.145
+2,"256 keys, 2 blocks, 32 ends, 1 row",r,1,21.905,5.828
+2,"256 keys, 2 blocks, 32 ends, 1 row",b,1,22.216,5.937
+2,"256 keys, 2 blocks, 32 ends, 1 row",w,1,21.924,6.069
+2,"256 keys, 2 blocks, 32 ends, 1 row",v,1,4.043,10.187
+2,"256 keys, 2 blocks, 32 ends, 16 far apart",s,1,11.715,13.207
+2,"256 keys, 2 blocks, 32 ends, 16 far apart",r,1,36.266,51.356
+2,"256 keys, 2 blocks, 32 ends, 16 far apart",b,1,40.277,50.818
+2,"256 keys, 2 blocks, 32 ends, 16 far apart",w,1,38.725,50.951
+2,"256 keys, 2 blocks, 32 ends, 16 far apart",v,1,9.414,13.249
+2,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",s,1,148.606,94.515
+2,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",r,1,284.260,800.701
+2,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",b,1,192.710,416.754
+2,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",w,1,178.884,416.912
+2,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",v,1,152.342,94.557
+2,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",s,1,112.050,79.499
+2,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",r,1,285.199,797.243
+2,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",b,1,309.461,785.380
+2,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",w,1,291.260,797.401
+2,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",v,1,119.825,79.541
+2,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",s,1,158.730,94.326
+2,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",r,1,288.828,800.495
+2,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",b,1,293.091,753.553
+2,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",w,1,276.509,800.653
+2,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",v,1,149.171,94.368
+2,"256 keys, 2 blocks, 32 ends, 1 row 256 times",s,1,87.255,70.903
+2,"256 keys, 2 blocks, 32 ends, 1 row 256 times",r,1,288.792,796.999
+2,"256 keys, 2 blocks, 32 ends, 1 row 256 times",b,1,94.117,79.953
+2,"256 keys, 2 blocks, 32 ends, 1 row 256 times",w,1,95.396,80.112
+2,"256 keys, 2 blocks, 32 ends, 1 row 256 times",v,1,78.209,70.946
+2,"256 keys, 2 blocks, 32 ends, 256 misses",s,1,9.767,23.189
+2,"256 keys, 2 blocks, 32 ends, 256 misses",r,1,26.674,42.594
+2,"256 keys, 2 blocks, 32 ends, 256 misses",b,1,20.299,9.880
+2,"256 keys, 2 blocks, 32 ends, 256 misses",w,1,21.102,10.011
+2,"256 keys, 2 blocks, 32 ends, 256 misses",v,1,9.366,23.231
+2,"64 keys, 32 blocks, 512 ends, 1 row",s,1,3.115,6.330
+2,"64 keys, 32 blocks, 512 ends, 1 row",r,1,4.305,4.110
+2,"64 keys, 32 blocks, 512 ends, 1 row",b,1,4.186,4.044
+2,"64 keys, 32 blocks, 512 ends, 1 row",w,1,4.450,4.474
+2,"64 keys, 32 blocks, 512 ends, 1 row",v,1,4.640,4.537
+2,"64 keys, 32 blocks, 512 ends, 16 far apart",s,1,17.434,14.778
+2,"64 keys, 32 blocks, 512 ends, 16 far apart",r,1,8.258,18.389
+2,"64 keys, 32 blocks, 512 ends, 16 far apart",b,1,7.499,10.588
+2,"64 keys, 32 blocks, 512 ends, 16 far apart",w,1,6.989,11.020
+2,"64 keys, 32 blocks, 512 ends, 16 far apart",v,1,6.961,11.082
+2,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",s,1,388.570,146.576
+2,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",r,1,65.986,253.966
+2,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",b,1,31.899,57.647
+2,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",w,1,31.029,58.104
+2,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",v,1,31.986,58.166
+2,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",s,1,242.508,100.872
+2,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",r,1,63.569,253.348
+2,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",b,1,64.400,117.832
+2,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",w,1,63.633,253.805
+2,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",v,1,63.220,253.867
+2,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",s,1,393.976,143.519
+2,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",r,1,66.733,253.524
+2,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",b,1,37.313,79.165
+2,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",w,1,65.399,253.980
+2,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",v,1,65.648,254.043
+2,"64 keys, 32 blocks, 512 ends, 1 row 256 times",s,1,26.809,29.225
+2,"64 keys, 32 blocks, 512 ends, 1 row 256 times",r,1,65.793,253.154
+2,"64 keys, 32 blocks, 512 ends, 1 row 256 times",b,1,27.265,35.504
+2,"64 keys, 32 blocks, 512 ends, 1 row 256 times",w,1,26.708,35.960
+2,"64 keys, 32 blocks, 512 ends, 1 row 256 times",v,1,27.281,36.023
+2,"64 keys, 32 blocks, 512 ends, 256 misses",s,1,17.146,29.257
+2,"64 keys, 32 blocks, 512 ends, 256 misses",r,1,18.760,114.056
+2,"64 keys, 32 blocks, 512 ends, 256 misses",b,1,5.392,5.298
+2,"64 keys, 32 blocks, 512 ends, 256 misses",w,1,4.640,5.728
+2,"64 keys, 32 blocks, 512 ends, 256 misses",v,1,5.042,5.791
+2,"64 keys, 4 blocks, 2^64 ends, 1 row",r,1,4.031,1.869
+2,"64 keys, 4 blocks, 2^64 ends, 1 row",b,1,3.807,2.034
+2,"64 keys, 4 blocks, 2^64 ends, 1 row",w,1,3.580,2.091
+2,"64 keys, 4 blocks, 2^64 ends, 1 row",v,1,4.516,2.479
+2,"64 keys, 4 blocks, 2^64 ends, 16 far apart",r,1,17.134,11.386
+2,"64 keys, 4 blocks, 2^64 ends, 16 far apart",b,1,16.067,13.047
+2,"64 keys, 4 blocks, 2^64 ends, 16 far apart",w,1,16.028,13.106
+2,"64 keys, 4 blocks, 2^64 ends, 16 far apart",v,1,16.193,13.494
+2,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",r,1,175.616,183.655
+2,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",b,1,109.013,165.550
+2,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",w,1,110.245,165.634
+2,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",v,1,109.243,166.023
+2,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",r,1,172.673,183.103
+2,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",b,1,181.016,207.181
+2,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",w,1,171.658,183.187
+2,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",v,1,172.179,183.576
+2,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",r,1,172.775,183.584
+2,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",b,1,115.978,188.079
+2,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",w,1,168.789,183.669
+2,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",v,1,172.662,184.057
+2,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",r,1,170.940,182.996
+2,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",b,1,96.261,142.538
+2,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",w,1,95.546,142.622
+2,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",v,1,96.232,143.010
+2,"64 keys, 4 blocks, 2^64 ends, 256 misses",r,1,6.331,16.713
+2,"64 keys, 4 blocks, 2^64 ends, 256 misses",b,1,3.307,3.011
+2,"64 keys, 4 blocks, 2^64 ends, 256 misses",w,1,3.131,3.068
+2,"64 keys, 4 blocks, 2^64 ends, 256 misses",v,1,4.166,3.456
+2,start and stop,-,0,0.434,0.073
+2,"64 keys, 1 block, 16 ends, 1 row",s,1,0.869,0.828
+2,"64 keys, 1 block, 16 ends, 1 row",r,1,0.902,0.555
+2,"64 keys, 1 block, 16 ends, 1 row",b,1,0.976,0.593
+2,"64 keys, 1 block, 16 ends, 1 row",w,1,0.941,0.610
+2,"64 keys, 1 block, 16 ends, 1 row",v,1,0.723,0.849
+2,"64 keys, 1 block, 16 ends, 16 far apart",s,1,1.046,1.390
+2,"64 keys, 1 block, 16 ends, 16 far apart",r,1,2.090,3.860
+2,"64 keys, 1 block, 16 ends, 16 far apart",b,1,2.283,4.109
+2,"64 keys, 1 block, 16 ends, 16 far apart",w,1,2.184,4.128
+3,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",v,1,7.274,16.918
+3,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",s,1,6.756,15.547
+3,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",r,1,11.764,61.931
+3,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",b,1,20.739,64.941
+3,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",w,1,11.577,61.975
+3,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",v,1,7.117,15.567
+3,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",s,1,6.842,16.866
+3,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",r,1,11.801,62.452
+3,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",b,1,14.816,58.899
+3,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",w,1,11.682,62.496
+3,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",v,1,6.989,16.887
+3,"64 keys, 1 block, 16 ends, 1 row 256 times",s,1,5.842,15.130
+3,"64 keys, 1 block, 16 ends, 1 row 256 times",r,1,11.673,61.833
+3,"64 keys, 1 block, 16 ends, 1 row 256 times",b,1,5.653,15.986
+3,"64 keys, 1 block, 16 ends, 1 row 256 times",w,1,5.866,16.030
+3,"64 keys, 1 block, 16 ends, 1 row 256 times",v,1,5.753,15.150
+3,"64 keys, 1 block, 16 ends, 256 misses",s,1,2.128,4.118
+3,"64 keys, 1 block, 16 ends, 256 misses",r,1,2.504,5.524
+3,"64 keys, 1 block, 16 ends, 256 misses",b,1,1.428,2.042
+3,"64 keys, 1 block, 16 ends, 256 misses",w,1,1.437,2.059
+3,"64 keys, 1 block, 16 ends, 256 misses",v,1,2.099,4.138
+3,"256 keys, 2 blocks, 32 ends, 1 row",s,1,4.192,10.145
+3,"256 keys, 2 blocks, 32 ends, 1 row",r,1,23.156,5.828
+3,"256 keys, 2 blocks, 32 ends, 1 row",b,1,22.997,5.937
+3,"256 keys, 2 blocks, 32 ends, 1 row",w,1,23.448,6.069
+3,"256 keys, 2 blocks, 32 ends, 1 row",v,1,4.355,10.187
+3,"256 keys, 2 blocks, 32 ends, 16 far apart",s,1,12.760,13.207
+3,"256 keys, 2 blocks, 32 ends, 16 far apart",r,1,38.128,51.356
+3,"256 keys, 2 blocks, 32 ends, 16 far apart",b,1,40.940,50.818
+3,"256 keys, 2 blocks, 32 ends, 16 far apart",w,1,42.349,50.951
+3,"256 keys, 2 blocks, 32 ends, 16 far apart",v,1,10.930,13.249
+3,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",s,1,152.745,94.515
+3,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",r,1,283.963,800.701
+3,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",b,1,203.971,416.754
+3,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",w,1,187.310,416.912
+3,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",v,1,158.767,94.557
+3,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",s,1,119.856,79.499
+3,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",r,1,287.590,797.243
+3,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",b,1,304.707,785.380
+3,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",w,1,285.806,797.401
+3,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",v,1,114.431,79.541
+3,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",s,1,156.851,94.326
+3,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",r,1,286.355,800.495
+3,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",b,1,283.893,753.553
+3,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",w,1,280.303,800.653
+3,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",v,1,156.207,94.368
+3,"256 keys, 2 blocks, 32 ends, 1 row 256 times",s,1,83.795,70.903
+3,"256 keys, 2 blocks, 32 ends, 1 row 256 times",r,1,287.877,796.999
+3,"256 keys, 2 blocks, 32 ends, 1 row 256 times",b,1,92.362,79.953
+3,"256 keys, 2 blocks, 32 ends, 1 row 256 times",w,1,96.449,80.112
+3,"256 keys, 2 blocks, 32 ends, 1 row 256 times",v,1,76.564,70.946
+3,"256 keys, 2 blocks, 32 ends, 256 misses",s,1,9.780,23.189
+3,"256 keys, 2 blocks, 32 ends, 256 misses",r,1,28.307,42.594
+3,"256 keys, 2 blocks, 32 ends, 256 misses",b,1,22.527,9.880
+3,"256 keys, 2 blocks, 32 ends, 256 misses",w,1,22.530,10.011
+3,"256 keys, 2 blocks, 32 ends, 256 misses",v,1,9.734,23.231
+3,"64 keys, 32 blocks, 512 ends, 1 row",s,1,3.773,6.330
+3,"64 keys, 32 blocks, 512 ends, 1 row",r,1,4.846,4.110
+3,"64 keys, 32 blocks, 512 ends, 1 row",b,1,4.919,4.044
+3,"64 keys, 32 blocks, 512 ends, 1 row",w,1,5.178,4.474
+3,"64 keys, 32 blocks, 512 ends, 1 row",v,1,5.275,4.537
+3,"64 keys, 32 blocks, 512 ends, 16 far apart",s,1,18.772,14.778
+3,"64 keys, 32 blocks, 512 ends, 16 far apart",r,1,9.409,18.389
+3,"64 keys, 32 blocks, 512 ends, 16 far apart",b,1,8.325,10.588
+3,"64 keys, 32 blocks, 512 ends, 16 far apart",w,1,8.030,11.020
+3,"64 keys, 32 blocks, 512 ends, 16 far apart",v,1,8.439,11.082
+3,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",s,1,398.076,146.576
+3,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",r,1,64.712,253.966
+3,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",b,1,32.379,57.647
+3,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",w,1,31.191,58.104
+3,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",v,1,31.474,58.166
+3,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",s,1,238.684,100.872
+3,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",r,1,65.888,253.348
+3,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",b,1,64.355,117.832
+3,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",w,1,62.770,253.805
+3,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",v,1,62.758,253.867
+3,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",s,1,382.570,143.519
+3,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",r,1,63.415,253.524
+3,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",b,1,35.391,79.165
+3,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",w,1,62.627,253.980
+3,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",v,1,63.259,254.043
+3,"64 keys, 32 blocks, 512 ends, 1 row 256 times",s,1,25.280,29.225
+3,"64 keys, 32 blocks, 512 ends, 1 row 256 times",r,1,63.621,253.154
+3,"64 keys, 32 blocks, 512 ends, 1 row 256 times",b,1,25.710,35.504
+3,"64 keys, 32 blocks, 512 ends, 1 row 256 times",w,1,25.404,35.960
+3,"64 keys, 32 blocks, 512 ends, 1 row 256 times",v,1,27.534,36.023
+3,"64 keys, 32 blocks, 512 ends, 256 misses",s,1,16.549,29.257
+3,"64 keys, 32 blocks, 512 ends, 256 misses",r,1,17.166,114.056
+3,"64 keys, 32 blocks, 512 ends, 256 misses",b,1,4.440,5.298
+3,"64 keys, 32 blocks, 512 ends, 256 misses",w,1,5.250,5.728
+3,"64 keys, 32 blocks, 512 ends, 256 misses",v,1,5.201,5.791
+3,"64 keys, 4 blocks, 2^64 ends, 1 row",r,1,3.804,1.869
+3,"64 keys, 4 blocks, 2^64 ends, 1 row",b,1,3.567,2.034
+3,"64 keys, 4 blocks, 2^64 ends, 1 row",w,1,3.761,2.091
+3,"64 keys, 4 blocks, 2^64 ends, 1 row",v,1,4.361,2.479
+3,"64 keys, 4 blocks, 2^64 ends, 16 far apart",r,1,17.078,11.386
+3,"64 keys, 4 blocks, 2^64 ends, 16 far apart",b,1,15.326,13.047
+3,"64 keys, 4 blocks, 2^64 ends, 16 far apart",w,1,15.185,13.106
+3,"64 keys, 4 blocks, 2^64 ends, 16 far apart",v,1,16.006,13.494
+3,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",r,1,170.664,183.655
+3,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",b,1,107.317,165.550
+3,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",w,1,108.342,165.634
+3,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",v,1,108.727,166.023
+3,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",r,1,170.430,183.103
+3,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",b,1,181.084,207.181
+3,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",w,1,168.281,183.187
+3,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",v,1,171.394,183.576
+3,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",r,1,172.600,183.584
+3,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",b,1,116.459,188.079
+3,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",w,1,172.831,183.669
+3,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",v,1,170.590,184.057
+3,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",r,1,171.073,182.996
+3,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",b,1,104.797,142.538
+3,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",w,1,93.382,142.622
+3,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",v,1,93.464,143.010
+3,"64 keys, 4 blocks, 2^64 ends, 256 misses",r,1,6.288,16.713
+3,"64 keys, 4 blocks, 2^64 ends, 256 misses",b,1,3.012,3.011
+3,"64 keys, 4 blocks, 2^64 ends, 256 misses",w,1,3.013,3.068
+3,"64 keys, 4 blocks, 2^64 ends, 256 misses",v,1,4.335,3.456
+3,start and stop,-,0,0.505,0.073
+3,"64 keys, 1 block, 16 ends, 1 row",s,1,0.678,0.828
+3,"64 keys, 1 block, 16 ends, 1 row",r,1,0.947,0.555
+3,"64 keys, 1 block, 16 ends, 1 row",b,1,1.027,0.593
+3,"64 keys, 1 block, 16 ends, 1 row",w,1,0.980,0.610
+3,"64 keys, 1 block, 16 ends, 1 row",v,1,0.767,0.849
+3,"64 keys, 1 block, 16 ends, 16 far apart",s,1,1.023,1.390
+3,"64 keys, 1 block, 16 ends, 16 far apart",r,1,2.325,3.860
+3,"64 keys, 1 block, 16 ends, 16 far apart",b,1,2.273,4.109
+3,"64 keys, 1 block, 16 ends, 16 far apart",w,1,2.376,4.128
+3,"64 keys, 1 block, 16 ends, 16 far apart",v,1,1.123,1.411
+3,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",s,1,7.887,16.897
+3,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",r,1,13.133,62.482
+3,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",b,1,10.716,37.562
+3,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",w,1,10.894,37.606
+4,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",v,1,6.860,15.567
+4,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",s,1,7.402,16.866
+4,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",r,1,11.779,62.452
+4,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",b,1,14.566,58.899
+4,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",w,1,12.669,62.496
+4,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",v,1,7.491,16.887
+4,"64 keys, 1 block, 16 ends, 1 row 256 times",s,1,8.173,15.130
+4,"64 keys, 1 block, 16 ends, 1 row 256 times",r,1,11.245,61.833
+4,"64 keys, 1 block, 16 ends, 1 row 256 times",b,1,7.063,15.986
+4,"64 keys, 1 block, 16 ends, 1 row 256 times",w,1,6.562,16.030
+4,"64 keys, 1 block, 16 ends, 1 row 256 times",v,1,6.829,15.150
+4,"64 keys, 1 block, 16 ends, 256 misses",s,1,2.410,4.118
+4,"64 keys, 1 block, 16 ends, 256 misses",r,1,2.633,5.524
+4,"64 keys, 1 block, 16 ends, 256 misses",b,1,1.427,2.042
+4,"64 keys, 1 block, 16 ends, 256 misses",w,1,1.540,2.059
+4,"64 keys, 1 block, 16 ends, 256 misses",v,1,2.212,4.138
+4,"256 keys, 2 blocks, 32 ends, 1 row",s,1,5.688,10.145
+4,"256 keys, 2 blocks, 32 ends, 1 row",r,1,23.500,5.828
+4,"256 keys, 2 blocks, 32 ends, 1 row",b,1,22.270,5.937
+4,"256 keys, 2 blocks, 32 ends, 1 row",w,1,22.807,6.069
+4,"256 keys, 2 blocks, 32 ends, 1 row",v,1,4.356,10.187
+4,"256 keys, 2 blocks, 32 ends, 16 far apart",s,1,11.927,13.207
+4,"256 keys, 2 blocks, 32 ends, 16 far apart",r,1,37.480,51.356
+4,"256 keys, 2 blocks, 32 ends, 16 far apart",b,1,41.445,50.818
+4,"256 keys, 2 blocks, 32 ends, 16 far apart",w,1,41.160,50.951
+4,"256 keys, 2 blocks, 32 ends, 16 far apart",v,1,10.938,13.249
+4,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",s,1,153.222,94.515
+4,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",r,1,279.609,800.701
+4,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",b,1,197.796,416.754
+4,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",w,1,191.454,416.912
+4,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",v,1,155.119,94.557
+4,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",s,1,117.366,79.499
+4,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",r,1,281.490,797.243
+4,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",b,1,310.581,785.380
+4,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",w,1,272.803,797.401
+4,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",v,1,115.502,79.541
+4,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",s,1,152.239,94.326
+4,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",r,1,283.316,800.495
+4,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",b,1,278.382,753.553
+4,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",w,1,270.224,800.653
+4,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",v,1,152.699,94.368
+4,"256 keys, 2 blocks, 32 ends, 1 row 256 times",s,1,85.979,70.903
+4,"256 keys, 2 blocks, 32 ends, 1 row 256 times",r,1,282.854,796.999
+4,"256 keys, 2 blocks, 32 ends, 1 row 256 times",b,1,91.727,79.953
+4,"256 keys, 2 blocks, 32 ends, 1 row 256 times",w,1,93.114,80.112
+4,"256 keys, 2 blocks, 32 ends, 1 row 256 times",v,1,75.002,70.946
+4,"256 keys, 2 blocks, 32 ends, 256 misses",s,1,9.901,23.189
+4,"256 keys, 2 blocks, 32 ends, 256 misses",r,1,27.455,42.594
+4,"256 keys, 2 blocks, 32 ends, 256 misses",b,1,21.845,9.880
+4,"256 keys, 2 blocks, 32 ends, 256 misses",w,1,21.750,10.011
+4,"256 keys, 2 blocks, 32 ends, 256 misses",v,1,9.354,23.231
+4,"64 keys, 32 blocks, 512 ends, 1 row",s,1,3.348,6.330
+4,"64 keys, 32 blocks, 512 ends, 1 row",r,1,4.274,4.110
+4,"64 keys, 32 blocks, 512 ends, 1 row",b,1,4.568,4.044
+4,"64 keys, 32 blocks, 512 ends, 1 row",w,1,4.577,4.474
+4,"64 keys, 32 blocks, 512 ends, 1 row",v,1,4.919,4.537
+4,"64 keys, 32 blocks, 512 ends, 16 far apart",s,1,17.466,14.778
+4,"64 keys, 32 blocks, 512 ends, 16 far apart",r,1,9.064,18.389
+4,"64 keys, 32 blocks, 512 ends, 16 far apart",b,1,7.857,10.588
+4,"64 keys, 32 blocks, 512 ends, 16 far apart",w,1,7.672,11.020
+4,"64 keys, 32 blocks, 512 ends, 16 far apart",v,1,7.126,11.082
+4,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",s,1,376.706,146.576
+4,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",r,1,64.171,253.966
+4,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",b,1,31.840,57.647
+4,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",w,1,30.961,58.104
+4,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",v,1,31.223,58.166
+4,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",s,1,236.811,100.872
+4,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",r,1,62.066,253.348
+4,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",b,1,63.886,117.832
+4,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",w,1,62.110,253.805
+4,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",v,1,62.118,253.867
+4,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",s,1,378.045,143.519
+4,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",r,1,64.816,253.524
+4,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",b,1,36.137,79.165
+4,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",w,1,65.788,253.980
+4,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",v,1,62.053,254.043
+4,"64 keys, 32 blocks, 512 ends, 1 row 256 times",s,1,25.265,29.225
+4,"64 keys, 32 blocks, 512 ends, 1 row 256 times",r,1,62.718,253.154
+4,"64 keys, 32 blocks, 512 ends, 1 row 256 times",b,1,26.005,35.504
+4,"64 keys, 32 blocks, 512 ends, 1 row 256 times",w,1,24.853,35.960
+4,"64 keys, 32 blocks, 512 ends, 1 row 256 times",v,1,25.579,36.023
+4,"64 keys, 32 blocks, 512 ends, 256 misses",s,1,16.137,29.257
+4,"64 keys, 32 blocks, 512 ends, 256 misses",r,1,17.829,114.056
+4,"64 keys, 32 blocks, 512 ends, 256 misses",b,1,5.104,5.298
+4,"64 keys, 32 blocks, 512 ends, 256 misses",w,1,4.812,5.728
+4,"64 keys, 32 blocks, 512 ends, 256 misses",v,1,4.658,5.791
+4,"64 keys, 4 blocks, 2^64 ends, 1 row",r,1,3.904,1.869
+4,"64 keys, 4 blocks, 2^64 ends, 1 row",b,1,3.597,2.034
+4,"64 keys, 4 blocks, 2^64 ends, 1 row",w,1,3.816,2.091
+4,"64 keys, 4 blocks, 2^64 ends, 1 row",v,1,4.350,2.479
+4,"64 keys, 4 blocks, 2^64 ends, 16 far apart",r,1,17.337,11.386
+4,"64 keys, 4 blocks, 2^64 ends, 16 far apart",b,1,15.602,13.047
+4,"64 keys, 4 blocks, 2^64 ends, 16 far apart",w,1,14.869,13.106
+4,"64 keys, 4 blocks, 2^64 ends, 16 far apart",v,1,14.887,13.494
+4,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",r,1,166.832,183.655
+4,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",b,1,105.382,165.550
+4,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",w,1,106.316,165.634
+4,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",v,1,109.341,166.023
+4,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",r,1,165.927,183.103
+4,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",b,1,174.013,207.181
+4,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",w,1,164.206,183.187
+4,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",v,1,165.465,183.576
+4,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",r,1,165.699,183.584
+4,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",b,1,113.399,188.079
+4,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",w,1,165.968,183.669
+4,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",v,1,166.923,184.057
+4,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",r,1,166.805,182.996
+4,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",b,1,96.128,142.538
+4,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",w,1,94.360,142.622
+4,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",v,1,95.259,143.010
+4,"64 keys, 4 blocks, 2^64 ends, 256 misses",r,1,5.775,16.713
+4,"64 keys, 4 blocks, 2^64 ends, 256 misses",b,1,3.349,3.011
+4,"64 keys, 4 blocks, 2^64 ends, 256 misses",w,1,3.009,3.068
+4,"64 keys, 4 blocks, 2^64 ends, 256 misses",v,1,4.288,3.456
+4,start and stop,-,0,0.408,0.073
+4,"64 keys, 1 block, 16 ends, 1 row",s,1,0.773,0.828
+4,"64 keys, 1 block, 16 ends, 1 row",r,1,0.966,0.555
+4,"64 keys, 1 block, 16 ends, 1 row",b,1,0.903,0.593
+4,"64 keys, 1 block, 16 ends, 1 row",w,1,0.879,0.610
+4,"64 keys, 1 block, 16 ends, 1 row",v,1,0.726,0.849
+4,"64 keys, 1 block, 16 ends, 16 far apart",s,1,1.038,1.390
+4,"64 keys, 1 block, 16 ends, 16 far apart",r,1,2.222,3.860
+4,"64 keys, 1 block, 16 ends, 16 far apart",b,1,2.231,4.109
+4,"64 keys, 1 block, 16 ends, 16 far apart",w,1,2.352,4.128
+4,"64 keys, 1 block, 16 ends, 16 far apart",v,1,1.032,1.411
+4,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",s,1,7.353,16.897
+4,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",r,1,11.622,62.482
+4,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",b,1,10.224,37.562
+4,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",w,1,11.057,37.606
+4,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",v,1,7.201,16.918
+4,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",s,1,6.779,15.547
+4,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",r,1,10.923,61.931
+4,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",b,1,19.658,64.941
+4,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",w,1,11.359,61.975
+5,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",v,1,7.565,16.887
+5,"64 keys, 1 block, 16 ends, 1 row 256 times",s,1,5.711,15.130
+5,"64 keys, 1 block, 16 ends, 1 row 256 times",r,1,11.409,61.833
+5,"64 keys, 1 block, 16 ends, 1 row 256 times",b,1,6.937,15.986
+5,"64 keys, 1 block, 16 ends, 1 row 256 times",w,1,6.690,16.030
+5,"64 keys, 1 block, 16 ends, 1 row 256 times",v,1,6.310,15.150
+5,"64 keys, 1 block, 16 ends, 256 misses",s,1,2.457,4.118
+5,"64 keys, 1 block, 16 ends, 256 misses",r,1,2.682,5.524
+5,"64 keys, 1 block, 16 ends, 256 misses",b,1,1.516,2.042
+5,"64 keys, 1 block, 16 ends, 256 misses",w,1,1.453,2.059
+5,"64 keys, 1 block, 16 ends, 256 misses",v,1,2.400,4.138
+5,"256 keys, 2 blocks, 32 ends, 1 row",s,1,4.571,10.145
+5,"256 keys, 2 blocks, 32 ends, 1 row",r,1,23.515,5.828
+5,"256 keys, 2 blocks, 32 ends, 1 row",b,1,23.621,5.937
+5,"256 keys, 2 blocks, 32 ends, 1 row",w,1,23.644,6.069
+5,"256 keys, 2 blocks, 32 ends, 1 row",v,1,5.247,10.187
+5,"256 keys, 2 blocks, 32 ends, 16 far apart",s,1,11.704,13.207
+5,"256 keys, 2 blocks, 32 ends, 16 far apart",r,1,37.978,51.356
+5,"256 keys, 2 blocks, 32 ends, 16 far apart",b,1,39.284,50.818
+5,"256 keys, 2 blocks, 32 ends, 16 far apart",w,1,41.413,50.951
+5,"256 keys, 2 blocks, 32 ends, 16 far apart",v,1,10.987,13.249
+5,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",s,1,152.809,94.515
+5,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",r,1,289.191,800.701
+5,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",b,1,204.783,416.754
+5,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",w,1,186.829,416.912
+5,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",v,1,158.409,94.557
+5,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",s,1,116.591,79.499
+5,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",r,1,290.993,797.243
+5,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",b,1,309.942,785.380
+5,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",w,1,280.337,797.401
+5,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",v,1,113.442,79.541
+5,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",s,1,149.988,94.326
+5,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",r,1,284.049,800.495
+5,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",b,1,273.024,753.553
+5,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",w,1,278.220,800.653
+5,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",v,1,148.687,94.368
+5,"256 keys, 2 blocks, 32 ends, 1 row 256 times",s,1,83.388,70.903
+5,"256 keys, 2 blocks, 32 ends, 1 row 256 times",r,1,310.443,796.999
+5,"256 keys, 2 blocks, 32 ends, 1 row 256 times",b,1,89.619,79.953
+5,"256 keys, 2 blocks, 32 ends, 1 row 256 times",w,1,94.179,80.112
+5,"256 keys, 2 blocks, 32 ends, 1 row 256 times",v,1,79.107,70.946
+5,"256 keys, 2 blocks, 32 ends, 256 misses",s,1,9.795,23.189
+5,"256 keys, 2 blocks, 32 ends, 256 misses",r,1,28.467,42.594
+5,"256 keys, 2 blocks, 32 ends, 256 misses",b,1,22.855,9.880
+5,"256 keys, 2 blocks, 32 ends, 256 misses",w,1,22.585,10.011
+5,"256 keys, 2 blocks, 32 ends, 256 misses",v,1,9.445,23.231
+5,"64 keys, 32 blocks, 512 ends, 1 row",s,1,3.137,6.330
+5,"64 keys, 32 blocks, 512 ends, 1 row",r,1,4.663,4.110
+5,"64 keys, 32 blocks, 512 ends, 1 row",b,1,4.104,4.044
+5,"64 keys, 32 blocks, 512 ends, 1 row",w,1,4.461,4.474
+5,"64 keys, 32 blocks, 512 ends, 1 row",v,1,4.939,4.537
+5,"64 keys, 32 blocks, 512 ends, 16 far apart",s,1,18.136,14.778
+5,"64 keys, 32 blocks, 512 ends, 16 far apart",r,1,8.815,18.389
+5,"64 keys, 32 blocks, 512 ends, 16 far apart",b,1,7.982,10.588
+5,"64 keys, 32 blocks, 512 ends, 16 far apart",w,1,8.150,11.020
+5,"64 keys, 32 blocks, 512 ends, 16 far apart",v,1,7.556,11.082
+5,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",s,1,379.476,146.576
+5,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",r,1,63.828,253.966
+5,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",b,1,31.389,57.647
+5,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",w,1,30.592,58.104
+5,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",v,1,31.321,58.166
+5,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",s,1,240.780,100.872
+5,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",r,1,65.079,253.348
+5,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",b,1,64.291,117.832
+5,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",w,1,62.149,253.805
+5,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",v,1,62.300,253.867
+5,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",s,1,381.957,143.519
+5,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",r,1,66.377,253.524
+5,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",b,1,35.402,79.165
+5,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",w,1,61.953,253.980
+5,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",v,1,61.717,254.043
+5,"64 keys, 32 blocks, 512 ends, 1 row 256 times",s,1,24.565,29.225
+5,"64 keys, 32 blocks, 512 ends, 1 row 256 times",r,1,61.103,253.154
+5,"64 keys, 32 blocks, 512 ends, 1 row 256 times",b,1,26.060,35.504
+5,"64 keys, 32 blocks, 512 ends, 1 row 256 times",w,1,24.153,35.960
+5,"64 keys, 32 blocks, 512 ends, 1 row 256 times",v,1,25.097,36.023
+5,"64 keys, 32 blocks, 512 ends, 256 misses",s,1,16.149,29.257
+5,"64 keys, 32 blocks, 512 ends, 256 misses",r,1,16.909,114.056
+5,"64 keys, 32 blocks, 512 ends, 256 misses",b,1,5.001,5.298
+5,"64 keys, 32 blocks, 512 ends, 256 misses",w,1,4.491,5.728
+5,"64 keys, 32 blocks, 512 ends, 256 misses",v,1,4.705,5.791
+5,"64 keys, 4 blocks, 2^64 ends, 1 row",r,1,3.647,1.869
+5,"64 keys, 4 blocks, 2^64 ends, 1 row",b,1,3.571,2.034
+5,"64 keys, 4 blocks, 2^64 ends, 1 row",w,1,3.572,2.091
+5,"64 keys, 4 blocks, 2^64 ends, 1 row",v,1,4.174,2.479
+5,"64 keys, 4 blocks, 2^64 ends, 16 far apart",r,1,16.541,11.386
+5,"64 keys, 4 blocks, 2^64 ends, 16 far apart",b,1,15.606,13.047
+5,"64 keys, 4 blocks, 2^64 ends, 16 far apart",w,1,14.729,13.106
+5,"64 keys, 4 blocks, 2^64 ends, 16 far apart",v,1,15.259,13.494
+5,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",r,1,165.765,183.655
+5,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",b,1,104.860,165.550
+5,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",w,1,105.403,165.634
+5,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",v,1,104.674,166.023
+5,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",r,1,166.835,183.103
+5,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",b,1,174.847,207.181
+5,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",w,1,165.234,183.187
+5,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",v,1,166.911,183.576
+5,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",r,1,165.409,183.584
+5,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",b,1,116.157,188.079
+5,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",w,1,166.991,183.669
+5,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",v,1,169.502,184.057
+5,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",r,1,168.200,182.996
+5,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",b,1,92.292,142.538
+5,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",w,1,93.138,142.622
+5,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",v,1,95.222,143.010
+5,"64 keys, 4 blocks, 2^64 ends, 256 misses",r,1,6.652,16.713
+5,"64 keys, 4 blocks, 2^64 ends, 256 misses",b,1,3.218,3.011
+5,"64 keys, 4 blocks, 2^64 ends, 256 misses",w,1,3.583,3.068
+5,"64 keys, 4 blocks, 2^64 ends, 256 misses",v,1,4.118,3.456
+5,start and stop,-,0,0.447,0.073
+5,"64 keys, 1 block, 16 ends, 1 row",s,1,0.755,0.828
+5,"64 keys, 1 block, 16 ends, 1 row",r,1,0.993,0.555
+5,"64 keys, 1 block, 16 ends, 1 row",b,1,1.043,0.593
+5,"64 keys, 1 block, 16 ends, 1 row",w,1,0.949,0.610
+5,"64 keys, 1 block, 16 ends, 1 row",v,1,0.766,0.849
+5,"64 keys, 1 block, 16 ends, 16 far apart",s,1,1.178,1.390
+5,"64 keys, 1 block, 16 ends, 16 far apart",r,1,2.439,3.860
+5,"64 keys, 1 block, 16 ends, 16 far apart",b,1,2.431,4.109
+5,"64 keys, 1 block, 16 ends, 16 far apart",w,1,2.441,4.128
+5,"64 keys, 1 block, 16 ends, 16 far apart",v,1,1.115,1.411
+5,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",s,1,7.481,16.897
+5,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",r,1,12.032,62.482
+5,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",b,1,10.745,37.562
+5,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",w,1,11.019,37.606
+5,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",v,1,7.435,16.918
+5,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",s,1,6.749,15.547
+5,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",r,1,11.098,61.931
+5,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",b,1,21.482,64.941
+5,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",w,1,11.673,61.975
+5,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",v,1,6.858,15.567
+5,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",s,1,7.054,16.866
+5,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",r,1,12.001,62.452
+5,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",b,1,14.424,58.899
+5,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",w,1,11.187,62.496
+6,"64 keys, 1 block, 16 ends, 1 row 256 times",v,1,6.379,15.150
+6,"64 keys, 1 block, 16 ends, 256 misses",s,1,2.459,4.118
+6,"64 keys, 1 block, 16 ends, 256 misses",r,1,2.706,5.524
+6,"64 keys, 1 block, 16 ends, 256 misses",b,1,1.729,2.042
+6,"64 keys, 1 block, 16 ends, 256 misses",w,1,1.540,2.059
+6,"64 keys, 1 block, 16 ends, 256 misses",v,1,2.279,4.138
+6,"256 keys, 2 blocks, 32 ends, 1 row",s,1,4.977,10.145
+6,"256 keys, 2 blocks, 32 ends, 1 row",r,1,23.390,5.828
+6,"256 keys, 2 blocks, 32 ends, 1 row",b,1,23.483,5.937
+6,"256 keys, 2 blocks, 32 ends, 1 row",w,1,23.259,6.069
+6,"256 keys, 2 blocks, 32 ends, 1 row",v,1,5.713,10.187
+6,"256 keys, 2 blocks, 32 ends, 16 far apart",s,1,11.723,13.207
+6,"256 keys, 2 blocks, 32 ends, 16 far apart",r,1,39.197,51.356
+6,"256 keys, 2 blocks, 32 ends, 16 far apart",b,1,41.345,50.818
+6,"256 keys, 2 blocks, 32 ends, 16 far apart",w,1,40.874,50.951
+6,"256 keys, 2 blocks, 32 ends, 16 far apart",v,1,10.904,13.249
+6,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",s,1,149.671,94.515
+6,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",r,1,285.722,800.701
+6,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",b,1,199.564,416.754
+6,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",w,1,184.565,416.912
+6,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",v,1,154.215,94.557
+6,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",s,1,118.054,79.499
+6,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",r,1,295.209,797.243
+6,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",b,1,311.745,785.380
+6,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",w,1,273.947,797.401
+6,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",v,1,112.701,79.541
+6,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",s,1,149.476,94.326
+6,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",r,1,275.727,800.495
+6,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",b,1,270.097,753.553
+6,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",w,1,277.424,800.653
+6,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",v,1,153.060,94.368
+6,"256 keys, 2 blocks, 32 ends, 1 row 256 times",s,1,89.736,70.903
+6,"256 keys, 2 blocks, 32 ends, 1 row 256 times",r,1,289.421,796.999
+6,"256 keys, 2 blocks, 32 ends, 1 row 256 times",b,1,92.922,79.953
+6,"256 keys, 2 blocks, 32 ends, 1 row 256 times",w,1,93.175,80.112
+6,"256 keys, 2 blocks, 32 ends, 1 row 256 times",v,1,74.846,70.946
+6,"256 keys, 2 blocks, 32 ends, 256 misses",s,1,9.884,23.189
+6,"256 keys, 2 blocks, 32 ends, 256 misses",r,1,28.232,42.594
+6,"256 keys, 2 blocks, 32 ends, 256 misses",b,1,20.734,9.880
+6,"256 keys, 2 blocks, 32 ends, 256 misses",w,1,21.871,10.011
+6,"256 keys, 2 blocks, 32 ends, 256 misses",v,1,9.631,23.231
+6,"64 keys, 32 blocks, 512 ends, 1 row",s,1,3.556,6.330
+6,"64 keys, 32 blocks, 512 ends, 1 row",r,1,4.433,4.110
+6,"64 keys, 32 blocks, 512 ends, 1 row",b,1,4.617,4.044
+6,"64 keys, 32 blocks, 512 ends, 1 row",w,1,4.706,4.474
+6,"64 keys, 32 blocks, 512 ends, 1 row",v,1,4.887,4.537
+6,"64 keys, 32 blocks, 512 ends, 16 far apart",s,1,17.851,14.778
+6,"64 keys, 32 blocks, 512 ends, 16 far apart",r,1,8.576,18.389
+6,"64 keys, 32 blocks, 512 ends, 16 far apart",b,1,7.810,10.588
+6,"64 keys, 32 blocks, 512 ends, 16 far apart",w,1,7.322,11.020
+6,"64 keys, 32 blocks, 512 ends, 16 far apart",v,1,7.300,11.082
+6,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",s,1,376.304,146.576
+6,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",r,1,64.216,253.966
+6,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",b,1,32.095,57.647
+6,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",w,1,31.985,58.104
+6,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",v,1,31.926,58.166
+6,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",s,1,236.681,100.872
+6,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",r,1,62.686,253.348
+6,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",b,1,63.323,117.832
+6,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",w,1,61.505,253.805
+6,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",v,1,61.749,253.867
+6,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",s,1,377.876,143.519
+6,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",r,1,65.380,253.524
+6,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",b,1,35.400,79.165
+6,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",w,1,62.684,253.980
+6,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",v,1,62.219,254.043
+6,"64 keys, 32 blocks, 512 ends, 1 row 256 times",s,1,25.307,29.225
+6,"64 keys, 32 blocks, 512 ends, 1 row 256 times",r,1,61.513,253.154
+6,"64 keys, 32 blocks, 512 ends, 1 row 256 times",b,1,25.526,35.504
+6,"64 keys, 32 blocks, 512 ends, 1 row 256 times",w,1,25.069,35.960
+6,"64 keys, 32 blocks, 512 ends, 1 row 256 times",v,1,25.569,36.023
+6,"64 keys, 32 blocks, 512 ends, 256 misses",s,1,16.513,29.257
+6,"64 keys, 32 blocks, 512 ends, 256 misses",r,1,18.093,114.056
+6,"64 keys, 32 blocks, 512 ends, 256 misses",b,1,4.529,5.298
+6,"64 keys, 32 blocks, 512 ends, 256 misses",w,1,4.372,5.728
+6,"64 keys, 32 blocks, 512 ends, 256 misses",v,1,5.014,5.791
+6,"64 keys, 4 blocks, 2^64 ends, 1 row",r,1,3.631,1.869
+6,"64 keys, 4 blocks, 2^64 ends, 1 row",b,1,3.502,2.034
+6,"64 keys, 4 blocks, 2^64 ends, 1 row",w,1,3.396,2.091
+6,"64 keys, 4 blocks, 2^64 ends, 1 row",v,1,4.169,2.479
+6,"64 keys, 4 blocks, 2^64 ends, 16 far apart",r,1,16.023,11.386
+6,"64 keys, 4 blocks, 2^64 ends, 16 far apart",b,1,15.052,13.047
+6,"64 keys, 4 blocks, 2^64 ends, 16 far apart",w,1,14.658,13.106
+6,"64 keys, 4 blocks, 2^64 ends, 16 far apart",v,1,14.972,13.494
+6,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",r,1,165.993,183.655
+6,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",b,1,102.970,165.550
+6,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",w,1,104.736,165.634
+6,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",v,1,106.221,166.023
+6,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",r,1,170.550,183.103
+6,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",b,1,177.738,207.181
+6,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",w,1,168.294,183.187
+6,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",v,1,167.218,183.576
+6,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",r,1,168.384,183.584
+6,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",b,1,118.173,188.079
+6,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",w,1,165.719,183.669
+6,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",v,1,166.518,184.057
+6,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",r,1,166.369,182.996
+6,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",b,1,93.270,142.538
+6,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",w,1,93.169,142.622
+6,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",v,1,93.870,143.010
+6,"64 keys, 4 blocks, 2^64 ends, 256 misses",r,1,6.382,16.713
+6,"64 keys, 4 blocks, 2^64 ends, 256 misses",b,1,3.370,3.011
+6,"64 keys, 4 blocks, 2^64 ends, 256 misses",w,1,3.038,3.068
+6,"64 keys, 4 blocks, 2^64 ends, 256 misses",v,1,4.034,3.456
+6,start and stop,-,0,0.440,0.073
+6,"64 keys, 1 block, 16 ends, 1 row",s,1,0.770,0.828
+6,"64 keys, 1 block, 16 ends, 1 row",r,1,0.977,0.555
+6,"64 keys, 1 block, 16 ends, 1 row",b,1,0.959,0.593
+6,"64 keys, 1 block, 16 ends, 1 row",w,1,0.936,0.610
+6,"64 keys, 1 block, 16 ends, 1 row",v,1,0.712,0.849
+6,"64 keys, 1 block, 16 ends, 16 far apart",s,1,1.004,1.390
+6,"64 keys, 1 block, 16 ends, 16 far apart",r,1,2.320,3.860
+6,"64 keys, 1 block, 16 ends, 16 far apart",b,1,2.325,4.109
+6,"64 keys, 1 block, 16 ends, 16 far apart",w,1,2.387,4.128
+6,"64 keys, 1 block, 16 ends, 16 far apart",v,1,1.129,1.411
+6,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",s,1,7.432,16.897
+6,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",r,1,11.694,62.482
+6,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",b,1,10.889,37.562
+6,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",w,1,10.607,37.606
+6,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",v,1,7.308,16.918
+6,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",s,1,6.716,15.547
+6,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",r,1,11.926,61.931
+6,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",b,1,21.492,64.941
+6,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",w,1,11.610,61.975
+6,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",v,1,7.184,15.567
+6,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",s,1,7.561,16.866
+6,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",r,1,11.872,62.452
+6,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",b,1,14.868,58.899
+6,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",w,1,11.526,62.496
+6,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",v,1,7.672,16.887
+6,"64 keys, 1 block, 16 ends, 1 row 256 times",s,1,5.925,15.130
+6,"64 keys, 1 block, 16 ends, 1 row 256 times",r,1,11.397,61.833
+6,"64 keys, 1 block, 16 ends, 1 row 256 times",b,1,5.590,15.986
+6,"64 keys, 1 block, 16 ends, 1 row 256 times",w,1,6.888,16.030
+7,"64 keys, 1 block, 16 ends, 256 misses",v,1,2.157,4.138
+7,"256 keys, 2 blocks, 32 ends, 1 row",s,1,4.332,10.145
+7,"256 keys, 2 blocks, 32 ends, 1 row",r,1,22.853,5.828
+7,"256 keys, 2 blocks, 32 ends, 1 row",b,1,22.002,5.937
+7,"256 keys, 2 blocks, 32 ends, 1 row",w,1,22.770,6.069
+7,"256 keys, 2 blocks, 32 ends, 1 row",v,1,5.340,10.187
+7,"256 keys, 2 blocks, 32 ends, 16 far apart",s,1,12.013,13.207
+7,"256 keys, 2 blocks, 32 ends, 16 far apart",r,1,38.382,51.356
+7,"256 keys, 2 blocks, 32 ends, 16 far apart",b,1,43.011,50.818
+7,"256 keys, 2 blocks, 32 ends, 16 far apart",w,1,42.933,50.951
+7,"256 keys, 2 blocks, 32 ends, 16 far apart",v,1,10.205,13.249
+7,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",s,1,153.347,94.515
+7,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",r,1,292.097,800.701
+7,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",b,1,189.845,416.754
+7,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",w,1,188.169,416.912
+7,"256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss",v,1,156.254,94.557
+7,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",s,1,117.879,79.499
+7,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",r,1,279.473,797.243
+7,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",b,1,298.855,785.380
+7,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",w,1,281.331,797.401
+7,"256 keys, 2 blocks, 32 ends, 256 far apart, then a miss",v,1,117.824,79.541
+7,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",s,1,152.647,94.326
+7,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",r,1,275.302,800.495
+7,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",b,1,279.465,753.553
+7,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",w,1,269.225,800.653
+7,"256 keys, 2 blocks, 32 ends, 255 neighbours and row 0",v,1,150.822,94.368
+7,"256 keys, 2 blocks, 32 ends, 1 row 256 times",s,1,84.294,70.903
+7,"256 keys, 2 blocks, 32 ends, 1 row 256 times",r,1,280.217,796.999
+7,"256 keys, 2 blocks, 32 ends, 1 row 256 times",b,1,90.300,79.953
+7,"256 keys, 2 blocks, 32 ends, 1 row 256 times",w,1,96.173,80.112
+7,"256 keys, 2 blocks, 32 ends, 1 row 256 times",v,1,76.872,70.946
+7,"256 keys, 2 blocks, 32 ends, 256 misses",s,1,9.926,23.189
+7,"256 keys, 2 blocks, 32 ends, 256 misses",r,1,28.081,42.594
+7,"256 keys, 2 blocks, 32 ends, 256 misses",b,1,22.376,9.880
+7,"256 keys, 2 blocks, 32 ends, 256 misses",w,1,21.506,10.011
+7,"256 keys, 2 blocks, 32 ends, 256 misses",v,1,9.196,23.231
+7,"64 keys, 32 blocks, 512 ends, 1 row",s,1,3.188,6.330
+7,"64 keys, 32 blocks, 512 ends, 1 row",r,1,4.289,4.110
+7,"64 keys, 32 blocks, 512 ends, 1 row",b,1,4.566,4.044
+7,"64 keys, 32 blocks, 512 ends, 1 row",w,1,4.524,4.474
+7,"64 keys, 32 blocks, 512 ends, 1 row",v,1,4.886,4.537
+7,"64 keys, 32 blocks, 512 ends, 16 far apart",s,1,17.845,14.778
+7,"64 keys, 32 blocks, 512 ends, 16 far apart",r,1,8.973,18.389
+7,"64 keys, 32 blocks, 512 ends, 16 far apart",b,1,7.533,10.588
+7,"64 keys, 32 blocks, 512 ends, 16 far apart",w,1,7.382,11.020
+7,"64 keys, 32 blocks, 512 ends, 16 far apart",v,1,7.908,11.082
+7,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",s,1,385.452,146.576
+7,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",r,1,63.981,253.966
+7,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",b,1,32.200,57.647
+7,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",w,1,31.695,58.104
+7,"64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss",v,1,31.976,58.166
+7,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",s,1,240.611,100.872
+7,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",r,1,65.650,253.348
+7,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",b,1,67.644,117.832
+7,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",w,1,65.383,253.805
+7,"64 keys, 32 blocks, 512 ends, 256 far apart, then a miss",v,1,66.083,253.867
+7,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",s,1,386.743,143.519
+7,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",r,1,67.134,253.524
+7,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",b,1,37.534,79.165
+7,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",w,1,64.620,253.980
+7,"64 keys, 32 blocks, 512 ends, 255 neighbours and row 0",v,1,64.964,254.043
+7,"64 keys, 32 blocks, 512 ends, 1 row 256 times",s,1,26.536,29.225
+7,"64 keys, 32 blocks, 512 ends, 1 row 256 times",r,1,64.084,253.154
+7,"64 keys, 32 blocks, 512 ends, 1 row 256 times",b,1,27.133,35.504
+7,"64 keys, 32 blocks, 512 ends, 1 row 256 times",w,1,26.444,35.960
+7,"64 keys, 32 blocks, 512 ends, 1 row 256 times",v,1,26.682,36.023
+7,"64 keys, 32 blocks, 512 ends, 256 misses",s,1,16.606,29.257
+7,"64 keys, 32 blocks, 512 ends, 256 misses",r,1,17.960,114.056
+7,"64 keys, 32 blocks, 512 ends, 256 misses",b,1,4.853,5.298
+7,"64 keys, 32 blocks, 512 ends, 256 misses",w,1,5.261,5.728
+7,"64 keys, 32 blocks, 512 ends, 256 misses",v,1,4.817,5.791
+7,"64 keys, 4 blocks, 2^64 ends, 1 row",r,1,3.896,1.869
+7,"64 keys, 4 blocks, 2^64 ends, 1 row",b,1,3.704,2.034
+7,"64 keys, 4 blocks, 2^64 ends, 1 row",w,1,3.663,2.091
+7,"64 keys, 4 blocks, 2^64 ends, 1 row",v,1,4.533,2.479
+7,"64 keys, 4 blocks, 2^64 ends, 16 far apart",r,1,17.214,11.386
+7,"64 keys, 4 blocks, 2^64 ends, 16 far apart",b,1,15.913,13.047
+7,"64 keys, 4 blocks, 2^64 ends, 16 far apart",w,1,15.621,13.106
+7,"64 keys, 4 blocks, 2^64 ends, 16 far apart",v,1,16.112,13.494
+7,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",r,1,175.539,183.655
+7,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",b,1,106.428,165.550
+7,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",w,1,104.750,165.634
+7,"64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss",v,1,104.449,166.023
+7,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",r,1,169.081,183.103
+7,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",b,1,181.892,207.181
+7,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",w,1,172.217,183.187
+7,"64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss",v,1,167.702,183.576
+7,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",r,1,169.995,183.584
+7,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",b,1,113.100,188.079
+7,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",w,1,165.561,183.669
+7,"64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0",v,1,167.766,184.057
+7,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",r,1,169.039,182.996
+7,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",b,1,95.886,142.538
+7,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",w,1,97.760,142.622
+7,"64 keys, 4 blocks, 2^64 ends, 1 row 256 times",v,1,95.778,143.010
+7,"64 keys, 4 blocks, 2^64 ends, 256 misses",r,1,6.386,16.713
+7,"64 keys, 4 blocks, 2^64 ends, 256 misses",b,1,2.963,3.011
+7,"64 keys, 4 blocks, 2^64 ends, 256 misses",w,1,3.058,3.068
+7,"64 keys, 4 blocks, 2^64 ends, 256 misses",v,1,4.193,3.456
+7,start and stop,-,0,0.377,0.073
+7,"64 keys, 1 block, 16 ends, 1 row",s,1,0.781,0.828
+7,"64 keys, 1 block, 16 ends, 1 row",r,1,0.874,0.555
+7,"64 keys, 1 block, 16 ends, 1 row",b,1,0.943,0.593
+7,"64 keys, 1 block, 16 ends, 1 row",w,1,0.870,0.610
+7,"64 keys, 1 block, 16 ends, 1 row",v,1,0.675,0.849
+7,"64 keys, 1 block, 16 ends, 16 far apart",s,1,1.029,1.390
+7,"64 keys, 1 block, 16 ends, 16 far apart",r,1,1.996,3.860
+7,"64 keys, 1 block, 16 ends, 16 far apart",b,1,2.146,4.109
+7,"64 keys, 1 block, 16 ends, 16 far apart",w,1,2.212,4.128
+7,"64 keys, 1 block, 16 ends, 16 far apart",v,1,0.887,1.411
+7,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",s,1,7.171,16.897
+7,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",r,1,11.233,62.482
+7,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",b,1,10.441,37.562
+7,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",w,1,9.791,37.606
+7,"64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss",v,1,7.206,16.918
+7,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",s,1,5.613,15.547
+7,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",r,1,11.974,61.931
+7,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",b,1,20.071,64.941
+7,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",w,1,10.864,61.975
+7,"64 keys, 1 block, 16 ends, 256 far apart, then a miss",v,1,6.876,15.567
+7,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",s,1,6.757,16.866
+7,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",r,1,11.473,62.452
+7,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",b,1,13.645,58.899
+7,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",w,1,11.262,62.496
+7,"64 keys, 1 block, 16 ends, 255 neighbours and row 0",v,1,7.594,16.887
+7,"64 keys, 1 block, 16 ends, 1 row 256 times",s,1,6.401,15.130
+7,"64 keys, 1 block, 16 ends, 1 row 256 times",r,1,11.357,61.833
+7,"64 keys, 1 block, 16 ends, 1 row 256 times",b,1,6.671,15.986
+7,"64 keys, 1 block, 16 ends, 1 row 256 times",w,1,6.120,16.030
+7,"64 keys, 1 block, 16 ends, 1 row 256 times",v,1,6.092,15.150
+7,"64 keys, 1 block, 16 ends, 256 misses",s,1,2.209,4.118
+7,"64 keys, 1 block, 16 ends, 256 misses",r,1,2.418,5.524
+7,"64 keys, 1 block, 16 ends, 256 misses",b,1,1.644,2.042
+7,"64 keys, 1 block, 16 ends, 256 misses",w,1,1.447,2.059

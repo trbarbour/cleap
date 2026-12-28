@@ -1,0 +1,33 @@
+compared: 5000 requests: the weight of the tuple by one choice of signed names, by another with the pairs turned along, by the rows of its extensions, and the weight of all rows
+  the conditions contradict each other: 1584
+  a row shows the tuple: 2979
+  a row shows the tuple, and the tuple weighs 0: 509
+  a name selected twice: 1669
+  a class that is seen at two coordinates or more: 1363
+  a weight of 0 that goes to the other tuple without the turn: 175
+without any turn: what is named | requests | another weight
+  no class has an opposite name | 1281 | 0
+  hidden classes only have one | 883 | 0
+  a seen class has one | 1252 | 933
+refused: a name of another class or a decided one, at 2276 requests; 6 malformed requests
+what one request enters: names passed on the way to a name's class (CA30G.Represent.class-of), classes compared (its same-class), pairs turned or kept (its turn), classes of a row weighed by the caller's
+names (its by-names), names of the product (CA29F.Weights.fibre), coordinates rewritten (CA24K.Classes.older) and asked about the newest name (its mentions).
+x: CA29F's product with pairs about the free names. w: any signed names. c: the same, and then a second choice. l: the sum over the tuple's extensions
+names; engine | class-of | same-class | turn | by-names | fibre | older | mentions
+16 free names, 8 selected; x | 0 | 0 | 0 | 0 | 17 | 120 | 108
+16 free names, 8 selected; w | 136 | 136 | 16 | 0 | 17 | 120 | 108
+16 free names, 8 selected; c | 408 | 408 | 32 | 0 | 17 | 120 | 108
+16 free names, 8 selected; l | 0 | 0 | 0 | 4352 | 0 | 30840 | 27756
+16 names, opposite in pairs, 4 selected; x | 0 | 0 | 0 | 0 | 17 | 60 | 30
+16 names, opposite in pairs, 4 selected; w | 72 | 36 | 8 | 0 | 17 | 60 | 30
+16 names, opposite in pairs, 4 selected; c | 216 | 108 | 16 | 0 | 17 | 60 | 30
+16 names, opposite in pairs, 4 selected; l | 0 | 0 | 0 | 144 | 0 | 1020 | 510
+64 free names, 32 selected; x | 0 | 0 | 0 | 0 | 65 | 2016 | 1584
+64 free names, 32 selected; w | 2080 | 2080 | 64 | 0 | 65 | 2016 | 1584
+64 free names, 32 selected; c | 6240 | 6240 | 128 | 0 | 65 | 2016 | 1584
+256 free names, 128 selected; x | 0 | 0 | 0 | 0 | 257 | 32640 | 24768
+256 free names, 128 selected; w | 32896 | 32896 | 256 | 0 | 257 | 32640 | 24768
+256 free names, 128 selected; c | 98688 | 98688 | 512 | 0 | 257 | 32640 | 24768
+256 names, opposite in pairs, 64 selected; x | 0 | 0 | 0 | 0 | 257 | 16320 | 6240
+256 names, opposite in pairs, 64 selected; w | 16512 | 8256 | 128 | 0 | 257 | 16320 | 6240
+256 names, opposite in pairs, 64 selected; c | 49536 | 24768 | 256 | 0 | 257 | 16320 | 6240

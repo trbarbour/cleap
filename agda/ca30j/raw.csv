@@ -1,0 +1,253 @@
+plan,target,engine,round,milliseconds
+"a full plan, 255 splits","early, all 512 rows",b,0,17.340005999813002
+"a deep plan, 64 splits","early, a quarter of the rows",p,0,11.33500300011292
+"a full plan, 255 splits","early, 1 row",e,0,39.867752999953154
+"a full plan, 255 splits","late, 257 of 256",p,0,25.19618799988166
+"a deep plan, 64 splits","late, one more than win",p,0,247.2211930000867
+"a full plan, 255 splits","late, 256 of 256",e,0,59.267463000196585
+"a deep plan, 64 splits","early, a quarter of the rows",b,0,132.56139899999653
+"a deep plan, 64 splits","early, a quarter of the rows",o,0,10.80012500005978
+"a deep plan, 64 splits","late, one more than win",b,0,134.45703999991565
+"a full plan, 255 splits","half way, 128 of 256",b,0,17.22264099998938
+"a full plan, 255 splits","late, 257 of 256",o,0,24.301892000039516
+"a full plan, 255 splits","late, 256 of 256",p,0,25.39345299987872
+"a full plan, 255 splits","late, 257 of 256",u,0,29.026699999803895
+"a full plan, 255 splits","half way, 128 of 256",p,0,16.129260000070644
+"a deep plan, 64 splits","late, one more than win",e,0,237.94664999991255
+"a full plan, 255 splits","early, 1 row",b,0,17.861264999964988
+"a deep plan, 64 splits","early, a quarter of the rows",e,0,13.142836000042735
+"a full plan, 255 splits","early, all 512 rows",o,0,11.351880999882269
+"a full plan, 255 splits","early, 1 row",u,0,11.14202599978853
+"a full plan, 255 splits","half way, 128 of 256",u,0,18.637539000110337
+"a full plan, 255 splits","early, all 512 rows",u,0,10.983568999790805
+"a deep plan, 64 splits","early, a quarter of the rows",u,0,10.993508999945334
+"a full plan, 255 splits","early, 1 row",p,0,11.156795999795577
+nothing,-,-,0,3.7313509999421512
+"a full plan, 255 splits","late, 256 of 256",u,0,29.294140000047264
+"a full plan, 255 splits","late, 256 of 256",o,0,24.64863599993805
+"a full plan, 255 splits","half way, 128 of 256",o,0,15.9823100000267
+"a full plan, 255 splits","half way, 128 of 256",e,0,49.06259599988516
+"a deep plan, 64 splits","late, one more than win",o,0,246.9306789998882
+"a deep plan, 64 splits","late, one more than win",u,0,241.2741069999811
+"a full plan, 255 splits","late, 257 of 256",e,0,59.345808999978544
+"a full plan, 255 splits","early, all 512 rows",e,0,40.54712099991775
+"a full plan, 255 splits","early, all 512 rows",p,0,11.66085199997724
+"a full plan, 255 splits","late, 256 of 256",b,0,17.401362000100562
+"a full plan, 255 splits","late, 257 of 256",b,0,18.34475200007546
+"a full plan, 255 splits","early, 1 row",o,0,11.156445999858988
+"a full plan, 255 splits","half way, 128 of 256",u,1,19.251165000014225
+"a full plan, 255 splits","early, 1 row",b,1,17.607113999929425
+"a full plan, 255 splits","late, 257 of 256",p,1,24.880606000124317
+"a full plan, 255 splits","half way, 128 of 256",e,1,48.35409399993296
+"a deep plan, 64 splits","late, one more than win",p,1,247.24205400002575
+"a full plan, 255 splits","early, all 512 rows",b,1,17.363371999863375
+"a full plan, 255 splits","late, 256 of 256",b,1,17.7089450000949
+"a full plan, 255 splits","late, 257 of 256",o,1,24.289647000159675
+"a full plan, 255 splits","early, all 512 rows",o,1,11.497910999878513
+"a full plan, 255 splits","late, 256 of 256",e,1,58.81984799998463
+"a deep plan, 64 splits","early, a quarter of the rows",o,1,10.990566000145918
+"a full plan, 255 splits","half way, 128 of 256",p,1,16.416461000062554
+"a full plan, 255 splits","early, 1 row",u,1,10.84523999998055
+"a deep plan, 64 splits","early, a quarter of the rows",u,1,11.0689690000072
+"a full plan, 255 splits","early, 1 row",o,1,11.182852000047205
+"a deep plan, 64 splits","early, a quarter of the rows",p,1,11.042496000072788
+"a full plan, 255 splits","late, 256 of 256",u,1,29.419252000025153
+"a full plan, 255 splits","early, all 512 rows",p,1,11.754474000099435
+"a deep plan, 64 splits","early, a quarter of the rows",b,1,133.12006599994675
+nothing,-,-,1,3.908214999910342
+"a deep plan, 64 splits","late, one more than win",e,1,238.9029879998361
+"a full plan, 255 splits","half way, 128 of 256",b,1,18.497287999934997
+"a full plan, 255 splits","early, 1 row",p,1,11.56523700001344
+"a full plan, 255 splits","half way, 128 of 256",o,1,15.578747000063231
+"a full plan, 255 splits","late, 257 of 256",u,1,29.70760099992731
+"a full plan, 255 splits","late, 256 of 256",p,1,25.132836000011594
+"a full plan, 255 splits","late, 256 of 256",o,1,24.375984000016615
+"a deep plan, 64 splits","late, one more than win",u,1,241.05835699992895
+"a full plan, 255 splits","late, 257 of 256",e,1,59.04103700004271
+"a full plan, 255 splits","early, all 512 rows",u,1,10.927319999836982
+"a deep plan, 64 splits","early, a quarter of the rows",e,1,13.015014000075098
+"a full plan, 255 splits","late, 257 of 256",b,1,17.427241000177673
+"a deep plan, 64 splits","late, one more than win",o,1,245.64850299998398
+"a full plan, 255 splits","early, 1 row",e,1,40.476657999988674
+"a full plan, 255 splits","early, all 512 rows",e,1,39.68601800011129
+"a deep plan, 64 splits","late, one more than win",b,1,133.32142299987026
+"a full plan, 255 splits","early, 1 row",u,2,10.906513000009
+"a full plan, 255 splits","half way, 128 of 256",o,2,15.594209000028059
+"a deep plan, 64 splits","late, one more than win",b,2,133.0190199998924
+"a full plan, 255 splits","early, all 512 rows",u,2,11.13874499992562
+"a full plan, 255 splits","late, 256 of 256",o,2,24.647583999922063
+"a deep plan, 64 splits","late, one more than win",e,2,237.51481499994043
+"a deep plan, 64 splits","early, a quarter of the rows",o,2,11.096167999994577
+"a full plan, 255 splits","early, all 512 rows",p,2,11.170419000109177
+"a deep plan, 64 splits","early, a quarter of the rows",e,2,12.922792999916055
+"a full plan, 255 splits","half way, 128 of 256",b,2,17.124238999940644
+"a full plan, 255 splits","half way, 128 of 256",u,2,18.34219900001699
+"a full plan, 255 splits","late, 257 of 256",b,2,17.50159299990628
+"a full plan, 255 splits","half way, 128 of 256",p,2,16.06893799998943
+"a full plan, 255 splits","early, all 512 rows",b,2,17.361745000016526
+"a full plan, 255 splits","early, 1 row",p,2,11.024829999996655
+"a full plan, 255 splits","late, 257 of 256",u,2,28.830505000087214
+"a deep plan, 64 splits","late, one more than win",u,2,240.4020239998772
+"a full plan, 255 splits","late, 256 of 256",u,2,29.17482700013352
+"a full plan, 255 splits","late, 256 of 256",e,2,59.164303999978074
+"a full plan, 255 splits","late, 257 of 256",p,2,25.257094999915353
+"a full plan, 255 splits","late, 256 of 256",p,2,24.843007000072248
+"a deep plan, 64 splits","early, a quarter of the rows",b,2,134.439779999866
+"a full plan, 255 splits","half way, 128 of 256",e,2,50.29752800010101
+"a full plan, 255 splits","late, 256 of 256",b,2,17.700598999908834
+"a full plan, 255 splits","early, 1 row",b,2,18.740216999958648
+"a full plan, 255 splits","early, 1 row",o,2,11.368223000090438
+"a deep plan, 64 splits","late, one more than win",p,2,248.72094299985292
+"a full plan, 255 splits","early, all 512 rows",e,2,42.901644000039596
+"a full plan, 255 splits","early, all 512 rows",o,2,11.000738000120691
+"a full plan, 255 splits","early, 1 row",e,2,39.635854000152904
+nothing,-,-,2,3.817458999947121
+"a full plan, 255 splits","late, 257 of 256",e,2,59.310631000016656
+"a deep plan, 64 splits","early, a quarter of the rows",u,2,11.152449000064735
+"a deep plan, 64 splits","late, one more than win",o,2,245.83897499996965
+"a deep plan, 64 splits","early, a quarter of the rows",p,2,11.07789499997125
+"a full plan, 255 splits","late, 257 of 256",o,2,24.091602999988027
+"a full plan, 255 splits","late, 257 of 256",o,3,24.458564999804366
+"a deep plan, 64 splits","late, one more than win",b,3,133.36026699994363
+"a full plan, 255 splits","half way, 128 of 256",u,3,19.009089999826756
+"a full plan, 255 splits","early, all 512 rows",u,3,11.361485999941578
+"a deep plan, 64 splits","late, one more than win",o,3,245.59997500000463
+"a full plan, 255 splits","early, all 512 rows",o,3,11.124842999834073
+"a full plan, 255 splits","late, 257 of 256",u,3,28.873436000139918
+"a full plan, 255 splits","early, 1 row",e,3,39.9075069999526
+"a full plan, 255 splits","late, 257 of 256",b,3,17.277751999927204
+"a full plan, 255 splits","early, 1 row",o,3,10.849957999880644
+nothing,-,-,3,3.775184000005538
+"a deep plan, 64 splits","late, one more than win",u,3,241.22851800007084
+"a full plan, 255 splits","late, 257 of 256",e,3,58.847071999935
+"a full plan, 255 splits","half way, 128 of 256",e,3,49.0151330000117
+"a full plan, 255 splits","half way, 128 of 256",p,3,16.094203999955425
+"a deep plan, 64 splits","early, a quarter of the rows",o,3,10.616113999958543
+"a deep plan, 64 splits","late, one more than win",e,3,236.73491999988983
+"a deep plan, 64 splits","early, a quarter of the rows",e,3,13.40294300007372
+"a deep plan, 64 splits","late, one more than win",p,3,246.71867900019606
+"a full plan, 255 splits","late, 256 of 256",e,3,60.36352099999931
+"a full plan, 255 splits","early, 1 row",b,3,17.2075649998078
+"a full plan, 255 splits","early, 1 row",u,3,10.70555800015427
+"a full plan, 255 splits","late, 256 of 256",o,3,24.086225000019112
+"a deep plan, 64 splits","early, a quarter of the rows",u,3,11.291208000102415
+"a full plan, 255 splits","early, all 512 rows",b,3,17.19645599996511
+"a full plan, 255 splits","early, all 512 rows",p,3,11.477445000082298
+"a deep plan, 64 splits","early, a quarter of the rows",p,3,11.084740999876885
+"a full plan, 255 splits","early, 1 row",p,3,10.941423999838662
+"a full plan, 255 splits","late, 257 of 256",p,3,24.9593339999592
+"a full plan, 255 splits","late, 256 of 256",u,3,28.824805999875025
+"a deep plan, 64 splits","early, a quarter of the rows",b,3,132.68363999986832
+"a full plan, 255 splits","half way, 128 of 256",b,3,17.217941999888353
+"a full plan, 255 splits","early, all 512 rows",e,3,39.22224999996615
+"a full plan, 255 splits","half way, 128 of 256",o,3,15.975536000041757
+"a full plan, 255 splits","late, 256 of 256",p,3,24.745576000213987
+"a full plan, 255 splits","late, 256 of 256",b,3,17.327432999991288
+"a full plan, 255 splits","late, 257 of 256",o,4,24.4709309999962
+"a full plan, 255 splits","late, 257 of 256",b,4,17.20799200006695
+"a full plan, 255 splits","half way, 128 of 256",p,4,15.921814999956041
+"a deep plan, 64 splits","early, a quarter of the rows",o,4,10.847454999975525
+"a deep plan, 64 splits","late, one more than win",o,4,247.1461919999456
+"a full plan, 255 splits","early, 1 row",b,4,17.626691000032224
+"a full plan, 255 splits","early, 1 row",e,4,40.204902999903425
+"a deep plan, 64 splits","early, a quarter of the rows",b,4,133.18410600004427
+"a full plan, 255 splits","early, 1 row",o,4,10.974853000107032
+"a full plan, 255 splits","late, 256 of 256",e,4,58.773945999973876
+"a full plan, 255 splits","late, 257 of 256",e,4,58.624443000098836
+"a full plan, 255 splits","half way, 128 of 256",b,4,17.18452199997955
+"a full plan, 255 splits","early, 1 row",p,4,11.347652000040398
+"a full plan, 255 splits","half way, 128 of 256",e,4,48.11576099996273
+"a full plan, 255 splits","late, 257 of 256",p,4,26.190615999894362
+"a deep plan, 64 splits","late, one more than win",e,4,237.28821899999275
+"a full plan, 255 splits","late, 256 of 256",p,4,24.883909999971365
+"a full plan, 255 splits","half way, 128 of 256",u,4,18.81799700004194
+"a full plan, 255 splits","half way, 128 of 256",o,4,15.3168460001325
+"a full plan, 255 splits","early, 1 row",u,4,10.796789999858447
+"a full plan, 255 splits","late, 257 of 256",u,4,28.58727199986788
+"a full plan, 255 splits","early, all 512 rows",p,4,11.542394999878525
+"a deep plan, 64 splits","early, a quarter of the rows",e,4,12.946191999844814
+"a full plan, 255 splits","late, 256 of 256",o,4,23.868685000024925
+"a deep plan, 64 splits","late, one more than win",p,4,249.1454349999458
+"a deep plan, 64 splits","late, one more than win",b,4,133.25846599991564
+"a full plan, 255 splits","late, 256 of 256",b,4,17.41054100011752
+"a deep plan, 64 splits","early, a quarter of the rows",u,4,11.08863699982976
+"a deep plan, 64 splits","early, a quarter of the rows",p,4,11.201716999948985
+nothing,-,-,4,3.712506000056237
+"a full plan, 255 splits","early, all 512 rows",o,4,10.680707000119583
+"a deep plan, 64 splits","late, one more than win",u,4,240.2758350001477
+"a full plan, 255 splits","late, 256 of 256",u,4,28.973740999845177
+"a full plan, 255 splits","early, all 512 rows",e,4,39.443629000061264
+"a full plan, 255 splits","early, all 512 rows",u,4,11.151074000053995
+"a full plan, 255 splits","early, all 512 rows",b,4,17.57782499998939
+"a full plan, 255 splits","late, 257 of 256",p,5,24.723738999909983
+"a full plan, 255 splits","early, all 512 rows",e,5,40.15040199988107
+"a deep plan, 64 splits","late, one more than win",u,5,241.6541130000951
+"a full plan, 255 splits","early, 1 row",p,5,11.473293999870293
+"a deep plan, 64 splits","early, a quarter of the rows",b,5,133.4816150001643
+"a full plan, 255 splits","early, all 512 rows",b,5,17.905066000139414
+"a full plan, 255 splits","half way, 128 of 256",e,5,48.40972699980739
+"a full plan, 255 splits","early, all 512 rows",o,5,11.232725999889226
+"a deep plan, 64 splits","late, one more than win",e,5,238.46296000010625
+"a full plan, 255 splits","half way, 128 of 256",o,5,16.03554600001189
+"a full plan, 255 splits","early, 1 row",u,5,10.792279000042981
+"a full plan, 255 splits","late, 256 of 256",p,5,24.993040000026667
+"a full plan, 255 splits","late, 257 of 256",o,5,23.904573999971035
+"a deep plan, 64 splits","late, one more than win",p,5,247.44217900001786
+"a full plan, 255 splits","late, 256 of 256",e,5,58.11827699994865
+"a full plan, 255 splits","late, 257 of 256",e,5,58.87229199993271
+"a deep plan, 64 splits","early, a quarter of the rows",o,5,10.748355000032461
+"a full plan, 255 splits","late, 257 of 256",u,5,29.488121999975192
+"a deep plan, 64 splits","late, one more than win",b,5,132.6782959999946
+"a full plan, 255 splits","early, 1 row",o,5,11.29839100008212
+"a full plan, 255 splits","half way, 128 of 256",p,5,16.166999999995824
+"a full plan, 255 splits","early, all 512 rows",u,5,10.684332999971957
+"a full plan, 255 splits","early, 1 row",b,5,17.365394999842465
+"a full plan, 255 splits","early, 1 row",e,5,39.25667300018176
+"a full plan, 255 splits","late, 256 of 256",b,5,17.41100300000653
+"a full plan, 255 splits","early, all 512 rows",p,5,11.323500999878888
+"a deep plan, 64 splits","early, a quarter of the rows",e,5,12.959812999952192
+"a full plan, 255 splits","late, 256 of 256",o,5,23.989162000134456
+"a deep plan, 64 splits","early, a quarter of the rows",u,5,10.729911999987962
+"a full plan, 255 splits","half way, 128 of 256",b,5,17.69900699991922
+"a deep plan, 64 splits","late, one more than win",o,5,245.02037699994617
+nothing,-,-,5,4.145072000028449
+"a full plan, 255 splits","late, 256 of 256",u,5,28.228677000015523
+"a full plan, 255 splits","late, 257 of 256",b,5,16.95506599980945
+"a full plan, 255 splits","half way, 128 of 256",u,5,18.337973999905444
+"a deep plan, 64 splits","early, a quarter of the rows",p,5,10.389469000074314
+"a full plan, 255 splits","half way, 128 of 256",o,6,15.341413999976794
+"a deep plan, 64 splits","late, one more than win",p,6,246.25395100019887
+"a full plan, 255 splits","late, 257 of 256",p,6,25.006893999943713
+"a full plan, 255 splits","early, 1 row",e,6,39.62285000011434
+"a full plan, 255 splits","early, 1 row",o,6,10.923515000058615
+"a full plan, 255 splits","early, 1 row",b,6,17.17308000002049
+"a full plan, 255 splits","early, all 512 rows",p,6,11.62316400018426
+"a full plan, 255 splits","late, 257 of 256",u,6,28.433631999860154
+"a full plan, 255 splits","late, 257 of 256",o,6,24.68262299998969
+"a full plan, 255 splits","early, all 512 rows",b,6,18.0090360001941
+"a full plan, 255 splits","early, all 512 rows",u,6,10.936483000023145
+"a full plan, 255 splits","late, 256 of 256",p,6,25.213814999915485
+"a full plan, 255 splits","late, 256 of 256",o,6,23.675744999991366
+"a deep plan, 64 splits","late, one more than win",b,6,133.07720900002096
+"a full plan, 255 splits","half way, 128 of 256",u,6,19.098405000022467
+"a deep plan, 64 splits","early, a quarter of the rows",e,6,13.267453000025853
+"a full plan, 255 splits","half way, 128 of 256",p,6,16.25462900005914
+"a full plan, 255 splits","late, 256 of 256",u,6,28.59269499981565
+"a full plan, 255 splits","late, 257 of 256",e,6,59.30318800005807
+"a full plan, 255 splits","early, 1 row",u,6,11.176672000146937
+"a full plan, 255 splits","late, 257 of 256",b,6,17.32316700008596
+"a full plan, 255 splits","half way, 128 of 256",b,6,17.8670279999551
+"a deep plan, 64 splits","early, a quarter of the rows",b,6,132.6673230000779
+"a deep plan, 64 splits","early, a quarter of the rows",p,6,11.026737000065623
+"a full plan, 255 splits","late, 256 of 256",e,6,59.0789569998833
+"a deep plan, 64 splits","late, one more than win",o,6,245.01968899994608
+"a full plan, 255 splits","late, 256 of 256",b,6,17.17060600003606
+"a full plan, 255 splits","early, 1 row",p,6,11.009921999857397
+"a full plan, 255 splits","early, all 512 rows",o,6,10.90382199981832
+"a deep plan, 64 splits","late, one more than win",e,6,238.19089400012672
+"a full plan, 255 splits","early, all 512 rows",e,6,39.97499499996593
+"a full plan, 255 splits","half way, 128 of 256",e,6,48.09152100006031
+"a deep plan, 64 splits","late, one more than win",u,6,241.28797399998803
+"a deep plan, 64 splits","early, a quarter of the rows",u,6,10.740750999957527
+"a deep plan, 64 splits","early, a quarter of the rows",o,6,10.737933999962479
+nothing,-,-,6,3.6613820000184205
