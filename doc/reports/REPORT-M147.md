@@ -8,6 +8,8 @@
 
 **Proposal: let `Request.value` try that lemma before `rfl`** (`scripts/m147/default.patch`, two defaults and one lemma). Undefined values stay refused, with the same words. The change concerns the public request, so it is Tim's to decide. Nothing uses it yet.
 
+**Adopted (Tim's decision, 27 December 2026).** The lemma is now `NegTable.isTotal_ofNat`, and `Request.value` and `Request.make` try it first. The rest of this report describes the state before that: "today" is `rfl` alone, and `default.patch` is what was adopted.
+
 ## 1. Where a large number stops a request
 
 Each request ran in a process of its own, step by step, watched from outside (120 s, 4 GB). None reached those limits.

@@ -3,24 +3,21 @@ import Cleap.Bridge.M115Parts
 /-!
 # Cleap.Bridge.M147Wanted: a requested value that is written as a number isn't counted (step M147, a study)
 
-doc/TASK-LEAN-AFTER-1147.md M147; doc/reports/REPORT-M147.md. A client writes `Request.value input (.ofNat n)`, and Lean proves by `rfl` that the value is total. For that it goes through `n` successors, before
-any command sees the request, and fails at 10,000.
+doc/TASK-LEAN-AFTER-1147.md M147; doc/reports/REPORT-M147.md. A client writes `Request.value input (.ofNat n)`, and Lean proves that the value is total. Until this step it did so by `rfl`, going
+through `n` successors before any command saw the request, and failed at 10,000. Since Tim's decision of 27 December 2026 the default tries `NegTable.isTotal_ofNat` first: a number is total, whatever it is. This module covers the values that contain a number without being one.
 
-* `isTotal_ofNat`: a number is total, whatever it is. No evaluation.
 * `isTotal_part`: the test of a value from the smaller test of its parts (step M115): **the bridge from the numeric test to the value itself**.
 * `total_value`: the proof for `Request.value`, found from how the value is written. What isn't written as a number is evaluated as before, so nothing is accepted that was refused.
 
-**No command and no request uses it by default.**
+**No command and no request uses this module by default.**
 -/
 
 namespace Cleap.Bridge.M147Wanted
 
 open Lean Meta Elab
-open Cleap.Source (Ty Val Total)
+open Cleap.Source (Ty Val)
 open Cleap.Bridge.NegTable (isTotal isTotal_iff)
 open Cleap.Bridge.M115Parts (Part)
-
-theorem isTotal_ofNat (n : Nat) : isTotal (.ofNat n) = true := (isTotal_iff _).mpr (Total.ofNat n)
 
 /-- **The smaller test is enough.** -/
 theorem isTotal_part {a : Ty} {v : Val a} (p : Part v) (h : p.test = true) : isTotal v = true := (isTotal_iff v).mpr (p.test_iff.mp h)
