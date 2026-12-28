@@ -1,0 +1,230 @@
+compared: 21683 numbers, two past the end of each query: the two originals and the twelve selections of each copy with the account
+compared: 21048 numbers with the last requested key left out: all of them with CA25F's own
+queries: 4525
+  without a success: 1886
+  with a repeated key: 1545
+  with a requested key that was decided before: 3220
+  with successes on both sides of the first open key: 2089
+  with a success whose path skips an open requested key: 2271
+noticed: the second side is what isn't on the first, at 8512 numbers; the boundary on the wrong side, at 10595
+refused: 13 malformed requests
+what one request does. halving: paths looked at to make a side; judged: paths whose rows are added up or compared, or only read;
+lookups: steps through the bits so far and the routes; path: bits of the largest number of rows of a path; side: bits of that of the
+first side of the first key, if it is added up whole
+request | selection | halving | judged | lookups | path | side
+256 keys, 12 successful paths, crossed, the first | CA25F, as it is | 6091 | 3287 | 78564 | 253 | 255
+256 keys, 12 successful paths, crossed, the first | CA25F, twice, whole, exact | 6091 | 3287 | 78564 | 253 | 255
+256 keys, 12 successful paths, crossed, the first | CA25F, twice, whole, capped | 6091 | 3287 | 78564 | 1 | 4
+256 keys, 12 successful paths, crossed, the first | CA25F, twice, walked, exact | 6091 | 3287 | 65864 | 253 | -
+256 keys, 12 successful paths, crossed, the first | CA25F, twice, stopped, exact | 3299 | 256 | 51942 | 253 | -
+256 keys, 12 successful paths, crossed, the first | CA25F, once, whole, exact | 3050 | 3287 | 63387 | 253 | 255
+256 keys, 12 successful paths, crossed, the first | CA25F, once, whole, capped | 3050 | 3287 | 63387 | 1 | 4
+256 keys, 12 successful paths, crossed, the first | CA25F, once, walked, exact | 3050 | 3287 | 50687 | 253 | -
+256 keys, 12 successful paths, crossed, the first | CA25F, once, stopped, exact | 3043 | 256 | 50671 | 253 | -
+256 keys, 12 successful paths, crossed, the first | CA28H, as it is | 6091 | 3287 | 30428 | 253 | 255
+256 keys, 12 successful paths, crossed, the first | CA28H, twice, whole, exact | 6091 | 3287 | 30428 | 253 | 255
+256 keys, 12 successful paths, crossed, the first | CA28H, twice, whole, capped | 6091 | 3287 | 30428 | 1 | 4
+256 keys, 12 successful paths, crossed, the first | CA28H, twice, walked, exact | 6091 | 3287 | 30428 | 253 | -
+256 keys, 12 successful paths, crossed, the first | CA28H, twice, stopped, exact | 3299 | 256 | 16506 | 253 | -
+256 keys, 12 successful paths, crossed, the first | CA28H, once, whole, exact | 3050 | 3287 | 15251 | 253 | 255
+256 keys, 12 successful paths, crossed, the first | CA28H, once, whole, capped | 3050 | 3287 | 15251 | 1 | 4
+256 keys, 12 successful paths, crossed, the first | CA28H, once, walked, exact | 3050 | 3287 | 15251 | 253 | -
+256 keys, 12 successful paths, crossed, the first | CA28H, once, stopped, exact | 3043 | 256 | 15235 | 253 | -
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, as it is | 6100 | 3291 | 78589 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, twice, whole, exact | 6100 | 3291 | 78589 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, twice, whole, capped | 6100 | 3291 | 78589 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, twice, walked, exact | 6100 | 3291 | 78589 | 253 | -
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, twice, stopped, exact | 6100 | 3290 | 78589 | 253 | -
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, once, whole, exact | 6088 | 3291 | 78529 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, once, whole, capped | 6088 | 3291 | 78529 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, once, walked, exact | 6088 | 3291 | 78529 | 253 | -
+256 keys, 12 successful paths, crossed, the last before the middle | CA25F, once, stopped, exact | 6088 | 3290 | 78529 | 253 | -
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, as it is | 6100 | 3291 | 30453 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, twice, whole, exact | 6100 | 3291 | 30453 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, twice, whole, capped | 6100 | 3291 | 30453 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, twice, walked, exact | 6100 | 3291 | 30453 | 253 | -
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, twice, stopped, exact | 6100 | 3290 | 30453 | 253 | -
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, once, whole, exact | 6088 | 3291 | 30393 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, once, whole, capped | 6088 | 3291 | 30393 | 253 | 255
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, once, walked, exact | 6088 | 3291 | 30393 | 253 | -
+256 keys, 12 successful paths, crossed, the last before the middle | CA28H, once, stopped, exact | 6088 | 3290 | 30393 | 253 | -
+256 keys, 12 successful paths, crossed, the middle | CA25F, as it is | 6091 | 3287 | 78564 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA25F, twice, whole, exact | 6091 | 3287 | 78564 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA25F, twice, whole, capped | 6091 | 3287 | 78564 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA25F, twice, walked, exact | 6091 | 3287 | 78564 | 253 | -
+256 keys, 12 successful paths, crossed, the middle | CA25F, twice, stopped, exact | 3310 | 268 | 64697 | 253 | -
+256 keys, 12 successful paths, crossed, the middle | CA25F, once, whole, exact | 3062 | 3287 | 63447 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA25F, once, whole, capped | 3062 | 3287 | 63447 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA25F, once, walked, exact | 3062 | 3287 | 63447 | 253 | -
+256 keys, 12 successful paths, crossed, the middle | CA25F, once, stopped, exact | 3055 | 268 | 63431 | 253 | -
+256 keys, 12 successful paths, crossed, the middle | CA28H, as it is | 6091 | 3287 | 30428 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA28H, twice, whole, exact | 6091 | 3287 | 30428 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA28H, twice, whole, capped | 6091 | 3287 | 30428 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA28H, twice, walked, exact | 6091 | 3287 | 30428 | 253 | -
+256 keys, 12 successful paths, crossed, the middle | CA28H, twice, stopped, exact | 3310 | 268 | 16561 | 253 | -
+256 keys, 12 successful paths, crossed, the middle | CA28H, once, whole, exact | 3062 | 3287 | 15311 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA28H, once, whole, capped | 3062 | 3287 | 15311 | 253 | 255
+256 keys, 12 successful paths, crossed, the middle | CA28H, once, walked, exact | 3062 | 3287 | 15311 | 253 | -
+256 keys, 12 successful paths, crossed, the middle | CA28H, once, stopped, exact | 3055 | 268 | 15295 | 253 | -
+256 keys, 12 successful paths, crossed, past the end | CA25F, as it is | 6100 | 3291 | 78589 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA25F, twice, whole, exact | 6100 | 3291 | 78589 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA25F, twice, whole, capped | 6100 | 3291 | 78589 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA25F, twice, walked, exact | 6100 | 3291 | 78589 | 253 | -
+256 keys, 12 successful paths, crossed, past the end | CA25F, twice, stopped, exact | 6100 | 3291 | 78589 | 253 | -
+256 keys, 12 successful paths, crossed, past the end | CA25F, once, whole, exact | 6100 | 3291 | 78589 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA25F, once, whole, capped | 6100 | 3291 | 78589 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA25F, once, walked, exact | 6100 | 3291 | 78589 | 253 | -
+256 keys, 12 successful paths, crossed, past the end | CA25F, once, stopped, exact | 6100 | 3291 | 78589 | 253 | -
+256 keys, 12 successful paths, crossed, past the end | CA28H, as it is | 6100 | 3291 | 30453 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA28H, twice, whole, exact | 6100 | 3291 | 30453 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA28H, twice, whole, capped | 6100 | 3291 | 30453 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA28H, twice, walked, exact | 6100 | 3291 | 30453 | 253 | -
+256 keys, 12 successful paths, crossed, past the end | CA28H, twice, stopped, exact | 6100 | 3291 | 30453 | 253 | -
+256 keys, 12 successful paths, crossed, past the end | CA28H, once, whole, exact | 6100 | 3291 | 30453 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA28H, once, whole, capped | 6100 | 3291 | 30453 | 253 | 255
+256 keys, 12 successful paths, crossed, past the end | CA28H, once, walked, exact | 6100 | 3291 | 30453 | 253 | -
+256 keys, 12 successful paths, crossed, past the end | CA28H, once, stopped, exact | 6100 | 3291 | 30453 | 253 | -
+256 keys, 192 successful paths, crossed, the first | CA25F, as it is | 95995 | 47999 | 1332484 | 249 | 255
+256 keys, 192 successful paths, crossed, the first | CA25F, twice, whole, exact | 95995 | 47999 | 1332484 | 249 | 255
+256 keys, 192 successful paths, crossed, the first | CA25F, twice, whole, capped | 95995 | 47999 | 1332484 | 1 | 8
+256 keys, 192 successful paths, crossed, the first | CA25F, twice, walked, exact | 95995 | 47999 | 901564 | 249 | -
+256 keys, 192 successful paths, crossed, the first | CA25F, twice, stopped, exact | 48135 | 256 | 472050 | 249 | -
+256 keys, 192 successful paths, crossed, the first | CA25F, once, whole, exact | 48062 | 47999 | 901763 | 249 | 255
+256 keys, 192 successful paths, crossed, the first | CA25F, once, whole, capped | 48062 | 47999 | 901763 | 1 | 8
+256 keys, 192 successful paths, crossed, the first | CA25F, once, walked, exact | 48062 | 47999 | 470843 | 249 | -
+256 keys, 192 successful paths, crossed, the first | CA25F, once, stopped, exact | 47879 | 256 | 469781 | 249 | -
+256 keys, 192 successful paths, crossed, the first | CA28H, as it is | 95995 | 47999 | 864132 | 249 | 255
+256 keys, 192 successful paths, crossed, the first | CA28H, twice, whole, exact | 95995 | 47999 | 864132 | 249 | 255
+256 keys, 192 successful paths, crossed, the first | CA28H, twice, whole, capped | 95995 | 47999 | 864132 | 1 | 8
+256 keys, 192 successful paths, crossed, the first | CA28H, twice, walked, exact | 95995 | 47999 | 864132 | 249 | -
+256 keys, 192 successful paths, crossed, the first | CA28H, twice, stopped, exact | 48135 | 256 | 434618 | 249 | -
+256 keys, 192 successful paths, crossed, the first | CA28H, once, whole, exact | 48062 | 47999 | 433411 | 249 | 255
+256 keys, 192 successful paths, crossed, the first | CA28H, once, whole, capped | 48062 | 47999 | 433411 | 1 | 8
+256 keys, 192 successful paths, crossed, the first | CA28H, once, walked, exact | 48062 | 47999 | 433411 | 249 | -
+256 keys, 192 successful paths, crossed, the first | CA28H, once, stopped, exact | 47879 | 256 | 432349 | 249 | -
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, as it is | 96124 | 48063 | 1333381 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, twice, whole, exact | 96124 | 48063 | 1333381 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, twice, whole, capped | 96124 | 48063 | 1333381 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, twice, walked, exact | 96124 | 48063 | 1333381 | 249 | -
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, twice, stopped, exact | 96124 | 48062 | 1333381 | 249 | -
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, once, whole, exact | 95932 | 48063 | 1331653 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, once, whole, capped | 95932 | 48063 | 1331653 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, once, walked, exact | 95932 | 48063 | 1331653 | 249 | -
+256 keys, 192 successful paths, crossed, the last before the middle | CA25F, once, stopped, exact | 95932 | 48062 | 1331653 | 249 | -
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, as it is | 96124 | 48063 | 865029 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, twice, whole, exact | 96124 | 48063 | 865029 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, twice, whole, capped | 96124 | 48063 | 865029 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, twice, walked, exact | 96124 | 48063 | 865029 | 249 | -
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, twice, stopped, exact | 96124 | 48062 | 865029 | 249 | -
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, once, whole, exact | 95932 | 48063 | 863301 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, once, whole, capped | 95932 | 48063 | 863301 | 249 | 255
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, once, walked, exact | 95932 | 48063 | 863301 | 249 | -
+256 keys, 192 successful paths, crossed, the last before the middle | CA28H, once, stopped, exact | 95932 | 48062 | 863301 | 249 | -
+256 keys, 192 successful paths, crossed, the middle | CA25F, as it is | 95995 | 47999 | 1332484 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA25F, twice, whole, exact | 95995 | 47999 | 1332484 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA25F, twice, whole, capped | 95995 | 47999 | 1332484 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA25F, twice, walked, exact | 95995 | 47999 | 1332484 | 249 | -
+256 keys, 192 successful paths, crossed, the middle | CA25F, twice, stopped, exact | 48326 | 448 | 904689 | 249 | -
+256 keys, 192 successful paths, crossed, the middle | CA25F, once, whole, exact | 48254 | 47999 | 903491 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA25F, once, whole, capped | 48254 | 47999 | 903491 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA25F, once, walked, exact | 48254 | 47999 | 903491 | 249 | -
+256 keys, 192 successful paths, crossed, the middle | CA25F, once, stopped, exact | 48071 | 448 | 902429 | 249 | -
+256 keys, 192 successful paths, crossed, the middle | CA28H, as it is | 95995 | 47999 | 864132 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA28H, twice, whole, exact | 95995 | 47999 | 864132 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA28H, twice, whole, capped | 95995 | 47999 | 864132 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA28H, twice, walked, exact | 95995 | 47999 | 864132 | 249 | -
+256 keys, 192 successful paths, crossed, the middle | CA28H, twice, stopped, exact | 48326 | 448 | 436337 | 249 | -
+256 keys, 192 successful paths, crossed, the middle | CA28H, once, whole, exact | 48254 | 47999 | 435139 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA28H, once, whole, capped | 48254 | 47999 | 435139 | 249 | 255
+256 keys, 192 successful paths, crossed, the middle | CA28H, once, walked, exact | 48254 | 47999 | 435139 | 249 | -
+256 keys, 192 successful paths, crossed, the middle | CA28H, once, stopped, exact | 48071 | 448 | 434077 | 249 | -
+256 keys, 192 successful paths, crossed, past the end | CA25F, as it is | 96124 | 48063 | 1333381 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA25F, twice, whole, exact | 96124 | 48063 | 1333381 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA25F, twice, whole, capped | 96124 | 48063 | 1333381 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA25F, twice, walked, exact | 96124 | 48063 | 1333381 | 249 | -
+256 keys, 192 successful paths, crossed, past the end | CA25F, twice, stopped, exact | 96124 | 48063 | 1333381 | 249 | -
+256 keys, 192 successful paths, crossed, past the end | CA25F, once, whole, exact | 96124 | 48063 | 1333381 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA25F, once, whole, capped | 96124 | 48063 | 1333381 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA25F, once, walked, exact | 96124 | 48063 | 1333381 | 249 | -
+256 keys, 192 successful paths, crossed, past the end | CA25F, once, stopped, exact | 96124 | 48063 | 1333381 | 249 | -
+256 keys, 192 successful paths, crossed, past the end | CA28H, as it is | 96124 | 48063 | 865029 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA28H, twice, whole, exact | 96124 | 48063 | 865029 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA28H, twice, whole, capped | 96124 | 48063 | 865029 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA28H, twice, walked, exact | 96124 | 48063 | 865029 | 249 | -
+256 keys, 192 successful paths, crossed, past the end | CA28H, twice, stopped, exact | 96124 | 48063 | 865029 | 249 | -
+256 keys, 192 successful paths, crossed, past the end | CA28H, once, whole, exact | 96124 | 48063 | 865029 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA28H, once, whole, capped | 96124 | 48063 | 865029 | 249 | 255
+256 keys, 192 successful paths, crossed, past the end | CA28H, once, walked, exact | 96124 | 48063 | 865029 | 249 | -
+256 keys, 192 successful paths, crossed, past the end | CA28H, once, stopped, exact | 96124 | 48063 | 865029 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, as it is | 127995 | 63999 | 1765252 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, twice, whole, exact | 127995 | 63999 | 1765252 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, twice, whole, capped | 127995 | 63999 | 1765252 | 1 | 9
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, twice, walked, exact | 127995 | 63999 | 1186912 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, twice, stopped, exact | 512 | 256 | 39736 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, once, whole, exact | 63998 | 63999 | 1190275 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, once, whole, capped | 63998 | 63999 | 1190275 | 1 | 9
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, once, walked, exact | 63998 | 63999 | 611935 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the first | CA25F, once, stopped, exact | 256 | 256 | 37468 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, as it is | 127995 | 63999 | 1151748 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, twice, whole, exact | 127995 | 63999 | 1151748 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, twice, whole, capped | 127995 | 63999 | 1151748 | 1 | 9
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, twice, walked, exact | 127995 | 63999 | 1151748 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, twice, stopped, exact | 512 | 256 | 4572 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, once, whole, exact | 63998 | 63999 | 576771 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, once, whole, capped | 63998 | 63999 | 576771 | 1 | 9
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, once, walked, exact | 63998 | 63999 | 576771 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the first | CA28H, once, stopped, exact | 256 | 256 | 2304 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, as it is | 127996 | 63999 | 1765253 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, twice, whole, exact | 127996 | 63999 | 1765253 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, twice, whole, capped | 127996 | 63999 | 1765253 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, twice, walked, exact | 127996 | 63999 | 1765253 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, twice, stopped, exact | 127996 | 63998 | 1765253 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, once, whole, exact | 127740 | 63999 | 1762949 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, once, whole, capped | 127740 | 63999 | 1762949 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, once, walked, exact | 127740 | 63999 | 1762949 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA25F, once, stopped, exact | 127740 | 63998 | 1762949 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, as it is | 127996 | 63999 | 1151749 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, twice, whole, exact | 127996 | 63999 | 1151749 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, twice, whole, capped | 127996 | 63999 | 1151749 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, twice, walked, exact | 127996 | 63999 | 1151749 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, twice, stopped, exact | 127996 | 63998 | 1151749 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, once, whole, exact | 127740 | 63999 | 1149445 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, once, whole, capped | 127740 | 63999 | 1149445 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, once, walked, exact | 127740 | 63999 | 1149445 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the last before the middle | CA28H, once, stopped, exact | 127740 | 63998 | 1149445 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, as it is | 127995 | 63999 | 1765252 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, twice, whole, exact | 127995 | 63999 | 1765252 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, twice, whole, capped | 127995 | 63999 | 1765252 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, twice, walked, exact | 127995 | 63999 | 1765252 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, twice, stopped, exact | 767 | 512 | 622128 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, once, whole, exact | 64254 | 63999 | 1192579 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, once, whole, capped | 64254 | 63999 | 1192579 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, once, walked, exact | 64254 | 63999 | 1192579 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the middle | CA25F, once, stopped, exact | 512 | 512 | 619869 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, as it is | 127995 | 63999 | 1151748 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, twice, whole, exact | 127995 | 63999 | 1151748 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, twice, whole, capped | 127995 | 63999 | 1151748 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, twice, walked, exact | 127995 | 63999 | 1151748 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, twice, stopped, exact | 767 | 512 | 8624 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, once, whole, exact | 64254 | 63999 | 579075 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, once, whole, capped | 64254 | 63999 | 579075 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, once, walked, exact | 64254 | 63999 | 579075 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, the middle | CA28H, once, stopped, exact | 512 | 512 | 6365 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, as it is | 127996 | 63999 | 1765253 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, twice, whole, exact | 127996 | 63999 | 1765253 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, twice, whole, capped | 127996 | 63999 | 1765253 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, twice, walked, exact | 127996 | 63999 | 1765253 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, twice, stopped, exact | 127996 | 63999 | 1765253 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, once, whole, exact | 127996 | 63999 | 1765253 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, once, whole, capped | 127996 | 63999 | 1765253 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, once, walked, exact | 127996 | 63999 | 1765253 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, past the end | CA25F, once, stopped, exact | 127996 | 63999 | 1765253 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, as it is | 127996 | 63999 | 1151749 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, twice, whole, exact | 127996 | 63999 | 1151749 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, twice, whole, capped | 127996 | 63999 | 1151749 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, twice, walked, exact | 127996 | 63999 | 1151749 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, twice, stopped, exact | 127996 | 63999 | 1151749 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, once, whole, exact | 127996 | 63999 | 1151749 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, once, whole, capped | 127996 | 63999 | 1151749 | 249 | 256
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, once, walked, exact | 127996 | 63999 | 1151749 | 249 | -
+256 keys, 256 successful paths, crossed, none fails, past the end | CA28H, once, stopped, exact | 127996 | 63999 | 1151749 | 249 | -

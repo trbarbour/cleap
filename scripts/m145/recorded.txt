@@ -1,0 +1,225 @@
+
+== the finder alone, step M135's requests: 1610
+  twos      86: now  60, equal  72, +12 -0; answers now that the theorem keeps 48; misses of both 14, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 464, 467
+  strip     24: now  14, equal  14, +0 -0; answers now that the theorem keeps 14; misses of both 10, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 1398, 1398
+  purse    300: now  89, equal  89, +0 -0; answers now that the theorem keeps 89; misses of both 211, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 4915, 4915
+  crowd    300: now 300, equal 300, +0 -0; answers now that the theorem keeps 300; misses of both 0, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 2598, 2598
+  circle   300: now 300, equal 300, +0 -0; answers now that the theorem keeps 300; misses of both 0, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 66, 66
+  thick    300: now 152, equal 152, +0 -0; answers now that the theorem keeps 152; misses of both 148, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 11836, 11836
+  digits   300: now  71, equal 159, +88 -0; answers now that the theorem keeps 70; misses of both 141, of them dearer by 1,000 thousand heartbeats or more 2; most heartbeats 2260, 1823
+  against scripts/m135/records.tsv, replies, limits, steps, divisors and rounds: 0 differ, 0 are missing there
+
+== the finder alone, new requests: 1500
+  purse    300: now  89, equal  89, +0 -0; answers now that the theorem keeps 89; misses of both 211, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 4702, 4702
+  crowd    300: now 298, equal 298, +0 -0; answers now that the theorem keeps 298; misses of both 2, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 3118, 3118
+  circle   300: now 300, equal 300, +0 -0; answers now that the theorem keeps 300; misses of both 0, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 69, 69
+  thick    300: now 171, equal 171, +0 -0; answers now that the theorem keeps 170; misses of both 129, of them dearer by 1,000 thousand heartbeats or more 0; most heartbeats 10689, 10689
+  digits   300: now  59, equal 134, +75 -0; answers now that the theorem keeps 54; misses of both 166, of them dearer by 1,000 thousand heartbeats or more 1; most heartbeats 2282, 2420
+
+== the commands at 200000: outcomes and medians in ms
+  sample               now    77: direct 34, table 23, open 14, limit 6; median 487, 95% 22986, most 30557, sum 368.4 s
+  sample               equal  77: direct 44, table 15, open 13, limit 5; median 425, 95% 23442, most 31082, sum 304.7 s
+  sample twos          now    15: direct 8, table 7; median 134, 95% 749, most 769, sum 5.8 s
+  sample twos          equal  15: direct 11, table 4; median 131, 95% 722, most 742, sum 4.1 s
+  sample strip         now     6: direct 3, open 3; median 1690, 95% 3280, most 3283, sum 10.1 s
+  sample strip         equal   6: direct 3, open 3; median 1653, 95% 3203, most 3296, sum 9.9 s
+  sample purse         now    12: direct 4, table 2, open 6; median 3444, 95% 13206, most 14515, sum 56.4 s
+  sample purse         equal  12: direct 4, table 2, open 6; median 3398, 95% 13454, most 14753, sum 57.1 s
+  sample thick         now    12: direct 6, table 1, limit 5; median 1129, 95% 25069, most 25316, sum 123.9 s
+  sample thick         equal  12: direct 6, table 1, limit 5; median 1120, 95% 23975, most 25712, sum 122.8 s
+  sample digits        now    24: direct 5, table 13, open 5, limit 1; median 443, 95% 21307, most 30557, sum 168.0 s
+  sample digits        equal  24: direct 12, table 8, open 4; median 245, 95% 18119, most 31082, sum 106.6 s
+  sample crowd         now     4: direct 4; median 438, 95% 447, most 459, sum 1.7 s
+  sample crowd         equal   4: direct 4; median 430, 95% 435, most 462, sum 1.7 s
+  sample circle        now     4: direct 4; median 542, 95% 634, most 938, sum 2.5 s
+  sample circle        equal   4: direct 4; median 555, 95% 658, most 893, sum 2.5 s
+  held misses          now    24: direct 1, table 10, open 7, limit 6; median 12475, 95% 23270, most 25700, sum 257.1 s
+  held misses          equal  24: direct 5, table 7, open 6, limit 6; median 9254, 95% 23527, most 25139, sum 242.2 s
+  held misses purse    now     8: direct 1, table 1, open 6; median 13400, 95% 13738, most 13849, sum 87.1 s
+  held misses purse    equal   8: direct 1, table 1, open 6; median 13412, 95% 13798, most 14076, sum 88.0 s
+  held misses thick    now     8: table 2, limit 6; median 22990, 95% 23283, most 25700, sum 150.3 s
+  held misses thick    equal   8: table 2, limit 6; median 22771, 95% 23765, most 25139, sum 149.9 s
+  held misses digits   now     8: table 7, open 1; median 686, 95% 864, most 15277, sum 19.7 s
+  held misses digits   equal   8: direct 4, table 4; median 535, 95% 815, most 847, sum 4.3 s
+  held answers         now     6: direct 6; median 202, 95% 221, most 779, sum 1.7 s
+  held answers         equal   6: direct 6; median 204, 95% 223, most 831, sum 1.8 s
+  held answers digits  now     5: direct 5; median 198, 95% 207, most 221, sum 0.9 s
+  held answers digits  equal   5: direct 5; median 193, 95% 215, most 223, sum 1.0 s
+  held answers thick   now     1: direct 1; median 779, 95% 779, most 779, sum 0.8 s
+  held answers thick   equal   1: direct 1; median 831, 95% 831, most 831, sum 0.8 s
+  hard                 now    20: direct 18, limit 2; median 126, 95% 1147, most 1169, sum 4.6 s
+  hard                 equal  20: direct 18, limit 2; median 122, 95% 1127, most 1139, sum 4.6 s
+  places               now   333: direct 200, table 86, open 13, error 34; median 73, 95% 614, most 7479, sum 59.2 s
+  places               equal 333: direct 200, table 86, open 13, error 34; median 73, 95% 612, most 7582, sum 59.1 s
+  weeks 1              now    26: direct 26; median 445, 95% 473, most 500, sum 10.9 s
+  weeks 1              equal  26: direct 26; median 441, 95% 503, most 541, sum 11.0 s
+  weeks 4              now    26: direct 26; median 455, 95% 503, most 515, sum 11.2 s
+  weeks 4              equal  26: direct 26; median 448, 95% 499, most 507, sum 11.0 s
+  weeks 60             now    26: direct 26; median 458, 95% 515, most 546, sum 11.2 s
+  weeks 60             equal  26: direct 26; median 445, 95% 477, most 545, sum 11.0 s
+  gained sample, digits:14: open to direct, no
+  gained sample, digits:22: limit to direct, no
+  gained held misses, digits:n101: open to direct, no
+
+== the commands at 20000: outcomes and medians in ms
+  sample               now    77: direct 34, table 20, open 3, limit 20; median 488, 95% 2536, most 3320, sum 79.6 s
+  sample               equal  77: direct 44, table 13, open 3, limit 17; median 435, 95% 2518, most 3310, sum 71.8 s
+  sample twos          now    15: direct 8, table 7; median 123, 95% 695, most 720, sum 5.4 s
+  sample twos          equal  15: direct 11, table 4; median 124, 95% 692, most 696, sum 3.9 s
+  sample strip         now     6: direct 3, open 3; median 1639, 95% 3231, most 3320, sum 10.0 s
+  sample strip         equal   6: direct 3, open 3; median 1605, 95% 3235, most 3310, sum 9.9 s
+  sample purse         now    12: direct 4, table 2, limit 6; median 2304, 95% 2476, most 2787, sum 20.1 s
+  sample purse         equal  12: direct 4, table 2, limit 6; median 2329, 95% 2466, most 2740, sum 20.1 s
+  sample thick         now    12: direct 6, table 1, limit 5; median 1105, 95% 2528, most 2536, sum 15.8 s
+  sample thick         equal  12: direct 6, table 1, limit 5; median 1105, 95% 2516, most 2518, sum 15.8 s
+  sample digits        now    24: direct 5, table 10, limit 9; median 430, 95% 2197, most 2222, sum 24.1 s
+  sample digits        equal  24: direct 12, table 6, limit 6; median 239, 95% 2197, most 2289, sum 17.9 s
+  sample crowd         now     4: direct 4; median 420, 95% 424, most 462, sum 1.6 s
+  sample crowd         equal   4: direct 4; median 450, 95% 464, most 522, sum 1.7 s
+  sample circle        now     4: direct 4; median 538, 95% 591, most 1007, sum 2.5 s
+  sample circle        equal   4: direct 4; median 548, 95% 602, most 964, sum 2.5 s
+  held misses          now    24: table 8, limit 16; median 2486, 95% 2615, most 3626, sum 48.5 s
+  held misses          equal  24: direct 4, table 5, limit 15; median 2474, 95% 2689, most 3681, sum 46.0 s
+  held misses purse    now     8: table 1, limit 7; median 2515, 95% 2546, most 3626, sum 21.0 s
+  held misses purse    equal   8: table 1, limit 7; median 2497, 95% 2541, most 3681, sum 21.0 s
+  held misses thick    now     8: limit 8; median 2545, 95% 2615, most 2740, sum 20.6 s
+  held misses thick    equal   8: limit 8; median 2547, 95% 2689, most 2720, sum 20.6 s
+  held misses digits   now     8: table 7, limit 1; median 725, 95% 851, most 2286, sum 6.9 s
+  held misses digits   equal   8: direct 4, table 4; median 612, 95% 731, most 837, sum 4.5 s
+  held answers         now     6: direct 6; median 230, 95% 259, most 722, sum 1.8 s
+  held answers         equal   6: direct 6; median 214, 95% 247, most 768, sum 1.7 s
+  held answers digits  now     5: direct 5; median 209, 95% 250, most 259, sum 1.0 s
+  held answers digits  equal   5: direct 5; median 193, 95% 235, most 247, sum 1.0 s
+  held answers thick   now     1: direct 1; median 722, 95% 722, most 722, sum 0.7 s
+  held answers thick   equal   1: direct 1; median 768, 95% 768, most 768, sum 0.8 s
+  gained sample, digits:14: limit to direct, no
+  gained sample, digits:22: limit to direct, no
+  gained sample, digits:23: limit to direct, no
+  gained held misses, digits:n101: limit to direct, no
+
+== the commands at 10000: outcomes and medians in ms
+  sample               now    77: direct 30, table 18, limit 29; median 679, 95% 1398, most 1544, sum 52.0 s
+  sample               equal  77: direct 40, table 11, limit 26; median 417, 95% 1401, most 1554, sum 47.2 s
+  sample twos          now    15: direct 8, table 7; median 127, 95% 696, most 720, sum 5.4 s
+  sample twos          equal  15: direct 11, table 4; median 123, 95% 698, most 729, sum 3.9 s
+  sample strip         now     6: direct 3, limit 3; median 618, 95% 1125, most 1132, sum 3.6 s
+  sample strip         equal   6: direct 3, limit 3; median 615, 95% 1124, most 1147, sum 3.6 s
+  sample purse         now    12: direct 2, table 1, limit 9; median 1300, 95% 1473, most 1534, sum 13.6 s
+  sample purse         equal  12: direct 2, table 1, limit 9; median 1292, 95% 1454, most 1554, sum 13.6 s
+  sample thick         now    12: direct 6, limit 6; median 813, 95% 1465, most 1544, sum 10.3 s
+  sample thick         equal  12: direct 6, limit 6; median 822, 95% 1509, most 1518, sum 10.3 s
+  sample digits        now    24: direct 5, table 10, limit 9; median 443, 95% 1082, most 1203, sum 14.2 s
+  sample digits        equal  24: direct 12, table 6, limit 6; median 238, 95% 1067, most 1197, sum 11.0 s
+  sample crowd         now     4: direct 4; median 438, 95% 446, most 519, sum 1.7 s
+  sample crowd         equal   4: direct 4; median 429, 95% 442, most 456, sum 1.7 s
+  sample circle        now     4: direct 2, limit 2; median 775, 95% 1075, most 1084, sum 3.1 s
+  sample circle        equal   4: direct 2, limit 2; median 758, 95% 1064, most 1083, sum 3.0 s
+  held misses          now    24: table 7, limit 17; median 1423, 95% 1799, most 2209, sum 31.1 s
+  held misses          equal  24: direct 4, table 4, limit 16; median 1424, 95% 1831, most 2234, sum 30.1 s
+  held misses purse    now     8: limit 8; median 1436, 95% 1555, most 2209, sum 12.2 s
+  held misses purse    equal   8: limit 8; median 1437, 95% 1589, most 2234, sum 12.4 s
+  held misses thick    now     8: limit 8; median 1616, 95% 1799, most 1967, sum 13.2 s
+  held misses thick    equal   8: limit 8; median 1621, 95% 1831, most 2077, sum 13.3 s
+  held misses digits   now     8: table 7, limit 1; median 723, 95% 805, most 1169, sum 5.7 s
+  held misses digits   equal   8: direct 4, table 4; median 615, 95% 734, most 797, sum 4.4 s
+  held answers         now     6: direct 5, limit 1; median 226, 95% 284, most 1124, sum 2.2 s
+  held answers         equal   6: direct 5, limit 1; median 209, 95% 229, most 1113, sum 2.1 s
+  held answers digits  now     5: direct 5; median 217, 95% 234, most 284, sum 1.0 s
+  held answers digits  equal   5: direct 5; median 199, 95% 220, most 229, sum 1.0 s
+  held answers thick   now     1: limit 1; median 1124, 95% 1124, most 1124, sum 1.1 s
+  held answers thick   equal   1: limit 1; median 1113, 95% 1113, most 1113, sum 1.1 s
+  gained sample, digits:14: limit to direct, no
+  gained sample, digits:22: limit to direct, no
+  gained sample, digits:23: limit to direct, no
+  gained held misses, digits:n101: limit to direct, no
+
+== the sample by name
+  direct to direct, 34: twos:10^0 twos:10^5 twos:10^20 twos:10^38 twos:10^60 twos:10^76 twos:99999 twos:100001 strip:5 strip:97 strip:809 purse:0 purse:6 purse:8 purse:11 thick:0 thick:3 thick:4 thick:5 thick:6 thick:11 digits:0 digits:1 digits:8 digits:13 digits:19 crowd:0 crowd:1 crowd:2 crowd:3 circle:0 circle:1 circle:2 circle:3
+  limit to direct, 1: digits:22
+  limit to limit, 5: thick:1 thick:2 thick:7 thick:8 thick:10
+  open to direct, 1: digits:14
+  open to open, 13: strip:907 strip:1009 strip:10007 purse:1 purse:2 purse:3 purse:4 purse:7 purse:9 digits:4 digits:6 digits:9 digits:11
+  table to direct, 8: twos:10^77 twos:10^100 twos:10^153 digits:2 digits:3 digits:5 digits:21 digits:23
+  table to table, 15: twos:10^154 twos:10^200 twos:10^307 twos:10^308 purse:5 purse:10 thick:9 digits:7 digits:10 digits:12 digits:15 digits:16 digits:17 digits:18 digits:20
+  against step M135's record of `#logic_neg_find`: all 77 the same
+
+== equal minus now, the median of the paired differences in ms
+  sample         77: median -2, 95% 109, most 830, sum -65.4 s; the medians more than 100 ms higher 12, lower 14
+    slower: digits:9: 30557 to 31082, paired 830; open to open; thousands of heartbeats 216659 to 216653
+    slower: digits:6: 17533 to 18119, paired 526; open to open; thousands of heartbeats 123619 to 123620
+    slower: purse:1: 14515 to 14753, paired 336; open to open; thousands of heartbeats 119263 to 119260
+    slower: digits:17: 246 to 361, paired 116; table to table; thousands of heartbeats 1613 to 2449
+    slower: digits:4: 19740 to 20379, paired 109; open to open; thousands of heartbeats 138005 to 138003
+    slower: thick:7: 22759 to 23596, paired 104; limit to limit; thousands of heartbeats 200000 to 200000
+    slower: digits:11: 17336 to 17472, paired 100; open to open; thousands of heartbeats 123821 to 123832
+    slower: digits:16: 10224 to 10485, paired 11; table to table; thousands of heartbeats 72855 to 72853
+    slower: purse:4: 7064 to 7171, paired -35; open to open; thousands of heartbeats 52426 to 52428
+    slower: purse:2: 6396 to 6577, paired -45; open to open; thousands of heartbeats 47134 to 47134
+    slower: thick:10: 25316 to 25712, paired -74; limit to limit; thousands of heartbeats 200000 to 200000
+    slower: purse:3: 13206 to 13454, paired -151; open to open; thousands of heartbeats 106763 to 106773
+  held misses    24: median 2, 95% 292, most 495, sum -14.9 s; the medians more than 100 ms higher 5, lower 9
+    slower: thick:n42: 23270 to 23765, paired 495; limit to limit; thousands of heartbeats 200000 to 200000
+    slower: purse:n69: 13406 to 13798, paired 238; open to open; thousands of heartbeats 106183 to 106175
+    slower: purse:n42: 13512 to 14076, paired 112; open to open; thousands of heartbeats 106862 to 106862
+    slower: thick:n254: 23016 to 23527, paired 105; limit to limit; thousands of heartbeats 200000 to 200000
+    slower: purse:n291: 11556 to 12057, paired 3; open to open; thousands of heartbeats 89833 to 89832
+  held answers    6: median 8, 95% 14, most 52, sum 0.1 s; the medians more than 100 ms higher 0, lower 0
+  hard           20: median 0, 95% 9, most 19, sum -0.0 s; the medians more than 100 ms higher 0, lower 0
+  places        333: median 0, 95% 8, most 53, sum -0.2 s; the medians more than 100 ms higher 1, lower 1
+    slower: 749 pinned (Request.value pinned.input (.ofNat 1) rfl (some ⟨pinned.not1.excluded⟩)): 7479 to 7582, paired -108; table to table; thousands of heartbeats 52632 to 52632
+  weeks 1        26: median -1, 95% 12, most 63, sum -0.0 s; the medians more than 100 ms higher 0, lower 0
+  weeks 4        26: median -4, 95% 12, most 25, sum -0.1 s; the medians more than 100 ms higher 0, lower 0
+  weeks 60       26: median -6, 95% 8, most 14, sum -0.3 s; the medians more than 100 ms higher 0, lower 0
+
+== the search's work on both sides (added after the run)
+  403 requests were searched; no sum of the rounds was refused now for 381; the same outcome and work for 378. The others, thousands of heartbeats and ms:
+    sample|twos:10^38: no to no; 25 to 464; 8 to 68; a sum of the rounds was refused now
+    sample|twos:10^60: no to no; 25 to 467; 8 to 68; a sum of the rounds was refused now
+    sample|twos:10^76: no to no; 25 to 467; 8 to 69; a sum of the rounds was refused now
+    sample|twos:10^77: miss to no; 25 to 467; 8 to 68; a sum of the rounds was refused now
+    sample|twos:10^100: miss to no; 25 to 467; 8 to 67; a sum of the rounds was refused now
+    sample|twos:10^153: miss to no; 25 to 467; 8 to 68; a sum of the rounds was refused now
+    sample|digits:2: miss to no; 1 to 0; 1 to 0
+    sample|digits:3: miss to no; 1 to 0; 0 to 0
+    sample|digits:5: miss to yes; 912 to 1020; 132 to 154; a sum of the rounds was refused now
+    sample|digits:14: miss to no; 5 to 2; 2 to 1
+    sample|digits:17: miss to miss; 58 to 892; 14 to 122; a sum of the rounds was refused now
+    sample|digits:21: miss to no; 1 to 0; 1 to 0
+    sample|digits:22: miss to no; 4 to 2; 1 to 1
+    sample|digits:23: miss to no; 4 to 2; 1 to 1
+    held misses|digits:n39: miss to miss; 2469 to 2498; 417 to 419; a sum of the rounds was refused now
+    held misses|digits:n161: miss to yes; 1313 to 1257; 193 to 181; a sum of the rounds was refused now
+    held misses|digits:n38: miss to miss; 1402 to 1413; 209 to 213; a sum of the rounds was refused now
+    held misses|digits:n101: miss to no; 1358 to 1343; 205 to 205; a sum of the rounds was refused now
+    held misses|digits:n52: miss to yes; 936 to 1589; 126 to 252; a sum of the rounds was refused now
+    held misses|digits:n36: miss to yes; 761 to 779; 103 to 107; a sum of the rounds was refused now
+    held answers|digits:n113: yes to yes; 905 to 949; 132 to 145; a sum of the rounds was refused now
+    held answers|digits:n256: yes to yes; 780 to 789; 116 to 137; a sum of the rounds was refused now
+    held answers|digits:n82: yes to yes; 853 to 860; 120 to 120; a sum of the rounds was refused now
+    held answers|digits:n144: yes to yes; 658 to 637; 174 to 101; a sum of the rounds was refused now
+    held answers|thick:n212: no to no; 635 to 552; 111 to 100; a sum of the rounds was refused now
+
+== the first way, in thousands of heartbeats
+  now   most 13052 (held misses|thick:n119); beyond its quarter of 50000: 0
+        the command beyond 200000: 1 of 538, most 16704 (sample|digits:9)
+        the command beyond 20000: 3 of 107, most 3795 (sample|strip:10007)
+        the command beyond 10000: 9 of 107, most 3053 (held misses|thick:n119)
+  equal most 13052 (held misses|thick:n119); beyond its quarter of 50000: 0
+        the command beyond 200000: 2 of 538, most 16659 (sample|digits:9)
+        the command beyond 20000: 4 of 107, most 3797 (sample|strip:10007)
+        the command beyond 10000: 10 of 107, most 3054 (held misses|thick:n119)
+
+== the kernel's check, on its own thread
+  now   337 checks, ms: median 32, 95% 163, most 463, sum 22.3 s (hard|a requested value, 3000, 1 lines, 12 bits); most heartbeats 2154 (hard|a requested value, 3000)
+        numbers of 1 to 128 bits: 191 derivations, most 463 ms, 3 lines
+        numbers of 129 to 256 bits: 4 derivations, most 44 ms, 2 lines
+  equal 351 checks, ms: median 30, 95% 165, most 386, sum 22.2 s (held answers|thick:n212, 5 lines, 113 bits); most heartbeats 2189 (held answers|thick:n212)
+        numbers of 1 to 128 bits: 191 derivations, most 386 ms, 5 lines
+        numbers of 129 to 256 bits: 6 derivations, most 47 ms, 2 lines
+        numbers of 257 to 512 bits: 7 derivations, most 130 ms, 19 lines
+        numbers of 513 to 1025 bits: 1 derivations, most 63 ms, 1 lines
+
+== memory that a request needs beyond what its process had, each in a process of its own, in MB
+  now   most 2609 (digits:9); median 42
+  equal most 2600 (digits:9); median 35
+  the greatest rise 2 to 60 (circle:2); more than 100 MB higher 0, lower 4

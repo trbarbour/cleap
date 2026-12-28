@@ -1,0 +1,11 @@
+# Step CA30L. ../gate.py explains the kinds.
+driver	ca30l/Main.agda	--cubical-compatible	CA30L.Program as a program; what ca30l/run.py compares, counts and times
+library	ca30l/ca30l.agda-lib	name: cleap-agda-ca30l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30L/Compared.agda	--safe --cubical-compatible
+core-root	clients/CA30L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA30L/Kept.agda	--safe --cubical-compatible
+core-root	clients/CA30L/Right.agda	--safe --cubical-compatible
+support-root	clients/CA30L/Program.agda	--safe --cubical-compatible	reads six limits and commands, and prints what is sent; what ca30l/run.py compares, counts and times when compiled
+refused	test/refused/CA30L/OldSum.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30L/Unnoticed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30L/Unreturned.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -181,6 +181,7 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.Body, "a constant's body, or that it isn't available (step I15, N5)"),
     (`Cleap.Meta.Capability, ""),
     (`Cleap.Meta.CaseTree, ""),
+    (`Cleap.Meta.ChoiceScope, "where a choice ends the guards before it, for the warning of `Cleap.Meta.Surface` (step LU5)"),
     (`Cleap.Meta.Connect, ""),
     (`Cleap.Meta.CountGate, ""),
     (`Cleap.Meta.Evidence, ""),

@@ -1,0 +1,15 @@
+# Step M147: large requested values, phase by phase, outside the build. `measure.py` says how to use it.
+name = "M147Phases"
+defaultTargets = ["Phases"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Phases"

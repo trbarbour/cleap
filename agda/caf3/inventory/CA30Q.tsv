@@ -1,0 +1,10 @@
+# Step CA30Q. ../gate.py explains the kinds.
+driver	ca30q/Main.agda	--cubical-compatible	CA30Q.Program as a program; what ca30q/run.py runs
+library	ca30q/ca30q.agda-lib	name: cleap-agda-ca30q; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30Q/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA30Q/Desk.agda	--safe --cubical-compatible
+core-root	clients/CA30Q/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA30Q/Program.agda	--safe --cubical-compatible	reads the requests and prints the replies of the desk
+refused	test/refused/CA30Q/NoEvidence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30Q/RefusedIsCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30Q/UnnamedPath.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

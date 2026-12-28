@@ -1,0 +1,218 @@
+== typed
+503 places, 498 with a request, 333 different texts
+
+places: 333 texts, 34 that Lean can't ask
+   33 a name of the theorem or definition around it
+    1 Application type mismatch: The argument Cleap.Bridge.NegTable.Request.any (Cleap.Source.Val.ofNat 2) has type 
+
+later: 154 texts, 24 that Lean can't ask
+  not read: Cleap/Tests/M115Tests.lean:137:spare.value: 'maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase li'
+  not read: Cleap/Tests/M120Tests.lean:62:sum2.value: "it doesn't reduce to data: Cleap.Tests.M120Tests.hiddenInput"
+  not read: Cleap/Tests/M115Tests.lean:125:spare.any: 'maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase li'
+  not read: Cleap/Tests/M115Tests.lean:167:spare.any: 'maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase li'
+  not read: Cleap/Tests/M115Tests.lean:131:spare.value: 'maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase li'
+  not read: Cleap/Tests/M129Tests.lean:113:qa.any: 'maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase li'
+  not read: Cleap/Tests/M131Tests.lean:60:spare.any: 'maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase li'
+   11 a name of the theorem or definition around it
+    4 elaboration function for `term.pseudo.antiquot` has not been implemented $k
+    2 elaboration function for `term.pseudo.antiquot` has not been implemented $(quote k)
+    2 Function expected at Cleap.REP69.State.reply ?m.1 but this term has type KicsLean.Result KicsLean.Bool.L Note:
+    2 Tactic `rfl` failed: The left-hand side Cleap.Bridge.NegTable.isTotal Cleap.Source.Val.bot is not definitional
+    1 Function expected at Cleap.Bridge.M46Allow.Rest.reply ?m.3 but this term has type Cleap.Bridge.M30Bound.Reply 
+    1 elaboration function for `term.pseudo.antiquot` has not been implemented $input
+    1 Application type mismatch: The argument KicsLean.split has type Nat → Nat → List Nat but is expected to have t
+
+The places in the text: 464
+  show {'no': 266, 'yes': 130, 'open': 68}; find {'no': 312, 'yes': 131, 'open': 21}
+  find by: the search 329, Why.outside (Outside.form) 56, Why.outside (Outside.value) 56, Why.outside (Outside.supplied) 12, Why.outside (Outside.input) 7, Why.outside (Outside.listing) 4
+  another answer: open -> no 46, open -> yes 1
+
+Different texts, as step LU2 counts: 299
+  show {'no': 155, 'yes': 99, 'open': 45}; find {'no': 186, 'yes': 100, 'open': 13}
+  find by: the search 200, Why.outside (Outside.value) 49, Why.outside (Outside.form) 36, Why.outside (Outside.supplied) 7, Why.outside (Outside.input) 4, Why.outside (Outside.listing) 3
+  another answer: open -> no 31, open -> yes 1
+
+Different requests: 221
+  show {'no': 109, 'yes': 76, 'open': 36}; find {'no': 133, 'yes': 77, 'open': 11}
+  find by: the search 147, Why.outside (Outside.value) 37, Why.outside (Outside.form) 27, Why.outside (Outside.supplied) 4, Why.outside (Outside.input) 3, Why.outside (Outside.listing) 3
+  another answer: open -> no 24, open -> yes 1
+  without what a request brings or lists, as step M33 counts: 216
+
+Different requests of later files, without these: 75
+  show {'open': 31, 'yes': 28, 'no': 10, 'limit': 6}; find {'yes': 29, 'no': 28, 'open': 18}
+  find by: the search 47, Why.outside (Outside.value) 10, Why.outside (Outside.input) 9, Why.stopped (End.limit) 4, Why.outside (Outside.listing) 3, Why.outside (Outside.form) 2
+  another answer: open -> no 13, limit -> no 5, limit -> yes 1
+
+weeks: 78
+  show {'yes': 49, 'limit': 20, 'no': 9}; find {'yes': 54, 'no': 24}
+  find by: the search 78
+  another answer: limit -> no 15, limit -> yes 5
+
+held: 76
+  show {'no': 29, 'yes': 26, 'open': 21}; find {'no': 50, 'yes': 26}
+  find by: the search 52, Why.outside (Outside.form) 24
+  another answer: open -> no 21
+
+held weeks: 51
+  show {'limit': 41, 'yes': 8, 'no': 2}; find {'yes': 28, 'no': 23}
+  find by: the search 51
+  another answer: limit -> no 21, limit -> yes 20
+
+plans: 3
+  show {'yes': 2, 'no': 1}; find {'yes': 2, 'no': 1}
+  find by: the search 2, Why.outside (Outside.form) 1
+  another answer: none
+
+Evidence that holds, worked out again: 462, 270 of them derivations whose rows were read back from the message
+== judge
+234 requests; valid and accepted, invalid and refused:
+  no, as found                      144    0
+  no, no last line                    0  144
+  no, another multiplier              0  144
+  no, a negative multiplier           0  144
+  no, a line says more                0  144
+  no, another row                     0  144
+  no, rows turned round               1  143
+  no, another value                   0  144
+  no, a name left out                 2  142
+  no, it ends at a row                1  143
+  yes, another request              229  691
+  no, another request                 0 1080
+  yes, as found                      90    0
+  yes, another result                 0   90
+  yes, numbers + 1                    4   86
+  yes, the first number + 1           3   87
+  yes, turned round                  49   41
+  yes, one number left out            0   90
+  yes, all zero                       7   83
+  together                          530 3540
+802 rows read back from messages, half of them with numbered unknowns
+== time
+
+held: 76 requests, 3 repeats
+  show       yes  26 no  29 open  21 limit   0 error 0; ms median    319  95%   1770  most   2155  sum   43.0 s; heartbeats median 2161, sum 0.3 M
+  find       yes  26 no  50 open   0 limit   0 error 0; ms median     80  95%    469  most    868  sum   12.4 s; heartbeats median 283, sum 0.1 M
+  capped     yes  26 no  50 open   0 limit   0 error 0; ms median    344  95%   1836  most   2293  sum   44.8 s; heartbeats median 2260, sum 0.3 M
+  show again yes  26 no  29 open  21 limit   0 error 0; ms median    302  95%   1743  most   2197  sum   43.0 s; heartbeats median 2161, sum 0.3 M
+  find again yes  26 no  50 open   0 limit   0 error 0; ms median     80  95%    455  most    985  sum   12.6 s; heartbeats median 283, sum 0.1 M
+  find against show: 49 faster and 0 slower by more than 100 ms; median -171, least -2054, most +46
+  capped against show: 3 faster and 9 slower by more than 100 ms; median +12, least -415, most +433
+      +433 on   1860, heartbeats times 1.01  packs(61, 0) 1  (show again -135)
+      +326 on   1657, heartbeats times 1.01  packs(29, 0) any  (show again +458)
+      +323 on   1763, heartbeats times 1.01  packs(61, 0) any  (show again +49)
+      +277 on   1587, heartbeats times 1.01  packs(30, 0) 1  (show again +120)
+      +188 on   1620, heartbeats times 1.01  packs(29, 4) 1  (show again +578)
+      +155 on    554, heartbeats times 1.03  shift(60, 100, 50) 1  (show again +43)
+      +122 on    291, heartbeats times 1.05  coins(0,) 2  (show again +4)
+      +114 on    778, heartbeats times 1.01  either(0,) 1  (show again +238)
+      +105 on    767, heartbeats times 1.02  shift(10, 20, 10) 1  (show again +39)
+  show again against show: 7 faster and 5 slower by more than 100 ms; median -0, least -537, most +578
+  find again against find: 0 faster and 1 slower by more than 100 ms; median +0, least -68, most +197
+
+places: 221 requests, 3 repeats
+  show       yes  76 no 109 open  36 limit   0 error 0; ms median    195  95%   3241  most  28195  sum  181.9 s; heartbeats median 1149, sum 1.2 M
+  find       yes  77 no 133 open  11 limit   0 error 0; ms median     82  95%    773  most   7197  sum   50.2 s; heartbeats median 300, sum 0.3 M
+  capped     yes  77 no 133 open  11 limit   0 error 0; ms median    209  95%   3433  most   7950  sum  154.8 s; heartbeats median 1244, sum 1.1 M
+  show again yes  76 no 109 open  36 limit   0 error 0; ms median    192  95%   3341  most  21093  sum  172.7 s; heartbeats median 1149, sum 1.2 M
+  find again yes  77 no 133 open  11 limit   0 error 0; ms median     80  95%    874  most   6903  sum   50.4 s; heartbeats median 300, sum 0.3 M
+  each as often as it stands in the files: show 241.9 s, median    178  95%   4743  most  28195  sum  241.9 s; find 60.4 s, median     78  95%    756  most   7197  sum   60.4 s; capped 216.8 s, median    194  95%   4468  most   7950  sum  216.8 s
+  find against show: 83 faster and 3 slower by more than 100 ms; median -78, least -28104, most +423
+      +423 on   5330, heartbeats times 1.00  Cleap/Bridge/M15Tests.lean:225:round3H.value  (show again +832)
+      +221 on   1467, heartbeats times 1.00  Cleap/Bridge/M8Tests.lean:235:sides.value  (show again -71)
+      +179 on   7017, heartbeats times 1.00  Cleap/Tests/M19Tests.lean:73:pinned.value  (show again +709)
+  capped against show: 14 faster and 16 slower by more than 100 ms; median +15, least -22686, most +752
+      +752 on   7198, heartbeats times 1.00  Cleap/Bridge/M15Tests.lean:127:pinned.value  (show again +725)
+      +538 on   4795, heartbeats times 1.00  Cleap/Bridge/M16Tests.lean:239:rounded.any  (show again -304)
+      +488 on   5330, heartbeats times 1.00  Cleap/Bridge/M15Tests.lean:225:round3H.value  (show again +832)
+      +307 on    780, heartbeats times 1.02  Cleap/Bridge/M11Tests.lean:212:doubled.any  (show again -10)
+      +289 on    805, heartbeats times 1.02  Cleap/Bridge/M8Tests.lean:188:shared.any  (show again +79)
+      +278 on   2620, heartbeats times 1.01  Cleap/Bridge/M12Tests.lean:186:three.any  (show again -232)
+      +217 on   2533, heartbeats times 1.01  Cleap/Bridge/M9Tests.lean:193:nested.any  (show again +542)
+      +214 on   4743, heartbeats times 1.00  Cleap/Bridge/M15Tests.lean:144:pinnedOff.value  (show again -708)
+      +207 on   1670, heartbeats times 1.00  Cleap/Bridge/M12Tests.lean:170:three.value  (show again +220)
+      +202 on   3231, heartbeats times 1.01  Cleap/Bridge/M12Tests.lean:207:gapSum.any  (show again +110)
+      +160 on    945, heartbeats times 1.02  Cleap/Bridge/A5Tests.lean:201:cutLess.any  (show again -170)
+      +149 on    535, heartbeats times 1.03  Cleap/Bridge/M11Tests.lean:224:three.any  (show again -4)
+      +115 on   1504, heartbeats times 1.01  Cleap/Bridge/M12Tests.lean:179:crowded.any  (show again -81)
+      +113 on   1126, heartbeats times 1.01  Cleap/Bridge/M10Tests.lean:201:part.any  (show again +381)
+      +112 on    160, heartbeats times 1.15  Cleap/Bridge/M2Tests.lean:117:between'.value  (show again +3)
+      +103 on    626, heartbeats times 1.03  Cleap/Bridge/M10Tests.lean:229:under.value  (show again +1)
+  show again against show: 18 faster and 13 slower by more than 100 ms; median -2, least -7103, most +832
+  find again against find: 5 faster and 6 slower by more than 100 ms; median -0, least -312, most +403
+
+plans: 3 requests, 3 repeats
+  show       yes   2 no   1 open   0 limit   0 error 0; ms median   3246  95%   3246  most   9268  sum   14.0 s; heartbeats median 25020, sum 0.1 M
+  find       yes   2 no   1 open   0 limit   0 error 0; ms median    829  95%    829  most   3394  sum    4.8 s; heartbeats median 4307, sum 0.0 M
+  capped     yes   2 no   1 open   0 limit   0 error 0; ms median   3838  95%   3838  most   8963  sum   14.2 s; heartbeats median 25257, sum 0.1 M
+  find again yes   2 no   1 open   0 limit   0 error 0; ms median    714  95%    714  most   3929  sum    5.2 s; heartbeats median 4307, sum 0.0 M
+  find against show: 2 faster and 1 slower by more than 100 ms; median -660, least -8645, most +147
+      +147 on   3246, heartbeats times 1.01  another
+  capped against show: 1 faster and 1 slower by more than 100 ms; median -95, least -305, most +592
+      +592 on   3246, heartbeats times 1.01  another
+  find again against find: 1 faster and 1 slower by more than 100 ms; median -60, least -115, most +535
+
+weeks random: 20 requests, 1 repeats
+  show       yes   7 no   2 open   0 limit  11 error 0; ms median  22671  95%  28527  most  31093  sum  312.0 s; heartbeats median 200000, sum 2.4 M
+  find       yes   7 no  13 open   0 limit   0 error 0; ms median    440  95%    547  most    553  sum    8.8 s; heartbeats median 1359, sum 0.0 M
+  capped     yes   7 no  13 open   0 limit   0 error 0; ms median   6049  95%   7254  most   7883  sum   98.4 s; heartbeats median 51388, sum 0.8 M
+  find against show: 20 faster and 0 slower by more than 100 ms; median -22269, least -30618, most -1169
+  capped against show: 16 faster and 2 slower by more than 100 ms; median -16674, least -25029, most +785
+      +785 on   1776, heartbeats times 1.03  r18
+      +107 on   1620, heartbeats times 1.03  r1
+
+weeks x1: 26 requests, 3 repeats
+  show       yes  18 no   8 open   0 limit   0 error 0; ms median   2280  95%   6076  most   7111  sum   85.4 s; heartbeats median 17354, sum 0.8 M
+  find       yes  18 no   8 open   0 limit   0 error 0; ms median    429  95%    502  most    519  sum   10.9 s; heartbeats median 2418, sum 0.1 M
+  capped     yes  18 no   8 open   0 limit   0 error 0; ms median   2239  95%   5967  most   6253  sum   83.3 s; heartbeats median 17770, sum 0.8 M
+  find again yes  18 no   8 open   0 limit   0 error 0; ms median    443  95%    480  most    491  sum   10.8 s; heartbeats median 2418, sum 0.1 M
+  find against show: 26 faster and 0 slower by more than 100 ms; median -1799, least -6747, most -1133
+  capped against show: 5 faster and 3 slower by more than 100 ms; median +25, least -858, most +233
+      +233 on   2009, heartbeats times 1.02  x1 benTue+1
+      +193 on   2011, heartbeats times 1.02  x1 benThu+1
+      +152 on   1807, heartbeats times 1.03  x1 adaMon-1
+  find again against find: 0 faster and 0 slower by more than 100 ms; median -5, least -69, most +67
+
+weeks x10^12: 26 requests, 1 repeats
+  find       yes  18 no   8 open   0 limit   0 error 0; ms median    533  95%    645  most    672  sum   13.5 s; heartbeats median 2419, sum 0.1 M
+  find again yes  18 no   8 open   0 limit   0 error 0; ms median    515  95%    609  most    668  sum   13.3 s; heartbeats median 2420, sum 0.1 M
+  find again against find: 0 faster and 1 slower by more than 100 ms; median -12, least -80, most +116
+
+weeks x4: 26 requests, 3 repeats
+  show       yes  13 no   1 open   0 limit  12 error 0; ms median   6762  95%  22641  most  23311  sum  337.2 s; heartbeats median 56145, sum 3.1 M
+  find       yes  18 no   8 open   0 limit   0 error 0; ms median    420  95%    488  most    522  sum   10.6 s; heartbeats median 2418, sum 0.1 M
+  capped     yes  18 no   8 open   0 limit   0 error 0; ms median   5793  95%   6779  most   7309  sum  150.4 s; heartbeats median 52440, sum 1.3 M
+  find again yes  18 no   8 open   0 limit   0 error 0; ms median    434  95%    464  most    539  sum   10.7 s; heartbeats median 2418, sum 0.1 M
+  find against show: 26 faster and 0 slower by more than 100 ms; median -6300, least -22969, most -1368
+  capped against show: 16 faster and 8 slower by more than 100 ms; median -312, least -17946, most +607
+      +607 on   6469, heartbeats times 1.01  x4 base
+      +528 on   6781, heartbeats times 1.01  x4 benFri+1
+      +484 on   5947, heartbeats times 1.01  x4 need+1
+      +440 on   5189, heartbeats times 1.01  x4 adaTue-1
+      +228 on   6436, heartbeats times 1.01  x4 benWed+1
+      +203 on   6347, heartbeats times 1.01  x4 adaTue+1
+      +184 on   6595, heartbeats times 1.01  x4 benTue+1
+      +169 on   4981, heartbeats times 1.01  x4 adaMon-1
+  find again against find: 0 faster and 0 slower by more than 100 ms; median +3, least -88, most +91
+
+weeks x60: 26 requests, 3 repeats
+  show       yes  18 no   0 open   0 limit   8 error 0; ms median   9579  95%  20985  most  22902  sum  318.8 s; heartbeats median 70146, sum 2.8 M
+  find       yes  18 no   8 open   0 limit   0 error 0; ms median    418  95%    487  most    592  sum   10.8 s; heartbeats median 2418, sum 0.1 M
+  capped     yes  18 no   8 open   0 limit   0 error 0; ms median   6861  95%   9104  most   9577  sum  181.8 s; heartbeats median 52672, sum 1.5 M
+  find again yes  18 no   8 open   0 limit   0 error 0; ms median    421  95%    485  most    586  sum   10.7 s; heartbeats median 2418, sum 0.1 M
+  find against show: 26 faster and 0 slower by more than 100 ms; median -9129, least -22545, most -2180
+  capped against show: 19 faster and 7 slower by more than 100 ms; median -666, least -16951, most +1392
+     +1392 on   4068, heartbeats times 1.01  x60 adaMon-1
+      +550 on   9028, heartbeats times 1.00  x60 benThu+1
+      +501 on   8602, heartbeats times 1.00  x60 adaFri+1
+      +379 on   8583, heartbeats times 1.00  x60 adaTue+1
+      +221 on   8557, heartbeats times 1.00  x60 benWed+1
+      +208 on   2593, heartbeats times 1.02  x60 need-1
+      +195 on   6878, heartbeats times 1.01  x60 benMon-1
+  find again against find: 1 faster and 1 slower by more than 100 ms; median -3, least -178, most +140
+
+weeks x7: 26 requests, 1 repeats
+  show       yes   1 no   0 open   0 limit  25 error 0; ms median  20420  95%  29004  most  31251  sum  566.4 s; heartbeats median 200000, sum 5.0 M
+  find       yes  18 no   8 open   0 limit   0 error 0; ms median    424  95%    550  most    614  sum   11.1 s; heartbeats median 2418, sum 0.1 M
+  capped     yes  18 no   8 open   0 limit   0 error 0; ms median   5496  95%   6599  most   7842  sum  144.7 s; heartbeats median 52440, sum 1.3 M
+  find against show: 26 faster and 0 slower by more than 100 ms; median -19954, least -30816, most -1210
+  capped against show: 25 faster and 0 slower by more than 100 ms; median -14912, least -25281, most -61

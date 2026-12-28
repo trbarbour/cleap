@@ -1,4 +1,4 @@
-case,engine,round,milliseconds
+plan,target,engine,round,milliseconds
 a full plan of 255 splits,"257, one more than win",o,0,22.371379000105662
 a deep plan of 64 splits,all rows,o,0,11.141468999994686
 a full plan of 255 splits,"257, one more than win",b,0,13.738172000103077

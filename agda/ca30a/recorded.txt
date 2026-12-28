@@ -1,0 +1,14 @@
+compared: 69066 requests; 9 malformed requests refused
+requests to | fresh | after decisions
+CA19F.Certified | 4212 | 26109
+CA19F.Client | 4212 | none, it takes none
+CA19F.Improved | 4212 | none, it takes none
+the ordinary search | 4212 | 26109
+of the certified requests | fresh | after decisions
+all | 4212 | 26109
+cut | 2808 | 4893
+exhausted | 1404 | 21216
+zero fuel, exhausted | 6 | 1422
+zero fuel, cut | 696 | 3141
+a reply that comes again | 618 | 174
+answers, and cut | 495 | 147

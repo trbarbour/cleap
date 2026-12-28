@@ -1,0 +1,400 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,startup,,0.00467,0.00404,0.078
+1,weighed up to 40,t,0.01314,0.01254,3.622
+1,weighed up to 40,f,0.00612,0.00615,3.035
+1,weighed up to 40,i,0.00630,0.00584,3.035
+1,weighed up to 40,a,0.01983,0.01968,25.641
+1,weighed up to 40,w,0.01937,0.01892,24.563
+1,weighed up to 40,e,0.01402,0.01367,24.238
+1,weighed up to 40,z,0.01450,0.01377,24.573
+1,weighed up to 40,o,0.00598,0.00576,2.839
+1,weighed up to 120,t,0.41867,0.41837,76.884
+1,weighed up to 120,f,0.04322,0.04304,52.883
+1,weighed up to 120,i,0.08531,0.08515,52.883
+1,weighed up to 120,a,0.55502,0.55574,624.481
+1,weighed up to 120,w,0.30573,0.30513,596.134
+1,weighed up to 120,e,0.16729,0.16739,593.318
+1,weighed up to 120,z,0.27228,0.27227,596.164
+1,weighed up to 120,o,0.03594,0.03512,62.761
+1,"weighed up to 120, last key missed",t,0.50142,0.50172,81.081
+1,"weighed up to 120, last key missed",f,0.02112,0.02069,7.665
+1,"weighed up to 120, last key missed",i,0.01895,0.01878,7.680
+1,"weighed up to 120, last key missed",a,0.57037,0.56732,628.678
+1,"weighed up to 120, last key missed",w,0.18463,0.18420,600.304
+1,"weighed up to 120, last key missed",e,0.25828,0.25855,597.520
+1,"weighed up to 120, last key missed",z,0.19393,0.19375,600.366
+1,"weighed up to 120, last key missed",o,0.03945,0.03948,66.992
+1,"weighed up to 120, path as 120 decisions",t,0.51817,0.51885,81.208
+1,"weighed up to 120, path as 120 decisions",f,0.07792,0.07757,57.099
+1,"weighed up to 120, path as 120 decisions",i,0.09834,0.09800,58.143
+1,"weighed up to 120, path as 120 decisions",a,0.65126,0.65096,628.805
+1,"weighed up to 120, path as 120 decisions",w,0.17763,0.17585,601.394
+1,"weighed up to 120, path as 120 decisions",e,0.18468,0.18505,597.528
+1,"weighed up to 120, path as 120 decisions",z,0.19558,0.19524,600.373
+1,"weighed up to 120, path as 120 decisions",o,0.05037,0.05031,67.000
+1,change up to 120 and 60,t,0.01700,0.01640,1.029
+1,change up to 120 and 60,f,0.00760,0.00732,2.148
+1,change up to 120 and 60,i,0.00755,0.00697,2.148
+1,change up to 120 and 60,a,0.01983,0.01977,5.281
+1,change up to 120 and 60,w,0.00925,0.00889,6.374
+1,change up to 120 and 60,e,0.00751,0.00699,4.942
+1,change up to 120 and 60,z,0.11590,0.11555,28.474
+1,change up to 120 and 60,o,0.17499,0.17499,419.541
+1,kept-and-read up to 120,t,0.01356,0.01333,1.459
+1,kept-and-read up to 120,f,0.00835,0.00762,3.807
+1,kept-and-read up to 120,i,0.00587,0.00581,3.808
+1,kept-and-read up to 120,a,0.01699,0.01631,8.114
+1,kept-and-read up to 120,w,0.00944,0.00879,10.420
+1,kept-and-read up to 120,e,0.00948,0.00908,7.603
+1,kept-and-read up to 120,z,0.03931,0.03864,11.368
+1,kept-and-read up to 120,o,0.03980,0.03902,48.332
+1,"crossed, opposite occurrences",t,0.00530,0.00475,0.081
+1,"crossed, opposite occurrences",f,0.00404,0.00377,0.082
+1,"crossed, opposite occurrences",i,0.00474,0.00465,0.082
+1,"crossed, opposite occurrences",a,0.00468,0.00463,0.120
+1,"crossed, opposite occurrences",w,0.00726,0.00669,0.121
+1,"crossed, opposite occurrences",e,0.00454,0.00400,0.119
+1,"crossed, opposite occurrences",z,0.00413,0.00394,0.124
+1,"crossed, opposite occurrences",o,0.00576,0.00534,0.082
+2,startup,,0.00465,0.00441,0.078
+2,"crossed, opposite occurrences",o,0.00408,0.00351,0.082
+2,"crossed, opposite occurrences",z,0.00411,0.00360,0.124
+2,"crossed, opposite occurrences",e,0.00405,0.00389,0.119
+2,"crossed, opposite occurrences",w,0.00457,0.00396,0.121
+2,"crossed, opposite occurrences",a,0.00413,0.00391,0.120
+2,"crossed, opposite occurrences",i,0.00370,0.00342,0.082
+2,"crossed, opposite occurrences",f,0.00373,0.00366,0.082
+2,"crossed, opposite occurrences",t,0.00490,0.00422,0.081
+2,kept-and-read up to 120,o,0.03063,0.03032,48.332
+2,kept-and-read up to 120,z,0.02893,0.02853,11.368
+2,kept-and-read up to 120,e,0.00898,0.00851,7.603
+2,kept-and-read up to 120,w,0.01197,0.01157,10.420
+2,kept-and-read up to 120,a,0.02287,0.02229,8.114
+2,kept-and-read up to 120,i,0.00648,0.00580,3.808
+2,kept-and-read up to 120,f,0.00612,0.00552,3.807
+2,kept-and-read up to 120,t,0.01799,0.01788,1.459
+2,change up to 120 and 60,o,0.27914,0.27897,419.541
+2,change up to 120 and 60,z,0.12625,0.12580,28.474
+2,change up to 120 and 60,e,0.00759,0.00719,4.942
+2,change up to 120 and 60,w,0.00785,0.00753,6.374
+2,change up to 120 and 60,a,0.02208,0.02144,5.281
+2,change up to 120 and 60,i,0.00835,0.00792,2.148
+2,change up to 120 and 60,f,0.00658,0.00624,2.148
+2,change up to 120 and 60,t,0.01555,0.01539,1.029
+2,"weighed up to 120, path as 120 decisions",o,0.03481,0.03435,67.000
+2,"weighed up to 120, path as 120 decisions",z,0.20435,0.20431,600.373
+2,"weighed up to 120, path as 120 decisions",e,0.27108,0.27110,597.528
+2,"weighed up to 120, path as 120 decisions",w,0.17553,0.17560,601.394
+2,"weighed up to 120, path as 120 decisions",a,0.64942,0.65037,628.805
+2,"weighed up to 120, path as 120 decisions",i,0.09585,0.09538,58.143
+2,"weighed up to 120, path as 120 decisions",f,0.08949,0.08876,57.099
+2,"weighed up to 120, path as 120 decisions",t,0.52438,0.52411,81.208
+2,"weighed up to 120, last key missed",o,0.04206,0.04163,66.992
+2,"weighed up to 120, last key missed",z,0.19203,0.19169,600.366
+2,"weighed up to 120, last key missed",e,0.17881,0.17830,597.520
+2,"weighed up to 120, last key missed",w,0.29697,0.29721,600.304
+2,"weighed up to 120, last key missed",a,0.55293,0.55336,628.678
+2,"weighed up to 120, last key missed",i,0.02669,0.02602,7.680
+2,"weighed up to 120, last key missed",f,0.01859,0.01837,7.665
+2,"weighed up to 120, last key missed",t,0.39773,0.39800,81.081
+2,weighed up to 120,o,0.02900,0.02849,62.761
+2,weighed up to 120,z,0.18364,0.18352,596.164
+2,weighed up to 120,e,0.24558,0.24563,593.318
+2,weighed up to 120,w,0.16224,0.16177,596.134
+2,weighed up to 120,a,0.55386,0.55421,624.481
+2,weighed up to 120,i,0.04265,0.04231,52.883
+2,weighed up to 120,f,0.04671,0.04648,52.883
+2,weighed up to 120,t,0.40168,0.40230,76.884
+2,weighed up to 40,o,0.00791,0.00725,2.839
+2,weighed up to 40,z,0.01950,0.01935,24.573
+2,weighed up to 40,e,0.01187,0.01160,24.238
+2,weighed up to 40,w,0.02297,0.02233,24.563
+2,weighed up to 40,a,0.01803,0.01752,25.641
+2,weighed up to 40,i,0.00836,0.00770,3.035
+2,weighed up to 40,f,0.00773,0.00750,3.035
+2,weighed up to 40,t,0.01515,0.01448,3.622
+3,startup,,0.00518,0.00487,0.078
+3,weighed up to 40,t,0.01414,0.01371,3.622
+3,weighed up to 40,f,0.00751,0.00703,3.035
+3,weighed up to 40,i,0.00935,0.00854,3.035
+3,weighed up to 40,a,0.02373,0.02329,25.641
+3,weighed up to 40,w,0.01325,0.01247,24.563
+3,weighed up to 40,e,0.01336,0.01322,24.238
+3,weighed up to 40,z,0.01482,0.01463,24.573
+3,weighed up to 40,o,0.00545,0.00512,2.839
+3,weighed up to 120,t,0.41652,0.41689,76.884
+3,weighed up to 120,f,0.06195,0.06166,52.883
+3,weighed up to 120,i,0.04368,0.04306,52.883
+3,weighed up to 120,a,0.55569,0.55579,624.481
+3,weighed up to 120,w,0.17849,0.17876,596.134
+3,weighed up to 120,e,0.23013,0.22997,593.318
+3,weighed up to 120,z,0.18822,0.18784,596.164
+3,weighed up to 120,o,0.03725,0.03690,62.761
+3,"weighed up to 120, last key missed",t,0.43552,0.43583,81.081
+3,"weighed up to 120, last key missed",f,0.02270,0.02225,7.665
+3,"weighed up to 120, last key missed",i,0.02589,0.02525,7.680
+3,"weighed up to 120, last key missed",a,0.53200,0.53218,628.678
+3,"weighed up to 120, last key missed",w,0.17158,0.17126,600.304
+3,"weighed up to 120, last key missed",e,0.20504,0.20463,597.520
+3,"weighed up to 120, last key missed",z,0.19837,0.19806,600.366
+3,"weighed up to 120, last key missed",o,0.03778,0.03770,66.992
+3,"weighed up to 120, path as 120 decisions",t,0.50881,0.50960,81.208
+3,"weighed up to 120, path as 120 decisions",f,0.12700,0.12637,57.099
+3,"weighed up to 120, path as 120 decisions",i,0.06222,0.06170,58.143
+3,"weighed up to 120, path as 120 decisions",a,0.64509,0.64533,628.805
+3,"weighed up to 120, path as 120 decisions",w,0.27998,0.27855,601.394
+3,"weighed up to 120, path as 120 decisions",e,0.30069,0.30054,597.528
+3,"weighed up to 120, path as 120 decisions",z,0.28323,0.28405,600.373
+3,"weighed up to 120, path as 120 decisions",o,0.05501,0.05476,67.000
+3,change up to 120 and 60,t,0.02211,0.02138,1.029
+3,change up to 120 and 60,f,0.00731,0.00673,2.148
+3,change up to 120 and 60,i,0.00582,0.00528,2.148
+3,change up to 120 and 60,a,0.01927,0.01873,5.281
+3,change up to 120 and 60,w,0.01150,0.01051,6.374
+3,change up to 120 and 60,e,0.01964,0.01435,4.942
+3,change up to 120 and 60,z,0.09820,0.09758,28.474
+3,change up to 120 and 60,o,0.25220,0.25227,419.541
+3,kept-and-read up to 120,t,0.03953,0.03792,1.459
+3,kept-and-read up to 120,f,0.00856,0.00795,3.807
+3,kept-and-read up to 120,i,0.00755,0.00684,3.808
+3,kept-and-read up to 120,a,0.02175,0.02124,8.114
+3,kept-and-read up to 120,w,0.01222,0.01190,10.420
+3,kept-and-read up to 120,e,0.00830,0.00825,7.603
+3,kept-and-read up to 120,z,0.03540,0.03490,11.368
+3,kept-and-read up to 120,o,0.06904,0.06845,48.332
+3,"crossed, opposite occurrences",t,0.00542,0.00480,0.081
+3,"crossed, opposite occurrences",f,0.00510,0.00486,0.082
+3,"crossed, opposite occurrences",i,0.00424,0.00366,0.082
+3,"crossed, opposite occurrences",a,0.00398,0.00385,0.120
+3,"crossed, opposite occurrences",w,0.00573,0.00537,0.121
+3,"crossed, opposite occurrences",e,0.00418,0.00392,0.119
+3,"crossed, opposite occurrences",z,0.00741,0.00463,0.124
+3,"crossed, opposite occurrences",o,0.00434,0.00434,0.082
+4,startup,,0.00437,0.00376,0.078
+4,"crossed, opposite occurrences",o,0.00442,0.00429,0.082
+4,"crossed, opposite occurrences",z,0.00533,0.00432,0.124
+4,"crossed, opposite occurrences",e,0.00464,0.00409,0.119
+4,"crossed, opposite occurrences",w,0.00487,0.00436,0.121
+4,"crossed, opposite occurrences",a,0.00507,0.00456,0.120
+4,"crossed, opposite occurrences",i,0.00514,0.00439,0.082
+4,"crossed, opposite occurrences",f,0.00435,0.00361,0.082
+4,"crossed, opposite occurrences",t,0.00367,0.00364,0.081
+4,kept-and-read up to 120,o,0.04456,0.04457,48.332
+4,kept-and-read up to 120,z,0.02558,0.02533,11.368
+4,kept-and-read up to 120,e,0.01017,0.00997,7.603
+4,kept-and-read up to 120,w,0.01151,0.01147,10.420
+4,kept-and-read up to 120,a,0.02281,0.02227,8.114
+4,kept-and-read up to 120,i,0.00828,0.00764,3.808
+4,kept-and-read up to 120,f,0.00823,0.00745,3.807
+4,kept-and-read up to 120,t,0.01619,0.01594,1.459
+4,change up to 120 and 60,o,0.18571,0.18423,419.541
+4,change up to 120 and 60,z,0.10737,0.09794,28.474
+4,change up to 120 and 60,e,0.01194,0.01017,4.942
+4,change up to 120 and 60,w,0.00973,0.00964,6.374
+4,change up to 120 and 60,a,0.02068,0.02034,5.281
+4,change up to 120 and 60,i,0.00702,0.00640,2.148
+4,change up to 120 and 60,f,0.00717,0.00657,2.148
+4,change up to 120 and 60,t,0.02227,0.02211,1.029
+4,"weighed up to 120, path as 120 decisions",o,0.03912,0.03848,67.000
+4,"weighed up to 120, path as 120 decisions",z,0.28945,0.29018,600.373
+4,"weighed up to 120, path as 120 decisions",e,0.26183,0.26173,597.528
+4,"weighed up to 120, path as 120 decisions",w,0.28642,0.28650,601.394
+4,"weighed up to 120, path as 120 decisions",a,0.90395,0.90594,628.805
+4,"weighed up to 120, path as 120 decisions",i,0.09453,0.09417,58.143
+4,"weighed up to 120, path as 120 decisions",f,0.07358,0.07321,57.099
+4,"weighed up to 120, path as 120 decisions",t,0.75063,0.75137,81.208
+4,"weighed up to 120, last key missed",o,0.03891,0.03863,66.992
+4,"weighed up to 120, last key missed",z,0.27591,0.27602,600.366
+4,"weighed up to 120, last key missed",e,0.27396,0.27238,597.520
+4,"weighed up to 120, last key missed",w,0.18259,0.18280,600.304
+4,"weighed up to 120, last key missed",a,0.74227,0.74316,628.678
+4,"weighed up to 120, last key missed",i,0.02372,0.02334,7.680
+4,"weighed up to 120, last key missed",f,0.01889,0.01830,7.665
+4,"weighed up to 120, last key missed",t,0.42176,0.42212,81.081
+4,weighed up to 120,o,0.02838,0.02800,62.761
+4,weighed up to 120,z,0.18551,0.18534,596.164
+4,weighed up to 120,e,0.24390,0.24357,593.318
+4,weighed up to 120,w,0.17320,0.17305,596.134
+4,weighed up to 120,a,0.50757,0.50805,624.481
+4,weighed up to 120,i,0.04349,0.04329,52.883
+4,weighed up to 120,f,0.04908,0.04801,52.883
+4,weighed up to 120,t,0.42419,0.42446,76.884
+4,weighed up to 40,o,0.00858,0.00795,2.839
+4,weighed up to 40,z,0.01401,0.01351,24.573
+4,weighed up to 40,e,0.01308,0.01281,24.238
+4,weighed up to 40,w,0.01387,0.01326,24.563
+4,weighed up to 40,a,0.01725,0.01685,25.641
+4,weighed up to 40,i,0.00677,0.00647,3.035
+4,weighed up to 40,f,0.00632,0.00617,3.035
+4,weighed up to 40,t,0.01014,0.00999,3.622
+5,startup,,0.00362,0.00349,0.078
+5,weighed up to 40,t,0.01155,0.01086,3.622
+5,weighed up to 40,f,0.00643,0.00596,3.035
+5,weighed up to 40,i,0.00561,0.00532,3.035
+5,weighed up to 40,a,0.01825,0.01815,25.641
+5,weighed up to 40,w,0.01302,0.01296,24.563
+5,weighed up to 40,e,0.01218,0.01215,24.238
+5,weighed up to 40,z,0.02257,0.02172,24.573
+5,weighed up to 40,o,0.00551,0.00517,2.839
+5,weighed up to 120,t,0.41324,0.41349,76.884
+5,weighed up to 120,f,0.04779,0.04728,52.883
+5,weighed up to 120,i,0.04453,0.04425,52.883
+5,weighed up to 120,a,0.54790,0.54838,624.481
+5,weighed up to 120,w,0.27681,0.27682,596.134
+5,weighed up to 120,e,0.18773,0.18789,593.318
+5,weighed up to 120,z,0.24749,0.24784,596.164
+5,weighed up to 120,o,0.02609,0.02596,62.761
+5,"weighed up to 120, last key missed",t,0.51961,0.51941,81.081
+5,"weighed up to 120, last key missed",f,0.01948,0.01877,7.665
+5,"weighed up to 120, last key missed",i,0.01909,0.01870,7.680
+5,"weighed up to 120, last key missed",a,0.55591,0.55706,628.678
+5,"weighed up to 120, last key missed",w,0.17900,0.17888,600.304
+5,"weighed up to 120, last key missed",e,0.17490,0.17483,597.520
+5,"weighed up to 120, last key missed",z,0.18804,0.18818,600.366
+5,"weighed up to 120, last key missed",o,0.03866,0.03825,66.992
+5,"weighed up to 120, path as 120 decisions",t,0.53707,0.53744,81.208
+5,"weighed up to 120, path as 120 decisions",f,0.07421,0.07374,57.099
+5,"weighed up to 120, path as 120 decisions",i,0.07170,0.07134,58.143
+5,"weighed up to 120, path as 120 decisions",a,0.83232,0.83403,628.805
+5,"weighed up to 120, path as 120 decisions",w,0.18949,0.18954,601.394
+5,"weighed up to 120, path as 120 decisions",e,0.18234,0.18197,597.528
+5,"weighed up to 120, path as 120 decisions",z,0.25582,0.25575,600.373
+5,"weighed up to 120, path as 120 decisions",o,0.03969,0.03946,67.000
+5,change up to 120 and 60,t,0.01526,0.01487,1.029
+5,change up to 120 and 60,f,0.00491,0.00487,2.148
+5,change up to 120 and 60,i,0.00570,0.00509,2.148
+5,change up to 120 and 60,a,0.01710,0.01651,5.281
+5,change up to 120 and 60,w,0.00744,0.00694,6.374
+5,change up to 120 and 60,e,0.00880,0.00862,4.942
+5,change up to 120 and 60,z,0.10339,0.10284,28.474
+5,change up to 120 and 60,o,0.18335,0.18335,419.541
+5,kept-and-read up to 120,t,0.02050,0.02011,1.459
+5,kept-and-read up to 120,f,0.00635,0.00620,3.807
+5,kept-and-read up to 120,i,0.00656,0.00617,3.808
+5,kept-and-read up to 120,a,0.01780,0.01748,8.114
+5,kept-and-read up to 120,w,0.01146,0.01068,10.420
+5,kept-and-read up to 120,e,0.00754,0.00722,7.603
+5,kept-and-read up to 120,z,0.02746,0.02688,11.368
+5,kept-and-read up to 120,o,0.03008,0.02993,48.332
+5,"crossed, opposite occurrences",t,0.00425,0.00388,0.081
+5,"crossed, opposite occurrences",f,0.00428,0.00358,0.082
+5,"crossed, opposite occurrences",i,0.00422,0.00389,0.082
+5,"crossed, opposite occurrences",a,0.00360,0.00363,0.120
+5,"crossed, opposite occurrences",w,0.00407,0.00345,0.121
+5,"crossed, opposite occurrences",e,0.00418,0.00348,0.119
+5,"crossed, opposite occurrences",z,0.00385,0.00350,0.124
+5,"crossed, opposite occurrences",o,0.00364,0.00353,0.082
+6,startup,,0.00409,0.00366,0.078
+6,"crossed, opposite occurrences",o,0.00405,0.00356,0.082
+6,"crossed, opposite occurrences",z,0.00419,0.00367,0.124
+6,"crossed, opposite occurrences",e,0.00354,0.00310,0.119
+6,"crossed, opposite occurrences",w,0.00412,0.00369,0.121
+6,"crossed, opposite occurrences",a,0.00390,0.00351,0.120
+6,"crossed, opposite occurrences",i,0.00412,0.00367,0.082
+6,"crossed, opposite occurrences",f,0.00349,0.00344,0.082
+6,"crossed, opposite occurrences",t,0.00553,0.00506,0.081
+6,kept-and-read up to 120,o,0.03080,0.03033,48.332
+6,kept-and-read up to 120,z,0.02997,0.02948,11.368
+6,kept-and-read up to 120,e,0.00813,0.00778,7.603
+6,kept-and-read up to 120,w,0.00922,0.00898,10.420
+6,kept-and-read up to 120,a,0.01696,0.01668,8.114
+6,kept-and-read up to 120,i,0.00810,0.00745,3.808
+6,kept-and-read up to 120,f,0.00670,0.00590,3.807
+6,kept-and-read up to 120,t,0.01391,0.01342,1.459
+6,change up to 120 and 60,o,0.18843,0.18867,419.541
+6,change up to 120 and 60,z,0.09735,0.09702,28.474
+6,change up to 120 and 60,e,0.00724,0.00690,4.942
+6,change up to 120 and 60,w,0.00954,0.00936,6.374
+6,change up to 120 and 60,a,0.01800,0.01772,5.281
+6,change up to 120 and 60,i,0.00602,0.00542,2.148
+6,change up to 120 and 60,f,0.00470,0.00470,2.148
+6,change up to 120 and 60,t,0.01523,0.01490,1.029
+6,"weighed up to 120, path as 120 decisions",o,0.03733,0.03685,67.000
+6,"weighed up to 120, path as 120 decisions",z,0.19826,0.19766,600.373
+6,"weighed up to 120, path as 120 decisions",e,0.17439,0.17386,597.528
+6,"weighed up to 120, path as 120 decisions",w,0.17657,0.17568,601.394
+6,"weighed up to 120, path as 120 decisions",a,0.61208,0.61268,628.805
+6,"weighed up to 120, path as 120 decisions",i,0.09253,0.09210,58.143
+6,"weighed up to 120, path as 120 decisions",f,0.07436,0.07411,57.099
+6,"weighed up to 120, path as 120 decisions",t,0.52387,0.52476,81.208
+6,"weighed up to 120, last key missed",o,0.03769,0.03738,66.992
+6,"weighed up to 120, last key missed",z,0.19693,0.19616,600.366
+6,"weighed up to 120, last key missed",e,0.17473,0.17461,597.520
+6,"weighed up to 120, last key missed",w,0.18465,0.18418,600.304
+6,"weighed up to 120, last key missed",a,0.55662,0.55679,628.678
+6,"weighed up to 120, last key missed",i,0.02001,0.02012,7.680
+6,"weighed up to 120, last key missed",f,0.01954,0.01919,7.665
+6,"weighed up to 120, last key missed",t,0.44198,0.44228,81.081
+6,weighed up to 120,o,0.04002,0.03970,62.761
+6,weighed up to 120,z,0.19191,0.19150,596.164
+6,weighed up to 120,e,0.23532,0.23528,593.318
+6,weighed up to 120,w,0.15825,0.15852,596.134
+6,weighed up to 120,a,0.55011,0.55065,624.481
+6,weighed up to 120,i,0.04609,0.04578,52.883
+6,weighed up to 120,f,0.04893,0.04820,52.883
+6,weighed up to 120,t,0.42853,0.42214,76.884
+6,weighed up to 40,o,0.00618,0.00588,2.839
+6,weighed up to 40,z,0.01315,0.01301,24.573
+6,weighed up to 40,e,0.01325,0.01321,24.238
+6,weighed up to 40,w,0.01342,0.01315,24.563
+6,weighed up to 40,a,0.01793,0.01806,25.641
+6,weighed up to 40,i,0.00672,0.00547,3.035
+6,weighed up to 40,f,0.00653,0.00628,3.035
+6,weighed up to 40,t,0.01093,0.01023,3.622
+7,startup,,0.00414,0.00362,0.078
+7,weighed up to 40,t,0.01062,0.01048,3.622
+7,weighed up to 40,f,0.00534,0.00513,3.035
+7,weighed up to 40,i,0.00519,0.00496,3.035
+7,weighed up to 40,a,0.01908,0.01883,25.641
+7,weighed up to 40,w,0.01562,0.01493,24.563
+7,weighed up to 40,e,0.01295,0.01258,24.238
+7,weighed up to 40,z,0.01204,0.01203,24.573
+7,weighed up to 40,o,0.00541,0.00507,2.839
+7,weighed up to 120,t,0.38430,0.38399,76.884
+7,weighed up to 120,f,0.04311,0.04242,52.883
+7,weighed up to 120,i,0.04296,0.04246,52.883
+7,weighed up to 120,a,0.56000,0.56072,624.481
+7,weighed up to 120,w,0.21649,0.21626,596.134
+7,weighed up to 120,e,0.17456,0.17389,593.318
+7,weighed up to 120,z,0.18691,0.18722,596.164
+7,weighed up to 120,o,0.02664,0.02617,62.761
+7,"weighed up to 120, last key missed",t,0.44292,0.44227,81.081
+7,"weighed up to 120, last key missed",f,0.01909,0.01874,7.665
+7,"weighed up to 120, last key missed",i,0.01827,0.01795,7.680
+7,"weighed up to 120, last key missed",a,0.52540,0.52521,628.678
+7,"weighed up to 120, last key missed",w,0.18120,0.18116,600.304
+7,"weighed up to 120, last key missed",e,0.17904,0.17944,597.520
+7,"weighed up to 120, last key missed",z,0.19190,0.19178,600.366
+7,"weighed up to 120, last key missed",o,0.03748,0.03684,66.992
+7,"weighed up to 120, path as 120 decisions",t,0.52211,0.52257,81.208
+7,"weighed up to 120, path as 120 decisions",f,0.07813,0.07772,57.099
+7,"weighed up to 120, path as 120 decisions",i,0.06583,0.06536,58.143
+7,"weighed up to 120, path as 120 decisions",a,0.64045,0.64101,628.805
+7,"weighed up to 120, path as 120 decisions",w,0.18777,0.18672,601.394
+7,"weighed up to 120, path as 120 decisions",e,0.18637,0.18505,597.528
+7,"weighed up to 120, path as 120 decisions",z,0.19511,0.19550,600.373
+7,"weighed up to 120, path as 120 decisions",o,0.03968,0.03924,67.000
+7,change up to 120 and 60,t,0.01537,0.01506,1.029
+7,change up to 120 and 60,f,0.00591,0.00579,2.148
+7,change up to 120 and 60,i,0.00578,0.00522,2.148
+7,change up to 120 and 60,a,0.02634,0.02617,5.281
+7,change up to 120 and 60,w,0.01064,0.00987,6.374
+7,change up to 120 and 60,e,0.00885,0.00836,4.942
+7,change up to 120 and 60,z,0.09853,0.09797,28.474
+7,change up to 120 and 60,o,0.24403,0.24402,419.541
+7,kept-and-read up to 120,t,0.02040,0.01985,1.459
+7,kept-and-read up to 120,f,0.00735,0.00675,3.807
+7,kept-and-read up to 120,i,0.00647,0.00608,3.808
+7,kept-and-read up to 120,a,0.01787,0.01721,8.114
+7,kept-and-read up to 120,w,0.00932,0.00900,10.420
+7,kept-and-read up to 120,e,0.00863,0.00811,7.603
+7,kept-and-read up to 120,z,0.02574,0.02505,11.368
+7,kept-and-read up to 120,o,0.02972,0.02932,48.332
+7,"crossed, opposite occurrences",t,0.00665,0.00604,0.081
+7,"crossed, opposite occurrences",f,0.00438,0.00400,0.082
+7,"crossed, opposite occurrences",i,0.00427,0.00414,0.082
+7,"crossed, opposite occurrences",a,0.00451,0.00416,0.120
+7,"crossed, opposite occurrences",w,0.00504,0.00468,0.121
+7,"crossed, opposite occurrences",e,0.00421,0.00366,0.119
+7,"crossed, opposite occurrences",z,0.00491,0.00423,0.124
+7,"crossed, opposite occurrences",o,0.00410,0.00381,0.082

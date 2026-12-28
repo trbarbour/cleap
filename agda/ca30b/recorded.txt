@@ -1,0 +1,31 @@
+calls of the ordinary search, in the program and in the account
+case, fuel for all keys but one | ordinary search | search of the guard alone | is there a witness?
+both-after, 0 is due, 80 | c, 1919 | e, 163 | no, 163
+both-after, nothing pays, 80 | e, 163 | e, 163 | no, 163
+weighed, 39 | c, 1639 | c, 1639 | yes, 1639
+weighed, long, 79 | c, 6479 | c, 6479 | yes, 6479
+change, 79 | c, 38457 | c, 38457 | yes, 38457
+
+compared: 35047 requests, 29690 of them after decisions; 9 malformed requests refused
+query | the evidence has all keys of the answer | search cut | guard alone cut | a path is a witness | a path asks for all keys | queries
+bundle | yes | no | no | no | no | 234
+bundle | yes | yes | yes | yes | yes | 331
+change | yes | no | no | no | no | 136
+change | yes | yes | yes | yes | yes | 448
+weighed | yes | no | no | no | no | 119
+weighed | yes | yes | yes | yes | yes | 264
+kept-only | yes | no | no | no | no | 56
+kept-only | yes | yes | yes | yes | yes | 122
+one-after | yes | no | no | no | no | 332
+one-after | yes | yes | yes | yes | yes | 330
+both-after | yes | no | no | no | no | 228
+both-after | yes | yes | no | no | yes | 104
+both-after | yes | yes | yes | yes | yes | 330
+kept-and-read | yes | no | no | no | no | 24
+kept-and-read | yes | yes | yes | yes | yes | 154
+spare-after | no | no | no | no | no | 76
+spare-after | no | yes | no | no | no | 12
+spare-after | no | yes | yes | yes | yes | 144
+crossed | yes | no | no | no | no | 33
+crossed | yes | yes | yes | yes | yes | 48
+the client doesn't know the status, and the search is cut: covered, a witness: 3581; not covered, a witness: 143

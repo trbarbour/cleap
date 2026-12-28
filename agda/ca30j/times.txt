@@ -1,0 +1,40 @@
+processors 4, load before 3.40
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+plan; target; engine | time | allocated | live
+a full plan, 255 splits; early, 1 row; o | 11.16 (10.85 to 11.37) | 19769272 | 477056
+a full plan, 255 splits; early, 1 row; p | 11.16 (10.94 to 11.57) | 20017472 | 392216
+a full plan, 255 splits; early, 1 row; e | 39.87 (39.26 to 40.48) | 20930432 | 279592
+a full plan, 255 splits; early, 1 row; u | 10.85 (10.71 to 11.18) | 19113712 | 627048
+a full plan, 255 splits; early, 1 row; b | 17.61 (17.17 to 18.74) | 33525072 | 337696
+a full plan, 255 splits; half way, 128 of 256; o | 15.59 (15.32 to 16.04) | 28861832 | 458984
+a full plan, 255 splits; half way, 128 of 256; p | 16.13 (15.92 to 16.42) | 29110312 | 391984
+a full plan, 255 splits; half way, 128 of 256; e | 48.41 (48.09 to 50.30) | 39663792 | 271768
+a full plan, 255 splits; half way, 128 of 256; u | 18.82 (18.34 to 19.25) | 37905632 | 278000
+a full plan, 255 splits; half way, 128 of 256; b | 17.22 (17.12 to 18.50) | 33529192 | 338064
+a full plan, 255 splits; late, 256 of 256; o | 24.09 (23.68 to 24.65) | 51703512 | 308944
+a full plan, 255 splits; late, 256 of 256; p | 24.99 (24.75 to 25.39) | 51890952 | 301288
+a full plan, 255 splits; late, 256 of 256; e | 59.08 (58.12 to 60.36) | 67574952 | 385840
+a full plan, 255 splits; late, 256 of 256; u | 28.97 (28.23 to 29.42) | 65877912 | 268936
+a full plan, 255 splits; late, 256 of 256; b | 17.41 (17.17 to 17.71) | 33529272 | 338064
+a full plan, 255 splits; late, 257 of 256; o | 24.30 (23.90 to 24.68) | 51723632 | 308080
+a full plan, 255 splits; late, 257 of 256; p | 25.01 (24.72 to 26.19) | 51911072 | 300424
+a full plan, 255 splits; late, 257 of 256; e | 59.04 (58.62 to 59.35) | 67595072 | 347312
+a full plan, 255 splits; late, 257 of 256; u | 28.87 (28.43 to 29.71) | 65898032 | 260744
+a full plan, 255 splits; late, 257 of 256; b | 17.32 (16.96 to 18.34) | 33549392 | 338728
+a full plan, 255 splits; early, all 512 rows; o | 11.12 (10.68 to 11.50) | 19773832 | 475896
+a full plan, 255 splits; early, all 512 rows; p | 11.54 (11.17 to 11.75) | 20023312 | 390944
+a full plan, 255 splits; early, all 512 rows; e | 39.97 (39.22 to 42.90) | 21093072 | 262816
+a full plan, 255 splits; early, all 512 rows; u | 10.98 (10.68 to 11.36) | 19276352 | 649784
+a full plan, 255 splits; early, all 512 rows; b | 17.36 (17.20 to 18.01) | 33549392 | 338728
+a deep plan, 64 splits; early, a quarter of the rows; o | 10.80 (10.62 to 11.10) | 6461496 | 53576
+a deep plan, 64 splits; early, a quarter of the rows; p | 11.08 (10.39 to 11.34) | 6621416 | 53576
+a deep plan, 64 splits; early, a quarter of the rows; e | 13.02 (12.92 to 13.40) | 6638736 | 53576
+a deep plan, 64 splits; early, a quarter of the rows; u | 11.07 (10.73 to 11.29) | 6100496 | 53576
+a deep plan, 64 splits; early, a quarter of the rows; b | 133.12 (132.56 to 134.44) | 10586976 | 53576
+a deep plan, 64 splits; late, one more than win; o | 245.65 (245.02 to 247.15) | 15501688 | 103544
+a deep plan, 64 splits; late, one more than win; p | 247.24 (246.25 to 249.15) | 15624768 | 117512
+a deep plan, 64 splits; late, one more than win; e | 237.95 (236.73 to 238.90) | 17201728 | 204976
+a deep plan, 64 splits; late, one more than win; u | 241.23 (240.28 to 241.65) | 16725888 | 226560
+a deep plan, 64 splits; late, one more than win; b | 133.26 (132.68 to 134.46) | 10604224 | 53576
+nothing; -; - | 3.78 (3.66 to 4.15) | 73952 | 53576

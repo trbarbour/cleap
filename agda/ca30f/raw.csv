@@ -1,0 +1,533 @@
+round,request,engine,requests,elapsed ms,allocated MB
+1,"8 names, the first lies in the second",c,20,1.921,3.013
+1,"8 names, the first is the middle of a chain",u,20,2.909,6.589
+1,"8 names, the first is the middle of a chain",v,20,2.775,6.591
+1,"8 names, the first is the middle of a chain",n,20,2.098,3.481
+1,"8 names, the first is the middle of a chain",t,20,1.855,2.921
+1,"8 names, the first is the middle of a chain",c,20,2.278,4.168
+1,"8 names, the same image",u,20,3.006,6.623
+1,"8 names, the same image",v,20,2.906,6.624
+1,"8 names, the same image",n,20,2.087,3.500
+1,"8 names, the same image",t,20,1.808,2.922
+1,"8 names, the same image",c,20,1.773,2.903
+1,"8 names, same size, none in another",u,20,2.794,5.785
+1,"8 names, same size, none in another",v,20,2.902,5.787
+1,"8 names, same size, none in another",n,20,2.747,5.797
+1,"8 names, same size, none in another",t,20,1.353,2.094
+1,"8 names, same size, none in another",c,20,2.075,3.282
+1,"8 names, the first block is empty",u,20,2.553,4.322
+1,"8 names, the first block is empty",v,20,1.509,2.311
+1,"8 names, the first block is empty",n,20,1.661,2.320
+1,"8 names, the first block is empty",t,20,1.438,1.988
+1,"8 names, the first block is empty",c,20,1.045,1.161
+1,"32 names, the first lies in the second",u,20,13.858,80.231
+1,"32 names, the first lies in the second",v,20,13.750,80.232
+1,"32 names, the first lies in the second",n,20,10.235,52.322
+1,"32 names, the first lies in the second",t,20,6.844,33.039
+1,"32 names, the first lies in the second",c,20,6.995,33.079
+1,"32 names, the first is the middle of a chain",u,20,13.670,79.653
+1,"32 names, the first is the middle of a chain",v,20,13.507,79.654
+1,"32 names, the first is the middle of a chain",n,20,7.271,39.939
+1,"32 names, the first is the middle of a chain",t,20,6.852,32.766
+1,"32 names, the first is the middle of a chain",c,20,8.826,48.518
+1,"32 names, the same image",u,20,13.411,79.807
+1,"32 names, the same image",v,20,13.495,79.809
+1,"32 names, the same image",n,20,8.173,40.003
+1,"32 names, the same image",t,20,6.658,32.788
+1,"32 names, the same image",c,20,6.729,32.815
+1,"32 names, same size, none in another",u,20,10.882,66.709
+1,"32 names, same size, none in another",v,20,12.148,66.711
+1,"32 names, same size, none in another",n,20,12.251,66.721
+1,"32 names, same size, none in another",t,20,5.396,19.755
+1,"32 names, same size, none in another",c,20,7.645,35.291
+1,"32 names, the first block is empty",u,20,11.598,46.172
+1,"32 names, the first block is empty",v,20,5.943,24.362
+1,"32 names, the first block is empty",n,20,6.380,24.372
+1,"32 names, the first block is empty",t,20,5.515,19.342
+1,"32 names, the first block is empty",c,20,3.418,8.881
+1,"64 names, the first lies in the second",u,20,46.998,304.922
+1,"64 names, the first lies in the second",v,20,47.491,304.923
+1,"64 names, the first lies in the second",n,20,32.888,198.198
+1,"64 names, the first lies in the second",t,20,21.404,123.697
+1,"64 names, the first lies in the second",c,20,20.755,124.085
+1,"64 names, the first is the middle of a chain",u,20,63.905,303.836
+1,"64 names, the first is the middle of a chain",v,20,56.603,303.837
+1,"64 names, the first is the middle of a chain",n,20,27.349,151.234
+1,"64 names, the first is the middle of a chain",t,20,21.127,123.187
+1,"64 names, the first is the middle of a chain",c,20,30.597,183.655
+1,"64 names, the same image",u,20,47.744,304.177
+1,"64 names, the same image",v,20,47.423,304.178
+1,"64 names, the same image",n,20,25.642,151.381
+1,"64 names, the same image",t,20,21.015,123.244
+1,"64 names, the same image",c,20,21.229,123.620
+1,"64 names, same size, none in another",u,20,41.445,252.197
+1,"64 names, same size, none in another",v,20,41.352,252.199
+1,"64 names, same size, none in another",n,20,40.786,252.209
+1,"64 names, same size, none in another",t,20,12.656,71.426
+1,"64 names, same size, none in another",c,20,22.364,131.468
+1,"64 names, the first block is empty",u,20,28.666,171.967
+1,"64 names, the first block is empty",v,20,16.983,91.073
+1,"64 names, the first block is empty",n,20,17.408,91.082
+1,"64 names, the first block is empty",t,20,17.904,70.604
+1,"64 names, the first block is empty",c,20,6.188,30.527
+1,start and stop,-,0,0.506,0.073
+1,"8 names, the first lies in the second",u,20,3.118,6.786
+1,"8 names, the first lies in the second",v,20,2.967,6.787
+1,"8 names, the first lies in the second",n,20,2.561,4.549
+1,"8 names, the first lies in the second",t,20,1.754,3.019
+2,"8 names, the first is the middle of a chain",c,20,2.479,4.168
+2,"8 names, the same image",u,20,2.975,6.623
+2,"8 names, the same image",v,20,3.025,6.624
+2,"8 names, the same image",n,20,2.123,3.500
+2,"8 names, the same image",t,20,1.847,2.922
+2,"8 names, the same image",c,20,1.913,2.903
+2,"8 names, same size, none in another",u,20,3.088,5.785
+2,"8 names, same size, none in another",v,20,2.965,5.787
+2,"8 names, same size, none in another",n,20,2.995,5.797
+2,"8 names, same size, none in another",t,20,1.538,2.094
+2,"8 names, same size, none in another",c,20,1.975,3.282
+2,"8 names, the first block is empty",u,20,2.532,4.322
+2,"8 names, the first block is empty",v,20,1.807,2.311
+2,"8 names, the first block is empty",n,20,1.578,2.320
+2,"8 names, the first block is empty",t,20,1.332,1.988
+2,"8 names, the first block is empty",c,20,1.227,1.161
+2,"32 names, the first lies in the second",u,20,13.455,80.231
+2,"32 names, the first lies in the second",v,20,13.682,80.232
+2,"32 names, the first lies in the second",n,20,9.808,52.322
+2,"32 names, the first lies in the second",t,20,6.116,33.039
+2,"32 names, the first lies in the second",c,20,7.022,33.079
+2,"32 names, the first is the middle of a chain",u,20,12.801,79.653
+2,"32 names, the first is the middle of a chain",v,20,13.753,79.654
+2,"32 names, the first is the middle of a chain",n,20,8.265,39.939
+2,"32 names, the first is the middle of a chain",t,20,6.731,32.766
+2,"32 names, the first is the middle of a chain",c,20,9.081,48.518
+2,"32 names, the same image",u,20,13.447,79.807
+2,"32 names, the same image",v,20,13.565,79.809
+2,"32 names, the same image",n,20,11.098,40.003
+2,"32 names, the same image",t,20,6.406,32.788
+2,"32 names, the same image",c,20,7.034,32.815
+2,"32 names, same size, none in another",u,20,11.991,66.709
+2,"32 names, same size, none in another",v,20,11.880,66.711
+2,"32 names, same size, none in another",n,20,12.074,66.721
+2,"32 names, same size, none in another",t,20,5.178,19.755
+2,"32 names, same size, none in another",c,20,7.392,35.291
+2,"32 names, the first block is empty",u,20,9.069,46.172
+2,"32 names, the first block is empty",v,20,6.657,24.362
+2,"32 names, the first block is empty",n,20,5.941,24.372
+2,"32 names, the first block is empty",t,20,4.963,19.342
+2,"32 names, the first block is empty",c,20,3.282,8.881
+2,"64 names, the first lies in the second",u,20,47.220,304.922
+2,"64 names, the first lies in the second",v,20,47.857,304.923
+2,"64 names, the first lies in the second",n,20,33.037,198.198
+2,"64 names, the first lies in the second",t,20,21.440,123.697
+2,"64 names, the first lies in the second",c,20,21.483,124.085
+2,"64 names, the first is the middle of a chain",u,20,48.362,303.836
+2,"64 names, the first is the middle of a chain",v,20,47.192,303.837
+2,"64 names, the first is the middle of a chain",n,20,25.399,151.234
+2,"64 names, the first is the middle of a chain",t,20,21.046,123.187
+2,"64 names, the first is the middle of a chain",c,20,30.117,183.655
+2,"64 names, the same image",u,20,47.563,304.177
+2,"64 names, the same image",v,20,46.975,304.178
+2,"64 names, the same image",n,20,26.185,151.381
+2,"64 names, the same image",t,20,20.769,123.244
+2,"64 names, the same image",c,20,20.818,123.620
+2,"64 names, same size, none in another",u,20,39.857,252.197
+2,"64 names, same size, none in another",v,20,40.281,252.199
+2,"64 names, same size, none in another",n,20,39.681,252.209
+2,"64 names, same size, none in another",t,20,12.432,71.426
+2,"64 names, same size, none in another",c,20,22.757,131.468
+2,"64 names, the first block is empty",u,20,28.868,171.967
+2,"64 names, the first block is empty",v,20,16.306,91.073
+2,"64 names, the first block is empty",n,20,16.067,91.082
+2,"64 names, the first block is empty",t,20,11.775,70.604
+2,"64 names, the first block is empty",c,20,6.276,30.527
+2,start and stop,-,0,0.541,0.073
+2,"8 names, the first lies in the second",u,20,3.115,6.786
+2,"8 names, the first lies in the second",v,20,3.048,6.787
+2,"8 names, the first lies in the second",n,20,2.539,4.549
+2,"8 names, the first lies in the second",t,20,1.868,3.019
+2,"8 names, the first lies in the second",c,20,1.825,3.013
+2,"8 names, the first is the middle of a chain",u,20,2.901,6.589
+2,"8 names, the first is the middle of a chain",v,20,2.796,6.591
+2,"8 names, the first is the middle of a chain",n,20,2.099,3.481
+2,"8 names, the first is the middle of a chain",t,20,1.776,2.921
+3,"8 names, the same image",c,20,1.898,2.903
+3,"8 names, same size, none in another",u,20,2.969,5.785
+3,"8 names, same size, none in another",v,20,2.842,5.787
+3,"8 names, same size, none in another",n,20,2.998,5.797
+3,"8 names, same size, none in another",t,20,1.421,2.094
+3,"8 names, same size, none in another",c,20,2.045,3.282
+3,"8 names, the first block is empty",u,20,2.565,4.322
+3,"8 names, the first block is empty",v,20,1.529,2.311
+3,"8 names, the first block is empty",n,20,1.512,2.320
+3,"8 names, the first block is empty",t,20,1.298,1.988
+3,"8 names, the first block is empty",c,20,1.068,1.161
+3,"32 names, the first lies in the second",u,20,13.430,80.231
+3,"32 names, the first lies in the second",v,20,15.575,80.232
+3,"32 names, the first lies in the second",n,20,11.952,52.322
+3,"32 names, the first lies in the second",t,20,7.749,33.039
+3,"32 names, the first lies in the second",c,20,7.049,33.079
+3,"32 names, the first is the middle of a chain",u,20,13.343,79.653
+3,"32 names, the first is the middle of a chain",v,20,12.901,79.654
+3,"32 names, the first is the middle of a chain",n,20,8.310,39.939
+3,"32 names, the first is the middle of a chain",t,20,7.058,32.766
+3,"32 names, the first is the middle of a chain",c,20,9.561,48.518
+3,"32 names, the same image",u,20,13.739,79.807
+3,"32 names, the same image",v,20,13.708,79.809
+3,"32 names, the same image",n,20,8.155,40.003
+3,"32 names, the same image",t,20,6.981,32.788
+3,"32 names, the same image",c,20,6.844,32.815
+3,"32 names, same size, none in another",u,20,11.995,66.709
+3,"32 names, same size, none in another",v,20,12.010,66.711
+3,"32 names, same size, none in another",n,20,11.816,66.721
+3,"32 names, same size, none in another",t,20,5.047,19.755
+3,"32 names, same size, none in another",c,20,7.399,35.291
+3,"32 names, the first block is empty",u,20,8.791,46.172
+3,"32 names, the first block is empty",v,20,5.313,24.362
+3,"32 names, the first block is empty",n,20,7.940,24.372
+3,"32 names, the first block is empty",t,20,5.131,19.342
+3,"32 names, the first block is empty",c,20,3.200,8.881
+3,"64 names, the first lies in the second",u,20,47.166,304.922
+3,"64 names, the first lies in the second",v,20,48.173,304.923
+3,"64 names, the first lies in the second",n,20,32.551,198.198
+3,"64 names, the first lies in the second",t,20,22.035,123.697
+3,"64 names, the first lies in the second",c,20,21.265,124.085
+3,"64 names, the first is the middle of a chain",u,20,47.576,303.836
+3,"64 names, the first is the middle of a chain",v,20,47.181,303.837
+3,"64 names, the first is the middle of a chain",n,20,37.526,151.234
+3,"64 names, the first is the middle of a chain",t,20,21.056,123.187
+3,"64 names, the first is the middle of a chain",c,20,30.249,183.655
+3,"64 names, the same image",u,20,47.477,304.177
+3,"64 names, the same image",v,20,47.450,304.178
+3,"64 names, the same image",n,20,25.489,151.381
+3,"64 names, the same image",t,20,21.549,123.244
+3,"64 names, the same image",c,20,20.160,123.620
+3,"64 names, same size, none in another",u,20,39.698,252.197
+3,"64 names, same size, none in another",v,20,39.909,252.199
+3,"64 names, same size, none in another",n,20,41.471,252.209
+3,"64 names, same size, none in another",t,20,12.728,71.426
+3,"64 names, same size, none in another",c,20,22.856,131.468
+3,"64 names, the first block is empty",u,20,28.345,171.967
+3,"64 names, the first block is empty",v,20,17.091,91.073
+3,"64 names, the first block is empty",n,20,17.015,91.082
+3,"64 names, the first block is empty",t,20,12.506,70.604
+3,"64 names, the first block is empty",c,20,6.851,30.527
+3,start and stop,-,0,0.514,0.073
+3,"8 names, the first lies in the second",u,20,2.835,6.786
+3,"8 names, the first lies in the second",v,20,3.323,6.787
+3,"8 names, the first lies in the second",n,20,2.663,4.549
+3,"8 names, the first lies in the second",t,20,1.920,3.019
+3,"8 names, the first lies in the second",c,20,1.851,3.013
+3,"8 names, the first is the middle of a chain",u,20,3.017,6.589
+3,"8 names, the first is the middle of a chain",v,20,2.987,6.591
+3,"8 names, the first is the middle of a chain",n,20,2.062,3.481
+3,"8 names, the first is the middle of a chain",t,20,1.742,2.921
+3,"8 names, the first is the middle of a chain",c,20,2.468,4.168
+3,"8 names, the same image",u,20,2.962,6.623
+3,"8 names, the same image",v,20,3.076,6.624
+3,"8 names, the same image",n,20,2.102,3.500
+3,"8 names, the same image",t,20,1.829,2.922
+4,"8 names, same size, none in another",c,20,1.981,3.282
+4,"8 names, the first block is empty",u,20,2.478,4.322
+4,"8 names, the first block is empty",v,20,1.502,2.311
+4,"8 names, the first block is empty",n,20,1.617,2.320
+4,"8 names, the first block is empty",t,20,1.496,1.988
+4,"8 names, the first block is empty",c,20,1.080,1.161
+4,"32 names, the first lies in the second",u,20,13.862,80.231
+4,"32 names, the first lies in the second",v,20,13.941,80.232
+4,"32 names, the first lies in the second",n,20,10.097,52.322
+4,"32 names, the first lies in the second",t,20,7.087,33.039
+4,"32 names, the first lies in the second",c,20,6.027,33.079
+4,"32 names, the first is the middle of a chain",u,20,13.860,79.653
+4,"32 names, the first is the middle of a chain",v,20,13.945,79.654
+4,"32 names, the first is the middle of a chain",n,20,7.507,39.939
+4,"32 names, the first is the middle of a chain",t,20,6.848,32.766
+4,"32 names, the first is the middle of a chain",c,20,9.089,48.518
+4,"32 names, the same image",u,20,13.399,79.807
+4,"32 names, the same image",v,20,12.731,79.809
+4,"32 names, the same image",n,20,7.273,40.003
+4,"32 names, the same image",t,20,6.911,32.788
+4,"32 names, the same image",c,20,6.767,32.815
+4,"32 names, same size, none in another",u,20,11.624,66.709
+4,"32 names, same size, none in another",v,20,12.055,66.711
+4,"32 names, same size, none in another",n,20,11.914,66.721
+4,"32 names, same size, none in another",t,20,5.356,19.755
+4,"32 names, same size, none in another",c,20,7.596,35.291
+4,"32 names, the first block is empty",u,20,9.123,46.172
+4,"32 names, the first block is empty",v,20,5.978,24.362
+4,"32 names, the first block is empty",n,20,5.637,24.372
+4,"32 names, the first block is empty",t,20,5.087,19.342
+4,"32 names, the first block is empty",c,20,3.236,8.881
+4,"64 names, the first lies in the second",u,20,47.489,304.922
+4,"64 names, the first lies in the second",v,20,47.792,304.923
+4,"64 names, the first lies in the second",n,20,32.924,198.198
+4,"64 names, the first lies in the second",t,20,21.008,123.697
+4,"64 names, the first lies in the second",c,20,19.958,124.085
+4,"64 names, the first is the middle of a chain",u,20,46.769,303.836
+4,"64 names, the first is the middle of a chain",v,20,48.269,303.837
+4,"64 names, the first is the middle of a chain",n,20,26.813,151.234
+4,"64 names, the first is the middle of a chain",t,20,21.218,123.187
+4,"64 names, the first is the middle of a chain",c,20,30.038,183.655
+4,"64 names, the same image",u,20,47.771,304.177
+4,"64 names, the same image",v,20,68.373,304.178
+4,"64 names, the same image",n,20,26.234,151.381
+4,"64 names, the same image",t,20,20.947,123.244
+4,"64 names, the same image",c,20,21.123,123.620
+4,"64 names, same size, none in another",u,20,40.252,252.197
+4,"64 names, same size, none in another",v,20,39.262,252.199
+4,"64 names, same size, none in another",n,20,39.861,252.209
+4,"64 names, same size, none in another",t,20,12.506,71.426
+4,"64 names, same size, none in another",c,20,22.042,131.468
+4,"64 names, the first block is empty",u,20,28.797,171.967
+4,"64 names, the first block is empty",v,20,16.609,91.073
+4,"64 names, the first block is empty",n,20,15.709,91.082
+4,"64 names, the first block is empty",t,20,12.434,70.604
+4,"64 names, the first block is empty",c,20,6.034,30.527
+4,start and stop,-,0,0.560,0.073
+4,"8 names, the first lies in the second",u,20,3.036,6.786
+4,"8 names, the first lies in the second",v,20,3.730,6.787
+4,"8 names, the first lies in the second",n,20,2.581,4.549
+4,"8 names, the first lies in the second",t,20,1.876,3.019
+4,"8 names, the first lies in the second",c,20,1.790,3.013
+4,"8 names, the first is the middle of a chain",u,20,2.937,6.589
+4,"8 names, the first is the middle of a chain",v,20,2.880,6.591
+4,"8 names, the first is the middle of a chain",n,20,2.108,3.481
+4,"8 names, the first is the middle of a chain",t,20,1.779,2.921
+4,"8 names, the first is the middle of a chain",c,20,2.277,4.168
+4,"8 names, the same image",u,20,2.846,6.623
+4,"8 names, the same image",v,20,2.986,6.624
+4,"8 names, the same image",n,20,1.994,3.500
+4,"8 names, the same image",t,20,1.694,2.922
+4,"8 names, the same image",c,20,1.730,2.903
+4,"8 names, same size, none in another",u,20,2.653,5.785
+4,"8 names, same size, none in another",v,20,2.777,5.787
+4,"8 names, same size, none in another",n,20,2.698,5.797
+4,"8 names, same size, none in another",t,20,1.301,2.094
+5,"8 names, the first block is empty",c,20,0.971,1.161
+5,"32 names, the first lies in the second",u,20,13.277,80.231
+5,"32 names, the first lies in the second",v,20,12.599,80.232
+5,"32 names, the first lies in the second",n,20,8.895,52.322
+5,"32 names, the first lies in the second",t,20,6.957,33.039
+5,"32 names, the first lies in the second",c,20,6.987,33.079
+5,"32 names, the first is the middle of a chain",u,20,13.507,79.653
+5,"32 names, the first is the middle of a chain",v,20,14.094,79.654
+5,"32 names, the first is the middle of a chain",n,20,9.157,39.939
+5,"32 names, the first is the middle of a chain",t,20,6.714,32.766
+5,"32 names, the first is the middle of a chain",c,20,8.796,48.518
+5,"32 names, the same image",u,20,13.622,79.807
+5,"32 names, the same image",v,20,13.477,79.809
+5,"32 names, the same image",n,20,8.401,40.003
+5,"32 names, the same image",t,20,6.998,32.788
+5,"32 names, the same image",c,20,6.623,32.815
+5,"32 names, same size, none in another",u,20,11.597,66.709
+5,"32 names, same size, none in another",v,20,11.879,66.711
+5,"32 names, same size, none in another",n,20,12.006,66.721
+5,"32 names, same size, none in another",t,20,5.324,19.755
+5,"32 names, same size, none in another",c,20,7.237,35.291
+5,"32 names, the first block is empty",u,20,8.912,46.172
+5,"32 names, the first block is empty",v,20,5.843,24.362
+5,"32 names, the first block is empty",n,20,5.675,24.372
+5,"32 names, the first block is empty",t,20,4.562,19.342
+5,"32 names, the first block is empty",c,20,3.122,8.881
+5,"64 names, the first lies in the second",u,20,47.446,304.922
+5,"64 names, the first lies in the second",v,20,47.510,304.923
+5,"64 names, the first lies in the second",n,20,32.851,198.198
+5,"64 names, the first lies in the second",t,20,20.341,123.697
+5,"64 names, the first lies in the second",c,20,20.549,124.085
+5,"64 names, the first is the middle of a chain",u,20,46.442,303.836
+5,"64 names, the first is the middle of a chain",v,20,47.188,303.837
+5,"64 names, the first is the middle of a chain",n,20,26.440,151.234
+5,"64 names, the first is the middle of a chain",t,20,20.789,123.187
+5,"64 names, the first is the middle of a chain",c,20,29.162,183.655
+5,"64 names, the same image",u,20,47.614,304.177
+5,"64 names, the same image",v,20,47.689,304.178
+5,"64 names, the same image",n,20,25.231,151.381
+5,"64 names, the same image",t,20,20.895,123.244
+5,"64 names, the same image",c,20,21.011,123.620
+5,"64 names, same size, none in another",u,20,39.812,252.197
+5,"64 names, same size, none in another",v,20,39.911,252.199
+5,"64 names, same size, none in another",n,20,39.646,252.209
+5,"64 names, same size, none in another",t,20,12.208,71.426
+5,"64 names, same size, none in another",c,20,22.654,131.468
+5,"64 names, the first block is empty",u,20,34.057,171.967
+5,"64 names, the first block is empty",v,20,16.691,91.073
+5,"64 names, the first block is empty",n,20,16.969,91.082
+5,"64 names, the first block is empty",t,20,12.479,70.604
+5,"64 names, the first block is empty",c,20,6.223,30.527
+5,start and stop,-,0,0.723,0.073
+5,"8 names, the first lies in the second",u,20,3.121,6.786
+5,"8 names, the first lies in the second",v,20,3.035,6.787
+5,"8 names, the first lies in the second",n,20,2.482,4.549
+5,"8 names, the first lies in the second",t,20,1.964,3.019
+5,"8 names, the first lies in the second",c,20,1.794,3.013
+5,"8 names, the first is the middle of a chain",u,20,3.062,6.589
+5,"8 names, the first is the middle of a chain",v,20,3.089,6.591
+5,"8 names, the first is the middle of a chain",n,20,2.087,3.481
+5,"8 names, the first is the middle of a chain",t,20,1.848,2.921
+5,"8 names, the first is the middle of a chain",c,20,2.333,4.168
+5,"8 names, the same image",u,20,2.889,6.623
+5,"8 names, the same image",v,20,2.845,6.624
+5,"8 names, the same image",n,20,2.159,3.500
+5,"8 names, the same image",t,20,1.865,2.922
+5,"8 names, the same image",c,20,1.749,2.903
+5,"8 names, same size, none in another",u,20,2.942,5.785
+5,"8 names, same size, none in another",v,20,2.821,5.787
+5,"8 names, same size, none in another",n,20,2.901,5.797
+5,"8 names, same size, none in another",t,20,1.384,2.094
+5,"8 names, same size, none in another",c,20,2.022,3.282
+5,"8 names, the first block is empty",u,20,2.445,4.322
+5,"8 names, the first block is empty",v,20,1.561,2.311
+5,"8 names, the first block is empty",n,20,1.604,2.320
+5,"8 names, the first block is empty",t,20,1.428,1.988
+6,"32 names, the first lies in the second",c,20,6.861,33.079
+6,"32 names, the first is the middle of a chain",u,20,13.294,79.653
+6,"32 names, the first is the middle of a chain",v,20,13.215,79.654
+6,"32 names, the first is the middle of a chain",n,20,7.546,39.939
+6,"32 names, the first is the middle of a chain",t,20,6.193,32.766
+6,"32 names, the first is the middle of a chain",c,20,8.632,48.518
+6,"32 names, the same image",u,20,13.726,79.807
+6,"32 names, the same image",v,20,13.491,79.809
+6,"32 names, the same image",n,20,8.324,40.003
+6,"32 names, the same image",t,20,6.825,32.788
+6,"32 names, the same image",c,20,6.457,32.815
+6,"32 names, same size, none in another",u,20,11.546,66.709
+6,"32 names, same size, none in another",v,20,11.056,66.711
+6,"32 names, same size, none in another",n,20,11.710,66.721
+6,"32 names, same size, none in another",t,20,4.955,19.755
+6,"32 names, same size, none in another",c,20,7.217,35.291
+6,"32 names, the first block is empty",u,20,8.453,46.172
+6,"32 names, the first block is empty",v,20,5.777,24.362
+6,"32 names, the first block is empty",n,20,5.781,24.372
+6,"32 names, the first block is empty",t,20,4.609,19.342
+6,"32 names, the first block is empty",c,20,2.995,8.881
+6,"64 names, the first lies in the second",u,20,53.655,304.922
+6,"64 names, the first lies in the second",v,20,46.634,304.923
+6,"64 names, the first lies in the second",n,20,32.320,198.198
+6,"64 names, the first lies in the second",t,20,20.350,123.697
+6,"64 names, the first lies in the second",c,20,20.430,124.085
+6,"64 names, the first is the middle of a chain",u,20,47.025,303.836
+6,"64 names, the first is the middle of a chain",v,20,46.018,303.837
+6,"64 names, the first is the middle of a chain",n,20,25.725,151.234
+6,"64 names, the first is the middle of a chain",t,20,20.690,123.187
+6,"64 names, the first is the middle of a chain",c,20,29.764,183.655
+6,"64 names, the same image",u,20,46.900,304.177
+6,"64 names, the same image",v,20,46.779,304.178
+6,"64 names, the same image",n,20,26.224,151.381
+6,"64 names, the same image",t,20,20.780,123.244
+6,"64 names, the same image",c,20,20.816,123.620
+6,"64 names, same size, none in another",u,20,39.674,252.197
+6,"64 names, same size, none in another",v,20,39.645,252.199
+6,"64 names, same size, none in another",n,20,39.693,252.209
+6,"64 names, same size, none in another",t,20,12.363,71.426
+6,"64 names, same size, none in another",c,20,21.824,131.468
+6,"64 names, the first block is empty",u,20,28.388,171.967
+6,"64 names, the first block is empty",v,20,16.269,91.073
+6,"64 names, the first block is empty",n,20,16.497,91.082
+6,"64 names, the first block is empty",t,20,12.495,70.604
+6,"64 names, the first block is empty",c,20,6.863,30.527
+6,start and stop,-,0,0.496,0.073
+6,"8 names, the first lies in the second",u,20,2.843,6.786
+6,"8 names, the first lies in the second",v,20,2.923,6.787
+6,"8 names, the first lies in the second",n,20,2.268,4.549
+6,"8 names, the first lies in the second",t,20,1.850,3.019
+6,"8 names, the first lies in the second",c,20,2.015,3.013
+6,"8 names, the first is the middle of a chain",u,20,3.044,6.589
+6,"8 names, the first is the middle of a chain",v,20,2.894,6.591
+6,"8 names, the first is the middle of a chain",n,20,2.006,3.481
+6,"8 names, the first is the middle of a chain",t,20,1.721,2.921
+6,"8 names, the first is the middle of a chain",c,20,2.401,4.168
+6,"8 names, the same image",u,20,2.945,6.623
+6,"8 names, the same image",v,20,2.935,6.624
+6,"8 names, the same image",n,20,1.974,3.500
+6,"8 names, the same image",t,20,1.732,2.922
+6,"8 names, the same image",c,20,1.712,2.903
+6,"8 names, same size, none in another",u,20,2.761,5.785
+6,"8 names, same size, none in another",v,20,2.747,5.787
+6,"8 names, same size, none in another",n,20,2.707,5.797
+6,"8 names, same size, none in another",t,20,1.324,2.094
+6,"8 names, same size, none in another",c,20,1.969,3.282
+6,"8 names, the first block is empty",u,20,2.376,4.322
+6,"8 names, the first block is empty",v,20,1.442,2.311
+6,"8 names, the first block is empty",n,20,1.492,2.320
+6,"8 names, the first block is empty",t,20,1.255,1.988
+6,"8 names, the first block is empty",c,20,0.948,1.161
+6,"32 names, the first lies in the second",u,20,13.157,80.231
+6,"32 names, the first lies in the second",v,20,13.142,80.232
+6,"32 names, the first lies in the second",n,20,9.430,52.322
+6,"32 names, the first lies in the second",t,20,6.812,33.039
+7,"32 names, the first is the middle of a chain",c,20,8.843,48.518
+7,"32 names, the same image",u,20,13.141,79.807
+7,"32 names, the same image",v,20,13.235,79.809
+7,"32 names, the same image",n,20,7.862,40.003
+7,"32 names, the same image",t,20,6.540,32.788
+7,"32 names, the same image",c,20,6.189,32.815
+7,"32 names, same size, none in another",u,20,11.418,66.709
+7,"32 names, same size, none in another",v,20,10.837,66.711
+7,"32 names, same size, none in another",n,20,11.682,66.721
+7,"32 names, same size, none in another",t,20,5.046,19.755
+7,"32 names, same size, none in another",c,20,7.186,35.291
+7,"32 names, the first block is empty",u,20,8.635,46.172
+7,"32 names, the first block is empty",v,20,4.923,24.362
+7,"32 names, the first block is empty",n,20,5.909,24.372
+7,"32 names, the first block is empty",t,20,4.956,19.342
+7,"32 names, the first block is empty",c,20,3.190,8.881
+7,"64 names, the first lies in the second",u,20,46.493,304.922
+7,"64 names, the first lies in the second",v,20,46.864,304.923
+7,"64 names, the first lies in the second",n,20,33.099,198.198
+7,"64 names, the first lies in the second",t,20,20.873,123.697
+7,"64 names, the first lies in the second",c,20,20.983,124.085
+7,"64 names, the first is the middle of a chain",u,20,47.943,303.836
+7,"64 names, the first is the middle of a chain",v,20,47.104,303.837
+7,"64 names, the first is the middle of a chain",n,20,27.141,151.234
+7,"64 names, the first is the middle of a chain",t,20,20.989,123.187
+7,"64 names, the first is the middle of a chain",c,20,29.100,183.655
+7,"64 names, the same image",u,20,47.478,304.177
+7,"64 names, the same image",v,20,47.285,304.178
+7,"64 names, the same image",n,20,25.761,151.381
+7,"64 names, the same image",t,20,20.502,123.244
+7,"64 names, the same image",c,20,20.542,123.620
+7,"64 names, same size, none in another",u,20,39.469,252.197
+7,"64 names, same size, none in another",v,20,39.672,252.199
+7,"64 names, same size, none in another",n,20,38.964,252.209
+7,"64 names, same size, none in another",t,20,12.400,71.426
+7,"64 names, same size, none in another",c,20,21.995,131.468
+7,"64 names, the first block is empty",u,20,28.576,171.967
+7,"64 names, the first block is empty",v,20,16.726,91.073
+7,"64 names, the first block is empty",n,20,16.406,91.082
+7,"64 names, the first block is empty",t,20,12.187,70.604
+7,"64 names, the first block is empty",c,20,6.466,30.527
+7,start and stop,-,0,0.429,0.073
+7,"8 names, the first lies in the second",u,20,3.032,6.786
+7,"8 names, the first lies in the second",v,20,4.000,6.787
+7,"8 names, the first lies in the second",n,20,2.548,4.549
+7,"8 names, the first lies in the second",t,20,1.788,3.019
+7,"8 names, the first lies in the second",c,20,1.949,3.013
+7,"8 names, the first is the middle of a chain",u,20,2.891,6.589
+7,"8 names, the first is the middle of a chain",v,20,3.026,6.591
+7,"8 names, the first is the middle of a chain",n,20,2.102,3.481
+7,"8 names, the first is the middle of a chain",t,20,1.849,2.921
+7,"8 names, the first is the middle of a chain",c,20,2.416,4.168
+7,"8 names, the same image",u,20,2.922,6.623
+7,"8 names, the same image",v,20,2.818,6.624
+7,"8 names, the same image",n,20,2.095,3.500
+7,"8 names, the same image",t,20,1.709,2.922
+7,"8 names, the same image",c,20,1.758,2.903
+7,"8 names, same size, none in another",u,20,2.556,5.785
+7,"8 names, same size, none in another",v,20,2.419,5.787
+7,"8 names, same size, none in another",n,20,2.769,5.797
+7,"8 names, same size, none in another",t,20,1.188,2.094
+7,"8 names, same size, none in another",c,20,1.984,3.282
+7,"8 names, the first block is empty",u,20,2.415,4.322
+7,"8 names, the first block is empty",v,20,1.478,2.311
+7,"8 names, the first block is empty",n,20,1.541,2.320
+7,"8 names, the first block is empty",t,20,1.290,1.988
+7,"8 names, the first block is empty",c,20,1.000,1.161
+7,"32 names, the first lies in the second",u,20,13.346,80.231
+7,"32 names, the first lies in the second",v,20,13.490,80.232
+7,"32 names, the first lies in the second",n,20,9.585,52.322
+7,"32 names, the first lies in the second",t,20,6.051,33.039
+7,"32 names, the first lies in the second",c,20,6.800,33.079
+7,"32 names, the first is the middle of a chain",u,20,13.250,79.653
+7,"32 names, the first is the middle of a chain",v,20,12.687,79.654
+7,"32 names, the first is the middle of a chain",n,20,7.812,39.939
+7,"32 names, the first is the middle of a chain",t,20,6.406,32.766

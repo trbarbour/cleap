@@ -56,6 +56,7 @@ open Cleap.Bridge.NegTable Cleap.Bridge.M2Client
 #logic_neg_find between.replyAny at13 full
 #logic_neg_find between.replyAny at31 full
 #logic_neg_find between.replyAny (Request.any (between.input 1 1000000)) full
+#logic_neg_find between.reply (Request.value (between.input 1 1000000) (.ofNat 1000000)) full
 LEAN
 lake env lean /tmp/Find.lean
 ```
@@ -69,6 +70,7 @@ no result at this input, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 ```
 
+- The last line asks whether one value is a result. Inputs and requested values can be large. Write them as numbers: a value that Lean has to count, such as a long chain of successors, stops at a few thousand.
 - Where the search isn't made for a request, the message begins with **asked the query's table**, gives the reason, and then shows what `#logic_neg_show` says. Queries with choices are the usual case.
 - The command declares no theorem and adds nothing to the table. [The tutorial](TUTORIAL.md#ask-the-query-in-place-of-its-table) has a query whose table can't answer although the query has no result.
 

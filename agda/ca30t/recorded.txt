@@ -1,0 +1,150 @@
+compared: 5760 queries: the three ways, the two rules with limits of all sizes, and what the rules choose
+queries: 5760
+  with a number twice: 3996
+  with a number past the end as the last of several: 1895
+  with numbers that aren't in rising order: 2209
+  that don't cover the plan: 2656
+numbers: 25748
+  chosen: together by both rules: 3276
+  chosen: one by one by both rules: 435
+  chosen: together, or by the search: 1648
+  chosen: one by one, or by the search: 401
+noticed: the search without the check, in 1289 queries; repeats left out, in 3491
+refused: 13 malformed requests
+what one request does. By the blocks: labels looked through (going), and draws followed (draws). By the search: paths looked at to make a side (halving). For
+the rule: numbers read (read), and keys of the request looked at to find those of the plan (sought). All: steps through decisions and routes (decided).
+Engines: s by the search, r one by one, b together, w the rule without the search, v the rule with it. The choice of w and of v follows the request
+request | chosen | engine | going | draws | halving | read | sought | decided
+64 keys, 1 block, 16 ends, 1 row | bs | s | 0 | 0 | 76 | 0 | 10 | 375
+64 keys, 1 block, 16 ends, 1 row | bs | r | 255 | 4 | 0 | 0 | 0 | 98
+64 keys, 1 block, 16 ends, 1 row | bs | b | 130 | 4 | 0 | 0 | 0 | 88
+64 keys, 1 block, 16 ends, 1 row | bs | w | 130 | 4 | 0 | 2 | 0 | 88
+64 keys, 1 block, 16 ends, 1 row | bs | v | 0 | 0 | 76 | 0 | 10 | 424
+64 keys, 1 block, 16 ends, 16 far apart | bs | s | 0 | 0 | 1413 | 0 | 10 | 5838
+64 keys, 1 block, 16 ends, 16 far apart | bs | r | 4080 | 64 | 0 | 0 | 0 | 548
+64 keys, 1 block, 16 ends, 16 far apart | bs | b | 1987 | 9 | 0 | 0 | 0 | 255
+64 keys, 1 block, 16 ends, 16 far apart | bs | w | 1987 | 9 | 0 | 17 | 0 | 255
+64 keys, 1 block, 16 ends, 16 far apart | bs | v | 0 | 0 | 1413 | 0 | 10 | 5887
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | bs | s | 0 | 0 | 29956 | 0 | 10 | 129065
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | bs | r | 65280 | 1024 | 0 | 0 | 0 | 7748
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | bs | b | 786 | 7 | 0 | 0 | 0 | 2647
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | bs | w | 786 | 7 | 0 | 258 | 0 | 2647
+64 keys, 1 block, 16 ends, 128 neighbours, each twice, then a miss | bs | v | 0 | 0 | 29956 | 0 | 10 | 129114
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | rs | s | 0 | 0 | 23258 | 0 | 10 | 95535
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | rs | r | 65280 | 1024 | 0 | 0 | 0 | 7748
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | rs | b | 29733 | 9 | 0 | 0 | 0 | 2655
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | rs | w | 65280 | 1024 | 0 | 258 | 0 | 7748
+64 keys, 1 block, 16 ends, 256 far apart, then a miss | rs | v | 0 | 0 | 23258 | 0 | 10 | 95584
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | rs | s | 0 | 0 | 29876 | 0 | 10 | 128751
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | rs | r | 65280 | 1024 | 0 | 0 | 0 | 7748
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | rs | b | 1350 | 8 | 0 | 0 | 0 | 2651
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | rs | w | 65280 | 1024 | 0 | 257 | 0 | 7748
+64 keys, 1 block, 16 ends, 255 neighbours and row 0 | rs | v | 0 | 0 | 29876 | 0 | 10 | 128800
+64 keys, 1 block, 16 ends, 1 row 256 times | bs | s | 0 | 0 | 19456 | 0 | 10 | 82485
+64 keys, 1 block, 16 ends, 1 row 256 times | bs | r | 65280 | 1024 | 0 | 0 | 0 | 7748
+64 keys, 1 block, 16 ends, 1 row 256 times | bs | b | 130 | 4 | 0 | 0 | 0 | 2638
+64 keys, 1 block, 16 ends, 1 row 256 times | bs | w | 130 | 4 | 0 | 257 | 0 | 2638
+64 keys, 1 block, 16 ends, 1 row 256 times | bs | v | 0 | 0 | 19456 | 0 | 10 | 82534
+64 keys, 1 block, 16 ends, 256 misses | bs | s | 0 | 0 | 6144 | 0 | 10 | 8245
+64 keys, 1 block, 16 ends, 256 misses | bs | r | 0 | 0 | 0 | 0 | 0 | 68
+64 keys, 1 block, 16 ends, 256 misses | bs | b | 0 | 0 | 0 | 0 | 0 | 68
+64 keys, 1 block, 16 ends, 256 misses | bs | w | 0 | 0 | 0 | 257 | 0 | 68
+64 keys, 1 block, 16 ends, 256 misses | bs | v | 0 | 0 | 6144 | 0 | 10 | 8294
+256 keys, 2 blocks, 32 ends, 1 row | bs | s | 0 | 0 | 276 | 0 | 276 | 1699
+256 keys, 2 blocks, 32 ends, 1 row | bs | r | 1534 | 5 | 0 | 0 | 0 | 820
+256 keys, 2 blocks, 32 ends, 1 row | bs | b | 771 | 5 | 0 | 0 | 0 | 554
+256 keys, 2 blocks, 32 ends, 1 row | bs | w | 771 | 5 | 0 | 2 | 0 | 554
+256 keys, 2 blocks, 32 ends, 1 row | bs | v | 0 | 0 | 276 | 0 | 276 | 1828
+256 keys, 2 blocks, 32 ends, 16 far apart | bs | s | 0 | 0 | 8195 | 0 | 276 | 46571
+256 keys, 2 blocks, 32 ends, 16 far apart | bs | r | 24551 | 80 | 0 | 0 | 0 | 9025
+256 keys, 2 blocks, 32 ends, 16 far apart | bs | b | 12200 | 18 | 0 | 0 | 0 | 4597
+256 keys, 2 blocks, 32 ends, 16 far apart | bs | w | 12200 | 18 | 0 | 17 | 0 | 4597
+256 keys, 2 blocks, 32 ends, 16 far apart | bs | v | 0 | 0 | 8195 | 0 | 276 | 46700
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | bs | s | 0 | 0 | 206482 | 0 | 276 | 1194346
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | bs | r | 392832 | 1280 | 0 | 0 | 0 | 140305
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | bs | b | 2939 | 15 | 0 | 0 | 0 | 68422
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | bs | w | 2939 | 15 | 0 | 258 | 0 | 68422
+256 keys, 2 blocks, 32 ends, 128 neighbours, each twice, then a miss | bs | v | 0 | 0 | 206482 | 0 | 276 | 1194475
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | rs | s | 0 | 0 | 135350 | 0 | 276 | 767685
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | rs | r | 392815 | 1280 | 0 | 0 | 0 | 140305
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | rs | b | 192111 | 19 | 0 | 0 | 0 | 68442
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | rs | w | 392815 | 1280 | 0 | 258 | 0 | 140305
+256 keys, 2 blocks, 32 ends, 256 far apart, then a miss | rs | v | 0 | 0 | 135350 | 0 | 276 | 767814
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | rs | s | 0 | 0 | 205943 | 0 | 276 | 1191264
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | rs | r | 392832 | 1280 | 0 | 0 | 0 | 140305
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | rs | b | 4393 | 16 | 0 | 0 | 0 | 68427
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | rs | w | 392832 | 1280 | 0 | 257 | 0 | 140305
+256 keys, 2 blocks, 32 ends, 255 neighbours and row 0 | rs | v | 0 | 0 | 205943 | 0 | 276 | 1191393
+256 keys, 2 blocks, 32 ends, 1 row 256 times | bs | s | 0 | 0 | 70656 | 0 | 276 | 399754
+256 keys, 2 blocks, 32 ends, 1 row 256 times | bs | r | 392704 | 1280 | 0 | 0 | 0 | 140305
+256 keys, 2 blocks, 32 ends, 1 row 256 times | bs | b | 771 | 5 | 0 | 0 | 0 | 68384
+256 keys, 2 blocks, 32 ends, 1 row 256 times | bs | w | 771 | 5 | 0 | 257 | 0 | 68384
+256 keys, 2 blocks, 32 ends, 1 row 256 times | bs | v | 0 | 0 | 70656 | 0 | 276 | 399883
+256 keys, 2 blocks, 32 ends, 256 misses | bs | s | 0 | 0 | 12288 | 0 | 276 | 28810
+256 keys, 2 blocks, 32 ends, 256 misses | bs | r | 0 | 0 | 0 | 0 | 0 | 273
+256 keys, 2 blocks, 32 ends, 256 misses | bs | b | 0 | 0 | 0 | 0 | 0 | 273
+256 keys, 2 blocks, 32 ends, 256 misses | bs | w | 0 | 0 | 0 | 257 | 0 | 273
+256 keys, 2 blocks, 32 ends, 256 misses | bs | v | 0 | 0 | 12288 | 0 | 276 | 28939
+64 keys, 32 blocks, 512 ends, 1 row | bb | s | 0 | 0 | 324 | 0 | 2278 | 6411
+64 keys, 32 blocks, 512 ends, 1 row | bb | r | 4026 | 9 | 0 | 0 | 0 | 1646
+64 keys, 32 blocks, 512 ends, 1 row | bb | b | 2047 | 9 | 0 | 0 | 0 | 1326
+64 keys, 32 blocks, 512 ends, 1 row | bb | w | 2047 | 9 | 0 | 2 | 0 | 1326
+64 keys, 32 blocks, 512 ends, 1 row | bb | v | 2047 | 9 | 0 | 2 | 0 | 1624
+64 keys, 32 blocks, 512 ends, 16 far apart | bb | s | 0 | 0 | 37639 | 0 | 2278 | 332777
+64 keys, 32 blocks, 512 ends, 16 far apart | bb | r | 64423 | 144 | 0 | 0 | 0 | 11921
+64 keys, 32 blocks, 512 ends, 16 far apart | bb | b | 30780 | 60 | 0 | 0 | 0 | 6511
+64 keys, 32 blocks, 512 ends, 16 far apart | bb | w | 30780 | 60 | 0 | 17 | 0 | 6511
+64 keys, 32 blocks, 512 ends, 16 far apart | bb | v | 30780 | 60 | 0 | 17 | 0 | 6809
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | bb | s | 0 | 0 | 915382 | 0 | 2278 | 8311352
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | bb | r | 1030784 | 2304 | 0 | 0 | 0 | 176321
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | bb | b | 7305 | 255 | 0 | 0 | 0 | 84738
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | bb | w | 7305 | 255 | 0 | 258 | 0 | 84738
+64 keys, 32 blocks, 512 ends, 128 neighbours, each twice, then a miss | bb | v | 7305 | 255 | 0 | 258 | 0 | 85036
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | rr | s | 0 | 0 | 647866 | 0 | 2278 | 5697745
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | rr | r | 1030767 | 2304 | 0 | 0 | 0 | 176321
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | rr | b | 458229 | 72 | 0 | 0 | 0 | 83419
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | rr | w | 1030767 | 2304 | 0 | 258 | 0 | 176321
+64 keys, 32 blocks, 512 ends, 256 far apart, then a miss | rr | v | 1030767 | 2304 | 0 | 258 | 0 | 176619
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | rr | s | 0 | 0 | 912977 | 0 | 2278 | 8289434
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | rr | r | 1030784 | 2304 | 0 | 0 | 0 | 176321
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | rr | b | 10849 | 256 | 0 | 0 | 0 | 84747
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | rr | w | 1030784 | 2304 | 0 | 257 | 0 | 176321
+64 keys, 32 blocks, 512 ends, 255 neighbours and row 0 | rr | v | 1030784 | 2304 | 0 | 257 | 0 | 176619
+64 keys, 32 blocks, 512 ends, 1 row 256 times | bb | s | 0 | 0 | 82944 | 0 | 2278 | 555936
+64 keys, 32 blocks, 512 ends, 1 row 256 times | bb | r | 1030656 | 2304 | 0 | 0 | 0 | 176321
+64 keys, 32 blocks, 512 ends, 1 row 256 times | bb | b | 2047 | 9 | 0 | 0 | 0 | 82926
+64 keys, 32 blocks, 512 ends, 1 row 256 times | bb | w | 2047 | 9 | 0 | 257 | 0 | 82926
+64 keys, 32 blocks, 512 ends, 1 row 256 times | bb | v | 2047 | 9 | 0 | 257 | 0 | 83224
+64 keys, 32 blocks, 512 ends, 256 misses | bb | s | 0 | 0 | 196608 | 0 | 2278 | 1249440
+64 keys, 32 blocks, 512 ends, 256 misses | bb | r | 0 | 0 | 0 | 0 | 0 | 961
+64 keys, 32 blocks, 512 ends, 256 misses | bb | b | 0 | 0 | 0 | 0 | 0 | 961
+64 keys, 32 blocks, 512 ends, 256 misses | bb | w | 0 | 0 | 0 | 257 | 0 | 961
+64 keys, 32 blocks, 512 ends, 256 misses | bb | v | 0 | 0 | 0 | 257 | 0 | 1259
+64 keys, 4 blocks, 2^64 ends, 1 row | bb | r | 634 | 64 | 0 | 0 | 0 | 7053
+64 keys, 4 blocks, 2^64 ends, 1 row | bb | b | 323 | 64 | 0 | 0 | 0 | 4973
+64 keys, 4 blocks, 2^64 ends, 1 row | bb | w | 323 | 64 | 0 | 2 | 0 | 4973
+64 keys, 4 blocks, 2^64 ends, 1 row | bb | v | 323 | 64 | 0 | 2 | 0 | 9011
+64 keys, 4 blocks, 2^64 ends, 16 far apart | bb | r | 10151 | 1024 | 0 | 0 | 0 | 100653
+64 keys, 4 blocks, 2^64 ends, 16 far apart | bb | b | 4932 | 962 | 0 | 0 | 0 | 67192
+64 keys, 4 blocks, 2^64 ends, 16 far apart | bb | w | 4932 | 962 | 0 | 17 | 0 | 67192
+64 keys, 4 blocks, 2^64 ends, 16 far apart | bb | v | 4932 | 962 | 0 | 17 | 0 | 71230
+64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss | bb | r | 162432 | 16384 | 0 | 0 | 0 | 1598253
+64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss | bb | b | 1805 | 583 | 0 | 0 | 0 | 555494
+64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss | bb | w | 1805 | 583 | 0 | 258 | 0 | 555494
+64 keys, 4 blocks, 2^64 ends, 128 neighbours, each twice, then a miss | bb | v | 1805 | 583 | 0 | 258 | 0 | 559532
+64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss | rr | r | 162415 | 16384 | 0 | 0 | 0 | 1598253
+64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss | rr | b | 73765 | 14288 | 0 | 0 | 0 | 1055776
+64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss | rr | w | 162415 | 16384 | 0 | 258 | 0 | 1598253
+64 keys, 4 blocks, 2^64 ends, 256 far apart, then a miss | rr | v | 162415 | 16384 | 0 | 258 | 0 | 1602291
+64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0 | rr | r | 162432 | 16384 | 0 | 0 | 0 | 1598253
+64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0 | rr | b | 3053 | 762 | 0 | 0 | 0 | 565151
+64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0 | rr | w | 162432 | 16384 | 0 | 257 | 0 | 1598253
+64 keys, 4 blocks, 2^64 ends, 255 neighbours and row 0 | rr | v | 162432 | 16384 | 0 | 257 | 0 | 1602291
+64 keys, 4 blocks, 2^64 ends, 1 row 256 times | bb | r | 162304 | 16384 | 0 | 0 | 0 | 1598253
+64 keys, 4 blocks, 2^64 ends, 1 row 256 times | bb | b | 323 | 64 | 0 | 0 | 0 | 535373
+64 keys, 4 blocks, 2^64 ends, 1 row 256 times | bb | w | 323 | 64 | 0 | 257 | 0 | 535373
+64 keys, 4 blocks, 2^64 ends, 1 row 256 times | bb | v | 323 | 64 | 0 | 257 | 0 | 539411
+64 keys, 4 blocks, 2^64 ends, 256 misses | bb | r | 0 | 0 | 0 | 0 | 0 | 813
+64 keys, 4 blocks, 2^64 ends, 256 misses | bb | b | 0 | 0 | 0 | 0 | 0 | 813
+64 keys, 4 blocks, 2^64 ends, 256 misses | bb | w | 0 | 0 | 0 | 257 | 0 | 813
+64 keys, 4 blocks, 2^64 ends, 256 misses | bb | v | 0 | 0 | 0 | 257 | 0 | 4851

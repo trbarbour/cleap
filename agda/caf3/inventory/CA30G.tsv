@@ -1,0 +1,11 @@
+# Step CA30G. ../gate.py explains the kinds.
+driver	ca30g/Main.agda	--cubical-compatible	CA30G.Program as a program; what ca30g/run.py compares, counts and times
+library	ca30g/ca30g.agda-lib	name: cleap-agda-ca30g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA30G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA30G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA30G/Represent.agda	--safe --cubical-compatible
+support-root	clients/CA30G/Program.agda	--safe --cubical-compatible	reads conditions, signed names with weights and a tuple, and prints the tuple's weight, or that a name is of another class; what ca30g/run.py compares, counts and times when compiled
+refused	test/refused/CA30G/HiddenLikeSeen.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30G/NotTurned.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30G/OneAlternative.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA30G/OtherClass.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

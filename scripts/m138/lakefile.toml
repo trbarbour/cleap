@@ -1,0 +1,18 @@
+# Step M138: step LU2's experiment again, outside the build. `measure.py` says how to use it.
+name = "M138Again"
+defaultTargets = ["Again", "HeldOut"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Again"
+
+[[lean_lib]]
+name = "HeldOut"

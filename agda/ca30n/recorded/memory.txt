@@ -1,0 +1,45 @@
+request | client | entries at one time | live MB, sampled | collections in that run
+acns 40 200 0 0 1 | search | - | 0.24 | 42
+ccns 40 200 0 1000000000 1 | CA29N, work | - | 0.65 | 85
+kcns 40 200 1000000000 1000000000 1 | CA29M, both | - | 0.47 | 55
+mcns 40 200 1000000000 1000000000 1 | CA29M, both, early release | - | 0.47 | 55
+ncns 40 200 1000000000 1000000000 1 | this step, places enough, work enough | 41 | 0.46 | 79
+rcns 40 200 1000000000 1000000000 1 | this step, keys found in an earlier call of the same run, places enough, work enough | 41 | 0.47 | 79
+ncns 40 200 40 1000000000 1 | this step, places one too few, work enough | 40 | 0.44 | 79
+ncns 40 200 20 1000000000 1 | this step, places 20, work enough | 20 | 0.45 | 73
+ncns 40 200 1000000000 2131 1 | this step, places enough, work 2131 | 41 | 0.46 | 75
+ncns 40 200 0 1000000000 1 | this step, places 0, work enough | 0 | 0.45 | 72
+ncns 40 200 1000000000 0 1 | this step, places enough, work 0 | 0 | 0.28 | 71
+anns 40 200 0 0 1 | search | - | 0.18 | 22
+cnns 40 200 0 1000000000 1 | CA29N, work | - | 1.41 | 86
+knns 40 200 1000000000 1000000000 1 | CA29M, both | - | 1.46 | 70
+mnns 40 200 1000000000 1000000000 1 | CA29M, both, early release | - | 1.46 | 68
+nnns 40 200 1000000000 1000000000 1 | this step, places enough, work enough | 6560 | 1.40 | 84
+rnns 40 200 1000000000 1000000000 1 | this step, keys found in an earlier call of the same run, places enough, work enough | 6888 | 1.46 | 84
+nnns 40 200 6559 1000000000 1 | this step, places one too few, work enough | 6559 | 1.40 | 84
+nnns 40 200 3280 1000000000 1 | this step, places 3280, work enough | 3280 | 0.80 | 68
+nnns 40 200 1000000000 8315 1 | this step, places enough, work 8315 | 3764 | 0.89 | 65
+nnns 40 200 0 1000000000 1 | this step, places 0, work enough | 0 | 0.20 | 39
+nnns 40 200 1000000000 0 1 | this step, places enough, work 0 | 0 | 0.19 | 37
+alns 40 200 0 0 1 | search | - | 0.17 | 55
+clns 40 200 0 1000000000 1 | CA29N, work | - | 0.45 | 111
+klns 40 200 1000000000 1000000000 1 | CA29M, both | - | 0.69 | 70
+mlns 40 200 1000000000 1000000000 1 | CA29M, both, early release | - | 0.69 | 70
+nlns 40 200 1000000000 1000000000 1 | this step, places enough, work enough | 861 | 0.44 | 105
+rlns 40 200 1000000000 1000000000 1 | this step, keys found in an earlier call of the same run, places enough, work enough | 861 | 0.70 | 105
+nlns 40 200 860 1000000000 1 | this step, places one too few, work enough | 860 | 0.34 | 90
+nlns 40 200 430 1000000000 1 | this step, places 430, work enough | 430 | 0.21 | 89
+nlns 40 200 1000000000 1721 1 | this step, places enough, work 1721 | 0 | 0.22 | 88
+nlns 40 200 0 1000000000 1 | this step, places 0, work enough | 0 | 0.20 | 88
+nlns 40 200 1000000000 0 1 | this step, places enough, work 0 | 0 | 0.17 | 87
+arns 5 99 0 0 1 | search | - | 0.17 | 50
+crns 5 99 0 1000000000 1 | CA29N, work | - | 6.47 | 163
+krns 5 99 1000000000 1000000000 1 | CA29M, both | - | 0.27 | 173
+mrns 5 99 1000000000 1000000000 1 | CA29M, both, early release | - | 0.23 | 77
+nrns 5 99 1000000000 1000000000 1 | this step, places enough, work enough | 32 | 0.30 | 207
+rrns 5 99 1000000000 1000000000 1 | this step, keys found in an earlier call of the same run, places enough, work enough | 32 | 0.30 | 207
+nrns 5 99 31 1000000000 1 | this step, places one too few, work enough | 31 | 0.27 | 157
+nrns 5 99 16 1000000000 1 | this step, places 16, work enough | 16 | 0.26 | 128
+nrns 5 99 1000000000 35805 1 | this step, places enough, work 35805 | 32 | 0.28 | 144
+nrns 5 99 0 1000000000 1 | this step, places 0, work enough | 0 | 0.26 | 94
+nrns 5 99 1000000000 0 1 | this step, places enough, work 0 | 0 | 0.20 | 83

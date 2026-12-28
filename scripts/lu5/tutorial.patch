@@ -1,0 +1,72 @@
+diff --git a/doc/TUTORIAL.md b/doc/TUTORIAL.md
+index 7716af86..6e27b5da 100644
+--- a/doc/TUTORIAL.md
++++ b/doc/TUTORIAL.md
+@@ -147,6 +147,67 @@ It says that there is no result, since `5 ≤ a + b`, `a ≤ 1` and `b ≤ 1` ca
+ 
+ **Try your own case.** Can you change only the second day's cap to make the job possible? With a first-day cap of one, four is the smallest sufficient second cap. Try three, then four. If you need help, keep the entire output including the reason and cut.
+ 
++## 5. Several unknowns at once
++
++Ada and Ben cover a desk. Monday needs 5 hours and Tuesday 4. Ada works at most `adaDay` hours on either day and at most 5 in all. Ben has his own cap for each day. Who could work when?
++
++```sh
++lake build Cleap.Bridge.NegFind
++cat > "$work/Desk.lean" <<'LEAN'
++import Cleap.Bridge.GraphGenPair
++import Cleap.Bridge.NegTableGen
++import Cleap.Bridge.NegFind
++
++open Cleap.Std (N)
++open Cleap.Bridge.NegTable
++
++namespace Desk
++
++@[logic] def desk : N :=
++  let adaDay : N := free; let benMon : N := free; let benTue : N := free
++  let aMon : N := free; let aTue : N := free; let bMon : N := free; let bTue : N := free
++  atom!(aMon ≤ adaDay) &> atom!(aTue ≤ adaDay) &> atom!(bMon ≤ benMon) &> atom!(bTue ≤ benTue) &>
++  atom!(5 ≤ aMon + bMon) &> atom!(4 ≤ aTue + bTue) &> atom!(aMon + aTue ≤ 5) &> aMon
++
++#logic_graph desk public adaDay benMon benTue
++#logic_neg_table desk rules [guardAtom, letFree, guardsClash]
++def run : RunReport desk.ctx desk.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
++
++#logic_neg_find desk.replyAny (Request.any (desk.input (adaDay := 3) (benMon := 4) (benTue := 2))) run
++#logic_neg_find desk.replyAny (Request.any (desk.input (adaDay := 3) (benMon := 0) (benTue := 2))) run
++#logic_neg_find desk.reply (Request.value (desk.input (adaDay := 3) (benMon := 4) (benTue := 2)) (.ofNat 0)) run
++
++end Desk
++LEAN
++lake env lean "$work/Desk.lean"
++```
++
++| Request | Reply | Meaning |
++| --- | --- | --- |
++| Is there a plan? | `has a result: 1, with aMon = 1, aTue = 2, bMon = 4 and bTue = 2` | The reply names all private unknowns, so it is a whole plan. |
++| Without Ben on Monday? | `no result at this input`, with guards 1, 3 and 5 | Those three can't hold together: `aMon ≤ 3`, `bMon ≤ 0` and `5 ≤ aMon + bMon`. |
++| Can Ada have 0 hours on Monday? | `this value is excluded`, with guards 3 and 5 | Ben has 4 hours and 5 are needed. |
++
++- **Inputs can be passed by name.** Two numbers in the wrong places go unnoticed otherwise.
++- **A question about one value is about the result**, here `aMon`. For Ben's Monday you need a query that ends in `bMon`.
++- Sums and products with a numeral stand **inside** `atom!`, such as `atom!(3 * aMon + 2 * bMon ≤ 14)`. There is no minus: move the term to the other side. Outside `atom!`, write `Cleap.Std.add a b`.
++- A definition of your own around `desk.replyAny` has to be a `noncomputable def`.
++
++### Brackets around a choice
++
++Suppose Ada must also work at least 2 hours on Monday, or else Ben 4. **`<|>` binds more loosely than `&>`**, so `g &> x <|> y` means `(g &> x) <|> y`, and `y` isn't under the guard `g`. CLeaP warns you at the `<|>`. Open a bracket after the last guard that is meant for every alternative. Replace the last line of the query and the table's rules:
++
++```lean
++  atom!(5 ≤ aMon + bMon) &> atom!(4 ≤ aTue + bTue) &> atom!(aMon + aTue ≤ 5) &>
++  ((atom!(2 ≤ aMon) &> aMon) <|> (atom!(4 ≤ bMon) &> aMon))
++```
++
++```lean
++#logic_neg_table desk rules [guardAtom, letFree, guardsClash, alternatives]
++```
++
++Now `#logic_neg_find` asks the table, since the query has choices, and says so. Without Ben on Monday there is still no result. Then take away the outer pair of brackets, so that the line reads `atom!(2 ≤ aMon) &> aMon <|> atom!(4 ≤ bMon) &> aMon`, and ask again. The warning names the guards that hold on the left only. The reply is `has a result: 0`, with 4 hours for Ben on a day when he is away. That answers what is written. Put the brackets back.
++
+ ## Where to go next
+ 
+ - [A public pair](../Cleap/Bridge/G4Tutorial.lean) takes the same graph idea to a result with two fields.
