@@ -1,0 +1,575 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,startup,,0.00386,0.00352,0.077
+1,"computed, up to 120, cut",at once,0.21929,0.21938,596.164
+1,"computed, up to 120, cut",1 probe,0.20533,0.20543,594.657
+1,"computed, up to 120, cut",2 probes,0.20022,0.20020,594.657
+1,"computed, up to 120, cut",16 probes,0.20454,0.20418,594.657
+1,"computed, up to 120, cut",128 probes,0.20141,0.20120,594.658
+1,"computed, up to 120, cut","2 probes, searched again",0.20693,0.20703,594.657
+1,"computed, up to 120, cut",a path tried,0.19932,0.19947,596.134
+1,"computed, up to 120, cut",CA29Q's client,0.17708,0.17685,554.815
+1,"computed, up to 120, cut",ordinary,0.02827,0.02792,62.762
+1,"the same, a guide that misses",at once,0.66623,0.66704,627.166
+1,"the same, a guide that misses",1 probe,0.65987,0.66062,627.250
+1,"the same, a guide that misses",2 probes,0.64569,0.64637,625.730
+1,"the same, a guide that misses",16 probes,0.64775,0.64826,625.730
+1,"the same, a guide that misses",128 probes,0.64484,0.64511,625.730
+1,"the same, a guide that misses","2 probes, searched again",0.64534,0.64639,625.730
+1,"the same, a guide that misses",a path tried,0.65976,0.66059,627.167
+1,"the same, a guide that misses",CA29Q's client,0.63040,0.62946,585.817
+1,"the same, a guide that misses",ordinary,0.47738,0.47760,93.792
+1,"dependent, long, cut",at once,0.33051,0.33083,24.152
+1,"dependent, long, cut",1 probe,0.35819,0.35841,30.267
+1,"dependent, long, cut",2 probes,0.04068,0.04059,14.522
+1,"dependent, long, cut",16 probes,0.04045,0.03999,14.522
+1,"dependent, long, cut",128 probes,0.03894,0.03880,14.522
+1,"dependent, long, cut","2 probes, searched again",0.03953,0.03942,14.522
+1,"dependent, long, cut",a path tried,0.32660,0.32711,24.212
+1,"dependent, long, cut",CA29Q's client,0.33035,0.33047,25.239
+1,"dependent, long, cut",ordinary,0.35300,0.35316,314.523
+1,"dependent, up to 2, no path, cut",at once,0.02335,0.02274,6.531
+1,"dependent, up to 2, no path, cut",1 probe,0.02541,0.02499,7.627
+1,"dependent, up to 2, no path, cut",2 probes,0.02754,0.02720,7.762
+1,"dependent, up to 2, no path, cut",16 probes,0.02838,0.02784,8.304
+1,"dependent, up to 2, no path, cut",128 probes,0.07148,0.07084,14.984
+1,"dependent, up to 2, no path, cut","2 probes, searched again",0.03355,0.03338,45.072
+1,"dependent, up to 2, no path, cut",a path tried,0.02299,0.02252,6.580
+1,"dependent, up to 2, no path, cut",CA29Q's client,0.03215,0.03175,6.709
+1,"dependent, up to 2, no path, cut",ordinary,0.03268,0.03242,42.354
+1,"dependent, no answers, ends",at once,0.02172,0.02152,16.399
+1,"dependent, no answers, ends",1 probe,0.02345,0.02300,16.621
+1,"dependent, no answers, ends",2 probes,0.02071,0.02026,16.761
+1,"dependent, no answers, ends",16 probes,0.02158,0.02113,18.435
+1,"dependent, no answers, ends",128 probes,0.02582,0.02570,21.811
+1,"dependent, no answers, ends","2 probes, searched again",0.03752,0.03741,102.691
+1,"dependent, no answers, ends",a path tried,0.02363,0.02343,16.502
+1,"dependent, no answers, ends",CA29Q's client,0.02020,0.01992,16.417
+1,"dependent, no answers, ends",ordinary,0.03636,0.03616,101.238
+1,"dependent, no answers, cut",at once,0.00924,0.00863,4.669
+1,"dependent, no answers, cut",1 probe,0.00978,0.00914,4.891
+1,"dependent, no answers, cut",2 probes,0.00981,0.00955,5.031
+1,"dependent, no answers, cut",16 probes,0.01041,0.00990,6.704
+1,"dependent, no answers, cut",128 probes,0.01367,0.01357,10.081
+1,"dependent, no answers, cut","2 probes, searched again",0.01352,0.01291,29.575
+1,"dependent, no answers, cut",a path tried,0.00819,0.00772,4.772
+1,"dependent, no answers, cut",CA29Q's client,0.00887,0.00875,4.686
+1,"dependent, no answers, cut",ordinary,0.01028,0.00992,28.123
+1,"dependent, 62 answers, cut",at once,0.07833,0.07799,235.062
+1,"dependent, 62 answers, cut",1 probe,0.07839,0.07802,235.284
+1,"dependent, 62 answers, cut",2 probes,0.08025,0.07998,235.424
+1,"dependent, 62 answers, cut",16 probes,0.08480,0.08444,237.098
+1,"dependent, 62 answers, cut",128 probes,0.08561,0.08549,240.435
+1,"dependent, 62 answers, cut","2 probes, searched again",0.11545,0.11503,329.611
+1,"dependent, 62 answers, cut",a path tried,0.08456,0.08425,235.165
+1,"dependent, 62 answers, cut",CA29Q's client,0.07924,0.07910,235.014
+1,"dependent, 62 answers, cut",ordinary,0.03393,0.03333,95.346
+1,"both-after, ends",at once,0.00526,0.00509,0.986
+1,"both-after, ends",1 probe,0.00521,0.00475,1.181
+1,"both-after, ends",2 probes,0.00530,0.00491,1.366
+1,"both-after, ends",16 probes,0.00517,0.00489,1.412
+1,"both-after, ends",128 probes,0.00579,0.00541,1.684
+1,"both-after, ends","2 probes, searched again",0.00527,0.00479,1.246
+1,"both-after, ends",a path tried,0.00458,0.00430,0.992
+1,"both-after, ends",CA29Q's client,0.00531,0.00460,1.186
+1,"both-after, ends",ordinary,0.00403,0.00370,0.169
+1,"both-after, cut",at once,0.00451,0.00407,0.963
+1,"both-after, cut",1 probe,0.00445,0.00423,1.157
+1,"both-after, cut",2 probes,0.00519,0.00480,1.342
+1,"both-after, cut",16 probes,0.00473,0.00466,1.388
+1,"both-after, cut",128 probes,0.00530,0.00479,1.661
+1,"both-after, cut","2 probes, searched again",0.00498,0.00443,1.230
+1,"both-after, cut",a path tried,0.00461,0.00395,0.968
+1,"both-after, cut",CA29Q's client,0.00471,0.00428,1.159
+1,"both-after, cut",ordinary,0.00406,0.00388,0.156
+2,"both-after, cut",ordinary,0.00352,0.00342,0.156
+2,"both-after, cut",CA29Q's client,0.00469,0.00400,1.159
+2,"both-after, cut",a path tried,0.00471,0.00412,0.968
+2,"both-after, cut","2 probes, searched again",0.00464,0.00447,1.230
+2,"both-after, cut",128 probes,0.00533,0.00473,1.661
+2,"both-after, cut",16 probes,0.00523,0.00473,1.388
+2,"both-after, cut",2 probes,0.00572,0.00538,1.342
+2,"both-after, cut",1 probe,0.00475,0.00442,1.157
+2,"both-after, cut",at once,0.00438,0.00399,0.963
+2,"both-after, ends",ordinary,0.00409,0.00358,0.169
+2,"both-after, ends",CA29Q's client,0.00450,0.00436,1.186
+2,"both-after, ends",a path tried,0.00445,0.00421,0.992
+2,"both-after, ends","2 probes, searched again",0.00509,0.00469,1.246
+2,"both-after, ends",128 probes,0.00528,0.00496,1.684
+2,"both-after, ends",16 probes,0.00538,0.00473,1.412
+2,"both-after, ends",2 probes,0.00529,0.00490,1.366
+2,"both-after, ends",1 probe,0.00501,0.00456,1.181
+2,"both-after, ends",at once,0.00464,0.00431,0.986
+2,"dependent, 62 answers, cut",ordinary,0.03452,0.03384,95.346
+2,"dependent, 62 answers, cut",CA29Q's client,0.07745,0.07705,235.014
+2,"dependent, 62 answers, cut",a path tried,0.08065,0.08026,235.165
+2,"dependent, 62 answers, cut","2 probes, searched again",0.10844,0.10829,329.611
+2,"dependent, 62 answers, cut",128 probes,0.08464,0.08415,240.435
+2,"dependent, 62 answers, cut",16 probes,0.07839,0.07806,237.098
+2,"dependent, 62 answers, cut",2 probes,0.08053,0.08031,235.424
+2,"dependent, 62 answers, cut",1 probe,0.07984,0.07935,235.284
+2,"dependent, 62 answers, cut",at once,0.07799,0.07741,235.062
+2,"dependent, no answers, cut",ordinary,0.01503,0.01467,28.123
+2,"dependent, no answers, cut",CA29Q's client,0.00877,0.00821,4.686
+2,"dependent, no answers, cut",a path tried,0.00932,0.00886,4.772
+2,"dependent, no answers, cut","2 probes, searched again",0.01329,0.01295,29.575
+2,"dependent, no answers, cut",128 probes,0.01467,0.01414,10.081
+2,"dependent, no answers, cut",16 probes,0.00921,0.00889,6.704
+2,"dependent, no answers, cut",2 probes,0.00853,0.00813,5.031
+2,"dependent, no answers, cut",1 probe,0.00800,0.00763,4.891
+2,"dependent, no answers, cut",at once,0.00836,0.00807,4.669
+2,"dependent, no answers, ends",ordinary,0.03611,0.03593,101.238
+2,"dependent, no answers, ends",CA29Q's client,0.02118,0.02100,16.417
+2,"dependent, no answers, ends",a path tried,0.02191,0.02167,16.502
+2,"dependent, no answers, ends","2 probes, searched again",0.03786,0.03776,102.691
+2,"dependent, no answers, ends",128 probes,0.02655,0.02648,21.811
+2,"dependent, no answers, ends",16 probes,0.02260,0.02232,18.435
+2,"dependent, no answers, ends",2 probes,0.02053,0.02018,16.761
+2,"dependent, no answers, ends",1 probe,0.02112,0.02087,16.621
+2,"dependent, no answers, ends",at once,0.01978,0.01939,16.399
+2,"dependent, up to 2, no path, cut",ordinary,0.03039,0.02984,42.354
+2,"dependent, up to 2, no path, cut",CA29Q's client,0.02313,0.02294,6.709
+2,"dependent, up to 2, no path, cut",a path tried,0.02296,0.02275,6.580
+2,"dependent, up to 2, no path, cut","2 probes, searched again",0.03338,0.03316,45.072
+2,"dependent, up to 2, no path, cut",128 probes,0.07076,0.07058,14.984
+2,"dependent, up to 2, no path, cut",16 probes,0.02806,0.02745,8.304
+2,"dependent, up to 2, no path, cut",2 probes,0.02690,0.02629,7.762
+2,"dependent, up to 2, no path, cut",1 probe,0.02672,0.02623,7.627
+2,"dependent, up to 2, no path, cut",at once,0.02366,0.02309,6.531
+2,"dependent, long, cut",ordinary,0.35377,0.35401,314.523
+2,"dependent, long, cut",CA29Q's client,0.32951,0.32941,25.239
+2,"dependent, long, cut",a path tried,0.32756,0.32768,24.212
+2,"dependent, long, cut","2 probes, searched again",0.04008,0.03987,14.522
+2,"dependent, long, cut",128 probes,0.04008,0.03986,14.522
+2,"dependent, long, cut",16 probes,0.04030,0.04009,14.522
+2,"dependent, long, cut",2 probes,0.04077,0.04033,14.522
+2,"dependent, long, cut",1 probe,0.35706,0.35682,30.267
+2,"dependent, long, cut",at once,0.33154,0.33155,24.152
+2,"the same, a guide that misses",ordinary,0.47515,0.47550,93.792
+2,"the same, a guide that misses",CA29Q's client,0.63027,0.63053,585.817
+2,"the same, a guide that misses",a path tried,0.66422,0.66487,627.167
+2,"the same, a guide that misses","2 probes, searched again",0.65193,0.65236,625.730
+2,"the same, a guide that misses",128 probes,0.64487,0.64524,625.730
+2,"the same, a guide that misses",16 probes,0.65466,0.65425,625.730
+2,"the same, a guide that misses",2 probes,0.65314,0.65229,625.730
+2,"the same, a guide that misses",1 probe,0.65843,0.65861,627.250
+2,"the same, a guide that misses",at once,0.65829,0.65864,627.166
+2,"computed, up to 120, cut",ordinary,0.02906,0.02876,62.762
+2,"computed, up to 120, cut",CA29Q's client,0.18550,0.18548,554.815
+2,"computed, up to 120, cut",a path tried,0.19974,0.19942,596.134
+2,"computed, up to 120, cut","2 probes, searched again",0.20260,0.20227,594.657
+2,"computed, up to 120, cut",128 probes,0.20211,0.20203,594.658
+2,"computed, up to 120, cut",16 probes,0.20018,0.20017,594.657
+2,"computed, up to 120, cut",2 probes,0.20157,0.20121,594.657
+2,"computed, up to 120, cut",1 probe,0.19830,0.19810,594.657
+2,"computed, up to 120, cut",at once,0.21304,0.21326,596.164
+2,startup,,0.00401,0.00371,0.077
+3,startup,,0.00396,0.00358,0.077
+3,"computed, up to 120, cut",at once,0.21487,0.21502,596.164
+3,"computed, up to 120, cut",1 probe,0.19913,0.19936,594.657
+3,"computed, up to 120, cut",2 probes,0.19983,0.19959,594.657
+3,"computed, up to 120, cut",16 probes,0.19880,0.19878,594.657
+3,"computed, up to 120, cut",128 probes,0.20141,0.20167,594.658
+3,"computed, up to 120, cut","2 probes, searched again",0.20756,0.20715,594.657
+3,"computed, up to 120, cut",a path tried,0.19850,0.19852,596.134
+3,"computed, up to 120, cut",CA29Q's client,0.17825,0.17775,554.815
+3,"computed, up to 120, cut",ordinary,0.02877,0.02839,62.762
+3,"the same, a guide that misses",at once,0.65617,0.65652,627.166
+3,"the same, a guide that misses",1 probe,0.65828,0.65913,627.250
+3,"the same, a guide that misses",2 probes,0.64400,0.64449,625.730
+3,"the same, a guide that misses",16 probes,0.64854,0.64859,625.730
+3,"the same, a guide that misses",128 probes,0.64638,0.64721,625.730
+3,"the same, a guide that misses","2 probes, searched again",0.67584,0.67642,625.730
+3,"the same, a guide that misses",a path tried,0.65424,0.65445,627.167
+3,"the same, a guide that misses",CA29Q's client,0.62786,0.62841,585.817
+3,"the same, a guide that misses",ordinary,0.52886,0.52241,93.792
+3,"dependent, long, cut",at once,0.32838,0.32845,24.152
+3,"dependent, long, cut",1 probe,0.35737,0.35714,30.267
+3,"dependent, long, cut",2 probes,0.03988,0.03955,14.522
+3,"dependent, long, cut",16 probes,0.03882,0.03857,14.522
+3,"dependent, long, cut",128 probes,0.03994,0.03961,14.522
+3,"dependent, long, cut","2 probes, searched again",0.04003,0.03940,14.522
+3,"dependent, long, cut",a path tried,0.32926,0.32934,24.212
+3,"dependent, long, cut",CA29Q's client,0.33002,0.33030,25.239
+3,"dependent, long, cut",ordinary,0.35381,0.35388,314.523
+3,"dependent, up to 2, no path, cut",at once,0.02282,0.02214,6.531
+3,"dependent, up to 2, no path, cut",1 probe,0.02513,0.02450,7.627
+3,"dependent, up to 2, no path, cut",2 probes,0.02643,0.02609,7.762
+3,"dependent, up to 2, no path, cut",16 probes,0.02841,0.02798,8.304
+3,"dependent, up to 2, no path, cut",128 probes,0.06863,0.06831,14.984
+3,"dependent, up to 2, no path, cut","2 probes, searched again",0.03992,0.03957,45.072
+3,"dependent, up to 2, no path, cut",a path tried,0.02313,0.02290,6.580
+3,"dependent, up to 2, no path, cut",CA29Q's client,0.02374,0.02320,6.709
+3,"dependent, up to 2, no path, cut",ordinary,0.03027,0.03010,42.354
+3,"dependent, no answers, ends",at once,0.02085,0.02044,16.399
+3,"dependent, no answers, ends",1 probe,0.02893,0.02834,16.621
+3,"dependent, no answers, ends",2 probes,0.02121,0.02104,16.761
+3,"dependent, no answers, ends",16 probes,0.02206,0.02143,18.435
+3,"dependent, no answers, ends",128 probes,0.02506,0.02456,21.811
+3,"dependent, no answers, ends","2 probes, searched again",0.05227,0.05155,102.691
+3,"dependent, no answers, ends",a path tried,0.02067,0.02007,16.502
+3,"dependent, no answers, ends",CA29Q's client,0.02663,0.02642,16.417
+3,"dependent, no answers, ends",ordinary,0.03812,0.03761,101.238
+3,"dependent, no answers, cut",at once,0.00838,0.00819,4.669
+3,"dependent, no answers, cut",1 probe,0.00881,0.00856,4.891
+3,"dependent, no answers, cut",2 probes,0.00888,0.00846,5.031
+3,"dependent, no answers, cut",16 probes,0.01026,0.00963,6.704
+3,"dependent, no answers, cut",128 probes,0.01660,0.01639,10.081
+3,"dependent, no answers, cut","2 probes, searched again",0.01373,0.01323,29.575
+3,"dependent, no answers, cut",a path tried,0.00865,0.00812,4.772
+3,"dependent, no answers, cut",CA29Q's client,0.00957,0.00896,4.686
+3,"dependent, no answers, cut",ordinary,0.01095,0.01084,28.123
+3,"dependent, 62 answers, cut",at once,0.07984,0.07968,235.062
+3,"dependent, 62 answers, cut",1 probe,0.08328,0.08278,235.284
+3,"dependent, 62 answers, cut",2 probes,0.08059,0.08003,235.424
+3,"dependent, 62 answers, cut",16 probes,0.07925,0.07918,237.098
+3,"dependent, 62 answers, cut",128 probes,0.08661,0.08609,240.435
+3,"dependent, 62 answers, cut","2 probes, searched again",0.10747,0.10730,329.611
+3,"dependent, 62 answers, cut",a path tried,0.08108,0.08083,235.165
+3,"dependent, 62 answers, cut",CA29Q's client,0.07841,0.07812,235.014
+3,"dependent, 62 answers, cut",ordinary,0.03427,0.03410,95.346
+3,"both-after, ends",at once,0.00521,0.00481,0.986
+3,"both-after, ends",1 probe,0.00717,0.00703,1.181
+3,"both-after, ends",2 probes,0.00551,0.00506,1.366
+3,"both-after, ends",16 probes,0.00552,0.00485,1.412
+3,"both-after, ends",128 probes,0.00546,0.00515,1.684
+3,"both-after, ends","2 probes, searched again",0.00602,0.00551,1.246
+3,"both-after, ends",a path tried,0.00536,0.00490,0.992
+3,"both-after, ends",CA29Q's client,0.00665,0.00601,1.186
+3,"both-after, ends",ordinary,0.00424,0.00376,0.169
+3,"both-after, cut",at once,0.00480,0.00428,0.963
+3,"both-after, cut",1 probe,0.00596,0.00578,1.157
+3,"both-after, cut",2 probes,0.00544,0.00492,1.342
+3,"both-after, cut",16 probes,0.00507,0.00483,1.388
+3,"both-after, cut",128 probes,0.00536,0.00486,1.661
+3,"both-after, cut","2 probes, searched again",0.00530,0.00491,1.230
+3,"both-after, cut",a path tried,0.00455,0.00428,0.968
+3,"both-after, cut",CA29Q's client,0.00537,0.00482,1.159
+3,"both-after, cut",ordinary,0.00468,0.00411,0.156
+4,"both-after, cut",ordinary,0.00429,0.00413,0.156
+4,"both-after, cut",CA29Q's client,0.00453,0.00432,1.159
+4,"both-after, cut",a path tried,0.00464,0.00451,0.968
+4,"both-after, cut","2 probes, searched again",0.00483,0.00443,1.230
+4,"both-after, cut",128 probes,0.00508,0.00485,1.661
+4,"both-after, cut",16 probes,0.00535,0.00455,1.388
+4,"both-after, cut",2 probes,0.00511,0.00454,1.342
+4,"both-after, cut",1 probe,0.00523,0.00435,1.157
+4,"both-after, cut",at once,0.00450,0.00422,0.963
+4,"both-after, ends",ordinary,0.00401,0.00378,0.169
+4,"both-after, ends",CA29Q's client,0.00507,0.00438,1.186
+4,"both-after, ends",a path tried,0.00456,0.00431,0.992
+4,"both-after, ends","2 probes, searched again",0.00466,0.00457,1.246
+4,"both-after, ends",128 probes,0.00504,0.00485,1.684
+4,"both-after, ends",16 probes,0.00498,0.00488,1.412
+4,"both-after, ends",2 probes,0.00620,0.00547,1.366
+4,"both-after, ends",1 probe,0.00468,0.00456,1.181
+4,"both-after, ends",at once,0.00451,0.00428,0.986
+4,"dependent, 62 answers, cut",ordinary,0.03407,0.03360,95.346
+4,"dependent, 62 answers, cut",CA29Q's client,0.07960,0.07941,235.014
+4,"dependent, 62 answers, cut",a path tried,0.12003,0.11987,235.165
+4,"dependent, 62 answers, cut","2 probes, searched again",0.10857,0.10858,329.611
+4,"dependent, 62 answers, cut",128 probes,0.08422,0.08411,240.435
+4,"dependent, 62 answers, cut",16 probes,0.08182,0.08166,237.098
+4,"dependent, 62 answers, cut",2 probes,0.07939,0.07903,235.424
+4,"dependent, 62 answers, cut",1 probe,0.07973,0.07947,235.284
+4,"dependent, 62 answers, cut",at once,0.07900,0.07883,235.062
+4,"dependent, no answers, cut",ordinary,0.01122,0.01072,28.123
+4,"dependent, no answers, cut",CA29Q's client,0.00828,0.00788,4.686
+4,"dependent, no answers, cut",a path tried,0.00884,0.00826,4.772
+4,"dependent, no answers, cut","2 probes, searched again",0.01247,0.01232,29.575
+4,"dependent, no answers, cut",128 probes,0.01426,0.01385,10.081
+4,"dependent, no answers, cut",16 probes,0.00882,0.00873,6.704
+4,"dependent, no answers, cut",2 probes,0.00864,0.00833,5.031
+4,"dependent, no answers, cut",1 probe,0.00886,0.00876,4.891
+4,"dependent, no answers, cut",at once,0.00835,0.00782,4.669
+4,"dependent, no answers, ends",ordinary,0.03624,0.03603,101.238
+4,"dependent, no answers, ends",CA29Q's client,0.02009,0.01969,16.417
+4,"dependent, no answers, ends",a path tried,0.02016,0.01994,16.502
+4,"dependent, no answers, ends","2 probes, searched again",0.03685,0.03665,102.691
+4,"dependent, no answers, ends",128 probes,0.02638,0.02564,21.811
+4,"dependent, no answers, ends",16 probes,0.02192,0.02144,18.435
+4,"dependent, no answers, ends",2 probes,0.02024,0.02021,16.761
+4,"dependent, no answers, ends",1 probe,0.02170,0.02080,16.621
+4,"dependent, no answers, ends",at once,0.02103,0.02033,16.399
+4,"dependent, up to 2, no path, cut",ordinary,0.03012,0.02994,42.354
+4,"dependent, up to 2, no path, cut",CA29Q's client,0.02362,0.02320,6.709
+4,"dependent, up to 2, no path, cut",a path tried,0.02385,0.02368,6.580
+4,"dependent, up to 2, no path, cut","2 probes, searched again",0.03359,0.03276,45.072
+4,"dependent, up to 2, no path, cut",128 probes,0.06832,0.06788,14.984
+4,"dependent, up to 2, no path, cut",16 probes,0.02772,0.02762,8.304
+4,"dependent, up to 2, no path, cut",2 probes,0.02687,0.02634,7.762
+4,"dependent, up to 2, no path, cut",1 probe,0.02468,0.02439,7.627
+4,"dependent, up to 2, no path, cut",at once,0.02388,0.02364,6.531
+4,"dependent, long, cut",ordinary,0.35050,0.35034,314.523
+4,"dependent, long, cut",CA29Q's client,0.32742,0.32787,25.239
+4,"dependent, long, cut",a path tried,0.32929,0.32958,24.212
+4,"dependent, long, cut","2 probes, searched again",0.05348,0.05308,14.522
+4,"dependent, long, cut",128 probes,0.04039,0.04002,14.522
+4,"dependent, long, cut",16 probes,0.04107,0.04099,14.522
+4,"dependent, long, cut",2 probes,0.04000,0.03944,14.522
+4,"dependent, long, cut",1 probe,0.35280,0.35273,30.267
+4,"dependent, long, cut",at once,0.32817,0.32825,24.152
+4,"the same, a guide that misses",ordinary,0.48230,0.48241,93.792
+4,"the same, a guide that misses",CA29Q's client,0.62577,0.62572,585.817
+4,"the same, a guide that misses",a path tried,0.66055,0.66134,627.167
+4,"the same, a guide that misses","2 probes, searched again",0.64598,0.64605,625.730
+4,"the same, a guide that misses",128 probes,0.64695,0.64770,625.730
+4,"the same, a guide that misses",16 probes,0.64686,0.64730,625.730
+4,"the same, a guide that misses",2 probes,0.64510,0.64597,625.730
+4,"the same, a guide that misses",1 probe,0.66984,0.67049,627.250
+4,"the same, a guide that misses",at once,0.70085,0.70145,627.166
+4,"computed, up to 120, cut",ordinary,0.02903,0.02881,62.762
+4,"computed, up to 120, cut",CA29Q's client,0.17790,0.17802,554.815
+4,"computed, up to 120, cut",a path tried,0.20071,0.20026,596.134
+4,"computed, up to 120, cut","2 probes, searched again",0.20374,0.20371,594.657
+4,"computed, up to 120, cut",128 probes,0.20525,0.20510,594.658
+4,"computed, up to 120, cut",16 probes,0.19949,0.19954,594.657
+4,"computed, up to 120, cut",2 probes,0.20248,0.20241,594.657
+4,"computed, up to 120, cut",1 probe,0.20264,0.20249,594.657
+4,"computed, up to 120, cut",at once,0.21065,0.21055,596.164
+4,startup,,0.00389,0.00378,0.077
+5,startup,,0.00394,0.00357,0.077
+5,"computed, up to 120, cut",at once,0.22601,0.22552,596.164
+5,"computed, up to 120, cut",1 probe,0.20110,0.20069,594.657
+5,"computed, up to 120, cut",2 probes,0.20110,0.20109,594.657
+5,"computed, up to 120, cut",16 probes,0.20329,0.20299,594.657
+5,"computed, up to 120, cut",128 probes,0.20190,0.20178,594.658
+5,"computed, up to 120, cut","2 probes, searched again",0.20195,0.20172,594.657
+5,"computed, up to 120, cut",a path tried,0.19733,0.19751,596.134
+5,"computed, up to 120, cut",CA29Q's client,0.17863,0.17807,554.815
+5,"computed, up to 120, cut",ordinary,0.02883,0.02829,62.762
+5,"the same, a guide that misses",at once,0.66043,0.66096,627.166
+5,"the same, a guide that misses",1 probe,0.65976,0.66000,627.250
+5,"the same, a guide that misses",2 probes,0.64573,0.64638,625.730
+5,"the same, a guide that misses",16 probes,0.65514,0.65529,625.730
+5,"the same, a guide that misses",128 probes,0.64870,0.64884,625.730
+5,"the same, a guide that misses","2 probes, searched again",0.64709,0.64739,625.730
+5,"the same, a guide that misses",a path tried,0.67005,0.67057,627.167
+5,"the same, a guide that misses",CA29Q's client,0.62755,0.62790,585.817
+5,"the same, a guide that misses",ordinary,0.47828,0.47811,93.792
+5,"dependent, long, cut",at once,0.32811,0.32776,24.152
+5,"dependent, long, cut",1 probe,0.35596,0.35607,30.267
+5,"dependent, long, cut",2 probes,0.05379,0.05312,14.522
+5,"dependent, long, cut",16 probes,0.04014,0.03954,14.522
+5,"dependent, long, cut",128 probes,0.04209,0.04194,14.522
+5,"dependent, long, cut","2 probes, searched again",0.04267,0.04204,14.522
+5,"dependent, long, cut",a path tried,0.33271,0.33270,24.212
+5,"dependent, long, cut",CA29Q's client,0.32709,0.32695,25.239
+5,"dependent, long, cut",ordinary,0.35236,0.35244,314.523
+5,"dependent, up to 2, no path, cut",at once,0.02243,0.02226,6.531
+5,"dependent, up to 2, no path, cut",1 probe,0.02499,0.02442,7.627
+5,"dependent, up to 2, no path, cut",2 probes,0.02634,0.02564,7.762
+5,"dependent, up to 2, no path, cut",16 probes,0.02775,0.02734,8.304
+5,"dependent, up to 2, no path, cut",128 probes,0.06926,0.06901,14.984
+5,"dependent, up to 2, no path, cut","2 probes, searched again",0.03309,0.03269,45.072
+5,"dependent, up to 2, no path, cut",a path tried,0.02345,0.02288,6.580
+5,"dependent, up to 2, no path, cut",CA29Q's client,0.02399,0.02350,6.709
+5,"dependent, up to 2, no path, cut",ordinary,0.03197,0.03166,42.354
+5,"dependent, no answers, ends",at once,0.02154,0.02099,16.399
+5,"dependent, no answers, ends",1 probe,0.02105,0.02071,16.621
+5,"dependent, no answers, ends",2 probes,0.02921,0.02887,16.761
+5,"dependent, no answers, ends",16 probes,0.02411,0.02358,18.435
+5,"dependent, no answers, ends",128 probes,0.02629,0.02610,21.811
+5,"dependent, no answers, ends","2 probes, searched again",0.06767,0.06738,102.691
+5,"dependent, no answers, ends",a path tried,0.02849,0.02812,16.502
+5,"dependent, no answers, ends",CA29Q's client,0.02785,0.02758,16.417
+5,"dependent, no answers, ends",ordinary,0.05388,0.05314,101.238
+5,"dependent, no answers, cut",at once,0.00902,0.00855,4.669
+5,"dependent, no answers, cut",1 probe,0.00887,0.00835,4.891
+5,"dependent, no answers, cut",2 probes,0.00889,0.00856,5.031
+5,"dependent, no answers, cut",16 probes,0.01258,0.01231,6.704
+5,"dependent, no answers, cut",128 probes,0.01399,0.01377,10.081
+5,"dependent, no answers, cut","2 probes, searched again",0.01539,0.01519,29.575
+5,"dependent, no answers, cut",a path tried,0.00939,0.00895,4.772
+5,"dependent, no answers, cut",CA29Q's client,0.00888,0.00822,4.686
+5,"dependent, no answers, cut",ordinary,0.01105,0.01101,28.123
+5,"dependent, 62 answers, cut",at once,0.07952,0.07934,235.062
+5,"dependent, 62 answers, cut",1 probe,0.08155,0.08088,235.284
+5,"dependent, 62 answers, cut",2 probes,0.08025,0.07956,235.424
+5,"dependent, 62 answers, cut",16 probes,0.07942,0.07920,237.098
+5,"dependent, 62 answers, cut",128 probes,0.08470,0.08424,240.435
+5,"dependent, 62 answers, cut","2 probes, searched again",0.10891,0.10821,329.611
+5,"dependent, 62 answers, cut",a path tried,0.07984,0.07964,235.165
+5,"dependent, 62 answers, cut",CA29Q's client,0.07770,0.07743,235.014
+5,"dependent, 62 answers, cut",ordinary,0.03366,0.03306,95.346
+5,"both-after, ends",at once,0.00515,0.00449,0.986
+5,"both-after, ends",1 probe,0.00642,0.00624,1.181
+5,"both-after, ends",2 probes,0.00509,0.00468,1.366
+5,"both-after, ends",16 probes,0.00503,0.00481,1.412
+5,"both-after, ends",128 probes,0.00570,0.00510,1.684
+5,"both-after, ends","2 probes, searched again",0.00494,0.00466,1.246
+5,"both-after, ends",a path tried,0.00484,0.00424,0.992
+5,"both-after, ends",CA29Q's client,0.00483,0.00474,1.186
+5,"both-after, ends",ordinary,0.00391,0.00369,0.169
+5,"both-after, cut",at once,0.00450,0.00427,0.963
+5,"both-after, cut",1 probe,0.00460,0.00445,1.157
+5,"both-after, cut",2 probes,0.00487,0.00461,1.342
+5,"both-after, cut",16 probes,0.00499,0.00458,1.388
+5,"both-after, cut",128 probes,0.00502,0.00482,1.661
+5,"both-after, cut","2 probes, searched again",0.00465,0.00420,1.230
+5,"both-after, cut",a path tried,0.00441,0.00411,0.968
+5,"both-after, cut",CA29Q's client,0.00588,0.00573,1.159
+5,"both-after, cut",ordinary,0.00392,0.00358,0.156
+6,"both-after, cut",ordinary,0.00459,0.00413,0.156
+6,"both-after, cut",CA29Q's client,0.00439,0.00424,1.159
+6,"both-after, cut",a path tried,0.00454,0.00409,0.968
+6,"both-after, cut","2 probes, searched again",0.00448,0.00431,1.230
+6,"both-after, cut",128 probes,0.00510,0.00493,1.661
+6,"both-after, cut",16 probes,0.00510,0.00441,1.388
+6,"both-after, cut",2 probes,0.00506,0.00455,1.342
+6,"both-after, cut",1 probe,0.00445,0.00424,1.157
+6,"both-after, cut",at once,0.00444,0.00420,0.963
+6,"both-after, ends",ordinary,0.00383,0.00366,0.169
+6,"both-after, ends",CA29Q's client,0.00450,0.00427,1.186
+6,"both-after, ends",a path tried,0.00470,0.00436,0.992
+6,"both-after, ends","2 probes, searched again",0.00500,0.00457,1.246
+6,"both-after, ends",128 probes,0.00502,0.00471,1.684
+6,"both-after, ends",16 probes,0.00694,0.00628,1.412
+6,"both-after, ends",2 probes,0.00515,0.00471,1.366
+6,"both-after, ends",1 probe,0.00538,0.00479,1.181
+6,"both-after, ends",at once,0.00514,0.00461,0.986
+6,"dependent, 62 answers, cut",ordinary,0.03359,0.03357,95.346
+6,"dependent, 62 answers, cut",CA29Q's client,0.07797,0.07777,235.014
+6,"dependent, 62 answers, cut",a path tried,0.07864,0.07797,235.165
+6,"dependent, 62 answers, cut","2 probes, searched again",0.11127,0.11069,329.611
+6,"dependent, 62 answers, cut",128 probes,0.08476,0.08432,240.435
+6,"dependent, 62 answers, cut",16 probes,0.08009,0.07949,237.098
+6,"dependent, 62 answers, cut",2 probes,0.08079,0.08071,235.424
+6,"dependent, 62 answers, cut",1 probe,0.13266,0.13225,235.284
+6,"dependent, 62 answers, cut",at once,0.10711,0.10649,235.062
+6,"dependent, no answers, cut",ordinary,0.01168,0.01114,28.123
+6,"dependent, no answers, cut",CA29Q's client,0.00873,0.00848,4.686
+6,"dependent, no answers, cut",a path tried,0.00834,0.00800,4.772
+6,"dependent, no answers, cut","2 probes, searched again",0.01275,0.01250,29.575
+6,"dependent, no answers, cut",128 probes,0.01472,0.01465,10.081
+6,"dependent, no answers, cut",16 probes,0.00985,0.00916,6.704
+6,"dependent, no answers, cut",2 probes,0.00841,0.00788,5.031
+6,"dependent, no answers, cut",1 probe,0.00915,0.00858,4.891
+6,"dependent, no answers, cut",at once,0.00859,0.00792,4.669
+6,"dependent, no answers, ends",ordinary,0.03741,0.03697,101.238
+6,"dependent, no answers, ends",CA29Q's client,0.02087,0.02038,16.417
+6,"dependent, no answers, ends",a path tried,0.01940,0.01919,16.502
+6,"dependent, no answers, ends","2 probes, searched again",0.03760,0.03709,102.691
+6,"dependent, no answers, ends",128 probes,0.02568,0.02539,21.811
+6,"dependent, no answers, ends",16 probes,0.02136,0.02120,18.435
+6,"dependent, no answers, ends",2 probes,0.02170,0.02120,16.761
+6,"dependent, no answers, ends",1 probe,0.02084,0.02074,16.621
+6,"dependent, no answers, ends",at once,0.02013,0.01987,16.399
+6,"dependent, up to 2, no path, cut",ordinary,0.02898,0.02862,42.354
+6,"dependent, up to 2, no path, cut",CA29Q's client,0.02405,0.02377,6.709
+6,"dependent, up to 2, no path, cut",a path tried,0.02337,0.02287,6.580
+6,"dependent, up to 2, no path, cut","2 probes, searched again",0.03351,0.03283,45.072
+6,"dependent, up to 2, no path, cut",128 probes,0.09165,0.08626,14.984
+6,"dependent, up to 2, no path, cut",16 probes,0.03522,0.03511,8.304
+6,"dependent, up to 2, no path, cut",2 probes,0.02600,0.02562,7.762
+6,"dependent, up to 2, no path, cut",1 probe,0.02536,0.02486,7.627
+6,"dependent, up to 2, no path, cut",at once,0.02358,0.02322,6.531
+6,"dependent, long, cut",ordinary,0.35190,0.35248,314.523
+6,"dependent, long, cut",CA29Q's client,0.33228,0.33181,25.239
+6,"dependent, long, cut",a path tried,0.33096,0.33117,24.212
+6,"dependent, long, cut","2 probes, searched again",0.04011,0.03991,14.522
+6,"dependent, long, cut",128 probes,0.04038,0.04030,14.522
+6,"dependent, long, cut",16 probes,0.04118,0.04085,14.522
+6,"dependent, long, cut",2 probes,0.04212,0.04153,14.522
+6,"dependent, long, cut",1 probe,0.35792,0.35772,30.267
+6,"dependent, long, cut",at once,0.32834,0.32811,24.152
+6,"the same, a guide that misses",ordinary,0.56465,0.56512,93.792
+6,"the same, a guide that misses",CA29Q's client,0.62779,0.62807,585.817
+6,"the same, a guide that misses",a path tried,0.90522,0.90593,627.167
+6,"the same, a guide that misses","2 probes, searched again",0.64542,0.64640,625.730
+6,"the same, a guide that misses",128 probes,0.66027,0.66009,625.730
+6,"the same, a guide that misses",16 probes,0.87902,0.87943,625.730
+6,"the same, a guide that misses",2 probes,0.78539,0.78615,625.730
+6,"the same, a guide that misses",1 probe,0.66025,0.66034,627.250
+6,"the same, a guide that misses",at once,0.67322,0.67273,627.166
+6,"computed, up to 120, cut",ordinary,0.02909,0.02889,62.762
+6,"computed, up to 120, cut",CA29Q's client,0.18473,0.18456,554.815
+6,"computed, up to 120, cut",a path tried,0.20449,0.20444,596.134
+6,"computed, up to 120, cut","2 probes, searched again",0.31242,0.31226,594.657
+6,"computed, up to 120, cut",128 probes,0.20191,0.20171,594.658
+6,"computed, up to 120, cut",16 probes,0.20069,0.20086,594.657
+6,"computed, up to 120, cut",2 probes,0.20184,0.20133,594.657
+6,"computed, up to 120, cut",1 probe,0.20250,0.20239,594.657
+6,"computed, up to 120, cut",at once,0.21593,0.21527,596.164
+6,startup,,0.00406,0.00393,0.077
+7,startup,,0.00402,0.00381,0.077
+7,"computed, up to 120, cut",at once,0.21807,0.21696,596.164
+7,"computed, up to 120, cut",1 probe,0.20653,0.20629,594.657
+7,"computed, up to 120, cut",2 probes,0.20671,0.20635,594.657
+7,"computed, up to 120, cut",16 probes,0.21792,0.21204,594.657
+7,"computed, up to 120, cut",128 probes,0.20076,0.20092,594.658
+7,"computed, up to 120, cut","2 probes, searched again",0.21169,0.21126,594.657
+7,"computed, up to 120, cut",a path tried,0.29585,0.29601,596.134
+7,"computed, up to 120, cut",CA29Q's client,0.18749,0.18702,554.815
+7,"computed, up to 120, cut",ordinary,0.03693,0.03636,62.762
+7,"the same, a guide that misses",at once,0.67242,0.67273,627.166
+7,"the same, a guide that misses",1 probe,0.66427,0.66496,627.250
+7,"the same, a guide that misses",2 probes,0.66115,0.66068,625.730
+7,"the same, a guide that misses",16 probes,0.84266,0.84380,625.730
+7,"the same, a guide that misses",128 probes,0.67360,0.67325,625.730
+7,"the same, a guide that misses","2 probes, searched again",0.68978,0.68816,625.730
+7,"the same, a guide that misses",a path tried,0.65982,0.66039,627.167
+7,"the same, a guide that misses",CA29Q's client,0.63212,0.62980,585.817
+7,"the same, a guide that misses",ordinary,0.51228,0.51128,93.792
+7,"dependent, long, cut",at once,0.33392,0.33317,24.152
+7,"dependent, long, cut",1 probe,0.46578,0.46597,30.267
+7,"dependent, long, cut",2 probes,0.05598,0.05540,14.522
+7,"dependent, long, cut",16 probes,0.04647,0.04606,14.522
+7,"dependent, long, cut",128 probes,0.04363,0.04299,14.522
+7,"dependent, long, cut","2 probes, searched again",0.04134,0.04088,14.522
+7,"dependent, long, cut",a path tried,0.33167,0.33175,24.212
+7,"dependent, long, cut",CA29Q's client,0.32770,0.32793,25.239
+7,"dependent, long, cut",ordinary,0.41976,0.41970,314.523
+7,"dependent, up to 2, no path, cut",at once,0.02330,0.02296,6.531
+7,"dependent, up to 2, no path, cut",1 probe,0.02604,0.02598,7.627
+7,"dependent, up to 2, no path, cut",2 probes,0.03569,0.03538,7.762
+7,"dependent, up to 2, no path, cut",16 probes,0.02889,0.02859,8.304
+7,"dependent, up to 2, no path, cut",128 probes,0.07171,0.07111,14.984
+7,"dependent, up to 2, no path, cut","2 probes, searched again",0.04605,0.04589,45.072
+7,"dependent, up to 2, no path, cut",a path tried,0.02430,0.02365,6.580
+7,"dependent, up to 2, no path, cut",CA29Q's client,0.02569,0.02521,6.709
+7,"dependent, up to 2, no path, cut",ordinary,0.04497,0.04476,42.354
+7,"dependent, no answers, ends",at once,0.02048,0.02039,16.399
+7,"dependent, no answers, ends",1 probe,0.02821,0.02777,16.621
+7,"dependent, no answers, ends",2 probes,0.02785,0.02783,16.761
+7,"dependent, no answers, ends",16 probes,0.02671,0.02615,18.435
+7,"dependent, no answers, ends",128 probes,0.03384,0.03358,21.811
+7,"dependent, no answers, ends","2 probes, searched again",0.04236,0.04216,102.691
+7,"dependent, no answers, ends",a path tried,0.02725,0.02678,16.502
+7,"dependent, no answers, ends",CA29Q's client,0.02201,0.02166,16.417
+7,"dependent, no answers, ends",ordinary,0.03592,0.03582,101.238
+7,"dependent, no answers, cut",at once,0.00989,0.00937,4.669
+7,"dependent, no answers, cut",1 probe,0.00852,0.00816,4.891
+7,"dependent, no answers, cut",2 probes,0.00870,0.00843,5.031
+7,"dependent, no answers, cut",16 probes,0.01059,0.01017,6.704
+7,"dependent, no answers, cut",128 probes,0.01603,0.01567,10.081
+7,"dependent, no answers, cut","2 probes, searched again",0.01546,0.01487,29.575
+7,"dependent, no answers, cut",a path tried,0.00851,0.00808,4.772
+7,"dependent, no answers, cut",CA29Q's client,0.00910,0.00821,4.686
+7,"dependent, no answers, cut",ordinary,0.01106,0.01088,28.123
+7,"dependent, 62 answers, cut",at once,0.08235,0.08206,235.062
+7,"dependent, 62 answers, cut",1 probe,0.08294,0.08232,235.284
+7,"dependent, 62 answers, cut",2 probes,0.11927,0.11893,235.424
+7,"dependent, 62 answers, cut",16 probes,0.08264,0.08208,237.098
+7,"dependent, 62 answers, cut",128 probes,0.11036,0.11012,240.435
+7,"dependent, 62 answers, cut","2 probes, searched again",0.11059,0.10987,329.611
+7,"dependent, 62 answers, cut",a path tried,0.11586,0.11547,235.165
+7,"dependent, 62 answers, cut",CA29Q's client,0.08238,0.08228,235.014
+7,"dependent, 62 answers, cut",ordinary,0.04684,0.04679,95.346
+7,"both-after, ends",at once,0.00771,0.00726,0.986
+7,"both-after, ends",1 probe,0.00701,0.00656,1.181
+7,"both-after, ends",2 probes,0.00701,0.00670,1.366
+7,"both-after, ends",16 probes,0.00593,0.00556,1.412
+7,"both-after, ends",128 probes,0.00620,0.00596,1.684
+7,"both-after, ends","2 probes, searched again",0.00569,0.00531,1.246
+7,"both-after, ends",a path tried,0.00522,0.00461,0.992
+7,"both-after, ends",CA29Q's client,0.00528,0.00564,1.186
+7,"both-after, ends",ordinary,0.00479,0.00451,0.169
+7,"both-after, cut",at once,0.00698,0.00643,0.963
+7,"both-after, cut",1 probe,0.00532,0.00483,1.157
+7,"both-after, cut",2 probes,0.00525,0.00482,1.342
+7,"both-after, cut",16 probes,0.00642,0.00615,1.388
+7,"both-after, cut",128 probes,0.00525,0.00484,1.661
+7,"both-after, cut","2 probes, searched again",0.00517,0.00460,1.230
+7,"both-after, cut",a path tried,0.00518,0.00448,0.968
+7,"both-after, cut",CA29Q's client,0.00536,0.00518,1.159
+7,"both-after, cut",ordinary,0.00627,0.00559,0.156
