@@ -1,0 +1,92 @@
+compared, each history: what is told, by the families with a table and by CA31L's; after each command the total and every row of the table, with its identity,
+references and places; and CA31L's charge, and each session's family, entry and places.
+requests: 2135
+histories: 8540
+commands in them: 204960
+longer indexes kept: 7223
+  that other sessions get too, which had none: 1191
+  that other sessions get too, in place of the older one: 563
+  whose older one goes stale: 1786
+  while another session of the family keeps an index of its own: 247
+releases of the last reference: 2012
+growths that fail: 10803
+releases of another reference: 1993
+parts cleared of an entry that others keep: 974
+noticed: a table in which a new row has no reference for the siblings is another one in 1376 histories
+refused: 11 malformed requests
+8 keys, 16 paths, 2048 lookups. What one history enters. Table: how often a row, or the end of the rows, is met by an update (a longer index takes a
+row's place, one reference more, one less), and how often a member is met when those that a longer index serves are counted. Scan: how often a session, or the
+end of the sessions, is met by a search for an identity (`referred`). The search for a name, and giving the longer index to its members, are the same in both.
+history | way | rows met by updates | members met by counting | sessions met by searches | most charged | charged at the end
+1 slot: each opened for itself | table, replies only | 1 | 1 | 0 | - | -
+1 slot: each opened for itself | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+1 slot: each opened for itself | table, replies and charge | 1 | 1 | 0 | 8 | 0
+1 slot: each opened for itself | scan (CA31L), replies and charge | 0 | 0 | 2048 | 8 | 0
+32 slots: each opened for itself | table, replies only | 528 | 1024 | 0 | - | -
+32 slots: each opened for itself | scan (CA31L), replies only | 0 | 0 | 10416 | - | -
+32 slots: each opened for itself | table, replies and charge | 528 | 1024 | 0 | 256 | 0
+32 slots: each opened for itself | scan (CA31L), replies and charge | 0 | 0 | 1091760 | 256 | 0
+32 slots: cold forks | table, replies only | 42 | 192 | 0 | - | -
+32 slots: cold forks | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+32 slots: cold forks | table, replies and charge | 42 | 192 | 0 | 16 | 0
+32 slots: cold forks | scan (CA31L), replies and charge | 0 | 0 | 66032 | 16 | 0
+32 slots: hot forks | table, replies only | 73 | 161 | 0 | - | -
+32 slots: hot forks | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+32 slots: hot forks | table, replies and charge | 73 | 161 | 0 | 16 | 0
+32 slots: hot forks | scan (CA31L), replies and charge | 0 | 0 | 66560 | 16 | 0
+32 slots: hot forks that each clear all for themselves | table, replies only | 2143 | 1025 | 0 | - | -
+32 slots: hot forks that each clear all for themselves | scan (CA31L), replies only | 0 | 0 | 26784 | - | -
+32 slots: hot forks that each clear all for themselves | table, replies and charge | 2143 | 1025 | 0 | 256 | 0
+32 slots: hot forks that each clear all for themselves | scan (CA31L), replies and charge | 0 | 0 | 1126048 | 256 | 0
+32 slots: hot, 2,048 times a fork and its release | table, replies only | 4126 | 1 | 0 | - | -
+32 slots: hot, 2,048 times a fork and its release | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+32 slots: hot, 2,048 times a fork and its release | table, replies and charge | 4126 | 1 | 0 | 8 | 8
+32 slots: hot, 2,048 times a fork and its release | scan (CA31L), replies and charge | 0 | 0 | 129520 | 8 | 8
+256 slots: each opened for itself | table, replies only | 32896 | 65536 | 0 | - | -
+256 slots: each opened for itself | scan (CA31L), replies only | 0 | 0 | 5559680 | - | -
+256 slots: each opened for itself | table, replies and charge | 32896 | 65536 | 0 | 2048 | 0
+256 slots: each opened for itself | scan (CA31L), replies and charge | 0 | 0 | 72930688 | 2048 | 0
+256 slots: cold forks | table, replies only | 266 | 1536 | 0 | - | -
+256 slots: cold forks | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+256 slots: cold forks | table, replies and charge | 266 | 1536 | 0 | 16 | 0
+256 slots: cold forks | scan (CA31L), replies and charge | 0 | 0 | 556928 | 16 | 0
+256 slots: hot forks | table, replies only | 521 | 1281 | 0 | - | -
+256 slots: hot forks | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+256 slots: hot forks | table, replies and charge | 521 | 1281 | 0 | 16 | 0
+256 slots: hot forks | scan (CA31L), replies and charge | 0 | 0 | 589824 | 16 | 0
+256 slots: hot forks that each clear all for themselves | table, replies only | 131839 | 65537 | 0 | - | -
+256 slots: hot forks that each clear all for themselves | scan (CA31L), replies only | 0 | 0 | 13948160 | - | -
+256 slots: hot forks that each clear all for themselves | table, replies and charge | 131839 | 65537 | 0 | 2048 | 0
+256 slots: hot forks that each clear all for themselves | scan (CA31L), replies and charge | 0 | 0 | 89806080 | 2048 | 0
+256 slots: hot, 2,048 times a fork and its release | table, replies only | 4350 | 1 | 0 | - | -
+256 slots: hot, 2,048 times a fork and its release | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+256 slots: hot, 2,048 times a fork and its release | table, replies and charge | 4350 | 1 | 0 | 8 | 8
+256 slots: hot, 2,048 times a fork and its release | scan (CA31L), replies and charge | 0 | 0 | 1079168 | 8 | 8
+256 slots: families of 32, cold | table, replies only | 1372 | 12288 | 0 | - | -
+256 slots: families of 32, cold | scan (CA31L), replies only | 0 | 0 | 26880 | - | -
+256 slots: families of 32, cold | table, replies and charge | 1372 | 12288 | 0 | 128 | 0
+256 slots: families of 32, cold | scan (CA31L), replies and charge | 0 | 0 | 2612352 | 128 | 0
+1024 slots: each opened for itself | table, replies only | 524800 | 1048576 | 0 | - | -
+1024 slots: each opened for itself | scan (CA31L), replies only | 0 | 0 | 357389824 | - | -
+1024 slots: each opened for itself | table, replies and charge | 524800 | 1048576 | 0 | 8192 | 0
+1024 slots: each opened for itself | scan (CA31L), replies and charge | 0 | 0 | 1432180224 | 8192 | 0
+1024 slots: cold forks | table, replies only | 1034 | 6144 | 0 | - | -
+1024 slots: cold forks | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+1024 slots: cold forks | table, replies and charge | 1034 | 6144 | 0 | 16 | 0
+1024 slots: cold forks | scan (CA31L), replies and charge | 0 | 0 | 2620928 | 16 | 0
+1024 slots: hot forks | table, replies only | 2057 | 5121 | 0 | - | -
+1024 slots: hot forks | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+1024 slots: hot forks | table, replies and charge | 2057 | 5121 | 0 | 16 | 0
+1024 slots: hot forks | scan (CA31L), replies and charge | 0 | 0 | 3145728 | 16 | 0
+1024 slots: hot forks that each clear all for themselves | table, replies only | 2100223 | 1048577 | 0 | - | -
+1024 slots: hot forks that each clear all for themselves | scan (CA31L), replies only | 0 | 0 | 894260224 | - | -
+1024 slots: hot forks that each clear all for themselves | table, replies and charge | 2100223 | 1048577 | 0 | 8192 | 0
+1024 slots: hot forks that each clear all for themselves | scan (CA31L), replies and charge | 0 | 0 | 2507494400 | 8192 | 0
+1024 slots: hot, 2,048 times a fork and its release | table, replies only | 5118 | 1 | 0 | - | -
+1024 slots: hot, 2,048 times a fork and its release | scan (CA31L), replies only | 0 | 0 | 0 | - | -
+1024 slots: hot, 2,048 times a fork and its release | table, replies and charge | 5118 | 1 | 0 | 8 | 8
+1024 slots: hot, 2,048 times a fork and its release | scan (CA31L), replies and charge | 0 | 0 | 4716032 | 8 | 8
+1024 slots: families of 32, cold | table, replies only | 19696 | 196608 | 0 | - | -
+1024 slots: families of 32, cold | scan (CA31L), replies only | 0 | 0 | 1999872 | - | -
+1024 slots: families of 32, cold | table, replies and charge | 19696 | 196608 | 0 | 512 | 0
+1024 slots: families of 32, cold | scan (CA31L), replies and charge | 0 | 0 | 37602816 | 512 | 0

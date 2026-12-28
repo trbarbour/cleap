@@ -1,0 +1,10 @@
+# Step CA31S. ../gate.py explains the kinds.
+driver	ca31s/Main.agda	--cubical-compatible	CA31S.Program as a program; what ca31s/run.py compares, counts and times
+library	ca31s/ca31s.agda-lib	name: cleap-agda-ca31s; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31S/Agree.agda	--safe --cubical-compatible
+core-root	clients/CA31S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA31S/Counted.agda	--safe --cubical-compatible
+support-root	clients/CA31S/Program.agda	--safe --cubical-compatible	Text in and out, and the wrong table; safe and compatible, as the library asks
+refused	test/refused/CA31S/OldRowStays.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31S/SiblingUncounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31S/StaleRow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
