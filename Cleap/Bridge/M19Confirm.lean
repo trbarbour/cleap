@@ -2,6 +2,7 @@ import Cleap.Bridge.M14Find
 import Cleap.Bridge.M107Read
 import Cleap.Bridge.M128Verdict
 import Cleap.Bridge.M139Link
+import Cleap.Bridge.M166Rows
 import Cleap.Bridge.M19Cert
 import Cleap.Bridge.M48Read
 import Cleap.Bridge.NegTableGen
@@ -31,6 +32,8 @@ divides each coefficient, with the bound moved to the nearest integer inside. Fo
 guards. It needs the entry `guardsClash` in the table and can exclude every value. `.value D` also uses the equation of the requested value. It needs `valueClash` and is
 about that value only. A refusal names the first line that doesn't follow, also where a public number is large (step M107A).
 Where a number is itself a long computation, or the reason is some hundred generated lines deep, the reason can't be read, and no line is named. **Where the kernel stops at a limit, a reason is named only if the kernel proves it. Otherwise the command says that nothing is decided** (steps M128A, M139A). No finder of this command makes a derivation: they are always supplied.
+
+**The kernel's check** of a derivation works on rows without zeros (`M166Rows`, step M166A). It is proved equal to `confirm`, which the theorem states.
 
 **Registration.** The computation is a lemma of its own, which the kernel checks once (as `decide +kernel` does). The theorem goes through
 `addGenTheorem`, which is unchanged. `#logic_neg_show` and `#logic_neg_table` are unchanged too.
@@ -179,10 +182,12 @@ def readRefusal (e : Expr) : MetaM (Option M19Cert.Refusal) := do
 
 /-! ## The command -/
 
-/-- **The computation as a lemma**: `confirm … = true`, by the kernel. It is what `decide +kernel` makes, so `Meta` never evaluates it. The kernel's answer is kept as it is: a check that stopped at a limit isn't evidence that is wrong. -/
+/-- **The computation as a lemma**, by the kernel. It is what `decide +kernel` makes, so `Meta` never evaluates it. The kernel computes `confirmRows`, which leaves the zeros out of a derivation's rows (step M166A), and the proof of `.accepted` says `confirm … = true`, since the two are equal. The kernel's answer is kept as it is: a check that stopped at a limit isn't evidence that is wrong. -/
 def checked (r : Asked) (w : Expr) : MetaM (M128Verdict.Verdict Exception) := do
-  let stmt ← mkEq (← r.at_ ``M19Cert.confirm ``M19Cert.confirmAny w) (mkConst ``Bool.true)
-  M128Verdict.auxLemma stmt (← mkEqRefl (mkConst ``Bool.true))
+  let stmt ← mkEq (← r.at_ ``M166Rows.confirmRows ``M166Rows.confirmRowsAny w) (mkConst ``Bool.true)
+  match ← M128Verdict.auxLemma stmt (← mkEqRefl (mkConst ``Bool.true)) with
+  | .accepted ok => return .accepted (← mkAppM (if r.point?.isSome then ``M166Rows.confirm_of_rows else ``M166Rows.confirmAny_of_rows) #[ok])
+  | v => return v
 
 /-- Why the evidence is refused, where that can be read. It is read from an equal term with the public numbers written out, where there is one: `Meta` counts a unary number, and stops at some hundred.
 `.error`: the reading failed or stopped at a limit of its own, which says nothing about the evidence. An interruption is thrown on. -/

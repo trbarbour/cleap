@@ -9,7 +9,7 @@ doc/TASK-LEAN-AFTER-1201.md M159; doc/reports/REPORT-M159.md. Step M150 checks d
 * **The evidence is written as before, and the theorem is the same one**: `confirmPacked` and `confirmPackedAny` are `confirm` and `confirmAny` (`confirmPacked_eq`, `confirmPackedAny_eq`). So the kernel computes the packed check, and the
   theorem that the user gets states today's.
 * **Only the check differs.** A refusal and its reason come from today's functions, and so do the words.
-* `#m159_confirm`: the command. `#m159_picked`: the same with a rule that keeps today's check for dense evidence (`packs`). `#logic_neg_confirm` and every other command are unchanged.
+* `#m159_confirm`: the command. `#m159_picked`: the same with a rule that keeps today's check for dense evidence (`packs`). Every public command is unchanged by this step. Since step M166A `#logic_neg_confirm` has a faster check of its own, and `plainCheck` is the one that it had.
 -/
 
 namespace Cleap.Bridge.M159Confirm
@@ -68,6 +68,11 @@ open Cleap.Meta.Messages (Report)
 /-- How the evidence is checked. The proof of `.accepted` always says that today's check accepts. -/
 abbrev Check := Asked → Expr → MetaM (Verdict Exception)
 
+/-- By `confirm` itself, on rows with all their zeros. It is the check that `#logic_neg_confirm` had when this step compared it, until step M166A. -/
+def plainCheck : Check := fun r w => do
+  let stmt ← mkEq (← r.at_ ``M19Cert.confirm ``M19Cert.confirmAny w) (mkConst ``Bool.true)
+  M128Verdict.auxLemma stmt (← mkEqRefl (mkConst ``Bool.true))
+
 /-- By the packed check. -/
 def packedCheck : Check := fun r w => do
   let stmt ← mkEq (← r.at_ ``confirmPacked ``confirmPackedAny w) (mkConst ``Bool.true)
@@ -99,7 +104,7 @@ def written : Expr → Nat × Nat
 def packs (w : Expr) : Bool := let (all, noughts) := written w; 0 < all && all ≤ 2 * noughts
 
 /-- By the check that the rule chooses. -/
-def pickedCheck : Check := fun r w => if packs w then packedCheck r w else M19Confirm.checked r w
+def pickedCheck : Check := fun r w => if packs w then packedCheck r w else plainCheck r w
 
 /-- The parts of the command, in their order. -/
 inductive Part where
@@ -176,5 +181,14 @@ syntax (name := m159Picked) "#m159_picked " term:max (&" by " term:max)? " as " 
 @[command_elab m159Picked]
 def elabM159Picked : Command.CommandElab := fun stx =>
   atomically (runWith pickedCmd pickedCheck ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId)
+
+def beforeCmd : Name := .mkSimple "#m159_before"
+
+/-- `#m159_before ans [by w] as name`: `#logic_neg_confirm` with the check that it had until step M166A, for comparison. -/
+syntax (name := m159Before) "#m159_before " term:max (&" by " term:max)? " as " ident : command
+
+@[command_elab m159Before]
+def elabM159Before : Command.CommandElab := fun stx =>
+  atomically (runWith beforeCmd plainCheck ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId)
 
 end Cleap.Bridge.M159Confirm

@@ -1,0 +1,2 @@
+# Step M166A: the check on rows without zeros, now used by `#logic_neg_confirm`, is `confirm`.
+Cleap/Bridge/M166Rows.lean

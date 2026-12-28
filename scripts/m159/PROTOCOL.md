@@ -40,3 +40,5 @@ The limits are off, so that slow requests can be compared. Then once with Lean's
 **What is run again.** The first and the held-out set, both in full. The held-out set is no longer unseen for `picked`, so there is a third set, `made.py again`, never run before this was written: bakeries of 20, 50, 63 and 77 days, 4 and 9 exams, 16 dense ones over 10 to 72 unknowns, 3 that fill up. Thresholds and expectations are the same, for all three sets. The short ones stand from the first run, if `Runs.lean` (mode `seen`) finds none that Lean cut into parts: for those the count is the same program as before.
 After the second run one part was added: a wrong line 0, five times, on the five long requests where the single runs with it had looked slower (`early.tsv`).
 The times of the first run are kept in `first-run-1.tsv` and `held-run-1.tsv`, the last without the request during which it was stopped.
+
+**Since step M166A** the command that is called `today` here is `#m159_before`, because `#logic_neg_confirm` has the check of step M166. The recorded runs used `#logic_neg_confirm` as it was then.
