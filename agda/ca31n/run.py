@@ -211,9 +211,11 @@ FAULTS: Final = (
 
 def faults(directory: Path) -> None:
     right = directory / "right"
-    print(f"nothing is changed: {len(wrong(build(right)))} sequences differ", flush=True)
+    if found := wrong(build(right)):
+        fail(f"nothing is changed, and {len(found)} sequences differ, first {found[0]}")
+    print("nothing is changed: 0 sequences differ", flush=True)
 
-    def one(k: int) -> str:
+    def one(k: int) -> tuple[bool, str]:
         name, module, changes = FAULTS[k]
         root = shutil.copytree(right, directory / str(k))
         source = root / "clients" / "CA31N" / f"{module}.agda"
@@ -227,10 +229,14 @@ def faults(directory: Path) -> None:
             program = root / "clients" / "CA31N" / "Program.agda"
             program.write_text(program.read_text().replace("--safe ", ""))
         found = wrong(build(root))
-        return f"{name}: {len(found)} sequences differ" + (f", first {found[0]}" if found else ", NOT SEEN")
+        return bool(found), f"{name}: {len(found)} sequences differ" + (f", first {found[0]}" if found else ", NOT SEEN")
     with ThreadPoolExecutor(3) as pool:
-        for line in pool.map(one, range(len(FAULTS))):
+        seen = []
+        for noticed, line in pool.map(one, range(len(FAULTS))):
             print(line, flush=True)
+            seen.append(noticed)
+    if not all(seen):
+        fail(f"{seen.count(False)} wrong programs aren't noticed")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
