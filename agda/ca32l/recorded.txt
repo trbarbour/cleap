@@ -1,0 +1,70 @@
+compared, each history: what is told; after each act the charge, and each session's family, entry and places; and what is told if each session that
+asks clears for itself as in CA31L, with room for everything.
+requests: 2135
+clears without an index: 19911
+clears while the family has several indexes: 707
+histories: 8540
+acts in them: 204960
+clears left, since another session keeps the index: 1578
+clears by several sessions that give places back: 1246
+clears left, since nothing would be given back: 3698
+clears by the only one that give places back: 1933
+noticed: a clear that takes an index also from sessions that weren't named makes another pool in 559 histories
+refused: 13 malformed requests
+64 keys, 16 paths. What one history enters. Choosing: how often a session, or the end of the sessions, is met when the keepers of an index are counted.
+Searches: how often one is met by a search for an identity, which the charge needs. Paths: how often a path is looked at for a key's bit.
+history | way | met by choosing | met by searches | paths looked at | most charged | charged at the end
+2 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies only | 0 | 4 | 4806 | - | -
+2 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies and charge | 0 | 6157 | 4806 | 128 | 128
+2 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies only | 4 | 0 | 1602 | - | -
+2 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies and charge | 4 | 4103 | 1602 | 64 | 64
+2 sessions: all ask for a clear, then 2,048 lookups | all named, replies only | 2 | 0 | 3204 | - | -
+2 sessions: all ask for a clear, then 2,048 lookups | all named, replies and charge | 2 | 4101 | 3204 | 64 | 64
+2 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies only | 0 | 2048 | 1602 | - | -
+2 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies and charge | 0 | 8195 | 1602 | 64 | 64
+2 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies only | 4096 | 0 | 1602 | - | -
+2 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies and charge | 4096 | 4099 | 1602 | 64 | 64
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies only | 0 | 2 | 3204 | - | -
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies and charge | 0 | 6154 | 3204 | 64 | 64
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies only | 2 | 2048 | 3282498 | - | -
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies and charge | 2 | 4103 | 3282498 | 64 | 64
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies only | 1 | 1 | 3204 | - | -
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies and charge | 1 | 6151 | 3204 | 64 | 64
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies only | 2 | 1 | 3204 | - | -
+2 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies and charge | 2 | 6152 | 3204 | 64 | 64
+32 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies only | 0 | 26784 | 52866 | - | -
+32 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies and charge | 0 | 1120592 | 52866 | 2048 | 2048
+32 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies only | 1024 | 0 | 1602 | - | -
+32 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies and charge | 1024 | 67088 | 1602 | 64 | 64
+32 sessions: all ask for a clear, then 2,048 lookups | all named, replies only | 32 | 0 | 3204 | - | -
+32 sessions: all ask for a clear, then 2,048 lookups | all named, replies and charge | 32 | 66096 | 3204 | 64 | 64
+32 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies only | 0 | 1010848 | 1602 | - | -
+32 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies and charge | 0 | 2087760 | 1602 | 64 | 64
+32 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies only | 65536 | 0 | 1602 | - | -
+32 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies and charge | 65536 | 66064 | 1602 | 64 | 64
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies only | 0 | 32 | 3204 | - | -
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies and charge | 0 | 7729 | 3204 | 64 | 64
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies only | 32 | 2048 | 3282498 | - | -
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies and charge | 32 | 5153 | 3282498 | 64 | 64
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies only | 1 | 1 | 3204 | - | -
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies and charge | 1 | 7171 | 3204 | 64 | 64
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies only | 32 | 1 | 3204 | - | -
+32 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies and charge | 32 | 7202 | 3204 | 64 | 64
+256 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies only | 0 | 13948160 | 411714 | - | -
+256 sessions: all ask for a clear, then 2,048 lookups | each for itself, replies and charge | 0 | 87009920 | 411714 | 16384 | 16384
+256 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies only | 65536 | 0 | 1602 | - | -
+256 sessions: all ask for a clear, then 2,048 lookups | thrifty, replies and charge | 65536 | 622720 | 1602 | 64 | 64
+256 sessions: all ask for a clear, then 2,048 lookups | all named, replies only | 256 | 0 | 3204 | - | -
+256 sessions: all ask for a clear, then 2,048 lookups | all named, replies and charge | 256 | 557440 | 3204 | 64 | 64
+256 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies only | 0 | 64083200 | 1602 | - | -
+256 sessions: 2,048 clears while a sibling keeps the index | each for itself, replies and charge | 0 | 128723584 | 1602 | 64 | 64
+256 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies only | 524288 | 0 | 1602 | - | -
+256 sessions: 2,048 clears while a sibling keeps the index | thrifty, replies and charge | 524288 | 557184 | 1602 | 64 | 64
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies only | 0 | 256 | 3204 | - | -
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | each for itself, replies and charge | 0 | 104833 | 3204 | 64 | 64
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies only | 256 | 2048 | 3282498 | - | -
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, replies and charge | 256 | 69889 | 3282498 | 64 | 64
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies only | 1 | 1 | 3204 | - | -
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | thrifty, after the releases, replies and charge | 1 | 71683 | 3204 | 64 | 64
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies only | 256 | 1 | 3204 | - | -
+256 sessions: a clear, the siblings go, and another family makes 2,048 lookups | all named, replies and charge | 256 | 71938 | 3204 | 64 | 64

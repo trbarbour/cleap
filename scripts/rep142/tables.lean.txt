@@ -1,0 +1,12 @@
+import Cleap.Tests.REP119Places
+import Cleap.Tests.REP94Four
+open Cleap.Tests Cleap.Trace.Obs.FieldsEnv.Absent
+def enc (w : List Nat) : String := w.foldl (fun s x => s ++ toString (x+1)) ""
+def out (n : String) (l : List (List Nat)) : IO Unit := IO.FS.writeFile n (" ".intercalate ((l.filter (!·.isEmpty)).map enc))
+#eval do
+  out "/tmp/s_early" (REP94.words [] REP94.early)
+  out "/tmp/s_late" (REP94.words [] REP94.late)
+  for (r, ps) in REP119.pieces do
+    out s!"/tmp/s_run{r.length}{r.headD 0}" (REP119.join [] ps)
+  for k in [0,1,2,3,4,5] do
+    out s!"/tmp/s_six{k}" (REP119.table ⟨[], k, []⟩)

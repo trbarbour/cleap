@@ -1,0 +1,125 @@
+== Every request once: 976 ==
+  hard     now   20: {'no': 14, 'yes': 6}; 1.4 s
+  hard     last  20: {'no': 14, 'yes': 6}; 1.4 s
+  lost     now    7: {'yes': 7}; 0.8 s
+  lost     last   7: {'yes': 7}; 0.8 s
+  retry    now    3: {'open by the table': 3}; 41.3 s
+  retry    last   3: {'open by the table': 3}; 42.5 s
+  control  now    1: {'no': 1}; 0.5 s
+  control  last   1: {'no': 1}; 0.3 s
+  value    now   12: {'both reasons': 1, 'no': 2, 'no by the table': 6, 'open by the table': 1, 'yes': 1, 'yes by the table': 1}; 59.3 s
+  value    last  12: {'no': 8, 'no by the table': 2, 'yes': 1, 'yes by the table': 1}; 4.5 s
+  total    now    6: {'no by the table': 6}; 4.0 s
+  total    last   6: {'no': 4, 'no by the table': 2}; 2.2 s
+  even     now    6: {'open by the table': 3, 'yes': 2, 'yes by the table': 1}; 1.2 s
+  even     last   6: {'open by the table': 3, 'yes': 2, 'yes by the table': 1}; 1.2 s
+  clients  now  333: {'error': 34, 'no': 165, 'no by the table': 23, 'open by the table': 11, 'yes': 85, 'yes by the table': 15}; 39.2 s
+  clients  last 333: {'error': 34, 'no': 165, 'no by the table': 23, 'open by the table': 11, 'yes': 85, 'yes by the table': 15}; 38.3 s
+  sample   now   78: {'both reasons': 7, 'no': 24, 'no by the table': 16, 'open by the table': 14, 'yes': 10, 'yes by the table': 7}; 405.0 s
+  sample   last  78: {'both reasons': 6, 'no': 33, 'no by the table': 9, 'open by the table': 13, 'yes': 10, 'yes by the table': 7}; 332.4 s
+  sums     now  432: {'no': 239, 'no by the table': 26, 'open by the table': 11, 'yes': 135, 'yes by the table': 21}; 90.0 s
+  sums     last 432: {'no': 239, 'no by the table': 26, 'open by the table': 11, 'yes': 135, 'yes by the table': 21}; 89.8 s
+  weeks    now   78: {'no': 24, 'yes': 54}; 31.9 s
+  weeks    last  78: {'no': 24, 'yes': 54}; 32.5 s
+  step M143A's 941, now: yes or no 864, directly 756
+  step M143A's 941, last: yes or no 866, directly 765
+  known answers, now: 119 right, 0 wrong, of 119
+  known answers, last: 119 right, 0 wrong, of 119
+  settled answers lost or turned round: []
+  direct answers in other words: []
+  both reasons -> no: 2: value|digits:22, 7; sample|digits:22
+  no by the table -> no: 15: value|twos:10^77, 7; value|twos:10^100, 7; value|digits:2, 7; value|digits:3, 7; total|10^77, 10; total|10^77, 11; total|10^100, 10; total|10^100, 11; sample|twos:10^77; sample|twos:10^100; sample|twos:10^153; sample|digits:2; sample|digits:3; sample|digits:21; sample|digits:23
+  open by the table -> no: 2: value|digits:14, 7; sample|digits:14
+  more than 10 thousand heartbeats more: []
+== Small limits: 102 ==
+    1000 now   17: {'both reasons': 17}
+    1000 last  17: {'both reasons': 15, 'no': 2}
+    2000 now   17: {'both reasons': 15, 'yes': 1, 'yes by the table': 1}
+    2000 last  17: {'both reasons': 10, 'no': 5, 'yes': 1, 'yes by the table': 1}
+    5000 now   17: {'both reasons': 9, 'no': 1, 'no by the table': 4, 'yes': 2, 'yes by the table': 1}
+    5000 last  17: {'both reasons': 6, 'no': 7, 'no by the table': 1, 'yes': 2, 'yes by the table': 1}
+   10000 now   17: {'both reasons': 9, 'no': 1, 'no by the table': 4, 'yes': 2, 'yes by the table': 1}
+   10000 last  17: {'both reasons': 6, 'no': 7, 'no by the table': 1, 'yes': 2, 'yes by the table': 1}
+   20000 now   17: {'both reasons': 7, 'no': 1, 'no by the table': 4, 'open by the table': 1, 'yes': 3, 'yes by the table': 1}
+   20000 last  17: {'both reasons': 4, 'no': 7, 'no by the table': 1, 'open by the table': 1, 'yes': 3, 'yes by the table': 1}
+   50000 now   17: {'both reasons': 7, 'no': 1, 'no by the table': 4, 'open by the table': 1, 'yes': 3, 'yes by the table': 1}
+   50000 last  17: {'both reasons': 4, 'no': 7, 'no by the table': 1, 'open by the table': 1, 'yes': 3, 'yes by the table': 1}
+  settled answers lost or turned round: []
+  direct answers in other words: []
+  both reasons -> no: 19: sample|twos:10^77 (1000); sample|twos:10^77 (2000); sample|twos:10^153 (1000); sample|twos:10^153 (2000); sample|digits:14 (5000); sample|digits:14 (10000); sample|digits:14 (20000); sample|digits:14 (50000); sample|digits:22 (2000); sample|digits:22 (5000); sample|digits:22 (10000); sample|digits:22 (20000); sample|digits:22 (50000); sample|digits:23 (2000); sample|digits:23 (5000); sample|digits:23 (10000); sample|digits:23 (20000); sample|digits:23 (50000); total|10^77, 10 (2000)
+  no by the table -> no: 12: sample|twos:10^77 (5000); sample|twos:10^77 (10000); sample|twos:10^77 (20000); sample|twos:10^77 (50000); sample|twos:10^153 (5000); sample|twos:10^153 (10000); sample|twos:10^153 (20000); sample|twos:10^153 (50000); total|10^77, 10 (5000); total|10^77, 10 (10000); total|10^77, 10 (20000); total|10^77, 10 (50000)
+== Quiet: 54 requests, medians of 5 ==
+  now: all medians together 429.1 s
+  again: all medians together 420.7 s
+  last: all medians together 314.5 s
+  more than 100 ms slower, again: sample|purse:1: 13448 -> 13665 ms, thousands of heartbeats 119266 -> 119266
+  more than 100 ms slower, again: sample|purse:2: 5507 -> 5686 ms, thousands of heartbeats 47138 -> 47138
+  more than 100 ms slower, again: sample|purse:9: 4491 -> 4679 ms, thousands of heartbeats 37765 -> 37765
+  more than 100 ms slower, again: sample|thick:1: 20088 -> 20193 ms, thousands of heartbeats 200000 -> 200000
+  more than 100 ms slower, again: sample|thick:7: 19543 -> 19806 ms, thousands of heartbeats 200000 -> 200000
+  more than 100 ms slower, again: sample|digits:14: 19237 -> 19479 ms, thousands of heartbeats 148713 -> 148713
+  more than 100 ms slower, again: sample|digits:22: 20027 -> 20217 ms, thousands of heartbeats 200000 -> 200000
+  more than 100 ms slower, last: sample|purse:2: 5507 -> 5657 ms, thousands of heartbeats 47138 -> 47138
+  more than 100 ms slower, last: sample|purse:3: 12141 -> 12251 ms, thousands of heartbeats 106766 -> 106766
+  more than 100 ms slower, last: sample|purse:9: 4491 -> 4613 ms, thousands of heartbeats 37765 -> 37766
+  more than 100 ms slower, last: sample|thick:1: 20088 -> 20430 ms, thousands of heartbeats 200000 -> 200000
+  more than 100 ms slower, last: sample|thick:7: 19543 -> 20218 ms, thousands of heartbeats 200000 -> 200000
+  more than 100 ms slower, last: sample|thick:8: 21436 -> 21988 ms, thousands of heartbeats 200000 -> 200000
+  more than 100 ms slower, last: sample|digits:4: 19471 -> 19921 ms, thousands of heartbeats 138007 -> 138007
+  more than 100 ms slower, last: sample|digits:6: 20006 -> 20315 ms, thousands of heartbeats 123626 -> 123626
+  more than 100 ms slower, last: sample|thick:n119: 23315 -> 23827 ms, thousands of heartbeats 200000 -> 200000
+  each: all ms now, again, last; thousands of heartbeats now, last; then for now and last: search, reading and check, table
+    lost|back:293: 112 112 112; 658 658; 0/45/0 0/46/0; yes -> yes
+    lost|back:1428: 120 120 120; 682 682; 0/43/0 0/43/0; yes -> yes
+    lost|front:187: 107 110 108; 634 634; 0/42/0 0/43/0; yes -> yes
+    lost|front:1480: 135 133 136; 769 769; 0/50/0 0/51/0; yes -> yes
+    lost|two: 60 60 60; 323 323; 0/26/0 0/26/0; yes -> yes
+    lost|back:84: 107 104 106; 615 615; 0/45/0 0/46/0; yes -> yes
+    lost|front:286: 105 107 108; 588 588; 0/40/0 0/39/0; yes -> yes
+    retry|front:527: 11721 11783 11770; 89341 89341; 0/0/11650 0/0/11716; open by the table -> open by the table
+    retry|mixed:236: 12776 12723 12674; 96158 96158; 0/0/12726 0/0/12625; open by the table -> open by the table
+    retry|back:718: 15061 14889 14948; 117871 117871; 0/0/14992 0/0/14894; open by the table -> open by the table
+    control|crowd: 290 275 275; 1131 1131; 0/160/0 0/150/0; no -> no
+    value|twos:10^77, 7: 993 976 64; 9639 247; 0/0/952 0/27/0; no by the table -> no
+    value|twos:10^100, 7: 952 990 62; 9670 247; 0/0/919 0/28/0; no by the table -> no
+    value|digits:2, 7: 204 198 93; 1475 374; 0/0/157 0/49/0; no by the table -> no
+    value|digits:3, 7: 159 157 58; 1152 245; 0/0/129 0/28/0; no by the table -> no
+    value|digits:14, 7: 26007 26006 132; 199882 551; 0/0/25927 0/68/0; open by the table -> no
+    value|digits:22, 7: 19700 19372 114; 200000 514; 0/0/19644 0/64/0; both reasons -> no
+    total|10^77, 10: 621 632 103; 6137 437; 0/0/560 0/42/0; no by the table -> no
+    total|10^77, 11: 608 636 103; 6149 436; 0/0/551 0/43/0; no by the table -> no
+    total|10^100, 10: 627 643 103; 6142 437; 0/0/569 0/43/0; no by the table -> no
+    total|10^100, 11: 619 627 102; 6170 437; 0/0/561 0/41/0; no by the table -> no
+    places|586 sidesBare (Request.any (sidesBare.input 3 2)): 1200 1178 1130; 9738 9738; 0/0/1183 0/0/1119; open by the table -> open by the table
+    sample|twos:10^77: 632 631 56; 6413 216; 0/0/603 0/24/0; no by the table -> no
+    sample|twos:10^100: 617 629 53; 6426 216; 0/0/588 0/24/0; no by the table -> no
+    sample|twos:10^153: 626 630 55; 6407 217; 0/0/597 0/24/0; no by the table -> no
+    sample|strip:907: 2935 2951 2940; 23561 23563; 0/0/2772 0/0/2756; open by the table -> open by the table
+    sample|strip:1009: 2932 2928 2888; 23695 23693; 0/0/2762 0/0/2715; open by the table -> open by the table
+    sample|strip:10007: 2975 2966 2872; 23801 23801; 0/0/2795 0/0/2642; open by the table -> open by the table
+    sample|purse:0: 390 400 395; 3047 3047; 0/81/0 0/84/0; yes -> yes
+    sample|purse:1: 13448 13665 13518; 119266 119266; 0/0/12777 0/0/12861; open by the table -> open by the table
+    sample|purse:2: 5507 5686 5657; 47138 47138; 0/0/5046 0/0/5180; open by the table -> open by the table
+    sample|purse:3: 12141 12165 12251; 106766 106766; 0/0/11473 0/0/11495; open by the table -> open by the table
+    sample|purse:4: 6424 6380 6299; 52433 52433; 0/0/5757 0/0/5694; open by the table -> open by the table
+    sample|purse:7: 3590 3479 3602; 28988 28988; 0/0/3325 0/0/3341; open by the table -> open by the table
+    sample|purse:9: 4491 4679 4613; 37765 37766; 0/0/4064 0/0/4196; open by the table -> open by the table
+    sample|thick:1: 20088 20193 20430; 200000 200000; 0/0/19225 0/0/19508; both reasons -> both reasons
+    sample|thick:2: 20725 20682 20540; 200000 200000; 0/0/20056 0/0/19952; both reasons -> both reasons
+    sample|thick:7: 19543 19806 20218; 200000 200000; 0/0/18646 0/0/19344; both reasons -> both reasons
+    sample|thick:8: 21436 21334 21988; 200000 200000; 0/0/20079 0/0/20121; both reasons -> both reasons
+    sample|thick:9: 1561 1649 1548; 13098 13098; 0/0/851 0/0/847; yes by the table -> yes by the table
+    sample|thick:10: 23855 22068 20739; 200000 200000; 0/0/22966 0/0/20012; both reasons -> both reasons
+    sample|digits:2: 187 189 88; 1468 344; 0/0/148 0/45/0; no by the table -> no
+    sample|digits:3: 152 162 58; 1131 215; 0/0/125 0/29/0; no by the table -> no
+    sample|digits:4: 19471 19434 19921; 138007 138007; 0/0/19401 0/0/19845; open by the table -> open by the table
+    sample|digits:6: 20006 18641 20315; 123626 123626; 0/0/19933 0/0/20225; open by the table -> open by the table
+    sample|digits:9: 34450 30585 29952; 216662 216662; 0/0/34391 0/0/29883; open by the table -> open by the table
+    sample|digits:11: 16077 15950 16165; 123826 123826; 0/0/16033 0/0/16112; open by the table -> open by the table
+    sample|digits:14: 19237 19479 135; 148713 514; 0/0/19180 0/71/0; open by the table -> no
+    sample|digits:17: 220 213 225; 1620 1620; 0/0/166 0/0/174; yes by the table -> yes by the table
+    sample|digits:21: 228 244 98; 1745 406; 0/0/181 0/53/0; no by the table -> no
+    sample|digits:22: 20027 20217 139; 200000 479; 0/0/19972 0/83/0; both reasons -> no
+    sample|digits:23: 19128 18830 111; 141991 469; 0/0/19070 0/59/0; no by the table -> no
+    sample|crowd:0: 381 355 364; 2479 2479; 0/185/0 0/177/0; yes -> yes
+    sample|thick:n119: 23315 21671 23827; 200000 200000; 0/0/20840 0/0/22027; both reasons -> both reasons
