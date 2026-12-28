@@ -6,7 +6,7 @@ import Cleap.Bridge.M7Client
 /-!
 # Cleap.Bridge.M157Tests: amounts from the derivations that the search finds (step M157)
 
-doc/TASK-LEAN-AFTER-1201.md M157; doc/reports/REPORT-M157.md. **No derivation here is written or changed by hand**, except where the name says so. `found` runs the search while this file is built, with 1,024 bits for every
+doc/TASK-LEAN-AFTER-1201.md M157; doc/reports/REPORT-M157.md. **No derivation here is written or changed by hand**, except where the name says so. `m157_found` runs the search while this file is built, with 1,024 bits for every
 sum, and stops the build if it finds anything else. Every other statement is computed by the kernel. Inputs are counted from the last one, as in `M148Tests`.
 -/
 
@@ -51,22 +51,23 @@ def derivation (t : Lean.Term) : TermElabM Derivation := do
   | .ok (.yes ..) => throwError "{t}: there is a result"
   | .error w => throwError "{t}: {w.text}"
 
-/-- `found e : D`: the build stops unless the search answers the request `e` with the derivation `D`, a program without effects. -/
-elab "found " e:term " : " d:ident : command => Command.liftTermElabM do
+/-- `m157_found e : D`: the build stops unless the search answers the request `e` with the derivation `D`, a program without effects. -/
+-- The word carries the step's name because a command's word is reserved in every file that imports this one.
+elab "m157_found " e:term " : " d:ident : command => Command.liftTermElabM do
   let D ← derivation e
   unless ← isDefEq (toExpr D) (← Term.elabTerm d (some (mkConst ``Derivation))) do throwError "the search finds {repr D}"
 
 end Found
 
-found short7.plan : desk7
-found short1.plan : desk1
-found (shifts.replyAny (Request.any (shifts.input 7 18)) ⟨0, defaultSchedule, 2⟩) : three
-found (shifts.replyAny (Request.any (shifts.input 9 20)) ⟨0, defaultSchedule, 2⟩) : plain
-found (M7Client.parity.replyAny (Request.any (M7Client.parity.input 0)) ⟨0, defaultSchedule, 2⟩) : halved
-found (start.replyAny (Request.any (start.input 9 2 6)) ⟨0, defaultSchedule, 2⟩) : closes
+m157_found short7.plan : desk7
+m157_found short1.plan : desk1
+m157_found (shifts.replyAny (Request.any (shifts.input 7 18)) ⟨0, defaultSchedule, 2⟩) : three
+m157_found (shifts.replyAny (Request.any (shifts.input 9 20)) ⟨0, defaultSchedule, 2⟩) : plain
+m157_found (M7Client.parity.replyAny (Request.any (M7Client.parity.input 0)) ⟨0, defaultSchedule, 2⟩) : halved
+m157_found (start.replyAny (Request.any (start.input 9 2 6)) ⟨0, defaultSchedule, 2⟩) : closes
 /-- error: the search finds { lines := [{ how := Cleap.Bridge.M23Round.Rule.sum -/
 #guard_msgs (substring := true) in
-found short7.plan : desk1
+m157_found short7.plan : desk1
 
 /-! ## The desk: 7 short and 1 short -/
 
