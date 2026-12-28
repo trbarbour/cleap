@@ -1,0 +1,5 @@
+clients/CA32C/Controls.agda
+clients/CA32C/Cost.agda
+clients/CA32C/Indexed.agda
+clients/CA32C/Look.agda
+clients/CA32C/Same.agda

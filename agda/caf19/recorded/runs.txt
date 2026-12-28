@@ -1,0 +1,7 @@
+42 runs with seven study jobs, 28 Dec 03:44 to 28 Dec 10:56 UTC, 2496 to 2649 files: 42 used
+by sort: 27 change, 5 landing, 10 main
+started again: 0; study jobs cancelled: 0, failed: 0, stopped at the limit: 0, of 294
+longest study job: 1,408 s; longest share of the roots: 1,306 s
+of like size, within 25 files of a middle: 20 at the most (2511 to 2561 files), of the 36 needed
+with none of 42 stopped, fewer than 6.9% of such runs are, with 95% certainty
+runs of the same window with six study jobs: 3
