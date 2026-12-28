@@ -14,7 +14,7 @@ it is enough.** Then the amount is the smallest one (`least_ok`).
 * `amount?`: **the one answer for an input**, from the search's own derivation and, if there is one, a plan: the smallest change, a lower bound, or that no number of this input does it. `amount_ok` says what each one means.
   In every other case there is no amount but the reason, a `Withheld`.
 
-No rule, table, command or message reads this module.
+`#logic_neg_find` uses only `put` (step M167A). No rule or table reads this module.
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)

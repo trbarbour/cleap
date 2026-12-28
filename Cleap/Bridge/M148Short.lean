@@ -15,7 +15,7 @@ rows**, so a sum of guards ends in a statement about the inputs, such as `3 · n
 * `carry`, `explain?`, `weighted?`: such a derivation from evidence of step M23 about today's numbers. Other inputs are assumed to be no better than today, only where that is needed. All is checked again, so nothing is
   claimed about `carry` itself.
 
-Inputs and private unknowns are counted from 0, the innermost first, so input 0 is the last public one. No rule, table, command or message reads this module.
+Inputs and private unknowns are counted from 0, the innermost first, so input 0 is the last public one. `#logic_neg_find` uses the rows and `Bound` for an input that the user names (step M167A). No rule or table reads this module.
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)
