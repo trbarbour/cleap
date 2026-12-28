@@ -16,7 +16,7 @@ doc/reports/REPORT-LU2.md, section 4; doc/trace/LU4.md. The command is in `Cleap
    nothing unchecked is shown.
 4. **The words**, and the reasons to ask the table (`Why`).
 
-`limits`, `direct` and `reply` are the command as step LU4 had it, without requested sums, with shorter sums in the search, and with one reason after two stops. **The studies M143 to M145 compare with them. The command has its own.**
+`limits`, `direct` and `reply` are the command as step LU4 had it, without requested sums, with shorter sums in the search, and with one reason after two stops. **The studies M143 to M145 compare with them. The command has its own** (`commandLimits`).
 -/
 
 namespace Cleap.Bridge.NegFind
@@ -220,8 +220,12 @@ inductive Found where
   | yes (y : List Nat)
   | stopped (why : End)
 
-/-- Step M92's limits, with step M113's 1,024 bits for the tables: step LU4's setting. The command's is `evenLimits`. -/
+/-- Step M92's limits, with step M113's 1,024 bits for the tables: step LU4's setting. The command's is `commandLimits`. -/
 def limits : M92Joint.Limits := { caps := { table := 1024 } }
+
+/-- **The command's limits**: `limits`, with 1,024 bits for the last sum of a derivation too. The sums of the rounds stay at 128, since longer ones can push out a fact that an answer needs (step M155).
+No answer is lost: `command_keeps` in `Cleap/Tests/M155Limits.lean`. -/
+def commandLimits : M92Joint.Limits := { limits with caps := { limits.caps with final := 1024 } }
 
 /-- **The search**, a program without effects. Rows that a sum takes 0 times are left out of the evidence. -/
 def search (n : Nat) (gs : List Con) (lim : M92Joint.Limits := limits) : Found := match (M113Look.run n gs lim).found with

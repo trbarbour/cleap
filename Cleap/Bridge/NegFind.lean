@@ -14,7 +14,7 @@ It says that the query has a result, with the private numbers, or that it has no
 used.** So it can answer where the table, as `#logic_neg_show` displays it, has no rule that applies.
 
 * **The request** is read in rows (`problem`). A requested value of a result that is a sum, a total for instance, has rows too (step M143).
-* **The search** is an untrusted program with limits of its own (`limits`). **Lean's kernel checks what the message says**, on the query's own term and input.
+* **The search** is an untrusted program with limits of its own (`commandLimits`). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **Otherwise the table is asked**, as `#logic_neg_show` does, and the message begins with the reason. If the table stops at one of Lean's limits, the message has both reasons (step M144).
 
 The fast way has a quarter of Lean's heartbeat limit, and the search has limits of its own. So what they can cost is bounded, and most of the limit is kept for the table.
@@ -86,7 +86,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   | some w => ended .check w
 
 /-- **The reply.** The fast way has one part in `part` of the heartbeat limit, and the rest is kept for the table. -/
-def respond (a : Asked) (lim : M92Joint.Limits := limits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
+def respond (a : Asked) (lim : M92Joint.Limits := commandLimits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
   after watch a (← withShare part (answer watch a lim).run)
 
 /-- `#logic_neg_find e`, for an answer `e`: whether the query has a result at the request's input, or whether the requested value is one. It has the recursion depth of
