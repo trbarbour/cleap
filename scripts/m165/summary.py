@@ -4,7 +4,7 @@
     summary.py --pack DIR     packs the runs in DIR into the .tsv files beside this program
     summary.py                prints the tables from those
 
-A line of times.tsv, short.tsv, near.tsv, forms.tsv, large.tsv and counted.tsv has a request, its number of lines, what was asked, what was said (an index into said.tsv), and for each command that said so its microseconds in the order of the runs. The other records of a run are lines of needs.tsv as they are."""
+A line of times.tsv, again.tsv, wrong.tsv, short.tsv, near.tsv, forms.tsv, large.tsv and counted.tsv has a request, its number of lines, what was asked, what was said (an index into said.tsv), and for each command that said so its microseconds in the order of the runs. The other records of a run are lines of needs.tsv as they are."""
 import statistics
 import sys
 from collections import defaultdict
@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Final
 
 HERE: Final = Path(__file__).resolve().parent
-RUNS: Final = ["times", "short", "near", "forms", "large", "counted"]
+RUNS: Final = ["times", "again", "wrong", "short", "near", "forms", "large", "counted"]
 WAYS: Final = ["today", "selected", "picked"]
 Key = tuple[str, str, str]
 Said = tuple[str, str]
@@ -87,13 +87,13 @@ def differences(name: str, records: dict[Key, Record]) -> None:
     print()
 
 
-def times(records: dict[Key, Record]) -> None:
-    print("## Long evidence, Lean's ordinary limits\n\nMedians in ms, the ratio of the medians to `today`, and the smallest and largest ratio in one round\n")
+def times(title: str, records: dict[Key, Record], *asked: str) -> None:
+    print(f"## {title}\n\nMedians in ms, the ratio of the medians to `today`, and the smallest and largest ratio in one round\n")
     rows = []
     for (name, lines, what), r in records.items():
-        if what == "right":
+        if what in asked:
             t = mid(r, "today")
-            rows.append([name, lines, *(f"{mid(r, w):,.0f}" for w in WAYS), *(f"{mid(r, w) / t:.2f}" for w in WAYS[1:]), *(f"{min(pairs(r, w)):.2f} to {max(pairs(r, w)):.2f}" for w in WAYS[1:])])
+            rows.append([name if len(asked) == 1 else f"{name}, {what}", lines, *(f"{mid(r, w):,.0f}" for w in WAYS), *(f"{mid(r, w) / t:.2f}" for w in WAYS[1:]), *(f"{min(pairs(r, w)):.2f} to {max(pairs(r, w)):.2f}" for w in WAYS[1:])])
     table(["Request", "Lines", *WAYS, "selected", "picked", "selected, rounds", "picked, rounds"], rows)
     for (name, _, what), r in records.items():
         for w in WAYS[1:]:
@@ -165,7 +165,9 @@ def main() -> int:
     if len(sys.argv) > 1:
         pack(Path(sys.argv[2]))
     found = {name: read(name) for name in RUNS}
-    times(found["times"])
+    times("Long evidence, Lean's ordinary limits", found["times"], "right")
+    times("Repeated after the counted run", found["again"], "right")
+    times("Wrong lines that looked slower in one run, repeated", found["wrong"], "line 0 wrong", "last line wrong")
     short(found["short"])
     needs()
     large(found["large"])

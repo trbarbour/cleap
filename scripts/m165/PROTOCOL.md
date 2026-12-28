@@ -35,3 +35,7 @@ Brief: `doc/TASK-LEAN-AFTER-1258.md`, M165 (PR 1314). Base: be9e3a710e05983cd126
 5. **No misleading refusal**: right evidence is never called refused, and wrong evidence never gets another line or reason than today's. Where a message tells which limit was met, only its first line is compared, because the place where Lean notices a limit isn't fixed.
 
 **The trial** had bakeries of 10 days, `dense-16-100`, *large* and `counted`. It showed that the look takes about three objects for each number, and that `dense-16-100` needs 4,419 thousand heartbeats with it and 4,418 without. So `picked` breaks condition 3 there, and `uncounted` was written for it. **Expected:** `picked` meets 1, 2, 4 and 5, and breaks 3 by a few units on dense evidence only; `uncounted` meets all.
+
+## Repeated
+
+**Added after the counted run, for what that run left open.** With five rounds `picked` was at 0.93 on `exams-9`, over the 0.90 of condition 1, at 0.90 on `bakery-50`, and 135 ms slower on `dense-56-50`, where it runs today's check. `selected`, which runs today's check everywhere, scattered from 0.83 to 1.18, so the machine wasn't quiet enough for a limit of 0.90. Those three run again with ten rounds (`again`). The wrong lines had one run each, and in twelve of them `picked` was over 100 ms slower. Those run again with five rounds (`wrong`). Both results stand in the report, and condition 1 is judged by the first run as well.

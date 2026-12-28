@@ -12,6 +12,7 @@ import Cleap.Bridge.M98Client
 `M165_FILE` has one request with its derivation a line, and `M165_OUT` gets the records. `M165_MODE`:
 
 * `times`: the whole commands in turns, `M165_RUNS` times, the look at the evidence alone, and wrong evidence;
+* `wrong-first`, `wrong-last`: one kind of wrong evidence, `M165_RUNS` times;
 * `forms`: the same evidence written in other ways;
 * `needs`: how many heartbeats each part takes, and the smallest limits under which each command accepts; `near`: also what each says just below, at and just above those limits;
 * `spent`: only the heartbeats, and what each command says under the ordinary limits;
@@ -309,6 +310,8 @@ elab "measured" : command => do
       turns put "right" (evidence x.D) runs
       turns put "line 0 wrong" (evidence (raised 0 x.D)) 1
       if x.D.lines.length > 1 then turns put "last line wrong" (evidence (raised (x.D.lines.length - 1) x.D)) 1
+    else if mode == "wrong-first" then turns put "line 0 wrong" (evidence (raised 0 x.D)) (← env "M165_RUNS").toNat!
+    else if mode == "wrong-last" then turns put "last line wrong" (evidence (raised (x.D.lines.length - 1) x.D)) (← env "M165_RUNS").toNat!
     else if mode == "spent" then
       for (way, how) in [("today", M19Confirm.checked), ("picked", pickedCheck)] do
         try

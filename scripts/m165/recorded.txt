@@ -1,0 +1,242 @@
+## Long evidence, Lean's ordinary limits
+
+Medians in ms, the ratio of the medians to `today`, and the smallest and largest ratio in one round
+
+| Request | Lines | today | selected | picked | selected | picked | selected, rounds | picked, rounds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-56 | 57 | 2,478 | 2,642 | 2,141 | 1.07 | 0.86 | 0.97 to 1.11 | 0.75 to 1.30 |
+| bakery-84 | 85 | 6,200 | 5,974 | 4,755 | 0.96 | 0.77 | 0.87 to 1.06 | 0.72 to 0.94 |
+| exams-7 | 61 | 2,719 | 2,768 | 2,304 | 1.02 | 0.85 | 0.89 to 1.13 | 0.78 to 0.95 |
+| bakery-45 | 46 | 1,904 | 1,750 | 1,438 | 0.92 | 0.76 | 0.81 to 1.02 | 0.71 to 0.86 |
+| bakery-70 | 71 | 4,514 | 4,364 | 3,728 | 0.97 | 0.83 | 0.90 to 1.00 | 0.78 to 0.89 |
+| bakery-91 | 92 | 7,309 | 7,296 | 5,985 | 1.00 | 0.82 | 0.74 to 1.02 | 0.70 to 0.82 |
+| exams-8 | 85 | 5,313 | 5,496 | 4,446 | 1.03 | 0.84 | 0.98 to 1.06 | 0.79 to 0.86 |
+| dense-48-100 | 20 | 2,082 | 2,084 | 2,025 | 1.00 | 0.97 | 0.89 to 1.10 | 0.92 to 1.11 |
+| dense-80-35 | 20 | 2,725 | 2,563 | 2,762 | 0.94 | 1.01 | 0.92 to 1.04 | 0.93 to 1.14 |
+| dense-80-100 | 20 | 4,882 | 4,778 | 4,772 | 0.98 | 0.98 | 0.90 to 1.03 | 0.96 to 1.02 |
+| bakery-50 | 51 | 2,167 | 2,266 | 1,951 | 1.05 | 0.90 | 0.89 to 1.24 | 0.75 to 1.02 |
+| bakery-63 | 64 | 3,307 | 3,351 | 2,739 | 1.01 | 0.83 | 0.90 to 1.12 | 0.76 to 0.87 |
+| bakery-77 | 78 | 5,207 | 5,204 | 4,115 | 1.00 | 0.79 | 0.90 to 1.12 | 0.73 to 0.87 |
+| exams-9 | 113 | 11,013 | 11,679 | 10,200 | 1.06 | 0.93 | 0.87 to 1.33 | 0.84 to 0.93 |
+| dense-72-90 | 20 | 4,324 | 4,290 | 4,303 | 0.99 | 1.00 | 0.85 to 1.18 | 0.85 to 1.07 |
+| bakery-48 | 49 | 2,116 | 2,495 | 1,715 | 1.18 | 0.81 | 1.02 to 1.20 | 0.66 to 1.02 |
+| bakery-66 | 67 | 4,082 | 4,430 | 3,288 | 1.09 | 0.81 | 0.80 to 1.19 | 0.69 to 0.83 |
+| bakery-88 | 89 | 6,885 | 7,002 | 5,412 | 1.02 | 0.79 | 0.95 to 1.12 | 0.75 to 0.84 |
+| dense-28-100 | 20 | 1,237 | 1,026 | 998 | 0.83 | 0.81 | 0.83 to 1.10 | 0.78 to 1.07 |
+| dense-56-50 | 20 | 1,790 | 1,844 | 1,925 | 1.03 | 1.08 | 0.72 to 1.22 | 0.92 to 1.09 |
+| dense-56-5 | 20 | 1,331 | 1,277 | 1,165 | 0.96 | 0.88 | 0.93 to 1.06 | 0.84 to 0.94 |
+| dense-76-100 | 20 | 5,409 | 6,035 | 5,014 | 1.12 | 0.93 | 0.89 to 1.34 | 0.87 to 1.15 |
+
+100 ms slower: bakery-56, right (5 runs), selected: +164 on 2,478
+100 ms slower: bakery-56, last line wrong (1 runs), selected: +244 on 3,317
+100 ms slower: bakery-84, line 0 wrong (1 runs), picked: +121 on 3,310
+100 ms slower: bakery-84, last line wrong (1 runs), selected: +2,634 on 9,008
+100 ms slower: exams-7, last line wrong (1 runs), selected: +890 on 5,953
+100 ms slower: bakery-70, line 0 wrong (1 runs), picked: +252 on 2,222
+100 ms slower: bakery-70, last line wrong (1 runs), selected: +360 on 5,923
+100 ms slower: bakery-91, last line wrong (1 runs), selected: +1,050 on 10,330
+100 ms slower: exams-8, right (5 runs), selected: +183 on 5,313
+100 ms slower: exams-8, line 0 wrong (1 runs), picked: +137 on 1,926
+100 ms slower: dense-80-35, last line wrong (1 runs), selected: +171 on 4,524
+100 ms slower: dense-80-35, last line wrong (1 runs), picked: +270 on 4,524
+100 ms slower: dense-80-100, line 0 wrong (1 runs), selected: +289 on 1,579
+100 ms slower: dense-80-100, line 0 wrong (1 runs), picked: +930 on 1,579
+100 ms slower: bakery-50, last line wrong (1 runs), selected: +357 on 3,005
+100 ms slower: bakery-77, line 0 wrong (1 runs), picked: +539 on 2,898
+100 ms slower: bakery-77, last line wrong (1 runs), selected: +2,008 on 7,590
+100 ms slower: bakery-77, last line wrong (1 runs), picked: +1,430 on 7,590
+100 ms slower: exams-9, right (5 runs), selected: +666 on 11,013
+100 ms slower: exams-9, line 0 wrong (1 runs), picked: +629 on 3,924
+100 ms slower: dense-72-90, line 0 wrong (1 runs), selected: +231 on 1,585
+100 ms slower: dense-72-90, line 0 wrong (1 runs), picked: +239 on 1,585
+100 ms slower: bakery-48, right (5 runs), selected: +378 on 2,116
+100 ms slower: bakery-66, right (5 runs), selected: +347 on 4,082
+100 ms slower: bakery-66, last line wrong (1 runs), selected: +678 on 5,697
+100 ms slower: bakery-88, right (5 runs), selected: +118 on 6,885
+100 ms slower: bakery-88, last line wrong (1 runs), selected: +134 on 9,629
+100 ms slower: dense-56-50, right (5 runs), picked: +135 on 1,790
+100 ms slower: dense-56-50, last line wrong (1 runs), selected: +355 on 3,736
+100 ms slower: dense-56-50, last line wrong (1 runs), picked: +930 on 3,736
+100 ms slower: dense-76-100, right (5 runs), selected: +626 on 5,409
+100 ms slower: dense-76-100, line 0 wrong (1 runs), picked: +436 on 1,659
+100 ms slower: dense-76-100, last line wrong (1 runs), picked: +373 on 5,324
+
+## Short evidence
+
+The sum of the medians, ms, and ratios to it
+
+right, 623 derivations: 24,885 ms; selected 1.002, largest loss 16 ms; picked 0.992, largest loss 16 ms
+line 0 wrong, 623 derivations: 32,154 ms; selected 1.000, largest loss 26 ms; picked 1.007, largest loss 27 ms
+last line wrong, 468 derivations: 34,639 ms; selected 1.007, largest loss 27 ms; picked 1.002, largest loss 34 ms
+
+## The look alone
+
+| Request | Lines | µs | objects | numbers | zeros | packs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-56 | 57 | 4652 | 2307 | 3192 | 3136 | true |
+| bakery-84 | 85 | 8759 | 4110 | 7140 | 7056 | true |
+| exams-7 | 61 | 4093 | 3982 | 2562 | 2262 | true |
+| bakery-45 | 46 | 2320 | 1854 | 2070 | 2025 | true |
+| bakery-70 | 71 | 6419 | 3438 | 4970 | 4900 | true |
+| bakery-91 | 92 | 10636 | 4446 | 8372 | 8281 | true |
+| exams-8 | 85 | 7564 | 5830 | 4760 | 4298 | true |
+| dense-48-100 | 20 | 1070 | 1024 | 960 | 0 | false |
+| dense-80-35 | 20 | 1682 | 1184 | 1600 | 100 | false |
+| dense-80-100 | 20 | 1631 | 1184 | 1600 | 0 | false |
+| bakery-50 | 51 | 3984 | 2054 | 2550 | 2500 | true |
+| bakery-63 | 64 | 5088 | 3038 | 4032 | 3969 | true |
+| bakery-77 | 78 | 6165 | 3774 | 6006 | 5929 | true |
+| exams-9 | 113 | 22582 | 9040 | 8136 | 7464 | true |
+| dense-72-90 | 20 | 1700 | 1184 | 1440 | 0 | false |
+| bakery-48 | 49 | 3075 | 1974 | 2352 | 2304 | true |
+| bakery-66 | 67 | 5402 | 3246 | 4422 | 4356 | true |
+| bakery-88 | 89 | 10643 | 4302 | 7832 | 7744 | true |
+| dense-28-100 | 20 | 805 | 884 | 560 | 0 | false |
+| dense-56-50 | 20 | 1283 | 1024 | 1120 | 35 | false |
+| dense-56-5 | 20 | 1356 | 1024 | 1120 | 769 | true |
+| dense-76-100 | 20 | 2125 | 1184 | 1520 | 0 | false |
+
+623 short ones: 61.2 ms together, at most 335 µs and 622 objects; 615 pack
+
+Evidence written in other ways
+
+| Request | Form | numbers | zeros | packs |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-45 | written | 2070 | 2025 | true |
+| bakery-45 | rows by let | 2070 | 2025 | true |
+| bakery-45 | zero by let | 2070 | 0 | false |
+| bakery-45 | ones by let | 2070 | 2025 | true |
+| bakery-45 | defined | 0 | 0 | false |
+| bakery-45 | irreducible | 0 | 0 | false |
+| bakery-45 | opaque | 0 | 0 | false |
+| exams-6 | written | 1230 | 1050 | true |
+| exams-6 | rows by let | 1230 | 1050 | true |
+| exams-6 | zero by let | 1230 | 0 | false |
+| exams-6 | ones by let | 1230 | 1050 | true |
+| exams-6 | defined | 0 | 0 | false |
+| exams-6 | irreducible | 0 | 0 | false |
+| exams-6 | opaque | 0 | 0 | false |
+| dense-24-100 | written | 480 | 0 | false |
+| dense-24-100 | rows by let | 480 | 0 | false |
+| dense-24-100 | zero by let | 480 | 0 | false |
+| dense-24-100 | ones by let | 480 | 0 | false |
+| dense-24-100 | defined | 0 | 0 | false |
+| dense-24-100 | irreducible | 0 | 0 | false |
+| dense-24-100 | opaque | 0 | 0 | false |
+
+## What a command needs
+
+The smallest `maxHeartbeats` (in Lean's unit) and `maxRecDepth` with which it accepts
+
+| Request | Lines | today | selected | picked | uncounted | depth, today | picked |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-28 | 29 | 6659 | 6660 | 5859 | 5858 | 76 | 76 |
+| exams-5 | 25 | 5471 | 5472 | 5055 | 5054 | 61 | 61 |
+| dense-16-100 | 20 | 4419 | 4420 | 4420 | 4419 | 52 | 52 |
+| fill-32-15 | 15 | 4048 | 4049 | 4049 | 4048 | 63 | 63 |
+| dense-24-35 | 20 | 5051 | 5052 | 5052 | 5051 | 60 | 60 |
+| m23 A:6819 0 | 3 | 378 | 378 | 373 | 373 | 23 | 23 |
+| m23 A:12243 0 | 3 | 327 | 327 | 325 | 325 | 23 | 23 |
+| m23 A:19401 0 | 3 | 345 | 345 | 342 | 341 | 23 | 23 |
+| m23 B:10437 0 | 4 | 427 | 428 | 421 | 421 | 24 | 24 |
+| m23 C:646 3 | 4 | 437 | 437 | 429 | 428 | 24 | 24 |
+| m23 C:5617 0 | 4 | 404 | 404 | 398 | 398 | 24 | 24 |
+| m23 A:7504 any | 7 | 698 | 698 | 696 | 696 | 27 | 27 |
+| m23 C:4244 any | 3 | 361 | 361 | 357 | 356 | 24 | 24 |
+| m23 E:2312 any | 4 | 392 | 392 | 389 | 389 | 24 | 24 |
+| m23 E:5330 any | 6 | 620 | 620 | 610 | 610 | 26 | 26 |
+| m23 E:8195 any | 5 | 543 | 543 | 538 | 537 | 25 | 25 |
+| m30 A:7250 3 | 1 | 232 | 232 | 222 | 222 | 24 | 24 |
+| m30 B:11997 3 | 1 | 230 | 230 | 226 | 226 | 22 | 22 |
+| m30 A:11761 any | 1 | 247 | 247 | 240 | 240 | 24 | 24 |
+| m30 E:5241 any | 1 | 191 | 191 | 187 | 187 | 23 | 23 |
+| bakery-10 | 11 | 1364 | 1365 | 1265 | 1265 | 40 | 40 |
+| exams-7 | 61 | 28499 | 28503 | 25942 | 25938 | 44 | 44 |
+| dense-32-5 | 20 | 4843 | 4844 | 4542 | 4541 | 68 | 68 |
+| bakery-45 | 46 | 21328 | 21330 | 19251 | 19249 | 42 | 42 |
+| exams-6 | 41 | 12166 | 12168 | 11034 | 11032 | 58 | 58 |
+| dense-48-100 | 20 | 16691 | 16692 | 16692 | 16691 | 50 | 50 |
+| dense-80-35 | 20 | 23002 | 23003 | 23003 | 23002 | 51 | 51 |
+| bakery-50 | 51 | 25866 | 25868 | 23299 | 23297 | 44 | 44 |
+| dense-40-90 | 20 | 12666 | 12667 | 12667 | 12666 | 49 | 49 |
+| dense-72-90 | 20 | 28135 | 28136 | 28136 | 28135 | 51 | 51 |
+
+selected: needs more heartbeats than today in 16 of 30, at most 4 more; less in 0; more depth in 0
+picked: needs more heartbeats than today in 7 of 30, at most 1 more; less in 23; more depth in 0
+uncounted: needs more heartbeats than today in 0 of 30, at most 0 more; less in 23; more depth in 0
+
+Heartbeats of the largest requests, in thousands, when the check begins and when it has ended
+
+| Request | Lines | begins | ended, today | picked |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-120 | 121 | 104,809 | 139,644 | 124,796 |
+| bakery-140 | 141 | 143,282 | 190,338 | 170,121 |
+| bakery-148 | 149 | 159,633 | 212,109 | 189,511 |
+| bakery-160 | 161 | 185,724 | 246,899 | 220,482 |
+| exams-10 | 145 | 81,819 | 146,490 | 130,703 |
+| exams-11 | 181 | 122,563 | 229,114 | 203,678 |
+| dense-160-100 | 20 | 19,035 | 106,372 | 106,373 |
+
+## Where the ordinary limits stop a command
+
+| Request | Lines | today | selected | picked |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-120 | 121 | accepted | accepted | accepted |
+| bakery-140 | 141 | accepted | accepted | accepted |
+| bakery-148 | 149 | (deterministic) timeout at `isDefEq`, maximum number of hear | (deterministic) timeout at `isDefEq`, maximum number of hear | accepted |
+| bakery-160 | 161 | (deterministic) timeout at `isDefEq`, maximum number of hear | (deterministic) timeout at `isDefEq`, maximum number of hear | (deterministic) timeout at `isDefEq`, maximum number of hear |
+| exams-10 | 145 | accepted | accepted | accepted |
+| exams-11 | 181 | (deterministic) timeout at `isDefEq`, maximum number of hear | (deterministic) timeout at `isDefEq`, maximum number of hear | (deterministic) timeout at `isDefEq`, maximum number of hear |
+| dense-160-100 | 20 | accepted | accepted | accepted |
+
+## A public number that the kernel counts
+
+- today: first number that isn't accepted: 4082
+- selected: first number that isn't accepted: 4082
+- picked: first number that isn't accepted: 4082
+- uncounted: first number that isn't accepted: 4082
+
+- right, 4081: today, selected, picked, uncounted: accepted
+- line 0 wrong, 4081: today, selected, picked, uncounted: #: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] 
+- right, 4082: today, selected, picked, uncounted: #: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.
+- line 0 wrong, 4082: today, selected, picked, uncounted: #: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] 
+- right, 4083: today, selected, picked, uncounted: #: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.
+- line 0 wrong, 4083: today, selected, picked, uncounted: #: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] 
+- right, 20410: today, selected, picked, uncounted: #: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.
+- line 0 wrong, 20410: today, selected, picked, uncounted: #: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] 
+
+## The same words and theorem
+
+times: 66 questions; in 0 the commands differ somewhere in the text or the theorem, in 0 in the first line
+
+short: 1714 questions; in 0 the commands differ somewhere in the text or the theorem, in 0 in the first line
+
+near: 360 questions; in 60 the commands differ somewhere in the text or the theorem, in 20 in the first line
+- bakery-28, right, 5858: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5858) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5858) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5858) has been reached; uncounted: accepted
+- exams-5, right, 5054: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5054) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5054) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5054) has been reached; uncounted: accepted
+- dense-16-100, right, 4419: today: accepted; uncounted: accepted; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (4419) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (4419) has been reached
+- fill-32-15, right, 4048: today: accepted; uncounted: accepted; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (4048) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (4048) has been reached
+- dense-24-35, right, 5051: today: accepted; uncounted: accepted; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5051) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (5051) has been reached
+- m23 A:6819 0, right, 373: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (373) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (373) has been reached; picked: accepted; uncounted: accepted
+- m23 A:12243 0, right, 325: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (325) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (325) has been reached; picked: accepted; uncounted: accepted
+- m23 A:19401 0, right, 341: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (341) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (341) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (341) has been reached; uncounted: accepted
+- m23 B:10437 0, right, 421: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (421) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (421) has been reached; picked: accepted; uncounted: accepted
+- m23 C:646 3, right, 428: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (428) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (428) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (428) has been reached; uncounted: accepted
+- m23 C:5617 0, right, 398: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (398) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (398) has been reached; picked: accepted; uncounted: accepted
+- m23 A:7504 any, right, 696: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (696) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (696) has been reached; picked: accepted; uncounted: accepted
+- m23 C:4244 any, right, 356: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (356) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (356) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (356) has been reached; uncounted: accepted
+- m23 E:2312 any, right, 389: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (389) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (389) has been reached; picked: accepted; uncounted: accepted
+- m23 E:5330 any, right, 610: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (610) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (610) has been reached; picked: accepted; uncounted: accepted
+- m23 E:8195 any, right, 537: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (537) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (537) has been reached; picked: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (537) has been reached; uncounted: accepted
+- m30 A:7250 3, right, 222: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (222) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (222) has been reached; picked: accepted; uncounted: accepted
+- m30 B:11997 3, right, 226: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (226) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (226) has been reached; picked: accepted; uncounted: accepted
+- m30 A:11761 any, right, 240: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (240) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (240) has been reached; picked: accepted; uncounted: accepted
+- m30 E:5241 any, right, 187: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (187) has been reached; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (187) has been reached; picked: accepted; uncounted: accepted
+
+forms: 21 questions; in 0 the commands differ somewhere in the text or the theorem, in 0 in the first line
+
+large: 7 questions; in 1 the commands differ somewhere in the text or the theorem, in 1 in the first line
+- bakery-148, right: today: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reach; selected: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reach; picked: accepted
+
+counted: 8 questions; in 0 the commands differ somewhere in the text or the theorem, in 0 in the first line
+

@@ -1,0 +1,1750 @@
+0	accepted	4281585136169687553
+1	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3	2222228471645161083
+2	#: this evidence is refused, but the reason can't be read:	15034338351442007811
+3	accepted	3006411774421229133
+4	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 6	15074305113111470122
+5	accepted	6156342987870258315
+6	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -3	5664105738839847667
+7	#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 1	5803554274006875541
+8	accepted	13181694179108415314
+9	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3	15872053590886623786
+10	accepted	3256423924472090508
+11	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 5	3242483630938110362
+12	accepted	10471617755011837604
+13	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 4	6537312643059542677
+14	accepted	7962350103581002436
+15	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -3	4567678003183530506
+16	#: this evidence is refused: line 84 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 1	1855363468828439383
+17	accepted	1618946760902790264
+18	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [8, 8, 14, 3, 6, 11, 13, 10, 9, 11, 17, 8, 15, 12, 9, 12, 9, 9, 14, 14, 6, 6, 11, 12, 16, 8, 10, 9, 15, 12, 7, 6, 7, 6, 18, 11, 14, 7, 9, 6, 10, 9, 17, 8, 9, 5, 14, 10] with the constant 3	9522176966108849570
+19	#: this evidence is refused: line 19 is the first that doesn't follow: what follows is another row: [104, 101, 110, 98, 87, 110, 129, 107, 106, 106, 126, 85, 92, 137, 111, 117, 102, 125, 112, 108, 104, 92, 118, 99, 98, 94, 98, 105, 95, 115, 94, 101, 93, 127, 136, 108, 106, 124, 86, 117, 111, 112, 113, 100, 91, 104, 107, 93] with the constant 41	14195277019725101152
+20	accepted	9560205042687369786
+21	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 0, 0, 0, 0, 1, 0, 7, 4, 0, 0, 3, 0, 0, 1, 2, 4, 0, 2, 0, 14, 8, 3, 7, 3, 0, 5, 0, 9, 0, 7, 0, 0, 7, 0, 0, 2, 4, 9, 4, 4, 0, 3, 0, 13, 4, 7, 0, 7, 0, 2, 0, 8, 0, 7, 11, 0, 6, 7, 7, 7, 2, 1, 0, 1, 6, 0, 8, 8, 0, 4, 7, 0, 9, 2, 9, 6, 0, 0] with the constant 5	856587593781089069
+22	#: this evidence is refused: line 19 is the first that doesn't follow: what follows is another row: [28, 37, 33, 38, 25, 25, 13, 17, 42, 21, 40, 9, 16, 44, 42, 34, 22, 31, 44, 58, 36, 55, 34, 25, 57, 34, 27, 18, 33, 31, 31, 30, 35, 16, 31, 27, 39, 41, 42, 48, 24, 19, 26, 45, 38, 37, 45, 48, 30, 45, 36, 32, 36, 64, 29, 40, 61, 57, 64, 41, 42, 42, 44, 26, 34, 32, 43, 42, 60, 40, 33, 32, 56, 44, 45, 34, 48, 39, 22, 35] with the constant 44	14860758447514482823
+23	accepted	9645892822324539152
+24	accepted	17844779049578134342
+25	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3	1263520313246348264
+26	accepted	2524179115794565478
+27	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 5	8804473658843470748
+28	accepted	3666886193996751679
+29	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 5	10180750533356436895
+30	accepted	10663034539708538562
+31	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -3	16442039925710541474
+32	#: this evidence is refused: line 112 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 1	13792248376869919637
+33	accepted	3514268203085780763
+34	accepted	1823656647949492050
+35	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 4	2339144488053880253
+36	accepted	17886580814436571470
+37	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 4	16742013174562590869
+38	accepted	10165359440121073648
+39	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 6	5238356466150053197
+40	accepted	2635174586584857916
+41	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [17, 5, 8, 12, 6, 13, 9, 8, 10, 10, 12, 13, 14, 7, 4, 6, 8, 6, 4, 13, 13, 9, 16, 16, 8, 7, 14, 8] with the constant 4	7500699398428957860
+42	#: this evidence is refused: line 19 is the first that doesn't follow: what follows is another row: [105, 104, 111, 116, 105, 126, 95, 96, 95, 125, 104, 96, 116, 90, 110, 90, 115, 107, 110, 111, 105, 112, 94, 109, 119, 98, 100, 136] with the constant 40	9024421145908667612
+43	accepted	154098855810092305
+44	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 9, 2, 0, 0, 1, 0, 0, 6, 7, 5, 3, 8, 15, 9, 10, 9, 3, 10, 16, 0, 9, 0, 4, 0, 2, 5, 7, 4, 8, 2, 0, 6, 5, 4, 5, 11, 0, 14, 0, 0, 7, 4, 13, 4, 0, 0, 1, 3, 14, 10, 0, 2, 1, 9, 0] with the constant 6	5468837827207149975
+45	#: this evidence is refused: line 19 is the first that doesn't follow: what follows is another row: [85, 61, 76, 58, 47, 40, 36, 44, 26, 79, 71, 53, 67, 32, 39, 59, 66, 57, 73, 63, 38, 58, 73, 67, 51, 65, 38, 59, 41, 67, 27, 42, 41, 32, 72, 50, 51, 57, 47, 41, 41, 57, 61, 84, 49, 39, 62, 56, 44, 67, 73, 40, 21, 52, 70, 48] with the constant 41	10451431743939936344
+46	accepted	4542005730307421981
+47	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6] with the constant 5	10500426690543342434
+48	#: this evidence is refused: line 19 is the first that doesn't follow: what follows is another row: [0, 8, 3, 8, 9, 0, 4, 10, 7, 0, 0, 0, 0, 0, 0, 10, 0, 0, 6, 0, 9, 0, 0, 8, 2, 7, 0, 0, 10, 0, 4, 0, 2, 2, 0, 6, 0, 0, 0, 1, 8, 13, 0, 0, 0, 0, 0, 0, 12, 0, 3, 9, 6, 7, 15, 13] with the constant 42	10932300632606948508
+49	accepted	17961590986944614345
+50	accepted	3433562134300805400
+51	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, 1, 1] with the constant -5	5468834727182488016
+52	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 38	8306799536400551161
+53	accepted	385161025903829166
+54	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -2, -3] with the constant 2	11695430237926575626
+55	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 10	10966526268480289304
+56	accepted	6896900682328833000
+57	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, 1, -2] with the constant 7	5255186090698515028
+58	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 300	8755913834444376157
+59	accepted	2257368263170693136
+60	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant -1	2984070068795405036
+61	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 5	15935395725963905735
+62	accepted	5462893091244116538
+63	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2] with the constant -2	3003852979538488447
+64	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 8	11422672543320093203
+65	accepted	7127137675935558146
+66	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant -1	10489895950337796722
+67	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 3	4256714358698088187
+68	accepted	9495203676041219507
+69	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -2] with the constant -5	7916238897099004910
+70	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 10	15806847001350150378
+71	accepted	7346004555124622480
+72	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 2] with the constant 8	17079924622076033112
+73	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 10	11508779210564954311
+74	accepted	6014771164308648484
+75	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant -2	16439624479221124066
+76	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 150	7513449030105103202
+77	accepted	4628869359497974128
+78	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 2] with the constant -4	11391189647864840556
+79	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 12	3262587975441519075
+80	accepted	15248312734678516368
+81	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, -1] with the constant 7	10859747792450423081
+82	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 24	7051734943688675586
+83	accepted	8263527161404955688
+84	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, -1] with the constant 9	2288617072045983745
+85	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 40	10327160760858608782
+86	accepted	18017544547172667249
+87	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, -1] with the constant -1	7674672200122159559
+88	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	1882801758473238505
+89	accepted	5838255394211832479
+90	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant 8	6397270388962842856
+91	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 274	3874373629194889615
+92	accepted	12388461829245125138
+93	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 2] with the constant 3	3449923070892672439
+94	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 11	4118922308052821777
+95	accepted	4794527782829639640
+96	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2, -2] with the constant 5	14832923721820151236
+97	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 14	9023563083698639394
+98	accepted	15867290150867973125
+99	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 1] with the constant 4	5450291190579744356
+100	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 22	13019171310612899128
+101	accepted	12074767790082993864
+102	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, 2] with the constant 0	2078139120450937909
+103	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 20	18315493857908609019
+104	accepted	8258673824223897691
+105	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2] with the constant 8	5207068859997368740
+106	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 4	13164792078093615946
+107	accepted	16917130809899245843
+108	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, 2] with the constant -3	18346553819043331494
+109	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 14	7006791545809415894
+110	accepted	2376409116178142161
+111	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, -2] with the constant -3	5201199476406877699
+112	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 13	3663583167320355261
+113	accepted	5908023721308201308
+114	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, -3] with the constant -9	7637847007528212307
+115	#: this evidence is refused: line 9 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 288	11228975115134297912
+116	accepted	3261926493136320717
+117	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant 2	15432905051082169974
+118	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 18	17082793048662176130
+119	accepted	6572533459766582822
+120	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, -1] with the constant 2	6627069821430731978
+121	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 13	18227787261221647838
+122	accepted	1911660953806072202
+123	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -3, -1] with the constant 8	8573933867444011807
+124	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 42	435411386548159131
+125	accepted	9591081597052295934
+126	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, 2] with the constant -2	12106786075939886228
+127	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 6	9263652451568746050
+128	accepted	17438501302831785385
+129	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, 2, -1] with the constant -8	8451585013637702145
+130	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 4	1086564830160955300
+131	accepted	4989802743124465522
+132	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1] with the constant 4	12090490193624025646
+133	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 11	2864173356890313046
+134	accepted	10622404158889763394
+135	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, 2] with the constant 5	4487239305863613642
+136	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 252	16371508198866008887
+137	accepted	5095812343092465311
+138	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 12	10919977232097530968
+139	accepted	8209009549259546145
+140	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, 1] with the constant 9	16575181659789613715
+141	accepted	574911884966882259
+142	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -3, 1] with the constant -7	15258952228130788403
+143	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 64	15283529884305388583
+144	accepted	3796325805043931160
+145	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2] with the constant -11	13732277057000609986
+146	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 6	18303640678454033779
+147	accepted	7650372680283779714
+148	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2] with the constant 7	18094824545488294834
+149	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 14	8166153329044220629
+150	accepted	79942449649114793
+151	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, -1] with the constant 8	14264233186647528535
+152	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 16	14571822539200281273
+153	accepted	462866454999303926
+154	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, -3] with the constant 7	10882620137173861250
+155	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 66	5703900614049065180
+156	accepted	13899389927088987752
+157	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, -1] with the constant 0	3173452695978246063
+158	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 100	1506365561385387832
+159	accepted	3518013775068292304
+160	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2] with the constant -1	447279547395583275
+161	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 5	10051322115159021151
+162	accepted	4996562688147065811
+163	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1, -1] with the constant 1	1290089430918399089
+164	accepted	4418360516185976279
+165	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, -1] with the constant 9	16909852897786079749
+166	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 36	247567598746674822
+167	accepted	8894121117181902462
+168	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -2] with the constant 7	12634478331293721729
+169	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 23	16670632342237903903
+170	accepted	9612825957272530412
+171	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -1, 1] with the constant -9	1559133681580897758
+172	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 17	2403416845377689349
+173	accepted	10780372370294328246
+174	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, 1] with the constant -3	8330129153044295521
+175	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 26	2002833644180002948
+176	accepted	9187734279409133464
+177	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2] with the constant 0	8674682041651755922
+178	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 32	11596063643349598965
+179	accepted	8196285273662252009
+180	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant 5	4519410429938908908
+181	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 40	14492361781774548564
+182	accepted	5959455638380243291
+183	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 0, -1] with the constant 8	7452953260630490942
+184	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 8	18035606593449599890
+185	accepted	8583587728082723117
+186	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, -1] with the constant -2	8762877005537719585
+187	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 4	4715495275914886006
+188	accepted	17198223364247896369
+189	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -1, 1] with the constant -3	18233451833005513294
+190	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 2	7321472801091351149
+191	accepted	6412798452334408531
+192	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 64	7575631075265463032
+193	accepted	16550229234853708868
+194	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, -2] with the constant 14	16427300665430733731
+195	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 8	14706240716211272059
+196	accepted	3163140985204662015
+197	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant 6	2574698997832786784
+198	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 13	13385565063988539871
+199	accepted	2126720729009363587
+200	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 1, 2] with the constant 2	5396848748940167996
+201	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 2	7422436932255616833
+202	accepted	12139078245839665110
+203	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -3] with the constant -6	1836811538443185982
+204	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 6	16369339398883794697
+205	accepted	7744911004243702997
+206	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1, -1] with the constant -3	8146226913771822664
+207	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 3	18050192460926370781
+208	accepted	6468847313077375557
+209	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant 7	16474956906661295464
+210	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 32	12724588467029258196
+211	accepted	11642402613728833399
+212	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, 1] with the constant -4	16698674038758797389
+213	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 6	4408274997350096497
+214	accepted	11281062468993775308
+215	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant 3	7709406965667489658
+216	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 5	3571468393692943024
+217	accepted	15838246331329204556
+218	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, -1, 2] with the constant 8	9238109204982098003
+219	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 3660	6885126792645838737
+220	accepted	13251509526908080451
+221	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant 2	8432355094800717604
+222	accepted	12503068310862308124
+223	accepted	16674183544549073234
+224	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant -8	12901672598875466563
+225	#: this evidence is refused: line 9 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 48	12561496901334793992
+226	accepted	11269603784360964698
+227	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1, 1] with the constant -6	18093362779380774071
+228	accepted	7333634026956174165
+229	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -2, 1] with the constant 0	17300508429032517003
+230	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 36	16459870078749606534
+231	accepted	4197453567966437359
+232	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -2] with the constant 2	8796995691866138475
+233	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 88	6120216022480099409
+234	accepted	11913938974225590412
+235	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1] with the constant -1	16683129174889422730
+236	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 1	6874677071975781390
+237	accepted	11004866944315141447
+238	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, -2] with the constant 4	15129298166347320276
+239	accepted	1929834999306643892
+240	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1, -1] with the constant 3	14146628316712481075
+241	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 11	2382199755732461490
+242	accepted	13643186820878547827
+243	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, 1, -1] with the constant 6	10468590893762873705
+244	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 88	15576726337801391344
+245	accepted	4878115721028292378
+246	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, -1, -1] with the constant 4	15186405747595032550
+247	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 30	5341572731222304713
+248	accepted	9909746009031153781
+249	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant -7	9100956825273454057
+250	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 2	14457419555391647512
+251	accepted	4805380682686451160
+252	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1, -2] with the constant 7	11468060167109364699
+253	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 15	6267962896917111873
+254	accepted	16527452756816934821
+255	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, -1] with the constant 3	5713197474506024870
+256	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	3812883631305049210
+257	accepted	13493865379304276807
+258	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2] with the constant 2	11009008682104187797
+259	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 72	5644178632315187757
+260	accepted	3713221848490317306
+261	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant 1	7060407929257641178
+262	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 8	4391868396309358778
+263	accepted	17257140394135032298
+264	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1, -1] with the constant 6	2043055975707717007
+265	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 62	11401962664689211994
+266	accepted	13543411488190947363
+267	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant 3	4827998341269762048
+268	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 23	8199954686455764507
+269	accepted	4990898761910898242
+270	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -2, -3] with the constant 13	2544355454118992462
+271	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	3054026078501882167
+272	accepted	17131462522325984142
+273	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, 2, 2] with the constant 9	15000935466005869552
+274	accepted	316242294198836086
+275	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -2, 1] with the constant 0	7772757042660604361
+276	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 16	2789320692456531397
+277	accepted	11367740253308478132
+278	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant 0	9636614496161044376
+279	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 18	14884763285562924949
+280	accepted	17018883894124671986
+281	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 0] with the constant -3	13264669518405883564
+282	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 6	2249894901675616075
+283	accepted	17771526920236388365
+284	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, -2] with the constant 5	3324431029991461236
+285	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 6	1403166569163971473
+286	accepted	1909617475120636029
+287	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, -2] with the constant 9	14854130949335615636
+288	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 9	2516047371188570458
+289	accepted	15813281477617853445
+290	accepted	1215961936716174029
+291	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, 2] with the constant 0	12083116462912700326
+292	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 5	14692535150206440522
+293	accepted	17147872184951046689
+294	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -3] with the constant 2	2843279020201124369
+295	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 46	298455076526655583
+296	accepted	170848975216387888
+297	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2] with the constant 8	5909874172441280120
+298	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 26	3336865589138283200
+299	accepted	55209106546691949
+300	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2] with the constant -5	17017678665627359812
+301	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 7	3715248445780283344
+302	accepted	9950424462778676742
+303	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, 1] with the constant -4	7644478369716269211
+304	accepted	12147626702894492981
+305	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, 1] with the constant 5	13428547856287152972
+306	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 100	10993153754904440504
+307	accepted	5950171681803459367
+308	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, 0] with the constant 4	2485913143696301259
+309	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 20	140052237930910205
+310	accepted	4089503369032494007
+311	accepted	11451647447864258437
+312	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, 0] with the constant 3	8537891791168522314
+313	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 5208	3063101110604442575
+314	accepted	15148380811180598237
+315	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, -1, -1] with the constant 1	6348447118465084094
+316	accepted	5785222963435892468
+317	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2] with the constant -8	12800309892391844480
+318	accepted	5882458691736982205
+319	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant -4	15406062714565261609
+320	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 3	11606831908827079922
+321	accepted	5709347254078894922
+322	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, -2] with the constant 4	14290871163949057488
+323	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 4	6702755130427959534
+324	accepted	3689139344517026449
+325	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 2	16855228267922125309
+326	accepted	15935421896833077219
+327	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2] with the constant -1	8788085269095651249
+328	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 5	1797956301154063848
+329	accepted	15258824977028383930
+330	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant -7	4760848780856258080
+331	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 19	3864381270968362893
+332	accepted	6361455937423466896
+333	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -2] with the constant -4	11560267894635014158
+334	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 4	2459026276453105446
+335	accepted	16939579122751444866
+336	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, -2] with the constant 6	7022449196413964192
+337	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 12	11168733845678017625
+338	accepted	6853413025614573938
+339	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 0] with the constant 0	15311762345780420915
+340	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 2	15300658048705323877
+341	accepted	9384751363231738771
+342	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant 3	1963046681952616699
+343	accepted	5771149559779554607
+344	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 0, 1] with the constant -1	2689963491919018626
+345	accepted	5818147196268664303
+346	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, -1, -3] with the constant 11	3480505481413455576
+347	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 88	10144676616870343218
+348	accepted	4557570882878799439
+349	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, -3, -1] with the constant 4	8973013376901337656
+350	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 5	13065817592450536155
+351	accepted	12603781028701107520
+352	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, -1] with the constant 3	14879967547535158728
+353	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 1	762345894442680240
+354	accepted	3627654455872725217
+355	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, 2] with the constant -9	5716774012338514241
+356	accepted	3625518507944792381
+357	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 2] with the constant 6	4561751989296845618
+358	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 42	9574724216543267960
+359	accepted	1084358551978723658
+360	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant -9	10918968474707392961
+361	accepted	13058786117065164465
+362	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, 2] with the constant 0	13666456418545875690
+363	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 12	12941270754171221166
+364	accepted	13337225654972747618
+365	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1, -1] with the constant 2	16433081505365826857
+366	accepted	9549091291772428214
+367	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 2] with the constant 6	10101987418107129410
+368	accepted	10067528145893400304
+369	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1, 1] with the constant -1	4845657798327064883
+370	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 4	9833678088702156441
+371	accepted	9358349593875242337
+372	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1] with the constant 1	12762937346578057231
+373	accepted	1058002273627945857
+374	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant -5	3616305507488590326
+375	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 22	12245378836934464222
+376	accepted	18384529949509527557
+377	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 10	2311926467673336210
+378	accepted	9900615041803130429
+379	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, -2, 0] with the constant 5	3931846600169575509
+380	accepted	964099004254643682
+381	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant 8	5439700246416646666
+382	accepted	1486513407657741656
+383	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -3] with the constant 8	9547740678996072736
+384	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 50	5935179700121946542
+385	accepted	8211363365756998479
+386	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, -2] with the constant -9	13534320016006530507
+387	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 5	11436348637109191013
+388	accepted	8346328338745705875
+389	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 0, -1] with the constant -2	10816648930100033938
+390	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 7	17291330796546486265
+391	accepted	14213447485615418682
+392	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 2] with the constant 8	12853932441820562617
+393	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 9	16693776086226059163
+394	accepted	5237575907156658877
+395	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 0] with the constant -2	10963309430671966904
+396	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 3	10378991131394761642
+397	accepted	2808334007564038840
+398	accepted	17382527027333867000
+399	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant 4	12470311567834338115
+400	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 23	4483312072787320069
+401	accepted	6322639713327734987
+402	accepted	16993679556085598488
+403	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant 4	8212914383930705963
+404	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 6	4898174711790122377
+405	accepted	18156059213196664191
+406	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant -6	13189267882242993284
+407	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 2	291175209295710306
+408	accepted	950470780599998205
+409	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, -1] with the constant 2	11788557745960472403
+410	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 4	4526067063787256856
+411	accepted	7449128573477984029
+412	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1, 1] with the constant 6	8128793512581438823
+413	accepted	4787592186382131566
+414	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 0, -1] with the constant 9	14546064548505883911
+415	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	3860524141527066835
+416	accepted	7344799425863436773
+417	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 1] with the constant 4	6335236233727651862
+418	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 8	435085200012277731
+419	accepted	2085187252588226463
+420	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, -1] with the constant 4	15552452009094783907
+421	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 7	1238622665118990091
+422	accepted	14080380551669412047
+423	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 0, 1] with the constant -3	6700138990833532342
+424	accepted	6893530044308916063
+425	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant 5	12136225367144628808
+426	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 12	4033094048537338599
+427	accepted	2153893036925489963
+428	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 0] with the constant 3	14306553751876941108
+429	accepted	8279881176438639887
+430	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant -2	6034276870896848221
+431	accepted	4767662358828931392
+432	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 5	10617912727777568753
+433	accepted	17147598546210057695
+434	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, -1] with the constant 8	7170332379453821315
+435	accepted	4895055163155468103
+436	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, -1] with the constant 9	11778788101864751395
+437	accepted	14861515487765547609
+438	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant 7	18207586046346911976
+439	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 8	17422582843996901763
+440	accepted	16354132112900429353
+441	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 1] with the constant 7	6086869803973751482
+442	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 12	5425787459073061831
+443	accepted	17536602048700336859
+444	accepted	10332914100729092743
+445	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 1	14353905845447140710
+446	accepted	325085058750981820
+447	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 7	5036261417870200975
+448	accepted	18429733875022858966
+449	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant -2	15588770663271862823
+450	accepted	588584163429910134
+451	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 5	4831443386316233132
+452	accepted	5651267063349475751
+453	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant -5	9208496178063703789
+454	accepted	11693843829729631537
+455	accepted	10303349236426855725
+456	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant 0	10274331064012020312
+457	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 8	13663928507750070922
+458	accepted	5167645798963702462
+459	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, -1, 1] with the constant 6	463077723442543759
+460	accepted	16957333261171253930
+461	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 3	1495075850831671652
+462	accepted	12961758587321009292
+463	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 1] with the constant 5	18265515054240682333
+464	accepted	15772999249847463630
+465	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 1] with the constant 2	15146028892258327189
+466	accepted	1353225823383712106
+467	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 7	3237218818960302071
+468	accepted	12572026316377748591
+469	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant 8	4035317110411216843
+470	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 15	14025129321813032238
+471	accepted	11840128446463246452
+472	accepted	16949749569052740662
+473	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 1, -1] with the constant 6	8107203668872955123
+474	accepted	2570759468907066933
+475	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 5	12658255087276902781
+476	accepted	12455316815549006384
+477	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant -4	3023373970786825792
+478	accepted	4771488887548682405
+479	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, 0] with the constant -6	5941063894897681576
+480	accepted	1191833928944067526
+481	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, -1] with the constant 4	13793387733290510289
+482	accepted	7593956323710689667
+483	accepted	16748504257385726966
+484	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant 9	16926200279063433857
+485	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 17	1861984319760053268
+486	accepted	5358314110074292351
+487	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 1, -1] with the constant 3	6130548246050487977
+488	accepted	15872878149104802862
+489	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 0] with the constant 4	10274835035068784475
+490	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 9	8940777236040617967
+491	accepted	10430229350086602036
+492	accepted	154329718794428884
+493	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant -3	8336956309535931561
+494	accepted	4147402199876842342
+495	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant 4	16101602120014284399
+496	accepted	15943969905631054868
+497	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 0, -1] with the constant 0	9704163888427335525
+498	accepted	3158386109067533361
+499	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant 4	9049148783033097046
+500	accepted	12059723651835780077
+501	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 16	4122317109745221359
+502	accepted	6735060545208849246
+503	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant 1	10788228286728732478
+504	accepted	6043536899120691269
+505	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 7	6172787166382763322
+506	accepted	13402229112955040780
+507	accepted	6116143291104869896
+508	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 1] with the constant -5	14780439511688586974
+509	accepted	6683059516916396553
+510	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 1, -1] with the constant 0	17473285577269912309
+511	accepted	10248677244310696739
+512	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant -4	16358246096713416401
+513	accepted	14027107190870498643
+514	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 0] with the constant 0	8031537531368658823
+515	accepted	12897036229729451595
+516	accepted	3587754431322077885
+517	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, -1] with the constant 9	14821989758653852558
+518	accepted	2391396409880883634
+519	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 0] with the constant 7	9893170088696690405
+520	accepted	831617548023087499
+521	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, -1] with the constant -3	17692577914686463964
+522	accepted	10189129721948631800
+523	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant -1	18062641508230926906
+524	accepted	16349396127119930502
+525	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 1, -1] with the constant -4	17812625304400495483
+526	accepted	4593415527092144376
+527	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant 3	13577141149320132100
+528	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	13483398673881617649
+529	accepted	2524097250670147697
+530	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1, 1] with the constant 1	4118937993876967107
+531	accepted	2496011587384663041
+532	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 2	171699568107927785
+533	accepted	1561365521384831166
+534	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 0] with the constant 8	17731623623625793360
+535	accepted	9468318187036924389
+536	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, 1] with the constant -9	3255773437801341133
+537	accepted	13198752106520761199
+538	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant 0	17472966344886349863
+539	accepted	14747800418921954179
+540	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant -6	12134367316552903045
+541	accepted	14146556766745433361
+542	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, -1] with the constant 6	5040384451845633827
+543	accepted	14375023949316552988
+544	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant 1	15746600466762703269
+545	accepted	6511182813901888181
+546	accepted	1661650027828581942
+547	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, 2] with the constant 100	9938469280542155209
+548	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 189	11232054796882415789
+549	accepted	4820702665795589916
+550	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 0] with the constant 31	6091963332645523286
+551	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 50	12901066510226666177
+552	accepted	3268600767729787047
+553	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2, 1] with the constant 67	5880062681041115897
+554	accepted	8063396014732910531
+555	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, 2] with the constant -18	2767203331794373950
+556	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 518	14401454917352812371
+557	accepted	4801695976781846664
+558	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant 71	3365945426603683847
+559	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 460	10852964785046778699
+560	accepted	3915329851834250702
+561	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1, -1] with the constant 63	15391050812071379335
+562	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 122	1626439488506330349
+563	accepted	17641200800822926436
+564	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, -2] with the constant 50	9651604588320566693
+565	accepted	4382562270815168201
+566	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -2, 2] with the constant -9	2162782781001976243
+567	accepted	11517002589245947714
+568	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 2] with the constant -14	5548245802602807981
+569	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 16	3705086392034642844
+570	accepted	5125044848956345433
+571	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant -48	14615017375981874630
+572	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 168	474939910574017805
+573	accepted	6646927957924822043
+574	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 0, -2] with the constant 42	11829746664621570844
+575	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 140	2826021524640397495
+576	accepted	9413366940182275519
+577	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, 0] with the constant 80	11092636606888649764
+578	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 210	16137978873912457229
+579	accepted	792794334348044348
+580	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, 1] with the constant 110	14079230215639436330
+581	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 225	13040614099348830720
+582	accepted	16799375749785370581
+583	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, 2] with the constant -103	14265351543074569621
+584	accepted	14505290341205788714
+585	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant 92	17813706587014523585
+586	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 404	7325478988703807954
+587	accepted	15638047175625351420
+588	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant 54	4869899675480985087
+589	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 62	15954084158864103795
+590	accepted	9950252596777165764
+591	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant 66	6467305063816799932
+592	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 102	10807260519528375321
+593	accepted	9350616376042586467
+594	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant 119	13756062406700967388
+595	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 335	13969562190058830884
+596	accepted	4174538219205761732
+597	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, -1, -1] with the constant 115	13526515079559230415
+598	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 95	17880498800993243083
+599	accepted	16174916678918993489
+600	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, -1] with the constant -7	720301999167405579
+601	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 163	12000402496574632761
+602	accepted	17586393943343450969
+603	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, -1] with the constant 73	1380520530597205122
+604	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 962	13752916951225925036
+605	accepted	4449618705286440315
+606	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2, 2] with the constant -41	13756213977392704048
+607	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 52	6742087674873035204
+608	accepted	6090142581762130144
+609	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant -59	12631680458457184952
+610	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 54	16802987417215531880
+611	accepted	13953934759454441322
+612	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 0] with the constant 86	4594697565682244880
+613	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 30	350366888719501243
+614	accepted	14040014457142640860
+615	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2, 1] with the constant 13	12241513229442594362
+616	accepted	17513774869121672184
+617	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant -103	2356729931917718119
+618	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 99	15788776872814273654
+619	accepted	10281871612576296578
+620	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, -1] with the constant 55	8223609429185590507
+621	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 225	13441412745045089138
+622	accepted	905810365451747033
+623	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, 1] with the constant -2	1065026238626828191
+624	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 87	4554688155762716741
+625	accepted	16281615703320095470
+626	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -2, 2] with the constant -43	5169979405643720924
+627	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 33	10321435444801656360
+628	accepted	6021218754499367592
+629	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2] with the constant -1	15322005996520090499
+630	accepted	10293000004539787674
+631	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 0] with the constant -53	4009349013778578079
+632	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 37	1097431201759515192
+633	accepted	13143221514656991176
+634	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, -2] with the constant 40	11365814740450303872
+635	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 210	7831143173747132653
+636	accepted	2170559475527918766
+637	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -2, 1] with the constant -7	5091521009874764269
+638	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 220	10858448477663897819
+639	accepted	6370543123225224685
+640	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 2] with the constant -13	11313977013436975659
+641	accepted	11869109148106187863
+642	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 1, -1] with the constant 112	13883543567585064888
+643	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 302	14630101047251693984
+644	accepted	8862738934775791593
+645	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant -32	3671324474932798818
+646	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 50	1799004873283423224
+647	accepted	11788417735793506056
+648	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 0, 2] with the constant 98	1627795830610634606
+649	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 84	16899020988524491041
+650	accepted	3805134724152115111
+651	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, 2] with the constant -70	12408979375738771265
+652	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 172	8714090386685545504
+653	accepted	3387744626105114940
+654	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant 25	10579928472973332922
+655	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 180	15611070062635709046
+656	accepted	11727040673218970976
+657	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant 16	12160572135517057381
+658	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 231	4434628978939039099
+659	accepted	15088412108443444877
+660	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 1] with the constant -36	5005929813718084288
+661	accepted	4054521625767908379
+662	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 1] with the constant 79	16839467339703771024
+663	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 116	9820112358745761984
+664	accepted	4603290047511988206
+665	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant -112	9067137291401534621
+666	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 8	1342056991457914711
+667	accepted	14039372595145807292
+668	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, 2] with the constant 97	15520331570296242831
+669	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 130	9879765708759409649
+670	accepted	15362796328211533022
+671	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, -1] with the constant 102	12282543097147893459
+672	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 106	2013492073040345320
+673	accepted	3057930551746729129
+674	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -2, 2] with the constant -85	2636269887679125301
+675	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 45	7836561570058056187
+676	accepted	8495147887903863954
+677	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, 1] with the constant 106	7887755424009522300
+678	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 260	10478793506079470969
+679	accepted	14221496172607763245
+680	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant 30	4124605258176027596
+681	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 256	7049893445011974123
+682	accepted	15858713998579378801
+683	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant 22	16347055492716369557
+684	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 128	14541511963030765265
+685	accepted	13364746941949570142
+686	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, -1] with the constant 75	8102731154685637922
+687	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 115	10730263989094349475
+688	accepted	6393004540407062772
+689	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 1, -1] with the constant 74	510146120407631251
+690	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 138	1236890021982077435
+691	accepted	11531073867521201819
+692	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -2, 1] with the constant -29	8733371750356140028
+693	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 16	15989422159904717945
+694	accepted	9295889150844500678
+695	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, 0] with the constant 27	4139403527277322734
+696	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 122	9657538511792729951
+697	accepted	9897294930818255883
+698	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, -2] with the constant -36	18083903207438705829
+699	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 198	8995294393340924516
+700	accepted	992628176746821636
+701	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, 0] with the constant 53	1283416021357627493
+702	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 926	11352975511052750878
+703	accepted	11628823529926855462
+704	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, -1] with the constant 96	7033066729318226431
+705	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 81	15388561760639453683
+706	accepted	14095231726527811891
+707	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1] with the constant 46	17353474979516229096
+708	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 150	5119090731151500492
+709	accepted	9544462082771096734
+710	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 0, -1] with the constant -37	709998811232626080
+711	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 181	5078598109866321075
+712	accepted	10946544884957994260
+713	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -2] with the constant -57	5822351905369922002
+714	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 27	9007563447489043312
+715	accepted	4750870562963095967
+716	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1] with the constant -21	8772428292396413020
+717	accepted	15924217557611645727
+718	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -1] with the constant 108	860345205747418946
+719	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 50	1744121921028024473
+720	accepted	2849493225168816197
+721	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 1] with the constant 25	2191247144702174833
+722	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 184	8477524628747223618
+723	accepted	10083078255801488984
+724	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant 56	2567779110220236699
+725	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 464	7394251121346219001
+726	accepted	1713700285427158503
+727	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant -65	3579106394053734166
+728	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 43	12052734229536972351
+729	accepted	1889508556852654167
+730	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, 2] with the constant -16	4444681714082969134
+731	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 66	8214610523021775788
+732	accepted	8785422832123603105
+733	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2] with the constant 54	14167821046113718956
+734	accepted	14419437546437987055
+735	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, 0] with the constant -33	922361070068092675
+736	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 186	11464981831038908370
+737	accepted	7702949868059012043
+738	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2] with the constant 104	4379968434501317863
+739	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 132	4757220044245801420
+740	accepted	10346647125681622526
+741	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, -1] with the constant 69	15118296821653693305
+742	accepted	6935904803964605459
+743	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 2] with the constant 95	17606412932819104426
+744	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 96	1637524159730913131
+745	accepted	9202205704394731448
+746	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 0, -2] with the constant 65	877374885258049583
+747	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 262	6826541622365515372
+748	accepted	9453617822204936338
+749	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, -1] with the constant 60	9934598452989796557
+750	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 292	17823832991894426495
+751	accepted	12699368799241964981
+752	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, 2] with the constant -31	17215047128515953437
+753	accepted	2892709030630211915
+754	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -2] with the constant 3	8374038460498310547
+755	accepted	676454994064431309
+756	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2] with the constant -11	1474784569181913659
+757	#: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 7	11666391747044049708
+758	accepted	5244563411853366826
+759	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 7, 5, 0] with the constant -25	12052432371945935760
+760	#: this evidence is refused: line 10 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 33	13879791143943573678
+761	accepted	3396743917621954218
+762	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1, 2] with the constant 3	2000811158463848387
+763	accepted	17392052669938598554
+764	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-4, 0, -4] with the constant 6	17125612722145765652
+765	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 10	14882616164205896738
+766	accepted	2960691227088626546
+767	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 4, -2] with the constant 0	13029402372161201309
+768	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 288	17321532448253015396
+769	accepted	4233964788993049574
+770	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 4, -1] with the constant 12	18398869673614547415
+771	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 160	9300691099577396764
+772	accepted	536297747063657163
+773	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, -1] with the constant 18	17615774971401867162
+774	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 56	8848147832163664229
+775	accepted	8982989964661380914
+776	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 0, -4] with the constant 25	4255147438585299640
+777	accepted	7405614461604068266
+778	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -2, 6] with the constant 6	16680734643420367271
+779	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 24	11037695180077422176
+780	accepted	16922709385971200548
+781	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, 0] with the constant 8	10158027909406996002
+782	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 220	9137472030479869420
+783	accepted	10479395575981328911
+784	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -4, 1] with the constant 8	4215590713773056124
+785	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 40	5574354072628573384
+786	accepted	186376018036161430
+787	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 5, 0, 1] with the constant -7	3072369852807503967
+788	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 84	5918809490905114535
+789	accepted	14558536518719398018
+790	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 5, -4] with the constant 31	9588100540705238890
+791	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 42	5313320758021833838
+792	accepted	14791355556152657799
+793	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, -1, -1] with the constant 4	12340831312083239878
+794	accepted	13062669410054417391
+795	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, -1, 0] with the constant 0	11144485130145029251
+796	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 24	15791635767949525509
+797	accepted	12605292636554338295
+798	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 0, -2] with the constant 18	12942834673531647560
+799	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 73	12932123417269192260
+800	accepted	17871118746569711782
+801	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-4, 0, 6, 7] with the constant 4	2866470108301239678
+802	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 68	1528242598330651157
+803	accepted	9543962417920592933
+804	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 5, 5, -2] with the constant 23	1913962175693379218
+805	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 500	16287551941863018023
+806	accepted	12698265790482261082
+807	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 24	10865636519210875981
+808	accepted	4451982629798185498
+809	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1] with the constant 6	10082244550072404884
+810	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 3	3930995489284107845
+811	accepted	8428719173954319706
+812	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 4, 2] with the constant 0	14591087080633264026
+813	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 4	6669836316290841020
+814	accepted	6168575370680840073
+815	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [4, 1, -2, 0] with the constant -9	2133905621335638815
+816	accepted	196093699353110986
+817	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [4, -2, -6, 0] with the constant 34	6439608805575809871
+818	accepted	7593955325147658685
+819	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 6, 2, 1] with the constant -3	14014999980408132562
+820	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 12	731463750233985976
+821	accepted	12663772327053279355
+822	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -2, 0] with the constant -9	3252430580441448118
+823	accepted	10629106126078655466
+824	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 3, 0, 2] with the constant -9	16489827072010689616
+825	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	17563081861893418319
+826	accepted	5945947294540076519
+827	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 4, 2] with the constant -2	12746737658783364813
+828	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 36	10607151893740349879
+829	accepted	10259151199130559764
+830	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 1, -1] with the constant 4	10970855692447537600
+831	accepted	9934398767012881729
+832	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 0, -1] with the constant -3	4681026448193784613
+833	accepted	14033921382494969489
+834	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1] with the constant 3	13392652965711224194
+835	accepted	16306060093692847813
+836	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 0, 0, 1] with the constant -1	14030129362358637746
+837	accepted	2108317965431188603
+838	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 1, -1] with the constant 13	12516984629835316483
+839	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 9	6164751957921540865
+840	accepted	6928454479778225051
+841	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 0, 0] with the constant 4	1185215515717918781
+842	accepted	10633409466009217433
+843	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, -1] with the constant -14	4043319124964098345
+844	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 2	8625523208451712956
+845	accepted	14624919914673278661
+846	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 0] with the constant 11	13295630264358487582
+847	accepted	17476548837120685401
+848	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0] with the constant 8	16626879430028174359
+849	accepted	12554284590895359737
+850	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -2, 1] with the constant 7	8904311274940210459
+851	accepted	4911881786948622159
+852	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0] with the constant 7	12934578268423611443
+853	accepted	8494140208424470187
+854	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, -2, 2] with the constant 6	6861020490388264458
+855	accepted	1661103092264767616
+856	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 0] with the constant 2	859607995613547837
+857	accepted	17756138208732855622
+858	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -1, 2] with the constant -39	15261904969261698468
+859	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 30	13704032839072221318
+860	accepted	7421328978770507855
+861	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 1] with the constant -17	4926689401527138554
+862	accepted	8974419704630863169
+863	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 4, 0, 0] with the constant 6	3382239898222362143
+864	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 424	15699507751293118623
+865	accepted	9416947503536889495
+866	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 5, 3, -2] with the constant 60	508160429300379117
+867	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1848	5626477452642661954
+868	accepted	6669559117831966869
+869	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, 1] with the constant -112	6391772713775810137
+870	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1816	14105171975364040087
+871	accepted	8384230220240994747
+872	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2] with the constant 0	3523378077672095336
+873	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 444	18020244703484235893
+874	accepted	935083731028292875
+875	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -8, 6, 6] with the constant -62	14052264372195665089
+876	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 72	3843674310172102721
+877	accepted	9053800388260935828
+878	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 0, 0] with the constant 222	9335807728866804774
+879	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 932	5117614883238331566
+880	accepted	13165292114062901444
+881	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 1] with the constant -6	17005466249568181071
+882	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 93	10402392598194602050
+883	accepted	3270459489625611738
+884	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, -3, 0] with the constant 0	8339434257216060762
+885	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 6	13959070986333257311
+886	accepted	2078187871748840889
+887	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -2, -1] with the constant 42	4584854814544002452
+888	accepted	18336227832068246989
+889	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [3, 0, -2, 0] with the constant 305	10238910694802022899
+890	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 22000	6653491828445883301
+891	accepted	13409599951730798136
+892	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 4] with the constant 57	4832548036682478126
+893	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 109	6206216791682825428
+894	accepted	13769349362262632656
+895	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 0, -5, 3] with the constant 168	4489102553806806225
+896	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 273	1655902997956761974
+897	accepted	385701673751048132
+898	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-5, 0, -4, -1] with the constant 240	6801756265306319650
+899	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 228	18296778163284545012
+900	accepted	1592130247147141882
+901	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 3, 0, 0] with the constant -65	9404763424520485629
+902	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 226	4857513610348952600
+903	accepted	14092873720870354071
+904	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 3, -2] with the constant 65	15483959026059887514
+905	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 788	11013355364021898518
+906	accepted	12826620145844738699
+907	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -3] with the constant 150	8191581132838375869
+908	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 440	9611713287669005850
+909	accepted	17379400104707456929
+910	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -3, -2] with the constant 166	16924141985233455189
+911	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 332	16820429079050715965
+912	accepted	8337357858119154305
+913	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [6, -2, 0, 0] with the constant -330	3104837841969027568
+914	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 276	16555719609624990029
+915	accepted	5557236780053908706
+916	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [4, -2, -2, 0] with the constant 57	17364971494628832028
+917	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 111	17347266555119790688
+918	accepted	13597197894304475910
+919	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, -5] with the constant 6	2401577766647258210
+920	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 36	11860105277494009629
+921	accepted	7151458229125122486
+922	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 8, -2, 4] with the constant 8	15541785655288120003
+923	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 272	12945122447090013400
+924	accepted	8735541146622258167
+925	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [6, 0, 2, 2, -2] with the constant 2	10276778884465102707
+926	#: this evidence is refused: line 10 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 800	9288627961348197556
+927	accepted	4332801585158245477
+928	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 2, -2] with the constant 2	6949897013447510471
+929	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 20	9752510989646214150
+930	accepted	16200807439279752457
+931	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 0, 0] with the constant 0	11606196225300028008
+932	accepted	4298253041181075645
+933	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 6, -2, -4] with the constant -8	10384736583118703755
+934	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 10	12023155541776131078
+935	accepted	4827870008132011735
+936	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -4, 0, 5] with the constant 8	7841849188488823527
+937	accepted	11918339067584176680
+938	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 1] with the constant 0	11476020667236851701
+939	accepted	13354578075514032095
+940	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, 0] with the constant -1	16052193591795249911
+941	accepted	6733093181073347395
+942	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, 0, 0, 1] with the constant 0	5358794020744804974
+943	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 4	12899970648052473610
+944	accepted	15205008491724222753
+945	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -5, 3, -2] with the constant 7	15351502527390201740
+946	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 370	684388853124363352
+947	accepted	6955183393736665793
+948	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 4, 0, 2, 0] with the constant 2	2022158706274036796
+949	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 8	6934186093209417199
+950	accepted	1336000507445938906
+951	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 1, -2] with the constant 4	1942901551097554076
+952	accepted	7058375055115545603
+953	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 3, 2, 3] with the constant -4	12554392181829172885
+954	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 108	6978730764723103439
+955	accepted	17184166992545606108
+956	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 4, 4, 4, 0] with the constant -4	12672324886400352334
+957	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 8	10637408893442581991
+958	accepted	11180326342084152533
+959	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [3, 0, -3, 0, 0] with the constant 3	7931498893262831065
+960	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 6	11153056326106709530
+961	accepted	2373089277782377476
+962	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 5, 0, -4] with the constant -4	1212526806645446220
+963	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 76	6755369966221924474
+964	accepted	14142292545724574141
+965	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [4, 0, 0, 4, 0] with the constant -4	1911453218233663345
+966	accepted	18402237345029582586
+967	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [4, 0, -2, -2, 2] with the constant 6	2190189180660657448
+968	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 48	13356821889020901187
+969	accepted	7777433821868012066
+970	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 0, -2] with the constant 4	15931178499817289860
+971	#: this evidence is refused: line 11 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	12273052213749551149
+972	accepted	2201864681624650252
+973	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [4, -2, 0, 0, 0] with the constant 6	5219856586249704359
+974	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 168	2893876739315931785
+975	accepted	1214124098961349846
+976	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 0, -2, 2] with the constant 0	2636666429513310378
+977	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 4	1553845786968177982
+978	accepted	4384368727250079399
+979	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 6, 0] with the constant 6	14574068460266701632
+980	accepted	4788483273471817350
+981	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 1, 1] with the constant -1	13824732303324877781
+982	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 1	14344837521695464673
+983	accepted	16007324110774963610
+984	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, -2, 0] with the constant 3	4688738512319913694
+985	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 16	3659146635326910691
+986	accepted	2924590710754000773
+987	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 4, -2, 2] with the constant 5	6294212428854354937
+988	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 16	450454907563900341
+989	accepted	15770909311590205459
+990	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 0, 4, 4, -3] with the constant -2	3481445307525530716
+991	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 2	14943550965471042051
+992	accepted	2205668381007589313
+993	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, -1] with the constant 1	12585130816016001128
+994	accepted	15923029216359375220
+995	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, -1, 1] with the constant 0	15675378545503074939
+996	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 1	13476622678187432397
+997	accepted	5355240231423136609
+998	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -2, -2, -2] with the constant 6	5492028452715027517
+999	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 4	12628271210545301350
+1000	accepted	924756335324167784
+1001	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 1, -1, -1] with the constant 2	5082346453806802312
+1002	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 52	9218894131946874652
+1003	accepted	5329890608802986458
+1004	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-6, 6, 0, 4] with the constant -1	9116541698799840486
+1005	accepted	7036408404112068266
+1006	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 5, 0] with the constant -1	8374015722357592977
+1007	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 38	5540955647187504704
+1008	accepted	9777588181220070666
+1009	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 1, 1, -2] with the constant 3	10726796460012886256
+1010	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 14	5723143151404196737
+1011	accepted	956693894388494320
+1012	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 2, 0, 0, -4] with the constant 2	10546044416955357927
+1013	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 4	6331390543540528595
+1014	accepted	161862955054662095
+1015	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-4, 0, 2, 0, -2] with the constant -2	18370813552977839921
+1016	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 20	3847384445757629515
+1017	accepted	7163910996653054335
+1018	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, 2, 4] with the constant 0	16182996089463308717
+1019	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 20	17863251487142445301
+1020	accepted	15312978947406585896
+1021	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 0, 2, 0, 0] with the constant 0	12066746112995664048
+1022	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 3	2310379332582851229
+1023	accepted	10392807862575846965
+1024	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, -2, 4] with the constant 0	14453118496105731449
+1025	accepted	16967857755523882113
+1026	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, 2, 0] with the constant 0	12662927714012017664
+1027	accepted	13347022620935063715
+1028	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-4, 2, 0, 0] with the constant -2	10731682522538402613
+1029	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 32	1994191664683519926
+1030	accepted	15940721815203866246
+1031	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 0] with the constant 5	11625948885826026120
+1032	accepted	13766999429790356341
+1033	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 0, 3, 1, -1] with the constant 1	1027068459157167586
+1034	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 1	10323685340635801239
+1035	accepted	12929722268845034607
+1036	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 4, 2] with the constant 3	3352084125094412332
+1037	accepted	11622710758381167539
+1038	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, 2, 4] with the constant -2	8291334050836620233
+1039	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 6	17356866149255657874
+1040	accepted	7313542636340209971
+1041	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -1, -2] with the constant 2	18082522089549824709
+1042	accepted	7455970045881311195
+1043	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 2, 2, 0, -1] with the constant 2	10237340752395458571
+1044	accepted	2373352873367102542
+1045	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 5] with the constant -3	10534508488212482753
+1046	accepted	3123158367057320528
+1047	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, -1, 0, 0] with the constant 2	11167166787218113036
+1048	accepted	10565471603952328706
+1049	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, 2, -2] with the constant -2	10134408129184439136
+1050	#: this evidence is refused: line 10 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 1	11907245519200045541
+1051	accepted	3119900925148046427
+1052	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [3, -1, 0, 2] with the constant 5	6506607120189089420
+1053	accepted	11498918275456719617
+1054	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, -2] with the constant 8	12657340594103094555
+1055	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 40	8205431507485967843
+1056	accepted	7440091423521076202
+1057	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1, 2, -1] with the constant 1	14928452225838647936
+1058	accepted	5853183574880465944
+1059	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [4, 2, 1, 5, 0] with the constant -4	12653465693357509704
+1060	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 2	5451911509761868958
+1061	accepted	4615624271134804554
+1062	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -5, 3] with the constant 3	17529097417513552352
+1063	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 46	16465742154556780171
+1064	accepted	8791967927337260423
+1065	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, -2, 6] with the constant 10	15350696796054229482
+1066	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 800	4470966211077123852
+1067	accepted	12067253979155955829
+1068	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 3, 1, 0] with the constant -1	16347206805174773034
+1069	accepted	18176569495898536603
+1070	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 2, 0, 2, 0] with the constant 2	6149703800228174665
+1071	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 2	16048561596834824453
+1072	accepted	13099289321635160605
+1073	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 1, -1, 2] with the constant -1	16645835336029919074
+1074	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 2	3715437049251188559
+1075	accepted	13712803626865910680
+1076	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 0, 4, -6] with the constant 2	10074142556780681041
+1077	#: this evidence is refused: line 11 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 896	2010690379524457382
+1078	accepted	16429369940322174209
+1079	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [3, 3, 2, -3, 0] with the constant 7	15865658526319621382
+1080	accepted	10593648343244670581
+1081	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, 2, 1] with the constant -3	16897371902681252162
+1082	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 1	9820796148199783436
+1083	accepted	15748173530614943890
+1084	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 2, 0, 1] with the constant -4	11235070541942205833
+1085	accepted	6509498386777460280
+1086	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 0, 5, 0] with the constant -8	16059926056217023023
+1087	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 72	8482440967324293451
+1088	accepted	10829332238160978131
+1089	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -6, 6, 6] with the constant 8	11872077544905246764
+1090	accepted	6133927858751393318
+1091	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, -3] with the constant 2	7083661586916931737
+1092	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 160	4356438610521403227
+1093	accepted	5833536725104179430
+1094	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-4, 0, 4, 8, 4] with the constant -2	8938202828833812001
+1095	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 32	8339549399726143514
+1096	accepted	17289481865129933812
+1097	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 3, 4, 0] with the constant -1	16746137048518958924
+1098	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 22	4007664411214847817
+1099	accepted	18256821590780098545
+1100	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 0, 0] with the constant 0	6794350394193264150
+1101	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 1	15932599930638411470
+1102	accepted	1668924006796992996
+1103	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, -2, 2] with the constant 6	5392511238468969788
+1104	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 160	17494828282133980561
+1105	accepted	283363096787733748
+1106	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, -2, 4] with the constant 5	13408202949739367907
+1107	#: this evidence is refused: line 9 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 128	10903105115979704796
+1108	accepted	10643788255676672741
+1109	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, 2] with the constant 0	7194060281940812991
+1110	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 4	17383228681962668635
+1111	accepted	14733551939245752133
+1112	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 1, 2] with the constant 1	5823075047733513468
+1113	#: this evidence is refused: line 10 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 304	10793892763714724746
+1114	accepted	9866359716732413845
+1115	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 1, -3, 1, 0] with the constant 6	6495018178940144201
+1116	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 11	7670854052737457664
+1117	accepted	3086745214582329912
+1118	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-3, 2, 2, 0] with the constant 3	4849820822169144798
+1119	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 108	16895558437854173171
+1120	accepted	12788917730023994432
+1121	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, -1, 2, 2, 0] with the constant -1	2907357178843595212
+1122	#: this evidence is refused: line 9 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 176	10734023785107531712
+1123	accepted	13291906769656587128
+1124	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [6, 0, -4, -4] with the constant 4	16464302738019161046
+1125	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 96	5789442003881088222
+1126	accepted	12566145535598998182
+1127	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, 1] with the constant -1	14321693668895544226
+1128	accepted	6502134908473827349
+1129	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 2, 0] with the constant -2	3623849253183078619
+1130	accepted	1632619277274673720
+1131	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, 0, 3] with the constant -5	8185270689048055497
+1132	accepted	10434386039298655610
+1133	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 4, 1, -3] with the constant 3	6145894577448591597
+1134	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 240	464714734845426487
+1135	accepted	13476273256669566454
+1136	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, -3, 3] with the constant 4	17155376727567404732
+1137	accepted	16325202193266940382
+1138	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, -1, 0, -3] with the constant 4	15039308167069249673
+1139	accepted	2273791606229174180
+1140	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 0, 6, 2] with the constant -2	15921896260695234046
+1141	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 80	18353873336336873842
+1142	accepted	10484344720547393204
+1143	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 0, 0] with the constant 4	14623302038164871466
+1144	accepted	9947278660874617631
+1145	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, -1, 0, 2] with the constant 3	10482883452076243424
+1146	#: this evidence is refused: line 11 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 62208	2913178685303095562
+1147	accepted	15255149004503234213
+1148	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2, 0] with the constant 0	8506814880834623141
+1149	accepted	4497351005484232802
+1150	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 1, 1, -2] with the constant 3	3575155876795748217
+1151	#: this evidence is refused: line 10 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 8	11202227793263891972
+1152	accepted	5449301874314732025
+1153	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 3, -1] with the constant 0	2099297550914704704
+1154	accepted	12412576272533577144
+1155	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 0, 3] with the constant 7	2200829164298404086
+1156	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 16	2862898640002429960
+1157	accepted	721159650019716841
+1158	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, -6] with the constant 4	490886231356248532
+1159	accepted	6323635837967882041
+1160	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 1, -2] with the constant -2	13021245188371985019
+1161	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 10	11821305804473136455
+1162	accepted	13874748777601909720
+1163	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [6, -1, 1, 2, 0] with the constant -2	14423047783979559343
+1164	accepted	15023420426605424248
+1165	accepted	15613814176777044036
+1166	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 5, 4, 0] with the constant -2	17249569104388854972
+1167	accepted	14329065427344628544
+1168	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 0, 3] with the constant 5	6890277522312651096
+1169	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 108	1625399439052165170
+1170	accepted	17509509526764124676
+1171	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, -1, 1, 1, 1] with the constant 1	3676376387838654065
+1172	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 4	5867789134394631139
+1173	accepted	1477657375874939493
+1174	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 2, -1] with the constant -1	11822537144721090866
+1175	accepted	3595121105268663234
+1176	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, -1, 1] with the constant -3	7411610572706741868
+1177	#: this evidence is refused: line 8 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	15902620629448090043
+1178	accepted	5548047446060531266
+1179	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 4, 0, -2] with the constant 7	5159848391445815761
+1180	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 44	14462931946123353506
+1181	accepted	15988665325828156562
+1182	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, -2, 0, 2, -2] with the constant 0	17813500350266026915
+1183	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 4	539847724664673854
+1184	accepted	6956614434590932303
+1185	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 0, 6] with the constant -4	96620408522973669
+1186	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 14	11539805739991935605
+1187	accepted	3601922670991810435
+1188	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, -4, 0, 2, 4] with the constant -1	18093247040123556784
+1189	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 42	14076506714583318317
+1190	accepted	12218625465833561732
+1191	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, -1, -2, 0, -4] with the constant 5	2655251981200792463
+1192	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 348	9798039539688133139
+1193	accepted	14824649104562705306
+1194	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 1, 2, 0, -1] with the constant 3	10242698722491131050
+1195	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 24	5470232268571002068
+1196	accepted	16861269487415573225
+1197	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 0, 0] with the constant 4	17978879293031840269
+1198	accepted	10516290589223253859
+1199	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 0, 2, 1] with the constant 0	11822970949024426465
+1200	#: this evidence is refused: line 6 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 72	12328397357843320787
+1201	accepted	12708791066334443157
+1202	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -6, 4, -1] with the constant 0	18025346340702101815
+1203	accepted	4878701927889472915
+1204	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -6, -6] with the constant 6	16094111362981644210
+1205	accepted	12925102700378987434
+1206	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, -6, 0, 3] with the constant 8	14339143957878560072
+1207	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 896	10831118039973778891
+1208	accepted	5320443541792757335
+1209	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 0, 1] with the constant 0	15093291350427482102
+1210	accepted	15725876624345808062
+1211	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 3, 0, 0] with the constant -3	2359680923823290973
+1212	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 3	7154850434426701170
+1213	accepted	5513641697045373729
+1214	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 5, 1, -2, 2] with the constant 4	3108759869119394698
+1215	#: this evidence is refused: line 9 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 4480	3311722584117470782
+1216	accepted	18427172979691114284
+1217	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 0, 0, 4, -3] with the constant 3	2801685497417356705
+1218	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 3	2722478234683854687
+1219	accepted	1560976347335937041
+1220	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 2, 2, 0] with the constant 0	7860126034796229157
+1221	accepted	8658854713873601266
+1222	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-2, 0, 4, 0] with the constant 0	15792261420244117981
+1223	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 8	5353137027521936528
+1224	accepted	15505243770610256170
+1225	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1, -1] with the constant -1	17294309851412638252
+1226	accepted	14310394379261697526
+1227	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -2, 2, 2] with the constant 9	13753041235882704654
+1228	accepted	5602621995735975258
+1229	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-5, 0, 0] with the constant 3	16861976873368847356
+1230	accepted	12796450531818994180
+1231	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-4, 2, 3, 0] with the constant 6	7417184421668073022
+1232	#: this evidence is refused: line 4 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 18	6918969945457963489
+1233	accepted	16447385215876342937
+1234	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -4, 1, 3] with the constant -2	2058096347533960265
+1235	accepted	6631135043361885322
+1236	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 0, 1, 0, -2] with the constant -2	5594349157441906396
+1237	accepted	11567147554816891874
+1238	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -1, 2, -1, 1] with the constant 0	646909229486364441
+1239	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 3	5956985022013277082
+1240	accepted	6374309673094476163
+1241	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, -1] with the constant -1	10474921092411052693
+1242	accepted	14946961748694319763
+1243	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [4, 0, -4, -4] with the constant -2	6093249537507834453
+1244	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 120	14526828167493733301
+1245	accepted	9336887636813017255
+1246	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -6, 6, 6] with the constant 4	4954845398514089743
+1247	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 22	9321686371333920689
+1248	accepted	1172243021711370689
+1249	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, -1, 1, -1] with the constant 2	15077820422274616337
+1250	#: this evidence is refused: line 3 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 7	16718417100933957646
+1251	accepted	2265740134496747860
+1252	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 4, 2, 2] with the constant 0	5477860535682378091
+1253	#: this evidence is refused: line 5 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 20	16728848552033574273
+1254	accepted	10000032548028722765
+1255	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-3, 4, 0, 2, 2] with the constant 7	13955080072339362569
+1256	#: this evidence is refused: line 13 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 624	13340715915405135026
+1257	accepted	14660967192078423126
+1258	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, -6, 6, 5, 2] with the constant -6	14968138728396439961
+1259	#: this evidence is refused: line 7 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 60	3686392821846271670
+1260	accepted	768166836204564129
+1261	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 3, 1, 0, 1] with the constant -1	1341546439813051874
+1262	accepted	8654273502937810268
+1263	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, -2, 4] with the constant 3	6288158734203229897
+1264	#: this evidence is refused: line 2 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 10	6197446982912153122
+1265	accepted	8003706933664843298
+1266	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 2	2280023615955509015
+1267	accepted	12928084826219263071
+1268	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 2] with the constant -7	13504710382821853545
+1269	accepted	5525538814442073872
+1270	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 4	9378094512989977320
+1271	accepted	9748131665421665950
+1272	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 19	2397091628069282921
+1273	accepted	11482975952746458459
+1274	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 11	18202023930285693151
+1275	accepted	5211848328936215424
+1276	accepted	18424806546685402263
+1277	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 15	15158483004347548314
+1278	accepted	2467184690275623156
+1279	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 23	6752697888609156228
+1280	accepted	15666924794112800500
+1281	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 12	14648833476543327768
+1282	accepted	1107616595314694557
+1283	accepted	3876533666975901455
+1284	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 9	10111372024022582314
+1285	accepted	655689360546993412
+1286	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 3	15211768205814347208
+1287	accepted	3560288554145265735
+1288	accepted	12339944123562749556
+1289	accepted	6017278891344842476
+1290	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 6	6236866460185150139
+1291	accepted	9569842478816381070
+1292	accepted	1057953937618771092
+1293	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 8	7074183530243155058
+1294	accepted	12113758895899685562
+1295	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 5	15275937711537877084
+1296	accepted	4975975170356502669
+1297	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 4	5022297666088727676
+1298	accepted	11260161643293865428
+1299	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 2, 0, 0] with the constant -5	6437412998052516488
+1300	accepted	2360743656850989821
+1301	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 7	9901272249975760638
+1302	accepted	18243772892751772824
+1303	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 8	7297316190177682580
+1304	accepted	1402601854661122837
+1305	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 10	9041468429156043686
+1306	accepted	3508240238806424645
+1307	accepted	10552767860544561119
+1308	accepted	15378788012465605037
+1309	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 16	7725581254459755412
+1310	accepted	1137928093524447748
+1311	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 45	8608911371313640524
+1312	accepted	11343406885024969955
+1313	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 3	4057766895005153272
+1314	accepted	17795471492315378777
+1315	accepted	20611708718142825
+1316	accepted	15690686893761376770
+1317	accepted	12298633304714551535
+1318	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 5, 0, 0] with the constant -4	10928947161447349437
+1319	accepted	3551117048525467751
+1320	accepted	3222419556927025571
+1321	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 19	13163125347014425887
+1322	accepted	6884301177712037309
+1323	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 13	15683073942382905301
+1324	accepted	8690267901242334511
+1325	accepted	13654793104188847766
+1326	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 14	5585928275188482138
+1327	accepted	3761892497465395018
+1328	accepted	3211542523404911880
+1329	accepted	4806333056747935552
+1330	accepted	2981355473788965826
+1331	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 2	11650559614146102403
+1332	accepted	2394120418558146103
+1333	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 37	13596524764187274675
+1334	accepted	10725902008072681535
+1335	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 1	14386895544510212395
+1336	accepted	11534232631661022056
+1337	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 11	1715447152917444122
+1338	accepted	11464445748009852195
+1339	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 1	11447356555378582684
+1340	accepted	2336544858058819832
+1341	accepted	2798396212187858364
+1342	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 6	9474513031032447620
+1343	accepted	10455776514162398832
+1344	accepted	17461197631214287747
+1345	accepted	8791638264560712287
+1346	accepted	8857010797700197051
+1347	accepted	6616985526038418402
+1348	accepted	3745762705396852510
+1349	accepted	4484951128415302441
+1350	accepted	7102669934840913334
+1351	accepted	8597915366710467811
+1352	accepted	1088674215597530463
+1353	accepted	15060911838334504148
+1354	accepted	9529918175833106221
+1355	accepted	2648300151803516165
+1356	accepted	12418337619574430493
+1357	accepted	9788336794997519181
+1358	accepted	2044055180031156950
+1359	accepted	1245590998821722460
+1360	accepted	3416037959470990091
+1361	accepted	6580100478591572067
+1362	accepted	8947343178893195271
+1363	accepted	4378159278085959499
+1364	accepted	2343427500660308984
+1365	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 9	10602981222116050024
+1366	accepted	2414243933077404022
+1367	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 22	4498681967178654425
+1368	accepted	16228456595151474818
+1369	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 27	16275202774163434505
+1370	accepted	6046225938169266459
+1371	accepted	14434431481317693986
+1372	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 70	11687071186695434230
+1373	accepted	2986917714100110399
+1374	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 92	17755949995272357800
+1375	accepted	18408401720040645971
+1376	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 109	11331430167890691199
+1377	accepted	5374385480956074506
+1378	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 110	2181373942347994896
+1379	accepted	13446670305415019721
+1380	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 25	8874197850462175018
+1381	accepted	6148770924749268102
+1382	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 27	1268177806933920184
+1383	accepted	8335853688840429004
+1384	accepted	13604381729035375514
+1385	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 152	17763176272933262706
+1386	accepted	5287383962619346227
+1387	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 80	3512617886232027107
+1388	accepted	4952570099726550725
+1389	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 156	13520631577213173569
+1390	accepted	5994324658895565644
+1391	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 43	5424904178913173481
+1392	accepted	8404113428424562822
+1393	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 59	9274071995249554404
+1394	accepted	17213908755034430670
+1395	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 76	998429499349510758
+1396	accepted	2158139687444524493
+1397	accepted	11878622979672908425
+1398	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 226	17202612563932718879
+1399	accepted	16146622739896785142
+1400	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 86	12704889334985171854
+1401	accepted	15009802265236427892
+1402	accepted	8759371231125148172
+1403	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 120	11900421648745855711
+1404	accepted	1101595944677325827
+1405	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 107	8708668018918238868
+1406	accepted	6098311959075481743
+1407	accepted	622726994644687436
+1408	accepted	18047215585430179525
+1409	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 20	5513267247933703673
+1410	accepted	15689585202752808880
+1411	accepted	2204796368193532463
+1412	accepted	16857293327950241831
+1413	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 81	16083370880709825682
+1414	accepted	12612296657834703076
+1415	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 36	4512724224578097689
+1416	accepted	2728364884206379398
+1417	accepted	14299317416514553024
+1418	accepted	6294788957213998946
+1419	accepted	7400108809986473458
+1420	accepted	7130821033890583886
+1421	accepted	17187890808008782051
+1422	accepted	6150913557380392507
+1423	accepted	17810981742863001649
+1424	accepted	2557910147576239054
+1425	accepted	1215352865966780371
+1426	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 271	264594219046912695
+1427	accepted	9116323756575468935
+1428	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 413	7475202095935758430
+1429	accepted	2199099170059288350
+1430	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 18	2436393385031267775
+1431	accepted	16106710538103799444
+1432	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 215	1492921595310425940
+1433	accepted	12996653309851932254
+1434	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 204	5340485834919009652
+1435	accepted	14332550837192272708
+1436	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 47	987193474040907992
+1437	accepted	3172373032569060147
+1438	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 6	12386226406751524789
+1439	accepted	6487344322238146331
+1440	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 1	3084523928138094619
+1441	accepted	16513269061089752002
+1442	accepted	16088062981966237804
+1443	accepted	1417939172729824250
+1444	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 15	6108326298586043217
+1445	accepted	17191252720028010244
+1446	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 2	8622510439142027088
+1447	accepted	12606878596243168341
+1448	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 30	13783386376597103076
+1449	accepted	8667932431469453978
+1450	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [9, 0, 0, 0, 0] with the constant -7	2209027784563222094
+1451	accepted	7751547959455924911
+1452	accepted	16711556896250726406
+1453	accepted	17136674567636099192
+1454	accepted	8288791071386463375
+1455	accepted	6789519579908092769
+1456	accepted	17240684349113385319
+1457	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 2] with the constant -3	4693678500346270110
+1458	accepted	18006651795463640891
+1459	accepted	14612877438496318234
+1460	accepted	11954321637315723289
+1461	accepted	13956369037433323312
+1462	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 5	18299853120911446218
+1463	accepted	8267115426272313271
+1464	accepted	18023803927818661147
+1465	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 3	12487798986540109342
+1466	accepted	5923673037065635069
+1467	accepted	9280435211770201487
+1468	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 8	5865539973138255406
+1469	accepted	5882050345545317053
+1470	accepted	12453857939864623455
+1471	accepted	3024277402435020746
+1472	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 4, 0, 0] with the constant -7	16297473125239376844
+1473	accepted	12360400780643040850
+1474	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0] with the constant 248	17065070581040008808
+1475	accepted	14756599561727093501
+1476	accepted	2161280781891709253
+1477	accepted	6392028063444571228
+1478	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 18	10640218756137181363
+1479	accepted	4987374171969297960
+1480	accepted	4101400606430753862
+1481	accepted	4845382093211625553
+1482	accepted	9358159882808956799
+1483	accepted	4783435695581909862
+1484	accepted	4481560394921561013
+1485	accepted	4583180999960165746
+1486	accepted	7345752117601965704
+1487	accepted	5756086432973367007
+1488	accepted	11791392294202535963
+1489	accepted	16221505543821089686
+1490	accepted	2674146639857531026
+1491	accepted	6127236662579188763
+1492	accepted	3124327484583883066
+1493	accepted	3351388895071341322
+1494	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0] with the constant 34	247280206372233484
+1495	accepted	5149850965644617777
+1496	accepted	147160992634170104
+1497	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (5272) has been reached	8152128733455370708
+1498	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [-1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3	11772777638754296883
+1499	#: this evidence is refused, but the reason can't be read:	7918194471899805599
+1500	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (5857) has been reached	9820009884902403211
+1501	#: this evidence is refused, but the reason can't be read:	1312591552628203217
+1502	#: this evidence is refused, but the reason can't be read:	17083885814737440487
+1503	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (5858) has been reached	17336290420034965697
+1504	accepted	12260918827313344698
+1505	#: this evidence is refused, but the reason can't be read:	2154101746533995493
+1506	#: this evidence is refused, but the reason can't be read:	13784291444009246022
+1507	#: this evidence is refused, but the reason can't be read:	16584568902780334166
+1508	#: this evidence is refused, but the reason can't be read:	12008021159199491425
+1509	#: this evidence is refused, but the reason can't be read:	7484037868644202194
+1510	#: this evidence is refused, but the reason can't be read:	14975305753470993509
+1511	#: this evidence is refused, but the reason can't be read:	8806922725432813318
+1512	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (4548) has been reached	10940527921597335858
+1513	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -3	1234751161383656067
+1514	#: this evidence is refused, but the reason can't be read:	15053483832235498522
+1515	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (5053) has been reached	2600042489459187528
+1516	#: this evidence is refused, but the reason can't be read:	14346797425159682707
+1517	#: this evidence is refused, but the reason can't be read:	3167875902844540158
+1518	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (5054) has been reached	1922579344081954314
+1519	accepted	18431590581352884601
+1520	#: this evidence is refused, but the reason can't be read:	9515111233064299952
+1521	#: this evidence is refused, but the reason can't be read:	14067852763016298103
+1522	#: this evidence is refused, but the reason can't be read:	11610627213256590052
+1523	#: this evidence is refused, but the reason can't be read:	5119537584567491393
+1524	#: this evidence is refused, but the reason can't be read:	13837497685024368846
+1525	#: this evidence is refused, but the reason can't be read:	9105853402451599174
+1526	#: this evidence is refused, but the reason can't be read:	5912777227066540395
+1527	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (3977) has been reached	11678953755815474056
+1528	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [7, 7, 7, 9, 13, 4, 7, 17, 9, 14, 13, 10, 16, 8, 12, 6] with the constant 3	4551762460535959034
+1529	#: this evidence is refused, but the reason can't be read:	15730103403400899144
+1530	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (4418) has been reached	17825820747301814629
+1531	#: this evidence is refused, but the reason can't be read:	15861924771866866383
+1532	#: this evidence is refused, but the reason can't be read:	7292147983531182149
+1533	accepted	7250538926756991338
+1534	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (4419) has been reached	4884181039470658118
+1535	#: this evidence is refused, but the reason can't be read:	9525319967965641082
+1536	#: this evidence is refused, but the reason can't be read:	2039900211588668113
+1537	#: this evidence is refused, but the reason can't be read:	13967294359472777536
+1538	#: this evidence is refused, but the reason can't be read:	1726151190695882491
+1539	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (3643) has been reached	4497558097186607845
+1540	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [6, 9, 3, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 4	4582553964807787833
+1541	#: this evidence is refused, but the reason can't be read:	2895992761904497353
+1542	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (4047) has been reached	12450242013308910649
+1543	#: this evidence is refused, but the reason can't be read:	12481415308827027558
+1544	accepted	16994072619528119084
+1545	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (4048) has been reached	14017589311643859491
+1546	#: this evidence is refused, but the reason can't be read:	520995715474979088
+1547	#: this evidence is refused, but the reason can't be read:	806407829858302010
+1548	#: this evidence is refused, but the reason can't be read:	13636039738635729908
+1549	#: this evidence is refused, but the reason can't be read:	17585737403254473009
+1550	#: this evidence is refused, but the reason can't be read:	8263622227334475625
+1551	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (4545) has been reached	4008637023443455250
+1552	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [5, 5, 0, 9, 0, 8, 0, 0, 0, 0, 8, 4, 0, 5, 1, 9, 6, 8, 9, 3, 8, 9, 0, 0] with the constant 3	201712396867708680
+1553	#: this evidence is refused, but the reason can't be read:	623064240024791378
+1554	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (5050) has been reached	14925424910817248334
+1555	#: this evidence is refused, but the reason can't be read:	8783421025506154231
+1556	accepted	1231763059679956332
+1557	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (5051) has been reached	17723373051859272620
+1558	#: this evidence is refused, but the reason can't be read:	4500305358876238318
+1559	#: this evidence is refused, but the reason can't be read:	4960776493701708087
+1560	#: this evidence is refused, but the reason can't be read:	4659455039687003050
+1561	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (335) has been reached	6851421979173405518
+1562	#: this evidence is refused, but the reason can't be read:	14957241704954354655
+1563	#: this evidence is refused, but the reason can't be read:	16715589644527994412
+1564	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (372) has been reached	3243892156125390092
+1565	#: this evidence is refused, but the reason can't be read:	1040247248538247058
+1566	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (373) has been reached	16548309281014112722
+1567	#: this evidence is refused, but the reason can't be read:	9452211253291247138
+1568	#: this evidence is refused, but the reason can't be read:	12961147434371782161
+1569	#: this evidence is refused, but the reason can't be read:	14693594256187250872
+1570	#: this evidence is refused, but the reason can't be read:	9014861774243844560
+1571	#: this evidence is refused, but the reason can't be read:	17222438494860768762
+1572	#: this evidence is refused, but the reason can't be read:	11401029485296243583
+1573	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (292) has been reached	14155401757238864023
+1574	#: this evidence is refused, but the reason can't be read:	2813208961518752997
+1575	#: this evidence is refused, but the reason can't be read:	667694314094072852
+1576	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (324) has been reached	12005923206287748923
+1577	#: this evidence is refused, but the reason can't be read:	13784065789121136968
+1578	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (325) has been reached	3087547610436726353
+1579	#: this evidence is refused, but the reason can't be read:	17262731675013477649
+1580	#: this evidence is refused, but the reason can't be read:	16593493924731083155
+1581	#: this evidence is refused, but the reason can't be read:	5974626057529745251
+1582	#: this evidence is refused, but the reason can't be read:	13946824002482615288
+1583	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (306) has been reached	15416999332012908218
+1584	#: this evidence is refused, but the reason can't be read:	10618081584698866880
+1585	#: this evidence is refused, but the reason can't be read:	14774909053290363498
+1586	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (340) has been reached	15948844943135838073
+1587	#: this evidence is refused, but the reason can't be read:	4769190548839301933
+1588	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (341) has been reached	5620602644414550838
+1589	#: this evidence is refused, but the reason can't be read:	4349617436080972972
+1590	#: this evidence is refused, but the reason can't be read:	9191998410184381940
+1591	#: this evidence is refused, but the reason can't be read:	1850018848036533604
+1592	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (378) has been reached	5107342375536504183
+1593	#: this evidence is refused, but the reason can't be read:	12905658483859430394
+1594	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (420) has been reached	8534678697926723079
+1595	#: this evidence is refused, but the reason can't be read:	14860411554517446063
+1596	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (421) has been reached	12431766406529767707
+1597	#: this evidence is refused, but the reason can't be read:	17713700214478962673
+1598	#: this evidence is refused, but the reason can't be read:	7031973885706110357
+1599	#: this evidence is refused, but the reason can't be read:	17209024566491401693
+1600	#: this evidence is refused, but the reason can't be read:	16488521327021090900
+1601	#: this evidence is refused, but the reason can't be read:	14816359745909028686
+1602	#: this evidence is refused, but the reason can't be read:	17358911858051276188
+1603	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (385) has been reached	1331319032571136225
+1604	#: this evidence is refused, but the reason can't be read:	11070019836048503362
+1605	#: this evidence is refused, but the reason can't be read:	7321992208712547454
+1606	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (427) has been reached	13227426984493068335
+1607	#: this evidence is refused, but the reason can't be read:	8956483196498978063
+1608	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (428) has been reached	15363158867073562800
+1609	#: this evidence is refused, but the reason can't be read:	8671187217330760393
+1610	#: this evidence is refused, but the reason can't be read:	8888647259911942978
+1611	#: this evidence is refused, but the reason can't be read:	2482359319036429985
+1612	#: this evidence is refused, but the reason can't be read:	11243062369935484059
+1613	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (358) has been reached	2392608609887774274
+1614	#: this evidence is refused, but the reason can't be read:	13546354828739117818
+1615	#: this evidence is refused, but the reason can't be read:	10065753705942428219
+1616	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (397) has been reached	224017016753829264
+1617	#: this evidence is refused, but the reason can't be read:	7499198495773019737
+1618	#: this evidence is refused, but the reason can't be read:	17734324063576014889
+1619	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (398) has been reached	13700299413181932823
+1620	#: this evidence is refused, but the reason can't be read:	13635520942900595598
+1621	#: this evidence is refused, but the reason can't be read:	11089618606942176340
+1622	#: this evidence is refused, but the reason can't be read:	15278066674070426782
+1623	#: this evidence is refused, but the reason can't be read:	9921187214889266697
+1624	#: this evidence is refused, but the reason can't be read:	11269268018174447166
+1625	#: this evidence is refused, but the reason can't be read:	17567814507020505865
+1626	#: this evidence is refused, but the reason can't be read:	1656229150486014661
+1627	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (626) has been reached	7196240172050480418
+1628	#: this evidence is refused, but the reason can't be read:	1701558362166410198
+1629	#: this evidence is refused, but the reason can't be read:	10321077771369320805
+1630	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (695) has been reached	3317622663788301790
+1631	#: this evidence is refused, but the reason can't be read:	13379008668430777272
+1632	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (696) has been reached	15458600936436834271
+1633	#: this evidence is refused, but the reason can't be read:	15646627853145336909
+1634	#: this evidence is refused, but the reason can't be read:	13529424099187081725
+1635	#: this evidence is refused, but the reason can't be read:	17818913837165197530
+1636	#: this evidence is refused, but the reason can't be read:	13248195363106778094
+1637	#: this evidence is refused, but the reason can't be read:	9972962458123813178
+1638	#: this evidence is refused, but the reason can't be read:	16236564990527181826
+1639	#: this evidence is refused, but the reason can't be read:	9278594513300697462
+1640	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (320) has been reached	1918281498092964940
+1641	#: this evidence is refused, but the reason can't be read:	3878974064928517981
+1642	#: this evidence is refused, but the reason can't be read:	16682587787202085250
+1643	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (355) has been reached	2183360806843595503
+1644	#: this evidence is refused, but the reason can't be read:	2085257253946460734
+1645	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (356) has been reached	13136131609950008557
+1646	#: this evidence is refused, but the reason can't be read:	11685342297808792588
+1647	#: this evidence is refused, but the reason can't be read:	358289017157545770
+1648	#: this evidence is refused, but the reason can't be read:	12937027617505170346
+1649	#: this evidence is refused, but the reason can't be read:	7870846046276536748
+1650	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (350) has been reached	4139925591514682979
+1651	#: this evidence is refused, but the reason can't be read:	5113776439617466694
+1652	#: this evidence is refused, but the reason can't be read:	7665112955373528323
+1653	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (388) has been reached	5867372006133705720
+1654	#: this evidence is refused, but the reason can't be read:	3963270436573374086
+1655	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (389) has been reached	12114484002363806231
+1656	#: this evidence is refused, but the reason can't be read:	7502056568656054511
+1657	#: this evidence is refused, but the reason can't be read:	10432572311250450915
+1658	#: this evidence is refused, but the reason can't be read:	4241459745411240180
+1659	#: this evidence is refused, but the reason can't be read:	17848687350909728536
+1660	#: this evidence is refused, but the reason can't be read:	702427044545937203
+1661	#: this evidence is refused, but the reason can't be read:	9109837011107194347
+1662	#: this evidence is refused, but the reason can't be read:	1917198620909499437
+1663	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (549) has been reached	17100221495360670172
+1664	#: this evidence is refused, but the reason can't be read:	10996874362513915311
+1665	#: this evidence is refused, but the reason can't be read:	61970356316905437
+1666	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (609) has been reached	5097588669982741601
+1667	#: this evidence is refused, but the reason can't be read:	11479727832442788563
+1668	#: this evidence is refused, but the reason can't be read:	9210700640596664007
+1669	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (610) has been reached	8598809895026803597
+1670	#: this evidence is refused, but the reason can't be read:	7958389861124112100
+1671	#: this evidence is refused, but the reason can't be read:	15766661249630939222
+1672	#: this evidence is refused, but the reason can't be read:	17126513791192540583
+1673	#: this evidence is refused, but the reason can't be read:	2035940994651358482
+1674	#: this evidence is refused, but the reason can't be read:	18063220957295272864
+1675	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (483) has been reached	14229213675874150919
+1676	#: this evidence is refused, but the reason can't be read:	13838271891857873048
+1677	#: this evidence is refused, but the reason can't be read:	9739303793448742058
+1678	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (536) has been reached	10375962888140795888
+1679	#: this evidence is refused, but the reason can't be read:	10246088899101152309
+1680	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (537) has been reached	16693537183416562688
+1681	#: this evidence is refused, but the reason can't be read:	15605595388683878117
+1682	#: this evidence is refused, but the reason can't be read:	15645110245514598717
+1683	#: this evidence is refused, but the reason can't be read:	13333905984017687297
+1684	#: this evidence is refused, but the reason can't be read:	10310766489515866143
+1685	#: this evidence is refused, but the reason can't be read:	4777349506620318004
+1686	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (199) has been reached	12657290391419018594
+1687	#: this evidence is refused, but the reason can't be read:	4619800595897616113
+1688	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (221) has been reached	1013263499343900160
+1689	#: this evidence is refused, but the reason can't be read:	18200021053910422563
+1690	#: this evidence is refused, but the reason can't be read:	17391205184475238748
+1691	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (222) has been reached	17621005841895325085
+1692	#: this evidence is refused, but the reason can't be read:	2474935377481059404
+1693	#: this evidence is refused, but the reason can't be read:	10270621976504414968
+1694	#: this evidence is refused, but the reason can't be read:	1232375069881277558
+1695	#: this evidence is refused, but the reason can't be read:	2881452868833010251
+1696	#: this evidence is refused, but the reason can't be read:	7410325389987387299
+1697	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (203) has been reached	1765886667244976580
+1698	#: this evidence is refused, but the reason can't be read:	15237853081389865919
+1699	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (225) has been reached	9003463245712812020
+1700	#: this evidence is refused, but the reason can't be read:	14794480193970964447
+1701	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (226) has been reached	5367646711816118571
+1702	#: this evidence is refused, but the reason can't be read:	11785449986075499718
+1703	#: this evidence is refused, but the reason can't be read:	15361818982845382570
+1704	#: this evidence is refused, but the reason can't be read:	12317855998251376253
+1705	#: this evidence is refused, but the reason can't be read:	12037782132776039035
+1706	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (216) has been reached	16601839244397974173
+1707	#: this evidence is refused, but the reason can't be read:	3197105494924759960
+1708	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (239) has been reached	5590084034319226595
+1709	#: this evidence is refused, but the reason can't be read:	5067088011840016199
+1710	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (240) has been reached	7857232683237312126
+1711	#: this evidence is refused, but the reason can't be read:	14309520898447337077
+1712	#: this evidence is refused, but the reason can't be read:	12549659108806840992
+1713	#: this evidence is refused, but the reason can't be read:	3952050177078687823
+1714	#: this evidence is refused, but the reason can't be read:	1244393324641330762
+1715	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (168) has been reached	17574222652603411447
+1716	#: this evidence is refused, but the reason can't be read:	3584584779204542741
+1717	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (186) has been reached	18280278247642183630
+1718	#: this evidence is refused, but the reason can't be read:	17143154902989713727
+1719	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (187) has been reached	3889700929974912437
+1720	#: this evidence is refused, but the reason can't be read:	2852687980437160981
+1721	#: this evidence is refused, but the reason can't be read:	18238600348444015342
+1722	#: this evidence is refused, but the reason can't be read:	9398548304912341726
+1723	#: this evidence is refused, but the reason can't be read:	9811550112296869748
+1724	#: this evidence is refused, but the reason can't be read:	11456405096148626012
+1725	#: this evidence is refused, but the reason can't be read:	12531956164687326654
+1726	accepted	6439353063754669266
+1727	accepted	15922626876081450866
+1728	accepted	10730157418648976778
+1729	accepted	7649577945135204327
+1730	accepted	11632277805890621001
+1731	(kernel) declaration type mismatch, '_private._stdin.0._proof_198' has type	7261765975824633350
+1732	accepted	14661764775374571400
+1733	accepted	2178416269261245625
+1734	accepted	2139624353664348008
+1735	accepted	16786762917317036116
+1736	accepted	7879967098446406718
+1737	accepted	15062122163425780411
+1738	accepted	16243398616061992303
+1739	accepted	2791657725104830486
+1740	accepted	3674716964287891364
+1741	accepted	5235359613092353644
+1742	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached	9804076068284204334
+1743	accepted	5484709428082265089
+1744	accepted	6893783068234199292
+1745	accepted	13266146956261208000
+1746	accepted	3769432864331842235
+1747	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] with the constant 3	5747839016084008646
+1748	#: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.	17836672757413362668
+1749	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [1, 1, -1] with the constant 11	2121901901745905720
