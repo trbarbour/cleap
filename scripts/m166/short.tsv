@@ -1,0 +1,1869 @@
+m23 A:237 0	4	whole	today=40793,40274,41323	picked=43209,39945,39980	rows=39518,39372,38651
+m23 A:237 0	4	line 0 wrong	today=48461	picked=49309	rows=48860
+m23 A:237 0	4	last line wrong	today=68715	picked=83132	rows=70164
+m23 A:375 0	7	whole	today=44898,44549,44188	picked=46191,44460,43439	rows=42526,42761,42337
+m23 A:375 0	7	line 0 wrong	today=46884	picked=47565	rows=47383
+m23 A:375 0	7	last line wrong	today=101314	picked=93450	rows=83606
+m23 A:645 0	8	whole	today=52264,50520,54438	picked=50762,50192,51650	rows=47552,48250,48622
+m23 A:645 0	8	line 0 wrong	today=57081	picked=64191	rows=63641
+m23 A:645 0	8	last line wrong	today=102114	picked=103548	rows=101771
+m23 A:734 0	2	whole	today=27169,26840,26621	picked=26115,27562,26797	rows=26655,26369,25971
+m23 A:734 0	2	line 0 wrong	today=40816	picked=40672	rows=40580
+m23 A:734 0	2	last line wrong	today=47342	picked=47767	rows=46941
+m23 A:887 0	3	whole	today=33649,31571,30967	picked=31258,31516,31260	rows=30330,33150,30924
+m23 A:887 0	3	line 0 wrong	today=43162	picked=43757	rows=43047
+m23 A:887 0	3	last line wrong	today=53354	picked=53655	rows=55313
+m23 A:1128 0	3	whole	today=32234,32408,33301	picked=31962,32351,32545	rows=30275,30971,32100
+m23 A:1128 0	3	line 0 wrong	today=39134	picked=40342	rows=39422
+m23 A:1128 0	3	last line wrong	today=52128	picked=52317	rows=51862
+m23 A:1392 3	3	whole	today=34248,31529,31555	picked=32468,32472,31288	rows=31623,30686,30090
+m23 A:1392 3	3	line 0 wrong	today=43301	picked=45488	rows=45047
+m23 A:1392 3	3	last line wrong	today=56005	picked=56084	rows=57481
+m23 A:1476 0	4	whole	today=36826,34109,36058	picked=39867,37552,37731	rows=37820,33845,33488
+m23 A:1476 0	4	line 0 wrong	today=49189	picked=50577	rows=49862
+m23 A:1476 0	4	last line wrong	today=70254	picked=68545	rows=67315
+m23 A:1626 0	6	whole	today=37703,39079,55051	picked=37825,38023,47654	rows=36200,37553,45148
+m23 A:1626 0	6	line 0 wrong	today=50453	picked=51556	rows=51584
+m23 A:1626 0	6	last line wrong	today=81821	picked=77209	rows=76979
+m23 A:1895 0	6	whole	today=38781,39589,38464	picked=37725,37726,38471	rows=36327,37051,37308
+m23 A:1895 0	6	line 0 wrong	today=42429	picked=43903	rows=43341
+m23 A:1895 0	6	last line wrong	today=67359	picked=67018	rows=63325
+m23 A:2115 0	5	whole	today=45029,48230,46995	picked=47174,47570,46740	rows=45603,45812,48041
+m23 A:2115 0	5	line 0 wrong	today=53170	picked=54019	rows=53190
+m23 A:2115 0	5	last line wrong	today=82068	picked=79525	rows=78506
+m23 A:2203 0	6	whole	today=49145,49842,47706	picked=48072,47499,46123	rows=46087,47050,45450
+m23 A:2203 0	6	line 0 wrong	today=52824	picked=53828	rows=55608
+m23 A:2203 0	6	last line wrong	today=76177	picked=78571	rows=76936
+m23 A:2220 3	4	whole	today=37852,37717,37883	picked=36588,36960,37556	rows=35924,36236,36242
+m23 A:2220 3	4	line 0 wrong	today=47152	picked=48802	rows=48450
+m23 A:2220 3	4	last line wrong	today=64502	picked=64732	rows=64170
+m23 A:2346 0	6	whole	today=47563,48005,47937	picked=47826,47381,47656	rows=46663,48251,47316
+m23 A:2346 0	6	line 0 wrong	today=51303	picked=53085	rows=54508
+m23 A:2346 0	6	last line wrong	today=80946	picked=78856	rows=78349
+m23 A:2546 0	4	whole	today=38224,37618,37345	picked=37092,36387,37062	rows=36121,37068,35962
+m23 A:2546 0	4	line 0 wrong	today=47944	picked=50889	rows=49578
+m23 A:2546 0	4	last line wrong	today=64061	picked=64155	rows=63073
+m23 A:2708 0	3	whole	today=35370,35643,35973	picked=35035,36405,34908	rows=33818,34723,34633
+m23 A:2708 0	3	line 0 wrong	today=48528	picked=48793	rows=48004
+m23 A:2708 0	3	last line wrong	today=61996	picked=62439	rows=60733
+m23 A:2762 0	3	whole	today=35113,43920,31419	picked=33822,33288,31026	rows=33949,38647,30504
+m23 A:2762 0	3	line 0 wrong	today=42162	picked=42367	rows=42719
+m23 A:2762 0	3	last line wrong	today=55104	picked=54425	rows=52718
+m23 A:2849 3	5	whole	today=31652,42544,42597	picked=30745,40337,41940	rows=30059,41334,41284
+m23 A:2849 3	5	line 0 wrong	today=48152	picked=46936	rows=36208
+m23 A:2849 3	5	last line wrong	today=54043	picked=53279	rows=52598
+m23 A:3095 0	3	whole	today=35117,33567,31584	picked=34652,33481,33825	rows=31900,30633,31237
+m23 A:3095 0	3	line 0 wrong	today=43352	picked=43909	rows=44625
+m23 A:3095 0	3	last line wrong	today=56970	picked=55453	rows=54206
+m23 A:3234 0	6	whole	today=53474,49723,45325	picked=50494,55516,43327	rows=48202,49822,44545
+m23 A:3234 0	6	line 0 wrong	today=48942	picked=52012	rows=50713
+m23 A:3234 0	6	last line wrong	today=75709	picked=73437	rows=71237
+m23 A:3345 0	5	whole	today=39481,41347,41475	picked=39439,42770,40117	rows=38510,39915,39303
+m23 A:3345 0	5	line 0 wrong	today=46853	picked=47686	rows=45966
+m23 A:3345 0	5	last line wrong	today=68128	picked=69972	rows=66182
+m23 A:3716 0	10	whole	today=77456,77302,84787	picked=76601,75077,75596	rows=75281,74096,73936
+m23 A:3716 0	10	line 0 wrong	today=69764	picked=66598	rows=55880
+m23 A:3716 0	10	last line wrong	today=99697	picked=96265	rows=93934
+m23 A:3785 3	4	whole	today=25831,33909,26490	picked=25370,32904,25642	rows=32190,32973,31926
+m23 A:3785 3	4	line 0 wrong	today=32339	picked=32911	rows=32775
+m23 A:3785 3	4	last line wrong	today=43438	picked=42372	rows=42725
+m23 A:3826 0	7	whole	today=61358,60205,62182	picked=61416,60243,60413	rows=59172,59807,60176
+m23 A:3826 0	7	line 0 wrong	today=59919	picked=51419	rows=52004
+m23 A:3826 0	7	last line wrong	today=87095	picked=83761	rows=89925
+m23 A:3881 0	8	whole	today=59947,61998,62279	picked=58163,62143,60511	rows=54840,59846,59580
+m23 A:3881 0	8	line 0 wrong	today=64145	picked=64852	rows=63870
+m23 A:3881 0	8	last line wrong	today=102659	picked=102155	rows=101354
+m23 A:3981 3	3	whole	today=34631,33232,34440	picked=34136,33682,32987	rows=32941,32694,37040
+m23 A:3981 3	3	line 0 wrong	today=45423	picked=46037	rows=46325
+m23 A:3981 3	3	last line wrong	today=60275	picked=58400	rows=59349
+m23 A:4025 3	6	whole	today=52838,53022,72547	picked=51802,52164,73728	rows=51380,50066,57075
+m23 A:4025 3	6	line 0 wrong	today=88099	picked=86919	rows=87026
+m23 A:4025 3	6	last line wrong	today=81647	picked=63305	rows=61323
+m23 A:4453 0	4	whole	today=38327,35531,35265	picked=36809,36506,35644	rows=35062,34536,34145
+m23 A:4453 0	4	line 0 wrong	today=43691	picked=43826	rows=43331
+m23 A:4453 0	4	last line wrong	today=47709	picked=48570	rows=47039
+m23 A:4686 0	9	whole	today=56154,56187,64180	picked=56084,55120,54478	rows=55718,53265,54808
+m23 A:4686 0	9	line 0 wrong	today=55229	picked=79269	rows=70461
+m23 A:4686 0	9	last line wrong	today=105161	picked=101398	rows=104155
+m23 A:5037 0	4	whole	today=30689,33671,34261	picked=31791,32350,34089	rows=31000,32989,33192
+m23 A:5037 0	4	line 0 wrong	today=44680	picked=43721	rows=43658
+m23 A:5037 0	4	last line wrong	today=59134	picked=59004	rows=60629
+m23 A:5246 0	6	whole	today=49840,49507,48914	picked=53989,49951,48187	rows=55216,47219,46423
+m23 A:5246 0	6	line 0 wrong	today=54309	picked=57040	rows=48021
+m23 A:5246 0	6	last line wrong	today=62392	picked=61638	rows=62750
+m23 A:5287 0	8	whole	today=65044,67441,51293	picked=64912,63620,50922	rows=64000,64796,51798
+m23 A:5287 0	8	line 0 wrong	today=50681	picked=51073	rows=50572
+m23 A:5287 0	8	last line wrong	today=81643	picked=80702	rows=81808
+m23 A:5477 3	6	whole	today=48758,49237,50258	picked=49841,43208,49641	rows=40364,49272,47285
+m23 A:5477 3	6	line 0 wrong	today=51829	picked=55551	rows=52545
+m23 A:5477 3	6	last line wrong	today=80674	picked=80888	rows=80318
+m23 A:5749 0	3	whole	today=32991,32433,33074	picked=31486,34358,31848	rows=30236,32000,32042
+m23 A:5749 0	3	line 0 wrong	today=44076	picked=41134	rows=40493
+m23 A:5749 0	3	last line wrong	today=51584	picked=49787	rows=49142
+m23 A:5773 0	6	whole	today=45984,45944,46286	picked=46313,45249,45512	rows=43845,45072,43780
+m23 A:5773 0	6	line 0 wrong	today=52501	picked=52317	rows=52370
+m23 A:5773 0	6	last line wrong	today=74072	picked=72734	rows=71041
+m23 A:5943 0	7	whole	today=49410,42584,55659	picked=46997,46837,52189	rows=51343,43216,46223
+m23 A:5943 0	7	line 0 wrong	today=54448	picked=55809	rows=55359
+m23 A:5943 0	7	last line wrong	today=85202	picked=86122	rows=84137
+m23 A:6059 0	7	whole	today=49841,63864,59155	picked=44042,58593,56020	rows=51736,58873,55584
+m23 A:6059 0	7	line 0 wrong	today=60291	picked=61889	rows=61751
+m23 A:6059 0	7	last line wrong	today=91190	picked=73443	rows=69122
+m23 A:6395 3	3	whole	today=33580,34164,34104	picked=33608,33784,33497	rows=32837,32641,34424
+m23 A:6395 3	3	line 0 wrong	today=45220	picked=44804	rows=44964
+m23 A:6395 3	3	last line wrong	today=58384	picked=59682	rows=56623
+m23 A:6559 0	6	whole	today=47689,46538,48626	picked=46236,45277,42859	rows=44877,42119,44458
+m23 A:6559 0	6	line 0 wrong	today=50769	picked=52546	rows=53586
+m23 A:6559 0	6	last line wrong	today=83969	picked=85162	rows=82469
+m23 A:6819 0	3	whole	today=40708,34563,37866	picked=38249,33504,34034	rows=36493,33195,34984
+m23 A:6819 0	3	line 0 wrong	today=47943	picked=48744	rows=48966
+m23 A:6819 0	3	last line wrong	today=64413	picked=66678	rows=63338
+m23 A:6988 0	3	whole	today=43257,32700,31470	picked=32108,31987,31690	rows=31229,31355,31529
+m23 A:6988 0	3	line 0 wrong	today=44710	picked=44965	rows=44213
+m23 A:6988 0	3	last line wrong	today=55629	picked=56076	rows=55188
+m23 A:7043 0	6	whole	today=64302,46803,43583	picked=53657,44442,45784	rows=49096,45455,46458
+m23 A:7043 0	6	line 0 wrong	today=45483	picked=45089	rows=44797
+m23 A:7043 0	6	last line wrong	today=70025	picked=68311	rows=68345
+m23 A:7250 0	5	whole	today=38121,45311,49641	picked=32740,40544,42027	rows=32184,42743,43078
+m23 A:7250 0	5	line 0 wrong	today=78959	picked=68110	rows=76584
+m23 A:7250 0	5	last line wrong	today=70273	picked=69195	rows=68970
+m23 A:7431 3	4	whole	today=34885,33696,45312	picked=38055,33442,35190	rows=33248,32083,32228
+m23 A:7431 3	4	line 0 wrong	today=44339	picked=45498	rows=44674
+m23 A:7431 3	4	last line wrong	today=58473	picked=55032	rows=55848
+m23 A:7586 3	5	whole	today=43160,41965,42359	picked=46926,42169,41928	rows=41316,41135,38797
+m23 A:7586 3	5	line 0 wrong	today=49270	picked=49600	rows=52547
+m23 A:7586 3	5	last line wrong	today=71713	picked=70435	rows=66152
+m23 A:7930 0	6	whole	today=50869,49452,50031	picked=50163,49296,48936	rows=49954,47328,47757
+m23 A:7930 0	6	line 0 wrong	today=55276	picked=56398	rows=55463
+m23 A:7930 0	6	last line wrong	today=81272	picked=80968	rows=65142
+m23 A:8012 0	2	whole	today=26057,24527,25031	picked=25985,23930,24713	rows=24404,22748,25462
+m23 A:8012 0	2	line 0 wrong	today=36836	picked=37045	rows=38801
+m23 A:8012 0	2	last line wrong	today=44708	picked=44554	rows=43163
+m23 A:8132 0	2	whole	today=22898,23752,23208	picked=23789,23605,22670	rows=22746,21968,22354
+m23 A:8132 0	2	line 0 wrong	today=34402	picked=33737	rows=33875
+m23 A:8132 0	2	last line wrong	today=41112	picked=43786	rows=39927
+m23 A:8208 0	7	whole	today=55070,55880,57029	picked=54143,54645,54169	rows=55507,53786,53595
+m23 A:8208 0	7	line 0 wrong	today=58613	picked=59139	rows=58248
+m23 A:8208 0	7	last line wrong	today=90380	picked=89906	rows=92114
+m23 A:8441 3	5	whole	today=39370,39077,37276	picked=39086,39378,37874	rows=37899,37778,38267
+m23 A:8441 3	5	line 0 wrong	today=43695	picked=44454	rows=44482
+m23 A:8441 3	5	last line wrong	today=62186	picked=62987	rows=62390
+m23 A:8580 0	2	whole	today=25158,25442,26225	picked=25681,25653,27096	rows=23611,25086,24779
+m23 A:8580 0	2	line 0 wrong	today=39388	picked=38511	rows=38538
+m23 A:8580 0	2	last line wrong	today=46473	picked=46475	rows=45836
+m23 A:8822 3	4	whole	today=42191,41409,41153	picked=41990,40006,42270	rows=39846,40627,41556
+m23 A:8822 3	4	line 0 wrong	today=51733	picked=52629	rows=52197
+m23 A:8822 3	4	last line wrong	today=71070	picked=69559	rows=67234
+m23 A:8889 0	3	whole	today=29787,23517,22646	picked=29524,28109,22701	rows=28035,22746,23289
+m23 A:8889 0	3	line 0 wrong	today=31984	picked=32739	rows=31516
+m23 A:8889 0	3	last line wrong	today=40699	picked=39206	rows=40096
+m23 A:8975 3	4	whole	today=30472,29812,38814	picked=29973,29613,39450	rows=28730,29343,39250
+m23 A:8975 3	4	line 0 wrong	today=50897	picked=52864	rows=50403
+m23 A:8975 3	4	last line wrong	today=64686	picked=68461	rows=67341
+m23 A:9110 0	7	whole	today=60517,60098,63627	picked=61553,61343,66863	rows=57928,61747,61052
+m23 A:9110 0	7	line 0 wrong	today=72452	picked=58722	rows=56800
+m23 A:9110 0	7	last line wrong	today=95133	picked=93551	rows=92322
+m23 A:9329 0	5	whole	today=45673,45793,48034	picked=47447,45246,38491	rows=44896,43990,44217
+m23 A:9329 0	5	line 0 wrong	today=47702	picked=50228	rows=49930
+m23 A:9329 0	5	last line wrong	today=76562	picked=72268	rows=73665
+m23 A:9609 0	5	whole	today=38251,33380,35843	picked=35878,35936,33061	rows=35311,34480,31897
+m23 A:9609 0	5	line 0 wrong	today=41160	picked=40019	rows=38616
+m23 A:9609 0	5	last line wrong	today=52846	picked=53688	rows=52995
+m23 A:9737 0	8	whole	today=68775,57705,63870	picked=68901,75164,78426	rows=71383,58523,61517
+m23 A:9737 0	8	line 0 wrong	today=63206	picked=65525	rows=71997
+m23 A:9737 0	8	last line wrong	today=154295	picked=159185	rows=167097
+m23 A:9753 0	2	whole	today=26826,26250,26397	picked=27150,26566,27408	rows=25549,25278,25968
+m23 A:9753 0	2	line 0 wrong	today=36732	picked=34735	rows=32209
+m23 A:9753 0	2	last line wrong	today=38437	picked=37068	rows=35970
+m23 A:9811 0	3	whole	today=31305,36444,31085	picked=31683,31211,31781	rows=31190,32055,30532
+m23 A:9811 0	3	line 0 wrong	today=40471	picked=42303	rows=40206
+m23 A:9811 0	3	last line wrong	today=53626	picked=61529	rows=54221
+m23 A:9985 0	10	whole	today=66269,62746,60918	picked=71998,61463,61967	rows=61599,58968,58659
+m23 A:9985 0	10	line 0 wrong	today=67021	picked=73990	rows=72912
+m23 A:9985 0	10	last line wrong	today=124372	picked=124271	rows=123300
+m23 A:10040 3	6	whole	today=57802,52780,44327	picked=56660,56440,44239	rows=52113,51191,43206
+m23 A:10040 3	6	line 0 wrong	today=48810	picked=52452	rows=50798
+m23 A:10040 3	6	last line wrong	today=72390	picked=68929	rows=68897
+m23 A:10256 0	8	whole	today=67295,57863,55109	picked=66548,56509,54257	rows=65502,53574,56019
+m23 A:10256 0	8	line 0 wrong	today=50239	picked=52606	rows=51435
+m23 A:10256 0	8	last line wrong	today=91017	picked=89257	rows=106969
+m23 A:10495 0	5	whole	today=35520,36835,35097	picked=35446,35012,36369	rows=34015,34142,34137
+m23 A:10495 0	5	line 0 wrong	today=48283	picked=49453	rows=48556
+m23 A:10495 0	5	last line wrong	today=72745	picked=73424	rows=72907
+m23 A:10809 3	5	whole	today=41814,39750,39076	picked=42013,40694,38780	rows=41494,38776,38995
+m23 A:10809 3	5	line 0 wrong	today=45231	picked=47031	rows=45960
+m23 A:10809 3	5	last line wrong	today=65450	picked=65266	rows=63488
+m23 A:10837 3	4	whole	today=43977,42268,42168	picked=41107,43376,41631	rows=41041,40496,41356
+m23 A:10837 3	4	line 0 wrong	today=56435	picked=59048	rows=53544
+m23 A:10837 3	4	last line wrong	today=71034	picked=70193	rows=69729
+m23 A:10994 0	5	whole	today=32727,38238,40870	picked=32712,32588,43263	rows=30016,38674,36850
+m23 A:10994 0	5	line 0 wrong	today=48897	picked=49567	rows=49587
+m23 A:10994 0	5	last line wrong	today=85414	picked=83680	rows=79108
+m23 A:11022 0	5	whole	today=57913,49424,48585	picked=53811,49932,48961	rows=48099,48795,47257
+m23 A:11022 0	5	line 0 wrong	today=56928	picked=55881	rows=54684
+m23 A:11022 0	5	last line wrong	today=86280	picked=84224	rows=86622
+m23 A:11080 3	5	whole	today=49235,45974,46048	picked=46491,45770,46046	rows=45955,43806,46438
+m23 A:11080 3	5	line 0 wrong	today=54976	picked=56727	rows=54654
+m23 A:11080 3	5	last line wrong	today=79878	picked=79566	rows=77308
+m23 A:11205 0	4	whole	today=33601,32915,34206	picked=32589,32741,34286	rows=32741,31965,33325
+m23 A:11205 0	4	line 0 wrong	today=40435	picked=41718	rows=40977
+m23 A:11205 0	4	last line wrong	today=55799	picked=55201	rows=54969
+m23 A:11218 0	4	whole	today=40670,34395,32347	picked=35265,35208,31946	rows=33247,33493,33027
+m23 A:11218 0	4	line 0 wrong	today=41741	picked=44371	rows=48673
+m23 A:11218 0	4	last line wrong	today=55900	picked=59102	rows=61567
+m23 A:11281 3	6	whole	today=73036,49745,57269	picked=69019,56507,57605	rows=60301,45603,53675
+m23 A:11281 3	6	line 0 wrong	today=61699	picked=61657	rows=62402
+m23 A:11281 3	6	last line wrong	today=79311	picked=72415	rows=72014
+m23 A:11506 0	6	whole	today=48563,38391,45036	picked=38427,37909,37748	rows=39278,37487,36824
+m23 A:11506 0	6	line 0 wrong	today=40491	picked=41396	rows=41256
+m23 A:11506 0	6	last line wrong	today=62854	picked=79660	rows=80636
+m23 A:11583 0	5	whole	today=40647,38490,42590	picked=36369,38006,63791	rows=36620,36631,38606
+m23 A:11583 0	5	line 0 wrong	today=47449	picked=47187	rows=47568
+m23 A:11583 0	5	last line wrong	today=69959	picked=68074	rows=70169
+m23 A:11656 3	7	whole	today=60644,60642,59782	picked=58572,58263,60218	rows=57520,56675,57371
+m23 A:11656 3	7	line 0 wrong	today=59815	picked=63262	rows=61015
+m23 A:11656 3	7	last line wrong	today=102405	picked=98460	rows=96411
+m23 A:11754 0	6	whole	today=46315,46787,47727	picked=48858,46854,47353	rows=45253,45403,46051
+m23 A:11754 0	6	line 0 wrong	today=46928	picked=46885	rows=46370
+m23 A:11754 0	6	last line wrong	today=72903	picked=72260	rows=72666
+m23 A:11976 3	5	whole	today=49989,49599,51172	picked=46259,50262,50016	rows=48098,48213,46728
+m23 A:11976 3	5	line 0 wrong	today=57853	picked=58965	rows=58147
+m23 A:11976 3	5	last line wrong	today=82730	picked=82117	rows=83095
+m23 A:12070 3	7	whole	today=60395,58778,57817	picked=59271,59235,55993	rows=60852,57039,56709
+m23 A:12070 3	7	line 0 wrong	today=58264	picked=60300	rows=62485
+m23 A:12070 3	7	last line wrong	today=94627	picked=95567	rows=95193
+m23 A:12082 3	2	whole	today=26871,25335,25298	picked=26903,25228,25414	rows=24846,23948,25344
+m23 A:12082 3	2	line 0 wrong	today=35065	picked=35851	rows=33943
+m23 A:12082 3	2	last line wrong	today=43164	picked=43435	rows=41445
+m23 A:12243 0	3	whole	today=31727,30570,30974	picked=31694,32276,34496	rows=31196,30409,30434
+m23 A:12243 0	3	line 0 wrong	today=41415	picked=42836	rows=41907
+m23 A:12243 0	3	last line wrong	today=53471	picked=52767	rows=52605
+m23 A:12363 0	6	whole	today=48381,48575,48158	picked=49871,47333,49137	rows=46431,46124,46841
+m23 A:12363 0	6	line 0 wrong	today=53310	picked=54787	rows=53824
+m23 A:12363 0	6	last line wrong	today=81925	picked=80971	rows=79699
+m23 A:12404 3	4	whole	today=39371,39072,38771	picked=39289,38661,33111	rows=38346,38207,38060
+m23 A:12404 3	4	line 0 wrong	today=38454	picked=38893	rows=38844
+m23 A:12404 3	4	last line wrong	today=51926	picked=52540	rows=51705
+m23 A:12784 0	3	whole	today=35338,34920,35534	picked=35754,37415,35054	rows=33926,35749,34233
+m23 A:12784 0	3	line 0 wrong	today=49689	picked=49150	rows=49501
+m23 A:12784 0	3	last line wrong	today=64033	picked=63442	rows=61991
+m23 A:12847 3	2	whole	today=28686,27232,26503	picked=28231,27386,28993	rows=26165,26722,26161
+m23 A:12847 3	2	line 0 wrong	today=43191	picked=44333	rows=43626
+m23 A:12847 3	2	last line wrong	today=48174	picked=47813	rows=47816
+m23 A:13012 3	5	whole	today=33299,31979,32246	picked=33070,32031,32041	rows=32005,31153,30924
+m23 A:13012 3	5	line 0 wrong	today=37226	picked=38198	rows=37170
+m23 A:13012 3	5	last line wrong	today=53504	picked=52673	rows=52430
+m23 A:13095 0	4	whole	today=26996,28156,26962	picked=26816,26299,26407	rows=25924,26083,26291
+m23 A:13095 0	4	line 0 wrong	today=33322	picked=33118	rows=33120
+m23 A:13095 0	4	last line wrong	today=45623	picked=45124	rows=43922
+m23 A:13383 0	2	whole	today=23643,25101,22338	picked=23022,22632,21647	rows=22316,21870,21379
+m23 A:13383 0	2	line 0 wrong	today=33864	picked=33460	rows=32806
+m23 A:13383 0	2	last line wrong	today=38963	picked=40687	rows=38452
+m23 A:13433 0	3	whole	today=25329,24117,25215	picked=25124,25025,24683	rows=24506,24135,24206
+m23 A:13433 0	3	line 0 wrong	today=33807	picked=34279	rows=34204
+m23 A:13433 0	3	last line wrong	today=41898	picked=42731	rows=43269
+m23 A:13582 0	4	whole	today=33047,41892,36497	picked=32670,33244,33574	rows=33342,41207,41667
+m23 A:13582 0	4	line 0 wrong	today=39631	picked=40522	rows=39948
+m23 A:13582 0	4	last line wrong	today=56809	picked=64947	rows=72928
+m23 A:13863 0	6	whole	today=50846,49409,51128	picked=53944,50702,53762	rows=51199,47210,47808
+m23 A:13863 0	6	line 0 wrong	today=57677	picked=57885	rows=58196
+m23 A:13863 0	6	last line wrong	today=90840	picked=90143	rows=91374
+m23 A:13910 3	7	whole	today=59128,58604,58062	picked=59336,57782,57442	rows=58038,56430,56392
+m23 A:13910 3	7	line 0 wrong	today=55780	picked=57197	rows=57271
+m23 A:13910 3	7	last line wrong	today=94623	picked=95555	rows=95960
+m23 A:14081 3	3	whole	today=31096,30737,30539	picked=30878,31076,30744	rows=30494,29347,31220
+m23 A:14081 3	3	line 0 wrong	today=41971	picked=42663	rows=42039
+m23 A:14081 3	3	last line wrong	today=55204	picked=54391	rows=53735
+m23 A:14254 0	9	whole	today=72144,70761,71254	picked=67274,70470,71888	rows=67793,73709,69032
+m23 A:14254 0	9	line 0 wrong	today=64103	picked=66189	rows=65064
+m23 A:14254 0	9	last line wrong	today=88879	picked=91786	rows=88778
+m23 A:14317 3	4	whole	today=32731,33245,36922	picked=32459,31765,35800	rows=32956,31960,33689
+m23 A:14317 3	4	line 0 wrong	today=40956	picked=40975	rows=42188
+m23 A:14317 3	4	last line wrong	today=53149	picked=57571	rows=57248
+m23 A:14365 3	3	whole	today=28378,28754,27757	picked=27964,28450,27962	rows=27783,29099,28018
+m23 A:14365 3	3	line 0 wrong	today=36750	picked=39156	rows=39050
+m23 A:14365 3	3	last line wrong	today=57933	picked=56103	rows=56407
+m23 A:14750 0	3	whole	today=31860,24945,25183	picked=25372,24311,24342	rows=27364,23961,23486
+m23 A:14750 0	3	line 0 wrong	today=37240	picked=34466	rows=33937
+m23 A:14750 0	3	last line wrong	today=43437	picked=43135	rows=42829
+m23 A:15024 0	2	whole	today=20872,23137,19014	picked=23310,22726,18930	rows=24588,21040,19240
+m23 A:15024 0	2	line 0 wrong	today=28757	picked=29341	rows=28890
+m23 A:15024 0	2	last line wrong	today=34042	picked=33954	rows=36097
+m23 A:15101 0	2	whole	today=27592,26799,19285	picked=24896,24292,19449	rows=23597,24107,21368
+m23 A:15101 0	2	line 0 wrong	today=28521	picked=28757	rows=28124
+m23 A:15101 0	2	last line wrong	today=33817	picked=33874	rows=33678
+m23 A:15500 0	4	whole	today=27210,29140,35957	picked=27427,27369,32097	rows=27717,26130,27554
+m23 A:15500 0	4	line 0 wrong	today=35270	picked=36702	rows=35320
+m23 A:15500 0	4	last line wrong	today=48347	picked=51474	rows=48381
+m23 A:15975 3	4	whole	today=36008,32120,31074	picked=31544,31719,30998	rows=30350,31064,31174
+m23 A:15975 3	4	line 0 wrong	today=38461	picked=39693	rows=39318
+m23 A:15975 3	4	last line wrong	today=55148	picked=55863	rows=55848
+m23 A:16093 0	5	whole	today=40916,40985,39917	picked=39258,40846,39874	rows=39339,39321,39279
+m23 A:16093 0	5	line 0 wrong	today=45464	picked=46514	rows=48301
+m23 A:16093 0	5	last line wrong	today=66520	picked=68740	rows=67265
+m23 A:16608 0	4	whole	today=37481,37257,35773	picked=36225,37157,35475	rows=35357,36006,36655
+m23 A:16608 0	4	line 0 wrong	today=44167	picked=44825	rows=45504
+m23 A:16608 0	4	last line wrong	today=62783	picked=61913	rows=49296
+m23 A:16843 0	5	whole	today=36956,36327,36795	picked=36039,36946,36346	rows=35556,35036,34664
+m23 A:16843 0	5	line 0 wrong	today=52407	picked=53213	rows=52912
+m23 A:16843 0	5	last line wrong	today=79542	picked=84547	rows=79448
+m23 A:17101 0	3	whole	today=30329,23583,23247	picked=26443,23904,23219	rows=23000,22457,22775
+m23 A:17101 0	3	line 0 wrong	today=35047	picked=42095	rows=41342
+m23 A:17101 0	3	last line wrong	today=52099	picked=53111	rows=52318
+m23 A:17245 0	5	whole	today=41398,39865,39797	picked=40273,39325,40688	rows=42134,38362,40778
+m23 A:17245 0	5	line 0 wrong	today=51375	picked=50415	rows=50611
+m23 A:17245 0	5	last line wrong	today=76776	picked=75324	rows=73707
+m23 A:17450 3	8	whole	today=64960,63983,50680	picked=66895,63941,50408	rows=62668,63380,49421
+m23 A:17450 3	8	line 0 wrong	today=72333	picked=51884	rows=51330
+m23 A:17450 3	8	last line wrong	today=82299	picked=82304	rows=80438
+m23 A:17536 0	4	whole	today=32414,30286,30374	picked=31219,29929,29880	rows=29452,29413,29731
+m23 A:17536 0	4	line 0 wrong	today=38309	picked=39363	rows=38640
+m23 A:17536 0	4	last line wrong	today=52331	picked=52392	rows=51882
+m23 A:17642 0	3	whole	today=29826,29966,31026	picked=29978,29786,32054	rows=30003,29096,30117
+m23 A:17642 0	3	line 0 wrong	today=41369	picked=41870	rows=41753
+m23 A:17642 0	3	last line wrong	today=52872	picked=52966	rows=52445
+m23 A:17691 0	6	whole	today=57316,56603,56694	picked=56023,55529,54455	rows=56114,54871,53530
+m23 A:17691 0	6	line 0 wrong	today=57439	picked=58743	rows=58243
+m23 A:17691 0	6	last line wrong	today=95204	picked=94629	rows=93361
+m23 A:17928 3	7	whole	today=63706,50062,49238	picked=59019,59688,50642	rows=58484,57380,48385
+m23 A:17928 3	7	line 0 wrong	today=49059	picked=50488	rows=52156
+m23 A:17928 3	7	last line wrong	today=96360	picked=98437	rows=96601
+m23 A:18078 3	5	whole	today=40640,40217,40013	picked=40758,39859,39038	rows=40510,38726,39220
+m23 A:18078 3	5	line 0 wrong	today=43295	picked=43656	rows=42642
+m23 A:18078 3	5	last line wrong	today=63758	picked=65035	rows=65867
+m23 A:18198 0	7	whole	today=54989,42474,42053	picked=52392,41173,41310	rows=40181,39921,40354
+m23 A:18198 0	7	line 0 wrong	today=43821	picked=44074	rows=44144
+m23 A:18198 0	7	last line wrong	today=68019	picked=69680	rows=69304
+m23 A:18241 3	6	whole	today=42628,47744,53428	picked=42292,46470,46635	rows=40305,45337,45388
+m23 A:18241 3	6	line 0 wrong	today=51366	picked=52353	rows=52162
+m23 A:18241 3	6	last line wrong	today=78666	picked=78778	rows=76078
+m23 A:18412 3	4	whole	today=39104,33023,32638	picked=38829,32338,33024	rows=32008,32244,31838
+m23 A:18412 3	4	line 0 wrong	today=40919	picked=42322	rows=41534
+m23 A:18412 3	4	last line wrong	today=54616	picked=55029	rows=54369
+m23 A:18624 0	4	whole	today=43112,42231,44378	picked=43005,45336,41573	rows=44902,40804,42133
+m23 A:18624 0	4	line 0 wrong	today=37050	picked=36403	rows=35256
+m23 A:18624 0	4	last line wrong	today=74305	picked=74321	rows=71897
+m23 A:18655 3	4	whole	today=36562,36981,36751	picked=37955,36754,33062	rows=36587,36090,35280
+m23 A:18655 3	4	line 0 wrong	today=42076	picked=38784	rows=38441
+m23 A:18655 3	4	last line wrong	today=66226	picked=58800	rows=58245
+m23 A:18790 0	5	whole	today=39747,39264,39576	picked=39627,39132,39406	rows=39742,37882,38763
+m23 A:18790 0	5	line 0 wrong	today=52991	picked=67711	rows=64910
+m23 A:18790 0	5	last line wrong	today=67705	picked=50328	rows=49355
+m23 A:18871 0	2	whole	today=21396,21083,20874	picked=21144,20720,20621	rows=20137,19818,20808
+m23 A:18871 0	2	line 0 wrong	today=38553	picked=41829	rows=40801
+m23 A:18871 0	2	last line wrong	today=49205	picked=48005	rows=47619
+m23 A:18985 0	4	whole	today=34917,32960,32966	picked=31285,30389,32505	rows=30649,30485,30013
+m23 A:18985 0	4	line 0 wrong	today=42711	picked=44056	rows=43949
+m23 A:18985 0	4	last line wrong	today=59183	picked=58178	rows=58246
+m23 A:19401 0	3	whole	today=31784,31464,33183	picked=31895,31731,31518	rows=32319,31977,33991
+m23 A:19401 0	3	line 0 wrong	today=43559	picked=43770	rows=43303
+m23 A:19401 0	3	last line wrong	today=55134	picked=55843	rows=55323
+m23 A:19763 0	4	whole	today=32043,27768,31741	picked=31761,31420,31269	rows=30651,23707,30742
+m23 A:19763 0	4	line 0 wrong	today=39456	picked=40691	rows=40340
+m23 A:19763 0	4	last line wrong	today=53331	picked=53473	rows=53673
+m23 A:19839 0	6	whole	today=52688,54611,53964	picked=52532,55716,53869	rows=55129,55711,55249
+m23 A:19839 0	6	line 0 wrong	today=59264	picked=58789	rows=58850
+m23 A:19839 0	6	last line wrong	today=87529	picked=87415	rows=81438
+m23 A:19881 0	4	whole	today=41202,40678,40231	picked=41310,40965,39773	rows=39247,39538,38324
+m23 A:19881 0	4	line 0 wrong	today=47648	picked=47905	rows=46910
+m23 A:19881 0	4	last line wrong	today=67667	picked=68498	rows=66311
+m23 A:19941 3	4	whole	today=38265,40080,38608	picked=38405,38145,38239	rows=36379,37157,37200
+m23 A:19941 3	4	line 0 wrong	today=48083	picked=50162	rows=48427
+m23 A:19941 3	4	last line wrong	today=66636	picked=66130	rows=65685
+m23 B:44 3	2	whole	today=22852,24721,23804	picked=23626,23176,23991	rows=22481,22956,22829
+m23 B:44 3	2	line 0 wrong	today=36519	picked=38068	rows=34109
+m23 B:44 3	2	last line wrong	today=42441	picked=51045	rows=50737
+m23 B:147 3	2	whole	today=25905,25566,25498	picked=26796,25751,25569	rows=26504,25393,24497
+m23 B:147 3	2	line 0 wrong	today=40821	picked=39969	rows=40100
+m23 B:147 3	2	last line wrong	today=46395	picked=46906	rows=44702
+m23 B:223 0	4	whole	today=37981,37650,38156	picked=37991,37245,37392	rows=36133,36559,36671
+m23 B:223 0	4	line 0 wrong	today=48406	picked=48951	rows=48407
+m23 B:223 0	4	last line wrong	today=64901	picked=67292	rows=62796
+m23 B:263 3	3	whole	today=22024,21545,21642	picked=22220,21634,21553	rows=21212,21002,20985
+m23 B:263 3	3	line 0 wrong	today=28897	picked=29437	rows=29158
+m23 B:263 3	3	last line wrong	today=36542	picked=36776	rows=36280
+m23 B:366 0	2	whole	today=25400,28809,25206	picked=24879,25138,25319	rows=25219,24538,24611
+m23 B:366 0	2	line 0 wrong	today=41303	picked=40434	rows=41212
+m23 B:366 0	2	last line wrong	today=76266	picked=78182	rows=73542
+m23 B:528 0	3	whole	today=32916,25436,27383	picked=28161,28096,23694	rows=29511,28828,26487
+m23 B:528 0	3	line 0 wrong	today=32717	picked=33047	rows=32765
+m23 B:528 0	3	last line wrong	today=42293	picked=42182	rows=39867
+m23 B:636 3	3	whole	today=28697,26999,25997	picked=25633,24674,25566	rows=24887,24804,25459
+m23 B:636 3	3	line 0 wrong	today=37323	picked=36294	rows=38635
+m23 B:636 3	3	last line wrong	today=54160	picked=49672	rows=45805
+m23 B:922 3	3	whole	today=38172,34494,33539	picked=33764,33418,33857	rows=32787,34230,33032
+m23 B:922 3	3	line 0 wrong	today=46626	picked=45871	rows=52667
+m23 B:922 3	3	last line wrong	today=63948	picked=61484	rows=69539
+m23 B:1443 0	2	whole	today=26531,24972,24650	picked=27735,24015,25301	rows=27456,23976,26346
+m23 B:1443 0	2	line 0 wrong	today=42005	picked=37194	rows=36957
+m23 B:1443 0	2	last line wrong	today=43059	picked=43106	rows=40994
+m23 B:1937 0	4	whole	today=42515,36705,39083	picked=38005,38431,39104	rows=35834,36531,36933
+m23 B:1937 0	4	line 0 wrong	today=48971	picked=49773	rows=47728
+m23 B:1937 0	4	last line wrong	today=65792	picked=66611	rows=69440
+m23 B:2220 3	5	whole	today=39965,39840,40046	picked=39182,37174,40480	rows=36072,37144,37995
+m23 B:2220 3	5	line 0 wrong	today=43215	picked=43659	rows=46788
+m23 B:2220 3	5	last line wrong	today=65434	picked=70356	rows=73362
+m23 B:3115 0	6	whole	today=40881,38299,38545	picked=38647,38710,38326	rows=40998,38191,36778
+m23 B:3115 0	6	line 0 wrong	today=41929	picked=42687	rows=42768
+m23 B:3115 0	6	last line wrong	today=62659	picked=66206	rows=61754
+m23 B:3215 0	3	whole	today=32037,29665,30191	picked=35483,49925,29739	rows=33813,30990,29601
+m23 B:3215 0	3	line 0 wrong	today=40605	picked=41801	rows=41389
+m23 B:3215 0	3	last line wrong	today=52026	picked=51813	rows=51503
+m23 B:3537 0	3	whole	today=34481,34052,33760	picked=36026,33439,33757	rows=32940,31836,32057
+m23 B:3537 0	3	line 0 wrong	today=47000	picked=48044	rows=49663
+m23 B:3537 0	3	last line wrong	today=61317	picked=57701	rows=56933
+m23 B:3644 0	3	whole	today=31821,32845,31515	picked=31281,32318,30708	rows=31685,33918,30095
+m23 B:3644 0	3	line 0 wrong	today=42536	picked=42682	rows=41975
+m23 B:3644 0	3	last line wrong	today=57870	picked=55740	rows=52501
+m23 B:4916 3	2	whole	today=34267,28326,28378	picked=29253,27536,27426	rows=27050,27190,27496
+m23 B:4916 3	2	line 0 wrong	today=53430	picked=43819	rows=42182
+m23 B:4916 3	2	last line wrong	today=52328	picked=60923	rows=49339
+m23 B:5073 3	4	whole	today=39418,52083,41724	picked=40579,42084,43833	rows=40554,37492,41358
+m23 B:5073 3	4	line 0 wrong	today=51816	picked=53200	rows=56560
+m23 B:5073 3	4	last line wrong	today=68150	picked=67094	rows=67196
+m23 B:5253 0	3	whole	today=33837,32543,32358	picked=31908,31914,32154	rows=31301,31086,30290
+m23 B:5253 0	3	line 0 wrong	today=45905	picked=46743	rows=46899
+m23 B:5253 0	3	last line wrong	today=59624	picked=60745	rows=56240
+m23 B:5609 0	2	whole	today=25945,26412,26293	picked=25569,27227,26234	rows=27449,26453,26200
+m23 B:5609 0	2	line 0 wrong	today=39807	picked=36975	rows=38481
+m23 B:5609 0	2	last line wrong	today=43219	picked=42906	rows=45509
+m23 B:6033 0	3	whole	today=33616,32937,31907	picked=31099,31548,31837	rows=38034,31776,32191
+m23 B:6033 0	3	line 0 wrong	today=40658	picked=41122	rows=40203
+m23 B:6033 0	3	last line wrong	today=53802	picked=56499	rows=58306
+m23 B:6260 0	3	whole	today=32975,33013,31821	picked=32094,32658,31895	rows=32092,31710,31505
+m23 B:6260 0	3	line 0 wrong	today=41500	picked=43398	rows=42583
+m23 B:6260 0	3	last line wrong	today=53402	picked=54468	rows=54542
+m23 B:6667 3	2	whole	today=28149,28683,26296	picked=27590,27290,26396	rows=26450,26835,25963
+m23 B:6667 3	2	line 0 wrong	today=40357	picked=41136	rows=40680
+m23 B:6667 3	2	last line wrong	today=47105	picked=47779	rows=47593
+m23 B:6780 0	2	whole	today=41655,44689,40422	picked=45062,43235,28971	rows=42436,41884,39944
+m23 B:6780 0	2	line 0 wrong	today=43006	picked=43586	rows=51314
+m23 B:6780 0	2	last line wrong	today=50984	picked=51902	rows=50606
+m23 B:7307 0	2	whole	today=28062,26337,26273	picked=26462,26040,26144	rows=25556,24983,25210
+m23 B:7307 0	2	line 0 wrong	today=40845	picked=40075	rows=31687
+m23 B:7307 0	2	last line wrong	today=36195	picked=36431	rows=35251
+m23 B:7523 3	3	whole	today=35803,35059,35181	picked=35375,34725,37367	rows=34155,33666,33859
+m23 B:7523 3	3	line 0 wrong	today=47430	picked=48120	rows=48235
+m23 B:7523 3	3	last line wrong	today=60841	picked=62061	rows=59454
+m23 B:7825 3	3	whole	today=29648,29883,31154	picked=29981,29940,30538	rows=28545,28817,29815
+m23 B:7825 3	3	line 0 wrong	today=41098	picked=41965	rows=41474
+m23 B:7825 3	3	last line wrong	today=53945	picked=51001	rows=42289
+m23 B:8143 3	3	whole	today=32095,31441,50306	picked=31550,30817,42620	rows=30197,30373,34268
+m23 B:8143 3	3	line 0 wrong	today=74389	picked=62319	rows=56252
+m23 B:8143 3	3	last line wrong	today=51755	picked=55991	rows=51546
+m23 B:8435 0	2	whole	today=27300,22831,23716	picked=28250,22556,23190	rows=24149,21876,21744
+m23 B:8435 0	2	line 0 wrong	today=36886	picked=37857	rows=36254
+m23 B:8435 0	2	last line wrong	today=48004	picked=47481	rows=45267
+m23 B:8456 3	3	whole	today=30358,34635,27415	picked=36183,32459,27618	rows=33103,29563,26058
+m23 B:8456 3	3	line 0 wrong	today=39486	picked=37902	rows=39258
+m23 B:8456 3	3	last line wrong	today=56620	picked=90231	rows=61283
+m23 B:8578 0	2	whole	today=24104,23371,24049	picked=23804,23708,24030	rows=23116,22864,23201
+m23 B:8578 0	2	line 0 wrong	today=34957	picked=35588	rows=34898
+m23 B:8578 0	2	last line wrong	today=34567	picked=34227	rows=33470
+m23 B:8774 0	3	whole	today=35978,33478,34220	picked=34882,33430,35585	rows=34912,32568,33591
+m23 B:8774 0	3	line 0 wrong	today=47530	picked=49252	rows=49113
+m23 B:8774 0	3	last line wrong	today=60623	picked=64963	rows=77895
+m23 B:8817 3	5	whole	today=41818,45190,43431	picked=38443,46596,42641	rows=42391,45627,42734
+m23 B:8817 3	5	line 0 wrong	today=53339	picked=56344	rows=53178
+m23 B:8817 3	5	last line wrong	today=71626	picked=71241	rows=73571
+m23 B:8937 0	1	whole	today=21796,21355,21253	picked=20432,20407,20324	rows=20714,20278,20164
+m23 B:8937 0	1	line 0 wrong	today=38032	picked=42120	rows=58814
+m23 B:8937 0	1	last line wrong	today=58154	picked=58645	rows=56455
+m23 B:9932 0	3	whole	today=28926,29171,31545	picked=29921,29089,27294	rows=28362,29493,27494
+m23 B:9932 0	3	line 0 wrong	today=36975	picked=37123	rows=39239
+m23 B:9932 0	3	last line wrong	today=48780	picked=50415	rows=48391
+m23 B:10192 0	3	whole	today=29834,28640,29482	picked=29692,30594,28568	rows=29372,31115,27323
+m23 B:10192 0	3	line 0 wrong	today=40045	picked=37932	rows=35430
+m23 B:10192 0	3	last line wrong	today=55922	picked=58207	rows=56989
+m23 B:10437 0	4	whole	today=36294,61479,60236	picked=36907,37970,60468	rows=35892,46364,59221
+m23 B:10437 0	4	line 0 wrong	today=72650	picked=71937	rows=73658
+m23 B:10437 0	4	last line wrong	today=98213	picked=101123	rows=73200
+m23 B:10797 3	1	whole	today=22631,19598,19270	picked=21194,18871,18551	rows=18953,30067,18912
+m23 B:10797 3	1	line 0 wrong	today=39762	picked=35541	rows=34268
+m23 B:10797 3	1	last line wrong	today=35043	picked=33722	rows=34841
+m23 B:11020 3	3	whole	today=23431,28274,26178	picked=26843,27870,27525	rows=26263,26442,26666
+m23 B:11020 3	3	line 0 wrong	today=37189	picked=37106	rows=37411
+m23 B:11020 3	3	last line wrong	today=46639	picked=47431	rows=47037
+m23 B:11526 0	3	whole	today=28605,28006,26074	picked=28300,26752,27771	rows=26957,29466,26516
+m23 B:11526 0	3	line 0 wrong	today=37843	picked=36349	rows=40128
+m23 B:11526 0	3	last line wrong	today=52447	picked=51922	rows=51232
+m23 B:11687 3	3	whole	today=35456,34804,33944	picked=34094,33329,32898	rows=33107,31896,32476
+m23 B:11687 3	3	line 0 wrong	today=47039	picked=46924	rows=51096
+m23 B:11687 3	3	last line wrong	today=67668	picked=75099	rows=77633
+m23 B:11995 3	3	whole	today=29285,26970,27354	picked=28928,27721,25737	rows=27281,26736,26449
+m23 B:11995 3	3	line 0 wrong	today=38302	picked=45876	rows=44563
+m23 B:11995 3	3	last line wrong	today=56437	picked=53226	rows=61314
+m23 B:12415 0	2	whole	today=25136,25397,24979	picked=24524,25333,24976	rows=23757,25395,24880
+m23 B:12415 0	2	line 0 wrong	today=38579	picked=37312	rows=37524
+m23 B:12415 0	2	last line wrong	today=42395	picked=43239	rows=41874
+m23 B:12486 0	2	whole	today=26583,26974,25977	picked=25567,29142,25460	rows=26753,24988,25408
+m23 B:12486 0	2	line 0 wrong	today=41217	picked=41010	rows=39373
+m23 B:12486 0	2	last line wrong	today=46545	picked=39758	rows=39406
+m23 B:12963 0	2	whole	today=26403,25435,25116	picked=26088,29235,25555	rows=25564,25977,25234
+m23 B:12963 0	2	line 0 wrong	today=37195	picked=37653	rows=37791
+m23 B:12963 0	2	last line wrong	today=44861	picked=45732	rows=43760
+m23 B:12972 3	4	whole	today=39459,33315,34443	picked=38991,33777,34312	rows=34097,30974,32686
+m23 B:12972 3	4	line 0 wrong	today=43504	picked=44391	rows=44031
+m23 B:12972 3	4	last line wrong	today=57025	picked=55348	rows=53826
+m23 B:13380 0	3	whole	today=30205,32804,30226	picked=29351,30276,31284	rows=28937,30737,30619
+m23 B:13380 0	3	line 0 wrong	today=40249	picked=40242	rows=43088
+m23 B:13380 0	3	last line wrong	today=75077	picked=75076	rows=75147
+m23 B:13490 3	2	whole	today=25229,26901,25774	picked=25145,26161,28622	rows=25143,25751,25573
+m23 B:13490 3	2	line 0 wrong	today=38644	picked=41824	rows=42645
+m23 B:13490 3	2	last line wrong	today=36032	picked=35403	rows=35479
+m23 B:13736 3	2	whole	today=29482,29360,29172	picked=29427,29261,29315	rows=28827,28113,27780
+m23 B:13736 3	2	line 0 wrong	today=46142	picked=46040	rows=46645
+m23 B:13736 3	2	last line wrong	today=52915	picked=53177	rows=52354
+m23 B:14169 3	3	whole	today=30869,35180,31718	picked=32462,32613,31500	rows=31858,31439,30864
+m23 B:14169 3	3	line 0 wrong	today=45119	picked=45635	rows=44080
+m23 B:14169 3	3	last line wrong	today=55157	picked=54090	rows=53219
+m23 B:14844 0	2	whole	today=25545,25060,25480	picked=25352,25802,26227	rows=24878,25706,24609
+m23 B:14844 0	2	line 0 wrong	today=38337	picked=39000	rows=38198
+m23 B:14844 0	2	last line wrong	today=44734	picked=44979	rows=44055
+m23 B:15263 0	4	whole	today=36740,36709,36505	picked=36952,36682,37130	rows=35831,36065,36405
+m23 B:15263 0	4	line 0 wrong	today=50901	picked=49194	rows=50223
+m23 B:15263 0	4	last line wrong	today=63921	picked=62573	rows=60312
+m23 B:15577 0	3	whole	today=32162,32689,32355	picked=31759,31513,31513	rows=30220,31563,31210
+m23 B:15577 0	3	line 0 wrong	today=42528	picked=43425	rows=43239
+m23 B:15577 0	3	last line wrong	today=60146	picked=60037	rows=54950
+m23 B:15651 0	3	whole	today=23332,24853,24840	picked=25068,25529,24892	rows=25530,24724,24536
+m23 B:15651 0	3	line 0 wrong	today=33879	picked=32321	rows=32124
+m23 B:15651 0	3	last line wrong	today=39651	picked=40230	rows=40273
+m23 B:16096 3	2	whole	today=29647,28462,27594	picked=29433,29721,27675	rows=29571,27143,27158
+m23 B:16096 3	2	line 0 wrong	today=43607	picked=45871	rows=44793
+m23 B:16096 3	2	last line wrong	today=50230	picked=49898	rows=49375
+m23 B:16252 3	6	whole	today=46153,48182,51507	picked=45252,46631,49480	rows=46236,45568,46650
+m23 B:16252 3	6	line 0 wrong	today=55090	picked=55628	rows=55035
+m23 B:16252 3	6	last line wrong	today=82642	picked=86673	rows=84724
+m23 B:16372 3	3	whole	today=33903,26279,23342	picked=30570,29502,25051	rows=29433,28958,22751
+m23 B:16372 3	3	line 0 wrong	today=31423	picked=32436	rows=31035
+m23 B:16372 3	3	last line wrong	today=40361	picked=40115	rows=39374
+m23 B:16546 3	3	whole	today=26336,28166,25730	picked=28170,26193,26235	rows=25203,24504,24755
+m23 B:16546 3	3	line 0 wrong	today=34075	picked=34672	rows=33966
+m23 B:16546 3	3	last line wrong	today=46177	picked=47712	rows=57043
+m23 B:16734 3	2	whole	today=29781,26559,26046	picked=27802,23396,26389	rows=29980,23078,25453
+m23 B:16734 3	2	line 0 wrong	today=40998	picked=40025	rows=38639
+m23 B:16734 3	2	last line wrong	today=47887	picked=45854	rows=44705
+m23 B:16911 0	4	whole	today=39133,37557,36127	picked=37016,36071,36238	rows=35558,36309,37987
+m23 B:16911 0	4	line 0 wrong	today=47787	picked=48274	rows=47051
+m23 B:16911 0	4	last line wrong	today=62657	picked=61572	rows=59067
+m23 B:17315 0	3	whole	today=30415,30213,30505	picked=30862,31122,30818	rows=29749,29626,29059
+m23 B:17315 0	3	line 0 wrong	today=42497	picked=43676	rows=41615
+m23 B:17315 0	3	last line wrong	today=51328	picked=51884	rows=51341
+m23 B:17342 0	6	whole	today=49520,47976,47932	picked=52156,47569,48133	rows=47199,46656,46292
+m23 B:17342 0	6	line 0 wrong	today=55205	picked=56709	rows=53746
+m23 B:17342 0	6	last line wrong	today=81205	picked=80204	rows=78288
+m23 B:17585 3	3	whole	today=30956,31600,30525	picked=30553,30150,29473	rows=29201,30219,29612
+m23 B:17585 3	3	line 0 wrong	today=44944	picked=44570	rows=44680
+m23 B:17585 3	3	last line wrong	today=50269	picked=45941	rows=47421
+m23 B:17698 0	2	whole	today=23287,22191,21735	picked=22255,22010,21705	rows=21021,20970,20946
+m23 B:17698 0	2	line 0 wrong	today=39546	picked=43763	rows=44963
+m23 B:17698 0	2	last line wrong	today=51799	picked=51319	rows=50750
+m23 B:17797 0	3	whole	today=27546,27589,33497	picked=26753,27539,33013	rows=25756,25654,29842
+m23 B:17797 0	3	line 0 wrong	today=45509	picked=46124	rows=48235
+m23 B:17797 0	3	last line wrong	today=60375	picked=58973	rows=55743
+m23 B:17841 0	3	whole	today=34320,33139,32569	picked=35816,32452,34107	rows=31687,31193,31682
+m23 B:17841 0	3	line 0 wrong	today=44964	picked=45758	rows=44809
+m23 B:17841 0	3	last line wrong	today=57626	picked=56428	rows=56174
+m23 B:18068 0	3	whole	today=31352,28973,29919	picked=30769,31418,28571	rows=29185,27922,28640
+m23 B:18068 0	3	line 0 wrong	today=38694	picked=39617	rows=40208
+m23 B:18068 0	3	last line wrong	today=50842	picked=50048	rows=43527
+m23 B:18595 0	3	whole	today=31764,33790,31915	picked=31823,30731,31118	rows=29944,32036,29953
+m23 B:18595 0	3	line 0 wrong	today=41450	picked=42994	rows=42643
+m23 B:18595 0	3	last line wrong	today=57930	picked=57055	rows=51995
+m23 B:18750 3	5	whole	today=37079,35886,37632	picked=37520,38347,35680	rows=39340,35742,37433
+m23 B:18750 3	5	line 0 wrong	today=41412	picked=42134	rows=41439
+m23 B:18750 3	5	last line wrong	today=57440	picked=58084	rows=57165
+m23 B:18997 0	2	whole	today=24700,25643,24617	picked=24100,24487,24552	rows=23218,23500,23929
+m23 B:18997 0	2	line 0 wrong	today=36594	picked=43192	rows=44968
+m23 B:18997 0	2	last line wrong	today=54997	picked=45683	rows=43112
+m23 B:19381 0	2	whole	today=58243,48709,54713	picked=54457,50616,48844	rows=51020,48979,50696
+m23 B:19381 0	2	line 0 wrong	today=62180	picked=72810	rows=62504
+m23 B:19381 0	2	last line wrong	today=48108	picked=53290	rows=47850
+m23 B:19691 3	2	whole	today=27287,27367,26671	picked=28928,27709,27687	rows=27049,26884,26755
+m23 B:19691 3	2	line 0 wrong	today=44702	picked=43578	rows=41243
+m23 B:19691 3	2	last line wrong	today=43718	picked=43524	rows=42366
+m23 B:19705 0	2	whole	today=27103,25628,24764	picked=26378,26065,24973	rows=25938,24138,24174
+m23 B:19705 0	2	line 0 wrong	today=39715	picked=39058	rows=39205
+m23 B:19705 0	2	last line wrong	today=46030	picked=44958	rows=44170
+m23 B:19989 3	2	whole	today=22561,20906,25532	picked=21171,19223,25389	rows=19345,20191,23612
+m23 B:19989 3	2	line 0 wrong	today=37387	picked=39083	rows=37607
+m23 B:19989 3	2	last line wrong	today=43423	picked=43620	rows=43875
+m23 C:127 0	4	whole	today=38656,37340,38939	picked=38717,37053,37593	rows=35764,36582,35200
+m23 C:127 0	4	line 0 wrong	today=47304	picked=48062	rows=47936
+m23 C:127 0	4	last line wrong	today=66477	picked=68355	rows=64406
+m23 C:129 3	3	whole	today=33253,32649,32574	picked=32357,32352,33286	rows=31192,32088,32136
+m23 C:129 3	3	line 0 wrong	today=47423	picked=53948	rows=48680
+m23 C:129 3	3	last line wrong	today=58078	picked=57896	rows=57250
+m23 C:646 3	4	whole	today=31685,54473,53287	picked=34311,41775,53754	rows=42813,38466,48587
+m23 C:646 3	4	line 0 wrong	today=60097	picked=71982	rows=59358
+m23 C:646 3	4	last line wrong	today=71794	picked=69063	rows=67704
+m23 C:1056 0	5	whole	today=36894,35913,35604	picked=36139,35228,35046	rows=34723,34235,34141
+m23 C:1056 0	5	line 0 wrong	today=41140	picked=41635	rows=42084
+m23 C:1056 0	5	last line wrong	today=60017	picked=62460	rows=59718
+m23 C:1145 3	6	whole	today=52966,50936,49516	picked=51662,48886,50144	rows=51671,48700,49955
+m23 C:1145 3	6	line 0 wrong	today=54636	picked=56096	rows=54216
+m23 C:1145 3	6	last line wrong	today=82794	picked=82469	rows=83805
+m23 C:1339 0	6	whole	today=42117,40324,37994	picked=41115,41494,37721	rows=42761,39540,38283
+m23 C:1339 0	6	line 0 wrong	today=40690	picked=44966	rows=44203
+m23 C:1339 0	6	last line wrong	today=59712	picked=70612	rows=72531
+m23 C:1357 3	4	whole	today=32145,32177,35795	picked=31667,31396,33444	rows=30526,30409,35104
+m23 C:1357 3	4	line 0 wrong	today=44045	picked=41402	rows=43375
+m23 C:1357 3	4	last line wrong	today=59343	picked=66514	rows=68667
+m23 C:1436 0	3	whole	today=39442,39175,37188	picked=38990,36795,38202	rows=37896,37226,37494
+m23 C:1436 0	3	line 0 wrong	today=48483	picked=51994	rows=50990
+m23 C:1436 0	3	last line wrong	today=68516	picked=72381	rows=65350
+m23 C:1455 3	7	whole	today=56115,53396,59204	picked=53826,54219,45041	rows=52246,53429,50112
+m23 C:1455 3	7	line 0 wrong	today=44568	picked=45037	rows=46512
+m23 C:1455 3	7	last line wrong	today=102041	picked=81138	rows=87999
+m23 C:1633 0	4	whole	today=33969,34538,34993	picked=33282,33312,35848	rows=32298,34974,34348
+m23 C:1633 0	4	line 0 wrong	today=48189	picked=51015	rows=66985
+m23 C:1633 0	4	last line wrong	today=90304	picked=89383	rows=86196
+m23 C:1650 3	4	whole	today=45918,39348,39422	picked=39323,38584,41939	rows=37488,36338,36747
+m23 C:1650 3	4	line 0 wrong	today=47092	picked=48281	rows=46539
+m23 C:1650 3	4	last line wrong	today=62422	picked=56923	rows=56391
+m23 C:1943 0	4	whole	today=43259,41723,41748	picked=40183,39498,39782	rows=39263,37981,38150
+m23 C:1943 0	4	line 0 wrong	today=53205	picked=53289	rows=51653
+m23 C:1943 0	4	last line wrong	today=67536	picked=52983	rows=53917
+m23 C:2125 0	5	whole	today=49495,66572,64809	picked=45499,65791,64599	rows=66127,65620,62527
+m23 C:2125 0	5	line 0 wrong	today=80677	picked=80285	rows=78951
+m23 C:2125 0	5	last line wrong	today=111196	picked=111720	rows=111009
+m23 C:2371 0	5	whole	today=49398,45499,45899	picked=49154,49286,46527	rows=48734,43485,44686
+m23 C:2371 0	5	line 0 wrong	today=48489	picked=45851	rows=49273
+m23 C:2371 0	5	last line wrong	today=71638	picked=74261	rows=70234
+m23 C:2395 3	5	whole	today=41738,44617,39214	picked=40770,53346,42944	rows=42012,38614,38707
+m23 C:2395 3	5	line 0 wrong	today=47544	picked=41896	rows=38591
+m23 C:2395 3	5	last line wrong	today=53674	picked=54539	rows=53122
+m23 C:2589 0	4	whole	today=39964,41879,39510	picked=40018,42450,46193	rows=41814,38141,37711
+m23 C:2589 0	4	line 0 wrong	today=46274	picked=43974	rows=37252
+m23 C:2589 0	4	last line wrong	today=52452	picked=52214	rows=51274
+m23 C:2632 3	4	whole	today=27323,27510,26823	picked=26894,27149,26570	rows=25961,26288,26052
+m23 C:2632 3	4	line 0 wrong	today=34873	picked=49873	rows=34757
+m23 C:2632 3	4	last line wrong	today=51987	picked=61057	rows=55271
+m23 C:2680 0	4	whole	today=26226,25129,24476	picked=26202,30927,25088	rows=26326,24248,23818
+m23 C:2680 0	4	line 0 wrong	today=30998	picked=32383	rows=33216
+m23 C:2680 0	4	last line wrong	today=42396	picked=42790	rows=42133
+m23 C:2720 0	3	whole	today=33131,35757,42906	picked=27922,27929,42329	rows=25659,45563,38426
+m23 C:2720 0	3	line 0 wrong	today=55187	picked=56333	rows=53259
+m23 C:2720 0	3	last line wrong	today=68956	picked=69685	rows=70651
+m23 C:2928 3	6	whole	today=52547,47544,47007	picked=53521,47387,48184	rows=46531,46712,47907
+m23 C:2928 3	6	line 0 wrong	today=58610	picked=55936	rows=57052
+m23 C:2928 3	6	last line wrong	today=77033	picked=91287	rows=90678
+m23 C:3069 0	5	whole	today=48159,49104,46925	picked=58303,44054,47995	rows=44321,42497,45617
+m23 C:3069 0	5	line 0 wrong	today=48007	picked=46045	rows=44020
+m23 C:3069 0	5	last line wrong	today=76144	picked=81815	rows=75300
+m23 C:3077 3	5	whole	today=49310,58599,53492	picked=58489,49547,63339	rows=54850,49295,51083
+m23 C:3077 3	5	line 0 wrong	today=62432	picked=60300	rows=71229
+m23 C:3077 3	5	last line wrong	today=119742	picked=113428	rows=112492
+m23 C:3080 0	3	whole	today=38303,51894,39808	picked=36836,35264,35344	rows=34587,50799,46230
+m23 C:3080 0	3	line 0 wrong	today=46189	picked=44911	rows=44673
+m23 C:3080 0	3	last line wrong	today=56666	picked=75698	rows=56551
+m23 C:3473 0	8	whole	today=69322,74032,66461	picked=48305,67519,66623	rows=52897,72445,64049
+m23 C:3473 0	8	line 0 wrong	today=59633	picked=61104	rows=60254
+m23 C:3473 0	8	last line wrong	today=103565	picked=103107	rows=103458
+m23 C:3594 3	6	whole	today=53689,52266,62489	picked=51986,50535,66623	rows=48772,51619,51084
+m23 C:3594 3	6	line 0 wrong	today=50737	picked=53868	rows=68396
+m23 C:3594 3	6	last line wrong	today=96653	picked=104458	rows=86478
+m23 C:3786 0	3	whole	today=39119,45257,43790	picked=36944,31138,44045	rows=45373,33785,45413
+m23 C:3786 0	3	line 0 wrong	today=57231	picked=58865	rows=58588
+m23 C:3786 0	3	last line wrong	today=79788	picked=66960	rows=53525
+m23 C:3917 3	3	whole	today=35376,34422,34398	picked=30809,35168,34538	rows=31655,34846,33916
+m23 C:3917 3	3	line 0 wrong	today=46202	picked=47812	rows=43808
+m23 C:3917 3	3	last line wrong	today=54005	picked=53617	rows=53551
+m23 C:3970 3	4	whole	today=43241,32476,32189	picked=41424,42483,31879	rows=40888,39495,31052
+m23 C:3970 3	4	line 0 wrong	today=40902	picked=40979	rows=41454
+m23 C:3970 3	4	last line wrong	today=54450	picked=54746	rows=54004
+m23 C:4148 0	3	whole	today=36640,35970,37095	picked=40144,36134,36283	rows=35249,35464,34877
+m23 C:4148 0	3	line 0 wrong	today=49900	picked=69171	rows=49679
+m23 C:4148 0	3	last line wrong	today=63198	picked=63869	rows=61979
+m23 C:4343 3	3	whole	today=51186,51580,41949	picked=50696,54167,41850	rows=53270,51716,51144
+m23 C:4343 3	3	line 0 wrong	today=35277	picked=35568	rows=35858
+m23 C:4343 3	3	last line wrong	today=46492	picked=53366	rows=45032
+m23 C:4410 0	6	whole	today=74841,56787,59889	picked=68692,69881,59556	rows=67402,62070,54611
+m23 C:4410 0	6	line 0 wrong	today=55416	picked=40342	rows=41983
+m23 C:4410 0	6	last line wrong	today=68312	picked=69187	rows=63889
+m23 C:4463 0	3	whole	today=40691,38325,38434	picked=35605,35734,34183	rows=33879,33237,37989
+m23 C:4463 0	3	line 0 wrong	today=48129	picked=48834	rows=49017
+m23 C:4463 0	3	last line wrong	today=60796	picked=62990	rows=59531
+m23 C:4614 3	3	whole	today=37850,35780,48934	picked=38875,35677,56346	rows=34378,34682,39620
+m23 C:4614 3	3	line 0 wrong	today=77242	picked=75071	rows=73249
+m23 C:4614 3	3	last line wrong	today=86363	picked=62841	rows=57763
+m23 C:4697 0	4	whole	today=41387,37056,41242	picked=51236,46817,37332	rows=46134,41022,40795
+m23 C:4697 0	4	line 0 wrong	today=45822	picked=48904	rows=48580
+m23 C:4697 0	4	last line wrong	today=62406	picked=69858	rows=63377
+m23 C:4933 0	3	whole	today=31631,36229,40680	picked=44749,35004,37908	rows=32709,33037,35778
+m23 C:4933 0	3	line 0 wrong	today=43767	picked=44001	rows=43272
+m23 C:4933 0	3	last line wrong	today=60172	picked=59317	rows=60833
+m23 C:4944 3	5	whole	today=54374,49087,44237	picked=51444,48370,46847	rows=42201,41087,41346
+m23 C:4944 3	5	line 0 wrong	today=65731	picked=67213	rows=67628
+m23 C:4944 3	5	last line wrong	today=86855	picked=71650	rows=63182
+m23 C:4989 3	3	whole	today=32954,32332,31758	picked=31748,32150,31526	rows=30494,30263,30742
+m23 C:4989 3	3	line 0 wrong	today=42402	picked=45139	rows=42269
+m23 C:4989 3	3	last line wrong	today=56925	picked=57633	rows=57855
+m23 C:5205 3	7	whole	today=63969,48253,45583	picked=57904,44332,45440	rows=45040,41513,43426
+m23 C:5205 3	7	line 0 wrong	today=67024	picked=58627	rows=58636
+m23 C:5205 3	7	last line wrong	today=87899	picked=83466	rows=73083
+m23 C:5232 0	4	whole	today=49785,49891,49861	picked=50396,49288,49467	rows=49138,48092,48748
+m23 C:5232 0	4	line 0 wrong	today=64238	picked=65163	rows=63316
+m23 C:5232 0	4	last line wrong	today=83549	picked=84687	rows=77726
+m23 C:5371 3	5	whole	today=42523,40534,40702	picked=41408,40532,46555	rows=39105,40966,41187
+m23 C:5371 3	5	line 0 wrong	today=51020	picked=52280	rows=52101
+m23 C:5371 3	5	last line wrong	today=79468	picked=81767	rows=76169
+m23 C:5413 0	4	whole	today=43406,39434,39378	picked=39032,41617,39176	rows=38146,38885,39046
+m23 C:5413 0	4	line 0 wrong	today=59900	picked=51220	rows=48842
+m23 C:5413 0	4	last line wrong	today=58309	picked=55136	rows=51608
+m23 C:5456 3	3	whole	today=39561,28279,28363	picked=32935,30832,28127	rows=28558,30811,27464
+m23 C:5456 3	3	line 0 wrong	today=39396	picked=44355	rows=39106
+m23 C:5456 3	3	last line wrong	today=50257	picked=49112	rows=49059
+m23 C:5617 0	4	whole	today=37335,61146,63420	picked=49227,61940,62035	rows=60595,60115,58469
+m23 C:5617 0	4	line 0 wrong	today=73270	picked=75019	rows=74012
+m23 C:5617 0	4	last line wrong	today=101917	picked=101533	rows=100903
+m23 C:5710 0	3	whole	today=31054,31124,30478	picked=30265,34863,29823	rows=28656,29511,30045
+m23 C:5710 0	3	line 0 wrong	today=41145	picked=43011	rows=43072
+m23 C:5710 0	3	last line wrong	today=53000	picked=54218	rows=53119
+m23 C:5817 3	4	whole	today=43302,41997,41157	picked=40901,41989,40761	rows=38424,39578,44507
+m23 C:5817 3	4	line 0 wrong	today=52309	picked=53498	rows=53548
+m23 C:5817 3	4	last line wrong	today=72046	picked=70923	rows=73824
+m23 C:5870 0	4	whole	today=44393,47141,41350	picked=42654,42311,41144	rows=40324,43684,40723
+m23 C:5870 0	4	line 0 wrong	today=49819	picked=50286	rows=50833
+m23 C:5870 0	4	last line wrong	today=71072	picked=69179	rows=70470
+m23 C:6060 3	4	whole	today=39945,40241,40315	picked=39443,40561,38262	rows=38641,37926,37659
+m23 C:6060 3	4	line 0 wrong	today=51249	picked=52311	rows=51335
+m23 C:6060 3	4	last line wrong	today=68048	picked=68861	rows=69560
+m23 C:6148 0	5	whole	today=39876,30764,30644	picked=39237,29632,30089	rows=31169,29167,31736
+m23 C:6148 0	5	line 0 wrong	today=34764	picked=36011	rows=35129
+m23 C:6148 0	5	last line wrong	today=49703	picked=50336	rows=49480
+m23 C:6372 0	3	whole	today=26081,30801,28159	picked=25492,28562,28443	rows=27422,28720,27569
+m23 C:6372 0	3	line 0 wrong	today=39136	picked=39151	rows=37855
+m23 C:6372 0	3	last line wrong	today=51816	picked=53668	rows=53439
+m23 C:6452 3	4	whole	today=42076,40969,33316	picked=42031,41087,34577	rows=38919,43399,32475
+m23 C:6452 3	4	line 0 wrong	today=45320	picked=44729	rows=44014
+m23 C:6452 3	4	last line wrong	today=58353	picked=58052	rows=59044
+m23 C:6632 3	5	whole	today=44860,49391,44918	picked=46337,45406,44983	rows=49064,43799,44067
+m23 C:6632 3	5	line 0 wrong	today=45963	picked=41277	rows=40172
+m23 C:6632 3	5	last line wrong	today=77633	picked=76622	rows=76800
+m23 C:6930 0	5	whole	today=49596,49231,50178	picked=48639,49509,49285	rows=47669,47888,48790
+m23 C:6930 0	5	line 0 wrong	today=55622	picked=56973	rows=56573
+m23 C:6930 0	5	last line wrong	today=83213	picked=87612	rows=122700
+m23 C:7245 3	3	whole	today=25195,32587,31647	picked=23692,23989,30683	rows=31073,23103,30675
+m23 C:7245 3	3	line 0 wrong	today=42536	picked=34247	rows=34075
+m23 C:7245 3	3	last line wrong	today=42843	picked=41232	rows=41816
+m23 C:7415 3	2	whole	today=29907,31894,33783	picked=29370,30953,27422	rows=34953,28816,31224
+m23 C:7415 3	2	line 0 wrong	today=49207	picked=60102	rows=56898
+m23 C:7415 3	2	last line wrong	today=48367	picked=48767	rows=65334
+m23 C:7565 0	6	whole	today=60175,54591,59345	picked=61762,55540,81909	rows=50491,50651,49428
+m23 C:7565 0	6	line 0 wrong	today=81844	picked=85479	rows=81767
+m23 C:7565 0	6	last line wrong	today=117288	picked=110824	rows=119758
+m23 C:7817 3	4	whole	today=39787,33763,34432	picked=40965,40396,35640	rows=39622,32404,38642
+m23 C:7817 3	4	line 0 wrong	today=44781	picked=43228	rows=43400
+m23 C:7817 3	4	last line wrong	today=57762	picked=57002	rows=56783
+m23 C:8090 3	2	whole	today=23468,20243,20343	picked=20740,19413,19990	rows=19838,19596,19464
+m23 C:8090 3	2	line 0 wrong	today=31121	picked=30413	rows=30484
+m23 C:8090 3	2	last line wrong	today=35987	picked=36889	rows=36259
+m23 C:8293 0	4	whole	today=36198,38748,38291	picked=35848,36700,36930	rows=34293,36708,36710
+m23 C:8293 0	4	line 0 wrong	today=45302	picked=46985	rows=47954
+m23 C:8293 0	4	last line wrong	today=69872	picked=79699	rows=65574
+m23 C:8368 3	3	whole	today=29753,25980,28123	picked=30125,28926,29304	rows=29616,26138,26923
+m23 C:8368 3	3	line 0 wrong	today=39181	picked=41123	rows=40571
+m23 C:8368 3	3	last line wrong	today=50836	picked=48646	rows=48045
+m23 C:8758 3	5	whole	today=41008,41960,39548	picked=41298,40231,40895	rows=42222,40066,37853
+m23 C:8758 3	5	line 0 wrong	today=45713	picked=44094	rows=51291
+m23 C:8758 3	5	last line wrong	today=75023	picked=76889	rows=76339
+m23 C:9153 3	5	whole	today=43987,46796,43378	picked=43262,43251,43614	rows=43343,42547,42431
+m23 C:9153 3	5	line 0 wrong	today=50469	picked=52043	rows=50674
+m23 C:9153 3	5	last line wrong	today=71465	picked=73210	rows=71446
+m23 C:9214 0	2	whole	today=26130,26219,25521	picked=27597,27727,26876	rows=26379,25211,25136
+m23 C:9214 0	2	line 0 wrong	today=34978	picked=35190	rows=32750
+m23 C:9214 0	2	last line wrong	today=38970	picked=40317	rows=37641
+m23 C:9398 3	5	whole	today=42139,36084,66593	picked=39787,34629,40794	rows=35301,34994,47618
+m23 C:9398 3	5	line 0 wrong	today=47779	picked=47784	rows=49519
+m23 C:9398 3	5	last line wrong	today=68689	picked=71571	rows=68292
+m23 C:9426 0	4	whole	today=51747,41751,42676	picked=42804,41292,42764	rows=41660,40842,40947
+m23 C:9426 0	4	line 0 wrong	today=54691	picked=57293	rows=55455
+m23 C:9426 0	4	last line wrong	today=66191	picked=66337	rows=65001
+m23 C:9522 3	2	whole	today=30381,29263,28410	picked=30274,28169,31006	rows=27744,27424,27681
+m23 C:9522 3	2	line 0 wrong	today=47038	picked=38386	rows=39108
+m23 C:9522 3	2	last line wrong	today=61143	picked=57528	rows=56320
+m23 C:9547 0	3	whole	today=36602,33037,34187	picked=39197,33097,32540	rows=31724,32449,31651
+m23 C:9547 0	3	line 0 wrong	today=43917	picked=44873	rows=42514
+m23 C:9547 0	3	last line wrong	today=54195	picked=49754	rows=48645
+m23 C:9577 3	5	whole	today=76099,74262,71976	picked=72641,73078,69048	rows=72138,71048,70628
+m23 C:9577 3	5	line 0 wrong	today=55262	picked=54349	rows=53544
+m23 C:9577 3	5	last line wrong	today=77477	picked=76772	rows=71189
+m23 C:9724 0	4	whole	today=32687,30270,29617	picked=42975,30779,31338	rows=32008,29933,28734
+m23 C:9724 0	4	line 0 wrong	today=38043	picked=37986	rows=37757
+m23 C:9724 0	4	last line wrong	today=49963	picked=53578	rows=59824
+m23 C:9745 3	4	whole	today=44233,39608,38133	picked=44510,43055,34882	rows=42575,43543,37183
+m23 C:9745 3	4	line 0 wrong	today=42108	picked=42237	rows=40660
+m23 C:9745 3	4	last line wrong	today=56210	picked=57406	rows=56548
+m23 C:9816 0	2	whole	today=28980,27723,26969	picked=28960,27192,26932	rows=26997,25319,25391
+m23 C:9816 0	2	line 0 wrong	today=42384	picked=41208	rows=40192
+m23 C:9816 0	2	last line wrong	today=39579	picked=37779	rows=37075
+m23 C:9904 3	4	whole	today=37655,38495,40475	picked=37999,39569,35999	rows=41013,36460,36809
+m23 C:9904 3	4	line 0 wrong	today=46784	picked=50337	rows=46425
+m23 C:9904 3	4	last line wrong	today=62947	picked=63721	rows=61152
+m23 C:9923 0	3	whole	today=30478,31111,29181	picked=30985,30381,28886	rows=29563,28688,29062
+m23 C:9923 0	3	line 0 wrong	today=37773	picked=38815	rows=36965
+m23 C:9923 0	3	last line wrong	today=52328	picked=51572	rows=51562
+m23 C:9981 3	5	whole	today=43473,43634,54244	picked=43187,43031,43479	rows=41448,43091,42165
+m23 C:9981 3	5	line 0 wrong	today=49762	picked=50753	rows=52728
+m23 C:9981 3	5	last line wrong	today=73214	picked=72668	rows=71941
+m23 A:1192 any	2	whole	today=25103,24542,24471	picked=25060,24523,24582	rows=23320,24546,24358
+m23 A:1192 any	2	line 0 wrong	today=38110	picked=39374	rows=38360
+m23 A:1192 any	2	last line wrong	today=43534	picked=43876	rows=42963
+m23 A:2105 any	2	whole	today=26896,26168,26152	picked=26102,26252,26390	rows=25174,25195,25150
+m23 A:2105 any	2	line 0 wrong	today=40693	picked=41483	rows=41236
+m23 A:2105 any	2	last line wrong	today=46031	picked=46460	rows=45882
+m23 A:2812 any	11	whole	today=81245,70043,74351	picked=79068,71005,70019	rows=78414,64226,68285
+m23 A:2812 any	11	line 0 wrong	today=67822	picked=70364	rows=67148
+m23 A:2812 any	11	last line wrong	today=115410	picked=111176	rows=98151
+m23 A:2893 any	3	whole	today=33407,31944,32228	picked=33877,32658,33291	rows=31708,31961,30497
+m23 A:2893 any	3	line 0 wrong	today=44875	picked=46847	rows=45871
+m23 A:2893 any	3	last line wrong	today=46551	picked=46587	rows=47641
+m23 A:3645 any	4	whole	today=29463,29295,29191	picked=30128,29477,29252	rows=28508,29012,28405
+m23 A:3645 any	4	line 0 wrong	today=34851	picked=35538	rows=35686
+m23 A:3645 any	4	last line wrong	today=51462	picked=55380	rows=51294
+m23 A:5016 any	5	whole	today=38482,37535,37841	picked=40185,38512,39421	rows=39611,38340,36088
+m23 A:5016 any	5	line 0 wrong	today=49127	picked=47075	rows=45371
+m23 A:5016 any	5	last line wrong	today=67894	picked=69872	rows=70948
+m23 A:5437 any	5	whole	today=34477,44471,40350	picked=43200,43089,40558	rows=40381,40558,42202
+m23 A:5437 any	5	line 0 wrong	today=43731	picked=46543	rows=48454
+m23 A:5437 any	5	last line wrong	today=65982	picked=65089	rows=64468
+m23 A:5601 any	5	whole	today=43745,47029,45177	picked=44609,44624,50174	rows=43568,42814,44328
+m23 A:5601 any	5	line 0 wrong	today=51600	picked=52653	rows=51789
+m23 A:5601 any	5	last line wrong	today=74202	picked=76219	rows=72822
+m23 A:6248 any	3	whole	today=30878,29782,30549	picked=31306,30666,30479	rows=29790,29642,29461
+m23 A:6248 any	3	line 0 wrong	today=42052	picked=42801	rows=42641
+m23 A:6248 any	3	last line wrong	today=53764	picked=55722	rows=54536
+m23 A:7504 any	7	whole	today=57389,59154,59092	picked=60544,63381,60045	rows=61509,59362,61727
+m23 A:7504 any	7	line 0 wrong	today=59110	picked=61971	rows=60548
+m23 A:7504 any	7	last line wrong	today=93937	picked=98817	rows=98489
+m23 A:8103 any	7	whole	today=47969,56423,56836	picked=68105,55808,59042	rows=54185,55985,54856
+m23 A:8103 any	7	line 0 wrong	today=47062	picked=49095	rows=49966
+m23 A:8103 any	7	last line wrong	today=107409	picked=110507	rows=80499
+m23 A:9015 any	4	whole	today=31313,29332,30301	picked=30846,29582,40866	rows=28240,28427,28873
+m23 A:9015 any	4	line 0 wrong	today=63412	picked=63789	rows=47078
+m23 A:9015 any	4	last line wrong	today=60684	picked=59933	rows=60569
+m23 A:9494 any	6	whole	today=51009,51203,52381	picked=51379,52040,50764	rows=49836,48593,51295
+m23 A:9494 any	6	line 0 wrong	today=55422	picked=56327	rows=54792
+m23 A:9494 any	6	last line wrong	today=86091	picked=89304	rows=87193
+m23 A:10071 any	5	whole	today=43620,43616,42193	picked=43676,42902,42049	rows=41875,40523,41548
+m23 A:10071 any	5	line 0 wrong	today=44154	picked=44352	rows=41959
+m23 A:10071 any	5	last line wrong	today=61909	picked=60257	rows=58628
+m23 A:10830 any	3	whole	today=28076,28804,29012	picked=26818,28015,28155	rows=26607,27080,29773
+m23 A:10830 any	3	line 0 wrong	today=35504	picked=34465	rows=34919
+m23 A:10830 any	3	last line wrong	today=47858	picked=48181	rows=46896
+m23 A:11836 any	5	whole	today=40603,40430,39508	picked=40322,41793,40787	rows=39289,40352,39765
+m23 A:11836 any	5	line 0 wrong	today=45202	picked=45856	rows=45384
+m23 A:11836 any	5	last line wrong	today=68135	picked=70473	rows=69289
+m23 A:12338 any	6	whole	today=42621,42657,43110	picked=44353,44295,44803	rows=45739,43089,42799
+m23 A:12338 any	6	line 0 wrong	today=47149	picked=49027	rows=47723
+m23 A:12338 any	6	last line wrong	today=78435	picked=73383	rows=56483
+m23 A:12755 any	7	whole	today=56760,55855,54722	picked=59835,55260,55852	rows=55088,55209,55467
+m23 A:12755 any	7	line 0 wrong	today=57857	picked=59973	rows=57090
+m23 A:12755 any	7	last line wrong	today=97945	picked=101077	rows=102293
+m23 A:13159 any	5	whole	today=44728,46201,45938	picked=46364,46866,45651	rows=45360,45260,44932
+m23 A:13159 any	5	line 0 wrong	today=53157	picked=54753	rows=54318
+m23 A:13159 any	5	last line wrong	today=82728	picked=79920	rows=77892
+m23 A:13803 any	4	whole	today=27576,27509,27061	picked=27629,27511,29986	rows=27429,26515,26475
+m23 A:13803 any	4	line 0 wrong	today=37234	picked=45720	rows=45967
+m23 A:13803 any	4	last line wrong	today=59889	picked=60723	rows=59604
+m23 A:14276 any	4	whole	today=37952,37433,37169	picked=37971,37062,37001	rows=36691,36425,36555
+m23 A:14276 any	4	line 0 wrong	today=40398	picked=41311	rows=40486
+m23 A:14276 any	4	last line wrong	today=62057	picked=60004	rows=59087
+m23 A:15162 any	5	whole	today=39629,40125,39824	picked=40323,38301,37915	rows=37651,37377,37668
+m23 A:15162 any	5	line 0 wrong	today=43569	picked=45696	rows=45271
+m23 A:15162 any	5	last line wrong	today=66452	picked=65528	rows=66220
+m23 A:15809 any	4	whole	today=38754,38550,39074	picked=37033,41163,38077	rows=35663,37238,37375
+m23 A:15809 any	4	line 0 wrong	today=49470	picked=50564	rows=49901
+m23 A:15809 any	4	last line wrong	today=66074	picked=66814	rows=65733
+m23 A:16824 any	6	whole	today=49595,47701,49015	picked=49145,50953,49252	rows=48391,48955,48753
+m23 A:16824 any	6	line 0 wrong	today=52744	picked=52885	rows=52407
+m23 A:16824 any	6	last line wrong	today=80016	picked=82081	rows=80857
+m23 A:17197 any	5	whole	today=44897,45982,46613	picked=47551,46512,45774	rows=44868,45101,45407
+m23 A:17197 any	5	line 0 wrong	today=54333	picked=56622	rows=55113
+m23 A:17197 any	5	last line wrong	today=75356	picked=73625	rows=72074
+m23 A:17370 any	3	whole	today=32765,33714,33324	picked=32243,31422,36841	rows=30834,32072,32095
+m23 A:17370 any	3	line 0 wrong	today=39779	picked=39436	rows=39659
+m23 A:17370 any	3	last line wrong	today=57300	picked=57217	rows=56512
+m23 A:18771 any	8	whole	today=62709,58435,57925	picked=61010,59370,58889	rows=61179,57337,55732
+m23 A:18771 any	8	line 0 wrong	today=58230	picked=61224	rows=60986
+m23 A:18771 any	8	last line wrong	today=97603	picked=98108	rows=99321
+m23 A:19158 any	5	whole	today=40162,40855,42830	picked=40198,40618,42363	rows=38913,39333,39793
+m23 A:19158 any	5	line 0 wrong	today=46600	picked=46699	rows=46470
+m23 A:19158 any	5	last line wrong	today=69081	picked=70401	rows=69618
+m23 B:865 any	3	whole	today=25956,26106,26961	picked=25254,26559,25750	rows=24843,25516,25803
+m23 B:865 any	3	line 0 wrong	today=36323	picked=35739	rows=35222
+m23 B:865 any	3	last line wrong	today=46460	picked=46178	rows=45292
+m23 B:3078 any	2	whole	today=24086,22251,22523	picked=24432,23473,23634	rows=23163,21665,22628
+m23 B:3078 any	2	line 0 wrong	today=32746	picked=33036	rows=32562
+m23 B:3078 any	2	last line wrong	today=40333	picked=42638	rows=41067
+m23 B:3269 any	2	whole	today=24313,23918,22752	picked=23895,24454,23059	rows=22762,22702,22333
+m23 B:3269 any	2	line 0 wrong	today=43702	picked=44534	rows=42501
+m23 B:3269 any	2	last line wrong	today=49210	picked=50041	rows=47153
+m23 B:4354 any	5	whole	today=34959,33648,33947	picked=34228,33125,34201	rows=32265,32233,32154
+m23 B:4354 any	5	line 0 wrong	today=35433	picked=36277	rows=35299
+m23 B:4354 any	5	last line wrong	today=56898	picked=55510	rows=65509
+m23 B:5953 any	5	whole	today=41141,40340,41836	picked=40989,42895,40317	rows=39429,38540,39968
+m23 B:5953 any	5	line 0 wrong	today=48021	picked=50766	rows=50698
+m23 B:5953 any	5	last line wrong	today=69439	picked=67779	rows=65344
+m23 B:6392 any	3	whole	today=33808,32869,32734	picked=33644,32953,31507	rows=31678,31670,31751
+m23 B:6392 any	3	line 0 wrong	today=37977	picked=38877	rows=38756
+m23 B:6392 any	3	last line wrong	today=59521	picked=58130	rows=58535
+m23 B:8378 any	6	whole	today=47140,44975,47015	picked=48171,46218,45348	rows=44832,44832,46045
+m23 B:8378 any	6	line 0 wrong	today=53222	picked=54280	rows=53509
+m23 B:8378 any	6	last line wrong	today=74897	picked=76679	rows=74801
+m23 B:9539 any	3	whole	today=24134,23625,23840	picked=24151,23810,23779	rows=22851,22101,22821
+m23 B:9539 any	3	line 0 wrong	today=32533	picked=33035	rows=31889
+m23 B:9539 any	3	last line wrong	today=42255	picked=42395	rows=41478
+m23 B:11206 any	2	whole	today=26344,25559,28489	picked=25726,24364,26001	rows=24333,24160,24845
+m23 B:11206 any	2	line 0 wrong	today=38808	picked=38710	rows=37707
+m23 B:11206 any	2	last line wrong	today=45972	picked=46700	rows=45401
+m23 B:14030 any	3	whole	today=27808,28910,28483	picked=28138,26972,27849	rows=26344,26731,27001
+m23 B:14030 any	3	line 0 wrong	today=40220	picked=41588	rows=39200
+m23 B:14030 any	3	last line wrong	today=49243	picked=46857	rows=47057
+m23 B:15101 any	3	whole	today=25397,24685,24519	picked=24934,24356,24212	rows=24236,24725,24581
+m23 B:15101 any	3	line 0 wrong	today=33826	picked=34333	rows=33485
+m23 B:15101 any	3	last line wrong	today=42872	picked=42776	rows=42854
+m23 B:17215 any	4	whole	today=33381,32900,39211	picked=32752,32817,38512	rows=31196,30551,32957
+m23 B:17215 any	4	line 0 wrong	today=45157	picked=44807	rows=43699
+m23 B:17215 any	4	last line wrong	today=55126	picked=56795	rows=55746
+m23 B:18626 any	5	whole	today=41475,42534,43788	picked=41666,41458,44523	rows=41498,40376,43289
+m23 B:18626 any	5	line 0 wrong	today=40692	picked=41842	rows=40997
+m23 B:18626 any	5	last line wrong	today=65112	picked=67514	rows=67907
+m23 C:31 any	3	whole	today=31039,29688,30368	picked=30868,29029,29999	rows=28529,28137,28837
+m23 C:31 any	3	line 0 wrong	today=43732	picked=45539	rows=44860
+m23 C:31 any	3	last line wrong	today=58082	picked=55543	rows=54010
+m23 C:762 any	3	whole	today=30791,32062,30731	picked=30266,29768,30973	rows=28689,29782,28914
+m23 C:762 any	3	line 0 wrong	today=43538	picked=44717	rows=43040
+m23 C:762 any	3	last line wrong	today=51741	picked=54035	rows=52996
+m23 C:1755 any	5	whole	today=46309,36999,35432	picked=37663,34516,35121	rows=33674,34441,34405
+m23 C:1755 any	5	line 0 wrong	today=40283	picked=40977	rows=40591
+m23 C:1755 any	5	last line wrong	today=60478	picked=60968	rows=60134
+m23 C:2426 any	7	whole	today=42139,42971,42645	picked=43589,42063,43548	rows=42526,41985,42909
+m23 C:2426 any	7	line 0 wrong	today=47805	picked=48632	rows=48104
+m23 C:2426 any	7	last line wrong	today=73246	picked=71597	rows=80971
+m23 C:2780 any	8	whole	today=65372,60012,61757	picked=60567,56638,61275	rows=55626,54931,59692
+m23 C:2780 any	8	line 0 wrong	today=51968	picked=53530	rows=53143
+m23 C:2780 any	8	last line wrong	today=98908	picked=99286	rows=97858
+m23 C:3002 any	4	whole	today=35041,34408,34784	picked=36359,34559,34728	rows=33426,35476,33881
+m23 C:3002 any	4	line 0 wrong	today=38738	picked=39786	rows=39301
+m23 C:3002 any	4	last line wrong	today=58965	picked=58684	rows=60678
+m23 C:3103 any	7	whole	today=58383,53845,56239	picked=59195,54527,56010	rows=57441,57442,54932
+m23 C:3103 any	7	line 0 wrong	today=56417	picked=58903	rows=56342
+m23 C:3103 any	7	last line wrong	today=78549	picked=75489	rows=76191
+m23 C:3274 any	5	whole	today=36451,36522,35899	picked=37793,37614,35994	rows=37776,34562,34479
+m23 C:3274 any	5	line 0 wrong	today=37569	picked=37993	rows=38473
+m23 C:3274 any	5	last line wrong	today=72510	picked=62410	rows=60277
+m23 C:4244 any	3	whole	today=26118,26591,26063	picked=25461,25572,24967	rows=25477,24490,24863
+m23 C:4244 any	3	line 0 wrong	today=36106	picked=36898	rows=36147
+m23 C:4244 any	3	last line wrong	today=44350	picked=44687	rows=43461
+m23 C:4546 any	4	whole	today=27912,36594,36511	picked=27789,36916,36840	rows=33211,36087,36867
+m23 C:4546 any	4	line 0 wrong	today=46737	picked=46682	rows=40875
+m23 C:4546 any	4	last line wrong	today=48564	picked=47682	rows=48522
+m23 C:4926 any	4	whole	today=39185,38617,38796	picked=37988,38445,37372	rows=36397,36700,36950
+m23 C:4926 any	4	line 0 wrong	today=45414	picked=46582	rows=45633
+m23 C:4926 any	4	last line wrong	today=62262	picked=63177	rows=60273
+m23 C:5041 any	8	whole	today=63252,62724,63224	picked=59854,64625,65828	rows=58259,62629,59992
+m23 C:5041 any	8	line 0 wrong	today=63622	picked=69116	rows=65202
+m23 C:5041 any	8	last line wrong	today=101355	picked=102883	rows=101710
+m23 C:5389 any	3	whole	today=32520,33613,34379	picked=31053,32149,34916	rows=33787,53664,32752
+m23 C:5389 any	3	line 0 wrong	today=45503	picked=45714	rows=45538
+m23 C:5389 any	3	last line wrong	today=59209	picked=54012	rows=39349
+m23 C:5635 any	3	whole	today=32955,34135,30302	picked=32248,34906,29691	rows=31728,34241,31625
+m23 C:5635 any	3	line 0 wrong	today=40825	picked=41876	rows=41042
+m23 C:5635 any	3	last line wrong	today=51476	picked=51783	rows=50650
+m23 C:5884 any	5	whole	today=45086,44537,46144	picked=45577,46343,46513	rows=45473,45564,45613
+m23 C:5884 any	5	line 0 wrong	today=50162	picked=53390	rows=52890
+m23 C:5884 any	5	last line wrong	today=74886	picked=75383	rows=73624
+m23 C:6597 any	3	whole	today=34113,34095,33446	picked=33312,32841,33269	rows=31893,32076,32294
+m23 C:6597 any	3	line 0 wrong	today=48442	picked=49757	rows=48818
+m23 C:6597 any	3	last line wrong	today=59231	picked=58905	rows=58506
+m23 C:7072 any	6	whole	today=51050,50781,49864	picked=48868,51111,48872	rows=48445,49167,48958
+m23 C:7072 any	6	line 0 wrong	today=51203	picked=53140	rows=53423
+m23 C:7072 any	6	last line wrong	today=80378	picked=78892	rows=76833
+m23 C:7654 any	3	whole	today=23336,24842,30763	picked=23258,22852,30081	rows=23007,22548,31139
+m23 C:7654 any	3	line 0 wrong	today=42361	picked=42907	rows=42943
+m23 C:7654 any	3	last line wrong	today=45080	picked=44844	rows=45558
+m23 C:8509 any	5	whole	today=34177,34455,34852	picked=34652,34121,34412	rows=35414,34023,34458
+m23 C:8509 any	5	line 0 wrong	today=38521	picked=40742	rows=40826
+m23 C:8509 any	5	last line wrong	today=54164	picked=54882	rows=61930
+m23 C:9280 any	3	whole	today=24407,24008,24384	picked=24365,23989,23933	rows=23185,23326,23266
+m23 C:9280 any	3	line 0 wrong	today=35276	picked=34918	rows=34674
+m23 C:9280 any	3	last line wrong	today=43604	picked=43364	rows=42742
+m23 C:9486 any	3	whole	today=34560,33978,34274	picked=34475,34646,34153	rows=33185,33399,32838
+m23 C:9486 any	3	line 0 wrong	today=47883	picked=48938	rows=49913
+m23 C:9486 any	3	last line wrong	today=61429	picked=61099	rows=60674
+m23 E:173 any	7	whole	today=42604,54894,57027	picked=44048,43423,56180	rows=42724,43083,55436
+m23 E:173 any	7	line 0 wrong	today=54928	picked=56710	rows=58350
+m23 E:173 any	7	last line wrong	today=90645	picked=92518	rows=90832
+m23 E:196 any	7	whole	today=62139,67233,68197	picked=64175,66822,67258	rows=65412,64908,64807
+m23 E:196 any	7	line 0 wrong	today=63067	picked=64709	rows=65128
+m23 E:196 any	7	last line wrong	today=109736	picked=109627	rows=119960
+m23 E:234 any	11	whole	today=111623,90209,94816	picked=98075,101943,92030	rows=97041,92052,91363
+m23 E:234 any	11	line 0 wrong	today=74561	picked=76703	rows=76143
+m23 E:234 any	11	last line wrong	today=153515	picked=154885	rows=153016
+m23 E:346 any	5	whole	today=49438,41985,39432	picked=45849,44673,40736	rows=44027,43237,37187
+m23 E:346 any	5	line 0 wrong	today=50145	picked=50539	rows=49407
+m23 E:346 any	5	last line wrong	today=73434	picked=74311	rows=66026
+m23 E:415 any	4	whole	today=43966,42324,42193	picked=41480,43542,41288	rows=40131,39844,42003
+m23 E:415 any	4	line 0 wrong	today=44007	picked=45646	rows=43673
+m23 E:415 any	4	last line wrong	today=73339	picked=72305	rows=70291
+m23 E:560 any	7	whole	today=61292,61223,61380	picked=61115,59804,51552	rows=58154,57967,58908
+m23 E:560 any	7	line 0 wrong	today=51090	picked=52431	rows=51475
+m23 E:560 any	7	last line wrong	today=78854	picked=79830	rows=78323
+m23 E:632 any	4	whole	today=30989,30894,30480	picked=30267,30572,29806	rows=29415,29189,29148
+m23 E:632 any	4	line 0 wrong	today=36257	picked=37182	rows=37381
+m23 E:632 any	4	last line wrong	today=54167	picked=55429	rows=53397
+m23 E:676 any	4	whole	today=32702,32273,32043	picked=32199,32250,31827	rows=31755,31163,31479
+m23 E:676 any	4	line 0 wrong	today=37357	picked=38664	rows=38285
+m23 E:676 any	4	last line wrong	today=54368	picked=54903	rows=54304
+m23 E:788 any	5	whole	today=36309,35079,35640	picked=36875,36167,38707	rows=35442,34363,36831
+m23 E:788 any	5	line 0 wrong	today=33823	picked=34988	rows=34859
+m23 E:788 any	5	last line wrong	today=59884	picked=60310	rows=59511
+m23 E:860 any	6	whole	today=55106,50445,51250	picked=53767,53445,49486	rows=52164,51653,48348
+m23 E:860 any	6	line 0 wrong	today=48314	picked=49555	rows=49977
+m23 E:860 any	6	last line wrong	today=93363	picked=92552	rows=87528
+m23 E:991 any	6	whole	today=53857,54187,54315	picked=53558,56524,55490	rows=52823,53772,53245
+m23 E:991 any	6	line 0 wrong	today=52467	picked=53850	rows=53359
+m23 E:991 any	6	last line wrong	today=94722	picked=93578	rows=91386
+m23 E:1069 any	7	whole	today=63722,56997,50789	picked=63296,62265,62733	rows=61103,60058,47280
+m23 E:1069 any	7	line 0 wrong	today=65218	picked=66722	rows=65167
+m23 E:1069 any	7	last line wrong	today=105603	picked=102687	rows=100612
+m23 E:1158 any	2	whole	today=29337,28426,28425	picked=29106,29358,28412	rows=27967,27837,27834
+m23 E:1158 any	2	line 0 wrong	today=44276	picked=43998	rows=44111
+m23 E:1158 any	2	last line wrong	today=52228	picked=54154	rows=52745
+m23 E:1226 any	9	whole	today=82493,82212,81434	picked=83996,81443,86130	rows=80086,80378,82364
+m23 E:1226 any	9	line 0 wrong	today=73795	picked=77072	rows=75018
+m23 E:1226 any	9	last line wrong	today=137784	picked=136616	rows=134820
+m23 E:1292 any	5	whole	today=50827,47576,46987	picked=46229,46492,46976	rows=45459,44610,45708
+m23 E:1292 any	5	line 0 wrong	today=51665	picked=50565	rows=50451
+m23 E:1292 any	5	last line wrong	today=67212	picked=68327	rows=63855
+m23 E:1432 any	4	whole	today=35789,36779,37200	picked=37004,36243,34930	rows=35831,35330,35811
+m23 E:1432 any	4	line 0 wrong	today=44141	picked=45519	rows=40376
+m23 E:1432 any	4	last line wrong	today=56637	picked=55768	rows=54766
+m23 E:1551 any	7	whole	today=66526,66429,62471	picked=74450,64545,58935	rows=62922,64116,63344
+m23 E:1551 any	7	line 0 wrong	today=60056	picked=62126	rows=61161
+m23 E:1551 any	7	last line wrong	today=97494	picked=101502	rows=100111
+m23 E:1590 any	5	whole	today=45983,49844,46649	picked=44424,43975,45873	rows=43023,44392,45506
+m23 E:1590 any	5	line 0 wrong	today=50877	picked=52607	rows=51145
+m23 E:1590 any	5	last line wrong	today=74855	picked=72587	rows=73447
+m23 E:1689 any	9	whole	today=81144,59554,60106	picked=74098,61767,58186	rows=72038,58609,55711
+m23 E:1689 any	9	line 0 wrong	today=53454	picked=54395	rows=54665
+m23 E:1689 any	9	last line wrong	today=99609	picked=96902	rows=96710
+m23 E:1749 any	12	whole	today=75104,75190,78670	picked=75962,73339,78404	rows=74061,74640,77552
+m23 E:1749 any	12	line 0 wrong	today=64362	picked=67894	rows=65624
+m23 E:1749 any	12	last line wrong	today=115936	picked=116766	rows=116241
+m23 E:1815 any	8	whole	today=72829,68310,69929	picked=72132,67199,65921	rows=69326,66138,69453
+m23 E:1815 any	8	line 0 wrong	today=69991	picked=68125	rows=65655
+m23 E:1815 any	8	last line wrong	today=115755	picked=111710	rows=112509
+m23 E:1912 any	3	whole	today=36934,36879,35735	picked=35290,37955,35587	rows=37546,34303,34260
+m23 E:1912 any	3	line 0 wrong	today=42499	picked=40061	rows=38932
+m23 E:1912 any	3	last line wrong	today=65692	picked=62165	rows=62875
+m23 E:1992 any	3	whole	today=34120,34244,33802	picked=33219,35549,33185	rows=33012,32753,32058
+m23 E:1992 any	3	line 0 wrong	today=41760	picked=42011	rows=41694
+m23 E:1992 any	3	last line wrong	today=59804	picked=59329	rows=63999
+m23 E:2090 any	5	whole	today=47058,48963,48370	picked=48031,46072,47195	rows=45825,44476,44493
+m23 E:2090 any	5	line 0 wrong	today=44540	picked=46538	rows=46449
+m23 E:2090 any	5	last line wrong	today=73919	picked=69840	rows=70737
+m23 E:2199 any	4	whole	today=32980,32867,35084	picked=32663,31978,32703	rows=32515,31352,32478
+m23 E:2199 any	4	line 0 wrong	today=33994	picked=35927	rows=35988
+m23 E:2199 any	4	last line wrong	today=55591	picked=58297	rows=59388
+m23 E:2246 any	6	whole	today=50774,48110,50490	picked=50961,48847,57079	rows=48234,46710,46086
+m23 E:2246 any	6	line 0 wrong	today=56048	picked=56932	rows=56109
+m23 E:2246 any	6	last line wrong	today=90630	picked=90264	rows=91277
+m23 E:2277 any	5	whole	today=53135,51625,51621	picked=50770,50038,50131	rows=48607,51855,48601
+m23 E:2277 any	5	line 0 wrong	today=57313	picked=56497	rows=55574
+m23 E:2277 any	5	last line wrong	today=85885	picked=87341	rows=85502
+m23 E:2312 any	4	whole	today=36193,36447,36024	picked=41930,35610,35560	rows=34462,35012,34507
+m23 E:2312 any	4	line 0 wrong	today=45976	picked=48046	rows=42786
+m23 E:2312 any	4	last line wrong	today=53764	picked=54207	rows=54408
+m23 E:2408 any	9	whole	today=63898,64130,63156	picked=65079,64138,64780	rows=65686,63328,63609
+m23 E:2408 any	9	line 0 wrong	today=54162	picked=56397	rows=56150
+m23 E:2408 any	9	last line wrong	today=103732	picked=107734	rows=106657
+m23 E:2474 any	7	whole	today=68784,68138,69298	picked=72130,69933,69192	rows=72582,68635,68293
+m23 E:2474 any	7	line 0 wrong	today=73154	picked=67737	rows=63956
+m23 E:2474 any	7	last line wrong	today=114601	picked=111651	rows=114213
+m23 E:2488 any	7	whole	today=60651,61716,62319	picked=61053,63227,60291	rows=62386,60537,61578
+m23 E:2488 any	7	line 0 wrong	today=59436	picked=61333	rows=60680
+m23 E:2488 any	7	last line wrong	today=106458	picked=107762	rows=104505
+m23 E:2531 any	6	whole	today=49274,47450,43400	picked=51043,52834,46713	rows=50447,50605,42794
+m23 E:2531 any	6	line 0 wrong	today=49372	picked=49926	rows=52247
+m23 E:2531 any	6	last line wrong	today=78445	picked=71527	rows=69631
+m23 E:2607 any	3	whole	today=32496,32828,31129	picked=32447,31445,31748	rows=32155,30540,30244
+m23 E:2607 any	3	line 0 wrong	today=39172	picked=40118	rows=42701
+m23 E:2607 any	3	last line wrong	today=54702	picked=54448	rows=53751
+m23 E:2687 any	6	whole	today=43382,43061,44395	picked=45326,47373,53641	rows=41783,41397,40982
+m23 E:2687 any	6	line 0 wrong	today=56673	picked=52067	rows=50594
+m23 E:2687 any	6	last line wrong	today=98944	picked=95765	rows=89993
+m23 E:2731 any	4	whole	today=43630,39501,40613	picked=40255,40791,39172	rows=39420,40016,38766
+m23 E:2731 any	4	line 0 wrong	today=51846	picked=56448	rows=51788
+m23 E:2731 any	4	last line wrong	today=64513	picked=63077	rows=61721
+m23 E:2849 any	4	whole	today=41654,46113,45375	picked=48274,44894,46281	rows=42568,43031,43867
+m23 E:2849 any	4	line 0 wrong	today=54873	picked=57062	rows=57848
+m23 E:2849 any	4	last line wrong	today=79259	picked=77976	rows=80449
+m23 E:2914 any	7	whole	today=61345,62910,61850	picked=67267,67620,66261	rows=75645,60258,60376
+m23 E:2914 any	7	line 0 wrong	today=98175	picked=96456	rows=69231
+m23 E:2914 any	7	last line wrong	today=104533	picked=103387	rows=107535
+m23 E:2980 any	4	whole	today=42665,43181,41964	picked=43218,44312,42081	rows=40426,41096,41841
+m23 E:2980 any	4	line 0 wrong	today=55413	picked=54409	rows=51406
+m23 E:2980 any	4	last line wrong	today=62976	picked=62067	rows=60475
+m23 E:3078 any	3	whole	today=32386,32791,31086	picked=31196,30183,30841	rows=28832,28869,29293
+m23 E:3078 any	3	line 0 wrong	today=48669	picked=51472	rows=50788
+m23 E:3078 any	3	last line wrong	today=67015	picked=65208	rows=64542
+m23 E:3178 any	3	whole	today=36340,35647,35895	picked=37455,34966,37139	rows=34491,33726,33808
+m23 E:3178 any	3	line 0 wrong	today=48067	picked=51026	rows=50034
+m23 E:3178 any	3	last line wrong	today=66418	picked=66481	rows=58975
+m23 E:3267 any	5	whole	today=50926,46461,47878	picked=50604,48695,48637	rows=46713,47061,47232
+m23 E:3267 any	5	line 0 wrong	today=45990	picked=44571	rows=45345
+m23 E:3267 any	5	last line wrong	today=77990	picked=83383	rows=83434
+m23 E:3310 any	4	whole	today=39863,39194,38602	picked=39903,39641,41670	rows=38216,37478,38060
+m23 E:3310 any	4	line 0 wrong	today=42185	picked=42439	rows=42356
+m23 E:3310 any	4	last line wrong	today=68624	picked=64696	rows=66810
+m23 E:3353 any	9	whole	today=73069,73694,73806	picked=72023,72212,61688	rows=71112,72348,72560
+m23 E:3353 any	9	line 0 wrong	today=62918	picked=74790	rows=73718
+m23 E:3353 any	9	last line wrong	today=117906	picked=115393	rows=115892
+m23 E:3384 any	3	whole	today=34623,34684,35364	picked=34193,35219,34514	rows=33728,35103,35586
+m23 E:3384 any	3	line 0 wrong	today=49216	picked=50420	rows=50283
+m23 E:3384 any	3	last line wrong	today=62200	picked=60852	rows=60793
+m23 E:3443 any	7	whole	today=63904,66698,66454	picked=63479,64677,66440	rows=62479,62110,64131
+m23 E:3443 any	7	line 0 wrong	today=79965	picked=74486	rows=59546
+m23 E:3443 any	7	last line wrong	today=92298	picked=85687	rows=83528
+m23 E:3537 any	5	whole	today=34606,35432,35180	picked=35293,35385,37045	rows=34485,34367,35241
+m23 E:3537 any	5	line 0 wrong	today=34604	picked=35003	rows=34869
+m23 E:3537 any	5	last line wrong	today=59431	picked=59317	rows=59387
+m23 E:3628 any	5	whole	today=55982,41937,44284	picked=52924,57009,43770	rows=52756,40290,41499
+m23 E:3628 any	5	line 0 wrong	today=39590	picked=40142	rows=39773
+m23 E:3628 any	5	last line wrong	today=71464	picked=70755	rows=69756
+m23 E:3671 any	3	whole	today=32457,33420,31031	picked=33051,32800,30454	rows=31964,31336,33453
+m23 E:3671 any	3	line 0 wrong	today=42124	picked=44346	rows=42867
+m23 E:3671 any	3	last line wrong	today=50823	picked=53488	rows=53705
+m23 E:3804 any	5	whole	today=38935,46370,37035	picked=37983,42889,37558	rows=37007,44374,36968
+m23 E:3804 any	5	line 0 wrong	today=43137	picked=40622	rows=40697
+m23 E:3804 any	5	last line wrong	today=62818	picked=77839	rows=92738
+m23 E:3859 any	11	whole	today=81203,79784,78008	picked=78271,79906,79161	rows=75132,75217,75893
+m23 E:3859 any	11	line 0 wrong	today=68897	picked=70359	rows=70200
+m23 E:3859 any	11	last line wrong	today=124268	picked=122037	rows=121449
+m23 E:3939 any	4	whole	today=42844,37686,34901	picked=41525,39992,34516	rows=40011,37884,34556
+m23 E:3939 any	4	line 0 wrong	today=57362	picked=71594	rows=70124
+m23 E:3939 any	4	last line wrong	today=90499	picked=68111	rows=67566
+m23 E:3977 any	5	whole	today=45379,44054,45634	picked=45877,46872,44241	rows=47009,42463,43736
+m23 E:3977 any	5	line 0 wrong	today=50633	picked=52481	rows=51484
+m23 E:3977 any	5	last line wrong	today=73657	picked=76706	rows=74526
+m23 E:4053 any	5	whole	today=69954,53671,53545	picked=58227,54224,61606	rows=52103,51731,56485
+m23 E:4053 any	5	line 0 wrong	today=50077	picked=51121	rows=51900
+m23 E:4053 any	5	last line wrong	today=101217	picked=108001	rows=93547
+m23 E:4099 any	8	whole	today=54895,52777,52939	picked=59313,52337,53279	rows=52955,51118,51167
+m23 E:4099 any	8	line 0 wrong	today=58267	picked=58900	rows=58210
+m23 E:4099 any	8	last line wrong	today=86225	picked=86652	rows=85607
+m23 E:4240 any	5	whole	today=32278,36063,33242	picked=33248,33325,33830	rows=31884,33397,34142
+m23 E:4240 any	5	line 0 wrong	today=39388	picked=43400	rows=43373
+m23 E:4240 any	5	last line wrong	today=57762	picked=57585	rows=55767
+m23 E:4388 any	6	whole	today=57209,52228,52786	picked=50226,54859,51704	rows=49940,52013,49850
+m23 E:4388 any	6	line 0 wrong	today=46982	picked=49710	rows=52756
+m23 E:4388 any	6	last line wrong	today=79955	picked=114008	rows=102860
+m23 E:4433 any	5	whole	today=42088,40068,39620	picked=41609,41975,38913	rows=40266,38318,38849
+m23 E:4433 any	5	line 0 wrong	today=42600	picked=44094	rows=43061
+m23 E:4433 any	5	last line wrong	today=67175	picked=63500	rows=64448
+m23 E:4521 any	7	whole	today=58153,54157,56246	picked=57163,57324,58051	rows=53300,54198,55200
+m23 E:4521 any	7	line 0 wrong	today=49118	picked=50209	rows=48890
+m23 E:4521 any	7	last line wrong	today=97011	picked=99463	rows=92459
+m23 E:4730 any	6	whole	today=59363,59889,57881	picked=56702,56872,56992	rows=56455,60116,56607
+m23 E:4730 any	6	line 0 wrong	today=62717	picked=64051	rows=63425
+m23 E:4730 any	6	last line wrong	today=95866	picked=96387	rows=93520
+m23 E:4840 any	12	whole	today=96913,94446,95306	picked=96169,96527,87563	rows=96057,93493,95110
+m23 E:4840 any	12	line 0 wrong	today=68382	picked=72810	rows=79669
+m23 E:4840 any	12	last line wrong	today=143341	picked=138596	rows=152389
+m23 E:4916 any	4	whole	today=95895,41611,42730	picked=64484,41724,40578	rows=57269,39841,38783
+m23 E:4916 any	4	line 0 wrong	today=54415	picked=55053	rows=54547
+m23 E:4916 any	4	last line wrong	today=74323	picked=100291	rows=71619
+m23 E:4985 any	7	whole	today=72490,57045,57036	picked=67222,56133,55372	rows=84122,54425,54128
+m23 E:4985 any	7	line 0 wrong	today=57805	picked=60527	rows=59118
+m23 E:4985 any	7	last line wrong	today=91214	picked=89337	rows=88110
+m23 E:5036 any	7	whole	today=58568,61660,60594	picked=56350,56666,48003	rows=54535,55107,62543
+m23 E:5036 any	7	line 0 wrong	today=68072	picked=80794	rows=55226
+m23 E:5036 any	7	last line wrong	today=76087	picked=75601	rows=76876
+m23 E:5089 any	8	whole	today=67955,74227,77645	picked=68015,73050,77099	rows=69294,63687,69666
+m23 E:5089 any	8	line 0 wrong	today=73116	picked=73626	rows=72167
+m23 E:5089 any	8	last line wrong	today=125226	picked=91831	rows=90084
+m23 E:5116 any	3	whole	today=33062,34597,35111	picked=32454,33994,36574	rows=32544,33046,34745
+m23 E:5116 any	3	line 0 wrong	today=49121	picked=50287	rows=50680
+m23 E:5116 any	3	last line wrong	today=60271	picked=59458	rows=57266
+m23 E:5205 any	9	whole	today=71375,69426,70033	picked=69729,69880,69976	rows=70835,70116,69007
+m23 E:5205 any	9	line 0 wrong	today=69616	picked=71637	rows=72357
+m23 E:5205 any	9	last line wrong	today=112508	picked=106256	rows=102017
+m23 E:5239 any	5	whole	today=49450,55969,54676	picked=55905,57399,55110	rows=51663,52330,54259
+m23 E:5239 any	5	line 0 wrong	today=56724	picked=59844	rows=56850
+m23 E:5239 any	5	last line wrong	today=91007	picked=90912	rows=88560
+m23 E:5330 any	6	whole	today=44104,54213,56639	picked=48401,57195,54594	rows=55560,55116,54339
+m23 E:5330 any	6	line 0 wrong	today=54320	picked=56733	rows=54633
+m23 E:5330 any	6	last line wrong	today=90099	picked=89767	rows=87516
+m23 E:5363 any	4	whole	today=39416,38013,38233	picked=38363,40092,38518	rows=37911,38469,36401
+m23 E:5363 any	4	line 0 wrong	today=48168	picked=49678	rows=49553
+m23 E:5363 any	4	last line wrong	today=62013	picked=63512	rows=62708
+m23 E:5417 any	8	whole	today=67352,65539,64759	picked=67109,67968,66236	rows=65705,65299,65409
+m23 E:5417 any	8	line 0 wrong	today=66870	picked=67603	rows=67515
+m23 E:5417 any	8	last line wrong	today=103728	picked=105046	rows=107220
+m23 E:5544 any	10	whole	today=84428,85995,76684	picked=83716,84203,74359	rows=82684,83042,81000
+m23 E:5544 any	10	line 0 wrong	today=69402	picked=74068	rows=72215
+m23 E:5544 any	10	last line wrong	today=120693	picked=124874	rows=123533
+m23 E:5601 any	7	whole	today=53430,48259,46906	picked=51125,48366,44437	rows=48958,47916,47419
+m23 E:5601 any	7	line 0 wrong	today=52131	picked=53703	rows=55080
+m23 E:5601 any	7	last line wrong	today=74704	picked=73586	rows=74377
+m23 E:5673 any	11	whole	today=74655,72481,69633	picked=75971,70943,68960	rows=71475,71649,67396
+m23 E:5673 any	11	line 0 wrong	today=62816	picked=64561	rows=63893
+m23 E:5673 any	11	last line wrong	today=110785	picked=111313	rows=110683
+m23 E:5918 any	7	whole	today=55769,49273,51202	picked=51621,50876,78233	rows=49553,48934,48262
+m23 E:5918 any	7	line 0 wrong	today=88843	picked=95139	rows=97166
+m23 E:5918 any	7	last line wrong	today=159524	picked=155083	rows=158414
+m23 E:5947 any	6	whole	today=56745,44665,42470	picked=55102,57039,46723	rows=55686,43378,42799
+m23 E:5947 any	6	line 0 wrong	today=43721	picked=44944	rows=44260
+m23 E:5947 any	6	last line wrong	today=79493	picked=72228	rows=70805
+m23 E:5981 any	10	whole	today=66375,82596,81921	picked=83938,82776,81536	rows=79936,79887,79618
+m23 E:5981 any	10	line 0 wrong	today=70841	picked=62971	rows=59478
+m23 E:5981 any	10	last line wrong	today=124678	picked=131842	rows=130610
+m23 E:6028 any	6	whole	today=52666,52922,53368	picked=52365,53294,53509	rows=51850,51963,54208
+m23 E:6028 any	6	line 0 wrong	today=56729	picked=58189	rows=57544
+m23 E:6028 any	6	last line wrong	today=87251	picked=88301	rows=85913
+m23 E:6098 any	4	whole	today=36400,33680,34933	picked=35597,35155,33912	rows=34172,31596,32423
+m23 E:6098 any	4	line 0 wrong	today=43385	picked=54547	rows=60895
+m23 E:6098 any	4	last line wrong	today=85175	picked=82415	rows=62751
+m23 E:6114 any	5	whole	today=39571,41782,40870	picked=40960,40904,42841	rows=40581,39911,41926
+m23 E:6114 any	5	line 0 wrong	today=49413	picked=50424	rows=49325
+m23 E:6114 any	5	last line wrong	today=70539	picked=72325	rows=70613
+m23 E:6187 any	5	whole	today=47451,47926,45857	picked=47154,47636,45190	rows=45199,49093,47765
+m23 E:6187 any	5	line 0 wrong	today=53391	picked=55649	rows=54882
+m23 E:6187 any	5	last line wrong	today=77050	picked=76914	rows=75465
+m23 E:6236 any	9	whole	today=76069,59027,58945	picked=78971,58813,70126	rows=70957,57698,56268
+m23 E:6236 any	9	line 0 wrong	today=68747	picked=70928	rows=69903
+m23 E:6236 any	9	last line wrong	today=123758	picked=122450	rows=120120
+m23 E:6340 any	4	whole	today=37400,34915,34542	picked=36310,33642,33766	rows=32676,33844,33725
+m23 E:6340 any	4	line 0 wrong	today=43084	picked=47109	rows=46720
+m23 E:6340 any	4	last line wrong	today=64608	picked=64076	rows=61607
+m23 E:6445 any	6	whole	today=49194,45921,46470	picked=50302,46899,46283	rows=47688,47667,45837
+m23 E:6445 any	6	line 0 wrong	today=49579	picked=53580	rows=54437
+m23 E:6445 any	6	last line wrong	today=91411	picked=91225	rows=90857
+m23 E:6525 any	9	whole	today=75626,69307,68039	picked=69073,68566,74941	rows=66818,66338,68450
+m23 E:6525 any	9	line 0 wrong	today=71483	picked=76274	rows=71931
+m23 E:6525 any	9	last line wrong	today=119604	picked=118231	rows=119395
+m23 E:6628 any	4	whole	today=38645,41800,65177	picked=33915,43046,42753	rows=43296,40757,47725
+m23 E:6628 any	4	line 0 wrong	today=46337	picked=47514	rows=45232
+m23 E:6628 any	4	last line wrong	today=75831	picked=75009	rows=75893
+m23 E:6666 any	12	whole	today=101547,102108,102827	picked=105547,101158,99430	rows=101630,100526,107167
+m23 E:6666 any	12	line 0 wrong	today=70275	picked=73333	rows=72523
+m23 E:6666 any	12	last line wrong	today=160502	picked=164712	rows=162922
+m23 E:6774 any	4	whole	today=42413,41066,42007	picked=39786,41337,40359	rows=39683,39872,39732
+m23 E:6774 any	4	line 0 wrong	today=54201	picked=55286	rows=55098
+m23 E:6774 any	4	last line wrong	today=74304	picked=71470	rows=70103
+m23 E:6848 any	11	whole	today=83631,84447,85933	picked=80729,82729,83618	rows=79420,84176,90936
+m23 E:6848 any	11	line 0 wrong	today=70278	picked=72293	rows=74265
+m23 E:6848 any	11	last line wrong	today=111862	picked=111675	rows=115496
+m23 E:6932 any	4	whole	today=40128,44731,44021	picked=43531,43182,43163	rows=42423,42896,42367
+m23 E:6932 any	4	line 0 wrong	today=50263	picked=50789	rows=49256
+m23 E:6932 any	4	last line wrong	today=74886	picked=74513	rows=75060
+m23 E:7016 any	4	whole	today=39203,38394,38358	picked=37754,38543,37309	rows=37073,37352,37305
+m23 E:7016 any	4	line 0 wrong	today=49686	picked=50821	rows=50211
+m23 E:7016 any	4	last line wrong	today=65001	picked=63878	rows=63617
+m23 E:7027 any	4	whole	today=39170,32584,33017	picked=40465,31672,32672	rows=35095,30904,32187
+m23 E:7027 any	4	line 0 wrong	today=40406	picked=42280	rows=43914
+m23 E:7027 any	4	last line wrong	today=66105	picked=67968	rows=66428
+m23 E:7136 any	6	whole	today=57589,57184,58658	picked=60661,58659,57968	rows=60823,55384,58073
+m23 E:7136 any	6	line 0 wrong	today=53661	picked=54491	rows=58077
+m23 E:7136 any	6	last line wrong	today=96423	picked=102578	rows=89997
+m23 E:7332 any	7	whole	today=63142,58175,63086	picked=61690,61308,65455	rows=60153,57754,59125
+m23 E:7332 any	7	line 0 wrong	today=74681	picked=74486	rows=73253
+m23 E:7332 any	7	last line wrong	today=108479	picked=107413	rows=106099
+m23 E:7361 any	3	whole	today=27351,26590,26841	picked=26455,26576,26067	rows=25594,25372,24858
+m23 E:7361 any	3	line 0 wrong	today=32893	picked=31602	rows=31584
+m23 E:7361 any	3	last line wrong	today=46675	picked=45927	rows=45816
+m23 E:7434 any	6	whole	today=35361,34700,35432	picked=35685,35638,34410	rows=34978,34177,33264
+m23 E:7434 any	6	line 0 wrong	today=41521	picked=43468	rows=42865
+m23 E:7434 any	6	last line wrong	today=60200	picked=60883	rows=58321
+m23 E:7470 any	7	whole	today=56125,57150,57483	picked=55290,55922,57060	rows=53977,55208,55369
+m23 E:7470 any	7	line 0 wrong	today=57847	picked=60966	rows=62239
+m23 E:7470 any	7	last line wrong	today=72826	picked=88964	rows=92990
+m23 E:7508 any	8	whole	today=67924,69264,70871	picked=69892,67600,70053	rows=67317,67071,72034
+m23 E:7508 any	8	line 0 wrong	today=57861	picked=60241	rows=60104
+m23 E:7508 any	8	last line wrong	today=112302	picked=115403	rows=113894
+m23 E:7555 any	5	whole	today=45685,46096,47493	picked=41507,46720,47018	rows=46512,45735,46120
+m23 E:7555 any	5	line 0 wrong	today=50789	picked=50943	rows=50840
+m23 E:7555 any	5	last line wrong	today=80414	picked=81329	rows=82165
+m23 E:7571 any	9	whole	today=59038,61115,63232	picked=59023,56049,62908	rows=55889,56876,60476
+m23 E:7571 any	9	line 0 wrong	today=55513	picked=58898	rows=57340
+m23 E:7571 any	9	last line wrong	today=91366	picked=93298	rows=93689
+m23 E:7707 any	4	whole	today=33803,34486,33912	picked=35890,35599,34262	rows=34400,33363,33156
+m23 E:7707 any	4	line 0 wrong	today=37585	picked=37308	rows=37341
+m23 E:7707 any	4	last line wrong	today=61225	picked=64465	rows=73549
+m23 E:7767 any	5	whole	today=48397,49530,39440	picked=48256,49099,39129	rows=47932,47979,40822
+m23 E:7767 any	5	line 0 wrong	today=38803	picked=41419	rows=39205
+m23 E:7767 any	5	last line wrong	today=65775	picked=65911	rows=64864
+m23 E:7806 any	4	whole	today=31118,29195,29947	picked=29807,29119,28327	rows=28345,27837,27979
+m23 E:7806 any	4	line 0 wrong	today=38260	picked=39169	rows=38544
+m23 E:7806 any	4	last line wrong	today=50921	picked=49884	rows=49787
+m23 E:7848 any	3	whole	today=42863,41138,41691	picked=44994,42634,42147	rows=41603,40439,40272
+m23 E:7848 any	3	line 0 wrong	today=54539	picked=55991	rows=55328
+m23 E:7848 any	3	last line wrong	today=73548	picked=74694	rows=71985
+m23 E:7918 any	8	whole	today=80354,77046,77183	picked=79373,76499,77388	rows=73912,74347,75288
+m23 E:7918 any	8	line 0 wrong	today=67717	picked=70843	rows=70299
+m23 E:7918 any	8	last line wrong	today=122382	picked=126491	rows=123905
+m23 E:7939 any	6	whole	today=53793,57609,48514	picked=54310,54534,50275	rows=52604,53153,53184
+m23 E:7939 any	6	line 0 wrong	today=56074	picked=57629	rows=56751
+m23 E:7939 any	6	last line wrong	today=80744	picked=84143	rows=83073
+m23 E:7951 any	5	whole	today=43846,42023,43262	picked=45282,45661,41962	rows=46649,41607,41511
+m23 E:7951 any	5	line 0 wrong	today=50053	picked=51553	rows=49656
+m23 E:7951 any	5	last line wrong	today=71254	picked=73335	rows=72075
+m23 E:8069 any	7	whole	today=58906,44277,43599	picked=56059,42649,42089	rows=50820,40868,41420
+m23 E:8069 any	7	line 0 wrong	today=38870	picked=40623	rows=40340
+m23 E:8069 any	7	last line wrong	today=70895	picked=69934	rows=68189
+m23 E:8195 any	5	whole	today=38781,38867,38583	picked=41055,38740,38504	rows=38123,37732,37658
+m23 E:8195 any	5	line 0 wrong	today=39302	picked=40541	rows=38862
+m23 E:8195 any	5	last line wrong	today=64001	picked=64533	rows=63968
+m23 E:8223 any	3	whole	today=27293,26687,27652	picked=29311,27598,29551	rows=27561,27006,30679
+m23 E:8223 any	3	line 0 wrong	today=38062	picked=38829	rows=38065
+m23 E:8223 any	3	last line wrong	today=50465	picked=52680	rows=50989
+m23 E:8332 any	8	whole	today=59219,63568,61296	picked=60789,61961,62999	rows=60381,60158,64977
+m23 E:8332 any	8	line 0 wrong	today=52892	picked=53600	rows=53618
+m23 E:8332 any	8	last line wrong	today=91256	picked=93769	rows=94627
+m23 E:8359 any	4	whole	today=35960,30944,32314	picked=34965,37965,32382	rows=34185,35324,32312
+m23 E:8359 any	4	line 0 wrong	today=33776	picked=34291	rows=33894
+m23 E:8359 any	4	last line wrong	today=53911	picked=53697	rows=53405
+m23 E:8532 any	5	whole	today=50317,49348,50246	picked=48208,46967,46875	rows=46067,46052,47587
+m23 E:8532 any	5	line 0 wrong	today=59326	picked=61526	rows=62021
+m23 E:8532 any	5	last line wrong	today=85402	picked=77842	rows=76207
+m23 E:8653 any	10	whole	today=78815,78423,78912	picked=78515,77333,77459	rows=75829,77222,75538
+m23 E:8653 any	10	line 0 wrong	today=67654	picked=71506	rows=71402
+m23 E:8653 any	10	last line wrong	today=130142	picked=131286	rows=127606
+m23 E:8671 any	6	whole	today=55333,54954,58611	picked=53819,54013,55580	rows=54423,52856,52847
+m23 E:8671 any	6	line 0 wrong	today=63988	picked=64726	rows=63984
+m23 E:8671 any	6	last line wrong	today=94294	picked=93855	rows=92263
+m23 E:8706 any	7	whole	today=55073,51826,53429	picked=54208,52666,52243	rows=54501,49967,50485
+m23 E:8706 any	7	line 0 wrong	today=45828	picked=45908	rows=45075
+m23 E:8706 any	7	last line wrong	today=83914	picked=83102	rows=78982
+m23 E:8765 any	3	whole	today=28383,26288,28325	picked=27042,26483,26931	rows=26891,25456,27345
+m23 E:8765 any	3	line 0 wrong	today=39589	picked=35606	rows=35130
+m23 E:8765 any	3	last line wrong	today=60922	picked=60536	rows=59366
+m23 E:8834 any	4	whole	today=43544,44267,41330	picked=42085,41769,42479	rows=40671,42328,42007
+m23 E:8834 any	4	line 0 wrong	today=48457	picked=48794	rows=48826
+m23 E:8834 any	4	last line wrong	today=71189	picked=72253	rows=69718
+m23 E:8985 any	3	whole	today=31881,24356,24458	picked=36068,31971,25488	rows=31177,26333,23444
+m23 E:8985 any	3	line 0 wrong	today=34017	picked=34978	rows=40347
+m23 E:8985 any	3	last line wrong	today=54998	picked=58870	rows=60082
+m23 E:9063 any	4	whole	today=36029,34679,33891	picked=35465,34672,34847	rows=34371,33310,33415
+m23 E:9063 any	4	line 0 wrong	today=43668	picked=46152	rows=47536
+m23 E:9063 any	4	last line wrong	today=66425	picked=58643	rows=68567
+m23 E:9195 any	5	whole	today=41911,41248,39901	picked=40235,40012,39456	rows=38941,41399,38995
+m23 E:9195 any	5	line 0 wrong	today=48300	picked=50199	rows=50387
+m23 E:9195 any	5	last line wrong	today=71615	picked=70310	rows=70139
+m23 E:9246 any	4	whole	today=45131,45453,44655	picked=44855,45015,44998	rows=42985,43317,43180
+m23 E:9246 any	4	line 0 wrong	today=57868	picked=59514	rows=61470
+m23 E:9246 any	4	last line wrong	today=81681	picked=83028	rows=80982
+m23 E:9359 any	6	whole	today=61043,57634,47874	picked=60945,59320,51131	rows=57646,56702,58031
+m23 E:9359 any	6	line 0 wrong	today=55421	picked=58278	rows=55922
+m23 E:9359 any	6	last line wrong	today=99414	picked=91457	rows=86994
+m23 E:9428 any	8	whole	today=73515,65444,66784	picked=65814,67468,65102	rows=64576,63036,62052
+m23 E:9428 any	8	line 0 wrong	today=53283	picked=56895	rows=63792
+m23 E:9428 any	8	last line wrong	today=106654	picked=112085	rows=103516
+m23 E:9473 any	3	whole	today=24962,30036,24235	picked=24602,24620,24215	rows=24031,24676,26142
+m23 E:9473 any	3	line 0 wrong	today=33745	picked=34614	rows=33852
+m23 E:9473 any	3	last line wrong	today=43510	picked=42756	rows=42255
+m23 E:9498 any	6	whole	today=50253,52794,51292	picked=52532,53838,52805	rows=52330,50988,52442
+m23 E:9498 any	6	line 0 wrong	today=49039	picked=50191	rows=47480
+m23 E:9498 any	6	last line wrong	today=86130	picked=91337	rows=91432
+m23 E:9568 any	4	whole	today=44619,43021,43720	picked=43566,43083,42882	rows=42230,41918,42810
+m23 E:9568 any	4	line 0 wrong	today=49773	picked=52011	rows=50411
+m23 E:9568 any	4	last line wrong	today=76743	picked=78951	rows=76591
+m23 E:9654 any	4	whole	today=45954,45509,45062	picked=45430,44987,45402	rows=44029,45261,45313
+m23 E:9654 any	4	line 0 wrong	today=49569	picked=50756	rows=49700
+m23 E:9654 any	4	last line wrong	today=80750	picked=80656	rows=82130
+m23 E:9684 any	6	whole	today=47602,41244,40072	picked=40890,40346,50022	rows=40231,38833,39007
+m23 E:9684 any	6	line 0 wrong	today=52461	picked=53905	rows=52071
+m23 E:9684 any	6	last line wrong	today=84163	picked=84826	rows=82059
+m23 E:9746 any	14	whole	today=106917,91913,85844	picked=107331,108206,84808	rows=107700,106121,86285
+m23 E:9746 any	14	line 0 wrong	today=63542	picked=65839	rows=65326
+m23 E:9746 any	14	last line wrong	today=138427	picked=138743	rows=139949
+m23 E:9817 any	8	whole	today=70360,67547,67470	picked=69650,67107,71254	rows=69200,67534,67903
+m23 E:9817 any	8	line 0 wrong	today=68412	picked=69222	rows=68139
+m23 E:9817 any	8	last line wrong	today=116353	picked=116307	rows=116560
+m23 E:9870 any	7	whole	today=64634,64961,64194	picked=64211,64384,64850	rows=64008,62020,62960
+m23 E:9870 any	7	line 0 wrong	today=61153	picked=64102	rows=62022
+m23 E:9870 any	7	last line wrong	today=105652	picked=107132	rows=105238
+m23 E:9952 any	3	whole	today=36745,34877,35434	picked=37287,35254,35639	rows=34868,33707,33647
+m23 E:9952 any	3	line 0 wrong	today=46190	picked=48378	rows=46061
+m23 E:9952 any	3	last line wrong	today=59495	picked=59296	rows=61614
+m30 A:110 0	1	whole	today=20377,20081,20534	picked=20091,19599,19909	rows=19095,18854,19165
+m30 A:110 0	1	line 0 wrong	today=37369	picked=36772	rows=37343
+m30 A:110 0	1	last line wrong	today=37822	picked=37532	rows=36939
+m30 A:645 3	3	whole	today=39074,39280,38995	picked=37948,37734,41844	rows=36865,37105,37474
+m30 A:645 3	3	line 0 wrong	today=55696	picked=55361	rows=54690
+m30 A:645 3	3	last line wrong	today=71155	picked=69797	rows=68618
+m30 A:1140 3	1	whole	today=24993,25642,23949	picked=23660,24581,23224	rows=23266,22811,23492
+m30 A:1140 3	1	line 0 wrong	today=46279	picked=46717	rows=44793
+m30 A:1140 3	1	last line wrong	today=45930	picked=46726	rows=44401
+m30 A:1544 0	1	whole	today=23127,22710,22699	picked=22654,22174,21862	rows=21639,21501,21713
+m30 A:1544 0	1	line 0 wrong	today=41647	picked=41817	rows=41418
+m30 A:1544 0	1	last line wrong	today=42869	picked=41454	rows=40426
+m30 A:2115 3	1	whole	today=28296,28144,28122	picked=28348,26924,27430	rows=26196,27557,25937
+m30 A:2115 3	1	line 0 wrong	today=52550	picked=51974	rows=50654
+m30 A:2115 3	1	last line wrong	today=52305	picked=52314	rows=50899
+m30 A:2346 3	1	whole	today=24948,27584,24718	picked=24990,24502,24396	rows=22992,23698,23387
+m30 A:2346 3	1	line 0 wrong	today=46188	picked=46058	rows=45302
+m30 A:2346 3	1	last line wrong	today=45247	picked=44659	rows=43590
+m30 A:2807 0	1	whole	today=24291,23594,24793	picked=23920,24819,23664	rows=22729,22863,22955
+m30 A:2807 0	1	line 0 wrong	today=45677	picked=44882	rows=44594
+m30 A:2807 0	1	last line wrong	today=45133	picked=45343	rows=44094
+m30 A:3304 0	1	whole	today=23030,22036,22250	picked=23467,22094,21944	rows=22788,20964,20760
+m30 A:3304 0	1	line 0 wrong	today=40884	picked=41431	rows=40386
+m30 A:3304 0	1	last line wrong	today=41981	picked=41467	rows=40293
+m30 A:3791 0	1	whole	today=29189,29197,27232	picked=27566,27029,26745	rows=27792,27771,25833
+m30 A:3791 0	1	line 0 wrong	today=50657	picked=50717	rows=50643
+m30 A:3791 0	1	last line wrong	today=50938	picked=51916	rows=55320
+m30 A:3940 0	1	whole	today=28274,28294,27608	picked=27912,27377,26835	rows=25933,26324,25754
+m30 A:3940 0	1	line 0 wrong	today=52439	picked=51717	rows=50778
+m30 A:3940 0	1	last line wrong	today=57773	picked=60089	rows=52188
+m30 A:4494 0	1	whole	today=22861,22872,23927	picked=22950,23076,23357	rows=24729,22470,22497
+m30 A:4494 0	1	line 0 wrong	today=42665	picked=43052	rows=44111
+m30 A:4494 0	1	last line wrong	today=42691	picked=42334	rows=41017
+m30 A:5246 3	1	whole	today=26599,24114,25019	picked=26013,23647,24304	rows=23657,23012,22287
+m30 A:5246 3	1	line 0 wrong	today=45547	picked=42902	rows=42349
+m30 A:5246 3	1	last line wrong	today=45150	picked=46576	rows=43073
+m30 A:5749 3	1	whole	today=23871,23407,23226	picked=23197,23629,23049	rows=21991,22083,21950
+m30 A:5749 3	1	line 0 wrong	today=43326	picked=43445	rows=42627
+m30 A:5749 3	1	last line wrong	today=43723	picked=42814	rows=38734
+m30 A:6144 0	1	whole	today=22732,21514,21470	picked=21714,21421,21303	rows=20428,20306,20359
+m30 A:6144 0	1	line 0 wrong	today=40179	picked=39938	rows=39160
+m30 A:6144 0	1	last line wrong	today=39948	picked=40159	rows=39095
+m30 A:6819 3	1	whole	today=26529,25963,26596	picked=26500,26174,25784	rows=25652,25226,24968
+m30 A:6819 3	1	line 0 wrong	today=49217	picked=49176	rows=49651
+m30 A:6819 3	1	last line wrong	today=49081	picked=50490	rows=47910
+m30 A:7250 3	1	whole	today=20080,19577,19057	picked=19119,19778,20345	rows=17535,18049,17971
+m30 A:7250 3	1	line 0 wrong	today=37840	picked=36118	rows=34773
+m30 A:7250 3	1	last line wrong	today=36577	picked=35583	rows=34476
+m30 A:7823 3	1	whole	today=17359,17773,17046	picked=17212,17258,17040	rows=16767,16508,17815
+m30 A:7823 3	1	line 0 wrong	today=31527	picked=32404	rows=30951
+m30 A:7823 3	1	last line wrong	today=31850	picked=31763	rows=30974
+m30 A:8591 3	1	whole	today=27958,27067,27164	picked=26256,26420,26310	rows=24888,25422,25371
+m30 A:8591 3	1	line 0 wrong	today=49525	picked=49262	rows=48323
+m30 A:8591 3	1	last line wrong	today=49837	picked=50883	rows=53177
+m30 A:9027 3	1	whole	today=27212,22160,25471	picked=28205,28754,20283	rows=25672,25258,19632
+m30 A:9027 3	1	line 0 wrong	today=45720	picked=45432	rows=41044
+m30 A:9027 3	1	last line wrong	today=45923	picked=41361	rows=47228
+m30 A:9648 0	3	whole	today=27246,27291,29349	picked=26229,25889,33003	rows=25019,24918,25000
+m30 A:9648 0	3	line 0 wrong	today=46670	picked=45202	rows=44479
+m30 A:9648 0	3	last line wrong	today=60497	picked=59400	rows=58685
+m30 A:9811 3	1	whole	today=15439,15432,15432	picked=15133,15222,15451	rows=14525,14613,14695
+m30 A:9811 3	1	line 0 wrong	today=27738	picked=27700	rows=27562
+m30 A:9811 3	1	last line wrong	today=36186	picked=36495	rows=36096
+m30 A:10280 3	1	whole	today=28224,27832,27684	picked=27285,26613,24227	rows=25999,25408,25551
+m30 A:10280 3	1	line 0 wrong	today=46454	picked=46103	rows=44654
+m30 A:10280 3	1	last line wrong	today=47839	picked=48162	rows=46328
+m30 A:10811 3	1	whole	today=28815,28865,29252	picked=28542,28618,28880	rows=27039,27343,27411
+m30 A:10811 3	1	line 0 wrong	today=47646	picked=49255	rows=45593
+m30 A:10811 3	1	last line wrong	today=47039	picked=46211	rows=44955
+m30 A:11022 3	1	whole	today=21910,21927,21044	picked=21197,21662,20432	rows=20583,20594,19723
+m30 A:11022 3	1	line 0 wrong	today=40008	picked=44011	rows=43367
+m30 A:11022 3	1	last line wrong	today=44132	picked=44159	rows=43152
+m30 A:11218 3	1	whole	today=26206,25865,37988	picked=25819,25780,36518	rows=25172,24146,24051
+m30 A:11218 3	1	line 0 wrong	today=69725	picked=71778	rows=53300
+m30 A:11218 3	1	last line wrong	today=53763	picked=53582	rows=52185
+m30 A:11651 0	1	whole	today=22311,22509,21858	picked=21779,21841,22261	rows=21432,21509,21170
+m30 A:11651 0	1	line 0 wrong	today=42274	picked=42010	rows=39826
+m30 A:11651 0	1	last line wrong	today=33098	picked=31658	rows=31585
+m30 A:11989 0	1	whole	today=21620,22103,21705	picked=21634,21367,21309	rows=20726,20128,20270
+m30 A:11989 0	1	line 0 wrong	today=41631	picked=41462	rows=40600
+m30 A:11989 0	1	last line wrong	today=41913	picked=41900	rows=41087
+m30 A:12243 3	1	whole	today=25025,22779,22425	picked=22768,24308,21925	rows=21926,21424,21516
+m30 A:12243 3	1	line 0 wrong	today=41362	picked=40846	rows=40771
+m30 A:12243 3	1	last line wrong	today=42242	picked=41466	rows=40511
+m30 A:12698 0	1	whole	today=29093,22461,22663	picked=29710,22687,22551	rows=22197,21549,21797
+m30 A:12698 0	1	line 0 wrong	today=42527	picked=43726	rows=41632
+m30 A:12698 0	1	last line wrong	today=42172	picked=41821	rows=40988
+m30 A:13013 3	1	whole	today=19376,18639,17706	picked=18698,18498,17379	rows=17642,17332,17007
+m30 A:13013 3	1	line 0 wrong	today=32976	picked=33583	rows=32434
+m30 A:13013 3	1	last line wrong	today=33010	picked=33180	rows=33740
+m30 A:13452 0	1	whole	today=19567,20188,19539	picked=19369,18844,18984	rows=18246,18096,18187
+m30 A:13452 0	1	line 0 wrong	today=45951	picked=48209	rows=45859
+m30 A:13452 0	1	last line wrong	today=46561	picked=46383	rows=44998
+m30 A:13958 0	3	whole	today=44054,43078,44565	picked=43293,42335,43857	rows=40712,40601,41756
+m30 A:13958 0	3	line 0 wrong	today=62340	picked=62565	rows=60918
+m30 A:13958 0	3	last line wrong	today=77754	picked=74238	rows=67710
+m30 A:14322 0	1	whole	today=27704,26576,26453	picked=26244,26167,25918	rows=24374,24631,24321
+m30 A:14322 0	1	line 0 wrong	today=49673	picked=50457	rows=49356
+m30 A:14322 0	1	last line wrong	today=51540	picked=52902	rows=50180
+m30 A:15036 0	1	whole	today=20938,20492,20613	picked=20675,20470,20473	rows=19379,19397,19495
+m30 A:15036 0	1	line 0 wrong	today=39587	picked=39585	rows=38108
+m30 A:15036 0	1	last line wrong	today=39431	picked=39474	rows=38836
+m30 A:16069 0	1	whole	today=17614,22133,21942	picked=17353,16807,21561	rows=16486,16322,20824
+m30 A:16069 0	1	line 0 wrong	today=41424	picked=40949	rows=41205
+m30 A:16069 0	1	last line wrong	today=42597	picked=41061	rows=40007
+m30 A:16655 0	1	whole	today=40121,27956,27196	picked=43555,27119,26323	rows=26026,25765,25714
+m30 A:16655 0	1	line 0 wrong	today=52092	picked=51018	rows=50362
+m30 A:16655 0	1	last line wrong	today=51390	picked=52095	rows=51888
+m30 A:17688 0	1	whole	today=28146,26386,26601	picked=26944,26355,26195	rows=25135,25412,25060
+m30 A:17688 0	1	line 0 wrong	today=50421	picked=50885	rows=48970
+m30 A:17688 0	1	last line wrong	today=49894	picked=49396	rows=48522
+m30 A:18093 0	1	whole	today=21286,20500,20462	picked=20549,19967,20627	rows=19660,19327,19259
+m30 A:18093 0	1	line 0 wrong	today=37547	picked=38163	rows=38192
+m30 A:18093 0	1	last line wrong	today=41579	picked=39936	rows=37633
+m30 A:18499 0	1	whole	today=22982,23606,23076	picked=21846,23270,22695	rows=21820,21914,22324
+m30 A:18499 0	1	line 0 wrong	today=43504	picked=42790	rows=41849
+m30 A:18499 0	1	last line wrong	today=42504	picked=43047	rows=40604
+m30 A:18844 0	1	whole	today=22174,21320,21648	picked=21329,21674,20344	rows=20550,20366,21858
+m30 A:18844 0	1	line 0 wrong	today=38815	picked=39937	rows=38626
+m30 A:18844 0	1	last line wrong	today=40422	picked=40007	rows=41103
+m30 A:19441 3	1	whole	today=29858,29400,28982	picked=29078,28920,29313	rows=27451,26781,27077
+m30 A:19441 3	1	line 0 wrong	today=55340	picked=55610	rows=54651
+m30 A:19441 3	1	last line wrong	today=56943	picked=55901	rows=54814
+m30 A:19863 0	1	whole	today=29283,27407,26936	picked=28232,32124,26850	rows=26410,27830,25567
+m30 A:19863 0	1	line 0 wrong	today=52497	picked=52933	rows=50511
+m30 A:19863 0	1	last line wrong	today=52415	picked=48582	rows=44386
+m30 B:51 0	1	whole	today=23218,22490,22408	picked=23693,21578,21583	rows=20540,20440,20952
+m30 B:51 0	1	line 0 wrong	today=42382	picked=41896	rows=40530
+m30 B:51 0	1	last line wrong	today=40910	picked=40621	rows=40746
+m30 B:354 0	1	whole	today=17690,18486,17353	picked=17396,16989,17367	rows=16928,16971,16449
+m30 B:354 0	1	line 0 wrong	today=38731	picked=32331	rows=32515
+m30 B:354 0	1	last line wrong	today=38471	picked=41367	rows=42027
+m30 B:830 3	1	whole	today=22171,19749,22561	picked=20642,27094,25060	rows=19857,18313,19839
+m30 B:830 3	1	line 0 wrong	today=36837	picked=38994	rows=36486
+m30 B:830 3	1	last line wrong	today=35576	picked=39284	rows=35639
+m30 B:1937 3	1	whole	today=25728,24994,25595	picked=26285,24904,24399	rows=23714,23609,23957
+m30 B:1937 3	1	line 0 wrong	today=48674	picked=47921	rows=47088
+m30 B:1937 3	1	last line wrong	today=38513	picked=36831	rows=36378
+m30 B:3215 3	1	whole	today=22250,22600,21435	picked=21966,21336,21110	rows=20793,20653,20820
+m30 B:3215 3	1	line 0 wrong	today=40134	picked=39860	rows=39399
+m30 B:3215 3	1	last line wrong	today=39937	picked=39531	rows=38984
+m30 B:4842 0	1	whole	today=19868,20179,19434	picked=19831,19343,19741	rows=18888,19590,17920
+m30 B:4842 0	1	line 0 wrong	today=37108	picked=37684	rows=36670
+m30 B:4842 0	1	last line wrong	today=38211	picked=38321	rows=36658
+m30 B:5253 3	1	whole	today=24215,24137,23750	picked=23156,23032,23607	rows=22226,22563,22412
+m30 B:5253 3	1	line 0 wrong	today=44951	picked=44652	rows=43195
+m30 B:5253 3	1	last line wrong	today=44967	picked=44996	rows=43471
+m30 B:6260 3	1	whole	today=22603,21911,21899	picked=21836,21662,21675	rows=20658,20673,20643
+m30 B:6260 3	1	line 0 wrong	today=40581	picked=40133	rows=39478
+m30 B:6260 3	1	last line wrong	today=39654	picked=39706	rows=36004
+m30 B:7307 3	1	whole	today=20523,19963,20162	picked=19479,19616,19581	rows=18912,18442,18622
+m30 B:7307 3	1	line 0 wrong	today=40041	picked=39194	rows=39043
+m30 B:7307 3	1	last line wrong	today=39267	picked=40570	rows=40095
+m30 B:8193 3	1	whole	today=23897,23656,23273	picked=23113,23488,22720	rows=22183,22265,21811
+m30 B:8193 3	1	line 0 wrong	today=44116	picked=43839	rows=42352
+m30 B:8193 3	1	last line wrong	today=44533	picked=43453	rows=42899
+m30 B:8637 0	1	whole	today=24493,24627,23996	picked=24036,24049,24930	rows=22779,24036,22673
+m30 B:8637 0	1	line 0 wrong	today=46794	picked=46673	rows=45390
+m30 B:8637 0	1	last line wrong	today=46830	picked=47205	rows=45870
+m30 B:9654 0	1	whole	today=23832,24182,24040	picked=23433,23308,23549	rows=22563,22462,22917
+m30 B:9654 0	1	line 0 wrong	today=44740	picked=41599	rows=38544
+m30 B:9654 0	1	last line wrong	today=41035	picked=37349	rows=38189
+m30 B:10192 3	1	whole	today=23424,24080,24488	picked=23837,21879,23696	rows=21814,21289,23691
+m30 B:10192 3	1	line 0 wrong	today=45362	picked=44377	rows=44119
+m30 B:10192 3	1	last line wrong	today=44970	picked=45672	rows=43486
+m30 B:11997 3	1	whole	today=26026,25320,26796	picked=25773,25477,24880	rows=24382,24192,23851
+m30 B:11997 3	1	line 0 wrong	today=47830	picked=48717	rows=47196
+m30 B:11997 3	1	last line wrong	today=44630	picked=44156	rows=43328
+m30 B:12963 3	1	whole	today=19410,18297,18313	picked=18101,17800,17535	rows=17539,17270,16986
+m30 B:12963 3	1	line 0 wrong	today=32370	picked=32873	rows=31586
+m30 B:12963 3	1	last line wrong	today=33567	picked=33137	rows=32885
+m30 B:13499 3	1	whole	today=20431,20267,20056	picked=20942,19912,19748	rows=19174,18980,19355
+m30 B:13499 3	1	line 0 wrong	today=38197	picked=37895	rows=36563
+m30 B:13499 3	1	last line wrong	today=37591	picked=35180	rows=34835
+m30 B:14844 3	1	whole	today=20817,21015,20788	picked=20362,20413,20468	rows=19830,20183,20164
+m30 B:14844 3	1	line 0 wrong	today=38987	picked=37724	rows=36835
+m30 B:14844 3	1	last line wrong	today=37744	picked=37752	rows=38328
+m30 B:15930 0	1	whole	today=20711,20953,21462	picked=20182,19697,21012	rows=19188,19858,20371
+m30 B:15930 0	1	line 0 wrong	today=39374	picked=39404	rows=39292
+m30 B:15930 0	1	last line wrong	today=39471	picked=39042	rows=38708
+m30 B:16261 0	1	whole	today=22715,21590,21729	picked=22193,20992,21529	rows=20158,19808,19603
+m30 B:16261 0	1	line 0 wrong	today=40377	picked=39490	rows=38632
+m30 B:16261 0	1	last line wrong	today=38264	picked=37746	rows=38391
+m30 B:16837 0	1	whole	today=22986,22417,22449	picked=22329,22127,21597	rows=21343,20991,20440
+m30 B:16837 0	1	line 0 wrong	today=39760	picked=41739	rows=40628
+m30 B:16837 0	1	last line wrong	today=42489	picked=42017	rows=38740
+m30 B:17342 3	1	whole	today=22071,21404,20748	picked=21318,20338,19716	rows=19818,20099,19371
+m30 B:17342 3	1	line 0 wrong	today=35220	picked=34700	rows=33962
+m30 B:17342 3	1	last line wrong	today=35541	picked=34879	rows=34296
+m30 B:17797 3	1	whole	today=21592,21384,21115	picked=21132,20869,21169	rows=20208,20205,20050
+m30 B:17797 3	1	line 0 wrong	today=40178	picked=40051	rows=39237
+m30 B:17797 3	1	last line wrong	today=40074	picked=40016	rows=39962
+m30 B:18608 0	1	whole	today=23455,22777,22651	picked=22722,22568,22140	rows=21907,20735,20909
+m30 B:18608 0	1	line 0 wrong	today=41267	picked=41119	rows=39955
+m30 B:18608 0	1	last line wrong	today=39555	picked=38880	rows=38870
+m30 B:19381 3	1	whole	today=27356,20986,20481	picked=24791,21083,19582	rows=23105,19299,19202
+m30 B:19381 3	1	line 0 wrong	today=39068	picked=37951	rows=37376
+m30 B:19381 3	1	last line wrong	today=38670	picked=39699	rows=37376
+m30 B:19908 3	1	whole	today=20668,21020,19999	picked=20140,19464,20713	rows=18788,19269,19291
+m30 B:19908 3	1	line 0 wrong	today=39323	picked=36892	rows=35885
+m30 B:19908 3	1	last line wrong	today=32630	picked=34159	rows=31380
+m30 C:327 0	1	whole	today=17220,21429,21388	picked=21274,21253,21226	rows=20507,21342,20355
+m30 C:327 0	1	line 0 wrong	today=32586	picked=30801	rows=31094
+m30 C:327 0	1	last line wrong	today=30988	picked=31076	rows=30194
+m30 C:1204 3	1	whole	today=20693,20775,20055	picked=22008,19696,19873	rows=18932,18812,19039
+m30 C:1204 3	1	line 0 wrong	today=38746	picked=40641	rows=39447
+m30 C:1204 3	1	last line wrong	today=52006	picked=50365	rows=49793
+m30 C:1436 3	1	whole	today=25376,30877,24172	picked=24784,23639,24649	rows=23829,23376,22440
+m30 C:1436 3	1	line 0 wrong	today=44611	picked=44353	rows=43301
+m30 C:1436 3	1	last line wrong	today=44755	picked=44200	rows=43599
+m30 C:1830 0	1	whole	today=21579,20392,20733	picked=19964,20073,20368	rows=18907,19201,19657
+m30 C:1830 0	1	line 0 wrong	today=38612	picked=38748	rows=37156
+m30 C:1830 0	1	last line wrong	today=39714	picked=38183	rows=37565
+m30 C:2371 3	1	whole	today=20520,20549,20832	picked=21280,19855,19946	rows=19092,19379,19621
+m30 C:2371 3	1	line 0 wrong	today=38414	picked=38063	rows=37578
+m30 C:2371 3	1	last line wrong	today=38063	picked=38428	rows=37911
+m30 C:2676 0	1	whole	today=19861,20640,23045	picked=19414,19361,22826	rows=18520,19401,22453
+m30 C:2676 0	1	line 0 wrong	today=45162	picked=42058	rows=36026
+m30 C:2676 0	1	last line wrong	today=48272	picked=47998	rows=47345
+m30 C:2720 3	1	whole	today=22989,22944,22628	picked=22498,22200,21943	rows=21122,21066,20892
+m30 C:2720 3	1	line 0 wrong	today=42397	picked=41745	rows=40823
+m30 C:2720 3	1	last line wrong	today=42485	picked=42031	rows=40515
+m30 C:3599 0	1	whole	today=28677,27882,29157	picked=28952,27646,27873	rows=26301,26110,25932
+m30 C:3599 0	1	line 0 wrong	today=54596	picked=53471	rows=51386
+m30 C:3599 0	1	last line wrong	today=53111	picked=52168	rows=51213
+m30 C:4119 0	1	whole	today=24112,24075,24134	picked=23261,23253,23284	rows=21971,22291,22412
+m30 C:4119 0	1	line 0 wrong	today=46073	picked=44860	rows=43905
+m30 C:4119 0	1	last line wrong	today=47261	picked=44805	rows=44028
+m30 C:4410 3	1	whole	today=24289,23658,23340	picked=23932,23517,23436	rows=22749,22790,22839
+m30 C:4410 3	1	line 0 wrong	today=44759	picked=44381	rows=43576
+m30 C:4410 3	1	last line wrong	today=44655	picked=44861	rows=44555
+m30 C:4855 0	1	whole	today=23156,22110,23302	picked=22627,22310,21639	rows=21537,21464,20591
+m30 C:4855 0	1	line 0 wrong	today=40825	picked=41876	rows=40720
+m30 C:4855 0	1	last line wrong	today=41637	picked=41011	rows=39711
+m30 C:5004 0	1	whole	today=21236,20929,21264	picked=20930,20722,20616	rows=20272,19984,20112
+m30 C:5004 0	1	line 0 wrong	today=39623	picked=38968	rows=39092
+m30 C:5004 0	1	last line wrong	today=39925	picked=39261	rows=38628
+m30 C:5232 3	1	whole	today=24854,23178,23106	picked=22968,22935,22842	rows=22184,22022,21893
+m30 C:5232 3	1	line 0 wrong	today=43963	picked=43664	rows=42098
+m30 C:5232 3	1	last line wrong	today=43498	picked=43359	rows=42257
+m30 C:5590 0	1	whole	today=23657,24041,23904	picked=23149,24073,23208	rows=22080,22504,22215
+m30 C:5590 0	1	line 0 wrong	today=44198	picked=43941	rows=44441
+m30 C:5590 0	1	last line wrong	today=38279	picked=35189	rows=33982
+m30 C:5856 0	1	whole	today=28471,28145,27789	picked=27852,27868,27005	rows=28952,26219,26157
+m30 C:5856 0	1	line 0 wrong	today=53232	picked=52483	rows=51598
+m30 C:5856 0	1	last line wrong	today=54150	picked=52784	rows=51425
+m30 C:6205 0	1	whole	today=24219,20081,20322	picked=22635,20275,19973	rows=19230,19070,19172
+m30 C:6205 0	1	line 0 wrong	today=35299	picked=35059	rows=33973
+m30 C:6205 0	1	last line wrong	today=34684	picked=34861	rows=35300
+m30 C:6775 0	1	whole	today=23479,22480,21252	picked=23948,22288,21501	rows=22804,21218,20637
+m30 C:6775 0	1	line 0 wrong	today=39747	picked=39133	rows=38422
+m30 C:6775 0	1	last line wrong	today=40357	picked=40734	rows=38104
+m30 C:7543 0	1	whole	today=27858,28559,27871	picked=27044,27863,27610	rows=26421,25758,25884
+m30 C:7543 0	1	line 0 wrong	today=54190	picked=53974	rows=52003
+m30 C:7543 0	1	last line wrong	today=54191	picked=54087	rows=53414
+m30 C:7847 3	1	whole	today=21083,20624,20742	picked=20621,20450,20261	rows=19328,20399,18840
+m30 C:7847 3	1	line 0 wrong	today=44911	picked=38150	rows=39906
+m30 C:7847 3	1	last line wrong	today=37814	picked=37437	rows=36506
+m30 C:8457 0	1	whole	today=25896,25620,23143	picked=24743,24681,22806	rows=23625,23740,24192
+m30 C:8457 0	1	line 0 wrong	today=45456	picked=43816	rows=37192
+m30 C:8457 0	1	last line wrong	today=38129	picked=45932	rows=48009
+m30 C:9214 3	1	whole	today=17197,16814,16349	picked=16657,16432,16481	rows=15909,16198,15757
+m30 C:9214 3	1	line 0 wrong	today=30641	picked=30578	rows=30279
+m30 C:9214 3	1	last line wrong	today=31394	picked=30611	rows=30837
+m30 C:9527 0	1	whole	today=19676,19404,19523	picked=19411,18984,19287	rows=18379,17867,17896
+m30 C:9527 0	1	line 0 wrong	today=37032	picked=37110	rows=36120
+m30 C:9527 0	1	last line wrong	today=36740	picked=36816	rows=37606
+m30 C:9724 3	1	whole	today=23552,22478,22340	picked=22222,22388,22348	rows=21316,21600,21165
+m30 C:9724 3	1	line 0 wrong	today=43886	picked=42738	rows=41911
+m30 C:9724 3	1	last line wrong	today=43508	picked=42523	rows=41175
+m30 C:9910 0	1	whole	today=26688,26400,26189	picked=26097,25329,25181	rows=23964,23695,24595
+m30 C:9910 0	1	line 0 wrong	today=49082	picked=49544	rows=47891
+m30 C:9910 0	1	last line wrong	today=48369	picked=49332	rows=48147
+m30 A:1507 any	1	whole	today=24012,22121,22085	picked=23439,22262,21684	rows=21693,21365,21261
+m30 A:1507 any	1	line 0 wrong	today=41384	picked=40953	rows=39695
+m30 A:1507 any	1	last line wrong	today=37630	picked=37945	rows=37417
+m30 A:2855 any	1	whole	today=24321,22776,22060	picked=23343,22396,22010	rows=21723,20750,20731
+m30 A:2855 any	1	line 0 wrong	today=38240	picked=39956	rows=40144
+m30 A:2855 any	1	last line wrong	today=40688	picked=38082	rows=34913
+m30 A:6516 any	1	whole	today=23473,24083,22703	picked=23128,22497,22934	rows=23049,22024,21859
+m30 A:6516 any	1	line 0 wrong	today=42227	picked=42697	rows=41949
+m30 A:6516 any	1	last line wrong	today=42404	picked=42236	rows=41867
+m30 A:9208 any	1	whole	today=21588,19295,19638	picked=20607,19860,19298	rows=18676,21476,18217
+m30 A:9208 any	1	line 0 wrong	today=35556	picked=35341	rows=42581
+m30 A:9208 any	1	last line wrong	today=42755	picked=43481	rows=42233
+m30 A:11761 any	1	whole	today=28419,27606,27477	picked=27058,27559,26823	rows=25151,25686,27266
+m30 A:11761 any	1	line 0 wrong	today=52058	picked=51785	rows=50274
+m30 A:11761 any	1	last line wrong	today=52613	picked=52443	rows=50666
+m30 A:12813 any	1	whole	today=23202,28511,28428	picked=22418,28753,29858	rows=23905,27441,27409
+m30 A:12813 any	1	line 0 wrong	today=56178	picked=55682	rows=55091
+m30 A:12813 any	1	last line wrong	today=47452	picked=43071	rows=41751
+m30 A:14369 any	1	whole	today=22808,24187,24455	picked=22291,22164,23200	rows=21131,21060,21913
+m30 A:14369 any	1	line 0 wrong	today=42458	picked=43244	rows=45699
+m30 A:14369 any	1	last line wrong	today=42659	picked=42793	rows=48085
+m30 A:16541 any	1	whole	today=21351,20222,20304	picked=20344,21060,20354	rows=20600,19626,19684
+m30 A:16541 any	1	line 0 wrong	today=38598	picked=39031	rows=38723
+m30 A:16541 any	1	last line wrong	today=38380	picked=38460	rows=36792
+m30 A:18316 any	1	whole	today=24517,24660,25167	picked=24580,25313,24240	rows=23602,23182,23484
+m30 A:18316 any	1	line 0 wrong	today=46432	picked=47047	rows=44693
+m30 A:18316 any	1	last line wrong	today=46101	picked=47661	rows=45025
+m30 B:1041 any	1	whole	today=20638,20377,20484	picked=20309,20364,20336	rows=19468,19050,19012
+m30 B:1041 any	1	line 0 wrong	today=38394	picked=37800	rows=36806
+m30 B:1041 any	1	last line wrong	today=38204	picked=38712	rows=37485
+m30 B:4607 any	1	whole	today=22815,23596,22306	picked=22720,23081,22410	rows=21221,22316,20941
+m30 B:4607 any	1	line 0 wrong	today=42141	picked=42187	rows=32975
+m30 B:4607 any	1	last line wrong	today=33305	picked=33433	rows=32799
+m30 B:8466 any	1	whole	today=26098,25074,22752	picked=24052,24845,22350	rows=23498,22579,23948
+m30 B:8466 any	1	line 0 wrong	today=42083	picked=40854	rows=39548
+m30 B:8466 any	1	last line wrong	today=41852	picked=39921	rows=41489
+m30 B:14661 any	1	whole	today=24378,24484,24029	picked=24825,23981,24420	rows=23485,23261,22501
+m30 B:14661 any	1	line 0 wrong	today=46298	picked=47620	rows=46228
+m30 B:14661 any	1	last line wrong	today=46806	picked=46973	rows=45881
+m30 B:18373 any	1	whole	today=19022,18275,18526	picked=18394,18077,18379	rows=17689,17419,16781
+m30 B:18373 any	1	line 0 wrong	today=34238	picked=33901	rows=33258
+m30 B:18373 any	1	last line wrong	today=33901	picked=33767	rows=33086
+m30 C:964 any	1	whole	today=22642,22336,21972	picked=22483,22428,22109	rows=21535,21457,21369
+m30 C:964 any	1	line 0 wrong	today=42748	picked=42046	rows=41823
+m30 C:964 any	1	last line wrong	today=42209	picked=42012	rows=41559
+m30 C:2915 any	1	whole	today=27374,22375,21753	picked=26226,22711,21987	rows=22911,21154,20699
+m30 C:2915 any	1	line 0 wrong	today=42494	picked=43256	rows=42363
+m30 C:2915 any	1	last line wrong	today=44148	picked=44847	rows=42801
+m30 C:3507 any	1	whole	today=26751,26311,26648	picked=25694,25666,25792	rows=24320,24188,25302
+m30 C:3507 any	1	line 0 wrong	today=50317	picked=49601	rows=47869
+m30 C:3507 any	1	last line wrong	today=51258	picked=50354	rows=48168
+m30 C:4968 any	1	whole	today=22565,22050,21712	picked=22206,22007,21348	rows=21663,21150,21007
+m30 C:4968 any	1	line 0 wrong	today=40857	picked=40565	rows=39477
+m30 C:4968 any	1	last line wrong	today=40960	picked=42819	rows=40377
+m30 C:5838 any	1	whole	today=21668,21537,21259	picked=21128,20866,21711	rows=20446,20577,20087
+m30 C:5838 any	1	line 0 wrong	today=39766	picked=39474	rows=38703
+m30 C:5838 any	1	last line wrong	today=40040	picked=38892	rows=38292
+m30 C:7462 any	1	whole	today=27734,28056,27878	picked=27459,27713,27502	rows=26724,28683,27109
+m30 C:7462 any	1	line 0 wrong	today=53001	picked=53063	rows=52402
+m30 C:7462 any	1	last line wrong	today=52940	picked=52077	rows=50580
+m30 C:8551 any	1	whole	today=22666,22449,23012	picked=23527,22417,22782	rows=21391,21210,21796
+m30 C:8551 any	1	line 0 wrong	today=45269	picked=43045	rows=41636
+m30 C:8551 any	1	last line wrong	today=43069	picked=42908	rows=42589
+m30 E:352 any	1	whole	today=28674,29386,29085	picked=27972,27745,28707	rows=25100,26352,27667
+m30 E:352 any	1	line 0 wrong	today=58825	picked=61019	rows=54223
+m30 E:352 any	1	last line wrong	today=58349	picked=56716	rows=54765
+m30 E:611 any	1	whole	today=31827,31465,31803	picked=31011,31816,30779	rows=28941,29474,29023
+m30 E:611 any	1	line 0 wrong	today=62340	picked=61720	rows=92150
+m30 E:611 any	1	last line wrong	today=67612	picked=60052	rows=58200
+m30 E:775 any	1	whole	today=26508,33530,33483	picked=25805,30191,32428	rows=24173,30952,30255
+m30 E:775 any	1	line 0 wrong	today=64336	picked=65338	rows=62081
+m30 E:775 any	1	last line wrong	today=65159	picked=66239	rows=61344
+m30 E:991 any	1	whole	today=29415,28877,29265	picked=29902,28895,28286	rows=28335,27879,27223
+m30 E:991 any	1	line 0 wrong	today=55424	picked=55659	rows=54153
+m30 E:991 any	1	last line wrong	today=56025	picked=55146	rows=53931
+m30 E:1226 any	1	whole	today=36692,34095,33838	picked=33280,32848,32637	rows=31357,30789,30980
+m30 E:1226 any	1	line 0 wrong	today=64467	picked=64045	rows=61423
+m30 E:1226 any	1	last line wrong	today=65845	picked=63579	rows=63638
+m30 E:1436 any	1	whole	today=34234,34034,33872	picked=34135,33485,33417	rows=33089,31006,31188
+m30 E:1436 any	1	line 0 wrong	today=64893	picked=65470	rows=63264
+m30 E:1436 any	1	last line wrong	today=65880	picked=65368	rows=63002
+m30 E:1592 any	1	whole	today=29743,29705,28908	picked=28745,28073,27536	rows=26914,27299,27284
+m30 E:1592 any	1	line 0 wrong	today=53645	picked=52076	rows=50818
+m30 E:1592 any	1	last line wrong	today=53990	picked=54453	rows=53632
+m30 E:1815 any	1	whole	today=32757,32204,33133	picked=32084,31148,32490	rows=29146,23268,30822
+m30 E:1815 any	1	line 0 wrong	today=63587	picked=63476	rows=59578
+m30 E:1815 any	1	last line wrong	today=61096	picked=58992	rows=56990
+m30 E:2073 any	5	whole	today=55160,56676,55403	picked=51001,51613,53716	rows=48724,49192,50086
+m30 E:2073 any	5	line 0 wrong	today=68196	picked=68324	rows=67978
+m30 E:2073 any	5	last line wrong	today=97973	picked=95143	rows=92231
+m30 E:2268 any	1	whole	today=27227,27049,27019	picked=26190,26473,25759	rows=25295,25206,25221
+m30 E:2268 any	1	line 0 wrong	today=49979	picked=49709	rows=47133
+m30 E:2268 any	1	last line wrong	today=50183	picked=49340	rows=48333
+m30 E:2411 any	1	whole	today=27531,26046,26075	picked=26588,25717,26055	rows=24809,24567,24345
+m30 E:2411 any	1	line 0 wrong	today=51126	picked=49838	rows=48721
+m30 E:2411 any	1	last line wrong	today=52176	picked=53704	rows=51161
+m30 E:2562 any	1	whole	today=22930,23609,23233	picked=22954,23683,22792	rows=22510,23024,22642
+m30 E:2562 any	1	line 0 wrong	today=42254	picked=41602	rows=41146
+m30 E:2562 any	1	last line wrong	today=41738	picked=42095	rows=42314
+m30 E:2752 any	1	whole	today=30461,30816,30781	picked=29074,29785,28908	rows=27725,28461,28226
+m30 E:2752 any	1	line 0 wrong	today=56356	picked=56095	rows=55265
+m30 E:2752 any	1	last line wrong	today=57230	picked=56725	rows=55125
+m30 E:2915 any	1	whole	today=25849,26271,26215	picked=25374,25964,25782	rows=25095,24736,24225
+m30 E:2915 any	1	line 0 wrong	today=49962	picked=51112	rows=48621
+m30 E:2915 any	1	last line wrong	today=48569	picked=48335	rows=46976
+m30 E:3230 any	3	whole	today=28924,29365,29570	picked=28941,27737,29633	rows=28082,27945,29140
+m30 E:3230 any	3	line 0 wrong	today=43483	picked=43870	rows=42251
+m30 E:3230 any	3	last line wrong	today=55000	picked=54430	rows=54825
+m30 E:3353 any	1	whole	today=32253,31525,30940	picked=31378,31241,30215	rows=29996,29384,28771
+m30 E:3353 any	1	line 0 wrong	today=61278	picked=58950	rows=58496
+m30 E:3353 any	1	last line wrong	today=61914	picked=60710	rows=58677
+m30 E:3537 any	1	whole	today=24171,24572,24031	picked=23282,25506,23692	rows=22546,23863,22875
+m30 E:3537 any	1	line 0 wrong	today=44770	picked=44641	rows=43733
+m30 E:3537 any	1	last line wrong	today=46052	picked=46683	rows=45790
+m30 E:3803 any	1	whole	today=24816,24286,19186	picked=24293,24053,18660	rows=23243,22899,18254
+m30 E:3803 any	1	line 0 wrong	today=36801	picked=35718	rows=34814
+m30 E:3803 any	1	last line wrong	today=36920	picked=36106	rows=35298
+m30 E:3960 any	1	whole	today=24118,23618,23367	picked=22888,22362,22042	rows=21483,21489,21179
+m30 E:3960 any	1	line 0 wrong	today=44797	picked=43677	rows=42585
+m30 E:3960 any	1	last line wrong	today=44714	picked=43583	rows=42636
+m30 E:4411 any	1	whole	today=23870,29769,30250	picked=23486,23350,29289	rows=21933,25774,27843
+m30 E:4411 any	1	line 0 wrong	today=57560	picked=57141	rows=55491
+m30 E:4411 any	1	last line wrong	today=58194	picked=57275	rows=56555
+m30 E:4730 any	1	whole	today=29884,28940,30031	picked=29991,28652,29584	rows=26752,26588,26005
+m30 E:4730 any	1	line 0 wrong	today=62107	picked=61034	rows=57585
+m30 E:4730 any	1	last line wrong	today=59326	picked=55084	rows=54034
+m30 E:4977 any	1	whole	today=19598,19110,19072	picked=18677,18402,18225	rows=17829,17720,17555
+m30 E:4977 any	1	line 0 wrong	today=35557	picked=34617	rows=33928
+m30 E:4977 any	1	last line wrong	today=42947	picked=44333	rows=44061
+m30 E:5112 any	1	whole	today=31365,32196,30990	picked=30353,30383,29638	rows=30477,28332,28499
+m30 E:5112 any	1	line 0 wrong	today=57842	picked=59259	rows=57751
+m30 E:5112 any	1	last line wrong	today=60328	picked=59972	rows=58589
+m30 E:5241 any	1	whole	today=20664,20102,20039	picked=19851,19923,19612	rows=19409,19192,19027
+m30 E:5241 any	1	line 0 wrong	today=33317	picked=32084	rows=30726
+m30 E:5241 any	1	last line wrong	today=36693	picked=36681	rows=35745
+m30 E:5463 any	1	whole	today=32709,32057,32028	picked=32082,31336,31124	rows=29974,30141,29730
+m30 E:5463 any	1	line 0 wrong	today=62994	picked=63309	rows=61674
+m30 E:5463 any	1	last line wrong	today=63559	picked=63522	rows=60522
+m30 E:5695 any	5	whole	today=41922,40930,42866	picked=42175,40829,40781	rows=40300,40121,40889
+m30 E:5695 any	5	line 0 wrong	today=51677	picked=51645	rows=52008
+m30 E:5695 any	5	last line wrong	today=70505	picked=73302	rows=72781
+m30 E:5927 any	1	whole	today=45392,38524,48118	picked=36609,41486,42332	rows=39702,39954,35042
+m30 E:5927 any	1	line 0 wrong	today=78092	picked=73620	rows=71095
+m30 E:5927 any	1	last line wrong	today=76145	picked=77669	rows=72027
+m30 E:6072 any	1	whole	today=27455,27304,29214	picked=27896,28348,27199	rows=26294,25793,25581
+m30 E:6072 any	1	line 0 wrong	today=54057	picked=56084	rows=51805
+m30 E:6072 any	1	last line wrong	today=49541	picked=48817	rows=48682
+m30 E:6187 any	1	whole	today=30399,26879,27031	picked=27120,25757,25713	rows=25144,24401,24361
+m30 E:6187 any	1	line 0 wrong	today=50359	picked=48608	rows=48089
+m30 E:6187 any	1	last line wrong	today=52827	picked=50621	rows=48887
+m30 E:6445 any	1	whole	today=30999,29011,23264	picked=29911,29118,23025	rows=28568,28919,25463
+m30 E:6445 any	1	line 0 wrong	today=44230	picked=44434	rows=50775
+m30 E:6445 any	1	last line wrong	today=56898	picked=57566	rows=55384
+m30 E:6662 any	1	whole	today=26735,27004,27489	picked=26787,25422,27090	rows=25014,24930,26030
+m30 E:6662 any	1	line 0 wrong	today=52909	picked=52062	rows=50679
+m30 E:6662 any	1	last line wrong	today=52890	picked=52305	rows=51746
+m30 E:6848 any	1	whole	today=25388,25763,24718	picked=25384,24999,24109	rows=24237,23634,23181
+m30 E:6848 any	1	line 0 wrong	today=61479	picked=60651	rows=56901
+m30 E:6848 any	1	last line wrong	today=61544	picked=61507	rows=59223
+m30 E:7027 any	1	whole	today=26795,25374,26014	picked=25856,26432,26312	rows=25681,24948,25359
+m30 E:7027 any	1	line 0 wrong	today=49750	picked=49477	rows=48927
+m30 E:7027 any	1	last line wrong	today=49935	picked=49143	rows=48748
+m30 E:7282 any	1	whole	today=27451,27791,29359	picked=27477,25746,26529	rows=24976,25338,25494
+m30 E:7282 any	1	line 0 wrong	today=41280	picked=39765	rows=39082
+m30 E:7282 any	1	last line wrong	today=41190	picked=40033	rows=39128
+m30 E:7455 any	1	whole	today=25225,23981,25402	picked=24963,24755,31742	rows=22725,21846,22148
+m30 E:7455 any	1	line 0 wrong	today=56001	picked=58112	rows=63458
+m30 E:7455 any	1	last line wrong	today=60690	picked=60974	rows=58930
+m30 E:7568 any	1	whole	today=28476,27423,27462	picked=28038,27634,27109	rows=26988,26754,25857
+m30 E:7568 any	1	line 0 wrong	today=53756	picked=53994	rows=52645
+m30 E:7568 any	1	last line wrong	today=52873	picked=52776	rows=51562
+m30 E:7800 any	1	whole	today=25568,25327,25580	picked=24235,24951,25556	rows=23436,23361,24139
+m30 E:7800 any	1	line 0 wrong	today=48070	picked=48309	rows=46517
+m30 E:7800 any	1	last line wrong	today=48202	picked=48292	rows=47149
+m30 E:7934 any	1	whole	today=27766,21313,21164	picked=26843,21117,20605	rows=25666,19852,20020
+m30 E:7934 any	1	line 0 wrong	today=40031	picked=39952	rows=39301
+m30 E:7934 any	1	last line wrong	today=39606	picked=39674	rows=38825
+m30 E:8340 any	1	whole	today=21307,23384,26760	picked=20885,20498,25921	rows=20051,19774,25292
+m30 E:8340 any	1	line 0 wrong	today=51180	picked=50366	rows=50849
+m30 E:8340 any	1	last line wrong	today=49929	picked=51403	rows=50173
+m30 E:8532 any	1	whole	today=30049,22885,22941	picked=29075,22804,22245	rows=26330,21060,21433
+m30 E:8532 any	1	line 0 wrong	today=54654	picked=54013	rows=52590
+m30 E:8532 any	1	last line wrong	today=55384	picked=53869	rows=52895
+m30 E:8706 any	1	whole	today=27010,26747,26727	picked=26589,26559,21923	rows=24549,25354,24703
+m30 E:8706 any	1	line 0 wrong	today=39323	picked=40655	rows=39240
+m30 E:8706 any	1	last line wrong	today=39001	picked=38708	rows=37880
+m30 E:8912 any	1	whole	today=31421,29311,30245	picked=32714,29341,29642	rows=28238,28110,28037
+m30 E:8912 any	1	line 0 wrong	today=53876	picked=51879	rows=50965
+m30 E:8912 any	1	last line wrong	today=51547	picked=51086	rows=53035
+m30 E:9219 any	1	whole	today=30045,29715,29522	picked=28670,28175,28646	rows=27209,27758,26968
+m30 E:9219 any	1	line 0 wrong	today=55952	picked=55498	rows=54422
+m30 E:9219 any	1	last line wrong	today=57643	picked=55981	rows=54720
+m30 E:9428 any	1	whole	today=31992,24512,24914	picked=30766,23778,23521	rows=22792,22254,23752
+m30 E:9428 any	1	line 0 wrong	today=46858	picked=46924	rows=45965
+m30 E:9428 any	1	last line wrong	today=47147	picked=46598	rows=44982
+m30 E:9568 any	1	whole	today=23178,22596,22533	picked=22753,22337,22201	rows=21414,21926,21473
+m30 E:9568 any	1	line 0 wrong	today=43645	picked=43757	rows=42855
+m30 E:9568 any	1	last line wrong	today=69492	picked=57272	rows=56297
+m30 E:9736 any	1	whole	today=43993,28133,28359	picked=41307,27659,27729	rows=26509,26246,26287
+m30 E:9736 any	1	line 0 wrong	today=54357	picked=55161	rows=51716
+m30 E:9736 any	1	last line wrong	today=54366	picked=54103	rows=54130
+m30 E:9852 any	1	whole	today=34605,33558,34835	picked=32437,31932,33172	rows=30736,30804,37807
+m30 E:9852 any	1	line 0 wrong	today=66776	picked=64946	rows=63206
+m30 E:9852 any	1	last line wrong	today=67329	picked=64144	rows=62310
