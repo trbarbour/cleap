@@ -66,3 +66,17 @@ CAF16 measured the five jobs (`doc/reports/REPORT-CAF16.md`, PR 1151). The slowe
 | Enough memory for four groups at once on a machine of 16 GB | The dealing | The four largest groups of one job come to at least 9.3 GB, in `studies4`, by CAF12's measurements. With five jobs it is 10.5 GB. Newer groups aren't measured |
 | The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | On the tree of `a285efb5`, with the script's own functions: 2,250 files, each once. CI's list without `studies6`: refused |
 | A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies6` or `clients` fails, the script ends with 1 and never says that it passed |
+
+## Seven study jobs (28 December, a change of its own)
+
+CAF18 measured the six jobs (`doc/reports/REPORT-CAF18.md`). The study has 2,496 files and grew by about 28 an hour on the evening of 27 December. By CAF18's estimate 3% of the runs would have a job at the limit at 2,900 files, and 14% at 3,100. The coordinator chose to add a seventh job now, on these conditions: only the split changes, every file is still checked exactly once, and no time limit, check or guarantee changes.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Stay clear of the limit of 30 minutes, which stays as it is | `STUDIES` in `agda/scripts/check.sh` has seven parts, and so has the matrix in `ci.yml`. By CAF18's estimate the longest job then takes at most 1,309 seconds in nine tenths of the runs at 2,496 files, instead of 1,460, and at 2,900 no run comes to the limit | The times of the change's own run |
+| What it costs in machines | One job more for each run with Agda changes, about 260 seconds of setup. GitHub ran at most 40 of our jobs at once, so crowded hours may get slower | Not measured for seven. CAF16's replay had such a cost for the sixth |
+| Enough memory for four groups at once on a machine of 16 GB | The dealing | The four largest measured groups of one job come to 6.9 GB at the most, in `studies2`, by CAF12's measurements of modules. With six jobs it is 8.8 GB. Nearly half of the groups are newer and aren't measured, so these are lower bounds |
+| The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions on `b7822c4c`: 2,566 files with those of `modules`, each once, the same files as with six jobs. CI's list without `studies7`: refused |
+| A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies7` or `clients` fails, the script ends with 1 and never says that it passed |
+
+A share of `agda-roots` decided when the run ended in a quarter of CAF18's runs, and more study jobs don't shorten those.
