@@ -588,6 +588,8 @@ def loads() -> Iterator[Load]:
                 ("one entry, then one each", (Open(0), Lookup(0, 5), *forks, *own), ["new 0", known[5], *born, *replies], "kare", 2 * slots * WIDTH),
                 ("one entry, 2,048 times a fork and its release", (Open(0), Lookup(0, 5), *forks[1:], *(c for n in later for c in (Fork(0), Release(n)))),
                  ["new 0", known[5], *born[:-1], *(line for n in later for line in (f"shared {n}", "released"))], "kare", slots * WIDTH)]
+            plans.append(("one entry, then one each, all released", (Open(0), Lookup(0, 5), *forks, *own, *(Release(n) for n in range(slots))),
+                          ["new 0", known[5], *born, *replies, *["released"] * slots], "kare", 2 * slots * WIDTH))
         if 1 < slots < SLOTS[-1]:
             plans.append(("one entry, then one each, room for about half, the oldest go", (Open(0), Lookup(0, 5), *forks, *own), ["new 0", known[5], *born, *replies], "obsf", slots * WIDTH // 2))
         for kind, commands, lines, engines, budget in plans:

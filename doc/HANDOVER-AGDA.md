@@ -1,14 +1,18 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA31
+
+[CA31 review](REVIEW-AGDA-CA31.md) · [CA32 and CAF19 briefs](TASK-AGDA-CA32.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
+
+- **Basis.** [#1312](https://github.com/trbarbour/cleap/tree/be9e3a710e05983cd126d2d6187236abf04083e6) contains #1259, CA31A–T, CAF18 and seven study jobs (#1262). Recheck [#1313](https://github.com/trbarbour/cleap/pull/1313) and its owner. It was open at review. Support the CA31K repair after checks. Replies-only demand exposed retained work that the charge theorem did not address.
+- **Installed choices.** Tim’s CA28G and CA28O approvals were delivered via #1149 and #1214. CA31A demonstrates the guide’s packaged connector case. Keep Client as default and Certified opt-in. A runtime connector charge takes the ordinary route. Keep CA31Q probing and the CA31M shared desk private.
+- **Semantics.** One T covers rollback and final replay. CA31T relates a successful rank to a search state. The ordinals can differ. CA31J refuses a wrong code even on an empty batch. CA31R gives nested bounds with split credit. Its parity control needs more than pair and triple counts.
+- **Dispatch.** Prioritise A, C, D, E, H, I, N and CAF19. Nine other starts are independent. [Q–T](TASK-AGDA-CA32.md#after-landing) wait. Preserve CAU1 and check unreported local owners including CA23L. Claude chooses concurrency and merges.
+- **Review next.** Check the all-bounds connector proof, [larger overlap discount](REVIEW-AGDA-CA31.md#a-discount-using-more-neighbours), certified disjointness, plan identity on restore, node accounting and seven-job headroom. No shared adoption proposed.
+
 ## Checkpoint after CA30
 
-[CA30 review](REVIEW-AGDA-CA30.md) · [CA31 and CAF18 briefs](TASK-AGDA-CA31.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
-
-- **Basis.** [#1257](https://github.com/trbarbour/cleap/tree/c0e7d49f9158c8249a417565d5e62a1fa2ca18a7) includes #1202 via #1203 with CA30P corrected, CA30A–T and CAF17. The CA29J CSV header is fixed. Check unreported local owners including CA23L. Claude coordinates and merges.
-- **Tim’s approvals delivered.** CA28G landed via #1149 and #1173. CA29Q met the comparison condition for CA28O. [CA19F.Certified](../agda/clients/CA19F/Certified.agda) landed via #1214 and #1229. Keep Client as default and Improved available. CA30Q supports deferring automatic and indexed clients. Unknown still needs evidence or settlement.
-- **Corrections.** CA30B resolves the guard converse under specific client premises. CA30M supersedes the double reservation in the CA30 brief. One T covers rollback and final replay because the same debt cannot arise twice. Keep CA30S private. No new adoption requested.
-- **Dispatch.** Start A, B, D, E, H, K, M and CAF18 first if capacity is limited. Nine further starts are independent. [Q–T](TASK-AGDA-CA31.md#after-landing) wait. Preserve CAU1 separately.
-- **Review next.** Look for a real packaged guide example, the [upper bound](REVIEW-AGDA-CA30.md#a-tighter-upper-bound-from-triples) and parity control, monotone resumed bounds, reference accounting and replay under fixed credit. Retain six study jobs pending CAF18.
+[CA30 review](REVIEW-AGDA-CA30.md) and [CA31 briefs](TASK-AGDA-CA31.md#dispatch) from #1257 record the delivered client and correction to the replay reserve.
 
 ## Checkpoint after CA29
 
@@ -36,7 +40,7 @@ Use this page to resume independent review of the Cubical Agda (CA) stream of CL
 
 ## Checkpoint after CA24
 
-Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca30) for dispatch.
+Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca31) for dispatch.
 
 ## Starting a fresh conversation
 
@@ -62,7 +66,7 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 
 Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). The [guide](GETTING-STARTED-AGDA.md) now includes a separate client and saved searches. [Claude's report](reports/REPORT-CAU1.md) records the successful cold run of guide `f9656b0f` against source `73d6ec9b` and main `4cbef565`, including expected Agda failures. The later client driver and replay steps were also tried on `97e32c45` and `00ab5f02` respectively (#1114, #1116, #1122).
 
-Tim's own experience is still outstanding. Take his first obstacle next, otherwise save and reopen the reader's connector problem across processes. [CA29A](reports/REPORT-CA29A.md) found `Link.Spine.call-of` already shared. Try it in the guide at its pin and on main. No newer CAU1 trial was recorded by #1257. CA31A works separately at current main and does not own the guide. At each review refresh this paragraph with tested revisions, remaining friction and the next exercise. Distinguish Claude's trials from feedback Tim supplies.
+Tim's own experience is still outstanding. Take his first obstacle next, otherwise save and reopen the reader's connector problem across processes. [CA29A](reports/REPORT-CA29A.md) found `Link.Spine.call-of` already shared. Try it in the guide at its pin and on main. No newer CAU1 trial was recorded by #1312. [CA31A](reports/REPORT-CA31A.md) separately checked a Certified example with the guide’s Stock module. Follow the save exercise with an optional example on #1312, preserving the guide’s older pin. Use `left []` for the guide’s search. At each review refresh this paragraph with tested revisions, remaining friction and the next exercise. Distinguish Claude's trials from feedback Tim supplies.
 
 ## Parallel work and landing
 
