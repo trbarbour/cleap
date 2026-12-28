@@ -1,0 +1,14 @@
+# Step CA32Q. ../gate.py explains the kinds.
+driver	ca32q/Main.agda	--cubical-compatible	CA32Q.Program as a program; what ca32q/run.py compares, counts and measures
+library	ca32q/ca32q.agda-lib	name: cleap-agda-ca32q; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32Q/Bound.agda	--safe --cubical-compatible
+core-root	clients/CA32Q/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32Q/Credit.agda	--safe --cubical-compatible
+core-root	clients/CA32Q/Desk.agda	--safe --cubical-compatible
+core-root	clients/CA32Q/Join.agda	--safe --cubical-compatible
+core-root	clients/CA32Q/Metered.agda	--safe --cubical-compatible
+core-root	clients/CA32Q/Queries.agda	--safe --cubical-compatible
+core-root	clients/CA32Q/Right.agda	--safe --cubical-compatible
+support-root	clients/CA32Q/Program.agda	--safe --cubical-compatible	answers the requests of CA31Q.Program, with this step's client, its hunt alone and one question more; what ca32q/run.py compares when compiled
+refused	test/refused/CA32Q/InterruptedIsEnded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32Q/OneUnitLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

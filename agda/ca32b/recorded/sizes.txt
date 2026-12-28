@@ -1,0 +1,7 @@
+module | lines of code | source, bytes | interface, bytes | generated Haskell, bytes | seconds to check alone
+CA31A/Stock | 59 | 5181 | 118697 | 66916 | 7.5
+CA31A/Charge | 26 | 2112 | 92279 | 20889 | 6.0
+CA32B/Dispatch | 29 | 2118 | 39370 | 5477 | 4.9
+CA32B/Prices | 184 | 14261 | 274721 | not compiled | 4.5
+CA32B/Charges | 65 | 5115 | 70802 | not compiled | 5.2
+program with the dispatch: 3413984 bytes; without: 3414960 bytes, 30 s to compile

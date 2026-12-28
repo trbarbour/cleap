@@ -33,6 +33,8 @@ Source: `doc/TASK-AGDA-CA31.md` (PR 1259), CA31K. Report `doc/reports/REPORT-CA3
 
 **The total is stored.** Each comparison with the budget reads it. The sum over the rows would need no proof of its own, and would cost one pass over all rows.
 
+**The table is brought up to date with each command** (repair of 28 December, base `262f7aee4ff21f2dda7a65d6dfa0e3003e10a8f5`). Put off, it held on to old lists of sessions (report, section 5). `settled` has two cases that say the same (`settled-is`). A row needs no such care: its number of references is a literal zero when it is made.
+
 **A list of rows, no search tree.** An operation is one pass over at most as many rows as slots. A tree would need an order on identities and a proof that it is kept, and the search for a session's name is a pass over the sessions anyway.
 
 ## Left open

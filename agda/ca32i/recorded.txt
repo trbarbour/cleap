@@ -1,0 +1,93 @@
+compared: 2400 requests. One process writes the text after some answers, equal to the account's text; a new process goes on from it, with the account's answers and status
+  nothing left to store: 1360
+  a place behind a split: 487
+  a place with a first decision: 635
+  a block that is cut behind the place: 65
+  without the plan: accepted, and then other answers or another status: 496
+    and the first answer is the same: 174
+changed texts: 8731, each judged by the account's own strict reader and list of places
+  cut off: malformed 1040
+  one symbol more: malformed 1014, other run 16, other version 10
+  something behind: malformed 1040
+  another version: other version 1040
+  another fuel: other run 1040
+  another plan: other plan 1040
+  one symbol changed: accepted 1, malformed 894, no such place 6, other plan 29, other run 15, other version 6
+  the place of another answer: accepted 619
+  the last bit of the row changed: accepted 311, no such place 610
+refused: 7 malformed requests
+what one request enters: solver starts (CA15A.Solve.store), steps to a next row (CA23G.Cursor.next-in), writes to an index (CA11C.Compressed.put), digits read, digits written, symbols compared (CA22B.Text)
+Engines: r one answer from a text, z one answer from the start, s the text of a place that was reached from the start, d a text read and written
+case, engine | symbols in the text | solver | rows | put | read | written | compared
+one block of 2 names, after 0 answers, r | 321 | 1 | 0 | 1 | 325 | 324 | 640
+one block of 2 names, after 0 answers, z | 321 | 1 | 0 | 1 | 163 | 161 | 318
+one block of 2 names, after 0 answers, s | 321 | 1 | 0 | 1 | 162 | 324 | 318
+one block of 2 names, after 0 answers, d | 321 | 0 | 0 | 0 | 163 | 326 | 322
+one block of 2 names, after 2 answers, r | 321 | 1 | 0 | 1 | 325 | 324 | 640
+one block of 2 names, after 2 answers, z | 321 | 1 | 3 | 1 | 163 | 161 | 318
+one block of 2 names, after 2 answers, s | 321 | 1 | 3 | 1 | 162 | 324 | 318
+one block of 2 names, after 2 answers, d | 321 | 0 | 0 | 0 | 163 | 326 | 322
+one block of 2 names, after 3 answers, r | 321 | 1 | 0 | 1 | 325 | 324 | 640
+one block of 2 names, after 3 answers, z | 321 | 1 | 4 | 1 | 163 | 161 | 318
+one block of 2 names, after 3 answers, s | 321 | 1 | 4 | 1 | 162 | 324 | 318
+one block of 2 names, after 3 answers, d | 321 | 0 | 0 | 0 | 163 | 326 | 322
+one block of 8 names, after 0 answers, r | 1215 | 1 | 0 | 11 | 1219 | 1218 | 2416
+one block of 8 names, after 0 answers, z | 1215 | 1 | 0 | 11 | 607 | 605 | 1200
+one block of 8 names, after 0 answers, s | 1215 | 1 | 0 | 11 | 606 | 1218 | 1200
+one block of 8 names, after 0 answers, d | 1215 | 0 | 0 | 0 | 613 | 1226 | 1216
+one block of 8 names, after 128 answers, r | 1215 | 1 | 0 | 11 | 1219 | 1218 | 2416
+one block of 8 names, after 128 answers, z | 1215 | 1 | 255 | 11 | 609 | 605 | 1200
+one block of 8 names, after 128 answers, s | 1215 | 1 | 255 | 11 | 608 | 1218 | 1200
+one block of 8 names, after 128 answers, d | 1215 | 0 | 0 | 0 | 613 | 1226 | 1216
+one block of 8 names, after 255 answers, r | 1215 | 1 | 0 | 11 | 1219 | 1218 | 2416
+one block of 8 names, after 255 answers, z | 1215 | 1 | 502 | 11 | 609 | 605 | 1200
+one block of 8 names, after 255 answers, s | 1215 | 1 | 502 | 11 | 608 | 1218 | 1200
+one block of 8 names, after 255 answers, d | 1215 | 0 | 0 | 0 | 613 | 1226 | 1216
+one block of 10 names, after 0 answers, r | 1518 | 1 | 0 | 17 | 1526 | 1525 | 3017
+one block of 10 names, after 0 answers, z | 1518 | 1 | 0 | 17 | 759 | 757 | 1498
+one block of 10 names, after 0 answers, s | 1518 | 1 | 0 | 17 | 758 | 1525 | 1498
+one block of 10 names, after 0 answers, d | 1518 | 0 | 0 | 0 | 768 | 1536 | 1519
+one block of 10 names, after 512 answers, r | 1518 | 1 | 0 | 17 | 1526 | 1525 | 3017
+one block of 10 names, after 512 answers, z | 1518 | 1 | 1023 | 17 | 761 | 757 | 1498
+one block of 10 names, after 512 answers, s | 1518 | 1 | 1023 | 17 | 760 | 1525 | 1498
+one block of 10 names, after 512 answers, d | 1518 | 0 | 0 | 0 | 768 | 1536 | 1519
+one block of 10 names, after 1023 answers, r | 1518 | 1 | 0 | 17 | 1526 | 1525 | 3017
+one block of 10 names, after 1023 answers, z | 1518 | 1 | 2036 | 17 | 762 | 757 | 1498
+one block of 10 names, after 1023 answers, s | 1518 | 1 | 2036 | 17 | 761 | 1525 | 1498
+one block of 10 names, after 1023 answers, d | 1518 | 0 | 0 | 0 | 768 | 1536 | 1519
+one block of 14 names, after 0 answers, r | 2118 | 1 | 0 | 29 | 2130 | 2129 | 4209
+one block of 14 names, after 0 answers, z | 2118 | 1 | 0 | 29 | 1059 | 1057 | 2090
+one block of 14 names, after 0 answers, s | 2118 | 1 | 0 | 29 | 1058 | 2129 | 2090
+one block of 14 names, after 0 answers, d | 2118 | 0 | 0 | 0 | 1072 | 2144 | 2119
+one block of 14 names, after 8192 answers, r | 2118 | 1 | 0 | 29 | 2130 | 2129 | 4209
+one block of 14 names, after 8192 answers, z | 2118 | 1 | 16383 | 29 | 1062 | 1057 | 2090
+one block of 14 names, after 8192 answers, s | 2118 | 1 | 16383 | 29 | 1061 | 2129 | 2090
+one block of 14 names, after 8192 answers, d | 2118 | 0 | 0 | 0 | 1072 | 2144 | 2119
+one block of 14 names, after 16383 answers, r | 2118 | 1 | 0 | 29 | 2130 | 2129 | 4209
+one block of 14 names, after 16383 answers, z | 2118 | 1 | 32752 | 29 | 1063 | 1057 | 2090
+one block of 14 names, after 16383 answers, s | 2118 | 1 | 32752 | 29 | 1062 | 2129 | 2090
+one block of 14 names, after 16383 answers, d | 2118 | 0 | 0 | 0 | 1072 | 2144 | 2119
+32 decisions, one block of 8 names, after 0 answers, r | 5742 | 1 | 0 | 142 | 5779 | 5778 | 11470
+32 decisions, one block of 8 names, after 0 answers, z | 5742 | 1 | 0 | 142 | 2887 | 2885 | 5727
+32 decisions, one block of 8 names, after 0 answers, s | 5742 | 1 | 0 | 142 | 2886 | 5778 | 5727
+32 decisions, one block of 8 names, after 0 answers, d | 5742 | 0 | 0 | 0 | 2893 | 5786 | 5743
+32 decisions, one block of 8 names, after 128 answers, r | 5742 | 1 | 0 | 142 | 5779 | 5778 | 11470
+32 decisions, one block of 8 names, after 128 answers, z | 5742 | 1 | 255 | 142 | 2889 | 2885 | 5727
+32 decisions, one block of 8 names, after 128 answers, s | 5742 | 1 | 255 | 142 | 2888 | 5778 | 5727
+32 decisions, one block of 8 names, after 128 answers, d | 5742 | 0 | 0 | 0 | 2893 | 5786 | 5743
+32 decisions, one block of 8 names, after 255 answers, r | 5742 | 1 | 0 | 142 | 5779 | 5778 | 11470
+32 decisions, one block of 8 names, after 255 answers, z | 5742 | 1 | 502 | 142 | 2889 | 2885 | 5727
+32 decisions, one block of 8 names, after 255 answers, s | 5742 | 1 | 502 | 142 | 2888 | 5778 | 5727
+32 decisions, one block of 8 names, after 255 answers, d | 5742 | 0 | 0 | 0 | 2893 | 5786 | 5743
+33 blocks of 2 names in a chain, after 0 answers, r | 15051 | 1 | 0 | 225 | 15076 | 15075 | 29947
+33 blocks of 2 names in a chain, after 0 answers, z | 15051 | 1 | 0 | 225 | 7500 | 7498 | 14895
+33 blocks of 2 names in a chain, after 0 answers, s | 15051 | 1 | 0 | 2 | 7499 | 15075 | 14895
+33 blocks of 2 names in a chain, after 0 answers, d | 15051 | 0 | 0 | 0 | 7577 | 15154 | 15052
+33 blocks of 2 names in a chain, after 66 answers, r | 17500 | 1 | 0 | 171 | 16309 | 16308 | 32396
+33 blocks of 2 names in a chain, after 66 answers, z | 17500 | 17 | 115 | 225 | 7501 | 7498 | 14895
+33 blocks of 2 names in a chain, after 66 answers, s | 17500 | 17 | 115 | 101 | 7500 | 16308 | 14895
+33 blocks of 2 names in a chain, after 66 answers, d | 17500 | 0 | 0 | 0 | 8810 | 17620 | 17501
+33 blocks of 2 names in a chain, after 131 answers, r | 19811 | 1 | 0 | 109 | 17472 | 17471 | 34707
+33 blocks of 2 names in a chain, after 131 answers, z | 19811 | 33 | 228 | 225 | 7502 | 7498 | 14895
+33 blocks of 2 names in a chain, after 131 answers, s | 19811 | 33 | 228 | 225 | 7501 | 17471 | 14895
+33 blocks of 2 names in a chain, after 131 answers, d | 19811 | 0 | 0 | 0 | 9973 | 19946 | 19812

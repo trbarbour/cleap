@@ -1,0 +1,12 @@
+diff --git a/Cleap/Bridge/Extract.lean b/Cleap/Bridge/Extract.lean
+index 05bd376..06f242f 100644
+--- a/Cleap/Bridge/Extract.lean
++++ b/Cleap/Bridge/Extract.lean
+@@ -592,6 +592,7 @@ def tmOfAux : Nat → Scope → Expr → ReadM Expr
+   | fuel + 1, s, e => do
+   let rec' := tmOfAux fuel
+   let e ← instantiateMVars e
++  if let .mdata _ e := e then return ← rec' s e
+   -- The lifter writes the variable for such a name too; here a name that is still used is a `let`.
+   if let some e := Cleap.Meta.dropUnusedName? e then return ← rec' s e
+   -- An applied `fun` is a source redex. It is read as a `let` of its first argument, which

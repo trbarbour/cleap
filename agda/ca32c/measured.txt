@@ -1,0 +1,15 @@
+measured on Intel(R) Xeon(R) Processor @ 2.30GHz: 34 requests, one warm-up and 7 rounds, every output compared, none stopped
+ms for a process, the start included: median (range); allocated MB
+startup: 3.3 (3.2 to 3.4); 0.1
+case | list | index | no probe
+long, 1 probe loses | 26.2 (24.9 to 26.4); 8.6 | 6.8 (6.6 to 8.4); 4.3 | 3.3 (3.2 to 4.6); 0.2
+long, 2 probes find a path | 40.6 (38.9 to 43.7); 8.8 | 12.0 (11.4 to 12.8); 6.1 | 3.3 (3.2 to 4.7); 0.2
+twice as long, 1 probe loses | 145.8 (141.8 to 171.3); 35.3 | 13.4 (12.5 to 15.0); 15.9 | 3.4 (3.3 to 3.9); 0.2
+half as long, 1 probe loses | 6.2 (6.0 to 6.8); 2.5 | 4.1 (3.8 to 4.5); 1.3 | 3.4 (3.2 to 4.2); 0.2
+computed, up to 120, 1 probe | 368.4 (365.0 to 418.2); 82.2 | 363.7 (361.5 to 366.3); 81.9 | 3.9 (3.2 to 4.0); 0.2
+no path, 2 probes | 6.3 (6.2 to 6.6); 1.9 | 3.9 (3.8 to 5.3); 1.3 | 3.3 (3.2 to 4.1); 0.2
+no path, 128 probes | 40.1 (38.8 to 40.6); 9.1 | 8.1 (7.2 to 8.9); 7.0 | 3.2 (3.1 to 3.8); 0.2
+short, no path, 2 probes | 3.9 (3.3 to 4.7); 0.9 | 3.8 (3.2 to 4.0); 0.7 | 3.3 (3.2 to 3.4); 0.2
+short, no path, 128 probes | 10.3 (9.7 to 10.5); 5.9 | 5.6 (4.9 to 7.1); 4.2 | 3.2 (3.1 to 3.5); 0.2
+both-after, 2 probes | 3.8 (3.3 to 4.0); 0.9 | 3.3 (3.1 to 3.8); 0.7 | 3.2 (3.2 to 3.6); 0.1
+very short, 9 probes | 3.2 (3.1 to 3.4); 0.2 | 3.2 (3.1 to 3.4); 0.2 | 3.3 (2.8 to 3.3); 0.1

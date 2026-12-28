@@ -1,0 +1,18 @@
+## The 42 runs with seven study jobs, 2496 to 2649 files: seconds
+	median	its limits	nine tenths	its limits	most
+longest wait of an Agda job	21	18 to 42	177	102 to 307	307
+waiting on the deciding path	29	22 to 32	136	68 to 287	287
+longest study job	1,243	1,223 to 1,276	1,336	1,308 to 1,408	1,408
+deciding Agda job	1,241	1,227 to 1,276	1,336	1,303 to 1,408	1,408
+whole run, to its verdict	1,321	1,296 to 1,355	1,413	1,384 to 1,511	1,511
+machine time of the Agda jobs	10,080	9,933 to 10,324	10,972	10,521 to 11,430	11,430
+the deciding Agda job: 33 agda, 9 agda-roots
+
+## Like size, within 25 files of a run of the other kind: 7 runs with six (2475 to 2503, median 2496 files), 15 with seven (2496 to 2527, median 2504)
+	six, median	its limits	seven, median	its limits	seven minus six	its limits
+longest wait of an Agda job	18	7 to 31	83	18 to 152	+65	+0 to +95
+waiting on the deciding path	20	18 to 54	34	24 to 85	+14	+5 to +59
+longest study job	1,335	1,269 to 1,439	1,223	1,207 to 1,248	-112	-171 to -60
+deciding Agda job	1,328	1,269 to 1,439	1,227	1,207 to 1,243	-101	-158 to -60
+whole run, to its verdict	1,370	1,303 to 1,474	1,293	1,247 to 1,399	-77	-176 to +37
+machine time of the Agda jobs	9,334	8,671 to 10,203	9,921	9,666 to 10,319	+587	-288 to +1,136

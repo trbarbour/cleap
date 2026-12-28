@@ -1,0 +1,890 @@
+round,request,engine and allowance,requests,elapsed ms,allocated MB
+1,10 blocks in a path,a 45,1,3.983,5.932
+1,10 blocks in a path,g 45,1,4.171,5.932
+1,10 blocks in a path,b 165,1,4.036,5.934
+1,10 blocks in a path,a 165,1,4.280,5.934
+1,10 blocks in a path,g 165,1,3.980,5.934
+1,10 blocks in a ring,b 0,1,1.358,0.924
+1,10 blocks in a ring,a 0,1,1.614,0.987
+1,10 blocks in a ring,g 0,1,2.600,0.987
+1,10 blocks in a ring,b 45,1,3.700,5.479
+1,10 blocks in a ring,a 45,1,5.761,5.480
+1,10 blocks in a ring,g 45,1,3.911,5.480
+1,10 blocks in a ring,b 165,1,4.398,5.662
+1,10 blocks in a ring,a 165,1,4.183,5.662
+1,10 blocks in a ring,g 165,1,4.042,5.662
+1,2 rows and 8 columns,b 0,1,2.066,0.811
+1,2 rows and 8 columns,a 0,1,1.881,0.874
+1,2 rows and 8 columns,g 0,1,1.321,0.874
+1,2 rows and 8 columns,b 45,1,3.147,3.905
+1,2 rows and 8 columns,a 45,1,3.209,3.906
+1,2 rows and 8 columns,g 45,1,3.160,3.906
+1,2 rows and 8 columns,b 165,1,4.540,4.124
+1,2 rows and 8 columns,a 165,1,3.850,4.124
+1,2 rows and 8 columns,g 165,1,4.061,4.124
+1,5 rows and 5 columns,b 0,1,1.865,0.788
+1,5 rows and 5 columns,a 0,1,1.674,0.851
+1,5 rows and 5 columns,g 0,1,1.644,0.851
+1,5 rows and 5 columns,b 45,1,3.287,4.147
+1,5 rows and 5 columns,a 45,1,5.069,4.219
+1,5 rows and 5 columns,g 45,1,4.854,4.221
+1,5 rows and 5 columns,b 165,1,3.744,4.347
+1,5 rows and 5 columns,a 165,1,4.101,4.418
+1,5 rows and 5 columns,g 165,1,4.177,4.420
+1,10 blocks with the same image,b 0,1,2.251,1.058
+1,10 blocks with the same image,a 0,1,1.987,1.121
+1,10 blocks with the same image,g 0,1,1.815,1.121
+1,10 blocks with the same image,b 45,1,2.405,2.403
+1,10 blocks with the same image,a 45,1,2.183,2.404
+1,10 blocks with the same image,g 45,1,2.642,2.404
+1,10 blocks with the same image,b 165,1,2.354,2.404
+1,10 blocks with the same image,a 165,1,6.082,2.404
+1,10 blocks with the same image,g 165,1,6.439,2.404
+1,4 + 3 + 3 planes,b 0,1,2.038,0.777
+1,4 + 3 + 3 planes,a 0,1,3.104,0.840
+1,4 + 3 + 3 planes,g 0,1,1.693,0.840
+1,4 + 3 + 3 planes,b 45,1,5.920,4.907
+1,4 + 3 + 3 planes,a 45,1,5.062,5.026
+1,4 + 3 + 3 planes,g 45,1,4.578,5.029
+1,4 + 3 + 3 planes,b 165,1,4.642,7.373
+1,4 + 3 + 3 planes,a 165,1,8.027,12.084
+1,4 + 3 + 3 planes,g 165,1,6.577,12.101
+1,40 blocks in a path,b 0,1,16.668,25.570
+1,40 blocks in a path,a 0,1,14.634,26.520
+1,40 blocks in a path,g 0,1,17.789,26.520
+1,40 blocks in a path,b 780,1,170.241,859.909
+1,40 blocks in a path,a 780,1,168.791,859.909
+1,40 blocks in a path,g 780,1,170.079,859.909
+1,40 blocks in a path,b 10660,1,166.307,859.917
+1,40 blocks in a path,a 10660,1,183.202,859.917
+1,40 blocks in a path,g 10660,1,171.295,859.917
+1,40 blocks in a ring,b 0,1,13.722,24.727
+1,40 blocks in a ring,a 0,1,15.546,25.677
+1,40 blocks in a ring,g 0,1,18.963,25.677
+1,40 blocks in a ring,b 780,1,233.410,836.913
+1,40 blocks in a ring,a 780,1,216.459,836.913
+1,40 blocks in a ring,g 780,1,170.961,836.913
+1,40 blocks in a ring,b 10660,1,186.267,842.368
+1,40 blocks in a ring,a 10660,1,193.811,842.369
+1,40 blocks in a ring,g 10660,1,178.183,842.369
+1,2 rows and 38 columns,b 0,1,8.742,4.953
+1,2 rows and 38 columns,a 0,1,8.546,5.904
+1,2 rows and 38 columns,g 0,1,8.119,5.904
+1,2 rows and 38 columns,b 780,1,26.517,62.938
+1,2 rows and 38 columns,a 780,1,26.844,62.938
+1,2 rows and 38 columns,g 780,1,24.888,62.938
+1,2 rows and 38 columns,b 10660,1,32.826,71.639
+1,2 rows and 38 columns,a 10660,1,36.075,71.639
+1,2 rows and 38 columns,g 10660,1,46.654,71.639
+1,20 rows and 20 columns,b 0,1,11.530,4.817
+1,20 rows and 20 columns,a 0,1,7.490,5.768
+1,20 rows and 20 columns,g 0,1,6.746,5.768
+1,20 rows and 20 columns,b 780,1,32.761,73.542
+1,20 rows and 20 columns,a 780,1,35.220,77.936
+1,20 rows and 20 columns,g 780,1,38.347,78.071
+1,20 rows and 20 columns,b 10660,1,38.593,85.940
+1,20 rows and 20 columns,a 10660,1,42.141,90.334
+1,20 rows and 20 columns,g 10660,1,42.564,90.469
+1,40 blocks with the same image,b 0,1,6.917,5.897
+1,40 blocks with the same image,a 0,1,9.155,6.848
+1,40 blocks with the same image,g 0,1,11.147,6.848
+1,40 blocks with the same image,b 780,1,9.680,11.556
+1,40 blocks with the same image,a 780,1,7.696,11.556
+1,40 blocks with the same image,g 780,1,8.462,11.556
+1,40 blocks with the same image,b 10660,1,10.394,11.556
+1,40 blocks with the same image,a 10660,1,9.172,11.557
+1,40 blocks with the same image,g 10660,1,7.653,11.557
+1,14 + 13 + 13 planes,b 0,1,8.145,4.740
+1,14 + 13 + 13 planes,a 0,1,7.133,5.690
+1,14 + 13 + 13 planes,g 0,1,9.284,5.690
+1,14 + 13 + 13 planes,b 780,1,31.421,83.985
+1,14 + 13 + 13 planes,a 780,1,41.710,88.909
+1,14 + 13 + 13 planes,g 780,1,38.584,89.011
+1,14 + 13 + 13 planes,b 10660,1,45.547,129.579
+1,14 + 13 + 13 planes,a 10660,1,153.801,555.450
+1,14 + 13 + 13 planes,g 10660,1,174.594,556.299
+1,5 rows and 7 columns five times,b 0,1,7.777,4.931
+1,5 rows and 7 columns five times,a 0,1,7.127,5.881
+1,5 rows and 7 columns five times,g 0,1,7.646,5.881
+1,5 rows and 7 columns five times,b 780,1,33.478,76.967
+1,5 rows and 7 columns five times,a 780,1,34.424,83.273
+1,5 rows and 7 columns five times,g 780,1,34.073,83.245
+1,5 rows and 7 columns five times,b 10660,1,58.737,95.613
+1,5 rows and 7 columns five times,a 10660,1,56.408,101.919
+1,5 rows and 7 columns five times,g 10660,1,46.003,101.891
+1,10 blocks with one bit each,b 0,1,1.566,0.617
+1,10 blocks with one bit each,a 0,1,1.483,0.680
+1,10 blocks with one bit each,g 0,1,1.450,0.680
+1,10 blocks with one bit each,b 45,1,4.108,4.068
+1,10 blocks with one bit each,a 45,1,4.775,4.203
+1,10 blocks with one bit each,g 45,1,3.800,4.191
+1,10 blocks with one bit each,b 165,1,7.957,23.291
+1,10 blocks with one bit each,a 165,1,10.609,23.433
+1,10 blocks with one bit each,g 165,1,11.198,23.419
+1,start and stop,-,0,1.143,0.073
+1,10 blocks in a path,b 0,1,1.608,1.003
+1,10 blocks in a path,a 0,1,1.834,1.065
+1,10 blocks in a path,g 0,1,1.786,1.065
+1,10 blocks in a path,b 45,1,4.918,5.932
+2,10 blocks in a ring,b 0,1,1.744,0.924
+2,10 blocks in a ring,a 0,1,1.799,0.987
+2,10 blocks in a ring,g 0,1,1.728,0.987
+2,10 blocks in a ring,b 45,1,4.240,5.479
+2,10 blocks in a ring,a 45,1,4.208,5.480
+2,10 blocks in a ring,g 45,1,6.413,5.480
+2,10 blocks in a ring,b 165,1,4.557,5.662
+2,10 blocks in a ring,a 165,1,4.195,5.662
+2,10 blocks in a ring,g 165,1,5.334,5.662
+2,2 rows and 8 columns,b 0,1,1.381,0.811
+2,2 rows and 8 columns,a 0,1,1.660,0.874
+2,2 rows and 8 columns,g 0,1,1.549,0.874
+2,2 rows and 8 columns,b 45,1,3.883,3.905
+2,2 rows and 8 columns,a 45,1,3.974,3.906
+2,2 rows and 8 columns,g 45,1,4.282,3.906
+2,2 rows and 8 columns,b 165,1,3.697,4.124
+2,2 rows and 8 columns,a 165,1,4.477,4.124
+2,2 rows and 8 columns,g 165,1,3.588,4.124
+2,5 rows and 5 columns,b 0,1,1.760,0.788
+2,5 rows and 5 columns,a 0,1,1.611,0.851
+2,5 rows and 5 columns,g 0,1,1.491,0.851
+2,5 rows and 5 columns,b 45,1,3.596,4.147
+2,5 rows and 5 columns,a 45,1,4.732,4.219
+2,5 rows and 5 columns,g 45,1,3.973,4.221
+2,5 rows and 5 columns,b 165,1,4.672,4.347
+2,5 rows and 5 columns,a 165,1,5.977,4.418
+2,5 rows and 5 columns,g 165,1,4.452,4.420
+2,10 blocks with the same image,b 0,1,1.764,1.058
+2,10 blocks with the same image,a 0,1,2.124,1.121
+2,10 blocks with the same image,g 0,1,1.782,1.121
+2,10 blocks with the same image,b 45,1,2.797,2.403
+2,10 blocks with the same image,a 45,1,2.395,2.404
+2,10 blocks with the same image,g 45,1,2.588,2.404
+2,10 blocks with the same image,b 165,1,3.349,2.404
+2,10 blocks with the same image,a 165,1,2.373,2.404
+2,10 blocks with the same image,g 165,1,2.704,2.404
+2,4 + 3 + 3 planes,b 0,1,1.514,0.777
+2,4 + 3 + 3 planes,a 0,1,1.490,0.840
+2,4 + 3 + 3 planes,g 0,1,1.269,0.840
+2,4 + 3 + 3 planes,b 45,1,4.520,4.907
+2,4 + 3 + 3 planes,a 45,1,4.031,5.026
+2,4 + 3 + 3 planes,g 45,1,5.019,5.029
+2,4 + 3 + 3 planes,b 165,1,5.672,7.373
+2,4 + 3 + 3 planes,a 165,1,6.436,12.084
+2,4 + 3 + 3 planes,g 165,1,6.481,12.101
+2,40 blocks in a path,b 0,1,19.976,25.570
+2,40 blocks in a path,a 0,1,15.814,26.520
+2,40 blocks in a path,g 0,1,15.005,26.520
+2,40 blocks in a path,b 780,1,170.468,859.909
+2,40 blocks in a path,a 780,1,302.360,859.909
+2,40 blocks in a path,g 780,1,171.169,859.909
+2,40 blocks in a path,b 10660,1,197.855,859.917
+2,40 blocks in a path,a 10660,1,171.648,859.917
+2,40 blocks in a path,g 10660,1,213.495,859.917
+2,40 blocks in a ring,b 0,1,15.994,24.727
+2,40 blocks in a ring,a 0,1,27.907,25.677
+2,40 blocks in a ring,g 0,1,15.278,25.677
+2,40 blocks in a ring,b 780,1,226.166,836.913
+2,40 blocks in a ring,a 780,1,187.014,836.913
+2,40 blocks in a ring,g 780,1,171.613,836.913
+2,40 blocks in a ring,b 10660,1,174.719,842.368
+2,40 blocks in a ring,a 10660,1,172.179,842.369
+2,40 blocks in a ring,g 10660,1,171.795,842.369
+2,2 rows and 38 columns,b 0,1,7.383,4.953
+2,2 rows and 38 columns,a 0,1,6.824,5.904
+2,2 rows and 38 columns,g 0,1,6.548,5.904
+2,2 rows and 38 columns,b 780,1,23.694,62.938
+2,2 rows and 38 columns,a 780,1,33.428,62.938
+2,2 rows and 38 columns,g 780,1,24.139,62.938
+2,2 rows and 38 columns,b 10660,1,35.837,71.639
+2,2 rows and 38 columns,a 10660,1,36.534,71.639
+2,2 rows and 38 columns,g 10660,1,39.993,71.639
+2,20 rows and 20 columns,b 0,1,6.148,4.817
+2,20 rows and 20 columns,a 0,1,6.990,5.768
+2,20 rows and 20 columns,g 0,1,9.080,5.768
+2,20 rows and 20 columns,b 780,1,29.732,73.542
+2,20 rows and 20 columns,a 780,1,46.305,77.936
+2,20 rows and 20 columns,g 780,1,33.683,78.071
+2,20 rows and 20 columns,b 10660,1,68.099,85.940
+2,20 rows and 20 columns,a 10660,1,65.554,90.334
+2,20 rows and 20 columns,g 10660,1,63.738,90.469
+2,40 blocks with the same image,b 0,1,9.301,5.897
+2,40 blocks with the same image,a 0,1,8.145,6.848
+2,40 blocks with the same image,g 0,1,9.418,6.848
+2,40 blocks with the same image,b 780,1,10.485,11.556
+2,40 blocks with the same image,a 780,1,10.224,11.556
+2,40 blocks with the same image,g 780,1,9.401,11.556
+2,40 blocks with the same image,b 10660,1,10.853,11.556
+2,40 blocks with the same image,a 10660,1,12.348,11.557
+2,40 blocks with the same image,g 10660,1,10.776,11.557
+2,14 + 13 + 13 planes,b 0,1,11.466,4.740
+2,14 + 13 + 13 planes,a 0,1,9.882,5.690
+2,14 + 13 + 13 planes,g 0,1,7.906,5.690
+2,14 + 13 + 13 planes,b 780,1,32.309,83.985
+2,14 + 13 + 13 planes,a 780,1,39.125,88.909
+2,14 + 13 + 13 planes,g 780,1,43.144,89.011
+2,14 + 13 + 13 planes,b 10660,1,49.030,129.579
+2,14 + 13 + 13 planes,a 10660,1,159.235,555.450
+2,14 + 13 + 13 planes,g 10660,1,175.701,556.299
+2,5 rows and 7 columns five times,b 0,1,5.958,4.931
+2,5 rows and 7 columns five times,a 0,1,9.050,5.881
+2,5 rows and 7 columns five times,g 0,1,6.991,5.881
+2,5 rows and 7 columns five times,b 780,1,30.794,76.967
+2,5 rows and 7 columns five times,a 780,1,33.226,83.273
+2,5 rows and 7 columns five times,g 780,1,34.403,83.245
+2,5 rows and 7 columns five times,b 10660,1,41.818,95.613
+2,5 rows and 7 columns five times,a 10660,1,62.612,101.919
+2,5 rows and 7 columns five times,g 10660,1,50.120,101.891
+2,10 blocks with one bit each,b 0,1,1.708,0.617
+2,10 blocks with one bit each,a 0,1,1.398,0.680
+2,10 blocks with one bit each,g 0,1,1.426,0.680
+2,10 blocks with one bit each,b 45,1,4.488,4.068
+2,10 blocks with one bit each,a 45,1,4.087,4.203
+2,10 blocks with one bit each,g 45,1,3.787,4.191
+2,10 blocks with one bit each,b 165,1,8.985,23.291
+2,10 blocks with one bit each,a 165,1,9.894,23.433
+2,10 blocks with one bit each,g 165,1,10.285,23.419
+2,start and stop,-,0,0.913,0.073
+2,10 blocks in a path,b 0,1,2.006,1.003
+2,10 blocks in a path,a 0,1,1.936,1.065
+2,10 blocks in a path,g 0,1,1.960,1.065
+2,10 blocks in a path,b 45,1,4.265,5.932
+2,10 blocks in a path,a 45,1,5.879,5.932
+2,10 blocks in a path,g 45,1,3.904,5.932
+2,10 blocks in a path,b 165,1,4.552,5.934
+2,10 blocks in a path,a 165,1,4.145,5.934
+2,10 blocks in a path,g 165,1,4.073,5.934
+3,10 blocks in a ring,g 45,1,4.125,5.480
+3,10 blocks in a ring,b 165,1,4.164,5.662
+3,10 blocks in a ring,a 165,1,4.083,5.662
+3,10 blocks in a ring,g 165,1,3.968,5.662
+3,2 rows and 8 columns,b 0,1,1.670,0.811
+3,2 rows and 8 columns,a 0,1,2.002,0.874
+3,2 rows and 8 columns,g 0,1,1.578,0.874
+3,2 rows and 8 columns,b 45,1,3.379,3.905
+3,2 rows and 8 columns,a 45,1,4.317,3.906
+3,2 rows and 8 columns,g 45,1,3.232,3.906
+3,2 rows and 8 columns,b 165,1,3.786,4.124
+3,2 rows and 8 columns,a 165,1,3.947,4.124
+3,2 rows and 8 columns,g 165,1,3.881,4.124
+3,5 rows and 5 columns,b 0,1,1.891,0.788
+3,5 rows and 5 columns,a 0,1,1.704,0.851
+3,5 rows and 5 columns,g 0,1,1.563,0.851
+3,5 rows and 5 columns,b 45,1,4.036,4.147
+3,5 rows and 5 columns,a 45,1,3.920,4.219
+3,5 rows and 5 columns,g 45,1,3.847,4.221
+3,5 rows and 5 columns,b 165,1,5.235,4.347
+3,5 rows and 5 columns,a 165,1,3.968,4.418
+3,5 rows and 5 columns,g 165,1,4.887,4.420
+3,10 blocks with the same image,b 0,1,1.955,1.058
+3,10 blocks with the same image,a 0,1,2.051,1.121
+3,10 blocks with the same image,g 0,1,1.810,1.121
+3,10 blocks with the same image,b 45,1,2.471,2.403
+3,10 blocks with the same image,a 45,1,3.225,2.404
+3,10 blocks with the same image,g 45,1,2.628,2.404
+3,10 blocks with the same image,b 165,1,2.413,2.404
+3,10 blocks with the same image,a 165,1,2.780,2.404
+3,10 blocks with the same image,g 165,1,3.098,2.404
+3,4 + 3 + 3 planes,b 0,1,1.615,0.777
+3,4 + 3 + 3 planes,a 0,1,1.444,0.840
+3,4 + 3 + 3 planes,g 0,1,1.295,0.840
+3,4 + 3 + 3 planes,b 45,1,4.239,4.907
+3,4 + 3 + 3 planes,a 45,1,4.214,5.026
+3,4 + 3 + 3 planes,g 45,1,4.671,5.029
+3,4 + 3 + 3 planes,b 165,1,5.857,7.373
+3,4 + 3 + 3 planes,a 165,1,6.337,12.084
+3,4 + 3 + 3 planes,g 165,1,6.313,12.101
+3,40 blocks in a path,b 0,1,15.676,25.570
+3,40 blocks in a path,a 0,1,14.772,26.520
+3,40 blocks in a path,g 0,1,15.501,26.520
+3,40 blocks in a path,b 780,1,175.808,859.909
+3,40 blocks in a path,a 780,1,198.115,859.909
+3,40 blocks in a path,g 780,1,180.740,859.909
+3,40 blocks in a path,b 10660,1,176.452,859.917
+3,40 blocks in a path,a 10660,1,172.431,859.917
+3,40 blocks in a path,g 10660,1,183.888,859.917
+3,40 blocks in a ring,b 0,1,18.506,24.727
+3,40 blocks in a ring,a 0,1,16.339,25.677
+3,40 blocks in a ring,g 0,1,15.494,25.677
+3,40 blocks in a ring,b 780,1,182.177,836.913
+3,40 blocks in a ring,a 780,1,178.415,836.913
+3,40 blocks in a ring,g 780,1,236.951,836.913
+3,40 blocks in a ring,b 10660,1,195.454,842.368
+3,40 blocks in a ring,a 10660,1,171.596,842.369
+3,40 blocks in a ring,g 10660,1,184.047,842.369
+3,2 rows and 38 columns,b 0,1,6.419,4.953
+3,2 rows and 38 columns,a 0,1,8.506,5.904
+3,2 rows and 38 columns,g 0,1,7.398,5.904
+3,2 rows and 38 columns,b 780,1,35.110,62.938
+3,2 rows and 38 columns,a 780,1,24.663,62.938
+3,2 rows and 38 columns,g 780,1,25.114,62.938
+3,2 rows and 38 columns,b 10660,1,39.060,71.639
+3,2 rows and 38 columns,a 10660,1,31.592,71.639
+3,2 rows and 38 columns,g 10660,1,33.543,71.639
+3,20 rows and 20 columns,b 0,1,7.019,4.817
+3,20 rows and 20 columns,a 0,1,9.504,5.768
+3,20 rows and 20 columns,g 0,1,8.294,5.768
+3,20 rows and 20 columns,b 780,1,30.981,73.542
+3,20 rows and 20 columns,a 780,1,33.376,77.936
+3,20 rows and 20 columns,g 780,1,34.563,78.071
+3,20 rows and 20 columns,b 10660,1,38.176,85.940
+3,20 rows and 20 columns,a 10660,1,41.505,90.334
+3,20 rows and 20 columns,g 10660,1,42.510,90.469
+3,40 blocks with the same image,b 0,1,7.887,5.897
+3,40 blocks with the same image,a 0,1,10.643,6.848
+3,40 blocks with the same image,g 0,1,7.452,6.848
+3,40 blocks with the same image,b 780,1,8.547,11.556
+3,40 blocks with the same image,a 780,1,9.039,11.556
+3,40 blocks with the same image,g 780,1,8.086,11.556
+3,40 blocks with the same image,b 10660,1,11.715,11.556
+3,40 blocks with the same image,a 10660,1,8.776,11.557
+3,40 blocks with the same image,g 10660,1,9.192,11.557
+3,14 + 13 + 13 planes,b 0,1,5.958,4.740
+3,14 + 13 + 13 planes,a 0,1,6.905,5.690
+3,14 + 13 + 13 planes,g 0,1,7.652,5.690
+3,14 + 13 + 13 planes,b 780,1,31.606,83.985
+3,14 + 13 + 13 planes,a 780,1,37.618,88.909
+3,14 + 13 + 13 planes,g 780,1,39.140,89.011
+3,14 + 13 + 13 planes,b 10660,1,47.628,129.579
+3,14 + 13 + 13 planes,a 10660,1,159.280,555.450
+3,14 + 13 + 13 planes,g 10660,1,174.626,556.299
+3,5 rows and 7 columns five times,b 0,1,6.814,4.931
+3,5 rows and 7 columns five times,a 0,1,9.570,5.881
+3,5 rows and 7 columns five times,g 0,1,8.160,5.881
+3,5 rows and 7 columns five times,b 780,1,34.144,76.967
+3,5 rows and 7 columns five times,a 780,1,37.716,83.273
+3,5 rows and 7 columns five times,g 780,1,36.120,83.245
+3,5 rows and 7 columns five times,b 10660,1,41.273,95.613
+3,5 rows and 7 columns five times,a 10660,1,46.324,101.919
+3,5 rows and 7 columns five times,g 10660,1,58.854,101.891
+3,10 blocks with one bit each,b 0,1,1.323,0.617
+3,10 blocks with one bit each,a 0,1,1.635,0.680
+3,10 blocks with one bit each,g 0,1,1.330,0.680
+3,10 blocks with one bit each,b 45,1,4.357,4.068
+3,10 blocks with one bit each,a 45,1,4.721,4.203
+3,10 blocks with one bit each,g 45,1,4.278,4.191
+3,10 blocks with one bit each,b 165,1,8.746,23.291
+3,10 blocks with one bit each,a 165,1,8.756,23.433
+3,10 blocks with one bit each,g 165,1,8.790,23.419
+3,start and stop,-,0,1.172,0.073
+3,10 blocks in a path,b 0,1,1.940,1.003
+3,10 blocks in a path,a 0,1,1.432,1.065
+3,10 blocks in a path,g 0,1,2.052,1.065
+3,10 blocks in a path,b 45,1,4.412,5.932
+3,10 blocks in a path,a 45,1,4.403,5.932
+3,10 blocks in a path,g 45,1,4.387,5.932
+3,10 blocks in a path,b 165,1,4.115,5.934
+3,10 blocks in a path,a 165,1,4.921,5.934
+3,10 blocks in a path,g 165,1,4.150,5.934
+3,10 blocks in a ring,b 0,1,1.523,0.924
+3,10 blocks in a ring,a 0,1,1.773,0.987
+3,10 blocks in a ring,g 0,1,1.516,0.987
+3,10 blocks in a ring,b 45,1,4.675,5.479
+3,10 blocks in a ring,a 45,1,4.898,5.480
+4,2 rows and 8 columns,a 0,1,1.449,0.874
+4,2 rows and 8 columns,g 0,1,1.877,0.874
+4,2 rows and 8 columns,b 45,1,3.284,3.905
+4,2 rows and 8 columns,a 45,1,3.332,3.906
+4,2 rows and 8 columns,g 45,1,3.150,3.906
+4,2 rows and 8 columns,b 165,1,3.648,4.124
+4,2 rows and 8 columns,a 165,1,3.812,4.124
+4,2 rows and 8 columns,g 165,1,3.606,4.124
+4,5 rows and 5 columns,b 0,1,1.445,0.788
+4,5 rows and 5 columns,a 0,1,1.415,0.851
+4,5 rows and 5 columns,g 0,1,1.660,0.851
+4,5 rows and 5 columns,b 45,1,3.597,4.147
+4,5 rows and 5 columns,a 45,1,4.827,4.219
+4,5 rows and 5 columns,g 45,1,3.975,4.221
+4,5 rows and 5 columns,b 165,1,3.818,4.347
+4,5 rows and 5 columns,a 165,1,4.116,4.418
+4,5 rows and 5 columns,g 165,1,5.078,4.420
+4,10 blocks with the same image,b 0,1,2.123,1.058
+4,10 blocks with the same image,a 0,1,2.049,1.121
+4,10 blocks with the same image,g 0,1,2.088,1.121
+4,10 blocks with the same image,b 45,1,2.520,2.403
+4,10 blocks with the same image,a 45,1,2.344,2.404
+4,10 blocks with the same image,g 45,1,3.228,2.404
+4,10 blocks with the same image,b 165,1,3.994,2.404
+4,10 blocks with the same image,a 165,1,2.611,2.404
+4,10 blocks with the same image,g 165,1,2.652,2.404
+4,4 + 3 + 3 planes,b 0,1,1.937,0.777
+4,4 + 3 + 3 planes,a 0,1,1.768,0.840
+4,4 + 3 + 3 planes,g 0,1,2.787,0.840
+4,4 + 3 + 3 planes,b 45,1,3.971,4.907
+4,4 + 3 + 3 planes,a 45,1,5.222,5.026
+4,4 + 3 + 3 planes,g 45,1,4.159,5.029
+4,4 + 3 + 3 planes,b 165,1,4.541,7.373
+4,4 + 3 + 3 planes,a 165,1,8.363,12.084
+4,4 + 3 + 3 planes,g 165,1,6.110,12.101
+4,40 blocks in a path,b 0,1,26.567,25.570
+4,40 blocks in a path,a 0,1,16.219,26.520
+4,40 blocks in a path,g 0,1,16.677,26.520
+4,40 blocks in a path,b 780,1,169.444,859.909
+4,40 blocks in a path,a 780,1,238.795,859.909
+4,40 blocks in a path,g 780,1,172.394,859.909
+4,40 blocks in a path,b 10660,1,175.242,859.917
+4,40 blocks in a path,a 10660,1,248.016,859.917
+4,40 blocks in a path,g 10660,1,185.026,859.917
+4,40 blocks in a ring,b 0,1,15.526,24.727
+4,40 blocks in a ring,a 0,1,18.417,25.677
+4,40 blocks in a ring,g 0,1,18.884,25.677
+4,40 blocks in a ring,b 780,1,175.593,836.913
+4,40 blocks in a ring,a 780,1,196.383,836.913
+4,40 blocks in a ring,g 780,1,201.580,836.913
+4,40 blocks in a ring,b 10660,1,239.234,842.368
+4,40 blocks in a ring,a 10660,1,177.183,842.369
+4,40 blocks in a ring,g 10660,1,177.935,842.369
+4,2 rows and 38 columns,b 0,1,5.550,4.953
+4,2 rows and 38 columns,a 0,1,6.584,5.904
+4,2 rows and 38 columns,g 0,1,6.626,5.904
+4,2 rows and 38 columns,b 780,1,24.257,62.938
+4,2 rows and 38 columns,a 780,1,24.276,62.938
+4,2 rows and 38 columns,g 780,1,31.234,62.938
+4,2 rows and 38 columns,b 10660,1,32.735,71.639
+4,2 rows and 38 columns,a 10660,1,32.478,71.639
+4,2 rows and 38 columns,g 10660,1,31.227,71.639
+4,20 rows and 20 columns,b 0,1,7.235,4.817
+4,20 rows and 20 columns,a 0,1,6.710,5.768
+4,20 rows and 20 columns,g 0,1,9.097,5.768
+4,20 rows and 20 columns,b 780,1,29.998,73.542
+4,20 rows and 20 columns,a 780,1,33.228,77.936
+4,20 rows and 20 columns,g 780,1,34.266,78.071
+4,20 rows and 20 columns,b 10660,1,37.818,85.940
+4,20 rows and 20 columns,a 10660,1,41.317,90.334
+4,20 rows and 20 columns,g 10660,1,41.872,90.469
+4,40 blocks with the same image,b 0,1,7.335,5.897
+4,40 blocks with the same image,a 0,1,10.606,6.848
+4,40 blocks with the same image,g 0,1,7.635,6.848
+4,40 blocks with the same image,b 780,1,8.196,11.556
+4,40 blocks with the same image,a 780,1,8.082,11.556
+4,40 blocks with the same image,g 780,1,8.211,11.556
+4,40 blocks with the same image,b 10660,1,9.909,11.556
+4,40 blocks with the same image,a 10660,1,8.390,11.557
+4,40 blocks with the same image,g 10660,1,8.414,11.557
+4,14 + 13 + 13 planes,b 0,1,5.999,4.740
+4,14 + 13 + 13 planes,a 0,1,6.701,5.690
+4,14 + 13 + 13 planes,g 0,1,7.200,5.690
+4,14 + 13 + 13 planes,b 780,1,29.735,83.985
+4,14 + 13 + 13 planes,a 780,1,38.249,88.909
+4,14 + 13 + 13 planes,g 780,1,41.144,89.011
+4,14 + 13 + 13 planes,b 10660,1,46.412,129.579
+4,14 + 13 + 13 planes,a 10660,1,158.315,555.450
+4,14 + 13 + 13 planes,g 10660,1,224.006,556.299
+4,5 rows and 7 columns five times,b 0,1,8.175,4.931
+4,5 rows and 7 columns five times,a 0,1,7.891,5.881
+4,5 rows and 7 columns five times,g 0,1,7.352,5.881
+4,5 rows and 7 columns five times,b 780,1,44.277,76.967
+4,5 rows and 7 columns five times,a 780,1,47.288,83.273
+4,5 rows and 7 columns five times,g 780,1,35.283,83.245
+4,5 rows and 7 columns five times,b 10660,1,40.420,95.613
+4,5 rows and 7 columns five times,a 10660,1,42.420,101.919
+4,5 rows and 7 columns five times,g 10660,1,41.953,101.891
+4,10 blocks with one bit each,b 0,1,1.470,0.617
+4,10 blocks with one bit each,a 0,1,1.676,0.680
+4,10 blocks with one bit each,g 0,1,1.831,0.680
+4,10 blocks with one bit each,b 45,1,3.923,4.068
+4,10 blocks with one bit each,a 45,1,6.708,4.203
+4,10 blocks with one bit each,g 45,1,4.751,4.191
+4,10 blocks with one bit each,b 165,1,11.906,23.291
+4,10 blocks with one bit each,a 165,1,15.798,23.433
+4,10 blocks with one bit each,g 165,1,10.866,23.419
+4,start and stop,-,0,1.108,0.073
+4,10 blocks in a path,b 0,1,1.776,1.003
+4,10 blocks in a path,a 0,1,1.782,1.065
+4,10 blocks in a path,g 0,1,2.003,1.065
+4,10 blocks in a path,b 45,1,4.901,5.932
+4,10 blocks in a path,a 45,1,5.189,5.932
+4,10 blocks in a path,g 45,1,5.056,5.932
+4,10 blocks in a path,b 165,1,4.650,5.934
+4,10 blocks in a path,a 165,1,4.730,5.934
+4,10 blocks in a path,g 165,1,5.623,5.934
+4,10 blocks in a ring,b 0,1,1.936,0.924
+4,10 blocks in a ring,a 0,1,1.714,0.987
+4,10 blocks in a ring,g 0,1,1.973,0.987
+4,10 blocks in a ring,b 45,1,7.712,5.479
+4,10 blocks in a ring,a 45,1,5.688,5.480
+4,10 blocks in a ring,g 45,1,5.177,5.480
+4,10 blocks in a ring,b 165,1,5.411,5.662
+4,10 blocks in a ring,a 165,1,4.769,5.662
+4,10 blocks in a ring,g 165,1,4.930,5.662
+4,2 rows and 8 columns,b 0,1,1.655,0.811
+5,2 rows and 8 columns,b 165,1,4.389,4.124
+5,2 rows and 8 columns,a 165,1,4.977,4.124
+5,2 rows and 8 columns,g 165,1,4.497,4.124
+5,5 rows and 5 columns,b 0,1,1.908,0.788
+5,5 rows and 5 columns,a 0,1,2.337,0.851
+5,5 rows and 5 columns,g 0,1,2.248,0.851
+5,5 rows and 5 columns,b 45,1,4.906,4.147
+5,5 rows and 5 columns,a 45,1,4.369,4.219
+5,5 rows and 5 columns,g 45,1,3.676,4.221
+5,5 rows and 5 columns,b 165,1,5.061,4.347
+5,5 rows and 5 columns,a 165,1,5.000,4.418
+5,5 rows and 5 columns,g 165,1,3.895,4.420
+5,10 blocks with the same image,b 0,1,1.581,1.058
+5,10 blocks with the same image,a 0,1,1.654,1.121
+5,10 blocks with the same image,g 0,1,1.632,1.121
+5,10 blocks with the same image,b 45,1,2.546,2.403
+5,10 blocks with the same image,a 45,1,2.509,2.404
+5,10 blocks with the same image,g 45,1,2.447,2.404
+5,10 blocks with the same image,b 165,1,2.693,2.404
+5,10 blocks with the same image,a 165,1,2.675,2.404
+5,10 blocks with the same image,g 165,1,2.300,2.404
+5,4 + 3 + 3 planes,b 0,1,2.031,0.777
+5,4 + 3 + 3 planes,a 0,1,1.704,0.840
+5,4 + 3 + 3 planes,g 0,1,1.821,0.840
+5,4 + 3 + 3 planes,b 45,1,4.078,4.907
+5,4 + 3 + 3 planes,a 45,1,4.151,5.026
+5,4 + 3 + 3 planes,g 45,1,4.147,5.029
+5,4 + 3 + 3 planes,b 165,1,4.772,7.373
+5,4 + 3 + 3 planes,a 165,1,6.543,12.084
+5,4 + 3 + 3 planes,g 165,1,6.175,12.101
+5,40 blocks in a path,b 0,1,15.976,25.570
+5,40 blocks in a path,a 0,1,14.977,26.520
+5,40 blocks in a path,g 0,1,15.671,26.520
+5,40 blocks in a path,b 780,1,170.203,859.909
+5,40 blocks in a path,a 780,1,173.889,859.909
+5,40 blocks in a path,g 780,1,213.283,859.909
+5,40 blocks in a path,b 10660,1,174.700,859.917
+5,40 blocks in a path,a 10660,1,172.453,859.917
+5,40 blocks in a path,g 10660,1,307.365,859.917
+5,40 blocks in a ring,b 0,1,18.786,24.727
+5,40 blocks in a ring,a 0,1,15.869,25.677
+5,40 blocks in a ring,g 0,1,14.040,25.677
+5,40 blocks in a ring,b 780,1,232.183,836.913
+5,40 blocks in a ring,a 780,1,176.337,836.913
+5,40 blocks in a ring,g 780,1,180.074,836.913
+5,40 blocks in a ring,b 10660,1,191.407,842.368
+5,40 blocks in a ring,a 10660,1,187.451,842.369
+5,40 blocks in a ring,g 10660,1,187.433,842.369
+5,2 rows and 38 columns,b 0,1,6.915,4.953
+5,2 rows and 38 columns,a 0,1,7.040,5.904
+5,2 rows and 38 columns,g 0,1,8.076,5.904
+5,2 rows and 38 columns,b 780,1,25.030,62.938
+5,2 rows and 38 columns,a 780,1,39.678,62.938
+5,2 rows and 38 columns,g 780,1,35.180,62.938
+5,2 rows and 38 columns,b 10660,1,36.012,71.639
+5,2 rows and 38 columns,a 10660,1,33.013,71.639
+5,2 rows and 38 columns,g 10660,1,34.128,71.639
+5,20 rows and 20 columns,b 0,1,6.428,4.817
+5,20 rows and 20 columns,a 0,1,8.073,5.768
+5,20 rows and 20 columns,g 0,1,8.977,5.768
+5,20 rows and 20 columns,b 780,1,33.526,73.542
+5,20 rows and 20 columns,a 780,1,35.528,77.936
+5,20 rows and 20 columns,g 780,1,38.457,78.071
+5,20 rows and 20 columns,b 10660,1,39.814,85.940
+5,20 rows and 20 columns,a 10660,1,45.631,90.334
+5,20 rows and 20 columns,g 10660,1,47.995,90.469
+5,40 blocks with the same image,b 0,1,7.048,5.897
+5,40 blocks with the same image,a 0,1,12.213,6.848
+5,40 blocks with the same image,g 0,1,10.315,6.848
+5,40 blocks with the same image,b 780,1,9.308,11.556
+5,40 blocks with the same image,a 780,1,8.124,11.556
+5,40 blocks with the same image,g 780,1,8.818,11.556
+5,40 blocks with the same image,b 10660,1,8.224,11.556
+5,40 blocks with the same image,a 10660,1,9.092,11.557
+5,40 blocks with the same image,g 10660,1,7.880,11.557
+5,14 + 13 + 13 planes,b 0,1,6.141,4.740
+5,14 + 13 + 13 planes,a 0,1,7.469,5.690
+5,14 + 13 + 13 planes,g 0,1,7.019,5.690
+5,14 + 13 + 13 planes,b 780,1,38.304,83.985
+5,14 + 13 + 13 planes,a 780,1,39.835,88.909
+5,14 + 13 + 13 planes,g 780,1,39.978,89.011
+5,14 + 13 + 13 planes,b 10660,1,44.290,129.579
+5,14 + 13 + 13 planes,a 10660,1,154.031,555.450
+5,14 + 13 + 13 planes,g 10660,1,172.640,556.299
+5,5 rows and 7 columns five times,b 0,1,6.962,4.931
+5,5 rows and 7 columns five times,a 0,1,7.048,5.881
+5,5 rows and 7 columns five times,g 0,1,6.836,5.881
+5,5 rows and 7 columns five times,b 780,1,33.856,76.967
+5,5 rows and 7 columns five times,a 780,1,34.555,83.273
+5,5 rows and 7 columns five times,g 780,1,34.437,83.245
+5,5 rows and 7 columns five times,b 10660,1,43.748,95.613
+5,5 rows and 7 columns five times,a 10660,1,67.005,101.919
+5,5 rows and 7 columns five times,g 10660,1,44.409,101.891
+5,10 blocks with one bit each,b 0,1,1.487,0.617
+5,10 blocks with one bit each,a 0,1,1.748,0.680
+5,10 blocks with one bit each,g 0,1,1.393,0.680
+5,10 blocks with one bit each,b 45,1,4.823,4.068
+5,10 blocks with one bit each,a 45,1,4.834,4.203
+5,10 blocks with one bit each,g 45,1,3.922,4.191
+5,10 blocks with one bit each,b 165,1,8.576,23.291
+5,10 blocks with one bit each,a 165,1,9.093,23.433
+5,10 blocks with one bit each,g 165,1,12.605,23.419
+5,start and stop,-,0,2.241,0.073
+5,10 blocks in a path,b 0,1,1.940,1.003
+5,10 blocks in a path,a 0,1,1.958,1.065
+5,10 blocks in a path,g 0,1,1.789,1.065
+5,10 blocks in a path,b 45,1,5.224,5.932
+5,10 blocks in a path,a 45,1,5.064,5.932
+5,10 blocks in a path,g 45,1,4.392,5.932
+5,10 blocks in a path,b 165,1,4.434,5.934
+5,10 blocks in a path,a 165,1,5.869,5.934
+5,10 blocks in a path,g 165,1,5.335,5.934
+5,10 blocks in a ring,b 0,1,1.691,0.924
+5,10 blocks in a ring,a 0,1,1.656,0.987
+5,10 blocks in a ring,g 0,1,1.910,0.987
+5,10 blocks in a ring,b 45,1,5.911,5.479
+5,10 blocks in a ring,a 45,1,4.522,5.480
+5,10 blocks in a ring,g 45,1,3.993,5.480
+5,10 blocks in a ring,b 165,1,5.506,5.662
+5,10 blocks in a ring,a 165,1,4.269,5.662
+5,10 blocks in a ring,g 165,1,5.048,5.662
+5,2 rows and 8 columns,b 0,1,2.264,0.811
+5,2 rows and 8 columns,a 0,1,1.729,0.874
+5,2 rows and 8 columns,g 0,1,2.156,0.874
+5,2 rows and 8 columns,b 45,1,4.040,3.905
+5,2 rows and 8 columns,a 45,1,4.551,3.906
+5,2 rows and 8 columns,g 45,1,4.308,3.906
+6,5 rows and 5 columns,g 0,1,1.593,0.851
+6,5 rows and 5 columns,b 45,1,3.377,4.147
+6,5 rows and 5 columns,a 45,1,4.113,4.219
+6,5 rows and 5 columns,g 45,1,4.750,4.221
+6,5 rows and 5 columns,b 165,1,5.383,4.347
+6,5 rows and 5 columns,a 165,1,5.666,4.418
+6,5 rows and 5 columns,g 165,1,5.383,4.420
+6,10 blocks with the same image,b 0,1,1.816,1.058
+6,10 blocks with the same image,a 0,1,2.192,1.121
+6,10 blocks with the same image,g 0,1,2.137,1.121
+6,10 blocks with the same image,b 45,1,3.105,2.403
+6,10 blocks with the same image,a 45,1,3.090,2.404
+6,10 blocks with the same image,g 45,1,3.050,2.404
+6,10 blocks with the same image,b 165,1,2.903,2.404
+6,10 blocks with the same image,a 165,1,2.649,2.404
+6,10 blocks with the same image,g 165,1,3.126,2.404
+6,4 + 3 + 3 planes,b 0,1,2.110,0.777
+6,4 + 3 + 3 planes,a 0,1,2.036,0.840
+6,4 + 3 + 3 planes,g 0,1,2.106,0.840
+6,4 + 3 + 3 planes,b 45,1,4.407,4.907
+6,4 + 3 + 3 planes,a 45,1,4.352,5.026
+6,4 + 3 + 3 planes,g 45,1,4.891,5.029
+6,4 + 3 + 3 planes,b 165,1,4.512,7.373
+6,4 + 3 + 3 planes,a 165,1,7.071,12.084
+6,4 + 3 + 3 planes,g 165,1,8.348,12.101
+6,40 blocks in a path,b 0,1,15.984,25.570
+6,40 blocks in a path,a 0,1,18.749,26.520
+6,40 blocks in a path,g 0,1,15.468,26.520
+6,40 blocks in a path,b 780,1,182.224,859.909
+6,40 blocks in a path,a 780,1,224.123,859.909
+6,40 blocks in a path,g 780,1,168.992,859.909
+6,40 blocks in a path,b 10660,1,215.561,859.917
+6,40 blocks in a path,a 10660,1,173.986,859.917
+6,40 blocks in a path,g 10660,1,173.794,859.917
+6,40 blocks in a ring,b 0,1,14.275,24.727
+6,40 blocks in a ring,a 0,1,15.270,25.677
+6,40 blocks in a ring,g 0,1,15.144,25.677
+6,40 blocks in a ring,b 780,1,188.753,836.913
+6,40 blocks in a ring,a 780,1,261.907,836.913
+6,40 blocks in a ring,g 780,1,265.443,836.913
+6,40 blocks in a ring,b 10660,1,239.156,842.368
+6,40 blocks in a ring,a 10660,1,185.721,842.369
+6,40 blocks in a ring,g 10660,1,185.900,842.369
+6,2 rows and 38 columns,b 0,1,6.767,4.953
+6,2 rows and 38 columns,a 0,1,7.895,5.904
+6,2 rows and 38 columns,g 0,1,9.067,5.904
+6,2 rows and 38 columns,b 780,1,40.173,62.938
+6,2 rows and 38 columns,a 780,1,26.879,62.938
+6,2 rows and 38 columns,g 780,1,29.919,62.938
+6,2 rows and 38 columns,b 10660,1,50.045,71.639
+6,2 rows and 38 columns,a 10660,1,33.033,71.639
+6,2 rows and 38 columns,g 10660,1,45.965,71.639
+6,20 rows and 20 columns,b 0,1,6.556,4.817
+6,20 rows and 20 columns,a 0,1,7.184,5.768
+6,20 rows and 20 columns,g 0,1,8.391,5.768
+6,20 rows and 20 columns,b 780,1,32.367,73.542
+6,20 rows and 20 columns,a 780,1,35.950,77.936
+6,20 rows and 20 columns,g 780,1,35.340,78.071
+6,20 rows and 20 columns,b 10660,1,40.959,85.940
+6,20 rows and 20 columns,a 10660,1,46.853,90.334
+6,20 rows and 20 columns,g 10660,1,67.096,90.469
+6,40 blocks with the same image,b 0,1,7.139,5.897
+6,40 blocks with the same image,a 0,1,13.785,6.848
+6,40 blocks with the same image,g 0,1,7.417,6.848
+6,40 blocks with the same image,b 780,1,12.936,11.556
+6,40 blocks with the same image,a 780,1,9.980,11.556
+6,40 blocks with the same image,g 780,1,16.049,11.556
+6,40 blocks with the same image,b 10660,1,14.272,11.556
+6,40 blocks with the same image,a 10660,1,9.301,11.557
+6,40 blocks with the same image,g 10660,1,12.274,11.557
+6,14 + 13 + 13 planes,b 0,1,11.928,4.740
+6,14 + 13 + 13 planes,a 0,1,9.835,5.690
+6,14 + 13 + 13 planes,g 0,1,8.803,5.690
+6,14 + 13 + 13 planes,b 780,1,33.284,83.985
+6,14 + 13 + 13 planes,a 780,1,59.279,88.909
+6,14 + 13 + 13 planes,g 780,1,44.264,89.011
+6,14 + 13 + 13 planes,b 10660,1,59.893,129.579
+6,14 + 13 + 13 planes,a 10660,1,171.270,555.450
+6,14 + 13 + 13 planes,g 10660,1,311.347,556.299
+6,5 rows and 7 columns five times,b 0,1,10.367,4.931
+6,5 rows and 7 columns five times,a 0,1,14.191,5.881
+6,5 rows and 7 columns five times,g 0,1,7.327,5.881
+6,5 rows and 7 columns five times,b 780,1,38.952,76.967
+6,5 rows and 7 columns five times,a 780,1,33.123,83.273
+6,5 rows and 7 columns five times,g 780,1,41.321,83.245
+6,5 rows and 7 columns five times,b 10660,1,43.056,95.613
+6,5 rows and 7 columns five times,a 10660,1,45.082,101.919
+6,5 rows and 7 columns five times,g 10660,1,44.235,101.891
+6,10 blocks with one bit each,b 0,1,2.057,0.617
+6,10 blocks with one bit each,a 0,1,1.319,0.680
+6,10 blocks with one bit each,g 0,1,2.728,0.680
+6,10 blocks with one bit each,b 45,1,3.983,4.068
+6,10 blocks with one bit each,a 45,1,4.878,4.203
+6,10 blocks with one bit each,g 45,1,8.551,4.191
+6,10 blocks with one bit each,b 165,1,10.963,23.291
+6,10 blocks with one bit each,a 165,1,8.747,23.433
+6,10 blocks with one bit each,g 165,1,10.948,23.419
+6,start and stop,-,0,1.095,0.073
+6,10 blocks in a path,b 0,1,1.919,1.003
+6,10 blocks in a path,a 0,1,1.637,1.065
+6,10 blocks in a path,g 0,1,1.975,1.065
+6,10 blocks in a path,b 45,1,4.437,5.932
+6,10 blocks in a path,a 45,1,5.247,5.932
+6,10 blocks in a path,g 45,1,4.626,5.932
+6,10 blocks in a path,b 165,1,4.294,5.934
+6,10 blocks in a path,a 165,1,4.084,5.934
+6,10 blocks in a path,g 165,1,4.476,5.934
+6,10 blocks in a ring,b 0,1,1.684,0.924
+6,10 blocks in a ring,a 0,1,1.793,0.987
+6,10 blocks in a ring,g 0,1,2.180,0.987
+6,10 blocks in a ring,b 45,1,4.351,5.479
+6,10 blocks in a ring,a 45,1,4.377,5.480
+6,10 blocks in a ring,g 45,1,4.467,5.480
+6,10 blocks in a ring,b 165,1,5.400,5.662
+6,10 blocks in a ring,a 165,1,5.997,5.662
+6,10 blocks in a ring,g 165,1,5.038,5.662
+6,2 rows and 8 columns,b 0,1,1.709,0.811
+6,2 rows and 8 columns,a 0,1,1.737,0.874
+6,2 rows and 8 columns,g 0,1,2.060,0.874
+6,2 rows and 8 columns,b 45,1,4.023,3.905
+6,2 rows and 8 columns,a 45,1,3.594,3.906
+6,2 rows and 8 columns,g 45,1,4.221,3.906
+6,2 rows and 8 columns,b 165,1,4.334,4.124
+6,2 rows and 8 columns,a 165,1,3.831,4.124
+6,2 rows and 8 columns,g 165,1,4.356,4.124
+6,5 rows and 5 columns,b 0,1,2.179,0.788
+6,5 rows and 5 columns,a 0,1,1.567,0.851
+7,5 rows and 5 columns,a 165,1,6.104,4.418
+7,5 rows and 5 columns,g 165,1,4.196,4.420
+7,10 blocks with the same image,b 0,1,2.172,1.058
+7,10 blocks with the same image,a 0,1,1.930,1.121
+7,10 blocks with the same image,g 0,1,1.657,1.121
+7,10 blocks with the same image,b 45,1,2.955,2.403
+7,10 blocks with the same image,a 45,1,3.059,2.404
+7,10 blocks with the same image,g 45,1,2.709,2.404
+7,10 blocks with the same image,b 165,1,3.023,2.404
+7,10 blocks with the same image,a 165,1,3.114,2.404
+7,10 blocks with the same image,g 165,1,3.265,2.404
+7,4 + 3 + 3 planes,b 0,1,1.862,0.777
+7,4 + 3 + 3 planes,a 0,1,1.730,0.840
+7,4 + 3 + 3 planes,g 0,1,1.879,0.840
+7,4 + 3 + 3 planes,b 45,1,5.854,4.907
+7,4 + 3 + 3 planes,a 45,1,4.971,5.026
+7,4 + 3 + 3 planes,g 45,1,4.252,5.029
+7,4 + 3 + 3 planes,b 165,1,4.612,7.373
+7,4 + 3 + 3 planes,a 165,1,6.399,12.084
+7,4 + 3 + 3 planes,g 165,1,6.693,12.101
+7,40 blocks in a path,b 0,1,14.182,25.570
+7,40 blocks in a path,a 0,1,15.960,26.520
+7,40 blocks in a path,g 0,1,27.375,26.520
+7,40 blocks in a path,b 780,1,327.764,859.909
+7,40 blocks in a path,a 780,1,178.945,859.909
+7,40 blocks in a path,g 780,1,214.090,859.909
+7,40 blocks in a path,b 10660,1,218.903,859.917
+7,40 blocks in a path,a 10660,1,185.647,859.917
+7,40 blocks in a path,g 10660,1,177.789,859.917
+7,40 blocks in a ring,b 0,1,14.718,24.727
+7,40 blocks in a ring,a 0,1,17.739,25.677
+7,40 blocks in a ring,g 0,1,17.860,25.677
+7,40 blocks in a ring,b 780,1,179.617,836.913
+7,40 blocks in a ring,a 780,1,176.912,836.913
+7,40 blocks in a ring,g 780,1,220.007,836.913
+7,40 blocks in a ring,b 10660,1,263.369,842.368
+7,40 blocks in a ring,a 10660,1,180.599,842.369
+7,40 blocks in a ring,g 10660,1,179.045,842.369
+7,2 rows and 38 columns,b 0,1,5.816,4.953
+7,2 rows and 38 columns,a 0,1,6.959,5.904
+7,2 rows and 38 columns,g 0,1,6.962,5.904
+7,2 rows and 38 columns,b 780,1,25.122,62.938
+7,2 rows and 38 columns,a 780,1,27.451,62.938
+7,2 rows and 38 columns,g 780,1,36.033,62.938
+7,2 rows and 38 columns,b 10660,1,32.438,71.639
+7,2 rows and 38 columns,a 10660,1,40.624,71.639
+7,2 rows and 38 columns,g 10660,1,33.953,71.639
+7,20 rows and 20 columns,b 0,1,8.024,4.817
+7,20 rows and 20 columns,a 0,1,11.884,5.768
+7,20 rows and 20 columns,g 0,1,6.955,5.768
+7,20 rows and 20 columns,b 780,1,33.111,73.542
+7,20 rows and 20 columns,a 780,1,48.374,77.936
+7,20 rows and 20 columns,g 780,1,36.962,78.071
+7,20 rows and 20 columns,b 10660,1,48.385,85.940
+7,20 rows and 20 columns,a 10660,1,59.818,90.334
+7,20 rows and 20 columns,g 10660,1,44.300,90.469
+7,40 blocks with the same image,b 0,1,6.978,5.897
+7,40 blocks with the same image,a 0,1,11.252,6.848
+7,40 blocks with the same image,g 0,1,8.248,6.848
+7,40 blocks with the same image,b 780,1,12.619,11.556
+7,40 blocks with the same image,a 780,1,9.779,11.556
+7,40 blocks with the same image,g 780,1,10.033,11.556
+7,40 blocks with the same image,b 10660,1,8.250,11.556
+7,40 blocks with the same image,a 10660,1,14.916,11.557
+7,40 blocks with the same image,g 10660,1,9.003,11.557
+7,14 + 13 + 13 planes,b 0,1,7.781,4.740
+7,14 + 13 + 13 planes,a 0,1,8.340,5.690
+7,14 + 13 + 13 planes,g 0,1,10.555,5.690
+7,14 + 13 + 13 planes,b 780,1,37.617,83.985
+7,14 + 13 + 13 planes,a 780,1,63.073,88.909
+7,14 + 13 + 13 planes,g 780,1,43.298,89.011
+7,14 + 13 + 13 planes,b 10660,1,49.931,129.579
+7,14 + 13 + 13 planes,a 10660,1,219.809,555.450
+7,14 + 13 + 13 planes,g 10660,1,220.597,556.299
+7,5 rows and 7 columns five times,b 0,1,8.707,4.931
+7,5 rows and 7 columns five times,a 0,1,8.308,5.881
+7,5 rows and 7 columns five times,g 0,1,9.137,5.881
+7,5 rows and 7 columns five times,b 780,1,55.967,76.967
+7,5 rows and 7 columns five times,a 780,1,37.452,83.273
+7,5 rows and 7 columns five times,g 780,1,46.328,83.245
+7,5 rows and 7 columns five times,b 10660,1,42.957,95.613
+7,5 rows and 7 columns five times,a 10660,1,59.814,101.919
+7,5 rows and 7 columns five times,g 10660,1,80.847,101.891
+7,10 blocks with one bit each,b 0,1,1.780,0.617
+7,10 blocks with one bit each,a 0,1,1.802,0.680
+7,10 blocks with one bit each,g 0,1,1.467,0.680
+7,10 blocks with one bit each,b 45,1,3.833,4.068
+7,10 blocks with one bit each,a 45,1,5.028,4.203
+7,10 blocks with one bit each,g 45,1,4.435,4.191
+7,10 blocks with one bit each,b 165,1,11.195,23.291
+7,10 blocks with one bit each,a 165,1,10.753,23.433
+7,10 blocks with one bit each,g 165,1,15.977,23.419
+7,start and stop,-,0,1.076,0.073
+7,10 blocks in a path,b 0,1,2.055,1.003
+7,10 blocks in a path,a 0,1,2.021,1.065
+7,10 blocks in a path,g 0,1,2.168,1.065
+7,10 blocks in a path,b 45,1,5.030,5.932
+7,10 blocks in a path,a 45,1,5.217,5.932
+7,10 blocks in a path,g 45,1,4.851,5.932
+7,10 blocks in a path,b 165,1,5.062,5.934
+7,10 blocks in a path,a 165,1,5.382,5.934
+7,10 blocks in a path,g 165,1,5.595,5.934
+7,10 blocks in a ring,b 0,1,1.529,0.924
+7,10 blocks in a ring,a 0,1,1.881,0.987
+7,10 blocks in a ring,g 0,1,2.012,0.987
+7,10 blocks in a ring,b 45,1,5.023,5.479
+7,10 blocks in a ring,a 45,1,4.507,5.480
+7,10 blocks in a ring,g 45,1,5.964,5.480
+7,10 blocks in a ring,b 165,1,4.869,5.662
+7,10 blocks in a ring,a 165,1,4.652,5.662
+7,10 blocks in a ring,g 165,1,5.330,5.662
+7,2 rows and 8 columns,b 0,1,2.194,0.811
+7,2 rows and 8 columns,a 0,1,2.421,0.874
+7,2 rows and 8 columns,g 0,1,1.688,0.874
+7,2 rows and 8 columns,b 45,1,4.648,3.905
+7,2 rows and 8 columns,a 45,1,4.708,3.906
+7,2 rows and 8 columns,g 45,1,4.054,3.906
+7,2 rows and 8 columns,b 165,1,6.128,4.124
+7,2 rows and 8 columns,a 165,1,4.281,4.124
+7,2 rows and 8 columns,g 165,1,4.911,4.124
+7,5 rows and 5 columns,b 0,1,1.920,0.788
+7,5 rows and 5 columns,a 0,1,1.774,0.851
+7,5 rows and 5 columns,g 0,1,2.099,0.851
+7,5 rows and 5 columns,b 45,1,5.051,4.147
+7,5 rows and 5 columns,a 45,1,4.619,4.219
+7,5 rows and 5 columns,g 45,1,4.150,4.221
+7,5 rows and 5 columns,b 165,1,4.661,4.347

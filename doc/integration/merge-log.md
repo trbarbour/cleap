@@ -2238,6 +2238,81 @@ Reading it:
 - **The line for Agda's test machines held.** The integrator gave each Agda thread its turn, in the order of asking, with two runs at once and three while a Lean landing was in test. The line was empty by 23:45 UTC.
 - **Three changes to what every user of the Lean version gets landed alone:** the repair of `#logic_neg_find` (#1205), the warning for missing brackets (#1234) and the lemma for large requested values (#1255).
 
+### 3.26 The rounds of PRs 1258 and 1259, by shared landings (28 December), from the API
+
+`scripts/merge-log.py`, for the changes that landed from #1256 to #1311, in landing order. 46 changes landed between 01:14 and 10:34 UTC on 28 December, all by `scripts/batch_pilot.py`: 35 in the 10 groups below, and 11 alone, which are #1256, #1257, the plans #1258 and #1259, Tim's approval #1260, #1261, #1262, #1281, #1300, #1306 and #1311. The list was compared with the first-parent history of `main`: no landing is missing. The script's table of 26 columns isn't copied here.
+
+| | 3.25 | now |
+|---|---:|---:|
+| changes | 46 | 46 |
+| landings an hour | 8 | 5 (6 from 03:35 UTC, when the round began) |
+| first ready to landing, median, min | 38.5 | 40 |
+| the same, longest, min | 72 | 123 |
+| landed within 45 min of the first readiness | 28 of 46 | 25 of 46 |
+| ready changes in the queue, at most | 13 | 12 |
+| runner minutes on the change's own last run, median | 29.5 | 38.5 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #1263, #1264 | 28 Dec 04:37 | 22 | 39 | -3 | 1 | 22, 52 | 7 |
+| #1265, #1266 | 28 Dec 05:00 | 25 | 33 | 4 | 1 | 25, 44 | 4 |
+| #1272, #1274, #1275, #1273 | 28 Dec 05:27 | 14 | 36 | -1 | 1 | 14, 58 | 5 |
+| #1269, #1270, #1278 | 28 Dec 05:42 | 24 | 45 | 1 | 1 | 24, 70 | 12 |
+| #1277, #1279, #1276, #1267, #1286 | 28 Dec 06:06 | 20 | 35 | 8 | 1 | 20, 60 | 14 |
+| #1284, #1291, #1290, #1294 | 28 Dec 06:55 | 15 | 35 | -1 | 1 | 15, 53 | 22 |
+| #1282, #1285, #1288, #1287, #1292, #1293, #1296 | 28 Dec 07:11 | 28 | 91 | 5 | 1 | 28, 158 | 23 |
+| #1295, #1299 | 28 Dec 07:40 | 32 | 30 | 12 | 1 | 32, 41 | 36 |
+| #1297, #1303, #1305 | 28 Dec 08:13 | 25 | 47 | 1 | 1 | 25, 71 | 17 |
+| #1301, #1308, #1309 | 28 Dec 09:26 | 16 | 17 | 10 | 1 | 16, 30 | 93 |
+
+Reading it:
+
+- **The median wait stayed about the same, but the longest waits grew.** Most of the wait is still for the front of the queue (a median of 28.5 minutes).
+- **The longest wait, 123 minutes, was a chain.** #1299, #1300 and #1301 each contain the one before, so they share files and can't be in one group. Each waited for its predecessor, and Agda landings came in between. A chain like this costs one landing for each link.
+- **One test was repeated for a reason outside the change.** The first landing test of #1301 stopped when a self-test job took over 4 minutes to download the build store of 889 MB. The author's thread ran the failed job again, and it passed.
+- **Some landings came minutes after their last check.** The pilot's process stops when the integrator's session is idle, and goes on from its journal at the next turn. #1300 landed 17 minutes after its checks were green. The 93 seconds for each further member in the last group come from this too, not from its members. The limit that ends shared landings is 180, so the process should run when a test ends.
+- **Every group was green at its first run.** The 10 groups took 221 minutes of the queue, against about 637 one after the other by the pilot's estimate.
+- **The Agda studies run in seven jobs since #1262.** In the last landings the slowest job took 20 to 23 minutes, and its limit is 30. Which job is the slowest changes from run to run.
+
+### 3.27 The round of PRs 1314 and 1315, by shared landings (28 December), from the API
+
+`scripts/merge-log.py`, for the changes that landed from #1312 to #1367, in landing order. 47 changes landed between 10:38 and 20:35 UTC on 28 December, all by `scripts/batch_pilot.py`: 38 in the 10 groups below, and 9 alone, which are #1312, #1313, the plans #1314 and #1315, #1316, #1318, #1319, #1350 and #1367. The list was compared with the first-parent history of `main`: no landing is missing. The last change of the round, #1369, isn't in it. The script's table of 26 columns isn't copied here.
+
+| | 3.26 | now |
+|---|---:|---:|
+| changes | 46 | 47 |
+| landings an hour | 5 (6 from 03:35 UTC, when the round began) | 5 (8 from 14:51 UTC, when the round began) |
+| first ready to landing, median, min | 40 | 47 |
+| the same, longest, min | 123 | 233 |
+| landed within 45 min of the first readiness | 25 of 46 | 20 of 47 |
+| ready changes in the queue, at most | 12 | 16 |
+| runner minutes on the change's own last run, median | 38.5 | 33 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #1317, #1320 | 28 Dec 15:43 | 26 | 37 | 2 | 1 | 26, 49 | 22 |
+| #1323, #1324, #1325, #1329 | 28 Dec 16:09 | 19 | 30 | 8 | 1 | 19, 52 | 15 |
+| #1322, #1321, #1328 | 28 Dec 16:29 | 32 | 46 | 10 | 1 | 32, 74 | 36 |
+| #1330, #1327, #1331, #1332, #1339, #1337, #1342, #1340 | 28 Dec 17:02 | 16 | 58 | 1 | 1 | 16, 102 | 19 |
+| #1336, #1335, #1333, #1344 | 28 Dec 17:19 | 26 | 67 | -0 | 1 | 26, 107 | 28 |
+| #1343, #1345, #1349 | 28 Dec 17:45 | 14 | 27 | -1 | 1 | 14, 41 | 21 |
+| #1346, #1347, #1353, #1352 | 28 Dec 18:01 | 26 | 70 | 1 | 1 | 26, 108 | 6 |
+| #1354, #1357, #1341 | 28 Dec 18:53 | 17 | 24 | 6 | 1 | 17, 35 | 18 |
+| #1356, #1358, #1360, #1362, #1361 | 28 Dec 19:10 | 28 | 73 | 2 | 1 | 28, 126 | 6 |
+| #1363, #1365 | 28 Dec 19:39 | 39 | 38 | 15 | 1 | 39, 50 | 858 |
+
+Reading it:
+
+- **More changes arrived at a time, so each waited a little longer.** At 17:01 UTC 16 changes were ready, against 12 at most in the round before. The median wait for the front of the queue was 32 minutes.
+- **The longest wait, 233 minutes, had nothing to do with the queue.** #1313 was green at about 11:18 UTC, but the integrator's machine slept until 14:41, and with it the pilot's process.
+- **A second sleep ended the shared landings.** The last group was green at 20:04 UTC and landed at 20:19, because the process had stopped again. The rule that stops them at 180 seconds for each further member counts that wait: 858 seconds. It isn't the cost of the group, but the rule says what it says: until Tim decides, changes land one at a time.
+- **Every group was green at its first run.** The 10 groups took 243 minutes of the queue, against about 744 one after the other by the pilot's estimate.
+- **One Agda study job came close to its limit.** In the group of #1322 `studies6` took 1,700 of its 1,800 seconds, on a machine slower than any recorded before (`doc/trace/CAF6.md`). The studies run in eight jobs since #1350.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in

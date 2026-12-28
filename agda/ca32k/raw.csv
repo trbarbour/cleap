@@ -1,0 +1,820 @@
+round,history,way,histories,elapsed ms,allocated MB
+1,32 slots: each opened for itself,"map, replies only",1,15.981,85.574
+1,32 slots: each opened for itself,"list (CA31S), replies only",1,16.423,88.459
+1,32 slots: each opened for itself,"map, replies and charge",1,16.555,95.699
+1,32 slots: each opened for itself,"list (CA31S), replies and charge",1,16.089,98.583
+1,32 slots: cold forks,"map, replies only",1,16.687,83.983
+1,32 slots: cold forks,"list (CA31S), replies only",1,22.670,86.962
+1,32 slots: cold forks,"map, replies and charge",1,15.501,91.701
+1,32 slots: cold forks,"list (CA31S), replies and charge",1,16.427,94.681
+1,32 slots: hot forks,"map, replies only",1,14.451,84.027
+1,32 slots: hot forks,"list (CA31S), replies only",1,13.978,87.009
+1,32 slots: hot forks,"map, replies and charge",1,13.551,91.752
+1,32 slots: hot forks,"list (CA31S), replies and charge",1,16.289,94.734
+1,32 slots: hot forks that each clear all for themselves,"map, replies only",1,16.321,86.617
+1,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,16.982,89.541
+1,32 slots: hot forks that each clear all for themselves,"map, replies and charge",1,18.154,97.030
+1,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,17.566,99.954
+1,"32 slots: hot, 2,048 times a fork and its release","map, replies only",1,15.324,111.391
+1,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,13.970,103.349
+1,"32 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,17.385,129.926
+1,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,14.001,121.884
+1,"32 slots: hot, one name of eight stays","map, replies only",1,17.147,114.023
+1,"32 slots: hot, one name of eight stays","list (CA31S), replies only",1,18.273,115.334
+1,"32 slots: hot, one name of eight stays","map, replies and charge",1,16.588,124.831
+1,"32 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,18.887,126.142
+1,"32 slots: hot, lookups of names that nobody has","map, replies only",1,10.777,35.769
+1,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,10.937,33.809
+1,"32 slots: hot, lookups of names that nobody has","map, replies and charge",1,10.934,40.998
+1,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,10.747,39.038
+1,256 slots: each opened for itself,"map, replies only",1,36.832,133.072
+1,256 slots: each opened for itself,"list (CA31S), replies only",1,41.586,165.977
+1,256 slots: each opened for itself,"map, replies and charge",1,35.722,150.613
+1,256 slots: each opened for itself,"list (CA31S), replies and charge",1,40.124,183.518
+1,256 slots: cold forks,"map, replies only",1,17.512,106.515
+1,256 slots: cold forks,"list (CA31S), replies only",1,26.061,146.151
+1,256 slots: cold forks,"map, replies and charge",1,18.622,117.524
+1,256 slots: cold forks,"list (CA31S), replies and charge",1,27.294,157.160
+1,256 slots: hot forks,"map, replies only",1,16.211,106.515
+1,256 slots: hot forks,"list (CA31S), replies only",1,36.033,146.171
+1,256 slots: hot forks,"map, replies and charge",1,18.389,117.533
+1,256 slots: hot forks,"list (CA31S), replies and charge",1,27.498,157.189
+1,256 slots: hot forks that each clear all for themselves,"map, replies only",1,30.947,145.668
+1,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,37.704,182.369
+1,256 slots: hot forks that each clear all for themselves,"map, replies and charge",1,45.270,166.390
+1,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,41.714,203.092
+1,"256 slots: hot, 2,048 times a fork and its release","map, replies only",1,15.688,123.652
+1,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,17.714,124.804
+1,"256 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,18.577,144.169
+1,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,17.012,145.321
+1,"256 slots: hot, one name of eight stays","map, replies only",1,38.509,420.167
+1,"256 slots: hot, one name of eight stays","list (CA31S), replies only",1,55.449,458.443
+1,"256 slots: hot, one name of eight stays","map, replies and charge",1,40.321,471.727
+1,"256 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,49.126,510.004
+1,"256 slots: hot, lookups of names that nobody has","map, replies only",1,10.766,49.484
+1,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,18.262,54.883
+1,"256 slots: hot, lookups of names that nobody has","map, replies and charge",1,11.376,56.969
+1,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,18.827,62.368
+1,1024 slots: each opened for itself,"map, replies only",1,143.177,482.910
+1,1024 slots: each opened for itself,"list (CA31S), replies only",1,158.198,583.440
+1,1024 slots: each opened for itself,"map, replies and charge",1,146.711,524.992
+1,1024 slots: each opened for itself,"list (CA31S), replies and charge",1,159.753,625.522
+1,1024 slots: cold forks,"map, replies only",1,25.672,194.765
+1,1024 slots: cold forks,"list (CA31S), replies only",1,77.870,404.108
+1,1024 slots: cold forks,"map, replies and charge",1,26.985,221.245
+1,1024 slots: cold forks,"list (CA31S), replies and charge",1,82.257,430.588
+1,1024 slots: hot forks,"map, replies only",1,24.791,194.666
+1,1024 slots: hot forks,"list (CA31S), replies only",1,100.383,404.123
+1,1024 slots: hot forks,"map, replies and charge",1,27.959,221.159
+1,1024 slots: hot forks,"list (CA31S), replies and charge",1,83.282,430.616
+1,1024 slots: hot forks that each clear all for themselves,"map, replies only",1,178.689,633.974
+1,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,275.961,816.494
+1,1024 slots: hot forks that each clear all for themselves,"map, replies and charge",1,189.959,695.037
+1,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,210.862,877.557
+1,"1024 slots: hot, 2,048 times a fork and its release","map, replies only",1,20.802,168.498
+1,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,47.462,218.313
+1,"1024 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,31.404,196.565
+1,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,47.258,246.379
+1,"1024 slots: hot, one name of eight stays","map, replies only",1,162.475,2489.522
+1,"1024 slots: hot, one name of eight stays","list (CA31S), replies only",1,248.074,2751.475
+1,"1024 slots: hot, one name of eight stays","map, replies and charge",1,179.982,2887.653
+1,"1024 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,265.062,3149.606
+1,"1024 slots: hot, lookups of names that nobody has","map, replies only",1,15.290,108.813
+1,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,60.699,183.739
+1,"1024 slots: hot, lookups of names that nobody has","map, replies and charge",1,23.017,127.080
+1,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,62.035,202.006
+1,4096 slots: each opened for itself,"map, replies only",1,784.957,2741.150
+1,4096 slots: each opened for itself,"list (CA31S), replies only",1,800.501,3052.764
+1,4096 slots: each opened for itself,"map, replies and charge",1,827.311,2934.707
+1,4096 slots: each opened for itself,"list (CA31S), replies and charge",1,835.379,3246.321
+1,4096 slots: cold forks,"map, replies only",1,70.331,780.743
+1,4096 slots: cold forks,"list (CA31S), replies only",1,419.613,1963.542
+1,4096 slots: cold forks,"map, replies and charge",1,82.579,933.985
+1,4096 slots: cold forks,"list (CA31S), replies and charge",1,437.733,2116.784
+1,4096 slots: hot forks,"map, replies only",1,71.214,780.216
+1,4096 slots: hot forks,"list (CA31S), replies only",1,429.336,1963.310
+1,4096 slots: hot forks,"map, replies and charge",1,76.587,933.493
+1,4096 slots: hot forks,"list (CA31S), replies and charge",1,421.033,2116.587
+1,4096 slots: hot forks that each clear all for themselves,"map, replies only",1,1382.348,4343.540
+1,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,1671.151,5992.478
+1,4096 slots: hot forks that each clear all for themselves,"map, replies and charge",1,1436.910,4695.012
+1,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,1680.848,6343.949
+1,"4096 slots: hot, 2,048 times a fork and its release","map, replies only",1,37.907,416.064
+1,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,232.596,795.222
+1,"4096 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,43.384,486.139
+1,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,230.431,865.297
+1,"4096 slots: hot, one name of eight stays","map, replies only",1,1509.837,27420.178
+1,"4096 slots: hot, one name of eight stays","list (CA31S), replies only",1,2463.210,29830.185
+1,"4096 slots: hot, one name of eight stays","map, replies and charge",1,1837.114,32407.330
+1,"4096 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,2828.097,34817.337
+1,"4096 slots: hot, lookups of names that nobody has","map, replies only",1,52.674,580.166
+1,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,429.586,1565.018
+1,"4096 slots: hot, lookups of names that nobody has","map, replies and charge",1,61.599,688.752
+1,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,447.091,1673.603
+1,start and stop,-,0,0.630,0.073
+1,1 slot: each opened for itself,"map, replies only",1,16.825,76.995
+1,1 slot: each opened for itself,"list (CA31S), replies only",1,14.323,77.175
+1,1 slot: each opened for itself,"map, replies and charge",1,13.885,82.003
+1,1 slot: each opened for itself,"list (CA31S), replies and charge",1,16.769,82.182
+2,32 slots: cold forks,"list (CA31S), replies only",1,14.873,86.962
+2,32 slots: cold forks,"map, replies and charge",1,15.404,91.701
+2,32 slots: cold forks,"list (CA31S), replies and charge",1,16.361,94.681
+2,32 slots: hot forks,"map, replies only",1,15.419,84.027
+2,32 slots: hot forks,"list (CA31S), replies only",1,16.284,87.009
+2,32 slots: hot forks,"map, replies and charge",1,16.637,91.752
+2,32 slots: hot forks,"list (CA31S), replies and charge",1,14.910,94.734
+2,32 slots: hot forks that each clear all for themselves,"map, replies only",1,14.039,86.617
+2,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,16.343,89.541
+2,32 slots: hot forks that each clear all for themselves,"map, replies and charge",1,16.214,97.030
+2,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,16.470,99.954
+2,"32 slots: hot, 2,048 times a fork and its release","map, replies only",1,15.496,111.391
+2,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,12.751,103.349
+2,"32 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,15.568,129.926
+2,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,13.505,121.884
+2,"32 slots: hot, one name of eight stays","map, replies only",1,16.650,114.023
+2,"32 slots: hot, one name of eight stays","list (CA31S), replies only",1,16.253,115.334
+2,"32 slots: hot, one name of eight stays","map, replies and charge",1,17.562,124.831
+2,"32 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,18.089,126.142
+2,"32 slots: hot, lookups of names that nobody has","map, replies only",1,10.125,35.769
+2,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,9.961,33.809
+2,"32 slots: hot, lookups of names that nobody has","map, replies and charge",1,9.892,40.998
+2,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,10.610,39.038
+2,256 slots: each opened for itself,"map, replies only",1,34.495,133.072
+2,256 slots: each opened for itself,"list (CA31S), replies only",1,42.244,165.977
+2,256 slots: each opened for itself,"map, replies and charge",1,35.596,150.613
+2,256 slots: each opened for itself,"list (CA31S), replies and charge",1,42.731,183.518
+2,256 slots: cold forks,"map, replies only",1,16.610,106.515
+2,256 slots: cold forks,"list (CA31S), replies only",1,28.051,146.151
+2,256 slots: cold forks,"map, replies and charge",1,18.370,117.524
+2,256 slots: cold forks,"list (CA31S), replies and charge",1,29.615,157.160
+2,256 slots: hot forks,"map, replies only",1,18.179,106.515
+2,256 slots: hot forks,"list (CA31S), replies only",1,28.239,146.171
+2,256 slots: hot forks,"map, replies and charge",1,25.796,117.533
+2,256 slots: hot forks,"list (CA31S), replies and charge",1,28.132,157.189
+2,256 slots: hot forks that each clear all for themselves,"map, replies only",1,32.794,145.668
+2,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,57.865,182.369
+2,256 slots: hot forks that each clear all for themselves,"map, replies and charge",1,33.463,166.390
+2,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,48.580,203.092
+2,"256 slots: hot, 2,048 times a fork and its release","map, replies only",1,14.930,123.652
+2,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,16.249,124.804
+2,"256 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,19.893,144.169
+2,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,20.176,145.321
+2,"256 slots: hot, one name of eight stays","map, replies only",1,40.645,420.167
+2,"256 slots: hot, one name of eight stays","list (CA31S), replies only",1,50.158,458.443
+2,"256 slots: hot, one name of eight stays","map, replies and charge",1,43.071,471.727
+2,"256 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,50.029,510.004
+2,"256 slots: hot, lookups of names that nobody has","map, replies only",1,10.224,49.484
+2,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,18.945,54.883
+2,"256 slots: hot, lookups of names that nobody has","map, replies and charge",1,11.071,56.969
+2,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,19.456,62.368
+2,1024 slots: each opened for itself,"map, replies only",1,142.122,482.910
+2,1024 slots: each opened for itself,"list (CA31S), replies only",1,154.136,583.440
+2,1024 slots: each opened for itself,"map, replies and charge",1,142.841,524.992
+2,1024 slots: each opened for itself,"list (CA31S), replies and charge",1,160.537,625.522
+2,1024 slots: cold forks,"map, replies only",1,26.421,194.765
+2,1024 slots: cold forks,"list (CA31S), replies only",1,76.021,404.108
+2,1024 slots: cold forks,"map, replies and charge",1,26.288,221.245
+2,1024 slots: cold forks,"list (CA31S), replies and charge",1,76.811,430.588
+2,1024 slots: hot forks,"map, replies only",1,25.655,194.666
+2,1024 slots: hot forks,"list (CA31S), replies only",1,77.302,404.123
+2,1024 slots: hot forks,"map, replies and charge",1,28.296,221.159
+2,1024 slots: hot forks,"list (CA31S), replies and charge",1,81.547,430.616
+2,1024 slots: hot forks that each clear all for themselves,"map, replies only",1,176.939,633.974
+2,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,204.592,816.494
+2,1024 slots: hot forks that each clear all for themselves,"map, replies and charge",1,183.622,695.037
+2,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,214.258,877.557
+2,"1024 slots: hot, 2,048 times a fork and its release","map, replies only",1,20.249,168.498
+2,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,45.430,218.313
+2,"1024 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,22.610,196.565
+2,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,47.645,246.379
+2,"1024 slots: hot, one name of eight stays","map, replies only",1,161.652,2489.522
+2,"1024 slots: hot, one name of eight stays","list (CA31S), replies only",1,277.426,2751.475
+2,"1024 slots: hot, one name of eight stays","map, replies and charge",1,182.803,2887.653
+2,"1024 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,254.212,3149.606
+2,"1024 slots: hot, lookups of names that nobody has","map, replies only",1,15.684,108.813
+2,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,60.104,183.739
+2,"1024 slots: hot, lookups of names that nobody has","map, replies and charge",1,17.309,127.080
+2,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,58.086,202.006
+2,4096 slots: each opened for itself,"map, replies only",1,773.708,2741.150
+2,4096 slots: each opened for itself,"list (CA31S), replies only",1,817.575,3052.764
+2,4096 slots: each opened for itself,"map, replies and charge",1,824.847,2934.707
+2,4096 slots: each opened for itself,"list (CA31S), replies and charge",1,817.787,3246.321
+2,4096 slots: cold forks,"map, replies only",1,68.408,780.743
+2,4096 slots: cold forks,"list (CA31S), replies only",1,416.382,1963.542
+2,4096 slots: cold forks,"map, replies and charge",1,84.369,933.985
+2,4096 slots: cold forks,"list (CA31S), replies and charge",1,429.094,2116.784
+2,4096 slots: hot forks,"map, replies only",1,70.285,780.216
+2,4096 slots: hot forks,"list (CA31S), replies only",1,410.507,1963.310
+2,4096 slots: hot forks,"map, replies and charge",1,75.238,933.493
+2,4096 slots: hot forks,"list (CA31S), replies and charge",1,424.354,2116.587
+2,4096 slots: hot forks that each clear all for themselves,"map, replies only",1,1382.175,4343.540
+2,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,1637.545,5992.478
+2,4096 slots: hot forks that each clear all for themselves,"map, replies and charge",1,1360.452,4695.012
+2,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,1643.237,6343.949
+2,"4096 slots: hot, 2,048 times a fork and its release","map, replies only",1,38.106,416.064
+2,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,226.721,795.222
+2,"4096 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,42.878,486.139
+2,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,234.606,865.297
+2,"4096 slots: hot, one name of eight stays","map, replies only",1,1501.285,27420.178
+2,"4096 slots: hot, one name of eight stays","list (CA31S), replies only",1,2467.693,29830.185
+2,"4096 slots: hot, one name of eight stays","map, replies and charge",1,1816.306,32407.330
+2,"4096 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,2808.352,34817.337
+2,"4096 slots: hot, lookups of names that nobody has","map, replies only",1,52.474,580.166
+2,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,445.159,1565.018
+2,"4096 slots: hot, lookups of names that nobody has","map, replies and charge",1,78.652,688.752
+2,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,452.096,1673.603
+2,start and stop,-,0,0.568,0.073
+2,1 slot: each opened for itself,"map, replies only",1,12.933,76.995
+2,1 slot: each opened for itself,"list (CA31S), replies only",1,11.986,77.175
+2,1 slot: each opened for itself,"map, replies and charge",1,10.692,82.003
+2,1 slot: each opened for itself,"list (CA31S), replies and charge",1,13.179,82.182
+2,32 slots: each opened for itself,"map, replies only",1,15.360,85.574
+2,32 slots: each opened for itself,"list (CA31S), replies only",1,14.206,88.459
+2,32 slots: each opened for itself,"map, replies and charge",1,16.586,95.699
+2,32 slots: each opened for itself,"list (CA31S), replies and charge",1,17.384,98.583
+2,32 slots: cold forks,"map, replies only",1,14.754,83.983
+3,32 slots: hot forks,"map, replies and charge",1,16.217,91.752
+3,32 slots: hot forks,"list (CA31S), replies and charge",1,14.430,94.734
+3,32 slots: hot forks that each clear all for themselves,"map, replies only",1,15.667,86.617
+3,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,15.444,89.541
+3,32 slots: hot forks that each clear all for themselves,"map, replies and charge",1,15.165,97.030
+3,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,15.698,99.954
+3,"32 slots: hot, 2,048 times a fork and its release","map, replies only",1,14.225,111.391
+3,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,11.798,103.349
+3,"32 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,15.527,129.926
+3,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,12.471,121.884
+3,"32 slots: hot, one name of eight stays","map, replies only",1,16.825,114.023
+3,"32 slots: hot, one name of eight stays","list (CA31S), replies only",1,18.064,115.334
+3,"32 slots: hot, one name of eight stays","map, replies and charge",1,18.041,124.831
+3,"32 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,17.334,126.142
+3,"32 slots: hot, lookups of names that nobody has","map, replies only",1,8.765,35.769
+3,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,12.467,33.809
+3,"32 slots: hot, lookups of names that nobody has","map, replies and charge",1,10.992,40.998
+3,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,10.304,39.038
+3,256 slots: each opened for itself,"map, replies only",1,33.869,133.072
+3,256 slots: each opened for itself,"list (CA31S), replies only",1,36.944,165.977
+3,256 slots: each opened for itself,"map, replies and charge",1,32.001,150.613
+3,256 slots: each opened for itself,"list (CA31S), replies and charge",1,38.652,183.518
+3,256 slots: cold forks,"map, replies only",1,17.165,106.515
+3,256 slots: cold forks,"list (CA31S), replies only",1,26.095,146.151
+3,256 slots: cold forks,"map, replies and charge",1,19.298,117.524
+3,256 slots: cold forks,"list (CA31S), replies and charge",1,27.966,157.160
+3,256 slots: hot forks,"map, replies only",1,17.819,106.515
+3,256 slots: hot forks,"list (CA31S), replies only",1,27.994,146.171
+3,256 slots: hot forks,"map, replies and charge",1,16.587,117.533
+3,256 slots: hot forks,"list (CA31S), replies and charge",1,36.563,157.189
+3,256 slots: hot forks that each clear all for themselves,"map, replies only",1,31.690,145.668
+3,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,40.040,182.369
+3,256 slots: hot forks that each clear all for themselves,"map, replies and charge",1,35.210,166.390
+3,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,39.007,203.092
+3,"256 slots: hot, 2,048 times a fork and its release","map, replies only",1,14.762,123.652
+3,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,22.104,124.804
+3,"256 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,18.847,144.169
+3,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,19.543,145.321
+3,"256 slots: hot, one name of eight stays","map, replies only",1,35.845,420.167
+3,"256 slots: hot, one name of eight stays","list (CA31S), replies only",1,50.028,458.443
+3,"256 slots: hot, one name of eight stays","map, replies and charge",1,39.989,471.727
+3,"256 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,50.731,510.004
+3,"256 slots: hot, lookups of names that nobody has","map, replies only",1,9.148,49.484
+3,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,26.314,54.883
+3,"256 slots: hot, lookups of names that nobody has","map, replies and charge",1,11.387,56.969
+3,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,24.305,62.368
+3,1024 slots: each opened for itself,"map, replies only",1,147.182,482.910
+3,1024 slots: each opened for itself,"list (CA31S), replies only",1,157.621,583.440
+3,1024 slots: each opened for itself,"map, replies and charge",1,142.325,524.992
+3,1024 slots: each opened for itself,"list (CA31S), replies and charge",1,158.325,625.522
+3,1024 slots: cold forks,"map, replies only",1,26.135,194.765
+3,1024 slots: cold forks,"list (CA31S), replies only",1,79.309,404.108
+3,1024 slots: cold forks,"map, replies and charge",1,26.392,221.245
+3,1024 slots: cold forks,"list (CA31S), replies and charge",1,78.858,430.588
+3,1024 slots: hot forks,"map, replies only",1,26.082,194.666
+3,1024 slots: hot forks,"list (CA31S), replies only",1,77.616,404.123
+3,1024 slots: hot forks,"map, replies and charge",1,28.136,221.159
+3,1024 slots: hot forks,"list (CA31S), replies and charge",1,82.133,430.616
+3,1024 slots: hot forks that each clear all for themselves,"map, replies only",1,175.083,633.974
+3,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,208.535,816.494
+3,1024 slots: hot forks that each clear all for themselves,"map, replies and charge",1,181.621,695.037
+3,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,214.068,877.557
+3,"1024 slots: hot, 2,048 times a fork and its release","map, replies only",1,19.926,168.498
+3,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,48.183,218.313
+3,"1024 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,21.434,196.565
+3,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,48.658,246.379
+3,"1024 slots: hot, one name of eight stays","map, replies only",1,189.420,2489.522
+3,"1024 slots: hot, one name of eight stays","list (CA31S), replies only",1,250.491,2751.475
+3,"1024 slots: hot, one name of eight stays","map, replies and charge",1,185.925,2887.653
+3,"1024 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,259.819,3149.606
+3,"1024 slots: hot, lookups of names that nobody has","map, replies only",1,15.630,108.813
+3,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,61.918,183.739
+3,"1024 slots: hot, lookups of names that nobody has","map, replies and charge",1,22.670,127.080
+3,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,62.683,202.006
+3,4096 slots: each opened for itself,"map, replies only",1,798.019,2741.150
+3,4096 slots: each opened for itself,"list (CA31S), replies only",1,816.296,3052.764
+3,4096 slots: each opened for itself,"map, replies and charge",1,827.281,2934.707
+3,4096 slots: each opened for itself,"list (CA31S), replies and charge",1,844.524,3246.321
+3,4096 slots: cold forks,"map, replies only",1,69.103,780.743
+3,4096 slots: cold forks,"list (CA31S), replies only",1,428.058,1963.542
+3,4096 slots: cold forks,"map, replies and charge",1,80.478,933.985
+3,4096 slots: cold forks,"list (CA31S), replies and charge",1,433.215,2116.784
+3,4096 slots: hot forks,"map, replies only",1,72.721,780.216
+3,4096 slots: hot forks,"list (CA31S), replies only",1,423.772,1963.310
+3,4096 slots: hot forks,"map, replies and charge",1,85.173,933.493
+3,4096 slots: hot forks,"list (CA31S), replies and charge",1,441.452,2116.587
+3,4096 slots: hot forks that each clear all for themselves,"map, replies only",1,1430.540,4343.540
+3,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,1698.240,5992.478
+3,4096 slots: hot forks that each clear all for themselves,"map, replies and charge",1,1454.977,4695.012
+3,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,1689.866,6343.949
+3,"4096 slots: hot, 2,048 times a fork and its release","map, replies only",1,38.701,416.064
+3,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,239.409,795.222
+3,"4096 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,44.566,486.139
+3,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,241.925,865.297
+3,"4096 slots: hot, one name of eight stays","map, replies only",1,1544.287,27420.178
+3,"4096 slots: hot, one name of eight stays","list (CA31S), replies only",1,2498.490,29830.185
+3,"4096 slots: hot, one name of eight stays","map, replies and charge",1,1829.419,32407.330
+3,"4096 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,2902.427,34817.337
+3,"4096 slots: hot, lookups of names that nobody has","map, replies only",1,53.043,580.166
+3,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,440.497,1565.018
+3,"4096 slots: hot, lookups of names that nobody has","map, replies and charge",1,81.911,688.752
+3,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,439.892,1673.603
+3,start and stop,-,0,0.699,0.073
+3,1 slot: each opened for itself,"map, replies only",1,11.940,76.995
+3,1 slot: each opened for itself,"list (CA31S), replies only",1,10.552,77.175
+3,1 slot: each opened for itself,"map, replies and charge",1,12.306,82.003
+3,1 slot: each opened for itself,"list (CA31S), replies and charge",1,12.037,82.182
+3,32 slots: each opened for itself,"map, replies only",1,14.754,85.574
+3,32 slots: each opened for itself,"list (CA31S), replies only",1,16.481,88.459
+3,32 slots: each opened for itself,"map, replies and charge",1,16.358,95.699
+3,32 slots: each opened for itself,"list (CA31S), replies and charge",1,16.059,98.583
+3,32 slots: cold forks,"map, replies only",1,13.983,83.983
+3,32 slots: cold forks,"list (CA31S), replies only",1,13.969,86.962
+3,32 slots: cold forks,"map, replies and charge",1,13.836,91.701
+3,32 slots: cold forks,"list (CA31S), replies and charge",1,15.538,94.681
+3,32 slots: hot forks,"map, replies only",1,12.769,84.027
+3,32 slots: hot forks,"list (CA31S), replies only",1,14.816,87.009
+4,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,15.058,99.954
+4,"32 slots: hot, 2,048 times a fork and its release","map, replies only",1,14.281,111.391
+4,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,13.102,103.349
+4,"32 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,16.126,129.926
+4,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,15.698,121.884
+4,"32 slots: hot, one name of eight stays","map, replies only",1,16.124,114.023
+4,"32 slots: hot, one name of eight stays","list (CA31S), replies only",1,18.141,115.334
+4,"32 slots: hot, one name of eight stays","map, replies and charge",1,17.391,124.831
+4,"32 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,17.810,126.142
+4,"32 slots: hot, lookups of names that nobody has","map, replies only",1,8.698,35.769
+4,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,10.703,33.809
+4,"32 slots: hot, lookups of names that nobody has","map, replies and charge",1,10.317,40.998
+4,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,10.910,39.038
+4,256 slots: each opened for itself,"map, replies only",1,30.375,133.072
+4,256 slots: each opened for itself,"list (CA31S), replies only",1,38.202,165.977
+4,256 slots: each opened for itself,"map, replies and charge",1,34.178,150.613
+4,256 slots: each opened for itself,"list (CA31S), replies and charge",1,39.337,183.518
+4,256 slots: cold forks,"map, replies only",1,16.165,106.515
+4,256 slots: cold forks,"list (CA31S), replies only",1,27.573,146.151
+4,256 slots: cold forks,"map, replies and charge",1,18.595,117.524
+4,256 slots: cold forks,"list (CA31S), replies and charge",1,28.350,157.160
+4,256 slots: hot forks,"map, replies only",1,16.177,106.515
+4,256 slots: hot forks,"list (CA31S), replies only",1,27.422,146.171
+4,256 slots: hot forks,"map, replies and charge",1,17.921,117.533
+4,256 slots: hot forks,"list (CA31S), replies and charge",1,24.782,157.189
+4,256 slots: hot forks that each clear all for themselves,"map, replies only",1,27.856,145.668
+4,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,40.083,182.369
+4,256 slots: hot forks that each clear all for themselves,"map, replies and charge",1,31.282,166.390
+4,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,37.008,203.092
+4,"256 slots: hot, 2,048 times a fork and its release","map, replies only",1,15.754,123.652
+4,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,20.604,124.804
+4,"256 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,16.121,144.169
+4,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,18.527,145.321
+4,"256 slots: hot, one name of eight stays","map, replies only",1,33.852,420.167
+4,"256 slots: hot, one name of eight stays","list (CA31S), replies only",1,43.380,458.443
+4,"256 slots: hot, one name of eight stays","map, replies and charge",1,40.887,471.727
+4,"256 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,50.445,510.004
+4,"256 slots: hot, lookups of names that nobody has","map, replies only",1,9.134,49.484
+4,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,17.626,54.883
+4,"256 slots: hot, lookups of names that nobody has","map, replies and charge",1,11.094,56.969
+4,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,16.377,62.368
+4,1024 slots: each opened for itself,"map, replies only",1,134.416,482.910
+4,1024 slots: each opened for itself,"list (CA31S), replies only",1,152.331,583.440
+4,1024 slots: each opened for itself,"map, replies and charge",1,139.516,524.992
+4,1024 slots: each opened for itself,"list (CA31S), replies and charge",1,148.345,625.522
+4,1024 slots: cold forks,"map, replies only",1,25.732,194.765
+4,1024 slots: cold forks,"list (CA31S), replies only",1,73.060,404.108
+4,1024 slots: cold forks,"map, replies and charge",1,26.292,221.245
+4,1024 slots: cold forks,"list (CA31S), replies and charge",1,77.125,430.588
+4,1024 slots: hot forks,"map, replies only",1,23.437,194.666
+4,1024 slots: hot forks,"list (CA31S), replies only",1,75.478,404.123
+4,1024 slots: hot forks,"map, replies and charge",1,27.165,221.159
+4,1024 slots: hot forks,"list (CA31S), replies and charge",1,75.010,430.616
+4,1024 slots: hot forks that each clear all for themselves,"map, replies only",1,167.497,633.974
+4,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,201.682,816.494
+4,1024 slots: hot forks that each clear all for themselves,"map, replies and charge",1,174.930,695.037
+4,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,200.863,877.557
+4,"1024 slots: hot, 2,048 times a fork and its release","map, replies only",1,18.710,168.498
+4,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,44.412,218.313
+4,"1024 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,22.072,196.565
+4,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,45.329,246.379
+4,"1024 slots: hot, one name of eight stays","map, replies only",1,154.316,2489.522
+4,"1024 slots: hot, one name of eight stays","list (CA31S), replies only",1,229.212,2751.475
+4,"1024 slots: hot, one name of eight stays","map, replies and charge",1,177.144,2887.653
+4,"1024 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,241.874,3149.606
+4,"1024 slots: hot, lookups of names that nobody has","map, replies only",1,16.107,108.813
+4,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,58.103,183.739
+4,"1024 slots: hot, lookups of names that nobody has","map, replies and charge",1,16.918,127.080
+4,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,61.160,202.006
+4,4096 slots: each opened for itself,"map, replies only",1,797.650,2741.150
+4,4096 slots: each opened for itself,"list (CA31S), replies only",1,790.029,3052.764
+4,4096 slots: each opened for itself,"map, replies and charge",1,803.561,2934.707
+4,4096 slots: each opened for itself,"list (CA31S), replies and charge",1,823.505,3246.321
+4,4096 slots: cold forks,"map, replies only",1,67.308,780.743
+4,4096 slots: cold forks,"list (CA31S), replies only",1,419.023,1963.542
+4,4096 slots: cold forks,"map, replies and charge",1,85.851,933.985
+4,4096 slots: cold forks,"list (CA31S), replies and charge",1,430.738,2116.784
+4,4096 slots: hot forks,"map, replies only",1,71.474,780.216
+4,4096 slots: hot forks,"list (CA31S), replies only",1,424.722,1963.310
+4,4096 slots: hot forks,"map, replies and charge",1,78.690,933.493
+4,4096 slots: hot forks,"list (CA31S), replies and charge",1,428.936,2116.587
+4,4096 slots: hot forks that each clear all for themselves,"map, replies only",1,1398.966,4343.540
+4,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,1688.091,5992.478
+4,4096 slots: hot forks that each clear all for themselves,"map, replies and charge",1,1413.457,4695.012
+4,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,1703.466,6343.949
+4,"4096 slots: hot, 2,048 times a fork and its release","map, replies only",1,39.021,416.064
+4,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,244.369,795.222
+4,"4096 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,45.149,486.139
+4,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,243.346,865.297
+4,"4096 slots: hot, one name of eight stays","map, replies only",1,1521.141,27420.178
+4,"4096 slots: hot, one name of eight stays","list (CA31S), replies only",1,2498.033,29830.185
+4,"4096 slots: hot, one name of eight stays","map, replies and charge",1,1901.145,32407.330
+4,"4096 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,2836.220,34817.337
+4,"4096 slots: hot, lookups of names that nobody has","map, replies only",1,53.408,580.166
+4,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,449.242,1565.018
+4,"4096 slots: hot, lookups of names that nobody has","map, replies and charge",1,60.384,688.752
+4,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,457.847,1673.603
+4,start and stop,-,0,0.837,0.073
+4,1 slot: each opened for itself,"map, replies only",1,14.097,76.995
+4,1 slot: each opened for itself,"list (CA31S), replies only",1,13.333,77.175
+4,1 slot: each opened for itself,"map, replies and charge",1,13.441,82.003
+4,1 slot: each opened for itself,"list (CA31S), replies and charge",1,12.807,82.182
+4,32 slots: each opened for itself,"map, replies only",1,15.885,85.574
+4,32 slots: each opened for itself,"list (CA31S), replies only",1,16.426,88.459
+4,32 slots: each opened for itself,"map, replies and charge",1,16.588,95.699
+4,32 slots: each opened for itself,"list (CA31S), replies and charge",1,18.261,98.583
+4,32 slots: cold forks,"map, replies only",1,14.154,83.983
+4,32 slots: cold forks,"list (CA31S), replies only",1,15.698,86.962
+4,32 slots: cold forks,"map, replies and charge",1,16.588,91.701
+4,32 slots: cold forks,"list (CA31S), replies and charge",1,21.710,94.681
+4,32 slots: hot forks,"map, replies only",1,15.201,84.027
+4,32 slots: hot forks,"list (CA31S), replies only",1,15.933,87.009
+4,32 slots: hot forks,"map, replies and charge",1,20.880,91.752
+4,32 slots: hot forks,"list (CA31S), replies and charge",1,15.890,94.734
+4,32 slots: hot forks that each clear all for themselves,"map, replies only",1,16.116,86.617
+4,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,22.962,89.541
+4,32 slots: hot forks that each clear all for themselves,"map, replies and charge",1,16.648,97.030
+5,"32 slots: hot, one name of eight stays","map, replies only",1,16.826,114.023
+5,"32 slots: hot, one name of eight stays","list (CA31S), replies only",1,15.716,115.334
+5,"32 slots: hot, one name of eight stays","map, replies and charge",1,16.733,124.831
+5,"32 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,19.496,126.142
+5,"32 slots: hot, lookups of names that nobody has","map, replies only",1,10.324,35.769
+5,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,10.516,33.809
+5,"32 slots: hot, lookups of names that nobody has","map, replies and charge",1,11.279,40.998
+5,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,13.484,39.038
+5,256 slots: each opened for itself,"map, replies only",1,33.729,133.072
+5,256 slots: each opened for itself,"list (CA31S), replies only",1,39.022,165.977
+5,256 slots: each opened for itself,"map, replies and charge",1,34.978,150.613
+5,256 slots: each opened for itself,"list (CA31S), replies and charge",1,40.665,183.518
+5,256 slots: cold forks,"map, replies only",1,16.632,106.515
+5,256 slots: cold forks,"list (CA31S), replies only",1,34.257,146.151
+5,256 slots: cold forks,"map, replies and charge",1,18.408,117.524
+5,256 slots: cold forks,"list (CA31S), replies and charge",1,36.512,157.160
+5,256 slots: hot forks,"map, replies only",1,15.975,106.515
+5,256 slots: hot forks,"list (CA31S), replies only",1,27.045,146.171
+5,256 slots: hot forks,"map, replies and charge",1,17.922,117.533
+5,256 slots: hot forks,"list (CA31S), replies and charge",1,27.950,157.189
+5,256 slots: hot forks that each clear all for themselves,"map, replies only",1,31.444,145.668
+5,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,39.901,182.369
+5,256 slots: hot forks that each clear all for themselves,"map, replies and charge",1,31.998,166.390
+5,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,38.730,203.092
+5,"256 slots: hot, 2,048 times a fork and its release","map, replies only",1,13.828,123.652
+5,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,16.754,124.804
+5,"256 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,19.315,144.169
+5,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,19.706,145.321
+5,"256 slots: hot, one name of eight stays","map, replies only",1,36.896,420.167
+5,"256 slots: hot, one name of eight stays","list (CA31S), replies only",1,46.158,458.443
+5,"256 slots: hot, one name of eight stays","map, replies and charge",1,41.295,471.727
+5,"256 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,51.533,510.004
+5,"256 slots: hot, lookups of names that nobody has","map, replies only",1,11.061,49.484
+5,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,17.822,54.883
+5,"256 slots: hot, lookups of names that nobody has","map, replies and charge",1,10.520,56.968
+5,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,18.938,62.368
+5,1024 slots: each opened for itself,"map, replies only",1,142.346,482.910
+5,1024 slots: each opened for itself,"list (CA31S), replies only",1,157.718,583.440
+5,1024 slots: each opened for itself,"map, replies and charge",1,174.317,524.992
+5,1024 slots: each opened for itself,"list (CA31S), replies and charge",1,161.564,625.522
+5,1024 slots: cold forks,"map, replies only",1,33.254,194.765
+5,1024 slots: cold forks,"list (CA31S), replies only",1,76.972,404.108
+5,1024 slots: cold forks,"map, replies and charge",1,34.481,221.245
+5,1024 slots: cold forks,"list (CA31S), replies and charge",1,98.010,430.588
+5,1024 slots: hot forks,"map, replies only",1,26.149,194.666
+5,1024 slots: hot forks,"list (CA31S), replies only",1,92.094,404.123
+5,1024 slots: hot forks,"map, replies and charge",1,27.292,221.159
+5,1024 slots: hot forks,"list (CA31S), replies and charge",1,80.259,430.616
+5,1024 slots: hot forks that each clear all for themselves,"map, replies only",1,175.892,633.974
+5,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,200.916,816.494
+5,1024 slots: hot forks that each clear all for themselves,"map, replies and charge",1,279.987,695.037
+5,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,212.861,877.557
+5,"1024 slots: hot, 2,048 times a fork and its release","map, replies only",1,21.997,168.498
+5,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,53.416,218.313
+5,"1024 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,24.232,196.565
+5,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,46.706,246.379
+5,"1024 slots: hot, one name of eight stays","map, replies only",1,165.329,2489.522
+5,"1024 slots: hot, one name of eight stays","list (CA31S), replies only",1,242.751,2751.475
+5,"1024 slots: hot, one name of eight stays","map, replies and charge",1,182.134,2887.653
+5,"1024 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,267.944,3149.606
+5,"1024 slots: hot, lookups of names that nobody has","map, replies only",1,17.079,108.813
+5,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,59.204,183.739
+5,"1024 slots: hot, lookups of names that nobody has","map, replies and charge",1,16.690,127.080
+5,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,63.350,202.006
+5,4096 slots: each opened for itself,"map, replies only",1,812.216,2741.150
+5,4096 slots: each opened for itself,"list (CA31S), replies only",1,816.730,3052.764
+5,4096 slots: each opened for itself,"map, replies and charge",1,868.293,2934.707
+5,4096 slots: each opened for itself,"list (CA31S), replies and charge",1,813.542,3246.321
+5,4096 slots: cold forks,"map, replies only",1,70.985,780.743
+5,4096 slots: cold forks,"list (CA31S), replies only",1,439.097,1963.542
+5,4096 slots: cold forks,"map, replies and charge",1,79.844,933.985
+5,4096 slots: cold forks,"list (CA31S), replies and charge",1,425.309,2116.784
+5,4096 slots: hot forks,"map, replies only",1,72.496,780.216
+5,4096 slots: hot forks,"list (CA31S), replies only",1,415.390,1963.310
+5,4096 slots: hot forks,"map, replies and charge",1,80.047,933.493
+5,4096 slots: hot forks,"list (CA31S), replies and charge",1,425.984,2116.587
+5,4096 slots: hot forks that each clear all for themselves,"map, replies only",1,1395.081,4343.540
+5,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,1691.086,5992.478
+5,4096 slots: hot forks that each clear all for themselves,"map, replies and charge",1,1468.712,4695.012
+5,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,1831.548,6343.949
+5,"4096 slots: hot, 2,048 times a fork and its release","map, replies only",1,40.940,416.064
+5,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,242.980,795.222
+5,"4096 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,73.389,486.139
+5,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,244.905,865.297
+5,"4096 slots: hot, one name of eight stays","map, replies only",1,1541.008,27420.178
+5,"4096 slots: hot, one name of eight stays","list (CA31S), replies only",1,2523.488,29830.185
+5,"4096 slots: hot, one name of eight stays","map, replies and charge",1,1883.275,32407.330
+5,"4096 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,2938.604,34817.337
+5,"4096 slots: hot, lookups of names that nobody has","map, replies only",1,54.044,580.166
+5,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,490.207,1565.018
+5,"4096 slots: hot, lookups of names that nobody has","map, replies and charge",1,78.702,688.752
+5,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,494.650,1673.603
+5,start and stop,-,0,0.806,0.073
+5,1 slot: each opened for itself,"map, replies only",1,14.106,76.995
+5,1 slot: each opened for itself,"list (CA31S), replies only",1,13.365,77.175
+5,1 slot: each opened for itself,"map, replies and charge",1,12.998,82.003
+5,1 slot: each opened for itself,"list (CA31S), replies and charge",1,16.475,82.182
+5,32 slots: each opened for itself,"map, replies only",1,21.094,85.574
+5,32 slots: each opened for itself,"list (CA31S), replies only",1,21.314,88.459
+5,32 slots: each opened for itself,"map, replies and charge",1,15.711,95.699
+5,32 slots: each opened for itself,"list (CA31S), replies and charge",1,16.225,98.583
+5,32 slots: cold forks,"map, replies only",1,14.551,83.983
+5,32 slots: cold forks,"list (CA31S), replies only",1,14.613,86.962
+5,32 slots: cold forks,"map, replies and charge",1,18.567,91.701
+5,32 slots: cold forks,"list (CA31S), replies and charge",1,14.926,94.681
+5,32 slots: hot forks,"map, replies only",1,20.079,84.027
+5,32 slots: hot forks,"list (CA31S), replies only",1,16.263,87.009
+5,32 slots: hot forks,"map, replies and charge",1,16.651,91.752
+5,32 slots: hot forks,"list (CA31S), replies and charge",1,17.028,94.734
+5,32 slots: hot forks that each clear all for themselves,"map, replies only",1,16.361,86.617
+5,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,19.190,89.541
+5,32 slots: hot forks that each clear all for themselves,"map, replies and charge",1,26.110,97.030
+5,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,16.366,99.954
+5,"32 slots: hot, 2,048 times a fork and its release","map, replies only",1,16.275,111.391
+5,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,18.234,103.349
+5,"32 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,17.824,129.926
+5,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,12.592,121.884
+6,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,12.487,33.809
+6,"32 slots: hot, lookups of names that nobody has","map, replies and charge",1,11.047,40.998
+6,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,11.192,39.038
+6,256 slots: each opened for itself,"map, replies only",1,34.616,133.072
+6,256 slots: each opened for itself,"list (CA31S), replies only",1,48.208,165.977
+6,256 slots: each opened for itself,"map, replies and charge",1,35.947,150.613
+6,256 slots: each opened for itself,"list (CA31S), replies and charge",1,55.046,183.518
+6,256 slots: cold forks,"map, replies only",1,17.120,106.515
+6,256 slots: cold forks,"list (CA31S), replies only",1,28.064,146.151
+6,256 slots: cold forks,"map, replies and charge",1,18.539,117.524
+6,256 slots: cold forks,"list (CA31S), replies and charge",1,28.999,157.160
+6,256 slots: hot forks,"map, replies only",1,17.603,106.515
+6,256 slots: hot forks,"list (CA31S), replies only",1,28.020,146.171
+6,256 slots: hot forks,"map, replies and charge",1,18.428,117.533
+6,256 slots: hot forks,"list (CA31S), replies and charge",1,26.419,157.189
+6,256 slots: hot forks that each clear all for themselves,"map, replies only",1,28.849,145.668
+6,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,41.197,182.369
+6,256 slots: hot forks that each clear all for themselves,"map, replies and charge",1,34.041,166.390
+6,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,40.791,203.092
+6,"256 slots: hot, 2,048 times a fork and its release","map, replies only",1,15.740,123.652
+6,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,16.656,124.804
+6,"256 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,24.820,144.169
+6,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,19.529,145.321
+6,"256 slots: hot, one name of eight stays","map, replies only",1,43.535,420.167
+6,"256 slots: hot, one name of eight stays","list (CA31S), replies only",1,64.990,458.443
+6,"256 slots: hot, one name of eight stays","map, replies and charge",1,43.049,471.727
+6,"256 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,64.006,510.004
+6,"256 slots: hot, lookups of names that nobody has","map, replies only",1,10.851,49.484
+6,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,19.577,54.883
+6,"256 slots: hot, lookups of names that nobody has","map, replies and charge",1,11.033,56.969
+6,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,17.518,62.368
+6,1024 slots: each opened for itself,"map, replies only",1,185.351,482.910
+6,1024 slots: each opened for itself,"list (CA31S), replies only",1,164.606,583.440
+6,1024 slots: each opened for itself,"map, replies and charge",1,143.345,524.992
+6,1024 slots: each opened for itself,"list (CA31S), replies and charge",1,163.964,625.522
+6,1024 slots: cold forks,"map, replies only",1,35.746,194.765
+6,1024 slots: cold forks,"list (CA31S), replies only",1,104.881,404.108
+6,1024 slots: cold forks,"map, replies and charge",1,26.702,221.245
+6,1024 slots: cold forks,"list (CA31S), replies and charge",1,80.351,430.588
+6,1024 slots: hot forks,"map, replies only",1,26.089,194.666
+6,1024 slots: hot forks,"list (CA31S), replies only",1,81.043,404.123
+6,1024 slots: hot forks,"map, replies and charge",1,27.992,221.159
+6,1024 slots: hot forks,"list (CA31S), replies and charge",1,81.088,430.616
+6,1024 slots: hot forks that each clear all for themselves,"map, replies only",1,188.941,633.974
+6,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,213.821,816.494
+6,1024 slots: hot forks that each clear all for themselves,"map, replies and charge",1,246.127,695.037
+6,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,280.579,877.557
+6,"1024 slots: hot, 2,048 times a fork and its release","map, replies only",1,21.414,168.498
+6,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,46.471,218.313
+6,"1024 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,23.774,196.565
+6,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,49.708,246.379
+6,"1024 slots: hot, one name of eight stays","map, replies only",1,181.109,2489.522
+6,"1024 slots: hot, one name of eight stays","list (CA31S), replies only",1,259.586,2751.475
+6,"1024 slots: hot, one name of eight stays","map, replies and charge",1,182.154,2887.653
+6,"1024 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,264.128,3149.606
+6,"1024 slots: hot, lookups of names that nobody has","map, replies only",1,15.786,108.813
+6,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,79.791,183.739
+6,"1024 slots: hot, lookups of names that nobody has","map, replies and charge",1,16.384,127.080
+6,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,66.314,202.006
+6,4096 slots: each opened for itself,"map, replies only",1,808.700,2741.150
+6,4096 slots: each opened for itself,"list (CA31S), replies only",1,837.388,3052.764
+6,4096 slots: each opened for itself,"map, replies and charge",1,818.446,2934.707
+6,4096 slots: each opened for itself,"list (CA31S), replies and charge",1,899.046,3246.321
+6,4096 slots: cold forks,"map, replies only",1,93.116,780.743
+6,4096 slots: cold forks,"list (CA31S), replies only",1,430.491,1963.542
+6,4096 slots: cold forks,"map, replies and charge",1,81.809,933.985
+6,4096 slots: cold forks,"list (CA31S), replies and charge",1,443.006,2116.784
+6,4096 slots: hot forks,"map, replies only",1,74.929,780.216
+6,4096 slots: hot forks,"list (CA31S), replies only",1,420.128,1963.310
+6,4096 slots: hot forks,"map, replies and charge",1,83.794,933.493
+6,4096 slots: hot forks,"list (CA31S), replies and charge",1,440.217,2116.587
+6,4096 slots: hot forks that each clear all for themselves,"map, replies only",1,1410.146,4343.540
+6,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,1691.357,5992.478
+6,4096 slots: hot forks that each clear all for themselves,"map, replies and charge",1,1434.937,4695.012
+6,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,1745.519,6343.949
+6,"4096 slots: hot, 2,048 times a fork and its release","map, replies only",1,48.153,416.064
+6,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,247.905,795.222
+6,"4096 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,61.335,486.139
+6,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,298.780,865.297
+6,"4096 slots: hot, one name of eight stays","map, replies only",1,1836.288,27420.178
+6,"4096 slots: hot, one name of eight stays","list (CA31S), replies only",1,2511.374,29830.185
+6,"4096 slots: hot, one name of eight stays","map, replies and charge",1,1866.853,32407.330
+6,"4096 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,2856.785,34817.337
+6,"4096 slots: hot, lookups of names that nobody has","map, replies only",1,70.605,580.166
+6,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,455.808,1565.018
+6,"4096 slots: hot, lookups of names that nobody has","map, replies and charge",1,78.680,688.752
+6,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,486.537,1673.603
+6,start and stop,-,0,0.630,0.073
+6,1 slot: each opened for itself,"map, replies only",1,12.955,76.995
+6,1 slot: each opened for itself,"list (CA31S), replies only",1,13.175,77.175
+6,1 slot: each opened for itself,"map, replies and charge",1,12.036,82.003
+6,1 slot: each opened for itself,"list (CA31S), replies and charge",1,11.585,82.182
+6,32 slots: each opened for itself,"map, replies only",1,16.369,85.574
+6,32 slots: each opened for itself,"list (CA31S), replies only",1,17.233,88.459
+6,32 slots: each opened for itself,"map, replies and charge",1,15.511,95.699
+6,32 slots: each opened for itself,"list (CA31S), replies and charge",1,17.508,98.583
+6,32 slots: cold forks,"map, replies only",1,14.113,83.983
+6,32 slots: cold forks,"list (CA31S), replies only",1,15.046,86.962
+6,32 slots: cold forks,"map, replies and charge",1,13.591,91.701
+6,32 slots: cold forks,"list (CA31S), replies and charge",1,16.373,94.681
+6,32 slots: hot forks,"map, replies only",1,15.530,84.027
+6,32 slots: hot forks,"list (CA31S), replies only",1,14.834,87.009
+6,32 slots: hot forks,"map, replies and charge",1,21.815,91.752
+6,32 slots: hot forks,"list (CA31S), replies and charge",1,16.225,94.734
+6,32 slots: hot forks that each clear all for themselves,"map, replies only",1,14.832,86.617
+6,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,17.160,89.541
+6,32 slots: hot forks that each clear all for themselves,"map, replies and charge",1,15.229,97.030
+6,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,17.995,99.954
+6,"32 slots: hot, 2,048 times a fork and its release","map, replies only",1,15.040,111.391
+6,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,13.954,103.349
+6,"32 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,17.210,129.926
+6,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,14.427,121.884
+6,"32 slots: hot, one name of eight stays","map, replies only",1,21.797,114.023
+6,"32 slots: hot, one name of eight stays","list (CA31S), replies only",1,18.300,115.334
+6,"32 slots: hot, one name of eight stays","map, replies and charge",1,18.120,124.831
+6,"32 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,16.430,126.142
+6,"32 slots: hot, lookups of names that nobody has","map, replies only",1,10.391,35.769
+7,256 slots: each opened for itself,"map, replies and charge",1,37.816,150.613
+7,256 slots: each opened for itself,"list (CA31S), replies and charge",1,41.488,183.518
+7,256 slots: cold forks,"map, replies only",1,16.361,106.515
+7,256 slots: cold forks,"list (CA31S), replies only",1,28.902,146.151
+7,256 slots: cold forks,"map, replies and charge",1,18.292,117.524
+7,256 slots: cold forks,"list (CA31S), replies and charge",1,36.571,157.160
+7,256 slots: hot forks,"map, replies only",1,23.905,106.515
+7,256 slots: hot forks,"list (CA31S), replies only",1,26.101,146.171
+7,256 slots: hot forks,"map, replies and charge",1,19.302,117.533
+7,256 slots: hot forks,"list (CA31S), replies and charge",1,27.912,157.189
+7,256 slots: hot forks that each clear all for themselves,"map, replies only",1,30.987,145.668
+7,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,39.765,182.369
+7,256 slots: hot forks that each clear all for themselves,"map, replies and charge",1,34.734,166.390
+7,256 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,41.867,203.092
+7,"256 slots: hot, 2,048 times a fork and its release","map, replies only",1,18.184,123.652
+7,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,18.099,124.804
+7,"256 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,18.382,144.169
+7,"256 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,18.200,145.321
+7,"256 slots: hot, one name of eight stays","map, replies only",1,41.849,420.167
+7,"256 slots: hot, one name of eight stays","list (CA31S), replies only",1,51.436,458.443
+7,"256 slots: hot, one name of eight stays","map, replies and charge",1,44.978,471.727
+7,"256 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,50.303,510.004
+7,"256 slots: hot, lookups of names that nobody has","map, replies only",1,9.701,49.484
+7,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,18.999,54.883
+7,"256 slots: hot, lookups of names that nobody has","map, replies and charge",1,11.358,56.969
+7,"256 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,19.177,62.368
+7,1024 slots: each opened for itself,"map, replies only",1,141.548,482.910
+7,1024 slots: each opened for itself,"list (CA31S), replies only",1,156.621,583.440
+7,1024 slots: each opened for itself,"map, replies and charge",1,149.329,524.992
+7,1024 slots: each opened for itself,"list (CA31S), replies and charge",1,177.497,625.522
+7,1024 slots: cold forks,"map, replies only",1,25.259,194.765
+7,1024 slots: cold forks,"list (CA31S), replies only",1,75.885,404.108
+7,1024 slots: cold forks,"map, replies and charge",1,25.421,221.245
+7,1024 slots: cold forks,"list (CA31S), replies and charge",1,95.444,430.588
+7,1024 slots: hot forks,"map, replies only",1,23.488,194.666
+7,1024 slots: hot forks,"list (CA31S), replies only",1,77.712,404.123
+7,1024 slots: hot forks,"map, replies and charge",1,30.881,221.159
+7,1024 slots: hot forks,"list (CA31S), replies and charge",1,92.249,430.616
+7,1024 slots: hot forks that each clear all for themselves,"map, replies only",1,182.234,633.974
+7,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,213.070,816.494
+7,1024 slots: hot forks that each clear all for themselves,"map, replies and charge",1,192.695,695.037
+7,1024 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,217.913,877.557
+7,"1024 slots: hot, 2,048 times a fork and its release","map, replies only",1,22.359,168.498
+7,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,46.371,218.313
+7,"1024 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,28.265,196.565
+7,"1024 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,48.835,246.379
+7,"1024 slots: hot, one name of eight stays","map, replies only",1,159.659,2489.522
+7,"1024 slots: hot, one name of eight stays","list (CA31S), replies only",1,242.098,2751.475
+7,"1024 slots: hot, one name of eight stays","map, replies and charge",1,191.933,2887.653
+7,"1024 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,266.368,3149.606
+7,"1024 slots: hot, lookups of names that nobody has","map, replies only",1,16.666,108.813
+7,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,62.152,183.739
+7,"1024 slots: hot, lookups of names that nobody has","map, replies and charge",1,19.407,127.080
+7,"1024 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,64.467,202.006
+7,4096 slots: each opened for itself,"map, replies only",1,819.079,2741.150
+7,4096 slots: each opened for itself,"list (CA31S), replies only",1,837.053,3052.764
+7,4096 slots: each opened for itself,"map, replies and charge",1,821.639,2934.707
+7,4096 slots: each opened for itself,"list (CA31S), replies and charge",1,843.352,3246.321
+7,4096 slots: cold forks,"map, replies only",1,94.131,780.743
+7,4096 slots: cold forks,"list (CA31S), replies only",1,434.168,1963.542
+7,4096 slots: cold forks,"map, replies and charge",1,83.755,933.985
+7,4096 slots: cold forks,"list (CA31S), replies and charge",1,437.260,2116.784
+7,4096 slots: hot forks,"map, replies only",1,71.594,780.216
+7,4096 slots: hot forks,"list (CA31S), replies only",1,623.315,1963.310
+7,4096 slots: hot forks,"map, replies and charge",1,79.431,933.493
+7,4096 slots: hot forks,"list (CA31S), replies and charge",1,434.165,2116.587
+7,4096 slots: hot forks that each clear all for themselves,"map, replies only",1,1412.957,4343.540
+7,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,1682.271,5992.478
+7,4096 slots: hot forks that each clear all for themselves,"map, replies and charge",1,1432.246,4695.012
+7,4096 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,1911.826,6343.949
+7,"4096 slots: hot, 2,048 times a fork and its release","map, replies only",1,44.264,416.064
+7,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,247.276,795.222
+7,"4096 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,55.359,486.139
+7,"4096 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,248.202,865.297
+7,"4096 slots: hot, one name of eight stays","map, replies only",1,1545.674,27420.178
+7,"4096 slots: hot, one name of eight stays","list (CA31S), replies only",1,2566.009,29830.185
+7,"4096 slots: hot, one name of eight stays","map, replies and charge",1,1873.656,32407.330
+7,"4096 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,2983.325,34817.337
+7,"4096 slots: hot, lookups of names that nobody has","map, replies only",1,53.718,580.166
+7,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,453.849,1565.018
+7,"4096 slots: hot, lookups of names that nobody has","map, replies and charge",1,62.419,688.752
+7,"4096 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,452.014,1673.603
+7,start and stop,-,0,0.694,0.073
+7,1 slot: each opened for itself,"map, replies only",1,18.481,76.995
+7,1 slot: each opened for itself,"list (CA31S), replies only",1,13.186,77.175
+7,1 slot: each opened for itself,"map, replies and charge",1,13.968,82.003
+7,1 slot: each opened for itself,"list (CA31S), replies and charge",1,13.765,82.182
+7,32 slots: each opened for itself,"map, replies only",1,21.958,85.574
+7,32 slots: each opened for itself,"list (CA31S), replies only",1,17.301,88.459
+7,32 slots: each opened for itself,"map, replies and charge",1,16.435,95.699
+7,32 slots: each opened for itself,"list (CA31S), replies and charge",1,17.655,98.583
+7,32 slots: cold forks,"map, replies only",1,14.941,83.983
+7,32 slots: cold forks,"list (CA31S), replies only",1,16.198,86.962
+7,32 slots: cold forks,"map, replies and charge",1,15.548,91.701
+7,32 slots: cold forks,"list (CA31S), replies and charge",1,16.409,94.681
+7,32 slots: hot forks,"map, replies only",1,14.395,84.027
+7,32 slots: hot forks,"list (CA31S), replies only",1,13.277,87.009
+7,32 slots: hot forks,"map, replies and charge",1,15.273,91.752
+7,32 slots: hot forks,"list (CA31S), replies and charge",1,14.704,94.734
+7,32 slots: hot forks that each clear all for themselves,"map, replies only",1,15.036,86.617
+7,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies only",1,15.700,89.541
+7,32 slots: hot forks that each clear all for themselves,"map, replies and charge",1,16.765,97.030
+7,32 slots: hot forks that each clear all for themselves,"list (CA31S), replies and charge",1,19.886,99.954
+7,"32 slots: hot, 2,048 times a fork and its release","map, replies only",1,15.088,111.391
+7,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies only",1,14.243,103.349
+7,"32 slots: hot, 2,048 times a fork and its release","map, replies and charge",1,17.493,129.926
+7,"32 slots: hot, 2,048 times a fork and its release","list (CA31S), replies and charge",1,17.997,121.884
+7,"32 slots: hot, one name of eight stays","map, replies only",1,24.786,114.023
+7,"32 slots: hot, one name of eight stays","list (CA31S), replies only",1,17.706,115.334
+7,"32 slots: hot, one name of eight stays","map, replies and charge",1,17.672,124.831
+7,"32 slots: hot, one name of eight stays","list (CA31S), replies and charge",1,18.701,126.142
+7,"32 slots: hot, lookups of names that nobody has","map, replies only",1,9.177,35.769
+7,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies only",1,13.315,33.809
+7,"32 slots: hot, lookups of names that nobody has","map, replies and charge",1,10.294,40.998
+7,"32 slots: hot, lookups of names that nobody has","list (CA31S), replies and charge",1,11.737,39.038
+7,256 slots: each opened for itself,"map, replies only",1,37.012,133.072
+7,256 slots: each opened for itself,"list (CA31S), replies only",1,38.721,165.977

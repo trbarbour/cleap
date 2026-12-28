@@ -184,10 +184,14 @@ module _ {A : Set} (p : Policy) where
     go r = on-release p s b x i all r , release-table r t
   told-by (clear n bs) (pool s b x i all) t = clear-by s b x i bs all (taken name-of n all) t
 
+  -- One command's outcome, and what comes after it. The two cases say the same (`settled-is`).
+  -- They are apart so that a compiled program brings the table up to date with each command.
+  -- Otherwise releases that nobody asks about are put off, and hold on to the sessions before.
+  settled : (Pool A → Table → List (Tabled A)) → Tabled A → List (Tabled A)
+  settled next ((o , P) , table rs zero)    = ((o , P) , table rs zero) ∷ next P (table rs zero)
+  settled next ((o , P) , table rs (suc n)) = ((o , P) , table rs (suc n)) ∷ next P (table rs (suc n))
+
   -- What is told, and the pool and the table behind each command
   history-by : List (Command A) → Pool A → Table → List (Tabled A)
   history-by []       P t = []
-  history-by (c ∷ cs) P t = go (told-by c P t)
-    where
-    go : Tabled A → List (Tabled A)
-    go ((o , P′) , t′) = ((o , P′) , t′) ∷ history-by cs P′ t′
+  history-by (c ∷ cs) P t = settled (history-by cs) (told-by c P t)

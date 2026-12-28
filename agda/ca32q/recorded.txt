@@ -1,0 +1,26 @@
+choices that the hunt with a credit passes / its calls to look a bit up / calls of the ordinary search / calls of sameID, in all parts of the program
+case | the search; its first reply; the whole hunt: what it says, probes, credit | at once | 2 probes with a list | 2 probes | 128 probes | credit 1,000 | credit 20,000 | credit 200,000 | ordinary
+computed, up to 120, cut | c, 0 answers; u; p 1, 43440 | 0 / 0 / 3781 / 2461960 | 0 / 0 / 0 / 575960 | 120 / 14400 / 0 / 0 | 120 / 14400 / 0 / 0 | 18 / 324 / 3781 / 2461960 | 82 / 6716 / 3781 / 2461960 | 120 / 14400 / 0 / 0 | 0 / 0 / 3781 / 2461960
+the same, a guide that misses | c, 0 answers; u; p 2, 43446 | 0 / 0 / 3781 / 75091120 | 0 / 0 / 1 / 73205126 | 122 / 14406 / 0 / 72629160 | 122 / 14406 / 0 / 72629160 | 20 / 330 / 3781 / 75091120 | 84 / 6716 / 3781 / 75091120 | 122 / 14406 / 0 / 72629160 | 0 / 0 / 3781 / 75091120
+dependent, long, cut | c, 0 answers; u; p 2, 183038 | 0 / 0 / 29906 / 50730743 | 0 / 0 / 1 / 4546926 | 607 / 91228 / 0 / 0 | 607 / 91228 / 0 / 0 | 21 / 316 / 29906 / 50730743 | 84 / 6571 / 29906 / 50730743 | 607 / 91228 / 0 / 0 | 0 / 0 / 29906 / 50730743
+dependent, up to 2, no path, cut | c, 0 answers; u; n 366, 1086773 | 0 / 0 / 9068 / 2412550 | 0 / 0 / 9070 / 2860685 | 372 / 22617 / 9068 / 2412550 | 8432 / 392373 / 9068 / 2412550 | 23 / 315 / 9068 / 2412550 | 210 / 11661 / 9068 / 2412550 | 3921 / 177286 / 9068 / 2412550 | 0 / 0 / 9068 / 2412550
+dependent, no answers, ends | e, 0 answers; u; n 2541, 496920 | 0 / 0 / 38861 / 1615482 | 0 / 0 / 38863 / 1636541 | 162 / 2979 / 38861 / 1615482 | 4758 / 66049 / 38861 / 1615482 | 18 / 324 / 38861 / 1615482 | 721 / 11256 / 38861 / 1615482 | 10676 / 141360 / 38861 / 1615482 | 0 / 0 / 38861 / 1615482
+dependent, no answers, cut | c, 0 answers; u; n 2541, 496920 | 0 / 0 / 7439 / 229696 | 0 / 0 / 7441 / 250755 | 162 / 2979 / 7439 / 229696 | 4758 / 66049 / 7439 / 229696 | 18 / 324 / 7439 / 229696 | 721 / 11256 / 7439 / 229696 | 10676 / 141360 / 7439 / 229696 | 0 / 0 / 7439 / 229696
+dependent, 62 answers, cut | c, 62 answers; u; n 2541, 496920 | 0 / 0 / 2622 / 649503 | 0 / 0 / 2624 / 670562 | 162 / 2979 / 2622 / 649503 | 4758 / 66049 / 2622 / 649503 | 18 / 324 / 2622 / 649503 | 721 / 11256 / 2622 / 649503 | 10676 / 141360 / 2622 / 649503 | 0 / 0 / 35559 / 1552035
+both-after, ends | e, 0 answers; u; n 82, 9854 | 0 / 0 / 163 / 42803 | 0 / 0 / 165 / 85606 | 81 / 3206 / 163 / 42803 | 81 / 3206 / 163 / 42803 | 19 / 328 / 163 / 42803 | 81 / 3206 / 163 / 42803 | 81 / 3206 / 163 / 42803 | 0 / 0 / 163 / 42803
+both-after, cut | c, 0 answers; u; n 82, 9854 | 0 / 0 / 119 / 18103 | 0 / 0 / 121 / 60906 | 81 / 3206 / 119 / 18103 | 81 / 3206 / 119 / 18103 | 19 / 328 / 119 / 18103 | 81 / 3206 / 119 / 18103 | 81 / 3206 / 119 / 18103 | 0 / 0 / 119 / 18103
+two-hidden, cut | c, 0 answers; u; p 44, 15970 | 0 / 0 / 1641 / 335834 | 0 / 0 / 1643 / 357324 | 43 / 1613 / 1641 / 335834 | 163 / 5140 / 0 / 0 | 20 / 332 / 1641 / 335834 | 163 / 5140 / 0 / 0 | 163 / 5140 / 0 / 0 | 0 / 0 / 1641 / 335834
+two-hidden, long, cut | c, 0 answers; u; p 124, 134210 | 0 / 0 / 14521 / 26252314 | 0 / 0 / 14523 / 26828764 | 123 / 14413 / 14521 / 26252314 | 483 / 44180 / 0 / 0 | 20 / 332 / 14521 / 26252314 | 84 / 6698 / 14521 / 26252314 | 483 / 44180 / 0 / 0 | 0 / 0 / 14521 / 26252314
+
+compared: 235385 requests, 127151 of them hunts alone, 89162 after decisions; 12 malformed requests refused
+of the hunts, with a path 54948, without one 2658, stopped for want of probes 29807, for want of credit 39738
+question | arguments | a path, with the most probes and the most credit it takes | none, the same
+change, a chain | 66 | 66: 1, 59 | 0: 0, 0
+weighed, a computed number | 44 | 44: 1, 33 | 0: 0, 0
+bundle, a dependent draw | 54 | 36: 2, 66 | 18: 12, 330
+crossed, two draws that exclude each other | 5 | 0: 0, 0 | 5: 4, 64
+kept-and-read, a draw that may be hidden | 26 | 26: 1, 42 | 0: 0, 0
+kept-only, the same | 26 | 26: 1, 42 | 0: 0, 0
+both-after, an answer with more keys than its guard | 31 | 16: 2, 32 | 15: 6, 50
+one-after, the same guard | 31 | 16: 2, 32 | 15: 6, 50
+two-hidden, a path that departs twice | 36 | 36: 6, 162 | 0: 0, 0
