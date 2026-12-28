@@ -283,8 +283,8 @@ def compared(program: Program) -> list[str]:
         seen["  those that gain are better than all"] += known[2] < known[1]
         seen["  the best choice is better than those that gain"] += a.highest(a.any_choice, order) < known[2]
         seen["the programs: CA31D's upper limit isn't the number, with enough solves"] += before[1] > union
-        seen["  with all earlier blocks it isn't either"] += everyone[1] > union
-        seen["  with those that gain it isn't either"] += gaining[1] > union
+        seen["  the program with all earlier blocks doesn't end at it either"] += everyone[1] > union
+        seen["  the program with those that gain doesn't end at it either"] += gaining[1] > union
         seen["  those that gain are worse than all, because of what isn't solved"] += gaining[1] > everyone[1]
         for name, end in (("all", everyone), ("those that gain", gaining)):
             seen[f"  {name}: triples are solved after CA31D's way"] += end[3] > 0

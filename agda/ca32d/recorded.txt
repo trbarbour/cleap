@@ -2,13 +2,15 @@ compared: 9697 families of up to 7 blocks, with every number of solves from none
 families: 9697
 allowances: 312184
 with everything solved, along the plan: CA31D's limit isn't the number: 687
-  with all earlier blocks it isn't either: 632
-  with those that gain it isn't either: 325
+  with all earlier blocks it isn't either: 316
+  with those that gain it isn't either: 163
   with the best choice for each block it isn't either: 149
   all earlier blocks are better than CA31D: 472
   those that gain are better than all: 161
   the best choice is better than those that gain: 17
 the programs: CA31D's upper limit isn't the number, with enough solves: 687
+  the program with all earlier blocks doesn't end at it either: 316
+  the program with those that gain doesn't end at it either: 162
   those that gain are worse than all, because of what isn't solved: 0
   all: triples are solved after CA31D's way: 425
   all: and they make the upper limit smaller than without: 255

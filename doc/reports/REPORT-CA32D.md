@@ -97,11 +97,11 @@ All earlier blocks are better than CA31D for 11,040 families, the review's count
 | With everything solved | Families |
 | --- | --- |
 | CA31D's limit isn't the number | 687 |
-| All earlier blocks' isn't | 632 |
-| That of those that gain isn't | 325 |
+| All earlier blocks' isn't | 316 |
+| That of those that gain isn't | 163 |
 | That of the best choice for each block isn't | 149 |
 
-The best choice is better than those that gain in 17 families. It needs up to 2ᵏ choices for k earlier blocks. In the remaining families the plan's other questions, or tuples in four blocks, leave a gap that no choice closes. The families are made to overlap, so the shares say nothing about real queries.
+The best choice is better than those that gain in 17 families. It needs up to 2ᵏ choices for k earlier blocks. The programs themselves, with enough solves, don't end at the number in 687, 316 and 162 families. In the remaining families the plan's other questions, or tuples in four blocks, leave a gap that no choice closes. The families are made to overlap, so the shares say nothing about real queries.
 
 ## 6. Counted and measured
 
