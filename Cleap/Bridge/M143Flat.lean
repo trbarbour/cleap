@@ -1,5 +1,5 @@
 import Cleap.Bridge.M117Early
-import Cleap.Bridge.NegFind
+import Cleap.Bridge.NegFindParts
 
 /-!
 # Cleap.Bridge.M143Flat: a result that adds any number of numbers, as one sum (step M143)
