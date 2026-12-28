@@ -48,7 +48,7 @@ info: no result at this input, since these can't hold together:
   guard 1: 3 ≤ 2·x
   guard 2: 2·x + x#2 ≤ 5
   guard 3: 2 ≤ x#2
-hi: how it has to change isn't read for a query that gives names to sums
+hi: how it has to change isn't read for a query that names sums, or whose result adds more than two numbers
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in

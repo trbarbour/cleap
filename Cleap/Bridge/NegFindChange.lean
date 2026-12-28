@@ -202,7 +202,7 @@ def replyText (a : Asked) (name : String) (i : Nat) (r : Reply) (lim : M92Joint.
   let line : MetaM String := match r with
     | .direct (.no _ _ none _) => do
       if ← isPlain a then return (← change a i lim).text name
-      return s!"{name}: how it has to change isn't read for a query that gives names to sums"
+      return s!"{name}: how it has to change isn't read for a query that names sums, or whose result adds more than two numbers"
     | .direct (.yes ..) => return s!"{name}: no change is needed"
     | .direct (.no _ _ (some _) _) => return s!"{name}: how it has to change is only said for a request for any result (`Request.any`)"
     | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"
