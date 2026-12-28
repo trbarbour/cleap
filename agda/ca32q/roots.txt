@@ -1,0 +1,8 @@
+clients/CA32Q/Bound.agda
+clients/CA32Q/Controls.agda
+clients/CA32Q/Credit.agda
+clients/CA32Q/Desk.agda
+clients/CA32Q/Join.agda
+clients/CA32Q/Metered.agda
+clients/CA32Q/Queries.agda
+clients/CA32Q/Right.agda

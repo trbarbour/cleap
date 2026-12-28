@@ -1,0 +1,4 @@
+clients/CA32M/Moving.agda
+clients/CA32M/Steps.agda
+clients/CA32M/Right.agda
+clients/CA32M/Controls.agda

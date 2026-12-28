@@ -1,0 +1,37 @@
+6,000 requests a line: whole corners tried in the first half, in the second, and those that break a guard, with the smallest such request
+evict false, 2 unknowns, 2 guards, 3 places: 3078, 601, 0
+evict false, 2 unknowns, 2 guards, 4 places: 3393, 584, 0
+evict false, 2 unknowns, 2 guards, 5 places: 3569, 433, 0
+evict false, 2 unknowns, 3 guards, 4 places: 2304, 500, 0
+evict false, 2 unknowns, 3 guards, 5 places: 2519, 382, 0
+evict false, 2 unknowns, 3 guards, 6 places: 2628, 282, 0
+evict false, 3 unknowns, 3 guards, 4 places: 2913, 571, 0
+evict false, 3 unknowns, 3 guards, 5 places: 3166, 534, 0
+evict false, 3 unknowns, 3 guards, 6 places: 3337, 464, 0
+evict false, 3 unknowns, 4 guards, 5 places: 1704, 754, 0
+evict false, 3 unknowns, 4 guards, 6 places: 1829, 843, 0
+evict false, 3 unknowns, 4 guards, 7 places: 1945, 862, 0
+evict false, 3 unknowns, 5 guards, 6 places: 1502, 475, 0
+evict false, 3 unknowns, 5 guards, 7 places: 1601, 440, 0
+evict false, 3 unknowns, 5 guards, 8 places: 1676, 389, 0
+evict false, 4 unknowns, 5 guards, 6 places: 1838, 744, 0
+evict false, 4 unknowns, 5 guards, 7 places: 1954, 745, 0
+evict false, 4 unknowns, 5 guards, 8 places: 2038, 743, 0
+evict true, 2 unknowns, 2 guards, 3 places: 3078, 822, 97  [([0, -3], 1), ([-4, 2], -5)]
+evict true, 2 unknowns, 2 guards, 4 places: 3393, 512, 0
+evict true, 2 unknowns, 2 guards, 5 places: 3569, 393, 0
+evict true, 2 unknowns, 3 guards, 4 places: 2304, 722, 252  [([2, -2], -1), ([-2, -3], 1), ([1, 2], -3)]
+evict true, 2 unknowns, 3 guards, 5 places: 2519, 391, 59  [([-2, -1], 1), ([-3, 4], -2), ([2, -4], 0)]
+evict true, 2 unknowns, 3 guards, 6 places: 2628, 268, 2  [([-1, 4], -6), ([-3, 0], 1), ([-3, 4], -3)]
+evict true, 3 unknowns, 3 guards, 4 places: 2913, 849, 170  [([-3, 0, 0], 1), ([3, -3, -2], -3), ([2, -1, -3], 0)]
+evict true, 3 unknowns, 3 guards, 5 places: 3166, 683, 120  [([2, -3, 2], 5), ([-2, 0, -2], 1), ([-3, 0, 1], -3)]
+evict true, 3 unknowns, 3 guards, 6 places: 3337, 534, 97  [([-2, 1, 1], -2), ([3, 2, -3], 2), ([1, -2, 1], 0)]
+evict true, 3 unknowns, 4 guards, 5 places: 1704, 736, 30  [([-3, 0, 0], 1), ([0, 0, 5], -2), ([0, -5, 0], 17), ([4, 4, 1], -20)]
+evict true, 3 unknowns, 4 guards, 6 places: 1829, 718, 0
+evict true, 3 unknowns, 4 guards, 7 places: 1945, 684, 0
+evict true, 3 unknowns, 5 guards, 6 places: 1502, 824, 389  [([1, 0, 0], -2), ([-3, -1, 3], 5), ([0, 0, -3], 1), ([-1, 3, 3], 0), ([-1, 0, -3], -2)]
+evict true, 3 unknowns, 5 guards, 7 places: 1601, 474, 83  [([2, -2, 0], -3), ([0, 2, 2], -3), ([-2, -1, 2], 2), ([-1, -3, 0], 2), ([2, 2, -2], -5)]
+evict true, 3 unknowns, 5 guards, 8 places: 1676, 417, 62  [([2, -2, 0], -3), ([0, 2, 2], -3), ([-2, -1, 2], 2), ([-1, -3, 0], 2), ([2, 2, -2], -5)]
+evict true, 4 unknowns, 5 guards, 6 places: 1838, 1422, 698  [([-2, 0, -1, 0], 1), ([2, 0, 1, 1], -3), ([3, -2, 1, -2], 0), ([-3, 2, 0, -1], -5), ([-1, 1, 3, 0], 0)]
+evict true, 4 unknowns, 5 guards, 7 places: 1954, 821, 126  [([-1, 2, -2, 1], 1), ([2, 0, -3, 2], 0), ([1, 2, 0, 2], -4), ([-3, 0, 3, -1], 2), ([1, 0, 0, -2], -2)]
+evict true, 4 unknowns, 5 guards, 8 places: 2038, 794, 126  [([-1, 2, -2, 1], 1), ([2, 0, -3, 2], 0), ([1, 2, 0, 2], -4), ([-3, 0, 3, -1], 2), ([1, 0, 0, -2], -2)]

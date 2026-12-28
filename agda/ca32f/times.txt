@@ -1,0 +1,28 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | rule, checkpoints | parts | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | - | 0 | 0.87 (0.79-1.33) | 0.07 | 0.05
+40 blocks in a path | no sweep, 0 | 20 x 39 | 1 | 210.41 (208.30-236.47) | 860.29 | 1.64
+40 blocks in a path | near sweep, 0 | 20 x 39 | 1 | 278.11 (265.29-475.80) | 908.67 | 1.61
+40 blocks in a path | no sweep, 39 | 20 x 39 | 1 | 271.89 (258.66-459.83) | 882.11 | 1.63
+40 blocks in a path | near sweep, 39 | 20 x 39 | 1 | 312.12 (307.11-348.45) | 930.46 | 1.65
+40 blocks in a chain | no sweep, 0 | 20 x 39 | 1 | 24.79 (23.33-28.11) | 59.26 | 1.42
+40 blocks in a chain | near sweep, 0 | 20 x 39 | 1 | 30.47 (28.31-44.99) | 66.79 | 1.36
+40 blocks in a chain | no sweep, 39 | 20 x 39 | 1 | 29.28 (25.23-40.51) | 59.27 | 1.41
+40 blocks in a chain | near sweep, 39 | 20 x 39 | 1 | 31.60 (28.19-47.69) | 66.79 | 1.36
+40 blocks in two chains | no sweep, 0 | 20 x 39 | 1 | 71.42 (64.98-98.22) | 247.73 | 0.70
+40 blocks in two chains | near sweep, 0 | 20 x 39 | 1 | 132.46 (124.27-135.95) | 267.96 | 2.96
+40 blocks in two chains | no sweep, 39 | 20 x 39 | 1 | 153.46 (147.25-163.69) | 295.88 | 0.70
+40 blocks in two chains | near sweep, 39 | 20 x 39 | 1 | 169.65 (160.41-183.67) | 290.01 | 2.96
+40 blocks with two images | no sweep, 0 | 20 x 39 | 1 | 38.06 (36.54-39.83) | 125.14 | 0.51
+40 blocks with two images | near sweep, 0 | 20 x 39 | 1 | 58.62 (55.24-63.62) | 65.02 | 3.01
+40 blocks with two images | no sweep, 39 | 20 x 39 | 1 | 17.25 (15.43-25.38) | 19.54 | 0.52
+40 blocks with two images | near sweep, 39 | 20 x 39 | 1 | 66.18 (62.70-104.59) | 69.38 | 3.01
+40 blocks with two images, 24 names each | no sweep, 0 | 20 x 39 | 1 | 200.23 (193.20-323.85) | 846.13 | 1.76
+40 blocks with two images, 24 names each | near sweep, 0 | 20 x 39 | 1 | 89.42 (80.87-151.05) | 141.68 | 4.23
+40 blocks with two images, 24 names each | no sweep, 39 | 20 x 39 | 1 | 44.22 (42.62-52.53) | 109.37 | 1.74
+40 blocks with two images, 24 names each | near sweep, 39 | 20 x 39 | 1 | 98.01 (88.48-142.45) | 146.04 | 4.23
+40 blocks with eight images | no sweep, 0 | 20 x 39 | 1 | 38.87 (37.71-68.88) | 132.41 | 0.55
+40 blocks with eight images | near sweep, 0 | 20 x 39 | 1 | 101.54 (93.23-176.94) | 92.05 | 4.30
+40 blocks with eight images | no sweep, 39 | 20 x 39 | 1 | 40.00 (37.85-63.01) | 64.91 | 0.56
+40 blocks with eight images | near sweep, 39 | 20 x 39 | 1 | 102.47 (95.95-172.86) | 98.17 | 3.62

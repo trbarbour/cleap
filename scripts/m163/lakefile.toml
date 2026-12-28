@@ -1,0 +1,37 @@
+# Step M163: named sums in bounded work, outside the build. `measure.py` says how to use it. `Named` and `HeldAny` are step M154's, `Sums` is step M143's and `HeldOut` step M138's.
+name = "M163Any"
+defaultTargets = ["Shared", "HeldNames", "Doubling", "HeldAny", "HeldOut"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Shared"
+
+[[lean_lib]]
+name = "HeldNames"
+
+[[lean_lib]]
+name = "Doubling"
+
+[[lean_lib]]
+name = "Named"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "HeldAny"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "Sums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "HeldOut"
+srcDir = "../m138"

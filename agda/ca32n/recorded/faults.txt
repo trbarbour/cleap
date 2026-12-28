@@ -1,0 +1,9 @@
+nothing is changed: 0 sequences differ
+the nodes have no limit: 349 sequences differ
+the keys have no limit: 255 sequences differ
+what doesn't fit ends the shelf: 268 sequences differ
+a promise is charged nothing: 652 sequences differ
+a promise stays beside the summary that takes its place: 105 sequences differ
+a broken promise costs nothing: 69 sequences differ
+a promise is written and the label forgotten: 710 sequences differ
+a summary that is used isn't taken from its old place: 214 sequences differ
