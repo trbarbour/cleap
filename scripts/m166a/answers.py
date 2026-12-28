@@ -5,6 +5,7 @@
 DIR has before-1, after-1, after-2 and before-2. Exits with 1 if a claim fails.
 """
 
+import re
 import statistics
 import sys
 from collections import Counter
@@ -15,15 +16,19 @@ from typing import Final
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "m128a"))
 from compare import MORE_US, Answer, Side, read  # noqa: E402
 
-THEOREM: Final = "m139a"
+THEOREM: Final = ".m139a"
+CONSTANT: Final = re.compile(r"([^\s:]+):(\d+):(none|\(some \d+\)):(\[[^\]]*\])")
+"""A name, a hash of its type, one of its value or proof, and its axioms."""
 
 
 def claimed(constants: str) -> str:
     """The theorem with its statement and axioms, and the other constants with their names and axioms."""
-    out: list[str] = []
-    for constant in filter(None, constants.replace(", ", ",").split(" ")):
-        name, statement, _, axioms = constant.split(":", 3) if ":" in constant else (constant, "", "", "")
-        out.append(f"{name}:{statement if name == THEOREM else ''}:{axioms}")
+    found = CONSTANT.findall(constants)
+    if "".join(constants.split()) != "".join("".join(f"{n}:{t}:{p}:{a}".split()) for n, t, p, a in found):
+        raise ValueError(f"not a list of constants: {constants}")
+    out = [f"{name}:{statement if name.endswith(THEOREM) else ''}:{axioms}" for name, statement, _, axioms in found]
+    if out and not any(THEOREM + ":" in c for c in out):
+        raise SystemExit(f"constants without the theorem: {constants}")
     return " ".join(out)
 
 
@@ -50,8 +55,6 @@ def main() -> int:
     where = Path(sys.argv[1])
     before, after = (read([where / f"{side}-{i}" for i in (1, 2)]) for side in ("before", "after"))
     old, new = of_claims(before), of_claims(after)
-    if not any(THEOREM + ":" in a.constants for a in new.values()):
-        raise SystemExit("no accepted request has the theorem")
     wrong = failures(old, new)
     for (valid, was, now), n in sorted(Counter((a.valid, old[t].kind(), a.kind()) for t, a in new.items()).items()):
         print(f"{n:3} {'right' if valid else 'wrong'} evidence: {was} -> {now}")

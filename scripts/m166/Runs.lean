@@ -18,7 +18,8 @@ open Cleap.Bridge.LeastPoint (Con system)
 open Cleap.Bridge.SumFibre (numIx)
 open Cleap.Bridge.M23Round M121Measure
 open Cleap.Bridge.M159Confirm (Part Check runWith packedCheck pickedCheck plainCheck)
-open Cleap.Bridge.M166Guards (rowsCheck pickedRows thinRows thinCon)
+open Cleap.Bridge.M166Guards (rowsCheck pickedRows)
+open Cleap.Bridge.M166Rows (thinRows thinCon)
 open Cleap.Source (Ty Ctx)
 
 namespace M166Runs
