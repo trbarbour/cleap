@@ -1,0 +1,57 @@
+compared: 4257 lists of up to 8 demands of 0 to 3 units, in pieces of 1 to 3: each reply and the last one, or sums over the replies; in pieces, in one batch, kept and then used, a code check for each piece, stopped, and stopped and gone on
+  about one question: 696
+  about two: 3561
+  without a demand: 510
+  another code without a demand, refused before the first piece, and let through if each piece is checked: 420
+  one question, more than one piece: 446
+  one question, a piece with no unit at all: 254
+  one question, stopped before the last demand: 386
+  one question, stopped behind a decisive reply with demands to come: 317
+  one question, decided on the way: 479
+noticed: after a stop, gone on from the ticket of the start, other replies in 398 lists
+refused: 6 malformed requests
+what one request enters: steps over two codes (CA30J.Tied.same-code), starts of the solver (CA15A.Solve.store), steps to the split that is opened (CA28F.Inspect.open-at), bounds of a piece that are added (its bounds-in).
+Ways, with the length of a piece: P in pieces, G in pieces with a stop half way, I each piece with a code check, B one batch used as it comes, R one batch kept and then used
+target; demands | way | same-code | starts | open-at | bounds-in
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | P 16 | 2317 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | P 256 | 2317 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | G 256 | 4634 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | I 16 | 593152 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | I 256 | 37072 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | B 4096 | 2317 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands, one unit in each sixteenth | R 4096 | 2317 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands of 1 | P 16 | 2317 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands of 1 | P 256 | 2317 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands of 1 | G 256 | 4634 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands of 1 | I 16 | 593152 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands of 1 | I 256 | 37072 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands of 1 | B 4096 | 2317 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands of 1 | R 4096 | 2317 | 128 | 7808 | 16641
+half way, 128 of 256; 4096 demands of 0 | P 16 | 2317 | 0 | 0 | 1
+half way, 128 of 256; 4096 demands of 0 | P 256 | 2317 | 0 | 0 | 1
+half way, 128 of 256; 4096 demands of 0 | G 256 | 4634 | 0 | 0 | 1
+half way, 128 of 256; 4096 demands of 0 | I 16 | 593152 | 0 | 0 | 1
+half way, 128 of 256; 4096 demands of 0 | I 256 | 37072 | 0 | 0 | 1
+half way, 128 of 256; 4096 demands of 0 | B 4096 | 2317 | 0 | 0 | 1
+half way, 128 of 256; 4096 demands of 0 | R 4096 | 2317 | 0 | 0 | 1
+late, 257 of 256; 4096 demands, one unit in each sixteenth | P 16 | 2317 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands, one unit in each sixteenth | P 256 | 2317 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands, one unit in each sixteenth | G 256 | 4634 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands, one unit in each sixteenth | I 16 | 593152 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands, one unit in each sixteenth | I 256 | 37072 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands, one unit in each sixteenth | B 4096 | 2317 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands, one unit in each sixteenth | R 4096 | 2317 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands of 1 | P 16 | 2317 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands of 1 | P 256 | 2317 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands of 1 | G 256 | 4634 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands of 1 | I 16 | 593152 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands of 1 | I 256 | 37072 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands of 1 | B 4096 | 2317 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands of 1 | R 4096 | 2317 | 256 | 31871 | 65536
+late, 257 of 256; 4096 demands of 0 | P 16 | 2317 | 0 | 0 | 1
+late, 257 of 256; 4096 demands of 0 | P 256 | 2317 | 0 | 0 | 1
+late, 257 of 256; 4096 demands of 0 | G 256 | 4634 | 0 | 0 | 1
+late, 257 of 256; 4096 demands of 0 | I 16 | 593152 | 0 | 0 | 1
+late, 257 of 256; 4096 demands of 0 | I 256 | 37072 | 0 | 0 | 1
+late, 257 of 256; 4096 demands of 0 | B 4096 | 2317 | 0 | 0 | 1
+late, 257 of 256; 4096 demands of 0 | R 4096 | 2317 | 0 | 0 | 1
