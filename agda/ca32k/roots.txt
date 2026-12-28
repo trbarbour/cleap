@@ -1,0 +1,6 @@
+clients/CA32K/Index.agda
+clients/CA32K/Laws.agda
+clients/CA32K/Named.agda
+clients/CA32K/Agree.agda
+clients/CA32K/Small.agda
+clients/CA32K/Controls.agda

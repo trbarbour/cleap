@@ -1,0 +1,137 @@
+compared, each history: what is told, by the sessions in a map and by CA31S's list; after each command the total and every row of the table, with its identity,
+references and places, by both; and for the map the number of sessions and nodes, and each session's family, entry and places.
+requests: 2135
+lookups of a name that was released: 8415
+lookups of a name that was not given: 15855
+histories: 8540
+commands in them: 204960
+longer indexes kept: 7223
+  that other sessions get too, which had none: 1191
+  that other sessions get too, in place of the older one: 563
+  whose older one goes stale: 1786
+  while another session of the family keeps an index of its own: 247
+releases of the last reference: 2012
+growths that fail: 10803
+releases of another reference: 1993
+parts cleared of an entry that others keep: 974
+noticed: a table in which a new row counts the session that asked is another one in 3962 histories
+refused: 11 malformed requests
+8 keys, 16 paths, 2048 lookups. What one history enters. Search: how often a node or a session, or an end, is met by a search for a name, and by
+a change under one name in the map. Passes: how often one is met when a longer index is handed to the family and its members are counted. The table is the same in both.
+history | way | met by searches | met by changes under one name | met by passes over all | most charged | charged at the end
+1 slot: each opened for itself | map, replies only | 2049 | 1 | 4 | - | -
+1 slot: each opened for itself | list (CA31S), replies only | 2049 | 0 | 1 | - | -
+1 slot: each opened for itself | map, replies and charge | 2049 | 1 | 4 | 8 | 0
+1 slot: each opened for itself | list (CA31S), replies and charge | 2049 | 0 | 1 | 8 | 0
+32 slots: each opened for itself | map, replies only | 8775 | 254 | 4149 | - | -
+32 slots: each opened for itself | list (CA31S), replies only | 66064 | 0 | 2016 | - | -
+32 slots: each opened for itself | map, replies and charge | 8775 | 254 | 4149 | 256 | 0
+32 slots: each opened for itself | list (CA31S), replies and charge | 66064 | 0 | 2016 | 256 | 0
+32 slots: cold forks | map, replies only | 8806 | 254 | 769 | - | -
+32 slots: cold forks | list (CA31S), replies only | 66095 | 0 | 378 | - | -
+32 slots: cold forks | map, replies and charge | 8806 | 254 | 769 | 16 | 0
+32 slots: cold forks | list (CA31S), replies and charge | 66095 | 0 | 378 | 16 | 0
+32 slots: hot forks | map, replies only | 8807 | 254 | 645 | - | -
+32 slots: hot forks | list (CA31S), replies only | 66096 | 0 | 316 | - | -
+32 slots: hot forks | map, replies and charge | 8807 | 254 | 645 | 16 | 0
+32 slots: hot forks | list (CA31S), replies and charge | 66096 | 0 | 316 | 16 | 0
+32 slots: hot forks that each clear all for themselves | map, replies only | 8942 | 389 | 4155 | - | -
+32 slots: hot forks that each clear all for themselves | list (CA31S), replies only | 67120 | 0 | 2017 | - | -
+32 slots: hot forks that each clear all for themselves | map, replies and charge | 8942 | 389 | 4155 | 256 | 0
+32 slots: hot forks that each clear all for themselves | list (CA31S), replies and charge | 67120 | 0 | 2017 | 256 | 0
+32 slots: hot, 2,048 times a fork and its release | map, replies only | 22815 | 41346 | 6 | - | -
+32 slots: hot, 2,048 times a fork and its release | list (CA31S), replies only | 4157 | 0 | 1 | - | -
+32 slots: hot, 2,048 times a fork and its release | map, replies and charge | 22815 | 41346 | 6 | 8 | 8
+32 slots: hot, 2,048 times a fork and its release | list (CA31S), replies and charge | 4157 | 0 | 1 | 8 | 8
+32 slots: hot, one name of eight stays | map, replies only | 16266 | 3482 | 692 | - | -
+32 slots: hot, one name of eight stays | list (CA31S), replies only | 66530 | 0 | 316 | - | -
+32 slots: hot, one name of eight stays | map, replies and charge | 16266 | 3482 | 692 | 16 | 0
+32 slots: hot, one name of eight stays | list (CA31S), replies and charge | 66530 | 0 | 316 | 16 | 0
+32 slots: hot, lookups of names that nobody has | map, replies only | 12455 | 254 | 6 | - | -
+32 slots: hot, lookups of names that nobody has | list (CA31S), replies only | 68144 | 0 | 1 | - | -
+32 slots: hot, lookups of names that nobody has | map, replies and charge | 12455 | 254 | 6 | 8 | 0
+32 slots: hot, lookups of names that nobody has | list (CA31S), replies and charge | 68144 | 0 | 1 | 8 | 0
+256 slots: each opened for itself | map, replies only | 16218 | 3567 | 262639 | - | -
+256 slots: each opened for itself | list (CA31S), replies only | 557184 | 0 | 130816 | - | -
+256 slots: each opened for itself | map, replies and charge | 16218 | 3567 | 262639 | 2048 | 0
+256 slots: each opened for itself | list (CA31S), replies and charge | 557184 | 0 | 130816 | 2048 | 0
+256 slots: cold forks | map, replies only | 16473 | 3567 | 6139 | - | -
+256 slots: cold forks | list (CA31S), replies only | 557439 | 0 | 3066 | - | -
+256 slots: cold forks | map, replies and charge | 16473 | 3567 | 6139 | 16 | 0
+256 slots: cold forks | list (CA31S), replies and charge | 557439 | 0 | 3066 | 16 | 0
+256 slots: hot forks | map, replies only | 16474 | 3567 | 5119 | - | -
+256 slots: hot forks | list (CA31S), replies only | 557440 | 0 | 2556 | - | -
+256 slots: hot forks | map, replies and charge | 16474 | 3567 | 5119 | 16 | 0
+256 slots: hot forks | list (CA31S), replies and charge | 557440 | 0 | 2556 | 16 | 0
+256 slots: hot forks that each clear all for themselves | map, replies only | 18276 | 5369 | 262645 | - | -
+256 slots: hot forks that each clear all for themselves | list (CA31S), replies only | 622976 | 0 | 130817 | - | -
+256 slots: hot forks that each clear all for themselves | map, replies and charge | 18276 | 5369 | 262645 | 2048 | 0
+256 slots: hot forks that each clear all for themselves | list (CA31S), replies and charge | 622976 | 0 | 130817 | 2048 | 0
+256 slots: hot, 2,048 times a fork and its release | map, replies only | 24063 | 44034 | 6 | - | -
+256 slots: hot, 2,048 times a fork and its release | list (CA31S), replies only | 4605 | 0 | 1 | - | -
+256 slots: hot, 2,048 times a fork and its release | map, replies and charge | 24063 | 44034 | 6 | 8 | 8
+256 slots: hot, 2,048 times a fork and its release | list (CA31S), replies and charge | 4605 | 0 | 1 | 8 | 8
+256 slots: hot, one name of eight stays | map, replies only | 42928 | 40819 | 5172 | - | -
+256 slots: hot, one name of eight stays | list (CA31S), replies only | 561010 | 0 | 2556 | - | -
+256 slots: hot, one name of eight stays | map, replies and charge | 42928 | 40819 | 5172 | 16 | 0
+256 slots: hot, one name of eight stays | list (CA31S), replies and charge | 561010 | 0 | 2556 | 16 | 0
+256 slots: hot, lookups of names that nobody has | map, replies only | 20490 | 3567 | 6 | - | -
+256 slots: hot, lookups of names that nobody has | list (CA31S), replies only | 559488 | 0 | 1 | - | -
+256 slots: hot, lookups of names that nobody has | map, replies and charge | 20490 | 3567 | 6 | 8 | 0
+256 slots: hot, lookups of names that nobody has | list (CA31S), replies and charge | 559488 | 0 | 1 | 8 | 0
+1024 slots: each opened for itself | map, replies only | 27684 | 18400 | 4196331 | - | -
+1024 slots: each opened for itself | list (CA31S), replies only | 2621952 | 0 | 2096128 | - | -
+1024 slots: each opened for itself | map, replies and charge | 27684 | 18400 | 4196331 | 8192 | 0
+1024 slots: each opened for itself | list (CA31S), replies and charge | 2621952 | 0 | 2096128 | 8192 | 0
+1024 slots: cold forks | map, replies only | 28707 | 18400 | 24567 | - | -
+1024 slots: cold forks | list (CA31S), replies only | 2622975 | 0 | 12282 | - | -
+1024 slots: cold forks | map, replies and charge | 28707 | 18400 | 24567 | 16 | 0
+1024 slots: cold forks | list (CA31S), replies and charge | 2622975 | 0 | 12282 | 16 | 0
+1024 slots: hot forks | map, replies only | 28708 | 18400 | 20475 | - | -
+1024 slots: hot forks | list (CA31S), replies only | 2622976 | 0 | 10236 | - | -
+1024 slots: hot forks | map, replies and charge | 28708 | 18400 | 20475 | 16 | 0
+1024 slots: hot forks | list (CA31S), replies and charge | 2622976 | 0 | 10236 | 16 | 0
+1024 slots: hot forks that each clear all for themselves | map, replies only | 37936 | 27628 | 4196337 | - | -
+1024 slots: hot forks that each clear all for themselves | list (CA31S), replies only | 3671552 | 0 | 2096129 | - | -
+1024 slots: hot forks that each clear all for themselves | map, replies and charge | 37936 | 27628 | 4196337 | 8192 | 0
+1024 slots: hot forks that each clear all for themselves | list (CA31S), replies and charge | 3671552 | 0 | 2096129 | 8192 | 0
+1024 slots: hot, 2,048 times a fork and its release | map, replies only | 26623 | 53250 | 6 | - | -
+1024 slots: hot, 2,048 times a fork and its release | list (CA31S), replies only | 6141 | 0 | 1 | - | -
+1024 slots: hot, 2,048 times a fork and its release | map, replies and charge | 26623 | 53250 | 6 | 8 | 8
+1024 slots: hot, 2,048 times a fork and its release | list (CA31S), replies and charge | 6141 | 0 | 1 | 8 | 8
+1024 slots: hot, one name of eight stays | map, replies only | 130986 | 196441 | 20532 | - | -
+1024 slots: hot, one name of eight stays | list (CA31S), replies only | 2637298 | 0 | 10236 | - | -
+1024 slots: hot, one name of eight stays | map, replies and charge | 130986 | 196441 | 20532 | 16 | 0
+1024 slots: hot, one name of eight stays | list (CA31S), replies and charge | 2637298 | 0 | 10236 | 16 | 0
+1024 slots: hot, lookups of names that nobody has | map, replies only | 32780 | 18400 | 6 | - | -
+1024 slots: hot, lookups of names that nobody has | list (CA31S), replies only | 2625024 | 0 | 1 | - | -
+1024 slots: hot, lookups of names that nobody has | map, replies and charge | 32780 | 18400 | 6 | 8 | 0
+1024 slots: hot, lookups of names that nobody has | list (CA31S), replies and charge | 2625024 | 0 | 1 | 8 | 0
+4096 slots: each opened for itself | map, replies only | 65563 | 90061 | 33558503 | - | -
+4096 slots: each opened for itself | list (CA31S), replies only | 12584960 | 0 | 16775168 | - | -
+4096 slots: each opened for itself | map, replies and charge | 65563 | 90061 | 33558503 | 16384 | 0
+4096 slots: each opened for itself | list (CA31S), replies and charge | 12584960 | 0 | 16775168 | 16384 | 0
+4096 slots: cold forks | map, replies only | 69658 | 90061 | 98291 | - | -
+4096 slots: cold forks | list (CA31S), replies only | 12589055 | 0 | 49146 | - | -
+4096 slots: cold forks | map, replies and charge | 69658 | 90061 | 98291 | 16 | 0
+4096 slots: cold forks | list (CA31S), replies and charge | 12589055 | 0 | 49146 | 16 | 0
+4096 slots: hot forks | map, replies only | 69659 | 90061 | 81911 | - | -
+4096 slots: hot forks | list (CA31S), replies only | 12589056 | 0 | 40956 | - | -
+4096 slots: hot forks | map, replies and charge | 69659 | 90061 | 81911 | 16 | 0
+4096 slots: hot forks | list (CA31S), replies and charge | 12589056 | 0 | 40956 | 16 | 0
+4096 slots: hot forks that each clear all for themselves | map, replies only | 114729 | 135131 | 33558509 | - | -
+4096 slots: hot forks that each clear all for themselves | list (CA31S), replies only | 29366272 | 0 | 16775169 | - | -
+4096 slots: hot forks that each clear all for themselves | map, replies and charge | 114729 | 135131 | 33558509 | 16384 | 0
+4096 slots: hot forks that each clear all for themselves | list (CA31S), replies and charge | 29366272 | 0 | 16775169 | 16384 | 0
+4096 slots: hot, 2,048 times a fork and its release | map, replies only | 32767 | 92162 | 6 | - | -
+4096 slots: hot, 2,048 times a fork and its release | list (CA31S), replies only | 12285 | 0 | 1 | - | -
+4096 slots: hot, 2,048 times a fork and its release | map, replies and charge | 32767 | 92162 | 6 | 8 | 8
+4096 slots: hot, 2,048 times a fork and its release | list (CA31S), replies and charge | 12285 | 0 | 1 | 8 | 8
+4096 slots: hot, one name of eight stays | map, replies only | 518047 | 917311 | 81972 | - | -
+4096 slots: hot, one name of eight stays | list (CA31S), replies only | 12646386 | 0 | 40956 | - | -
+4096 slots: hot, one name of eight stays | map, replies and charge | 518047 | 917311 | 81972 | 16 | 0
+4096 slots: hot, one name of eight stays | list (CA31S), replies and charge | 12646386 | 0 | 40956 | 16 | 0
+4096 slots: hot, lookups of names that nobody has | map, replies only | 75790 | 90061 | 6 | - | -
+4096 slots: hot, lookups of names that nobody has | list (CA31S), replies only | 16785408 | 0 | 1 | - | -
+4096 slots: hot, lookups of names that nobody has | map, replies and charge | 75790 | 90061 | 6 | 8 | 0
+4096 slots: hot, lookups of names that nobody has | list (CA31S), replies and charge | 16785408 | 0 | 1 | 8 | 0
