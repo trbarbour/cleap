@@ -16,7 +16,7 @@
 * **All old queries stay the same**, term for term, by every way.
 * **All annotations are safe to ignore** for the meaning, since Lean's kernel ignores them. The only one that occurs is `save_info`.
 
-**Proposal for Tim, not applied:** `scripts/rep145/entry.patch`, if nested matches should be read by `source%`. The public reader is unchanged.
+**Proposal for Tim, not applied:** `scripts/rep145/entry.patch` with `scripts/rep145/tests.patch`, if nested matches should be read by `source%`. The whole library passes with them, and the build takes as long as before (section 7). The public reader is unchanged.
 
 **Axioms.** `propext` and `Quot.sound` at most, pinned.
 
@@ -76,13 +76,13 @@ Lean itself doesn't put annotations at such places today. The test shows which w
 
 ## 5. What is not claimed
 
-* **The patches weren't built into the library.** They apply to the base (`git apply --check`), and the copies have their code. The one test that pins the old refusal is in `Cleap/Tests/REP134Client.lean`, and it would have to change with the patch.
-* **The commands** that ask the public reader would then see more queries. That isn't tested.
+* **`entry.patch` was built into the whole library, on a private copy only** (section 7). `case.patch` wasn't.
+* **Other commands** that ask the public reader would see more queries too. All their tests pass with the patch, but none of them has a new test for a nested match.
 * **First unmet obligation:** the agreement for the queries with a call. `late_agreement%` has no rule for calls, so `caller` and `runner` are read and not proved.
 
 ## 6. Checks and reproduction
 
-On the base above, all with success: `lake build --wfail` (3,494 jobs), `lake build --no-build --wfail`, `lake test` (rule R9 checked 104,139 declarations), `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check` and `import-bounds.py`. The self-tests are left to CI.
+On the base above, all with success: `lake build --wfail` (3,494 jobs), `lake build --no-build --wfail`, `lake test` (rule R9 checked 104,139 declarations), `lake exe coverage`, `lake exe inventory`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check` and `import-bounds.py`. The self-tests are left to CI. Its first run found two places in the client file that read a skeleton by `value?` (check RD1); they use `valueOrProof?` now, and a missing skeleton is an error.
 
 ```text
 lake build Cleap.Tests.REP145Client
@@ -90,3 +90,14 @@ lake env lean scripts/rep145/sweep.lean
 ```
 
 The second command needs the whole build and takes about 40 seconds. The three modules are registered as examples, by their own entry files. The queries have pins of their own under `Audit/pins`. No line in `CleapTests.lean`, and no library module, command, setting or CI file changed.
+
+## 7. The whole library with `entry.patch`
+
+A separate worktree of the base, with `scripts/rep145/entry.patch` applied to the public reader. It isn't pushed.
+
+* **Without other changes** the build fails in three test files, and only there: `Cleap/Tests/REP76Client.lean`, `REP124Client.lean` and `REP134Client.lean`. Each pins that a nested match is refused, and it is now read.
+* **With `scripts/rep145/tests.patch`**, which turns those refusals into positive tests, all pass: `lake build --wfail` (3,488 jobs), `lake test`, `lake exe coverage` and `lake exe inventory`.
+* **More than the reader changes:** `agreement%` and `late_agreement%` ask the public reader, so they take nested matches too. No other pinned message of the library changed.
+* **Build time: no measurable change.** The 125 files of `Cleap` that name the reader and are the same in both trees were compiled with and without the patch, one after the other, in two rounds. Together they took 732.0 s without and 733.6 s with it in the first round, and 655.9 s and 656.3 s in the second (CPU time). That is 0.2% and 0.1% more, below the 10% by which the rounds differ. A whole build without the patch wasn't timed beside it.
+
+An earlier version of this report said that one test file would change. That was read off the text; the build found three.

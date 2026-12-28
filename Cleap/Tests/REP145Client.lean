@@ -136,7 +136,7 @@ def marks (e : Expr) : Nat → Array String → Array String
 
 /-- The annotations of the skeleton of `q`. -/
 def marksOf (q : Name) : MetaM (Array String) := do
-  let some v := ((← getEnv).find? (Cleap.Meta.skelRoot ++ q)).bind (·.value?) | return #[]
+  let some v := ((← getEnv).find? (Cleap.Meta.skelRoot ++ q)).bind Cleap.Meta.valueOrProof? | throwError "no skeleton of `{q}`"
   return marks v (v.approxDepth.toNat + 1000) #[]
 
 /-- Every `@[logic]` definition that has a skeleton here. -/
@@ -240,7 +240,7 @@ def usesIt (ty b : Expr) : Expr := mkApp (.lam `u ty b .default) (.bvar 0)
 function as the result, a constant that no reader knows, and an applied `fun`, which is right. -/
 def byHand : MetaM (List (String × Expr)) := do
   let choice (b : Expr) := mkApp4 (mkConst ``Logic.choice [0]) bitT (mkNatLit 0) yes (.lam `u (mkConst ``Unit) b .default)
-  let some plain := ((← getEnv).find? (Cleap.Meta.skelRoot ++ at_ ``onlyBit.L)).bind (·.value?) | throwError "no skeleton"
+  let some plain := ((← getEnv).find? (Cleap.Meta.skelRoot ++ at_ ``onlyBit.L)).bind Cleap.Meta.valueOrProof? | throwError "no skeleton"
   let alternatives := plain.replace fun
     | .lam n t b bi => if t.isConstOf ``Unit then some (.lam n t (usesIt t b) bi) else none
     | _ => none
