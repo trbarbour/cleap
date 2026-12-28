@@ -1,0 +1,37 @@
+compared: 2500 families of blocks with a table of weights: the masses of blocks, edges, pairs and triples, both limits, and the mass of the union
+  all weights 1, and the limits are CA30D's: 714
+  a tuple of the union weighs 0: 397
+  the lower limit is the mass: 1739
+  the sums are equal, though a tuple that weighs 0 isn't linked: 26
+  a tuple that weighs something isn't linked: 275
+compared: 3500 families whose blocks have weights of their own. Limits if there is one weight for each tuple, or else two blocks and a tuple with two weights
+how they were made | limits | refused
+  made to fit | 1000 | 0
+  a pair is turned by mistake | 648 | 352
+  one more hidden name | 764 | 236
+  weights at random | 147 | 353
+refused: 14 malformed requests
+what one request enters: joint blocks made (CA27F.Union.joint), conditions told to the store (CA13H.Store.tell), steps along lists of tuples to add up weights (CA18H.Lists.total),
+l the limits, e the mass of the listed union, d the limits for numbers, o the limits by the blocks' own weights, after the comparison
+family; engine | joint | tell | total | mass | fibre
+3 blocks with the same 256 tuples; l | 7 | 298640 | 3084 | 12 | 0
+3 blocks with the same 256 tuples; e | 0 | 46044 | 257 | 0 | 0
+3 blocks with the same 256 tuples; d | 7 | 208 | 0 | 0 | 0
+3 blocks, two images of 128 tuples in turn; l | 4 | 161204 | 1034 | 10 | 0
+3 blocks, two images of 128 tuples in turn; e | 0 | 49110 | 257 | 0 | 0
+3 blocks, two images of 128 tuples in turn; d | 4 | 158 | 0 | 0 | 0
+3 blocks with their own weights for 256 tuples; o | 10 | 189340 | 3084 | 0 | 43008
+10 blocks with the same 256 tuples; l | 126 | 3748632 | 28270 | 110 | 0
+10 blocks with the same 256 tuples; e | 0 | 153480 | 257 | 0 | 0
+10 blocks with the same 256 tuples; d | 126 | 2896 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn; l | 109 | 1768516 | 7781 | 101 | 0
+10 blocks, two images of 128 tuples in turn; e | 0 | 163700 | 257 | 0 | 0
+10 blocks, two images of 128 tuples in turn; d | 109 | 2762 | 0 | 0 | 0
+10 blocks with their own weights for 256 tuples; o | 171 | 2509756 | 28270 | 0 | 485120
+20 blocks with the same 256 tuples; l | 551 | 15456112 | 107940 | 420 | 0
+20 blocks with the same 256 tuples; e | 0 | 306960 | 257 | 0 | 0
+20 blocks with the same 256 tuples; d | 551 | 12176 | 0 | 0 | 0
+20 blocks, two images of 128 tuples in turn; l | 514 | 7411206 | 28561 | 401 | 0
+20 blocks, two images of 128 tuples in turn; e | 0 | 327400 | 257 | 0 | 0
+20 blocks, two images of 128 tuples in turn; d | 514 | 12347 | 0 | 0 | 0
+20 blocks with their own weights for 256 tuples; o | 741 | 10433336 | 107940 | 0 | 1943040

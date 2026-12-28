@@ -1,0 +1,26 @@
+processors 4, load before 0.93
+milliseconds for one request in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw
+family; engine | time | allocated | live
+3 blocks with the same 256 tuples; l | 317.38 (307.16 to 318.55) | 1865638040 | 126976
+3 blocks with the same 256 tuples; e | 41.81 (39.64 to 43.16) | 170765456 | 110040
+3 blocks with the same 256 tuples; d | 4.42 (4.19 to 4.88) | 1711392 | 53576
+3 blocks, two images of 128 tuples in turn; l | 118.98 (114.97 to 121.87) | 675900992 | 113872
+3 blocks, two images of 128 tuples in turn; e | 36.30 (34.78 to 40.21) | 152895912 | 113864
+3 blocks, two images of 128 tuples in turn; d | 4.38 (4.18 to 5.69) | 1127416 | 53576
+3 blocks with their own weights for 256 tuples; o | 151.49 (148.80 to 155.82) | 776562048 | 91528
+10 blocks with the same 256 tuples; l | 4845.18 (4781.14 to 4969.51) | 29895481528 | 184064
+10 blocks with the same 256 tuples; e | 133.63 (128.92 to 201.69) | 580752400 | 153288
+10 blocks with the same 256 tuples; d | 9.79 (8.12 to 13.86) | 22315248 | 114136
+10 blocks, two images of 128 tuples in turn; l | 1867.93 (1845.70 to 1968.68) | 11448042472 | 157120
+10 blocks, two images of 128 tuples in turn; e | 104.63 (101.76 to 122.14) | 511925360 | 154968
+10 blocks, two images of 128 tuples in turn; d | 8.95 (7.50 to 9.44) | 17643856 | 116520
+10 blocks with their own weights for 256 tuples; o | 2209.32 (2153.45 to 2278.70) | 11995379896 | 114424
+20 blocks with the same 256 tuples; l | 21042.63 (20733.46 to 21246.20) | 128962298328 | 226784
+20 blocks with the same 256 tuples; e | 268.09 (253.97 to 277.56) | 1166481000 | 209256
+20 blocks with the same 256 tuples; d | 20.91 (20.44 to 22.57) | 94852928 | 155720
+20 blocks, two images of 128 tuples in turn; l | 8708.61 (8635.23 to 9054.46) | 53291815168 | 229336
+20 blocks, two images of 128 tuples in turn; e | 210.18 (202.18 to 221.06) | 1026729976 | 210320
+20 blocks, two images of 128 tuples in turn; d | 18.76 (17.76 to 20.33) | 81013832 | 158152
+20 blocks with their own weights for 256 tuples; o | 9230.39 (9105.55 to 9696.07) | 51001564472 | 150984
+nothing; - | 3.87 (3.43 to 7.65) | 72520 | 53576
