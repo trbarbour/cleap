@@ -1,5 +1,6 @@
 import Cleap.Bridge.M143Sums
 import Cleap.Bridge.M144Stops
+import Cleap.Bridge.NegFindChange
 
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
@@ -15,6 +16,12 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
 
 * **The request** is read in rows (`problem`). A requested value of a result that is a sum, a total for instance, has rows too (step M143).
 * **The search** is an untrusted program with limits of its own (`commandLimits`). **Lean's kernel checks what the message says**, on the query's own term and input.
+* **How one input has to change** is added where the user names it (step M167A), and only there:
+
+```
+#logic_neg_find (changing := budget) ans
+```
+
 * **Otherwise the table is asked**, as `#logic_neg_show` does, and the message begins with the reason. If the table stops at one of Lean's limits, the message has both reasons (step M144).
 
 The fast way has a quarter of Lean's heartbeat limit, and the search has limits of its own. So what they can cost is bounded, and most of the limit is kept for the table.
@@ -90,12 +97,20 @@ def respond (a : Asked) (lim : M92Joint.Limits := commandLimits) (part : Nat := 
   after watch a (← withShare part (answer watch a lim).run)
 
 /-- `#logic_neg_find e`, for an answer `e`: whether the query has a result at the request's input, or whether the requested value is one. It has the recursion depth of
-`#logic_neg_show`, for itself only, and declares nothing. -/
-syntax (name := logicNegFind) "#logic_neg_find " term : command
+`#logic_neg_show`, for itself only, and declares nothing. `(changing := x)` before `e` names a public input. Where a request for any result has none, the reply then also says how far the nearest number of `x` with a result is, or that
+no number helps, while the other inputs stay as they are. -/
+syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ") ident ") ")? term : command
 
 @[command_elab logicNegFind] def elabLogicNegFind : Command.CommandElab := fun stx => do
   Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
   Cleap.Meta.Atomic.atomically do
-    Command.liftTermElabM do (← respond (← NegShow.ask ⟨stx[1]⟩ findCmd)).say findCmd
+    Command.liftTermElabM do
+      let a ← NegShow.ask ⟨stx[2]⟩ findCmd
+      let input ← match stx[1].getArgs with
+        | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
+        | _ => pure none
+      match ← respond a, input with
+      | .done r, some (name, i) => logInfo (← Change.replyText a name i r commandLimits)
+      | r, _ => r.say findCmd
 
 end Cleap.Bridge.NegFind

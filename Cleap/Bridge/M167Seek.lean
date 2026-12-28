@@ -1,11 +1,11 @@
 import Cleap.Bridge.M167Repair
-import Cleap.Bridge.NegFind
+import Cleap.Bridge.NegFindParts
 
 /-!
 # Cleap.Bridge.M167Seek: looking for the repair of one chosen input (step M167, an experiment)
 
 doc/TASK-LEAN-AFTER-1258.md M167; doc/reports/REPORT-M167.md. `seek` asks `#logic_neg_find`'s own search, with the command's limits, about rows with one open input. It is a program without effects and is trusted in nothing:
-`M167Repair.answer?` checks what it proposes, and `repair` lets the kernel check the statement.
+`M167Repair.answer?` checks what it proposes, and `repair` lets the kernel check the statement. `#logic_neg_find` uses `seek` for an input that the user names (step M167A).
 
 1. **Is there any plan in this direction?** If not, the answer is `never`.
 2. Otherwise the range from today's number is widened, by 1, 2, 4 and so on, and halved once a plan is known. A plan that is found ends the range earlier.
