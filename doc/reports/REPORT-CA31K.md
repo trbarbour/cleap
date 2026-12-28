@@ -10,9 +10,9 @@
 
 | Slots | Table | CA30K's scan |
 | ---: | ---: | ---: |
-| 32 | 17 ms | 25 ms |
-| 256 | 27 ms | 486 ms |
-| 1,024 | 77 ms | 7,493 ms |
+| 32 | 17 ms | 26 ms |
+| 256 | 29 ms | 503 ms |
+| 1,024 | 79 ms | 7,611 ms |
 
 With one slot there is no difference. The operations, theorems and controls are in the verified core. No axiom, no change to earlier modules.
 
@@ -91,22 +91,31 @@ If all sessions keep one entry, the table's lookups meet no row at all, since on
 
 | Slots | History | Table | Scan | Table, charge told | Scan, charge told |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | One entry | 15 | 14 | 14 | 14 |
-| 32 | One entry for all | 14 | 17 | 16 | 17 |
-| | Then one each | 17 | 25 | 18 | 36 |
-| | Then one each, room for about half, the oldest go | 44 | 58 | 45 | 67 |
-| 256 | One entry for all | 24 | 36 | 25 | 47 |
-| | Then one each | 27 | 486 | 30 | 910 |
-| | Then one each, room for about half, the oldest go | 166 | 850 | 164 | 1,247 |
-| 1,024 | One entry for all | 65 | 108 | 65 | 172 |
-| | Then one each | 77 | 7,493 | 80 | 13,005 |
-| | 2,048 times a fork and its release | 45 | 46 | 49 | 152 |
+| 1 | One entry | 15 | 17 | 16 | 14 |
+| 32 | One entry for all | 15 | 17 | 16 | 19 |
+| | Then one each | 17 | 26 | 24 | 36 |
+| | Then one each, room for about half, the oldest go | 44 | 59 | 46 | 69 |
+| 256 | One entry for all | 26 | 36 | 26 | 49 |
+| | Then one each | 29 | 503 | 39 | 914 |
+| | Then one each, room for about half, the oldest go | 171 | 869 | 166 | 1,246 |
+| 1,024 | One entry for all | 64 | 109 | 67 | 173 |
+| | Then one each | 79 | 7,611 | 83 | 13,125 |
+| | Then one each, and all are released | 100 | 8,035 | 98 | 14,374 |
+| | 2,048 times a fork and its release | 57 | 45 | 50 | 156 |
 
-**What the table doesn't help:** forks and releases alone, since CA30K computes no charge for them, and the list of entries that a rule is told, which both make by a search for each entry. At 256 slots with too little room, that list is most of the 166 ms.
+**What the table doesn't help:** forks and releases alone, since CA30K computes no charge for them, and the list of entries that a rule is told, which both make by a search for each entry. At 256 slots with too little room, that list is most of the 171 ms.
 
-**Memory.** The table keeps references that nobody reads as unevaluated work. After 2,048 forks and releases without a lookup the largest live data are 1.02 MB, against 0.91 MB for the scan. If the charge is told each time, both have 0.91 MB.
+**Memory, repaired on 28 December after the first landing.** At first the table was brought up to date only when somebody read it. If only replies were wanted, releases left unevaluated work that held on to old lists of sessions. CA31S found this. Now `settled` brings the table up to date with each command. It distinguishes a total of zero from others and says the same in both cases (`settled-is`), so replies and all statements of section 3 are as before. Largest live data in MB, one entry, then one each, and all are released at the end:
 
-Starting and stopping alone take 0.78 ms. No run was stopped or skipped. The largest live data of all runs are 1.29 MB. Ranges, allocation and live data are in [`times.txt`](../../agda/ca31k/times.txt), the counts in [`recorded.txt`](../../agda/ca31k/recorded.txt), and the raw samples in [`raw.csv`](../../agda/ca31k/raw.csv).
+| Slots | Before | Now | Scan |
+| ---: | ---: | ---: | ---: |
+| 32 | 0.57 | 0.57 | 0.57 |
+| 256 | 1.25 | 0.71 | 0.71 |
+| 1,024 | 13.48 | 1.41 | 1.36 |
+
+The price is that updates are made also if nobody reads the table, as the counts in `recorded.txt` show. No history got slower beyond its range.
+
+Starting and stopping alone take 0.78 ms. No run was stopped or skipped. The largest live data of all runs are 1.42 MB. Ranges, allocation and live data are in [`times.txt`](../../agda/ca31k/times.txt), the counts in [`recorded.txt`](../../agda/ca31k/recorded.txt), and the raw samples in [`raw.csv`](../../agda/ca31k/raw.csv).
 
 ## 6. Limits
 

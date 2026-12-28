@@ -131,10 +131,15 @@ module _ {A : Set} (p : Policy) where
   Step-right : Tabled A → Set
   Step-right r = Right (Pool.sessions (snd (fst r))) (snd r)
 
+  settled-is : (next : Pool A → Table → List (Tabled A)) (r : Tabled A) → settled p next r ≡ r ∷ next (snd (fst r)) (snd r)
+  settled-is next ((o , P) , table rs zero)    = refl
+  settled-is next ((o , P) , table rs (suc n)) = refl
+
   from-right : (s b : Nat) (cs : List (Command A)) (P : Pool A) (t : Table) → Kept s b P → Right (Pool.sessions P) t
              → (map fst (history-by p cs P t) ≡ history p cs P) × All Step-right (history-by p cs P t)
   from-right s b []       P t K R = refl , tt
-  from-right s b (c ∷ cs) P t K R = onward (told-by p c P t) (told p c P) (told-same s b c P t K R) (told-kept p s b c P K)
+  from-right s b (c ∷ cs) P t K R = subst (λ H → (map fst H ≡ history p (c ∷ cs) P) × All Step-right H) (sym (settled-is (history-by p cs) (told-by p c P t)))
+                                (onward (told-by p c P t) (told p c P) (told-same s b c P t K R) (told-kept p s b c P K))
     where
     onward : (r : Tabled A) (u : Told A) → Agrees r u → Kept s b (snd u)
            → (map fst (r ∷ history-by p cs (snd (fst r)) (snd r)) ≡ u ∷ history p cs (snd u)) × All Step-right (r ∷ history-by p cs (snd (fst r)) (snd r))
