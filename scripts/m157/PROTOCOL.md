@@ -44,4 +44,4 @@ All rows of desks and weeks have the coefficients 1, 2 and 3, and their contradi
 
 ## Changes after the runs
 
-None.
+- `run.py tables` needed too long for the weeks at scale 60. The count of plans for weeks now compares sums instead of trying every choice, and is itself compared with step LU1's on 86 weeks. The systems are searched without a loop for the last unknown. No request was asked again.

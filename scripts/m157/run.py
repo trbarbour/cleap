@@ -70,16 +70,19 @@ def as_desk(xs: Numbers) -> lu3.Desk:
 @cache
 def desk_possible(back: Numbers) -> bool:
     d = as_desk(back[::-1])
-    return all(lo <= hi for lo, hi in zip(d.least, d.most)) and lu3.possible(d)
+    return all(lo <= hi for lo, hi in zip(d.least, d.most)) and bool(lu3.possible(d))
 
 
 def desk(group: str, key: str, d: lu3.Desk) -> Ask:
     return Ask(group, key, f"{d.lean()}.plan", DESK[::-1], numbers(d)[::-1], desk_possible)
 
 
-@cache
 def week_possible(back: Numbers) -> bool:
-    return lu1.possible(lu1.Week("", back[::-1]))
+    """Each day Ada does some hours from `lo` to `hi` and Ben the rest. All sums between those of `lo` and of `hi` can be had, so only the sum matters. `tables` compares this with step LU1's count."""
+    need, ada, ben = back[::-1][:3]
+    days = list(zip(back[::-1][3:8], back[::-1][8:]))
+    lo, hi = [max(0, need - b) for _, b in days], [min(a, need) for a, _ in days]
+    return all(x <= y for x, y in zip(lo, hi)) and max(sum(lo), len(days) * need - ben) <= min(sum(hi), ada)
 
 
 def week(group: str, w: lu1.Week) -> Ask:
@@ -132,9 +135,21 @@ class System:
     guards: tuple[tuple[Numbers, int], ...]
 
     def possible(self, back: Numbers) -> bool:
-        ks = back[::-1]
-        return any(all(sum(c * x for c, x in zip(cs, xs)) + side * k <= 0 for (cs, side), k in zip(self.guards, ks))
-                   for xs in itertools.product(range(BOX + 1), repeat=self.unknowns))
+        """All points are tried but for the last unknown, for which each guard is a bound."""
+        rows = [(cs, side * k) for (cs, side), k in zip(self.guards, back[::-1])]
+        for xs in itertools.product(range(BOX + 1), repeat=self.unknowns - 1):
+            lo, hi = 0, BOX
+            for cs, k in rows:
+                c, rest = cs[-1], k + sum(c * x for c, x in zip(cs, xs))
+                if c > 0:
+                    hi = min(hi, -rest // c)
+                elif c < 0:
+                    lo = max(lo, -(-rest // -c))
+                elif rest > 0:
+                    hi = -1
+            if lo <= hi:
+                return True
+        return False
 
     def fractions(self, back: Numbers) -> bool:
         """Whether fractions satisfy the guards: the unknowns are eliminated one by one (Fourier and Motzkin)."""
@@ -242,7 +257,7 @@ def judge(a: Ask, e: dict[str, object]) -> str:
 def tables(path: Path) -> None:
     every = asks()
     rows = [json.loads(x) for x in path.read_text().splitlines()]
-    wrong: list[str] = []
+    wrong = [f"week_possible at {w.hours}" for w in (*lu1.weeks(), *(lu1.Week("", a.today[::-1]) for a in every if a.group == "new weeks")) if week_possible(w.hours[::-1]) != lu1.possible(w)]
     print(f"{'group':12s} {'asked':>5s} {'yes':>4s} {'other':>5s} {'value':>5s} | {'no':>4s} {'always':>6s} {'suited':>6s} {'exact':>5s} | {'exactly':>7s} {'short':>5s} {'open':>4s} {'never':>5s} {'withheld':>8s} {'unused':>6s} | divided, suited")
     ways: Counter[str] = Counter()
     reasons: Counter[tuple[str, str]] = Counter()
