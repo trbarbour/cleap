@@ -260,7 +260,7 @@ def problem (a : Asked) : MetaM (Except Why (Problem × NegFind.Meaning)) := do
   unless w == .value || w == .form do return .error (.outside w)
   let some rows ← NegFind.read? (Option (Nat × List Con)) (← mkAppM ``valueRows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
   let some (n, gs) := rows | return .error (.outside w)
-  return .ok (⟨k, ← mkAppM ``M154Any.body #[t.body], ← M154Any.privateNames n a.type.getAppArgs, gs⟩, claim t k)
+  return .ok (⟨k, ← mkAppM ``M154Any.body #[t.body], ``NegFind.numberOf, ← NegFind.allNames n a.type.getAppArgs, gs⟩, claim t k)
 
 /-- `NegFind.answer`, word for word, but with `problem` above. -/
 def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Direct := do
@@ -282,7 +282,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
     | .yes y =>
       check (watch .check)
       let us := y.reverse
-      let some (some r) ← check do NegFind.read? (Option Nat) (← mkAppM ``NegFind.numberOf #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
+      let some (some r) ← check do NegFind.read? (Option Nat) (← mkAppM p.number #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
       pure (NegFind.Direct.yes p.names us r)
   match ← check do NegFind.confirms? (← claim found) with
   | none => return found

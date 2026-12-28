@@ -244,6 +244,31 @@ def privateNames (n : Nat) (ops : List String) : List String := (List.range n).m
 /-- No term of a row is left out for want of a name. -/
 theorem privateNames_length {n : Nat} {ops : List String} : (privateNames n ops).length = n := by simp [privateNames]
 
+/-- The names of all the private unknowns that a definition binds before its result, outermost first. As `GraphGen.leadingUnknowns`, but named sums and guards may stand between them. -/
+def unknowns : Expr → List Name
+  | .letE x _ val body _ => if val.getAppFn.isConstOf ``Logic.free then x.eraseMacroScopes :: unknowns body else unknowns body
+  | .mdata _ e => unknowns e
+  | e@(.app _ body) => if e.isAppOf ``Logic.ensure then unknowns body else []
+  | _ => []
+
+/-- The same names, each different: the second `b` is `b#2`. -/
+def apart (names : List Name) : List String :=
+  names.zipIdx.map fun (x, i) => match (names.take i).count x with
+    | 0 => toString x
+    | k + 1 => s!"{x}#{k + 2}"
+
+/-- **A name for each of the `n` private unknowns**, innermost first. `operandNames` knows the ones at the front of the query only, so here they are read from the whole definition. If their number isn't `n`,
+the unknowns are numbered, so no name is given to the wrong one. -/
+def allNames (n : Nat) (args : Array Expr) : MetaM (List String) := do
+  for x in args do
+    let some (.str q "negQuery") := x.getAppFn.constName? | continue
+    unless (← getEnv).contains (q ++ `pubs) do break
+    let inputs := (← GraphGen.readPubs q).map (·.pos)
+    let some body := Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q)) | break
+    let names := (apart (unknowns body)).zipIdx.filterMap fun (x, j) => if j ∈ inputs then none else some x
+    if names.length = n then return names.reverse
+  return privateNames n []
+
 /-- `2·x + y + 3`, or `0`. The names and coefficients have the outermost unknown first. -/
 def sumText (names : List String) (cs : List Nat) (k : Nat) : String :=
   let terms := (cs.zip names).filterMap fun (c, x) => if c = 0 then none else if c = 1 then some x else some s!"{c}·{x}"

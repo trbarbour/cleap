@@ -60,13 +60,11 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find total.reply (Request.value (total.input (10 ^ 30)) (.ofNat (3 * 10 ^ 30 + 1))) run
 
-/-! **Only a requested value is read in this way.** "Any result" of a total of three, a request for every rule, one with its own answer and an undefined input go to the table as before. -/
+/-! "Any result" of a total of three has a way of its own (step M163A). A request for every rule, one with its own answer and an undefined input go to the table as before. -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 2, with a = 2, b = 0 and c = 0
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find total.replyAny (Request.any (total.input 3)) run

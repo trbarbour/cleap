@@ -194,10 +194,15 @@ def Changed.text (name : String) (c : Changed) : String :=
 def withLine (plain line : String) : String :=
   if plain.endsWith checkedText then s!"{plain.dropEnd checkedText.length}{line}\n{checkedText}" else s!"{plain}\n{line}"
 
+/-- Whether the query is a plain list of guards. The rows with an open input are read only from such a query, while the plain reply also reads names for sums (step M163A). -/
+def isPlain (a : Asked) : MetaM Bool := return (← read? Bool (← mkAppM ``AnyWitness.sumBody #[(← Target.of a).body])) == some true
+
 /-- **The reply with the line about input `i`.** It is looked for only where the search has shown that a request for any result has none. -/
 def replyText (a : Asked) (name : String) (i : Nat) (r : Reply) (lim : M92Joint.Limits) : MetaM String := do
   let line : MetaM String := match r with
-    | .direct (.no _ _ none _) => return (← change a i lim).text name
+    | .direct (.no _ _ none _) => do
+      if ← isPlain a then return (← change a i lim).text name
+      return s!"{name}: how it has to change isn't read for a query that names sums, or whose result adds more than two numbers"
     | .direct (.yes ..) => return s!"{name}: no change is needed"
     | .direct (.no _ _ (some _) _) => return s!"{name}: how it has to change is only said for a request for any result (`Request.any`)"
     | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"

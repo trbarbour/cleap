@@ -9,7 +9,7 @@ its inner sum, and neither is a query that names a sum itself. Here the rows are
 
 * `any_iff`: **the query has a result at the actual input exactly when some numbers satisfy the rows.**
 * `Shown`, `Excluded`: what the kernel checks for the two messages. Both are about the query as it was written.
-* `problem`, `answer`, `respond`: `NegFind`'s, and this reading only where `NegFind.problem` gives up on "any result" because of the query's form. Every other request is read as before.
+* `problem`, `answer`, `respond`: `NegFind`'s, and this reading only where a query asked for "any result" isn't a plain list of guards. The command itself has step M163's reading there, since step M163A.
 
 **No command, rule or table reads this module.**
 -/
@@ -32,6 +32,7 @@ open Cleap.Bridge.M50Numbers (Nums Reads)
 open Cleap.Bridge.M91Read (ix numIx_eq)
 open Cleap.Bridge.M33First (Ask Yes)
 open Cleap.Bridge.NegFind (Reading Why Target Known Problem)
+open Cleap.Bridge.M163Any (Shown)
 open Cleap.Bridge.M144Stops (Watch First Stage Reply within over look after)
 
 /-! ## The query without names is one that the search reads -/
@@ -90,17 +91,12 @@ theorem any_iff (h : Reads ρ ns) (hρ : EnvTotal ρ) {n : Nat} {gs : List Con} 
 
 /-! ## What the kernel checks -/
 
-/-- **The message "has a result"**: at the private numbers `us`, in the query's own order, the result is `r`. -/
-def Shown (input : Inp Γ) (e : Tm Γ a) (us : List Nat) (r : Nat) : Prop := ∃ v : Val a, v.num? = some r ∧ Total v ∧ At us (Inp.env input) e v
-
 def shows (ns : Nums Γ) (e : Tm Γ a) (us : List Nat) (r : Nat) : Bool := (plain e Sum.var).any fun e' => NegFind.shows ns e' none us r
 
 theorem shows_sound {us : List Nat} {r : Nat} (h : Reading input (.any : Ask a) ns none) (hs : shows ns e us r = true) : Shown input e us r := by
   obtain ⟨e', he, hs⟩ := (Option.any_eq_true ..).mp hs
   obtain ⟨v, hr, ht, hv, _⟩ := NegFind.shows_sound h hs
   exact ⟨v, hr, ht, plain_at he ht hv⟩
-
-theorem Shown.yes {us : List Nat} {r : Nat} : Shown input e us r → Yes (Inp.env input) e .any := fun ⟨v, _, ht, hv⟩ => ⟨v, ht, hv.derives⟩
 
 /-- **The message "no result"**: the `n` unknowns and the rows `gs` are the query's, and it has none. -/
 structure Excluded (input : Inp Γ) (e : Tm Γ a) (n : Nat) (gs : List Con) : Prop where
@@ -137,45 +133,18 @@ def claim (t : Target) (k : Known) (found : NegFind.Direct) : MetaM Claim := do
     let args := #[mkRawNatLit names.length, toExpr gs]
     claim ``excludes_sound (← mkAppM ``excludes (#[k.nums, t.body] ++ args ++ #[toExpr m, toExpr D])) (← mkAppM ``Excluded (#[t.input, t.body] ++ args))
 
-/-- The names of all the private unknowns that a definition binds before its result, outermost first. As `GraphGen.leadingUnknowns`, but named sums and guards may stand between them. -/
-def unknowns : Expr → List Name
-  | .letE x _ val body _ => if val.getAppFn.isConstOf ``Logic.free then x.eraseMacroScopes :: unknowns body else unknowns body
-  | .mdata _ e => unknowns e
-  | e@(.app _ body) => if e.isAppOf ``Logic.ensure then unknowns body else []
-  | _ => []
-
-/-- The same names, each different: the second `b` is `b#2`. -/
-def apart (names : List Name) : List String :=
-  names.zipIdx.map fun (x, i) => match (names.take i).count x with
-    | 0 => toString x
-    | k + 1 => s!"{x}#{k + 2}"
-
-/-- **A name for each of the `n` private unknowns**, innermost first. `operandNames` knows the ones at the front of the query only, so here they are read from the whole definition. If their number isn't `n`,
-the unknowns are numbered, so no name is given to the wrong one. -/
-def privateNames (n : Nat) (args : Array Expr) : MetaM (List String) := do
-  for x in args do
-    let some (.str q "negQuery") := x.getAppFn.constName? | continue
-    unless (← getEnv).contains (q ++ `pubs) do break
-    let inputs := (← GraphGen.readPubs q).map (·.pos)
-    let some body := Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q)) | break
-    let names := (apart (unknowns body)).zipIdx.filterMap fun (x, j) => if j ∈ inputs then none else some x
-    if names.length = n then return names.reverse
-  return NegFind.privateNames n []
-
 /-- The query without names, where it has that form. -/
 def body {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Tm Γ a := (plain e Sum.var).getD e
 
-/-- **`NegFind.problem`, and one more reading where it gives up on "any result" because of the query's form.** If the query isn't of this form either, the reason stays. -/
+/-- **`NegFind.problem`, but with this reading for "any result" where the query isn't a plain list of guards.** If it isn't of this form either, the command's own reading stays, which is step M163's. -/
 def problem (a : Asked) : MetaM (Except Why (Problem × NegFind.Meaning)) := do
-  match ← NegFind.problem a with
-  | .error (.outside .form) =>
-    if a.isValue then return .error (.outside .form)
-    let t ← Target.of a
-    let k ← t.known
-    let some rows ← NegFind.read? (Option (Nat × List Con)) (← mkAppM ``anyRows #[k.nums, t.body]) | return .error (.unread "guards")
-    let some (n, gs) := rows | return .error (.outside .form)
-    return .ok (⟨k, ← mkAppM ``body #[t.body], ← privateNames n a.type.getAppArgs, gs⟩, claim t k)
-  | r => return r
+  if a.isValue then return ← NegFind.problem a
+  let t ← Target.of a
+  let k ← t.known
+  let some (some .form) ← NegFind.read? (Option NegFind.Outside) (← mkAppM ``NegFind.outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | NegFind.problem a
+  let some rows ← NegFind.read? (Option (Nat × List Con)) (← mkAppM ``anyRows #[k.nums, t.body]) | return .error (.unread "guards")
+  let some (n, gs) := rows | NegFind.problem a
+  return .ok (⟨k, ← mkAppM ``body #[t.body], ``NegFind.numberOf, ← NegFind.allNames n a.type.getAppArgs, gs⟩, claim t k)
 
 /-- `NegFind.answer`, word for word, but with `problem` above. -/
 def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Direct := do
@@ -197,7 +166,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
     | .yes y =>
       check (watch .check)
       let us := y.reverse
-      let some (some r) ← check do NegFind.read? (Option Nat) (← mkAppM ``NegFind.numberOf #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
+      let some (some r) ← check do NegFind.read? (Option Nat) (← mkAppM p.number #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
       pure (NegFind.Direct.yes p.names us r)
   match ← check do NegFind.confirms? (← claim found) with
   | none => return found
