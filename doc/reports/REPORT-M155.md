@@ -68,7 +68,7 @@ The one that becomes open, as a written query:
 
 Today: `has a result: 0, with x4 = 0, x3 = 0, x2 = 1, x1 = 8 and x0 = 0`. With 1,024 everywhere: `unanswered`. With either of the two other ways: as today.
 
-The first set of 4,500 (seed 1) was used to find the losses, before the plan. The new set (seed 1551) was made after it. Two losses in 4,500 are fewer than the four before, as numbers this small may be.
+The first set of 4,500 (seed 1) was used to find the losses, before the plan. The new set (seed 1551) was made after it.
 
 **What a gain is worth.** 148 requests of the new set are answered directly only with long sums in the rounds. Today the table answers 145 of them, and three are open: `front:527`, `mixed:236` and `back:718`. The direct answer comes sooner, a median of 268 in place of 390 ms.
 
