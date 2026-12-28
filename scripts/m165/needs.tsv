@@ -1,0 +1,1716 @@
+times	bakery-56	57	look	counted	4652	2307	true	3192	3136
+times	bakery-56	57	look	uncounted	5818	0	true	3192	3136
+times	bakery-84	85	look	counted	8759	4110	true	7140	7056
+times	bakery-84	85	look	uncounted	8353	0	true	7140	7056
+times	exams-7	61	look	counted	4093	3982	true	2562	2262
+times	exams-7	61	look	uncounted	3797	0	true	2562	2262
+times	bakery-45	46	look	counted	2320	1854	true	2070	2025
+times	bakery-45	46	look	uncounted	2784	0	true	2070	2025
+times	bakery-70	71	look	counted	6419	3438	true	4970	4900
+times	bakery-70	71	look	uncounted	6460	0	true	4970	4900
+times	bakery-91	92	look	counted	10636	4446	true	8372	8281
+times	bakery-91	92	look	uncounted	9911	0	true	8372	8281
+times	exams-8	85	look	counted	7564	5830	true	4760	4298
+times	exams-8	85	look	uncounted	7097	0	true	4760	4298
+times	dense-48-100	20	look	counted	1070	1024	false	960	0
+times	dense-48-100	20	look	uncounted	1002	0	false	960	0
+times	dense-80-35	20	look	counted	1682	1184	false	1600	100
+times	dense-80-35	20	look	uncounted	1706	0	false	1600	100
+times	dense-80-100	20	look	counted	1631	1184	false	1600	0
+times	dense-80-100	20	look	uncounted	1637	0	false	1600	0
+times	bakery-50	51	look	counted	3984	2054	true	2550	2500
+times	bakery-50	51	look	uncounted	3961	0	true	2550	2500
+times	bakery-63	64	look	counted	5088	3038	true	4032	3969
+times	bakery-63	64	look	uncounted	4937	0	true	4032	3969
+times	bakery-77	78	look	counted	6165	3774	true	6006	5929
+times	bakery-77	78	look	uncounted	5928	0	true	6006	5929
+times	exams-9	113	look	counted	22582	9040	true	8136	7464
+times	exams-9	113	look	uncounted	22672	0	true	8136	7464
+times	dense-72-90	20	look	counted	1700	1184	false	1440	0
+times	dense-72-90	20	look	uncounted	1683	0	false	1440	0
+times	bakery-48	49	look	counted	3075	1974	true	2352	2304
+times	bakery-48	49	look	uncounted	3079	0	true	2352	2304
+times	bakery-66	67	look	counted	5402	3246	true	4422	4356
+times	bakery-66	67	look	uncounted	5224	0	true	4422	4356
+times	bakery-88	89	look	counted	10643	4302	true	7832	7744
+times	bakery-88	89	look	uncounted	10462	0	true	7832	7744
+times	dense-28-100	20	look	counted	805	884	false	560	0
+times	dense-28-100	20	look	uncounted	782	0	false	560	0
+times	dense-56-50	20	look	counted	1283	1024	false	1120	35
+times	dense-56-50	20	look	uncounted	1290	0	false	1120	35
+times	dense-56-5	20	look	counted	1356	1024	true	1120	769
+times	dense-56-5	20	look	uncounted	1424	0	true	1120	769
+times	dense-76-100	20	look	counted	2125	1184	false	1520	0
+times	dense-76-100	20	look	uncounted	1705	0	false	1520	0
+again	bakery-50	51	look	counted	3047	2065	true	2550	2500
+again	bakery-50	51	look	uncounted	3095	0	true	2550	2500
+again	exams-9	113	look	counted	14136	9040	true	8136	7464
+again	exams-9	113	look	uncounted	15420	0	true	8136	7464
+again	dense-56-50	20	look	counted	1341	1024	false	1120	35
+again	dense-56-50	20	look	uncounted	1328	0	false	1120	35
+short	m23 A:237 0	4	look	counted	143	193	true	16	9
+short	m23 A:237 0	4	look	uncounted	134	0	true	16	9
+short	m23 A:375 0	7	look	counted	162	318	true	28	18
+short	m23 A:375 0	7	look	uncounted	157	0	true	28	18
+short	m23 A:645 0	8	look	counted	185	358	true	32	18
+short	m23 A:645 0	8	look	uncounted	185	0	true	32	18
+short	m23 A:734 0	2	look	counted	73	94	true	6	4
+short	m23 A:734 0	2	look	uncounted	71	0	true	6	4
+short	m23 A:887 0	3	look	counted	96	138	true	9	5
+short	m23 A:887 0	3	look	uncounted	101	0	true	9	5
+short	m23 A:1128 0	3	look	counted	97	138	true	9	5
+short	m23 A:1128 0	3	look	uncounted	92	0	true	9	5
+short	m23 A:1392 3	3	look	counted	76	138	true	9	5
+short	m23 A:1392 3	3	look	uncounted	65	0	true	9	5
+short	m23 A:1476 0	4	look	counted	124	182	true	16	9
+short	m23 A:1476 0	4	look	uncounted	121	0	true	16	9
+short	m23 A:1626 0	6	look	counted	141	270	true	18	11
+short	m23 A:1626 0	6	look	uncounted	133	0	true	18	11
+short	m23 A:1895 0	6	look	counted	120	274	true	24	15
+short	m23 A:1895 0	6	look	uncounted	120	0	true	24	15
+short	m23 A:2115 0	5	look	counted	123	226	true	20	10
+short	m23 A:2115 0	5	look	uncounted	116	0	true	20	10
+short	m23 A:2203 0	6	look	counted	190	268	true	24	15
+short	m23 A:2203 0	6	look	uncounted	183	0	true	24	15
+short	m23 A:2220 3	4	look	counted	96	182	true	16	10
+short	m23 A:2220 3	4	look	uncounted	91	0	true	16	10
+short	m23 A:2346 0	6	look	counted	126	268	true	18	10
+short	m23 A:2346 0	6	look	uncounted	123	0	true	18	10
+short	m23 A:2546 0	4	look	counted	102	180	true	16	10
+short	m23 A:2546 0	4	look	uncounted	98	0	true	16	10
+short	m23 A:2708 0	3	look	counted	68	136	true	12	6
+short	m23 A:2708 0	3	look	uncounted	62	0	true	12	6
+short	m23 A:2762 0	3	look	counted	75	136	true	9	5
+short	m23 A:2762 0	3	look	uncounted	67	0	true	9	5
+short	m23 A:2849 3	5	look	counted	116	224	true	15	9
+short	m23 A:2849 3	5	look	uncounted	112	0	true	15	9
+short	m23 A:3095 0	3	look	counted	71	138	true	9	5
+short	m23 A:3095 0	3	look	uncounted	69	0	true	9	5
+short	m23 A:3234 0	6	look	counted	294	274	true	24	15
+short	m23 A:3234 0	6	look	uncounted	329	0	true	24	15
+short	m23 A:3345 0	5	look	counted	101	226	true	20	11
+short	m23 A:3345 0	5	look	uncounted	94	0	true	20	11
+short	m23 A:3716 0	10	look	counted	217	450	true	40	22
+short	m23 A:3716 0	10	look	uncounted	223	0	true	40	22
+short	m23 A:3785 3	4	look	counted	93	180	true	12	8
+short	m23 A:3785 3	4	look	uncounted	92	0	true	12	8
+short	m23 A:3826 0	7	look	counted	160	316	false	28	13
+short	m23 A:3826 0	7	look	uncounted	150	0	false	28	13
+short	m23 A:3881 0	8	look	counted	196	360	true	32	18
+short	m23 A:3881 0	8	look	uncounted	183	0	true	32	18
+short	m23 A:3981 3	3	look	counted	78	138	true	12	8
+short	m23 A:3981 3	3	look	uncounted	75	0	true	12	8
+short	m23 A:4025 3	6	look	counted	132	272	true	24	13
+short	m23 A:4025 3	6	look	uncounted	128	0	true	24	13
+short	m23 A:4453 0	4	look	counted	96	180	true	12	8
+short	m23 A:4453 0	4	look	uncounted	89	0	true	12	8
+short	m23 A:4686 0	9	look	counted	278	400	true	36	19
+short	m23 A:4686 0	9	look	uncounted	277	0	true	36	19
+short	m23 A:5037 0	4	look	counted	152	182	true	12	7
+short	m23 A:5037 0	4	look	uncounted	158	0	true	12	7
+short	m23 A:5246 0	6	look	counted	162	270	true	24	13
+short	m23 A:5246 0	6	look	uncounted	141	0	true	24	13
+short	m23 A:5287 0	8	look	counted	193	362	true	32	19
+short	m23 A:5287 0	8	look	uncounted	189	0	true	32	19
+short	m23 A:5477 3	6	look	counted	200	272	true	18	11
+short	m23 A:5477 3	6	look	uncounted	196	0	true	18	11
+short	m23 A:5749 0	3	look	counted	105	136	true	9	5
+short	m23 A:5749 0	3	look	uncounted	101	0	true	9	5
+short	m23 A:5773 0	6	look	counted	156	268	true	24	15
+short	m23 A:5773 0	6	look	uncounted	142	0	true	24	15
+short	m23 A:5943 0	7	look	counted	174	314	true	28	16
+short	m23 A:5943 0	7	look	uncounted	158	0	true	28	16
+short	m23 A:6059 0	7	look	counted	173	312	true	28	16
+short	m23 A:6059 0	7	look	uncounted	158	0	true	28	16
+short	m23 A:6395 3	3	look	counted	72	138	true	9	5
+short	m23 A:6395 3	3	look	uncounted	68	0	true	9	5
+short	m23 A:6559 0	6	look	counted	144	268	true	24	14
+short	m23 A:6559 0	6	look	uncounted	137	0	true	24	14
+short	m23 A:6819 0	3	look	counted	104	136	true	12	6
+short	m23 A:6819 0	3	look	uncounted	106	0	true	12	6
+short	m23 A:6988 0	3	look	counted	68	136	true	9	6
+short	m23 A:6988 0	3	look	uncounted	68	0	true	9	6
+short	m23 A:7043 0	6	look	counted	132	272	false	24	11
+short	m23 A:7043 0	6	look	uncounted	131	0	false	24	11
+short	m23 A:7250 0	5	look	counted	116	226	true	20	12
+short	m23 A:7250 0	5	look	uncounted	109	0	true	20	12
+short	m23 A:7431 3	4	look	counted	96	180	true	12	8
+short	m23 A:7431 3	4	look	uncounted	91	0	true	12	8
+short	m23 A:7586 3	5	look	counted	188	226	true	15	9
+short	m23 A:7586 3	5	look	uncounted	164	0	true	15	9
+short	m23 A:7930 0	6	look	counted	131	270	true	24	15
+short	m23 A:7930 0	6	look	uncounted	128	0	true	24	15
+short	m23 A:8012 0	2	look	counted	63	94	true	8	5
+short	m23 A:8012 0	2	look	uncounted	49	0	true	8	5
+short	m23 A:8132 0	2	look	counted	78	94	true	8	5
+short	m23 A:8132 0	2	look	uncounted	81	0	true	8	5
+short	m23 A:8208 0	7	look	counted	162	312	true	28	17
+short	m23 A:8208 0	7	look	uncounted	153	0	true	28	17
+short	m23 A:8441 3	5	look	counted	148	228	true	20	10
+short	m23 A:8441 3	5	look	uncounted	150	0	true	20	10
+short	m23 A:8580 0	2	look	counted	49	92	true	6	4
+short	m23 A:8580 0	2	look	uncounted	46	0	true	6	4
+short	m23 A:8822 3	4	look	counted	97	182	true	16	10
+short	m23 A:8822 3	4	look	uncounted	91	0	true	16	10
+short	m23 A:8889 0	3	look	counted	78	138	true	9	6
+short	m23 A:8889 0	3	look	uncounted	73	0	true	9	6
+short	m23 A:8975 3	4	look	counted	98	184	true	16	9
+short	m23 A:8975 3	4	look	uncounted	93	0	true	16	9
+short	m23 A:9110 0	7	look	counted	163	314	true	28	16
+short	m23 A:9110 0	7	look	uncounted	160	0	true	28	16
+short	m23 A:9329 0	5	look	counted	116	226	true	20	11
+short	m23 A:9329 0	5	look	uncounted	111	0	true	20	11
+short	m23 A:9609 0	5	look	counted	115	224	true	15	9
+short	m23 A:9609 0	5	look	uncounted	110	0	true	15	9
+short	m23 A:9737 0	8	look	counted	185	360	true	32	18
+short	m23 A:9737 0	8	look	uncounted	180	0	true	32	18
+short	m23 A:9753 0	2	look	counted	57	92	true	6	4
+short	m23 A:9753 0	2	look	uncounted	54	0	true	6	4
+short	m23 A:9811 0	3	look	counted	65	138	true	9	5
+short	m23 A:9811 0	3	look	uncounted	64	0	true	9	5
+short	m23 A:9985 0	10	look	counted	215	452	true	40	22
+short	m23 A:9985 0	10	look	uncounted	206	0	true	40	22
+short	m23 A:10040 3	6	look	counted	148	274	true	24	14
+short	m23 A:10040 3	6	look	uncounted	145	0	true	24	14
+short	m23 A:10256 0	8	look	counted	279	362	true	32	18
+short	m23 A:10256 0	8	look	uncounted	281	0	true	32	18
+short	m23 A:10495 0	5	look	counted	162	224	true	15	9
+short	m23 A:10495 0	5	look	uncounted	164	0	true	15	9
+short	m23 A:10809 3	5	look	counted	121	228	true	15	9
+short	m23 A:10809 3	5	look	uncounted	117	0	true	15	9
+short	m23 A:10837 3	4	look	counted	139	182	true	16	9
+short	m23 A:10837 3	4	look	uncounted	138	0	true	16	9
+short	m23 A:10994 0	5	look	counted	119	224	true	20	10
+short	m23 A:10994 0	5	look	uncounted	106	0	true	20	10
+short	m23 A:11022 0	5	look	counted	124	224	true	20	10
+short	m23 A:11022 0	5	look	uncounted	115	0	true	20	10
+short	m23 A:11080 3	5	look	counted	112	224	true	20	12
+short	m23 A:11080 3	5	look	uncounted	107	0	true	20	12
+short	m23 A:11205 0	4	look	counted	89	182	true	12	7
+short	m23 A:11205 0	4	look	uncounted	84	0	true	12	7
+short	m23 A:11218 0	4	look	counted	97	180	true	16	10
+short	m23 A:11218 0	4	look	uncounted	92	0	true	16	10
+short	m23 A:11281 3	6	look	counted	163	272	true	24	13
+short	m23 A:11281 3	6	look	uncounted	143	0	true	24	13
+short	m23 A:11506 0	6	look	counted	182	268	true	18	10
+short	m23 A:11506 0	6	look	uncounted	159	0	true	18	10
+short	m23 A:11583 0	5	look	counted	115	224	true	15	9
+short	m23 A:11583 0	5	look	uncounted	110	0	true	15	9
+short	m23 A:11656 3	7	look	counted	161	312	true	28	17
+short	m23 A:11656 3	7	look	uncounted	156	0	true	28	17
+short	m23 A:11754 0	6	look	counted	129	268	true	18	10
+short	m23 A:11754 0	6	look	uncounted	123	0	true	18	10
+short	m23 A:11976 3	5	look	counted	123	228	true	20	13
+short	m23 A:11976 3	5	look	uncounted	117	0	true	20	13
+short	m23 A:12070 3	7	look	counted	153	318	true	28	16
+short	m23 A:12070 3	7	look	uncounted	152	0	true	28	16
+short	m23 A:12082 3	2	look	counted	51	92	true	8	5
+short	m23 A:12082 3	2	look	uncounted	45	0	true	8	5
+short	m23 A:12243 0	3	look	counted	79	136	true	9	5
+short	m23 A:12243 0	3	look	uncounted	67	0	true	9	5
+short	m23 A:12363 0	6	look	counted	147	270	true	24	14
+short	m23 A:12363 0	6	look	uncounted	140	0	true	24	14
+short	m23 A:12404 3	4	look	counted	76	182	true	16	9
+short	m23 A:12404 3	4	look	uncounted	73	0	true	16	9
+short	m23 A:12784 0	3	look	counted	73	136	true	12	6
+short	m23 A:12784 0	3	look	uncounted	72	0	true	12	6
+short	m23 A:12847 3	2	look	counted	48	92	true	6	4
+short	m23 A:12847 3	2	look	uncounted	44	0	true	6	4
+short	m23 A:13012 3	5	look	counted	115	224	true	20	10
+short	m23 A:13012 3	5	look	uncounted	116	0	true	20	10
+short	m23 A:13095 0	4	look	counted	94	180	true	12	8
+short	m23 A:13095 0	4	look	uncounted	90	0	true	12	8
+short	m23 A:13383 0	2	look	counted	60	92	true	6	4
+short	m23 A:13383 0	2	look	uncounted	44	0	true	6	4
+short	m23 A:13433 0	3	look	counted	70	138	true	9	5
+short	m23 A:13433 0	3	look	uncounted	74	0	true	9	5
+short	m23 A:13582 0	4	look	counted	96	182	true	16	10
+short	m23 A:13582 0	4	look	uncounted	95	0	true	16	10
+short	m23 A:13863 0	6	look	counted	140	270	true	24	15
+short	m23 A:13863 0	6	look	uncounted	138	0	true	24	15
+short	m23 A:13910 3	7	look	counted	165	314	true	28	15
+short	m23 A:13910 3	7	look	uncounted	163	0	true	28	15
+short	m23 A:14081 3	3	look	counted	66	136	true	9	5
+short	m23 A:14081 3	3	look	uncounted	64	0	true	9	5
+short	m23 A:14254 0	9	look	counted	194	400	true	36	20
+short	m23 A:14254 0	9	look	uncounted	191	0	true	36	20
+short	m23 A:14317 3	4	look	counted	87	180	true	16	9
+short	m23 A:14317 3	4	look	uncounted	80	0	true	16	9
+short	m23 A:14365 3	3	look	counted	65	138	true	9	5
+short	m23 A:14365 3	3	look	uncounted	62	0	true	9	5
+short	m23 A:14750 0	3	look	counted	74	138	true	12	9
+short	m23 A:14750 0	3	look	uncounted	71	0	true	12	9
+short	m23 A:15024 0	2	look	counted	51	92	true	6	4
+short	m23 A:15024 0	2	look	uncounted	50	0	true	6	4
+short	m23 A:15101 0	2	look	counted	41	92	true	6	4
+short	m23 A:15101 0	2	look	uncounted	43	0	true	6	4
+short	m23 A:15500 0	4	look	counted	83	182	true	12	7
+short	m23 A:15500 0	4	look	uncounted	82	0	true	12	7
+short	m23 A:15975 3	4	look	counted	94	182	true	12	7
+short	m23 A:15975 3	4	look	uncounted	92	0	true	12	7
+short	m23 A:16093 0	5	look	counted	116	226	true	15	9
+short	m23 A:16093 0	5	look	uncounted	113	0	true	15	9
+short	m23 A:16608 0	4	look	counted	77	180	true	16	9
+short	m23 A:16608 0	4	look	uncounted	73	0	true	16	9
+short	m23 A:16843 0	5	look	counted	126	228	true	20	13
+short	m23 A:16843 0	5	look	uncounted	117	0	true	20	13
+short	m23 A:17101 0	3	look	counted	61	136	true	9	5
+short	m23 A:17101 0	3	look	uncounted	55	0	true	9	5
+short	m23 A:17245 0	5	look	counted	121	228	true	20	13
+short	m23 A:17245 0	5	look	uncounted	116	0	true	20	13
+short	m23 A:17450 3	8	look	counted	188	362	true	32	19
+short	m23 A:17450 3	8	look	uncounted	183	0	true	32	19
+short	m23 A:17536 0	4	look	counted	97	182	true	16	9
+short	m23 A:17536 0	4	look	uncounted	95	0	true	16	9
+short	m23 A:17642 0	3	look	counted	77	138	true	9	5
+short	m23 A:17642 0	3	look	uncounted	69	0	true	9	5
+short	m23 A:17691 0	6	look	counted	147	274	true	24	13
+short	m23 A:17691 0	6	look	uncounted	140	0	true	24	13
+short	m23 A:17928 3	7	look	counted	166	314	true	28	15
+short	m23 A:17928 3	7	look	uncounted	157	0	true	28	15
+short	m23 A:18078 3	5	look	counted	133	228	true	15	9
+short	m23 A:18078 3	5	look	uncounted	115	0	true	15	9
+short	m23 A:18198 0	7	look	counted	170	312	true	28	16
+short	m23 A:18198 0	7	look	uncounted	169	0	true	28	16
+short	m23 A:18241 3	6	look	counted	130	268	true	24	15
+short	m23 A:18241 3	6	look	uncounted	125	0	true	24	15
+short	m23 A:18412 3	4	look	counted	99	180	true	16	9
+short	m23 A:18412 3	4	look	uncounted	93	0	true	16	9
+short	m23 A:18624 0	4	look	counted	89	156	true	16	9
+short	m23 A:18624 0	4	look	uncounted	82	0	true	16	9
+short	m23 A:18655 3	4	look	counted	85	182	true	12	8
+short	m23 A:18655 3	4	look	uncounted	83	0	true	12	8
+short	m23 A:18790 0	5	look	counted	119	228	true	15	9
+short	m23 A:18790 0	5	look	uncounted	112	0	true	15	9
+short	m23 A:18871 0	2	look	counted	40	92	true	6	4
+short	m23 A:18871 0	2	look	uncounted	37	0	true	6	4
+short	m23 A:18985 0	4	look	counted	103	180	true	16	11
+short	m23 A:18985 0	4	look	uncounted	87	0	true	16	11
+short	m23 A:19401 0	3	look	counted	70	138	true	9	5
+short	m23 A:19401 0	3	look	uncounted	70	0	true	9	5
+short	m23 A:19763 0	4	look	counted	96	180	true	12	8
+short	m23 A:19763 0	4	look	uncounted	110	0	true	12	8
+short	m23 A:19839 0	6	look	counted	139	272	false	24	11
+short	m23 A:19839 0	6	look	uncounted	128	0	false	24	11
+short	m23 A:19881 0	4	look	counted	100	182	true	16	10
+short	m23 A:19881 0	4	look	uncounted	93	0	true	16	10
+short	m23 A:19941 3	4	look	counted	95	180	true	16	10
+short	m23 A:19941 3	4	look	uncounted	92	0	true	16	10
+short	m23 B:44 3	2	look	counted	51	94	true	8	6
+short	m23 B:44 3	2	look	uncounted	49	0	true	8	6
+short	m23 B:147 3	2	look	counted	50	94	true	6	4
+short	m23 B:147 3	2	look	uncounted	47	0	true	6	4
+short	m23 B:223 0	4	look	counted	103	180	true	16	11
+short	m23 B:223 0	4	look	uncounted	95	0	true	16	11
+short	m23 B:263 3	3	look	counted	73	136	true	9	5
+short	m23 B:263 3	3	look	uncounted	69	0	true	9	5
+short	m23 B:366 0	2	look	counted	49	92	true	6	4
+short	m23 B:366 0	2	look	uncounted	49	0	true	6	4
+short	m23 B:528 0	3	look	counted	82	138	true	12	8
+short	m23 B:528 0	3	look	uncounted	75	0	true	12	8
+short	m23 B:636 3	3	look	counted	79	136	true	12	8
+short	m23 B:636 3	3	look	uncounted	72	0	true	12	8
+short	m23 B:922 3	3	look	counted	74	138	true	12	8
+short	m23 B:922 3	3	look	uncounted	71	0	true	12	8
+short	m23 B:1443 0	2	look	counted	51	92	true	8	6
+short	m23 B:1443 0	2	look	uncounted	48	0	true	8	6
+short	m23 B:1937 0	4	look	counted	93	180	true	16	9
+short	m23 B:1937 0	4	look	uncounted	91	0	true	16	9
+short	m23 B:2220 3	5	look	counted	127	226	true	20	12
+short	m23 B:2220 3	5	look	uncounted	119	0	true	20	12
+short	m23 B:3115 0	6	look	counted	130	270	true	24	15
+short	m23 B:3115 0	6	look	uncounted	123	0	true	24	15
+short	m23 B:3215 0	3	look	counted	70	136	true	9	5
+short	m23 B:3215 0	3	look	uncounted	69	0	true	9	5
+short	m23 B:3537 0	3	look	counted	65	136	true	12	9
+short	m23 B:3537 0	3	look	uncounted	64	0	true	12	9
+short	m23 B:3644 0	3	look	counted	72	138	true	12	8
+short	m23 B:3644 0	3	look	uncounted	70	0	true	12	8
+short	m23 B:4916 3	2	look	counted	51	92	true	8	6
+short	m23 B:4916 3	2	look	uncounted	47	0	true	8	6
+short	m23 B:5073 3	4	look	counted	103	182	true	16	10
+short	m23 B:5073 3	4	look	uncounted	99	0	true	16	10
+short	m23 B:5253 0	3	look	counted	66	136	true	12	8
+short	m23 B:5253 0	3	look	uncounted	64	0	true	12	8
+short	m23 B:5609 0	2	look	counted	41	92	true	6	4
+short	m23 B:5609 0	2	look	uncounted	37	0	true	6	4
+short	m23 B:6033 0	3	look	counted	71	136	true	12	8
+short	m23 B:6033 0	3	look	uncounted	67	0	true	12	8
+short	m23 B:6260 0	3	look	counted	71	136	true	12	6
+short	m23 B:6260 0	3	look	uncounted	70	0	true	12	6
+short	m23 B:6667 3	2	look	counted	55	92	true	6	4
+short	m23 B:6667 3	2	look	uncounted	48	0	true	6	4
+short	m23 B:6780 0	2	look	counted	50	94	true	8	5
+short	m23 B:6780 0	2	look	uncounted	51	0	true	8	5
+short	m23 B:7307 0	2	look	counted	49	94	true	8	6
+short	m23 B:7307 0	2	look	uncounted	51	0	true	8	6
+short	m23 B:7523 3	3	look	counted	74	138	true	12	6
+short	m23 B:7523 3	3	look	uncounted	71	0	true	12	6
+short	m23 B:7825 3	3	look	counted	71	138	true	9	5
+short	m23 B:7825 3	3	look	uncounted	69	0	true	9	5
+short	m23 B:8143 3	3	look	counted	70	138	true	9	5
+short	m23 B:8143 3	3	look	uncounted	70	0	true	9	5
+short	m23 B:8435 0	2	look	counted	50	92	true	8	5
+short	m23 B:8435 0	2	look	uncounted	50	0	true	8	5
+short	m23 B:8456 3	3	look	counted	66	138	true	12	6
+short	m23 B:8456 3	3	look	uncounted	62	0	true	12	6
+short	m23 B:8578 0	2	look	counted	52	92	true	6	4
+short	m23 B:8578 0	2	look	uncounted	46	0	true	6	4
+short	m23 B:8774 0	3	look	counted	74	136	true	12	6
+short	m23 B:8774 0	3	look	uncounted	70	0	true	12	6
+short	m23 B:8817 3	5	look	counted	118	228	true	20	13
+short	m23 B:8817 3	5	look	uncounted	117	0	true	20	13
+short	m23 B:8937 0	1	look	counted	29	48	true	4	4
+short	m23 B:8937 0	1	look	uncounted	26	0	true	4	4
+short	m23 B:9932 0	3	look	counted	74	136	true	12	8
+short	m23 B:9932 0	3	look	uncounted	68	0	true	12	8
+short	m23 B:10192 0	3	look	counted	69	136	true	12	8
+short	m23 B:10192 0	3	look	uncounted	67	0	true	12	8
+short	m23 B:10437 0	4	look	counted	97	184	true	16	9
+short	m23 B:10437 0	4	look	uncounted	90	0	true	16	9
+short	m23 B:10797 3	1	look	counted	27	48	true	3	3
+short	m23 B:10797 3	1	look	uncounted	24	0	true	3	3
+short	m23 B:11020 3	3	look	counted	72	138	true	9	5
+short	m23 B:11020 3	3	look	uncounted	69	0	true	9	5
+short	m23 B:11526 0	3	look	counted	72	138	true	12	8
+short	m23 B:11526 0	3	look	uncounted	72	0	true	12	8
+short	m23 B:11687 3	3	look	counted	72	136	true	12	8
+short	m23 B:11687 3	3	look	uncounted	72	0	true	12	8
+short	m23 B:11995 3	3	look	counted	75	136	true	9	5
+short	m23 B:11995 3	3	look	uncounted	82	0	true	9	5
+short	m23 B:12415 0	2	look	counted	49	92	true	6	4
+short	m23 B:12415 0	2	look	uncounted	47	0	true	6	4
+short	m23 B:12486 0	2	look	counted	51	92	true	8	6
+short	m23 B:12486 0	2	look	uncounted	47	0	true	8	6
+short	m23 B:12963 0	2	look	counted	52	92	true	8	6
+short	m23 B:12963 0	2	look	uncounted	48	0	true	8	6
+short	m23 B:12972 3	4	look	counted	100	182	true	16	10
+short	m23 B:12972 3	4	look	uncounted	96	0	true	16	10
+short	m23 B:13380 0	3	look	counted	76	138	true	9	5
+short	m23 B:13380 0	3	look	uncounted	71	0	true	9	5
+short	m23 B:13490 3	2	look	counted	49	92	true	6	4
+short	m23 B:13490 3	2	look	uncounted	51	0	true	6	4
+short	m23 B:13736 3	2	look	counted	54	92	true	8	6
+short	m23 B:13736 3	2	look	uncounted	56	0	true	8	6
+short	m23 B:14169 3	3	look	counted	75	136	true	12	8
+short	m23 B:14169 3	3	look	uncounted	79	0	true	12	8
+short	m23 B:14844 0	2	look	counted	49	92	true	6	4
+short	m23 B:14844 0	2	look	uncounted	48	0	true	6	4
+short	m23 B:15263 0	4	look	counted	92	180	true	16	10
+short	m23 B:15263 0	4	look	uncounted	86	0	true	16	10
+short	m23 B:15577 0	3	look	counted	79	136	true	12	8
+short	m23 B:15577 0	3	look	uncounted	68	0	true	12	8
+short	m23 B:15651 0	3	look	counted	66	136	true	9	5
+short	m23 B:15651 0	3	look	uncounted	69	0	true	9	5
+short	m23 B:16096 3	2	look	counted	52	94	true	8	5
+short	m23 B:16096 3	2	look	uncounted	48	0	true	8	5
+short	m23 B:16252 3	6	look	counted	142	268	true	24	17
+short	m23 B:16252 3	6	look	uncounted	135	0	true	24	17
+short	m23 B:16372 3	3	look	counted	108	138	true	9	5
+short	m23 B:16372 3	3	look	uncounted	163	0	true	9	5
+short	m23 B:16546 3	3	look	counted	75	136	true	12	9
+short	m23 B:16546 3	3	look	uncounted	65	0	true	12	9
+short	m23 B:16734 3	2	look	counted	49	92	true	6	4
+short	m23 B:16734 3	2	look	uncounted	47	0	true	6	4
+short	m23 B:16911 0	4	look	counted	96	182	true	16	10
+short	m23 B:16911 0	4	look	uncounted	94	0	true	16	10
+short	m23 B:17315 0	3	look	counted	78	136	true	12	8
+short	m23 B:17315 0	3	look	uncounted	70	0	true	12	8
+short	m23 B:17342 0	6	look	counted	144	270	true	24	14
+short	m23 B:17342 0	6	look	uncounted	139	0	true	24	14
+short	m23 B:17585 3	3	look	counted	77	138	true	12	8
+short	m23 B:17585 3	3	look	uncounted	70	0	true	12	8
+short	m23 B:17698 0	2	look	counted	52	94	true	8	6
+short	m23 B:17698 0	2	look	uncounted	48	0	true	8	6
+short	m23 B:17797 0	3	look	counted	77	136	true	12	7
+short	m23 B:17797 0	3	look	uncounted	68	0	true	12	7
+short	m23 B:17841 0	3	look	counted	75	136	true	12	8
+short	m23 B:17841 0	3	look	uncounted	72	0	true	12	8
+short	m23 B:18068 0	3	look	counted	72	138	true	9	5
+short	m23 B:18068 0	3	look	uncounted	71	0	true	9	5
+short	m23 B:18595 0	3	look	counted	71	136	true	12	9
+short	m23 B:18595 0	3	look	uncounted	70	0	true	12	9
+short	m23 B:18750 3	5	look	counted	119	228	true	20	11
+short	m23 B:18750 3	5	look	uncounted	115	0	true	20	11
+short	m23 B:18997 0	2	look	counted	51	92	true	6	4
+short	m23 B:18997 0	2	look	uncounted	46	0	true	6	4
+short	m23 B:19381 0	2	look	counted	48	94	true	8	5
+short	m23 B:19381 0	2	look	uncounted	45	0	true	8	5
+short	m23 B:19691 3	2	look	counted	47	92	true	8	6
+short	m23 B:19691 3	2	look	uncounted	45	0	true	8	6
+short	m23 B:19705 0	2	look	counted	78	92	true	6	4
+short	m23 B:19705 0	2	look	uncounted	84	0	true	6	4
+short	m23 B:19989 3	2	look	counted	53	92	true	6	4
+short	m23 B:19989 3	2	look	uncounted	46	0	true	6	4
+short	m23 C:127 0	4	look	counted	94	180	true	16	10
+short	m23 C:127 0	4	look	uncounted	108	0	true	16	10
+short	m23 C:129 3	3	look	counted	61	136	true	12	8
+short	m23 C:129 3	3	look	uncounted	60	0	true	12	8
+short	m23 C:646 3	4	look	counted	96	182	true	16	10
+short	m23 C:646 3	4	look	uncounted	96	0	true	16	10
+short	m23 C:1056 0	5	look	counted	118	226	true	20	13
+short	m23 C:1056 0	5	look	uncounted	121	0	true	20	13
+short	m23 C:1145 3	6	look	counted	124	270	true	18	11
+short	m23 C:1145 3	6	look	uncounted	119	0	true	18	11
+short	m23 C:1339 0	6	look	counted	138	272	true	24	15
+short	m23 C:1339 0	6	look	uncounted	134	0	true	24	15
+short	m23 C:1357 3	4	look	counted	78	182	true	16	9
+short	m23 C:1357 3	4	look	uncounted	78	0	true	16	9
+short	m23 C:1436 0	3	look	counted	73	138	true	12	6
+short	m23 C:1436 0	3	look	uncounted	72	0	true	12	6
+short	m23 C:1455 3	7	look	counted	164	318	true	28	17
+short	m23 C:1455 3	7	look	uncounted	167	0	true	28	17
+short	m23 C:1633 0	4	look	counted	97	182	true	12	7
+short	m23 C:1633 0	4	look	uncounted	91	0	true	12	7
+short	m23 C:1650 3	4	look	counted	75	180	true	16	12
+short	m23 C:1650 3	4	look	uncounted	93	0	true	16	12
+short	m23 C:1943 0	4	look	counted	96	180	true	16	12
+short	m23 C:1943 0	4	look	uncounted	93	0	true	16	12
+short	m23 C:2125 0	5	look	counted	119	224	true	20	11
+short	m23 C:2125 0	5	look	uncounted	133	0	true	20	11
+short	m23 C:2371 0	5	look	counted	121	226	true	20	11
+short	m23 C:2371 0	5	look	uncounted	116	0	true	20	11
+short	m23 C:2395 3	5	look	counted	111	224	true	15	9
+short	m23 C:2395 3	5	look	uncounted	117	0	true	15	9
+short	m23 C:2589 0	4	look	counted	98	182	true	12	7
+short	m23 C:2589 0	4	look	uncounted	91	0	true	12	7
+short	m23 C:2632 3	4	look	counted	94	182	true	12	7
+short	m23 C:2632 3	4	look	uncounted	92	0	true	12	7
+short	m23 C:2680 0	4	look	counted	90	180	true	12	8
+short	m23 C:2680 0	4	look	uncounted	89	0	true	12	8
+short	m23 C:2720 0	3	look	counted	73	136	true	12	8
+short	m23 C:2720 0	3	look	uncounted	68	0	true	12	8
+short	m23 C:2928 3	6	look	counted	143	272	true	24	13
+short	m23 C:2928 3	6	look	uncounted	141	0	true	24	13
+short	m23 C:3069 0	5	look	counted	114	224	true	15	9
+short	m23 C:3069 0	5	look	uncounted	109	0	true	15	9
+short	m23 C:3077 3	5	look	counted	122	230	true	20	10
+short	m23 C:3077 3	5	look	uncounted	116	0	true	20	10
+short	m23 C:3080 0	3	look	counted	72	138	true	9	5
+short	m23 C:3080 0	3	look	uncounted	70	0	true	9	5
+short	m23 C:3473 0	8	look	counted	190	364	true	32	19
+short	m23 C:3473 0	8	look	uncounted	187	0	true	32	19
+short	m23 C:3594 3	6	look	counted	139	270	true	24	14
+short	m23 C:3594 3	6	look	uncounted	133	0	true	24	14
+short	m23 C:3786 0	3	look	counted	65	138	true	9	6
+short	m23 C:3786 0	3	look	uncounted	64	0	true	9	6
+short	m23 C:3917 3	3	look	counted	68	136	true	12	6
+short	m23 C:3917 3	3	look	uncounted	67	0	true	12	6
+short	m23 C:3970 3	4	look	counted	99	182	true	16	9
+short	m23 C:3970 3	4	look	uncounted	94	0	true	16	9
+short	m23 C:4148 0	3	look	counted	65	138	true	12	6
+short	m23 C:4148 0	3	look	uncounted	63	0	true	12	6
+short	m23 C:4343 3	3	look	counted	69	138	true	9	5
+short	m23 C:4343 3	3	look	uncounted	67	0	true	9	5
+short	m23 C:4410 0	6	look	counted	222	272	true	18	11
+short	m23 C:4410 0	6	look	uncounted	206	0	true	18	11
+short	m23 C:4463 0	3	look	counted	69	136	true	12	7
+short	m23 C:4463 0	3	look	uncounted	69	0	true	12	7
+short	m23 C:4614 3	3	look	counted	77	138	true	12	8
+short	m23 C:4614 3	3	look	uncounted	72	0	true	12	8
+short	m23 C:4697 0	4	look	counted	100	182	true	16	9
+short	m23 C:4697 0	4	look	uncounted	95	0	true	16	9
+short	m23 C:4933 0	3	look	counted	74	136	true	12	8
+short	m23 C:4933 0	3	look	uncounted	68	0	true	12	8
+short	m23 C:4944 3	5	look	counted	121	226	true	20	12
+short	m23 C:4944 3	5	look	uncounted	114	0	true	20	12
+short	m23 C:4989 3	3	look	counted	68	136	true	12	9
+short	m23 C:4989 3	3	look	uncounted	66	0	true	12	9
+short	m23 C:5205 3	7	look	counted	172	318	true	28	16
+short	m23 C:5205 3	7	look	uncounted	161	0	true	28	16
+short	m23 C:5232 0	4	look	counted	95	180	true	12	8
+short	m23 C:5232 0	4	look	uncounted	87	0	true	12	8
+short	m23 C:5371 3	5	look	counted	119	224	true	15	9
+short	m23 C:5371 3	5	look	uncounted	111	0	true	15	9
+short	m23 C:5413 0	4	look	counted	86	182	true	16	9
+short	m23 C:5413 0	4	look	uncounted	82	0	true	16	9
+short	m23 C:5456 3	3	look	counted	75	138	true	12	6
+short	m23 C:5456 3	3	look	uncounted	74	0	true	12	6
+short	m23 C:5617 0	4	look	counted	99	182	true	12	7
+short	m23 C:5617 0	4	look	uncounted	89	0	true	12	7
+short	m23 C:5710 0	3	look	counted	74	136	true	12	8
+short	m23 C:5710 0	3	look	uncounted	73	0	true	12	8
+short	m23 C:5817 3	4	look	counted	98	180	true	16	9
+short	m23 C:5817 3	4	look	uncounted	94	0	true	16	9
+short	m23 C:5870 0	4	look	counted	100	182	true	16	9
+short	m23 C:5870 0	4	look	uncounted	93	0	true	16	9
+short	m23 C:6060 3	4	look	counted	95	180	true	16	9
+short	m23 C:6060 3	4	look	uncounted	94	0	true	16	9
+short	m23 C:6148 0	5	look	counted	96	224	true	15	9
+short	m23 C:6148 0	5	look	uncounted	91	0	true	15	9
+short	m23 C:6372 0	3	look	counted	74	136	true	12	8
+short	m23 C:6372 0	3	look	uncounted	72	0	true	12	8
+short	m23 C:6452 3	4	look	counted	97	182	true	16	9
+short	m23 C:6452 3	4	look	uncounted	95	0	true	16	9
+short	m23 C:6632 3	5	look	counted	113	226	true	20	11
+short	m23 C:6632 3	5	look	uncounted	116	0	true	20	11
+short	m23 C:6930 0	5	look	counted	116	230	true	20	11
+short	m23 C:6930 0	5	look	uncounted	114	0	true	20	11
+short	m23 C:7245 3	3	look	counted	78	136	true	12	9
+short	m23 C:7245 3	3	look	uncounted	68	0	true	12	9
+short	m23 C:7415 3	2	look	counted	52	94	true	8	6
+short	m23 C:7415 3	2	look	uncounted	52	0	true	8	6
+short	m23 C:7565 0	6	look	counted	140	268	true	24	14
+short	m23 C:7565 0	6	look	uncounted	139	0	true	24	14
+short	m23 C:7817 3	4	look	counted	152	182	true	16	9
+short	m23 C:7817 3	4	look	uncounted	165	0	true	16	9
+short	m23 C:8090 3	2	look	counted	46	92	true	6	4
+short	m23 C:8090 3	2	look	uncounted	45	0	true	6	4
+short	m23 C:8293 0	4	look	counted	102	182	true	16	10
+short	m23 C:8293 0	4	look	uncounted	93	0	true	16	10
+short	m23 C:8368 3	3	look	counted	76	138	true	9	5
+short	m23 C:8368 3	3	look	uncounted	71	0	true	9	5
+short	m23 C:8758 3	5	look	counted	114	228	true	15	9
+short	m23 C:8758 3	5	look	uncounted	116	0	true	15	9
+short	m23 C:9153 3	5	look	counted	116	228	true	15	9
+short	m23 C:9153 3	5	look	uncounted	114	0	true	15	9
+short	m23 C:9214 0	2	look	counted	50	92	true	6	4
+short	m23 C:9214 0	2	look	uncounted	47	0	true	6	4
+short	m23 C:9398 3	5	look	counted	106	224	true	15	9
+short	m23 C:9398 3	5	look	uncounted	99	0	true	15	9
+short	m23 C:9426 0	4	look	counted	102	186	true	12	7
+short	m23 C:9426 0	4	look	uncounted	92	0	true	12	7
+short	m23 C:9522 3	2	look	counted	43	94	true	8	5
+short	m23 C:9522 3	2	look	uncounted	39	0	true	8	5
+short	m23 C:9547 0	3	look	counted	67	138	true	9	5
+short	m23 C:9547 0	3	look	uncounted	60	0	true	9	5
+short	m23 C:9577 3	5	look	counted	122	228	true	20	14
+short	m23 C:9577 3	5	look	uncounted	114	0	true	20	14
+short	m23 C:9724 0	4	look	counted	96	182	true	12	7
+short	m23 C:9724 0	4	look	uncounted	91	0	true	12	7
+short	m23 C:9745 3	4	look	counted	97	180	true	16	9
+short	m23 C:9745 3	4	look	uncounted	91	0	true	16	9
+short	m23 C:9816 0	2	look	counted	54	92	true	8	5
+short	m23 C:9816 0	2	look	uncounted	48	0	true	8	5
+short	m23 C:9904 3	4	look	counted	99	180	true	16	10
+short	m23 C:9904 3	4	look	uncounted	91	0	true	16	10
+short	m23 C:9923 0	3	look	counted	112	136	true	12	8
+short	m23 C:9923 0	3	look	uncounted	105	0	true	12	8
+short	m23 C:9981 3	5	look	counted	127	226	true	20	11
+short	m23 C:9981 3	5	look	uncounted	122	0	true	20	11
+short	m23 A:1192 any	2	look	counted	45	92	true	6	5
+short	m23 A:1192 any	2	look	uncounted	41	0	true	6	5
+short	m23 A:2105 any	2	look	counted	48	94	true	6	5
+short	m23 A:2105 any	2	look	uncounted	45	0	true	6	5
+short	m23 A:2812 any	11	look	counted	242	496	true	44	22
+short	m23 A:2812 any	11	look	uncounted	231	0	true	44	22
+short	m23 A:2893 any	3	look	counted	74	136	true	12	8
+short	m23 A:2893 any	3	look	uncounted	66	0	true	12	8
+short	m23 A:3645 any	4	look	counted	101	182	true	12	7
+short	m23 A:3645 any	4	look	uncounted	88	0	true	12	7
+short	m23 A:5016 any	5	look	counted	116	224	true	15	9
+short	m23 A:5016 any	5	look	uncounted	112	0	true	15	9
+short	m23 A:5437 any	5	look	counted	104	224	true	15	9
+short	m23 A:5437 any	5	look	uncounted	99	0	true	15	9
+short	m23 A:5601 any	5	look	counted	110	224	true	20	13
+short	m23 A:5601 any	5	look	uncounted	104	0	true	20	13
+short	m23 A:6248 any	3	look	counted	71	136	true	9	6
+short	m23 A:6248 any	3	look	uncounted	68	0	true	9	6
+short	m23 A:7504 any	7	look	counted	168	316	true	28	14
+short	m23 A:7504 any	7	look	uncounted	163	0	true	28	14
+short	m23 A:8103 any	7	look	counted	168	316	true	28	17
+short	m23 A:8103 any	7	look	uncounted	159	0	true	28	17
+short	m23 A:9015 any	4	look	counted	93	182	true	12	8
+short	m23 A:9015 any	4	look	uncounted	91	0	true	12	8
+short	m23 A:9494 any	6	look	counted	143	274	true	24	15
+short	m23 A:9494 any	6	look	uncounted	137	0	true	24	15
+short	m23 A:10071 any	5	look	counted	116	228	true	15	9
+short	m23 A:10071 any	5	look	uncounted	112	0	true	15	9
+short	m23 A:10830 any	3	look	counted	55	86	false	9	3
+short	m23 A:10830 any	3	look	uncounted	48	0	false	9	3
+short	m23 A:11836 any	5	look	counted	103	224	true	15	9
+short	m23 A:11836 any	5	look	uncounted	102	0	true	15	9
+short	m23 A:12338 any	6	look	counted	138	268	true	18	10
+short	m23 A:12338 any	6	look	uncounted	132	0	true	18	10
+short	m23 A:12755 any	7	look	counted	165	312	true	28	16
+short	m23 A:12755 any	7	look	uncounted	158	0	true	28	16
+short	m23 A:13159 any	5	look	counted	104	224	true	20	12
+short	m23 A:13159 any	5	look	uncounted	101	0	true	20	12
+short	m23 A:13803 any	4	look	counted	83	180	true	12	7
+short	m23 A:13803 any	4	look	uncounted	80	0	true	12	7
+short	m23 A:14276 any	4	look	counted	126	184	true	12	8
+short	m23 A:14276 any	4	look	uncounted	128	0	true	12	8
+short	m23 A:15162 any	5	look	counted	118	224	true	20	13
+short	m23 A:15162 any	5	look	uncounted	113	0	true	20	13
+short	m23 A:15809 any	4	look	counted	90	184	true	16	9
+short	m23 A:15809 any	4	look	uncounted	83	0	true	16	9
+short	m23 A:16824 any	6	look	counted	126	272	false	24	11
+short	m23 A:16824 any	6	look	uncounted	122	0	false	24	11
+short	m23 A:17197 any	5	look	counted	123	228	true	20	10
+short	m23 A:17197 any	5	look	uncounted	116	0	true	20	10
+short	m23 A:17370 any	3	look	counted	74	140	true	12	8
+short	m23 A:17370 any	3	look	uncounted	74	0	true	12	8
+short	m23 A:18771 any	8	look	counted	160	308	true	32	18
+short	m23 A:18771 any	8	look	uncounted	158	0	true	32	18
+short	m23 A:19158 any	5	look	counted	106	228	true	15	9
+short	m23 A:19158 any	5	look	uncounted	116	0	true	15	9
+short	m23 B:865 any	3	look	counted	61	136	true	12	8
+short	m23 B:865 any	3	look	uncounted	58	0	true	12	8
+short	m23 B:3078 any	2	look	counted	50	94	true	8	6
+short	m23 B:3078 any	2	look	uncounted	42	0	true	8	6
+short	m23 B:3269 any	2	look	counted	63	92	true	8	6
+short	m23 B:3269 any	2	look	uncounted	49	0	true	8	6
+short	m23 B:4354 any	5	look	counted	119	230	true	20	15
+short	m23 B:4354 any	5	look	uncounted	117	0	true	20	15
+short	m23 B:5953 any	5	look	counted	96	228	true	20	14
+short	m23 B:5953 any	5	look	uncounted	93	0	true	20	14
+short	m23 B:6392 any	3	look	counted	74	138	true	12	10
+short	m23 B:6392 any	3	look	uncounted	72	0	true	12	10
+short	m23 B:8378 any	6	look	counted	128	274	true	24	16
+short	m23 B:8378 any	6	look	uncounted	124	0	true	24	16
+short	m23 B:9539 any	3	look	counted	76	136	true	12	10
+short	m23 B:9539 any	3	look	uncounted	72	0	true	12	10
+short	m23 B:11206 any	2	look	counted	46	92	true	6	5
+short	m23 B:11206 any	2	look	uncounted	47	0	true	6	5
+short	m23 B:14030 any	3	look	counted	70	136	true	12	9
+short	m23 B:14030 any	3	look	uncounted	66	0	true	12	9
+short	m23 B:15101 any	3	look	counted	78	138	true	9	7
+short	m23 B:15101 any	3	look	uncounted	78	0	true	9	7
+short	m23 B:17215 any	4	look	counted	78	180	true	16	9
+short	m23 B:17215 any	4	look	uncounted	76	0	true	16	9
+short	m23 B:18626 any	5	look	counted	107	226	true	20	13
+short	m23 B:18626 any	5	look	uncounted	105	0	true	20	13
+short	m23 C:31 any	3	look	counted	79	138	true	12	8
+short	m23 C:31 any	3	look	uncounted	71	0	true	12	8
+short	m23 C:762 any	3	look	counted	75	138	true	9	7
+short	m23 C:762 any	3	look	uncounted	71	0	true	9	7
+short	m23 C:1755 any	5	look	counted	121	224	true	20	13
+short	m23 C:1755 any	5	look	uncounted	114	0	true	20	13
+short	m23 C:2426 any	7	look	counted	148	312	true	28	16
+short	m23 C:2426 any	7	look	uncounted	144	0	true	28	16
+short	m23 C:2780 any	8	look	counted	276	360	true	32	17
+short	m23 C:2780 any	8	look	uncounted	202	0	true	32	17
+short	m23 C:3002 any	4	look	counted	101	182	true	12	8
+short	m23 C:3002 any	4	look	uncounted	90	0	true	12	8
+short	m23 C:3103 any	7	look	counted	149	320	true	28	16
+short	m23 C:3103 any	7	look	uncounted	146	0	true	28	16
+short	m23 C:3274 any	5	look	counted	119	224	true	20	14
+short	m23 C:3274 any	5	look	uncounted	117	0	true	20	14
+short	m23 C:4244 any	3	look	counted	76	138	true	12	8
+short	m23 C:4244 any	3	look	uncounted	70	0	true	12	8
+short	m23 C:4546 any	4	look	counted	87	180	true	12	7
+short	m23 C:4546 any	4	look	uncounted	84	0	true	12	7
+short	m23 C:4926 any	4	look	counted	96	182	true	16	11
+short	m23 C:4926 any	4	look	uncounted	96	0	true	16	11
+short	m23 C:5041 any	8	look	counted	335	356	true	32	18
+short	m23 C:5041 any	8	look	uncounted	266	0	true	32	18
+short	m23 C:5389 any	3	look	counted	76	136	true	9	6
+short	m23 C:5389 any	3	look	uncounted	69	0	true	9	6
+short	m23 C:5635 any	3	look	counted	87	136	true	12	8
+short	m23 C:5635 any	3	look	uncounted	71	0	true	12	8
+short	m23 C:5884 any	5	look	counted	121	226	true	20	10
+short	m23 C:5884 any	5	look	uncounted	108	0	true	20	10
+short	m23 C:6597 any	3	look	counted	105	140	true	12	9
+short	m23 C:6597 any	3	look	uncounted	73	0	true	12	9
+short	m23 C:7072 any	6	look	counted	133	268	true	24	15
+short	m23 C:7072 any	6	look	uncounted	133	0	true	24	15
+short	m23 C:7654 any	3	look	counted	71	136	true	9	5
+short	m23 C:7654 any	3	look	uncounted	65	0	true	9	5
+short	m23 C:8509 any	5	look	counted	106	224	true	15	9
+short	m23 C:8509 any	5	look	uncounted	100	0	true	15	9
+short	m23 C:9280 any	3	look	counted	76	138	true	12	9
+short	m23 C:9280 any	3	look	uncounted	74	0	true	12	9
+short	m23 C:9486 any	3	look	counted	70	136	true	12	8
+short	m23 C:9486 any	3	look	uncounted	70	0	true	12	8
+short	m23 E:173 any	7	look	counted	165	312	true	28	16
+short	m23 E:173 any	7	look	uncounted	163	0	true	28	16
+short	m23 E:196 any	7	look	counted	168	312	true	35	19
+short	m23 E:196 any	7	look	uncounted	162	0	true	35	19
+short	m23 E:234 any	11	look	counted	252	488	true	55	31
+short	m23 E:234 any	11	look	uncounted	247	0	true	55	31
+short	m23 E:346 any	5	look	counted	126	224	true	20	10
+short	m23 E:346 any	5	look	uncounted	118	0	true	20	10
+short	m23 E:415 any	4	look	counted	95	180	true	16	11
+short	m23 E:415 any	4	look	uncounted	95	0	true	16	11
+short	m23 E:560 any	7	look	counted	153	314	true	35	20
+short	m23 E:560 any	7	look	uncounted	147	0	true	35	20
+short	m23 E:632 any	4	look	counted	149	180	true	16	11
+short	m23 E:632 any	4	look	uncounted	141	0	true	16	11
+short	m23 E:676 any	4	look	counted	90	180	true	12	8
+short	m23 E:676 any	4	look	uncounted	91	0	true	12	8
+short	m23 E:788 any	5	look	counted	92	176	true	15	9
+short	m23 E:788 any	5	look	uncounted	85	0	true	15	9
+short	m23 E:860 any	6	look	counted	144	244	true	30	17
+short	m23 E:860 any	6	look	uncounted	134	0	true	30	17
+short	m23 E:991 any	6	look	counted	124	272	true	24	13
+short	m23 E:991 any	6	look	uncounted	115	0	true	24	13
+short	m23 E:1069 any	7	look	counted	141	316	true	35	20
+short	m23 E:1069 any	7	look	uncounted	143	0	true	35	20
+short	m23 E:1158 any	2	look	counted	42	92	true	8	5
+short	m23 E:1158 any	2	look	uncounted	41	0	true	8	5
+short	m23 E:1226 any	9	look	counted	184	412	true	45	26
+short	m23 E:1226 any	9	look	uncounted	167	0	true	45	26
+short	m23 E:1292 any	5	look	counted	126	228	true	25	17
+short	m23 E:1292 any	5	look	uncounted	118	0	true	25	17
+short	m23 E:1432 any	4	look	counted	100	180	true	20	15
+short	m23 E:1432 any	4	look	uncounted	99	0	true	20	15
+short	m23 E:1551 any	7	look	counted	178	316	true	35	24
+short	m23 E:1551 any	7	look	uncounted	166	0	true	35	24
+short	m23 E:1590 any	5	look	counted	189	228	true	25	19
+short	m23 E:1590 any	5	look	uncounted	183	0	true	25	19
+short	m23 E:1689 any	9	look	counted	212	404	true	45	26
+short	m23 E:1689 any	9	look	uncounted	205	0	true	45	26
+short	m23 E:1749 any	12	look	counted	242	434	true	48	29
+short	m23 E:1749 any	12	look	uncounted	235	0	true	48	29
+short	m23 E:1815 any	8	look	counted	182	356	true	40	25
+short	m23 E:1815 any	8	look	uncounted	177	0	true	40	25
+short	m23 E:1912 any	3	look	counted	91	136	true	15	11
+short	m23 E:1912 any	3	look	uncounted	96	0	true	15	11
+short	m23 E:1992 any	3	look	counted	65	136	true	12	9
+short	m23 E:1992 any	3	look	uncounted	61	0	true	12	9
+short	m23 E:2090 any	5	look	counted	105	200	true	25	16
+short	m23 E:2090 any	5	look	uncounted	102	0	true	25	16
+short	m23 E:2199 any	4	look	counted	138	180	true	12	8
+short	m23 E:2199 any	4	look	uncounted	128	0	true	12	8
+short	m23 E:2246 any	6	look	counted	137	272	true	30	19
+short	m23 E:2246 any	6	look	uncounted	138	0	true	30	19
+short	m23 E:2277 any	5	look	counted	129	228	true	25	15
+short	m23 E:2277 any	5	look	uncounted	121	0	true	25	15
+short	m23 E:2312 any	4	look	counted	116	180	true	12	8
+short	m23 E:2312 any	4	look	uncounted	151	0	true	12	8
+short	m23 E:2408 any	9	look	counted	188	326	true	27	14
+short	m23 E:2408 any	9	look	uncounted	196	0	true	27	14
+short	m23 E:2474 any	7	look	counted	175	316	false	35	15
+short	m23 E:2474 any	7	look	uncounted	164	0	false	35	15
+short	m23 E:2488 any	7	look	counted	158	316	true	35	22
+short	m23 E:2488 any	7	look	uncounted	153	0	true	35	22
+short	m23 E:2531 any	6	look	counted	126	270	true	24	15
+short	m23 E:2531 any	6	look	uncounted	131	0	true	24	15
+short	m23 E:2607 any	3	look	counted	73	138	true	9	7
+short	m23 E:2607 any	3	look	uncounted	69	0	true	9	7
+short	m23 E:2687 any	6	look	counted	156	268	true	30	16
+short	m23 E:2687 any	6	look	uncounted	144	0	true	30	16
+short	m23 E:2731 any	4	look	counted	118	180	true	20	14
+short	m23 E:2731 any	4	look	uncounted	99	0	true	20	14
+short	m23 E:2849 any	4	look	counted	99	182	true	20	11
+short	m23 E:2849 any	4	look	uncounted	93	0	true	20	11
+short	m23 E:2914 any	7	look	counted	185	312	true	35	22
+short	m23 E:2914 any	7	look	uncounted	164	0	true	35	22
+short	m23 E:2980 any	4	look	counted	100	180	true	20	15
+short	m23 E:2980 any	4	look	uncounted	95	0	true	20	15
+short	m23 E:3078 any	3	look	counted	88	136	true	15	10
+short	m23 E:3078 any	3	look	uncounted	72	0	true	15	10
+short	m23 E:3178 any	3	look	counted	75	136	true	15	11
+short	m23 E:3178 any	3	look	uncounted	72	0	true	15	11
+short	m23 E:3267 any	5	look	counted	122	226	true	20	10
+short	m23 E:3267 any	5	look	uncounted	117	0	true	20	10
+short	m23 E:3310 any	4	look	counted	139	182	true	12	9
+short	m23 E:3310 any	4	look	uncounted	141	0	true	12	9
+short	m23 E:3353 any	9	look	counted	218	408	true	45	25
+short	m23 E:3353 any	9	look	uncounted	216	0	true	45	25
+short	m23 E:3384 any	3	look	counted	72	136	true	12	8
+short	m23 E:3384 any	3	look	uncounted	70	0	true	12	8
+short	m23 E:3443 any	7	look	counted	170	318	true	35	20
+short	m23 E:3443 any	7	look	uncounted	167	0	true	35	20
+short	m23 E:3537 any	5	look	counted	108	226	true	20	10
+short	m23 E:3537 any	5	look	uncounted	107	0	true	20	10
+short	m23 E:3628 any	5	look	counted	121	226	true	25	15
+short	m23 E:3628 any	5	look	uncounted	119	0	true	25	15
+short	m23 E:3671 any	3	look	counted	60	138	true	9	6
+short	m23 E:3671 any	3	look	uncounted	57	0	true	9	6
+short	m23 E:3804 any	5	look	counted	123	224	true	20	12
+short	m23 E:3804 any	5	look	uncounted	116	0	true	20	12
+short	m23 E:3859 any	11	look	counted	213	418	true	55	35
+short	m23 E:3859 any	11	look	uncounted	212	0	true	55	35
+short	m23 E:3939 any	4	look	counted	87	182	true	16	9
+short	m23 E:3939 any	4	look	uncounted	84	0	true	16	9
+short	m23 E:3977 any	5	look	counted	124	224	true	20	14
+short	m23 E:3977 any	5	look	uncounted	114	0	true	20	14
+short	m23 E:4053 any	5	look	counted	120	226	true	25	15
+short	m23 E:4053 any	5	look	uncounted	110	0	true	25	15
+short	m23 E:4099 any	8	look	counted	184	364	true	40	24
+short	m23 E:4099 any	8	look	uncounted	178	0	true	40	24
+short	m23 E:4240 any	5	look	counted	109	224	true	15	9
+short	m23 E:4240 any	5	look	uncounted	103	0	true	15	9
+short	m23 E:4388 any	6	look	counted	126	268	true	24	15
+short	m23 E:4388 any	6	look	uncounted	120	0	true	24	15
+short	m23 E:4433 any	5	look	counted	117	226	true	20	12
+short	m23 E:4433 any	5	look	uncounted	117	0	true	20	12
+short	m23 E:4521 any	7	look	counted	168	316	true	35	19
+short	m23 E:4521 any	7	look	uncounted	178	0	true	35	19
+short	m23 E:4730 any	6	look	counted	152	274	true	30	16
+short	m23 E:4730 any	6	look	uncounted	144	0	true	30	16
+short	m23 E:4840 any	12	look	counted	291	544	true	60	35
+short	m23 E:4840 any	12	look	uncounted	284	0	true	60	35
+short	m23 E:4916 any	4	look	counted	96	180	true	20	13
+short	m23 E:4916 any	4	look	uncounted	96	0	true	20	13
+short	m23 E:4985 any	7	look	counted	258	316	true	35	24
+short	m23 E:4985 any	7	look	uncounted	270	0	true	35	24
+short	m23 E:5036 any	7	look	counted	169	318	true	28	17
+short	m23 E:5036 any	7	look	uncounted	162	0	true	28	17
+short	m23 E:5089 any	8	look	counted	193	362	true	40	28
+short	m23 E:5089 any	8	look	uncounted	191	0	true	40	28
+short	m23 E:5116 any	3	look	counted	67	136	true	12	8
+short	m23 E:5116 any	3	look	uncounted	63	0	true	12	8
+short	m23 E:5205 any	9	look	counted	206	400	true	36	20
+short	m23 E:5205 any	9	look	uncounted	203	0	true	36	20
+short	m23 E:5239 any	5	look	counted	114	226	true	25	14
+short	m23 E:5239 any	5	look	uncounted	105	0	true	25	14
+short	m23 E:5330 any	6	look	counted	138	274	true	24	15
+short	m23 E:5330 any	6	look	uncounted	137	0	true	24	15
+short	m23 E:5363 any	4	look	counted	83	180	true	12	8
+short	m23 E:5363 any	4	look	uncounted	81	0	true	12	8
+short	m23 E:5417 any	8	look	counted	174	356	true	40	20
+short	m23 E:5417 any	8	look	uncounted	163	0	true	40	20
+short	m23 E:5544 any	10	look	counted	329	448	true	50	30
+short	m23 E:5544 any	10	look	uncounted	338	0	true	50	30
+short	m23 E:5601 any	7	look	counted	163	312	true	28	16
+short	m23 E:5601 any	7	look	uncounted	163	0	true	28	16
+short	m23 E:5673 any	11	look	counted	261	496	true	55	33
+short	m23 E:5673 any	11	look	uncounted	259	0	true	55	33
+short	m23 E:5918 any	7	look	counted	176	314	true	35	20
+short	m23 E:5918 any	7	look	uncounted	167	0	true	35	20
+short	m23 E:5947 any	6	look	counted	133	268	true	24	13
+short	m23 E:5947 any	6	look	uncounted	126	0	true	24	13
+short	m23 E:5981 any	10	look	counted	219	452	true	50	29
+short	m23 E:5981 any	10	look	uncounted	214	0	true	50	29
+short	m23 E:6028 any	6	look	counted	143	270	true	24	15
+short	m23 E:6028 any	6	look	uncounted	138	0	true	24	15
+short	m23 E:6098 any	4	look	counted	81	182	true	16	12
+short	m23 E:6098 any	4	look	uncounted	76	0	true	16	12
+short	m23 E:6114 any	5	look	counted	125	228	true	15	9
+short	m23 E:6114 any	5	look	uncounted	112	0	true	15	9
+short	m23 E:6187 any	5	look	counted	109	228	true	25	17
+short	m23 E:6187 any	5	look	uncounted	105	0	true	25	17
+short	m23 E:6236 any	9	look	counted	194	400	true	45	25
+short	m23 E:6236 any	9	look	uncounted	187	0	true	45	25
+short	m23 E:6340 any	4	look	counted	97	180	true	16	10
+short	m23 E:6340 any	4	look	uncounted	91	0	true	16	10
+short	m23 E:6445 any	6	look	counted	143	272	false	24	11
+short	m23 E:6445 any	6	look	uncounted	140	0	false	24	11
+short	m23 E:6525 any	9	look	counted	196	404	true	45	28
+short	m23 E:6525 any	9	look	uncounted	191	0	true	45	28
+short	m23 E:6628 any	4	look	counted	93	184	true	16	11
+short	m23 E:6628 any	4	look	uncounted	90	0	true	16	11
+short	m23 E:6666 any	12	look	counted	294	538	true	60	34
+short	m23 E:6666 any	12	look	uncounted	283	0	true	60	34
+short	m23 E:6774 any	4	look	counted	96	180	true	16	12
+short	m23 E:6774 any	4	look	uncounted	91	0	true	16	12
+short	m23 E:6848 any	11	look	counted	266	490	true	55	30
+short	m23 E:6848 any	11	look	uncounted	254	0	true	55	30
+short	m23 E:6932 any	4	look	counted	99	182	true	16	10
+short	m23 E:6932 any	4	look	uncounted	93	0	true	16	10
+short	m23 E:7016 any	4	look	counted	90	180	true	16	12
+short	m23 E:7016 any	4	look	uncounted	87	0	true	16	12
+short	m23 E:7027 any	4	look	counted	100	182	true	12	8
+short	m23 E:7027 any	4	look	uncounted	85	0	true	12	8
+short	m23 E:7136 any	6	look	counted	204	272	true	24	12
+short	m23 E:7136 any	6	look	uncounted	198	0	true	24	12
+short	m23 E:7332 any	7	look	counted	161	320	true	35	22
+short	m23 E:7332 any	7	look	uncounted	167	0	true	35	22
+short	m23 E:7361 any	3	look	counted	94	136	true	12	10
+short	m23 E:7361 any	3	look	uncounted	107	0	true	12	10
+short	m23 E:7434 any	6	look	counted	138	220	true	24	18
+short	m23 E:7434 any	6	look	uncounted	111	0	true	24	18
+short	m23 E:7470 any	7	look	counted	169	312	true	28	17
+short	m23 E:7470 any	7	look	uncounted	140	0	true	28	17
+short	m23 E:7508 any	8	look	counted	170	334	true	40	20
+short	m23 E:7508 any	8	look	uncounted	168	0	true	40	20
+short	m23 E:7555 any	5	look	counted	122	226	true	20	11
+short	m23 E:7555 any	5	look	uncounted	120	0	true	20	11
+short	m23 E:7571 any	9	look	counted	196	326	true	36	20
+short	m23 E:7571 any	9	look	uncounted	199	0	true	36	20
+short	m23 E:7707 any	4	look	counted	97	182	true	16	10
+short	m23 E:7707 any	4	look	uncounted	95	0	true	16	10
+short	m23 E:7767 any	5	look	counted	125	224	true	25	16
+short	m23 E:7767 any	5	look	uncounted	117	0	true	25	16
+short	m23 E:7806 any	4	look	counted	91	182	true	16	12
+short	m23 E:7806 any	4	look	uncounted	87	0	true	16	12
+short	m23 E:7848 any	3	look	counted	79	138	true	15	8
+short	m23 E:7848 any	3	look	uncounted	76	0	true	15	8
+short	m23 E:7918 any	8	look	counted	191	356	true	40	22
+short	m23 E:7918 any	8	look	uncounted	185	0	true	40	22
+short	m23 E:7939 any	6	look	counted	145	270	true	30	17
+short	m23 E:7939 any	6	look	uncounted	142	0	true	30	17
+short	m23 E:7951 any	5	look	counted	122	226	true	20	15
+short	m23 E:7951 any	5	look	uncounted	116	0	true	20	15
+short	m23 E:8069 any	7	look	counted	159	312	true	35	23
+short	m23 E:8069 any	7	look	uncounted	159	0	true	35	23
+short	m23 E:8195 any	5	look	counted	108	226	true	20	12
+short	m23 E:8195 any	5	look	uncounted	103	0	true	20	12
+short	m23 E:8223 any	3	look	counted	67	138	true	9	5
+short	m23 E:8223 any	3	look	uncounted	62	0	true	9	5
+short	m23 E:8332 any	8	look	counted	193	356	true	32	17
+short	m23 E:8332 any	8	look	uncounted	209	0	true	32	17
+short	m23 E:8359 any	4	look	counted	95	180	true	16	9
+short	m23 E:8359 any	4	look	uncounted	93	0	true	16	9
+short	m23 E:8532 any	5	look	counted	142	228	true	25	19
+short	m23 E:8532 any	5	look	uncounted	124	0	true	25	19
+short	m23 E:8653 any	10	look	counted	224	444	true	50	28
+short	m23 E:8653 any	10	look	uncounted	215	0	true	50	28
+short	m23 E:8671 any	6	look	counted	149	272	true	30	21
+short	m23 E:8671 any	6	look	uncounted	145	0	true	30	21
+short	m23 E:8706 any	7	look	counted	169	318	true	35	23
+short	m23 E:8706 any	7	look	uncounted	159	0	true	35	23
+short	m23 E:8765 any	3	look	counted	76	136	true	12	8
+short	m23 E:8765 any	3	look	uncounted	76	0	true	12	8
+short	m23 E:8834 any	4	look	counted	149	184	true	16	9
+short	m23 E:8834 any	4	look	uncounted	145	0	true	16	9
+short	m23 E:8985 any	3	look	counted	71	136	true	12	8
+short	m23 E:8985 any	3	look	uncounted	67	0	true	12	8
+short	m23 E:9063 any	4	look	counted	92	180	true	12	8
+short	m23 E:9063 any	4	look	uncounted	88	0	true	12	8
+short	m23 E:9195 any	5	look	counted	199	224	true	20	12
+short	m23 E:9195 any	5	look	uncounted	196	0	true	20	12
+short	m23 E:9246 any	4	look	counted	139	182	true	20	12
+short	m23 E:9246 any	4	look	uncounted	141	0	true	20	12
+short	m23 E:9359 any	6	look	counted	146	270	true	30	16
+short	m23 E:9359 any	6	look	uncounted	216	0	true	30	16
+short	m23 E:9428 any	8	look	counted	204	364	true	40	25
+short	m23 E:9428 any	8	look	uncounted	192	0	true	40	25
+short	m23 E:9473 any	3	look	counted	71	138	true	9	6
+short	m23 E:9473 any	3	look	uncounted	72	0	true	9	6
+short	m23 E:9498 any	6	look	counted	154	272	true	24	13
+short	m23 E:9498 any	6	look	uncounted	137	0	true	24	13
+short	m23 E:9568 any	4	look	counted	100	180	true	16	9
+short	m23 E:9568 any	4	look	uncounted	92	0	true	16	9
+short	m23 E:9654 any	4	look	counted	143	180	true	20	10
+short	m23 E:9654 any	4	look	uncounted	142	0	true	20	10
+short	m23 E:9684 any	6	look	counted	144	268	true	24	13
+short	m23 E:9684 any	6	look	uncounted	136	0	true	24	13
+short	m23 E:9746 any	14	look	counted	334	622	true	70	37
+short	m23 E:9746 any	14	look	uncounted	324	0	true	70	37
+short	m23 E:9817 any	8	look	counted	254	362	false	40	19
+short	m23 E:9817 any	8	look	uncounted	243	0	false	40	19
+short	m23 E:9870 any	7	look	counted	275	318	true	35	21
+short	m23 E:9870 any	7	look	uncounted	293	0	true	35	21
+short	m23 E:9952 any	3	look	counted	80	136	true	15	9
+short	m23 E:9952 any	3	look	uncounted	75	0	true	15	9
+short	m30 A:110 0	1	look	counted	55	63	true	3	3
+short	m30 A:110 0	1	look	uncounted	38	0	true	3	3
+short	m30 A:645 3	3	look	counted	98	189	true	12	10
+short	m30 A:645 3	3	look	uncounted	102	0	true	12	10
+short	m30 A:1140 3	1	look	counted	72	78	true	3	3
+short	m30 A:1140 3	1	look	uncounted	60	0	true	3	3
+short	m30 A:1544 0	1	look	counted	38	78	true	3	3
+short	m30 A:1544 0	1	look	uncounted	36	0	true	3	3
+short	m30 A:2115 3	1	look	counted	52	93	true	4	4
+short	m30 A:2115 3	1	look	uncounted	53	0	true	4	4
+short	m30 A:2346 3	1	look	counted	43	78	true	3	3
+short	m30 A:2346 3	1	look	uncounted	38	0	true	3	3
+short	m30 A:2807 0	1	look	counted	41	78	true	3	3
+short	m30 A:2807 0	1	look	uncounted	36	0	true	3	3
+short	m30 A:3304 0	1	look	counted	41	63	true	3	3
+short	m30 A:3304 0	1	look	uncounted	34	0	true	3	3
+short	m30 A:3791 0	1	look	counted	48	93	true	4	4
+short	m30 A:3791 0	1	look	uncounted	47	0	true	4	4
+short	m30 A:3940 0	1	look	counted	48	93	true	4	4
+short	m30 A:3940 0	1	look	uncounted	45	0	true	4	4
+short	m30 A:4494 0	1	look	counted	41	78	true	3	3
+short	m30 A:4494 0	1	look	uncounted	36	0	true	3	3
+short	m30 A:5246 3	1	look	counted	49	93	true	4	4
+short	m30 A:5246 3	1	look	uncounted	45	0	true	4	4
+short	m30 A:5749 3	1	look	counted	32	63	true	3	3
+short	m30 A:5749 3	1	look	uncounted	29	0	true	3	3
+short	m30 A:6144 0	1	look	counted	36	63	true	3	3
+short	m30 A:6144 0	1	look	uncounted	30	0	true	3	3
+short	m30 A:6819 3	1	look	counted	30	63	true	4	4
+short	m30 A:6819 3	1	look	uncounted	28	0	true	4	4
+short	m30 A:7250 3	1	look	counted	37	93	true	4	4
+short	m30 A:7250 3	1	look	uncounted	39	0	true	4	4
+short	m30 A:7823 3	1	look	counted	47	63	true	3	3
+short	m30 A:7823 3	1	look	uncounted	40	0	true	3	3
+short	m30 A:8591 3	1	look	counted	46	93	true	4	4
+short	m30 A:8591 3	1	look	uncounted	41	0	true	4	4
+short	m30 A:9027 3	1	look	counted	45	78	true	4	4
+short	m30 A:9027 3	1	look	uncounted	43	0	true	4	4
+short	m30 A:9648 0	3	look	counted	85	174	true	12	10
+short	m30 A:9648 0	3	look	uncounted	81	0	true	12	10
+short	m30 A:9811 3	1	look	counted	37	63	true	3	3
+short	m30 A:9811 3	1	look	uncounted	32	0	true	3	3
+short	m30 A:10280 3	1	look	counted	48	93	true	4	4
+short	m30 A:10280 3	1	look	uncounted	47	0	true	4	4
+short	m30 A:10811 3	1	look	counted	39	78	true	4	4
+short	m30 A:10811 3	1	look	uncounted	38	0	true	4	4
+short	m30 A:11022 3	1	look	counted	61	78	true	4	4
+short	m30 A:11022 3	1	look	uncounted	58	0	true	4	4
+short	m30 A:11218 3	1	look	counted	34	78	true	4	4
+short	m30 A:11218 3	1	look	uncounted	35	0	true	4	4
+short	m30 A:11651 0	1	look	counted	41	78	true	3	3
+short	m30 A:11651 0	1	look	uncounted	38	0	true	3	3
+short	m30 A:11989 0	1	look	counted	46	93	true	4	4
+short	m30 A:11989 0	1	look	uncounted	43	0	true	4	4
+short	m30 A:12243 3	1	look	counted	30	63	true	3	3
+short	m30 A:12243 3	1	look	uncounted	29	0	true	3	3
+short	m30 A:12698 0	1	look	counted	43	63	true	3	3
+short	m30 A:12698 0	1	look	uncounted	39	0	true	3	3
+short	m30 A:13013 3	1	look	counted	35	63	true	3	3
+short	m30 A:13013 3	1	look	uncounted	31	0	true	3	3
+short	m30 A:13452 0	1	look	counted	53	78	true	3	3
+short	m30 A:13452 0	1	look	uncounted	46	0	true	3	3
+short	m30 A:13958 0	3	look	counted	99	187	true	12	10
+short	m30 A:13958 0	3	look	uncounted	105	0	true	12	10
+short	m30 A:14322 0	1	look	counted	55	93	true	4	4
+short	m30 A:14322 0	1	look	uncounted	50	0	true	4	4
+short	m30 A:15036 0	1	look	counted	36	78	true	4	4
+short	m30 A:15036 0	1	look	uncounted	35	0	true	4	4
+short	m30 A:16069 0	1	look	counted	45	63	true	3	3
+short	m30 A:16069 0	1	look	uncounted	44	0	true	3	3
+short	m30 A:16655 0	1	look	counted	52	93	true	4	4
+short	m30 A:16655 0	1	look	uncounted	50	0	true	4	4
+short	m30 A:17688 0	1	look	counted	45	78	true	4	4
+short	m30 A:17688 0	1	look	uncounted	38	0	true	4	4
+short	m30 A:18093 0	1	look	counted	33	63	true	3	3
+short	m30 A:18093 0	1	look	uncounted	33	0	true	3	3
+short	m30 A:18499 0	1	look	counted	59	78	true	4	4
+short	m30 A:18499 0	1	look	uncounted	56	0	true	4	4
+short	m30 A:18844 0	1	look	counted	55	78	true	4	4
+short	m30 A:18844 0	1	look	uncounted	54	0	true	4	4
+short	m30 A:19441 3	1	look	counted	68	93	true	4	4
+short	m30 A:19441 3	1	look	uncounted	70	0	true	4	4
+short	m30 A:19863 0	1	look	counted	38	78	true	4	4
+short	m30 A:19863 0	1	look	uncounted	33	0	true	4	4
+short	m30 B:51 0	1	look	counted	30	63	true	4	4
+short	m30 B:51 0	1	look	uncounted	27	0	true	4	4
+short	m30 B:354 0	1	look	counted	35	63	true	3	3
+short	m30 B:354 0	1	look	uncounted	33	0	true	3	3
+short	m30 B:830 3	1	look	counted	33	63	true	3	3
+short	m30 B:830 3	1	look	uncounted	33	0	true	3	3
+short	m30 B:1937 3	1	look	counted	40	78	true	4	4
+short	m30 B:1937 3	1	look	uncounted	35	0	true	4	4
+short	m30 B:3215 3	1	look	counted	33	63	true	3	3
+short	m30 B:3215 3	1	look	uncounted	29	0	true	3	3
+short	m30 B:4842 0	1	look	counted	32	63	true	3	3
+short	m30 B:4842 0	1	look	uncounted	36	0	true	3	3
+short	m30 B:5253 3	1	look	counted	41	78	true	4	4
+short	m30 B:5253 3	1	look	uncounted	40	0	true	4	4
+short	m30 B:6260 3	1	look	counted	36	63	true	4	4
+short	m30 B:6260 3	1	look	uncounted	34	0	true	4	4
+short	m30 B:7307 3	1	look	counted	38	63	true	4	4
+short	m30 B:7307 3	1	look	uncounted	33	0	true	4	4
+short	m30 B:8193 3	1	look	counted	29	63	true	4	4
+short	m30 B:8193 3	1	look	uncounted	29	0	true	4	4
+short	m30 B:8637 0	1	look	counted	33	63	true	4	4
+short	m30 B:8637 0	1	look	uncounted	33	0	true	4	4
+short	m30 B:9654 0	1	look	counted	36	63	true	4	4
+short	m30 B:9654 0	1	look	uncounted	34	0	true	4	4
+short	m30 B:10192 3	1	look	counted	38	78	true	4	4
+short	m30 B:10192 3	1	look	uncounted	39	0	true	4	4
+short	m30 B:11997 3	1	look	counted	36	63	true	4	4
+short	m30 B:11997 3	1	look	uncounted	32	0	true	4	4
+short	m30 B:12963 3	1	look	counted	35	63	true	4	4
+short	m30 B:12963 3	1	look	uncounted	33	0	true	4	4
+short	m30 B:13499 3	1	look	counted	44	63	true	3	3
+short	m30 B:13499 3	1	look	uncounted	35	0	true	3	3
+short	m30 B:14844 3	1	look	counted	35	63	true	3	3
+short	m30 B:14844 3	1	look	uncounted	30	0	true	3	3
+short	m30 B:15930 0	1	look	counted	35	63	true	3	3
+short	m30 B:15930 0	1	look	uncounted	32	0	true	3	3
+short	m30 B:16261 0	1	look	counted	32	63	true	4	4
+short	m30 B:16261 0	1	look	uncounted	30	0	true	4	4
+short	m30 B:16837 0	1	look	counted	35	63	true	4	4
+short	m30 B:16837 0	1	look	uncounted	35	0	true	4	4
+short	m30 B:17342 3	1	look	counted	37	78	true	4	4
+short	m30 B:17342 3	1	look	uncounted	30	0	true	4	4
+short	m30 B:17797 3	1	look	counted	52	93	true	4	4
+short	m30 B:17797 3	1	look	uncounted	45	0	true	4	4
+short	m30 B:18608 0	1	look	counted	39	63	true	4	4
+short	m30 B:18608 0	1	look	uncounted	34	0	true	4	4
+short	m30 B:19381 3	1	look	counted	41	78	true	4	4
+short	m30 B:19381 3	1	look	uncounted	42	0	true	4	4
+short	m30 B:19908 3	1	look	counted	33	63	true	4	4
+short	m30 B:19908 3	1	look	uncounted	33	0	true	4	4
+short	m30 C:327 0	1	look	counted	35	63	true	3	3
+short	m30 C:327 0	1	look	uncounted	31	0	true	3	3
+short	m30 C:1204 3	1	look	counted	43	78	true	4	4
+short	m30 C:1204 3	1	look	uncounted	38	0	true	4	4
+short	m30 C:1436 3	1	look	counted	36	63	true	4	4
+short	m30 C:1436 3	1	look	uncounted	31	0	true	4	4
+short	m30 C:1830 0	1	look	counted	48	93	true	4	4
+short	m30 C:1830 0	1	look	uncounted	48	0	true	4	4
+short	m30 C:2371 3	1	look	counted	70	93	true	4	4
+short	m30 C:2371 3	1	look	uncounted	65	0	true	4	4
+short	m30 C:2676 0	1	look	counted	42	78	true	4	4
+short	m30 C:2676 0	1	look	uncounted	43	0	true	4	4
+short	m30 C:2720 3	1	look	counted	41	78	true	4	4
+short	m30 C:2720 3	1	look	uncounted	41	0	true	4	4
+short	m30 C:3599 0	1	look	counted	48	93	true	4	4
+short	m30 C:3599 0	1	look	uncounted	45	0	true	4	4
+short	m30 C:4119 0	1	look	counted	41	78	true	4	4
+short	m30 C:4119 0	1	look	uncounted	40	0	true	4	4
+short	m30 C:4410 3	1	look	counted	41	78	true	3	3
+short	m30 C:4410 3	1	look	uncounted	63	0	true	3	3
+short	m30 C:4855 0	1	look	counted	42	78	true	3	3
+short	m30 C:4855 0	1	look	uncounted	39	0	true	3	3
+short	m30 C:5004 0	1	look	counted	60	78	true	3	3
+short	m30 C:5004 0	1	look	uncounted	57	0	true	3	3
+short	m30 C:5232 3	1	look	counted	41	78	true	3	3
+short	m30 C:5232 3	1	look	uncounted	35	0	true	3	3
+short	m30 C:5590 0	1	look	counted	50	93	true	4	4
+short	m30 C:5590 0	1	look	uncounted	47	0	true	4	4
+short	m30 C:5856 0	1	look	counted	62	93	true	4	4
+short	m30 C:5856 0	1	look	uncounted	43	0	true	4	4
+short	m30 C:6205 0	1	look	counted	35	63	true	3	3
+short	m30 C:6205 0	1	look	uncounted	30	0	true	3	3
+short	m30 C:6775 0	1	look	counted	41	78	true	4	4
+short	m30 C:6775 0	1	look	uncounted	40	0	true	4	4
+short	m30 C:7543 0	1	look	counted	54	93	true	4	4
+short	m30 C:7543 0	1	look	uncounted	60	0	true	4	4
+short	m30 C:7847 3	1	look	counted	46	78	true	3	3
+short	m30 C:7847 3	1	look	uncounted	41	0	true	3	3
+short	m30 C:8457 0	1	look	counted	43	78	true	4	4
+short	m30 C:8457 0	1	look	uncounted	37	0	true	4	4
+short	m30 C:9214 3	1	look	counted	42	63	true	3	3
+short	m30 C:9214 3	1	look	uncounted	32	0	true	3	3
+short	m30 C:9527 0	1	look	counted	40	78	true	4	4
+short	m30 C:9527 0	1	look	uncounted	40	0	true	4	4
+short	m30 C:9724 3	1	look	counted	41	78	true	3	3
+short	m30 C:9724 3	1	look	uncounted	37	0	true	3	3
+short	m30 C:9910 0	1	look	counted	45	93	true	4	4
+short	m30 C:9910 0	1	look	uncounted	41	0	true	4	4
+short	m30 A:1507 any	1	look	counted	43	78	true	3	3
+short	m30 A:1507 any	1	look	uncounted	37	0	true	3	3
+short	m30 A:2855 any	1	look	counted	50	93	true	4	4
+short	m30 A:2855 any	1	look	uncounted	53	0	true	4	4
+short	m30 A:6516 any	1	look	counted	39	78	true	3	3
+short	m30 A:6516 any	1	look	uncounted	35	0	true	3	3
+short	m30 A:9208 any	1	look	counted	59	78	true	3	3
+short	m30 A:9208 any	1	look	uncounted	55	0	true	3	3
+short	m30 A:11761 any	1	look	counted	47	93	true	4	4
+short	m30 A:11761 any	1	look	uncounted	44	0	true	4	4
+short	m30 A:12813 any	1	look	counted	46	93	true	4	4
+short	m30 A:12813 any	1	look	uncounted	45	0	true	4	4
+short	m30 A:14369 any	1	look	counted	50	93	true	4	4
+short	m30 A:14369 any	1	look	uncounted	49	0	true	4	4
+short	m30 A:16541 any	1	look	counted	34	63	true	3	3
+short	m30 A:16541 any	1	look	uncounted	33	0	true	3	3
+short	m30 A:18316 any	1	look	counted	42	93	true	4	4
+short	m30 A:18316 any	1	look	uncounted	43	0	true	4	4
+short	m30 B:1041 any	1	look	counted	35	63	true	4	4
+short	m30 B:1041 any	1	look	uncounted	30	0	true	4	4
+short	m30 B:4607 any	1	look	counted	42	78	true	4	4
+short	m30 B:4607 any	1	look	uncounted	40	0	true	4	4
+short	m30 B:8466 any	1	look	counted	39	78	true	4	4
+short	m30 B:8466 any	1	look	uncounted	38	0	true	4	4
+short	m30 B:14661 any	1	look	counted	40	78	true	4	4
+short	m30 B:14661 any	1	look	uncounted	40	0	true	4	4
+short	m30 B:18373 any	1	look	counted	35	63	true	3	3
+short	m30 B:18373 any	1	look	uncounted	29	0	true	3	3
+short	m30 C:964 any	1	look	counted	43	78	true	3	3
+short	m30 C:964 any	1	look	uncounted	38	0	true	3	3
+short	m30 C:2915 any	1	look	counted	53	78	true	4	4
+short	m30 C:2915 any	1	look	uncounted	54	0	true	4	4
+short	m30 C:3507 any	1	look	counted	49	93	true	4	4
+short	m30 C:3507 any	1	look	uncounted	45	0	true	4	4
+short	m30 C:4968 any	1	look	counted	37	78	true	3	3
+short	m30 C:4968 any	1	look	uncounted	34	0	true	3	3
+short	m30 C:5838 any	1	look	counted	41	78	true	3	3
+short	m30 C:5838 any	1	look	uncounted	36	0	true	3	3
+short	m30 C:7462 any	1	look	counted	49	93	true	4	4
+short	m30 C:7462 any	1	look	uncounted	44	0	true	4	4
+short	m30 C:8551 any	1	look	counted	51	93	true	4	4
+short	m30 C:8551 any	1	look	uncounted	44	0	true	4	4
+short	m30 E:352 any	1	look	counted	76	108	true	5	5
+short	m30 E:352 any	1	look	uncounted	74	0	true	5	5
+short	m30 E:611 any	1	look	counted	79	108	true	5	5
+short	m30 E:611 any	1	look	uncounted	77	0	true	5	5
+short	m30 E:775 any	1	look	counted	54	108	true	5	5
+short	m30 E:775 any	1	look	uncounted	51	0	true	5	5
+short	m30 E:991 any	1	look	counted	70	93	true	4	4
+short	m30 E:991 any	1	look	uncounted	65	0	true	4	4
+short	m30 E:1226 any	1	look	counted	52	108	true	5	5
+short	m30 E:1226 any	1	look	uncounted	46	0	true	5	5
+short	m30 E:1436 any	1	look	counted	51	108	true	5	5
+short	m30 E:1436 any	1	look	uncounted	59	0	true	5	5
+short	m30 E:1592 any	1	look	counted	48	93	true	5	5
+short	m30 E:1592 any	1	look	uncounted	48	0	true	5	5
+short	m30 E:1815 any	1	look	counted	78	108	true	5	5
+short	m30 E:1815 any	1	look	uncounted	62	0	true	5	5
+short	m30 E:2073 any	5	look	counted	160	266	true	25	21
+short	m30 E:2073 any	5	look	uncounted	141	0	true	25	21
+short	m30 E:2268 any	1	look	counted	47	93	true	4	4
+short	m30 E:2268 any	1	look	uncounted	43	0	true	4	4
+short	m30 E:2411 any	1	look	counted	48	93	true	4	4
+short	m30 E:2411 any	1	look	uncounted	46	0	true	4	4
+short	m30 E:2562 any	1	look	counted	39	78	true	3	3
+short	m30 E:2562 any	1	look	uncounted	37	0	true	3	3
+short	m30 E:2752 any	1	look	counted	56	108	true	5	5
+short	m30 E:2752 any	1	look	uncounted	51	0	true	5	5
+short	m30 E:2915 any	1	look	counted	68	93	true	4	4
+short	m30 E:2915 any	1	look	uncounted	64	0	true	4	4
+short	m30 E:3230 any	3	look	counted	108	159	true	9	7
+short	m30 E:3230 any	3	look	uncounted	84	0	true	9	7
+short	m30 E:3353 any	1	look	counted	53	108	true	5	5
+short	m30 E:3353 any	1	look	uncounted	48	0	true	5	5
+short	m30 E:3537 any	1	look	counted	63	78	true	4	4
+short	m30 E:3537 any	1	look	uncounted	57	0	true	4	4
+short	m30 E:3803 any	1	look	counted	46	78	true	4	4
+short	m30 E:3803 any	1	look	uncounted	37	0	true	4	4
+short	m30 E:3960 any	1	look	counted	57	108	true	5	5
+short	m30 E:3960 any	1	look	uncounted	51	0	true	5	5
+short	m30 E:4411 any	1	look	counted	51	93	true	5	5
+short	m30 E:4411 any	1	look	uncounted	49	0	true	5	5
+short	m30 E:4730 any	1	look	counted	54	108	true	5	5
+short	m30 E:4730 any	1	look	uncounted	51	0	true	5	5
+short	m30 E:4977 any	1	look	counted	49	93	true	4	4
+short	m30 E:4977 any	1	look	uncounted	47	0	true	4	4
+short	m30 E:5112 any	1	look	counted	55	108	true	5	5
+short	m30 E:5112 any	1	look	uncounted	53	0	true	5	5
+short	m30 E:5241 any	1	look	counted	40	78	true	3	3
+short	m30 E:5241 any	1	look	uncounted	36	0	true	3	3
+short	m30 E:5463 any	1	look	counted	88	93	true	5	5
+short	m30 E:5463 any	1	look	uncounted	86	0	true	5	5
+short	m30 E:5695 any	5	look	counted	137	255	true	20	10
+short	m30 E:5695 any	5	look	uncounted	124	0	true	20	10
+short	m30 E:5927 any	1	look	counted	87	108	true	5	5
+short	m30 E:5927 any	1	look	uncounted	82	0	true	5	5
+short	m30 E:6072 any	1	look	counted	45	93	true	4	4
+short	m30 E:6072 any	1	look	uncounted	44	0	true	4	4
+short	m30 E:6187 any	1	look	counted	44	93	true	5	5
+short	m30 E:6187 any	1	look	uncounted	41	0	true	5	5
+short	m30 E:6445 any	1	look	counted	48	93	true	4	4
+short	m30 E:6445 any	1	look	uncounted	51	0	true	4	4
+short	m30 E:6662 any	1	look	counted	51	78	true	4	4
+short	m30 E:6662 any	1	look	uncounted	39	0	true	4	4
+short	m30 E:6848 any	1	look	counted	54	108	true	5	5
+short	m30 E:6848 any	1	look	uncounted	51	0	true	5	5
+short	m30 E:7027 any	1	look	counted	41	78	true	3	3
+short	m30 E:7027 any	1	look	uncounted	41	0	true	3	3
+short	m30 E:7282 any	1	look	counted	72	93	true	4	4
+short	m30 E:7282 any	1	look	uncounted	45	0	true	4	4
+short	m30 E:7455 any	1	look	counted	55	108	true	5	5
+short	m30 E:7455 any	1	look	uncounted	53	0	true	5	5
+short	m30 E:7568 any	1	look	counted	93	93	true	4	4
+short	m30 E:7568 any	1	look	uncounted	80	0	true	4	4
+short	m30 E:7800 any	1	look	counted	40	93	true	4	4
+short	m30 E:7800 any	1	look	uncounted	40	0	true	4	4
+short	m30 E:7934 any	1	look	counted	48	93	true	4	4
+short	m30 E:7934 any	1	look	uncounted	45	0	true	4	4
+short	m30 E:8340 any	1	look	counted	46	93	true	4	4
+short	m30 E:8340 any	1	look	uncounted	41	0	true	4	4
+short	m30 E:8532 any	1	look	counted	53	93	true	5	5
+short	m30 E:8532 any	1	look	uncounted	45	0	true	5	5
+short	m30 E:8706 any	1	look	counted	48	93	true	5	5
+short	m30 E:8706 any	1	look	uncounted	47	0	true	5	5
+short	m30 E:8912 any	1	look	counted	48	93	true	5	5
+short	m30 E:8912 any	1	look	uncounted	43	0	true	5	5
+short	m30 E:9219 any	1	look	counted	50	93	true	5	5
+short	m30 E:9219 any	1	look	uncounted	45	0	true	5	5
+short	m30 E:9428 any	1	look	counted	62	108	true	5	5
+short	m30 E:9428 any	1	look	uncounted	51	0	true	5	5
+short	m30 E:9568 any	1	look	counted	45	93	true	4	4
+short	m30 E:9568 any	1	look	uncounted	44	0	true	4	4
+short	m30 E:9736 any	1	look	counted	62	78	true	5	5
+short	m30 E:9736 any	1	look	uncounted	56	0	true	5	5
+short	m30 E:9852 any	1	look	counted	47	108	true	5	5
+short	m30 E:9852 any	1	look	uncounted	45	0	true	5	5
+near	bakery-28	29	spent	today	4136331	6581822
+near	bakery-28	29	heartbeats	today	6659
+near	bakery-28	29	depth	today	76
+near	bakery-28	29	spent	selected	4135586	6581670
+near	bakery-28	29	heartbeats	selected	6660
+near	bakery-28	29	spent	picked	4135586	5780382
+near	bakery-28	29	heartbeats	picked	5859
+near	bakery-28	29	depth	picked	76
+near	bakery-28	29	spent	uncounted	4135586	5779242
+near	bakery-28	29	heartbeats	uncounted	5858
+near	exams-5	25	spent	today	3101682	5400721
+near	exams-5	25	heartbeats	today	5471
+near	exams-5	25	depth	today	61
+near	exams-5	25	spent	selected	3101682	5402026
+near	exams-5	25	heartbeats	selected	5472
+near	exams-5	25	spent	picked	3101682	4984658
+near	exams-5	25	heartbeats	picked	5055
+near	exams-5	25	depth	picked	61
+near	exams-5	25	spent	uncounted	3101682	4983353
+near	exams-5	25	heartbeats	uncounted	5054
+near	dense-16-100	20	spent	today	2066531	4352137
+near	dense-16-100	20	heartbeats	today	4419
+near	dense-16-100	20	depth	today	52
+near	dense-16-100	20	spent	selected	2066531	4353021
+near	dense-16-100	20	heartbeats	selected	4420
+near	dense-16-100	20	spent	picked	2066531	4353021
+near	dense-16-100	20	heartbeats	picked	4420
+near	dense-16-100	20	depth	picked	52
+near	dense-16-100	20	spent	uncounted	2066531	4352137
+near	dense-16-100	20	heartbeats	uncounted	4419
+near	fill-32-15	15	spent	today	2421751	3995448
+near	fill-32-15	15	heartbeats	today	4048
+near	fill-32-15	15	depth	today	63
+near	fill-32-15	15	spent	selected	2421751	3996112
+near	fill-32-15	15	heartbeats	selected	4049
+near	fill-32-15	15	spent	picked	2421751	3996112
+near	fill-32-15	15	heartbeats	picked	4049
+near	fill-32-15	15	depth	picked	63
+near	fill-32-15	15	spent	uncounted	2421751	3995448
+near	fill-32-15	15	heartbeats	uncounted	4048
+near	dense-24-35	20	spent	today	2638957	4982560
+near	dense-24-35	20	heartbeats	today	5051
+near	dense-24-35	20	depth	today	60
+near	dense-24-35	20	spent	selected	2638957	4983444
+near	dense-24-35	20	heartbeats	selected	5052
+near	dense-24-35	20	spent	picked	2638957	4983444
+near	dense-24-35	20	heartbeats	picked	5052
+near	dense-24-35	20	depth	picked	60
+near	dense-24-35	20	spent	uncounted	2638957	4982560
+near	dense-24-35	20	heartbeats	uncounted	5051
+near	m23 A:6819 0	3	spent	today	202016	367195
+near	m23 A:6819 0	3	heartbeats	today	378
+near	m23 A:6819 0	3	depth	today	23
+near	m23 A:6819 0	3	spent	selected	202016	367331
+near	m23 A:6819 0	3	heartbeats	selected	378
+near	m23 A:6819 0	3	spent	picked	202016	362176
+near	m23 A:6819 0	3	heartbeats	picked	373
+near	m23 A:6819 0	3	depth	picked	23
+near	m23 A:6819 0	3	spent	uncounted	202016	362040
+near	m23 A:6819 0	3	heartbeats	uncounted	373
+near	m23 A:12243 0	3	spent	today	183576	317293
+near	m23 A:12243 0	3	heartbeats	today	327
+near	m23 A:12243 0	3	depth	today	23
+near	m23 A:12243 0	3	spent	selected	183576	317429
+near	m23 A:12243 0	3	heartbeats	selected	327
+near	m23 A:12243 0	3	spent	picked	183576	314541
+near	m23 A:12243 0	3	heartbeats	picked	325
+near	m23 A:12243 0	3	depth	picked	23
+near	m23 A:12243 0	3	spent	uncounted	183576	314405
+near	m23 A:12243 0	3	heartbeats	uncounted	325
+near	m23 A:19401 0	3	spent	today	190805	334978
+near	m23 A:19401 0	3	heartbeats	today	345
+near	m23 A:19401 0	3	depth	today	23
+near	m23 A:19401 0	3	spent	selected	190805	335116
+near	m23 A:19401 0	3	heartbeats	selected	345
+near	m23 A:19401 0	3	spent	picked	190805	330805
+near	m23 A:19401 0	3	heartbeats	picked	342
+near	m23 A:19401 0	3	depth	picked	23
+near	m23 A:19401 0	3	spent	uncounted	190805	330667
+near	m23 A:19401 0	3	heartbeats	uncounted	341
+near	m23 B:10437 0	4	spent	today	269335	416246
+near	m23 B:10437 0	4	heartbeats	today	427
+near	m23 B:10437 0	4	depth	today	24
+near	m23 B:10437 0	4	spent	selected	269335	416430
+near	m23 B:10437 0	4	heartbeats	selected	428
+near	m23 B:10437 0	4	spent	picked	269335	409351
+near	m23 B:10437 0	4	heartbeats	picked	421
+near	m23 B:10437 0	4	depth	picked	24
+near	m23 B:10437 0	4	spent	uncounted	269335	409167
+near	m23 B:10437 0	4	heartbeats	uncounted	421
+near	m23 C:646 3	4	spent	today	256967	425391
+near	m23 C:646 3	4	heartbeats	today	437
+near	m23 C:646 3	4	depth	today	24
+near	m23 C:646 3	4	spent	selected	256967	425573
+near	m23 C:646 3	4	heartbeats	selected	437
+near	m23 C:646 3	4	spent	picked	256967	416566
+near	m23 C:646 3	4	heartbeats	picked	429
+near	m23 C:646 3	4	depth	picked	24
+near	m23 C:646 3	4	spent	uncounted	256967	416384
+near	m23 C:646 3	4	heartbeats	uncounted	428
+near	m23 C:5617 0	4	spent	today	242403	392449
+near	m23 C:5617 0	4	heartbeats	today	404
+near	m23 C:5617 0	4	depth	today	24
+near	m23 C:5617 0	4	spent	selected	242403	392631
+near	m23 C:5617 0	4	heartbeats	selected	404
+near	m23 C:5617 0	4	spent	picked	242403	385967
+near	m23 C:5617 0	4	heartbeats	picked	398
+near	m23 C:5617 0	4	depth	picked	24
+near	m23 C:5617 0	4	spent	uncounted	242403	385785
+near	m23 C:5617 0	4	heartbeats	uncounted	398
+near	m23 A:7504 any	7	spent	today	452009	681241
+near	m23 A:7504 any	7	heartbeats	today	698
+near	m23 A:7504 any	7	depth	today	27
+near	m23 A:7504 any	7	spent	selected	452009	681557
+near	m23 A:7504 any	7	heartbeats	selected	698
+near	m23 A:7504 any	7	spent	picked	452009	679291
+near	m23 A:7504 any	7	heartbeats	picked	696
+near	m23 A:7504 any	7	depth	picked	27
+near	m23 A:7504 any	7	spent	uncounted	452009	678975
+near	m23 A:7504 any	7	heartbeats	uncounted	696
+near	m23 C:4244 any	3	spent	today	201584	350534
+near	m23 C:4244 any	3	heartbeats	today	361
+near	m23 C:4244 any	3	depth	today	24
+near	m23 C:4244 any	3	spent	selected	201585	350673
+near	m23 C:4244 any	3	heartbeats	selected	361
+near	m23 C:4244 any	3	spent	picked	201585	345804
+near	m23 C:4244 any	3	heartbeats	picked	357
+near	m23 C:4244 any	3	depth	picked	24
+near	m23 C:4244 any	3	spent	uncounted	201585	345666
+near	m23 C:4244 any	3	heartbeats	uncounted	356
+near	m23 E:2312 any	4	spent	today	234801	381235
+near	m23 E:2312 any	4	heartbeats	today	392
+near	m23 E:2312 any	4	depth	today	24
+near	m23 E:2312 any	4	spent	selected	234801	381415
+near	m23 E:2312 any	4	heartbeats	selected	392
+near	m23 E:2312 any	4	spent	picked	234801	377466
+near	m23 E:2312 any	4	heartbeats	picked	389
+near	m23 E:2312 any	4	depth	picked	24
+near	m23 E:2312 any	4	spent	uncounted	234801	377286
+near	m23 E:2312 any	4	heartbeats	uncounted	389
+near	m23 E:5330 any	6	spent	today	388216	605216
+near	m23 E:5330 any	6	heartbeats	today	620
+near	m23 E:5330 any	6	depth	today	26
+near	m23 E:5330 any	6	spent	selected	388216	605490
+near	m23 E:5330 any	6	heartbeats	selected	620
+near	m23 E:5330 any	6	spent	picked	388216	595579
+near	m23 E:5330 any	6	heartbeats	picked	610
+near	m23 E:5330 any	6	depth	picked	26
+near	m23 E:5330 any	6	spent	uncounted	388216	595305
+near	m23 E:5330 any	6	heartbeats	uncounted	610
+near	m23 E:8195 any	5	spent	today	326904	529319
+near	m23 E:8195 any	5	heartbeats	today	543
+near	m23 E:8195 any	5	depth	today	25
+near	m23 E:8195 any	5	spent	selected	326904	529545
+near	m23 E:8195 any	5	heartbeats	selected	543
+near	m23 E:8195 any	5	spent	picked	326904	523802
+near	m23 E:8195 any	5	heartbeats	picked	538
+near	m23 E:8195 any	5	depth	picked	25
+near	m23 E:8195 any	5	spent	uncounted	326904	523576
+near	m23 E:8195 any	5	heartbeats	uncounted	537
+near	m30 A:7250 3	1	spent	today	96214	223994
+near	m30 A:7250 3	1	heartbeats	today	232
+near	m30 A:7250 3	1	depth	today	24
+near	m30 A:7250 3	1	spent	selected	96214	224087
+near	m30 A:7250 3	1	heartbeats	selected	232
+near	m30 A:7250 3	1	spent	picked	96214	213636
+near	m30 A:7250 3	1	heartbeats	picked	222
+near	m30 A:7250 3	1	depth	picked	24
+near	m30 A:7250 3	1	spent	uncounted	96214	213543
+near	m30 A:7250 3	1	heartbeats	uncounted	222
+near	m30 B:11997 3	1	spent	today	79858	222821
+near	m30 B:11997 3	1	heartbeats	today	230
+near	m30 B:11997 3	1	depth	today	22
+near	m30 B:11997 3	1	spent	selected	79858	222884
+near	m30 B:11997 3	1	heartbeats	selected	230
+near	m30 B:11997 3	1	spent	picked	79858	218280
+near	m30 B:11997 3	1	heartbeats	picked	226
+near	m30 B:11997 3	1	depth	picked	22
+near	m30 B:11997 3	1	spent	uncounted	79858	218217
+near	m30 B:11997 3	1	heartbeats	uncounted	226
+near	m30 A:11761 any	1	spent	today	96638	238194
+near	m30 A:11761 any	1	heartbeats	today	247
+near	m30 A:11761 any	1	depth	today	24
+near	m30 A:11761 any	1	spent	selected	96639	238288
+near	m30 A:11761 any	1	heartbeats	selected	247
+near	m30 A:11761 any	1	spent	picked	96639	231445
+near	m30 A:11761 any	1	heartbeats	picked	240
+near	m30 A:11761 any	1	depth	picked	24
+near	m30 A:11761 any	1	spent	uncounted	96639	231352
+near	m30 A:11761 any	1	heartbeats	uncounted	240
+near	m30 E:5241 any	1	spent	today	82785	183451
+near	m30 E:5241 any	1	heartbeats	today	191
+near	m30 E:5241 any	1	depth	today	23
+near	m30 E:5241 any	1	spent	selected	82785	183529
+near	m30 E:5241 any	1	heartbeats	selected	191
+near	m30 E:5241 any	1	spent	picked	82785	179094
+near	m30 E:5241 any	1	heartbeats	picked	187
+near	m30 E:5241 any	1	depth	picked	23
+near	m30 E:5241 any	1	spent	uncounted	82785	179016
+near	m30 E:5241 any	1	heartbeats	uncounted	187
+forms	bakery-45	46	look, written	counted	3490	1865	true	2070	2025
+forms	bakery-45	46	look, written	uncounted	3532	0	true	2070	2025
+forms	bakery-45	46	look, rows by let	counted	4569	1900	true	2070	2025
+forms	bakery-45	46	look, rows by let	uncounted	4394	0	true	2070	2025
+forms	bakery-45	46	look, zero by let	counted	2059	1857	false	2070	0
+forms	bakery-45	46	look, zero by let	uncounted	2002	0	false	2070	0
+forms	bakery-45	46	look, ones by let	counted	3186	1857	true	2070	2025
+forms	bakery-45	46	look, ones by let	uncounted	2526	0	true	2070	2025
+forms	bakery-45	46	look, defined	counted	3	1	false	0	0
+forms	bakery-45	46	look, defined	uncounted	1	0	false	0	0
+forms	bakery-45	46	look, irreducible	counted	1	1	false	0	0
+forms	bakery-45	46	look, irreducible	uncounted	3	0	false	0	0
+forms	bakery-45	46	look, opaque	counted	2	1	false	0	0
+forms	bakery-45	46	look, opaque	uncounted	1	0	false	0	0
+forms	exams-6	41	look, written	counted	3265	2260	true	1230	1050
+forms	exams-6	41	look, written	uncounted	3229	0	true	1230	1050
+forms	exams-6	41	look, rows by let	counted	3259	2301	true	1230	1050
+forms	exams-6	41	look, rows by let	uncounted	3304	0	true	1230	1050
+forms	exams-6	41	look, zero by let	counted	1545	2263	false	1230	0
+forms	exams-6	41	look, zero by let	uncounted	1526	0	false	1230	0
+forms	exams-6	41	look, ones by let	counted	2529	2263	true	1230	1050
+forms	exams-6	41	look, ones by let	uncounted	2610	0	true	1230	1050
+forms	exams-6	41	look, defined	counted	1	1	false	0	0
+forms	exams-6	41	look, defined	uncounted	0	0	false	0	0
+forms	exams-6	41	look, irreducible	counted	1	1	false	0	0
+forms	exams-6	41	look, irreducible	uncounted	1	0	false	0	0
+forms	exams-6	41	look, opaque	counted	1	1	false	0	0
+forms	exams-6	41	look, opaque	uncounted	0	0	false	0	0
+forms	dense-24-100	20	look, written	counted	752	884	false	480	0
+forms	dense-24-100	20	look, written	uncounted	732	0	false	480	0
+forms	dense-24-100	20	look, rows by let	counted	682	904	false	480	0
+forms	dense-24-100	20	look, rows by let	uncounted	670	0	false	480	0
+forms	dense-24-100	20	look, zero by let	counted	619	887	false	480	0
+forms	dense-24-100	20	look, zero by let	uncounted	639	0	false	480	0
+forms	dense-24-100	20	look, ones by let	counted	647	887	false	480	0
+forms	dense-24-100	20	look, ones by let	uncounted	632	0	false	480	0
+forms	dense-24-100	20	look, defined	counted	1	1	false	0	0
+forms	dense-24-100	20	look, defined	uncounted	0	0	false	0	0
+forms	dense-24-100	20	look, irreducible	counted	2	1	false	0	0
+forms	dense-24-100	20	look, irreducible	uncounted	0	0	false	0	0
+forms	dense-24-100	20	look, opaque	counted	1	1	false	0	0
+forms	dense-24-100	20	look, opaque	uncounted	0	0	false	0	0
+large	bakery-120	121	spent	today	104809978	139644329
+large	bakery-120	121	spent	picked	104809230	124796553
+large	bakery-140	141	spent	today	143282125	190338999
+large	bakery-140	141	spent	picked	143282125	170121334
+large	bakery-148	149	spent	today	159633613	212109415
+large	bakery-148	149	spent	picked	159633613	189511120
+large	bakery-160	161	spent	today	185724431	246899173
+large	bakery-160	161	spent	picked	185724431	220482273
+large	exams-10	145	spent	today	81819957	146490282
+large	exams-10	145	spent	picked	81819957	130703816
+large	exams-11	181	spent	today	122563477	229114268
+large	exams-11	181	spent	picked	122563477	203678955
+large	dense-160-100	20	spent	today	19035484	106372475
+large	dense-160-100	20	spent	picked	19035484	106373979
+counted	boxes	2	first number that isn't accepted	today	4082
+counted	boxes	2	first number that isn't accepted	selected	4082
+counted	boxes	2	first number that isn't accepted	picked	4082
+counted	boxes	2	first number that isn't accepted	uncounted	4082
+needs	bakery-10	11	spent	today	832069	1343102
+needs	bakery-10	11	heartbeats	today	1364
+needs	bakery-10	11	depth	today	40
+needs	bakery-10	11	spent	selected	831324	1342356
+needs	bakery-10	11	heartbeats	selected	1365
+needs	bakery-10	11	spent	picked	831324	1242831
+needs	bakery-10	11	heartbeats	picked	1265
+needs	bakery-10	11	depth	picked	40
+needs	bakery-10	11	spent	uncounted	831324	1242285
+needs	bakery-10	11	heartbeats	uncounted	1265
+needs	exams-7	61	spent	today	17190867	28033661
+needs	exams-7	61	heartbeats	today	28499
+needs	exams-7	61	depth	today	44
+needs	exams-7	61	spent	selected	17190864	28037640
+needs	exams-7	61	heartbeats	selected	28503
+needs	exams-7	61	spent	picked	17190864	25476932
+needs	exams-7	61	heartbeats	picked	25942
+needs	exams-7	61	depth	picked	44
+needs	exams-7	61	spent	uncounted	17190864	25472950
+needs	exams-7	61	heartbeats	uncounted	25938
+needs	dense-32-5	20	spent	today	3226052	4777057
+needs	dense-32-5	20	heartbeats	today	4843
+needs	dense-32-5	20	depth	today	68
+needs	dense-32-5	20	spent	selected	3226052	4777941
+needs	dense-32-5	20	heartbeats	selected	4844
+needs	dense-32-5	20	spent	picked	3226052	4475452
+needs	dense-32-5	20	heartbeats	picked	4542
+needs	dense-32-5	20	depth	picked	68
+needs	dense-32-5	20	spent	uncounted	3226052	4474568
+needs	dense-32-5	20	heartbeats	uncounted	4541
+needs	bakery-45	46	spent	today	15389765	20961190
+needs	bakery-45	46	heartbeats	today	21328
+needs	bakery-45	46	depth	today	42
+needs	bakery-45	46	spent	selected	15389765	20963044
+needs	bakery-45	46	heartbeats	selected	21330
+needs	bakery-45	46	spent	picked	15389765	18883567
+needs	bakery-45	46	heartbeats	picked	19251
+needs	bakery-45	46	depth	picked	42
+needs	bakery-45	46	spent	uncounted	15389765	18881713
+needs	bakery-45	46	heartbeats	uncounted	19249
+needs	exams-6	41	spent	today	6792087	12026632
+needs	exams-6	41	heartbeats	today	12166
+needs	exams-6	41	depth	today	58
+needs	exams-6	41	spent	selected	6792087	12028892
+needs	exams-6	41	heartbeats	selected	12168
+needs	exams-6	41	spent	picked	6792087	10894836
+needs	exams-6	41	heartbeats	picked	11034
+needs	exams-6	41	depth	picked	58
+needs	exams-6	41	spent	uncounted	6792087	10892576
+needs	exams-6	41	heartbeats	uncounted	11032
+needs	dense-48-100	20	spent	today	6003912	16560670
+needs	dense-48-100	20	heartbeats	today	16691
+needs	dense-48-100	20	depth	today	50
+needs	dense-48-100	20	spent	selected	6003912	16561694
+needs	dense-48-100	20	heartbeats	selected	16692
+needs	dense-48-100	20	spent	picked	6003912	16561694
+needs	dense-48-100	20	heartbeats	picked	16692
+needs	dense-48-100	20	depth	picked	50
+needs	dense-48-100	20	spent	uncounted	6003912	16560670
+needs	dense-48-100	20	heartbeats	uncounted	16691
+needs	dense-80-35	20	spent	today	9730100	22821852
+needs	dense-80-35	20	heartbeats	today	23002
+needs	dense-80-35	20	depth	today	51
+needs	dense-80-35	20	spent	selected	9730100	22823036
+needs	dense-80-35	20	heartbeats	selected	23003
+needs	dense-80-35	20	spent	picked	9730100	22823036
+needs	dense-80-35	20	heartbeats	picked	23003
+needs	dense-80-35	20	depth	picked	51
+needs	dense-80-35	20	spent	uncounted	9730100	22821852
+needs	dense-80-35	20	heartbeats	uncounted	23002
+needs	bakery-50	51	spent	today	18671292	25403596
+needs	bakery-50	51	heartbeats	today	25866
+needs	bakery-50	51	depth	today	44
+needs	bakery-50	51	spent	selected	18671292	25405650
+needs	bakery-50	51	heartbeats	selected	25868
+needs	bakery-50	51	spent	picked	18671292	22836303
+needs	bakery-50	51	heartbeats	picked	23299
+needs	bakery-50	51	depth	picked	44
+needs	bakery-50	51	spent	uncounted	18671292	22834249
+needs	bakery-50	51	heartbeats	uncounted	23297
+needs	dense-40-90	20	spent	today	5161963	12550666
+needs	dense-40-90	20	heartbeats	today	12666
+needs	dense-40-90	20	depth	today	49
+needs	dense-40-90	20	spent	selected	5161963	12551690
+needs	dense-40-90	20	heartbeats	selected	12667
+needs	dense-40-90	20	spent	picked	5161963	12551690
+needs	dense-40-90	20	heartbeats	picked	12667
+needs	dense-40-90	20	depth	picked	49
+needs	dense-40-90	20	spent	uncounted	5161963	12550666
+needs	dense-40-90	20	heartbeats	uncounted	12666
+needs	dense-72-90	20	spent	today	8899716	27956646
+needs	dense-72-90	20	heartbeats	today	28135
+needs	dense-72-90	20	depth	today	51
+needs	dense-72-90	20	spent	selected	8899716	27957830
+needs	dense-72-90	20	heartbeats	selected	28136
+needs	dense-72-90	20	spent	picked	8899716	27957830
+needs	dense-72-90	20	heartbeats	picked	28136
+needs	dense-72-90	20	depth	picked	51
+needs	dense-72-90	20	spent	uncounted	8899716	27956646
+needs	dense-72-90	20	heartbeats	uncounted	28135
+first	bakery-84	85	check, line 0 wrong	today	103079
+first	bakery-84	85	check, line 0 wrong	picked	172262
+first	bakery-84	85	check, line 0 wrong	picked	165462
+first	bakery-84	85	check, line 0 wrong	today	107210
+first	bakery-84	85	check, line 0 wrong	today	127390
+first	bakery-84	85	check, line 0 wrong	picked	230077
+first	bakery-84	85	check, line 0 wrong	picked	222679
+first	bakery-84	85	check, line 0 wrong	today	104504
+first	bakery-84	85	check, line 0 wrong	today	103801
+first	bakery-84	85	check, line 0 wrong	picked	169430
+first	exams-7	61	check, line 0 wrong	today	76976
+first	exams-7	61	check, line 0 wrong	picked	116992
+first	exams-7	61	check, line 0 wrong	picked	109024
+first	exams-7	61	check, line 0 wrong	today	77139
+first	exams-7	61	check, line 0 wrong	today	76373
+first	exams-7	61	check, line 0 wrong	picked	111098
+first	exams-7	61	check, line 0 wrong	picked	111920
+first	exams-7	61	check, line 0 wrong	today	75970
+first	exams-7	61	check, line 0 wrong	today	79903
+first	exams-7	61	check, line 0 wrong	picked	108072
+first	bakery-45	46	check, line 0 wrong	today	50707
+first	bakery-45	46	check, line 0 wrong	picked	67258
+first	bakery-45	46	check, line 0 wrong	picked	72223
+first	bakery-45	46	check, line 0 wrong	today	46714
+first	bakery-45	46	check, line 0 wrong	today	51708
+first	bakery-45	46	check, line 0 wrong	picked	70971
+first	bakery-45	46	check, line 0 wrong	picked	72203
+first	bakery-45	46	check, line 0 wrong	today	56226
+first	bakery-45	46	check, line 0 wrong	today	46953
+first	bakery-45	46	check, line 0 wrong	picked	70687
+first	bakery-70	71	check, line 0 wrong	today	106914
+first	bakery-70	71	check, line 0 wrong	picked	171950
+first	bakery-70	71	check, line 0 wrong	picked	134367
+first	bakery-70	71	check, line 0 wrong	today	80677
+first	bakery-70	71	check, line 0 wrong	today	77257
+first	bakery-70	71	check, line 0 wrong	picked	134857
+first	bakery-70	71	check, line 0 wrong	picked	127030
+first	bakery-70	71	check, line 0 wrong	today	80180
+first	bakery-70	71	check, line 0 wrong	today	91045
+first	bakery-70	71	check, line 0 wrong	picked	125955
+first	exams-8	85	check, line 0 wrong	today	98810
+first	exams-8	85	check, line 0 wrong	picked	174507
+first	exams-8	85	check, line 0 wrong	picked	168770
+first	exams-8	85	check, line 0 wrong	today	91382
+first	exams-8	85	check, line 0 wrong	today	100580
+first	exams-8	85	check, line 0 wrong	picked	153107
+first	exams-8	85	check, line 0 wrong	picked	161933
+first	exams-8	85	check, line 0 wrong	today	96406
+first	exams-8	85	check, line 0 wrong	today	96689
+first	exams-8	85	check, line 0 wrong	picked	153338
+first	exams-9	113	check, line 0 wrong	today	121322
+first	exams-9	113	check, line 0 wrong	picked	323141
+first	exams-9	113	check, line 0 wrong	picked	248077
+first	exams-9	113	check, line 0 wrong	today	177560
+first	exams-9	113	check, line 0 wrong	today	197931
+first	exams-9	113	check, line 0 wrong	picked	242736
+first	exams-9	113	check, line 0 wrong	picked	249983
+first	exams-9	113	check, line 0 wrong	today	135444
+first	exams-9	113	check, line 0 wrong	today	175336
+first	exams-9	113	check, line 0 wrong	picked	243117

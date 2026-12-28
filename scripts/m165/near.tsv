@@ -1,0 +1,420 @@
+bakery-28	29	right, 5272	1497	today=576098	selected=678432	picked=408149	uncounted=394059
+bakery-28	29	line 0 wrong, 5272	1498	today=225831	selected=241231	picked=241051	uncounted=237374
+bakery-28	29	last line wrong, 5272	1499	today=714477	selected=665565	picked=664355	uncounted=615882
+bakery-28	29	right, 5857	1500	today=706592	selected=740974	picked=595020	uncounted=583802
+bakery-28	29	line 0 wrong, 5857	1498	today=349109	selected=314052	picked=315392	uncounted=319753
+bakery-28	29	last line wrong, 5857	1501	today=727186	selected=675764
+bakery-28	29	last line wrong, 5857	1502	picked=521782	uncounted=553817
+bakery-28	29	right, 5858	1503	today=719516	selected=708874	picked=575188
+bakery-28	29	right, 5858	1504	uncounted=528947
+bakery-28	29	line 0 wrong, 5858	1498	today=349954	selected=322168	picked=302555	uncounted=272449
+bakery-28	29	last line wrong, 5858	1505	today=600599	selected=595476
+bakery-28	29	last line wrong, 5858	1506	picked=457218	uncounted=442856
+bakery-28	29	right, 6660	1504	today=773243	selected=622619	picked=408269	uncounted=435495
+bakery-28	29	line 0 wrong, 6660	1498	today=232333	selected=257937	picked=299101	uncounted=249502
+bakery-28	29	last line wrong, 6660	1507	today=625471	picked=801588	uncounted=824599
+bakery-28	29	last line wrong, 6660	1508	selected=642615
+bakery-28	29	right, 6661	1504	today=711131	selected=614150	picked=509475	uncounted=534328
+bakery-28	29	line 0 wrong, 6661	1498	today=268280	selected=236683	picked=247902	uncounted=288756
+bakery-28	29	last line wrong, 6661	1509	today=674505	selected=685975	picked=653518	uncounted=578928
+bakery-28	29	right, 7326	1504	today=619089	selected=554930	picked=496009	uncounted=422174
+bakery-28	29	line 0 wrong, 7326	1498	today=234149	selected=251588	picked=278720	uncounted=272719
+bakery-28	29	last line wrong, 7326	1510	today=677817	picked=525311	uncounted=535209
+bakery-28	29	last line wrong, 7326	1511	selected=647333
+exams-5	25	right, 4548	1512	today=512037	selected=520754	picked=468250	uncounted=463364
+exams-5	25	line 0 wrong, 4548	1513	today=264813	selected=288417	picked=303571	uncounted=280192
+exams-5	25	last line wrong, 4548	1514	today=495742	selected=515658	picked=402882	uncounted=425613
+exams-5	25	right, 5053	1515	today=489243	selected=532490	picked=455102	uncounted=433544
+exams-5	25	line 0 wrong, 5053	1513	today=211709	selected=199622	picked=208696	uncounted=211311
+exams-5	25	last line wrong, 5053	1516	today=463673	selected=455186
+exams-5	25	last line wrong, 5053	1517	picked=459205	uncounted=477652
+exams-5	25	right, 5054	1518	today=470614	selected=442023	picked=437369
+exams-5	25	right, 5054	1519	uncounted=550735
+exams-5	25	line 0 wrong, 5054	1513	today=218612	selected=206290	picked=204362	uncounted=198712
+exams-5	25	last line wrong, 5054	1520	today=445964	selected=489650
+exams-5	25	last line wrong, 5054	1521	picked=466134	uncounted=424474
+exams-5	25	right, 5472	1519	today=449656	selected=449312	picked=416461	uncounted=462443
+exams-5	25	line 0 wrong, 5472	1513	today=224314	selected=230230	picked=232961	uncounted=256656
+exams-5	25	last line wrong, 5472	1522	today=519119	selected=509328	picked=528792
+exams-5	25	last line wrong, 5472	1523	uncounted=543986
+exams-5	25	right, 5473	1519	today=944711	selected=874941	picked=701254	uncounted=763821
+exams-5	25	line 0 wrong, 5473	1513	today=341424	selected=243113	picked=390029	uncounted=379307
+exams-5	25	last line wrong, 5473	1524	today=731381	selected=852160	uncounted=850179
+exams-5	25	last line wrong, 5473	1525	picked=914458
+exams-5	25	right, 6019	1519	today=829963	selected=849436	picked=864702	uncounted=721571
+exams-5	25	line 0 wrong, 6019	1513	today=426108	selected=379728	picked=279602	uncounted=302488
+exams-5	25	last line wrong, 6019	1526	today=816840	selected=961848	picked=1003280	uncounted=1037095
+dense-16-100	20	right, 3977	1527	today=476396	selected=483765	picked=524590	uncounted=484614
+dense-16-100	20	line 0 wrong, 3977	1528	today=224162	selected=217425	picked=196932	uncounted=186670
+dense-16-100	20	last line wrong, 3977	1529	today=466479	selected=503966	picked=502899	uncounted=482065
+dense-16-100	20	right, 4418	1530	today=509662	selected=507535	picked=515869	uncounted=521904
+dense-16-100	20	line 0 wrong, 4418	1528	today=224722	selected=233146	picked=218117	uncounted=219207
+dense-16-100	20	last line wrong, 4418	1531	today=539215	selected=501539	picked=511246
+dense-16-100	20	last line wrong, 4418	1532	uncounted=481970
+dense-16-100	20	right, 4419	1533	today=482392	uncounted=462343
+dense-16-100	20	right, 4419	1534	selected=474842	picked=478940
+dense-16-100	20	line 0 wrong, 4419	1528	today=191817	selected=191967	picked=187699	uncounted=203445
+dense-16-100	20	last line wrong, 4419	1535	today=469089	selected=566349	picked=462234	uncounted=489906
+dense-16-100	20	right, 4420	1533	today=472718	selected=494814	picked=481348	uncounted=509670
+dense-16-100	20	line 0 wrong, 4420	1528	today=203259	selected=217746	picked=223124	uncounted=201781
+dense-16-100	20	last line wrong, 4420	1536	today=479010	selected=505121	picked=450694	uncounted=478110
+dense-16-100	20	right, 4421	1533	today=452821	selected=516299	picked=452189	uncounted=482106
+dense-16-100	20	line 0 wrong, 4421	1528	today=212133	selected=194227	picked=199048	uncounted=212673
+dense-16-100	20	last line wrong, 4421	1537	today=494768	selected=524682	picked=495786	uncounted=507876
+dense-16-100	20	right, 4862	1533	today=473886	selected=573856	picked=659396	uncounted=522639
+dense-16-100	20	line 0 wrong, 4862	1528	today=242399	selected=239599	picked=294077	uncounted=280528
+dense-16-100	20	last line wrong, 4862	1538	today=722104	selected=549768	picked=578342	uncounted=555489
+fill-32-15	15	right, 3643	1539	today=355591	selected=330368	picked=352420	uncounted=345150
+fill-32-15	15	line 0 wrong, 3643	1540	today=209342	selected=302557	picked=228181	uncounted=181627
+fill-32-15	15	last line wrong, 3643	1541	today=331057	selected=347504	picked=398162	uncounted=419083
+fill-32-15	15	right, 4047	1542	today=377255	selected=371675	picked=359500	uncounted=367067
+fill-32-15	15	line 0 wrong, 4047	1540	today=206739	selected=203898	picked=194140	uncounted=188131
+fill-32-15	15	last line wrong, 4047	1543	today=378951	selected=386751	picked=348959	uncounted=381922
+fill-32-15	15	right, 4048	1544	today=369805	uncounted=348659
+fill-32-15	15	right, 4048	1545	selected=372999	picked=348648
+fill-32-15	15	line 0 wrong, 4048	1540	today=186985	selected=204441	picked=188641	uncounted=185985
+fill-32-15	15	last line wrong, 4048	1546	today=402688	uncounted=335821
+fill-32-15	15	last line wrong, 4048	1547	selected=336630	picked=327662
+fill-32-15	15	right, 4049	1544	today=326027	selected=327724	picked=350633	uncounted=330213
+fill-32-15	15	line 0 wrong, 4049	1540	today=167848	selected=173617	picked=163938	uncounted=163469
+fill-32-15	15	last line wrong, 4049	1548	today=333681	selected=347052	picked=336336	uncounted=338068
+fill-32-15	15	right, 4050	1544	today=369771	selected=350387	picked=357865	uncounted=358060
+fill-32-15	15	line 0 wrong, 4050	1540	today=183858	selected=183563	picked=203804	uncounted=196058
+fill-32-15	15	last line wrong, 4050	1549	today=368829	selected=350178	picked=399971	uncounted=379235
+fill-32-15	15	right, 4453	1544	today=362832	selected=361903	picked=357391	uncounted=360131
+fill-32-15	15	line 0 wrong, 4453	1540	today=234457	selected=188183	picked=195298	uncounted=196628
+fill-32-15	15	last line wrong, 4453	1550	today=439854	selected=400278	picked=387045	uncounted=436912
+dense-24-35	20	right, 4545	1551	today=477287	selected=479882	picked=466959	uncounted=459629
+dense-24-35	20	line 0 wrong, 4545	1552	today=243145	selected=254610	picked=237973	uncounted=223179
+dense-24-35	20	last line wrong, 4545	1553	today=462665	selected=494307	picked=468805	uncounted=488647
+dense-24-35	20	right, 5050	1554	today=485115	selected=523694	picked=493218	uncounted=496183
+dense-24-35	20	line 0 wrong, 5050	1552	today=252777	selected=249416	picked=252115	uncounted=250123
+dense-24-35	20	last line wrong, 5050	1555	today=508240	selected=504657	picked=492102	uncounted=519200
+dense-24-35	20	right, 5051	1556	today=496466	uncounted=473899
+dense-24-35	20	right, 5051	1557	selected=535048	picked=474842
+dense-24-35	20	line 0 wrong, 5051	1552	today=228819	selected=250435	picked=242898	uncounted=307887
+dense-24-35	20	last line wrong, 5051	1558	today=531257	selected=479359	picked=467356	uncounted=496731
+dense-24-35	20	right, 5052	1556	today=470407	selected=503070	picked=488244	uncounted=491305
+dense-24-35	20	line 0 wrong, 5052	1552	today=235800	selected=241497	picked=236773	uncounted=237525
+dense-24-35	20	last line wrong, 5052	1559	today=477971	selected=484051	picked=495920	uncounted=577058
+dense-24-35	20	right, 5053	1556	today=685853	selected=744652	picked=765666	uncounted=719992
+dense-24-35	20	line 0 wrong, 5053	1552	today=388107	selected=430011	picked=435424	uncounted=429040
+dense-24-35	20	last line wrong, 5053	1517	today=765972	selected=738669	picked=797690	uncounted=752527
+dense-24-35	20	right, 5557	1556	today=714001	selected=784673	picked=797581	uncounted=707885
+dense-24-35	20	line 0 wrong, 5557	1552	today=231555	selected=237972	picked=249262	uncounted=248584
+dense-24-35	20	last line wrong, 5557	1560	today=585667	selected=520837	picked=507025	uncounted=547208
+m23 A:6819 0	3	right, 335	1561	today=38125	selected=37321	picked=36814	uncounted=36251
+m23 A:6819 0	3	line 0 wrong, 335	1562	today=30359	selected=29747	picked=30831	uncounted=30381
+m23 A:6819 0	3	last line wrong, 335	1563	today=34469	selected=34662	picked=33549	uncounted=35969
+m23 A:6819 0	3	right, 372	1564	today=43981	selected=34448	picked=33170	uncounted=32524
+m23 A:6819 0	3	line 0 wrong, 372	1565	today=31536	selected=32012	picked=32301	uncounted=30880
+m23 A:6819 0	3	last line wrong, 372	1565	today=31833	selected=31224	picked=31318	uncounted=30754
+m23 A:6819 0	3	right, 373	1566	today=31309	selected=32377
+m23 A:6819 0	3	right, 373	164	picked=32248	uncounted=33199
+m23 A:6819 0	3	line 0 wrong, 373	1567	today=31479	selected=30189	picked=30700	uncounted=31304
+m23 A:6819 0	3	last line wrong, 373	1567	today=31744	selected=31154	picked=38566	uncounted=39055
+m23 A:6819 0	3	right, 378	164	today=39476	selected=39833	picked=38743	uncounted=37534
+m23 A:6819 0	3	line 0 wrong, 378	1568	today=34290	selected=33168	picked=32609	uncounted=32172
+m23 A:6819 0	3	last line wrong, 378	1568	today=33434	selected=34528	picked=35368	uncounted=35192
+m23 A:6819 0	3	right, 379	164	today=35095	selected=36341	picked=36191	uncounted=35876
+m23 A:6819 0	3	line 0 wrong, 379	1569	today=36292	selected=34886
+m23 A:6819 0	3	line 0 wrong, 379	1570	picked=33639	uncounted=32580
+m23 A:6819 0	3	last line wrong, 379	1570	today=34397	selected=34900	picked=34454	uncounted=33923
+m23 A:6819 0	3	right, 415	164	today=34259	selected=34556	picked=34966	uncounted=34245
+m23 A:6819 0	3	line 0 wrong, 415	1571	today=37182	selected=34778
+m23 A:6819 0	3	line 0 wrong, 415	1572	picked=35532	uncounted=36592
+m23 A:6819 0	3	last line wrong, 415	1571	today=34998
+m23 A:6819 0	3	last line wrong, 415	1572	selected=35568	picked=37240	uncounted=38121
+m23 A:12243 0	3	right, 292	1573	today=27650	selected=26927	picked=27349	uncounted=27169
+m23 A:12243 0	3	line 0 wrong, 292	1574	today=24607	selected=26090	picked=41157	uncounted=26680
+m23 A:12243 0	3	last line wrong, 292	1575	today=28370	selected=28121	picked=27229	uncounted=27617
+m23 A:12243 0	3	right, 324	1576	today=28939	selected=29246	picked=29477	uncounted=28841
+m23 A:12243 0	3	line 0 wrong, 324	1577	today=28089	selected=27047	picked=28674	uncounted=29229
+m23 A:12243 0	3	last line wrong, 324	1577	today=29691	selected=28843	picked=28654	uncounted=29398
+m23 A:12243 0	3	right, 325	1578	today=29522	selected=29411
+m23 A:12243 0	3	right, 325	277	picked=30126	uncounted=30896
+m23 A:12243 0	3	line 0 wrong, 325	1579	today=30252	selected=28595	picked=29127	uncounted=29423
+m23 A:12243 0	3	last line wrong, 325	1579	today=29452	selected=29094	picked=29494	uncounted=30221
+m23 A:12243 0	3	right, 327	277	today=30479	selected=31924	picked=31612	uncounted=30037
+m23 A:12243 0	3	line 0 wrong, 327	1580	today=29730	selected=28330	picked=28708	uncounted=28046
+m23 A:12243 0	3	last line wrong, 327	1580	today=29517	selected=28090	picked=34332	uncounted=29032
+m23 A:12243 0	3	right, 328	277	today=28919	selected=29708	picked=29201	uncounted=30612
+m23 A:12243 0	3	line 0 wrong, 328	1581	today=29084	selected=27489	picked=28051	uncounted=28870
+m23 A:12243 0	3	last line wrong, 328	1581	today=28293	selected=28538	picked=29280	uncounted=28329
+m23 A:12243 0	3	right, 359	277	today=28936	selected=29834	picked=29138	uncounted=29826
+m23 A:12243 0	3	line 0 wrong, 359	1582	today=34750	selected=31883	picked=31452	uncounted=33914
+m23 A:12243 0	3	last line wrong, 359	1582	today=35464	selected=38577	picked=48131	uncounted=42666
+m23 A:19401 0	3	right, 306	1583	today=32335	selected=31851	picked=33269	uncounted=31635
+m23 A:19401 0	3	line 0 wrong, 306	1584	today=26873	selected=27380	picked=27457	uncounted=29135
+m23 A:19401 0	3	last line wrong, 306	1585	today=31879	selected=32123	picked=32650	uncounted=32164
+m23 A:19401 0	3	right, 340	1586	today=34351	selected=34526	picked=34552	uncounted=34555
+m23 A:19401 0	3	line 0 wrong, 340	1587	today=33503	selected=33649	picked=33789	uncounted=33567
+m23 A:19401 0	3	last line wrong, 340	1587	today=34880	selected=34262	picked=34196	uncounted=34337
+m23 A:19401 0	3	right, 341	1588	today=33888	selected=35209	picked=34114
+m23 A:19401 0	3	right, 341	380	uncounted=34437
+m23 A:19401 0	3	line 0 wrong, 341	1589	today=33390	selected=33160	picked=33126	uncounted=33465
+m23 A:19401 0	3	last line wrong, 341	1589	today=34033	selected=33663	picked=33757	uncounted=33980
+m23 A:19401 0	3	right, 345	380	today=34012	selected=34772	picked=34726	uncounted=34934
+m23 A:19401 0	3	line 0 wrong, 345	1590	today=34716	selected=34239	picked=35270	uncounted=34551
+m23 A:19401 0	3	last line wrong, 345	1590	today=33869	selected=33782	picked=34918	uncounted=34972
+m23 A:19401 0	3	right, 346	380	today=34901	selected=35185	picked=35024	uncounted=35228
+m23 A:19401 0	3	line 0 wrong, 346	1591	today=33941	selected=35549	picked=34652	uncounted=34909
+m23 A:19401 0	3	last line wrong, 346	1591	today=35855	selected=35661	picked=35255	uncounted=35803
+m23 A:19401 0	3	right, 379	380	today=35510	selected=36298	picked=35446	uncounted=35655
+m23 A:19401 0	3	line 0 wrong, 379	1570	today=38390	selected=38692	picked=39432	uncounted=38976
+m23 A:19401 0	3	last line wrong, 379	1570	today=39600	selected=39098	picked=39509	uncounted=39311
+m23 B:10437 0	4	right, 378	1592	today=35036	selected=36131	picked=36099	uncounted=36524
+m23 B:10437 0	4	line 0 wrong, 378	1568	today=33008	selected=31375	picked=31769	uncounted=32158
+m23 B:10437 0	4	last line wrong, 378	1593	today=36778	selected=37167	picked=36373	uncounted=37051
+m23 B:10437 0	4	right, 420	1594	today=38268	selected=39051	picked=39042	uncounted=38975
+m23 B:10437 0	4	line 0 wrong, 420	1595	today=38226	selected=38108	picked=37349	uncounted=38577
+m23 B:10437 0	4	last line wrong, 420	1595	today=37859	selected=37860	picked=38913	uncounted=34865
+m23 B:10437 0	4	right, 421	1596	today=37299	selected=36226
+m23 B:10437 0	4	right, 421	472	picked=36209	uncounted=37636
+m23 B:10437 0	4	line 0 wrong, 421	1597	today=35107	selected=34358	picked=34520	uncounted=35402
+m23 B:10437 0	4	last line wrong, 421	1598	today=36272	selected=35900	picked=35007	uncounted=33656
+m23 B:10437 0	4	right, 428	472	today=37708	selected=37363	picked=38142	uncounted=38204
+m23 B:10437 0	4	line 0 wrong, 428	1599	today=36499	selected=44313	picked=36007	uncounted=36043
+m23 B:10437 0	4	last line wrong, 428	1599	today=34475	selected=32676	picked=34555	uncounted=34748
+m23 B:10437 0	4	right, 429	472	today=48828	selected=35530	picked=34798	uncounted=32264
+m23 B:10437 0	4	line 0 wrong, 429	1600	today=33656	selected=31843	picked=30641	uncounted=32130
+m23 B:10437 0	4	last line wrong, 429	1600	today=33274	selected=39588	picked=41050	uncounted=39091
+m23 B:10437 0	4	right, 470	472	today=38288	selected=38272	picked=39898	uncounted=38761
+m23 B:10437 0	4	line 0 wrong, 470	1601	today=42962	selected=42159	picked=42738	uncounted=43649
+m23 B:10437 0	4	last line wrong, 470	1602	today=44230	selected=44372
+m23 B:10437 0	4	last line wrong, 470	1601	picked=44984	uncounted=45161
+m23 C:646 3	4	right, 385	1603	today=41276	selected=40255	picked=39766	uncounted=40031
+m23 C:646 3	4	line 0 wrong, 385	1604	today=35219	selected=35316	picked=34391	uncounted=33569
+m23 C:646 3	4	last line wrong, 385	1605	today=39676	selected=41086	picked=52794	uncounted=45394
+m23 C:646 3	4	right, 427	1606	today=47476	selected=41664	picked=45881	uncounted=42420
+m23 C:646 3	4	line 0 wrong, 427	1607	today=40608	selected=38685	picked=38528	uncounted=38323
+m23 C:646 3	4	last line wrong, 427	1607	today=40675	selected=41712	picked=41085	uncounted=39540
+m23 C:646 3	4	right, 428	1608	today=39989	selected=40741	picked=40096
+m23 C:646 3	4	right, 428	552	uncounted=40845
+m23 C:646 3	4	line 0 wrong, 428	1599	today=39300	selected=39060	picked=39383	uncounted=39035
+m23 C:646 3	4	last line wrong, 428	1599	today=40634	selected=40919	picked=37853	uncounted=41590
+m23 C:646 3	4	right, 437	552	today=42941	selected=42942	picked=41922	uncounted=42370
+m23 C:646 3	4	line 0 wrong, 437	1609	today=40747	selected=40536	picked=41280	uncounted=40777
+m23 C:646 3	4	last line wrong, 437	1609	today=42322	selected=42949	picked=45461	uncounted=49137
+m23 C:646 3	4	right, 438	552	today=47998	selected=42716	picked=47128	uncounted=42251
+m23 C:646 3	4	line 0 wrong, 438	1610	today=41085	selected=40092	picked=41977	uncounted=41947
+m23 C:646 3	4	last line wrong, 438	1610	today=55390	selected=48466	picked=45492	uncounted=45406
+m23 C:646 3	4	right, 480	552	today=45148	selected=47397	picked=43238	uncounted=43421
+m23 C:646 3	4	line 0 wrong, 480	1611	today=48135
+m23 C:646 3	4	line 0 wrong, 480	1612	selected=47116	picked=46921	uncounted=53922
+m23 C:646 3	4	last line wrong, 480	1611	today=47941	selected=47999
+m23 C:646 3	4	last line wrong, 480	1612	picked=49783	uncounted=49439
+m23 C:5617 0	4	right, 358	1613	today=37123	selected=37042	picked=36018	uncounted=36286
+m23 C:5617 0	4	line 0 wrong, 358	1614	today=31608	selected=30216	picked=30473	uncounted=30888
+m23 C:5617 0	4	last line wrong, 358	1615	today=36035	selected=37511	picked=36635	uncounted=35569
+m23 C:5617 0	4	right, 397	1616	today=37554	selected=36960	picked=36407	uncounted=37103
+m23 C:5617 0	4	line 0 wrong, 397	1617	today=35822
+m23 C:5617 0	4	line 0 wrong, 397	1618	selected=36852	picked=36677	uncounted=36580
+m23 C:5617 0	4	last line wrong, 397	1617	today=37716	selected=37626	picked=37357	uncounted=37564
+m23 C:5617 0	4	right, 398	1619	today=38352	selected=37856
+m23 C:5617 0	4	right, 398	664	picked=37349	uncounted=37709
+m23 C:5617 0	4	line 0 wrong, 398	1620	today=36737	selected=37925
+m23 C:5617 0	4	line 0 wrong, 398	1621	picked=40433	uncounted=39954
+m23 C:5617 0	4	last line wrong, 398	1620	today=38322	selected=38531	picked=39727	uncounted=38588
+m23 C:5617 0	4	right, 404	664	today=40810	selected=40360	picked=42668	uncounted=45858
+m23 C:5617 0	4	line 0 wrong, 404	1622	today=44761	selected=39284	picked=40439	uncounted=39304
+m23 C:5617 0	4	last line wrong, 404	1622	today=40494	selected=43853	picked=41367	uncounted=41339
+m23 C:5617 0	4	right, 405	664	today=41796	selected=44078	picked=40129	uncounted=40042
+m23 C:5617 0	4	line 0 wrong, 405	1623	today=39736	selected=38163
+m23 C:5617 0	4	line 0 wrong, 405	1624	picked=39416	uncounted=38313
+m23 C:5617 0	4	last line wrong, 405	1624	today=40206	selected=38730	picked=39954	uncounted=44263
+m23 C:5617 0	4	right, 444	664	today=39884	selected=40108	picked=40096	uncounted=40717
+m23 C:5617 0	4	line 0 wrong, 444	1625	today=43167	selected=42234	picked=48634	uncounted=42555
+m23 C:5617 0	4	last line wrong, 444	1626	today=44352	selected=44214
+m23 C:5617 0	4	last line wrong, 444	1625	picked=44999	uncounted=44041
+m23 A:7504 any	7	right, 626	1627	today=59180	selected=57393	picked=57393	uncounted=64921
+m23 A:7504 any	7	line 0 wrong, 626	1628	today=52528	selected=53171	picked=51292	uncounted=49605
+m23 A:7504 any	7	last line wrong, 626	1629	today=59005	selected=61388	picked=59079	uncounted=58861
+m23 A:7504 any	7	right, 695	1630	today=62978	selected=57752	picked=56950	uncounted=57812
+m23 A:7504 any	7	line 0 wrong, 695	1631	today=53969	selected=53201	picked=53593	uncounted=55066
+m23 A:7504 any	7	last line wrong, 695	1631	today=56581	selected=55595	picked=57508	uncounted=59477
+m23 A:7504 any	7	right, 696	1632	today=57492	selected=59803
+m23 A:7504 any	7	right, 696	777	picked=62781	uncounted=59746
+m23 A:7504 any	7	line 0 wrong, 696	1633	today=54980	selected=54374	picked=55681	uncounted=55560
+m23 A:7504 any	7	last line wrong, 696	1633	today=56386	selected=58580	picked=73768	uncounted=62367
+m23 A:7504 any	7	right, 698	777	today=60811	selected=60716	picked=62409	uncounted=62403
+m23 A:7504 any	7	line 0 wrong, 698	1634	today=59810	selected=67162
+m23 A:7504 any	7	line 0 wrong, 698	1635	picked=64174	uncounted=54809
+m23 A:7504 any	7	last line wrong, 698	1635	today=58829	selected=58454	picked=64799	uncounted=63687
+m23 A:7504 any	7	right, 699	777	today=64920	selected=62605	picked=62151	uncounted=62622
+m23 A:7504 any	7	line 0 wrong, 699	1636	today=58579
+m23 A:7504 any	7	line 0 wrong, 699	1637	selected=58431	picked=60255	uncounted=59360
+m23 A:7504 any	7	last line wrong, 699	1636	today=64480	selected=63350	picked=63033	uncounted=83886
+m23 A:7504 any	7	right, 767	777	today=77549	selected=62573	picked=63603	uncounted=64523
+m23 A:7504 any	7	line 0 wrong, 767	1638	today=79498	selected=71976	picked=66902	uncounted=67631
+m23 A:7504 any	7	last line wrong, 767	1639	today=72276
+m23 A:7504 any	7	last line wrong, 767	1638	selected=70840	picked=71477	uncounted=71514
+m23 C:4244 any	3	right, 320	1640	today=38772	selected=41886	picked=39171	uncounted=45707
+m23 C:4244 any	3	line 0 wrong, 320	1641	today=32304	selected=31989	picked=32131	uncounted=32183
+m23 C:4244 any	3	last line wrong, 320	1642	today=35734	selected=36604	picked=35728	uncounted=35281
+m23 C:4244 any	3	right, 355	1643	today=36707	selected=37519	picked=37120	uncounted=37280
+m23 C:4244 any	3	line 0 wrong, 355	1644	today=36662	selected=35502	picked=35297	uncounted=30927
+m23 C:4244 any	3	last line wrong, 355	1644	today=33443	selected=33458	picked=31886	uncounted=33909
+m23 C:4244 any	3	right, 356	1645	today=33279	selected=33210	picked=32745
+m23 C:4244 any	3	right, 356	880	uncounted=35813
+m23 C:4244 any	3	line 0 wrong, 356	1646	today=32760
+m23 C:4244 any	3	line 0 wrong, 356	1647	selected=30521	picked=31201	uncounted=32078
+m23 C:4244 any	3	last line wrong, 356	1647	today=32863	selected=53166	picked=34104	uncounted=34101
+m23 C:4244 any	3	right, 361	880	today=34888	selected=34412	picked=35033	uncounted=35256
+m23 C:4244 any	3	line 0 wrong, 361	1648	today=33525	selected=33527	picked=33659	uncounted=32790
+m23 C:4244 any	3	last line wrong, 361	1648	today=35425	selected=35221	picked=36308	uncounted=34977
+m23 C:4244 any	3	right, 362	880	today=35617	selected=34431	picked=34029	uncounted=34532
+m23 C:4244 any	3	line 0 wrong, 362	1649	today=33529	selected=32562	picked=33610	uncounted=33671
+m23 C:4244 any	3	last line wrong, 362	1649	today=33880	selected=32993	picked=33775	uncounted=32750
+m23 C:4244 any	3	right, 397	880	today=33973	selected=34432	picked=33578	uncounted=32821
+m23 C:4244 any	3	line 0 wrong, 397	1617	today=35937	selected=36722	picked=36911	uncounted=37759
+m23 C:4244 any	3	last line wrong, 397	1617	today=38387	selected=37948	picked=38611	uncounted=39961
+m23 E:2312 any	4	right, 350	1650	today=30953	selected=30759	picked=33131	uncounted=31471
+m23 E:2312 any	4	line 0 wrong, 350	1651	today=25822	selected=24991	picked=25118	uncounted=25354
+m23 E:2312 any	4	last line wrong, 350	1652	today=28257	selected=29136	picked=31921	uncounted=29855
+m23 E:2312 any	4	right, 388	1653	today=40893	selected=33132	picked=31467	uncounted=31538
+m23 E:2312 any	4	line 0 wrong, 388	1654	today=32038	selected=30960	picked=30577	uncounted=31170
+m23 E:2312 any	4	last line wrong, 388	1654	today=31452	selected=30607	picked=30493	uncounted=31391
+m23 E:2312 any	4	right, 389	1655	today=30589	selected=29809
+m23 E:2312 any	4	right, 389	992	picked=34809	uncounted=38238
+m23 E:2312 any	4	line 0 wrong, 389	1656	today=36686	selected=35542	picked=35782	uncounted=40132
+m23 E:2312 any	4	last line wrong, 389	1656	today=36111	selected=36641	picked=37266	uncounted=38229
+m23 E:2312 any	4	right, 392	992	today=37891	selected=38335	picked=37428	uncounted=38008
+m23 E:2312 any	4	line 0 wrong, 392	1657	today=37766	selected=36911
+m23 E:2312 any	4	line 0 wrong, 392	1658	picked=37017	uncounted=37048
+m23 E:2312 any	4	last line wrong, 392	1658	today=37239	selected=37688	picked=37955	uncounted=38680
+m23 E:2312 any	4	right, 393	992	today=36833	selected=37105	picked=38135	uncounted=37919
+m23 E:2312 any	4	line 0 wrong, 393	1659	today=37033	selected=36082
+m23 E:2312 any	4	line 0 wrong, 393	1660	picked=37428	uncounted=36375
+m23 E:2312 any	4	last line wrong, 393	1660	today=38482	selected=36740	picked=37786	uncounted=35970
+m23 E:2312 any	4	right, 431	992	today=35301	selected=35016	picked=34750	uncounted=34792
+m23 E:2312 any	4	line 0 wrong, 431	1661	today=37549	picked=59009
+m23 E:2312 any	4	line 0 wrong, 431	1662	selected=44573	uncounted=39968
+m23 E:2312 any	4	last line wrong, 431	1661	today=41848	selected=39474
+m23 E:2312 any	4	last line wrong, 431	1662	picked=39765	uncounted=39996
+m23 E:5330 any	6	right, 549	1663	today=62732	selected=58108	picked=58868	uncounted=48255
+m23 E:5330 any	6	line 0 wrong, 549	1664	today=39905	selected=39316
+m23 E:5330 any	6	line 0 wrong, 549	1665	picked=41592	uncounted=41476
+m23 E:5330 any	6	last line wrong, 549	1664	today=47928	selected=47949	picked=50633	uncounted=48765
+m23 E:5330 any	6	right, 609	1666	today=47719	selected=47655	picked=47578	uncounted=49093
+m23 E:5330 any	6	line 0 wrong, 609	1667	today=47529	picked=47658	uncounted=47103
+m23 E:5330 any	6	line 0 wrong, 609	1668	selected=46808
+m23 E:5330 any	6	last line wrong, 609	1667	today=51331	selected=72585	picked=57588	uncounted=51678
+m23 E:5330 any	6	right, 610	1669	today=52328	selected=52980
+m23 E:5330 any	6	right, 610	1096	picked=55958	uncounted=52550
+m23 E:5330 any	6	line 0 wrong, 610	1670	today=60823	selected=64639	picked=60631	uncounted=55092
+m23 E:5330 any	6	last line wrong, 610	1670	today=62490	selected=68050	picked=80357	uncounted=93494
+m23 E:5330 any	6	right, 620	1096	today=100539	selected=84572	picked=95179	uncounted=100890
+m23 E:5330 any	6	line 0 wrong, 620	1671	today=111020	selected=84500	picked=62831	uncounted=61730
+m23 E:5330 any	6	last line wrong, 620	1671	today=59156	selected=65078	picked=60711	uncounted=64309
+m23 E:5330 any	6	right, 621	1096	today=55708	selected=90319	picked=61569	uncounted=69274
+m23 E:5330 any	6	line 0 wrong, 621	1672	today=93926	selected=56608	picked=64287	uncounted=103187
+m23 E:5330 any	6	last line wrong, 621	1672	today=85502	selected=76495	picked=86553	uncounted=71837
+m23 E:5330 any	6	right, 682	1096	today=67852	selected=66772	picked=65910	uncounted=74197
+m23 E:5330 any	6	line 0 wrong, 682	1097	today=68789	selected=63349	picked=89460	uncounted=82415
+m23 E:5330 any	6	last line wrong, 682	1673	today=82666	selected=65916	picked=73064
+m23 E:5330 any	6	last line wrong, 682	1674	uncounted=73469
+m23 E:8195 any	5	right, 483	1675	today=68852	selected=65123	picked=64346	uncounted=59390
+m23 E:8195 any	5	line 0 wrong, 483	1676	today=50600	selected=52279	picked=47945	uncounted=45175
+m23 E:8195 any	5	last line wrong, 483	1677	today=56963	selected=55906	picked=56666	uncounted=58472
+m23 E:8195 any	5	right, 536	1678	today=58079	selected=61522	picked=73378	uncounted=57125
+m23 E:8195 any	5	line 0 wrong, 536	1679	today=49082	selected=49728	picked=49783	uncounted=49727
+m23 E:8195 any	5	last line wrong, 536	1679	today=53038	selected=54499	picked=52678	uncounted=53483
+m23 E:8195 any	5	right, 537	1680	today=53337	selected=53646	picked=51788
+m23 E:8195 any	5	right, 537	1201	uncounted=52469
+m23 E:8195 any	5	line 0 wrong, 537	1681	today=51104	selected=47556	picked=48180	uncounted=51741
+m23 E:8195 any	5	last line wrong, 537	1681	today=69862	selected=70792	picked=67959	uncounted=52632
+m23 E:8195 any	5	right, 543	1201	today=54044	selected=50778	picked=50239	uncounted=49757
+m23 E:8195 any	5	line 0 wrong, 543	1682	today=43890	selected=48948	picked=48731	uncounted=47364
+m23 E:8195 any	5	last line wrong, 543	1682	today=57953	selected=58263	picked=54567	uncounted=51947
+m23 E:8195 any	5	right, 544	1201	today=52633	selected=57774	picked=57129	uncounted=52170
+m23 E:8195 any	5	line 0 wrong, 544	1683	today=47820	selected=48728	picked=48519	uncounted=47868
+m23 E:8195 any	5	last line wrong, 544	1683	today=52087	selected=51882	picked=54314	uncounted=53622
+m23 E:8195 any	5	right, 597	1201	today=52231	selected=52382	picked=52189	uncounted=51638
+m23 E:8195 any	5	line 0 wrong, 597	1684	today=52701	selected=51873	picked=52433	uncounted=53216
+m23 E:8195 any	5	last line wrong, 597	1684	today=61149	selected=61117	picked=79532
+m23 E:8195 any	5	last line wrong, 597	1685	uncounted=63102
+m30 A:7250 3	1	right, 199	1686	today=26035	selected=25743	picked=24820	uncounted=24928
+m30 A:7250 3	1	line 0 wrong, 199	1687	today=26049	selected=25420	picked=35611	uncounted=37682
+m30 A:7250 3	1	last line wrong, 199	1687	today=43237	selected=43121	picked=40445	uncounted=32415
+m30 A:7250 3	1	right, 221	1688	today=36387	selected=38432	picked=37595	uncounted=33891
+m30 A:7250 3	1	line 0 wrong, 221	1689	today=23700	selected=22512
+m30 A:7250 3	1	line 0 wrong, 221	1690	picked=24380	uncounted=24461
+m30 A:7250 3	1	last line wrong, 221	1689	today=24647	selected=26614
+m30 A:7250 3	1	last line wrong, 221	1690	picked=25410	uncounted=26869
+m30 A:7250 3	1	right, 222	1691	today=26447	selected=26371
+m30 A:7250 3	1	right, 222	1291	picked=27206	uncounted=29684
+m30 A:7250 3	1	line 0 wrong, 222	1692	today=26612	selected=25049
+m30 A:7250 3	1	line 0 wrong, 222	1693	picked=25892	uncounted=25564
+m30 A:7250 3	1	last line wrong, 222	1692	today=25340	selected=25433
+m30 A:7250 3	1	last line wrong, 222	1693	picked=30807	uncounted=26638
+m30 A:7250 3	1	right, 232	1291	today=28140	selected=29718	picked=26815	uncounted=26707
+m30 A:7250 3	1	line 0 wrong, 232	1694	today=26989	selected=27585	picked=26532	uncounted=28354
+m30 A:7250 3	1	last line wrong, 232	1694	today=36616	selected=31997	picked=26841	uncounted=26366
+m30 A:7250 3	1	right, 233	1291	today=26813	selected=26643	picked=25387	uncounted=25898
+m30 A:7250 3	1	line 0 wrong, 233	1695	today=27291	selected=27615	picked=27547	uncounted=27932
+m30 A:7250 3	1	last line wrong, 233	1695	today=27122	selected=26521	picked=27281	uncounted=26645
+m30 A:7250 3	1	right, 255	1291	today=26848	selected=26456	picked=27104	uncounted=26438
+m30 A:7250 3	1	line 0 wrong, 255	1696	today=30320	selected=30733	picked=30541	uncounted=30984
+m30 A:7250 3	1	last line wrong, 255	1696	today=29783	selected=29119	picked=30894	uncounted=30580
+m30 B:11997 3	1	right, 203	1697	today=27656	selected=28000	picked=26685	uncounted=26425
+m30 B:11997 3	1	line 0 wrong, 203	1698	today=26610	selected=26574	picked=26032	uncounted=26643
+m30 B:11997 3	1	last line wrong, 203	1698	today=27801	selected=27410	picked=26767	uncounted=27031
+m30 B:11997 3	1	right, 225	1699	today=28305	selected=27682	picked=27719	uncounted=29257
+m30 B:11997 3	1	line 0 wrong, 225	1700	today=30040	selected=27538	picked=29099	uncounted=31524
+m30 B:11997 3	1	last line wrong, 225	1700	today=29139	selected=28982	picked=28654	uncounted=29066
+m30 B:11997 3	1	right, 226	1701	today=27851	selected=28411
+m30 B:11997 3	1	right, 226	1351	picked=28620	uncounted=28731
+m30 B:11997 3	1	line 0 wrong, 226	1702	today=29904	selected=29448	picked=28396	uncounted=28604
+m30 B:11997 3	1	last line wrong, 226	1702	today=28869	selected=28997	picked=28315	uncounted=28264
+m30 B:11997 3	1	right, 230	1351	today=28876	selected=29322	picked=29464	uncounted=29813
+m30 B:11997 3	1	line 0 wrong, 230	1703	today=29006	selected=28394	picked=30242	uncounted=29056
+m30 B:11997 3	1	last line wrong, 230	1703	today=29640	selected=29374	picked=28830	uncounted=29374
+m30 B:11997 3	1	right, 231	1351	today=29438	selected=29317	picked=29474	uncounted=28929
+m30 B:11997 3	1	line 0 wrong, 231	1704	today=38529	selected=32373	picked=29695	uncounted=29224
+m30 B:11997 3	1	last line wrong, 231	1704	today=28654	selected=28353	picked=29749	uncounted=28393
+m30 B:11997 3	1	right, 253	1351	today=29196	selected=29890	picked=29944	uncounted=30314
+m30 B:11997 3	1	line 0 wrong, 253	1705	today=32315	selected=31524	picked=31350	uncounted=36517
+m30 B:11997 3	1	last line wrong, 253	1705	today=33158	selected=32271	picked=32996	uncounted=32907
+m30 A:11761 any	1	right, 216	1706	today=33144	selected=29942	picked=27872	uncounted=28085
+m30 A:11761 any	1	line 0 wrong, 216	1707	today=28604	selected=28403	picked=26599	uncounted=27446
+m30 A:11761 any	1	last line wrong, 216	1707	today=28939	selected=28884	picked=28340	uncounted=29002
+m30 A:11761 any	1	right, 239	1708	today=30376	selected=29672	picked=29112	uncounted=29161
+m30 A:11761 any	1	line 0 wrong, 239	1709	today=30137	selected=28812	picked=29123	uncounted=30130
+m30 A:11761 any	1	last line wrong, 239	1709	today=29321	selected=29082	picked=29580	uncounted=29644
+m30 A:11761 any	1	right, 240	1710	today=32000	selected=30428
+m30 A:11761 any	1	right, 240	1411	picked=29527	uncounted=30687
+m30 A:11761 any	1	line 0 wrong, 240	1711	today=29635	selected=27400	picked=29708	uncounted=27130
+m30 A:11761 any	1	last line wrong, 240	1711	today=26546	selected=26572	picked=26500	uncounted=26235
+m30 A:11761 any	1	right, 247	1411	today=26940	selected=27381	picked=27529	uncounted=27123
+m30 A:11761 any	1	line 0 wrong, 247	1712	today=27100	selected=26814	picked=27232	uncounted=28144
+m30 A:11761 any	1	last line wrong, 247	1712	today=28967	selected=27693	picked=28463	uncounted=28016
+m30 A:11761 any	1	right, 248	1411	today=27940	selected=28268	picked=27854	uncounted=27754
+m30 A:11761 any	1	line 0 wrong, 248	1713	today=29119	selected=27540	picked=27884	uncounted=27611
+m30 A:11761 any	1	last line wrong, 248	1713	today=27007	selected=27310	picked=27531	uncounted=26486
+m30 A:11761 any	1	right, 271	1411	today=33189	selected=40993	picked=25507	uncounted=26065
+m30 A:11761 any	1	line 0 wrong, 271	1714	today=28096	selected=29680	picked=32752	uncounted=32807
+m30 A:11761 any	1	last line wrong, 271	1714	today=31976	selected=33897	picked=31534	uncounted=30018
+m30 E:5241 any	1	right, 168	1715	today=18317	selected=18103	picked=17148	uncounted=17253
+m30 E:5241 any	1	line 0 wrong, 168	1716	today=17349	selected=17106	picked=16980	uncounted=16809
+m30 E:5241 any	1	last line wrong, 168	1716	today=17047	selected=17039	picked=16593	uncounted=16837
+m30 E:5241 any	1	right, 186	1717	today=17914	selected=17929	picked=17803	uncounted=18144
+m30 E:5241 any	1	line 0 wrong, 186	1718	today=18681	selected=18127	picked=17820	uncounted=18163
+m30 E:5241 any	1	last line wrong, 186	1718	today=17921	selected=17831	picked=17693	uncounted=17697
+m30 E:5241 any	1	right, 187	1719	today=17962	selected=17686
+m30 E:5241 any	1	right, 187	1469	picked=18418	uncounted=19230
+m30 E:5241 any	1	line 0 wrong, 187	1720	today=18567	selected=17946	picked=18703	uncounted=18170
+m30 E:5241 any	1	last line wrong, 187	1720	today=18403	selected=18164	picked=18031	uncounted=18352
+m30 E:5241 any	1	right, 191	1469	today=18961	selected=18840	picked=17944	uncounted=17981
+m30 E:5241 any	1	line 0 wrong, 191	1721	today=19051	selected=18680	picked=18790	uncounted=18674
+m30 E:5241 any	1	last line wrong, 191	1721	today=18732	selected=18772	picked=18817	uncounted=18894
+m30 E:5241 any	1	right, 192	1469	today=19394	selected=19381	picked=19242	uncounted=19514
+m30 E:5241 any	1	line 0 wrong, 192	1722	today=19440	picked=19766	uncounted=19638
+m30 E:5241 any	1	line 0 wrong, 192	1723	selected=19274
+m30 E:5241 any	1	last line wrong, 192	1722	today=18746	picked=18649	uncounted=19313
+m30 E:5241 any	1	last line wrong, 192	1723	selected=18909
+m30 E:5241 any	1	right, 210	1469	today=19118	selected=19309	picked=19212	uncounted=19045
+m30 E:5241 any	1	line 0 wrong, 210	1724	today=20464	selected=19818
+m30 E:5241 any	1	line 0 wrong, 210	1725	picked=20993	uncounted=20864
+m30 E:5241 any	1	last line wrong, 210	1724	today=20054	selected=19983
+m30 E:5241 any	1	last line wrong, 210	1725	picked=19596	uncounted=19101
