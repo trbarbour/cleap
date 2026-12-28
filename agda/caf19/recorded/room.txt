@@ -1,0 +1,33 @@
+## CAF18's estimate for seven study jobs, made before any ran, against the 42 runs since
+longer than it says for	the longest study job	the longest of these and the roots	expected	it says, at the median size	it was
+half of the runs	32	33	21	1,225	1,248
+nine tenths	3	3	4	1,339	1,336
+a study job's setup, median: 259 s then, 260 s since
+
+## All 108 runs, those with six study jobs redealt to seven: seconds
+	jobs	for each file	line at 2,649	slowest, times the line
+study	690	+0.47	1,037	1.50
+agda-roots	216	+0.18	963	1.62
+files	longest job, nine tenths	runs with a job at the limit	its limits	of that, by the roots alone	with eight study jobs: nine tenths	runs with a job at the limit	its limits
+2,649	1,382	0.0%	0.0% to 0.0%	0.0%	1,312	0.0%	0.0% to 0.0%
+2,800	1,477	0.0%	0.0% to 0.0%	0.0%	1,366	0.0%	0.0% to 0.0%
+2,900	1,539	0.0%	0.0% to 1.0%	0.0%	1,413	0.0%	0.0% to 0.0%
+3,000	1,602	1.0%	0.0% to 3.0%	0.0%	1,459	0.0%	0.0% to 0.9%
+3,100	1,664	1.0%	0.0% to 5.0%	0.0%	1,512	0.0%	0.0% to 1.8%
+3,200	1,726	3.0%	0.0% to 12.4%	0.0%	1,567	0.0%	0.0% to 3.0%
+3,300	1,779	8.8%	2.0% to 28.9%	0.0%	1,622	1.2%	0.0% to 4.6%
+3,400	1,841	20.3%	4.9% to 58.1%	0.0%	1,677	1.2%	0.0% to 7.3%
+
+## The 42 runs with seven alone: seconds
+	jobs	for each file	line at 2,649	slowest, times the line
+study	294	+0.37	1,031	1.39
+agda-roots	84	-0.04	940	1.39
+files	longest job, nine tenths	runs with a job at the limit	its limits	of that, by the roots alone	with eight study jobs: nine tenths	runs with a job at the limit	its limits
+2,649	1,356	0.0%	0.0% to 0.0%	0.0%	1,290	0.0%	0.0% to 0.0%
+2,800	1,429	0.0%	0.0% to 0.0%	0.0%	1,307	0.0%	0.0% to 0.0%
+2,900	1,478	0.0%	0.0% to 0.0%	0.0%	1,349	0.0%	0.0% to 0.0%
+3,000	1,526	0.0%	0.0% to 13.4%	0.0%	1,392	0.0%	0.0% to 0.0%
+3,100	1,575	0.0%	0.0% to 55.4%	0.0%	1,435	0.0%	0.0% to 9.3%
+3,200	1,623	0.0%	0.0% to 75.8%	0.0%	1,478	0.0%	0.0% to 28.6%
+3,300	1,672	0.0%	0.0% to 88.4%	0.0%	1,521	0.0%	0.0% to 61.7%
+3,400	1,720	4.7%	0.0% to 95.5%	0.0%	1,564	0.0%	0.0% to 79.6%
