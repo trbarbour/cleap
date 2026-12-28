@@ -73,7 +73,7 @@ def same (query : Name) (ans w : Term) : CommandElabM String := do
   let t := mkIdent `m165
   let s ← get
   let mut all := []
-  for (cmd, stx) in [(`«#logic_neg_confirm», ← `(#logic_neg_confirm $ans by $w as $t)), (`«#m165_selected», ← `(#m165_selected $ans by $w as $t)),
+  for (cmd, stx) in [(`«#m159_before», ← `(#m159_before $ans by $w as $t)), (`«#m165_selected», ← `(#m165_selected $ans by $w as $t)),
       (`«#m159_picked», ← `(#m159_picked $ans by $w as $t)), (`«#m165_uncounted», ← `(#m165_uncounted $ans by $w as $t))] do
     all := all ++ [← left cmd query stx]
     set s

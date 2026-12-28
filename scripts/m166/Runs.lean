@@ -8,7 +8,7 @@ import Cleap.Bridge.M166Guards
 # Step M166: rows made from the guards without their zeros, in the kernel's check and in the whole command
 
 `run.sh` runs this in step M121's package, whose `Measure` reads requests and derivations. `PROTOCOL.md` says what is measured. The queries and the evidence are made as in step M159's `Runs.lean`, from which the first half is copied.
-`M166_FILE` has one request with its derivation a line, and `M166_OUT` gets the records. `M166_MODE` is `all`, `short` (without the parts), `refs` (one guard named by many lines), `always` (without the rule, against today's), `depth` (the smallest recursion depth), or a way: then one whole command for the request `M166_NAME`, or none for `load`, so that the memory of the process can be measured.
+`M166_FILE` has one request with its derivation a line, and `M166_OUT` gets the records. `M166_MODE` is `all`, `short` (without the parts), `refs` (one guard named by many lines), `always` (without the rule, against today's), `public` (step M166A: the public command before and after), `depth` (the smallest recursion depth), or a way: then one whole command for the request `M166_NAME`, or none for `load`, so that the memory of the process can be measured.
 **Where the commands don't say the same, or don't leave the same theorem, the run ends.** Lean's ordinary limits hold for all that is measured.
 -/
 
@@ -17,8 +17,9 @@ open Cleap.Bridge
 open Cleap.Bridge.LeastPoint (Con system)
 open Cleap.Bridge.SumFibre (numIx)
 open Cleap.Bridge.M23Round M121Measure
-open Cleap.Bridge.M159Confirm (Part Check runWith packedCheck pickedCheck)
-open Cleap.Bridge.M166Guards (rowsCheck pickedRows thinRows thinCon)
+open Cleap.Bridge.M159Confirm (Part Check runWith packedCheck pickedCheck plainCheck)
+open Cleap.Bridge.M166Guards (rowsCheck pickedRows)
+open Cleap.Bridge.M166Rows (thinRows thinCon)
 open Cleap.Source (Ty Ctx)
 
 namespace M166Runs
@@ -145,8 +146,10 @@ def put (h : IO.FS.Handle) (x : Asked) (what : String) (run us : Nat) : CommandE
 
 /-! ## The commands -/
 
-def ways : List (String × String × Check) := [("today", "#logic_neg_confirm", M19Confirm.checked), ("picked", "#m159_picked", pickedCheck), ("rows", "#m166_confirm", pickedRows)]
-def rowWays : List (String × String × Check) := [("today", "#logic_neg_confirm", M19Confirm.checked), ("always", "#m166_always", rowsCheck)]
+def ways : List (String × String × Check) := [("today", "#m159_before", plainCheck), ("picked", "#m159_picked", pickedCheck), ("rows", "#m166_confirm", pickedRows)]
+def rowWays : List (String × String × Check) := [("today", "#m159_before", plainCheck), ("always", "#m166_always", rowsCheck)]
+/-- The public command before and after step M166A. -/
+def publicWays : List (String × String × Check) := [("before", "#m159_before", plainCheck), ("now", "#logic_neg_confirm", M19Confirm.checked)]
 def text (cmd ev : String) : String := s!"{cmd} asked.ans by {ev} as t"
 
 abbrev Out := String → String → Nat → Nat → CommandElabM Unit
@@ -212,9 +215,9 @@ def again (x : Asked) (one : Bool) (k : Nat) : Derivation :=
 def refs (put : Out) (x : Asked) (runs : Nat) : CommandElabM Unit := do
   for (which, one) in [("one row", true), ("many rows", false)] do
     for k in [0, 32, 128] do
-      let stx ← parse (text "#logic_neg_confirm" (evidence (again x one k)))
+      let stx ← parse (text "#m159_before" (evidence (again x one k)))
       for run in [0:runs] do
-        for (way, how) in turned [("today", M19Confirm.checked), ("packed", packedCheck), ("made", rowsCheck)] run do put s!"{which}, {k} more" way run (← checkTime how stx).1
+        for (way, how) in turned [("today", plainCheck), ("packed", packedCheck), ("made", rowsCheck)] run do put s!"{which}, {k} more" way run (← checkTime how stx).1
 
 /-! ## Running -/
 
@@ -237,7 +240,7 @@ def unlimited (o : Options) : Options := maxRecDepth.set (maxHeartbeats.set o 0)
 elab "measured" : command => do
   let xs ← (← IO.FS.lines (← env "M166_FILE")).mapM fun s => ofExcept (Asked.read s)
   let mode ← env "M166_MODE"
-  if mode == "all" || mode == "short" || mode == "refs" || mode == "always" || mode == "depth" then
+  if mode == "all" || mode == "short" || mode == "refs" || mode == "always" || mode == "public" || mode == "depth" then
     let runs := (← env "M166_RUNS").toNat!
     let h ← IO.FS.Handle.mk (← env "M166_OUT") .write
     for x in xs do
@@ -254,22 +257,23 @@ elab "measured" : command => do
         set s
         h.flush
         continue
-      if mode == "always" then
-        turns put x "whole" x.D true runs rowWays
-        let stx ← parse (text "#logic_neg_confirm" (evidence x.D))
+      if mode == "always" || mode == "public" then
+        let ways := if mode == "public" then publicWays else rowWays
+        turns put x "whole" x.D true runs ways
+        let stx ← parse (text "#m159_before" (evidence x.D))
         for run in [0:runs] do
-          for (way, _, how) in turned rowWays run do
+          for (way, _, how) in turned ways run do
             let (us, beats) ← checkTime how stx
             put "check" way run us
             put "heartbeats" way run beats
-        turns put x "line 0 wrong" (raised 0 x.D) false 1 rowWays
-        turns put x "last line wrong" (raised (x.D.lines.length - 1) x.D) false 1 rowWays
+        turns put x "line 0 wrong" (raised 0 x.D) false 1 ways
+        turns put x "last line wrong" (raised (x.D.lines.length - 1) x.D) false 1 ways
         set s
         h.flush
         continue
       turns put x "whole" x.D true runs
       if mode == "all" then
-        let stx ← parse (text "#logic_neg_confirm" (evidence x.D))
+        let stx ← parse (text "#m159_before" (evidence x.D))
         for run in [0:runs] do
           for (way, _, how) in turned (ways ++ [("packed", "", packedCheck), ("made", "", rowsCheck)]) run do put "check" way run (← checkTime how stx).1
         withScope (fun s => { s with opts := unlimited s.opts }) do construct put x runs
@@ -281,7 +285,7 @@ elab "measured" : command => do
     let name ← env "M166_NAME"
     for x in xs do if x.name == name then
       withScope (fun s => { s with opts := unlimited s.opts }) do declare x
-      let cmd := ((ways.find? (·.1 == mode)).map (·.2.1)).getD "#logic_neg_confirm"
+      let cmd := ((ways.find? (·.1 == mode)).map (·.2.1)).getD "#m159_before"
       let stx ← parse (text cmd (evidence x.D))
       unless mode == "load" do
         unless (← command cmd stx).1.statement.isSome do throwError "{x.name}: refused"

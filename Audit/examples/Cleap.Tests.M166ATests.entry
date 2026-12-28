@@ -1,0 +1,1 @@
+step M166A: the kernel computes the check on rows without zeros for `#logic_neg_confirm`, and the theorem states `confirm`'s claim

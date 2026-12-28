@@ -26,7 +26,7 @@ open Lean Meta Elab Command
 open Cleap.Bridge
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M23Round M121Measure
-open Cleap.Bridge.M159Confirm (written packs Check runWith packedCheck pickedCheck)
+open Cleap.Bridge.M159Confirm (written packs Check runWith packedCheck pickedCheck plainCheck)
 open Cleap.Bridge.M165Limits (Look ruledCheck counted uncounted)
 open Cleap.Source (Ty Ctx)
 
@@ -153,7 +153,7 @@ def put (h : IO.FS.Handle) (x : Asked) (what : String) (run us : Nat) : CommandE
 
 /-! ## The three commands, and a fourth where the look isn't counted -/
 
-def ways : List (String × String) := [("today", "#logic_neg_confirm"), ("selected", "#m165_selected"), ("picked", "#m159_picked")]
+def ways : List (String × String) := [("today", "#m159_before"), ("selected", "#m165_selected"), ("picked", "#m159_picked")]
 def allWays : List (String × String) := ways ++ [("uncounted", "#m165_uncounted")]
 def text (cmd ev : String) (ans : String := "asked.ans") : String := s!"{cmd} {ans} by {ev} as t"
 
@@ -177,7 +177,7 @@ def turns (put : Out) (what ev : String) (runs : Nat) (opts : Options → Option
 
 /-- The evidence as the commands see it. -/
 def made (ev : String) : CommandElabM Expr := do
-  let stx ← parse (text "#logic_neg_confirm" ev)
+  let stx ← parse (text "#m159_before" ev)
   liftTermElabM do instantiateMVars (← Term.withSynthesize <| Term.elabTermEnsuringType stx[2][1] (mkConst ``M19Cert.Evidence))
 
 /-- The look alone, 20 times: microseconds for one, objects for one, and what it says. -/
@@ -218,7 +218,7 @@ def deep (n : Nat) (o : Options) : Options := maxRecDepth.set o n
 def spent (check : Check) (ev : String) : CommandElabM (Nat × Nat) := do
   let s ← get
   let at_ ← IO.mkRef (0, 0)
-  let stx ← parse (text "#logic_neg_confirm" ev)
+  let stx ← parse (text "#m159_before" ev)
   let probe : Check := fun r w => do
     let start := (← readThe Core.Context).initHeartbeats
     let before := (← IO.getNumHeartbeats) - start
@@ -233,7 +233,7 @@ def spent (check : Check) (ev : String) : CommandElabM (Nat × Nat) := do
 def checkTime (check : Check) (ev : String) : CommandElabM Nat := do
   let s ← get
   let took ← IO.mkRef 0
-  let stx ← parse (text "#logic_neg_confirm" ev)
+  let stx ← parse (text "#m159_before" ev)
   let probe : Check := fun r w => do
     let start ← IO.monoNanosNow
     let v ← check r w
@@ -267,7 +267,7 @@ def accepts (cmd ev : String) (opts : Options → Options) : CommandElabM Bool :
 def needs (put : Out) (x : Asked) (near : Bool) : CommandElabM Unit := do
   let ev := evidence x.D
   let mut limits := []
-  for (way, how) in [("today", M19Confirm.checked), ("selected", ruledCheck counted false), ("picked", pickedCheck), ("uncounted", ruledCheck uncounted true)] do
+  for (way, how) in [("today", plainCheck), ("selected", ruledCheck counted false), ("picked", pickedCheck), ("uncounted", ruledCheck uncounted true)] do
     let (before, after) ← spent how ev
     put "spent" way 0 s!"{before}\t{after}"
     let cmd := ((allWays.find? (·.1 == way)).map (·.2)).getD ""
@@ -330,9 +330,9 @@ elab "measured" : command => do
     else if mode == "wrong-last" then turns put "last line wrong" (evidence (raised (x.D.lines.length - 1) x.D)) (← env "M165_RUNS").toNat!
     else if mode == "check-first" then
       for run in [0:(← env "M165_RUNS").toNat!] do
-        for (way, how) in turned [("today", M19Confirm.checked), ("picked", pickedCheck)] run do put "check, line 0 wrong" way run s!"{← checkTime how (evidence (raised 0 x.D))}"
+        for (way, how) in turned [("today", plainCheck), ("picked", pickedCheck)] run do put "check, line 0 wrong" way run s!"{← checkTime how (evidence (raised 0 x.D))}"
     else if mode == "spent" then
-      for (way, how) in [("today", M19Confirm.checked), ("picked", pickedCheck)] do
+      for (way, how) in [("today", plainCheck), ("picked", pickedCheck)] do
         try
           let (before, after) ← withScope (fun s => { s with opts := deep 100000 (beats 0 s.opts) }) do spent how (evidence x.D)
           put "spent" way 0 s!"{before}\t{after}"

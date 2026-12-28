@@ -13,7 +13,7 @@ namespace Cleap.Bridge.M165Limits
 
 open Lean Meta Elab
 open Cleap.Bridge.GraphGen (atomically)
-open Cleap.Bridge.M159Confirm (Check packedCheck runWith packs)
+open Cleap.Bridge.M159Confirm (Check packedCheck plainCheck runWith packs)
 
 /-- A look at the evidence before it is checked. -/
 abbrev Look := Expr → BaseIO Bool
@@ -31,7 +31,7 @@ abbrev Look := Expr → BaseIO Bool
 /-- Looks at the evidence. Then packs where the look says so and `pack` allows it. The result of the look decides nothing else, and it can't make the theorem another one. -/
 def ruledCheck (look : Look) (pack : Bool) : Check := fun r w => do
   let packed ← look w
-  if packed && pack then packedCheck r w else M19Confirm.checked r w
+  if packed && pack then packedCheck r w else plainCheck r w
 
 def selectedCmd : Name := .mkSimple "#m165_selected"
 

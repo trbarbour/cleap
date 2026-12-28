@@ -239,9 +239,9 @@ info: boxes.kept139 : AbsentBy boxes.negTable (boxes.input 5 5001).env boxes.neg
 -/
 #guard_msgs in
 #check @boxes.kept139
-/- The same statement and the same proof, but for the name of the lemma. The lemma is shared: the command found it. -/
+/- The same statement. The proof was the same too until step M166A, and the lemma shared. Since then the command's lemma is about the check on rows without zeros, and this study keeps the check that it was made with. -/
 /--
-info: type true, proof true
+info: type true, proof false
 -/
 #guard_msgs in
 run_cmd do

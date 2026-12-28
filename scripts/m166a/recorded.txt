@@ -1,0 +1,69 @@
+## Bakeries and exams from 45 lines
+
+Sums of the medians in ms
+
+| Timed | Requests | Before | Now | Now / before | Ratios of the medians | Largest loss |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| whole | 5 | 25,824 | 19,636 | 0.760 | 0.74 to 0.78 | -394 ms (bakery-45) |
+| check | 5 | 14,329 | 8,057 | 0.562 | 0.44 to 0.66 | -427 ms (bakery-45) |
+| line 0 wrong | 5 | 11,817 | 11,300 | 0.956 | 0.80 to 1.07 | 99 ms (exams-9) |
+| last line wrong | 5 | 38,763 | 33,521 | 0.865 | 0.70 to 0.96 | -206 ms (exams-7) |
+
+## Shorter bakeries and exams
+
+Sums of the medians in ms
+
+| Timed | Requests | Before | Now | Now / before | Ratios of the medians | Largest loss |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| whole | 2 | 1,072 | 829 | 0.773 | 0.72 to 0.83 | -85 ms (exams-5) |
+| check | 2 | 722 | 492 | 0.682 | 0.60 to 0.77 | -81 ms (exams-5) |
+| line 0 wrong | 2 | 472 | 472 | 1.001 | 0.95 to 1.06 | 12 ms (exams-5) |
+| last line wrong | 2 | 2,105 | 1,506 | 0.715 | 0.58 to 0.92 | -65 ms (exams-5) |
+
+## Dense evidence
+
+Sums of the medians in ms
+
+| Timed | Requests | Before | Now | Now / before | Ratios of the medians | Largest loss |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| whole | 62 | 62,026 | 48,840 | 0.787 | 0.56 to 1.24 | 73 ms (dense-8-50) |
+| check | 62 | 46,503 | 33,929 | 0.730 | 0.52 to 1.27 | 72 ms (dense-12-100) |
+| line 0 wrong | 62 | 29,863 | 29,037 | 0.972 | 0.55 to 1.31 | 262 ms (dense-64-25) |
+| last line wrong | 62 | 99,726 | 85,964 | 0.862 | 0.55 to 1.30 | 391 ms (dense-64-50) |
+
+## Short evidence
+
+Sums of the medians in ms
+
+| Timed | Requests | Before | Now | Now / before | Ratios of the medians | Largest loss |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| whole | 623 | 26,245 | 25,220 | 0.961 | 0.68 to 1.56 | 17 ms (m23 A:8103 any) |
+| check | 623 | 16,602 | 15,493 | 0.933 | 0.52 to 1.38 | 12 ms (m23 E:5947 any) |
+| line 0 wrong | 623 | 33,468 | 33,260 | 0.994 | 0.64 to 1.79 | 36 ms (m23 E:3977 any) |
+| last line wrong | 623 | 44,834 | 43,955 | 0.980 | 0.66 to 1.54 | 37 ms (m23 E:5417 any) |
+
+## Requests that need more heartbeats until the check ends
+
+The first run of a request makes more objects and isn't counted. 1,000 objects are one unit of `maxHeartbeats`.
+
+- dense-8-50: 31.1 units more, 1.28%
+- dense-8-100: 77.5 units more, 2.93%
+- dense-6-35: 13.2 units more, 0.65%
+- dense-6-70: 50.1 units more, 2.32%
+- dense-6-100: 82.7 units more, 3.66%
+- dense-12-100: 8.8 units more, 0.25%
+- dense-10-90: 52.6 units more, 1.76%
+- m23 A:10830 any: 2.0 units more, 0.72%
+
+## Medians more than 100 ms slower
+
+- dense-16-100, last line wrong (1 runs): 158 ms on 857 ms
+- dense-64-25, line 0 wrong (1 runs): 262 ms on 994 ms
+- dense-64-50, last line wrong (1 runs): 391 ms on 4,020 ms
+- fill-64-31, last line wrong (1 runs): 151 ms on 2,383 ms
+- dense-12-70, last line wrong (1 runs): 127 ms on 567 ms
+- dense-12-100, last line wrong (1 runs): 180 ms on 605 ms
+- dense-48-35, line 0 wrong (1 runs): 108 ms on 581 ms
+- dense-40-90, last line wrong (1 runs): 264 ms on 3,267 ms
+- dense-72-15, line 0 wrong (1 runs): 120 ms on 826 ms
+- dense-72-15, last line wrong (1 runs): 163 ms on 2,730 ms
