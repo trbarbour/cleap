@@ -8,7 +8,7 @@
   it has one that step M151 doesn't look for, because it searches among the named rows only.
 - **Keep it rather than find it again.** If someone always asks, finding it again takes 1.47 times as long as step M151's `shared`, keeping it 1.02 times. At 10% it is 1.02 and 1.01.
 - **The names are enough, in principle.** The search on the named rows alone shows the contradiction again, with the same limit and order (`named_show`). So nothing else has to be stored for a later derivation.
-- **By the letter of the protocol neither way is recommended.** `kept` is up to 5% slower than `shared` in single sets, and doesn't know 153 contradictions that `shared` knows. The other way round there are 844.
+- **By the letter of the protocol neither way is recommended.** `kept` is up to 5% slower than `shared` in single sets, and doesn't know 121 contradictions that `shared` knows. The other way round there are 784.
 - **Guards that only get stronger, never asked:** to wait with the names saves at most 4.4%, and costs 4 to 9% where rows are changed. The names should be worked out at once here too.
 
 No rule, table, command or default is changed. No command keeps anything through edits today.
@@ -93,16 +93,16 @@ The same three kinds, 219,065 moments:
 | always: without a derivation | 490 | 257 | 373 | **0** | **0** |
 
 - The 373 are step M151's 343 and 30 in the new set. **For 342 of the 343 `kept` has a derivation, and `rebuilt` for 340.** In the others they no longer know that there is no solution.
-- **In `recast` 2,419 of 30,192 have none with `shared`**, 8%. That is how often it happens if rows are rewritten a lot.
+- **In `recast` 2,423 of 29,514 have none with `shared`**, 8%. That is how often it happens if rows are rewritten a lot.
 - **Support:** 2.2 rows on average, at most 6, for all ways.
 - **Lines of a derivation**, always asked, `edit`: 2.22 for `shared`, 2.31 for `kept`, 2.71 for `rebuilt`. The most are 14, in `recast`. The lines that derive the old rows are written for each request and never kept, so they don't pile up.
-- **Largest number:** 37 bits in step M151's kinds and the new set for all ways that keep something, 89 in `recast`, where the rows are multiplied. A new search needs up to 149 bits there.
+- **Largest number:** 37 or 38 bits in step M151's kinds and the new set for all ways that keep something, 89 in `recast`, where the rows are multiplied. A new search needs up to 149 bits there.
 
 ### What one way knows and another doesn't
 
-- `kept` knows 844 contradictions that `shared` doesn't, over all kinds and rates, and `shared` 153 that `kept` doesn't. The 153 are 48 places where the two part: 44 of them in `recast`, 3 in `edit` and 1 in `seeds`.
+- `kept` knows 784 contradictions that `shared` doesn't, over all kinds and rates, and `shared` 121 that `kept` doesn't. The 121 are 39 places where the two part: 35 of them in `recast`, 3 in `edit` and 1 in `seeds`.
 - The two have evidence about other rows, or about other versions of the same rows. A weaker row can take one and leave the other. Neither is always better, and a derivation from the start (`how`) knows still others. I had expected `kept` never to know less.
-- `kept` knows less than the names alone in 17 moments, all in `recast`, and `regain` in 1. In step M151's streams this doesn't happen.
+- `kept` knows less than the names alone in 19 moments, all in `recast`, and `regain` in 4. In step M151's streams this doesn't happen.
 
 ### Memory
 
@@ -134,10 +134,10 @@ Also where rows are only added and nobody ever asks, which is the best case for 
 | Against `fresh`, all kinds and rates | largest loss in a stream | largest gain |
 | --- | ---: | ---: |
 | `shared` | 0.12 ms | 2.7 ms |
-| `kept` | 0.25 ms | 2.7 ms |
-| `rebuilt` | 0.32 ms | 2.6 ms |
+| `kept` | 0.24 ms | 2.7 ms |
+| `rebuilt` | 0.57 ms | 2.6 ms |
 
-The largest loss of `kept` against `shared` in one stream is 0.57 ms, and the largest gain 0.29 ms. No loss is near 100 ms.
+The largest loss of `kept` against `shared` in one stream is 0.55 ms, and the largest gain 0.29 ms. No loss is near 100 ms.
 
 ## 4. The rules fixed before
 
@@ -154,11 +154,11 @@ The largest loss of `kept` against `shared` in one stream is 0.57 ms, and the la
 | R5, the 95th percentile at most 1.10 | met by `both`, `regain`, `shared`, `late` and `kept` (1.06). **Not met** by `names` (1.12), `how` (1.18), `rebuilt` (1.13) | the same, `kept` 1.06, `names` 1.13, `rebuilt` 1.14 |
 | R6, at most 10 KB | met, 7.4 for `late`, 1.7 for the others | met |
 | R7, no more requests without a derivation than `names` | met | met |
-| **N1**, never less than `names` or `how` | **not met** by `regain` (1 and 1,757 moments), `kept` (17 and 1,597), `rebuilt` (0 and 3,129) | the same |
+| **N1**, never less than `names` or `how` | **not met** by `regain` (4 and 1,328 moments), `kept` (19 and 1,227), `rebuilt` (0 and 2,457) | the same |
 | N2, at most 1.02 of `both` | `regain` met, 1.012. **`kept` not met** in 1 at 10%, 1.023. **`rebuilt` not met** at 10% and 100% | `regain` met. `kept` not met in 1 at 100%, 1.021. `rebuilt` the same |
 | N3, `shared` at most 1.00 of `regain` at 100%, and knows no less | met, 0.99 | met, 0.98 |
 | K1, always a derivation, for `kept` and `rebuilt` | met | met |
-| **K2**, `kept` never knows less than `shared` | **not met**, 153 moments | the same |
+| **K2**, `kept` never knows less than `shared` | **not met**, 121 moments | the same |
 | **K3**, at most 1.02 of `shared` | `kept` met at 0%, **not met** at 10% (5 sets, 1.027) and 100% (12, 1.046). `rebuilt` met at 0%, not at 10% (11, 1.043) and 100% (27, 1.60) | `kept` 5 sets, 1.023, and 12, 1.050. `rebuilt` 12 and 27 |
 | **K4**, `kept` against `rebuilt` | at 100% met, 0.81. **At 10% not met** in 1, 1.023 | met, 0.81. Not met in 2, 1.023 |
 | K5, memory at most 1.10 of `shared` | **not met** in 1 of 36 for each: `kept` 1.12, `rebuilt` 1.10 | met, 1.01 |
@@ -183,6 +183,9 @@ The largest loss of `kept` against `shared` in one stream is 0.57 ms, and the la
 **Commands:** `lake build Cleap.Tests.M160Tests`; `scripts/m160/run.sh DIR` (16 minutes after `lake build`); `scripts/m160/evidence.py scripts/m160/recorded` reads the recorded run again. That folder has the time and the objects of every stream, what
 happened at every moment, and in `summary.txt` the rules of the second run. `PROTOCOL.md` was committed before the first run. Afterwards one thing was changed in `evidence.py`: the moments of `shared` where a new run finds something are counted in two
 parts, 210 and 32. They had been one number, 242, under the title of the first.
+
+**After the review** the kind `recast` was made and measured again, twice. In 734 of its 47,796 edits a row that should say more could no longer hold, and was made weaker instead. Now such a row gets the factor alone, and `cases.py` asserts
+that the new row says at least as much. All other streams are the same, byte for byte, and their records are those of the two runs. The numbers here are the new ones. No rule changed its result.
 
 - The requests and edits are generated.
 - **First unmet obligation:** no way is proved to know the most. Which edits take one kind of evidence and leave the other is only counted.

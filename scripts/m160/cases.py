@@ -42,8 +42,9 @@ def coarse(able: Any) -> list[Request]:
     return out
 
 
-def recast(request: Request, show: Any, able: Any, pick: random.Random) -> str:
-    """16 edits. Three of four times a row is written with a factor and larger coefficients, so that it says at least as much with other numbers. The fourth time it gets weaker."""
+def recast(request: Request, show: Any, never: Any, pick: random.Random) -> str:
+    """16 edits. Three of four times a row is written with a factor and larger coefficients, so that it says at least as much with other numbers. If it couldn't hold then, it gets the factor alone. The fourth time it gets
+    weaker."""
     name, n, rows = request
     rows = list(rows)
     fields = [name, str(n), ";".join(map(show, rows))]
@@ -54,7 +55,9 @@ def recast(request: Request, show: Any, able: Any, pick: random.Random) -> str:
             kind, new = "weaker", (cs, k - pick.randint(1, 2))
         else:
             f = pick.randint(1, 2) if max(map(abs, cs)) < 50 else 1
-            kind, new = "recast", able((tuple(f * c + pick.choice((0, 0, 1)) for c in cs), f * k + pick.randint(0, 1)))
+            more: Row = (tuple(f * c + pick.choice((0, 0, 1)) for c in cs), f * k + pick.randint(0, 1))
+            kind, new = "recast", (tuple(f * c for c in cs), f * k) if never(more) else more
+            assert new[1] >= f * k and all(d >= f * c for c, d in zip(cs, new[0], strict=True)), "the new row says at least as much"
         rows[at] = new
         fields.append(f"{kind}@put@{at}@{show(new)}")
     return "\t".join(fields) + "\n"
@@ -84,7 +87,7 @@ def main() -> None:
         for i, r in enumerate(rs):
             other = next((q for q in [*rs[i + 1:], *rs[:i]] if q[1] == r[1]), r)[2]
             kinds["adds"].append(m125.stream(r, other, ["add"] * EDITS, pick))
-            kinds["recast"].append(recast(r, m125.show, m142.able, pick))
+            kinds["recast"].append(recast(r, m125.show, m125.never, pick))
             if name == "coarse":
                 kinds["turns"].append(m142.turns(r, pick))
                 kinds["seeds"].append(m142.seeds(r, pick))

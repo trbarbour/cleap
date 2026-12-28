@@ -61,3 +61,8 @@ For `turns`, `seeds` and `edit` with 200 rows, on the sums of each of the nine s
 
 **`kept` is recommended as the next baseline** if K1, K2, K3 and K5 hold and it misses none of R4 to R7 that `shared` meets. If K4 fails, `rebuilt` is recommended in its place under the same conditions without K2, since it keeps less.
 No command keeps anything through edits, and whether one should isn't decided here.
+
+## Changed afterwards
+
+- After the first two runs: in `evidence.py`, the moments of `shared` where a new run finds something are counted in two parts.
+- After the review: in `recast`, a row that couldn't hold gets the factor alone. Before, it became weaker in 734 of 47,796 edits, against the plan above. That kind was measured again, twice. No rule was changed.

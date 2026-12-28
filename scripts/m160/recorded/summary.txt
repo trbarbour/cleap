@@ -192,36 +192,36 @@
     rebuilt: knows 29748, runs 39935, support 2.19 rows, at most 6; proves 29748, has none 0, lines 2.29, at most 8, bits at most 37
 
 == recast, at most 200 rows, all sets
-  0%: moments 67711, asked 0, no solution known by any 29919
-    fresh: knows 24473, runs 67711, support 0.00 rows, at most 0
-    names: knows 29209, runs 42124, support 2.14 rows, at most 6
-    how: knows 27863, runs 43842, support 2.13 rows, at most 6
-    both: knows 29209, runs 42124, support 2.14 rows, at most 6
-    regain: knows 29209, runs 42124, support 2.14 rows, at most 6
-    shared: knows 29209, runs 42124, support 2.14 rows, at most 6
-    late: knows 29209, runs 42124, support 1.07 rows, at most 4
-    kept: knows 29209, runs 42124, support 2.14 rows, at most 6
-    rebuilt: knows 29209, runs 42124, support 2.14 rows, at most 6
-  10%: moments 67711, asked 6769, no solution known by any 30288
-    fresh: knows 24473, runs 67711, support 0.00 rows, at most 0; proves 2461, has none 17, lines 2.63, at most 8, bits at most 56
-    names: knows 29209, runs 42124, support 2.14 rows, at most 6; proves 2558, has none 390, lines 3.01, at most 8, bits at most 34
-    how: knows 27863, runs 43841, support 2.13 rows, at most 6; proves 2797, has none 22, lines 2.49, at most 8, bits at most 52
-    both: knows 29346, runs 41593, support 2.15 rows, at most 6; proves 2616, has none 343, lines 2.90, at most 8, bits at most 34
-    regain: knows 29506, runs 41344, support 2.15 rows, at most 6; proves 2620, has none 354, lines 2.91, at most 8, bits at most 34
-    shared: knows 29506, runs 41344, support 2.15 rows, at most 6; proves 2620, has none 354, lines 2.91, at most 8, bits at most 34
-    late: knows 29561, runs 41289, support 1.55 rows, at most 6; proves 2651, has none 324, lines 2.76, at most 8, bits at most 38
-    kept: knows 29934, runs 40879, support 2.15 rows, at most 6; proves 3005, has none 0, lines 3.99, at most 12, bits at most 55
-    rebuilt: knows 29209, runs 42124, support 2.14 rows, at most 6; proves 2948, has none 0, lines 4.01, at most 12, bits at most 55
-  100%: moments 67711, asked 67711, no solution known by any 30515
-    fresh: knows 24473, runs 67711, support 0.00 rows, at most 0; proves 24345, has none 128, lines 2.64, at most 9, bits at most 149
-    names: knows 29209, runs 42124, support 2.14 rows, at most 6; proves 25269, has none 3940, lines 3.01, at most 11, bits at most 89
-    how: knows 27846, runs 43858, support 2.13 rows, at most 6; proves 27692, has none 154, lines 2.50, at most 9, bits at most 149
-    both: knows 29767, runs 40808, support 2.15 rows, at most 6; proves 27679, has none 2088, lines 2.60, at most 11, bits at most 89
-    regain: knows 30192, runs 40204, support 2.16 rows, at most 6; proves 27773, has none 2419, lines 2.62, at most 11, bits at most 89
-    shared: knows 30192, runs 40204, support 2.16 rows, at most 6; proves 27773, has none 2419, lines 2.62, at most 11, bits at most 89
-    late: knows 30192, runs 40204, support 2.16 rows, at most 6; proves 27773, has none 2419, lines 2.62, at most 11, bits at most 89
-    kept: knows 30387, runs 40097, support 2.16 rows, at most 6; proves 30387, has none 0, lines 3.53, at most 14, bits at most 89
-    rebuilt: knows 29209, runs 42124, support 2.14 rows, at most 6; proves 29209, has none 0, lines 4.00, at most 14, bits at most 89
+  0%: moments 67711, asked 0, no solution known by any 29286
+    fresh: knows 24331, runs 67711, support 0.00 rows, at most 0
+    names: knows 28800, runs 42231, support 2.16 rows, at most 6
+    how: knows 27133, runs 44399, support 2.14 rows, at most 6
+    both: knows 28800, runs 42231, support 2.16 rows, at most 6
+    regain: knows 28800, runs 42231, support 2.16 rows, at most 6
+    shared: knows 28800, runs 42231, support 2.16 rows, at most 6
+    late: knows 28800, runs 42231, support 1.06 rows, at most 4
+    kept: knows 28800, runs 42231, support 2.16 rows, at most 6
+    rebuilt: knows 28800, runs 42231, support 2.16 rows, at most 6
+  10%: moments 67711, asked 6769, no solution known by any 29632
+    fresh: knows 24331, runs 67711, support 0.00 rows, at most 0; proves 2422, has none 17, lines 2.56, at most 8, bits at most 56
+    names: knows 28800, runs 42231, support 2.16 rows, at most 6; proves 2562, has none 333, lines 2.94, at most 9, bits at most 34
+    how: knows 27133, runs 44398, support 2.14 rows, at most 6; proves 2718, has none 23, lines 2.46, at most 8, bits at most 52
+    both: knows 28920, runs 41757, support 2.16 rows, at most 6; proves 2608, has none 301, lines 2.84, at most 9, bits at most 34
+    regain: knows 29058, runs 41518, support 2.16 rows, at most 6; proves 2612, has none 308, lines 2.85, at most 9, bits at most 34
+    shared: knows 29058, runs 41518, support 2.16 rows, at most 6; proves 2612, has none 308, lines 2.85, at most 9, bits at most 34
+    late: knows 29092, runs 41484, support 1.57 rows, at most 6; proves 2637, has none 284, lines 2.71, at most 9, bits at most 37
+    kept: knows 29431, runs 41115, support 2.17 rows, at most 6; proves 2945, has none 0, lines 3.94, at most 13, bits at most 55
+    rebuilt: knows 28800, runs 42231, support 2.16 rows, at most 6; proves 2895, has none 0, lines 3.94, at most 13, bits at most 55
+  100%: moments 67711, asked 67711, no solution known by any 29839
+    fresh: knows 24331, runs 67711, support 0.00 rows, at most 0; proves 24204, has none 127, lines 2.57, at most 9, bits at most 149
+    names: knows 28800, runs 42231, support 2.16 rows, at most 6; proves 25385, has none 3415, lines 2.94, at most 11, bits at most 89
+    how: knows 27116, runs 44415, support 2.14 rows, at most 6; proves 26950, has none 166, lines 2.46, at most 9, bits at most 149
+    both: knows 29123, runs 41249, support 2.16 rows, at most 6; proves 26996, has none 2127, lines 2.56, at most 11, bits at most 89
+    regain: knows 29514, runs 40674, support 2.17 rows, at most 6; proves 27091, has none 2423, lines 2.57, at most 11, bits at most 89
+    shared: knows 29514, runs 40674, support 2.17 rows, at most 6; proves 27091, has none 2423, lines 2.57, at most 11, bits at most 89
+    late: knows 29514, runs 40674, support 2.17 rows, at most 6; proves 27091, has none 2423, lines 2.57, at most 11, bits at most 89
+    kept: knows 29736, runs 40541, support 2.17 rows, at most 6; proves 29736, has none 0, lines 3.48, at most 14, bits at most 89
+    rebuilt: knows 28800, runs 42231, support 2.16 rows, at most 6; proves 28800, has none 0, lines 3.91, at most 14, bits at most 89
 
 == turns, at most 20 rows, all sets
   0%: moments 83643, asked 0, no solution known by any 24958
@@ -289,8 +289,8 @@
 
 == where `shared` knows that there is no solution and has no derivation
   step M151's: turns, seeds, edit, its sets, 100%, 100: 343. A new run shows it beside a condition on remainders: 210. A new run has another derivation: 32. A new run shows nothing: 101. kept has one: 342, rebuilt has one: 340
-  everything, 10% and 100%, 10: 434. A new run shows it beside a condition on remainders: 50. A new run has another derivation: 87. A new run shows nothing: 297. kept has one: 433, rebuilt has one: 432
-  everything, 10% and 100%, 100: 3109. A new run shows it beside a condition on remainders: 454. A new run has another derivation: 619. A new run shows nothing: 2036. kept has one: 3090, rebuilt has one: 3002
+  everything, 10% and 100%, 10: 388. A new run shows it beside a condition on remainders: 51. A new run has another derivation: 70. A new run shows nothing: 267. kept has one: 387, rebuilt has one: 387
+  everything, 10% and 100%, 100: 3113. A new run shows it beside a condition on remainders: 461. A new run has another derivation: 575. A new run shows nothing: 2077. kept has one: 3093, rebuilt has one: 3017
 
 == time and small objects against fresh, and against shared: fresh, unit, sparse, difference, mixed, later, held, drawn, coarse
   turns, 200, 0%: fresh ms 31.4 35.4 49.0 68.2 53.0 63.0 84.6 57.9 42.3; all together names 0.704, how 0.811, both 0.700, regain 0.702, shared 0.696, late 0.703, kept 0.703, rebuilt 0.697
@@ -527,45 +527,45 @@
     rebuilt against shared: time 1.69 1.85 1.84 2.01 1.63 1.69 1.68 1.65 1.53; objects 1.59 1.77 1.73 1.88 1.53 1.56 1.53 1.52 1.42
     rebuilt against kept: time 1.71 1.77 1.77 1.91 1.63 1.68 1.77 1.68 1.57; objects 1.69 1.79 1.76 1.92 1.61 1.62 1.67 1.61 1.51
     late against shared: time 1.01 1.02 1.01 1.03 1.01 1.01 1.01 1.01 1.01; objects 1.01 1.02 1.02 1.02 1.01 1.01 1.01 1.01 1.01
-  recast, 200, 0%: fresh ms 26.2 32.5 49.6 82.7 42.6 56.3 65.7 51.5 38.9; all together names 0.562, how 0.740, both 0.561, regain 0.560, shared 0.555, late 0.578, kept 0.561, rebuilt 0.555
-    names: time 0.72 0.58 0.52 0.40 0.67 0.58 0.57 0.58 0.66; objects 0.72 0.59 0.51 0.39 0.66 0.57 0.58 0.59 0.68
-    how: time 0.92 0.86 0.76 0.64 0.81 0.72 0.69 0.71 0.78; objects 0.93 0.87 0.74 0.64 0.81 0.71 0.68 0.71 0.79
-    both: time 0.71 0.58 0.52 0.40 0.67 0.58 0.57 0.58 0.66; objects 0.72 0.59 0.51 0.39 0.66 0.57 0.58 0.59 0.68
-    regain: time 0.72 0.58 0.52 0.39 0.67 0.58 0.57 0.58 0.66; objects 0.72 0.58 0.51 0.39 0.66 0.57 0.57 0.59 0.68
-    shared: time 0.71 0.57 0.52 0.39 0.66 0.57 0.57 0.57 0.65; objects 0.72 0.58 0.51 0.39 0.66 0.57 0.57 0.59 0.68
-    late: time 0.73 0.60 0.54 0.42 0.68 0.60 0.58 0.60 0.67; objects 0.73 0.59 0.52 0.39 0.67 0.58 0.58 0.59 0.68
-    kept: time 0.72 0.58 0.52 0.39 0.67 0.58 0.57 0.58 0.66; objects 0.72 0.59 0.51 0.39 0.66 0.57 0.58 0.59 0.68
-    rebuilt: time 0.71 0.57 0.52 0.39 0.66 0.57 0.57 0.57 0.65; objects 0.72 0.59 0.51 0.39 0.66 0.57 0.58 0.59 0.68
-    kept against shared: time 1.01 1.02 1.01 1.01 1.01 1.01 1.01 1.01 1.01; objects 1.00 1.00 1.00 1.01 1.00 1.00 1.00 1.00 1.00
-    rebuilt against shared: time 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; objects 1.00 1.00 1.00 1.01 1.00 1.00 1.00 1.00 1.00
-    rebuilt against kept: time 0.99 0.98 0.99 0.99 0.99 0.99 0.99 0.99 0.99; objects 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
-    late against shared: time 1.03 1.05 1.04 1.07 1.03 1.04 1.03 1.05 1.03; objects 1.01 1.01 1.01 1.02 1.01 1.01 1.01 1.01 1.01
-  recast, 200, 10%: fresh ms 27.9 35.6 54.4 93.3 45.4 61.2 71.2 55.7 41.4; all together names 0.598, how 0.683, both 0.599, regain 0.598, shared 0.590, late 0.614, kept 0.593, rebuilt 0.605
-    names: time 0.75 0.62 0.56 0.45 0.70 0.61 0.61 0.61 0.68; objects 0.74 0.62 0.54 0.43 0.68 0.60 0.60 0.62 0.69
-    how: time 0.87 0.78 0.69 0.58 0.77 0.66 0.64 0.67 0.73; objects 0.88 0.80 0.69 0.58 0.77 0.67 0.65 0.68 0.76
-    both: time 0.76 0.63 0.57 0.45 0.70 0.61 0.60 0.61 0.68; objects 0.76 0.64 0.56 0.44 0.69 0.60 0.60 0.62 0.70
-    regain: time 0.76 0.63 0.57 0.45 0.70 0.61 0.60 0.61 0.68; objects 0.76 0.64 0.55 0.44 0.69 0.60 0.60 0.62 0.69
-    shared: time 0.75 0.62 0.56 0.44 0.70 0.60 0.60 0.60 0.67; objects 0.76 0.63 0.55 0.43 0.69 0.60 0.60 0.61 0.69
-    late: time 0.77 0.65 0.59 0.47 0.72 0.63 0.61 0.63 0.69; objects 0.77 0.66 0.57 0.46 0.70 0.61 0.60 0.63 0.70
-    kept: time 0.76 0.63 0.56 0.44 0.70 0.61 0.60 0.61 0.68; objects 0.75 0.61 0.53 0.41 0.67 0.58 0.59 0.60 0.68
-    rebuilt: time 0.77 0.63 0.57 0.45 0.70 0.62 0.62 0.62 0.70; objects 0.76 0.62 0.54 0.43 0.69 0.61 0.61 0.62 0.70
-    kept against shared: time 1.01 1.01 1.00 0.99 1.00 1.01 1.01 1.01 1.01; objects 0.99 0.96 0.96 0.94 0.97 0.97 0.98 0.98 0.98
-    rebuilt against shared: time 1.02 1.01 1.01 1.02 1.01 1.04 1.04 1.03 1.03; objects 1.00 0.98 0.99 0.99 0.99 1.01 1.02 1.01 1.01
-    rebuilt against kept: time 1.01 1.01 1.01 1.03 1.01 1.03 1.03 1.03 1.02; objects 1.01 1.02 1.03 1.05 1.02 1.04 1.04 1.03 1.03
-    late against shared: time 1.03 1.05 1.05 1.07 1.03 1.04 1.02 1.04 1.02; objects 1.02 1.05 1.03 1.05 1.02 1.03 1.01 1.02 1.01
-  recast, 200, 100%: fresh ms 44.1 63.3 97.0 191.3 74.1 107.2 122.2 96.1 65.8; all together names 0.735, how 0.485, both 0.492, regain 0.493, shared 0.481, late 0.488, kept 0.511, rebuilt 0.792
-    names: time 0.86 0.79 0.72 0.63 0.80 0.75 0.76 0.75 0.77; objects 0.85 0.76 0.69 0.59 0.77 0.73 0.74 0.75 0.77
-    how: time 0.66 0.54 0.48 0.37 0.57 0.48 0.48 0.49 0.56; objects 0.67 0.54 0.47 0.36 0.57 0.48 0.49 0.51 0.58
-    both: time 0.68 0.55 0.49 0.37 0.57 0.49 0.49 0.50 0.57; objects 0.68 0.55 0.48 0.36 0.57 0.49 0.50 0.51 0.58
-    regain: time 0.68 0.56 0.49 0.37 0.58 0.49 0.49 0.50 0.57; objects 0.68 0.55 0.48 0.36 0.57 0.49 0.50 0.51 0.58
-    shared: time 0.67 0.54 0.48 0.36 0.57 0.48 0.48 0.49 0.56; objects 0.67 0.54 0.47 0.35 0.56 0.48 0.49 0.51 0.58
-    late: time 0.68 0.55 0.48 0.36 0.57 0.49 0.48 0.49 0.57; objects 0.68 0.55 0.48 0.36 0.57 0.49 0.50 0.51 0.58
-    kept: time 0.70 0.59 0.50 0.39 0.61 0.52 0.49 0.52 0.59; objects 0.65 0.54 0.45 0.34 0.55 0.47 0.45 0.49 0.56
-    rebuilt: time 1.00 0.87 0.75 0.64 0.86 0.82 0.81 0.83 0.87; objects 0.93 0.79 0.68 0.57 0.79 0.75 0.75 0.77 0.82
-    kept against shared: time 1.04 1.09 1.06 1.09 1.07 1.07 1.02 1.06 1.06; objects 0.96 0.99 0.97 0.97 0.98 0.98 0.93 0.96 0.98
-    rebuilt against shared: time 1.49 1.59 1.58 1.79 1.52 1.70 1.70 1.69 1.56; objects 1.38 1.46 1.46 1.64 1.41 1.55 1.54 1.53 1.42
-    rebuilt against kept: time 1.43 1.46 1.49 1.64 1.43 1.58 1.67 1.60 1.47; objects 1.44 1.48 1.50 1.68 1.44 1.58 1.66 1.59 1.46
-    late against shared: time 1.01 1.01 1.02 1.02 1.01 1.01 1.01 1.01 1.01; objects 1.01 1.02 1.02 1.02 1.01 1.01 1.02 1.01 1.01
+  recast, 200, 0%: fresh ms 26.2 31.8 49.3 81.8 42.3 56.6 65.5 52.0 38.4; all together names 0.558, how 0.734, both 0.556, regain 0.557, shared 0.551, late 0.573, kept 0.556, rebuilt 0.551
+    names: time 0.71 0.58 0.51 0.39 0.66 0.58 0.57 0.57 0.66; objects 0.72 0.58 0.49 0.38 0.66 0.58 0.58 0.59 0.68
+    how: time 0.91 0.86 0.73 0.64 0.81 0.71 0.69 0.71 0.78; objects 0.92 0.87 0.72 0.63 0.80 0.71 0.68 0.71 0.79
+    both: time 0.71 0.57 0.51 0.39 0.66 0.58 0.57 0.57 0.66; objects 0.72 0.58 0.49 0.38 0.66 0.58 0.58 0.59 0.68
+    regain: time 0.72 0.57 0.50 0.39 0.66 0.58 0.57 0.57 0.67; objects 0.72 0.57 0.49 0.38 0.65 0.58 0.58 0.59 0.68
+    shared: time 0.71 0.56 0.50 0.38 0.65 0.58 0.57 0.57 0.66; objects 0.72 0.57 0.49 0.38 0.65 0.58 0.58 0.59 0.68
+    late: time 0.73 0.59 0.52 0.41 0.67 0.60 0.59 0.59 0.68; objects 0.73 0.58 0.50 0.39 0.66 0.59 0.58 0.59 0.69
+    kept: time 0.71 0.57 0.50 0.39 0.66 0.58 0.57 0.57 0.67; objects 0.72 0.58 0.49 0.38 0.66 0.59 0.58 0.59 0.68
+    rebuilt: time 0.71 0.56 0.50 0.38 0.65 0.58 0.57 0.57 0.66; objects 0.72 0.58 0.49 0.38 0.66 0.59 0.58 0.59 0.68
+    kept against shared: time 1.00 1.01 1.01 1.01 1.01 1.01 1.01 1.01 1.01; objects 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+    rebuilt against shared: time 0.99 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00; objects 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+    rebuilt against kept: time 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99 0.99; objects 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+    late against shared: time 1.03 1.04 1.04 1.06 1.03 1.04 1.04 1.04 1.03; objects 1.01 1.01 1.01 1.01 1.01 1.01 1.01 1.01 1.01
+  recast, 200, 10%: fresh ms 27.8 34.5 54.3 92.1 45.1 61.1 71.1 56.0 41.0; all together names 0.593, how 0.679, both 0.595, regain 0.594, shared 0.587, late 0.610, kept 0.587, rebuilt 0.599
+    names: time 0.74 0.62 0.55 0.45 0.69 0.61 0.61 0.60 0.68; objects 0.74 0.61 0.53 0.43 0.68 0.61 0.60 0.61 0.70
+    how: time 0.86 0.79 0.67 0.57 0.76 0.67 0.64 0.66 0.74; objects 0.88 0.81 0.68 0.58 0.76 0.67 0.65 0.68 0.76
+    both: time 0.76 0.63 0.55 0.45 0.69 0.61 0.60 0.60 0.69; objects 0.76 0.64 0.54 0.44 0.68 0.61 0.60 0.61 0.70
+    regain: time 0.76 0.63 0.55 0.45 0.69 0.61 0.60 0.60 0.68; objects 0.76 0.63 0.54 0.43 0.68 0.60 0.60 0.61 0.70
+    shared: time 0.75 0.62 0.54 0.44 0.69 0.60 0.59 0.59 0.68; objects 0.76 0.63 0.54 0.43 0.68 0.60 0.60 0.61 0.70
+    late: time 0.77 0.66 0.57 0.47 0.71 0.63 0.60 0.62 0.69; objects 0.77 0.66 0.56 0.45 0.69 0.62 0.60 0.62 0.70
+    kept: time 0.77 0.62 0.54 0.43 0.69 0.61 0.60 0.60 0.68; objects 0.75 0.60 0.51 0.40 0.66 0.59 0.58 0.60 0.68
+    rebuilt: time 0.77 0.63 0.55 0.44 0.70 0.62 0.61 0.61 0.70; objects 0.76 0.62 0.53 0.42 0.68 0.61 0.61 0.62 0.70
+    kept against shared: time 1.02 1.00 0.99 0.98 1.00 1.01 1.01 1.01 1.00; objects 0.99 0.95 0.95 0.93 0.98 0.98 0.98 0.98 0.98
+    rebuilt against shared: time 1.02 1.01 1.00 1.01 1.02 1.03 1.03 1.03 1.03; objects 1.00 0.98 0.98 0.98 1.00 1.01 1.02 1.01 1.01
+    rebuilt against kept: time 1.00 1.01 1.01 1.03 1.01 1.02 1.03 1.03 1.02; objects 1.01 1.03 1.03 1.05 1.02 1.04 1.04 1.04 1.03
+    late against shared: time 1.03 1.06 1.05 1.07 1.03 1.04 1.02 1.04 1.02; objects 1.02 1.04 1.04 1.05 1.02 1.03 1.01 1.02 1.01
+  recast, 200, 100%: fresh ms 44.3 61.2 97.5 186.6 73.4 105.3 121.5 95.4 65.0; all together names 0.731, how 0.482, both 0.487, regain 0.487, shared 0.476, late 0.482, kept 0.504, rebuilt 0.782
+    names: time 0.87 0.80 0.71 0.63 0.79 0.74 0.75 0.74 0.77; objects 0.85 0.77 0.68 0.59 0.77 0.72 0.73 0.73 0.77
+    how: time 0.66 0.55 0.47 0.37 0.56 0.48 0.47 0.49 0.56; objects 0.67 0.54 0.46 0.36 0.56 0.49 0.49 0.51 0.58
+    both: time 0.67 0.55 0.47 0.37 0.57 0.49 0.48 0.49 0.57; objects 0.67 0.54 0.46 0.36 0.56 0.49 0.49 0.51 0.58
+    regain: time 0.68 0.56 0.47 0.37 0.57 0.49 0.48 0.49 0.57; objects 0.67 0.55 0.46 0.35 0.56 0.49 0.49 0.50 0.58
+    shared: time 0.66 0.55 0.46 0.35 0.56 0.48 0.47 0.48 0.56; objects 0.66 0.54 0.45 0.34 0.55 0.48 0.49 0.50 0.58
+    late: time 0.67 0.55 0.47 0.36 0.56 0.49 0.48 0.48 0.56; objects 0.67 0.55 0.46 0.35 0.56 0.49 0.49 0.50 0.58
+    kept: time 0.70 0.59 0.49 0.39 0.59 0.51 0.48 0.50 0.59; objects 0.65 0.53 0.44 0.33 0.54 0.47 0.45 0.48 0.56
+    rebuilt: time 1.01 0.87 0.73 0.64 0.85 0.80 0.80 0.80 0.87; objects 0.94 0.80 0.67 0.57 0.78 0.73 0.74 0.75 0.82
+    kept against shared: time 1.05 1.08 1.06 1.09 1.06 1.07 1.02 1.05 1.06; objects 0.97 0.99 0.97 0.97 0.98 0.97 0.93 0.96 0.98
+    rebuilt against shared: time 1.51 1.59 1.59 1.80 1.53 1.66 1.69 1.67 1.55; objects 1.41 1.48 1.47 1.65 1.41 1.52 1.52 1.51 1.42
+    rebuilt against kept: time 1.44 1.47 1.50 1.65 1.44 1.55 1.67 1.59 1.47; objects 1.45 1.49 1.52 1.69 1.44 1.56 1.63 1.57 1.45
+    late against shared: time 1.01 1.01 1.02 1.02 1.01 1.01 1.01 1.01 1.01; objects 1.01 1.02 1.02 1.02 1.01 1.01 1.01 1.01 1.01
   turns, 20, 0%: fresh ms 29.2 30.0 42.1 72.6 43.5 58.1 64.3 53.0 39.6; all together names 0.748, how 0.846, both 0.743, regain 0.745, shared 0.738, late 0.747, kept 0.746, rebuilt 0.741
     names: time 0.86 0.83 0.77 0.71 0.78 0.71 0.71 0.70 0.79; objects 0.86 0.82 0.77 0.70 0.78 0.72 0.72 0.70 0.80
     how: time 0.98 0.96 0.88 0.81 0.87 0.81 0.77 0.81 0.88; objects 0.98 0.97 0.88 0.81 0.87 0.81 0.79 0.79 0.88
@@ -790,30 +790,30 @@
   rise, 200, 100%, late: 2324 streams, median 0.27, 5th percentile 0.15, 95th 1.00, largest 1.34; most lost 49 us, most won 2517 us
   rise, 200, 100%, kept: 2324 streams, median 0.26, 5th percentile 0.15, 95th 1.01, largest 1.34; most lost 49 us, most won 2528 us
   rise, 200, 100%, rebuilt: 2324 streams, median 0.68, 5th percentile 0.38, 95th 1.01, largest 1.74; most lost 163 us, most won 2392 us
-  recast, 200, 0%, names: 1587 streams, median 0.35, 5th percentile 0.09, 95th 1.03, largest 1.32; most lost 91 us, most won 1207 us
-  recast, 200, 0%, how: 1587 streams, median 0.70, 5th percentile 0.17, 95th 1.18, largest 1.93; most lost 195 us, most won 1183 us
-  recast, 200, 0%, both: 1587 streams, median 0.35, 5th percentile 0.09, 95th 1.02, largest 1.26; most lost 76 us, most won 1211 us
-  recast, 200, 0%, regain: 1587 streams, median 0.35, 5th percentile 0.09, 95th 1.02, largest 1.34; most lost 99 us, most won 1217 us
-  recast, 200, 0%, shared: 1587 streams, median 0.35, 5th percentile 0.09, 95th 1.01, largest 1.37; most lost 81 us, most won 1217 us
-  recast, 200, 0%, late: 1587 streams, median 0.38, 5th percentile 0.11, 95th 1.02, largest 1.27; most lost 77 us, most won 1219 us
-  recast, 200, 0%, kept: 1587 streams, median 0.35, 5th percentile 0.09, 95th 1.02, largest 1.33; most lost 95 us, most won 1217 us
-  recast, 200, 0%, rebuilt: 1587 streams, median 0.35, 5th percentile 0.09, 95th 1.01, largest 1.27; most lost 79 us, most won 1220 us
-  recast, 200, 10%, names: 1832 streams, median 0.44, 5th percentile 0.18, 95th 1.02, largest 1.29; most lost 85 us, most won 1231 us
-  recast, 200, 10%, how: 1832 streams, median 0.60, 5th percentile 0.17, 95th 1.09, largest 1.75; most lost 188 us, most won 1292 us
-  recast, 200, 10%, both: 1832 streams, median 0.45, 5th percentile 0.17, 95th 1.01, largest 1.23; most lost 68 us, most won 1221 us
-  recast, 200, 10%, regain: 1832 streams, median 0.44, 5th percentile 0.16, 95th 1.02, largest 1.33; most lost 97 us, most won 1237 us
-  recast, 200, 10%, shared: 1832 streams, median 0.43, 5th percentile 0.16, 95th 1.02, largest 1.25; most lost 74 us, most won 1251 us
-  recast, 200, 10%, late: 1832 streams, median 0.47, 5th percentile 0.18, 95th 1.02, largest 1.28; most lost 83 us, most won 1236 us
-  recast, 200, 10%, kept: 1832 streams, median 0.42, 5th percentile 0.15, 95th 1.02, largest 1.29; most lost 85 us, most won 1256 us
-  recast, 200, 10%, rebuilt: 1832 streams, median 0.45, 5th percentile 0.17, 95th 1.02, largest 1.24; most lost 72 us, most won 1248 us
-  recast, 200, 100%, names: 2472 streams, median 0.79, 5th percentile 0.43, 95th 1.13, largest 3.43; most lost 270 us, most won 2357 us
-  recast, 200, 100%, how: 2472 streams, median 0.45, 5th percentile 0.16, 95th 1.01, largest 1.41; most lost 55 us, most won 2650 us
-  recast, 200, 100%, both: 2472 streams, median 0.46, 5th percentile 0.17, 95th 1.03, largest 1.70; most lost 122 us, most won 2698 us
-  recast, 200, 100%, regain: 2472 streams, median 0.45, 5th percentile 0.17, 95th 1.02, largest 1.80; most lost 150 us, most won 2700 us
-  recast, 200, 100%, shared: 2472 streams, median 0.44, 5th percentile 0.16, 95th 1.01, largest 1.78; most lost 119 us, most won 2706 us
-  recast, 200, 100%, late: 2472 streams, median 0.45, 5th percentile 0.17, 95th 1.02, largest 1.80; most lost 160 us, most won 2705 us
-  recast, 200, 100%, kept: 2472 streams, median 0.48, 5th percentile 0.20, 95th 1.05, largest 1.95; most lost 247 us, most won 2683 us
-  recast, 200, 100%, rebuilt: 2472 streams, median 0.85, 5th percentile 0.44, 95th 1.53, largest 3.65; most lost 299 us, most won 2394 us
+  recast, 200, 0%, names: 1578 streams, median 0.33, 5th percentile 0.09, 95th 1.03, largest 1.32; most lost 92 us, most won 1256 us
+  recast, 200, 0%, how: 1578 streams, median 0.69, 5th percentile 0.17, 95th 1.18, largest 2.14; most lost 222 us, most won 1216 us
+  recast, 200, 0%, both: 1578 streams, median 0.34, 5th percentile 0.09, 95th 1.01, largest 1.26; most lost 75 us, most won 1269 us
+  recast, 200, 0%, regain: 1578 streams, median 0.33, 5th percentile 0.08, 95th 1.02, largest 1.31; most lost 92 us, most won 1266 us
+  recast, 200, 0%, shared: 1578 streams, median 0.32, 5th percentile 0.08, 95th 1.01, largest 1.31; most lost 92 us, most won 1262 us
+  recast, 200, 0%, late: 1578 streams, median 0.37, 5th percentile 0.10, 95th 1.01, largest 1.24; most lost 70 us, most won 1261 us
+  recast, 200, 0%, kept: 1578 streams, median 0.33, 5th percentile 0.08, 95th 1.01, largest 1.32; most lost 92 us, most won 1266 us
+  recast, 200, 0%, rebuilt: 1578 streams, median 0.32, 5th percentile 0.08, 95th 1.01, largest 1.25; most lost 73 us, most won 1266 us
+  recast, 200, 10%, names: 1802 streams, median 0.42, 5th percentile 0.17, 95th 1.01, largest 1.31; most lost 89 us, most won 1218 us
+  recast, 200, 10%, how: 1802 streams, median 0.59, 5th percentile 0.16, 95th 1.10, largest 1.74; most lost 195 us, most won 1274 us
+  recast, 200, 10%, both: 1802 streams, median 0.43, 5th percentile 0.16, 95th 1.01, largest 1.27; most lost 78 us, most won 1217 us
+  recast, 200, 10%, regain: 1802 streams, median 0.42, 5th percentile 0.16, 95th 1.01, largest 1.29; most lost 74 us, most won 1214 us
+  recast, 200, 10%, shared: 1802 streams, median 0.41, 5th percentile 0.15, 95th 1.01, largest 1.32; most lost 93 us, most won 1214 us
+  recast, 200, 10%, late: 1802 streams, median 0.45, 5th percentile 0.17, 95th 1.01, largest 1.42; most lost 76 us, most won 1214 us
+  recast, 200, 10%, kept: 1802 streams, median 0.40, 5th percentile 0.15, 95th 1.01, largest 1.32; most lost 93 us, most won 1232 us
+  recast, 200, 10%, rebuilt: 1802 streams, median 0.43, 5th percentile 0.17, 95th 1.01, largest 1.27; most lost 78 us, most won 1216 us
+  recast, 200, 100%, names: 2414 streams, median 0.78, 5th percentile 0.42, 95th 1.14, largest 2.47; most lost 212 us, most won 2299 us
+  recast, 200, 100%, how: 2414 streams, median 0.43, 5th percentile 0.16, 95th 1.01, largest 1.27; most lost 62 us, most won 2591 us
+  recast, 200, 100%, both: 2414 streams, median 0.44, 5th percentile 0.17, 95th 1.02, largest 1.64; most lost 124 us, most won 2633 us
+  recast, 200, 100%, regain: 2414 streams, median 0.44, 5th percentile 0.16, 95th 1.02, largest 1.79; most lost 161 us, most won 2634 us
+  recast, 200, 100%, shared: 2414 streams, median 0.42, 5th percentile 0.16, 95th 1.02, largest 1.77; most lost 116 us, most won 2643 us
+  recast, 200, 100%, late: 2414 streams, median 0.43, 5th percentile 0.16, 95th 1.03, largest 1.77; most lost 145 us, most won 2641 us
+  recast, 200, 100%, kept: 2414 streams, median 0.46, 5th percentile 0.18, 95th 1.04, largest 1.99; most lost 242 us, most won 2614 us
+  recast, 200, 100%, rebuilt: 2414 streams, median 0.84, 5th percentile 0.43, 95th 1.50, largest 3.76; most lost 575 us, most won 2341 us
   turns, 20, 0%, names: 1849 streams, median 0.86, 5th percentile 0.10, 95th 1.06, largest 1.37; most lost 70 us, most won 280 us
   turns, 20, 0%, how: 1849 streams, median 0.93, 5th percentile 0.19, 95th 1.19, largest 2.09; most lost 137 us, most won 266 us
   turns, 20, 0%, both: 1849 streams, median 0.85, 5th percentile 0.10, 95th 1.05, largest 1.35; most lost 79 us, most won 282 us
@@ -917,27 +917,27 @@
   R6 late, 10 KB at the start: True, largest 7.352 in 18
   R6 kept, 10 KB at the start: True, largest 1.342 in 18
   R6 rebuilt, 10 KB at the start: True, largest 0.557 in 18
-  R7 no more requests without a derivation than names: {'how': True, 'both': True, 'regain': True, 'shared': True, 'late': True, 'kept': True, 'rebuilt': True}, {'fresh': 569, 'names': 5247, 'how': 798, 'both': 3174, 'regain': 3543, 'shared': 3543, 'late': 3510, 'kept': 0, 'rebuilt': 0}
-  N1 regain knows what names and how know: False, moments with less: {'names': 1, 'how': 1757}
+  R7 no more requests without a derivation than names: {'how': True, 'both': True, 'regain': True, 'shared': True, 'late': True, 'kept': True, 'rebuilt': True}, {'fresh': 568, 'names': 4665, 'how': 811, 'both': 3171, 'regain': 3501, 'shared': 3501, 'late': 3474, 'kept': 0, 'rebuilt': 0}
+  N1 regain knows what names and how know: False, moments with less: {'names': 4, 'how': 1328}
   N2 regain/both at 0%, 1.02: True, largest 1.009 in 27
   N2 regain/both at 10%, 1.02: True, largest 1.012 in 27
   N2 regain/both at 100%, 1.02: True, largest 1.008 in 27
-  N1 kept knows what names and how know: False, moments with less: {'names': 17, 'how': 1597}
+  N1 kept knows what names and how know: False, moments with less: {'names': 19, 'how': 1227}
   N2 kept/both at 0%, 1.02: True, largest 1.009 in 27
   N2 kept/both at 10%, 1.02: True, largest 1.018 in 27
   N2 kept/both at 100%, 1.02: False, largest 1.021, 1 of 27 fail: {'difference seeds': 1.021}
-  N1 rebuilt knows what names and how know: False, moments with less: {'names': 0, 'how': 3129}
+  N1 rebuilt knows what names and how know: False, moments with less: {'names': 0, 'how': 2457}
   N2 rebuilt/both at 0%, 1.02: True, largest 1.000 in 27
   N2 rebuilt/both at 10%, 1.02: False, largest 1.041, 8 of 27 fail: {'unit seeds': 1.023, 'sparse seeds': 1.024, 'difference seeds': 1.038, 'mixed seeds': 1.025, 'later seeds': 1.029, 'held seeds': 1.041, 'drawn seeds': 1.038, 'coarse seeds': 1.023}
   N2 rebuilt/both at 100%, 1.02: False, largest 1.568, 27 of 27 fail: {'fresh turns': 1.252, 'unit turns': 1.255, 'sparse turns': 1.28, 'difference turns': 1.406, 'mixed turns': 1.332, 'later turns': 1.422, 'held turns': 1.495, 'drawn turns': 1.458, 'coarse turns': 1.384, 'fresh seeds': 1.353, 'unit seeds': 1.372, 'sparse seeds': 1.404, 'difference seeds': 1.568, 'mixed seeds': 1.398, 'later seeds': 1.519, 'held seeds': 1.515, 'drawn seeds': 1.556, 'coarse seeds': 1.452, 'fresh edit': 1.373, 'unit edit': 1.359, 'sparse edit': 1.37, 'difference edit': 1.503, 'mixed edit': 1.397, 'later edit': 1.518, 'held edit': 1.524, 'drawn edit': 1.474, 'coarse edit': 1.434}
   N3 shared/regain at 100%, 1.00: True, largest 0.984 in 27
   N3 shared knows no less than regain: True, 0
   K1 each request about a known contradiction has a derivation: True
-  K2 kept knows no less than shared: False, less 153, more 844
+  K2 kept knows no less than shared: False, less 121, more 784
   K3 kept/shared at 0%, 1.02: True, largest 1.014 in 27
   K3 kept/shared at 10%, 1.02: False, largest 1.023, 5 of 27 fail: {'fresh turns': 1.023, 'unit turns': 1.023, 'sparse turns': 1.02, 'difference turns': 1.02, 'mixed turns': 1.02}
   K3 kept/shared at 100%, 1.02: False, largest 1.050, 12 of 27 fail: {'unit turns': 1.05, 'sparse turns': 1.036, 'difference turns': 1.043, 'mixed turns': 1.027, 'unit seeds': 1.034, 'sparse seeds': 1.029, 'difference seeds': 1.041, 'unit edit': 1.028, 'sparse edit': 1.033, 'difference edit': 1.045, 'mixed edit': 1.026, 'later edit': 1.036}
-  K2 rebuilt knows no less than shared: False, less 1802, more 1
+  K2 rebuilt knows no less than shared: False, less 1497, more 4
   K3 rebuilt/shared at 0%, 1.02: True, largest 1.005 in 27
   K3 rebuilt/shared at 10%, 1.02: False, largest 1.043, 12 of 27 fail: {'held turns': 1.026, 'unit seeds': 1.03, 'sparse seeds': 1.031, 'difference seeds': 1.042, 'mixed seeds': 1.03, 'later seeds': 1.036, 'held seeds': 1.043, 'drawn seeds': 1.039, 'coarse seeds': 1.023, 'difference edit': 1.023, 'later edit': 1.022, 'held edit': 1.026}
   K3 rebuilt/shared at 100%, 1.02: False, largest 1.600, 27 of 27 fail: {'fresh turns': 1.284, 'unit turns': 1.296, 'sparse turns': 1.326, 'difference turns': 1.469, 'mixed turns': 1.374, 'later turns': 1.472, 'held turns': 1.542, 'drawn turns': 1.506, 'coarse turns': 1.42, 'fresh seeds': 1.376, 'unit seeds': 1.393, 'sparse seeds': 1.421, 'difference seeds': 1.6, 'mixed seeds': 1.416, 'later seeds': 1.538, 'held seeds': 1.534, 'drawn seeds': 1.577, 'coarse seeds': 1.465, 'fresh edit': 1.409, 'unit edit': 1.402, 'sparse edit': 1.426, 'difference edit': 1.562, 'mixed edit': 1.426, 'later edit': 1.561, 'held edit': 1.564, 'drawn edit': 1.508, 'coarse edit': 1.463}
