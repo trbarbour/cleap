@@ -92,7 +92,7 @@ def held(texts: dict[str, str], told: dict[str, Told]) -> Iterator[str]:
 
 
 def rest(out: Path, texts: dict[str, str], told: dict[str, Told]) -> None:
-    (out / "rest").mkdir()
+    (out / "rest").mkdir(exist_ok=True)
     names = [k for k, t in told.items() if t.ways["last"][0] == "-" and (t.ways["all"][0], t.ways["again"][0]) != ("-", "-")]
     for i, some in enumerate(batched(enumerate(names), 8)):
         text = HEAD
@@ -112,7 +112,7 @@ def main() -> None:
         return rest(out, texts, told)
     chosen = list(held(texts, told))
     (out / "held.in").write_text("\n".join(chosen) + "\n")
-    (out / "commands").mkdir()
+    (out / "commands").mkdir(exist_ok=True)
     every = [("sample", t) for t in queries.chosen(out / "sample")] + [("held", t) for t in chosen]
     for i, some in enumerate(batched(enumerate(every), 8)):
         text = HEAD
