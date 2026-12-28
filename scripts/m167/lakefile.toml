@@ -1,0 +1,15 @@
+# Step M167: the search's derivations as search with one input open, outside the build. PROTOCOL.md says what is asked.
+name = "M167Repairs"
+defaultTargets = ["Repairs"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Repairs"
