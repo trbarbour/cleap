@@ -84,6 +84,9 @@ theorem isTotal_iff : {a : Ty} → (v : Val a) → isTotal v = true ↔ Total v
     simp only [isTotal, isTotal_iff v]
     exact ⟨fun h => .succ h, fun h => by cases h with | succ h => exact h⟩
 
+/-- A number is total, whatever it is: nothing is counted (step M147). -/
+theorem isTotal_ofNat (n : Nat) : isTotal (.ofNat n) = true := (isTotal_iff _).mpr (Total.ofNat n)
+
 instance decTotal {a : Ty} (v : Val a) : Decidable (Total v) :=
   decidable_of_iff _ (isTotal_iff v)
 
@@ -1093,7 +1096,7 @@ structure Request {Γ : Ctx} {a : Ty} (body : Tm Γ a) where
 
 /-- A request whose observation's totality is decided (`isTotal`), so a client writes values only. -/
 def Request.make {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ) (v : Val a)
-    (h : isTotal v = true := by rfl)
+    (h : isTotal v = true := by first | exact isTotal_ofNat _ | rfl)
     (direct : Option (PLift (¬ Derives (Inp.env input) body v)) := none)
     (listAll : Bool := false) : Request body :=
   ⟨input, v, (isTotal_iff v).mp h, direct, listAll⟩
@@ -1101,7 +1104,7 @@ def Request.make {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ) (v : Val 
 /-- **The value request** (step R3, Q1): is `v` an output at `input`? Its output is decided total
 (`isTotal`), so a client writes values only. -/
 abbrev Request.value {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ) (v : Val a)
-    (h : isTotal v = true := by rfl)
+    (h : isTotal v = true := by first | exact isTotal_ofNat _ | rfl)
     (direct : Option (PLift (¬ Derives (Inp.env input) body v)) := none)
     (listAll : Bool := false) : Request body :=
   Request.make input v h direct listAll

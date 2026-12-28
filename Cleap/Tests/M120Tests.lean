@@ -53,7 +53,7 @@ status, detail, leftOut; no message
 cuts; no message
 round, cuts; no message
 all are read; a message
-cuts, status, detail, leftOut; no message
+cuts, status, detail, leftOut; a message
 -/
 #guard_msgs in
 run_meta TermElabM.run' do
