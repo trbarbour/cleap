@@ -1,0 +1,2 @@
+# Step REP143 (doc/TASK-LEAN-AFTER-1258.md): nine tests where six runs show one value, an experiment.
+Cleap/Tests/REP143Six.lean
