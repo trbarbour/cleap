@@ -15,27 +15,32 @@ land, journal), and who is tested alone is scripts/i27/pair.py with integrate.py
     3. A red batch is halved, the older half first, each half on what then is `main`. A change that fails alone goes back to
        its thread. A download that the server refused (5xx) is tried once more. Anything else that isn't green stops it.
     4. It ends at the first stop rule (`ended`), which looks at every batch in the journal. Then the changes land one at a time,
-       and Tim hears why. Going on after that is his word, and a new journal.
+       and Tim hears why. Going on after that is his word, and a new journal. Time in which this program didn't run, because the
+       machine slept or the program was stopped, isn't a batch's cost (Tim, 28 December): `Pulse` notes it in the journal.
 
 Usage:
     scripts/batch_pilot.py --journal FILE [--log FILE] [--poll S] [--ahead PR:REASON ...] [--blocked PR:BY ...] PR [PR ...]
     scripts/batch_pilot.py --journal FILE --report
     scripts/batch_pilot.py --journal FILE --resume       after a halt that a person looked into
 It replaces scripts/integrate.py while it runs: one of the two at a time. Exit codes as there. The journal is the pilot's
-only memory; it may be stopped anywhere and started again with the same one. Its tests: scripts/test_batch_pilot.py.
+only memory; it may be stopped anywhere and started again with the same one. Beside it, FILE.beat says when the program last ran.
+Its tests: scripts/test_batch_pilot.py.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import functools
 import itertools
 import json
+import os
 import re
 import statistics
 import subprocess
 import sys
+import threading
 import time
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
@@ -64,6 +69,9 @@ MEMBER_SECONDS: Final = 180.0             # of the queue's time, for each member
 SLOWER_FROM: Final = 3                    # batches, before their total time is compared
 AROUND_ONE: Final = 84.0                  # what the queue spends around the run of a single change (REPORT-I36 4.1)
 
+BEAT: Final = 5.0                         # seconds between two signs of life
+LATE: Final = 60.0                        # and after so many without one, the program wasn't running
+
 PASSING: Final = "a batch that it doesn't fit: it waits for one landing, as it would for the oldest member alone"
 
 RETURNED: Final = "returned by its batch"
@@ -84,11 +92,11 @@ class Measured:
     at: float                              # when it was formed
     seconds: tuple[float, ...]             # from then to the landing of each member that landed
     alone: tuple[float, ...]               # ... and as the same changes would have landed one at a time
-    whole: float                           # until the last member landed or was returned
+    whole: float                           # until the last member landed or was returned, less what this program's absence added
     serial: float                          # ... and one at a time, the returned ones too
     red: bool                              # a check failed for a reason of the changes
     tests: int
-    around: float | None                   # the queue's own time around the run; None unless one run landed all of them
+    around: float | None                   # the queue's own time around the run, while this program ran; None unless one run landed all of them
 
     @property
     def each(self) -> float | None:
@@ -174,8 +182,16 @@ class Order:
     ready: tuple[float, ...]
 
 
-OURS: Final = (Measured, Noted, Order)
-Ours = Measured | Noted | Order
+@dataclass(frozen=True)
+class Idle:
+    """The program didn't run from `since` until `at`: the machine slept, or the program was stopped."""
+    at: float
+    since: float
+
+
+OURS: Final = (Measured, Noted, Order, Idle)
+Ours = Measured | Noted | Order | Idle
+Span = tuple[float, float]                # from, to
 KINDS: Final[dict[str, type[Any]]] = {t.__name__: t for t in (
     batch.Formed, batch.Built, batch.Testing, batch.Landing, batch.NotMerged, batch.Landed, batch.Split, batch.Returned, batch.Stale,
     batch.Halted, batch.Resumed, *OURS)}
@@ -195,12 +211,17 @@ def decode(text: str) -> Line | Ours:
     return line
 
 
+WRITING: Final = threading.Lock()         # the loop and the pulse write to the same journal
+
+
 @dataclass
 class File:
     path: Path
 
     def every(self) -> list[Line | Ours]:
-        return [decode(l) for l in self.path.read_text().splitlines()] if self.path.exists() else []
+        with WRITING:
+            text = self.path.read_text() if self.path.exists() else ""
+        return [decode(l) for l in text.splitlines()]
 
     def read(self) -> Sequence[Line]:
         return [l for l in self.every() if not isinstance(l, OURS)]
@@ -208,13 +229,69 @@ class File:
     def write(self, line: Line | Ours) -> None:
         text = encode(line)
         assert decode(text) == line, "a line reads back as it was written"
-        with self.path.open("a", encoding="utf-8") as f:
+        with WRITING, self.path.open("a", encoding="utf-8") as f:
             f.write(text + "\n")
         print(text, flush=True)
 
 
-def measure(lines: Sequence[Line], landed_run: Callable[[str], float], own_run: Callable[[int], float]) -> Measured:
-    """The last batch of the journal. `landed_run`: the length of the run with this id. `own_run`: of the change's own last run."""
+@dataclass
+class Pulse:
+    """Signs of life in a file beside the journal. A gap between two of them is written to the journal as `Idle`, by the program that
+    slept or by the next one."""
+    journal: File
+    clock: Callable[[], float] = time.time
+    beating: threading.Lock = field(default_factory=threading.Lock)       # one sign at a time: reads the last, writes the gap, writes the new
+
+    @property
+    def path(self) -> Path:
+        return self.journal.path.with_name(self.journal.path.name + ".beat")
+
+    def beat(self) -> None:
+        """Afterwards the journal has every gap until now, whichever thread woke first."""
+        with self.beating:
+            now = self.clock()
+            if self.path.exists() and now - (last := float(self.path.read_text())) > LATE:
+                self.journal.write(Idle(now, last))      # before the new sign: a stop between the two repeats the line, and loses nothing
+            new = self.path.with_name(self.path.name + ".new")
+            new.write_text(repr(now))
+            os.replace(new, self.path)                   # whole, or not at all
+
+    def keep(self, stop: threading.Event) -> None:
+        try:
+            while not stop.wait(BEAT):
+                self.beat()
+        except BaseException as e:
+            # Without its signs this program would pass for idle. It may be stopped anywhere, so it stops.
+            print(f"pilot: stopped: no sign of life could be written: {e}", file=sys.stderr, flush=True)
+            os._exit(1)
+
+    @contextlib.contextmanager
+    def going(self) -> Iterator[None]:
+        self.beat()
+        stop = threading.Event()
+        thread = threading.Thread(target=self.keep, args=(stop,), daemon=True)
+        thread.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            thread.join()
+
+
+def uncovered(whole: Span, spans: Iterable[Span]) -> float:
+    """How much of `whole` lies in none of the spans."""
+    left, at = 0.0, whole[0]
+    for a, b in sorted(spans):
+        left += max(0.0, min(a, whole[1]) - at)
+        at = max(at, min(b, whole[1]))
+    left += whole[1] - at
+    assert 0.0 <= left <= whole[1] - whole[0]
+    return left
+
+
+def measure(lines: Sequence[Line], idle: Sequence[Idle], ci_spans: Callable[[str], Sequence[Span]], own_run: Callable[[int], float]) -> Measured:
+    """The last batch of the journal. `idle`: when this program didn't run. `ci_spans`: when CI ran on this commit, each attempt.
+    `own_run`: the length of the change's own last run. Idle time during a run of the batch delayed nothing; the rest is no cost of it."""
     start = max(i for i, l in enumerate(lines) if isinstance(l, batch.Formed))
     formed, rest = lines[start], lines[start + 1:]
     assert isinstance(formed, batch.Formed)
@@ -225,11 +302,16 @@ def measure(lines: Sequence[Line], landed_run: Callable[[str], float], own_run: 
     order = [n for n in formed.group if n in when]
     ends = [l.at - formed.at for l in rest if isinstance(l, (batch.Landed, batch.Returned))]
     runs = {n: own_run(n) for n in formed.group}
+    span, slept = (formed.at, formed.at + max(ends)), [(i.since, i.at) for i in idle]
+    # Every candidate that was tested, also one given up because `main` moved.
+    ci = [x for key in dict.fromkeys(l.key for l in rest if isinstance(l, batch.Testing)) for x in ci_spans(built[key].commit)]
+    awake = uncovered(span, [*ci, *slept])                 # the queue's own time
     clean = tests == 1 and len(landings) == 1 and set(when) == set(formed.group)
+    assert ci or not clean, "what landed was tested"
     return Measured(formed.group, formed.at, tuple(when[n] for n in order), serially([runs[n] for n in order]),
-                    max(ends), serially(list(runs.values()))[-1],
+                    max(ends) - (uncovered(span, ci) - awake), serially(list(runs.values()))[-1],
                     any(isinstance(l, batch.Split) or isinstance(l, batch.Returned) and l.run != "" for l in rest), tests,
-                    max(ends) - landed_run(landings[0].run) if clean else None)
+                    awake if clean else None)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -473,12 +555,17 @@ class GitHub:
             if integrate.is_batch_branch(str(p["head"]["ref"])):
                 integrate.gh(["-X", "PATCH", f"repos/{self.repo}/pulls/{p['number']}", "-f", "state=closed"])
 
-    def run_seconds(self, run: str) -> float:
-        r = integrate.gh([f"repos/{self.repo}/actions/runs/{run}"])
-        return epoch(r["updated_at"]) - epoch(r["run_started_at"])
+    def ci_spans(self, commit: str) -> list[Span]:
+        """Each attempt of each run of CI on this commit. None if a test was announced and never begun."""
+        runs = integrate.gh([f"repos/{self.repo}/actions/runs?head_sha={commit}&event=pull_request&per_page=50"])["workflow_runs"]
+        attempts = [integrate.gh([f"repos/{self.repo}/actions/runs/{r['id']}/attempts/{n}"])
+                    for r in runs if r["name"] == "CI" for n in range(1, int(r["run_attempt"]) + 1)]
+        return [(epoch(a["run_started_at"]), epoch(a["updated_at"])) for a in attempts]
 
     def own_run(self, pr: int) -> float:
-        return self.run_seconds(str(integrate.newest_ci_run(self.repo, integrate.gh([f"repos/{self.repo}/pulls/{pr}"])["head"]["sha"])))
+        head = str(integrate.gh([f"repos/{self.repo}/pulls/{pr}"])["head"]["sha"])
+        r = integrate.gh([f"repos/{self.repo}/actions/runs/{integrate.newest_ci_run(self.repo, head)}"])
+        return epoch(r["updated_at"]) - epoch(r["run_started_at"])
 
 
 def main_checks_log(repo: str, job: int) -> str:
@@ -507,6 +594,12 @@ def body(c: Candidate) -> str:
 # The loop.
 
 def run(q: integrate.Queue, prs: Sequence[int], journal: File, params: Params = PARAMS) -> int:
+    pulse = Pulse(journal)
+    with pulse.going():
+        return loop(q, prs, journal, params, pulse)
+
+
+def loop(q: integrate.Queue, prs: Sequence[int], journal: File, params: Params, pulse: Pulse) -> int:
     # What landed before a restart, alone or in a batch, isn't asked for again.
     q.left, q.by_age = [n for n in prs if integrate.merged_as(q.repo, n) is None], True
     hub = GitHub(q)
@@ -527,7 +620,8 @@ def run(q: integrate.Queue, prs: Sequence[int], journal: File, params: Params = 
             if s.active is None and not s.pending:
                 hub.tidy()
                 if any(isinstance(l, batch.Formed) for l in lines) and len(measured(journal)) < sum(isinstance(l, batch.Formed) for l in lines):
-                    journal.write(measure(lines, hub.run_seconds, hub.own_run))
+                    pulse.beat()                 # after a sleep this loop may wake before the other thread
+                    journal.write(measure(lines, [l for l in journal.every() if isinstance(l, Idle)], hub.ci_spans, hub.own_run))
                 if not settled(hub, s, now):
                     lost = 0
                     time.sleep(q.poll / 3)
