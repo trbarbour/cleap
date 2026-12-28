@@ -1,0 +1,5 @@
+nothing is changed | 0
+the connector is forgotten | 7962 | jc 3 0 1 0 1 // e (0,1) // e
+the call for two units asks the offer for one | 1305 | hc 4 0 1 0 1 // e (0,1) // e
+yes and no are exchanged | 47204 | fcy 0 0 1 0 0 // e (0,0) // e
+the answers are forgotten | 23583 | jcy 0 0 1 0 0 // c // e

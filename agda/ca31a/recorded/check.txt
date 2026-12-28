@@ -1,0 +1,18 @@
+calls of the search with a solver / calls of the ordinary search
+case | reply | certified | installed | the guide's search
+run 999, up to 120 short and 60 long, fuel 60 | c, 0 pairs | 1 / 0 | 1 / 111631 | 0 / 111631
+run 99, up to 2 short and 200 long, enough fuel | e, 0 pairs | 1 / 0 | 1 / 0 | 0 / 183905
+run 100, up to 100 short and 30 long, enough fuel | e, 26 pairs | 4061 / 0 | 4061 / 0 | 0 / 158051
+the same without connector | e, 31 pairs | 3731 / 0 | 3731 / 0 | 0 / 108172
+the same with two units | e, 21 pairs | 4047 / 0 | 4047 / 0 | 0 / 207751
+the same with one unit, not more than 40 short | e, 11 pairs | 961 / 0 |  | 0 / 64497
+
+compared: 155640 requests; 10 malformed requests refused
+requests to | fresh | with the first questions answered
+certified | 11160 | 97200
+installed | 11160 | 0
+the guide's search | 3720 | 32400
+problem | certified requests | cut | with answers
+fit, no connector | 31230 | 3684 | 5850
+joined, one unit | 36120 | 4344 | 5946
+heavy, two units | 41010 | 5004 | 5994

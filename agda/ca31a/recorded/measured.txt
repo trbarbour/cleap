@@ -1,0 +1,10 @@
+measured on Intel(R) Xeon(R) Processor @ 2.10GHz: 18 requests, one warm-up and 7 rounds, every output compared, none stopped
+ms for a process, the start included: median (range); allocated MB
+startup: 3.6 (3.4 to 5.3); 0.1
+case | certified | installed | the guide's search
+run 999, up to 120 short and 60 long, fuel 60 | 7.2 (6.7 to 8.3); 5.9 | 254.3 (224.5 to 256.1); 62.3 | 449.3 (427.0 to 461.0); 1494.8
+run 99, up to 2 short and 200 long, enough fuel | 18.5 (14.4 to 25.6); 19.4 | 17.9 (17.5 to 23.8); 19.4 | 6691.5 (6357.0 to 6866.9); 2025.4
+run 100, up to 100 short and 30 long, enough fuel | 45.8 (43.0 to 48.5); 76.2 | 45.9 (44.4 to 46.8); 76.2 | 400.2 (363.5 to 414.4); 898.4
+the same without connector | 41.4 (39.8 to 42.2); 71.1 | 40.8 (37.1 to 55.5); 71.1 | 253.8 (245.5 to 262.6); 563.7
+the same with two units | 43.9 (42.8 to 47.0); 75.9 | 43.2 (41.7 to 44.3); 75.9 | 509.2 (500.4 to 526.6); 1273.0
+the same with one unit, not more than 40 short | 18.2 (15.6 to 23.8); 21.2 |  | 133.3 (123.1 to 137.9); 215.9
