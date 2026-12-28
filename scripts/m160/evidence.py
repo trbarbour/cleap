@@ -91,7 +91,8 @@ def follow(where: Path) -> dict[Where, Counter[str]]:
                 for o in ("names", "how", "regain", "shared", "kept", "rebuilt"):
                     c[f"{w} knows less than {o}"] += gone[o] > gone[w]
             if at["shared"].answer == "x":
-                c["none, but a new run shows it"] += gone["fresh"]
+                c["none, but a new run has one"] += at["fresh"].answer.startswith("p")
+                c["none, and a new run shows it without one"] += at["fresh"].answer == "x"
                 c["none, and a new run shows nothing"] += not gone["fresh"]
                 c["none, and kept has one"] += at["kept"].answer.startswith("p")
                 c["none, and rebuilt has one"] += at["rebuilt"].answer.startswith("p")
@@ -151,7 +152,7 @@ def main() -> None:
             c = Counter()
             for part in parts:
                 c.update(total(found, part, rate, sets))
-            print(f"  {title}, {rate}: {c['shared has none']}. A new run shows it beside a condition on remainders: {c['none, but a new run shows it']}. A new run shows nothing: {c['none, and a new run shows nothing']}. "
+            print(f"  {title}, {rate}: {c['shared has none']}. A new run shows it beside a condition on remainders: {c['none, and a new run shows it without one']}. A new run has another derivation: {c['none, but a new run has one']}. A new run shows nothing: {c['none, and a new run shows nothing']}. "
                   f"kept has one: {c['none, and kept has one']}, rebuilt has one: {c['none, and rebuilt has one']}")
 
     print("\n== time and small objects against fresh, and against shared: " + ", ".join(SETS))
