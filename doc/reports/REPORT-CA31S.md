@@ -115,7 +115,7 @@ With 1 and 32 slots the ranges overlap if only replies are told.
 
 **Memory: a fault was found and repaired.** In the first version the table was brought up to date only when somebody read it. The unevaluated work held on to old lists of sessions: up to 70 MB of live data with 1,024 slots, against 7 MB for the scan. Now each command brings the table up to date. In all histories measured the live data are within 0.03 MB of the scan's, 6.8 MB at most.
 
-**CA31K has the same fault, smaller.** Its table is also put off if only replies are wanted. In one more run, 1,024 sessions with one entry are released at the end of CA31K's history. Then its table has 12.8 MB of live data and the scan has 0.9 MB. If the charge is read now and then, the work isn't put off. The same repair would do.
+**CA31K had the same fault, smaller.** It was found here and is repaired in CA31K itself ([its report](REPORT-CA31K.md), section 5).
 
 Starting and stopping alone take 0.89 ms. No run was stopped or skipped. Ranges, allocation and live data are in [`times.txt`](../../agda/ca31s/times.txt), the counts in [`recorded.txt`](../../agda/ca31s/recorded.txt), and the raw samples in [`raw.csv`](../../agda/ca31s/raw.csv).
 
@@ -149,6 +149,5 @@ No module of this step declares a primitive or binds a builtin. The driver has o
 1. **Use this pool if there may be many families, or if members clear parts for themselves.** It tells what CA31L tells, and was never clearly slower.
 2. **For a single family, CA31L alone is enough.** Its charge is cheap there.
 3. **Keep CA31L's charge as the definition.** The table is a fast way to the same number.
-4. **Repair CA31K's table in the same way if it is used by itself.** That is two small changes, with proofs by `refl`.
 
 No decision of Tim's is needed for this step to land.
