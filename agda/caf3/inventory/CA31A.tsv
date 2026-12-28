@@ -1,0 +1,12 @@
+# Step CA31A. ../gate.py explains the kinds.
+driver	ca31a/Main.agda	--cubical-compatible	CA31A.Program as a program; what ca31a/run.py runs
+library	ca31a/ca31a.agda-lib	name: cleap-agda-ca31a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA31A/Charge.agda	--safe --cubical-compatible
+core-root	clients/CA31A/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA31A/Program.agda	--safe --cubical-compatible	reads the requests and prints the replies
+core-root	clients/CA31A/Same.agda	--safe --cubical-compatible
+core-root	clients/CA31A/Stock.agda	--safe --cubical-compatible
+refused	test/refused/CA31A/ChargeArgument.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31A/OldCharge.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31A/OtherSupply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA31A/SwappedDraws.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
