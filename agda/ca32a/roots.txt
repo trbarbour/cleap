@@ -1,0 +1,5 @@
+clients/CA32A/Sums.agda
+clients/CA32A/Problems.agda
+clients/CA32A/Loops.agda
+clients/CA32A/Exact.agda
+clients/CA32A/Controls.agda
