@@ -1,0 +1,19 @@
+# Step M145: `#logic_neg_find` with 1,024 bits for every sum, outside the build. `run.sh` says how to use it.
+name = "M145Measure"
+defaultTargets = ["Equal", "m145"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Equal"
+
+[[lean_exe]]
+name = "m145"
+root = "Staged"
