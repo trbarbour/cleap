@@ -8,7 +8,7 @@ doc/TASK-LEAN-AFTER-1147.md M144; doc/reports/REPORT-M144.md. `#logic_neg_find` 
 
 * `First`: **how the fast way ended**, as a value that is there before the table is asked: the command's own `Why`, the stage, and every limit of the search that was in the way (step M135's `Barrier`).
 * `Stopped`: **where the table stopped**: the stage, the limit, and the cuts of its round if they had been read.
-* `resource?`: the only errors that count as a stop are Lean's two limits, and in the kernel its three (`M128Verdict.Limit`). An interruption and every other error are thrown on.
+* `resource?`: the only errors that count as a stop are Lean's two limits, and in the kernel its three (`M128Verdict.Limit`). An interruption is thrown on, and so is every other error, except in the two parts that the command can do without.
 * `Reply.text`: a pure function. **So the message needs none of the budget that has just run out.**
 
 The parts are read in the order of `#logic_neg_find`, by the same functions. `watch` runs at the start of each stage. It does nothing in the command, and the tests use it to interrupt a stage, to use up its budget, or to fail in it.
@@ -150,11 +150,8 @@ def within {α ε : Type} (stop : Resource → MetaM ε) (x : MetaM α) : Except
     | some r => return .error (← stop r)
     | none => throw e
 
-/-- `x`, or `none` where a limit of Lean's stopped it. This is for the parts that the command can do without. Any other error, and an interruption, is thrown on. -/
-def orNone {α : Type} (x : MetaM (Option α)) : MetaM (Option α) := do
-  match ← (within pure x).run with
-  | .ok y => return y
-  | .error _ => return none
+/-- `x`, or `none` where it has an error. This is for the parts that the command can do without, and it always went on without them. Only an interruption is thrown on. (Step M144 threw every error on that is no limit. Step M143A didn't take that over, since it is another question.) -/
+def orNone {α : Type} (x : MetaM (Option α)) : MetaM (Option α) := tryCatchRuntimeEx x fun _ => return none
 
 /-- With the value that it has here. -/
 def Limit.of : Resource → CoreM Limit

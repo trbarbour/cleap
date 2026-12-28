@@ -14,4 +14,7 @@ python3 -B summary.py quiet "$out" > "$out/keys"
 [ -d "$out/files" ] || python3 -B make.py files "$out"
 python3 -B run.py "$out/files" 1 5
 python3 -B run.py "$out/quiet" 1 1
-python3 -B summary.py tables "$out" > "$out/recorded.txt"
+[ -d "$out/pair" ] || python3 -B make.py pair "$out"
+python3 -B run.py "$out/pair" 1 1
+python3 -B summary.py pack "$out"
+python3 -B summary.py tables > recorded.txt

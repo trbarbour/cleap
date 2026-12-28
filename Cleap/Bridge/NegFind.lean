@@ -14,7 +14,7 @@ It says that the query has a result, with the private numbers, or that it has no
 used.** So it can answer where the table, as `#logic_neg_show` displays it, has no rule that applies.
 
 * **The request** is read in rows (`problem`). A requested value of a result that is a sum, a total for instance, has rows too (step M143).
-* **The search** is an untrusted program, with one limit for the length of every number (`evenLimits`, step M145). **Lean's kernel checks what the message says**, on the query's own term and input.
+* **The search** is an untrusted program with limits of its own (`limits`). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **Otherwise the table is asked**, as `#logic_neg_show` does, and the message begins with the reason. If the table stops at one of Lean's limits, the message has both reasons (step M144).
 
 The fast way has a quarter of Lean's heartbeat limit, and the search has limits of its own. So what they can cost is bounded, and most of the limit is kept for the table.
@@ -30,27 +30,25 @@ open Cleap.Bridge.NegTableGen (operandNames)
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M144Stops (Watch First Stage within over look after)
 
-/-- One limit for every number: a table, a sum of the rounds, and the last sum. -/
-def evenLimits : M92Joint.Limits := { caps := { table := 1024, rounds := 1024, final := 1024 } }
-
-/-- **What the search is asked, and what its answer means.** -/
+/-- **What the search is asked.** -/
 structure Problem where
   known : Known
   /-- The query, with its result as one plain sum where the requested value needs that. -/
   body : Expr
   names : List String
   rows : List Con
-  /-- The statement for the kernel. -/
-  claim : Direct → MetaM Claim
+
+/-- What an answer of the search means: the statement for the kernel, with its proof. -/
+abbrev Meaning := Direct → MetaM Claim
 
 /-- The request in rows, or why the search isn't for it. **A requested value whose equation isn't read as it stands, or whose result is no sum, is read once more with the result as one plain sum.** -/
-def problem (a : Asked) : MetaM (Except Why Problem) := do
+def problem (a : Asked) : MetaM (Except Why (Problem × Meaning)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
-  let finish (body rows : Expr) (claim : Direct → MetaM Claim) : MetaM (Except Why Problem) := do
+  let finish (body rows : Expr) (claim : Meaning) : MetaM (Except Why (Problem × Meaning)) := do
     let some (n, gs) ← read? (Nat × List Con) rows | return .error (.unread "guards")
-    return .ok ⟨k, body, privateNames n (← operandNames a.type.getAppArgs), gs, claim⟩
+    return .ok (⟨k, body, privateNames n (← operandNames a.type.getAppArgs), gs⟩, claim)
   match w with
   | none => finish t.body (← mkAppM ``rows #[k.nums, t.body, k.value]) fun d => d.claim t k
   | some w =>
@@ -64,7 +62,7 @@ def problem (a : Asked) : MetaM (Except Why Problem) := do
 def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM Direct := do
   let stage {α : Type} (s : Stage) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, s, []⟩) (do watch s; x)
   let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
-  let p ← match ← stage .request (problem a) with
+  let (p, claim) ← match ← stage .request (problem a) with
     | .ok p => pure p
     | .error w => ended .request w
   let ((found, barriers), spent) ← stage .search do
@@ -83,12 +81,12 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
       let us := y.reverse
       let some (some r) ← check do read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
       pure (Direct.yes p.names us r)
-  match ← check do confirms? (← p.claim found) with
+  match ← check do confirms? (← claim found) with
   | none => return found
   | some w => ended .check w
 
 /-- **The reply.** The fast way has one part in `part` of the heartbeat limit, and the rest is kept for the table. -/
-def respond (a : Asked) (lim : M92Joint.Limits := evenLimits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
+def respond (a : Asked) (lim : M92Joint.Limits := limits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
   after watch a (← withShare part (answer watch a lim).run)
 
 /-- `#logic_neg_find e`, for an answer `e`: whether the query has a result at the request's input, or whether the requested value is one. It has the recursion depth of

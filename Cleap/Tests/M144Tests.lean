@@ -34,10 +34,10 @@ Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 set_option maxHeartbeats 2000 in
 #m144_find far.replyAny (Request.any far.input) runFar
 
-/-! `#logic_neg_find` has this form since step M143A. It allows longer sums, so here another limit stops the search. -/
+/-! `#logic_neg_find` has this form since step M143A. -/
 
 /--
-error: #logic_neg_find: undecided: the query's table was asked, since the fast way used up its share of Lean's heartbeat limit, while the search ran,
+error: #logic_neg_find: undecided: the query's table was asked, since the fast search reached one of its own limits (a divisor wasn't tried; the length of a sum in a round; the length of the last sum, about 257 bits),
 and it stopped at Lean's heartbeat limit (2000), while its reply was read.
 cuts of the round, read but not checked by the kernel: none
 Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
@@ -188,7 +188,7 @@ info: settle
   interrupt: interrupted
   beats: both: the fast search reached one of its own limits (the number of rounds) | Lean's heartbeat limit (200000), while a proof was looked for that its inputs are defined, without cuts
   depth: the table's reply, since the fast search reached one of its own limits
-  other: thrown: a fault
+  other: the table's reply, since the fast search reached one of its own limits
 ---
 info: names
   interrupt: interrupted
@@ -217,14 +217,14 @@ info: evidence
 #guard_msgs in
 run_elab do outcomes (← `(odd.replyAny (Request.any odd.input) runO)) idle [.settle, .names, .round, .reply, .evidence]
 
-/-! The command goes on without what `seek` looks for if that stops, and then reads the whole record. If the heartbeats are gone, this can't end well, and the stage that used them up is named. -/
+/-! The command goes on without what `seek` looks for if that fails or stops, and then reads the whole record. If the heartbeats are gone, this can't end well, and the stage that used them up is named. -/
 
 /--
 info: seek
   interrupt: interrupted
   beats: both: the fast search reached one of its own limits (the number of rounds) | Lean's heartbeat limit (200000), while a rule left out was looked for, with cuts
   depth: the table's reply, since the fast search reached one of its own limits
-  other: thrown: a fault
+  other: the table's reply, since the fast search reached one of its own limits
 -/
 #guard_msgs in
 run_elab do outcomes (← `(strip.replyAny (Request.any strip.input) runS)) idle [.seek]

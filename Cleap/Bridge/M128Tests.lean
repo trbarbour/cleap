@@ -195,7 +195,7 @@ def shown : CommandElabM Unit := do
   let t ← IO.CancelToken.new
   t.set
   let o ← scratch do
-    let x : MetaM (Except NegShow.Unconfirmed Unit) := withTheReader Core.Context ({ · with cancelTk? := some t }) do
+    let x : MetaM (Except (NegShow.Unconfirmed MessageData) Unit) := withTheReader Core.Context ({ · with cancelTk? := some t }) do
       NegShow.confirms { statement := mkConst ``True, proof := mkConst ``True.intro }
     match ← x with
     | .ok () => return "confirmed"

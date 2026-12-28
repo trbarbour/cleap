@@ -1,11 +1,10 @@
 import Cleap.Bridge.AddRefRec
-import Cleap.Bridge.M145Equal
 import Cleap.Bridge.NegFind
 
 /-!
-# Cleap.Tests.M143ATests: what steps M143 to M146 brought to `#logic_neg_find` and `#logic_neg_show` (step M143A)
+# Cleap.Tests.M143ATests: what steps M143, M144 and M146 brought to `#logic_neg_find` and `#logic_neg_show` (step M143A)
 
-doc/reports/REPORT-M143A.md. Tim approved the four on 28 December 2026 (doc/DECISION-M143-M146.md). `NegFindTests` and `M144Tests` have the rest: each reason to ask the table, and both stops at every stage.
+doc/reports/REPORT-M143A.md. Tim approved them on 28 December 2026 (doc/DECISION-M143-M146.md). `NegFindTests` and `M144Tests` have the rest: each reason to ask the table, and both stops at every stage.
 -/
 
 open Cleap.Std (N)
@@ -101,28 +100,6 @@ cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
 #logic_neg_find either.reply (Request.value either.input (.ofNat 2)) runE
-
-/-! ## One limit for every number (step M145) -/
-
-/-- The longer limits are the ones that step M145's theorems are about. -/
-example : evenLimits = M145Equal.wider limits 1024 1024 := rfl
-
-/-- `2c·a = 2c·b + c` for `c = 10⁷⁷`: the last sum needs 257 bits. Step LU4's limit was 256, and the table was asked. -/
-@[logic] def far : N :=
-  let a : N := free; let b : N := free
-  atom!(200000000000000000000000000000000000000000000000000000000000000000000000000000 * a =
-    200000000000000000000000000000000000000000000000000000000000000000000000000000 * b + 100000000000000000000000000000000000000000000000000000000000000000000000000000) &> a
-#guard_msgs (drop info) in #logic_graph far
-#guard_msgs (drop info) in #logic_neg_table far rules [guardAtom, letFree]
-def runF : RunReport far.ctx far.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
-/--
-info: no result at this input, since these can't hold together:
-  guard 1: 200000000000000000000000000000000000000000000000000000000000000000000000000000·a ≤ 200000000000000000000000000000000000000000000000000000000000000000000000000000·b + 100000000000000000000000000000000000000000000000000000000000000000000000000000
-  guard 1: 200000000000000000000000000000000000000000000000000000000000000000000000000000·b + 100000000000000000000000000000000000000000000000000000000000000000000000000000 ≤ 200000000000000000000000000000000000000000000000000000000000000000000000000000·a
-found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
--/
-#guard_msgs in
-#logic_neg_find far.replyAny (Request.any far.input) runF
 
 /-! ## The commands as data -/
 

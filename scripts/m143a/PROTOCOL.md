@@ -2,7 +2,10 @@
 
 `doc/DECISION-M143-M146.md` asks for a combined rehearsal and isolated timings before the four changes land. The briefs are M152, M153 and M156 of `doc/TASK-LEAN-AFTER-1201.md`. M153's part is `Cleap/Tests/M143ATests.lean` and `Cleap/Tests/M144Tests.lean`.
 
-**The sides** (`Trial.lean`). For `#logic_neg_find`: `before`, each change alone (`totals` M143, `reasons` M144, `limits` M145), and `now`, the command itself. `again` is `before` a second time, for the noise. For `#logic_neg_show`: `last` and `first`, by where the names are read (M146). Every side has the new check by the kernel, which tells a stop from a refusal. `before.jsonl.xz` has what the command said before any change, so `before` is compared with that.
+**The sides** (`Trial.lean`). For `#logic_neg_find`: `before`, each change alone (`totals` M143, `reasons` M144, `limits` M145), `four`, with these three together, and `now`, the command itself. `again` is `before` a second time, for the noise. For `#logic_neg_show`: `last` and `first`, by where the names are read (M146). Every side has the new check by the kernel, which tells a stop from a refusal. `before.jsonl.xz` has what the command said before any change, so `before` is compared with that.
+
+**Changed during the runs.** Step M155 found that 1,024 bits for every number can lose settled answers of made-up requests. So the longer limits left the change until Tim decides, and `now` became the command without them. The sweep and the first quiet runs, of the sums and the clients, had been made with all four changes. They are kept as `four`. Then `now` had a sweep of
+its own, and quiet runs of the matrix and of all requests that stop twice, in place of every request above a second.
 
 ## 1. Sweep: what is said
 

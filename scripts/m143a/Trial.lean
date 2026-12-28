@@ -1,12 +1,13 @@
 import Names
 import Cleap.Bridge.NegFind
+import Cleap.Bridge.M145Equal
 
 /-!
 # The two question commands, and what they were before step M143A
 
 `trial KEY TURN HOW "SIDES" e` asks each side for the answer `e` and prints one line of JSON for each. `TURN` says which side is first. `HOW` is `alone`, on a thread of its own, or `here`, on the thread of the file, as a user has it.
 
-The sides for `#logic_neg_find`: `before`, `totals` (step M143 alone), `reasons` (M144 alone), `limits` (M145 alone) and `now`. `again` is `before` once more, so that the noise can be seen. For `#logic_neg_show`: `last` has the names after the record, as before, and `first` before it (M146).
+The sides for `#logic_neg_find`: `before`, `totals` (step M143 alone), `reasons` (M144 alone), `limits` (M145 alone), `four` (these three together) and `now`, the command, which has no longer limits. `again` is `before` once more, so that the noise can be seen. For `#logic_neg_show`: `last` has the names after the record, as before, and `first` before it (M146).
 Both have the new check by the kernel, and say in which part they stopped. `show` is the command itself.
 -/
 
@@ -42,10 +43,14 @@ def totals (a : Asked) : MetaM NegFind.Reply := do
     let settled ← tryCatchRuntimeEx (do if let some s ← a.settle? then return some s else M115Parts.mix? a) fun _ => return none
     return .table f.why (← NegTableGen.operandNames a.type.getAppArgs) (← a.record settled)
 
+/-- Step M145's: 1,024 bits everywhere. -/
+def even : M92Joint.Limits := M145Equal.wider NegFind.limits 1024 1024
+
 def side (s : String) (e : Term) : CommandElabM Unit := do
   match s with
   | "before" | "again" => asked findCmd e fun a => do logInfo (← NegFind.reply a).text
-  | "limits" => asked findCmd e fun a => do logInfo (← NegFind.reply a NegFind.evenLimits).text
+  | "limits" => asked findCmd e fun a => do logInfo (← NegFind.reply a even).text
+  | "four" => asked findCmd e fun a => do (← NegFind.respond a even).say findCmd
   | "totals" => asked findCmd e fun a => do logInfo (← totals a).text
   | "reasons" => elabCommand (← `(command| #m144_find $e))
   | "now" => elabCommand (← `(command| #logic_neg_find $e))

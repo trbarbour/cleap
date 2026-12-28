@@ -3,6 +3,7 @@
 
     make.py sweep DIR          # every request once, each side on a thread of its own: DIR/sweep/*.lean
     make.py quiet DIR KEYS     # five rounds of the requests named in the file KEYS: DIR/quiet/*.lean
+    make.py pair DIR           # `digits:9` for `#logic_neg_show`, eight times with the names last and first in turn
     make.py files DIR          # `#logic_neg_show` with several commands in a file: DIR/files/*.lean
 """
 from __future__ import annotations
@@ -19,7 +20,7 @@ sys.path[:0] = [str(HERE.parent / d) for d in ("m143", "lu4", "m135b", "lu3")]
 import importlib.util  # noqa: E402
 from types import ModuleType  # noqa: E402
 
-FIND = ("before", "totals", "reasons", "limits", "now")
+FIND = ("before", "totals", "reasons", "limits", "four", "now")
 QUIET = ("before", "again", "now")
 SHOW = ("last", "first")
 ROUNDS = 5
@@ -151,6 +152,9 @@ def main(args: list[str]) -> None:
             write(Path(d) / "quiet", [*sums(ask), *clients(ask), *samples(Path(d), ask, 4)])
         case ["files", d]:
             write(Path(d) / "files", several(Path(d)))
+        case ["pair", d]:
+            ask = asking(SHOW, 8, "alone", lambda k: k == "sample|digits:9")
+            write(Path(d) / "pair", samples(Path(d), ask, 1))
         case _:
             sys.exit(__doc__)
 

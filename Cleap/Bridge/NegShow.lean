@@ -371,13 +371,15 @@ def Asked.settle? (a : Asked) : MetaM (Option (Expr × Expr)) := do
 def Claim.about (c : Claim) (own same : Expr) : MetaM Claim :=
   return { statement := ← mkEq own c.statement.appArg!, proof := ← mkEqTrans (← mkCongrArg own.appFn! same) c.proof }
 
-/-- **Why the kernel didn't confirm a claim.** Only the first of these says anything about the claim. -/
-inductive Unconfirmed where
-  | refused (why : MessageData)
-  /-- The check wasn't finished, so nothing is decided. -/
-  | stopped (limit : M128Verdict.Limit) (why : MessageData)
+/-- **Why the kernel didn't confirm a claim.** Only the first of these says anything about the claim.
 
-instance : ToMessageData Unconfirmed := ⟨fun | .refused m | .stopped _ m => m⟩
+`μ` is `MessageData`. As in `M128Verdict.Verdict`, a parameter keeps the theorems that Lean makes for the type free of the axiom of choice, which `MessageData` needs. -/
+inductive Unconfirmed (μ : Type) where
+  | refused (why : μ)
+  /-- The check wasn't finished, so nothing is decided. -/
+  | stopped (limit : M128Verdict.Limit) (why : μ)
+
+instance : ToMessageData (Unconfirmed MessageData) := ⟨fun | .refused m | .stopped _ m => m⟩
 
 /-- How a kernel check ended that didn't accept. -/
 inductive Ending where
@@ -394,7 +396,7 @@ def Ending.of : Kernel.Exception → Ending
   | _ => .refused
 
 /-- An interruption is thrown on. -/
-def Unconfirmed.of (x : Kernel.Exception) : MetaM Unconfirmed := do
+def Unconfirmed.of (x : Kernel.Exception) : MetaM (Unconfirmed MessageData) := do
   let why := x.toMessageData (← getOptions)
   match Ending.of x with
   | .interrupted => throwInterruptException
@@ -408,14 +410,14 @@ def remedy? : M128Verdict.Limit → Option String
   | .memory => none
 
 /-- The error where the kernel hasn't confirmed what is about to be shown. **A check that stopped is undecided**, and no refusal. -/
-def Unconfirmed.text : Unconfirmed → MessageData
+def Unconfirmed.text : Unconfirmed MessageData → MessageData
   | .refused why => m!"{showCmd}: the kernel does not confirm the reply read by reduction: {why}"
   | .stopped l _ =>
     let more := ((remedy? l).map fun o => s!"\nUse {o} to raise it.").getD ""
     m!"{showCmd}: undecided: the kernel's check of the reply read by reduction stopped at {l.text}{more}"
 
 /-- The kernel's verdict on a claim, under the limits of the options, as for any declaration. The environment isn't changed. An interruption is thrown on. -/
-def confirms (c : Claim) : MetaM (Except Unconfirmed Unit) := do
+def confirms (c : Claim) : MetaM (Except (Unconfirmed MessageData) Unit) := do
   let opts ← getOptions
   let decl := .thmDecl { name := `_logicNegShow, levelParams := [], type := c.statement, value := c.proof }
   match (← getEnv).addDeclCore (Core.getMaxHeartbeats opts).toUSize (maxRecDepth.get opts).toUSize decl (← readThe Core.Context).cancelTk? with
