@@ -1,0 +1,4 @@
+Cleap.Tests.REP135Queries.both.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP135Queries.flip.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.REP135Queries.late.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.REP135Queries.maybe.L: internal 1 over future frames; public: fixed; no call site observed uses one
