@@ -1,0 +1,111 @@
+group      asked  yes other   no differ | exactly  never atLeast stopped | inputs  M157   now | requests with an exact repair, M157 and now | searches, ms for one repair: median, 95%, most
+desks x1       5    2     0    3      0 |      16    176       0       0 |     96    18    16 |    3    3 | 1 6, 262 806 1050
+desks x4       5    2     0    3      0 |      16    176       0       0 |     96    18    16 |    3    3 | 1 9, 314 920 1522
+weeks x1      26   18     0    8      0 |      25    183       0       0 |    104    27    25 |    8    8 | 1 3, 124 329 612
+weeks x4      26   18     0    8      0 |      25    183       0       0 |    104    27    25 |    8    8 | 1 6, 118 306 470
+weeks x60     26   18     0    8      0 |      25    183       0       0 |    104    27    25 |    8    8 | 1 12, 158 403 536
+new desks     60    0     0   60      0 |     183   3657       0       0 |   1920   252   183 |   43   54 | 1 6, 201 572 1391
+new weeks     60    0     0   60      0 |     133   1427       0       0 |    780   195   133 |   50   60 | 1 6, 93 251 513
+systems       60    1     0   59      0 |      36    458       0       0 |    247    68    36 |   16   23 | 1 15, 27 67 206
+halves        60   27     0   33      0 |      86    174       0       0 |    130    34    86 |   25   33 | 1 8, 46 99 127
+shifts       210    0     0  210      0 |     420    420       0       0 |    420     0   420 |    0  210 | 2 9, 25 53 92
+
+how step M157's ends for an input turned out (up and down together):
+     16 desks x1: exactly -> exactly and never
+      2 desks x1: short -> never
+     78 desks x1: unused -> never
+     16 desks x4: exactly -> exactly and never
+      2 desks x4: short -> never
+     78 desks x4: unused -> never
+     27 halves: exactly -> exactly and never
+      7 halves: short -> exactly and never
+     40 halves: unused -> never
+     52 halves: withheld -> exactly and never
+      4 halves: withheld -> never
+    158 new desks: exactly -> exactly and never
+      1 new desks: never -> never
+     25 new desks: short -> exactly and never
+     69 new desks: short -> never
+   1667 new desks: unused -> never
+    115 new weeks: exactly -> exactly and never
+     18 new weeks: short -> exactly and never
+     62 new weeks: short -> never
+    585 new weeks: unused -> never
+     21 systems: exactly -> exactly and never
+     30 systems: never -> never
+     11 systems: short -> exactly and never
+     36 systems: short -> never
+    145 systems: unused -> never
+      4 systems: withheld -> exactly and never
+     25 weeks x1: exactly -> exactly and never
+      2 weeks x1: short -> never
+     77 weeks x1: unused -> never
+     25 weeks x4: exactly -> exactly and never
+      2 weeks x4: short -> never
+     77 weeks x4: unused -> never
+     25 weeks x60: exactly -> exactly and never
+      2 weeks x60: short -> never
+     77 weeks x60: unused -> never
+
+no answer, or another one than with 1,024 bits:
+
+ms, median of five: middle request, 95%, slowest
+  new desks, plain    371    463    492
+  new desks, up       106    652    736
+  new desks, down     105    208    239
+  new weeks, plain    149    166    171
+  new weeks, up        55    240    246
+  new weeks, down      54    101    110
+
+repairs that take more than 100 ms on top of the plain reply, ms up and down:
+  new desks, ben=5 maThu=6: 612 199
+  new desks, needMon=2 ben=3 lbMon=2: 104 106
+  new desks, cyn=5 lbMon=1 mcWed=5: 643 198
+  new desks, needMon=11: 115 105
+  new desks, needTue=5: 712 239
+  new desks, needWed=9 laThu=2: 632 226
+  new desks, ben=5 mcMon=6: 613 199
+  new desks, needMon=11 mcMon=0: 107 108
+  new desks, needThu=6 mbMon=7: 629 194
+  new desks, ada=5 maWed=6: 184 187
+  new desks, mbThu=0: 112 110
+  new desks, ben=4 lbWed=0: 207 195
+  new desks, needWed=11: 110 99
+  new desks, needThu=10 lcTue=2: 110 112
+  new desks, lbThu=3 mbMon=1 mcMon=0: 104 101
+  new desks, cyn=3: 182 180
+  new desks, mbThu=0 mcWed=7: 102 107
+  new desks, maMon=0 mbThu=5: 109 126
+  new desks, ben=3 laWed=4 mbMon=0: 165 143
+  new desks, needMon=9 ada=13: 652 199
+  new desks, ben=4 maThu=6 mbWed=6: 187 188
+  new desks, needTue=8 maWed=5 mcMon=0: 117 102
+  new desks, needTue=6 cyn=3: 205 200
+  new desks, ben=5 lcTue=3: 620 203
+  new desks, needThu=9: 141 120
+  new desks, needTue=9: 105 106
+  new desks, needWed=10 mcMon=7: 736 198
+  new desks, needThu=8 maMon=9 mbTue=5: 650 194
+  new desks, needTue=8 lcMon=1 mbMon=6: 107 125
+  new desks, needMon=7: 604 188
+  new desks, needWed=9: 623 195
+  new desks, maMon=7 mcTue=0: 103 101
+  new desks, needThu=9 maThu=7 mcTue=5: 198 179
+  new desks, ben=5 lbWed=1 mcMon=7: 625 199
+  new desks, needThu=6: 611 208
+  new weeks, benWeek=3 adaThu=6 benTue=3: 238 94
+  new weeks, benWeek=3: 226 96
+  new weeks, benMon=0 benTue=0: 237 110
+  new weeks, adaWeek=2: 244 98
+  new weeks, adaWeek=4 adaMon=4 benTue=7: 240 101
+  new weeks, adaWeek=4 benTue=5 benWed=4: 236 92
+  new weeks, adaWeek=3: 227 93
+  new weeks, benWeek=3 benTue=6: 233 96
+  new weeks, adaWeek=4 adaThu=2 benFri=3: 221 98
+  new weeks, benTue=0: 246 110
+  new weeks, benWeek=4 benWed=7: 223 92
+  new weeks, benWeek=4 adaFri=3 benTue=1: 218 94
+  new weeks, adaWeek=3 benWeek=6 benThu=5: 221 90
+  new weeks, benWeek=3 benTue=0: 233 99
+
+wrong: 0

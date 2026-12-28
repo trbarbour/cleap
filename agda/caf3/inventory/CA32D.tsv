@@ -1,0 +1,10 @@
+# Step CA32D. ../gate.py explains the kinds.
+driver	ca32d/Main.agda	--cubical-compatible	CA32D.Program as a program; what ca32d/run.py compares, counts and times
+library	ca32d/ca32d.agda-lib	name: cleap-agda-ca32d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32D/Many.agda	--safe --cubical-compatible
+core-root	clients/CA32D/Right.agda	--safe --cubical-compatible
+support-root	clients/CA32D/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA32D/Added.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32D/FourTimes.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32D/Unsolved.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

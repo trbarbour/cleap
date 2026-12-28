@@ -1,0 +1,11 @@
+# Step CA32C. ../gate.py explains the kinds.
+driver	ca32c/Main.agda	--cubical-compatible	CA32C.Program as a program; what ca32c/run.py compares, counts and measures
+library	ca32c/ca32c.agda-lib	name: cleap-agda-ca32c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA32C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA32C/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA32C/Indexed.agda	--safe --cubical-compatible
+core-root	clients/CA32C/Look.agda	--safe --cubical-compatible
+core-root	clients/CA32C/Same.agda	--safe --cubical-compatible
+support-root	clients/CA32C/Program.agda	--safe --cubical-compatible	answers the requests of CA31C.Program, with hunts by index or by list as further ways; what ca32c/run.py compares when compiled
+refused	test/refused/CA32C/IndexAlwaysLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA32C/OneIndexForAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

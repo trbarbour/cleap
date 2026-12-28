@@ -1,0 +1,16 @@
+T is 56811, and the page after it has 50,000 transitions; the start of a process takes 5 ms (4 to 6)
+stores | what is done | median ms (least to most) | allocated MB | most live MB | symbols sent
+lists | one desk that never stops | 931 (836 to 1204) | 989.3 | 0.49 | 223
+lists | the first desk, whose second page is declined, with its last frame | 496 (411 to 530) | 588.3 | 0.49 | 228
+lists | a second desk with T | 472 (420 to 533) | 578.2 | 0.49 | 24
+lists | a second desk with 2 T | 908 (862 to 963) | 979.2 | 0.49 | 167
+lists | a second desk with T that keeps the old search | 1293 (1232 to 1547) | 979.1 | 115.96 | 167
+lists | a second desk with T - 1 | 5 (5 to 6) | 0.2 | 0.05 | 16
+lists | desks with T - 1, T and 2 T | 1430 (1233 to 1613) | 1557.4 | 0.49 | 207
+compressed | one desk that never stops | 540 (385 to 859) | 1058.3 | 0.76 | 223
+compressed | the first desk, whose second page is declined, with its last frame | 269 (225 to 336) | 622.6 | 0.72 | 228
+compressed | a second desk with T | 290 (238 to 344) | 612.5 | 0.70 | 24
+compressed | a second desk with 2 T | 516 (410 to 967) | 1048.1 | 0.76 | 167
+compressed | a second desk with T that keeps the old search | 905 (781 to 1020) | 1048.1 | 115.67 | 167
+compressed | a second desk with T - 1 | 6 (5 to 8) | 0.2 | 0.05 | 16
+compressed | desks with T - 1, T and 2 T | 850 (721 to 915) | 1660.6 | 0.76 | 207

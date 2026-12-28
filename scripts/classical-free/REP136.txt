@@ -1,0 +1,3 @@
+# Step REP136 (doc/TASK-LEAN-AFTER-1258.md): parts that agree and come from no words, an experiment.
+Cleap/Bridge/REP136Swaps.lean
+Cleap/Tests/REP136Triples.lean
