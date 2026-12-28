@@ -2,6 +2,15 @@ import Cleap.Bridge.M125Lazy
 
 /-!
 # Cleap.Bridge.M160Fewer: the named rows alone show the contradiction again (step M160, an experiment)
+
+doc/TASK-LEAN-AFTER-1201.md M160; doc/reports/REPORT-M160.md. Step M109 names the rows behind a contradiction of step M53. **Here the same search, on these rows alone, shows a contradiction again.** So the names are enough
+to find a derivation again, and nothing else has to be kept. No rule of the library and no table reads this module.
+
+* `Like`: two rows that are the same up to positive factors. The search on fewer rows takes unknowns out with smaller common multiples, so its rows are like the ones of the search on all rows, not equal to them.
+  `cut_like`, `join_like`: this stays so through a link, also for a condition on remainders.
+* `Some_`: a list with some of the things of another one, in their order. `needs_fewer`: what a link leaves of fewer rows is some of what it leaves of all. `need_copy`: what comes from the named rows is there.
+* `go_never`: a row that can't hold is still one at the end, whatever is taken out. The search on fewer rows can meet one earlier.
+* `go_fewer`, **`named_show`**: the search on the named rows, in the order in which they stand, shows a contradiction with the same limit and the same order of unknowns.
 -/
 
 namespace Cleap.Bridge.M160Fewer

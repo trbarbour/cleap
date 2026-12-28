@@ -3,6 +3,18 @@ import Cleap.Bridge.M160Fewer
 
 /-!
 # Cleap.Bridge.M160Replay: a derivation for every "no solution" that is kept (step M160, an experiment)
+
+doc/TASK-LEAN-AFTER-1201.md M160; doc/reports/REPORT-M160.md. Step M151 knows sometimes that rows have no solution and has no derivation to show: beside a condition on remainders, and where the names of the rows stay
+while a new search on the rows of the moment finds nothing. **Here whoever is told "no solution" can have a derivation**, which step M23's check accepts for the rows of the moment. No rule of the library and no table
+reads this module.
+
+* `evidence`: **every contradiction that step M53 shows has a derivation**, also beside a condition on remainders (`beside`).
+* `bring`, `bringAll`: an old row, or a tighter one, derived in at most three lines from the row that stands in its place and says as much. `graft`: a derivation about the old rows goes on after these lines.
+* `Proof`: a derivation about old rows, with the places of the rows that say as much. `Proof.shown`: written for the rows of the moment, on demand. `stays`: it stays where its names would. `Proof.renew`: if the new row says
+  less, the derivation may still hold for it.
+* `Names`: only the old rows, enough for the search to show the contradiction again. `Names.prove`: the derivation, found again.
+* `Way`: after a question, keep the derivation or only the names. `State`, `start`, `turn`: a stream of edits. There is no third state, of a contradiction without a derivation.
+* **`always`: whoever asks gets a derivation exactly if "no solution" is known.** `asks_nothing`: asking doesn't change what is known at that moment. `State.sound`, `State.finds`, `State.excl_term`: as in step M142.
 -/
 
 namespace Cleap.Bridge.M160Replay
