@@ -1,0 +1,239 @@
+round,case,way,elapsed s,cpu s,allocated MB
+1,startup,,0.00336,0.00314,0.077
+1,"long, 1 probe loses",list,0.02582,0.02505,8.595
+1,"long, 1 probe loses",index,0.00839,0.00779,4.312
+1,"long, 1 probe loses",no probe,0.00334,0.00316,0.207
+1,"long, 2 probes find a path",list,0.04367,0.04272,8.832
+1,"long, 2 probes find a path",index,0.01280,0.01225,6.124
+1,"long, 2 probes find a path",no probe,0.00466,0.00345,0.207
+1,"twice as long, 1 probe loses",list,0.17135,0.17069,35.334
+1,"twice as long, 1 probe loses",index,0.01447,0.01435,15.921
+1,"twice as long, 1 probe loses",no probe,0.00380,0.00333,0.207
+1,"half as long, 1 probe loses",list,0.00617,0.00606,2.474
+1,"half as long, 1 probe loses",index,0.00383,0.00366,1.343
+1,"half as long, 1 probe loses",no probe,0.00326,0.00299,0.207
+1,"computed, up to 120, 1 probe",list,0.37049,0.36879,82.247
+1,"computed, up to 120, 1 probe",index,0.36152,0.36128,81.947
+1,"computed, up to 120, 1 probe",no probe,0.00398,0.00345,0.207
+1,"no path, 2 probes",list,0.00635,0.00611,1.863
+1,"no path, 2 probes",index,0.00393,0.00378,1.323
+1,"no path, 2 probes",no probe,0.00324,0.00298,0.207
+1,"no path, 128 probes",list,0.04013,0.03961,9.083
+1,"no path, 128 probes",index,0.00880,0.00814,7.036
+1,"no path, 128 probes",no probe,0.00378,0.00315,0.207
+1,"short, no path, 2 probes",list,0.00391,0.00349,0.885
+1,"short, no path, 2 probes",index,0.00391,0.00335,0.675
+1,"short, no path, 2 probes",no probe,0.00320,0.00274,0.207
+1,"short, no path, 128 probes",list,0.00970,0.00963,5.936
+1,"short, no path, 128 probes",index,0.00565,0.00523,4.221
+1,"short, no path, 128 probes",no probe,0.00329,0.00297,0.207
+1,"both-after, 2 probes",list,0.00396,0.00349,0.854
+1,"both-after, 2 probes",index,0.00351,0.00327,0.741
+1,"both-after, 2 probes",no probe,0.00350,0.00309,0.120
+1,"very short, 9 probes",list,0.00331,0.00295,0.171
+1,"very short, 9 probes",index,0.00322,0.00280,0.154
+1,"very short, 9 probes",no probe,0.00331,0.00305,0.120
+2,"very short, 9 probes",no probe,0.00282,0.00276,0.120
+2,"very short, 9 probes",index,0.00326,0.00286,0.154
+2,"very short, 9 probes",list,0.00325,0.00297,0.171
+2,"both-after, 2 probes",no probe,0.00355,0.00297,0.120
+2,"both-after, 2 probes",index,0.00337,0.00301,0.741
+2,"both-after, 2 probes",list,0.00332,0.00335,0.854
+2,"short, no path, 128 probes",no probe,0.00321,0.00284,0.207
+2,"short, no path, 128 probes",index,0.00564,0.00508,4.221
+2,"short, no path, 128 probes",list,0.01046,0.00986,5.936
+2,"short, no path, 2 probes",no probe,0.00328,0.00282,0.207
+2,"short, no path, 2 probes",index,0.00317,0.00306,0.675
+2,"short, no path, 2 probes",list,0.00330,0.00321,0.885
+2,"no path, 128 probes",no probe,0.00310,0.00258,0.207
+2,"no path, 128 probes",index,0.00719,0.00707,7.036
+2,"no path, 128 probes",list,0.03876,0.03818,9.083
+2,"no path, 2 probes",no probe,0.00332,0.00325,0.207
+2,"no path, 2 probes",index,0.00385,0.00379,1.323
+2,"no path, 2 probes",list,0.00642,0.00584,1.863
+2,"computed, up to 120, 1 probe",no probe,0.00318,0.00293,0.207
+2,"computed, up to 120, 1 probe",index,0.36222,0.36238,81.947
+2,"computed, up to 120, 1 probe",list,0.36499,0.36520,82.247
+2,"half as long, 1 probe loses",no probe,0.00384,0.00334,0.207
+2,"half as long, 1 probe loses",index,0.00379,0.00358,1.343
+2,"half as long, 1 probe loses",list,0.00605,0.00588,2.474
+2,"twice as long, 1 probe loses",no probe,0.00329,0.00284,0.207
+2,"twice as long, 1 probe loses",index,0.01248,0.01222,15.921
+2,"twice as long, 1 probe loses",list,0.14177,0.14129,35.334
+2,"long, 2 probes find a path",no probe,0.00330,0.00327,0.207
+2,"long, 2 probes find a path",index,0.01143,0.01102,6.124
+2,"long, 2 probes find a path",list,0.03890,0.03884,8.832
+2,"long, 1 probe loses",no probe,0.00402,0.00351,0.207
+2,"long, 1 probe loses",index,0.00657,0.00612,4.312
+2,"long, 1 probe loses",list,0.02487,0.02440,8.595
+2,startup,,0.00320,0.00306,0.077
+3,startup,,0.00321,0.00289,0.077
+3,"long, 1 probe loses",list,0.02616,0.02606,8.595
+3,"long, 1 probe loses",index,0.00684,0.00658,4.312
+3,"long, 1 probe loses",no probe,0.00332,0.00309,0.207
+3,"long, 2 probes find a path",list,0.04061,0.04031,8.832
+3,"long, 2 probes find a path",index,0.01199,0.01185,6.124
+3,"long, 2 probes find a path",no probe,0.00318,0.00309,0.207
+3,"twice as long, 1 probe loses",list,0.14796,0.14719,35.334
+3,"twice as long, 1 probe loses",index,0.01352,0.01306,15.921
+3,"twice as long, 1 probe loses",no probe,0.00330,0.00318,0.207
+3,"half as long, 1 probe loses",list,0.00625,0.00599,2.474
+3,"half as long, 1 probe loses",index,0.00385,0.00372,1.343
+3,"half as long, 1 probe loses",no probe,0.00319,0.00287,0.207
+3,"computed, up to 120, 1 probe",list,0.41815,0.41848,82.247
+3,"computed, up to 120, 1 probe",index,0.36413,0.36031,81.947
+3,"computed, up to 120, 1 probe",no probe,0.00392,0.00346,0.207
+3,"no path, 2 probes",list,0.00629,0.00601,1.863
+3,"no path, 2 probes",index,0.00388,0.00375,1.323
+3,"no path, 2 probes",no probe,0.00335,0.00298,0.207
+3,"no path, 128 probes",list,0.03940,0.03919,9.083
+3,"no path, 128 probes",index,0.00793,0.00783,7.036
+3,"no path, 128 probes",no probe,0.00323,0.00297,0.207
+3,"short, no path, 2 probes",list,0.00468,0.00411,0.885
+3,"short, no path, 2 probes",index,0.00388,0.00329,0.675
+3,"short, no path, 2 probes",no probe,0.00341,0.00313,0.207
+3,"short, no path, 128 probes",list,0.01040,0.00995,5.936
+3,"short, no path, 128 probes",index,0.00567,0.00528,4.221
+3,"short, no path, 128 probes",no probe,0.00348,0.00319,0.207
+3,"both-after, 2 probes",list,0.00381,0.00353,0.854
+3,"both-after, 2 probes",index,0.00377,0.00323,0.741
+3,"both-after, 2 probes",no probe,0.00324,0.00282,0.120
+3,"very short, 9 probes",list,0.00335,0.00294,0.171
+3,"very short, 9 probes",index,0.00321,0.00292,0.154
+3,"very short, 9 probes",no probe,0.00332,0.00276,0.120
+4,"very short, 9 probes",no probe,0.00332,0.00310,0.120
+4,"very short, 9 probes",index,0.00336,0.00287,0.154
+4,"very short, 9 probes",list,0.00344,0.00297,0.171
+4,"both-after, 2 probes",no probe,0.00321,0.00282,0.120
+4,"both-after, 2 probes",index,0.00333,0.00321,0.741
+4,"both-after, 2 probes",list,0.00376,0.00335,0.854
+4,"short, no path, 128 probes",no probe,0.00334,0.00292,0.207
+4,"short, no path, 128 probes",index,0.00494,0.00487,4.221
+4,"short, no path, 128 probes",list,0.01028,0.00978,5.936
+4,"short, no path, 2 probes",no probe,0.00332,0.00279,0.207
+4,"short, no path, 2 probes",index,0.00316,0.00309,0.675
+4,"short, no path, 2 probes",list,0.00388,0.00333,0.885
+4,"no path, 128 probes",no probe,0.00318,0.00277,0.207
+4,"no path, 128 probes",index,0.00832,0.00766,7.036
+4,"no path, 128 probes",list,0.04025,0.03921,9.083
+4,"no path, 2 probes",no probe,0.00385,0.00348,0.207
+4,"no path, 2 probes",index,0.00483,0.00406,1.323
+4,"no path, 2 probes",list,0.00629,0.00598,1.863
+4,"computed, up to 120, 1 probe",no probe,0.00332,0.00307,0.207
+4,"computed, up to 120, 1 probe",index,0.36490,0.36408,81.947
+4,"computed, up to 120, 1 probe",list,0.37405,0.37380,82.247
+4,"half as long, 1 probe loses",no probe,0.00393,0.00331,0.207
+4,"half as long, 1 probe loses",index,0.00453,0.00396,1.343
+4,"half as long, 1 probe loses",list,0.00679,0.00645,2.474
+4,"twice as long, 1 probe loses",no probe,0.00337,0.00328,0.207
+4,"twice as long, 1 probe loses",index,0.01499,0.01387,15.921
+4,"twice as long, 1 probe loses",list,0.14662,0.14640,35.334
+4,"long, 2 probes find a path",no probe,0.00379,0.00334,0.207
+4,"long, 2 probes find a path",index,0.01196,0.01171,6.124
+4,"long, 2 probes find a path",list,0.04066,0.04011,8.832
+4,"long, 1 probe loses",no probe,0.00388,0.00339,0.207
+4,"long, 1 probe loses",index,0.00678,0.00642,4.312
+4,"long, 1 probe loses",list,0.02629,0.02580,8.595
+4,startup,,0.00332,0.00301,0.077
+5,startup,,0.00320,0.00304,0.077
+5,"long, 1 probe loses",list,0.02618,0.02568,8.595
+5,"long, 1 probe loses",index,0.00676,0.00650,4.312
+5,"long, 1 probe loses",no probe,0.00324,0.00305,0.207
+5,"long, 2 probes find a path",list,0.03933,0.03906,8.832
+5,"long, 2 probes find a path",index,0.01159,0.01137,6.124
+5,"long, 2 probes find a path",no probe,0.00326,0.00301,0.207
+5,"twice as long, 1 probe loses",list,0.14267,0.14278,35.334
+5,"twice as long, 1 probe loses",index,0.01338,0.01305,15.921
+5,"twice as long, 1 probe loses",no probe,0.00390,0.00340,0.207
+5,"half as long, 1 probe loses",list,0.00624,0.00594,2.474
+5,"half as long, 1 probe loses",index,0.00452,0.00387,1.343
+5,"half as long, 1 probe loses",no probe,0.00320,0.00303,0.207
+5,"computed, up to 120, 1 probe",list,0.36734,0.36663,82.247
+5,"computed, up to 120, 1 probe",index,0.36630,0.36506,81.947
+5,"computed, up to 120, 1 probe",no probe,0.00385,0.00341,0.207
+5,"no path, 2 probes",list,0.00625,0.00600,1.863
+5,"no path, 2 probes",index,0.00382,0.00351,1.323
+5,"no path, 2 probes",no probe,0.00323,0.00293,0.207
+5,"no path, 128 probes",list,0.03982,0.03924,9.083
+5,"no path, 128 probes",index,0.00804,0.00772,7.036
+5,"no path, 128 probes",no probe,0.00323,0.00315,0.207
+5,"short, no path, 2 probes",list,0.00443,0.00401,0.885
+5,"short, no path, 2 probes",index,0.00401,0.00335,0.675
+5,"short, no path, 2 probes",no probe,0.00330,0.00303,0.207
+5,"short, no path, 128 probes",list,0.01034,0.01005,5.936
+5,"short, no path, 128 probes",index,0.00499,0.00487,4.221
+5,"short, no path, 128 probes",no probe,0.00317,0.00285,0.207
+5,"both-after, 2 probes",list,0.00368,0.00312,0.854
+5,"both-after, 2 probes",index,0.00315,0.00286,0.741
+5,"both-after, 2 probes",no probe,0.00323,0.00280,0.120
+5,"very short, 9 probes",list,0.00322,0.00275,0.171
+5,"very short, 9 probes",index,0.00324,0.00272,0.154
+5,"very short, 9 probes",no probe,0.00328,0.00310,0.120
+6,"very short, 9 probes",no probe,0.00326,0.00294,0.120
+6,"very short, 9 probes",index,0.00314,0.00265,0.154
+6,"very short, 9 probes",list,0.00320,0.00295,0.171
+6,"both-after, 2 probes",no probe,0.00320,0.00266,0.120
+6,"both-after, 2 probes",index,0.00326,0.00321,0.741
+6,"both-after, 2 probes",list,0.00375,0.00326,0.854
+6,"short, no path, 128 probes",no probe,0.00315,0.00275,0.207
+6,"short, no path, 128 probes",index,0.00510,0.00495,4.221
+6,"short, no path, 128 probes",list,0.00979,0.00961,5.936
+6,"short, no path, 2 probes",no probe,0.00316,0.00287,0.207
+6,"short, no path, 2 probes",index,0.00319,0.00308,0.675
+6,"short, no path, 2 probes",list,0.00378,0.00331,0.885
+6,"no path, 128 probes",no probe,0.00323,0.00289,0.207
+6,"no path, 128 probes",index,0.00808,0.00748,7.036
+6,"no path, 128 probes",list,0.04019,0.03993,9.083
+6,"no path, 2 probes",no probe,0.00414,0.00356,0.207
+6,"no path, 2 probes",index,0.00444,0.00379,1.323
+6,"no path, 2 probes",list,0.00622,0.00573,1.863
+6,"computed, up to 120, 1 probe",no probe,0.00330,0.00317,0.207
+6,"computed, up to 120, 1 probe",index,0.36374,0.36359,81.947
+6,"computed, up to 120, 1 probe",list,0.36841,0.36826,82.247
+6,"half as long, 1 probe loses",no probe,0.00420,0.00366,0.207
+6,"half as long, 1 probe loses",index,0.00409,0.00411,1.343
+6,"half as long, 1 probe loses",list,0.00615,0.00584,2.474
+6,"twice as long, 1 probe loses",no probe,0.00326,0.00300,0.207
+6,"twice as long, 1 probe loses",index,0.01326,0.01273,15.921
+6,"twice as long, 1 probe loses",list,0.14514,0.14448,35.334
+6,"long, 2 probes find a path",no probe,0.00347,0.00343,0.207
+6,"long, 2 probes find a path",index,0.01185,0.01148,6.124
+6,"long, 2 probes find a path",list,0.04091,0.04042,8.832
+6,"long, 1 probe loses",no probe,0.00462,0.00422,0.207
+6,"long, 1 probe loses",index,0.00685,0.00636,4.312
+6,"long, 1 probe loses",list,0.02603,0.02579,8.595
+6,startup,,0.00337,0.00318,0.077
+7,startup,,0.00331,0.00304,0.077
+7,"long, 1 probe loses",list,0.02639,0.02579,8.595
+7,"long, 1 probe loses",index,0.00683,0.00640,4.312
+7,"long, 1 probe loses",no probe,0.00319,0.00300,0.207
+7,"long, 2 probes find a path",list,0.04041,0.04007,8.832
+7,"long, 2 probes find a path",index,0.01225,0.01190,6.124
+7,"long, 2 probes find a path",no probe,0.00334,0.00326,0.207
+7,"twice as long, 1 probe loses",list,0.14583,0.14547,35.334
+7,"twice as long, 1 probe loses",index,0.01298,0.01243,15.921
+7,"twice as long, 1 probe loses",no probe,0.00336,0.00330,0.207
+7,"half as long, 1 probe loses",list,0.00636,0.00598,2.474
+7,"half as long, 1 probe loses",index,0.00410,0.00364,1.343
+7,"half as long, 1 probe loses",no probe,0.00336,0.00324,0.207
+7,"computed, up to 120, 1 probe",list,0.36591,0.36583,82.247
+7,"computed, up to 120, 1 probe",index,0.36150,0.36121,81.947
+7,"computed, up to 120, 1 probe",no probe,0.00397,0.00361,0.207
+7,"no path, 2 probes",list,0.00656,0.00638,1.863
+7,"no path, 2 probes",index,0.00532,0.00481,1.323
+7,"no path, 2 probes",no probe,0.00324,0.00295,0.207
+7,"no path, 128 probes",list,0.04059,0.04020,9.083
+7,"no path, 128 probes",index,0.00886,0.00844,7.036
+7,"no path, 128 probes",no probe,0.00339,0.00325,0.207
+7,"short, no path, 2 probes",list,0.00406,0.00361,0.885
+7,"short, no path, 2 probes",index,0.00381,0.00322,0.675
+7,"short, no path, 2 probes",no probe,0.00327,0.00295,0.207
+7,"short, no path, 128 probes",list,0.00972,0.00975,5.936
+7,"short, no path, 128 probes",index,0.00714,0.00674,4.221
+7,"short, no path, 128 probes",no probe,0.00323,0.00294,0.207
+7,"both-after, 2 probes",list,0.00377,0.00345,0.854
+7,"both-after, 2 probes",index,0.00316,0.00306,0.741
+7,"both-after, 2 probes",no probe,0.00316,0.00285,0.120
+7,"very short, 9 probes",list,0.00313,0.00272,0.171
+7,"very short, 9 probes",index,0.00336,0.00288,0.154
+7,"very short, 9 probes",no probe,0.00325,0.00287,0.120
