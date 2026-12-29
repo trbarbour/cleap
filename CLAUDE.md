@@ -25,9 +25,9 @@ Seven wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Use the [Agda plan](doc/STREAMS.md#agda-after-ca31) and [CA32 briefs](doc/TASK-AGDA-CA32.md#dispatch).
-CA32A–P and CAF19 can start independently on #1312. CA32Q–T need
-their named landings. Keep #1313 with its owner and all new studies private.
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca32) and [CA33 briefs](doc/TASK-AGDA-CA33.md#dispatch).
+CA33A–P and CAF20 can start independently on #1375. CA33Q–T need
+their named landings. Keep new studies private.
 Claude chooses concurrency. Stagger full checks and reserve exclusive timing slots across streams.
 
 Reserve one Claude thread for [Agda usability and documentation](doc/TASK-AGDA-CAU1.md).
