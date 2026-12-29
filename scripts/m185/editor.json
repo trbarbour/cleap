@@ -1,0 +1,396 @@
+{
+ "lean": {
+  "tokens": {
+   ".guards": {
+    "hover": "```lean\nCleap.Bridge.M19Cert.Evidence.guards (D : Cleap.Bridge.M23Round.Derivation) : Evidence\n```\n***\nA derivation with exact integer bound tightening, about the guards (step M38).\n***\n*import Cleap.Bridge.M19Cert*",
+    "hover covers": ".guards",
+    "definition": [
+     "M19Cert.lean"
+    ]
+   },
+   "derivation ⟨": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Derivation.mk (lines : List Cleap.Bridge.M23Round.Line) (last : Cleap.Bridge.M23Round.Src) :\n  Cleap.Bridge.M23Round.Derivation\n```\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": "⟨[⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩], .line 0⟩",
+    "definition": [
+     "M23Round.lean"
+    ]
+   },
+   "list [": {
+    "hover": "```lean\nList Cleap.Bridge.M23Round.Line\n```\n***\nThe syntax `[a, b, c]` is shorthand for `a :: b :: c :: []`, or\n`List.cons a (List.cons b (List.cons c List.nil))`. It allows conveniently constructing\nlist literals.\n\nFor lists of length at least 64, an alternative desugaring strategy is used\nwhich uses let bindings as intermediates as in\n`let left := [d, e, f]; a :: b :: c :: left` to avoid creating very deep expressions.\nNote that this changes the order of evaluation, although it should not be observable\nunless you use side effecting operations like `dbg_trace`.\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `[]` in identifiers is `nil`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.",
+    "hover covers": "[⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩]",
+    "definition": [
+     "Notation.lean"
+    ]
+   },
+   ".div": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Rule.div (d : Nat) (of : Cleap.Bridge.M23Round.Src) : Cleap.Bridge.M23Round.Rule\n```\n***\nA row divided by a number, with its constant rounded up.\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": ".div",
+    "definition": [
+     "M23Round.lean"
+    ]
+   },
+   "divisor 2000": {
+    "hover": "```lean\n2000 : Nat\n```",
+    "hover covers": "2000",
+    "definition": [
+     "Prelude.lean"
+    ]
+   },
+   ".row": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Src.row (i : Nat) : Cleap.Bridge.M23Round.Src\n```\n***\nA row of the request: the guards in their order, then the value is at most the number, and at least.\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": ".row",
+    "definition": [
+     "M23Round.lean"
+    ]
+   },
+   "number 1": {
+    "hover": "```lean\n1 : Int\n```",
+    "hover covers": "1",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   "number -4": {
+    "hover": "```lean\n4 : Int\n```",
+    "hover covers": "4",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   "constant 7": {
+    "hover": "```lean\n7 : Int\n```",
+    "hover covers": "7",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   ".line": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Src.line (i : Nat) : Cleap.Bridge.M23Round.Src\n```\n***\nAn earlier line.\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": ".line",
+    "definition": [
+     "M23Round.lean"
+    ]
+   }
+  },
+  "coloured": [],
+  "messages": []
+ },
+ "written%": {
+  "tokens": {
+   ".guards": {
+    "hover": "Parentheses, used for grouping expressions (e.g., `a * (b + c)`).\nCan also be used for creating simple functions when combined with `·`. Here are some examples:\n  - `(· + 1)` is shorthand for `fun x => x + 1`\n  - `(· + ·)` is shorthand for `fun x y => x + y`\n  - `(f · a b)` is shorthand for `fun x => f x a b`\n  - `(h (· + 1) ·)` is shorthand for `fun x => h (fun y => y + 1) x`\n  - also applies to other parentheses-like notations such as `(·, 1)` and `(· : Nat → Nat)`",
+    "hover covers": "(.guards ⟨[⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩], .line 0⟩)",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   "derivation ⟨": {
+    "hover": "The *anonymous constructor* `⟨e, ...⟩` is equivalent to `c e ...` if the\nexpected type is an inductive type with a single constructor `c`.\nIf more terms are given than `c` has parameters, the remaining arguments\nare turned into a new anonymous constructor application. For example,\n`⟨a, b, c⟩ : α × (β × γ)` is equivalent to `⟨a, ⟨b, c⟩⟩`.",
+    "hover covers": "⟨[⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩], .line 0⟩",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   "list [": {
+    "hover": "The syntax `[a, b, c]` is shorthand for `a :: b :: c :: []`, or\n`List.cons a (List.cons b (List.cons c List.nil))`. It allows conveniently constructing\nlist literals.\n\nFor lists of length at least 64, an alternative desugaring strategy is used\nwhich uses let bindings as intermediates as in\n`let left := [d, e, f]; a :: b :: c :: left` to avoid creating very deep expressions.\nNote that this changes the order of evaluation, although it should not be observable\nunless you use side effecting operations like `dbg_trace`.\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `[]` in identifiers is `nil`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.",
+    "hover covers": "[⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩]",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   ".div": {
+    "hover": "The *anonymous constructor* `⟨e, ...⟩` is equivalent to `c e ...` if the\nexpected type is an inductive type with a single constructor `c`.\nIf more terms are given than `c` has parameters, the remaining arguments\nare turned into a new anonymous constructor application. For example,\n`⟨a, b, c⟩ : α × (β × γ)` is equivalent to `⟨a, ⟨b, c⟩⟩`.",
+    "hover covers": "⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   "divisor 2000": {
+    "hover": "The *anonymous constructor* `⟨e, ...⟩` is equivalent to `c e ...` if the\nexpected type is an inductive type with a single constructor `c`.\nIf more terms are given than `c` has parameters, the remaining arguments\nare turned into a new anonymous constructor application. For example,\n`⟨a, b, c⟩ : α × (β × γ)` is equivalent to `⟨a, ⟨b, c⟩⟩`.",
+    "hover covers": "⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   ".row": {
+    "hover": "Parentheses, used for grouping expressions (e.g., `a * (b + c)`).\nCan also be used for creating simple functions when combined with `·`. Here are some examples:\n  - `(· + 1)` is shorthand for `fun x => x + 1`\n  - `(· + ·)` is shorthand for `fun x y => x + y`\n  - `(f · a b)` is shorthand for `fun x => f x a b`\n  - `(h (· + 1) ·)` is shorthand for `fun x => h (fun y => y + 1) x`\n  - also applies to other parentheses-like notations such as `(·, 1)` and `(· : Nat → Nat)`",
+    "hover covers": "(.row 1)",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   "number 1": {
+    "hover": "The syntax `[a, b, c]` is shorthand for `a :: b :: c :: []`, or\n`List.cons a (List.cons b (List.cons c List.nil))`. It allows conveniently constructing\nlist literals.\n\nFor lists of length at least 64, an alternative desugaring strategy is used\nwhich uses let bindings as intermediates as in\n`let left := [d, e, f]; a :: b :: c :: left` to avoid creating very deep expressions.\nNote that this changes the order of evaluation, although it should not be observable\nunless you use side effecting operations like `dbg_trace`.\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `[]` in identifiers is `nil`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.",
+    "hover covers": "[1, -4, 0]",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   "number -4": {
+    "hover": "`-a` computes the negative or opposite of `a`.\nThe meaning of this notation is type-dependent.\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `-` in identifiers is `neg` (when used as a unary operator).",
+    "hover covers": "-4",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   "constant 7": {
+    "hover": "Tuple notation; `()` is short for `Unit.unit`, `(a, b, c)` for `Prod.mk a (Prod.mk b c)`, etc.\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `(a, b)` in identifiers is `mk`.",
+    "hover covers": "([1, -4, 0], 7)",
+    "definition": [
+     "M176Read.lean"
+    ]
+   },
+   ".line": {
+    "hover": "The *anonymous constructor* `⟨e, ...⟩` is equivalent to `c e ...` if the\nexpected type is an inductive type with a single constructor `c`.\nIf more terms are given than `c` has parameters, the remaining arguments\nare turned into a new anonymous constructor application. For example,\n`⟨a, b, c⟩ : α × (β × γ)` is equivalent to `⟨a, ⟨b, c⟩⟩`.",
+    "hover covers": "⟨[⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩], .line 0⟩",
+    "definition": [
+     "M176Read.lean"
+    ]
+   }
+  },
+  "coloured": [
+   "written% keyword"
+  ],
+  "messages": []
+ },
+ "written%, the last word computed": {
+  "tokens": {
+   ".guards": {
+    "hover": "```lean\nCleap.Bridge.M19Cert.Evidence.guards (D : Cleap.Bridge.M23Round.Derivation) : Evidence\n```\n***\nA derivation with exact integer bound tightening, about the guards (step M38).\n***\n*import Cleap.Bridge.M19Cert*",
+    "hover covers": ".guards",
+    "definition": [
+     "M19Cert.lean"
+    ]
+   },
+   "derivation ⟨": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Derivation.mk (lines : List Cleap.Bridge.M23Round.Line) (last : Cleap.Bridge.M23Round.Src) :\n  Cleap.Bridge.M23Round.Derivation\n```\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": "⟨[⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩], .line (0 + 0)⟩",
+    "definition": [
+     "M23Round.lean"
+    ]
+   },
+   "list [": {
+    "hover": "```lean\nList Cleap.Bridge.M23Round.Line\n```\n***\nThe syntax `[a, b, c]` is shorthand for `a :: b :: c :: []`, or\n`List.cons a (List.cons b (List.cons c List.nil))`. It allows conveniently constructing\nlist literals.\n\nFor lists of length at least 64, an alternative desugaring strategy is used\nwhich uses let bindings as intermediates as in\n`let left := [d, e, f]; a :: b :: c :: left` to avoid creating very deep expressions.\nNote that this changes the order of evaluation, although it should not be observable\nunless you use side effecting operations like `dbg_trace`.\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `[]` in identifiers is `nil`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.",
+    "hover covers": "[⟨.div 2000 (.row 1), ([1, -4, 0], 7)⟩]",
+    "definition": [
+     "Notation.lean"
+    ]
+   },
+   ".div": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Rule.div (d : Nat) (of : Cleap.Bridge.M23Round.Src) : Cleap.Bridge.M23Round.Rule\n```\n***\nA row divided by a number, with its constant rounded up.\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": ".div",
+    "definition": [
+     "M23Round.lean"
+    ]
+   },
+   "divisor 2000": {
+    "hover": "```lean\n2000 : Nat\n```",
+    "hover covers": "2000",
+    "definition": [
+     "Prelude.lean"
+    ]
+   },
+   ".row": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Src.row (i : Nat) : Cleap.Bridge.M23Round.Src\n```\n***\nA row of the request: the guards in their order, then the value is at most the number, and at least.\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": ".row",
+    "definition": [
+     "M23Round.lean"
+    ]
+   },
+   "number 1": {
+    "hover": "```lean\n1 : Int\n```",
+    "hover covers": "1",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   "number -4": {
+    "hover": "```lean\n4 : Int\n```",
+    "hover covers": "4",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   "constant 7": {
+    "hover": "```lean\n7 : Int\n```",
+    "hover covers": "7",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   ".line": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Src.line (i : Nat) : Cleap.Bridge.M23Round.Src\n```\n***\nAn earlier line.\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": ".line",
+    "definition": [
+     "M23Round.lean"
+    ]
+   }
+  },
+  "coloured": [
+   "written% keyword"
+  ],
+  "messages": []
+ },
+ "lean, with a mistake": {
+  "tokens": {
+   ".guards": {
+    "hover": "```lean\nCleap.Bridge.M19Cert.Evidence.guards (D : Cleap.Bridge.M23Round.Derivation) : Evidence\n```\n***\nA derivation with exact integer bound tightening, about the guards (step M38).\n***\n*import Cleap.Bridge.M19Cert*",
+    "hover covers": ".guards",
+    "definition": [
+     "M19Cert.lean"
+    ]
+   },
+   "derivation ⟨": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Derivation.mk (lines : List Cleap.Bridge.M23Round.Line) (last : Cleap.Bridge.M23Round.Src) :\n  Cleap.Bridge.M23Round.Derivation\n```\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": "⟨[⟨.dib 2000 (.row 1), ([1, -4, 0], 7)⟩], .line 0⟩",
+    "definition": [
+     "M23Round.lean"
+    ]
+   },
+   "list [": {
+    "hover": "```lean\nList Cleap.Bridge.M23Round.Line\n```\n***\nThe syntax `[a, b, c]` is shorthand for `a :: b :: c :: []`, or\n`List.cons a (List.cons b (List.cons c List.nil))`. It allows conveniently constructing\nlist literals.\n\nFor lists of length at least 64, an alternative desugaring strategy is used\nwhich uses let bindings as intermediates as in\n`let left := [d, e, f]; a :: b :: c :: left` to avoid creating very deep expressions.\nNote that this changes the order of evaluation, although it should not be observable\nunless you use side effecting operations like `dbg_trace`.\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `[]` in identifiers is `nil`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.",
+    "hover covers": "[⟨.dib 2000 (.row 1), ([1, -4, 0], 7)⟩]",
+    "definition": [
+     "Notation.lean"
+    ]
+   },
+   ".div": {
+    "hover": "The *anonymous constructor* `⟨e, ...⟩` is equivalent to `c e ...` if the\nexpected type is an inductive type with a single constructor `c`.\nIf more terms are given than `c` has parameters, the remaining arguments\nare turned into a new anonymous constructor application. For example,\n`⟨a, b, c⟩ : α × (β × γ)` is equivalent to `⟨a, ⟨b, c⟩⟩`.",
+    "hover covers": "⟨.dib 2000 (.row 1), ([1, -4, 0], 7)⟩",
+    "definition": []
+   },
+   "divisor 2000": {
+    "hover": "The *anonymous constructor* `⟨e, ...⟩` is equivalent to `c e ...` if the\nexpected type is an inductive type with a single constructor `c`.\nIf more terms are given than `c` has parameters, the remaining arguments\nare turned into a new anonymous constructor application. For example,\n`⟨a, b, c⟩ : α × (β × γ)` is equivalent to `⟨a, ⟨b, c⟩⟩`.",
+    "hover covers": "⟨.dib 2000 (.row 1), ([1, -4, 0], 7)⟩",
+    "definition": []
+   },
+   ".row": {
+    "hover": "Parentheses, used for grouping expressions (e.g., `a * (b + c)`).\nCan also be used for creating simple functions when combined with `·`. Here are some examples:\n  - `(· + 1)` is shorthand for `fun x => x + 1`\n  - `(· + ·)` is shorthand for `fun x y => x + y`\n  - `(f · a b)` is shorthand for `fun x => f x a b`\n  - `(h (· + 1) ·)` is shorthand for `fun x => h (fun y => y + 1) x`\n  - also applies to other parentheses-like notations such as `(·, 1)` and `(· : Nat → Nat)`",
+    "hover covers": "(.row 1)",
+    "definition": []
+   },
+   "number 1": {
+    "hover": "```lean\n1 : Int\n```",
+    "hover covers": "1",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   "number -4": {
+    "hover": "```lean\n4 : Int\n```",
+    "hover covers": "4",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   "constant 7": {
+    "hover": "```lean\n7 : Int\n```",
+    "hover covers": "7",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   ".line": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Src.line (i : Nat) : Cleap.Bridge.M23Round.Src\n```\n***\nAn earlier line.\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": ".line",
+    "definition": [
+     "M23Round.lean"
+    ]
+   }
+  },
+  "coloured": [],
+  "messages": [
+   "Unknown constant `Cleap.Bridge.M23Round.Rule.dib`"
+  ]
+ },
+ "written%, with a mistake": {
+  "tokens": {
+   ".guards": {
+    "hover": "```lean\nCleap.Bridge.M19Cert.Evidence.guards (D : Cleap.Bridge.M23Round.Derivation) : Evidence\n```\n***\nA derivation with exact integer bound tightening, about the guards (step M38).\n***\n*import Cleap.Bridge.M19Cert*",
+    "hover covers": ".guards",
+    "definition": [
+     "M19Cert.lean"
+    ]
+   },
+   "derivation ⟨": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Derivation.mk (lines : List Cleap.Bridge.M23Round.Line) (last : Cleap.Bridge.M23Round.Src) :\n  Cleap.Bridge.M23Round.Derivation\n```\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": "⟨[⟨.dib 2000 (.row 1), ([1, -4, 0], 7)⟩], .line 0⟩",
+    "definition": [
+     "M23Round.lean"
+    ]
+   },
+   "list [": {
+    "hover": "```lean\nList Cleap.Bridge.M23Round.Line\n```\n***\nThe syntax `[a, b, c]` is shorthand for `a :: b :: c :: []`, or\n`List.cons a (List.cons b (List.cons c List.nil))`. It allows conveniently constructing\nlist literals.\n\nFor lists of length at least 64, an alternative desugaring strategy is used\nwhich uses let bindings as intermediates as in\n`let left := [d, e, f]; a :: b :: c :: left` to avoid creating very deep expressions.\nNote that this changes the order of evaluation, although it should not be observable\nunless you use side effecting operations like `dbg_trace`.\n\nConventions for notations in identifiers:\n\n * The recommended spelling of `[]` in identifiers is `nil`.\n\n * The recommended spelling of `[a]` in identifiers is `singleton`.",
+    "hover covers": "[⟨.dib 2000 (.row 1), ([1, -4, 0], 7)⟩]",
+    "definition": [
+     "Notation.lean"
+    ]
+   },
+   ".div": {
+    "hover": "The *anonymous constructor* `⟨e, ...⟩` is equivalent to `c e ...` if the\nexpected type is an inductive type with a single constructor `c`.\nIf more terms are given than `c` has parameters, the remaining arguments\nare turned into a new anonymous constructor application. For example,\n`⟨a, b, c⟩ : α × (β × γ)` is equivalent to `⟨a, ⟨b, c⟩⟩`.",
+    "hover covers": "⟨.dib 2000 (.row 1), ([1, -4, 0], 7)⟩",
+    "definition": []
+   },
+   "divisor 2000": {
+    "hover": "The *anonymous constructor* `⟨e, ...⟩` is equivalent to `c e ...` if the\nexpected type is an inductive type with a single constructor `c`.\nIf more terms are given than `c` has parameters, the remaining arguments\nare turned into a new anonymous constructor application. For example,\n`⟨a, b, c⟩ : α × (β × γ)` is equivalent to `⟨a, ⟨b, c⟩⟩`.",
+    "hover covers": "⟨.dib 2000 (.row 1), ([1, -4, 0], 7)⟩",
+    "definition": []
+   },
+   ".row": {
+    "hover": "Parentheses, used for grouping expressions (e.g., `a * (b + c)`).\nCan also be used for creating simple functions when combined with `·`. Here are some examples:\n  - `(· + 1)` is shorthand for `fun x => x + 1`\n  - `(· + ·)` is shorthand for `fun x y => x + y`\n  - `(f · a b)` is shorthand for `fun x => f x a b`\n  - `(h (· + 1) ·)` is shorthand for `fun x => h (fun y => y + 1) x`\n  - also applies to other parentheses-like notations such as `(·, 1)` and `(· : Nat → Nat)`",
+    "hover covers": "(.row 1)",
+    "definition": []
+   },
+   "number 1": {
+    "hover": "```lean\n1 : Int\n```",
+    "hover covers": "1",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   "number -4": {
+    "hover": "```lean\n4 : Int\n```",
+    "hover covers": "4",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   "constant 7": {
+    "hover": "```lean\n7 : Int\n```",
+    "hover covers": "7",
+    "definition": [
+     "Basic.lean",
+     "Prelude.lean"
+    ]
+   },
+   ".line": {
+    "hover": "```lean\nCleap.Bridge.M23Round.Src.line (i : Nat) : Cleap.Bridge.M23Round.Src\n```\n***\nAn earlier line.\n***\n*import Cleap.Bridge.M23Round*",
+    "hover covers": ".line",
+    "definition": [
+     "M23Round.lean"
+    ]
+   }
+  },
+  "coloured": [
+   "written% keyword"
+  ],
+  "messages": [
+   "Unknown constant `Cleap.Bridge.M23Round.Rule.dib`"
+  ]
+ },
+ "uses of Rule.div in this file": [
+  "lean",
+  "written%, the last word computed"
+ ]
+}
