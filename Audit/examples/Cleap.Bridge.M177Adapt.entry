@@ -1,0 +1,1 @@
+the tables' evidence by cases as a tree of splits: raises and shared guards become splits, and those that no branch needs go; the tree is checked, not trusted (step M177)
