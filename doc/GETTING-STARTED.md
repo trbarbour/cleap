@@ -15,11 +15,17 @@ lean --version
 lake --version
 ```
 
-With an existing checkout, start at its root and skip the clone. Keep the commit ID with your notes. This guide uses [the Lean sources at 73d6ec9](https://github.com/trbarbour/cleap/tree/73d6ec9bcf1d7d2f39282d86f8a846a5bebb0422). Keep your current branch if you have work in progress.
+With an existing checkout, start at its root and skip the clone. Keep the commit ID with your notes. All replies in this guide and the tutorial were last compared with Lean's on 29 December 2026, at [0364a7d](https://github.com/trbarbour/cleap/tree/0364a7df7858bbbb21eb369ddd28fc76762095d9). Keep your current branch if you have work in progress.
 
 The [toolchain file](../lean-toolchain) specifies **Lean 4.36.0**. Check the version before building. If you use [Elan](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Managing-Toolchains-with-Elan/), run the commands inside the checkout so it sees the pin. A first use may need network access for the toolchain.
 
-**On NixOS**, if you already have an exact 4.36.0 development shell, use it. Otherwise you can check what your Nixpkgs supplies with `nix shell nixpkgs#lean4 --command lean --version`. If it reports 4.36.0, enter `nix shell nixpkgs#lean4` and check both tools above. If it differs, use a [Nixpkgs](https://nixos.org/manual/nixpkgs/stable/) revision that supplies the pinned compiler and its Lake, or a working Elan environment. Keep the repository pin unchanged. A Nix shell supplies tools. Lake still compiles the CLeaP sources on the machine where you run it.
+**On NixOS**, enter the shell that the repository supplies, at the root of the checkout:
+
+```sh
+nix-shell scripts/lu7/shell.nix
+```
+
+It fetches the official Lean 4.36.0 release, about 600 MB, and changes only what its programs need to start on NixOS. Git is in it too. The first time takes a minute or more, and about 4 GB. Nix may complain that the file `nixpkgs` was not found and then use Bash from your environment. That does no harm. If you already have an exact 4.36.0 development shell, use it. On 28 December 2026 neither the branch nixos-26.11 of Nixpkgs (4.35.0) nor the unstable one (4.37.1) supplied this version. Keep the repository pin unchanged. A Nix shell supplies tools. Lake still compiles the CLeaP sources on the machine where you run it. [A checklist](../scripts/lu8/OFFLINE.md) says how to go on without a network.
 
 ## Run the first example
 
