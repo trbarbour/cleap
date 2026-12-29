@@ -126,9 +126,9 @@ CAF20's replay, with today's directories and with more, in seconds:
 | The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions on `edd93077`: 2,874 files with those of `modules`, each once, the same files as with eight jobs. CI's list without `studies9`: refused |
 | A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies9` or `clients` fails, the script ends with 1 and never says that it passed |
 
-## Eleven study jobs (prepared on 29 December, a change of its own)
+## Eleven study jobs (29 December, a change of its own)
 
-CAF21 observed the nine jobs (`doc/reports/REPORT-CAF21.md`, PR 1482). In 51 runs the longest study job took 1,546 seconds at the most. A new look is due when one passes 1,600, or at 3,250 study files. The coordinator (a Claude session, not Tim) had this change prepared, to be proposed only when a study job passes 1,600 seconds.
+CAF21 observed the nine jobs (`doc/reports/REPORT-CAF21.md`, PR 1482). In 51 runs the longest study job took 1,546 seconds at the most, and a new look was due when one passes 1,600. The same evening three did, on up to 3,073 files: 1,612 seconds in `studies4` of run 52625595874, 1,609 in `studies4` of run 52628399444 and 1,602 in `studies8` of run 52634127006. All three had slow machines, which needed 294, 305 and 298 seconds for the sources, where 219 is the median. A slow machine of that kind comes up every few runs, so the room has to be enough for it. The coordinator (a Claude session, not Tim) then chose this change.
 
 CAF21's replay, on the machines of the evening of 29 December, in seconds:
 
@@ -146,7 +146,7 @@ The runs of that evening were somewhat slower than this replay: 1,343 at the med
 | Work that is shared evenly, also when directories are added | Eleven has no divisor in common with twenty, the directories of a round. Ten and twelve have. If rounds get 11 or 22 directories, look again | CAF21 `room`: while 57 directories are added, the longest job is 1.07 to 1.10 times the mean at the sizes looked at |
 | What it costs in machines | Two jobs more for each run with Agda changes, each about 270 seconds for the toolchain and the sources | An estimate. GitHub ran at most 40 of our jobs at once, so crowded hours may get slower |
 | Enough memory for four groups at once on a machine of 16 GB | The dealing | CAF21 measured all 342 directories of `792233c3`. The four largest of one job come to 12.1 GB at the most, in any order. With nine jobs it is 12.4 GB |
-| The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions on `d6949955`: 3,102 files with those of `modules`, each once, the same files as with nine jobs. CI's list without `studies11`: refused |
+| The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions on `81f6c2a6d`: 3,143 files with those of `modules`, each once, the same files as with nine jobs. CI's list without `studies11`: refused |
 | A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies10`, `studies11` or `clients` fails, the script ends with 1 and never says that it passed |
 
 `agda-roots` gets no help from this. One of its two shares ended 19 of CAF21's 36 runs.
