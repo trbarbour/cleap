@@ -1,6 +1,6 @@
 # Report: step CA33T (many selected rows in one text)
 
-29 December 2026 · Claude for Timothy Barbour · Brief: CA33T in `doc/TASK-AGDA-CA33.md` (PR 1378) · Builds on [CA33H](REPORT-CA33H.md) and [CA33I](REPORT-CA33I.md) · Trace [`doc/trace/CA33T.md`](../trace/CA33T.md) · Base `BASE` · Sources [`agda/clients/CA33T/`](../../agda/clients/CA33T), [`agda/test/refused/CA33T/`](../../agda/test/refused/CA33T), [`agda/ca33t/`](../../agda/ca33t)
+29 December 2026 · Claude for Timothy Barbour · Brief: CA33T in `doc/TASK-AGDA-CA33.md` (PR 1378) · Builds on [CA33H](REPORT-CA33H.md) and [CA33I](REPORT-CA33I.md) · Trace [`doc/trace/CA33T.md`](../trace/CA33T.md) · Base `881f1fa227d1d0279b638cf28098b3662df3754a` · Sources [`agda/clients/CA33T/`](../../agda/clients/CA33T), [`agda/test/refused/CA33T/`](../../agda/test/refused/CA33T), [`agda/ca33t/`](../../agda/ca33t)
 
 ## 1. Answer
 

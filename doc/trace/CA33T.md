@@ -1,6 +1,6 @@
 # Step CA33T: many selected rows in one text (29 December)
 
-Source: `doc/TASK-AGDA-CA33.md`, CA33T (PR 1378), and Tim's request of 29 December, 00:10 UTC. Starting commit `BASE`, the first main with CA33H and CA33I that I used. Report `doc/reports/REPORT-CA33T.md`. New files only, under `agda/clients/CA33T/`, `agda/test/refused/CA33T/` and `agda/ca33t/`, with their lines in `agda/caf3/inventory/CA33T.tsv`. CA31H, CA31T, CA32H, CA32I, CA32T, CA33H, CA33I, shared modules, the generator, `check.sh`, CI and the pin are unchanged.
+Source: `doc/TASK-AGDA-CA33.md`, CA33T (PR 1378), and Tim's request of 29 December, 00:10 UTC. Starting commit `881f1fa227d1d0279b638cf28098b3662df3754a`, the first main with CA33H and CA33I that I used. Report `doc/reports/REPORT-CA33T.md`. New files only, under `agda/clients/CA33T/`, `agda/test/refused/CA33T/` and `agda/ca33t/`, with their lines in `agda/caf3/inventory/CA33T.tsv`. CA31H, CA31T, CA32H, CA32I, CA32T, CA33H, CA33I, shared modules, the generator, `check.sh`, CI and the pin are unchanged.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |
