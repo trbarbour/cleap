@@ -1,0 +1,12 @@
+# Step CA33I. ../gate.py explains the kinds.
+driver	ca33i/Main.agda	--cubical-compatible	CA33I.Program as a program; what ca33i/run.py compares, counts and times
+library	ca33i/ca33i.agda-lib	name: cleap-agda-ca33i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA33I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA33I/Right.agda	--safe --cubical-compatible
+core-root	clients/CA33I/Together.agda	--safe --cubical-compatible
+core-root	clients/CA33I/Whole.agda	--safe --cubical-compatible
+support-root	clients/CA33I/Program.agda	--safe --cubical-compatible	reads requests and texts, and prints one text for several rows, or the answers from each place of such a text, of single texts, or by row number; what ca33i/run.py compares, counts and times when compiled
+refused	test/refused/CA33I/CountTooSmall.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33I/MissingIsNoFault.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33I/NoSuchReason.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33I/OtherHeader.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

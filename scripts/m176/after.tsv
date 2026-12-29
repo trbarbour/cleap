@@ -1,0 +1,192 @@
+bakery-48	49	whole	written	0	457363
+bakery-48	49	parse	written	0	9008
+bakery-48	49	whole	sparse	0	456252
+bakery-48	49	parse	sparse	0	3763
+bakery-48	49	whole	today	0	1260132
+bakery-48	49	parse	today	0	8420
+bakery-48	49	whole	sparse	1	515135
+bakery-48	49	parse	sparse	1	4101
+bakery-48	49	whole	today	1	1206227
+bakery-48	49	parse	today	1	8533
+bakery-48	49	whole	written	1	461948
+bakery-48	49	parse	written	1	8530
+bakery-48	49	whole	today	2	1463594
+bakery-48	49	parse	today	2	8788
+bakery-48	49	whole	written	2	512099
+bakery-48	49	parse	written	2	9301
+bakery-48	49	whole	sparse	2	454398
+bakery-48	49	parse	sparse	2	4300
+bakery-48	49	request	written	0	401
+bakery-48	49	evidence	written	0	11062
+bakery-48	49	check	written	0	483096
+bakery-48	49	rest	written	0	15777
+bakery-48	49	heartbeats, evidence	written	0	157576
+bakery-48	49	heartbeats, check	written	0	3297983
+bakery-48	49	request	sparse	0	430
+bakery-48	49	evidence	sparse	0	10612
+bakery-48	49	check	sparse	0	469365
+bakery-48	49	rest	sparse	0	15429
+bakery-48	49	heartbeats, evidence	sparse	0	149763
+bakery-48	49	heartbeats, check	sparse	0	3290170
+bakery-48	49	request	today	0	426
+bakery-48	49	evidence	today	0	855050
+bakery-48	49	check	today	0	439709
+bakery-48	49	rest	today	0	35895
+bakery-48	49	heartbeats, evidence	today	0	17296315
+bakery-48	49	heartbeats, check	today	0	20466040
+bakery-48	49	request	sparse	1	460
+bakery-48	49	evidence	sparse	1	10564
+bakery-48	49	check	sparse	1	479821
+bakery-48	49	rest	sparse	1	15924
+bakery-48	49	heartbeats, evidence	sparse	1	149763
+bakery-48	49	heartbeats, check	sparse	1	3290170
+bakery-48	49	request	today	1	431
+bakery-48	49	evidence	today	1	855105
+bakery-48	49	check	today	1	478306
+bakery-48	49	rest	today	1	36421
+bakery-48	49	heartbeats, evidence	today	1	17296315
+bakery-48	49	heartbeats, check	today	1	20466040
+bakery-48	49	request	written	1	516
+bakery-48	49	evidence	written	1	12451
+bakery-48	49	check	written	1	509297
+bakery-48	49	rest	written	1	15857
+bakery-48	49	heartbeats, evidence	written	1	157576
+bakery-48	49	heartbeats, check	written	1	3297983
+bakery-48	49	request	today	2	379
+bakery-48	49	evidence	today	2	897323
+bakery-48	49	check	today	2	489384
+bakery-48	49	rest	today	2	35143
+bakery-48	49	heartbeats, evidence	today	2	17296315
+bakery-48	49	heartbeats, check	today	2	20466040
+bakery-48	49	request	written	2	728
+bakery-48	49	evidence	written	2	11876
+bakery-48	49	check	written	2	466985
+bakery-48	49	rest	written	2	15687
+bakery-48	49	heartbeats, evidence	written	2	157576
+bakery-48	49	heartbeats, check	written	2	3297983
+bakery-48	49	request	sparse	2	410
+bakery-48	49	evidence	sparse	2	10637
+bakery-48	49	check	sparse	2	476711
+bakery-48	49	rest	sparse	2	15708
+bakery-48	49	heartbeats, evidence	sparse	2	149763
+bakery-48	49	heartbeats, check	sparse	2	3290170
+bakery-48	49	bound by let	written	0	1609354
+bakery-48	49	bound by let	today	0	1482150
+bakery-48	49	bound by let	today	1	1457736
+bakery-48	49	bound by let	written	1	1487829
+bakery-48	49	bound by let	written	2	1374967
+bakery-48	49	bound by let	today	2	1229778
+bakery-48	49	line 0 wrong	written	0	107502
+bakery-48	49	line 0 wrong	sparse	0	98718
+bakery-48	49	line 0 wrong	today	0	1059445
+bakery-48	49	line 0 wrong	sparse	1	137791
+bakery-48	49	line 0 wrong	today	1	1065636
+bakery-48	49	line 0 wrong	written	1	128190
+bakery-48	49	line 0 wrong	today	2	1007265
+bakery-48	49	line 0 wrong	written	2	105022
+bakery-48	49	line 0 wrong	sparse	2	103072
+bakery-48	49	last line wrong	written	0	1123966
+bakery-48	49	last line wrong	sparse	0	1082331
+bakery-48	49	last line wrong	today	0	1970914
+bakery-48	49	last line wrong	sparse	1	1015492
+bakery-48	49	last line wrong	today	1	1902247
+bakery-48	49	last line wrong	written	1	1258622
+bakery-48	49	last line wrong	today	2	1925588
+bakery-48	49	last line wrong	written	2	1043397
+bakery-48	49	last line wrong	sparse	2	1002888
+dense-90-95	20	whole	written	0	2198480
+dense-90-95	20	parse	written	0	6527
+dense-90-95	20	whole	sparse	0	2453580
+dense-90-95	20	parse	sparse	0	38041
+dense-90-95	20	whole	today	0	2731630
+dense-90-95	20	parse	today	0	5395
+dense-90-95	20	whole	sparse	1	2145949
+dense-90-95	20	parse	sparse	1	35464
+dense-90-95	20	whole	today	1	2763230
+dense-90-95	20	parse	today	1	6648
+dense-90-95	20	whole	written	1	2436841
+dense-90-95	20	parse	written	1	6386
+dense-90-95	20	whole	today	2	2988200
+dense-90-95	20	parse	today	2	6630
+dense-90-95	20	whole	written	2	2100516
+dense-90-95	20	parse	written	2	6351
+dense-90-95	20	whole	sparse	2	2336903
+dense-90-95	20	parse	sparse	2	38267
+dense-90-95	20	request	written	0	408
+dense-90-95	20	evidence	written	0	13339
+dense-90-95	20	check	written	0	2099362
+dense-90-95	20	rest	written	0	14214
+dense-90-95	20	heartbeats, evidence	written	0	209228
+dense-90-95	20	heartbeats, check	written	0	13876383
+dense-90-95	20	request	sparse	0	381
+dense-90-95	20	evidence	sparse	0	39564
+dense-90-95	20	check	sparse	0	2280099
+dense-90-95	20	rest	sparse	0	14170
+dense-90-95	20	heartbeats, evidence	sparse	0	224282
+dense-90-95	20	heartbeats, check	sparse	0	13891437
+dense-90-95	20	request	today	0	419
+dense-90-95	20	evidence	today	0	584064
+dense-90-95	20	check	today	0	2191579
+dense-90-95	20	rest	today	0	24842
+dense-90-95	20	heartbeats, evidence	today	0	10843417
+dense-90-95	20	heartbeats, check	today	0	24529856
+dense-90-95	20	request	sparse	1	493
+dense-90-95	20	evidence	sparse	1	39945
+dense-90-95	20	check	sparse	1	2184293
+dense-90-95	20	rest	sparse	1	14555
+dense-90-95	20	heartbeats, evidence	sparse	1	224282
+dense-90-95	20	heartbeats, check	sparse	1	13891437
+dense-90-95	20	request	today	1	493
+dense-90-95	20	evidence	today	1	579294
+dense-90-95	20	check	today	1	2103748
+dense-90-95	20	rest	today	1	25305
+dense-90-95	20	heartbeats, evidence	today	1	10843417
+dense-90-95	20	heartbeats, check	today	1	24529856
+dense-90-95	20	request	written	1	588
+dense-90-95	20	evidence	written	1	13224
+dense-90-95	20	check	written	1	2164269
+dense-90-95	20	rest	written	1	16730
+dense-90-95	20	heartbeats, evidence	written	1	209228
+dense-90-95	20	heartbeats, check	written	1	13876383
+dense-90-95	20	request	today	2	485
+dense-90-95	20	evidence	today	2	612670
+dense-90-95	20	check	today	2	2007274
+dense-90-95	20	rest	today	2	22573
+dense-90-95	20	heartbeats, evidence	today	2	10843417
+dense-90-95	20	heartbeats, check	today	2	24529856
+dense-90-95	20	request	written	2	657
+dense-90-95	20	evidence	written	2	11800
+dense-90-95	20	check	written	2	2190137
+dense-90-95	20	rest	written	2	15687
+dense-90-95	20	heartbeats, evidence	written	2	209228
+dense-90-95	20	heartbeats, check	written	2	13876383
+dense-90-95	20	request	sparse	2	414
+dense-90-95	20	evidence	sparse	2	42019
+dense-90-95	20	check	sparse	2	2452164
+dense-90-95	20	rest	sparse	2	15041
+dense-90-95	20	heartbeats, evidence	sparse	2	224282
+dense-90-95	20	heartbeats, check	sparse	2	13891437
+dense-90-95	20	bound by let	written	0	2793076
+dense-90-95	20	bound by let	today	0	2658051
+dense-90-95	20	bound by let	today	1	2947042
+dense-90-95	20	bound by let	written	1	2734839
+dense-90-95	20	bound by let	written	2	2538551
+dense-90-95	20	bound by let	today	2	2855383
+dense-90-95	20	line 0 wrong	written	0	1104262
+dense-90-95	20	line 0 wrong	sparse	0	1175400
+dense-90-95	20	line 0 wrong	today	0	1634265
+dense-90-95	20	line 0 wrong	sparse	1	1171814
+dense-90-95	20	line 0 wrong	today	1	1638340
+dense-90-95	20	line 0 wrong	written	1	1018597
+dense-90-95	20	line 0 wrong	today	2	1583349
+dense-90-95	20	line 0 wrong	written	2	923050
+dense-90-95	20	line 0 wrong	sparse	2	1197490
+dense-90-95	20	last line wrong	written	0	2485421
+dense-90-95	20	last line wrong	sparse	0	2561165
+dense-90-95	20	last line wrong	today	0	2949845
+dense-90-95	20	last line wrong	sparse	1	2620981
+dense-90-95	20	last line wrong	today	1	3008250
+dense-90-95	20	last line wrong	written	1	2624517
+dense-90-95	20	last line wrong	today	2	3109267
+dense-90-95	20	last line wrong	written	2	2291211
+dense-90-95	20	last line wrong	sparse	2	2449013

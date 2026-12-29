@@ -1,0 +1,14 @@
+# Step REP149 (doc/TASK-LEAN-AFTER-1314.md): the empty word and one absent word on six fields.
+Cleap/Bridge/REP149Names.lean
+Cleap/Bridge/REP149Open.lean
+Cleap/Bridge/REP149Seven.lean
+Cleap/Tests/REP149Data.lean
+Cleap/Tests/REP149Four1.lean
+Cleap/Tests/REP149Four2.lean
+Cleap/Tests/REP149Four3.lean
+Cleap/Tests/REP149Four4.lean
+Cleap/Tests/REP149FourStarts.lean
+Cleap/Tests/REP149Six.lean
+Cleap/Tests/REP149Two1.lean
+Cleap/Tests/REP149Two2.lean
+Cleap/Tests/REP149TwoStarts.lean

@@ -1,0 +1,96 @@
+compared, each history: what is told, by the map of families and by CA32S's passes; after each act the charge and every row, with its identity, references and
+places; the number of sessions and nodes, and each session's family, entry and places; the members of each family; and what is told if each session that
+asks clears for itself as in CA31L, with room for everything.
+requests: 2135
+acts with several families: 50224
+indexes handed to several members while another family is there: 995
+families that end with their last member: 6104
+families whose first session has gone: 2006
+clears without an index: 20125
+clears left right after another one that was left: 537
+clears with a name that is given twice: 9874
+clears that name the one that asks: 23894
+clears while the family has several indexes: 631
+histories: 8540
+acts in them: 204960
+clears left, since another session keeps the index: 1624
+clears left, since nothing would be given back: 3566
+clears by several sessions that give places back: 1211
+clears by the only one that give places back: 1803
+noticed: if a fork joins a family of the session that it was forked from, the sessions are others in 654 histories
+refused: 13 malformed requests
+8 keys, 16 paths. What one history enters. Names: how often a node, or an end, is met by a search or a change under one name or identity in a map.
+Handing out: how often one is met when an index goes to the members of a family and they are counted. Rows: how often a row, or the end, of a list of rows is met.
+history | way | names | handing out | rows | most charged | charged at the end
+2 sessions: many families, one grows and gives back 1,024 times | by families, replies only | 75775 | 8191 | 0 | - | -
+2 sessions: many families, one grows and gives back 1,024 times | by passes (CA32S), replies only | 2051 | 20475 | 4094 | - | -
+2 sessions: many families, one grows and gives back 1,024 times | by families, replies and charge | 75775 | 8191 | 0 | 8 | 0
+2 sessions: many families, one grows and gives back 1,024 times | by passes (CA32S), replies and charge | 2051 | 20475 | 4094 | 8 | 0
+2 sessions: many families, each gets its index and goes | by families, replies only | 41 | 11 | 0 | - | -
+2 sessions: many families, each gets its index and goes | by passes (CA32S), replies only | 10 | 17 | 3 | - | -
+2 sessions: many families, each gets its index and goes | by families, replies and charge | 41 | 11 | 0 | 16 | 0
+2 sessions: many families, each gets its index and goes | by passes (CA32S), replies and charge | 10 | 17 | 3 | 16 | 0
+2 sessions: one family, a member clears for itself and asks again 1,024 times | by families, replies only | 65568 | 7170 | 0 | - | -
+2 sessions: one family, a member clears for itself and asks again 1,024 times | by passes (CA32S), replies only | 3077 | 10241 | 4097 | - | -
+2 sessions: one family, a member clears for itself and asks again 1,024 times | by families, replies and charge | 65568 | 7170 | 0 | 16 | 16
+2 sessions: one family, a member clears for itself and asks again 1,024 times | by passes (CA32S), replies and charge | 3077 | 10241 | 4097 | 16 | 16
+2 sessions: one family, 2,048 times a fork and its release | by families, replies only | 141417 | 4 | 0 | - | -
+2 sessions: one family, 2,048 times a fork and its release | by passes (CA32S), replies only | 63539 | 6 | 4096 | - | -
+2 sessions: one family, 2,048 times a fork and its release | by families, replies and charge | 141417 | 4 | 0 | 8 | 8
+2 sessions: one family, 2,048 times a fork and its release | by passes (CA32S), replies and charge | 63539 | 6 | 4096 | 8 | 8
+32 sessions: many families, one grows and gives back 1,024 times | by families, replies only | 75835 | 8191 | 0 | - | -
+32 sessions: many families, one grows and gives back 1,024 times | by passes (CA32S), replies only | 2183 | 266175 | 4094 | - | -
+32 sessions: many families, one grows and gives back 1,024 times | by families, replies and charge | 75835 | 8191 | 0 | 8 | 0
+32 sessions: many families, one grows and gives back 1,024 times | by passes (CA32S), replies and charge | 2183 | 266175 | 4094 | 8 | 0
+32 sessions: many families, each gets its index and goes | by families, replies only | 1993 | 437 | 0 | - | -
+32 sessions: many families, each gets its index and goes | by passes (CA32S), replies only | 524 | 4149 | 528 | - | -
+32 sessions: many families, each gets its index and goes | by families, replies and charge | 1993 | 437 | 0 | 256 | 0
+32 sessions: many families, each gets its index and goes | by passes (CA32S), replies and charge | 524 | 4149 | 528 | 256 | 0
+32 sessions: one family, a member clears for itself and asks again 1,024 times | by families, replies only | 65982 | 99300 | 0 | - | -
+32 sessions: one family, a member clears for itself and asks again 1,024 times | by passes (CA32S), replies only | 3239 | 133061 | 4127 | - | -
+32 sessions: one family, a member clears for itself and asks again 1,024 times | by families, replies and charge | 65982 | 99300 | 0 | 16 | 16
+32 sessions: one family, a member clears for itself and asks again 1,024 times | by passes (CA32S), replies and charge | 3239 | 133061 | 4127 | 16 | 16
+32 sessions: one family, 2,048 times a fork and its release | by families, replies only | 142751 | 4 | 0 | - | -
+32 sessions: one family, 2,048 times a fork and its release | by passes (CA32S), replies only | 64161 | 6 | 4126 | - | -
+32 sessions: one family, 2,048 times a fork and its release | by families, replies and charge | 142751 | 4 | 0 | 8 | 8
+32 sessions: one family, 2,048 times a fork and its release | by passes (CA32S), replies and charge | 64161 | 6 | 4126 | 8 | 8
+256 sessions: many families, one grows and gives back 1,024 times | by families, replies only | 76283 | 8191 | 0 | - | -
+256 sessions: many families, one grows and gives back 1,024 times | by passes (CA32S), replies only | 3850 | 2100735 | 4094 | - | -
+256 sessions: many families, one grows and gives back 1,024 times | by families, replies and charge | 76283 | 8191 | 0 | 8 | 0
+256 sessions: many families, one grows and gives back 1,024 times | by passes (CA32S), replies and charge | 3850 | 2100735 | 4094 | 8 | 0
+256 sessions: many families, each gets its index and goes | by families, replies only | 26956 | 5662 | 0 | - | -
+256 sessions: many families, each gets its index and goes | by passes (CA32S), replies only | 7171 | 262639 | 32896 | - | -
+256 sessions: many families, each gets its index and goes | by families, replies and charge | 26956 | 5662 | 0 | 2048 | 0
+256 sessions: many families, each gets its index and goes | by passes (CA32S), replies and charge | 7171 | 262639 | 32896 | 2048 | 0
+256 sessions: one family, a member clears for itself and asks again 1,024 times | by families, replies only | 70436 | 787204 | 0 | - | -
+256 sessions: one family, a member clears for itself and asks again 1,024 times | by passes (CA32S), replies only | 5130 | 1050117 | 4351 | - | -
+256 sessions: one family, a member clears for itself and asks again 1,024 times | by families, replies and charge | 70436 | 787204 | 0 | 16 | 16
+256 sessions: one family, a member clears for itself and asks again 1,024 times | by passes (CA32S), replies and charge | 5130 | 1050117 | 4351 | 16 | 16
+256 sessions: one family, 2,048 times a fork and its release | by families, replies only | 151295 | 4 | 0 | - | -
+256 sessions: one family, 2,048 times a fork and its release | by passes (CA32S), replies only | 68097 | 6 | 4350 | - | -
+256 sessions: one family, 2,048 times a fork and its release | by families, replies and charge | 151295 | 4 | 0 | 8 | 8
+256 sessions: one family, 2,048 times a fork and its release | by passes (CA32S), replies and charge | 68097 | 6 | 4350 | 8 | 8
+256 sessions: families of 32, one index each, and 2,048 lookups | by families, replies only | 23104 | 2396 | 0 | - | -
+256 sessions: families of 32, one index each, and 2,048 lookups | by passes (CA32S), replies only | 17861 | 7951 | 0 | - | -
+256 sessions: families of 32, one index each, and 2,048 lookups | by families, replies and charge | 23104 | 2396 | 0 | 64 | 64
+256 sessions: families of 32, one index each, and 2,048 lookups | by passes (CA32S), replies and charge | 17861 | 7951 | 0 | 64 | 64
+4096 sessions: many families, one grows and gives back 1,024 times | by families, replies only | 83963 | 8191 | 0 | - | -
+4096 sessions: many families, one grows and gives back 1,024 times | by passes (CA32S), replies only | 47118 | 33550335 | 4094 | - | -
+4096 sessions: many families, one grows and gives back 1,024 times | by families, replies and charge | 83963 | 8191 | 0 | 8 | 0
+4096 sessions: many families, one grows and gives back 1,024 times | by passes (CA32S), replies and charge | 47118 | 33550335 | 4094 | 8 | 0
+4096 sessions: many families, each gets its index and goes | by families, replies only | 675892 | 139306 | 0 | - | -
+4096 sessions: many families, each gets its index and goes | by passes (CA32S), replies only | 180201 | 67117031 | 8390656 | - | -
+4096 sessions: many families, each gets its index and goes | by families, replies and charge | 675892 | 139306 | 0 | 32768 | 0
+4096 sessions: many families, each gets its index and goes | by passes (CA32S), replies and charge | 180201 | 67117031 | 8390656 | 32768 | 0
+4096 sessions: one family, a member clears for itself and asks again 1,024 times | by families, replies only | 176172 | 12579844 | 0 | - | -
+4096 sessions: one family, a member clears for itself and asks again 1,024 times | by passes (CA32S), replies only | 52238 | 16771077 | 8191 | - | -
+4096 sessions: one family, a member clears for itself and asks again 1,024 times | by families, replies and charge | 176172 | 12579844 | 0 | 16 | 16
+4096 sessions: one family, a member clears for itself and asks again 1,024 times | by passes (CA32S), replies and charge | 52238 | 16771077 | 8191 | 16 | 16
+4096 sessions: one family, 2,048 times a fork and its release | by families, replies only | 276479 | 4 | 0 | - | -
+4096 sessions: one family, 2,048 times a fork and its release | by passes (CA32S), replies only | 124929 | 6 | 8190 | - | -
+4096 sessions: one family, 2,048 times a fork and its release | by families, replies and charge | 276479 | 4 | 0 | 8 | 8
+4096 sessions: one family, 2,048 times a fork and its release | by passes (CA32S), replies and charge | 124929 | 6 | 8190 | 8 | 8
+4096 sessions: families of 32, one index each, and 2,048 lookups | by families, replies only | 247534 | 83719 | 0 | - | -
+4096 sessions: families of 32, one index each, and 2,048 lookups | by passes (CA32S), replies only | 111143 | 2091150 | 0 | - | -
+4096 sessions: families of 32, one index each, and 2,048 lookups | by families, replies and charge | 247534 | 83719 | 0 | 1024 | 1024
+4096 sessions: families of 32, one index each, and 2,048 lookups | by passes (CA32S), replies and charge | 111143 | 2091150 | 0 | 1024 | 1024

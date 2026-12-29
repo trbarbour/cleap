@@ -1,0 +1,1 @@
+how an input has to change where the query names its sums: the input stays open in the reader of step M163, and putting a number in afterwards gives the same rows; not yet used by a command (step M171)

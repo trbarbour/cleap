@@ -1,0 +1,15 @@
+# Step M172: how a second input has to change once a first one is changed, outside the build. PROTOCOL.md says what is asked.
+name = "M172Seconds"
+defaultTargets = ["Seconds"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Seconds"

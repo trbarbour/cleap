@@ -1,0 +1,64 @@
+processors 4, load before 1.01
+milliseconds for one request in a new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up, the order mixed in each round; no run took longer than 600 s.
+Then bytes allocated, and the most live data that a collection saw in a separate run with a nursery of 64 kB (+RTS -A64k).
+Ways: G each demand is made when the reply before it was used, L all demands are in a list first and are then demanded one at a time, P 16 this list in CA32J's pieces of 16,
+B this list as CA31J's batch and its replies used as they come, R the same and all replies kept before the first one is used, S as G but closed when the reply is known, I as G with a pause and a new opening before each demand
+demands | way | time | allocated | live
+1024 demands one unit in each sixteenth | G | 6.26 (5.84 to 6.80) | 4830280 | 228408
+1024 demands one unit in each sixteenth | L | 6.77 (6.02 to 8.60) | 4863040 | 324120
+1024 demands one unit in each sixteenth | P 16 | 6.33 (5.50 to 6.68) | 4817024 | 324144
+1024 demands one unit in each sixteenth | B | 6.37 (6.06 to 6.82) | 4665544 | 324056
+1024 demands one unit in each sixteenth | R | 6.29 (5.53 to 6.73) | 4745504 | 324056
+1024 demands one unit in each sixteenth | S | 6.57 (5.94 to 6.95) | 4830280 | 228408
+1024 demands one unit in each sixteenth | I | 30.27 (24.20 to 30.74) | 4871224 | 321328
+4096 demands one unit in each sixteenth | G | 7.10 (6.72 to 7.65) | 8453968 | 228408
+4096 demands one unit in each sixteenth | L | 7.50 (6.84 to 7.61) | 8585032 | 375808
+4096 demands one unit in each sixteenth | P 16 | 7.55 (6.69 to 7.85) | 8402312 | 375864
+4096 demands one unit in each sixteenth | B | 7.08 (6.03 to 8.23) | 7797712 | 443624
+4096 demands one unit in each sixteenth | R | 7.55 (6.66 to 8.27) | 8123144 | 644656
+4096 demands one unit in each sixteenth | S | 7.30 (6.67 to 7.67) | 7271056 | 228408
+16384 demands one unit in each sixteenth | G | 8.94 (7.91 to 9.30) | 15520016 | 228424
+16384 demands one unit in each sixteenth | L | 9.71 (8.67 to 10.05) | 16044296 | 375784
+16384 demands one unit in each sixteenth | P 16 | 9.93 (8.11 to 10.17) | 15314768 | 375840
+16384 demands one unit in each sixteenth | B | 9.51 (8.36 to 10.49) | 12930456 | 1695576
+16384 demands one unit in each sixteenth | R | 11.27 (10.74 to 11.92) | 14206160 | 1695496
+16384 demands one unit in each sixteenth | S | 6.79 (6.30 to 7.57) | 7271296 | 228424
+1024 demands of 1 | G | 7.23 (5.97 to 7.34) | 6821408 | 229376
+1024 demands of 1 | L | 6.95 (6.65 to 8.50) | 6854168 | 280192
+1024 demands of 1 | P 16 | 7.12 (6.90 to 7.38) | 6808160 | 280216
+1024 demands of 1 | B | 6.61 (5.89 to 7.41) | 6689448 | 280128
+1024 demands of 1 | R | 7.06 (6.37 to 7.15) | 6738512 | 280128
+1024 demands of 1 | S | 6.83 (6.24 to 7.99) | 6185152 | 229376
+1024 demands of 1 | I | 17.13 (14.95 to 18.52) | 6862352 | 322000
+4096 demands of 1 | G | 7.60 (6.09 to 8.25) | 8984424 | 229384
+4096 demands of 1 | L | 8.06 (6.80 to 8.49) | 9115488 | 386544
+4096 demands of 1 | P 16 | 7.82 (6.80 to 8.14) | 8932768 | 386600
+4096 demands of 1 | B | 7.96 (7.53 to 8.45) | 8623080 | 953960
+4096 demands of 1 | R | 7.57 (7.41 to 8.32) | 8655760 | 672696
+4096 demands of 1 | S | 6.85 (5.53 to 7.56) | 6185168 | 229384
+16384 demands of 1 | G | 9.84 (8.57 to 10.59) | 17635832 | 229352
+16384 demands of 1 | L | 10.34 (9.97 to 10.96) | 18160112 | 697448
+16384 demands of 1 | P 16 | 10.65 (9.68 to 10.85) | 17430576 | 699184
+16384 demands of 1 | B | 12.16 (10.69 to 12.67) | 16324216 | 2688728
+16384 demands of 1 | R | 12.49 (11.29 to 14.05) | 16324128 | 2177376
+16384 demands of 1 | S | 6.71 (5.98 to 7.47) | 6185408 | 229352
+1024 demands of 0 | G | 5.51 (4.89 to 5.82) | 3995624 | 228288
+1024 demands of 0 | L | 5.53 (5.07 to 6.22) | 4028384 | 280192
+1024 demands of 0 | P 16 | 5.35 (5.09 to 5.91) | 3982376 | 280216
+1024 demands of 0 | B | 5.27 (5.13 to 5.82) | 3830896 | 280128
+1024 demands of 0 | R | 5.31 (4.75 to 5.65) | 3896520 | 280128
+1024 demands of 0 | S | 5.43 (5.22 to 5.85) | 3995624 | 228288
+1024 demands of 0 | I | 30.97 (29.95 to 31.80) | 4036568 | 320824
+4096 demands of 0 | G | 5.94 (4.92 to 6.40) | 5568600 | 228176
+4096 demands of 0 | L | 6.19 (5.86 to 6.76) | 5699664 | 386544
+4096 demands of 0 | P 16 | 5.96 (5.48 to 6.40) | 5516952 | 386600
+4096 demands of 0 | B | 6.15 (5.62 to 6.47) | 4912352 | 386544
+4096 demands of 0 | R | 6.33 (5.71 to 8.21) | 5174584 | 386544
+4096 demands of 0 | S | 6.08 (5.29 to 6.65) | 5568600 | 228176
+16384 demands of 0 | G | 6.80 (6.48 to 8.44) | 11860296 | 228176
+16384 demands of 0 | L | 7.59 (6.95 to 8.20) | 12384576 | 386544
+16384 demands of 0 | P 16 | 7.86 (7.44 to 8.14) | 11655048 | 386576
+16384 demands of 0 | B | 7.52 (7.26 to 10.48) | 9237968 | 1700136
+16384 demands of 0 | R | 8.14 (7.50 to 9.30) | 10286632 | 1700104
+16384 demands of 0 | S | 7.30 (6.92 to 7.67) | 11860296 | 228176
+nothing | - | 3.34 (2.96 to 3.58) | 72520 | 53576

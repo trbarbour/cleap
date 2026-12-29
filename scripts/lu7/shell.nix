@@ -35,4 +35,6 @@ assert builtins.readFile ../../lean-toolchain == "leanprover/lean4:v${version}\n
 pkgs.mkShellNoCC {
   packages = [ lean pkgs.git ];
   LANG = "C.UTF-8";
+  # So that whoever keeps this shell also keeps what is needed to read this file again without a network (scripts/lu8/OFFLINE.md).
+  nixpkgsSource = nixpkgs;
 }

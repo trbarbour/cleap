@@ -1,0 +1,18 @@
+# Step M178: a private command for queries with choices of sums, beside `#logic_neg_find`, outside the build. `measure.py` says how to use it.
+name = "M178Measure"
+defaultTargets = ["Shared", "Held"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Shared"
+
+[[lean_lib]]
+name = "Held"

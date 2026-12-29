@@ -1,0 +1,4 @@
+# Step REP148 (doc/TASK-LEAN-AFTER-1314.md): exact charges of three extra lists for seven fields, and the choices that are left.
+Cleap/Tests/REP148Charge.lean
+Cleap/Tests/REP148Counts.lean
+Cleap/Tests/REP148Single.lean

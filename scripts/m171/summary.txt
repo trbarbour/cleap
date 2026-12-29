@@ -1,0 +1,324 @@
+group, form        asked  yes   no | exactly  never  other | most searches
+LU7, named             5    2    3 |       3      3      0 | 6
+LU7, direct            5    2    3 |       3      3      0 | 6
+desk, shared          40   10   30 |      40    140      0 | 7
+desk, written         40   10   30 |      40    140      0 | 7
+desk, explicit        40   10   30 |      40    140      0 | 7
+crates, crates        22    3   19 |      29      9      0 | 6
+odd, odd               3    0    3 |       0      6      0 | 1
+random, shared       120   40   80 |      79    241      0 | 8
+random, written      120   40   80 |      79    241      0 | 8
+random, explicit     120   40   80 |      79    241      0 | 8
+steps, shared         30   10   20 |      43     37      0 | 6
+steps, written        30   10   20 |      43     37      0 | 6
+steps, explicit       30   10   20 |      43     37      0 | 6
+
+inputs where a smaller and a larger number both have a result: 55
+
+the same inputs in `#logic_neg_find (changing := x)` today:
+     3 LU7: not read
+     3 LU7: the same
+    19 crates: not read
+   180 desk: not read
+    90 desk: the same
+     3 odd: not read
+   384 random: not read
+    96 random: the same
+    80 steps: not read
+    40 steps: the same
+
+requests in three forms: 190, with different answers: 0
+
+ms, median of five: middle, 95%, slowest
+  named     plain reply          55     56     56
+            one input           112    121    121
+            the same, today      99    100    100
+  direct    plain reply          46     48     48
+            one input           128    134    134
+  shared    plain reply          63     71     82
+            one input           123    186    201
+  written   plain reply          57     62     67
+            one input           111    165    196
+  explicit  plain reply          83     91     94
+            one input           123    184    193
+            the same, today      98    160    171
+  crates    plain reply          39     42     42
+            one input           147    156    156
+
+inputs that take more than 100 ms on top of the plain reply: 272 of 295
+  named 9, needMon: 121
+  named 10, needMon: 107
+  named 11, needMon: 112
+  direct 9, needMon: 125
+  direct 10, needMon: 134
+  direct 11, needMon: 128
+  shared 3 3 0, lead: 107
+  shared 3 3 0, budget: 171
+  shared 3 3 0, needMon: 111
+  shared 3 3 2, lead: 110
+  shared 3 3 2, budget: 166
+  shared 3 3 2, needMon: 117
+  shared 6 3 0, lead: 107
+  shared 6 3 0, budget: 171
+  shared 6 3 0, needMon: 106
+  shared 6 3 2, lead: 109
+  shared 6 3 2, budget: 166
+  shared 6 3 2, needMon: 122
+  shared 6 9 0, lead: 112
+  shared 6 9 0, budget: 171
+  shared 6 9 0, needMon: 201
+  shared 6 9 2, lead: 121
+  shared 6 9 2, budget: 170
+  shared 6 9 2, needMon: 179
+  shared 6 11 0, lead: 179
+  shared 6 11 0, budget: 176
+  shared 6 11 0, needMon: 177
+  shared 7 3 0, lead: 112
+  shared 7 3 0, budget: 119
+  shared 7 3 0, needMon: 117
+  shared 7 3 2, lead: 117
+  shared 7 3 2, budget: 197
+  shared 7 3 2, needMon: 116
+  shared 7 9 0, lead: 110
+  shared 7 9 0, budget: 111
+  shared 7 9 0, needMon: 167
+  shared 7 9 2, lead: 112
+  shared 7 9 2, budget: 173
+  shared 7 9 2, needMon: 173
+  shared 7 11 0, lead: 174
+  shared 7 11 0, budget: 117
+  shared 7 11 0, needMon: 198
+  shared 7 11 2, lead: 181
+  shared 7 11 2, budget: 178
+  shared 7 11 2, needMon: 183
+  shared 7 13 0, lead: 185
+  shared 7 13 0, budget: 125
+  shared 7 13 0, needMon: 193
+  shared 8 3 0, lead: 122
+  shared 8 3 0, budget: 132
+  shared 8 3 0, needMon: 129
+  shared 8 3 2, lead: 113
+  shared 8 3 2, budget: 170
+  shared 8 3 2, needMon: 114
+  shared 8 9 0, lead: 109
+  shared 8 9 0, budget: 111
+  shared 8 9 0, needMon: 172
+  shared 8 9 2, lead: 110
+  shared 8 9 2, budget: 175
+  shared 8 9 2, needMon: 177
+  shared 8 11 0, lead: 109
+  shared 8 11 0, budget: 117
+  shared 8 11 0, needMon: 170
+  shared 8 11 2, lead: 111
+  shared 8 11 2, budget: 181
+  shared 8 11 2, needMon: 183
+  shared 8 13 0, lead: 169
+  shared 8 13 0, budget: 140
+  shared 8 13 0, needMon: 171
+  shared 8 13 2, lead: 186
+  shared 8 13 2, budget: 174
+  shared 8 13 2, needMon: 186
+  shared 9 3 0, lead: 115
+  shared 9 3 0, budget: 133
+  shared 9 3 0, needMon: 111
+  shared 9 3 2, lead: 112
+  shared 9 3 2, budget: 109
+  shared 9 3 2, needMon: 113
+  shared 9 9 0, lead: 107
+  shared 9 9 0, budget: 109
+  shared 9 9 0, needMon: 165
+  shared 9 9 2, lead: 110
+  shared 9 9 2, budget: 112
+  shared 9 9 2, needMon: 161
+  shared 9 11 0, lead: 106
+  shared 9 11 0, budget: 106
+  shared 9 11 0, needMon: 165
+  shared 9 11 2, lead: 108
+  shared 9 11 2, budget: 116
+  shared 9 11 2, needMon: 169
+  shared 9 13 0, lead: 108
+  shared 9 13 0, budget: 106
+  shared 9 13 0, needMon: 173
+  shared 9 13 2, lead: 110
+  shared 9 13 2, budget: 109
+  shared 9 13 2, needMon: 166
+  written 3 3 0, lead: 112
+  written 3 3 0, budget: 158
+  written 3 3 0, needMon: 108
+  written 3 3 2, lead: 103
+  written 3 3 2, budget: 152
+  written 3 3 2, needMon: 106
+  written 6 3 0, lead: 101
+  written 6 3 0, budget: 179
+  written 6 3 0, needMon: 103
+  written 6 3 2, budget: 155
+  written 6 9 0, lead: 101
+  written 6 9 0, budget: 162
+  written 6 9 0, needMon: 185
+  written 6 9 2, lead: 116
+  written 6 9 2, budget: 152
+  written 6 9 2, needMon: 190
+  written 6 11 0, lead: 196
+  written 6 11 0, budget: 162
+  written 6 11 0, needMon: 165
+  written 7 3 0, lead: 100
+  written 7 3 0, budget: 121
+  written 7 3 2, budget: 164
+  written 7 3 2, needMon: 102
+  written 7 9 0, lead: 104
+  written 7 9 0, budget: 109
+  written 7 9 0, needMon: 157
+  written 7 9 2, lead: 101
+  written 7 9 2, budget: 154
+  written 7 9 2, needMon: 163
+  written 7 11 0, lead: 155
+  written 7 11 0, budget: 105
+  written 7 11 0, needMon: 154
+  written 7 11 2, lead: 149
+  written 7 11 2, budget: 151
+  written 7 11 2, needMon: 150
+  written 7 13 0, lead: 153
+  written 7 13 0, budget: 117
+  written 7 13 0, needMon: 150
+  written 8 3 0, lead: 101
+  written 8 3 0, budget: 101
+  written 8 3 2, lead: 109
+  written 8 3 2, budget: 158
+  written 8 3 2, needMon: 101
+  written 8 9 0, budget: 104
+  written 8 9 0, needMon: 156
+  written 8 9 2, lead: 101
+  written 8 9 2, budget: 151
+  written 8 9 2, needMon: 149
+  written 8 11 0, budget: 103
+  written 8 11 0, needMon: 153
+  written 8 11 2, budget: 153
+  written 8 11 2, needMon: 156
+  written 8 13 0, lead: 151
+  written 8 13 0, budget: 104
+  written 8 13 0, needMon: 149
+  written 8 13 2, lead: 148
+  written 8 13 2, budget: 153
+  written 8 13 2, needMon: 149
+  written 9 3 0, budget: 106
+  written 9 3 0, needMon: 101
+  written 9 9 0, needMon: 150
+  written 9 9 2, needMon: 146
+  written 9 11 0, needMon: 149
+  written 9 11 2, needMon: 152
+  written 9 13 0, needMon: 149
+  written 9 13 2, budget: 114
+  written 9 13 2, needMon: 150
+  explicit 3 3 0, lead: 106
+  explicit 3 3 0, budget: 164
+  explicit 3 3 0, needMon: 107
+  explicit 3 3 2, lead: 108
+  explicit 3 3 2, budget: 161
+  explicit 3 3 2, needMon: 103
+  explicit 6 3 0, lead: 105
+  explicit 6 3 0, budget: 190
+  explicit 6 3 0, needMon: 105
+  explicit 6 3 2, lead: 107
+  explicit 6 3 2, budget: 169
+  explicit 6 3 2, needMon: 105
+  explicit 6 9 0, lead: 107
+  explicit 6 9 0, budget: 174
+  explicit 6 9 0, needMon: 168
+  explicit 6 9 2, lead: 103
+  explicit 6 9 2, budget: 161
+  explicit 6 9 2, needMon: 162
+  explicit 6 11 0, lead: 167
+  explicit 6 11 0, budget: 174
+  explicit 6 11 0, needMon: 169
+  explicit 7 3 0, lead: 114
+  explicit 7 3 0, budget: 117
+  explicit 7 3 0, needMon: 109
+  explicit 7 3 2, lead: 117
+  explicit 7 3 2, budget: 174
+  explicit 7 3 2, needMon: 104
+  explicit 7 9 0, lead: 110
+  explicit 7 9 0, budget: 116
+  explicit 7 9 0, needMon: 169
+  explicit 7 9 2, lead: 109
+  explicit 7 9 2, budget: 178
+  explicit 7 9 2, needMon: 171
+  explicit 7 11 0, lead: 174
+  explicit 7 11 0, budget: 147
+  explicit 7 11 0, needMon: 173
+  explicit 7 11 2, lead: 163
+  explicit 7 11 2, budget: 164
+  explicit 7 11 2, needMon: 173
+  explicit 7 13 0, lead: 180
+  explicit 7 13 0, budget: 124
+  explicit 7 13 0, needMon: 183
+  explicit 8 3 0, lead: 113
+  explicit 8 3 0, budget: 127
+  explicit 8 3 0, needMon: 108
+  explicit 8 3 2, lead: 108
+  explicit 8 3 2, budget: 170
+  explicit 8 3 2, needMon: 108
+  explicit 8 9 0, lead: 116
+  explicit 8 9 0, budget: 121
+  explicit 8 9 0, needMon: 169
+  explicit 8 9 2, lead: 108
+  explicit 8 9 2, budget: 193
+  explicit 8 9 2, needMon: 179
+  explicit 8 11 0, lead: 135
+  explicit 8 11 0, budget: 133
+  explicit 8 11 0, needMon: 176
+  explicit 8 11 2, lead: 114
+  explicit 8 11 2, budget: 185
+  explicit 8 11 2, needMon: 173
+  explicit 8 13 0, lead: 193
+  explicit 8 13 0, budget: 114
+  explicit 8 13 0, needMon: 184
+  explicit 8 13 2, lead: 172
+  explicit 8 13 2, budget: 169
+  explicit 8 13 2, needMon: 174
+  explicit 9 3 0, lead: 110
+  explicit 9 3 0, budget: 112
+  explicit 9 3 0, needMon: 108
+  explicit 9 3 2, lead: 107
+  explicit 9 3 2, budget: 111
+  explicit 9 3 2, needMon: 109
+  explicit 9 9 0, lead: 106
+  explicit 9 9 0, budget: 102
+  explicit 9 9 0, needMon: 167
+  explicit 9 9 2, lead: 102
+  explicit 9 9 2, budget: 108
+  explicit 9 9 2, needMon: 160
+  explicit 9 11 0, lead: 104
+  explicit 9 11 0, budget: 104
+  explicit 9 11 0, needMon: 163
+  explicit 9 11 2, lead: 105
+  explicit 9 11 2, budget: 119
+  explicit 9 11 2, needMon: 170
+  explicit 9 13 0, lead: 109
+  explicit 9 13 0, budget: 106
+  explicit 9 13 0, needMon: 167
+  explicit 9 13 2, lead: 102
+  explicit 9 13 2, budget: 104
+  explicit 9 13 2, needMon: 169
+  crates 0, size: 104
+  crates 1, size: 104
+  crates 2, size: 104
+  crates 3, size: 107
+  crates 4, size: 109
+  crates 5, size: 101
+  crates 7, size: 149
+  crates 8, size: 148
+  crates 9, size: 156
+  crates 10, size: 150
+  crates 11, size: 147
+  crates 13, size: 154
+  crates 14, size: 152
+  crates 15, size: 152
+  crates 16, size: 152
+  crates 17, size: 149
+  crates 19, size: 106
+  crates 20, size: 104
+  crates 21, size: 103
+
+against the command's reader, paired, ms:     22     33     49; more than 100 ms slower: 0
+
+wrong: 0

@@ -1,0 +1,6 @@
+clients/CA33B/Draws.agda
+clients/CA33B/Search.agda
+clients/CA33B/Loops.agda
+clients/CA33B/Members.agda
+clients/CA33B/Exact.agda
+clients/CA33B/Controls.agda

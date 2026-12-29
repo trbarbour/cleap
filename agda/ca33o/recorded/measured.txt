@@ -1,0 +1,11 @@
+the start of a process takes 7 ms (4 to 10)
+grants | reader | pages passed | refused | rows | median ms (least to most) | allocated MB | most live MB
+20,000 of 1 | here | 20000 | 0 | 20000 | 28.9 (26.9 to 39.0) | 72.5 | 1.18
+20,000 of 1 | CA32O, the same grants | 20000 | 0 | 20000 | 36.1 (28.3 to 51.5) | 77.2 | 1.22
+2,000 of 10 | here | 2000 | 0 | 20000 | 13.3 (11.9 to 17.7) | 22.2 | 0.16
+2,000 of 10 | CA32O, the same grants | 2000 | 0 | 20000 | 13.8 (12.9 to 18.2) | 22.9 | 0.24
+1, 2, 4 and so on, 14 pages | here | 14 | 0 | 16383 | 12.8 (11.8 to 16.6) | 13.9 | 1.11
+1, 2, 4 and so on, 14 pages | CA32O, the same grants | 14 | 0 | 16383 | 11.9 (9.9 to 13.9) | 13.9 | 0.79
+8,000, halved until pages of at most 100 pass | here | 323 | 7 | 20026 | 10.9 (9.2 to 15.4) | 18.2 | 0.10
+8,000, halved until pages of at most 100 pass | CA32O, the same grants | 323 | 0 | 20026 | 11.6 (9.3 to 12.2) | 17.5 | 0.10
+2,000 of 10, all refused | here | 0 | 2000 | 0 | 17.1 (13.2 to 22.6) | 38.3 | 0.30

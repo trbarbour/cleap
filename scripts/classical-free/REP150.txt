@@ -1,0 +1,10 @@
+# Step REP150: an absent list of three fields; the search with lessons.
+Cleap/Bridge/REP150Kinds.lean
+Cleap/Bridge/REP150Learn.lean
+Cleap/Tests/REP150Data.lean
+Cleap/Tests/REP150Five.lean
+Cleap/Tests/REP150Four.lean
+Cleap/Tests/REP150One.lean
+Cleap/Tests/REP150Six.lean
+Cleap/Tests/REP150Three.lean
+Cleap/Tests/REP150Two.lean

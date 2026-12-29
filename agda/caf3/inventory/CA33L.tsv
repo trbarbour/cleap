@@ -1,0 +1,12 @@
+# Step CA33L. ../gate.py explains the kinds.
+driver	ca33l/Main.agda	--cubical-compatible	CA33L.Program as a program; what ca33l/run.py compares, counts and times
+library	ca33l/ca33l.agda-lib	name: cleap-agda-ca33l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA33L/Bound.agda	--safe --cubical-compatible
+core-root	clients/CA33L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA33L/Kept.agda	--safe --cubical-compatible
+core-root	clients/CA33L/Reclaim.agda	--safe --cubical-compatible
+core-root	clients/CA33L/Wishes.agda	--safe --cubical-compatible
+support-root	clients/CA33L/Program.agda	--safe --cubical-compatible	Text in and out, and the wrong wish; safe and compatible, as the library asks
+refused	test/refused/CA33L/ApartFrees.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33L/StaleWish.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33L/UsedAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

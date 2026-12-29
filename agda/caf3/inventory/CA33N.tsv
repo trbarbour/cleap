@@ -1,0 +1,10 @@
+# Step CA33N. ../gate.py explains the kinds.
+driver	ca33n/Main.agda	--cubical-compatible	CA33N.Program as a program; what ca33n/run.py audits, compares, counts and measures
+library	ca33n/ca33n.agda-lib	name: cleap-agda-ca33n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA33N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA33N/Equal.agda	--safe --cubical-compatible
+core-root	clients/CA33N/Shelf.agda	--safe --cubical-compatible
+core-root	clients/CA33N/ShelfRight.agda	--safe --cubical-compatible
+support-root	clients/CA33N/Program.agda	--safe --cubical-compatible	runs the programs of CA32N, CA32Q and CA32I, and CA32N's with this step's shelf, by the first line of the input; what ca33n/run.py compares when compiled
+refused	test/refused/CA33N/OneFuelLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33N/OrderIsEquality.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

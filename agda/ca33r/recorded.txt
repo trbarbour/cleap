@@ -1,0 +1,46 @@
+compared: 8197 families of up to 6 blocks, after every number of solves, with one more than there are pairs and triples
+paid: all solves together, of CA33F's client and with the certificate. The families with fewer and with more of them, those where the certificate is ahead at some allowance,
+those where it stopped the client before its own limits met, those done without the number, CA33F's and with the certificate, and the certificates that are refused
+classes | looks | way | families | paid, CA33F | paid | fewer | more | ahead | stopped | without, CA33F | without | refused
+right classes | between the rounds | all earlier | 6575 | 17570 | 17573 | 0 | 3 | 66 | 66 | 66 | 0 | 0
+right classes | between the rounds | those that gain | 6575 | 17565 | 17569 | 0 | 4 | 66 | 66 | 66 | 0 | 0
+right classes | after each solve | all earlier | 6575 | 17098 | 17101 | 0 | 3 | 63 | 63 | 63 | 0 | 0
+right classes | after each solve | those that gain | 6575 | 17094 | 17098 | 0 | 4 | 63 | 63 | 63 | 0 | 0
+random classes | between the rounds | all earlier | 8197 | 36452 | 36452 | 0 | 0 | 2 | 2 | 455 | 453 | 4412
+random classes | between the rounds | those that gain | 8197 | 36589 | 36589 | 0 | 0 | 2 | 2 | 437 | 435 | 4412
+random classes | after each solve | all earlier | 8197 | 35577 | 35577 | 0 | 0 | 2 | 2 | 449 | 447 | 4344
+random classes | after each solve | those that gain | 8197 | 35713 | 35713 | 0 | 0 | 2 | 2 | 431 | 429 | 4344
+refused: 8 malformed requests
+what one request does. All pairs are tested by position first; the upper limit first, a look after as many solves as there are further blocks
+paid: pairs and triples; cells: looked up in the ledger; low: how often what is certain of a triple is asked for; passed: questions that the certificate went through
+request | the number | way | allowed | limits | certificate | paid | cells | low | passed
+14 + 13 + 13 planes | 4078 | those that gain, CA33F | 780 | 4006-4390 | - | 780 | 295441 | 19360 | 0
+14 + 13 + 13 planes | 4078 | those that gain, with the certificate | 780 | 4006-4390 | 2184 to go | 780 | 308099 | 19972 | 962
+14 + 13 + 13 planes | 4078 | those that gain, the whole verdict each time | 780 | 4006-4390 | - | 780 | 1157042 | 71412 | 0
+14 + 13 + 13 planes | 4078 | those that gain, CA33F | 2898 | 4006-4104 | - | 2898 | 1254741 | 67096 | 0
+14 + 13 + 13 planes | 4078 | those that gain, with the certificate | 2898 | 4006-4104 | 182 to go | 2898 | 1353339 | 73830 | 2964
+14 + 13 + 13 planes | 4078 | those that gain, the whole verdict each time | 2898 | 4006-4104 | - | 2898 | 4051405 | 246912 | 0
+14 + 13 + 13 planes | 4078 | those that gain, CA33F | 10660 | 4006-4078 | - | 2899 | 1382817 | 79550 | 0
+14 + 13 + 13 planes | 4078 | those that gain, with the certificate | 10660 | 4078-4078 | 4078 | 2899 | 1358071 | 74194 | 3146
+14 + 13 + 13 planes | 4078 | those that gain, the whole verdict each time | 10660 | 4078-4078 | - | 2899 | 4115313 | 251644 | 0
+the same, one plane in a wrong class | 4078 | those that gain, CA33F | 10660 | 4006-4078 | - | 2899 | 1382817 | 79550 | 0
+the same, one plane in a wrong class | 4078 | those that gain, with the certificate | 10660 | 4006-4078 | refused | 2899 | 1382828 | 79550 | 1
+the same, one plane in a wrong class | 4078 | those that gain, the whole verdict each time | 10660 | 4006-4078 | - | 2899 | 1382895 | 79550 | 0
+40 lines in five directions | 64 | those that gain, CA33F | 10660 | 32-64 | - | 2717 | 867866 | 69553 | 0
+40 lines in five directions | 64 | those that gain, with the certificate | 10660 | 32-64 | refused | 2717 | 867918 | 69553 | 8
+40 lines in five directions | 64 | those that gain, the whole verdict each time | 10660 | 32-64 | - | 2717 | 868459 | 69553 | 0
+20 rows and 20 columns | 2160 | those that gain, CA33F | 10660 | 2160-2160 | - | 400 | 123309 | 7536 | 0
+20 rows and 20 columns | 2160 | those that gain, with the certificate | 10660 | 2160-2160 | 2160 | 400 | 110883 | 6795 | 780
+20 rows and 20 columns | 2160 | those that gain, the whole verdict each time | 10660 | 2160-2160 | - | 400 | 123103 | 6795 | 0
+40 blocks in a path | 656 | those that gain, CA33F | 10660 | 656-656 | - | 39 | 14891 | 779 | 0
+40 blocks in a path | 656 | those that gain, with the certificate | 10660 | 656-656 | 656 | 39 | 8298 | 38 | 780
+40 blocks in a path | 656 | those that gain, the whole verdict each time | 10660 | 656-656 | - | 39 | 11304 | 38 | 0
+40 blocks with two images | 512 | those that gain, CA33F | 10660 | 512-512 | - | 58 | 16945 | 1273 | 0
+40 blocks with two images | 512 | those that gain, with the certificate | 10660 | 512-512 | refused | 58 | 16950 | 1273 | 1
+40 blocks with two images | 512 | those that gain, the whole verdict each time | 10660 | 512-512 | - | 58 | 16948 | 1273 | 0
+10 blocks with one bit each | 1023 | those that gain, CA33F | 165 | 896-1792 | - | 165 | 55254 | 5077 | 0
+10 blocks with one bit each | 1023 | those that gain, with the certificate | 165 | 896-1792 | refused | 165 | 55695 | 5104 | 1
+10 blocks with one bit each | 1023 | those that gain, the whole verdict each time | 165 | 896-1792 | - | 165 | 55294 | 5077 | 0
+odd sums | 8 | those that gain, CA33F | 10 | 7-8 | - | 10 | 549 | 37 | 0
+odd sums | 8 | those that gain, with the certificate | 10 | 7-8 | refused | 10 | 558 | 37 | 1
+odd sums | 8 | those that gain, the whole verdict each time | 10 | 7-8 | - | 10 | 556 | 37 | 0

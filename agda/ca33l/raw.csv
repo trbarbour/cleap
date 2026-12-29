@@ -1,0 +1,638 @@
+round,history,way,histories,elapsed ms,allocated MB
+1,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,37.945,282.157
+1,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,35.187,290.174
+1,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,35.201,282.780
+1,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,35.636,290.804
+1,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,627.018,505.345
+1,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,631.436,513.369
+1,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,35.031,282.748
+1,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,36.570,290.772
+1,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,7.386,25.358
+1,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,8.185,33.001
+1,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,6.832,24.949
+1,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,6.476,32.559
+1,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,7.197,24.997
+1,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,6.350,32.607
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,318.758,267.485
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,321.443,276.426
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,21.389,153.395
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,21.511,161.202
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,20.508,153.296
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,21.627,161.103
+1,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,168.113,147.764
+1,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,171.295,154.768
+1,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,13.103,91.027
+1,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,15.049,98.622
+1,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,167.366,148.169
+1,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,169.776,155.157
+1,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,50.134,301.332
+1,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,61.091,321.288
+1,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,38.002,297.696
+1,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,41.266,311.789
+1,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,37.250,297.622
+1,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,40.822,311.715
+1,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,37.101,294.378
+1,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,38.855,302.897
+1,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,627.756,516.948
+1,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,628.958,525.467
+1,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,36.136,294.374
+1,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,37.255,302.892
+1,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,20.269,36.102
+1,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,32.140,49.496
+1,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,7.252,33.271
+1,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,11.172,46.665
+1,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,16.248,40.534
+1,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,18.361,53.928
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,335.220,285.124
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,349.622,304.457
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,20.147,160.521
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,24.022,174.112
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,22.123,160.414
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,25.515,174.005
+1,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,168.840,155.475
+1,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,172.051,168.280
+1,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,14.310,93.394
+1,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,16.178,106.737
+1,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,170.364,156.637
+1,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,171.722,169.524
+1,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,253.493,474.407
+1,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,882.373,573.241
+1,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,50.055,425.734
+1,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,72.407,506.750
+1,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,76.899,429.268
+1,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,91.756,510.283
+1,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,42.262,380.807
+1,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,43.995,398.370
+1,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,635.904,603.416
+1,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,634.761,620.980
+1,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,42.077,382.603
+1,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,47.094,400.165
+1,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,568.440,132.639
+1,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,1128.040,205.508
+1,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,21.428,107.254
+1,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,39.127,180.123
+1,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,247.820,176.845
+1,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,265.693,249.714
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,872.718,428.817
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,1459.327,517.476
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,29.264,218.711
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,45.319,291.743
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,32.675,218.544
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,51.162,291.675
+1,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,174.406,220.456
+1,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,192.439,292.592
+1,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,17.839,114.253
+1,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,30.889,187.015
+1,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,177.569,227.743
+1,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,194.202,299.928
+1,start and stop,-,0,0.483,0.073
+1,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,38.787,282.300
+1,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,39.013,292.652
+1,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,35.934,282.291
+1,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,34.067,290.308
+2,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,625.790,513.369
+2,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,36.211,282.748
+2,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,37.560,290.772
+2,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,7.719,25.358
+2,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,8.357,33.001
+2,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,7.293,24.949
+2,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,7.079,32.559
+2,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,6.882,24.997
+2,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,6.889,32.607
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,315.827,267.485
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,319.015,276.426
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,20.820,153.395
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,22.404,161.202
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,21.627,153.296
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,19.639,161.103
+2,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,166.493,147.764
+2,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,166.994,154.768
+2,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,13.805,91.027
+2,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,14.250,98.622
+2,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,167.917,148.169
+2,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,168.319,155.157
+2,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,48.885,301.332
+2,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,60.723,321.288
+2,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,37.477,297.696
+2,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,39.786,311.789
+2,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,35.942,297.622
+2,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,39.931,311.715
+2,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,34.734,294.378
+2,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,35.672,302.897
+2,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,627.492,516.948
+2,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,623.869,525.467
+2,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,37.472,294.374
+2,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,37.959,302.892
+2,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,19.525,36.102
+2,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,31.974,49.496
+2,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,8.851,33.271
+2,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,11.190,46.665
+2,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,16.516,40.534
+2,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,17.946,53.928
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,333.412,285.124
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,345.676,304.457
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,22.001,160.521
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,23.761,174.112
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,20.127,160.414
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,24.721,174.005
+2,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,167.720,155.475
+2,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,170.323,168.280
+2,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,12.578,93.394
+2,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,15.838,106.737
+2,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,168.660,156.637
+2,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,171.392,169.524
+2,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,252.433,474.407
+2,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,894.521,573.241
+2,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,48.460,425.734
+2,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,69.484,506.750
+2,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,72.644,429.268
+2,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,88.694,510.283
+2,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,40.678,380.807
+2,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,44.321,398.370
+2,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,625.386,603.416
+2,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,628.487,620.980
+2,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,42.190,382.603
+2,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,45.331,400.165
+2,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,559.821,132.639
+2,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,1124.104,205.508
+2,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,20.808,107.254
+2,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,39.059,180.123
+2,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,247.370,176.845
+2,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,264.719,249.714
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,863.383,428.817
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,1387.710,517.476
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,27.707,218.711
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,45.028,291.743
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,32.759,218.544
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,50.950,291.675
+2,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,176.686,220.456
+2,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,193.783,292.592
+2,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,17.699,114.253
+2,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,30.275,187.015
+2,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,179.317,227.743
+2,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,195.530,299.928
+2,start and stop,-,0,0.577,0.073
+2,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,37.679,282.300
+2,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,38.696,292.652
+2,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,36.165,282.291
+2,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,37.122,290.308
+2,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,37.439,282.157
+2,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,37.121,290.174
+2,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,38.523,282.780
+2,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,36.358,290.804
+2,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,631.245,505.345
+3,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,7.729,24.949
+3,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,8.969,32.559
+3,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,7.007,24.997
+3,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,7.375,32.607
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,316.423,267.485
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,318.557,276.426
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,19.508,153.395
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,21.634,161.202
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,20.694,153.296
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,21.708,161.103
+3,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,168.011,147.764
+3,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,167.133,154.768
+3,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,14.014,91.027
+3,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,14.254,98.622
+3,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,181.894,148.169
+3,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,170.953,155.157
+3,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,49.347,301.332
+3,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,61.430,321.288
+3,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,38.213,297.696
+3,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,39.301,311.789
+3,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,36.435,297.622
+3,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,40.679,311.715
+3,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,37.335,294.378
+3,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,38.105,302.897
+3,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,631.073,516.948
+3,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,628.084,525.467
+3,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,38.451,294.374
+3,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,38.428,302.892
+3,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,19.101,36.102
+3,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,32.624,49.496
+3,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,7.685,33.271
+3,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,11.335,46.665
+3,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,16.675,40.534
+3,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,18.644,53.928
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,334.738,285.124
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,347.039,304.457
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,21.936,160.521
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,25.385,174.112
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,20.963,160.414
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,25.322,174.005
+3,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,169.147,155.475
+3,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,170.472,168.280
+3,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,14.452,93.394
+3,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,15.972,106.737
+3,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,170.338,156.637
+3,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,169.005,169.524
+3,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,249.601,474.407
+3,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,885.583,573.241
+3,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,47.672,425.734
+3,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,69.790,506.750
+3,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,71.520,429.268
+3,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,88.980,510.283
+3,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,38.360,380.807
+3,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,44.477,398.370
+3,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,624.721,603.416
+3,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,627.542,620.980
+3,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,42.398,382.603
+3,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,48.116,400.165
+3,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,578.719,132.639
+3,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,1098.566,205.508
+3,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,22.426,107.254
+3,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,38.369,180.123
+3,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,253.995,176.845
+3,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,263.523,249.714
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,869.483,428.817
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,1391.794,517.476
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,29.061,218.711
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,47.588,291.743
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,29.726,218.544
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,50.120,291.675
+3,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,174.873,220.456
+3,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,193.577,292.592
+3,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,17.120,114.253
+3,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,30.123,187.015
+3,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,177.228,227.743
+3,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,196.510,299.928
+3,start and stop,-,0,0.518,0.073
+3,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,36.614,282.300
+3,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,38.367,292.652
+3,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,35.664,282.291
+3,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,36.551,290.308
+3,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,33.692,282.157
+3,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,36.749,290.174
+3,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,37.307,282.780
+3,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,34.184,290.804
+3,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,623.040,505.345
+3,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,625.421,513.369
+3,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,36.836,282.748
+3,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,36.748,290.772
+3,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,5.955,25.358
+3,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,7.914,33.001
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,317.859,276.426
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,23.522,153.395
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,20.048,161.202
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,18.937,153.296
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,21.227,161.103
+4,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,167.098,147.764
+4,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,167.577,154.768
+4,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,12.288,91.027
+4,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,12.460,98.622
+4,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,165.968,148.169
+4,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,169.296,155.157
+4,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,51.501,301.332
+4,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,59.545,321.288
+4,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,35.739,297.696
+4,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,37.250,311.789
+4,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,37.890,297.622
+4,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,40.100,311.715
+4,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,37.290,294.378
+4,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,37.272,302.897
+4,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,624.486,516.948
+4,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,629.494,525.467
+4,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,34.754,294.374
+4,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,37.481,302.892
+4,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,19.473,36.102
+4,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,31.637,49.496
+4,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,8.610,33.271
+4,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,9.887,46.665
+4,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,15.533,40.534
+4,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,18.476,53.928
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,333.166,285.124
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,349.528,304.457
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,21.675,160.521
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,24.042,174.112
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,21.858,160.414
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,24.151,174.005
+4,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,167.707,155.475
+4,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,169.149,168.280
+4,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,12.731,93.394
+4,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,14.324,106.737
+4,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,167.841,156.637
+4,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,170.625,169.524
+4,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,247.671,474.407
+4,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,888.239,573.241
+4,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,48.403,425.734
+4,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,68.010,506.750
+4,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,68.774,429.268
+4,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,89.477,510.283
+4,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,40.941,380.807
+4,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,44.451,398.370
+4,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,626.720,603.416
+4,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,624.609,620.980
+4,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,40.222,382.603
+4,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,44.415,400.165
+4,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,560.764,132.639
+4,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,1090.259,205.508
+4,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,22.460,107.254
+4,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,38.553,180.123
+4,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,245.032,176.845
+4,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,264.804,249.714
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,863.728,428.817
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,1381.596,517.476
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,31.171,218.711
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,48.523,291.743
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,32.342,218.544
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,51.562,291.675
+4,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,175.447,220.456
+4,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,191.629,292.592
+4,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,16.944,114.253
+4,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,27.631,187.015
+4,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,177.968,227.743
+4,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,194.054,299.928
+4,start and stop,-,0,0.518,0.073
+4,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,36.559,282.300
+4,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,37.920,292.652
+4,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,33.314,282.291
+4,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,35.977,290.308
+4,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,35.932,282.157
+4,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,36.303,290.174
+4,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,36.459,282.780
+4,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,36.305,290.804
+4,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,618.735,505.345
+4,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,621.379,513.369
+4,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,37.474,282.748
+4,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,34.170,290.772
+4,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,7.541,25.358
+4,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,8.080,33.001
+4,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,6.561,24.949
+4,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,6.214,32.559
+4,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,6.554,24.997
+4,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,6.180,32.607
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,313.393,267.485
+5,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,166.105,147.764
+5,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,167.280,154.768
+5,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,14.422,91.027
+5,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,14.428,98.622
+5,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,166.880,148.169
+5,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,169.217,155.157
+5,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,50.175,301.332
+5,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,60.346,321.288
+5,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,35.887,297.696
+5,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,39.566,311.789
+5,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,38.086,297.622
+5,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,37.876,311.715
+5,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,36.374,294.378
+5,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,38.295,302.897
+5,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,621.700,516.948
+5,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,622.745,525.467
+5,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,34.488,294.374
+5,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,37.819,302.892
+5,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,19.519,36.102
+5,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,30.787,49.496
+5,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,8.622,33.271
+5,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,9.781,46.665
+5,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,16.534,40.534
+5,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,18.035,53.928
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,331.579,285.124
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,345.375,304.457
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,21.525,160.521
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,22.997,174.112
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,22.437,160.414
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,24.854,174.005
+5,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,166.086,155.475
+5,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,168.891,168.280
+5,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,13.196,93.394
+5,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,16.323,106.737
+5,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,167.373,156.637
+5,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,170.212,169.524
+5,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,247.359,474.407
+5,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,873.483,573.241
+5,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,49.225,425.734
+5,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,69.298,506.750
+5,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,72.602,429.268
+5,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,90.804,510.283
+5,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,41.546,380.807
+5,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,44.107,398.370
+5,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,623.173,603.416
+5,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,676.191,620.980
+5,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,39.377,382.603
+5,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,45.831,400.165
+5,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,567.755,132.639
+5,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,1088.059,205.508
+5,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,22.182,107.254
+5,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,38.665,180.123
+5,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,246.876,176.845
+5,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,263.256,249.714
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,859.175,428.817
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,1384.489,517.476
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,29.186,218.711
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,46.981,291.743
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,32.159,218.544
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,49.248,291.675
+5,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,174.071,220.456
+5,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,191.837,292.592
+5,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,17.082,114.253
+5,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,29.624,187.015
+5,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,177.287,227.743
+5,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,193.964,299.928
+5,start and stop,-,0,0.551,0.073
+5,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,35.307,282.300
+5,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,37.663,292.652
+5,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,35.964,282.291
+5,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,35.785,290.308
+5,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,36.700,282.157
+5,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,34.663,290.174
+5,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,33.817,282.780
+5,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,37.399,290.804
+5,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,620.628,505.345
+5,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,617.489,513.369
+5,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,35.670,282.748
+5,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,33.771,290.772
+5,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,7.355,25.358
+5,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,6.590,33.001
+5,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,6.033,24.949
+5,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,5.811,32.559
+5,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,5.903,24.997
+5,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,7.846,32.607
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,312.841,267.485
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,315.745,276.426
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,21.001,153.395
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,21.569,161.202
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,20.483,153.296
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,21.658,161.103
+6,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,169.088,155.157
+6,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,49.122,301.332
+6,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,61.017,321.288
+6,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,35.264,297.696
+6,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,40.053,311.789
+6,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,37.325,297.622
+6,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,41.272,311.715
+6,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,36.571,294.378
+6,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,37.029,302.897
+6,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,618.419,516.948
+6,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,622.228,525.467
+6,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,36.385,294.374
+6,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,37.372,302.892
+6,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,19.608,36.102
+6,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,31.502,49.496
+6,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,8.822,33.271
+6,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,9.349,46.665
+6,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,16.992,40.534
+6,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,17.737,53.928
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,331.297,285.124
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,343.902,304.457
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,22.762,160.521
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,24.229,174.112
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,22.243,160.414
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,24.958,174.005
+6,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,168.238,155.475
+6,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,170.271,168.280
+6,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,14.272,93.394
+6,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,14.908,106.737
+6,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,167.670,156.637
+6,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,169.953,169.524
+6,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,249.029,474.407
+6,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,886.444,573.241
+6,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,46.757,425.734
+6,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,68.291,506.750
+6,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,70.589,429.268
+6,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,88.527,510.283
+6,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,42.047,380.807
+6,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,45.889,398.370
+6,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,623.086,603.416
+6,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,625.275,620.980
+6,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,41.082,382.603
+6,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,45.811,400.165
+6,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,561.343,132.639
+6,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,1099.954,205.508
+6,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,21.943,107.254
+6,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,38.997,180.123
+6,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,249.073,176.845
+6,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,264.059,249.714
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,868.976,428.817
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,1389.794,517.476
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,29.236,218.711
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,48.634,291.743
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,33.053,218.544
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,51.481,291.675
+6,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,179.522,220.456
+6,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,192.345,292.592
+6,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,15.808,114.253
+6,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,28.543,187.015
+6,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,182.415,227.743
+6,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,195.151,299.928
+6,start and stop,-,0,0.536,0.073
+6,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,37.994,282.300
+6,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,38.569,292.652
+6,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,35.994,282.291
+6,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,36.865,290.308
+6,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,35.581,282.157
+6,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,34.699,290.174
+6,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,34.147,282.780
+6,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,37.350,290.804
+6,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,628.679,505.345
+6,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,626.437,513.369
+6,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,35.038,282.748
+6,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,37.968,290.772
+6,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,7.654,25.358
+6,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,7.132,33.001
+6,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,7.462,24.949
+6,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,7.288,32.559
+6,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,6.070,24.997
+6,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,7.643,32.607
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,317.686,267.485
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,320.614,276.426
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,20.986,153.395
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,19.804,161.202
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,19.104,153.296
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,21.444,161.103
+6,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,165.722,147.764
+6,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,169.540,154.768
+6,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,14.089,91.027
+6,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,14.000,98.622
+6,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,167.984,148.169
+7,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,39.786,297.622
+7,"32 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,42.230,311.715
+7,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,36.171,294.378
+7,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,38.590,302.897
+7,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,623.699,516.948
+7,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,629.106,525.467
+7,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,39.248,294.374
+7,"32 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,38.119,302.892
+7,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,19.416,36.102
+7,"32 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,30.973,49.496
+7,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,9.124,33.271
+7,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,11.191,46.665
+7,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,16.107,40.534
+7,"32 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,18.496,53.928
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,339.594,285.124
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,346.764,304.457
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,23.743,160.521
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,25.169,174.112
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,22.308,160.414
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,26.037,174.005
+7,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,169.915,155.475
+7,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,192.697,168.280
+7,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,14.773,93.394
+7,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,16.819,106.737
+7,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,172.021,156.637
+7,"32 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,172.200,169.524
+7,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,251.731,474.407
+7,"256 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,885.919,573.241
+7,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,50.019,425.734
+7,"256 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,77.699,506.750
+7,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,72.512,429.268
+7,"256 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,91.564,510.283
+7,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,42.713,380.807
+7,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,45.894,398.370
+7,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,629.564,603.416
+7,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,633.612,620.980
+7,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,41.053,382.603
+7,"256 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,44.999,400.165
+7,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,575.034,132.639
+7,"256 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,1112.949,205.508
+7,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,21.222,107.254
+7,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,39.119,180.123
+7,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,250.935,176.845
+7,"256 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,265.955,249.714
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,871.304,428.817
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,1394.092,517.476
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,28.605,218.711
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,48.265,291.743
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,32.672,218.544
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,49.063,291.675
+7,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,174.830,220.456
+7,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,191.856,292.592
+7,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,15.292,114.253
+7,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,30.166,187.015
+7,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,176.699,227.743
+7,"256 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,194.905,299.928
+7,start and stop,-,0,0.560,0.073
+7,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,36.908,282.300
+7,"2 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,37.808,292.652
+7,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,33.472,282.291
+7,"2 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,35.808,290.308
+7,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies only",1,36.114,282.157
+7,"2 sessions: all ask for a clear, then 2,048 lookups","remembered, replies and charge",1,36.547,290.174
+7,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies only",1,36.916,282.780
+7,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","for itself, replies and charge",1,37.965,290.804
+7,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies only",1,624.801,505.345
+7,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","thrifty, replies and charge",1,623.912,513.369
+7,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies only",1,34.555,282.748
+7,"2 sessions: one asks, the siblings go, and another family makes 2,048 lookups","remembered, replies and charge",1,35.081,290.772
+7,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies only",1,6.149,25.358
+7,"2 sessions: 2,048 clears while a sibling keeps the index","for itself, replies and charge",1,8.273,33.001
+7,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies only",1,7.686,24.949
+7,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty, replies and charge",1,7.639,32.559
+7,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies only",1,6.089,24.997
+7,"2 sessions: 2,048 clears while a sibling keeps the index","remembered, replies and charge",1,7.928,32.607
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies only",1,315.781,267.485
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","for itself, replies and charge",1,319.628,276.426
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies only",1,19.074,153.395
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty, replies and charge",1,21.841,161.202
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies only",1,20.327,153.296
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","remembered, replies and charge",1,20.754,161.103
+7,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies only",1,167.806,147.764
+7,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","for itself, replies and charge",1,167.137,154.768
+7,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies only",1,14.497,91.027
+7,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","thrifty, replies and charge",1,14.593,98.622
+7,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies only",1,167.960,148.169
+7,"2 sessions: 512 times a fork, a clear, the fork goes, and a lookup","remembered, replies and charge",1,168.161,155.157
+7,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies only",1,47.274,301.332
+7,"32 sessions: all ask for a clear, then 2,048 lookups","for itself, replies and charge",1,60.511,321.288
+7,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies only",1,37.015,297.696
+7,"32 sessions: all ask for a clear, then 2,048 lookups","thrifty, replies and charge",1,39.304,311.789
