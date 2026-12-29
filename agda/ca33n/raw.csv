@@ -1,0 +1,246 @@
+round,case,program,elapsed s,allocated MB
+1,"two calls, fuel 1,000",CA32N,0.00499,0.285
+1,"two calls, fuel 1,000",this step,0.00503,0.249
+1,"two calls, fuel 1,000,000",CA32N,0.01959,32.257
+1,"two calls, fuel 1,000,000",this step,0.00453,0.251
+1,"two calls, fuel 10,000,000",CA32N,0.12165,320.258
+1,"two calls, fuel 10,000,000",this step,0.00457,0.251
+1,"two calls, fuel 100,000,000",CA32N,1.15825,3200.258
+1,"two calls, fuel 100,000,000",this step,0.00643,0.251
+1,"two calls, fuel 1,000,000,000",CA32N,12.29718,32000.259
+1,"two calls, fuel 1,000,000,000",this step,0.00527,0.252
+1,"two calls, fuel 1,000 and one more",CA32N,0.00507,0.297
+1,"two calls, fuel 1,000 and one more",this step,0.00554,0.261
+1,"two calls, fuel 1,000,000 and one more",CA32N,0.02023,32.269
+1,"two calls, fuel 1,000,000 and one more",this step,0.00699,0.262
+1,"two calls, fuel 10,000,000 and one more",CA32N,0.14235,320.269
+1,"two calls, fuel 10,000,000 and one more",this step,0.00525,0.263
+1,"two calls, fuel 100,000,000 and one more",CA32N,1.18307,3200.270
+1,"two calls, fuel 100,000,000 and one more",this step,0.00479,0.263
+1,"two calls, fuel 1,000,000,000 and one more",CA32N,11.44468,32000.271
+1,"two calls, fuel 1,000,000,000 and one more",this step,0.00506,0.264
+1,"twenty calls for all sums, fuel 99, query l",CA32N,0.36721,519.328
+1,"twenty calls for all sums, fuel 99, query l",this step,0.37739,519.208
+1,"twenty calls for all sums, fuel 99, query n",CA32N,0.00888,9.711
+1,"twenty calls for all sums, fuel 99, query n",this step,0.00926,9.593
+1,"a saved place, fuel 1,000",CA32I,0.00436,0.198
+1,"a saved place, fuel 1,000,000",CA32I,0.01884,32.171
+1,"a saved place, fuel 10,000,000",CA32I,0.12185,320.172
+1,"a saved place, fuel 100,000,000",CA32I,1.13873,3200.173
+1,"a saved place, fuel 1,000,000,000",CA32I,11.28037,32000.174
+1,"nothing due up to 1,000",CA32Q,0.00516,0.319
+1,"nothing due up to 1,000",ordinary search,0.00456,0.167
+1,"nothing due up to 1,000,000",CA32Q,0.25223,161.984
+1,"nothing due up to 1,000,000",ordinary search,0.00493,0.167
+1,"nothing due up to 10,000,000",CA32Q,2.90862,1618.512
+1,"nothing due up to 10,000,000",ordinary search,0.00468,0.168
+2,"nothing due up to 10,000,000",ordinary search,0.00435,0.168
+2,"nothing due up to 10,000,000",CA32Q,2.84602,1618.512
+2,"nothing due up to 1,000,000",ordinary search,0.00451,0.167
+2,"nothing due up to 1,000,000",CA32Q,0.24763,161.984
+2,"nothing due up to 1,000",ordinary search,0.00442,0.167
+2,"nothing due up to 1,000",CA32Q,0.00455,0.319
+2,"a saved place, fuel 1,000,000,000",CA32I,11.33840,32000.174
+2,"a saved place, fuel 100,000,000",CA32I,1.12605,3200.173
+2,"a saved place, fuel 10,000,000",CA32I,0.11887,320.172
+2,"a saved place, fuel 1,000,000",CA32I,0.01816,32.171
+2,"a saved place, fuel 1,000",CA32I,0.00438,0.198
+2,"twenty calls for all sums, fuel 99, query n",this step,0.00845,9.593
+2,"twenty calls for all sums, fuel 99, query n",CA32N,0.00865,9.711
+2,"twenty calls for all sums, fuel 99, query l",this step,0.39206,519.208
+2,"twenty calls for all sums, fuel 99, query l",CA32N,0.39247,519.328
+2,"two calls, fuel 1,000,000,000 and one more",this step,0.00494,0.264
+2,"two calls, fuel 1,000,000,000 and one more",CA32N,11.03440,32000.271
+2,"two calls, fuel 100,000,000 and one more",this step,0.00522,0.263
+2,"two calls, fuel 100,000,000 and one more",CA32N,1.10542,3200.270
+2,"two calls, fuel 10,000,000 and one more",this step,0.00459,0.263
+2,"two calls, fuel 10,000,000 and one more",CA32N,0.11863,320.269
+2,"two calls, fuel 1,000,000 and one more",this step,0.00464,0.262
+2,"two calls, fuel 1,000,000 and one more",CA32N,0.01842,32.269
+2,"two calls, fuel 1,000 and one more",this step,0.00437,0.261
+2,"two calls, fuel 1,000 and one more",CA32N,0.00431,0.297
+2,"two calls, fuel 1,000,000,000",this step,0.00427,0.252
+2,"two calls, fuel 1,000,000,000",CA32N,11.28227,32000.259
+2,"two calls, fuel 100,000,000",this step,0.00511,0.251
+2,"two calls, fuel 100,000,000",CA32N,1.15776,3200.258
+2,"two calls, fuel 10,000,000",this step,0.00540,0.251
+2,"two calls, fuel 10,000,000",CA32N,0.22678,320.258
+2,"two calls, fuel 1,000,000",this step,0.00510,0.251
+2,"two calls, fuel 1,000,000",CA32N,0.01954,32.257
+2,"two calls, fuel 1,000",this step,0.00548,0.249
+2,"two calls, fuel 1,000",CA32N,0.00497,0.285
+3,"two calls, fuel 1,000",CA32N,0.00614,0.285
+3,"two calls, fuel 1,000",this step,0.00470,0.249
+3,"two calls, fuel 1,000,000",CA32N,0.01993,32.257
+3,"two calls, fuel 1,000,000",this step,0.00547,0.251
+3,"two calls, fuel 10,000,000",CA32N,0.13965,320.258
+3,"two calls, fuel 10,000,000",this step,0.00444,0.251
+3,"two calls, fuel 100,000,000",CA32N,1.11997,3200.258
+3,"two calls, fuel 100,000,000",this step,0.00451,0.251
+3,"two calls, fuel 1,000,000,000",CA32N,11.12849,32000.259
+3,"two calls, fuel 1,000,000,000",this step,0.00447,0.252
+3,"two calls, fuel 1,000 and one more",CA32N,0.00427,0.297
+3,"two calls, fuel 1,000 and one more",this step,0.00481,0.261
+3,"two calls, fuel 1,000,000 and one more",CA32N,0.01851,32.269
+3,"two calls, fuel 1,000,000 and one more",this step,0.00473,0.262
+3,"two calls, fuel 10,000,000 and one more",CA32N,0.12238,320.269
+3,"two calls, fuel 10,000,000 and one more",this step,0.00463,0.263
+3,"two calls, fuel 100,000,000 and one more",CA32N,1.15856,3200.270
+3,"two calls, fuel 100,000,000 and one more",this step,0.00453,0.263
+3,"two calls, fuel 1,000,000,000 and one more",CA32N,11.00699,32000.271
+3,"two calls, fuel 1,000,000,000 and one more",this step,0.00477,0.264
+3,"twenty calls for all sums, fuel 99, query l",CA32N,0.36600,519.328
+3,"twenty calls for all sums, fuel 99, query l",this step,0.37277,519.208
+3,"twenty calls for all sums, fuel 99, query n",CA32N,0.00845,9.711
+3,"twenty calls for all sums, fuel 99, query n",this step,0.00843,9.593
+3,"a saved place, fuel 1,000",CA32I,0.00404,0.198
+3,"a saved place, fuel 1,000,000",CA32I,0.01731,32.171
+3,"a saved place, fuel 10,000,000",CA32I,0.11592,320.172
+3,"a saved place, fuel 100,000,000",CA32I,1.19627,3200.173
+3,"a saved place, fuel 1,000,000,000",CA32I,11.83007,32000.174
+3,"nothing due up to 1,000",CA32Q,0.00476,0.319
+3,"nothing due up to 1,000",ordinary search,0.00446,0.167
+3,"nothing due up to 1,000,000",CA32Q,0.25143,161.984
+3,"nothing due up to 1,000,000",ordinary search,0.00424,0.167
+3,"nothing due up to 10,000,000",CA32Q,3.02323,1618.512
+3,"nothing due up to 10,000,000",ordinary search,0.00483,0.168
+4,"nothing due up to 10,000,000",ordinary search,0.00431,0.168
+4,"nothing due up to 10,000,000",CA32Q,2.81732,1618.512
+4,"nothing due up to 1,000,000",ordinary search,0.00406,0.167
+4,"nothing due up to 1,000,000",CA32Q,0.24902,161.984
+4,"nothing due up to 1,000",ordinary search,0.00449,0.167
+4,"nothing due up to 1,000",CA32Q,0.00483,0.319
+4,"a saved place, fuel 1,000,000,000",CA32I,11.02901,32000.174
+4,"a saved place, fuel 100,000,000",CA32I,1.10678,3200.173
+4,"a saved place, fuel 10,000,000",CA32I,0.11571,320.172
+4,"a saved place, fuel 1,000,000",CA32I,0.01840,32.171
+4,"a saved place, fuel 1,000",CA32I,0.00437,0.198
+4,"twenty calls for all sums, fuel 99, query n",this step,0.00946,9.593
+4,"twenty calls for all sums, fuel 99, query n",CA32N,0.00895,9.711
+4,"twenty calls for all sums, fuel 99, query l",this step,0.36794,519.208
+4,"twenty calls for all sums, fuel 99, query l",CA32N,0.35817,519.328
+4,"two calls, fuel 1,000,000,000 and one more",this step,0.00440,0.264
+4,"two calls, fuel 1,000,000,000 and one more",CA32N,10.86763,32000.271
+4,"two calls, fuel 100,000,000 and one more",this step,0.00449,0.263
+4,"two calls, fuel 100,000,000 and one more",CA32N,1.07867,3200.270
+4,"two calls, fuel 10,000,000 and one more",this step,0.00506,0.263
+4,"two calls, fuel 10,000,000 and one more",CA32N,0.11329,320.269
+4,"two calls, fuel 1,000,000 and one more",this step,0.00422,0.262
+4,"two calls, fuel 1,000,000 and one more",CA32N,0.01704,32.269
+4,"two calls, fuel 1,000 and one more",this step,0.00411,0.261
+4,"two calls, fuel 1,000 and one more",CA32N,0.00402,0.297
+4,"two calls, fuel 1,000,000,000",this step,0.00426,0.252
+4,"two calls, fuel 1,000,000,000",CA32N,10.92956,32000.259
+4,"two calls, fuel 100,000,000",this step,0.00438,0.251
+4,"two calls, fuel 100,000,000",CA32N,1.08558,3200.258
+4,"two calls, fuel 10,000,000",this step,0.00479,0.251
+4,"two calls, fuel 10,000,000",CA32N,0.11817,320.258
+4,"two calls, fuel 1,000,000",this step,0.00451,0.251
+4,"two calls, fuel 1,000,000",CA32N,0.01742,32.257
+4,"two calls, fuel 1,000",this step,0.00443,0.249
+4,"two calls, fuel 1,000",CA32N,0.00459,0.285
+5,"two calls, fuel 1,000",CA32N,0.00528,0.285
+5,"two calls, fuel 1,000",this step,0.00450,0.249
+5,"two calls, fuel 1,000,000",CA32N,0.01821,32.257
+5,"two calls, fuel 1,000,000",this step,0.00463,0.251
+5,"two calls, fuel 10,000,000",CA32N,0.11727,320.258
+5,"two calls, fuel 10,000,000",this step,0.00469,0.251
+5,"two calls, fuel 100,000,000",CA32N,1.09101,3200.258
+5,"two calls, fuel 100,000,000",this step,0.00423,0.251
+5,"two calls, fuel 1,000,000,000",CA32N,11.07120,32000.259
+5,"two calls, fuel 1,000,000,000",this step,0.00444,0.252
+5,"two calls, fuel 1,000 and one more",CA32N,0.00439,0.297
+5,"two calls, fuel 1,000 and one more",this step,0.00455,0.261
+5,"two calls, fuel 1,000,000 and one more",CA32N,0.01830,32.269
+5,"two calls, fuel 1,000,000 and one more",this step,0.00448,0.262
+5,"two calls, fuel 10,000,000 and one more",CA32N,0.11687,320.269
+5,"two calls, fuel 10,000,000 and one more",this step,0.00460,0.263
+5,"two calls, fuel 100,000,000 and one more",CA32N,1.09553,3200.270
+5,"two calls, fuel 100,000,000 and one more",this step,0.00457,0.263
+5,"two calls, fuel 1,000,000,000 and one more",CA32N,11.19792,32000.271
+5,"two calls, fuel 1,000,000,000 and one more",this step,0.00499,0.264
+5,"twenty calls for all sums, fuel 99, query l",CA32N,0.39663,519.328
+5,"twenty calls for all sums, fuel 99, query l",this step,0.39601,519.208
+5,"twenty calls for all sums, fuel 99, query n",CA32N,0.00941,9.711
+5,"twenty calls for all sums, fuel 99, query n",this step,0.00902,9.593
+5,"a saved place, fuel 1,000",CA32I,0.00476,0.198
+5,"a saved place, fuel 1,000,000",CA32I,0.01862,32.171
+5,"a saved place, fuel 10,000,000",CA32I,0.11792,320.172
+5,"a saved place, fuel 100,000,000",CA32I,1.09643,3200.173
+5,"a saved place, fuel 1,000,000,000",CA32I,11.52060,32000.174
+5,"nothing due up to 1,000",CA32Q,0.00540,0.319
+5,"nothing due up to 1,000",ordinary search,0.00565,0.167
+5,"nothing due up to 1,000,000",CA32Q,0.27442,161.984
+5,"nothing due up to 1,000,000",ordinary search,0.00555,0.167
+5,"nothing due up to 10,000,000",CA32Q,3.67408,1618.512
+5,"nothing due up to 10,000,000",ordinary search,0.00498,0.168
+6,"nothing due up to 10,000,000",ordinary search,0.00484,0.168
+6,"nothing due up to 10,000,000",CA32Q,2.88678,1618.512
+6,"nothing due up to 1,000,000",ordinary search,0.00575,0.167
+6,"nothing due up to 1,000,000",CA32Q,0.24849,161.984
+6,"nothing due up to 1,000",ordinary search,0.00468,0.167
+6,"nothing due up to 1,000",CA32Q,0.00444,0.319
+6,"a saved place, fuel 1,000,000,000",CA32I,11.29619,32000.174
+6,"a saved place, fuel 100,000,000",CA32I,1.15011,3200.173
+6,"a saved place, fuel 10,000,000",CA32I,0.24777,320.172
+6,"a saved place, fuel 1,000,000",CA32I,0.01952,32.171
+6,"a saved place, fuel 1,000",CA32I,0.00617,0.198
+6,"twenty calls for all sums, fuel 99, query n",this step,0.01329,9.593
+6,"twenty calls for all sums, fuel 99, query n",CA32N,0.00995,9.711
+6,"twenty calls for all sums, fuel 99, query l",this step,0.38808,519.208
+6,"twenty calls for all sums, fuel 99, query l",CA32N,0.38691,519.328
+6,"two calls, fuel 1,000,000,000 and one more",this step,0.00445,0.264
+6,"two calls, fuel 1,000,000,000 and one more",CA32N,11.95856,32000.271
+6,"two calls, fuel 100,000,000 and one more",this step,0.00458,0.263
+6,"two calls, fuel 100,000,000 and one more",CA32N,1.15018,3200.270
+6,"two calls, fuel 10,000,000 and one more",this step,0.00488,0.263
+6,"two calls, fuel 10,000,000 and one more",CA32N,0.12833,320.269
+6,"two calls, fuel 1,000,000 and one more",this step,0.00480,0.262
+6,"two calls, fuel 1,000,000 and one more",CA32N,0.01957,32.269
+6,"two calls, fuel 1,000 and one more",this step,0.00466,0.261
+6,"two calls, fuel 1,000 and one more",CA32N,0.00511,0.297
+6,"two calls, fuel 1,000,000,000",this step,0.00508,0.252
+6,"two calls, fuel 1,000,000,000",CA32N,11.50244,32000.259
+6,"two calls, fuel 100,000,000",this step,0.00522,0.251
+6,"two calls, fuel 100,000,000",CA32N,1.12863,3200.258
+6,"two calls, fuel 10,000,000",this step,0.00514,0.251
+6,"two calls, fuel 10,000,000",CA32N,0.12442,320.258
+6,"two calls, fuel 1,000,000",this step,0.00518,0.251
+6,"two calls, fuel 1,000,000",CA32N,0.01868,32.257
+6,"two calls, fuel 1,000",this step,0.00463,0.249
+6,"two calls, fuel 1,000",CA32N,0.00477,0.285
+7,"two calls, fuel 1,000",CA32N,0.00454,0.285
+7,"two calls, fuel 1,000",this step,0.00436,0.249
+7,"two calls, fuel 1,000,000",CA32N,0.01857,32.257
+7,"two calls, fuel 1,000,000",this step,0.00448,0.251
+7,"two calls, fuel 10,000,000",CA32N,0.12322,320.258
+7,"two calls, fuel 10,000,000",this step,0.00458,0.251
+7,"two calls, fuel 100,000,000",CA32N,1.15176,3200.258
+7,"two calls, fuel 100,000,000",this step,0.00465,0.251
+7,"two calls, fuel 1,000,000,000",CA32N,13.89114,32000.259
+7,"two calls, fuel 1,000,000,000",this step,0.00542,0.252
+7,"two calls, fuel 1,000 and one more",CA32N,0.00534,0.297
+7,"two calls, fuel 1,000 and one more",this step,0.00477,0.261
+7,"two calls, fuel 1,000,000 and one more",CA32N,0.02240,32.269
+7,"two calls, fuel 1,000,000 and one more",this step,0.00489,0.262
+7,"two calls, fuel 10,000,000 and one more",CA32N,0.12746,320.269
+7,"two calls, fuel 10,000,000 and one more",this step,0.00500,0.263
+7,"two calls, fuel 100,000,000 and one more",CA32N,1.17774,3200.270
+7,"two calls, fuel 100,000,000 and one more",this step,0.00542,0.263
+7,"two calls, fuel 1,000,000,000 and one more",CA32N,13.01339,32000.271
+7,"two calls, fuel 1,000,000,000 and one more",this step,0.00561,0.264
+7,"twenty calls for all sums, fuel 99, query l",CA32N,0.53971,519.328
+7,"twenty calls for all sums, fuel 99, query l",this step,0.46802,519.208
+7,"twenty calls for all sums, fuel 99, query n",CA32N,0.00975,9.711
+7,"twenty calls for all sums, fuel 99, query n",this step,0.00994,9.593
+7,"a saved place, fuel 1,000",CA32I,0.00477,0.198
+7,"a saved place, fuel 1,000,000",CA32I,0.01986,32.171
+7,"a saved place, fuel 10,000,000",CA32I,0.12702,320.172
+7,"a saved place, fuel 100,000,000",CA32I,1.22597,3200.173
+7,"a saved place, fuel 1,000,000,000",CA32I,12.60433,32000.174
+7,"nothing due up to 1,000",CA32Q,0.00494,0.319
+7,"nothing due up to 1,000",ordinary search,0.00505,0.167
+7,"nothing due up to 1,000,000",CA32Q,0.27722,161.984
+7,"nothing due up to 1,000,000",ordinary search,0.00461,0.167
+7,"nothing due up to 10,000,000",CA32Q,3.12820,1618.512
+7,"nothing due up to 10,000,000",ordinary search,0.00516,0.168
