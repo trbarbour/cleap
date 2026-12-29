@@ -1,0 +1,40 @@
+2145 requests, 282 explained; replies as before: 2145
+
+not explained
+  1099 the table has no evidence at this request
+       no evidence 1099
+   325 the evidence goes over the numbers that give this one value, so it is about no other
+       fibreCover 275, outsideImage 50
+   220 the guards contradict one another in a cycle, and that may take exact integer bound tightening, which adding up guards can't show
+       guardsCycle 209, guardsTree with a cycle 11
+   126 the evidence has a part for each alternative of a choice, and this explanation can only read one
+       alternatives 126
+    66 the evidence is an absence rule, which has no guards to add up
+       absence 66
+    27 the result isn't one unknown, or one more or less, so the value can't be compared with the guards
+       valueClash 16, valueGuard 11
+  kinds of evidence with one reason that were several in step M177's record: 0
+
+excluded by the full tree, and by the short one
+   129 every every
+     2 from  every
+    84 from  from
+    19 only  only
+    15 only  upTo
+    33 upTo  upTo
+cases: full 2070 in all, median 5, most 111; short 1316, 3, 35; fewer in 72
+fewer guards in the short one: 0; most lines in an explanation: 17
+unbounded, and so tried up to 40 and checked by the kernel alone too: 33
+
+control, wrong explanations and how many were noticed
+  one side of a value alone: 38 of 38
+  two guards exchanged: 119 of 119
+  a number changed in a case: 282 of 282
+  the other side: 132 of 132
+
+ms, median of five: middle, 95%, slowest
+  explained      35  reply    156    323    412   explanation     46     87     93
+  only a reason  20  reply     87   2361   2361   explanation      3      4      4
+explanations over 100 ms: 0
+
+wrong: 0
