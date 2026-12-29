@@ -108,9 +108,8 @@ def read (self : Option (Shape × FVarId)) : Nat → Names → Nat → Expr → 
       return ← withLocalDeclD n ty fun y => do
         return .bind a (← read self fuel ((y.fvarId!, .var (.bound d)) :: σ) (d + 1) (body.instantiate1 y))
     if let some m ← matchMatcherApp? e then
-      unless m.discrs.size == 1 && m.remaining.isEmpty && m.alts.size == 2 && (← isBit m.discrs[0]!) do
-        refuse m!"a match that isn't on one bit:{indentExpr e}"
-      let x := m.discrs[0]!
+      let #[x] := m.discrs | refuse m!"a match that isn't on one bit:{indentExpr e}"
+      unless m.remaining.isEmpty && m.alts.size == 2 && (← isBit x) do refuse m!"a match that isn't on one bit:{indentExpr e}"
       let branch (b : Bool) : MetaM Reading := do
         let k ← Cleap.Bridge.Extract.altFor m (if b then ``Bool.true else ``Bool.false)
         let .lam _ _ body _ := m.alts[k]! | refuse m!"a branch that isn't read:{indentExpr m.alts[k]!}"
