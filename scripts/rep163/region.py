@@ -40,6 +40,7 @@ CAP = 0xFFFF
 FIELDS = "1234567"
 TAILS = ["".join(t) for n in range(8) for t in permutations(FIELDS, n)]
 INDEX = {w: i for i, w in enumerate(TAILS)}
+EMPTY = INDEX[""]
 DEMANDS = {}
 ASKS = [[DEMANDS.setdefault((m, w.replace(m, "")), len(DEMANDS)) for m in FIELDS] for w in TAILS]
 SERVERS = [[] for _ in DEMANDS]
@@ -49,8 +50,9 @@ for _w, _a in enumerate(ASKS):
 
 
 def read(file):
+    """A list that serves all demands. The empty tail must be there too, although others can serve its demands."""
     tails = [INDEX["" if w == "0" else w] for w in Path(file).read_text().split()]
-    assert len(set(tails)) == len(tails) and {d for w in tails for d in ASKS[w]} == set(range(len(DEMANDS)))
+    assert EMPTY in tails and len(set(tails)) == len(tails) and {d for w in tails for d in ASKS[w]} == set(range(len(DEMANDS)))
     return tails
 
 
@@ -193,7 +195,9 @@ def complete(file, tails, free, seconds):
     kept = {d for w in tails if w not in free for d in ASKS[w]}
     open_ = [d for d in range(len(DEMANDS)) if d not in kept]
     m = cp_model.CpModel()
-    x = {w: m.new_bool_var(TAILS[w]) for w in sorted({w for d in open_ for w in SERVERS[d]})}
+    x = {w: m.new_bool_var(TAILS[w]) for w in sorted({w for d in open_ for w in SERVERS[d]} | (free & {EMPTY}))}
+    if EMPTY in free:
+        m.add(x[EMPTY] == 1)
     for d in open_:
         m.add_bool_or([x[w] for w in SERVERS[d]])
     m.minimize(sum(x.values()))
@@ -202,11 +206,14 @@ def complete(file, tails, free, seconds):
     s = cp_model.CpSolver()
     s.parameters.num_workers, s.parameters.max_time_in_seconds, s.parameters.random_seed = 4, seconds, 1
     status = s.solve(m)
+    if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        print(f"{Path(file).name}: region {len(free)}, no completion found, bound {s.best_objective_bound:.0f}, {s.status_name(status)}")
+        return
     new = [w for w in x if s.value(x[w])]
     print(f"{Path(file).name}: region {len(free)}, {len(open_)} demands, {len(x)} tails for them; shortest {len(new)}, "
           f"bound {s.best_objective_bound:.0f}, {s.status_name(status)}, {s.wall_time:.0f} s", flush=True)
     result = [w for w in tails if w not in free] + new
-    assert {d for w in result for d in ASKS[w]} == set(range(len(DEMANDS)))
+    assert EMPTY in result and {d for w in result for d in ASKS[w]} == set(range(len(DEMANDS)))
     if len(new) < len(free):
         print("shorter:", len(result), " ".join(TAILS[w] or "0" for w in result))
 

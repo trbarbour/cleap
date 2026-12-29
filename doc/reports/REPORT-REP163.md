@@ -57,6 +57,8 @@ The first plan was committed before the first run. A region is the set of tails 
 
 The last column was not in the plans. After the searches the argument of section 3 was used for the demands of each unfinished region alone. All eight took less than two minutes together, and each answer is checked in whole numbers. **It settles five of the eight unfinished searches**: nothing shorter exists there. In the last three a list could be shorter by 5, 18 and 18 tails at most. Whether it can be is open.
 
+The searches of this table didn't yet demand the empty tail, which a full list must have although other tails can serve its demands. That made shorter lists easier, so the bounds hold for full lists too. The review of the pull request found this gap. The script now demands the empty tail, and the four searches with 400 tails and the one with 305 were run again with the same results.
+
 So the weights are far better than the exact search in large regions. The search is needed only where the two bounds differ.
 
 ## 5. Controls
@@ -65,7 +67,7 @@ So the weights are far better than the exact search in large regions. The search
 * **A weight above the cap** (`heavy`) is refused.
 * **A certificate with too few tails** (`needed`): with 55 of the 56 tails the check fails.
 * **The distant controls**: section 1 and 4.
-* The script refuses a list that misses a demand or has a tail twice. No list was found that is shorter, so there was no improvement to check.
+* The script refuses a list that misses a demand or the empty tail, or has a tail twice. A search without a completion in its time says so. No list was found that is shorter, so there was no improvement to check.
 
 ## 6. Cost
 
