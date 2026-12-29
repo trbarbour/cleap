@@ -7,7 +7,7 @@ import Cleap.Bridge.M179Find
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M182A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M182A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -18,7 +18,8 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
 
 * **The request** is read in rows (`problem`). A query may give names to sums, also between its guards, and use them again, for any result (step M163) and for a requested value (step M170). So a number that
   the command displays can be asked back.
-* **The search** is an untrusted program with limits of its own (`commandLimits`). It gets each guard divided by the common divisor of its coefficients (step M174). **Lean's kernel checks what the message says**, on the query's own term and input.
+* **The search** is an untrusted program with limits of its own (`commandLimits`). It gets each guard divided by the common divisor of its coefficients (step M174). If it stops because a division wasn't tried, a small second search gets the guards as they are written
+  (step M182). An answer of the first one is never lost (`M182Retry.look_keeps`). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **A query with a choice between sums** is read as its alternatives, and each has a search of its own (step M178A). One with a result is enough, and "no result" needs evidence against each. One value is asked for in the same way (step M179A).
 * **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171):
 

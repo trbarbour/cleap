@@ -6,7 +6,7 @@ import Cleap.Bridge.M178Ways
 
 doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/trace/M178A.md. For a request for any result, where each alternative of the query is one that step M163 reads. `Cleap.Bridge.M179Find` asks for one value by the same search:
 
-* **Each alternative has a search of its own**, with the command's limits and an equal part of the heartbeats of the fast way. So no alternative can take the time of another.
+* **Each alternative has a search of its own**, with the command's limits, a second one after a missed division (step M182A), and an equal part of the heartbeats of the fast way. So no alternative can take the time of another.
 * The first alternative with a result is the reply, and the kernel checks it on the whole query (`M178Ways.shows`). An alternative before it that had no answer doesn't matter then.
 * **"No result" is said only with evidence against every alternative**, which the kernel checks at once (`M178Ways.excludes`).
 * Otherwise nothing is said of the query. The message has what became of each alternative: one without a result is checked by itself (`M178Ways.lacks`), and for one that is open the limits that stopped its

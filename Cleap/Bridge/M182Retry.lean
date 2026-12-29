@@ -2,16 +2,16 @@ import Cleap.Bridge.M174Divide
 import Cleap.Bridge.M175Order
 
 /-!
-# Cleap.Bridge.M182Retry: a small second search after a missed division (step M182, an experiment)
+# Cleap.Bridge.M182Retry: a small second search after a missed division (steps M182 and M182A)
 
-doc/TASK-LEAN-AFTER-1379.md M182; doc/reports/REPORT-M182.md. The command's search tries 1,000 divisions at most. If that is what stopped it, a second search may find what the first one missed.
+doc/TASK-LEAN-AFTER-1379.md M182; doc/reports/REPORT-M182.md, doc/reports/REPORT-M182A.md. The search of `#logic_neg_find` tries 1,000 divisions at most. If that is what stopped it, a second search may find what the first one missed.
 
 * `missed`: **which misses are worth it.** A division wasn't tried, and neither the steps nor a table were at their limit.
 * `small`: the second search's limits, about a quarter of the first one's. Sums may have 1,024 bits in every round.
 * `again`: the second search. Easy facts are divided first (step M175), and it gets **the guards as they were written**. The first search has them divided by their common divisors, and that has cost some points.
-* `look`: the command's search, and `again` after such a miss. `look_keeps`: **an answer of the command's search is never lost or changed.** `look_cases`: nothing else can come of it.
+* `look`: **what the command calls**: that search, and `again` after such a miss. `look_keeps`: **an answer of the first search is never lost or changed.** `look_cases`: nothing else can come of it.
 
-**Nothing here is trusted**: each answer brings its evidence, and the kernel checks it on the query. No command reads this module.
+**Nothing here is trusted**: each answer brings its evidence, and the kernel checks it on the query.
 -/
 
 namespace Cleap.Bridge.M182Retry
@@ -35,7 +35,7 @@ def order : Order := firstOf (easy 128 1000)
 /-- **The second search.** -/
 def again (n : Nat) (gs : List Con) (lim : Limits) : Found := foundOf (runBy order n gs (small lim))
 
-/-- **The command's search, and the second one after a miss that it may repair.** With it, what stopped the first search. -/
+/-- **The first search, and the second one after a miss that it may repair.** With it, what stopped the first search. -/
 @[noinline] def look (n : Nat) (gs : List Con) (lim : Limits) : Unit → Found × List Barrier := fun _ =>
   match M174Divide.look n gs lim () with
   | (.stopped why, bs) => if missed bs then match again n gs lim with
