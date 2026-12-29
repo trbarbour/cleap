@@ -1,0 +1,6 @@
+candidates.old
+tidy: requests, derivations, taken by the kernel, taken for rows that 0 solves: (21008, (21006, (21006, 0)))
+sum: requests, derivations, taken by the kernel, taken for rows that 0 solves: (21008, (21008, (21008, 0)))
+candidates.new
+tidy: requests, derivations, taken by the kernel, taken for rows that 0 solves: (3654, (3639, (3639, 0)))
+sum: requests, derivations, taken by the kernel, taken for rows that 0 solves: (3654, (3654, (3654, 0)))
