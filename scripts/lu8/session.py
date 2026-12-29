@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Step LU8: both guides, both desk sessions and the exercise on repairs, block by block as a reader has them.
+"""Steps LU8 and LU9: both guides, both desk sessions and the exercises on repairs and on a choice, block by block as a reader has them.
 
     session.py script > FILE   # one Bash script with all blocks, to run at the root of a checkout, also on a machine without Python
     session.py judge FILE      # what that script printed, against the replies in the documents
     session.py run             # both, here
-    session.py plans           # the questions of the exercise without Lean, by trying all plans
+    session.py plans           # the questions of the two exercises without Lean, by trying all plans
 
 The blocks are taken from the documents. `doc/TUTORIAL.md` also says in words where a block of Lean goes and what a reader changes: `tutorial` does that with `sed`.
 The clone and the shell for NixOS are left out: the script starts in a checkout, and its first step is the first build."""
@@ -35,13 +35,16 @@ class Step(NamedTuple):
 class Block(NamedTuple):
     kind: str
     text: str
+    refused: bool = False
+    """The document has `<!-- refused -->` before it: a reply in it is an error, as it says there."""
 
 
 def blocks(path: str, after: str = "") -> list[Block]:
     text = (ROOT / path).read_text()
     text = text[text.index(after) :]
-    found = [Block(k, t) for k, t in re.findall(r"^```(\w+)\n(.*?)^```$", text, re.M | re.S)]
+    found = [Block(k, t, bool(mark)) for mark, k, t in re.findall(r"^(<!-- refused -->\n)?```(\w+)\n(.*?)^```$", text, re.M | re.S)]
     assert text.count("\n```") == 2 * len(found), "a block without a kind"
+    assert text.count("<!-- refused -->") == sum(b.refused for b in found), "a mark without a block"
     return found
 
 
@@ -52,7 +55,7 @@ def printed(path: str, after: str) -> Iterator[Step]:
         if b.kind == "sh":
             if step:
                 yield step
-            step = Step(f"{path}: {after.strip('# <>!-') or 'all'}", b.text)
+            step = Step(f"{path}: {after.strip('# <>!-') or 'all'}", b.text, refused=b.refused)
         else:
             assert step and b.kind == "text", b
             step = step._replace(replies=(*step.replies, b.text.rstrip("\n")))
@@ -106,7 +109,8 @@ def steps() -> list[Step]:
     desk = [s for n in ("lu6", "lu7") for s in (*printed(f"scripts/{n}/TRY.md", "<!-- section -->"), *printed(f"scripts/{n}/ANSWERS.md", "# Answers"))]
     build = Step("first build of the desk sessions", "lake build Cleap.Bridge.NegFind Cleap.Bridge.GraphGenPair Cleap.Bridge.NegTableGen\n")
     again = build._replace(name="the same build again")
-    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# ")]
+    choice = [*printed("scripts/lu9/CHOICE.md", "<!-- section -->"), *printed("scripts/lu9/ANSWERS.md", "# Answers")]
+    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice]
 
 
 def script() -> str:
@@ -158,10 +162,37 @@ def filled(people: int, empty: int) -> bool:
     return any(people <= 49 * s + 57 * b <= people + empty for s in range(people // 49 + 2) for b in range(people // 57 + 2))
 
 
+class Cover(NamedTuple):
+    """Shifts of Ada and Ben, or days of the agency."""
+
+    ada: int
+    ben: int
+    agency: int
+
+
+def covers(hours: int, grant: int) -> set[Cover]:
+    """All ways to cover the hours and spend the grant exactly, with own people or with the agency."""
+    own = {Cover(a, b, 0) for a in range(grant // 95 + 1) for b in range(grant // 130 + 1)}
+    days = {Cover(0, 0, d) for d in range(grant // 250 + 1)}
+    return {c for c in own | days if 95 * c.ada + 130 * c.ben + 250 * c.agency == grant and 4 * c.ada + 6 * c.ben + 8 * c.agency >= hours}
+
+
+OFFERS = (3, 5, 8, 12, 15, 20, 24, 30)
+
+
 def facts() -> Iterator[tuple[str, bool]]:
     yield "200 people need 4 empty seats", [e for e in range(5) if filled(200, e)] == [4]
     yield "200 people, no seat empty: 204 and 196 are the nearest", [n for n in range(196, 206) if filled(n, 0)] == [196, 204]
     yield "2687 people don't work, 2686 and 2688 do", [n for n in range(2686, 2689) if filled(n, 0)] == [2686, 2688]
+    yield "1000 euros: four agency days are the only way", covers(20, 1000) == {Cover(0, 0, 4)}
+    yield "390 euros: too little for 20 hours, whoever comes", max(h for h in range(40) for g in range(391) if covers(h, g)) < 20
+    yield "500 euros: only the agency can spend them, for 16 hours", covers(0, 500) == {Cover(0, 0, 2)} and not covers(17, 500)
+    yield "3435 euros: 17 and 14 shifts are the only way", covers(20, 3435) == {Cover(17, 14, 0)}
+    yield "of 475, 480 and 510 euros only 480 doesn't work", [bool(covers(20, g)) for g in (475, 480, 510)] == [True, False, True]
+    yield "4110 euros: 20 and 17 shifts, also for 180 hours", Cover(20, 17, 0) in covers(180, 4110)
+    yield "4110 euros aren't whole agency days", not any(c.agency for c in covers(0, 4110))
+    yield "five shifts cost at most 650 euros, five agency days more than 1000", 5 * max(95, 130) == 650 and 5 * 250 > 1000
+    yield "an offer for 25 hours, none for 31 without the ninth, none for 41 with it", max(OFFERS) == 30 and 31 <= max(*OFFERS, 40) < 41
 
 
 if __name__ == "__main__":
