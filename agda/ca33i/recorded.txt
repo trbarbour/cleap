@@ -1,0 +1,127 @@
+compared: 12000 requests with keys and row numbers. One process writes one text for the rows, equal to the account's text, and their single texts; a new process goes on from each place,
+with the account's answers and status, from the one text, from the single texts, and by the numbers again
+  rows: 11874
+  numbers without a row, which leave no place: 18084
+  texts without a place: 6730
+  texts with one place twice: 2349
+  places behind a split: 6330
+  texts with a first decision: 7345
+changed texts: 141945, each judged by the account's own strict reader and list of places
+  cut off: malformed 12000
+  one symbol changed: accepted 7, accepted, a place is missing 31, malformed 10219, other plan 379, other run 157, other version 81
+  one symbol more: malformed 11650, other plan 1, other run 173, other version 176
+  something behind: malformed 12000
+  the number of places one larger: malformed 12000
+  another version: other version 12000
+  another fuel: other run 12000
+  another first decision: other run 12000
+  another plan: other plan 12000
+  a single text: malformed 12000
+  the number of places one smaller: malformed 5270
+  a place left out, and the number kept: malformed 5270
+  a place left out, and the number too: accepted 5270
+  the last bit of one row changed: accepted 1378, accepted, a place is missing 3025
+  the place of another answer: accepted 2858
+the new texts with CA32I's reader of single texts: malformed 11635, other version 365
+refused: 10 malformed requests
+what one request enters: solver starts (CA15A.Solve.store), steps to a next row (CA23G.Cursor.next-in), digits read, digits written, symbols compared (CA22B.Text), comparisons of plans (CA32I.Saved.same-plan)
+Engines: b one text for the rows by number, a their single texts; and in another process, for 4 answers from each of these rows: m with the one text, i with the single texts, p by their numbers again.
+`first`: the first of the rows alone, one answer. The one text still holds all places then; of the others only what belongs to this row is sent
+the symbols are of the texts that are written or sent, without the request
+case, engine | symbols | solver | rows | read | written | compared | plans
+one block of 4 names, 1 rows, b | 621 | 1 | 0 | 608 | 623 | 612 | 0
+one block of 4 names, 1 rows, a | 619 | 1 | 0 | 608 | 622 | 612 | 0
+one block of 4 names, 1 rows, m | 621 | 1 | 6 | 624 | 623 | 1234 | 1
+one block of 4 names, 1 rows, i | 619 | 1 | 6 | 623 | 622 | 1232 | 1
+one block of 4 names, 1 rows, p | 0 | 2 | 6 | 609 | 309 | 612 | 0
+one block of 4 names, 1 rows, m first | 621 | 1 | 0 | 624 | 623 | 1234 | 1
+one block of 4 names, 1 rows, i first | 619 | 1 | 0 | 623 | 622 | 1232 | 1
+one block of 4 names, 1 rows, p first | 0 | 2 | 0 | 609 | 309 | 612 | 0
+one block of 4 names, 16 rows, b | 802 | 1 | 0 | 632 | 714 | 612 | 0
+one block of 4 names, 16 rows, a | 9904 | 1 | 0 | 632 | 5317 | 612 | 0
+one block of 4 names, 16 rows, m | 802 | 16 | 95 | 715 | 714 | 1415 | 1
+one block of 4 names, 16 rows, i | 9904 | 16 | 95 | 5318 | 5317 | 10532 | 16
+one block of 4 names, 16 rows, p | 0 | 17 | 95 | 633 | 309 | 612 | 0
+one block of 4 names, 16 rows, m first | 802 | 1 | 0 | 715 | 714 | 1415 | 1
+one block of 4 names, 16 rows, i first | 619 | 1 | 0 | 623 | 622 | 1232 | 1
+one block of 4 names, 16 rows, p first | 0 | 2 | 0 | 608 | 309 | 612 | 0
+one block of 4 names, 64 rows, b | 1378 | 1 | 0 | 693 | 1002 | 612 | 0
+one block of 4 names, 64 rows, a | 39616 | 1 | 0 | 693 | 20341 | 612 | 0
+one block of 4 names, 64 rows, m | 1378 | 64 | 352 | 1003 | 1002 | 1991 | 1
+one block of 4 names, 64 rows, i | 39616 | 64 | 352 | 20342 | 20341 | 40292 | 64
+one block of 4 names, 64 rows, p | 0 | 65 | 352 | 694 | 309 | 612 | 0
+one block of 4 names, 64 rows, m first | 1378 | 1 | 0 | 1003 | 1002 | 1991 | 1
+one block of 4 names, 64 rows, i first | 619 | 1 | 0 | 623 | 622 | 1232 | 1
+one block of 4 names, 64 rows, p first | 0 | 2 | 0 | 608 | 309 | 612 | 0
+one block of 14 names, 1 rows, b | 2120 | 1 | 0 | 2090 | 2130 | 2090 | 0
+one block of 14 names, 1 rows, a | 2118 | 1 | 0 | 2090 | 2129 | 2090 | 0
+one block of 14 names, 1 rows, m | 2120 | 1 | 6 | 2131 | 2130 | 4211 | 1
+one block of 14 names, 1 rows, i | 2118 | 1 | 6 | 2130 | 2129 | 4209 | 1
+one block of 14 names, 1 rows, p | 0 | 2 | 6 | 2091 | 1057 | 2090 | 0
+one block of 14 names, 1 rows, m first | 2120 | 1 | 0 | 2131 | 2130 | 4211 | 1
+one block of 14 names, 1 rows, i first | 2118 | 1 | 0 | 2130 | 2129 | 4209 | 1
+one block of 14 names, 1 rows, p first | 0 | 2 | 0 | 2091 | 1057 | 2090 | 0
+one block of 14 names, 16 rows, b | 2616 | 1 | 0 | 2156 | 2386 | 2090 | 0
+one block of 14 names, 16 rows, a | 33888 | 1 | 0 | 2156 | 18209 | 2090 | 0
+one block of 14 names, 16 rows, m | 2616 | 16 | 110 | 2387 | 2386 | 4707 | 1
+one block of 14 names, 16 rows, i | 33888 | 16 | 110 | 18210 | 18209 | 35994 | 16
+one block of 14 names, 16 rows, p | 0 | 17 | 110 | 2157 | 1057 | 2090 | 0
+one block of 14 names, 16 rows, m first | 2616 | 1 | 0 | 2387 | 2386 | 4707 | 1
+one block of 14 names, 16 rows, i first | 2118 | 1 | 0 | 2130 | 2129 | 4209 | 1
+one block of 14 names, 16 rows, p first | 0 | 2 | 0 | 2089 | 1057 | 2090 | 0
+one block of 14 names, 64 rows, b | 4200 | 1 | 0 | 2373 | 3202 | 2090 | 0
+one block of 14 names, 64 rows, a | 135552 | 1 | 0 | 2373 | 69665 | 2090 | 0
+one block of 14 names, 64 rows, m | 4200 | 64 | 407 | 3203 | 3202 | 6291 | 1
+one block of 14 names, 64 rows, i | 135552 | 64 | 407 | 69666 | 69665 | 137706 | 64
+one block of 14 names, 64 rows, p | 0 | 65 | 407 | 2374 | 1057 | 2090 | 0
+one block of 14 names, 64 rows, m first | 4200 | 1 | 0 | 3203 | 3202 | 6291 | 1
+one block of 14 names, 64 rows, i first | 2118 | 1 | 0 | 2130 | 2129 | 4209 | 1
+one block of 14 names, 64 rows, p first | 0 | 2 | 0 | 2089 | 1057 | 2090 | 0
+33 blocks of 2 names in a chain, 1 rows, b | 15206 | 33 | 0 | 10100 | 15153 | 14895 | 0
+33 blocks of 2 names in a chain, 1 rows, a | 15204 | 33 | 0 | 10100 | 15152 | 14895 | 0
+33 blocks of 2 names in a chain, 1 rows, m | 15206 | 2 | 6 | 15154 | 15153 | 30102 | 1
+33 blocks of 2 names in a chain, 1 rows, i | 15204 | 2 | 6 | 15153 | 15152 | 30100 | 1
+33 blocks of 2 names in a chain, 1 rows, p | 0 | 35 | 6 | 10101 | 7498 | 14895 | 0
+33 blocks of 2 names in a chain, 1 rows, m first | 15206 | 1 | 0 | 15154 | 15153 | 30102 | 1
+33 blocks of 2 names in a chain, 1 rows, i first | 15204 | 1 | 0 | 15153 | 15152 | 30100 | 1
+33 blocks of 2 names in a chain, 1 rows, p first | 0 | 34 | 0 | 10101 | 7498 | 14895 | 0
+33 blocks of 2 names in a chain, 16 rows, b | 19917 | 33 | 0 | 10261 | 17524 | 14895 | 0
+33 blocks of 2 names in a chain, 16 rows, a | 243264 | 33 | 0 | 10261 | 129962 | 14895 | 0
+33 blocks of 2 names in a chain, 16 rows, m | 19917 | 25 | 80 | 17525 | 17524 | 34813 | 1
+33 blocks of 2 names in a chain, 16 rows, i | 243264 | 25 | 80 | 129963 | 129962 | 258175 | 16
+33 blocks of 2 names in a chain, 16 rows, p | 0 | 58 | 80 | 10262 | 7498 | 14895 | 0
+33 blocks of 2 names in a chain, 16 rows, m first | 19917 | 1 | 0 | 17525 | 17524 | 34813 | 1
+33 blocks of 2 names in a chain, 16 rows, i first | 15357 | 1 | 0 | 15230 | 15229 | 30253 | 1
+33 blocks of 2 names in a chain, 16 rows, p first | 0 | 34 | 0 | 10100 | 7498 | 14895 | 0
+33 blocks of 2 names in a chain, 64 rows, b | 36367 | 33 | 0 | 10751 | 25802 | 14895 | 0
+33 blocks of 2 names in a chain, 64 rows, a | 974434 | 33 | 0 | 10751 | 498048 | 14895 | 0
+33 blocks of 2 names in a chain, 64 rows, m | 36367 | 113 | 337 | 25803 | 25802 | 51263 | 1
+33 blocks of 2 names in a chain, 64 rows, i | 974434 | 113 | 337 | 498049 | 498048 | 989393 | 64
+33 blocks of 2 names in a chain, 64 rows, p | 0 | 146 | 337 | 10752 | 7498 | 14895 | 0
+33 blocks of 2 names in a chain, 64 rows, m first | 36367 | 1 | 0 | 25803 | 25802 | 51263 | 1
+33 blocks of 2 names in a chain, 64 rows, i first | 15051 | 1 | 0 | 15076 | 15075 | 29947 | 1
+33 blocks of 2 names in a chain, 64 rows, p first | 0 | 34 | 0 | 10100 | 7498 | 14895 | 0
+32 blocks of 4 names in a tree, 1 rows, b | 24078 | 32 | 0 | 12413 | 23895 | 23382 | 0
+32 blocks of 4 names in a tree, 1 rows, a | 24076 | 32 | 0 | 12413 | 23894 | 23382 | 0
+32 blocks of 4 names in a tree, 1 rows, m | 24078 | 1 | 6 | 23896 | 23895 | 47461 | 1
+32 blocks of 4 names in a tree, 1 rows, i | 24076 | 1 | 6 | 23895 | 23894 | 47459 | 1
+32 blocks of 4 names in a tree, 1 rows, p | 0 | 33 | 6 | 12414 | 11772 | 23382 | 0
+32 blocks of 4 names in a tree, 1 rows, m first | 24078 | 1 | 0 | 23896 | 23895 | 47461 | 1
+32 blocks of 4 names in a tree, 1 rows, i first | 24076 | 1 | 0 | 23895 | 23894 | 47459 | 1
+32 blocks of 4 names in a tree, 1 rows, p first | 0 | 33 | 0 | 12414 | 11772 | 23382 | 0
+32 blocks of 4 names in a tree, 16 rows, b | 34564 | 32 | 0 | 12454 | 29176 | 23382 | 0
+32 blocks of 4 names in a tree, 16 rows, a | 385216 | 32 | 0 | 12454 | 205724 | 23382 | 0
+32 blocks of 4 names in a tree, 16 rows, m | 34564 | 19 | 90 | 29177 | 29176 | 57947 | 1
+32 blocks of 4 names in a tree, 16 rows, i | 385216 | 19 | 90 | 205725 | 205724 | 408614 | 16
+32 blocks of 4 names in a tree, 16 rows, p | 0 | 51 | 90 | 12455 | 11772 | 23382 | 0
+32 blocks of 4 names in a tree, 16 rows, m first | 34564 | 1 | 0 | 29177 | 29176 | 57947 | 1
+32 blocks of 4 names in a tree, 16 rows, i first | 24076 | 1 | 0 | 23895 | 23894 | 47459 | 1
+32 blocks of 4 names in a tree, 16 rows, p first | 0 | 33 | 0 | 12413 | 11772 | 23382 | 0
+32 blocks of 4 names in a tree, 64 rows, b | 68116 | 32 | 0 | 12594 | 46072 | 23382 | 0
+32 blocks of 4 names in a tree, 64 rows, a | 1540864 | 32 | 0 | 12594 | 787580 | 23382 | 0
+32 blocks of 4 names in a tree, 64 rows, m | 68116 | 75 | 380 | 46073 | 46072 | 91499 | 1
+32 blocks of 4 names in a tree, 64 rows, i | 1540864 | 75 | 380 | 787581 | 787580 | 1564310 | 64
+32 blocks of 4 names in a tree, 64 rows, p | 0 | 107 | 380 | 12595 | 11772 | 23382 | 0
+32 blocks of 4 names in a tree, 64 rows, m first | 68116 | 1 | 0 | 46073 | 46072 | 91499 | 1
+32 blocks of 4 names in a tree, 64 rows, i first | 24076 | 1 | 0 | 23895 | 23894 | 47459 | 1
+32 blocks of 4 names in a tree, 64 rows, p first | 0 | 33 | 0 | 12412 | 11772 | 23382 | 0

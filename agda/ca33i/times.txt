@@ -1,0 +1,103 @@
+processors 4, load before 0.94
+milliseconds for 5 equal requests in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw. No run took longer than 600 s.
+Engines: b one text for the rows by number, a their single texts; and in another process, for 4 answers from each of these rows: m with the one text, i with the single texts, p by their numbers again.
+`first`: the first of the rows alone, one answer. The one text still holds all places then; of the others only what belongs to this row is sent
+case, engine | time | allocated | live
+one block of 4 names, 1 rows, b | 7.00 (6.48 to 9.00) | 5615696 | 53576
+one block of 4 names, 1 rows, a | 6.85 (5.94 to 9.69) | 5607568 | 53576
+one block of 4 names, 1 rows, m | 6.63 (5.88 to 7.11) | 7094112 | 53576
+one block of 4 names, 1 rows, i | 6.87 (6.44 to 9.57) | 7082176 | 53576
+one block of 4 names, 1 rows, p | 6.51 (4.88 to 8.38) | 4206200 | 53576
+one block of 4 names, 1 rows, m first | 6.82 (5.96 to 7.70) | 7063800 | 53576
+one block of 4 names, 1 rows, i first | 6.82 (5.85 to 7.26) | 7051744 | 53576
+one block of 4 names, 1 rows, p first | 6.43 (5.81 to 8.63) | 4175768 | 53576
+one block of 4 names, 16 rows, b | 7.02 (6.34 to 8.78) | 6688808 | 53576
+one block of 4 names, 16 rows, a | 12.09 (10.37 to 12.34) | 29541880 | 123992
+one block of 4 names, 16 rows, m | 7.82 (6.34 to 8.10) | 8995208 | 90616
+one block of 4 names, 16 rows, i | 22.55 (21.54 to 30.47) | 74873432 | 259512
+one block of 4 names, 16 rows, p | 7.30 (6.47 to 9.33) | 5943808 | 53576
+one block of 4 names, 16 rows, m first | 7.10 (6.40 to 8.98) | 7827688 | 53576
+one block of 4 names, 16 rows, i first | 7.10 (6.65 to 7.30) | 7051424 | 53576
+one block of 4 names, 16 rows, p first | 6.30 (5.78 to 6.84) | 4173040 | 53576
+one block of 4 names, 64 rows, b | 8.16 (7.57 to 8.65) | 10104552 | 108896
+one block of 4 names, 64 rows, a | 29.26 (26.28 to 29.73) | 115471736 | 242712
+one block of 4 names, 64 rows, m | 9.78 (9.27 to 12.34) | 16008688 | 102432
+one block of 4 names, 64 rows, i | 73.95 (62.97 to 76.18) | 292578024 | 1221600
+one block of 4 names, 64 rows, p | 9.31 (8.09 to 12.08) | 12423600 | 53576
+one block of 4 names, 64 rows, m first | 6.64 (5.83 to 7.72) | 10264576 | 88752
+one block of 4 names, 64 rows, i first | 6.98 (6.29 to 7.41) | 7051192 | 53576
+one block of 4 names, 64 rows, p first | 6.29 (6.10 to 7.90) | 4172248 | 53576
+one block of 14 names, 1 rows, b | 10.81 (9.79 to 11.12) | 20057784 | 191720
+one block of 14 names, 1 rows, a | 10.86 (9.46 to 11.44) | 20049592 | 181144
+one block of 14 names, 1 rows, m | 11.08 (10.00 to 11.64) | 24850936 | 146640
+one block of 14 names, 1 rows, i | 10.77 (9.78 to 14.22) | 24839000 | 177960
+one block of 14 names, 1 rows, p | 9.71 (7.82 to 10.24) | 15245648 | 154304
+one block of 14 names, 1 rows, m first | 10.71 (8.90 to 11.04) | 24676000 | 146776
+one block of 14 names, 1 rows, i first | 10.84 (10.47 to 11.32) | 24663944 | 174064
+one block of 14 names, 1 rows, p first | 10.11 (8.28 to 11.15) | 15070592 | 147872
+one block of 14 names, 16 rows, b | 11.77 (10.57 to 12.66) | 24074768 | 240152
+one block of 14 names, 16 rows, a | 27.55 (23.13 to 28.54) | 103123184 | 342824
+one block of 14 names, 16 rows, m | 13.63 (11.49 to 14.09) | 31897344 | 194392
+one block of 14 names, 16 rows, i | 69.57 (64.61 to 85.02) | 259303032 | 1065184
+one block of 14 names, 16 rows, p | 12.73 (11.10 to 13.18) | 23024680 | 138680
+one block of 14 names, 16 rows, m first | 10.30 (9.50 to 11.73) | 26722952 | 203232
+one block of 14 names, 16 rows, i first | 10.28 (9.75 to 13.23) | 24663464 | 173944
+one block of 14 names, 16 rows, p first | 9.74 (9.05 to 10.21) | 15065776 | 148184
+one block of 14 names, 64 rows, b | 14.22 (13.32 to 16.28) | 36786448 | 182176
+one block of 14 names, 64 rows, a | 99.22 (81.41 to 100.59) | 400819776 | 885376
+one block of 14 names, 64 rows, m | 21.40 (19.54 to 25.52) | 57768440 | 171016
+one block of 14 names, 64 rows, i | 266.81 (229.75 to 271.57) | 1012393656 | 4053256
+one block of 14 names, 64 rows, p | 23.22 (20.54 to 24.78) | 50586192 | 177632
+one block of 14 names, 64 rows, m first | 14.02 (13.38 to 14.55) | 33752144 | 282648
+one block of 14 names, 64 rows, i first | 10.86 (9.80 to 12.32) | 24663304 | 173944
+one block of 14 names, 64 rows, p first | 9.36 (8.77 to 10.99) | 15065056 | 148184
+33 blocks of 2 names in a chain, 1 rows, b | 63.62 (59.37 to 75.58) | 151663648 | 776592
+33 blocks of 2 names in a chain, 1 rows, a | 63.40 (57.22 to 69.80) | 151655512 | 718760
+33 blocks of 2 names in a chain, 1 rows, m | 51.53 (42.98 to 53.41) | 173707944 | 1129672
+33 blocks of 2 names in a chain, 1 rows, i | 50.43 (48.20 to 64.72) | 173696008 | 1130312
+33 blocks of 2 names in a chain, 1 rows, p | 55.83 (54.18 to 59.78) | 115585224 | 913704
+33 blocks of 2 names in a chain, 1 rows, m first | 49.45 (41.09 to 52.55) | 173681752 | 1131512
+33 blocks of 2 names in a chain, 1 rows, i first | 51.43 (49.66 to 52.85) | 173669696 | 1131272
+33 blocks of 2 names in a chain, 1 rows, p first | 55.75 (52.24 to 57.27) | 115558912 | 914992
+33 blocks of 2 names in a chain, 16 rows, b | 68.20 (60.33 to 88.70) | 172805576 | 669736
+33 blocks of 2 names in a chain, 16 rows, a | 220.56 (188.73 to 279.29) | 733970608 | 1920688
+33 blocks of 2 names in a chain, 16 rows, m | 63.73 (63.16 to 66.86) | 206497360 | 1370328
+33 blocks of 2 names in a chain, 16 rows, i | 473.00 (450.52 to 508.89) | 1807400224 | 7494512
+33 blocks of 2 names in a chain, 16 rows, p | 62.57 (52.52 to 63.66) | 134717664 | 610824
+33 blocks of 2 names in a chain, 16 rows, m first | 59.87 (56.46 to 71.24) | 194350088 | 1249976
+33 blocks of 2 names in a chain, 16 rows, i first | 51.55 (44.68 to 53.68) | 174270520 | 1097808
+33 blocks of 2 names in a chain, 16 rows, p first | 56.34 (55.34 to 69.04) | 115544024 | 916080
+33 blocks of 2 names in a chain, 64 rows, b | 84.50 (74.56 to 87.05) | 241418592 | 824016
+33 blocks of 2 names in a chain, 64 rows, a | 734.08 (657.73 to 763.42) | 2828812728 | 5435264
+33 blocks of 2 names in a chain, 64 rows, m | 115.11 (107.32 to 119.20) | 317540144 | 1824496
+33 blocks of 2 names in a chain, 64 rows, i | 2170.73 (1993.34 to 2260.39) | 7042609400 | 28748712
+33 blocks of 2 names in a chain, 64 rows, p | 86.65 (71.21 to 89.72) | 194321200 | 841592
+33 blocks of 2 names in a chain, 64 rows, m first | 81.25 (76.47 to 83.78) | 266035336 | 1703032
+33 blocks of 2 names in a chain, 64 rows, i first | 50.45 (48.36 to 52.11) | 173066888 | 1171440
+33 blocks of 2 names in a chain, 64 rows, p first | 56.43 (51.98 to 58.52) | 115581696 | 913648
+32 blocks of 4 names in a tree, 1 rows, b | 52.44 (47.55 to 53.93) | 166072200 | 1252784
+32 blocks of 4 names in a tree, 1 rows, a | 53.44 (48.61 to 75.45) | 166064064 | 1251384
+32 blocks of 4 names in a tree, 1 rows, m | 80.84 (71.03 to 83.26) | 273535952 | 1842600
+32 blocks of 4 names in a tree, 1 rows, i | 79.96 (68.04 to 81.08) | 273524016 | 1842624
+32 blocks of 4 names in a tree, 1 rows, p | 41.06 (34.12 to 42.21) | 107728968 | 1088848
+32 blocks of 4 names in a tree, 1 rows, m first | 77.27 (68.59 to 81.30) | 273505640 | 1842856
+32 blocks of 4 names in a tree, 1 rows, i first | 80.85 (67.03 to 94.04) | 273493584 | 1843600
+32 blocks of 4 names in a tree, 1 rows, p first | 40.02 (38.99 to 43.18) | 107698536 | 1089472
+32 blocks of 4 names in a tree, 16 rows, b | 56.88 (51.21 to 69.42) | 193827592 | 1118104
+32 blocks of 4 names in a tree, 16 rows, a | 287.85 (262.72 to 305.96) | 1077579568 | 2537496
+32 blocks of 4 names in a tree, 16 rows, m | 106.41 (99.69 to 118.90) | 327269896 | 1877192
+32 blocks of 4 names in a tree, 16 rows, i | 835.66 (802.90 to 970.43) | 2851331672 | 11889464
+32 blocks of 4 names in a tree, 16 rows, p | 47.98 (42.39 to 65.45) | 116667096 | 1213496
+32 blocks of 4 names in a tree, 16 rows, m first | 91.73 (87.85 to 107.15) | 318835304 | 2042560
+32 blocks of 4 names in a tree, 16 rows, i first | 77.67 (74.24 to 81.76) | 273306392 | 1847656
+32 blocks of 4 names in a tree, 16 rows, p first | 40.93 (34.24 to 47.62) | 107468016 | 1094744
+32 blocks of 4 names in a tree, 64 rows, b | 83.89 (69.14 to 86.68) | 280508360 | 1533048
+32 blocks of 4 names in a tree, 64 rows, a | 1077.55 (1033.30 to 1193.94) | 4356764656 | 8465224
+32 blocks of 4 names in a tree, 64 rows, m | 176.01 (162.54 to 185.73) | 499226008 | 3270984
+32 blocks of 4 names in a tree, 64 rows, i | 3658.26 (3482.28 to 3887.51) | 11099897808 | 45416352
+32 blocks of 4 names in a tree, 64 rows, p | 64.89 (60.41 to 84.45) | 142580304 | 1201408
+32 blocks of 4 names in a tree, 64 rows, m first | 138.88 (126.60 to 148.86) | 465304728 | 2860224
+32 blocks of 4 names in a tree, 64 rows, i first | 82.48 (71.08 to 87.60) | 273634872 | 1840672
+32 blocks of 4 names in a tree, 64 rows, p first | 39.71 (35.31 to 41.63) | 107811648 | 1086744
+nothing, - | 3.77 (3.41 to 4.59) | 73952 | 53576
