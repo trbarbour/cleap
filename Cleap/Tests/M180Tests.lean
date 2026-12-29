@@ -124,13 +124,15 @@ lo: how it has to change is only said where the fast search answers
 #guard_msgs in
 #m180_find (changing := lo) nine.replyAny (Request.any (nine.input 17)) run
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-certified: this value is excluded, by the rule alternatives (tree alternatives(valueGuard, outsideImage); witnessed at the canonical valuation of the input)
-reason: each of the 2 alternatives excludes it:
-  alternative 1 (left): the one preimage 7 of the private unknown fails guard 2: 6 * x = size (6 * 7 = 12) is false
-  alternative 2 (right): no preimage: every result at this input is a multiple of 2
-cuts of the round, beside the outcome: budget cut at stage 2
-size: how it has to change is only said where the fast search answers
+info: this value is excluded, since no alternative has it:
+alternative 1 of 2, since these can't hold together:
+  guard 2: 6·x ≤ 12
+  the requested value: 7 ≤ x
+alternative 2 of 2, since these can't hold together:
+  guard 2: 10·x ≤ 12
+  guard 2: 12 ≤ 10·x
+size: how it has to change is only said for a request for any result (`Request.any`)
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #m180_find (changing := size) boxes.reply (Request.value (boxes.input 12) (.ofNat 7)) run

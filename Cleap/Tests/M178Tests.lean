@@ -208,15 +208,19 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find named.replyAny (Request.any (named.input 3)) runN
 
-/-! ## What isn't searched
+/-! ## What isn't read as it stands
 
-A requested value, and more than eight alternatives (here sixteen). In `inner` the value of a name binds unknowns of its own, which step M163's reader doesn't take. The table is asked at once. -/
+A requested value has a search of its own for each alternative (step M179A, `M179Tests`). More than eight alternatives aren't searched, here sixteen. In `inner` the value of a name binds unknowns of its own, which step M163's reader doesn't take. The table is asked at once. -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: alternative 2 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
-cuts of the round, beside the outcome: budget cut at stage 2
+info: this value is excluded, since no alternative has it:
+alternative 1 of 2, since these can't hold together:
+  guard 1: a ≤ 3
+  guard 2: 7 ≤ a
+alternative 2 of 2, since these can't hold together:
+  guard 1: a ≤ 3
+  guard 2: 7 ≤ 2·a
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find both.reply (Request.value (both.input 7) (.ofNat 6)) runB
