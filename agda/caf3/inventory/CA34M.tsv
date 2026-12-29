@@ -1,0 +1,12 @@
+# Step CA34M. ../gate.py explains the kinds.
+driver	ca34m/Main.agda	--cubical-compatible	CA34M.Program as a program; what ca34m/run.py compares, counts and times
+library	ca34m/ca34m.agda-lib	name: cleap-agda-ca34m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34M/Cheapest.agda	--safe --cubical-compatible
+core-root	clients/CA34M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34M/Desk.agda	--safe --cubical-compatible
+support-root	clients/CA34M/Program.agda	--safe --cubical-compatible	reads pages, or a target, a longest page, a budget and a text, and prints the credit, or the pages and what the desk says; what ca34m/run.py compares, counts and times when compiled
+core-root	clients/CA34M/Right.agda	--safe --cubical-compatible
+core-root	clients/CA34M/Schedules.agda	--safe --cubical-compatible
+refused	test/refused/CA34M/AfterTheEnd.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34M/LongFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34M/ShortLast.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

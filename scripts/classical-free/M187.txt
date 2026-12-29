@@ -1,0 +1,2 @@
+# Step M187 (doc/TASK-LEAN-AFTER-1379.md): what one sum of rows finds.
+Cleap/Bridge/M187Enough.lean

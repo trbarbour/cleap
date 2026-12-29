@@ -1,0 +1,73 @@
+# Step M179: asking queries with choices for a value, outside the build. `measure.py` says how to use it. `Before`, `Trial` and `HeldChoice` are this step's; the others are those of the steps in their directories.
+name = "M179"
+defaultTargets = ["Before", "Trial", "HeldChoice", "Held", "HeldBack", "HeldGaps", "HeldValues", "HeldNames", "HeldAny", "HeldOut", "HeldSums", "Total", "Repeat"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Before"
+
+[[lean_lib]]
+name = "Trial"
+
+[[lean_lib]]
+name = "HeldBack"
+srcDir = "../m170"
+
+[[lean_lib]]
+name = "HeldGaps"
+srcDir = "../m174"
+
+[[lean_lib]]
+name = "Names"
+srcDir = "../m146"
+
+[[lean_lib]]
+name = "HeldValues"
+srcDir = "../m164"
+
+[[lean_lib]]
+name = "HeldNames"
+srcDir = "../m163"
+
+[[lean_lib]]
+name = "Named"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "HeldAny"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "HeldOut"
+srcDir = "../m138"
+
+[[lean_lib]]
+name = "Sums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "HeldSums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Total"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Repeat"
+srcDir = "../lu3"
+
+[[lean_lib]]
+name = "Held"
+srcDir = "../m178"
+
+[[lean_lib]]
+name = "HeldChoice"

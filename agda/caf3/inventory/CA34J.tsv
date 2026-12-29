@@ -1,0 +1,10 @@
+# Step CA34J. ../gate.py explains the kinds.
+driver	ca34j/Main.agda	--cubical-compatible	CA34J.Program as a program; what ca34j/run.py compares, counts and times
+library	ca34j/ca34j.agda-lib	name: cleap-agda-ca34j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34J/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA34J/Owner.agda	--safe --cubical-compatible
+support-root	clients/CA34J/Program.agda	--safe --cubical-compatible	reads commands with handles or patterns of demands and prints the answers or sums over them, and what the owner holds then; what ca34j/run.py compares, counts and times when compiled
+refused	test/refused/CA34J/ForkIsNoFault.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34J/NoHandle.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34J/RefusalUsesHandle.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

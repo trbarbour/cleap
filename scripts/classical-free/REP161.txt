@@ -1,0 +1,8 @@
+# Step REP161 (doc/TASK-LEAN-AFTER-1379.md): the 106 long six-field signatures.
+Cleap/Bridge/REP161Parts.lean
+Cleap/Tests/REP161Cert1.lean
+Cleap/Tests/REP161Cert2.lean
+Cleap/Tests/REP161Cert3.lean
+Cleap/Tests/REP161Cert4.lean
+Cleap/Tests/REP161Data.lean
+Cleap/Tests/REP161Long.lean
