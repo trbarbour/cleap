@@ -1,0 +1,3 @@
+commit: 029a36c0a2e183c40aef8a852aeb94cea7a1d15d
+cause: a build from nothing, with no store of main in the cache; the machine was lost during it, before any verdict, probably for want of memory
+fixed by: 1486
