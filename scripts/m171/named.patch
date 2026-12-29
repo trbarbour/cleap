@@ -1,0 +1,22 @@
+diff --git a/Cleap/Bridge/NegFind.lean b/Cleap/Bridge/NegFind.lean
+index 500de3d2..63bf1e78 100644
+--- a/Cleap/Bridge/NegFind.lean
++++ b/Cleap/Bridge/NegFind.lean
+@@ -1,7 +1,7 @@
+ import Cleap.Bridge.M143Sums
+ import Cleap.Bridge.M144Stops
+ import Cleap.Bridge.M163Any
+-import Cleap.Bridge.NegFindChange
++import Cleap.Bridge.M171Seek
+ 
+ /-!
+ # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
+@@ -119,7 +119,7 @@ syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ")
+         | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
+         | _ => pure none
+       match ← respond a, input with
+-      | .done r, some (name, i) => logInfo (← Change.replyText a name i r commandLimits)
++      | .done r, some (name, i) => logInfo (← M171Seek.replyText a name i r commandLimits)
+       | r, _ => r.say findCmd
+ 
+ end Cleap.Bridge.NegFind

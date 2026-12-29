@@ -1,0 +1,46 @@
+group        asked | first is enough one direction  both both, as far no number | the same when written again
+desk 424        34 |               0            14     0            0        20 | 34
+desk 427        36 |               0            16     0            0        20 | 36
+desk 428        41 |               0            21     0            0        20 | 41
+desk 439        46 |               0            26     0            0        20 | 46
+desk 452        24 |               0             4     0            0        20 | 24
+desk 472        49 |               0            29     0            0        20 | 49
+boxes, size    126 |              13            43    39           10        21 | 126
+boxes, lid     154 |              15            90     0            0        49 | 154
+
+ms, median of five: the second change, and the request written again
+  desk 424 mbThu:=5 lbTue             708   1162
+  desk 424 lbTue:=0 lbThu             649   1039
+  desk 424 laTue:=0 mbWed             157    548
+  desk 427 mcWed:=5 mbWed             639   1036
+  desk 427 lbWed:=1 lcWed             664   1229
+  desk 427 mbMon:=0 lbTue             150    622
+  desk 428 mcThu:=6 cyn               804   1261
+  desk 428 needMon:=5 lcThu           690   1084
+  desk 428 lbWed:=7 mbTue             204    587
+  desk 439 mcThu:=3 needThu           864   1363
+  desk 439 needMon:=4 mcThu           643   1024
+  desk 439 lcTue:=4 maThu             176    563
+  desk 452 mbWed:=4 needMon           827   1285
+  desk 452 needMon:=0 lbWed           619    991
+  desk 452 lbTue:=1 lcWed             142    551
+  desk 472 lbWed:=0 budget            840   1245
+  desk 472 needMon:=5 lbWed           650   1009
+  desk 472 ben:=7 needThu             160    599
+  boxes, size lid:=0 size              56     80
+  boxes, size lid:=2 size              52     81
+  boxes, size lid:=4 size              53     85
+  boxes, size lid:=0 size              77    117
+  boxes, size lid:=2 size              81    110
+  boxes, size lid:=4 size              18     22
+  boxes, size lid:=0 size              51     89
+  boxes, lid size:=0 lid               31     57
+  boxes, lid size:=21 lid              53     78
+  boxes, lid size:=19 lid              19     19
+  boxes, lid size:=17 lid              49     77
+  boxes, lid size:=15 lid              20     20
+  boxes, lid size:=13 lid              65     94
+  boxes, lid size:=11 lid              41     68
+  boxes, lid size:=9 lid               53     81
+
+wrong: 0
