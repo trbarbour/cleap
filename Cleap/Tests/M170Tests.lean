@@ -133,7 +133,7 @@ any result: refused
 run_elab do
   let ask (hi v : Nat) : TermElabM Term := `(bounded.reply (Request.value (bounded.input 3 $(quote hi)) (.ofNat $(quote v))) runB)
   let get (e : Term) : TermElabM Direct := do
-    let .ok d ← (NegFind.answer (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.commandLimits).run | throwError "no answer"
+    let .ok (.direct d) ← (NegFind.answer (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.commandLimits).run | throwError "no answer"
     return d
   let yes ← get (← ask 6 6)
   let no ← get (← ask 6 7)

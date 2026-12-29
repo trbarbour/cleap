@@ -90,7 +90,7 @@ without the first division: refused
 run_elab do
   let ask (k : Nat) : TermElabM Term := `(boxesBare.replyAny (Request.any (boxesBare.input 5 $(quote k))) runBare)
   let a ← NegShow.ask (← ask 1) NegFind.findCmd
-  let .ok d ← (NegFind.answer (fun _ => pure ()) a NegFind.commandLimits).run | throwError "no answer"
+  let .ok (.direct d) ← (NegFind.answer (fun _ => pure ()) a NegFind.commandLimits).run | throwError "no answer"
   let .no ns gs m D := d | throwError "expected no result"
   let verdict (k : Nat) (d : Direct) : TermElabM String := do
     let t ← Target.of (← NegShow.ask (← ask k) NegFind.findCmd)

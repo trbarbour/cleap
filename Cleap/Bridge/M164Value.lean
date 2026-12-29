@@ -136,11 +136,11 @@ def claim (t : Target) (k : Known) (found : NegFind.Direct) : MetaM Claim := do
 
 /-- **`NegFind.problem` with `plain` in the place of `flat`.** A request that `flat` isn't asked for is read by the command's own program, and its names are the command's own. -/
 def problem (a : Asked) : MetaM (Except Why (Problem × NegFind.Meaning)) := do
-  unless a.isValue do return ← NegFind.problem a
+  unless a.isValue do return ← M154Any.own a
   let t ← Target.of a
   let k ← t.known
   let some w ← NegFind.read? (Option NegFind.Outside) (← mkAppM ``NegFind.outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
-  let some w := w | NegFind.problem a
+  let some w := w | M154Any.own a
   unless w == .value || w == .form do return .error (.outside w)
   let some rows ← NegFind.read? (Option (Nat × List Con)) (← mkAppM ``valueRows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
   let some (n, gs) := rows | return .error (.outside w)
@@ -174,6 +174,6 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
 
 /-- `NegFind.respond` with `answer` above. -/
 def respond (a : Asked) (lim : M92Joint.Limits := NegFind.limits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM Reply := do
-  after watch a (← NegFind.withShare part (answer watch a lim).run)
+  after watch a (← NegFind.withShare part (.direct <$> answer watch a lim).run)
 
 end Cleap.Bridge.M164Value

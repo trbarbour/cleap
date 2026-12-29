@@ -100,6 +100,7 @@ def system (t : Target) (k : Known) : MetaM (Nat × List Con × Option Nat) := d
 def replied (x : MetaM Reply) : MetaM Json := do
   match ← orLimit (fresh 1 x) with
   | .ok (.direct d) => return .mkObj [("direct", direct d), ("text", toJson d.text)]
+  | .ok (.choice c) => return .mkObj [("why", "choice"), ("text", toJson c.text)]
   | .ok r@(.table w _ t) => return .mkObj [("why", reprStr w), ("table", toJson (recorded t)), ("text", toJson r.text)]
   | .error w => return .mkObj [("why", "table"), ("table", toJson ("limit", w)), ("text", "")]
 

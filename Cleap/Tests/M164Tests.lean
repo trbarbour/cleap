@@ -92,16 +92,18 @@ run_elab do
   logInfo (← asked (← `(M154Tests.choice.reply (Request.value (M154Tests.choice.input 2) (.ofNat 1)) runC)))
   logInfo (← asked (← `(M154Tests.early.reply (Request.value (.bot : Cleap.Source.Val .nat) (.ofNat 9)) runE)))
 
-/-! ## The command has the same replies -/
+/-! ## The command has the same replies
 
-/-- info: 6 replies, the same as the command's -/
+A query with a choice isn't here, since the variant has no part for one (step M178A). -/
+
+/-- info: 5 replies, the same as the command's -/
 #guard_msgs in
 run_elab do
   let es := #[← `(Cleap.Tests.M143Tests.three.reply (Request.value (Cleap.Tests.M143Tests.three.input 2) (.ofNat 6)) Cleap.Tests.M143Tests.run3),
     ← `(Cleap.Tests.M143Tests.three.reply (Request.value (Cleap.Tests.M143Tests.three.input 2) (.ofNat 5)) Cleap.Tests.M143Tests.run3),
     ← `(Cleap.Bridge.M5Client.sum2.reply (Request.value (Cleap.Bridge.M5Client.sum2.input 2) (.ofNat 3)) Cleap.Tests.M143Tests.run2),
     ← `(Cleap.Bridge.M7Client.twice.replyAny (Request.any (Cleap.Bridge.M7Client.twice.input 2 5)) ⟨0, Cleap.Bridge.defaultSchedule, 2⟩),
-    ← `(M154Tests.early.replyAny (Request.any (M154Tests.early.input 5)) runE), ← `(M154Tests.choice.replyAny (Request.any (M154Tests.choice.input 2)) runC)]
+    ← `(M154Tests.early.replyAny (Request.any (M154Tests.early.input 5)) runE)]
   for e in es do
     let old := (← replied e fun a => NegFind.respond a).text
     let new ← asked e

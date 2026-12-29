@@ -209,9 +209,8 @@ cuts of the round, beside the outcome: none
 def runE : RunReport either.ctx either.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-has a result: 0, with y = 0 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)
-cuts of the round, beside the outcome: none
+info: has a result: 0, by alternative 1 of 2, with y = 0
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find either.replyAny (Request.any (either.input 2)) runE
@@ -252,6 +251,7 @@ def short (e : Term) (lim : M92Joint.Limits := limits) (part : Nat := 4) : TermE
   match ← withOptions NegShow.options (withTheReader Core.Context deep (reply a lim part)) with
   | .direct (.yes _ us m) => return s!"yes: {m} at {us}"
   | .direct (.no _ _ m D) => return s!"no, value {m}, rows {M88Plan.named D}"
+  | .choice c => return c.text
   | .table w _ r => return s!"the table, for {repr w}: {match r with | .value _ => "a value's reply" | .any _ => "any result's reply"}"
 
 /-- Rows that need more than one step: `8 ≤ 3a + 4b`, `3a + 2b ≤ 7` and `3b + 2 ≤ 5a` have no solution, but a rational one. -/

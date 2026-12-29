@@ -30,15 +30,17 @@ def verdict (e : Term) (d : Direct) : TermElabM String := do
     | some .refused => "refused"
     | some w => s!"{repr w}"
 
-/-! ## Step M154's requests have the same replies, word for word -/
+/-! ## Step M154's requests have the same replies, word for word
 
-/-- info: 11 replies, the same as step M154's -/
+The one with a choice has an answer since step M178A (`M178Tests`), and step M154's variant has none. -/
+
+/-- info: 10 replies, the same as step M154's -/
 #guard_msgs in
 run_elab do
   let es := #[← `(Cleap.Tests.M143Tests.three.replyAny (Request.any (Cleap.Tests.M143Tests.three.input 2)) Cleap.Tests.M143Tests.run3),
     ← `(M154Tests.early.replyAny (Request.any (M154Tests.early.input 5)) runE), ← `(M154Tests.early.replyAny (Request.any (M154Tests.early.input 2)) runE), ← `(M154Tests.early.replyAny (Request.any (.bot : Cleap.Source.Val .nat)) runE),
     ← `(M154Tests.hidden.replyAny (Request.any (M154Tests.hidden.input 3 11)) runH), ← `(M154Tests.hidden.replyAny (Request.any (M154Tests.hidden.input 3 10)) runH), ← `(M154Tests.same.replyAny (Request.any (M154Tests.same.input 3)) runS),
-    ← `(M154Tests.same.replyAny (Request.any (M154Tests.same.input 5)) runS), ← `(M154Tests.choice.replyAny (Request.any (M154Tests.choice.input 2)) runC), ← `(M154Tests.mixed.replyAny (Request.any (M154Tests.mixed.input 2)) runM),
+    ← `(M154Tests.same.replyAny (Request.any (M154Tests.same.input 5)) runS), ← `(M154Tests.mixed.replyAny (Request.any (M154Tests.mixed.input 2)) runM),
     ← `(M154Tests.early.reply (Request.value (M154Tests.early.input 5) (.ofNat 9)) runE)]
   for e in es do
     let old ← replied e
@@ -171,7 +173,7 @@ run_elab do
   let big ← `(bounded.replyAny (Request.any (bounded.input 3 6)) runB)
   let small ← `(bounded.replyAny (Request.any (bounded.input 3 5)) runB)
   let get (e : Term) : TermElabM Direct := do
-    let .ok d ← (NegFind.answer (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.limits).run | throwError "no answer"
+    let .ok (.direct d) ← (NegFind.answer (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.limits).run | throwError "no answer"
     return d
   let yes ← get big
   let no ← get small

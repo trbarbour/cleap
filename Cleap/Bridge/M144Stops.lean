@@ -112,7 +112,7 @@ def Stopped.cutsText (s : Stopped) : String := match s.cuts with
 /-- **Both reasons, and no word about the query.** -/
 def bothText (f : First) (s : Stopped) : String :=
   let more := (s.limit.remedy.map fun o => s!"\nUse {o} to raise the limit that stopped the table.").getD ""
-  s!"undecided: the query's table was asked, since {f.text},\n\
+  s!"{f.why.before}undecided: the query's table was asked, since {f.text},\n\
     and it stopped at {s.limit.text}, while {s.stage.text}.\n\
     {s.cutsText}{more}"
 
@@ -262,9 +262,9 @@ def table (watch : Watch) (a : Asked) : TableM (List String × Record) := do
 /-! ## The command -/
 
 /-- **The rest of the reply, when the fast way has ended.** How it ended is a value here, so nothing that the table does can lose it. -/
-def after (watch : Watch) (a : Asked) (ended : Except First Direct) : MetaM Reply := do
+def after (watch : Watch) (a : Asked) (ended : Except First NegFind.Reply) : MetaM Reply := do
   match ended with
-  | .ok d => return .done (.direct d)
+  | .ok r => return .done r
   | .error first =>
     match ← ((table watch a).run none).run with
     | .ok ((ops, r), _) => return .done (.table first.why ops r)
@@ -272,7 +272,7 @@ def after (watch : Watch) (a : Asked) (ended : Except First Direct) : MetaM Repl
 
 /-- **`NegFind.reply`, and both stops where the table stops too.** -/
 def reply (a : Asked) (lim : M92Joint.Limits := NegFind.limits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM Reply := do
-  after watch a (← NegFind.withShare part (direct watch a lim).run)
+  after watch a (← NegFind.withShare part (.direct <$> direct watch a lim).run)
 
 def findCmd : Name := .mkSimple "#m144_find"
 

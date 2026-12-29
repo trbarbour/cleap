@@ -97,6 +97,7 @@ def short (e : Term) (lim : M92Joint.Limits := limits) : TermElabM String := do
   let words (s : String) : String := (s.takeWhile (· != ':')).toString
   return match r with
     | .direct d => s!"itself, {words d.text}"
+    | .choice c => s!"itself, {words c.text}"
     | .table w ops r => s!"the table, for {repr w}, {words (r.text ops)}"
 
 def caps (f : M92Joint.Caps → M92Joint.Caps) : M92Joint.Limits := { limits with caps := f limits.caps }

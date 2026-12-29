@@ -80,13 +80,23 @@ oven: exactly 1 more is enough (16)
 3. **No.** With 4 loaves the baker needs 24 places, with 3 cakes 20.
 
 ```text
-certified: no result at this input, by the rule alternatives
+no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 1: 4·loaves + rolls + 2·cakes ≤ 19
+  guard 3: 6 ≤ rolls
+  guard 4: 1 ≤ cakes
+  guard 5: 4 ≤ loaves
+alternative 2 of 2, since these can't hold together:
+  guard 1: 4·loaves + rolls + 2·cakes ≤ 19
+  guard 2: 2 ≤ loaves
+  guard 3: 6 ≤ rolls
+  guard 5: 3 ≤ cakes
 ```
 
 One place more is enough, with 3 cakes:
 
 ```text
-has a result: 2, with loaves = 2, rolls = 6 and cakes = 3
+has a result: 2, by alternative 2 of 2, with loaves = 2, rolls = 6 and cakes = 3
 ```
 
 If you got a plan for 19 places, look for Lean's warning about `<|>`. Without the brackets around the whole choice the oven doesn't count for the cakes, and 3 cakes with nothing else are a "plan".
@@ -126,9 +136,19 @@ lake env lean "$work/Few.lean"
 At most 4 hours is impossible, and 5 work:
 
 ```text
-certified: no result at this input, by the rule alternatives
+no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 1: aMon ≤ 4
+  guard 5: 5 ≤ aMon + bMon
+  guard 8: bMon ≤ 0
+alternative 2 of 2, since these can't hold together:
+  guard 3: bMon ≤ 4
+  guard 5: 5 ≤ aMon + bMon
+  guard 6: 4 ≤ aTue + bTue
+  guard 7: aMon + aTue ≤ 4
+  guard 8: bTue ≤ 0
 ```
 
 ```text
-has a result: 5, with aMon = 1, aTue = 4, bMon = 4 and bTue = 0
+has a result: 5, by alternative 2 of 2, with aMon = 1, aTue = 4, bMon = 4 and bTue = 0
 ```
