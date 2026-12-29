@@ -149,7 +149,7 @@ def put (h : IO.FS.Handle) (x : Asked) (what : String) (run us : Nat) : CommandE
 def ways : List (String × String × Check) := [("today", "#m159_before", plainCheck), ("picked", "#m159_picked", pickedCheck), ("rows", "#m166_confirm", pickedRows)]
 def rowWays : List (String × String × Check) := [("today", "#m159_before", plainCheck), ("always", "#m166_always", rowsCheck)]
 /-- The public command before and after step M166A. -/
-def publicWays : List (String × String × Check) := [("before", "#m159_before", plainCheck), ("now", "#logic_neg_confirm", M19Confirm.checked)]
+def publicWays : List (String × String × Check) := [("before", "#m159_before", plainCheck), ("now", "#m176_before", M19Confirm.checked)]
 def text (cmd ev : String) : String := s!"{cmd} asked.ans by {ev} as t"
 
 abbrev Out := String → String → Nat → Nat → CommandElabM Unit

@@ -1,0 +1,15 @@
+# Step M183: a second change under a first one in a query that names its sums, outside the build. PROTOCOL.md says what is asked.
+name = "M183Named"
+defaultTargets = ["Named"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Named"
