@@ -33,8 +33,8 @@ control, wrong explanations and how many were noticed
   the other side: 132 of 132
 
 ms, median of five: middle, 95%, slowest
-  explained      35  reply    156    323    412   explanation     46     87     93
-  only a reason  20  reply     87   2361   2361   explanation      3      4      4
+  explained      35  reply    115    206    210   explanation     43     68     68
+  only a reason  20  reply    127   2904   2904   explanation      4      5      5
 explanations over 100 ms: 0
 
 wrong: 0

@@ -6,7 +6,7 @@
 
 - **Nothing changes without a request.** All 2,145 replies are those of `#logic_neg_show`, byte for byte. With a request the lines come after the same reply.
 - **Shortening the evidence helps.** It takes 1,316 cases instead of 2,070, and for 17 answers it excludes more: a whole side, or everything, and not only the value.
-- **An explanation takes 46 ms in the middle and 93 ms at most**, beside a reply of 156 ms.
+- **An explanation takes 43 ms in the middle and 68 ms at most**, beside a reply of 115 ms.
 - No command, message, rule or default changes. Whether the command gets this is Tim's to decide.
 
 ## 1. What it says
@@ -29,6 +29,7 @@ checked by the kernel on the query itself
 - **The first line is what every case shows** (step M177's `joint_iff`). If one case excludes only what is above, and another only what is below, it is "3 is no result" and no more.
 - **The guards have their places in the source.** With a repeated guard one of them is named, at its own place (`repeated`).
 - What a case assumes about an unknown is one condition: `3 ≤ a ≤ 4`. `range_iff` proves that it says the same as the splits.
+- A query written by hand has no names, so its unknowns are numbered, as in the rest of the reply.
 - Of more than eight cases the first eight are shown, and the number of the others.
 
 ## 2. No explanation, and why
@@ -65,7 +66,7 @@ The full tree is the table's climb, step by step. The short one drops splits who
 
 ## 4. How it was judged
 
-The rules were committed before the run (`PROTOCOL.md`), and none was changed after it.
+The rules were committed before the run (`PROTOCOL.md`), and none was changed after it. The numbers are from a second run: a review found that the guards of a query written by hand lost their unknowns' names, and that a limit could cost the finished reply. Both are repaired and tested, and every request was asked and timed again. The answers were the same, byte for byte. The first timing had 46 ms in the middle and 93 ms at most.
 
 - **The text is read back.** `run.py` takes the printed lines and nothing else: what is excluded, the guards, and each case. It looks for results that should be excluded, without Lean. At 300 random choices of numbers for each explanation it also compares every printed guard with the one at that place in the source, and checks that the numbers keep to exactly one case.
 - **For 33 answers the guards leave an unknown unbounded**, so not every case can be tried. There the program tries numbers up to 40, and the kernel checked the statement about the original term once more, by itself. It accepted all 33.
@@ -77,10 +78,10 @@ One process with nothing beside it, five rounds in turn, the median of each requ
 
 | Requests | | `#logic_neg_show`'s reply | On request, besides |
 | --- | ---: | --- | --- |
-| With an explanation | 35 | 156, 323, 412 | 46, 87, 93 |
-| With a reason only | 20 | 87, 2,361, 2,361 | 3, 4, 4 |
+| With an explanation | 35 | 115, 206, 210 | 43, 68, 68 |
+| With a reason only | 20 | 127, 2,904, 2,904 | 4, 5, 5 |
 
-No explanation takes more than 100 ms, and without a request nothing more is computed. The slowest replies are the table's own (`round3H`, 2.4 s).
+No explanation takes more than 100 ms, and without a request nothing more is computed. The slowest replies are the table's own (`round3H`, 2.9 s).
 
 ## 6. What isn't shown
 

@@ -127,6 +127,27 @@ checked by the kernel on the query itself
 #guard_msgs in
 #m184_show (explaining) M9Client.part.reply (.value (M9Client.part.input 5 1 1) (.ofNat 2)) M9Client.runP
 
+/-! **A query written by hand** has no names for its unknowns. They are numbered as in the reason above: 1 is `a` and 2 is `x`, in the guards and in the cases. None is left out. -/
+noncomputable def byHand := gap.negQuery
+noncomputable def handAnswer : Answer gap.negChecker byHand gap.negTable (.value gap.input (.ofNat 3)) Cleap.Std.N runG := gap.reply (.value gap.input (.ofNat 3)) runG
+/--
+info: certified: this value is excluded, by the rule valueClash (tree valueClash(guard 1, private numbers at least 3, 1); witnessed at the canonical valuation of the input)
+reason: the value fixes one private unknown, and with it guard 1 fails at unknown 1 = 3 and unknown 2 = 1 and above, where the other guards allow nothing smaller
+cuts of the round, beside the outcome: none
+how much is excluded: 3 is no result. This evidence says nothing about any other number
+by guards 1 and 2 alone:
+  guard 1: 5·unknown 2 ≤ unknown 1
+  guard 2: unknown 1 ≤ 5·unknown 2 + 1
+in 4 cases:
+  if unknown 1 ≤ 2: none is 3 or more
+  if unknown 1 ≥ 3 and unknown 2 = 0: no result, by guard 2
+  if 3 ≤ unknown 1 ≤ 4 and unknown 2 ≥ 1: no result, by guard 1
+  if unknown 1 ≥ 5 and unknown 2 ≥ 1: none is 3 or less
+checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m184_show (explaining) handAnswer
+
 /-! ## No explanation, and why -/
 
 /-! **Exact integer bound tightening**: `2a = 2b + 1`. No tree of splits shows it (step M177's `no_tree`). -/
@@ -193,6 +214,20 @@ run_elab withLimits `(gap.reply (.value gap.input (.ofNat 3)) runG) 1 10000
 #guard_msgs in
 run_elab withLimits `(gap.reply (.value gap.input (.ofNat 3)) runG) 200000 30
 
+/-! The reply with a request is made like the installed command's. If that changes, this doesn't compile. (It isn't a theorem with a name, since it is about programs, and those use choice.) -/
+example (e : Term) : NegShow.answerText e = NegShow.ask e >>= shownText := rfl
+
+/-- `counted% e` is `e`, and says each time that it is elaborated. -/
+elab "counted% " e:term : term => do
+  logInfo "elaborated"
+  Term.elabTerm e none
+
+/-! **The answer is elaborated once**, so nothing stands between the finished reply and the explanation that a limit could stop. -/
+/-- info: elaborated -/
+#guard_msgs in
+run_elab do
+  let _ ← replyText (← `(counted% gap.reply (.value gap.input (.ofNat 3)) runG)) true
+
 end Limits
 
 /-! ## The words of a case
@@ -203,7 +238,7 @@ end Limits
 #guard range 2 [⟨0, true, 0⟩, ⟨1, false, 7⟩] = (0, none)
 #guard assumedText ["x", "a"] [⟨0, true, 0⟩, ⟨1, false, 7⟩, ⟨0, false, 3⟩, ⟨0, true, 1⟩] = "2 ≤ x ≤ 3 and a ≤ 7"
 #guard assumedText ["x", "a"] [⟨0, false, 0⟩, ⟨1, false, 7⟩, ⟨1, true, 6⟩] = "x = 0 and a = 7"
-#guard assumedText ["x"] [⟨1, true, 6⟩] = "unknown 2 ≥ 7"
+#guard assumedText ["x"] [⟨1, true, 6⟩] = "an unknown without a name ≥ 7"
 #guard [placesText [], placesText [0], placesText [0, 2], placesText [0, 1, 2]] = ["no guard", "guard 1", "guards 1 and 3", "guards 1, 2 and 3"]
 -- An equation has two rows, and is one line.
 #guard guardText ["x", "a", "k"] [⟨1, [2, -1], 0⟩, ⟨1, [-2, 1], 0⟩, ⟨2, [0, 1], -4⟩] 0 = some "guard 1: 2·x = a"

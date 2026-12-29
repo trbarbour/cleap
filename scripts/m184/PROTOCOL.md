@@ -30,3 +30,8 @@ Step M177's 2,145 requests about 55 queries, from its own program. For each:
 `run.py time`, one process alone, five rounds in turn: the reply of `#logic_neg_show`, and the explanation alone. The 29 requests that step M177 timed, and every fortieth of the others with evidence. Medians. Without a request nothing more is computed. An explanation whose median is over 100 ms is named.
 
 One JSON line for each request is kept in `runs.jsonl` and in `times.jsonl`.
+
+## Changed after the run
+
+A review found two faults that no request here could show. The guards of a query written by hand lost their unknowns, since those have no names: they are numbered now, as in the rest of the reply. And the answer was elaborated a second time for the explanation, where a limit could have cost the finished reply: it is elaborated once now. All requests were asked and timed
+again with the repaired command, and the records are from that second run. No question or rule was changed.

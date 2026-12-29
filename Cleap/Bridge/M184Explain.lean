@@ -61,8 +61,8 @@ theorem adapt_full (n : Nat) (guards value : List Con) (c : ValRule.libXV.Cert) 
 
 /-! ## The words -/
 
-/-- An unknown of the tree by its name. The names have the innermost unknown first. -/
-def nameOf (names : List String) (j : Nat) : String := names.getD j s!"unknown {j + 1}"
+/-- An unknown of the tree by its name. The names have the innermost unknown first, and `explanation` has one for each (`NegFind.privateNames`). -/
+def nameOf (names : List String) (j : Nat) : String := names.getD j "an unknown without a name"
 
 /-- At least the first number, and at most the second. -/
 abbrev Range := Nat × Option Nat
@@ -125,8 +125,7 @@ def caseScope (value : Nat) : M158Value.Scope → String
 
 /-- A guard of the source, by its rows. An equation has two, each the other one's opposite. -/
 def guardText (names : List String) (rows : List Con) (i : Nat) : Option String :=
-  -- The rows have the private unknowns only, and those are the first names.
-  let row (r : Con) := NegFind.rowText (names.take r.cs.length) r.cs r.k
+  let row (r : Con) := NegFind.rowText ((List.range r.cs.length).map (nameOf names)) r.cs r.k
   match rows.filter (·.guard == i + 1) with
   | [] => none
   | [r] => some s!"guard {i + 1}: {row r}"
@@ -171,18 +170,25 @@ def explanation (a : Asked) : MetaM String := do
     | .error (.refused r) => return withheld form r.text
     | .error .kernel => return withheld form "the kernel didn't accept the explanation"
     | .ok c =>
-      let some (_, rows) ← NegFind.read? (Nat × List Con) (← mkAppM ``LeastPoint.system #[← mkAppM ``SumFibre.numIx #[← a.env], mkRawNatLit 0, ← a.body]) | return withheld form "the guards aren't read"
+      let some (n, rows) ← NegFind.read? (Nat × List Con) (← mkAppM ``LeastPoint.system #[← mkAppM ``SumFibre.numIx #[← a.env], mkRawNatLit 0, ← a.body]) | return withheld form "the guards aren't read"
       let value ← if a.isValue then do pure ((← NegFind.read? Nat (← mkAppM ``AbsCases.numD #[← mkAppM ``NegTable.Request.v #[a.request]])).getD 0) else pure 0
-      return text names rows value c.says
+      -- A query written by hand has no names. Then its unknowns are numbered as in the reply above.
+      return text (NegFind.privateNames n names) rows value c.says
   match ← (M144Stops.within (fun r => return r) run).run with
   | .ok s => return s
   | .error .heartbeats => return "how much is excluded isn't said: Lean's heartbeat limit was reached"
   | .error .depth => return "how much is excluded isn't said: Lean's recursion depth limit was reached"
 
-/-- **The whole reply.** Without a request it is the installed command's text, from the same function. -/
+/-- What `#logic_neg_show` says of an answer that is elaborated already. `M184Tests` stops if the command's own text is made in another way. -/
+def shownText (a : Asked) : TermElabM String := do
+  a.text (← tryCatchRuntimeEx a.settle? fun _ => return none)
+
+/-- **The whole reply.** Without a request it is the installed command's text, from the same function. The answer is elaborated once: a limit that is reached while the explanation is made can't cost the reply. -/
 def replyText (e : Term) (explaining : Bool) : TermElabM String := do
-  let reply ← NegShow.answerText e
-  if explaining then return s!"{reply}\n{← explanation (← NegShow.ask e)}" else return reply
+  unless explaining do return ← NegShow.answerText e
+  let a ← NegShow.ask e
+  let reply ← shownText a
+  return s!"{reply}\n{← explanation a}"
 
 /-- `#m184_show ans` is `#logic_neg_show ans`. With `(explaining)` the reply also says how much is excluded. -/
 syntax (name := m184Show) "#m184_show " (atomic("(" &"explaining" ")") ppSpace)? term : command
