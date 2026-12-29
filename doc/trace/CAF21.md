@@ -10,7 +10,7 @@ Source: CAF21 in `doc/TASK-AGDA-CA34.md` ([PR 1439](https://github.com/trbarbour
 | Aggregate runner minutes | `show_minutes`, by `ends.runner_seconds` | Each run is counted once; `recorded/minutes.txt` |
 | Machine speed apart from the allocation | `apart`: the longest job with one cause away at a time | `rules`; `recorded/why.txt` |
 | Memory evidence, and what is missing | `watch.py` beside the check's own nine parts; `watched`, `any_order`, `show_memory` | `rules`; a directory without a measurement is refused; compared with CAF12's modules; `recorded/memory.txt` |
-| The gap to both triggers | `gaps` | `rules`; `recorded/runs.txt` |
+| The gap to both triggers | `gaps`; `show_later` for the 15 runs that ended while this was written | `rules`; `recorded/runs.txt`, `recorded/later.txt` |
 | A replay if a trigger is reached | Not due. `show_room` gives the present dealing on larger studies | `recorded/room.txt` |
 | No dispatch or workflow change | GET requests only | The change's list of files |
 

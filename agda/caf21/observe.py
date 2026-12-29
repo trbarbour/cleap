@@ -7,9 +7,11 @@
     observe.py why              CAF20's replay against what happened; machines apart from the dealing
     observe.py roots            the two jobs `agda-roots`: how they grow, and their room
     observe.py room             the study jobs on larger studies
+    observe.py later            the runs of the evening of 29 December, after the others, and the replay on their machines
     observe.py minutes          machine time of all CI runs with study jobs, each run once
     observe.py memory           the memory of each directory, and what four at a time need
     observe.py read DIR LOGS    makes recorded/*.tsv from what caf17/collect.sh put into DIR and lines.sh into LOGS
+    observe.py late DIR         makes recorded/later/*.tsv, for `later`, the same way
     observe.py heard FILE LOG   makes recorded/memory.tsv and together.tsv from watch.py's FILE and the check's LOG
 
 It uses the landed functions of CAF14 and CAF16 to CAF20 and reads their records with its own. Nothing here asks GitHub, runs Agda
@@ -45,6 +47,7 @@ from split import Group  # noqa: E402
 
 RECORDED: Final = HERE / "recorded"
 FOLDERS: Final = (*share.FOLDERS, RECORDED)
+LATER: Final = RECORDED / "later"
 STUDIES: Final = 9
 BASE: Final = "792233c37b65f754441c27bf58c994f6867b4e09"
 FILES: Final = 3250             # CAF20's triggers for the next look
@@ -235,6 +238,42 @@ def show_room() -> int:
     return 0
 
 
+def machines_of(seen: Iterable[Seen]) -> list[int]:
+    return sorted(s.sources for x in seen for s in x.shards.values())
+
+
+def show_later() -> int:
+    seen, _, nine = cohorts()
+    _, new = recorded_works(nine)
+    _, everything = margin.records((*FOLDERS, LATER))      # a run in two records is refused
+    known_ = {x.run.run for x in seen}
+    late = [x for x in everything if x.run.run not in known_ and x.run.studies == STUDIES]
+    good = shards.usable(late)
+    print(f"{len(late)} runs, {clock(late[0].run.created)} to {clock(late[-1].run.created)} UTC, {ends.spread(x.size for x in good)} files: " + ", ".join(f"{n} {w}" for w, n in sorted(Counter(ends.unfit(first(x.run)) or "used" for x in late).items())))
+    print("run\tsort\tfiles\tlongest study job\tseconds\tits sources\tlonger share of the roots")
+    for x in good:
+        j = max((j for j in x.run.jobs if j.study), key=lambda j: j.seconds)
+        print(f"{x.run.run}\t{x.run.source}\t{x.size:,}\t{j.name}\t{j.seconds:,}\t{x.shards[j.name].sources}\t{max(seconds_of(x.run, r) for r in ROOTS):,}")
+    slowest = max(j.seconds for x in good for j in x.run.jobs if j.study)
+    files, seconds = gaps(max(x.size for x in good), slowest)
+    print(f"to the triggers, from the largest of these studies and the slowest job: {files} files, {seconds} s")
+    print("\nmedian\tthe 36 runs\tits limits\tlater\tits limits")
+    for name, what in MEASURES[:4]:
+        print("\t".join([name, *(show_time(t) for ts in ([what(x) for x in nine], [what(x) for x in good]) for t in (quantile(ts, 0.5), shards.limits(ts, 0.5)))]))
+    a, b = machines_of(nine), machines_of(good)
+    print(f"seconds for the sources, all study jobs\t{statistics.median(a):.0f}\t{a[0]} to {a[-1]}\t{statistics.median(b):.0f}\t{b[0]} to {b[-1]}")
+    with patch.multiple(share, RECORDED=RECORDED, NEXT=NEXT, NEWEST="CA33"):
+        r = share.replay(new)
+        print("\nThe dealing as now, by the times of the 36 runs, on the later runs' machines only\nfiles\tjobs\tlongest job, half of the runs\tnine tenths\truns with a job at or over 1,600 s\tat the limit")
+        luck = share.luck_of(late, new)
+        for more in (0, 20, 37):
+            groups = r.grown(more)
+            for k in (9, 11):
+                c = clocks(split.deal(groups, k), r.seconds, k)
+                print(f"{sum(r.files[g] for g in groups):,.0f}\t{k}\t{luck.longest(c, 0.5):,}\t{luck.longest(c, 0.9):,}\t{1 - luck.in_time(c, SLOW):.1%}\t{1 - luck.in_time(c, LIMIT):.1%}")
+    return 0
+
+
 def show_minutes() -> int:
     seen, _, nine = cohorts()
     mine = [x for x in seen if x.run.studies == STUDIES]
@@ -367,6 +406,11 @@ def read(place: Path, logs: Path) -> int:
     return 0
 
 
+def late(place: Path) -> int:
+    with patch.object(shards, "RECORDED", LATER):
+        return shards.read(place) or 0
+
+
 def heard(samples: Path, log: Path) -> int:
     last = re.findall(r"(studies\d+): \d+ sources; groups (.*): \d+ files", log.read_text(encoding="utf-8"))
     need([p for p, _ in last] == [f"studies{i + 1}" for i in range(STUDIES)], "the check didn't finish all parts")
@@ -382,15 +426,18 @@ def heard(samples: Path, log: Path) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
-    commands: Mapping[str, Callable[[], int]] = {"rules": rules, "runs": show_runs, "times": show_times, "why": show_why, "roots": show_roots, "room": show_room, "minutes": show_minutes, "memory": show_memory}
+    commands: Mapping[str, Callable[[], int]] = {"rules": rules, "runs": show_runs, "times": show_times, "why": show_why, "roots": show_roots, "room": show_room, "later": show_later, "minutes": show_minutes, "memory": show_memory}
     for c in commands:
         sub.add_parser(c)
     for name in ("read", "heard"):
         p = sub.add_parser(name)
         p.add_argument("one", type=Path)
         p.add_argument("two", type=Path)
+    sub.add_parser("late").add_argument("one", type=Path)
     args = ap.parse_args()
     try:
+        if args.command == "late":
+            return late(args.one)
         return (read if args.command == "read" else heard)(args.one, args.two) if args.command in ("read", "heard") else commands[args.command]()
     except NoVerdict as e:
         print(f"no verdict: {e}", file=sys.stderr)

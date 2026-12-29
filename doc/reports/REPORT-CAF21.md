@@ -4,22 +4,22 @@
 
 ## 1. Results
 
-The Agda study runs in nine CI jobs since [PR 1380](https://github.com/trbarbour/cleap/pull/1380), which landed on 29 December at 01:09 UTC. 36 runs with nine jobs are complete, on 2,804 to 2,963 files. None was cancelled, stopped at the limit or started again.
+The Agda study runs in nine CI jobs since [PR 1380](https://github.com/trbarbour/cleap/pull/1380), which landed on 29 December at 01:09 UTC. 36 runs with nine jobs, on 2,804 to 2,963 files, are the sample of this report. Just before it was sent, 15 more had ended, on 2,970 to 3,032 files. They are in section 8, and in the table below. No run was cancelled, stopped at the limit or started again.
 
 1. **Keep nine. Neither trigger is reached.**
 
-   | | Now | Trigger | Gap |
-   | --- | ---: | ---: | ---: |
-   | Study files | 2,963 | 3,250 | 287 |
-   | Longest study job, seconds | 1,380 | 1,600 | 220 |
+   | | Trigger | In the 36 runs | Gap | With the 15 later runs | Gap |
+   | --- | ---: | ---: | ---: | ---: | ---: |
+   | Study files | 3,250 | 2,963 | 287 | 3,032 | 218 |
+   | Longest study job, seconds | 1,600 | 1,380 | 220 | **1,546** | **54** |
 
-   So no other distribution is proposed here.
+   So no other distribution is proposed here. But the time may reach its trigger before the files do, perhaps in this round. Eleven jobs are the replayed candidate then (section 8).
 2. **CAF20's replay held, a little too good at first.** It said 1,169 seconds for the median longest job at 2,804 files, and 1,250 at 2,959. The runs near those sizes had 1,203 and 1,278.
 3. **Machines now matter more than the dealing.** With all machines alike, the longest job of the slowest run would have been 1,168 seconds instead of 1,383. With the work shared evenly it would still have been 1,343.
-4. **`agda-roots` is now as much the limit as the study jobs.** One of its two shares decided when 19 of the 36 runs ended. Its slowest took 1,475 seconds, more than any study job. More study jobs don't help it.
+4. **`agda-roots` is now as much the limit as the study jobs.** One of its two shares decided when 19 of the 36 runs ended. Its slowest took 1,475 seconds, more than any study job of these runs. More study jobs don't help it.
 5. **Nine jobs fit in memory.** All 342 directories are now measured, on a machine like GitHub's. A job needs at most 12.4 of 16 GB, even if its four largest directories meet. GitHub's own machines still report nothing.
 
-**The next look** stays at 3,250 files or a job of 1,600 seconds. I suggest that the second trigger counts the shares of `agda-roots` too. The gap there is 125 seconds.
+**The next look** stays at 3,250 files or a job of 1,600 seconds. I suggest that the second trigger counts the shares of `agda-roots` too. The most there is 1,475 seconds.
 
 ## 2. The times
 
@@ -127,15 +127,42 @@ This is the replay of CAF20 with the new times, for orientation. New directories
 - **They may be reached in two rounds.** The last round added 159 files. Another like it ends near 3,120, the one after near 3,280.
 - **The new directories cost more.** CAF20 reckoned with 94 seconds for each. So its replay for 3,246 files, 1,384 and 1,484 seconds, was too good, and the row for 3,257 above replaces it.
 
-## 8. How it was measured
+## 8. The evening after
 
-CAF17's `collect.sh` fetched the CI runs from 00:20 UTC on 29 December, where CAF20's records end, to 18:45. [`lines.sh`](../../agda/caf21/lines.sh) fetched the lines about directories from the logs. [`observe.py`](../../agda/caf21/observe.py) uses the landed functions of CAF14 and CAF16 to CAF20. In all runs the files of the study jobs add up to those of the tested tree. All requests only read. No workflow was changed, started or run again.
+15 runs with nine jobs were made between 18:59 and 20:58 UTC, the first of the round of PR 1439. Seconds, medians with 95% limits:
+
+| | The 36 runs | The 15 later ones |
+| --- | ---: | ---: |
+| Study files | 2,851 | 2,973 |
+| Longest study job | 1,228 (1,196 to 1,295) | 1,343 (1,297 to 1,368) |
+| The same on equal machines | 974 (944 to 998) | 1,030 (1,011 to 1,050) |
+| Longer share of the roots | 1,220 (1,086 to 1,301) | 1,163 (1,087 to 1,338) |
+
+- **The slowest job took 1,546 seconds.** It was `studies4`, on a machine that needed 299 seconds for the sources, the slowest of these runs, where 222 is the median. The landing of six changes at 21:18 UTC had 1,492, also in `studies4`, with 276 for the sources.
+- **The machines were no slower as a whole.** The study is larger, and the longest job of each run was on one of the slower machines.
+- **The replay of section 7 is somewhat too good.** With these runs' machines it says 1,294 seconds for the median at 2,963 files, and 1,399 for nine tenths. The runs had 1,343, and two of 15 took over 1,450.
+
+The same replay, on these machines only:
+
+| Files | Jobs | Longest study job, median | Nine tenths | Runs with a job of 1,600 or more |
+| ---: | ---: | ---: | ---: | ---: |
+| 3,122 | 9 | 1,386 | 1,483 | 1.3% |
+| | 11 | 1,227 | 1,307 | 0.0% |
+| 3,257 | 9 | 1,494 | 1,598 | 9.5% |
+| | 11 | 1,302 | 1,393 | 0.4% |
+
+**If a study job passes 1,600 seconds, eleven jobs are the candidate to look at first.** Ten would share the rounds of 20 directories badly (CAF20). Eleven fit in memory by the bound of section 6. They cost two more machines for each Agda run and don't help `agda-roots`. Nothing is changed or asked for now.
+
+## 9. How it was measured
+
+CAF17's `collect.sh` fetched the CI runs from 00:20 UTC on 29 December, where CAF20's records end, to 18:45. The runs of section 8 are those from 18:45 to 21:27. [`lines.sh`](../../agda/caf21/lines.sh) fetched the lines about directories from the logs. [`observe.py`](../../agda/caf21/observe.py) uses the landed functions of CAF14 and CAF16 to CAF20. In all runs the files of the study jobs add up to those of the tested tree. All requests only read. No workflow was changed, started or run again.
 
 ```
 agda/caf17/collect.sh 2026-12-29T00:20:00Z 2026-12-29T18:45:00Z /tmp/caf21
 agda/caf21/lines.sh /tmp/caf21 /tmp/caf21-lines 9
 jq -r .head_sha /tmp/caf21/runs.jsonl | sort -u | xargs git fetch origin main
 python3 agda/caf21/observe.py read /tmp/caf21 /tmp/caf21-lines
+python3 agda/caf21/observe.py late /tmp/caf21-late   # made by collect.sh from 18:45 to 21:27
 python3 agda/caf21/watch.py /tmp/memory &            # at the base; ends when /tmp/memory.stop exists
 agda/scripts/check.sh studies{1..9} > /tmp/check
 python3 agda/caf21/observe.py heard /tmp/memory /tmp/check
@@ -153,5 +180,6 @@ The local check took about two hours. A time limit of my own stopped it in `stud
 | `roots`: section 5 | [`roots.txt`](../../agda/caf21/recorded/roots.txt) |
 | `memory`: section 6 | [`memory.txt`](../../agda/caf21/recorded/memory.txt) |
 | `room`: section 7 | [`room.txt`](../../agda/caf21/recorded/room.txt) |
+| `later`: section 8 | [`later.txt`](../../agda/caf21/recorded/later.txt) |
 
 Sixteen faults put into copies of the script are all noticed ([`mutants.txt`](../../agda/caf21/recorded/mutants.txt)).
