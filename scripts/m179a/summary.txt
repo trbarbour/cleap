@@ -1,0 +1,204 @@
+## Steps M170's and M174's requests
+
+877 requests, all with the text of step M179's record
+
+## Step M143A's requests
+
+941 requests, all with the texts of step M179's record; 49 changed; heartbeats -4.1%
+
+## Step M179's requests, medians of 3
+
+182 requests, all with the texts of step M179's record
+
+set | requests | answered: before | now | s: before | now | before again | kilo-heartbeats: before | now
+m178 | 71 | 44 | 69 | 85.3 | 9.5 | 83.4 | 702175 | 62022
+tests | 6 | 6 | 6 | 10.4 | 0.6 | 10.4 | 100753 | 3847
+other | 8 | 0 | 5 | 2.4 | 1.0 | 2.4 | 18899 | 7433
+existing | 27 | 26 | 27 | 9.3 | 1.9 | 9.5 | 78742 | 11766
+held | 70 | 41 | 67 | 40.5 | 16.1 | 41.5 | 338252 | 117506
+all | 182 | 117 | 174 | 148.0 | 29.2 | 147.2 | 1238821 | 202574
+more than 100 ms slower: held jam(4) 8 440 ms
+
+each request: before, now; ms before, now, before again; kilo-heartbeats before, now
+  m178 ride(14, 3) 3: yes, yes; 155, 54, 157; 1391, 389
+  m178 ride(14, 3) 4: no, no; 334, 71, 344; 2942, 396
+  m178 ride(21, 3) 3: yes, yes; 199, 55, 165; 1408, 389
+  m178 ride(21, 3) 4: no, no; 340, 70, 325; 2938, 393
+  m178 ride(22, 3) 22: no, no; 306, 71, 290; 2545, 392
+  m178 ride(12, 2) 12: no, no; 292, 69, 298; 2578, 392
+  m178 ride(8, 2) 4: yes, yes; 198, 54, 202; 1712, 391
+  m178 ride(8, 2) 5: no, no; 309, 69, 314; 2706, 393
+  m178 ride(0, 0) 0: yes, yes; 204, 53, 202; 1707, 385
+  m178 ride(0, 0) 1: no, no; 311, 69, 309; 2644, 388
+  m178 rideLoose(14, 3) 3: yes, yes; 164, 53, 159; 1264, 366
+  m178 rideLoose(14, 3) 4: no, no; 333, 68, 330; 2826, 370
+  m178 rideLoose(22, 3) 12: yes, yes; 188, 52, 193; 1537, 368
+  m178 rideLoose(22, 3) 13: no, no; 287, 67, 286; 2415, 370
+  m178 rideLoose(12, 2) 6: yes, yes; 191, 52, 191; 1512, 368
+  m178 rideLoose(12, 2) 7: no, no; 286, 69, 294; 2449, 370
+  m178 rideLoose(1000000000, 0) 500000000: open, yes; 490, 52, 485; 7023, 368
+  m178 rideLoose(1000000000, 0) 500000001: open, no; 484, 70, 480; 7022, 369
+  m178 tariff(5, 25) 5: yes, yes; 205, 53, 208; 1659, 361
+  m178 tariff(5, 25) 6: no, no; 343, 64, 332; 2979, 364
+  m178 tariff(9, 47) 9: yes, yes; 170, 49, 166; 1410, 360
+  m178 tariff(9, 47) 10: no, no; 329, 63, 324; 2934, 364
+  m178 tariff(9, 46) 9: no, no; 292, 64, 299; 2522, 363
+  m178 tariff(8, 40) 8: yes, yes; 198, 51, 202; 1698, 361
+  m178 tariff(8, 40) 9: no, no; 341, 63, 331; 3019, 364
+  m178 tariff(6, 29) 6: no, no; 293, 63, 278; 2401, 363
+  m178 pack3(16) 2: yes, yes; 175, 61, 185; 1520, 470
+  m178 pack3(16) 3: no, no; 628, 92, 641; 6157, 474
+  m178 pack3(45) 3: yes, yes; 238, 59, 235; 2062, 471
+  m178 pack3(45) 4: no, no; 723, 95, 751; 7221, 474
+  m178 pack3(35) 2: yes, yes; 289, 67, 281; 2448, 472
+  m178 pack3(35) 3: no, no; 635, 94, 643; 6305, 474
+  m178 pack3(21) 21: no, no; 636, 93, 623; 6217, 473
+  m178 pack3(13) 13: no, no; 537, 94, 531; 4900, 473
+  m178 pack3(8) 8: no, no; 522, 93, 516; 4861, 473
+  m178 pairUp(6, 6) 6: open, yes; 546, 121, 535; 4584, 900
+  m178 pairUp(6, 6) 7: open, no; 528, 175, 545; 4587, 906
+  m178 pairUp(7, 9) 8: open, yes; 538, 124, 534; 4591, 906
+  m178 pairUp(7, 9) 9: open, no; 556, 176, 560; 4593, 909
+  m178 pairUp(7, 8) 7: open, no; 549, 182, 553; 4587, 909
+  m178 pairUp(2, 3) 2: open, yes; 510, 116, 520; 4575, 903
+  m178 pairUp(2, 3) 3: open, no; 530, 167, 524; 4579, 908
+  m178 pairUp(9, 12) 10: open, yes; 549, 120, 530; 4596, 906
+  m178 pairUp(9, 12) 11: open, no; 535, 171, 540; 4598, 910
+  m178 pairUp(9, 11) 9: open, no; 535, 171, 527; 4592, 909
+  m178 eight(6) 6: open, yes; 943, 243, 988; 7968, 1996
+  m178 eight(6) 7: open, yes; 944, 243, 959; 7972, 1998
+  m178 eight(12) 12: open, yes; 962, 244, 954; 7982, 1997
+  m178 eight(12) 13: open, no; 960, 396, 952; 7986, 2005
+  m178 eight(15) 15: open, yes; 948, 242, 958; 7990, 1999
+  m178 eight(15) 16: open, no; 978, 404, 1029; 7993, 2005
+  m178 eight(16) 16: open, no; 966, 402, 968; 7992, 2003
+  m178 wall(4, 1) 4: yes, yes; 2999, 78, 3029; 26893, 539
+  m178 wall(4, 1) 5: open, no; 5768, 94, 5875; 51932, 542
+  m178 wall(5, 1) 5: open, no; 6266, 98, 6214; 51799, 541
+  m178 wall(5, 0) 5: yes, yes; 296, 76, 295; 2464, 538
+  m178 wall(5, 0) 6: open, yes; 601, 75, 608; 5252, 539
+  m178 wall(0, 1) 0: yes, yes; 2985, 73, 2964; 26884, 538
+  m178 wall(0, 1) 1: yes, yes; 2994, 74, 3002; 26880, 539
+  m178 wall(30, 900) 30: open, no; 6356, 99, 6093; 54218, 541
+  m178 walls(5, 0) 5: yes, yes; 337, 82, 328; 2649, 586
+  m178 walls(5, 0) 6: yes, yes; 417, 81, 437; 3541, 587
+  m178 walls(5, 1) 5: open, no; 15872, 109, 13498; 109126, 589
+  m178 walls(12, 1000) 12: open, no; 14372, 106, 14863; 111714, 589
+  m178 plain(5, 8) 7: yes, yes; 80, 81, 79; 538, 539
+  m178 plain(5, 8) 8: no, no; 70, 69, 72; 342, 342
+  m178 plain(8, 13) 8: no, no; 69, 79, 69; 342, 342
+  m178 plain(0, 0) 0: yes, yes; 80, 81, 83; 527, 527
+  m178 plain(0, 0) 1: no, no; 62, 65, 70; 336, 336
+  m178 nine(5) 5: open, open; 1032, 1030, 1022; 8018, 8092
+  m178 nine(7) 7: open, open; 983, 1005, 1025; 8023, 8096
+  tests stops(4) 4: yes, yes; 800, 75, 824; 7714, 545
+  tests stops(4) 5: yes, yes; 885, 75, 801; 7699, 546
+  tests stops(6) 6: no, no; 1578, 105, 1591; 15145, 547
+  tests halts(5) 5: yes, yes; 1441, 98, 1366; 13705, 734
+  tests halts(5) 6: no, no; 2868, 138, 2924; 28661, 738
+  tests halts(6) 6: no, no; 2816, 146, 2919; 27829, 737
+  other chosen(2, 2) 2: open, yes; 355, 74, 350; 2805, 490
+  other chosen(2, 2) 3: open, yes; 346, 73, 351; 2809, 491
+  other chosen(3, 2) 3: open, no; 352, 87, 354; 2811, 497
+  other chosen(0, 5) 0: open, yes; 348, 74, 347; 2804, 494
+  other chosen(0, 5) 1: open, yes; 382, 81, 382; 2808, 495
+  other capped(2, 2) 2: open, open; 202, 205, 215; 1619, 1654
+  other capped(3, 2) 3: open, open; 221, 229, 212; 1625, 1660
+  other capped(0, 5) 0: open, open; 218, 219, 218; 1618, 1652
+  existing M7MaxTests.lean:56:maxF.any 0: yes, yes; 261, 68, 247; 1938, 460
+  existing M7MaxTests.lean:56:maxF.any 1: yes, yes; 254, 64, 253; 1940, 461
+  existing M8Tests.lean:40:sides.any 3: no, no; 985, 75, 1004; 9921, 421
+  existing M8Tests.lean:41:sides.any 2: yes, yes; 205, 58, 202; 1575, 418
+  existing M8Tests.lean:41:sides.any 3: yes, yes; 206, 57, 205; 1575, 418
+  existing M8Tests.lean:44:unreadSide.any 3: no, no; 327, 359, 332; 2565, 2814
+  existing M8Tests.lean:45:sidesBare.any 3: open, no; 647, 76, 644; 6230, 421
+  existing M8Tests.lean:251:readTwice.any 4: no, no; 281, 69, 286; 2148, 396
+  existing either0 0: yes, yes; 198, 49, 199; 1560, 349
+  existing either0 1: no, no; 638, 69, 612; 5857, 353
+  existing either1 1: no, no; 410, 70, 384; 3341, 352
+  existing either2 2: no, no; 402, 70, 522; 3343, 353
+  existing either7 7: no, no; 425, 71, 559; 3417, 353
+  existing either10 1: yes, yes; 227, 51, 238; 1749, 351
+  existing either10 2: no, no; 734, 76, 671; 6281, 355
+  existing either24 0: yes, yes; 228, 51, 235; 1757, 351
+  existing either24 1: no, no; 664, 72, 673; 6498, 356
+  existing split0 0: yes, yes; 160, 47, 158; 982, 275
+  existing split0 1: no, no; 321, 53, 343; 2685, 279
+  existing split4 4: no, no; 186, 56, 181; 1309, 279
+  existing split7 1: yes, yes; 161, 42, 162; 1165, 278
+  existing split7 2: no, no; 305, 53, 293; 2346, 280
+  existing split10 2: yes, yes; 138, 42, 141; 1010, 277
+  existing split10 3: no, no; 288, 58, 290; 2320, 280
+  existing split13 13: no, no; 190, 54, 188; 1333, 279
+  existing split35 7: yes, yes; 149, 41, 146; 1074, 277
+  existing split35 8: no, no; 341, 54, 338; 2823, 280
+  held fares(10) 7: open, no; 355, 77, 358; 2678, 381
+  held fares(10) 8: open, no; 364, 76, 342; 2594, 381
+  held fares(10) 9: yes, yes; 173, 53, 181; 1261, 379
+  held fares(10) 11: yes, yes; 177, 53, 174; 1263, 379
+  held fares(10) 12: open, no; 337, 73, 376; 2599, 381
+  held fares(10) 13: yes, yes; 174, 56, 171; 1268, 379
+  held fares(40) 28: open, no; 346, 75, 347; 2671, 381
+  held fares(40) 29: yes, yes; 182, 54, 183; 1338, 379
+  held fares(40) 31: yes, yes; 181, 55, 178; 1338, 379
+  held fares(40) 33: yes, yes; 184, 56, 190; 1338, 379
+  held fares(40) 34: open, no; 347, 76, 356; 2671, 381
+  held fares(0) 0: no, no; 270, 74, 273; 2062, 380
+  held fares(0) 1: yes, yes; 183, 56, 180; 1235, 379
+  held fares(3000000000) 2000000001: open, yes; 559, 58, 539; 7092, 380
+  held fares(3000000000) 1999999999: open, no; 530, 79, 523; 7092, 382
+  held fares(3000000000) 2400000001: open, yes; 535, 56, 531; 7092, 379
+  held fares(3000000000) 2399999997: open, yes; 574, 55, 536; 7092, 379
+  held parcels(24) 12: open, yes; 374, 88, 387; 3026, 597
+  held parcels(24) 8: open, yes; 399, 87, 396; 3016, 597
+  held parcels(24) 4: open, yes; 370, 88, 379; 3006, 597
+  held parcels(24) 6: open, yes; 380, 85, 378; 3011, 599
+  held parcels(24) 0: open, yes; 372, 85, 378; 2997, 597
+  held parcels(24) 5: open, no; 386, 112, 374; 3009, 601
+  held parcels(24) 10: open, no; 373, 113, 377; 3021, 601
+  held parcels(7) 3: open, no; 378, 107, 371; 3004, 599
+  held parcels(7) 4: open, no; 374, 106, 392; 3007, 599
+  held parcels(10) 3: open, yes; 379, 86, 375; 3004, 597
+  held parcels(10) 2: open, no; 396, 114, 400; 3002, 601
+  held shift(8) 5: yes, yes; 197, 47, 194; 1298, 321
+  held shift(8) 16: yes, yes; 172, 48, 172; 1205, 320
+  held shift(8) 20: yes, yes; 173, 49, 174; 1219, 321
+  held shift(8) 17: no, no; 297, 62, 299; 2296, 323
+  held shift(8) 22: no, no; 317, 64, 317; 2442, 323
+  held shift(8) 6: no, no; 311, 62, 301; 2367, 323
+  held shift(2) 4: yes, yes; 178, 49, 174; 1174, 321
+  held shift(2) 0: no, no; 280, 63, 282; 2085, 323
+  held shift(3) 0: yes, yes; 198, 49, 201; 1346, 321
+  held shift(3) 6: yes, yes; 175, 48, 172; 1179, 321
+  held shift(3) 1: no, no; 298, 62, 292; 2241, 323
+  held six(0) 4: yes, yes; 321, 171, 321; 2586, 1348
+  held six(0) 7: open, yes; 1293, 176, 1372; 10453, 1350
+  held six(0) 10: yes, yes; 754, 184, 765; 5958, 1351
+  held six(0) 13: open, yes; 1409, 246, 1360; 10469, 1353
+  held six(0) 16: yes, yes; 1068, 182, 1062; 8178, 1354
+  held six(0) 8: open, no; 1318, 286, 1321; 10603, 1358
+  held six(0) 14: open, no; 1280, 277, 1323; 10596, 1358
+  held six(6) 11: yes, yes; 779, 174, 802; 6315, 1352
+  held six(6) 16: yes, yes; 931, 195, 931; 7513, 1354
+  held six(6) 10: open, no; 1296, 282, 1344; 10960, 1358
+  held six(12) 16: no, no; 1209, 274, 1223; 9938, 1358
+  held gate(5) 2: open, yes; 336, 52, 325; 2293, 336
+  held gate(5) 10: yes, yes; 246, 55, 218; 1484, 337
+  held gate(5) 18: yes, yes; 220, 53, 222; 1506, 337
+  held gate(5) 3: no, no; 322, 66, 319; 2338, 338
+  held gate(5) 8: no, no; 349, 67, 350; 2465, 338
+  held gate(6) 2: no, no; 344, 65, 358; 2576, 338
+  held gate(6) 12: yes, yes; 216, 53, 214; 1489, 337
+  held gate(6) 20: no, no; 374, 74, 338; 2461, 338
+  held gate(0) 2: yes, yes; 216, 49, 217; 1498, 336
+  held gate(0) 1: no, no; 299, 70, 298; 2290, 338
+  held jam(4) 4: yes, yes; 245, 80, 250; 1872, 601
+  held jam(4) 7: yes, yes; 249, 79, 268; 1880, 603
+  held jam(4) 8: open, open; 2574, 3014, 2981; 24860, 26778
+  held jam(4) 3: no, no; 2063, 115, 2242; 19560, 607
+  held jam(8) 7: no, no; 1814, 105, 1957; 18349, 607
+  held ninth(0) 22: yes, yes; 1520, 1611, 1584; 11452, 11519
+  held ninth(0) 4: yes, yes; 330, 339, 333; 2626, 2693
+  held ninth(0) 8: open, open; 1657, 1647, 1668; 13928, 13995
+  held ninth(6) 22: yes, yes; 1295, 1298, 1299; 10468, 10536
+  held ninth(6) 10: open, open; 1940, 1989, 1997; 14649, 14717
