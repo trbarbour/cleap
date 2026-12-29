@@ -1,0 +1,12 @@
+# Step CA33M. ../gate.py explains the kinds.
+driver	ca33m/Main.agda	--cubical-compatible	CA33M.Program as a program; what ca33m/run.py compares, counts and times
+library	ca33m/ca33m.agda-lib	name: cleap-agda-ca33m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA33M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA33M/Lengths.agda	--safe --cubical-compatible
+core-root	clients/CA33M/Planning.agda	--safe --cubical-compatible
+support-root	clients/CA33M/Program.agda	--safe --cubical-compatible	reads a number, a target, a longest page, a budget and a text, and prints the plan and what the desk says; what ca33m/run.py compares, counts and times when compiled
+core-root	clients/CA33M/Reach.agda	--safe --cubical-compatible
+core-root	clients/CA33M/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA33M/OneFurther.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33M/OneLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33M/ShortOneLast.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
