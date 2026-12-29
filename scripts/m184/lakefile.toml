@@ -1,0 +1,15 @@
+# Step M184: how much a table excludes, said on request, outside the build. PROTOCOL.md says what is asked.
+name = "M184Said"
+defaultTargets = ["Said"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Said"
