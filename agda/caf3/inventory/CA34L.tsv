@@ -1,0 +1,11 @@
+# Step CA34L. ../gate.py explains the kinds.
+driver	ca34l/Main.agda	--cubical-compatible	CA34L.Program as a program; what ca34l/run.py compares, counts and times
+library	ca34l/ca34l.agda-lib	name: cleap-agda-ca34l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34L/Kept.agda	--safe --cubical-compatible
+core-root	clients/CA34L/Normal.agda	--safe --cubical-compatible
+core-root	clients/CA34L/Tidy.agda	--safe --cubical-compatible
+support-root	clients/CA34L/Program.agda	--safe --cubical-compatible	Text in and out, and the wrong form; safe and compatible, as the library asks
+refused	test/refused/CA34L/AllZeros.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34L/OldForm.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34L/TwoNames.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
