@@ -1,0 +1,104 @@
+compared, each history, for normal ways and for the ways as asked: what is told; after each command the charge, each session's family, entry and places, each wish, and each
+version with how many have it, its places, and how many wish. For normal ways also how many places the walk of each command passes.
+clears whose way is another one in normal form: 6202
+commands in them: 204960
+histories: 8540
+histories in which normal ways charge less after some command: 35
+normal form, a clear: given back, by one: 1922
+normal form, a clear: given back, by several: 259
+normal form, a clear: nothing would be given back: 2923
+normal form, a clear: somebody keeps the version: 4377
+normal form, a release: given back, by one: 192
+normal form, a release: given back, by several: 11
+normal form, a release: nobody has the version: 1927
+normal form, a release: nothing would be given back: 263
+normal form, a release: somebody keeps the version: 1879
+places in all states, normal form: 94613
+places in all states, ways as asked: 94729
+places passed by the walks: 7792
+places that all give up and CA33S keeps, at that time: 79
+requests: 2135
+states in which all with a version wish and nothing can go: 4965
+ways as asked (CA33S), a clear: given back, by one: 1922
+ways as asked (CA33S), a clear: given back, by several: 232
+ways as asked (CA33S), a clear: nothing would be given back: 2668
+ways as asked (CA33S), a clear: somebody keeps the version: 4355
+ways as asked (CA33S), a clear: the parts lie apart: 258
+ways as asked (CA33S), a clear: the ways differ, though they have common places: 46
+ways as asked (CA33S), a release: given back, by one: 197
+ways as asked (CA33S), a release: given back, by several: 13
+ways as asked (CA33S), a release: nobody has the version: 1927
+ways as asked (CA33S), a release: nothing would be given back: 240
+ways as asked (CA33S), a release: somebody keeps the version: 1869
+ways as asked (CA33S), a release: the parts lie apart: 23
+ways as asked (CA33S), a release: the ways differ, though they have common places: 3
+wishes that end by a lookup: 1939
+wishes that end by a release: 1051
+wishes that end since the version was replaced: 248
+histories in which normal ways charge more after some command: 7
+noticed: with 0 written at every key, the sessions are others in 408 histories
+refused: 16 malformed requests
+16 paths over the last four keys. What one history enters. Walk: how often a node is met by the walk that writes a way in normal form. Names: how often a node, or an end, is met by a
+search or a change under one name or version in a map. Common: how often one is met when the common part is made. Then the most places that are charged, those at the end, and
+the mean over all commands.
+history | way | walk | names | common | most charged | charged at the end | charged on average
+8 keys, 2 sessions: all ask for the last place under two names, then a lookup; 1,024 rounds | normal form | 16384 | 172083 | 5120 | 8 | 8 | 7.7
+8 keys, 2 sessions: all ask for the last place under two names, then a lookup; 1,024 rounds | ways as asked (CA33S) | 0 | 27657 | 10235 | 8 | 8 | 8.0
+8 keys, 2 sessions: 2,048 clears of the last place while a sibling keeps the index | normal form | 0 | 18442 | 0 | 8 | 8 | 8.0
+8 keys, 2 sessions: 2,048 clears of the last place while a sibling keeps the index | ways as asked (CA33S) | 0 | 18442 | 0 | 8 | 8 | 8.0
+8 keys, 2 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | normal form | 10250 | 27683 | 10245 | 8 | 8 | 8.0
+8 keys, 2 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ways as asked (CA33S) | 0 | 24608 | 10245 | 8 | 8 | 8.0
+8 keys, 2 sessions: many families, each gets its index, clears the last place and goes | normal form | 16 | 91 | 8 | 8 | 0 | 3.8
+8 keys, 2 sessions: many families, each gets its index, clears the last place and goes | ways as asked (CA33S) | 0 | 88 | 8 | 8 | 0 | 3.8
+8 keys, 2 sessions: all but one ask for the last place, and that one makes 2,048 lookups | normal form | 0 | 10261 | 0 | 8 | 8 | 8.0
+8 keys, 2 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ways as asked (CA33S) | 0 | 10261 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | normal form | 16384 | 98911 | 4160 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | ways as asked (CA33S) | 0 | 47139 | 131105 | 8 | 8 | 8.0
+8 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | normal form | 0 | 46398 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | ways as asked (CA33S) | 0 | 46398 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | normal form | 11960 | 56388 | 133185 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ways as asked (CA33S) | 0 | 47678 | 133185 | 8 | 8 | 8.0
+8 keys, 32 sessions: many families, each gets its index, clears the last place and goes | normal form | 256 | 3957 | 302 | 8 | 0 | 3.8
+8 keys, 32 sessions: many families, each gets its index, clears the last place and goes | ways as asked (CA33S) | 0 | 3822 | 302 | 8 | 0 | 3.8
+8 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | normal form | 0 | 27405 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ways as asked (CA33S) | 0 | 27405 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | normal form | 16384 | 94727 | 4104 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | ways as asked (CA33S) | 0 | 70747 | 919809 | 8 | 8 | 8.0
+8 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | normal form | 0 | 70017 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | ways as asked (CA33S) | 0 | 70017 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | normal form | 13752 | 95675 | 1051137 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ways as asked (CA33S) | 0 | 79466 | 1051137 | 8 | 8 | 8.0
+8 keys, 256 sessions: many families, each gets its index, clears the last place and goes | normal form | 2048 | 50838 | 3860 | 8 | 0 | 3.8
+8 keys, 256 sessions: many families, each gets its index, clears the last place and goes | ways as asked (CA33S) | 0 | 49036 | 3860 | 8 | 0 | 3.8
+8 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | normal form | 0 | 48147 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ways as asked (CA33S) | 0 | 48147 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask for the last place under two names, then a lookup; 1 round | normal form | 32768 | 311391 | 8193 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask for the last place under two names, then a lookup; 1 round | ways as asked (CA33S) | 0 | 217150 | 8193 | 8 | 8 | 8.0
+8 keys, 4096 sessions: 2,048 clears of the last place while a sibling keeps the index | normal form | 0 | 129079 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: 2,048 clears of the last place while a sibling keeps the index | ways as asked (CA33S) | 0 | 129079 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | normal form | 36850 | 376967 | 16787457 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ways as asked (CA33S) | 0 | 311406 | 16787457 | 8 | 8 | 8.0
+8 keys, 4096 sessions: many families, each gets its index, clears the last place and goes | normal form | 32768 | 1237172 | 94236 | 8 | 0 | 3.8
+8 keys, 4096 sessions: many families, each gets its index, clears the last place and goes | ways as asked (CA33S) | 0 | 1192102 | 94236 | 8 | 0 | 3.8
+8 keys, 4096 sessions: all but one ask for the last place, and that one makes 2,048 lookups | normal form | 0 | 268315 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ways as asked (CA33S) | 0 | 268315 | 0 | 8 | 8 | 8.0
+48 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | normal form | 98304 | 98911 | 4160 | 48 | 48 | 47.9
+48 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | ways as asked (CA33S) | 0 | 47139 | 131105 | 48 | 48 | 48.0
+48 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | normal form | 0 | 46398 | 0 | 48 | 48 | 48.0
+48 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | ways as asked (CA33S) | 0 | 46398 | 0 | 48 | 48 | 48.0
+48 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | normal form | 92560 | 56388 | 133185 | 48 | 48 | 48.0
+48 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ways as asked (CA33S) | 0 | 47678 | 133185 | 48 | 48 | 48.0
+48 keys, 32 sessions: many families, each gets its index, clears the last place and goes | normal form | 1536 | 3957 | 302 | 48 | 0 | 23.8
+48 keys, 32 sessions: many families, each gets its index, clears the last place and goes | ways as asked (CA33S) | 0 | 3822 | 302 | 48 | 0 | 23.8
+48 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | normal form | 0 | 27405 | 0 | 48 | 48 | 48.0
+48 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ways as asked (CA33S) | 0 | 27405 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | normal form | 98304 | 94727 | 4104 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | ways as asked (CA33S) | 0 | 70747 | 919809 | 48 | 48 | 48.0
+48 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | normal form | 0 | 70017 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | ways as asked (CA33S) | 0 | 70017 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | normal form | 105552 | 95675 | 1051137 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ways as asked (CA33S) | 0 | 79466 | 1051137 | 48 | 48 | 48.0
+48 keys, 256 sessions: many families, each gets its index, clears the last place and goes | normal form | 12288 | 50838 | 3860 | 48 | 0 | 23.8
+48 keys, 256 sessions: many families, each gets its index, clears the last place and goes | ways as asked (CA33S) | 0 | 49036 | 3860 | 48 | 0 | 23.8
+48 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | normal form | 0 | 48147 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ways as asked (CA33S) | 0 | 48147 | 0 | 48 | 48 | 48.0
