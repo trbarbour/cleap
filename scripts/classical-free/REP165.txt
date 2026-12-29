@@ -1,0 +1,3 @@
+# Step REP165 (doc/TASK-LEAN-AFTER-1379.md): the ends that leave a tree open have no place.
+Cleap/Bridge/REP165Ends.lean
+Cleap/Tests/REP165Six.lean
