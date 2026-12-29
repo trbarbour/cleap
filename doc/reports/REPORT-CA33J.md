@@ -10,7 +10,7 @@
 
 **Another question needs another opening.** A session has the code of its question in its type, so using it for another one is a type error. After a pause the code is compared again, and a different one gets nothing: no unit is granted, and the ticket stays as the pause left it. A wrong code is refused also without any demand, and also if the caller only wants to close.
 
-**Memory stays level.** With demands made one by one, the most live data is 228 to 229 kB for 1,024, 4,096 and 16,384 demands. So nothing is kept for the demands. With 16,384 demands of one unit, the same demands listed first hold 697 kB, and a batch 2,177 to 2,689 kB.
+**Memory is far below a batch's, but it isn't level** (corrected on 29 December, see section 5). With 16,384 demands of one unit the most live data is 779 kB one by one and 769 kB listed first. A batch holds 2,168 to 2,469 kB. Each demand of a unit leaves about 30 bytes behind, because the sum of the units granted is only worked out when somebody looks. CA34J, which follows, has a step that works it out, and with that the live data doesn't grow.
 
 **It costs no time.** The work is the same count for count, and the times are the same within their ranges. A caller who sees that the answer is known can close early: after 128 demands instead of 16,384.
 
@@ -87,24 +87,26 @@ I also planted eight faults in copies of `Session` and `Exact`, such as the next
 | The same, closed when the reply is known | 2,317 | 128 | 128 | 16,641 |
 | 1,024 demands of 1, with a pause before each | 2,372,608 | 1,024 | 128 | 16,641 |
 
-**Time and memory.** Milliseconds for one request in a new process, starting included: median (least to most) of seven rounds after a warm-up, the order mixed. The live data is the most that a collection saw, in a run of its own with a nursery of 64 kB. A process without a request takes 3.3 (3.0 to 3.6) and holds 54 kB.
+**Time and memory.** Milliseconds for one request in a new process, starting included: median (least to most) of seven rounds after a warm-up, the order mixed. The live data is the most that a collection saw, in a run of its own where every collection is a complete one, after each 64 kB. A process without a request takes 3.3 (3.0 to 3.6) and holds 54 kB.
 
 | Way, demands of 1 | 1,024 | 4,096 | 16,384 | Live, kB: 1,024 | 4,096 | 16,384 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **One by one** | 7.2 (6.0 to 7.3) | 7.6 (6.1 to 8.3) | 9.8 (8.6 to 10.6) | **229** | **229** | **229** |
-| Listed, then one by one | 7.0 (6.7 to 8.5) | 8.1 (6.8 to 8.5) | 10.3 (10.0 to 11.0) | 280 | 387 | 697 |
-| Listed, pieces of 16 | 7.1 (6.9 to 7.4) | 7.8 (6.8 to 8.1) | 10.7 (9.7 to 10.9) | 280 | 387 | 699 |
-| Batch, used as it comes | 6.6 (5.9 to 7.4) | 8.0 (7.5 to 8.5) | 12.2 (10.7 to 12.7) | 280 | 954 | 2,689 |
-| Batch, all replies kept | 7.1 (6.4 to 7.2) | 7.6 (7.4 to 8.3) | 12.5 (11.3 to 14.1) | 280 | 673 | 2,177 |
-| One by one, closed when known | 6.8 (6.2 to 8.0) | 6.9 (5.5 to 7.6) | 6.7 (6.0 to 7.5) | 229 | 229 | 229 |
+| **One by one** | 7.2 (6.0 to 7.3) | 7.6 (6.1 to 8.3) | 9.8 (8.6 to 10.6) | 514 | 514 | 779 |
+| Listed, then one by one | 7.0 (6.7 to 8.5) | 8.1 (6.8 to 8.5) | 10.3 (10.0 to 11.0) | 514 | 514 | 769 |
+| Listed, pieces of 16 | 7.1 (6.9 to 7.4) | 7.8 (6.8 to 8.1) | 10.7 (9.7 to 10.9) | 514 | 514 | 771 |
+| Batch, used as it comes | 6.6 (5.9 to 7.4) | 8.0 (7.5 to 8.5) | 12.2 (10.7 to 12.7) | 569 | 939 | 2,469 |
+| Batch, all replies kept | 7.1 (6.4 to 7.2) | 7.6 (7.4 to 8.3) | 12.5 (11.3 to 14.1) | 560 | 899 | 2,168 |
+| One by one, closed when known | 6.8 (6.2 to 8.0) | 6.9 (5.5 to 7.6) | 6.7 (6.0 to 7.5) | 514 | 514 | 514 |
 
-Demands of 0, and of one unit in every sixteenth, give the same picture: 228 kB one by one at each size, and up to 1,700 kB in a batch.
+514 kB is the reading of the request. Demands of 0, and of one unit in every sixteenth, stay at that one by one at each size. A batch then holds up to 1,930 kB.
+
+**Correction.** This report first said that the live data stays at 229 kB at every size, and that nothing is kept for the demands. That was wrong. The measurement was `+RTS -A64k`, where only a few collections in a run look at all data, and for the session none of them was near the end. With `-G1` every collection does. The live numbers above are from the same program, measured again that way. Those in `times.txt` are the old ones, and the times are not affected.
 
 **What this says:**
 
-- **The list was CA32J's remaining cost.** Its pieces let the replies go, but the listed demands were there from the start.
-- **No old ticket is held.** I had expected that the sum of all units, which is only added up when somebody looks, could keep the earlier tickets alive. The level live data shows that it doesn't here.
-- **The most live data is a sample.** It is what the collections happened to see, so differences of some 50 kB say little.
+- **The replies are the large part,** and only a batch keeps them. The listed demands themselves cost about as much as the sums that stay behind without a list.
+- **The sum of all units grows with each demand of a unit or more.** At 4,096 demands that still hides below the reading of the request. A demand of 0 adds nothing.
+- **A caller who stops when the reply is known** doesn't need more than the request.
 
 Four processors, and nothing else ran beside it. All cases are in `times.txt`, all rounds in `raw.csv`, and the counts in `recorded.txt`.
 
