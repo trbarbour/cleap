@@ -1,0 +1,8 @@
+# Step CA34K. ../gate.py explains the kinds.
+core-root	clients/CA34K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34K/Key.agda	--safe --cubical-compatible
+core-root	clients/CA34K/Once.agda	--safe --cubical-compatible
+core-root	clients/CA34K/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA34K/OtherMembers.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34K/PaysOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34K/ZeroPaid.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
