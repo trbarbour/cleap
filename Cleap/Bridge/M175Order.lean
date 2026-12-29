@@ -152,6 +152,19 @@ theorem takes_short (hl : lo ≤ hi) {p : Row → Bool} (hp : ∀ r, p r = true 
   refine congrArg _ (List.map_congr_left fun x hx => ?_)
   exact takesFrom_short hl (hp _ (List.mem_filter.mp hx).2) _ _
 
+/-- What is reserved with short sums is reserved with long ones, if all facts before it are short. -/
+theorem reserved_more (hl : lo ≤ hi) {fs : List (Src × Row)} {i d : Nat} (hs : ∀ x ∈ fs.take i, cutBits x.2 ≤ lo) (h : reserved lo allow m now fs (i, d) = true) : reserved hi allow m now fs (i, d) = true := by
+  unfold reserved at h ⊢
+  dsimp only at h ⊢
+  cases e : fs[i]? with
+  | none => rw [e] at h; cases h
+  | some x =>
+    rw [e] at h
+    have f := fits_iff.mp h
+    refine fits_iff.mpr ⟨f.least, f.most, Nat.le_trans f.short hl, f.tried, ?_⟩
+    rw [takesFrom_short hl f.short, show takes hi now (fs.take i) = takes lo now (fs.take i) from congrArg _ (List.map_congr_left fun x hx => takesFrom_short hl (hs x hx) _ _)]
+    exact f.placed
+
 /-- Every division of the list is one of a fact with `p`. -/
 def Of (p : Row → Bool) (fs : List (Src × Row)) (ds : List (Nat × Nat)) : Prop := ∀ q ∈ ds, ∀ x ∈ fs[q.1]?, p x.2 = true
 

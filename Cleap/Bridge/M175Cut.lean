@@ -162,7 +162,7 @@ structure Shelf {σ : Type} (n : Nat) (gs : List Con) (E : Engine σ) (I : σ �
   over : ∀ s p ps d, Over (E.facts s) (E.facts (E.add s p ps d))
   longer : ∀ s p ps d, I s → ∃ xs, E.lines (E.add s p ps d) = E.lines s ++ xs
   /-- **Where there is a place, a cut gets one**, or another fact implies it. -/
-  admit : ∀ s src r d, I s → 1 < d → say n gs (E.lines s) src = .ok r → 0 < free s → ∃ x ∈ E.facts (E.add s (.cut d) (cut src r d).1 fun _ => d), implied (divide d r) x.2 = true
+  gets : ∀ s src r d, I s → 1 < d → say n gs (E.lines s) src = .ok r → 0 < free s → ∃ x ∈ E.facts (E.add s (.cut d) (cut src r d).1 fun _ => d), implied (divide d r) x.2 = true
   /-- A cut that a fact implies takes no place. -/
   still : ∀ s src r d, I s → 1 < d → say n gs (E.lines s) src = .ok r → (∃ x ∈ E.facts s, implied (divide d r) x.2 = true) → free s ≤ free (E.add s (.cut d) (cut src r d).1 fun _ => d)
   busy : ∀ s, 0 < free s → E.idle s = false
@@ -203,7 +203,7 @@ theorem first_shelf (limit : Nat) (early : M63Joined.Early) :
     · rw [List.length_append, List.length_singleton]; omega
   over st _ ps d x hx := ⟨x, M97Facts.add_keeps limit ps d x hx, implied_self _⟩
   longer st _ ps d h := (M97Facts.add_facts h.1 limit ps d).2.1
-  admit st src r d h hd hs hf := by
+  gets st src r d h hd hs hf := by
     have hs : say n gs st.lines src = .ok r := hs
     obtain ⟨xs, s', e, _⟩ := cut_proposed hd hs (M97Facts.say_even h.1.even hs)
     show ∃ x ∈ (st.add n gs limit _ _).facts, _
@@ -335,7 +335,7 @@ theorem later_shelf {lim : M51Retire.Limits} (he : lim.evict = false) (early : M
     over := fun s p ps d => touched (fun x => Over (s.facts.map M51Retire.Fact.pair) (x.facts.map M51Retire.Fact.pair)) s p ps d (over s ps d) (names s ps ▸ over (s.touch ps) ps d)
     longer := fun s p ps d h => touched (fun x => ∃ xs, x.lines = s.lines ++ xs) s p ps d (longer s ps d h.1)
       (longer (s.touch ps) ps d (by rw [show seen (s.touch ps) = seen s from congrArg (M30Bound.State.mk s.lines · false) (names s ps)]; exact h.1))
-    admit := fun s src r d h hd hs hf => by
+    gets := fun s src r d h hd hs hf => by
       obtain ⟨xs, s', e, _⟩ := cut_proposed hd hs (M97Facts.say_even h.1.even hs)
       exact later_admit (lim := lim) e hf
     still := fun s src r d h hd hs i => by

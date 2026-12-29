@@ -28,4 +28,5 @@ for set in fresh needed old; do
     mv $set.tmp $set.$k.out
   done
 done
+python3 -B "$here/summary.py" pack . runs.tsv.xz
 python3 -B "$here/summary.py" fresh.in needed.in old.in > summary.txt

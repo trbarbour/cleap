@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Step M175: what `orders` and `reach` found.
 
-    summary.py SET.in...     # reads SET.1.out, SET.2.out and so on, the runs of `orders`, and SET.reach
+    summary.py pack DIR FILE     # every line of every run in DIR, and what `reach` said, as FILE
+    summary.py unpack FILE DIR   # the other way round
+    summary.py SET.in...         # reads SET.1.out, SET.2.out and so on, the runs of `orders`, and SET.reach
 
 For each set: a line of counts for each setting, every request that a setting loses, and every one that takes over 100 ms longer (medians of the runs). Then what step M175's condition says beside what the
 search replied. It stops if two runs have other replies, or a reserved division didn't bring the contradiction."""
+import lzma
 import sys
 from collections import Counter
 from pathlib import Path
@@ -54,8 +57,8 @@ def condition(file: Path, replies: dict[str, dict[str, Run]]) -> None:
         print(f"{s}\t{x}\t{reply}\t{k}")
 
 
-def summary(name: Path) -> None:
-    base = name.with_suffix("")
+def summary(file: Path) -> None:
+    base = file.with_suffix("")
     files = sorted(base.parent.glob(f"{base.name}.[0-9].out"))
     rows = medians([read(f) for f in files])
     print(f"\n== {base.name}: {len(files)} runs")
@@ -80,9 +83,31 @@ def summary(name: Path) -> None:
     condition(base.with_suffix(".reach"), dict(rows))
 
 
+def pack(folder: Path, file: Path) -> None:
+    with lzma.open(file, "wt", encoding="utf-8", preset=9 | lzma.PRESET_EXTREME) as out:
+        for run in sorted([*folder.glob("*.[0-9].out"), *folder.glob("*.reach")]):
+            out.writelines(f"{run.name}\t{line}\n" for line in run.read_text(encoding="utf-8").splitlines())
+
+
+def unpack(file: Path, folder: Path) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    runs: dict[str, list[str]] = {}
+    with lzma.open(file, "rt", encoding="utf-8") as lines:
+        for line in lines:
+            name, rest = line.split("\t", 1)
+            runs.setdefault(name, []).append(rest)
+    for name, rows in runs.items():
+        (folder / name).write_text("".join(rows), encoding="utf-8")
+
+
 def main() -> None:
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
+    match sys.argv[1:]:
+        case []:
+            sys.exit(__doc__)
+        case ["pack", folder, file]:
+            return pack(Path(folder), Path(file))
+        case ["unpack", file, folder]:
+            return unpack(Path(file), Path(folder))
     for file in sys.argv[1:]:
         summary(Path(file))
 

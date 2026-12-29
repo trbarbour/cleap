@@ -183,7 +183,7 @@ theorem divisors_admit {s : Src} {r : Row} (hw : ∀ x ∈ now, x.2.1.length = n
     | zero =>
       have : ∃ x ∈ E.facts (Kept.cut E n gs c w b (cut s r d)).held.st, implied (divide d r) x.2 = true := by
         rw [cut_held b s r d hs, ite_eq_left hb]
-        exact S.admit _ _ _ _ h hd hs (Nat.lt_of_le_of_lt (Nat.zero_le _) hf)
+        exact S.gets _ _ _ _ h hd hs (Nat.lt_of_le_of_lt (Nat.zero_le _) hf)
       obtain ⟨x, hx, i⟩ := this
       have h2 := divisors_after (c := c) (w := w) S (s := s) (r := r) allow todo (d + 1) _ h1.holds
       obtain ⟨x', hx', i'⟩ := h2.over x hx
