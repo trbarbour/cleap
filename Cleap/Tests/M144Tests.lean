@@ -154,6 +154,7 @@ def outcome (e : Term) (lim : M92Joint.Limits) (at_ : Stage) (what : Trouble) (u
   let x : MetaM String := do
     match ← under (reply a lim (watch := watch)) with
     | .done (.direct _) => return "direct"
+    | .done (.choice _) => return "an alternative's"
     | .done (.table w ..) => return s!"the table's reply, since {w.text}"
     | .both f s => return s!"both: {f.text} | {s.limit.text}, while {s.stage.text}, {if s.cuts.isSome then "with" else "without"} cuts"
   let said ← fresh (token? := token) fun c s => fun c' s' => do
@@ -276,7 +277,7 @@ Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 run_elab do
   let a ← asked (← `(odd.replyAny (Request.any odd.input) runO))
   -- Without `withShare`, which would give `Meta` the kernel's limit.
-  for lim in [NegFind.limits, idle] do logInfo (← fresh do return (← tight do after (fun _ => pure ()) a (← (direct (fun _ => pure ()) a lim).run)).text)
+  for lim in [NegFind.limits, idle] do logInfo (← fresh do return (← tight do after (fun _ => pure ()) a (← (.direct <$> direct (fun _ => pure ()) a lim).run)).text)
 
 /-! `#logic_neg_show` in the same place. Before step M143A this looked like a refusal by the kernel, which hasn't decided anything. -/
 
