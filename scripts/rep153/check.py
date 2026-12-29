@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Step REP153: a list of tails, checked without Lean and without the search.
 
-    python3 scripts/rep142/check.py            check the list in Cleap/Tests/REP153Best.lean, and print the numbers of the report
-    python3 scripts/rep142/check.py FILE...    check lists of the search instead
-    python3 scripts/rep142/check.py --tails    print the tails of the module for scripts/rep79/local.rs
+    python3 scripts/rep153/check.py            check the list in Cleap/Tests/REP153Best.lean, and print the numbers of the report
+    python3 scripts/rep153/check.py FILE...    check lists of the search instead
+    python3 scripts/rep153/check.py --tails    print the tails of the module for scripts/rep79/local.rs
 
 It makes all demands anew, by taking a field out of every tail that there is, and reads the module with the reader of step
 REP63 (scripts/rep63/tails.py).
