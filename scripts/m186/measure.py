@@ -187,7 +187,13 @@ def tables(out: Path) -> None:
         print(f"    joint checks: {len(joint)}, {dict(Counter(p['ended'][:40] for p in joint))}, at most {thousands(max((p['used'] for p in joint), default=0))}, and in the kernel {thousands(max((p['kernel'] for p in joint), default=0))} of {thousands(max((p['kernelAllowed'] for p in joint), default=0))}")
         print(f"    table: {len(tabled)}, left for it at least {thousands(min((p['allowed'] for p in tabled), default=0))}, {dict(Counter('a reply' if p['ended'] == 'a reply' else 'stopped' for p in tabled))}")
 
-    waste = [(k, n) for k in keys for n in LIMITS if any(p["ended"].startswith("the fast way used up") and p["piece"].startswith("way") for p in at[k, n, "equal"]["parts"]) and sum(p["used"] for p in at[k, n, "equal"]["parts"] if p["piece"].startswith("way")) < n * 250]
+    def left(k: str, n: int) -> bool:
+        """Whether an alternative was cut off by its equal part while the fast way had heartbeats left. What the copy with `remaining` allows the same alternative is what is left when it starts, after the reading and those before it."""
+        open_to = {p["piece"]: p["allowed"] for p in at[k, n, "remaining"]["parts"]}
+        cut = [p for p in at[k, n, "equal"]["parts"] if p["piece"].startswith("way") and p["ended"].startswith("the fast way used up")]
+        return any(open_to.get(p["piece"], 0) > p["used"] for p in cut)
+
+    waste = [(k, n) for k in keys for n in LIMITS if left(k, n)]
     print(f"\nan alternative cut off by its part while the fast way had heartbeats left: {len(waste)}: {waste}")
 
     times: dict[tuple[str, int, str], list[int]] = defaultdict(list)
