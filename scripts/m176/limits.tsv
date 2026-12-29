@@ -1,0 +1,24 @@
+bakery-120	121	today	8242386	accepted
+bakery-120	121	written	2580965	accepted
+bakery-120	121	sparse	2395364	accepted
+bakery-140	141	today	13328338	accepted
+bakery-140	141	written	3476721	accepted
+bakery-140	141	sparse	3269299	accepted
+bakery-160	161	today	15132069	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+bakery-160	161	written	4094403	accepted
+bakery-160	161	sparse	4693762	accepted
+bakery-180	181	today	13092191	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+bakery-180	181	written	5570222	accepted
+bakery-180	181	sparse	5203139	accepted
+bakery-220	221	today	12486837	(deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+bakery-220	221	written	7826745	accepted
+bakery-220	221	sparse	7514839	accepted
+bakery-260	261	today	13317474	(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+bakery-260	261	written	11521964	accepted
+bakery-260	261	sparse	10897324	accepted
+exams-11	181	today	19473292	accepted
+exams-11	181	written	11435367	accepted
+exams-11	181	sparse	12953763	accepted
+exams-12	221	today	30370546	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+exams-12	221	written	19282992	accepted
+exams-12	221	sparse	19751879	accepted
