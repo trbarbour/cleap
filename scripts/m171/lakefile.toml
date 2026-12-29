@@ -1,0 +1,15 @@
+# Step M171: how an input has to change in a query that names sums, outside the build. PROTOCOL.md says what is asked.
+name = "M171Changes"
+defaultTargets = ["Changes"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Changes"
