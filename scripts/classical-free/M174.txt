@@ -1,0 +1,3 @@
+# Step M174 (doc/TASK-LEAN-AFTER-1314.md): each row divided by its common divisor before the search, a private study that no command uses.
+Cleap/Bridge/M174Divide.lean
+Cleap/Tests/M174Tests.lean

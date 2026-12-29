@@ -1,0 +1,41 @@
+## Each job on a machine with 200 s for the sources: medians of its runs
+jobs	job	files	directories' own seconds	until all are done	runs in which it was the longest
+seven, CAF19's	agda (studies1)	369		563	0
+seven, CAF19's	agda (studies2)	375		606	0
+seven, CAF19's	agda (studies3)	388		692	11
+seven, CAF19's	agda (studies4)	368		684	10
+seven, CAF19's	agda (studies5)	350		672	10
+seven, CAF19's	agda (studies6)	353		580	0
+seven, CAF19's	agda (studies7)	351		696	11
+eight	agda (studies1)	374	2,777	707	0
+eight	agda (studies2)	337	2,387	618	0
+eight	agda (studies3)	346	2,526	649	0
+eight	agda (studies4)	343	2,473	636	0
+eight	agda (studies5)	329	2,267	593	0
+eight	agda (studies6)	342	2,349	620	0
+eight	agda (studies7)	346	3,225	848	12
+eight	agda (studies8)	357	2,705	698	0
+
+## The model against the records: recorded over predicted seconds of a job
+eight jobs, each run by the other 11: 96 jobs, 0.90 to 1.14, median 1.01
+seven jobs, CAF19's, by the times from eight: 294 jobs, 0.84 to 1.14, median 0.97; the longest job of a run is the one that the model says in 36 of 42
+seven jobs, later, by the times from eight: 189 jobs, 0.86 to 1.17, median 0.98; the longest job of a run is the one that the model says in 18 of 27
+
+## What changed the longest job: seconds until all of its directories are done, on a machine with 200
+	longest	mean of the jobs	longest over mean
+CAF19's study, 302 directories, seven jobs	753	706	1.07
+the same, eight jobs	782	625	1.25
+the study now, 322 directories, seven jobs	819	769	1.07
+the study now, eight jobs	824	675	1.22
+by the extreme readings of the logs, the study now, seven and eight jobs: 798 and 788; 847 and 854; 794 and 688; 851 and 851
+the 40 costliest directories (105 to 188 s) by job, eight jobs: 3 4 6 5 3 3 9 7
+
+## The 8 rounds with 20 directories each, CA25A to CA32T: how many different jobs the directories of one letter get
+jobs	different jobs for a letter	job: the letters that it gets
+7	7	each gets most letters
+8	2	1: C G K O S  2: D H L P T  3: A E I M Q  4: B F J N R  5: C G K O S  6: D H L P T  7: A E I M Q  8: B F J N R
+9	8	each gets most letters
+10	1	1: C M  2: D N  3: E O  4: F P  5: G Q  6: H R  7: I S  8: J T  9: A K  10: B L
+mean seconds of a letter: Q 116, B 109, C 106, R 105, T 94, M 91, A 90, O 87, S 85, E 81, D 78, K 76, I 73, P 72, F 70, L 68, J 64, G 59, H 56, N 52
+
+a directory's seconds: correlation with its files -0.09, with its bytes 0.09, with its bytes and those of all that it imports 0.66
