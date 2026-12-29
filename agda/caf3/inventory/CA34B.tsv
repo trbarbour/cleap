@@ -1,0 +1,8 @@
+# Step CA34B. ../gate.py explains the kinds.
+core-root	clients/CA34B/Agree.agda	--safe --cubical-compatible
+core-root	clients/CA34B/Derived.agda	--safe --cubical-compatible
+core-root	clients/CA34B/Needed.agda	--safe --cubical-compatible
+core-root	clients/CA34B/Sites.agda	--safe --cubical-compatible
+refused	test/refused/CA34B/NoCertificate.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA34B/OtherSupply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34B/ThirdDraw.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
