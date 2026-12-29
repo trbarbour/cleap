@@ -24,28 +24,36 @@ open Cleap.Bridge.M176Compact
 
 Lean's own quotations decide what the syntax is. `none`: not written out. -/
 
+/-- Without the brackets around it, up to 16 pairs. With more it doesn't count as written out. -/
+def bare (x : Term) : Term := Id.run do
+  let mut x := x
+  for _ in [0:16] do
+    let `(($y)) := x | return x
+    x := y
+  return x
+
 /-- A number that is written with digits. -/
-partial def nat? : Term → Option Nat
-  | `(($x)) => nat? x
+def nat? (x : Term) : Option Nat :=
+  match bare x with
   | `($n:num) => some n.getNat
   | _ => none
 
 /-- With a sign, if it has one. `-0` isn't read, since it is another term than `0`. -/
-partial def int? : Term → Option Int
-  | `(($x)) => int? x
+def int? (x : Term) : Option Int :=
+  match bare x with
   | `(-$n:num) => if n.getNat = 0 then none else some (-(n.getNat : Int))
   | `($n:num) => some n.getNat
   | _ => none
 
-partial def src? : Term → Option Src
-  | `(($x)) => src? x
+def src? (x : Term) : Option Src :=
+  match bare x with
   | `(.row $i) => .row <$> nat? i
   | `(.line $i) => .line <$> nat? i
   | `(.unknown $i) => .unknown <$> nat? i
   | _ => none
 
-partial def rule? : Term → Option Rule
-  | `(($x)) => rule? x
+def rule? (x : Term) : Option Rule :=
+  match bare x with
   | `(.sum [$ps,*]) => .sum <$> ps.getElems.toList.mapM fun (p : Term) => match p with
     | `(($m, $s)) => return (← int? m, ← src? s)
     | _ => none
@@ -70,8 +78,8 @@ inductive Kind where | guards | value
 
 def Kind.name : Kind → Name | .guards => ``M19Cert.Evidence.guards | .value => ``M19Cert.Evidence.value
 
-partial def evidence? : Term → Option (Kind × Derivation)
-  | `(($x)) => evidence? x
+def evidence? (x : Term) : Option (Kind × Derivation) :=
+  match bare x with
   | `(.guards $D) => return (.guards, ← derivation? D)
   | `(.value $D) => return (.value, ← derivation? D)
   | _ => none
@@ -105,18 +113,22 @@ def intExpr (i : Int) : Build Expr := do
   modify fun (nats, ints) => (nats, ints.insert i e)
   return e
 
-/-- `%[xs | k]`, as Lean's macro expands it. The entries are closed. `y` is the name of the bound parts. -/
-partial def chunks (y : Name) (type : Expr) (xs : Array Expr) (k : Expr) : Expr :=
-  if xs.size < 8 then xs.foldr (fun x k => mkApp3 (mkConst ``List.cons [0]) type x k) k
-  else
-    let m := xs.size / 2
-    .letE y (mkApp (mkConst ``List [0]) type) (chunks y type (xs.extract m xs.size) k) (chunks y type (xs.extract 0 m) (.bvar 0)) false
+/-- `%[xs | k]`, as Lean's macro expands it. The entries are closed. `y` is the name of the bound parts. The first number is how often a part may be halved: the length is always enough. -/
+def chunks (y : Name) (type : Expr) (halvings : Nat) (xs : Array Expr) (k : Expr) : Expr :=
+  let entries := fun _ : Unit => xs.foldr (fun x k => mkApp3 (mkConst ``List.cons [0]) type x k) k
+  match halvings with
+  | 0 => entries ()
+  | halvings + 1 =>
+    if xs.size < 8 then entries ()
+    else
+      let m := xs.size / 2
+      .letE y (mkApp (mkConst ``List [0]) type) (chunks y type halvings (xs.extract m xs.size) k) (chunks y type halvings (xs.extract 0 m) (.bvar 0)) false
 
 /-- `[xs]`, as Lean's macro expands it. -/
 def listExpr (type : Expr) (xs : List Expr) : Build Expr := do
   let nil := mkApp (mkConst ``List.nil [0]) type
   if xs.length ≤ 32 then return xs.foldr (fun x k => mkApp3 (mkConst ``List.cons [0]) type x k) nil
-  return chunks (← withFreshMacroScope (MonadQuotation.addMacroScope `y)) type xs.toArray nil
+  return chunks (← withFreshMacroScope (MonadQuotation.addMacroScope `y)) type xs.length xs.toArray nil
 
 def pair (a b x y : Expr) : Expr := mkApp4 (mkConst ``Prod.mk [0, 0]) a b x y
 def int : Expr := mkConst ``Int

@@ -4,9 +4,10 @@
     summary.py --pack DIR     packs the runs in DIR into the .tsv files beside this program, and prints the tables
     summary.py                prints the tables from those
 
-A line of held.tsv, known.tsv or short.tsv has a request, its number of lines, what was timed, and for each way its microseconds in the order of the runs, or its heartbeats. A line of memory.tsv has a request, a way, a run and KiB. A line of limits.tsv has a request, its number of lines, a way, microseconds and the answer."""
+A line of held.tsv, known.tsv or short.tsv has a request, its number of lines, what was timed, and for each way its microseconds in the order of the runs, or its heartbeats. A line of memory.tsv has a request, a way, a run and KiB. A line of again.tsv has the process first, and then what a line of a run has. A line of look.tsv has a request, a run, microseconds and heartbeats. A line of other.tsv has a request, what was timed, a way, how often its message differed from the first one, and both. A line of limits.tsv has a request, its number of lines, a way, microseconds and the answer."""
 import statistics
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Final
 
@@ -29,8 +30,12 @@ def pack(out: Path) -> None:
                 raise ValueError(f"{name}: run {run} is out of order: {line}")
             before.append(us)
         (HERE / f"{name}.tsv").write_text("".join("\t".join([*k, *(f"{w}={','.join(us)}" for w, us in ways.items())]) + "\n" for k, ways in found.items()), encoding="utf-8")
-    for name in ["memory", "limits"]:
-        (HERE / f"{name}.tsv").write_text((out / f"{name}.txt").read_text(encoding="utf-8"), encoding="utf-8")
+    for name, source in [("memory", "memory.txt"), ("limits", "limits.txt"), ("again", "again-all.txt"), ("look", "look.txt")]:
+        (HERE / f"{name}.tsv").write_text((out / source).read_text(encoding="utf-8"), encoding="utf-8")
+    others: Counter[str] = Counter()
+    for name in RUNS:
+        others.update((out / f"{name}.txt.other").read_text(encoding="utf-8").splitlines())
+    (HERE / "other.tsv").write_text("".join("\t".join([*line.split("\t")[:3], str(k), line.split("\t")[3]]) + "\n" for line, k in others.items()), encoding="utf-8")
 
 
 def read(name: str) -> dict[Key, Record]:
@@ -125,6 +130,32 @@ def limits() -> None:
     table(["Request", "Lines", *WAYS], [[*k, *(a[w] for w in WAYS)] for k, a in answers.items()])
 
 
+def again() -> None:
+    print("## Bound by `let`, again in three processes of three rounds\n\nMedians in ms: today, written\n")
+    found: dict[str, dict[str, dict[str, list[int]]]] = {}
+    for line in (HERE / "again.tsv").read_text(encoding="utf-8").splitlines():
+        process, name, _, _, way, _, us = line.split("\t")
+        found.setdefault(name, {}).setdefault(process, {}).setdefault(way, []).append(int(us))
+    table(["Request", "1", "2", "3"], [[name, *(f"{mid(r, 'today'):,.0f} / {mid(r, 'written'):,.0f}" for r in runs.values())] for name, runs in found.items()])
+
+
+def look() -> None:
+    print("## A reading that fails at the last word\n\nMedian in ms, and the most small objects made\n")
+    found: dict[str, list[tuple[int, int]]] = {}
+    for line in (HERE / "look.tsv").read_text(encoding="utf-8").splitlines():
+        name, _, us, beats = line.split("\t")
+        found.setdefault(name, []).append((int(us), int(beats)))
+    table(["Request", "ms", "objects"], [[name, f"{statistics.median(us for us, _ in runs) / 1000:.1f}", f"{max(b for _, b in runs):,}"] for name, runs in found.items()])
+
+
+def other() -> None:
+    print("## Other words\n")
+    for line in (HERE / "other.tsv").read_text(encoding="utf-8").splitlines():
+        name, what, way, count, said = line.split("\t")
+        print(f"- {name}, {what}, {way}, {count} times: {said}")
+    print()
+
+
 def main() -> None:
     match sys.argv[1:]:
         case ["--pack", out]:
@@ -141,6 +172,9 @@ def main() -> None:
     limits()
     memory()
     losses(long_ | short)
+    again()
+    look()
+    other()
 
 
 if __name__ == "__main__":

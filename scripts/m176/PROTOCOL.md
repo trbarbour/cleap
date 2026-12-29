@@ -38,3 +38,13 @@ Brief: `doc/TASK-LEAN-AFTER-1314.md`, M176 (PR 1379). Base: 5a3df3da925f27308e7e
 7. **The new form is worth its syntax only if** `sparse` takes at most 0.90 of the time of `written` on each bakery and exam from 45 lines on.
 
 **The trial** had `bakery-24` and `dense-28-95` with two rounds, and three requests of *limits*. `evidence` took 4 and 9 ms in place of 128 and 99, the check the same as today, the whole command 0.55 to 0.85 of today. **Expected:** 1 to 6 hold and 7 fails.
+
+## Changed during the run
+
+**The first counted run ended at `exams-10` with the last line wrong**, by condition 1. Today's command and `written` both refuse the evidence and both can't read the reason, but today's reading stops at the heartbeats and that of `written` at the recursion depth, because it has more heartbeats left. So the words differ in the limit that they quote. Condition 1 fails there and is reported as failed.
+From then on such a difference is written to a file in place of ending the run, and only where the evidence is refused by both ways and one of the two messages quotes a limit. The five bakeries of *held* are kept from the first run. The rest of *held*, from `exams-10` on, and all other parts were run after the change. No condition was changed.
+
+**What `bound by let` measures.** I had meant it to make `written%` read nearly everything before it gives up. In fact the evidence begins with `let`, so `written%` gives up at once, and both ways then do the same work. Mode `look` was added after the run for the case that I had meant: evidence that is written out but for its very last word. It times the reading alone.
+Mode `let` was added too, for the four requests that seemed over 100 ms slower there.
+
+**The reader changed after the run, in its form only.** `scripts/check-forbidden.sh` doesn't allow `partial def` here, and I saw that only after the run. Six functions were rewritten without it: brackets are taken off in a loop of at most 16, and the halving of long lists counts down. The terms are the same (tests). `after.tsv` has `bakery-48` and `dense-90-95` with the final reader, three rounds of everything. I had asked for `bakery-91` too, and that run was cut by a time limit that I had set.

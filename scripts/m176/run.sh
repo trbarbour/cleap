@@ -19,6 +19,10 @@ turn all held 5
 turn all known 5
 turn whole short 3
 turn limits limits 1
+# What was over 100 ms slower in the counted run, again in processes of their own
+grep -hE '^(bakery-(45|80)|exams-10|dense-90-8)'$'\t' "$out"/{held,known}.in > "$out/again.in"
+for run in 0 1 2; do turn let again 3; sed "s/^/$run\t/" "$out/again.txt"; done > "$out/again-all.txt"
+turn look again 5 && mv "$out/again.txt" "$out/look.txt"
 : > "$out/memory.txt"
 for run in 0 1 2; do for name in bakery-91 exams-9 dense-90-95; do for way in load today written sparse; do
   peak=$(M176_MODE=$way M176_NAME=$name M176_FILE="$out/memory.in" python3 -B "$here/../m150/peak.py" lake env lean "${options[@]}" "$here/Runs.lean")
