@@ -1,6 +1,6 @@
 # Report M179A: one value of a query with choices in `#logic_neg_find`
 
-This puts step M179's result into the public command. It was written while Tim's answer to "Teach `#logic_neg_find` to check one value of a choice query?" was open, and must not land without a yes. Rules fixed before the run: `scripts/m179a/PROTOCOL.md`. Records: `scripts/m179a/data`, read by `measure.py tables`; its output is `scripts/m179a/summary.txt`. The command before is that of main 029a36c0.
+This puts step M179's result into the public command. Tim chose "Teach the command" on the card "Teach `#logic_neg_find` to check one value of a choice query?" on 29 December 2026; the change was built and measured before that answer. Rules fixed before the run: `scripts/m179a/PROTOCOL.md`. Records: `scripts/m179a/data`, read by `measure.py tables`; its output is `scripts/m179a/summary.txt`. The command before is that of main 029a36c0.
 
 ## Result
 
