@@ -1,0 +1,9 @@
+# Step CA33A. ../gate.py explains the kinds.
+core-root	clients/CA33A/Linked.agda	--safe --cubical-compatible
+core-root	clients/CA33A/Meaning.agda	--safe --cubical-compatible
+core-root	clients/CA33A/Order.agda	--safe --cubical-compatible
+core-root	clients/CA33A/Reflected.agda	--safe --cubical-compatible
+refused	test/refused/CA33A/ChangedConnector.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33A/CutIsNotAll.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33A/ForgedEntry.agda	--safe --cubical-compatible	Agda must refuse it: GenericDocError
+refused	test/refused/CA33A/WrongSupply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
