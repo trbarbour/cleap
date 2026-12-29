@@ -1,0 +1,4 @@
+Cleap.Tests.REP157Queries.both.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP157Queries.gated.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP157Queries.once.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP157Queries.walk.L: internal 1 over future frames; public: fixed, fixed; a call site uses a proper extension

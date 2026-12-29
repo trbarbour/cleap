@@ -1,0 +1,288 @@
+round,request,way and allowance,requests,elapsed ms,allocated MB
+1,14 + 13 + 13 planes,"what is lacking, all at once | -",1,126.069,518.095
+1,"the same, one plane in a wrong class",CA32R | 780,1,161.837,189.170
+1,"the same, one plane in a wrong class","CA32R, verdict in the end | 780",1,144.144,189.296
+1,"the same, one plane in a wrong class",CA32R | 10660,1,663.351,855.021
+1,"the same, one plane in a wrong class","CA32R, verdict in the end | 10660",1,676.531,855.147
+1,"the same, one plane in a wrong class","what is lacking, all at once | -",1,5.165,5.198
+1,20 rows and 20 columns,CA32R | 780,1,54.411,74.190
+1,20 rows and 20 columns,"CA32R, verdict in the end | 780",1,57.428,74.505
+1,20 rows and 20 columns,CA32R | 10660,1,55.782,74.191
+1,20 rows and 20 columns,"CA32R, verdict in the end | 10660",1,91.756,74.505
+1,20 rows and 20 columns,"what is lacking, all at once | -",1,12.436,40.280
+1,40 blocks in a path,CA32R | 780,1,30.452,95.949
+1,40 blocks in a path,"CA32R, verdict in the end | 780",1,32.017,96.280
+1,40 blocks in a path,CA32R | 10660,1,33.410,95.949
+1,40 blocks in a path,"CA32R, verdict in the end | 10660",1,35.619,96.281
+1,40 blocks in a path,"what is lacking, all at once | -",1,29.738,100.995
+1,40 blocks with two images,CA32R | 780,1,16.394,21.869
+1,40 blocks with two images,"CA32R, verdict in the end | 780",1,16.926,22.061
+1,40 blocks with two images,CA32R | 10660,1,11.666,21.869
+1,40 blocks with two images,"CA32R, verdict in the end | 10660",1,14.311,22.062
+1,40 blocks with two images,"what is lacking, all at once | -",1,5.799,7.942
+1,10 blocks with one bit each,CA32R | 45,1,4.329,4.382
+1,10 blocks with one bit each,"CA32R, verdict in the end | 45",1,3.815,4.395
+1,10 blocks with one bit each,CA32R | 165,1,19.773,29.076
+1,10 blocks with one bit each,"CA32R, verdict in the end | 165",1,15.899,29.089
+1,10 blocks with one bit each,"what is lacking, all at once | -",1,1.145,0.536
+1,even sums,CA32R | 6,1,1.210,0.287
+1,even sums,"CA32R, verdict in the end | 6",1,0.970,0.291
+1,even sums,CA32R | 10,1,0.945,0.435
+1,even sums,"CA32R, verdict in the end | 10",1,1.259,0.438
+1,even sums,"what is lacking, all at once | -",1,1.033,0.149
+1,odd sums,CA32R | 6,1,1.069,0.287
+1,odd sums,"CA32R, verdict in the end | 6",1,1.003,0.291
+1,odd sums,CA32R | 10,1,1.336,0.435
+1,odd sums,"CA32R, verdict in the end | 10",1,1.446,0.438
+1,odd sums,"what is lacking, all at once | -",1,0.958,0.149
+1,start and stop,- | -,0,0.802,0.073
+1,14 + 13 + 13 planes,CA32R | 780,1,125.227,189.170
+1,14 + 13 + 13 planes,"CA32R, verdict in the end | 780",1,132.051,190.632
+1,14 + 13 + 13 planes,CA32R | 10660,1,720.977,855.021
+1,14 + 13 + 13 planes,"CA32R, verdict in the end | 10660",1,822.706,857.753
+2,"the same, one plane in a wrong class","what is lacking, all at once | -",1,6.079,5.198
+2,20 rows and 20 columns,CA32R | 780,1,64.616,74.190
+2,20 rows and 20 columns,"CA32R, verdict in the end | 780",1,75.923,74.505
+2,20 rows and 20 columns,CA32R | 10660,1,68.572,74.191
+2,20 rows and 20 columns,"CA32R, verdict in the end | 10660",1,66.399,74.505
+2,20 rows and 20 columns,"what is lacking, all at once | -",1,15.624,40.280
+2,40 blocks in a path,CA32R | 780,1,42.107,95.949
+2,40 blocks in a path,"CA32R, verdict in the end | 780",1,40.572,96.280
+2,40 blocks in a path,CA32R | 10660,1,30.797,95.949
+2,40 blocks in a path,"CA32R, verdict in the end | 10660",1,31.632,96.281
+2,40 blocks in a path,"what is lacking, all at once | -",1,41.847,100.995
+2,40 blocks with two images,CA32R | 780,1,14.434,21.869
+2,40 blocks with two images,"CA32R, verdict in the end | 780",1,13.509,22.061
+2,40 blocks with two images,CA32R | 10660,1,15.640,21.869
+2,40 blocks with two images,"CA32R, verdict in the end | 10660",1,15.577,22.062
+2,40 blocks with two images,"what is lacking, all at once | -",1,5.914,7.942
+2,10 blocks with one bit each,CA32R | 45,1,3.848,4.382
+2,10 blocks with one bit each,"CA32R, verdict in the end | 45",1,4.963,4.395
+2,10 blocks with one bit each,CA32R | 165,1,16.509,29.076
+2,10 blocks with one bit each,"CA32R, verdict in the end | 165",1,14.996,29.089
+2,10 blocks with one bit each,"what is lacking, all at once | -",1,0.949,0.536
+2,even sums,CA32R | 6,1,1.057,0.287
+2,even sums,"CA32R, verdict in the end | 6",1,1.100,0.291
+2,even sums,CA32R | 10,1,0.886,0.435
+2,even sums,"CA32R, verdict in the end | 10",1,1.042,0.438
+2,even sums,"what is lacking, all at once | -",1,0.725,0.149
+2,odd sums,CA32R | 6,1,1.077,0.287
+2,odd sums,"CA32R, verdict in the end | 6",1,1.014,0.291
+2,odd sums,CA32R | 10,1,1.134,0.435
+2,odd sums,"CA32R, verdict in the end | 10",1,1.384,0.438
+2,odd sums,"what is lacking, all at once | -",1,0.904,0.149
+2,start and stop,- | -,0,0.669,0.073
+2,14 + 13 + 13 planes,CA32R | 780,1,156.903,189.170
+2,14 + 13 + 13 planes,"CA32R, verdict in the end | 780",1,131.770,190.632
+2,14 + 13 + 13 planes,CA32R | 10660,1,958.245,855.021
+2,14 + 13 + 13 planes,"CA32R, verdict in the end | 10660",1,1000.022,857.753
+2,14 + 13 + 13 planes,"what is lacking, all at once | -",1,131.811,518.095
+2,"the same, one plane in a wrong class",CA32R | 780,1,177.093,189.170
+2,"the same, one plane in a wrong class","CA32R, verdict in the end | 780",1,124.943,189.296
+2,"the same, one plane in a wrong class",CA32R | 10660,1,759.341,855.021
+2,"the same, one plane in a wrong class","CA32R, verdict in the end | 10660",1,1132.930,855.147
+3,20 rows and 20 columns,"what is lacking, all at once | -",1,15.609,40.280
+3,40 blocks in a path,CA32R | 780,1,45.075,95.949
+3,40 blocks in a path,"CA32R, verdict in the end | 780",1,44.632,96.280
+3,40 blocks in a path,CA32R | 10660,1,45.661,95.949
+3,40 blocks in a path,"CA32R, verdict in the end | 10660",1,41.213,96.281
+3,40 blocks in a path,"what is lacking, all at once | -",1,28.051,100.995
+3,40 blocks with two images,CA32R | 780,1,13.645,21.869
+3,40 blocks with two images,"CA32R, verdict in the end | 780",1,13.209,22.061
+3,40 blocks with two images,CA32R | 10660,1,11.758,21.869
+3,40 blocks with two images,"CA32R, verdict in the end | 10660",1,15.310,22.062
+3,40 blocks with two images,"what is lacking, all at once | -",1,7.433,7.942
+3,10 blocks with one bit each,CA32R | 45,1,4.335,4.382
+3,10 blocks with one bit each,"CA32R, verdict in the end | 45",1,4.948,4.395
+3,10 blocks with one bit each,CA32R | 165,1,18.337,29.076
+3,10 blocks with one bit each,"CA32R, verdict in the end | 165",1,20.788,29.089
+3,10 blocks with one bit each,"what is lacking, all at once | -",1,1.201,0.536
+3,even sums,CA32R | 6,1,1.182,0.287
+3,even sums,"CA32R, verdict in the end | 6",1,1.177,0.291
+3,even sums,CA32R | 10,1,1.357,0.435
+3,even sums,"CA32R, verdict in the end | 10",1,1.363,0.438
+3,even sums,"what is lacking, all at once | -",1,0.918,0.149
+3,odd sums,CA32R | 6,1,1.122,0.287
+3,odd sums,"CA32R, verdict in the end | 6",1,0.995,0.291
+3,odd sums,CA32R | 10,1,1.483,0.435
+3,odd sums,"CA32R, verdict in the end | 10",1,1.149,0.438
+3,odd sums,"what is lacking, all at once | -",1,0.892,0.149
+3,start and stop,- | -,0,0.833,0.073
+3,14 + 13 + 13 planes,CA32R | 780,1,172.508,189.170
+3,14 + 13 + 13 planes,"CA32R, verdict in the end | 780",1,175.280,190.632
+3,14 + 13 + 13 planes,CA32R | 10660,1,1060.085,855.021
+3,14 + 13 + 13 planes,"CA32R, verdict in the end | 10660",1,1015.885,857.753
+3,14 + 13 + 13 planes,"what is lacking, all at once | -",1,131.521,518.095
+3,"the same, one plane in a wrong class",CA32R | 780,1,183.980,189.170
+3,"the same, one plane in a wrong class","CA32R, verdict in the end | 780",1,126.172,189.296
+3,"the same, one plane in a wrong class",CA32R | 10660,1,718.133,855.021
+3,"the same, one plane in a wrong class","CA32R, verdict in the end | 10660",1,697.125,855.147
+3,"the same, one plane in a wrong class","what is lacking, all at once | -",1,5.651,5.198
+3,20 rows and 20 columns,CA32R | 780,1,63.895,74.190
+3,20 rows and 20 columns,"CA32R, verdict in the end | 780",1,84.992,74.505
+3,20 rows and 20 columns,CA32R | 10660,1,80.876,74.191
+3,20 rows and 20 columns,"CA32R, verdict in the end | 10660",1,60.250,74.505
+4,40 blocks in a path,"what is lacking, all at once | -",1,27.324,100.995
+4,40 blocks with two images,CA32R | 780,1,18.055,21.869
+4,40 blocks with two images,"CA32R, verdict in the end | 780",1,11.709,22.061
+4,40 blocks with two images,CA32R | 10660,1,17.559,21.869
+4,40 blocks with two images,"CA32R, verdict in the end | 10660",1,12.079,22.062
+4,40 blocks with two images,"what is lacking, all at once | -",1,5.103,7.942
+4,10 blocks with one bit each,CA32R | 45,1,4.350,4.382
+4,10 blocks with one bit each,"CA32R, verdict in the end | 45",1,3.697,4.395
+4,10 blocks with one bit each,CA32R | 165,1,17.398,29.076
+4,10 blocks with one bit each,"CA32R, verdict in the end | 165",1,14.290,29.089
+4,10 blocks with one bit each,"what is lacking, all at once | -",1,1.204,0.536
+4,even sums,CA32R | 6,1,1.008,0.287
+4,even sums,"CA32R, verdict in the end | 6",1,0.814,0.291
+4,even sums,CA32R | 10,1,1.142,0.435
+4,even sums,"CA32R, verdict in the end | 10",1,1.051,0.438
+4,even sums,"what is lacking, all at once | -",1,0.748,0.149
+4,odd sums,CA32R | 6,1,0.856,0.287
+4,odd sums,"CA32R, verdict in the end | 6",1,0.916,0.291
+4,odd sums,CA32R | 10,1,1.224,0.435
+4,odd sums,"CA32R, verdict in the end | 10",1,1.429,0.438
+4,odd sums,"what is lacking, all at once | -",1,1.100,0.149
+4,start and stop,- | -,0,0.651,0.073
+4,14 + 13 + 13 planes,CA32R | 780,1,132.749,189.170
+4,14 + 13 + 13 planes,"CA32R, verdict in the end | 780",1,192.680,190.632
+4,14 + 13 + 13 planes,CA32R | 10660,1,684.979,855.021
+4,14 + 13 + 13 planes,"CA32R, verdict in the end | 10660",1,734.738,857.753
+4,14 + 13 + 13 planes,"what is lacking, all at once | -",1,138.414,518.095
+4,"the same, one plane in a wrong class",CA32R | 780,1,213.298,189.170
+4,"the same, one plane in a wrong class","CA32R, verdict in the end | 780",1,177.640,189.296
+4,"the same, one plane in a wrong class",CA32R | 10660,1,999.025,855.021
+4,"the same, one plane in a wrong class","CA32R, verdict in the end | 10660",1,1167.636,855.147
+4,"the same, one plane in a wrong class","what is lacking, all at once | -",1,6.767,5.198
+4,20 rows and 20 columns,CA32R | 780,1,94.152,74.190
+4,20 rows and 20 columns,"CA32R, verdict in the end | 780",1,82.073,74.505
+4,20 rows and 20 columns,CA32R | 10660,1,77.374,74.191
+4,20 rows and 20 columns,"CA32R, verdict in the end | 10660",1,75.223,74.505
+4,20 rows and 20 columns,"what is lacking, all at once | -",1,14.527,40.280
+4,40 blocks in a path,CA32R | 780,1,29.373,95.949
+4,40 blocks in a path,"CA32R, verdict in the end | 780",1,45.154,96.280
+4,40 blocks in a path,CA32R | 10660,1,46.214,95.949
+4,40 blocks in a path,"CA32R, verdict in the end | 10660",1,43.350,96.281
+5,40 blocks with two images,"what is lacking, all at once | -",1,5.774,7.942
+5,10 blocks with one bit each,CA32R | 45,1,4.777,4.382
+5,10 blocks with one bit each,"CA32R, verdict in the end | 45",1,3.807,4.395
+5,10 blocks with one bit each,CA32R | 165,1,16.765,29.076
+5,10 blocks with one bit each,"CA32R, verdict in the end | 165",1,21.335,29.089
+5,10 blocks with one bit each,"what is lacking, all at once | -",1,1.302,0.536
+5,even sums,CA32R | 6,1,1.171,0.287
+5,even sums,"CA32R, verdict in the end | 6",1,1.106,0.291
+5,even sums,CA32R | 10,1,1.325,0.435
+5,even sums,"CA32R, verdict in the end | 10",1,1.318,0.438
+5,even sums,"what is lacking, all at once | -",1,0.930,0.149
+5,odd sums,CA32R | 6,1,1.073,0.287
+5,odd sums,"CA32R, verdict in the end | 6",1,1.102,0.291
+5,odd sums,CA32R | 10,1,1.306,0.435
+5,odd sums,"CA32R, verdict in the end | 10",1,1.350,0.438
+5,odd sums,"what is lacking, all at once | -",1,0.907,0.149
+5,start and stop,- | -,0,1.078,0.073
+5,14 + 13 + 13 planes,CA32R | 780,1,155.983,189.170
+5,14 + 13 + 13 planes,"CA32R, verdict in the end | 780",1,185.135,190.632
+5,14 + 13 + 13 planes,CA32R | 10660,1,1339.022,855.021
+5,14 + 13 + 13 planes,"CA32R, verdict in the end | 10660",1,1061.106,857.753
+5,14 + 13 + 13 planes,"what is lacking, all at once | -",1,129.309,518.095
+5,"the same, one plane in a wrong class",CA32R | 780,1,148.082,189.170
+5,"the same, one plane in a wrong class","CA32R, verdict in the end | 780",1,167.703,189.296
+5,"the same, one plane in a wrong class",CA32R | 10660,1,725.448,855.021
+5,"the same, one plane in a wrong class","CA32R, verdict in the end | 10660",1,998.324,855.147
+5,"the same, one plane in a wrong class","what is lacking, all at once | -",1,5.177,5.198
+5,20 rows and 20 columns,CA32R | 780,1,78.132,74.190
+5,20 rows and 20 columns,"CA32R, verdict in the end | 780",1,76.069,74.505
+5,20 rows and 20 columns,CA32R | 10660,1,78.560,74.191
+5,20 rows and 20 columns,"CA32R, verdict in the end | 10660",1,106.828,74.505
+5,20 rows and 20 columns,"what is lacking, all at once | -",1,13.660,40.280
+5,40 blocks in a path,CA32R | 780,1,29.073,95.949
+5,40 blocks in a path,"CA32R, verdict in the end | 780",1,54.939,96.280
+5,40 blocks in a path,CA32R | 10660,1,40.365,95.949
+5,40 blocks in a path,"CA32R, verdict in the end | 10660",1,42.408,96.281
+5,40 blocks in a path,"what is lacking, all at once | -",1,37.449,100.995
+5,40 blocks with two images,CA32R | 780,1,17.386,21.869
+5,40 blocks with two images,"CA32R, verdict in the end | 780",1,22.131,22.061
+5,40 blocks with two images,CA32R | 10660,1,16.654,21.869
+5,40 blocks with two images,"CA32R, verdict in the end | 10660",1,17.536,22.062
+6,10 blocks with one bit each,"what is lacking, all at once | -",1,1.302,0.536
+6,even sums,CA32R | 6,1,0.962,0.287
+6,even sums,"CA32R, verdict in the end | 6",1,1.200,0.291
+6,even sums,CA32R | 10,1,1.331,0.435
+6,even sums,"CA32R, verdict in the end | 10",1,1.470,0.438
+6,even sums,"what is lacking, all at once | -",1,1.049,0.149
+6,odd sums,CA32R | 6,1,1.149,0.287
+6,odd sums,"CA32R, verdict in the end | 6",1,1.099,0.291
+6,odd sums,CA32R | 10,1,1.227,0.435
+6,odd sums,"CA32R, verdict in the end | 10",1,1.354,0.438
+6,odd sums,"what is lacking, all at once | -",1,1.148,0.149
+6,start and stop,- | -,0,0.786,0.073
+6,14 + 13 + 13 planes,CA32R | 780,1,221.532,189.170
+6,14 + 13 + 13 planes,"CA32R, verdict in the end | 780",1,144.791,190.632
+6,14 + 13 + 13 planes,CA32R | 10660,1,923.416,855.021
+6,14 + 13 + 13 planes,"CA32R, verdict in the end | 10660",1,764.030,857.753
+6,14 + 13 + 13 planes,"what is lacking, all at once | -",1,131.833,518.095
+6,"the same, one plane in a wrong class",CA32R | 780,1,157.036,189.170
+6,"the same, one plane in a wrong class","CA32R, verdict in the end | 780",1,146.264,189.296
+6,"the same, one plane in a wrong class",CA32R | 10660,1,829.451,855.021
+6,"the same, one plane in a wrong class","CA32R, verdict in the end | 10660",1,1452.148,855.147
+6,"the same, one plane in a wrong class","what is lacking, all at once | -",1,5.505,5.198
+6,20 rows and 20 columns,CA32R | 780,1,73.079,74.190
+6,20 rows and 20 columns,"CA32R, verdict in the end | 780",1,57.066,74.505
+6,20 rows and 20 columns,CA32R | 10660,1,74.994,74.191
+6,20 rows and 20 columns,"CA32R, verdict in the end | 10660",1,57.336,74.505
+6,20 rows and 20 columns,"what is lacking, all at once | -",1,17.562,40.280
+6,40 blocks in a path,CA32R | 780,1,33.965,95.949
+6,40 blocks in a path,"CA32R, verdict in the end | 780",1,31.091,96.280
+6,40 blocks in a path,CA32R | 10660,1,46.900,95.949
+6,40 blocks in a path,"CA32R, verdict in the end | 10660",1,38.618,96.281
+6,40 blocks in a path,"what is lacking, all at once | -",1,32.860,100.995
+6,40 blocks with two images,CA32R | 780,1,14.150,21.869
+6,40 blocks with two images,"CA32R, verdict in the end | 780",1,15.869,22.061
+6,40 blocks with two images,CA32R | 10660,1,17.338,21.869
+6,40 blocks with two images,"CA32R, verdict in the end | 10660",1,17.711,22.062
+6,40 blocks with two images,"what is lacking, all at once | -",1,7.298,7.942
+6,10 blocks with one bit each,CA32R | 45,1,4.594,4.382
+6,10 blocks with one bit each,"CA32R, verdict in the end | 45",1,3.484,4.395
+6,10 blocks with one bit each,CA32R | 165,1,15.901,29.076
+6,10 blocks with one bit each,"CA32R, verdict in the end | 165",1,15.695,29.089
+7,even sums,"what is lacking, all at once | -",1,0.969,0.149
+7,odd sums,CA32R | 6,1,1.001,0.287
+7,odd sums,"CA32R, verdict in the end | 6",1,0.927,0.291
+7,odd sums,CA32R | 10,1,0.989,0.435
+7,odd sums,"CA32R, verdict in the end | 10",1,1.057,0.438
+7,odd sums,"what is lacking, all at once | -",1,0.638,0.149
+7,start and stop,- | -,0,0.824,0.073
+7,14 + 13 + 13 planes,CA32R | 780,1,123.763,189.170
+7,14 + 13 + 13 planes,"CA32R, verdict in the end | 780",1,197.371,190.632
+7,14 + 13 + 13 planes,CA32R | 10660,1,778.756,855.021
+7,14 + 13 + 13 planes,"CA32R, verdict in the end | 10660",1,760.579,857.753
+7,14 + 13 + 13 planes,"what is lacking, all at once | -",1,130.310,518.095
+7,"the same, one plane in a wrong class",CA32R | 780,1,169.491,189.170
+7,"the same, one plane in a wrong class","CA32R, verdict in the end | 780",1,118.269,189.296
+7,"the same, one plane in a wrong class",CA32R | 10660,1,682.727,855.021
+7,"the same, one plane in a wrong class","CA32R, verdict in the end | 10660",1,746.324,855.147
+7,"the same, one plane in a wrong class","what is lacking, all at once | -",1,3.891,5.198
+7,20 rows and 20 columns,CA32R | 780,1,74.515,74.190
+7,20 rows and 20 columns,"CA32R, verdict in the end | 780",1,72.539,74.505
+7,20 rows and 20 columns,CA32R | 10660,1,76.704,74.191
+7,20 rows and 20 columns,"CA32R, verdict in the end | 10660",1,54.391,74.505
+7,20 rows and 20 columns,"what is lacking, all at once | -",1,12.038,40.280
+7,40 blocks in a path,CA32R | 780,1,30.836,95.949
+7,40 blocks in a path,"CA32R, verdict in the end | 780",1,38.374,96.280
+7,40 blocks in a path,CA32R | 10660,1,31.056,95.949
+7,40 blocks in a path,"CA32R, verdict in the end | 10660",1,44.748,96.281
+7,40 blocks in a path,"what is lacking, all at once | -",1,33.535,100.995
+7,40 blocks with two images,CA32R | 780,1,16.505,21.869
+7,40 blocks with two images,"CA32R, verdict in the end | 780",1,13.774,22.061
+7,40 blocks with two images,CA32R | 10660,1,11.779,21.869
+7,40 blocks with two images,"CA32R, verdict in the end | 10660",1,13.372,22.062
+7,40 blocks with two images,"what is lacking, all at once | -",1,3.947,7.942
+7,10 blocks with one bit each,CA32R | 45,1,3.050,4.382
+7,10 blocks with one bit each,"CA32R, verdict in the end | 45",1,3.940,4.395
+7,10 blocks with one bit each,CA32R | 165,1,21.114,29.076
+7,10 blocks with one bit each,"CA32R, verdict in the end | 165",1,17.657,29.089
+7,10 blocks with one bit each,"what is lacking, all at once | -",1,1.290,0.536
+7,even sums,CA32R | 6,1,1.050,0.287
+7,even sums,"CA32R, verdict in the end | 6",1,1.441,0.291
+7,even sums,CA32R | 10,1,1.391,0.435
+7,even sums,"CA32R, verdict in the end | 10",1,1.644,0.438

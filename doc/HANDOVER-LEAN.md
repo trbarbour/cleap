@@ -1,5 +1,19 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1314
+
+28 December 2026 · [Review](REVIEW-LEAN-AFTER-1314.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1314.md#dispatch) · [Main at #1375](https://github.com/trbarbour/cleap/tree/5a3df3da925f27308e7ec899c02aec2e32423e3e)
+
+**Start here.** All 21 #1314 briefs have results. LU8, M170–178 and REP147–157 can start independently. Reserve LU8 for usability. Prioritise M170, M171, M173, REP147, REP149, REP150 and REP153. Claude checks owners, schedules and merges.
+
+- **Tim's decisions are on main.** #1372 supersedes uniform M145 widening. Only the final sum grew, giving table/round/final limits of 1,024/128/1,024 bits. No M145 timing waiver used. #1373 adds opt-in `(changing := budget)`. #1374 adopts direct sparse rows without a selector. #1376 handles named and nested sums for any result. #1377 updates the guides. #1375 strips editor annotations for nested matches in `source%`. Keep the 100 ms reporting rule.
+- **First use.** [Getting started](GETTING-STARTED.md) · [Tutorial](TUTORIAL.md) · [Second desk session](../scripts/lu7/TRY.md). LU7 tested its initial version under Nix on Ubuntu. Native NixOS and genuine reader feedback remain open.
+- **Advice.** M164's substitution reader missed its target. Try M163 coefficients for requested values and separately for one-input repairs. M169 supports one-shot evidence and keeping proofs for replay. Try continuing after remainder conditions for refutation only. No public change follows from these studies.
+- **Fixed orders.** REP142 lowers the upper bound to 6,427. The lower bound remains 6,399. REP136 proves the compatible-triples obstruction and REP138B proves gluing for actual covers. REP141 leaves the empty case and 23 all-absent sizes. The review proposes eliminating three sizes using REP112's restriction and weights. The new reduction and finite filter still need Lean proofs.
+- **Integration.** Follow #1371's active-time rule for shared landing stops. Retain wall-time reporting and quiet timing slots.
+
+Earlier dispatches and pending decisions below are historical.
+
 ## Current checkpoint after #1258 and #1260
 
 28 December 2026 · [Review](REVIEW-LEAN-AFTER-1258.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1258.md#dispatch) · [Main through #1312](https://github.com/trbarbour/cleap/tree/be9e3a710e05983cd126d2d6187236abf04083e6)
