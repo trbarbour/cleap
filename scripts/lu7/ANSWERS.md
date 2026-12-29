@@ -66,7 +66,7 @@ this value is excluded, since these can't hold together:
   the requested value: 18 ≤ loaves + rolls + cakes
 ```
 
-2. **No, and one more place is enough.** Two loaves, six rolls and a cake take 16 places. `(changing := oven)` asks for the missing number. It needs the query with the total by its name.
+2. **No, and one more place is enough.** Two loaves, six rolls and a cake take 16 places. `(changing := oven)` asks for the missing number.
 
 ```text
 no result at this input, since these can't hold together:

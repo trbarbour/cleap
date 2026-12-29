@@ -1,12 +1,12 @@
 import Cleap.Bridge.M144Stops
 import Cleap.Bridge.M170Value
 import Cleap.Bridge.M174Divide
-import Cleap.Bridge.NegFindChange
+import Cleap.Bridge.M171Seek
 
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -18,7 +18,7 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
 * **The request** is read in rows (`problem`). A query may give names to sums, also between its guards, and use them again, for any result (step M163) and for a requested value (step M170). So a number that
   the command displays can be asked back.
 * **The search** is an untrusted program with limits of its own (`commandLimits`). It gets each guard divided by the common divisor of its coefficients (step M174). **Lean's kernel checks what the message says**, on the query's own term and input.
-* **How one input has to change** is added where the user names it (step M167A), and only there:
+* **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171):
 
 ```
 #logic_neg_find (changing := budget) ans
@@ -114,7 +114,7 @@ syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ")
         | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
         | _ => pure none
       match ← respond a, input with
-      | .done r, some (name, i) => logInfo (← Change.replyText a name i r commandLimits)
+      | .done r, some (name, i) => logInfo (← M171Seek.replyText a name i r commandLimits)
       | r, _ => r.say findCmd
 
 end Cleap.Bridge.NegFind
