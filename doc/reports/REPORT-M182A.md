@@ -1,6 +1,6 @@
 # Report M182A: `#logic_neg_find` searches again after a missed division
 
-This puts step M182's second search into the public command, by Tim's choice of 29 December 2026. Base: PR 1481 (589e81e0). Rules fixed before the run: `scripts/m182a/PROTOCOL.md`. Records: `scripts/m182a/data`, read by `measure.py tables`; its output is
+This puts step M182's second search into the public command, by Tim's choice of 29 December 2026. Measured on PR 1481 (589e81e0); PR 1491 (step M180A) was merged in afterwards. Rules fixed before the run: `scripts/m182a/PROTOCOL.md`. Records: `scripts/m182a/data`, read by `measure.py tables`; its output is
 `scripts/m182a/summary.txt`.
 
 ## Result
@@ -29,6 +29,9 @@ Of 2,528 requests compared before and now, 32 that were undecided have an answer
 - **Step M143A's 941**: `sample|digits:5` has the same value, now from the search and with another witness.
 - **Step M186's 95 queries** also at 100,000 and 50,000 heartbeats: four more are answered at each, and none is lost. The four are `stops(6)`, `halts(6)` and `held13` among four and eight alternatives, each "no result".
 - Step M182 found that replies are lost at 5,000 heartbeats and less. That holds for the command now.
+
+- **`(changing := x)` for queries with choices** (step M180A): `scripts/m180a/check.py` finds 590 of its 596 lines as recorded. The other six are of `stops` at 4 and 5, where the table was asked before. They say "no result" now, so the line about the input
+  comes too. It gives a number that is enough and says that a smaller change is undecided, since the searches behind that line don't have the second search. The script still names these six as different from step M180's record.
 
 ## 3. Times
 

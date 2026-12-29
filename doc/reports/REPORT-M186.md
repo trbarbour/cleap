@@ -2,6 +2,7 @@
 
 Brief: `doc/TASK-LEAN-AFTER-1379.md`, M186. Base 792233c3. Rules fixed before the run: `scripts/m186/PROTOCOL.md`, with what changed later. Every record is in `scripts/m186/data`, and `measure.py tables` reads it; its output is `scripts/m186/summary.txt`.
 No command, limit or default changes in this step.
+After the measurement the private copy was adapted to PR 1481, which gives both kinds of request one type. The policies and the records are unchanged.
 
 ## Result
 
