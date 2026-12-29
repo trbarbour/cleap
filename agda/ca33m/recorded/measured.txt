@@ -1,0 +1,15 @@
+T is 56811, and 45,000 transitions are wanted; the start of a process takes 4 ms (3 to 5)
+stores | what is done | credit | median ms (least to most) | allocated MB | most live MB | symbols sent
+lists | one page | 113622 | 627 (483 to 877) | 943.2 | 0.49 | 155
+lists | five pages, the short one first | 148622 | 595 (481 to 717) | 943.9 | 0.49 | 202
+lists | five pages, the short one last | 153622 | 577 (480 to 710) | 943.6 | 0.49 | 202
+lists | 45 pages | 157622 | 557 (492 to 1010) | 947.9 | 0.50 | 683
+lists | 450 pages | 158522 | 590 (491 to 824) | 988.2 | 0.59 | 5560
+compressed | one page | 113622 | 299 (250 to 632) | 1008.8 | 0.75 | 155
+compressed | five pages, the short one first | 148622 | 333 (255 to 503) | 1009.5 | 0.71 | 202
+compressed | five pages, the short one last | 153622 | 331 (275 to 573) | 1009.1 | 0.71 | 202
+compressed | 45 pages | 157622 | 353 (318 to 557) | 1013.4 | 0.72 | 683
+compressed | 450 pages | 158522 | 313 (281 to 474) | 1053.8 | 0.87 | 5560
+no desk | a plan of 1,000 pages | 0 | 5 (4 to 6) | 0.4 | 0.08 | 5
+no desk | a plan of 100,000 pages | 0 | 22 (19 to 24) | 29.8 | 2.46 | 7
+no desk | a plan of 1,000,000 pages | 0 | 176 (153 to 252) | 296.7 | 23.85 | 8
