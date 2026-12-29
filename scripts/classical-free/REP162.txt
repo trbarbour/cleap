@@ -1,0 +1,2 @@
+# Step REP162: 6,400 orders for seven fields follow from two exclusions on six fields.
+Cleap/Tests/REP162Join.lean
