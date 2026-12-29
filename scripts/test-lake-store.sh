@@ -107,6 +107,24 @@ write_tree; echo 'def T.C.extra : Nat := 8' >> "$pkg/T/C.lean"
 rm -rf "$SU"; cp -r "$S1" "$SU"; cp -rn "$S2"/. "$SU"/ 2>/dev/null   # afresh: the green run above pruned it to branch one
 ci_run "$SU" green; expect "branch two from the merged store" green 0
 
+# I46: a pull request keeps only what its base's store lacks (scripts/own_store.py, as ci.yml calls it). Its next run, on a
+# newer base, starts from that base's store and its own files, and compiles only what neither has.
+own() { python3 "$root/scripts/own_store.py" "$@" >/dev/null || fail "own_store: $*"; }
+write_tree; SB="$tmp/base1"; ci_run "$SB" green; expect "the base, cold" green 4
+SP="$tmp/pr"; cp -r "$SB" "$SP"; own lay "$tmp/own" "$SP" "$tmp/base-files"
+echo 'def T.A.extra : Nat := 7' >> "$pkg/T/A.lean"
+ci_run "$SP" green; expect "a PR on its base's store" green 3          # A, B and T; C comes from the base
+own take "$SP" "$tmp/base-files" "$tmp/own"
+[ "$(du -s "$tmp/own" | cut -f1)" -lt "$(du -s "$SP" | cut -f1)" ] || fail "the PR's own store isn't smaller than the whole"
+rm -rf "$SP"; cp -r "$SB" "$SP"; own lay "$tmp/own" "$SP" "$tmp/base-files"
+ci_run "$SP" green; expect "the PR again, from the base's store and its own" green 0
+write_tree; echo 'def T.C.extra : Nat := 8' >> "$pkg/T/C.lean"
+SB2="$tmp/base2"; cp -r "$SB" "$SB2"; ci_run "$SB2" green; expect "the next base" green 2
+echo 'def T.A.extra : Nat := 7' >> "$pkg/T/A.lean"
+rm -rf "$SP"; cp -r "$SB2" "$SP"; own lay "$tmp/own" "$SP" "$tmp/base-files"
+ci_run "$SP" green; expect "the PR on the next base" green 1           # only T, which imports both changes
+write_tree
+
 # CB2 (I7.3, K9): the store travels as an artifact, a zstd tarball of the pruned store. A run that restores it
 # into an empty store gets a cold build's verdict, in each case above that a published store can meet. Only a
 # green build publishes (the build job publishes after its --wfail build passed).
