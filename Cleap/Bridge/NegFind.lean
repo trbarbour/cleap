@@ -1,5 +1,6 @@
 import Cleap.Bridge.M144Stops
 import Cleap.Bridge.M170Value
+import Cleap.Bridge.M174Divide
 import Cleap.Bridge.NegFindChange
 
 /-!
@@ -16,7 +17,7 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
 
 * **The request** is read in rows (`problem`). A query may give names to sums, also between its guards, and use them again, for any result (step M163) and for a requested value (step M170). So a number that
   the command displays can be asked back.
-* **The search** is an untrusted program with limits of its own (`commandLimits`). **Lean's kernel checks what the message says**, on the query's own term and input.
+* **The search** is an untrusted program with limits of its own (`commandLimits`). It gets each guard divided by the common divisor of its coefficients (step M174). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **How one input has to change** is added where the user names it (step M167A), and only there:
 
 ```
@@ -36,7 +37,8 @@ open Lean Meta Elab
 open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegTableGen (operandNames)
 open Cleap.Bridge.LeastPoint (Con)
-open Cleap.Bridge.M144Stops (Watch First Stage within over look after)
+open Cleap.Bridge.M144Stops (Watch First Stage within over after)
+open Cleap.Bridge.M174Divide (look)
 
 /-- **What the search is asked.** -/
 structure Problem where

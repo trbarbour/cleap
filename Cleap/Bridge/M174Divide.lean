@@ -1,8 +1,8 @@
-import Cleap.Bridge.NegFind
+import Cleap.Bridge.M144Stops
 import Cleap.Bridge.M20Linear
 
 /-!
-# Cleap.Bridge.M174Divide: each row divided by its common divisor before the search (step M174, a private study)
+# Cleap.Bridge.M174Divide: each row divided by its common divisor before the search (step M174)
 
 doc/TASK-LEAN-AFTER-1314.md M174; doc/reports/REPORT-M174.md. From `2000 * all + 1 ≤ 2000 * t` and `2000 * t ≤ 2000 * all + 1999` nothing follows in fractions, and in whole numbers they can't hold together. The search
 finds that by a division by 2,000. It tries the divisors 2, 3, 4, … of one row after the other, and may try 1,000 in all. Here each row is divided by the common divisor of its coefficients first.
@@ -11,22 +11,16 @@ finds that by a division by 2,000. It tries the divisors 2, 3, 4, … of one row
 * `gap_iff`: **the condition.** Two rows that bound one sum from above and from below, by any multiples `a` and `b` of it, hold together for some whole number exactly when the two rounded constants have a sum of at most 0. Nothing
   else about the rows matters: `tight_scale` (a row may be multiplied by any number) and `tight_rename` (the unknowns may come in any order).
 * `lift`: a derivation from the divided rows as one from the request's own, with the divisions as its first lines. The kernel checks that one like any other, so nothing is claimed of it here.
-* `Way`, `look`: the search with this preparation at once, or only where the command's own search has stopped. Both have the command's limits. `after_keeps`: the second way loses no answer.
-* `answer`, `respond`: the command's fast way with that search. The request is read by the command's own program, and so is the table after a stop.
-
-**No command, rule or table reads this module.**
+* `look`: the search of `#logic_neg_find`, since step M170A. Its limits are as they were. The study also compared a second search only after a stop.
 -/
 
 namespace Cleap.Bridge.M174Divide
 
-open Lean Meta Elab
 open Cleap.Bridge.LeastPoint (Con Sol dot)
 open Cleap.Bridge.M20Linear (gcds)
 open Cleap.Bridge.M23Round (ceil Src Rule Line Derivation div_iff)
 open Cleap.Bridge.M135Miss (Barrier)
-open Cleap.Bridge.NegShow (Asked)
-open Cleap.Bridge.NegFind (Found Why)
-open Cleap.Bridge.M144Stops (Watch First Stage Reply within over after)
+open Cleap.Bridge.NegFind (Found)
 
 /-! ## One row -/
 
@@ -156,72 +150,18 @@ def lift (gs : List Con) (D : Derivation) : Derivation :=
 
 /-! ## The search -/
 
-/-- When the rows are divided. -/
-inductive Way where
-  /-- Before the search. -/
-  | first
-  /-- After the command's own search has stopped at a limit, in a second one. -/
-  | after
-  deriving DecidableEq, Repr
-
-/-- The search on the divided rows. -/
-def divided (n : Nat) (gs : List Con) (lim : M92Joint.Limits) : Found × List Barrier :=
+/-- **The command's search**, never inlined, so that the count of heartbeats stands between it and the check. It gets the divided rows. Where no row has a common divisor they are the request's own, and so is the derivation. -/
+@[noinline] def look (n : Nat) (gs : List Con) (lim : M92Joint.Limits) : Unit → Found × List Barrier := fun _ =>
   match M144Stops.look n (gs.map tight) lim () with
-  | (.no D, bs) => (.no (lift gs D), bs)
+  | (.no D, bs) => (.no (if gs.all fun c => gcds c.cs ≤ 1 then D else lift gs D), bs)
   | r => r
 
-/-- **The search with that step**, never inlined, as in the command. Where no row has a common divisor it is the command's, once. -/
-@[noinline] def look (way : Way) (n : Nat) (gs : List Con) (lim : M92Joint.Limits) : Unit → Found × List Barrier := fun _ =>
-  if gs.all fun c => gcds c.cs ≤ 1 then M144Stops.look n gs lim () else
-  match way with
-  | .first => divided n gs lim
-  | .after => match M144Stops.look n gs lim () with
-    | (.stopped w, bs) => match divided n gs lim with
-      | (.stopped _, _) => (.stopped w, bs)
-      | r => r
-    | r => r
-
-/-- **No answer of the command's is lost, and no other reason is given, if its own search comes first.** -/
-theorem after_keeps {n : Nat} {gs : List Con} {lim : M92Joint.Limits} (h : ∀ w, (M144Stops.look n gs lim ()).1 ≠ .stopped w) : look .after n gs lim () = M144Stops.look n gs lim () := by
+/-- **Where no row has a common divisor, it is the search as it was.** -/
+theorem look_plain {n : Nat} {gs : List Con} {lim : M92Joint.Limits} (h : ∀ c ∈ gs, gcds c.cs ≤ 1) : look n gs lim () = M144Stops.look n gs lim () := by
+  have hm : gs.map tight = gs := (List.map_congr_left fun c hc => ite_eq_left (h c hc)).trans (List.map_id' gs)
+  have ha : (gs.all fun c => gcds c.cs ≤ 1) = true := List.all_eq_true.mpr fun c hc => decide_eq_true (h c hc)
   unfold look
-  split
-  · rfl
-  · dsimp only
-    split
-    · rename_i w bs e
-      exact absurd (congrArg Prod.fst e) (h w)
-    · rfl
-
-/-! ## The command's fast way -/
-
-/-- `NegFind.answer`, word for word, but with `look` above. -/
-def answer (way : Way) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Direct := do
-  let stage {α : Type} (s : Stage) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, s, []⟩) (do watch s; x)
-  let ended {α : Type} (s : Stage) (w : Why) (bs : List Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
-  let (p, claim) ← match ← stage .request (NegFind.problem a) with
-    | .ok p => pure p
-    | .error w => ended .request w
-  let ((found, barriers), spent) ← stage .search do
-    let r := look way p.names.length p.rows lim ()
-    return (r, ← over)
-  let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
-  let found ← match found with
-    | .stopped why => ended .search (.stopped why) barriers
-    | .no D =>
-      check (watch .check)
-      let some m ← check (NegFind.read? (Option Nat) p.known.value) | ended .check (.unread "requested value")
-      pure (NegFind.Direct.no p.names p.rows m D)
-    | .yes y =>
-      check (watch .check)
-      let us := y.reverse
-      let some (some r) ← check do NegFind.read? (Option Nat) (← mkAppM p.number #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
-      pure (NegFind.Direct.yes p.names us r)
-  match ← check do NegFind.confirms? (← claim found) with
-  | none => return found
-  | some w => ended .check w
-
-/-- `NegFind.respond` with `answer` above. -/
-def respond (way : Way) (a : Asked) (lim : M92Joint.Limits := NegFind.commandLimits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM Reply := do
-  after watch a (← NegFind.withShare part (answer way watch a lim).run)
+  rw [hm, ha]
+  rcases M144Stops.look n gs lim () with ⟨_ | _ | _, bs⟩ <;> rfl
 
 end Cleap.Bridge.M174Divide

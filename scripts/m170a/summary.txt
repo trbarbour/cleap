@@ -1,0 +1,656 @@
+## Steps M170's and M174's requests
+
+study | requests | by the search, with the study's part | now | the same text
+m170 | 743 | 654 | 654 | 685
+m174 | 134 | 108 | 108 | 134
+no answer lost, none wrong
+names and rows read from the text alone, and right: 328
+another text than with the study's part alone: m170|named|steps(3, 10) 3; m170|named|steps(8, 40) 20; m170|named|evens(0,) 81; m170|named|evens(7,) 3; m170|back|turns(5, 8) 0; m170|back|quoted(3, 17) 16; m170|back|quoted(3, 16) 0; m170|back|boxes(5, 1) 0; m170|back|boxes(5, 1) 12; m170|back|boxes(5, 2) 5; m170|back|boxes(5, 7) 4; m170|back|boxes(50, 3) 0; m170|back|boxes(50, 3) 57; m170|back|crates(5, 1) 4; m170|back|crates(9, 4) 0; m170|back|crates(9, 4) 16; m170|back|trays(5, 1) 4; m170|back|trays(12, 7) 0; m170|back|trays(12, 7) 19; m170|back|evens(1000000000000000000000000000000,) 1000000000000000000000000000001; m170|fallbacks|Cleap/Bridge/M6Client.lean:74:parity.value; m170|named|evens(0,) 1; m170|named|evens(1,) 0; m170|named|evens(6,) 75; m170|named|again(3, 11) 17; m170|named|again(1, 14) 15; m170|back|shades(3, 11) 14; m170|back|turns(5, 8) 3; m170|back|quoted(3, 16) 3; m170|back|ladder(3, 8) 0; m170|back|boxes(0, 1) 0; m170|back|boxes(5, 1) 4; m170|back|boxes(5, 2) 0; m170|back|boxes(5, 2) 12; m170|back|boxes(5, 7) 5; m170|back|boxes(50, 3) 49; m170|back|crates(5, 1) 5; m170|back|crates(9, 4) 8; m170|back|trays(5, 1) 5; m170|back|trays(12, 7) 11; m170|named|steps(3, 10) 0; m170|named|evens(1,) 3; m170|named|evens(6,) 7; m170|named|evens(7,) 0; m170|back|ladder(3, 8) 3; m170|back|tariff(7, 60) 57; m170|back|boxes(0, 1) 7; m170|back|boxes(5, 1) 5; m170|back|boxes(5, 2) 4; m170|back|boxes(5, 7) 0; m170|back|boxes(5, 7) 12; m170|back|boxes(50, 3) 50; m170|back|crates(5, 1) 0; m170|back|crates(5, 1) 12; m170|back|crates(9, 4) 9; m170|back|trays(5, 1) 0; m170|back|trays(5, 1) 12; m170|back|trays(12, 7) 12
+answered by the search before: 487, of these with another text now: 6
+  m174|held|shelves(1, 0)
+    "no result at this input, since these can't hold together:\n  guard 1: 1700·a + 1 ≤ 1700·t\n  guard 2: 1700·t ≤ 1700·a + 1699\n  guard 3: 2600·a ≤ 2600·u\n  guard 4: 2600·u ≤ 2600·a + 2599\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+    "no result at this input, since these can't hold together:\n  guard 1: 1700·a + 1 ≤ 1700·t\n  guard 2: 1700·t ≤ 1700·a + 1699\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  m174|value|dozens(1,) 4
+    "this value is excluded, since these can't hold together:\n  guard 1: 12·a + 1 ≤ 12·t\n  guard 2: 12·t ≤ 12·a + 11\n  the requested value: t ≤ 4\n  the requested value: 4 ≤ t\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+    "this value is excluded, since these can't hold together:\n  guard 1: 12·a + 1 ≤ 12·t\n  guard 2: 12·t ≤ 12·a + 11\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  m170|fallbacks|Cleap/Bridge/M6Client.lean:74:parity.value
+    "this value is excluded, since these can't hold together:\n  guard 2: 2·a ≤ 2·b + 1\n  guard 2: 2·b + 1 ≤ 2·a\n  the requested value: a + b ≤ 3\n  the requested value: 3 ≤ a + b\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+    "this value is excluded, since these can't hold together:\n  guard 2: 2·a ≤ 2·b + 1\n  guard 2: 2·b + 1 ≤ 2·a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  m174|held|shelves(40, 40)
+    "no result at this input, since these can't hold together:\n  guard 3: 2600·a + 40 ≤ 2600·u\n  guard 4: 2600·u ≤ 2600·a + 2599\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+    "no result at this input, since these can't hold together:\n  guard 1: 1700·a + 40 ≤ 1700·t\n  guard 2: 1700·t ≤ 1700·a + 1699\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  m174|held|loose(7, 1999)
+    "no result at this input, since these can't hold together:\n  guard 1: 2000·a + r + 7 ≤ 2000·t\n  guard 2: 2000·t ≤ 2000·a + 1999\n  guard 3: 1 ≤ r\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+    "no result at this input, since these can't hold together:\n  guard 1: 2000·a + r + 7 ≤ 2000·t\n  guard 2: 2000·t ≤ 2000·a + 1999\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  m174|value|invoice(3601,) 2
+    "this value is excluded, since these can't hold together:\n  guard 1: 1500·a + 2100·b ≤ 3601\n  guard 1: 3601 ≤ 1500·a + 2100·b\n  the requested value: a + b ≤ 2\n  the requested value: 2 ≤ a + b\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+    "this value is excluded, since these can't hold together:\n  guard 1: 1500·a + 2100·b ≤ 3601\n  guard 1: 3601 ≤ 1500·a + 2100·b\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+
+## Step M143A's 941 recorded requests
+
+the same reply 932; lost or turned round 0 []; heartbeats -3.9%
+  no (search) to no (search): 2
+  no (table) to no (search): 4
+  open (table) to no (search): 3
+  places|468 parity (Request.value (parity.input 10) (.ofNat 3))
+    "this value is excluded, since these can't hold together:\n  guard 2: 2·a ≤ 2·b + 1\n  guard 2: 2·b + 1 ≤ 2·a\n  the requested value: a + b ≤ 3\n  the requested value: 3 ≤ a + b\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+    "this value is excluded, since these can't hold together:\n  guard 2: 2·a ≤ 2·b + 1\n  guard 2: 2·b + 1 ≤ 2·a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  sample|twos:10^154
+    "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 200..000(155 digits)), x1 ≥ x0 + 1 (guard 1 divided by 200..000(155 digits)); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+    "no result at this input, since these can't hold together:\n  guard 1: 200..000(155 digits)·x0 + 100..000(155 digits) ≤ 200..000(155 digits)·x1\n  guard 2: 200..000(155 digits)·x1 ≤ 200..000(155 digits)·x0 + 100..000(155 digits)\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  sample|twos:10^200
+    "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 200..000(201 digits)), x1 ≥ x0 + 1 (guard 1 divided by 200..000(201 digits)); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+    "no result at this input, since these can't hold together:\n  guard 1: 200..000(201 digits)·x0 + 100..000(201 digits) ≤ 200..000(201 digits)·x1\n  guard 2: 200..000(201 digits)·x1 ≤ 200..000(201 digits)·x0 + 100..000(201 digits)\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  sample|twos:10^307
+    "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 200..000(308 digits)), x1 ≥ x0 + 1 (guard 1 divided by 200..000(308 digits)); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+    "no result at this input, since these can't hold together:\n  guard 1: 200..000(308 digits)·x0 + 100..000(308 digits) ≤ 200..000(308 digits)·x1\n  guard 2: 200..000(308 digits)·x1 ≤ 200..000(308 digits)·x0 + 100..000(308 digits)\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  sample|twos:10^308
+    "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\ncertified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)\nreason: the guards contradict one another: x0 ≥ x1 (guard 2 divided by 200..000(309 digits)), x1 ≥ x0 + 1 (guard 1 divided by 200..000(309 digits)); together x0 ≥ x0 + 1\ncuts of the round, beside the outcome: none"
+    "no result at this input, since these can't hold together:\n  guard 1: 200..000(309 digits)·x0 + 100..000(309 digits) ≤ 200..000(309 digits)·x1\n  guard 2: 200..000(309 digits)·x1 ≤ 200..000(309 digits)·x0 + 100..000(309 digits)\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  sample|strip:907
+    "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: the first 100 ways to raise the private unknowns gave no answer (101 cases left open)\ncuts of the round, beside the outcome: none"
+    "no result at this input, since these can't hold together:\n  guard 1: 907·x1 + 907·x2 + 1 ≤ 907·x0\n  guard 2: 907·x0 ≤ 907·x1 + 907·x2 + 906\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  sample|strip:1009
+    "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: the first 100 ways to raise the private unknowns gave no answer (101 cases left open)\ncuts of the round, beside the outcome: none"
+    "no result at this input, since these can't hold together:\n  guard 1: 1009·x1 + 1009·x2 + 1 ≤ 1009·x0\n  guard 2: 1009·x0 ≤ 1009·x1 + 1009·x2 + 1008\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  sample|strip:10007
+    "asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:\nunanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result\nreason: undecided: the first 100 ways to raise the private unknowns gave no answer (101 cases left open)\ncuts of the round, beside the outcome: none"
+    "no result at this input, since these can't hold together:\n  guard 1: 10007·x1 + 10007·x2 + 1 ≤ 10007·x0\n  guard 2: 10007·x0 ≤ 10007·x1 + 10007·x2 + 10006\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  fallbacks|Cleap/Bridge/M6Client.lean:74:parity.value
+    "this value is excluded, since these can't hold together:\n  guard 2: 2·a ≤ 2·b + 1\n  guard 2: 2·b + 1 ≤ 2·a\n  the requested value: a + b ≤ 3\n  the requested value: 3 ≤ a + b\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+    "this value is excluded, since these can't hold together:\n  guard 2: 2·a ≤ 2·b + 1\n  guard 2: 2·b + 1 ≤ 2·a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+
+## Times, medians of 3
+
+requests | number | s: before | now | before again | kilo-heartbeats: before | now
+answered by the search before | 246 | 34.8 | 23.8 | 34.8 | 171912 | 112646
+new by the search | 271 | 70.1 | 28.4 | 70.2 | 472665 | 123167
+left to the table | 66 | 22.1 | 22.1 | 22.0 | 148278 | 149180
+all | 583 | 126.9 | 74.3 | 127.1 | 792855 | 384993
+more than 100 ms slower: []
+the largest losses, ms: named capped(2, 2) 3: 242, 257; named capped(2, 2) 1: 243, 257; named capped(2, 2) 2: 242, 254; named chosen(2, 2) 5: 420, 432; value dozens(0,) 4: 61, 71
+
+each request: ms before, now, before again; kilo-heartbeats before, now
+  fallbacks Cleap/Bridge/M11Tests.lean:243:three.value: 139, 98, 139; 747, 610
+  fallbacks Cleap/Bridge/M12Tests.lean:164:crowded.value: 179, 127, 182; 996, 806
+  fallbacks Cleap/Bridge/M12Tests.lean:170:three.value: 138, 100, 140; 747, 613
+  fallbacks Cleap/Bridge/M15Tests.lean:213:pinnedSum.value: 134, 86, 134; 613, 450
+  fallbacks Cleap/Bridge/M15Tests.lean:225:round3H.value: 134, 83, 134; 590, 418
+  fallbacks Cleap/Bridge/M5Client.lean:47:sum2.value: 107, 66, 105; 457, 317
+  fallbacks Cleap/Bridge/M5Client.lean:48:sum2.value: 108, 65, 108; 457, 318
+  fallbacks Cleap/Bridge/M5Client.lean:49:sum2.value: 109, 76, 108; 541, 432
+  fallbacks Cleap/Bridge/M5Tests.lean:54:sum2.value: 107, 66, 106; 454, 315
+  fallbacks Cleap/Bridge/M5Tests.lean:55:sum2.value: 105, 64, 106; 453, 313
+  fallbacks Cleap/Bridge/M5Tests.lean:58:sum2.value: 108, 77, 111; 541, 434
+  fallbacks Cleap/Bridge/M5Tests.lean:188:sum2U.value: 128, 81, 128; 549, 386
+  fallbacks Cleap/Bridge/M5Tests.lean:193:sum2U.value: 131, 80, 130; 551, 387
+  fallbacks Cleap/Bridge/M5Tests.lean:232:dbl.value: 102, 64, 102; 442, 305
+  fallbacks Cleap/Bridge/M5Tests.lean:234:sumSS.value: 120, 71, 119; 511, 349
+  fallbacks Cleap/Bridge/M5Tests.lean:236:sumSS.value: 120, 72, 120; 511, 349
+  fallbacks Cleap/Bridge/M5Tests.lean:303:rel2.value: 110, 77, 111; 548, 442
+  fallbacks Cleap/Bridge/M6Client.lean:63:capped.value: 125, 89, 126; 625, 512
+  fallbacks Cleap/Bridge/M6Client.lean:64:capped.value: 122, 75, 121; 517, 367
+  fallbacks Cleap/Bridge/M6Client.lean:65:capped.value: 122, 88, 123; 620, 506
+  fallbacks Cleap/Bridge/M6Client.lean:69:upTo.value: 110, 79, 111; 546, 439
+  fallbacks Cleap/Bridge/M6Client.lean:70:upTo.value: 109, 67, 110; 459, 319
+  fallbacks Cleap/Bridge/M6Client.lean:71:downTo.value: 114, 79, 111; 547, 438
+  fallbacks Cleap/Bridge/M6Client.lean:72:coins.value: 106, 73, 105; 509, 405
+  fallbacks Cleap/Bridge/M6Client.lean:73:coins.value: 103, 63, 101; 428, 302
+  fallbacks Cleap/Bridge/M6Client.lean:74:parity.value: 116, 70, 117; 465, 327
+  fallbacks Cleap/Bridge/M6Tests.lean:145:sum2U.value: 135, 95, 132; 658, 538
+  fallbacks Cleap/Bridge/M7Tests.lean:68:twice.value: 95, 60, 97; 411, 285
+  fallbacks Cleap/Bridge/M7Tests.lean:76:twice.value: 97, 61, 98; 411, 285
+  fallbacks Cleap/Bridge/M7Tests.lean:77:odd.value: 93, 55, 92; 384, 257
+  fallbacks Cleap/Bridge/M7Tests.lean:78:odd.value: 92, 55, 90; 382, 255
+  fallbacks Cleap/Bridge/M7Tests.lean:88:twiceBeside.value: 104, 65, 105; 441, 305
+  fallbacks Cleap/Bridge/M7Tests.lean:180:twice.value: 100, 70, 99; 486, 390
+  fallbacks Cleap/Bridge/M7Tests.lean:200:odd.value: 92, 64, 91; 441, 344
+  fallbacks Cleap/Bridge/M7Tests.lean:220:twiceBeside.value: 108, 76, 108; 532, 421
+  fallbacks Cleap/Bridge/M7Tests.lean:234:twiceBeside.value: 107, 67, 107; 445, 309
+  fallbacks Cleap/Bridge/M8Tests.lean:274:M7Client.climb.value: 119, 72, 119; 499, 346
+  later Cleap/Tests/M103Tests.lean:81:spare.value: 116, 85, 117; 586, 478
+  later Cleap/Tests/M103Tests.lean:95:spare.value: 114, 80, 112; 562, 454
+  later Cleap/Tests/M103Tests.lean:111:spare.value: 113, 81, 111; 571, 463
+  later Cleap/Tests/M115Tests.lean:152:spare.value: 114, 82, 116; 572, 464
+  later Cleap/Tests/M115Tests.lean:158:spare.value: 113, 71, 111; 486, 348
+  later Cleap/Tests/M115Tests.lean:237:spare.value: 115, 82, 114; 577, 471
+  later Cleap/Tests/M50ATests.lean:42:far.value: 129, 90, 132; 642, 505
+  later Cleap/Tests/M50ATests.lean:48:far.value: 126, 76, 124; 524, 356
+  later Cleap/Tests/NegFindTests.lean:142:M9Client.partBare.value: 126, 79, 127; 541, 388
+  later Cleap/Tests/NegFindTests.lean:285:unequal.value: 107, 74, 107; 524, 416
+  ada 7 hours, times 1: 1482, 999, 1487; 8257, 6642
+  ada 9 hours, times 1: 1016, 833, 1007; 4562, 4053
+  held coins(1,) 0: 105, 65, 103; 425, 300
+  held coins(1,) 3: 103, 64, 103; 426, 300
+  held coins(7,) 0: 103, 64, 103; 425, 300
+  held coins(7,) 3: 102, 64, 104; 426, 300
+  held coins(8,) 1: 105, 64, 104; 425, 300
+  held coins(8,) 2: 105, 74, 104; 506, 401
+  held coins(8,) 3: 104, 65, 105; 426, 300
+  held coins(23,) 4: 103, 64, 104; 426, 300
+  held coins(23,) 5: 106, 75, 108; 507, 402
+  held coins(23,) 6: 109, 70, 113; 427, 302
+  held coins(23,) 7: 106, 73, 106; 507, 402
+  held coins(23,) 8: 104, 65, 105; 426, 300
+  held coins(60,) 11: 107, 66, 105; 426, 300
+  held coins(60,) 12: 107, 75, 106; 506, 402
+  held coins(60,) 13: 109, 69, 110; 427, 302
+  held coins(60,) 20: 106, 74, 108; 507, 403
+  held coins(60,) 21: 105, 65, 105; 426, 300
+  held packs(29, 1) 0: 146, 83, 145; 566, 353
+  held packs(29, 1) 3: 156, 97, 160; 572, 359
+  held packs(31, 1) 2: 145, 85, 146; 566, 353
+  held packs(31, 1) 3: 150, 104, 153; 702, 541
+  held packs(31, 1) 4: 159, 93, 158; 573, 360
+  held packs(47, 3) 4: 157, 95, 157; 573, 361
+  held packs(47, 3) 5: 153, 107, 156; 709, 548
+  held packs(47, 3) 6: 159, 95, 158; 573, 360
+  held packs(60, 0) 5: 151, 84, 147; 565, 353
+  held packs(60, 0) 6: 152, 104, 152; 701, 540
+  held packs(60, 0) 7: 153, 91, 153; 571, 359
+  held packs(60, 0) 10: 152, 104, 156; 702, 540
+  held packs(60, 0) 11: 149, 84, 147; 566, 353
+  held packs(60, 4) 3: 149, 83, 148; 566, 353
+  held packs(60, 4) 4: 151, 105, 152; 701, 540
+  held packs(60, 4) 9: 156, 94, 158; 573, 360
+  held packs(60, 4) 10: 154, 105, 153; 702, 542
+  held packs(60, 4) 11: 148, 85, 150; 566, 353
+  held mixed(0,) 0: 131, 72, 133; 509, 297
+  held mixed(0,) 1: 135, 90, 134; 595, 449
+  held mixed(0,) 2: 135, 73, 133; 510, 299
+  held mixed(1,) 0: 135, 75, 134; 510, 298
+  held mixed(1,) 1: 135, 90, 138; 596, 451
+  held mixed(1,) 2: 142, 79, 143; 512, 300
+  held mixed(1,) 4: 135, 91, 136; 595, 451
+  held mixed(1,) 5: 134, 72, 134; 510, 299
+  held mixed(2,) 0: 131, 72, 133; 510, 299
+  held mixed(2,) 1: 137, 91, 134; 597, 454
+  held mixed(2,) 2: 141, 78, 139; 511, 299
+  held mixed(2,) 7: 132, 91, 133; 595, 453
+  held mixed(2,) 8: 134, 72, 136; 511, 299
+  held mixed(9,) 0: 134, 73, 133; 510, 299
+  held mixed(9,) 1: 134, 93, 135; 597, 454
+  held mixed(9,) 2: 141, 79, 144; 512, 301
+  held mixed(9,) 28: 134, 91, 133; 595, 453
+  held mixed(9,) 29: 139, 72, 133; 511, 299
+  held doubled(0, 0) 0: 152, 110, 153; 677, 551
+  held doubled(0, 0) 1: 147, 84, 147; 576, 349
+  held doubled(3, 5) 5: 150, 84, 150; 578, 353
+  held doubled(3, 5) 6: 155, 111, 156; 687, 562
+  held doubled(3, 5) 7: 154, 87, 150; 581, 354
+  held doubled(3, 5) 10: 156, 111, 153; 686, 561
+  held doubled(3, 5) 11: 149, 87, 150; 580, 354
+  held doubled(4, 3) 0: 149, 85, 152; 579, 353
+  held doubled(4, 3) 3: 152, 86, 153; 578, 352
+  held doubled(10, 12) 19: 150, 86, 152; 580, 354
+  held doubled(10, 12) 20: 158, 115, 155; 687, 562
+  held doubled(10, 12) 21: 154, 87, 155; 581, 354
+  held doubled(10, 12) 24: 156, 112, 155; 686, 561
+  held doubled(10, 12) 25: 150, 86, 151; 580, 354
+  held shifted(0, 2) 0: 140, 95, 138; 616, 472
+  held shifted(0, 2) 4: 137, 92, 137; 618, 474
+  held shifted(0, 2) 5: 132, 74, 138; 517, 310
+  held shifted(2, 5) 3: 140, 74, 138; 517, 311
+  held shifted(2, 5) 4: 138, 94, 138; 620, 477
+  held shifted(2, 5) 10: 139, 94, 139; 620, 477
+  held shifted(2, 5) 11: 135, 74, 136; 517, 311
+  held shifted(3, 2) 0: 134, 74, 136; 517, 310
+  held shifted(3, 2) 3: 136, 74, 134; 516, 309
+  held shifted(4, 9) 7: 138, 77, 142; 517, 311
+  held shifted(4, 9) 8: 141, 97, 141; 620, 477
+  held shifted(4, 9) 18: 141, 93, 138; 620, 477
+  held shifted(4, 9) 19: 135, 75, 134; 517, 311
+  choice either(0,) 0: 218, 212, 218; 1469, 1450
+  choice either(0,) 1: 310, 301, 303; 2061, 2041
+  choice either(0,) 2: 464, 466, 457; 3197, 3178
+  choice either(2,) 0: 229, 223, 228; 1476, 1456
+  choice either(2,) 5: 323, 315, 316; 2073, 2053
+  choice either(2,) 6: 470, 468, 463; 3209, 3189
+  choice either(5,) 0: 228, 223, 226; 1484, 1464
+  choice either(5,) 11: 324, 320, 322; 2088, 2069
+  choice either(5,) 12: 471, 470, 467; 3225, 3205
+  named packs(31, 3) 2: 268, 86, 268; 1876, 366
+  named packs(31, 3) 3: 274, 108, 263; 1878, 580
+  named packs(31, 3) 4: 266, 84, 266; 1880, 366
+  named packs(31, 2) 0: 260, 87, 261; 1871, 366
+  named packs(31, 2) 3: 267, 84, 265; 1878, 366
+  named packs(47, 5) 4: 266, 92, 264; 1880, 373
+  named packs(47, 5) 5: 262, 107, 266; 1883, 582
+  named packs(47, 5) 6: 263, 84, 264; 1885, 366
+  named packs(60, 12) 3: 263, 86, 268; 1878, 366
+  named packs(60, 12) 4: 267, 107, 264; 1880, 576
+  named packs(60, 12) 9: 263, 96, 267; 1893, 373
+  named packs(60, 12) 10: 268, 108, 266; 1895, 577
+  named packs(60, 12) 11: 270, 85, 264; 1897, 366
+  named week(0, 0, 0) 0: 315, 156, 323; 2358, 852
+  named week(0, 0, 0) 1: 326, 123, 316; 2361, 521
+  named week(12, 28, 8) 3: 319, 122, 319; 2369, 538
+  named week(12, 28, 8) 4: 318, 162, 320; 2371, 880
+  named week(12, 28, 8) 5: 328, 124, 326; 2373, 537
+  named week(13, 31, 8) 4: 323, 128, 325; 2371, 538
+  named week(13, 31, 8) 5: 323, 163, 326; 2373, 884
+  named week(13, 31, 8) 6: 322, 123, 327; 2376, 537
+  named week(12, 27, 8) 0: 324, 126, 320; 2362, 537
+  named week(12, 27, 8) 3: 323, 125, 328; 2368, 537
+  named week(13, 45, 4) 4: 325, 125, 325; 2371, 536
+  named week(13, 45, 4) 5: 324, 163, 326; 2373, 884
+  named week(13, 45, 4) 8: 326, 165, 325; 2381, 880
+  named week(13, 45, 4) 9: 326, 126, 327; 2383, 538
+  named steps(0, 0) 0: 183, 95, 184; 1174, 391
+  named steps(0, 0) 3: 184, 96, 190; 1181, 392
+  named steps(0, 1) 2: 187, 98, 186; 1180, 397
+  named steps(0, 1) 3: 189, 132, 188; 1183, 661
+  named steps(0, 1) 4: 187, 101, 189; 1185, 397
+  named steps(3, 11) 10: 190, 103, 188; 1200, 397
+  named steps(3, 11) 11: 191, 134, 193; 1202, 663
+  named steps(3, 11) 12: 192, 102, 189; 1204, 397
+  named steps(3, 10) 0: 186, 102, 191; 1176, 397
+  named steps(3, 10) 3: 190, 100, 189; 1183, 396
+  named steps(8, 40) 18: 191, 101, 194; 1219, 397
+  named steps(8, 40) 19: 191, 135, 194; 1221, 665
+  named steps(8, 40) 20: 190, 100, 190; 1224, 397
+  named steps(8, 40) 57: 200, 135, 203; 1314, 667
+  named steps(8, 40) 58: 200, 101, 200; 1316, 397
+  named evens(0,) 0: 215, 93, 213; 1396, 463
+  named evens(0,) 1: 213, 73, 212; 1399, 293
+  named evens(0,) 80: 234, 94, 235; 1589, 465
+  named evens(0,) 81: 235, 73, 237; 1592, 293
+  named evens(1,) 0: 214, 75, 214; 1396, 293
+  named evens(1,) 3: 214, 76, 216; 1404, 294
+  named evens(6,) 5: 216, 76, 220; 1408, 294
+  named evens(6,) 6: 216, 96, 215; 1411, 465
+  named evens(6,) 7: 216, 74, 217; 1413, 294
+  named evens(6,) 74: 233, 95, 233; 1575, 467
+  named evens(6,) 75: 236, 74, 234; 1577, 294
+  named evens(7,) 0: 217, 75, 217; 1396, 294
+  named evens(7,) 3: 215, 74, 218; 1404, 294
+  named trio(0, 0) 0: 167, 114, 168; 762, 584
+  named trio(0, 0) 1: 169, 91, 166; 626, 381
+  named trio(2, 2) 5: 163, 91, 162; 627, 382
+  named trio(2, 2) 6: 167, 116, 165; 765, 589
+  named trio(2, 2) 7: 164, 91, 161; 627, 382
+  named trio(3, 2) 0: 168, 91, 161; 630, 386
+  named trio(3, 2) 3: 162, 91, 162; 629, 385
+  named trio(4, 9) 11: 164, 92, 163; 630, 386
+  named trio(4, 9) 12: 168, 117, 171; 771, 599
+  named trio(4, 9) 27: 166, 116, 166; 770, 597
+  named trio(4, 9) 28: 162, 93, 163; 630, 386
+  named chosen(2, 2) 1: 413, 422, 413; 2777, 2803
+  named chosen(2, 2) 2: 426, 424, 417; 2779, 2804
+  named chosen(2, 2) 4: 427, 431, 432; 2784, 2810
+  named chosen(2, 2) 5: 420, 432, 424; 2786, 2812
+  named chosen(3, 2) 0: 420, 428, 423; 2776, 2804
+  named chosen(3, 2) 3: 425, 424, 423; 2783, 2810
+  named chosen(0, 5) 0: 428, 421, 423; 2775, 2802
+  named chosen(0, 5) 10: 429, 426, 437; 2800, 2828
+  named chosen(0, 5) 11: 428, 436, 433; 2802, 2830
+  named capped(2, 2) 1: 243, 257, 243; 1554, 1616
+  named capped(2, 2) 2: 242, 254, 247; 1556, 1617
+  named capped(2, 2) 3: 242, 257, 246; 1558, 1621
+  named capped(2, 2) 4: 243, 251, 241; 1561, 1623
+  named capped(3, 2) 0: 241, 250, 243; 1553, 1617
+  named capped(3, 2) 3: 245, 254, 247; 1560, 1623
+  named capped(0, 5) 0: 242, 248, 242; 1553, 1616
+  named capped(0, 5) 6: 240, 250, 246; 1567, 1632
+  named capped(0, 5) 7: 246, 253, 242; 1570, 1634
+  named backward(0, 1) 0: 283, 116, 279; 1864, 466
+  named backward(0, 1) 3: 276, 118, 275; 1871, 467
+  named backward(3, 3) 2: 274, 115, 280; 1867, 463
+  named backward(3, 3) 3: 275, 154, 276; 1870, 780
+  named backward(3, 3) 4: 278, 115, 272; 1872, 463
+  named backward(2, 4) 1: 279, 115, 282; 1866, 468
+  named backward(2, 4) 2: 276, 158, 274; 1869, 785
+  named backward(2, 4) 6: 274, 155, 271; 1878, 788
+  named backward(2, 4) 7: 277, 117, 279; 1881, 468
+  named backward(5, 9) 4: 276, 117, 281; 1874, 468
+  named backward(5, 9) 5: 279, 158, 275; 1876, 787
+  named backward(5, 9) 11: 283, 158, 282; 1890, 788
+  named backward(5, 9) 12: 286, 116, 288; 1893, 468
+  named backward(6, 5) 0: 281, 115, 283; 1864, 467
+  named backward(6, 5) 3: 277, 114, 277; 1871, 468
+  named again(0, 6) 11: 203, 102, 205; 1282, 400
+  named again(0, 6) 12: 205, 142, 202; 1285, 683
+  named again(0, 6) 13: 206, 105, 205; 1287, 401
+  named again(0, 5) 0: 198, 103, 202; 1256, 399
+  named again(0, 5) 3: 197, 102, 202; 1263, 400
+  named again(3, 11) 15: 201, 105, 203; 1292, 401
+  named again(3, 11) 16: 207, 145, 207; 1294, 684
+  named again(3, 11) 17: 207, 106, 205; 1297, 401
+  named again(1, 14) 13: 203, 103, 200; 1287, 400
+  named again(1, 14) 14: 204, 141, 206; 1290, 682
+  named again(1, 14) 15: 209, 106, 212; 1292, 400
+  named again(1, 14) 26: 210, 145, 210; 1319, 684
+  named again(1, 14) 27: 209, 107, 210; 1321, 401
+  named balance(1,) 0: 283, 110, 295; 1946, 445
+  named balance(1,) 3: 286, 119, 292; 1953, 449
+  named balance(2,) 5: 288, 119, 287; 1957, 449
+  named balance(2,) 6: 284, 149, 299; 1960, 750
+  named balance(2,) 7: 288, 117, 286; 1962, 449
+  named balance(4,) 5: 292, 119, 286; 1958, 450
+  named balance(4,) 6: 283, 148, 288; 1960, 750
+  named balance(4,) 7: 291, 124, 290; 1962, 454
+  named balance(4,) 14: 292, 150, 292; 1979, 751
+  named balance(4,) 15: 290, 116, 293; 1982, 449
+  named balance(7,) 5: 288, 119, 289; 1958, 450
+  named balance(7,) 6: 287, 149, 293; 1960, 750
+  named balance(7,) 7: 293, 127, 292; 1962, 452
+  named balance(7,) 26: 293, 146, 293; 2008, 751
+  named balance(7,) 27: 289, 116, 296; 2010, 449
+  named fork(2, 2) 3: 441, 438, 439; 2855, 2881
+  named fork(2, 2) 4: 440, 441, 441; 2858, 2883
+  named fork(2, 2) 5: 437, 440, 442; 2860, 2886
+  named fork(2, 2) 6: 440, 441, 446; 2862, 2888
+  named fork(3, 2) 0: 438, 446, 441; 2850, 2878
+  named fork(3, 2) 3: 437, 436, 447; 2857, 2884
+  named fork(1, 4) 1: 443, 444, 441; 2852, 2879
+  named fork(1, 4) 2: 444, 439, 445; 2854, 2883
+  named fork(1, 4) 9: 440, 443, 446; 2871, 2899
+  named fork(1, 4) 10: 439, 445, 443; 2874, 2902
+  undefined M154.HeldAny.packs: 60, 60, 60; 399, 399
+  undefined M164.HeldValues.backward: 44, 44, 46; 303, 303
+  undefined M154.HeldAny.chosen: 54, 55, 55; 360, 360
+  back packs(29, 9) 0: 273, 89, 277; 1871, 366
+  back packs(29, 9) 3: 279, 101, 274; 1878, 373
+  back packs(47, 4) 0: 272, 88, 268; 1871, 366
+  back packs(47, 4) 3: 266, 87, 275; 1878, 366
+  back packs(60, 4) 3: 274, 87, 277; 1878, 366
+  back packs(60, 4) 4: 282, 110, 278; 1880, 575
+  back packs(60, 4) 5: 272, 88, 275; 1883, 366
+  back packs(60, 3) 0: 271, 87, 273; 1871, 366
+  back packs(60, 3) 3: 275, 86, 277; 1878, 365
+  back week(13, 30, 8) 0: 323, 125, 324; 2362, 537
+  back week(13, 30, 8) 3: 322, 126, 323; 2369, 537
+  back week(12, 28, 1) 0: 330, 126, 327; 2361, 537
+  back week(12, 28, 1) 3: 333, 128, 328; 2369, 538
+  back week(9, 23, 1) 0: 329, 123, 327; 2361, 537
+  back week(9, 23, 1) 3: 323, 126, 329; 2369, 538
+  back tiers(10, 2) 4: 265, 98, 265; 1785, 392
+  back tiers(10, 2) 5: 270, 124, 266; 1788, 630
+  back tiers(10, 2) 6: 263, 106, 261; 1790, 395
+  back tiers(10, 2) 11: 266, 124, 269; 1802, 631
+  back tiers(10, 2) 12: 267, 106, 268; 1804, 395
+  back tiers(5, 2) 4: 265, 97, 268; 1785, 392
+  back tiers(5, 2) 5: 265, 125, 270; 1788, 629
+  back tiers(5, 2) 6: 261, 97, 267; 1790, 392
+  back tiers(4, 2) 0: 260, 97, 264; 1776, 392
+  back tiers(4, 2) 3: 263, 96, 264; 1783, 392
+  back tiers(1, 0) 0: 261, 96, 258; 1776, 390
+  back tiers(1, 0) 1: 263, 122, 269; 1778, 623
+  back tiers(1, 0) 2: 261, 99, 262; 1780, 392
+  back tiers(0, 0) 0: 263, 94, 260; 1774, 385
+  back tiers(0, 0) 3: 257, 93, 261; 1781, 387
+  back shades(3, 11) 12: 205, 129, 207; 1318, 467
+  back shades(3, 11) 13: 208, 168, 202; 1321, 808
+  back shades(3, 11) 14: 208, 118, 206; 1323, 462
+  back shades(3, 10) 0: 200, 119, 204; 1289, 461
+  back shades(3, 10) 3: 199, 116, 201; 1296, 460
+  back shades(0, 3) 4: 199, 127, 201; 1299, 466
+  back shades(0, 3) 5: 202, 169, 202; 1301, 805
+  back shades(0, 3) 6: 205, 121, 206; 1304, 462
+  back shades(0, 2) 0: 203, 117, 203; 1289, 460
+  back shades(0, 2) 3: 204, 124, 200; 1296, 465
+  back turns(5, 9) 9: 198, 99, 199; 1265, 389
+  back turns(5, 9) 10: 196, 136, 197; 1268, 657
+  back turns(5, 9) 11: 199, 102, 199; 1270, 390
+  back turns(5, 8) 0: 196, 100, 196; 1244, 390
+  back turns(5, 8) 3: 199, 101, 198; 1251, 390
+  back turns(0, 0) 0: 198, 142, 199; 1242, 648
+  back turns(0, 0) 1: 195, 100, 194; 1244, 386
+  back turns(40, 45) 49: 211, 102, 207; 1362, 390
+  back turns(40, 45) 50: 204, 132, 207; 1364, 659
+  back turns(40, 45) 51: 209, 100, 209; 1367, 390
+  back turns(40, 44) 0: 193, 97, 195; 1244, 390
+  back turns(40, 44) 3: 193, 100, 198; 1251, 390
+  back quoted(3, 17) 16: 186, 110, 187; 1216, 418
+  back quoted(3, 17) 17: 190, 140, 191; 1218, 691
+  back quoted(3, 17) 18: 189, 102, 186; 1221, 418
+  back quoted(3, 16) 0: 186, 106, 184; 1177, 418
+  back quoted(3, 16) 3: 191, 106, 185; 1184, 417
+  back quoted(0, 5) 4: 185, 105, 186; 1187, 418
+  back quoted(0, 5) 5: 185, 140, 189; 1189, 687
+  back quoted(0, 5) 6: 187, 104, 187; 1191, 418
+  back quoted(0, 4) 0: 185, 104, 185; 1177, 416
+  back quoted(0, 4) 3: 186, 106, 188; 1184, 418
+  back spare(5, 4) 5: 262, 83, 261; 1788, 345
+  back spare(5, 4) 6: 262, 110, 265; 1790, 551
+  back spare(5, 4) 7: 258, 89, 258; 1793, 348
+  back spare(5, 4) 8: 263, 109, 264; 1795, 551
+  back spare(5, 4) 9: 263, 83, 262; 1797, 346
+  back spare(7, 4) 0: 259, 83, 261; 1776, 346
+  back spare(7, 4) 3: 258, 83, 260; 1783, 346
+  back spare(0, 1) 0: 256, 81, 257; 1776, 344
+  back spare(0, 1) 3: 260, 83, 263; 1783, 346
+  back spare(0, 2) 1: 261, 83, 261; 1778, 346
+  back spare(0, 2) 2: 258, 108, 259; 1780, 548
+  back spare(0, 2) 3: 258, 82, 259; 1783, 346
+  back ladder(0, 0) 0: 200, 84, 197; 1238, 338
+  back ladder(0, 0) 3: 204, 85, 201; 1245, 339
+  back ladder(0, 3) 1: 200, 86, 200; 1242, 344
+  back ladder(0, 3) 2: 197, 118, 196; 1244, 565
+  back ladder(0, 3) 4: 199, 118, 199; 1249, 566
+  back ladder(0, 3) 5: 199, 84, 204; 1252, 344
+  back ladder(3, 9) 9: 197, 87, 198; 1261, 343
+  back ladder(3, 9) 10: 201, 117, 203; 1264, 567
+  back ladder(3, 9) 11: 206, 84, 203; 1266, 344
+  back ladder(3, 8) 0: 198, 87, 197; 1240, 344
+  back ladder(3, 8) 3: 208, 87, 200; 1247, 343
+  back ladder(10, 26) 21: 204, 87, 206; 1290, 344
+  back ladder(10, 26) 22: 201, 117, 201; 1293, 567
+  back ladder(10, 26) 27: 204, 115, 205; 1305, 570
+  back ladder(10, 26) 28: 205, 83, 205; 1307, 344
+  back fixed(0,) 0: 225, 65, 229; 1466, 266
+  back fixed(0,) 1: 230, 84, 230; 1468, 414
+  back fixed(0,) 2: 229, 65, 229; 1471, 268
+  back fixed(1,) 1: 229, 65, 228; 1469, 267
+  back fixed(1,) 2: 228, 86, 232; 1471, 415
+  back fixed(1,) 3: 228, 65, 230; 1473, 268
+  back fixed(8,) 8: 229, 65, 229; 1485, 267
+  back fixed(8,) 9: 232, 85, 230; 1488, 418
+  back fixed(8,) 10: 228, 65, 236; 1490, 269
+  back fixed(31,) 31: 238, 65, 238; 1541, 267
+  back fixed(31,) 32: 234, 84, 236; 1543, 417
+  back fixed(31,) 33: 238, 65, 238; 1546, 269
+  back tariff(0, 0) 0: 228, 140, 230; 1445, 669
+  back tariff(0, 0) 1: 229, 101, 230; 1447, 391
+  back tariff(2, 5) 0: 230, 101, 231; 1446, 396
+  back tariff(2, 5) 3: 231, 102, 232; 1454, 396
+  back tariff(2, 6) 5: 233, 102, 232; 1458, 396
+  back tariff(2, 6) 6: 232, 143, 231; 1461, 675
+  back tariff(2, 6) 7: 229, 101, 235; 1463, 396
+  back tariff(4, 33) 11: 231, 101, 234; 1473, 396
+  back tariff(4, 33) 12: 232, 140, 232; 1475, 677
+  back tariff(4, 33) 13: 235, 104, 235; 1478, 396
+  back tariff(4, 33) 32: 237, 147, 239; 1523, 677
+  back tariff(4, 33) 33: 237, 100, 238; 1526, 395
+  back tariff(7, 60) 20: 235, 101, 238; 1494, 396
+  back tariff(7, 60) 21: 233, 143, 238; 1497, 677
+  back tariff(7, 60) 22: 232, 103, 233; 1499, 396
+  back tariff(7, 60) 56: 238, 142, 240; 1581, 677
+  back tariff(7, 60) 57: 239, 101, 240; 1584, 396
+  back boxes(5, 0) 0: 270, 79, 270; 1857, 338
+  back boxes(5, 0) 4: 274, 79, 275; 1867, 339
+  back boxes(5, 0) 5: 273, 100, 273; 1869, 528
+  back boxes(5, 0) 12: 276, 100, 273; 1886, 529
+  back boxes(0, 1) 0: 269, 83, 275; 1857, 338
+  back boxes(0, 1) 7: 278, 82, 277; 1874, 339
+  back boxes(5, 1) 0: 274, 81, 277; 1857, 339
+  back boxes(5, 1) 4: 281, 83, 278; 1867, 339
+  back boxes(5, 1) 5: 280, 82, 279; 1869, 338
+  back boxes(5, 1) 12: 277, 81, 280; 1886, 339
+  back boxes(5, 2) 0: 279, 81, 278; 1857, 339
+  back boxes(5, 2) 4: 276, 80, 278; 1867, 339
+  back boxes(5, 2) 5: 276, 82, 279; 1869, 338
+  back boxes(5, 2) 12: 274, 80, 275; 1886, 339
+  back boxes(5, 7) 0: 270, 80, 270; 1857, 339
+  back boxes(5, 7) 4: 274, 79, 274; 1867, 339
+  back boxes(5, 7) 5: 271, 80, 268; 1869, 338
+  back boxes(5, 7) 12: 281, 83, 280; 1886, 339
+  back boxes(50, 3) 0: 274, 81, 273; 1857, 339
+  back boxes(50, 3) 49: 283, 82, 288; 1975, 339
+  back boxes(50, 3) 50: 285, 79, 291; 1978, 338
+  back boxes(50, 3) 57: 286, 79, 284; 1994, 339
+  back crates(5, 0) 0: 325, 97, 329; 2351, 411
+  back crates(5, 0) 4: 323, 97, 325; 2360, 413
+  back crates(5, 0) 5: 330, 122, 326; 2363, 657
+  back crates(5, 0) 12: 336, 121, 329; 2380, 659
+  back crates(5, 1) 0: 325, 97, 330; 2351, 413
+  back crates(5, 1) 4: 329, 97, 327; 2361, 413
+  back crates(5, 1) 5: 332, 97, 324; 2363, 412
+  back crates(5, 1) 12: 334, 96, 334; 2380, 413
+  back crates(9, 4) 0: 330, 98, 332; 2351, 413
+  back crates(9, 4) 8: 331, 97, 331; 2370, 413
+  back crates(9, 4) 9: 324, 96, 330; 2373, 412
+  back crates(9, 4) 16: 337, 98, 332; 2389, 413
+  back trays(5, 0) 0: 282, 90, 284; 1921, 378
+  back trays(5, 0) 4: 284, 91, 288; 1931, 380
+  back trays(5, 0) 5: 286, 115, 288; 1933, 607
+  back trays(5, 0) 12: 285, 116, 283; 1950, 608
+  back trays(5, 1) 0: 282, 91, 283; 1921, 379
+  back trays(5, 1) 4: 287, 91, 285; 1931, 380
+  back trays(5, 1) 5: 286, 91, 288; 1933, 378
+  back trays(5, 1) 12: 291, 92, 287; 1950, 380
+  back trays(12, 7) 0: 282, 91, 282; 1921, 379
+  back trays(12, 7) 11: 292, 92, 283; 1948, 380
+  back trays(12, 7) 12: 293, 91, 285; 1950, 379
+  back trays(12, 7) 19: 288, 90, 285; 1967, 380
+  back trio(1000000000000000000000000000000, 1000000000000000000000000000000) 2999999999999999999999999999999: 159, 89, 160; 628, 382
+  back trio(1000000000000000000000000000000, 1000000000000000000000000000000) 3000000000000000000000000000000: 165, 113, 168; 766, 590
+  back trio(1000000000000000000000000000000, 1000000000000000000000000000000) 3000000000000000000000000000001: 158, 92, 163; 628, 382
+  back evens(1000000000000000000000000000000,) 999999999999999999999999999998: 704, 74, 715; 7326, 295
+  back evens(1000000000000000000000000000000,) 1000000000000000000000000000000: 704, 93, 716; 7325, 466
+  back evens(1000000000000000000000000000000,) 1000000000000000000000000000001: 708, 74, 705; 7325, 295
+  back evens(1000000000000000000000000000000,) 1000000000000000000000000000004: 709, 93, 722; 7326, 468
+  nine boxes(0, 1): 479, 76, 492; 3106, 318
+  nine boxes(5, 1): 475, 76, 474; 3106, 318
+  nine boxes(5, 2): 477, 76, 472; 3094, 318
+  nine boxes(5, 7): 458, 77, 461; 3031, 318
+  nine boxes(50, 3): 471, 76, 479; 3083, 318
+  nine crates(5, 1): 456, 94, 454; 3522, 389
+  nine crates(9, 4): 461, 93, 457; 3501, 389
+  nine trays(5, 1): 475, 87, 475; 3150, 359
+  nine trays(12, 7): 437, 85, 441; 3008, 359
+  near boxes(0, 0): 96, 96, 95; 496, 496
+  near boxes(5, 0): 104, 99, 104; 535, 509
+  near boxes(50, 0): 106, 99, 104; 535, 509
+  near boxes(5, 1999): 80, 77, 80; 342, 318
+  near crates(5, 0): 130, 124, 132; 691, 635
+  near crates(9, 0): 132, 126, 132; 691, 635
+  near crates(5, 1199): 100, 95, 100; 439, 389
+  near trays(5, 0): 118, 114, 118; 611, 587
+  near trays(12, 0): 120, 116, 122; 611, 587
+  near trays(5, 2999): 89, 87, 89; 379, 359
+  held pallets(0, 0): 104, 103, 104; 525, 525
+  held pallets(0, 1349): 105, 105, 104; 532, 532
+  held pallets(1, 1349): 153, 81, 154; 815, 334
+  held pallets(900, 1350): 104, 103, 104; 534, 534
+  held pallets(901, 1350): 77, 82, 78; 333, 334
+  held pallets(901, 2699): 143, 81, 145; 790, 334
+  held pallets(901, 2700): 169, 103, 168; 992, 536
+  held invoice(3600,): 59, 57, 60; 284, 276
+  held invoice(3601,): 59, 57, 60; 223, 212
+  held invoice(3900,): 62, 66, 63; 224, 215
+  held invoice(9000,): 56, 57, 56; 275, 275
+  held invoice(9150,): 61, 59, 60; 223, 212
+  held invoice(600,): 101, 69, 101; 374, 215
+  held shelves(0, 0): 98, 100, 98; 501, 502
+  held shelves(0, 1): 175, 79, 173; 1141, 325
+  held shelves(1, 0): 197, 79, 196; 1178, 325
+  held shelves(40, 40): 169, 78, 170; 944, 321
+  held dozens(0,): 55, 56, 55; 272, 272
+  held dozens(1,): 57, 58, 57; 211, 208
+  held dozens(11,): 56, 57, 58; 210, 208
+  held carried(0,): 65, 64, 64; 324, 324
+  held carried(1,): 101, 100, 101; 362, 363
+  held carried(1000,): 100, 100, 102; 363, 363
+  held carried(2000,): 65, 65, 65; 325, 325
+  held loose(0, 1999): 183, 75, 183; 1172, 281
+  held loose(0, 2000): 77, 77, 78; 391, 391
+  held loose(1999, 2000): 77, 77, 76; 392, 392
+  held loose(2000, 2000): 71, 74, 71; 277, 277
+  held loose(7, 1999): 189, 74, 188; 1174, 281
+  value invoice(3600,) 2: 109, 77, 109; 504, 400
+  value invoice(3600,) 3: 108, 68, 106; 424, 299
+  value invoice(3601,) 2: 114, 69, 115; 436, 299
+  value dozens(0,) 4: 61, 71, 61; 301, 369
+  value dozens(1,) 4: 65, 62, 67; 239, 269
+  nested trio(0, 0): 113, 115, 114; 560, 560
+  nested trio(2, 2): 112, 114, 114; 564, 564
+  nested trio(3, 2): 87, 87, 87; 361, 361
+  nested trio(4, 9): 115, 118, 116; 574, 574
+  nested trio(1000000000000000000000000000000, 7): 87, 87, 87; 361, 361
+  nested trio(1000000000000000000000000000000, 1000000000000000000000000000000): 116, 118, 117; 564, 565
+  named packs(31, 3): 114, 114, 117; 560, 560
+  named packs(31, 2): 85, 85, 85; 345, 345
+  named packs(29, 9): 95, 94, 95; 351, 351
+  named packs(47, 5): 116, 116, 117; 562, 562
+  named packs(47, 4): 95, 94, 94; 351, 351
+  named packs(60, 4): 112, 113, 113; 555, 555
+  named packs(60, 3): 86, 85, 85; 345, 345
+  named week(0, 0, 0): 167, 165, 165; 825, 825
+  named week(12, 28, 8): 172, 172, 170; 852, 852
+  named week(12, 27, 8): 123, 123, 123; 509, 509
+  named week(13, 31, 8): 170, 175, 172; 856, 856
+  named week(13, 30, 8): 123, 123, 123; 509, 509
+  named week(12, 28, 1): 124, 125, 124; 509, 509
+  named week(9, 23, 1): 150, 148, 149; 540, 541
+  named steps(0, 0): 95, 94, 96; 372, 372
+  named steps(0, 1): 141, 138, 140; 641, 641
+  named steps(3, 11): 138, 137, 137; 645, 645
+  named steps(3, 10): 99, 96, 99; 378, 377
+  named steps(8, 40): 138, 138, 140; 645, 645
+  named evens(0,): 96, 96, 96; 445, 445
+  named evens(1,): 71, 71, 71; 275, 274
+  named evens(6,): 97, 96, 96; 448, 448
+  named evens(7,): 70, 72, 71; 275, 275
+  named evens(1000000000000000000000000000000,): 96, 97, 96; 448, 448
+  named evens(1000000000000000000000000000001,): 73, 72, 71; 275, 275
+  named boxes(0, 1999): 82, 79, 84; 343, 320
+  other chosen(2, 2): 346, 341, 340; 2225, 2225
+  other chosen(3, 2): 340, 348, 336; 2229, 2229
+  other chosen(0, 5): 334, 331, 335; 2229, 2229
+  other capped(2, 2): 235, 235, 239; 1593, 1593
+  other capped(3, 2): 238, 236, 238; 1597, 1597
+  other capped(0, 5): 245, 240, 239; 1597, 1597
+  existing A4Tests.lean:188:cs.any: 166, 167, 167; 1001, 1001
+  existing A4Tests.lean:190:cs.any: 163, 165, 165; 980, 980
+  existing M7MaxTests.lean:56:maxF.any: 222, 227, 223; 1421, 1421
+  existing M8Tests.lean:40:sides.any: 1212, 1206, 1203; 9733, 9733
+  existing M8Tests.lean:41:sides.any: 202, 197, 196; 1241, 1241
+  existing M8Tests.lean:44:unreadSide.any: 319, 313, 322; 2040, 2040
+  existing M8Tests.lean:45:sidesBare.any: 1220, 1217, 1200; 9774, 9774
+  existing M8Tests.lean:251:readTwice.any: 276, 277, 275; 1738, 1738
+  existing either0: 171, 173, 171; 1071, 1071
+  existing either1: 421, 415, 411; 3028, 3028
+  existing either2: 416, 404, 415; 3030, 3030
+  existing either7: 427, 421, 417; 3125, 3125
+  existing either10: 228, 226, 226; 1469, 1469
+  existing either24: 230, 230, 227; 1480, 1481
+  existing split0: 142, 142, 143; 856, 856
+  existing split4: 230, 224, 221; 1364, 1364
+  existing split7: 192, 193, 191; 1170, 1170
+  existing split10: 149, 148, 149; 902, 902
+  existing split13: 222, 219, 221; 1387, 1387
+  existing split35: 156, 157, 159; 967, 967
+  names tiers(10, 2): 123, 123, 123; 608, 608
+  names tiers(5, 2): 123, 122, 123; 608, 608
+  names tiers(4, 2): 91, 92, 91; 370, 370
+  names tiers(1, 0): 122, 121, 119; 603, 603
+  names tiers(0, 0): 90, 91, 89; 365, 365
+  names shades(3, 11): 168, 168, 170; 790, 787
+  names shades(3, 10): 127, 128, 129; 452, 448
+  names shades(0, 3): 165, 168, 163; 784, 784
+  names shades(0, 2): 125, 124, 123; 447, 447
+  names shades(10, 100): 167, 165, 168; 795, 794
+  names turns(5, 9): 133, 132, 134; 639, 639
+  names turns(5, 8): 96, 94, 97; 373, 372
+  names turns(0, 0): 133, 131, 130; 631, 631
+  names turns(40, 45): 133, 132, 136; 640, 641
+  names turns(40, 44): 93, 97, 93; 372, 372
+  names quoted(3, 17): 140, 137, 139; 672, 671
+  names quoted(3, 16): 104, 102, 105; 399, 397
+  names quoted(0, 5): 139, 138, 139; 667, 667
+  names quoted(0, 4): 103, 101, 101; 396, 397
+  names spare(5, 4): 108, 108, 109; 531, 531
+  names spare(7, 4): 80, 79, 80; 325, 325
+  names spare(0, 1): 79, 79, 79; 325, 325
+  names spare(0, 2): 107, 108, 108; 528, 528
