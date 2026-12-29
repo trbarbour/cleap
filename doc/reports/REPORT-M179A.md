@@ -51,3 +51,5 @@ Medians of three repeats, one Lean process, nothing else running.
 ## 5. What still goes to the table
 
 More than eight alternatives, a choice between results that aren't sums, a `match` in an alternative, and unknowns that are bound inside the value of a name.
+
+Step M181's private `#m181_find` landed while this change was in review, and it copied the search. It now takes the same `Question`, so it has the look before each alternative for one value too. Its recorded measurements are from before.
