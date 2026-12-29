@@ -107,7 +107,7 @@ rustc -O --edition 2021 -o /tmp/local scripts/rep79/local.rs
 /tmp/starts fixed 14 10000000 OUT/f31_41_51.start      # 1,989; then: /tmp/local parts LIST 1 5000 8 20 200000 gives 1,988
 ```
 
-`plan.py` writes the starts into OUT, from the tables of step REP142. `extra.py` makes the 208 runs outside of the plans, and `summary.py` prints the numbers of the sections 3 to 5.
+`plan.py` writes the starts into OUT, from the tables of step REP142. `extra.py` makes the 208 runs and the 8 exchanges outside of the plans; its first lines name them. For the list with 1,988 tails: `extra.py seeds /tmp/starts OUT f31_41_51 14 14`, then `extra.py exchange /tmp/local OUT 1 f31_41_51.fixed.14`. `summary.py` prints the numbers of the sections 3 to 5.
 
 ## 7. What is left
 

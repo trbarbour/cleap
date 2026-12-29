@@ -60,7 +60,7 @@ def more(name):
 
 later = more("again") + more("extra")
 rows += later
-for number in (5, 6, 7, "extra"):
+for number in (5, 6, 7, "extra", "exchange"):
     if values := [r["tails"] for r in later if r["stage"] == number]:
         print("stage", number, spread(values))
 if later:
@@ -84,7 +84,7 @@ def common(t):
 seen, top = set(), []
 for r in sorted(rows, key=lambda r: (r["tails"], r["name"])):
     t = tails(r["name"])
-    if t not in seen and len(top) < 5:
+    if t not in seen and len(top) < 13:
         seen.add(t)
         top.append((r["name"], t))
 for name, t in top:
