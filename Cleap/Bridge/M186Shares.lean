@@ -18,10 +18,10 @@ namespace Cleap.Bridge.M186Shares
 
 open Lean Meta
 open Cleap.Bridge.NegShow (Asked Claim)
-open Cleap.Bridge.NegFind (Target Known Why Choice Lacking read? withShare Task problem commandLimits)
+open Cleap.Bridge.NegFind (Why Choice Lacking withShare Task problem commandLimits)
 open Cleap.Bridge.M144Stops (First Watch within over after)
 open Cleap.Bridge.M174Divide (look)
-open Cleap.Bridge.M178Find (Way Part claimYes claimNo claimPart numberOf)
+open Cleap.Bridge.M178Find (Way Part Question)
 
 /-! ## The policies -/
 
@@ -129,7 +129,7 @@ def withPart {α : Type} (p : Policy) (all i : Nat) (x : MetaM α) : MetaM α :=
   withTheReader Core.Context (fun c => { c with initHeartbeats := now, maxHeartbeats := if c.maxHeartbeats = 0 then 0 else max 1 (p c.maxHeartbeats (now - c.initHeartbeats) all (all - i - 1)) }) x
 
 /-- `M178Find.one`. -/
-def one (kernel : IO.Ref Nat) (watch : Watch) (t : Target) (k : Known) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
+def one (kernel : IO.Ref Nat) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
   let ((found, barriers), spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
     watch .search
     let r := look w.names.length w.rows lim ()
@@ -140,11 +140,9 @@ def one (kernel : IO.Ref Nat) (watch : Watch) (t : Target) (k : Known) (lim : M9
   | .no D => return .inl ⟨w.names, w.rows, D⟩
   | .yes y =>
     let us := y.reverse
-    let some (some r) ← check do
-        watch .check
-        read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, mkRawNatLit i, k.nums, t.body])
+    let some r ← check do watch .check; q.result us i
       | throwThe First ⟨.unread "result", .check, []⟩
-    if let some w ← check do confirms? kernel (← claimYes t k i us r) then throwThe First ⟨w, .check, []⟩
+    if let some w ← check do confirms? kernel (← q.claimYes i us r) then throwThe First ⟨w, .check, []⟩
     return .inr (us, r)
 
 def ending : Except First (Lacking ⊕ List Nat × Nat) → String
@@ -153,10 +151,10 @@ def ending : Except First (Lacking ⊕ List Nat × Nat) → String
   | .error f => f.text
 
 /-- `M178Find.search`. -/
-def search (p : Policy) (note : Note) (watch : Watch) (t : Target) (k : Known) (lim : M92Joint.Limits) (ws : List Way) : ExceptT First MetaM Choice := do
+def search (p : Policy) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List Way) : ExceptT First MetaM Choice := do
   let mut parts : List Part := []
   for (w, i) in ws.zipIdx do
-    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart p ws.length i (noted note (.way i) ending fun kernel => (one kernel watch t k lim i w).run)
+    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart p ws.length i (noted note (.way i) ending fun kernel => (one kernel watch q lim i w).run)
     match ← (liftM tried : ExceptT First MetaM _) with
     | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
     | .ok (.inl l) => parts := parts ++ [.no l]
@@ -167,17 +165,17 @@ def search (p : Policy) (note : Note) (watch : Watch) (t : Target) (k : Known) (
     | .error f => return some f
   let nos := parts.filterMap fun | .no l => some l | .open _ => none
   if nos.length = ws.length then
-    if let some f ← checked .joint (claimNo t k nos) then throwThe First f
-    return .no nos
+    if let some f ← checked .joint (q.claimNo nos) then throwThe First f
+    return q.no nos
   let told ← parts.zipIdx.mapM fun (p, i) => do
-    let .no l := p | return p.text i ws.length
-    return ((← checked (.single i) (claimPart t k i l)).elim p .open).text i ws.length
+    let .no l := p | return p.text q i ws.length
+    return ((← checked (.single i) (q.claimPart i l)).elim p .open).text q i ws.length
   throwThe First ⟨.alternatives told, .search, []⟩
 
 /-- `NegFind.answer` for a query with a choice. Any other request isn't one for this step. -/
 def answer (p : Policy) (note : Note) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Reply := do
   match ← within (fun r => return ⟨.spent r, .request, []⟩) (do watch .request; problem a) with
-  | .ok (.choice t k ws) => return .choice (← search p note watch t k lim ws)
+  | .ok (.choice t k m ws) => return .choice (← search p note watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
   | .ok (.plain ..) => throwError "a query without a choice"
   | .error w => throwThe First ⟨w, .request, []⟩
 
