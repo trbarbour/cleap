@@ -89,7 +89,12 @@ inductive Trouble where | none | beats | depth | interrupt | other
 
 def asked (e : Term) : TermElabM NegShow.Asked := NegShow.ask e NegFind.findCmd
 
-def outcome (e : Term) (q : Quick) (t : Trouble) : TermElabM String := do
+/-- A look that sees nothing and uses up far more than the fast way has under the limit `tight`. -/
+def costly : Quick := fun n gs => if (List.range 20000).foldl (fun s k => s + (List.range (1000 + k % 2)).length) (n + gs.length) = 0 then some [] else none
+
+def tight : Nat := 40000000
+
+def outcome (e : Term) (q : Quick) (t : Trouble) (limit : Option Nat := none) : TermElabM String := do
   let a ← asked e
   let checks ← IO.mkRef 0
   let token ← IO.CancelToken.new
@@ -102,7 +107,7 @@ def outcome (e : Term) (q : Quick) (t : Trouble) : TermElabM String := do
       | .depth => throwMaxRecDepthAt .missing
       | .interrupt => token.set
       | .other => throwError "a fault"
-  let x : MetaM String := withCurrHeartbeats do return (← respond a q (watch := watch)).text
+  let x : MetaM String := withTheReader Core.Context (fun c => { c with maxHeartbeats := limit.getD c.maxHeartbeats }) <| withCurrHeartbeats do return (← respond a q (watch := watch)).text
   let said ← (show MetaM String from fun c s c' s' => do
     try x c s { c' with cancelTk? := some token } s' catch err => if err.isInterrupt then return "interrupted" else return s!"thrown: {← err.toMessageData.toString}")
   return s!"{← checks.get} checks: {(said.splitOn "\n").head!}"
@@ -112,6 +117,7 @@ elab "#outcomes " e:term : command => Command.withScope (fun s => { s with opts 
   let mut lines := []
   for (name, q) in ways do lines := lines ++ [s!"{name}: {← outcome e q .none}"]
   for (name, t) in [("heartbeats", Trouble.beats), ("depth", .depth), ("interruption", .interrupt), ("another error", .other)] do lines := lines ++ [s!"the look, and {name}: {← outcome e quick t}"]
+  lines := lines ++ [s!"a costly look, that sees nothing: {← outcome e costly .none tight}"]
   logInfo ("\n".intercalate lines)
 
 /--
@@ -123,6 +129,7 @@ the look, and heartbeats: 2 checks: has a result: 3, with a = 0 and b = 3
 the look, and depth: 2 checks: has a result: 3, with a = 0 and b = 3
 the look, and interruption: 1 checks: interrupted
 the look, and another error: 1 checks: thrown: a fault
+a costly look, that sees nothing: 1 checks: has a result: 3, with a = 0 and b = 3
 -/
 #guard_msgs in
 #outcomes boxes.replyAny (Request.any (boxes.input 3 18)) run
@@ -135,6 +142,7 @@ the look, and heartbeats: 1 checks: no result at this input, since these can't h
 the look, and depth: 1 checks: asked the query's table, as `#logic_neg_show` does, since the fast way met Lean's recursion depth limit:
 the look, and interruption: 1 checks: interrupted
 the look, and another error: 1 checks: thrown: a fault
+a costly look, that sees nothing: 1 checks: no result at this input, since these can't hold together:
 -/
 #guard_msgs in
 #outcomes boxes.replyAny (Request.any (boxes.input 3 11)) run
@@ -157,6 +165,7 @@ the look, and heartbeats: 2 checks: has a result: 3, by alternative 1 of 2, with
 the look, and depth: 2 checks: has a result: 3, by alternative 1 of 2, with a = 3
 the look, and interruption: 1 checks: interrupted
 the look, and another error: 1 checks: thrown: a fault
+a costly look, that sees nothing: 1 checks: has a result: 3, by alternative 1 of 2, with a = 3
 -/
 #guard_msgs in
 #outcomes either.replyAny (Request.any (either.input 3)) runE
@@ -169,6 +178,7 @@ the look, and heartbeats: 2 checks: has a result: 6, by alternative 2 of 2, with
 the look, and depth: 2 checks: has a result: 6, by alternative 2 of 2, with a = 3
 the look, and interruption: 1 checks: interrupted
 the look, and another error: 1 checks: thrown: a fault
+a costly look, that sees nothing: 1 checks: has a result: 6, by alternative 2 of 2, with a = 3
 -/
 #guard_msgs in
 #outcomes either.replyAny (Request.any (either.input 5)) runE
@@ -181,6 +191,7 @@ the look, and heartbeats: 1 checks: no result at this input, since no alternativ
 the look, and depth: 1 checks: asked the query's table, as `#logic_neg_show` does, since the fast way met Lean's recursion depth limit:
 the look, and interruption: 1 checks: interrupted
 the look, and another error: 1 checks: thrown: a fault
+a costly look, that sees nothing: 1 checks: no result at this input, since no alternative has one:
 -/
 #guard_msgs in
 #outcomes either.replyAny (Request.any (either.input 7)) runE

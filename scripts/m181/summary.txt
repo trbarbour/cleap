@@ -92,7 +92,7 @@ noise, the two times now: median 7.8 ms, 95% 50, largest 630
 limit in thousands of heartbeats | requests | answered now | new | only now | only new
 500 | 50 | 0 | 0 | 0 [] | 0
 1000 | 50 | 5 | 5 | 0 [] | 0
-2000 | 50 | 12 | 17 | 0 [] | 5
+2000 | 50 | 12 | 12 | 0 [] | 0
 4000 | 50 | 44 | 44 | 0 [] | 0
 8000 | 50 | 50 | 50 | 0 [] | 0
 16000 | 50 | 50 | 50 | 0 [] | 0
@@ -102,7 +102,7 @@ limit in thousands of heartbeats | requests | answered now | new | only now | on
 
 the same reply 927; lost or turned round 0 []
   yes: 333, heartbeats 0.9875
-  no: 538, heartbeats 1.0003
+  no: 538, heartbeats 1.0004
   open: 70, heartbeats 1.0000
   places|437 sum2 (v2 5): has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
   places|484 capped (ask (capped.input 2 5) 5): has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
@@ -118,3 +118,12 @@ the same reply 927; lost or turned round 0 []
   other|Cleap/Bridge/M9Tests.lean:215:under.any: has a result: 9, with a = 9, b = 9 and c = 9 // has a result: 5, with a = 5, b = 0 and c = 5
   later|Cleap/Tests/M115Tests.lean:237:spare.value: has a result: 4, with a = 2 and b = 2 // has a result: 4, with a = 1 and b = 3
   fallbacks|Cleap/Bridge/M5Tests.lean:58:sum2.value: has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+
+## One turn with the repaired attempt, 1041 requests
+
+other text than in the five turns: 0 []
+heartbeats against the median of the five turns: smallest 0.9982, median 1.0000, largest 1.0475
+old, yes: seconds 51.98 | 50.98 | 51.24, ratio 0.988
+old, no: seconds 87.39 | 89.51 | 86.88, ratio 1.027
+held, yes: seconds 9.35 | 9.47 | 9.23, ratio 1.019
+held, no: seconds 10.32 | 10.16 | 10.09, ratio 0.995

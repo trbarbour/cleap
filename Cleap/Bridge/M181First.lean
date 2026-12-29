@@ -9,8 +9,8 @@ in step M174. If they end at numbers that satisfy every row, **those numbers are
 confirms it there.
 
 * `point`: step M173's look, which now hands the numbers on. `point_seen`: it finds something exactly where that one does. `point_sol`: what it finds satisfies the request's own rows.
-* `trying`: **the attempt has a budget of its own**, one part in `share` of the fast way's, for the kernel too. Whatever goes wrong with it, the old way follows and has its full budget, counted from then. So no answer of
-  the search can be lost to the attempt. Only the table, which comes last, can have up to that part less.
+* `trying`: **the attempt has a budget of its own**, one part in `share` of the fast way's, for the look itself and for the kernel too. Whatever goes wrong with it, the old way follows and
+  has the budget that it has today, because **nothing that an attempt uses is counted against it**. So no answer of the search can be lost to the attempt. Only the table, which comes last, can have about a sixteenth of the limit less.
 * The search, its limits, the kernel's check and the words are the command's.
 * **A query with choices** gets the look for each alternative just before its search. So an alternative that had a result keeps it, and the first one with a result is still the one that is named.
 -/
@@ -102,15 +102,23 @@ theorem point_none {n : Nat} {gs : List Con} {k : Nat} (h : ∀ y, ¬ Sol gs y) 
 /-- The part of the fast way's budget that an attempt may use. -/
 def share : Nat := 4
 
-/-- **An attempt at an answer**, with a budget of its own that is counted from now, and then what was there before, counted from its end. A limit of Lean's ends the attempt only. -/
-def trying {α : Type} (attempt : ExceptT First MetaM α) (otherwise : ExceptT First MetaM α) : ExceptT First MetaM α := do
-  let fresh {β : Type} (x : MetaM β) : MetaM β := do
-    let now ← IO.getNumHeartbeats
-    withTheReader Core.Context (fun c => { c with initHeartbeats := now }) x
-  let tried : MetaM (Except First α) := fresh (withShare share attempt.run)
+/-- `x`, as if `used` heartbeats had not been used. -/
+def without {α : Type} (used : Nat) (x : MetaM α) : MetaM α := withTheReader Core.Context (fun c => { c with initHeartbeats := c.initHeartbeats + used }) x
+
+/-- **An attempt at an answer**: the look and, if it sees numbers, `attempt` with them. Both have one budget of their own, that is counted from now, and a limit of Lean's ends the attempt only. Then comes what was there before, and
+**nothing of the attempt is counted against it**, also where the look sees nothing. `used` keeps what all attempts have used, for what comes after `otherwise`. -/
+def trying {α : Type} (used : IO.Ref Nat) (see : Unit → Option (List Nat)) (attempt : List Nat → ExceptT First MetaM α) (otherwise : ExceptT First MetaM α) : ExceptT First MetaM α := do
+  let start ← IO.getNumHeartbeats
+  let tried : MetaM (Option (Except First α)) := withTheReader Core.Context (fun c => { c with initHeartbeats := start }) <| withShare share do
+    match see () with
+    | some y => some <$> (attempt y).run
+    | none => return none
   match ← (liftM tried : ExceptT First MetaM _) with
-  | .ok a => return a
-  | .error _ => ExceptT.mk (fresh otherwise.run)
+  | some (.ok a) => return a
+  | some (.error _) | none =>
+    let spent := (← IO.getNumHeartbeats) - start
+    used.modify (· + spent)
+    ExceptT.mk (without spent otherwise.run)
 
 /-- What finds the numbers to try: `quick`. The tests also give others. -/
 abbrev Quick := Nat → List Con → Option (List Nat)
@@ -146,12 +154,10 @@ def answer (q : Quick) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : Exc
       let some m ← check spent (read? (Option Nat) p.known.value) | ended .check (.unread "requested value")
       confirmed spent (.no p.names p.rows m D)
     | .yes y => shown spent y
-  match q p.names.length p.rows with
-  | some y => trying (shown false y) search
-  | none => search
+  trying (← IO.mkRef 0) (fun _ => q p.names.length p.rows) (shown false) search
 where
   /-- `M178Find.one`, with the attempt. -/
-  one (t : Target) (k : Known) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
+  one (used : IO.Ref Nat) (t : Target) (k : Known) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
     let check {α : Type} (spent : Bool) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
     let shown (spent : Bool) (y : List Nat) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
       let us := y.reverse
@@ -170,20 +176,19 @@ where
       | .stopped why => throwThe First ⟨.stopped why, .search, barriers⟩
       | .no D => return .inl ⟨w.names, w.rows, D⟩
       | .yes y => shown spent y
-    match q w.names.length w.rows with
-    | some y => trying (shown false y) search
-    | none => search
-  /-- `M178Find.search`, word for word but for `one`. -/
+    trying used (fun _ => q w.names.length w.rows) (shown false) search
+  /-- `M178Find.search`, word for word but for `one`, and the last checks don't pay for the attempts either. -/
   choose (t : Target) (k : Known) (ws : List Way) : ExceptT First MetaM Choice := do
+    let used ← IO.mkRef 0
     let mut parts : List Part := []
     for (w, i) in ws.zipIdx do
-      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart ws.length (one t k i w).run
+      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart ws.length (one used t k i w).run
       match ← (liftM tried : ExceptT First MetaM _) with
       | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
       | .ok (.inl l) => parts := parts ++ [.no l]
       | .error f => parts := parts ++ [.open f]
     let checked (c : MetaM NegShow.Claim) : MetaM (Option First) := do
-      match ← (within (ε := First) (fun r => return ⟨.spent r, .check, []⟩) do watch .check; confirms? (← c)).run with
+      match ← without (← used.get) (within (ε := First) (fun r => return ⟨.spent r, .check, []⟩) do watch .check; confirms? (← c)).run with
       | .ok w => return w.map (⟨·, .check, []⟩)
       | .error f => return some f
     let nos := parts.filterMap fun | .no l => some l | .open _ => none

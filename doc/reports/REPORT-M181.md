@@ -15,11 +15,12 @@ I recommend no change to the public command, so there is no question for Tim her
 ## 1. What was built
 
 - `point` is step M173's look, which now returns the numbers (`point_seen`: it finds something exactly where that one does). `point_sol`: they satisfy the request's own rows, before step M174's division.
-- `trying` checks them as the command checks every answer: the kernel confirms the result on the original query. The attempt has a quarter of the fast way's budget for itself, and afterwards the old search has its full one.
-- So whatever happens to the attempt, no answer *of the search* can be lost. Only the table, which comes last, can have up to a sixteenth of the limit less.
+- `trying` checks them as the command checks every answer: the kernel confirms the result on the original query. The look and the attempt have a quarter of the fast way's budget for themselves, and none of it is counted against the old search.
+- So whatever happens to the attempt, no answer *of the search* can be lost. Only the table, which comes last, can have about a sixteenth of the limit less.
 - In a query with choices the look comes before each alternative's own search, so the alternative that is named is the same as before.
 
-`Cleap/Tests/M181Tests.lean` checks each way in which the attempt can end: wrong numbers, too few, out of heartbeats, too deep, interrupted, another error. After the first four the search answers. The last two are passed on, as today.
+`Cleap/Tests/M181Tests.lean` checks each way in which the attempt can end: wrong numbers, too few, out of heartbeats, too deep, interrupted, another error. After the first four the search answers. It also does after a look
+that sees nothing and uses up more than the fast way has. The last two are passed on, as today.
 
 ## 2. Replies
 
@@ -61,10 +62,13 @@ None of them reaches 1.002 of its heartbeats, so I take these for noise. They ar
 
 The searches alone, summed over the old and held-out requests: 0.43 s where the look sees a solution, 1.28 s where it sees none, and 0.94 s for six that stop at a limit. The looks themselves take 0.26 s. All commands together take 190 s.
 
+**One change after these runs.** The review of the PR found that a look that sees nothing was still counted against the old search, although this report said that it wasn't. The same held for the last check of a query with choices. Now nothing of an
+attempt is counted, and the tests have a look that uses up more than the budget, which the earlier version fails. All 1,041 requests were asked once more in all three ways: every text is the one of the five turns, the heartbeats are 1.000 of
+theirs in the median, and the times are 0.99 to 1.03 of those now. The five turns above are those of the earlier version. The recorded requests of §2 and all runs of §4 are from the repaired one.
+
 ## 4. Less than the usual limit
 
-50 requests, those of `held` and `missed` where the look sees something and the old ones where it sees other numbers, at seven limits from 500,000 to 50 million heartbeats in place of 200 million. **No answer is lost at any of them.** At 2 million five more
-are answered, because the attempt needs less than the search.
+50 requests, those of `held` and `missed` where the look sees something and the old ones where it sees other numbers, at seven limits from 500,000 to 50 million heartbeats in place of 200 million. **No answer is lost at any of them, and none is gained.**
 
 This is no proof that none can be: a request that only the table answers, and that needs more than 15/16 of the limit, would be lost.
 

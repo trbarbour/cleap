@@ -262,10 +262,30 @@ def under(out: Path) -> None:
         print(f"{limit} | {len(rs)} | {sum(a for a, _ in rs.values())} | {sum(b for _, b in rs.values())} | {len(lost)} {lost} | {sum(x == (False, True) for x in rs.values())}")
 
 
-FILES = ("looked", "sweep", "pressed", "time")
+def repaired(out: Path) -> None:
+    """One more turn, after the review: what the attempt uses is no longer counted against the search."""
+    before: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for r in M143.load(out / "time.jsonl"):
+        if r["way"] == "new":
+            before[r["set"], r["request"]].append(r)
+    turn = M143.load(out / "repaired.jsonl")
+    after = {(r["set"], r["request"]): r for r in turn if r["way"] == "new"}
+    assert after.keys() == before.keys()
+    texts = [k for k, r in after.items() if r["text"] != before[k][0]["text"]]
+    ratios = sorted(r["beats"] / statistics.median(x["beats"] for x in before[k]) for k, r in after.items())
+    print(f"\n## One turn with the repaired attempt, {len(after)} requests\n\nother text than in the five turns: {len(texts)} {texts}")
+    print(f"heartbeats against the median of the five turns: smallest {ratios[0]:.4f}, median {statistics.median(ratios):.4f}, largest {ratios[-1]:.4f}")
+    for name, sets in (("old", ("combined", "choices")), ("held", ("held",))):
+        for a in ("yes", "no"):
+            s = {w: sum(r["us"] for r in turn if r["way"] == w and r["set"] in sets and M178A.spoken(after[r["set"], r["request"]]["text"]) == a) for w in WAYS}
+            print(f"{name}, {a}: seconds {' | '.join(f'{s[w] / 1e6:.2f}' for w in WAYS)}, ratio {2 * s['new'] / (s['now'] + s['now again']):.3f}")
+
+
+FILES = ("looked", "sweep", "pressed", "time", "repaired")
 
 
 def pack(out: Path) -> None:
+    """`time-0` to `time-4` are the five turns, and `repaired` is the turn after the review, taken with `time` in a directory of its own."""
     (out / "time.jsonl").write_bytes(b"".join(p.read_bytes() for p in sorted(out.glob("time-*.jsonl"))))
     data = HERE / "data"
     data.mkdir(exist_ok=True)
@@ -279,6 +299,7 @@ def tables(out: Path) -> None:
     times(out, text)
     under(out)
     swept(out)
+    repaired(out)
 
 
 def main(args: list[str]) -> None:
