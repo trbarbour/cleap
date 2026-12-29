@@ -32,3 +32,8 @@ Today's request has no result in any of them.
 than step M172's is named.
 
 One JSON line for each question is kept in `runs.jsonl` and in `times.jsonl`.
+
+## Changed after the run
+
+The judge tried numbers up to 120 for `shift` too. But there the second input can be money, and 8 to 12 hours cost more than that, so it called seven right answers wrong (11 hours: 5·15 + 6·20 = 195). It tries up to 400 now, since 12 hours cost 215. No question, answer or other rule was changed. The first run of all lost its
+answers to a mistake in `run.py` (it stopped before the record was written). Nothing of it was used.

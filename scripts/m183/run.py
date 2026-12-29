@@ -30,6 +30,8 @@ HERE = Path(__file__).resolve().parent
 JOBS = os.cpu_count() or 1
 SEED = 183
 FAR = 120
+PRICES = 400
+"""`shift` counts money: 12 hours cost 215, which is more than `FAR`."""
 HEAD = "import Named\nopen Cleap.Std Cleap.Bridge.NegTable Cleap.Bridge.LU3Client Cleap.Bridge.M172Client\n"
 CLIENT = "Cleap.Bridge.M183Client."
 DESK = "Cleap.Bridge.M171Client."
@@ -90,7 +92,7 @@ def asked(query: str, p: Point) -> str:
     return f"({query}.replyAny (Request.any ({query}.input {' '.join(map(str, reversed(p)))})) {DESK}run)"
 
 
-def named(group: str, query: str, form: str, names: tuple[str, ...], possible: Callable[[Point], bool], questions: list[tuple[Point, int, int, int]], declared: str = "", settled: Callable[[Point], bool] = lambda _: True) -> list[Ask]:
+def named(group: str, query: str, form: str, names: tuple[str, ...], possible: Callable[[Point], bool], questions: list[tuple[Point, int, int, int]], declared: str = "", settled: Callable[[Point], bool] = lambda _: True, far: int = FAR) -> list[Ask]:
     """`names`, the points and `possible` have the public order. The positions in `questions` too."""
     last = len(names) - 1
 
@@ -100,7 +102,7 @@ def named(group: str, query: str, form: str, names: tuple[str, ...], possible: C
     out = []
     for n, (p, j, b, i) in enumerate(questions):
         given = (*p[:j], b, *p[j + 1 :])
-        out.append(Ask(group, names[::-1], p[::-1], last - j, b, last - i, lambda q: asked(query, q), cache(turned), form, "" if n else declared, settled(given)))
+        out.append(Ask(group, names[::-1], p[::-1], last - j, b, last - i, lambda q: asked(query, q), cache(turned), form, "" if n else declared, settled(given), far))
     return out
 
 
@@ -125,7 +127,7 @@ def asks() -> list[Ask]:
             out += named(group, f"{q.name}_{form}", f"{q.name}_{form}", q.inputs, q.possible, questions, q.lean(form), q.settled)
     for name, names, possible, today in CLIENTS:
         rng = random.Random(f"{SEED} {name}")
-        out += named(name, CLIENT + name, "", names, possible, [(p, j, b, i) for p in today for j, i in product(range(len(names)), repeat=2) if i != j for b in rng.sample([b for b in range(13) if b != p[j]], 4)])
+        out += named(name, CLIENT + name, "", names, possible, [(p, j, b, i) for p in today for j, i in product(range(len(names)), repeat=2) if i != j for b in rng.sample([b for b in range(13) if b != p[j]], 4)], far=PRICES if name == "shift" else FAR)
     return out
 
 
@@ -240,7 +242,7 @@ def tables(path: Path, times: Path | None) -> None:
         if got != right[i]:
             wrong.append(f"{a.key}: {got}, not {right[i]}")
         if not a.settled:
-            wrong.append(f"{a.key}: numbers up to {FAR} aren't enough to judge it")
+            wrong.append(f"{a.key}: numbers up to {a.far} aren't enough to judge it")
         if a.group == "M172" and pair(before[i]) != got:
             wrong.append(f"{a.key}: {got}, but recorded {pair(before[i])}")
         if r["old"] is not None:
