@@ -1,0 +1,56 @@
+compared: 12771 histories of up to 8 demands of 0 to 3 units and pauses, and each prefix of them, 76570 in all; 4257 callers who look at each reply. Each reply, the end, and the ticket's last reply
+  histories that open: 2088
+  refused at once: 10683
+    without a demand: 1612
+    closed before the first demand: 383
+  opened and closed before the first demand: 89
+  a pause, and then the same question: 670
+  a pause, and then another question, refused: 544
+    with demands behind it, which aren't granted: 410
+  demands behind a decisive reply: 1102
+  callers who close when the reply is known: 3376
+    before their last demand: 2961
+refused: 13 malformed requests, among them histories that go on behind a closing or a pause without an opening
+what one request enters: steps over two codes (CA30J.Tied.same-code), demands met (CA31J.Batch.short), starts of the solver (CA15A.Solve.store), steps to the split that is opened (CA28F.Inspect.open-at), bounds of a piece that are added (its bounds-in).
+Ways: G each demand is made when the reply before it was used, L all demands are in a list first and are then demanded one at a time, P 16 this list in CA32J's pieces of 16,
+B this list as CA31J's batch and its replies used as they come, R the same and all replies kept before the first one is used, S as G but closed when the reply is known, I as G with a pause and a new opening before each demand
+demands | way | same-code | short | starts | open-at | bounds-in
+1024 demands one unit in each sixteenth | G | 2317 | 1024 | 62 | 1826 | 4225
+1024 demands one unit in each sixteenth | L | 2317 | 1024 | 62 | 1826 | 4225
+1024 demands one unit in each sixteenth | P 16 | 2317 | 1024 | 62 | 1826 | 4225
+1024 demands one unit in each sixteenth | B | 2317 | 1024 | 62 | 1826 | 4225
+1024 demands one unit in each sixteenth | R | 2317 | 1024 | 62 | 1826 | 4225
+1024 demands one unit in each sixteenth | S | 2317 | 1024 | 62 | 1826 | 4225
+1024 demands one unit in each sixteenth | I | 2372608 | 1024 | 62 | 1826 | 4225
+4096 demands one unit in each sixteenth | G | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands one unit in each sixteenth | L | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands one unit in each sixteenth | P 16 | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands one unit in each sixteenth | B | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands one unit in each sixteenth | R | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands one unit in each sixteenth | S | 2317 | 2048 | 128 | 7808 | 16641
+1024 demands of 1 | G | 2317 | 1024 | 128 | 7808 | 16641
+1024 demands of 1 | L | 2317 | 1024 | 128 | 7808 | 16641
+1024 demands of 1 | P 16 | 2317 | 1024 | 128 | 7808 | 16641
+1024 demands of 1 | B | 2317 | 1024 | 128 | 7808 | 16641
+1024 demands of 1 | R | 2317 | 1024 | 128 | 7808 | 16641
+1024 demands of 1 | S | 2317 | 128 | 128 | 7808 | 16641
+1024 demands of 1 | I | 2372608 | 1024 | 128 | 7808 | 16641
+4096 demands of 1 | G | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands of 1 | L | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands of 1 | P 16 | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands of 1 | B | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands of 1 | R | 2317 | 4096 | 128 | 7808 | 16641
+4096 demands of 1 | S | 2317 | 128 | 128 | 7808 | 16641
+1024 demands of 0 | G | 2317 | 1024 | 0 | 0 | 1
+1024 demands of 0 | L | 2317 | 1024 | 0 | 0 | 1
+1024 demands of 0 | P 16 | 2317 | 1024 | 0 | 0 | 1
+1024 demands of 0 | B | 2317 | 1024 | 0 | 0 | 1
+1024 demands of 0 | R | 2317 | 1024 | 0 | 0 | 1
+1024 demands of 0 | S | 2317 | 1024 | 0 | 0 | 1
+1024 demands of 0 | I | 2372608 | 1024 | 0 | 0 | 1
+4096 demands of 0 | G | 2317 | 4096 | 0 | 0 | 1
+4096 demands of 0 | L | 2317 | 4096 | 0 | 0 | 1
+4096 demands of 0 | P 16 | 2317 | 4096 | 0 | 0 | 1
+4096 demands of 0 | B | 2317 | 4096 | 0 | 0 | 1
+4096 demands of 0 | R | 2317 | 4096 | 0 | 0 | 1
+4096 demands of 0 | S | 2317 | 4096 | 0 | 0 | 1

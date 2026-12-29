@@ -1,0 +1,50 @@
+2145 requests, 55 queries
+
+evidence                   answers converted as wide as possible narrower undecided
+absence                         66         0                   0        0         0
+alternatives                   126         0                   0        0         0
+fibreCover                     275         0                   0        0         0
+guardsClash                     13        13                  13        0         0
+guardsCycle                    209         0                   0        0         0
+guardsTree                     113       113                 113        0         0
+guardsTree with a cycle         11         0                   0        0         0
+no evidence                   1099         0                   0        0         0
+outsideImage                    50         0                   0        0         0
+valueClash                     122       106                  81       25         0
+valueGuard                      19         8                   8        0         0
+valueTree                       42        42                  42        0         0
+
+not converted
+    66 absence: an absence rule has no rows with multipliers
+   126 alternatives: the evidence is for the alternatives of a choice, and each has its own guards
+   275 fibreCover: this rule goes over the numbers that give the value, so there is no climb to follow
+   209 guardsCycle: a cycle among the guards may use rounded bounds, and no sum of rows does
+    11 guardsTree with a cycle: a cycle among the guards may use rounded bounds, and no sum of rows does
+  1099 no evidence: the table has no evidence against this value
+    50 outsideImage: this rule goes over the numbers that give the value, so there is no climb to follow
+    16 valueClash: the result isn't an unknown, or one more or less, so the value has no rows
+    11 valueGuard: the result isn't an unknown, or one more or less, so the value has no rows
+
+the search without Lean covers every solution of 249 converted requests; of the others, every number of a bounded unknown and the first few of the rest
+excluded by the tree: every, as wide as possible 131; from, as wide as possible 59; from, narrower 25; only, as wide as possible 19; upTo, as wide as possible 48
+not known to be as wide as possible:
+  M9Client.under 3 0 = 1: from, and every is true
+  M9Client.under 3 0 = 2: from, and every is true
+  M9Client.under 3 0 = 3: from, and every is true
+  M9Client.under 3 0 = 4: from, and every is true
+  M9Client.under 3 0 = 5: from, and every is true
+  M9Client.under 3 0 = 6: from, and every is true
+  M9Client.under 3 0 = 7: from, and every is true
+  M9Client.under 3 0 = 8: from, and every is true
+  M9Client.under 3 0 = 9: from, and every is true
+  M9Client.under 5 0 = 1: from, and every is true
+  M9Client.under 5 0 = 2: from, and every is true
+  M9Client.under 5 0 = 3: from, and every is true
+  and 13 more
+
+leaves: median 3, most 35 (M177Client.deep 6 = 5); assumptions in a branch: at most 10
+
+ms, median of five for each of 29: middle 51, 95% 83, slowest M177Client.twoWays 0 = 3 86, M177Client.deep 6 = 2 81, M177Client.deep 3 = 0 78
+above 100 ms: 0
+
+wrong: 0
