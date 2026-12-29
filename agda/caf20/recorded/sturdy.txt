@@ -1,0 +1,72 @@
+## 2,804 files
+jobs	dealt	longest, even machine	over the mean	longest job, half of the runs	over nine in turn	nine tenths	over nine in turn	runs with a job at the limit
+8	in turn, as now	824	1.22	1,287	+10.1%	1,454	+16.1%	0.1%
+8	in turn, each pass one job later	785	1.15	1,282	+9.7%	1,411	+12.7%	0.1%
+8	in turn, there and back	795	1.18	1,297	+10.9%	1,436	+14.7%	0.1%
+8	by a hash of the name	721	1.06	1,264	+8.1%	1,358	+8.5%	0.0%
+8	by files	772	1.12	1,294	+10.7%	1,405	+12.2%	0.1%
+8	by bytes	750	1.10	1,272	+8.8%	1,382	+10.4%	0.1%
+8	by bytes with all imports	737	1.08	1,273	+8.9%	1,376	+9.9%	0.1%
+8	by recorded times, the newest round unknown	713	1.05	1,263	+8.0%	1,352	+8.0%	0.0%
+8	by the true times, which nobody has	709	1.04	1,259	+7.7%	1,348	+7.7%	0.0%
+9	in turn, as now	638	1.05	1,169	+0.0%	1,252	+0.0%	0.0%
+9	in turn, each pass one job later	708	1.15	1,203	+2.9%	1,316	+5.1%	0.0%
+9	in turn, there and back	654	1.07	1,176	+0.6%	1,262	+0.8%	0.0%
+9	by a hash of the name	737	1.18	1,253	+7.2%	1,360	+8.6%	0.0%
+9	by files	673	1.10	1,194	+2.1%	1,292	+3.2%	0.0%
+9	by bytes	698	1.14	1,207	+3.3%	1,308	+4.5%	0.0%
+9	by bytes with all imports	694	1.14	1,180	+0.9%	1,290	+3.0%	0.0%
+9	by recorded times, the newest round unknown	657	1.07	1,180	+0.9%	1,265	+1.0%	0.0%
+9	by the true times, which nobody has	641	1.05	1,169	+0.0%	1,251	-0.1%	0.0%
+
+## 2,959 files
+jobs	dealt	longest, even machine	over the mean	longest job, half of the runs	over nine in turn	nine tenths	over nine in turn	runs with a job at the limit
+8	in turn, as now	888	1.21	1,370	+9.6%	1,542	+14.9%	0.3%
+8	in turn, each pass one job later	817	1.10	1,354	+8.3%	1,469	+9.5%	0.3%
+8	in turn, there and back	852	1.15	1,370	+9.6%	1,512	+12.7%	0.3%
+8	by a hash of the name	765	1.04	1,341	+7.3%	1,435	+6.9%	0.2%
+8	by files	853	1.13	1,387	+11.0%	1,512	+12.7%	0.4%
+8	by bytes	803	1.08	1,363	+9.0%	1,470	+9.5%	0.3%
+8	by bytes with all imports	794	1.06	1,367	+9.4%	1,466	+9.2%	0.3%
+8	by recorded times, the newest round unknown	774	1.04	1,345	+7.6%	1,439	+7.2%	0.3%
+8	by the true times, which nobody has	765	1.03	1,346	+7.7%	1,439	+7.2%	0.3%
+9	in turn, as now	705	1.06	1,250	+0.0%	1,342	+0.0%	0.0%
+9	in turn, each pass one job later	757	1.14	1,265	+1.2%	1,381	+2.9%	0.1%
+9	in turn, there and back	703	1.06	1,252	+0.2%	1,344	+0.1%	0.0%
+9	by a hash of the name	808	1.20	1,318	+5.4%	1,446	+7.7%	0.2%
+9	by files	738	1.11	1,263	+1.0%	1,370	+2.1%	0.1%
+9	by bytes	729	1.10	1,259	+0.7%	1,360	+1.3%	0.0%
+9	by bytes with all imports	724	1.09	1,265	+1.2%	1,360	+1.3%	0.0%
+9	by recorded times, the newest round unknown	685	1.03	1,249	-0.1%	1,334	-0.6%	0.0%
+9	by the true times, which nobody has	672	1.02	1,239	-0.9%	1,322	-1.5%	0.0%
+
+## Longest over mean, today's study as if its eight full rounds had had fewer directories, 10 to 20
+jobs	dealt	least	mean	most	each
+8	in turn, as now	1.08	1.16	1.24	1.17 1.17 1.24 1.15 1.16 1.14 1.13 1.14 1.14 1.08 1.22
+8	in turn, each pass one job later	1.05	1.11	1.15	1.12 1.11 1.11 1.15 1.12 1.10 1.09 1.10 1.05 1.09 1.15
+8	in turn, there and back	1.10	1.18	1.27	1.19 1.20 1.27 1.18 1.16 1.16 1.18 1.17 1.18 1.10 1.18
+8	by a hash of the name	1.03	1.06	1.11	1.05 1.05 1.07 1.06 1.05 1.03 1.05 1.08 1.11 1.07 1.06
+8	by files	1.04	1.09	1.16	1.09 1.04 1.10 1.13 1.07 1.09 1.13 1.05 1.16 1.05 1.12
+8	by bytes	1.07	1.14	1.23	1.23 1.12 1.16 1.12 1.07 1.12 1.13 1.16 1.15 1.15 1.10
+8	by bytes with all imports	1.06	1.09	1.16	1.16 1.15 1.06 1.06 1.08 1.09 1.11 1.07 1.06 1.10 1.08
+8	by recorded times, the newest round unknown	1.02	1.05	1.10	1.10 1.08 1.07 1.02 1.06 1.03 1.03 1.07 1.05 1.02 1.05
+8	by the true times, which nobody has	1.02	1.04	1.07	1.06 1.04 1.02 1.02 1.04 1.03 1.02 1.07 1.04 1.03 1.04
+8	by a hash of the name, salt a	1.04	1.06	1.08	1.07 1.04 1.07 1.07 1.06 1.04 1.07 1.08 1.06 1.06 1.04
+8	by a hash of the name, salt b	1.03	1.06	1.09	1.08 1.03 1.07 1.07 1.05 1.04 1.05 1.09 1.06 1.07 1.05
+8	by a hash of the name, salt c	1.03	1.06	1.08	1.05 1.05 1.07 1.07 1.06 1.03 1.05 1.08 1.06 1.07 1.04
+8	by a hash of the name, salt d	1.03	1.06	1.08	1.05 1.05 1.07 1.07 1.06 1.03 1.05 1.08 1.06 1.07 1.04
+8	by a hash of the name, salt e	1.03	1.06	1.09	1.08 1.03 1.07 1.07 1.05 1.04 1.05 1.09 1.06 1.07 1.05
+9	in turn, as now	1.04	1.09	1.15	1.12 1.08 1.10 1.15 1.10 1.04 1.06 1.14 1.13 1.05 1.05
+9	in turn, each pass one job later	1.04	1.12	1.20	1.12 1.11 1.12 1.09 1.04 1.06 1.20 1.18 1.12 1.10 1.15
+9	in turn, there and back	1.07	1.11	1.16	1.13 1.07 1.11 1.16 1.12 1.10 1.07 1.15 1.12 1.15 1.07
+9	by a hash of the name	1.18	1.24	1.33	1.33 1.32 1.31 1.25 1.23 1.18 1.22 1.23 1.23 1.19 1.18
+9	by files	1.08	1.12	1.20	1.13 1.09 1.11 1.08 1.10 1.15 1.13 1.12 1.09 1.20 1.10
+9	by bytes	1.07	1.14	1.22	1.07 1.11 1.22 1.13 1.22 1.10 1.12 1.16 1.11 1.16 1.14
+9	by bytes with all imports	1.07	1.14	1.18	1.16 1.16 1.15 1.18 1.17 1.10 1.09 1.07 1.17 1.15 1.14
+9	by recorded times, the newest round unknown	1.03	1.05	1.10	1.03 1.10 1.03 1.06 1.04 1.03 1.05 1.03 1.04 1.08 1.07
+9	by the true times, which nobody has	1.03	1.05	1.08	1.06 1.08 1.06 1.03 1.06 1.04 1.05 1.03 1.05 1.03 1.05
+9	by a hash of the name, salt a	1.13	1.18	1.25	1.18 1.25 1.21 1.17 1.14 1.17 1.16 1.13 1.16 1.16 1.20
+9	by a hash of the name, salt b	1.16	1.23	1.29	1.29 1.25 1.25 1.24 1.23 1.19 1.16 1.25 1.24 1.21 1.20
+9	by a hash of the name, salt c	1.31	1.39	1.48	1.39 1.42 1.38 1.48 1.44 1.38 1.41 1.35 1.34 1.36 1.31
+9	by a hash of the name, salt d	1.37	1.46	1.62	1.46 1.44 1.46 1.53 1.49 1.44 1.40 1.43 1.37 1.42 1.62
+9	by a hash of the name, salt e	1.13	1.19	1.26	1.15 1.15 1.13 1.15 1.15 1.18 1.26 1.20 1.25 1.24 1.19

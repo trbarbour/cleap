@@ -1,0 +1,31 @@
+ok      a job: what is beside its directories
+ok      a job: the slow machine's seconds shrink
+ok      a job: each directory by the middle reading, on the even machine
+ok      a job: the reading matters only for the end
+ok      a directory's time is the median of its runs
+ok      a job lasts longer on a slow machine, but the toolchain doesn't
+ok      the model on what it is made from
+ok      the lightest job gets the next directory
+ok      the lightest: every directory once, and none is lost with more jobs than directories
+ok      the lightest: no jobs
+ok      the lightest: names decide between equals, whatever the order they come in
+ok      one job later after each pass
+ok      there and back
+ok      a hash: another directory moves none
+ok      every way deals every directory to a job that exists
+ok      imports: far away, in a circle, and each once
+ok      smaller rounds: the last letters go, other directories stay
+ok      letters: only rounds that have them all
+ok      letters: ten jobs give one letter to one job, nine don't
+ok      clocks: four at a time
+ok      clocks: each job by itself, an empty one at once
+ok      luck: the chance is that of the machines
+ok      luck: the chance is that of the errors too
+ok      luck: all jobs must be in time
+ok      luck: the longest of half of the runs, and of all
+ok      active time: idle spans inside, across an end, twice, and outside
+ok      active time: a span that ends before it begins
+ok      a log: the directories in the order of its last word, and when all are done
+ok      a log: a directory that it never names
+ok      a log: a directory that its last word leaves out
+30 of 30 as expected

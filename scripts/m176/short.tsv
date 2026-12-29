@@ -1,0 +1,2492 @@
+m23 A:237 0	4	whole	written=23932,23096,22343	sparse=23827,22401,22448	today=30584,29986,30902
+m23 A:237 0	4	parse	written=445,394,395	sparse=471,445,422	today=445,404,388
+m23 A:237 0	4	line 0 wrong	written=38379	sparse=39102	today=48530
+m23 A:237 0	4	last line wrong	written=57672	sparse=58054	today=67909
+m23 A:375 0	7	whole	written=27949,28093,27946	sparse=28034,29638,28773	today=42575,42046,42541
+m23 A:375 0	7	parse	written=574,592,662	sparse=635,663,623	today=620,603,612
+m23 A:375 0	7	line 0 wrong	written=35051	sparse=33595	today=47106
+m23 A:375 0	7	last line wrong	written=55627	sparse=66065	today=91426
+m23 A:645 0	8	whole	written=39173,39830,39562	sparse=39977,40891,40246	today=60145,60615,59147
+m23 A:645 0	8	parse	written=895,836,879	sparse=977,969,1049	today=816,872,886
+m23 A:645 0	8	line 0 wrong	written=50773	sparse=42977	today=70663
+m23 A:645 0	8	last line wrong	written=81518	sparse=81372	today=99893
+m23 A:734 0	2	whole	written=21422,21434,21203	sparse=21416,21731,21796	today=26019,26850,26912
+m23 A:734 0	2	parse	written=385,346,356	sparse=337,316,333	today=316,362,328
+m23 A:734 0	2	line 0 wrong	written=36146	sparse=35741	today=40543
+m23 A:734 0	2	last line wrong	written=42284	sparse=43042	today=47000
+m23 A:887 0	3	whole	written=23346,23203,22908	sparse=23118,23596,23281	today=30737,32129,30025
+m23 A:887 0	3	parse	written=411,446,433	sparse=456,487,444	today=373,398,394
+m23 A:887 0	3	line 0 wrong	written=36918	sparse=38341	today=45319
+m23 A:887 0	3	last line wrong	written=46621	sparse=47207	today=55548
+m23 A:1128 0	3	whole	written=22210,20586,21447	sparse=22195,22260,21061	today=29163,29799,27209
+m23 A:1128 0	3	parse	written=378,407,424	sparse=423,415,504	today=382,368,368
+m23 A:1128 0	3	line 0 wrong	written=28146	sparse=32984	today=40038
+m23 A:1128 0	3	last line wrong	written=43977	sparse=45145	today=51663
+m23 A:1392 3	3	whole	written=22800,23126,22444	sparse=23293,23386,23395	today=29977,31222,29977
+m23 A:1392 3	3	parse	written=449,459,391	sparse=413,436,426	today=400,379,362
+m23 A:1392 3	3	line 0 wrong	written=30904	sparse=30457	today=35055
+m23 A:1392 3	3	last line wrong	written=38374	sparse=37875	today=44384
+m23 A:1476 0	4	whole	written=28415,27847,27813	sparse=28105,28582,27867	today=37223,37072,37404
+m23 A:1476 0	4	parse	written=480,472,585	sparse=588,625,571	today=543,464,487
+m23 A:1476 0	4	line 0 wrong	written=38635	sparse=40330	today=48451
+m23 A:1476 0	4	last line wrong	written=55945	sparse=57458	today=66797
+m23 A:1626 0	6	whole	written=31756,30248,30581	sparse=31477,32015,30530	today=46628,44785,44613
+m23 A:1626 0	6	parse	written=747,771,701	sparse=759,1016,737	today=721,602,684
+m23 A:1626 0	6	line 0 wrong	written=36082	sparse=36224	today=50880
+m23 A:1626 0	6	last line wrong	written=60756	sparse=60467	today=75644
+m23 A:1895 0	6	whole	written=30887,31177,25567	sparse=31217,31753,25244	today=46165,46488,41309
+m23 A:1895 0	6	parse	written=645,704,567	sparse=743,753,591	today=625,669,689
+m23 A:1895 0	6	line 0 wrong	written=32107	sparse=31552	today=43517
+m23 A:1895 0	6	last line wrong	written=51607	sparse=49919	today=62239
+m23 A:2115 0	5	whole	written=28974,28519,32286	sparse=26458,27130,32579	today=37964,38628,38092
+m23 A:2115 0	5	parse	written=474,529,596	sparse=592,601,699	today=529,505,545
+m23 A:2115 0	5	line 0 wrong	written=41674	sparse=41474	today=54056
+m23 A:2115 0	5	last line wrong	written=64684	sparse=65972	today=77386
+m23 A:2203 0	6	whole	written=30759,23525,25379	sparse=30804,31553,24252	today=45738,39098,35045
+m23 A:2203 0	6	parse	written=684,569,565	sparse=784,821,600	today=685,613,554
+m23 A:2203 0	6	line 0 wrong	written=30875	sparse=30815	today=42341
+m23 A:2203 0	6	last line wrong	written=47353	sparse=48113	today=59239
+m23 A:2220 3	4	whole	written=20443,20338,19971	sparse=20384,20442,20162	today=28131,27859,27365
+m23 A:2220 3	4	parse	written=396,398,372	sparse=440,453,426	today=388,404,382
+m23 A:2220 3	4	line 0 wrong	written=30014	sparse=30437	today=36803
+m23 A:2220 3	4	last line wrong	written=41160	sparse=41137	today=48996
+m23 A:2346 0	6	whole	written=32629,34034,28086	sparse=34427,36977,25995	today=46779,45981,44330
+m23 A:2346 0	6	parse	written=671,663,519	sparse=726,3571,567	today=653,599,735
+m23 A:2346 0	6	line 0 wrong	written=30009	sparse=29785	today=47245
+m23 A:2346 0	6	last line wrong	written=50054	sparse=53228	today=60558
+m23 A:2546 0	4	whole	written=26863,32918,20474	sparse=26777,27125,20611	today=36713,40063,35146
+m23 A:2546 0	4	parse	written=532,506,400	sparse=625,614,442	today=513,504,495
+m23 A:2546 0	4	line 0 wrong	written=30521	sparse=30055	today=38194
+m23 A:2546 0	4	last line wrong	written=42444	sparse=41995	today=53721
+m23 A:2708 0	3	whole	written=28689,32190,23413	sparse=26853,32994,20926	today=39794,34343,35198
+m23 A:2708 0	3	parse	written=423,403,344	sparse=495,479,405	today=411,401,437
+m23 A:2708 0	3	line 0 wrong	written=40410	sparse=41535	today=48824
+m23 A:2708 0	3	last line wrong	written=55404	sparse=54643	today=61595
+m23 A:2762 0	3	whole	written=18185,18280,18752	sparse=18756,21275,20954	today=24328,24757,23437
+m23 A:2762 0	3	parse	written=395,339,453	sparse=395,393,355	today=312,346,342
+m23 A:2762 0	3	line 0 wrong	written=28377	sparse=28606	today=34409
+m23 A:2762 0	3	last line wrong	written=35655	sparse=36485	today=41645
+m23 A:2849 3	5	whole	written=27432,26946,27799	sparse=27427,27881,27666	today=39063,38709,38407
+m23 A:2849 3	5	parse	written=561,635,611	sparse=575,626,622	today=628,584,552
+m23 A:2849 3	5	line 0 wrong	written=26472	sparse=26947	today=36776
+m23 A:2849 3	5	last line wrong	written=46654	sparse=46216	today=56262
+m23 A:3095 0	3	whole	written=24423,24805,24540	sparse=25141,24824,24611	today=32091,31143,31710
+m23 A:3095 0	3	parse	written=403,377,398	sparse=460,504,441	today=440,395,442
+m23 A:3095 0	3	line 0 wrong	written=36953	sparse=39169	today=45154
+m23 A:3095 0	3	last line wrong	written=48918	sparse=49597	today=58541
+m23 A:3234 0	6	whole	written=24536,24616,36612	sparse=25145,24749,43496	today=37037,37204,37049
+m23 A:3234 0	6	parse	written=501,612,544	sparse=619,587,1118	today=540,558,509
+m23 A:3234 0	6	line 0 wrong	written=54627	sparse=56448	today=81079
+m23 A:3234 0	6	last line wrong	written=47811	sparse=48259	today=61066
+m23 A:3345 0	5	whole	written=23168,23269,23241	sparse=23334,23353,23522	today=32903,32666,32211
+m23 A:3345 0	5	parse	written=463,506,517	sparse=534,522,544	today=455,472,468
+m23 A:3345 0	5	line 0 wrong	written=29403	sparse=29685	today=38855
+m23 A:3345 0	5	last line wrong	written=47639	sparse=47139	today=57327
+m23 A:3716 0	10	whole	written=37183,48311,40684	sparse=38101,37646,39182	today=58884,72087,74737
+m23 A:3716 0	10	parse	written=824,1066,848	sparse=941,990,944	today=798,789,1040
+m23 A:3716 0	10	line 0 wrong	written=36731	sparse=36642	today=57575
+m23 A:3716 0	10	last line wrong	written=95395	sparse=95468	today=122956
+m23 A:3785 3	4	whole	written=23182,22796,22759	sparse=26000,26436,22408	today=33933,32387,31133
+m23 A:3785 3	4	parse	written=501,514,508	sparse=465,583,514	today=523,463,502
+m23 A:3785 3	4	line 0 wrong	written=32581	sparse=32913	today=45270
+m23 A:3785 3	4	last line wrong	written=50696	sparse=47520	today=55946
+m23 A:3826 0	7	whole	written=30083,37954,38484	sparse=39638,39020,38403	today=57330,58868,59593
+m23 A:3826 0	7	parse	written=626,769,821	sparse=761,971,924	today=750,818,858
+m23 A:3826 0	7	line 0 wrong	written=42725	sparse=42605	today=62219
+m23 A:3826 0	7	last line wrong	written=76655	sparse=76656	today=94860
+m23 A:3881 0	8	whole	written=33127,35774,33345	sparse=32613,33761,32676	today=49623,50378,49656
+m23 A:3881 0	8	parse	written=669,663,734	sparse=772,905,800	today=717,676,665
+m23 A:3881 0	8	line 0 wrong	written=35525	sparse=35430	today=54070
+m23 A:3881 0	8	last line wrong	written=78262	sparse=79018	today=97939
+m23 A:3981 3	3	whole	written=24189,23807,23780	sparse=24249,24395,23668	today=31115,31582,30654
+m23 A:3981 3	3	parse	written=462,397,407	sparse=524,430,474	today=376,387,470
+m23 A:3981 3	3	line 0 wrong	written=36907	sparse=36956	today=43946
+m23 A:3981 3	3	last line wrong	written=48749	sparse=49101	today=55647
+m23 A:4025 3	6	whole	written=30193,30758,32967	sparse=30861,31456,31119	today=46911,46591,46500
+m23 A:4025 3	6	parse	written=671,717,724	sparse=775,837,791	today=705,721,671
+m23 A:4025 3	6	line 0 wrong	written=37262	sparse=37384	today=54090
+m23 A:4025 3	6	last line wrong	written=63061	sparse=63829	today=78611
+m23 A:4453 0	4	whole	written=33906,24308,24077	sparse=37284,32243,23953	today=50747,37017,32627
+m23 A:4453 0	4	parse	written=738,490,497	sparse=684,755,540	today=910,585,459
+m23 A:4453 0	4	line 0 wrong	written=33099	sparse=32706	today=41819
+m23 A:4453 0	4	last line wrong	written=48231	sparse=48513	today=56993
+m23 A:4686 0	9	whole	written=34011,35166,35867	sparse=37227,36246,35992	today=56561,56032,53301
+m23 A:4686 0	9	parse	written=770,755,772	sparse=945,910,988	today=786,843,714
+m23 A:4686 0	9	line 0 wrong	written=33969	sparse=34030	today=53057
+m23 A:4686 0	9	last line wrong	written=68358	sparse=67764	today=85575
+m23 A:5037 0	4	whole	written=28091,23548,23743	sparse=24324,24005,23879	today=33357,32755,32133
+m23 A:5037 0	4	parse	written=599,535,491	sparse=557,602,579	today=492,441,451
+m23 A:5037 0	4	line 0 wrong	written=33680	sparse=33062	today=41823
+m23 A:5037 0	4	last line wrong	written=36867	sparse=37714	today=44963
+m23 A:5246 0	6	whole	written=30622,31867,30653	sparse=30808,31531,30873	today=45325,46395,45512
+m23 A:5246 0	6	parse	written=674,698,694	sparse=772,748,726	today=623,689,674
+m23 A:5246 0	6	line 0 wrong	written=36968	sparse=37308	today=52454
+m23 A:5246 0	6	last line wrong	written=63366	sparse=62521	today=76388
+m23 A:5287 0	8	whole	written=41191,43037,41069	sparse=41648,41594,40985	today=65145,62622,61236
+m23 A:5287 0	8	parse	written=810,1027,871	sparse=992,1007,953	today=889,834,795
+m23 A:5287 0	8	line 0 wrong	written=44211	sparse=43696	today=68576
+m23 A:5287 0	8	last line wrong	written=80058	sparse=79258	today=103240
+m23 A:5477 3	6	whole	written=32189,32033,31807	sparse=34320,32041,31677	today=46778,45960,46016
+m23 A:5477 3	6	parse	written=680,654,673	sparse=679,664,712	today=736,665,648
+m23 A:5477 3	6	line 0 wrong	written=36878	sparse=36891	today=49838
+m23 A:5477 3	6	last line wrong	written=62382	sparse=63104	today=77309
+m23 A:5749 0	3	whole	written=24780,24029,24371	sparse=24037,24371,24012	today=30885,30397,30277
+m23 A:5749 0	3	parse	written=402,399,433	sparse=474,431,477	today=385,390,378
+m23 A:5749 0	3	line 0 wrong	written=36542	sparse=37265	today=42997
+m23 A:5749 0	3	last line wrong	written=47284	sparse=48062	today=54862
+m23 A:5773 0	6	whole	written=21354,20912,21021	sparse=21125,21232,21194	today=33181,32938,33222
+m23 A:5773 0	6	parse	written=612,535,541	sparse=630,572,642	today=501,540,511
+m23 A:5773 0	6	line 0 wrong	written=26974	sparse=27174	today=38817
+m23 A:5773 0	6	last line wrong	written=44103	sparse=44531	today=58820
+m23 A:5943 0	7	whole	written=25298,27531,25689	sparse=27635,25558,32739	today=41101,40297,40517
+m23 A:5943 0	7	parse	written=601,640,674	sparse=645,827,936	today=583,563,583
+m23 A:5943 0	7	line 0 wrong	written=40945	sparse=41105	today=57684
+m23 A:5943 0	7	last line wrong	written=65463	sparse=64906	today=82132
+m23 A:6059 0	7	whole	written=34554,35331,34265	sparse=35121,39610,34878	today=52412,57316,52687
+m23 A:6059 0	7	parse	written=749,822,765	sparse=850,917,878	today=736,774,725
+m23 A:6059 0	7	line 0 wrong	written=45316	sparse=55182	today=60904
+m23 A:6059 0	7	last line wrong	written=72716	sparse=71381	today=92570
+m23 A:6395 3	3	whole	written=25256,26049,26854	sparse=25309,25889,25468	today=34791,33541,32884
+m23 A:6395 3	3	parse	written=390,491,412	sparse=443,440,481	today=394,450,395
+m23 A:6395 3	3	line 0 wrong	written=40910	sparse=45175	today=45397
+m23 A:6395 3	3	last line wrong	written=51368	sparse=50536	today=62098
+m23 A:6559 0	6	whole	written=35656,33275,33642	sparse=33336,34179,33170	today=48385,52408,50926
+m23 A:6559 0	6	parse	written=687,688,741	sparse=775,822,798	today=668,651,671
+m23 A:6559 0	6	line 0 wrong	written=42783	sparse=41353	today=56588
+m23 A:6559 0	6	last line wrong	written=83908	sparse=86205	today=71693
+m23 A:6819 0	3	whole	written=30716,30195,21857	sparse=29827,33043,21244	today=40094,39045,27822
+m23 A:6819 0	3	parse	written=448,530,375	sparse=583,561,417	today=458,626,367
+m23 A:6819 0	3	line 0 wrong	written=31846	sparse=32292	today=37826
+m23 A:6819 0	3	last line wrong	written=43200	sparse=52385	today=62006
+m23 A:6988 0	3	whole	written=23615,24448,23797	sparse=25557,23849,23536	today=34636,30233,31398
+m23 A:6988 0	3	parse	written=376,433,400	sparse=463,507,429	today=368,386,373
+m23 A:6988 0	3	line 0 wrong	written=36251	sparse=38095	today=42995
+m23 A:6988 0	3	last line wrong	written=49594	sparse=47204	today=53512
+m23 A:7043 0	6	whole	written=27175,28536,27456	sparse=30127,27434,28285	today=41218,42306,40617
+m23 A:7043 0	6	parse	written=610,640,609	sparse=679,687,664	today=531,555,520
+m23 A:7043 0	6	line 0 wrong	written=32922	sparse=32453	today=44865
+m23 A:7043 0	6	last line wrong	written=54879	sparse=55482	today=70837
+m23 A:7250 0	5	whole	written=27309,27421,27165	sparse=27505,27878,27728	today=39413,39272,39304
+m23 A:7250 0	5	parse	written=611,665,623	sparse=636,605,679	today=607,603,593
+m23 A:7250 0	5	line 0 wrong	written=35055	sparse=35256	today=47239
+m23 A:7250 0	5	last line wrong	written=44238	sparse=44370	today=53917
+m23 A:7431 3	4	whole	written=20439,19487,19423	sparse=19876,20107,19669	today=29177,25849,26599
+m23 A:7431 3	4	parse	written=408,415,414	sparse=417,420,449	today=586,374,416
+m23 A:7431 3	4	line 0 wrong	written=30934	sparse=31119	today=40097
+m23 A:7431 3	4	last line wrong	written=39813	sparse=40376	today=46683
+m23 A:7586 3	5	whole	written=28696,22575,22402	sparse=28806,23124,30950	today=35153,32010,31378
+m23 A:7586 3	5	parse	written=548,495,464	sparse=676,527,478	today=545,415,434
+m23 A:7586 3	5	line 0 wrong	written=31666	sparse=30285	today=38800
+m23 A:7586 3	5	last line wrong	written=45209	sparse=58987	today=70190
+m23 A:7930 0	6	whole	written=32342,31687,32832	sparse=33462,34117,33511	today=48205,47062,46938
+m23 A:7930 0	6	parse	written=671,723,674	sparse=808,773,750	today=609,674,661
+m23 A:7930 0	6	line 0 wrong	written=39459	sparse=40869	today=54877
+m23 A:7930 0	6	last line wrong	written=65185	sparse=63600	today=78067
+m23 A:8012 0	2	whole	written=19296,19332,18748	sparse=18862,18303,18685	today=23423,22444,23404
+m23 A:8012 0	2	parse	written=298,292,290	sparse=324,294,287	today=315,329,287
+m23 A:8012 0	2	line 0 wrong	written=32565	sparse=32214	today=35680
+m23 A:8012 0	2	last line wrong	written=38452	sparse=39870	today=44129
+m23 A:8132 0	2	whole	written=18312,18688,18699	sparse=18147,18067,23722	today=21471,21685,21599
+m23 A:8132 0	2	parse	written=332,310,270	sparse=346,324,285	today=242,334,268
+m23 A:8132 0	2	line 0 wrong	written=35851	sparse=35853	today=41099
+m23 A:8132 0	2	last line wrong	written=44064	sparse=44581	today=50153
+m23 A:8208 0	7	whole	written=29000,34327,34509	sparse=35388,39208,34645	today=53498,52870,55111
+m23 A:8208 0	7	parse	written=578,836,772	sparse=937,876,892	today=705,770,701
+m23 A:8208 0	7	line 0 wrong	written=39827	sparse=40196	today=57917
+m23 A:8208 0	7	last line wrong	written=76481	sparse=69938	today=85936
+m23 A:8441 3	5	whole	written=28686,26281,26125	sparse=26550,26560,26177	today=38167,40795,36694
+m23 A:8441 3	5	parse	written=470,446,497	sparse=594,547,560	today=465,469,457
+m23 A:8441 3	5	line 0 wrong	written=34414	sparse=34765	today=44790
+m23 A:8441 3	5	last line wrong	written=58734	sparse=66093	today=79187
+m23 A:8580 0	2	whole	written=15846,15690,15622	sparse=15697,15919,15664	today=19534,19086,19185
+m23 A:8580 0	2	parse	written=277,282,279	sparse=287,346,320	today=263,271,276
+m23 A:8580 0	2	line 0 wrong	written=28167	sparse=27961	today=31102
+m23 A:8580 0	2	last line wrong	written=31969	sparse=32055	today=35381
+m23 A:8822 3	4	whole	written=25622,24535,22876	sparse=23457,23192,23201	today=30756,30613,30581
+m23 A:8822 3	4	parse	written=496,566,449	sparse=409,458,427	today=440,389,400
+m23 A:8822 3	4	line 0 wrong	written=33487	sparse=33588	today=40456
+m23 A:8822 3	4	last line wrong	written=47661	sparse=46555	today=54771
+m23 A:8889 0	3	whole	written=35514,21516,21440	sparse=35592,31004,22161	today=47891,28308,27843
+m23 A:8889 0	3	parse	written=686,424,416	sparse=728,760,418	today=629,423,386
+m23 A:8889 0	3	line 0 wrong	written=33516	sparse=33650	today=40054
+m23 A:8889 0	3	last line wrong	written=42499	sparse=43773	today=49184
+m23 A:8975 3	4	whole	written=27694,27015,27391	sparse=28083,27966,26507	today=38361,36932,37184
+m23 A:8975 3	4	parse	written=830,548,505	sparse=597,593,596	today=537,556,571
+m23 A:8975 3	4	line 0 wrong	written=38830	sparse=39092	today=49524
+m23 A:8975 3	4	last line wrong	written=52578	sparse=53760	today=63249
+m23 A:9110 0	7	whole	written=28776,37582,37872	sparse=37250,37942,36969	today=56008,56599,58860
+m23 A:9110 0	7	parse	written=609,810,786	sparse=885,921,868	today=740,804,776
+m23 A:9110 0	7	line 0 wrong	written=40943	sparse=41647	today=60040
+m23 A:9110 0	7	last line wrong	written=70174	sparse=56962	today=70275
+m23 A:9329 0	5	whole	written=22936,22671,22369	sparse=22980,22714,22589	today=31808,31578,31207
+m23 A:9329 0	5	parse	written=453,456,456	sparse=573,551,545	today=416,479,449
+m23 A:9329 0	5	line 0 wrong	written=28601	sparse=28417	today=37774
+m23 A:9329 0	5	last line wrong	written=46365	sparse=46591	today=55027
+m23 A:9609 0	5	whole	written=18992,26259,24218	sparse=19033,19333,24434	today=27805,28080,35620
+m23 A:9609 0	5	parse	written=472,619,563	sparse=471,469,630	today=428,472,578
+m23 A:9609 0	5	line 0 wrong	written=32392	sparse=32692	today=43931
+m23 A:9609 0	5	last line wrong	written=48483	sparse=48797	today=60052
+m23 A:9737 0	8	whole	written=32913,33087,33026	sparse=33388,33065,32414	today=48405,49483,49308
+m23 A:9737 0	8	parse	written=693,667,634	sparse=797,817,776	today=699,690,657
+m23 A:9737 0	8	line 0 wrong	written=32453	sparse=32788	today=48039
+m23 A:9737 0	8	last line wrong	written=66793	sparse=66144	today=83674
+m23 A:9753 0	2	whole	written=19898,19647,19955	sparse=19968,20012,20052	today=24473,24141,24081
+m23 A:9753 0	2	parse	written=373,320,317	sparse=332,325,351	today=299,302,301
+m23 A:9753 0	2	line 0 wrong	written=34117	sparse=34381	today=38360
+m23 A:9753 0	2	last line wrong	written=39934	sparse=40731	today=44325
+m23 A:9811 0	3	whole	written=22368,22045,22371	sparse=22599,23132,22555	today=29406,29200,30132
+m23 A:9811 0	3	parse	written=443,396,411	sparse=495,540,412	today=398,385,392
+m23 A:9811 0	3	line 0 wrong	written=31955	sparse=32590	today=39464
+m23 A:9811 0	3	last line wrong	written=44327	sparse=44618	today=51884
+m23 A:9985 0	10	whole	written=57830,51340,47483	sparse=59323,57518,44997	today=102725,81566,84885
+m23 A:9985 0	10	parse	written=1387,1116,1393	sparse=1376,1269,990	today=1137,1023,1098
+m23 A:9985 0	10	line 0 wrong	written=39930	sparse=38167	today=60876
+m23 A:9985 0	10	last line wrong	written=89622	sparse=85440	today=107643
+m23 A:10040 3	6	whole	written=33832,28056,27947	sparse=37004,30811,27846	today=49121,39849,42343
+m23 A:10040 3	6	parse	written=632,548,564	sparse=722,699,666	today=724,529,569
+m23 A:10040 3	6	line 0 wrong	written=33401	sparse=34975	today=44897
+m23 A:10040 3	6	last line wrong	written=56076	sparse=55033	today=67255
+m23 A:10256 0	8	whole	written=44705,46163,43164	sparse=43680,43673,43658	today=63971,65059,63825
+m23 A:10256 0	8	parse	written=901,862,884	sparse=989,1006,1014	today=904,954,917
+m23 A:10256 0	8	line 0 wrong	written=40930	sparse=41122	today=63524
+m23 A:10256 0	8	last line wrong	written=113214	sparse=113243	today=138296
+m23 A:10495 0	5	whole	written=30928,30555,30966	sparse=30657,31164,31436	today=41999,42432,42885
+m23 A:10495 0	5	parse	written=646,523,604	sparse=588,685,660	today=586,599,607
+m23 A:10495 0	5	line 0 wrong	written=36782	sparse=36908	today=47298
+m23 A:10495 0	5	last line wrong	written=48553	sparse=48591	today=57558
+m23 A:10809 3	5	whole	written=20241,20262,20911	sparse=19921,21097,20196	today=29688,29577,28815
+m23 A:10809 3	5	parse	written=445,504,465	sparse=507,478,530	today=493,496,443
+m23 A:10809 3	5	line 0 wrong	written=33312	sparse=33793	today=44348
+m23 A:10809 3	5	last line wrong	written=42307	sparse=44671	today=50207
+m23 A:10837 3	4	whole	written=22399,29489,28937	sparse=22606,29754,29458	today=39785,39417,38837
+m23 A:10837 3	4	parse	written=425,525,504	sparse=475,537,571	today=491,498,481
+m23 A:10837 3	4	line 0 wrong	written=42405	sparse=42814	today=52559
+m23 A:10837 3	4	last line wrong	written=48269	sparse=48080	today=54864
+m23 A:10994 0	5	whole	written=25545,26140,26542	sparse=25879,26352,26339	today=38885,39483,39372
+m23 A:10994 0	5	parse	written=664,543,730	sparse=642,659,653	today=587,545,554
+m23 A:10994 0	5	line 0 wrong	written=33974	sparse=34314	today=46567
+m23 A:10994 0	5	last line wrong	written=52894	sparse=52299	today=65331
+m23 A:11022 0	5	whole	written=27061,27250,28895	sparse=26813,27528,28939	today=37407,37133,37807
+m23 A:11022 0	5	parse	written=497,484,455	sparse=516,559,577	today=481,471,449
+m23 A:11022 0	5	line 0 wrong	written=33501	sparse=33116	today=42392
+m23 A:11022 0	5	last line wrong	written=55589	sparse=59324	today=65278
+m23 A:11080 3	5	whole	written=25467,32840,31884	sparse=29748,32506,32201	today=45438,45428,45596
+m23 A:11080 3	5	parse	written=512,620,634	sparse=524,669,671	today=614,605,624
+m23 A:11080 3	5	line 0 wrong	written=31889	sparse=32122	today=44141
+m23 A:11080 3	5	last line wrong	written=64650	sparse=64057	today=77337
+m23 A:11205 0	4	whole	written=23098,22753,23394	sparse=23424,24242,22872	today=33846,39500,32479
+m23 A:11205 0	4	parse	written=518,523,511	sparse=552,639,500	today=509,577,474
+m23 A:11205 0	4	line 0 wrong	written=29796	sparse=31717	today=42681
+m23 A:11205 0	4	last line wrong	written=44670	sparse=44983	today=53640
+m23 A:11218 0	4	whole	written=21257,21481,27690	sparse=21661,21521,27962	today=28592,28681,28622
+m23 A:11218 0	4	parse	written=388,440,566	sparse=434,469,562	today=387,378,418
+m23 A:11218 0	4	line 0 wrong	written=39872	sparse=40761	today=49357
+m23 A:11218 0	4	last line wrong	written=55562	sparse=56171	today=64536
+m23 A:11281 3	6	whole	written=36484,29053,28542	sparse=36536,32874,30466	today=51501,41360,40252
+m23 A:11281 3	6	parse	written=757,545,591	sparse=778,759,592	today=681,579,582
+m23 A:11281 3	6	line 0 wrong	written=42894	sparse=44466	today=60578
+m23 A:11281 3	6	last line wrong	written=73170	sparse=73008	today=87760
+m23 A:11506 0	6	whole	written=25620,25093,25389	sparse=25678,25424,24995	today=35984,36156,37650
+m23 A:11506 0	6	parse	written=512,518,520	sparse=599,627,594	today=520,535,490
+m23 A:11506 0	6	line 0 wrong	written=37594	sparse=38419	today=52241
+m23 A:11506 0	6	last line wrong	written=66256	sparse=67734	today=77615
+m23 A:11583 0	5	whole	written=20713,21129,20897	sparse=21140,21326,21102	today=29689,31777,30077
+m23 A:11583 0	5	parse	written=471,511,461	sparse=553,550,524	today=454,448,488
+m23 A:11583 0	5	line 0 wrong	written=27064	sparse=27058	today=36220
+m23 A:11583 0	5	last line wrong	written=41053	sparse=41651	today=49952
+m23 A:11656 3	7	whole	written=30039,29955,30182	sparse=30880,30389,29947	today=46543,43233,46710
+m23 A:11656 3	7	parse	written=649,624,592	sparse=668,691,760	today=752,618,647
+m23 A:11656 3	7	line 0 wrong	written=32818	sparse=33139	today=47058
+m23 A:11656 3	7	last line wrong	written=61597	sparse=60811	today=73765
+m23 A:11754 0	6	whole	written=29185,29626,29141	sparse=29369,31181,29584	today=42786,43151,42735
+m23 A:11754 0	6	parse	written=643,634,650	sparse=699,742,749	today=593,619,617
+m23 A:11754 0	6	line 0 wrong	written=33036	sparse=33253	today=46720
+m23 A:11754 0	6	last line wrong	written=59394	sparse=60055	today=70452
+m23 A:11976 3	5	whole	written=34854,33446,33199	sparse=33191,33969,33013	today=46306,45930,45425
+m23 A:11976 3	5	parse	written=492,590,611	sparse=649,663,644	today=550,585,625
+m23 A:11976 3	5	line 0 wrong	written=43992	sparse=44849	today=56152
+m23 A:11976 3	5	last line wrong	written=67254	sparse=69000	today=81021
+m23 A:12070 3	7	whole	written=36979,37369,37329	sparse=36929,38136,36802	today=54591,55549,56691
+m23 A:12070 3	7	parse	written=772,729,804	sparse=901,876,837	today=759,756,752
+m23 A:12070 3	7	line 0 wrong	written=33728	sparse=34019	today=48642
+m23 A:12070 3	7	last line wrong	written=59257	sparse=59661	today=95122
+m23 A:12082 3	2	whole	written=20000,20157,19882	sparse=20158,20128,20014	today=25014,24874,25048
+m23 A:12082 3	2	parse	written=326,371,327	sparse=423,388,330	today=389,323,308
+m23 A:12082 3	2	line 0 wrong	written=33240	sparse=33357	today=39234
+m23 A:12082 3	2	last line wrong	written=40618	sparse=40203	today=45592
+m23 A:12243 0	3	whole	written=22665,22994,23771	sparse=22846,22646,22652	today=29220,30024,29071
+m23 A:12243 0	3	parse	written=411,440,408	sparse=481,447,482	today=402,426,409
+m23 A:12243 0	3	line 0 wrong	written=34552	sparse=34925	today=40946
+m23 A:12243 0	3	last line wrong	written=44911	sparse=45796	today=51374
+m23 A:12363 0	6	whole	written=31587,32860,31504	sparse=31977,32200,31961	today=46880,47576,46660
+m23 A:12363 0	6	parse	written=726,749,742	sparse=769,744,784	today=668,660,673
+m23 A:12363 0	6	line 0 wrong	written=38690	sparse=39203	today=53594
+m23 A:12363 0	6	last line wrong	written=63077	sparse=63824	today=77882
+m23 A:12404 3	4	whole	written=22852,22454,22491	sparse=22419,22902,22251	today=31126,30497,30354
+m23 A:12404 3	4	parse	written=482,395,484	sparse=455,487,441	today=444,437,406
+m23 A:12404 3	4	line 0 wrong	written=31562	sparse=31528	today=39406
+m23 A:12404 3	4	last line wrong	written=44380	sparse=44224	today=52108
+m23 A:12784 0	3	whole	written=27162,22340,25576	sparse=23551,21399,26284	today=29564,27785,33061
+m23 A:12784 0	3	parse	written=473,382,417	sparse=430,432,452	today=447,331,422
+m23 A:12784 0	3	line 0 wrong	written=40084	sparse=40639	today=47783
+m23 A:12784 0	3	last line wrong	written=53717	sparse=53701	today=60531
+m23 A:12847 3	2	whole	written=16149,20116,20180	sparse=16321,19965,20375	today=20594,25582,24479
+m23 A:12847 3	2	parse	written=264,321,302	sparse=277,278,306	today=288,334,292
+m23 A:12847 3	2	line 0 wrong	written=35621	sparse=35282	today=38531
+m23 A:12847 3	2	last line wrong	written=41644	sparse=41208	today=47128
+m23 A:13012 3	5	whole	written=26109,26558,26586	sparse=26101,26189,26428	today=38153,38479,39145
+m23 A:13012 3	5	parse	written=580,621,653	sparse=697,730,677	today=560,599,564
+m23 A:13012 3	5	line 0 wrong	written=27512	sparse=27283	today=36861
+m23 A:13012 3	5	last line wrong	written=53041	sparse=52712	today=66807
+m23 A:13095 0	4	whole	written=24461,22553,23029	sparse=23821,22624,23160	today=31527,31548,31827
+m23 A:13095 0	4	parse	written=512,491,486	sparse=546,542,532	today=471,537,512
+m23 A:13095 0	4	line 0 wrong	written=25705	sparse=32025	today=41339
+m23 A:13095 0	4	last line wrong	written=46481	sparse=45893	today=55418
+m23 A:13383 0	2	whole	written=21339,21404,21130	sparse=21466,21905,21240	today=26109,26034,26271
+m23 A:13383 0	2	parse	written=319,395,328	sparse=352,349,374	today=319,310,405
+m23 A:13383 0	2	line 0 wrong	written=36634	sparse=37106	today=41816
+m23 A:13383 0	2	last line wrong	written=33709	sparse=34146	today=37059
+m23 A:13433 0	3	whole	written=18340,18332,19220	sparse=18349,18285,18336	today=24387,23663,23398
+m23 A:13433 0	3	parse	written=370,304,318	sparse=403,384,344	today=365,368,315
+m23 A:13433 0	3	line 0 wrong	written=27585	sparse=28145	today=33148
+m23 A:13433 0	3	last line wrong	written=35941	sparse=36196	today=41651
+m23 A:13582 0	4	whole	written=22142,22107,21867	sparse=22388,22438,21963	today=29427,29920,29089
+m23 A:13582 0	4	parse	written=450,412,401	sparse=467,455,455	today=431,391,420
+m23 A:13582 0	4	line 0 wrong	written=33517	sparse=33351	today=41437
+m23 A:13582 0	4	last line wrong	written=45087	sparse=44758	today=51978
+m23 A:13863 0	6	whole	written=35751,35010,35186	sparse=35638,35203,34696	today=49964,49519,50069
+m23 A:13863 0	6	parse	written=715,656,738	sparse=712,725,781	today=683,611,641
+m23 A:13863 0	6	line 0 wrong	written=41553	sparse=41714	today=55890
+m23 A:13863 0	6	last line wrong	written=72001	sparse=73248	today=86108
+m23 A:13910 3	7	whole	written=36004,36358,35725	sparse=35471,39047,36429	today=53062,53877,53892
+m23 A:13910 3	7	parse	written=662,735,771	sparse=832,927,915	today=759,745,738
+m23 A:13910 3	7	line 0 wrong	written=37622	sparse=37727	today=55127
+m23 A:13910 3	7	last line wrong	written=71983	sparse=72457	today=91010
+m23 A:14081 3	3	whole	written=23546,23183,23108	sparse=24484,23811,27286	today=31950,30026,29691
+m23 A:14081 3	3	parse	written=411,463,414	sparse=465,551,468	today=448,387,442
+m23 A:14081 3	3	line 0 wrong	written=34160	sparse=35052	today=42275
+m23 A:14081 3	3	last line wrong	written=44874	sparse=46262	today=51975
+m23 A:14254 0	9	whole	written=45529,40084,46326	sparse=44979,45520,43191	today=69712,69926,67329
+m23 A:14254 0	9	parse	written=996,892,1207	sparse=1098,1168,1109	today=905,925,820
+m23 A:14254 0	9	line 0 wrong	written=35429	sparse=35726	today=53994
+m23 A:14254 0	9	last line wrong	written=71609	sparse=71677	today=90487
+m23 A:14317 3	4	whole	written=25875,26393,26725	sparse=25994,25919,26592	today=35417,36521,37712
+m23 A:14317 3	4	parse	written=556,574,521	sparse=618,550,547	today=510,493,490
+m23 A:14317 3	4	line 0 wrong	written=37952	sparse=38426	today=47460
+m23 A:14317 3	4	last line wrong	written=54669	sparse=52834	today=62719
+m23 A:14365 3	3	whole	written=25477,24427,25585	sparse=24932,24846,25692	today=31015,30213,31955
+m23 A:14365 3	3	parse	written=439,409,404	sparse=421,489,470	today=452,388,400
+m23 A:14365 3	3	line 0 wrong	written=34555	sparse=34781	today=41658
+m23 A:14365 3	3	last line wrong	written=48317	sparse=49835	today=56104
+m23 A:14750 0	3	whole	written=25492,22564,22456	sparse=24468,22922,22234	today=30270,29132,29213
+m23 A:14750 0	3	parse	written=399,388,405	sparse=487,422,404	today=382,476,383
+m23 A:14750 0	3	line 0 wrong	written=33882	sparse=34508	today=41698
+m23 A:14750 0	3	last line wrong	written=43871	sparse=44509	today=53144
+m23 A:15024 0	2	whole	written=18334,18695,19014	sparse=18313,18608,19178	today=22848,22712,23015
+m23 A:15024 0	2	parse	written=359,346,309	sparse=352,324,310	today=340,300,349
+m23 A:15024 0	2	line 0 wrong	written=32228	sparse=33143	today=36672
+m23 A:15024 0	2	last line wrong	written=38317	sparse=39131	today=41944
+m23 A:15101 0	2	whole	written=18656,18650,18483	sparse=18590,18690,19758	today=22528,22938,22871
+m23 A:15101 0	2	parse	written=312,301,303	sparse=348,363,323	today=345,292,326
+m23 A:15101 0	2	line 0 wrong	written=30625	sparse=26679	today=28357
+m23 A:15101 0	2	last line wrong	written=29589	sparse=29686	today=33025
+m23 A:15500 0	4	whole	written=19025,20560,19228	sparse=19056,19384,19437	today=26262,26013,26115
+m23 A:15500 0	4	parse	written=376,384,410	sparse=411,438,415	today=382,372,376
+m23 A:15500 0	4	line 0 wrong	written=26677	sparse=26941	today=33772
+m23 A:15500 0	4	last line wrong	written=38545	sparse=38313	today=45372
+m23 A:15975 3	4	whole	written=22563,22457,22817	sparse=22435,22565,22557	today=30086,30013,30271
+m23 A:15975 3	4	parse	written=376,403,496	sparse=397,451,508	today=382,373,363
+m23 A:15975 3	4	line 0 wrong	written=31017	sparse=30882	today=37824
+m23 A:15975 3	4	last line wrong	written=45571	sparse=46032	today=53084
+m23 A:16093 0	5	whole	written=27891,29325,26562	sparse=28873,29129,23417	today=39173,39980,39810
+m23 A:16093 0	5	parse	written=565,633,575	sparse=596,644,493	today=614,599,586
+m23 A:16093 0	5	line 0 wrong	written=28451	sparse=28727	today=41903
+m23 A:16093 0	5	last line wrong	written=56317	sparse=56441	today=67815
+m23 A:16608 0	4	whole	written=25989,20768,20846	sparse=26157,21047,20747	today=28566,27821,28034
+m23 A:16608 0	4	parse	written=531,433,396	sparse=569,437,485	today=531,372,386
+m23 A:16608 0	4	line 0 wrong	written=28451	sparse=28524	today=36084
+m23 A:16608 0	4	last line wrong	written=42055	sparse=42603	today=49838
+m23 A:16843 0	5	whole	written=33745,30759,26690	sparse=34209,34312,26523	today=46910,47246,36939
+m23 A:16843 0	5	parse	written=614,587,498	sparse=648,649,499	today=568,630,518
+m23 A:16843 0	5	line 0 wrong	written=31257	sparse=31720	today=42937
+m23 A:16843 0	5	last line wrong	written=53446	sparse=53419	today=64306
+m23 A:17101 0	3	whole	written=18540,17835,17719	sparse=18960,18648,17860	today=24249,23503,23094
+m23 A:17101 0	3	parse	written=342,332,320	sparse=352,352,389	today=305,369,313
+m23 A:17101 0	3	line 0 wrong	written=33165	sparse=33854	today=32484
+m23 A:17101 0	3	last line wrong	written=35575	sparse=36460	today=40405
+m23 A:17245 0	5	whole	written=29369,29360,29681	sparse=32652,29263,30556	today=43303,42643,43057
+m23 A:17245 0	5	parse	written=569,587,618	sparse=696,622,648	today=570,543,607
+m23 A:17245 0	5	line 0 wrong	written=30680	sparse=30116	today=40610
+m23 A:17245 0	5	last line wrong	written=48196	sparse=49100	today=58437
+m23 A:17450 3	8	whole	written=39041,39340,39790	sparse=39685,39116,40541	today=60623,62421,61643
+m23 A:17450 3	8	parse	written=839,811,889	sparse=916,942,939	today=852,873,876
+m23 A:17450 3	8	line 0 wrong	written=43506	sparse=42865	today=63678
+m23 A:17450 3	8	last line wrong	written=83040	sparse=82919	today=103843
+m23 A:17536 0	4	whole	written=27500,30674,26779	sparse=27373,27607,26991	today=38301,37344,37214
+m23 A:17536 0	4	parse	written=485,506,478	sparse=583,614,548	today=503,477,522
+m23 A:17536 0	4	line 0 wrong	written=38588	sparse=38345	today=47739
+m23 A:17536 0	4	last line wrong	written=55091	sparse=54508	today=64344
+m23 A:17642 0	3	whole	written=22433,23339,22255	sparse=22469,22780,22419	today=29626,29612,29504
+m23 A:17642 0	3	parse	written=395,451,410	sparse=406,472,428	today=381,383,388
+m23 A:17642 0	3	line 0 wrong	written=35538	sparse=35002	today=41624
+m23 A:17642 0	3	last line wrong	written=45683	sparse=45275	today=52025
+m23 A:17691 0	6	whole	written=37719,38214,37723	sparse=37042,36800,38392	today=51830,55565,52255
+m23 A:17691 0	6	parse	written=755,729,744	sparse=774,737,769	today=661,615,668
+m23 A:17691 0	6	line 0 wrong	written=42167	sparse=42184	today=50411
+m23 A:17691 0	6	last line wrong	written=59025	sparse=59862	today=72289
+m23 A:17928 3	7	whole	written=35727,36075,36034	sparse=35472,36081,36671	today=53427,52260,52448
+m23 A:17928 3	7	parse	written=749,753,771	sparse=839,859,792	today=738,773,719
+m23 A:17928 3	7	line 0 wrong	written=40443	sparse=41522	today=58872
+m23 A:17928 3	7	last line wrong	written=63940	sparse=62621	today=75562
+m23 A:18078 3	5	whole	written=22314,22110,22132	sparse=22353,22525,22040	today=32446,31593,32037
+m23 A:18078 3	5	parse	written=497,536,479	sparse=497,476,502	today=430,468,449
+m23 A:18078 3	5	line 0 wrong	written=28034	sparse=28542	today=37635
+m23 A:18078 3	5	last line wrong	written=43299	sparse=45371	today=52447
+m23 A:18198 0	7	whole	written=27341,27015,27264	sparse=27441,27004,29259	today=42284,41498,41102
+m23 A:18198 0	7	parse	written=622,621,647	sparse=705,687,735	today=612,618,702
+m23 A:18198 0	7	line 0 wrong	written=31529	sparse=32364	today=46117
+m23 A:18198 0	7	last line wrong	written=59020	sparse=66160	today=82407
+m23 A:18241 3	6	whole	written=29545,28979,28857	sparse=29205,29589,28628	today=44156,44013,43793
+m23 A:18241 3	6	parse	written=678,672,745	sparse=716,806,749	today=641,591,708
+m23 A:18241 3	6	line 0 wrong	written=35629	sparse=37120	today=51326
+m23 A:18241 3	6	last line wrong	written=62449	sparse=63546	today=78971
+m23 A:18412 3	4	whole	written=25289,26059,25379	sparse=26189,26022,25060	today=35230,35445,38171
+m23 A:18412 3	4	parse	written=552,525,516	sparse=547,532,565	today=463,465,519
+m23 A:18412 3	4	line 0 wrong	written=37532	sparse=38850	today=47533
+m23 A:18412 3	4	last line wrong	written=53021	sparse=52892	today=62539
+m23 A:18624 0	4	whole	written=23837,23832,23719	sparse=23945,24080,23812	today=30616,30957,31299
+m23 A:18624 0	4	parse	written=403,414,375	sparse=388,468,437	today=349,357,362
+m23 A:18624 0	4	line 0 wrong	written=20866	sparse=22341	today=27254
+m23 A:18624 0	4	last line wrong	written=47834	sparse=48006	today=55890
+m23 A:18655 3	4	whole	written=24874,19980,19890	sparse=20243,20019,19904	today=27373,27355,26840
+m23 A:18655 3	4	parse	written=532,451,425	sparse=400,398,451	today=390,422,379
+m23 A:18655 3	4	line 0 wrong	written=34799	sparse=35588	today=44145
+m23 A:18655 3	4	last line wrong	written=50831	sparse=49920	today=59526
+m23 A:18790 0	5	whole	written=24842,24726,24839	sparse=25072,24630,24572	today=36855,36177,36017
+m23 A:18790 0	5	parse	written=580,601,655	sparse=671,609,588	today=531,519,577
+m23 A:18790 0	5	line 0 wrong	written=31808	sparse=31780	today=43573
+m23 A:18790 0	5	last line wrong	written=49996	sparse=48706	today=60189
+m23 A:18871 0	2	whole	written=21036,20987,20888	sparse=20970,21105,20918	today=24988,25131,24927
+m23 A:18871 0	2	parse	written=316,362,308	sparse=343,313,321	today=295,353,297
+m23 A:18871 0	2	line 0 wrong	written=36236	sparse=35443	today=39609
+m23 A:18871 0	2	last line wrong	written=41790	sparse=41963	today=45869
+m23 A:18985 0	4	whole	written=25707,25984,26136	sparse=25348,26331,26112	today=34249,34374,35359
+m23 A:18985 0	4	parse	written=509,492,548	sparse=482,588,550	today=501,543,507
+m23 A:18985 0	4	line 0 wrong	written=36598	sparse=36322	today=45169
+m23 A:18985 0	4	last line wrong	written=54137	sparse=52992	today=61006
+m23 A:19401 0	3	whole	written=25108,28736,23784	sparse=25618,24197,24700	today=31533,31330,34104
+m23 A:19401 0	3	parse	written=423,414,405	sparse=466,425,423	today=498,430,505
+m23 A:19401 0	3	line 0 wrong	written=34947	sparse=28326	today=33185
+m23 A:19401 0	3	last line wrong	written=36797	sparse=37088	today=42022
+m23 A:19763 0	4	whole	written=16429,16579,16437	sparse=16314,16814,16348	today=23925,23423,23086
+m23 A:19763 0	4	parse	written=422,418,362	sparse=391,429,379	today=367,402,389
+m23 A:19763 0	4	line 0 wrong	written=23625	sparse=23967	today=30706
+m23 A:19763 0	4	last line wrong	written=33294	sparse=33753	today=40958
+m23 A:19839 0	6	whole	written=35637,35734,35798	sparse=36089,36249,35183	today=52809,52512,54245
+m23 A:19839 0	6	parse	written=722,662,695	sparse=804,854,761	today=673,653,638
+m23 A:19839 0	6	line 0 wrong	written=42894	sparse=43125	today=58881
+m23 A:19839 0	6	last line wrong	written=69913	sparse=69157	today=86936
+m23 A:19881 0	4	whole	written=28170,28491,27953	sparse=28371,28506,28298	today=38047,38399,38400
+m23 A:19881 0	4	parse	written=492,480,534	sparse=562,549,562	today=520,535,588
+m23 A:19881 0	4	line 0 wrong	written=38769	sparse=37476	today=48114
+m23 A:19881 0	4	last line wrong	written=58496	sparse=58560	today=67473
+m23 A:19941 3	4	whole	written=27476,27939,28065	sparse=27310,28218,28434	today=37207,37435,37222
+m23 A:19941 3	4	parse	written=576,485,532	sparse=525,531,568	today=521,469,461
+m23 A:19941 3	4	line 0 wrong	written=31376	sparse=32779	today=46997
+m23 A:19941 3	4	last line wrong	written=55423	sparse=55920	today=65988
+m23 B:44 3	2	whole	written=22348,22217,21477	sparse=21862,21866,21657	today=26680,26542,26627
+m23 B:44 3	2	parse	written=406,339,313	sparse=337,320,343	today=342,397,357
+m23 B:44 3	2	line 0 wrong	written=37064	sparse=36857	today=42492
+m23 B:44 3	2	last line wrong	written=43465	sparse=43628	today=47025
+m23 B:147 3	2	whole	written=19195,19588,19688	sparse=20645,19387,19770	today=23949,23785,24028
+m23 B:147 3	2	parse	written=308,313,308	sparse=325,324,398	today=297,296,292
+m23 B:147 3	2	line 0 wrong	written=34401	sparse=34681	today=39096
+m23 B:147 3	2	last line wrong	written=30822	sparse=31269	today=34931
+m23 B:223 0	4	whole	written=20224,19609,20176	sparse=20596,19956,20245	today=27446,27406,27531
+m23 B:223 0	4	parse	written=386,384,438	sparse=442,441,463	today=409,382,378
+m23 B:223 0	4	line 0 wrong	written=29355	sparse=29375	today=37023
+m23 B:223 0	4	last line wrong	written=40593	sparse=40857	today=48171
+m23 B:263 3	3	whole	written=19611,19647,19412	sparse=19630,19841,19796	today=26638,26405,26275
+m23 B:263 3	3	parse	written=453,396,397	sparse=433,443,399	today=368,413,372
+m23 B:263 3	3	line 0 wrong	written=29702	sparse=29749	today=36409
+m23 B:263 3	3	last line wrong	written=38731	sparse=38889	today=45143
+m23 B:366 0	2	whole	written=18211,17765,17819	sparse=18189,18378,18019	today=22599,22502,21873
+m23 B:366 0	2	parse	written=355,356,296	sparse=318,352,306	today=291,288,290
+m23 B:366 0	2	line 0 wrong	written=31045	sparse=30348	today=34435
+m23 B:366 0	2	last line wrong	written=28793	sparse=29043	today=32212
+m23 B:528 0	3	whole	written=16551,16528,16836	sparse=17823,16748,16387	today=22329,22226,22527
+m23 B:528 0	3	parse	written=330,314,315	sparse=371,395,393	today=345,312,331
+m23 B:528 0	3	line 0 wrong	written=25088	sparse=25474	today=30687
+m23 B:528 0	3	last line wrong	written=33292	sparse=41634	today=49199
+m23 B:636 3	3	whole	written=23356,23134,23179	sparse=23602,23371,23303	today=30023,29826,30187
+m23 B:636 3	3	parse	written=446,398,372	sparse=412,431,426	today=378,382,422
+m23 B:636 3	3	line 0 wrong	written=36953	sparse=36354	today=42575
+m23 B:636 3	3	last line wrong	written=47444	sparse=48162	today=55368
+m23 B:922 3	3	whole	written=23996,24155,23783	sparse=23954,24195,24083	today=31309,31077,31023
+m23 B:922 3	3	parse	written=393,378,397	sparse=433,441,498	today=374,389,388
+m23 B:922 3	3	line 0 wrong	written=38624	sparse=37191	today=44504
+m23 B:922 3	3	last line wrong	written=46295	sparse=46112	today=54563
+m23 B:1443 0	2	whole	written=20305,19984,20136	sparse=20072,20377,20329	today=25044,24820,24581
+m23 B:1443 0	2	parse	written=312,397,406	sparse=308,323,368	today=313,298,305
+m23 B:1443 0	2	line 0 wrong	written=34031	sparse=33925	today=38489
+m23 B:1443 0	2	last line wrong	written=40303	sparse=40509	today=44673
+m23 B:1937 0	4	whole	written=19786,19501,25330	sparse=19491,19413,24830	today=26794,26827,31217
+m23 B:1937 0	4	parse	written=430,409,520	sparse=468,414,582	today=423,368,404
+m23 B:1937 0	4	line 0 wrong	written=36971	sparse=37431	today=47493
+m23 B:1937 0	4	last line wrong	written=50987	sparse=49420	today=60044
+m23 B:2220 3	5	whole	written=30840,30837,31166	sparse=31627,30948,31302	today=43513,43573,44090
+m23 B:2220 3	5	parse	written=606,530,616	sparse=618,662,637	today=635,568,588
+m23 B:2220 3	5	line 0 wrong	written=39392	sparse=40089	today=53957
+m23 B:2220 3	5	last line wrong	written=63118	sparse=63294	today=76197
+m23 B:3115 0	6	whole	written=30228,24291,24472	sparse=30624,25044,24407	today=44685,36381,36368
+m23 B:3115 0	6	parse	written=600,534,582	sparse=735,677,590	today=706,582,537
+m23 B:3115 0	6	line 0 wrong	written=30648	sparse=31294	today=42984
+m23 B:3115 0	6	last line wrong	written=61070	sparse=61331	today=75313
+m23 B:3215 0	3	whole	written=16861,16450,17308	sparse=16846,16684,17205	today=21699,21941,22580
+m23 B:3215 0	3	parse	written=352,299,351	sparse=360,380,380	today=299,305,292
+m23 B:3215 0	3	line 0 wrong	written=26316	sparse=26389	today=32379
+m23 B:3215 0	3	last line wrong	written=34599	sparse=33930	today=39551
+m23 B:3537 0	3	whole	written=23400,23704,22510	sparse=23589,23497,22695	today=30406,29067,29612
+m23 B:3537 0	3	parse	written=387,411,400	sparse=500,409,391	today=410,458,384
+m23 B:3537 0	3	line 0 wrong	written=35081	sparse=35597	today=43147
+m23 B:3537 0	3	last line wrong	written=45468	sparse=46121	today=53630
+m23 B:3644 0	3	whole	written=22671,21361,21399	sparse=21706,21476,21190	today=28476,27646,27727
+m23 B:3644 0	3	parse	written=395,429,420	sparse=409,406,455	today=421,416,374
+m23 B:3644 0	3	line 0 wrong	written=32671	sparse=32664	today=39600
+m23 B:3644 0	3	last line wrong	written=43084	sparse=43776	today=49948
+m23 B:4916 3	2	whole	written=20482,20465,20345	sparse=21427,20827,20259	today=25707,24921,24853
+m23 B:4916 3	2	parse	written=328,311,336	sparse=337,378,376	today=352,296,320
+m23 B:4916 3	2	line 0 wrong	written=34642	sparse=34797	today=39430
+m23 B:4916 3	2	last line wrong	written=41251	sparse=40772	today=44768
+m23 B:5073 3	4	whole	written=27697,28221,25204	sparse=26609,27352,25543	today=37320,37798,34854
+m23 B:5073 3	4	parse	written=539,485,479	sparse=561,591,520	today=527,564,464
+m23 B:5073 3	4	line 0 wrong	written=37130	sparse=38028	today=47410
+m23 B:5073 3	4	last line wrong	written=41014	sparse=40564	today=47921
+m23 B:5253 0	3	whole	written=24131,22743,22445	sparse=24936,23581,24580	today=31173,30410,29834
+m23 B:5253 0	3	parse	written=395,394,441	sparse=501,452,461	today=425,407,441
+m23 B:5253 0	3	line 0 wrong	written=36384	sparse=37030	today=44205
+m23 B:5253 0	3	last line wrong	written=45516	sparse=44673	today=53632
+m23 B:5609 0	2	whole	written=19416,20203,19849	sparse=19906,20260,20001	today=23935,24481,24505
+m23 B:5609 0	2	parse	written=303,356,356	sparse=389,359,327	today=290,320,347
+m23 B:5609 0	2	line 0 wrong	written=34796	sparse=34610	today=38147
+m23 B:5609 0	2	last line wrong	written=39692	sparse=40604	today=44081
+m23 B:6033 0	3	whole	written=22408,21580,21627	sparse=21826,22240,21195	today=28522,28339,27645
+m23 B:6033 0	3	parse	written=435,466,388	sparse=433,453,469	today=442,396,490
+m23 B:6033 0	3	line 0 wrong	written=33757	sparse=28607	today=33779
+m23 B:6033 0	3	last line wrong	written=41565	sparse=43565	today=49840
+m23 B:6260 0	3	whole	written=17129,16972,16958	sparse=17082,17081,17050	today=22703,22879,22701
+m23 B:6260 0	3	parse	written=325,320,307	sparse=363,398,391	today=343,316,342
+m23 B:6260 0	3	line 0 wrong	written=25329	sparse=25881	today=31645
+m23 B:6260 0	3	last line wrong	written=34233	sparse=34273	today=40525
+m23 B:6667 3	2	whole	written=20153,20270,20110	sparse=19938,21063,20240	today=24700,24380,24659
+m23 B:6667 3	2	parse	written=388,310,303	sparse=322,313,318	today=325,295,289
+m23 B:6667 3	2	line 0 wrong	written=34816	sparse=35172	today=39185
+m23 B:6667 3	2	last line wrong	written=40453	sparse=41294	today=46174
+m23 B:6780 0	2	whole	written=18203,16937,16930	sparse=18330,18348,17194	today=22674,22309,20715
+m23 B:6780 0	2	parse	written=267,258,284	sparse=292,309,308	today=276,259,248
+m23 B:6780 0	2	line 0 wrong	written=28615	sparse=28850	today=33084
+m23 B:6780 0	2	last line wrong	written=41623	sparse=44221	today=49556
+m23 B:7307 0	2	whole	written=19783,20029,19819	sparse=19983,20016,19899	today=24517,24177,25408
+m23 B:7307 0	2	parse	written=312,310,324	sparse=352,341,337	today=310,306,311
+m23 B:7307 0	2	line 0 wrong	written=33448	sparse=33628	today=38305
+m23 B:7307 0	2	last line wrong	written=40189	sparse=39426	today=43618
+m23 B:7523 3	3	whole	written=25421,27363,25991	sparse=25632,26004,25918	today=32925,33695,33905
+m23 B:7523 3	3	parse	written=430,448,480	sparse=433,466,494	today=375,397,427
+m23 B:7523 3	3	line 0 wrong	written=40698	sparse=40415	today=48491
+m23 B:7523 3	3	last line wrong	written=53922	sparse=52704	today=60427
+m23 B:7825 3	3	whole	written=21677,22244,22300	sparse=22485,21827,21806	today=29249,29043,29088
+m23 B:7825 3	3	parse	written=405,435,415	sparse=423,482,435	today=377,411,427
+m23 B:7825 3	3	line 0 wrong	written=33738	sparse=34404	today=40572
+m23 B:7825 3	3	last line wrong	written=42864	sparse=42749	today=51453
+m23 B:8143 3	3	whole	written=17254,16961,16908	sparse=17203,17324,17403	today=23231,22418,22409
+m23 B:8143 3	3	parse	written=344,316,347	sparse=338,366,331	today=297,297,340
+m23 B:8143 3	3	line 0 wrong	written=26299	sparse=26847	today=31821
+m23 B:8143 3	3	last line wrong	written=34518	sparse=35300	today=40338
+m23 B:8435 0	2	whole	written=20513,20477,21606	sparse=20590,20829,20871	today=25795,25468,25064
+m23 B:8435 0	2	parse	written=372,370,321	sparse=323,433,363	today=309,374,319
+m23 B:8435 0	2	line 0 wrong	written=36162	sparse=36523	today=40105
+m23 B:8435 0	2	last line wrong	written=42585	sparse=42241	today=46002
+m23 B:8456 3	3	whole	written=24117,23468,22859	sparse=24784,24363,23873	today=32418,32053,32589
+m23 B:8456 3	3	parse	written=458,394,394	sparse=547,473,505	today=389,550,400
+m23 B:8456 3	3	line 0 wrong	written=37027	sparse=37423	today=46149
+m23 B:8456 3	3	last line wrong	written=49628	sparse=49114	today=55963
+m23 B:8578 0	2	whole	written=17961,17937,17935	sparse=18069,17607,17720	today=22654,22052,21142
+m23 B:8578 0	2	parse	written=356,303,298	sparse=327,323,299	today=299,288,337
+m23 B:8578 0	2	line 0 wrong	written=29025	sparse=29222	today=33457
+m23 B:8578 0	2	last line wrong	written=33123	sparse=34069	today=39572
+m23 B:8774 0	3	whole	written=19181,23721,23580	sparse=19490,19009,23796	today=25381,25264,31117
+m23 B:8774 0	3	parse	written=343,446,401	sparse=413,360,467	today=349,313,389
+m23 B:8774 0	3	line 0 wrong	written=36730	sparse=36759	today=45027
+m23 B:8774 0	3	last line wrong	written=47587	sparse=48551	today=54177
+m23 B:8817 3	5	whole	written=29045,29731,28989	sparse=28184,28531,28999	today=39908,40947,41900
+m23 B:8817 3	5	parse	written=668,612,595	sparse=701,748,737	today=582,597,561
+m23 B:8817 3	5	line 0 wrong	written=39128	sparse=39744	today=49873
+m23 B:8817 3	5	last line wrong	written=55484	sparse=55551	today=66248
+m23 B:8937 0	1	whole	written=16324,16093,15601	sparse=16325,16200,15504	today=18624,18569,17904
+m23 B:8937 0	1	parse	written=220,216,211	sparse=235,319,197	today=215,215,195
+m23 B:8937 0	1	line 0 wrong	written=32832	sparse=32357	today=35426
+m23 B:8937 0	1	last line wrong	written=26413	sparse=26526	today=28042
+m23 B:9932 0	3	whole	written=21416,21434,21880	sparse=22452,22370,21563	today=29231,29865,28273
+m23 B:9932 0	3	parse	written=389,419,466	sparse=464,511,435	today=397,425,376
+m23 B:9932 0	3	line 0 wrong	written=26087	sparse=25850	today=31887
+m23 B:9932 0	3	last line wrong	written=42733	sparse=42472	today=49683
+m23 B:10192 0	3	whole	written=18655,23934,23814	sparse=18303,23638,24025	today=28352,30320,30900
+m23 B:10192 0	3	parse	written=341,396,477	sparse=342,483,418	today=300,387,412
+m23 B:10192 0	3	line 0 wrong	written=37203	sparse=38267	today=44961
+m23 B:10192 0	3	last line wrong	written=62202	sparse=47900	today=54808
+m23 B:10437 0	4	whole	written=18834,19634,19346	sparse=19340,19640,19567	today=27935,28016,27508
+m23 B:10437 0	4	parse	written=381,497,425	sparse=429,438,455	today=379,417,388
+m23 B:10437 0	4	line 0 wrong	written=27374	sparse=26997	today=35607
+m23 B:10437 0	4	last line wrong	written=43265	sparse=42422	today=48323
+m23 B:10797 3	1	whole	written=15526,15375,15113	sparse=15745,15541,15581	today=18062,17663,17594
+m23 B:10797 3	1	parse	written=231,261,209	sparse=227,216,209	today=249,203,196
+m23 B:10797 3	1	line 0 wrong	written=30719	sparse=31016	today=33219
+m23 B:10797 3	1	last line wrong	written=30619	sparse=30492	today=33160
+m23 B:11020 3	3	whole	written=20584,20684,20753	sparse=20834,21167,20734	today=27701,27687,27688
+m23 B:11020 3	3	parse	written=390,430,408	sparse=456,447,459	today=401,386,383
+m23 B:11020 3	3	line 0 wrong	written=31566	sparse=31786	today=38340
+m23 B:11020 3	3	last line wrong	written=40658	sparse=41683	today=48152
+m23 B:11526 0	3	whole	written=22723,20973,21010	sparse=22776,21335,21368	today=32471,28036,27480
+m23 B:11526 0	3	parse	written=494,427,373	sparse=396,480,416	today=392,426,359
+m23 B:11526 0	3	line 0 wrong	written=33152	sparse=33367	today=40663
+m23 B:11526 0	3	last line wrong	written=42973	sparse=48932	today=57311
+m23 B:11687 3	3	whole	written=25796,23666,23142	sparse=23231,23634,23512	today=30331,30101,29953
+m23 B:11687 3	3	parse	written=585,406,450	sparse=473,447,467	today=430,381,425
+m23 B:11687 3	3	line 0 wrong	written=36478	sparse=36840	today=44073
+m23 B:11687 3	3	last line wrong	written=47740	sparse=47741	today=54738
+m23 B:11995 3	3	whole	written=18384,18057,18416	sparse=18236,18416,18020	today=23720,23490,23489
+m23 B:11995 3	3	parse	written=378,340,359	sparse=378,340,380	today=343,307,302
+m23 B:11995 3	3	line 0 wrong	written=28534	sparse=28630	today=34538
+m23 B:11995 3	3	last line wrong	written=36408	sparse=36770	today=41867
+m23 B:12415 0	2	whole	written=18216,18125,18223	sparse=18323,18299,18432	today=22347,22040,22472
+m23 B:12415 0	2	parse	written=313,302,332	sparse=327,328,365	today=301,330,286
+m23 B:12415 0	2	line 0 wrong	written=30517	sparse=31017	today=35850
+m23 B:12415 0	2	last line wrong	written=36372	sparse=37657	today=40952
+m23 B:12486 0	2	whole	written=19504,18125,18453	sparse=19867,22958,18410	today=24554,22778,22929
+m23 B:12486 0	2	parse	written=403,335,302	sparse=319,380,326	today=400,301,291
+m23 B:12486 0	2	line 0 wrong	written=32149	sparse=32402	today=36520
+m23 B:12486 0	2	last line wrong	written=37614	sparse=37635	today=43182
+m23 B:12963 0	2	whole	written=18674,18242,18367	sparse=18387,19345,18054	today=23620,23234,22578
+m23 B:12963 0	2	parse	written=339,308,335	sparse=378,325,319	today=367,297,307
+m23 B:12963 0	2	line 0 wrong	written=30881	sparse=31233	today=35748
+m23 B:12963 0	2	last line wrong	written=36155	sparse=36310	today=40622
+m23 B:12972 3	4	whole	written=20275,20524,20355	sparse=20515,20895,20342	today=28145,28028,27748
+m23 B:12972 3	4	parse	written=392,398,449	sparse=431,457,451	today=372,436,385
+m23 B:12972 3	4	line 0 wrong	written=30968	sparse=31075	today=38054
+m23 B:12972 3	4	last line wrong	written=42568	sparse=41554	today=48518
+m23 B:13380 0	3	whole	written=19854,20039,19983	sparse=19967,20264,20014	today=26957,26688,27098
+m23 B:13380 0	3	parse	written=387,387,417	sparse=499,414,446	today=372,496,467
+m23 B:13380 0	3	line 0 wrong	written=30150	sparse=30210	today=37228
+m23 B:13380 0	3	last line wrong	written=39048	sparse=39430	today=46289
+m23 B:13490 3	2	whole	written=19571,19495,20034	sparse=19668,19688,19478	today=23952,23758,23739
+m23 B:13490 3	2	parse	written=359,302,306	sparse=334,322,324	today=342,338,322
+m23 B:13490 3	2	line 0 wrong	written=32448	sparse=33160	today=37624
+m23 B:13490 3	2	last line wrong	written=34402	sparse=40227	today=43641
+m23 B:13736 3	2	whole	written=21856,21351,20754	sparse=22141,22683,21368	today=26245,25946,25963
+m23 B:13736 3	2	parse	written=330,331,300	sparse=382,430,365	today=304,307,382
+m23 B:13736 3	2	line 0 wrong	written=42658	sparse=38817	today=41319
+m23 B:13736 3	2	last line wrong	written=42566	sparse=43565	today=47702
+m23 B:14169 3	3	whole	written=21067,22278,21842	sparse=21235,21276,22092	today=27906,30008,29067
+m23 B:14169 3	3	parse	written=427,390,394	sparse=397,423,497	today=410,370,386
+m23 B:14169 3	3	line 0 wrong	written=34912	sparse=35152	today=42210
+m23 B:14169 3	3	last line wrong	written=44563	sparse=44449	today=52242
+m23 B:14844 0	2	whole	written=19970,19740,19505	sparse=19804,19987,19561	today=24504,24003,23923
+m23 B:14844 0	2	parse	written=312,631,342	sparse=313,356,322	today=287,302,291
+m23 B:14844 0	2	line 0 wrong	written=33325	sparse=33433	today=37420
+m23 B:14844 0	2	last line wrong	written=38594	sparse=39401	today=42974
+m23 B:15263 0	4	whole	written=19856,19125,18983	sparse=19506,19218,19513	today=26284,26432,26096
+m23 B:15263 0	4	parse	written=387,373,388	sparse=413,425,407	today=359,390,393
+m23 B:15263 0	4	line 0 wrong	written=28970	sparse=28881	today=36555
+m23 B:15263 0	4	last line wrong	written=39807	sparse=38882	today=46980
+m23 B:15577 0	3	whole	written=24013,22813,23980	sparse=23654,23308,23288	today=31086,30084,30273
+m23 B:15577 0	3	parse	written=408,401,390	sparse=442,446,445	today=399,401,436
+m23 B:15577 0	3	line 0 wrong	written=34256	sparse=34628	today=41082
+m23 B:15577 0	3	last line wrong	written=46561	sparse=47258	today=53902
+m23 B:15651 0	3	whole	written=16612,16471,16117	sparse=16579,16548,16407	today=22113,23479,21553
+m23 B:15651 0	3	parse	written=367,356,316	sparse=337,344,378	today=303,320,344
+m23 B:15651 0	3	line 0 wrong	written=29816	sparse=30050	today=36546
+m23 B:15651 0	3	last line wrong	written=39284	sparse=39329	today=45291
+m23 B:16096 3	2	whole	written=18310,18242,18270	sparse=18467,19576,18404	today=21968,21989,21836
+m23 B:16096 3	2	parse	written=261,269,239	sparse=266,304,256	today=284,234,237
+m23 B:16096 3	2	line 0 wrong	written=31557	sparse=31669	today=35629
+m23 B:16096 3	2	last line wrong	written=37179	sparse=37527	today=41094
+m23 B:16252 3	6	whole	written=28606,28509,28860	sparse=29047,29133,28529	today=44440,43631,43755
+m23 B:16252 3	6	parse	written=732,615,621	sparse=686,796,695	today=612,662,589
+m23 B:16252 3	6	line 0 wrong	written=37800	sparse=43566	today=55932
+m23 B:16252 3	6	last line wrong	written=59010	sparse=60652	today=75819
+m23 B:16372 3	3	whole	written=16641,16264,17302	sparse=16534,16388,16526	today=21911,21517,21595
+m23 B:16372 3	3	parse	written=319,328,341	sparse=337,354,347	today=333,337,310
+m23 B:16372 3	3	line 0 wrong	written=24664	sparse=25332	today=30672
+m23 B:16372 3	3	last line wrong	written=33284	sparse=32603	today=38508
+m23 B:16546 3	3	whole	written=18154,23568,23091	sparse=18367,23703,23231	today=24072,30377,30485
+m23 B:16546 3	3	parse	written=322,420,394	sparse=338,478,410	today=351,388,418
+m23 B:16546 3	3	line 0 wrong	written=35150	sparse=35385	today=42610
+m23 B:16546 3	3	last line wrong	written=48051	sparse=48230	today=54615
+m23 B:16734 3	2	whole	written=19264,19329,19259	sparse=21022,19741,19830	today=24358,23911,23542
+m23 B:16734 3	2	parse	written=339,307,306	sparse=330,356,401	today=355,315,335
+m23 B:16734 3	2	line 0 wrong	written=32890	sparse=33047	today=37738
+m23 B:16734 3	2	last line wrong	written=38129	sparse=37848	today=43142
+m23 B:16911 0	4	whole	written=24272,23714,24144	sparse=24526,24546,23898	today=33683,33575,33251
+m23 B:16911 0	4	parse	written=478,532,476	sparse=519,508,523	today=525,494,467
+m23 B:16911 0	4	line 0 wrong	written=34721	sparse=35045	today=44329
+m23 B:16911 0	4	last line wrong	written=48768	sparse=41379	today=50278
+m23 B:17315 0	3	whole	written=19607,19053,18901	sparse=20161,20390,18003	today=26934,26586,25412
+m23 B:17315 0	3	parse	written=389,376,359	sparse=418,388,375	today=361,415,338
+m23 B:17315 0	3	line 0 wrong	written=26491	sparse=26552	today=32626
+m23 B:17315 0	3	last line wrong	written=33362	sparse=33203	today=40130
+m23 B:17342 0	6	whole	written=24422,25490,25953	sparse=24434,25167,24743	today=37442,38682,36978
+m23 B:17342 0	6	parse	written=514,538,635	sparse=646,605,634	today=553,557,542
+m23 B:17342 0	6	line 0 wrong	written=30777	sparse=30874	today=43474
+m23 B:17342 0	6	last line wrong	written=49569	sparse=49769	today=61054
+m23 B:17585 3	3	whole	written=17608,18053,18779	sparse=17638,17883,17576	today=23680,23609,25182
+m23 B:17585 3	3	parse	written=342,403,338	sparse=366,351,355	today=324,339,362
+m23 B:17585 3	3	line 0 wrong	written=27088	sparse=27219	today=32939
+m23 B:17585 3	3	last line wrong	written=35913	sparse=35421	today=41730
+m23 B:17698 0	2	whole	written=16803,16920,17268	sparse=16981,16846,16795	today=20579,20405,20192
+m23 B:17698 0	2	parse	written=256,262,263	sparse=268,260,316	today=248,276,241
+m23 B:17698 0	2	line 0 wrong	written=29576	sparse=29122	today=33531
+m23 B:17698 0	2	last line wrong	written=33578	sparse=35268	today=38102
+m23 B:17797 0	3	whole	written=23704,23807,22266	sparse=24363,26022,22379	today=32637,33913,30111
+m23 B:17797 0	3	parse	written=416,437,410	sparse=478,477,431	today=412,549,409
+m23 B:17797 0	3	line 0 wrong	written=35829	sparse=36454	today=43171
+m23 B:17797 0	3	last line wrong	written=46613	sparse=47211	today=54102
+m23 B:17841 0	3	whole	written=23291,23349,18945	sparse=23355,23353,18997	today=30735,30600,29020
+m23 B:17841 0	3	parse	written=415,413,332	sparse=408,434,355	today=393,395,398
+m23 B:17841 0	3	line 0 wrong	written=29543	sparse=28800	today=34569
+m23 B:17841 0	3	last line wrong	written=37241	sparse=37410	today=43027
+m23 B:18068 0	3	whole	written=20817,20573,21076	sparse=20654,21891,20906	today=28150,28044,28612
+m23 B:18068 0	3	parse	written=397,438,381	sparse=505,433,499	today=385,443,458
+m23 B:18068 0	3	line 0 wrong	written=31977	sparse=32451	today=39655
+m23 B:18068 0	3	last line wrong	written=41136	sparse=40746	today=48578
+m23 B:18595 0	3	whole	written=24182,23682,23641	sparse=23627,24401,23929	today=31687,30552,30748
+m23 B:18595 0	3	parse	written=483,405,409	sparse=447,395,513	today=380,443,425
+m23 B:18595 0	3	line 0 wrong	written=37216	sparse=37338	today=44004
+m23 B:18595 0	3	last line wrong	written=42991	sparse=50594	today=55606
+m23 B:18750 3	5	whole	written=22873,22788,22623	sparse=23402,22915,22768	today=33431,33180,33188
+m23 B:18750 3	5	parse	written=557,503,456	sparse=551,527,500	today=512,495,437
+m23 B:18750 3	5	line 0 wrong	written=30620	sparse=31179	today=41855
+m23 B:18750 3	5	last line wrong	written=45392	sparse=45493	today=56166
+m23 B:18997 0	2	whole	written=17569,13365,13706	sparse=15255,15288,13445	today=17440,17511,16724
+m23 B:18997 0	2	parse	written=332,251,285	sparse=351,259,245	today=240,279,232
+m23 B:18997 0	2	line 0 wrong	written=22677	sparse=22840	today=25918
+m23 B:18997 0	2	last line wrong	written=26563	sparse=27802	today=30061
+m23 B:19381 0	2	whole	written=17881,18165,18109	sparse=18097,18058,19644	today=21641,21705,21714
+m23 B:19381 0	2	parse	written=320,265,263	sparse=302,254,264	today=284,246,235
+m23 B:19381 0	2	line 0 wrong	written=30307	sparse=30632	today=34761
+m23 B:19381 0	2	last line wrong	written=36277	sparse=36145	today=39480
+m23 B:19691 3	2	whole	written=20333,21352,20151	sparse=20494,20212,20121	today=26373,24814,24905
+m23 B:19691 3	2	parse	written=319,366,318	sparse=334,345,502	today=430,302,338
+m23 B:19691 3	2	line 0 wrong	written=35692	sparse=35446	today=40701
+m23 B:19691 3	2	last line wrong	written=41197	sparse=42690	today=47042
+m23 B:19705 0	2	whole	written=16151,14896,15554	sparse=16037,15349,15568	today=19410,18883,18187
+m23 B:19705 0	2	parse	written=272,231,280	sparse=270,268,282	today=278,242,280
+m23 B:19705 0	2	line 0 wrong	written=25880	sparse=26567	today=30296
+m23 B:19705 0	2	last line wrong	written=30496	sparse=30872	today=34188
+m23 B:19989 3	2	whole	written=18329,14743,14303	sparse=18419,18466,14293	today=22656,23816,17623
+m23 B:19989 3	2	parse	written=317,242,279	sparse=358,372,304	today=296,330,243
+m23 B:19989 3	2	line 0 wrong	written=24161	sparse=24280	today=27820
+m23 B:19989 3	2	last line wrong	written=28834	sparse=28906	today=31831
+m23 C:127 0	4	whole	written=25333,24795,25425	sparse=24831,26700,24784	today=34058,34930,33470
+m23 C:127 0	4	parse	written=523,486,474	sparse=593,557,572	today=517,466,533
+m23 C:127 0	4	line 0 wrong	written=35094	sparse=35552	today=44471
+m23 C:127 0	4	last line wrong	written=51768	sparse=52729	today=61667
+m23 C:129 3	3	whole	written=19986,20044,21115	sparse=20630,21757,20947	today=27417,26754,27884
+m23 C:129 3	3	parse	written=343,336,338	sparse=386,674,410	today=331,376,362
+m23 C:129 3	3	line 0 wrong	written=32327	sparse=32395	today=39658
+m23 C:129 3	3	last line wrong	written=41212	sparse=40660	today=48410
+m23 C:646 3	4	whole	written=30021,27485,26943	sparse=27291,27361,26724	today=36174,36141,37844
+m23 C:646 3	4	parse	written=469,537,507	sparse=569,506,515	today=465,552,452
+m23 C:646 3	4	line 0 wrong	written=36532	sparse=36363	today=46013
+m23 C:646 3	4	last line wrong	written=53806	sparse=53562	today=96964
+m23 C:1056 0	5	whole	written=23679,25553,23334	sparse=23318,23937,27656	today=33802,33815,33126
+m23 C:1056 0	5	parse	written=480,699,482	sparse=505,551,503	today=469,472,468
+m23 C:1056 0	5	line 0 wrong	written=35138	sparse=30599	today=39872
+m23 C:1056 0	5	last line wrong	written=74246	sparse=73215	today=73370
+m23 C:1145 3	6	whole	written=31960,31567,31523	sparse=33681,32557,31464	today=45927,46957,46045
+m23 C:1145 3	6	parse	written=619,661,733	sparse=681,775,677	today=631,623,752
+m23 C:1145 3	6	line 0 wrong	written=38107	sparse=38311	today=52365
+m23 C:1145 3	6	last line wrong	written=62013	sparse=62341	today=78374
+m23 C:1339 0	6	whole	written=41295,33690,36795	sparse=35361,36211,33119	today=55035,51953,53024
+m23 C:1339 0	6	parse	written=1645,848,902	sparse=884,1053,856	today=837,854,764
+m23 C:1339 0	6	line 0 wrong	written=35133	sparse=35714	today=51028
+m23 C:1339 0	6	last line wrong	written=46954	sparse=48331	today=62003
+m23 C:1357 3	4	whole	written=27546,28529,29532	sparse=28340,28965,30858	today=37739,38002,40976
+m23 C:1357 3	4	parse	written=461,516,562	sparse=578,592,602	today=534,582,574
+m23 C:1357 3	4	line 0 wrong	written=44007	sparse=42790	today=58619
+m23 C:1357 3	4	last line wrong	written=56001	sparse=55694	today=65033
+m23 C:1436 0	3	whole	written=26227,26414,27140	sparse=26334,26529,27385	today=33762,34757,34270
+m23 C:1436 0	3	parse	written=447,405,423	sparse=450,448,504	today=395,420,456
+m23 C:1436 0	3	line 0 wrong	written=37459	sparse=39832	today=45441
+m23 C:1436 0	3	last line wrong	written=54424	sparse=56260	today=64499
+m23 C:1455 3	7	whole	written=33809,35051,34302	sparse=34576,34915,36995	today=52140,52152,51693
+m23 C:1455 3	7	parse	written=771,715,789	sparse=894,893,1291	today=785,779,743
+m23 C:1455 3	7	line 0 wrong	written=37819	sparse=38277	today=55636
+m23 C:1455 3	7	last line wrong	written=67603	sparse=67815	today=85990
+m23 C:1633 0	4	whole	written=22808,22986,23174	sparse=22741,23610,23170	today=31613,33440,31826
+m23 C:1633 0	4	parse	written=518,536,528	sparse=509,564,552	today=470,452,520
+m23 C:1633 0	4	line 0 wrong	written=31157	sparse=31511	today=40199
+m23 C:1633 0	4	last line wrong	written=46084	sparse=46212	today=54012
+m23 C:1650 3	4	whole	written=21448,21349,21528	sparse=21612,21445,23265	today=31211,28785,28568
+m23 C:1650 3	4	parse	written=406,452,406	sparse=398,409,705	today=358,384,372
+m23 C:1650 3	4	line 0 wrong	written=29924	sparse=30492	today=37952
+m23 C:1650 3	4	last line wrong	written=47153	sparse=43964	today=52376
+m23 C:1943 0	4	whole	written=26531,26941,26703	sparse=26443,27100,26851	today=39489,37425,36806
+m23 C:1943 0	4	parse	written=475,527,579	sparse=552,547,542	today=534,463,611
+m23 C:1943 0	4	line 0 wrong	written=38105	sparse=40787	today=48231
+m23 C:1943 0	4	last line wrong	written=56943	sparse=53382	today=63592
+m23 C:2125 0	5	whole	written=28873,29436,32884	sparse=28971,32221,32545	today=41167,41258,44503
+m23 C:2125 0	5	parse	written=603,650,602	sparse=675,632,643	today=589,544,537
+m23 C:2125 0	5	line 0 wrong	written=38127	sparse=38890	today=50824
+m23 C:2125 0	5	last line wrong	written=62696	sparse=60650	today=71790
+m23 C:2371 0	5	whole	written=30801,30628,30469	sparse=30583,32082,30638	today=46331,43705,43833
+m23 C:2371 0	5	parse	written=546,618,558	sparse=743,645,699	today=558,602,693
+m23 C:2371 0	5	line 0 wrong	written=31028	sparse=31106	today=40443
+m23 C:2371 0	5	last line wrong	written=49372	sparse=48729	today=58095
+m23 C:2395 3	5	whole	written=19891,19851,19810	sparse=19974,21831,19792	today=29157,28819,29194
+m23 C:2395 3	5	parse	written=481,465,539	sparse=512,521,503	today=488,499,411
+m23 C:2395 3	5	line 0 wrong	written=26793	sparse=26832	today=46912
+m23 C:2395 3	5	last line wrong	written=50497	sparse=51301	today=62936
+m23 C:2589 0	4	whole	written=28829,28400,28483	sparse=28994,28367,28648	today=37511,38699,37452
+m23 C:2589 0	4	parse	written=590,530,469	sparse=550,543,532	today=468,468,471
+m23 C:2589 0	4	line 0 wrong	written=39330	sparse=38322	today=47466
+m23 C:2589 0	4	last line wrong	written=54656	sparse=56409	today=67393
+m23 C:2632 3	4	whole	written=23415,24572,27332	sparse=23664,26033,24139	today=33079,37093,33601
+m23 C:2632 3	4	parse	written=514,536,542	sparse=575,586,576	today=473,487,476
+m23 C:2632 3	4	line 0 wrong	written=32634	sparse=32668	today=42236
+m23 C:2632 3	4	last line wrong	written=46095	sparse=46566	today=55406
+m23 C:2680 0	4	whole	written=22057,23097,23021	sparse=21783,23697,22001	today=31236,31599,31095
+m23 C:2680 0	4	parse	written=493,484,585	sparse=525,510,503	today=463,586,480
+m23 C:2680 0	4	line 0 wrong	written=31304	sparse=31832	today=41331
+m23 C:2680 0	4	last line wrong	written=42086	sparse=43681	today=52421
+m23 C:2720 0	3	whole	written=16542,17270,16575	sparse=17361,18362,16772	today=24025,23865,23591
+m23 C:2720 0	3	parse	written=362,319,319	sparse=333,394,348	today=311,310,347
+m23 C:2720 0	3	line 0 wrong	written=27267	sparse=25987	today=31763
+m23 C:2720 0	3	last line wrong	written=35143	sparse=34272	today=51984
+m23 C:2928 3	6	whole	written=22509,22459,22501	sparse=22400,22854,22309	today=34710,35194,35161
+m23 C:2928 3	6	parse	written=522,574,533	sparse=652,644,599	today=677,478,599
+m23 C:2928 3	6	line 0 wrong	written=27584	sparse=27525	today=39745
+m23 C:2928 3	6	last line wrong	written=44546	sparse=44831	today=56544
+m23 C:3069 0	5	whole	written=32225,24716,23996	sparse=31165,28580,24521	today=43513,36721,33328
+m23 C:3069 0	5	parse	written=591,611,509	sparse=710,664,508	today=604,529,515
+m23 C:3069 0	5	line 0 wrong	written=33277	sparse=29683	today=38220
+m23 C:3069 0	5	last line wrong	written=47594	sparse=53134	today=77314
+m23 C:3077 3	5	whole	written=33532,33412,32972	sparse=35190,36275,33329	today=47962,46184,46019
+m23 C:3077 3	5	parse	written=644,586,604	sparse=926,760,700	today=652,574,584
+m23 C:3077 3	5	line 0 wrong	written=42754	sparse=44430	today=59785
+m23 C:3077 3	5	last line wrong	written=68125	sparse=68291	today=73575
+m23 C:3080 0	3	whole	written=22531,21520,21396	sparse=22039,22011,21178	today=29020,28222,28352
+m23 C:3080 0	3	parse	written=412,424,398	sparse=478,412,482	today=405,428,421
+m23 C:3080 0	3	line 0 wrong	written=33787	sparse=33045	today=40287
+m23 C:3080 0	3	last line wrong	written=42364	sparse=41985	today=49444
+m23 C:3473 0	8	whole	written=39210,39640,42971	sparse=39349,40072,37297	today=62742,60110,62325
+m23 C:3473 0	8	parse	written=869,795,808	sparse=1063,1295,947	today=863,837,823
+m23 C:3473 0	8	line 0 wrong	written=36751	sparse=36680	today=56832
+m23 C:3473 0	8	last line wrong	written=73030	sparse=73065	today=92971
+m23 C:3594 3	6	whole	written=35429,35263,35556	sparse=34856,36464,35185	today=51988,50464,50788
+m23 C:3594 3	6	parse	written=678,706,685	sparse=753,895,810	today=646,672,684
+m23 C:3594 3	6	line 0 wrong	written=39445	sparse=40511	today=55252
+m23 C:3594 3	6	last line wrong	written=72990	sparse=70358	today=87317
+m23 C:3786 0	3	whole	written=22623,24604,23183	sparse=22644,24376,23647	today=29322,29913,30267
+m23 C:3786 0	3	parse	written=395,424,463	sparse=433,463,514	today=430,398,452
+m23 C:3786 0	3	line 0 wrong	written=37113	sparse=36699	today=43875
+m23 C:3786 0	3	last line wrong	written=48205	sparse=46428	today=54201
+m23 C:3917 3	3	whole	written=25545,24082,25326	sparse=26708,24848,28146	today=35870,30875,31623
+m23 C:3917 3	3	parse	written=450,410,450	sparse=537,592,461	today=390,400,393
+m23 C:3917 3	3	line 0 wrong	written=36619	sparse=37702	today=45302
+m23 C:3917 3	3	last line wrong	written=73085	sparse=73161	today=65048
+m23 C:3970 3	4	whole	written=28312,28047,28232	sparse=28237,23555,28234	today=37261,38116,37987
+m23 C:3970 3	4	parse	written=549,478,578	sparse=561,486,562	today=478,475,487
+m23 C:3970 3	4	line 0 wrong	written=41592	sparse=40439	today=50162
+m23 C:3970 3	4	last line wrong	written=56669	sparse=58483	today=66608
+m23 C:4148 0	3	whole	written=28938,28862,27910	sparse=28800,28263,27557	today=37071,35612,34842
+m23 C:4148 0	3	parse	written=582,492,468	sparse=726,493,573	today=480,448,418
+m23 C:4148 0	3	line 0 wrong	written=41754	sparse=43080	today=48797
+m23 C:4148 0	3	last line wrong	written=55248	sparse=54447	today=61227
+m23 C:4343 3	3	whole	written=18533,18208,18216	sparse=18826,18650,18097	today=24495,24319,23673
+m23 C:4343 3	3	parse	written=365,360,351	sparse=355,358,374	today=347,381,379
+m23 C:4343 3	3	line 0 wrong	written=27886	sparse=27833	today=34433
+m23 C:4343 3	3	last line wrong	written=37452	sparse=38624	today=43686
+m23 C:4410 0	6	whole	written=32976,33436,33017	sparse=35304,33787,32611	today=47608,47833,46922
+m23 C:4410 0	6	parse	written=706,656,713	sparse=730,823,802	today=795,646,681
+m23 C:4410 0	6	line 0 wrong	written=36511	sparse=34994	today=49008
+m23 C:4410 0	6	last line wrong	written=63451	sparse=64348	today=77259
+m23 C:4463 0	3	whole	written=25258,24754,24572	sparse=27171,25333,24588	today=33927,32258,32154
+m23 C:4463 0	3	parse	written=470,449,418	sparse=498,497,427	today=438,430,420
+m23 C:4463 0	3	line 0 wrong	written=39543	sparse=39909	today=47434
+m23 C:4463 0	3	last line wrong	written=50750	sparse=50546	today=57950
+m23 C:4614 3	3	whole	written=24007,24174,24488	sparse=24408,24645,24338	today=31344,31254,31353
+m23 C:4614 3	3	parse	written=454,457,412	sparse=421,493,487	today=419,405,440
+m23 C:4614 3	3	line 0 wrong	written=37425	sparse=37518	today=44196
+m23 C:4614 3	3	last line wrong	written=48353	sparse=48699	today=51964
+m23 C:4697 0	4	whole	written=19482,19749,19585	sparse=19689,20486,19800	today=27298,27029,27011
+m23 C:4697 0	4	parse	written=393,421,399	sparse=435,515,447	today=397,412,376
+m23 C:4697 0	4	line 0 wrong	written=27753	sparse=27602	today=34771
+m23 C:4697 0	4	last line wrong	written=39120	sparse=39518	today=47012
+m23 C:4933 0	3	whole	written=20698,19173,19635	sparse=19336,19127,19385	today=25458,24531,24885
+m23 C:4933 0	3	parse	written=410,328,324	sparse=365,412,388	today=342,353,315
+m23 C:4933 0	3	line 0 wrong	written=27849	sparse=27903	today=33510
+m23 C:4933 0	3	last line wrong	written=40529	sparse=41927	today=45169
+m23 C:4944 3	5	whole	written=28050,29186,28289	sparse=28079,29069,29261	today=41771,41323,40406
+m23 C:4944 3	5	parse	written=554,672,638	sparse=612,706,656	today=554,598,550
+m23 C:4944 3	5	line 0 wrong	written=38981	sparse=38692	today=50095
+m23 C:4944 3	5	last line wrong	written=57240	sparse=56861	today=69018
+m23 C:4989 3	3	whole	written=18185,17600,17597	sparse=17681,18184,17508	today=22933,23515,22951
+m23 C:4989 3	3	parse	written=357,373,338	sparse=373,339,380	today=295,319,325
+m23 C:4989 3	3	line 0 wrong	written=35639	sparse=34389	today=41982
+m23 C:4989 3	3	last line wrong	written=38893	sparse=41468	today=55470
+m23 C:5205 3	7	whole	written=32418,32762,31664	sparse=34696,33050,33324	today=51617,51809,50540
+m23 C:5205 3	7	parse	written=816,765,819	sparse=885,904,863	today=774,762,796
+m23 C:5205 3	7	line 0 wrong	written=38506	sparse=38312	today=57211
+m23 C:5205 3	7	last line wrong	written=68796	sparse=69853	today=91126
+m23 C:5232 0	4	whole	written=24971,25226,21323	sparse=25026,24934,23104	today=33598,34658,30940
+m23 C:5232 0	4	parse	written=514,560,386	sparse=547,521,462	today=508,500,532
+m23 C:5232 0	4	line 0 wrong	written=31113	sparse=30838	today=37959
+m23 C:5232 0	4	last line wrong	written=39869	sparse=39341	today=46400
+m23 C:5371 3	5	whole	written=24553,24782,26216	sparse=24733,25390,26285	today=35104,33722,35748
+m23 C:5371 3	5	parse	written=505,512,467	sparse=529,516,471	today=489,435,500
+m23 C:5371 3	5	line 0 wrong	written=30475	sparse=32593	today=41623
+m23 C:5371 3	5	last line wrong	written=62944	sparse=61870	today=75266
+m23 C:5413 0	4	whole	written=28017,26736,26611	sparse=28134,27703,27014	today=38666,38359,37643
+m23 C:5413 0	4	parse	written=544,555,481	sparse=634,587,609	today=507,503,475
+m23 C:5413 0	4	line 0 wrong	written=41199	sparse=39941	today=51961
+m23 C:5413 0	4	last line wrong	written=55715	sparse=54848	today=64887
+m23 C:5456 3	3	whole	written=38444,39455,44177	sparse=38016,37860,42063	today=48565,50230,56395
+m23 C:5456 3	3	parse	written=644,603,582	sparse=689,698,701	today=670,551,690
+m23 C:5456 3	3	line 0 wrong	written=63894	sparse=61000	today=49559
+m23 C:5456 3	3	last line wrong	written=40562	sparse=44412	today=54787
+m23 C:5617 0	4	whole	written=25685,25987,32222	sparse=25457,25177,31726	today=35971,35889,43278
+m23 C:5617 0	4	parse	written=507,599,656	sparse=551,521,674	today=472,510,531
+m23 C:5617 0	4	line 0 wrong	written=47505	sparse=45080	today=47495
+m23 C:5617 0	4	last line wrong	written=41417	sparse=40691	today=49805
+m23 C:5710 0	3	whole	written=22155,21843,22091	sparse=22403,23535,22473	today=30470,30692,30039
+m23 C:5710 0	3	parse	written=419,413,432	sparse=445,471,497	today=425,415,452
+m23 C:5710 0	3	line 0 wrong	written=35724	sparse=36028	today=43898
+m23 C:5710 0	3	last line wrong	written=44608	sparse=48736	today=64536
+m23 C:5817 3	4	whole	written=32076,29480,21343	sparse=32098,33305,21256	today=46761,43618,33898
+m23 C:5817 3	4	parse	written=500,566,396	sparse=601,736,442	today=607,626,585
+m23 C:5817 3	4	line 0 wrong	written=32820	sparse=33032	today=40350
+m23 C:5817 3	4	last line wrong	written=43674	sparse=46952	today=53381
+m23 C:5870 0	4	whole	written=28392,29106,28603	sparse=28344,35717,28894	today=38195,39284,37907
+m23 C:5870 0	4	parse	written=493,542,507	sparse=578,604,653	today=509,525,481
+m23 C:5870 0	4	line 0 wrong	written=39085	sparse=39088	today=48669
+m23 C:5870 0	4	last line wrong	written=44811	sparse=44915	today=52583
+m23 C:6060 3	4	whole	written=27156,30074,28343	sparse=29109,28338,28213	today=37790,37562,38352
+m23 C:6060 3	4	parse	written=476,495,522	sparse=556,601,606	today=539,474,479
+m23 C:6060 3	4	line 0 wrong	written=40961	sparse=41295	today=50198
+m23 C:6060 3	4	last line wrong	written=55965	sparse=56785	today=66876
+m23 C:6148 0	5	whole	written=24659,24811,24901	sparse=24838,25519,24961	today=38116,37731,36687
+m23 C:6148 0	5	parse	written=615,616,619	sparse=595,614,583	today=571,563,528
+m23 C:6148 0	5	line 0 wrong	written=33257	sparse=33332	today=45298
+m23 C:6148 0	5	last line wrong	written=39889	sparse=39773	today=48382
+m23 C:6372 0	3	whole	written=24935,24361,27534	sparse=24571,24370,25876	today=33064,37048,35586
+m23 C:6372 0	3	parse	written=415,419,426	sparse=477,488,473	today=390,457,401
+m23 C:6372 0	3	line 0 wrong	written=29629	sparse=30268	today=38159
+m23 C:6372 0	3	last line wrong	written=48688	sparse=48410	today=46201
+m23 C:6452 3	4	whole	written=28155,32563,31723	sparse=28616,30413,30307	today=42814,38957,44247
+m23 C:6452 3	4	parse	written=477,510,564	sparse=596,711,608	today=469,534,549
+m23 C:6452 3	4	line 0 wrong	written=42160	sparse=44257	today=52437
+m23 C:6452 3	4	last line wrong	written=58503	sparse=61115	today=71273
+m23 C:6632 3	5	whole	written=29154,29920,28857	sparse=30108,29619,29476	today=41484,43351,40009
+m23 C:6632 3	5	parse	written=552,584,559	sparse=727,646,662	today=579,582,621
+m23 C:6632 3	5	line 0 wrong	written=38277	sparse=38164	today=49672
+m23 C:6632 3	5	last line wrong	written=60355	sparse=60159	today=75239
+m23 C:6930 0	5	whole	written=33844,33994,34068	sparse=32538,34013,32888	today=46804,45750,46495
+m23 C:6930 0	5	parse	written=618,633,605	sparse=693,676,693	today=619,543,603
+m23 C:6930 0	5	line 0 wrong	written=44476	sparse=43633	today=55252
+m23 C:6930 0	5	last line wrong	written=64284	sparse=67158	today=79087
+m23 C:7245 3	3	whole	written=22087,21482,22867	sparse=22004,21408,21626	today=28372,28191,28056
+m23 C:7245 3	3	parse	written=425,421,444	sparse=435,455,423	today=380,424,419
+m23 C:7245 3	3	line 0 wrong	written=33356	sparse=33803	today=40613
+m23 C:7245 3	3	last line wrong	written=43727	sparse=43648	today=51874
+m23 C:7415 3	2	whole	written=17153,21162,21223	sparse=17130,19542,21396	today=21458,26912,26418
+m23 C:7415 3	2	parse	written=270,325,352	sparse=269,274,346	today=256,310,298
+m23 C:7415 3	2	line 0 wrong	written=37075	sparse=37174	today=43723
+m23 C:7415 3	2	last line wrong	written=43988	sparse=43960	today=48384
+m23 C:7565 0	6	whole	written=33909,32810,32478	sparse=34807,33033,32647	today=48917,50110,47890
+m23 C:7565 0	6	parse	written=745,810,685	sparse=758,869,806	today=643,666,660
+m23 C:7565 0	6	line 0 wrong	written=35931	sparse=37164	today=51013
+m23 C:7565 0	6	last line wrong	written=66089	sparse=65551	today=83396
+m23 C:7817 3	4	whole	written=28856,27384,27394	sparse=28641,30129,28432	today=39345,37474,36988
+m23 C:7817 3	4	parse	written=763,488,523	sparse=593,657,571	today=556,517,530
+m23 C:7817 3	4	line 0 wrong	written=39379	sparse=39541	today=49329
+m23 C:7817 3	4	last line wrong	written=55142	sparse=55915	today=64467
+m23 C:8090 3	2	whole	written=15010,14707,14969	sparse=15045,15069,14941	today=18377,18042,18333
+m23 C:8090 3	2	parse	written=311,294,253	sparse=268,306,269	today=247,277,243
+m23 C:8090 3	2	line 0 wrong	written=25369	sparse=25382	today=28379
+m23 C:8090 3	2	last line wrong	written=29032	sparse=29309	today=32867
+m23 C:8293 0	4	whole	written=28278,28641,23331	sparse=28347,28821,26362	today=40555,39045,38370
+m23 C:8293 0	4	parse	written=541,484,415	sparse=575,565,482	today=479,503,481
+m23 C:8293 0	4	line 0 wrong	written=38086	sparse=38384	today=48134
+m23 C:8293 0	4	last line wrong	written=62284	sparse=59059	today=67607
+m23 C:8368 3	3	whole	written=26027,19409,23861	sparse=24153,24929,23444	today=31921,32491,25421
+m23 C:8368 3	3	parse	written=494,356,457	sparse=483,480,474	today=465,390,326
+m23 C:8368 3	3	line 0 wrong	written=34956	sparse=41226	today=42627
+m23 C:8368 3	3	last line wrong	written=45981	sparse=46169	today=52098
+m23 C:8758 3	5	whole	written=31253,31373,31666	sparse=31900,31494,34076	today=43077,42802,42742
+m23 C:8758 3	5	parse	written=555,586,546	sparse=599,654,606	today=518,594,593
+m23 C:8758 3	5	line 0 wrong	written=40046	sparse=40348	today=53083
+m23 C:8758 3	5	last line wrong	written=63729	sparse=63094	today=73435
+m23 C:9153 3	5	whole	written=23735,23407,23569	sparse=25928,24953,23144	today=34486,32104,32519
+m23 C:9153 3	5	parse	written=437,500,466	sparse=489,529,505	today=935,450,430
+m23 C:9153 3	5	line 0 wrong	written=30829	sparse=30942	today=41513
+m23 C:9153 3	5	last line wrong	written=46507	sparse=45599	today=54592
+m23 C:9214 0	2	whole	written=17139,15827,15673	sparse=15727,15717,15508	today=18832,19069,19103
+m23 C:9214 0	2	parse	written=735,258,262	sparse=277,298,293	today=243,248,242
+m23 C:9214 0	2	line 0 wrong	written=26328	sparse=26156	today=30725
+m23 C:9214 0	2	last line wrong	written=30887	sparse=31214	today=34179
+m23 C:9398 3	5	whole	written=26174,25979,25805	sparse=25756,25931,25686	today=37927,37971,37777
+m23 C:9398 3	5	parse	written=535,599,601	sparse=679,590,617	today=577,618,544
+m23 C:9398 3	5	line 0 wrong	written=34814	sparse=34791	today=42503
+m23 C:9398 3	5	last line wrong	written=57177	sparse=51977	today=66623
+m23 C:9426 0	4	whole	written=22669,22532,22223	sparse=23010,23108,22664	today=31256,30743,29249
+m23 C:9426 0	4	parse	written=438,455,377	sparse=481,474,456	today=428,582,413
+m23 C:9426 0	4	line 0 wrong	written=28944	sparse=29087	today=36166
+m23 C:9426 0	4	last line wrong	written=56477	sparse=55871	today=63030
+m23 C:9522 3	2	whole	written=22614,22377,22510	sparse=22704,22741,23550	today=27355,26905,27234
+m23 C:9522 3	2	parse	written=337,334,319	sparse=345,367,387	today=318,305,310
+m23 C:9522 3	2	line 0 wrong	written=39567	sparse=40154	today=43582
+m23 C:9522 3	2	last line wrong	written=46459	sparse=46684	today=46669
+m23 C:9547 0	3	whole	written=24855,23482,23693	sparse=23641,23337,23750	today=30333,29769,30203
+m23 C:9547 0	3	parse	written=512,446,436	sparse=436,452,467	today=400,380,445
+m23 C:9547 0	3	line 0 wrong	written=35484	sparse=34766	today=41800
+m23 C:9547 0	3	last line wrong	written=37647	sparse=37006	today=46436
+m23 C:9577 3	5	whole	written=22061,21581,21493	sparse=21937,21943,21659	today=31628,31249,31327
+m23 C:9577 3	5	parse	written=500,473,473	sparse=492,482,513	today=517,453,449
+m23 C:9577 3	5	line 0 wrong	written=32438	sparse=41556	today=53646
+m23 C:9577 3	5	last line wrong	written=58577	sparse=65652	today=79994
+m23 C:9724 0	4	whole	written=25214,25389,25011	sparse=24790,25750,24863	today=34575,35456,34360
+m23 C:9724 0	4	parse	written=502,622,449	sparse=528,523,550	today=514,453,474
+m23 C:9724 0	4	line 0 wrong	written=35586	sparse=36925	today=47682
+m23 C:9724 0	4	last line wrong	written=49822	sparse=50412	today=61809
+m23 C:9745 3	4	whole	written=28111,26468,26387	sparse=27736,26099,26117	today=35851,35860,35972
+m23 C:9745 3	4	parse	written=474,535,558	sparse=1030,593,548	today=468,465,512
+m23 C:9745 3	4	line 0 wrong	written=36612	sparse=37018	today=46209
+m23 C:9745 3	4	last line wrong	written=52589	sparse=52240	today=62270
+m23 C:9816 0	2	whole	written=19829,20080,19921	sparse=20036,20162,19794	today=24495,24407,24436
+m23 C:9816 0	2	parse	written=348,335,354	sparse=378,376,382	today=312,330,348
+m23 C:9816 0	2	line 0 wrong	written=33714	sparse=33621	today=38129
+m23 C:9816 0	2	last line wrong	written=41107	sparse=42108	today=45906
+m23 C:9904 3	4	whole	written=24634,25059,25345	sparse=25088,25305,25079	today=34809,34292,34357
+m23 C:9904 3	4	parse	written=492,544,517	sparse=519,545,563	today=519,491,507
+m23 C:9904 3	4	line 0 wrong	written=34844	sparse=34610	today=43940
+m23 C:9904 3	4	last line wrong	written=51363	sparse=52415	today=61967
+m23 C:9923 0	3	whole	written=22636,22573,22783	sparse=23022,22550,22900	today=29429,29383,29187
+m23 C:9923 0	3	parse	written=411,452,454	sparse=438,475,430	today=434,437,405
+m23 C:9923 0	3	line 0 wrong	written=33840	sparse=34816	today=40715
+m23 C:9923 0	3	last line wrong	written=44970	sparse=45469	today=52154
+m23 C:9981 3	5	whole	written=26669,23453,23188	sparse=23231,23527,23298	today=33043,32694,33582
+m23 C:9981 3	5	parse	written=620,496,517	sparse=534,578,566	today=456,504,441
+m23 C:9981 3	5	line 0 wrong	written=30392	sparse=30642	today=41691
+m23 C:9981 3	5	last line wrong	written=47199	sparse=47165	today=56820
+m23 A:1192 any	2	whole	written=15382,14493,14654	sparse=14924,14833,14602	today=18492,17883,18040
+m23 A:1192 any	2	parse	written=272,255,307	sparse=268,275,243	today=291,254,247
+m23 A:1192 any	2	line 0 wrong	written=24899	sparse=26765	today=29011
+m23 A:1192 any	2	last line wrong	written=28641	sparse=28554	today=32153
+m23 A:2105 any	2	whole	written=20321,20207,19901	sparse=20419,20308,20357	today=24574,24528,24352
+m23 A:2105 any	2	parse	written=318,333,315	sparse=323,365,357	today=346,366,342
+m23 A:2105 any	2	line 0 wrong	written=36082	sparse=36260	today=41702
+m23 A:2105 any	2	last line wrong	written=40193	sparse=40597	today=45051
+m23 A:2812 any	11	whole	written=63089,72610,49133	sparse=62949,63257,55752	today=102014,103673,120271
+m23 A:2812 any	11	parse	written=1478,1502,1229	sparse=1978,1851,2095	today=1534,1447,1694
+m23 A:2812 any	11	line 0 wrong	written=43516	sparse=48694	today=85736
+m23 A:2812 any	11	last line wrong	written=78665	sparse=79614	today=103454
+m23 A:2893 any	3	whole	written=25220,25754,26588	sparse=25571,25703,26497	today=33779,32322,33894
+m23 A:2893 any	3	parse	written=468,488,506	sparse=520,459,524	today=424,420,387
+m23 A:2893 any	3	line 0 wrong	written=39480	sparse=39225	today=46518
+m23 A:2893 any	3	last line wrong	written=59368	sparse=49824	today=56518
+m23 A:3645 any	4	whole	written=24547,24727,24921	sparse=25147,25136,24945	today=34070,34331,33468
+m23 A:3645 any	4	parse	written=458,490,526	sparse=517,515,509	today=485,482,495
+m23 A:3645 any	4	line 0 wrong	written=30920	sparse=31125	today=40240
+m23 A:3645 any	4	last line wrong	written=49803	sparse=49580	today=58420
+m23 A:5016 any	5	whole	written=22022,21695,21679	sparse=22375,22401,21827	today=32711,30987,30703
+m23 A:5016 any	5	parse	written=476,488,457	sparse=484,538,531	today=458,438,473
+m23 A:5016 any	5	line 0 wrong	written=28591	sparse=28740	today=37676
+m23 A:5016 any	5	last line wrong	written=43741	sparse=43321	today=52879
+m23 A:5437 any	5	whole	written=25556,25228,25445	sparse=25482,25876,25275	today=36905,36533,36587
+m23 A:5437 any	5	parse	written=545,540,691	sparse=618,614,647	today=591,581,565
+m23 A:5437 any	5	line 0 wrong	written=31602	sparse=30956	today=41639
+m23 A:5437 any	5	last line wrong	written=51078	sparse=50823	today=61901
+m23 A:5601 any	5	whole	written=22683,22812,23199	sparse=22608,23020,22397	today=32305,34888,34354
+m23 A:5601 any	5	parse	written=461,461,505	sparse=581,481,512	today=484,505,496
+m23 A:5601 any	5	line 0 wrong	written=29402	sparse=31432	today=44525
+m23 A:5601 any	5	last line wrong	written=59785	sparse=59503	today=69726
+m23 A:6248 any	3	whole	written=18331,18426,18377	sparse=18542,18508,18087	today=23197,23693,23347
+m23 A:6248 any	3	parse	written=379,326,380	sparse=350,353,372	today=315,361,331
+m23 A:6248 any	3	line 0 wrong	written=28826	sparse=29057	today=34439
+m23 A:6248 any	3	last line wrong	written=36272	sparse=37108	today=42429
+m23 A:7504 any	7	whole	written=38123,38256,38341	sparse=38035,38642,38425	today=55653,56220,56251
+m23 A:7504 any	7	parse	written=775,803,842	sparse=884,916,877	today=723,712,770
+m23 A:7504 any	7	line 0 wrong	written=43830	sparse=43801	today=61557
+m23 A:7504 any	7	last line wrong	written=76431	sparse=76349	today=92687
+m23 A:8103 any	7	whole	written=27044,27386,27649	sparse=26802,27366,27016	today=40687,41335,41617
+m23 A:8103 any	7	parse	written=635,621,626	sparse=719,704,732	today=598,628,651
+m23 A:8103 any	7	line 0 wrong	written=22670	sparse=23111	today=37858
+m23 A:8103 any	7	last line wrong	written=54516	sparse=54313	today=68004
+m23 A:9015 any	4	whole	written=19696,19447,19330	sparse=19430,19310,19349	today=26564,26130,25728
+m23 A:9015 any	4	parse	written=444,437,436	sparse=456,408,476	today=413,406,408
+m23 A:9015 any	4	line 0 wrong	written=24959	sparse=27649	today=43670
+m23 A:9015 any	4	last line wrong	written=50983	sparse=50590	today=59920
+m23 A:9494 any	6	whole	written=34112,27611,27269	sparse=35232,34666,27173	today=49680,49815,38997
+m23 A:9494 any	6	parse	written=702,546,594	sparse=751,711,605	today=640,665,508
+m23 A:9494 any	6	line 0 wrong	written=30628	sparse=30613	today=42158
+m23 A:9494 any	6	last line wrong	written=53805	sparse=53496	today=65636
+m23 A:10071 any	5	whole	written=28026,27827,28221	sparse=28558,28155,28182	today=40605,39670,39839
+m23 A:10071 any	5	parse	written=606,610,538	sparse=592,592,562	today=571,538,506
+m23 A:10071 any	5	line 0 wrong	written=37622	sparse=37668	today=40973
+m23 A:10071 any	5	last line wrong	written=55241	sparse=56156	today=67252
+m23 A:10830 any	3	whole	written=21454,20882,20926	sparse=20944,21176,21380	today=26705,26637,27707
+m23 A:10830 any	3	parse	written=371,341,345	sparse=408,430,417	today=324,352,341
+m23 A:10830 any	3	line 0 wrong	written=27985	sparse=28022	today=33523
+m23 A:10830 any	3	last line wrong	written=41054	sparse=40974	today=47231
+m23 A:11836 any	5	whole	written=23226,21655,22544	sparse=21993,21596,22515	today=30615,30155,31447
+m23 A:11836 any	5	parse	written=596,525,549	sparse=538,481,579	today=446,465,474
+m23 A:11836 any	5	line 0 wrong	written=26338	sparse=26153	today=34886
+m23 A:11836 any	5	last line wrong	written=54701	sparse=55381	today=64188
+m23 A:12338 any	6	whole	written=22962,23265,23167	sparse=23091,23546,23119	today=34596,35083,34313
+m23 A:12338 any	6	parse	written=515,581,581	sparse=556,582,579	today=568,552,480
+m23 A:12338 any	6	line 0 wrong	written=27024	sparse=26990	today=38452
+m23 A:12338 any	6	last line wrong	written=44295	sparse=44977	today=56562
+m23 A:12755 any	7	whole	written=34527,34612,34543	sparse=35150,34824,34885	today=52177,51462,51496
+m23 A:12755 any	7	parse	written=714,770,697	sparse=896,874,842	today=744,759,775
+m23 A:12755 any	7	line 0 wrong	written=30290	sparse=30525	today=43332
+m23 A:12755 any	7	last line wrong	written=65215	sparse=69394	today=86830
+m23 A:13159 any	5	whole	written=32107,32430,32962	sparse=32150,33309,27723	today=45389,43866,44217
+m23 A:13159 any	5	parse	written=569,582,604	sparse=672,659,680	today=564,592,583
+m23 A:13159 any	5	line 0 wrong	written=41748	sparse=42675	today=55472
+m23 A:13159 any	5	last line wrong	written=64605	sparse=64650	today=76424
+m23 A:13803 any	4	whole	written=24160,24266,24601	sparse=24400,24586,24543	today=33352,33694,33850
+m23 A:13803 any	4	parse	written=516,534,481	sparse=507,583,561	today=455,467,521
+m23 A:13803 any	4	line 0 wrong	written=38137	sparse=36199	today=45478
+m23 A:13803 any	4	last line wrong	written=49342	sparse=47986	today=58234
+m23 A:14276 any	4	whole	written=24244,24141,25184	sparse=24379,24247,25187	today=33789,34385,34053
+m23 A:14276 any	4	parse	written=453,513,476	sparse=482,533,488	today=486,468,472
+m23 A:14276 any	4	line 0 wrong	written=31592	sparse=32180	today=42360
+m23 A:14276 any	4	last line wrong	written=49978	sparse=50471	today=57849
+m23 A:15162 any	5	whole	written=25278,26960,26791	sparse=25573,26359,27970	today=36889,39367,38223
+m23 A:15162 any	5	parse	written=575,610,567	sparse=639,667,673	today=554,581,611
+m23 A:15162 any	5	line 0 wrong	written=33552	sparse=36261	today=45012
+m23 A:15162 any	5	last line wrong	written=53593	sparse=55171	today=66354
+m23 A:15809 any	4	whole	written=26254,26865,26909	sparse=26487,27299,26947	today=37146,37493,37583
+m23 A:15809 any	4	parse	written=499,509,504	sparse=606,596,599	today=535,496,489
+m23 A:15809 any	4	line 0 wrong	written=40563	sparse=40002	today=49801
+m23 A:15809 any	4	last line wrong	written=54266	sparse=54986	today=65441
+m23 A:16824 any	6	whole	written=32712,34108,34087	sparse=32714,33238,33839	today=49708,51143,52385
+m23 A:16824 any	6	parse	written=668,715,667	sparse=773,804,822	today=656,735,667
+m23 A:16824 any	6	line 0 wrong	written=37321	sparse=37334	today=53937
+m23 A:16824 any	6	last line wrong	written=65582	sparse=67282	today=83538
+m23 A:17197 any	5	whole	written=33505,33258,32980	sparse=34075,33570,32323	today=45433,46093,45714
+m23 A:17197 any	5	parse	written=592,594,614	sparse=669,746,674	today=616,599,603
+m23 A:17197 any	5	line 0 wrong	written=42973	sparse=43627	today=56153
+m23 A:17197 any	5	last line wrong	written=63843	sparse=63650	today=80769
+m23 A:17370 any	3	whole	written=24265,24287,24560	sparse=24989,24477,24651	today=32220,31378,32303
+m23 A:17370 any	3	parse	written=467,468,411	sparse=415,491,511	today=374,401,446
+m23 A:17370 any	3	line 0 wrong	written=31865	sparse=32048	today=40047
+m23 A:17370 any	3	last line wrong	written=49962	sparse=48848	today=56239
+m23 A:18771 any	8	whole	written=37875,37040,38203	sparse=38676,38196,38130	today=56445,55778,54614
+m23 A:18771 any	8	parse	written=792,770,840	sparse=895,901,860	today=802,742,785
+m23 A:18771 any	8	line 0 wrong	written=41184	sparse=42430	today=58046
+m23 A:18771 any	8	last line wrong	written=75277	sparse=75531	today=93662
+m23 A:19158 any	5	whole	written=21586,21247,21452	sparse=21324,22124,22096	today=31221,30826,31148
+m23 A:19158 any	5	parse	written=517,496,470	sparse=533,623,524	today=457,452,444
+m23 A:19158 any	5	line 0 wrong	written=26326	sparse=29791	today=45187
+m23 A:19158 any	5	last line wrong	written=54021	sparse=54853	today=66370
+m23 B:865 any	3	whole	written=24621,25135,24183	sparse=24673,24913,24587	today=32645,31903,31812
+m23 B:865 any	3	parse	written=431,390,457	sparse=481,450,436	today=463,451,375
+m23 B:865 any	3	line 0 wrong	written=37324	sparse=37197	today=44401
+m23 B:865 any	3	last line wrong	written=49752	sparse=49521	today=56634
+m23 B:3078 any	2	whole	written=20711,19816,19830	sparse=20717,20360,20277	today=26744,24518,24393
+m23 B:3078 any	2	parse	written=344,377,367	sparse=398,342,353	today=359,337,344
+m23 B:3078 any	2	line 0 wrong	written=33152	sparse=32721	today=37209
+m23 B:3078 any	2	last line wrong	written=43025	sparse=41384	today=45637
+m23 B:3269 any	2	whole	written=16190,16005,16318	sparse=16075,16377,16530	today=19827,19461,19746
+m23 B:3269 any	2	parse	written=238,250,306	sparse=287,261,270	today=253,244,273
+m23 B:3269 any	2	line 0 wrong	written=28570	sparse=28245	today=32082
+m23 B:3269 any	2	last line wrong	written=32970	sparse=33163	today=36624
+m23 B:4354 any	5	whole	written=22728,23079,22383	sparse=23009,24198,24161	today=33814,33862,33150
+m23 B:4354 any	5	parse	written=468,494,473	sparse=534,527,591	today=473,469,457
+m23 B:4354 any	5	line 0 wrong	written=27039	sparse=26507	today=37498
+m23 B:4354 any	5	last line wrong	written=46100	sparse=47122	today=54766
+m23 B:5953 any	5	whole	written=26450,27549,26516	sparse=26691,26353,26247	today=39358,39272,39369
+m23 B:5953 any	5	parse	written=583,607,548	sparse=612,645,605	today=565,539,588
+m23 B:5953 any	5	line 0 wrong	written=35431	sparse=35326	today=47640
+m23 B:5953 any	5	last line wrong	written=53662	sparse=52932	today=65610
+m23 B:6392 any	3	whole	written=24073,22867,18513	sparse=24277,24466,18222	today=31338,31232,24597
+m23 B:6392 any	3	parse	written=470,416,344	sparse=423,418,389	today=399,437,347
+m23 B:6392 any	3	line 0 wrong	written=26198	sparse=26168	today=32131
+m23 B:6392 any	3	last line wrong	written=38782	sparse=39109	today=44787
+m23 B:8378 any	6	whole	written=22663,23648,23813	sparse=22659,23020,23550	today=34978,35217,35966
+m23 B:8378 any	6	parse	written=517,541,555	sparse=591,608,630	today=495,558,555
+m23 B:8378 any	6	line 0 wrong	written=29110	sparse=29074	today=40995
+m23 B:8378 any	6	last line wrong	written=42890	sparse=43410	today=55439
+m23 B:9539 any	3	whole	written=17345,21681,21651	sparse=20350,23017,21866	today=29283,28594,28515
+m23 B:9539 any	3	parse	written=323,458,454	sparse=326,435,422	today=397,454,405
+m23 B:9539 any	3	line 0 wrong	written=33101	sparse=33269	today=41034
+m23 B:9539 any	3	last line wrong	written=46658	sparse=45148	today=52010
+m23 B:11206 any	2	whole	written=19753,20354,20285	sparse=20101,20821,19822	today=24355,24456,26023
+m23 B:11206 any	2	parse	written=316,360,370	sparse=339,337,330	today=322,352,343
+m23 B:11206 any	2	line 0 wrong	written=32837	sparse=32992	today=37338
+m23 B:11206 any	2	last line wrong	written=42937	sparse=40654	today=43697
+m23 B:14030 any	3	whole	written=23927,19279,19273	sparse=24059,19645,18605	today=24216,25861,23776
+m23 B:14030 any	3	parse	written=409,382,330	sparse=412,410,418	today=363,347,350
+m23 B:14030 any	3	line 0 wrong	written=33964	sparse=39323	today=45911
+m23 B:14030 any	3	last line wrong	written=53097	sparse=49389	today=55697
+m23 B:15101 any	3	whole	written=22041,18723,18072	sparse=22362,23321,17889	today=28905,29537,23367
+m23 B:15101 any	3	parse	written=405,384,369	sparse=443,463,341	today=378,394,334
+m23 B:15101 any	3	line 0 wrong	written=33782	sparse=33739	today=40346
+m23 B:15101 any	3	last line wrong	written=44066	sparse=43495	today=50704
+m23 B:17215 any	4	whole	written=31106,38252,35331	sparse=36991,37086,27888	today=49177,51156,50169
+m23 B:17215 any	4	parse	written=541,662,810	sparse=627,1118,591	today=701,786,648
+m23 B:17215 any	4	line 0 wrong	written=38703	sparse=38644	today=48235
+m23 B:17215 any	4	last line wrong	written=54035	sparse=53854	today=63675
+m23 B:18626 any	5	whole	written=28294,28048,28217	sparse=28609,28540,28451	today=40612,42449,40941
+m23 B:18626 any	5	parse	written=622,570,631	sparse=697,653,642	today=579,560,572
+m23 B:18626 any	5	line 0 wrong	written=27937	sparse=28031	today=40823
+m23 B:18626 any	5	last line wrong	written=55567	sparse=55449	today=70867
+m23 C:31 any	3	whole	written=18116,17913,17844	sparse=18089,18153,18002	today=23919,23215,23134
+m23 C:31 any	3	parse	written=342,359,335	sparse=407,361,350	today=389,334,333
+m23 C:31 any	3	line 0 wrong	written=35965	sparse=36618	today=43221
+m23 C:31 any	3	last line wrong	written=46360	sparse=47158	today=52835
+m23 C:762 any	3	whole	written=21598,21703,21830	sparse=22573,22309,22318	today=29751,28703,26563
+m23 C:762 any	3	parse	written=420,424,401	sparse=512,441,453	today=461,438,703
+m23 C:762 any	3	line 0 wrong	written=37843	sparse=35904	today=40426
+m23 C:762 any	3	last line wrong	written=42851	sparse=44140	today=52479
+m23 C:1755 any	5	whole	written=31957,30928,30428	sparse=31464,31547,31233	today=43476,42780,42126
+m23 C:1755 any	5	parse	written=592,588,581	sparse=715,630,633	today=588,654,591
+m23 C:1755 any	5	line 0 wrong	written=31317	sparse=31475	today=40459
+m23 C:1755 any	5	last line wrong	written=51134	sparse=50197	today=75333
+m23 C:2426 any	7	whole	written=31033,35799,33976	sparse=27246,26716,27934	today=40727,40939,53840
+m23 C:2426 any	7	parse	written=756,667,1016	sparse=703,703,716	today=605,625,841
+m23 C:2426 any	7	line 0 wrong	written=33604	sparse=33634	today=47849
+m23 C:2426 any	7	last line wrong	written=58449	sparse=59063	today=75524
+m23 C:2780 any	8	whole	written=29482,29338,29059	sparse=29438,30502,29612	today=46545,45836,46240
+m23 C:2780 any	8	parse	written=656,650,659	sparse=797,855,774	today=708,704,692
+m23 C:2780 any	8	line 0 wrong	written=26068	sparse=33778	today=49140
+m23 C:2780 any	8	last line wrong	written=61412	sparse=69246	today=106609
+m23 C:3002 any	4	whole	written=30493,30771,30313	sparse=31628,30544,31572	today=43908,42293,43409
+m23 C:3002 any	4	parse	written=651,645,633	sparse=633,653,692	today=628,579,672
+m23 C:3002 any	4	line 0 wrong	written=35529	sparse=35453	today=47384
+m23 C:3002 any	4	last line wrong	written=59053	sparse=59352	today=71644
+m23 C:3103 any	7	whole	written=46348,31345,31211	sparse=46321,41419,31444	today=68352,45687,45838
+m23 C:3103 any	7	parse	written=1016,656,600	sparse=1039,1064,688	today=863,715,630
+m23 C:3103 any	7	line 0 wrong	written=37549	sparse=38601	today=51061
+m23 C:3103 any	7	last line wrong	written=63964	sparse=61084	today=76425
+m23 C:3274 any	5	whole	written=26380,28118,25814	sparse=26115,30093,25744	today=35588,36089,35588
+m23 C:3274 any	5	parse	written=502,536,484	sparse=541,528,535	today=483,489,505
+m23 C:3274 any	5	line 0 wrong	written=36270	sparse=38993	today=48085
+m23 C:3274 any	5	last line wrong	written=65543	sparse=65888	today=80139
+m23 C:4244 any	3	whole	written=28332,28460,25651	sparse=28497,25800,24942	today=35354,34810,33636
+m23 C:4244 any	3	parse	written=456,502,452	sparse=463,426,475	today=453,401,479
+m23 C:4244 any	3	line 0 wrong	written=38860	sparse=40210	today=46660
+m23 C:4244 any	3	last line wrong	written=50438	sparse=49715	today=58582
+m23 C:4546 any	4	whole	written=27104,27210,25966	sparse=27009,27678,28234	today=37358,35195,38060
+m23 C:4546 any	4	parse	written=675,520,525	sparse=576,554,596	today=472,492,462
+m23 C:4546 any	4	line 0 wrong	written=35761	sparse=35201	today=44279
+m23 C:4546 any	4	last line wrong	written=51167	sparse=51377	today=60401
+m23 C:4926 any	4	whole	written=27506,28587,26347	sparse=29452,29427,27540	today=37540,37586,39354
+m23 C:4926 any	4	parse	written=477,560,523	sparse=580,556,581	today=511,529,499
+m23 C:4926 any	4	line 0 wrong	written=35522	sparse=33072	today=40527
+m23 C:4926 any	4	last line wrong	written=49216	sparse=52375	today=64051
+m23 C:5041 any	8	whole	written=36429,33771,42032	sparse=35732,36064,32839	today=72908,52828,51454
+m23 C:5041 any	8	parse	written=924,691,679	sparse=844,860,833	today=778,792,727
+m23 C:5041 any	8	line 0 wrong	written=35754	sparse=37877	today=63956
+m23 C:5041 any	8	last line wrong	written=80369	sparse=76242	today=79336
+m23 C:5389 any	3	whole	written=20992,23146,22541	sparse=21745,21749,23917	today=27909,29805,29836
+m23 C:5389 any	3	parse	written=405,438,452	sparse=403,489,535	today=458,389,440
+m23 C:5389 any	3	line 0 wrong	written=33468	sparse=33648	today=41204
+m23 C:5389 any	3	last line wrong	written=44045	sparse=42432	today=53543
+m23 C:5635 any	3	whole	written=28267,27989,27678	sparse=28128,28003,28061	today=36292,36255,36344
+m23 C:5635 any	3	parse	written=479,510,467	sparse=487,514,544	today=486,525,526
+m23 C:5635 any	3	line 0 wrong	written=29199	sparse=30171	today=36717
+m23 C:5635 any	3	last line wrong	written=40028	sparse=39050	today=44268
+m23 C:5884 any	5	whole	written=33227,31948,32166	sparse=32984,33298,32184	today=44840,47363,46255
+m23 C:5884 any	5	parse	written=593,665,636	sparse=711,725,685	today=628,613,678
+m23 C:5884 any	5	line 0 wrong	written=38983	sparse=39325	today=52722
+m23 C:5884 any	5	last line wrong	written=48695	sparse=52017	today=58751
+m23 C:6597 any	3	whole	written=24053,24983,24900	sparse=24560,24969,25200	today=32111,32383,31905
+m23 C:6597 any	3	parse	written=444,463,463	sparse=461,405,447	today=401,400,446
+m23 C:6597 any	3	line 0 wrong	written=43106	sparse=42658	today=42861
+m23 C:6597 any	3	last line wrong	written=50686	sparse=50151	today=57860
+m23 C:7072 any	6	whole	written=30384,31163,31134	sparse=30476,31199,31192	today=46261,46917,46533
+m23 C:7072 any	6	parse	written=660,765,660	sparse=750,771,764	today=667,668,666
+m23 C:7072 any	6	line 0 wrong	written=36228	sparse=38177	today=51740
+m23 C:7072 any	6	last line wrong	written=61576	sparse=61037	today=75648
+m23 C:7654 any	3	whole	written=18806,18294,18313	sparse=18171,18821,18447	today=23512,23606,23880
+m23 C:7654 any	3	parse	written=368,343,352	sparse=372,428,358	today=325,311,316
+m23 C:7654 any	3	line 0 wrong	written=28463	sparse=33023	today=41745
+m23 C:7654 any	3	last line wrong	written=43498	sparse=44889	today=49384
+m23 C:8509 any	5	whole	written=20028,19936,19612	sparse=20478,20201,20304	today=30298,29035,29083
+m23 C:8509 any	5	parse	written=499,451,490	sparse=509,522,457	today=465,484,479
+m23 C:8509 any	5	line 0 wrong	written=25690	sparse=25670	today=35060
+m23 C:8509 any	5	last line wrong	written=38850	sparse=44536	today=62745
+m23 C:9280 any	3	whole	written=23750,18270,18492	sparse=20603,19063,18310	today=24794,23644,23968
+m23 C:9280 any	3	parse	written=450,365,379	sparse=424,357,319	today=326,336,354
+m23 C:9280 any	3	line 0 wrong	written=36697	sparse=36782	today=43519
+m23 C:9280 any	3	last line wrong	written=46408	sparse=46895	today=49657
+m23 C:9486 any	3	whole	written=25609,26110,25268	sparse=25982,27109,25627	today=33292,33635,35008
+m23 C:9486 any	3	parse	written=460,409,431	sparse=441,500,487	today=421,381,406
+m23 C:9486 any	3	line 0 wrong	written=41493	sparse=40486	today=47679
+m23 C:9486 any	3	last line wrong	written=52007	sparse=53241	today=59467
+m23 E:173 any	7	whole	written=36753,36294,36883	sparse=37255,36791,36060	today=53102,53227,52614
+m23 E:173 any	7	parse	written=775,782,783	sparse=868,897,886	today=765,773,735
+m23 E:173 any	7	line 0 wrong	written=31519	sparse=30275	today=43021
+m23 E:173 any	7	last line wrong	written=58494	sparse=57610	today=69469
+m23 E:196 any	7	whole	written=37398,34736,35862	sparse=36745,35348,34634	today=49103,50004,50633
+m23 E:196 any	7	parse	written=762,688,666	sparse=807,777,753	today=642,600,622
+m23 E:196 any	7	line 0 wrong	written=34894	sparse=35357	today=52007
+m23 E:196 any	7	last line wrong	written=69258	sparse=69137	today=83413
+m23 E:234 any	11	whole	written=78772,61621,58389	sparse=79955,53459,58214	today=77064,86167,89545
+m23 E:234 any	11	parse	written=1667,1103,1090	sparse=1913,1100,1363	today=1466,1116,1190
+m23 E:234 any	11	line 0 wrong	written=59358	sparse=48842	today=78769
+m23 E:234 any	11	last line wrong	written=123634	sparse=133495	today=154575
+m23 E:346 any	5	whole	written=31623,32423,30395	sparse=34422,32257,45788	today=46380,46912,43188
+m23 E:346 any	5	parse	written=612,593,599	sparse=703,770,1099	today=666,593,639
+m23 E:346 any	5	line 0 wrong	written=36866	sparse=36774	today=51362
+m23 E:346 any	5	last line wrong	written=61832	sparse=63165	today=78132
+m23 E:415 any	4	whole	written=30121,30114,29318	sparse=29447,30210,30445	today=45388,41304,44529
+m23 E:415 any	4	parse	written=527,511,530	sparse=570,570,545	today=540,495,611
+m23 E:415 any	4	line 0 wrong	written=50930	sparse=46591	today=60308
+m23 E:415 any	4	last line wrong	written=95006	sparse=97006	today=86555
+m23 E:560 any	7	whole	written=44814,49185,42660	sparse=48288,60876,41634	today=65153,63855,74002
+m23 E:560 any	7	parse	written=744,968,801	sparse=909,1520,899	today=798,741,752
+m23 E:560 any	7	line 0 wrong	written=55544	sparse=49054	today=55708
+m23 E:560 any	7	last line wrong	written=65504	sparse=67449	today=89934
+m23 E:632 any	4	whole	written=22507,22141,22629	sparse=22426,22731,22673	today=30785,29201,29551
+m23 E:632 any	4	parse	written=393,390,433	sparse=438,448,471	today=447,405,409
+m23 E:632 any	4	line 0 wrong	written=31591	sparse=31046	today=37865
+m23 E:632 any	4	last line wrong	written=56810	sparse=59322	today=70505
+m23 E:676 any	4	whole	written=25800,28964,23548	sparse=25717,24239,23424	today=33826,37622,38151
+m23 E:676 any	4	parse	written=682,793,525	sparse=563,499,587	today=488,456,472
+m23 E:676 any	4	line 0 wrong	written=30027	sparse=29998	today=38858
+m23 E:676 any	4	last line wrong	written=46699	sparse=48760	today=49930
+m23 E:788 any	5	whole	written=26579,25628,25520	sparse=25202,25376,25392	today=36374,36085,36521
+m23 E:788 any	5	parse	written=529,518,514	sparse=594,522,602	today=528,545,525
+m23 E:788 any	5	line 0 wrong	written=25306	sparse=25415	today=35558
+m23 E:788 any	5	last line wrong	written=57266	sparse=52956	today=64960
+m23 E:860 any	6	whole	written=38495,39090,40093	sparse=39487,39374,39583	today=54114,52972,52987
+m23 E:860 any	6	parse	written=704,763,697	sparse=801,792,796	today=627,639,672
+m23 E:860 any	6	line 0 wrong	written=40536	sparse=41308	today=56559
+m23 E:860 any	6	last line wrong	written=72587	sparse=70250	today=83721
+m23 E:991 any	6	whole	written=56908,40964,39143	sparse=58673,57484,35843	today=79659,55460,57076
+m23 E:991 any	6	parse	written=1038,715,725	sparse=1150,1039,685	today=907,641,688
+m23 E:991 any	6	line 0 wrong	written=34282	sparse=34341	today=44621
+m23 E:991 any	6	last line wrong	written=68541	sparse=65591	today=95275
+m23 E:1069 any	7	whole	written=40568,31471,31269	sparse=40271,40596,32601	today=62656,52765,47806
+m23 E:1069 any	7	parse	written=961,656,636	sparse=893,933,711	today=850,746,678
+m23 E:1069 any	7	line 0 wrong	written=35432	sparse=35483	today=51262
+m23 E:1069 any	7	last line wrong	written=73077	sparse=99279	today=105314
+m23 E:1158 any	2	whole	written=22476,22854,22609	sparse=23476,22965,22763	today=28342,28039,27605
+m23 E:1158 any	2	parse	written=325,314,369	sparse=401,403,348	today=377,324,354
+m23 E:1158 any	2	line 0 wrong	written=37945	sparse=38587	today=43838
+m23 E:1158 any	2	last line wrong	written=45801	sparse=45979	today=51261
+m23 E:1226 any	9	whole	written=44746,49163,46994	sparse=45253,46495,46160	today=67653,66687,79749
+m23 E:1226 any	9	parse	written=899,826,846	sparse=894,934,937	today=766,734,926
+m23 E:1226 any	9	line 0 wrong	written=40200	sparse=41037	today=66062
+m23 E:1226 any	9	last line wrong	written=106636	sparse=107126	today=133595
+m23 E:1292 any	5	whole	written=31863,32171,32585	sparse=32127,32432,32396	today=46621,44970,45807
+m23 E:1292 any	5	parse	written=642,646,620	sparse=648,654,638	today=617,584,576
+m23 E:1292 any	5	line 0 wrong	written=45558	sparse=45765	today=57060
+m23 E:1292 any	5	last line wrong	written=63962	sparse=64025	today=77639
+m23 E:1432 any	4	whole	written=28993,28437,28778	sparse=29633,29468,29002	today=40418,38156,38635
+m23 E:1432 any	4	parse	written=558,477,502	sparse=537,519,562	today=506,540,529
+m23 E:1432 any	4	line 0 wrong	written=40515	sparse=40580	today=47303
+m23 E:1432 any	4	last line wrong	written=49776	sparse=50354	today=60254
+m23 E:1551 any	7	whole	written=43453,43524,42710	sparse=43404,43496,45602	today=63043,62981,62631
+m23 E:1551 any	7	parse	written=841,946,811	sparse=864,959,911	today=794,801,751
+m23 E:1551 any	7	line 0 wrong	written=48549	sparse=39828	today=51812
+m23 E:1551 any	7	last line wrong	written=66445	sparse=66757	today=80745
+m23 E:1590 any	5	whole	written=25349,31362,32955	sparse=26276,30519,31527	today=36702,46415,45830
+m23 E:1590 any	5	parse	written=567,628,646	sparse=594,504,579	today=515,579,669
+m23 E:1590 any	5	line 0 wrong	written=32198	sparse=32207	today=42683
+m23 E:1590 any	5	last line wrong	written=53183	sparse=54051	today=66234
+m23 E:1689 any	9	whole	written=46233,46470,45512	sparse=48750,46832,50768	today=85030,73515,73987
+m23 E:1689 any	9	parse	written=1031,994,1002	sparse=1135,1260,1189	today=972,999,1040
+m23 E:1689 any	9	line 0 wrong	written=43415	sparse=45441	today=70663
+m23 E:1689 any	9	last line wrong	written=118204	sparse=118062	today=153350
+m23 E:1749 any	12	whole	written=49384,51676,48695	sparse=49680,50008,49433	today=82109,82076,79332
+m23 E:1749 any	12	parse	written=1078,1126,1092	sparse=1282,1292,1313	today=1067,1064,1159
+m23 E:1749 any	12	line 0 wrong	written=43298	sparse=43023	today=72764
+m23 E:1749 any	12	last line wrong	written=96612	sparse=98068	today=130083
+m23 E:1815 any	8	whole	written=42601,44749,47098	sparse=43254,42954,48712	today=66686,66066,65772
+m23 E:1815 any	8	parse	written=949,900,930	sparse=1042,1070,1046	today=868,1011,910
+m23 E:1815 any	8	line 0 wrong	written=65595	sparse=49938	today=65959
+m23 E:1815 any	8	last line wrong	written=103388	sparse=122789	today=170675
+m23 E:1912 any	3	whole	written=32851,31974,30409	sparse=31636,30884,31371	today=40414,40964,42204
+m23 E:1912 any	3	parse	written=478,494,549	sparse=547,610,567	today=482,514,616
+m23 E:1912 any	3	line 0 wrong	written=43772	sparse=38073	today=43360
+m23 E:1912 any	3	last line wrong	written=54064	sparse=56534	today=65234
+m23 E:1992 any	3	whole	written=21419,19800,19396	sparse=21444,20105,19810	today=30428,25954,25174
+m23 E:1992 any	3	parse	written=413,326,393	sparse=570,347,351	today=422,314,377
+m23 E:1992 any	3	line 0 wrong	written=35561	sparse=39166	today=34167
+m23 E:1992 any	3	last line wrong	written=41822	sparse=42613	today=45685
+m23 E:2090 any	5	whole	written=26308,26253,24937	sparse=24835,26105,27724	today=35180,37614,34679
+m23 E:2090 any	5	parse	written=489,512,525	sparse=558,538,482	today=466,479,482
+m23 E:2090 any	5	line 0 wrong	written=34894	sparse=33980	today=46395
+m23 E:2090 any	5	last line wrong	written=65910	sparse=53559	today=72340
+m23 E:2199 any	4	whole	written=40237,30136,29897	sparse=37842,30084,30102	today=50902,38757,40883
+m23 E:2199 any	4	parse	written=714,530,617	sparse=683,609,630	today=705,567,515
+m23 E:2199 any	4	line 0 wrong	written=35020	sparse=35602	today=38743
+m23 E:2199 any	4	last line wrong	written=42364	sparse=42210	today=51076
+m23 E:2246 any	6	whole	written=37749,39496,37411	sparse=36964,36800,37900	today=54725,59430,60009
+m23 E:2246 any	6	parse	written=793,797,861	sparse=848,890,906	today=752,704,751
+m23 E:2246 any	6	line 0 wrong	written=33977	sparse=34128	today=49112
+m23 E:2246 any	6	last line wrong	written=67270	sparse=73476	today=90929
+m23 E:2277 any	5	whole	written=43244,28912,28646	sparse=44113,41348,28555	today=58584,50715,40860
+m23 E:2277 any	5	parse	written=709,556,481	sparse=895,858,631	today=646,705,524
+m23 E:2277 any	5	line 0 wrong	written=35943	sparse=37420	today=50467
+m23 E:2277 any	5	last line wrong	written=74571	sparse=73248	today=96345
+m23 E:2312 any	4	whole	written=19863,19588,19220	sparse=23523,20338,19183	today=27369,27794,26652
+m23 E:2312 any	4	parse	written=471,440,406	sparse=535,401,424	today=433,393,431
+m23 E:2312 any	4	line 0 wrong	written=29429	sparse=29821	today=36672
+m23 E:2312 any	4	last line wrong	written=38668	sparse=40302	today=56440
+m23 E:2408 any	9	whole	written=43330,42822,46335	sparse=43392,42816,46107	today=62212,63879,68491
+m23 E:2408 any	9	parse	written=827,868,981	sparse=953,988,1222	today=885,829,837
+m23 E:2408 any	9	line 0 wrong	written=36569	sparse=38542	today=56999
+m23 E:2408 any	9	last line wrong	written=84442	sparse=105817	today=104586
+m23 E:2474 any	7	whole	written=38153,45382,46951	sparse=42946,46039,46605	today=69258,64989,74038
+m23 E:2474 any	7	parse	written=662,756,812	sparse=803,959,1057	today=786,807,1139
+m23 E:2474 any	7	line 0 wrong	written=44398	sparse=47007	today=62851
+m23 E:2474 any	7	last line wrong	written=72511	sparse=70161	today=87322
+m23 E:2488 any	7	whole	written=40210,41887,44654	sparse=41597,42828,40984	today=63090,64605,63182
+m23 E:2488 any	7	parse	written=777,823,1110	sparse=900,867,890	today=819,749,786
+m23 E:2488 any	7	line 0 wrong	written=44703	sparse=42862	today=62743
+m23 E:2488 any	7	last line wrong	written=88032	sparse=85036	today=108238
+m23 E:2531 any	6	whole	written=38346,37982,35736	sparse=40877,38009,29086	today=56780,52333,53421
+m23 E:2531 any	6	parse	written=704,664,750	sparse=809,1044,641	today=744,696,707
+m23 E:2531 any	6	line 0 wrong	written=43212	sparse=42648	today=57657
+m23 E:2531 any	6	last line wrong	written=74961	sparse=78121	today=80392
+m23 E:2607 any	3	whole	written=25521,36368,27669	sparse=28836,25834,26441	today=31781,31393,40828
+m23 E:2607 any	3	parse	written=401,474,424	sparse=432,425,408	today=405,409,671
+m23 E:2607 any	3	line 0 wrong	written=34828	sparse=32835	today=41364
+m23 E:2607 any	3	last line wrong	written=49725	sparse=49484	today=54994
+m23 E:2687 any	6	whole	written=28050,28516,29244	sparse=28790,29412,30241	today=41493,42167,43006
+m23 E:2687 any	6	parse	written=590,638,601	sparse=632,708,683	today=534,640,581
+m23 E:2687 any	6	line 0 wrong	written=29921	sparse=29114	today=47098
+m23 E:2687 any	6	last line wrong	written=75049	sparse=74181	today=93472
+m23 E:2731 any	4	whole	written=30357,35998,27642	sparse=27861,41043,28371	today=47661,56557,38578
+m23 E:2731 any	4	parse	written=535,725,546	sparse=554,763,616	today=494,630,531
+m23 E:2731 any	4	line 0 wrong	written=43764	sparse=45996	today=58351
+m23 E:2731 any	4	last line wrong	written=58977	sparse=57367	today=72272
+m23 E:2849 any	4	whole	written=31491,32345,34920	sparse=32321,32289,32134	today=44366,46815,45344
+m23 E:2849 any	4	parse	written=561,651,707	sparse=625,722,641	today=514,509,530
+m23 E:2849 any	4	line 0 wrong	written=43178	sparse=43150	today=54315
+m23 E:2849 any	4	last line wrong	written=64001	sparse=64900	today=77719
+m23 E:2914 any	7	whole	written=50546,32146,32342	sparse=34985,34923,31842	today=48650,54690,46734
+m23 E:2914 any	7	parse	written=933,644,650	sparse=1055,707,712	today=665,672,595
+m23 E:2914 any	7	line 0 wrong	written=71849	sparse=49380	today=88774
+m23 E:2914 any	7	last line wrong	written=67506	sparse=69933	today=82053
+m23 E:2980 any	4	whole	written=25153,29771,30763	sparse=26193,32285,31678	today=34665,41029,40413
+m23 E:2980 any	4	parse	written=488,571,558	sparse=418,739,575	today=462,572,530
+m23 E:2980 any	4	line 0 wrong	written=44315	sparse=42288	today=51331
+m23 E:2980 any	4	last line wrong	written=64363	sparse=63446	today=78017
+m23 E:3078 any	3	whole	written=41436,34963,34181	sparse=41479,41290,36690	today=55324,49091,45941
+m23 E:3078 any	3	parse	written=603,529,603	sparse=649,734,647	today=663,556,555
+m23 E:3078 any	3	line 0 wrong	written=55644	sparse=53776	today=50448
+m23 E:3078 any	3	last line wrong	written=52453	sparse=50810	today=53846
+m23 E:3178 any	3	whole	written=25332,27160,26379	sparse=28529,25788,26879	today=33662,34948,36236
+m23 E:3178 any	3	parse	written=432,482,501	sparse=486,431,485	today=485,416,450
+m23 E:3178 any	3	line 0 wrong	written=40383	sparse=40189	today=48470
+m23 E:3178 any	3	last line wrong	written=51415	sparse=52282	today=59220
+m23 E:3267 any	5	whole	written=57009,57587,58793	sparse=58241,59912,59488	today=82127,79017,79259
+m23 E:3267 any	5	parse	written=876,1011,851	sparse=1056,1203,992	today=925,883,1378
+m23 E:3267 any	5	line 0 wrong	written=43084	sparse=41262	today=57240
+m23 E:3267 any	5	last line wrong	written=76141	sparse=77150	today=88511
+m23 E:3310 any	4	whole	written=27418,27304,27153	sparse=27084,26923,26850	today=36421,36305,38441
+m23 E:3310 any	4	parse	written=522,492,545	sparse=497,554,512	today=512,519,457
+m23 E:3310 any	4	line 0 wrong	written=30856	sparse=31094	today=40941
+m23 E:3310 any	4	last line wrong	written=57717	sparse=57007	today=64511
+m23 E:3353 any	9	whole	written=45102,44780,44665	sparse=45925,46105,46159	today=76449,72485,78638
+m23 E:3353 any	9	parse	written=1004,993,1008	sparse=1146,1160,1157	today=947,1144,965
+m23 E:3353 any	9	line 0 wrong	written=47342	sparse=46530	today=71940
+m23 E:3353 any	9	last line wrong	written=89554	sparse=78312	today=91673
+m23 E:3384 any	3	whole	written=26877,26921,26528	sparse=28535,27045,26942	today=35547,33723,34177
+m23 E:3384 any	3	parse	written=489,520,417	sparse=499,502,448	today=407,432,404
+m23 E:3384 any	3	line 0 wrong	written=43279	sparse=43190	today=49590
+m23 E:3384 any	3	last line wrong	written=79990	sparse=58833	today=61113
+m23 E:3443 any	7	whole	written=43610,46557,47682	sparse=45633,44113,55246	today=63493,64149,64513
+m23 E:3443 any	7	parse	written=819,878,858	sparse=917,917,917	today=734,746,808
+m23 E:3443 any	7	line 0 wrong	written=43357	sparse=44214	today=65646
+m23 E:3443 any	7	last line wrong	written=71391	sparse=70460	today=88356
+m23 E:3537 any	5	whole	written=31693,31815,31926	sparse=32337,31495,32886	today=45416,46651,45843
+m23 E:3537 any	5	parse	written=577,582,624	sparse=719,723,771	today=651,603,580
+m23 E:3537 any	5	line 0 wrong	written=25607	sparse=26348	today=37431
+m23 E:3537 any	5	last line wrong	written=49925	sparse=52064	today=63646
+m23 E:3628 any	5	whole	written=37934,38481,37043	sparse=38068,38292,36661	today=51876,50326,51688
+m23 E:3628 any	5	parse	written=653,609,604	sparse=698,857,695	today=670,661,597
+m23 E:3628 any	5	line 0 wrong	written=37475	sparse=37798	today=50994
+m23 E:3628 any	5	last line wrong	written=71838	sparse=72031	today=85847
+m23 E:3671 any	3	whole	written=25817,27314,24059	sparse=27124,26765,22752	today=31753,32510,32581
+m23 E:3671 any	3	parse	written=442,484,464	sparse=524,472,408	today=404,446,395
+m23 E:3671 any	3	line 0 wrong	written=38957	sparse=39515	today=46249
+m23 E:3671 any	3	last line wrong	written=48996	sparse=51127	today=46654
+m23 E:3804 any	5	whole	written=34814,32693,31919	sparse=33963,33915,32246	today=49504,45255,44520
+m23 E:3804 any	5	parse	written=621,620,581	sparse=666,693,643	today=596,605,602
+m23 E:3804 any	5	line 0 wrong	written=36924	sparse=37265	today=49016
+m23 E:3804 any	5	last line wrong	written=66001	sparse=66507	today=78069
+m23 E:3859 any	11	whole	written=39878,38686,38335	sparse=39157,38280,43742	today=63070,62654,61735
+m23 E:3859 any	11	parse	written=928,971,919	sparse=1039,987,1034	today=811,842,863
+m23 E:3859 any	11	line 0 wrong	written=31728	sparse=32222	today=62027
+m23 E:3859 any	11	last line wrong	written=93064	sparse=95747	today=120010
+m23 E:3939 any	4	whole	written=23698,28957,33120	sparse=29143,32185,31334	today=38891,38812,39024
+m23 E:3939 any	4	parse	written=434,538,744	sparse=580,593,597	today=543,529,534
+m23 E:3939 any	4	line 0 wrong	written=42740	sparse=44369	today=53650
+m23 E:3939 any	4	last line wrong	written=56918	sparse=57142	today=66390
+m23 E:3977 any	5	whole	written=30367,29894,30721	sparse=30126,30446,30377	today=42892,42216,43778
+m23 E:3977 any	5	parse	written=606,592,662	sparse=621,653,621	today=615,570,563
+m23 E:3977 any	5	line 0 wrong	written=38774	sparse=38207	today=50173
+m23 E:3977 any	5	last line wrong	written=63563	sparse=61502	today=72546
+m23 E:4053 any	5	whole	written=43968,39612,39261	sparse=43533,42532,40713	today=55681,54965,51920
+m23 E:4053 any	5	parse	written=705,686,637	sparse=738,745,734	today=658,572,598
+m23 E:4053 any	5	line 0 wrong	written=40249	sparse=37882	today=51309
+m23 E:4053 any	5	last line wrong	written=77205	sparse=81824	today=95227
+m23 E:4099 any	8	whole	written=42800,42838,36918	sparse=42176,43490,36379	today=65392,66516,56298
+m23 E:4099 any	8	parse	written=890,909,783	sparse=1072,1022,893	today=860,954,849
+m23 E:4099 any	8	line 0 wrong	written=40842	sparse=41438	today=57723
+m23 E:4099 any	8	last line wrong	written=70977	sparse=72070	today=90356
+m23 E:4240 any	5	whole	written=31543,24872,25043	sparse=33235,28868,25213	today=42319,36380,33497
+m23 E:4240 any	5	parse	written=641,528,478	sparse=616,633,547	today=593,510,532
+m23 E:4240 any	5	line 0 wrong	written=33070	sparse=32047	today=42878
+m23 E:4240 any	5	last line wrong	written=56644	sparse=56717	today=64809
+m23 E:4388 any	6	whole	written=31261,32199,30318	sparse=31077,30394,30439	today=42047,43243,44665
+m23 E:4388 any	6	parse	written=594,588,553	sparse=609,649,647	today=638,528,557
+m23 E:4388 any	6	line 0 wrong	written=30479	sparse=30840	today=43351
+m23 E:4388 any	6	last line wrong	written=61028	sparse=60835	today=76525
+m23 E:4433 any	5	whole	written=25260,29529,28913	sparse=24913,31237,29179	today=40072,45679,41956
+m23 E:4433 any	5	parse	written=458,564,671	sparse=546,679,613	today=467,543,610
+m23 E:4433 any	5	line 0 wrong	written=37395	sparse=37610	today=49515
+m23 E:4433 any	5	last line wrong	written=59065	sparse=59013	today=76226
+m23 E:4521 any	7	whole	written=59777,33572,35283	sparse=60552,62752,35790	today=95571,71611,55238
+m23 E:4521 any	7	parse	written=1127,644,947	sparse=1449,1455,799	today=1187,1101,662
+m23 E:4521 any	7	line 0 wrong	written=32194	sparse=32884	today=52481
+m23 E:4521 any	7	last line wrong	written=76138	sparse=76134	today=95278
+m23 E:4730 any	6	whole	written=38057,30305,32359	sparse=36772,31010,30232	today=44192,43529,43617
+m23 E:4730 any	6	parse	written=748,604,613	sparse=850,631,631	today=587,558,589
+m23 E:4730 any	6	line 0 wrong	written=36622	sparse=37228	today=49833
+m23 E:4730 any	6	last line wrong	written=59575	sparse=61487	today=75366
+m23 E:4840 any	12	whole	written=59829,57940,56666	sparse=57188,57228,57172	today=91446,91954,91008
+m23 E:4840 any	12	parse	written=1254,1252,1280	sparse=1481,1437,1500	today=1212,1256,1274
+m23 E:4840 any	12	line 0 wrong	written=36892	sparse=36686	today=65879
+m23 E:4840 any	12	last line wrong	written=91759	sparse=90914	today=125825
+m23 E:4916 any	4	whole	written=23265,23054,25215	sparse=23675,24071,23312	today=32075,30838,31494
+m23 E:4916 any	4	parse	written=403,404,453	sparse=470,446,476	today=433,405,394
+m23 E:4916 any	4	line 0 wrong	written=33899	sparse=34574	today=41976
+m23 E:4916 any	4	last line wrong	written=59675	sparse=47859	today=54981
+m23 E:4985 any	7	whole	written=27355,28287,28599	sparse=28516,27811,28427	today=41872,42328,44886
+m23 E:4985 any	7	parse	written=600,656,843	sparse=682,723,681	today=613,617,656
+m23 E:4985 any	7	line 0 wrong	written=32599	sparse=38022	today=47489
+m23 E:4985 any	7	last line wrong	written=62100	sparse=71570	today=84974
+m23 E:5036 any	7	whole	written=42425,37241,37748	sparse=42043,39553,37618	today=63022,56642,60651
+m23 E:5036 any	7	parse	written=819,709,796	sparse=883,920,860	today=819,748,806
+m23 E:5036 any	7	line 0 wrong	written=43408	sparse=44039	today=58645
+m23 E:5036 any	7	last line wrong	written=77528	sparse=74877	today=93714
+m23 E:5089 any	8	whole	written=50678,46031,46009	sparse=48454,48899,48953	today=72310,72386,71236
+m23 E:5089 any	8	parse	written=917,899,891	sparse=1013,993,934	today=826,855,889
+m23 E:5089 any	8	line 0 wrong	written=50479	sparse=50380	today=71582
+m23 E:5089 any	8	last line wrong	written=93469	sparse=94615	today=115626
+m23 E:5116 any	3	whole	written=21439,21971,20832	sparse=21361,21745,21055	today=26919,27691,27585
+m23 E:5116 any	3	parse	written=386,390,365	sparse=378,376,385	today=340,362,353
+m23 E:5116 any	3	line 0 wrong	written=31960	sparse=32598	today=39919
+m23 E:5116 any	3	last line wrong	written=52637	sparse=52612	today=59038
+m23 E:5205 any	9	whole	written=43124,44808,44967	sparse=43605,43715,44594	today=66729,66280,69760
+m23 E:5205 any	9	parse	written=1044,1037,1077	sparse=1126,1087,1078	today=911,939,964
+m23 E:5205 any	9	line 0 wrong	written=45943	sparse=47169	today=71285
+m23 E:5205 any	9	last line wrong	written=85345	sparse=121229	today=110420
+m23 E:5239 any	5	whole	written=30226,32328,31944	sparse=31199,32757,32182	today=42058,44251,44481
+m23 E:5239 any	5	parse	written=493,536,482	sparse=649,556,544	today=519,471,480
+m23 E:5239 any	5	line 0 wrong	written=36046	sparse=35461	today=46808
+m23 E:5239 any	5	last line wrong	written=78507	sparse=81629	today=95001
+m23 E:5330 any	6	whole	written=28402,30452,36726	sparse=28874,29454,37291	today=42116,41552,52568
+m23 E:5330 any	6	parse	written=561,516,777	sparse=599,650,722	today=623,591,675
+m23 E:5330 any	6	line 0 wrong	written=37177	sparse=37718	today=43355
+m23 E:5330 any	6	last line wrong	written=56504	sparse=56814	today=68769
+m23 E:5363 any	4	whole	written=25596,39050,24484	sparse=25739,26195,21173	today=35162,36562,36540
+m23 E:5363 any	4	parse	written=531,662,511	sparse=563,565,436	today=476,503,520
+m23 E:5363 any	4	line 0 wrong	written=37497	sparse=35205	today=41512
+m23 E:5363 any	4	last line wrong	written=43809	sparse=47613	today=55959
+m23 E:5417 any	8	whole	written=38085,36616,42861	sparse=44404,34079,42100	today=54860,56080,68160
+m23 E:5417 any	8	parse	written=844,729,862	sparse=1013,920,1140	today=737,713,1067
+m23 E:5417 any	8	line 0 wrong	written=43640	sparse=42790	today=66044
+m23 E:5417 any	8	last line wrong	written=82258	sparse=81412	today=140617
+m23 E:5544 any	10	whole	written=56486,55819,56120	sparse=56720,53826,56514	today=87395,84965,88167
+m23 E:5544 any	10	parse	written=1041,1211,1129	sparse=1322,1317,1359	today=1016,1028,1081
+m23 E:5544 any	10	line 0 wrong	written=52474	sparse=53304	today=77532
+m23 E:5544 any	10	last line wrong	written=103362	sparse=107463	today=136035
+m23 E:5601 any	7	whole	written=38316,37455,37991	sparse=38338,38608,42345	today=61253,63452,57978
+m23 E:5601 any	7	parse	written=824,889,938	sparse=968,1030,969	today=784,897,859
+m23 E:5601 any	7	line 0 wrong	written=49929	sparse=34716	today=49020
+m23 E:5601 any	7	last line wrong	written=54066	sparse=54688	today=80486
+m23 E:5673 any	11	whole	written=54459,54774,54548	sparse=55198,54719,54810	today=91554,86096,85176
+m23 E:5673 any	11	parse	written=1144,1245,1177	sparse=1399,1432,1355	today=1117,1140,1125
+m23 E:5673 any	11	line 0 wrong	written=46543	sparse=42941	today=64971
+m23 E:5673 any	11	last line wrong	written=110028	sparse=108375	today=142801
+m23 E:5918 any	7	whole	written=31887,39628,39554	sparse=31901,34417,39493	today=48529,59263,60442
+m23 E:5918 any	7	parse	written=631,757,840	sparse=701,801,923	today=648,622,826
+m23 E:5918 any	7	line 0 wrong	written=48780	sparse=49830	today=69704
+m23 E:5918 any	7	last line wrong	written=79894	sparse=78642	today=97790
+m23 E:5947 any	6	whole	written=29832,29466,29153	sparse=29108,30093,29724	today=41995,43295,44312
+m23 E:5947 any	6	parse	written=570,573,540	sparse=602,656,641	today=603,505,550
+m23 E:5947 any	6	line 0 wrong	written=33745	sparse=33310	today=46380
+m23 E:5947 any	6	last line wrong	written=59790	sparse=57875	today=68418
+m23 E:5981 any	10	whole	written=39158,40087,39582	sparse=42440,42945,40657	today=68367,64469,63720
+m23 E:5981 any	10	parse	written=818,820,833	sparse=1028,1097,1012	today=986,883,885
+m23 E:5981 any	10	line 0 wrong	written=37198	sparse=34485	today=56907
+m23 E:5981 any	10	last line wrong	written=83553	sparse=79474	today=102973
+m23 E:6028 any	6	whole	written=29148,28981,27868	sparse=29445,28696,28189	today=42491,41586,41821
+m23 E:6028 any	6	parse	written=545,603,548	sparse=587,700,626	today=597,601,546
+m23 E:6028 any	6	line 0 wrong	written=31850	sparse=31774	today=44005
+m23 E:6028 any	6	last line wrong	written=70291	sparse=70041	today=86019
+m23 E:6098 any	4	whole	written=27711,25778,25814	sparse=25628,25545,25889	today=38205,35083,34692
+m23 E:6098 any	4	parse	written=477,489,514	sparse=565,536,568	today=532,525,515
+m23 E:6098 any	4	line 0 wrong	written=38472	sparse=39030	today=48295
+m23 E:6098 any	4	last line wrong	written=52755	sparse=52267	today=63694
+m23 E:6114 any	5	whole	written=29028,28869,28594	sparse=28935,29088,28869	today=40594,40034,40356
+m23 E:6114 any	5	parse	written=554,597,547	sparse=639,604,589	today=608,538,591
+m23 E:6114 any	5	line 0 wrong	written=37553	sparse=37951	today=48116
+m23 E:6114 any	5	last line wrong	written=58268	sparse=58062	today=68839
+m23 E:6187 any	5	whole	written=28778,42965,39693	sparse=23989,39185,39649	today=44380,55752,57244
+m23 E:6187 any	5	parse	written=643,1128,636	sparse=526,705,704	today=589,625,666
+m23 E:6187 any	5	line 0 wrong	written=40641	sparse=40500	today=53363
+m23 E:6187 any	5	last line wrong	written=60642	sparse=60390	today=71747
+m23 E:6236 any	9	whole	written=49407,47701,47118	sparse=47638,47142,47594	today=71451,71783,72003
+m23 E:6236 any	9	parse	written=979,977,985	sparse=1172,1140,1138	today=960,971,958
+m23 E:6236 any	9	line 0 wrong	written=46518	sparse=46237	today=70599
+m23 E:6236 any	9	last line wrong	written=95361	sparse=95126	today=119701
+m23 E:6340 any	4	whole	written=20369,20182,19748	sparse=20403,20220,19897	today=28425,28187,27733
+m23 E:6340 any	4	parse	written=397,401,456	sparse=440,444,434	today=432,393,425
+m23 E:6340 any	4	line 0 wrong	written=28304	sparse=27659	today=35132
+m23 E:6340 any	4	last line wrong	written=41142	sparse=41462	today=50246
+m23 E:6445 any	6	whole	written=37384,38394,36007	sparse=37376,38076,38075	today=53516,53928,54135
+m23 E:6445 any	6	parse	written=681,720,709	sparse=822,866,779	today=686,689,623
+m23 E:6445 any	6	line 0 wrong	written=37971	sparse=37925	today=53399
+m23 E:6445 any	6	last line wrong	written=60206	sparse=60368	today=72976
+m23 E:6525 any	9	whole	written=38149,38123,37585	sparse=37667,40528,37935	today=57605,58247,58594
+m23 E:6525 any	9	parse	written=785,838,798	sparse=920,911,949	today=758,787,793
+m23 E:6525 any	9	line 0 wrong	written=36765	sparse=37303	today=56448
+m23 E:6525 any	9	last line wrong	written=74081	sparse=74656	today=96776
+m23 E:6628 any	4	whole	written=30797,24244,23506	sparse=32199,28781,23509	today=39756,31907,31919
+m23 E:6628 any	4	parse	written=539,467,487	sparse=539,546,417	today=513,450,437
+m23 E:6628 any	4	line 0 wrong	written=28775	sparse=29496	today=37073
+m23 E:6628 any	4	last line wrong	written=48772	sparse=48573	today=57077
+m23 E:6666 any	12	whole	written=50211,51020,51173	sparse=62297,52986,52319	today=76821,79878,79764
+m23 E:6666 any	12	parse	written=1018,1017,1093	sparse=1449,1257,1258	today=1006,1013,958
+m23 E:6666 any	12	line 0 wrong	written=30748	sparse=31503	today=59757
+m23 E:6666 any	12	last line wrong	written=99854	sparse=100703	today=129102
+m23 E:6774 any	4	whole	written=34075,27221,27525	sparse=37479,28708,27518	today=37220,37199,37533
+m23 E:6774 any	4	parse	written=547,540,518	sparse=813,547,497	today=484,554,510
+m23 E:6774 any	4	line 0 wrong	written=41264	sparse=33830	today=48975
+m23 E:6774 any	4	last line wrong	written=55986	sparse=56302	today=65447
+m23 E:6848 any	11	whole	written=48875,37806,37835	sparse=38703,38495,37775	today=64028,62390,62819
+m23 E:6848 any	11	parse	written=1120,914,951	sparse=1120,1133,1094	today=927,895,923
+m23 E:6848 any	11	line 0 wrong	written=30420	sparse=30716	today=53773
+m23 E:6848 any	11	last line wrong	written=75091	sparse=75259	today=98413
+m23 E:6932 any	4	whole	written=24580,25136,24952	sparse=24476,24835,25232	today=33130,33046,33339
+m23 E:6932 any	4	parse	written=493,389,406	sparse=454,456,483	today=442,427,386
+m23 E:6932 any	4	line 0 wrong	written=29651	sparse=30930	today=37777
+m23 E:6932 any	4	last line wrong	written=49207	sparse=49895	today=58825
+m23 E:7016 any	4	whole	written=27525,27441,27014	sparse=27109,27260,26655	today=35870,36007,35893
+m23 E:7016 any	4	parse	written=531,485,542	sparse=513,591,545	today=503,534,515
+m23 E:7016 any	4	line 0 wrong	written=41190	sparse=41694	today=49816
+m23 E:7016 any	4	last line wrong	written=53566	sparse=55127	today=62636
+m23 E:7027 any	4	whole	written=28807,28593,29152	sparse=29213,28752,29172	today=38021,37930,38571
+m23 E:7027 any	4	parse	written=554,484,492	sparse=541,527,576	today=492,498,536
+m23 E:7027 any	4	line 0 wrong	written=31350	sparse=30602	today=37901
+m23 E:7027 any	4	last line wrong	written=45312	sparse=49942	today=64759
+m23 E:7136 any	6	whole	written=37585,37653,37186	sparse=37672,37485,40428	today=53554,53918,53355
+m23 E:7136 any	6	parse	written=766,712,693	sparse=791,850,796	today=662,643,633
+m23 E:7136 any	6	line 0 wrong	written=26496	sparse=26243	today=41392
+m23 E:7136 any	6	last line wrong	written=73224	sparse=76815	today=91670
+m23 E:7332 any	7	whole	written=40896,43102,42066	sparse=41813,41359,42034	today=60421,61361,60727
+m23 E:7332 any	7	parse	written=829,867,832	sparse=879,934,955	today=852,798,783
+m23 E:7332 any	7	line 0 wrong	written=51557	sparse=51630	today=71086
+m23 E:7332 any	7	last line wrong	written=82385	sparse=83467	today=104537
+m23 E:7361 any	3	whole	written=25738,25760,25737	sparse=25672,25564,25558	today=32881,33004,32662
+m23 E:7361 any	3	parse	written=419,466,459	sparse=425,477,478	today=415,472,433
+m23 E:7361 any	3	line 0 wrong	written=32239	sparse=32592	today=39117
+m23 E:7361 any	3	last line wrong	written=41420	sparse=41499	today=46630
+m23 E:7434 any	6	whole	written=28947,28780,29906	sparse=29758,30280,28947	today=44874,42476,42052
+m23 E:7434 any	6	parse	written=577,601,628	sparse=695,687,603	today=621,646,599
+m23 E:7434 any	6	line 0 wrong	written=40230	sparse=40311	today=56266
+m23 E:7434 any	6	last line wrong	written=60077	sparse=60410	today=73838
+m23 E:7470 any	7	whole	written=35537,36242,35174	sparse=35766,35977,38196	today=52812,53280,53007
+m23 E:7470 any	7	parse	written=761,806,824	sparse=855,934,846	today=775,763,901
+m23 E:7470 any	7	line 0 wrong	written=40457	sparse=40745	today=57283
+m23 E:7470 any	7	last line wrong	written=72826	sparse=71967	today=87958
+m23 E:7508 any	8	whole	written=45421,34032,43861	sparse=47952,43442,43132	today=64415,58146,63803
+m23 E:7508 any	8	parse	written=808,651,887	sparse=1818,1018,1040	today=795,841,825
+m23 E:7508 any	8	line 0 wrong	written=38172	sparse=38280	today=58881
+m23 E:7508 any	8	last line wrong	written=86673	sparse=86949	today=94757
+m23 E:7555 any	5	whole	written=32346,32605,32124	sparse=33071,25206,33349	today=39804,35629,46345
+m23 E:7555 any	5	parse	written=607,622,613	sparse=720,566,674	today=600,445,636
+m23 E:7555 any	5	line 0 wrong	written=36136	sparse=30023	today=39350
+m23 E:7555 any	5	last line wrong	written=58692	sparse=64806	today=77473
+m23 E:7571 any	9	whole	written=33920,35006,37824	sparse=33960,34383,35649	today=51533,51491,52052
+m23 E:7571 any	9	parse	written=636,729,681	sparse=806,845,814	today=699,660,672
+m23 E:7571 any	9	line 0 wrong	written=34498	sparse=33539	today=50851
+m23 E:7571 any	9	last line wrong	written=69605	sparse=69987	today=85492
+m23 E:7707 any	4	whole	written=30946,30854,30450	sparse=32754,31880,31905	today=43029,42152,41534
+m23 E:7707 any	4	parse	written=527,549,503	sparse=589,552,572	today=533,514,520
+m23 E:7707 any	4	line 0 wrong	written=36026	sparse=36320	today=47178
+m23 E:7707 any	4	last line wrong	written=63574	sparse=61999	today=73964
+m23 E:7767 any	5	whole	written=32645,32567,33396	sparse=32482,33124,33059	today=48968,47699,47608
+m23 E:7767 any	5	parse	written=616,632,598	sparse=682,726,659	today=649,602,629
+m23 E:7767 any	5	line 0 wrong	written=36044	sparse=29057	today=39190
+m23 E:7767 any	5	last line wrong	written=52157	sparse=52430	today=64218
+m23 E:7806 any	4	whole	written=21109,20950,21107	sparse=21176,20664,20936	today=28108,28210,28181
+m23 E:7806 any	4	parse	written=435,421,396	sparse=452,450,424	today=426,385,402
+m23 E:7806 any	4	line 0 wrong	written=30939	sparse=31332	today=38658
+m23 E:7806 any	4	last line wrong	written=42758	sparse=42333	today=49460
+m23 E:7848 any	3	whole	written=25891,24900,25546	sparse=25598,25284,25299	today=31031,30889,30892
+m23 E:7848 any	3	parse	written=358,384,369	sparse=381,434,390	today=374,321,319
+m23 E:7848 any	3	line 0 wrong	written=36822	sparse=37055	today=42934
+m23 E:7848 any	3	last line wrong	written=50487	sparse=50515	today=56194
+m23 E:7918 any	8	whole	written=38339,38231,38312	sparse=38110,38319,38177	today=54827,54667,55846
+m23 E:7918 any	8	parse	written=704,731,759	sparse=865,762,855	today=656,668,706
+m23 E:7918 any	8	line 0 wrong	written=35643	sparse=35370	today=51487
+m23 E:7918 any	8	last line wrong	written=77892	sparse=77302	today=94426
+m23 E:7939 any	6	whole	written=35657,35188,34717	sparse=34806,35464,35420	today=50924,50557,51371
+m23 E:7939 any	6	parse	written=708,673,714	sparse=783,850,754	today=684,713,729
+m23 E:7939 any	6	line 0 wrong	written=46495	sparse=44508	today=61482
+m23 E:7939 any	6	last line wrong	written=70836	sparse=69017	today=87032
+m23 E:7951 any	5	whole	written=24739,24705,29333	sparse=25469,24841,30240	today=34895,40526,37768
+m23 E:7951 any	5	parse	written=509,473,623	sparse=593,636,626	today=493,465,513
+m23 E:7951 any	5	line 0 wrong	written=38304	sparse=38346	today=53182
+m23 E:7951 any	5	last line wrong	written=58835	sparse=59046	today=72232
+m23 E:8069 any	7	whole	written=30044,25516,25587	sparse=25872,25698,25491	today=42761,40463,40659
+m23 E:8069 any	7	parse	written=972,652,610	sparse=655,667,695	today=635,643,654
+m23 E:8069 any	7	line 0 wrong	written=25171	sparse=25470	today=40867
+m23 E:8069 any	7	last line wrong	written=58226	sparse=65012	today=82816
+m23 E:8195 any	5	whole	written=34627,34101,33050	sparse=33914,33510,35875	today=46848,45862,45591
+m23 E:8195 any	5	parse	written=590,607,576	sparse=723,634,686	today=592,594,596
+m23 E:8195 any	5	line 0 wrong	written=29718	sparse=29054	today=39233
+m23 E:8195 any	5	last line wrong	written=52333	sparse=53243	today=62885
+m23 E:8223 any	3	whole	written=19996,19070,18930	sparse=20132,19789,19601	today=25477,24719,25074
+m23 E:8223 any	3	parse	written=339,337,368	sparse=336,417,389	today=329,317,303
+m23 E:8223 any	3	line 0 wrong	written=29297	sparse=36351	today=43628
+m23 E:8223 any	3	last line wrong	written=47261	sparse=46778	today=54863
+m23 E:8332 any	8	whole	written=42280,40571,40145	sparse=61370,41575,40674	today=82583,61568,59993
+m23 E:8332 any	8	parse	written=891,821,826	sparse=970,971,972	today=1342,881,884
+m23 E:8332 any	8	line 0 wrong	written=38316	sparse=37823	today=58008
+m23 E:8332 any	8	last line wrong	written=76022	sparse=76780	today=102808
+m23 E:8359 any	4	whole	written=26633,26727,26504	sparse=27312,27365,26705	today=36414,35923,36604
+m23 E:8359 any	4	parse	written=496,488,491	sparse=582,613,595	today=526,548,466
+m23 E:8359 any	4	line 0 wrong	written=27689	sparse=27750	today=37952
+m23 E:8359 any	4	last line wrong	written=53281	sparse=52960	today=62681
+m23 E:8532 any	5	whole	written=31400,31607,31638	sparse=31440,31951,31592	today=45608,44585,44504
+m23 E:8532 any	5	parse	written=547,624,610	sparse=686,698,644	today=648,558,599
+m23 E:8532 any	5	line 0 wrong	written=48073	sparse=46640	today=58877
+m23 E:8532 any	5	last line wrong	written=65026	sparse=65602	today=78138
+m23 E:8653 any	10	whole	written=51167,49849,50455	sparse=50908,51059,51022	today=78174,76678,77191
+m23 E:8653 any	10	parse	written=1051,1051,1041	sparse=1280,1287,1243	today=1017,1044,1064
+m23 E:8653 any	10	line 0 wrong	written=43879	sparse=44190	today=69200
+m23 E:8653 any	10	last line wrong	written=101032	sparse=101164	today=128014
+m23 E:8671 any	6	whole	written=33427,34602,36674	sparse=33977,34431,34609	today=51501,51614,50643
+m23 E:8671 any	6	parse	written=720,745,746	sparse=782,721,755	today=692,686,644
+m23 E:8671 any	6	line 0 wrong	written=44036	sparse=46226	today=60581
+m23 E:8671 any	6	last line wrong	written=56228	sparse=56224	today=68734
+m23 E:8706 any	7	whole	written=26766,26852,34411	sparse=27255,27148,35360	today=44336,42379,42835
+m23 E:8706 any	7	parse	written=633,664,848	sparse=758,714,1246	today=868,626,584
+m23 E:8706 any	7	line 0 wrong	written=32473	sparse=32785	today=50963
+m23 E:8706 any	7	last line wrong	written=69980	sparse=66736	today=72443
+m23 E:8765 any	3	whole	written=18932,19053,19153	sparse=18841,19130,24158	today=24630,24599,24800
+m23 E:8765 any	3	parse	written=359,328,374	sparse=352,362,459	today=353,337,344
+m23 E:8765 any	3	line 0 wrong	written=35817	sparse=35940	today=43343
+m23 E:8765 any	3	last line wrong	written=49645	sparse=50442	today=56815
+m23 E:8834 any	4	whole	written=36441,30424,30758	sparse=41541,46742,30242	today=62261,52724,41741
+m23 E:8834 any	4	parse	written=623,562,554	sparse=798,730,670	today=681,892,484
+m23 E:8834 any	4	line 0 wrong	written=36531	sparse=37899	today=48016
+m23 E:8834 any	4	last line wrong	written=57796	sparse=59553	today=72389
+m23 E:8985 any	3	whole	written=18964,18200,17926	sparse=19399,18313,18126	today=23566,23518,23415
+m23 E:8985 any	3	parse	written=407,331,326	sparse=389,353,344	today=354,346,361
+m23 E:8985 any	3	line 0 wrong	written=29416	sparse=29657	today=34435
+m23 E:8985 any	3	last line wrong	written=37247	sparse=37033	today=42541
+m23 E:9063 any	4	whole	written=19434,19592,19343	sparse=19476,19715,19426	today=28370,26788,26234
+m23 E:9063 any	4	parse	written=405,423,419	sparse=413,476,455	today=735,363,389
+m23 E:9063 any	4	line 0 wrong	written=27188	sparse=27037	today=34016
+m23 E:9063 any	4	last line wrong	written=37890	sparse=37254	today=44264
+m23 E:9195 any	5	whole	written=22171,22373,22242	sparse=22554,22252,22235	today=31767,30688,31246
+m23 E:9195 any	5	parse	written=489,487,460	sparse=522,567,548	today=451,473,475
+m23 E:9195 any	5	line 0 wrong	written=29007	sparse=28908	today=37539
+m23 E:9195 any	5	last line wrong	written=45024	sparse=45184	today=54008
+m23 E:9246 any	4	whole	written=25740,24767,25019	sparse=25674,25037,25084	today=32954,32843,33016
+m23 E:9246 any	4	parse	written=450,380,440	sparse=490,466,450	today=422,390,441
+m23 E:9246 any	4	line 0 wrong	written=37693	sparse=36750	today=44316
+m23 E:9246 any	4	last line wrong	written=53110	sparse=52990	today=61301
+m23 E:9359 any	6	whole	written=40820,41031,43949	sparse=40802,40928,41184	today=56828,56758,56881
+m23 E:9359 any	6	parse	written=681,756,731	sparse=814,824,799	today=675,682,676
+m23 E:9359 any	6	line 0 wrong	written=41765	sparse=41695	today=56534
+m23 E:9359 any	6	last line wrong	written=81188	sparse=81913	today=96696
+m23 E:9428 any	8	whole	written=38544,30388,30404	sparse=38814,31116,30567	today=50428,48202,48274
+m23 E:9428 any	8	parse	written=902,682,697	sparse=1005,784,798	today=866,700,703
+m23 E:9428 any	8	line 0 wrong	written=31052	sparse=31994	today=48917
+m23 E:9428 any	8	last line wrong	written=63005	sparse=63873	today=82422
+m23 E:9473 any	3	whole	written=22777,22758,22478	sparse=22426,22058,22734	today=28911,28663,29271
+m23 E:9473 any	3	parse	written=389,410,394	sparse=428,397,446	today=419,369,425
+m23 E:9473 any	3	line 0 wrong	written=35532	sparse=35918	today=42026
+m23 E:9473 any	3	last line wrong	written=45427	sparse=46020	today=53221
+m23 E:9498 any	6	whole	written=35199,29881,29636	sparse=30380,29956,29394	today=43521,42422,42716
+m23 E:9498 any	6	parse	written=629,626,613	sparse=668,659,594	today=576,510,508
+m23 E:9498 any	6	line 0 wrong	written=28402	sparse=28715	today=40921
+m23 E:9498 any	6	last line wrong	written=60352	sparse=59815	today=71179
+m23 E:9568 any	4	whole	written=31023,31284,31300	sparse=31222,31061,31314	today=41168,40546,40906
+m23 E:9568 any	4	parse	written=545,530,535	sparse=593,575,519	today=520,517,526
+m23 E:9568 any	4	line 0 wrong	written=38858	sparse=39182	today=48812
+m23 E:9568 any	4	last line wrong	written=63708	sparse=63600	today=71756
+m23 E:9654 any	4	whole	written=25547,26135,26393	sparse=25523,26372,26848	today=34673,34251,34745
+m23 E:9654 any	4	parse	written=441,429,471	sparse=500,561,525	today=459,414,441
+m23 E:9654 any	4	line 0 wrong	written=30377	sparse=31325	today=38434
+m23 E:9654 any	4	last line wrong	written=56993	sparse=54262	today=65361
+m23 E:9684 any	6	whole	written=26197,26447,25915	sparse=26270,26392,25597	today=37636,37934,37674
+m23 E:9684 any	6	parse	written=514,504,550	sparse=637,645,634	today=541,520,530
+m23 E:9684 any	6	line 0 wrong	written=29017	sparse=29077	today=40085
+m23 E:9684 any	6	last line wrong	written=60411	sparse=58869	today=67396
+m23 E:9746 any	14	whole	written=53911,57810,54040	sparse=54632,54785,53501	today=86068,84126,85721
+m23 E:9746 any	14	parse	written=1175,1119,1140	sparse=1435,1408,1352	today=1129,1140,1124
+m23 E:9746 any	14	line 0 wrong	written=35403	sparse=35885	today=68977
+m23 E:9746 any	14	last line wrong	written=118549	sparse=138150	today=169818
+m23 E:9817 any	8	whole	written=43641,45324,43511	sparse=43529,45271,43821	today=67087,68459,67616
+m23 E:9817 any	8	parse	written=878,904,879	sparse=1066,1088,1090	today=869,870,846
+m23 E:9817 any	8	line 0 wrong	written=45068	sparse=45246	today=67494
+m23 E:9817 any	8	last line wrong	written=84596	sparse=84361	today=107755
+m23 E:9870 any	7	whole	written=40922,34449,34318	sparse=41135,42398,34389	today=60827,51698,49108
+m23 E:9870 any	7	parse	written=781,686,648	sparse=860,947,709	today=775,798,650
+m23 E:9870 any	7	line 0 wrong	written=36468	sparse=34988	today=48485
+m23 E:9870 any	7	last line wrong	written=67337	sparse=83608	today=101401
+m23 E:9952 any	3	whole	written=19954,19860,19991	sparse=19958,20059,19871	today=25786,26027,26130
+m23 E:9952 any	3	parse	written=363,374,348	sparse=404,421,402	today=355,350,359
+m23 E:9952 any	3	line 0 wrong	written=37063	sparse=37077	today=44120
+m23 E:9952 any	3	last line wrong	written=43760	sparse=42158	today=52660
+m30 A:110 0	1	whole	written=16098,16039,16001	sparse=16121,16232,15829	today=18888,18876,18541
+m30 A:110 0	1	parse	written=253,225,238	sparse=230,264,260	today=259,224,254
+m30 A:110 0	1	line 0 wrong	written=32499	sparse=33235	today=35247
+m30 A:110 0	1	last line wrong	written=33908	sparse=33840	today=36578
+m30 A:645 3	3	whole	written=28301,22582,22799	sparse=28572,22787,22931	today=31149,28875,28893
+m30 A:645 3	3	parse	written=467,361,401	sparse=498,372,384	today=455,393,348
+m30 A:645 3	3	line 0 wrong	written=36143	sparse=36024	today=42481
+m30 A:645 3	3	last line wrong	written=47194	sparse=47696	today=53925
+m30 A:1140 3	1	whole	written=15304,15436,15530	sparse=15430,15540,15442	today=17683,19380,17716
+m30 A:1140 3	1	parse	written=269,227,255	sparse=222,243,246	today=207,250,213
+m30 A:1140 3	1	line 0 wrong	written=31403	sparse=31863	today=33900
+m30 A:1140 3	1	last line wrong	written=31157	sparse=31363	today=33903
+m30 A:1544 0	1	whole	written=14238,13770,14329	sparse=13945,14128,14037	today=16409,16387,16130
+m30 A:1544 0	1	parse	written=219,215,237	sparse=214,193,231	today=208,205,200
+m30 A:1544 0	1	line 0 wrong	written=28391	sparse=28483	today=31057
+m30 A:1544 0	1	last line wrong	written=28433	sparse=30174	today=30946
+m30 A:2115 3	1	whole	written=17055,16973,16840	sparse=16987,17252,17153	today=19637,19820,19507
+m30 A:2115 3	1	parse	written=239,244,246	sparse=255,227,225	today=265,229,251
+m30 A:2115 3	1	line 0 wrong	written=35818	sparse=35941	today=38285
+m30 A:2115 3	1	last line wrong	written=35363	sparse=35270	today=38678
+m30 A:2346 3	1	whole	written=21814,23052,21061	sparse=20985,21799,21814	today=25577,25039,25524
+m30 A:2346 3	1	parse	written=283,314,284	sparse=306,329,274	today=303,248,298
+m30 A:2346 3	1	line 0 wrong	written=45879	sparse=47130	today=49920
+m30 A:2346 3	1	last line wrong	written=40064	sparse=36713	today=38800
+m30 A:2807 0	1	whole	written=16569,16795,17044	sparse=16860,16787,17119	today=19418,19452,19684
+m30 A:2807 0	1	parse	written=290,242,248	sparse=242,259,246	today=267,259,232
+m30 A:2807 0	1	line 0 wrong	written=34260	sparse=33356	today=33601
+m30 A:2807 0	1	last line wrong	written=38068	sparse=38808	today=41169
+m30 A:3304 0	1	whole	written=17011,16732,16885	sparse=17033,16956,16722	today=19908,19611,19207
+m30 A:3304 0	1	parse	written=294,249,233	sparse=231,237,283	today=227,266,225
+m30 A:3304 0	1	line 0 wrong	written=34288	sparse=34338	today=36912
+m30 A:3304 0	1	last line wrong	written=34410	sparse=34794	today=37756
+m30 A:3791 0	1	whole	written=20973,21535,21282	sparse=21105,22499,21394	today=25153,24755,24553
+m30 A:3791 0	1	parse	written=326,329,289	sparse=284,290,276	today=277,331,280
+m30 A:3791 0	1	line 0 wrong	written=44362	sparse=44385	today=48698
+m30 A:3791 0	1	last line wrong	written=43787	sparse=43269	today=46705
+m30 A:3940 0	1	whole	written=18481,21123,21525	sparse=17062,20805,21133	today=20885,24279,24081
+m30 A:3940 0	1	parse	written=266,276,319	sparse=227,264,331	today=220,257,271
+m30 A:3940 0	1	line 0 wrong	written=43481	sparse=43833	today=47123
+m30 A:3940 0	1	last line wrong	written=45927	sparse=44615	today=48741
+m30 A:4494 0	1	whole	written=14626,14714,14373	sparse=14588,14623,14618	today=17497,16797,16729
+m30 A:4494 0	1	parse	written=267,258,218	sparse=224,217,238	today=257,209,256
+m30 A:4494 0	1	line 0 wrong	written=29782	sparse=30594	today=32591
+m30 A:4494 0	1	last line wrong	written=29996	sparse=29829	today=31915
+m30 A:5246 3	1	whole	written=14885,14565,14522	sparse=14730,14656,14656	today=17269,16997,17147
+m30 A:5246 3	1	parse	written=247,230,234	sparse=230,241,227	today=239,214,222
+m30 A:5246 3	1	line 0 wrong	written=30322	sparse=30413	today=33104
+m30 A:5246 3	1	last line wrong	written=39447	sparse=39945	today=44417
+m30 A:5749 3	1	whole	written=19589,18907,18949	sparse=19310,19266,18790	today=22060,22141,21686
+m30 A:5749 3	1	parse	written=255,283,261	sparse=273,252,299	today=270,229,244
+m30 A:5749 3	1	line 0 wrong	written=38103	sparse=37864	today=39981
+m30 A:5749 3	1	last line wrong	written=37577	sparse=37634	today=40109
+m30 A:6144 0	1	whole	written=16918,16854,17011	sparse=16786,17145,16795	today=20650,18950,20462
+m30 A:6144 0	1	parse	written=303,254,265	sparse=229,248,237	today=276,234,211
+m30 A:6144 0	1	line 0 wrong	written=34965	sparse=34522	today=37175
+m30 A:6144 0	1	last line wrong	written=35586	sparse=35699	today=38458
+m30 A:6819 3	1	whole	written=16537,16607,16821	sparse=16645,17044,16446	today=18906,18914,18910
+m30 A:6819 3	1	parse	written=220,196,250	sparse=210,209,276	today=212,213,187
+m30 A:6819 3	1	line 0 wrong	written=39366	sparse=43209	today=45441
+m30 A:6819 3	1	last line wrong	written=41221	sparse=40883	today=37538
+m30 A:7250 3	1	whole	written=15379,15140,15120	sparse=15483,15328,15304	today=18290,18160,17914
+m30 A:7250 3	1	parse	written=238,261,237	sparse=242,270,235	today=294,237,270
+m30 A:7250 3	1	line 0 wrong	written=32162	sparse=32259	today=34963
+m30 A:7250 3	1	last line wrong	written=31966	sparse=31966	today=34622
+m30 A:7823 3	1	whole	written=14569,14412,14421	sparse=14740,15135,14602	today=16484,16503,16480
+m30 A:7823 3	1	parse	written=209,199,211	sparse=212,203,237	today=204,231,213
+m30 A:7823 3	1	line 0 wrong	written=29188	sparse=29472	today=31846
+m30 A:7823 3	1	last line wrong	written=29357	sparse=29904	today=31989
+m30 A:8591 3	1	whole	written=19343,19623,19534	sparse=19527,20092,19275	today=23203,23076,23690
+m30 A:8591 3	1	parse	written=276,277,275	sparse=332,280,264	today=268,299,268
+m30 A:8591 3	1	line 0 wrong	written=41539	sparse=42034	today=45557
+m30 A:8591 3	1	last line wrong	written=44685	sparse=43742	today=47105
+m30 A:9027 3	1	whole	written=21871,22172,21793	sparse=21936,22336,21815	today=25398,25376,25452
+m30 A:9027 3	1	parse	written=283,278,288	sparse=268,273,336	today=262,264,259
+m30 A:9027 3	1	line 0 wrong	written=46887	sparse=46222	today=49594
+m30 A:9027 3	1	last line wrong	written=45783	sparse=46385	today=48185
+m30 A:9648 0	3	whole	written=24084,23532,24464	sparse=23794,24104,23969	today=31099,31659,30852
+m30 A:9648 0	3	parse	written=498,494,491	sparse=446,477,508	today=413,484,423
+m30 A:9648 0	3	line 0 wrong	written=37015	sparse=36854	today=44362
+m30 A:9648 0	3	last line wrong	written=52036	sparse=53540	today=60048
+m30 A:9811 3	1	whole	written=12828,12732,12817	sparse=13064,13104,12681	today=15235,14947,14973
+m30 A:9811 3	1	parse	written=217,194,195	sparse=186,210,191	today=191,179,182
+m30 A:9811 3	1	line 0 wrong	written=26116	sparse=26015	today=28307
+m30 A:9811 3	1	last line wrong	written=26159	sparse=26595	today=28643
+m30 A:10280 3	1	whole	written=17765,17696,17517	sparse=17798,17614,17488	today=20579,20312,20629
+m30 A:10280 3	1	parse	written=281,292,268	sparse=245,256,238	today=226,231,241
+m30 A:10280 3	1	line 0 wrong	written=37145	sparse=36720	today=40920
+m30 A:10280 3	1	last line wrong	written=46419	sparse=45943	today=49214
+m30 A:10811 3	1	whole	written=23697,22885,22799	sparse=23554,23279,22776	today=26760,26553,25474
+m30 A:10811 3	1	parse	written=279,276,326	sparse=285,330,322	today=324,275,262
+m30 A:10811 3	1	line 0 wrong	written=49596	sparse=48864	today=53086
+m30 A:10811 3	1	last line wrong	written=50773	sparse=50759	today=54156
+m30 A:11022 3	1	whole	written=21085,21163,21125	sparse=21028,21349,21138	today=24463,24515,23653
+m30 A:11022 3	1	parse	written=312,301,305	sparse=272,253,312	today=305,262,269
+m30 A:11022 3	1	line 0 wrong	written=42993	sparse=36009	today=38343
+m30 A:11022 3	1	last line wrong	written=36286	sparse=35645	today=38249
+m30 A:11218 3	1	whole	written=23224,23204,22567	sparse=23355,23080,22425	today=26895,26260,26306
+m30 A:11218 3	1	parse	written=291,258,298	sparse=287,275,315	today=311,270,278
+m30 A:11218 3	1	line 0 wrong	written=48745	sparse=48531	today=52440
+m30 A:11218 3	1	last line wrong	written=47724	sparse=47009	today=51437
+m30 A:11651 0	1	whole	written=17692,17548,17301	sparse=17762,17816,17250	today=20791,20838,20536
+m30 A:11651 0	1	parse	written=266,284,260	sparse=266,281,259	today=265,275,240
+m30 A:11651 0	1	line 0 wrong	written=35518	sparse=35175	today=37655
+m30 A:11651 0	1	last line wrong	written=35317	sparse=35243	today=39165
+m30 A:11989 0	1	whole	written=22789,22422,22247	sparse=22569,22809,22608	today=25797,25997,25917
+m30 A:11989 0	1	parse	written=308,296,306	sparse=292,358,328	today=286,290,289
+m30 A:11989 0	1	line 0 wrong	written=46417	sparse=48702	today=51355
+m30 A:11989 0	1	last line wrong	written=48030	sparse=48395	today=51187
+m30 A:12243 3	1	whole	written=14595,14578,14699	sparse=14892,14981,14891	today=17122,17569,16708
+m30 A:12243 3	1	parse	written=250,219,236	sparse=250,241,242	today=200,216,237
+m30 A:12243 3	1	line 0 wrong	written=29306	sparse=28489	today=31183
+m30 A:12243 3	1	last line wrong	written=35888	sparse=34928	today=37745
+m30 A:12698 0	1	whole	written=18199,17900,18104	sparse=18346,18117,18228	today=20723,20602,20796
+m30 A:12698 0	1	parse	written=273,244,265	sparse=233,275,298	today=268,228,229
+m30 A:12698 0	1	line 0 wrong	written=36541	sparse=36612	today=39245
+m30 A:12698 0	1	last line wrong	written=36245	sparse=34106	today=32431
+m30 A:13013 3	1	whole	written=14412,14286,14128	sparse=14571,14422,14112	today=16565,16430,16395
+m30 A:13013 3	1	parse	written=226,252,198	sparse=241,208,196	today=198,229,196
+m30 A:13013 3	1	line 0 wrong	written=28622	sparse=30449	today=30923
+m30 A:13013 3	1	last line wrong	written=28977	sparse=28860	today=31000
+m30 A:13452 0	1	whole	written=19638,20918,19617	sparse=19787,19720,19275	today=23664,22488,22756
+m30 A:13452 0	1	parse	written=315,320,332	sparse=300,269,262	today=242,256,304
+m30 A:13452 0	1	line 0 wrong	written=41030	sparse=41115	today=43273
+m30 A:13452 0	1	last line wrong	written=39273	sparse=40268	today=43890
+m30 A:13958 0	3	whole	written=29615,31363,32352	sparse=30005,31329,31867	today=37655,39441,39739
+m30 A:13958 0	3	parse	written=455,478,482	sparse=445,464,500	today=490,451,456
+m30 A:13958 0	3	line 0 wrong	written=38735	sparse=39097	today=45031
+m30 A:13958 0	3	last line wrong	written=51116	sparse=51047	today=57482
+m30 A:14322 0	1	whole	written=16172,16098,18458	sparse=16287,16129,21539	today=18944,18730,18979
+m30 A:14322 0	1	parse	written=258,215,250	sparse=222,213,299	today=219,190,217
+m30 A:14322 0	1	line 0 wrong	written=46253	sparse=45949	today=49603
+m30 A:14322 0	1	last line wrong	written=45324	sparse=45646	today=48848
+m30 A:15036 0	1	whole	written=21412,21452,21304	sparse=21378,21476,21697	today=24551,24862,24447
+m30 A:15036 0	1	parse	written=313,289,261	sparse=282,309,262	today=294,276,284
+m30 A:15036 0	1	line 0 wrong	written=45210	sparse=45789	today=40137
+m30 A:15036 0	1	last line wrong	written=37011	sparse=36490	today=39129
+m30 A:16069 0	1	whole	written=15053,14763,14714	sparse=15100,15002,14758	today=17125,16911,16617
+m30 A:16069 0	1	parse	written=204,193,195	sparse=219,213,203	today=197,234,177
+m30 A:16069 0	1	line 0 wrong	written=30325	sparse=30574	today=32301
+m30 A:16069 0	1	last line wrong	written=34670	sparse=35688	today=38684
+m30 A:16655 0	1	whole	written=21516,22079,21702	sparse=21533,22801,21722	today=25151,25605,25295
+m30 A:16655 0	1	parse	written=306,302,298	sparse=328,298,280	today=281,318,289
+m30 A:16655 0	1	line 0 wrong	written=36278	sparse=36373	today=38980
+m30 A:16655 0	1	last line wrong	written=36141	sparse=36130	today=38692
+m30 A:17688 0	1	whole	written=21837,22464,21953	sparse=21861,22044,22248	today=25085,25025,25745
+m30 A:17688 0	1	parse	written=303,324,262	sparse=289,310,287	today=272,265,270
+m30 A:17688 0	1	line 0 wrong	written=45168	sparse=44796	today=47717
+m30 A:17688 0	1	last line wrong	written=42963	sparse=43543	today=46471
+m30 A:18093 0	1	whole	written=13195,13012,12851	sparse=13576,12854,12806	today=15078,14987,15025
+m30 A:18093 0	1	parse	written=239,186,179	sparse=187,197,176	today=213,185,172
+m30 A:18093 0	1	line 0 wrong	written=27056	sparse=27546	today=29908
+m30 A:18093 0	1	last line wrong	written=26941	sparse=27148	today=29255
+m30 A:18499 0	1	whole	written=18128,18437,14346	sparse=17992,17918,13839	today=21157,21261,20979
+m30 A:18499 0	1	parse	written=286,269,269	sparse=264,321,252	today=286,310,317
+m30 A:18499 0	1	line 0 wrong	written=28906	sparse=29010	today=31745
+m30 A:18499 0	1	last line wrong	written=29174	sparse=28934	today=31454
+m30 A:18844 0	1	whole	written=16198,16728,15597	sparse=16480,15442,15740	today=17924,17640,17796
+m30 A:18844 0	1	parse	written=238,263,224	sparse=221,250,218	today=230,260,192
+m30 A:18844 0	1	line 0 wrong	written=39095	sparse=39086	today=42321
+m30 A:18844 0	1	last line wrong	written=31733	sparse=32015	today=34874
+m30 A:19441 3	1	whole	written=23020,23176,23527	sparse=23117,23210,23712	today=27906,26270,27302
+m30 A:19441 3	1	parse	written=331,320,299	sparse=256,289,292	today=346,261,291
+m30 A:19441 3	1	line 0 wrong	written=44526	sparse=39351	today=42748
+m30 A:19441 3	1	last line wrong	written=39010	sparse=39662	today=42235
+m30 A:19863 0	1	whole	written=22105,22362,21867	sparse=21985,21871,22906	today=25170,25759,25823
+m30 A:19863 0	1	parse	written=278,271,312	sparse=280,270,298	today=264,261,267
+m30 A:19863 0	1	line 0 wrong	written=46665	sparse=47754	today=50608
+m30 A:19863 0	1	last line wrong	written=36659	sparse=37083	today=39259
+m30 B:51 0	1	whole	written=13637,14926,14163	sparse=14662,14769,13939	today=16062,16642,16312
+m30 B:51 0	1	parse	written=193,212,231	sparse=192,187,200	today=188,254,187
+m30 B:51 0	1	line 0 wrong	written=28261	sparse=28277	today=30574
+m30 B:51 0	1	last line wrong	written=28118	sparse=28326	today=32300
+m30 B:354 0	1	whole	written=13960,14550,14027	sparse=14733,15163,13793	today=16190,16187,15947
+m30 B:354 0	1	parse	written=188,180,184	sparse=219,192,178	today=177,193,173
+m30 B:354 0	1	line 0 wrong	written=33258	sparse=34825	today=37643
+m30 B:354 0	1	last line wrong	written=33818	sparse=33914	today=36987
+m30 B:830 3	1	whole	written=14725,14655,15057	sparse=15174,14685,14756	today=16715,16662,17102
+m30 B:830 3	1	parse	written=238,206,195	sparse=234,190,193	today=191,184,183
+m30 B:830 3	1	line 0 wrong	written=30901	sparse=31385	today=32941
+m30 B:830 3	1	last line wrong	written=31683	sparse=32151	today=33621
+m30 B:1937 3	1	whole	written=15976,15559,15959	sparse=15954,15571,15900	today=18238,18593,18444
+m30 B:1937 3	1	parse	written=224,224,214	sparse=234,225,216	today=244,208,208
+m30 B:1937 3	1	line 0 wrong	written=37702	sparse=32714	today=35266
+m30 B:1937 3	1	last line wrong	written=32204	sparse=32353	today=34457
+m30 B:3215 3	1	whole	written=17463,17739,17466	sparse=17674,17635,18935	today=20155,20385,20250
+m30 B:3215 3	1	parse	written=310,246,260	sparse=256,246,238	today=236,237,288
+m30 B:3215 3	1	line 0 wrong	written=29966	sparse=29299	today=31484
+m30 B:3215 3	1	last line wrong	written=28992	sparse=29382	today=31193
+m30 B:4842 0	1	whole	written=13990,13662,13818	sparse=14284,13734,13784	today=16083,15712,15914
+m30 B:4842 0	1	parse	written=187,186,193	sparse=193,190,184	today=183,175,181
+m30 B:4842 0	1	line 0 wrong	written=28539	sparse=28843	today=30764
+m30 B:4842 0	1	last line wrong	written=28673	sparse=28956	today=30595
+m30 B:5253 3	1	whole	written=15505,15065,15318	sparse=15402,15606,15275	today=17799,17472,17684
+m30 B:5253 3	1	parse	written=263,219,235	sparse=251,264,196	today=250,219,195
+m30 B:5253 3	1	line 0 wrong	written=31204	sparse=31819	today=33878
+m30 B:5253 3	1	last line wrong	written=31340	sparse=31264	today=33895
+m30 B:6260 3	1	whole	written=16602,13955,13794	sparse=16919,14045,14317	today=16251,16244,16071
+m30 B:6260 3	1	parse	written=235,196,199	sparse=232,200,196	today=202,183,181
+m30 B:6260 3	1	line 0 wrong	written=29214	sparse=29093	today=31134
+m30 B:6260 3	1	last line wrong	written=28732	sparse=29125	today=37089
+m30 B:7307 3	1	whole	written=15981,15954,15805	sparse=16168,16049,15982	today=18714,18586,18429
+m30 B:7307 3	1	parse	written=248,230,273	sparse=247,214,222	today=280,274,267
+m30 B:7307 3	1	line 0 wrong	written=32809	sparse=33707	today=35743
+m30 B:7307 3	1	last line wrong	written=33235	sparse=33210	today=35693
+m30 B:8193 3	1	whole	written=15831,15405,15284	sparse=16001,15665,15482	today=17941,17551,17375
+m30 B:8193 3	1	parse	written=247,330,182	sparse=212,208,230	today=200,195,189
+m30 B:8193 3	1	line 0 wrong	written=38386	sparse=38222	today=40866
+m30 B:8193 3	1	last line wrong	written=36972	sparse=36937	today=40181
+m30 B:8637 0	1	whole	written=19417,19600,19047	sparse=19455,19552,19145	today=21988,21710,22060
+m30 B:8637 0	1	parse	written=247,252,284	sparse=239,270,232	today=272,238,245
+m30 B:8637 0	1	line 0 wrong	written=41772	sparse=39895	today=43962
+m30 B:8637 0	1	last line wrong	written=40341	sparse=44646	today=44580
+m30 B:9654 0	1	whole	written=19221,18753,18547	sparse=18870,18984,18848	today=21583,21696,21332
+m30 B:9654 0	1	parse	written=295,236,232	sparse=283,223,279	today=232,278,227
+m30 B:9654 0	1	line 0 wrong	written=38342	sparse=38788	today=40756
+m30 B:9654 0	1	last line wrong	written=38345	sparse=38817	today=41437
+m30 B:10192 3	1	whole	written=18697,19497,20104	sparse=18749,19534,19503	today=22403,22543,23259
+m30 B:10192 3	1	parse	written=300,263,253	sparse=287,303,315	today=326,249,278
+m30 B:10192 3	1	line 0 wrong	written=41291	sparse=40381	today=43202
+m30 B:10192 3	1	last line wrong	written=40238	sparse=40699	today=44548
+m30 B:11997 3	1	whole	written=21079,21290,21359	sparse=21267,21729,21632	today=25035,24167,24353
+m30 B:11997 3	1	parse	written=259,265,240	sparse=236,307,250	today=285,244,293
+m30 B:11997 3	1	line 0 wrong	written=44712	sparse=44410	today=47346
+m30 B:11997 3	1	last line wrong	written=44527	sparse=44856	today=47974
+m30 B:12963 3	1	whole	written=15974,18711,15988	sparse=15985,16299,17018	today=18747,18686,19279
+m30 B:12963 3	1	parse	written=262,252,256	sparse=257,248,247	today=290,309,254
+m30 B:12963 3	1	line 0 wrong	written=33439	sparse=33694	today=35664
+m30 B:12963 3	1	last line wrong	written=33092	sparse=33422	today=36581
+m30 B:13499 3	1	whole	written=18720,19483,19166	sparse=18610,21977,18436	today=21391,21104,21295
+m30 B:13499 3	1	parse	written=287,253,280	sparse=287,252,249	today=250,250,295
+m30 B:13499 3	1	line 0 wrong	written=39238	sparse=39017	today=41723
+m30 B:13499 3	1	last line wrong	written=37139	sparse=37553	today=42053
+m30 B:14844 3	1	whole	written=14424,13753,13531	sparse=14159,13880,13630	today=16505,16076,15742
+m30 B:14844 3	1	parse	written=224,207,201	sparse=244,240,187	today=244,215,184
+m30 B:14844 3	1	line 0 wrong	written=28124	sparse=28152	today=30243
+m30 B:14844 3	1	last line wrong	written=27876	sparse=28454	today=30744
+m30 B:15930 0	1	whole	written=17674,18662,22549	sparse=18500,19446,18693	today=20744,20928,22451
+m30 B:15930 0	1	parse	written=293,301,291	sparse=258,272,258	today=241,301,300
+m30 B:15930 0	1	line 0 wrong	written=36700	sparse=36622	today=39447
+m30 B:15930 0	1	last line wrong	written=35618	sparse=36187	today=39306
+m30 B:16261 0	1	whole	written=19457,19585,19407	sparse=19713,20260,19972	today=22582,23045,22763
+m30 B:16261 0	1	parse	written=301,269,243	sparse=293,257,259	today=278,311,260
+m30 B:16261 0	1	line 0 wrong	written=40224	sparse=40202	today=43049
+m30 B:16261 0	1	last line wrong	written=39837	sparse=40664	today=43668
+m30 B:16837 0	1	whole	written=22464,21863,22140	sparse=22030,21571,21670	today=24262,25037,25403
+m30 B:16837 0	1	parse	written=301,257,305	sparse=268,300,299	today=238,264,254
+m30 B:16837 0	1	line 0 wrong	written=44440	sparse=48574	today=47752
+m30 B:16837 0	1	last line wrong	written=43291	sparse=44365	today=45087
+m30 B:17342 3	1	whole	written=15524,15296,15372	sparse=15409,15282,15357	today=17825,17799,17621
+m30 B:17342 3	1	parse	written=343,224,226	sparse=225,256,252	today=250,229,249
+m30 B:17342 3	1	line 0 wrong	written=32222	sparse=31980	today=34512
+m30 B:17342 3	1	last line wrong	written=32125	sparse=31930	today=34606
+m30 B:17797 3	1	whole	written=17607,17701,17779	sparse=17779,17780,17811	today=20534,20692,20748
+m30 B:17797 3	1	parse	written=275,246,249	sparse=246,236,249	today=215,247,243
+m30 B:17797 3	1	line 0 wrong	written=37146	sparse=37197	today=46790
+m30 B:17797 3	1	last line wrong	written=37525	sparse=36753	today=39800
+m30 B:18608 0	1	whole	written=17441,18052,17660	sparse=17414,17577,17527	today=20242,20677,20591
+m30 B:18608 0	1	parse	written=301,265,400	sparse=252,252,310	today=257,251,240
+m30 B:18608 0	1	line 0 wrong	written=35602	sparse=35443	today=38285
+m30 B:18608 0	1	last line wrong	written=35929	sparse=35780	today=38841
+m30 B:19381 3	1	whole	written=20625,19940,19931	sparse=20715,20232,20187	today=23437,23289,22788
+m30 B:19381 3	1	parse	written=319,304,254	sparse=261,262,256	today=294,370,265
+m30 B:19381 3	1	line 0 wrong	written=42206	sparse=41441	today=44193
+m30 B:19381 3	1	last line wrong	written=42598	sparse=42595	today=45676
+m30 B:19908 3	1	whole	written=13679,13508,13574	sparse=13613,13657,13494	today=15908,15530,15810
+m30 B:19908 3	1	parse	written=203,214,233	sparse=203,195,194	today=207,196,223
+m30 B:19908 3	1	line 0 wrong	written=28189	sparse=28330	today=30656
+m30 B:19908 3	1	last line wrong	written=28109	sparse=28127	today=30383
+m30 C:327 0	1	whole	written=16367,17162,16797	sparse=16659,16446,17396	today=19087,18983,20576
+m30 C:327 0	1	parse	written=283,237,295	sparse=234,266,275	today=281,265,229
+m30 C:327 0	1	line 0 wrong	written=35009	sparse=35268	today=37832
+m30 C:327 0	1	last line wrong	written=34724	sparse=34816	today=37726
+m30 C:1204 3	1	whole	written=21466,21724,21197	sparse=21721,20659,20807	today=23731,24064,23838
+m30 C:1204 3	1	parse	written=323,313,293	sparse=266,248,262	today=256,269,321
+m30 C:1204 3	1	line 0 wrong	written=44964	sparse=45164	today=42000
+m30 C:1204 3	1	last line wrong	written=44014	sparse=45449	today=48033
+m30 C:1436 3	1	whole	written=20891,20205,19936	sparse=20159,19991,20289	today=23192,23058,23283
+m30 C:1436 3	1	parse	written=284,305,250	sparse=266,302,264	today=248,300,235
+m30 C:1436 3	1	line 0 wrong	written=41286	sparse=41400	today=44817
+m30 C:1436 3	1	last line wrong	written=33164	sparse=33059	today=36082
+m30 C:1830 0	1	whole	written=17246,16607,16629	sparse=17144,16695,16707	today=19493,19583,19610
+m30 C:1830 0	1	parse	written=281,251,232	sparse=257,238,272	today=239,271,273
+m30 C:1830 0	1	line 0 wrong	written=43521	sparse=44431	today=47980
+m30 C:1830 0	1	last line wrong	written=45347	sparse=44328	today=48034
+m30 C:2371 3	1	whole	written=21427,23207,20389	sparse=21075,20792,20842	today=25138,24992,25095
+m30 C:2371 3	1	parse	written=373,279,295	sparse=320,292,337	today=316,376,292
+m30 C:2371 3	1	line 0 wrong	written=41927	sparse=42213	today=45764
+m30 C:2371 3	1	last line wrong	written=43584	sparse=42155	today=47947
+m30 C:2676 0	1	whole	written=20386,21037,17181	sparse=20784,21763,16889	today=24058,24262,22172
+m30 C:2676 0	1	parse	written=293,282,252	sparse=309,290,259	today=297,291,284
+m30 C:2676 0	1	line 0 wrong	written=35376	sparse=34993	today=37305
+m30 C:2676 0	1	last line wrong	written=35392	sparse=35076	today=37449
+m30 C:2720 3	1	whole	written=18181,17677,17777	sparse=18418,18090,15039	today=21530,21143,20904
+m30 C:2720 3	1	parse	written=286,310,278	sparse=268,259,276	today=271,269,265
+m30 C:2720 3	1	line 0 wrong	written=29162	sparse=30094	today=33306
+m30 C:2720 3	1	last line wrong	written=37802	sparse=37998	today=41751
+m30 C:3599 0	1	whole	written=22923,22402,22953	sparse=23229,22926,22968	today=26528,26086,25903
+m30 C:3599 0	1	parse	written=311,324,320	sparse=272,292,304	today=295,288,322
+m30 C:3599 0	1	line 0 wrong	written=47768	sparse=49793	today=51869
+m30 C:3599 0	1	last line wrong	written=47650	sparse=47187	today=50771
+m30 C:4119 0	1	whole	written=20685,19263,19328	sparse=19853,19650,19572	today=23001,22698,23055
+m30 C:4119 0	1	parse	written=277,284,274	sparse=278,271,277	today=286,273,322
+m30 C:4119 0	1	line 0 wrong	written=41345	sparse=41831	today=44255
+m30 C:4119 0	1	last line wrong	written=41390	sparse=41105	today=45523
+m30 C:4410 3	1	whole	written=21056,20097,20082	sparse=21025,20396,20077	today=24244,23473,23592
+m30 C:4410 3	1	parse	written=273,313,269	sparse=284,295,288	today=296,274,278
+m30 C:4410 3	1	line 0 wrong	written=43484	sparse=44665	today=48179
+m30 C:4410 3	1	last line wrong	written=42058	sparse=42415	today=46313
+m30 C:4855 0	1	whole	written=14878,15103,14407	sparse=16441,15063,14910	today=17324,16996,16945
+m30 C:4855 0	1	parse	written=245,246,224	sparse=248,256,254	today=254,211,225
+m30 C:4855 0	1	line 0 wrong	written=31247	sparse=31594	today=36931
+m30 C:4855 0	1	last line wrong	written=38842	sparse=39431	today=42021
+m30 C:5004 0	1	whole	written=17484,17357,17251	sparse=18170,17431,17527	today=20672,20392,20252
+m30 C:5004 0	1	parse	written=314,301,315	sparse=284,306,265	today=307,278,275
+m30 C:5004 0	1	line 0 wrong	written=35390	sparse=37324	today=39945
+m30 C:5004 0	1	last line wrong	written=35303	sparse=35022	today=37984
+m30 C:5232 3	1	whole	written=15552,15747,15891	sparse=15975,15861,15503	today=19419,18098,18403
+m30 C:5232 3	1	parse	written=256,225,221	sparse=223,223,263	today=232,232,220
+m30 C:5232 3	1	line 0 wrong	written=31756	sparse=31721	today=33789
+m30 C:5232 3	1	last line wrong	written=31627	sparse=31596	today=33891
+m30 C:5590 0	1	whole	written=19782,20207,19109	sparse=20438,20059,18733	today=24398,26806,23131
+m30 C:5590 0	1	parse	written=291,295,347	sparse=330,296,288	today=332,352,305
+m30 C:5590 0	1	line 0 wrong	written=37014	sparse=37328	today=41762
+m30 C:5590 0	1	last line wrong	written=39592	sparse=39687	today=43398
+m30 C:5856 0	1	whole	written=22200,23473,17845	sparse=22957,22763,17897	today=26467,25840,25927
+m30 C:5856 0	1	parse	written=302,358,256	sparse=304,287,224	today=337,326,328
+m30 C:5856 0	1	line 0 wrong	written=36664	sparse=37311	today=40110
+m30 C:5856 0	1	last line wrong	written=37073	sparse=36625	today=39105
+m30 C:6205 0	1	whole	written=14564,14332,14520	sparse=14501,14735,14616	today=16682,16478,16530
+m30 C:6205 0	1	parse	written=245,228,211	sparse=228,200,233	today=187,201,229
+m30 C:6205 0	1	line 0 wrong	written=29781	sparse=30066	today=32275
+m30 C:6205 0	1	last line wrong	written=31799	sparse=31333	today=32980
+m30 C:6775 0	1	whole	written=18052,18119,18172	sparse=18014,18008,18337	today=20496,20707,20627
+m30 C:6775 0	1	parse	written=250,246,237	sparse=228,232,233	today=257,231,251
+m30 C:6775 0	1	line 0 wrong	written=38638	sparse=39069	today=40867
+m30 C:6775 0	1	last line wrong	written=37161	sparse=38072	today=40041
+m30 C:7543 0	1	whole	written=24311,23854,23084	sparse=23321,23356,23321	today=27776,26830,26688
+m30 C:7543 0	1	parse	written=329,307,372	sparse=310,344,306	today=325,342,289
+m30 C:7543 0	1	line 0 wrong	written=49267	sparse=49418	today=52719
+m30 C:7543 0	1	last line wrong	written=38944	sparse=38467	today=41774
+m30 C:7847 3	1	whole	written=12978,12964,13063	sparse=13051,13121,13053	today=15491,15414,17066
+m30 C:7847 3	1	parse	written=256,241,220	sparse=211,263,258	today=247,208,209
+m30 C:7847 3	1	line 0 wrong	written=41975	sparse=43382	today=46756
+m30 C:7847 3	1	last line wrong	written=39590	sparse=41804	today=60116
+m30 C:8457 0	1	whole	written=20825,21210,21450	sparse=21074,21879,20673	today=23388,23708,24277
+m30 C:8457 0	1	parse	written=335,291,259	sparse=343,335,324	today=277,284,275
+m30 C:8457 0	1	line 0 wrong	written=43320	sparse=45265	today=46359
+m30 C:8457 0	1	last line wrong	written=43217	sparse=43578	today=46826
+m30 C:9214 3	1	whole	written=17461,17878,17416	sparse=17763,18016,17538	today=20509,20745,20192
+m30 C:9214 3	1	parse	written=256,260,294	sparse=252,246,277	today=247,241,293
+m30 C:9214 3	1	line 0 wrong	written=30239	sparse=28858	today=31016
+m30 C:9214 3	1	last line wrong	written=29992	sparse=29232	today=31115
+m30 C:9527 0	1	whole	written=20338,20848,20186	sparse=20308,20540,20505	today=23448,24226,23598
+m30 C:9527 0	1	parse	written=313,272,283	sparse=266,254,294	today=264,287,315
+m30 C:9527 0	1	line 0 wrong	written=42767	sparse=42566	today=45982
+m30 C:9527 0	1	last line wrong	written=42190	sparse=42482	today=45428
+m30 C:9724 3	1	whole	written=19606,19095,18938	sparse=19242,19494,19100	today=22426,22048,21908
+m30 C:9724 3	1	parse	written=289,311,260	sparse=317,270,264	today=306,267,275
+m30 C:9724 3	1	line 0 wrong	written=39683	sparse=40197	today=42376
+m30 C:9724 3	1	last line wrong	written=39206	sparse=39623	today=42331
+m30 C:9910 0	1	whole	written=20769,16764,16671	sparse=20273,16444,17863	today=19245,19687,19233
+m30 C:9910 0	1	parse	written=316,279,250	sparse=323,229,404	today=235,245,230
+m30 C:9910 0	1	line 0 wrong	written=34218	sparse=39332	today=36866
+m30 C:9910 0	1	last line wrong	written=34190	sparse=34305	today=37147
+m30 A:1507 any	1	whole	written=17933,17918,17404	sparse=17956,17576,17719	today=20884,20746,20559
+m30 A:1507 any	1	parse	written=280,284,267	sparse=277,284,286	today=268,270,269
+m30 A:1507 any	1	line 0 wrong	written=36755	sparse=36821	today=39572
+m30 A:1507 any	1	last line wrong	written=36453	sparse=36591	today=39792
+m30 A:2855 any	1	whole	written=20513,19788,19949	sparse=20267,20502,19644	today=25960,23755,23682
+m30 A:2855 any	1	parse	written=303,280,336	sparse=291,294,297	today=406,289,325
+m30 A:2855 any	1	line 0 wrong	written=40637	sparse=40729	today=44316
+m30 A:2855 any	1	last line wrong	written=41029	sparse=41237	today=44669
+m30 A:6516 any	1	whole	written=19270,18841,18814	sparse=18557,18657,18819	today=22224,22985,21932
+m30 A:6516 any	1	parse	written=268,293,313	sparse=264,276,304	today=258,264,257
+m30 A:6516 any	1	line 0 wrong	written=38989	sparse=38963	today=41890
+m30 A:6516 any	1	last line wrong	written=38135	sparse=38421	today=41502
+m30 A:9208 any	1	whole	written=18748,14727,14945	sparse=19154,18674,14742	today=21483,19714,16974
+m30 A:9208 any	1	parse	written=289,228,222	sparse=274,269,227	today=271,265,225
+m30 A:9208 any	1	line 0 wrong	written=30325	sparse=30398	today=32849
+m30 A:9208 any	1	last line wrong	written=29749	sparse=29806	today=32581
+m30 A:11761 any	1	whole	written=20926,21234,21327	sparse=21429,21404,21117	today=24715,24788,24672
+m30 A:11761 any	1	parse	written=297,333,336	sparse=289,322,284	today=286,286,287
+m30 A:11761 any	1	line 0 wrong	written=45516	sparse=45307	today=51113
+m30 A:11761 any	1	last line wrong	written=44853	sparse=44673	today=48303
+m30 A:12813 any	1	whole	written=23485,23059,23048	sparse=23909,23485,23511	today=27154,26804,26911
+m30 A:12813 any	1	parse	written=306,296,293	sparse=345,301,315	today=307,275,274
+m30 A:12813 any	1	line 0 wrong	written=49489	sparse=49337	today=53666
+m30 A:12813 any	1	last line wrong	written=50228	sparse=49845	today=53282
+m30 A:14369 any	1	whole	written=15939,15902,16025	sparse=15985,16074,16035	today=18777,18556,18486
+m30 A:14369 any	1	parse	written=248,234,276	sparse=302,232,229	today=237,264,209
+m30 A:14369 any	1	line 0 wrong	written=34368	sparse=33934	today=37122
+m30 A:14369 any	1	last line wrong	written=33868	sparse=34103	today=36798
+m30 A:16541 any	1	whole	written=17373,17329,17012	sparse=17612,17251,17167	today=19900,19866,19804
+m30 A:16541 any	1	parse	written=303,281,241	sparse=290,251,282	today=290,247,238
+m30 A:16541 any	1	line 0 wrong	written=35260	sparse=35271	today=37660
+m30 A:16541 any	1	last line wrong	written=35705	sparse=36134	today=38824
+m30 A:18316 any	1	whole	written=19703,19607,19409	sparse=19868,19998,20068	today=23202,23396,22936
+m30 A:18316 any	1	parse	written=268,273,276	sparse=280,307,315	today=273,270,315
+m30 A:18316 any	1	line 0 wrong	written=41557	sparse=41364	today=44660
+m30 A:18316 any	1	last line wrong	written=41307	sparse=41350	today=44341
+m30 B:1041 any	1	whole	written=17371,16993,17004	sparse=17316,17213,17073	today=19936,19889,20135
+m30 B:1041 any	1	parse	written=237,245,261	sparse=285,276,261	today=239,279,253
+m30 B:1041 any	1	line 0 wrong	written=35287	sparse=35297	today=38738
+m30 B:1041 any	1	last line wrong	written=35530	sparse=35541	today=38185
+m30 B:4607 any	1	whole	written=19111,18451,18180	sparse=18992,18599,18431	today=22123,21238,21427
+m30 B:4607 any	1	parse	written=320,303,275	sparse=278,256,262	today=301,269,256
+m30 B:4607 any	1	line 0 wrong	written=37479	sparse=39346	today=42288
+m30 B:4607 any	1	last line wrong	written=38531	sparse=38492	today=41617
+m30 B:8466 any	1	whole	written=16372,16660,16291	sparse=16438,16728,16332	today=19211,19214,18892
+m30 B:8466 any	1	parse	written=254,263,247	sparse=255,261,231	today=219,279,223
+m30 B:8466 any	1	line 0 wrong	written=33017	sparse=32421	today=35580
+m30 B:8466 any	1	last line wrong	written=39723	sparse=40783	today=43148
+m30 B:14661 any	1	whole	written=16535,16261,16916	sparse=17164,16034,16209	today=18606,18538,18530
+m30 B:14661 any	1	parse	written=246,255,219	sparse=241,217,235	today=249,246,201
+m30 B:14661 any	1	line 0 wrong	written=44247	sparse=43686	today=49646
+m30 B:14661 any	1	last line wrong	written=43751	sparse=44258	today=47612
+m30 B:18373 any	1	whole	written=15582,15225,15252	sparse=15824,15744,15232	today=18290,17896,18134
+m30 B:18373 any	1	parse	written=256,295,319	sparse=283,251,283	today=277,271,312
+m30 B:18373 any	1	line 0 wrong	written=31622	sparse=32044	today=31211
+m30 B:18373 any	1	last line wrong	written=32188	sparse=34959	today=34303
+m30 C:964 any	1	whole	written=14519,14459,14670	sparse=14697,14635,14499	today=16786,16802,16983
+m30 C:964 any	1	parse	written=256,264,228	sparse=255,219,242	today=216,225,249
+m30 C:964 any	1	line 0 wrong	written=30025	sparse=30106	today=32139
+m30 C:964 any	1	last line wrong	written=29711	sparse=30321	today=32463
+m30 C:2915 any	1	whole	written=21275,21219,20685	sparse=21096,21007,20854	today=24182,24341,25447
+m30 C:2915 any	1	parse	written=326,303,281	sparse=270,272,276	today=244,266,263
+m30 C:2915 any	1	line 0 wrong	written=43374	sparse=44283	today=37875
+m30 C:2915 any	1	last line wrong	written=34726	sparse=34640	today=37414
+m30 C:3507 any	1	whole	written=16744,16668,16674	sparse=16696,16866,16740	today=19522,19522,19503
+m30 C:3507 any	1	parse	written=286,254,275	sparse=268,247,238	today=269,271,229
+m30 C:3507 any	1	line 0 wrong	written=35381	sparse=35169	today=38264
+m30 C:3507 any	1	last line wrong	written=44460	sparse=44789	today=48219
+m30 C:4968 any	1	whole	written=18270,18229,18292	sparse=18284,18109,18310	today=21354,20894,21122
+m30 C:4968 any	1	parse	written=282,333,267	sparse=271,269,323	today=283,304,255
+m30 C:4968 any	1	line 0 wrong	written=37008	sparse=37449	today=39955
+m30 C:4968 any	1	last line wrong	written=36959	sparse=37717	today=41291
+m30 C:5838 any	1	whole	written=17277,17000,16798	sparse=16930,17104,16927	today=19802,19938,19822
+m30 C:5838 any	1	parse	written=319,267,264	sparse=266,261,256	today=267,303,259
+m30 C:5838 any	1	line 0 wrong	written=35023	sparse=34171	today=38141
+m30 C:5838 any	1	last line wrong	written=35169	sparse=35338	today=37929
+m30 C:7462 any	1	whole	written=23886,19597,19101	sparse=23703,20697,19105	today=27956,23259,22194
+m30 C:7462 any	1	parse	written=351,366,274	sparse=291,298,248	today=293,302,243
+m30 C:7462 any	1	line 0 wrong	written=39401	sparse=39298	today=42503
+m30 C:7462 any	1	last line wrong	written=39680	sparse=39597	today=42887
+m30 C:8551 any	1	whole	written=18020,18439,17960	sparse=18413,18402,18319	today=21501,21257,21545
+m30 C:8551 any	1	parse	written=285,256,281	sparse=282,287,240	today=257,281,242
+m30 C:8551 any	1	line 0 wrong	written=37746	sparse=38242	today=39340
+m30 C:8551 any	1	last line wrong	written=46103	sparse=46092	today=48947
+m30 E:352 any	1	whole	written=27149,27361,22859	sparse=27000,27350,22540	today=30710,31216,26061
+m30 E:352 any	1	parse	written=335,372,308	sparse=316,292,249	today=351,292,322
+m30 E:352 any	1	line 0 wrong	written=53471	sparse=58248	today=62604
+m30 E:352 any	1	last line wrong	written=56566	sparse=55604	today=58219
+m30 E:611 any	1	whole	written=23408,23334,23082	sparse=23756,23158,23167	today=27252,27268,27031
+m30 E:611 any	1	parse	written=322,302,278	sparse=298,339,353	today=332,272,294
+m30 E:611 any	1	line 0 wrong	written=52541	sparse=45008	today=46940
+m30 E:611 any	1	last line wrong	written=43378	sparse=42917	today=46527
+m30 E:775 any	1	whole	written=26851,27722,27318	sparse=27145,27682,27352	today=31294,31421,31710
+m30 E:775 any	1	parse	written=310,365,340	sparse=300,376,303	today=310,303,311
+m30 E:775 any	1	line 0 wrong	written=59361	sparse=59200	today=62071
+m30 E:775 any	1	last line wrong	written=57440	sparse=56857	today=60593
+m30 E:991 any	1	whole	written=23194,23719,24606	sparse=23130,23810,23409	today=27073,26916,27290
+m30 E:991 any	1	parse	written=294,349,397	sparse=295,288,292	today=275,314,287
+m30 E:991 any	1	line 0 wrong	written=41429	sparse=40010	today=43050
+m30 E:991 any	1	last line wrong	written=39849	sparse=46753	today=53524
+m30 E:1226 any	1	whole	written=26753,27773,28029	sparse=27345,27420,28401	today=30922,31362,31708
+m30 E:1226 any	1	parse	written=345,327,362	sparse=398,332,288	today=331,365,358
+m30 E:1226 any	1	line 0 wrong	written=58940	sparse=58387	today=63110
+m30 E:1226 any	1	last line wrong	written=59224	sparse=59053	today=63341
+m30 E:1436 any	1	whole	written=27512,27984,27599	sparse=27737,27678,27597	today=31782,31922,32164
+m30 E:1436 any	1	parse	written=303,292,297	sparse=326,306,296	today=316,350,308
+m30 E:1436 any	1	line 0 wrong	written=58871	sparse=58746	today=63217
+m30 E:1436 any	1	last line wrong	written=47857	sparse=47552	today=51611
+m30 E:1592 any	1	whole	written=18982,18701,18986	sparse=19255,19070,19041	today=22313,21880,21751
+m30 E:1592 any	1	parse	written=253,284,245	sparse=281,240,283	today=272,225,238
+m30 E:1592 any	1	line 0 wrong	written=40174	sparse=39933	today=43137
+m30 E:1592 any	1	last line wrong	written=39734	sparse=39859	today=42977
+m30 E:1815 any	1	whole	written=25882,25862,25673	sparse=26092,26182,25935	today=30025,30036,29707
+m30 E:1815 any	1	parse	written=326,327,329	sparse=319,313,342	today=352,335,346
+m30 E:1815 any	1	line 0 wrong	written=53245	sparse=45358	today=46718
+m30 E:1815 any	1	last line wrong	written=55848	sparse=56280	today=59814
+m30 E:2073 any	5	whole	written=28469,29279,29216	sparse=30317,29373,28863	today=40316,39292,38628
+m30 E:2073 any	5	parse	written=584,628,545	sparse=535,593,520	today=569,528,521
+m30 E:2073 any	5	line 0 wrong	written=57259	sparse=57141	today=68706
+m30 E:2073 any	5	last line wrong	written=80071	sparse=80204	today=92501
+m30 E:2268 any	1	whole	written=22727,22932,23336	sparse=23022,23799,23500	today=26838,26354,26463
+m30 E:2268 any	1	parse	written=344,311,337	sparse=345,288,286	today=327,297,295
+m30 E:2268 any	1	line 0 wrong	written=53167	sparse=47409	today=50840
+m30 E:2268 any	1	last line wrong	written=46747	sparse=47557	today=50045
+m30 E:2411 any	1	whole	written=22577,23191,23299	sparse=22696,23250,22586	today=26355,26950,26225
+m30 E:2411 any	1	parse	written=306,345,315	sparse=283,288,294	today=353,287,296
+m30 E:2411 any	1	line 0 wrong	written=47996	sparse=48021	today=51248
+m30 E:2411 any	1	last line wrong	written=47421	sparse=48128	today=50702
+m30 E:2562 any	1	whole	written=20112,34552,21752	sparse=19998,19766,31598	today=22937,52467,23626
+m30 E:2562 any	1	parse	written=273,271,289	sparse=288,304,284	today=280,269,263
+m30 E:2562 any	1	line 0 wrong	written=49853	sparse=40840	today=65651
+m30 E:2562 any	1	last line wrong	written=57869	sparse=42931	today=50330
+m30 E:2752 any	1	whole	written=24627,25774,27702	sparse=24711,24852,24768	today=28610,28622,30743
+m30 E:2752 any	1	parse	written=302,327,360	sparse=305,285,321	today=341,352,317
+m30 E:2752 any	1	line 0 wrong	written=53193	sparse=53902	today=57465
+m30 E:2752 any	1	last line wrong	written=53074	sparse=53061	today=56839
+m30 E:2915 any	1	whole	written=15823,15796,15687	sparse=15982,15788,15961	today=18692,18714,18464
+m30 E:2915 any	1	parse	written=235,258,267	sparse=231,265,228	today=262,260,225
+m30 E:2915 any	1	line 0 wrong	written=43246	sparse=43840	today=48963
+m30 E:2915 any	1	last line wrong	written=43638	sparse=44341	today=47311
+m30 E:3230 any	3	whole	written=24565,25111,25002	sparse=24402,26869,24845	today=31618,31817,31807
+m30 E:3230 any	3	parse	written=426,489,459	sparse=476,421,518	today=420,425,423
+m30 E:3230 any	3	line 0 wrong	written=30065	sparse=30142	today=36330
+m30 E:3230 any	3	last line wrong	written=38501	sparse=38700	today=44148
+m30 E:3353 any	1	whole	written=25443,25951,25606	sparse=25729,25569,25764	today=29126,29802,29518
+m30 E:3353 any	1	parse	written=352,350,308	sparse=307,322,316	today=302,306,326
+m30 E:3353 any	1	line 0 wrong	written=55766	sparse=57736	today=48679
+m30 E:3353 any	1	last line wrong	written=44270	sparse=43272	today=46846
+m30 E:3537 any	1	whole	written=22129,22108,21890	sparse=22825,21692,22097	today=25119,25474,25317
+m30 E:3537 any	1	parse	written=312,284,281	sparse=389,361,317	today=281,341,365
+m30 E:3537 any	1	line 0 wrong	written=45614	sparse=43304	today=48208
+m30 E:3537 any	1	last line wrong	written=36580	sparse=34282	today=37535
+m30 E:3803 any	1	whole	written=20502,20301,20157	sparse=20875,20493,22745	today=23722,23445,24547
+m30 E:3803 any	1	parse	written=286,297,264	sparse=270,296,315	today=283,267,303
+m30 E:3803 any	1	line 0 wrong	written=42259	sparse=42335	today=44829
+m30 E:3803 any	1	last line wrong	written=42204	sparse=44559	today=46111
+m30 E:3960 any	1	whole	written=23545,18630,18384	sparse=19333,18750,18649	today=21929,21862,21702
+m30 E:3960 any	1	parse	written=366,297,261	sparse=269,253,255	today=311,285,282
+m30 E:3960 any	1	line 0 wrong	written=39855	sparse=41235	today=42834
+m30 E:3960 any	1	last line wrong	written=39811	sparse=39880	today=45481
+m30 E:4411 any	1	whole	written=25136,25084,24165	sparse=24811,24526,24416	today=28315,28504,28748
+m30 E:4411 any	1	parse	written=341,338,299	sparse=342,319,342	today=289,329,422
+m30 E:4411 any	1	line 0 wrong	written=51929	sparse=53004	today=56309
+m30 E:4411 any	1	last line wrong	written=52462	sparse=52302	today=57556
+m30 E:4730 any	1	whole	written=21685,21404,21867	sparse=21545,22191,21637	today=24792,25055,26514
+m30 E:4730 any	1	parse	written=303,282,304	sparse=250,268,250	today=256,282,263
+m30 E:4730 any	1	line 0 wrong	written=46832	sparse=46780	today=50230
+m30 E:4730 any	1	last line wrong	written=46692	sparse=55602	today=64533
+m30 E:4977 any	1	whole	written=20172,20046,20722	sparse=21315,19925,20095	today=23418,23730,23829
+m30 E:4977 any	1	parse	written=339,288,346	sparse=273,290,300	today=288,326,331
+m30 E:4977 any	1	line 0 wrong	written=41394	sparse=41084	today=45645
+m30 E:4977 any	1	last line wrong	written=42755	sparse=40710	today=44676
+m30 E:5112 any	1	whole	written=20590,20537,21006	sparse=21538,20367,19662	today=24048,24653,23842
+m30 E:5112 any	1	parse	written=306,291,303	sparse=302,265,292	today=303,312,254
+m30 E:5112 any	1	line 0 wrong	written=44127	sparse=43249	today=48644
+m30 E:5112 any	1	last line wrong	written=42876	sparse=43117	today=45145
+m30 E:5241 any	1	whole	written=16883,15923,16346	sparse=16474,16348,16039	today=19261,19881,19223
+m30 E:5241 any	1	parse	written=282,283,268	sparse=278,259,308	today=334,311,276
+m30 E:5241 any	1	line 0 wrong	written=34101	sparse=33091	today=37751
+m30 E:5241 any	1	last line wrong	written=33084	sparse=33981	today=37234
+m30 E:5463 any	1	whole	written=26693,27833,26915	sparse=33354,27089,26487	today=32280,31316,30600
+m30 E:5463 any	1	parse	written=303,305,314	sparse=372,301,296	today=310,338,299
+m30 E:5463 any	1	line 0 wrong	written=56172	sparse=57174	today=60266
+m30 E:5463 any	1	last line wrong	written=56514	sparse=46435	today=47634
+m30 E:5695 any	5	whole	written=37841,37220,38857	sparse=37185,37454,37897	today=53066,52707,50910
+m30 E:5695 any	5	parse	written=650,659,616	sparse=679,721,757	today=638,660,584
+m30 E:5695 any	5	line 0 wrong	written=50942	sparse=50583	today=63577
+m30 E:5695 any	5	last line wrong	written=73693	sparse=74263	today=87828
+m30 E:5927 any	1	whole	written=29501,29227,28878	sparse=30288,31354,29018	today=33592,33722,34123
+m30 E:5927 any	1	parse	written=318,328,357	sparse=357,352,304	today=315,387,354
+m30 E:5927 any	1	line 0 wrong	written=62519	sparse=62176	today=66157
+m30 E:5927 any	1	last line wrong	written=62211	sparse=62225	today=67213
+m30 E:6072 any	1	whole	written=21023,21219,21075	sparse=21268,21145,21053	today=24649,24724,24301
+m30 E:6072 any	1	parse	written=285,307,299	sparse=332,280,324	today=322,291,298
+m30 E:6072 any	1	line 0 wrong	written=44778	sparse=45183	today=48119
+m30 E:6072 any	1	last line wrong	written=45168	sparse=44280	today=47687
+m30 E:6187 any	1	whole	written=21786,22488,21555	sparse=22555,21929,21930	today=25654,25318,25719
+m30 E:6187 any	1	parse	written=297,307,327	sparse=296,314,341	today=289,293,300
+m30 E:6187 any	1	line 0 wrong	written=37838	sparse=36755	today=39708
+m30 E:6187 any	1	last line wrong	written=36801	sparse=36342	today=39046
+m30 E:6445 any	1	whole	written=25136,25638,25626	sparse=25031,25830,25478	today=28700,30169,30426
+m30 E:6445 any	1	parse	written=340,300,369	sparse=294,345,343	today=295,295,286
+m30 E:6445 any	1	line 0 wrong	written=52335	sparse=60054	today=81530
+m30 E:6445 any	1	last line wrong	written=73130	sparse=68284	today=73257
+m30 E:6662 any	1	whole	written=24403,23390,23142	sparse=25590,23424,23838	today=30166,26617,26385
+m30 E:6662 any	1	parse	written=296,313,296	sparse=288,261,313	today=389,313,278
+m30 E:6662 any	1	line 0 wrong	written=47746	sparse=47794	today=51128
+m30 E:6662 any	1	last line wrong	written=47435	sparse=47898	today=51321
+m30 E:6848 any	1	whole	written=19696,20050,20040	sparse=20212,20501,19964	today=24097,22972,23283
+m30 E:6848 any	1	parse	written=296,276,258	sparse=266,259,251	today=294,266,282
+m30 E:6848 any	1	line 0 wrong	written=42284	sparse=42544	today=45530
+m30 E:6848 any	1	last line wrong	written=42488	sparse=43565	today=45711
+m30 E:7027 any	1	whole	written=22480,22861,22906	sparse=22316,22547,24269	today=25218,25320,25596
+m30 E:7027 any	1	parse	written=278,287,267	sparse=311,271,278	today=269,263,269
+m30 E:7027 any	1	line 0 wrong	written=35420	sparse=35001	today=37512
+m30 E:7027 any	1	last line wrong	written=35018	sparse=35227	today=37251
+m30 E:7282 any	1	whole	written=16354,21586,21274	sparse=21718,20977,21310	today=25355,25045,25350
+m30 E:7282 any	1	parse	written=274,322,274	sparse=228,329,327	today=327,270,269
+m30 E:7282 any	1	line 0 wrong	written=45577	sparse=45967	today=49776
+m30 E:7282 any	1	last line wrong	written=45179	sparse=45373	today=49085
+m30 E:7455 any	1	whole	written=24689,24666,24815	sparse=24550,25001,25071	today=28983,29148,28807
+m30 E:7455 any	1	parse	written=328,312,331	sparse=287,383,298	today=322,288,307
+m30 E:7455 any	1	line 0 wrong	written=55115	sparse=54482	today=60197
+m30 E:7455 any	1	last line wrong	written=55261	sparse=55216	today=57301
+m30 E:7568 any	1	whole	written=23477,22881,22821	sparse=23579,22973,23180	today=26786,26500,26626
+m30 E:7568 any	1	parse	written=331,300,298	sparse=343,272,317	today=335,292,306
+m30 E:7568 any	1	line 0 wrong	written=37751	sparse=37820	today=41704
+m30 E:7568 any	1	last line wrong	written=49596	sparse=48930	today=53132
+m30 E:7800 any	1	whole	written=21195,20870,21080	sparse=21208,21364,21193	today=24779,25658,25056
+m30 E:7800 any	1	parse	written=294,286,293	sparse=288,345,336	today=367,276,321
+m30 E:7800 any	1	line 0 wrong	written=44816	sparse=45086	today=43075
+m30 E:7800 any	1	last line wrong	written=37108	sparse=35852	today=42530
+m30 E:7934 any	1	whole	written=22308,22866,22773	sparse=22324,22322,22161	today=25413,26066,26197
+m30 E:7934 any	1	parse	written=298,290,291	sparse=283,299,300	today=299,319,308
+m30 E:7934 any	1	line 0 wrong	written=38861	sparse=38271	today=41206
+m30 E:7934 any	1	last line wrong	written=39056	sparse=39186	today=46771
+m30 E:8340 any	1	whole	written=21418,18824,18456	sparse=20638,19464,18586	today=22402,22324,22644
+m30 E:8340 any	1	parse	written=319,294,247	sparse=269,277,263	today=260,250,271
+m30 E:8340 any	1	line 0 wrong	written=39713	sparse=47574	today=51835
+m30 E:8340 any	1	last line wrong	written=49792	sparse=50093	today=55876
+m30 E:8532 any	1	whole	written=25115,24276,24500	sparse=26287,25613,24129	today=30029,27931,28576
+m30 E:8532 any	1	parse	written=300,312,311	sparse=301,293,293	today=303,293,352
+m30 E:8532 any	1	line 0 wrong	written=51697	sparse=53988	today=55352
+m30 E:8532 any	1	last line wrong	written=51049	sparse=51159	today=56832
+m30 E:8706 any	1	whole	written=21635,21219,21048	sparse=22502,21398,21195	today=25169,24805,24657
+m30 E:8706 any	1	parse	written=345,282,282	sparse=301,322,342	today=289,336,290
+m30 E:8706 any	1	line 0 wrong	written=45837	sparse=44809	today=49364
+m30 E:8706 any	1	last line wrong	written=45327	sparse=45354	today=49066
+m30 E:8912 any	1	whole	written=25273,24911,25143	sparse=25435,25776,25253	today=29460,29575,28895
+m30 E:8912 any	1	parse	written=316,315,302	sparse=301,333,330	today=320,290,341
+m30 E:8912 any	1	line 0 wrong	written=52077	sparse=53096	today=56476
+m30 E:8912 any	1	last line wrong	written=53776	sparse=52908	today=58763
+m30 E:9219 any	1	whole	written=24077,23771,24268	sparse=23878,24335,24465	today=28177,28087,27588
+m30 E:9219 any	1	parse	written=375,291,301	sparse=279,306,293	today=290,329,333
+m30 E:9219 any	1	line 0 wrong	written=53439	sparse=54250	today=54663
+m30 E:9219 any	1	last line wrong	written=51430	sparse=52822	today=55602
+m30 E:9428 any	1	whole	written=25131,24793,19588	sparse=25288,25159,19264	today=31146,29103,27415
+m30 E:9428 any	1	parse	written=344,295,309	sparse=301,390,252	today=306,308,336
+m30 E:9428 any	1	line 0 wrong	written=41570	sparse=42003	today=44884
+m30 E:9428 any	1	last line wrong	written=42544	sparse=42588	today=45927
+m30 E:9568 any	1	whole	written=19172,19215,19277	sparse=18867,19065,19912	today=22310,21860,21810
+m30 E:9568 any	1	parse	written=243,320,245	sparse=215,244,218	today=246,237,275
+m30 E:9568 any	1	line 0 wrong	written=42045	sparse=41920	today=44507
+m30 E:9568 any	1	last line wrong	written=44236	sparse=41713	today=45217
+m30 E:9736 any	1	whole	written=22838,23412,23321	sparse=22946,24257,22865	today=26054,25978,26145
+m30 E:9736 any	1	parse	written=289,277,324	sparse=276,262,265	today=314,269,254
+m30 E:9736 any	1	line 0 wrong	written=52802	sparse=50379	today=51457
+m30 E:9736 any	1	last line wrong	written=47478	sparse=48301	today=51488
+m30 E:9852 any	1	whole	written=26742,26665,26891	sparse=27757,26594,27447	today=31335,30861,30526
+m30 E:9852 any	1	parse	written=319,325,318	sparse=339,340,354	today=310,293,311
+m30 E:9852 any	1	line 0 wrong	written=46249	sparse=44979	today=48390
+m30 E:9852 any	1	last line wrong	written=44521	sparse=44087	today=47841

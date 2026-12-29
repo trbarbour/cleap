@@ -1,0 +1,77 @@
+request | truth | #logic_neg_find | #m178_find | right | ms: find, fast part, choice | beats (millions): find, choice
+ride(14, 3) | yes | yes | yes | yes | 72, 22, 22 | 0.4, 0.0
+ride(21, 3) | yes | yes | yes | yes | 69, 21, 21 | 0.4, 0.0
+ride(22, 3) | no | open | no | yes | 121, 36, 36 | 0.7, 0.0
+ride(12, 2) | no | open | no | yes | 124, 36, 36 | 0.7, 0.0
+ride(8, 2) | yes | yes | yes | yes | 93, 22, 22 | 0.5, 0.0
+ride(0, 0) | yes | yes | yes | yes | 87, 22, 22 | 0.5, 0.0
+rideLoose(14, 3) | yes | yes | yes | yes | 68, 21, 21 | 0.4, 0.0
+rideLoose(22, 3) | yes | yes | yes | yes | 88, 19, 19 | 0.5, 0.0
+rideLoose(12, 2) | yes | yes | yes | yes | 87, 19, 19 | 0.5, 0.0
+rideLoose(1000000000, 0) | yes | open | yes | yes | 357, 19, 19 | 3.6, 0.0
+tariff(5, 25) | yes | yes | yes | yes | 90, 21, 22 | 0.5, 0.0
+tariff(9, 47) | yes | yes | yes | yes | 68, 19, 19 | 0.4, 0.0
+tariff(9, 46) | no | open | no | yes | 123, 33, 34 | 0.7, 0.0
+tariff(8, 40) | yes | yes | yes | yes | 93, 21, 21 | 0.5, 0.0
+tariff(6, 29) | no | open | no | yes | 125, 34, 34 | 0.7, 0.0
+pack3(16) | yes | yes | yes | yes | 96, 22, 22 | 0.5, 0.0
+pack3(45) | yes | yes | yes | yes | 113, 21, 21 | 0.7, 0.0
+pack3(35) | yes | yes | yes | yes | 167, 27, 27 | 1.0, 0.0
+pack3(21) | no | open | no | yes | 293, 65, 66 | 2.0, 0.0
+pack3(13) | no | open | no | yes | 222, 56, 56 | 1.4, 0.0
+pack3(8) | no | open | no | yes | 219, 62, 62 | 1.4, 0.0
+pairUp(6, 6) | yes | open | yes | yes | 258, 37, 38 | 1.6, 0.0
+pairUp(7, 9) | yes | open | yes | yes | 260, 38, 39 | 1.6, 0.0
+pairUp(7, 8) | no | open | no | yes | 258, 100, 100 | 1.6, 0.0
+pairUp(2, 3) | yes | open | yes | yes | 261, 36, 36 | 1.6, 0.0
+pairUp(9, 12) | yes | open | yes | yes | 254, 38, 38 | 1.6, 0.0
+pairUp(9, 11) | no | open | no | yes | 260, 101, 102 | 1.6, 0.0
+eight(6) | yes | open | yes | yes | 523, 50, 51 | 3.0, 0.0
+eight(12) | yes | open | yes | yes | 509, 53, 53 | 3.0, 0.0
+eight(15) | yes | open | yes | yes | 505, 54, 54 | 3.0, 0.0
+eight(16) | no | open | no | yes | 501, 234, 233 | 3.0, 0.0
+wall(4, 1) | yes | yes | yes | yes | 1541, 227, 225 | 7.6, 1.2
+wall(5, 1) | no | open | open | yes | 2949, 234, 3194 | 14.9, 16.1
+wall(5, 0) | yes | yes | yes | yes | 153, 37, 36 | 0.8, 0.1
+wall(0, 1) | yes | yes | yes | yes | 1490, 226, 227 | 7.6, 1.2
+wall(30, 900) | no | open | open | yes | 3042, 167, 3205 | 15.6, 16.4
+walls(5, 0) | yes | yes | yes | yes | 157, 37, 36 | 0.8, 0.1
+walls(5, 1) | no | open | open | yes | 5759, 417, 6275 | 28.2, 30.6
+walls(12, 1000) | no | open | open | yes | 6113, 291, 6227 | 29.0, 30.5
+plain(5, 8) | yes | yes | yes | yes | 31, 37, 37 | 0.0, 0.0
+plain(8, 13) | no | no | no | yes | 41, 48, 50 | 0.0, 0.0
+plain(0, 0) | yes | yes | yes | yes | 31, 37, 38 | 0.0, 0.0
+nine(5) | yes | open | open | yes | 462, 2, 463 | 2.6, 2.6
+nine(7) | no | open | open | yes | 465, 2, 466 | 2.6, 2.6
+find: yes 19, no 1, open 24; 28599 ms, 149 million beats
+fast: yes 27, no 11, open 6; 3125 ms, 10 million beats
+choice: yes 27, no 11, open 6; 21845 ms, 102 million beats
+more than 100 ms slower: wall(5, 1) 245 ms; wall(30, 900) 162 ms; walls(5, 1) 516 ms; walls(12, 1000) 114 ms
+changed replies: 141 noticed, 27 not noticed
+pack3(45): 0 at 59 one larger
+pack3(35): alternatives 1 and 2 exchanged
+pack3(21): alternatives 1 and 2 exchanged
+pack3(13): alternatives 1 and 2 exchanged
+pack3(8): alternatives 1 and 2 exchanged
+pairUp(6, 6): alternatives 1 and 2 exchanged
+pairUp(7, 9): alternatives 1 and 2 exchanged
+pairUp(7, 8): alternatives 1 and 2 exchanged
+pairUp(7, 8): alternatives 3 and 4 exchanged
+pairUp(9, 12): alternatives 1 and 2 exchanged
+pairUp(9, 11): alternatives 1 and 2 exchanged
+eight(6): 0 at 59 one larger
+eight(12): alternatives 1 and 2 exchanged
+eight(15): alternatives 1 and 2 exchanged
+eight(15): 0 at 50 one larger
+eight(16): alternatives 2 and 3 exchanged
+eight(16): alternatives 2 and 5 exchanged
+eight(16): alternatives 3 and 5 exchanged
+eight(16): alternatives 4 and 6 exchanged
+eight(16): alternatives 4 and 7 exchanged
+eight(16): alternatives 6 and 7 exchanged
+wall(4, 1): 0 at 49 one larger
+wall(4, 1): 0 at 66 one larger
+wall(0, 1): 0 at 49 one larger
+wall(0, 1): 0 at 66 one larger
+walls(5, 1): alternatives 1 and 2 exchanged
+walls(12, 1000): alternatives 1 and 2 exchanged

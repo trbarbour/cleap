@@ -1,0 +1,7 @@
+clients/CA33S/Wished.agda
+clients/CA33S/Counted.agda
+clients/CA33S/Shared.agda
+clients/CA33S/Settled.agda
+clients/CA33S/Agree.agda
+clients/CA33S/Accounting.agda
+clients/CA33S/Controls.agda

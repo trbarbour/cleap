@@ -1,0 +1,14 @@
+# Step CA33S. ../gate.py explains the kinds.
+driver	ca33s/Main.agda	--cubical-compatible	CA33S.Program as a program; what ca33s/run.py compares, counts and times
+library	ca33s/ca33s.agda-lib	name: cleap-agda-ca33s; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA33S/Accounting.agda	--safe --cubical-compatible
+core-root	clients/CA33S/Agree.agda	--safe --cubical-compatible
+core-root	clients/CA33S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA33S/Counted.agda	--safe --cubical-compatible
+core-root	clients/CA33S/Settled.agda	--safe --cubical-compatible
+core-root	clients/CA33S/Shared.agda	--safe --cubical-compatible
+core-root	clients/CA33S/Wished.agda	--safe --cubical-compatible
+support-root	clients/CA33S/Program.agda	--safe --cubical-compatible	Text in and out, and the wrong count; safe and compatible, as the library asks
+refused	test/refused/CA33S/RowBefore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33S/TwiceCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33S/UseIgnored.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

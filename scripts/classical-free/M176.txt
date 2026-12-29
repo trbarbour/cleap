@@ -1,0 +1,2 @@
+# Step M176: a derivation written without its zeros expands to exactly the derivation that is meant.
+Cleap/Bridge/M176Compact.lean

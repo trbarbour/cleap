@@ -1,0 +1,6 @@
+# Step REP151: no absent list for seven fields has three fields; the search with one open list.
+Cleap/Bridge/REP151Open.lean
+Cleap/Bridge/REP151Short.lean
+Cleap/Tests/REP151Data.lean
+Cleap/Tests/REP151Seven.lean
+Cleap/Tests/REP151Six.lean

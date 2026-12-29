@@ -1,0 +1,16 @@
+# Step M173 (doc/TASK-LEAN-AFTER-1314.md): past a condition on remainders, outside the build. `run.sh` says how to use it.
+name = "M173Measure"
+defaultTargets = ["m173"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_exe]]
+name = "m173"
+root = "Measure"

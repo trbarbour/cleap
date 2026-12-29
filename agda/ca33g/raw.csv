@@ -1,0 +1,344 @@
+family,engine,round,milliseconds
+"10 blocks, two images of 128 tuples in turn, 4 terms",l,0,10.365107999859902
+"10 blocks, two images of 128 tuples in turn, 4 terms",k,0,1967.93844099966
+"10 blocks with the same 256 tuples, 1 terms",k,0,5170.965154999976
+"10 blocks, two images of 128 tuples in turn, 1 terms",l,0,9.94391899985203
+"3 blocks of 32 positions, 1 terms",l,0,11.310347000289767
+"10 blocks, two images of 128 tuples in turn, 16 terms",e,0,113.95388999972056
+"10 blocks, two images of 128 tuples in turn, 4 terms",t,0,19.72449400000187
+"10 blocks, two images of 128 tuples in turn, 1 terms",e,0,104.2483189999075
+"10 blocks, two images of 128 tuples in turn, 16 terms",k,0,2015.5965720000495
+"10 blocks, two images of 128 tuples in turn, 2 terms",k,0,1929.552438000428
+"3 blocks of 32 positions, 4 terms",t,0,24.774695999894902
+"10 blocks with the same 256 tuples, 16 terms",t,0,73.16201499997987
+"3 blocks of 64 positions, 4 terms",l,0,35.47528799981592
+"10 blocks with the same 256 tuples, 4 terms",l,0,12.557461999676889
+"10 blocks, two images of 128 tuples in turn, 1 terms",k,0,1612.0450929997787
+"3 blocks of 32 positions, 2 terms",t,0,14.09755100030452
+"10 blocks with the same 256 tuples, 2 terms",k,0,4950.571025000045
+"3 blocks of 64 positions, 4 terms",t,0,96.7691509999895
+"10 blocks, two images of 128 tuples in turn, 16 terms",t,0,58.05123900017861
+"10 blocks, two images of 128 tuples in turn, 1 terms",t,0,9.379353999975137
+"3 blocks of 32 positions, 16 terms",t,0,79.55434299992703
+"3 blocks of 64 positions, 2 terms",l,0,32.247245000235125
+"3 blocks of 64 positions, 1 terms",t,0,28.193655999984912
+"10 blocks with the same 256 tuples, 2 terms",l,0,9.406919999946695
+"10 blocks with the same 256 tuples, 4 terms",t,0,20.86333699980969
+"10 blocks with the same 256 tuples, 1 terms",e,0,116.79576699998506
+"3 blocks of 64 positions, 16 terms",l,0,67.89650700011407
+"10 blocks, two images of 128 tuples in turn, 2 terms",t,0,12.5202790000003
+"10 blocks with the same 256 tuples, 4 terms",k,0,4674.103907999779
+"10 blocks with the same 256 tuples, 16 terms",e,0,140.45422900017002
+"3 blocks of 64 positions, 1 terms",l,0,29.7745110001415
+"10 blocks, two images of 128 tuples in turn, 2 terms",e,0,90.20769500011738
+"10 blocks with the same 256 tuples, 4 terms",e,0,129.32809800031464
+"3 blocks of 32 positions, 16 terms",l,0,19.230901000355516
+"10 blocks with the same 256 tuples, 2 terms",t,0,11.885440000241942
+nothing,-,0,3.569890000107989
+"10 blocks, two images of 128 tuples in turn, 2 terms",l,0,8.833475000301405
+"3 blocks of 32 positions, 2 terms",l,0,10.412133999579964
+"3 blocks of 32 positions, 1 terms",t,0,11.143520000132412
+"10 blocks with the same 256 tuples, 2 terms",e,0,135.03721600000063
+"3 blocks of 64 positions, 16 terms",t,0,299.8659800000496
+"10 blocks, two images of 128 tuples in turn, 4 terms",e,0,107.80306300011944
+"10 blocks with the same 256 tuples, 1 terms",l,0,10.721541999828332
+"10 blocks with the same 256 tuples, 16 terms",l,0,13.801937999687652
+"3 blocks of 32 positions, 4 terms",l,0,13.888459000099829
+"10 blocks with the same 256 tuples, 16 terms",k,0,4939.7611859999415
+"10 blocks, two images of 128 tuples in turn, 16 terms",l,0,13.329978000001574
+"10 blocks with the same 256 tuples, 1 terms",t,0,9.943857000052958
+"3 blocks of 64 positions, 2 terms",t,0,48.97688400023981
+"10 blocks with the same 256 tuples, 4 terms",l,1,12.308447000123124
+"3 blocks of 32 positions, 4 terms",l,1,13.135670999872673
+"10 blocks with the same 256 tuples, 2 terms",l,1,11.347291000220139
+"10 blocks, two images of 128 tuples in turn, 1 terms",l,1,9.023934000197187
+"10 blocks with the same 256 tuples, 2 terms",e,1,138.65629799965973
+"10 blocks, two images of 128 tuples in turn, 16 terms",e,1,112.09483999982695
+"10 blocks, two images of 128 tuples in turn, 16 terms",l,1,12.99482700005683
+"10 blocks, two images of 128 tuples in turn, 16 terms",k,1,1877.3601160000908
+"10 blocks, two images of 128 tuples in turn, 4 terms",l,1,13.579680000020744
+"10 blocks with the same 256 tuples, 16 terms",t,1,74.22465300032854
+"10 blocks with the same 256 tuples, 2 terms",k,1,4802.689126000132
+"3 blocks of 64 positions, 2 terms",t,1,50.47039099963513
+"10 blocks with the same 256 tuples, 1 terms",t,1,9.19814700000643
+"3 blocks of 64 positions, 1 terms",l,1,27.32989300011468
+"10 blocks, two images of 128 tuples in turn, 4 terms",e,1,91.13488200000575
+"10 blocks with the same 256 tuples, 1 terms",l,1,10.693455999899015
+"3 blocks of 64 positions, 2 terms",l,1,29.25064500004737
+"10 blocks, two images of 128 tuples in turn, 1 terms",t,1,8.217317999879015
+"10 blocks, two images of 128 tuples in turn, 2 terms",e,1,103.40508000035697
+"10 blocks, two images of 128 tuples in turn, 4 terms",t,1,20.368941000015184
+"3 blocks of 64 positions, 4 terms",l,1,33.20938200022283
+"10 blocks, two images of 128 tuples in turn, 1 terms",k,1,1949.3466659996557
+"10 blocks with the same 256 tuples, 1 terms",e,1,131.27003799991144
+"10 blocks with the same 256 tuples, 4 terms",k,1,5082.392335999884
+"3 blocks of 32 positions, 1 terms",t,1,12.818645000152173
+"3 blocks of 32 positions, 2 terms",t,1,14.947182000014436
+"3 blocks of 64 positions, 1 terms",t,1,30.32100999962495
+"10 blocks, two images of 128 tuples in turn, 2 terms",l,1,9.590259000106016
+"3 blocks of 32 positions, 4 terms",t,1,31.53606200021386
+"10 blocks, two images of 128 tuples in turn, 2 terms",k,1,1865.7631609999044
+"10 blocks with the same 256 tuples, 16 terms",l,1,16.63756799962357
+"3 blocks of 32 positions, 16 terms",l,1,20.160156000201823
+"3 blocks of 32 positions, 16 terms",t,1,80.6199420003395
+"10 blocks, two images of 128 tuples in turn, 1 terms",e,1,112.30422599965095
+nothing,-,1,3.8411999998970714
+"10 blocks, two images of 128 tuples in turn, 4 terms",k,1,1905.3269739997631
+"3 blocks of 32 positions, 2 terms",l,1,12.143384000410151
+"3 blocks of 32 positions, 1 terms",l,1,12.787284000296495
+"10 blocks with the same 256 tuples, 4 terms",e,1,138.23355400018045
+"10 blocks with the same 256 tuples, 16 terms",k,1,5136.104077000255
+"3 blocks of 64 positions, 4 terms",t,1,83.97613299985096
+"10 blocks with the same 256 tuples, 2 terms",t,1,19.393870999920182
+"3 blocks of 64 positions, 16 terms",t,1,336.1550999998144
+"10 blocks, two images of 128 tuples in turn, 16 terms",t,1,55.77526200022476
+"10 blocks, two images of 128 tuples in turn, 2 terms",t,1,11.334910000186937
+"10 blocks with the same 256 tuples, 4 terms",t,1,22.032968000075925
+"3 blocks of 64 positions, 16 terms",l,1,59.764653000002
+"10 blocks with the same 256 tuples, 16 terms",e,1,131.57332499986296
+"10 blocks with the same 256 tuples, 1 terms",k,1,4844.244319000154
+"10 blocks with the same 256 tuples, 1 terms",e,2,139.55434600029548
+"10 blocks with the same 256 tuples, 2 terms",t,2,14.52196400032335
+"3 blocks of 64 positions, 16 terms",t,2,324.2236210003284
+"10 blocks, two images of 128 tuples in turn, 2 terms",e,2,113.66736099989794
+"10 blocks with the same 256 tuples, 4 terms",k,2,4567.400587000066
+"3 blocks of 64 positions, 2 terms",l,2,33.94862300001478
+"10 blocks, two images of 128 tuples in turn, 1 terms",e,2,90.66171800031952
+"10 blocks, two images of 128 tuples in turn, 1 terms",l,2,9.01601599980495
+"3 blocks of 32 positions, 16 terms",l,2,19.51160999988133
+"10 blocks with the same 256 tuples, 16 terms",t,2,70.52493799983495
+"3 blocks of 64 positions, 1 terms",l,2,27.288087999750132
+"10 blocks with the same 256 tuples, 1 terms",k,2,4808.524316999865
+"3 blocks of 64 positions, 4 terms",l,2,34.23841899984836
+"10 blocks, two images of 128 tuples in turn, 4 terms",e,2,113.48369200004527
+"10 blocks, two images of 128 tuples in turn, 4 terms",t,2,16.812888000004023
+"3 blocks of 32 positions, 1 terms",l,2,11.716199000147753
+"3 blocks of 64 positions, 4 terms",t,2,95.6711050002923
+"10 blocks, two images of 128 tuples in turn, 16 terms",l,2,13.175745999888022
+"3 blocks of 64 positions, 1 terms",t,2,29.561137999735365
+"10 blocks with the same 256 tuples, 4 terms",l,2,11.067800000091665
+"10 blocks, two images of 128 tuples in turn, 16 terms",e,2,103.69612499971481
+"10 blocks with the same 256 tuples, 1 terms",t,2,10.968564999984665
+"10 blocks with the same 256 tuples, 1 terms",l,2,9.822868999890488
+"10 blocks with the same 256 tuples, 4 terms",e,2,140.69706399959614
+"10 blocks with the same 256 tuples, 16 terms",k,2,5152.821889999814
+"3 blocks of 32 positions, 4 terms",l,2,13.450266999825544
+"10 blocks with the same 256 tuples, 16 terms",l,2,14.072908999878564
+"3 blocks of 32 positions, 16 terms",t,2,78.65084700006264
+"10 blocks, two images of 128 tuples in turn, 16 terms",k,2,1910.151118000158
+"3 blocks of 64 positions, 16 terms",l,2,65.46516699972926
+"10 blocks, two images of 128 tuples in turn, 1 terms",t,2,10.261382999942725
+"3 blocks of 64 positions, 2 terms",t,2,50.710341000012704
+"10 blocks with the same 256 tuples, 2 terms",e,2,136.9949119998637
+"10 blocks, two images of 128 tuples in turn, 2 terms",l,2,8.649051999782387
+"10 blocks, two images of 128 tuples in turn, 4 terms",k,2,1619.7501470001043
+"3 blocks of 32 positions, 4 terms",t,2,24.874264000118274
+"10 blocks, two images of 128 tuples in turn, 1 terms",k,2,1856.4901590002592
+"10 blocks, two images of 128 tuples in turn, 2 terms",t,2,17.88659599969833
+"3 blocks of 32 positions, 2 terms",l,2,11.14998499997455
+"10 blocks, two images of 128 tuples in turn, 16 terms",t,2,53.94814400005998
+"10 blocks with the same 256 tuples, 4 terms",t,2,31.659626999953616
+"10 blocks, two images of 128 tuples in turn, 2 terms",k,2,1957.8208269999777
+"10 blocks with the same 256 tuples, 2 terms",l,2,10.709892000249965
+"10 blocks with the same 256 tuples, 16 terms",e,2,141.66886700013492
+"10 blocks with the same 256 tuples, 2 terms",k,2,5034.842774000026
+"3 blocks of 32 positions, 2 terms",t,2,15.118192000045383
+nothing,-,2,3.6550649997479923
+"3 blocks of 32 positions, 1 terms",t,2,11.070927000218944
+"10 blocks, two images of 128 tuples in turn, 4 terms",l,2,9.350214999813034
+"10 blocks with the same 256 tuples, 16 terms",e,3,129.33413199971255
+"3 blocks of 32 positions, 4 terms",t,3,23.39684699973077
+"3 blocks of 32 positions, 2 terms",l,3,11.797624999871914
+"10 blocks with the same 256 tuples, 4 terms",l,3,9.919367999827955
+"10 blocks, two images of 128 tuples in turn, 2 terms",e,3,91.22525199973097
+"3 blocks of 32 positions, 16 terms",l,3,18.333835000248655
+"10 blocks, two images of 128 tuples in turn, 16 terms",k,3,1947.6291379996837
+"3 blocks of 64 positions, 1 terms",l,3,32.054213999799686
+"3 blocks of 64 positions, 16 terms",t,3,343.2620539997515
+"10 blocks with the same 256 tuples, 2 terms",l,3,10.80192800009172
+"3 blocks of 64 positions, 2 terms",t,3,45.319175999793515
+"10 blocks with the same 256 tuples, 1 terms",l,3,13.261602000056882
+"3 blocks of 64 positions, 2 terms",l,3,32.140778999746544
+"10 blocks, two images of 128 tuples in turn, 1 terms",l,3,10.059138000087842
+"10 blocks with the same 256 tuples, 16 terms",k,3,5181.108840999968
+"10 blocks with the same 256 tuples, 16 terms",l,3,24.060727000232873
+"3 blocks of 32 positions, 4 terms",l,3,14.790857999742002
+"3 blocks of 32 positions, 1 terms",l,3,12.137032999817166
+"3 blocks of 32 positions, 1 terms",t,3,12.574389999826963
+"10 blocks, two images of 128 tuples in turn, 2 terms",l,3,10.796346999995876
+"10 blocks, two images of 128 tuples in turn, 4 terms",e,3,112.96144800007824
+"3 blocks of 32 positions, 16 terms",t,3,83.5289480000938
+"10 blocks with the same 256 tuples, 2 terms",e,3,138.73388000001796
+"10 blocks, two images of 128 tuples in turn, 16 terms",t,3,57.01208500022403
+"10 blocks, two images of 128 tuples in turn, 16 terms",l,3,13.565752999966207
+"3 blocks of 32 positions, 2 terms",t,3,16.560853000100906
+"10 blocks, two images of 128 tuples in turn, 16 terms",e,3,116.57544000036069
+"3 blocks of 64 positions, 1 terms",t,3,31.928937999964546
+"10 blocks with the same 256 tuples, 1 terms",k,3,4935.229544999856
+"10 blocks with the same 256 tuples, 2 terms",t,3,15.852285999699234
+"10 blocks, two images of 128 tuples in turn, 1 terms",k,3,1951.1774500001593
+"10 blocks with the same 256 tuples, 1 terms",t,3,11.154474000250048
+"10 blocks with the same 256 tuples, 4 terms",t,3,22.444962999998097
+"10 blocks, two images of 128 tuples in turn, 2 terms",t,3,14.269277000039438
+"10 blocks with the same 256 tuples, 16 terms",t,3,71.02489199996853
+"3 blocks of 64 positions, 16 terms",l,3,70.33987400018304
+"10 blocks, two images of 128 tuples in turn, 4 terms",l,3,11.42166499994346
+"10 blocks, two images of 128 tuples in turn, 4 terms",k,3,2005.8019609996336
+"3 blocks of 64 positions, 4 terms",l,3,58.24852599971564
+"10 blocks with the same 256 tuples, 2 terms",k,3,5008.01027999978
+"10 blocks with the same 256 tuples, 4 terms",k,3,4978.236392999861
+"3 blocks of 64 positions, 4 terms",t,3,105.25615999995352
+"10 blocks, two images of 128 tuples in turn, 1 terms",e,3,142.45381299997462
+"10 blocks, two images of 128 tuples in turn, 2 terms",k,3,1923.7215890002517
+"10 blocks with the same 256 tuples, 1 terms",e,3,139.95890200021677
+"10 blocks, two images of 128 tuples in turn, 1 terms",t,3,10.244256000078167
+"10 blocks with the same 256 tuples, 4 terms",e,3,135.55856099992525
+nothing,-,3,4.190331000245351
+"10 blocks, two images of 128 tuples in turn, 4 terms",t,3,20.01299299990933
+"10 blocks with the same 256 tuples, 16 terms",e,4,148.01340099984373
+"10 blocks, two images of 128 tuples in turn, 1 terms",e,4,115.05587299961917
+"10 blocks with the same 256 tuples, 2 terms",k,4,4982.277405000332
+"10 blocks, two images of 128 tuples in turn, 4 terms",t,4,20.582220999585843
+"10 blocks, two images of 128 tuples in turn, 16 terms",k,4,2016.7162779998762
+"10 blocks with the same 256 tuples, 4 terms",t,4,24.611114999970596
+"10 blocks with the same 256 tuples, 2 terms",t,4,16.353730999981053
+"10 blocks with the same 256 tuples, 2 terms",l,4,11.75026800001433
+"10 blocks with the same 256 tuples, 1 terms",t,4,11.218282999834628
+"3 blocks of 64 positions, 4 terms",t,4,98.55330999971557
+"3 blocks of 32 positions, 2 terms",t,4,18.600586999582447
+"10 blocks, two images of 128 tuples in turn, 1 terms",k,4,1921.7719960001887
+"10 blocks with the same 256 tuples, 1 terms",e,4,131.8990190002296
+"10 blocks with the same 256 tuples, 16 terms",k,4,5152.506318000178
+"3 blocks of 32 positions, 1 terms",t,4,12.808702000256744
+"10 blocks, two images of 128 tuples in turn, 2 terms",e,4,110.16145800022059
+"10 blocks, two images of 128 tuples in turn, 1 terms",t,4,10.635745999934443
+"10 blocks with the same 256 tuples, 4 terms",e,4,140.46695300021383
+"10 blocks, two images of 128 tuples in turn, 4 terms",k,4,1738.0622719997518
+"3 blocks of 32 positions, 4 terms",l,4,13.507896999726654
+"10 blocks with the same 256 tuples, 4 terms",l,4,11.49265899994134
+"3 blocks of 64 positions, 16 terms",l,4,67.208323000159
+"10 blocks with the same 256 tuples, 1 terms",l,4,10.54219399975409
+"10 blocks, two images of 128 tuples in turn, 2 terms",l,4,9.784907999801362
+"10 blocks, two images of 128 tuples in turn, 16 terms",l,4,12.118974999793863
+"10 blocks, two images of 128 tuples in turn, 4 terms",l,4,9.855567000158771
+"10 blocks, two images of 128 tuples in turn, 4 terms",e,4,114.05130000002828
+"3 blocks of 64 positions, 2 terms",l,4,29.37563399973442
+"3 blocks of 64 positions, 2 terms",t,4,47.89815800040742
+"3 blocks of 32 positions, 16 terms",t,4,73.69259100005365
+"10 blocks, two images of 128 tuples in turn, 16 terms",e,4,114.82181900009891
+"10 blocks with the same 256 tuples, 1 terms",k,4,4784.714660000191
+"10 blocks with the same 256 tuples, 4 terms",k,4,5040.001521999784
+"10 blocks with the same 256 tuples, 16 terms",l,4,18.235090999951353
+"3 blocks of 32 positions, 2 terms",l,4,12.651721999645815
+"10 blocks, two images of 128 tuples in turn, 16 terms",t,4,55.93972499991651
+"3 blocks of 32 positions, 1 terms",l,4,11.81644200005394
+"10 blocks with the same 256 tuples, 16 terms",t,4,71.27693600023122
+"10 blocks with the same 256 tuples, 2 terms",e,4,142.47969300004115
+"3 blocks of 64 positions, 1 terms",t,4,28.779353000118135
+"3 blocks of 64 positions, 1 terms",l,4,26.58494699971925
+"3 blocks of 64 positions, 16 terms",t,4,340.3214210002261
+"3 blocks of 64 positions, 4 terms",l,4,34.476456999982474
+nothing,-,4,3.377219999947556
+"10 blocks, two images of 128 tuples in turn, 1 terms",l,4,9.318874999735272
+"10 blocks, two images of 128 tuples in turn, 2 terms",t,4,11.861135000344802
+"3 blocks of 32 positions, 4 terms",t,4,20.034965999911947
+"10 blocks, two images of 128 tuples in turn, 2 terms",k,4,1873.6559550002312
+"3 blocks of 32 positions, 16 terms",l,4,27.636537000034878
+"3 blocks of 32 positions, 16 terms",t,5,76.83580399998391
+"10 blocks, two images of 128 tuples in turn, 1 terms",l,5,10.280085999966104
+"10 blocks, two images of 128 tuples in turn, 2 terms",k,5,1926.5258559998983
+"3 blocks of 64 positions, 4 terms",l,5,39.32136499997796
+"3 blocks of 64 positions, 1 terms",t,5,32.71303099973011
+"3 blocks of 32 positions, 1 terms",t,5,12.510146999829885
+"10 blocks with the same 256 tuples, 1 terms",t,5,10.808249000092474
+"10 blocks, two images of 128 tuples in turn, 16 terms",t,5,65.29238599978271
+"10 blocks with the same 256 tuples, 16 terms",e,5,148.5291359999792
+"10 blocks with the same 256 tuples, 1 terms",e,5,135.77580099990882
+"10 blocks with the same 256 tuples, 4 terms",k,5,4493.945806999818
+"10 blocks with the same 256 tuples, 2 terms",e,5,140.46483499987517
+"10 blocks, two images of 128 tuples in turn, 2 terms",e,5,111.57112599994434
+"10 blocks, two images of 128 tuples in turn, 16 terms",k,5,1955.03302599991
+"3 blocks of 64 positions, 1 terms",l,5,30.16123499992318
+"10 blocks, two images of 128 tuples in turn, 4 terms",l,5,11.197004999758065
+"10 blocks with the same 256 tuples, 2 terms",k,5,5095.858561999648
+"3 blocks of 32 positions, 2 terms",l,5,11.600957999689854
+"10 blocks with the same 256 tuples, 1 terms",l,5,10.437540000111767
+"3 blocks of 32 positions, 4 terms",l,5,12.318399000378122
+"3 blocks of 32 positions, 1 terms",l,5,11.031622999780666
+"10 blocks with the same 256 tuples, 16 terms",t,5,72.23297600012302
+"10 blocks with the same 256 tuples, 4 terms",l,5,12.590530000125
+"10 blocks with the same 256 tuples, 2 terms",t,5,14.044059000298148
+"3 blocks of 64 positions, 2 terms",t,5,52.18253800012462
+"10 blocks with the same 256 tuples, 16 terms",l,5,19.322321999879932
+"10 blocks, two images of 128 tuples in turn, 4 terms",t,5,19.133449000037217
+"10 blocks with the same 256 tuples, 1 terms",k,5,5052.101819999734
+"10 blocks with the same 256 tuples, 2 terms",l,5,11.749409000003652
+"10 blocks, two images of 128 tuples in turn, 1 terms",e,5,105.07954700005939
+"10 blocks with the same 256 tuples, 16 terms",k,5,4856.657646999793
+"10 blocks, two images of 128 tuples in turn, 2 terms",l,5,8.850543999869842
+"10 blocks, two images of 128 tuples in turn, 1 terms",t,5,8.179477999874507
+"3 blocks of 32 positions, 2 terms",t,5,15.256056999987777
+"10 blocks, two images of 128 tuples in turn, 4 terms",e,5,89.94030199983172
+"10 blocks, two images of 128 tuples in turn, 16 terms",e,5,114.2078660000152
+nothing,-,5,4.099779000171111
+"3 blocks of 64 positions, 4 terms",t,5,86.68833499996254
+"10 blocks, two images of 128 tuples in turn, 2 terms",t,5,14.163876000111486
+"3 blocks of 32 positions, 16 terms",l,5,20.066954999947484
+"3 blocks of 64 positions, 16 terms",t,5,309.5768200000748
+"3 blocks of 64 positions, 16 terms",l,5,69.79915400006576
+"3 blocks of 64 positions, 2 terms",l,5,31.970623999768577
+"10 blocks, two images of 128 tuples in turn, 4 terms",k,5,1930.0657519997912
+"10 blocks, two images of 128 tuples in turn, 16 terms",l,5,13.349477999781811
+"3 blocks of 32 positions, 4 terms",t,5,25.44159099988974
+"10 blocks with the same 256 tuples, 4 terms",t,5,22.960492000038357
+"10 blocks, two images of 128 tuples in turn, 1 terms",k,5,1700.2280369997607
+"10 blocks with the same 256 tuples, 4 terms",e,5,128.83484900021358
+"3 blocks of 32 positions, 4 terms",l,6,13.32862200024465
+"10 blocks with the same 256 tuples, 2 terms",t,6,12.738966000142682
+"10 blocks, two images of 128 tuples in turn, 16 terms",e,6,114.28236000028846
+"10 blocks, two images of 128 tuples in turn, 1 terms",l,6,9.012671999698796
+"10 blocks with the same 256 tuples, 1 terms",k,6,5014.827051999873
+"10 blocks with the same 256 tuples, 1 terms",l,6,9.424965000107477
+"10 blocks with the same 256 tuples, 4 terms",t,6,23.093292999874393
+"3 blocks of 32 positions, 4 terms",t,6,25.19279899979665
+"10 blocks, two images of 128 tuples in turn, 16 terms",k,6,1960.6164159999935
+"10 blocks, two images of 128 tuples in turn, 2 terms",e,6,114.02009399989765
+"10 blocks, two images of 128 tuples in turn, 2 terms",l,6,12.968363000254612
+"10 blocks with the same 256 tuples, 1 terms",t,6,9.723404999931518
+"10 blocks, two images of 128 tuples in turn, 1 terms",t,6,8.904122000330972
+"3 blocks of 64 positions, 16 terms",l,6,68.9229049999085
+"10 blocks with the same 256 tuples, 16 terms",l,6,16.895910000130243
+"10 blocks, two images of 128 tuples in turn, 4 terms",k,6,1890.560010000172
+"10 blocks with the same 256 tuples, 2 terms",k,6,5041.740706999917
+"3 blocks of 32 positions, 2 terms",l,6,11.987462999968557
+"10 blocks, two images of 128 tuples in turn, 1 terms",k,6,1907.521595000162
+nothing,-,6,4.152518999944732
+"10 blocks, two images of 128 tuples in turn, 2 terms",k,6,1990.403484000126
+"10 blocks, two images of 128 tuples in turn, 4 terms",t,6,19.97256100003142
+"3 blocks of 32 positions, 16 terms",t,6,78.25398999966637
+"10 blocks with the same 256 tuples, 4 terms",l,6,11.739517000023625
+"10 blocks, two images of 128 tuples in turn, 2 terms",t,6,12.20746200033318
+"10 blocks, two images of 128 tuples in turn, 1 terms",e,6,111.67215900013616
+"10 blocks, two images of 128 tuples in turn, 4 terms",l,6,10.794975999942835
+"3 blocks of 64 positions, 4 terms",l,6,36.561163999977
+"10 blocks with the same 256 tuples, 16 terms",t,6,68.7492930001099
+"10 blocks with the same 256 tuples, 4 terms",k,6,4630.6639300000825
+"10 blocks, two images of 128 tuples in turn, 16 terms",l,6,13.225974999841128
+"10 blocks with the same 256 tuples, 4 terms",e,6,112.84598499969434
+"3 blocks of 32 positions, 16 terms",l,6,19.812579000245023
+"10 blocks, two images of 128 tuples in turn, 4 terms",e,6,91.16801999971358
+"10 blocks with the same 256 tuples, 2 terms",e,6,140.68289199985884
+"10 blocks, two images of 128 tuples in turn, 16 terms",t,6,56.855811000332324
+"3 blocks of 64 positions, 1 terms",t,6,30.948650000027556
+"10 blocks with the same 256 tuples, 1 terms",e,6,138.7496629999987
+"3 blocks of 32 positions, 1 terms",t,6,11.346841999966273
+"10 blocks with the same 256 tuples, 2 terms",l,6,9.202744000049279
+"3 blocks of 32 positions, 2 terms",t,6,15.360125000370317
+"3 blocks of 64 positions, 2 terms",t,6,50.51153499971406
+"3 blocks of 64 positions, 2 terms",l,6,30.135567000343144
+"10 blocks with the same 256 tuples, 16 terms",e,6,139.7209090000615
+"3 blocks of 64 positions, 1 terms",l,6,30.997059000128502
+"3 blocks of 64 positions, 4 terms",t,6,89.43557299971872
+"10 blocks with the same 256 tuples, 16 terms",k,6,4812.436102999982
+"3 blocks of 32 positions, 1 terms",l,6,11.949542999900586
+"3 blocks of 64 positions, 16 terms",t,6,329.73397000023397

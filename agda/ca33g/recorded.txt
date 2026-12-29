@@ -1,0 +1,61 @@
+compared: 3000 families of blocks with up to 4 terms: the masses of blocks, edges, pairs and triples and both limits, in one walk, for each term alone, and from lists, and the mass of the union
+  one table where two different positions are equal: 766
+    and other limits than for the whole table: 264
+  no term at all: 466
+  a block has a name that isn't shown: 2512
+  two terms or more: 1989
+    a tuple of the union has weight in two terms, and the largest term gives other limits: 1297
+    the lower limit is larger if the limits of the terms are added: 6
+refused: 8 malformed requests
+what one request enters: joint blocks made (CA27F.Union.joint), conditions told to the store (CA13H.Store.tell), steps along lists of tuples to add up weights (CA18H.Lists.total), and steps along the positions:
+to put an older name in (CA24K.Classes.older), for the weights of a class (CA32G.Product.seen-pair), and for the table of the others (its others).
+Engines: l the limits of the added terms, all terms in one walk; t the limits of each term alone, added; k as l, but from lists of tuples; e the mass of the listed union. Two terms are one table where the last two bits are equal
+family; engine | joint | tell | total | older | seen-pair | others
+10 blocks with the same 256 tuples, 1 terms; l | 126 | 2896 | 0 | 30208 | 7920 | 7040
+10 blocks with the same 256 tuples, 1 terms; t | 126 | 2896 | 0 | 30208 | 7920 | 7040
+10 blocks with the same 256 tuples, 1 terms; k | 126 | 3748632 | 28270 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 1 terms; e | 0 | 153480 | 257 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 2 terms; l | 126 | 2896 | 0 | 30208 | 15840 | 14080
+10 blocks with the same 256 tuples, 2 terms; t | 252 | 5792 | 0 | 60416 | 15840 | 14080
+10 blocks with the same 256 tuples, 2 terms; k | 126 | 3748632 | 28270 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 2 terms; e | 0 | 153480 | 257 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 4 terms; l | 126 | 2896 | 0 | 30208 | 31680 | 28160
+10 blocks with the same 256 tuples, 4 terms; t | 504 | 11584 | 0 | 120832 | 31680 | 28160
+10 blocks with the same 256 tuples, 4 terms; k | 126 | 3748632 | 28270 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 4 terms; e | 0 | 153480 | 257 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 16 terms; l | 126 | 2896 | 0 | 30208 | 126720 | 112640
+10 blocks with the same 256 tuples, 16 terms; t | 2016 | 46336 | 0 | 483328 | 126720 | 112640
+10 blocks with the same 256 tuples, 16 terms; k | 126 | 3748632 | 28270 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 16 terms; e | 0 | 153480 | 257 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn, 1 terms; l | 109 | 2762 | 0 | 14336 | 3780 | 3360
+10 blocks, two images of 128 tuples in turn, 1 terms; t | 109 | 2762 | 0 | 14336 | 3780 | 3360
+10 blocks, two images of 128 tuples in turn, 1 terms; k | 109 | 1768516 | 7781 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn, 1 terms; e | 0 | 163700 | 257 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn, 2 terms; l | 109 | 2762 | 0 | 14336 | 7560 | 6720
+10 blocks, two images of 128 tuples in turn, 2 terms; t | 218 | 5524 | 0 | 28672 | 7560 | 6720
+10 blocks, two images of 128 tuples in turn, 2 terms; k | 109 | 1768516 | 7781 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn, 2 terms; e | 0 | 163700 | 257 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn, 4 terms; l | 109 | 2762 | 0 | 14336 | 15120 | 13440
+10 blocks, two images of 128 tuples in turn, 4 terms; t | 436 | 11048 | 0 | 57344 | 15120 | 13440
+10 blocks, two images of 128 tuples in turn, 4 terms; k | 109 | 1768516 | 7781 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn, 4 terms; e | 0 | 163700 | 257 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn, 16 terms; l | 109 | 2762 | 0 | 14336 | 60480 | 53760
+10 blocks, two images of 128 tuples in turn, 16 terms; t | 1744 | 44192 | 0 | 229376 | 60480 | 53760
+10 blocks, two images of 128 tuples in turn, 16 terms; k | 109 | 1768516 | 7781 | 0 | 0 | 0
+10 blocks, two images of 128 tuples in turn, 16 terms; e | 0 | 163700 | 257 | 0 | 0 | 0
+3 blocks of 32 positions, 1 terms; l | 7 | 984 | 0 | 38912 | 9504 | 9216
+3 blocks of 32 positions, 1 terms; t | 7 | 984 | 0 | 38912 | 9504 | 9216
+3 blocks of 32 positions, 2 terms; l | 7 | 984 | 0 | 38912 | 19008 | 18432
+3 blocks of 32 positions, 2 terms; t | 14 | 1968 | 0 | 77824 | 19008 | 18432
+3 blocks of 32 positions, 4 terms; l | 7 | 984 | 0 | 38912 | 38016 | 36864
+3 blocks of 32 positions, 4 terms; t | 28 | 3936 | 0 | 155648 | 38016 | 36864
+3 blocks of 32 positions, 16 terms; l | 7 | 984 | 0 | 38912 | 152064 | 147456
+3 blocks of 32 positions, 16 terms; t | 112 | 15744 | 0 | 622592 | 152064 | 147456
+3 blocks of 64 positions, 1 terms; l | 7 | 1968 | 0 | 155648 | 37440 | 36864
+3 blocks of 64 positions, 1 terms; t | 7 | 1968 | 0 | 155648 | 37440 | 36864
+3 blocks of 64 positions, 2 terms; l | 7 | 1968 | 0 | 155648 | 74880 | 73728
+3 blocks of 64 positions, 2 terms; t | 14 | 3936 | 0 | 311296 | 74880 | 73728
+3 blocks of 64 positions, 4 terms; l | 7 | 1968 | 0 | 155648 | 149760 | 147456
+3 blocks of 64 positions, 4 terms; t | 28 | 7872 | 0 | 622592 | 149760 | 147456
+3 blocks of 64 positions, 16 terms; l | 7 | 1968 | 0 | 155648 | 599040 | 589824
+3 blocks of 64 positions, 16 terms; t | 112 | 31488 | 0 | 2490368 | 599040 | 589824

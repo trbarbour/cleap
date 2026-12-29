@@ -1,0 +1,180 @@
+## The whole command
+
+Medians in ms, ratios of medians, and the smallest and largest ratio in one round
+
+| Request | Lines | today | written | sparse | written / today | sparse / today | sparse / written |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-24 | 25 | 312 | 183 | 180 | 0.59 (0.49 to 0.66) | 0.58 (0.51 to 0.67) | 0.98 |
+| bakery-48 | 49 | 1,646 | 566 | 643 | 0.34 (0.30 to 0.36) | 0.39 (0.30 to 0.43) | 1.14 |
+| bakery-60 | 61 | 2,291 | 683 | 729 | 0.30 (0.27 to 0.35) | 0.32 (0.28 to 0.36) | 1.07 |
+| bakery-80 | 81 | 3,783 | 1,274 | 1,316 | 0.34 (0.30 to 0.37) | 0.35 (0.32 to 0.36) | 1.03 |
+| bakery-100 | 101 | 6,631 | 2,020 | 1,921 | 0.30 (0.24 to 0.33) | 0.29 (0.21 to 0.33) | 0.95 |
+| exams-10 | 145 | 12,208 | 7,215 | 7,359 | 0.59 (0.57 to 0.61) | 0.60 (0.59 to 0.61) | 1.02 |
+| dense-9-8 | 20 | 189 | 120 | 127 | 0.64 (0.62 to 0.65) | 0.67 (0.57 to 0.73) | 1.05 |
+| dense-9-40 | 20 | 216 | 158 | 163 | 0.73 (0.66 to 0.75) | 0.75 (0.72 to 0.79) | 1.03 |
+| dense-9-95 | 20 | 288 | 225 | 230 | 0.78 (0.77 to 0.82) | 0.80 (0.79 to 0.83) | 1.02 |
+| dense-28-8 | 20 | 284 | 194 | 200 | 0.68 (0.64 to 0.69) | 0.70 (0.65 to 0.72) | 1.03 |
+| dense-28-40 | 20 | 547 | 434 | 450 | 0.79 (0.67 to 0.80) | 0.82 (0.71 to 0.83) | 1.04 |
+| dense-28-95 | 20 | 706 | 600 | 621 | 0.85 (0.81 to 0.98) | 0.88 (0.83 to 1.05) | 1.04 |
+| dense-56-8 | 20 | 779 | 433 | 481 | 0.56 (0.55 to 0.62) | 0.62 (0.54 to 0.66) | 1.11 |
+| dense-56-40 | 20 | 1,325 | 963 | 998 | 0.73 (0.70 to 0.83) | 0.75 (0.66 to 0.88) | 1.04 |
+| dense-56-95 | 20 | 1,565 | 1,310 | 1,417 | 0.84 (0.72 to 0.98) | 0.91 (0.80 to 0.92) | 1.08 |
+| dense-90-8 | 20 | 1,557 | 997 | 1,039 | 0.64 (0.40 to 0.69) | 0.67 (0.45 to 0.69) | 1.04 |
+| dense-90-40 | 20 | 2,220 | 1,782 | 1,831 | 0.80 (0.64 to 0.88) | 0.82 (0.73 to 0.84) | 1.03 |
+| dense-90-95 | 20 | 3,003 | 2,541 | 2,537 | 0.85 (0.74 to 0.93) | 0.84 (0.76 to 0.93) | 1.00 |
+| fill-26-25 | 25 | 406 | 264 | 275 | 0.65 (0.57 to 0.71) | 0.68 (0.55 to 0.70) | 1.04 |
+| fill-60-14 | 14 | 732 | 472 | 489 | 0.64 (0.59 to 0.73) | 0.67 (0.64 to 0.75) | 1.04 |
+| exams-9 | 113 | 7,576 | 4,286 | 4,205 | 0.57 (0.52 to 0.59) | 0.55 (0.54 to 0.58) | 0.98 |
+| bakery-28 | 29 | 365 | 219 | 223 | 0.60 (0.54 to 0.63) | 0.61 (0.54 to 0.61) | 1.02 |
+| exams-5 | 25 | 383 | 273 | 279 | 0.71 (0.57 to 0.80) | 0.73 (0.57 to 0.75) | 1.02 |
+| exams-7 | 61 | 2,068 | 1,251 | 1,100 | 0.61 (0.53 to 0.65) | 0.53 (0.45 to 0.64) | 0.88 |
+| bakery-45 | 46 | 1,226 | 448 | 412 | 0.37 (0.33 to 0.38) | 0.34 (0.28 to 0.36) | 0.92 |
+| bakery-70 | 71 | 3,096 | 970 | 943 | 0.31 (0.27 to 0.34) | 0.30 (0.27 to 0.33) | 0.97 |
+| bakery-91 | 92 | 5,299 | 1,687 | 1,613 | 0.32 (0.31 to 0.34) | 0.30 (0.26 to 0.36) | 0.96 |
+
+## The parts
+
+Medians in ms: today, written, sparse
+
+| Request | parse | request | evidence | check | rest |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| bakery-24 | 3 / 3 / 2 | 0 / 0 / 0 | 108 / 4 / 4 | 144 / 146 / 143 | 7 / 4 / 4 |
+| bakery-48 | 13 / 10 / 5 | 0 / 0 / 0 | 938 / 11 / 11 | 508 / 493 / 500 | 36 / 16 / 17 |
+| bakery-60 | 15 / 15 / 6 | 0 / 1 / 1 | 1,552 / 17 / 16 | 712 / 719 / 711 | 61 / 27 / 28 |
+| bakery-80 | 27 / 26 / 8 | 0 / 1 / 1 | 2,708 / 22 / 24 | 1,240 / 1,192 / 1,204 | 123 / 46 / 46 |
+| bakery-100 | 42 / 37 / 10 | 1 / 1 / 1 | 4,028 / 32 / 30 | 1,610 / 1,757 / 1,637 | 206 / 72 / 73 |
+| exams-10 | 66 / 65 / 44 | 1 / 1 / 1 | 4,900 / 68 / 79 | 6,872 / 6,661 / 6,801 | 325 / 126 / 111 |
+| dense-9-8 | 2 / 2 / 4 | 0 / 0 / 0 | 64 / 4 / 5 | 111 / 109 / 110 | 4 / 3 / 3 |
+| dense-9-40 | 2 / 2 / 4 | 0 / 0 / 0 | 65 / 5 / 6 | 151 / 151 / 149 | 4 / 3 / 3 |
+| dense-9-95 | 2 / 2 / 5 | 0 / 0 / 0 | 55 / 7 / 6 | 181 / 182 / 178 | 5 / 4 / 4 |
+| dense-28-8 | 2 / 3 / 6 | 0 / 0 / 0 | 116 / 5 / 6 | 218 / 220 / 212 | 7 / 4 / 4 |
+| dense-28-40 | 3 / 3 / 10 | 0 / 0 / 0 | 97 / 6 / 10 | 374 / 400 / 407 | 8 / 5 / 5 |
+| dense-28-95 | 3 / 3 / 11 | 0 / 0 / 0 | 123 / 9 / 12 | 564 / 585 / 588 | 9 / 6 / 6 |
+| dense-56-8 | 4 / 4 / 13 | 0 / 0 / 0 | 340 / 6 / 13 | 468 / 474 / 465 | 15 / 8 / 8 |
+| dense-56-40 | 5 / 5 / 23 | 0 / 0 / 0 | 307 / 8 / 16 | 861 / 847 / 871 | 15 / 8 / 8 |
+| dense-56-95 | 5 / 5 / 24 | 0 / 0 / 0 | 323 / 10 / 21 | 1,268 / 1,293 / 1,256 | 15 / 9 / 10 |
+| dense-90-8 | 6 / 6 / 22 | 0 / 0 / 0 | 577 / 8 / 20 | 1,008 / 881 / 919 | 21 / 12 / 12 |
+| dense-90-40 | 6 / 6 / 36 | 0 / 1 / 1 | 601 / 11 / 36 | 1,701 / 1,663 / 1,770 | 25 / 13 / 14 |
+| dense-90-95 | 7 / 6 / 36 | 0 / 0 / 0 | 775 / 13 / 39 | 2,391 / 2,303 / 2,384 | 25 / 15 / 16 |
+| fill-26-25 | 4 / 4 / 8 | 0 / 0 / 0 | 116 / 5 / 8 | 215 / 250 / 226 | 8 / 5 / 5 |
+| fill-60-14 | 3 / 4 / 10 | 0 / 0 / 0 | 236 / 5 / 10 | 540 / 427 / 473 | 12 / 6 / 6 |
+| exams-9 | 42 / 43 / 32 | 1 / 1 / 1 | 3,242 / 46 / 52 | 3,993 / 3,838 / 3,851 | 187 / 76 / 76 |
+| bakery-28 | 4 / 4 / 2 | 0 / 0 / 0 | 143 / 5 / 5 | 191 / 180 / 183 | 8 / 5 / 5 |
+| exams-5 | 4 / 4 / 4 | 0 / 0 / 0 | 111 / 6 / 6 | 221 / 234 / 221 | 7 / 4 / 4 |
+| exams-7 | 14 / 14 / 13 | 0 / 1 / 0 | 944 / 19 / 21 | 1,036 / 1,148 / 1,143 | 38 / 22 / 22 |
+| bakery-45 | 9 / 7 / 4 | 0 / 0 / 0 | 844 / 10 / 9 | 461 / 432 / 434 | 32 / 14 / 14 |
+| bakery-70 | 20 / 17 / 6 | 0 / 1 / 1 | 2,129 / 20 / 18 | 854 / 869 / 917 | 88 / 37 / 31 |
+| bakery-91 | 34 / 34 / 9 | 0 / 1 / 0 | 3,369 / 28 / 25 | 1,364 / 1,406 / 1,427 | 149 / 59 / 56 |
+
+Heartbeats in thousands until the evidence is read, and until the check ends (the limit is 200,000)
+
+| Request | evidence | check |
+| --- | ---: | ---: |
+| bakery-24 | 3,191 / 56 / 56 | 4,312 / 1,168 / 1,168 |
+| bakery-48 | 17,296 / 152 / 149 | 20,466 / 3,293 / 3,289 |
+| bakery-60 | 26,790 / 214 / 208 | 31,357 / 4,738 / 4,732 |
+| bakery-80 | 47,142 / 342 / 331 | 54,625 / 7,752 / 7,741 |
+| bakery-100 | 72,241 / 499 / 481 | 83,382 / 11,531 / 11,513 |
+| exams-10 | 81,815 / 972 / 956 | 123,916 / 42,924 / 42,907 |
+| dense-9-8 | 1,506 / 52 / 54 | 2,192 / 734 / 735 |
+| dense-9-40 | 1,513 / 66 / 67 | 2,460 / 1,010 / 1,011 |
+| dense-9-95 | 1,534 / 109 / 111 | 2,853 / 1,425 / 1,427 |
+| dense-28-8 | 2,929 / 65 / 67 | 4,354 / 1,482 / 1,485 |
+| dense-28-40 | 2,944 / 96 / 100 | 5,476 / 2,621 / 2,625 |
+| dense-28-95 | 2,968 / 146 / 150 | 6,545 / 3,717 / 3,721 |
+| dense-56-8 | 6,804 / 95 / 99 | 9,920 / 3,198 / 3,201 |
+| dense-56-40 | 6,811 / 127 / 134 | 12,266 / 5,569 / 5,576 |
+| dense-56-95 | 6,836 / 178 / 185 | 14,443 / 7,773 / 7,780 |
+| dense-90-8 | 10,817 / 121 / 127 | 17,137 / 6,421 / 6,426 |
+| dense-90-40 | 10,822 / 160 / 171 | 21,013 / 10,331 / 10,342 |
+| dense-90-95 | 10,843 / 205 / 217 | 24,529 / 13,872 / 13,884 |
+| fill-26-25 | 3,470 / 76 / 78 | 5,040 / 1,637 / 1,639 |
+| fill-60-14 | 5,169 / 68 / 71 | 8,261 / 3,151 / 3,154 |
+| exams-9 | 52,411 / 664 / 655 | 76,743 / 24,898 / 24,889 |
+| bakery-28 | 4,137 / 67 / 66 | 5,530 / 1,448 / 1,448 |
+| exams-5 | 3,104 / 90 / 91 | 4,775 / 1,754 / 1,754 |
+| exams-7 | 17,191 / 275 / 273 | 24,332 / 7,381 / 7,380 |
+| bakery-45 | 15,389 / 138 / 135 | 18,249 / 2,971 / 2,969 |
+| bakery-70 | 36,608 / 276 / 267 | 42,541 / 6,150 / 6,142 |
+| bakery-91 | 60,347 / 424 / 409 | 69,745 / 9,731 / 9,717 |
+
+## Long and dense evidence
+
+Sums of the medians in ms, and the range of the ratios
+
+| Command | Requests | today | written | sparse |
+| --- | ---: | ---: | ---: | ---: |
+| whole | 27 | 60,699 | 31,570, 0.520 (0.30 to 0.85) | 31,779, 0.524 (0.29 to 0.91) |
+| bound by let | 27 | 61,212 | 61,656, 1.007 (0.80 to 1.34) |  |
+| line 0 wrong | 27 | 35,265 | 7,344, 0.208 (0.07 to 0.76) | 7,507, 0.213 (0.06 to 0.79) |
+| last line wrong | 27 | 94,315 | 66,446, 0.705 (0.48 to 0.92) | 66,408, 0.704 (0.46 to 1.01) |
+
+## Short evidence
+
+Sums of the medians in ms, and the range of the ratios
+
+| Command | Requests | today | written | sparse |
+| --- | ---: | ---: | ---: | ---: |
+| whole | 623 | 21,737 | 15,970, 0.735 (0.49 to 0.93) | 16,222, 0.746 (0.53 to 1.10) |
+| line 0 wrong | 623 | 28,241 | 22,847, 0.809 (0.51 to 1.29) | 22,862, 0.810 (0.52 to 1.23) |
+| last line wrong | 623 | 37,790 | 31,973, 0.846 (0.55 to 1.31) | 32,206, 0.852 (0.55 to 1.20) |
+
+## Under Lean's ordinary limits
+
+One run each, in ms
+
+| Request | Lines | today | written | sparse |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-120 | 121 | 8,242: accepted | 2,581: accepted | 2,395: accepted |
+| bakery-140 | 141 | 13,328: accepted | 3,477: accepted | 3,269: accepted |
+| bakery-160 | 161 | 15,132: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached | 4,094: accepted | 4,694: accepted |
+| bakery-180 | 181 | 13,092: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached | 5,570: accepted | 5,203: accepted |
+| bakery-220 | 221 | 12,487: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached | 7,827: accepted | 7,515: accepted |
+| bakery-260 | 261 | 13,317: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached | 11,522: accepted | 10,897: accepted |
+| exams-11 | 181 | 19,473: accepted | 11,435: accepted | 12,954: accepted |
+| exams-12 | 221 | 30,371: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached | 19,283: accepted | 19,752: accepted |
+
+## Peak memory of a process
+
+Median of three, MiB; in brackets what is above `load`
+
+| Request | load | today | written | sparse |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-91 | 1,908 | 2,252 (343) | 2,192 (284) | 2,174 (265) |
+| exams-9 | 1,892 | 2,719 (827) | 2,647 (755) | 2,641 (749) |
+| dense-90-95 | 1,918 | 2,304 (387) | 2,287 (369) | 2,287 (369) |
+
+## More than today
+
+- bakery-80, bound by let, written (5 runs): 1,376 ms on 4,010 ms
+- exams-10, bound by let, written (5 runs): 285 ms on 12,061 ms
+- dense-90-8, bound by let, written (5 runs): 137 ms on 1,477 ms
+- bakery-45, bound by let, written (5 runs): 199 ms on 1,099 ms
+
+## Bound by `let`, again in three processes of three rounds
+
+Medians in ms: today, written
+
+| Request | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: |
+| bakery-80 | 4,049 / 3,878 | 3,956 / 4,080 | 4,161 / 3,741 |
+| exams-10 | 13,786 / 14,920 | 12,230 / 12,414 | 12,047 / 12,571 |
+| dense-90-8 | 1,682 / 1,760 | 1,631 / 1,627 | 1,489 / 1,586 |
+| bakery-45 | 1,670 / 1,706 | 1,278 / 1,333 | 1,186 / 1,129 |
+
+## A reading that fails at the last word
+
+Median in ms, and the most small objects made
+
+| Request | ms | objects |
+| --- | ---: | ---: |
+| bakery-80 | 4.6 | 22,258 |
+| exams-10 | 7.2 | 46,424 |
+| dense-90-8 | 0.9 | 7,063 |
+| bakery-45 | 1.2 | 7,400 |
+
+## Other words
+
+- exams-10, last line wrong, written, 4 times: [#: this evidence is refused, but the reason can't be read: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information] in place of [#: this evidence is refused, but the reason can't be read: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached  Note: Use `set_option maxHeartbeats <num>` to set the limit.  Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.]
+- exams-10, last line wrong, sparse, 4 times: [#: this evidence is refused, but the reason can't be read: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information] in place of [#: this evidence is refused, but the reason can't be read: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached  Note: Use `set_option maxHeartbeats <num>` to set the limit.  Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.]
+
