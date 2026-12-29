@@ -286,6 +286,40 @@ exhausted (10,0) (6,1) (2,2)
 
 The first two lines are the predictions `costed` and `impossible`. The third is a new question. For another problem, change `joinedᴸ` in `answer` and the pattern of numbers above it. As with the coins, Agda doesn't verify the Haskell compiler or the reading and printing.
 
+### Predict what the fuel finds
+
+For four units, at most four short pieces and two long ones, write down the reply at fuel 2, at 3 and at 6. Then do the same for a run of twelve at fuel 2.
+
+Each number is drawn from its bound downwards, one yes-or-no question at a time. The last question decides between 1 and 0, so those two cost the same.
+
+| Draw | Questions |
+| --- | --- |
+| Short pieces, at most 4 | 4 costs 1, 3 costs 2, 2 costs 3, 1 and 0 cost 4 |
+| Long pieces, at most 2 | 2 costs 1, 1 and 0 cost 2 |
+
+A pair is found when its two costs together are at most the fuel. Compare your predictions:
+
+```bash
+for request in '4 4 2 2' '4 4 2 3' '4 4 2 6' '12 4 2 2'; do
+  printf '%s\n' "$request" | ./stock-out/Main
+done
+```
+
+```text
+cut
+cut (4,0)
+exhausted (4,0) (0,1)
+cut (4,2)
+```
+
+- (4,0) costs 1 + 2 = 3 and (0,1) costs 4 + 2 = 6. At fuel 2 neither is found, and `cut` says that the search isn't finished.
+- For twelve, the only answer (4,2) costs 1 + 1 = 2. The search has every answer and still says `cut`, because other branches are open.
+- `exhausted` needs fuel 4 + 2 = 6, the two bounds together, whatever the run is. Less is never enough, and more changes nothing. Try `12 4 2 5` and `12 4 2 6`.
+
+[CA32A](reports/REPORT-CA32A.md) proves these rules for every run, all bounds and every fuel. This is **search fuel**. The solver budget of [CA19F.Client](../agda/clients/CA19F/Client.agda) is another number, and in CA32A's theorems it makes no difference to the reply.
+
+**Where the rule stops.** It is about a search in which both draws are still open. `ask` starts so: the `[]` in its definition is the list of decisions made before. If that list already said "not four short pieces", (4,0) would be missing at any fuel. Step 8 shows this case, with the proofs.
+
 ## 7. Stop a search and go on later
 
 The study has a second program for the coins, which stops after each page of answers and prints a short text. A later process can go on from that text. Restore `Workload.agda` first if you haven't done so in step 5, because the program is built from it.
@@ -335,9 +369,225 @@ other query
 damaged
 ```
 
-A program that has changed since is refused too, as `other program`. One changed digit is always noticed, but a few insertions and deletions aren't, so keep an intact copy. To store searches of your own problem, start from [Saved.Coins](../agda/clients/Saved/Coins.agda), the 34 lines that do it for the coins. [The design](DESIGN-SAVED-SEARCH.md) explains the format.
+A program that has changed since is refused too, as `other program`. One changed digit is always noticed, but a few insertions and deletions aren't, so keep an intact copy. [The design](DESIGN-SAVED-SEARCH.md) explains the format.
 
-Exit the shell with `exit`. The directory printed in step 1 is disposable.
+### Save the search of your own problem
+
+The connector problem of step 6 can be stopped and reopened too. It needs a file that describes its queries, and a small driver.
+
+```bash
+cat > clients/StockSaved.agda <<'AGDA'
+{-# OPTIONS --safe --cubical-compatible #-}
+module StockSaved where
+
+open import Kics.Base
+open import Kics.Runtime using (Tree; left)
+open import Kics.Types using (observePair)
+open import Search.Programs using (numᴸ)
+open import Asking using (number; _&_)
+open import CA11J.RoundsStores using (list)
+open import CA22M.Client using (Event)
+open import CA22M.Program using (events; only; words)
+open import Saved.Header using (as-stored)
+open import Saved.Opening
+open import Saved.Print using (print-it)
+open import Saved.Program using (letters; symbols; reason; line)
+open import Agda.Builtin.Char using (Char)
+open import Agda.Builtin.String using (String; primStringToList; primStringFromList)
+open import Stock
+
+-- 1. The queries, their numbers, and the way back
+data Fill : Set where
+  fill : (t b c : Nat) → Fill
+
+numbers-of : Fill → List Nat
+numbers-of (fill t b c) = t ∷ b ∷ c ∷ []
+
+fill-of : List Nat → Maybe Fill
+fill-of (t ∷ b ∷ c ∷ []) = just (fill t b c)
+fill-of _                = nothing
+
+there-and-back : (q : Fill) → fill-of (numbers-of q) ≡ just q
+there-and-back (fill t b c) = refl
+
+-- 2. The search of a query: the tree that `ask` searches
+tree-of : Fill → Tree (Nat × Nat)
+tree-of (fill t b c) = observePair (joinedᴸ (left []) (numᴸ t) (numᴸ b) (numᴸ c))
+
+fills : Queries
+fills = record { Query = Fill ; Answer = Nat × Nat ; numbers = numbers-of ; query = fill-of ; back = there-and-back ; tree = tree-of ; print = print-it }
+
+-- 3. Requests: `n t b c event ...` begins, and `o t b c text event ...` goes on
+text-line : {q : Fill} → Running fills q → String
+text-line r with text-of fills r
+... | just s  = primStringFromList (letters s) & "\n"
+... | nothing = "no text\n"
+
+run-on : {q : Fill} → List Event → Running fills q → String
+run-on []       r = text-line r
+run-on (e ∷ es) r with handle fills e r
+... | shown and r′ = line shown & run-on es r′
+
+query : (t b c : List Char) → Maybe Fill
+query t b c with only (number t) | only (number b) | only (number c)
+... | just t | just b | just c = just (fill t b c)
+... | _      | _      | _      = nothing
+
+perform : List (List Char) → String
+perform (('n' ∷ []) ∷ t ∷ b ∷ c ∷ es) with query t b c | events es
+... | just q | just es = run-on es (from-the-start fills q 0 list)
+... | _      | _       = "not a request\n"
+perform (('o' ∷ []) ∷ t ∷ b ∷ c ∷ s ∷ es) with query t b c | symbols s | events es
+... | just q | just s | just es with open-text fills 90 as-stored q list s
+...   | refused why = reason why
+...   | opened r    = run-on es r
+perform (('o' ∷ []) ∷ _) | _ | _ | _ = "not a request\n"
+perform _ = "not a request\n"
+
+reply : String → String
+reply line = perform (words (primStringToList line))
+AGDA
+mkdir stock-saved
+sed 's/^name: stock/name: stock-saved/' stock/stock.agda-lib > stock-saved/stock-saved.agda-lib
+cat > stock-saved/Main.agda <<'AGDA'
+{-# OPTIONS --cubical-compatible #-}
+module Main where
+
+open import Agda.Builtin.IO
+open import Agda.Builtin.String using (String)
+open import Agda.Builtin.Unit
+open import StockSaved using (reply)
+
+{-# FOREIGN GHC import qualified Data.Text.IO as T #-}
+postulate interact : (String → String) → IO ⊤
+{-# COMPILE GHC interact = T.interact #-}
+
+main : IO ⊤
+main = interact reply
+AGDA
+(cd stock-saved && agda --compile --compile-dir=../stock-saved-out Main.agda)
+```
+
+- **Part 1** gives each query its numbers and the way back. Agda checks `there-and-back`, so two queries can't have the same numbers.
+- **Part 2** names the search. `print-it` takes one number from all the code that `tree-of` reaches, your `joined` included. That number is how a changed program is noticed.
+- **Part 3** is the text interface. It is shorter than the coins' one: always the list store, a first fuel of 0 and a limit of 90 characters.
+
+Ask for one answer and keep the text. Each command below starts a new process.
+
+```bash
+text=$(printf '%s\n' 'n 4 4 2 p1,99' | ./stock-saved-out/Main | tail -n 1)
+printf '%s\n' "$text"
+printf '%s\n' "o 4 4 2 $text a30 p1,99 p1,99" | ./stock-saved-out/Main
+```
+
+```text
+1.1.515230249956190252.4.4.2.0.30.30.
+there
+0,1 | 112 cut
+| 119 exhausted
+1.1.515230249956190252.4.4.2.0.119.77.
+```
+
+The first process found (4,0) after 30 steps, and the text ends with those 30 and a check number. The second process makes the 30 steps again and goes on to (0,1).
+
+Now give it too few steps, another query and a changed digit. Predict the three replies first.
+
+```bash
+printf '%s\n' "o 4 4 2 $text a20" | ./stock-saved-out/Main
+printf '%s\n' "o 5 4 2 $text a30 p1,99" | ./stock-saved-out/Main
+printf '%s\n' "o 4 4 2 ${text/.30./.31.} a30 p1,99" | ./stock-saved-out/Main
+```
+
+```text
+missing 10
+no text
+other query
+damaged
+```
+
+`missing 10` is no refusal. Ten more steps are needed, and `a20 a10` would do. Until then there is no new text, so keep the old one.
+
+Last, change the program. Charge two units of connector instead of one, and correct the prediction `costed`, which loses (0,1). Then rebuild and offer the old text.
+
+```bash
+sed -i '/^joined t/s/+ y))) (pair/+ (y + y)))) (pair/; /^costed :/s/ ∷ (0 , 1)//' clients/Stock.agda
+(cd stock-saved && agda --compile --compile-dir=../stock-saved-out Main.agda)
+printf '%s\n' "o 4 4 2 $text a30 p1,99" | ./stock-saved-out/Main
+```
+
+```text
+other program
+```
+
+Without this check the old text would go on in a search with other answers. Restore the program, and the text is good again:
+
+```bash
+sed -i '/^joined t/s/+ (y + y)))) (pair/+ y))) (pair/; /^costed :/s/(4 , 0) ∷/(4 , 0) ∷ (0 , 1) ∷/' clients/Stock.agda
+(cd stock-saved && agda --compile --compile-dir=../stock-saved-out Main.agda)
+printf '%s\n' "o 4 4 2 $text a30 p1,99" | ./stock-saved-out/Main | head -n 2
+```
+
+```text
+there
+0,1 | 112 cut
+```
+
+## 8. Optional: the fuel rule for every run
+
+Skip this if you like. Nothing above depends on it. The proofs are newer than the tutorial revision, so they need a second copy, from [a later revision](https://github.com/trbarbour/cleap/tree/5a3df3da925f27308e7ec899c02aec2e32423e3e/agda). Your first copy stays as it is.
+
+Leave the first shell with `exit`. `cd -` then returns to your checkout.
+
+```bash
+later=5a3df3da925f27308e7ec899c02aec2e32423e3e
+proofs=$(mktemp -d)
+git archive "$later" agda | tar -x -C "$proofs" &&
+  cd "$proofs/agda" &&
+  nix-shell --pure toolchain.nix
+```
+
+Inside the new shell. The first check takes about three minutes, because it also checks the proofs that it imports.
+
+```bash
+cat > clients/FuelForAll.agda <<'AGDA'
+{-# OPTIONS --safe --cubical-compatible #-}
+module FuelForAll where
+
+open import Agda.Builtin.Nat using (_*_)
+open import Kics.Base
+open import Kics.Bag using (trans; sym)
+open import Kics.Runtime
+open import CA31A.Stock using (ask; joinedᴸ; ask-joined; joined-after)
+open import CA31A.Same using (joined-same)
+open import CA32A.Loops using (filled)
+open import CA32A.Exact using (finished; needs-all)
+open import CA32A.Problems using (for-x)
+
+-- At most 4 short and 2 long pieces, for EVERY run t: fuel 6 finishes.
+enough : (t : Nat) → ask joinedᴸ t 4 2 6 ≡ outcome (filled (4 *_) t 4 2) exhausted
+enough t = trans (sym (joined-same 0 t 4 2 6)) (finished 0 t 4 2 6 tt)
+
+-- Fuel 5 never does, whatever the solver budget k is.
+too-little : (k t : Nat) → Exhausted (status (ask-joined k t 4 2 5)) → ⊥
+too-little k t = needs-all k t 4 2 5
+
+-- A search that starts with "not four short pieces" already decided
+decided-first : joined-after 9 4 4 2 6 ((for-x , true) ∷ []) ≡ outcome ((0 , 1) ∷ []) exhausted
+decided-first = refl
+AGDA
+(cd clients && agda FuelForAll.agda)
+```
+
+[CA31A.Stock](../agda/clients/CA31A/Stock.agda) has the same `joined` and `ask` as your file. `enough` and `too-little` hold for every run `t`, where the checks of step 6 are single cases. In `decided-first` the answer (4,0) is gone although the fuel is 6. So the rule can't be used after a decision about one of the draws.
+
+Claim that fuel 5 is enough. Agda refuses it, since 4 + 2 isn't at most 5:
+
+```bash
+sed -i '/^enough/s/4 2 6/4 2 5/g' clients/FuelForAll.agda
+(cd clients && agda FuelForAll.agda)
+```
+
+Exit the shell with `exit`. The directory printed in step 1 is disposable, and so is the one in `$proofs`.
 
 ## Where to go next
 
