@@ -1,5 +1,19 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1379
+
+29 December 2026 · [Review](REVIEW-LEAN-AFTER-1379.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1379.md#dispatch) · [Main through #1437](https://github.com/trbarbour/cleap/tree/792233c37b65f754441c27bf58c994f6867b4e09)
+
+**Start here.** All 21 assignments have results. LU9, M179–187 and REP158–168 can start independently. Reserve LU9 for usability. Prioritise M179–181 and REP158–162. Claude checks ownership, schedules and merges.
+
+- **Try it.** [Getting started](GETTING-STARTED.md), [offline checklist](../scripts/lu8/OFFLINE.md) and [repairs](../scripts/lu8/REPAIRS.md). LU8 verified 78 replies in a fresh emulated NixOS guest. A human trial is still open.
+- **Shipped.** #1435 reads requested values by coefficients and divides rows before search. #1436 extends named repairs to named sums. #1437 answers any-result requests on up to eight supported alternatives. Requested values and repairs on choices remain open. Retain exact integer bound tightening, final-only widening and the 100 ms reporting rule.
+- **Pending at review.** [#1438](https://github.com/trbarbour/cleap/pull/1438) implements Tim's direct written-evidence choice. Keep the PR with its owner. Preserve the failed timing condition and repeat paired fallback measurements. No exception granted by this review.
+- **Search.** M173's one sum finds all 21,008 targeted M53 misses, already found by the bounded finder. Test passing a quick witness to the real command. M175 easy-first loses a point. Keep it off the default path.
+- **Proofs.** The interval is 6,399–6,427. REP151B leaves two empty-surplus cases. The [projection note](NOTE-LEAN-1379-FACES.md) reduces them experimentally to 1 + 106 six-field searches, all negative. Prove coverage and replay in Lean before raising the bound. REP154–155 leave 93 of 7,014 environments open. REP156–157 need proof-producing readers.
+
+Earlier dispatches and pending decisions below are historical.
+
 ## Current checkpoint after #1314
 
 28 December 2026 · [Review](REVIEW-LEAN-AFTER-1314.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1314.md#dispatch) · [Main at #1375](https://github.com/trbarbour/cleap/tree/5a3df3da925f27308e7ec899c02aec2e32423e3e)
