@@ -91,7 +91,7 @@ Geometric means for each family, divided by the client without a hunt:
 - **It is clearly slower for two,** both `three-hidden`: 32.2 ms for 10.4. In all five of these questions with an open status four rounds are too few, and 200,000 are enough.
 - **For the largest dependent draw both fail.** The hunt costs 12.5 ms of 173.2.
 - **A credit of 1,000 never finds a path here.**
-- In 13 of the 42 questions the first report already gives the status. Then no hunt runs, and a difference from credit 0 is noise. The 16.5 ms that the rule lost at most, and the 12.2 of the credit of 200,000, are of such a question that takes a second. Where a hunt ran, the rule lost at most 12.5 ms and the credit of 200,000 at most 8.8.
+- In 13 of the 42 questions the first report already gives the status. Then no hunt runs, and a difference from credit 0 is noise. The 16.5 ms that the rule lost at most, and the 12.2 of the credit of 200,000, are of such a question that takes a second. Where a hunt ran, the rule lost at most 12.5 ms and the credit of 200,000 at most 8.7.
 
 ## 7. Where the time goes
 
