@@ -176,7 +176,7 @@ def replies(out: Path) -> dict[tuple[str, str], dict[str, str]]:
                 checked(key, t["now"])
                 checked(key, t["new"])
         print(f"{name} | {c['all']} | {c['now']} | {c['new']} | {c['same']} | {c['numbers']} | {c['other']} | {c['gained']} | {c['lost']} | 0")
-    print("\neach reply with other numbers, now and new; `seen first` is what the look found")
+    print("\neach reply with other numbers, now and new")
     for k, t in text.items():
         if t["now"] != t["new"]:
             print(f"  {k[0]} {k[1]}: {t['now'].splitlines()[0]} // {t['new'].splitlines()[0]}")

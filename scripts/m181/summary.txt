@@ -1,0 +1,120 @@
+## Replies
+
+set | requests | answered now | new | same text | same answer, other numbers | other text | newly answered | lost or turned round | wrong numbers
+combined | 877 | 832 | 832 | 866 | 11 | 0 | 0 | 0 | 0
+choices | 48 | 44 | 44 | 48 | 0 | 0 | 0 | 0 | 0
+held | 114 | 114 | 114 | 88 | 26 | 0 | 0 | 0 | 0
+missed | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0
+
+each reply with other numbers, now and new
+  combined m170|fallbacks|Cleap/Bridge/M5Tests.lean:58:sum2.value: has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+  combined m170|fallbacks|Cleap/Bridge/M6Client.lean:63:capped.value: has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+  combined m170|fallbacks|Cleap/Bridge/M6Tests.lean:78:capped.value: has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+  combined m170|other|Cleap/Bridge/M9Tests.lean:215:under.any: has a result: 9, with a = 9, b = 9 and c = 9 // has a result: 5, with a = 5, b = 0 and c = 5
+  combined m170|later|Cleap/Tests/M115Tests.lean:237:spare.value: has a result: 4, with a = 2 and b = 2 // has a result: 4, with a = 1 and b = 3
+  combined m170|later|Cleap/Tests/NegFindTests.lean:285:unequal.value: has a result: 5, with a = 1 and b = 4 // has a result: 5, with a = 0 and b = 5
+  combined m170|back|trays(5, 0) 12: has a result: 12, with t = 12, a = 0 and b = 12 // has a result: 12, with t = 12, a = 6 and b = 0
+  combined m174|near|trays(5, 0): has a result: 5, with t = 5, a = 0 and b = 5 // has a result: 6, with t = 6, a = 3 and b = 0
+  combined m174|near|trays(12, 0): has a result: 12, with t = 12, a = 0 and b = 12 // has a result: 12, with t = 12, a = 6 and b = 0
+  combined m174|held|loose(0, 2000): has a result: 1, with t = 1, a = 0 and r = 2000 // has a result: 1, with t = 1, a = 0 and r = 1
+  combined m174|names|shades(10, 100): has a result: 150, with x = 5, x#2 = 78 and x#3 = 52 // has a result: 25, with x = 5, x#2 = 3 and x#3 = 2
+  held drawn0(0): has a result: 8, with a = 8, b = 8, c = 0, d = 0, e = 5, f = 5 and g = 0 // has a result: 10, with a = 7, b = 8, c = 1, d = 0, e = 0, f = 6 and g = 3
+  held drawn0(9): has a result: 15, with a = 12, b = 12, c = 0, d = 0, e = 0, f = 9 and g = 3 // has a result: 15, with a = 12, b = 13, c = 0, d = 0, e = 0, f = 10 and g = 3
+  held drawn0(30): has a result: 22, with a = 22, b = 21, c = 27, d = 0, e = 0, f = 14 and g = 0 // has a result: 25, with a = 22, b = 22, c = 0, d = 0, e = 0, f = 19 and g = 3
+  held drawn13(0): has a result: 0, with a = 0, b = 0, c = 0, d = 0, e = 0, f = 6 and g = 0 // has a result: 0, with a = 0, b = 0, c = 0, d = 2, e = 0, f = 0 and g = 0
+  held drawn13(9): has a result: 6, with a = 6, b = 0, c = 0, d = 2, e = 2, f = 0 and g = 0 // has a result: 1, with a = 1, b = 0, c = 0, d = 2, e = 0, f = 0 and g = 0
+  held drawn13(30): has a result: 5, with a = 4, b = 1, c = 7, d = 5, e = 2, f = 0 and g = 1 // has a result: 4, with a = 4, b = 0, c = 0, d = 2, e = 0, f = 0 and g = 0
+  held drawn15(0): has a result: 28, with a = 0, b = 5, c = 0, d = 2, e = 43, f = 49 and g = 28 // has a result: 9, with a = 0, b = 5, c = 0, d = 2, e = 17, f = 0 and g = 9
+  held drawn15(30): has a result: 38, with a = 0, b = 5, c = 0, d = 2, e = 63, f = 74 and g = 38 // has a result: 9, with a = 0, b = 5, c = 0, d = 2, e = 23, f = 0 and g = 9
+  held drawn21(0): has a result: 7, with a = 7, b = 9 and c = 0 // has a result: 4, with a = 4, b = 6 and c = 0
+  held drawn21(9): has a result: 7, with a = 7, b = 9 and c = 0 // has a result: 4, with a = 4, b = 6 and c = 0
+  held drawn21(30): has a result: 8, with a = 7, b = 10 and c = 1 // has a result: 7, with a = 7, b = 11 and c = 0
+  held drawn26(0): has a result: 38, with a = 0, b = 5, c = 0, d = 22 and e = 38 // has a result: 12, with a = 0, b = 5, c = 0, d = 6 and e = 12
+  held drawn26(9): has a result: 14, with a = 1, b = 5, c = 0, d = 6 and e = 13 // has a result: 12, with a = 0, b = 5, c = 0, d = 6 and e = 12
+  held forked2(0): has a result: 29, by alternative 1 of 2, with a = 29, b = 0, c = 12, d = 0, e = 9 and f = 0 // has a result: 6, by alternative 1 of 2, with a = 3, b = 0, c = 3, d = 1, e = 2 and f = 3
+  held forked2(9): has a result: 29, by alternative 1 of 2, with a = 29, b = 0, c = 12, d = 0, e = 9 and f = 0 // has a result: 8, by alternative 1 of 2, with a = 5, b = 2, c = 6, d = 1, e = 2 and f = 3
+  held forked5(0): has a result: 5, by alternative 1 of 2, with a = 5, b = 12, c = 1 and d = 0 // has a result: 5, by alternative 1 of 2, with a = 5, b = 3, c = 10 and d = 0
+  held forked5(9): has a result: 5, by alternative 1 of 2, with a = 5, b = 12, c = 1 and d = 0 // has a result: 5, by alternative 1 of 2, with a = 5, b = 3, c = 10 and d = 0
+  held forked5(30): has a result: 5, by alternative 1 of 2, with a = 5, b = 12, c = 1 and d = 0 // has a result: 5, by alternative 1 of 2, with a = 5, b = 5, c = 8 and d = 0
+  held forked6(0): has a result: 1, by alternative 1 of 2, with a = 0, b = 0, c = 2, d = 0 and e = 1 // has a result: 3, by alternative 1 of 2, with a = 0, b = 0, c = 2, d = 0 and e = 3
+  held forked6(9): has a result: 1, by alternative 1 of 2, with a = 0, b = 0, c = 2, d = 0 and e = 1 // has a result: 3, by alternative 1 of 2, with a = 0, b = 0, c = 2, d = 0 and e = 3
+  held forked6(30): has a result: 15, by alternative 1 of 2, with a = 14, b = 1, c = 2, d = 0 and e = 1 // has a result: 3, by alternative 1 of 2, with a = 0, b = 6, c = 6, d = 0 and e = 3
+  held forked8(0): has a result: 6, by alternative 1 of 2, with a = 1, b = 0 and c = 5 // has a result: 4, by alternative 1 of 2, with a = 4, b = 0 and c = 0
+  held forked8(9): has a result: 6, by alternative 1 of 2, with a = 1, b = 0 and c = 5 // has a result: 4, by alternative 1 of 2, with a = 4, b = 0 and c = 0
+  held forked9(0): has a result: 10, by alternative 1 of 2, with a = 1, b = 0, c = 6, d = 0, e = 5 and f = 9 // has a result: 0, by alternative 1 of 2, with a = 0, b = 0, c = 1, d = 0, e = 0 and f = 0
+  held forked9(9): has a result: 0, by alternative 1 of 2, with a = 0, b = 0, c = 0, d = 8, e = 2 and f = 0 // has a result: 0, by alternative 1 of 2, with a = 0, b = 0, c = 2, d = 0, e = 0 and f = 0
+  held forked9(30): has a result: 0, by alternative 1 of 2, with a = 0, b = 0, c = 0, d = 15, e = 2 and f = 0 // has a result: 0, by alternative 1 of 2, with a = 0, b = 0, c = 6, d = 0, e = 0 and f = 0
+  missed missed(0): asked the query's table, as `#logic_neg_show` does, since the fast search found nothing more to try: // has a result: 6, with a = 6, b = 3, c = 0, d = 6, e = 0 and f = 0
+  missed missed(1): asked the query's table, as `#logic_neg_show` does, since the fast search found nothing more to try: // has a result: 6, with a = 6, b = 3, c = 0, d = 6, e = 0 and f = 0
+
+attempts for a plain query 199, and replies with other numbers than the attempt's 0
+
+## The look and the search by themselves, for each search of a request
+
+set | search says | look | searches | the same numbers | ms of all looks | ms of all searches | longest look | longest search
+choices | no | nothing | 83 | 0 | 10.0 | 35.6 | 0.33 | 1.18
+choices | stopped | nothing | 6 | 0 | 1.2 | 936.3 | 0.27 | 181.81
+choices | yes | nothing | 8 | 0 | 0.5 | 2.3 | 0.27 | 1.37
+choices | yes | sees one | 36 | 36 | 3.5 | 7.9 | 0.31 | 1.31
+combined | no | nothing | 531 | 0 | 138.7 | 618.3 | 1.66 | 36.50
+combined | yes | nothing | 80 | 0 | 28.7 | 219.1 | 1.47 | 70.03
+combined | yes | sees one | 201 | 190 | 41.1 | 86.3 | 0.90 | 3.76
+held | no | nothing | 83 | 0 | 22.9 | 75.9 | 0.46 | 1.38
+held | yes | nothing | 13 | 0 | 4.0 | 332.7 | 0.49 | 104.56
+held | yes | sees one | 48 | 11 | 11.0 | 339.3 | 0.43 | 59.56
+missed | stopped | sees one | 2 | 0 | 0.6 | 73.8 | 0.32 | 40.87
+
+## Times
+
+medians of 5 turns; ratios are new against the mean of the two times now
+
+set | answer | requests | s now | new | now again | ratio | heartbeats | request by request: median | 95% | largest | largest loss ms | largest gain ms
+combined | with a result | 291 | 48.70 | 49.04 | 48.74 | 1.007 | 1.000 | 0.994 | 1.210 | 1.330 | 137 | 133
+combined | without | 541 | 88.56 | 88.01 | 89.63 | 0.988 | 1.001 | 0.996 | 1.163 | 1.414 | 93 | 540
+combined | open | 45 | 15.19 | 15.02 | 15.48 | 0.979 | 1.000 | 0.976 | 1.094 | 1.192 | 95 | 85
+choices | with a result | 29 | 5.22 | 5.23 | 5.37 | 0.988 | 1.000 | 0.998 | 1.152 | 1.335 | 41 | 117
+choices | without | 15 | 2.84 | 2.88 | 2.69 | 1.043 | 1.001 | 1.025 | 1.114 | 1.232 | 52 | 12
+choices | open | 4 | 9.06 | 9.15 | 8.93 | 1.017 | 1.000 | 0.984 | 1.126 | 1.157 | 286 | 232
+held | with a result | 46 | 10.23 | 10.42 | 10.63 | 0.999 | 1.000 | 0.993 | 1.125 | 1.318 | 69 | 66
+held | without | 68 | 11.46 | 11.37 | 11.42 | 0.994 | 1.001 | 0.977 | 1.131 | 1.228 | 39 | 35
+missed | with a result | 2 | 1.13 | 0.45 | 1.24 | 0.380 | 0.250 | 0.350 | 0.350 | 0.410 | -348 | 387
+all | with a result | 368 | 65.28 | 65.15 | 65.98 | 0.993 | 0.982 | 0.993 | 1.204 | 1.335 | 137 | 387
+all | without | 624 | 102.86 | 102.27 | 103.74 | 0.990 | 1.001 | 0.995 | 1.159 | 1.414 | 93 | 540
+all | open | 49 | 24.25 | 24.17 | 24.42 | 0.993 | 1.000 | 0.982 | 1.149 | 1.192 | 286 | 232
+
+more than 100 ms slower: choices tests|stops(6) 2296, 2550, 2231; choices m178|nine(7) 1040, 1243, 1110; combined m170|ada by a guard|7 hours, times 1, by a guard 1204, 1291, 1105; combined m170|ada by a guard|7 hours, times 4, by a guard 1049, 1174, 1095
+the largest losses, ms now, new, now again: choices tests|stops(6) 2296, 2550, 2231; choices m178|nine(7) 1040, 1243, 1110; combined m170|ada by a guard|7 hours, times 1, by a guard 1204, 1291, 1105; combined m170|ada by a guard|7 hours, times 4, by a guard 1049, 1174, 1095; combined m170|ada|7 hours, times 4 1021, 1159, 1103; combined m170|named|fork(2, 2) 5 595, 707, 629; combined m170|ada by a guard|0 hours, times 1, by a guard 1119, 1188, 1070; combined m170|named|fork(2, 2) 4 493, 571, 464
+the largest gains: combined m170|other|Cleap/Tests/M19Tests.lean:73:pinned.value 7729, 7503, 8358; missed missed(0) 507, 209, 683; missed missed(1) 621, 242, 558; choices m178|nine(5) 1118, 1011, 1369; combined m170|ada by a guard|9 hours, times 1000000000, by a guard 1152, 955, 1108; combined m170|other|Cleap/Bridge/M7MaxTests.lean:36:maxF.value 680, 596, 790; combined m170|ada by a guard|7 hours, times 1000000000, by a guard 1189, 1130, 1339; combined m170|ada|0 hours, times 1 943, 865, 1032
+noise, the two times now: median 7.8 ms, 95% 50, largest 630
+
+## With less than the usual limit
+
+limit in thousands of heartbeats | requests | answered now | new | only now | only new
+500 | 50 | 0 | 0 | 0 [] | 0
+1000 | 50 | 5 | 5 | 0 [] | 0
+2000 | 50 | 12 | 17 | 0 [] | 5
+4000 | 50 | 44 | 44 | 0 [] | 0
+8000 | 50 | 50 | 50 | 0 [] | 0
+16000 | 50 | 50 | 50 | 0 [] | 0
+50000 | 50 | 50 | 50 | 0 [] | 0
+
+## Step M143A's 941 recorded requests
+
+the same reply 927; lost or turned round 0 []
+  yes: 333, heartbeats 0.9875
+  no: 538, heartbeats 1.0003
+  open: 70, heartbeats 1.0000
+  places|437 sum2 (v2 5): has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+  places|484 capped (ask (capped.input 2 5) 5): has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+  places|629 under (Request.any (under.input 5 9)): has a result: 9, with a = 9, b = 9 and c = 9 // has a result: 5, with a = 5, b = 0 and c = 5
+  places|460 capped (Request.value (capped.input 2 5) (.ofNat 5)): has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+  sample|digits:5: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits: // has a result: 0, with x0 = 0, x1 = 1, x2 = 0 and x3 = 0
+  sample|digits:13: has a result: 2, with x0 = 2, x1 = 0, x2 = 0 and x3 = 2 // has a result: 2, with x0 = 2, x1 = 1, x2 = 0 and x3 = 3
+  sample|digits:17: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits: // has a result: 0, with x0 = 0, x1 = 0, x2 = 0, x3 = 2 and x4 = 0
+  sample|digits:18: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits: // has a result: 2, with x0 = 2, x1 = 0, x2 = 2, x3 = 0 and x4 = 3
+  fallbacks|Cleap/Bridge/M6Client.lean:63:capped.value: has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+  later|Cleap/Tests/NegFindTests.lean:285:unequal.value: has a result: 5, with a = 1 and b = 4 // has a result: 5, with a = 0 and b = 5
+  fallbacks|Cleap/Bridge/M6Tests.lean:78:capped.value: has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
+  other|Cleap/Bridge/M9Tests.lean:215:under.any: has a result: 9, with a = 9, b = 9 and c = 9 // has a result: 5, with a = 5, b = 0 and c = 5
+  later|Cleap/Tests/M115Tests.lean:237:spare.value: has a result: 4, with a = 2 and b = 2 // has a result: 4, with a = 1 and b = 3
+  fallbacks|Cleap/Bridge/M5Tests.lean:58:sum2.value: has a result: 5, with a = 3 and b = 2 // has a result: 5, with a = 2 and b = 3
