@@ -58,7 +58,13 @@ class Query:
 
     def lean(self, form: str) -> str:
         free = "".join(f"  let {x} : N := free\n" for x in (*self.inputs, *self.unknowns))
-        out = lambda xs: self.spelled(xs) if form == "written" else xs  # noqa: E731
+
+        def out(xs: tuple[str, ...]) -> tuple[str, ...]:
+            return self.spelled(xs) if form == "written" else xs
+
+        def side(s: Sum) -> str:
+            return " + ".join([*out(s[0]), *([str(s[1])] if s[1] or not s[0] else [])])
+
         lets, equations = "", []
         for x, parts in self.names:
             if form == "shared":
@@ -66,7 +72,6 @@ class Query:
             elif form == "explicit":
                 lets += f"  let {x} : N := free\n"
                 equations.append(f"atom!({x} = {' + '.join(parts)})")
-        side = lambda s: " + ".join([*out(s[0]), *([str(s[1])] if s[1] or not s[0] else [])])  # noqa: E731
         guards = [f"atom!({x} ≤ {self.most})" for x in self.unknowns] + equations + [f"atom!({side(a)} {r} {side(b)})" for a, r, b in self.guards]
         name = f"{self.name}_{form}"
         return (f"@[logic] def {name} : N :=\n{free}{lets}  {' &> '.join(guards)} &> {added(out(self.result))}\n"
@@ -111,9 +116,12 @@ def queries() -> list[Query]:
                 parts.append(rng.choice(inputs))
             names.append((x, tuple(parts)))
         said = [n for n, _ in names]
+
+        def refs(said: list[str] = said, unknowns: tuple[str, ...] = unknowns, inputs: tuple[str, ...] = inputs) -> list[str]:
+            return [rng.choice((*said, *said, *unknowns))] + ([rng.choice(inputs)] if rng.random() < 0.5 else [])
+
         guards: list[tuple[Sum, str, Sum]] = []
         for _ in range(rng.choice((3, 4))):
-            refs = lambda: [rng.choice((*said, *said, *unknowns))] + ([rng.choice(inputs)] if rng.random() < 0.5 else [])  # noqa: B023, E731
             left, right = refs(), refs()
             if rng.random() < 0.5:
                 right = [rng.choice(inputs)]
