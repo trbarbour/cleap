@@ -1,0 +1,4 @@
+# Step REP154 (doc/TASK-LEAN-AFTER-1314.md): weights that aren't whole for environments with one value.
+Cleap/Bridge/REP154Carry.lean
+Cleap/Bridge/REP154Parts.lean
+Cleap/Tests/REP154Six.lean
