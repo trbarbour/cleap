@@ -1,0 +1,11 @@
+# Step CA34H. ../gate.py explains the kinds.
+driver	ca34h/Main.agda	--cubical-compatible	CA34H.Program as a program; what ca34h/run.py compares, counts and times
+library	ca34h/ca34h.agda-lib	name: cleap-agda-ca34h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34H/Cliques.agda	--safe --cubical-compatible
+core-root	clients/CA34H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34H/Covers.agda	--safe --cubical-compatible
+core-root	clients/CA34H/Right.agda	--safe --cubical-compatible
+support-root	clients/CA34H/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA34H/FourTogether.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34H/NotApart.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34H/OneMissing.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
