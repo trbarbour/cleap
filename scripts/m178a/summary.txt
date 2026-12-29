@@ -1,0 +1,154 @@
+## Steps M170's and M174's 877 requests
+
+the same text as step M170A recorded: 852
+  m170|other|Cleap/Bridge/M8Tests.lean:40:sides.any: no, now no (search)
+  m170|other|Cleap/Bridge/M8Tests.lean:45:sidesBare.any: open, now no (search)
+  m174|other|chosen(2, 2): open, now yes (search)
+  m174|existing|M8Tests.lean:40:sides.any: no, now no (search)
+  m174|existing|M8Tests.lean:45:sidesBare.any: open, now no (search)
+  m174|existing|either1: no, now no (search)
+  m174|existing|either10: yes, now yes (search)
+  m174|existing|split4: no, now no (search)
+  m174|existing|split13: no, now no (search)
+  m170|other|Cleap/Bridge/M8Tests.lean:41:sides.any: yes, now yes (search)
+  m170|other|Cleap/Bridge/M8Tests.lean:251:readTwice.any: no, now no (search)
+  m174|other|chosen(3, 2): open, now no (search)
+  m174|existing|M8Tests.lean:41:sides.any: yes, now yes (search)
+  m174|existing|M8Tests.lean:251:readTwice.any: no, now no (search)
+  m174|existing|either2: no, now no (search)
+  m174|existing|either24: yes, now yes (search)
+  m174|existing|split7: yes, now yes (search)
+  m174|existing|split35: yes, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:56:maxF.any: yes, now yes (search)
+  m174|other|chosen(0, 5): open, now yes (search)
+  m174|existing|M7MaxTests.lean:56:maxF.any: yes, now yes (search)
+  m174|existing|either0: yes, now yes (search)
+  m174|existing|either7: no, now no (search)
+  m174|existing|split0: yes, now yes (search)
+  m174|existing|split10: yes, now yes (search)
+
+## Step M143A's 941 recorded requests
+
+the same reply 931; lost or turned round 0 []; heartbeats -1.3%
+  yes (table) to yes (search): 4
+  no (table) to no (search): 4
+  open (table) to no (search): 2
+  places|513 maxF (Request.any (maxF.input 3 3))
+    "asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:\nhas a result: 0, with a = 0 and b = 0 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+    'has a result: 0, by alternative 1 of 2, with a = 0 and b = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself'
+  places|582 sides (Request.any (sides.input 3 2))
+    "asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:\ncertified: no result at this input, by the rule alternatives (tree alternatives(guardsClash(guard 2, private numbers at least 3, 0), guardsClash(cycle of 2 differences)); every total output excluded)\nreason: none of the 2 alternatives has a result:\n  alternative 1 (left): no result, since guard 2 fails at private numbers 3, 0 and above, where the other guards allow nothing smaller\n  alternative 2 (right): no result, since the guards contradict one another: b ≥ a (guard 1), a ≥ b + 1 (guard 2); together b ≥ b + 1\ncuts of the round, beside the outcome: budget cut at stage 2"
+    "no result at this input, since no alternative has one:\nalternative 1 of 2, since these can't hold together:\n  guard 1: 3 ≤ a\n  guard 2: a ≤ 2\nalternative 2 of 2, since these can't hold together:\n  guard 1: a ≤ b\n  guard 2: b + 1 ≤ a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  places|583 sides (Request.any (sides.input 2 3))
+    "asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:\nhas a result: 2, with a = 2 and b = 0 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+    'has a result: 2, by alternative 1 of 2, with a = 2 and b = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself'
+  places|586 sidesBare (Request.any (sidesBare.input 3 2))
+    'asked the query\'s table, as `#logic_neg_show` does, since the query isn\'t a plain list of guards with a sum as its result:\nunanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)\nreason: no result: on every alternative the guards clash; the rule alternatives, which certifies this, is not in the table\ncuts of the round, beside the outcome: budget cut at stage 2'
+    "no result at this input, since no alternative has one:\nalternative 1 of 2, since these can't hold together:\n  guard 1: 3 ≤ a\n  guard 2: a ≤ 2\nalternative 2 of 2, since these can't hold together:\n  guard 1: a ≤ b\n  guard 2: b + 1 ≤ a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  places|601 readTwice (Request.any (readTwice.input 4))
+    "asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:\ncertified: no result at this input, by the rule alternatives (tree alternatives(guardsClash(guard 1, private numbers at least 5), guardsClash(guard 1, private numbers at least 4)); every total output excluded)\nreason: none of the 2 alternatives has a result:\n  alternative 1 (left): no result, since guard 1 fails at private numbers 5 and above, where the other guards allow nothing smaller\n  alternative 2 (right): no result, since guard 1 fails at private numbers 4 and above, where the other guards allow nothing smaller\ncuts of the round, beside the outcome: budget cut at stage 2"
+    "no result at this input, since no alternative has one:\nalternative 1 of 2, since these can't hold together:\n  guard 1: a ≤ 4\n  guard 2: 5 ≤ a\nalternative 2 of 2, since these can't hold together:\n  guard 1: a ≤ 3\n  guard 2: 4 ≤ a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  other|Cleap/Bridge/M8Tests.lean:40:sides.any
+    "asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:\ncertified: no result at this input, by the rule alternatives (tree alternatives(guardsClash(guard 2, private numbers at least 3, 0), guardsClash(cycle of 2 differences)); every total output excluded)\nreason: none of the 2 alternatives has a result:\n  alternative 1 (left): no result, since guard 2 fails at private numbers 3, 0 and above, where the other guards allow nothing smaller\n  alternative 2 (right): no result, since the guards contradict one another: b ≥ a (guard 1), a ≥ b + 1 (guard 2); together b ≥ b + 1\ncuts of the round, beside the outcome: budget cut at stage 2"
+    "no result at this input, since no alternative has one:\nalternative 1 of 2, since these can't hold together:\n  guard 1: 3 ≤ a\n  guard 2: a ≤ 2\nalternative 2 of 2, since these can't hold together:\n  guard 1: a ≤ b\n  guard 2: b + 1 ≤ a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  other|Cleap/Bridge/M8Tests.lean:251:readTwice.any
+    "asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:\ncertified: no result at this input, by the rule alternatives (tree alternatives(guardsClash(guard 1, private numbers at least 5), guardsClash(guard 1, private numbers at least 4)); every total output excluded)\nreason: none of the 2 alternatives has a result:\n  alternative 1 (left): no result, since guard 1 fails at private numbers 5 and above, where the other guards allow nothing smaller\n  alternative 2 (right): no result, since guard 1 fails at private numbers 4 and above, where the other guards allow nothing smaller\ncuts of the round, beside the outcome: budget cut at stage 2"
+    "no result at this input, since no alternative has one:\nalternative 1 of 2, since these can't hold together:\n  guard 1: a ≤ 4\n  guard 2: 5 ≤ a\nalternative 2 of 2, since these can't hold together:\n  guard 1: a ≤ 3\n  guard 2: 4 ≤ a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+  other|Cleap/Bridge/M8Tests.lean:41:sides.any
+    "asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:\nhas a result: 2, with a = 2 and b = 0 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+    'has a result: 2, by alternative 1 of 2, with a = 2 and b = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself'
+  other|Cleap/Bridge/M7MaxTests.lean:56:maxF.any
+    "asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:\nhas a result: 0, with a = 0 and b = 0 (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)\ncuts of the round, beside the outcome: budget cut at stage 2"
+    'has a result: 0, by alternative 1 of 2, with a = 0 and b = 0\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself'
+  other|Cleap/Bridge/M8Tests.lean:45:sidesBare.any
+    'asked the query\'s table, as `#logic_neg_show` does, since the query isn\'t a plain list of guards with a sum as its result:\nunanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)\nreason: no result: on every alternative the guards clash; the rule alternatives, which certifies this, is not in the table\ncuts of the round, beside the outcome: budget cut at stage 2'
+    "no result at this input, since no alternative has one:\nalternative 1 of 2, since these can't hold together:\n  guard 1: 3 ≤ a\n  guard 2: a ≤ 2\nalternative 2 of 2, since these can't hold together:\n  guard 1: a ≤ b\n  guard 2: b + 1 ≤ a\nfound by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
+
+## Queries with choices, medians of 3
+
+42 replies about step M178's queries read from their text alone, and right
+
+set | requests | answered: before | now | s: before | now | before again | kilo-heartbeats: before | now
+m178 | 44 | 27 | 42 | 56.9 | 6.3 | 56.8 | 487286 | 43834
+tests | 4 | 2 | 2 | 7.4 | 6.0 | 7.3 | 66904 | 52129
+other | 6 | 0 | 3 | 1.5 | 0.9 | 1.7 | 11470 | 6623
+existing | 20 | 18 | 19 | 5.9 | 1.7 | 5.9 | 47778 | 10525
+all | 74 | 47 | 66 | 71.7 | 14.8 | 71.7 | 613438 | 113111
+more than 100 ms slower: tests halts(6) 326 ms; tests stops(6) 112 ms
+the largest losses, ms: tests halts(6): 3264, 3591; tests stops(6): 1711, 1822; m178 nine(5): 830, 878; other capped(2, 2): 217, 227; m178 plain(0, 0): 75, 81; other capped(3, 2): 206, 211; existing A4Tests.lean:188:cs.any: 143, 147; m178 plain(8, 13): 65, 68
+
+each request: before, now; ms before, now, before again; kilo-heartbeats before, now
+  m178 ride(14, 3): yes, yes; 140, 63, 134; 1234, 471
+  m178 ride(21, 3): yes, yes; 133, 63, 132; 1228, 471
+  m178 ride(22, 3): no, no; 233, 67, 232; 2128, 369
+  m178 ride(12, 2): no, no; 232, 63, 230; 2138, 367
+  m178 ride(8, 2): yes, yes; 181, 67, 183; 1627, 471
+  m178 ride(0, 0): yes, yes; 180, 66, 179; 1563, 463
+  m178 rideLoose(14, 3): yes, yes; 136, 63, 136; 1200, 448
+  m178 rideLoose(22, 3): yes, yes; 176, 59, 178; 1534, 427
+  m178 rideLoose(12, 2): yes, yes; 174, 58, 173; 1522, 427
+  m178 rideLoose(1000000000, 0): open, yes; 470, 62, 476; 6930, 426
+  m178 tariff(5, 25): yes, yes; 181, 63, 181; 1572, 448
+  m178 tariff(9, 47): yes, yes; 139, 61, 144; 1196, 431
+  m178 tariff(9, 46): no, no; 248, 61, 244; 2143, 342
+  m178 tariff(8, 40): yes, yes; 192, 65, 198; 1611, 448
+  m178 tariff(6, 29): no, no; 247, 64, 250; 2073, 342
+  m178 pack3(16): yes, yes; 189, 75, 206; 1622, 543
+  m178 pack3(45): yes, yes; 234, 72, 232; 1980, 521
+  m178 pack3(35): yes, yes; 319, 79, 333; 2853, 559
+  m178 pack3(21): no, no; 547, 95, 538; 5453, 441
+  m178 pack3(13): no, no; 412, 89, 401; 4007, 439
+  m178 pack3(8): no, no; 490, 101, 465; 3945, 441
+  m178 pairUp(6, 6): open, yes; 610, 144, 501; 4411, 1045
+  m178 pairUp(7, 9): open, yes; 583, 140, 521; 4413, 1049
+  m178 pairUp(7, 8): open, no; 509, 166, 497; 4413, 859
+  m178 pairUp(2, 3): open, yes; 497, 139, 501; 4413, 1046
+  m178 pairUp(9, 12): open, yes; 496, 137, 517; 4413, 1050
+  m178 pairUp(9, 11): open, no; 504, 164, 494; 4413, 859
+  m178 eight(6): open, yes; 977, 269, 966; 8168, 2172
+  m178 eight(12): open, yes; 976, 270, 984; 8168, 2178
+  m178 eight(15): open, yes; 977, 269, 975; 8168, 2181
+  m178 eight(16): open, no; 961, 386, 957; 8168, 1920
+  m178 wall(4, 1): yes, yes; 2824, 83, 2801; 26676, 626
+  m178 wall(5, 1): open, no; 5801, 97, 5746; 51605, 511
+  m178 wall(5, 0): yes, yes; 284, 100, 284; 2419, 681
+  m178 wall(0, 1): yes, yes; 2885, 86, 2900; 26634, 622
+  m178 wall(30, 900): open, no; 5942, 92, 6296; 54043, 511
+  m178 walls(5, 0): yes, yes; 295, 103, 292; 2499, 728
+  m178 walls(5, 1): open, no; 12991, 97, 12161; 98425, 558
+  m178 walls(12, 1000): open, no; 11623, 101, 12314; 101040, 559
+  m178 plain(5, 8): yes, yes; 79, 80, 80; 520, 520
+  m178 plain(8, 13): no, no; 65, 68, 64; 323, 323
+  m178 plain(0, 0): yes, yes; 75, 81, 78; 509, 509
+  m178 nine(5): open, open; 830, 878, 847; 6943, 7016
+  m178 nine(7): open, open; 867, 864, 823; 6943, 7016
+  tests stops(4): yes, yes; 822, 199, 813; 8207, 1646
+  tests stops(6): open, open; 1711, 1822, 1665; 15486, 16888
+  tests halts(5): yes, yes; 1624, 358, 1748; 15019, 2819
+  tests halts(6): open, open; 3264, 3591, 3047; 28192, 30776
+  other chosen(2, 2): open, yes; 313, 93, 300; 2225, 631
+  other chosen(3, 2): open, no; 309, 88, 308; 2229, 466
+  other chosen(0, 5): open, yes; 287, 103, 403; 2229, 634
+  other capped(2, 2): open, open; 217, 227, 213; 1593, 1628
+  other capped(3, 2): open, open; 206, 211, 219; 1597, 1632
+  other capped(0, 5): open, open; 213, 212, 207; 1597, 1632
+  existing A4Tests.lean:188:cs.any: no, no; 143, 147, 144; 1001, 1013
+  existing A4Tests.lean:190:cs.any: open, open; 141, 138, 138; 980, 992
+  existing M7MaxTests.lean:56:maxF.any: yes, yes; 184, 84, 228; 1421, 553
+  existing M8Tests.lean:40:sides.any: no, no; 1069, 71, 1044; 9733, 395
+  existing M8Tests.lean:41:sides.any: yes, yes; 166, 70, 167; 1241, 501
+  existing M8Tests.lean:44:unreadSide.any: no, no; 319, 315, 279; 2040, 2280
+  existing M8Tests.lean:45:sidesBare.any: open, no; 1054, 70, 1014; 9774, 395
+  existing M8Tests.lean:251:readTwice.any: no, no; 237, 76, 240; 1738, 374
+  existing either0: yes, yes; 148, 60, 149; 1071, 408
+  existing either1: no, no; 362, 60, 342; 3028, 327
+  existing either2: no, no; 380, 68, 438; 3030, 330
+  existing either7: no, no; 367, 60, 348; 3125, 327
+  existing either10: yes, yes; 187, 62, 196; 1469, 412
+  existing either24: yes, yes; 191, 61, 192; 1481, 411
+  existing split0: yes, yes; 120, 50, 119; 856, 321
+  existing split4: no, no; 187, 55, 189; 1364, 258
+  existing split7: yes, yes; 158, 52, 226; 1170, 324
+  existing split10: yes, yes; 130, 50, 124; 902, 323
+  existing split13: no, no; 194, 54, 189; 1387, 258
+  existing split35: yes, yes; 129, 50, 125; 967, 323

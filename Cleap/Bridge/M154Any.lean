@@ -136,14 +136,20 @@ def claim (t : Target) (k : Known) (found : NegFind.Direct) : MetaM Claim := do
 /-- The query without names, where it has that form. -/
 def body {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Tm Γ a := (plain e Sum.var).getD e
 
+/-- The command's own reading. This variant has no part for choices (step M178A). -/
+def own (a : Asked) : MetaM (Except Why (Problem × NegFind.Meaning)) := do
+  return (← NegFind.problem a).bind fun
+    | .plain p claim => .ok (p, claim)
+    | .choice .. => .error (.outside .form)
+
 /-- **`NegFind.problem`, but with this reading for "any result" where the query isn't a plain list of guards.** If it isn't of this form either, the command's own reading stays, which is step M163's. -/
 def problem (a : Asked) : MetaM (Except Why (Problem × NegFind.Meaning)) := do
-  if a.isValue then return ← NegFind.problem a
+  if a.isValue then return ← own a
   let t ← Target.of a
   let k ← t.known
-  let some (some .form) ← NegFind.read? (Option NegFind.Outside) (← mkAppM ``NegFind.outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | NegFind.problem a
+  let some (some .form) ← NegFind.read? (Option NegFind.Outside) (← mkAppM ``NegFind.outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | own a
   let some rows ← NegFind.read? (Option (Nat × List Con)) (← mkAppM ``anyRows #[k.nums, t.body]) | return .error (.unread "guards")
-  let some (n, gs) := rows | NegFind.problem a
+  let some (n, gs) := rows | own a
   return .ok (⟨k, ← mkAppM ``body #[t.body], ``NegFind.numberOf, ← NegFind.allNames n a.type.getAppArgs, gs⟩, claim t k)
 
 /-- `NegFind.answer`, word for word, but with `problem` above. -/
@@ -174,6 +180,6 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
 
 /-- `NegFind.respond` with `answer` above. -/
 def respond (a : Asked) (lim : M92Joint.Limits := NegFind.limits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM Reply := do
-  after watch a (← NegFind.withShare part (answer watch a lim).run)
+  after watch a (← NegFind.withShare part (.direct <$> answer watch a lim).run)
 
 end Cleap.Bridge.M154Any

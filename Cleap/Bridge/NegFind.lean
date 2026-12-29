@@ -1,12 +1,13 @@
-import Cleap.Bridge.M143Sums
 import Cleap.Bridge.M144Stops
-import Cleap.Bridge.M163Any
-import Cleap.Bridge.NegFindChange
+import Cleap.Bridge.M170Value
+import Cleap.Bridge.M174Divide
+import Cleap.Bridge.M171Seek
+import Cleap.Bridge.M178Find
 
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -15,10 +16,11 @@ doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md; doc/reports/REPORT-M14
 It says that the query has a result, with the private numbers, or that it has none, with the guards that can't hold together. **It asks about the query, and its table isn't
 used.** So it can answer where the table, as `#logic_neg_show` displays it, has no rule that applies.
 
-* **The request** is read in rows (`problem`). A requested value of a result that is a sum, a total for instance, has rows too (step M143). For any result, a query may give names to sums, also between
-  its guards, and use them again (step M163).
-* **The search** is an untrusted program with limits of its own (`commandLimits`). **Lean's kernel checks what the message says**, on the query's own term and input.
-* **How one input has to change** is added where the user names it (step M167A), and only there:
+* **The request** is read in rows (`problem`). A query may give names to sums, also between its guards, and use them again, for any result (step M163) and for a requested value (step M170). So a number that
+  the command displays can be asked back.
+* **The search** is an untrusted program with limits of its own (`commandLimits`). It gets each guard divided by the common divisor of its coefficients (step M174). **Lean's kernel checks what the message says**, on the query's own term and input.
+* **A query with a choice between sums** is read as its alternatives, and each has a search of its own (step M178A). One with a result is enough, and "no result" needs evidence against each.
+* **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171):
 
 ```
 #logic_neg_find (changing := budget) ans
@@ -37,12 +39,13 @@ open Lean Meta Elab
 open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegTableGen (operandNames)
 open Cleap.Bridge.LeastPoint (Con)
-open Cleap.Bridge.M144Stops (Watch First Stage within over look after)
+open Cleap.Bridge.M144Stops (Watch First Stage within over after)
+open Cleap.Bridge.M174Divide (look)
 
 /-- **What the search is asked.** -/
 structure Problem where
   known : Known
-  /-- The query, with its result as one plain sum where the requested value needs that. -/
+  /-- The query as it was written. -/
   body : Expr
   /-- What computes the result from the private numbers, the inputs and `body`. -/
   number : Name
@@ -52,34 +55,37 @@ structure Problem where
 /-- What an answer of the search means: the statement for the kernel, with its proof. -/
 abbrev Meaning := Direct → MetaM Claim
 
-/-- The request in rows, or why the search isn't for it. **A requested value whose equation isn't read as it stands, or whose result is no sum, is read once more with the result as one plain sum.**
-For any result, a query that isn't a plain list of guards is read once more with its names for sums (step M163). -/
-def problem (a : Asked) : MetaM (Except Why (Problem × Meaning)) := do
+/-- **What the request asks for**: one search, or one for each alternative of a query with choices (step M178A). `μ` is what gives an answer its meaning, here always `Meaning`. It is a parameter so that the theorems which Lean
+makes for this type don't speak of `MetaM`. -/
+inductive Task (μ : Type) where
+  | plain (p : Problem) (claim : μ)
+  | choice (t : Target) (k : Known) (ways : List M178Find.Way)
+
+/-- **The request in rows**, or why the search isn't for it. A plain list of guards is read as it stands where any result will do. A requested value is always read by coefficients (step M170), and so is any result of a query that
+gives names to sums (step M163). If a query for any result isn't read so either, it may have choices, and then each alternative is read. -/
+def problem (a : Asked) : MetaM (Except Why (Task Meaning)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
-  let finish (body rows : Expr) (claim : Meaning) : MetaM (Except Why (Problem × Meaning)) := do
-    let some (n, gs) ← read? (Nat × List Con) rows | return .error (.unread "guards")
-    return .ok (⟨k, body, ``numberOf, privateNames n (← operandNames a.type.getAppArgs), gs⟩, claim)
-  match w with
-  | none => finish t.body (← mkAppM ``rows #[k.nums, t.body, k.value]) fun d => d.claim t k
-  | some w =>
-    if !a.isValue && w == .form then
-      let some rows ← read? (Option (Nat × List Con)) (← mkAppM ``M163Any.anyRows #[k.nums, t.body]) | return .error (.unread "guards")
-      let some (n, gs) := rows | return .error (.outside w)
-      return .ok (⟨k, t.body, ``M163Any.numberOf, ← allNames n a.type.getAppArgs, gs⟩, M163Any.claim t k)
-    unless a.isValue && (w == .value || w == .form) do return .error (.outside w)
-    let body ← mkAppM ``M143Flat.flat #[t.body]
-    let some isSum ← read? Bool (← mkAppM ``AnyWitness.sumBody #[body]) | return .error (.unread "query")
-    unless isSum do return .error (.outside w)
-    finish body (← mkAppM ``M143Sums.sumRows #[k.nums, body, k.value]) (M143Sums.claim t k)
+  let coefficients (rows : Expr) (claim : Target → Known → Meaning) (otherwise : MetaM (Except Why (Task Meaning))) : MetaM (Except Why (Task Meaning)) := do
+    let some rows ← read? (Option (Nat × List Con)) rows | return .error (.unread "guards")
+    let some (n, gs) := rows | otherwise
+    return .ok (.plain ⟨k, t.body, ``M163Any.numberOf, ← allNames n a.type.getAppArgs, gs⟩ (claim t k))
+  if let some w := w then if w matches .supplied | .listing | .input then return .error (.outside w)
+  if a.isValue then return ← coefficients (← mkAppM ``M170Value.valueRows #[k.nums, t.body, k.value]) M170Value.claim (return .error (.outside .form))
+  if w.isSome then
+    return ← coefficients (← mkAppM ``M163Any.anyRows #[k.nums, t.body]) M163Any.claim do
+      return (← M178Find.alternatives k t.body a.type.getAppArgs).map (.choice t k)
+  let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
+  return .ok (.plain ⟨k, t.body, ``numberOf, privateNames n (← operandNames a.type.getAppArgs), gs⟩ fun d => d.claim t k)
 
 /-- **The fast way**, with the stage of each end. -/
-def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM Direct := do
+def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM Reply := do
   let stage {α : Type} (s : Stage) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, s, []⟩) (do watch s; x)
   let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
   let (p, claim) ← match ← stage .request (problem a) with
-    | .ok p => pure p
+    | .ok (.plain p claim) => pure (p, claim)
+    | .ok (.choice t k ws) => return .choice (← M178Find.search watch t k lim ws)
     | .error w => ended .request w
   let ((found, barriers), spent) ← stage .search do
     let r := look p.names.length p.rows lim ()
@@ -98,7 +104,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
       let some (some r) ← check do read? (Option Nat) (← mkAppM p.number #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
       pure (Direct.yes p.names us r)
   match ← check do confirms? (← claim found) with
-  | none => return found
+  | none => return .direct found
   | some w => ended .check w
 
 /-- **The reply.** The fast way has one part in `part` of the heartbeat limit, and the rest is kept for the table. -/
@@ -119,7 +125,7 @@ syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ")
         | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
         | _ => pure none
       match ← respond a, input with
-      | .done r, some (name, i) => logInfo (← Change.replyText a name i r commandLimits)
+      | .done r, some (name, i) => logInfo (← M171Seek.replyText a name i r commandLimits)
       | r, _ => r.say findCmd
 
 end Cleap.Bridge.NegFind

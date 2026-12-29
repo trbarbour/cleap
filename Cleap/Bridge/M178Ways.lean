@@ -1,7 +1,7 @@
 import Cleap.Bridge.M163Any
 
 /-!
-# Cleap.Bridge.M178Ways: a query with choices has a result exactly where one of its alternatives has one (step M178, an experiment)
+# Cleap.Bridge.M178Ways: a query with choices has a result exactly where one of its alternatives has one (step M178)
 
 doc/TASK-LEAN-AFTER-1314.md M178; doc/reports/REPORT-M178.md. Step M163 reads a query of guards and named sums as one plan. A choice between two sums is no such query, but each of its alternatives is one.
 
@@ -12,7 +12,7 @@ doc/TASK-LEAN-AFTER-1314.md M178; doc/reports/REPORT-M178.md. Step M163 reads a 
 * `Shown`, `shows_sound`: a result from alternative `i` is a result of the query.
 * `Excluded`, `excludes_sound`: **"no result" needs evidence against each alternative.** `Without` is the statement about one of them. It says nothing about the query.
 
-**Nothing here is trusted beyond the kernel**, and no public command reads this module.
+**Nothing here is trusted beyond the kernel.** `#logic_neg_find` uses it since step M178A, through `M178Find`.
 -/
 
 namespace Cleap.Bridge.M178Ways

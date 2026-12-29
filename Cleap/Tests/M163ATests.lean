@@ -41,31 +41,32 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find bounded.replyAny (Request.any (bounded.input 3 5)) runB
 
-/-! How an input has to change (step M167A) isn't read for such a query. The reply says so, and is the same otherwise. -/
+/-! How an input has to change is read for such a query too (step M171). The reply is the same otherwise. -/
 
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 3 ≤ 2·x
   guard 2: 2·x + x#2 ≤ 5
   guard 3: 2 ≤ x#2
-hi: how it has to change isn't read for a query that names sums, or whose result adds more than two numbers
+hi: exactly 1 more is enough (6)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find (changing := hi) bounded.replyAny (Request.any (bounded.input 3 5)) runB
 
-/-! ## What still goes to the table, with the reason -/
-
-/-! A choice, a `match`, and an undefined input. -/
+/-! A choice has a search for each alternative, since step M178A. -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: alternative 1 is undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 2, by alternative 1 of 2, with a = 0 and b = 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find choice.replyAny (Request.any (choice.input 2)) runC
+
+/-! ## What still goes to the table, with the reason -/
+
+/-! A `match` and an undefined input. -/
+
 /--
 info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
 unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
@@ -82,13 +83,11 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #guard_msgs in
 #logic_neg_find early.replyAny (Request.any (.bot : Cleap.Source.Val .nat)) runE
 
-/-! **A requested value of such a query is still read only where no guard uses a name for a sum** (step M164 has what the wider reading costs). -/
+/-! **A requested value of such a query is read too**, since step M170A. -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 6, with x = 2 and x#2 = 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find bounded.reply (Request.value (bounded.input 3 6) (.ofNat 6)) runB

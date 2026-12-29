@@ -1,0 +1,28 @@
+blocks of CA33E: 8000 families, 5811 different sets of fourteen numbers
+blocks of CA33E: the right number is refused: 0
+blocks of CA33E: some inequality is an equation for the right number: 664
+blocks of CA33E: more than one number in the interval: 27
+blocks of CA33E: of these: some number is taken out: 1
+blocks of CA33E: of these: an end is moved: 0
+blocks of CA33E: of these: the upper end is the least triple, and the lower one is 0: 27
+all closed sets of three bits: 316251 families, 4341 different sets of fourteen numbers
+all closed sets of three bits: the right number is refused: 0
+all closed sets of three bits: some inequality is an equation for the right number: 540
+all closed sets of three bits: more than one number in the interval: 1
+all closed sets of three bits: of these: some number is taken out: 0
+all closed sets of three bits: of these: an end is moved: 0
+all closed sets of three bits: of these: the upper end is the least triple, and the lower one is 0: 1
+closed sets of four to six bits: 60000 families, 16636 different sets of fourteen numbers
+closed sets of four to six bits: the right number is refused: 0
+closed sets of four to six bits: some inequality is an equation for the right number: 8099
+closed sets of four to six bits: more than one number in the interval: 348
+closed sets of four to six bits: of these: some number is taken out: 15
+closed sets of four to six bits: of these: an end is moved: 0
+closed sets of four to six bits: of these: the upper end is the least triple, and the lower one is 0: 348
+any sets: 32768 families, 32767 different sets of fourteen numbers
+any sets: the right number is refused: 7664
+any sets: more than one number in the interval: 382
+any sets: of these: some number is taken out: 63
+any sets: of these: an end is moved: 63
+any sets: of these: the upper end is the least triple, and the lower one is 0: 304
+refused: 7 malformed requests

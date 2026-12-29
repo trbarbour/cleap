@@ -1,0 +1,5 @@
+clients/CA34M/Schedules.agda
+clients/CA34M/Cheapest.agda
+clients/CA34M/Desk.agda
+clients/CA34M/Right.agda
+clients/CA34M/Controls.agda

@@ -40,14 +40,36 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs (drop info) in #logic_neg_table farther rules [guardAtom, letFree, guardsClash]
 def runFarther : RunReport farther.ctx farther.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
+/-! Divided by the common divisor of its coefficients, this guard has small numbers (step M174). -/
+
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
-certified: no result at this input, by the rule guardsClash (tree guardsClash(cycle of 2 differences); every total output excluded)
-reason: the guards contradict one another: b ≥ a (guard 1 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000), a ≥ b + 1 (guard 1 divided by 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000); together b ≥ b + 1
-cuts of the round, beside the outcome: none
+info: no result at this input, since these can't hold together:
+  guard 1: 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000·a ≤ 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000·b + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  guard 1: 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000·b + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 ≤ 20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000·a
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find farther.replyAny (Request.any farther.input) runFarther
+
+/-! With a third number that has no common divisor with the others, the numbers stay long. -/
+
+@[logic] def apart : N :=
+  let a : N := free; let b : N := free; let c : N := free
+  atom!(20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * a + c =
+    20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * b + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) &> atom!(c ≤ 1) &> a
+#guard_msgs (drop info) in #logic_graph apart
+#guard_msgs (drop info) in #logic_neg_table apart rules [guardAtom, letFree, guardsClash]
+def runApart : RunReport apart.ctx apart.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
+searches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result
+reason: undecided: the first 100 ways to raise the private unknowns gave no answer (101 cases left open)
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_find apart.replyAny (Request.any apart.input) runApart
 
 /-! ## Each limit by itself, and what the user then gets -/
 
@@ -75,6 +97,7 @@ def short (e : Term) (lim : M92Joint.Limits := limits) : TermElabM String := do
   let words (s : String) : String := (s.takeWhile (· != ':')).toString
   return match r with
     | .direct d => s!"itself, {words d.text}"
+    | .choice c => s!"itself, {words c.text}"
     | .table w ops r => s!"the table, for {repr w}, {words (r.text ops)}"
 
 def caps (f : M92Joint.Caps → M92Joint.Caps) : M92Joint.Limits := { limits with caps := f limits.caps }

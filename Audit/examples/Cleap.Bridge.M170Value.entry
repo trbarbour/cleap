@@ -1,1 +1,1 @@
-step M170: a requested value of a query with named sums, read with step M163's coefficients, a private variant of `#logic_neg_find`
+step M170: a requested value of a query with named sums, read with step M163's coefficients, as `#logic_neg_find` reads every requested value (step M170A)

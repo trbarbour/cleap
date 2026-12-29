@@ -331,6 +331,10 @@ inductive Why where
   | unchecked (limit : M128Verdict.Limit)
   /-- The kernel doesn't accept what was found. -/
   | refused
+  /-- The query has choices, and nothing is known of it: what became of each alternative (step M178A). -/
+  | alternatives (told : List String)
+  /-- Its choices give more alternatives than are searched. -/
+  | many (alternatives : Nat)
   deriving DecidableEq, Repr
 
 def Why.text : Why → String
@@ -347,15 +351,48 @@ def Why.text : Why → String
   | .spent .heartbeats => "the fast way used up its share of Lean's heartbeat limit"
   | .unchecked l => s!"the kernel's check of what the fast search found stopped at {l.text}"
   | .refused => "the kernel refused what the fast search found, which is an error in the search"
+  | .alternatives _ => "not every alternative is decided"
+  | .many n => s!"its choices give {n} alternatives, more than the fast search takes"
+
+/-- The lines before the table's part of a message. Only a query with choices has some. -/
+def Why.before : Why → String
+  | .alternatives told => s!"undecided by the fast search:\n{"\n".intercalate told}\n"
+  | _ => ""
+
+/-- One alternative of a query with choices, without a result by the derivation. -/
+structure Lacking where
+  names : List String
+  rows : List Con
+  why : Derivation
+
+def Lacking.text (l : Lacking) : String := conflictText l.names l.rows none l.why
+
+/-- "alternative 2 of 3", for the one that stands second. -/
+def alternativeText (i k : Nat) : String := s!"alternative {i + 1} of {k}"
+
+/-- **An answer about a query with choices that the kernel accepted** (step M178A). -/
+inductive Choice where
+  /-- The result `m` of alternative `i` in `k`, counted from 0. -/
+  | yes (i k : Nat) (names : List String) (us : List Nat) (m : Nat)
+  /-- Every alternative, in the order of the query. -/
+  | no (all : List Lacking)
+
+def Choice.text : Choice → String
+  | .yes i k names us m => s!"has a result: {m}, by {alternativeText i k}{NegTable.unknownsText names.reverse us}\n{checkedText}"
+  | .no ls =>
+    let each := ls.zipIdx.map fun (l, i) => s!"{alternativeText i ls.length}, since these can't hold together:\n{l.text}"
+    s!"no result at this input, since no alternative has one:\n{"\n".intercalate each}\n{checkedText}"
 
 /-- **The command's reply**: about the query, or the table's own with the reason. -/
 inductive Reply where
   | direct (d : Direct)
+  | choice (c : Choice)
   | table (why : Why) (ops : List String) (record : NegShow.Record)
 
 def Reply.text : Reply → String
   | .direct d => d.text
-  | .table w ops r => s!"asked the query's table, as `#logic_neg_show` does, since {w.text}:\n{r.text ops}"
+  | .choice c => c.text
+  | .table w ops r => s!"{w.before}asked the query's table, as `#logic_neg_show` does, since {w.text}:\n{r.text ops}"
 
 /-! ## Reading a request -/
 

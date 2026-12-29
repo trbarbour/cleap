@@ -172,7 +172,7 @@ One line is new:
 needMon: exactly 1 less is enough (8)
 ```
 
-**Which of the two should you write?** `direct` is shorter to write and to read. Take `named` when you want to see the total by its name, or when you ask how an input has to change: that isn't read for a sum of more than two numbers.
+**Which of the two should you write?** `direct` is shorter to write and to read. Take `named` when you want to see the total by its name. `(changing := …)` works with both.
 
 ## Ben comes on one day only
 
@@ -230,28 +230,36 @@ warning: these guards hold only for the alternative on the left of this `<|>`: `
 And `loose` has a "plan" in which nobody works at all:
 
 ```text
-has a result: 0, with aMon = 0, aTue = 0, bMon = 0 and bTue = 0
+has a result: 0, by alternative 2 of 2, with aMon = 0, aTue = 0, bMon = 0 and bTue = 0
 ```
 
 **All the rules above went to the left alternative only.** On the right just `bTue ≤ 0` was left, and zeros keep it. The reply is right about the query as written. The query isn't what was meant.
 
-With the brackets the rules count for both alternatives, and the answer is the one that you expect:
+With the brackets the rules count for both alternatives, and the answer is the one that you expect, with a reason for each:
 
 ```text
-certified: no result at this input, by the rule alternatives
+no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 1: aMon ≤ 3
+  guard 5: 5 ≤ aMon + bMon
+  guard 7: bMon ≤ 0
+alternative 2 of 2, since these can't hold together:
+  guard 2: aTue ≤ 3
+  guard 6: 4 ≤ aTue + bTue
+  guard 7: bTue ≤ 0
 ```
 
-If Ada can do 4 hours a day, there is a plan. Ben comes on Monday and Ada covers Tuesday alone:
+If Ada can do 4 hours a day, there is a plan. Ben comes on Monday, and Ada covers Tuesday alone:
 
 ```text
-has a result: 8, with aMon = 4, aTue = 4, bMon = 1 and bTue = 0
+has a result: 5, by alternative 2 of 2, with aMon = 1, aTue = 4, bMon = 4 and bTue = 0
 ```
 
-All three replies begin with `asked the query's table`, because the quick search doesn't read choices.
+The alternatives are counted from the left, so alternative 2 is the one in which Ben stays away on Tuesday.
 
 ## A reply that proves nothing
 
-In that plan Ada works 8 hours. Can she do with 4 in all? And with 5?
+In that plan Ada works 5 hours. Can she do with 4 in all? Ask for exactly 5 too, which you have just seen:
 
 ```sh
 cat >> "$work/OneDay.lean" <<'LEAN'
@@ -273,7 +281,7 @@ unanswered: no rule of the table applies (the checker is exact for the table at 
 reason: alternative 2 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
 ```
 
-But the truth isn't the same. With 5 hours there is a plan: Ada 1 and 4, Ben 4 and 0. With 4 there is none: if Ben is away on Monday, Ada needs 5 hours that day, and if Ben is away on Tuesday, Ada needs all 4 there and Ben can't do Monday's 5 alone. **An open reply is neither a no nor a yes.** It says only that this question wasn't settled.
+But the truth isn't the same. With 5 hours there is the plan above: Ada 1 and 4, Ben 4 and 0. With 4 there is none: if Ben is away on Monday, Ada needs 5 hours that day, and if Ben is away on Tuesday, Ada needs all 4 there and Ben can't do Monday's 5 alone. **An open reply is neither a no nor a yes.** It says only that this question wasn't settled: Lean doesn't yet search for one requested total when a query has a choice.
 
 | Reply | What it means | Here |
 | --- | --- | --- |

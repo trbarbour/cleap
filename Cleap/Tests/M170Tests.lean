@@ -1,11 +1,11 @@
 import Cleap.Bridge.AddRefRec
-import Cleap.Bridge.M170Value
+import Cleap.Bridge.M143Sums
 import Cleap.Tests.M163ATests
 
 /-!
-# Cleap.Tests.M170Tests: requested values, read by coefficients (step M170)
+# Cleap.Tests.M170Tests: requested values, read by coefficients (step M170), as `#logic_neg_find` reads them (step M170A)
 
-doc/reports/REPORT-M170.md; doc/trace/M170.md. `bounded` and `mixed` are step M163's; `early`, `hidden`, `same` and `choice` are step M154's; `three` is step M143's.
+doc/reports/REPORT-M170.md, doc/reports/REPORT-M170A.md; doc/trace/M170.md, doc/trace/M170A.md. `bounded` and `mixed` are step M163's; `early`, `hidden`, `same` and `choice` are step M154's; `three` is step M143's.
 -/
 
 open Cleap.Std (N)
@@ -17,15 +17,11 @@ namespace Cleap.Tests.M170Tests
 
 open Lean Meta Elab
 open Cleap.Bridge.NegFind (Direct Target)
-open Cleap.Bridge.M170Value (Place)
 open Cleap.Tests.M154Tests (replied runE runH runS runC runM)
 open Cleap.Tests.M163Tests
 
-/-- The reply with the reader in each of the three places, which must be the same. -/
-def asked (e : Term) : TermElabM String := do
-  let [t, t', t''] ← [Place.fallback, .second, .every].mapM fun p => return (← replied e fun a => M170Value.respond p a).text | throwError "three places"
-  unless t = t' && t = t'' do throwError "{e}: the places differ:\n{t}\n{t'}\n{t''}"
-  return t
+/-- The command's reply. -/
+def asked (e : Term) : TermElabM String := return (← replied e fun a => NegFind.respond a).text
 
 /-- Whether the kernel accepts `d` as an answer to `e`. -/
 def verdict (e : Term) (d : Direct) : TermElabM String := do
@@ -37,7 +33,7 @@ def verdict (e : Term) (d : Direct) : TermElabM String := do
 
 /-! ## The number that was just displayed
 
-`Cleap/Tests/M163ATests.lean` ends with this pair: the command displays 6 and leaves "is 6 a result?" open. -/
+Before step M170A the command displayed 6 and left "is 6 a result?" open. -/
 
 /--
 info: has a result: 6, with x = 2 and x#2 = 2
@@ -56,7 +52,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 -/
 #guard_msgs in
 run_elab do
-  let shown := (← replied (← `(bounded.replyAny (Request.any (bounded.input 3 6)) runB)) fun a => NegFind.respond a).text
+  let shown ← asked (← `(bounded.replyAny (Request.any (bounded.input 3 6)) runB))
   let back ← asked (← `(bounded.reply (Request.value (bounded.input 3 6) (.ofNat 6)) runB))
   logInfo m!"{(shown.splitOn "\n").head!}\nasked back, {if shown = back then "the same reply" else back}"
   -- Its neighbours are no results.
@@ -83,7 +79,7 @@ run_elab do
   logInfo (← asked (← `(M154Tests.hidden.reply (Request.value (M154Tests.hidden.input 3 11) (.ofNat 11)) runH)))
   logInfo (← asked (← `(M154Tests.same.reply (Request.value (M154Tests.same.input 3) (.ofNat 9)) runS)))
 
-/-! ## What stays with the table: a choice, a `match` and an undefined input. The reply is the command's, whole -/
+/-! ## What stays with the table: a choice, a `match` and an undefined input. -/
 
 /--
 info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
@@ -96,26 +92,24 @@ info: asked the query's table, as `#logic_neg_show` does, since an input isn't d
 run_elab do
   let es := #[← `(M154Tests.choice.reply (Request.value (M154Tests.choice.input 2) (.ofNat 1)) runC), ← `(M154Tests.mixed.reply (Request.value (M154Tests.mixed.input 2) (.ofNat 1)) runM),
     ← `(bounded.reply (Request.value (Cleap.Source.Env.cons .bot (.cons (.ofNat 3) .nil)) (.ofNat 6)) runB)]
-  for e in es do
-    let t ← asked e
-    unless t = (← replied e fun a => NegFind.respond a).text do throwError "{e}: another reply than the command's"
-    logInfo (t.splitOn "\n").head!
+  for e in es do logInfo ((← asked e).splitOn "\n").head!
 
-/-! ## What the command reads today has the same reply, and so has any result -/
+/-! ## What step M143's readers read has the same reply
 
-/-- info: 6 replies, the same as the command's -/
+The command had them before step M170A. -/
+
+/-- info: 4 replies, the same as with step M143's readers -/
 #guard_msgs in
 run_elab do
   let es := #[← `(Cleap.Tests.M143Tests.three.reply (Request.value (Cleap.Tests.M143Tests.three.input 2) (.ofNat 6)) Cleap.Tests.M143Tests.run3),
     ← `(Cleap.Tests.M143Tests.three.reply (Request.value (Cleap.Tests.M143Tests.three.input 2) (.ofNat 5)) Cleap.Tests.M143Tests.run3),
     ← `(Cleap.Bridge.M5Client.sum2.reply (Request.value (Cleap.Bridge.M5Client.sum2.input 2) (.ofNat 3)) Cleap.Tests.M143Tests.run2),
-    ← `(Cleap.Bridge.M7Client.twice.replyAny (Request.any (Cleap.Bridge.M7Client.twice.input 2 5)) ⟨0, Cleap.Bridge.defaultSchedule, 2⟩),
-    ← `(M154Tests.early.replyAny (Request.any (M154Tests.early.input 5)) runE), ← `(M154Tests.choice.replyAny (Request.any (M154Tests.choice.input 2)) runC)]
+    ← `(Cleap.Bridge.M7Client.twice.reply (Request.value (Cleap.Bridge.M7Client.twice.input 2 5) (.ofNat 4)) ⟨0, Cleap.Bridge.defaultSchedule, 2⟩)]
   for e in es do
-    let old := (← replied e fun a => NegFind.respond a).text
+    let old := (← M143Sums.reply (← NegShow.ask e NegFind.findCmd)).text
     let new ← asked e
     unless new = old do throwError "{e}: {new}\nnot: {old}"
-  logInfo m!"{es.size} replies, the same as the command's"
+  logInfo m!"{es.size} replies, the same as with step M143's readers"
 
 /-! ## What the kernel refuses -/
 
@@ -139,7 +133,7 @@ any result: refused
 run_elab do
   let ask (hi v : Nat) : TermElabM Term := `(bounded.reply (Request.value (bounded.input 3 $(quote hi)) (.ofNat $(quote v))) runB)
   let get (e : Term) : TermElabM Direct := do
-    let .ok d ← (M170Value.answer .every (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.commandLimits).run | throwError "no answer"
+    let .ok (.direct d) ← (NegFind.answer (fun _ => pure ()) (← NegShow.ask e NegFind.findCmd) NegFind.commandLimits).run | throwError "no answer"
     return d
   let yes ← get (← ask 6 6)
   let no ← get (← ask 6 7)

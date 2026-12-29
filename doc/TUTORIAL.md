@@ -153,7 +153,7 @@ The result of `partBare` is the total of both days, so you can ask for one total
 
 It says that this value is excluded, and names the two caps and the requested value `7 ≤ a + b`. Ask for 6 and you get a plan.
 
-For any result, the command also reads queries that give a name to a sum, such as `let t : N := Cleap.Std.add a b`, and use it in several guards. [The expected messages](../Cleap/Tests/M163ATests.lean) have examples, one of them with two unknowns called `x`.
+The command also reads queries that give a name to a sum, such as `let t : N := Cleap.Std.add a b`, and use it in several guards. [The expected messages](../Cleap/Tests/M163ATests.lean) have examples, one of them with two unknowns called `x`.
 
 **Try your own case.** Can you change only the second day's cap to make the job possible? With a first-day cap of one, four is the smallest sufficient second cap. Try three, then four. If you need help, keep the entire output including the reason and cut.
 
@@ -176,8 +176,8 @@ The kernel checks both halves of it: a second cap of 4 has a plan, and 1, 2 and 
 - **The line is about the one number that it names.** Here a larger cap works too, but in another query a larger number can fail again.
 - **"No number helps"** means that this input can't make a result possible alone. Try another input.
 - **"Undecided"** in this line means that a search stopped. As everywhere, it isn't a no.
-- [A short exercise](../scripts/lu8/REPAIRS.md) has one exact repair and one that stays open.
-- You can name one input at a time, and only ask it of a request for any result. The query has to be a plain list of rules without names for sums, and its result may add two numbers at most. Otherwise the line says that the change isn't read.
+- [A short exercise](../scripts/lu8/REPAIRS.md) has one exact repair and one that stays open. [Another one](../scripts/lu9/CHOICE.md) is about queries with a choice.
+- You can name one input at a time, and only ask it of a request for any result. The query may give names to sums. For a query with a choice, or where the table was asked, the line says that the change isn't read or isn't known.
 
 ## Where to go next
 

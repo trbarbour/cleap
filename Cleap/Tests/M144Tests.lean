@@ -34,12 +34,13 @@ Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 set_option maxHeartbeats 2000 in
 #m144_find far.replyAny (Request.any far.input) runFar
 
-/-! `#logic_neg_find` has this form since step M143A. Since step M155 it answers `far` directly, so the number is longer here, `10¹⁵⁴`. -/
+/-! `#logic_neg_find` has this form since step M143A. Since step M155 it answers `far` directly, so the number is longer here, `10¹⁵⁴`, and since step M170A
+it divides a guard by the common divisor of its coefficients, so there is a `c` without one. -/
 
 @[logic] def farther : N :=
-  let a : N := free; let b : N := free
-  atom!(20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * a =
-    20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * b + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) &> a
+  let a : N := free; let b : N := free; let c : N := free
+  atom!(20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * a + c =
+    20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 * b + 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000) &> atom!(c ≤ 1) &> a
 #guard_msgs (drop info) in #logic_graph farther
 #guard_msgs (drop info) in #logic_neg_table farther rules [guardAtom, letFree, guardsClash]
 def runFarther : RunReport farther.ctx farther.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
@@ -153,6 +154,7 @@ def outcome (e : Term) (lim : M92Joint.Limits) (at_ : Stage) (what : Trouble) (u
   let x : MetaM String := do
     match ← under (reply a lim (watch := watch)) with
     | .done (.direct _) => return "direct"
+    | .done (.choice _) => return "an alternative's"
     | .done (.table w ..) => return s!"the table's reply, since {w.text}"
     | .both f s => return s!"both: {f.text} | {s.limit.text}, while {s.stage.text}, {if s.cuts.isSome then "with" else "without"} cuts"
   let said ← fresh (token? := token) fun c s => fun c' s' => do
@@ -275,7 +277,7 @@ Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.
 run_elab do
   let a ← asked (← `(odd.replyAny (Request.any odd.input) runO))
   -- Without `withShare`, which would give `Meta` the kernel's limit.
-  for lim in [NegFind.limits, idle] do logInfo (← fresh do return (← tight do after (fun _ => pure ()) a (← (direct (fun _ => pure ()) a lim).run)).text)
+  for lim in [NegFind.limits, idle] do logInfo (← fresh do return (← tight do after (fun _ => pure ()) a (← (.direct <$> direct (fun _ => pure ()) a lim).run)).text)
 
 /-! `#logic_neg_show` in the same place. Before step M143A this looked like a refusal by the kernel, which hasn't decided anything. -/
 

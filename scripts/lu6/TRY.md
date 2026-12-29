@@ -186,16 +186,24 @@ these guards hold only for the alternative on the left of this `<|>`: `atom!(aMo
 And its answer is a plan with 4 hours for Ben on the day he is away:
 
 ```text
-has a result: 0, with aMon = 0 and bMon = 4
+has a result: 0, by alternative 2 of 2, with aMon = 0 and bMon = 4
 ```
 
-**`&>` holds its neighbours together more tightly than `<|>`.** So the caps in `loose` count for the left alternative only, and the answer fits what is written, not what was meant. With the brackets of `tight` they count for both:
+**`&>` holds its neighbours together more tightly than `<|>`.** So the caps in `loose` count for the left alternative only, and the answer fits what is written, not what was meant. With the brackets of `tight` they count for both, and Lean gives a reason for each:
 
 ```text
-certified: no result at this input, by the rule guardsClash
+no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 1: aMon ≤ 4
+  guard 2: bMon ≤ 0
+  guard 3: 5 ≤ aMon + bMon
+alternative 2 of 2, since these can't hold together:
+  guard 1: aMon ≤ 4
+  guard 2: bMon ≤ 0
+  guard 3: 5 ≤ aMon + bMon
 ```
 
-Both replies begin with `asked the query's table`, because the quick search doesn't read choices.
+The alternatives are counted from the left.
 
 ## Good to know
 

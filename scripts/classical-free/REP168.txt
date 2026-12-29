@@ -1,0 +1,3 @@
+# Step REP168 (doc/TASK-LEAN-AFTER-1379.md): counts for a recursive text, for known inputs, an experiment.
+Cleap/Bridge/REP168Inputs.lean
+Cleap/Tests/REP168Client.lean

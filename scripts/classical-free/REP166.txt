@@ -1,0 +1,3 @@
+# Step REP166 (doc/TASK-LEAN-AFTER-1379.md): texts of generated queries with unknown pairs, read from their definitions, an experiment.
+Cleap/Bridge/REP166Read.lean
+Cleap/Tests/REP166Client.lean

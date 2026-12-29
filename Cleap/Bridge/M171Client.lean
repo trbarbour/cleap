@@ -2,15 +2,12 @@ import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.NegTableGen
 import Cleap.Bridge.NegFind
-import Cleap.Bridge.M171Seek
 
 /-!
-# Cleap.Bridge.M171Client: desks that name their totals, and a command that says how an input has to change (step M171, an experiment)
+# Cleap.Bridge.M171Client: desks that name their totals (step M171)
 
 doc/TASK-LEAN-AFTER-1314.md M171; doc/reports/REPORT-M171.md. The same desk in three forms: `shared` gives names to sums and uses them in several guards, `written` has each sum written out in the guards,
 and `explicit` has an unknown of its own for each total, with an equation. `named` and `direct` are those of step LU7's session.
-
-`#logic_m171 x, ans` prints the reply to `ans` with how its input `x` has to change. It is for the tests and isn't offered to users.
 -/
 
 open Cleap.Std
@@ -111,19 +108,5 @@ namespace Cleap.Bridge.M171Client
 
 /-- What a table's search does isn't asked here. -/
 def run {α : Type} {S} {P} : RunReport (α := α) S P := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
-
-/-! ## The command -/
-
-open Lean Elab in
-/-- `#logic_m171 x, ans`: the reply to `ans`, with how its input `x` has to change. -/
-elab "#logic_m171 " x:ident ", " e:term : command => do
-  Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
-  Cleap.Meta.Atomic.atomically do
-    Command.liftTermElabM do
-      let a ← NegShow.ask e NegFind.findCmd
-      let i ← withRef x (NegFind.Change.named a x.getId)
-      match ← NegFind.respond a with
-      | .done r => logInfo (← M171Seek.replyText a x.getId.eraseMacroScopes.toString i r NegFind.commandLimits)
-      | r => r.say NegFind.findCmd
 
 end Cleap.Bridge.M171Client
