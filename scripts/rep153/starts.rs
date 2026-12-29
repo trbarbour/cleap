@@ -10,7 +10,7 @@
 // three in, and first shortens a list without an open demand. So the same arguments always give the same list, whatever else
 // runs on the computer. The standard error has the step in which the length was found.
 //
-// Nothing relies on this program: scripts/rep153/check.py and Lean check the lists.
+// Nothing relies on this program: scripts/rep153/check.py checks the lists.
 
 use std::collections::{HashMap, HashSet};
 

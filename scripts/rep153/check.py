@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Step REP153: a list of tails, checked without Lean and without the search.
 
-    python3 scripts/rep153/check.py            check the list in Cleap/Tests/REP153Best.lean, and print the numbers of the report
-    python3 scripts/rep153/check.py FILE...    check lists of the search instead
-    python3 scripts/rep153/check.py --tails    print the tails of the module for scripts/rep79/local.rs
+    python3 scripts/rep153/check.py FILE...    check lists that the search wrote
 
-It makes all demands anew, by taking a field out of every tail that there is, and reads the module with the reader of step
-REP63 (scripts/rep63/tails.py).
+It makes all demands anew, by taking a field out of every tail that there is. No list of this step is shorter than step
+REP142's, so there is no new list in Lean. That one is checked by Cleap/Tests/REP142Best.lean and scripts/rep142/check.py.
 """
 import sys
 from collections import Counter
@@ -14,7 +12,7 @@ from itertools import permutations
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rep63"))
-from tails import SMALLER, module  # noqa: E402
+from tails import SMALLER  # noqa: E402
 
 FIELDS = "1234567"
 
@@ -34,11 +32,5 @@ def check(name: str, tails: list[str]) -> None:
 
 if __name__ == "__main__":
     assert __debug__, "assertions are needed"
-    given = sys.argv[1:]
-    if given == ["--tails"]:
-        print(" ".join(w or "0" for w in module("REP153Best.lean")))
-    elif given:
-        for file in given:
-            check(Path(file).name, ["" if w == "0" else w for w in Path(file).read_text().split()])
-    else:
-        check("REP153Best.lean", module("REP153Best.lean"))
+    for file in sys.argv[1:]:
+        check(Path(file).name, ["" if w == "0" else w for w in Path(file).read_text().split()])
