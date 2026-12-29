@@ -1,0 +1,31 @@
+functions of the generated code that a way back can reach, and whether CA31I.Place.same-nat is one of them
+  CA32I.Saved._.restore: 147, with same-nat; 3 functions call eqInt
+  CA34N.Restore._.restore: 147, without same-nat; 4 functions call eqInt
+  CA33I.Together._.opened: 147, with same-nat; 3 functions call eqInt
+  CA34N.Restore._.opened: 146, without same-nat; 4 functions call eqInt
+
+functions that are entered more often for a larger fuel, with both counts; all others are entered equally often
+  CA32I, 1,000 and 3,000, equal: CA31I.Place.same-nat 1001 3001
+  CA32I, 1,000 and 3,000, the text's one larger: CA31I.Place.same-nat 1001 3001
+  this step, one place, 1,000,000,000 and 3,000,000,000, equal: none
+  this step, one place, 1,000,000,000 and 3,000,000,000, the text's one larger: none
+  CA33I, 1,000 and 3,000, equal: CA31I.Place.same-nat 1001 3001
+  CA33I, 1,000 and 3,000, the text's one larger: CA31I.Place.same-nat 1001 3001
+  this step, several places, 1,000,000,000 and 3,000,000,000, equal: none
+  this step, several places, 1,000,000,000 and 3,000,000,000, the text's one larger: none
+
+compared: 14597 texts of one place and 48000 of several, right and changed ones, each with the old and the new way back; all replies are the account's
+  one place, accepted: 2242
+  one place, malformed: 2751
+  one place, no such place: 849
+  one place, other plan: 1513
+  one place, other run: 5758
+  one place, other version: 1484
+  several, accepted: 15494
+  several, malformed: 19810
+  several, other plan: 3129
+  several, other run: 6296
+  several, other version: 3271
+compared: 8550 texts with fuels of 0, 1, 999,999,999, 1,000,000,000, 1,000,000,001, each against each, with the new ways back; accepted 1156, no such place 554, other run 6840
+compared: 45 replies for one name, with results written by hand
+refused: 8 malformed requests

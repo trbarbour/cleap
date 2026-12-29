@@ -1,0 +1,57 @@
+group    asked | first is enough one direction  both both, as far no number | read by step M172 the same written again
+M172       510 |              28           243    39           10       190 |               510                    510
+desk       336 |              54           153     0            0       129 |               112                    336
+random     640 |             106           267     1            3       263 |                96                    640
+steps      160 |              13            55    46            0        46 |                40                    160
+twice       96 |              15            39     0            0        42 |                 0                     96
+cancels     96 |              24            54     0            0        18 |                 0                     96
+seesaw      48 |              13            24     0            0        11 |                 0                     48
+shift       32 |               4            28     0            0         0 |                 0                     32
+crates      48 |               4            12     2            1        29 |                 0                     48
+
+questions in three forms: 512, with different answers: 0
+answers to the same question with another first number, where the truth is another: 4594, noticed: 4594
+
+pairs of questions where a larger first change makes the second larger: 564
+  boxes, size lid:=1 size needs 0, with 0 1
+  boxes, lid size:=6 lid needs 0, with 22 4
+  boxes, lid size:=7 lid needs 0, with 8 1
+  boxes, lid size:=8 lid needs 0, with 12 2
+  boxes, lid size:=13 lid needs 2, with 18 3
+  boxes, lid size:=8 lid needs 3, with 19 4
+  boxes, lid size:=15 lid needs 3, with 17 inf
+  twice  9 12 0 each:=5 most needs 6, with 10 8
+  crates  1 12 size:=8 lid needs 1, with 1 inf
+
+ms, median of five: middle, 95%, slowest
+  M172    33 questions       441    800    803
+          step M172, 33     122    699    728, paired     59    328    334
+          written again     731   1144   1216
+  desk    34 questions       139    184    185
+          step M172, 11     132    150    150, paired     26     54     54
+          written again     211    273    273
+  twice   10 questions        61     78     78
+          written again      92    109    109
+  shift    4 questions        66     69     69
+          written again      92     92     92
+  crates   5 questions        66     98     98
+          written again      99    141    141
+
+more than 100 ms slower than step M172's reader: 14
+  desk 424 mbThu:=5 lbTue: 116
+  desk 424 lbTue:=0 lbThu: 137
+  desk 424 laTue:=0 mbWed: 328
+  desk 427 mcWed:=5 mbWed: 201
+  desk 427 lbWed:=1 lcWed: 174
+  desk 427 mbMon:=0 lbTue: 318
+  desk 428 needMon:=5 lcThu: 173
+  desk 428 lbWed:=7 mbTue: 306
+  desk 439 needMon:=4 mcThu: 167
+  desk 439 lcTue:=4 maThu: 290
+  desk 452 needMon:=0 lbWed: 149
+  desk 452 lbTue:=1 lcWed: 314
+  desk 472 needMon:=5 lbWed: 226
+  desk 472 ben:=7 needThu: 334
+over a second: 0
+
+wrong: 0

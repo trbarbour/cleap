@@ -9,7 +9,7 @@ import Cleap.Bridge.M176Read
 # Step M176: evidence elaborated by Lean, read from its syntax, and written without its zeros
 
 `run.sh` runs this in step M121's package, whose `Measure` reads requests and derivations. `PROTOCOL.md` says what is measured. The queries are made as in step M166's `Runs.lean`, from which the first half is copied.
-`M176_FILE` has one request with its derivation a line, and `M176_OUT` gets the records. `M176_MODE` is `all`, `whole` (without the parts), `let` (only the evidence with a part bound by `let`), `look` (a reading that fails at the last word), `limits` (what each way answers under Lean's ordinary limits, and its heartbeats), or a way: then one whole command for the request `M176_NAME`, or none for `load`, so that the memory of the process can be measured.
+`M176_FILE` has one request with its derivation a line, and `M176_OUT` gets the records. `M176_MODE` is `all`, `whole` (without the parts), `let` (only the evidence with a part bound by `let`), `look` (a reading that fails at the last word), `public` (step M176A: the command before and now), `called` (of that, only the evidence that is left to Lean), `paired` (that and the right evidence), `limits` (what each way answers under Lean's ordinary limits, and its heartbeats), or a way: then one whole command for the request `M176_NAME`, or none for `load`, so that the memory of the process can be measured. The ways `before` and `now` of step M176A get the evidence that is left to Lean, so that its instructions can be counted.
 **Where the ways don't say the same, or don't leave the same theorem, the run ends**, but not in `limits`, which is about that.
 -/
 
@@ -156,7 +156,15 @@ def ways : List (String × (Nat → Derivation → String)) :=
    ("sparse", fun n D => s!"(.guards (sparse% {n} {derivation (fun cs => toString (M150Sparse.pack 0 cs)) D}))")]
 def boundWays : List (String × (Nat → Derivation → String)) := [("today", bound), ("written", fun n D => s!"(written% {bound n D})")]
 
-def text (ev : String) : String := s!"#logic_neg_confirm asked.ans by {ev} as t"
+/-- For step M176A, the public command: today's text for the command as it was until then, and for the command now. -/
+def publicWays : List (String × (Nat → Derivation → String)) := [("before", fun _ => withZeros), ("now", fun _ => withZeros)]
+/-- All is written out but the last word, which is a call. So the command reads everything, and then leaves the evidence to Lean. -/
+def called (_ : Nat) (D : Derivation) : String := s!"(.guards ⟨[{", ".intercalate (D.lines.map fun l => s!"⟨{howText l.how}, ({l.says.1}, {l.says.2})⟩")}], id ({src D.last})⟩)"
+def calledWays : List (String × (Nat → Derivation → String)) := [("before", called), ("now", called)]
+
+/-- The command of a way. Step M176 gives other evidence to the command as it was. -/
+def cmdOf (way : String) : String := if way == "now" then "#logic_neg_confirm" else "#m176_before"
+def text (ev : String) (way := "today") : String := s!"{cmdOf way} asked.ans by {ev} as t"
 
 abbrev Out := String → String → Nat → Nat → CommandElabM Unit
 def out (h : IO.FS.Handle) (x : Asked) : Out := fun what way run us => h.putStrLn s!"{x.name}\t{x.D.lines.length}\t{what}\t{way}\t{run}\t{us}"
@@ -164,12 +172,12 @@ def out (h : IO.FS.Handle) (x : Asked) : Out := fun what way run us => h.putStrL
 /-- The whole command in turns, from its text to its message, after one round that isn't counted. All have to say the same.
 **One exception, which is recorded in `M176_OUT.other`**: evidence that both refuse where one of the messages quotes a limit, since a command that has used less so far meets another limit first. -/
 def turns (other : String → String → String → CommandElabM Unit) (put : Out) (x : Asked) (what : String) (D : Derivation) (good : Bool) (runs : Nat) (ways : List (String × (Nat → Derivation → String))) : CommandElabM Unit := do
-  let texts := ways.map fun (way, ev) => (way, text (ev x.n D))
+  let texts := ways.map fun (way, ev) => (way, text (ev x.n D) way)
   let mut first? : Option Said := none
   for run in [0:runs + 1] do
     for (way, text) in turned texts run do
       let (stx, read) ← timed (parse text)
-      let (said, us) ← command "#logic_neg_confirm" stx
+      let (said, us) ← command (cmdOf way) stx
       let first := first?.getD said
       first? := some first
       unless first.statement.isSome == good do throwError "{x.name}, {what}: {first.messages}"
@@ -203,7 +211,7 @@ def looks (h : IO.FS.Handle) (x : Asked) (runs : Nat) : CommandElabM Unit := do
   let ev : Term := ⟨(← parse (text (nearly x.D)))[2][1]⟩
   for run in [0:runs] do
     let start := (← IO.monoNanosNow, ← IO.getNumHeartbeats)
-    let read := (M176Read.evidence? ev).isSome
+    let read := (M176Written.evidence? ev).isSome
     if read then throwError "{x.name}: this isn't written out"
     let (us, beats) := (((← IO.monoNanosNow) - start.1) / 1000, (← IO.getNumHeartbeats) - start.2)
     h.putStrLn s!"{x.name}\t{run}\t{us}\t{beats}"
@@ -219,7 +227,7 @@ def unlimited (o : Options) : Options := maxRecDepth.set (maxHeartbeats.set o 0)
 elab "measured" : command => do
   let xs ← (← IO.FS.lines (← env "M176_FILE")).mapM fun s => ofExcept (Asked.read s)
   let mode ← env "M176_MODE"
-  if mode == "all" || mode == "whole" || mode == "let" || mode == "look" || mode == "limits" then
+  if mode == "all" || mode == "whole" || mode == "let" || mode == "look" || mode == "public" || mode == "called" || mode == "paired" || mode == "limits" then
     let runs := (← env "M176_RUNS").toNat!
     let h ← IO.FS.Handle.mk (← env "M176_OUT") .write
     let others ← IO.FS.Handle.mk s!"{← env "M176_OUT"}.other" .write
@@ -227,14 +235,28 @@ elab "measured" : command => do
       let s ← get
       withScope (fun s => { s with opts := unlimited s.opts }) do declare x
       if mode == "limits" then
-        for (way, ev) in ways do
-          let (said, us) ← command "#logic_neg_confirm" (← parse (text (ev x.n x.D)))
+        for (way, ev) in if (← IO.getEnv "M176_PUBLIC").isSome then publicWays else ways do
+          let (said, us) ← command (cmdOf way) (← parse (text (ev x.n x.D) way))
           let answer := if said.statement.isSome then "accepted" else (("".intercalate said.messages).splitOn "\n").head!
           h.putStrLn s!"{x.name}\t{x.D.lines.length}\t{way}\t{us}\t{answer}"
       else if mode == "look" then looks h x runs
       else
         let put := out h x
         let turns := fun (what : String) (D : Derivation) (good : Bool) (runs : Nat) (ways : List (String × (Nat → Derivation → String))) => turns (ways := ways) (put := put) (x := x) (what := what) (D := D) (good := good) (runs := runs) fun what way said => others.putStrLn s!"{x.name}\t{what}\t{way}\t{said.replace "\n" " "}"
+        if mode == "called" || mode == "paired" then
+          if mode == "paired" then turns "whole" x.D true runs publicWays
+          turns "left to Lean" x.D true runs calledWays
+          set s
+          h.flush
+          continue
+        if mode == "public" then
+          turns "whole" x.D true runs publicWays
+          if x.D.lines.length > 15 || x.name.startsWith "fill" then turns "left to Lean" x.D true runs calledWays
+          turns "line 0 wrong" (raised 0 x.D) false 1 publicWays
+          turns "last line wrong" (raised (x.D.lines.length - 1) x.D) false 1 publicWays
+          set s
+          h.flush
+          continue
         if mode != "let" then turns "whole" x.D true runs ways
         if mode == "all" then parts put x runs
         if mode == "all" || mode == "let" then turns "bound by let" x.D true runs boundWays
@@ -248,8 +270,8 @@ elab "measured" : command => do
     for x in xs do if x.name == name then
       withScope (fun s => { s with opts := unlimited s.opts }) do declare x
       unless mode == "load" do
-        let some (_, ev) := ways.find? (·.1 == mode) | throwError "no such way: {mode}"
-        unless (← command "#logic_neg_confirm" (← parse (text (ev x.n x.D)))).1.statement.isSome do throwError "{x.name}: refused"
+        let some (_, ev) := (ways ++ calledWays).find? (·.1 == mode) | throwError "no such way: {mode}"
+        unless (← command (cmdOf mode) (← parse (text (ev x.n x.D) mode))).1.statement.isSome do throwError "{x.name}: refused"
 
 end M176Runs
 

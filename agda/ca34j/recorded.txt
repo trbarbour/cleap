@@ -1,0 +1,26 @@
+compared: 25542 runs, half of them the other half without its refused commands, and 4257 earlier owners that are used twice. Each answer, how many commands were accepted, the end and the ticket's last reply
+  in the first half: 82971 commands
+  a wrong code, and then the right one with the same handle: 2551
+  accepted: 43659
+  both sides of a fork accept a demand with the same handle: 1150
+  delivered again after it was accepted, all refused: 8729
+  refused another-question: 5264
+  refused not-current: 20815
+  refused not-open: 3112
+  refused open-already: 2376
+  refused over: 7745
+refused: 12 malformed requests
+what one request enters: steps over two codes (CA30J.Tied.same-code), commands (CA34J.Owner.serve), demands met (CA31J.Batch.short), starts of the solver (CA15A.Solve.store), bounds of a piece that are added (CA28F.Inspect.bounds-in).
+Ways: G CA33J's session without an owner, O the owner and each demand with the handle of the answer before it, D the same and each demand delivered twice, L the owner and all demands in a list first,
+E as O, with a step that works out the units granted so far
+demands | way | same-code | serve | short | starts | bounds-in
+1024 demands of 1 | G | 2317 | 0 | 1024 | 128 | 16641
+1024 demands of 1 | O | 2317 | 1025 | 1024 | 128 | 16641
+1024 demands of 1 | D | 2317 | 2049 | 1024 | 128 | 16641
+1024 demands of 1 | L | 2317 | 1025 | 1024 | 128 | 16641
+1024 demands of 1 | E | 2317 | 1025 | 1024 | 128 | 16641
+4096 demands of 1 | G | 2317 | 0 | 4096 | 128 | 16641
+4096 demands of 1 | O | 2317 | 4097 | 4096 | 128 | 16641
+4096 demands of 1 | D | 2317 | 8193 | 4096 | 128 | 16641
+4096 demands of 1 | L | 2317 | 4097 | 4096 | 128 | 16641
+4096 demands of 1 | E | 2317 | 4097 | 4096 | 128 | 16641

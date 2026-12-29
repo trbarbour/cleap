@@ -1,0 +1,1 @@
+step M181: a private copy of `#logic_neg_find` that tries the solution of step M173's quick look, checked on the query itself, before each search (an experiment)

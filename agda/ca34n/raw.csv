@@ -1,0 +1,470 @@
+round,case,way,elapsed s,allocated MB
+1,"10^6, equal",same-nat alone,0.01936,32.080
+1,"1,000, equal",same-nat alone,0.00488,0.109
+1,"10^9, the text's one larger","two places, CA33I",9.13856,32000.173
+1,"10^6, equal","two places, this step",0.00545,0.174
+1,"10^9, the text's one larger","one place, only read",0.00493,0.133
+1,"10^9, the text's 0","one place, nothing compared",0.00550,0.155
+1,"10^9, the text's one larger","one place, CA32I",9.30424,32000.165
+1,"10^9, the text's one larger","one place, nothing compared",0.00574,0.159
+1,"10^9, the text's one smaller","two places, CA33I",10.44319,32000.173
+1,"10^9, equal","two places, this step",0.00603,0.176
+1,"10^9, the text's 0","two places, CA33I",0.00547,0.168
+1,"10^6, equal","one place, only read",0.00537,0.131
+1,"1,000, equal","two places, this step",0.00558,0.171
+1,"one block of 14 names, 64 rows, five times",this step,0.02427,57.609
+1,"1,000, equal","one place, CA32I",0.00541,0.192
+1,"33 blocks of 2 names in a chain, after 66 answers, five times",CA32I,0.04508,183.350
+1,"10^9, equal",_==_ alone,0.00548,0.080
+1,"10^9, the text's one smaller","one place, this step",0.00525,0.163
+1,"one block of 14 names, 64 rows, five times",CA33I,0.02462,57.769
+1,nothing,-,0.00459,0.073
+1,"10^9, the text's one smaller",same-nat alone,12.00289,32000.082
+1,"one block of 4 names, 64 rows, five times",this step,0.01308,15.849
+1,"32 blocks of 4 names in a tree, 64 rows, five times",this step,0.18659,499.067
+1,"10^6, equal","two places, CA33I",0.01547,32.176
+1,"10^9, the text's one smaller","one place, CA32I",10.87975,32000.165
+1,"10^9, the text's 0",_==_ alone,0.00575,0.078
+1,"10^9, equal","one place, this step",0.00521,0.165
+1,"10^9, the text's 0","two places, only read",0.00466,0.136
+1,"10^9, the text's one smaller","one place, nothing compared",0.00506,0.158
+1,"10^9, the text's 0","one place, only read",0.00460,0.096
+1,"10^9, the text's one larger","two places, only read",0.00430,0.140
+1,"10^9, the text's 0","one place, this step",0.00457,0.159
+1,"10^9, the text's 0","two places, this step",0.00522,0.168
+1,"one block of 14 names, after 8192 answers, five times",CA32I,0.01466,24.663
+1,"one block of 14 names, after 8192 answers, five times",this step,0.01344,24.502
+1,"10^9, the text's one smaller","two places, this step",0.00448,0.171
+1,"10^6, equal","two places, only read",0.00456,0.139
+1,"1,000, equal","two places, only read",0.00528,0.138
+1,"10^9, the text's one larger",_==_ alone,0.00553,0.080
+1,"10^9, the text's one smaller","two places, only read",0.00465,0.140
+1,"33 blocks of 2 names in a chain, 64 rows, five times",CA33I,0.11565,317.541
+1,"10^9, the text's 0","one place, CA32I",0.00520,0.159
+1,"10^9, the text's one larger","one place, this step",0.00543,0.163
+1,"10^6, equal","one place, this step",0.00420,0.163
+1,"10^9, the text's one smaller",_==_ alone,0.00409,0.080
+1,"10^9, equal","one place, nothing compared",0.00380,0.159
+1,"10^9, equal","one place, only read",0.00379,0.133
+1,"33 blocks of 2 names in a chain, 64 rows, five times",this step,0.12882,317.381
+1,"1,000, equal",_==_ alone,0.00688,0.077
+1,"10^9, the text's one larger",same-nat alone,9.75601,32000.082
+1,"10^9, the text's one larger","two places, this step",0.00611,0.172
+1,"1,000, equal","one place, nothing compared",0.00529,0.154
+1,"1,000, equal","one place, this step",0.00550,0.160
+1,"10^6, equal","one place, CA32I",0.01969,32.165
+1,"10^9, equal","two places, CA33I",8.92889,32000.178
+1,"1,000, equal","one place, only read",0.00590,0.097
+1,"10^9, the text's 0",same-nat alone,0.00531,0.078
+1,"1,000, equal","two places, CA33I",0.00574,0.203
+1,"32 blocks of 4 names in a tree, 64 rows, five times",CA33I,0.20147,499.226
+1,"33 blocks of 2 names in a chain, after 66 answers, five times",this step,0.06018,183.190
+1,"10^6, equal","one place, nothing compared",0.00514,0.156
+1,"10^6, equal",_==_ alone,0.00513,0.079
+1,"one block of 4 names, 64 rows, five times",CA33I,0.00913,16.009
+1,"10^9, equal","one place, CA32I",8.81675,32000.167
+1,"10^9, the text's one smaller","one place, only read",0.00677,0.132
+1,"10^9, equal",same-nat alone,9.52510,32000.082
+1,"10^9, equal","two places, only read",0.00534,0.140
+2,"1,000, equal","two places, only read",0.00548,0.138
+2,"10^6, equal","one place, this step",0.00542,0.163
+2,"10^6, equal","one place, CA32I",0.01568,32.165
+2,"10^9, the text's 0","one place, CA32I",0.00476,0.159
+2,"10^9, the text's 0",same-nat alone,0.00469,0.078
+2,"33 blocks of 2 names in a chain, 64 rows, five times",this step,0.11975,317.381
+2,"10^9, the text's 0","one place, this step",0.00594,0.159
+2,"10^9, the text's 0","two places, this step",0.00510,0.168
+2,"10^9, the text's one smaller","two places, this step",0.00462,0.171
+2,"10^9, the text's 0",_==_ alone,0.00420,0.078
+2,"10^9, equal","one place, CA32I",8.60798,32000.167
+2,"10^6, equal","two places, only read",0.00478,0.139
+2,"10^9, the text's one smaller","one place, this step",0.00502,0.163
+2,"10^6, equal","one place, only read",0.00533,0.131
+2,"33 blocks of 2 names in a chain, after 66 answers, five times",CA32I,0.06355,183.350
+2,"1,000, equal","one place, this step",0.00591,0.160
+2,"10^9, the text's one smaller","one place, CA32I",9.44421,32000.165
+2,"10^9, the text's one smaller","two places, only read",0.00587,0.140
+2,"one block of 14 names, 64 rows, five times",CA33I,0.02430,57.769
+2,"10^9, equal",_==_ alone,0.00555,0.080
+2,"10^9, the text's one smaller","one place, only read",0.00511,0.132
+2,"10^9, equal","two places, only read",0.00528,0.140
+2,"10^9, the text's one larger","two places, CA33I",14.74656,32000.173
+2,"10^9, equal","two places, CA33I",12.04802,32000.178
+2,"10^9, the text's one larger","two places, only read",0.01061,0.140
+2,"10^9, the text's one larger","one place, CA32I",10.74538,32000.165
+2,"10^9, the text's one smaller",same-nat alone,7.97218,32000.082
+2,"10^6, equal",same-nat alone,0.02234,32.080
+2,"one block of 4 names, 64 rows, five times",CA33I,0.01289,16.009
+2,"1,000, equal","one place, CA32I",0.00591,0.192
+2,"10^9, the text's 0","one place, only read",0.00426,0.096
+2,"10^9, the text's one larger","one place, this step",0.00406,0.163
+2,"10^9, equal","one place, this step",0.00464,0.165
+2,"10^9, equal","two places, this step",0.00567,0.176
+2,"one block of 4 names, 64 rows, five times",this step,0.01084,15.849
+2,"10^9, the text's 0","one place, nothing compared",0.00538,0.155
+2,"10^9, the text's one smaller","one place, nothing compared",0.00453,0.158
+2,"1,000, equal","two places, CA33I",0.00545,0.203
+2,"32 blocks of 4 names in a tree, 64 rows, five times",this step,0.25642,499.067
+2,"10^9, the text's one smaller","two places, CA33I",11.41095,32000.173
+2,nothing,-,0.00546,0.073
+2,"10^9, the text's one larger",same-nat alone,8.52664,32000.082
+2,"10^9, the text's one larger","one place, only read",0.00588,0.133
+2,"10^9, the text's one smaller",_==_ alone,0.00497,0.080
+2,"1,000, equal","one place, only read",0.00459,0.097
+2,"one block of 14 names, after 8192 answers, five times",CA32I,0.01000,24.663
+2,"10^9, equal","one place, nothing compared",0.00588,0.159
+2,"32 blocks of 4 names in a tree, 64 rows, five times",CA33I,0.25144,499.226
+2,"33 blocks of 2 names in a chain, after 66 answers, five times",this step,0.05217,183.190
+2,"10^9, the text's one larger","one place, nothing compared",0.00799,0.159
+2,"10^9, the text's one larger",_==_ alone,0.00497,0.080
+2,"10^6, equal","two places, CA33I",0.01566,32.176
+2,"10^6, equal","one place, nothing compared",0.00497,0.156
+2,"1,000, equal","two places, this step",0.00448,0.171
+2,"one block of 14 names, after 8192 answers, five times",this step,0.01379,24.502
+2,"1,000, equal",same-nat alone,0.00466,0.109
+2,"10^6, equal",_==_ alone,0.00444,0.079
+2,"1,000, equal",_==_ alone,0.00412,0.077
+2,"10^9, the text's one larger","two places, this step",0.00524,0.172
+2,"10^6, equal","two places, this step",0.00476,0.174
+2,"one block of 14 names, 64 rows, five times",this step,0.03052,57.609
+2,"1,000, equal","one place, nothing compared",0.00490,0.154
+2,"10^9, the text's 0","two places, CA33I",0.00453,0.168
+2,"33 blocks of 2 names in a chain, 64 rows, five times",CA33I,0.15425,317.541
+2,"10^9, the text's 0","two places, only read",0.00571,0.136
+2,"10^9, equal","one place, only read",0.00494,0.133
+2,"10^9, equal",same-nat alone,9.83224,32000.082
+3,"10^9, the text's one larger","one place, nothing compared",0.00612,0.159
+3,"10^6, equal","two places, only read",0.00539,0.139
+3,"10^9, the text's 0","one place, this step",0.00465,0.159
+3,"one block of 4 names, 64 rows, five times",this step,0.01083,15.849
+3,"10^9, the text's one smaller","one place, only read",0.00438,0.132
+3,"10^9, the text's one smaller","one place, CA32I",11.82569,32000.165
+3,"1,000, equal","one place, only read",0.01393,0.097
+3,"10^9, the text's one smaller","one place, this step",0.00592,0.163
+3,nothing,-,0.00528,0.073
+3,"10^9, the text's 0",same-nat alone,0.00535,0.078
+3,"32 blocks of 4 names in a tree, 64 rows, five times",this step,0.18724,499.067
+3,"32 blocks of 4 names in a tree, 64 rows, five times",CA33I,0.25984,499.226
+3,"10^9, the text's one larger",same-nat alone,8.97185,32000.082
+3,"10^6, equal","two places, CA33I",0.02214,32.176
+3,"10^6, equal","one place, nothing compared",0.00590,0.156
+3,"10^9, the text's one smaller",_==_ alone,0.00628,0.080
+3,"one block of 14 names, after 8192 answers, five times",this step,0.01554,24.502
+3,"10^9, the text's one larger","two places, only read",0.00547,0.140
+3,"10^9, the text's 0",_==_ alone,0.00487,0.078
+3,"10^9, the text's 0","two places, CA33I",0.00500,0.168
+3,"10^9, equal","two places, only read",0.00487,0.140
+3,"one block of 14 names, 64 rows, five times",this step,0.02864,57.609
+3,"1,000, equal",_==_ alone,0.00522,0.077
+3,"33 blocks of 2 names in a chain, after 66 answers, five times",CA32I,0.07414,183.350
+3,"10^9, the text's 0","two places, this step",0.00568,0.168
+3,"10^9, the text's one smaller",same-nat alone,8.37327,32000.082
+3,"10^9, the text's one larger","two places, this step",0.00580,0.172
+3,"10^9, equal","two places, this step",0.00541,0.176
+3,"33 blocks of 2 names in a chain, after 66 answers, five times",this step,0.05032,183.190
+3,"33 blocks of 2 names in a chain, 64 rows, five times",CA33I,0.10663,317.541
+3,"10^6, equal","one place, CA32I",0.01635,32.165
+3,"1,000, equal","one place, this step",0.00468,0.160
+3,"10^9, equal","one place, CA32I",9.35380,32000.167
+3,"1,000, equal","one place, CA32I",0.00611,0.192
+3,"10^6, equal",same-nat alone,0.02137,32.080
+3,"33 blocks of 2 names in a chain, 64 rows, five times",this step,0.11332,317.381
+3,"10^9, the text's 0","one place, only read",0.00486,0.096
+3,"10^9, equal","two places, CA33I",9.31672,32000.178
+3,"10^9, the text's one larger","one place, CA32I",12.74208,32000.165
+3,"10^9, the text's 0","two places, only read",0.00588,0.136
+3,"10^9, equal","one place, only read",0.00539,0.133
+3,"10^9, the text's 0","one place, CA32I",0.00489,0.159
+3,"10^6, equal","one place, only read",0.00412,0.131
+3,"10^9, equal",_==_ alone,0.00428,0.080
+3,"10^6, equal",_==_ alone,0.00458,0.079
+3,"10^9, the text's one smaller","two places, only read",0.00508,0.140
+3,"one block of 14 names, 64 rows, five times",CA33I,0.02364,57.769
+3,"10^6, equal","one place, this step",0.00424,0.163
+3,"1,000, equal","one place, nothing compared",0.00487,0.154
+3,"10^9, the text's one smaller","two places, this step",0.00447,0.171
+3,"10^9, equal","one place, this step",0.00413,0.165
+3,"10^6, equal","two places, this step",0.00481,0.174
+3,"10^9, equal",same-nat alone,8.95788,32000.082
+3,"one block of 14 names, after 8192 answers, five times",CA32I,0.01470,24.663
+3,"10^9, the text's one larger",_==_ alone,0.00436,0.080
+3,"1,000, equal","two places, this step",0.00588,0.171
+3,"10^9, the text's one larger","one place, this step",0.00386,0.163
+3,"10^9, the text's one smaller","one place, nothing compared",0.00484,0.158
+3,"10^9, the text's one larger","one place, only read",0.00475,0.133
+3,"1,000, equal",same-nat alone,0.00479,0.109
+3,"10^9, the text's one smaller","two places, CA33I",11.40774,32000.173
+3,"10^9, the text's 0","one place, nothing compared",0.00565,0.155
+3,"1,000, equal","two places, only read",0.00507,0.138
+3,"10^9, equal","one place, nothing compared",0.00422,0.159
+3,"1,000, equal","two places, CA33I",0.00515,0.203
+3,"one block of 4 names, 64 rows, five times",CA33I,0.01080,16.009
+3,"10^9, the text's one larger","two places, CA33I",9.42410,32000.173
+4,"10^9, the text's one larger","one place, nothing compared",0.00541,0.159
+4,"10^9, the text's one smaller","one place, this step",0.00458,0.163
+4,"10^6, equal","one place, only read",0.00530,0.131
+4,"10^9, the text's 0","two places, CA33I",0.00506,0.168
+4,"32 blocks of 4 names in a tree, 64 rows, five times",this step,0.15584,499.067
+4,"1,000, equal",_==_ alone,0.00572,0.077
+4,"1,000, equal","two places, CA33I",0.00568,0.203
+4,"1,000, equal","one place, only read",0.00443,0.097
+4,"1,000, equal","one place, CA32I",0.00557,0.192
+4,"10^9, equal","two places, only read",0.00495,0.140
+4,"10^9, the text's one larger",same-nat alone,8.90459,32000.082
+4,"10^6, equal",_==_ alone,0.00579,0.079
+4,"10^9, the text's 0","two places, this step",0.00534,0.168
+4,"10^9, the text's 0","one place, nothing compared",0.00564,0.155
+4,"1,000, equal","one place, nothing compared",0.00449,0.154
+4,"10^6, equal","two places, CA33I",0.01515,32.176
+4,"10^9, the text's one larger","two places, this step",0.00473,0.172
+4,"10^9, the text's one larger","two places, only read",0.00418,0.140
+4,"10^9, equal","two places, CA33I",9.43395,32000.178
+4,"10^6, equal",same-nat alone,0.01613,32.080
+4,"10^6, equal","one place, this step",0.00598,0.163
+4,"1,000, equal","two places, this step",0.00481,0.171
+4,"10^6, equal","two places, only read",0.00546,0.139
+4,"33 blocks of 2 names in a chain, 64 rows, five times",this step,0.11719,317.381
+4,"33 blocks of 2 names in a chain, after 66 answers, five times",this step,0.06293,183.190
+4,"10^9, the text's one smaller","two places, CA33I",9.55822,32000.173
+4,"10^9, the text's one smaller",same-nat alone,8.07570,32000.082
+4,"10^9, the text's 0","one place, this step",0.00562,0.159
+4,"10^6, equal","one place, nothing compared",0.00448,0.156
+4,"10^6, equal","one place, CA32I",0.01609,32.165
+4,"10^9, equal","one place, CA32I",8.82199,32000.167
+4,"one block of 14 names, after 8192 answers, five times",CA32I,0.01220,24.663
+4,"10^9, the text's 0",same-nat alone,0.00582,0.078
+4,"one block of 4 names, 64 rows, five times",this step,0.00994,15.849
+4,"10^9, equal","one place, nothing compared",0.00517,0.159
+4,"10^9, equal","two places, this step",0.00541,0.176
+4,"10^9, the text's one smaller","one place, only read",0.00546,0.132
+4,"1,000, equal","two places, only read",0.00543,0.138
+4,"33 blocks of 2 names in a chain, 64 rows, five times",CA33I,0.14917,317.541
+4,"10^9, the text's one larger","one place, this step",0.00563,0.163
+4,"10^6, equal","two places, this step",0.00507,0.174
+4,"1,000, equal",same-nat alone,0.00577,0.109
+4,"1,000, equal","one place, this step",0.00492,0.160
+4,"10^9, the text's one smaller","one place, nothing compared",0.00571,0.158
+4,"one block of 14 names, 64 rows, five times",CA33I,0.02573,57.769
+4,nothing,-,0.00509,0.073
+4,"10^9, equal","one place, only read",0.00708,0.133
+4,"one block of 14 names, after 8192 answers, five times",this step,0.01310,24.502
+4,"10^9, equal","one place, this step",0.00536,0.165
+4,"one block of 14 names, 64 rows, five times",this step,0.02800,57.609
+4,"10^9, the text's one smaller",_==_ alone,0.00486,0.080
+4,"10^9, the text's one smaller","two places, only read",0.00523,0.140
+4,"10^9, the text's 0","one place, only read",0.00559,0.096
+4,"10^9, the text's one larger",_==_ alone,0.00443,0.080
+4,"one block of 4 names, 64 rows, five times",CA33I,0.01300,16.009
+4,"10^9, the text's 0",_==_ alone,0.00495,0.078
+4,"10^9, equal",_==_ alone,0.00448,0.080
+4,"10^9, the text's one larger","one place, only read",0.00448,0.133
+4,"10^9, the text's 0","two places, only read",0.00596,0.136
+4,"32 blocks of 4 names in a tree, 64 rows, five times",CA33I,0.23232,499.226
+4,"10^9, equal",same-nat alone,14.78025,32000.082
+4,"10^9, the text's one larger","two places, CA33I",10.07614,32000.173
+4,"10^9, the text's one larger","one place, CA32I",10.30930,32000.165
+4,"10^9, the text's one smaller","one place, CA32I",8.88453,32000.165
+4,"10^9, the text's one smaller","two places, this step",0.00525,0.171
+4,"10^9, the text's 0","one place, CA32I",0.00549,0.159
+4,"33 blocks of 2 names in a chain, after 66 answers, five times",CA32I,0.04445,183.350
+5,"10^9, the text's one larger","two places, CA33I",12.25250,32000.173
+5,"10^9, the text's one smaller",_==_ alone,0.00532,0.080
+5,"1,000, equal","one place, nothing compared",0.00524,0.154
+5,"one block of 4 names, 64 rows, five times",CA33I,0.01022,16.009
+5,"10^9, the text's 0","one place, only read",0.00529,0.096
+5,"one block of 4 names, 64 rows, five times",this step,0.00981,15.849
+5,"10^6, equal","two places, this step",0.00450,0.174
+5,"10^9, the text's one smaller","two places, CA33I",10.32770,32000.173
+5,"33 blocks of 2 names in a chain, 64 rows, five times",this step,0.15200,317.381
+5,"33 blocks of 2 names in a chain, after 66 answers, five times",CA32I,0.07548,183.350
+5,"10^6, equal","one place, CA32I",0.02479,32.165
+5,"1,000, equal","two places, only read",0.00688,0.138
+5,"10^9, equal","two places, CA33I",10.40570,32000.178
+5,"10^9, the text's one larger","one place, nothing compared",0.00512,0.159
+5,"one block of 14 names, 64 rows, five times",CA33I,0.02281,57.769
+5,"10^9, equal","two places, this step",0.00490,0.176
+5,"10^9, the text's one larger","two places, only read",0.00438,0.140
+5,"1,000, equal","two places, this step",0.00411,0.171
+5,"10^9, the text's one larger",_==_ alone,0.00436,0.080
+5,"10^9, the text's 0","two places, only read",0.00451,0.136
+5,nothing,-,0.00449,0.073
+5,"10^6, equal","one place, only read",0.00400,0.131
+5,"10^9, equal",same-nat alone,7.96323,32000.082
+5,"10^6, equal",same-nat alone,0.02337,32.080
+5,"10^6, equal","one place, this step",0.00586,0.163
+5,"10^9, the text's 0","two places, this step",0.00421,0.168
+5,"one block of 14 names, after 8192 answers, five times",this step,0.01151,24.502
+5,"1,000, equal","one place, only read",0.00343,0.097
+5,"1,000, equal",same-nat alone,0.00444,0.109
+5,"10^9, the text's one larger","one place, CA32I",11.19113,32000.165
+5,"10^9, the text's one smaller","one place, this step",0.00575,0.163
+5,"10^9, the text's 0","one place, nothing compared",0.00477,0.155
+5,"10^9, the text's 0","one place, CA32I",0.00522,0.159
+5,"10^9, the text's 0","two places, CA33I",0.00516,0.168
+5,"32 blocks of 4 names in a tree, 64 rows, five times",CA33I,0.16639,499.226
+5,"32 blocks of 4 names in a tree, 64 rows, five times",this step,0.16419,499.067
+5,"10^9, the text's 0",same-nat alone,0.00531,0.078
+5,"1,000, equal","two places, CA33I",0.00460,0.203
+5,"10^9, equal",_==_ alone,0.00462,0.080
+5,"10^9, the text's one larger","one place, this step",0.00403,0.163
+5,"1,000, equal",_==_ alone,0.00462,0.077
+5,"10^9, the text's one smaller","one place, only read",0.00410,0.132
+5,"one block of 14 names, 64 rows, five times",this step,0.02247,57.609
+5,"10^9, the text's one smaller","two places, only read",0.00631,0.140
+5,"10^9, equal","one place, nothing compared",0.00396,0.159
+5,"10^9, equal","one place, this step",0.00460,0.165
+5,"33 blocks of 2 names in a chain, 64 rows, five times",CA33I,0.12955,317.541
+5,"10^9, the text's one smaller","one place, CA32I",8.96826,32000.165
+5,"10^9, equal","one place, only read",0.00476,0.133
+5,"10^6, equal","one place, nothing compared",0.00568,0.156
+5,"10^9, the text's one smaller",same-nat alone,11.50640,32000.082
+5,"10^9, the text's one larger","two places, this step",0.00501,0.172
+5,"10^9, equal","one place, CA32I",8.41149,32000.167
+5,"10^6, equal",_==_ alone,0.00493,0.079
+5,"1,000, equal","one place, this step",0.00486,0.160
+5,"10^9, the text's 0",_==_ alone,0.00444,0.078
+5,"10^9, the text's one smaller","one place, nothing compared",0.00524,0.158
+5,"1,000, equal","one place, CA32I",0.00465,0.192
+5,"10^6, equal","two places, CA33I",0.01592,32.176
+5,"10^9, equal","two places, only read",0.00621,0.140
+5,"10^9, the text's one larger","one place, only read",0.00422,0.133
+5,"one block of 14 names, after 8192 answers, five times",CA32I,0.01099,24.663
+5,"10^9, the text's one larger",same-nat alone,9.54409,32000.082
+5,"10^9, the text's 0","one place, this step",0.00549,0.159
+5,"10^9, the text's one smaller","two places, this step",0.00542,0.171
+5,"10^6, equal","two places, only read",0.00443,0.139
+5,"33 blocks of 2 names in a chain, after 66 answers, five times",this step,0.06349,183.190
+6,"10^6, equal","one place, CA32I",0.01676,32.165
+6,"one block of 14 names, 64 rows, five times",this step,0.02466,57.609
+6,"10^9, the text's one larger","two places, this step",0.00577,0.172
+6,"1,000, equal","one place, only read",0.00394,0.097
+6,nothing,-,0.00462,0.073
+6,"1,000, equal",_==_ alone,0.00470,0.077
+6,"10^9, the text's one smaller","two places, this step",0.00373,0.171
+6,"10^9, the text's one smaller","one place, CA32I",9.99172,32000.165
+6,"10^9, the text's one larger","one place, nothing compared",0.00604,0.159
+6,"10^9, the text's 0","one place, nothing compared",0.00578,0.155
+6,"10^9, the text's 0","one place, this step",0.00499,0.159
+6,"10^9, equal","two places, CA33I",10.57789,32000.178
+6,"10^9, equal","one place, this step",0.00596,0.165
+6,"10^9, the text's 0","one place, only read",0.00571,0.096
+6,"1,000, equal","one place, CA32I",0.00508,0.192
+6,"10^6, equal",same-nat alone,0.02423,32.080
+6,"10^9, the text's one larger","one place, only read",0.00560,0.133
+6,"10^6, equal","one place, nothing compared",0.00447,0.156
+6,"10^9, the text's 0","one place, CA32I",0.00528,0.159
+6,"10^9, equal",same-nat alone,9.39918,32000.082
+6,"10^9, the text's one larger","two places, only read",0.00553,0.140
+6,"33 blocks of 2 names in a chain, after 66 answers, five times",CA32I,0.06611,183.350
+6,"10^9, the text's one smaller","two places, only read",0.00589,0.140
+6,"1,000, equal","two places, this step",0.00560,0.171
+6,"10^9, the text's 0",same-nat alone,0.00481,0.078
+6,"10^9, the text's one larger",_==_ alone,0.00413,0.080
+6,"10^9, the text's one larger",same-nat alone,8.67531,32000.082
+6,"10^6, equal","two places, only read",0.00524,0.139
+6,"1,000, equal","two places, CA33I",0.00480,0.203
+6,"10^9, equal",_==_ alone,0.00564,0.080
+6,"10^9, equal","one place, nothing compared",0.00514,0.159
+6,"10^9, the text's one smaller","one place, this step",0.00445,0.163
+6,"one block of 14 names, after 8192 answers, five times",CA32I,0.01345,24.663
+6,"one block of 14 names, after 8192 answers, five times",this step,0.01120,24.502
+6,"10^9, the text's one smaller","one place, nothing compared",0.00553,0.158
+6,"10^9, the text's one larger","one place, CA32I",9.10334,32000.165
+6,"10^9, equal","one place, only read",0.00566,0.133
+6,"1,000, equal","one place, nothing compared",0.00526,0.154
+6,"10^9, equal","two places, this step",0.00423,0.176
+6,"10^9, the text's one smaller",same-nat alone,12.10445,32000.082
+6,"33 blocks of 2 names in a chain, after 66 answers, five times",this step,0.05595,183.190
+6,"10^9, the text's 0",_==_ alone,0.00540,0.078
+6,"one block of 14 names, 64 rows, five times",CA33I,0.02776,57.769
+6,"10^9, the text's one larger","one place, this step",0.00484,0.163
+6,"10^9, the text's 0","two places, only read",0.00523,0.136
+6,"10^6, equal",_==_ alone,0.00418,0.079
+6,"one block of 4 names, 64 rows, five times",CA33I,0.00964,16.009
+6,"10^6, equal","one place, this step",0.00380,0.163
+6,"10^6, equal","two places, this step",0.00351,0.174
+6,"10^9, equal","two places, only read",0.00508,0.140
+6,"10^9, the text's one larger","two places, CA33I",9.42276,32000.173
+6,"32 blocks of 4 names in a tree, 64 rows, five times",CA33I,0.23773,499.226
+6,"32 blocks of 4 names in a tree, 64 rows, five times",this step,0.18631,499.067
+6,"10^9, the text's one smaller","one place, only read",0.00513,0.132
+6,"10^9, the text's one smaller",_==_ alone,0.00532,0.080
+6,"10^9, the text's 0","two places, CA33I",0.00443,0.168
+6,"10^9, the text's 0","two places, this step",0.00480,0.168
+6,"33 blocks of 2 names in a chain, 64 rows, five times",CA33I,0.11281,317.541
+6,"10^6, equal","one place, only read",0.00631,0.131
+6,"33 blocks of 2 names in a chain, 64 rows, five times",this step,0.11629,317.381
+6,"10^9, the text's one smaller","two places, CA33I",8.54804,32000.173
+6,"10^9, equal","one place, CA32I",8.19756,32000.167
+6,"1,000, equal",same-nat alone,0.00601,0.109
+6,"1,000, equal","two places, only read",0.00515,0.138
+6,"10^6, equal","two places, CA33I",0.01890,32.176
+6,"one block of 4 names, 64 rows, five times",this step,0.01104,15.849
+6,"1,000, equal","one place, this step",0.00478,0.160
+7,"10^9, the text's one smaller","two places, CA33I",8.77848,32000.173
+7,"10^9, equal","one place, CA32I",8.50103,32000.167
+7,"10^9, the text's 0","two places, CA33I",0.00500,0.168
+7,"1,000, equal","two places, this step",0.00555,0.171
+7,"1,000, equal","one place, only read",0.00395,0.097
+7,"10^9, the text's 0","two places, only read",0.00404,0.136
+7,"10^9, the text's one larger","two places, only read",0.00468,0.140
+7,"33 blocks of 2 names in a chain, 64 rows, five times",CA33I,0.11772,317.541
+7,"10^9, equal","two places, CA33I",10.37238,32000.178
+7,"10^9, the text's one smaller","one place, CA32I",10.62100,32000.165
+7,"1,000, equal","one place, nothing compared",0.00513,0.154
+7,"10^9, the text's one larger","two places, CA33I",12.60456,32000.173
+7,"10^6, equal","one place, only read",0.00533,0.131
+7,"1,000, equal","one place, this step",0.00469,0.160
+7,"1,000, equal","two places, CA33I",0.00496,0.203
+7,"10^9, equal",_==_ alone,0.00457,0.080
+7,"10^9, equal",same-nat alone,10.62145,32000.082
+7,"one block of 14 names, 64 rows, five times",this step,0.02147,57.609
+7,"10^6, equal","two places, this step",0.00433,0.174
+7,"one block of 14 names, 64 rows, five times",CA33I,0.02747,57.769
+7,"10^9, the text's one larger",same-nat alone,9.00129,32000.082
+7,"10^9, the text's 0","two places, this step",0.00597,0.168
+7,"one block of 14 names, after 8192 answers, five times",this step,0.01238,24.502
+7,"10^9, the text's one larger",_==_ alone,0.00541,0.080
+7,"1,000, equal","two places, only read",0.00470,0.138
+7,"10^6, equal","two places, CA33I",0.02499,32.176
+7,"10^9, the text's one smaller","one place, only read",0.00451,0.132
+7,"33 blocks of 2 names in a chain, after 66 answers, five times",CA32I,0.06873,183.350
+7,"10^9, the text's one smaller",same-nat alone,9.51582,32000.082
+7,"10^9, the text's one smaller","two places, only read",0.00455,0.140
+7,"10^9, equal","two places, only read",0.00500,0.140
+7,"10^9, the text's one smaller","one place, this step",0.00610,0.163
+7,"32 blocks of 4 names in a tree, 64 rows, five times",this step,0.23391,499.067
+7,"10^9, the text's 0",same-nat alone,0.00545,0.078
+7,"1,000, equal",same-nat alone,0.00416,0.109
+7,"10^6, equal",_==_ alone,0.00497,0.079
+7,"10^9, the text's 0",_==_ alone,0.00472,0.078
+7,"10^9, the text's 0","one place, only read",0.00477,0.096
+7,"10^6, equal",same-nat alone,0.02148,32.080
+7,"10^9, the text's 0","one place, CA32I",0.00473,0.159
+7,"10^9, the text's one larger","one place, only read",0.00419,0.133
+7,"1,000, equal",_==_ alone,0.00430,0.077
+7,"10^9, the text's one larger","one place, CA32I",8.75145,32000.165
+7,"10^9, equal","one place, nothing compared",0.00729,0.159
+7,"10^9, the text's 0","one place, this step",0.00564,0.159
+7,"10^9, the text's one smaller",_==_ alone,0.00500,0.080
+7,"33 blocks of 2 names in a chain, 64 rows, five times",this step,0.11891,317.381
+7,"10^9, equal","one place, this step",0.00627,0.165
+7,"one block of 4 names, 64 rows, five times",CA33I,0.00932,16.009
+7,"10^6, equal","one place, this step",0.00533,0.163
+7,"33 blocks of 2 names in a chain, after 66 answers, five times",this step,0.06793,183.190
+7,"10^9, the text's one larger","two places, this step",0.00597,0.172
+7,"10^9, the text's one smaller","one place, nothing compared",0.00476,0.158
+7,nothing,-,0.00519,0.073
+7,"one block of 4 names, 64 rows, five times",this step,0.01236,15.849
+7,"10^6, equal","two places, only read",0.00407,0.139
+7,"10^9, the text's one smaller","two places, this step",0.00532,0.171
+7,"one block of 14 names, after 8192 answers, five times",CA32I,0.01045,24.663
+7,"32 blocks of 4 names in a tree, 64 rows, five times",CA33I,0.18042,499.226
+7,"10^9, equal","one place, only read",0.00466,0.133
+7,"10^9, equal","two places, this step",0.00413,0.176
+7,"10^9, the text's one larger","one place, this step",0.00515,0.163
+7,"10^6, equal","one place, nothing compared",0.00433,0.156
+7,"10^9, the text's 0","one place, nothing compared",0.00489,0.155
+7,"1,000, equal","one place, CA32I",0.00503,0.192
+7,"10^9, the text's one larger","one place, nothing compared",0.00427,0.159
+7,"10^6, equal","one place, CA32I",0.01554,32.165
