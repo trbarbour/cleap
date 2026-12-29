@@ -90,7 +90,7 @@ The rows of every moment of step M169's kind `edit`, 76,211 in ten sets, and a s
 Small objects, all requests of the ten sets, on average: `fresh` 561, `tidy` 971, `m30` 1,573, `bounded` 2,626, `sum` 478, `look, sum` 424, `look, both` 726.
 
 **These are the third and fourth run.** In the first two, step M53's ways and the longer chain were timed without the check of their derivation, against the protocol: their type has a proof that the check accepts, and a compiled proof does no work. The review
-of the pull request found it. With the check they take up to 8% longer in the groups of this table where a derivation is found. The answers are the same, and so is every verdict.
+of the pull request found it. With the check they take up to 9% longer in the groups of this table where a derivation is found. The answers are the same, and so is every verdict.
 
 - **The quick look pays for everything.** Three passes see a solution in 84% of the requests that have one (74% in `strange`). It also makes today's search faster there. **Against `look, fresh` going on still costs 2.1 times as much**, so T2 for `look, tidy` is met by the look, not by the search.
 - **The finders are slow where there is a solution**, because they look for a contradiction in whole numbers and for a point. `sum` leaves both out. This, not the elimination, is what makes M30 dear.
