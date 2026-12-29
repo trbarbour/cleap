@@ -80,9 +80,10 @@ Note: This linter can be disabled with `set_option linter.cleap.choiceScope fals
   atom!(a ≤ 3) &> atom!(need ≤ a) &> a <|> (let t : N := Cleap.Std.add a a; atom!(need ≤ t) &> t)
 example : LogicSkel.Cleap.Tests.M178Tests.loose = LogicSkel.Cleap.Tests.M178Tests.one := rfl
 
-/-! ## An alternative whose search stops
+/-! ## An alternative whose first search stops
 
-`1 ≤ 9 · (a - 3b) ≤ 2` can't hold, but here it takes two guards to say so, and beside the long guard the search uses up its divisions (step M175). In `stops` the other alternative is easy. In `halts` it stops too, and a third one is easy. -/
+`1 ≤ 9 · (a - 3b) ≤ 2` can't hold, but here it takes two guards to say so, and beside the long guard the search uses up its divisions (step M175). **The second search finds it** (step M182A). In `stops` the other alternative is easy. In `halts` there are
+two of these, and a third one is easy. -/
 
 @[logic] def stops : N :=
   let need : N := free; let a : N := free; let b : N := free; let x : N := free
@@ -98,16 +99,15 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find stops.replyAny (Request.any (stops.input 4)) runS
 /--
-info: undecided by the fast search:
-alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
-alternative 2 of 2 has no result, since these can't hold together (checked by the kernel):
+info: no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 2: 9·a + x ≤ 27·b + 3
+  guard 3: 1 ≤ x
+  guard 4: 27·b + x ≤ 9·a
+alternative 2 of 2, since these can't hold together:
   guard 1: 6 ≤ a
   guard 2: a ≤ 5
-asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
-unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
-searches of the table not exact at this input: alternatives (checker: libXVChecker); not finding a certificate does not mean the input has a result
-reason: alternative 1 is undecided: still climbing after 200 steps towards numbers that satisfy the guards
-cuts of the round, beside the outcome: budget cut at stage 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find stops.replyAny (Request.any (stops.input 6)) runS
@@ -126,20 +126,75 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find halts.replyAny (Request.any (halts.input 5)) runH
 /--
+info: no result at this input, since no alternative has one:
+alternative 1 of 3, since these can't hold together:
+  guard 2: 9·a + x ≤ 27·b + 3
+  guard 3: 1 ≤ x
+  guard 4: 27·b + x ≤ 9·a
+alternative 2 of 3, since these can't hold together:
+  guard 2: 9·b + x ≤ 27·a + 3
+  guard 3: 1 ≤ x
+  guard 4: 27·a + x ≤ 9·b
+alternative 3 of 3, since these can't hold together:
+  guard 1: 6 ≤ a
+  guard 2: a ≤ 5
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find halts.replyAny (Request.any (halts.input 6)) runH
+
+/-! ## An alternative that stays open
+
+`1981a + 182b + 315c + 354d = 6933`: here the second search stops too. -/
+
+@[logic] def stuck : N :=
+  let need : N := free; let a : N := free; let b : N := free; let c : N := free; let d : N := free
+  (atom!(1981 * a + 182 * b + 315 * c + 354 * d = 6933) &> a) <|> (atom!(need ≤ a) &> atom!(a ≤ 5) &> a)
+#guard_msgs (drop info) in #logic_graph stuck public need
+#guard_msgs (drop info) in #logic_neg_table stuck rules [guardAtom, letFree, guardsClash, alternatives]
+def runT : RunReport stuck.ctx stuck.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: has a result: 4, by alternative 2 of 2, with a = 4, b = 0, c = 0 and d = 0
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find stuck.replyAny (Request.any (stuck.input 4)) runT
+/--
 info: undecided by the fast search:
-alternative 1 of 3 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
-alternative 2 of 3 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
+alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+alternative 2 of 2 has no result, since these can't hold together (checked by the kernel):
+  guard 1: 6 ≤ a
+  guard 2: a ≤ 5
+asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
+unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+reason: alternative 1 is undecided: guard 1 pushes up three or more private unknowns, and fails at unknown 1 = 0, unknown 2 = 0, unknown 3 = 0 and unknown 4 = 0 (1 case left open)
+cuts of the round, beside the outcome: budget cut at stage 2
+-/
+#guard_msgs in
+#logic_neg_find stuck.replyAny (Request.any (stuck.input 6)) runT
+
+@[logic] def stuck3 : N :=
+  let need : N := free; let a : N := free; let b : N := free; let c : N := free; let d : N := free
+  (atom!(1981 * a + 182 * b + 315 * c + 354 * d = 6933) &> a) <|> ((atom!(1981 * b + 182 * a + 315 * c + 354 * d = 6933) &> b) <|> (atom!(need ≤ a) &> atom!(a ≤ 5) &> a))
+#guard_msgs (drop info) in #logic_graph stuck3 public need
+#guard_msgs (drop info) in #logic_neg_table stuck3 rules [guardAtom, letFree, guardsClash, alternatives]
+def runT3 : RunReport stuck3.ctx stuck3.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: undecided by the fast search:
+alternative 1 of 3 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+alternative 2 of 3 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
 alternative 3 of 3 has no result, since these can't hold together (checked by the kernel):
   guard 1: 6 ≤ a
   guard 2: a ≤ 5
 asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
-unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
-searches of the table not exact at this input: alternatives (checker: libXVChecker); not finding a certificate does not mean the input has a result
-reason: alternative 1 is undecided: still climbing after 200 steps towards numbers that satisfy the guards
+unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+reason: alternative 1 is undecided: guard 1 pushes up three or more private unknowns, and fails at unknown 1 = 0, unknown 2 = 0, unknown 3 = 0 and unknown 4 = 0 (1 case left open)
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#logic_neg_find halts.replyAny (Request.any (halts.input 6)) runH
+#logic_neg_find stuck3.replyAny (Request.any (stuck3.input 6)) runT3
 
 /-! Where the table stops too, the alternatives come first as well. -/
 
