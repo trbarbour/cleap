@@ -1,0 +1,8 @@
+nothing is changed | 0 | none
+one use too few | 4802 | o 4 0 1 2 0 1 3 // e (0,1) // e
+one use too many | 4993 | o 4 0 1 1 0 1 3 // e // e (0,1)
+a use of x in place of y | 7226 | o 3 0 1 1 0 1 3 // e (0,1) // e
+the decisions are forgotten | 21068 | o02 0 0 2 0 0 1 3 // c // e (0,0)
+the limit isn't looked at | 0 | l 4 4 2 20 9 6 3, tiny: run 4, 4 short, 2 long: 82 and 0
+the limit is one lower | 0 | l 4 4 2 3 9 6 3, tiny: run 4, 4 short, 2 long: 0 and 107
+above the limit the charge is cut down to it | 576 | l 6 0 1 4 0 1 3 // e (0,1) // e

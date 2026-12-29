@@ -1,0 +1,174 @@
+measured on Intel(R) Xeon(R) Processor @ 2.60GHz: 171 sequences, one warm-up and 7 rounds, every output compared, none stopped
+ms for a process, the start included: median (range); allocated MB
+startup: 3.9 (3.8 to 4.2); 0.1
+case | charge | calls | way | ms; MB | ms for a call, without the start
+setup | 3 | 100 | only the sum, made and counted | 4.0 (3.8 to 4.6); 0.5 | 0.001
+setup | 100 | 100 | only the sum, made and counted | 4.6 (4.4 to 5.2); 1.3 | 0.007
+setup | 1000 | 100 | only the sum, made and counted | 7.7 (7.3 to 9.0); 8.6 | 0.038
+setup | 100000 | 10 | only the sum, made and counted | 37.1 (36.2 to 42.9); 96.5 | 3.319
+tiny: run 4, 4 short, 2 long | 0 | 1 | written out | 4.2 (4.0 to 4.6); 0.2 | 0.290
+tiny: run 4, 4 short, 2 long | 0 | 10 | written out | 4.6 (4.5 to 5.9); 0.9 | 0.070
+tiny: run 4, 4 short, 2 long | 0 | 100 | written out | 9.4 (9.1 to 13.2); 8.5 | 0.055
+tiny: run 4, 4 short, 2 long | 0 | 1 | CA32B's dispatch | 4.2 (3.9 to 6.8); 0.2 | 0.310
+tiny: run 4, 4 short, 2 long | 0 | 10 | CA32B's dispatch | 5.0 (4.5 to 5.3); 0.9 | 0.110
+tiny: run 4, 4 short, 2 long | 0 | 100 | CA32B's dispatch | 9.2 (8.6 to 10.1); 8.5 | 0.053
+tiny: run 4, 4 short, 2 long | 0 | 1 | product, ordinary search | 4.0 (4.0 to 4.8); 0.1 | 0.150
+tiny: run 4, 4 short, 2 long | 0 | 10 | product, ordinary search | 4.6 (4.4 to 4.9); 0.8 | 0.072
+tiny: run 4, 4 short, 2 long | 0 | 100 | product, ordinary search | 7.0 (6.8 to 8.4); 6.6 | 0.032
+tiny: run 4, 4 short, 2 long | 1 | 1 | written out | 4.4 (3.9 to 4.8); 0.2 | 0.540
+tiny: run 4, 4 short, 2 long | 1 | 10 | written out | 5.0 (4.5 to 5.8); 1.0 | 0.109
+tiny: run 4, 4 short, 2 long | 1 | 100 | written out | 9.3 (9.2 to 10.9); 9.6 | 0.054
+tiny: run 4, 4 short, 2 long | 1 | 1 | CA32B's dispatch | 4.5 (3.9 to 5.0); 0.2 | 0.620
+tiny: run 4, 4 short, 2 long | 1 | 10 | CA32B's dispatch | 4.7 (4.5 to 6.3); 1.0 | 0.084
+tiny: run 4, 4 short, 2 long | 1 | 100 | CA32B's dispatch | 9.6 (9.4 to 11.4); 9.6 | 0.057
+tiny: run 4, 4 short, 2 long | 1 | 1 | product, ordinary search | 3.9 (3.9 to 4.8); 0.1 | 0.040
+tiny: run 4, 4 short, 2 long | 1 | 10 | product, ordinary search | 4.5 (4.2 to 4.9); 0.8 | 0.061
+tiny: run 4, 4 short, 2 long | 1 | 100 | product, ordinary search | 7.0 (6.8 to 8.0); 6.6 | 0.031
+tiny: run 4, 4 short, 2 long | 2 | 1 | written out | 4.5 (3.8 to 4.9); 0.2 | 0.560
+tiny: run 4, 4 short, 2 long | 2 | 10 | written out | 4.7 (4.4 to 5.6); 0.9 | 0.078
+tiny: run 4, 4 short, 2 long | 2 | 100 | written out | 9.3 (8.5 to 10.2); 8.0 | 0.054
+tiny: run 4, 4 short, 2 long | 2 | 1 | CA32B's dispatch | 4.4 (3.8 to 5.1); 0.2 | 0.530
+tiny: run 4, 4 short, 2 long | 2 | 10 | CA32B's dispatch | 5.0 (4.4 to 5.5); 0.9 | 0.111
+tiny: run 4, 4 short, 2 long | 2 | 100 | CA32B's dispatch | 9.1 (8.5 to 10.4); 8.0 | 0.052
+tiny: run 4, 4 short, 2 long | 2 | 1 | product, ordinary search | 3.9 (3.8 to 4.9); 0.1 | -0.040
+tiny: run 4, 4 short, 2 long | 2 | 10 | product, ordinary search | 4.6 (3.8 to 5.5); 0.7 | 0.068
+tiny: run 4, 4 short, 2 long | 2 | 100 | product, ordinary search | 6.9 (6.8 to 9.1); 6.4 | 0.030
+tiny: run 4, 4 short, 2 long | 3 | 1 | written out | 4.0 (3.9 to 4.8); 0.2 | 0.100
+tiny: run 4, 4 short, 2 long | 3 | 10 | written out | 5.1 (4.5 to 5.2); 1.0 | 0.120
+tiny: run 4, 4 short, 2 long | 3 | 100 | written out | 9.6 (9.1 to 11.7); 8.7 | 0.057
+tiny: run 4, 4 short, 2 long | 3 | 1 | CA32B's dispatch | 4.0 (3.8 to 4.7); 0.1 | 0.060
+tiny: run 4, 4 short, 2 long | 3 | 10 | CA32B's dispatch | 4.6 (4.0 to 4.9); 0.7 | 0.074
+tiny: run 4, 4 short, 2 long | 3 | 100 | CA32B's dispatch | 7.1 (6.8 to 8.7); 6.4 | 0.032
+tiny: run 4, 4 short, 2 long | 3 | 1 | product, ordinary search | 4.0 (3.8 to 4.7); 0.1 | 0.050
+tiny: run 4, 4 short, 2 long | 3 | 10 | product, ordinary search | 4.4 (4.4 to 5.5); 0.7 | 0.054
+tiny: run 4, 4 short, 2 long | 3 | 100 | product, ordinary search | 7.0 (6.9 to 8.5); 6.4 | 0.031
+tiny: run 4, 4 short, 2 long | 20 | 1 | written out | 4.5 (4.5 to 4.7); 0.4 | 0.650
+tiny: run 4, 4 short, 2 long | 20 | 10 | written out | 6.9 (6.2 to 7.3); 2.6 | 0.298
+tiny: run 4, 4 short, 2 long | 20 | 100 | written out | 20.7 (20.4 to 23.1); 24.9 | 0.168
+tiny: run 4, 4 short, 2 long | 20 | 1 | product, ordinary search | 4.1 (3.9 to 6.0); 0.2 | 0.210
+tiny: run 4, 4 short, 2 long | 20 | 10 | product, ordinary search | 4.6 (4.5 to 4.8); 0.8 | 0.066
+tiny: run 4, 4 short, 2 long | 20 | 100 | product, ordinary search | 7.4 (7.0 to 8.2); 6.6 | 0.035
+tiny: run 4, 4 short, 2 long | 100 | 1 | written out | 9.8 (9.5 to 11.0); 4.5 | 5.950
+tiny: run 4, 4 short, 2 long | 100 | 10 | written out | 46.6 (45.9 to 50.5); 44.3 | 4.271
+tiny: run 4, 4 short, 2 long | 100 | 100 | written out | 416.4 (392.9 to 442.0); 442.5 | 4.125
+tiny: run 4, 4 short, 2 long | 100 | 1 | product, ordinary search | 3.9 (3.9 to 4.9); 0.2 | 0.030
+tiny: run 4, 4 short, 2 long | 100 | 10 | product, ordinary search | 4.7 (4.5 to 5.7); 0.8 | 0.083
+tiny: run 4, 4 short, 2 long | 100 | 100 | product, ordinary search | 8.2 (8.0 to 10.1); 7.5 | 0.043
+tiny: run 4, 4 short, 2 long | 1000 | 1 | written out | 2630.7 (2598.4 to 2878.6); 2784.6 | 2626.790
+tiny: run 4, 4 short, 2 long | 1000 | 1 | product, ordinary search | 4.4 (3.9 to 4.9); 0.3 | 0.500
+run 20, 10 short, 5 long | 0 | 1 | written out | 4.6 (3.8 to 5.3); 0.4 | 0.660
+run 20, 10 short, 5 long | 0 | 10 | written out | 6.3 (5.8 to 7.1); 3.1 | 0.240
+run 20, 10 short, 5 long | 0 | 100 | written out | 16.4 (15.8 to 19.4); 30.3 | 0.125
+run 20, 10 short, 5 long | 0 | 1 | CA32B's dispatch | 4.6 (3.9 to 5.8); 0.4 | 0.700
+run 20, 10 short, 5 long | 0 | 10 | CA32B's dispatch | 6.3 (6.2 to 8.1); 3.1 | 0.243
+run 20, 10 short, 5 long | 0 | 100 | CA32B's dispatch | 16.6 (15.8 to 19.6); 30.3 | 0.127
+run 20, 10 short, 5 long | 0 | 1 | product, ordinary search | 4.7 (4.4 to 5.4); 0.8 | 0.830
+run 20, 10 short, 5 long | 0 | 10 | product, ordinary search | 7.4 (7.3 to 9.1); 7.3 | 0.346
+run 20, 10 short, 5 long | 0 | 100 | product, ordinary search | 22.9 (22.2 to 25.0); 72.3 | 0.190
+run 20, 10 short, 5 long | 1 | 1 | written out | 4.5 (4.4 to 5.0); 0.5 | 0.590
+run 20, 10 short, 5 long | 1 | 10 | written out | 7.1 (6.7 to 7.7); 4.1 | 0.317
+run 20, 10 short, 5 long | 1 | 100 | written out | 20.5 (19.3 to 24.8); 40.1 | 0.166
+run 20, 10 short, 5 long | 1 | 1 | CA32B's dispatch | 4.6 (3.9 to 5.0); 0.5 | 0.730
+run 20, 10 short, 5 long | 1 | 10 | CA32B's dispatch | 6.8 (6.7 to 8.5); 4.1 | 0.289
+run 20, 10 short, 5 long | 1 | 100 | CA32B's dispatch | 20.4 (19.6 to 23.2); 40.1 | 0.165
+run 20, 10 short, 5 long | 1 | 1 | product, ordinary search | 4.6 (4.4 to 5.2); 0.8 | 0.710
+run 20, 10 short, 5 long | 1 | 10 | product, ordinary search | 7.4 (6.9 to 9.0); 7.4 | 0.349
+run 20, 10 short, 5 long | 1 | 100 | product, ordinary search | 23.4 (23.0 to 29.8); 72.8 | 0.195
+run 20, 10 short, 5 long | 2 | 1 | written out | 4.7 (4.4 to 5.5); 0.6 | 0.780
+run 20, 10 short, 5 long | 2 | 10 | written out | 7.6 (7.3 to 9.0); 5.1 | 0.371
+run 20, 10 short, 5 long | 2 | 100 | written out | 23.6 (22.8 to 27.1); 50.1 | 0.197
+run 20, 10 short, 5 long | 2 | 1 | CA32B's dispatch | 4.6 (4.4 to 5.5); 0.6 | 0.730
+run 20, 10 short, 5 long | 2 | 10 | CA32B's dispatch | 7.6 (7.4 to 9.1); 5.1 | 0.370
+run 20, 10 short, 5 long | 2 | 100 | CA32B's dispatch | 23.6 (22.5 to 26.8); 50.0 | 0.197
+run 20, 10 short, 5 long | 2 | 1 | product, ordinary search | 4.5 (4.4 to 5.0); 0.8 | 0.620
+run 20, 10 short, 5 long | 2 | 10 | product, ordinary search | 7.7 (7.4 to 9.4); 7.4 | 0.379
+run 20, 10 short, 5 long | 2 | 100 | product, ordinary search | 23.5 (22.1 to 26.7); 72.9 | 0.196
+run 20, 10 short, 5 long | 3 | 1 | written out | 4.5 (4.4 to 5.5); 0.6 | 0.570
+run 20, 10 short, 5 long | 3 | 10 | written out | 7.6 (6.8 to 7.8); 4.9 | 0.370
+run 20, 10 short, 5 long | 3 | 100 | written out | 22.5 (22.2 to 26.8); 47.9 | 0.186
+run 20, 10 short, 5 long | 3 | 1 | CA32B's dispatch | 4.6 (4.5 to 5.8); 0.8 | 0.730
+run 20, 10 short, 5 long | 3 | 10 | CA32B's dispatch | 7.4 (7.3 to 8.5); 7.4 | 0.354
+run 20, 10 short, 5 long | 3 | 100 | CA32B's dispatch | 23.1 (22.6 to 27.9); 72.7 | 0.192
+run 20, 10 short, 5 long | 3 | 1 | product, ordinary search | 4.5 (4.4 to 5.6); 0.8 | 0.600
+run 20, 10 short, 5 long | 3 | 10 | product, ordinary search | 7.6 (7.4 to 8.6); 7.4 | 0.370
+run 20, 10 short, 5 long | 3 | 100 | product, ordinary search | 23.4 (22.9 to 38.5); 72.7 | 0.195
+run 20, 10 short, 5 long | 20 | 1 | written out | 4.4 (3.8 to 6.8); 0.3 | 0.490
+run 20, 10 short, 5 long | 20 | 10 | written out | 5.2 (5.0 to 6.9); 1.6 | 0.126
+run 20, 10 short, 5 long | 20 | 100 | written out | 11.4 (10.5 to 13.9); 15.0 | 0.075
+run 20, 10 short, 5 long | 20 | 1 | product, ordinary search | 4.6 (4.4 to 6.2); 0.8 | 0.680
+run 20, 10 short, 5 long | 20 | 10 | product, ordinary search | 7.6 (7.4 to 10.9); 7.5 | 0.368
+run 20, 10 short, 5 long | 20 | 100 | product, ordinary search | 24.8 (24.0 to 29.3); 73.6 | 0.209
+run 20, 10 short, 5 long | 100 | 1 | written out | 4.7 (4.4 to 5.5); 0.7 | 0.810
+run 20, 10 short, 5 long | 100 | 10 | written out | 8.7 (8.6 to 10.5); 5.8 | 0.476
+run 20, 10 short, 5 long | 100 | 100 | written out | 34.7 (34.1 to 41.0); 57.3 | 0.308
+run 20, 10 short, 5 long | 100 | 1 | product, ordinary search | 4.5 (4.4 to 5.5); 0.9 | 0.640
+run 20, 10 short, 5 long | 100 | 10 | product, ordinary search | 8.5 (8.2 to 12.3); 8.3 | 0.463
+run 20, 10 short, 5 long | 100 | 100 | product, ordinary search | 33.6 (32.9 to 38.0); 81.8 | 0.297
+run 20, 10 short, 5 long | 1000 | 1 | written out | 22.7 (21.9 to 25.9); 19.6 | 18.780
+run 20, 10 short, 5 long | 1000 | 1 | product, ordinary search | 7.0 (6.7 to 8.2); 2.6 | 3.150
+run 100, 100 short, 30 long | 0 | 1 | written out | 44.2 (42.1 to 48.0); 71.1 | 40.350
+run 100, 100 short, 30 long | 0 | 10 | written out | 383.5 (363.2 to 424.2); 709.7 | 37.960
+run 100, 100 short, 30 long | 0 | 1 | CA32B's dispatch | 42.9 (41.7 to 49.5); 71.1 | 39.000
+run 100, 100 short, 30 long | 0 | 10 | CA32B's dispatch | 394.2 (362.7 to 431.0); 709.7 | 39.033
+run 100, 100 short, 30 long | 0 | 1 | product, ordinary search | 447.7 (387.0 to 521.7); 898.5 | 443.810
+run 100, 100 short, 30 long | 0 | 10 | product, ordinary search | 4246.1 (3825.8 to 5140.9); 8983.7 | 424.224
+run 100, 100 short, 30 long | 1 | 1 | written out | 48.7 (46.0 to 61.7); 76.2 | 44.820
+run 100, 100 short, 30 long | 1 | 10 | written out | 430.8 (406.6 to 490.5); 760.8 | 42.692
+run 100, 100 short, 30 long | 1 | 1 | CA32B's dispatch | 48.5 (46.3 to 76.3); 76.2 | 44.580
+run 100, 100 short, 30 long | 1 | 10 | CA32B's dispatch | 430.5 (404.8 to 485.2); 760.8 | 42.661
+run 100, 100 short, 30 long | 1 | 1 | product, ordinary search | 414.3 (392.5 to 635.2); 898.6 | 410.400
+run 100, 100 short, 30 long | 1 | 10 | product, ordinary search | 4207.9 (3884.9 to 5948.3); 8985.1 | 420.400
+run 100, 100 short, 30 long | 2 | 1 | written out | 46.3 (44.0 to 57.4); 75.9 | 42.390
+run 100, 100 short, 30 long | 2 | 10 | written out | 414.6 (388.6 to 468.2); 758.3 | 41.069
+run 100, 100 short, 30 long | 2 | 1 | CA32B's dispatch | 47.3 (44.6 to 53.5); 75.9 | 43.400
+run 100, 100 short, 30 long | 2 | 10 | CA32B's dispatch | 406.1 (382.8 to 462.4); 758.3 | 40.221
+run 100, 100 short, 30 long | 2 | 1 | product, ordinary search | 431.0 (415.2 to 569.1); 898.7 | 427.110
+run 100, 100 short, 30 long | 2 | 10 | product, ordinary search | 4362.5 (3905.0 to 5258.7); 8986.3 | 435.859
+run 100, 100 short, 30 long | 3 | 1 | written out | 46.1 (41.3 to 68.7); 73.0 | 42.180
+run 100, 100 short, 30 long | 3 | 10 | written out | 390.0 (351.5 to 473.3); 729.3 | 38.614
+run 100, 100 short, 30 long | 3 | 1 | CA32B's dispatch | 436.7 (392.8 to 569.6); 898.9 | 432.800
+run 100, 100 short, 30 long | 3 | 10 | CA32B's dispatch | 4537.2 (3887.8 to 5060.6); 8987.7 | 453.330
+run 100, 100 short, 30 long | 3 | 1 | product, ordinary search | 456.4 (419.5 to 496.7); 898.9 | 452.480
+run 100, 100 short, 30 long | 3 | 10 | product, ordinary search | 4337.7 (3948.0 to 4850.8); 8987.7 | 433.379
+run 100, 100 short, 30 long | 20 | 1 | written out | 36.4 (35.3 to 42.1); 65.8 | 32.460
+run 100, 100 short, 30 long | 20 | 10 | written out | 309.7 (298.5 to 348.6); 656.7 | 30.578
+run 100, 100 short, 30 long | 20 | 1 | product, ordinary search | 407.7 (375.9 to 483.5); 902.3 | 403.750
+run 100, 100 short, 30 long | 20 | 10 | product, ordinary search | 4318.7 (3844.6 to 4587.5); 9022.0 | 431.479
+run 100, 100 short, 30 long | 100 | 1 | written out | 46.8 (45.0 to 49.3); 80.5 | 42.900
+run 100, 100 short, 30 long | 100 | 1 | product, ordinary search | 547.3 (474.5 to 600.1); 919.5 | 543.390
+run 100, 100 short, 30 long | 1000 | 1 | written out | 3031.3 (2887.1 to 3164.2); 3520.5 | 3027.410
+run 100, 100 short, 30 long | 1000 | 1 | product, ordinary search | 2459.2 (2287.6 to 2854.6); 1461.2 | 2455.250
+run 999, 120 short, 60 long, fuel 60 | 0 | 1 | written out | 7.0 (6.8 to 7.3); 5.2 | 3.080
+run 999, 120 short, 60 long, fuel 60 | 0 | 10 | written out | 19.3 (18.4 to 20.7); 51.1 | 1.541
+run 999, 120 short, 60 long, fuel 60 | 0 | 1 | CA32B's dispatch | 6.9 (6.8 to 8.0); 5.2 | 3.030
+run 999, 120 short, 60 long, fuel 60 | 0 | 10 | CA32B's dispatch | 18.9 (18.3 to 20.6); 51.1 | 1.500
+run 999, 120 short, 60 long, fuel 60 | 0 | 1 | product, ordinary search | 459.2 (443.7 to 525.9); 1494.8 | 455.310
+run 999, 120 short, 60 long, fuel 60 | 0 | 10 | product, ordinary search | 4621.7 (4314.2 to 4911.9); 14946.7 | 461.777
+run 999, 120 short, 60 long, fuel 60 | 1 | 1 | written out | 7.4 (6.7 to 8.3); 5.9 | 3.480
+run 999, 120 short, 60 long, fuel 60 | 1 | 10 | written out | 20.8 (20.3 to 23.2); 58.3 | 1.687
+run 999, 120 short, 60 long, fuel 60 | 1 | 1 | CA32B's dispatch | 7.5 (6.9 to 8.3); 5.9 | 3.590
+run 999, 120 short, 60 long, fuel 60 | 1 | 10 | CA32B's dispatch | 21.0 (20.4 to 24.0); 58.3 | 1.714
+run 999, 120 short, 60 long, fuel 60 | 1 | 1 | product, ordinary search | 487.0 (441.2 to 504.6); 1496.5 | 483.140
+run 999, 120 short, 60 long, fuel 60 | 1 | 10 | product, ordinary search | 4768.4 (4409.0 to 5399.4); 14964.0 | 476.454
+run 999, 120 short, 60 long, fuel 60 | 2 | 1 | written out | 7.6 (7.3 to 7.8); 6.6 | 3.680
+run 999, 120 short, 60 long, fuel 60 | 2 | 10 | written out | 22.7 (22.4 to 24.8); 65.4 | 1.880
+run 999, 120 short, 60 long, fuel 60 | 2 | 1 | CA32B's dispatch | 7.5 (7.3 to 8.0); 6.6 | 3.590
+run 999, 120 short, 60 long, fuel 60 | 2 | 10 | CA32B's dispatch | 23.5 (22.3 to 25.9); 65.4 | 1.960
+run 999, 120 short, 60 long, fuel 60 | 2 | 1 | product, ordinary search | 471.1 (452.9 to 539.1); 1498.2 | 467.180
+run 999, 120 short, 60 long, fuel 60 | 2 | 10 | product, ordinary search | 4757.5 (4562.3 to 5064.6); 14981.4 | 475.362
+run 999, 120 short, 60 long, fuel 60 | 3 | 1 | written out | 7.6 (7.3 to 9.1); 7.4 | 3.660
+run 999, 120 short, 60 long, fuel 60 | 3 | 10 | written out | 25.7 (24.8 to 26.5); 72.6 | 2.184
+run 999, 120 short, 60 long, fuel 60 | 3 | 1 | CA32B's dispatch | 487.3 (449.1 to 528.0); 1500.0 | 483.360
+run 999, 120 short, 60 long, fuel 60 | 3 | 10 | CA32B's dispatch | 4783.4 (4531.5 to 5244.4); 14998.7 | 477.945
+run 999, 120 short, 60 long, fuel 60 | 3 | 1 | product, ordinary search | 474.8 (449.3 to 504.2); 1500.0 | 470.940
+run 999, 120 short, 60 long, fuel 60 | 3 | 10 | product, ordinary search | 4676.8 (4536.4 to 5130.1); 14998.7 | 467.294
+run 999, 120 short, 60 long, fuel 60 | 20 | 1 | written out | 75.1 (72.2 to 79.0); 260.3 | 71.230
+run 999, 120 short, 60 long, fuel 60 | 20 | 10 | written out | 665.0 (661.2 to 706.9); 2601.7 | 66.112
+run 999, 120 short, 60 long, fuel 60 | 20 | 1 | product, ordinary search | 555.3 (511.5 to 636.0); 1529.4 | 551.420
+run 999, 120 short, 60 long, fuel 60 | 20 | 10 | product, ordinary search | 5636.9 (5323.3 to 6134.4); 15292.6 | 563.298
+run 999, 120 short, 60 long, fuel 60 | 100 | 1 | written out | 113.7 (110.6 to 186.8); 276.2 | 109.840
+run 999, 120 short, 60 long, fuel 60 | 100 | 1 | product, ordinary search | 1043.0 (938.8 to 1142.9); 1709.3 | 1039.070
+run 999, 120 short, 60 long, fuel 60 | 1000 | 1 | written out | 514.1 (496.5 to 555.6); 385.0 | 510.180
+run 999, 120 short, 60 long, fuel 60 | 1000 | 1 | product, ordinary search | 6405.1 (5894.1 to 7199.0); 3918.2 | 6401.250
+run 20, 10 short, 5 long | 1000000 | 1 | with the limit | 4728.9 (4563.9 to 4804.5); 2386.2 | 4725.040
+run 20, 10 short, 5 long | 1000000 | 1 | product, ordinary search | 4700.7 (4474.6 to 4857.9); 2386.2 | 4696.780
