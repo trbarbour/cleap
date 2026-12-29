@@ -47,7 +47,7 @@ No command, limit or default changes in this step.
 
 ## 3. The other policy
 
-The measurements justify a test: in 53 cases an alternative was cut off by its part while the fast way had heartbeats left. `remaining` gives `max (limit - used) (limit / alternatives)`.
+The measurements justify a test: in 37 cases an alternative was cut off by its part while the fast way had heartbeats left. `remaining` gives `max (limit - used) (limit / alternatives)`.
 
 - `equal_le_remaining`: no alternative has less than now.
 - `remaining_within`: where no search exceeds what it may use, all alternatives together stay below twice the quarter. So the table keeps at least half of the whole limit. The bound can be reached (`M186Tests`).
