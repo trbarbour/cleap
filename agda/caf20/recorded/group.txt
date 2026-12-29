@@ -1,0 +1,4 @@
+landing 52370849597: #1365 #1363, 2,798 files
+its test began 28 Dec 19:40, had its verdict after 1,407 s, and it landed after 2,311 s
+idle by I44: 769 s; active: 1,542 s, of which 135 after the verdict
+machine time: the landing's run 12,496 s, once; the changes' last runs 22,364 (2); their earlier runs 0 (0); together 34,860

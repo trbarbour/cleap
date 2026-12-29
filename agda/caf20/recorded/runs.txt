@@ -1,0 +1,24 @@
+runs	number	began, UTC	files	by sort	started again	study jobs not successful	longest study job
+seven jobs, CAF19's	42	28 Dec 03:44 to 28 Dec 10:56	2,496 to 2,649	27 change, 5 landing, 10 main	0	0 of 294	1,408
+seven jobs, later	27	28 Dec 14:59 to 28 Dec 18:39	2,649 to 2,752	19 change, 4 landing, 4 main	0	0 of 189	1,715
+eight jobs	12	28 Dec 17:10 to 28 Dec 21:10	2,682 to 2,804	6 change, 2 landing, 4 main	0	0 of 96	1,523
+
+left out since then: 52324123030 (cancelled); CI runs in the window without study jobs: 64
+with none of 12 stopped at the limit, fewer than 22.1% of such runs are, with 95% certainty
+of like size, within 25 files of a middle: 7 at the most (2,783 to 2,833 files), of the 36 needed for a tail
+
+## Study jobs of 1,600 s and more, of all 1,375 recorded
+run	began, UTC	study jobs	job	seconds	files	seconds for the sources
+52337577446	28 Dec 16:31	7	agda (studies6)	1,700	366	366
+52343184499	28 Dec 17:03	7	agda (studies3)	1,715	402	324
+
+## The run 52337577446, seven jobs, 2,682 files
+job	seconds	files	seconds for the sources	seconds on a machine with 200
+agda (studies1)	1,173	381	265	892
+agda (studies2)	1,071	391	219	982
+agda (studies3)	1,041	410	220	950
+agda (studies4)	1,318	389	269	988
+agda (studies5)	1,352	384	263	1,035
+agda (studies6)	1,700	366	366	944
+agda (studies7)	1,159	361	215	1,081
+seconds for the sources in all 1,375 recorded study jobs: median 219, the four most 313, 324, 327, 366
