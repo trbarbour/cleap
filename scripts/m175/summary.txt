@@ -1,0 +1,130 @@
+
+== fresh: 3 runs
+4500 requests
+setting	no	yes	open	lost no	lost yes	gained no	gained yes	median ms	99% ms	longest ms	sum s	beats (millions)
+now	3031	1230	239	0	0	0	0	0.05	66.0	408	20.5	566
+all	3034	1369	97	0	2	3	141	0.04	99.8	412	30.1	812
+easy	3031	1254	215	0	1	0	25	0.04	64.1	488	20.2	535
+both	3034	1397	69	0	0	3	167	0.03	94.9	488	28.4	757
+again	3034	1371	95	0	0	3	141	0.03	124.7	822	34.7	872
+after	3034	1397	69	0	0	3	167	0.03	127.7	943	34.1	864
+
+lost	the command's reply	lost by
+front:88	y	all
+front:295	y	easy
+front:523	y	all
+
+over 100 ms longer with easy: 1, of them 0 without an answer
+mixed:706 217 ms (y)
+
+over 100 ms longer with both: 19, of them 10 without an answer
+back:855 291 ms (-); back:1191 249 ms (y); back:1487 227 ms (-); mixed:706 192 ms (y); front:98 180 ms (y); back:1419 168 ms (-); front:1155 157 ms (y); back:334 146 ms (-); front:138 146 ms (y); front:1102 130 ms (-); front:54 122 ms (-); mixed:977 120 ms (y); back:3 119 ms (-); back:394 116 ms (y); back:1124 113 ms (-); mixed:341 105 ms (-); back:605 104 ms (y); back:234 104 ms (-); back:1080 103 ms (y)
+
+over 100 ms longer with after: 33, of them 23 without an answer
+back:821 535 ms (-); back:580 505 ms (-); back:1131 437 ms (-); back:855 379 ms (-); back:1191 256 ms (y); back:1487 238 ms (-); front:10 193 ms (-); mixed:940 192 ms (-); front:98 189 ms (y); back:1419 183 ms (-); front:1068 175 ms (y); front:1102 170 ms (-); front:138 153 ms (y); back:334 152 ms (-); mixed:414 142 ms (-); mixed:220 141 ms (-); mixed:1308 140 ms (-); back:3 132 ms (-); front:54 126 ms (-); mixed:977 126 ms (y); back:394 125 ms (y); front:1262 122 ms (-); back:440 122 ms (y); back:1124 117 ms (-); back:605 113 ms (y); mixed:1199 112 ms (-); mixed:341 111 ms (-); mixed:885 109 ms (y); back:1080 108 ms (y); back:234 108 ms (-); front:33 106 ms (-); mixed:204 105 ms (-); mixed:1057 103 ms (-)
+
+setting	condition	reply	requests with a division that shows a contradiction
+all	+	n	2
+all	.	n	2401
+all	trials	n	7
+both	+	n	7
+both	.	n	2401
+both	trials	n	2
+easy	+	n	7
+easy	.	n	2401
+easy	bits	n	1
+easy	trials	n	1
+now	+	n	2
+now	.	n	2401
+now	bits	n	1
+now	trials	n	6
+
+== needed: 3 runs
+3000 requests
+setting	no	yes	open	lost no	lost yes	gained no	gained yes	median ms	99% ms	longest ms	sum s	beats (millions)
+now	2405	0	595	0	0	0	0	1.23	123.0	256	30.8	810
+all	2414	0	586	2	0	11	0	0.89	170.0	268	45.9	1197
+easy	3000	0	0	0	0	595	0	0.81	5.9	11	3.2	83
+both	3000	0	0	0	0	595	0	0.71	6.3	11	3.1	88
+again	2416	0	584	0	0	11	0	1.21	253.2	486	65.4	1645
+after	3000	0	0	0	0	595	0	1.21	123.9	197	31.9	836
+
+lost	the command's reply	lost by
+late:374	n	all
+alone:435	n	all
+
+over 100 ms longer with easy: 0, of them 0 without an answer
+
+
+over 100 ms longer with both: 0, of them 0 without an answer
+
+
+over 100 ms longer with after: 0, of them 0 without an answer
+
+
+setting	condition	reply	requests with a division that shows a contradiction
+all	+	n	653
+all	.	n	968
+all	trials	-	586
+all	trials	n	793
+both	+	n	2032
+both	.	n	968
+easy	+	n	2032
+easy	.	n	968
+now	+	n	653
+now	.	n	968
+now	trials	-	595
+now	trials	n	784
+
+== old: 3 runs
+3110 requests
+setting	no	yes	open	lost no	lost yes	gained no	gained yes	median ms	99% ms	longest ms	sum s	beats (millions)
+now	1266	792	1052	0	0	0	0	0.94	560.0	772	142.5	3097
+all	1268	810	1032	0	0	2	18	0.91	561.6	777	143.3	3111
+easy	1266	792	1052	0	0	0	0	1.08	643.8	903	166.6	3556
+both	1268	810	1032	0	0	2	18	1.05	654.8	908	167.3	3569
+again	1268	810	1032	0	0	2	18	0.93	1127.2	1572	274.8	5850
+after	1268	810	1032	0	0	2	18	0.93	1201.0	1739	297.9	6277
+
+lost	the command's reply	lost by
+
+over 100 ms longer with easy: 14, of them 14 without an answer
+thick:294 134 ms (-); thick:182 132 ms (-); thick:114 124 ms (-); thick:207 117 ms (-); thick:n119 112 ms (-); thick:96 111 ms (-); thick:n6 109 ms (-); thick:234 108 ms (-); thick:198 108 ms (-); thick:191 106 ms (-); thick:n42 105 ms (-); thick:193 102 ms (-); thick:n68 100 ms (-); thick:290 100 ms (-)
+
+over 100 ms longer with both: 17, of them 17 without an answer
+thick:n86 202 ms (-); thick:182 136 ms (-); thick:191 119 ms (-); thick:114 118 ms (-); thick:207 117 ms (-); thick:n119 113 ms (-); thick:n6 112 ms (-); thick:n25 111 ms (-); thick:120 108 ms (-); thick:198 107 ms (-); thick:n130 105 ms (-); thick:n254 104 ms (-); thick:n68 104 ms (-); thick:234 103 ms (-); thick:n42 103 ms (-); thick:104 103 ms (-); thick:193 101 ms (-)
+
+over 100 ms longer with after: 344, of them 344 without an answer
+thick:182 967 ms (-); thick:114 895 ms (-); thick:n119 870 ms (-); thick:217 868 ms (-); thick:186 856 ms (-); thick:207 820 ms (-); thick:n130 796 ms (-); thick:n42 794 ms (-); thick:191 767 ms (-); thick:n254 761 ms (-); thick:106 756 ms (-); thick:193 750 ms (-); thick:147 735 ms (-); thick:234 733 ms (-); thick:n238 733 ms (-); thick:294 730 ms (-); thick:120 727 ms (-); thick:n91 724 ms (-); thick:104 708 ms (-); thick:n68 702 ms (-); thick:198 700 ms (-); thick:n70 700 ms (-); thick:n25 695 ms (-); thick:68 690 ms (-); thick:n137 690 ms (-); thick:n171 686 ms (-); thick:290 674 ms (-); thick:167 673 ms (-); thick:n287 672 ms (-); thick:n6 657 ms (-); thick:15 653 ms (-); thick:55 647 ms (-); thick:96 641 ms (-); thick:69 640 ms (-); thick:14 636 ms (-); thick:n250 624 ms (-); thick:n216 623 ms (-); thick:n246 621 ms (-); thick:n270 617 ms (-); thick:n86 602 ms (-); thick:3 593 ms (-); thick:n19 586 ms (-); thick:67 579 ms (-); thick:n222 575 ms (-); thick:136 568 ms (-); thick:20 563 ms (-); thick:n183 562 ms (-); thick:n184 558 ms (-); thick:n217 558 ms (-); thick:n249 558 ms (-); thick:n168 557 ms (-); thick:n170 556 ms (-); thick:5 556 ms (-); thick:n140 551 ms (-); thick:n299 548 ms (-); thick:n158 547 ms (-); thick:n128 546 ms (-); thick:n200 537 ms (-); thick:220 536 ms (-); thick:43 534 ms (-); thick:n56 532 ms (-); thick:77 531 ms (-); thick:197 531 ms (-); thick:n236 528 ms (-); thick:n206 527 ms (-); thick:229 525 ms (-); thick:n59 522 ms (-); thick:214 519 ms (-); thick:278 518 ms (-); thick:n0 516 ms (-); thick:n169 512 ms (-); thick:n50 510 ms (-); thick:98 509 ms (-); thick:n189 509 ms (-); thick:298 509 ms (-); thick:n226 508 ms (-); thick:134 505 ms (-); thick:59 503 ms (-); thick:n3 502 ms (-); thick:263 500 ms (-); thick:n252 498 ms (-); thick:n157 498 ms (-); thick:n145 495 ms (-); thick:200 493 ms (-); thick:258 489 ms (-); thick:n18 489 ms (-); thick:n160 487 ms (-); thick:0 486 ms (-); thick:n40 473 ms (-); thick:n204 472 ms (-); thick:n152 470 ms (-); thick:n38 469 ms (-); thick:n263 469 ms (-); thick:n14 468 ms (-); thick:n255 466 ms (-); thick:163 465 ms (-); thick:275 463 ms (-); thick:31 462 ms (-); thick:n111 462 ms (-); thick:271 461 ms (-); thick:17 456 ms (-); thick:n26 454 ms (-); thick:n8 449 ms (-); thick:n232 448 ms (-); thick:42 445 ms (-); thick:171 445 ms (-); thick:133 444 ms (-); thick:129 438 ms (-); thick:n83 437 ms (-); thick:40 436 ms (-); thick:174 432 ms (-); thick:185 430 ms (-); thick:n127 430 ms (-); thick:n52 429 ms (-); thick:73 428 ms (-); thick:n223 427 ms (-); thick:n290 427 ms (-); thick:293 427 ms (-); thick:n94 424 ms (-); thick:187 424 ms (-); thick:51 424 ms (-); thick:n154 423 ms (-); thick:295 423 ms (-); thick:249 423 ms (-); thick:276 422 ms (-); thick:184 421 ms (-); thick:n15 420 ms (-); thick:157 419 ms (-); thick:268 418 ms (-); thick:n256 417 ms (-); thick:57 417 ms (-); thick:236 416 ms (-); thick:n178 416 ms (-); thick:n291 416 ms (-); thick:n132 416 ms (-); thick:n99 415 ms (-); thick:280 414 ms (-); thick:34 414 ms (-); thick:n124 413 ms (-); thick:n143 413 ms (-); thick:18 413 ms (-); thick:188 410 ms (-); thick:269 408 ms (-); thick:n92 408 ms (-); thick:123 405 ms (-); thick:28 404 ms (-); thick:110 403 ms (-); thick:240 403 ms (-); thick:n210 402 ms (-); thick:n277 401 ms (-); thick:262 400 ms (-); thick:111 399 ms (-); thick:12 397 ms (-); thick:n108 395 ms (-); thick:49 395 ms (-); thick:n192 394 ms (-); thick:n69 394 ms (-); thick:n67 393 ms (-); thick:154 391 ms (-); thick:159 390 ms (-); thick:n98 390 ms (-); thick:8 389 ms (-); thick:224 387 ms (-); thick:39 386 ms (-); thick:95 386 ms (-); thick:n180 383 ms (-); thick:192 383 ms (-); thick:n1 382 ms (-); thick:n279 379 ms (-); thick:n115 378 ms (-); thick:81 377 ms (-); thick:n242 377 ms (-); thick:88 376 ms (-); thick:53 374 ms (-); thick:289 373 ms (-); thick:23 373 ms (-); thick:n292 371 ms (-); thick:n286 370 ms (-); thick:46 367 ms (-); thick:n272 367 ms (-); thick:n228 365 ms (-); thick:121 365 ms (-); thick:71 364 ms (-); thick:n187 363 ms (-); thick:194 362 ms (-); thick:54 361 ms (-); thick:245 360 ms (-); thick:n221 358 ms (-); thick:n218 358 ms (-); thick:164 358 ms (-); thick:284 358 ms (-); thick:n146 357 ms (-); thick:74 357 ms (-); thick:n122 356 ms (-); thick:239 356 ms (-); thick:26 355 ms (-); thick:152 353 ms (-); thick:130 352 ms (-); thick:n84 351 ms (-); thick:n88 348 ms (-); thick:223 348 ms (-); thick:n102 347 ms (-); thick:86 346 ms (-); thick:n173 346 ms (-); thick:n285 345 ms (-); thick:n155 344 ms (-); thick:140 344 ms (-); thick:66 342 ms (-); thick:117 342 ms (-); thick:225 340 ms (-); thick:261 339 ms (-); thick:n47 337 ms (-); thick:n191 336 ms (-); thick:n37 336 ms (-); thick:n199 331 ms (-); thick:226 330 ms (-); thick:n114 326 ms (-); thick:79 326 ms (-); thick:248 324 ms (-); thick:168 322 ms (-); thick:n104 322 ms (-); thick:283 322 ms (-); thick:n227 321 ms (-); thick:165 320 ms (-); thick:n2 318 ms (-); thick:n274 315 ms (-); thick:297 314 ms (-); thick:32 313 ms (-); thick:n282 313 ms (-); thick:146 312 ms (-); thick:158 311 ms (-); thick:n259 307 ms (-); thick:n61 306 ms (-); thick:247 301 ms (-); thick:63 293 ms (-); thick:n34 292 ms (-); thick:219 290 ms (-); thick:266 288 ms (-); thick:91 285 ms (-); thick:2 284 ms (-); thick:101 283 ms (-); thick:n197 278 ms (-); thick:144 276 ms (-); thick:6 273 ms (-); thick:n239 272 ms (-); crowd:n206 268 ms (-); thick:281 268 ms (-); thick:n28 268 ms (-); thick:n288 267 ms (-); thick:n71 261 ms (-); thick:243 261 ms (-); thick:29 260 ms (-); thick:n271 258 ms (-); thick:105 256 ms (-); thick:116 254 ms (-); thick:253 253 ms (-); thick:n179 250 ms (-); thick:n214 248 ms (-); thick:267 246 ms (-); thick:115 244 ms (-); thick:210 244 ms (-); purse:n172 240 ms (-); thick:260 238 ms (-); thick:n123 235 ms (-); thick:169 231 ms (-); thick:291 223 ms (-); thick:122 221 ms (-); thick:n65 219 ms (-); thick:103 206 ms (-); thick:n64 205 ms (-); thick:n201 204 ms (-); thick:n240 203 ms (-); thick:n44 200 ms (-); thick:92 198 ms (-); thick:172 197 ms (-); thick:292 196 ms (-); purse:n2 191 ms (-); thick:n247 186 ms (-); thick:n109 184 ms (-); crowd:n188 182 ms (-); digits:n39 173 ms (-); purse:n6 156 ms (-); purse:n168 156 ms (-); thick:61 149 ms (-); purse:n245 128 ms (-); purse:33 126 ms (-); purse:n136 121 ms (-); purse:n69 119 ms (-); purse:n196 119 ms (-); purse:188 117 ms (-); purse:279 117 ms (-); purse:120 117 ms (-); purse:251 117 ms (-); purse:2 117 ms (-); purse:n31 115 ms (-); purse:n246 114 ms (-); purse:204 112 ms (-); purse:29 112 ms (-); purse:78 112 ms (-); purse:176 111 ms (-); purse:130 111 ms (-); purse:n291 111 ms (-); purse:253 111 ms (-); purse:n253 110 ms (-); purse:n290 110 ms (-); purse:n79 109 ms (-); purse:252 109 ms (-); purse:n293 109 ms (-); purse:n83 108 ms (-); purse:n42 108 ms (-); digits:n271 108 ms (-); purse:196 108 ms (-); purse:63 107 ms (-); purse:n260 107 ms (-); purse:259 106 ms (-); purse:n110 106 ms (-); purse:11 105 ms (-); purse:17 105 ms (-); purse:210 105 ms (-); purse:n123 105 ms (-); purse:n91 104 ms (-); purse:n247 104 ms (-); purse:289 103 ms (-); digits:n223 103 ms (-); purse:19 103 ms (-); purse:n296 103 ms (-); purse:n194 103 ms (-); purse:n283 103 ms (-); purse:1 102 ms (-); purse:n10 101 ms (-); purse:45 101 ms (-); purse:171 101 ms (-); purse:n189 101 ms (-); purse:n106 101 ms (-); digits:211 101 ms (-); purse:89 101 ms (-); purse:164 101 ms (-); purse:142 101 ms (-); purse:73 100 ms (-); purse:n209 100 ms (-); purse:n74 100 ms (-); purse:283 100 ms (-); purse:n288 100 ms (-); purse:n234 100 ms (-)
+
+setting	condition	reply	requests with a division that shows a contradiction
+all	+	n	14
+all	.	-	81
+all	.	n	309
+all	places	-	3
+all	places	n	10
+all	trials	-	7
+all	trials	n	66
+both	+	n	14
+both	.	-	81
+both	.	n	309
+both	places	-	3
+both	places	n	10
+both	trials	-	7
+both	trials	n	66
+easy	+	n	14
+easy	.	-	81
+easy	.	n	309
+easy	bits	n	24
+easy	places	-	3
+easy	places	n	10
+easy	trials	-	7
+easy	trials	n	42
+now	+	n	14
+now	.	-	81
+now	.	n	309
+now	bits	n	24
+now	places	-	3
+now	places	n	10
+now	trials	-	7
+now	trials	n	42
