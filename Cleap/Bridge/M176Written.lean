@@ -237,8 +237,8 @@ def argument (x : Term) : Option Term :=
   | `(.guards $D) | `(.value $D) => some D
   | _ => none
 
-/-- The notation that the reader takes to mean what it means in Lean: brackets, pairs, lists (long ones in parts), `⟨…⟩`, and `.name …`. A number and its sign aren't here, since Lean elaborates those. -/
-def notations : List Name := [``Parser.Term.paren, ``Parser.Term.tuple, ``«term[_]», ``«term%[_|_]», ``Parser.Term.anonymousCtor, ``Parser.Term.app, ``Parser.Term.dotIdent]
+/-- The notation that the reader takes to mean what it means in Lean: brackets, pairs, lists (long ones in parts), `⟨…⟩`, `.name …`, and a number with its sign. Lean elaborates each number, but in decimal digits, and another meaning may depend on how it is written. -/
+def notations : List Name := [``Parser.Term.paren, ``Parser.Term.tuple, ``«term[_]», ``«term%[_|_]», ``Parser.Term.anonymousCtor, ``Parser.Term.app, ``Parser.Term.dotIdent, numLitKind, ``«term-_»]
 
 /-- **Whether that notation has only Lean's own meaning here.** Every macro and elaborator for it has to come from Lean's own modules. A client can add one, by `macro_rules` for example, and Lean's term follows that. -/
 def ownNotation (env : Environment) : Bool :=

@@ -441,16 +441,20 @@ local elab_rules : term | `(⟨$_,*⟩) => throwUnsupportedSyntax
 end
 
 section
-/- Lean elaborates the numbers, so another meaning of a number is followed without this. -/
-local macro_rules | `(2000) => `(1999 + 1)
-local macro_rules | `(-1) => `(1 - 2)
+/- Another meaning of a number may depend on how it is written: here `0x7` is 1, and 7 stays 7. -/
+local macro_rules | `(0x7) => `(1)
 
-/-- info: read -/
+/-- info: accepted, by [Quot.sound, propext] -/
+#guard_msgs in
+#same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 0x7)⟩, ⟨.sum [(2000, .line 0), (1, .row 2)], ([0, 0, 0], 0x7)⟩], .line 1⟩)
+end
+
+section
+local macro_rules | `(-$n:num) => `(Int.negSucc ($n - 1))
+
+/-- info: left to Lean -/
 #guard_msgs in
 #read_here (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩], .line 0⟩)
-/-- info: read -/
-#guard_msgs in
-#reads (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩], .line 0⟩)
 end
 
 /-! ## What an editor shows

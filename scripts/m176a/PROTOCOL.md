@@ -30,4 +30,4 @@ Conditions 3 and 4 failed in this run, and the machine's times scattered by a th
 - *more*: 20 more pairs for the three requests that were slower in those pairs, left to Lean (`more.tsv`);
 - the instructions of a process that runs one command whose evidence is left to Lean, for five requests (`instructions.tsv`).
 
-After the paired rounds, and before *more*, the reader got the check for redefined notation. It looks up seven kinds of syntax once for each command whose evidence is written out, so evidence that is left to Lean doesn't reach it. The times of right evidence were not repeated for it: the check takes 0.01 ms.
+After the paired rounds, and before *more*, the reader got the check for redefined notation. It looks up nine kinds of syntax once for each command whose evidence is written out, so evidence that is left to Lean doesn't reach it. The times of right evidence were not repeated for it: the check takes 0.01 ms.

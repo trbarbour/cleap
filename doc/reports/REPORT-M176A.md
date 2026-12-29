@@ -24,7 +24,7 @@ Lean's elaborator solves for the type and the instance of each number in the evi
 
 Whatever isn't written out goes to Lean as a whole, with its messages: a name, a call, a number bound by `let`, a sum or a certificate of the library, or a number that can't be made there.
 
-**So does evidence in redefined notation.** A client can give lists, pairs, brackets, `⟨…⟩` or `.name` another meaning, with `macro_rules` or `elab_rules`. Lean's term follows that, so the command leaves the evidence to Lean if any macro or elaborator for this notation comes from outside Lean's own modules. [Step M185](https://github.com/trbarbour/cleap/pull/1458) found that the first version of this step ignored such a change. The kernel would then have checked other evidence than Lean reads there. Numbers need no such rule, since Lean elaborates them.
+**So does evidence in redefined notation.** A client can give lists, pairs, brackets, `⟨…⟩`, `.name` or numbers another meaning, with `macro_rules` or `elab_rules`. Lean's term follows that, so the command leaves the evidence to Lean if any macro or elaborator for this notation comes from outside Lean's own modules. [Step M185](https://github.com/trbarbour/cleap/pull/1458) found that the first version of this step ignored such a change. The kernel would then have checked other evidence than Lean reads there. Numbers belong to the notation because a client's meaning may depend on how one is written, such as `0x7` (found by Codex). An instance that gives a number another value needs no such rule, since Lean elaborates each distinct number.
 
 **What doesn't change:** the kernel's check, which evidence is accepted, but for what a limit allows; the installed theorem and its axioms; the limits; the form of evidence. The reader isn't trusted. A wrong term would be other evidence, and the kernel checks that evidence and the theorem shows it.
 
@@ -105,7 +105,7 @@ An earlier version of the reader, without what section 4 says about editors, fai
 
 - `M176Tests` gives each kind of evidence to the command as it was and as it is: right, wrong in each line, of a wrong width, about one value, incomplete, of a wrong type, bound by `let`, behind a name or an opaque name, and where a check stops. Words, theorem and axioms have to be the same, and a refusal has to leave nothing behind.
 - `#hovers` in `M176Tests` compares what an editor shows at every place of the evidence, for the command before and now, with the function that Lean's server uses. One case has brackets, signs and a list of more than 32 parts.
-- Redefined notation: a list written backwards and a pair with another constant are accepted as before, and `⟨…⟩` with a client's elaborator goes to Lean. All three tests fail without the check.
+- Redefined notation: a list written backwards, a pair with another constant and `0x7` for 1 are accepted as before, and `⟨…⟩` with a client's elaborator and a client's minus sign go to Lean. Each test fails without the check.
 - The tests of all earlier steps of this command pass unchanged.
 
 ## 6. Checks
