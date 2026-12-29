@@ -1,0 +1,201 @@
+sets: all 32768 families of four sets with at most one tuple for each set of members
+sets: one number in the interval: 32385
+sets: one number, and no triple is empty: 17025
+sets: one number, it is 0, and no triple is empty: 960
+sets: one number, and it isn't 0: 16065
+sets: 2 numbers in the interval: 382
+sets: 3 numbers in the interval: 1
+compared: 8000 families of four blocks
+blocks: one number in the interval: 7934
+blocks: no triple is empty: 1136
+blocks: no triple is empty, one number in the interval: 1070
+blocks: no triple is empty, and the only number is 0: 0
+read after 0 answers: the limits are told: 57
+read after 1 answers: the limits are told: 128
+read after 2 answers: the limits are told: 203
+read after 3 answers: the limits are told: 282
+read after 4 answers: the limits are told: 896
+read after 5 answers: the limits are told: 1532
+read after 6 answers: the limits are told: 5516
+read after 7 answers: the limits are told: 5863
+read after 8 answers: the limits are told: 6313
+read after 9 answers: the limits are told: 6897
+read after 10 answers: the limits are told: 8000
+0 solves and 0 more, no question for all four: known, CA32P: 57
+0 solves and 0 more, no question for all four: known, the interval: 57
+0 solves and 0 more, a question for all four: known, CA32P: 57
+0 solves and 0 more, a question for all four: known, the interval: 57
+0 solves and 0 more, a question for all four: asked for all four, CA32P: 0
+0 solves and 0 more, a question for all four: asked for all four, the interval: 0
+0 solves and 0 more, a question for all four: solves saved: 0
+0 solves and 4 more, no question for all four: known, CA32P: 57
+0 solves and 4 more, no question for all four: known, the interval: 3405
+0 solves and 4 more, a question for all four: known, CA32P: 3405
+0 solves and 4 more, a question for all four: known, the interval: 3405
+0 solves and 4 more, a question for all four: asked for all four, CA32P: 0
+0 solves and 4 more, a question for all four: asked for all four, the interval: 0
+0 solves and 4 more, a question for all four: solves saved: 0
+0 solves and 10 more, no question for all four: known, CA32P: 57
+0 solves and 10 more, no question for all four: known, the interval: 7934
+0 solves and 10 more, a question for all four: known, CA32P: 8000
+0 solves and 10 more, a question for all four: known, the interval: 8000
+0 solves and 10 more, a question for all four: asked for all four, CA32P: 486
+0 solves and 10 more, a question for all four: asked for all four, the interval: 66
+0 solves and 10 more, a question for all four: solves saved: 0
+3 solves and 0 more, no question for all four: known, CA32P: 3301
+3 solves and 0 more, no question for all four: known, the interval: 3301
+3 solves and 0 more, a question for all four: known, CA32P: 3301
+3 solves and 0 more, a question for all four: known, the interval: 3301
+3 solves and 0 more, a question for all four: asked for all four, CA32P: 0
+3 solves and 0 more, a question for all four: asked for all four, the interval: 0
+3 solves and 0 more, a question for all four: solves saved: 0
+3 solves and 4 more, no question for all four: known, CA32P: 3301
+3 solves and 4 more, no question for all four: known, the interval: 6879
+3 solves and 4 more, a question for all four: known, CA32P: 6879
+3 solves and 4 more, a question for all four: known, the interval: 6879
+3 solves and 4 more, a question for all four: asked for all four, CA32P: 62
+3 solves and 4 more, a question for all four: asked for all four, the interval: 0
+3 solves and 4 more, a question for all four: solves saved: 0
+3 solves and 10 more, no question for all four: known, CA32P: 3301
+3 solves and 10 more, no question for all four: known, the interval: 7934
+3 solves and 10 more, a question for all four: known, CA32P: 8000
+3 solves and 10 more, a question for all four: known, the interval: 8000
+3 solves and 10 more, a question for all four: asked for all four, CA32P: 486
+3 solves and 10 more, a question for all four: asked for all four, the interval: 66
+3 solves and 10 more, a question for all four: solves saved: 0
+6 solves and 0 more, no question for all four: known, CA32P: 5949
+6 solves and 0 more, no question for all four: known, the interval: 5949
+6 solves and 0 more, a question for all four: known, CA32P: 5949
+6 solves and 0 more, a question for all four: known, the interval: 5949
+6 solves and 0 more, a question for all four: asked for all four, CA32P: 0
+6 solves and 0 more, a question for all four: asked for all four, the interval: 0
+6 solves and 0 more, a question for all four: solves saved: 0
+6 solves and 4 more, no question for all four: known, CA32P: 5949
+6 solves and 4 more, no question for all four: known, the interval: 7934
+6 solves and 4 more, a question for all four: known, CA32P: 8000
+6 solves and 4 more, a question for all four: known, the interval: 8000
+6 solves and 4 more, a question for all four: asked for all four, CA32P: 486
+6 solves and 4 more, a question for all four: asked for all four, the interval: 66
+6 solves and 4 more, a question for all four: solves saved: 0
+6 solves and 10 more, no question for all four: known, CA32P: 5949
+6 solves and 10 more, no question for all four: known, the interval: 7934
+6 solves and 10 more, a question for all four: known, CA32P: 8000
+6 solves and 10 more, a question for all four: known, the interval: 8000
+6 solves and 10 more, a question for all four: asked for all four, CA32P: 486
+6 solves and 10 more, a question for all four: asked for all four, the interval: 66
+6 solves and 10 more, a question for all four: solves saved: 0
+8 solves and 0 more, no question for all four: known, CA32P: 7562
+8 solves and 0 more, no question for all four: known, the interval: 7693
+8 solves and 0 more, a question for all four: known, CA32P: 7693
+8 solves and 0 more, a question for all four: known, the interval: 7693
+8 solves and 0 more, a question for all four: asked for all four, CA32P: 0
+8 solves and 0 more, a question for all four: asked for all four, the interval: 0
+8 solves and 0 more, a question for all four: solves saved: 0
+8 solves and 4 more, no question for all four: known, CA32P: 7562
+8 solves and 4 more, no question for all four: known, the interval: 7934
+8 solves and 4 more, a question for all four: known, CA32P: 8000
+8 solves and 4 more, a question for all four: known, the interval: 8000
+8 solves and 4 more, a question for all four: asked for all four, CA32P: 176
+8 solves and 4 more, a question for all four: asked for all four, the interval: 66
+8 solves and 4 more, a question for all four: solves saved: 0
+8 solves and 10 more, no question for all four: known, CA32P: 7562
+8 solves and 10 more, no question for all four: known, the interval: 7934
+8 solves and 10 more, a question for all four: known, CA32P: 8000
+8 solves and 10 more, a question for all four: known, the interval: 8000
+8 solves and 10 more, a question for all four: asked for all four, CA32P: 176
+8 solves and 10 more, a question for all four: asked for all four, the interval: 66
+8 solves and 10 more, a question for all four: solves saved: 0
+10 solves and 0 more, no question for all four: known, CA32P: 7706
+10 solves and 0 more, no question for all four: known, the interval: 7934
+10 solves and 0 more, a question for all four: known, CA32P: 8000
+10 solves and 0 more, a question for all four: known, the interval: 8000
+10 solves and 0 more, a question for all four: asked for all four, CA32P: 104
+10 solves and 0 more, a question for all four: asked for all four, the interval: 66
+10 solves and 0 more, a question for all four: solves saved: 0
+10 solves and 4 more, no question for all four: known, CA32P: 7706
+10 solves and 4 more, no question for all four: known, the interval: 7934
+10 solves and 4 more, a question for all four: known, CA32P: 8000
+10 solves and 4 more, a question for all four: known, the interval: 8000
+10 solves and 4 more, a question for all four: asked for all four, CA32P: 104
+10 solves and 4 more, a question for all four: asked for all four, the interval: 66
+10 solves and 4 more, a question for all four: solves saved: 0
+10 solves and 10 more, no question for all four: known, CA32P: 7706
+10 solves and 10 more, no question for all four: known, the interval: 7934
+10 solves and 10 more, a question for all four: known, CA32P: 8000
+10 solves and 10 more, a question for all four: known, the interval: 8000
+10 solves and 10 more, a question for all four: asked for all four, CA32P: 104
+10 solves and 10 more, a question for all four: asked for all four, the interval: 66
+10 solves and 10 more, a question for all four: solves saved: 0
+blocks of 3 names, all shown: 211876 families; numbers with no empty triple: 115; of these with one number in the interval: 114, and 0 is that number: 0
+blocks of 3 names: 2 numbers in the interval, 2 of them found: 1
+blocks of 4 names, all shown: 177556160 families; numbers with no empty triple: 1307; of these with one number in the interval: 1291, and 0 is that number: 0
+blocks of 4 names: 2 numbers in the interval, 2 of them found: 15
+blocks of 4 names: 3 numbers in the interval, 3 of them found: 1
+blocks of 5 names, all shown: 500000 families; numbers with no empty triple: 2946; of these with one number in the interval: 2909, and 0 is that number: 0
+blocks of 5 names: 2 numbers in the interval, 1 of them found: 34
+blocks of 5 names: 2 numbers in the interval, 2 of them found: 1
+blocks of 5 names: 3 numbers in the interval, 1 of them found: 2
+refused: 8 malformed requests
+what one request does. Ten solves for pairs and triples, for CA31R's client or all for the way out
+asked: questions for all four; blocks: how many were numbered, with the four single ones; cells: looked up in the ledger; meet: steps along names in CA13H's store
+request | the number | way | lower | upper | asked | blocks | cells | meet
+four planes, 0 more bits | 8 | CA32P, the client first | 8 | 8 | 1 | 15 | 551 | 379
+four planes, 0 more bits | 8 | the interval, the client first | 8 | 8 | 0 | 14 | 508 | 288
+four planes, 0 more bits | 8 | the interval, the client first, no question for all four | 8 | 8 | 0 | 14 | 508 | 288
+four planes, 0 more bits | 8 | CA32P, no client | 8 | 8 | 1 | 15 | 139 | 379
+four planes, 0 more bits | 8 | the interval, no client | 8 | 8 | 0 | 14 | 96 | 288
+even sums, 0 more bits | 7 | CA32P, the client first | 7 | 7 | 1 | 15 | 551 | 372
+even sums, 0 more bits | 7 | the interval, the client first | 7 | 7 | 1 | 15 | 508 | 372
+even sums, 0 more bits | 7 | the interval, the client first, no question for all four | 7 | 8 | 0 | 14 | 508 | 281
+even sums, 0 more bits | 7 | CA32P, no client | 7 | 7 | 1 | 15 | 139 | 372
+even sums, 0 more bits | 7 | the interval, no client | 7 | 7 | 1 | 15 | 96 | 372
+odd sums, 0 more bits | 8 | CA32P, the client first | 8 | 8 | 1 | 15 | 551 | 372
+odd sums, 0 more bits | 8 | the interval, the client first | 8 | 8 | 1 | 15 | 508 | 372
+odd sums, 0 more bits | 8 | the interval, the client first, no question for all four | 7 | 8 | 0 | 14 | 508 | 281
+odd sums, 0 more bits | 8 | CA32P, no client | 8 | 8 | 1 | 15 | 139 | 372
+odd sums, 0 more bits | 8 | the interval, no client | 8 | 8 | 1 | 15 | 96 | 372
+one of four bits, 0 more bits | 15 | CA32P, the client first | 15 | 15 | 1 | 15 | 551 | 554
+one of four bits, 0 more bits | 15 | the interval, the client first | 15 | 15 | 1 | 15 | 508 | 554
+one of four bits, 0 more bits | 15 | the interval, the client first, no question for all four | 14 | 16 | 0 | 14 | 508 | 418
+one of four bits, 0 more bits | 15 | CA32P, no client | 15 | 15 | 1 | 15 | 139 | 554
+one of four bits, 0 more bits | 15 | the interval, no client | 15 | 15 | 1 | 15 | 96 | 554
+four planes, 9 more bits | 4096 | CA32P, the client first | 4096 | 4096 | 1 | 15 | 551 | 2998
+four planes, 9 more bits | 4096 | the interval, the client first | 4096 | 4096 | 0 | 14 | 508 | 2169
+four planes, 9 more bits | 4096 | the interval, the client first, no question for all four | 4096 | 4096 | 0 | 14 | 508 | 2169
+four planes, 9 more bits | 4096 | CA32P, no client | 4096 | 4096 | 1 | 15 | 139 | 2998
+four planes, 9 more bits | 4096 | the interval, no client | 4096 | 4096 | 0 | 14 | 96 | 2169
+even sums, 9 more bits | 3584 | CA32P, the client first | 3584 | 3584 | 1 | 15 | 551 | 2982
+even sums, 9 more bits | 3584 | the interval, the client first | 3584 | 3584 | 1 | 15 | 508 | 2982
+even sums, 9 more bits | 3584 | the interval, the client first, no question for all four | 3584 | 4096 | 0 | 14 | 508 | 2153
+even sums, 9 more bits | 3584 | CA32P, no client | 3584 | 3584 | 1 | 15 | 139 | 2982
+even sums, 9 more bits | 3584 | the interval, no client | 3584 | 3584 | 1 | 15 | 96 | 2982
+odd sums, 9 more bits | 4096 | CA32P, the client first | 4096 | 4096 | 1 | 15 | 551 | 2982
+odd sums, 9 more bits | 4096 | the interval, the client first | 4096 | 4096 | 1 | 15 | 508 | 2982
+odd sums, 9 more bits | 4096 | the interval, the client first, no question for all four | 3584 | 4096 | 0 | 14 | 508 | 2153
+odd sums, 9 more bits | 4096 | CA32P, no client | 4096 | 4096 | 1 | 15 | 139 | 2982
+odd sums, 9 more bits | 4096 | the interval, no client | 4096 | 4096 | 1 | 15 | 96 | 2982
+one of four bits, 9 more bits | 7680 | CA32P, the client first | 7680 | 7680 | 1 | 15 | 551 | 3434
+one of four bits, 9 more bits | 7680 | the interval, the client first | 7680 | 7680 | 1 | 15 | 508 | 3434
+one of four bits, 9 more bits | 7680 | the interval, the client first, no question for all four | 7168 | 8192 | 0 | 14 | 508 | 2488
+one of four bits, 9 more bits | 7680 | CA32P, no client | 7680 | 7680 | 1 | 15 | 139 | 3434
+one of four bits, 9 more bits | 7680 | the interval, no client | 7680 | 7680 | 1 | 15 | 96 | 3434
+four planes, 60 more bits | 9223372036854775808 | CA32P, the client first | 9223372036854775808 | 9223372036854775808 | 1 | 15 | 551 | 65269
+four planes, 60 more bits | 9223372036854775808 | the interval, the client first | 9223372036854775808 | 9223372036854775808 | 0 | 14 | 508 | 46488
+four planes, 60 more bits | 9223372036854775808 | the interval, the client first, no question for all four | 9223372036854775808 | 9223372036854775808 | 0 | 14 | 508 | 46488
+four planes, 60 more bits | 9223372036854775808 | CA32P, no client | 9223372036854775808 | 9223372036854775808 | 1 | 15 | 139 | 65269
+four planes, 60 more bits | 9223372036854775808 | the interval, no client | 9223372036854775808 | 9223372036854775808 | 0 | 14 | 96 | 46488
+even sums, 60 more bits | 8070450532247928832 | CA32P, the client first | 8070450532247928832 | 8070450532247928832 | 1 | 15 | 551 | 65202
+even sums, 60 more bits | 8070450532247928832 | the interval, the client first | 8070450532247928832 | 8070450532247928832 | 1 | 15 | 508 | 65202
+even sums, 60 more bits | 8070450532247928832 | the interval, the client first, no question for all four | 8070450532247928832 | 9223372036854775808 | 0 | 14 | 508 | 46421
+even sums, 60 more bits | 8070450532247928832 | CA32P, no client | 8070450532247928832 | 8070450532247928832 | 1 | 15 | 139 | 65202
+even sums, 60 more bits | 8070450532247928832 | the interval, no client | 8070450532247928832 | 8070450532247928832 | 1 | 15 | 96 | 65202
+odd sums, 60 more bits | 9223372036854775808 | CA32P, the client first | 9223372036854775808 | 9223372036854775808 | 1 | 15 | 551 | 65202
+odd sums, 60 more bits | 9223372036854775808 | the interval, the client first | 9223372036854775808 | 9223372036854775808 | 1 | 15 | 508 | 65202
+odd sums, 60 more bits | 9223372036854775808 | the interval, the client first, no question for all four | 8070450532247928832 | 9223372036854775808 | 0 | 14 | 508 | 46421
+odd sums, 60 more bits | 9223372036854775808 | CA32P, no client | 9223372036854775808 | 9223372036854775808 | 1 | 15 | 139 | 65202
+odd sums, 60 more bits | 9223372036854775808 | the interval, no client | 9223372036854775808 | 9223372036854775808 | 1 | 15 | 96 | 65202
+one of four bits, 60 more bits | 17293822569102704640 | CA32P, the client first | 17293822569102704640 | 17293822569102704640 | 1 | 15 | 551 | 67184
+one of four bits, 60 more bits | 17293822569102704640 | the interval, the client first | 17293822569102704640 | 17293822569102704640 | 1 | 15 | 508 | 67184
+one of four bits, 60 more bits | 17293822569102704640 | the interval, the client first, no question for all four | 16140901064495857664 | 18446744073709551616 | 0 | 14 | 508 | 47878
+one of four bits, 60 more bits | 17293822569102704640 | CA32P, no client | 17293822569102704640 | 17293822569102704640 | 1 | 15 | 139 | 67184
+one of four bits, 60 more bits | 17293822569102704640 | the interval, no client | 17293822569102704640 | 17293822569102704640 | 1 | 15 | 96 | 67184
