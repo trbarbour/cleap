@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 JOBS = os.cpu_count() or 1
 SEED = 183
 FAR = 120
-HEAD = "import Named\nopen Cleap.Std Cleap.Bridge.NegTable Cleap.Bridge.LU3Client\nopen Cleap.Bridge.M172Client (boxes runX)\n"
+HEAD = "import Named\nopen Cleap.Std Cleap.Bridge.NegTable Cleap.Bridge.LU3Client Cleap.Bridge.M172Client\n"
 CLIENT = "Cleap.Bridge.M183Client."
 DESK = "Cleap.Bridge.M171Client."
 
@@ -87,7 +87,7 @@ class Ask:
 
 def asked(query: str, p: Point) -> str:
     """A request for any result of a query, with the numbers in the public order."""
-    return f"({query}.replyAny (Request.any ({query}.input {' '.join(map(str, reversed(p)))})) {CLIENT}run)"
+    return f"({query}.replyAny (Request.any ({query}.input {' '.join(map(str, reversed(p)))})) {DESK}run)"
 
 
 def named(group: str, query: str, form: str, names: tuple[str, ...], possible: Callable[[Point], bool], questions: list[tuple[Point, int, int, int]], declared: str = "", settled: Callable[[Point], bool] = lambda _: True) -> list[Ask]:
@@ -171,7 +171,9 @@ def command(i: int, a: Ask, rounds: int) -> str:
 def lean(out: Path, name: str, text: str) -> str:
     path = out / f"{name}.lean"
     path.write_text(text)
+    # What was said is kept in a file, so that a run that stops can be looked at.
     r = subprocess.run(["lake", "env", "lean", "-Dbackward.match.sparseCases=false", str(path)], cwd=HERE, capture_output=True, text=True, check=False)
+    (out / f"{name}.out").write_text(r.stdout)
     if r.returncode:
         print(name, r.stdout[-2000:], r.stderr[-2000:], file=sys.stderr)
     return r.stdout
@@ -180,7 +182,7 @@ def lean(out: Path, name: str, text: str) -> str:
 def record(path: Path, chosen: list[tuple[int, Ask]], said: str) -> None:
     replies = {int(r["key"]): r["reply"] for x in said.splitlines() if x.startswith("M183\t") for r in [json.loads(x.removeprefix("M183\t"))]}
     if missing := [a.key for i, a in chosen if i not in replies]:
-        sys.exit(f"no line for {missing}")
+        sys.exit(f"no line for {len(missing)} questions, first {missing[:3]}")
     path.write_text("".join(json.dumps({"index": i, "key": a.key, **replies[i]}, ensure_ascii=False) + "\n" for i, a in chosen))
     print(f"{len(chosen)} questions")
 
