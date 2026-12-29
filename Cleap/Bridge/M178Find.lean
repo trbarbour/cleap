@@ -39,18 +39,16 @@ def numberOf {Γ : Ctx} {a : Ty} (us : List Nat) (i : Nat) (ns : Nums Γ) (e : T
 def maxWays : Nat := 8
 
 /-- **The unknowns that each alternative binds**, outermost first, in the order of `ways`, from the definition as it is written. -/
-partial def unknowns : Expr → List (List Name)
+def unknowns : Expr → List (List Name)
   | .mdata _ e => unknowns e
   | .letE x _ val body _ =>
     if val.getAppFn.isConstOf ``Logic.free then (unknowns body).map (x.eraseMacroScopes :: ·)
     else if val.getAppFn.isConstOf ``Logic.choice then (unknowns val).flatMap fun xs => (unknowns body).map (xs ++ ·)
     else unknowns body
-  | e => match e.getAppFn.constName?, e.getAppArgs with
-    | some ``Logic.ensure, args => (args.back?.map unknowns).getD [[]]
-    | some ``Logic.choice, args => match args.back?, args[args.size - 2]? with
-      | some (.lam _ _ r _), some l => unknowns l ++ unknowns r
-      | _, _ => [[]]
-    | _, _ => [[]]
+  -- The second alternative stands under a binder.
+  | .app (.app f l) (.lam _ _ r _) => if f.getAppFn.isConstOf ``Logic.choice then unknowns l ++ unknowns r else [[]]
+  | .app f e => if f.getAppFn.isConstOf ``Logic.ensure then unknowns e else [[]]
+  | _ => [[]]
 
 /-- The names of the private unknowns of each alternative, innermost first. As in step M163, they are numbered where the definition doesn't have as many as the rows. -/
 def names (sizes : List Nat) (args : Array Expr) : MetaM (List (List String)) := do

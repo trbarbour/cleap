@@ -151,13 +151,13 @@ def key(name: str, i: Numbers) -> str:
 REQUESTS = {key(name, i): (name, i) for name, q in QUERIES.items() for i in q.asked}
 
 
-def run(out: Path) -> None:
+def run(out: Path, turns: int = 5) -> None:
     """The first request is asked twice, and its first record is dropped: it pays for what Lean loads once."""
     out.mkdir(parents=True, exist_ok=True)
 
     def ask(k: str) -> str:
         name, i = REQUESTS[k]
-        return f'm178_time "{k}" 5 {name}.replyAny (Request.any ({name}.input {" ".join(map(str, i))})) (⟨0, Cleap.Bridge.defaultSchedule, 2⟩ : RunReport {name}.ctx {name}.L)\n'
+        return f'm178_time "{k}" {turns} {name}.replyAny (Request.any ({name}.input {" ".join(map(str, i))})) (⟨0, Cleap.Bridge.defaultSchedule, 2⟩ : RunReport {name}.ctx {name}.L)\n'
 
     keys = list(REQUESTS)
     path = out / "runs.lean"
@@ -178,6 +178,8 @@ def conflict_right(m163: Any, q: Query, a: Alternative, i: Numbers, lines: list[
     for line in lines:
         m = re.fullmatch(r"  guard (\d+): (.*)", line)
         assert m, line
+        if int(m[1]) > len(a.guards):
+            return False
         shown.append((a.guards[int(m[1]) - 1], m[2]))
     vs = list(small(q, 8))
     return bool(shown) and all(m163.compared(t, v) for g, t in shown for v in vs if g(i, v)) and not any(all(m163.compared(t, v) for _, t in shown) for v in vs)
@@ -196,17 +198,29 @@ def right(m163: Any, name: str, i: Numbers, text: str) -> bool:
     if k == 1:
         return conflict_right(m163, q, q.alternatives[0], i, [x for x in rest if x.startswith("  ")])
     parts: dict[int, list[str] | None] = {}
+    last = 0
     for line in rest:
         if m := re.match(r"alternative (\d+) of (\d+)(, since these| has no result| is open)", line):
             assert int(m[2]) == k
-            parts[int(m[1])] = None if m[3] == " is open" else []
+            last = int(m[1])
+            parts[last] = None if m[3] == " is open" else []
         elif line.startswith("  "):
-            now = parts[max(parts)]
+            now = parts[last]
             assert now is not None
             now.append(line)
     # "No result" has evidence against every alternative, and an open reply has at least one that is open.
     whole = all(p is not None for p in parts.values())
     return sorted(parts) == list(range(1, k + 1)) and whole == first.startswith("no result") and all(conflict_right(m163, q, q.alternatives[j - 1], i, p) for j, p in parts.items() if p is not None)
+
+
+def changed(text: str) -> Iterator[tuple[str, str]]:
+    """The reply with something wrong in it: every two alternatives exchanged, and each number of a result one larger."""
+    for j, k in itertools.combinations(sorted(set(re.findall(r"alternative (\d+) of", text)) | ({"1", "2"} if "alternative" in text else set())), 2):
+        yield f"alternatives {j} and {k} exchanged", re.sub(r"alternative (\d+) of", lambda m: f"alternative {({j: k, k: j}).get(m[1], m[1])} of", text)
+    if text.startswith("has a result"):
+        first, *rest = text.splitlines()
+        for m in re.finditer(r"(?<=: |= )\d+", first):
+            yield f"{m[0]} at {m.start()} one larger", "\n".join([first[: m.start()] + str(int(m[0]) + 1) + first[m.end() :], *rest])
 
 
 def answer(text: str) -> bool | None:
@@ -222,6 +236,8 @@ def tables(file: Path) -> None:
     totals = {w: [0.0, 0.0] for w in ("find", "fast", "choice")}
     counts = {w: {True: 0, False: 0, None: 0} for w in totals}
     slower = []
+    noticed = 0
+    missed: list[str] = []
     print("request | truth | #logic_neg_find | #m178_find | right | ms: find, fast part, choice | beats (millions): find, choice")
     for x in map(json.loads, text.splitlines()):
         name, i = REQUESTS[x["key"]]
@@ -234,6 +250,10 @@ def tables(file: Path) -> None:
         assert checked, f"a wrong text: {x['key']}\n{said['fast']}"
         if len(q.alternatives) == 1:
             assert said["find"] == said["choice"] == said["fast"], x["key"]
+        if q.searched:
+            for what, wrong in changed(said["fast"]):
+                noticed += (seen := not right(m163, name, i, wrong))
+                missed += [] if seen else [f"{x['key']}: {what}"]
         for w in totals:
             totals[w][0] += ms[w]
             totals[w][1] += beats[w]
@@ -245,6 +265,8 @@ def tables(file: Path) -> None:
     for w, (t, b) in totals.items():
         print(f"{w}: yes {counts[w][True]}, no {counts[w][False]}, open {counts[w][None]}; {t:.0f} ms, {b:.0f} million beats")
     print("more than 100 ms slower:", "; ".join(slower) or "none")
+    print(f"changed replies: {noticed} noticed, {len(missed)} not noticed")
+    print("\n".join(missed))
 
 
 def main(args: list[str]) -> None:
