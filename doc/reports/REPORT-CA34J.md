@@ -120,7 +120,7 @@ Four processors, and nothing else ran beside it. All cases are in `times.txt`, a
 
 | Command | Result |
 | --- | --- |
-| `CLEAP_AGDA_BASE=792233c37b65f754441c27bf58c994f6867b4e09 agda/scripts/check.sh` | I ran the parts that this step's files reach: `roots` passed. Of `clients` and the study parts I ran this step's own directories: each client accepted, each refused file refused for its reason. No file that the other groups read is changed since the base, and their landed state passed in CI. They are left to CI |
+| `CLEAP_AGDA_BASE=792233c37b65f754441c27bf58c994f6867b4e09 agda/scripts/check.sh` | I ran the parts that this step's files reach: `roots` and `clients` passed. Of the study parts I ran this step's own directories: each client accepted, each refused file refused for its reason. No file that the other groups read is changed since the base, and their landed state passed in CI. They are left to CI |
 | `agda/caf2/run.sh roots` with the three modules named in `agda/ca34j/roots.txt` | Passed. They reach only the core's builtins |
 | `nix-shell agda/toolchain.nix --run 'python3 agda/ca34j/run.py record'`, and `time` | As in section 5. By hand, not in CI |
 | `python3 -m mypy --strict run.py` | Passed |
