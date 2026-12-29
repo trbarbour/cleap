@@ -1,4 +1,4 @@
-import Cleap.Bridge.M174Divide
+import Cleap.Bridge.M182Retry
 import Cleap.Bridge.M178Ways
 
 /-!
@@ -24,7 +24,7 @@ open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M50Numbers (Nums)
 open Cleap.Bridge.NegFind (Target Known Why Choice Lacking alternativeText read? confirms?)
 open Cleap.Bridge.M144Stops (First Watch within over)
-open Cleap.Bridge.M174Divide (look)
+open Cleap.Bridge.M182Retry (look)
 open Cleap.Bridge.M178Ways (ways count)
 
 /-! ## The request -/

@@ -1,6 +1,6 @@
 import Cleap.Bridge.M144Stops
 import Cleap.Bridge.M170Value
-import Cleap.Bridge.M174Divide
+import Cleap.Bridge.M182Retry
 import Cleap.Bridge.M171Seek
 import Cleap.Bridge.M179Find
 
@@ -40,7 +40,7 @@ open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegTableGen (operandNames)
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M144Stops (Watch First Stage within over after)
-open Cleap.Bridge.M174Divide (look)
+open Cleap.Bridge.M182Retry (look)
 
 /-- **What the search is asked.** -/
 structure Problem where
