@@ -1,0 +1,24 @@
+# Step M175: the finder of `#logic_neg_find` with short facts divided first, outside the build. `run.sh` says how to use it. `Common` is step M155's, for reading requests.
+name = "M175Measure"
+defaultTargets = ["orders", "reach"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Common"
+srcDir = "../m155"
+
+[[lean_exe]]
+name = "orders"
+root = "Orders"
+
+[[lean_exe]]
+name = "reach"
+root = "Reach"
