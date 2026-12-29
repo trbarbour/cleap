@@ -6,6 +6,8 @@
     python3 scripts/rep163/region.py check LIST WEIGHTS          what the weights show, in whole numbers only
     python3 scripts/rep163/region.py search LIST WEIGHTS SIZE SECONDS     the shortest completion in a region (ortools)
     python3 scripts/rep163/region.py differ LIST OTHER SECONDS    the same, where the list differs from another one
+    python3 scripts/rep163/region.py bound LIST WEIGHTS SIZE      weights for a region of `search` alone
+    python3 scripts/rep163/region.py bound LIST OTHER             weights for a region of `differ` alone
     python3 scripts/rep163/region.py lean LIST WEIGHTS SPREAD     write the certificates as Lean modules
 
 A demand is a field and a tail without it. A list must serve every demand. Give each demand that only one tail of the list serves a
@@ -147,6 +149,10 @@ def region(tails, found):
 
 def search(file, weighted, size, seconds):
     """The shortest completion, if all tails stay but those outside of the weights' region and the ones nearest to them."""
+    complete(file, read(file), nearest(file, weighted, size), seconds)
+
+
+def nearest(file, weighted, size):
     tails = read(file)
     free = set(region(tails, list(map(int, Path(weighted).read_text().split())))[1])
     here = set(tails)
@@ -155,15 +161,30 @@ def search(file, weighted, size, seconds):
         gain = [sum(d not in kept for d in a) for a in ASKS]
         rank = {w: sum(max(0, gain[v] - 4) for d in ASKS[w] for v in SERVERS[d] if v not in here) for w in tails if w not in free}
         free |= set(sorted(rank, key=lambda w: (-rank[w], w))[:min(25, size - len(free))])
-    complete(file, tails, free, seconds)
+    return free
 
 
 def differ(file, other, seconds):
+    print("against", Path(other).name, end=": ")
+    complete(file, read(file), apart(file, other), seconds)
+
+
+def apart(file, other):
     """The region: what isn't in the other list, and what serves a demand that is served more than once."""
     tails, there = read(file), set(read(other))
     once = set(alone(tails))
-    print("against", Path(other).name, end=": ")
-    complete(file, tails, {w for w in tails if w not in there or any(d not in once for d in ASKS[w])}, seconds)
+    return {w for w in tails if w not in there or any(d not in once for d in ASKS[w])}
+
+
+def bound(file, free):
+    """Weights for the demands of a region alone: how many tails do they need at least? The answer is checked in whole numbers."""
+    kept = {d for w in read(file) if w not in free for d in ASKS[w]}
+    place = {d: i for i, d in enumerate(d for d in range(len(DEMANDS)) if d not in kept)}
+    rows = [r for a in ASKS if (r := [place[d] for d in a if d in place])]
+    found = whole(place, solve(rows, [-float("inf")] * len(rows), [1.0] * len(rows), [-1.0] * len(place), 600))
+    assert max(sum(found[d] for d in a) for a in ASKS) <= CAP and all(found[d] == 0 for d in kept)
+    least = -(-sum(found) // CAP)
+    print(f"{Path(file).name}: region {len(free)}, {len(place)} demands need {least} tails or more ({sum(found) / CAP:.3f})", flush=True)
 
 
 def complete(file, tails, free, seconds):
@@ -291,5 +312,7 @@ if __name__ == "__main__":
         lean(*args)
     elif command == "differ":
         differ(args[0], args[1], float(args[2]))
+    elif command == "bound":
+        bound(args[0], nearest(args[0], args[1], int(args[2])) if len(args) == 3 else apart(args[0], args[1]))
     elif command == "search":
         search(args[0], args[1], int(args[2]), float(args[3]))

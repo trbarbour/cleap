@@ -60,4 +60,139 @@ theorem heavy : bounded cap 7 fields (places (trie [0, 65536]) fields []) = fals
 theorem needed : Nat.blt (cap * tails.length)
     (126606033 + (cap + sum (fun w => cap - load (weight (trie Stay.weights)) fields w) (plain Stay.stay.tail))) = false := by decide +kernel
 
+/-! ## Axioms -/
+
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_cons' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_cons
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_perm' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_perm
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_map' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_map
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_sub' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_sub
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_le' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_le
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_same' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_same
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_add' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_add
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_swap' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_swap
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_split' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_split
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.carries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.carries
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.mem_gone' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.mem_gone
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.lacks' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.lacks
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.region' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.region
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.few_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.few_of
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.many' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.many
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.follow_snoc' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.follow_snoc
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.when_true' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.when_true
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.places_load' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.places_load
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.more_places' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.more_places
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.each_all' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.each_all
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.bounded_from' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.bounded_from
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.bounded_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.bounded_sound
+/-- info: 'Cleap.Tests.REP163.val_inj' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.val_inj
+/-- info: 'Cleap.Tests.REP163.in_digits' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.in_digits
+/-- info: 'Cleap.Tests.REP163.plain_inj' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.plain_inj
+/-- info: 'Cleap.Tests.REP163.plain_nodup' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.plain_nodup
+/-- info: 'Cleap.Tests.REP163.mem_fields' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.mem_fields
+/-- info: 'Cleap.Tests.REP163.fields_nodup' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.fields_nodup
+/-- info: 'Cleap.Tests.REP163.serves' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.serves
+/-- info: 'Cleap.Tests.REP163.fresh_nodup' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.fresh_nodup
+/-- info: 'Cleap.Tests.REP163.shares' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.shares
+/-- info: 'Cleap.Tests.REP163.capped' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.capped
+/-- info: 'Cleap.Tests.REP163.stay_least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.stay_least
+/-- info: 'Cleap.Tests.REP163.far' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.far
+/-- info: 'Cleap.Tests.REP163.Stay.done' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.done
+/-- info: 'Cleap.Tests.REP163.Stay.share1' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.share1
+/-- info: 'Cleap.Tests.REP163.Stay.share2' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.share2
+/-- info: 'Cleap.Tests.REP163.Stay.share3' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.share3
+/-- info: 'Cleap.Tests.REP163.Stay.share4' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.share4
+/-- info: 'Cleap.Tests.REP163.Stay.share5' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.share5
+/-- info: 'Cleap.Tests.REP163.Stay.share6' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.share6
+/-- info: 'Cleap.Tests.REP163.Stay.share7' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.share7
+/-- info: 'Cleap.Tests.REP163.Stay.enough' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.enough
+/-- info: 'Cleap.Tests.REP163.Stay.all' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.all
+/-- info: 'Cleap.Tests.REP163.Stay.few' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Stay.few
+/-- info: 'Cleap.Tests.REP163.Far.done' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.done
+/-- info: 'Cleap.Tests.REP163.Far.share1' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.share1
+/-- info: 'Cleap.Tests.REP163.Far.share2' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.share2
+/-- info: 'Cleap.Tests.REP163.Far.share3' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.share3
+/-- info: 'Cleap.Tests.REP163.Far.share4' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.share4
+/-- info: 'Cleap.Tests.REP163.Far.share5' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.share5
+/-- info: 'Cleap.Tests.REP163.Far.share6' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.share6
+/-- info: 'Cleap.Tests.REP163.Far.share7' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.share7
+/-- info: 'Cleap.Tests.REP163.Far.enough' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.enough
+/-- info: 'Cleap.Tests.REP163.Far.all' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.all
+/-- info: 'Cleap.Tests.REP163.Far.each' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.Far.each
+/-- info: 'Cleap.Tests.REP163.tails_different' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.tails_different
+/-- info: 'Cleap.Tests.REP163.tails_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.tails_full
+/-- info: 'Cleap.Tests.REP163.stay_count' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.stay_count
+/-- info: 'Cleap.Tests.REP163.stay_different' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.stay_different
+/-- info: 'Cleap.Tests.REP163.reached' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.reached
+/-- info: 'Cleap.Tests.REP163.region_least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.region_least
+/-- info: 'Cleap.Tests.REP163.leaves' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.leaves
+/-- info: 'Cleap.Tests.REP163.lost' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.lost
+/-- info: 'Cleap.Tests.REP163.heavy' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.heavy
+/-- info: 'Cleap.Tests.REP163.needed' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP163.needed
+
 end Cleap.Tests.REP163
