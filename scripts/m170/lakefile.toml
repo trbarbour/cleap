@@ -1,0 +1,50 @@
+# Step M170: requested values by coefficients, outside the build. `measure.py` says how to use it. `Back` and `HeldBack` are this step's; the others are those of steps M143, M154, M163 and M164, and `Repeat` is step LU3's.
+name = "M170Value"
+defaultTargets = ["Back", "HeldBack", "HeldValues", "HeldNames", "HeldAny", "HeldSums", "Total", "Repeat"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Back"
+
+[[lean_lib]]
+name = "HeldBack"
+
+[[lean_lib]]
+name = "HeldValues"
+srcDir = "../m164"
+
+[[lean_lib]]
+name = "HeldNames"
+srcDir = "../m163"
+
+[[lean_lib]]
+name = "Named"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "HeldAny"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "Sums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "HeldSums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Total"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Repeat"
+srcDir = "../lu3"

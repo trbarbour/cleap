@@ -1,0 +1,2 @@
+equal by refl: 7 definitions of the guide's section 6 and of CA31A.Stock
+a changed connector is noticed: UnequalTerms

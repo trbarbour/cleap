@@ -1,0 +1,57 @@
+# Step M174: each row divided before the search, outside the build. `measure.py` says how to use it. `Gap`, `Trial` and `HeldGaps` are this step's; the others are those of steps M143, M154, M163, M146 and M138, and `Repeat` is step LU3's.
+name = "M174Divide"
+defaultTargets = ["Gap", "Trial", "HeldGaps", "HeldNames", "HeldAny", "HeldOut", "HeldSums", "Total", "Repeat"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "Trial"
+
+[[lean_lib]]
+name = "HeldGaps"
+
+[[lean_lib]]
+name = "Names"
+srcDir = "../m146"
+
+[[lean_lib]]
+name = "HeldNames"
+srcDir = "../m163"
+
+[[lean_lib]]
+name = "Named"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "HeldAny"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "HeldOut"
+srcDir = "../m138"
+
+[[lean_lib]]
+name = "Sums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "HeldSums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Total"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Repeat"
+srcDir = "../lu3"

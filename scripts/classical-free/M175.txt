@@ -1,0 +1,5 @@
+# Step M175 (doc/TASK-LEAN-AFTER-1314.md): when the finder certainly makes a division, and an order that puts easy facts first, an experiment that no command uses.
+Cleap/Bridge/M175Cut.lean
+Cleap/Bridge/M175Order.lean
+Cleap/Bridge/M175Place.lean
+Cleap/Bridge/M175Round.lean

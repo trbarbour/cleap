@@ -103,3 +103,25 @@ With that run and ten others since, CAF19's estimate changes (119 runs, the limi
 | Enough memory for four groups at once on a machine of 16 GB | The dealing | The four largest measured groups of one job come to 7.9 GB at the most, in `studies8`, by CAF12's measurements of modules. With seven jobs it is 6.9 GB. Half of the groups are newer and aren't measured, so these are lower bounds |
 | The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions on `29d8d433`: 2,752 files with those of `modules`, each once, the same files as with seven jobs. CI's list without `studies8`: refused |
 | A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies8` or `clients` fails, the script ends with 1 and never says that it passed |
+
+## Nine study jobs (29 December, a change of its own)
+
+CAF20 observed the eight jobs (`doc/reports/REPORT-CAF20.md`). The longest study job got no shorter than with seven. The directories are dealt in turn, by name, and each of the last eight rounds added twenty, A to T. With eight jobs, each letter of a round goes to one of the same two jobs. `studies7` gets 22% more work than the average job, and on equal machines it was the longest in all 12 runs. With nine jobs a letter goes round the jobs. The estimate above for eight jobs assumed that the work is shared evenly, and was too good. The coordinator (a Claude session, not Tim) chose the ninth job, by a rule for the replay that is in the table.
+
+CAF20's replay, with today's directories and with more, in seconds:
+
+| Files | Longest job, median: eight jobs, nine | Nine tenths of the runs: eight, nine | Runs with a job at the limit: eight, nine |
+| ---: | ---: | ---: | ---: |
+| 2,804 | 1,287, 1,169 | 1,454, 1,252 | 0.1%, 0% |
+| 2,959 | 1,370, 1,250 | 1,542, 1,342 | 0.3%, 0% |
+| 3,246 | 1,523, 1,384 | 1,719, 1,484 | 3.0%, 0.4% |
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Stay clear of the limit of 30 minutes, which stays as it is | `STUDIES` in `agda/scripts/check.sh` has nine parts, and so has the matrix in `ci.yml` | The replay above, and the times of the change's own run |
+| Work that is shared evenly, also when directories are added | Nine has no divisor in common with twenty, so a letter's directories go round all jobs. Don't choose eight, ten or twelve. If rounds get 9 or 18 directories, look again | CAF20: while 57 directories are added, the longest job stays at 1.04 to 1.10 times the mean, with eight at 1.19 to 1.26. With rounds of 10 to 20 directories nine stay at 1.04 to 1.15 |
+| Eight jobs with a better dealing, if that comes within about 5% of nine (the coordinator's rule) | Not met, so the ninth job. No other dealing without a kept file is sturdier with nine: a later start after each pass, there and back, a hash of the name, files, bytes, bytes with imports | CAF20 `sturdy`: eight are 7.7% longer even with the true times of all directories |
+| What it costs in machines | One job more for each run with Agda changes, about 270 seconds | Not measured for nine. GitHub ran at most 40 of our jobs at once, so crowded hours may get slower |
+| Enough memory for four groups at once on a machine of 16 GB | The dealing | The four largest measured groups of one job come to 8.2 GB at the most, in `studies5`, by CAF12's measurements of modules. With eight jobs it is 7.9 GB. More than half of the groups are newer and aren't measured, so these are lower bounds |
+| The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions on `edd93077`: 2,874 files with those of `modules`, each once, the same files as with eight jobs. CI's list without `studies9`: refused |
+| A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies9` or `clients` fails, the script ends with 1 and never says that it passed |
