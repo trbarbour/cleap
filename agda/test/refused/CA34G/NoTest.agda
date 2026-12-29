@@ -1,8 +1,8 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- The comparison with every single forest, without the test. For any blocks the test isn't known to say yes.
+-- The comparison with every single forest, without the test. For any terms and blocks the test isn't known to say yes.
 -- expect: UnequalTerms
--- because: CA30E.Grow.all-joined
+-- because: tested (length Ps)
 module CA34G.NoTest where
 
 open import Kics.Base
@@ -20,5 +20,5 @@ open import Kics.Runtime using (_≤_)
 accepted : (Q : Plan 0 3) → 3 ≤ upper-limit by-first (forest-of Q) (in-order Q triangle)
 accepted = never-above triangle by-first refl
 
-refused : (as : Family (Block 2) 3) (Q : Plan 0 3) → highest (limits-by separate by-first as) ≤ upper-limit by-first (forest-of Q) (in-order Q as)
-refused as = never-above as by-first refl
+refused : (Ps : Terms 2) (as : Family (Block 2) 3) (Q : Plan 0 3) → highest (limits-by separate Ps as) ≤ upper-limit Ps (forest-of Q) (in-order Q as)
+refused Ps as = never-above as Ps refl
