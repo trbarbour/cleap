@@ -21,6 +21,8 @@ about any result. The table's own answer is used, as the user gets it. No eviden
 
 No tree that is written by hand counts here. Those are in `Cleap/Tests/M177Tests.lean` only.
 
+**After the review** the search without Lean was made complete where the guards bound every unknown, and says where it isn't. "Narrower" is counted only from a complete search, and "as wide as possible" only from results that were found. No request was asked again. One of 26 narrower trees was as wide as possible (`twoWays`, 4 = 9: the result 13 was above the limit of 12).
+
 **After the first run** (2,145 requests, none wrong) two things were changed, and everything was asked again: evidence of the rule `valueGuard` is converted too, and a value without rows is named as the reason, which was "the nodes don't fit the guards" before.
 
 ## Time

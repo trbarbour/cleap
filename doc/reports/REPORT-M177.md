@@ -44,12 +44,12 @@ The requests are about every query with a table and one number as result in the 
 | --- | --- | --- | --- | --- |
 | `guardsTree`: the guards alone, by cases | 113 | 113 | 113 | 0 |
 | `guardsClash`: the guards alone, one climb | 13 | 13 | 13 | 0 |
-| `valueTree`: the guards and the value, by cases | 42 | 42 | 41 | 1 |
+| `valueTree`: the guards and the value, by cases | 42 | 42 | 42 | 0 |
 | `valueClash`: the same, one climb | 122 | 106 | 81 | 25 |
 | `valueGuard`: a guard on the result | 19 | 8 | 8 | 0 |
 
-- **How it was judged**: a program without Lean tries all small unknowns, once with all guards and once with the shown guards alone. No result was in what a tree excludes.
-- **26 trees say less than is true, and none says more.** 25 are for `under`, whose guards allow nothing at all at these inputs. The table answers for the one value that was asked, so the tree does too. One is for `twoWays`.
+- **How it was judged**: a program without Lean looks for results, once with all guards and once with the shown guards alone. For 249 of the 282 it covers every solution, because the guards bound every unknown. For the other 33 it tries the first few numbers of the unbounded ones, so there it could miss a result, and the kernel's proof is the only full evidence. It found no result in what a tree excludes.
+- **25 trees say less than is true.** All are for `under`, whose guards allow nothing at all at these inputs. The table answers for the one value that was asked, so the tree does too. For the other 257 a result on the other side, or an exclusion of everything, shows that no tree could say more. The first version of the program stopped at 12 for every unknown and counted a 26th, for `twoWays`, which was wrong: 13 is a result there.
 - The middle tree has 3 leaves. The largest has 35, and at most 10 assumptions are in one branch.
 - After the first run the rule `valueGuard` was added and one reason was worded better. The numbers are from the second run, which asked everything again. The counts of the other forms stayed the same.
 
