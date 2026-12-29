@@ -1,0 +1,11 @@
+# Step CA33D. ../gate.py explains the kinds.
+driver	ca33d/Main.agda	--cubical-compatible	prints what CA33D.Program says of each line, for the comparison, the counts and the times
+library	ca33d/ca33d.agda-lib	name: cleap-agda-ca33d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA33D/Classes.agda	--safe --cubical-compatible
+core-root	clients/CA33D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA33D/Fourth.agda	--safe --cubical-compatible
+support-root	clients/CA33D/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+core-root	clients/CA33D/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA33D/FourInOne.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33D/MissingTriple.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33D/WrongClasses.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
