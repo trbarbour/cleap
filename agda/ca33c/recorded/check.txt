@@ -1,0 +1,33 @@
+calls of the search with a solver / calls of the ordinary search
+case | charge | reply | written out | with the limit | CA32B's dispatch | product, ordinary search
+tiny: run 4, 4 short, 2 long | 0 | e, 2 pairs | 37 / 0 | 37 / 0 | 37 / 0 | 0 / 113
+tiny: run 4, 4 short, 2 long | 1 | e, 2 pairs | 43 / 0 | 43 / 0 | 43 / 0 | 0 / 113
+tiny: run 4, 4 short, 2 long | 2 | e, 1 pairs | 28 / 0 | 28 / 0 | 28 / 0 | 0 / 107
+tiny: run 4, 4 short, 2 long | 3 | e, 1 pairs | 31 / 0 | 31 / 0 | 0 / 107 | 0 / 107
+tiny: run 4, 4 short, 2 long | 20 | e, 1 pairs | 82 / 0 | 0 / 107 | 0 / 107 | 0 / 107
+run 20, 10 short, 5 long | 0 | e, 2 pairs | 49 / 0 | 49 / 0 | 49 / 0 | 0 / 803
+run 20, 10 short, 5 long | 1 | e, 3 pairs | 84 / 0 | 84 / 0 | 84 / 0 | 0 / 817
+run 20, 10 short, 5 long | 2 | e, 3 pairs | 108 / 0 | 108 / 0 | 108 / 0 | 0 / 817
+run 20, 10 short, 5 long | 3 | e, 2 pairs | 95 / 0 | 95 / 0 | 0 / 810 | 0 / 810
+run 20, 10 short, 5 long | 20 | e, 0 pairs | 1 / 0 | 0 / 791 | 0 / 791 | 0 / 791
+run 100, 100 short, 30 long | 0 | e, 31 pairs | 3731 / 0 | 3731 / 0 | 3731 / 0 | 0 / 158167
+run 100, 100 short, 30 long | 1 | e, 26 pairs | 4061 / 0 | 4061 / 0 | 4061 / 0 | 0 / 158051
+run 100, 100 short, 30 long | 2 | e, 21 pairs | 4047 / 0 | 4047 / 0 | 4047 / 0 | 0 / 157756
+run 100, 100 short, 30 long | 3 | e, 17 pairs | 3897 / 0 | 3897 / 0 | 0 / 157469 | 0 / 157469
+run 100, 100 short, 30 long | 20 | e, 5 pairs | 4034 / 0 | 0 / 156625 | 0 / 156625 | 0 / 156625
+run 999, 120 short, 60 long, fuel 60 | 0 | c, 0 pairs | 1 / 0 | 1 / 0 | 1 / 0 | 0 / 111631
+run 999, 120 short, 60 long, fuel 60 | 1 | c, 0 pairs | 1 / 0 | 1 / 0 | 1 / 0 | 0 / 111631
+run 999, 120 short, 60 long, fuel 60 | 2 | c, 0 pairs | 1 / 0 | 1 / 0 | 1 / 0 | 0 / 111631
+run 999, 120 short, 60 long, fuel 60 | 3 | c, 0 pairs | 1 / 0 | 1 / 0 | 0 / 111631 | 0 / 111631
+run 999, 120 short, 60 long, fuel 60 | 20 | c, 1 pairs | 713 / 0 | 0 / 111672 | 0 / 111672 | 0 / 111672
+
+compared: 99798 requests; 8 malformed requests refused
+charge | problems, fresh | after decisions | cut | with pairs
+0 | 390 | 1481 | 718 | 348
+1 | 452 | 1717 | 884 | 348
+2 | 514 | 2048 | 977 | 350
+3 | 576 | 2160 | 1024 | 357
+4 | 638 | 2517 | 1223 | 369
+7 | 824 | 3241 | 1570 | 380
+100 | 15 | 30 | 20 | 14
+1000000 | 15 | 30 | 20 | 5
