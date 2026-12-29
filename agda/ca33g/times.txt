@@ -1,0 +1,54 @@
+processors 4, load before 1.04
+milliseconds for one request in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; bytes allocated, and the most live data that a collection saw. No run took longer than 600 s.
+Engines: l the limits of the added terms, all terms in one walk; t the limits of each term alone, added; k as l, but from lists of tuples; e the mass of the listed union. Two terms are one table where the last two bits are equal
+family; engine | time | allocated | live
+10 blocks with the same 256 tuples, 1 terms; l | 10.54 (9.42 to 13.26) | 24191592 | 115496
+10 blocks with the same 256 tuples, 1 terms; t | 10.81 (9.20 to 11.22) | 23876904 | 122376
+10 blocks with the same 256 tuples, 1 terms; k | 4935.23 (4784.71 to 5170.97) | 29900158600 | 158072
+10 blocks with the same 256 tuples, 1 terms; e | 135.78 (116.80 to 139.96) | 580629904 | 145152
+10 blocks with the same 256 tuples, 2 terms; l | 10.80 (9.20 to 11.75) | 26071408 | 116408
+10 blocks with the same 256 tuples, 2 terms; t | 14.52 (11.89 to 19.39) | 47179584 | 122352
+10 blocks with the same 256 tuples, 2 terms; k | 5008.01 (4802.69 to 5095.86) | 29907208416 | 173320
+10 blocks with the same 256 tuples, 2 terms; e | 138.73 (135.04 to 142.48) | 580703720 | 146760
+10 blocks with the same 256 tuples, 4 terms; l | 11.74 (9.92 to 12.59) | 29834752 | 117936
+10 blocks with the same 256 tuples, 4 terms; t | 22.96 (20.86 to 31.66) | 93788656 | 124112
+10 blocks with the same 256 tuples, 4 terms; k | 4674.10 (4493.95 to 5082.39) | 29920334960 | 180304
+10 blocks with the same 256 tuples, 4 terms; e | 135.56 (112.85 to 140.70) | 580842600 | 144728
+10 blocks with the same 256 tuples, 16 terms; l | 16.90 (13.80 to 24.06) | 52427968 | 129352
+10 blocks with the same 256 tuples, 16 terms; t | 71.28 (68.75 to 74.22) | 373456240 | 128464
+10 blocks with the same 256 tuples, 16 terms; k | 5136.10 (4812.44 to 5181.11) | 30003019856 | 184576
+10 blocks with the same 256 tuples, 16 terms; e | 140.45 (129.33 to 148.53) | 581711224 | 153040
+10 blocks, two images of 128 tuples in turn, 1 terms; l | 9.32 (9.01 to 10.28) | 18883968 | 116872
+10 blocks, two images of 128 tuples in turn, 1 terms; t | 9.38 (8.18 to 10.64) | 18733120 | 117928
+10 blocks, two images of 128 tuples in turn, 1 terms; k | 1907.52 (1612.05 to 1951.18) | 11449196976 | 147616
+10 blocks, two images of 128 tuples in turn, 1 terms; e | 111.67 (90.66 to 142.45) | 511802856 | 143168
+10 blocks, two images of 128 tuples in turn, 2 terms; l | 9.59 (8.65 to 12.97) | 19804824 | 118632
+10 blocks, two images of 128 tuples in turn, 2 terms; t | 12.52 (11.33 to 17.89) | 36865336 | 118272
+10 blocks, two images of 128 tuples in turn, 2 terms; k | 1926.53 (1865.76 to 1990.40) | 11451126792 | 177728
+10 blocks, two images of 128 tuples in turn, 2 terms; e | 110.16 (90.21 to 114.02) | 511876672 | 144880
+10 blocks, two images of 128 tuples in turn, 4 terms; l | 10.79 (9.35 to 13.58) | 21646248 | 119632
+10 blocks, two images of 128 tuples in turn, 4 terms; t | 19.97 (16.81 to 20.58) | 73129480 | 120024
+10 blocks, two images of 128 tuples in turn, 4 terms; k | 1905.33 (1619.75 to 2005.80) | 11454721176 | 183424
+10 blocks, two images of 128 tuples in turn, 4 terms; e | 107.80 (89.94 to 114.05) | 512015552 | 144800
+10 blocks, two images of 128 tuples in turn, 16 terms; l | 13.23 (12.12 to 13.57) | 32708272 | 133888
+10 blocks, two images of 128 tuples in turn, 16 terms; t | 56.86 (53.95 to 65.29) | 290727824 | 127424
+10 blocks, two images of 128 tuples in turn, 16 terms; k | 1955.03 (1877.36 to 2016.72) | 11477357440 | 157952
+10 blocks, two images of 128 tuples in turn, 16 terms; e | 114.21 (103.70 to 116.58) | 512884184 | 155648
+3 blocks of 32 positions, 1 terms; l | 11.82 (11.03 to 12.79) | 26855280 | 290600
+3 blocks of 32 positions, 1 terms; t | 12.51 (11.07 to 12.82) | 26755216 | 290600
+3 blocks of 32 positions, 2 terms; l | 11.80 (10.41 to 12.65) | 29052456 | 289744
+3 blocks of 32 positions, 2 terms; t | 15.26 (14.10 to 18.60) | 51875552 | 293760
+3 blocks of 32 positions, 4 terms; l | 13.45 (12.32 to 14.79) | 33441432 | 365328
+3 blocks of 32 positions, 4 terms; t | 24.87 (20.03 to 31.54) | 102110848 | 298824
+3 blocks of 32 positions, 16 terms; l | 19.81 (18.33 to 27.64) | 59859392 | 414224
+3 blocks of 32 positions, 16 terms; t | 78.65 (73.69 to 83.53) | 403606728 | 351856
+3 blocks of 64 positions, 1 terms; l | 29.77 (26.58 to 32.05) | 104947816 | 958656
+3 blocks of 64 positions, 1 terms; t | 30.32 (28.19 to 32.71) | 104748680 | 1035368
+3 blocks of 64 positions, 2 terms; l | 31.97 (29.25 to 33.95) | 113477248 | 966048
+3 blocks of 64 positions, 2 terms; t | 50.47 (45.32 to 52.18) | 203960056 | 966256
+3 blocks of 64 positions, 4 terms; l | 35.48 (33.21 to 58.25) | 130545264 | 977288
+3 blocks of 64 positions, 4 terms; t | 95.67 (83.98 to 105.26) | 402391528 | 977200
+3 blocks of 64 positions, 16 terms; l | 67.90 (59.76 to 70.34) | 232965696 | 1440312
+3 blocks of 64 positions, 16 terms; t | 329.73 (299.87 to 343.26) | 1592993944 | 1260688
+nothing; - | 3.84 (3.38 to 4.19) | 72520 | 53576
