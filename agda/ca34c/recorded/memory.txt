@@ -1,0 +1,29 @@
+most live MB, every collection complete (-A64k -G1), for one call
+
+charge | make, balanced | make, right-growing | visit, balanced | visit, right-growing
+3 | 0.05 | 0.05 | 0.05 | 0.05
+1000 | 0.05 | 0.07 | 0.05 | 0.07
+100000 | 0.05 | 0.88 | 0.04 | 1.70
+1000000 | 0.05 | 8.35 | 0.04 | 16.64
+
+case | charge | balanced | right-growing (CA33C) | product, ordinary search
+tiny: run 4, 4 short, 2 long | 0 | 0.07 | 0.07 | 0.04
+tiny: run 4, 4 short, 2 long | 3 | 0.07 | 0.07 | 0.04
+tiny: run 4, 4 short, 2 long | 20 | 0.08 | 0.08 | 0.07
+tiny: run 4, 4 short, 2 long | 100 | 0.08 | 0.09 | 0.08
+tiny: run 4, 4 short, 2 long | 1000 | 0.36 | 0.35 | 0.10
+run 20, 10 short, 5 long | 0 | 0.08 | 0.08 | 0.08
+run 20, 10 short, 5 long | 3 | 0.09 | 0.09 | 0.08
+run 20, 10 short, 5 long | 20 | 0.09 | 0.09 | 0.08
+run 20, 10 short, 5 long | 100 | 0.17 | 0.18 | 0.10
+run 20, 10 short, 5 long | 1000 | 0.74 | 0.68 | 0.26
+run 100, 100 short, 30 long | 0 | 0.61 | 0.61 | 0.42
+run 100, 100 short, 30 long | 3 | 0.55 | 0.55 | 0.41
+run 100, 100 short, 30 long | 20 | 0.59 | 0.59 | 0.52
+run 100, 100 short, 30 long | 100 | 2.03 | 2.21 | 1.07
+run 100, 100 short, 30 long | 1000 | 16.66 | 23.82 | 7.54
+run 999, 120 short, 60 long, fuel 60 | 0 | 0.27 | 0.27 | 0.55
+run 999, 120 short, 60 long, fuel 60 | 3 | 0.48 | 0.48 | 0.64
+run 999, 120 short, 60 long, fuel 60 | 20 | 1.85 | 1.85 | 1.13
+run 999, 120 short, 60 long, fuel 60 | 100 | 7.09 | 7.55 | 3.39
+run 999, 120 short, 60 long, fuel 60 | 1000 | 68.20 | 62.48 | 29.35
