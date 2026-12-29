@@ -1,0 +1,1086 @@
+round,history,way,histories,elapsed ms,allocated MB
+1,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,6.299,24.106
+1,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.031,29.053
+1,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies only",1,31.997,184.318
+1,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies and charge",1,32.898,202.640
+1,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies only",1,23.232,149.873
+1,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies and charge",1,24.930,168.736
+1,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies only",1,14.180,144.566
+1,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies and charge",1,15.557,162.888
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,8.514,51.167
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,8.399,56.154
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,7.495,50.771
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,7.515,56.120
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,7.497,51.151
+1,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,9.103,56.138
+1,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,0.608,0.300
+1,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,0.603,0.303
+1,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,0.565,0.291
+1,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,0.569,0.295
+1,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,0.612,0.300
+1,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,0.591,0.303
+1,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,7.347,27.032
+1,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,7.587,31.987
+1,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,7.176,26.022
+1,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,7.185,31.338
+1,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,6.038,26.041
+1,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,8.404,30.996
+1,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,9.478,78.682
+1,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,10.725,83.702
+1,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,9.239,77.615
+1,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,11.019,82.996
+1,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.347,78.567
+1,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,10.549,83.588
+1,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,9.615,78.688
+1,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,10.342,83.708
+1,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,9.237,77.621
+1,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,10.824,83.002
+1,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.047,78.574
+1,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.094,83.594
+1,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,6.167,27.603
+1,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.089,32.684
+1,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,17.831,39.656
+1,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,19.792,50.682
+1,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.200,26.301
+1,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.689,31.382
+1,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies only",1,10.701,44.688
+1,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies and charge",1,12.072,50.368
+1,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies only",1,16.785,42.497
+1,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies and charge",1,19.823,54.508
+1,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies only",1,7.897,31.246
+1,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies and charge",1,8.320,36.927
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,9.264,54.782
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.331,59.904
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,8.125,56.014
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,12.041,67.081
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,8.925,53.960
+1,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,8.243,59.082
+1,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,2.101,2.937
+1,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,2.346,3.000
+1,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,1.888,2.636
+1,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,2.027,2.882
+1,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,2.175,2.852
+1,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,2.075,2.915
+1,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,8.466,36.708
+1,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,8.902,41.935
+1,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,7.950,35.514
+1,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,11.847,46.775
+1,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.718,28.746
+1,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,6.784,33.973
+1,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,11.777,86.069
+1,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,11.904,91.361
+1,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,12.026,85.398
+1,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.801,96.722
+1,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.907,84.379
+1,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.075,89.671
+1,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,12.131,86.258
+1,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,11.795,91.550
+1,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.657,85.885
+1,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.638,97.210
+1,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.229,84.568
+1,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.526,89.860
+1,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,7.791,35.051
+1,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.252,41.196
+1,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,410.209,175.968
+1,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,428.244,245.956
+1,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,8.326,33.135
+1,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,8.945,39.280
+1,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies only",1,8.918,41.059
+1,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies and charge",1,8.402,47.283
+1,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies only",1,304.228,143.893
+1,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies and charge",1,314.248,214.318
+1,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies only",1,8.607,34.151
+1,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies and charge",1,8.875,40.375
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,9.870,66.912
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.146,73.097
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,19.239,100.414
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,37.026,170.508
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,10.116,65.381
+1,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,9.788,71.566
+1,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,13.631,32.408
+1,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,13.928,33.834
+1,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,13.834,40.571
+1,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,18.308,53.554
+1,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,13.572,31.171
+1,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,13.707,32.597
+1,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,19.858,97.890
+1,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,20.179,105.372
+1,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,32.349,128.826
+1,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,51.116,205.919
+1,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,8.577,41.293
+1,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,8.053,48.775
+1,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,13.287,118.174
+1,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,13.784,125.720
+1,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,58.490,151.700
+1,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,79.975,228.835
+1,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,13.363,115.235
+1,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.224,122.782
+1,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,14.995,119.897
+1,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,15.056,127.444
+1,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,60.004,172.322
+1,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,80.897,249.457
+1,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,13.664,116.959
+1,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.057,124.505
+1,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,23.170,223.799
+1,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,26.362,263.784
+1,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,23.909,223.151
+1,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,26.728,263.136
+1,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies only",1,39.785,370.058
+1,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies and charge",1,41.631,440.181
+1,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies only",1,30.860,356.471
+1,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies and charge",1,38.291,426.594
+1,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,29.542,334.120
+1,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,29.626,374.145
+1,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,30.235,332.740
+1,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,31.495,372.766
+1,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,298.175,2428.355
+1,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,309.786,2702.846
+1,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,289.160,2396.535
+1,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,295.063,2671.026
+1,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,191.727,1400.556
+1,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,178.692,1509.135
+1,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,45.484,521.880
+1,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,46.578,630.459
+1,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,61.398,914.289
+1,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,66.659,1022.917
+1,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,59.864,907.538
+1,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,66.539,1016.166
+1,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,77.100,941.858
+1,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,80.247,1050.486
+1,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,78.391,935.107
+1,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,80.568,1043.735
+1,start and stop,-,0,0.616,0.073
+1,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,6.790,24.269
+1,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,6.920,29.216
+1,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,7.015,24.120
+1,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,6.815,29.427
+2,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies and charge",1,23.297,168.736
+2,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies only",1,14.672,144.566
+2,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies and charge",1,15.404,162.888
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,8.529,51.167
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.432,56.154
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,8.369,50.771
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,7.776,56.120
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,8.890,51.151
+2,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,8.632,56.138
+2,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,0.572,0.300
+2,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,0.556,0.303
+2,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,0.593,0.291
+2,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,0.533,0.295
+2,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,0.555,0.300
+2,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,0.568,0.303
+2,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,6.421,27.032
+2,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,7.273,31.987
+2,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,5.516,26.022
+2,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,5.544,31.338
+2,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.238,26.041
+2,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,6.418,30.996
+2,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,9.836,78.682
+2,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,10.003,83.702
+2,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,10.425,77.615
+2,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,9.964,82.996
+2,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.626,78.567
+2,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,9.848,83.588
+2,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,9.706,78.688
+2,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,10.806,83.708
+2,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,8.943,77.621
+2,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,9.316,83.002
+2,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.374,78.574
+2,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,9.734,83.594
+2,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,5.778,27.603
+2,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.485,32.684
+2,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,16.552,39.656
+2,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,19.659,50.682
+2,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.222,26.301
+2,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.525,31.382
+2,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies only",1,10.596,44.688
+2,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies and charge",1,11.771,50.368
+2,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies only",1,15.751,42.497
+2,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies and charge",1,19.749,54.508
+2,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies only",1,7.736,31.246
+2,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies and charge",1,7.842,36.927
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,8.453,54.782
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.167,59.904
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,9.451,56.014
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,11.714,67.081
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,7.992,53.960
+2,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,8.142,59.082
+2,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,2.107,2.937
+2,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,2.049,3.000
+2,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,2.160,2.636
+2,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,1.914,2.882
+2,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,2.188,2.852
+2,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,1.975,2.915
+2,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,8.747,36.708
+2,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,9.366,41.935
+2,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,8.463,35.514
+2,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,10.957,46.775
+2,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,6.431,28.746
+2,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,5.839,33.973
+2,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,11.531,86.069
+2,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,12.071,91.361
+2,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.124,85.398
+2,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.315,96.722
+2,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.339,84.379
+2,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,10.514,89.671
+2,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,10.517,86.258
+2,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,10.244,91.550
+2,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,12.351,85.885
+2,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.214,97.210
+2,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.612,84.568
+2,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.445,89.860
+2,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,7.363,35.051
+2,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.021,41.196
+2,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,412.717,175.968
+2,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,426.613,245.956
+2,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,6.815,33.135
+2,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,8.749,39.280
+2,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies only",1,8.721,41.059
+2,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies and charge",1,9.933,47.283
+2,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies only",1,300.332,143.893
+2,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies and charge",1,307.814,214.318
+2,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies only",1,7.150,34.151
+2,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies and charge",1,9.125,40.375
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,10.661,66.912
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.408,73.097
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,19.554,100.414
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,36.389,170.508
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,9.730,65.381
+2,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,10.288,71.566
+2,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,12.853,32.408
+2,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,13.796,33.834
+2,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,13.706,40.571
+2,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,17.464,53.554
+2,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,13.110,31.171
+2,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,13.440,32.597
+2,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,19.567,97.890
+2,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,20.102,105.372
+2,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,32.071,128.826
+2,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,50.818,205.919
+2,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,8.155,41.293
+2,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,8.547,48.775
+2,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,12.778,118.174
+2,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,13.591,125.720
+2,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,57.037,151.700
+2,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,76.119,228.835
+2,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,13.284,115.235
+2,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,13.456,122.782
+2,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,13.445,119.897
+2,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,14.683,127.444
+2,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,59.332,172.322
+2,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,77.208,249.457
+2,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,13.243,116.959
+2,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.117,124.505
+2,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,23.047,223.799
+2,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,25.905,263.784
+2,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,22.193,223.151
+2,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,25.384,263.136
+2,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies only",1,37.333,370.058
+2,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies and charge",1,41.816,440.181
+2,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies only",1,30.135,356.471
+2,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies and charge",1,36.776,426.594
+2,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,28.249,334.120
+2,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,29.399,374.145
+2,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,28.678,332.740
+2,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,30.183,372.766
+2,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,289.380,2428.355
+2,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,298.001,2702.846
+2,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,280.241,2396.535
+2,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,294.674,2671.026
+2,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,190.690,1400.556
+2,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,185.847,1509.135
+2,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,43.830,521.880
+2,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,48.622,630.459
+2,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,64.004,914.289
+2,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,69.155,1022.917
+2,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,61.459,907.538
+2,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,69.000,1016.166
+2,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,82.583,941.858
+2,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,82.043,1050.486
+2,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,72.776,935.107
+2,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,81.491,1043.735
+2,start and stop,-,0,0.504,0.073
+2,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,7.107,24.269
+2,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.111,29.216
+2,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,6.299,24.120
+2,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,7.409,29.427
+2,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,6.557,24.106
+2,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,5.548,29.053
+2,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies only",1,31.584,184.318
+2,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies and charge",1,33.048,202.640
+2,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies only",1,23.022,149.873
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,9.273,50.771
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,8.253,56.120
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,9.309,51.151
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,9.286,56.138
+3,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,0.701,0.300
+3,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,0.652,0.303
+3,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,0.621,0.291
+3,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,0.591,0.295
+3,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,0.630,0.300
+3,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,0.608,0.303
+3,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,7.508,27.032
+3,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,7.660,31.987
+3,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,6.452,26.022
+3,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,7.520,31.338
+3,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.330,26.041
+3,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,7.202,30.996
+3,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,10.362,78.682
+3,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,10.651,83.702
+3,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,10.541,77.615
+3,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,10.659,82.996
+3,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.926,78.567
+3,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,10.446,83.588
+3,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,10.540,78.688
+3,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,11.353,83.708
+3,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,10.960,77.621
+3,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,10.967,83.002
+3,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.339,78.574
+3,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,10.861,83.594
+3,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,7.945,27.603
+3,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.916,32.684
+3,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,18.047,39.656
+3,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,20.586,50.682
+3,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.627,26.301
+3,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.752,31.382
+3,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies only",1,12.182,44.688
+3,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies and charge",1,12.049,50.368
+3,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies only",1,17.292,42.497
+3,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies and charge",1,20.158,54.508
+3,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies only",1,7.879,31.246
+3,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies and charge",1,8.199,36.927
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,9.230,54.782
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,8.963,59.904
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,8.191,56.014
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,10.535,67.081
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,9.253,53.960
+3,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,9.536,59.082
+3,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,2.498,2.937
+3,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,2.344,3.000
+3,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,1.985,2.636
+3,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,2.183,2.882
+3,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,2.290,2.852
+3,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,2.139,2.915
+3,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,8.569,36.708
+3,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,9.041,41.935
+3,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,9.086,35.514
+3,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,10.719,46.775
+3,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.588,28.746
+3,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,6.904,33.973
+3,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,10.872,86.069
+3,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,12.208,91.361
+3,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.996,85.398
+3,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.845,96.722
+3,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.455,84.379
+3,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.044,89.671
+3,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,11.692,86.258
+3,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,12.023,91.550
+3,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,12.536,85.885
+3,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.745,97.210
+3,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.743,84.568
+3,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.905,89.860
+3,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,6.478,35.051
+3,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.860,41.196
+3,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,411.073,175.968
+3,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,427.094,245.956
+3,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.284,33.135
+3,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,8.627,39.280
+3,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies only",1,9.521,41.059
+3,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies and charge",1,8.286,47.283
+3,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies only",1,300.929,143.893
+3,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies and charge",1,313.715,214.318
+3,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies only",1,8.200,34.151
+3,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies and charge",1,8.879,40.375
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,9.890,66.912
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.612,73.097
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,18.975,100.414
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,37.266,170.508
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,9.909,65.381
+3,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,10.389,71.566
+3,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,13.115,32.408
+3,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,13.382,33.834
+3,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,14.031,40.571
+3,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,17.250,53.554
+3,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,13.217,31.171
+3,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,13.482,32.597
+3,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,18.463,97.890
+3,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,20.078,105.372
+3,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,32.028,128.826
+3,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,51.704,205.919
+3,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,8.496,41.293
+3,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,9.010,48.775
+3,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,14.215,118.174
+3,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,14.326,125.720
+3,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,59.392,151.700
+3,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,77.203,228.835
+3,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,12.548,115.235
+3,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.111,122.782
+3,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,14.364,119.897
+3,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,14.858,127.444
+3,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,59.945,172.322
+3,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,79.607,249.457
+3,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,13.689,116.959
+3,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.033,124.505
+3,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,24.987,223.799
+3,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,26.615,263.784
+3,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,23.026,223.151
+3,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,23.269,263.136
+3,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies only",1,36.254,370.058
+3,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies and charge",1,39.100,440.181
+3,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies only",1,30.337,356.471
+3,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies and charge",1,37.987,426.594
+3,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,30.034,334.120
+3,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,30.568,374.145
+3,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,28.860,332.740
+3,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,30.802,372.766
+3,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,292.537,2428.355
+3,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,306.035,2702.846
+3,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,287.602,2396.535
+3,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,297.501,2671.026
+3,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,190.344,1400.556
+3,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,188.056,1509.135
+3,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,44.949,521.880
+3,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,49.073,630.459
+3,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,62.419,914.289
+3,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,68.394,1022.917
+3,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,59.312,907.538
+3,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,69.849,1016.166
+3,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,79.441,941.858
+3,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,81.150,1050.486
+3,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,73.771,935.107
+3,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,77.607,1043.735
+3,start and stop,-,0,0.550,0.073
+3,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,6.879,24.269
+3,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,5.729,29.216
+3,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,6.899,24.120
+3,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,5.994,29.427
+3,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,5.192,24.106
+3,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,6.435,29.053
+3,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies only",1,31.610,184.318
+3,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies and charge",1,33.305,202.640
+3,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies only",1,23.560,149.873
+3,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies and charge",1,24.697,168.736
+3,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies only",1,15.092,144.566
+3,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies and charge",1,15.293,162.888
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,9.490,51.167
+3,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.628,56.154
+4,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,0.763,0.303
+4,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,0.620,0.291
+4,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,0.614,0.295
+4,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,0.631,0.300
+4,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,0.596,0.303
+4,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,6.868,27.032
+4,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,7.955,31.987
+4,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,7.421,26.022
+4,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,6.147,31.338
+4,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.324,26.041
+4,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,7.488,30.996
+4,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,10.704,78.682
+4,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,12.230,83.702
+4,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,10.521,77.615
+4,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,9.386,82.996
+4,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.903,78.567
+4,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.937,83.588
+4,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,10.318,78.688
+4,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,13.411,83.708
+4,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.981,77.621
+4,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,12.076,83.002
+4,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,9.849,78.574
+4,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.082,83.594
+4,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,9.147,27.603
+4,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.061,32.684
+4,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,18.498,39.656
+4,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,20.179,50.682
+4,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.582,26.301
+4,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.562,31.382
+4,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies only",1,11.706,44.688
+4,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies and charge",1,12.213,50.368
+4,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies only",1,19.545,42.497
+4,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies and charge",1,23.562,54.508
+4,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies only",1,8.168,31.246
+4,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies and charge",1,8.962,36.927
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,9.440,54.782
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.819,59.904
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,17.126,56.014
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,12.355,67.081
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,9.114,53.960
+4,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,9.882,59.082
+4,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,2.528,2.937
+4,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,2.504,3.000
+4,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,2.157,2.636
+4,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,2.233,2.882
+4,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,2.350,2.852
+4,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,2.377,2.915
+4,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,13.437,36.708
+4,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,9.982,41.935
+4,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,9.570,35.514
+4,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,11.018,46.775
+4,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,8.202,28.746
+4,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,8.997,33.973
+4,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,11.978,86.069
+4,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,11.086,91.361
+4,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,13.743,85.398
+4,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.703,96.722
+4,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.928,84.379
+4,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.714,89.671
+4,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,12.572,86.258
+4,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,12.210,91.550
+4,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,13.578,85.885
+4,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,15.414,97.210
+4,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.607,84.568
+4,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.117,89.860
+4,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,8.181,35.051
+4,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.711,41.196
+4,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,412.700,175.968
+4,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,429.373,245.956
+4,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,8.819,33.135
+4,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.119,39.280
+4,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies only",1,9.764,41.059
+4,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies and charge",1,9.612,47.283
+4,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies only",1,303.138,143.893
+4,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies and charge",1,316.759,214.318
+4,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies only",1,8.725,34.151
+4,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies and charge",1,8.986,40.375
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,10.263,66.912
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.699,73.097
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,19.200,100.414
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,37.478,170.508
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,10.484,65.381
+4,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,10.581,71.566
+4,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,13.625,32.408
+4,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,13.895,33.834
+4,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,13.968,40.571
+4,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,17.805,53.554
+4,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,13.455,31.171
+4,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,13.972,32.597
+4,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,20.254,97.890
+4,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,21.225,105.372
+4,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,33.071,128.826
+4,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,51.676,205.919
+4,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,8.431,41.293
+4,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,8.739,48.775
+4,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,14.221,118.174
+4,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,15.259,125.720
+4,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,57.439,151.700
+4,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,76.963,228.835
+4,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,14.776,115.235
+4,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.418,122.782
+4,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,15.836,119.897
+4,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,15.727,127.444
+4,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,60.867,172.322
+4,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,80.898,249.457
+4,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,15.227,116.959
+4,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,16.351,124.505
+4,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,24.410,223.799
+4,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,27.462,263.784
+4,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,23.449,223.151
+4,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,28.001,263.136
+4,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies only",1,40.346,370.058
+4,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies and charge",1,43.212,440.181
+4,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies only",1,34.157,356.471
+4,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies and charge",1,37.541,426.594
+4,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,28.533,334.120
+4,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,33.031,374.145
+4,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,28.441,332.740
+4,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,30.377,372.766
+4,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,302.905,2428.355
+4,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,313.502,2702.846
+4,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,291.562,2396.535
+4,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,302.614,2671.026
+4,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,190.805,1400.556
+4,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,187.603,1509.135
+4,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,45.163,521.880
+4,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,50.823,630.459
+4,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,74.669,914.289
+4,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,67.177,1022.917
+4,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,59.571,907.538
+4,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,73.322,1016.166
+4,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,78.907,941.858
+4,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,83.094,1050.486
+4,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,75.587,935.107
+4,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,82.628,1043.735
+4,start and stop,-,0,0.642,0.073
+4,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,7.353,24.269
+4,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.607,29.216
+4,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,7.146,24.120
+4,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,7.587,29.427
+4,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.736,24.106
+4,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.316,29.053
+4,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies only",1,33.369,184.318
+4,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies and charge",1,36.068,202.640
+4,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies only",1,24.654,149.873
+4,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies and charge",1,24.720,168.736
+4,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies only",1,13.814,144.566
+4,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies and charge",1,17.165,162.888
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,10.290,51.167
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.923,56.154
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,9.546,50.771
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,9.174,56.120
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,8.886,51.151
+4,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,9.968,56.138
+4,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,0.773,0.300
+5,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,7.883,27.032
+5,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,7.006,31.987
+5,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,7.922,26.022
+5,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,8.018,31.338
+5,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.576,26.041
+5,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,7.886,30.996
+5,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,11.509,78.682
+5,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,11.414,83.702
+5,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,10.953,77.615
+5,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,12.079,82.996
+5,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.015,78.567
+5,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,10.794,83.588
+5,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,11.234,78.688
+5,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,11.833,83.708
+5,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.249,77.621
+5,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,11.506,83.002
+5,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.412,78.574
+5,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.018,83.594
+5,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,8.155,27.603
+5,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.728,32.684
+5,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,18.355,39.656
+5,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,20.657,50.682
+5,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.661,26.301
+5,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,8.273,31.382
+5,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies only",1,11.752,44.688
+5,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies and charge",1,12.138,50.368
+5,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies only",1,17.402,42.497
+5,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies and charge",1,19.053,54.508
+5,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies only",1,8.255,31.246
+5,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies and charge",1,8.084,36.927
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,7.731,54.782
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.819,59.904
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,10.310,56.014
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,12.480,67.081
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,8.812,53.960
+5,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,8.122,59.082
+5,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,2.610,2.937
+5,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,2.350,3.000
+5,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,2.198,2.636
+5,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,2.318,2.882
+5,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,2.411,2.852
+5,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,2.439,2.915
+5,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,9.242,36.708
+5,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,9.967,41.935
+5,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,10.144,35.514
+5,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,12.792,46.775
+5,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.193,28.746
+5,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,8.255,33.973
+5,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,12.967,86.069
+5,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,12.536,91.361
+5,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,13.159,85.398
+5,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.475,96.722
+5,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.214,84.379
+5,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.786,89.671
+5,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,10.694,86.258
+5,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,11.992,91.550
+5,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,13.625,85.885
+5,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.879,97.210
+5,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.385,84.568
+5,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.900,89.860
+5,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,8.057,35.051
+5,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.475,41.196
+5,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,419.449,175.968
+5,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,433.933,245.956
+5,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,8.568,33.135
+5,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,9.101,39.280
+5,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies only",1,9.550,41.059
+5,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies and charge",1,10.126,47.283
+5,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies only",1,305.884,143.893
+5,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies and charge",1,315.846,214.318
+5,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies only",1,8.817,34.151
+5,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies and charge",1,8.681,40.375
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,10.936,66.912
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.907,73.097
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,21.060,100.414
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,37.449,170.508
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,10.376,65.381
+5,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,9.928,71.566
+5,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,13.728,32.408
+5,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,14.358,33.834
+5,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,14.040,40.571
+5,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,17.744,53.554
+5,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,13.629,31.171
+5,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,13.803,32.597
+5,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,20.259,97.890
+5,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,19.961,105.372
+5,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,31.334,128.826
+5,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,51.211,205.919
+5,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,8.690,41.293
+5,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,8.863,48.775
+5,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,14.232,118.174
+5,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,14.155,125.720
+5,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,59.282,151.700
+5,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,77.101,228.835
+5,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,13.965,115.235
+5,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,13.897,122.782
+5,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,15.104,119.897
+5,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,16.463,127.444
+5,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,61.402,172.322
+5,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,80.493,249.457
+5,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,14.468,116.959
+5,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,15.341,124.505
+5,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,25.625,223.799
+5,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,26.673,263.784
+5,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,23.383,223.151
+5,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,26.971,263.136
+5,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies only",1,39.725,370.058
+5,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies and charge",1,44.217,440.181
+5,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies only",1,33.727,356.471
+5,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies and charge",1,37.815,426.594
+5,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,30.376,334.120
+5,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,33.126,374.145
+5,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,32.913,332.740
+5,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,33.783,372.766
+5,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,305.145,2428.355
+5,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,320.829,2702.846
+5,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,300.887,2396.535
+5,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,307.720,2671.026
+5,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,200.201,1400.556
+5,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,189.325,1509.135
+5,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,45.678,521.880
+5,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,51.430,630.459
+5,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,69.002,914.289
+5,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,71.198,1022.917
+5,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,61.302,907.538
+5,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,66.349,1016.166
+5,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,81.151,941.858
+5,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,87.004,1050.486
+5,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,78.633,935.107
+5,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,81.351,1043.735
+5,start and stop,-,0,0.566,0.073
+5,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,8.915,24.269
+5,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.546,29.216
+5,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,7.770,24.120
+5,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,7.645,29.427
+5,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.241,24.106
+5,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.170,29.053
+5,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies only",1,32.255,184.318
+5,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies and charge",1,35.445,202.640
+5,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies only",1,23.747,149.873
+5,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies and charge",1,25.409,168.736
+5,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies only",1,17.293,144.566
+5,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies and charge",1,18.131,162.888
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,10.585,51.167
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.465,56.154
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,8.231,50.771
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,9.962,56.120
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,9.987,51.151
+5,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,8.418,56.138
+5,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,0.693,0.300
+5,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,0.740,0.303
+5,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,0.736,0.291
+5,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,0.710,0.295
+5,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,0.751,0.300
+5,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,0.656,0.303
+6,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,7.860,30.996
+6,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,11.280,78.682
+6,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,11.829,83.702
+6,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.619,77.615
+6,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,11.550,82.996
+6,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.019,78.567
+6,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.455,83.588
+6,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,11.316,78.688
+6,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,12.175,83.708
+6,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.379,77.621
+6,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,11.434,83.002
+6,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.818,78.574
+6,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.236,83.594
+6,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,8.057,27.603
+6,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.399,32.684
+6,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,18.547,39.656
+6,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,20.235,50.682
+6,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.804,26.301
+6,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.969,31.382
+6,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies only",1,11.379,44.688
+6,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies and charge",1,13.012,50.368
+6,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies only",1,17.653,42.497
+6,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies and charge",1,20.279,54.508
+6,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies only",1,7.301,31.246
+6,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies and charge",1,8.954,36.927
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,8.808,54.782
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.022,59.904
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,10.393,56.014
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,12.671,67.081
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,9.229,53.960
+6,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,7.969,59.082
+6,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,2.238,2.937
+6,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,2.516,3.000
+6,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,2.161,2.636
+6,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,2.369,2.882
+6,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,2.370,2.852
+6,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,2.428,2.915
+6,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,9.331,36.708
+6,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,9.852,41.935
+6,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,8.865,35.514
+6,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,12.740,46.775
+6,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.960,28.746
+6,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,7.946,33.973
+6,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,12.196,86.069
+6,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,12.526,91.361
+6,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,12.737,85.398
+6,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,15.061,96.722
+6,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,12.233,84.379
+6,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.007,89.671
+6,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,12.524,86.258
+6,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,12.422,91.550
+6,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.554,85.885
+6,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.880,97.210
+6,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,10.278,84.568
+6,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,13.182,89.860
+6,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,8.650,35.051
+6,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.797,41.196
+6,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,420.809,175.968
+6,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,435.598,245.956
+6,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,8.882,33.135
+6,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,9.187,39.280
+6,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies only",1,10.070,41.059
+6,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies and charge",1,9.628,47.283
+6,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies only",1,310.385,143.893
+6,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies and charge",1,320.339,214.318
+6,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies only",1,9.154,34.151
+6,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies and charge",1,9.178,40.375
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,10.818,66.912
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,11.337,73.097
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,20.861,100.414
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,37.918,170.508
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,10.419,65.381
+6,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,11.221,71.566
+6,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,14.769,32.408
+6,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,14.741,33.834
+6,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,15.617,40.571
+6,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,18.337,53.554
+6,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,14.102,31.171
+6,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,14.293,32.597
+6,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,20.715,97.890
+6,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,21.103,105.372
+6,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,33.932,128.826
+6,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,51.619,205.919
+6,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,9.043,41.293
+6,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,9.052,48.775
+6,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,14.209,118.174
+6,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,15.226,125.720
+6,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,58.625,151.700
+6,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,77.129,228.835
+6,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,14.157,115.235
+6,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.923,122.782
+6,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,15.059,119.897
+6,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,15.821,127.444
+6,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,62.021,172.322
+6,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,80.451,249.457
+6,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,14.068,116.959
+6,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,16.084,124.505
+6,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,25.204,223.799
+6,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,27.606,263.784
+6,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,24.474,223.151
+6,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,27.026,263.136
+6,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies only",1,38.414,370.058
+6,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies and charge",1,42.993,440.181
+6,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies only",1,33.639,356.471
+6,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies and charge",1,38.774,426.594
+6,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,30.748,334.120
+6,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,30.983,374.145
+6,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,30.555,332.740
+6,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,33.883,372.766
+6,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,308.493,2428.355
+6,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,315.657,2702.846
+6,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,296.216,2396.535
+6,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,317.004,2671.026
+6,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,211.713,1400.556
+6,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,187.864,1509.135
+6,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,46.204,521.880
+6,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,50.153,630.459
+6,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,64.478,914.289
+6,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,73.415,1022.917
+6,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,62.432,907.538
+6,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,66.765,1016.166
+6,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,78.583,941.858
+6,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,81.314,1050.486
+6,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,77.115,935.107
+6,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,86.820,1043.735
+6,start and stop,-,0,0.540,0.073
+6,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,7.346,24.269
+6,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.305,29.216
+6,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,7.508,24.120
+6,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,7.640,29.427
+6,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.195,24.106
+6,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,7.593,29.053
+6,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies only",1,33.376,184.318
+6,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies and charge",1,33.857,202.640
+6,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies only",1,22.365,149.873
+6,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies and charge",1,24.932,168.736
+6,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies only",1,15.464,144.566
+6,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies and charge",1,15.603,162.888
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,9.954,51.167
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.013,56.154
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,9.376,50.771
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,9.441,56.120
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,8.442,51.151
+6,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,8.287,56.138
+6,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,0.666,0.300
+6,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,0.739,0.303
+6,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,0.735,0.291
+6,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,0.754,0.295
+6,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,0.722,0.300
+6,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,0.785,0.303
+6,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,7.600,27.032
+6,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,9.750,31.987
+6,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,7.940,26.022
+6,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,7.952,31.338
+6,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,7.971,26.041
+7,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.433,78.567
+7,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.684,83.588
+7,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,11.725,78.688
+7,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,10.235,83.708
+7,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.831,77.621
+7,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,14.551,83.002
+7,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,11.246,78.574
+7,"2 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.511,83.594
+7,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,8.254,27.603
+7,"32 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.379,32.684
+7,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,18.077,39.656
+7,"32 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,20.954,50.682
+7,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.782,26.301
+7,"32 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,8.893,31.382
+7,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies only",1,11.484,44.688
+7,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by maps, replies and charge",1,12.632,50.368
+7,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies only",1,18.233,42.497
+7,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","by the scan (CA33L), replies and charge",1,21.374,54.508
+7,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies only",1,6.854,31.246
+7,"32 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 64 rounds","thrifty (CA33K), replies and charge",1,8.885,36.927
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,10.192,54.782
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.161,59.904
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,11.849,56.014
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,13.469,67.081
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,7.981,53.960
+7,"32 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,8.158,59.082
+7,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,2.377,2.937
+7,"32 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,2.630,3.000
+7,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,2.030,2.636
+7,"32 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,2.466,2.882
+7,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,2.113,2.852
+7,"32 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,2.185,2.915
+7,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,9.115,36.708
+7,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,12.636,41.935
+7,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,10.129,35.514
+7,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,12.577,46.775
+7,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,8.450,28.746
+7,"32 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,7.804,33.973
+7,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,12.195,86.069
+7,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,12.822,91.361
+7,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,12.727,85.398
+7,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,16.287,96.722
+7,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,12.261,84.379
+7,"32 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,12.207,89.671
+7,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,11.006,86.258
+7,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,11.585,91.550
+7,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,11.297,85.885
+7,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,13.299,97.210
+7,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,12.058,84.568
+7,"32 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,11.646,89.860
+7,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,6.213,35.051
+7,"256 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,8.249,41.196
+7,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,412.753,175.968
+7,"256 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,427.414,245.956
+7,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,8.762,33.135
+7,"256 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,8.676,39.280
+7,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies only",1,9.964,41.059
+7,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by maps, replies and charge",1,9.857,47.283
+7,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies only",1,302.673,143.893
+7,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","by the scan (CA33L), replies and charge",1,313.422,214.318
+7,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies only",1,8.833,34.151
+7,"256 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 8 rounds","thrifty (CA33K), replies and charge",1,8.484,40.375
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,10.499,66.912
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,10.654,73.097
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,18.362,100.414
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,36.963,170.508
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,10.245,65.381
+7,"256 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,10.376,71.566
+7,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,14.175,32.408
+7,"256 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,14.209,33.834
+7,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,13.700,40.571
+7,"256 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,17.805,53.554
+7,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,13.382,31.171
+7,"256 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,13.791,32.597
+7,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,19.959,97.890
+7,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,20.238,105.372
+7,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,32.745,128.826
+7,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,51.512,205.919
+7,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,8.524,41.293
+7,"256 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,8.641,48.775
+7,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,14.164,118.174
+7,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,13.803,125.720
+7,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,58.431,151.700
+7,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,76.580,228.835
+7,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,13.936,115.235
+7,"256 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.321,122.782
+7,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,14.451,119.897
+7,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,14.073,127.444
+7,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,60.468,172.322
+7,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,79.882,249.457
+7,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,14.531,116.959
+7,"256 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,14.300,124.505
+7,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,23.692,223.799
+7,"4096 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,26.431,263.784
+7,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,23.399,223.151
+7,"4096 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,25.812,263.136
+7,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies only",1,36.847,370.058
+7,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","by maps, replies and charge",1,40.432,440.181
+7,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies only",1,33.110,356.471
+7,"4096 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1 round","thrifty (CA33K), replies and charge",1,36.389,426.594
+7,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,27.174,334.120
+7,"4096 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,29.173,374.145
+7,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,29.047,332.740
+7,"4096 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,29.269,372.766
+7,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,298.895,2428.355
+7,"4096 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,311.923,2702.846
+7,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,286.440,2396.535
+7,"4096 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,299.015,2671.026
+7,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,192.811,1400.556
+7,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,188.228,1509.135
+7,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,45.124,521.880
+7,"4096 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,49.922,630.459
+7,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,64.101,914.289
+7,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,70.222,1022.917
+7,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,61.537,907.538
+7,"4096 sessions: all but one ask for all, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,66.818,1016.166
+7,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies only",1,76.496,941.858
+7,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","by maps, replies and charge",1,83.036,1050.486
+7,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies only",1,75.121,935.107
+7,"4096 sessions: all but one ask for a part eight keys down, and that one makes 2,048 lookups","thrifty (CA33K), replies and charge",1,80.346,1043.735
+7,start and stop,-,0,0.560,0.073
+7,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies only",1,7.181,24.269
+7,"2 sessions: 2,048 clears while a sibling keeps the index","by maps, replies and charge",1,7.294,29.216
+7,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies only",1,7.028,24.120
+7,"2 sessions: 2,048 clears while a sibling keeps the index","by the scan (CA33L), replies and charge",1,7.537,29.427
+7,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies only",1,7.000,24.106
+7,"2 sessions: 2,048 clears while a sibling keeps the index","thrifty (CA33K), replies and charge",1,6.900,29.053
+7,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies only",1,33.318,184.318
+7,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by maps, replies and charge",1,33.957,202.640
+7,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies only",1,23.576,149.873
+7,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","by the scan (CA33L), replies and charge",1,24.195,168.736
+7,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies only",1,15.003,144.566
+7,"2 sessions: all but one ask, that one goes, a lookup, and a fork that keeps the index; 1,024 rounds","thrifty (CA33K), replies and charge",1,16.077,162.888
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies only",1,9.513,51.167
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","by maps, replies and charge",1,9.746,56.154
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies only",1,8.879,50.771
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","by the scan (CA33L), replies and charge",1,9.076,56.120
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies only",1,8.760,51.151
+7,"2 sessions: 1,024 times a clear and a lookup by the same session","thrifty (CA33K), replies and charge",1,9.284,56.138
+7,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies only",1,0.642,0.300
+7,"2 sessions: many families, each gets its index, clears it and goes","by maps, replies and charge",1,0.666,0.303
+7,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies only",1,0.625,0.291
+7,"2 sessions: many families, each gets its index, clears it and goes","by the scan (CA33L), replies and charge",1,0.617,0.295
+7,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies only",1,0.613,0.300
+7,"2 sessions: many families, each gets its index, clears it and goes","thrifty (CA33K), replies and charge",1,0.639,0.303
+7,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies only",1,7.273,27.032
+7,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by maps, replies and charge",1,7.729,31.987
+7,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies only",1,7.010,26.022
+7,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","by the scan (CA33L), replies and charge",1,7.605,31.338
+7,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies only",1,5.939,26.041
+7,"2 sessions: all ask, half of them for the other side, and 2,048 more clears","thrifty (CA33K), replies and charge",1,7.637,30.996
+7,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies only",1,10.135,78.682
+7,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by maps, replies and charge",1,11.107,83.702
+7,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies only",1,10.357,77.615
+7,"2 sessions: all but one ask for all, and that one makes 2,048 lookups","by the scan (CA33L), replies and charge",1,11.114,82.996
