@@ -7,7 +7,7 @@ Base: main 792233c3 (#1437). Study only: no reader, command, default or rule cha
 
 `written% w` gives **Lean's own term** in all the ordinary cases of the brief: at 16 and 17 brackets, 32 and 33 entries, `-0`, numbers of up to 3,000 digits, local instances, and computed entries in any place. The theorems of `#logic_neg_confirm` have the same statement, axioms and messages.
 
-There are two differences:
+There are two differences. **Both are about the `written%` of this base.** After hearing of them, PR 1438's thread told me that its next version closes both, for the command and for `written%`; I haven't seen or tried it.
 
 1. **Notation that a client gives another meaning.** Where a `macro_rules` changes `[…]` or `(…, …)`, Lean's term follows it and the reader's doesn't. The kernel checks whichever term it gets, so no theorem is wrong, but evidence can be accepted one way and refused the other.
 2. **The editor shows less.** Over evidence that was read there are no types, "go to definition" leads to the reader itself, and "find references" misses the uses.
@@ -30,7 +30,7 @@ Giving up late costs 2 to 3% of Lean's own time, 2 ms in the largest case that c
 | no instance for the last number | 1 | the same message |
 
 **Notation with another meaning.** With a local `macro_rules` that turns `[x, y]` into `[y, x, 5]`, the evidence `[0, 1]` is `[1, 0, 5]` to Lean and `[0, 1]` to `written%`. The same holds for pairs. The reader recognises the notation and builds what Lean defines it to be.
-A changed minus sign is followed by both, because the reader has Lean elaborate each number. I know of no client that does such a thing. The tests record it as it is.
+A changed minus sign is followed by both, because the reader has Lean elaborate each number. I know of no client that does such a thing. `scripts/m185/Notation.lean` records it, outside the build. The tests ask only for what has to hold of any reader: its result is refused as Lean's reading is, or it is the theorem about the request.
 
 ## 2. Proof scope
 
@@ -70,7 +70,7 @@ Elaboration of the evidence alone, medians of five rounds in ms (`scripts/m185/e
 | "find references" of `Rule.div` | found | not found |
 | a mistake, `.dib` | the error, and types elsewhere | the same, since it is left to Lean |
 
-So the information is missing only from evidence that is written out and right in its form. The command of PR 1438 uses the same reader, so I expect the same there, but haven't tried it. Its thread has these results.
+So the information is missing only from evidence that is written out and right in its form. The command of PR 1438 uses the same reader, so I expected the same there at 450c3a06, but haven't tried it. Its thread has these results, and says that its next version gives the editor the same answers as before.
 
 ## 5. Conditions
 
@@ -81,7 +81,7 @@ So the information is missing only from evidence that is written out and right i
 
 ## 6. First unmet obligation
 
-**Types under the mouse for evidence that was read.** The reader has every number's term and place, so it could tell the editor about them. What that costs for the 8,000 numbers of a long table isn't measured, and it is a change to the reader, which PR 1438's thread owns.
+**Types under the mouse for evidence that was read.** This is a change to the reader, which PR 1438's thread owns. It has announced it for its next version. What it costs for the 8,000 numbers of a long table isn't measured here.
 
 ## Commands
 

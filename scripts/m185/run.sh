@@ -6,4 +6,5 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 lake build Cleap.Bridge.M176Read > /dev/null
 lake env lean -Dbackward.match.sparseCases=false -DautoImplicit=false scripts/m185/Edges.lean > scripts/m185/edges.tsv
+lake env lean -Dbackward.match.sparseCases=false -DautoImplicit=false scripts/m185/Notation.lean # nothing to say
 python3 -B scripts/m185/editor.py scripts/m185/editor.json
