@@ -1,0 +1,71 @@
+# Step M182: `#logic_neg_find` with a small second search, outside the build. `measure.py` says how to use it. `Orders` and `Trial` are this step's, the others those of the steps in their directories.
+name = "M182Measure"
+defaultTargets = ["orders", "Trial", "HeldBack", "HeldGaps", "HeldValues", "HeldNames", "HeldAny", "HeldOut", "HeldSums", "Total", "Repeat"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Common"
+srcDir = "../m155"
+
+[[lean_exe]]
+name = "orders"
+root = "Orders"
+
+[[lean_lib]]
+name = "Trial"
+
+[[lean_lib]]
+name = "HeldBack"
+srcDir = "../m170"
+
+[[lean_lib]]
+name = "HeldGaps"
+srcDir = "../m174"
+
+[[lean_lib]]
+name = "Names"
+srcDir = "../m146"
+
+[[lean_lib]]
+name = "HeldValues"
+srcDir = "../m164"
+
+[[lean_lib]]
+name = "HeldNames"
+srcDir = "../m163"
+
+[[lean_lib]]
+name = "Named"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "HeldAny"
+srcDir = "../m154"
+
+[[lean_lib]]
+name = "HeldOut"
+srcDir = "../m138"
+
+[[lean_lib]]
+name = "Sums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "HeldSums"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Total"
+srcDir = "../m143"
+
+[[lean_lib]]
+name = "Repeat"
+srcDir = "../lu3"

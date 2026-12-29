@@ -1,0 +1,11 @@
+Cleap.Tests.REP167Queries.alone.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.calling.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.direct.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.equal.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.feed.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.idle.L: internal 1 over future frames; public: fixed, fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.leap.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.leap.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.nested.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.quiet.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP167Queries.swap.L: internal 1 over future frames; public: fixed, fixed, fixed; no call site observed uses one

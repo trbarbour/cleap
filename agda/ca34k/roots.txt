@@ -1,0 +1,6 @@
+# Step CA34K: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA34K/Controls.agda
+clients/CA34K/Key.agda
+clients/CA34K/Once.agda
+clients/CA34K/Right.agda

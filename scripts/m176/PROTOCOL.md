@@ -48,3 +48,5 @@ From then on such a difference is written to a file in place of ending the run, 
 Mode `let` was added too, for the four requests that seemed over 100 ms slower there.
 
 **The reader changed after the run, in its form only.** `scripts/check-forbidden.sh` doesn't allow `partial def` here, and I saw that only after the run. Six functions were rewritten without it: brackets are taken off in a loop of at most 16, and the halving of long lists counts down. The terms are the same (tests). `after.tsv` has `bakery-48` and `dense-90-95` with the final reader, three rounds of everything. I had asked for `bakery-91` too, and that run was cut by a time limit that I had set.
+
+**Since step M176A** `#logic_neg_confirm` reads its evidence directly, so `Runs.lean` gives the three ways to `#m176_before`, the command as it was. The recorded run gave them to `#logic_neg_confirm` itself, which was the same.

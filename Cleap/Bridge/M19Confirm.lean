@@ -3,6 +3,7 @@ import Cleap.Bridge.M107Read
 import Cleap.Bridge.M128Verdict
 import Cleap.Bridge.M139Link
 import Cleap.Bridge.M166Rows
+import Cleap.Bridge.M176Written
 import Cleap.Bridge.M19Cert
 import Cleap.Bridge.M48Read
 import Cleap.Bridge.NegTableGen
@@ -34,6 +35,8 @@ about that value only. A refusal names the first line that doesn't follow, also 
 Where a number is itself a long computation, or the reason is some hundred generated lines deep, the reason can't be read, and no line is named. **Where the kernel stops at a limit, a reason is named only if the kernel proves it. Otherwise the command says that nothing is decided** (steps M128A, M139A). No finder of this command makes a derivation: they are always supplied.
 
 **The kernel's check** of a derivation works on rows without zeros (`M166Rows`, step M166A). It is proved equal to `confirm`, which the theorem states.
+
+**Reading the evidence.** A derivation that is written out is read from its syntax, and its term is the one that Lean's elaborator gives (`M176Written`, step M176A). All other evidence is elaborated by Lean.
 
 **Registration.** The computation is a lemma of its own, which the kernel checks once (as `decide +kernel` does). The theorem goes through
 `addGenTheorem`, which is unchanged. `#logic_neg_show` and `#logic_neg_table` are unchanged too.
@@ -219,10 +222,7 @@ def runConfirm (ans : Term) (w? : Option Term) (nm : Name) : TermElabM Report :=
       | (some w, _) => pure w
       | (none, said) => refuse m!"no evidence found, and none was supplied:\n{"\n".intercalate (said.map ("  " ++ ·))}\n\
           This says nothing about the request, nor about the table's other rules"
-  let w ← Term.withoutErrToSorry do
-    let w ← Term.elabTermEnsuringType w (mkConst ``M19Cert.Evidence)
-    Term.synthesizeSyntheticMVarsNoPostponing
-    instantiateMVars w
+  let w ← M176Written.elabEvidence w
   if w.hasMVar || w.hasFVar then refuse m!"the evidence isn't fully determined: {w}"
   let refused {α : Type} (why : M19Cert.Refusal) : MetaM α := refuse m!"this evidence is refused: {why.text}\nOther evidence may exist"
   -- The kernel's answer decides what is said. What becomes of the reading of a reason can only add to it.
