@@ -1,0 +1,4 @@
+# Step M178 (doc/TASK-LEAN-AFTER-1314.md): any result of a query with choices between sums, a private command that no public one uses.
+Cleap/Bridge/M178Find.lean
+Cleap/Bridge/M178Ways.lean
+Cleap/Tests/M178Tests.lean

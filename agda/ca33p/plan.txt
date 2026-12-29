@@ -1,0 +1,9 @@
+Step CA33P, written before anything was counted or timed.
+
+1. cases.txt is the test set. It doesn't change after this commit.
+2. The rule for the credit is designed on the questions called "choosing" only. It may use what the client has before a hunt begins: the
+   list of keys, the first report, the solver's budget and the fuel.
+3. The rule with its constants is committed before any client is run, counted or timed on a question that is called "held out".
+4. Then the held-out questions are measured once, with all clients. Wins and losses are both reported. The rule isn't changed after that.
+5. A smaller number is better: the time of the client divided by that of the same client without a hunt (credit 0), as a geometric mean
+   over the questions. The largest loss is reported beside it.

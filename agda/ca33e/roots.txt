@@ -1,0 +1,9 @@
+# Step CA33E: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA33E/Client.agda
+clients/CA33E/Controls.agda
+clients/CA33E/Interval.agda
+clients/CA33E/Right.agda
+clients/CA33E/Tight.agda
+# Executable support, imported by none of them and without Agda.Builtin.Strict: clients/CA33E/Program.agda
+# Outside both classes, since it does input and output: ca33e/Main.agda

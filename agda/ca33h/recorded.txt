@@ -1,0 +1,113 @@
+compared: 5760 queries, in chunks of 1, 2, 3, 9 numbers, with 0, 1, 2, 9 levels and 7 rules
+queries: 5760
+  with a first decision: 4320
+  without a number: 460
+  with a number twice in a row: 4098
+  with a miss between two rows: 1700
+  with a cut search: 1041
+numbers: 34389
+largest tree, earlier chunks that count 0, numbers that a half needs 1: 7 levels with both halves, 19 passed, 27 blocks in its lists
+largest tree, earlier chunks that count 0, numbers that a half needs 2: 3 levels with both halves, 13 passed, 19 blocks in its lists
+largest tree, earlier chunks that count 1, numbers that a half needs 0: 63 levels with both halves, 0 passed, 86 blocks in its lists
+largest tree, earlier chunks that count 1, numbers that a half needs 1: 8 levels with both halves, 19 passed, 29 blocks in its lists
+largest tree, earlier chunks that count 1, numbers that a half needs 2: 3 levels with both halves, 13 passed, 19 blocks in its lists
+largest tree, earlier chunks that count 3, numbers that a half needs 2: 3 levels with both halves, 13 passed, 19 blocks in its lists
+largest tree, earlier chunks that count 9, numbers that a half needs 3: 2 levels with both halves, 11 passed, 15 blocks in its lists
+CA32H's tree has more levels with both halves than the one with 1 earlier chunk and 1 number, in 2688 of 92160 runs
+refused: 10 malformed requests
+what one request does: labels looked through for the halves of the blocks (going), numbers compared with the size of a half (compared), of these for the choice of what is kept (choice),
+numbers counted to see if a half is used (used); and what a tree between two chunks has at most: levels with both halves, levels passed, blocks in its lists
+Engines: the first number is the size of a chunk less one. i has no level, u is CA32H's tree with so many levels, v the tree with the new rule: levels, earlier chunks that count, numbers that a half needs
+request | engine | going | compared | choice | used | both halves | passed | blocks
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | i 15 | 1057780 | 33280 | 0 | 0 | - | - | -
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | u 15 2 | 692375 | 116112 | 82832 | 0 | 3 | 212 | 3584
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | u 15 4 | 559445 | 128181 | 94901 | 0 | 15 | 837 | 10208
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 2 1 1 | 570705 | 127860 | 94580 | 6492 | 3 | 120 | 1240
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 2 1 2 | 577742 | 128762 | 95482 | 8852 | 3 | 121 | 1228
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 2 3 1 | 568101 | 134041 | 100761 | 6143 | 3 | 171 | 1968
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 2 9 1 | 660071 | 129473 | 96193 | 4970 | 3 | 212 | 3200
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 4 1 2 | 577247 | 132849 | 99569 | 10821 | 15 | 134 | 1316
+512 blocks, splits on the last keys, two regions, a chunk each in turn | i 15 | 1054786 | 33280 | 0 | 0 | - | - | -
+512 blocks, splits on the last keys, two regions, a chunk each in turn | u 15 2 | 234128 | 149932 | 116652 | 0 | 3 | 129 | 1880
+512 blocks, splits on the last keys, two regions, a chunk each in turn | u 15 4 | 227721 | 152973 | 119693 | 0 | 15 | 135 | 3170
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 2 1 1 | 487624 | 152688 | 119408 | 11792 | 3 | 127 | 1130
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 2 1 2 | 490100 | 153576 | 120296 | 15877 | 3 | 128 | 1122
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 2 3 1 | 287420 | 259809 | 226529 | 11380 | 3 | 125 | 1234
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 2 9 1 | 233391 | 531496 | 498216 | 11160 | 3 | 123 | 1808
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 4 1 2 | 488804 | 156824 | 123544 | 17473 | 11 | 130 | 1178
+512 blocks, splits on the last keys, three regions, a chunk each in turn | i 15 | 997049 | 31200 | 0 | 0 | - | - | -
+512 blocks, splits on the last keys, three regions, a chunk each in turn | u 15 2 | 429529 | 138139 | 106939 | 0 | 3 | 177 | 1954
+512 blocks, splits on the last keys, three regions, a chunk each in turn | u 15 4 | 283673 | 141022 | 109822 | 0 | 15 | 189 | 3230
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 2 1 1 | 977665 | 91644 | 60444 | 6055 | 3 | 128 | 1097
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 2 1 2 | 1259581 | 92319 | 61119 | 8085 | 3 | 124 | 834
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 2 3 1 | 492447 | 238266 | 207066 | 14723 | 3 | 176 | 1858
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 2 9 1 | 328775 | 482786 | 451586 | 14559 | 3 | 173 | 2016
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 4 1 2 | 1259867 | 94820 | 63620 | 9458 | 13 | 126 | 890
+512 blocks, splits on the last keys, 256 neighbours and one far row once | i 15 | 652485 | 16705 | 0 | 0 | - | - | -
+512 blocks, splits on the last keys, 256 neighbours and one far row once | u 15 2 | 111099 | 74685 | 57980 | 0 | 3 | 61 | 1824
+512 blocks, splits on the last keys, 256 neighbours and one far row once | u 15 4 | 92029 | 76939 | 60234 | 0 | 13 | 64 | 2400
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 2 1 1 | 108446 | 75196 | 58491 | 3671 | 3 | 121 | 1313
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 2 1 2 | 176988 | 75724 | 59019 | 4627 | 3 | 63 | 1076
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 2 3 1 | 106666 | 127132 | 110427 | 3612 | 3 | 121 | 1313
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 2 9 1 | 109932 | 239038 | 222333 | 3509 | 3 | 121 | 1313
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 4 1 2 | 167666 | 78987 | 62282 | 6039 | 10 | 77 | 1500
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | i 15 | 1049708 | 16640 | 0 | 0 | - | - | -
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | u 15 2 | 193397 | 75066 | 58426 | 0 | 2 | 123 | 1297
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | u 15 4 | 190159 | 76295 | 59655 | 0 | 8 | 127 | 1841
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 2 1 1 | 217507 | 75887 | 59247 | 6068 | 2 | 125 | 1073
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 2 1 2 | 249623 | 76007 | 59367 | 7902 | 2 | 126 | 1057
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 2 3 1 | 160781 | 125729 | 109089 | 6005 | 2 | 124 | 1105
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 2 9 1 | 163159 | 229088 | 212448 | 5953 | 2 | 124 | 1297
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 4 1 2 | 248885 | 77582 | 60942 | 8499 | 8 | 127 | 1113
+512 blocks, splits on the last keys, two regions, a row each in turn | i 0 | 4157079 | 8320 | 0 | 0 | - | - | -
+512 blocks, splits on the last keys, two regions, a row each in turn | u 0 2 | 4060122 | 9082 | 762 | 0 | 1 | 0 | 1536
+512 blocks, splits on the last keys, two regions, a row each in turn | u 0 4 | 4060122 | 9082 | 762 | 0 | 1 | 0 | 1536
+512 blocks, splits on the last keys, two regions, a row each in turn | v 0 2 3 2 | 1948384 | 71354 | 63034 | 62278 | 1 | 124 | 648
+512 blocks, splits on the last keys, two regions, a row each in turn | v 0 2 7 2 | 3727770 | 131796 | 123476 | 62644 | 3 | 128 | 656
+512 blocks, splits on the last keys, two regions, a row each in turn | v 0 4 7 2 | 3727770 | 131796 | 123476 | 62644 | 3 | 128 | 656
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | i 15 | 55116 | 33280 | 0 | 0 | - | - | -
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | u 15 2 | 18958 | 115504 | 82224 | 0 | 3 | 215 | 1536
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | u 15 4 | 16827 | 127733 | 94453 | 0 | 15 | 851 | 2064
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 2 1 1 | 22059 | 127412 | 94132 | 6492 | 3 | 121 | 518
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 2 1 2 | 23084 | 128314 | 95034 | 8852 | 3 | 122 | 518
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 2 3 1 | 17977 | 131865 | 98585 | 6143 | 3 | 173 | 581
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 2 9 1 | 18258 | 123361 | 90081 | 4952 | 3 | 215 | 900
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 4 1 2 | 23338 | 132401 | 99121 | 10821 | 15 | 135 | 532
+512 blocks, splits on the first keys, two regions, a chunk each in turn | i 15 | 54212 | 33280 | 0 | 0 | - | - | -
+512 blocks, splits on the first keys, two regions, a chunk each in turn | u 15 2 | 10798 | 149932 | 116652 | 0 | 3 | 129 | 518
+512 blocks, splits on the first keys, two regions, a chunk each in turn | u 15 4 | 10692 | 152973 | 119693 | 0 | 15 | 135 | 542
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 2 1 1 | 20911 | 152688 | 119408 | 11792 | 3 | 127 | 518
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 2 1 2 | 20963 | 153576 | 120296 | 15877 | 3 | 128 | 518
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 2 3 1 | 13008 | 259809 | 226529 | 11380 | 3 | 125 | 518
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 2 9 1 | 10796 | 531496 | 498216 | 11160 | 3 | 123 | 518
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 4 1 2 | 21111 | 156824 | 123544 | 17473 | 11 | 130 | 534
+512 blocks, splits on the first keys, three regions, a chunk each in turn | i 15 | 50550 | 31200 | 0 | 0 | - | - | -
+512 blocks, splits on the first keys, three regions, a chunk each in turn | u 15 2 | 14158 | 138107 | 106907 | 0 | 3 | 178 | 773
+512 blocks, splits on the first keys, three regions, a chunk each in turn | u 15 4 | 11014 | 140990 | 109790 | 0 | 15 | 190 | 797
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 2 1 1 | 42952 | 91036 | 59836 | 6028 | 3 | 128 | 518
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 2 1 2 | 49196 | 91711 | 60511 | 8049 | 3 | 124 | 518
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 2 3 1 | 16452 | 238234 | 207034 | 14804 | 3 | 177 | 773
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 2 9 1 | 11786 | 482690 | 451490 | 14640 | 3 | 174 | 773
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 4 1 2 | 49508 | 94212 | 63012 | 9422 | 13 | 126 | 534
+512 blocks, splits on the first keys, 256 neighbours and one far row once | i 15 | 29764 | 16705 | 0 | 0 | - | - | -
+512 blocks, splits on the first keys, 256 neighbours and one far row once | u 15 2 | 6336 | 74685 | 57980 | 0 | 3 | 61 | 771
+512 blocks, splits on the first keys, 256 neighbours and one far row once | u 15 4 | 6104 | 76939 | 60234 | 0 | 13 | 64 | 783
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 2 1 1 | 6326 | 75196 | 58491 | 3671 | 3 | 121 | 516
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 2 1 2 | 8680 | 75724 | 59019 | 4627 | 3 | 63 | 7
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 2 3 1 | 6326 | 127132 | 110427 | 3612 | 3 | 121 | 516
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 2 9 1 | 6338 | 239038 | 222333 | 3509 | 3 | 121 | 516
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 4 1 2 | 8648 | 78987 | 62282 | 6039 | 10 | 77 | 21
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | i 15 | 47184 | 16640 | 0 | 0 | - | - | -
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | u 15 2 | 8283 | 75066 | 58426 | 0 | 2 | 123 | 771
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | u 15 4 | 8239 | 76295 | 59655 | 0 | 8 | 127 | 781
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 2 1 1 | 9605 | 75887 | 59247 | 6068 | 2 | 125 | 516
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 2 1 2 | 11040 | 76007 | 59367 | 7902 | 2 | 126 | 516
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 2 3 1 | 7367 | 125729 | 109089 | 6005 | 2 | 124 | 516
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 2 9 1 | 7391 | 229088 | 212448 | 5953 | 2 | 124 | 516
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 4 1 2 | 11088 | 77582 | 60942 | 8499 | 8 | 127 | 528
+512 blocks, splits on the first keys, two regions, a row each in turn | i 0 | 209774 | 8320 | 0 | 0 | - | - | -
+512 blocks, splits on the first keys, two regions, a row each in turn | u 0 2 | 112817 | 9082 | 762 | 0 | 1 | 0 | 1024
+512 blocks, splits on the first keys, two regions, a row each in turn | u 0 4 | 112817 | 9082 | 762 | 0 | 1 | 0 | 1024
+512 blocks, splits on the first keys, two regions, a row each in turn | v 0 2 3 2 | 78745 | 71354 | 63034 | 62278 | 1 | 124 | 514
+512 blocks, splits on the first keys, two regions, a row each in turn | v 0 2 7 2 | 147614 | 131796 | 123476 | 62644 | 3 | 128 | 518
+512 blocks, splits on the first keys, two regions, a row each in turn | v 0 4 7 2 | 147614 | 131796 | 123476 | 62644 | 3 | 128 | 518

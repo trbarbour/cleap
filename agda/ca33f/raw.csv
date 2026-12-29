@@ -1,0 +1,344 @@
+round,request,way and allowance,requests,elapsed ms,allocated MB
+1,14 + 13 + 13 planes,"those that gain, CA32R | 10660",1,707.483,855.003
+1,14 + 13 + 13 planes,"those that gain, each | 10660",1,770.719,856.871
+1,14 + 13 + 13 planes,"those that gain, every 4 | 10660",1,764.498,857.062
+1,14 + 13 + 13 planes,"those that gain, none | 10660",1,701.760,857.115
+1,40 lines in five directions,"all earlier, CA32R | 10660",1,670.883,843.423
+1,40 lines in five directions,"all earlier, each | 10660",1,536.140,654.237
+1,40 lines in five directions,"all earlier, every 4 | 10660",1,454.448,663.216
+1,40 lines in five directions,"all earlier, none | 10660",1,643.837,845.430
+1,40 lines in five directions,"those that gain, CA32R | 10660",1,572.054,755.582
+1,40 lines in five directions,"those that gain, each | 10660",1,372.213,588.941
+1,40 lines in five directions,"those that gain, every 4 | 10660",1,465.811,603.905
+1,40 lines in five directions,"those that gain, none | 10660",1,745.708,756.995
+1,40 blocks in a ring,"all earlier, CA32R | 10660",1,42.988,144.342
+1,40 blocks in a ring,"all earlier, each | 10660",1,48.750,144.438
+1,40 blocks in a ring,"all earlier, every 4 | 10660",1,43.958,144.438
+1,40 blocks in a ring,"all earlier, none | 10660",1,39.570,144.439
+1,40 blocks in a ring,"those that gain, CA32R | 10660",1,41.326,144.344
+1,40 blocks in a ring,"those that gain, each | 10660",1,42.832,144.440
+1,40 blocks in a ring,"those that gain, every 4 | 10660",1,38.873,144.440
+1,40 blocks in a ring,"those that gain, none | 10660",1,43.116,144.441
+1,6 blocks that fell behind,"all earlier, CA32R | 35",1,2.559,1.530
+1,6 blocks that fell behind,"all earlier, each | 35",1,2.587,1.542
+1,6 blocks that fell behind,"all earlier, every 4 | 35",1,1.908,1.542
+1,6 blocks that fell behind,"all earlier, none | 35",1,2.087,1.543
+1,6 blocks that fell behind,"those that gain, CA32R | 35",1,2.410,1.755
+1,6 blocks that fell behind,"those that gain, each | 35",1,2.760,1.736
+1,6 blocks that fell behind,"those that gain, every 4 | 35",1,2.223,1.767
+1,6 blocks that fell behind,"those that gain, none | 35",1,2.298,1.768
+1,20 rows and 20 columns,"all earlier, CA32R | 10660",1,45.027,73.424
+1,20 rows and 20 columns,"all earlier, each | 10660",1,51.347,73.563
+1,20 rows and 20 columns,"all earlier, every 4 | 10660",1,45.133,73.563
+1,20 rows and 20 columns,"all earlier, none | 10660",1,44.009,73.564
+1,20 rows and 20 columns,"those that gain, CA32R | 10660",1,52.256,74.176
+1,20 rows and 20 columns,"those that gain, each | 10660",1,54.721,74.316
+1,20 rows and 20 columns,"those that gain, every 4 | 10660",1,59.292,74.316
+1,20 rows and 20 columns,"those that gain, none | 10660",1,57.151,74.317
+1,10 blocks with one bit each,"all earlier, CA32R | 165",1,17.006,29.223
+1,10 blocks with one bit each,"all earlier, each | 165",1,15.439,29.284
+1,10 blocks with one bit each,"all earlier, every 4 | 165",1,16.884,29.284
+1,10 blocks with one bit each,"all earlier, none | 165",1,22.106,29.285
+1,10 blocks with one bit each,"those that gain, CA32R | 165",1,16.195,29.073
+1,10 blocks with one bit each,"those that gain, each | 165",1,16.196,29.117
+1,10 blocks with one bit each,"those that gain, every 4 | 165",1,14.007,29.117
+1,10 blocks with one bit each,"those that gain, none | 165",1,19.043,29.118
+1,start and stop,- | -,0,0.538,0.073
+1,14 + 13 + 13 planes,"all earlier, CA32R | 10660",1,463.945,843.982
+1,14 + 13 + 13 planes,"all earlier, each | 10660",1,571.097,845.850
+1,14 + 13 + 13 planes,"all earlier, every 4 | 10660",1,579.431,846.041
+1,14 + 13 + 13 planes,"all earlier, none | 10660",1,553.216,846.094
+2,40 lines in five directions,"all earlier, each | 10660",1,472.667,654.237
+2,40 lines in five directions,"all earlier, every 4 | 10660",1,466.357,663.216
+2,40 lines in five directions,"all earlier, none | 10660",1,648.172,845.430
+2,40 lines in five directions,"those that gain, CA32R | 10660",1,538.083,755.582
+2,40 lines in five directions,"those that gain, each | 10660",1,350.002,588.941
+2,40 lines in five directions,"those that gain, every 4 | 10660",1,338.225,603.905
+2,40 lines in five directions,"those that gain, none | 10660",1,591.184,756.995
+2,40 blocks in a ring,"all earlier, CA32R | 10660",1,40.202,144.342
+2,40 blocks in a ring,"all earlier, each | 10660",1,40.453,144.438
+2,40 blocks in a ring,"all earlier, every 4 | 10660",1,41.145,144.438
+2,40 blocks in a ring,"all earlier, none | 10660",1,47.902,144.439
+2,40 blocks in a ring,"those that gain, CA32R | 10660",1,41.442,144.344
+2,40 blocks in a ring,"those that gain, each | 10660",1,34.514,144.440
+2,40 blocks in a ring,"those that gain, every 4 | 10660",1,41.179,144.440
+2,40 blocks in a ring,"those that gain, none | 10660",1,41.922,144.441
+2,6 blocks that fell behind,"all earlier, CA32R | 35",1,1.793,1.530
+2,6 blocks that fell behind,"all earlier, each | 35",1,1.699,1.542
+2,6 blocks that fell behind,"all earlier, every 4 | 35",1,1.774,1.542
+2,6 blocks that fell behind,"all earlier, none | 35",1,1.938,1.543
+2,6 blocks that fell behind,"those that gain, CA32R | 35",1,1.905,1.755
+2,6 blocks that fell behind,"those that gain, each | 35",1,1.824,1.736
+2,6 blocks that fell behind,"those that gain, every 4 | 35",1,2.122,1.767
+2,6 blocks that fell behind,"those that gain, none | 35",1,1.810,1.768
+2,20 rows and 20 columns,"all earlier, CA32R | 10660",1,48.005,73.424
+2,20 rows and 20 columns,"all earlier, each | 10660",1,50.024,73.563
+2,20 rows and 20 columns,"all earlier, every 4 | 10660",1,42.819,73.563
+2,20 rows and 20 columns,"all earlier, none | 10660",1,48.942,73.564
+2,20 rows and 20 columns,"those that gain, CA32R | 10660",1,57.249,74.176
+2,20 rows and 20 columns,"those that gain, each | 10660",1,50.062,74.316
+2,20 rows and 20 columns,"those that gain, every 4 | 10660",1,56.297,74.316
+2,20 rows and 20 columns,"those that gain, none | 10660",1,55.620,74.317
+2,10 blocks with one bit each,"all earlier, CA32R | 165",1,16.459,29.223
+2,10 blocks with one bit each,"all earlier, each | 165",1,13.508,29.284
+2,10 blocks with one bit each,"all earlier, every 4 | 165",1,15.055,29.284
+2,10 blocks with one bit each,"all earlier, none | 165",1,13.573,29.285
+2,10 blocks with one bit each,"those that gain, CA32R | 165",1,14.614,29.073
+2,10 blocks with one bit each,"those that gain, each | 165",1,15.034,29.117
+2,10 blocks with one bit each,"those that gain, every 4 | 165",1,15.107,29.117
+2,10 blocks with one bit each,"those that gain, none | 165",1,16.832,29.118
+2,start and stop,- | -,0,0.564,0.073
+2,14 + 13 + 13 planes,"all earlier, CA32R | 10660",1,495.682,843.982
+2,14 + 13 + 13 planes,"all earlier, each | 10660",1,629.090,845.850
+2,14 + 13 + 13 planes,"all earlier, every 4 | 10660",1,545.658,846.041
+2,14 + 13 + 13 planes,"all earlier, none | 10660",1,551.826,846.094
+2,14 + 13 + 13 planes,"those that gain, CA32R | 10660",1,714.917,855.003
+2,14 + 13 + 13 planes,"those that gain, each | 10660",1,724.335,856.871
+2,14 + 13 + 13 planes,"those that gain, every 4 | 10660",1,765.859,857.062
+2,14 + 13 + 13 planes,"those that gain, none | 10660",1,661.083,857.115
+2,40 lines in five directions,"all earlier, CA32R | 10660",1,528.273,843.423
+3,40 lines in five directions,"those that gain, every 4 | 10660",1,429.732,603.905
+3,40 lines in five directions,"those that gain, none | 10660",1,590.437,756.995
+3,40 blocks in a ring,"all earlier, CA32R | 10660",1,34.129,144.342
+3,40 blocks in a ring,"all earlier, each | 10660",1,33.808,144.438
+3,40 blocks in a ring,"all earlier, every 4 | 10660",1,37.422,144.438
+3,40 blocks in a ring,"all earlier, none | 10660",1,65.440,144.439
+3,40 blocks in a ring,"those that gain, CA32R | 10660",1,42.122,144.344
+3,40 blocks in a ring,"those that gain, each | 10660",1,41.044,144.440
+3,40 blocks in a ring,"those that gain, every 4 | 10660",1,43.614,144.440
+3,40 blocks in a ring,"those that gain, none | 10660",1,41.416,144.441
+3,6 blocks that fell behind,"all earlier, CA32R | 35",1,1.769,1.530
+3,6 blocks that fell behind,"all earlier, each | 35",1,2.875,1.542
+3,6 blocks that fell behind,"all earlier, every 4 | 35",1,2.179,1.542
+3,6 blocks that fell behind,"all earlier, none | 35",1,2.214,1.543
+3,6 blocks that fell behind,"those that gain, CA32R | 35",1,2.252,1.755
+3,6 blocks that fell behind,"those that gain, each | 35",1,2.137,1.736
+3,6 blocks that fell behind,"those that gain, every 4 | 35",1,2.412,1.767
+3,6 blocks that fell behind,"those that gain, none | 35",1,2.497,1.768
+3,20 rows and 20 columns,"all earlier, CA32R | 10660",1,48.334,73.424
+3,20 rows and 20 columns,"all earlier, each | 10660",1,48.796,73.563
+3,20 rows and 20 columns,"all earlier, every 4 | 10660",1,50.122,73.563
+3,20 rows and 20 columns,"all earlier, none | 10660",1,38.034,73.564
+3,20 rows and 20 columns,"those that gain, CA32R | 10660",1,52.664,74.176
+3,20 rows and 20 columns,"those that gain, each | 10660",1,55.551,74.316
+3,20 rows and 20 columns,"those that gain, every 4 | 10660",1,54.421,74.316
+3,20 rows and 20 columns,"those that gain, none | 10660",1,54.321,74.317
+3,10 blocks with one bit each,"all earlier, CA32R | 165",1,16.533,29.223
+3,10 blocks with one bit each,"all earlier, each | 165",1,16.897,29.284
+3,10 blocks with one bit each,"all earlier, every 4 | 165",1,16.324,29.284
+3,10 blocks with one bit each,"all earlier, none | 165",1,13.779,29.285
+3,10 blocks with one bit each,"those that gain, CA32R | 165",1,15.826,29.073
+3,10 blocks with one bit each,"those that gain, each | 165",1,20.996,29.117
+3,10 blocks with one bit each,"those that gain, every 4 | 165",1,15.447,29.117
+3,10 blocks with one bit each,"those that gain, none | 165",1,16.241,29.118
+3,start and stop,- | -,0,0.693,0.073
+3,14 + 13 + 13 planes,"all earlier, CA32R | 10660",1,546.114,843.982
+3,14 + 13 + 13 planes,"all earlier, each | 10660",1,504.963,845.850
+3,14 + 13 + 13 planes,"all earlier, every 4 | 10660",1,513.348,846.041
+3,14 + 13 + 13 planes,"all earlier, none | 10660",1,519.645,846.094
+3,14 + 13 + 13 planes,"those that gain, CA32R | 10660",1,707.304,855.003
+3,14 + 13 + 13 planes,"those that gain, each | 10660",1,899.962,856.871
+3,14 + 13 + 13 planes,"those that gain, every 4 | 10660",1,763.108,857.062
+3,14 + 13 + 13 planes,"those that gain, none | 10660",1,695.100,857.115
+3,40 lines in five directions,"all earlier, CA32R | 10660",1,638.956,843.423
+3,40 lines in five directions,"all earlier, each | 10660",1,475.240,654.237
+3,40 lines in five directions,"all earlier, every 4 | 10660",1,477.949,663.216
+3,40 lines in five directions,"all earlier, none | 10660",1,710.633,845.430
+3,40 lines in five directions,"those that gain, CA32R | 10660",1,539.036,755.582
+3,40 lines in five directions,"those that gain, each | 10660",1,382.001,588.941
+4,40 blocks in a ring,"all earlier, none | 10660",1,42.134,144.439
+4,40 blocks in a ring,"those that gain, CA32R | 10660",1,41.332,144.344
+4,40 blocks in a ring,"those that gain, each | 10660",1,41.328,144.440
+4,40 blocks in a ring,"those that gain, every 4 | 10660",1,40.739,144.440
+4,40 blocks in a ring,"those that gain, none | 10660",1,44.033,144.441
+4,6 blocks that fell behind,"all earlier, CA32R | 35",1,2.081,1.530
+4,6 blocks that fell behind,"all earlier, each | 35",1,1.959,1.542
+4,6 blocks that fell behind,"all earlier, every 4 | 35",1,1.816,1.542
+4,6 blocks that fell behind,"all earlier, none | 35",1,2.056,1.543
+4,6 blocks that fell behind,"those that gain, CA32R | 35",1,2.086,1.755
+4,6 blocks that fell behind,"those that gain, each | 35",1,2.126,1.736
+4,6 blocks that fell behind,"those that gain, every 4 | 35",1,2.042,1.767
+4,6 blocks that fell behind,"those that gain, none | 35",1,2.084,1.768
+4,20 rows and 20 columns,"all earlier, CA32R | 10660",1,44.979,73.424
+4,20 rows and 20 columns,"all earlier, each | 10660",1,45.024,73.563
+4,20 rows and 20 columns,"all earlier, every 4 | 10660",1,44.904,73.563
+4,20 rows and 20 columns,"all earlier, none | 10660",1,48.833,73.564
+4,20 rows and 20 columns,"those that gain, CA32R | 10660",1,50.734,74.176
+4,20 rows and 20 columns,"those that gain, each | 10660",1,55.687,74.316
+4,20 rows and 20 columns,"those that gain, every 4 | 10660",1,55.494,74.316
+4,20 rows and 20 columns,"those that gain, none | 10660",1,51.927,74.317
+4,10 blocks with one bit each,"all earlier, CA32R | 165",1,15.192,29.223
+4,10 blocks with one bit each,"all earlier, each | 165",1,15.490,29.284
+4,10 blocks with one bit each,"all earlier, every 4 | 165",1,15.400,29.284
+4,10 blocks with one bit each,"all earlier, none | 165",1,20.652,29.285
+4,10 blocks with one bit each,"those that gain, CA32R | 165",1,16.072,29.073
+4,10 blocks with one bit each,"those that gain, each | 165",1,15.497,29.117
+4,10 blocks with one bit each,"those that gain, every 4 | 165",1,15.182,29.117
+4,10 blocks with one bit each,"those that gain, none | 165",1,15.507,29.118
+4,start and stop,- | -,0,0.629,0.073
+4,14 + 13 + 13 planes,"all earlier, CA32R | 10660",1,548.412,843.982
+4,14 + 13 + 13 planes,"all earlier, each | 10660",1,584.325,845.850
+4,14 + 13 + 13 planes,"all earlier, every 4 | 10660",1,583.203,846.041
+4,14 + 13 + 13 planes,"all earlier, none | 10660",1,526.992,846.094
+4,14 + 13 + 13 planes,"those that gain, CA32R | 10660",1,661.341,855.003
+4,14 + 13 + 13 planes,"those that gain, each | 10660",1,720.776,856.871
+4,14 + 13 + 13 planes,"those that gain, every 4 | 10660",1,703.793,857.062
+4,14 + 13 + 13 planes,"those that gain, none | 10660",1,561.738,857.115
+4,40 lines in five directions,"all earlier, CA32R | 10660",1,507.827,843.423
+4,40 lines in five directions,"all earlier, each | 10660",1,374.393,654.237
+4,40 lines in five directions,"all earlier, every 4 | 10660",1,381.813,663.216
+4,40 lines in five directions,"all earlier, none | 10660",1,686.764,845.430
+4,40 lines in five directions,"those that gain, CA32R | 10660",1,594.602,755.582
+4,40 lines in five directions,"those that gain, each | 10660",1,368.061,588.941
+4,40 lines in five directions,"those that gain, every 4 | 10660",1,370.361,603.905
+4,40 lines in five directions,"those that gain, none | 10660",1,621.443,756.995
+4,40 blocks in a ring,"all earlier, CA32R | 10660",1,41.726,144.342
+4,40 blocks in a ring,"all earlier, each | 10660",1,43.155,144.438
+4,40 blocks in a ring,"all earlier, every 4 | 10660",1,41.052,144.438
+5,6 blocks that fell behind,"all earlier, CA32R | 35",1,1.891,1.530
+5,6 blocks that fell behind,"all earlier, each | 35",1,2.104,1.542
+5,6 blocks that fell behind,"all earlier, every 4 | 35",1,1.763,1.542
+5,6 blocks that fell behind,"all earlier, none | 35",1,2.030,1.543
+5,6 blocks that fell behind,"those that gain, CA32R | 35",1,2.202,1.755
+5,6 blocks that fell behind,"those that gain, each | 35",1,2.187,1.736
+5,6 blocks that fell behind,"those that gain, every 4 | 35",1,2.205,1.767
+5,6 blocks that fell behind,"those that gain, none | 35",1,2.149,1.768
+5,20 rows and 20 columns,"all earlier, CA32R | 10660",1,43.337,73.424
+5,20 rows and 20 columns,"all earlier, each | 10660",1,45.945,73.563
+5,20 rows and 20 columns,"all earlier, every 4 | 10660",1,49.219,73.563
+5,20 rows and 20 columns,"all earlier, none | 10660",1,42.704,73.564
+5,20 rows and 20 columns,"those that gain, CA32R | 10660",1,51.055,74.176
+5,20 rows and 20 columns,"those that gain, each | 10660",1,49.282,74.316
+5,20 rows and 20 columns,"those that gain, every 4 | 10660",1,55.847,74.316
+5,20 rows and 20 columns,"those that gain, none | 10660",1,54.982,74.317
+5,10 blocks with one bit each,"all earlier, CA32R | 165",1,16.028,29.223
+5,10 blocks with one bit each,"all earlier, each | 165",1,15.086,29.284
+5,10 blocks with one bit each,"all earlier, every 4 | 165",1,16.341,29.284
+5,10 blocks with one bit each,"all earlier, none | 165",1,16.344,29.285
+5,10 blocks with one bit each,"those that gain, CA32R | 165",1,15.203,29.073
+5,10 blocks with one bit each,"those that gain, each | 165",1,14.709,29.117
+5,10 blocks with one bit each,"those that gain, every 4 | 165",1,15.275,29.117
+5,10 blocks with one bit each,"those that gain, none | 165",1,14.581,29.118
+5,start and stop,- | -,0,0.612,0.073
+5,14 + 13 + 13 planes,"all earlier, CA32R | 10660",1,546.959,843.982
+5,14 + 13 + 13 planes,"all earlier, each | 10660",1,531.989,845.850
+5,14 + 13 + 13 planes,"all earlier, every 4 | 10660",1,546.374,846.041
+5,14 + 13 + 13 planes,"all earlier, none | 10660",1,511.141,846.094
+5,14 + 13 + 13 planes,"those that gain, CA32R | 10660",1,693.854,855.003
+5,14 + 13 + 13 planes,"those that gain, each | 10660",1,789.838,856.871
+5,14 + 13 + 13 planes,"those that gain, every 4 | 10660",1,771.582,857.062
+5,14 + 13 + 13 planes,"those that gain, none | 10660",1,740.490,857.115
+5,40 lines in five directions,"all earlier, CA32R | 10660",1,639.564,843.423
+5,40 lines in five directions,"all earlier, each | 10660",1,430.633,654.237
+5,40 lines in five directions,"all earlier, every 4 | 10660",1,500.485,663.216
+5,40 lines in five directions,"all earlier, none | 10660",1,688.534,845.430
+5,40 lines in five directions,"those that gain, CA32R | 10660",1,585.935,755.582
+5,40 lines in five directions,"those that gain, each | 10660",1,411.806,588.941
+5,40 lines in five directions,"those that gain, every 4 | 10660",1,406.112,603.905
+5,40 lines in five directions,"those that gain, none | 10660",1,588.641,756.995
+5,40 blocks in a ring,"all earlier, CA32R | 10660",1,43.244,144.342
+5,40 blocks in a ring,"all earlier, each | 10660",1,37.362,144.438
+5,40 blocks in a ring,"all earlier, every 4 | 10660",1,41.335,144.438
+5,40 blocks in a ring,"all earlier, none | 10660",1,42.684,144.439
+5,40 blocks in a ring,"those that gain, CA32R | 10660",1,36.243,144.344
+5,40 blocks in a ring,"those that gain, each | 10660",1,42.852,144.440
+5,40 blocks in a ring,"those that gain, every 4 | 10660",1,42.613,144.440
+5,40 blocks in a ring,"those that gain, none | 10660",1,42.066,144.441
+6,6 blocks that fell behind,"those that gain, each | 35",1,2.035,1.736
+6,6 blocks that fell behind,"those that gain, every 4 | 35",1,2.345,1.767
+6,6 blocks that fell behind,"those that gain, none | 35",1,1.982,1.768
+6,20 rows and 20 columns,"all earlier, CA32R | 10660",1,49.441,73.424
+6,20 rows and 20 columns,"all earlier, each | 10660",1,49.322,73.563
+6,20 rows and 20 columns,"all earlier, every 4 | 10660",1,41.195,73.563
+6,20 rows and 20 columns,"all earlier, none | 10660",1,49.130,73.564
+6,20 rows and 20 columns,"those that gain, CA32R | 10660",1,49.631,74.176
+6,20 rows and 20 columns,"those that gain, each | 10660",1,47.789,74.316
+6,20 rows and 20 columns,"those that gain, every 4 | 10660",1,56.211,74.316
+6,20 rows and 20 columns,"those that gain, none | 10660",1,55.105,74.317
+6,10 blocks with one bit each,"all earlier, CA32R | 165",1,15.934,29.223
+6,10 blocks with one bit each,"all earlier, each | 165",1,15.706,29.284
+6,10 blocks with one bit each,"all earlier, every 4 | 165",1,15.689,29.284
+6,10 blocks with one bit each,"all earlier, none | 165",1,15.410,29.285
+6,10 blocks with one bit each,"those that gain, CA32R | 165",1,15.354,29.073
+6,10 blocks with one bit each,"those that gain, each | 165",1,15.134,29.117
+6,10 blocks with one bit each,"those that gain, every 4 | 165",1,15.317,29.117
+6,10 blocks with one bit each,"those that gain, none | 165",1,16.085,29.118
+6,start and stop,- | -,0,0.642,0.073
+6,14 + 13 + 13 planes,"all earlier, CA32R | 10660",1,543.035,843.982
+6,14 + 13 + 13 planes,"all earlier, each | 10660",1,467.180,845.850
+6,14 + 13 + 13 planes,"all earlier, every 4 | 10660",1,569.200,846.041
+6,14 + 13 + 13 planes,"all earlier, none | 10660",1,581.481,846.094
+6,14 + 13 + 13 planes,"those that gain, CA32R | 10660",1,761.916,855.003
+6,14 + 13 + 13 planes,"those that gain, each | 10660",1,743.492,856.871
+6,14 + 13 + 13 planes,"those that gain, every 4 | 10660",1,714.687,857.062
+6,14 + 13 + 13 planes,"those that gain, none | 10660",1,717.711,857.115
+6,40 lines in five directions,"all earlier, CA32R | 10660",1,629.056,843.423
+6,40 lines in five directions,"all earlier, each | 10660",1,392.198,654.237
+6,40 lines in five directions,"all earlier, every 4 | 10660",1,555.340,663.216
+6,40 lines in five directions,"all earlier, none | 10660",1,628.952,845.430
+6,40 lines in five directions,"those that gain, CA32R | 10660",1,589.483,755.582
+6,40 lines in five directions,"those that gain, each | 10660",1,421.480,588.941
+6,40 lines in five directions,"those that gain, every 4 | 10660",1,420.747,603.905
+6,40 lines in five directions,"those that gain, none | 10660",1,554.033,756.995
+6,40 blocks in a ring,"all earlier, CA32R | 10660",1,37.948,144.342
+6,40 blocks in a ring,"all earlier, each | 10660",1,36.915,144.438
+6,40 blocks in a ring,"all earlier, every 4 | 10660",1,41.039,144.438
+6,40 blocks in a ring,"all earlier, none | 10660",1,35.258,144.439
+6,40 blocks in a ring,"those that gain, CA32R | 10660",1,42.846,144.344
+6,40 blocks in a ring,"those that gain, each | 10660",1,38.287,144.440
+6,40 blocks in a ring,"those that gain, every 4 | 10660",1,42.122,144.440
+6,40 blocks in a ring,"those that gain, none | 10660",1,40.084,144.441
+6,6 blocks that fell behind,"all earlier, CA32R | 35",1,2.145,1.530
+6,6 blocks that fell behind,"all earlier, each | 35",1,2.028,1.542
+6,6 blocks that fell behind,"all earlier, every 4 | 35",1,1.956,1.542
+6,6 blocks that fell behind,"all earlier, none | 35",1,1.807,1.543
+6,6 blocks that fell behind,"those that gain, CA32R | 35",1,2.020,1.755
+7,20 rows and 20 columns,"all earlier, every 4 | 10660",1,52.629,73.563
+7,20 rows and 20 columns,"all earlier, none | 10660",1,47.905,73.564
+7,20 rows and 20 columns,"those that gain, CA32R | 10660",1,52.753,74.176
+7,20 rows and 20 columns,"those that gain, each | 10660",1,57.595,74.316
+7,20 rows and 20 columns,"those that gain, every 4 | 10660",1,44.785,74.316
+7,20 rows and 20 columns,"those that gain, none | 10660",1,50.228,74.317
+7,10 blocks with one bit each,"all earlier, CA32R | 165",1,15.447,29.223
+7,10 blocks with one bit each,"all earlier, each | 165",1,15.433,29.284
+7,10 blocks with one bit each,"all earlier, every 4 | 165",1,16.069,29.284
+7,10 blocks with one bit each,"all earlier, none | 165",1,16.360,29.285
+7,10 blocks with one bit each,"those that gain, CA32R | 165",1,15.056,29.073
+7,10 blocks with one bit each,"those that gain, each | 165",1,15.919,29.117
+7,10 blocks with one bit each,"those that gain, every 4 | 165",1,15.413,29.117
+7,10 blocks with one bit each,"those that gain, none | 165",1,15.987,29.118
+7,start and stop,- | -,0,0.650,0.073
+7,14 + 13 + 13 planes,"all earlier, CA32R | 10660",1,574.471,843.982
+7,14 + 13 + 13 planes,"all earlier, each | 10660",1,580.362,845.850
+7,14 + 13 + 13 planes,"all earlier, every 4 | 10660",1,552.431,846.041
+7,14 + 13 + 13 planes,"all earlier, none | 10660",1,556.507,846.094
+7,14 + 13 + 13 planes,"those that gain, CA32R | 10660",1,671.710,855.003
+7,14 + 13 + 13 planes,"those that gain, each | 10660",1,764.268,856.871
+7,14 + 13 + 13 planes,"those that gain, every 4 | 10660",1,695.674,857.062
+7,14 + 13 + 13 planes,"those that gain, none | 10660",1,711.791,857.115
+7,40 lines in five directions,"all earlier, CA32R | 10660",1,590.534,843.423
+7,40 lines in five directions,"all earlier, each | 10660",1,414.045,654.237
+7,40 lines in five directions,"all earlier, every 4 | 10660",1,497.692,663.216
+7,40 lines in five directions,"all earlier, none | 10660",1,572.865,845.430
+7,40 lines in five directions,"those that gain, CA32R | 10660",1,582.561,755.582
+7,40 lines in five directions,"those that gain, each | 10660",1,415.226,588.941
+7,40 lines in five directions,"those that gain, every 4 | 10660",1,389.780,603.905
+7,40 lines in five directions,"those that gain, none | 10660",1,591.177,756.995
+7,40 blocks in a ring,"all earlier, CA32R | 10660",1,40.701,144.342
+7,40 blocks in a ring,"all earlier, each | 10660",1,42.373,144.438
+7,40 blocks in a ring,"all earlier, every 4 | 10660",1,40.367,144.438
+7,40 blocks in a ring,"all earlier, none | 10660",1,35.883,144.439
+7,40 blocks in a ring,"those that gain, CA32R | 10660",1,45.944,144.344
+7,40 blocks in a ring,"those that gain, each | 10660",1,33.926,144.440
+7,40 blocks in a ring,"those that gain, every 4 | 10660",1,42.588,144.440
+7,40 blocks in a ring,"those that gain, none | 10660",1,38.977,144.441
+7,6 blocks that fell behind,"all earlier, CA32R | 35",1,1.754,1.530
+7,6 blocks that fell behind,"all earlier, each | 35",1,2.075,1.542
+7,6 blocks that fell behind,"all earlier, every 4 | 35",1,1.980,1.542
+7,6 blocks that fell behind,"all earlier, none | 35",1,2.055,1.543
+7,6 blocks that fell behind,"those that gain, CA32R | 35",1,2.307,1.755
+7,6 blocks that fell behind,"those that gain, each | 35",1,2.170,1.736
+7,6 blocks that fell behind,"those that gain, every 4 | 35",1,1.886,1.767
+7,6 blocks that fell behind,"those that gain, none | 35",1,2.301,1.768
+7,20 rows and 20 columns,"all earlier, CA32R | 10660",1,48.541,73.424
+7,20 rows and 20 columns,"all earlier, each | 10660",1,48.270,73.563

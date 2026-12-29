@@ -1,0 +1,99 @@
+compared: 12000 requests with keys and numbers of rows, each with four rules drawn from sizes 1, 2, 3, 9, levels 0, 1, 2, 9, 0 to 3 earlier chunks and 0 to 3 uses:
+text, places, and what a new process reads from each place
+requests: 12000
+  without a place: 5757
+  with a repeat: 8856
+  with a miss in front of a row: 4070
+numbers: 70497
+  without a row: 42830
+refused: 6 malformed requests
+what one request enters: labels looked through for the halves of the blocks (going), numbers compared with the size of a half (compared), numbers counted to see if a half is used (used), digits read
+request | numbers, different ones, misses | symbols of the text | way | going | compared | used | digits read
+32 blocks, splits on the last keys, 256 close | 256, 107, 41 | 173666 | write, only the first list kept | 14786 | 4061 | 0 | 13180
+32 blocks, splits on the last keys, 256 close | 256, 107, 41 | 173666 | write, CA32H, 2 levels | 12138 | 5726 | 0 | 13180
+32 blocks, splits on the last keys, 256 close | 256, 107, 41 | 173666 | write, new rule, levels 2, earlier chunks 1, uses 1 | 12411 | 5768 | 695 | 13182
+32 blocks, splits on the last keys, 256 close | 256, 107, 41 | 173666 | write, new rule, levels 2, earlier chunks 3, uses 1 | 12126 | 8277 | 680 | 13182
+32 blocks, splits on the last keys, 256 close | 256, 107, 41 | 173666 | write, new rule, levels 2, earlier chunks 3, uses 2 | 12369 | 8860 | 997 | 13182
+32 blocks, splits on the last keys, 256 close | 256, 107, 41 | 197053 | read all | 0 | 0 | 0 | 99226
+32 blocks, splits on the last keys, 256 close | 256, 107, 41 | 5199941 | from single texts | 0 | 0 | 0 | 2618003
+32 blocks, splits on the last keys, 256 close | 256, 107, 41 | 25682 | by number again | 12138 | 5726 | 0 | 13181
+32 blocks, splits on the last keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, only the first list kept | 6442 | 5406 | 0 | 13117
+32 blocks, splits on the last keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, CA32H, 2 levels | 5875 | 6242 | 0 | 13117
+32 blocks, splits on the last keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, new rule, levels 2, earlier chunks 1, uses 1 | 5748 | 7091 | 532 | 13119
+32 blocks, splits on the last keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, new rule, levels 2, earlier chunks 3, uses 1 | 5810 | 8194 | 385 | 13119
+32 blocks, splits on the last keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, new rule, levels 2, earlier chunks 3, uses 2 | 6178 | 8712 | 578 | 13119
+32 blocks, splits on the last keys, 256 scattered | 256, 205, 48 | 168773 | write, only the first list kept | 30016 | 2241 | 0 | 13148
+32 blocks, splits on the last keys, 256 scattered | 256, 205, 48 | 168773 | write, CA32H, 2 levels | 28597 | 3712 | 0 | 13148
+32 blocks, splits on the last keys, 256 scattered | 256, 205, 48 | 168773 | write, new rule, levels 2, earlier chunks 1, uses 1 | 28663 | 3719 | 468 | 13150
+32 blocks, splits on the last keys, 256 scattered | 256, 205, 48 | 168773 | write, new rule, levels 2, earlier chunks 3, uses 1 | 28696 | 3849 | 457 | 13150
+32 blocks, splits on the last keys, 256 scattered | 256, 205, 48 | 168773 | write, new rule, levels 2, earlier chunks 3, uses 2 | 28581 | 5092 | 714 | 13150
+32 blocks, splits on the last keys, 256 scattered | 256, 205, 48 | 192160 | read all | 0 | 0 | 0 | 96762
+32 blocks, splits on the last keys, 256 scattered | 256, 205, 48 | 5031402 | from single texts | 0 | 0 | 0 | 2533149
+32 blocks, splits on the last keys, 256 scattered | 256, 205, 48 | 25650 | by number again | 28597 | 3712 | 0 | 13149
+32 blocks, splits on the last keys, 128 single ones from two places in turn | 128, 64, 24 | 96077 | write, only the first list kept | 34660 | 1557 | 0 | 12731
+32 blocks, splits on the last keys, 128 single ones from two places in turn | 128, 64, 24 | 96077 | write, CA32H, 2 levels | 27367 | 1728 | 0 | 12731
+32 blocks, splits on the last keys, 128 single ones from two places in turn | 128, 64, 24 | 96077 | write, new rule, levels 2, earlier chunks 3, uses 2 | 12571 | 8350 | 6626 | 12733
+32 blocks, splits on the last keys, 128 single ones from two places in turn | 128, 64, 24 | 96077 | write, new rule, levels 2, earlier chunks 7, uses 2 | 18505 | 14750 | 6930 | 12733
+32 blocks, splits on the first keys, 256 close | 256, 107, 41 | 173666 | write, only the first list kept | 3041 | 4061 | 0 | 13180
+32 blocks, splits on the first keys, 256 close | 256, 107, 41 | 173666 | write, CA32H, 2 levels | 2401 | 5726 | 0 | 13180
+32 blocks, splits on the first keys, 256 close | 256, 107, 41 | 173666 | write, new rule, levels 2, earlier chunks 1, uses 1 | 2424 | 5768 | 695 | 13182
+32 blocks, splits on the first keys, 256 close | 256, 107, 41 | 173666 | write, new rule, levels 2, earlier chunks 3, uses 1 | 2410 | 8277 | 680 | 13182
+32 blocks, splits on the first keys, 256 close | 256, 107, 41 | 173666 | write, new rule, levels 2, earlier chunks 3, uses 2 | 2429 | 8860 | 997 | 13182
+32 blocks, splits on the first keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, only the first list kept | 1973 | 5406 | 0 | 13117
+32 blocks, splits on the first keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, CA32H, 2 levels | 1698 | 6242 | 0 | 13117
+32 blocks, splits on the first keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, new rule, levels 2, earlier chunks 1, uses 1 | 1741 | 7091 | 532 | 13119
+32 blocks, splits on the first keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, new rule, levels 2, earlier chunks 3, uses 1 | 1672 | 8194 | 385 | 13119
+32 blocks, splits on the first keys, 256 in a window that moves | 256, 177, 0 | 202325 | write, new rule, levels 2, earlier chunks 3, uses 2 | 1785 | 8712 | 578 | 13119
+32 blocks, splits on the first keys, 256 scattered | 256, 205, 48 | 168773 | write, only the first list kept | 7420 | 2241 | 0 | 13148
+32 blocks, splits on the first keys, 256 scattered | 256, 205, 48 | 168773 | write, CA32H, 2 levels | 5475 | 3712 | 0 | 13148
+32 blocks, splits on the first keys, 256 scattered | 256, 205, 48 | 168773 | write, new rule, levels 2, earlier chunks 1, uses 1 | 5501 | 3719 | 468 | 13150
+32 blocks, splits on the first keys, 256 scattered | 256, 205, 48 | 168773 | write, new rule, levels 2, earlier chunks 3, uses 1 | 5498 | 3849 | 457 | 13150
+32 blocks, splits on the first keys, 256 scattered | 256, 205, 48 | 168773 | write, new rule, levels 2, earlier chunks 3, uses 2 | 5468 | 5092 | 714 | 13150
+32 blocks, splits on the first keys, 128 single ones from two places in turn | 128, 64, 24 | 96077 | write, only the first list kept | 14148 | 1557 | 0 | 12731
+32 blocks, splits on the first keys, 128 single ones from two places in turn | 128, 64, 24 | 96077 | write, CA32H, 2 levels | 6855 | 1728 | 0 | 12731
+32 blocks, splits on the first keys, 128 single ones from two places in turn | 128, 64, 24 | 96077 | write, new rule, levels 2, earlier chunks 3, uses 2 | 4677 | 8350 | 6626 | 12733
+32 blocks, splits on the first keys, 128 single ones from two places in turn | 128, 64, 24 | 96077 | write, new rule, levels 2, earlier chunks 7, uses 2 | 6139 | 14750 | 6930 | 12733
+128 blocks, splits on the last keys, 256 close | 256, 102, 40 | 304974 | write, only the first list kept | 21340 | 6224 | 0 | 49096
+128 blocks, splits on the last keys, 256 close | 256, 102, 40 | 304974 | write, CA32H, 2 levels | 13064 | 7738 | 0 | 49096
+128 blocks, splits on the last keys, 256 close | 256, 102, 40 | 304974 | write, new rule, levels 2, earlier chunks 1, uses 1 | 13358 | 7972 | 729 | 49098
+128 blocks, splits on the last keys, 256 close | 256, 102, 40 | 304974 | write, new rule, levels 2, earlier chunks 3, uses 1 | 13029 | 11758 | 743 | 49098
+128 blocks, splits on the last keys, 256 close | 256, 102, 40 | 304974 | write, new rule, levels 2, earlier chunks 3, uses 2 | 14422 | 12724 | 1084 | 49098
+128 blocks, splits on the last keys, 256 close | 256, 102, 40 | 398922 | read all | 0 | 0 | 0 | 200860
+128 blocks, splits on the last keys, 256 close | 256, 102, 40 | 20595803 | from single texts | 0 | 0 | 0 | 10368422
+128 blocks, splits on the last keys, 256 close | 256, 102, 40 | 96774 | by number again | 13064 | 7738 | 0 | 49097
+128 blocks, splits on the last keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, only the first list kept | 17440 | 5988 | 0 | 48945
+128 blocks, splits on the last keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, CA32H, 2 levels | 14585 | 7439 | 0 | 48945
+128 blocks, splits on the last keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, new rule, levels 2, earlier chunks 1, uses 1 | 13957 | 8645 | 621 | 48947
+128 blocks, splits on the last keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, new rule, levels 2, earlier chunks 3, uses 1 | 13802 | 10228 | 493 | 48947
+128 blocks, splits on the last keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, new rule, levels 2, earlier chunks 3, uses 2 | 15734 | 10522 | 696 | 48947
+128 blocks, splits on the last keys, 256 scattered | 256, 241, 40 | 304974 | write, only the first list kept | 122658 | 2744 | 0 | 48978
+128 blocks, splits on the last keys, 256 scattered | 256, 241, 40 | 304974 | write, CA32H, 2 levels | 116853 | 4121 | 0 | 48978
+128 blocks, splits on the last keys, 256 scattered | 256, 241, 40 | 304974 | write, new rule, levels 2, earlier chunks 1, uses 1 | 116853 | 4130 | 483 | 48980
+128 blocks, splits on the last keys, 256 scattered | 256, 241, 40 | 304974 | write, new rule, levels 2, earlier chunks 3, uses 1 | 117240 | 4185 | 448 | 48980
+128 blocks, splits on the last keys, 256 scattered | 256, 241, 40 | 304974 | write, new rule, levels 2, earlier chunks 3, uses 2 | 117531 | 5355 | 698 | 48980
+128 blocks, splits on the last keys, 256 scattered | 256, 241, 40 | 398922 | read all | 0 | 0 | 0 | 200860
+128 blocks, splits on the last keys, 256 scattered | 256, 241, 40 | 20595803 | from single texts | 0 | 0 | 0 | 10368422
+128 blocks, splits on the last keys, 256 scattered | 256, 241, 40 | 96656 | by number again | 116853 | 4121 | 0 | 48979
+128 blocks, splits on the last keys, 128 single ones from two places in turn | 128, 64, 24 | 195550 | write, only the first list kept | 131716 | 1765 | 0 | 48519
+128 blocks, splits on the last keys, 128 single ones from two places in turn | 128, 64, 24 | 195550 | write, CA32H, 2 levels | 103207 | 1936 | 0 | 48519
+128 blocks, splits on the last keys, 128 single ones from two places in turn | 128, 64, 24 | 195550 | write, new rule, levels 2, earlier chunks 3, uses 2 | 45227 | 10174 | 8242 | 48521
+128 blocks, splits on the last keys, 128 single ones from two places in turn | 128, 64, 24 | 195550 | write, new rule, levels 2, earlier chunks 7, uses 2 | 72749 | 18142 | 8546 | 48521
+128 blocks, splits on the first keys, 256 close | 256, 102, 40 | 304974 | write, only the first list kept | 3266 | 6224 | 0 | 49096
+128 blocks, splits on the first keys, 256 close | 256, 102, 40 | 304974 | write, CA32H, 2 levels | 2693 | 7738 | 0 | 49096
+128 blocks, splits on the first keys, 256 close | 256, 102, 40 | 304974 | write, new rule, levels 2, earlier chunks 1, uses 1 | 2714 | 7972 | 729 | 49098
+128 blocks, splits on the first keys, 256 close | 256, 102, 40 | 304974 | write, new rule, levels 2, earlier chunks 3, uses 1 | 2675 | 11758 | 743 | 49098
+128 blocks, splits on the first keys, 256 close | 256, 102, 40 | 304974 | write, new rule, levels 2, earlier chunks 3, uses 2 | 2801 | 12724 | 1084 | 49098
+128 blocks, splits on the first keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, only the first list kept | 5051 | 5988 | 0 | 48945
+128 blocks, splits on the first keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, CA32H, 2 levels | 3937 | 7439 | 0 | 48945
+128 blocks, splits on the first keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, new rule, levels 2, earlier chunks 1, uses 1 | 4061 | 8645 | 621 | 48947
+128 blocks, splits on the first keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, new rule, levels 2, earlier chunks 3, uses 1 | 3800 | 10228 | 493 | 48947
+128 blocks, splits on the first keys, 256 in a window that moves | 256, 169, 0 | 344054 | write, new rule, levels 2, earlier chunks 3, uses 2 | 4257 | 10522 | 696 | 48947
+128 blocks, splits on the first keys, 256 scattered | 256, 241, 40 | 304974 | write, only the first list kept | 24270 | 2744 | 0 | 48978
+128 blocks, splits on the first keys, 256 scattered | 256, 241, 40 | 304974 | write, CA32H, 2 levels | 16481 | 4121 | 0 | 48978
+128 blocks, splits on the first keys, 256 scattered | 256, 241, 40 | 304974 | write, new rule, levels 2, earlier chunks 1, uses 1 | 16513 | 4130 | 483 | 48980
+128 blocks, splits on the first keys, 256 scattered | 256, 241, 40 | 304974 | write, new rule, levels 2, earlier chunks 3, uses 1 | 16548 | 4185 | 448 | 48980
+128 blocks, splits on the first keys, 256 scattered | 256, 241, 40 | 304974 | write, new rule, levels 2, earlier chunks 3, uses 2 | 16753 | 5355 | 698 | 48980
+128 blocks, splits on the first keys, 128 single ones from two places in turn | 128, 64, 24 | 195550 | write, only the first list kept | 51300 | 1765 | 0 | 48519
+128 blocks, splits on the first keys, 128 single ones from two places in turn | 128, 64, 24 | 195550 | write, CA32H, 2 levels | 22791 | 1936 | 0 | 48519
+128 blocks, splits on the first keys, 128 single ones from two places in turn | 128, 64, 24 | 195550 | write, new rule, levels 2, earlier chunks 3, uses 2 | 15685 | 10174 | 8242 | 48521
+128 blocks, splits on the first keys, 128 single ones from two places in turn | 128, 64, 24 | 195550 | write, new rule, levels 2, earlier chunks 7, uses 2 | 21839 | 18142 | 8546 | 48521

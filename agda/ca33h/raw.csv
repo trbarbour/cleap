@@ -1,0 +1,652 @@
+round,request,engine,first reply ms,elapsed ms,allocated MB
+1,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,66.691,169.110,266.334
+1,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,86.094,190.419,266.443
+1,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,83.769,205.286,272.956
+1,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,72.599,170.366,267.065
+1,"512 blocks, splits on the last keys, two regions, a chunk each in turn",i 15,76.028,393.174,502.859
+1,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 2,65.667,143.935,242.984
+1,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 4,64.807,155.240,243.297
+1,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 1,66.736,158.754,260.014
+1,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 2,73.753,159.400,260.284
+1,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 3 1,58.096,136.245,261.490
+1,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 9 1,56.624,138.537,294.022
+1,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 4 1 2,58.161,139.870,260.835
+1,"512 blocks, splits on the last keys, three regions, a chunk each in turn",i 15,59.674,307.991,477.164
+1,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 2,62.370,150.370,247.131
+1,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 4,61.282,138.107,238.525
+1,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 1,62.683,158.891,286.953
+1,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 2,66.207,185.183,304.764
+1,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 3 1,51.113,130.263,265.193
+1,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 9 1,62.636,155.476,287.358
+1,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 4 1 2,98.576,257.437,305.243
+1,"512 blocks, splits on the last keys, 256 neighbours and one far row once",i 15,69.762,240.088,310.376
+1,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 2,86.407,126.799,168.752
+1,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 4,65.395,109.552,168.461
+1,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 1,61.996,99.993,168.880
+1,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 2,62.621,107.487,173.066
+1,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 3 1,66.384,110.751,175.735
+1,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 9 1,66.913,114.431,190.820
+1,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 4 1 2,65.030,110.382,173.283
+1,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",i 15,68.183,260.328,335.376
+1,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 2,62.275,101.243,175.303
+1,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 4,69.316,117.226,175.407
+1,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,66.825,116.421,176.778
+1,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,62.848,104.797,179.260
+1,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,64.055,105.092,179.857
+1,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,66.490,115.751,193.781
+1,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,62.540,102.051,179.518
+1,"512 blocks, splits on the last keys, two regions, a row each in turn",i 0,69.295,911.646,1311.044
+1,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 2,59.212,212.897,436.830
+1,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 4,61.938,194.197,436.830
+1,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 3 2,62.859,159.836,265.447
+1,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 7 2,68.013,248.048,385.279
+1,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 4 7 2,61.150,233.387,385.279
+1,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",i 15,62.559,304.013,472.985
+1,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 2,43.907,78.586,271.433
+1,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 4,44.356,79.032,273.213
+1,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,40.097,71.880,273.362
+1,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,40.851,73.252,273.575
+1,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,43.609,80.564,273.875
+1,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,40.822,72.298,272.793
+1,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,47.725,87.750,274.347
+1,"512 blocks, splits on the first keys, two regions, a chunk each in turn",i 15,39.230,229.710,472.619
+1,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 2,36.142,64.707,275.692
+1,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 4,44.051,78.970,276.238
+1,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 1,43.368,78.414,276.865
+1,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 2,39.609,71.266,277.062
+1,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 3 1,38.261,70.291,290.813
+1,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 9 1,43.997,88.682,326.857
+1,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 4 1 2,39.358,70.317,277.671
+1,"512 blocks, splits on the first keys, three regions, a chunk each in turn",i 15,45.009,238.442,452.053
+1,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 2,38.790,66.805,267.708
+1,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 4,37.628,64.345,268.107
+1,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 1,44.213,76.731,262.379
+1,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 2,43.212,74.992,262.702
+1,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 3 1,57.792,106.542,281.942
+1,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 9 1,38.850,75.115,314.393
+1,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 4 1 2,48.843,80.706,263.189
+1,"512 blocks, splits on the first keys, 256 neighbours and one far row once",i 15,40.534,137.331,315.301
+1,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 2,38.908,52.895,213.226
+1,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 4,39.564,57.094,213.631
+1,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 1,43.004,58.929,213.439
+1,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 2,40.350,55.348,213.591
+1,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 3 1,39.968,55.503,220.378
+1,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 9 1,43.139,66.637,235.346
+1,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 4 1 2,42.981,63.658,214.189
+1,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",i 15,40.413,131.817,308.892
+1,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 2,46.890,66.659,213.377
+1,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 4,43.008,62.923,213.600
+1,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,43.010,63.195,213.729
+1,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,43.039,63.908,213.819
+1,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,39.358,54.826,220.347
+1,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,40.219,62.785,234.185
+1,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,39.179,57.795,214.110
+1,"512 blocks, splits on the first keys, two regions, a row each in turn",i 0,45.722,625.713,1056.000
+1,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 2,56.326,71.474,185.400
+1,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 4,42.020,52.282,185.400
+1,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 3 2,58.847,81.550,197.007
+1,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 7 2,58.499,86.379,207.263
+1,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 4 7 2,60.618,88.793,207.263
+1,start and stop,-,0.000,0.644,0.064
+1,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",i 15,68.633,389.840,501.776
+1,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 2,114.959,236.230,273.662
+1,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 4,65.323,152.442,265.193
+1,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,52.777,131.576,265.867
+2,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 2,65.817,145.803,242.984
+2,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 4,62.529,137.317,243.297
+2,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 1,62.487,149.155,260.014
+2,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 2,62.476,148.495,260.284
+2,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 3 1,67.818,158.703,261.490
+2,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 9 1,76.234,172.082,294.022
+2,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 4 1 2,56.011,146.496,260.835
+2,"512 blocks, splits on the last keys, three regions, a chunk each in turn",i 15,65.458,332.926,477.164
+2,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 2,61.739,150.294,247.131
+2,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 4,60.631,140.929,238.525
+2,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 1,88.804,188.769,286.953
+2,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 2,67.972,194.747,304.764
+2,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 3 1,58.869,144.137,265.193
+2,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 9 1,64.632,158.512,287.358
+2,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 4 1 2,64.104,186.880,305.243
+2,"512 blocks, splits on the last keys, 256 neighbours and one far row once",i 15,70.792,239.180,310.376
+2,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 2,81.990,127.010,168.752
+2,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 4,66.321,108.058,168.461
+2,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 1,64.770,105.429,168.880
+2,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 2,66.480,116.538,173.066
+2,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 3 1,114.993,228.681,175.736
+2,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 9 1,114.614,192.149,190.821
+2,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 4 1 2,64.589,111.550,173.283
+2,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",i 15,70.406,247.418,335.376
+2,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 2,67.280,112.901,175.303
+2,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 4,61.192,100.134,175.407
+2,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,54.953,96.085,176.778
+2,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,64.616,105.843,179.260
+2,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,60.989,99.438,179.857
+2,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,66.336,115.030,193.781
+2,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,63.578,104.766,179.518
+2,"512 blocks, splits on the last keys, two regions, a row each in turn",i 0,72.557,912.866,1311.044
+2,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 2,62.740,220.386,436.830
+2,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 4,66.715,223.602,436.830
+2,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 3 2,66.311,168.361,265.447
+2,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 7 2,58.576,206.797,385.279
+2,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 4 7 2,57.475,205.248,385.279
+2,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",i 15,63.354,278.698,472.985
+2,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 2,42.194,73.386,271.433
+2,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 4,40.238,70.524,273.213
+2,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,44.614,81.632,273.362
+2,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,37.195,66.462,273.575
+2,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,43.474,78.987,273.875
+2,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,43.943,79.629,272.793
+2,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,47.389,83.364,274.347
+2,"512 blocks, splits on the first keys, two regions, a chunk each in turn",i 15,56.719,347.126,472.619
+2,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 2,43.594,77.493,275.692
+2,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 4,43.540,78.685,276.238
+2,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 1,43.874,80.095,276.865
+2,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 2,44.301,82.296,277.062
+2,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 3 1,46.625,80.102,290.813
+2,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 9 1,47.135,89.059,326.857
+2,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 4 1 2,44.256,81.264,277.671
+2,"512 blocks, splits on the first keys, three regions, a chunk each in turn",i 15,45.205,244.517,452.053
+2,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 2,41.982,71.122,267.708
+2,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 4,52.207,91.699,268.107
+2,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 1,41.149,70.413,262.379
+2,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 2,44.971,77.971,262.702
+2,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 3 1,55.978,107.507,281.942
+2,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 9 1,44.337,87.726,314.393
+2,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 4 1 2,43.492,75.163,263.189
+2,"512 blocks, splits on the first keys, 256 neighbours and one far row once",i 15,42.221,143.900,315.301
+2,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 2,57.324,78.158,213.226
+2,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 4,42.631,62.147,213.631
+2,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 1,42.914,58.353,213.439
+2,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 2,42.012,57.305,213.591
+2,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 3 1,40.698,56.315,220.378
+2,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 9 1,41.151,62.414,235.346
+2,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 4 1 2,58.496,87.085,214.189
+2,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",i 15,40.649,140.959,308.892
+2,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 2,54.143,73.882,213.377
+2,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 4,43.411,63.891,213.600
+2,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,43.188,63.646,213.729
+2,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,44.567,65.352,213.819
+2,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,42.900,60.557,220.347
+2,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,41.261,63.095,234.185
+2,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,54.418,75.455,214.110
+2,"512 blocks, splits on the first keys, two regions, a row each in turn",i 0,42.810,607.329,1056.000
+2,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 2,42.531,53.490,185.400
+2,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 4,39.352,48.893,185.400
+2,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 3 2,42.428,56.688,197.007
+2,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 7 2,42.053,63.580,207.263
+2,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 4 7 2,61.829,96.432,207.263
+2,start and stop,-,0.000,0.659,0.064
+2,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",i 15,65.195,356.656,501.776
+2,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 2,66.592,166.895,273.661
+2,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 4,68.198,159.124,265.193
+2,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,117.390,260.184,265.868
+2,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,93.989,190.384,266.334
+2,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,61.267,145.670,266.443
+2,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,114.954,266.447,272.957
+2,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,60.905,145.884,267.065
+2,"512 blocks, splits on the last keys, two regions, a chunk each in turn",i 15,66.271,375.390,502.859
+3,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 9 1,117.923,251.595,294.023
+3,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 4 1 2,97.333,200.794,260.835
+3,"512 blocks, splits on the last keys, three regions, a chunk each in turn",i 15,68.831,353.005,477.164
+3,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 2,61.486,146.019,247.131
+3,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 4,63.143,148.957,238.525
+3,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 1,60.908,154.927,286.953
+3,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 2,66.418,183.671,304.764
+3,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 3 1,63.856,157.686,265.193
+3,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 9 1,66.126,158.336,287.358
+3,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 4 1 2,64.774,191.978,305.243
+3,"512 blocks, splits on the last keys, 256 neighbours and one far row once",i 15,136.191,444.394,310.377
+3,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 2,66.273,110.745,168.752
+3,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 4,65.746,110.389,168.461
+3,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 1,112.707,155.009,168.880
+3,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 2,67.191,117.320,173.066
+3,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 3 1,69.100,115.803,175.735
+3,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 9 1,70.411,119.567,190.820
+3,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 4 1 2,64.642,111.999,173.283
+3,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",i 15,117.276,377.683,335.376
+3,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 2,67.377,113.695,175.303
+3,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 4,66.676,112.927,175.407
+3,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,66.978,116.381,176.778
+3,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,65.833,117.028,179.260
+3,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,67.583,111.665,179.857
+3,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,67.798,115.522,193.781
+3,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,117.618,192.176,179.519
+3,"512 blocks, splits on the last keys, two regions, a row each in turn",i 0,58.384,823.555,1311.044
+3,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 2,117.820,384.219,436.830
+3,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 4,63.305,216.274,436.830
+3,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 3 2,54.106,142.129,265.447
+3,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 7 2,54.692,207.832,385.279
+3,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 4 7 2,65.989,235.700,385.279
+3,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",i 15,51.103,249.602,472.985
+3,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 2,35.800,64.074,271.433
+3,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 4,53.585,91.343,273.213
+3,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,38.223,67.570,273.362
+3,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,43.175,78.910,273.575
+3,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,57.745,106.430,273.875
+3,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,43.834,77.670,272.793
+3,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,43.583,78.290,274.347
+3,"512 blocks, splits on the first keys, two regions, a chunk each in turn",i 15,44.379,250.840,472.619
+3,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 2,39.011,68.791,275.692
+3,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 4,58.790,98.036,276.238
+3,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 1,41.165,73.971,276.865
+3,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 2,39.905,72.211,277.062
+3,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 3 1,44.960,82.406,290.813
+3,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 9 1,35.601,71.942,326.857
+3,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 4 1 2,43.338,79.094,277.671
+3,"512 blocks, splits on the first keys, three regions, a chunk each in turn",i 15,42.168,211.764,452.053
+3,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 2,44.865,76.932,267.708
+3,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 4,58.419,96.697,268.107
+3,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 1,44.872,77.537,262.379
+3,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 2,44.164,77.009,262.702
+3,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 3 1,53.607,101.148,281.942
+3,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 9 1,41.346,78.744,314.393
+3,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 4 1 2,44.732,82.521,263.189
+3,"512 blocks, splits on the first keys, 256 neighbours and one far row once",i 15,40.356,139.332,315.301
+3,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 2,43.836,60.829,213.226
+3,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 4,44.728,65.358,213.631
+3,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 1,39.878,54.494,213.439
+3,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 2,40.045,54.846,213.591
+3,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 3 1,49.822,65.649,220.378
+3,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 9 1,59.883,93.802,235.346
+3,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 4 1 2,59.460,87.723,214.189
+3,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",i 15,46.136,154.752,308.892
+3,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 2,40.342,58.385,213.377
+3,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 4,39.712,57.849,213.600
+3,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,53.834,78.593,213.729
+3,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,40.254,58.530,213.819
+3,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,44.849,62.898,220.347
+3,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,43.894,68.235,234.185
+3,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,44.869,66.040,214.110
+3,"512 blocks, splits on the first keys, two regions, a row each in turn",i 0,43.596,653.466,1056.000
+3,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 2,50.903,60.479,185.400
+3,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 4,37.453,46.902,185.400
+3,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 3 2,41.104,55.538,197.007
+3,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 7 2,37.987,57.078,207.263
+3,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 4 7 2,43.852,67.294,207.263
+3,start and stop,-,0.000,0.765,0.064
+3,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",i 15,61.587,342.781,501.776
+3,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 2,59.056,152.267,273.661
+3,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 4,79.928,159.723,265.193
+3,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,86.210,163.504,265.867
+3,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,71.797,164.881,266.334
+3,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,62.192,154.060,266.443
+3,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,59.824,150.800,272.956
+3,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,85.631,177.605,267.065
+3,"512 blocks, splits on the last keys, two regions, a chunk each in turn",i 15,69.075,396.365,502.859
+3,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 2,67.198,148.516,242.984
+3,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 4,64.699,141.444,243.297
+3,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 1,81.695,218.674,260.014
+3,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 2,114.244,266.132,260.285
+3,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 3 1,137.166,333.663,261.490
+4,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 1,84.917,187.996,286.953
+4,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 2,63.570,190.402,304.764
+4,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 3 1,61.774,150.468,265.193
+4,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 9 1,127.721,253.618,287.359
+4,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 4 1 2,62.705,173.333,305.243
+4,"512 blocks, splits on the last keys, 256 neighbours and one far row once",i 15,68.882,241.481,310.376
+4,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 2,66.014,110.005,168.752
+4,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 4,66.038,107.114,168.461
+4,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 1,63.797,104.188,168.880
+4,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 2,68.848,115.189,173.066
+4,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 3 1,67.906,112.586,175.735
+4,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 9 1,53.670,93.031,190.820
+4,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 4 1 2,68.952,118.423,173.283
+4,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",i 15,56.399,221.619,335.376
+4,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 2,107.230,174.180,175.304
+4,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 4,54.300,91.197,175.407
+4,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,65.865,116.258,176.778
+4,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,65.739,113.943,179.260
+4,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,63.219,102.977,179.857
+4,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,61.706,102.479,193.781
+4,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,69.061,118.375,179.518
+4,"512 blocks, splits on the last keys, two regions, a row each in turn",i 0,71.768,953.882,1311.044
+4,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 2,66.210,226.400,436.830
+4,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 4,64.076,248.303,436.830
+4,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 3 2,65.663,158.036,265.447
+4,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 7 2,114.146,308.690,385.280
+4,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 4 7 2,65.794,351.976,385.279
+4,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",i 15,57.769,295.423,472.985
+4,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 2,47.753,82.284,271.433
+4,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 4,43.623,76.151,273.213
+4,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,42.141,75.278,273.362
+4,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,59.070,108.913,273.575
+4,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,42.637,78.280,273.875
+4,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,43.171,75.969,272.793
+4,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,60.128,110.828,274.347
+4,"512 blocks, splits on the first keys, two regions, a chunk each in turn",i 15,46.772,259.390,472.619
+4,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 2,52.315,96.964,275.692
+4,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 4,55.484,102.740,276.238
+4,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 1,57.294,92.606,276.865
+4,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 2,68.272,120.408,277.062
+4,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 3 1,45.377,83.407,290.813
+4,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 9 1,44.432,89.095,326.857
+4,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 4 1 2,44.322,81.138,277.671
+4,"512 blocks, splits on the first keys, three regions, a chunk each in turn",i 15,60.206,266.365,452.053
+4,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 2,45.154,77.550,267.708
+4,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 4,45.738,74.249,268.107
+4,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 1,59.482,94.031,262.379
+4,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 2,45.058,77.926,262.702
+4,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 3 1,46.013,82.014,281.942
+4,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 9 1,44.093,85.993,314.393
+4,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 4 1 2,50.285,89.213,263.189
+4,"512 blocks, splits on the first keys, 256 neighbours and one far row once",i 15,43.545,159.776,315.301
+4,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 2,44.073,60.472,213.226
+4,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 4,54.464,81.404,213.631
+4,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 1,43.252,58.975,213.439
+4,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 2,44.721,61.687,213.591
+4,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 3 1,51.132,68.092,220.378
+4,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 9 1,48.001,70.406,235.346
+4,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 4 1 2,58.950,88.139,214.189
+4,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",i 15,44.376,144.275,308.892
+4,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 2,41.135,59.580,213.377
+4,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 4,43.392,64.536,213.600
+4,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,41.490,60.269,213.729
+4,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,43.464,64.054,213.819
+4,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,43.548,61.358,220.347
+4,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,44.337,69.080,234.185
+4,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,43.686,64.607,214.110
+4,"512 blocks, splits on the first keys, two regions, a row each in turn",i 0,42.975,648.623,1056.000
+4,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 2,57.286,74.124,185.400
+4,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 4,57.767,73.483,185.400
+4,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 3 2,40.507,53.626,197.007
+4,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 7 2,41.595,62.547,207.263
+4,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 4 7 2,42.805,63.582,207.263
+4,start and stop,-,0.000,0.627,0.064
+4,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",i 15,132.256,729.071,501.777
+4,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 2,67.275,167.962,273.661
+4,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 4,121.155,246.761,265.194
+4,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,65.863,161.296,265.867
+4,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,69.209,162.374,266.334
+4,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,86.429,177.416,266.443
+4,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,115.536,254.057,272.957
+4,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,66.446,156.400,267.065
+4,"512 blocks, splits on the last keys, two regions, a chunk each in turn",i 15,69.264,398.144,502.859
+4,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 2,64.875,140.633,242.984
+4,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 4,69.024,153.187,243.297
+4,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 1,116.829,279.193,260.014
+4,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 2,123.573,260.650,260.285
+4,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 3 1,114.420,260.484,261.490
+4,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 9 1,113.255,212.273,294.023
+4,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 4 1 2,64.740,167.186,260.835
+4,"512 blocks, splits on the last keys, three regions, a chunk each in turn",i 15,133.657,688.003,477.165
+4,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 2,65.637,163.955,247.131
+4,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 4,62.361,149.801,238.525
+5,"512 blocks, splits on the last keys, 256 neighbours and one far row once",i 15,132.857,450.133,310.377
+5,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 2,119.505,196.268,168.753
+5,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 4,72.818,118.703,168.461
+5,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 1,126.656,203.065,168.880
+5,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 2,86.831,146.277,173.066
+5,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 3 1,120.533,200.662,175.736
+5,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 9 1,125.879,208.998,190.821
+5,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 4 1 2,125.350,209.678,173.283
+5,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",i 15,119.625,413.549,335.376
+5,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 2,117.775,196.636,175.304
+5,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 4,125.479,200.612,175.408
+5,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,159.125,279.782,176.779
+5,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,53.725,91.740,179.260
+5,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,101.788,139.984,179.858
+5,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,53.481,89.564,193.781
+5,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,68.841,120.861,179.518
+5,"512 blocks, splits on the last keys, two regions, a row each in turn",i 0,72.315,960.163,1311.044
+5,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 2,122.291,324.820,436.830
+5,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 4,96.475,254.315,436.830
+5,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 3 2,95.019,192.791,265.447
+5,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 7 2,130.890,303.986,385.280
+5,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 4 7 2,68.907,243.750,385.279
+5,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",i 15,42.508,252.644,472.985
+5,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 2,42.655,74.720,271.433
+5,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 4,57.664,107.382,273.213
+5,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,43.957,78.851,273.362
+5,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,43.178,76.381,273.575
+5,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,59.939,110.978,273.875
+5,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,57.182,105.001,272.793
+5,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,45.110,85.094,274.347
+5,"512 blocks, splits on the first keys, two regions, a chunk each in turn",i 15,59.505,305.409,472.619
+5,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 2,40.295,70.883,275.692
+5,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 4,40.265,71.576,276.238
+5,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 1,43.890,79.639,276.865
+5,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 2,62.543,116.244,277.062
+5,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 3 1,44.334,82.173,290.813
+5,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 9 1,41.565,81.573,326.857
+5,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 4 1 2,47.179,83.277,277.671
+5,"512 blocks, splits on the first keys, three regions, a chunk each in turn",i 15,48.322,219.622,452.053
+5,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 2,47.374,79.046,267.708
+5,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 4,57.927,101.005,268.107
+5,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 1,51.567,85.725,262.379
+5,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 2,63.820,110.369,262.702
+5,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 3 1,51.753,93.593,281.942
+5,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 9 1,61.341,103.496,314.393
+5,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 4 1 2,43.475,75.204,263.189
+5,"512 blocks, splits on the first keys, 256 neighbours and one far row once",i 15,42.700,152.894,315.301
+5,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 2,43.389,59.074,213.226
+5,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 4,44.630,61.465,213.631
+5,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 1,59.017,86.632,213.439
+5,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 2,53.789,74.447,213.591
+5,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 3 1,55.843,79.780,220.378
+5,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 9 1,64.965,103.277,235.346
+5,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 4 1 2,44.038,66.825,214.189
+5,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",i 15,45.369,176.524,308.892
+5,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 2,64.754,96.486,213.377
+5,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 4,43.740,63.454,213.600
+5,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,44.817,65.711,213.729
+5,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,44.969,66.047,213.819
+5,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,49.580,70.988,220.347
+5,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,56.978,89.161,234.185
+5,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,55.100,74.689,214.110
+5,"512 blocks, splits on the first keys, two regions, a row each in turn",i 0,54.558,679.635,1056.000
+5,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 2,57.046,72.162,185.400
+5,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 4,42.426,52.786,185.400
+5,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 3 2,40.176,53.656,197.007
+5,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 7 2,44.096,64.926,207.263
+5,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 4 7 2,54.286,77.029,207.263
+5,start and stop,-,0.000,0.654,0.064
+5,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",i 15,115.039,481.589,501.777
+5,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 2,64.217,155.687,273.661
+5,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 4,63.964,150.788,265.193
+5,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,62.226,155.784,265.867
+5,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,63.907,159.333,266.334
+5,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,66.723,151.157,266.443
+5,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,86.159,176.723,272.956
+5,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,60.699,147.684,267.065
+5,"512 blocks, splits on the last keys, two regions, a chunk each in turn",i 15,70.944,414.367,502.859
+5,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 2,68.666,150.421,242.984
+5,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 4,70.219,158.143,243.297
+5,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 1,56.942,147.121,260.014
+5,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 2,64.090,152.548,260.284
+5,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 3 1,78.695,168.468,261.490
+5,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 9 1,69.122,160.583,294.022
+5,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 4 1 2,63.565,152.311,260.835
+5,"512 blocks, splits on the last keys, three regions, a chunk each in turn",i 15,71.697,386.710,477.164
+5,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 2,62.448,153.024,247.131
+5,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 4,62.993,146.161,238.525
+5,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 1,61.506,155.205,286.953
+5,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 2,60.705,167.398,304.764
+5,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 3 1,65.601,162.100,265.193
+5,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 9 1,78.188,167.029,287.358
+5,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 4 1 2,83.988,192.877,305.243
+6,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 3 1,64.765,106.634,175.735
+6,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 9 1,66.291,111.391,190.820
+6,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 4 1 2,75.012,126.603,173.283
+6,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",i 15,67.567,256.799,335.376
+6,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 2,66.543,112.032,175.303
+6,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 4,68.031,116.032,175.407
+6,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,87.208,137.370,176.778
+6,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,63.232,103.195,179.260
+6,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,63.403,101.770,179.857
+6,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,65.361,109.334,193.781
+6,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,66.102,133.800,179.518
+6,"512 blocks, splits on the last keys, two regions, a row each in turn",i 0,68.975,938.695,1311.044
+6,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 2,54.990,240.129,436.830
+6,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 4,67.648,219.955,436.830
+6,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 3 2,62.982,163.399,265.447
+6,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 7 2,63.580,265.270,385.279
+6,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 4 7 2,100.336,278.326,385.280
+6,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",i 15,37.601,216.992,472.985
+6,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 2,34.895,63.662,271.433
+6,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 4,36.280,66.444,273.213
+6,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,42.454,74.933,273.362
+6,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,41.440,74.782,273.575
+6,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,41.337,73.441,273.875
+6,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,44.191,76.743,272.793
+6,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,43.086,76.398,274.347
+6,"512 blocks, splits on the first keys, two regions, a chunk each in turn",i 15,44.972,260.713,472.619
+6,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 2,43.067,74.330,275.692
+6,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 4,58.371,103.889,276.238
+6,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 1,44.266,80.475,276.865
+6,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 2,42.561,76.965,277.062
+6,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 3 1,42.208,76.728,290.813
+6,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 9 1,44.395,87.833,326.857
+6,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 4 1 2,42.818,76.369,277.671
+6,"512 blocks, splits on the first keys, three regions, a chunk each in turn",i 15,44.126,224.987,452.053
+6,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 2,42.772,73.610,267.708
+6,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 4,45.012,76.471,268.107
+6,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 1,42.744,72.653,262.379
+6,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 2,42.396,72.922,262.702
+6,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 3 1,45.671,81.448,281.942
+6,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 9 1,44.134,84.274,314.393
+6,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 4 1 2,42.376,72.401,263.189
+6,"512 blocks, splits on the first keys, 256 neighbours and one far row once",i 15,41.854,148.251,315.301
+6,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 2,53.748,74.023,213.226
+6,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 4,43.762,63.584,213.631
+6,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 1,43.099,59.318,213.439
+6,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 2,45.107,61.341,213.591
+6,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 3 1,42.058,57.963,220.378
+6,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 9 1,41.549,63.983,235.346
+6,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 4 1 2,43.971,64.553,214.189
+6,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",i 15,44.144,154.974,308.892
+6,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 2,41.183,60.041,213.377
+6,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 4,41.013,60.335,213.600
+6,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,41.723,61.366,213.729
+6,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,43.188,63.045,213.819
+6,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,41.719,58.348,220.347
+6,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,43.288,67.343,234.185
+6,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,43.217,63.644,214.110
+6,"512 blocks, splits on the first keys, two regions, a row each in turn",i 0,43.872,652.568,1056.000
+6,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 2,42.424,52.969,185.400
+6,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 4,40.249,49.985,185.400
+6,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 3 2,41.858,56.192,197.007
+6,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 7 2,41.777,62.688,207.263
+6,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 4 7 2,40.531,60.078,207.263
+6,start and stop,-,0.000,0.717,0.064
+6,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",i 15,69.589,402.710,501.776
+6,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 2,66.010,164.704,273.661
+6,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 4,64.867,153.448,265.193
+6,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,63.507,159.787,265.867
+6,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,69.181,155.690,266.334
+6,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,59.443,144.262,266.443
+6,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,70.907,174.593,272.956
+6,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,93.623,186.466,267.065
+6,"512 blocks, splits on the last keys, two regions, a chunk each in turn",i 15,69.063,402.886,502.859
+6,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 2,63.303,137.170,242.984
+6,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 4,69.218,151.778,243.297
+6,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 1,67.387,159.492,260.014
+6,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 2,66.506,162.282,260.284
+6,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 3 1,67.897,160.132,261.490
+6,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 9 1,66.003,158.234,294.022
+6,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 4 1 2,64.898,152.934,260.835
+6,"512 blocks, splits on the last keys, three regions, a chunk each in turn",i 15,121.682,412.211,477.165
+6,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 2,60.549,146.496,247.131
+6,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 4,63.434,150.351,238.525
+6,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 1,57.626,146.145,286.953
+6,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 2,64.059,186.834,304.764
+6,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 3 1,64.138,158.635,265.193
+6,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 9 1,64.738,151.585,287.358
+6,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 4 1 2,52.312,161.210,305.243
+6,"512 blocks, splits on the last keys, 256 neighbours and one far row once",i 15,59.362,217.782,310.376
+6,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 2,66.080,111.582,168.752
+6,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 4,66.408,111.796,168.461
+6,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 1,67.574,111.889,168.880
+6,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 2,61.653,104.408,173.066
+7,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 4,69.008,119.295,175.407
+7,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,67.098,116.568,176.778
+7,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,67.518,117.443,179.260
+7,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,66.057,108.330,179.857
+7,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,66.777,115.590,193.781
+7,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,107.863,175.177,179.519
+7,"512 blocks, splits on the last keys, two regions, a row each in turn",i 0,103.293,872.746,1311.045
+7,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 2,65.914,208.052,436.830
+7,"512 blocks, splits on the last keys, two regions, a row each in turn",u 0 4,63.114,221.230,436.830
+7,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 3 2,63.494,168.859,265.447
+7,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 2 7 2,65.019,238.591,385.279
+7,"512 blocks, splits on the last keys, two regions, a row each in turn",v 0 4 7 2,67.588,241.652,385.279
+7,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",i 15,48.359,271.821,472.985
+7,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 2,44.892,79.997,271.433
+7,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",u 15 4,61.310,111.132,273.213
+7,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,41.211,75.945,273.362
+7,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,45.630,81.104,273.575
+7,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,41.204,73.511,273.875
+7,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,44.401,79.164,272.793
+7,"512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,41.748,73.956,274.347
+7,"512 blocks, splits on the first keys, two regions, a chunk each in turn",i 15,45.314,257.930,472.619
+7,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 2,44.436,78.977,275.692
+7,"512 blocks, splits on the first keys, two regions, a chunk each in turn",u 15 4,40.912,73.060,276.238
+7,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 1,41.292,74.707,276.865
+7,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 1 2,41.169,73.728,277.062
+7,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 3 1,45.158,83.175,290.813
+7,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 2 9 1,44.501,89.645,326.857
+7,"512 blocks, splits on the first keys, two regions, a chunk each in turn",v 15 4 1 2,44.036,79.962,277.671
+7,"512 blocks, splits on the first keys, three regions, a chunk each in turn",i 15,44.649,224.534,452.053
+7,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 2,44.258,76.731,267.708
+7,"512 blocks, splits on the first keys, three regions, a chunk each in turn",u 15 4,54.426,86.170,268.107
+7,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 1,42.872,73.992,262.379
+7,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 1 2,46.112,75.260,262.702
+7,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 3 1,35.877,64.741,281.942
+7,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 2 9 1,37.003,74.230,314.393
+7,"512 blocks, splits on the first keys, three regions, a chunk each in turn",v 15 4 1 2,42.587,73.125,263.189
+7,"512 blocks, splits on the first keys, 256 neighbours and one far row once",i 15,60.438,207.456,315.301
+7,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 2,45.810,61.117,213.226
+7,"512 blocks, splits on the first keys, 256 neighbours and one far row once",u 15 4,45.881,65.539,213.631
+7,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 1,42.573,57.987,213.439
+7,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 1 2,44.361,60.267,213.591
+7,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 3 1,42.566,58.825,220.378
+7,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 2 9 1,57.118,89.504,235.346
+7,"512 blocks, splits on the first keys, 256 neighbours and one far row once",v 15 4 1 2,47.347,67.109,214.189
+7,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",i 15,44.617,158.713,308.892
+7,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 2,43.940,63.732,213.377
+7,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",u 15 4,44.701,64.992,213.600
+7,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 1,43.666,63.971,213.729
+7,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 1 2,43.901,64.832,213.819
+7,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 3 1,57.932,78.876,220.347
+7,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 2 9 1,41.220,64.011,234.185
+7,"512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk",v 15 4 1 2,42.119,61.958,214.110
+7,"512 blocks, splits on the first keys, two regions, a row each in turn",i 0,45.729,583.597,1056.000
+7,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 2,43.222,54.468,185.400
+7,"512 blocks, splits on the first keys, two regions, a row each in turn",u 0 4,39.666,49.608,185.400
+7,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 3 2,41.851,56.008,197.007
+7,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 2 7 2,39.936,59.801,207.263
+7,"512 blocks, splits on the first keys, two regions, a row each in turn",v 0 4 7 2,42.548,63.768,207.263
+7,start and stop,-,0.000,0.686,0.064
+7,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",i 15,67.685,381.823,501.776
+7,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 2,66.101,164.924,273.661
+7,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",u 15 4,74.611,162.390,265.193
+7,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 1,63.056,157.509,265.867
+7,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 1 2,62.865,159.553,266.334
+7,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 3 1,57.517,142.237,266.443
+7,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 2 9 1,63.129,161.988,272.956
+7,"512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each",v 15 4 1 2,68.098,161.664,267.065
+7,"512 blocks, splits on the last keys, two regions, a chunk each in turn",i 15,70.562,396.389,502.859
+7,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 2,67.621,150.855,242.984
+7,"512 blocks, splits on the last keys, two regions, a chunk each in turn",u 15 4,61.765,137.647,243.297
+7,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 1,69.683,168.847,260.014
+7,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 1 2,66.917,163.076,260.284
+7,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 3 1,63.698,148.286,261.490
+7,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 2 9 1,66.895,162.774,294.022
+7,"512 blocks, splits on the last keys, two regions, a chunk each in turn",v 15 4 1 2,62.102,147.927,260.835
+7,"512 blocks, splits on the last keys, three regions, a chunk each in turn",i 15,73.034,389.626,477.164
+7,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 2,62.288,153.446,247.131
+7,"512 blocks, splits on the last keys, three regions, a chunk each in turn",u 15 4,63.306,150.296,238.525
+7,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 1,58.325,147.118,286.953
+7,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 1 2,53.013,159.159,304.764
+7,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 3 1,63.923,152.243,265.193
+7,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 2 9 1,63.178,156.180,287.358
+7,"512 blocks, splits on the last keys, three regions, a chunk each in turn",v 15 4 1 2,58.217,163.592,305.243
+7,"512 blocks, splits on the last keys, 256 neighbours and one far row once",i 15,106.608,299.621,310.377
+7,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 2,66.433,109.878,168.752
+7,"512 blocks, splits on the last keys, 256 neighbours and one far row once",u 15 4,65.117,106.705,168.461
+7,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 1,57.540,94.573,168.880
+7,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 1 2,59.410,103.341,173.066
+7,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 3 1,59.943,99.317,175.735
+7,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 2 9 1,59.707,99.831,190.820
+7,"512 blocks, splits on the last keys, 256 neighbours and one far row once",v 15 4 1 2,59.682,102.243,173.283
+7,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",i 15,60.816,230.472,335.376
+7,"512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk",u 15 2,104.747,176.675,175.304

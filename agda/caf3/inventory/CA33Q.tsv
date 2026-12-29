@@ -1,0 +1,8 @@
+# Step CA33Q. ../gate.py explains the kinds.
+core-root	clients/CA33Q/Mapped.agda	--safe --cubical-compatible
+core-root	clients/CA33Q/Names.agda	--safe --cubical-compatible
+core-root	clients/CA33Q/Needed.agda	--safe --cubical-compatible
+core-root	clients/CA33Q/Yielded.agda	--safe --cubical-compatible
+refused	test/refused/CA33Q/LastAnswer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33Q/WrongBound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33Q/WrongSupply.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

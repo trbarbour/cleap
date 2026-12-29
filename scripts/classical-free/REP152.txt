@@ -1,0 +1,10 @@
+# Step REP152: three long absent lists; the six-field tables that lack one long list at most.
+Cleap/Bridge/REP152Alone.lean
+Cleap/Bridge/REP152Faces.lean
+Cleap/Tests/REP152Data.lean
+Cleap/Tests/REP152Four.lean
+Cleap/Tests/REP152One.lean
+Cleap/Tests/REP152Seven.lean
+Cleap/Tests/REP152Tables.lean
+Cleap/Tests/REP152Three.lean
+Cleap/Tests/REP152Two.lean

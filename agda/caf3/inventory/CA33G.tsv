@@ -1,0 +1,11 @@
+# Step CA33G. ../gate.py explains the kinds.
+driver	ca33g/Main.agda	--cubical-compatible	CA33G.Program as a program; what ca33g/run.py compares, counts and times
+library	ca33g/ca33g.agda-lib	name: cleap-agda-ca33g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA33G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA33G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA33G/Sum.agda	--safe --cubical-compatible
+support-root	clients/CA33G/Program.agda	--safe --cubical-compatible	reads blocks and several tables of weights and prints masses and limits, in one walk, term by term or from lists; what ca33g/run.py compares, counts and times when compiled
+refused	test/refused/CA33G/HiddenPosition.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33G/LowerIsNotAdditive.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33G/RowsCounted.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33G/UnionOfTerms.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

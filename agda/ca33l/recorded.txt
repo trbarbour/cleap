@@ -1,0 +1,78 @@
+compared, each history in each of the three ways: what is told; after each command the charge, each session's family, entry and places, and each wish.
+a clear: given back, by one: 1922
+a clear: given back, by several: 232
+a clear: nothing would be given back: 2668
+a clear: somebody keeps the version: 4355
+a clear: the parts lie apart: 258
+a clear: the parts lie apart, though they have common places: 46
+a clear: the session has no index: 31407
+a release: given back, by one: 197
+a release: given back, by several: 13
+a release: nobody has the version: 1927
+a release: nothing would be given back: 240
+a release: somebody keeps the version: 1869
+a release: the parts lie apart: 23
+a release: the parts lie apart, though they have common places: 3
+commands after which a wish is remembered: 14834
+commands in them: 204960
+histories: 8540
+requests: 2135
+wishes remembered, added up over all commands: 18569
+wishes that end by a lookup: 1952
+wishes that end by a release: 1059
+wishes that end since the version was replaced: 242
+places given back by clears and releases, for itself: 11593
+places given back by clears and releases, thrifty: 8423
+places given back by clears and releases, remembered: 9084
+remembered beside for itself: less is charged after 5570 commands, more after 1713, the same after 197677
+remembered beside thrifty: less is charged after 1726 commands, more after 21, the same after 203213
+noticed: a wish that knows its session but not its version makes another pool in 187 histories
+refused: 16 malformed requests
+64 keys, 16 paths. What one history enters. Keepers: how often a session, or the end of the sessions, is met when the keepers of an index are counted. Names: how often a name
+is compared with one of those that ask. Wishes: how often a wish, or the end, is met. Paths: how often a path is looked at for a key's bit.
+history | way | met by keepers | names compared | wishes met | paths looked at | most remembered | most charged | charged at the end
+2 sessions: all ask for a clear, then 2,048 lookups | for itself | 0 | 0 | 0 | 4806 | 0 | 128 | 128
+2 sessions: all ask for a clear, then 2,048 lookups | thrifty | 4 | 2 | 0 | 1602 | 0 | 64 | 64
+2 sessions: all ask for a clear, then 2,048 lookups | remembered | 6 | 6 | 2065 | 3204 | 1 | 64 | 64
+2 sessions: one asks, the siblings go, and another family makes 2,048 lookups | for itself | 0 | 0 | 0 | 3204 | 0 | 64 | 64
+2 sessions: one asks, the siblings go, and another family makes 2,048 lookups | thrifty | 2 | 1 | 0 | 3282498 | 0 | 64 | 64
+2 sessions: one asks, the siblings go, and another family makes 2,048 lookups | remembered | 5 | 4 | 2061 | 3204 | 1 | 64 | 64
+2 sessions: 2,048 clears while a sibling keeps the index | for itself | 0 | 0 | 0 | 1602 | 0 | 64 | 64
+2 sessions: 2,048 clears while a sibling keeps the index | thrifty | 4096 | 2048 | 0 | 1602 | 0 | 64 | 64
+2 sessions: 2,048 clears while a sibling keeps the index | remembered | 6144 | 6144 | 12288 | 1602 | 1 | 64 | 64
+2 sessions: 1,024 times a clear and a lookup by the same session | for itself | 0 | 0 | 0 | 1642050 | 0 | 128 | 128
+2 sessions: 1,024 times a clear and a lookup by the same session | thrifty | 2048 | 1024 | 0 | 1602 | 0 | 64 | 64
+2 sessions: 1,024 times a clear and a lookup by the same session | remembered | 3072 | 3072 | 7169 | 1602 | 1 | 64 | 64
+2 sessions: 512 times a fork, a clear, the fork goes, and a lookup | for itself | 0 | 0 | 0 | 821826 | 0 | 64 | 64
+2 sessions: 512 times a fork, a clear, the fork goes, and a lookup | thrifty | 1024 | 512 | 0 | 1602 | 0 | 64 | 64
+2 sessions: 512 times a fork, a clear, the fork goes, and a lookup | remembered | 2560 | 2048 | 7169 | 821826 | 1 | 64 | 64
+32 sessions: all ask for a clear, then 2,048 lookups | for itself | 0 | 0 | 0 | 52866 | 0 | 2048 | 2048
+32 sessions: all ask for a clear, then 2,048 lookups | thrifty | 1024 | 992 | 0 | 1602 | 0 | 64 | 64
+32 sessions: all ask for a clear, then 2,048 lookups | remembered | 1056 | 11936 | 3730 | 3204 | 31 | 64 | 64
+32 sessions: one asks, the siblings go, and another family makes 2,048 lookups | for itself | 0 | 0 | 0 | 3204 | 0 | 64 | 64
+32 sessions: one asks, the siblings go, and another family makes 2,048 lookups | thrifty | 32 | 31 | 0 | 3282498 | 0 | 64 | 64
+32 sessions: one asks, the siblings go, and another family makes 2,048 lookups | remembered | 560 | 1024 | 2241 | 3204 | 1 | 64 | 64
+32 sessions: 2,048 clears while a sibling keeps the index | for itself | 0 | 0 | 0 | 1602 | 0 | 64 | 64
+32 sessions: 2,048 clears while a sibling keeps the index | thrifty | 65536 | 63488 | 0 | 1602 | 0 | 64 | 64
+32 sessions: 2,048 clears while a sibling keeps the index | remembered | 67584 | 1076384 | 195183 | 1602 | 31 | 64 | 64
+32 sessions: 1,024 times a clear and a lookup by the same session | for itself | 0 | 0 | 0 | 1642050 | 0 | 2048 | 2048
+32 sessions: 1,024 times a clear and a lookup by the same session | thrifty | 32768 | 31744 | 0 | 1602 | 0 | 64 | 64
+32 sessions: 1,024 times a clear and a lookup by the same session | remembered | 33792 | 64512 | 7169 | 1602 | 1 | 64 | 64
+32 sessions: 512 times a fork, a clear, the fork goes, and a lookup | for itself | 0 | 0 | 0 | 821826 | 0 | 64 | 64
+32 sessions: 512 times a fork, a clear, the fork goes, and a lookup | thrifty | 16384 | 512 | 0 | 1602 | 0 | 64 | 64
+32 sessions: 512 times a fork, a clear, the fork goes, and a lookup | remembered | 33280 | 2048 | 7169 | 821826 | 1 | 64 | 64
+256 sessions: all ask for a clear, then 2,048 lookups | for itself | 0 | 0 | 0 | 411714 | 0 | 16384 | 16384
+256 sessions: all ask for a clear, then 2,048 lookups | thrifty | 65536 | 65280 | 0 | 1602 | 0 | 64 | 64
+256 sessions: all ask for a clear, then 2,048 lookups | remembered | 65792 | 5657856 | 101506 | 3204 | 255 | 64 | 64
+256 sessions: one asks, the siblings go, and another family makes 2,048 lookups | for itself | 0 | 0 | 0 | 3204 | 0 | 64 | 64
+256 sessions: one asks, the siblings go, and another family makes 2,048 lookups | thrifty | 256 | 255 | 0 | 3282498 | 0 | 64 | 64
+256 sessions: one asks, the siblings go, and another family makes 2,048 lookups | remembered | 33152 | 65536 | 3585 | 3204 | 1 | 64 | 64
+256 sessions: 2,048 clears while a sibling keeps the index | for itself | 0 | 0 | 0 | 1602 | 0 | 64 | 64
+256 sessions: 2,048 clears while a sibling keeps the index | thrifty | 524288 | 522240 | 0 | 1602 | 0 | 64 | 64
+256 sessions: 2,048 clears while a sibling keeps the index | remembered | 526336 | 64607488 | 1475455 | 1602 | 255 | 64 | 64
+256 sessions: 1,024 times a clear and a lookup by the same session | for itself | 0 | 0 | 0 | 1642050 | 0 | 16384 | 16384
+256 sessions: 1,024 times a clear and a lookup by the same session | thrifty | 262144 | 261120 | 0 | 1602 | 0 | 64 | 64
+256 sessions: 1,024 times a clear and a lookup by the same session | remembered | 263168 | 523264 | 7169 | 1602 | 1 | 64 | 64
+256 sessions: 512 times a fork, a clear, the fork goes, and a lookup | for itself | 0 | 0 | 0 | 821826 | 0 | 64 | 64
+256 sessions: 512 times a fork, a clear, the fork goes, and a lookup | thrifty | 131072 | 512 | 0 | 1602 | 0 | 64 | 64
+256 sessions: 512 times a fork, a clear, the fork goes, and a lookup | remembered | 262656 | 2048 | 7169 | 821826 | 1 | 64 | 64

@@ -1,0 +1,1 @@
+evidence read from its syntax into the term that Lean's elaborator gives, and a derivation without its zeros as a term; no public command uses them (step M176)
