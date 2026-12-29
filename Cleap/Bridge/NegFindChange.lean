@@ -9,7 +9,9 @@ doc/reports/REPORT-M167A.md; doc/trace/M167A.md. The part of `#logic_neg_find (c
 1. **The name** of a public input, and its position (`named`).
 2. **The check of step M167 on the numbers of the request as they are written** (`answerN?`), so that the size of an input costs nothing. `answerN_ok`: it proves step M167's statement about the query's own term and input.
 3. **The search of step M167**, with the command's limits, in both directions (`change`). The kernel checks each statement. A stop, also one of Lean's, is a value, so the plain reply isn't lost.
-4. **The words** (`changeText`). Every number in them is in a statement that the kernel accepted.
+4. **The words** (`Changed.text`, `withLine`). Every number in them is in a statement that the kernel accepted.
+
+**The command's own search is `M171Seek.change`**, which also reads names for sums. It uses 1 and 4. `change` (2 and 3) reads plain lists of guards only, and is kept for comparisons.
 -/
 
 namespace Cleap.Bridge.NegFind.Change
@@ -196,16 +198,5 @@ def withLine (plain line : String) : String :=
 
 /-- Whether the query is a plain list of guards. The rows with an open input are read only from such a query, while the plain reply also reads names for sums (step M163A). -/
 def isPlain (a : Asked) : MetaM Bool := return (← read? Bool (← mkAppM ``AnyWitness.sumBody #[(← Target.of a).body])) == some true
-
-/-- **The reply with the line about input `i`.** It is looked for only where the search has shown that a request for any result has none. -/
-def replyText (a : Asked) (name : String) (i : Nat) (r : Reply) (lim : M92Joint.Limits) : MetaM String := do
-  let line : MetaM String := match r with
-    | .direct (.no _ _ none _) => do
-      if ← isPlain a then return (← change a i lim).text name
-      return s!"{name}: how it has to change isn't read for a query that names sums, or whose result adds more than two numbers"
-    | .direct (.yes ..) => return s!"{name}: no change is needed"
-    | .direct (.no _ _ (some _) _) => return s!"{name}: how it has to change is only said for a request for any result (`Request.any`)"
-    | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"
-  return withLine r.text (← line)
 
 end Cleap.Bridge.NegFind.Change

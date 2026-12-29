@@ -32,7 +32,7 @@ budget: exactly 1 more is enough (11)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m171 budget, shared.replyAny (Request.any (shared.input 7 10 5)) run
+#logic_neg_find (changing := budget) shared.replyAny (Request.any (shared.input 7 10 5)) run
 
 /-! Crates of six: a larger and a smaller number. -/
 /--
@@ -43,7 +43,7 @@ size: exactly 4 more is enough (12); exactly 2 less is enough (6)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m171 size, crates.replyAny (Request.any (crates.input 8)) run
+#logic_neg_find (changing := size) crates.replyAny (Request.any (crates.input 8)) run
 
 /--
 info: no result at this input, since these can't hold together:
@@ -53,7 +53,7 @@ extra: no number helps while the other inputs stay as they are
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m171 extra, odd.replyAny (Request.any (odd.input 8)) run
+#logic_neg_find (changing := extra) odd.replyAny (Request.any (odd.input 8)) run
 
 /-! Where nothing is said about a change: there is a result; a requested value, which is step M170's question; and a query that isn't read. `lo ≤ x` and `x ≤ 3` fail at 5, but **no number is offered from them alone**. -/
 /--
@@ -62,7 +62,7 @@ size: no change is needed
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m171 size, crates.replyAny (Request.any (crates.input 18)) run
+#logic_neg_find (changing := size) crates.replyAny (Request.any (crates.input 18)) run
 /--
 info: this value is excluded, since these can't hold together:
   guard 5: 8 ≤ aMon + bMon
@@ -72,7 +72,7 @@ needMon: how it has to change is only said for a request for any result (`Reques
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m171 needMon, direct.reply (Request.value (direct.input 8) (.ofNat 11)) run
+#logic_neg_find (changing := needMon) direct.reply (Request.value (direct.input 8) (.ofNat 11)) run
 /--
 info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
 certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
@@ -80,7 +80,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 lo: how it has to change is only said where the fast search answers
 -/
 #guard_msgs in
-#logic_m171 lo, partly.replyAny (Request.any (partly.input 5)) run
+#logic_neg_find (changing := lo) partly.replyAny (Request.any (partly.input 5)) run
 
 section Search
 

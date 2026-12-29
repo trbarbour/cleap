@@ -172,7 +172,7 @@ One line is new:
 needMon: exactly 1 less is enough (8)
 ```
 
-**Which of the two should you write?** `direct` is shorter to write and to read. Take `named` when you want to see the total by its name, or when you ask how an input has to change: that isn't read for a sum of more than two numbers.
+**Which of the two should you write?** `direct` is shorter to write and to read. Take `named` when you want to see the total by its name. `(changing := …)` works with both.
 
 ## Ben comes on one day only
 

@@ -41,14 +41,14 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find bounded.replyAny (Request.any (bounded.input 3 5)) runB
 
-/-! How an input has to change (step M167A) isn't read for such a query. The reply says so, and is the same otherwise. -/
+/-! How an input has to change is read for such a query too (step M171). The reply is the same otherwise. -/
 
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 3 ≤ 2·x
   guard 2: 2·x + x#2 ≤ 5
   guard 3: 2 ≤ x#2
-hi: how it has to change isn't read for a query that names sums, or whose result adds more than two numbers
+hi: exactly 1 more is enough (6)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
