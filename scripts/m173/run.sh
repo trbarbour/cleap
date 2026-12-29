@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Step M173 (doc/TASK-LEAN-AFTER-1314.md): the measurement behind doc/reports/REPORT-M173.md. Outside the build and CI. PROTOCOL.md says what is compared.
 #   scripts/m173/run.sh DIR    after `lake build`, and `pip install z3-solver`, on a machine that does nothing else. Everything but the times is the same in each run.
+#   scripts/m173/candidates.py DIR, then in scripts/m173 `M173=DIR/candidates.old lake lean Replay.lean`: the kernel on the derivations for the candidates
 #   scripts/m173/evidence.py scripts/m173/recorded [DIR]    reads the recorded run again, and says whether that of DIR is the same but for the times
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

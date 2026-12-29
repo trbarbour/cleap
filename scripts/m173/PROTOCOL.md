@@ -52,3 +52,5 @@ On the ten sets together, and again on `strange` alone:
 
 Reported without a rule: the controls; the recoveries that M30 or the command's finder also has, and those of one way alone; how each way stops; the rows that the sums make and those that `tidy` leaves out; the size of the derivations.
 **No command is changed.** Whether one should be is a question for Tim.
+
+**Afterwards, after both runs:** `candidates.py` and `Replay.lean` give the kernel each derivation of `tidy` and `sum` for a candidate, by itself. There was no rule for it. In the runs the compiled check accepted them.
