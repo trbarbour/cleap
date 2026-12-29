@@ -3,11 +3,10 @@
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
 
-**Latest Lean assignments after #1314** · [Review](doc/REVIEW-LEAN-AFTER-1314.md)
-and [dispatch](doc/TASK-LEAN-AFTER-1314.md#dispatch) supersede earlier Lean
-lists. Twenty-one independent starts on #1375. Reserve LU8 for usability.
-Prioritise M170, M171, M173, REP147, REP149, REP150 and REP153.
-The final-sum-only decision landed in #1372.
+**Latest Lean assignments after #1379** · [Review](doc/REVIEW-LEAN-AFTER-1379.md)
+and [dispatch](doc/TASK-LEAN-AFTER-1379.md#dispatch) supersede earlier Lean
+lists. Twenty-one independent starts on #1437. Reserve LU9 for usability.
+Prioritise M179–181 and REP158–162. Keep #1438 with its existing owner.
 
 One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
