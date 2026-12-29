@@ -1,0 +1,123 @@
+95 requests, 6 limits (0 is none), 1710 runs
+wrong replies: []
+the private copy with the command's policy has another text: []
+
+answered, by limit
+  one slow (48; 40 of them are decided by the search of one or all alternatives, the others at most by the table)
+          0: command 40, equal 40, remaining 40
+     200000: command 40, equal 40, remaining 40
+     100000: command 37, equal 37, remaining 40
+      50000: command 34, equal 34, remaining 40
+      20000: command 24, equal 24, remaining 24
+      10000: command 18, equal 18, remaining 18
+  all slow (9; 6 of them are decided by the search of one or all alternatives, the others at most by the table)
+          0: command 6, equal 6, remaining 6
+     200000: command 6, equal 6, remaining 6
+     100000: command 4, equal 4, remaining 5
+      50000: command 1, equal 1, remaining 3
+      20000: command 0, equal 0, remaining 0
+      10000: command 0, equal 0, remaining 0
+  tests (4; 2 of them are decided by the search of one or all alternatives, the others at most by the table)
+          0: command 2, equal 2, remaining 2
+     200000: command 2, equal 2, remaining 2
+     100000: command 2, equal 2, remaining 2
+      50000: command 2, equal 2, remaining 2
+      20000: command 2, equal 2, remaining 2
+      10000: command 2, equal 2, remaining 2
+  held (34; 24 of them are decided by the search of one or all alternatives, the others at most by the table)
+          0: command 26, equal 26, remaining 26
+     200000: command 26, equal 26, remaining 26
+     100000: command 25, equal 25, remaining 26
+      50000: command 24, equal 24, remaining 26
+      20000: command 21, equal 21, remaining 21
+      10000: command 9, equal 9, remaining 9
+  gained by `remaining` at 100000: ['yes_8_0(6)', 'yes_8_4(6)', 'yes_8_7(6)', 'yes_8_01234567(6)', 'held5_8_5(6)']
+  gained by `remaining` at 50000: ['yes_4_0(6)', 'yes_4_2(6)', 'yes_4_3(6)', 'yes_4_0123(6)', 'yes_8_0(6)', 'yes_8_4(6)', 'yes_8_7(6)', 'yes_8_01234567(6)', 'held5_4_3(6)', 'held5_8_5(6)']
+
+one slow alternative, by its place: answered with the command's policy
+  yes_2_0   4: yes  yes  yes  yes  yes  yes  6: yes  yes  yes  yes  open open
+  yes_2_1   4: yes  yes  yes  yes  yes  yes  6: yes  yes  yes  yes  open open
+  yes_4_0   4: yes  yes  yes  yes  yes  yes  6: yes  yes  yes  open open open
+  yes_4_2   4: yes  yes  yes  yes  yes  yes  6: yes  yes  yes  open open open
+  yes_4_3   4: yes  yes  yes  yes  yes  yes  6: yes  yes  yes  open open open
+  yes_8_0   4: yes  yes  yes  yes  yes  yes  6: yes  yes  open open open open
+  yes_8_4   4: yes  yes  yes  yes  yes  yes  6: yes  yes  open open open open
+  yes_8_7   4: yes  yes  yes  yes  yes  yes  6: yes  yes  open open open open
+  no_2_0    4: yes  yes  yes  yes  yes  open 6: no   no   no   no   open open
+  no_2_1    4: yes  yes  yes  yes  yes  yes  6: no   no   no   no   open open
+  no_4_0    4: yes  yes  yes  yes  yes  open 6: no   no   no   no   open open
+  no_4_2    4: yes  yes  yes  yes  yes  yes  6: no   no   no   no   open open
+  no_4_3    4: yes  yes  yes  yes  yes  yes  6: no   no   no   no   open open
+  no_8_0    4: yes  yes  yes  yes  yes  open 6: no   no   no   no   open open
+  no_8_4    4: yes  yes  yes  yes  yes  yes  6: no   no   no   no   open open
+  no_8_7    4: yes  yes  yes  yes  yes  yes  6: no   no   no   no   open open
+  open_2_0  4: yes  yes  yes  yes  yes  open 6: open open open open open open
+  open_2_1  4: yes  yes  yes  yes  yes  yes  6: open open open open open open
+  open_4_0  4: yes  yes  yes  yes  yes  open 6: open open open open open open
+  open_4_2  4: yes  yes  yes  yes  yes  yes  6: open open open open open open
+  open_4_3  4: yes  yes  yes  yes  yes  yes  6: open open open open open open
+  open_8_0  4: yes  yes  yes  yes  yes  open 6: open open open open open open
+  open_8_4  4: yes  yes  yes  yes  yes  yes  6: open open open open open open
+  open_8_7  4: yes  yes  yes  yes  yes  yes  6: open open open open open open
+
+what the parts spend, in thousands of heartbeats, with the command's policy
+  limit 0: 350 alternatives, median 0.8, most 11510; over their part 0, by up to 0
+    all alternatives and checks: most 92070 of 0; over that 0; alternatives cut off by their part 0
+    joint checks: 23, {'accepted': 23}, at most 32, and in the kernel 2432 of 0
+    table: 23, left for it at least 0, {'a reply': 23}
+  limit 200000: 350 alternatives, median 0.8, most 11510; over their part 14, by up to 5260
+    all alternatives and checks: most 92070 of 50000; over that 1; alternatives cut off by their part 0
+    joint checks: 23, {'accepted': 23}, at most 32, and in the kernel 2432 of 50000
+    table: 23, left for it at least 104514, {'a reply': 20, 'stopped': 3}
+  limit 100000: 393 alternatives, median 0.8, most 11510; over their part 56, by up to 8385
+    all alternatives and checks: most 92070 of 25000; over that 4; alternatives cut off by their part 18
+    joint checks: 23, {'accepted': 22, "the fast way used up its share of Lean's": 1}, at most 18, and in the kernel 2432 of 25000
+    table: 34, left for it at least 4514, {'a reply': 18, 'stopped': 16}
+  limit 50000: 406 alternatives, median 0.8, most 11510; over their part 87, by up to 9947
+    all alternatives and checks: most 92070 of 12500; over that 7; alternatives cut off by their part 32
+    joint checks: 23, {'accepted': 20, "the fast way used up its share of Lean's": 3}, at most 18, and in the kernel 2432 of 12500
+    table: 46, left for it at least 0, {'stopped': 30, 'a reply': 16}
+  limit 20000: 409 alternatives, median 0.8, most 11510; over their part 103, by up to 10885
+    all alternatives and checks: most 92070 of 5000; over that 28; alternatives cut off by their part 37
+    joint checks: 23, {"the fast way used up its share of Lean's": 11, 'accepted': 12}, at most 18, and in the kernel 2122 of 5000
+    table: 57, left for it at least 0, {'stopped': 47, 'a reply': 10}
+  limit 10000: 255 alternatives, median 0.6, most 10294; over their part 57, by up to 9981
+    all alternatives and checks: most 35945 of 2500; over that 36; alternatives cut off by their part 35
+    joint checks: 10, {'accepted': 6, "the fast way used up its share of Lean's": 4}, at most 7, and in the kernel 662 of 2500
+    table: 79, left for it at least 0, {'stopped': 66, 'a reply': 13}
+
+an alternative cut off by its part while the fast way had heartbeats left: 53: [('yes_2_0(4)', 20000), ('yes_2_0(6)', 20000), ('yes_2_1(6)', 20000), ('yes_4_0(4)', 50000), ('yes_4_0(4)', 20000), ('yes_4_0(6)', 50000), ('yes_4_0(6)', 20000), ('yes_4_2(6)', 50000), ('yes_4_2(6)', 20000), ('yes_4_3(6)', 50000), ('yes_4_3(6)', 20000), ('yes_8_0(4)', 100000), ('yes_8_0(4)', 50000), ('yes_8_0(4)', 20000), ('yes_8_0(6)', 100000), ('yes_8_0(6)', 50000), ('yes_8_0(6)', 20000), ('yes_8_4(6)', 100000), ('yes_8_4(6)', 50000), ('yes_8_4(6)', 20000), ('yes_8_7(6)', 100000), ('yes_8_7(6)', 50000), ('yes_8_7(6)', 20000), ('held0_4_2(6)', 50000), ('held0_4_2(6)', 20000), ('held0_8_6(6)', 100000), ('held0_8_6(6)', 50000), ('held0_8_6(6)', 20000), ('held1_4_3(6)', 50000), ('held1_4_3(6)', 20000), ('held1_8_1(6)', 100000), ('held1_8_1(6)', 50000), ('held1_8_1(6)', 20000), ('held2_4_3(6)', 50000), ('held2_4_3(6)', 20000), ('held2_8_1(6)', 100000), ('held2_8_1(6)', 50000), ('held2_8_1(6)', 20000), ('held3_4_0(6)', 50000), ('held3_4_0(6)', 20000), ('held3_8_3(6)', 100000), ('held3_8_3(6)', 50000), ('held3_8_3(6)', 20000), ('held4_4_2(6)', 50000), ('held4_4_2(6)', 20000), ('held4_8_1(6)', 100000), ('held4_8_1(6)', 50000), ('held4_8_1(6)', 20000), ('held5_4_3(6)', 50000), ('held5_4_3(6)', 20000), ('held5_8_5(6)', 100000), ('held5_8_5(6)', 50000), ('held5_8_5(6)', 20000)]
+
+medians of three, quiet
+  limit 200000, 31 requests: command 22.7 s, equal 22.1 s, remaining 22.9 s
+    no_4_0(4)        1014 ->    840 ms, yes -> yes
+    no_4_0(6)        1219 ->   1459 ms, no -> no
+    no_4_3(6)        1112 ->   1517 ms, no -> no
+    open_4_0(4)      1823 ->   1691 ms, yes -> yes
+    yes_4_3(6)        882 ->   1080 ms, yes -> yes
+  limit 50000, 42 requests: command 111.1 s, equal 112.2 s, remaining 80.9 s
+    halts(6)         3697 ->   3494 ms, open -> open
+    held0_4_2(6)     1486 ->    721 ms, yes -> yes
+    held11_4_0(6)     453 ->    568 ms, no -> no
+    held12_4_0(6)    8890 ->   7411 ms, yes -> yes
+    held13_4_1(6)    5105 ->   4790 ms, open -> open
+    held14_4_0(6)    6988 ->   7426 ms, open -> open
+    held15_4_0(6)    4744 ->   4510 ms, open -> open
+    held16_4_0(6)    5164 ->   5010 ms, open -> open
+    held1_4_3(6)     1672 ->    679 ms, yes -> yes
+    held2_4_3(6)     1897 ->    566 ms, yes -> yes
+    held3_4_0(6)     1881 ->    881 ms, yes -> yes
+    held4_4_2(6)     3396 ->    672 ms, yes -> yes
+    held5_4_3(6)     5112 ->    858 ms, open -> yes
+    no_4_0(4)         836 ->    985 ms, yes -> yes
+    no_4_0(6)        1302 ->   1144 ms, no -> no
+    no_4_0123(6)     5937 ->   5209 ms, open -> open
+    no_4_3(6)        1242 ->   1130 ms, no -> no
+    open_4_0(4)      2045 ->   1837 ms, yes -> yes
+    open_4_0(6)      5201 ->   5358 ms, open -> open
+    open_4_0123(6)   6323 ->   5715 ms, open -> open
+    open_4_2(6)      5657 ->   5259 ms, open -> open
+    yes_4_0(6)       5012 ->    968 ms, open -> yes
+    yes_4_0123(6)    5296 ->    862 ms, open -> yes
+    yes_4_2(6)       4620 ->    873 ms, open -> yes
+    yes_4_3(6)       5207 ->    888 ms, open -> yes

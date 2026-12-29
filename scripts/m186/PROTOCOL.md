@@ -29,3 +29,7 @@ Times: the requests with four alternatives and the tests, at 200,000 and 50,000,
 - `remaining` is worth proposing only if it loses no reply at any limit, and gains some. Each gain and loss is named.
 - Each request slower by more than 100 ms (median) is named.
 - No command changes in this step.
+
+## Changed after the freeze, before the times
+
+At 200,000 only the requests that the searches decide are timed. For the others the policies had spent the same number of heartbeats, and the table takes half a minute each time.

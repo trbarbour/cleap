@@ -98,11 +98,11 @@ def shares(out: Path) -> None:
 
 
 def timed(out: Path, repeat: int) -> None:
-    """The requests with four alternatives, at the command's limit and a quarter of it."""
+    """The requests with four alternatives, at a quarter of the command's limit, and at that limit those that a single alternative decides."""
     some = [r for r in requests() if r.group == "tests" or f"_4_" in r.key]
     sides = SIDES[repeat:] + SIDES[:repeat]
     lean(out, f"warm-{repeat}", some[:1], (200_000,), ",".join(sides))
-    write(out / f"time-{repeat}.jsonl", lean(out, f"t{repeat}", [*some], (200_000, 50_000), ",".join(sides)))
+    write(out / f"time-{repeat}.jsonl", [*lean(out, f"t{repeat}", some, (50_000,), ",".join(sides)), *lean(out, f"d{repeat}", [r for r in some if r.right != "open"], (200_000,), ",".join(sides))])
 
 
 def write(path: Path, rs: Iterable[Record]) -> None:
@@ -156,7 +156,7 @@ def tables(out: Path) -> None:
     print("\nanswered, by limit")
     for g in dict.fromkeys(group.values()):
         ks = [k for k in keys if group[k] == g]
-        print(f"  {g} ({len(ks)}; {sum(right[k] != 'open' for k in ks)} of them have a slow or easy alternative that decides)")
+        print(f"  {g} ({len(ks)}; {sum(right[k] != 'open' for k in ks)} of them are decided by the search of one or all alternatives, the others at most by the table)")
         for n in LIMITS:
             print(f"    {n:7}: " + ", ".join(f"{s} {sum(verdict(at[k, n, s]) != 'open' for k in ks)}" for s in SIDES))
     for n in LIMITS:
