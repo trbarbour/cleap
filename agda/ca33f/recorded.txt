@@ -1,0 +1,82 @@
+compared: 9697 families of up to 8 blocks, after every number of solves, all with the pairs that differ by position
+paid: all solves together. The families with fewer and with more solves than CA32R's client, those that are at some allowance behind it and ahead of it,
+those whose upper limit is larger and smaller in the end, and those that are done without the number. These are all at rest, with every pair solved.
+rounds and checkpoints | way | paid | fewer | more | behind | ahead | larger | smaller | without the number
+three rounds first, between the rounds | all earlier, CA32R | 69140 | 0 | 0 | 0 | 0 | 0 | 0 | 1161
+three rounds first, between the rounds | all earlier, each | 68266 | 325 | 0 | 0 | 48 | 0 | 0 | 1161
+three rounds first, between the rounds | all earlier, every 4 | 68866 | 113 | 0 | 0 | 18 | 0 | 0 | 1161
+three rounds first, between the rounds | all earlier, none | 69140 | 0 | 0 | 0 | 0 | 0 | 0 | 1161
+three rounds first, between the rounds | those that gain, CA32R | 69770 | 0 | 0 | 0 | 0 | 0 | 0 | 1113
+three rounds first, between the rounds | those that gain, each | 69286 | 288 | 0 | 0 | 75 | 0 | 0 | 1113
+three rounds first, between the rounds | those that gain, every 4 | 69666 | 70 | 0 | 0 | 24 | 0 | 0 | 1113
+three rounds first, between the rounds | those that gain, none | 69770 | 0 | 0 | 0 | 0 | 0 | 0 | 1113
+the upper limit first, between the rounds | all earlier, CA32R | 69052 | 0 | 0 | 0 | 0 | 0 | 0 | 1161
+the upper limit first, between the rounds | all earlier, each | 68194 | 319 | 0 | 0 | 48 | 0 | 0 | 1161
+the upper limit first, between the rounds | all earlier, every 4 | 68791 | 104 | 0 | 0 | 18 | 0 | 0 | 1161
+the upper limit first, between the rounds | all earlier, none | 69052 | 0 | 0 | 0 | 0 | 0 | 0 | 1161
+the upper limit first, between the rounds | those that gain, CA32R | 69688 | 0 | 0 | 0 | 0 | 0 | 0 | 1113
+the upper limit first, between the rounds | those that gain, each | 69221 | 278 | 0 | 0 | 77 | 0 | 0 | 1113
+the upper limit first, between the rounds | those that gain, every 4 | 69594 | 63 | 0 | 0 | 23 | 0 | 0 | 1113
+the upper limit first, between the rounds | those that gain, none | 69688 | 0 | 0 | 0 | 0 | 0 | 0 | 1113
+the upper limit first, after each solve | all earlier, CA32R | 67893 | 0 | 0 | 0 | 0 | 0 | 0 | 1151
+the upper limit first, after each solve | all earlier, each | 67044 | 316 | 0 | 0 | 14 | 0 | 0 | 1151
+the upper limit first, after each solve | all earlier, every 4 | 67637 | 102 | 0 | 0 | 4 | 0 | 0 | 1151
+the upper limit first, after each solve | all earlier, none | 67893 | 0 | 0 | 0 | 0 | 0 | 0 | 1151
+the upper limit first, after each solve | those that gain, CA32R | 68487 | 0 | 0 | 0 | 0 | 0 | 0 | 1103
+the upper limit first, after each solve | those that gain, each | 68025 | 274 | 0 | 1 | 28 | 0 | 0 | 1103
+the upper limit first, after each solve | those that gain, every 4 | 68396 | 61 | 0 | 0 | 1 | 0 | 0 | 1103
+the upper limit first, after each solve | those that gain, none | 68487 | 0 | 0 | 0 | 0 | 0 | 0 | 1103
+refused: 7 malformed requests
+what one request does. The upper limit first, the limits after as many solves as there are further blocks, and enough solves for all pairs and triples
+way: the choice, and how often there is a look in the tail. paid: pairs and triples; known after: solves after which the limits are those of the end;
+cells: looked up in the ledger; high: how often a high number of a triple is asked for; low: how often what is certain of one is; found: how often it is looked up if a triple has its answer;
+meet: steps along names in CA13H's store
+request | the number | way | allowed | proved | lower | upper | paid | known after | cells | high | low | found | meet
+14 + 13 + 13 planes | 4078 | all earlier, CA32R | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 1146381 | 404294 | 74974 | 2899 | 1697030
+14 + 13 + 13 planes | 4078 | all earlier, each | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 1095129 | 404294 | 68578 | 2911 | 1697030
+14 + 13 + 13 planes | 4078 | all earlier, every 4 | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 1095129 | 404294 | 68578 | 2911 | 1697030
+14 + 13 + 13 planes | 4078 | all earlier, none | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 1095129 | 404294 | 68578 | 2911 | 1697030
+14 + 13 + 13 planes | 4078 | those that gain, CA32R | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 1434069 | 615178 | 85946 | 2899 | 1697030
+14 + 13 + 13 planes | 4078 | those that gain, each | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 1382817 | 615178 | 79550 | 2911 | 1697030
+14 + 13 + 13 planes | 4078 | those that gain, every 4 | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 1382817 | 615178 | 79550 | 2911 | 1697030
+14 + 13 + 13 planes | 4078 | those that gain, none | 10660 | 247 | 4006 | 4078 | 2899 | 2899 | 1382817 | 615178 | 79550 | 2911 | 1697030
+40 lines in five directions | 64 | all earlier, CA32R | 10660 | 56 | 32 | 164 | 3924 | 2763 | 1379804 | 433989 | 94022 | 3924 | 718944
+40 lines in five directions | 64 | all earlier, each | 10660 | 56 | 32 | 164 | 3036 | 2451 | 1048668 | 333997 | 70340 | 3067 | 534052
+40 lines in five directions | 64 | all earlier, every 4 | 10660 | 56 | 32 | 164 | 3076 | 2490 | 1060989 | 338551 | 71081 | 3107 | 542367
+40 lines in five directions | 64 | all earlier, none | 10660 | 56 | 32 | 164 | 3924 | 2763 | 1319582 | 433989 | 86642 | 3955 | 718944
+40 lines in five directions | 64 | those that gain, CA32R | 10660 | 56 | 32 | 64 | 3800 | 2568 | 1219045 | 253471 | 97227 | 3800 | 475135
+40 lines in five directions | 64 | those that gain, each | 10660 | 56 | 32 | 64 | 2717 | 2139 | 867866 | 176158 | 69553 | 2758 | 467351
+40 lines in five directions | 64 | those that gain, every 4 | 10660 | 56 | 32 | 64 | 2764 | 2178 | 888725 | 181681 | 71035 | 2805 | 476683
+40 lines in five directions | 64 | those that gain, none | 10660 | 56 | 32 | 64 | 3800 | 2568 | 1162227 | 253471 | 90275 | 3837 | 475135
+40 blocks in a ring | 640 | all earlier, CA32R | 10660 | 703 | 640 | 640 | 77 | 77 | 18016 | 1 | 891 | 77 | 500425
+40 blocks in a ring | 640 | all earlier, each | 10660 | 703 | 640 | 640 | 77 | 77 | 18016 | 1 | 891 | 77 | 500425
+40 blocks in a ring | 640 | all earlier, every 4 | 10660 | 703 | 640 | 640 | 77 | 77 | 18016 | 1 | 891 | 77 | 500425
+40 blocks in a ring | 640 | all earlier, none | 10660 | 703 | 640 | 640 | 77 | 77 | 18016 | 1 | 891 | 77 | 500425
+40 blocks in a ring | 640 | those that gain, CA32R | 10660 | 703 | 640 | 640 | 77 | 77 | 18017 | 2 | 891 | 77 | 500425
+40 blocks in a ring | 640 | those that gain, each | 10660 | 703 | 640 | 640 | 77 | 77 | 18017 | 2 | 891 | 77 | 500425
+40 blocks in a ring | 640 | those that gain, every 4 | 10660 | 703 | 640 | 640 | 77 | 77 | 18017 | 2 | 891 | 77 | 500425
+40 blocks in a ring | 640 | those that gain, none | 10660 | 703 | 640 | 640 | 77 | 77 | 18017 | 2 | 891 | 77 | 500425
+6 blocks that fell behind | 14 | all earlier, CA32R | 35 | 0 | 14 | 15 | 31 | 31 | 2879 | 435 | 213 | 32 | 1804
+6 blocks that fell behind | 14 | all earlier, each | 35 | 0 | 14 | 15 | 31 | 31 | 2879 | 435 | 213 | 32 | 1804
+6 blocks that fell behind | 14 | all earlier, every 4 | 35 | 0 | 14 | 15 | 31 | 31 | 2879 | 435 | 213 | 32 | 1804
+6 blocks that fell behind | 14 | all earlier, none | 35 | 0 | 14 | 15 | 31 | 31 | 2879 | 435 | 213 | 32 | 1804
+6 blocks that fell behind | 14 | those that gain, CA32R | 35 | 0 | 14 | 15 | 35 | 31 | 3594 | 554 | 278 | 36 | 2155
+6 blocks that fell behind | 14 | those that gain, each | 35 | 0 | 14 | 15 | 34 | 31 | 3497 | 554 | 265 | 37 | 2077
+6 blocks that fell behind | 14 | those that gain, every 4 | 35 | 0 | 14 | 15 | 35 | 31 | 3503 | 554 | 265 | 38 | 2155
+6 blocks that fell behind | 14 | those that gain, none | 35 | 0 | 14 | 15 | 35 | 31 | 3503 | 554 | 265 | 38 | 2155
+20 rows and 20 columns | 2160 | all earlier, CA32R | 10660 | 380 | 2160 | 2160 | 400 | 400 | 103334 | 20084 | 7536 | 400 | 121560
+20 rows and 20 columns | 2160 | all earlier, each | 10660 | 380 | 2160 | 2160 | 400 | 400 | 103334 | 20084 | 7536 | 400 | 121560
+20 rows and 20 columns | 2160 | all earlier, every 4 | 10660 | 380 | 2160 | 2160 | 400 | 400 | 103334 | 20084 | 7536 | 400 | 121560
+20 rows and 20 columns | 2160 | all earlier, none | 10660 | 380 | 2160 | 2160 | 400 | 400 | 103334 | 20084 | 7536 | 400 | 121560
+20 rows and 20 columns | 2160 | those that gain, CA32R | 10660 | 380 | 2160 | 2160 | 400 | 400 | 123309 | 40059 | 7536 | 400 | 121560
+20 rows and 20 columns | 2160 | those that gain, each | 10660 | 380 | 2160 | 2160 | 400 | 400 | 123309 | 40059 | 7536 | 400 | 121560
+20 rows and 20 columns | 2160 | those that gain, every 4 | 10660 | 380 | 2160 | 2160 | 400 | 400 | 123309 | 40059 | 7536 | 400 | 121560
+20 rows and 20 columns | 2160 | those that gain, none | 10660 | 380 | 2160 | 2160 | 400 | 400 | 123309 | 40059 | 7536 | 400 | 121560
+10 blocks with one bit each | 1023 | all earlier, CA32R | 165 | 0 | 896 | 1792 | 165 | 53 | 57394 | 12092 | 5125 | 166 | 38305
+10 blocks with one bit each | 1023 | all earlier, each | 165 | 0 | 896 | 1792 | 165 | 53 | 57394 | 12092 | 5125 | 166 | 38305
+10 blocks with one bit each | 1023 | all earlier, every 4 | 165 | 0 | 896 | 1792 | 165 | 53 | 57394 | 12092 | 5125 | 166 | 38305
+10 blocks with one bit each | 1023 | all earlier, none | 165 | 0 | 896 | 1792 | 165 | 53 | 57394 | 12092 | 5125 | 166 | 38305
+10 blocks with one bit each | 1023 | those that gain, CA32R | 165 | 0 | 896 | 1792 | 165 | 53 | 55254 | 10288 | 5077 | 166 | 38305
+10 blocks with one bit each | 1023 | those that gain, each | 165 | 0 | 896 | 1792 | 165 | 53 | 55254 | 10288 | 5077 | 166 | 38305
+10 blocks with one bit each | 1023 | those that gain, every 4 | 165 | 0 | 896 | 1792 | 165 | 53 | 55254 | 10288 | 5077 | 166 | 38305
+10 blocks with one bit each | 1023 | those that gain, none | 165 | 0 | 896 | 1792 | 165 | 53 | 55254 | 10288 | 5077 | 166 | 38305
