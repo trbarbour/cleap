@@ -49,7 +49,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 6·x ≤ 4
-  guard 2: 1 ≤ x
+  guard 1: 4 ≤ 6·x
 with lid = 0: size: exactly 3 more is enough (12); exactly 3 less is enough (6). Both are equally far
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
@@ -58,7 +58,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 6·x ≤ 3
-  guard 2: 1 ≤ x
+  guard 1: 3 ≤ 6·x
 with lid = 0: size: exactly 4 more is enough (12); exactly 2 less is enough (6)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
@@ -69,7 +69,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 6·x ≤ 4
-  guard 2: 1 ≤ x
+  guard 1: 4 ≤ 6·x
 with lid = 7: size: no number helps while the other inputs stay as they are
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
@@ -78,7 +78,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 6·x ≤ 4
-  guard 2: 1 ≤ x
+  guard 1: 4 ≤ 6·x
 with lid = 3: no change of size is needed
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
