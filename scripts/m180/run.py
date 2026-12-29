@@ -292,6 +292,13 @@ def judge(a: Ask, place: int, up: bool, said: dict[str, Any], right: Truth) -> l
             return [k]
 
 
+def changed(said: dict[str, Any], count: int) -> list[dict[str, Any]]:
+    """Wrong answers made from a right and exact one: the number one further or one nearer, and each other alternative. `never` becomes a number, and a number becomes `never`."""
+    if said["kind"] == "never":
+        return [{**said, "kind": "exactly", "n": 1, "way": 0}]
+    return [{**said, "n": said["n"] + d} for d in (1, -1)] + [{**said, "way": w} for w in range(count) if w != said["way"]] + [{**said, "kind": "never"}]
+
+
 def tables(path: Path, times: Path | None) -> None:
     every = asks()
     rows = [json.loads(x) for x in path.read_text().splitlines()]
@@ -299,7 +306,7 @@ def tables(path: Path, times: Path | None) -> None:
     missed: list[str] = []
     kinds: dict[str, Counter[str]] = {}
     alone: dict[int, list[tuple[int, int]]] = {}
-    later = ties = apart = same = 0
+    later = ties = apart = same = made = seen = 0
     for r in rows:
         a = every[r["index"]]
         assert (a.group, a.key) == (r["group"], r["key"])
@@ -307,6 +314,8 @@ def tables(path: Path, times: Path | None) -> None:
         k = kinds.setdefault(a.group, Counter())
         k["asked"] += 1
         k[r["said"]] += 1
+        if r["said"] == "table" and a.group == "stops" and not ways(a.today):
+            continue  # The trap stops the plain search at today's number already, so there is no line about a change.
         if r["said"] not in ("yes", "no") or (r["said"] == "yes") != bool(ways(a.today)):
             wrong.append(f"{a.group}, {a.key}: says {r['said']}")
         if not a.settled:
@@ -327,6 +336,11 @@ def tables(path: Path, times: Path | None) -> None:
                 name = f"{a.group}, {a.key}, {a.names[place]} {'up' if up else 'down'}"
                 wrong += [f"{name}: {b}" for b in judge(a, place, up, said, right)]
                 k[said["kind"]] += 1
+                for bad in changed(said, a.count) if said["kind"] in ("exactly", "never") else []:
+                    if bad["kind"] == "exactly" and bad["n"] == right.n and bad["way"] in right.ways:
+                        continue  # A tie: that is right too.
+                    made += 1
+                    seen += bool(judge(a, place, up, bad, right))
                 if said["kind"] not in ("exactly", "never"):
                     missed.append(f"{name}: {said['kind']} {said['n']}, at least {said['least']}, open {[w + 1 for w in said['open_']]}; right is {right.n}")
                 if said["kind"] == "exactly":
@@ -335,13 +349,14 @@ def tables(path: Path, times: Path | None) -> None:
                 alone.setdefault(a.count, []).append((sum(said["searches"]), sum(said["alone"])))
             if all(t.n is not None for t in nearest) and not nearest[0].ways & nearest[1].ways:
                 apart += 1
-    print(f"{'group':8s} {'asked':>5s} {'yes':>4s} {'no':>4s} | {'exactly':>7s} {'never':>6s} {'enough':>6s} {'atLeast':>7s} {'other':>6s}")
+    print(f"{'group':8s} {'asked':>5s} {'yes':>4s} {'no':>4s} {'table':>5s} | {'exactly':>7s} {'never':>6s} {'enough':>6s} {'atLeast':>7s} {'other':>6s}")
     for g, k in kinds.items():
-        other = sum(n for x, n in k.items() if x not in ("asked", "yes", "no", "exactly", "never", "enough", "atLeast", "same"))
-        print(f"{g:8s} {k['asked']:5d} {k['yes']:4d} {k['no']:4d} | {k['exactly']:7d} {k['never']:6d} {k['enough']:6d} {k['atLeast']:7d} {other:6d}")
+        other = sum(n for x, n in k.items() if x not in ("asked", "yes", "no", "table", "exactly", "never", "enough", "atLeast", "same"))
+        print(f"{g:8s} {k['asked']:5d} {k['yes']:4d} {k['no']:4d} {k['table']:5d} | {k['exactly']:7d} {k['never']:6d} {k['enough']:6d} {k['atLeast']:7d} {other:6d}")
     print(f"\nexact answers where several alternatives are nearest: {ties}; one that isn't the first of them is named: {later}")
     print(f"inputs where a smaller and a larger number help, by different alternatives: {apart}")
     print(f"lines without choices that are the command's, letter by letter: {same}")
+    print(f"wrong answers made for a control: {made}, noticed: {seen}")
     print("\nalternatives: directions, searches in all, and if each alternative were asked for its own nearest number")
     for n, xs in sorted(alone.items()):
         print(f"  {n}: {len(xs):4d} {sum(x for x, _ in xs):5d} {sum(y for _, y in xs):5d}; most in one direction {max(x for x, _ in xs)}, {max(y for _, y in xs)}")

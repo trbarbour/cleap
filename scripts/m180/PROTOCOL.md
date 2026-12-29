@@ -32,3 +32,5 @@ Any result, and where there is none, every public input in both directions.
 - `run.py time`, one process alone: ride, boxes, pairUp, eight, stops, five rounds in turn, medians. The time for one input, against the number of alternatives, and what is left for reading and for the kernel. Nothing is slower unless it is asked for, so there is no threshold. Every input over 1 second is named.
 
 One JSON line for each request is kept in `runs.jsonl` and in `times.jsonl`.
+
+**Changed after the run**: `run.py` first called a plain reply from the table wrong everywhere. In `stops` at 4 and 5 (not `behind`) the trap already stops the plain search at today's number, so the command asks the table and there is no "no" to start from. These six requests are counted as `table`. No question and no other rule was changed.
