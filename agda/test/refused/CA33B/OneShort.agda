@@ -2,7 +2,7 @@
 
 -- Step CA33B: the longest open path has five questions after one decision, and four aren't enough.
 -- expect: UnequalTerms
--- because: cut != exhausted
+-- because: [] != (0 , 1) ∷ []
 module CA33B.OneShort where
 
 open import Kics.Base
