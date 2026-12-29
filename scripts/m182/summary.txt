@@ -1,0 +1,159 @@
+
+new: 4500 requests
+  written    251 open,    3 gained,  15 lost,    18.6 s,      560 million heartbeats
+  now        239 open,    0 gained,   0 lost,    17.4 s,      522 million heartbeats
+  easy       224 open,   16 gained,   1 lost,    16.7 s,      494 million heartbeats
+  once       239 open,    0 gained,   0 lost,    18.4 s,      544 million heartbeats
+  retry       79 open,  160 gained,   0 lost,    22.8 s,      623 million heartbeats
+  a second search ran 239 times, and both stopped 79 times; answers {'y': 157, 'n': 3}
+  what stopped `now`: {'-ds': 156, '-df': 41, '-dsf': 37, '-d': 3, '-dsr': 1, '-dr': 1}
+  `easy` answers and `retry` doesn't: []
+  lost by the division of step M174: new|mixed:30, y; with the second search y
+  lost by the division of step M174: new|back:1188, y; with the second search y
+  lost by the division of step M174: new|back:1428, y; with the second search y
+
+new common: 3000 requests
+  written    583 open,    0 gained, 583 lost,    29.0 s,      832 million heartbeats
+  now          0 open,    0 gained,   0 lost,     0.1 s,        0 million heartbeats
+  easy         0 open,    0 gained,   0 lost,     0.0 s,        0 million heartbeats
+  once         0 open,    0 gained,   0 lost,     0.0 s,        0 million heartbeats
+  retry        0 open,    0 gained,   0 lost,     0.1 s,        0 million heartbeats
+  a second search ran 0 times, and both stopped 0 times; answers {}
+  what stopped `now`: {}
+  `easy` answers and `retry` doesn't: []
+
+new plain: 1360 requests
+  written    440 open,    0 gained,  24 lost,    48.7 s,     1329 million heartbeats
+  now        416 open,    0 gained,   0 lost,    48.9 s,     1305 million heartbeats
+  easy       416 open,    0 gained,   0 lost,    56.8 s,     1500 million heartbeats
+  once       416 open,    0 gained,   0 lost,    56.8 s,     1500 million heartbeats
+  retry      410 open,    6 gained,   0 lost,    49.9 s,     1345 million heartbeats
+  a second search ran 67 times, and both stopped 61 times; answers {'y': 5, 'n': 1}
+  what stopped `now`: {'-dfp': 162, '-t': 110, '-dp': 73, '-df': 56, '-dsf': 5, '-ds': 5, '-dfsp': 2, '-dsfp': 1, '-st': 1, '-dfr': 1}
+  `easy` answers and `retry` doesn't: []
+
+seen: 4500 requests
+  written    239 open,    5 gained,  16 lost,    19.2 s,      566 million heartbeats
+  now        228 open,    0 gained,   0 lost,    17.8 s,      527 million heartbeats
+  easy       213 open,   15 gained,   0 lost,    17.6 s,      515 million heartbeats
+  once       228 open,    0 gained,   0 lost,    18.9 s,      551 million heartbeats
+  retry       69 open,  159 gained,   0 lost,    22.9 s,      622 million heartbeats
+  a second search ran 227 times, and both stopped 68 times; answers {'y': 156, 'n': 3}
+  what stopped `now`: {'-ds': 142, '-dsf': 43, '-df': 40, '-dfp': 1, '-dr': 1, '-d': 1}
+  `easy` answers and `retry` doesn't: ['seen|front:1474']
+  lost by the division of step M174: seen|mixed:1118, y; with the second search y
+  lost by the division of step M174: seen|mixed:1188, y; with the second search y
+  lost by the division of step M174: seen|back:417, y; with the second search y
+  lost by the division of step M174: seen|back:756, y; with the second search y
+  lost by the division of step M174: seen|front:295, y; with the second search y
+
+lost: 39 requests
+  written     23 open,    0 gained,   1 lost,     0.6 s,       15 million heartbeats
+  now         22 open,    0 gained,   0 lost,     0.6 s,       15 million heartbeats
+  easy        22 open,    0 gained,   0 lost,     0.6 s,       15 million heartbeats
+  once        22 open,    0 gained,   0 lost,     0.6 s,       15 million heartbeats
+  retry        9 open,   13 gained,   0 lost,     1.3 s,       27 million heartbeats
+  a second search ran 22 times, and both stopped 9 times; answers {'y': 13}
+  what stopped `now`: {'-ds': 13, '-dsf': 8, '-dfs': 1}
+  `easy` answers and `retry` doesn't: []
+
+command: 615 requests, a second search in 555
+  open   -> open      87
+  open   -> search    28
+  table  -> search   310
+  table  -> table    190
+  verdicts: {'yy': 493, '-y': 21, '--': 87, 'nn': 7, '-n': 7}
+  GAINED: lost|gained mixed:236: - -> y, 13924 -> 89 ms
+  GAINED: new plain|digits:185: - -> n, 23218 -> 203 ms
+  GAINED: new|back:112: - -> y, 22009 -> 138 ms
+  GAINED: new|back:1179: - -> y, 41206 -> 603 ms
+  GAINED: new|back:763: - -> y, 37723 -> 253 ms
+  GAINED: new|front:1102: - -> y, 20346 -> 428 ms
+  GAINED: new|front:1157: - -> y, 37585 -> 330 ms
+  GAINED: new|front:1286: - -> y, 13492 -> 158 ms
+  GAINED: new|front:1468: - -> y, 22378 -> 219 ms
+  GAINED: new|front:163: - -> n, 24653 -> 1419 ms
+  GAINED: new|front:549: - -> y, 10313 -> 121 ms
+  GAINED: new|front:880: - -> n, 35082 -> 202 ms
+  GAINED: new|front:884: - -> y, 11167 -> 227 ms
+  GAINED: new|mixed:0: - -> y, 32004 -> 156 ms
+  GAINED: new|mixed:376: - -> n, 29237 -> 301 ms
+  GAINED: new|mixed:860: - -> y, 23226 -> 184 ms
+  GAINED: new|mixed:975: - -> y, 18883 -> 469 ms
+  GAINED: seen|back:1225: - -> y, 10491 -> 186 ms
+  GAINED: seen|back:238: - -> n, 33227 -> 186 ms
+  GAINED: seen|back:582: - -> y, 12152 -> 178 ms
+  GAINED: seen|front:1117: - -> y, 30889 -> 177 ms
+  GAINED: seen|front:1394: - -> y, 8958 -> 153 ms
+  GAINED: seen|front:465: - -> y, 10865 -> 113 ms
+  GAINED: seen|front:660: - -> n, 21716 -> 211 ms
+  GAINED: seen|mixed:1387: - -> y, 12516 -> 859 ms
+  GAINED: seen|mixed:375: - -> n, 27593 -> 177 ms
+  GAINED: seen|mixed:393: - -> y, 37721 -> 254 ms
+  GAINED: seen|mixed:693: - -> y, 10524 -> 156 ms
+
+asked: 877 requests, a second search in 0
+  open   -> open      38
+  search -> search   787
+  table  -> table     52
+  verdicts: {'nn': 548, 'yy': 291, '--': 38}
+
+sweep: 941 requests, a second search in 7
+  open   -> open      62
+  search -> search   782
+  table  -> search     1
+  table  -> table     96
+  verdicts: {'nn': 546, 'yy': 333, '--': 62}
+
+under: 67 requests with small limits (as in `maxHeartbeats`)
+    1000: settled 7 now, 7 with a second search
+          lost: ['new|front:1177']
+          gained: ['seen|front:1400']
+    2000: settled 34 now, 26 with a second search
+          lost: ['new|back:977', 'new|front:918', 'new|mixed:1148', 'new|mixed:1376', 'seen|back:931', 'seen|front:1248', 'seen|front:589', 'seen|front:675']
+          gained: []
+    5000: settled 57 now, 59 with a second search
+          lost: ['new|front:1360']
+          gained: ['retry|mixed:236', 'new|front:884', 'seen|front:1484']
+   10000: settled 59 now, 62 with a second search
+          lost: []
+          gained: ['retry|mixed:236', 'new|front:884', 'seen|front:1484']
+   20000: settled 62 now, 64 with a second search
+          lost: []
+          gained: ['retry|mixed:236', 'new|front:884']
+   50000: settled 62 now, 64 with a second search
+          lost: []
+          gained: ['retry|mixed:236', 'new|front:884']
+  contradictions: []
+
+time, the search alone: medians of three, 306 new requests with a second search
+  written    9.5 s; median 14, 95% 96, most 367 ms
+  now        9.4 s; median 14, 95% 96, most 365 ms
+  easy      10.0 s; median 14, 95% 100, most 434 ms
+  once      10.2 s; median 15, 95% 101, most 447 ms
+  retry     15.4 s; median 31, 95% 140, most 426 ms
+  the second search: median 12, 95% 59, most 95 ms
+
+time, the private copy of the command: medians of three, 100 requests
+  now      255.4 s,    2243 million heartbeats; median 392, 95% 17995, most 34417 ms
+  again    261.6 s,    2243 million heartbeats; median 383, 95% 17411, most 37219 ms
+  retry     81.9 s,     715 million heartbeats; median 195, 95% 4126, most 6937 ms
+  answered by the second search: 62, 187.0 -> 9.2 s; the difference: median -172, 95% -75, most -60 ms
+  not: 38, 68.4 -> 72.7 s; the difference: median 80, 95% 424, most 540 ms
+  slower by more than 100 ms:
+    new plain|purse:61     4045 ->   4585 ms (again 4559), - -> -
+    new plain|purse:85     3584 ->   4047 ms (again 3818), - -> -
+    new plain|purse:45     3933 ->   4356 ms (again 3996), - -> -
+    new plain|purse:148    4502 ->   4895 ms (again 4488), - -> -
+    new plain|purse:108    2352 ->   2723 ms (again 2268), - -> -
+    new plain|purse:103    3057 ->   3287 ms (again 3058), - -> -
+    new|front:19            377 ->    538 ms (again 373), y -> y
+    new plain|purse:158    3336 ->   3496 ms (again 3323), - -> -
+    new|back:973            306 ->    465 ms (again 303), y -> y
+    new|mixed:177           487 ->    642 ms (again 502), y -> y
+    new plain|thick:176     712 ->    850 ms (again 721), y -> y
+    new|back:530            513 ->    639 ms (again 522), y -> y
+    new plain|thick:89     2050 ->   2175 ms (again 2140), y -> y
+    new|front:1072          472 ->    597 ms (again 467), y -> y
+    new plain|purse:216    2196 ->   2319 ms (again 2235), - -> -
+    new plain|purse:5      3188 ->   3303 ms (again 3276), - -> -

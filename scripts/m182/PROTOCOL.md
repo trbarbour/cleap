@@ -30,3 +30,9 @@ Whether a recovered point changes the final answer: the table may have given one
 - `retry` is worth proposing if no reply is lost at that limit, and the requests with a second search take no longer in all than before, in the command. Losses below that limit are listed with it.
 - Each request slower by more than 100 ms (median) is named.
 - Whatever comes out, no command changes in this step. That would be a question for Tim.
+
+## Changed after the freeze, before the times
+
+- `sweep` and `under` write step M143A's input files into a directory of their own. Their first start had stopped on a name that was taken.
+- `verdict` knows four more openings of the table's replies, all for "no result". No reply changed.
+- `time` asks all new requests with a second search in the search alone, but in the command 100 of them by lot (seed 1821). The table takes 10 to 40 s for some, so all of them with three repeats would take an hour and a half.

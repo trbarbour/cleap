@@ -33,8 +33,19 @@ open Cleap.Bridge.M175Round
 
 /-! ## Two divisions are one -/
 
+/-- Core's `Int.ediv_ediv_of_nonneg` uses the axiom of choice. -/
+theorem div_div (d e : Nat) (x : Int) : x / (d : Int) / (e : Int) = x / ((d * e : Nat) : Int) := by
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · rw [Nat.zero_mul, Int.natCast_zero, Int.ediv_zero, Int.zero_ediv]
+  rcases Nat.eq_zero_or_pos e with rfl | he
+  · rw [Nat.mul_zero, Int.natCast_zero, Int.ediv_zero, Int.ediv_zero]
+  have key (q : Int) : q ≤ x / (d : Int) / (e : Int) ↔ q ≤ x / ((d * e : Nat) : Int) := by
+    rw [Int.le_ediv_iff_mul_le (Int.natCast_pos.mpr he), Int.le_ediv_iff_mul_le (Int.natCast_pos.mpr hd), Int.le_ediv_iff_mul_le (Int.natCast_pos.mpr (Nat.mul_pos hd he)), Int.natCast_mul, Int.mul_assoc,
+      Int.mul_comm (e : Int)]
+  exact Int.le_antisymm ((key _).mp (Int.le_refl _)) ((key _).mpr (Int.le_refl _))
+
 theorem divide_divide (d e : Nat) (r : Row) : divide e (divide d r) = divide (d * e) r := by
-  have key (x : Int) : x / (d : Int) / (e : Int) = x / ((d * e : Nat) : Int) := by rw [Int.ediv_ediv_of_nonneg (Int.natCast_nonneg d), Int.natCast_mul]
+  have key := div_div d e
   refine Prod.ext ?_ ?_
   · show (r.1.map (· / (d : Int))).map (· / (e : Int)) = r.1.map (· / ((d * e : Nat) : Int))
     rw [List.map_map]
@@ -47,7 +58,9 @@ theorem divide_divide (d e : Nat) (r : Row) : divide e (divide d r) = divide (d 
 /-- What is left of a coefficient that is smaller than the divisor. -/
 theorem small_div {D : Nat} {c : Int} (h : c.natAbs < D) : c / (D : Int) = if c < 0 then -1 else 0 := by
   split
-  · rw [Int.ediv_eq_iff_of_pos (by omega)]; omega
+  · have h1 := (Int.le_ediv_iff_mul_le (a := -1) (b := c) (c := (D : Int)) (by omega)).mpr (by omega)
+    have h2 := mt (Int.le_ediv_iff_mul_le (a := 0) (b := c) (c := (D : Int)) (by omega)).mp (by omega)
+    omega
   · exact Int.ediv_eq_zero_of_lt (by omega) (by omega)
 
 /-- A row that asks for nothing. -/

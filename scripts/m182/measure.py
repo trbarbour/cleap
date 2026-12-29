@@ -205,9 +205,9 @@ def asked(out: Path) -> None:
 
 def sweep(out: Path) -> None:
     ask = MAKE.asking(("now", "retry"), 1, "alone", lambda _: True)
-    own = MAKE.sample(out)
-    del own
-    write(out / "sweep.jsonl", trials(out, "sweep", [*MAKE.sums(ask), *MAKE.clients(ask), *MAKE.samples(out, ask, 7)]))
+    inputs = out / "inputs"  # that step's program writes its requests here
+    inputs.mkdir(exist_ok=True)
+    write(out / "sweep.jsonl", trials(out, "sweep", [*MAKE.sums(ask), *MAKE.clients(ask), *MAKE.samples(inputs, ask, 7)]))
 
 
 def under(out: Path) -> None:
@@ -216,18 +216,19 @@ def under(out: Path) -> None:
     searched = [k for k, r in rs.items() if r["now"]["missed"]]
     table = [k for k in searched if settled(r := rs[k]["now"]) and not by_search(r)]
     found = [k for k in searched if by_search(rs[k]["retry"])]
-    r = random.Random(SEED)
-    keys = sorted({*r.sample(table, min(30, len(table))), *r.sample(found, min(20, len(found)))})
+    dice = random.Random(SEED)
+    keys = sorted({*dice.sample(table, min(30, len(table))), *dice.sample(found, min(20, len(found)))})
     ask = "".join(f'trial_under {limit} KEY TURN "now,retry" TERM\n' for limit in LIMITS)
     m161 = load("m161_make", HERE.parent / "m161" / "make.py")
     m161.SWEEP = ("now", "retry")
-    write(out / "under.jsonl", trials(out, "under", [*((f"s{i}", t) for i, (_, t) in enumerate(m161.under(out))), *written(keys, out, "u", ask, 4)]))
+    write(out / "under.jsonl", trials(out, "under", [*((f"s{i}", t) for i, (_, t) in enumerate(m161.under(out / "inputs"))), *written(keys, out, "u", ask, 4)]))
 
 
 def timed(out: Path, repeat: int) -> None:
     every = lines(out)
     keys = [k for k, r in alone_rows(out).items() if r["now"].missed and k.startswith("new")]
     (out / f"time-alone-{repeat}.tsv").write_text(orders(out, f"time-alone-{repeat}", [(k, every[k]) for k in keys]))
+    keys = sorted(random.Random(SEED).sample(keys, 100))  # all of them would take an hour and a half
     ask = f'trial KEY {repeat}TURN alone "now,again,retry" TERM\n'
     [(name, body)] = written(keys, out, "t", ask, 1000)
     at = body.index("trial ")
@@ -256,7 +257,7 @@ def verdict(r: Record) -> str:
         return "-"
     said = [x for x in text(r).splitlines() if not x.startswith("asked the query's table")]
     yes = any(x.startswith(("has a result", "this value is a result", "the value is a result", "it has this value")) for x in said)
-    no = any(x.startswith(("no result", "this value is excluded")) or "no result" in x for x in said[:2])
+    no = any(x.startswith(("no result", "this value is excluded", "certified: ", "excluded: ", "unattainable: ")) or "no result" in x for x in said[:2])
     return "y" if yes and not no else "n" if no and not yes else "?"
 
 
@@ -309,8 +310,8 @@ def table_replies(out: Path, name: str) -> None:
     rs = by_key(records(out, name))
     print(f"\n{name}: {len(rs)} requests, a second search in {sum(r['now']['missed'] for r in rs.values())}")
     how = Counter((("search" if by_search(r["now"]) else "table" if settled(r["now"]) else "open"), ("search" if by_search(r["retry"]) else "table" if settled(r["retry"]) else "open")) for r in rs.values())
-    for (a, b), k in sorted(how.items()):
-        print(f"  {a:7}-> {b:7}{k:5}")
+    for (a, b), count in sorted(how.items()):
+        print(f"  {a:7}-> {b:7}{count:5}")
     print("  verdicts:", dict(Counter(verdict(r["now"]) + verdict(r["retry"]) for r in rs.values())))
     for k, r in rs.items():
         a, b = verdict(r["now"]), verdict(r["retry"])
@@ -332,7 +333,7 @@ def table_under(out: Path) -> None:
 
 
 def table_time(out: Path) -> None:
-    alone_runs = [dict(map(row, read(out, f"time-alone-{k}.tsv").splitlines())) for k in range(3)]
+    alone_runs = [dict(map(row, read(out, f"time-alone-{repeat}.tsv").splitlines())) for repeat in range(3)]
     print(f"\ntime, the search alone: medians of three, {len(alone_runs[0])} new requests with a second search")
     for s in SETTINGS:
         ms = [statistics.median(a[k][s].us for a in alone_runs) / 1000 for k in alone_runs[0]]
