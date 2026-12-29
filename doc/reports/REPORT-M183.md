@@ -63,7 +63,19 @@ The questions and rules were committed before the run (`PROTOCOL.md`).
 
 ## 4. Time
 
-TIME
+One process with nothing beside it, five rounds in turn, the median of each question, in ms: middle, 95% and slowest. The questions were chosen before the run.
+
+| Questions | | The second change, from today's request | Step M172's reader, where it reads the query | The whole reply for the request written again |
+| --- | ---: | --- | --- | --- |
+| Step M172's 33 | 33 | 441, 800, 803 | 122, 699, 728 | 731, 1,144, 1,216 |
+| Step M171's desk | 34 | 139, 184, 185 | 132, 150, 150 (11 of them) | 211, 273, 273 |
+| `twice` | 10 | 61, 78, 78 | | 92, 109, 109 |
+| `shift` | 4 | 66, 69, 69 | | 92, 92, 92 |
+| `crates` | 5 | 66, 98, 98 | | 99, 141, 141 |
+
+- **Reading named sums costs time where step M172's reader would do.** Question by question it is 59 ms slower in the middle and 334 ms at most. **14 of the 18 questions about the six large desks lose more than 100 ms**, between 116 and 334, and `summary.txt` names each. Those desks have no named sums, so step M172's reader could go first there.
+- Writing the request again takes longer because it is searched for a plan first. That isn't a faster search here.
+- Nothing that exists today gets slower, and no question takes a second.
 
 ## 5. What isn't shown
 
