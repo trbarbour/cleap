@@ -56,13 +56,16 @@ def ofStop : Stop → String
   | .wide _ => "w"
   | .before => "b"
 
+/-- Step M23's check, run on a derivation. `Good` has a proof that the check accepts it, but a proof does no work when compiled, and `oneSum` and the finders do run the check. -/
+def checked (r : Request) (D : Derivation) : Answer := if check r.unknowns (consOf r.rows) D = Option.none then .proof D else .none "x"
+
 /-- Step M53 and step M160's derivation, as step M169's `once`. -/
 def m53 (limit : Nat) (r : Request) : Answer :=
   let o := run limit r.unknowns (orderOf r.unknowns) r.rows
-  if h : shows o = true then .proof (evidence o r.wide h).1 else .none "."
+  if h : shows o = true then checked r (evidence o r.wide h).1 else .none "."
 
 def on (c : Care) (limit : Nat) (r : Request) : Answer := match onward c limit (run limit r.unknowns (orderOf r.unknowns) r.rows) r.wide with
-  | .ok D => .proof D.1
+  | .ok D => checked r D.1
   | .error e => .none (ofStop e)
 
 /-- `w`, unless a solution is seen first. -/
@@ -70,7 +73,7 @@ def unseen (w : Request → Answer) (r : Request) : Answer := if seen r.unknowns
 
 /-- The new search from the start, without step M53. -/
 def direct (limit : Nat) (r : Request) : Answer := match refute .tidy limit r.unknowns (List.range r.unknowns) r.rows r.wide with
-  | .ok D => .proof D.1
+  | .ok D => checked r D.1
   | .error e => .none (ofStop e)
 
 /-- Step M30's finder with its own limits. -/
@@ -92,10 +95,10 @@ def sum (r : Request) : Answer := match oneSum 1000 r.unknowns r.rows with
   | some D => .proof D.1
   | none => .none "."
 
-/-- Step M53, and one sum where it shows nothing. -/
-def both (limit : Nat) (r : Request) : Answer := match joined 1000 (run limit r.unknowns (orderOf r.unknowns) r.rows) r.wide with
-  | some D => .proof D.1
-  | none => .none "."
+/-- Step M53, and one sum where it shows nothing: `joined`, and the check where `joined` only has a proof. -/
+def both (limit : Nat) (r : Request) : Answer :=
+  let o := run limit r.unknowns (orderOf r.unknowns) r.rows
+  if h : shows o = true then checked r (evidence o r.wide h).1 else sum r
 
 def ways (limit : Nat) : Array (Request → Answer) := #[m53 limit, on .plain limit, on .tidy limit, direct limit, unseen (m53 limit), unseen (on .tidy limit), m30, bounded, unseen m30, unseen bounded, sum, unseen sum, unseen (both limit)]
 

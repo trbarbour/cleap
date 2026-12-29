@@ -54,3 +54,6 @@ Reported without a rule: the controls; the recoveries that M30 or the command's 
 **No command is changed.** Whether one should be is a question for Tim.
 
 **Afterwards, after both runs:** `candidates.py` and `Replay.lean` give the kernel each derivation of `tidy` and `sum` for a candidate, by itself. There was no rule for it. In the runs the compiled check accepted them.
+
+**Afterwards, from the review of the pull request:** in the first two runs the ways `fresh`, `plain`, `tidy`, `direct` and the first half of `both` didn't run the check inside the time, although it says so above: their type has a proof that the check accepts, and
+a compiled proof does nothing. `checked` in `Measure.lean` runs it, and both runs were made again. Nothing else was changed. The records are those of the new runs.

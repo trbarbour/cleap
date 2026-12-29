@@ -146,38 +146,38 @@
   plain after step M53: goes on in 36164, links 82099, rows made 1818147, left out 0
   tidy after step M53: goes on in 36164, links 86090, rows made 657111, left out 317789
   time in us for a request, on average: fresh, plain, tidy, direct, look, fresh, look, tidy, m30, bounded, look, m30, look, bounded, sum, look, sum, look, both
-    all, 76211: 8.8 24.8 23.0 26.3 8.9 21.7 27.1 52.7 15.0 25.9 9.3 9.0 13.1; objects 542 1048 926 690 494 842 1573 2626 787 1180 478 424 707
-    with a solution, 25762: 5.6 16.8 11.1 10.4 1.9 3.9 53.4 113.5 14.9 31.5 6.6 2.6 3.6; objects 291 658 452 308 69 125 3276 6021 871 1663 347 108 160
-    without, 50449: 10.5 28.9 29.1 34.5 12.4 30.7 13.6 21.7 15.0 23.0 10.6 12.3 17.9; objects 670 1247 1168 885 711 1209 703 893 744 934 545 586 986
-      shown by step M53, 27299: 15.7 15.6 15.5 29.1 17.7 17.4 11.1 18.5 12.5 19.8 9.6 11.3 17.9; objects 1023 1023 1023 757 1065 1065 565 739 607 781 499 542 1065
-      candidates, 21008: 4.1 45.9 46.8 42.4 6.1 48.2 13.1 21.0 14.5 22.3 12.0 13.7 18.1; objects 246 1528 1356 1073 286 1396 651 839 692 879 613 654 899
-      only in fractions, 779: 6.2 46.3 36.1 35.0 7.7 36.2 142.7 182.6 142.6 182.1 9.6 10.8 16.3; objects 361 1584 1120 853 388 1147 8365 9322 8391 9349 477 503 791
+    all, 76211: 9.3 25.7 24.0 27.3 9.3 22.6 26.8 52.8 14.9 25.9 9.2 8.9 13.4; objects 561 1088 971 737 513 887 1573 2626 787 1180 478 424 726
+    with a solution, 25762: 5.6 16.7 11.1 10.3 1.8 3.9 53.1 113.8 14.8 31.7 6.6 2.6 3.6; objects 291 658 452 308 69 125 3276 6021 871 1663 347 108 160
+    without, 50449: 11.2 30.2 30.6 35.9 13.1 32.1 13.4 21.7 14.9 22.9 10.6 12.1 18.5; objects 699 1307 1236 956 740 1276 703 893 744 934 545 586 1014
+      shown by step M53, 27299: 17.0 16.9 16.8 30.4 18.9 18.7 10.9 18.5 12.4 19.7 9.6 11.1 19.1; objects 1076 1077 1077 821 1118 1119 565 739 607 781 499 542 1118
+      candidates, 21008: 4.1 47.3 48.5 43.9 6.1 49.7 12.8 21.0 14.4 22.2 11.9 13.6 17.9; objects 246 1595 1439 1155 286 1480 651 839 692 879 613 654 899
+      only in fractions, 779: 6.5 47.5 37.7 36.4 8.1 37.7 141.7 183.3 142.1 182.8 9.6 10.7 16.5; objects 374 1631 1182 909 400 1208 8365 9322 8391 9349 477 503 803
   request by request, those with a solution, against step M53: median, 95th and 99th percentile, largest ratio; largest loss and gain in us
-    plain: 1.03 16.01 35.82 82.44; 402 13
-    tidy: 1.02 8.23 17.65 206.67; 1182 17
-    direct: 1.02 7.13 15.75 203.06; 1161 166
-    look, fresh: 0.18 1.39 1.64 2.12; 9 165
-    look, tidy: 0.16 3.17 12.84 205.37; 1174 165
-    m30: 1.90 54.64 106.14 403.71; 1601 164
-    bounded: 3.16 114.73 309.48 1282.56; 4358 159
-    look, m30: 0.18 18.71 70.11 401.94; 1329 165
-    look, bounded: 0.16 26.93 157.62 1280.10; 4144 165
-    sum: 1.06 3.88 6.34 14.42; 76 165
-    look, sum: 0.17 2.87 5.76 15.42; 88 165
-    look, both: 0.17 3.97 6.91 14.90; 85 165
+    plain: 1.02 15.83 35.71 84.35; 398 14
+    tidy: 1.02 8.17 17.48 203.10; 1169 16
+    direct: 1.02 7.05 15.84 199.33; 1147 163
+    look, fresh: 0.17 1.38 1.62 2.04; 5 163
+    look, tidy: 0.16 3.14 12.73 200.92; 1157 163
+    m30: 1.89 54.05 104.59 403.31; 1583 162
+    bounded: 3.16 114.64 309.53 1273.38; 4765 157
+    look, m30: 0.18 18.64 68.64 406.25; 1304 163
+    look, bounded: 0.16 26.75 157.97 1279.58; 4697 163
+    sum: 1.05 3.83 6.16 15.02; 75 163
+    look, sum: 0.17 2.85 5.79 13.00; 78 163
+    look, both: 0.16 3.95 6.94 14.36; 85 163
   the same for all requests
-    plain: 1.02 19.51 39.00 152.66; 471 20
-    tidy: 1.01 17.26 33.20 1040.31; 5259 21
-    direct: 2.18 16.27 31.77 312.05; 1491 166
-    look, fresh: 1.16 1.72 1.91 2.62; 24 165
-    look, tidy: 1.15 17.37 33.05 1048.61; 5289 165
-    m30: 1.51 27.47 72.89 501.50; 1729 164
-    bounded: 2.64 42.46 177.01 1282.56; 4358 159
-    look, m30: 0.94 7.40 44.34 505.83; 1702 165
-    look, bounded: 1.56 10.35 64.98 1280.10; 4144 165
-    sum: 1.14 4.94 7.60 23.60; 87 166
-    look, sum: 0.86 5.37 8.15 24.28; 89 165
-    look, both: 1.19 6.44 9.22 25.39; 91 165
+    plain: 1.02 19.83 39.69 157.66; 478 20
+    tidy: 1.01 17.90 33.59 1019.04; 5236 20
+    direct: 2.15 16.77 31.99 318.21; 1488 163
+    look, fresh: 1.14 1.72 1.90 2.55; 45 163
+    look, tidy: 1.13 18.00 33.50 1017.64; 5236 163
+    m30: 1.45 27.20 72.21 520.95; 1691 170
+    bounded: 2.57 42.16 179.23 1273.38; 4765 158
+    look, m30: 0.85 7.28 43.52 522.90; 1686 169
+    look, bounded: 1.42 10.31 64.88 1279.58; 4697 163
+    sum: 1.09 4.91 7.57 23.59; 85 172
+    look, sum: 0.77 5.31 8.07 25.10; 87 171
+    look, both: 1.16 6.36 9.12 25.27; 87 163
   derivations of the candidates: lines on average, at most, bits at most
     plain: 19194, 3.14, 14, 19
     tidy: 21006, 3.70, 18, 20
@@ -311,38 +311,38 @@
   plain after step M53: goes on in 5760, links 15976, rows made 376717, left out 0
   tidy after step M53: goes on in 5760, links 16939, rows made 147438, left out 64211
   time in us for a request, on average: fresh, plain, tidy, direct, look, fresh, look, tidy, m30, bounded, look, m30, look, bounded, sum, look, sum, look, both
-    all, 8500: 6.5 38.7 47.2 53.5 7.2 44.6 111.1 278.6 37.6 96.4 12.4 11.7 14.6; objects 387 1348 1330 1240 370 1239 6919 15026 2197 4994 618 548 741
-    with a solution, 2519: 5.1 33.8 20.9 20.4 2.5 8.6 325.5 868.4 74.0 250.3 10.9 4.3 5.7; objects 248 1113 661 534 90 252 20727 47540 4689 13584 516 176 244
-    without, 5981: 7.1 40.8 58.2 67.4 9.2 59.7 20.8 30.2 22.2 31.6 13.0 14.8 18.4; objects 445 1447 1612 1537 488 1655 1103 1332 1147 1375 662 705 950
-      shown by step M53, 2084: 12.6 12.6 12.5 49.2 14.7 14.4 12.8 20.1 14.3 21.6 11.2 12.9 14.9; objects 828 828 828 1142 871 871 650 831 693 874 572 614 871
-      candidates, 3654: 4.0 55.5 85.4 79.5 6.2 86.7 15.5 23.6 17.0 24.9 14.3 16.2 20.4; objects 237 1756 2077 1796 281 2122 764 960 809 1005 725 769 1005
-      only in fractions, 201: 5.5 70.6 45.4 46.1 7.2 44.9 207.9 266.5 207.3 267.4 9.9 11.2 16.7; objects 298 2266 1324 1124 329 1355 12502 13863 12533 13894 481 512 779
+    all, 8500: 6.8 39.6 48.2 54.4 7.4 45.6 110.4 277.5 37.3 95.9 12.3 11.6 14.8; objects 400 1393 1390 1302 383 1299 6919 15026 2197 4994 618 548 754
+    with a solution, 2519: 5.1 33.8 20.9 20.4 2.4 8.5 323.5 864.6 73.4 249.1 10.9 4.3 5.6; objects 248 1113 661 534 90 252 20727 47540 4689 13584 516 176 244
+    without, 5981: 7.5 42.1 59.8 68.7 9.6 61.2 20.6 30.3 22.1 31.4 13.0 14.6 18.6; objects 464 1511 1697 1625 507 1740 1103 1332 1147 1375 662 705 969
+      shown by step M53, 2084: 13.8 13.7 13.7 50.2 15.8 15.6 12.6 20.0 14.1 21.4 11.1 12.7 16.0; objects 881 882 882 1210 923 924 650 831 693 874 572 614 923
+      candidates, 3654: 4.0 56.7 87.1 81.1 6.1 88.3 15.3 23.5 16.9 24.7 14.2 16.0 20.2; objects 237 1827 2181 1899 281 2225 764 960 809 1005 725 769 1005
+      only in fractions, 201: 5.6 72.0 47.1 47.2 7.4 46.5 210.1 269.9 210.1 268.6 10.0 11.2 16.9; objects 305 2303 1378 1172 336 1409 12502 13863 12533 13894 481 512 786
   request by request, those with a solution, against step M53: median, 95th and 99th percentile, largest ratio; largest loss and gain in us
-    plain: 4.25 26.92 52.99 86.94; 361 3
-    tidy: 2.24 18.75 30.62 93.65; 502 4
-    direct: 1.77 16.99 26.77 55.54; 252 19
-    look, fresh: 0.26 1.63 1.83 1.94; 3 19
-    look, tidy: 0.24 10.59 27.57 97.27; 522 19
-    m30: 42.17 210.80 354.72 1373.08; 7907 17
-    bounded: 58.67 732.17 1615.64 7093.06; 28368 16
-    look, m30: 0.31 125.16 226.71 1033.65; 4522 19
-    look, bounded: 0.24 465.19 1020.58 7116.43; 28462 19
-    sum: 1.87 5.96 8.37 11.33; 60 22
-    look, sum: 0.25 5.33 8.40 11.26; 52 21
-    look, both: 0.24 6.51 9.62 12.26; 57 19
+    plain: 4.22 26.99 52.98 92.44; 355 3
+    tidy: 2.22 18.07 30.68 92.91; 515 4
+    direct: 1.75 16.80 26.42 55.29; 261 19
+    look, fresh: 0.26 1.64 1.82 2.09; 5 19
+    look, tidy: 0.23 10.45 27.44 90.25; 500 19
+    m30: 42.45 211.83 349.47 1343.24; 7798 17
+    bounded: 58.62 747.14 1612.74 6823.08; 27909 16
+    look, m30: 0.30 122.95 232.24 1007.21; 4456 19
+    look, bounded: 0.24 454.20 1035.97 6834.83; 27957 19
+    sum: 1.87 5.98 8.17 11.26; 59 22
+    look, sum: 0.25 5.22 8.33 11.44; 52 21
+    look, both: 0.24 6.46 9.55 12.39; 57 19
   the same for all requests
-    plain: 5.20 32.48 55.33 91.04; 361 6
-    tidy: 4.69 40.41 89.77 1417.03; 9046 6
-    direct: 5.43 39.57 87.00 706.46; 4507 85
-    look, fresh: 1.30 1.85 2.04 2.46; 8 19
-    look, tidy: 3.27 40.99 89.73 1422.14; 9078 19
-    m30: 3.29 116.21 235.44 1373.08; 7907 99
-    bounded: 5.41 281.18 893.66 7093.06; 28368 86
-    look, m30: 2.16 47.12 151.07 1033.65; 4522 96
-    look, bounded: 3.53 61.54 563.84 7116.43; 28462 84
-    sum: 2.06 6.85 10.20 25.25; 64 101
-    look, sum: 1.86 7.44 10.92 26.10; 70 97
-    look, both: 2.51 8.56 12.04 26.92; 70 19
+    plain: 5.35 32.82 56.29 96.87; 355 3
+    tidy: 4.96 41.33 88.57 1441.68; 8964 4
+    direct: 5.63 40.08 87.91 724.06; 4492 87
+    look, fresh: 1.28 1.84 2.02 2.97; 10 19
+    look, tidy: 3.47 41.49 89.37 1437.33; 8924 19
+    m30: 3.23 115.62 235.31 1343.24; 7798 104
+    bounded: 5.41 280.64 889.59 6823.08; 27909 90
+    look, m30: 2.08 47.19 147.56 1007.21; 4456 100
+    look, bounded: 3.38 61.00 569.79 6834.83; 27957 88
+    sum: 2.02 6.85 10.35 24.82; 67 105
+    look, sum: 1.75 7.38 10.95 25.52; 66 102
+    look, both: 2.49 8.44 12.01 26.61; 76 19
   derivations of the candidates: lines on average, at most, bits at most
     plain: 3142, 3.30, 14, 15
     tidy: 3639, 4.53, 16, 19
@@ -357,48 +357,48 @@
     look, both: 3654, 1.00, 1, 19
 
 == each set: time with a solution, `tidy`/fresh, `look, tidy`/fresh, `look, tidy`/`look, fresh`; everything, `look, tidy`/`look, m30`
-  fresh: 3072 of 6290: 3.67 1.90 5.26; 2.55
-  unit: 3085 of 5338: 1.21 0.44 1.20; 1.91
-  sparse: 2559 of 5083: 1.13 0.33 1.10; 1.91
-  difference: 4099 of 8500: 1.06 0.20 0.98; 1.65
-  mixed: 3724 of 8500: 2.07 0.53 1.59; 1.14
-  later: 2420 of 8500: 1.96 0.66 1.70; 1.19
-  held: 1074 of 8500: 4.21 1.97 3.89; 1.92
-  drawn: 1779 of 8500: 2.40 0.79 2.03; 1.10
-  coarse: 1537 of 8500: 3.59 1.37 2.82; 1.23
-  unseen: 2413 of 8500: 2.14 0.61 1.89; 1.16
-  strange: 2519 of 8500: 4.11 1.69 3.50; 1.19
+  fresh: 3072 of 6290: 3.64 1.89 5.26; 2.63
+  unit: 3085 of 5338: 1.21 0.44 1.20; 2.05
+  sparse: 2559 of 5083: 1.13 0.32 1.11; 2.04
+  difference: 4099 of 8500: 1.05 0.20 0.99; 1.76
+  mixed: 3724 of 8500: 2.06 0.52 1.59; 1.22
+  later: 2420 of 8500: 1.97 0.66 1.71; 1.28
+  held: 1074 of 8500: 4.17 1.95 3.91; 1.99
+  drawn: 1779 of 8500: 2.40 0.78 2.04; 1.15
+  coarse: 1537 of 8500: 3.54 1.35 2.79; 1.29
+  unseen: 2413 of 8500: 2.13 0.61 1.90; 1.23
+  strange: 2519 of 8500: 4.09 1.67 3.49; 1.22
 
 == rules
   T1 ten sets, tidy: at least half of the candidates: True, 21006 of 21008
-  T2 ten sets, tidy: at most 1.10 of fresh where there is a solution: False, 1.989
+  T2 ten sets, tidy: at most 1.10 of fresh where there is a solution: False, 1.981
   T1 ten sets, look, tidy: at least half of the candidates: True, 21006 of 21008
-  T2 ten sets, look, tidy: at most 1.10 of fresh where there is a solution: True, 0.707
+  T2 ten sets, look, tidy: at most 1.10 of fresh where there is a solution: True, 0.702
   T1 ten sets, sum: at least half of the candidates: True, 21008 of 21008
-  T2 ten sets, sum: at most 1.10 of fresh where there is a solution: False, 1.186
+  T2 ten sets, sum: at most 1.10 of fresh where there is a solution: False, 1.178
   T1 ten sets, look, sum: at least half of the candidates: True, 21008 of 21008
-  T2 ten sets, look, sum: at most 1.10 of fresh where there is a solution: True, 0.466
+  T2 ten sets, look, sum: at most 1.10 of fresh where there is a solution: True, 0.461
   T1 ten sets, look, both: at least half of the candidates: True, 21008 of 21008
-  T2 ten sets, look, both: at most 1.10 of fresh where there is a solution: True, 0.650
-  T3 ten sets: `look, tidy` at most 1.10 of `look, fresh` where there is a solution: False, 2.119
+  T2 ten sets, look, both: at most 1.10 of fresh where there is a solution: True, 0.644
+  T3 ten sets: `look, tidy` at most 1.10 of `look, fresh` where there is a solution: False, 2.120
   T4 ten sets: no request loses 100 ms: True
   T5 ten sets: at most 64 bits: True, 62
-  T6 ten sets: `look, tidy` finds at least 99% of what M30 finds: True, 50051 and 50449; and takes at most as long as `look, m30` on everything: False, 1.444; without a solution 2.041, with one 0.265
+  T6 ten sets: `look, tidy` finds at least 99% of what M30 finds: True, 50051 and 50449; and takes at most as long as `look, m30` on everything: False, 1.519; without a solution 2.157, with one 0.264
   T8 ten sets: a contradiction of step M53 that the way misses: {'look, tidy': 0, 'look, m30': 0, 'look, bounded': 0, 'look, sum': 148, 'look, both': 0, 'sum': 148}
-  T7 ten sets: time on everything against fresh: {'look, tidy': 2.455, 'look, m30': 1.7, 'look, bounded': 2.932, 'look, sum': 1.02, 'look, both': 1.485}; those that meet T1 and T2: ['look, tidy', 'look, sum', 'look, both']; the fastest of them: look, sum
+  T7 ten sets: time on everything against fresh: {'look, tidy': 2.433, 'look, m30': 1.602, 'look, bounded': 2.786, 'look, sum': 0.958, 'look, both': 1.449}; those that meet T1 and T2: ['look, tidy', 'look, sum', 'look, both']; the fastest of them: look, sum
   T1 strange, tidy: at least half of the candidates: True, 3639 of 3654
-  T2 strange, tidy: at most 1.10 of fresh where there is a solution: False, 4.107
+  T2 strange, tidy: at most 1.10 of fresh where there is a solution: False, 4.092
   T1 strange, look, tidy: at least half of the candidates: True, 3639 of 3654
-  T2 strange, look, tidy: at most 1.10 of fresh where there is a solution: False, 1.689
+  T2 strange, look, tidy: at most 1.10 of fresh where there is a solution: False, 1.669
   T1 strange, sum: at least half of the candidates: True, 3654 of 3654
-  T2 strange, sum: at most 1.10 of fresh where there is a solution: False, 2.139
+  T2 strange, sum: at most 1.10 of fresh where there is a solution: False, 2.129
   T1 strange, look, sum: at least half of the candidates: True, 3654 of 3654
-  T2 strange, look, sum: at most 1.10 of fresh where there is a solution: True, 0.847
+  T2 strange, look, sum: at most 1.10 of fresh where there is a solution: True, 0.835
   T1 strange, look, both: at least half of the candidates: True, 3654 of 3654
-  T2 strange, look, both: at most 1.10 of fresh where there is a solution: False, 1.118
-  T3 strange: `look, tidy` at most 1.10 of `look, fresh` where there is a solution: False, 3.502
+  T2 strange, look, both: at most 1.10 of fresh where there is a solution: False, 1.103
+  T3 strange: `look, tidy` at most 1.10 of `look, fresh` where there is a solution: False, 3.492
   T4 strange: no request loses 100 ms: True
   T5 strange: at most 64 bits: True, 33
-  T6 strange: `look, tidy` finds at least 99% of what M30 finds: False, 5832 and 5981; and takes at most as long as `look, m30` on everything: False, 1.187; without a solution 2.691, with one 0.116
+  T6 strange: `look, tidy` finds at least 99% of what M30 finds: False, 5832 and 5981; and takes at most as long as `look, m30` on everything: False, 1.221; without a solution 2.762, with one 0.116
   T8 strange: a contradiction of step M53 that the way misses: {'look, tidy': 0, 'look, m30': 0, 'look, bounded': 0, 'look, sum': 11, 'look, both': 0, 'sum': 11}
-  T7 strange: time on everything against fresh: {'look, tidy': 6.853, 'look, m30': 5.772, 'look, bounded': 14.814, 'look, sum': 1.802, 'look, both': 2.247}; those that meet T1 and T2: ['look, sum']; the fastest of them: look, sum
+  T7 strange: time on everything against fresh: {'look, tidy': 6.722, 'look, m30': 5.507, 'look, bounded': 14.153, 'look, sum': 1.707, 'look, both': 2.178}; those that meet T1 and T2: ['look, sum']; the fastest of them: look, sum

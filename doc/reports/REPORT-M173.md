@@ -6,10 +6,10 @@
 that can't hold?", finds all 21,008, in a quarter of the time and with one line for each. After a quick look for a solution it takes less than half of today's time where there is a solution. That is the one to try further, not the longer chain.**
 
 - **The target (half, 10,504) is met** by every way that was tried. All these answers were known to step M30's finder and to the search of `#logic_neg_find` already. **None is new to the library**; they are new for step M53's search.
-- **The ceiling of 10% where there is a solution** isn't met by going on alone, which doubles the time (1.99). With the quick look first it is met in step M169's sets (0.71), **but not on the held-out set** (1.70).
-- **The one sum after the quick look (`look, sum`) meets both everywhere**: 0.47 and, held out, 0.85. On everything together it takes 1.02 of today's time in the old sets and 1.81 in the held-out one, where it finds nearly three times as many contradictions.
-- **It loses something:** 148 contradictions in whole numbers only that step M53 shows. Asking step M53 first (`look, both`) keeps them, by a theorem, and takes 0.65; on the held-out set 1.12, so just over the ceiling.
-- **No request loses 100 ms.** The largest loss of all is 28 ms, by the command's finder on the held-out set. The largest of `look, sum` is 0.09 ms.
+- **The ceiling of 10% where there is a solution** isn't met by going on alone, which doubles the time (1.98). With the quick look first it is met in step M169's sets (0.70), **but not on the held-out set** (1.66).
+- **The one sum after the quick look (`look, sum`) meets both everywhere**: 0.46 and, held out, 0.84. On everything together it takes 0.96 of today's time in the old sets and 1.71 in the held-out one, where it finds nearly three times as many contradictions.
+- **It loses something:** 148 contradictions in whole numbers only that step M53 shows. Asking step M53 first (`look, both`) keeps them, by a theorem, and takes 0.64; on the held-out set 1.11, so just over the ceiling.
+- **No request loses 100 ms.** The largest loss of all is 28 ms, by the command's finder on the held-out set. The largest of `look, sum` is 0.10 ms.
 
 No rule, table, command or default is changed.
 
@@ -76,18 +76,21 @@ The rows of every moment of step M169's kind `edit`, 76,211 in ten sets, and a s
 
 ## 4. Time
 
-µs for a request on average, first run. The median of five, ways in turn, derivation and check inside the time.
+µs for a request on average, third run. The median of five, ways in turn, derivation and check inside the time.
 
 | | `fresh` | `tidy` | `m30` | `bounded` | `sum` | `look, fresh` | `look, tidy` | `look, m30` | `look, bounded` | **`look, sum`** | **`look, both`** |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| with a solution, 25,762 | 5.6 | 11.1 | 53.3 | 113.2 | 6.6 | 1.9 | 4.0 | 14.9 | 31.5 | **2.6** | **3.6** |
-| without, 50,449 | 10.4 | 29.0 | 13.6 | 21.6 | 10.6 | 12.4 | 30.6 | 15.0 | 22.9 | **12.2** | **17.9** |
-| of these the candidates | 4.1 | 46.7 | 13.0 | 20.9 | 11.9 | 6.1 | 48.0 | 14.5 | 22.2 | 13.7 | 18.0 |
-| all | 8.8 | 23.0 | 27.0 | 52.6 | 9.2 | 8.8 | 21.6 | 15.0 | 25.8 | **9.0** | **13.0** |
-| `strange`: with a solution | 5.1 | 21.0 | 325.6 | 861.9 | 10.9 | 2.5 | 8.6 | 74.1 | 248.7 | 4.3 | 5.7 |
-| `strange`: all | 6.5 | 47.2 | 111.3 | 276.6 | 12.5 | 7.2 | 44.6 | 37.8 | 95.7 | 11.7 | 14.6 |
+| with a solution, 25,762 | 5.6 | 11.1 | 54.0 | 115.6 | 6.6 | 1.9 | 3.9 | 15.1 | 32.0 | **2.6** | **3.6** |
+| without, 50,449 | 11.3 | 30.9 | 13.6 | 22.0 | 10.7 | 13.2 | 32.5 | 15.1 | 23.2 | **12.3** | **18.7** |
+| of these the candidates | 4.2 | 49.2 | 13.2 | 21.5 | 12.2 | 6.2 | 50.5 | 14.7 | 22.6 | 13.8 | 18.3 |
+| all | 9.4 | 24.2 | 27.3 | 53.6 | 9.3 | 9.4 | 22.9 | 15.1 | 26.2 | **9.0** | **13.6** |
+| `strange`: with a solution | 5.1 | 20.9 | 324.4 | 869.0 | 10.9 | 2.4 | 8.5 | 73.6 | 250.4 | 4.3 | 5.7 |
+| `strange`: all | 6.8 | 48.5 | 110.7 | 278.9 | 12.4 | 7.5 | 45.8 | 37.4 | 96.4 | 11.7 | 14.9 |
 
-Small objects, all requests of the ten sets, on average: `fresh` 542, `tidy` 926, `m30` 1,573, `bounded` 2,626, `sum` 478, `look, sum` 424, `look, both` 707.
+Small objects, all requests of the ten sets, on average: `fresh` 561, `tidy` 971, `m30` 1,573, `bounded` 2,626, `sum` 478, `look, sum` 424, `look, both` 726.
+
+**These are the third and fourth run.** In the first two, step M53's ways and the longer chain were timed without the check of their derivation, against the protocol: their type has a proof that the check accepts, and a compiled proof does no work. The review
+of the pull request found it. With the check they take up to 8% longer in the groups of this table where a derivation is found. The answers are the same, and so is every verdict.
 
 - **The quick look pays for everything.** Three passes see a solution in 84% of the requests that have one (74% in `strange`). It also makes today's search faster there. **Against `look, fresh` going on still costs 2.1 times as much**, so T2 for `look, tidy` is met by the look, not by the search.
 - **The finders are slow where there is a solution**, because they look for a contradiction in whole numbers and for a point. `sum` leaves both out. This, not the elimination, is what makes M30 dear.
@@ -96,35 +99,35 @@ Small objects, all requests of the ten sets, on average: `fresh` 542, `tidy` 926
 
 | | median | 95% | 99% | largest | loss | `strange`: 95% | 99% | loss |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `tidy` | 1.02 | 8.2 | 17.8 | 209 | 1,180 | 18.4 | 31.4 | 522 |
-| `look, tidy` | 0.16 | 3.2 | 12.9 | 210 | 1,185 | 10.8 | 27.7 | 520 |
-| `m30` | 1.89 | 54.3 | 105.9 | 407 | 1,591 | 211.8 | 360.0 | 7,962 |
-| `look, m30` | 0.18 | 18.5 | 69.3 | 407 | 1,332 | 123.1 | 232.5 | 4,495 |
-| `look, bounded` | 0.16 | 26.9 | 156.7 | 1,307 | 4,150 | 457.6 | 1,011.6 | 28,550 |
-| **`look, sum`** | 0.17 | 2.9 | 5.8 | 13.7 | 77 | 5.3 | 8.5 | 52 |
-| **`look, both`** | 0.17 | 4.0 | 7.0 | 14.8 | 86 | 6.5 | 9.6 | 56 |
+| `tidy` | 1.02 | 8.1 | 17.5 | 192 | 1,150 | 17.9 | 30.5 | 498 |
+| `look, tidy` | 0.16 | 3.1 | 12.7 | 191 | 1,150 | 10.3 | 27.5 | 511 |
+| `m30` | 1.90 | 53.1 | 103.8 | 403 | 1,906 | 211.6 | 348.0 | 7,920 |
+| `look, m30` | 0.18 | 18.6 | 69.6 | 408 | 1,312 | 124.0 | 228.0 | 4,514 |
+| `look, bounded` | 0.16 | 26.7 | 158.1 | 1,272 | 4,782 | 455.0 | 1,030.8 | 28,307 |
+| **`look, sum`** | 0.17 | 2.9 | 5.7 | 16.1 | 77 | 5.3 | 8.4 | 51 |
+| **`look, both`** | 0.16 | 4.0 | 7.0 | 14.2 | 87 | 6.5 | 9.7 | 57 |
 
-Over all requests the largest loss of `tidy` is 5.3 ms, and 9.1 ms in `strange`; that of `look, sum` 0.09 and 0.07 ms. **The gains** are at most 0.17 ms for any way, where step M53's rows grow. All ways are in `recorded/summary.txt`.
+Over all requests the largest loss of `tidy` is 5.2 ms, and 8.9 ms in `strange`; that of `look, sum` 0.10 and 0.07 ms. **The gains** are at most 0.18 ms for any way, where step M53's rows grow. All ways are in `recorded/summary.txt`.
 
 ## 5. The rules fixed before
 
-First run; the second gives the same verdicts.
+Third run; the fourth gives the same verdicts, and so did the first two.
 
 | Rule | Ten sets | `strange`, held out |
 | --- | --- | --- |
 | **T1**, at least half of the candidates | met by all five, 21,006 or 21,008 | met by all five, 3,639 or 3,654 of 3,654 |
-| **T2**, at most 1.10 where there is a solution | `look, tidy` 0.71, `look, sum` 0.47, `look, both` 0.65: met. **Not met:** `tidy` 1.99, `sum` 1.18 | `look, sum` 0.85: met. **Not met:** `tidy` 4.13, `look, tidy` 1.70, `sum` 2.14, `look, both` 1.12 |
-| T3, `look, tidy` at most 1.10 of `look, fresh` | **not met**, 2.13 | **not met**, 3.52 |
+| **T2**, at most 1.10 where there is a solution | `look, tidy` 0.70, `look, sum` 0.46, `look, both` 0.64: met. **Not met:** `tidy` 1.98, `sum` 1.18 | `look, sum` 0.84: met. **Not met:** `tidy` 4.08, `look, tidy` 1.66, `sum` 2.13, `look, both` 1.11 |
+| T3, `look, tidy` at most 1.10 of `look, fresh` | **not met**, 2.13 | **not met**, 3.49 |
 | T4, no loss of 100 ms | met | met |
 | T5, at most 64 bits | met, 62 | met, 33 |
 | T6, `look, tidy` finds 99% of what M30 finds | met, 50,051 of 50,449 | **not met**, 5,832 of 5,981 |
-| T6, and takes no longer than `look, m30` | **not met**, 1.45 | **not met**, 1.18 |
-| **T7, the choice** | **`look, sum`**, 1.02 of `fresh` on everything; `look, both` 1.48, `look, tidy` 2.45. `look, m30` and `look, bounded` don't meet T2 | the same |
+| T6, and takes no longer than `look, m30` | **not met**, 1.52 | **not met**, 1.22 |
+| **T7, the choice** | **`look, sum`**, 0.96 of `fresh` on everything; `look, both` 1.45, `look, tidy` 2.44. `look, m30` and `look, bounded` don't meet T2 | the same |
 | T8, nothing of step M53 lost | `look, tidy`, `look, both`, M30: met. **`look, sum` loses 148** | **`look, sum` loses 11** |
 | R0, the same answers, work and objects | met | met |
-| R0, ratios within 0.05 | **not met** by 1 of 88 over all sets, 0.051, `look, tidy` against `look, m30` in `fresh` | |
+| R0, ratios within 0.05 | **not met** by 1 of 88 over all sets, 0.064, `look, tidy` against `look, fresh` in `drawn` | |
 
-In single sets `look, tidy` breaks the ceiling of T2 in `fresh` (1.91), `held` (1.98) and `coarse` (1.37).
+In single sets `look, tidy` breaks the ceiling of T2 in `fresh` (1.88), `held` (1.95) and `coarse` (1.35).
 
 **The trial chose the ways and their settings**, among them `sum` and the three passes, on about 1,270 requests of four old sets. `strange` was run for the first time after the rules were committed.
 
@@ -132,15 +135,15 @@ In single sets `look, tidy` breaks the ceiling of T2 in `fresh` (1.91), `held` (
 
 - **P1. Don't build the longer chain into anything.** It is correct and finds what it was meant to find, but everything it finds is found faster by one sum. It stays as a study.
 - **P2. For experiments that only want "no solution": the quick look, then step M30's first question** (`look, sum`). It is the only one that meets T1, T2 and T4 everywhere.
-- **P3. Where nothing of today's answers may be lost: `look, both`.** The held-out set puts it at 1.12, two hundredths over the ceiling.
+- **P3. Where nothing of today's answers may be lost: `look, both`.** The held-out set puts it at 1.11, just over the ceiling.
 - **P4. A next step could be the quick look before M30's finder.** `look, m30` takes 0.55 of the time of `m30` here and loses no contradiction, by `seen_right`. The finder also gives a point, so for a command the solution that was seen has to be handed on.
   Whether a command should do it is a new question for Tim, after a measurement of the command itself.
 
 ## 7. Checks, and what is open
 
 **Commands:** `lake build Cleap.Tests.M173Tests`; `scripts/m173/run.sh DIR` (4 minutes after `lake build`, more the first time, for Z3); `scripts/m173/evidence.py scripts/m173/recorded` reads the recorded run again. `scripts/m173/candidates.py DIR`, then in
-`scripts/m173` `M173=DIR/candidates.old lake lean Replay.lean`, gives the derivations to the kernel (several minutes for each of the two files). `recorded` has every answer, time and number of objects of the first run for each request and what Z3 says; `summary.txt` with the comparison
-of both runs, `second.txt` for the second, `replay.txt` for the kernel.
+`scripts/m173` `M173=DIR/candidates.old lake lean Replay.lean`, gives the derivations to the kernel (several minutes for each of the two files). `recorded` has every answer, time and number of objects of the third run for each request and what Z3 says; `summary.txt` with the comparison
+of both, `second.txt` for the fourth, `replay.txt` for the kernel.
 
 - **First unmet obligation:** nothing proves that one of these ways finds every contradiction in fractions when no limit is met. The theorems say only that what is found is right. `sum` missed none of the 55,450 requests of that kind here, which is an observation.
 - **Outside the kernel:** the truth is Z3's. The number of candidates depends on it, the number of derivations doesn't.
