@@ -237,6 +237,19 @@ jobs:
         continue-on-error: ${{ env.LIVE_SET == 'recording' }}
         run: python3 scripts/lake_live.py begin "$RUNNER_TEMP/live-token"
 
+      # I45: four modules are compiled at a time and the largest certificates take 5 to 8 GB each. When all are due at
+      #      once, in a build from nothing, that is more than the machine's 16 GB, and the machine is lost without a
+      #      verdict. Swap space changes how long a build may take, not what it says; without it the build goes on.
+      - name: Add swap space for the largest modules
+        run: |
+          at=$(df --output=avail,target / /mnt 2>/dev/null | tail -n +2 | sort -n | tail -1 | awk '{print $2}')
+          f="${at%/}/build-swap"
+          if sudo fallocate -l 24G "$f" && sudo chmod 600 "$f" && sudo mkswap "$f" > /dev/null && sudo swapon "$f"; then
+            free -g
+          else
+            sudo rm -f "$f"; echo "::warning::no swap space was added"; df -h
+          fi
+
       # C2: build on the pinned toolchain, warnings are errors, so a `sorry`
       #     warning or a failing `#guard` test fails the build. This is the one job that sees a fresh
       #     build: a module fetched from the store replays no log.
