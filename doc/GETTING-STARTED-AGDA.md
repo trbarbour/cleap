@@ -587,7 +587,95 @@ sed -i '/^enough/s/4 2 6/4 2 5/g' clients/FuelForAll.agda
 (cd clients && agda FuelForAll.agda)
 ```
 
-Exit the shell with `exit`. The directory printed in step 1 is disposable, and so is the one in `$proofs`.
+## 9. Optional: answer a question before the search
+
+This step is optional too, and doesn't need step 8. In a run of four, suppose you already know that you won't use four short pieces. You can tell the search so before it starts. Predict three replies at fuel 6, with at most four short pieces and two long ones:
+
+1. The search is told "no" to "is it four short pieces?".
+2. It is told "no" to "is it zero short pieces?". Remember that (0,1) uses none.
+3. The first answer is moved, unchanged, to a call of the same program with another **supply**. The supply is the value from which a call makes the names of its choices.
+
+The proofs for this are newer again, so they need a copy of [their own revision](https://github.com/trbarbour/cleap/tree/792233c37b65f754441c27bf58c994f6867b4e09/agda). The earlier copies stay as they are. Leave the shell that you are in with `exit`, and return to your checkout with `cd -`.
+
+```bash
+newer=792233c37b65f754441c27bf58c994f6867b4e09
+questions=$(mktemp -d)
+git archive "$newer" agda | tar -x -C "$questions" &&
+  cd "$questions/agda" &&
+  nix-shell --pure toolchain.nix
+```
+
+Inside the new shell. The first check takes three to four minutes.
+
+```bash
+cat > clients/ToldBefore.agda <<'AGDA'
+{-# OPTIONS --safe --cubical-compatible #-}
+module ToldBefore where
+
+open import Kics.Base
+open import Kics.Runtime
+open import CA31A.Stock using (yes; no)
+open import CA33Q.Names using (Said; said; short; long)
+open import CA33Q.Mapped using (tree-at; names-at; mapped)
+
+-- The connector problem for a run of 4, called with the supply s, after the decisions δ
+told : Supply → Decisions → Outcome (Nat × Nat)
+told s δ = search 6 δ (tree-at s 4 4 2)
+
+-- The guide's supply, and another one
+here there : Supply
+here  = []
+there = right []
+
+not-four not-zero : List Said
+not-four = said short 4 no ∷ []
+not-zero = said short 0 no ∷ []
+
+-- 1. "Not four" removes (4 , 0).
+first : told here (names-at here 4 2 not-four) ≡ outcome ((0 , 1) ∷ []) exhausted
+first = refl
+
+-- 2. "Not zero" removes nothing: it has no name, because nobody asks it.
+no-name : names-at here 4 2 not-zero ≡ []
+no-name = refl
+
+second : told here (names-at here 4 2 not-zero) ≡ outcome ((4 , 0) ∷ (0 , 1) ∷ []) exhausted
+second = refl
+
+-- 3. Names made here do nothing there. Names made there do.
+moved : told there (names-at here 4 2 not-four) ≡ outcome ((4 , 0) ∷ (0 , 1) ∷ []) exhausted
+moved = refl
+
+translated : told there (names-at there 4 2 not-four) ≡ outcome ((0 , 1) ∷ []) exhausted
+translated = refl
+
+-- Translated for its own call, the answer means the same at EVERY supply.
+everywhere : (s : Supply) → told s (names-at s 4 2 not-four) ≡ outcome ((0 , 1) ∷ []) exhausted
+everywhere s = mapped not-four 4 4 2 6 s
+AGDA
+(cd clients && agda ToldBefore.agda)
+```
+
+- **`said short 4 no`** is an answer in the words of the problem. **`names-at`** translates it into the name that one call uses for that question. It needs the supply and both bounds, here 4 and 2.
+- **Zero has no question.** The draw asks "is it 4?", then 3, 2 and 1. After four times "no", zero is what remains. So "no" to zero has nothing to attach to, and (0,1) stays. An answer given before the search isn't a rule that a value never occurs. If you want such a rule, write it into the problem.
+- **A name belongs to one call.** At the other supply nobody asks for the old name, so (4,0) comes back without any warning.
+
+Now claim that the old names still work at the other supply:
+
+```bash
+sed -i '/^translated :/s/names-at there/names-at here/' clients/ToldBefore.agda
+(cd clients && agda ToldBefore.agda)
+```
+
+Agda refuses it, because the first answer is (4,0) and not (0,1):
+
+```text
+4 != 0 of type Nat
+```
+
+[CA33Q](reports/REPORT-CA33Q.md) proves this for all numbers, any list of answers and every fuel. It covers this problem only. Another program needs a translation of its own.
+
+Exit the shell with `exit`. The directory printed in step 1 is disposable, and so are those in `$proofs` and `$questions`.
 
 ## Where to go next
 
