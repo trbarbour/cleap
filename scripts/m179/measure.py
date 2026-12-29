@@ -83,6 +83,7 @@ def read_twice(k: int) -> Way:
     return Way(("a",), (lambda i, v: v["a"] + k <= i[0], lambda i, v: i[0] + 1 <= v["a"] + k), lambda _, v: v["a"] + k)
 
 
+# The run showed one mistake in the truth that was written down before it: 2,399,999,997 for `fares` was called no result, but it is `2·a + 1` with `a = 1199999998`.
 HELD: dict[str, Query] = {
     "fares": Query(
         (Way(("a",), (lambda i, v: i[0] <= 3 * v["a"],), lambda _, v: 2 * v["a"] + 1), Way(("a",), (lambda i, v: i[0] <= 5 * v["a"],), lambda _, v: 4 * v["a"] + 1)),
@@ -90,7 +91,7 @@ HELD: dict[str, Query] = {
             (10,): {7: False, 8: False, 9: True, 11: True, 12: False, 13: True},
             (40,): {28: False, 29: True, 31: True, 33: True, 34: False},
             (0,): {0: False, 1: True},
-            (3 * 10**9,): {2 * 10**9 + 1: True, 2 * 10**9 - 1: False, 24 * 10**8 + 1: True, 24 * 10**8 - 3: False},
+            (3 * 10**9,): {2 * 10**9 + 1: True, 2 * 10**9 - 1: False, 24 * 10**8 + 1: True, 24 * 10**8 - 3: True},
         },
     ),
     "parcels": Query(
@@ -382,7 +383,7 @@ def swept(out: Path) -> None:
     by: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     for r in M143.load(out / "sweep.jsonl"):
         by[r["key"]][r["side"]] = r
-    pairs = [(k, M174.said(v["before"]), M174.said(v["now"])) for k, v in by.items()]
+    pairs = [(k, M174.said(v["before"]), M174.said(v["now"]).replace("#m179_find: ", "#logic_neg_find: ")) for k, v in by.items()]
     changed = [(k, a, b) for k, a, b in pairs if a != b]
     lost = [k for k, a, b in changed if spoken(a) != "open" and spoken(b) != spoken(a)]
     beats = [sum(v[w]["beats"] for v in by.values()) for w in ("before", "now")]
@@ -396,8 +397,7 @@ def swept(out: Path) -> None:
             for (a, x, b, y), n in Counter((spoken(a), "search" if by_search(a) else "table", spoken(b), "search" if by_search(b) else "table") for _, a, b in changed).items()
         )
     )
-    for key, was, now in changed:
-        print(f"  {key}\n    {M174.short(was)}\n    {M174.short(now)}")
+    print("  " + "; ".join(key for key, _, _ in changed))
 
 
 def tables(out: Path) -> None:
