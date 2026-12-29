@@ -3,13 +3,13 @@ import Cleap.Bridge.M178Find
 import Cleap.Bridge.M180Nearest
 
 /-!
-# Cleap.Bridge.M180Seek: looking for the nearest change of an input over all alternatives (step M180, an experiment)
+# Cleap.Bridge.M180Seek: looking for the nearest change of an input over all alternatives (steps M180 and M180A)
 
-doc/TASK-LEAN-AFTER-1379.md M180; doc/reports/REPORT-M180.md. The rows are step M171's, for each alternative of step M178. The kernel's check is `M180Nearest.nearest?`.
+doc/TASK-LEAN-AFTER-1379.md M180; doc/reports/REPORT-M180.md, doc/reports/REPORT-M180A.md. The rows are step M171's, for each alternative of step M178. The kernel's check is `M180Nearest.nearest?`.
 
 * The alternatives are searched in their order. **Once one has a result at some distance, the others are only asked about nearer numbers.** So most of them take a single search, and a far repair of their own isn't looked for.
 * In one alternative the range is widened and halved as in step M167. The best plan is kept also where a later search stops.
-* `replyText`: the whole reply, as `#logic_neg_find (changing := x)` would write it. For a query without choices, and wherever the plain reply isn't "no result", it is the command's own.
+* `replyText`: the whole reply of `#logic_neg_find (changing := x)`. For a query without choices the search is step M171's.
 -/
 
 namespace Cleap.Bridge.M180Seek
@@ -203,11 +203,15 @@ def Changed.text (name : String) (c : Changed) : String :=
     | some x, some y => s!"{x}; {y}"
   s!"{name}: {said}"
 
-/-- **The reply with the line about input `i`.** Only the line of a query with choices is new. -/
+/-- **The reply with the line about input `i`** (steps M167A, M171A and M180A). How it has to change is looked for only where the fast search has shown that a request for any result has none. -/
 def replyText (a : Asked) (name : String) (i : Nat) (r : NegFind.Reply) (lim : M92Joint.Limits) : MetaM String := do
-  let .choice (.no _) := r | M171Seek.replyText a name i r lim
-  return withLine r.text (match ← change a i lim with
-    | some c => c.text name
-    | none => s!"{name}: how it has to change isn't read for this query")
+  let unread := s!"{name}: how it has to change isn't read for this query"
+  let line : MetaM String := match r with
+    | .direct (.no _ _ none _) => return ((← M171Seek.change a i lim).map fun (c, _) => c.text name).getD unread
+    | .choice (.no _) => return ((← change a i lim).map (·.text name)).getD unread
+    | .direct (.yes ..) | .choice (.yes ..) => return s!"{name}: no change is needed"
+    | .direct (.no _ _ (some _) _) | .choice (.excluded ..) => return s!"{name}: how it has to change is only said for a request for any result (`Request.any`)"
+    | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"
+  return withLine r.text (← line)
 
 end Cleap.Bridge.M180Seek

@@ -1,15 +1,14 @@
 import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.NegTableGen
-import Cleap.Bridge.M180Seek
 import Cleap.Bridge.NegFind
 
 /-!
-# Cleap.Bridge.M180Client: queries with choices, and how one input has to change (step M180, an experiment)
+# Cleap.Bridge.M180Client: queries with choices, and how one input has to change (step M180)
 
 doc/TASK-LEAN-AFTER-1379.md M180; doc/reports/REPORT-M180.md.
 
-`#m180_find (changing := x) e` is `#logic_neg_find (changing := x) e`, but its line about the input is also there for a query with choices. Every other reply is the command's own.
+`#logic_neg_find (changing := x) e` reads them since step M180A.
 -/
 
 open Cleap.Std
@@ -106,17 +105,5 @@ namespace Cleap.Bridge.M180Client
 
 /-- What a table's search does isn't asked here. -/
 def run {α : Type} {S} {P} : RunReport (α := α) S P := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
-
-/-! ## The private command -/
-
-open Lean Meta Elab Command in
-elab "#m180_find " "(" &"changing" " := " x:ident ") " e:term : command => do
-  Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
-    liftTermElabM do
-      let a ← NegShow.ask e NegFind.findCmd
-      let i ← NegFind.Change.named a x.getId
-      match ← NegFind.respond a with
-      | .done r => logInfo (← M180Seek.replyText a (toString x.getId) i r NegFind.commandLimits)
-      | r => r.say NegFind.findCmd
 
 end Cleap.Bridge.M180Client

@@ -6,7 +6,7 @@ import Cleap.Bridge.M171Change
 doc/TASK-LEAN-AFTER-1314.md M171; doc/reports/REPORT-M171.md, doc/reports/REPORT-M171A.md. `#logic_neg_find (changing := x)` uses this. The search is step M167's (`M167Seek.seek`) and the words are step M167A's (`Change.Changed.text`), both as they are. Only the rows and the kernel's check are step M171's.
 
 * `change`: both directions for input `i`, or `none` where the query isn't read. **Nothing is searched then, so no number can come from the part that is read.**
-* `replyText`: the whole reply, with one line more. That line is looked for only where the search has shown that a request for any result has none.
+* The reply with the line about the input is put together in `Cleap.Bridge.M180Seek`, for queries with and without choices.
 
 The limits are an argument, since `NegFind` imports this file.
 -/
@@ -20,7 +20,7 @@ open Cleap.Bridge.M167Repair (Answer)
 open Cleap.Bridge.M167Seek (Question seek)
 open Cleap.Bridge.M171Change
 open Cleap.Bridge.NegFind
-open Cleap.Bridge.NegFind.Change (Way Changed orStopped withLine)
+open Cleap.Bridge.NegFind.Change (Way Changed orStopped)
 open Cleap.Bridge.NegShow (Asked Claim)
 
 /-- The statement about the query's own term and input, with `answer_reading` as its proof. The kernel computes the premise. -/
@@ -61,18 +61,5 @@ def change (a : Asked) (i : Nat) (lim : M92Joint.Limits) : MetaM (Option (Change
     return w
   let c : Changed := ⟨today, ← go .atLeast, ← go .atMost⟩
   return some (c, ← count.get)
-
-/-- **The reply with the line about input `i`.** -/
-def replyText (a : Asked) (name : String) (i : Nat) (r : NegFind.Reply) (lim : M92Joint.Limits) : MetaM String := do
-  let line : MetaM String := match r with
-    | .direct (.no _ _ none _) => return match ← change a i lim with
-      | some (c, _) => c.text name
-      | none => s!"{name}: how it has to change isn't read for this query"
-    | .direct (.yes ..) => return s!"{name}: no change is needed"
-    | .direct (.no _ _ (some _) _) | .choice (.excluded ..) => return s!"{name}: how it has to change is only said for a request for any result (`Request.any`)"
-    | .choice (.yes ..) => return s!"{name}: no change is needed"
-    | .choice (.no _) => return s!"{name}: how it has to change isn't read for a query with a choice"
-    | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"
-  return withLine r.text (← line)
 
 end Cleap.Bridge.M171Seek
