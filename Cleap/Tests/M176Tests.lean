@@ -403,6 +403,96 @@ elab "#same " q:ident ans:term:max ws:("|" term:max)+ : command => do
 #guard_msgs in
 #same boxes (boxes.replyAny (Request.any (boxes.input 5 1000000001)) runBoxes) | (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩], .line 0⟩) | (.guards (sparse% 3 ⟨[⟨.div 2000 (.row 1), ([(2, -1), (1, 1), (0, 1)], 1)⟩], .line 0⟩))
 
+/-! ### Notation that a client redefines
+
+Lean's term follows a client's `macro_rules` or `elab_rules` for lists, pairs or brackets. So such evidence is left to Lean. `#read_here w` says whether the reader takes `w` here. -/
+
+elab "#read_here " w:term:max : command => do
+  logInfo (if (← liftTermElabM (M176Written.read? w)).isSome then "read" else "left to Lean")
+
+/-- info: read -/
+#guard_msgs in
+#read_here (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩], .line 0⟩)
+
+section
+/- A list of three is written backwards, and accepted. -/
+local macro_rules | `([$x, $y, $z]) => `(List.cons $z [$y, $x])
+
+/-- info: accepted, by [Quot.sound, propext] -/
+#guard_msgs in
+#same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards ⟨[⟨.div 2000 (.row 1), ([-1, 1, 1], 1)⟩, ⟨.sum [(2000, .line 0), (1, .row 2)], ([0, 0, 0], 1)⟩], .line 1⟩)
+end
+
+section
+/- 7 stands for 1 at the end of a pair. -/
+local macro_rules | `(($x, 7)) => `(($x, 1))
+
+/-- info: accepted, by [Quot.sound, propext] -/
+#guard_msgs in
+#same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 7)⟩, ⟨.sum [(2000, .line 0), (1, .row 2)], ([0, 0, 0], 7)⟩], .line 1⟩)
+end
+
+section
+local elab_rules : term | `(⟨$_,*⟩) => throwUnsupportedSyntax
+
+/-- info: left to Lean -/
+#guard_msgs in
+#read_here (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩], .line 0⟩)
+end
+
+section
+/- Lean elaborates the numbers, so another meaning of a number is followed without this. -/
+local macro_rules | `(2000) => `(1999 + 1)
+local macro_rules | `(-1) => `(1 - 2)
+
+/-- info: read -/
+#guard_msgs in
+#read_here (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩], .line 0⟩)
+/-- info: read -/
+#guard_msgs in
+#reads (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩], .line 0⟩)
+end
+
+/-! ## What an editor shows
+
+`#hovers w`: at each place in the evidence `w`, an editor has to show the same for the command as it was and as it is, and find the same definition for a bracket. It counts the places where something other than an empty line is shown, and the different texts. -/
+
+/-- The text for each place, with the part that it is about and, for a bracket, the macro. It is found as Lean's server finds it. -/
+def shown (cmd : Syntax) (w : Syntax) : CommandElabM (List (Option (String × Option Syntax.Range × Option Name))) := do
+  let s ← get
+  modifyInfoState fun i => { i with trees := {}, enabled := true }
+  withScope (fun s => { s with opts := Elab.async.set s.opts false }) do elabCommand cmd
+  let trees := (← getInfoState).trees.toList
+  let said := (← get).messages.hasErrors
+  let env ← getEnv
+  set s
+  if said then throwError "the evidence is refused"
+  let some range := w.getRange? | throwError "no range"
+  (List.range (range.stop.byteIdx - range.start.byteIdx)).mapM fun i => do
+    let place : String.Pos.Raw := ⟨range.start.byteIdx + i⟩
+    let some found := trees.findSome? fun t => t.hoverableInfoAtM? (m := Id) place | return none
+    let some text ← found.info.fmtHover? found.ctx | return none
+    let isMacro := !(macroAttribute.getEntries env found.info.stx.getKind).isEmpty
+    return some (toString text.fmt, found.info.range?, if isMacro then (found.info.toElabInfo?.map (·.elaborator)) else none)
+
+elab "#hovers " w:term:max : command => do
+  unless (M176Written.evidence? w).isSome do throwError "it is left to Lean"
+  let ans ← `((boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes))
+  let before ← shown (← `(#m176_before $ans by $w as hovers)) w
+  let now ← shown (← `(#logic_neg_confirm $ans by $w as hovers)) w
+  for (b, n) in before.zip now, i in [0:before.length] do
+    unless b == n do throwError "at {i}: {repr (n.map (·.1))} in place of {repr (b.map (·.1))}; {n.map (·.2.2)}, {b.map (·.2.2)}"
+  let texts := before.filterMap (·.map (·.1))
+  logInfo m!"{texts.length} places, {texts.eraseDups.length} texts"
+
+/-- info: 127 places, 25 texts -/
+#guard_msgs in
+#hovers (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩, ⟨.sum [(2000, .line 0), (1, .row 2)], ([0, 0, 0], 1)⟩], .line 1⟩)
+/- More brackets, and a list that is bound in parts. -/
+/-- info: 563 places, 29 texts -/
+#guard_msgs in
+#hovers ((.guards ⟨[⟨(.div 2000 ((.row 1))), ([(1), 0x1, (-1)], (1))⟩, ⟨.sum [((2000), (.line 0)), (1, .row 2), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0), (0, .row 0)], ([0, 0, 0], 1)⟩], (.line 1)⟩))
+
 /-! ## Axioms -/
 
 /-- info: 'Cleap.Bridge.M176Compact.rowOf_ok' depends on axioms: [propext, Quot.sound] -/

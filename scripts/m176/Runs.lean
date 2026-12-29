@@ -9,7 +9,7 @@ import Cleap.Bridge.M176Read
 # Step M176: evidence elaborated by Lean, read from its syntax, and written without its zeros
 
 `run.sh` runs this in step M121's package, whose `Measure` reads requests and derivations. `PROTOCOL.md` says what is measured. The queries are made as in step M166's `Runs.lean`, from which the first half is copied.
-`M176_FILE` has one request with its derivation a line, and `M176_OUT` gets the records. `M176_MODE` is `all`, `whole` (without the parts), `let` (only the evidence with a part bound by `let`), `look` (a reading that fails at the last word), `public` (step M176A: the command before and now), `called` (of that, only the evidence that is left to Lean), `limits` (what each way answers under Lean's ordinary limits, and its heartbeats), or a way: then one whole command for the request `M176_NAME`, or none for `load`, so that the memory of the process can be measured. The ways `before` and `now` of step M176A get the evidence that is left to Lean, so that its instructions can be counted.
+`M176_FILE` has one request with its derivation a line, and `M176_OUT` gets the records. `M176_MODE` is `all`, `whole` (without the parts), `let` (only the evidence with a part bound by `let`), `look` (a reading that fails at the last word), `public` (step M176A: the command before and now), `called` (of that, only the evidence that is left to Lean), `paired` (that and the right evidence), `limits` (what each way answers under Lean's ordinary limits, and its heartbeats), or a way: then one whole command for the request `M176_NAME`, or none for `load`, so that the memory of the process can be measured. The ways `before` and `now` of step M176A get the evidence that is left to Lean, so that its instructions can be counted.
 **Where the ways don't say the same, or don't leave the same theorem, the run ends**, but not in `limits`, which is about that.
 -/
 
@@ -227,7 +227,7 @@ def unlimited (o : Options) : Options := maxRecDepth.set (maxHeartbeats.set o 0)
 elab "measured" : command => do
   let xs ← (← IO.FS.lines (← env "M176_FILE")).mapM fun s => ofExcept (Asked.read s)
   let mode ← env "M176_MODE"
-  if mode == "all" || mode == "whole" || mode == "let" || mode == "look" || mode == "public" || mode == "called" || mode == "limits" then
+  if mode == "all" || mode == "whole" || mode == "let" || mode == "look" || mode == "public" || mode == "called" || mode == "paired" || mode == "limits" then
     let runs := (← env "M176_RUNS").toNat!
     let h ← IO.FS.Handle.mk (← env "M176_OUT") .write
     let others ← IO.FS.Handle.mk s!"{← env "M176_OUT"}.other" .write
@@ -243,7 +243,8 @@ elab "measured" : command => do
       else
         let put := out h x
         let turns := fun (what : String) (D : Derivation) (good : Bool) (runs : Nat) (ways : List (String × (Nat → Derivation → String))) => turns (ways := ways) (put := put) (x := x) (what := what) (D := D) (good := good) (runs := runs) fun what way said => others.putStrLn s!"{x.name}\t{what}\t{way}\t{said.replace "\n" " "}"
-        if mode == "called" then
+        if mode == "called" || mode == "paired" then
+          if mode == "paired" then turns "whole" x.D true runs publicWays
           turns "left to Lean" x.D true runs calledWays
           set s
           h.flush

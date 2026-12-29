@@ -22,4 +22,12 @@ Tim chose on 29 December 2026 that `#logic_neg_confirm` reads written-out eviden
 
 ## Added after the counted run
 
-Three of the 13 long requests were over 100 ms slower where the evidence is left to Lean. Repeated as condition 4 says, the times scattered by up to 30% and pointed both ways. So I also counted the instructions of a process that runs one such command (`instructions.tsv`), for two of the three and for the smallest long request. `run.sh` does this for all three. The records are from a program with the same command and evidence, before the mode was added to `Runs.lean`.
+**The records are of a second run.** After the first one (its records are in commit 450c3a06), Lean's server showed that an editor had lost the types and descriptions in written-out evidence. The reader now gives them, so everything was measured again.
+
+Conditions 3 and 4 failed in this run, and the machine's times scattered by a third and more. So these were added, as the review in PR 1440 asks:
+
+- *paired*: the 13 long requests, right and left to Lean, in eight rounds in two processes. The way that comes first alternates (`paired.tsv`);
+- *more*: 20 more pairs for the three requests that were slower in those pairs, left to Lean (`more.tsv`);
+- the instructions of a process that runs one command whose evidence is left to Lean, for five requests (`instructions.tsv`).
+
+After the paired rounds, and before *more*, the reader got the check for redefined notation. It looks up seven kinds of syntax once for each command whose evidence is written out, so evidence that is left to Lean doesn't reach it. The times of right evidence were not repeated for it: the check takes 0.01 ms.

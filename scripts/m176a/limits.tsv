@@ -1,16 +1,16 @@
-bakery-120	121	before	10570334	accepted
-bakery-120	121	now	2800858	accepted
-bakery-140	141	before	16763056	accepted
-bakery-140	141	now	4448627	accepted
-bakery-160	161	before	17772149	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
-bakery-160	161	now	4503623	accepted
-bakery-180	181	before	15050861	(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-bakery-180	181	now	5708356	accepted
-bakery-220	221	before	15320913	(deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
-bakery-220	221	now	11941299	accepted
-bakery-260	261	before	16311262	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
-bakery-260	261	now	11329576	accepted
-exams-11	181	before	21784086	accepted
-exams-11	181	now	11738886	accepted
-exams-12	221	before	33541309	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
-exams-12	221	now	19040426	accepted
+bakery-120	121	before	10785906	accepted
+bakery-120	121	now	2771019	accepted
+bakery-140	141	before	14845801	accepted
+bakery-140	141	now	3668410	accepted
+bakery-160	161	before	20340686	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+bakery-160	161	now	4958402	accepted
+bakery-180	181	before	16844822	(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+bakery-180	181	now	6011921	accepted
+bakery-220	221	before	20174729	(deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+bakery-220	221	now	12523514	accepted
+bakery-260	261	before	16266827	(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+bakery-260	261	now	14300750	accepted
+exams-11	181	before	20871403	accepted
+exams-11	181	now	11041582	accepted
+exams-12	221	before	39207958	(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+exams-12	221	now	18850822	accepted

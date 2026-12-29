@@ -4,10 +4,12 @@ import Cleap.Bridge.M19Cert
 # Cleap.Bridge.M176Written: the evidence of `#logic_neg_confirm`, read from its syntax (steps M176 and M176A)
 
 doc/reports/REPORT-M176.md, REPORT-M176A.md. Lean elaborates a derivation as it does any term: it solves for the type and the instance of each number. A confirmation of 91 days has more than 8,000 of them, and this was most of the time before the check.
-Here a derivation that is written out is read from its syntax into a value of `Derivation`, and the term is built from that. **The term is the one that Lean gives** (`Cleap/Tests/M176Tests.lean` compares them), so the theorem is too. Whatever isn't written out, such as a number bound by `let`, a name or a call, goes to Lean's elaborator as a whole, with its messages.
+Here a derivation that is written out is read from its syntax into a value of `Derivation`, and the term is built from that. **The term is the one that Lean gives** (`Cleap/Tests/M176Tests.lean` compares them), so the theorem is too. Whatever isn't written out, such as a number bound by `let`, a name or a call, and evidence in a notation that a client has redefined, goes to Lean's elaborator as a whole, with its messages.
 
 * `elabEvidence`: how `#logic_neg_confirm` elaborates its evidence.
 * `elabByLean`: how it did until step M176A, which is still the way for everything that isn't written out.
+
+**An editor shows what it shows for Lean's own reading**: types, descriptions and definitions at each part.
 
 Nothing here is trusted: a term that is built wrongly is other evidence, which the kernel checks and the theorem shows.
 -/
@@ -28,6 +30,16 @@ def bare (x : Term) : Term := Id.run do
     let `(($y)) := x | return x
     x := y
   return x
+
+/-- The brackets that `bare` takes off, the outermost first. -/
+def brackets (x : Term) : Array Term := Id.run do
+  let mut x := x
+  let mut all := #[]
+  for _ in [0:16] do
+    let `(($y)) := x | return all
+    all := all.push x
+    x := y
+  return all
 
 /-- A number that is written with digits. -/
 def nat? (x : Term) : Option Nat :=
@@ -85,10 +97,56 @@ def evidence? (x : Term) : Option (Kind × Derivation) :=
 
 The numbers are elaborated by Lean, each value once, so they are what Lean makes of them here. Lists are built as Lean's notation does it: over 32 entries in parts that are bound by `let`. -/
 
-/-- The numbers of type `Nat` and those of type `Int` so far. It is a pair, because a structure over a `HashMap` gets theorems that need the axiom of choice. -/
-abbrev Known : Type := Std.HashMap Nat Expr × Std.HashMap Int Expr
+/-- The numbers of type `Nat` and those of type `Int` so far, and what an editor shall show where. It is a tuple, because a structure over a `HashMap` gets theorems that need the axiom of choice. -/
+abbrev Known : Type := Std.HashMap Nat Expr × Std.HashMap Int Expr × Array (Syntax × Expr)
 
 abbrev Build := StateT Known TermElabM
+
+/-! ### What an editor shows
+
+A value can come with the syntax that it was read from, `x?`. Then each part is noted with its term, as Lean's elaborator does it, so an editor shows types and descriptions and finds definitions there. -/
+
+/-- The parts of a list, a pair, a structure in brackets, a rule or a source. -/
+def below (x : Term) : Array Term :=
+  match bare x with
+  | `([$xs,*]) => xs.getElems
+  | `(⟨$xs,*⟩) => xs.getElems
+  | `(($x, $y)) => #[x, y]
+  | `(.div $d $s) => #[d, s]
+  | `(.sum $x) | `(.row $x) | `(.line $x) | `(.unknown $x) => #[x]
+  | _ => #[]
+
+/-- The entries of a list with their syntax. No entry is left out if the syntax is of something else. -/
+def each {α : Type} (x? : Option Term) (as : List α) : List (α × Option Term) :=
+  match x? with
+  | none => as.map (·, none)
+  | some x => let xs := below x; as.mapIdx fun i a => (a, xs[i]?)
+
+/-- Tells the editor. The macro of a bracket is where its definition is found. -/
+def tell (notes : Array (Syntax × Expr)) : TermElabM Unit := do
+  let env ← getEnv
+  for (x, e) in notes do
+    addTermInfo' x e (elaborator := ((macroAttribute.getEntries env x.getKind).head?.map (·.declName)).getD .anonymous)
+
+/-- The syntax of the `i`th part. -/
+def part (x? : Option Term) (i : Nat) : Option Term := x?.bind fun x => (below x)[i]?
+
+def noteAt (x : Syntax) (e : Expr) : Build Unit := modify fun (nats, ints, notes) => (nats, ints, notes.push (x, e))
+
+/-- Notes the term `e` of `x?`, also at the brackets around it. `head?`: the constructor, which the notation `⟨…⟩` or `.name …` leaves out or shortens. -/
+def note (x? : Option Term) (e : Expr) (head? : Option Name := none) : Build Expr := do
+  let some x := x? | return e
+  let inner := bare x
+  for outer in brackets x do noteAt outer e
+  match head? with
+  | none => noteAt inner e
+  | some head =>
+    -- `.name …` is an application whose function is written; `⟨…⟩` has only its brackets.
+    if inner.raw.isOfKind ``Parser.Term.app then
+      noteAt inner e
+      noteAt inner.raw[0] (mkConst head)
+    else noteAt inner (mkConst head)
+  return e
 
 def number (type : Name) (stx : Term) : TermElabM Expr := do
   let e ← elabTermEnsuringType stx (mkConst type)
@@ -97,18 +155,25 @@ def number (type : Name) (stx : Term) : TermElabM Expr := do
   if e.hasMVar then throwError "`{e}` isn't a number that can be built once"
   return e
 
-def natExpr (n : Nat) : Build Expr := do
-  if let some e := (← get).1[n]? then return e
+def natExpr (n : Nat) (x? : Option Term := none) : Build Expr := do
+  if let some e := (← get).1[n]? then return ← note x? e
   let e ← number ``Nat (quote n)
-  modify fun (nats, ints) => (nats.insert n e, ints)
-  return e
+  modify fun (nats, rest) => (nats.insert n e, rest)
+  note x? e
 
-def intExpr (i : Int) : Build Expr := do
-  if let some e := (← get).2[i]? then return e
-  let n : Term := quote i.natAbs
-  let e ← number ``Int (← if i < 0 then `(-$n) else pure n)
-  modify fun (nats, ints) => (nats, ints.insert i e)
-  return e
+def intExpr (i : Int) (x? : Option Term := none) : Build Expr := do
+  let e ← match (← get).2.1[i]? with
+    | some e => pure e
+    | none => do
+      let n : Term := quote i.natAbs
+      let e ← number ``Int (← if i < 0 then `(-$n) else pure n)
+      modify fun (nats, ints, notes) => (nats, ints.insert i e, notes)
+      pure e
+  -- The number after the sign has a term of its own.
+  if let some x := x? then
+    if let `(-$n:num) := bare x then
+      if let .app _ k := e then noteAt n k
+  note x? e
 
 /-- `%[xs | k]`, as Lean's macro expands it. The entries may name local variables, such as an instance, but nothing that these parts bind. `y` is the name of the bound parts. The first number is how often a part may be halved: the length is always enough. -/
 def chunks (y : Name) (type : Expr) (halvings : Nat) (xs : Array Expr) (k : Expr) : Expr :=
@@ -131,34 +196,69 @@ def pair (a b x y : Expr) : Expr := mkApp4 (mkConst ``Prod.mk [0, 0]) a b x y
 def int : Expr := mkConst ``Int
 def ints : Expr := mkApp (mkConst ``List [0]) int
 
-def srcExpr : Src → Build Expr
-  | .row i => return mkApp (mkConst ``Src.row) (← natExpr i)
-  | .line i => return mkApp (mkConst ``Src.line) (← natExpr i)
-  | .unknown i => return mkApp (mkConst ``Src.unknown) (← natExpr i)
+def srcExpr (s : Src) (x? : Option Term := none) : Build Expr := do
+  let (name, i) := match s with
+    | .row i => (``Src.row, i)
+    | .line i => (``Src.line, i)
+    | .unknown i => (``Src.unknown, i)
+  note x? (mkApp (mkConst name) (← natExpr i (part x? 0))) name
 
-def ruleExpr : Rule → Build Expr
-  | .sum ps => do
+def ruleExpr (how : Rule) (x? : Option Term := none) : Build Expr := do
+  match how with
+  | .sum ps =>
     let src := Lean.mkConst ``Src
-    let ps ← ps.mapM fun (m, s) => return pair int src (← intExpr m) (← srcExpr s)
-    return mkApp (mkConst ``Rule.sum) (← listExpr (mkApp2 (mkConst ``Prod [0, 0]) int src) ps)
-  | .div d s => return mkApp2 (mkConst ``Rule.div) (← natExpr d) (← srcExpr s)
+    let ps' ← (each (part x? 0) ps).mapM fun ((m, s), y?) => do note y? (pair int src (← intExpr m (part y? 0)) (← srcExpr s (part y? 1)))
+    let ps ← note (part x? 0) (← listExpr (mkApp2 (mkConst ``Prod [0, 0]) int src) ps')
+    note x? (mkApp (mkConst ``Rule.sum) ps) ``Rule.sum
+  | .div d s => note x? (mkApp2 (mkConst ``Rule.div) (← natExpr d (part x? 0)) (← srcExpr s (part x? 1))) ``Rule.div
 
-def lineExpr (l : Line) : Build Expr := do
-  let how ← ruleExpr l.how
-  let cs ← l.says.1.mapM intExpr
-  return mkApp2 (mkConst ``Line.mk) how (pair ints int (← listExpr int cs) (← intExpr l.says.2))
+def lineExpr (l : Line) (x? : Option Term := none) : Build Expr := do
+  let how ← ruleExpr l.how (part x? 0)
+  let says? := part x? 1
+  let cs ← (each (part says? 0) l.says.1).mapM fun (c, y?) => intExpr c y?
+  let cs ← note (part says? 0) (← listExpr int cs)
+  let says ← note says? (pair ints int cs (← intExpr l.says.2 (part says? 1)))
+  note x? (mkApp2 (mkConst ``Line.mk) how says) ``Line.mk
 
-def derivationExpr (D : Derivation) : TermElabM Expr := StateT.run' (s := ({}, {})) do
-  let ls ← D.lines.mapM lineExpr
-  return mkApp2 (mkConst ``Derivation.mk) (← listExpr (mkConst ``Line) ls) (← srcExpr D.last)
+/-- The term. With the syntax `x?` that `D` was read from, also what an editor shows there. -/
+def derivationExpr (D : Derivation) (x? : Option Term := none) : TermElabM Expr := do
+  let (e, _, _, notes) ← StateT.run (s := ({}, {}, #[])) do
+    let ls ← (each (part x? 0) D.lines).mapM fun (l, y?) => lineExpr l y?
+    let ls ← note (part x? 0) (← listExpr (mkConst ``Line) ls)
+    note x? (mkApp2 (mkConst ``Derivation.mk) ls (← srcExpr D.last (part x? 1))) ``Derivation.mk
+  tell notes
+  return e
 
 /-! ## The evidence of a command -/
 
-/-- The term of evidence that is written out. `none`: it isn't, or a number can't be made here. -/
+/-- `D` in `.guards D` or `.value D`. -/
+def argument (x : Term) : Option Term :=
+  match bare x with
+  | `(.guards $D) | `(.value $D) => some D
+  | _ => none
+
+/-- The notation that the reader takes to mean what it means in Lean: brackets, pairs, lists (long ones in parts), `⟨…⟩`, and `.name …`. A number and its sign aren't here, since Lean elaborates those. -/
+def notations : List Name := [``Parser.Term.paren, ``Parser.Term.tuple, ``«term[_]», ``«term%[_|_]», ``Parser.Term.anonymousCtor, ``Parser.Term.app, ``Parser.Term.dotIdent]
+
+/-- **Whether that notation has only Lean's own meaning here.** Every macro and elaborator for it has to come from Lean's own modules. A client can add one, by `macro_rules` for example, and Lean's term follows that. -/
+def ownNotation (env : Environment) : Bool :=
+  let own (decl : Name) : Bool :=
+    match env.getModuleIdxFor? decl with
+    | some i => (env.header.moduleNames[i.toNat]?.map (·.getRoot)).any (· ∈ [`Init, `Lean])
+    -- Declared in this file, or built into Lean and not imported.
+    | none => !env.contains decl
+  notations.all fun kind => (macroAttribute.getEntries env kind).all (own ·.declName) && (termElabAttribute.getEntries env kind).all (own ·.declName)
+
+/-- The term of evidence that is written out. `none`: it isn't, a client has given its notation another meaning, or a number can't be made here. -/
 def read? (w : Term) : TermElabM (Option Expr) := do
   let some (kind, D) := evidence? w | return none
-  let some e ← observing? (withoutErrToSorry (derivationExpr D)) | return none
-  return some (mkApp (mkConst kind.name) e)
+  unless ownNotation (← getEnv) do return none
+  -- Where nothing collects what an editor shows, nothing is noted.
+  let x? := if (← getInfoState).enabled then some w else none
+  let some D ← observing? (withoutErrToSorry (derivationExpr D (x?.bind argument))) | return none
+  let (e, _, _, notes) ← StateT.run (s := ({}, {}, #[])) (note x? (mkApp (mkConst kind.name) D) kind.name)
+  tell notes
+  return some e
 
 /-- By Lean alone. -/
 def elabByLean (w : Term) : TermElabM Expr := withoutErrToSorry do
