@@ -1,0 +1,10 @@
+# Step CA34O. ../gate.py explains the kinds.
+driver	ca34o/Main.agda	--cubical-compatible	prints what CA34O.Program says of each line, for the comparison, the counts and the times
+library	ca34o/ca34o.agda-lib	name: cleap-agda-ca34o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34O/Budgeted.agda	--safe --cubical-compatible
+core-root	clients/CA34O/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA34O/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+core-root	clients/CA34O/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA34O/GrantTooLarge.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34O/RefusalSpent.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34O/SearchOver.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
