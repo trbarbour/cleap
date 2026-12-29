@@ -1,20 +1,17 @@
-import Cleap.Bridge.M164Value
-import Cleap.Bridge.NegFind
+import Cleap.Bridge.M163Any
 
 /-!
-# Cleap.Bridge.M170Value: a requested value, read with one coefficient for each unknown (step M170, a private study)
+# Cleap.Bridge.M170Value: a requested value, read with one coefficient for each unknown (step M170)
 
-doc/TASK-LEAN-AFTER-1314.md M170; doc/reports/REPORT-M170.md. For any result `#logic_neg_find` reads a query with names for sums through `M163Plan.plan`. For a requested value it writes the result out as one sum
-(`M143Flat.flat`) and reads no name in a guard. So it can display a number and then not say that this number is a result. The plan has the result as one `Lin` already, and the value's two rows are made from that.
+doc/TASK-LEAN-AFTER-1314.md M170; doc/reports/REPORT-M170.md. For any result `#logic_neg_find` reads a query with names for sums through `M163Plan.plan`. For a requested value it wrote the result out as one sum
+(`M143Flat.flat`) and read no name in a guard. So it could display a number and then not say that this number is a result. The plan has the result as one `Lin` already, and the value's two rows are made from that.
 
 * `rows_iff`: **the requested number is a result at the actual input exactly when some numbers satisfy the guards' rows and the two rows of the value.**
 * `pair_iff`: and the two rows are the value's equation. At numbers that satisfy the guards the query has one result, and the two rows hold exactly when it is the requested one.
 * `rows_any`: the guards' rows are those of "any result", so the two questions are about the same numbers. `asked_back`: **a number that is displayed for any result is accepted as a value, with the same witness.**
 * `shows_sound`, `excludes_sound`: what the kernel checks for the two messages, about the query as it was written.
-* `covers`: **whatever the command's two readers of a value make readable, this one reads**, so nothing that is answered today can be outside.
-* `Place`, `problem`, `answer`, `respond`: the command's fast way with this reader in one of three places. In all of them a request for any result is the command's own.
-
-**No command, rule or table reads this module.**
+* `covers`: **whatever the command's two older readers of a value made readable, this one reads**.
+* `claim`: for `#logic_neg_find`, whose reader of every requested value this is (step M170A). Its study compared three places for it.
 -/
 
 namespace Cleap.Bridge.M170Value
@@ -22,7 +19,7 @@ namespace Cleap.Bridge.M170Value
 open Lean Meta Elab
 open Cleap.Source (Ctx Ty Tm Var Val Env Total Derives)
 open Cleap.Bridge.NegTable (Inp)
-open Cleap.Bridge.NegShow (Asked Claim)
+open Cleap.Bridge.NegShow (Claim)
 open Cleap.Bridge.LeastPoint (Con Sol)
 open Cleap.Bridge.M23Round (Derivation)
 open Cleap.Bridge.M50Numbers (Nums Reads)
@@ -31,8 +28,7 @@ open Cleap.Bridge.M143Flat (Meaning)
 open Cleap.Bridge.M154Named (At)
 open Cleap.Bridge.M163Plan (Lin Plan plan eval scale)
 open Cleap.Bridge.M163Any (inputs constants gives at_constants)
-open Cleap.Bridge.NegFind (Reading Why Target Known Problem)
-open Cleap.Bridge.M144Stops (Watch First Stage Reply within over look after)
+open Cleap.Bridge.NegFind (Reading Target Known)
 
 section Rows
 
@@ -90,7 +86,7 @@ theorem rows_any {m n : Nat} {gs : List Con} (hr : valueRows ns e (some m) = som
   cases hs
   exact ⟨_, _, by unfold M163Any.anyRows; rw [show plan 0 1 (constants ns) [] e = some p from hp]; rfl, rfl⟩
 
-/-! ## Nothing that the command reads today is lost -/
+/-! ## Nothing that the command read before is lost -/
 
 /-- Something is known of each number that the query may use. -/
 def Told {Δ : Ctx} (σ : List (Option Lin)) : Prop := ∀ x : Var Δ .nat, (M163Plan.find σ x).isSome = true
@@ -173,10 +169,10 @@ theorem plan_of_plain {Δ : Ctx} {a : Ty} (e : Tm Δ a) {Γ : Ctx} (σ : Meaning
     · exact h3
   | case6 => intro _ _ _ _ _ h; cases h
 
-/-- **Whatever the command reads for a value today, as it stands or with the result written out, has rows here**, at inputs that are defined. -/
+/-- **Whatever the command read for a value before step M170A, as it stands or with the result written out, has rows here**, at inputs that are defined. -/
 theorem covers (h : Reads ρ ns) (hρ : NegTable.EnvTotal ρ) (m : Nat) (hf : AnyWitness.sumBody e = true ∨ AnyWitness.sumBody (M143Flat.flat e) = true) : (valueRows ns e (some m)).isSome = true := by
   rw [valueRows, Option.isSome_map]
-  refine plan_of_plain e M143Flat.Sum.var (fun x => ?_) (M164Value.plain_of_flat e _ (hf.elim (M143Flat.sumBody_flat e) id))
+  refine plan_of_plain e M143Flat.Sum.var (fun x => ?_) (M154Named.plain_of_flat e _ (hf.elim (M143Flat.sumBody_flat e) id))
   rw [constants, M163Plan.find_map, Option.isSome_map, M163Any.find_inputs, ← h x]
   obtain ⟨n, hn⟩ := (WitnessLaw.envTotal_get x hρ).exists_ofNat
   rw [hn, PairSound.num?_ofNat]; rfl
@@ -227,7 +223,7 @@ theorem excludes_sound {m : Option Nat} {n r : Nat} {gs : List Con} {D : Derivat
 
 end Rows
 
-/-! ## The variants of the command's fast way -/
+/-! ## For the command -/
 
 /-- What `found` says, as a statement about the query's own term and input, with the proof that the kernel checks. -/
 def claim (t : Target) (k : Known) (found : NegFind.Direct) : MetaM Claim := do
@@ -242,68 +238,5 @@ def claim (t : Target) (k : Known) (found : NegFind.Direct) : MetaM Claim := do
     let args := #[mkRawNatLit names.length, toExpr gs, mkRawNatLit m]
     claim ``excludes_sound (← mkAppM ``excludes (#[k.nums, t.body, k.value] ++ args.push (toExpr D))) (← mkAppM ``Excluded (#[t.input, t.body, t.ask] ++ args))
   | .no .. => found.claim t k
-
-/-- Which requests for a value the new reader takes. -/
-inductive Place where
-  /-- Those that the command would leave to the table because of the query's form. The command's own readers are asked first. -/
-  | fallback
-  /-- All those that the command reads a second time, with the result written out. That is where step M164 put its reader. -/
-  | second
-  /-- All of them. -/
-  | every
-  deriving DecidableEq, Repr
-
-/-- The request in rows, by coefficients. `w` is the reason to give if they can't be read. -/
-def coefficients (a : Asked) (t : Target) (k : Known) (w : Why) : MetaM (Except Why (Problem × NegFind.Meaning)) := do
-  let some rows ← NegFind.read? (Option (Nat × List Con)) (← mkAppM ``valueRows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
-  let some (n, gs) := rows | return .error w
-  return .ok (⟨k, t.body, ``M163Any.numberOf, ← NegFind.allNames n a.type.getAppArgs, gs⟩, claim t k)
-
-/-- **`NegFind.problem` with the coefficients in one place.** Everything else is the command's own program. -/
-def problem (place : Place) (a : Asked) : MetaM (Except Why (Problem × NegFind.Meaning)) := do
-  unless a.isValue do return ← NegFind.problem a
-  if place = .fallback then
-    match ← NegFind.problem a with
-    | .error (.outside .form) => let t ← Target.of a; return ← coefficients a t (← t.known) (.outside .form)
-    | r => return r
-  let t ← Target.of a
-  let k ← t.known
-  let some w ← NegFind.read? (Option NegFind.Outside) (← mkAppM ``NegFind.outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
-  match w with
-  | none =>
-    if place = .every then return ← coefficients a t k (.outside .form)
-    let some (n, gs) ← NegFind.read? (Nat × List Con) (← mkAppM ``NegFind.rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
-    return .ok (⟨k, t.body, ``NegFind.numberOf, NegFind.privateNames n (← NegTableGen.operandNames a.type.getAppArgs), gs⟩, fun d => d.claim t k)
-  | some w => if w = .value || w = .form then coefficients a t k (.outside w) else return .error (.outside w)
-
-/-- `NegFind.answer`, word for word, but with `problem` above. -/
-def answer (place : Place) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Direct := do
-  let stage {α : Type} (s : Stage) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, s, []⟩) (do watch s; x)
-  let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
-  let (p, claim) ← match ← stage .request (problem place a) with
-    | .ok p => pure p
-    | .error w => ended .request w
-  let ((found, barriers), spent) ← stage .search do
-    let r := look p.names.length p.rows lim ()
-    return (r, ← over)
-  let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
-  let found ← match found with
-    | .stopped why => ended .search (.stopped why) barriers
-    | .no D =>
-      check (watch .check)
-      let some m ← check (NegFind.read? (Option Nat) p.known.value) | ended .check (.unread "requested value")
-      pure (NegFind.Direct.no p.names p.rows m D)
-    | .yes y =>
-      check (watch .check)
-      let us := y.reverse
-      let some (some r) ← check do NegFind.read? (Option Nat) (← mkAppM p.number #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
-      pure (NegFind.Direct.yes p.names us r)
-  match ← check do NegFind.confirms? (← claim found) with
-  | none => return found
-  | some w => ended .check w
-
-/-- `NegFind.respond` with `answer` above. -/
-def respond (place : Place) (a : Asked) (lim : M92Joint.Limits := NegFind.commandLimits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM Reply := do
-  after watch a (← NegFind.withShare part (answer place watch a lim).run)
 
 end Cleap.Bridge.M170Value

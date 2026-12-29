@@ -82,13 +82,11 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #guard_msgs in
 #logic_neg_find early.replyAny (Request.any (.bot : Cleap.Source.Val .nat)) runE
 
-/-! **A requested value of such a query is still read only where no guard uses a name for a sum** (step M164 has what the wider reading costs). -/
+/-! **A requested value of such a query is read too**, since step M170A. -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 6, with x = 2 and x#2 = 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find bounded.reply (Request.value (bounded.input 3 6) (.ofNat 6)) runB

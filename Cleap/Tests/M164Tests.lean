@@ -92,7 +92,7 @@ run_elab do
   logInfo (← asked (← `(M154Tests.choice.reply (Request.value (M154Tests.choice.input 2) (.ofNat 1)) runC)))
   logInfo (← asked (← `(M154Tests.early.reply (Request.value (.bot : Cleap.Source.Val .nat) (.ofNat 9)) runE)))
 
-/-! ## What the command reads today has the same reply, and so has any result -/
+/-! ## The command has the same replies -/
 
 /-- info: 6 replies, the same as the command's -/
 #guard_msgs in
@@ -172,7 +172,7 @@ theorem early_values (v : Nat) : Derives (Inp.env (M154Tests.early.input 4)) M15
 /-- info: 'Cleap.Bridge.M164Value.pair_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms M164Value.pair_iff
 
-/-- info: 'Cleap.Bridge.M164Value.plain_of_flat' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms M164Value.plain_of_flat
+/-- info: 'Cleap.Bridge.M154Named.plain_of_flat' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms M154Named.plain_of_flat
 
 end Cleap.Tests.M164Tests
