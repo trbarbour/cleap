@@ -10,6 +10,7 @@
 --   U   its hunt alone, with this credit: p for a path, n for none, s for stopped, and what
 --       is left
 --   K   the keys alone: the price of one round
+--   R   the keys and the first report, not settled: how many answers it has
 --   y   the first answer alone, of this step's client
 --   z   the same, of the ordinary search
 --   x   the same, of the installed client
@@ -25,7 +26,8 @@ open import Asking using (_&_)
 open import CA12D.Program using (numbers; lines)
 open import CA15E.Assignments using (Assignment)
 open import CA19F.Package using (Route; hints-for; plain; route)
-open import CA22O.Use using (sum-keys)
+open import CA22O.Search using (Made; made)
+open import CA22O.Use using (sum-keys; made-on)
 open import CA28O.Preset using (route-after)
 open import CA29Q.Program using (decide-by; bad)
 open import CA30B.Controls using (args)
@@ -42,6 +44,10 @@ open import CA33P.Queries using (three-hidden-offer)
 open import CA33P.Rule using (ask-ruled; rounds; one-round)
 open import Agda.Builtin.Char using (Char)
 open import Agda.Builtin.String using (String; primStringToList; primShowNat)
+
+size-of : {A : Set} → List A → Nat
+size-of []       = 0
+size-of (_ ∷ xs) = suc (size-of xs)
 
 route-of : Wanted → Route
 route-of (wanted Q k m n a δ ρ) = route-after δ (route (Posed.offer Q) [] (Posed.args Q))
@@ -66,6 +72,17 @@ respond 'K' x = on (route-of x)
   on : Route → String
   on plain           = "h\n"
   on (hints-for t P) = primShowNat (one-round (sum-keys true P)) & "\n"
+respond 'R' x@(wanted Q k m n a δ ρ) = on (route-of x)
+  where
+  on : Route → String
+  on plain           = "h\n"
+  on (hints-for t P) = with-keys (sum-keys true P)
+    where
+    with-keys : List ID → String
+    with-keys ks = by (made-on k m true ks t P)
+      where
+      by : Made _ (Nat × Nat) → String
+      by (made xs _ _) = primShowNat (size-of xs) & "\n"
 respond 'U' x@(wanted Q k m n a δ ρ) = on (route-of x)
   where
   by : Says × Nat → String
@@ -98,16 +115,16 @@ answered q w ds ps (just (r ∷ n ∷ m ∷ k ∷ c ∷ b ∷ t ∷ [])) = with-
   with-question nothing  = bad
   with-question (just Q) = by-digits ds ps
     where
-    made : Maybe Decisions → Maybe Decisions → String
-    made (just δ) (just ρ) = respond w (wanted Q k m n r δ ρ)
-    made _        _        = bad
+    decided-as : Maybe Decisions → Maybe Decisions → String
+    decided-as (just δ) (just ρ) = respond w (wanted Q k m n r δ ρ)
+    decided-as _        _        = bad
     -- Without digits nobody needs the keys.
     by-digits : List Char → List Char → String
     by-digits [] [] = respond w (wanted Q k m n r [] [])
     by-digits ds ps = on (keys-of Q)
       where
       on : List ID → String
-      on ks = made (decide-by ds ks) (decide-by ps ks)
+      on ks = decided-as (decide-by ds ks) (decide-by ps ks)
 answered _ _ _ _ _ = bad
 
 request : List Char → String

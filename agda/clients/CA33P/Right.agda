@@ -7,7 +7,7 @@ module CA33P.Right where
 
 open import Agda.Builtin.Nat using (_*_)
 open import Kics.Base
-open import Kics.Bag using (sym; trans; subst)
+open import Kics.Bag using (sym; trans; cong; subst)
 open import Kics.Runtime hiding (run; Verdict)
 open import Kics.Types using (Pairᴸ)
 open import Link.Places using (Curried)
@@ -28,8 +28,11 @@ open import CA28O.PresetRight using (same-search)
 open import CA28O.Right using (Fits; fits-after)
 open import CA31B.Visits using (settling; all-nodes)
 open import CA32Q.Bound using (walked; at-most-credit)
-open import CA32Q.Join using (capped)
-open import CA32Q.Right using (capped-right; no-probe)
+open import CA31Q.Join using (joined)
+open import CA32C.Cost using (over)
+open import CA32Q.Credit using (cost)
+open import CA32Q.Join using (start; capped)
+open import CA32Q.Right using (capped-right; no-probe; with-enough; with-less)
 open import CA33P.Rule
 
 module _ (rule : CreditRule) (k m : Nat) (g : Assignment) where
@@ -45,6 +48,20 @@ module _ (rule : CreditRule) (k m : Nat) (g : Assignment) where
   ruled-right : (w : Route) (T : Tree (Nat × Nat)) → Fits w T → ruled rule k m g w T ≡ search m [] T
   ruled-right plain           T h = refl
   ruled-right (hints-for t P) T h = capped-right k m (given t P) (given t P) g (hints-for t P) T h
+
+  -- WHEN THE HUNT IS WON OR LOST. If the credit covers what the hunt costs, this is the client
+  -- without that limit (CA31Q). If it doesn't, it is the one that settles at once (CA23Q).
+  module _ (t : Nat) (P : Point) (T : Tree (Nat × Nat)) where
+
+    private
+      line = start t P (sum-keys true P)
+      price = over g (cost g) (given t P) line
+
+    if-covered : (d : Nat) → given t P ≡ price + d → ruled rule k m g (hints-for t P) T ≡ joined k m (given t P) 0 g (hints-for t P) T
+    if-covered d e = trans (cong (λ c → capped k m (given t P) c g (hints-for t P) T) e) (with-enough k m (given t P) g t P T d)
+
+    if-not : suc (given t P) ≤ price → ruled rule k m g (hints-for t P) T ≡ whole-one k m both-indexes the-sum's (hints-for t P) T
+    if-not h = with-less k m (given t P) g t P T (given t P) h
 
   module _ {Δ : Ctx} {e : Exp Δ (nat ⊗ nat)} {f : Supply → Curried Δ Pairᴸ} (o : Offer e f) (s : Supply) (γ : Envᴸ Δ) (δ : Decisions) where
 
