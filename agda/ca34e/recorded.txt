@@ -1,0 +1,8 @@
+blocks: 2100, with a reversal 921, with a tuple 1646, closed 2100
+unions of two blocks: 1000, closed 745
+closed sets of three bits: 51
+three bits, all: 316251 families; upper limit below the smallest triple 0; no empty triple 29293, of these with 0 forced 0, with nothing in all four 56
+4 bits, random: 5000 families; upper limit below the smallest triple 0; no empty triple 733, of these with 0 forced 0, with nothing in all four 28
+5 bits, random: 5000 families; upper limit below the smallest triple 0; no empty triple 1344, of these with 0 forced 0, with nothing in all four 110
+6 bits, random: 5000 families; upper limit below the smallest triple 0; no empty triple 2126, of these with 0 forced 0, with nothing in all four 244
+any sets, none or one of each kind: 32768 families; upper limit below the smallest triple 1920; no empty triple 17408, of these with 0 forced 960, with nothing in all four 1024

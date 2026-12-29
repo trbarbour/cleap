@@ -1,0 +1,4 @@
+# Step REP160 (doc/TASK-LEAN-AFTER-1379.md): the short six-field signature, with exact counts.
+Cleap/Bridge/REP160Exact.lean
+Cleap/Tests/REP160Data.lean
+Cleap/Tests/REP160Short.lean

@@ -1,0 +1,9 @@
+# Step CA34D. ../gate.py explains the kinds.
+core-root	clients/CA34D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34D/Finite.agda	--safe --cubical-compatible
+core-root	clients/CA34D/Right.agda	--safe --cubical-compatible
+core-root	clients/CA34D/Same.agda	--safe --cubical-compatible
+core-root	clients/CA34D/Sets.agda	--safe --cubical-compatible
+refused	test/refused/CA34D/OneMore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34D/Repeated.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34D/TooMany.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
