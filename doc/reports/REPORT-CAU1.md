@@ -6,7 +6,7 @@
 
 **The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
 
-Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8).
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9).
 
 This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
 
@@ -149,7 +149,26 @@ The step's commands were run as printed from fresh copies of the guide's source 
 
 **Runs.** The blocks of steps 6 and 7 were run as printed, from fresh copies of `73d6ec9bcf1d7d2f39282d86f8a846a5bebb0422` and of `main` at `5a3df3da925f27308e7ec899c02aec2e32423e3e`. Both gave the printed output, character for character, and the same number for the program. Step 8 ran at the second revision only.
 
-## 9. Next
+## 9. Answering a question before the search
+
+**The guide has an optional step 9 on what a decision made before the search means,** from [CA33Q](REPORT-CA33Q.md). The reader predicts three replies to the connector problem for a run of four, with at most four short pieces and two long ones, at fuel 6. All were as predicted.
+
+| Told before the search | Reply |
+| --- | --- |
+| "No" to "four short pieces?", at the guide's supply | `exhausted (0,1)` |
+| "No" to "zero short pieces?" | `exhausted (4,0) (0,1)`: the answer has no name, and changes nothing |
+| The names of the first answer, at another supply | `exhausted (4,0) (0,1)`: nobody asks for them |
+| The first answer, translated for that supply | `exhausted (0,1)` |
+
+- **Zero has no question.** A draw asks for its bound, then each smaller number down to 1, and zero is what remains. So an answer given before the search isn't a rule that a value never occurs. The guide says so.
+- **The refusal.** With the untranslated names in place of the translated ones Agda reports `UnequalTerms`, `4 != 0 of type Nat`.
+- One line of the client states the first reply for every supply, by CA33Q's `mapped`.
+
+**Friction.** Names that belong to another call are ignored without a warning, so a reader who moves a decision by hand gets a wrong reply that looks right. The step shows it. A warning would need a change to the study, so it is only noted here.
+
+**Runs.** CA33Q is newer than the guide's pin and than step 8's copy, so the step makes a copy of its own, at `792233c37b65f754441c27bf58c994f6867b4e09`, `main` with #1437. Its blocks were run there as printed, from a fresh copy. The first check took 3 min 27 s with the refused one, nearly all for the imported proofs. The step doesn't run at the two older revisions. Steps 1 to 8 are unchanged and weren't run again.
+
+## 10. Next
 
 - **Open:** Tim's own first session. These runs are Claude's.
 - **Next exercise:** the first obstacle that Tim reports.

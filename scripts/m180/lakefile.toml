@@ -1,0 +1,15 @@
+# Step M180: how an input has to change in a query with choices, outside the build. PROTOCOL.md says what is asked.
+name = "M180Choices"
+defaultTargets = ["Choices"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Choices"

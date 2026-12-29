@@ -13,14 +13,14 @@ nix-build scripts/lu7/shell.nix -A inputDerivation -o ~/cleap-shell
 nix-shell scripts/lu7/shell.nix
 ```
 
-- [ ] Build what you want to use. This is what the guides and both desk sessions need:
+- [ ] Build what you want to use. This is what the guides, both desk sessions and the exercises need:
 
 ```sh
 lake build Cleap.Bridge.NegFind Cleap.Bridge.GraphGenPair Cleap.Bridge.NegTableGen Cleap.Bridge.M2Client Cleap.Bridge.M9Client
 ```
 
 - [ ] Run the same line again. It should end within seconds and build nothing.
-- [ ] Save the pages that you want to read: `doc/GETTING-STARTED.md`, `doc/TUTORIAL.md`, `scripts/lu6`, `scripts/lu7` and `scripts/lu8` are in the checkout. Links to other sites won't open.
+- [ ] Save the pages that you want to read: `doc/GETTING-STARTED.md`, `doc/TUTORIAL.md`, `scripts/lu6`, `scripts/lu7`, `scripts/lu8` and `scripts/lu9` are in the checkout. Links to other sites won't open.
 
 ## Without a network
 

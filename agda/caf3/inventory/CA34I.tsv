@@ -1,0 +1,15 @@
+# Step CA34I. ../gate.py explains the kinds.
+driver	ca34i/Connector.agda	--cubical-compatible	CA34I.Connector as a program, every line a request
+driver	ca34i/Main.agda	--cubical-compatible	CA34I.Coins as a program; what ca34i/run.py compares with saved/Main, counts and times
+library	ca34i/ca34i.agda-lib	name: cleap-agda-ca34i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34I/Replies.agda	--safe --cubical-compatible
+core-root	clients/CA34I/Right.agda	--safe --cubical-compatible
+support-root	clients/CA34I/Coins.agda	--safe --cubical-compatible	the coins as a client of the driver
+support-root	clients/CA34I/Connector.agda	--safe --cubical-compatible	the connector problem as a client of the driver
+support-root	clients/CA34I/Controls.agda	--safe --cubical-compatible	requests and replies as text, by computation
+support-root	clients/CA34I/Driver.agda	--safe --cubical-compatible	reads requests and writes replies; what ca34i/run.py compares, counts and times when compiled
+support-root	clients/CA34I/Guide.agda	--safe --cubical-compatible	part 3 of the guide's client, the reference for Same
+support-root	clients/CA34I/Same.agda	--safe --cubical-compatible	the driver writes what Saved.Program and the guide write
+refused	test/refused/CA34I/OneShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34I/OtherQuery.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34I/TooFewCalls.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

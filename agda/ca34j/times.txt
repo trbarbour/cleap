@@ -1,0 +1,22 @@
+processors 4, load before 0.84
+milliseconds for one request in a new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up, the order mixed in each round; no run took longer than 600 s.
+Then bytes allocated, and the most live data that a collection saw in a separate run where every collection is a complete one, after each 64 kB (+RTS -A64k -G1).
+Ways: G CA33J's session without an owner, O the owner and each demand with the handle of the answer before it, D the same and each demand delivered twice, L the owner and all demands in a list first,
+E as O, with a step that works out the units granted so far
+demands | way | time | allocated | live
+1024 demands of 1 | G | 6.27 (5.94 to 6.61) | 5111176 | 295520
+1024 demands of 1 | O | 6.54 (5.89 to 7.73) | 5628704 | 294088
+1024 demands of 1 | D | 6.28 (5.63 to 6.89) | 6120536 | 293712
+1024 demands of 1 | L | 6.33 (5.88 to 8.22) | 5710616 | 368248
+1024 demands of 1 | E | 6.24 (5.98 to 8.15) | 5645072 | 265360
+4096 demands of 1 | G | 6.64 (6.22 to 8.55) | 7274192 | 390176
+4096 demands of 1 | O | 7.07 (6.75 to 8.09) | 9340008 | 390504
+4096 demands of 1 | D | 7.37 (7.02 to 7.98) | 11306408 | 394200
+4096 demands of 1 | L | 7.55 (6.86 to 9.73) | 9667680 | 684088
+4096 demands of 1 | E | 6.77 (6.60 to 7.14) | 9405528 | 265360
+16384 demands of 1 | G | 8.76 (8.46 to 10.35) | 15925600 | 761208
+16384 demands of 1 | O | 10.23 (9.83 to 11.25) | 24184568 | 748016
+16384 demands of 1 | D | 12.02 (11.39 to 13.22) | 32049304 | 764000
+16384 demands of 1 | L | 13.34 (12.86 to 13.79) | 25495280 | 1930088
+16384 demands of 1 | E | 9.85 (9.27 to 13.49) | 24446696 | 265360
+nothing | - | 3.35 (3.22 to 4.56) | 72520 | 53576

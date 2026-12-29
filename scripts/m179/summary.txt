@@ -1,0 +1,269 @@
+## Queries with choices, asked for a value: 182 requests, medians of 3
+
+wrong, lost or with a wrong text: 0 
+replies read from their text alone, and right: 171
+
+by what the request was answered, before to now, and the number of requests:
+  open to open: 8  (nine(5) 5; nine(7) 7; capped(2, 2) 2; capped(3, 2) 3; capped(0, 5) 0; jam(4) 8; ninth(0) 8; ninth(6) 10)
+  open to search: 57
+  search to search: 5
+  table to search: 108
+  table to table: 4  (M8Tests.lean:44:unreadSide.any 3; ninth(0) 22; ninth(0) 4; ninth(6) 22)
+
+displayed numbers asked back: 40; accepted before 30, now 40
+
+set | requests | answered: before | now | s: before | now | before again | kilo-heartbeats: before | now
+m178 | 71 | 44 | 69 | 77.9 | 9.1 | 75.5 | 702169 | 62468
+tests | 6 | 6 | 6 | 10.2 | 0.6 | 10.2 | 100755 | 3883
+other | 8 | 0 | 5 | 2.3 | 1.0 | 2.3 | 18898 | 7488
+existing | 27 | 26 | 27 | 8.6 | 1.8 | 8.7 | 78741 | 11937
+held | 70 | 41 | 67 | 38.0 | 15.5 | 38.1 | 338245 | 117933
+all | 182 | 117 | 174 | 137.1 | 28.0 | 134.9 | 1238808 | 203709
+
+more than 100 ms slower: held ninth(6) 10 629 ms; held jam(4) 8 313 ms
+the largest losses, ms before and now: held ninth(6) 10: 1718, 2347; held jam(4) 8: 2390, 2704; held ninth(6) 22: 1219, 1252; m178 nine(7) 7: 935, 963; existing M8Tests.lean:44:unreadSide.any 3: 313, 336; held ninth(0) 22: 1321, 1335; other capped(0, 5) 0: 195, 201; other capped(3, 2) 3: 199, 203
+the largest loss of one pair of runs: 903 ms, ('held', 'ninth(6) 10')
+
+each request: truth; before, now; ms before, now, before again; kilo-heartbeats before, now
+  m178 ride(14, 3) 3: yes; yes, yes; 147, 52, 150; 1391, 396
+  m178 ride(14, 3) 4: no; no, no; 374, 70, 320; 2942, 403
+  m178 ride(21, 3) 3: yes; yes, yes; 157, 53, 159; 1408, 396
+  m178 ride(21, 3) 4: no; no, no; 316, 70, 327; 2938, 400
+  m178 ride(22, 3) 22: no; no, no; 349, 70, 283; 2545, 399
+  m178 ride(12, 2) 12: no; no, no; 391, 67, 303; 2578, 399
+  m178 ride(8, 2) 4: yes; yes, yes; 252, 83, 325; 1712, 398
+  m178 ride(8, 2) 5: no; no, no; 293, 67, 307; 2706, 400
+  m178 ride(0, 0) 0: yes; yes, yes; 192, 52, 194; 1707, 392
+  m178 ride(0, 0) 1: no; no, no; 290, 64, 283; 2644, 395
+  m178 rideLoose(14, 3) 3: yes; yes, yes; 141, 49, 146; 1264, 373
+  m178 rideLoose(14, 3) 4: no; no, no; 308, 64, 308; 2825, 377
+  m178 rideLoose(22, 3) 12: yes; yes, yes; 174, 48, 174; 1537, 375
+  m178 rideLoose(22, 3) 13: no; no, no; 264, 65, 270; 2415, 377
+  m178 rideLoose(12, 2) 6: yes; yes, yes; 170, 48, 172; 1511, 375
+  m178 rideLoose(12, 2) 7: no; no, no; 274, 63, 263; 2449, 377
+  m178 rideLoose(1000000000, 0) 500000000: yes; open, yes; 480, 50, 477; 7022, 375
+  m178 rideLoose(1000000000, 0) 500000001: no; open, no; 472, 66, 465; 7022, 376
+  m178 tariff(5, 25) 5: yes; yes, yes; 208, 52, 190; 1659, 368
+  m178 tariff(5, 25) 6: no; no, no; 320, 62, 319; 2979, 371
+  m178 tariff(9, 47) 9: yes; yes, yes; 154, 50, 158; 1410, 367
+  m178 tariff(9, 47) 10: no; no, no; 310, 60, 316; 2934, 371
+  m178 tariff(9, 46) 9: no; no, no; 280, 60, 288; 2522, 370
+  m178 tariff(8, 40) 8: yes; yes, yes; 191, 52, 198; 1698, 368
+  m178 tariff(8, 40) 9: no; no, no; 327, 64, 320; 3019, 371
+  m178 tariff(6, 29) 6: no; no, no; 271, 62, 269; 2401, 370
+  m178 pack3(16) 2: yes; yes, yes; 172, 59, 170; 1520, 476
+  m178 pack3(16) 3: no; no, no; 607, 89, 584; 6157, 480
+  m178 pack3(45) 3: yes; yes, yes; 228, 57, 236; 2062, 477
+  m178 pack3(45) 4: no; no, no; 678, 88, 718; 7221, 480
+  m178 pack3(35) 2: yes; yes, yes; 273, 63, 263; 2448, 478
+  m178 pack3(35) 3: no; no, no; 624, 89, 620; 6305, 480
+  m178 pack3(21) 21: no; no, no; 581, 88, 601; 6217, 479
+  m178 pack3(13) 13: no; no, no; 481, 88, 498; 4899, 479
+  m178 pack3(8) 8: no; no, no; 503, 90, 510; 4861, 479
+  m178 pairUp(6, 6) 6: yes; open, yes; 499, 115, 500; 4584, 907
+  m178 pairUp(6, 6) 7: no; open, no; 499, 166, 506; 4587, 913
+  m178 pairUp(7, 9) 8: yes; open, yes; 506, 117, 516; 4591, 913
+  m178 pairUp(7, 9) 9: no; open, no; 510, 169, 506; 4594, 916
+  m178 pairUp(7, 8) 7: no; open, no; 510, 167, 509; 4588, 916
+  m178 pairUp(2, 3) 2: yes; open, yes; 512, 112, 524; 4575, 910
+  m178 pairUp(2, 3) 3: no; open, no; 507, 172, 523; 4579, 915
+  m178 pairUp(9, 12) 10: yes; open, yes; 507, 113, 507; 4596, 913
+  m178 pairUp(9, 12) 11: no; open, no; 503, 168, 511; 4598, 917
+  m178 pairUp(9, 11) 9: no; open, no; 486, 161, 494; 4592, 916
+  m178 eight(6) 6: yes; open, yes; 858, 225, 869; 7968, 2002
+  m178 eight(6) 7: yes; open, yes; 872, 229, 910; 7972, 2004
+  m178 eight(12) 12: yes; open, yes; 874, 226, 863; 7982, 2004
+  m178 eight(12) 13: no; open, no; 867, 374, 888; 7986, 2011
+  m178 eight(15) 15: yes; open, yes; 893, 249, 859; 7989, 2006
+  m178 eight(15) 16: no; open, no; 958, 409, 888; 7993, 2011
+  m178 eight(16) 16: no; open, no; 863, 375, 893; 7992, 2010
+  m178 wall(4, 1) 4: yes; yes, yes; 2634, 68, 2900; 26893, 546
+  m178 wall(4, 1) 5: no; open, no; 6565, 93, 5741; 51932, 549
+  m178 wall(5, 1) 5: no; open, no; 6370, 95, 5442; 51804, 548
+  m178 wall(5, 0) 5: yes; yes, yes; 282, 75, 281; 2464, 545
+  m178 wall(5, 0) 6: yes; open, yes; 563, 73, 548; 5251, 546
+  m178 wall(0, 1) 0: yes; yes, yes; 2725, 72, 2784; 26882, 545
+  m178 wall(0, 1) 1: yes; yes, yes; 2793, 70, 2764; 26881, 546
+  m178 wall(30, 900) 30: no; open, no; 6255, 126, 5894; 54216, 548
+  m178 walls(5, 0) 5: yes; yes, yes; 304, 75, 303; 2649, 593
+  m178 walls(5, 0) 6: yes; yes, yes; 398, 77, 408; 3541, 594
+  m178 walls(5, 1) 5: no; open, no; 11824, 103, 11828; 109132, 596
+  m178 walls(12, 1000) 12: no; open, no; 12407, 101, 11924; 111704, 596
+  m178 plain(5, 8) 7: yes; yes, yes; 78, 79, 80; 538, 538
+  m178 plain(5, 8) 8: no; no, no; 74, 66, 77; 342, 342
+  m178 plain(8, 13) 8: no; no, no; 64, 66, 66; 342, 342
+  m178 plain(0, 0) 0: yes; yes, yes; 77, 77, 76; 527, 527
+  m178 plain(0, 0) 1: no; no, no; 75, 59, 61; 336, 336
+  m178 nine(5) 5: yes; open, open; 952, 953, 960; 8018, 8098
+  m178 nine(7) 7: no; open, open; 935, 963, 933; 8023, 8102
+  tests stops(4) 4: yes; yes, yes; 773, 70, 745; 7714, 551
+  tests stops(4) 5: yes; yes, yes; 860, 74, 841; 7700, 552
+  tests stops(6) 6: no; no, no; 1507, 97, 1513; 15145, 553
+  tests halts(5) 5: yes; yes, yes; 1364, 93, 1362; 13705, 740
+  tests halts(5) 6: no; no, no; 2927, 135, 2903; 28662, 744
+  tests halts(6) 6: no; no, no; 2803, 135, 2867; 27829, 743
+  other chosen(2, 2) 2: yes; open, yes; 340, 71, 339; 2805, 497
+  other chosen(2, 2) 3: yes; open, yes; 333, 71, 337; 2809, 498
+  other chosen(3, 2) 3: no; open, no; 347, 84, 333; 2811, 504
+  other chosen(0, 5) 0: yes; open, yes; 339, 73, 341; 2804, 501
+  other chosen(0, 5) 1: yes; open, yes; 336, 72, 341; 2808, 502
+  other capped(2, 2) 2: yes; open, open; 200, 201, 201; 1618, 1660
+  other capped(3, 2) 3: no; open, open; 199, 203, 199; 1625, 1667
+  other capped(0, 5) 0: yes; open, open; 195, 201, 200; 1618, 1659
+  existing M7MaxTests.lean:56:maxF.any 0: yes; yes, yes; 243, 61, 240; 1938, 467
+  existing M7MaxTests.lean:56:maxF.any 1: yes; yes, yes; 238, 64, 241; 1940, 468
+  existing M8Tests.lean:40:sides.any 3: no; no, no; 942, 71, 940; 9921, 427
+  existing M8Tests.lean:41:sides.any 2: yes; yes, yes; 192, 56, 192; 1575, 425
+  existing M8Tests.lean:41:sides.any 3: yes; yes, yes; 196, 56, 193; 1575, 425
+  existing M8Tests.lean:44:unreadSide.any 3: no; no, no; 313, 336, 313; 2565, 2821
+  existing M8Tests.lean:45:sidesBare.any 3: no; open, no; 620, 71, 628; 6230, 427
+  existing M8Tests.lean:251:readTwice.any 4: no; no, no; 267, 69, 271; 2148, 402
+  existing either0 0: yes; yes, yes; 188, 47, 189; 1560, 355
+  existing either0 1: no; no, no; 575, 65, 586; 5857, 359
+  existing either1 1: no; no, no; 353, 63, 374; 3341, 359
+  existing either2 2: no; no, no; 359, 62, 352; 3343, 359
+  existing either7 7: no; no, no; 361, 61, 359; 3417, 359
+  existing either10 1: yes; yes, yes; 214, 52, 215; 1749, 357
+  existing either10 2: no; no, no; 613, 69, 643; 6281, 361
+  existing either24 0: yes; yes, yes; 227, 50, 223; 1757, 357
+  existing either24 1: no; no, no; 629, 71, 645; 6498, 363
+  existing split0 0: yes; yes, yes; 122, 40, 121; 982, 281
+  existing split0 1: no; no, no; 308, 52, 314; 2684, 285
+  existing split4 4: no; no, no; 173, 53, 187; 1309, 285
+  existing split7 1: yes; yes, yes; 155, 41, 154; 1165, 284
+  existing split7 2: no; no, no; 287, 52, 289; 2346, 286
+  existing split10 2: yes; yes, yes; 141, 43, 137; 1010, 284
+  existing split10 3: no; no, no; 284, 52, 294; 2320, 286
+  existing split13 13: no; no, no; 183, 55, 177; 1333, 285
+  existing split35 7: yes; yes, yes; 136, 40, 136; 1074, 284
+  existing split35 8: no; no, no; 322, 54, 324; 2823, 286
+  held fares(10) 7: no; open, no; 330, 72, 338; 2678, 387
+  held fares(10) 8: no; open, no; 318, 71, 325; 2594, 387
+  held fares(10) 9: yes; yes, yes; 163, 53, 164; 1261, 385
+  held fares(10) 11: yes; yes, yes; 167, 52, 170; 1263, 385
+  held fares(10) 12: no; open, no; 326, 73, 330; 2599, 388
+  held fares(10) 13: yes; yes, yes; 170, 53, 177; 1268, 385
+  held fares(40) 28: no; open, no; 338, 75, 332; 2671, 387
+  held fares(40) 29: yes; yes, yes; 167, 53, 178; 1338, 385
+  held fares(40) 31: yes; yes, yes; 178, 51, 171; 1338, 385
+  held fares(40) 33: yes; yes, yes; 173, 51, 172; 1338, 385
+  held fares(40) 34: no; open, no; 327, 73, 333; 2671, 387
+  held fares(0) 0: no; no, no; 255, 71, 255; 2062, 386
+  held fares(0) 1: yes; yes, yes; 170, 54, 169; 1235, 385
+  held fares(3000000000) 2000000001: yes; open, yes; 517, 52, 518; 7092, 386
+  held fares(3000000000) 1999999999: no; open, no; 519, 74, 518; 7092, 388
+  held fares(3000000000) 2400000001: yes; open, yes; 523, 54, 524; 7092, 386
+  held fares(3000000000) 2399999997: yes; open, yes; 517, 54, 526; 7092, 386
+  held parcels(24) 12: yes; open, yes; 363, 84, 363; 3026, 603
+  held parcels(24) 8: yes; open, yes; 365, 84, 368; 3016, 603
+  held parcels(24) 4: yes; open, yes; 367, 84, 365; 3006, 603
+  held parcels(24) 6: yes; open, yes; 398, 92, 380; 3011, 605
+  held parcels(24) 0: yes; open, yes; 367, 82, 372; 2997, 603
+  held parcels(24) 5: no; open, no; 365, 113, 370; 3009, 607
+  held parcels(24) 10: no; open, no; 380, 112, 376; 3021, 608
+  held parcels(7) 3: no; open, no; 379, 105, 377; 3004, 606
+  held parcels(7) 4: no; open, no; 415, 107, 380; 3007, 605
+  held parcels(10) 3: yes; open, yes; 378, 87, 381; 3004, 603
+  held parcels(10) 2: no; open, no; 370, 111, 366; 3002, 607
+  held shift(8) 5: yes; yes, yes; 177, 46, 180; 1298, 327
+  held shift(8) 16: yes; yes, yes; 163, 47, 162; 1204, 327
+  held shift(8) 20: yes; yes, yes; 165, 46, 165; 1219, 327
+  held shift(8) 17: no; no, no; 281, 61, 294; 2296, 329
+  held shift(8) 22: no; no, no; 299, 63, 296; 2442, 329
+  held shift(8) 6: no; no, no; 301, 61, 300; 2367, 329
+  held shift(2) 4: yes; yes, yes; 162, 48, 166; 1174, 327
+  held shift(2) 0: no; no, no; 276, 60, 268; 2085, 329
+  held shift(3) 0: yes; yes, yes; 191, 47, 192; 1346, 327
+  held shift(3) 6: yes; yes, yes; 173, 50, 167; 1179, 327
+  held shift(3) 1: no; no, no; 288, 61, 281; 2241, 329
+  held six(0) 4: yes; yes, yes; 314, 170, 313; 2585, 1354
+  held six(0) 7: yes; open, yes; 1195, 173, 1212; 10453, 1356
+  held six(0) 10: yes; yes, yes; 710, 175, 726; 5958, 1358
+  held six(0) 13: yes; open, yes; 1213, 177, 1206; 10469, 1359
+  held six(0) 16: yes; yes, yes; 1011, 170, 995; 8178, 1360
+  held six(0) 8: no; open, no; 1237, 272, 1207; 10602, 1364
+  held six(0) 14: no; open, no; 1198, 271, 1207; 10596, 1364
+  held six(6) 11: yes; yes, yes; 773, 177, 731; 6315, 1359
+  held six(6) 16: yes; yes, yes; 880, 171, 887; 7513, 1360
+  held six(6) 10: no; open, no; 1187, 268, 1214; 10959, 1364
+  held six(12) 16: no; no, no; 1186, 271, 1138; 9938, 1364
+  held gate(5) 2: yes; open, yes; 281, 46, 304; 2293, 342
+  held gate(5) 10: yes; yes, yes; 189, 48, 191; 1484, 343
+  held gate(5) 18: yes; yes, yes; 178, 48, 186; 1506, 343
+  held gate(5) 3: no; no, no; 298, 63, 279; 2338, 344
+  held gate(5) 8: no; no, no; 307, 61, 309; 2465, 344
+  held gate(6) 2: no; no, no; 334, 62, 335; 2576, 344
+  held gate(6) 12: yes; yes, yes; 211, 52, 210; 1489, 343
+  held gate(6) 20: no; no, no; 320, 65, 322; 2461, 344
+  held gate(0) 2: yes; yes, yes; 218, 49, 213; 1498, 342
+  held gate(0) 1: no; no, no; 294, 64, 298; 2290, 344
+  held jam(4) 4: yes; yes, yes; 241, 75, 239; 1871, 607
+  held jam(4) 7: yes; yes, yes; 250, 78, 246; 1880, 609
+  held jam(4) 8: no; open, open; 2390, 2704, 2461; 24858, 26783
+  held jam(4) 3: no; no, no; 1897, 105, 1943; 19561, 613
+  held jam(8) 7: no; no, no; 1742, 108, 1803; 18349, 613
+  held ninth(0) 22: yes; yes, yes; 1321, 1335, 1348; 11452, 11525
+  held ninth(0) 4: yes; yes, yes; 322, 317, 324; 2626, 2699
+  held ninth(0) 8: no; open, open; 1620, 1605, 1582; 13927, 14001
+  held ninth(6) 22: yes; yes, yes; 1219, 1252, 1236; 10468, 10542
+  held ninth(6) 10: no; open, open; 1718, 2347, 1652; 14649, 14723
+
+## Steps M170's and M174's 877 requests, 542 of them for a value
+
+the same text as step M178A recorded: 829
+for a value, answered by the search before: 480, and with the same text now: 480
+  m170|other|Cleap/Bridge/M7MaxTests.lean:34:maxF.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:112:exchanged.value: no, now no (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:120:oneList.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:193:maxF.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:230:once.value: no, now no (search)
+  m170|other|Cleap/Bridge/M8Tests.lean:235:sides.value: no, now no (search)
+  m170|other|Cleap/Bridge/M9Tests.lean:220:underOr.value: no, now no (search)
+  m170|choice|either(0,) 0: yes, now yes (search)
+  m170|choice|either(2,) 0: yes, now yes (search)
+  m170|choice|either(5,) 0: yes, now yes (search)
+  m170|named|chosen(2, 2) 1: open, now no (search)
+  m170|named|chosen(2, 2) 5: open, now no (search)
+  m170|named|chosen(0, 5) 0: open, now yes (search)
+  m170|named|fork(2, 2) 5: open, now yes (search)
+  m170|named|fork(3, 2) 3: open, now no (search)
+  m170|named|fork(1, 4) 9: open, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:36:maxF.value: no, now no (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:113:exchanged.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:160:twiceChosen.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:203:maxF.value: no, now no (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:238:twiceChosen.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M9Tests.lean:221:underOr.value: yes, now yes (search)
+  m170|choice|either(0,) 1: yes, now yes (search)
+  m170|choice|either(2,) 5: yes, now yes (search)
+  m170|choice|either(5,) 11: yes, now yes (search)
+  m170|named|chosen(2, 2) 2: open, now yes (search)
+  m170|named|chosen(3, 2) 0: open, now no (search)
+  m170|named|chosen(0, 5) 10: open, now yes (search)
+  m170|named|fork(2, 2) 3: open, now no (search)
+  m170|named|fork(2, 2) 6: open, now no (search)
+  m170|named|fork(1, 4) 1: open, now no (search)
+  m170|named|fork(1, 4) 10: open, now no (search)
+  m170|other|Cleap/Bridge/M4Tests.lean:327:maxLo.value: open, now no (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:32:maxF.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:119:oneList.value: no, now no (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:185:maxF.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M7MaxTests.lean:220:exchanged.value: no, now no (search)
+  m170|other|Cleap/Bridge/M9Tests.lean:222:underOr.value: yes, now yes (search)
+  m170|other|Cleap/Bridge/M9Tests.lean:365:underOr.value: no, now no (search)
+  m170|choice|either(0,) 2: no, now no (search)
+  m170|choice|either(2,) 6: no, now no (search)
+  m170|choice|either(5,) 12: no, now no (search)
+  m170|named|chosen(2, 2) 4: open, now yes (search)
+  m170|named|chosen(3, 2) 3: open, now no (search)
+  m170|named|chosen(0, 5) 11: open, now no (search)
+  m170|named|fork(2, 2) 4: open, now yes (search)
+  m170|named|fork(3, 2) 0: open, now no (search)
+  m170|named|fork(1, 4) 2: open, now yes (search)
+
+## Step M143A's 941 recorded requests
+
+the same reply 892; lost or turned round 0 []; heartbeats -4.1%
+the most kilo-heartbeats more: places|691 qa req07 17; places|676 qt7 req7 17; places|672 qa req07 17; places|656 qa req28 17
+by what: open (table) to no (search): 2; no (table) to no (search): 21; yes (table) to yes (search): 26
+  places|403 maxLo (Request.make (maxLo.input 2 4) (.ofNat 1)); places|630 underOr (ask (underOr.input 5 7) 2); places|631 underOr (ask (underOr.input 5 2) 2); places|632 underOr (ask (underOr.input 5 7) 3); places|641 underOr (Request.value (underOr.input 5 7) (.ofNat 2)); places|509 maxF (ask (maxF.input 9 3) 5); places|510 maxF (ask (maxF.input 3 9) 5); places|511 maxF (ask (maxF.input 3 3) 5); places|515 exchanged (ask (exchanged.input 3 9) 5); places|516 exchanged (ask (exchanged.input 9 9) 5); places|517 oneList (ask (oneList.input 3 9) 5); places|518 oneList (ask (oneList.input 9 9) 5); places|521 twiceChosen (ask (twiceChosen.input 1) 3); places|522 maxF (Request.value (maxF.input 9 3) (.ofNat 5)); places|523 maxF (Request.value (maxF.input 3 9) (.ofNat 5)); places|524 maxF (Request.value (maxF.input 3 3) (.ofNat 5)); places|525 exchanged (Request.value (exchanged.input 3 9) (.ofNat 5)); places|526 once (Request.value (once.input 1) (.ofNat 3)); places|527 twiceChosen (Request.value (twiceChosen.input 1) (.ofNat 3)); places|600 sides (Request.value (sides.input 3 2) (.ofNat 1)); other|Cleap/Bridge/M4Tests.lean:327:maxLo.value; other|Cleap/Bridge/M7MaxTests.lean:34:maxF.value; other|Cleap/Bridge/M7MaxTests.lean:113:exchanged.value; other|Cleap/Bridge/M7MaxTests.lean:185:maxF.value; other|Cleap/Bridge/M7MaxTests.lean:230:once.value; other|Cleap/Bridge/M9Tests.lean:222:underOr.value; choice|either(0,) 1; choice|either(2,) 6; other|Cleap/Bridge/M7MaxTests.lean:36:maxF.value; other|Cleap/Bridge/M7MaxTests.lean:119:oneList.value; other|Cleap/Bridge/M7MaxTests.lean:193:maxF.value; other|Cleap/Bridge/M7MaxTests.lean:238:twiceChosen.value; other|Cleap/Bridge/M9Tests.lean:365:underOr.value; choice|either(0,) 2; choice|either(5,) 0; other|Cleap/Bridge/M7MaxTests.lean:120:oneList.value; other|Cleap/Bridge/M7MaxTests.lean:203:maxF.value; other|Cleap/Bridge/M9Tests.lean:220:underOr.value; choice|either(2,) 0; choice|either(5,) 11; other|Cleap/Bridge/M7MaxTests.lean:32:maxF.value; other|Cleap/Bridge/M7MaxTests.lean:112:exchanged.value; other|Cleap/Bridge/M7MaxTests.lean:160:twiceChosen.value; other|Cleap/Bridge/M7MaxTests.lean:220:exchanged.value; other|Cleap/Bridge/M8Tests.lean:235:sides.value; other|Cleap/Bridge/M9Tests.lean:221:underOr.value; choice|either(0,) 0; choice|either(2,) 5; choice|either(5,) 12

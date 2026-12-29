@@ -1,0 +1,4 @@
+# Step M179 (doc/TASK-LEAN-AFTER-1379.md): one value of a query with choices between sums, in a private command.
+Cleap/Bridge/M179Find.lean
+Cleap/Bridge/M179Ways.lean
+Cleap/Tests/M179Tests.lean

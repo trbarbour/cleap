@@ -1,0 +1,27 @@
+at the cap of 3 a sum is made, and above it none, also for a million
+
+making a sum, and visiting its uses: entries of the function that makes it
+charge | make, balanced | make, right-growing | visit, balanced | visit, right-growing
+3 | 2 | 3 | 2 | 3
+20 | 5 | 20 | 5 | 20
+1000 | 10 | 1000 | 10 | 1000
+100000 | 17 | 100000 | 17 | 100000
+
+one call: entries of the functions that make a sum / list its uses / count a variable / take a step / take an ordinary step
+case | charge | balanced | right-growing (CA33C) | product, ordinary search
+tiny: run 4, 4 short, 2 long | 0 | 0 / 14 / 10 / 37 / 0 | 0 / 14 / 10 / 37 / 0 | 0 / 0 / 0 / 0 / 113
+tiny: run 4, 4 short, 2 long | 1 | 1 / 18 / 15 / 43 / 0 | 1 / 18 / 15 / 43 / 0 | 0 / 0 / 0 / 0 / 113
+tiny: run 4, 4 short, 2 long | 3 | 2 / 26 / 28 / 31 / 0 | 3 / 26 / 28 / 31 / 0 | 0 / 0 / 0 / 0 / 107
+tiny: run 4, 4 short, 2 long | 20 | 5 / 94 / 300 / 82 / 0 | 20 / 94 / 300 / 82 / 0 | 0 / 0 / 0 / 0 / 107
+tiny: run 4, 4 short, 2 long | 100 | 7 / 414 / 5460 / 322 / 0 | 100 / 414 / 5460 / 322 / 0 | 0 / 0 / 0 / 0 / 107
+tiny: run 4, 4 short, 2 long | 200 | 8 / 814 / 20910 / 622 / 0 | 200 / 814 / 20910 / 622 / 0 | 0 / 0 / 0 / 0 / 107
+tiny: run 4, 4 short, 2 long | 400 | 9 / 1614 / 81810 / 1222 / 0 | 400 / 1614 / 81810 / 1222 / 0 | 0 / 0 / 0 / 0 / 107
+run 20, 10 short, 5 long | 0 | 0 / 14 / 10 / 49 / 0 | 0 / 14 / 10 / 49 / 0 | 0 / 0 / 0 / 0 / 803
+run 20, 10 short, 5 long | 1 | 1 / 18 / 15 / 84 / 0 | 1 / 18 / 15 / 84 / 0 | 0 / 0 / 0 / 0 / 817
+run 20, 10 short, 5 long | 3 | 2 / 26 / 28 / 95 / 0 | 3 / 26 / 28 / 95 / 0 | 0 / 0 / 0 / 0 / 810
+run 20, 10 short, 5 long | 20 | 5 / 94 / 300 / 1 / 0 | 20 / 94 / 300 / 1 / 0 | 0 / 0 / 0 / 0 / 791
+run 20, 10 short, 5 long | 100 | 7 / 414 / 5460 / 1 / 0 | 100 / 414 / 5460 / 1 / 0 | 0 / 0 / 0 / 0 / 791
+run 20, 10 short, 5 long | 200 | 8 / 814 / 20910 / 1 / 0 | 200 / 814 / 20910 / 1 / 0 | 0 / 0 / 0 / 0 / 791
+run 20, 10 short, 5 long | 400 | 9 / 1614 / 81810 / 1 / 0 | 400 / 1614 / 81810 / 1 / 0 | 0 / 0 / 0 / 0 / 791
+
+compared: 66502 searches, 52836 of them after decisions; 314 sums; 8 malformed requests refused
