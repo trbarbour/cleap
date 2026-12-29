@@ -1,0 +1,10 @@
+# Step CA33P. ../gate.py explains the kinds.
+driver	ca33p/Main.agda	--cubical-compatible	CA33P.Program as a program; what ca33p/run.py compares, counts and measures
+library	ca33p/ca33p.agda-lib	name: cleap-agda-ca33p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA33P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA33P/Queries.agda	--safe --cubical-compatible
+core-root	clients/CA33P/Right.agda	--safe --cubical-compatible
+core-root	clients/CA33P/Rule.agda	--safe --cubical-compatible
+support-root	clients/CA33P/Program.agda	--safe --cubical-compatible	answers the requests of CA32Q.Program, with this step's client, its parts, the first answers alone and one question more; what ca33p/run.py compares when compiled
+refused	test/refused/CA33P/FourRoundsFindIt.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA33P/NothingFoundIsEnded.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
