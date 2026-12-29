@@ -1,7 +1,7 @@
 import Cleap.Bridge.M121Client
 import Cleap.Bridge.M13Client
 import Cleap.Bridge.M98Client
-import Cleap.Bridge.M19Confirm
+import Cleap.Bridge.M159Confirm
 import Cleap.Bridge.M176Read
 
 /-!
@@ -82,7 +82,7 @@ def compare (w other : Term) : CommandElabM Expr := do
 
 elab "#reads " w:term:max : command => do
   discard <| compare w (← `(written% $w))
-  logInfo (if (M176Read.evidence? w).isSome then "read" else "left to Lean")
+  logInfo (if (M176Written.evidence? w).isSome then "read" else "left to Lean")
 
 /-- info: read -/
 #guard_msgs in
@@ -118,7 +118,7 @@ info: [(0, false),
 run_cmd do
   let all ← [0, 1, 7, 8, 31, 32, 33, 56, 64, 65, 91].mapM fun n => do
     let w ← long n
-    unless (M176Read.evidence? w).isSome do throwError "not read"
+    unless (M176Written.evidence? w).isSome do throwError "not read"
     let e ← compare w (← `(written% $w))
     return (n, (e.find? (·.isLet)).isSome)
   logInfo m!"{all}"
@@ -128,7 +128,7 @@ run_cmd do
   for n in [32, 33, 70] do
     let ls ← (Array.range n).mapM fun i => `(⟨.div 2 (.row $(quote i)), ([$(quote i), 0], 1)⟩)
     let w ← `((.guards ⟨[$ls,*], .line 3⟩))
-    unless (M176Read.evidence? w).isSome do throwError "not read"
+    unless (M176Written.evidence? w).isSome do throwError "not read"
     discard <| compare w (← `(written% $w))
   logInfo m!"{[32, 33, 70]}"
 
@@ -316,15 +316,16 @@ elab "#refused " s:term:max : command => do
 
 /-! ## In the public command
 
-The evidence as it is written today, by `written%` and by `sparse%`: the same words, theorem and axioms. -/
+`#same` gives the evidence to the command as it was until step M176A (`#m176_before`), and to `#logic_neg_confirm` as it is written, by `written%` and by `sparse%`: the same words, theorem and axioms. -/
 
 /-- What one command leaves: its messages, the statement with its axioms, and whether a refusal leaves nothing. -/
-def left (query : Name) (ans w : Term) : CommandElabM (String × Option Expr × List Name × Bool) := do
+def left (query : Name) (ans w : Term) (before := false) : CommandElabM (String × Option Expr × List Name × Bool) := do
   let s ← get
   modify fun s => { s with messages := {} }
   let count (env : Environment) : Nat := env.constants.map₂.foldl (fun n _ _ => n + 1) 0
-  withScope (fun s => { s with opts := Elab.async.set s.opts false }) do elabCommand (← `(#logic_neg_confirm $ans by $w as $(mkIdent `m176)))
-  let said := "\n".intercalate (← (← get).messages.toList.mapM fun m => m.data.toString)
+  withScope (fun s => { s with opts := Elab.async.set s.opts false }) do
+    elabCommand (← if before then `(#m176_before $ans by $w as $(mkIdent `m176)) else `(#logic_neg_confirm $ans by $w as $(mkIdent `m176)))
+  let said := "\n".intercalate (← (← get).messages.toList.mapM fun m => return (← m.data.toString).replace "#m176_before" "#logic_neg_confirm")
   let env ← getEnv
   let name := query ++ `m176
   let out ← match env.find? name with
@@ -337,7 +338,8 @@ elab "#same " q:ident ans:term:max ws:("|" term:max)+ : command => do
   let query ← liftCoreM (realizeGlobalConstNoOverload (mkIdentFrom q (q.getId ++ `negQuery)))
   let ws := ws.raw.map fun w => (⟨w[1]⟩ : Term)
   let s ← get
-  let mut all := []
+  let mut all := [← left query.getPrefix ans ws[0]! (before := true)]
+  set s
   for w in #[ws[0]!, ← `((written% $(ws[0]!)))] ++ ws.extract 1 ws.size do
     all := all ++ [← left query.getPrefix ans w]
     set s
@@ -369,11 +371,28 @@ elab "#same " q:ident ans:term:max ws:("|" term:max)+ : command => do
 #same oddSame (oddSame.reply (Request.make oddSame.input (.ofNat 2)) runSame)
   | (.value ⟨[⟨.sum [(1, .row 0), (1, .row 3)], ([2, 2, 0], -5)⟩, ⟨.div 2 (.line 0), ([1, 1, 0], -2)⟩, ⟨.sum [(1, .row 1), (1, .row 2)], ([-2, -2, 0], 5)⟩, ⟨.sum [(2, .line 1), (1, .line 2)], ([0, 0, 0], 1)⟩], .line 3⟩)
   | (.value (sparse% 3 ⟨[⟨.sum [(1, .row 0), (1, .row 3)], ([(0, 2), (1, 2)], -5)⟩, ⟨.div 2 (.line 0), ([(0, 1), (1, 1)], -2)⟩, ⟨.sum [(1, .row 1), (1, .row 2)], ([(0, -2), (1, -2)], 5)⟩, ⟨.sum [(2, .line 1), (1, .line 2)], ([], 1)⟩], .line 3⟩))
+/- **What isn't written out goes to Lean in the command too**: a number bound by `let`, a name, and evidence that is no evidence, with Lean's message. -/
+/-- info: accepted, by [Quot.sound, propext] -/
+#guard_msgs in
+#same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (let z : Int := 0; .guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩, ⟨.sum [(2000, .line 0), (1, .row 2)], ([z, z, z], 1)⟩], .line 1⟩)
+/-- info: accepted, by [Quot.sound, propext] -/
+#guard_msgs in
+#same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards one)
+/-- info: Application type mismatch: The argument -/
+#guard_msgs in
+#same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards ⟨[⟨.div 2000 (.row 1), ([1, true, -1], 1)⟩], .line 0⟩)
+/-- info: #logic_neg_confirm: the evidence isn't fully determined: Evidence.guards -/
+#guard_msgs in
+#same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards ⟨[⟨.div 2000 (.row 1), ([1, _, -1], 1)⟩], .line 0⟩)
+/- Where an instance gives the number 7 another meaning, the kernel sees that meaning. -/
+/-- info: #logic_neg_confirm: this evidence is refused: line 1 is the first that doesn't follow: what follows is another row: [0, 0, 0] with the constant 1 -/
+#guard_msgs in
+#same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards ⟨[⟨.div 2000 (.row 1), ([1, 1, -1], 1)⟩, ⟨.sum [(2000, .line 0), (1, .row 2)], ([0, 0, 0], 7)⟩], .line 1⟩)
 /- Of the wrong scope; behind an opaque name; and a stopped check, right and wrong. -/
 /-- info: #logic_neg_confirm: this evidence is refused: it is about one value, and the request is about every value -/
 #guard_msgs in
 #same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.value ⟨[], .row 0⟩) | (.value (sparse% 3 ⟨[], .row 0⟩))
-/-- info: (kernel) declaration type mismatch, '_private.Cleap.Tests.M176Tests.0._proof_174' has type -/
+/-- info: (kernel) declaration type mismatch, '_private.Cleap.Tests.M176Tests.0._proof_179' has type -/
 #guard_msgs in
 #same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards dark)
 /-- info: #logic_neg_confirm: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided. -/

@@ -1,0 +1,88 @@
+## Long evidence
+
+Medians in ms, before and now
+
+| Request | Lines | whole | ratio | left to Lean | ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| exams-9 | 113 | 7,901 / 4,179 | 0.53 | 8,008 / 8,263 | 1.03 |
+| bakery-28 | 29 | 473 / 247 | 0.52 | 467 / 457 | 0.98 |
+| exams-5 | 25 | 462 / 303 | 0.65 | 461 / 474 | 1.03 |
+| exams-7 | 61 | 2,444 / 1,241 | 0.51 | 2,459 / 2,471 | 1.00 |
+| bakery-45 | 46 | 1,569 / 516 | 0.33 | 1,643 / 1,654 | 1.01 |
+| bakery-70 | 71 | 3,706 / 1,087 | 0.29 | 3,740 / 3,723 | 1.00 |
+| bakery-91 | 92 | 6,032 / 1,712 | 0.28 | 6,284 / 6,518 | 1.04 |
+| bakery-100 | 101 | 8,994 / 2,269 | 0.25 | 7,940 / 8,571 | 1.08 |
+| exams-10 | 145 | 13,948 / 7,411 | 0.53 | 25,153 / 23,679 | 0.94 |
+| dense-28-8 | 20 | 444 / 276 | 0.62 | 427 / 426 | 1.00 |
+| dense-56-40 | 20 | 1,453 / 974 | 0.67 | 1,502 / 1,582 | 1.05 |
+| dense-90-95 | 20 | 3,377 / 2,507 | 0.74 | 3,160 / 3,142 | 0.99 |
+| fill-26-25 | 25 | 513 / 299 | 0.58 | 490 / 509 | 1.04 |
+
+## Sums of the medians in ms, and the range of the ratios
+
+| | Requests | before | now | ratio |
+| --- | ---: | ---: | ---: | ---: |
+| long, whole | 13 | 51,315 | 23,021 | 0.449 (0.25 to 0.74) |
+| long, left to Lean | 13 | 61,734 | 61,467 | 0.996 (0.94 to 1.08) |
+| long, line 0 wrong | 13 | 35,223 | 5,510 | 0.156 (0.07 to 0.62) |
+| long, last line wrong | 13 | 108,168 | 71,683 | 0.663 (0.44 to 0.86) |
+| short, whole | 623 | 28,837 | 21,070 | 0.731 (0.47 to 1.09) |
+| short, line 0 wrong | 623 | 38,595 | 30,582 | 0.792 (0.45 to 1.04) |
+| short, last line wrong | 623 | 51,380 | 43,535 | 0.847 (0.54 to 1.37) |
+
+## Over 100 ms slower
+
+- exams-9, left to Lean (3 runs): 255 ms on 8,008 ms
+- bakery-91, left to Lean (3 runs): 234 ms on 6,284 ms
+- bakery-100, left to Lean (3 runs): 630 ms on 7,940 ms
+
+## Left to Lean, again in three processes of three rounds
+
+Medians in ms, before and now
+
+- exams-9, process 0: 8,003 / 8,086
+- bakery-91, process 0: 10,127 / 8,416
+- bakery-100, process 0: 8,347 / 9,231
+- exams-9, process 1: 8,455 / 9,227
+- bakery-91, process 1: 6,554 / 6,396
+- bakery-100, process 1: 9,891 / 10,541
+- exams-9, process 2: 10,250 / 10,251
+- bakery-91, process 2: 8,566 / 8,232
+- bakery-100, process 2: 9,448 / 7,974
+
+## Left to Lean, in millions of instructions of the whole process
+
+- bakery-28, before: 13,926
+- bakery-28, now: 13,938
+- exams-9, before: 53,792
+- exams-9, now: 53,970
+- bakery-100, before: 57,411
+- bakery-100, now: 57,528
+
+## Under Lean's ordinary limits
+
+- bakery-120, 121 lines, before: 10,570 ms, accepted
+- bakery-120, 121 lines, now: 2,801 ms, accepted
+- bakery-140, 141 lines, before: 16,763 ms, accepted
+- bakery-140, 141 lines, now: 4,449 ms, accepted
+- bakery-160, 161 lines, before: 17,772 ms, (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+- bakery-160, 161 lines, now: 4,504 ms, accepted
+- bakery-180, 181 lines, before: 15,051 ms, (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+- bakery-180, 181 lines, now: 5,708 ms, accepted
+- bakery-220, 221 lines, before: 15,321 ms, (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+- bakery-220, 221 lines, now: 11,941 ms, accepted
+- bakery-260, 261 lines, before: 16,311 ms, (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+- bakery-260, 261 lines, now: 11,330 ms, accepted
+- exams-11, 181 lines, before: 21,784 ms, accepted
+- exams-11, 181 lines, now: 11,739 ms, accepted
+- exams-12, 221 lines, before: 33,541 ms, (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+- exams-12, 221 lines, now: 19,040 ms, accepted
+
+## Other words
+
+- exams-10	last line wrong	now	[#: this evidence is refused, but the reason can't be read: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information] in place of [#: this evidence is refused, but the reason can't be read: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached  Note: Use `set_option maxHeartbeats <num>` to set the limit.  Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.]
+- exams-10	last line wrong	now	[#: this evidence is refused, but the reason can't be read: maximum recursion depth has been reached use `set_option maxRecDepth <num>` to increase limit use `set_option diagnostics true` to get diagnostic information] in place of [#: this evidence is refused, but the reason can't be read: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached  Note: Use `set_option maxHeartbeats <num>` to set the limit.  Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.]
+
+## Where checks stop
+
+The same answer in 37 requests
