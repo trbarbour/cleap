@@ -1,0 +1,96 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none stopped or skipped
+first reply: from the start of the program until the first reply is flushed; elapsed: the whole process, reading and printing included; live: the largest seen in one more run with -G1 -A64k -F0.1
+request | engine | first reply ms: median (range) | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.00 (0.00-0.00) | 0.66 (0.63-0.76) | 0.06 | 0.05
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | i 15 | 68.63 (61.59-132.26) | 389.84 (342.78-729.07) | 501.78 | 5.79
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | u 15 2 | 66.10 (59.06-114.96) | 164.92 (152.27-236.23) | 273.66 | 5.11
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | u 15 4 | 68.20 (63.96-121.15) | 159.12 (150.79-246.76) | 265.19 | 4.55
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 2 1 1 | 63.51 (52.78-117.39) | 159.79 (131.58-260.18) | 265.87 | 4.54
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 2 1 2 | 69.18 (62.86-93.99) | 162.37 (155.69-190.38) | 266.33 | 4.99
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 2 3 1 | 62.19 (57.52-86.43) | 151.16 (142.24-190.42) | 266.44 | 4.54
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 2 9 1 | 83.77 (59.82-115.54) | 176.72 (150.80-266.45) | 272.96 | 5.18
+512 blocks, splits on the last keys, a window that moves: 16 regions, 32 rows each | v 15 4 1 2 | 68.10 (60.70-93.62) | 161.66 (145.88-186.47) | 267.06 | 4.99
+512 blocks, splits on the last keys, two regions, a chunk each in turn | i 15 | 69.26 (66.27-76.03) | 396.39 (375.39-414.37) | 502.86 | 5.99
+512 blocks, splits on the last keys, two regions, a chunk each in turn | u 15 2 | 65.82 (63.30-68.67) | 145.80 (137.17-150.85) | 242.98 | 4.56
+512 blocks, splits on the last keys, two regions, a chunk each in turn | u 15 4 | 64.81 (61.77-70.22) | 151.78 (137.32-158.14) | 243.30 | 4.67
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 2 1 1 | 67.39 (56.94-116.83) | 159.49 (147.12-279.19) | 260.01 | 4.55
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 2 1 2 | 66.92 (62.48-123.57) | 162.28 (148.49-266.13) | 260.28 | 4.55
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 2 3 1 | 67.90 (58.10-137.17) | 160.13 (136.25-333.66) | 261.49 | 4.55
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 2 9 1 | 69.12 (56.62-117.92) | 162.77 (138.54-251.60) | 294.02 | 4.58
+512 blocks, splits on the last keys, two regions, a chunk each in turn | v 15 4 1 2 | 63.56 (56.01-97.33) | 152.31 (139.87-200.79) | 260.84 | 4.55
+512 blocks, splits on the last keys, three regions, a chunk each in turn | i 15 | 71.70 (59.67-133.66) | 386.71 (307.99-688.00) | 477.16 | 5.92
+512 blocks, splits on the last keys, three regions, a chunk each in turn | u 15 2 | 62.29 (60.55-65.64) | 150.37 (146.02-163.95) | 247.13 | 4.55
+512 blocks, splits on the last keys, three regions, a chunk each in turn | u 15 4 | 62.99 (60.63-63.43) | 148.96 (138.11-150.35) | 238.52 | 4.57
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 2 1 1 | 61.51 (57.63-88.80) | 155.21 (146.15-188.77) | 286.95 | 4.55
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 2 1 2 | 64.06 (53.01-67.97) | 185.18 (159.16-194.75) | 304.76 | 5.10
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 2 3 1 | 63.86 (51.11-65.60) | 152.24 (130.26-162.10) | 265.19 | 4.55
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 2 9 1 | 64.74 (62.64-127.72) | 158.34 (151.59-253.62) | 287.36 | 4.55
+512 blocks, splits on the last keys, three regions, a chunk each in turn | v 15 4 1 2 | 64.10 (52.31-98.58) | 186.88 (161.21-257.44) | 305.24 | 5.10
+512 blocks, splits on the last keys, 256 neighbours and one far row once | i 15 | 70.79 (59.36-136.19) | 241.48 (217.78-450.13) | 310.38 | 6.20
+512 blocks, splits on the last keys, 256 neighbours and one far row once | u 15 2 | 66.43 (66.01-119.51) | 111.58 (109.88-196.27) | 168.75 | 4.78
+512 blocks, splits on the last keys, 256 neighbours and one far row once | u 15 4 | 66.04 (65.12-72.82) | 109.55 (106.70-118.70) | 168.46 | 4.79
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 2 1 1 | 64.77 (57.54-126.66) | 105.43 (94.57-203.06) | 168.88 | 4.41
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 2 1 2 | 66.48 (59.41-86.83) | 115.19 (103.34-146.28) | 173.07 | 4.78
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 2 3 1 | 67.91 (59.94-120.53) | 112.59 (99.32-228.68) | 175.74 | 4.41
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 2 9 1 | 66.91 (53.67-125.88) | 114.43 (93.03-209.00) | 190.82 | 4.41
+512 blocks, splits on the last keys, 256 neighbours and one far row once | v 15 4 1 2 | 65.03 (59.68-125.35) | 112.00 (102.24-209.68) | 173.28 | 4.78
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | i 15 | 68.18 (56.40-119.62) | 256.80 (221.62-413.55) | 335.38 | 6.19
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | u 15 2 | 67.38 (62.27-117.78) | 113.70 (101.24-196.64) | 175.30 | 4.53
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | u 15 4 | 68.03 (54.30-125.48) | 116.03 (91.20-200.61) | 175.41 | 4.53
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 2 1 1 | 66.98 (54.95-159.12) | 116.42 (96.09-279.78) | 176.78 | 4.41
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 2 1 2 | 64.62 (53.73-67.52) | 105.84 (91.74-117.44) | 179.26 | 4.52
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 2 3 1 | 64.05 (60.99-101.79) | 105.09 (99.44-139.98) | 179.86 | 4.41
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 2 9 1 | 66.34 (53.48-67.80) | 115.03 (89.56-115.75) | 193.78 | 4.41
+512 blocks, splits on the last keys, 15 neighbours and the same far row in each chunk | v 15 4 1 2 | 68.84 (62.54-117.62) | 120.86 (102.05-192.18) | 179.52 | 4.52
+512 blocks, splits on the last keys, two regions, a row each in turn | i 0 | 71.77 (58.38-103.29) | 912.87 (823.56-960.16) | 1311.04 | 5.30
+512 blocks, splits on the last keys, two regions, a row each in turn | u 0 2 | 65.91 (54.99-122.29) | 226.40 (208.05-384.22) | 436.83 | 4.50
+512 blocks, splits on the last keys, two regions, a row each in turn | u 0 4 | 64.08 (61.94-96.48) | 221.23 (194.20-254.32) | 436.83 | 4.50
+512 blocks, splits on the last keys, two regions, a row each in turn | v 0 2 3 2 | 63.49 (54.11-95.02) | 163.40 (142.13-192.79) | 265.45 | 4.34
+512 blocks, splits on the last keys, two regions, a row each in turn | v 0 2 7 2 | 65.02 (54.69-130.89) | 248.05 (206.80-308.69) | 385.28 | 4.54
+512 blocks, splits on the last keys, two regions, a row each in turn | v 0 4 7 2 | 65.99 (57.47-100.34) | 241.65 (205.25-351.98) | 385.28 | 4.55
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | i 15 | 51.10 (37.60-63.35) | 271.82 (216.99-304.01) | 472.99 | 5.26
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | u 15 2 | 42.65 (34.90-47.75) | 74.72 (63.66-82.28) | 271.43 | 4.44
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | u 15 4 | 44.36 (36.28-61.31) | 79.03 (66.44-111.13) | 273.21 | 4.44
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 2 1 1 | 42.14 (38.22-44.61) | 75.28 (67.57-81.63) | 273.36 | 4.45
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 2 1 2 | 43.18 (37.19-59.07) | 76.38 (66.46-108.91) | 273.58 | 4.45
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 2 3 1 | 43.47 (41.20-59.94) | 78.99 (73.44-110.98) | 273.87 | 4.45
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 2 9 1 | 43.94 (40.82-57.18) | 77.67 (72.30-105.00) | 272.79 | 4.45
+512 blocks, splits on the first keys, a window that moves: 16 regions, 32 rows each | v 15 4 1 2 | 45.11 (41.75-60.13) | 83.36 (73.96-110.83) | 274.35 | 4.45
+512 blocks, splits on the first keys, two regions, a chunk each in turn | i 15 | 45.31 (39.23-59.51) | 259.39 (229.71-347.13) | 472.62 | 5.26
+512 blocks, splits on the first keys, two regions, a chunk each in turn | u 15 2 | 43.07 (36.14-52.32) | 74.33 (64.71-96.96) | 275.69 | 4.46
+512 blocks, splits on the first keys, two regions, a chunk each in turn | u 15 4 | 44.05 (40.27-58.79) | 78.97 (71.58-103.89) | 276.24 | 4.46
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 2 1 1 | 43.87 (41.16-57.29) | 79.64 (73.97-92.61) | 276.87 | 4.46
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 2 1 2 | 42.56 (39.61-68.27) | 76.97 (71.27-120.41) | 277.06 | 4.46
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 2 3 1 | 44.96 (38.26-46.63) | 82.17 (70.29-83.41) | 290.81 | 4.46
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 2 9 1 | 44.40 (35.60-47.14) | 88.68 (71.94-89.64) | 326.86 | 4.46
+512 blocks, splits on the first keys, two regions, a chunk each in turn | v 15 4 1 2 | 44.04 (39.36-47.18) | 79.96 (70.32-83.28) | 277.67 | 4.46
+512 blocks, splits on the first keys, three regions, a chunk each in turn | i 15 | 45.01 (42.17-60.21) | 224.99 (211.76-266.37) | 452.05 | 5.24
+512 blocks, splits on the first keys, three regions, a chunk each in turn | u 15 2 | 44.26 (38.79-47.37) | 76.73 (66.81-79.05) | 267.71 | 4.43
+512 blocks, splits on the first keys, three regions, a chunk each in turn | u 15 4 | 52.21 (37.63-58.42) | 86.17 (64.34-101.00) | 268.11 | 4.44
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 2 1 1 | 44.21 (41.15-59.48) | 76.73 (70.41-94.03) | 262.38 | 4.44
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 2 1 2 | 44.97 (42.40-63.82) | 77.01 (72.92-110.37) | 262.70 | 4.44
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 2 3 1 | 51.75 (35.88-57.79) | 93.59 (64.74-107.51) | 281.94 | 4.44
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 2 9 1 | 44.09 (37.00-61.34) | 84.27 (74.23-103.50) | 314.39 | 4.43
+512 blocks, splits on the first keys, three regions, a chunk each in turn | v 15 4 1 2 | 43.49 (42.38-50.29) | 75.20 (72.40-89.21) | 263.19 | 4.43
+512 blocks, splits on the first keys, 256 neighbours and one far row once | i 15 | 42.22 (40.36-60.44) | 148.25 (137.33-207.46) | 315.30 | 5.12
+512 blocks, splits on the first keys, 256 neighbours and one far row once | u 15 2 | 44.07 (38.91-57.32) | 60.83 (52.89-78.16) | 213.23 | 4.31
+512 blocks, splits on the first keys, 256 neighbours and one far row once | u 15 4 | 44.63 (39.56-54.46) | 63.58 (57.09-81.40) | 213.63 | 4.31
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 2 1 1 | 43.00 (39.88-59.02) | 58.93 (54.49-86.63) | 213.44 | 4.31
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 2 1 2 | 44.36 (40.04-53.79) | 60.27 (54.85-74.45) | 213.59 | 4.31
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 2 3 1 | 42.57 (39.97-55.84) | 58.83 (55.50-79.78) | 220.38 | 4.31
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 2 9 1 | 48.00 (41.15-64.97) | 70.41 (62.41-103.28) | 235.35 | 4.31
+512 blocks, splits on the first keys, 256 neighbours and one far row once | v 15 4 1 2 | 47.35 (42.98-59.46) | 67.11 (63.66-88.14) | 214.19 | 4.31
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | i 15 | 44.38 (40.41-46.14) | 154.75 (131.82-176.52) | 308.89 | 5.11
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | u 15 2 | 43.94 (40.34-64.75) | 63.73 (58.38-96.49) | 213.38 | 4.30
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | u 15 4 | 43.39 (39.71-44.70) | 63.45 (57.85-64.99) | 213.60 | 4.30
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 2 1 1 | 43.19 (41.49-53.83) | 63.65 (60.27-78.59) | 213.73 | 4.30
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 2 1 2 | 43.46 (40.25-44.97) | 64.05 (58.53-66.05) | 213.82 | 4.30
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 2 3 1 | 43.55 (39.36-57.93) | 61.36 (54.83-78.88) | 220.35 | 4.30
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 2 9 1 | 43.29 (40.22-56.98) | 67.34 (62.78-89.16) | 234.18 | 4.30
+512 blocks, splits on the first keys, 15 neighbours and the same far row in each chunk | v 15 4 1 2 | 43.69 (39.18-55.10) | 64.61 (57.80-75.45) | 214.11 | 4.30
+512 blocks, splits on the first keys, two regions, a row each in turn | i 0 | 43.87 (42.81-54.56) | 648.62 (583.60-679.63) | 1056.00 | 5.02
+512 blocks, splits on the first keys, two regions, a row each in turn | u 0 2 | 50.90 (42.42-57.29) | 60.48 (52.97-74.12) | 185.40 | 4.22
+512 blocks, splits on the first keys, two regions, a row each in turn | u 0 4 | 40.25 (37.45-57.77) | 49.98 (46.90-73.48) | 185.40 | 4.22
+512 blocks, splits on the first keys, two regions, a row each in turn | v 0 2 3 2 | 41.85 (40.18-58.85) | 56.01 (53.63-81.55) | 197.01 | 4.22
+512 blocks, splits on the first keys, two regions, a row each in turn | v 0 2 7 2 | 41.78 (37.99-58.50) | 62.69 (57.08-86.38) | 207.26 | 4.22
+512 blocks, splits on the first keys, two regions, a row each in turn | v 0 4 7 2 | 43.85 (40.53-61.83) | 67.29 (60.08-96.43) | 207.26 | 4.22
