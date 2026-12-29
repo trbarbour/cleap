@@ -153,6 +153,7 @@ REQUESTS = {key(name, i): (name, i) for name, q in QUERIES.items() for i in q.as
 
 def run(out: Path, turns: int = 5) -> None:
     """The first request is asked twice, and its first record is dropped: it pays for what Lean loads once."""
+    out = out.resolve()  # Lean runs in another directory.
     out.mkdir(parents=True, exist_ok=True)
 
     def ask(k: str) -> str:
