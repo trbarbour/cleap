@@ -1,0 +1,65 @@
+compared: families of up to 6 blocks, without a solve, with the answers that are lacking, and after every number of solves of CA32R's client
+classes that fit: families: 4161
+classes that fit: the verdict is a number without a solve: 963
+classes that fit: it is a number with the answers that it lacks: 3198
+classes that fit: refused, two of a class aren't apart by position: 0
+classes that fit: of these, no two of a class share anything: 0
+classes that fit: after CA32R's client the verdict is a number: 2756
+classes that fit: of these, the client's own limits don't meet: 16
+classes that fit: the client's limits meet, and the verdict is no number: 1405
+classes that fit: a number, then none after more solves: 0
+classes that fit: refused after all solves, though no tuple is in four blocks: 0
+random classes: families: 8197
+random classes: the verdict is a number without a solve: 1478
+random classes: it is a number with the answers that it lacks: 1506
+random classes: refused, two of a class aren't apart by position: 5213
+random classes: of these, no two of a class share anything: 286
+random classes: after CA32R's client the verdict is a number: 2908
+random classes: of these, the client's own limits don't meet: 2
+random classes: the client's limits meet, and the verdict is no number: 4854
+random classes: a number, then none after more solves: 0
+random classes: refused after all solves, though no tuple is in four blocks: 3518
+refused: 8 malformed requests
+what one request does. All pairs are tested by position first; the upper limit first, a look after as many solves as there are further blocks
+paid: pairs and triples; needed: what the verdict lacks before the first solve; extra: paid, and not needed; cells: looked up in the ledger; low: how often what is certain of a triple is asked for
+request | the number | way | allowed | limits | verdict | paid | needed | extra | cells | low
+14 + 13 + 13 planes | 4078 | CA32R | 780 | 4006-4390 | - | 780 | 2899 | - | 296998 | 19555
+14 + 13 + 13 planes | 4078 | CA32R, verdict in the end | 780 | 4006-4390 | lacks 0 pairs and 2119 triples | 780 | 2899 | 0 | 335972 | 21921
+14 + 13 + 13 planes | 4078 | CA32R | 10660 | 4006-4078 | - | 2899 | 2899 | - | 1434069 | 85946
+14 + 13 + 13 planes | 4078 | CA32R, verdict in the end | 10660 | 4006-4078 | 4078 | 2899 | 2899 | 0 | 1497977 | 90678
+14 + 13 + 13 planes | 4078 | what is lacking, all at once | - | - | 4078 | 2899 | 2899 | 0 | 97799 | 7098
+the same, one plane in a wrong class | 4078 | CA32R | 780 | 4006-4390 | - | 780 | - | - | 296998 | 19555
+the same, one plane in a wrong class | 4078 | CA32R, verdict in the end | 780 | 4006-4390 | 13 pairs in one class | 780 | - | - | 297246 | 19555
+the same, one plane in a wrong class | 4078 | CA32R | 10660 | 4006-4078 | - | 2899 | - | - | 1434069 | 85946
+the same, one plane in a wrong class | 4078 | CA32R, verdict in the end | 10660 | 4006-4078 | 13 pairs in one class | 2899 | - | - | 1434317 | 85946
+the same, one plane in a wrong class | 4078 | what is lacking, all at once | - | - | 13 pairs in one class | 0 | - | - | 496 | 0
+20 rows and 20 columns | 2160 | CA32R | 780 | 2160-2160 | - | 400 | 400 | - | 123309 | 7536
+20 rows and 20 columns | 2160 | CA32R, verdict in the end | 780 | 2160-2160 | 2160 | 400 | 400 | 0 | 124889 | 7536
+20 rows and 20 columns | 2160 | CA32R | 10660 | 2160-2160 | - | 400 | 400 | - | 123309 | 7536
+20 rows and 20 columns | 2160 | CA32R, verdict in the end | 10660 | 2160-2160 | 2160 | 400 | 400 | 0 | 124889 | 7536
+20 rows and 20 columns | 2160 | what is lacking, all at once | - | - | 2160 | 400 | 400 | 0 | 2760 | 0
+40 blocks in a path | 656 | CA32R | 780 | 656-656 | - | 39 | 39 | - | 14891 | 779
+40 blocks in a path | 656 | CA32R, verdict in the end | 780 | 656-656 | 656 | 39 | 39 | 0 | 16471 | 779
+40 blocks in a path | 656 | CA32R | 10660 | 656-656 | - | 39 | 39 | - | 14891 | 779
+40 blocks in a path | 656 | CA32R, verdict in the end | 10660 | 656-656 | 656 | 39 | 39 | 0 | 16471 | 779
+40 blocks in a path | 656 | what is lacking, all at once | - | - | 656 | 39 | 39 | 0 | 2760 | 0
+40 blocks with two images | 512 | CA32R | 780 | 512-512 | - | 58 | - | - | 16945 | 1273
+40 blocks with two images | 512 | CA32R, verdict in the end | 780 | 512-512 | 380 pairs in one class | 58 | - | - | 17325 | 1273
+40 blocks with two images | 512 | CA32R | 10660 | 512-512 | - | 58 | - | - | 16945 | 1273
+40 blocks with two images | 512 | CA32R, verdict in the end | 10660 | 512-512 | 380 pairs in one class | 58 | - | - | 17325 | 1273
+40 blocks with two images | 512 | what is lacking, all at once | - | - | 380 pairs in one class | 0 | - | - | 760 | 0
+10 blocks with one bit each | 1023 | CA32R | 45 | 768-2816 | - | 45 | - | - | 3541 | 254
+10 blocks with one bit each | 1023 | CA32R, verdict in the end | 45 | 768-2816 | 12 pairs in one class | 45 | - | - | 3553 | 254
+10 blocks with one bit each | 1023 | CA32R | 165 | 896-1792 | - | 165 | - | - | 55254 | 5077
+10 blocks with one bit each | 1023 | CA32R, verdict in the end | 165 | 896-1792 | 12 pairs in one class | 165 | - | - | 55266 | 5077
+10 blocks with one bit each | 1023 | what is lacking, all at once | - | - | 12 pairs in one class | 0 | - | - | 24 | 0
+even sums | 7 | CA32R | 6 | 6-10 | - | 6 | - | - | 245 | 14
+even sums | 7 | CA32R, verdict in the end | 6 | 6-10 | 1 pairs in one class | 6 | - | - | 246 | 14
+even sums | 7 | CA32R | 10 | 7-8 | - | 10 | - | - | 549 | 37
+even sums | 7 | CA32R, verdict in the end | 10 | 7-8 | 1 pairs in one class | 10 | - | - | 550 | 37
+even sums | 7 | what is lacking, all at once | - | - | 1 pairs in one class | 0 | - | - | 2 | 0
+odd sums | 8 | CA32R | 6 | 6-10 | - | 6 | - | - | 245 | 14
+odd sums | 8 | CA32R, verdict in the end | 6 | 6-10 | 1 pairs in one class | 6 | - | - | 246 | 14
+odd sums | 8 | CA32R | 10 | 7-8 | - | 10 | - | - | 549 | 37
+odd sums | 8 | CA32R, verdict in the end | 10 | 7-8 | 1 pairs in one class | 10 | - | - | 550 | 37
+odd sums | 8 | what is lacking, all at once | - | - | 1 pairs in one class | 0 | - | - | 2 | 0
