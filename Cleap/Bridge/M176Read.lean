@@ -97,7 +97,7 @@ def number (type : Name) (stx : Term) : TermElabM Expr := do
   let e ← elabTermEnsuringType stx (mkConst type)
   synthesizeSyntheticMVarsNoPostponing
   let e ← instantiateMVars e
-  if e.hasMVar || e.hasFVar then throwError "`{e}` isn't a number that can be built once"
+  if e.hasMVar then throwError "`{e}` isn't a number that can be built once"
   return e
 
 def natExpr (n : Nat) : Build Expr := do
@@ -113,7 +113,7 @@ def intExpr (i : Int) : Build Expr := do
   modify fun (nats, ints) => (nats, ints.insert i e)
   return e
 
-/-- `%[xs | k]`, as Lean's macro expands it. The entries are closed. `y` is the name of the bound parts. The first number is how often a part may be halved: the length is always enough. -/
+/-- `%[xs | k]`, as Lean's macro expands it. The entries may name local variables, such as an instance, but nothing that these parts bind. `y` is the name of the bound parts. The first number is how often a part may be halved: the length is always enough. -/
 def chunks (y : Name) (type : Expr) (halvings : Nat) (xs : Array Expr) (k : Expr) : Expr :=
   let entries := fun _ : Unit => xs.foldr (fun x k => mkApp3 (mkConst ``List.cons [0]) type x k) k
   match halvings with
@@ -157,14 +157,15 @@ def derivationExpr (D : Derivation) : TermElabM Expr := StateT.run' (s := ({}, {
 
 /-! ## Evidence as it is written today -/
 
-/-- `written% w`: the evidence `w`, read faster if it is a derivation that is written out. Experimental (step M176). -/
+/-- `written% w`: the evidence `w`, read faster if it is a derivation that is written out. If a number can't be built here, Lean elaborates `w` as a whole too, with its own messages. Experimental (step M176). -/
 syntax (name := writtenEvidence) "written% " term:max : term
 
 @[term_elab writtenEvidence]
 def elabWritten : TermElab := fun stx _ => do
   let w : Term := ⟨stx[1]⟩
-  let some (kind, D) := evidence? w | elabTermEnsuringType w (mkConst ``M19Cert.Evidence)
-  return mkApp (mkConst kind.name) (← derivationExpr D)
+  if let some (kind, D) := evidence? w then
+    if let some e ← observing? (withoutErrToSorry (derivationExpr D)) then return mkApp (mkConst kind.name) e
+  elabTermEnsuringType w (mkConst ``M19Cert.Evidence)
 
 /-! ## A derivation without its zeros -/
 

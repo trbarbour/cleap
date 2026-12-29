@@ -162,7 +162,7 @@ abbrev Out := String → String → Nat → Nat → CommandElabM Unit
 def out (h : IO.FS.Handle) (x : Asked) : Out := fun what way run us => h.putStrLn s!"{x.name}\t{x.D.lines.length}\t{what}\t{way}\t{run}\t{us}"
 
 /-- The whole command in turns, from its text to its message, after one round that isn't counted. All have to say the same.
-**One exception, which is recorded in `M176_OUT.other`**: refused evidence where one of the messages quotes a limit, since a command that has used less so far meets another limit first. -/
+**One exception, which is recorded in `M176_OUT.other`**: evidence that both refuse where one of the messages quotes a limit, since a command that has used less so far meets another limit first. -/
 def turns (other : String → String → String → CommandElabM Unit) (put : Out) (x : Asked) (what : String) (D : Derivation) (good : Bool) (runs : Nat) (ways : List (String × (Nat → Derivation → String))) : CommandElabM Unit := do
   let texts := ways.map fun (way, ev) => (way, text (ev x.n D))
   let mut first? : Option Said := none
@@ -174,7 +174,7 @@ def turns (other : String → String → String → CommandElabM Unit) (put : Ou
       first? := some first
       unless first.statement.isSome == good do throwError "{x.name}, {what}: {first.messages}"
       unless said == first do
-        unless said.statement.isNone && (said.messages ++ first.messages).any fun m => (m.splitOn "maximum").length > 1 do
+        unless said.statement.isNone && first.statement.isNone && (said.messages ++ first.messages).any fun m => (m.splitOn "maximum").length > 1 do
           throwError "{x.name}, {what}, {way}: {said.messages} in place of {first.messages}"
         other what way s!"{said.messages} in place of {first.messages}"
       if run > 0 then

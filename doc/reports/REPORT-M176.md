@@ -32,7 +32,7 @@ Lean elaborates evidence as it does any term. For each of the 8,500 numbers it m
 
 ## 3. The two terms
 
-- **`written% w`** has today's text for `w`. If all of it is written out, the term is Lean's own: also the parts bound by `let` that Lean makes of a list with more than 32 entries. If anything isn't, such as a name, a call or a number bound by `let`, Lean elaborates the whole as before, with its own messages.
+- **`written% w`** has today's text for `w`. If all of it is written out, the term is Lean's own: also the parts bound by `let` that Lean makes of a list with more than 32 entries. If anything isn't, such as a name, a call or a number bound by `let`, Lean elaborates the whole as before, with its own messages. The same holds if a number that is written out can't be made there. An instance for a number may be a local variable.
 - **`sparse% n ⟨[⟨rule, ([(position, number), …], constant)⟩, …], end⟩`** lists only the numbers that aren't 0. The term is the expansion to today's type.
 
 Nothing here is trusted. A term that is built wrongly is other evidence, and the kernel checks that evidence and the theorem shows it.
@@ -102,7 +102,7 @@ Every single time is in the `.tsv` files of `scripts/m176`, and all tables are i
 
 ## 5. The losses and differences
 
-**Another limit is quoted.** For 10 exams with the last of 145 lines wrong, all three ways say "this evidence is refused, but the reason can't be read". Then Lean says why its reading of the reason stopped: today at the heartbeats, with either new form at the recursion depth, since more heartbeats are left. The verdict is the same. The first counted run ended there, as the plan said. After that, the program recorded such a difference and went on, but only where the evidence is refused and a limit is quoted. The plan's text says what was run before and after. It is the only one in 650 requests (`other.tsv`).
+**Another limit is quoted.** For 10 exams with the last of 145 lines wrong, all three ways say "this evidence is refused, but the reason can't be read". Then Lean says why its reading of the reason stopped: today at the heartbeats, with either new form at the recursion depth, since more heartbeats are left. The verdict is the same. The first counted run ended there, as the plan said. After that, the program recorded such a difference and went on, but only where the evidence is refused and a limit is quoted. The program looked only at whether the later way refuses, not at both. That could have hidden a lost acceptance, but `other.tsv` would show it, and it has only this wrong derivation. It looks at both now. The plan's text says what was run before and after. It is the only one in 650 requests (`other.tsv`).
 
 **Four medians were over 100 ms slower**, all with evidence that begins with `let`, which `written%` leaves to Lean. I repeated them in three more processes. In ms, today / `written%`:
 
@@ -117,7 +117,7 @@ Every single time is in the `.tsv` files of `scripts/m176`, and all tables are i
 
 The dearest case is evidence that is written out but for its very last word. I timed that reading alone: 7 ms for 10 exams, 5 ms for 80 days and 1 ms for the other two.
 
-**The reader was rewritten in form after the run**, because the keyword check doesn't allow `partial def` in it. The terms are the same. Repeated with the final reader (`after.tsv`, three rounds), reading the evidence takes 12 ms for 48 days and 13 ms for the densest request, where it took 11 and 13, and both make at most 6,000 small objects more, of 200 million. All other times in this report are of the first form.
+**The reader was rewritten in form after the run**, because the keyword check doesn't allow `partial def` in it. The review of PR 1420 then found that it refused numbers whose instance is a local variable, which Lean accepts. It accepts them now, and hands evidence to Lean where a number can't be made. The terms are the same. Repeated with the reader before that last correction (`after.tsv`, three rounds), reading the evidence takes 12 ms for 48 days and 13 ms for the densest request, where it took 11 and 13, and both make at most 6,000 small objects more, of 200 million. All other times in this report are of the first form.
 
 ## 6. What isn't covered
 

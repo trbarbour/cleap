@@ -139,6 +139,56 @@ local instance odd : OfNat Int 7 := ⟨3⟩
 #reads (.guards ⟨[⟨.div 7 (.row 7), ([7, -7], 7)⟩], .line 0⟩)
 example : (written% (.guards ⟨[⟨.div 7 (.row 7), ([7, -7], 7)⟩], .line 0⟩)) = .guards ⟨[⟨.div 7 (.row 7), ([Int.ofNat 3, -(Int.ofNat 3)], Int.ofNat 3)⟩], .line 0⟩ := rfl
 
+/-- **The instance may be a local variable** (found by the review of PR 1420): also in a list that is bound in parts, and in the short form. -/
+example [i : OfNat Int 8] : (written% (.guards ⟨[⟨.div 8 (.row 8), ([8, -8], 8)⟩], .line 0⟩)) = .guards ⟨[⟨.div 8 (.row 8), ([i.1, -i.1], i.1)⟩], .line 0⟩ := rfl
+example [i : OfNat Int 8] : (.guards (sparse% 2 ⟨[⟨.div 8 (.row 8), ([(1, 8)], 8)⟩], .line 0⟩)) = Evidence.guards ⟨[⟨.div 8 (.row 8), ([0, i.1], i.1)⟩], .line 0⟩ := rfl
+run_cmd do
+  let numbers := Array.replicate 40 (← `(8))
+  let w ← `((.guards ⟨[⟨.div 8 (.row 8), ([$numbers,*], 8)⟩], .line 0⟩))
+  elabCommand (← `(example [OfNat Int 8] : (written% $w) = $w := by with_reducible rfl))
+/- **Where Lean can't make a number, its own message is shown**, as without `written%`. -/
+section
+attribute [-instance] instOfNat Lean.Grind.Semiring.ofNat
+/--
+error: failed to synthesize instance of type class
+  OfNat Int 9
+numerals are polymorphic in Lean, but the numeral `9` cannot be used in a context where the expected type is
+  Int
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+---
+error: failed to synthesize instance of type class
+  OfNat Int 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  Int
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+-/
+#guard_msgs in
+example : Evidence := .guards ⟨[⟨.div 9 (.row 9), ([9], 1)⟩], .line 0⟩
+/--
+error: failed to synthesize instance of type class
+  OfNat Int 9
+numerals are polymorphic in Lean, but the numeral `9` cannot be used in a context where the expected type is
+  Int
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+---
+error: failed to synthesize instance of type class
+  OfNat Int 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  Int
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+-/
+#guard_msgs in
+example : Evidence := written% (.guards ⟨[⟨.div 9 (.row 9), ([9], 1)⟩], .line 0⟩)
+end
+
 /-! ### What is left to Lean
 
 Whatever isn't written out: a number, a row or a derivation bound by `let`, a name, a call, a hole that Lean fills, `-0`, a type ascription, and evidence of the other two kinds. -/
@@ -323,7 +373,7 @@ elab "#same " q:ident ans:term:max ws:("|" term:max)+ : command => do
 /-- info: #logic_neg_confirm: this evidence is refused: it is about one value, and the request is about every value -/
 #guard_msgs in
 #same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.value ⟨[], .row 0⟩) | (.value (sparse% 3 ⟨[], .row 0⟩))
-/-- info: (kernel) declaration type mismatch, '_private.Cleap.Tests.M176Tests.0._proof_156' has type -/
+/-- info: (kernel) declaration type mismatch, '_private.Cleap.Tests.M176Tests.0._proof_174' has type -/
 #guard_msgs in
 #same boxes (boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes) | (.guards dark)
 /-- info: #logic_neg_confirm: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided. -/
