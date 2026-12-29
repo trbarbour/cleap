@@ -210,7 +210,7 @@ Use `set_option maxRecDepth <num>` to raise the limit that stopped the table.
 #guard_msgs in
 #eval IO.println (M144Stops.bothText ⟨.alternatives ["alternative 1 of 2 is open", "alternative 2 of 2 is open"], .search, []⟩ ⟨.round, .depth 512, none⟩)
 
-/-! ## `(changing := x)` says what it can't say -/
+/-! ## `(changing := x)`: over all alternatives since step M180A -/
 
 /--
 info: has a result: 6, by alternative 2 of 2, with a = 3
@@ -227,7 +227,7 @@ alternative 1 of 2, since these can't hold together:
 alternative 2 of 2, since these can't hold together:
   guard 1: a ≤ 3
   guard 2: 7 ≤ 2·a
-need: how it has to change isn't read for a query with a choice
+need: exactly 1 less is enough (6), by alternative 2 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
