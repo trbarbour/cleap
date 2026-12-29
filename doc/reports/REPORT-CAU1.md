@@ -1,12 +1,12 @@
 # CAU1: using the Agda study from its guide
 
-27 December 2026 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
+27 to 29 December 2026 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
 
 ## 1. Result
 
 **The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
 
-Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5).
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8).
 
 This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
 
@@ -91,7 +91,7 @@ What the author has to supply:
 
 The first part is step 6 of the guide, with four of the checks. Its commands were run as printed from fresh copies of the guide's source and of `main`: accepted, refused after the deliberate mistake, and accepted again. The other two parts were tried and aren't in the repository.
 
-**From the terminal.** A driver of 23 lines, with a library file of four, compiles the problem with connectors. It takes the parser and the printer from the coins' clients, and copies only the three lines for input and output. The guide has it at the end of step 6. Run from fresh copies of the guide's source and of `main` at `97e32c45`, it gave the answers of the checks above. For 10 10 3 13 and 40 40 10 50 it gave the pairs of an independent enumeration, in the same order. `4 4 2` and `x` were `not a request`.
+**From the terminal.** A driver of 23 lines, with a library file of four, compiles the problem with connectors. It takes the parser and the printer from the coins' clients, and copies only the three lines for input and output. The guide has it in step 6. Run from fresh copies of the guide's source and of `main` at `97e32c45`, it gave the answers of the checks above. For 10 10 3 13 and 40 40 10 50 it gave the pairs of an independent enumeration, in the same order. `4 4 2` and `x` were `not a request`.
 
 **Not done:** a general theorem about the answers, as `Exact.agda` has for the coins.
 
@@ -115,9 +115,43 @@ The first part is step 6 of the guide, with four of the checks. Its commands wer
 
 The step's commands were run as printed from fresh copies of the guide's source and of `main` at `00ab5f02`. The output was the same as printed, character for character.
 
-## 7. Next
+## 7. Predicting the fuel
 
-- **Open:** Tim's own first session.
-- **Next exercise:** the first obstacle that Tim reports. Without one, storing searches of the reader's own problem, after `Saved/Coins.agda`.
+**The guide now has the reader predict what each fuel finds,** as [CA32A](REPORT-CA32A.md) and the CA33 review suggested. All four predictions hold.
+
+| Request (target, bounds, fuel) | Predicted and returned |
+| --- | --- |
+| 4 4 2 2 | `cut` |
+| 4 4 2 3 | `cut (4,0)` |
+| 4 4 2 6 | `exhausted (4,0) (0,1)` |
+| 12 4 2 2 | `cut (4,2)` |
+
+- The rule in the guide is a table of costs. A pair is found when its two costs fit into the fuel, and `exhausted` needs both bounds together. The compiled program at the guide's source agrees with it on all 2340 requests with targets up to 12, bounds up to 4 and 3, and fuel up to 8, in rows, order and status.
+- The guide says that this is search fuel, apart from the solver's budget. It also says that the rule fails once a draw has been decided.
+- **The proofs are an optional step 8.** CA32A isn't in the guide's pinned source, so that step makes a second copy, at `5a3df3da`. The first check takes about three minutes. `enough` and `too-little` hold for every target. With fuel 5 in place of 6, Agda refuses `enough`: `⊤ !=< ⊥`, at the proof of 4 + 2 ≤ 5. The pin itself is unchanged, and steps 1 to 7 don't need the copy.
+
+## 8. Saving the reader's own search
+
+**The connector problem can be stopped and reopened in another process, without a change to the study.** The reader adds a client of 69 lines and a driver of 14, with a library file of four.
+
+| Tried, each in a new process | Outcome |
+| --- | --- |
+| One page of one answer | (4,0) after 30 steps, and a text |
+| The text, 30 steps, two pages | (0,1), then `exhausted` after 119 steps, as in a search that never stopped |
+| Only 20 steps | `missing 10`, and no new text |
+| No steps, two pages asked | `missing 30` twice, and no new text |
+| Another target | `other query` |
+| A changed digit | `damaged` |
+| Two units of connector in place of one, rebuilt | `other program` |
+| The program restored and rebuilt | The old text is accepted again |
+
+**Friction.** The coins' driver, `Saved.Program`, is written for the coins alone. Its functions for letters, refusals and lines can be imported, but those that handle a request had to be written again for other queries. A driver for any `Queries` would save about 30 lines. That would be a shared interface, so it is only noted here.
+
+**Runs.** The blocks of steps 6 and 7 were run as printed, from fresh copies of `73d6ec9bcf1d7d2f39282d86f8a846a5bebb0422` and of `main` at `5a3df3da925f27308e7ec899c02aec2e32423e3e`. Both gave the printed output, character for character, and the same number for the program. Step 8 ran at the second revision only.
+
+## 9. Next
+
+- **Open:** Tim's own first session. These runs are Claude's.
+- **Next exercise:** the first obstacle that Tim reports.
 
 To repeat this, take the guide at the revision above and run its blocks in order. Between them, make the edits that it describes in words.
