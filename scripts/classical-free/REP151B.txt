@@ -1,0 +1,14 @@
+# Step REP151B: no table for seven fields lacks three lists; the search with several open lists.
+Cleap/Bridge/REP151BOpen.lean
+Cleap/Tests/REP151BData.lean
+Cleap/Tests/REP151BNone.lean
+Cleap/Tests/REP151BPart0.lean
+Cleap/Tests/REP151BPart1.lean
+Cleap/Tests/REP151BPart2.lean
+Cleap/Tests/REP151BPart3.lean
+Cleap/Tests/REP151BSearch.lean
+Cleap/Tests/REP151BSearch0.lean
+Cleap/Tests/REP151BSearch1.lean
+Cleap/Tests/REP151BSeven.lean
+Cleap/Tests/REP151BSix.lean
+Cleap/Tests/REP151BWays.lean
