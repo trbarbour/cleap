@@ -199,10 +199,8 @@ run_elab do
 /-! ## The other requests are as they were: a requested value, and a query without names -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 9, with a = 3 and b = 0
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 ---
 info: has a result: 4, with a = 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself

@@ -153,7 +153,7 @@ The result of `partBare` is the total of both days, so you can ask for one total
 
 It says that this value is excluded, and names the two caps and the requested value `7 ≤ a + b`. Ask for 6 and you get a plan.
 
-For any result, the command also reads queries that give a name to a sum, such as `let t : N := Cleap.Std.add a b`, and use it in several guards. [The expected messages](../Cleap/Tests/M163ATests.lean) have examples, one of them with two unknowns called `x`.
+The command also reads queries that give a name to a sum, such as `let t : N := Cleap.Std.add a b`, and use it in several guards. [The expected messages](../Cleap/Tests/M163ATests.lean) have examples, one of them with two unknowns called `x`.
 
 **Try your own case.** Can you change only the second day's cap to make the job possible? With a first-day cap of one, four is the smallest sufficient second cap. Try three, then four. If you need help, keep the entire output including the reason and cut.
 

@@ -11,6 +11,7 @@ name in them. Here every such name is replaced by what it stands for, in the gua
 * `plain`: the same query as private numbers, guards and one plain sum, or `none` if it isn't of this form.
 * `plain_derives`: **the two have the same results**, at every input, defined or not.
 * `At`, `plain_at`: and at the same private numbers, in the order in which the query binds them.
+* `plain_of_flat`: **whatever `flat` makes readable, `plain` reads.**
 
 The variables are positions, so a name that is used twice, or hides an earlier one, needs no care of its own. `Cleap.Tests.M154Tests` has queries with both.
 -/
@@ -20,8 +21,9 @@ namespace Cleap.Bridge.M154Named
 open Cleap.Source (Ctx Ty Tm Var Val Env Total Derives Le linVal)
 open Cleap.Bridge.NegTable (Reaches)
 open Cleap.Bridge.AbsRules (Atom)
-open Cleap.Bridge.M143Flat (Sum Meaning read read_sound read_derives read_term var_iff)
+open Cleap.Bridge.M143Flat (Sum Meaning flat read read_sound read_derives read_term var_iff)
 open Cleap.Bridge.PairSound (num?_ofNat eq_ofNat_of_num?)
+open Cleap.Bridge.AnyWitness (sumBody)
 
 variable {Γ Δ : Ctx} {a : Ty}
 
@@ -288,5 +290,122 @@ theorem plain_derives {e e' : Tm Γ a} (h : plain e Sum.var = some e') {ρ : Env
 /-- **The same results at the same private numbers.** -/
 theorem plain_at {e e' : Tm Γ a} (h : plain e Sum.var = some e') {us : List Nat} {ρ : Env Γ} {v : Val a} (hv : Total v) : Reaches us ρ e' v → At us ρ e v :=
   at_of e _ h (gives_var ρ) hv
+
+/-! ## Nothing that step M143 reads is lost -/
+
+/-- Whether a term is a sum doesn't depend on what its variables stand for. -/
+theorem read_isSome {Γ Γ' : Ctx} {Δ : Ctx} {c : Ty} (e : Tm Δ c) (σ : Meaning Γ Δ) : ∀ σ' : Meaning Γ' Δ, (M143Flat.read e σ).isSome = true → (M143Flat.read e σ').isSome = true := by
+  fun_induction M143Flat.read e σ with
+  | case1 => exact fun _ _ => rfl
+  | case2 => exact fun _ _ => rfl
+  | case3 _ e σ ih =>
+    intro σ' h
+    rw [Option.isSome_map] at h
+    rw [M143Flat.read, Option.isSome_map]
+    exact ih σ' h
+  | case4 _ e z σ d d' hz he ihe ihz =>
+    intro σ' _
+    obtain ⟨_, h1⟩ := Option.isSome_iff_exists.mp (ihe σ' (by rw [he]; rfl))
+    obtain ⟨_, h2⟩ := Option.isSome_iff_exists.mp (ihz σ' (by rw [hz]; rfl))
+    rw [M143Flat.read, h1, h2]; rfl
+  | case5 => intro _ h; cases h
+  | case6 _ _ e body σ d he ihe ihb =>
+    intro σ' h
+    obtain ⟨d', h1⟩ := Option.isSome_iff_exists.mp (ihe σ' (by rw [he]; rfl))
+    rw [M143Flat.read, h1]
+    exact ihb _ h
+  | case7 => intro _ h; cases h
+  | case8 => intro _ h; cases h
+
+/-- A plain sum is read. -/
+theorem read_of_sumView {Γ Δ : Ctx} {c : Ty} (e : Tm Δ c) : ∀ σ : Meaning Γ Δ, (SumFibre.sumView? e).isSome = true → (M143Flat.read e σ).isSome = true := by
+  fun_induction SumFibre.sumView? e with
+  | case1 => exact fun _ _ => rfl
+  | case2 => exact fun _ _ => rfl
+  | case3 _ e ih =>
+    intro σ h
+    rw [Option.isSome_map] at h
+    rw [M143Flat.read, Option.isSome_map]
+    exact ih σ h
+  | case4 _ e z d d' hz he ihe ihz =>
+    intro σ _
+    obtain ⟨_, h1⟩ := Option.isSome_iff_exists.mp (ihe σ (by rw [he]; rfl))
+    obtain ⟨_, h2⟩ := Option.isSome_iff_exists.mp (ihz σ (by rw [hz]; rfl))
+    rw [M143Flat.read, h1, h2]; rfl
+  | case5 => intro _ h; cases h
+  | case6 => intro _ h; cases h
+
+/-- Only a number is a sum. -/
+theorem read_nat {Γ Δ : Ctx} {c : Ty} (e : Tm Δ c) (σ : Meaning Γ Δ) : (M143Flat.read e σ).isSome = true → c = .nat := by
+  fun_induction M143Flat.read e σ with
+  | case1 => exact fun _ => rfl
+  | case2 => exact fun _ => rfl
+  | case3 => exact fun _ => rfl
+  | case4 => exact fun _ => rfl
+  | case5 => intro h; cases h
+  | case6 _ _ e body σ d he ihe ihb => exact ihb
+  | case7 => intro h; cases h
+  | case8 => intro h; cases h
+
+/-- What step M143 reads as a result, `plain` reads as a query. -/
+theorem plain_of_read {Δ : Ctx} {a : Ty} (e : Tm Δ a) {Γ : Ctx} (σ : Meaning Γ Δ) : (M143Flat.read e σ).isSome = true → (plain e σ).isSome = true := by
+  fun_induction plain e σ with
+  | case1 => intro h; rw [M143Flat.read] at h; cases h
+  | case2 _ _ e body σ hne d hr ih =>
+    intro h
+    rw [M143Flat.read, hr] at h
+    exact ih h
+  | case3 _ _ e body σ hne hr =>
+    intro h
+    rw [M143Flat.read, hr] at h
+    cases h
+  | case4 => intro h; rw [M143Flat.read] at h <;> first | cases h | nofun
+  | case5 => intro h; rw [Option.isSome_map]; exact h
+  | case6 _ a e _ _ _ hne σ =>
+    intro h
+    obtain rfl := read_nat e σ h
+    exact (hne e rfl HEq.rfl).elim
+
+/-- **Whatever `flat` makes readable, `plain` reads.** -/
+theorem plain_of_flat {Δ : Ctx} {a : Ty} (e : Tm Δ a) : ∀ {Γ : Ctx} (σ : Meaning Γ Δ), sumBody (flat e) = true → (plain e σ).isSome = true := by
+  -- A term that is no sum of step M143 is no plain sum either.
+  have leaf : ∀ {Δ : Ctx} {a : Ty} (e : Tm Δ a) {Γ : Ctx} (σ : Meaning Γ Δ), WitnessLaw.isSum e = true → (plain e σ).isSome = true := by
+    intro Δ a e Γ σ h
+    cases a with
+    | nat => exact plain_of_read e σ (read_of_sumView e σ h)
+    | _ => cases h
+  have front : ∀ {Δ : Ctx} {a : Ty} (e : Tm Δ a) {Γ : Ctx} (σ : Meaning Γ Δ), (∀ r k ts e', e = .guard (.atom r ts k) e' → False) → WitnessLaw.isSum (SumFibre.afterLead e) = true → (plain e σ).isSome = true := by
+    intro Δ a e Γ σ hg h
+    unfold SumFibre.afterLead at h
+    split at h
+    · exact (hg _ _ _ _ rfl).elim
+    · exact leaf e σ h
+  -- Under guards alone, and then under the unknowns before them.
+  have lead : ∀ {Δ : Ctx} {a : Ty} (e : Tm Δ a) {Γ : Ctx} (σ : Meaning Γ Δ), WitnessLaw.isSum (SumFibre.afterLead (flat e)) = true → (plain e σ).isSome = true := by
+    intro Δ a e
+    fun_induction flat e with
+    | case1 _ a body _ => intro _ _ h; cases a <;> cases h
+    | case2 _ _ r ts k e ih =>
+      intro _ σ h
+      rw [plain, Option.isSome_map]
+      exact ih σ h
+    | case3 _ d e _ _ hd => intro _ σ _; exact plain_of_read e σ (read_isSome e Sum.var σ (by rw [hd]; rfl))
+    | case4 _ e _ hg _ => exact fun σ => front e σ hg
+    | case5 _ _ e _ hg _ => exact fun σ => front e σ hg
+  have rest : ∀ {Δ : Ctx} {a : Ty} (e : Tm Δ a), (∀ body : Tm (.nat :: Δ) a, e = .let_ .free body → False) → sumBody e = true → WitnessLaw.isSum (SumFibre.afterLead e) = true := by
+    intro Δ a e hne h
+    unfold sumBody at h
+    split at h
+    · exact (hne _ rfl).elim
+    · exact h
+  fun_induction flat e with
+  | case1 _ _ body ih =>
+    intro _ σ h
+    rw [plain, Option.isSome_map]
+    exact ih _ h
+  | case2 _ _ r ts k e _ => intro _ σ h; exact lead (.guard (.atom r ts k) e) σ h
+  | case3 _ d e _ _ hd => intro _ σ _; exact plain_of_read e σ (read_isSome e Sum.var σ (by rw [hd]; rfl))
+  | case4 _ e hf hg _ => exact fun σ h => front e σ hg (rest e hf h)
+  | case5 _ _ e hf hg _ => exact fun σ h => front e σ hg (rest e hf h)
 
 end Cleap.Bridge.M154Named
