@@ -107,7 +107,7 @@ rustc -O --edition 2021 -o /tmp/local scripts/rep79/local.rs
 /tmp/starts fixed 14 10000000 OUT/f31_41_51.start      # 1,989; then: /tmp/local parts LIST 1 5000 8 20 200000 gives 1,988
 ```
 
-`plan.py` writes the starts into OUT, from the tables of step REP142.
+`plan.py` writes the starts into OUT, from the tables of step REP142. `extra.py` makes the 208 runs outside of the plans, and `summary.py` prints the numbers of the sections 3 to 5.
 
 ## 7. What is left
 

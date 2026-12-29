@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Step REP153: the numbers of the report, from the folder that plan.py and again.py filled.
+"""Step REP153: the numbers of the report, from the folder that plan.py filled. The runs of again.py and extra.py
+are added if there are any.
 
     python3 scripts/rep153/summary.py OUT TABLES BEST
 
@@ -51,19 +52,24 @@ if third:
     print("  starts of the 100", Counter(r["base"].split(".")[0] for r in third).most_common())
 if fourth:
     print("stage 4", sorted((r["tails"], r["base"], r["seed"], r["end"]) for r in fourth))
-if (out / "again").exists():
-    later = [json.loads(line) for line in (out / "again").read_text().splitlines()]
-    for number in (5, 6, 7):
-        print("stage", number, spread(r["tails"] for r in later if r["stage"] == number))
+def more(name):
+    """The runs that again.py or extra.py wrote, if there are any."""
+    file = out / name
+    return [json.loads(line) for line in file.read_text().splitlines()] if file.is_file() else []
+
+
+later = more("again") + more("extra")
+rows += later
+for number in (5, 6, 7, "extra"):
+    if values := [r["tails"] for r in later if r["stage"] == number]:
+        print("stage", number, spread(values))
+if later:
     ends = defaultdict(list)
-    for r in first + later:
+    for r in rows:
         if r.get("way") == "fixed":
             ends[r["start"]].append(r["tails"])
-    for s, v in sorted((s, v) for s, v in ends.items() if s in {r.get("start") for r in later}):
+    for s, v in sorted(ends.items(), key=lambda e: (-len(e[1]), min(e[1]))):
         print("start", s, spread(v))
-    extra = sorted(int(line.split()[1]) for line in (out / "extra.log").read_text().splitlines())
-    print("start f31_41_51, seeds 4 to 51", spread(extra))
-    rows += later
 
 known = frozenset(w for w in best.read_text().split() if w != "0")
 FORMS = [{ord(a): b for a, b in zip("1234567", g)} for g in permutations("1234567")]

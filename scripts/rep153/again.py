@@ -13,7 +13,7 @@ Stop after stage 7, whatever came out. About 8 hours of processor time.
 
     python3 scripts/rep153/again.py STARTS LOCAL OUT [JOBS]
 
-OUT is the folder that plan.py filled, with the runs of f31_41_51 in OUT/extra.
+OUT is the folder that plan.py filled. The 48 further seeds of f31_41_51 are those of extra.py.
 """
 import json
 import subprocess
