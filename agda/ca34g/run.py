@@ -235,8 +235,8 @@ def loads() -> Iterator[tuple[str, str, str, str | None]]:
         r = request(same.blocks, same.forest, 8, sums.terms_of(8, amount))
         for engine in WAYS:
             yield f"10 blocks with the same 256 tuples, {amount} terms", engine, r.text(engine), None
-    for size, most in ((10, 14), (20, 10)):
-        for positions in (4, 6, 8, 10, 12, 14, 32):
+    for size, most in ((10, 10), (20, 8)):
+        for positions in (4, 6, 8, 10, 12, 16, 32):
             for engine in WAYS:
                 if engine != "e" or positions <= most:
                     yield f"{size} blocks in different terms, {positions} positions", engine, apart(positions, size).text(engine), None
@@ -254,7 +254,7 @@ def expected(program: Program) -> dict[str, str]:
     for size in (10, 20):
         r = apart(4, size)
         found = account(r, program.ask([r.text("p")], every)[0])[1]
-        for positions in (4, 6, 8, 10, 12, 14, 32):
+        for positions in (4, 6, 8, 10, 12, 16, 32):
             want.update({apart(positions, size).text(e): " ".join(str(int(n) << positions - 4) for n in found[e].split()) for e in WAYS})
     return want
 

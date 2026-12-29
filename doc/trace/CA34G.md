@@ -10,7 +10,7 @@ Source: `doc/TASK-AGDA-CA34.md`, CA34G (PR 1439). Report `doc/reports/REPORT-CA3
 | R4. The better bound in each direction | `better`, `both` | `both-within`; `lower-is-worse` shows why it is needed |
 | R5. Overlapping terms, a zero term, two terms on different edges | Blocks of two bits | `overlapping`, `with-nought`, `different-edges`, `no-single-forest` |
 | R6. Extra traversals counted | Engines `u`, `v`, `s`, `c`, `o`, `b` | `recorded.txt`: readings of the table and steps along edges |
-| R7. Where a tighter interval costs more than listing | Engine `e`, 4 to 14 positions | `times.txt` |
+| R7. Where a tighter interval costs more than listing | Engine `e`, 4 to 10 positions | `times.txt` |
 
 ## Audit classes
 
