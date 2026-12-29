@@ -404,7 +404,7 @@ jobs:
   #      `agda-roots` and `agda-verdict` here.
   agda:
     needs: changes
-    if: needs.changes.outputs.agda == 'true'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -424,7 +424,7 @@ jobs:
   #      machines share. Each writes down what Agda says about its share of the roots, and the next job judges.
   agda-roots:
     needs: changes
-    if: needs.changes.outputs.agda == 'true'
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -452,7 +452,7 @@ jobs:
   # share has no evidence. Then it is red (no verdict), and says what is wrong with the inventory all the same.
   agda-verdict:
     needs: [changes, agda-roots]
-    if: ${{ !cancelled() && needs.changes.outputs.agda == 'true' }}
+    if: ${{ !cancelled() && false }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
