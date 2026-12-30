@@ -1,0 +1,13 @@
+50 sets of tuples of three bits are the tuples of a block
+all 292,825 families of four of them; asked: 23,129 in which each three share a tuple, all four in all but 24, and 5,341 others
+  a certificate gives the number for 24 families that CA35D stops at: 24 entries of up to 15 places, 0 of them not the shortest
+1,500 families of five to seven blocks: 1,171 in which four are named and none share a tuple, 329 in which some four do
+  a certificate gives the number for 1,171 families that CA35D stops at: 1,171 entries of up to 15 places, 0 of them not the shortest
+7 malformed requests refused
+
+the large cases: blocks, conditions, groups of four that are named, places in all certificates, numbers in the text of the certificate, the answer
+  32 groups, no hidden names: 128, 896, 32, 288, 448, 0 256
+  32 groups, 60 hidden names: 128, 8,576, 32, 288, 448, 0 256
+  8 groups, 240 hidden names: 32, 7,904, 8, 72, 112, 0 64
+  32 groups, 60 hidden names, the last group shares a tuple: 128, 8,576, 32, none, none, 1 3 2 1 0
+  the same, but the first group: 128, 8,576, 32, none, none, 1 127 126 125 124
