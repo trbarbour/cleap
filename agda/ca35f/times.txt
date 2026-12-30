@@ -1,0 +1,52 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included, for the same request 20 times; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | requests | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0 | 0.76 (0.67-0.96) | 0.07 | 0.05
+planes, 60 more bits | CA33E's way out | 20 | 134.01 (129.37-144.18) | 759.20 | 0.48
+planes, 60 more bits | interval, fresh join | 20 | 134.58 (128.28-151.85) | 758.55 | 0.47
+planes, 60 more bits | interval, first triple | 20 | 162.76 (160.49-177.28) | 758.75 | 1.45
+planes, 60 more bits | interval, triple with the fewest | 20 | 156.61 (151.02-213.24) | 758.75 | 1.45
+planes, 60 more bits | interval, triple with the most | 20 | 162.80 (151.46-170.37) | 758.75 | 1.45
+planes, 60 more bits | interval, the least work left | 20 | 158.28 (151.31-193.29) | 758.75 | 1.45
+odd sums, no more bits | CA33E's way out | 20 | 3.07 (2.88-3.35) | 4.58 | 0.08
+odd sums, no more bits | interval, fresh join | 20 | 2.46 (2.29-2.80) | 4.03 | 0.08
+odd sums, no more bits | interval, first triple | 20 | 2.27 (2.14-3.44) | 3.52 | 0.08
+odd sums, no more bits | interval, triple with the fewest | 20 | 2.18 (2.12-3.05) | 3.52 | 0.08
+odd sums, no more bits | interval, triple with the most | 20 | 2.14 (2.08-2.44) | 3.52 | 0.08
+odd sums, no more bits | interval, the least work left | 20 | 2.21 (1.99-2.32) | 3.52 | 0.08
+odd sums, 60 more bits | CA33E's way out | 20 | 152.81 (151.80-154.22) | 877.92 | 0.47
+odd sums, 60 more bits | interval, fresh join | 20 | 150.40 (147.72-155.75) | 877.32 | 0.47
+odd sums, 60 more bits | interval, first triple | 20 | 170.50 (163.27-229.94) | 783.80 | 1.45
+odd sums, 60 more bits | interval, triple with the fewest | 20 | 174.76 (164.99-208.59) | 783.80 | 1.45
+odd sums, 60 more bits | interval, triple with the most | 20 | 173.73 (164.08-176.96) | 783.80 | 1.45
+odd sums, 60 more bits | interval, the least work left | 20 | 174.55 (169.34-178.83) | 783.81 | 1.45
+odd sums, chains of 40 hidden names | CA33E's way out | 20 | 590.17 (578.23-621.52) | 3484.33 | 1.14
+odd sums, chains of 40 hidden names | interval, fresh join | 20 | 601.00 (575.49-612.95) | 3483.77 | 1.13
+odd sums, chains of 40 hidden names | interval, first triple | 20 | 504.72 (487.13-661.02) | 2821.86 | 1.38
+odd sums, chains of 40 hidden names | interval, triple with the fewest | 20 | 508.95 (470.08-540.36) | 2821.86 | 1.38
+odd sums, chains of 40 hidden names | interval, triple with the most | 20 | 507.84 (481.62-516.30) | 2822.06 | 1.38
+odd sums, chains of 40 hidden names | interval, the least work left | 20 | 503.47 (487.96-513.23) | 2822.09 | 1.38
+odd sums, chains in the last block only | CA33E's way out | 20 | 71.14 (68.57-77.87) | 378.65 | 0.34
+odd sums, chains in the last block only | interval, fresh join | 20 | 70.74 (68.40-74.34) | 378.10 | 0.34
+odd sums, chains in the last block only | interval, first triple | 20 | 74.99 (71.41-83.75) | 370.36 | 0.42
+odd sums, chains in the last block only | interval, triple with the fewest | 20 | 74.69 (69.93-76.57) | 370.36 | 0.42
+odd sums, chains in the last block only | interval, triple with the most | 20 | 67.96 (64.12-72.04) | 332.03 | 0.42
+odd sums, chains in the last block only | interval, the least work left | 20 | 68.39 (62.84-76.77) | 332.07 | 0.42
+odd sums, the last block fixes 60 bits | CA33E's way out | 20 | 142.67 (140.06-157.69) | 813.87 | 0.51
+odd sums, the last block fixes 60 bits | interval, fresh join | 20 | 139.99 (135.25-143.26) | 813.27 | 0.51
+odd sums, the last block fixes 60 bits | interval, first triple | 20 | 142.38 (139.75-148.62) | 719.60 | 1.06
+odd sums, the last block fixes 60 bits | interval, triple with the fewest | 20 | 155.89 (148.67-163.06) | 746.57 | 1.06
+odd sums, the last block fixes 60 bits | interval, triple with the most | 20 | 145.80 (143.67-162.18) | 719.61 | 1.06
+odd sums, the last block fixes 60 bits | interval, the least work left | 20 | 155.29 (149.49-197.32) | 746.59 | 1.06
+an empty triple, 60 more bits | CA33E's way out | 20 | 71.58 (71.06-79.55) | 399.01 | 0.40
+an empty triple, 60 more bits | interval, fresh join | 20 | 122.80 (115.21-125.35) | 706.96 | 0.47
+an empty triple, 60 more bits | interval, first triple | 20 | 139.82 (134.68-146.08) | 707.11 | 1.19
+an empty triple, 60 more bits | interval, triple with the fewest | 20 | 140.60 (134.28-179.54) | 707.11 | 1.19
+an empty triple, 60 more bits | interval, triple with the most | 20 | 139.06 (131.80-160.60) | 707.11 | 1.19
+an empty triple, 60 more bits | interval, the least work left | 20 | 139.94 (132.40-191.35) | 707.11 | 1.19
+one triple and 1 more, 60 more bits | each a fresh join | 20 | 41.15 (38.92-42.86) | 209.82 | 0.44
+one triple and 1 more, 60 more bits | the three solved once | 20 | 35.49 (34.63-43.66) | 185.11 | 0.40
+one triple and 4 more, 60 more bits | each a fresh join | 20 | 146.51 (137.88-151.19) | 697.34 | 0.82
+one triple and 4 more, 60 more bits | the three solved once | 20 | 69.30 (65.22-102.16) | 343.09 | 0.56
+one triple and 16 more, 60 more bits | each a fresh join | 20 | 520.97 (470.89-554.39) | 2648.85 | 1.27
+one triple and 16 more, 60 more bits | the three solved once | 20 | 192.79 (187.22-198.05) | 976.41 | 1.00

@@ -1,0 +1,55 @@
+compared: 8000 families of four blocks. Each of 6 ways gives the number of the union from the rows, and asks for all four just when the limits from the rows are different
+families: asked 63, an empty triple 6868, all four share something 1119, asked, and the triples have different sizes 28
+compared: 7994 triples with one to five other blocks, 23968 numbers, both ways
+refused: 8 malformed requests
+what one request does. asked: the question for all four, or how many blocks are joined with the triple. solves: blocks whose conditions are solved,
+restrictions among them; meet: steps along names in CA13H's store; older: steps that put a name's form into positions; kept: free bits that a solved block shows
+request | way | asked | solves | restrictions | meet | older | kept
+planes, 60 more bits | CA33E's way out | no | 14 | 0 | 46488 | 110250 | 0
+planes, 60 more bits | interval, fresh join | no | 14 | 0 | 46488 | 110250 | 0
+planes, 60 more bits | interval, first triple | no | 14 | 0 | 46488 | 110250 | 0
+planes, 60 more bits | interval, triple with the fewest | no | 14 | 0 | 46488 | 110250 | 0
+planes, 60 more bits | interval, triple with the most | no | 14 | 0 | 46488 | 110250 | 0
+planes, 60 more bits | interval, the least work left | no | 14 | 0 | 46488 | 110250 | 0
+odd sums, no more bits | CA33E's way out | yes | 15 | 0 | 372 | 63 | 0
+odd sums, no more bits | interval, fresh join | yes | 15 | 0 | 372 | 63 | 0
+odd sums, no more bits | interval, first triple | yes | 15 | 1 | 291 | 90 | 0
+odd sums, no more bits | interval, triple with the fewest | yes | 15 | 1 | 291 | 90 | 0
+odd sums, no more bits | interval, triple with the most | yes | 15 | 1 | 291 | 90 | 0
+odd sums, no more bits | interval, the least work left | yes | 15 | 1 | 291 | 90 | 0
+odd sums, 60 more bits | CA33E's way out | yes | 15 | 0 | 65202 | 110250 | 0
+odd sums, 60 more bits | interval, fresh join | yes | 15 | 0 | 65202 | 110250 | 0
+odd sums, 60 more bits | interval, first triple | yes | 15 | 1 | 48561 | 110313 | 2010
+odd sums, 60 more bits | interval, triple with the fewest | yes | 15 | 1 | 48561 | 110313 | 2010
+odd sums, 60 more bits | interval, triple with the most | yes | 15 | 1 | 48561 | 110313 | 2010
+odd sums, 60 more bits | interval, the least work left | yes | 15 | 1 | 48561 | 110313 | 2010
+odd sums, chains of 40 hidden names | CA33E's way out | yes | 15 | 0 | 576012 | 3573 | 0
+odd sums, chains of 40 hidden names | interval, fresh join | yes | 15 | 0 | 576012 | 3573 | 0
+odd sums, chains of 40 hidden names | interval, first triple | yes | 15 | 1 | 467472 | 4653 | 0
+odd sums, chains of 40 hidden names | interval, triple with the fewest | yes | 15 | 1 | 467472 | 4653 | 0
+odd sums, chains of 40 hidden names | interval, triple with the most | yes | 15 | 1 | 467472 | 4653 | 0
+odd sums, chains of 40 hidden names | interval, the least work left | yes | 15 | 1 | 467472 | 4653 | 0
+odd sums, chains in the last block only | CA33E's way out | yes | 15 | 0 | 62148 | 1233 | 0
+odd sums, chains in the last block only | interval, fresh join | yes | 15 | 0 | 62148 | 1233 | 0
+odd sums, chains in the last block only | interval, first triple | yes | 15 | 1 | 61014 | 1260 | 0
+odd sums, chains in the last block only | interval, triple with the fewest | yes | 15 | 1 | 61014 | 1260 | 0
+odd sums, chains in the last block only | interval, triple with the most | yes | 15 | 1 | 53643 | 1611 | 0
+odd sums, chains in the last block only | interval, the least work left | yes | 15 | 1 | 53643 | 1611 | 0
+odd sums, the last block fixes 60 bits | CA33E's way out | yes | 15 | 0 | 113292 | 47646 | 0
+odd sums, the last block fixes 60 bits | interval, fresh join | yes | 15 | 0 | 113292 | 47646 | 0
+odd sums, the last block fixes 60 bits | interval, first triple | yes | 15 | 1 | 96651 | 47709 | 2010
+odd sums, the last block fixes 60 bits | interval, triple with the fewest | yes | 15 | 1 | 96591 | 59553 | 0
+odd sums, the last block fixes 60 bits | interval, triple with the most | yes | 15 | 1 | 96651 | 47709 | 2010
+odd sums, the last block fixes 60 bits | interval, the least work left | yes | 15 | 1 | 96591 | 59553 | 0
+an empty triple, 60 more bits | CA33E's way out | no | 11 | 0 | 21065 | 62874 | 0
+an empty triple, 60 more bits | interval, fresh join | no | 14 | 0 | 45833 | 98406 | 0
+an empty triple, 60 more bits | interval, first triple | no | 14 | 0 | 45833 | 98406 | 0
+an empty triple, 60 more bits | interval, triple with the fewest | no | 14 | 0 | 45833 | 98406 | 0
+an empty triple, 60 more bits | interval, triple with the most | no | 14 | 0 | 45833 | 98406 | 0
+an empty triple, 60 more bits | interval, the least work left | no | 14 | 0 | 45833 | 98406 | 0
+one triple and 1 more, 60 more bits | each a fresh join | 1 | 1 | 0 | 18721 | 15813 | 0
+one triple and 1 more, 60 more bits | the three solved once | 1 | 2 | 1 | 10465 | 19227 | 2010
+one triple and 4 more, 60 more bits | each a fresh join | 4 | 4 | 0 | 74890 | 63252 | 0
+one triple and 4 more, 60 more bits | the three solved once | 4 | 5 | 4 | 16711 | 41187 | 2010
+one triple and 16 more, 60 more bits | each a fresh join | 16 | 16 | 0 | 299656 | 253008 | 0
+one triple and 16 more, 60 more bits | the three solved once | 16 | 17 | 16 | 41785 | 129027 | 2010
