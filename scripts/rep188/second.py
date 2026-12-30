@@ -5,6 +5,8 @@
     python3 scripts/rep188/second.py branch LIST OTHER OUT             one case for each protected tail
     python3 scripts/rep188/second.py deep LIST OTHER SECONDS IN OUT    splits the cases with the lowest bounds
     python3 scripts/rep188/second.py walk LIST OTHER SECONDS SEED      exact searches in parts, with equal exchanges
+    python3 scripts/rep188/second.py few LIST OTHER IN SIZE...         the bounds with the first tails of `branch` there
+    python3 scripts/rep188/second.py lean LIST OTHER LEAST TAIL...     the walk for the cases of these tails, as Lean modules
     python3 scripts/rep188/second.py check LIST OTHER TREE             the tree covers everything, and each open case is solved again
 
 LIST is step REP142's list with 1,988 tails, OTHER the second control of step REP153 with 1,994. Nothing is taken from the scripts of
@@ -294,19 +296,107 @@ def walk(r, seconds, seed):
     note("end: ")
 
 
-def few(r, least, out):
-    """Few cases that show a bound for Lean: the best protected tails, one missing and those before it there, and at last all of them there."""
-    need = least - 1 + 0.06  # Weights of 16 bits lose a little.
+def few(r, file, sizes):
+    """How good is the last case for Lean: the first tails of `branch` are all there, and none is missing."""
+    order = [c["omit"][0] for c in json.loads(Path(file).read_text())[:56]]
+    for n in sizes:
+        print(n, order[:n][-1], f"{r.bound(stay=order[:n])[0]:.3f}", flush=True)
+
+
+def lean(r, least, order):
+    """Lean modules for a bound: the walk for the cases of `few`, with a lane of 48 bits for each (step REP187). ORDER: the tails there."""
+    cases = [([w], order[:i]) for i, w in enumerate(order)] + [([], order)]
+    tight, dice = 0xFFFF, random.Random(188)
     with Pool(4) as pool:
-        alone = dict(zip(r.guard, pool.map(solve, [([w], []) for w in r.guard], chunksize=1)))
-        order = sorted(r.guard, key=lambda w: (-alone[w][0], w))
-        sizes = [n for n in range(1, 57) if n % 4 == 0]
-        there = dict(zip(sizes, pool.map(solve, [([], order[:n]) for n in sizes], chunksize=1)))
-    print("alone:", [round(alone[w][0], 2) for w in order])
-    print("the first there:", {n: round(v[0], 2) for n, v in there.items()})
-    n = next((n for n in sizes if there[n][0] >= need), None)
-    Path(out).write_text(json.dumps({"order": order, "alone": [alone[w][0] for w in order], "there": {n: v[0] for n, v in there.items()}}))
-    print(f"{least}: {n} tails there")
+        found = pool.map(weighed, cases, chunksize=1)
+    for (omit, stay), y in zip(cases, found):
+        load = {w: sum(y.get(d, 0) for d in a) for w, a in ASKS.items()}
+        assert max(v for w, v in load.items() if w not in omit) <= tight and not any(load[w] for w in r.stay + stay)
+        assert sum(y.values()) + tight * len(stay) > tight * (least - 1), (sum(y.values()) / tight + len(stay), omit, stay)
+        print(f"without {omit}, with {stay}: {sum(y.values()) / tight + len(stay):.3f}")
+    lanes = [{d: dice.randrange(1, tight + 1) for d in SERVERS}] + found  # The lane 0 is noise, see step REP187.
+    k = len(lanes)
+    part = -(-k // 3) + 1
+    lane = lambda i: i % 3 * part + i // 3  # noqa: E731
+
+    def order_(w=""):
+        yield w
+        for x in "1234567":
+            if x not in w:
+                yield from order_(w + x)
+
+    packed = [sum(y.get((w[0], w[1:]), 0) << 16 * i for i, y in enumerate(lanes)) if w else 0 for w in order_()]
+    lines = ["0x1" + "".join(format(v, f"0{4 * k}x") for v in packed[i:i + 30]) for i in range(0, len(packed), 30)]
+    wide = lambda ds: sum(y.get(d, 0) << 48 * lane(i) for i, y in enumerate(lanes) for d in ds)  # noqa: E731
+    term = lambda w: "[" + ", ".join(str(int(x) - 1) for x in w) + "]"  # noqa: E731
+    listed = lambda ws: "[" + ", ".join(map(term, ws)) + "]"  # noqa: E731
+    mask = lambda w: 524287 + sum(((1 << 48) - 1 if w in o else 0 if w in s else tight) << 48 * lane(i)  # noqa: E731
+                                  for i, (o, s) in enumerate(cases, 1))
+    assert r.stay[0] == ""
+    held = r.stay[1:]  # In the order of LIST.
+    held = ["0".join(held[i:i + 14]) for i in range(0, len(held), 14)]
+    copies = 1 + (1 << 48 * part - 16) + (1 << 96 * part - 32)
+    keep = sum(tight << 48 * (q + t * part) for q in range(-(-k // 3)) for t in range(3))
+    head = """import Cleap.Tests.{0}
+
+/-!
+# Cleap.Tests.REP188{1}: {2} (step REP188)
+
+doc/TASK-LEAN-AFTER-1508.md; results in doc/reports/REPORT-REP188.md. From `scripts/rep188/second.py`; nothing relies on how the weights
+were found.
+-/
+
+namespace Cleap.Tests.REP188
+
+open Cleap.Trace.Obs Cleap.Trace.Obs.FieldsEnv Cleap.Trace.Obs.FieldsEnv.Weights Reuse REP163
+
+set_option Elab.async false
+set_option maxRecDepth 100000
+attribute [-instance] Fin.instLinearOrderPackage
+
+"""
+    foot, join = "\nend Cleap.Tests.REP188\n", ",\n  ".join
+    Path("Cleap/Tests/REP188Weights.lean").write_text(head.format("REP188Shared", "Weights", f"the weights of {len(cases)} cases") + f"""/-- The {len(r.stay)} tails of step REP142's list outside of the second region. -/
+def frozen : List (List (Fin 7)) := [] :: [
+  {join(held)}].flatMap REP63Seven.line
+
+/-- The weights, 16 bits for each case. The last case comes first, and after the first case comes noise (step REP187). -/
+def packed : List Nat := read {16 * k} [
+  {join(lines)}]
+
+/-- 19 ones in the lane 0, for the noise, and 16 ones in all others. -/
+def usual : Nat := lanes 65535 {3 * part} + 458752
+
+/-- Puts the weights of the cases into lanes: each third one from the first copy, then from the second, and from the third. -/
+def spread (v : Nat) : Nat := Nat.land (Nat.mul v {copies}) {keep}
+
+/-- The tails that have a mask of their own. A lane has 48 ones if its case leaves the tail out, and none if the case has the tail. -/
+def named : List (List (Fin 7) × Nat) := [
+  {join(f"({term(w)}, 0x{mask(w):x})" for w in order)}]
+
+/-- The weights, where the walk finds them. -/
+noncomputable def table : Place := trie (packed.map spread)
+
+/-- All weights, in one number. -/
+def all : Nat := {wide(SERVERS)}
+""" + foot)
+    for name, fields in (("First", range(4)), ("Rest", range(4, 7))):
+        said = [] if fields[0] else [f"""/-- What the walk looks at first. -/
+theorem root_fine : root usual table (masks frozen 524287 named) fields = true := by decide +kernel
+
+/-- The weights that the walk finds first. -/
+theorem root_sum : Nat.beq (spare (start table fields)) {wide([(m, "") for m in "1234567"])} = true := by decide +kernel
+"""]
+        said += [f"""/-- The tails that begin with {x}. -/
+theorem part{x} : Nat.beq (part usual 6 table (masks frozen 524287 named) {x} {list(range(x))[::-1]} {list(range(x + 1, 7))})
+    ({wide([d for d in SERVERS if d[1][:1] == str(x + 1)])} + 1) = true := by decide +kernel
+""" for x in fields]
+        Path(f"Cleap/Tests/REP188{name}.lean").write_text(head.format("REP188Weights", name, "parts of the walk") + "\n".join(said) + foot)
+    print("lanes of the cases:", [lane(i) for i in range(1, k)], "order in Lean:", listed(order), "lanes in all:", 3 * part)
+
+
+def weighed(task):
+    return HERE.bound(*task, weights=True)
 
 
 if __name__ == "__main__":
@@ -323,6 +413,8 @@ if __name__ == "__main__":
     elif command == "check":
         check(HERE, more[0])
     elif command == "few":
-        few(HERE, int(more[0]), more[1])
+        few(HERE, more[0], [int(n) for n in more[1:]])
+    elif command == "lean":
+        lean(HERE, int(more[0]), more[1:])
     elif command == "walk":
         walk(HERE, float(more[0]), int(more[1]))
