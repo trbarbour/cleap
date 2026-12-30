@@ -76,7 +76,8 @@ def reply (a : NegShow.Asked) (rounds : Nat) (compared : Bool) : MetaM Reply := 
     if compared then
       let some r := last | throwError "no reply"
       let (new, t) ← timed (M180Seek.replyText a "x" i r commandLimits)
-      let old ← M171Seek.replyText a "x" i r commandLimits
+      let some (c, _) ← M171Seek.change a i commandLimits | throwError "not read"
+      let old := Change.withLine r.text (c.text "x")
       inputs := { input := i, up := { kind := "compared" }, less := { kind := "compared" }, us := [t], same := some (new == old) } :: inputs
       continue
     let mut one : Input := { input := i, up := { kind := "unread" }, less := { kind := "unread" }, us := [] }
