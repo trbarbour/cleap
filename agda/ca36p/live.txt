@@ -1,0 +1,34 @@
+most live kB that a collection saw, one process each, -A64k -G1
+after y is not x, 1,000 due | settled, with the number | 70
+after y is not x, 1,000 due | at first, with the number | 70
+after y is not x, 1,000 due | with a hunt, with the number | 70
+after y is not x, 1,000 due | GivenAmount after answers | 70
+after y is not x, 1,000 due | GivenAmount after answers, at once | 70
+after y is not x, 1,000 due | the keys of the draws | 54
+after y is not x, 1,000 due | the ordinary search | 70
+after y is not x, 1,000 due | settled, as computed | 114
+after y is not x, 1,000 due | at first, as computed | 114
+after y is not x, 1,000 due | GivenAmount after answers, as computed | 114
+after y is not x, 1,000 due | GivenAmount after answers, at once, as computed | 114
+after y is not x, 1,000 due | CA35A's client | 114
+after y is not x, 1,000 due | CA35A's client at first | 114
+after y is not x, 100,000 due | settled, with the number | 70
+after y is not x, 100,000 due | at first, with the number | 70
+after y is not x, 100,000 due | with a hunt, with the number | 70
+after y is not x, 100,000 due | GivenAmount after answers | 70
+after y is not x, 100,000 due | GivenAmount after answers, at once | 70
+after y is not x, 100,000 due | the keys of the draws | 54
+after y is not x, 100,000 due | the ordinary search | 70
+after y is not x, 100,000 due | settled, as computed | 7364
+after y is not x, 100,000 due | at first, as computed | 7364
+after y is not x, 100,000 due | GivenAmount after answers, as computed | 7364
+after y is not x, 100,000 due | GivenAmount after answers, at once, as computed | 7364
+after y is not x, 100,000 due | CA35A's client | 7364
+after y is not x, 100,000 due | CA35A's client at first | 7364
+after y is not x, 1,000,000,000 due | settled, with the number | 70
+after y is not x, 1,000,000,000 due | at first, with the number | 70
+after y is not x, 1,000,000,000 due | with a hunt, with the number | 70
+after y is not x, 1,000,000,000 due | GivenAmount after answers | 70
+after y is not x, 1,000,000,000 due | GivenAmount after answers, at once | 70
+after y is not x, 1,000,000,000 due | the keys of the draws | 54
+after y is not x, 1,000,000,000 due | the ordinary search | 70
