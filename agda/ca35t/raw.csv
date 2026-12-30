@@ -1,0 +1,176 @@
+round,request,way,elapsed ms,allocated bytes
+1,"256 places, in the form",normalise,186.894,469765616
+1,"1024 places, 64 of them needed 16 times",normalise,538.933,1093190344
+1,"16 places, in the form",CA34T's reader,110.972,238335224
+1,"1024 places, in the form",CA34T's reader,1028.506,1486016384
+1,"16 places, in the form",strict reader,158.104,343328016
+1,"1024 places, 64 different ones",CA34T's reader,1016.480,1478016584
+1,"1024 places, 64 different ones",normalise,531.952,1095055128
+1,"1024 places, 64 of them needed 16 times",CA34T's reader,570.427,1140138632
+1,"1024 places, needed from the last on",strict reader,818.153,1832071824
+1,"256 places, in the form",strict reader,419.597,865342200
+1,"16 places, in the form",normalise,67.356,148875328
+1,"1024 places, in the form",normalise,611.316,1513590464
+1,start and stop,-,5.630,72688
+1,"1024 places, 64 different ones","CA34T's reader, after",155.718,302716216
+1,"1024 places, needed from the last on",CA34T's reader,991.904,1486582752
+1,"1024 places, in the form",strict reader,1325.301,2558797544
+1,"1024 places, 64 different ones",strict reader,830.426,1869292344
+1,"1024 places, needed from the last on","CA34T's reader, after",981.483,1486582752
+1,"64 places, needed 16 times, in the form",normalise,109.991,257727064
+1,"256 places, in the form",CA34T's reader,311.286,533756224
+1,"64 places, needed 16 times, in the form",CA34T's reader,137.336,302716216
+1,"1024 places, 64 of them needed 16 times","CA34T's reader, after",148.881,304545288
+1,"64 places, needed 16 times, in the form",strict reader,206.782,496535088
+1,"1024 places, 64 of them needed 16 times",strict reader,805.769,1865566464
+1,"1024 places, needed from the last on",normalise,623.318,1513592344
+2,"16 places, in the form",normalise,58.567,148875328
+2,"16 places, in the form",CA34T's reader,98.883,238335224
+2,"64 places, needed 16 times, in the form",CA34T's reader,143.258,302716216
+2,"1024 places, needed from the last on",CA34T's reader,984.858,1486582752
+2,"256 places, in the form",CA34T's reader,375.953,533756224
+2,"1024 places, in the form",strict reader,1340.932,2558797544
+2,"1024 places, in the form",CA34T's reader,966.943,1486016384
+2,"256 places, in the form",strict reader,412.795,865342200
+2,"64 places, needed 16 times, in the form",strict reader,203.622,496535088
+2,"1024 places, 64 of them needed 16 times",strict reader,785.402,1865566464
+2,"1024 places, 64 different ones","CA34T's reader, after",143.575,302716216
+2,"1024 places, needed from the last on",normalise,642.078,1513592872
+2,"1024 places, 64 different ones",normalise,530.093,1095055128
+2,"1024 places, 64 of them needed 16 times","CA34T's reader, after",141.954,304545288
+2,"1024 places, 64 of them needed 16 times",normalise,534.810,1093190344
+2,"1024 places, 64 different ones",CA34T's reader,973.447,1478016584
+2,"1024 places, needed from the last on","CA34T's reader, after",988.173,1486582752
+2,"1024 places, in the form",normalise,607.048,1513590464
+2,"256 places, in the form",normalise,182.709,469765616
+2,"64 places, needed 16 times, in the form",normalise,100.908,257727064
+2,start and stop,-,4.146,72688
+2,"1024 places, needed from the last on",strict reader,819.445,1832071824
+2,"1024 places, 64 different ones",strict reader,812.850,1869292344
+2,"1024 places, 64 of them needed 16 times",CA34T's reader,562.702,1140138632
+2,"16 places, in the form",strict reader,132.028,343328016
+3,"1024 places, in the form",normalise,622.486,1513590464
+3,"1024 places, 64 of them needed 16 times",normalise,537.273,1093190344
+3,"1024 places, 64 different ones","CA34T's reader, after",138.068,302716216
+3,"256 places, in the form",normalise,183.581,469765616
+3,"1024 places, needed from the last on",CA34T's reader,975.614,1486582752
+3,"1024 places, 64 of them needed 16 times",CA34T's reader,582.802,1140138632
+3,"1024 places, 64 different ones",CA34T's reader,973.280,1478016584
+3,"16 places, in the form",CA34T's reader,103.273,238335224
+3,start and stop,-,4.409,72688
+3,"64 places, needed 16 times, in the form",CA34T's reader,141.586,302716216
+3,"1024 places, 64 of them needed 16 times","CA34T's reader, after",144.779,304545288
+3,"1024 places, in the form",CA34T's reader,975.278,1486016384
+3,"16 places, in the form",strict reader,138.040,343328016
+3,"1024 places, needed from the last on",strict reader,785.619,1832071824
+3,"64 places, needed 16 times, in the form",strict reader,208.948,496535088
+3,"1024 places, needed from the last on","CA34T's reader, after",970.913,1486582752
+3,"1024 places, in the form",strict reader,1325.418,2558797544
+3,"1024 places, needed from the last on",normalise,610.927,1513592344
+3,"1024 places, 64 of them needed 16 times",strict reader,814.273,1865566464
+3,"256 places, in the form",CA34T's reader,313.724,533756224
+3,"16 places, in the form",normalise,58.932,148875328
+3,"1024 places, 64 different ones",normalise,525.721,1095055128
+3,"64 places, needed 16 times, in the form",normalise,100.149,257727064
+3,"1024 places, 64 different ones",strict reader,796.420,1869292344
+3,"256 places, in the form",strict reader,424.703,865342200
+4,"1024 places, in the form",normalise,647.777,1513590464
+4,"1024 places, in the form",strict reader,1316.894,2558797544
+4,"16 places, in the form",strict reader,147.054,343328016
+4,"1024 places, needed from the last on",strict reader,840.420,1832071824
+4,"1024 places, 64 different ones",CA34T's reader,1000.186,1478016584
+4,"256 places, in the form",normalise,256.483,469765616
+4,"16 places, in the form",CA34T's reader,101.313,238335224
+4,"1024 places, 64 of them needed 16 times",normalise,533.493,1093190344
+4,start and stop,-,4.427,72688
+4,"1024 places, 64 of them needed 16 times","CA34T's reader, after",154.450,304545288
+4,"1024 places, in the form",CA34T's reader,1034.674,1486016384
+4,"1024 places, 64 of them needed 16 times",CA34T's reader,573.981,1140138632
+4,"1024 places, 64 of them needed 16 times",strict reader,797.663,1865566464
+4,"1024 places, 64 different ones",strict reader,850.955,1869292344
+4,"64 places, needed 16 times, in the form",normalise,105.118,257727064
+4,"1024 places, 64 different ones",normalise,675.558,1095055128
+4,"64 places, needed 16 times, in the form",CA34T's reader,141.065,302716216
+4,"256 places, in the form",CA34T's reader,318.475,533756224
+4,"1024 places, 64 different ones","CA34T's reader, after",202.753,302716216
+4,"16 places, in the form",normalise,67.586,148875328
+4,"1024 places, needed from the last on",CA34T's reader,997.859,1486582752
+4,"256 places, in the form",strict reader,412.806,865342200
+4,"1024 places, needed from the last on","CA34T's reader, after",1508.987,1486582752
+4,"1024 places, needed from the last on",normalise,707.074,1513592344
+4,"64 places, needed 16 times, in the form",strict reader,238.867,496535088
+5,"1024 places, 64 of them needed 16 times",CA34T's reader,611.258,1140138632
+5,"1024 places, in the form",CA34T's reader,1085.886,1486016384
+5,"1024 places, needed from the last on",CA34T's reader,1124.279,1486582752
+5,"1024 places, 64 of them needed 16 times",strict reader,834.596,1865566464
+5,"1024 places, 64 different ones",strict reader,813.148,1869292344
+5,start and stop,-,4.933,72688
+5,"1024 places, 64 different ones",normalise,540.919,1095055128
+5,"1024 places, in the form",normalise,626.957,1513590464
+5,"16 places, in the form",normalise,84.289,148875328
+5,"256 places, in the form",CA34T's reader,312.884,533756224
+5,"1024 places, 64 of them needed 16 times","CA34T's reader, after",149.614,304545288
+5,"1024 places, 64 different ones",CA34T's reader,1051.248,1478016584
+5,"1024 places, 64 different ones","CA34T's reader, after",199.095,302716216
+5,"16 places, in the form",strict reader,171.484,343328016
+5,"256 places, in the form",strict reader,521.802,865342200
+5,"64 places, needed 16 times, in the form",CA34T's reader,148.586,302716216
+5,"1024 places, 64 of them needed 16 times",normalise,540.315,1093190344
+5,"64 places, needed 16 times, in the form",normalise,137.304,257727064
+5,"64 places, needed 16 times, in the form",strict reader,246.452,496535088
+5,"1024 places, needed from the last on","CA34T's reader, after",1342.214,1486582752
+5,"1024 places, in the form",strict reader,1393.382,2558797544
+5,"1024 places, needed from the last on",strict reader,814.809,1832071824
+5,"256 places, in the form",normalise,310.033,469765616
+5,"1024 places, needed from the last on",normalise,754.378,1513592344
+5,"16 places, in the form",CA34T's reader,102.309,238335224
+6,"1024 places, 64 of them needed 16 times",normalise,596.512,1093190344
+6,"16 places, in the form",CA34T's reader,157.615,238335224
+6,"1024 places, 64 different ones",CA34T's reader,1012.952,1478016584
+6,"1024 places, in the form",CA34T's reader,1054.335,1486016384
+6,"16 places, in the form",normalise,60.666,148875328
+6,start and stop,-,6.142,72688
+6,"256 places, in the form",normalise,197.479,469765616
+6,"64 places, needed 16 times, in the form",normalise,110.561,257727064
+6,"1024 places, needed from the last on",CA34T's reader,996.803,1486582752
+6,"1024 places, needed from the last on",normalise,652.141,1513592344
+6,"1024 places, needed from the last on",strict reader,804.183,1832071824
+6,"1024 places, 64 of them needed 16 times",CA34T's reader,574.723,1140138896
+6,"64 places, needed 16 times, in the form",strict reader,221.527,496535088
+6,"1024 places, in the form",normalise,619.318,1513590464
+6,"16 places, in the form",strict reader,158.953,343328016
+6,"256 places, in the form",strict reader,423.204,865342200
+6,"1024 places, 64 of them needed 16 times","CA34T's reader, after",143.436,304545288
+6,"1024 places, 64 of them needed 16 times",strict reader,795.156,1865566464
+6,"1024 places, 64 different ones",strict reader,833.740,1869292344
+6,"1024 places, 64 different ones",normalise,577.738,1095055128
+6,"256 places, in the form",CA34T's reader,404.161,533756224
+6,"64 places, needed 16 times, in the form",CA34T's reader,143.368,302716216
+6,"1024 places, 64 different ones","CA34T's reader, after",208.525,302716216
+6,"1024 places, needed from the last on","CA34T's reader, after",992.435,1486582752
+6,"1024 places, in the form",strict reader,1366.776,2558797544
+7,"1024 places, needed from the last on",normalise,626.029,1513592344
+7,"256 places, in the form",normalise,274.524,469765616
+7,"1024 places, needed from the last on",strict reader,850.724,1832071824
+7,"1024 places, 64 of them needed 16 times",strict reader,826.331,1865566464
+7,"16 places, in the form",normalise,83.422,148875328
+7,"16 places, in the form",CA34T's reader,148.991,238335224
+7,"1024 places, 64 different ones","CA34T's reader, after",152.156,302716216
+7,"16 places, in the form",strict reader,158.892,343328016
+7,"1024 places, needed from the last on",CA34T's reader,1015.920,1486582752
+7,"1024 places, 64 of them needed 16 times","CA34T's reader, after",156.908,304545288
+7,"1024 places, 64 different ones",normalise,631.616,1095055128
+7,"1024 places, in the form",CA34T's reader,1056.038,1486016384
+7,"1024 places, 64 of them needed 16 times",normalise,540.495,1093190344
+7,start and stop,-,4.627,72688
+7,"1024 places, 64 different ones",CA34T's reader,1030.223,1478016584
+7,"256 places, in the form",strict reader,422.060,865342200
+7,"1024 places, in the form",strict reader,1357.684,2558797544
+7,"64 places, needed 16 times, in the form",strict reader,210.849,496535088
+7,"1024 places, in the form",normalise,805.281,1513590464
+7,"1024 places, 64 different ones",strict reader,821.229,1869292344
+7,"64 places, needed 16 times, in the form",CA34T's reader,178.525,302716216
+7,"64 places, needed 16 times, in the form",normalise,101.456,257727064
+7,"256 places, in the form",CA34T's reader,315.069,533756224
+7,"1024 places, 64 of them needed 16 times",CA34T's reader,558.528,1140138632
+7,"1024 places, needed from the last on","CA34T's reader, after",1024.011,1486582752

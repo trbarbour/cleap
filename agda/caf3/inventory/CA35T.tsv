@@ -1,0 +1,10 @@
+# Step CA35T. ../gate.py explains the kinds.
+driver	ca35t/Main.agda	--cubical-compatible	CA35T.Program as a program; what ca35t/run.py compares, counts and times
+library	ca35t/ca35t.agda-lib	name: cleap-agda-ca35t; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35T/Canonical.agda	--safe --cubical-compatible
+core-root	clients/CA35T/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35T/Right.agda	--safe --cubical-compatible
+support-root	clients/CA35T/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA35T/AnyOrderIsNoForm.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35T/NowhereIsNoMiss.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35T/TwiceIsNotTaken.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
