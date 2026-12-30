@@ -195,14 +195,14 @@ def treeE (d : Nat) (xs : List Expr) : Expr :=
 
 /-! ## The pieces -/
 
-/-- How a piece ended that wasn't accepted. -/
-inductive Failed where
+/-- How a piece ended that wasn't accepted. `ε` is a parameter as in `Verdict`, so that no theorem about this type reaches `Classical.choice` through `Exception`. -/
+inductive Failed (ε : Type) where
   /-- A guess of `Meta` was wrong, which says nothing about the evidence. -/
   | misread
-  | verdict (v : Verdict Exception)
+  | verdict (v : Verdict ε)
 
 /-- An environment of its own, to which the pieces are added. -/
-abbrev PieceM := StateT Environment (ExceptT Failed MetaM)
+abbrev PieceM := StateT Environment (ExceptT (Failed Exception) MetaM)
 
 /-- Adds one declaration, with what is left of the heartbeats. `guess` is whether it says that `Meta` read something rightly. -/
 def add (decl : Declaration) (guess : Bool) : PieceM Unit := do
@@ -212,8 +212,8 @@ def add (decl : Declaration) (guess : Bool) : PieceM Unit := do
   | .error e =>
     -- A wrong guess is a type error, of the whole proof or of a part of it.
     let wrong := match e with | .declTypeMismatch .. | .appTypeMismatch .. => true | _ => false
-    if guess && wrong then throwThe Failed .misread
-    throwThe Failed (.verdict (← Verdict.failed e))
+    if guess && wrong then throwThe (Failed Exception) .misread
+    throwThe (Failed Exception) (.verdict (← Verdict.failed e))
 
 /-- A name that this environment doesn't have. (`mkAuxDeclName` looks at the command's.) -/
 def fresh (kind : Name) : PieceM Name := do
@@ -322,7 +322,7 @@ def fastPieces (r : Asked) (w : Expr) (x : Parts) : PieceM Expr := confirming r 
 
 /-- The pieces with the functions of the public command. -/
 def splitPieces (r : Asked) (w : Expr) (x : Parts) : PieceM Expr := confirming r w do
-  unless x.guards do throwThe Failed .misread
+  unless x.guards do throwThe (Failed Exception) .misread
   let v ← valueOf r
   let last := (← head [``M23Round.Derivation.mk] x.derivation).appArg!
   let n := natE x.n
