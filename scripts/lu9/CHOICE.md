@@ -151,7 +151,7 @@ lake env lean "$work/Grant.lean"
 
 ```text
 undecided by the fast search:
-alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
+alternative 1 of 2 is open, since the first search reached its limits (1000 divisions; 8 rounds), and the second one reached its limits (300 divisions; 40 facts; 8 rounds)
 alternative 2 of 2 has no result, since these can't hold together (checked by the kernel):
   guard 2: 95·ada + 130·ben + 250·agency ≤ 3435
   guard 2: 3435 ≤ 95·ada + 130·ben + 250·agency
@@ -162,7 +162,7 @@ has a result: 31, with ada = 17, ben = 14 and agency = 0
 
 Read it in three steps:
 
-1. **Own people: open.** The search stopped at a limit of its own.
+1. **Own people: open.** Lean searched twice, and both searches stopped at limits of their own. You can't raise these limits, and they say nothing about the plan.
 2. **The agency: no**, and this part is proved.
 3. One open alternative is enough to leave the question open. So Lean asks the table, and this time the table finds a plan, **in the very alternative that was open**.
 
