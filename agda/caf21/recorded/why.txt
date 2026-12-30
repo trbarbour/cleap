@@ -1,0 +1,28 @@
+## CAF20's replay of nine jobs against the runs, each beside the closer of the two sizes
+replayed files	runs	their files	median: replayed	seen	its limits	nine tenths: replayed	seen	its limits
+2,804	22	2804 to 2853, median 2824	1,169	1,203	1,143 to 1,285	1,252	1,322	1,285 to unknown
+2,959	14	2884 to 2963, median 2917	1,250	1,278	1,204 to 1,337	1,342	1,338	1,313 to unknown
+
+## CAF20's times of the directories, from runs with eight jobs, against the runs with nine: recorded over predicted seconds of a job
+5 of 36 runs have only directories that CAF20 knew: 45 jobs, 0.88 to 1.12, median 0.98
+their longest job, on their own machines: median 1,148 s predicted, 1,172 seen
+by the times of the other runs with nine: 324 jobs, 0.91 to 1.29, median 1.01
+
+## Each job on a machine with 200 s for the sources
+job	files	directories' own seconds	until all are done	runs in which it was the longest
+agda (studies1)	332	2,258	593	0
+agda (studies2)	312	2,278	591	0
+agda (studies3)	301	2,322	593	0
+agda (studies4)	296	2,653	706	22
+agda (studies5)	313	2,502	658	6
+agda (studies6)	316	2,555	656	3
+agda (studies7)	322	2,379	612	1
+agda (studies8)	334	2,430	641	4
+agda (studies9)	333	2,216	587	0
+
+## The longest study job of the 36 runs, with one cause away at a time
+	median	nine tenths	most
+as it was	1,228	1,337	1,380
+by the model, both causes	1,233	1,339	1,383
+all machines alike, 219 s for the sources: the dealing is left	1,071	1,116	1,168
+all jobs with the mean of the work: the machines are left	1,160	1,273	1,343

@@ -1,0 +1,34 @@
+15 runs, 29 Dec 18:59 to 29 Dec 20:58 UTC, 2970 to 3032, median 2973 files: 15 used
+run	sort	files	longest study job	seconds	its sources	longer share of the roots
+52591496622	change	2,970	agda (studies4)	1,546	299	1,375
+52592609631	change	2,971	agda (studies7)	1,293	274	1,128
+52593207106	change	2,971	agda (studies3)	1,254	264	1,338
+52596733623	change	2,973	agda (studies7)	1,297	274	1,087
+52598341884	change	2,970	agda (studies5)	1,363	266	1,170
+52598973916	change	2,972	agda (studies8)	1,357	269	1,116
+52600666841	landing	2,986	agda (studies7)	1,368	279	1,008
+52603351796	change	2,970	agda (studies5)	1,343	267	1,163
+52603711290	change	2,970	agda (studies5)	1,302	266	1,100
+52605035094	main	2,986	agda (studies4)	1,418	272	968
+52605207461	change	2,992	agda (studies6)	1,304	263	1,270
+52607590512	change	2,994	agda (studies9)	1,264	272	1,343
+52610491032	change	2,997	agda (studies5)	1,339	265	988
+52611042505	landing	3,032	agda (studies4)	1,492	276	1,171
+52612447810	change	2,993	agda (studies8)	1,358	266	1,362
+to the triggers, from the largest of these studies and the slowest job: 218 files, 54 s
+
+median	the 36 runs	its limits	later	its limits
+longest study job	1,228	1,196 to 1,295	1,343	1,297 to 1,368
+the same on machines with 200 s for the sources	974	944 to 998	1,030	1,011 to 1,050
+seconds for the sources, the run's median machine	219	213 to 232	218	215 to 244
+longer share of the roots	1,220	1,086 to 1,301	1,163	1,087 to 1,338
+seconds for the sources, all study jobs	221	164 to 298	222	166 to 299
+
+The dealing as now, by the times of the 36 runs, on the later runs' machines only
+files	jobs	longest job, half of the runs	nine tenths	runs with a job at or over 1,600 s	at the limit
+2,963	9	1,294	1,399	0.3%	0.0%
+2,963	11	1,147	1,228	0.0%	0.0%
+3,122	9	1,386	1,483	1.3%	0.1%
+3,122	11	1,227	1,307	0.0%	0.0%
+3,257	9	1,494	1,598	9.5%	0.5%
+3,257	11	1,302	1,393	0.4%	0.0%

@@ -1,0 +1,6 @@
+sort	runs	machine minutes of all jobs	a run, median	of that, Agda jobs
+change	24	4,950	208	4,857
+landing	5	1,064	210	1,053
+main	8	1,708	214	1,669
+together	37	7,722
+the 5 landings hold 19 changes; each landing's run is counted once
