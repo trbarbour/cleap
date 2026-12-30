@@ -1,0 +1,9 @@
+# Step CA35E. ../gate.py explains the kinds.
+driver	ca35e/Main.agda	--cubical-compatible	CA35E.Program as a program; what ca35e/run.py compares and measures
+library	ca35e/ca35e.agda-lib	name: cleap-agda-ca35e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35E/Cycle.agda	--safe --cubical-compatible
+core-root	clients/CA35E/Right.agda	--safe --cubical-compatible
+support-root	clients/CA35E/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA35E/HiddenNames.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35E/StoppedSearch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
