@@ -1,5 +1,6 @@
 import Cleap.Bridge.M188Client
 import Cleap.Bridge.M171Client
+import Cleap.Bridge.M189Client
 
 /-!
 # Cleap.Tests.M188Tests: how an input has to change so that one requested number is a result (steps M188 and M188A)
@@ -147,7 +148,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := people) ride.reply (.value (ride.input 60 6) (.ofNat 6)) run
 
-/-! **A nearer alternative that is open**: 1 is enough, but it isn't called exact. For the number 3 the same alternative is excluded, and the answer is exact. -/
+/-! **A nearer alternative that is open**: 1 is enough, but it isn't called exact. The first search uses up its steps, and there is no second one. -/
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -155,7 +156,21 @@ alternative 1 of 2, since these can't hold together:
 alternative 2 of 2, since these can't hold together:
   guard 1: 6 ≤ a
   guard 2: a ≤ 3
-need, for the result 1: 5 less is enough (1), by alternative 2 of 2; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+need, for the result 1: exactly 5 less is enough (1), by alternative 2 of 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find (changing := need) M189Client.parts.reply (.value (M189Client.parts.input 6) (.ofNat 1)) run
+
+/-! Here only the second search closes the nearer alternative (step M189A). For the number 3 the first one does. Both answers are exact. -/
+/--
+info: this value is excluded, since no alternative has it:
+alternative 1 of 2, since these can't hold together:
+  guard 1: 1 ≤ 0
+alternative 2 of 2, since these can't hold together:
+  guard 1: 6 ≤ a
+  guard 2: a ≤ 3
+need, for the result 1: exactly 5 less is enough (1), by alternative 2 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in

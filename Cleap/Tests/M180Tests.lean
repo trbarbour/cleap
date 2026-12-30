@@ -1,4 +1,5 @@
 import Cleap.Bridge.M180Client
+import Cleap.Bridge.M189Client
 import Cleap.Bridge.M171Client
 
 /-!
@@ -65,7 +66,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := extra) odd.replyAny (Request.any (odd.input 3)) run
 
-/-! The first alternative is open from 5 on. So 3 is enough, but **it isn't called exact**. -/
+/-! The first search leaves the first alternative open from 5 on. The second one closes it (step M189A), so 3 is exact. -/
 /--
 info: no result at this input, since no alternative has one:
 alternative 1 of 2, since these can't hold together:
@@ -73,13 +74,13 @@ alternative 1 of 2, since these can't hold together:
 alternative 2 of 2, since these can't hold together:
   guard 1: 6 ≤ a
   guard 2: a ≤ 3
-need: 3 less is enough (3), by alternative 2 of 2; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+need: exactly 3 less is enough (3), by alternative 2 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find (changing := need) late.replyAny (Request.any (late.input 6)) run
 
-/-! Here it is open from 2 on. That is behind the 3, so 3 is exact. -/
+/-! Here the first search leaves it open from 2 on. That is behind the 3, so 3 was exact without a second search. -/
 /--
 info: no result at this input, since no alternative has one:
 alternative 1 of 2, since these can't hold together:
@@ -93,7 +94,34 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := need) behind.replyAny (Request.any (behind.input 6)) run
 
-/-! Only an open alternative is left downwards: no number, but a bound. -/
+/-! Downwards only an alternative is left that the first search leaves open. The second one shows that it has no number. -/
+/--
+info: no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 1: 3 ≤ 0
+alternative 2 of 2, since these can't hold together:
+  guard 1: 1 ≤ 0
+need: exactly 1 more is enough (9), by alternative 2 of 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find (changing := need) alone.replyAny (Request.any (alone.input 8)) run
+
+/-! **An open alternative.** The first search uses up its steps on it from 5 on, and there is no second one. So 3 is enough, but **it isn't called exact**. -/
+/--
+info: no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 1: 1 ≤ 0
+alternative 2 of 2, since these can't hold together:
+  guard 1: 6 ≤ a
+  guard 2: a ≤ 3
+need: 3 less is enough (3), by alternative 2 of 2; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find (changing := need) M189Client.parts.replyAny (Request.any (M189Client.parts.input 6)) run
+
+/-! Only the open alternative is left downwards: no number, but a bound. -/
 /--
 info: no result at this input, since no alternative has one:
 alternative 1 of 2, since these can't hold together:
@@ -104,7 +132,7 @@ need: exactly 1 more is enough (9), by alternative 2 of 2; at least 3 less is ne
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_neg_find (changing := need) alone.replyAny (Request.any (alone.input 8)) run
+#logic_neg_find (changing := need) M189Client.partsOnly.replyAny (Request.any (M189Client.partsOnly.input 8)) run
 
 /-! Where nothing is said about a change: there is a result; the table was asked; and a requested value. -/
 /--
