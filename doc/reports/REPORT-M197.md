@@ -62,7 +62,7 @@ The others weren't read in time, or a search ended at a limit of its own (2). Th
 
 - `run_within`: the fast way uses at most its limit, an equal part for each alternative, one more for each found result **after the first**, and all that anything was over. **This is reached** (`M197Tests`), so nothing smaller is true.
 - So the new rule costs the table something only if a found result fails its check and another one is found. The fast way's limit is a quarter of the whole limit, and with nothing over a quarter of it always stays for the table.
-- **Without the overshoot the bound is wrong**, with either rule: a search isn't stopped at its part. The largest overshoot was 10.9 million heartbeats, and at a limit of 5,000 the fast way used up to 4.6 times the whole limit. With both rules this is the same number.
+- **Without the overshoot the bound is wrong**, with either rule: a search isn't stopped at its part. The largest overshoot was 10.9 million heartbeats, and at a limit of 20,000 the fast way used up to 4.6 times the whole limit. With both rules this is the same number.
 - Every run was compared with the bound: at most 95% of it was used.
 - `left_le_share`: no check may use less than with the command's rule.
 - The kernel's own count of a check stayed below its limit in all runs (at most 911 of 50,000 thousand at the default limit, 300 of 1,250 at 5,000). The rule doesn't raise that limit.
