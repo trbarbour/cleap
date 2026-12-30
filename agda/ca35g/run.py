@@ -173,6 +173,9 @@ def compared(program: Program) -> list[str]:
         seen["  the shared forest's triples alone give more than CA34G's shared limit"] += added[first] > sl
         if added[-1] > added[first]:
             needed.append((next(g for g in range(rest + 1) if added[first + g] == added[-1]), rest))
+    # A budget far above the need is not counted down: this one would take hours.
+    for engine in "BL":
+        budgets.append((with_budget(r.text("x"), engine, 10**12), f"{added[-1]} {oh} {len(order)} 0"))
     for (text, answer), got in zip(budgets, program.ask([t for t, _ in budgets], every), strict=True):
         if got != answer:
             fail(f"{text}: the program prints {got}; expected {answer}")
@@ -182,7 +185,7 @@ def compared(program: Program) -> list[str]:
         fail(f"a malformed request is answered: {refused}")
     if not all(n for name, n in seen.items() if "alone give more" not in name):
         fail(f"the cases are too weak: {seen}")
-    return [f"compared: {len(asked)} families of blocks with up to 4 terms: the agenda, both limits after each of {steps} triples, and two budgets for each family, one worked out step by step and one at the end",
+    return [f"compared: {len(asked)} families of blocks with up to 4 terms: the agenda, both limits after each of {steps} triples, and two budgets for each family, one worked out step by step and one at the end; and a budget of 10^12 in both ways",
             *(f"  {name}: {n}" for name, n in seen.items()),
             f"where the lower limit rises after the shared forest's triples, the last rise needs {sum(a for a, _ in needed)} of the {sum(b for _, b in needed)} further triples",
             f"refused: {len(malformed)} malformed requests"]

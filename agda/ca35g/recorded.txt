@@ -1,4 +1,4 @@
-compared: 7016 families of blocks with up to 4 terms: the agenda, both limits after each of 33182 triples, and two budgets for each family, one worked out step by step and one at the end
+compared: 7016 families of blocks with up to 4 terms: the agenda, both limits after each of 33182 triples, and two budgets for each family, one worked out step by step and one at the end; and a budget of 10^12 in both ways
   the agenda has triples besides the shared forest's: 809
     a triple is asked for by two forests or more: 4033
     a term's own forest gives it a lower limit that is lower than the shared one's: 16

@@ -69,7 +69,7 @@ Each refused file has a neighbour in it that is accepted. I also planted sixteen
 
 [`agda/ca35g/run.py`](../../agda/ca35g/run.py) has the program print its forests, its agenda and the limits after each triple. An account that lists the tuples of each block builds the agenda again from the forests, as sets, and works out every limit from the triples that are done.
 
-**7,016 families agree,** CA34G's, after each of 33,182 triples, and for two budgets each.
+**7,016 families agree,** CA34G's, after each of 33,182 triples, and for two budgets each. A budget of 10¹² gives the same answer as the whole agenda and isn't counted down.
 
 | Families | Number |
 | --- | ---: |
@@ -97,15 +97,15 @@ Where it rises, the last rise needs 180 of 255 further triples, added over the 4
 
 | Blocks, positions | `cheap` | `both`, all at once | Shared triples | and half of the others | and all |
 | --- | --- | --- | --- | --- | --- |
-| 20, 8 | 22 ms, 1.3 MB | 30 ms, 1.9 MB | 22 ms, 1.1 MB | 25 ms, 1.1 MB | 27 ms, 1.1 MB |
-| 30, 4 | 22 ms, 1.3 MB | 30 ms, 1.9 MB | 26 ms, 1.0 MB | 28 ms, 1.0 MB | 29 ms, 1.0 MB |
-| 30, 8 | 50 ms, 2.9 MB | 64 ms, 4.5 MB | 46 ms, 2.4 MB | 52 ms, 2.4 MB | 61 ms, 2.4 MB |
-| 30, 32 | 497 ms, 26 MB | 694 ms, 43 MB | 433 ms, 23 MB | 504 ms, 23 MB | 582 ms, 23 MB |
+| 20, 8 | 22 ms, 1.3 MB | 28 ms, 1.9 MB | 21 ms, 1.1 MB | 24 ms, 1.1 MB | 26 ms, 1.1 MB |
+| 30, 4 | 21 ms, 1.3 MB | 29 ms, 1.9 MB | 24 ms, 1.0 MB | 27 ms, 1.0 MB | 29 ms, 1.0 MB |
+| 30, 8 | 48 ms, 2.9 MB | 64 ms, 4.5 MB | 44 ms, 2.4 MB | 52 ms, 2.4 MB | 55 ms, 2.4 MB |
+| 30, 32 | 513 ms, 26 MB | 651 ms, 43 MB | 451 ms, 23 MB | 483 ms, 23 MB | 568 ms, 23 MB |
 
 - **The live data doesn't grow with the budget.** It is that of the moment before the first triple, when the pairs are still in a table.
 - **It has to be worked out step by step.** If the program reads the state only at the end (`L all`), the sums wait unevaluated, and 30 blocks at 8 positions hold 5.3 MB. The proofs can't show that.
 - With 10 blocks, or with 16 terms that all have the same blocks, the times of all ways overlap. There it saves little.
-- The spreads of `both` and of the new way with all triples overlap in part. I claim no gain in time from solving everything.
+- The spreads of `both` and of the new way with all triples overlap for 20 blocks, and for 30 blocks at 4 positions. In an earlier run they overlapped a little at 8 positions too. So I claim no gain in time from solving everything.
 
 **The agenda costs little.** For 30 blocks, 60,598 steps change places in its table, and no block is solved for it. The table is also read once for each request, which wasn't counted.
 

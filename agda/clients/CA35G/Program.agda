@@ -52,10 +52,13 @@ items-size (item (three-of a b c) us ∷ is) = primForce (place a + (place b + p
 evened : State n → State n
 evened S = primForce (rows-size (rows S)) λ _ → primForce (spent S) λ _ → S
 
--- Equal to `refine` (`SPLIT` and `primForceLemma`)
-stepped : (Three n → List Nat) → Nat → State n → State n
+-- Equal to `refine` (`SPLIT` and `primForceLemma`). It stops when nothing is left to do, as `refine` does
+stepped   : (Three n → List Nat) → Nat → State n → State n
+step-from : (Three n → List Nat) → List (Item n) → Nat → State n → State n
 stepped value zero    S = S
-stepped value (suc g) S = primForce (evened (refine value 1 S)) λ S → stepped value g S
+stepped value (suc g) S = step-from value (ahead S) g S
+step-from value []      g S = S
+step-from value (_ ∷ _) g S = primForce (evened (refine value 1 S)) λ S → stepped value g S
 
 ready : Terms j → Family (Block j) n → State n
 ready Ps as = by (begun Ps as)
