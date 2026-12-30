@@ -1,2 +1,3 @@
-# Step M194 (doc/TASK-LEAN-AFTER-1440.md): the message after two stopped searches, an experiment.
+# Step M194 (doc/TASK-LEAN-AFTER-1440.md): the search of `#logic_neg_find`, with what stopped it, and the words for that, which the command has since step M194A.
 Cleap/Bridge/M194Stops.lean
+Cleap/Bridge/M194Words.lean

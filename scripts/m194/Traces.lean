@@ -15,7 +15,7 @@ open Lean
 open Cleap.Bridge
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M92Joint
-open Cleap.Bridge.M194Stops
+open Cleap.Bridge.M194Stops Cleap.Bridge.M194Words
 
 namespace M194
 
@@ -64,15 +64,15 @@ def told : NegFind.Found → String
 
 def traced (key : String) (n : Nat) (gs : List Con) : IO Unit := do
   let lim := NegFind.commandLimits
-  let ((f, _), stops) := look n gs lim ()
+  let r := look n gs lim ()
   if (M174Divide.look n gs lim ()).1 matches .yes _ | .no _ then return
   let ended (e : Ended) := toJson (e.barriers.map barrier)
-  let says := match stops with
-    | none => Json.null
-    | some s => Json.mkObj [("text", s.text lim), ("first", ended s.first), ("second", match s.second with | .stopped e => ended e | .skipped w => toJson (reprStr w))]
+  let says := match r with
+    | .ok _ => Json.null
+    | .error s => Json.mkObj [("text", s.text), ("first", ended s.first), ("second", match s.second with | .stopped e => ended e | .skipped w => toJson (reprStr w))]
   let first := search id n (gs.map M174Divide.tight) lim
   let second := search M182Retry.order n gs (M182Retry.small lim)
-  IO.println s!"{(Json.mkObj [("key", key), ("found", told f), ("says", says), ("first", first), ("second", second)]).compress}"
+  IO.println s!"{(Json.mkObj [("key", key), ("found", told (found r)), ("says", says), ("first", first), ("second", second)]).compress}"
 
 end M194
 

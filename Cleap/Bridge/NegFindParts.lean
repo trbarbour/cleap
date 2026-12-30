@@ -3,6 +3,7 @@ import Cleap.Bridge.M108Support
 import Cleap.Bridge.M113Look
 import Cleap.Bridge.M128Verdict
 import Cleap.Bridge.M137Cheap
+import Cleap.Bridge.M194Words
 import Cleap.Bridge.NegTableGen
 
 /-!
@@ -204,16 +205,6 @@ end Numbers
 
 /-! ## The search -/
 
-/-- How a search ended without an answer. None of these says anything about the query. -/
-inductive End where
-  /-- Nothing new followed. -/
-  | closed
-  /-- A limit was reached: rounds, steps, divisors, facts, or the size of a number. -/
-  | limit
-  /-- The search refused what it had put together itself. -/
-  | fault
-  deriving DecidableEq, Repr
-
 /-- What was found, before any check. A point has the innermost unknown first. -/
 inductive Found where
   | no (D : Derivation)
@@ -325,6 +316,8 @@ inductive Why where
   /-- This part of the request doesn't reduce to data. -/
   | unread (part : String)
   | stopped (why : End)
+  /-- Both searches of the command, with what stopped each (step M194A). -/
+  | searches (s : M194Words.Stops)
   /-- Reading or checking met one of Lean's limits. -/
   | spent (what : Resource)
   /-- The kernel stopped, and hasn't decided. -/
@@ -347,6 +340,7 @@ def Why.text : Why → String
   | .stopped .closed => "the fast search found nothing more to try"
   | .stopped .limit => "the fast search reached one of its own limits"
   | .stopped .fault => "the fast search put together something that it refuses itself, which is an error in the search"
+  | .searches s => s.text
   | .spent .depth => "the fast way met Lean's recursion depth limit"
   | .spent .heartbeats => "the fast way used up its share of Lean's heartbeat limit"
   | .unchecked l => s!"the kernel's check of what the fast search found stopped at {l.text}"

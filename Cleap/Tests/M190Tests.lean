@@ -176,7 +176,7 @@ def runS : RunReport stuck.ctx stuck.L := ‚ü®0, Cleap.Bridge.defaultSchedule, 2‚
 
 /--
 info: undecided by the fast search:
-alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+alternative 1 of 2 is open, since the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
 alternative 2 of 2 is open, since it isn't a plain list of guards with a sum as its result
 asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
 unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)

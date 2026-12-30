@@ -62,7 +62,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 def runApart : RunReport apart.ctx apart.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
+info: asked the query's table, as `#logic_neg_show` does, since the first search reached its limits (numbers of 1024 bits in a table, where about 1027 were needed), and no second search is made after the limit for the numbers in a table:
 unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
 searches of the table not exact at this input: guardsClash (checker: libXVChecker); not finding a certificate does not mean the input has a result
 reason: undecided: the first 100 ways to raise the private unknowns gave no answer (101 cases left open)

@@ -1,6 +1,6 @@
 import Cleap.Bridge.M144Stops
 import Cleap.Bridge.M170Value
-import Cleap.Bridge.M182Retry
+import Cleap.Bridge.M194Stops
 import Cleap.Bridge.M179Find
 import Cleap.Bridge.M180Seek
 import Cleap.Bridge.M184Explain
@@ -8,7 +8,7 @@ import Cleap.Bridge.M184Explain
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M193A.md, doc/trace/M194A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M193A.md, doc/reports/REPORT-M194A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -20,7 +20,7 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
 * **The request** is read in rows (`problem`). A query may give names to sums, also between its guards, and use them again, for any result (step M163) and for a requested value (step M170). So a number that
   the command displays can be asked back.
 * **The search** is an untrusted program with limits of its own (`commandLimits`). It gets each guard divided by the common divisor of its coefficients (step M174). If it stops because a division wasn't tried, a small second search gets the guards as they are written
-  (step M182). An answer of the first one is never lost (`M182Retry.look_keeps`). **Lean's kernel checks what the message says**, on the query's own term and input.
+  (step M182). An answer of the first one is never lost (`M182Retry.look_keeps`). Where neither has one, the message names the limits that each reached (step M194A). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **A query with a choice between sums** is read as its alternatives, and each has a search of its own (step M178A). One with a result is enough, and "no result" needs evidence against each. One value is asked for in the same way (step M179A).
 * **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171), and have choices: then the nearest number over all alternatives is said, and which one has it (step M180A):
 
@@ -42,7 +42,7 @@ open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegTableGen (operandNames)
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M144Stops (Watch First Stage within over after)
-open Cleap.Bridge.M182Retry (look)
+open Cleap.Bridge.M194Stops (look)
 
 /-- **What the search is asked.** -/
 structure Problem where
@@ -85,23 +85,23 @@ def problem (a : Asked) : MetaM (Except Why (Task Meaning)) := do
 /-- **The fast way**, with the stage of each end. -/
 def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM Reply := do
   let stage {α : Type} (s : Stage) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, s, []⟩) (do watch s; x)
-  let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
+  let ended {α : Type} (s : Stage) (w : Why) : ExceptT First MetaM α := throwThe First ⟨w, s, []⟩
   let (p, claim) ← match ← stage .request (problem a) with
     | .ok (.plain p claim) => pure (p, claim)
     | .ok (.choice t k m ws) => return .choice (← M178Find.search watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
     | .error w => ended .request w
-  let ((found, barriers), spent) ← stage .search do
+  let (found, spent) ← stage .search do
     let r := look p.names.length p.rows lim ()
     return (r, ← over)
   -- What the search used up is noticed only here.
   let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
   let found ← match found with
-    | .stopped why => ended .search (.stopped why) barriers
-    | .no D =>
+    | .error s => ended .search (.searches s)
+    | .ok (.no D) =>
       check (watch .check)
       let some m ← check (read? (Option Nat) p.known.value) | ended .check (.unread "requested value")
       pure (Direct.no p.names p.rows m D)
-    | .yes y =>
+    | .ok (.yes y) =>
       check (watch .check)
       let us := y.reverse
       let some (some r) ← check do read? (Option Nat) (← mkAppM p.number #[toExpr us, p.known.nums, p.body]) | ended .check (.unread "result")
