@@ -5,6 +5,8 @@
     python3 scripts/rep176/cross.py plain LIST OTHER               lower bounds without branching
     python3 scripts/rep176/cross.py branch LIST OTHER              one bound for each protected tail that is left out first
     python3 scripts/rep176/cross.py deep LIST OTHER SECONDS OUT    the cases that are open after `branch`, split further
+    python3 scripts/rep176/cross.py cases LIST OTHER LEAST OUT     few cases that show a bound, for Lean
+    python3 scripts/rep176/cross.py lean LIST OTHER LEAST CASES    write the cases as Lean modules
     python3 scripts/rep176/cross.py cuts LIST OTHER SECONDS OUT    bounds with odd sets of demands
     python3 scripts/rep176/cross.py walk LIST OTHER SECONDS SEED   exact searches in parts of the region, with equal exchanges
     python3 scripts/rep176/cross.py forced LIST OTHER SECONDS SIZE  each protected tail left out in turn, and the shortest repair near it
@@ -53,7 +55,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/rep163"))
-from region import ASKS, DEMANDS, EMPTY, INDEX, SERVERS, TAILS, apart, read  # noqa: E402
+from region import ASKS, DEMANDS, EMPTY, INDEX, SERVERS, TAILS, apart, numbers, read, words  # noqa: E402
 
 CAP = 1 << 30
 OUT = 14
@@ -243,6 +245,121 @@ def deep(r, seconds, out):
         print(f"end: {len(tree)} cases, {len(heap) + len(running)} open, bound {low:.3f}, {time.time() - begin:.0f} s", flush=True)
         Path(out).write_text(json.dumps(tree))
         pool.terminate()
+
+
+def cases(r, least, out):
+    """A tree of cases with few leaves: each has a bound of `least` or more. The tails to split by are those that help most alone."""
+    import json
+    leaves = []
+
+    def tree(omit, stay):
+        need = least - 1 + 0.06  # Weights of 16 bits lose a little.
+        if r.bound(omit=omit, stay=stay)[0] >= need:
+            leaves.append((omit, stay))
+            return {"omit": [TAILS[w] for w in omit], "stay": [TAILS[w] for w in stay]}
+        alone = {w: r.bound(omit=omit + [w], stay=stay)[0] for w in r.guard if w not in omit + stay}
+        order, more = sorted(alone, key=lambda w: (-alone[w], w)), []
+        while r.bound(omit=omit, stay=stay + more)[0] < need:
+            more.append(order[len(more)])
+        for w in list(more):
+            if r.bound(omit=omit, stay=stay + [v for v in more if v != w])[0] >= need:
+                more.remove(w)
+        print("  " * len(omit) + f"without {[TAILS[w] for w in omit]}: split by {[TAILS[w] for w in more]}", flush=True)
+        leaves.append((omit, stay + more))
+        node = {"omit": [TAILS[w] for w in omit], "stay": [TAILS[w] for w in stay + more]}
+        for i in reversed(range(len(more))):
+            node = {"split": TAILS[more[i]], "without": tree(omit + [more[i]], stay + more[:i]), "with": node}
+        return node
+
+    found = tree([], [])
+    print(len(leaves), "cases")
+    Path(out).write_text(json.dumps(found))
+
+
+def lean(r, least, file):
+    import json
+    frozen = [w for w in r.tails if w not in r.free]
+    listed = lambda tails: "[" + ", ".join("[" + ", ".join(str(int(x) - 1) for x in w) + "]" for w in tails) + "]"  # noqa: E731
+    assert frozen[0] == EMPTY
+    frozen = frozen[1:]
+    lines = ["0".join(TAILS[w] for w in frozen[i:i + 14]) for i in range(0, len(frozen), 14)]
+    head = '''import Cleap.Tests.{0}
+
+/-!
+# Cleap.Tests.REP176{1}: {2} (step REP176)
+
+doc/TASK-LEAN-AFTER-1440.md; results in doc/reports/REPORT-REP176.md. From `scripts/rep176/cross.py`; nothing relies on how the {3} found.
+-/
+
+namespace Cleap.Tests.REP176
+
+open Cleap.Trace.Obs Cleap.Trace.Obs.FieldsEnv Cleap.Trace.Obs.FieldsEnv.Weights Reuse REP163
+
+set_option Elab.async false
+set_option maxRecDepth 100000
+
+'''
+    foot = "\nend Cleap.Tests.REP176\n"
+    Path("Cleap/Tests/REP176Frozen.lean").write_text(head.format("REP163Data", "Frozen", "the tails that stay in the region", "tails were")
+        + "/-- The tails of step REP142's list outside of the region. -/\ndef frozen : List (List (Fin 7)) := [] :: [\n  "
+        + ",\n  ".join(lines) + "].flatMap REP63Seven.line\n" + foot)
+    names, frozen = [], [EMPTY] + frozen
+
+    def leaf(node):
+        omit, stay = ([INDEX[w] for w in node[k]] for k in ("omit", "stay"))
+        _, _, _, y, _ = r.bound(omit=omit, stay=stay)
+        found = [0] * len(DEMANDS)
+        for d, v in y.items():
+            found[d] = v * 0xFFFF // CAP
+        carried = [sum(found[d] for d in a) for a in ASKS]
+        assert max(v for w, v in enumerate(carried) if w not in omit) <= 0xFFFF
+        assert all(carried[w] == 0 for w in frozen + stay)
+        have = len(frozen) + len(stay)
+        assert 0xFFFF * (len(r.tails) - len(r.free) + least - 1) < sum(found) + 0xFFFF * have
+        name = f"Case{len(names)}"
+        names.append(name)
+        weights_ = [0 if not w else found[DEMANDS[w[0], w[1:]]] for w in words()]
+        Path(f"Cleap/Tests/REP176{name}.lean").write_text(head.format(f"REP176Case{len(names) - 2}" if len(names) > 1 else "REP176Data", name, "one case of the lower bound", "weights were") + f'''namespace {name}
+
+/-- The weights. -/
+def weights : List Nat := read 16 {numbers(weights_, 4, 30)}
+
+/-- These are there. -/
+def stay : List (List (Fin 7)) := {listed(node["stay"])}
+
+/-- These are not. -/
+def omit_ : List (List (Fin 7)) := {listed(node["omit"])}
+
+theorem done : Nat.beq (walk cap 7 [] (start (trie weights) fields) (plain omit_) (plain (frozen ++ stay))) ({sum(found)} + 1) = true := by decide +kernel
+
+/-- **The bound for this case.** -/
+theorem least {{ws : List (List (Fin 7))}} (h : Full ws) (kept : ∀ w ∈ frozen, w ∈ ws) (there : ∀ w ∈ stay, w ∈ ws)
+    (no : ∀ w ∈ omit_, w ∉ ws) : {len(frozen) + least} ≤ ws.length :=
+  case_least (N := trie weights) (k := {sum(found)}) (n := {len(frozen) + least - 1}) done (by decide +kernel) (by decide +kernel) h kept there no
+
+end {name}
+''' + foot)
+        return name
+
+    def proof(node, known, depth):
+        pad = "  " * depth
+        if "split" not in node:
+            name = leaf(node)
+            both = [" ".join(["all_nil"] if not tails else []) or "(" + "all_cons " + " (all_cons ".join(known[w] for w in tails)
+                    + " all_nil" + ")" * len(tails) for tails in (node["stay"], node["omit"])]
+            return f"{pad}exact {name}.least h kept {both[0]} {both[1]}\n"
+        w = node["split"]
+        h = "h" + w
+        term = "[" + ", ".join(str(int(x) - 1) for x in w) + "]"
+        return (f"{pad}by_cases {h} : ({term} : List (Fin 7)) ∈ ws\n{pad}· " + proof(node["with"], known | {w: h}, depth + 1).lstrip()
+                + f"{pad}· " + proof(node["without"], known | {w: h}, depth + 1).lstrip())
+
+    text = proof(json.loads(Path(file).read_text()), {}, 1)
+    Path("Cleap/Tests/REP176Region.lean").write_text(head.format("REP176" + names[-1], "Region", "the lower bound for the region", "cases were")
+        + f"""/-- **A full list with the tails `frozen` has {len(frozen) + least} tails or more.** In each case these weights show it. -/
+theorem cross {{ws : List (List (Fin 7))}} (h : Full ws) (kept : ∀ w ∈ frozen, w ∈ ws) : {len(frozen) + least} ≤ ws.length := by
+""" + text + foot)
+    print(len(names), "cases")
 
 
 def cycles(r, x):
@@ -443,6 +560,10 @@ if __name__ == "__main__":
         branch(here)
     elif command == "deep":
         deep(here, float(more[0]), more[1])
+    elif command == "cases":
+        cases(here, int(more[0]), more[1])
+    elif command == "lean":
+        lean(here, int(more[0]), more[1])
     elif command == "cuts":
         cuts(here, float(more[0]), more[1])
     elif command == "walk":
