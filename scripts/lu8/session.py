@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Steps LU8 and LU9: both guides, both desk sessions and the exercises on repairs and on a choice, block by block as a reader has them.
+"""Steps LU8 to LU10: both guides, both desk sessions and the exercises on repairs, on a choice and on fixing a request, block by block as a reader has them.
 
     session.py script > FILE   # one Bash script with all blocks, to run at the root of a checkout, also on a machine without Python
     session.py judge FILE      # what that script printed, against the replies in the documents
     session.py run             # both, here
-    session.py plans           # the questions of the two exercises without Lean, by trying all plans
+    session.py plans           # the questions of the three exercises without Lean, by trying all plans
 
 The blocks are taken from the documents. `doc/TUTORIAL.md` also says in words where a block of Lean goes and what a reader changes: `tutorial` does that with `sed`.
 The clone and the shell for NixOS are left out: the script starts in a checkout, and its first step is the first build."""
@@ -111,7 +111,8 @@ def steps() -> list[Step]:
     build = Step("first build of the desk sessions", "lake build Cleap.Bridge.NegFind Cleap.Bridge.GraphGenPair Cleap.Bridge.NegTableGen\n")
     again = build._replace(name="the same build again")
     choice = [*printed("scripts/lu9/CHOICE.md", "<!-- section -->"), *printed("scripts/lu9/ANSWERS.md", "# Answers")]
-    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice]
+    fix = [*printed("scripts/lu10/FIX.md", "<!-- section -->"), *printed("scripts/lu10/ANSWERS.md", "# Answers")]
+    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix]
 
 
 def script() -> str:
@@ -178,6 +179,11 @@ def covers(hours: int, grant: int) -> set[Cover]:
     return {c for c in own | days if 95 * c.ada + 130 * c.ben + 250 * c.agency == grant and 4 * c.ada + 6 * c.ben + 8 * c.agency >= hours}
 
 
+def longest(grant: int) -> int:
+    """The largest number of hours that the grant can cover, or -1 where nothing costs exactly that."""
+    return max((4 * c.ada + 6 * c.ben + 8 * c.agency for c in covers(0, grant)), default=-1)
+
+
 OFFERS = (3, 5, 8, 12, 15, 20, 24, 30)
 
 
@@ -194,6 +200,14 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "4110 euros aren't whole agency days", not any(c.agency for c in covers(0, 4110))
     yield "five shifts cost at most 650 euros, five agency days more than 1000", 5 * max(95, 130) == 650 and 5 * 250 > 1000
     yield "an offer for 25 hours, none for 31 without the ninth, none for 41 with it", max(OFFERS) == 30 and 31 <= max(*OFFERS, 40) < 41
+    yield "Ada alone, 20 hours in at most 6 shifts: 5 or 6", [n for n in range(30) if 20 <= 4 * n and n <= 6] == [5, 6]
+    yield "Ada alone, 20 hours: 5 shifts at least", min(m for m in range(30) if any(20 <= 4 * n for n in range(m + 1))) == 5
+    yield "20 hours: 485 and 510 euros are the nearest to 500, and 515 doesn't work", [g for g in range(485, 516) if covers(20, g)] == [485, 510]
+    yield "2870 euros cover 124 hours at most, 3435 euros 152", (longest(2870), longest(3435)) == (124, 152)
+    yield "40 hours: 995 and 1005 euros are the nearest to 1000", [g for g in range(995, 1006) if covers(40, g)] == [995, 1005]
+    yield "1000 euros cover 32 hours at most", longest(1000) == 32
+    five = [g for g in range(3000) if any(sum(c) == 5 for c in covers(20, g))]
+    yield "5 shifts or days: 650 and 1250 euros are the nearest to 1000", (max(g for g in five if g < 1000), min(g for g in five if g >= 1000)) == (650, 1250)
 
 
 if __name__ == "__main__":
