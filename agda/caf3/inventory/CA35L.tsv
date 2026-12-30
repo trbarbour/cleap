@@ -1,0 +1,12 @@
+# Step CA35L. ../gate.py explains the kinds.
+driver	ca35l/Main.agda	--cubical-compatible	CA35L.Program as a program; what ca35l/run.py compares, counts and times
+library	ca35l/ca35l.agda-lib	name: cleap-agda-ca35l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35L/Carry.agda	--safe --cubical-compatible
+core-root	clients/CA35L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35L/Noted.agda	--safe --cubical-compatible
+core-root	clients/CA35L/Told.agda	--safe --cubical-compatible
+core-root	clients/CA35L/Versions.agda	--safe --cubical-compatible
+support-root	clients/CA35L/Program.agda	--safe --cubical-compatible	Text in and out, and the wrong form; safe and compatible, as the library asks
+refused	test/refused/CA35L/EndedWish.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35L/OldForm.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35L/OtherQuestion.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
