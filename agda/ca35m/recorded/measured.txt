@@ -1,0 +1,8 @@
+T is 56811, and the pages make 2138, 2138, 2138, 2138, 2138; the start of a process takes 4 ms (3 to 5)
+the credit is 122174, and by the caps 153622
+stores | pages | median ms (least to most) | allocated MB | most live MB | symbols sent
+lists | one answer within 10,000, five times | 325 (315 to 550) | 672.1 | 0.49 | 105
+lists | whole pages of the same lengths | 340 (313 to 521) | 672.3 | 0.49 | 105
+compressed | one answer within 10,000, five times | 181 (175 to 315) | 713.8 | 0.70 | 105
+compressed | whole pages of the same lengths | 179 (175 to 186) | 713.9 | 0.70 | 105
+lists | the trace alone | 324 (319 to 342) | 761.6 | 0.77 | 10691
