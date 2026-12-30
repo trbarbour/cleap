@@ -1,0 +1,40 @@
+## The searches
+
+911 that the first search doesn't answer: {'answered by the second search': 339, 'both stopped': 219, 'no second search: table': 111, 'no second search: steps': 242}
+against the counters: 0; ended with the last allowed step, but for another reason: [('new plain|purse:73', 'second')]
+
+18 messages, but for the length of a number:
+   210 the first search reached its limits (2000 steps; 1000 divisions; 60 facts), and no second search is made after the limit for steps
+   110 the first search reached its limits (numbers of 1024 bits in a table, where about N were needed), and no second search is made after the limit for the numbers in a table
+    65 the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
+    45 the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (500 steps; 300 divisions; 40 facts)
+    39 the first search reached its limits (1000 divisions; sums of 128 bits, where about N were needed), and the second one reached its limits (300 divisions; 40 facts)
+    29 the first search reached its limits (2000 steps; 60 facts), and no second search is made after the limit for steps
+    22 the first search reached its limits (1000 divisions; 60 facts; sums of 128 bits, where about N were needed), and the second one reached its limits (300 divisions; 40 facts)
+    18 the first search reached its limits (1000 divisions; 60 facts; sums of 128 bits, where about N were needed), and the second one reached its limits (500 steps; 300 divisions; 40 facts)
+    15 the first search reached its limits (1000 divisions; sums of 128 bits, where about N were needed), and the second one reached its limits (500 steps; 300 divisions; 40 facts)
+     5 the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (500 steps; 40 facts)
+     4 the first search reached its limits (1000 divisions; 60 facts; 8 rounds), and the second one reached its limits (500 steps; 300 divisions; 40 facts)
+     3 the first search reached its limits (2000 steps; 60 facts; sums of 128 bits, where about N were needed), and no second search is made after the limit for steps
+     2 the first search reached its limits (1000 divisions; sums of 128 bits, where about N were needed), and the second one reached its limits (500 steps; 300 divisions)
+     1 the first search reached its limits (1000 divisions), and the second one reached its limits (300 divisions)
+     1 the first search reached its limits (1000 divisions; sums of 128 bits, where about N were needed), and the second one reached its limits (300 divisions; 40 facts; numbers of 1024 bits in a table, where about N were needed)
+     1 the first search reached its limits (1000 divisions; sums of 128 bits, where about N were needed), and the second one reached its limits (300 divisions)
+     1 the first search reached its limits (numbers of 1024 bits in a table, where about N were needed; sums of 128 bits, where about N were needed), and no second search is made after the limit for the numbers in a table
+     1 the first search reached its limits (1000 divisions; sums of 128 bits, where about N were needed), and the second one reached its limits (300 divisions; 40 facts; 8 rounds)
+wrong messages made from right ones: 3353, noticed 3353
+
+## Queries with alternatives, at 200,000, 50,000 and 10,000
+
+267 requests: {'the same, no search named': 237, 'other words for a stopped search, and nothing else': 30}; ended elsewhere at a small limit: none; anything else: none
+single runs beside others, s: today 381, both 382; million heartbeats: today 3537, both 3536
+
+## Step M182's queries
+
+615 requests: {'the same, no search named': 338, 'other words for a stopped search, and nothing else': 277}; ended elsewhere at a small limit: none; anything else: none
+single runs beside others, s: today 1033, both 1057; million heartbeats: today 10078, both 10078
+
+## Steps M170's and M174's requests
+
+877 requests: {'the same, no search named': 877}; ended elsewhere at a small limit: none; anything else: none
+single runs beside others, s: today 88, both 88; million heartbeats: today 566, both 566

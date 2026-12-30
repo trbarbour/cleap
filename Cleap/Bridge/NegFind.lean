@@ -3,6 +3,7 @@ import Cleap.Bridge.M170Value
 import Cleap.Bridge.M182Retry
 import Cleap.Bridge.M179Find
 import Cleap.Bridge.M180Seek
+import Cleap.Bridge.M184Explain
 
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)

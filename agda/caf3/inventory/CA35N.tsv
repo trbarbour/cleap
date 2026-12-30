@@ -1,0 +1,10 @@
+# Step CA35N. ../gate.py explains the kinds.
+driver	ca35n/Main.agda	--cubical-compatible	CA35N.Program as a program; what ca35n/run.py compares, counts and times
+library	ca35n/ca35n.agda-lib	name: cleap-agda-ca35n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35N/Indexed.agda	--safe --cubical-compatible
+core-root	clients/CA35N/Right.agda	--safe --cubical-compatible
+support-root	clients/CA35N/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA35N/LastTimeIsNoFirstTime.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35N/MissTakesNoNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35N/NamesCanBeCut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

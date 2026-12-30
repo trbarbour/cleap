@@ -1,0 +1,393 @@
+round,request,way,elapsed ms,allocated MB
+1,these planes beside a triangle and a block that crosses it,"this test, nothing solved",24.047,10.085
+1,these planes beside a triangle and a block that crosses it,"CA34H, all solved",49.127,84.966
+1,these planes beside a triangle and a block that crosses it,"this test, all solved",277.538,644.818
+1,these planes beside a triangle and a block that crosses it,CA33F's client,1457.606,1318.425
+1,13 triangles and a block that crosses them,"CA34H, nothing solved",8.489,8.036
+1,13 triangles and a block that crosses them,"this test, nothing solved",8.034,8.181
+1,13 triangles and a block that crosses them,"CA34H, all solved",12.031,16.822
+1,13 triangles and a block that crosses them,"this test, all solved",17.186,28.780
+1,13 triangles and a block that crosses them,CA33F's client,21.905,34.530
+1,13 triangles and a block that shows everything,"CA34H, nothing solved",6.746,8.032
+1,13 triangles and a block that shows everything,"this test, nothing solved",8.289,8.177
+1,13 triangles and a block that shows everything,"CA34H, all solved",12.409,16.690
+1,13 triangles and a block that shows everything,"this test, all solved",12.229,28.460
+1,13 triangles and a block that shows everything,CA33F's client,9.705,14.413
+1,1 triangle and a block that crosses them,"CA34H, nothing solved",1.528,0.312
+1,1 triangle and a block that crosses them,"this test, nothing solved",1.037,0.317
+1,1 triangle and a block that crosses them,"CA34H, all solved",1.560,0.955
+1,1 triangle and a block that crosses them,"this test, all solved",2.364,1.870
+1,1 triangle and a block that crosses them,CA33F's client,1.720,1.451
+1,"12 blocks, each two share something and no three","CA34H, nothing solved",2.510,2.405
+1,"12 blocks, each two share something and no three","this test, nothing solved",3.444,2.293
+1,"12 blocks, each two share something and no three","CA34H, all solved",12.772,23.897
+1,"12 blocks, each two share something and no three","this test, all solved",48.121,146.118
+1,"12 blocks, each two share something and no three",CA33F's client,53.287,152.866
+1,"24 blocks, each two share something and no three","CA34H, nothing solved",12.718,17.751
+1,"24 blocks, each two share something and no three","this test, nothing solved",22.052,13.706
+1,"24 blocks, each two share something and no three","CA34H, all solved",87.650,323.827
+1,"24 blocks, each two share something and no three","this test, all solved",730.333,3793.024
+1,"24 blocks, each two share something and no three",CA33F's client,1030.322,3931.453
+1,a wheel of 39 blocks and a hub,"CA34H, nothing solved",12.775,16.351
+1,a wheel of 39 blocks and a hub,"this test, nothing solved",10.242,16.354
+1,a wheel of 39 blocks and a hub,"CA34H, all solved",29.616,114.698
+1,a wheel of 39 blocks and a hub,"this test, all solved",31.394,114.728
+1,a wheel of 39 blocks and a hub,CA33F's client,41.577,122.526
+1,40 blocks with two images,"CA34H, nothing solved",8.561,13.329
+1,40 blocks with two images,"this test, nothing solved",17.994,10.291
+1,40 blocks with two images,"CA34H, all solved",45.991,90.759
+1,40 blocks with two images,"this test, all solved",410.382,1066.031
+1,40 blocks with two images,CA33F's client,19.085,21.860
+1,odd sums,"CA34H, nothing solved",1.198,0.154
+1,odd sums,"this test, nothing solved",0.957,0.158
+1,odd sums,"CA34H, all solved",1.191,0.229
+1,odd sums,"this test, all solved",1.366,0.312
+1,odd sums,CA33F's client,1.571,0.433
+1,four in a row,"CA34H, nothing solved",0.932,0.154
+1,four in a row,"this test, nothing solved",1.063,0.159
+1,four in a row,"CA34H, all solved",1.158,0.229
+1,four in a row,"this test, all solved",1.193,0.312
+1,four in a row,CA33F's client,1.385,0.434
+1,start and stop,-,0.945,0.073
+1,14 + 13 + 13 planes,"CA34H, nothing solved",29.640,8.185
+1,14 + 13 + 13 planes,"this test, nothing solved",34.813,8.160
+1,14 + 13 + 13 planes,"CA34H, all solved",206.895,519.052
+1,14 + 13 + 13 planes,"this test, all solved",176.049,520.654
+1,14 + 13 + 13 planes,CA33F's client,1210.483,856.861
+1,these planes beside a triangle and a block that crosses it,"CA34H, nothing solved",23.201,8.674
+2,13 triangles and a block that crosses them,"this test, all solved",17.284,28.780
+2,13 triangles and a block that crosses them,CA33F's client,32.333,34.530
+2,13 triangles and a block that shows everything,"CA34H, nothing solved",6.053,8.032
+2,13 triangles and a block that shows everything,"this test, nothing solved",9.274,8.177
+2,13 triangles and a block that shows everything,"CA34H, all solved",14.814,16.690
+2,13 triangles and a block that shows everything,"this test, all solved",12.857,28.460
+2,13 triangles and a block that shows everything,CA33F's client,12.149,14.413
+2,1 triangle and a block that crosses them,"CA34H, nothing solved",1.063,0.312
+2,1 triangle and a block that crosses them,"this test, nothing solved",1.189,0.317
+2,1 triangle and a block that crosses them,"CA34H, all solved",1.585,0.955
+2,1 triangle and a block that crosses them,"this test, all solved",2.766,1.870
+2,1 triangle and a block that crosses them,CA33F's client,1.528,1.451
+2,"12 blocks, each two share something and no three","CA34H, nothing solved",3.250,2.405
+2,"12 blocks, each two share something and no three","this test, nothing solved",3.660,2.293
+2,"12 blocks, each two share something and no three","CA34H, all solved",8.369,23.897
+2,"12 blocks, each two share something and no three","this test, all solved",48.969,146.118
+2,"12 blocks, each two share something and no three",CA33F's client,41.824,152.866
+2,"24 blocks, each two share something and no three","CA34H, nothing solved",13.251,17.751
+2,"24 blocks, each two share something and no three","this test, nothing solved",22.788,13.706
+2,"24 blocks, each two share something and no three","CA34H, all solved",87.210,323.827
+2,"24 blocks, each two share something and no three","this test, all solved",1035.498,3793.024
+2,"24 blocks, each two share something and no three",CA33F's client,1076.584,3931.453
+2,a wheel of 39 blocks and a hub,"CA34H, nothing solved",9.217,16.351
+2,a wheel of 39 blocks and a hub,"this test, nothing solved",8.702,16.354
+2,a wheel of 39 blocks and a hub,"CA34H, all solved",69.773,114.698
+2,a wheel of 39 blocks and a hub,"this test, all solved",35.641,114.728
+2,a wheel of 39 blocks and a hub,CA33F's client,38.968,122.526
+2,40 blocks with two images,"CA34H, nothing solved",10.665,13.329
+2,40 blocks with two images,"this test, nothing solved",25.362,10.291
+2,40 blocks with two images,"CA34H, all solved",53.956,90.759
+2,40 blocks with two images,"this test, all solved",379.451,1066.031
+2,40 blocks with two images,CA33F's client,17.676,21.860
+2,odd sums,"CA34H, nothing solved",0.974,0.154
+2,odd sums,"this test, nothing solved",1.160,0.158
+2,odd sums,"CA34H, all solved",0.863,0.229
+2,odd sums,"this test, all solved",1.149,0.312
+2,odd sums,CA33F's client,1.382,0.433
+2,four in a row,"CA34H, nothing solved",1.094,0.154
+2,four in a row,"this test, nothing solved",1.098,0.159
+2,four in a row,"CA34H, all solved",1.519,0.229
+2,four in a row,"this test, all solved",2.129,0.312
+2,four in a row,CA33F's client,1.549,0.434
+2,start and stop,-,1.008,0.073
+2,14 + 13 + 13 planes,"CA34H, nothing solved",30.873,8.185
+2,14 + 13 + 13 planes,"this test, nothing solved",28.243,8.160
+2,14 + 13 + 13 planes,"CA34H, all solved",214.802,519.052
+2,14 + 13 + 13 planes,"this test, all solved",163.116,520.654
+2,14 + 13 + 13 planes,CA33F's client,958.868,856.861
+2,these planes beside a triangle and a block that crosses it,"CA34H, nothing solved",16.838,8.674
+2,these planes beside a triangle and a block that crosses it,"this test, nothing solved",40.608,10.085
+2,these planes beside a triangle and a block that crosses it,"CA34H, all solved",53.359,84.966
+2,these planes beside a triangle and a block that crosses it,"this test, all solved",215.786,644.818
+2,these planes beside a triangle and a block that crosses it,CA33F's client,1143.178,1318.425
+2,13 triangles and a block that crosses them,"CA34H, nothing solved",6.367,8.036
+2,13 triangles and a block that crosses them,"this test, nothing solved",7.885,8.181
+2,13 triangles and a block that crosses them,"CA34H, all solved",10.077,16.822
+3,1 triangle and a block that crosses them,"CA34H, nothing solved",1.235,0.312
+3,1 triangle and a block that crosses them,"this test, nothing solved",1.252,0.317
+3,1 triangle and a block that crosses them,"CA34H, all solved",1.661,0.955
+3,1 triangle and a block that crosses them,"this test, all solved",2.195,1.870
+3,1 triangle and a block that crosses them,CA33F's client,1.807,1.451
+3,"12 blocks, each two share something and no three","CA34H, nothing solved",2.298,2.405
+3,"12 blocks, each two share something and no three","this test, nothing solved",3.454,2.293
+3,"12 blocks, each two share something and no three","CA34H, all solved",11.616,23.897
+3,"12 blocks, each two share something and no three","this test, all solved",33.135,146.118
+3,"12 blocks, each two share something and no three",CA33F's client,37.758,152.866
+3,"24 blocks, each two share something and no three","CA34H, nothing solved",12.323,17.751
+3,"24 blocks, each two share something and no three","this test, nothing solved",20.571,13.706
+3,"24 blocks, each two share something and no three","CA34H, all solved",117.699,323.827
+3,"24 blocks, each two share something and no three","this test, all solved",1018.997,3793.024
+3,"24 blocks, each two share something and no three",CA33F's client,1032.456,3931.453
+3,a wheel of 39 blocks and a hub,"CA34H, nothing solved",13.093,16.351
+3,a wheel of 39 blocks and a hub,"this test, nothing solved",13.505,16.354
+3,a wheel of 39 blocks and a hub,"CA34H, all solved",34.429,114.698
+3,a wheel of 39 blocks and a hub,"this test, all solved",42.466,114.728
+3,a wheel of 39 blocks and a hub,CA33F's client,40.450,122.526
+3,40 blocks with two images,"CA34H, nothing solved",15.467,13.329
+3,40 blocks with two images,"this test, nothing solved",19.316,10.291
+3,40 blocks with two images,"CA34H, all solved",59.321,90.759
+3,40 blocks with two images,"this test, all solved",403.293,1066.031
+3,40 blocks with two images,CA33F's client,15.856,21.860
+3,odd sums,"CA34H, nothing solved",1.147,0.154
+3,odd sums,"this test, nothing solved",1.928,0.158
+3,odd sums,"CA34H, all solved",1.386,0.229
+3,odd sums,"this test, all solved",1.394,0.312
+3,odd sums,CA33F's client,1.193,0.433
+3,four in a row,"CA34H, nothing solved",1.017,0.154
+3,four in a row,"this test, nothing solved",1.927,0.159
+3,four in a row,"CA34H, all solved",1.171,0.229
+3,four in a row,"this test, all solved",0.992,0.312
+3,four in a row,CA33F's client,1.376,0.434
+3,start and stop,-,0.965,0.073
+3,14 + 13 + 13 planes,"CA34H, nothing solved",21.381,8.185
+3,14 + 13 + 13 planes,"this test, nothing solved",36.393,8.160
+3,14 + 13 + 13 planes,"CA34H, all solved",150.325,519.052
+3,14 + 13 + 13 planes,"this test, all solved",165.551,520.654
+3,14 + 13 + 13 planes,CA33F's client,1151.662,856.861
+3,these planes beside a triangle and a block that crosses it,"CA34H, nothing solved",15.012,8.674
+3,these planes beside a triangle and a block that crosses it,"this test, nothing solved",23.751,10.085
+3,these planes beside a triangle and a block that crosses it,"CA34H, all solved",69.062,84.966
+3,these planes beside a triangle and a block that crosses it,"this test, all solved",193.074,644.818
+3,these planes beside a triangle and a block that crosses it,CA33F's client,983.310,1318.425
+3,13 triangles and a block that crosses them,"CA34H, nothing solved",7.757,8.036
+3,13 triangles and a block that crosses them,"this test, nothing solved",6.979,8.181
+3,13 triangles and a block that crosses them,"CA34H, all solved",10.322,16.822
+3,13 triangles and a block that crosses them,"this test, all solved",16.041,28.780
+3,13 triangles and a block that crosses them,CA33F's client,32.978,34.530
+3,13 triangles and a block that shows everything,"CA34H, nothing solved",6.672,8.032
+3,13 triangles and a block that shows everything,"this test, nothing solved",5.495,8.177
+3,13 triangles and a block that shows everything,"CA34H, all solved",9.013,16.690
+3,13 triangles and a block that shows everything,"this test, all solved",13.346,28.460
+3,13 triangles and a block that shows everything,CA33F's client,14.192,14.413
+4,"12 blocks, each two share something and no three","CA34H, all solved",8.405,23.897
+4,"12 blocks, each two share something and no three","this test, all solved",34.834,146.118
+4,"12 blocks, each two share something and no three",CA33F's client,37.978,152.866
+4,"24 blocks, each two share something and no three","CA34H, nothing solved",10.303,17.751
+4,"24 blocks, each two share something and no three","this test, nothing solved",16.327,13.706
+4,"24 blocks, each two share something and no three","CA34H, all solved",125.815,323.827
+4,"24 blocks, each two share something and no three","this test, all solved",1171.702,3793.024
+4,"24 blocks, each two share something and no three",CA33F's client,1111.149,3931.453
+4,a wheel of 39 blocks and a hub,"CA34H, nothing solved",8.722,16.351
+4,a wheel of 39 blocks and a hub,"this test, nothing solved",11.399,16.354
+4,a wheel of 39 blocks and a hub,"CA34H, all solved",37.075,114.698
+4,a wheel of 39 blocks and a hub,"this test, all solved",40.869,114.728
+4,a wheel of 39 blocks and a hub,CA33F's client,46.169,122.526
+4,40 blocks with two images,"CA34H, nothing solved",11.347,13.329
+4,40 blocks with two images,"this test, nothing solved",16.091,10.291
+4,40 blocks with two images,"CA34H, all solved",40.896,90.759
+4,40 blocks with two images,"this test, all solved",576.950,1066.031
+4,40 blocks with two images,CA33F's client,13.638,21.860
+4,odd sums,"CA34H, nothing solved",1.194,0.154
+4,odd sums,"this test, nothing solved",1.370,0.158
+4,odd sums,"CA34H, all solved",1.205,0.229
+4,odd sums,"this test, all solved",1.226,0.312
+4,odd sums,CA33F's client,1.530,0.433
+4,four in a row,"CA34H, nothing solved",1.118,0.154
+4,four in a row,"this test, nothing solved",0.831,0.159
+4,four in a row,"CA34H, all solved",1.117,0.229
+4,four in a row,"this test, all solved",1.103,0.312
+4,four in a row,CA33F's client,1.512,0.434
+4,start and stop,-,0.932,0.073
+4,14 + 13 + 13 planes,"CA34H, nothing solved",21.850,8.185
+4,14 + 13 + 13 planes,"this test, nothing solved",42.422,8.160
+4,14 + 13 + 13 planes,"CA34H, all solved",223.303,519.052
+4,14 + 13 + 13 planes,"this test, all solved",247.268,520.654
+4,14 + 13 + 13 planes,CA33F's client,814.340,856.861
+4,these planes beside a triangle and a block that crosses it,"CA34H, nothing solved",20.141,8.674
+4,these planes beside a triangle and a block that crosses it,"this test, nothing solved",30.099,10.085
+4,these planes beside a triangle and a block that crosses it,"CA34H, all solved",73.573,84.966
+4,these planes beside a triangle and a block that crosses it,"this test, all solved",224.501,644.818
+4,these planes beside a triangle and a block that crosses it,CA33F's client,1003.229,1318.425
+4,13 triangles and a block that crosses them,"CA34H, nothing solved",6.726,8.036
+4,13 triangles and a block that crosses them,"this test, nothing solved",6.872,8.181
+4,13 triangles and a block that crosses them,"CA34H, all solved",13.677,16.822
+4,13 triangles and a block that crosses them,"this test, all solved",16.203,28.780
+4,13 triangles and a block that crosses them,CA33F's client,34.909,34.530
+4,13 triangles and a block that shows everything,"CA34H, nothing solved",5.121,8.032
+4,13 triangles and a block that shows everything,"this test, nothing solved",8.001,8.177
+4,13 triangles and a block that shows everything,"CA34H, all solved",14.008,16.690
+4,13 triangles and a block that shows everything,"this test, all solved",15.269,28.460
+4,13 triangles and a block that shows everything,CA33F's client,12.923,14.413
+4,1 triangle and a block that crosses them,"CA34H, nothing solved",1.471,0.312
+4,1 triangle and a block that crosses them,"this test, nothing solved",1.257,0.317
+4,1 triangle and a block that crosses them,"CA34H, all solved",1.676,0.955
+4,1 triangle and a block that crosses them,"this test, all solved",2.122,1.870
+4,1 triangle and a block that crosses them,CA33F's client,1.564,1.451
+4,"12 blocks, each two share something and no three","CA34H, nothing solved",1.792,2.405
+4,"12 blocks, each two share something and no three","this test, nothing solved",2.505,2.293
+5,"24 blocks, each two share something and no three",CA33F's client,940.111,3931.453
+5,a wheel of 39 blocks and a hub,"CA34H, nothing solved",9.388,16.351
+5,a wheel of 39 blocks and a hub,"this test, nothing solved",8.076,16.354
+5,a wheel of 39 blocks and a hub,"CA34H, all solved",26.860,114.698
+5,a wheel of 39 blocks and a hub,"this test, all solved",26.829,114.728
+5,a wheel of 39 blocks and a hub,CA33F's client,46.607,122.526
+5,40 blocks with two images,"CA34H, nothing solved",8.287,13.329
+5,40 blocks with two images,"this test, nothing solved",15.921,10.291
+5,40 blocks with two images,"CA34H, all solved",49.874,90.759
+5,40 blocks with two images,"this test, all solved",538.025,1066.031
+5,40 blocks with two images,CA33F's client,18.485,21.860
+5,odd sums,"CA34H, nothing solved",1.431,0.154
+5,odd sums,"this test, nothing solved",1.166,0.158
+5,odd sums,"CA34H, all solved",0.884,0.229
+5,odd sums,"this test, all solved",1.200,0.312
+5,odd sums,CA33F's client,1.451,0.433
+5,four in a row,"CA34H, nothing solved",1.151,0.154
+5,four in a row,"this test, nothing solved",0.920,0.159
+5,four in a row,"CA34H, all solved",0.985,0.229
+5,four in a row,"this test, all solved",1.218,0.312
+5,four in a row,CA33F's client,1.435,0.434
+5,start and stop,-,0.896,0.073
+5,14 + 13 + 13 planes,"CA34H, nothing solved",22.042,8.185
+5,14 + 13 + 13 planes,"this test, nothing solved",22.245,8.160
+5,14 + 13 + 13 planes,"CA34H, all solved",198.553,519.052
+5,14 + 13 + 13 planes,"this test, all solved",168.797,520.654
+5,14 + 13 + 13 planes,CA33F's client,833.327,856.861
+5,these planes beside a triangle and a block that crosses it,"CA34H, nothing solved",24.576,8.674
+5,these planes beside a triangle and a block that crosses it,"this test, nothing solved",36.857,10.085
+5,these planes beside a triangle and a block that crosses it,"CA34H, all solved",54.738,84.966
+5,these planes beside a triangle and a block that crosses it,"this test, all solved",199.070,644.818
+5,these planes beside a triangle and a block that crosses it,CA33F's client,1983.766,1318.425
+5,13 triangles and a block that crosses them,"CA34H, nothing solved",5.878,8.036
+5,13 triangles and a block that crosses them,"this test, nothing solved",6.668,8.181
+5,13 triangles and a block that crosses them,"CA34H, all solved",9.159,16.822
+5,13 triangles and a block that crosses them,"this test, all solved",17.503,28.780
+5,13 triangles and a block that crosses them,CA33F's client,31.391,34.530
+5,13 triangles and a block that shows everything,"CA34H, nothing solved",5.412,8.032
+5,13 triangles and a block that shows everything,"this test, nothing solved",8.547,8.177
+5,13 triangles and a block that shows everything,"CA34H, all solved",13.480,16.690
+5,13 triangles and a block that shows everything,"this test, all solved",14.558,28.460
+5,13 triangles and a block that shows everything,CA33F's client,14.324,14.413
+5,1 triangle and a block that crosses them,"CA34H, nothing solved",0.919,0.312
+5,1 triangle and a block that crosses them,"this test, nothing solved",0.900,0.317
+5,1 triangle and a block that crosses them,"CA34H, all solved",1.591,0.955
+5,1 triangle and a block that crosses them,"this test, all solved",1.698,1.870
+5,1 triangle and a block that crosses them,CA33F's client,1.620,1.451
+5,"12 blocks, each two share something and no three","CA34H, nothing solved",2.648,2.405
+5,"12 blocks, each two share something and no three","this test, nothing solved",3.463,2.293
+5,"12 blocks, each two share something and no three","CA34H, all solved",14.319,23.897
+5,"12 blocks, each two share something and no three","this test, all solved",42.619,146.118
+5,"12 blocks, each two share something and no three",CA33F's client,43.675,152.866
+5,"24 blocks, each two share something and no three","CA34H, nothing solved",9.788,17.751
+5,"24 blocks, each two share something and no three","this test, nothing solved",26.115,13.706
+5,"24 blocks, each two share something and no three","CA34H, all solved",85.160,323.827
+5,"24 blocks, each two share something and no three","this test, all solved",789.385,3793.024
+6,40 blocks with two images,"this test, nothing solved",31.890,10.291
+6,40 blocks with two images,"CA34H, all solved",44.620,90.759
+6,40 blocks with two images,"this test, all solved",427.203,1066.031
+6,40 blocks with two images,CA33F's client,16.813,21.860
+6,odd sums,"CA34H, nothing solved",1.096,0.154
+6,odd sums,"this test, nothing solved",1.312,0.158
+6,odd sums,"CA34H, all solved",1.026,0.229
+6,odd sums,"this test, all solved",1.515,0.312
+6,odd sums,CA33F's client,1.951,0.433
+6,four in a row,"CA34H, nothing solved",1.079,0.154
+6,four in a row,"this test, nothing solved",1.197,0.159
+6,four in a row,"CA34H, all solved",1.193,0.229
+6,four in a row,"this test, all solved",1.153,0.312
+6,four in a row,CA33F's client,1.041,0.434
+6,start and stop,-,0.904,0.073
+6,14 + 13 + 13 planes,"CA34H, nothing solved",28.328,8.185
+6,14 + 13 + 13 planes,"this test, nothing solved",27.840,8.160
+6,14 + 13 + 13 planes,"CA34H, all solved",190.788,519.052
+6,14 + 13 + 13 planes,"this test, all solved",162.274,520.654
+6,14 + 13 + 13 planes,CA33F's client,1002.995,856.861
+6,these planes beside a triangle and a block that crosses it,"CA34H, nothing solved",21.129,8.674
+6,these planes beside a triangle and a block that crosses it,"this test, nothing solved",29.974,10.085
+6,these planes beside a triangle and a block that crosses it,"CA34H, all solved",56.878,84.966
+6,these planes beside a triangle and a block that crosses it,"this test, all solved",233.985,644.818
+6,these planes beside a triangle and a block that crosses it,CA33F's client,1078.902,1318.425
+6,13 triangles and a block that crosses them,"CA34H, nothing solved",7.601,8.036
+6,13 triangles and a block that crosses them,"this test, nothing solved",8.154,8.181
+6,13 triangles and a block that crosses them,"CA34H, all solved",12.382,16.822
+6,13 triangles and a block that crosses them,"this test, all solved",17.568,28.780
+6,13 triangles and a block that crosses them,CA33F's client,30.228,34.530
+6,13 triangles and a block that shows everything,"CA34H, nothing solved",5.539,8.032
+6,13 triangles and a block that shows everything,"this test, nothing solved",8.346,8.177
+6,13 triangles and a block that shows everything,"CA34H, all solved",12.542,16.690
+6,13 triangles and a block that shows everything,"this test, all solved",15.318,28.460
+6,13 triangles and a block that shows everything,CA33F's client,13.023,14.413
+6,1 triangle and a block that crosses them,"CA34H, nothing solved",1.242,0.312
+6,1 triangle and a block that crosses them,"this test, nothing solved",1.218,0.317
+6,1 triangle and a block that crosses them,"CA34H, all solved",1.608,0.955
+6,1 triangle and a block that crosses them,"this test, all solved",2.191,1.870
+6,1 triangle and a block that crosses them,CA33F's client,1.962,1.451
+6,"12 blocks, each two share something and no three","CA34H, nothing solved",2.691,2.405
+6,"12 blocks, each two share something and no three","this test, nothing solved",2.957,2.293
+6,"12 blocks, each two share something and no three","CA34H, all solved",8.435,23.897
+6,"12 blocks, each two share something and no three","this test, all solved",37.197,146.118
+6,"12 blocks, each two share something and no three",CA33F's client,51.345,152.866
+6,"24 blocks, each two share something and no three","CA34H, nothing solved",13.103,17.751
+6,"24 blocks, each two share something and no three","this test, nothing solved",15.368,13.706
+6,"24 blocks, each two share something and no three","CA34H, all solved",84.279,323.827
+6,"24 blocks, each two share something and no three","this test, all solved",1051.897,3793.024
+6,"24 blocks, each two share something and no three",CA33F's client,1696.597,3931.453
+6,a wheel of 39 blocks and a hub,"CA34H, nothing solved",12.176,16.351
+6,a wheel of 39 blocks and a hub,"this test, nothing solved",11.735,16.354
+6,a wheel of 39 blocks and a hub,"CA34H, all solved",36.905,114.698
+6,a wheel of 39 blocks and a hub,"this test, all solved",34.091,114.728
+6,a wheel of 39 blocks and a hub,CA33F's client,54.958,122.526
+6,40 blocks with two images,"CA34H, nothing solved",10.511,13.329
+7,odd sums,"this test, all solved",1.216,0.312
+7,odd sums,CA33F's client,1.459,0.433
+7,four in a row,"CA34H, nothing solved",1.128,0.154
+7,four in a row,"this test, nothing solved",0.867,0.159
+7,four in a row,"CA34H, all solved",1.054,0.229
+7,four in a row,"this test, all solved",1.169,0.312
+7,four in a row,CA33F's client,1.386,0.434
+7,start and stop,-,0.922,0.073
+7,14 + 13 + 13 planes,"CA34H, nothing solved",28.521,8.185
+7,14 + 13 + 13 planes,"this test, nothing solved",37.732,8.160
+7,14 + 13 + 13 planes,"CA34H, all solved",165.524,519.052
+7,14 + 13 + 13 planes,"this test, all solved",188.463,520.654
+7,14 + 13 + 13 planes,CA33F's client,886.518,856.861
+7,these planes beside a triangle and a block that crosses it,"CA34H, nothing solved",17.306,8.674
+7,these planes beside a triangle and a block that crosses it,"this test, nothing solved",34.193,10.085
+7,these planes beside a triangle and a block that crosses it,"CA34H, all solved",55.511,84.966
+7,these planes beside a triangle and a block that crosses it,"this test, all solved",199.281,644.818
+7,these planes beside a triangle and a block that crosses it,CA33F's client,1035.963,1318.425
+7,13 triangles and a block that crosses them,"CA34H, nothing solved",7.666,8.036
+7,13 triangles and a block that crosses them,"this test, nothing solved",8.117,8.181
+7,13 triangles and a block that crosses them,"CA34H, all solved",13.226,16.822
+7,13 triangles and a block that crosses them,"this test, all solved",16.737,28.780
+7,13 triangles and a block that crosses them,CA33F's client,24.711,34.530
+7,13 triangles and a block that shows everything,"CA34H, nothing solved",5.838,8.032
+7,13 triangles and a block that shows everything,"this test, nothing solved",7.518,8.177
+7,13 triangles and a block that shows everything,"CA34H, all solved",9.974,16.690
+7,13 triangles and a block that shows everything,"this test, all solved",16.403,28.460
+7,13 triangles and a block that shows everything,CA33F's client,17.659,14.413
+7,1 triangle and a block that crosses them,"CA34H, nothing solved",1.338,0.312
+7,1 triangle and a block that crosses them,"this test, nothing solved",1.462,0.317
+7,1 triangle and a block that crosses them,"CA34H, all solved",1.519,0.955
+7,1 triangle and a block that crosses them,"this test, all solved",2.416,1.870
+7,1 triangle and a block that crosses them,CA33F's client,1.832,1.451
+7,"12 blocks, each two share something and no three","CA34H, nothing solved",2.795,2.405
+7,"12 blocks, each two share something and no three","this test, nothing solved",3.628,2.293
+7,"12 blocks, each two share something and no three","CA34H, all solved",22.524,23.897
+7,"12 blocks, each two share something and no three","this test, all solved",34.998,146.118
+7,"12 blocks, each two share something and no three",CA33F's client,54.427,152.866
+7,"24 blocks, each two share something and no three","CA34H, nothing solved",13.676,17.751
+7,"24 blocks, each two share something and no three","this test, nothing solved",21.622,13.706
+7,"24 blocks, each two share something and no three","CA34H, all solved",116.168,323.827
+7,"24 blocks, each two share something and no three","this test, all solved",1049.041,3793.024
+7,"24 blocks, each two share something and no three",CA33F's client,997.116,3931.453
+7,a wheel of 39 blocks and a hub,"CA34H, nothing solved",10.999,16.351
+7,a wheel of 39 blocks and a hub,"this test, nothing solved",8.625,16.354
+7,a wheel of 39 blocks and a hub,"CA34H, all solved",38.082,114.698
+7,a wheel of 39 blocks and a hub,"this test, all solved",38.436,114.728
+7,a wheel of 39 blocks and a hub,CA33F's client,53.399,122.526
+7,40 blocks with two images,"CA34H, nothing solved",10.796,13.329
+7,40 blocks with two images,"this test, nothing solved",20.455,10.291
+7,40 blocks with two images,"CA34H, all solved",38.910,90.759
+7,40 blocks with two images,"this test, all solved",378.560,1066.031
+7,40 blocks with two images,CA33F's client,13.323,21.860
+7,odd sums,"CA34H, nothing solved",0.923,0.154
+7,odd sums,"this test, nothing solved",1.252,0.158
+7,odd sums,"CA34H, all solved",0.961,0.229

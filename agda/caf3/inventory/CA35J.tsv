@@ -1,0 +1,10 @@
+# Step CA35J. ../gate.py explains the kinds.
+driver	ca35j/Main.agda	--cubical-compatible	CA35J.Program as a program; what ca35j/run.py compares, counts, times and weighs
+library	ca35j/ca35j.agda-lib	name: cleap-agda-ca35j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35J/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA35J/Program.agda	--safe --cubical-compatible	reads commands with handles, patterns of demands or a number of desks and prints the answers or sums over them; what ca35j/run.py compares, counts, times and weighs when compiled
+core-root	clients/CA35J/Recovery.agda	--safe --cubical-compatible
+refused	test/refused/CA35J/ChangedGetsAnswer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35J/OlderIsKept.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35J/RetryGrants.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

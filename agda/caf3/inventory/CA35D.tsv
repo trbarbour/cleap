@@ -1,0 +1,10 @@
+# Step CA35D. ../gate.py explains the kinds.
+driver	ca35d/Main.agda	--cubical-compatible	prints what CA35D.Program says of each line, for the comparison, the counts and the times
+library	ca35d/ca35d.agda-lib	name: cleap-agda-ca35d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35D/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA35D/Program.agda	--safe --cubical-compatible	the requests, both tests and CA33F's client in a compiled program
+core-root	clients/CA35D/Right.agda	--safe --cubical-compatible
+core-root	clients/CA35D/Triples.agda	--safe --cubical-compatible
+refused	test/refused/CA35D/InARow.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35D/SameFour.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35D/Unknown.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

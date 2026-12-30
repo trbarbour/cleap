@@ -1,0 +1,15 @@
+12,000 families of one to four blocks, four questions each: number, store, search, walk; all as the tables say
+  6,402 have no common tuple. Each has a certificate without a repeated condition, at most one condition more than names, and 8 conditions at most.
+  899 of these certificates aren't the shortest ones
+25,608 certificates checked, 11,678 of them accepted; the account agrees on each
+6,402 searches that stop before the last condition of the certificate find nothing in 6,402 cases; with that condition all find one
+8 malformed requests refused
+
+the large cases: names, conditions of the joint block, the certificate found, the shortest one
+  a chain, in order: 800, 801, 801, 801
+  a chain, mixed: 800, 801, 801, 801
+  a chain, backwards: 800, 801, 801, 801
+  a chain without a contradiction: 800, 801, a tuple, none
+  four blocks, x = 0, x = y, y = z, z = 1 among others: 800, 813, 9, 9
+  the same with z = 0: 800, 813, a tuple, none
+  one block, one wrong condition among many: 800, 1601, 31, 7

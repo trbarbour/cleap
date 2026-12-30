@@ -1,0 +1,1308 @@
+{"index": 1, "key": "boxes 0 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 1, "key": "boxes 0 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 2, "key": "boxes 0 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 2, "key": "boxes 0 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 3, "key": "boxes 0 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 3, "key": "boxes 0 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 4, "key": "boxes 0 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 4, "key": "boxes 0 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 7, "key": "boxes 1 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 7, "key": "boxes 1 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 8, "key": "boxes 1 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 8, "key": "boxes 1 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 9, "key": "boxes 1 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 9, "key": "boxes 1 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 10, "key": "boxes 1 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 10, "key": "boxes 1 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 13, "key": "boxes 2 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 13, "key": "boxes 2 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 14, "key": "boxes 2 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 14, "key": "boxes 2 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 15, "key": "boxes 2 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 15, "key": "boxes 2 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 16, "key": "boxes 2 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 16, "key": "boxes 2 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 19, "key": "boxes 3 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 19, "key": "boxes 3 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 20, "key": "boxes 3 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 20, "key": "boxes 3 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 21, "key": "boxes 3 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 21, "key": "boxes 3 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 22, "key": "boxes 3 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 22, "key": "boxes 3 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 25, "key": "boxes 4 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 25, "key": "boxes 4 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 26, "key": "boxes 4 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 26, "key": "boxes 4 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 27, "key": "boxes 4 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 27, "key": "boxes 4 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 28, "key": "boxes 4 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 28, "key": "boxes 4 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 31, "key": "boxes 5 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 32, "key": "boxes 5 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 32, "key": "boxes 5 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 33, "key": "boxes 5 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 33, "key": "boxes 5 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 34, "key": "boxes 5 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 34, "key": "boxes 5 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 38, "key": "boxes 6 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 38, "key": "boxes 6 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 39, "key": "boxes 6 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 39, "key": "boxes 6 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 40, "key": "boxes 6 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 40, "key": "boxes 6 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 43, "key": "boxes 7 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 44, "key": "boxes 7 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 44, "key": "boxes 7 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 45, "key": "boxes 7 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 45, "key": "boxes 7 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 46, "key": "boxes 7 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 46, "key": "boxes 7 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 49, "key": "boxes 8 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 49, "key": "boxes 8 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 50, "key": "boxes 8 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 50, "key": "boxes 8 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 51, "key": "boxes 8 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 51, "key": "boxes 8 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 52, "key": "boxes 8 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 52, "key": "boxes 8 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 55, "key": "boxes 9 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 55, "key": "boxes 9 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 56, "key": "boxes 9 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 57, "key": "boxes 9 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 57, "key": "boxes 9 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 58, "key": "boxes 9 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 58, "key": "boxes 9 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 61, "key": "boxes 10 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 61, "key": "boxes 10 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 63, "key": "boxes 10 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 63, "key": "boxes 10 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 64, "key": "boxes 10 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 64, "key": "boxes 10 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 67, "key": "boxes 11 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 67, "key": "boxes 11 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 68, "key": "boxes 11 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 68, "key": "boxes 11 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 1"}
+{"index": 69, "key": "boxes 11 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 69, "key": "boxes 11 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 70, "key": "boxes 11 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 70, "key": "boxes 11 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 73, "key": "boxes 12 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 73, "key": "boxes 12 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 75, "key": "boxes 12 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 75, "key": "boxes 12 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 76, "key": "boxes 12 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 76, "key": "boxes 12 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 79, "key": "boxes 13 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 79, "key": "boxes 13 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 80, "key": "boxes 13 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 81, "key": "boxes 13 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 81, "key": "boxes 13 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 82, "key": "boxes 13 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 82, "key": "boxes 13 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 85, "key": "boxes 14 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 85, "key": "boxes 14 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 86, "key": "boxes 14 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 86, "key": "boxes 14 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 87, "key": "boxes 14 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 87, "key": "boxes 14 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 88, "key": "boxes 14 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 88, "key": "boxes 14 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 91, "key": "boxes 15 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 91, "key": "boxes 15 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 92, "key": "boxes 15 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 92, "key": "boxes 15 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 93, "key": "boxes 15 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 93, "key": "boxes 15 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 94, "key": "boxes 15 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 94, "key": "boxes 15 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 97, "key": "boxes 16 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 97, "key": "boxes 16 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 98, "key": "boxes 16 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 98, "key": "boxes 16 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 99, "key": "boxes 16 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 99, "key": "boxes 16 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 100, "key": "boxes 16 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 100, "key": "boxes 16 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 103, "key": "boxes 17 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 103, "key": "boxes 17 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 104, "key": "boxes 17 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 104, "key": "boxes 17 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 105, "key": "boxes 17 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 106, "key": "boxes 17 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 106, "key": "boxes 17 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 109, "key": "boxes 18 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 109, "key": "boxes 18 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 110, "key": "boxes 18 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 110, "key": "boxes 18 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 112, "key": "boxes 18 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 112, "key": "boxes 18 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 115, "key": "boxes 19 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 115, "key": "boxes 19 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 116, "key": "boxes 19 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 116, "key": "boxes 19 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 117, "key": "boxes 19 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 118, "key": "boxes 19 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 121, "key": "boxes 20 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 121, "key": "boxes 20 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 122, "key": "boxes 20 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 122, "key": "boxes 20 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 123, "key": "boxes 20 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 123, "key": "boxes 20 = 3", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 127, "key": "boxes 21 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 127, "key": "boxes 21 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 128, "key": "boxes 21 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 128, "key": "boxes 21 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 129, "key": "boxes 21 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 129, "key": "boxes 21 = 3", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 130, "key": "boxes 21 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 133, "key": "boxes 22 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 1"}
+{"index": 133, "key": "boxes 22 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 134, "key": "boxes 22 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 2"}
+{"index": 134, "key": "boxes 22 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 135, "key": "boxes 22 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 3"}
+{"index": 135, "key": "boxes 22 = 3", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 136, "key": "boxes 22 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 2"}
+{"index": 136, "key": "boxes 22 = 4", "today": [21], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 139, "key": "turned 0 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 139, "key": "turned 0 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 140, "key": "turned 0 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 140, "key": "turned 0 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 141, "key": "turned 0 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 141, "key": "turned 0 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 142, "key": "turned 0 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 142, "key": "turned 0 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 145, "key": "turned 1 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 145, "key": "turned 1 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 146, "key": "turned 1 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 146, "key": "turned 1 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 147, "key": "turned 1 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 147, "key": "turned 1 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 148, "key": "turned 1 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 148, "key": "turned 1 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 151, "key": "turned 2 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 151, "key": "turned 2 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 152, "key": "turned 2 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 152, "key": "turned 2 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 153, "key": "turned 2 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 153, "key": "turned 2 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 154, "key": "turned 2 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 154, "key": "turned 2 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 157, "key": "turned 3 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 157, "key": "turned 3 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 158, "key": "turned 3 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 158, "key": "turned 3 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 159, "key": "turned 3 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 159, "key": "turned 3 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 160, "key": "turned 3 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 160, "key": "turned 3 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 163, "key": "turned 4 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 163, "key": "turned 4 = 1", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 164, "key": "turned 4 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 164, "key": "turned 4 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 165, "key": "turned 4 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 165, "key": "turned 4 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 166, "key": "turned 4 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 166, "key": "turned 4 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 169, "key": "turned 5 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 170, "key": "turned 5 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 170, "key": "turned 5 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 171, "key": "turned 5 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 171, "key": "turned 5 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 172, "key": "turned 5 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 172, "key": "turned 5 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 176, "key": "turned 6 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 176, "key": "turned 6 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 177, "key": "turned 6 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 177, "key": "turned 6 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 178, "key": "turned 6 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 178, "key": "turned 6 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 181, "key": "turned 7 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 182, "key": "turned 7 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 182, "key": "turned 7 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 183, "key": "turned 7 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 183, "key": "turned 7 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 184, "key": "turned 7 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 184, "key": "turned 7 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 187, "key": "turned 8 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 187, "key": "turned 8 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 188, "key": "turned 8 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 188, "key": "turned 8 = 2", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 189, "key": "turned 8 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 189, "key": "turned 8 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 190, "key": "turned 8 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 190, "key": "turned 8 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 193, "key": "turned 9 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 193, "key": "turned 9 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 194, "key": "turned 9 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 195, "key": "turned 9 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 195, "key": "turned 9 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 196, "key": "turned 9 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 196, "key": "turned 9 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 199, "key": "turned 10 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 199, "key": "turned 10 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 201, "key": "turned 10 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 201, "key": "turned 10 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 202, "key": "turned 10 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 202, "key": "turned 10 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 205, "key": "turned 11 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 205, "key": "turned 11 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 206, "key": "turned 11 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 206, "key": "turned 11 = 2", "today": [10], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 207, "key": "turned 11 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 207, "key": "turned 11 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 208, "key": "turned 11 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 208, "key": "turned 11 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 211, "key": "turned 12 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 211, "key": "turned 12 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 213, "key": "turned 12 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 213, "key": "turned 12 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 214, "key": "turned 12 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 214, "key": "turned 12 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 217, "key": "turned 13 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 217, "key": "turned 13 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 218, "key": "turned 13 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 219, "key": "turned 13 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 219, "key": "turned 13 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 220, "key": "turned 13 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 220, "key": "turned 13 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 223, "key": "turned 14 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 223, "key": "turned 14 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 224, "key": "turned 14 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 224, "key": "turned 14 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 225, "key": "turned 14 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 225, "key": "turned 14 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 226, "key": "turned 14 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 226, "key": "turned 14 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 229, "key": "turned 15 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 229, "key": "turned 15 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 230, "key": "turned 15 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 230, "key": "turned 15 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 231, "key": "turned 15 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 231, "key": "turned 15 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 232, "key": "turned 15 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 232, "key": "turned 15 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 235, "key": "turned 16 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 235, "key": "turned 16 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 236, "key": "turned 16 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 236, "key": "turned 16 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 237, "key": "turned 16 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 237, "key": "turned 16 = 3", "today": [17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 238, "key": "turned 16 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 238, "key": "turned 16 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 241, "key": "turned 17 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 241, "key": "turned 17 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 242, "key": "turned 17 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 242, "key": "turned 17 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 243, "key": "turned 17 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 244, "key": "turned 17 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 244, "key": "turned 17 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 247, "key": "turned 18 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 247, "key": "turned 18 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 248, "key": "turned 18 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 248, "key": "turned 18 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 250, "key": "turned 18 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 250, "key": "turned 18 = 4", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 253, "key": "turned 19 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 253, "key": "turned 19 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 254, "key": "turned 19 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 254, "key": "turned 19 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 255, "key": "turned 19 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 256, "key": "turned 19 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 259, "key": "turned 20 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 259, "key": "turned 20 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 260, "key": "turned 20 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 260, "key": "turned 20 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 261, "key": "turned 20 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 261, "key": "turned 20 = 3", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 265, "key": "turned 21 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 265, "key": "turned 21 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 266, "key": "turned 21 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 266, "key": "turned 21 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 267, "key": "turned 21 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 267, "key": "turned 21 = 3", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 268, "key": "turned 21 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 271, "key": "turned 22 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 271, "key": "turned 22 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 272, "key": "turned 22 = 2", "today": [12], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 272, "key": "turned 22 = 2", "today": [13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 273, "key": "turned 22 = 3", "today": [18], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 273, "key": "turned 22 = 3", "today": [19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 274, "key": "turned 22 = 4", "today": [20], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 274, "key": "turned 22 = 4", "today": [21], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 277, "key": "rest 0 = 1", "today": [4], "want": "yes", "first": "has a result: 1, by alternative 1 of 3, with r = 1"}
+{"index": 277, "key": "rest 0 = 1", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 278, "key": "rest 0 = 2", "today": [5], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with r = 2"}
+{"index": 278, "key": "rest 0 = 2", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 279, "key": "rest 0 = 3", "today": [6], "want": "yes", "first": "has a result: 3, by alternative 1 of 3, with r = 3"}
+{"index": 279, "key": "rest 0 = 3", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 280, "key": "rest 0 = 4", "today": [7], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with r = 4"}
+{"index": 280, "key": "rest 0 = 4", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 281, "key": "rest 0 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 281, "key": "rest 0 = 5", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 282, "key": "rest 0 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 282, "key": "rest 0 = 6", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 283, "key": "rest 0 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 283, "key": "rest 0 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 284, "key": "rest 1 = 0", "today": [3], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with r = 0"}
+{"index": 284, "key": "rest 1 = 0", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 284, "key": "rest 1 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 3 of 3, with r = 0"}
+{"index": 285, "key": "rest 1 = 1", "today": [4], "want": "yes", "first": "has a result: 1, by alternative 1 of 3, with r = 1"}
+{"index": 285, "key": "rest 1 = 1", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 286, "key": "rest 1 = 2", "today": [5], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with r = 2"}
+{"index": 286, "key": "rest 1 = 2", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 287, "key": "rest 1 = 3", "today": [6], "want": "yes", "first": "has a result: 3, by alternative 1 of 3, with r = 3"}
+{"index": 287, "key": "rest 1 = 3", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 288, "key": "rest 1 = 4", "today": [7], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with r = 4"}
+{"index": 288, "key": "rest 1 = 4", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 289, "key": "rest 1 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 289, "key": "rest 1 = 5", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 290, "key": "rest 1 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 290, "key": "rest 1 = 6", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 291, "key": "rest 1 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 291, "key": "rest 1 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 292, "key": "rest 2 = 0", "today": [3], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with r = 0"}
+{"index": 292, "key": "rest 2 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 3 of 3, with r = 0"}
+{"index": 292, "key": "rest 2 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 293, "key": "rest 2 = 1", "today": [4], "want": "yes", "first": "has a result: 1, by alternative 1 of 3, with r = 1"}
+{"index": 293, "key": "rest 2 = 1", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 294, "key": "rest 2 = 2", "today": [5], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with r = 2"}
+{"index": 294, "key": "rest 2 = 2", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 295, "key": "rest 2 = 3", "today": [6], "want": "yes", "first": "has a result: 3, by alternative 1 of 3, with r = 3"}
+{"index": 295, "key": "rest 2 = 3", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 296, "key": "rest 2 = 4", "today": [7], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with r = 4"}
+{"index": 296, "key": "rest 2 = 4", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 297, "key": "rest 2 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 297, "key": "rest 2 = 5", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 298, "key": "rest 2 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 298, "key": "rest 2 = 6", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 299, "key": "rest 2 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 299, "key": "rest 2 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 301, "key": "rest 3 = 1", "today": [4], "want": "yes", "first": "has a result: 1, by alternative 1 of 3, with r = 1"}
+{"index": 302, "key": "rest 3 = 2", "today": [5], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with r = 2"}
+{"index": 302, "key": "rest 3 = 2", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 303, "key": "rest 3 = 3", "today": [6], "want": "yes", "first": "has a result: 3, by alternative 1 of 3, with r = 3"}
+{"index": 303, "key": "rest 3 = 3", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 304, "key": "rest 3 = 4", "today": [7], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with r = 4"}
+{"index": 304, "key": "rest 3 = 4", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 305, "key": "rest 3 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 305, "key": "rest 3 = 5", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 306, "key": "rest 3 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 306, "key": "rest 3 = 6", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 307, "key": "rest 3 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 307, "key": "rest 3 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 308, "key": "rest 4 = 0", "today": [5], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with r = 0"}
+{"index": 308, "key": "rest 4 = 0", "today": [3], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with r = 0"}
+{"index": 310, "key": "rest 4 = 2", "today": [5], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with r = 2"}
+{"index": 311, "key": "rest 4 = 3", "today": [6], "want": "yes", "first": "has a result: 3, by alternative 1 of 3, with r = 3"}
+{"index": 311, "key": "rest 4 = 3", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 312, "key": "rest 4 = 4", "today": [7], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with r = 4"}
+{"index": 312, "key": "rest 4 = 4", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 313, "key": "rest 4 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 313, "key": "rest 4 = 5", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 314, "key": "rest 4 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 314, "key": "rest 4 = 6", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 315, "key": "rest 4 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 315, "key": "rest 4 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 317, "key": "rest 5 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with r = 1"}
+{"index": 317, "key": "rest 5 = 1", "today": [4], "want": "yes", "first": "has a result: 1, by alternative 1 of 3, with r = 1"}
+{"index": 319, "key": "rest 5 = 3", "today": [6], "want": "yes", "first": "has a result: 3, by alternative 1 of 3, with r = 3"}
+{"index": 320, "key": "rest 5 = 4", "today": [7], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with r = 4"}
+{"index": 320, "key": "rest 5 = 4", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 321, "key": "rest 5 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 321, "key": "rest 5 = 5", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 322, "key": "rest 5 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 322, "key": "rest 5 = 6", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 323, "key": "rest 5 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 323, "key": "rest 5 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 324, "key": "rest 6 = 0", "today": [5], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with r = 0"}
+{"index": 326, "key": "rest 6 = 2", "today": [7], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with r = 2"}
+{"index": 326, "key": "rest 6 = 2", "today": [5], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with r = 2"}
+{"index": 328, "key": "rest 6 = 4", "today": [7], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with r = 4"}
+{"index": 329, "key": "rest 6 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 329, "key": "rest 6 = 5", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 330, "key": "rest 6 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 330, "key": "rest 6 = 6", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 331, "key": "rest 6 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 331, "key": "rest 6 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 332, "key": "rest 7 = 0", "today": [5], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with r = 0"}
+{"index": 332, "key": "rest 7 = 0", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 333, "key": "rest 7 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with r = 1"}
+{"index": 335, "key": "rest 7 = 3", "today": [8], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with r = 3"}
+{"index": 335, "key": "rest 7 = 3", "today": [6], "want": "yes", "first": "has a result: 3, by alternative 1 of 3, with r = 3"}
+{"index": 337, "key": "rest 7 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 338, "key": "rest 7 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 338, "key": "rest 7 = 6", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 339, "key": "rest 7 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 339, "key": "rest 7 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 340, "key": "rest 8 = 0", "today": [5], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with r = 0"}
+{"index": 340, "key": "rest 8 = 0", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 341, "key": "rest 8 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with r = 1"}
+{"index": 341, "key": "rest 8 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 342, "key": "rest 8 = 2", "today": [7], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with r = 2"}
+{"index": 344, "key": "rest 8 = 4", "today": [9], "want": "yes", "first": "has a result: 4, by alternative 2 of 3, with r = 4"}
+{"index": 344, "key": "rest 8 = 4", "today": [7], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with r = 4"}
+{"index": 346, "key": "rest 8 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 347, "key": "rest 8 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 347, "key": "rest 8 = 7", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 348, "key": "rest 9 = 0", "today": [5], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with r = 0"}
+{"index": 348, "key": "rest 9 = 0", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 349, "key": "rest 9 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with r = 1"}
+{"index": 349, "key": "rest 9 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 350, "key": "rest 9 = 2", "today": [7], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with r = 2"}
+{"index": 350, "key": "rest 9 = 2", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 351, "key": "rest 9 = 3", "today": [8], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with r = 3"}
+{"index": 353, "key": "rest 9 = 5", "today": [10], "want": "yes", "first": "has a result: 5, by alternative 2 of 3, with r = 5"}
+{"index": 353, "key": "rest 9 = 5", "today": [8], "want": "yes", "first": "has a result: 5, by alternative 1 of 3, with r = 5"}
+{"index": 355, "key": "rest 9 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 356, "key": "rest 10 = 0", "today": [5], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with r = 0"}
+{"index": 356, "key": "rest 10 = 0", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 357, "key": "rest 10 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with r = 1"}
+{"index": 357, "key": "rest 10 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 358, "key": "rest 10 = 2", "today": [7], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with r = 2"}
+{"index": 358, "key": "rest 10 = 2", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 359, "key": "rest 10 = 3", "today": [8], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with r = 3"}
+{"index": 359, "key": "rest 10 = 3", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 360, "key": "rest 10 = 4", "today": [9], "want": "yes", "first": "has a result: 4, by alternative 2 of 3, with r = 4"}
+{"index": 362, "key": "rest 10 = 6", "today": [11], "want": "yes", "first": "has a result: 6, by alternative 2 of 3, with r = 6"}
+{"index": 362, "key": "rest 10 = 6", "today": [9], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with r = 6"}
+{"index": 364, "key": "rest 11 = 0", "today": [5], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with r = 0"}
+{"index": 364, "key": "rest 11 = 0", "today": [6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 365, "key": "rest 11 = 1", "today": [6], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with r = 1"}
+{"index": 365, "key": "rest 11 = 1", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 366, "key": "rest 11 = 2", "today": [7], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with r = 2"}
+{"index": 366, "key": "rest 11 = 2", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 367, "key": "rest 11 = 3", "today": [8], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with r = 3"}
+{"index": 367, "key": "rest 11 = 3", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 368, "key": "rest 11 = 4", "today": [9], "want": "yes", "first": "has a result: 4, by alternative 2 of 3, with r = 4"}
+{"index": 368, "key": "rest 11 = 4", "today": [10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 369, "key": "rest 11 = 5", "today": [10], "want": "yes", "first": "has a result: 5, by alternative 2 of 3, with r = 5"}
+{"index": 371, "key": "rest 11 = 7", "today": [12], "want": "yes", "first": "has a result: 7, by alternative 2 of 3, with r = 7"}
+{"index": 371, "key": "rest 11 = 7", "today": [10], "want": "yes", "first": "has a result: 7, by alternative 1 of 3, with r = 7"}
+{"index": 373, "key": "total 0 0 = 12", "today": [0, 6], "want": "yes", "first": "has a result: 12, with a = 6 and b = 6"}
+{"index": 373, "key": "total 0 0 = 12", "today": [0, 5], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 374, "key": "total 0 0 = 51", "today": [0, 26], "want": "yes", "first": "has a result: 51, with a = 25 and b = 26"}
+{"index": 374, "key": "total 0 0 = 51", "today": [0, 25], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 375, "key": "total 0 0 = 61", "today": [0, 31], "want": "yes", "first": "has a result: 61, with a = 30 and b = 31"}
+{"index": 375, "key": "total 0 0 = 61", "today": [0, 30], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 377, "key": "total 0 2 = 50", "today": [0, 25], "want": "yes", "first": "has a result: 50, with a = 25 and b = 25"}
+{"index": 377, "key": "total 0 2 = 50", "today": [0, 24], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 378, "key": "total 0 2 = 54", "today": [0, 27], "want": "yes", "first": "has a result: 54, with a = 27 and b = 27"}
+{"index": 378, "key": "total 0 2 = 54", "today": [0, 26], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 379, "key": "total 0 2 = 61", "today": [0, 31], "want": "yes", "first": "has a result: 61, with a = 30 and b = 31"}
+{"index": 379, "key": "total 0 2 = 61", "today": [0, 30], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 381, "key": "total 0 4 = 13", "today": [0, 7], "want": "yes", "first": "has a result: 13, with a = 6 and b = 7"}
+{"index": 381, "key": "total 0 4 = 13", "today": [0, 6], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 382, "key": "total 0 4 = 52", "today": [0, 26], "want": "yes", "first": "has a result: 52, with a = 26 and b = 26"}
+{"index": 382, "key": "total 0 4 = 52", "today": [0, 25], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 383, "key": "total 0 4 = 61", "today": [0, 31], "want": "yes", "first": "has a result: 61, with a = 30 and b = 31"}
+{"index": 383, "key": "total 0 4 = 61", "today": [0, 30], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 385, "key": "total 3 0 = 9", "today": [3, 5], "want": "yes", "first": "has a result: 9, with a = 4 and b = 5"}
+{"index": 385, "key": "total 3 0 = 9", "today": [3, 4], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 386, "key": "total 3 0 = 59", "today": [3, 30], "want": "yes", "first": "has a result: 59, with a = 29 and b = 30"}
+{"index": 386, "key": "total 3 0 = 59", "today": [3, 29], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 387, "key": "total 3 2 = 1", "today": [1, 2], "want": "yes", "first": "has a result: 1, with a = 0 and b = 1"}
+{"index": 387, "key": "total 3 2 = 1", "today": [2, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 389, "key": "total 3 2 = 41", "today": [3, 21], "want": "yes", "first": "has a result: 41, with a = 20 and b = 21"}
+{"index": 389, "key": "total 3 2 = 41", "today": [3, 20], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 390, "key": "total 3 2 = 61", "today": [3, 31], "want": "yes", "first": "has a result: 61, with a = 30 and b = 31"}
+{"index": 390, "key": "total 3 2 = 61", "today": [3, 30], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 392, "key": "total 3 4 = 29", "today": [3, 15], "want": "yes", "first": "has a result: 29, with a = 14 and b = 15"}
+{"index": 392, "key": "total 3 4 = 29", "today": [3, 14], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 393, "key": "total 3 4 = 40", "today": [3, 20], "want": "yes", "first": "has a result: 40, with a = 20 and b = 20"}
+{"index": 393, "key": "total 3 4 = 40", "today": [3, 19], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 394, "key": "total 3 4 = 61", "today": [3, 31], "want": "yes", "first": "has a result: 61, with a = 30 and b = 31"}
+{"index": 394, "key": "total 3 4 = 61", "today": [3, 30], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 396, "key": "total 6 0 = 20", "today": [6, 10], "want": "yes", "first": "has a result: 20, with a = 10 and b = 10"}
+{"index": 396, "key": "total 6 0 = 20", "today": [6, 9], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 397, "key": "total 6 0 = 28", "today": [6, 14], "want": "yes", "first": "has a result: 28, with a = 14 and b = 14"}
+{"index": 397, "key": "total 6 0 = 28", "today": [6, 13], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 399, "key": "total 6 2 = 29", "today": [6, 15], "want": "yes", "first": "has a result: 29, with a = 14 and b = 15"}
+{"index": 399, "key": "total 6 2 = 29", "today": [6, 14], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 400, "key": "total 6 2 = 36", "today": [6, 18], "want": "yes", "first": "has a result: 36, with a = 18 and b = 18"}
+{"index": 400, "key": "total 6 2 = 36", "today": [6, 17], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 402, "key": "total 6 4 = 17", "today": [6, 9], "want": "yes", "first": "has a result: 17, with a = 8 and b = 9"}
+{"index": 402, "key": "total 6 4 = 17", "today": [6, 8], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 403, "key": "total 6 4 = 43", "today": [6, 22], "want": "yes", "first": "has a result: 43, with a = 21 and b = 22"}
+{"index": 403, "key": "total 6 4 = 43", "today": [6, 21], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 404, "key": "total 6 4 = 61", "today": [6, 31], "want": "yes", "first": "has a result: 61, with a = 30 and b = 31"}
+{"index": 404, "key": "total 6 4 = 61", "today": [6, 30], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 406, "key": "total 9 0 = 9", "today": [9, 5], "want": "yes", "first": "has a result: 9, with a = 4 and b = 5"}
+{"index": 406, "key": "total 9 0 = 9", "today": [9, 4], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 407, "key": "total 9 0 = 16", "today": [9, 8], "want": "yes", "first": "has a result: 16, with a = 8 and b = 8"}
+{"index": 407, "key": "total 9 0 = 16", "today": [9, 7], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 408, "key": "total 9 2 = 2", "today": [2, 2], "want": "yes", "first": "has a result: 2, with a = 0 and b = 2"}
+{"index": 408, "key": "total 9 2 = 2", "today": [3, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 410, "key": "total 9 2 = 19", "today": [9, 10], "want": "yes", "first": "has a result: 19, with a = 9 and b = 10"}
+{"index": 410, "key": "total 9 2 = 19", "today": [9, 9], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 411, "key": "total 9 4 = 12", "today": [9, 6], "want": "yes", "first": "has a result: 12, with a = 6 and b = 6"}
+{"index": 411, "key": "total 9 4 = 12", "today": [9, 5], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 412, "key": "total 9 4 = 43", "today": [9, 22], "want": "yes", "first": "has a result: 43, with a = 21 and b = 22"}
+{"index": 412, "key": "total 9 4 = 43", "today": [9, 21], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 413, "key": "total 9 4 = 61", "today": [9, 31], "want": "yes", "first": "has a result: 61, with a = 30 and b = 31"}
+{"index": 413, "key": "total 9 4 = 61", "today": [9, 30], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 416, "key": "ride 0 1 = 7", "today": [0, 7], "want": "yes", "first": "has a result: 7, by alternative 1 of 2, with v = 7"}
+{"index": 416, "key": "ride 0 1 = 7", "today": [0, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 417, "key": "ride 0 1 = 10", "today": [0, 5], "want": "yes", "first": "has a result: 10, by alternative 2 of 2, with v = 5"}
+{"index": 417, "key": "ride 0 1 = 10", "today": [0, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 420, "key": "ride 0 2 = 16", "today": [0, 8], "want": "yes", "first": "has a result: 16, by alternative 2 of 2, with v = 8"}
+{"index": 420, "key": "ride 0 2 = 16", "today": [0, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 421, "key": "ride 0 2 = 54", "today": [0, 27], "want": "yes", "first": "has a result: 54, by alternative 2 of 2, with v = 27"}
+{"index": 421, "key": "ride 0 2 = 54", "today": [0, 26], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 424, "key": "ride 0 3 = 12", "today": [0, 6], "want": "yes", "first": "has a result: 12, by alternative 2 of 2, with v = 6"}
+{"index": 424, "key": "ride 0 3 = 12", "today": [0, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 425, "key": "ride 0 3 = 36", "today": [0, 18], "want": "yes", "first": "has a result: 36, by alternative 2 of 2, with v = 18"}
+{"index": 425, "key": "ride 0 3 = 36", "today": [0, 17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 428, "key": "ride 0 4 = 40", "today": [0, 20], "want": "yes", "first": "has a result: 40, by alternative 2 of 2, with v = 20"}
+{"index": 428, "key": "ride 0 4 = 40", "today": [0, 19], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 429, "key": "ride 0 4 = 58", "today": [0, 29], "want": "yes", "first": "has a result: 58, by alternative 2 of 2, with v = 29"}
+{"index": 429, "key": "ride 0 4 = 58", "today": [0, 28], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 432, "key": "ride 0 5 = 13", "today": [0, 13], "want": "yes", "first": "has a result: 13, by alternative 1 of 2, with v = 13"}
+{"index": 432, "key": "ride 0 5 = 13", "today": [0, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 433, "key": "ride 0 5 = 16", "today": [0, 8], "want": "yes", "first": "has a result: 16, by alternative 2 of 2, with v = 8"}
+{"index": 433, "key": "ride 0 5 = 16", "today": [0, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 435, "key": "ride 8 1 = 44", "today": [8, 22], "want": "yes", "first": "has a result: 44, by alternative 2 of 2, with v = 22"}
+{"index": 435, "key": "ride 8 1 = 44", "today": [8, 21], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 436, "key": "ride 8 1 = 52", "today": [8, 26], "want": "yes", "first": "has a result: 52, by alternative 2 of 2, with v = 26"}
+{"index": 436, "key": "ride 8 1 = 52", "today": [8, 25], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 439, "key": "ride 8 2 = 25", "today": [8, 25], "want": "yes", "first": "has a result: 25, by alternative 1 of 2, with v = 25"}
+{"index": 439, "key": "ride 8 2 = 25", "today": [8, 24], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 440, "key": "ride 8 2 = 48", "today": [8, 24], "want": "yes", "first": "has a result: 48, by alternative 2 of 2, with v = 24"}
+{"index": 440, "key": "ride 8 2 = 48", "today": [8, 23], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 443, "key": "ride 8 3 = 28", "today": [8, 14], "want": "yes", "first": "has a result: 28, by alternative 2 of 2, with v = 14"}
+{"index": 443, "key": "ride 8 3 = 28", "today": [8, 13], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 444, "key": "ride 8 3 = 32", "today": [8, 16], "want": "yes", "first": "has a result: 32, by alternative 2 of 2, with v = 16"}
+{"index": 444, "key": "ride 8 3 = 32", "today": [8, 15], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 447, "key": "ride 8 4 = 20", "today": [8, 10], "want": "yes", "first": "has a result: 20, by alternative 2 of 2, with v = 10"}
+{"index": 447, "key": "ride 8 4 = 20", "today": [8, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 448, "key": "ride 8 4 = 24", "today": [8, 12], "want": "yes", "first": "has a result: 24, by alternative 2 of 2, with v = 12"}
+{"index": 448, "key": "ride 8 4 = 24", "today": [8, 11], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 451, "key": "ride 8 5 = 7", "today": [8, 7], "want": "yes", "first": "has a result: 7, by alternative 1 of 2, with v = 7"}
+{"index": 451, "key": "ride 8 5 = 7", "today": [8, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 452, "key": "ride 8 5 = 23", "today": [8, 23], "want": "yes", "first": "has a result: 23, by alternative 1 of 2, with v = 23"}
+{"index": 452, "key": "ride 8 5 = 23", "today": [8, 22], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 454, "key": "ride 13 1 = 13", "today": [13, 13], "want": "yes", "first": "has a result: 13, by alternative 1 of 2, with v = 13"}
+{"index": 454, "key": "ride 13 1 = 13", "today": [13, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 455, "key": "ride 13 1 = 50", "today": [13, 25], "want": "yes", "first": "has a result: 50, by alternative 2 of 2, with v = 25"}
+{"index": 455, "key": "ride 13 1 = 50", "today": [13, 24], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 457, "key": "ride 13 2 = 14", "today": [13, 7], "want": "yes", "first": "has a result: 14, by alternative 2 of 2, with v = 7"}
+{"index": 457, "key": "ride 13 2 = 14", "today": [13, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 458, "key": "ride 13 2 = 15", "today": [13, 15], "want": "yes", "first": "has a result: 15, by alternative 1 of 2, with v = 15"}
+{"index": 458, "key": "ride 13 2 = 15", "today": [13, 14], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 461, "key": "ride 13 3 = 32", "today": [13, 16], "want": "yes", "first": "has a result: 32, by alternative 2 of 2, with v = 16"}
+{"index": 461, "key": "ride 13 3 = 32", "today": [13, 15], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 462, "key": "ride 13 3 = 42", "today": [13, 21], "want": "yes", "first": "has a result: 42, by alternative 2 of 2, with v = 21"}
+{"index": 462, "key": "ride 13 3 = 42", "today": [13, 20], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 465, "key": "ride 13 4 = 36", "today": [13, 18], "want": "yes", "first": "has a result: 36, by alternative 2 of 2, with v = 18"}
+{"index": 465, "key": "ride 13 4 = 36", "today": [13, 17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 466, "key": "ride 13 4 = 42", "today": [13, 21], "want": "yes", "first": "has a result: 42, by alternative 2 of 2, with v = 21"}
+{"index": 466, "key": "ride 13 4 = 42", "today": [13, 20], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 468, "key": "ride 13 5 = 2", "today": [4, 5], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with v = 1"}
+{"index": 468, "key": "ride 13 5 = 2", "today": [5, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 470, "key": "ride 13 5 = 6", "today": [13, 6], "want": "yes", "first": "has a result: 6, by alternative 1 of 2, with v = 6"}
+{"index": 470, "key": "ride 13 5 = 6", "today": [12, 5], "want": "yes", "first": "has a result: 6, by alternative 2 of 2, with v = 3"}
+{"index": 472, "key": "ride 20 1 = 30", "today": [20, 15], "want": "yes", "first": "has a result: 30, by alternative 2 of 2, with v = 15"}
+{"index": 472, "key": "ride 20 1 = 30", "today": [20, 14], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 473, "key": "ride 20 1 = 32", "today": [20, 16], "want": "yes", "first": "has a result: 32, by alternative 2 of 2, with v = 16"}
+{"index": 473, "key": "ride 20 1 = 32", "today": [20, 15], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 475, "key": "ride 20 2 = 18", "today": [20, 9], "want": "yes", "first": "has a result: 18, by alternative 2 of 2, with v = 9"}
+{"index": 475, "key": "ride 20 2 = 18", "today": [20, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 476, "key": "ride 20 2 = 36", "today": [20, 18], "want": "yes", "first": "has a result: 36, by alternative 2 of 2, with v = 18"}
+{"index": 476, "key": "ride 20 2 = 36", "today": [20, 17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 479, "key": "ride 20 3 = 29", "today": [20, 29], "want": "yes", "first": "has a result: 29, by alternative 1 of 2, with v = 29"}
+{"index": 479, "key": "ride 20 3 = 29", "today": [20, 28], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 480, "key": "ride 20 3 = 60", "today": [20, 30], "want": "yes", "first": "has a result: 60, by alternative 2 of 2, with v = 30"}
+{"index": 480, "key": "ride 20 3 = 60", "today": [20, 29], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 483, "key": "ride 20 4 = 32", "today": [20, 16], "want": "yes", "first": "has a result: 32, by alternative 2 of 2, with v = 16"}
+{"index": 483, "key": "ride 20 4 = 32", "today": [20, 15], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 484, "key": "ride 20 4 = 56", "today": [20, 28], "want": "yes", "first": "has a result: 56, by alternative 2 of 2, with v = 28"}
+{"index": 484, "key": "ride 20 4 = 56", "today": [20, 27], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 487, "key": "ride 20 5 = 18", "today": [20, 9], "want": "yes", "first": "has a result: 18, by alternative 2 of 2, with v = 9"}
+{"index": 487, "key": "ride 20 5 = 18", "today": [20, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 488, "key": "ride 20 5 = 26", "today": [20, 13], "want": "yes", "first": "has a result: 26, by alternative 2 of 2, with v = 13"}
+{"index": 488, "key": "ride 20 5 = 26", "today": [20, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 494, "key": "pairUp 0 0 = 8", "today": [0, 9], "want": "yes", "first": "has a result: 8, by alternative 3 of 4, with a = 1 and b = 4"}
+{"index": 494, "key": "pairUp 0 0 = 8", "today": [0, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 495, "key": "pairUp 0 0 = 18", "today": [0, 24], "want": "yes", "first": "has a result: 18, by alternative 3 of 4, with a = 6 and b = 9"}
+{"index": 495, "key": "pairUp 0 0 = 18", "today": [0, 23], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 498, "key": "pairUp 0 5 = 18", "today": [0, 24], "want": "yes", "first": "has a result: 18, by alternative 3 of 4, with a = 6 and b = 9"}
+{"index": 498, "key": "pairUp 0 5 = 18", "today": [0, 23], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 499, "key": "pairUp 0 5 = 22", "today": [0, 30], "want": "yes", "first": "has a result: 22, by alternative 3 of 4, with a = 8 and b = 11"}
+{"index": 499, "key": "pairUp 0 5 = 22", "today": [0, 29], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 502, "key": "pairUp 0 9 = 16", "today": [0, 21], "want": "yes", "first": "has a result: 16, by alternative 3 of 4, with a = 5 and b = 8"}
+{"index": 502, "key": "pairUp 0 9 = 16", "today": [0, 20], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 503, "key": "pairUp 0 9 = 20", "today": [0, 27], "want": "yes", "first": "has a result: 20, by alternative 3 of 4, with a = 7 and b = 10"}
+{"index": 503, "key": "pairUp 0 9 = 20", "today": [0, 26], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 506, "key": "pairUp 0 12 = 16", "today": [0, 21], "want": "yes", "first": "has a result: 16, by alternative 3 of 4, with a = 5 and b = 8"}
+{"index": 506, "key": "pairUp 0 12 = 16", "today": [0, 20], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 507, "key": "pairUp 0 12 = 22", "today": [0, 30], "want": "yes", "first": "has a result: 22, by alternative 3 of 4, with a = 8 and b = 11"}
+{"index": 507, "key": "pairUp 0 12 = 22", "today": [0, 29], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 509, "key": "pairUp 5 0 = 6", "today": [5, 6], "want": "yes", "first": "has a result: 6, by alternative 3 of 4, with a = 0 and b = 3"}
+{"index": 509, "key": "pairUp 5 0 = 6", "today": [5, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 510, "key": "pairUp 5 0 = 10", "today": [5, 12], "want": "yes", "first": "has a result: 10, by alternative 3 of 4, with a = 2 and b = 5"}
+{"index": 510, "key": "pairUp 5 0 = 10", "today": [5, 11], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 512, "key": "pairUp 5 5 = 2", "today": [2, 5], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with a = 1 and b = 4"}
+{"index": 512, "key": "pairUp 5 5 = 2", "today": [3, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 513, "key": "pairUp 5 5 = 12", "today": [5, 9], "want": "yes", "first": "has a result: 12, by alternative 4 of 4, with a = 1 and b = 4"}
+{"index": 513, "key": "pairUp 5 5 = 12", "today": [5, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 514, "key": "pairUp 5 9 = 0", "today": [0, 9], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with a = 0 and b = 3"}
+{"index": 514, "key": "pairUp 5 9 = 0", "today": [1, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 517, "key": "pairUp 5 9 = 20", "today": [5, 27], "want": "yes", "first": "has a result: 20, by alternative 3 of 4, with a = 7 and b = 10"}
+{"index": 517, "key": "pairUp 5 9 = 20", "today": [5, 26], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 519, "key": "pairUp 5 12 = 4", "today": [4, 12], "want": "yes", "first": "has a result: 4, by alternative 1 of 4, with a = 2 and b = 5"}
+{"index": 521, "key": "pairUp 5 12 = 18", "today": [5, 24], "want": "yes", "first": "has a result: 18, by alternative 3 of 4, with a = 6 and b = 9"}
+{"index": 521, "key": "pairUp 5 12 = 18", "today": [5, 23], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 523, "key": "pairUp 8 0 = 3", "today": [0, 0], "want": "yes", "first": "has a result: 3, by alternative 2 of 4, with a = 0 and b = 3"}
+{"index": 523, "key": "pairUp 8 0 = 3", "today": [1, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 524, "key": "pairUp 8 0 = 22", "today": [8, 30], "want": "yes", "first": "has a result: 22, by alternative 3 of 4, with a = 8 and b = 11"}
+{"index": 524, "key": "pairUp 8 0 = 22", "today": [8, 29], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 526, "key": "pairUp 8 5 = 10", "today": [8, 12], "want": "yes", "first": "has a result: 10, by alternative 3 of 4, with a = 2 and b = 5"}
+{"index": 526, "key": "pairUp 8 5 = 10", "today": [8, 11], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 527, "key": "pairUp 8 5 = 22", "today": [8, 30], "want": "yes", "first": "has a result: 22, by alternative 3 of 4, with a = 8 and b = 11"}
+{"index": 527, "key": "pairUp 8 5 = 22", "today": [8, 29], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 529, "key": "pairUp 8 9 = 4", "today": [4, 9], "want": "yes", "first": "has a result: 4, by alternative 1 of 4, with a = 2 and b = 5"}
+{"index": 529, "key": "pairUp 8 9 = 4", "today": [5, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 531, "key": "pairUp 8 9 = 18", "today": [8, 24], "want": "yes", "first": "has a result: 18, by alternative 3 of 4, with a = 6 and b = 9"}
+{"index": 531, "key": "pairUp 8 9 = 18", "today": [8, 23], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 532, "key": "pairUp 8 12 = 0", "today": [0, 12], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with a = 0 and b = 3"}
+{"index": 532, "key": "pairUp 8 12 = 0", "today": [1, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 535, "key": "pairUp 8 12 = 18", "today": [8, 24], "want": "yes", "first": "has a result: 18, by alternative 3 of 4, with a = 6 and b = 9"}
+{"index": 535, "key": "pairUp 8 12 = 18", "today": [8, 23], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 537, "key": "pairUp 11 0 = 3", "today": [0, 0], "want": "yes", "first": "has a result: 3, by alternative 2 of 4, with a = 0 and b = 3"}
+{"index": 537, "key": "pairUp 11 0 = 3", "today": [1, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 538, "key": "pairUp 11 0 = 20", "today": [11, 27], "want": "yes", "first": "has a result: 20, by alternative 3 of 4, with a = 7 and b = 10"}
+{"index": 538, "key": "pairUp 11 0 = 20", "today": [11, 26], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 540, "key": "pairUp 11 5 = 2", "today": [2, 5], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with a = 1 and b = 4"}
+{"index": 540, "key": "pairUp 11 5 = 2", "today": [3, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 541, "key": "pairUp 11 5 = 14", "today": [11, 18], "want": "yes", "first": "has a result: 14, by alternative 3 of 4, with a = 4 and b = 7"}
+{"index": 541, "key": "pairUp 11 5 = 14", "today": [11, 17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 543, "key": "pairUp 11 9 = 12", "today": [11, 15], "want": "yes", "first": "has a result: 12, by alternative 3 of 4, with a = 3 and b = 6"}
+{"index": 543, "key": "pairUp 11 9 = 12", "today": [11, 14], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 543, "key": "pairUp 11 9 = 12", "today": [8, 9], "want": "yes", "first": "has a result: 12, by alternative 4 of 4, with a = 1 and b = 4"}
+{"index": 543, "key": "pairUp 11 9 = 12", "today": [9, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 544, "key": "pairUp 11 9 = 18", "today": [11, 24], "want": "yes", "first": "has a result: 18, by alternative 3 of 4, with a = 6 and b = 9"}
+{"index": 544, "key": "pairUp 11 9 = 18", "today": [11, 23], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 546, "key": "pairUp 11 12 = 16", "today": [11, 21], "want": "yes", "first": "has a result: 16, by alternative 3 of 4, with a = 5 and b = 8"}
+{"index": 546, "key": "pairUp 11 12 = 16", "today": [11, 20], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 547, "key": "pairUp 11 12 = 20", "today": [11, 27], "want": "yes", "first": "has a result: 20, by alternative 3 of 4, with a = 7 and b = 10"}
+{"index": 547, "key": "pairUp 11 12 = 20", "today": [11, 26], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 550, "key": "eight 4 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 8, with a = 0 and b = 1"}
+{"index": 550, "key": "eight 4 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 551, "key": "eight 4 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 1 of 8, with a = 1 and b = 0"}
+{"index": 554, "key": "eight 8 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 1 of 8, with a = 0 and b = 0"}
+{"index": 554, "key": "eight 8 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 555, "key": "eight 8 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 8, with a = 0 and b = 1"}
+{"index": 555, "key": "eight 8 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 558, "key": "eight 12 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 1 of 8, with a = 1 and b = 0"}
+{"index": 558, "key": "eight 12 = 3", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 559, "key": "eight 12 = 8", "today": [8], "want": "yes", "first": "has a result: 8, by alternative 2 of 8, with a = 2 and b = 4"}
+{"index": 559, "key": "eight 12 = 8", "today": [9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 562, "key": "eight 16 = 4", "today": [4], "want": "yes", "first": "has a result: 4, by alternative 2 of 8, with a = 0 and b = 4"}
+{"index": 562, "key": "eight 16 = 4", "today": [5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 563, "key": "eight 16 = 6", "today": [6], "want": "yes", "first": "has a result: 6, by alternative 1 of 8, with a = 2 and b = 0"}
+{"index": 563, "key": "eight 16 = 6", "today": [7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 565, "key": "eight 20 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 2 of 8, with a = 0 and b = 2"}
+{"index": 565, "key": "eight 20 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 566, "key": "eight 20 = 7", "today": [7], "want": "yes", "first": "has a result: 7, by alternative 2 of 8, with a = 1 and b = 5"}
+{"index": 566, "key": "eight 20 = 7", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 568, "key": "late 4 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 568, "key": "late 4 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 569, "key": "late 4 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with a = 3, b = 0 and x = 0"}
+{"index": 571, "key": "late 6 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 571, "key": "late 6 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 572, "key": "late 6 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 572, "key": "late 6 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 574, "key": "late 8 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 574, "key": "late 8 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 575, "key": "late 8 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with a = 2, b = 0 and x = 0"}
+{"index": 575, "key": "late 8 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 577, "key": "late 11 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 577, "key": "late 11 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 578, "key": "late 11 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 578, "key": "late 11 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 580, "key": "lateLast 4 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 580, "key": "lateLast 4 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 581, "key": "lateLast 4 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with a = 3, b = 0 and x = 0"}
+{"index": 583, "key": "lateLast 6 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 583, "key": "lateLast 6 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 584, "key": "lateLast 6 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with a = 2, b = 0 and x = 0"}
+{"index": 584, "key": "lateLast 6 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 586, "key": "lateLast 8 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 1 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 586, "key": "lateLast 8 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 587, "key": "lateLast 8 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 587, "key": "lateLast 8 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 589, "key": "lateLast 11 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 589, "key": "lateLast 11 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 590, "key": "lateLast 11 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with a = 2, b = 0 and x = 0"}
+{"index": 590, "key": "lateLast 11 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 592, "key": "behind 4 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 592, "key": "behind 4 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 593, "key": "behind 4 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 593, "key": "behind 4 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 595, "key": "behind 6 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 595, "key": "behind 6 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 596, "key": "behind 6 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with a = 3, b = 0 and x = 0"}
+{"index": 596, "key": "behind 6 = 3", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 598, "key": "behind 8 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 598, "key": "behind 8 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 599, "key": "behind 8 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with a = 3, b = 0 and x = 0"}
+{"index": 599, "key": "behind 8 = 3", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 601, "key": "behind 11 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 601, "key": "behind 11 = 1", "today": [2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 602, "key": "behind 11 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with a = 2, b = 0 and x = 0"}
+{"index": 602, "key": "behind 11 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 605, "key": "alone 4 = 91", "today": [9], "want": "yes", "first": "has a result: 91, by alternative 2 of 2, with a = 91, b = 0 and x = 0"}
+{"index": 605, "key": "alone 4 = 91", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 606, "key": "alone 4 = 112", "today": [9], "want": "yes", "first": "has a result: 112, by alternative 2 of 2, with a = 112, b = 0 and x = 0"}
+{"index": 606, "key": "alone 4 = 112", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 608, "key": "alone 6 = 41", "today": [9], "want": "yes", "first": "has a result: 41, by alternative 2 of 2, with a = 41, b = 0 and x = 0"}
+{"index": 608, "key": "alone 6 = 41", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 609, "key": "alone 6 = 117", "today": [9], "want": "yes", "first": "has a result: 117, by alternative 2 of 2, with a = 117, b = 0 and x = 0"}
+{"index": 609, "key": "alone 6 = 117", "today": [8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 611, "key": "alone 8 = 63", "today": [9], "want": "yes", "first": "has a result: 63, by alternative 2 of 2, with a = 63, b = 0 and x = 0"}
+{"index": 612, "key": "alone 8 = 93", "today": [9], "want": "yes", "first": "has a result: 93, by alternative 2 of 2, with a = 93, b = 0 and x = 0"}
+{"index": 614, "key": "alone 11 = 9", "today": [9], "want": "yes", "first": "has a result: 9, by alternative 2 of 2, with a = 9, b = 0 and x = 0"}
+{"index": 614, "key": "alone 11 = 9", "today": [10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 615, "key": "alone 11 = 10", "today": [10], "want": "yes", "first": "has a result: 10, by alternative 2 of 2, with a = 10, b = 0 and x = 0"}
+{"index": 617, "key": "nearer 4 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 617, "key": "nearer 4 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 618, "key": "nearer 4 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 619, "key": "nearer 4 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with a = 2, b = 0 and x = 0"}
+{"index": 619, "key": "nearer 4 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 620, "key": "nearer 4 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with a = 3, b = 0 and x = 0"}
+{"index": 621, "key": "nearer 6 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 621, "key": "nearer 6 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 622, "key": "nearer 6 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 623, "key": "nearer 6 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with a = 2, b = 0 and x = 0"}
+{"index": 623, "key": "nearer 6 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 624, "key": "nearer 6 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with a = 3, b = 0 and x = 0"}
+{"index": 624, "key": "nearer 6 = 3", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 625, "key": "nearer 8 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 625, "key": "nearer 8 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 626, "key": "nearer 8 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 627, "key": "nearer 8 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with a = 2, b = 0 and x = 0"}
+{"index": 627, "key": "nearer 8 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 628, "key": "nearer 8 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with a = 3, b = 0 and x = 0"}
+{"index": 628, "key": "nearer 8 = 3", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 629, "key": "nearer 11 = 0", "today": [0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with a = 0, b = 0 and x = 0"}
+{"index": 629, "key": "nearer 11 = 0", "today": [1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 630, "key": "nearer 11 = 1", "today": [1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with a = 1, b = 0 and x = 0"}
+{"index": 631, "key": "nearer 11 = 2", "today": [2], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with a = 2, b = 0 and x = 0"}
+{"index": 631, "key": "nearer 11 = 2", "today": [3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 632, "key": "nearer 11 = 3", "today": [3], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with a = 3, b = 0 and x = 0"}
+{"index": 632, "key": "nearer 11 = 3", "today": [4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 633, "key": "g0 5 10 = 0", "today": [5, 4], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with x = 0, y = 1 and z = 0"}
+{"index": 633, "key": "g0 5 10 = 0", "today": [5, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 633, "key": "g0 5 10 = 0", "today": [11, 10], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with x = 0, y = 1 and z = 0"}
+{"index": 633, "key": "g0 5 10 = 0", "today": [10, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 634, "key": "g0 5 10 = 3", "today": [5, 1], "want": "yes", "first": "has a result: 3, by alternative 1 of 4, with x = 3, y = 1 and z = 0"}
+{"index": 634, "key": "g0 5 10 = 3", "today": [5, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 634, "key": "g0 5 10 = 3", "today": [14, 10], "want": "yes", "first": "has a result: 3, by alternative 1 of 4, with x = 3, y = 1 and z = 0"}
+{"index": 634, "key": "g0 5 10 = 3", "today": [13, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 636, "key": "g0 7 12 = 2", "today": [7, 4], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with x = 2, y = 1 and z = 0"}
+{"index": 636, "key": "g0 7 12 = 2", "today": [7, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 636, "key": "g0 7 12 = 2", "today": [15, 12], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with x = 2, y = 1 and z = 0"}
+{"index": 636, "key": "g0 7 12 = 2", "today": [14, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 637, "key": "g0 7 12 = 3", "today": [7, 3], "want": "yes", "first": "has a result: 3, by alternative 1 of 4, with x = 3, y = 1 and z = 0"}
+{"index": 637, "key": "g0 7 12 = 3", "today": [7, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 637, "key": "g0 7 12 = 3", "today": [16, 12], "want": "yes", "first": "has a result: 3, by alternative 1 of 4, with x = 3, y = 1 and z = 0"}
+{"index": 637, "key": "g0 7 12 = 3", "today": [15, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 643, "key": "g1 11 3 = 6", "today": [4, 3], "want": "yes", "first": "has a result: 6, by alternative 2 of 2, with x = 2, y = 2 and z = 0"}
+{"index": 643, "key": "g1 11 3 = 6", "today": [5, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 644, "key": "g1 11 3 = 7", "today": [5, 3], "want": "yes", "first": "has a result: 7, by alternative 2 of 2, with x = 2, y = 3 and z = 0"}
+{"index": 644, "key": "g1 11 3 = 7", "today": [6, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 645, "key": "g1 8 0 = 0", "today": [6, 0], "want": "yes", "first": "has a result: 0, by alternative 1 of 2, with x = 3, y = 0 and z = 0"}
+{"index": 645, "key": "g1 8 0 = 0", "today": [7, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 647, "key": "g1 8 0 = 6", "today": [4, 0], "want": "yes", "first": "has a result: 6, by alternative 2 of 2, with x = 2, y = 2 and z = 0"}
+{"index": 647, "key": "g1 8 0 = 6", "today": [5, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 650, "key": "g2 9 1 = 1", "today": [1, 1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 0 and y = 1"}
+{"index": 650, "key": "g2 9 1 = 1", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 657, "key": "g3 0 5 = 3", "today": [0, 3], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with x = 3 and y = 0"}
+{"index": 657, "key": "g3 0 5 = 3", "today": [0, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 660, "key": "g4 4 6 = 3", "today": [4, 2], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 0 and y = 1"}
+{"index": 660, "key": "g4 4 6 = 3", "today": [4, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 662, "key": "g4 7 5 = 3", "today": [7, 4], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 0 and y = 1"}
+{"index": 665, "key": "g5 10 4 = 0", "today": [1, 4], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 0 and y = 3"}
+{"index": 665, "key": "g5 10 4 = 0", "today": [2, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 666, "key": "g5 10 4 = 3", "today": [1, 4], "want": "yes", "first": "has a result: 3, by alternative 2 of 4, with x = 1 and y = 3"}
+{"index": 666, "key": "g5 10 4 = 3", "today": [2, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 668, "key": "g5 7 6 = 1", "today": [0, 6], "want": "yes", "first": "has a result: 1, by alternative 1 of 4, with x = 0 and y = 1"}
+{"index": 668, "key": "g5 7 6 = 1", "today": [1, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 669, "key": "g5 7 6 = 2", "today": [0, 6], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with x = 0 and y = 2"}
+{"index": 669, "key": "g5 7 6 = 2", "today": [1, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 671, "key": "g5 1 11 = 1", "today": [0, 11], "want": "yes", "first": "has a result: 1, by alternative 1 of 4, with x = 0 and y = 1"}
+{"index": 672, "key": "g5 1 11 = 2", "today": [0, 11], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with x = 0 and y = 2"}
+{"index": 676, "key": "g6 5 1 = 0", "today": [4, 1], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with x = 3, y = 0 and z = 0"}
+{"index": 681, "key": "g7 4 7 = 5", "today": [4, 2], "want": "yes", "first": "has a result: 5, by alternative 2 of 3, with x = 3, y = 1 and z = 3"}
+{"index": 681, "key": "g7 4 7 = 5", "today": [4, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 684, "key": "g7 3 0 = 2", "today": [1, 0], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 1, y = 1 and z = 0"}
+{"index": 684, "key": "g7 3 0 = 2", "today": [2, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 685, "key": "g7 3 0 = 3", "today": [2, 0], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with x = 1, y = 1 and z = 1"}
+{"index": 688, "key": "g8 10 6 = 4", "today": [10, 3], "want": "yes", "first": "has a result: 4, by alternative 3 of 3, with x = 0, y = 2 and z = 2"}
+{"index": 688, "key": "g8 10 6 = 4", "today": [10, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 689, "key": "g8 10 6 = 6", "today": [10, 5], "want": "yes", "first": "has a result: 6, by alternative 3 of 3, with x = 0, y = 3 and z = 3"}
+{"index": 691, "key": "g8 12 0 = 4", "today": [12, 3], "want": "yes", "first": "has a result: 4, by alternative 3 of 3, with x = 0, y = 2 and z = 2"}
+{"index": 691, "key": "g8 12 0 = 4", "today": [12, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 692, "key": "g8 12 0 = 6", "today": [12, 5], "want": "yes", "first": "has a result: 6, by alternative 3 of 3, with x = 0, y = 3 and z = 3"}
+{"index": 692, "key": "g8 12 0 = 6", "today": [12, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 694, "key": "g8 12 5 = 4", "today": [12, 3], "want": "yes", "first": "has a result: 4, by alternative 3 of 3, with x = 0, y = 2 and z = 2"}
+{"index": 694, "key": "g8 12 5 = 4", "today": [12, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 696, "key": "g9 10 9 = 0", "today": [4, 9], "want": "yes", "first": "has a result: 0, by alternative 3 of 3, with x = 1, y = 3 and z = 0"}
+{"index": 696, "key": "g9 10 9 = 0", "today": [5, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 697, "key": "g9 10 9 = 6", "today": [2, 9], "want": "yes", "first": "has a result: 6, by alternative 2 of 3, with x = 3, y = 0 and z = 3"}
+{"index": 697, "key": "g9 10 9 = 6", "today": [3, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 699, "key": "g9 10 3 = 3", "today": [9, 3], "want": "yes", "first": "has a result: 3, by alternative 1 of 3, with x = 3, y = 3 and z = 3"}
+{"index": 700, "key": "g9 10 3 = 4", "today": [2, 3], "want": "yes", "first": "has a result: 4, by alternative 2 of 3, with x = 3, y = 0 and z = 1"}
+{"index": 700, "key": "g9 10 3 = 4", "today": [3, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 702, "key": "g9 8 5 = 0", "today": [4, 5], "want": "yes", "first": "has a result: 0, by alternative 3 of 3, with x = 1, y = 3 and z = 0"}
+{"index": 702, "key": "g9 8 5 = 0", "today": [5, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 704, "key": "g9 8 5 = 7", "today": [2, 5], "want": "yes", "first": "has a result: 7, by alternative 2 of 3, with x = 3, y = 1 and z = 3"}
+{"index": 704, "key": "g9 8 5 = 7", "today": [3, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 706, "key": "g10 4 9 = 0", "today": [4, 5], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 3, y = 0 and z = 0"}
+{"index": 706, "key": "g10 4 9 = 0", "today": [4, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 707, "key": "g10 4 9 = 1", "today": [4, 6], "want": "yes", "first": "has a result: 1, by alternative 2 of 4, with x = 3, y = 1 and z = 0"}
+{"index": 707, "key": "g10 4 9 = 1", "today": [4, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 709, "key": "g10 1 10 = 0", "today": [1, 5], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 3, y = 0 and z = 0"}
+{"index": 709, "key": "g10 1 10 = 0", "today": [1, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 710, "key": "g10 1 10 = 3", "today": [1, 8], "want": "yes", "first": "has a result: 3, by alternative 2 of 4, with x = 3, y = 3 and z = 0"}
+{"index": 710, "key": "g10 1 10 = 3", "today": [1, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 718, "key": "g12 6 0 = 0", "today": [6, 6], "want": "yes", "first": "has a result: 0, by alternative 3 of 3, with x = 3, y = 0 and z = 0"}
+{"index": 718, "key": "g12 6 0 = 0", "today": [6, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 718, "key": "g12 6 0 = 0", "today": [0, 0], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with x = 0, y = 0 and z = 0"}
+{"index": 718, "key": "g12 6 0 = 0", "today": [1, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 719, "key": "g12 6 0 = 2", "today": [6, 6], "want": "yes", "first": "has a result: 2, by alternative 3 of 3, with x = 3, y = 0 and z = 2"}
+{"index": 719, "key": "g12 6 0 = 2", "today": [6, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 719, "key": "g12 6 0 = 2", "today": [0, 0], "want": "yes", "first": "has a result: 2, by alternative 3 of 3, with x = 0, y = 0 and z = 2"}
+{"index": 719, "key": "g12 6 0 = 2", "today": [1, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 721, "key": "g12 2 1 = 2", "today": [2, 2], "want": "yes", "first": "has a result: 2, by alternative 3 of 3, with x = 1, y = 0 and z = 2"}
+{"index": 722, "key": "g12 2 1 = 3", "today": [2, 2], "want": "yes", "first": "has a result: 3, by alternative 3 of 3, with x = 1, y = 0 and z = 3"}
+{"index": 727, "key": "g13 1 3 = 2", "today": [0, 3], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with x = 2 and y = 0"}
+{"index": 728, "key": "g13 1 3 = 8", "today": [1, 9], "want": "yes", "first": "has a result: 8, by alternative 1 of 4, with x = 2 and y = 3"}
+{"index": 728, "key": "g13 1 3 = 8", "today": [1, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 730, "key": "g13 1 0 = 4", "today": [1, 5], "want": "yes", "first": "has a result: 4, by alternative 1 of 4, with x = 2 and y = 1"}
+{"index": 730, "key": "g13 1 0 = 4", "today": [1, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 731, "key": "g13 1 0 = 6", "today": [1, 7], "want": "yes", "first": "has a result: 6, by alternative 1 of 4, with x = 2 and y = 2"}
+{"index": 731, "key": "g13 1 0 = 6", "today": [1, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 733, "key": "g13 4 10 = 2", "today": [0, 10], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with x = 2 and y = 0"}
+{"index": 733, "key": "g13 4 10 = 2", "today": [1, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 734, "key": "g13 4 10 = 4", "today": [2, 10], "want": "yes", "first": "has a result: 4, by alternative 1 of 4, with x = 2 and y = 1"}
+{"index": 734, "key": "g13 4 10 = 4", "today": [3, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 742, "key": "g15 7 1 = 1", "today": [1, 1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 0, y = 0 and z = 1"}
+{"index": 742, "key": "g15 7 1 = 1", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 743, "key": "g15 0 3 = 1", "today": [0, 1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 0, y = 0 and z = 1"}
+{"index": 743, "key": "g15 0 3 = 1", "today": [0, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 744, "key": "g15 0 3 = 2", "today": [0, 2], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 0, y = 0 and z = 2"}
+{"index": 747, "key": "g16 10 1 = 0", "today": [10, 11], "want": "yes", "first": "has a result: 0, by alternative 3 of 3, with x = 0, y = 1 and z = 0"}
+{"index": 747, "key": "g16 10 1 = 0", "today": [10, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 748, "key": "g16 10 1 = 2", "today": [10, 11], "want": "yes", "first": "has a result: 2, by alternative 3 of 3, with x = 0, y = 1 and z = 2"}
+{"index": 748, "key": "g16 10 1 = 2", "today": [10, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 750, "key": "g16 3 3 = 0", "today": [3, 4], "want": "yes", "first": "has a result: 0, by alternative 3 of 3, with x = 0, y = 1 and z = 0"}
+{"index": 751, "key": "g16 3 3 = 3", "today": [3, 4], "want": "yes", "first": "has a result: 3, by alternative 3 of 3, with x = 0, y = 1 and z = 3"}
+{"index": 755, "key": "g17 4 8 = 0", "today": [4, 1], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 3, y = 0 and z = 2"}
+{"index": 755, "key": "g17 4 8 = 0", "today": [4, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 758, "key": "g17 6 1 = 3", "today": [6, 0], "want": "yes", "first": "has a result: 3, by alternative 3 of 4, with x = 0, y = 1 and z = 0"}
+{"index": 758, "key": "g17 6 1 = 3", "today": [7, 1], "want": "yes", "first": "has a result: 3, by alternative 3 of 4, with x = 0, y = 1 and z = 1"}
+{"index": 759, "key": "g17 6 1 = 6", "today": [10, 1], "want": "yes", "first": "has a result: 6, by alternative 3 of 4, with x = 0, y = 2 and z = 1"}
+{"index": 759, "key": "g17 6 1 = 6", "today": [9, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 760, "key": "g17 6 0 = 0", "today": [6, 3], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 3, y = 0 and z = 2"}
+{"index": 760, "key": "g17 6 0 = 0", "today": [6, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 760, "key": "g17 6 0 = 0", "today": [3, 0], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 3, y = 0 and z = 2"}
+{"index": 760, "key": "g17 6 0 = 0", "today": [4, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 763, "key": "g17 6 0 = 6", "today": [9, 0], "want": "yes", "first": "has a result: 6, by alternative 3 of 4, with x = 0, y = 2 and z = 0"}
+{"index": 763, "key": "g17 6 0 = 6", "today": [8, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 764, "key": "g18 0 4 = 0", "today": [0, 0], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 0 and y = 0"}
+{"index": 764, "key": "g18 0 4 = 0", "today": [0, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 765, "key": "g18 0 4 = 3", "today": [0, 0], "want": "yes", "first": "has a result: 3, by alternative 1 of 4, with x = 3 and y = 0"}
+{"index": 765, "key": "g18 0 4 = 3", "today": [0, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 767, "key": "g18 2 11 = 0", "today": [2, 0], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 0 and y = 0"}
+{"index": 767, "key": "g18 2 11 = 0", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 768, "key": "g18 2 11 = 2", "today": [2, 0], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with x = 2 and y = 0"}
+{"index": 768, "key": "g18 2 11 = 2", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 773, "key": "g19 1 5 = 1", "today": [2, 5], "want": "yes", "first": "has a result: 1, by alternative 1 of 2, with x = 0 and y = 1"}
+{"index": 774, "key": "g19 1 5 = 3", "today": [2, 5], "want": "yes", "first": "has a result: 3, by alternative 1 of 2, with x = 2 and y = 1"}
+{"index": 776, "key": "g19 0 5 = 2", "today": [2, 5], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1 and y = 1"}
+{"index": 776, "key": "g19 0 5 = 2", "today": [1, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 777, "key": "g19 0 5 = 4", "today": [2, 5], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 3 and y = 1"}
+{"index": 777, "key": "g19 0 5 = 4", "today": [1, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 784, "key": "g21 1 10 = 0", "today": [2, 10], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with x = 2 and y = 0"}
+{"index": 785, "key": "g21 1 10 = 1", "today": [5, 10], "want": "yes", "first": "has a result: 1, by alternative 1 of 4, with x = 3 and y = 1"}
+{"index": 785, "key": "g21 1 10 = 1", "today": [4, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 787, "key": "g21 1 12 = 0", "today": [2, 12], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with x = 2 and y = 0"}
+{"index": 788, "key": "g21 1 12 = 1", "today": [5, 12], "want": "yes", "first": "has a result: 1, by alternative 1 of 4, with x = 3 and y = 1"}
+{"index": 788, "key": "g21 1 12 = 1", "today": [4, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 793, "key": "g22 6 0 = 0", "today": [2, 0], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with x = 0, y = 0 and z = 0"}
+{"index": 793, "key": "g22 6 0 = 0", "today": [3, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 795, "key": "g22 2 3 = 0", "today": [2, 0], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with x = 0, y = 0 and z = 0"}
+{"index": 795, "key": "g22 2 3 = 0", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 796, "key": "g22 2 3 = 1", "today": [2, 1], "want": "yes", "first": "has a result: 1, by alternative 1 of 3, with x = 0, y = 1 and z = 0"}
+{"index": 796, "key": "g22 2 3 = 1", "today": [2, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 799, "key": "g23 3 7 = 1", "today": [8, 7], "want": "yes", "first": "has a result: 1, by alternative 4 of 4, with x = 2, y = 1 and z = 0"}
+{"index": 799, "key": "g23 3 7 = 1", "today": [7, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 800, "key": "g23 3 7 = 3", "today": [8, 7], "want": "yes", "first": "has a result: 3, by alternative 4 of 4, with x = 2, y = 3 and z = 0"}
+{"index": 800, "key": "g23 3 7 = 3", "today": [7, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 802, "key": "g23 6 11 = 1", "today": [6, 5], "want": "yes", "first": "has a result: 1, by alternative 4 of 4, with x = 2, y = 1 and z = 0"}
+{"index": 802, "key": "g23 6 11 = 1", "today": [6, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 802, "key": "g23 6 11 = 1", "today": [12, 11], "want": "yes", "first": "has a result: 1, by alternative 4 of 4, with x = 2, y = 1 and z = 0"}
+{"index": 802, "key": "g23 6 11 = 1", "today": [11, 11], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 803, "key": "g23 6 11 = 3", "today": [6, 5], "want": "yes", "first": "has a result: 3, by alternative 4 of 4, with x = 2, y = 3 and z = 0"}
+{"index": 803, "key": "g23 6 11 = 3", "today": [6, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 803, "key": "g23 6 11 = 3", "today": [12, 11], "want": "yes", "first": "has a result: 3, by alternative 4 of 4, with x = 2, y = 3 and z = 0"}
+{"index": 803, "key": "g23 6 11 = 3", "today": [11, 11], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 807, "key": "g24 6 1 = 2", "today": [6, 9], "want": "yes", "first": "has a result: 2, by alternative 4 of 4, with x = 0, y = 0 and z = 2"}
+{"index": 807, "key": "g24 6 1 = 2", "today": [6, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 807, "key": "g24 6 1 = 2", "today": [4, 1], "want": "yes", "first": "has a result: 2, by alternative 1 of 4, with x = 3, y = 3 and z = 2"}
+{"index": 807, "key": "g24 6 1 = 2", "today": [5, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 808, "key": "g24 6 1 = 3", "today": [6, 9], "want": "yes", "first": "has a result: 3, by alternative 4 of 4, with x = 0, y = 0 and z = 3"}
+{"index": 808, "key": "g24 6 1 = 3", "today": [6, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 808, "key": "g24 6 1 = 3", "today": [5, 1], "want": "yes", "first": "has a result: 3, by alternative 3 of 4, with x = 0, y = 3 and z = 2"}
+{"index": 810, "key": "g24 7 12 = 0", "today": [2, 12], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with x = 1, y = 3 and z = 0"}
+{"index": 810, "key": "g24 7 12 = 0", "today": [3, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 811, "key": "g24 7 12 = 3", "today": [7, 11], "want": "yes", "first": "has a result: 3, by alternative 4 of 4, with x = 0, y = 0 and z = 3"}
+{"index": 811, "key": "g24 7 12 = 3", "today": [8, 12], "want": "yes", "first": "has a result: 3, by alternative 4 of 4, with x = 0, y = 0 and z = 3"}
+{"index": 811, "key": "g24 7 12 = 3", "today": [4, 12], "want": "yes", "first": "has a result: 3, by alternative 1 of 4, with x = 3, y = 2 and z = 3"}
+{"index": 811, "key": "g24 7 12 = 3", "today": [5, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 813, "key": "g24 4 3 = 0", "today": [2, 3], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with x = 1, y = 3 and z = 0"}
+{"index": 813, "key": "g24 4 3 = 0", "today": [3, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 814, "key": "g24 4 3 = 1", "today": [3, 3], "want": "yes", "first": "has a result: 1, by alternative 1 of 4, with x = 2, y = 3 and z = 1"}
+{"index": 818, "key": "g25 9 2 = 1", "today": [1, 2], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 0, y = 1 and z = 0"}
+{"index": 818, "key": "g25 9 2 = 1", "today": [2, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 819, "key": "g25 9 2 = 3", "today": [3, 2], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 1, y = 2 and z = 0"}
+{"index": 819, "key": "g25 9 2 = 3", "today": [4, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 821, "key": "g25 8 2 = 1", "today": [1, 2], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 0, y = 1 and z = 0"}
+{"index": 821, "key": "g25 8 2 = 1", "today": [2, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 822, "key": "g25 8 2 = 4", "today": [4, 2], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 1, y = 3 and z = 0"}
+{"index": 822, "key": "g25 8 2 = 4", "today": [5, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 823, "key": "g25 4 0 = 0", "today": [0, 0], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with x = 0, y = 0 and z = 0"}
+{"index": 823, "key": "g25 4 0 = 0", "today": [1, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 824, "key": "g25 4 0 = 3", "today": [3, 0], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 1, y = 2 and z = 0"}
+{"index": 827, "key": "g26 11 1 = 0", "today": [0, 1], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 0, y = 0 and z = 0"}
+{"index": 827, "key": "g26 11 1 = 0", "today": [1, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 828, "key": "g26 11 1 = 2", "today": [0, 1], "want": "yes", "first": "has a result: 2, by alternative 3 of 4, with x = 0, y = 2 and z = 2"}
+{"index": 828, "key": "g26 11 1 = 2", "today": [1, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 830, "key": "g26 9 4 = 1", "today": [0, 4], "want": "yes", "first": "has a result: 1, by alternative 3 of 4, with x = 0, y = 1 and z = 1"}
+{"index": 830, "key": "g26 9 4 = 1", "today": [1, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 831, "key": "g26 9 4 = 4", "today": [4, 4], "want": "yes", "first": "has a result: 4, by alternative 2 of 4, with x = 2, y = 0 and z = 0"}
+{"index": 831, "key": "g26 9 4 = 4", "today": [5, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 833, "key": "g26 6 12 = 2", "today": [2, 12], "want": "yes", "first": "has a result: 2, by alternative 2 of 4, with x = 1, y = 0 and z = 0"}
+{"index": 833, "key": "g26 6 12 = 2", "today": [3, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 834, "key": "g26 6 12 = 3", "today": [0, 12], "want": "yes", "first": "has a result: 3, by alternative 3 of 4, with x = 0, y = 3 and z = 3"}
+{"index": 834, "key": "g26 6 12 = 3", "today": [1, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 838, "key": "g27 5 5 = 3", "today": [1, 5], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3 and y = 1"}
+{"index": 838, "key": "g27 5 5 = 3", "today": [2, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 840, "key": "g27 5 9 = 3", "today": [1, 9], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3 and y = 1"}
+{"index": 840, "key": "g27 5 9 = 3", "today": [2, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 843, "key": "g28 0 9 = 0", "today": [0, 4], "want": "yes", "first": "has a result: 0, by alternative 1 of 2, with x = 3, y = 0 and z = 0"}
+{"index": 843, "key": "g28 0 9 = 0", "today": [0, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 843, "key": "g28 0 9 = 0", "today": [1, 9], "want": "yes", "first": "has a result: 0, by alternative 2 of 2, with x = 0, y = 0 and z = 0"}
+{"index": 844, "key": "g28 0 9 = 6", "today": [7, 9], "want": "yes", "first": "has a result: 6, by alternative 2 of 2, with x = 3, y = 3 and z = 0"}
+{"index": 844, "key": "g28 0 9 = 6", "today": [6, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 846, "key": "g28 0 8 = 2", "today": [0, 4], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 3, y = 0 and z = 2"}
+{"index": 846, "key": "g28 0 8 = 2", "today": [0, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 846, "key": "g28 0 8 = 2", "today": [2, 8], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1, y = 2 and z = 2"}
+{"index": 846, "key": "g28 0 8 = 2", "today": [1, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 847, "key": "g28 0 8 = 5", "today": [6, 8], "want": "yes", "first": "has a result: 5, by alternative 2 of 2, with x = 2, y = 3 and z = 0"}
+{"index": 847, "key": "g28 0 8 = 5", "today": [5, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 850, "key": "g28 2 7 = 4", "today": [5, 7], "want": "yes", "first": "has a result: 4, by alternative 2 of 2, with x = 1, y = 3 and z = 0"}
+{"index": 850, "key": "g28 2 7 = 4", "today": [4, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 851, "key": "g28 2 7 = 5", "today": [6, 7], "want": "yes", "first": "has a result: 5, by alternative 2 of 2, with x = 2, y = 3 and z = 0"}
+{"index": 851, "key": "g28 2 7 = 5", "today": [5, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 853, "key": "g29 10 0 = 0", "today": [10, 2], "want": "yes", "first": "has a result: 0, by alternative 4 of 4, with x = 0, y = 0 and z = 0"}
+{"index": 853, "key": "g29 10 0 = 0", "today": [10, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 853, "key": "g29 10 0 = 0", "today": [2, 0], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 0, y = 0 and z = 0"}
+{"index": 853, "key": "g29 10 0 = 0", "today": [3, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 855, "key": "g29 12 0 = 0", "today": [12, 2], "want": "yes", "first": "has a result: 0, by alternative 4 of 4, with x = 0, y = 0 and z = 0"}
+{"index": 855, "key": "g29 12 0 = 0", "today": [12, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 855, "key": "g29 12 0 = 0", "today": [2, 0], "want": "yes", "first": "has a result: 0, by alternative 2 of 4, with x = 0, y = 0 and z = 0"}
+{"index": 855, "key": "g29 12 0 = 0", "today": [3, 0], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 859, "key": "g30 0 3 = 0", "today": [0, 1], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with x = 0 and y = 0"}
+{"index": 859, "key": "g30 0 3 = 0", "today": [0, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 859, "key": "g30 0 3 = 0", "today": [2, 3], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with x = 0 and y = 0"}
+{"index": 859, "key": "g30 0 3 = 0", "today": [1, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 861, "key": "g30 0 7 = 0", "today": [0, 1], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with x = 0 and y = 0"}
+{"index": 861, "key": "g30 0 7 = 0", "today": [0, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 861, "key": "g30 0 7 = 0", "today": [6, 7], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with x = 0 and y = 0"}
+{"index": 861, "key": "g30 0 7 = 0", "today": [5, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 865, "key": "g31 2 4 = 0", "today": [2, 5], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with x = 0 and y = 3"}
+{"index": 865, "key": "g31 2 4 = 0", "today": [1, 4], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with x = 0 and y = 3"}
+{"index": 866, "key": "g31 2 4 = 1", "today": [0, 4], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1 and y = 3"}
+{"index": 866, "key": "g31 2 4 = 1", "today": [1, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 870, "key": "g31 0 4 = 2", "today": [0, 5], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 2 and y = 3"}
+{"index": 872, "key": "g32 8 0 = 4", "today": [8, 1], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 0 and y = 3"}
+{"index": 873, "key": "g32 8 0 = 5", "today": [8, 1], "want": "yes", "first": "has a result: 5, by alternative 1 of 2, with x = 1 and y = 3"}
+{"index": 874, "key": "g32 8 0 = 37", "today": [8, 31], "want": "yes", "first": "has a result: 37, by alternative 1 of 2, with x = 3 and y = 3"}
+{"index": 874, "key": "g32 8 0 = 37", "today": [8, 30], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 875, "key": "g32 11 0 = 16", "today": [11, 10], "want": "yes", "first": "has a result: 16, by alternative 1 of 2, with x = 3 and y = 3"}
+{"index": 875, "key": "g32 11 0 = 16", "today": [11, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 876, "key": "g32 11 0 = 21", "today": [11, 15], "want": "yes", "first": "has a result: 21, by alternative 1 of 2, with x = 3 and y = 3"}
+{"index": 876, "key": "g32 11 0 = 21", "today": [11, 14], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 877, "key": "g32 11 0 = 37", "today": [11, 31], "want": "yes", "first": "has a result: 37, by alternative 1 of 2, with x = 3 and y = 3"}
+{"index": 877, "key": "g32 11 0 = 37", "today": [11, 30], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 879, "key": "g32 2 1 = 24", "today": [2, 18], "want": "yes", "first": "has a result: 24, by alternative 1 of 2, with x = 3 and y = 3"}
+{"index": 879, "key": "g32 2 1 = 24", "today": [2, 17], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 880, "key": "g32 2 1 = 29", "today": [2, 23], "want": "yes", "first": "has a result: 29, by alternative 1 of 2, with x = 3 and y = 3"}
+{"index": 880, "key": "g32 2 1 = 29", "today": [2, 22], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 881, "key": "g32 2 1 = 37", "today": [2, 31], "want": "yes", "first": "has a result: 37, by alternative 1 of 2, with x = 3 and y = 3"}
+{"index": 881, "key": "g32 2 1 = 37", "today": [2, 30], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 883, "key": "g33 2 7 = 6", "today": [2, 0], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with x = 3, y = 3 and z = 0"}
+{"index": 883, "key": "g33 2 7 = 6", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 884, "key": "g33 2 7 = 8", "today": [2, 0], "want": "yes", "first": "has a result: 8, by alternative 1 of 3, with x = 3, y = 3 and z = 2"}
+{"index": 884, "key": "g33 2 7 = 8", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 885, "key": "g33 9 4 = 0", "today": [9, 10], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with x = 0, y = 0 and z = 0"}
+{"index": 885, "key": "g33 9 4 = 0", "today": [9, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 885, "key": "g33 9 4 = 0", "today": [3, 4], "want": "yes", "first": "has a result: 0, by alternative 2 of 3, with x = 0, y = 0 and z = 0"}
+{"index": 885, "key": "g33 9 4 = 0", "today": [4, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 886, "key": "g33 9 4 = 1", "today": [9, 9], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1, y = 2 and z = 0"}
+{"index": 886, "key": "g33 9 4 = 1", "today": [9, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 886, "key": "g33 9 4 = 1", "today": [4, 4], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1, y = 2 and z = 0"}
+{"index": 886, "key": "g33 9 4 = 1", "today": [5, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 889, "key": "g33 11 12 = 1", "today": [11, 11], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1, y = 2 and z = 0"}
+{"index": 889, "key": "g33 11 12 = 1", "today": [12, 12], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1, y = 2 and z = 0"}
+{"index": 891, "key": "g34 5 3 = 0", "today": [0, 3], "want": "yes", "first": "has a result: 0, by alternative 1 of 2, with x = 0 and y = 0"}
+{"index": 891, "key": "g34 5 3 = 0", "today": [1, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 893, "key": "g34 9 5 = 0", "today": [0, 5], "want": "yes", "first": "has a result: 0, by alternative 1 of 2, with x = 0 and y = 0"}
+{"index": 893, "key": "g34 9 5 = 0", "today": [1, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 897, "key": "g35 3 9 = 0", "today": [3, 0], "want": "yes", "first": "has a result: 0, by alternative 3 of 3, with x = 0 and y = 0"}
+{"index": 897, "key": "g35 3 9 = 0", "today": [3, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 899, "key": "g35 2 7 = 0", "today": [2, 0], "want": "yes", "first": "has a result: 0, by alternative 1 of 3, with x = 0 and y = 3"}
+{"index": 899, "key": "g35 2 7 = 0", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 903, "key": "g36 5 12 = 3", "today": [1, 12], "want": "yes", "first": "has a result: 3, by alternative 4 of 4, with x = 1 and y = 1"}
+{"index": 903, "key": "g36 5 12 = 3", "today": [2, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 904, "key": "g36 5 12 = 5", "today": [2, 12], "want": "yes", "first": "has a result: 5, by alternative 4 of 4, with x = 1 and y = 2"}
+{"index": 904, "key": "g36 5 12 = 5", "today": [3, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 906, "key": "g36 8 12 = 2", "today": [2, 12], "want": "yes", "first": "has a result: 2, by alternative 3 of 4, with x = 0 and y = 2"}
+{"index": 906, "key": "g36 8 12 = 2", "today": [3, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 907, "key": "g36 8 12 = 9", "today": [3, 12], "want": "yes", "first": "has a result: 9, by alternative 4 of 4, with x = 3 and y = 3"}
+{"index": 907, "key": "g36 8 12 = 9", "today": [4, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 910, "key": "g36 0 1 = 5", "today": [1, 1], "want": "yes", "first": "has a result: 5, by alternative 4 of 4, with x = 3 and y = 1"}
+{"index": 911, "key": "g36 0 1 = 9", "today": [3, 1], "want": "yes", "first": "has a result: 9, by alternative 4 of 4, with x = 3 and y = 3"}
+{"index": 911, "key": "g36 0 1 = 9", "today": [2, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 913, "key": "g37 1 11 = 0", "today": [2, 11], "want": "yes", "first": "has a result: 0, by alternative 1 of 4, with x = 0, y = 0 and z = 0"}
+{"index": 914, "key": "g37 1 11 = 1", "today": [2, 11], "want": "yes", "first": "has a result: 1, by alternative 1 of 4, with x = 1, y = 0 and z = 0"}
+{"index": 916, "key": "g37 0 10 = 1", "today": [2, 10], "want": "yes", "first": "has a result: 1, by alternative 1 of 4, with x = 1, y = 0 and z = 0"}
+{"index": 916, "key": "g37 0 10 = 1", "today": [1, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 917, "key": "g37 0 10 = 3", "today": [2, 10], "want": "yes", "first": "has a result: 3, by alternative 1 of 4, with x = 3, y = 0 and z = 0"}
+{"index": 917, "key": "g37 0 10 = 3", "today": [1, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 921, "key": "g38 7 10 = 0", "today": [4, 10], "want": "yes", "first": "has a result: 0, by alternative 1 of 2, with x = 3 and y = 0"}
+{"index": 921, "key": "g38 7 10 = 0", "today": [5, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 923, "key": "g38 7 9 = 0", "today": [4, 9], "want": "yes", "first": "has a result: 0, by alternative 1 of 2, with x = 3 and y = 0"}
+{"index": 923, "key": "g38 7 9 = 0", "today": [5, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 928, "key": "g39 8 9 = 11", "today": [8, 8], "want": "yes", "first": "has a result: 11, by alternative 1 of 3, with x = 0, y = 0 and z = 3"}
+{"index": 928, "key": "g39 8 9 = 11", "today": [9, 9], "want": "yes", "first": "has a result: 11, by alternative 1 of 3, with x = 0, y = 0 and z = 2"}
+{"index": 929, "key": "g39 8 9 = 14", "today": [8, 8], "want": "yes", "first": "has a result: 14, by alternative 1 of 3, with x = 3, y = 0 and z = 3"}
+{"index": 929, "key": "g39 8 9 = 14", "today": [9, 9], "want": "yes", "first": "has a result: 14, by alternative 1 of 3, with x = 2, y = 0 and z = 3"}
+{"index": 931, "key": "g39 1 8 = 11", "today": [8, 8], "want": "yes", "first": "has a result: 11, by alternative 1 of 3, with x = 0, y = 0 and z = 3"}
+{"index": 931, "key": "g39 1 8 = 11", "today": [7, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 932, "key": "g39 1 8 = 12", "today": [8, 8], "want": "yes", "first": "has a result: 12, by alternative 1 of 3, with x = 1, y = 0 and z = 3"}
+{"index": 932, "key": "g39 1 8 = 12", "today": [7, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 934, "key": "g39 4 2 = 8", "today": [4, 3], "want": "yes", "first": "has a result: 8, by alternative 1 of 3, with x = 2, y = 0 and z = 3"}
+{"index": 935, "key": "g39 4 2 = 9", "today": [4, 4], "want": "yes", "first": "has a result: 9, by alternative 1 of 3, with x = 2, y = 0 and z = 3"}
+{"index": 935, "key": "g39 4 2 = 9", "today": [4, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 938, "key": "h0 11 8 = 2", "today": [6, 8], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 938, "key": "h0 11 8 = 2", "today": [7, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 939, "key": "h0 11 8 = 3", "today": [8, 8], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 939, "key": "h0 11 8 = 3", "today": [9, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 941, "key": "h0 10 6 = 2", "today": [6, 6], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 941, "key": "h0 10 6 = 2", "today": [7, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 942, "key": "h0 10 6 = 6", "today": [8, 6], "want": "yes", "first": "has a result: 6, by alternative 1 of 2, with x = 3"}
+{"index": 942, "key": "h0 10 6 = 6", "today": [9, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 945, "key": "h0 4 9 = 4", "today": [6, 9], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 945, "key": "h0 4 9 = 4", "today": [5, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 946, "key": "h0 4 9 = 6", "today": [8, 9], "want": "yes", "first": "has a result: 6, by alternative 1 of 2, with x = 3"}
+{"index": 946, "key": "h0 4 9 = 6", "today": [7, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 948, "key": "h1 0 2 = 1", "today": [8, 2], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 948, "key": "h1 0 2 = 1", "today": [7, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 949, "key": "h1 0 2 = 4", "today": [13, 2], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 949, "key": "h1 0 2 = 4", "today": [12, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 951, "key": "h1 2 12 = 2", "today": [8, 12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 951, "key": "h1 2 12 = 2", "today": [7, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 952, "key": "h1 2 12 = 4", "today": [13, 12], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 952, "key": "h1 2 12 = 4", "today": [12, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 955, "key": "h1 8 2 = 4", "today": [13, 2], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 955, "key": "h1 8 2 = 4", "today": [12, 2], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 957, "key": "h2 0 1 = 1", "today": [6, 1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 957, "key": "h2 0 1 = 1", "today": [5, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 958, "key": "h2 0 1 = 4", "today": [6, 1], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 958, "key": "h2 0 1 = 4", "today": [5, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 960, "key": "h2 0 12 = 2", "today": [4, 12], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 960, "key": "h2 0 12 = 2", "today": [3, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 961, "key": "h2 0 12 = 3", "today": [14, 12], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 961, "key": "h2 0 12 = 3", "today": [13, 12], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 963, "key": "h2 8 8 = 3", "today": [14, 8], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 963, "key": "h2 8 8 = 3", "today": [13, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 964, "key": "h2 8 8 = 4", "today": [6, 8], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 964, "key": "h2 8 8 = 4", "today": [7, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 967, "key": "h3 12 4 = 2", "today": [16, 4], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 2"}
+{"index": 967, "key": "h3 12 4 = 2", "today": [15, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 967, "key": "h3 12 4 = 2", "today": [7, 4], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with x = 1"}
+{"index": 967, "key": "h3 12 4 = 2", "today": [8, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 968, "key": "h3 12 4 = 6", "today": [15, 4], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with x = 3"}
+{"index": 968, "key": "h3 12 4 = 6", "today": [14, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 970, "key": "h3 1 8 = 1", "today": [9, 8], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1"}
+{"index": 970, "key": "h3 1 8 = 1", "today": [8, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 971, "key": "h3 1 8 = 2", "today": [7, 8], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with x = 1"}
+{"index": 971, "key": "h3 1 8 = 2", "today": [6, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 974, "key": "h3 9 4 = 2", "today": [16, 4], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 2"}
+{"index": 974, "key": "h3 9 4 = 2", "today": [15, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 974, "key": "h3 9 4 = 2", "today": [7, 4], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with x = 1"}
+{"index": 974, "key": "h3 9 4 = 2", "today": [8, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 975, "key": "h3 9 4 = 4", "today": [11, 4], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with x = 2"}
+{"index": 975, "key": "h3 9 4 = 4", "today": [10, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 977, "key": "h4 12 6 = 3", "today": [22, 6], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with x = 3"}
+{"index": 977, "key": "h4 12 6 = 3", "today": [21, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 978, "key": "h4 12 6 = 6", "today": [16, 6], "want": "yes", "first": "has a result: 6, by alternative 3 of 3, with x = 3"}
+{"index": 978, "key": "h4 12 6 = 6", "today": [15, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 978, "key": "h4 12 6 = 6", "today": [10, 6], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with x = 3"}
+{"index": 978, "key": "h4 12 6 = 6", "today": [11, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 980, "key": "h4 1 5 = 2", "today": [4, 5], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with x = 1"}
+{"index": 980, "key": "h4 1 5 = 2", "today": [3, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 981, "key": "h4 1 5 = 6", "today": [10, 5], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with x = 3"}
+{"index": 981, "key": "h4 1 5 = 6", "today": [9, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 983, "key": "h4 11 9 = 1", "today": [8, 9], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1"}
+{"index": 983, "key": "h4 11 9 = 1", "today": [9, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 984, "key": "h4 11 9 = 2", "today": [15, 9], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 2"}
+{"index": 984, "key": "h4 11 9 = 2", "today": [14, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 984, "key": "h4 11 9 = 2", "today": [6, 9], "want": "yes", "first": "has a result: 2, by alternative 3 of 3, with x = 1"}
+{"index": 984, "key": "h4 11 9 = 2", "today": [7, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 987, "key": "h5 4 9 = 1", "today": [5, 9], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1"}
+{"index": 988, "key": "h5 4 9 = 6", "today": [14, 9], "want": "yes", "first": "has a result: 6, by alternative 3 of 3, with x = 3"}
+{"index": 988, "key": "h5 4 9 = 6", "today": [13, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 990, "key": "h5 8 6 = 3", "today": [15, 6], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with x = 3"}
+{"index": 990, "key": "h5 8 6 = 3", "today": [14, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 991, "key": "h5 8 6 = 4", "today": [10, 6], "want": "yes", "first": "has a result: 4, by alternative 3 of 3, with x = 2"}
+{"index": 991, "key": "h5 8 6 = 4", "today": [9, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 994, "key": "h5 6 4 = 4", "today": [10, 4], "want": "yes", "first": "has a result: 4, by alternative 3 of 3, with x = 2"}
+{"index": 994, "key": "h5 6 4 = 4", "today": [9, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 995, "key": "h5 6 4 = 6", "today": [14, 4], "want": "yes", "first": "has a result: 6, by alternative 3 of 3, with x = 3"}
+{"index": 995, "key": "h5 6 4 = 6", "today": [13, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 997, "key": "h6 1 6 = 2", "today": [7, 6], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 2"}
+{"index": 997, "key": "h6 1 6 = 2", "today": [6, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 998, "key": "h6 1 6 = 4", "today": [12, 6], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with x = 2"}
+{"index": 998, "key": "h6 1 6 = 4", "today": [11, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1000, "key": "h6 11 3 = 2", "today": [8, 3], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with x = 1"}
+{"index": 1000, "key": "h6 11 3 = 2", "today": [9, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1001, "key": "h6 11 3 = 6", "today": [16, 3], "want": "yes", "first": "has a result: 6, by alternative 1 of 3, with x = 3"}
+{"index": 1001, "key": "h6 11 3 = 6", "today": [15, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1003, "key": "h6 10 9 = 2", "today": [8, 9], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with x = 1"}
+{"index": 1003, "key": "h6 10 9 = 2", "today": [9, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1005, "key": "h6 10 9 = 4", "today": [12, 9], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with x = 2"}
+{"index": 1005, "key": "h6 10 9 = 4", "today": [11, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1007, "key": "h7 7 1 = 1", "today": [11, 1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 1007, "key": "h7 7 1 = 1", "today": [10, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1008, "key": "h7 7 1 = 4", "today": [17, 1], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 1008, "key": "h7 7 1 = 4", "today": [16, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1010, "key": "h7 2 1 = 1", "today": [11, 1], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 1010, "key": "h7 2 1 = 1", "today": [10, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1011, "key": "h7 2 1 = 2", "today": [10, 1], "want": "yes", "first": "has a result: 2, by alternative 1 of 2, with x = 1"}
+{"index": 1011, "key": "h7 2 1 = 2", "today": [9, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1014, "key": "h7 10 8 = 3", "today": [25, 8], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 1014, "key": "h7 10 8 = 3", "today": [24, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1015, "key": "h7 10 8 = 4", "today": [17, 8], "want": "yes", "first": "has a result: 4, by alternative 1 of 2, with x = 2"}
+{"index": 1015, "key": "h7 10 8 = 4", "today": [16, 8], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1017, "key": "h8 11 4 = 1", "today": [3, 4], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1"}
+{"index": 1017, "key": "h8 11 4 = 1", "today": [4, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1018, "key": "h8 11 4 = 2", "today": [6, 4], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 2"}
+{"index": 1018, "key": "h8 11 4 = 2", "today": [7, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1020, "key": "h8 7 1 = 2", "today": [4, 1], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with x = 1"}
+{"index": 1020, "key": "h8 7 1 = 2", "today": [5, 1], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1021, "key": "h8 7 1 = 4", "today": [8, 1], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with x = 2"}
+{"index": 1023, "key": "h8 9 10 = 1", "today": [3, 10], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1"}
+{"index": 1023, "key": "h8 9 10 = 1", "today": [4, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1024, "key": "h8 9 10 = 2", "today": [6, 10], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 2"}
+{"index": 1024, "key": "h8 9 10 = 2", "today": [7, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1027, "key": "h9 10 3 = 2", "today": [4, 3], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 1027, "key": "h9 10 3 = 2", "today": [5, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1028, "key": "h9 10 3 = 3", "today": [6, 3], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 1028, "key": "h9 10 3 = 3", "today": [7, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1030, "key": "h9 10 10 = 1", "today": [2, 10], "want": "yes", "first": "has a result: 1, by alternative 2 of 2, with x = 1"}
+{"index": 1030, "key": "h9 10 10 = 1", "today": [3, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1031, "key": "h9 10 10 = 2", "today": [4, 10], "want": "yes", "first": "has a result: 2, by alternative 2 of 2, with x = 2"}
+{"index": 1031, "key": "h9 10 10 = 2", "today": [5, 10], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1034, "key": "h9 4 5 = 3", "today": [6, 5], "want": "yes", "first": "has a result: 3, by alternative 2 of 2, with x = 3"}
+{"index": 1034, "key": "h9 4 5 = 3", "today": [5, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1035, "key": "h9 4 5 = 6", "today": [6, 5], "want": "yes", "first": "has a result: 6, by alternative 1 of 2, with x = 3"}
+{"index": 1035, "key": "h9 4 5 = 6", "today": [5, 5], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1037, "key": "h10 12 7 = 2", "today": [14, 7], "want": "yes", "first": "has a result: 2, by alternative 2 of 3, with x = 2"}
+{"index": 1037, "key": "h10 12 7 = 2", "today": [13, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1037, "key": "h10 12 7 = 2", "today": [8, 7], "want": "yes", "first": "has a result: 2, by alternative 3 of 3, with x = 1"}
+{"index": 1037, "key": "h10 12 7 = 2", "today": [9, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1038, "key": "h10 12 7 = 3", "today": [21, 7], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with x = 3"}
+{"index": 1038, "key": "h10 12 7 = 3", "today": [20, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1040, "key": "h10 4 9 = 1", "today": [7, 9], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1"}
+{"index": 1040, "key": "h10 4 9 = 1", "today": [6, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1041, "key": "h10 4 9 = 2", "today": [7, 9], "want": "yes", "first": "has a result: 2, by alternative 1 of 3, with x = 1"}
+{"index": 1041, "key": "h10 4 9 = 2", "today": [6, 9], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1044, "key": "h10 8 7 = 3", "today": [21, 7], "want": "yes", "first": "has a result: 3, by alternative 2 of 3, with x = 3"}
+{"index": 1044, "key": "h10 8 7 = 3", "today": [20, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1045, "key": "h10 8 7 = 6", "today": [20, 7], "want": "yes", "first": "has a result: 6, by alternative 3 of 3, with x = 3"}
+{"index": 1045, "key": "h10 8 7 = 6", "today": [19, 7], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1047, "key": "h11 0 3 = 1", "today": [5, 3], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1"}
+{"index": 1047, "key": "h11 0 3 = 1", "today": [4, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1048, "key": "h11 0 3 = 6", "today": [10, 3], "want": "yes", "first": "has a result: 6, by alternative 3 of 3, with x = 3"}
+{"index": 1048, "key": "h11 0 3 = 6", "today": [9, 3], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1050, "key": "h11 11 4 = 1", "today": [5, 4], "want": "yes", "first": "has a result: 1, by alternative 2 of 3, with x = 1"}
+{"index": 1050, "key": "h11 11 4 = 1", "today": [6, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1051, "key": "h11 11 4 = 4", "today": [13, 4], "want": "yes", "first": "has a result: 4, by alternative 1 of 3, with x = 2"}
+{"index": 1051, "key": "h11 11 4 = 4", "today": [12, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1051, "key": "h11 11 4 = 4", "today": [8, 4], "want": "yes", "first": "has a result: 4, by alternative 3 of 3, with x = 2"}
+{"index": 1051, "key": "h11 11 4 = 4", "today": [9, 4], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1054, "key": "h11 5 6 = 4", "today": [8, 6], "want": "yes", "first": "has a result: 4, by alternative 3 of 3, with x = 2"}
+{"index": 1054, "key": "h11 5 6 = 4", "today": [7, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1055, "key": "h11 5 6 = 6", "today": [10, 6], "want": "yes", "first": "has a result: 6, by alternative 3 of 3, with x = 3"}
+{"index": 1055, "key": "h11 5 6 = 6", "today": [9, 6], "want": "no", "first": "this value is excluded, since no alternative has it:"}
+{"index": 1057, "key": "shared 3 3 0 = 9", "today": [3, 9, 0], "want": "yes", "first": "has a result: 9, with aMon = 4, aTue = 4, bMon = 0 and bTue = 1"}
+{"index": 1057, "key": "shared 3 3 0 = 9", "today": [3, 8, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1058, "key": "shared 3 3 0 = 10", "today": [3, 10, 0], "want": "yes", "first": "has a result: 10, with aMon = 1, aTue = 3, bMon = 4 and bTue = 2"}
+{"index": 1058, "key": "shared 3 3 0 = 10", "today": [3, 9, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1060, "key": "shared 3 3 2 = 9", "today": [3, 9, 2], "want": "yes", "first": "has a result: 9, with aMon = 1, aTue = 2, bMon = 4 and bTue = 2"}
+{"index": 1060, "key": "shared 3 3 2 = 9", "today": [3, 8, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1061, "key": "shared 3 3 2 = 10", "today": [3, 10, 2], "want": "yes", "first": "has a result: 10, with aMon = 2, aTue = 2, bMon = 4 and bTue = 2"}
+{"index": 1061, "key": "shared 3 3 2 = 10", "today": [3, 9, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1063, "key": "shared 3 9 0 = 4", "today": [0, 9, 0], "want": "yes", "first": "has a result: 4, with aMon = 0, aTue = 2, bMon = 0 and bTue = 2"}
+{"index": 1063, "key": "shared 3 9 0 = 4", "today": [1, 9, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1064, "key": "shared 3 9 0 = 5", "today": [1, 9, 0], "want": "yes", "first": "has a result: 5, with aMon = 0, aTue = 2, bMon = 1 and bTue = 2"}
+{"index": 1064, "key": "shared 3 9 0 = 5", "today": [2, 9, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1067, "key": "shared 3 9 2 = 4", "today": [0, 9, 2], "want": "yes", "first": "has a result: 4, with aMon = 0, aTue = 2, bMon = 0 and bTue = 2"}
+{"index": 1067, "key": "shared 3 9 2 = 4", "today": [1, 9, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1069, "key": "shared 3 9 2 = 13", "today": [3, 13, 2], "want": "yes", "first": "has a result: 13, with aMon = 4, aTue = 4, bMon = 3 and bTue = 2"}
+{"index": 1069, "key": "shared 3 9 2 = 13", "today": [3, 12, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1071, "key": "shared 3 13 0 = 5", "today": [1, 13, 0], "want": "yes", "first": "has a result: 5, with aMon = 0, aTue = 2, bMon = 1 and bTue = 2"}
+{"index": 1071, "key": "shared 3 13 0 = 5", "today": [2, 13, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1073, "key": "shared 3 13 0 = 13", "today": [3, 13, 1], "want": "yes", "first": "has a result: 13, with aMon = 3, aTue = 4, bMon = 4 and bTue = 2"}
+{"index": 1075, "key": "shared 3 13 2 = 4", "today": [0, 13, 2], "want": "yes", "first": "has a result: 4, with aMon = 0, aTue = 2, bMon = 0 and bTue = 2"}
+{"index": 1075, "key": "shared 3 13 2 = 4", "today": [1, 13, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1076, "key": "shared 3 13 2 = 6", "today": [2, 13, 2], "want": "yes", "first": "has a result: 6, with aMon = 0, aTue = 2, bMon = 2 and bTue = 2"}
+{"index": 1080, "key": "shared 7 3 2 = 12", "today": [7, 12, 2], "want": "yes", "first": "has a result: 12, with aMon = 3, aTue = 3, bMon = 4 and bTue = 2"}
+{"index": 1080, "key": "shared 7 3 2 = 12", "today": [7, 11, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1081, "key": "shared 7 3 2 = 13", "today": [7, 13, 2], "want": "yes", "first": "has a result: 13, with aMon = 4, aTue = 4, bMon = 3 and bTue = 2"}
+{"index": 1081, "key": "shared 7 3 2 = 13", "today": [7, 12, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1083, "key": "shared 7 9 0 = 4", "today": [0, 9, 0], "want": "yes", "first": "has a result: 4, with aMon = 0, aTue = 2, bMon = 0 and bTue = 2"}
+{"index": 1083, "key": "shared 7 9 0 = 4", "today": [1, 9, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1084, "key": "shared 7 9 0 = 5", "today": [1, 9, 0], "want": "yes", "first": "has a result: 5, with aMon = 0, aTue = 2, bMon = 1 and bTue = 2"}
+{"index": 1084, "key": "shared 7 9 0 = 5", "today": [2, 9, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1086, "key": "shared 7 9 2 = 4", "today": [0, 9, 2], "want": "yes", "first": "has a result: 4, with aMon = 0, aTue = 2, bMon = 0 and bTue = 2"}
+{"index": 1086, "key": "shared 7 9 2 = 4", "today": [1, 9, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1087, "key": "shared 7 9 2 = 13", "today": [7, 13, 2], "want": "yes", "first": "has a result: 13, with aMon = 4, aTue = 4, bMon = 3 and bTue = 2"}
+{"index": 1087, "key": "shared 7 9 2 = 13", "today": [7, 12, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1089, "key": "shared 7 13 0 = 9", "today": [4, 13, 0], "want": "yes", "first": "has a result: 9, with aMon = 4, aTue = 4, bMon = 0 and bTue = 1"}
+{"index": 1089, "key": "shared 7 13 0 = 9", "today": [5, 13, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1090, "key": "shared 7 13 0 = 13", "today": [7, 13, 1], "want": "yes", "first": "has a result: 13, with aMon = 3, aTue = 4, bMon = 4 and bTue = 2"}
+{"index": 1092, "key": "shared 7 13 2 = 4", "today": [0, 13, 2], "want": "yes", "first": "has a result: 4, with aMon = 0, aTue = 2, bMon = 0 and bTue = 2"}
+{"index": 1092, "key": "shared 7 13 2 = 4", "today": [1, 13, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1093, "key": "shared 7 13 2 = 5", "today": [1, 13, 2], "want": "yes", "first": "has a result: 5, with aMon = 0, aTue = 2, bMon = 1 and bTue = 2"}
+{"index": 1093, "key": "shared 7 13 2 = 5", "today": [2, 13, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1098, "key": "shared 9 9 0 = 4", "today": [0, 9, 0], "want": "yes", "first": "has a result: 4, with aMon = 0, aTue = 2, bMon = 0 and bTue = 2"}
+{"index": 1098, "key": "shared 9 9 0 = 4", "today": [1, 9, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1099, "key": "shared 9 9 0 = 9", "today": [4, 9, 0], "want": "yes", "first": "has a result: 9, with aMon = 4, aTue = 4, bMon = 0 and bTue = 1"}
+{"index": 1099, "key": "shared 9 9 0 = 9", "today": [5, 9, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1101, "key": "shared 9 9 2 = 5", "today": [1, 9, 2], "want": "yes", "first": "has a result: 5, with aMon = 0, aTue = 2, bMon = 1 and bTue = 2"}
+{"index": 1101, "key": "shared 9 9 2 = 5", "today": [2, 9, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1102, "key": "shared 9 9 2 = 7", "today": [3, 9, 2], "want": "yes", "first": "has a result: 7, with aMon = 0, aTue = 2, bMon = 3 and bTue = 2"}
+{"index": 1102, "key": "shared 9 9 2 = 7", "today": [4, 9, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1104, "key": "shared 9 13 0 = 7", "today": [3, 13, 0], "want": "yes", "first": "has a result: 7, with aMon = 0, aTue = 2, bMon = 3 and bTue = 2"}
+{"index": 1104, "key": "shared 9 13 0 = 7", "today": [4, 13, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1105, "key": "shared 9 13 0 = 9", "today": [4, 13, 0], "want": "yes", "first": "has a result: 9, with aMon = 4, aTue = 4, bMon = 0 and bTue = 1"}
+{"index": 1105, "key": "shared 9 13 0 = 9", "today": [5, 13, 0], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1107, "key": "shared 9 13 2 = 6", "today": [2, 13, 2], "want": "yes", "first": "has a result: 6, with aMon = 0, aTue = 2, bMon = 2 and bTue = 2"}
+{"index": 1107, "key": "shared 9 13 2 = 6", "today": [3, 13, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}
+{"index": 1108, "key": "shared 9 13 2 = 7", "today": [3, 13, 2], "want": "yes", "first": "has a result: 7, with aMon = 0, aTue = 2, bMon = 3 and bTue = 2"}
+{"index": 1108, "key": "shared 9 13 2 = 7", "today": [4, 13, 2], "want": "no", "first": "this value is excluded, since these can't hold together:"}

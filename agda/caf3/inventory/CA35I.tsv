@@ -1,0 +1,12 @@
+# Step CA35I. ../gate.py explains the kinds.
+driver	ca35i/Main.agda	--cubical-compatible	CA35I.Program as a program; what ca35i/run.py compares and times
+library	ca35i/ca35i.agda-lib	name: cleap-agda-ca35i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35I/Bundles.agda	--safe --cubical-compatible
+core-root	clients/CA35I/Changed.agda	--safe --cubical-compatible
+core-root	clients/CA35I/Right.agda	--safe --cubical-compatible
+core-root	clients/CA35I/Whole.agda	--safe --cubical-compatible
+support-root	clients/CA35I/Controls.agda	--safe --cubical-compatible	requests and replies as text, by computation
+support-root	clients/CA35I/Program.agda	--safe --cubical-compatible	the bundle queries as a client of Saved.Driver; what ca35i/run.py compares and times when compiled
+refused	test/refused/CA35I/ForgottenBound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35I/OneCallShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35I/WiderBound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
