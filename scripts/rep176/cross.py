@@ -4,6 +4,7 @@
     python3 scripts/rep176/cross.py region LIST OTHER              the region, what stays, and the protected tails in it
     python3 scripts/rep176/cross.py plain LIST OTHER               lower bounds without branching
     python3 scripts/rep176/cross.py branch LIST OTHER              one bound for each protected tail that is left out first
+    python3 scripts/rep176/cross.py deep LIST OTHER SECONDS OUT    the cases that are open after `branch`, split further
     python3 scripts/rep176/cross.py cuts LIST OTHER SECONDS OUT    bounds with odd sets of demands
     python3 scripts/rep176/cross.py walk LIST OTHER SECONDS SEED   exact searches in parts of the region, with equal exchanges
     python3 scripts/rep176/cross.py forced LIST OTHER SECONDS SIZE  each protected tail left out in turn, and the shortest repair near it
@@ -34,6 +35,12 @@ The plan, committed before the first run on this region, after trials on the reg
 6. `walk`, four runs of 20 minutes with the seeds 1 to 4, one thread each. Each step frees 80 tails that are near each other, and
    searches for the shortest completion, 20 s at most. If it has as many tails, random prices choose a different one, 3 s at most.
 7. `whole`, once, 30 minutes with four threads.
+
+A second plan, after steps 1 to 3 and before the first run of its own. Step 3 gave 1,055, and settled 34 of 56 cases: there every
+completion has 1,059 tails or more. `deep` splits the other 22, once, three hours, three processes. A case with a bound under 1,059 is
+split by one tail that is left out, or else is there. Six tails are tried, whose value in the solution is nearest to a half: four
+protected ones, if there are any, and two others. The split counts whose smaller gain is largest. The case with the lowest bound is
+always next. `OUT` gets all cases, so that others can check them. If no case is left, LIST can't be shortened in the region.
 
 Success is a completion with 1,058 tails, which is checked against all demands, or a bound of 1,055 or more. A search that ends by its
 time says so and proves nothing.
@@ -73,7 +80,7 @@ class Region:
     def bound(self, omit=(), stay=(), out=False, guard=False, cuts=(), seconds=600.0, start=None):
         """The least number of tails, by a linear program. The answer: the checked bound, the solution and the weights."""
         stay = set(stay)
-        assert stay <= self.free and not stay & set(omit)
+        assert not stay & set(omit)
         done = {d for w in stay for d in ASKS[w]}
         demands = [d for d in self.open if d not in done]
         place = {d: i for i, d in enumerate(demands)}
@@ -170,6 +177,72 @@ def branch(r):
         least.append(value)
         print(f"case {i + 1}, without {TAILS[w] or '0'}: {value:.3f}, {time.time() - begin:.0f} s", flush=True)
     print(f"all cases: {min(least):.3f} or more")
+
+
+def split(task):
+    """A case, split by the best of some tails: that tail, and the bound without it and with it."""
+    omit, stay = task
+    _, _, x, _, _ = HERE.bound(omit=omit, stay=stay, out=True)
+    known, half = set(omit) | set(stay), {w: abs(v - 0.5) for w, v in x.items() if 0.02 < v < 0.98}
+    order = sorted((w for w in half if w not in known), key=lambda w: (half[w], w))
+    guard = [w for w in order if w in HERE.guard][:4]
+    best = None
+    for w in guard + [w for w in order if w not in guard][:6 - len(guard)]:
+        a, b = HERE.bound(omit=omit + [w], stay=stay, out=True)[:2], HERE.bound(omit=omit, stay=stay + [w], out=True)[:2]
+        score = (min(a[0], b[0], GOAL), a[0] + b[0])
+        if best is None or score > best[0]:
+            best = score, w, a, b
+    return task, best
+
+
+HERE, GOAL = None, 1059
+
+
+def deep(r, seconds, out):
+    import heapq
+    import json
+    from multiprocessing import Pool
+    global HERE
+    HERE = r
+    assert len(r.free) == GOAL
+    begin, tree, heap = time.time(), [], []
+    alone = {w: r.bound(omit=[w], out=True)[0] for w in r.guard}
+    order = sorted(r.guard, key=lambda w: (-alone[w], w))
+
+    def add(omit, stay, value, least):
+        tree.append({"omit": [TAILS[w] for w in omit], "stay": [TAILS[w] for w in stay], "value": value, "least": least, "split": None})
+        if least < GOAL:
+            heapq.heappush(heap, (value, len(tree) - 1, omit, stay))
+
+    for i, w in enumerate(order):
+        add([w], order[:i], *r.bound(omit=[w], stay=order[:i], out=True)[:2])
+    print(f"{len(tree)} cases, {len(heap)} open, {time.time() - begin:.0f} s", flush=True)
+    with Pool(3) as pool:
+        running, said = {}, 0
+        while (heap or running) and time.time() - begin < seconds:
+            while heap and len(running) < 3:
+                value, i, omit, stay = heapq.heappop(heap)
+                running[i] = value, pool.apply_async(split, ((omit, stay),))
+            for i, (_, job) in list(running.items()):
+                if job.ready():
+                    del running[i]
+                    (omit, stay), best = job.get()
+                    if best is None:
+                        print("a solution without halves, to be looked at:", omit, stay, flush=True)
+                        continue
+                    _, w, a, b = best
+                    tree[i]["split"] = TAILS[w]
+                    add(omit + [w], stay, *a), add(omit, stay + [w], *b)
+                    if len(tree) >= said + 20:
+                        said = len(tree)
+                        low = min([h[0] for h in heap] + [v for v, _ in running.values()], default=GOAL)
+                        print(f"{len(tree)} cases, {len(heap) + len(running)} open, bound {low:.3f}, {time.time() - begin:.0f} s", flush=True)
+                        Path(out).write_text(json.dumps(tree))
+            time.sleep(0.05)
+        low = min([h[0] for h in heap] + [v for v, _ in running.values()], default=GOAL)
+        print(f"end: {len(tree)} cases, {len(heap) + len(running)} open, bound {low:.3f}, {time.time() - begin:.0f} s", flush=True)
+        Path(out).write_text(json.dumps(tree))
+        pool.terminate()
 
 
 def cycles(r, x):
@@ -368,6 +441,8 @@ if __name__ == "__main__":
         plain(here)
     elif command == "branch":
         branch(here)
+    elif command == "deep":
+        deep(here, float(more[0]), more[1])
     elif command == "cuts":
         cuts(here, float(more[0]), more[1])
     elif command == "walk":
