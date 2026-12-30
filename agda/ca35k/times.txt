@@ -1,0 +1,46 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | turns | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.83 (0.74-1.25) | 0.07 | 0.05
+a wheel of 5 blocks and a hub | the client alone | 1.64 (1.51-2.13) | 1.37 | 0.09
+a wheel of 5 blocks and a hub | the queue first | 2.04 (1.67-2.46) | 1.71 | 0.09
+a wheel of 5 blocks and a hub | the client's pairs, then the queue | 1.56 (1.42-2.34) | 1.44 | 0.10
+a wheel of 5 blocks and a hub | the client's pairs, then the queue, one order | 1.62 (1.44-2.02) | 1.44 | 0.10
+a wheel of 5 blocks and a hub | the client's pairs, then the queue, each set once | 1.83 (1.67-2.37) | 1.73 | 0.10
+a wheel of 5 blocks and a hub | reading, and each set once | 1.16 (0.99-1.39) | 0.54 | 0.08
+a wheel of 5 blocks and a hub | one solve each in turn | 2.23 (1.71-2.46) | 1.80 | 0.11
+14 + 13 + 13 planes | the client alone | 767.36 (753.23-1044.63) | 843.79 | 0.99
+14 + 13 + 13 planes | the queue first | 1241.36 (1235.98-1293.18) | 1215.15 | 1.52
+14 + 13 + 13 planes | the client's pairs, then the queue | 3482.61 (3401.84-3602.25) | 2437.67 | 1.66
+14 + 13 + 13 planes | the client's pairs, then the queue, one order | 2799.43 (2736.48-3441.80) | 2425.99 | 1.56
+14 + 13 + 13 planes | the client's pairs, then the queue, each set once | 4557.49 (4436.48-4594.51) | 4915.46 | 1.89
+14 + 13 + 13 planes | reading, and each set once | 1085.84 (1047.58-1544.53) | 2501.90 | 0.94
+14 + 13 + 13 planes | one solve each in turn | 2694.80 (2616.44-3031.95) | 1761.82 | 4.66
+40 lines in five directions | the client alone | 423.70 (414.07-525.61) | 589.80 | 0.57
+40 lines in five directions | the queue first | 1776.36 (1759.93-1896.10) | 1910.71 | 1.85
+40 lines in five directions | the client's pairs, then the queue | 2940.72 (2867.47-3574.43) | 3682.07 | 1.23
+40 lines in five directions | the client's pairs, then the queue, one order | 2599.83 (2558.04-2728.82) | 3761.07 | 1.15
+40 lines in five directions | the client's pairs, then the queue, each set once | 4104.77 (4092.26-4262.55) | 6129.11 | 1.55
+40 lines in five directions | reading, and each set once | 1038.03 (1030.88-1056.82) | 2470.92 | 0.93
+40 lines in five directions | one solve each in turn | 2959.87 (2896.71-3057.36) | 3432.55 | 5.44
+40 blocks in a path | the client alone | 29.96 (29.20-34.07) | 94.37 | 2.09
+40 blocks in a path | the queue first | 41.63 (38.43-70.86) | 101.03 | 2.74
+40 blocks in a path | the client's pairs, then the queue | 35.61 (34.56-50.46) | 100.70 | 2.74
+40 blocks in a path | the client's pairs, then the queue, one order | 35.09 (34.31-37.93) | 100.70 | 2.74
+40 blocks in a path | the client's pairs, then the queue, each set once | 1094.59 (1066.53-1106.55) | 2587.62 | 2.74
+40 blocks in a path | reading, and each set once | 1067.63 (1036.96-1452.24) | 2504.77 | 2.02
+40 blocks in a path | one solve each in turn | 42.54 (37.46-57.62) | 105.46 | 3.38
+40 blocks with two images | the client alone | 12.41 (11.92-22.99) | 22.09 | 0.61
+40 blocks with two images | the queue first | 370.41 (362.23-390.92) | 432.56 | 1.28
+40 blocks with two images | the client's pairs, then the queue | 14.88 (14.04-23.12) | 28.57 | 1.27
+40 blocks with two images | the client's pairs, then the queue, one order | 15.22 (13.89-19.47) | 28.57 | 1.27
+40 blocks with two images | the client's pairs, then the queue, each set once | 1091.77 (1060.55-1105.70) | 2580.32 | 1.27
+40 blocks with two images | reading, and each set once | 1080.75 (1058.91-1096.77) | 2559.68 | 0.95
+40 blocks with two images | one solve each in turn | 78.08 (73.89-150.65) | 82.03 | 2.03
+10 blocks with one bit each | the client alone | 17.63 (16.19-23.79) | 29.16 | 0.11
+10 blocks with one bit each | the queue first | 15.55 (14.83-19.90) | 33.22 | 0.21
+10 blocks with one bit each | the client's pairs, then the queue | 28.48 (27.63-32.61) | 37.01 | 0.22
+10 blocks with one bit each | the client's pairs, then the queue, one order | 22.49 (22.00-23.94) | 32.41 | 0.20
+10 blocks with one bit each | the client's pairs, then the queue, each set once | 44.61 (43.32-60.22) | 74.74 | 0.28
+10 blocks with one bit each | reading, and each set once | 19.19 (18.89-26.94) | 39.16 | 0.20
+10 blocks with one bit each | one solve each in turn | 23.52 (23.00-31.46) | 34.81 | 0.38
