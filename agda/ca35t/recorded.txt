@@ -1,0 +1,56 @@
+compared: 30037 texts. The one form, the form of the form, three answers for each number by CA34T's reader from both, and what the strict reader says to both
+text | texts | can't be decoded | accepted | accepted, other form | shorter after | longer after
+as CA34T writes it | 1500 | 0 | 1500 | 0 | 0 | 0
+a place that no request has, asked for twice | 1500 | 0 | 1500 | 1500 | 1500 | 0
+changed: cut off | 1500 | 1500 | 0 | 0 | 0 | 0
+changed: one symbol changed | 1500 | 1233 | 156 | 0 | 1 | 0
+changed: one symbol more | 1500 | 1409 | 0 | 0 | 0 | 0
+changed: something behind | 1500 | 1500 | 0 | 0 | 0 | 0
+changed: the number of references one larger | 1500 | 1500 | 0 | 0 | 0 | 0
+changed: one reference more, to the place behind the last | 1500 | 0 | 0 | 0 | 0 | 0
+changed: the number of references one smaller | 1402 | 1402 | 0 | 0 | 0 | 0
+changed: a reference changed to one far behind the places | 1402 | 0 | 0 | 0 | 0 | 0
+changed: a reference changed to a miss | 1402 | 0 | 1402 | 125 | 105 | 0
+changed: a place more, without a reference | 1500 | 0 | 1500 | 1500 | 1500 | 0
+changed: another version | 1500 | 0 | 0 | 0 | 0 | 0
+changed: another fuel | 1500 | 0 | 0 | 0 | 0 | 0
+changed: another first decision | 1500 | 0 | 0 | 0 | 0 | 0
+changed: another plan | 1500 | 0 | 0 | 0 | 0 | 0
+changed: CA33T's text for the same numbers | 1500 | 1500 | 0 | 0 | 0 | 0
+places in any order | 318 | 0 | 318 | 195 | 0 | 0
+a place that lost its references | 318 | 0 | 318 | 318 | 318 | 0
+places that stand twice | 699 | 0 | 699 | 699 | 699 | 0
+a place for each number | 699 | 0 | 699 | 568 | 568 | 0
+twice, unused, of no request, and in any order | 699 | 0 | 699 | 699 | 699 | 0
+a place twice, and a reference to no place | 699 | 0 | 0 | 0 | 0 | 0
+changed: the last place left out, and its references kept | 699 | 0 | 0 | 0 | 0 | 0
+changed: a reference changed to any place | 699 | 0 | 699 | 60 | 29 | 0
+eleven places, the first one needed last and often | 1 | 0 | 1 | 1 | 0 | 1
+all | 30037 | 10044 | 9491 | 5665 | 5419 | 1
+refused: 6 malformed requests
+what one request enters: steps to a place (at), steps of the index along keys (meet), places put in (put), steps that make keys (spell), numbers of the text read, by their digits
+request | places | references | symbols | places after | symbols after | way | at | meet | put | spell | digits read
+16 places, in the form | 16 | 16 | 109615 | 16 | 109615 | normalise | 136 | 220 | 35 | 89 | 55190
+16 places, in the form | 16 | 16 | 109615 | 16 | 109615 | CA34T's reader | 136 | 876881 | 16129 | 0 | 102484
+16 places, in the form | 16 | 16 | 109615 | 16 | 109615 | strict reader | 272 | 877101 | 16164 | 89 | 157674
+256 places, in the form | 256 | 256 | 344974 | 256 | 344974 | normalise | 32896 | 7738 | 1525 | 2540 | 173909
+256 places, in the form | 256 | 256 | 344974 | 256 | 344974 | CA34T's reader | 32896 | 11347363 | 208704 | 0 | 221203
+256 places, in the form | 256 | 256 | 344974 | 256 | 344974 | strict reader | 65792 | 11355101 | 210229 | 2540 | 395112
+1024 places, in the form | 1024 | 1024 | 1098409 | 1024 | 1098409 | normalise | 524800 | 37986 | 8108 | 11609 | 554096
+1024 places, in the form | 1024 | 1024 | 1098409 | 1024 | 1098409 | CA34T's reader | 524800 | 43428271 | 798738 | 0 | 601390
+1024 places, in the form | 1024 | 1024 | 1098409 | 1024 | 1098409 | strict reader | 1049600 | 43466257 | 806846 | 11609 | 1155486
+1024 places, needed from the last on | 1024 | 1024 | 1098409 | 1024 | 1098409 | normalise | 524800 | 37990 | 8116 | 11631 | 554096
+1024 places, needed from the last on | 1024 | 1024 | 1098409 | 1024 | 1098409 | CA34T's reader | 524800 | 43494371 | 799937 | 0 | 601390
+1024 places, needed from the last on | 1024 | 1024 | 1098409 | 1024 | 1098409 | strict reader | 1049600 | 37990 | 8116 | 11631 | 1155486
+1024 places, needed from the last on | 1024 | 1024 | 1098409 | 1024 | 1098409 | CA34T's reader, after | 524800 | 43494371 | 799937 | 0 | 601390
+1024 places, 64 different ones | 1024 | 1024 | 1098409 | 64 | 159402 | normalise | 524800 | 925056 | 318 | 496640 | 554096
+1024 places, 64 different ones | 1024 | 1024 | 1098409 | 64 | 159402 | CA34T's reader | 524800 | 42480096 | 781296 | 0 | 601390
+1024 places, 64 different ones | 1024 | 1024 | 1098409 | 64 | 159402 | strict reader | 1049600 | 925056 | 318 | 496640 | 1155486
+1024 places, 64 different ones | 1024 | 1024 | 1098409 | 64 | 159402 | CA34T's reader, after | 33280 | 2655006 | 48831 | 0 | 127983
+1024 places, 64 of them needed 16 times | 1024 | 1024 | 1098364 | 64 | 159402 | normalise | 478816 | 925116 | 314 | 496640 | 554051
+1024 places, 64 of them needed 16 times | 1024 | 1024 | 1098364 | 64 | 159402 | CA34T's reader | 478816 | 2872933 | 52843 | 0 | 601345
+1024 places, 64 of them needed 16 times | 1024 | 1024 | 1098364 | 64 | 159402 | strict reader | 957632 | 925116 | 314 | 496640 | 1155396
+1024 places, 64 of them needed 16 times | 1024 | 1024 | 1098364 | 64 | 159402 | CA34T's reader, after | 33280 | 2872933 | 52843 | 0 | 127983
+64 places, needed 16 times, in the form | 64 | 1024 | 159402 | 64 | 159402 | normalise | 33280 | 925056 | 318 | 496640 | 80689
+64 places, needed 16 times, in the form | 64 | 1024 | 159402 | 64 | 159402 | CA34T's reader | 33280 | 2655006 | 48831 | 0 | 127983
+64 places, needed 16 times, in the form | 64 | 1024 | 159402 | 64 | 159402 | strict reader | 66560 | 3580062 | 49149 | 496640 | 208672
