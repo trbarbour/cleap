@@ -20,7 +20,7 @@ lake build Cleap.Bridge.NegFind Cleap.Bridge.GraphGenPair Cleap.Bridge.NegTableG
 ```
 
 - [ ] Run the same line again. It should end within seconds and build nothing.
-- [ ] Save the pages that you want to read: `doc/GETTING-STARTED.md`, `doc/TUTORIAL.md`, `scripts/lu6`, `scripts/lu7`, `scripts/lu8` and `scripts/lu9` are in the checkout. Links to other sites won't open.
+- [ ] Save the pages that you want to read: `doc/GETTING-STARTED.md`, `doc/TUTORIAL.md`, `scripts/lu6`, `scripts/lu7`, `scripts/lu8`, `scripts/lu9` and `scripts/lu10` are in the checkout. Links to other sites won't open.
 
 ## Without a network
 
