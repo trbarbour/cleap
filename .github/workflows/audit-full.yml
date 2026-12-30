@@ -160,7 +160,7 @@ jobs:
   # SK1: the modules that the audit examines, with all they import, written as text, compared with what was compiled, and
   # checked by a kernel of another make and by Lean's own (scripts/second-kernel/second_kernel.py). First its self-test:
   # a missing root, an altered declaration, an empty export and parts that don't make up the text are refused.
-  # I47: the text is judged in twelve parts, a machine for each. One machine would need more hours than GitHub gives a job.
+  # I47: the text is judged in 24 parts, a machine for each and six at a time. One machine would need more hours than GitHub gives a job.
   second-text:
     needs: memo-build
     if: github.event_name != 'pull_request'
@@ -206,7 +206,7 @@ jobs:
       fail-fast: false
       max-parallel: 6   # the other runs of the repository share the machines
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]   # `--join` fails if one is missing here
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]   # `--join` fails if one is missing here
     steps:
       - uses: actions/checkout@v7
       - name: Install Lean
@@ -230,7 +230,7 @@ jobs:
       - name: Both checkers on this part
         run: |
           zstd -q -d --rm "${{ runner.temp }}/second-kernel/export.ndjson.zst"
-          python3 scripts/second-kernel/second_kernel.py --work "${{ runner.temp }}/second-kernel" --part ${{ matrix.part }}/12
+          python3 scripts/second-kernel/second_kernel.py --work "${{ runner.temp }}/second-kernel" --part ${{ matrix.part }}/24
       - uses: actions/upload-artifact@v7
         with:
           name: second-judged-${{ matrix.part }}
