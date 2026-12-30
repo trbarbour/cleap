@@ -6,7 +6,7 @@
 
 **The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
 
-Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10). It was then tried on NixOS, and every block was made safe to repeat (section 11).
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10). It was then tried on NixOS, and every block was made safe to repeat (section 11). The whole guide then ran on NixOS, and it now warns about the row display and has a step for large amounts (section 12).
 
 This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
 
@@ -212,7 +212,40 @@ With the corrections all 26 blocks give the printed output both times (5 min 35 
 - **First friction there.** Without a channel, `nix-shell` prints an error that `nixpkgs` was not found, although all is well. The guide told the reader to stop at a Nix error. It now names this one, and says how to see that the shell is open.
 - **Not run there:** the two long proofs of step 4, and steps 8 and 9.
 
-## 12. Next
+## 12. The whole guide on NixOS, the row display, and large amounts
+
+**All of steps 1 to 9 now work on NixOS, with step 4's two long proofs.** The guest is that of section 11, on a new disk: 572 store paths, no Agda, emulated. After the shell was open once, the network was cut, the terminal closed and the shell opened again. Everything below that line ran offline, in the guide's order. Agda refused all five deliberate mistakes, and all 39 printed lines came back, also those that depend on the restores in steps 5 to 7.
+
+| Step | Emulated |
+| --- | ---: |
+| Clone | 1 min 10 s |
+| Copy the source and open the shell, all downloads included. The store grows to 5.7 GB | 8 min 44 s |
+| **Network cut.** Open the shell again in a new terminal | 44 s |
+| Compile and get the first answer | 14 min 31 s |
+| Step 4, without the long proofs | 44 s |
+| Step 4's proofs, `CA11H/Exact.agda` and `CA19F/Controls.agda` | 39 min 29 s |
+| Step 5, with its restore | 4 min 56 s |
+| Steps 6 and 7 | 15 min 51 s |
+| Step 8 | 3 min 58 s |
+| Step 9 | 2 min 56 s |
+
+Other checks ran beside the guest for part of the time. Natively the two proofs took 2 min 29 s (section 2), so these times say little about a real machine. The new commands on the row display ran there too, in a third terminal. Step 10 did not.
+
+**The row display.** [CA35I](REPORT-CA35I.md) found that a saved text is still accepted after the client writes its rows another way. The guide's client does it too. With `parts` exchanged, the old text gives `there` and then `1,0`, where it gave `0,1` before. The place in the search is right, but two notations end up in one list of answers. Step 7 now shows this, says to begin a new search after such a change, and restores the file. Whether the text should record the display is CA36I's question.
+
+**Large amounts.** The optional step 10 uses [CA19F.GivenAmount](../../agda/clients/CA19F/GivenAmount.agda), which Tim offered by name (#1563). The guide's revision doesn't have it, so the step has a copy of its own, at `001d878051e87f7514eb0b44309bd2989dde4260` (#1569). Steps 1 to 9 stay at `587cc97b`.
+
+| `change` for 4 ones and 2 twos, checked by Agda | Outcome |
+| --- | --- |
+| 4 due | The three payments of step 1 |
+| 1,000,000,000 due, as a number | `exhausted` without an answer, 5 s for the file |
+| 1,000,000 due, as `computed` | The same reply, 9 s, against 5 s for 1,000 |
+| 10,000,000 due, as `computed` | No reply. The check ended after 31 s, when a process here was killed for lack of memory |
+| Another number than the amount | Refused: `numᴸ t != sucᴸ (numᴸ t)`, with the module's name before `sucᴸ` |
+
+The new blocks of step 7, with the rest of that step, and those of step 10 ran twice each as printed, in fresh copies. The first check of step 10 took just under four minutes. The other steps have the same commands as in section 11.
+
+## 13. Next
 
 - **Open:** Tim's own first session. These runs are Claude's.
 - **Next exercise:** the first obstacle that Tim reports.
