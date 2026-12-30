@@ -62,9 +62,12 @@ def right(line: str, hours: int, grant: int, x: Input) -> bool:
         side = "less" if " less " in part else "more"
         nearest = (min(above) if above else None) if side == "more" else (max(below) if below else None)
         said[side] = True
-        for word, size, n in re.findall(r"(exactly |at least |)(\d+) (?:more|less) is (?:enough|needed) \((\d+)\)", part):
+        numbers = re.findall(r"(exactly |at least |)(\d+) (?:more|less) is (?:enough|needed) \((\d+)\)", part)
+        if not numbers and "undecided" not in part:
+            return False
+        for word, size, n in numbers:
             k = int(n)
-            if abs(k - today) != int(size):
+            if k != (today + int(size) if side == "more" else today - int(size)):
                 return False
             nearer = nearest is not None and abs(nearest - today) < abs(k - today)
             if word != "at least " and not good(k):
@@ -74,7 +77,24 @@ def right(line: str, hours: int, grant: int, x: Input) -> bool:
     return (said["more"] or not above) and (said["less"] or not below)
 
 
+def controls() -> None:
+    """The check tells a right line from wrong ones."""
+    good = "exactly 5 more is enough (1005), by alternative 1 of 2; exactly 5 less is enough (995), by alternative 1 of 2"
+    assert right(good, 40, 1000, "grant")
+    for bad in (
+        "exactly 5 less is enough (1005); exactly 5 more is enough (995)",
+        good.replace("5 more", "6 more"),
+        "exactly 10 more is enough (1010); exactly 5 less is enough (995)",
+        good.split("; ")[0],
+        "at least 6 more is needed (1006), and whether that is enough is undecided; exactly 5 less is enough (995)",
+        "no number helps while the other inputs stay as they are",
+        "another reply",
+    ):
+        assert not right(bad, 40, 1000, "grant"), bad
+
+
 def main() -> int:
+    controls()
     asked = requests()
     text = query() + "".join(
         f'#eval IO.println "{MARK}{h} {g} {x}"\n#logic_neg_find (changing := {x}) desk.replyAny (Request.any (desk.input (hours := {h}) (grant := {g}))) run\n'
