@@ -2349,6 +2349,43 @@ Reading it:
 - **A change built on another open change can't share a landing until it is refreshed.** #1417 held a commit of #1409. Once #1409 was in, #1417 had two merge bases with `main`, so the tool saw files of both languages in it and would have tested it alone. A merge of `main` into its branch cured that; #1425 got the same.
 - **The Agda studies run in nine jobs since #1380.** In the five Agda groups the longest study job took between 1,143 and 1,380 of its 1,800 seconds.
 
+### 3.29 The round of PRs 1439 and 1440 (29 and 30 December), from the API
+
+`scripts/merge-log.py`, for the changes that landed from #1433 to #1504, in landing order. 64 changes landed between 06:38 UTC on 29 December and 04:07 UTC on 30 December: 41 in the 9 groups below, and 23 alone. #1486 landed with `scripts/integrate.py`, the others with `scripts/batch_pilot.py`. The first five, #1433 to #1437, came before the round; #1435 to #1438 carry out choices that Tim made on 29 December. The list was compared with the first-parent history of `main`: no landing is missing. The script's table of 26 columns isn't copied here.
+
+| | 3.28 | now |
+|---|---:|---:|
+| changes | 54 | 64 |
+| landings an hour, from the start of the round | 7 (from 00:17 UTC) | 6 (from 18:44 UTC) |
+| first ready to landing, median, min | 41 | 62 |
+| the same, longest, min | 103 | 247 |
+| landed within 45 min of the first readiness | 32 of 54 | 22 of 64 |
+| ready changes in the queue, at most | 12 | 18 |
+| runner minutes on the change's own last run, median | 32 | 33 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #1444, #1445 | 29 Dec 19:21 | 14 | 16 | -0 | 1 | 14, 18 | 55 |
+| #1442, #1446, #1448 | 29 Dec 19:49 | 27 | 51 | -1 | 1 | 27, 84 | 26 |
+| #1449, #1451, #1454, #1456, #1458 | 29 Dec 20:16 | 28 | 42 | 15 | 1 | 28, 67 | 30 |
+| #1452, #1453, #1455, #1459, #1462, #1464 | 29 Dec 20:47 | 31 | 87 | 7 | 1 | 31, 154 | 23 |
+| #1461, #1463, #1467, #1470, #1471, #1465, #1472, #1460 | 29 Dec 21:19 | 21 | 68 | 9 | 1 | 21, 117 | 27 |
+| #1469, #1473, #1476, #1477, #1479 | 29 Dec 21:59 | 31 | 77 | 5 | 1 | 31, 130 | 22 |
+| #1475, #1468, #1478, #1483 | 29 Dec 23:40 | 23 | 38 | 11 | 1 | 23, 65 | 42 |
+| #1482, #1484 | 30 Dec 00:20 | 27 | 68 | -23 | 1 | 27, 87 | 70 |
+| #1490, #1485, #1492, #1493, #1494, #1497 | 30 Dec 00:58 | 27 | 140 | -15 | 1 | 27, 214 | 16 |
+
+Reading it:
+
+- **Every group was green at its first run.** The 9 groups took 229 minutes of the queue, against about 936 one after the other by the pilot's estimate.
+- **`main` lost its stored build, and that cost the most time.** From 20:45 UTC on `main`'s own runs found no store in GitHub's cache: the pull requests' stores, about 950 MB each, had pushed it out of the 10 GB. Each run compiled everything. Two were cut off at 90 minutes, and one lost its machine, which GitHub puts down to CPU or memory. When GitHub reported that one as failed, at 23:08, the queue stopped for 31 minutes, as rule K8 asks, until #1486 (I45) had landed. A build from nothing then took 143 and 147 minutes on the swap space, and one was still cut off at 150 minutes. #1489 (I46) lets a pull request store only what its base lacks, and gives the job 240 minutes.
+- **Swap space isn't a full cure.** `main`'s run on #1487 lost its machine all the same, 74 minutes into a build from nothing, and stopped the queue again from 03:21 to 03:34. With `main`'s store back it was green at the second attempt, and so were the other runs without a verdict. The cure is that `main` keeps its store.
+- **The longest waits, 238 and 247 minutes, weren't the queue's.** #1438 was held until its thread handed it over with Tim's choice. #1489 waited for #1486, then took one more commit.
+- **A change that must go alone can keep a group small.** #1482 and #1484 formed a group of two, because #1489 was ready, had been passed once, and may not be passed a second time.
+- **The Agda studies run in eleven jobs since #1496.** With nine, three jobs passed 1,600 of their 1,800 seconds in one evening. One directory, CA25Q, had a proof of 309 seconds; the same statement is now proved in under 6.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in

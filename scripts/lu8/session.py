@@ -79,7 +79,7 @@ def first_session() -> Iterator[Step]:
 def tutorial() -> Iterator[Step]:
     path = "doc/TUTORIAL.md"
     every = blocks(path)
-    kinds = ["sh", "lean", "sh", "lean", "lean", "sh", "lean", "lean", "lean", "text"]
+    kinds = ["sh", "lean", "sh", "lean", "lean", "sh", "lean", "lean", "lean", "text", "lean", "text"]
     assert [b.kind for b in every] == kinds, "the tutorial has other blocks now"
     file, hours = '"$work/FirstQuery.lean"', '"$work/Hours.lean"'
     lean = f"lake env lean {file}\n"
@@ -103,6 +103,7 @@ def tutorial() -> Iterator[Step]:
     yield Step(f"{path}: 4, the query", ask + more(every[6].text), ("no result at this input, since", "5 ≤ a + b", "a ≤ 1", "b ≤ 1"))
     yield Step(f"{path}: 4, one total", more(every[7].text), ("this value is excluded", "the requested value: 7 ≤ a + b"))
     yield Step(f"{path}: 4, how much is missing", more(every[8].text), (every[9].text.rstrip("\n"),))
+    yield Step(f"{path}: 4, how much is excluded", more(every[10].text), ("certified: no result at this input", every[11].text.rstrip("\n")))
 
 
 def steps() -> list[Step]:
