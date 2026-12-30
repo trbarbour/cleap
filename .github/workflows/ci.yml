@@ -82,8 +82,9 @@ jobs:
     # newest Lake cache is saved) took 21 minutes on 19 December and grows with each brief;
     # 30 cut such runs off. 90 since I6 (doc/TASK-I6.md C1): the Lake store starts cold, and a cold
     # build of the whole tree was near 60 minutes on two cores (the private repository's runners; 4 vCPU since it
-    # went public); 90 still stops a build that hangs.
-    timeout-minutes: 90
+    # went public). 150 since I45 (doc/trace/I45.md): on four cores a cold build took 59 minutes on 29 December, before
+    # a round with large certificates. It is still there to stop a build that hangs.
+    timeout-minutes: 150
     env:
       # CB4: the one switch of this workflow, with the input's default above. Every run but a manual one takes it.
       LIVE_SET: ${{ inputs.live-set || 'traces' }}
@@ -235,6 +236,19 @@ jobs:
       - name: Note that the build starts afresh
         continue-on-error: ${{ env.LIVE_SET == 'recording' }}
         run: python3 scripts/lake_live.py begin "$RUNNER_TEMP/live-token"
+
+      # I45: four modules are compiled at a time and the largest certificates take 5 to 8 GB each. When all are due at
+      #      once, in a build from nothing, that is more than the machine's 16 GB, and the machine is lost without a
+      #      verdict. Swap space changes how long a build may take, not what it says; without it the build goes on.
+      - name: Add swap space for the largest modules
+        run: |
+          at=$(df --output=avail,target / /mnt 2>/dev/null | tail -n +2 | sort -n | tail -1 | awk '{print $2}')
+          f="${at%/}/build-swap"
+          if sudo fallocate -l 24G "$f" && sudo chmod 600 "$f" && sudo mkswap "$f" > /dev/null && sudo swapon "$f"; then
+            free -g
+          else
+            sudo rm -f "$f"; echo "::warning::no swap space was added"; df -h
+          fi
 
       # C2: build on the pinned toolchain, warnings are errors, so a `sorry`
       #     warning or a failing `#guard` test fails the build. This is the one job that sees a fresh
