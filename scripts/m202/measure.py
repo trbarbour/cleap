@@ -187,7 +187,7 @@ QUERIES = [
     ),
     Query(
         "choice",
-        "match",
+        "partner",
         f"let b : N := free; (atom!(need ≤ b) &> atom!(b ≤ 20) &> {MATCH}) <|> (let y : N := {Y}; {ADD} y y)",
         lambda n: {b - 1 if b else 1 for b in range(n, 21)} | {2 * y for y in ys(n)},
         (None, way("b z", LOW, HIGH, result=lambda v: 2 * v["z"])),
