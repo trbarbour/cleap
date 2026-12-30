@@ -27,7 +27,7 @@ from statistics import median
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-JOBS = os.cpu_count() or 1
+JOBS = int(os.environ.get("JOBS", os.cpu_count() or 1))
 SEED = 191
 HEAD = "import Ways\nopen Cleap.Bridge.NegTable\n"
 FAR = 16

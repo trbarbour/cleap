@@ -44,7 +44,7 @@ namespace Cleap.Bridge.M191Client
 #logic_graph three public k
 #logic_neg_table three rules [guardAtom, letFree, guardsClash, alternatives]
 
-/-- **Evidence that isn't read**: `2a = 2b + 1` has no solution, and no sum of its rows shows that. -/
+/-- **An alternative that no sum refutes**: `2a = 2b + 1` has no solution, but adding up its rows doesn't show that. With a number for the result it does. -/
 @[logic] def odd : N :=
   let low : N := free; let a : N := free; let b : N := free
   (atom!(a ≤ low) &> a) <|> (atom!(2 * a = 2 * b + 1) &> a)

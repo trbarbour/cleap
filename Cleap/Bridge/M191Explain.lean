@@ -58,7 +58,7 @@ structure Said where
 /-- **An explanation that the kernel checked.** -/
 structure Explained where
   /-- The requested value. Without one every part is `nothing`. -/
-  value? : Option Nat
+  requested : Option Nat
   scope : Joint
   ways : List Said
 
@@ -97,11 +97,11 @@ def explained (a : Asked) (change : List LineCert → List LineCert := id) : Met
   unless unread.isEmpty do return .error (.unread unread)
   -- One tree for each piece of evidence, also where there are too many or too few. The check counts them.
   let trees := parts.filterMap (·.2.toOption) ++ (certs.drop rows.length).map fun _ => (false, .leaf ⟨[], []⟩)
-  let checked (said lit : Expr) (thm : Name) (value? : Option Nat) (xs : List Part) : MetaM (Except Unsaid Explained) := do
+  let checked (said lit : Expr) (thm : Name) (requested : Option Nat) (xs : List Part) : MetaM (Except Unsaid Explained) := do
     let proof ← mkAppM thm #[← mkExpectedTypeHint (← mkEqRefl said) (← mkEq said lit)]
     if (← NegFind.confirms? { statement := ← inferType proof, proof }).isSome then return .error .kernel
     let ways := ((parts.zip (rows.zip names)).zip (places.zip xs)).map fun (((form, _), (_, gs, _), names), ps, x) => ({ form, names, rows := gs, places := ps, part := x } : Said)
-    return .ok { value?, scope := joined xs, ways }
+    return .ok { requested, scope := joined xs, ways }
   match v? with
   | some v => do
     let said ← mkAppM ``explainParts #[env, body, v, toExpr trees]
@@ -143,7 +143,7 @@ def Said.text (s : Said) (value i all : Nat) : String :=
 
 /-- **The explanation**: first what the query excludes. That is what all alternatives exclude, and not more than any of them. -/
 def Explained.text (x : Explained) : String :=
-  let value := x.value?.getD 0
+  let value := x.requested.getD 0
   "\n".intercalate (s!"how much is excluded: {scopeText value x.scope}" :: x.ways.mapIdx (fun i s => s.text value i x.ways.length) ++ ["checked by the kernel on the query itself"])
 
 def Unsaid.text : Unsaid → String
