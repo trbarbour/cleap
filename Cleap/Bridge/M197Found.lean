@@ -116,23 +116,56 @@ theorem length_parted : ∀ ts : List Tried, (parted ts).length = ts.length + fo
     simp only [parted, found, List.length_cons, List.length_append] at h ⊢
     omega
 
-/-- **The bound.** The limit of the fast way, an equal part for each alternative, one more for each found result or for the joint check, and all that anything was over. -/
-theorem run_within (limit all : Nat) (ts : List Tried) (last : Last) (fits : last.Fits ts) : run limit all ts last ≤ limit + (ts.length + max 1 (found ts)) * (limit / all) + allOver ts last := by
-  have most {k : Nat} (h : k ≤ ts.length + max 1 (found ts)) : k * (limit / all) ≤ (ts.length + max 1 (found ts)) * (limit / all) := Nat.mul_le_mul_right _ h
-  have plain := M193Final.ways_within limit all (parted ts) 0
-  rw [Nat.max_eq_left (Nat.zero_le limit), length_parted] at plain
-  have fine := most (k := ts.length + found ts) (Nat.add_le_add_left (Nat.le_max_right _ _) _)
+private theorem one_part (limit all used others inside : Nat) : used + min inside (remaining limit used all others) ≤ max limit (used + limit / all) := by
+  unfold remaining
+  generalize limit / all = e
+  simp only [Nat.max_def, Nat.min_def]
+  repeat' split
+  all_goals omega
+
+/-- `M193Final.ways_within` with one equal part less: only a part that begins when nearly nothing is left goes beyond the limit, and the first one doesn't. -/
+theorem ways_sharp (limit all : Nat) : ∀ (w : Work) (ws : List Work) (used : Nat), M193Final.ways limit all (w :: ws) used ≤ max limit (used + limit / all) + ws.length * (limit / all) + overs (w :: ws)
+  | w, [], used => by
+    have h := one_part limit all used 0 w.inside
+    simp only [M193Final.ways, overs, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, List.length_nil, Nat.zero_mul]
+    omega
+  | w, v :: ws, used => by
+    have h := one_part limit all used (v :: ws).length w.inside
+    refine Nat.le_trans (ways_sharp limit all v ws _) ?_
+    have ho : overs (w :: v :: ws) = w.over + overs (v :: ws) := by simp [overs]
+    rw [ho, List.length_cons, Nat.succ_mul]
+    rw [List.length_cons] at h
+    generalize ws.length * (limit / all) = l
+    generalize min w.inside _ = u at h ⊢
+    generalize limit / all = e at h ⊢
+    simp only [Nat.max_def] at h ⊢
+    repeat' split
+    all_goals split at h <;> omega
+
+theorem ways_all (limit all : Nat) (ws : List Work) : M193Final.ways limit all ws 0 ≤ limit + (ws.length - 1) * (limit / all) + overs ws := by
+  cases ws with
+  | nil => exact Nat.zero_le _
+  | cons w ws =>
+    have h := ways_sharp limit all w ws 0
+    have e : limit / all ≤ limit := Nat.div_le_self limit all
+    rwa [Nat.zero_add, Nat.max_eq_left e] at h
+
+/-- **The bound.** The limit of the fast way, an equal part for each alternative, one more for each found result after the first, and all that anything was over. It is reached (`Cleap.Tests.M197Tests`). -/
+theorem run_within (limit all : Nat) (ts : List Tried) (last : Last) (fits : last.Fits ts) : run limit all ts last ≤ limit + (ts.length + (found ts - 1)) * (limit / all) + allOver ts last := by
+  have most {k : Nat} (h : k ≤ ts.length + (found ts - 1)) : k * (limit / all) ≤ (ts.length + (found ts - 1)) * (limit / all) := Nat.mul_le_mul_right _ h
+  have plain := ways_all limit all (parted ts)
+  rw [length_parted] at plain
+  have fine := most (k := ts.length + found ts - 1) (by omega)
   cases last with
   | none => exact Nat.le_trans plain (Nat.add_le_add_right (Nat.add_le_add_left fine _) _)
   | joint w =>
-    have h := M193Final.ways_within limit all (parted ts ++ [w]) 0
-    rw [Nat.max_eq_left (Nat.zero_le limit), List.length_append, length_parted, show found ts = 0 from fits] at h
-    refine Nat.le_trans h (Nat.add_le_add_right (Nat.add_le_add_left (most ?_) _) _)
-    exact Nat.add_le_add_left (Nat.le_max_left 1 (found ts)) _
+    have h := ways_all limit all (parted ts ++ [w])
+    rw [List.length_append, length_parted, show found ts = 0 from fits] at h
+    exact Nat.le_trans h (Nat.add_le_add_right (Nat.add_le_add_left (most (Nat.le_add_right _ _)) _) _)
   | singles ws =>
     refine Nat.le_trans (singles_within limit ws _) ?_
     show _ ≤ _ + (overs (parted ts) + overs ws)
-    generalize (ts.length + max 1 (found ts)) * (limit / all) = shares at fine ⊢
+    generalize (ts.length + (found ts - 1)) * (limit / all) = shares at fine ⊢
     simp only [Nat.max_def]
     split <;> omega
 
@@ -144,11 +177,18 @@ theorem found_le : ∀ ts : List Tried, found ts ≤ ts.length
     simp only [found, List.length_cons]
     omega
 
-/-- **Where nothing is over**, the fast way uses at most three times its limit, which is a quarter of the whole limit. The command has two and a half times (`M186Policy.remaining_with_check`). `ts` may be shorter than `all`, since a result ends the search. -/
-theorem three_quarters {limit all : Nat} (ts : List Tried) (last : Last) (some : 1 ≤ ts.length) (few : ts.length ≤ all) (fits : last.Fits ts) (h : allOver ts last = 0) : run limit all ts last ≤ 3 * limit := by
+/-- **With at most one found result and nothing over**, the fast way uses at most twice its limit, which is a quarter of the whole limit. That is what the command has, where a check is inside its alternative's part. So only a second found result, after a check that failed, can cost the table more. -/
+theorem one_found {limit all : Nat} (ts : List Tried) (last : Last) (few : ts.length ≤ all) (fits : last.Fits ts) (one : found ts ≤ 1) (h : allOver ts last = 0) : run limit all ts last ≤ 2 * limit := by
+  have b := run_within limit all ts last fits
+  have m : (ts.length + (found ts - 1)) * (limit / all) ≤ all * (limit / all) := Nat.mul_le_mul_right _ (by omega)
+  have d := Nat.mul_div_le limit all
+  omega
+
+/-- **With any number of found results and nothing over**, at most three times: a quarter of the whole limit is left for the table. `ts` may be shorter than `all`, since a result ends the search. -/
+theorem three_quarters {limit all : Nat} (ts : List Tried) (last : Last) (few : ts.length ≤ all) (fits : last.Fits ts) (h : allOver ts last = 0) : run limit all ts last ≤ 3 * limit := by
   have b := run_within limit all ts last fits
   have f := found_le ts
-  have m : (ts.length + max 1 (found ts)) * (limit / all) ≤ (2 * all) * (limit / all) := Nat.mul_le_mul_right _ (by simp only [Nat.max_def]; split <;> omega)
+  have m : (ts.length + (found ts - 1)) * (limit / all) ≤ (2 * all) * (limit / all) := Nat.mul_le_mul_right _ (by omega)
   have d := Nat.mul_div_le limit all
   rw [Nat.mul_assoc] at m
   omega
