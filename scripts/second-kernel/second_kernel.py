@@ -160,15 +160,18 @@ def tool(name: str) -> str:
     return str(found)
 
 
-def ran(command: Sequence[str], out: Path | None = None, exits: int = 0, **settings: str) -> str:
-    """Runs a step; its output, or the end of it as the reason why the step failed."""
+def ran(command: Sequence[str], out: Path | None = None, exits: int = 0, live: bool = False, **settings: str) -> str:
+    """Runs a step; its output, or the end of it as the reason why the step failed. With `live`, what it writes to standard
+    error goes to ours at once and is not returned."""
     env = {**os.environ, **settings}
-    if out is None:
+    if live:
+        done = subprocess.run(command, stdout=subprocess.PIPE, text=True, check=False, env=env)
+    elif out is None:
         done = subprocess.run(command, capture_output=True, text=True, check=False, env=env)
     else:
         with out.open("w", encoding="utf-8") as f:
             done = subprocess.run(command, stdout=f, stderr=subprocess.PIPE, text=True, check=False, env=env)
-    said = ((done.stdout or "") + done.stderr).strip()
+    said = ((done.stdout or "") + (done.stderr or "")).strip()
     if done.returncode != exits:
         brief = "\n".join(line if len(line) <= 400 else line[:400] + " ..." for line in said.splitlines()[:40])
         raise Failed(f"{Path(command[0]).name}: exit {done.returncode}\n{brief}")
@@ -378,7 +381,8 @@ def census(export: Path, declined: frozenset[str]) -> str:
 
 def con_ron(export: Path) -> str:
     # One worker: each proof in hand may take 13 GB, and four, the default on a machine of 16 GB, don't fit (I47).
-    said = ran([tool("con-ron"), "--verified", "--jobs=1", str(export)])
+    # Its progress goes to the log, so that a part that is stopped shows near which declaration it was.
+    said = ran([tool("con-ron"), "--verified", "--jobs=1", "--progress=250", str(export)], live=True)
     if (m := ACCEPTED.search(said)) is None:
         raise Failed(f"con-ron: no verdict that this script knows: {said[-500:]}")
     if int(m.group(1)) != (want := records(export)):
