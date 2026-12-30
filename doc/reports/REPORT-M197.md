@@ -36,7 +36,7 @@ The others weren't read in time, or a search ended at a limit of its own (2). Th
 | `table`: only an unread one has a result | 7 | 0 | 0 | 0 | 0 |
 | **all** | **222** | **192, the same** | **155 to 189** | **100 to 150** | **76 to 101** |
 
-`summary.txt` names every gain, and every reply with another text and the same verdict: the result now comes from the fast way, where the table had it before.
+`summary.txt` names every gain, and every reply with another text and the same verdict: the result now comes from an earlier alternative, or from the fast way where the table had it before.
 
 **What is still open** where a result was found: 1 at 20,000, 6 at 10,000 and 7 at 5,000. Ten of these have eight alternatives, and the other four have four and the smallest limit. There an equal part is 156 to 625 thousand heartbeats, and the check needs up to 1,033.
 
@@ -69,7 +69,17 @@ The others weren't read in time, or a search ended at a limit of its own (2). Th
 
 ## 5. Times
 
-TIMES
+One Lean process, nothing else running, medians of three, with the sides in turn.
+
+| requests | limit | command | copy, command's rule | copy, new rule |
+| --- | ---: | ---: | ---: | ---: |
+| the 64 with another reply, all together | 20,000 | 131.3 s | 132.0 s | **62.4 s** |
+| of these, the 34 that gain an answer | 20,000 | 77.0 s | 78.8 s | **35.7 s** |
+| 20 others by lot | 20,000 | 7.1 s | 6.9 s | 7.1 s |
+| the same 20 | 200,000 | 7.3 s | 7.0 s | 7.2 s |
+
+- 61 requests are more than 100 ms faster, since the table isn't asked. The slowest of the 64 takes 1.8 s, and 5.6 s before.
+- **One is more than 100 ms slower**: `yes_4_0` at input 4, 963 to 1,083 ms. Its first alternative has a result after an expensive search. That was dropped, and the next alternative had an easy one. Now the first is checked, which is the larger check.
 
 ## 6. Interruptions and failures
 
