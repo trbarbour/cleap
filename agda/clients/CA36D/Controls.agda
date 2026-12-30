@@ -14,7 +14,8 @@ open import CA30E.Grow using (each)
 open import CA30R.Ledger using (Limits ; from-to ; Ledger ; cell ; look ; thirds ; fresh ; triple-solved)
 open import CA31R.Tight using (upper-first)
 open import CA32D.Many using (if-gaining)
-open import CA34H.Program using (zeros-of)
+open import CA32E.Apart using (by-position)
+open import CA32E.Ready using (module Zeros ; all-pairs)
 open import CA36D.Client
 open import CA36D.Regions
 
@@ -44,7 +45,7 @@ module With (as : Family (Block j) n) where
   open Regional if-gaining 0 joint tuples as (each tuples as) upper-first (just 0) public
 
   ends : (budget : Nat) (parts : List Nat) → State × Nat
-  ends b parts = spend-all parts (opening (zeros-of as) b , 0)
+  ends b parts = spend-all parts (opening (Zeros.proved by-position as (all-pairs n)) b , 0)
 
   after : (budget : Nat) (parts : List Nat) → Seen
   after b parts = view (ends b parts)
