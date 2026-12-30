@@ -1,0 +1,76 @@
+processors 4, load before 1.00
+milliseconds for one request in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; no run took longer than 600 s; bytes allocated; and the most live data, from a further run with a complete collection after each 64 kB (+RTS -A64k -G1).
+Ways: c the lower limit of the shared forest and the upper one of the separate forests, by CA34G's table; b CA34G's better limit in each term, all triples at once by the table; 0 the new way before any triple; B 0, half and all: the shared forest's triples, and then none, half and all of the others, each step worked out; L all: the same as B all, worked out at the end
+family; way | time | allocated | live
+10 blocks with the same 256 tuples, 16 terms; c | 20.61 (18.74 to 22.58) | 46914368 | 726288
+10 blocks with the same 256 tuples, 16 terms; b | 20.68 (19.63 to 29.48) | 47658640 | 742136
+10 blocks with the same 256 tuples, 16 terms; 0 | 14.89 (13.79 to 15.72) | 26116464 | 622064
+10 blocks with the same 256 tuples, 16 terms; B 0 | 20.12 (18.63 to 21.24) | 48989864 | 622264
+10 blocks with the same 256 tuples, 16 terms; B half | 19.97 (19.42 to 20.59) | 48989864 | 622264
+10 blocks with the same 256 tuples, 16 terms; B all | 19.28 (17.41 to 21.22) | 48989864 | 620560
+10 blocks with the same 256 tuples, 16 terms; L all | 19.61 (18.49 to 25.34) | 48982368 | 767248
+10 blocks in different terms, 4 positions; c | 6.04 (5.32 to 7.48) | 3324000 | 168360
+10 blocks in different terms, 4 positions; b | 6.92 (6.48 to 8.88) | 4632160 | 206656
+10 blocks in different terms, 4 positions; 0 | 5.44 (5.14 to 5.88) | 2629840 | 179816
+10 blocks in different terms, 4 positions; B 0 | 6.09 (5.67 to 7.01) | 4048456 | 179792
+10 blocks in different terms, 4 positions; B half | 6.50 (5.43 to 7.32) | 4718728 | 179824
+10 blocks in different terms, 4 positions; B all | 6.66 (6.04 to 6.86) | 5325016 | 179824
+10 blocks in different terms, 4 positions; L all | 6.73 (6.11 to 7.30) | 5307488 | 246008
+10 blocks in different terms, 8 positions; c | 8.07 (7.33 to 8.48) | 9896288 | 336192
+10 blocks in different terms, 8 positions; b | 9.54 (9.30 to 10.75) | 13303872 | 393744
+10 blocks in different terms, 8 positions; 0 | 7.44 (7.38 to 8.77) | 6173944 | 356472
+10 blocks in different terms, 8 positions; B 0 | 8.67 (7.62 to 9.26) | 10622152 | 356304
+10 blocks in different terms, 8 positions; B half | 8.52 (7.75 to 9.48) | 12631576 | 355952
+10 blocks in different terms, 8 positions; B all | 9.15 (7.89 to 9.89) | 14319968 | 355952
+10 blocks in different terms, 8 positions; L all | 9.77 (8.52 to 26.19) | 14302440 | 437168
+10 blocks in different terms, 32 positions; c | 47.27 (42.48 to 49.85) | 128791880 | 2791376
+10 blocks in different terms, 32 positions; b | 54.61 (52.22 to 56.19) | 166653384 | 3124192
+10 blocks in different terms, 32 positions; 0 | 35.96 (34.04 to 41.15) | 71516016 | 2872800
+10 blocks in different terms, 32 positions; B 0 | 47.63 (43.86 to 59.49) | 129526192 | 2845440
+10 blocks in different terms, 32 positions; B half | 51.04 (45.59 to 70.79) | 154592328 | 2848496
+10 blocks in different terms, 32 positions; B all | 55.64 (46.50 to 61.78) | 174124712 | 2848496
+10 blocks in different terms, 32 positions; L all | 53.00 (51.23 to 75.70) | 174107184 | 3179936
+20 blocks in different terms, 4 positions; c | 11.66 (10.98 to 15.61) | 15123640 | 566960
+20 blocks in different terms, 4 positions; b | 13.59 (12.33 to 15.85) | 22831832 | 779976
+20 blocks in different terms, 4 positions; 0 | 10.43 (9.78 to 10.78) | 13279280 | 495472
+20 blocks in different terms, 4 positions; B 0 | 12.52 (11.82 to 14.53) | 20691016 | 492240
+20 blocks in different terms, 4 positions; B half | 12.46 (12.33 to 13.55) | 24539248 | 492048
+20 blocks in different terms, 4 positions; B all | 13.74 (12.91 to 15.42) | 28593872 | 492048
+20 blocks in different terms, 4 positions; L all | 14.42 (13.71 to 15.20) | 28432200 | 1059992
+20 blocks in different terms, 8 positions; c | 21.83 (21.58 to 22.97) | 45236984 | 1257248
+20 blocks in different terms, 8 positions; b | 30.12 (25.51 to 33.37) | 66105400 | 1927864
+20 blocks in different terms, 8 positions; 0 | 16.79 (14.88 to 22.94) | 26908192 | 1119408
+20 blocks in different terms, 8 positions; B 0 | 22.28 (19.45 to 27.54) | 50827560 | 1119280
+20 blocks in different terms, 8 positions; B half | 24.51 (20.86 to 31.96) | 62057072 | 1121264
+20 blocks in different terms, 8 positions; B all | 26.84 (25.93 to 36.18) | 74027088 | 1119344
+20 blocks in different terms, 8 positions; L all | 29.80 (28.42 to 30.94) | 73865416 | 2115792
+20 blocks in different terms, 32 positions; c | 213.21 (208.86 to 231.86) | 592862528 | 11204768
+20 blocks in different terms, 32 positions; b | 262.75 (257.52 to 276.26) | 830049664 | 16433448
+20 blocks in different terms, 32 positions; 0 | 133.04 (125.63 to 138.20) | 278874080 | 10434144
+20 blocks in different terms, 32 positions; B 0 | 192.20 (185.54 to 200.85) | 598592296 | 10433976
+20 blocks in different terms, 32 positions; B half | 211.10 (205.99 to 226.68) | 735314552 | 10434040
+20 blocks in different terms, 32 positions; B all | 243.70 (213.06 to 249.80) | 882540120 | 10434040
+20 blocks in different terms, 32 positions; L all | 256.87 (234.43 to 257.96) | 882378448 | 17041240
+30 blocks in different terms, 4 positions; c | 21.85 (19.89 to 29.74) | 38153656 | 1250600
+30 blocks in different terms, 4 positions; b | 29.71 (26.32 to 35.48) | 58644728 | 1935576
+30 blocks in different terms, 4 positions; 0 | 21.10 (20.54 to 21.58) | 39644016 | 988088
+30 blocks in different terms, 4 positions; B 0 | 25.77 (24.27 to 34.77) | 57755960 | 986624
+30 blocks in different terms, 4 positions; B half | 27.76 (25.92 to 28.96) | 68139064 | 984544
+30 blocks in different terms, 4 positions; B all | 29.40 (29.02 to 30.36) | 79153864 | 987920
+30 blocks in different terms, 4 positions; L all | 34.56 (32.73 to 37.28) | 79026320 | 2476304
+30 blocks in different terms, 8 positions; c | 49.52 (44.60 to 69.54) | 108725256 | 2946800
+30 blocks in different terms, 8 positions; b | 63.55 (62.18 to 66.52) | 164892744 | 4495712
+30 blocks in different terms, 8 positions; 0 | 34.20 (32.29 to 48.59) | 69932192 | 2433192
+30 blocks in different terms, 8 positions; B 0 | 46.30 (42.47 to 49.35) | 128446088 | 2433872
+30 blocks in different terms, 8 positions; B half | 51.50 (44.16 to 53.63) | 158654008 | 2432832
+30 blocks in different terms, 8 positions; B all | 60.81 (55.04 to 61.58) | 191569368 | 2433936
+30 blocks in different terms, 8 positions; L all | 75.74 (67.65 to 82.41) | 192916384 | 5308136
+30 blocks in different terms, 32 positions; c | 496.81 (487.88 to 524.36) | 1391919176 | 26484088
+30 blocks in different terms, 32 positions; b | 694.45 (647.64 to 712.47) | 2035471304 | 43113808
+30 blocks in different terms, 32 positions; 0 | 288.08 (286.12 to 346.68) | 629978360 | 22789552
+30 blocks in different terms, 32 positions; B 0 | 432.80 (418.42 to 462.58) | 1412351168 | 22797360
+30 blocks in different terms, 32 positions; B half | 504.38 (497.22 to 548.05) | 1778540376 | 22795072
+30 blocks in different terms, 32 positions; B all | 581.56 (529.33 to 610.53) | 2188566488 | 22795072
+30 blocks in different terms, 32 positions; L all | 629.17 (560.71 to 660.15) | 2405756320 | 43027008
+nothing; - | 3.93 (3.21 to 4.25) | 72520 | 53576

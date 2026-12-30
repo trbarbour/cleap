@@ -1,0 +1,10 @@
+# Step CA35G. ../gate.py explains the kinds.
+driver	ca35g/Main.agda	--cubical-compatible	CA35G.Program as a program; what ca35g/run.py compares, counts and times
+library	ca35g/ca35g.agda-lib	name: cleap-agda-ca35g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35G/Exact.agda	--safe --cubical-compatible
+support-root	clients/CA35G/Program.agda	--safe --cubical-compatible	reads families of blocks with terms and a budget and prints the agenda or the limits after the triples that are solved; what ca35g/run.py compares, counts and times when compiled
+core-root	clients/CA35G/Refining.agda	--safe --cubical-compatible
+refused	test/refused/CA35G/SharedPaidTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35G/TooFewTriples.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35G/WorseReplaces.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
