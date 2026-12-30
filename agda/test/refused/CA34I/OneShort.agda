@@ -8,7 +8,7 @@ module CA34I.OneShort where
 
 open import Kics.Base
 open import Saved.Coins using (coins; payment; redrawn)
-open import CA34I.Driver
+open import Saved.Driver
 
 short : Client
 short = record { queries = coins ; width = 3 ; fits = λ { (payment _ _ _) → refl ; (redrawn _ _ _) → refl } ; parts = pair }

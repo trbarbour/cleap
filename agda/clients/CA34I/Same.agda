@@ -1,10 +1,10 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- Step CA34I: the driver replies as the two landed programs, for all requests of each kind and
+-- Step CA34I: the driver replies as the two programs written before it, for all requests of each kind and
 -- all words after the first. The theorems are about strings, so what is printed is the same byte
 -- for byte.
 --
---   `begins-same`, `goes-on-same`, `judges-same`   Saved.Program.perform, the coins
+--   `begins-same`, `goes-on-same`, `judges-same`   CA34I.Before.perform, the coins
 --   `guide-begins`, `guide-goes-on`                CA34I.Guide.perform, the connector problem
 --   `each-query`   for any client: a query is read from the words of its numbers
 --
@@ -21,13 +21,13 @@ open import CA22M.Program using (store; events; only)
 open import Saved.Header using (as-stored)
 open import Saved.Coins using (Coins; coins; coins-of)
 open import Saved.Opening
-import Saved.Program as P
-open P using (symbols; wanted)
+open import Saved.Program using (coin-client; query-of)
+import Saved.Program
+import CA34I.Before as P
 import CA22M.Client
 import CA34I.Guide as G
-open import CA34I.Replies hiding (refused)
-open import CA34I.Driver
-open import CA34I.Coins
+open import Saved.Replies hiding (refused)
+open import Saved.Driver
 open import CA34I.Connector
 open import Agda.Builtin.Char using (Char)
 
@@ -82,7 +82,7 @@ private
   with-rest (just a) ws = just (a , ws)
   with-rest nothing  ws = nothing
 
-  coin-query : (k t b c : List Char) (ws : Words) → a-query whole-form coin-client (k ∷ t ∷ b ∷ c ∷ ws) ≡ with-rest (P.query-of k t b c) ws
+  coin-query : (k t b c : List Char) (ws : Words) → a-query whole-form coin-client (k ∷ t ∷ b ∷ c ∷ ws) ≡ with-rest (query-of k t b c) ws
   coin-query k t b c ws with only (number k)
   ... | nothing = refl
   ... | just k with only (number t)
@@ -113,12 +113,12 @@ begins-same ((h ∷ []) ∷ k ∷ t ∷ b ∷ []) with store h
 ... | just _ rewrite no-query whole-form coin-client (k ∷ t ∷ b ∷ []) tt = refl
 begins-same ((h ∷ []) ∷ k ∷ t ∷ b ∷ c ∷ []) with store h
 ... | nothing = refl
-... | just _ rewrite coin-query k t b c [] with P.query-of k t b c
+... | just _ rewrite coin-query k t b c [] with query-of k t b c
 ...   | nothing = refl
 ...   | just _ = refl
 begins-same ((h ∷ []) ∷ k ∷ t ∷ b ∷ c ∷ f ∷ es) with store h
 ... | nothing = refl
-... | just h rewrite coin-query k t b c (f ∷ es) with P.query-of k t b c
+... | just h rewrite coin-query k t b c (f ∷ es) with query-of k t b c
 ...   | nothing = refl
 ...   | just q with only (number f)
 ...     | nothing = refl
@@ -172,7 +172,7 @@ goes-on-same ((h ∷ []) ∷ l ∷ w ∷ k ∷ t ∷ b ∷ c ∷ []) with store 
 ...   | nothing = refl
 ...   | just _ with wanted w
 ...     | nothing = refl
-...     | just _ rewrite coin-query k t b c [] with P.query-of k t b c
+...     | just _ rewrite coin-query k t b c [] with query-of k t b c
 ...       | nothing = refl
 ...       | just _ = refl
 goes-on-same ((h ∷ []) ∷ l ∷ w ∷ k ∷ t ∷ b ∷ c ∷ s ∷ es) with store h
@@ -181,7 +181,7 @@ goes-on-same ((h ∷ []) ∷ l ∷ w ∷ k ∷ t ∷ b ∷ c ∷ s ∷ es) with 
 ...   | nothing = refl
 ...   | just l with wanted w
 ...     | nothing = refl
-...     | just w rewrite coin-query k t b c (s ∷ es) with P.query-of k t b c
+...     | just w rewrite coin-query k t b c (s ∷ es) with query-of k t b c
 ...       | nothing = refl
 ...       | just q with symbols s
 ...         | nothing = refl
@@ -218,14 +218,14 @@ judges-same (l ∷ w ∷ k ∷ t ∷ b ∷ c ∷ []) with only (number l)
 ... | nothing = refl
 ... | just _ with wanted w
 ...   | nothing = refl
-...   | just _ rewrite coin-query k t b c [] with P.query-of k t b c
+...   | just _ rewrite coin-query k t b c [] with query-of k t b c
 ...     | nothing = refl
 ...     | just _ = refl
 judges-same (l ∷ w ∷ k ∷ t ∷ b ∷ c ∷ s ∷ []) with only (number l)
 ... | nothing = refl
 ... | just _ with wanted w
 ...   | nothing = refl
-...   | just _ rewrite coin-query k t b c (s ∷ []) with P.query-of k t b c
+...   | just _ rewrite coin-query k t b c (s ∷ []) with query-of k t b c
 ...     | nothing = refl
 ...     | just _ with symbols s
 ...       | nothing = refl
@@ -234,7 +234,7 @@ judges-same (l ∷ w ∷ k ∷ t ∷ b ∷ c ∷ s ∷ x ∷ ws) with only (numb
 ... | nothing = refl
 ... | just _ with wanted w
 ...   | nothing = refl
-...   | just _ rewrite coin-query k t b c (s ∷ x ∷ ws) with P.query-of k t b c
+...   | just _ rewrite coin-query k t b c (s ∷ x ∷ ws) with query-of k t b c
 ...     | nothing = refl
 ...     | just _ with symbols s
 ...       | nothing = refl
@@ -244,10 +244,10 @@ judges-same (l ∷ w ∷ k ∷ t ∷ b ∷ c ∷ s ∷ x ∷ ws) with only (numb
 -- The connector problem
 
 private
-  guide-values : (vs : List (Nat × Nat)) → values fill-client vs ≡ P.values vs
+  guide-values : (vs : List (Nat × Nat)) → values fill-client vs ≡ Saved.Program.values vs
   guide-values []             = refl
   guide-values ((x , y) ∷ vs) rewrite guide-values vs = refl
-  guide-line : (o : _) → line fill-client o ≡ P.line o
+  guide-line : (o : _) → line fill-client o ≡ Saved.Program.line o
   guide-line (CA22M.Client.answered vs T st) = cong (_& _) (guide-values vs)
   guide-line CA22M.Client.there              = refl
   guide-line (CA22M.Client.missing m)        = refl

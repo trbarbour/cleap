@@ -1,30 +1,97 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- Step CA34I, the part that runs: one driver for the saved searches of any `Queries`. A user
--- gives a `Client`: the queries, how many numbers a query has, and how an answer is written.
--- The driver has the rest: it reads a request, has it answered by CA34I.Replies, and writes what
--- is shown, the text to store, or why a text was refused.
+-- The part of saved searches that runs, for any `Queries`: one driver. A user gives a `Client`:
+-- the queries, how many numbers a query has, and how an answer is written. The driver has the
+-- rest: it reads a request, has it answered by Saved.Replies, and writes what is shown, the text
+-- to store, or why a text was refused.
 --
--- How a request is written on a line is a `Form`. The two landed programs differ only there: the
--- coins' has the store and both limits on the line, the guide's fixes them.
+-- How a request is written on a line is a `Form`. The coins' (`whole-form`, Saved.Program) has the
+-- store and both limits on the line, the guide's (`short-form`) fixes them.
 --
--- What Saved.Program has for all queries is taken from there, and isn't copied: letters,
--- symbols, the words for each refusal.
-module CA34I.Driver where
+-- Other programs are written against this interface: `Client`, `pair`, `Form`, `whole-form`,
+-- `short-form`, `one-line`, `every-line`, and the words and letters of the first section. So it
+-- stays as it is (Tim, 30 December). Built and compared in step CA34I.
+module Saved.Driver where
 
 open import Kics.Base
 open import Asking using (number; _&_)
 open import CA10F.Program using (showStatus)
 open import CA11J.RoundsStores using (Keeping; list)
-open import CA22B.Text using (Symbol)
+open import CA22B.Text using (Symbol; end)
 open import CA22M.Client using (Event; Shown; answered; there; missing; no-such-number)
 open import CA22M.Program using (store; events; only; words)
-open import Saved.Header using (First; as-stored)
+open import Saved.Header using (First; as-stored; exactly; Refusal; Admitted; refused; admitted)
 open import Saved.Opening using (Queries)
-open import Saved.Program using (letters; symbols; reason; verdict; wanted; none)
-open import CA34I.Replies
+open import Saved.Replies
 open import Agda.Builtin.Char using (Char)
 open import Agda.Builtin.String using (String; primStringToList; primStringFromList; primShowNat)
+open Symbol
+open Refusal
+
+------------------------------------------------------------------------
+-- Letters and words, the same for all queries
+
+letter : Symbol → Char
+letter d0 = '0'
+letter d1 = '1'
+letter d2 = '2'
+letter d3 = '3'
+letter d4 = '4'
+letter d5 = '5'
+letter d6 = '6'
+letter d7 = '7'
+letter d8 = '8'
+letter d9 = '9'
+letter end = '.'
+
+symbol-of : Char → Maybe Symbol
+symbol-of '0' = just d0
+symbol-of '1' = just d1
+symbol-of '2' = just d2
+symbol-of '3' = just d3
+symbol-of '4' = just d4
+symbol-of '5' = just d5
+symbol-of '6' = just d6
+symbol-of '7' = just d7
+symbol-of '8' = just d8
+symbol-of '9' = just d9
+symbol-of '.' = just end
+symbol-of _   = nothing
+
+letters : List Symbol → List Char
+letters []       = []
+letters (c ∷ cs) = letter c ∷ letters cs
+
+symbols : List Char → Maybe (List Symbol)
+symbols []       = just []
+symbols (c ∷ cs) = joined (symbol-of c) (symbols cs)
+  where
+  joined : Maybe Symbol → Maybe (List Symbol) → Maybe (List Symbol)
+  joined (just s) (just ss) = just (s ∷ ss)
+  joined _        _         = nothing
+
+reason : Refusal → String
+reason too-long       = "too long\n"
+reason malformed      = "malformed\n"
+reason other-format   = "other format\n"
+reason damaged        = "damaged\n"
+reason other-counting = "other counting\n"
+reason other-program  = "other program\n"
+reason other-query    = "other query\n"
+reason other-first    = "other first limit\n"
+
+verdict : Admitted → String
+verdict (refused r)    = reason r
+verdict (admitted f T) = "admitted " & primShowNat f & " " & primShowNat T & "\n"
+
+wanted : List Char → Maybe First
+wanted ('-' ∷ []) = just as-stored
+wanted cs with only (number cs)
+... | just n  = just (exactly n)
+... | nothing = nothing
+
+none : String
+none = "not a request\n"
 
 length : {A : Set} → List A → Nat
 length []       = 0

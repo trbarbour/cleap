@@ -25,7 +25,7 @@ reply = one-line (short-form 90) fill-client
 
 `resumed` is new. Until now it was proved that the same events are shown (`goes-on`), but not that the text stored at the end is the same.
 
-Nothing landed was changed: `Saved`, the guide and the pins are as they were. [Section 6](#6-proposed-signature) proposes the shared interface, and that is Tim's decision.
+Nothing landed was changed: `Saved`, the guide and the pins are as they were. [Section 6](#6-proposed-signature) proposes the shared interface. **Tim adopted it on 30 December,** and [section 9](#9-adopted-30-december) has the result. Sections 1 to 8 describe the step as it was before.
 
 ## 2. How it works
 
@@ -148,3 +148,24 @@ If it is adopted, the guide's step 7 can lose 26 lines. CAU1's owner would do th
 | `agda/scripts/check.sh` with all parts | Not run locally. CI runs its parts on the PR |
 
 No module declares a primitive or binds a builtin. The two drivers have one postulate each, for input and output. There are no unresolved assumptions.
+
+## 9. Adopted (30 December)
+
+**`Saved.Driver` and `Saved.Replies` are the shared driver for saved searches, and `Saved.Program` is its client for the coins.** Checked on `main` at `1e25141ea9bd9a4c62275df4fd229c27e21f7904`.
+
+| Now | Before | |
+| --- | --- | --- |
+| `Saved.Replies`, `Saved.RepliesRight` | `CA34I.Replies`, `CA34I.Right` | Moved, unchanged. Core |
+| `Saved.Driver` | `CA34I.Driver` | Moved, with the letters and the words for refusals from `Saved.Program` |
+| `Saved.Program` | 118 lines of its own | 24 lines: `coin-client`, `program`, and `values`, `line` and `query-of`, which others import |
+| `CA34I.Before` | `Saved.Program` | The coins' former program, as the reference of `CA34I.Same` |
+
+**The interface stays as it is from now on:** `Client`, `pair`, `Form`, `whole-form`, `short-form`, `one-line`, `every-line`, and the letters and words.
+
+- **The same replies.** `begins-same`, `goes-on-same` and `judges-same` hold between `saved/Main`'s driver and `CA34I.Before`, and the two theorems for the guide hold as before. The compiled programs wrote the same bytes for all requests of section 5.
+- **Earlier studies.** All 18 modules that import `Saved.Program` are accepted unchanged, and so is the guide's step 7 as it is printed.
+- **Texts stored before** are still taken: format and print are the same, and `agda/saved/run.py check` passes.
+- **Compiled in.** The connector's program has 73 modules, and no longer the coins, if it imports `Saved.Driver` alone.
+- **Time and memory.** Measured again as in section 5: the same allocation within 1% and the same largest live data. All ranges of the times overlap.
+
+`agda/ca34i/run.py` takes the guide from git at the step's base, so that the guide can now leave out its own part 3.

@@ -1,6 +1,6 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- Step CA34I, what a user gets for any `Queries`:
+-- What a user of Saved.Replies gets for any `Queries`:
 --
 --   `resumed`      a stored text, opened again with enough calls: the whole reply, byte for byte.
 --                  First one line for each call, and then all that the first process would have
@@ -8,7 +8,7 @@
 --                  are divided;
 --   `not-opened`   a refused text gives its reason and nothing else, whatever the events;
 --   `other-query`  so the text of one query never opens another.
-module CA34I.Right where
+module Saved.RepliesRight where
 
 open import Kics.Base
 open import Kics.Bag using (sym; trans; cong; subst)
@@ -24,7 +24,7 @@ open import CA22M.Exact using (sum; At; at-start; spends; way; left-after; calls
 open import Saved.Header using (First; as-stored; exactly; Refusal; admit; within; save)
 open import Saved.Opening
 open import Saved.OpeningRight
-open import CA34I.Replies
+open import Saved.Replies
 
 private
   minus-+ : (a b c : Nat) → (a - b) - c ≡ a - (b + c)
