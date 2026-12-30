@@ -377,7 +377,8 @@ def census(export: Path, declined: frozenset[str]) -> str:
 
 
 def con_ron(export: Path) -> str:
-    said = ran([tool("con-ron"), "--verified", str(export)])
+    # One worker: each proof in hand may take 13 GB, and four, the default on a machine of 16 GB, don't fit (I47).
+    said = ran([tool("con-ron"), "--verified", "--jobs=1", str(export)])
     if (m := ACCEPTED.search(said)) is None:
         raise Failed(f"con-ron: no verdict that this script knows: {said[-500:]}")
     if int(m.group(1)) != (want := records(export)):
