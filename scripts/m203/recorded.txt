@@ -405,3 +405,148 @@ today 19,327 (1.000), again 19,289 (0.998), split 22,013 (1.139), one 14,258 (0.
 - check ms after an edit: {"before": [5448, 6438, 6245, 7134, 6628, 5519], "now": [2067, 2739, 1766, 1686, 1786, 1764], "blind": [6233, 6408, 5590, 7365, 6870, 5193]}
 - memory MB: {"before": 207, "now": 206, "blind": 212}
 
+
+## Repaired, long: the whole command, medians in ms
+
+| Request | today | again | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| exams-9 | 4,960 | 5,049 | 1,277 | 1,264 |
+| bakery-28 | 272 | 262 | 116 | 118 |
+| exams-5 | 313 | 313 | 139 | 138 |
+| exams-7 | 1,497 | 1,500 | 477 | 450 |
+| bakery-45 | 700 | 625 | 249 | 269 |
+| bakery-70 | 1,177 | 1,268 | 442 | 457 |
+| bakery-91 | 2,368 | 2,163 | 678 | 876 |
+| bakery-100 | 2,410 | 2,281 | 739 | 779 |
+| exams-10 | 8,508 | 8,353 | 1,851 | 1,738 |
+| dense-28-8 | 274 | 267 | 154 | 127 |
+| dense-56-40 | 1,191 | 1,169 | 505 | 430 |
+| dense-90-95 | 2,869 | 2,763 | 1,159 | 1,167 |
+| fill-26-25 | 313 | 306 | 154 | 140 |
+| together | 26,851 | 26,318 | 7,941 | 7,955 |
+| to the first | 1.000 | 0.980 | 0.296 | 0.296 |
+
+## Repaired, long: line 0 wrong, the whole command, ms
+
+| Request | today | one | pieces |
+| --- | ---: | ---: | ---: |
+| exams-9 | 439 | 667 | 888 |
+| bakery-28 | 69 | 102 | 109 |
+| exams-5 | 103 | 112 | 132 |
+| exams-7 | 179 | 290 | 304 |
+| bakery-45 | 120 | 163 | 202 |
+| bakery-70 | 274 | 344 | 434 |
+| bakery-91 | 305 | 397 | 520 |
+| bakery-100 | 281 | 388 | 504 |
+| exams-10 | 547 | 900 | 1,140 |
+| dense-28-8 | 102 | 106 | 118 |
+| dense-56-40 | 542 | 379 | 500 |
+| dense-90-95 | 1,169 | 581 | 971 |
+| fill-26-25 | 78 | 96 | 110 |
+| together | 4,208 | 4,526 | 5,934 |
+| to the first | 1.000 | 1.076 | 1.410 |
+
+## Repaired, long: last line wrong, the whole command, ms
+
+| Request | today | one | pieces |
+| --- | ---: | ---: | ---: |
+| exams-9 | 11,025 | 7,361 | 7,244 |
+| bakery-28 | 536 | 441 | 400 |
+| exams-5 | 589 | 484 | 432 |
+| exams-7 | 2,857 | 2,122 | 2,051 |
+| bakery-45 | 1,186 | 866 | 851 |
+| bakery-70 | 3,835 | 2,655 | 2,989 |
+| bakery-91 | 4,836 | 3,443 | 3,668 |
+| bakery-100 | 5,335 | 3,483 | 3,827 |
+| exams-10 | 15,548 | 8,862 | 8,736 |
+| dense-28-8 | 535 | 392 | 371 |
+| dense-56-40 | 2,365 | 1,689 | 1,654 |
+| dense-90-95 | 3,080 | 1,425 | 1,396 |
+| fill-26-25 | 549 | 385 | 380 |
+| together | 52,278 | 33,608 | 34,000 |
+| to the first | 1.000 | 0.643 | 0.650 |
+
+## Repaired, long: medians over 100 ms slower than today
+
+- exams-9, line 0 wrong, one: +228 ms at the median, slower in 2 of 2 rounds
+- exams-9, line 0 wrong, pieces: +449 ms at the median, slower in 2 of 2 rounds
+- exams-7, line 0 wrong, one: +111 ms at the median, slower in 2 of 2 rounds
+- exams-7, line 0 wrong, pieces: +125 ms at the median, slower in 2 of 2 rounds
+- bakery-70, line 0 wrong, pieces: +160 ms at the median, slower in 2 of 2 rounds
+- bakery-91, line 0 wrong, pieces: +215 ms at the median, slower in 2 of 2 rounds
+- bakery-100, line 0 wrong, one: +108 ms at the median, slower in 2 of 2 rounds
+- bakery-100, line 0 wrong, pieces: +223 ms at the median, slower in 2 of 2 rounds
+- exams-10, line 0 wrong, one: +353 ms at the median, slower in 2 of 2 rounds
+- exams-10, line 0 wrong, pieces: +592 ms at the median, slower in 2 of 2 rounds
+
+## Repaired, new: the whole command, medians in ms
+
+| Request | today | again | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-40 | 626 | 631 | 258 | 273 |
+| bakery-82 | 1,744 | 1,568 | 545 | 544 |
+| bakery-110 | 2,698 | 2,861 | 928 | 889 |
+| dense-44-70 | 1,135 | 1,070 | 489 | 412 |
+| dense-84-90 | 2,947 | 3,044 | 1,422 | 1,134 |
+| fill-60-24 | 723 | 616 | 297 | 256 |
+| exams-6 | 707 | 683 | 267 | 250 |
+| exams-8 | 2,664 | 2,590 | 744 | 671 |
+| together | 13,243 | 13,063 | 4,951 | 4,428 |
+| to the first | 1.000 | 0.986 | 0.374 | 0.334 |
+
+## Repaired, new: line 0 wrong, the whole command, ms
+
+| Request | today | one | pieces |
+| --- | ---: | ---: | ---: |
+| bakery-40 | 115 | 151 | 176 |
+| bakery-82 | 253 | 323 | 425 |
+| bakery-110 | 315 | 447 | 612 |
+| dense-44-70 | 442 | 315 | 431 |
+| dense-84-90 | 1,028 | 526 | 890 |
+| fill-60-24 | 148 | 177 | 190 |
+| exams-6 | 146 | 194 | 226 |
+| exams-8 | 291 | 434 | 542 |
+| together | 2,738 | 2,567 | 3,491 |
+| to the first | 1.000 | 0.937 | 1.275 |
+
+## Repaired, new: last line wrong, the whole command, ms
+
+| Request | today | one | pieces |
+| --- | ---: | ---: | ---: |
+| bakery-40 | 1,110 | 849 | 883 |
+| bakery-82 | 3,641 | 2,730 | 2,702 |
+| bakery-110 | 5,929 | 4,577 | 4,279 |
+| dense-44-70 | 2,229 | 1,593 | 1,487 |
+| dense-84-90 | 2,500 | 1,181 | 1,168 |
+| fill-60-24 | 1,205 | 829 | 829 |
+| exams-6 | 1,461 | 1,048 | 1,029 |
+| exams-8 | 5,526 | 4,035 | 3,921 |
+| together | 23,600 | 16,842 | 16,297 |
+| to the first | 1.000 | 0.714 | 0.691 |
+
+## Repaired, new: medians over 100 ms slower than today
+
+- bakery-110, whole, again: +162 ms at the median, slower in 4 of 6 rounds
+- bakery-82, line 0 wrong, pieces: +172 ms at the median, slower in 2 of 2 rounds
+- bakery-110, line 0 wrong, one: +133 ms at the median, slower in 2 of 2 rounds
+- bakery-110, line 0 wrong, pieces: +298 ms at the median, slower in 2 of 2 rounds
+- exams-8, line 0 wrong, one: +143 ms at the median, slower in 2 of 2 rounds
+- exams-8, line 0 wrong, pieces: +251 ms at the median, slower in 2 of 2 rounds
+
+## 623 short requests, the whole command, ms together
+
+today 19,410 (1.000), again 19,335 (0.996), one 14,380 (0.741), pieces 16,001 (0.824)
+- again: from -13.2 to +12.8 ms at the median, slower in 281
+- one: from -32.0 to +3.7 ms at the median, slower in 2
+- pieces: from -25.1 to +3.6 ms at the median, slower in 13
+
+## Large requests under the ordinary limits
+
+| Request | Lines | today | one | pieces |
+| --- | ---: | --- | --- | --- |
+| bakery-160 | 161 | accepted (5.9 s) | accepted (2.3 s) | accepted (1.9 s) |
+| bakery-220 | 221 | accepted (13.1 s) | accepted (4.0 s) | accepted (5.2 s) |
+| bakery-300 | 301 | accepted (18.5 s) | accepted (5.1 s) | accepted (8.2 s) |
+| exams-11 | 181 | accepted (14.5 s) | accepted (3.0 s) | accepted (3.9 s) |
+| exams-12 | 221 | accepted (26.3 s) | accepted (3.4 s) | accepted (4.8 s) |
+| exams-13 | 265 | accepted (38.2 s) | accepted (5.0 s) | accepted (5.0 s) |

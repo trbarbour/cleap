@@ -29,6 +29,12 @@ example : ∀ n ∈ List.range 9, ∀ i ∈ List.range 10, look (grow 3 (rows n)
 /-- What doesn't fit is left over, so a tree that is too small is noticed. -/
 example : (grow 2 (rows 5)).2 = [([(4, 1)], 4)] := rfl
 example : isNil (grow 2 (rows 4)).2 = true := rfl
+/-- **The recursion depth doesn't grow with the rows**: 40 is enough for 1,000 rows. The first version of `grow` needed over 384, and so 13 exams reached Lean's limit of 512. -/
+def growsAt (depth : Nat) : CommandElabM Bool := liftTermElabM do
+  let all ← mkAppM ``isNil #[← mkAppM ``Prod.snd #[← mkAppM ``grow #[mkRawNatLit 10, ← mkAppM ``rows #[mkRawNatLit 1000]]]]
+  let decl := .thmDecl { name := `again, levelParams := [], type := ← mkEq all (mkConst ``Bool.true), value := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true) }
+  return ((← getEnv).addDeclCore 0 depth.toUSize decl none) matches .ok _
+run_cmd unless ← growsAt 40 do throwError "deeper than 40"
 /-- With such a tree the check is step M166's, so it is right all the same. -/
 example : rowCheckF 0 1 [([(0, 1)], 1), ([(0, -1)], 0)] ⟨[⟨.sum [(1, .row 0), (1, .row 1)], [], 1⟩], .line 0⟩ = true := rfl
 example : rowCheckF 0 1 [([(0, 1)], 1), ([(0, -1)], 0)] ⟨[⟨.sum [(1, .row 0), (1, .row 1)], [], 2⟩], .line 0⟩ = false := rfl

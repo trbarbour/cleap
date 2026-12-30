@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Step M203: the tables of the report.
 
-    summary.py --pack DIR     packs the runs in DIR into the files beside this program, and prints the tables
-    summary.py                prints the tables from those
+    summary.py --pack DIR              packs run.sh's records in DIR into the files beside this program, and prints the tables
+    summary.py --pack-repaired DIR     the same for again.sh, whose files begin with `repaired-`
+    summary.py                         prints the tables from the files beside this program
 
 A line of a .tsv file has a request, its number of lines, what was measured, a way, and the values in the order of the runs, in microseconds where it is a time. limits.tsv has a request, its lines, a way, the time and the answer; memory.tsv a request, a way, and peaks in KiB; imports.tsv a way and times. editor.json is as step M195's editor.py writes it."""
 import json
@@ -14,6 +15,7 @@ from typing import Any, Final
 
 HERE: Final = Path(__file__).resolve().parent
 RUNS: Final = tuple(f"{mode}-{cohort}" for mode in ("whole", "parts", "wrong") for cohort in ("long", "new", "short") if cohort != "short" or mode == "whole")
+REPAIRED: Final = tuple(f"repaired-{name}" for name in RUNS if not name.startswith("parts"))
 Values = dict[tuple[str, str], dict[str, list[int]]]
 median: Final = statistics.median
 
@@ -32,6 +34,12 @@ def pack(out: Path) -> None:
         (HERE / f"{name}.tsv").write_text(packed((out / f"{name}.txt").read_text(encoding="utf-8").splitlines()), encoding="utf-8")
     shutil.copyfile(out / "limits-large.txt", HERE / "limits.tsv")
     shutil.copyfile(out / "editor.json", HERE / "editor.json")
+
+
+def pack_repaired(out: Path) -> None:
+    for name in REPAIRED:
+        (HERE / f"{name}.tsv").write_text(packed((out / f"{name}.txt").read_text(encoding="utf-8").splitlines()), encoding="utf-8")
+    shutil.copyfile(out / "repaired-limits-large.txt", HERE / "repaired-limits.tsv")
 
 
 def lines(name: str) -> list[list[str]]:
@@ -65,10 +73,47 @@ def slower(rows: Values, base: str = "today") -> None:
                 print(f"- {name}, {what}, {way}: {gap:+,.0f} ms at the median, slower in {sum(p > 0 for p in pairs)} of {len(pairs)} rounds")
 
 
+def shorts(short: Values, ways: tuple[str, ...]) -> None:
+    sums = {w: sum(median(r[w]) for r in short.values()) for w in ways}
+    print(f"\n## {len(short)} short requests, the whole command, ms together\n")
+    print(", ".join(f"{w} {x / 1000:,.0f} ({x / sums['today']:.3f})" for w, x in sums.items()))
+    for way in ways[1:]:
+        gaps = sorted((median(r[way]) - median(r["today"])) / 1000 for r in short.values())
+        print(f"- {way}: from {gaps[0]:+.1f} to {gaps[-1]:+.1f} ms at the median, slower in {sum(g > 0 for g in gaps)}")
+
+
+def large(name: str, ways: tuple[str, ...]) -> None:
+    print("\n## Large requests under the ordinary limits\n\n| Request | Lines | " + " | ".join(ways) + " |\n| --- | ---: |" + " --- |" * len(ways))
+    answers: dict[tuple[str, str], dict[str, str]] = {}
+    for request, n, way, us, said in lines(name):
+        answers.setdefault((request, n), {})[way] = f"{said} ({int(us) / 1e6:.1f} s)"
+    for (request, n), a in answers.items():
+        print(f"| {request} | {n} | " + " | ".join(a[w] for w in ways) + " |")
+
+
+def repaired() -> None:
+    """The second run, with the repaired tree."""
+    ways, three = ("today", "again", "one", "pieces"), ("today", "one", "pieces")
+    for cohort in ("long", "new"):
+        whole, wrong = read(f"repaired-whole-{cohort}"), read(f"repaired-wrong-{cohort}")
+        print(f"\n## Repaired, {cohort}: the whole command, medians in ms\n")
+        table(whole, "whole", ways)
+        for what in ("line 0 wrong", "last line wrong"):
+            print(f"## Repaired, {cohort}: {what}, the whole command, ms\n")
+            table(wrong, what, three)
+        print(f"## Repaired, {cohort}: medians over 100 ms slower than today\n")
+        slower(whole)
+        slower(wrong)
+    shorts(read("repaired-whole-short"), ways)
+    large("repaired-limits", three)
+
+
 def main() -> None:
     match sys.argv[1:]:
         case ["--pack", out]:
             pack(Path(out))
+        case ["--pack-repaired", out]:
+            pack_repaired(Path(out))
         case []:
             pass
         case _:
@@ -98,19 +143,8 @@ def main() -> None:
         slower(whole)
         slower({k: r for k, r in parts.items() if k[1] in ("check", "rest", "again, all")})
         slower(wrong)
-    short = read("whole-short")
-    sums = {w: sum(median(r[w]) for r in short.values()) for w in all_ways}
-    print(f"\n## {len(short)} short requests, the whole command, ms together\n")
-    print(", ".join(f"{w} {x / 1000:,.0f} ({x / sums['today']:.3f})" for w, x in sums.items()))
-    for way in all_ways[1:]:
-        gaps = sorted((median(r[way]) - median(r["today"])) / 1000 for r in short.values())
-        print(f"- {way}: from {gaps[0]:+.1f} to {gaps[-1]:+.1f} ms at the median, slower in {sum(g > 0 for g in gaps)}")
-    print("\n## Large requests under the ordinary limits\n\n| Request | Lines | " + " | ".join(checks) + " |\n| --- | ---: |" + " --- |" * len(checks))
-    answers: dict[tuple[str, str], dict[str, str]] = {}
-    for name, n, way, us, said in lines("limits"):
-        answers.setdefault((name, n), {})[way] = f"{said} ({int(us) / 1e6:.1f} s)"
-    for (name, n), a in answers.items():
-        print(f"| {name} | {n} | " + " | ".join(a[w] for w in checks) + " |")
+    shorts(read("whole-short"), all_ways)
+    large("limits", checks)
     print("\n## Peak memory of a process, MB, medians\n")
     for name, way, runs in lines("memory"):
         print(f"- {name}, {way}: {median(int(x) for x in runs.split(',')) / 1024:,.0f}")
@@ -125,6 +159,8 @@ def main() -> None:
             if key != "kinds":
                 print(f"- {key}: {json.dumps(value, ensure_ascii=False)}")
         print()
+    if (HERE / "repaired-limits.tsv").exists():
+        repaired()
 
 
 if __name__ == "__main__":
