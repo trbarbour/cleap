@@ -1,0 +1,15 @@
+## Step M186's queries
+
+200000: answered 78 -> 78 of 95, 95 with the same text; 3,996 -> 3,996 million heartbeats; gained: none
+100000: answered 72 -> 77 of 95, 84 with the same text; 2,959 -> 2,364 million heartbeats; gained: yes_8_0(6), yes_8_4(6), yes_8_7(6), yes_8_01234567(6), held5_8_5(6)
+50000: answered 65 -> 75 of 95, 73 with the same text; 2,126 -> 1,584 million heartbeats; gained: yes_4_0(6), yes_4_2(6), yes_4_3(6), yes_4_0123(6), yes_8_0(6), yes_8_4(6), yes_8_7(6), yes_8_01234567(6), held5_4_3(6), held5_8_5(6)
+20000: answered 49 -> 49 of 95, 91 with the same text; 1,379 -> 1,343 million heartbeats; gained: none
+10000: answered 30 -> 30 of 95, 95 with the same text; 823 -> 823 million heartbeats; gained: none
+lost: none; wrong: none
+
+## Step M179's requests about choices, medians of three
+
+177 requests; another text: none
+s: before 24.2, now 24.1, before again 24.2; thousands of heartbeats: before 175813, now 175793
+most slower, ms: held ninth(6) 10 26, m178 eight(15) 16 9, held six(6) 10 6
+more than 100 ms slower: none
