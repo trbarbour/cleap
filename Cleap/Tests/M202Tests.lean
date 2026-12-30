@@ -182,7 +182,7 @@ The guard of `y` can't hold, but no result of the first alternative asks for `y`
 @[logic] def idle : N :=
   let sum : N := free
   (let z : N := free; let y : N := (let w : N := free; atom!(w + 1 ≤ w) &> w); atom!(z = sum) &> (match z with | .zero => y | .succ _ => z)) <|>
-    (let z : N := free; let y : N := (let w : N := free; atom!(w + 1 ≤ w) &> w); atom!(z = sum) &> z) <|>
+    (let z : N := free; let _y : N := (let w : N := free; atom!(w + 1 ≤ w) &> w); atom!(z = sum) &> z) <|>
     (let y : N := (let z : N := free; atom!(z = sum + 1) &> z); Cleap.Std.add y y)
 #guard_msgs (drop info) in #logic_graph idle public sum
 #guard_msgs (drop info) in #logic_neg_table idle rules [guardAtom, letFree, alternatives, freeN]
@@ -247,18 +247,40 @@ cuts of the round, beside the outcome: budget cut at stage 2
 /-! ## The move by itself -/
 
 /-- `let y := (guard; free); 5` with a guard that can't hold: moving the guard would lose the result 5. -/
-def lazyName : Tm [.nat] .nat := .let_ (.guard (.atom .le [] (-1)) (.var .here)) (.var (.there .here))
+def lazyName : Tm [.nat] .nat := .let_ (.guard (.atom .le [] 1) (.var .here)) (.var (.there .here))
 example : front lazyName = lazyName := rfl
-example : over (.guard (.atom .le [] (-1)) (.var .here)) (.var (.there .here)) = (.guard (.atom .le [] (-1)) (.let_ (.var .here) (.var (.there .here))) : Tm [.nat] .nat) := rfl
+example : over (.guard (.atom .le [] 1) (.var .here)) (.var (.there .here)) = (.guard (.atom .le [] 1) (.let_ (.var .here) (.var (.there .here))) : Tm [.nat] .nat) := rfl
 
-/-- `let y := (let z := free; z); y + x`, where `x` is outside: after the move `x` is one place further out. -/
-example : front (.let_ (.let_ .free (.var .here)) (.guard (.atom .le [(1, .here), (1, .there .here)] 3) (.var .here)) : Tm [.nat] .nat) =
-    .let_ .free (.let_ (.var .here) (.guard (.atom .le [(1, .here), (1, .there (.there .here))] 3) (.var .here))) := rfl
+/-- **What `needs` is for**: with that guard in front, the results aren't the same. -/
+example : ¬ Same (.cons (.ofNat 5) .nil) lazyName (.guard (.atom .le [] 1) (.let_ (.var .here) (.var (.there .here)))) := by
+  intro h
+  have five : Derives (.cons (.ofNat 5) .nil) lazyName (.ofNat 5) := .let_ .bot (Derives.var_iff.mpr (Cleap.Source.Le.refl _))
+  obtain ⟨hc, _⟩ := (Derives.guard_iff.mp ((h _ (Total.ofNat 5)).mpr five)).resolve_left (by decide)
+  obtain ⟨s, hs, hr⟩ := Derives.atom_one_iff.mp hc
+  cases hs
+  revert hr
+  decide
+
+/-- `let y := (let z := free; z); y + x ≤ 3 &> y`, where `x` is outside: after the move `x` is one place further out. -/
+example : front (.let_ (.let_ .free (.var .here)) (.guard (.atom .le [(1, .here), (1, .there .here)] (-3)) (.var .here)) : Tm [.nat] .nat) =
+    .let_ .free (.let_ (.var .here) (.guard (.atom .le [(1, .here), (1, .there (.there .here))] (-3)) (.var .here))) := rfl
 
 /-! ## The theorems -/
 
+/--
+info: 'Cleap.Bridge.M202Front.same_front' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
 #print axioms Cleap.Bridge.M202Front.same_front
+/--
+info: 'Cleap.Bridge.M202Front.yes_iff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
 #print axioms Cleap.Bridge.M202Front.yes_iff
+/--
+info: 'Cleap.Bridge.M202Front.count_front' depends on axioms: [propext]
+-/
+#guard_msgs in
 #print axioms Cleap.Bridge.M202Front.count_front
 
 end Cleap.Tests.M202Tests
