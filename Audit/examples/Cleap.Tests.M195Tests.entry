@@ -1,0 +1,1 @@
+step M195: the reader of `#logic_neg_confirm` against Lean's elaborator, with notation redefined in a namespace or locally, and with a computed part among written ones, down to the proof
