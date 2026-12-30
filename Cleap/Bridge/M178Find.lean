@@ -1,12 +1,14 @@
 import Cleap.Bridge.M182Retry
 import Cleap.Bridge.M178Ways
+import Cleap.Bridge.M186Policy
 
 /-!
-# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A and M179A)
+# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A and M186A)
 
 doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/trace/M178A.md. For a request for any result, where each alternative of the query is one that step M163 reads. `Cleap.Bridge.M179Find` asks for one value by the same search:
 
-* **Each alternative has a search of its own**, with the command's limits, a second one after a missed division (step M182A), and an equal part of the heartbeats of the fast way. So no alternative can take the time of another.
+* **Each alternative has a search of its own**, with the command's limits, a second one after a missed division (step M182A). It may use all that the others
+  left of the heartbeats of the fast way, and never less than an equal part (`M186Policy.remaining`, step M186A). So no alternative can take the equal part of another.
 * The first alternative with a result is the reply, and the kernel checks it on the whole query (`M178Ways.shows`). An alternative before it that had no answer doesn't matter then.
 * **"No result" is said only with evidence against every alternative**, which the kernel checks at once (`M178Ways.excludes`).
 * Otherwise nothing is said of the query. The message has what became of each alternative: one without a result is checked by itself (`M178Ways.lacks`), and for one that is open the limits that stopped its
@@ -26,6 +28,7 @@ open Cleap.Bridge.NegFind (Target Known Why Choice Lacking alternativeText read?
 open Cleap.Bridge.M144Stops (First Watch within over)
 open Cleap.Bridge.M182Retry (look)
 open Cleap.Bridge.M178Ways (ways count)
+open Cleap.Bridge.M186Policy (Policy remaining)
 
 /-! ## The request -/
 
@@ -129,10 +132,10 @@ def Part.text {μ : Type → Type} (q : Question μ) (i k : Nat) : Part → Stri
   | .no l => s!"{alternativeText i k} {q.lacks}, since these can't hold together (checked by the kernel):\n{q.text l}"
   | .open f => s!"{alternativeText i k} is open, since {f.text}"
 
-/-- `x` with one part in `k` of the heartbeats that the context allows, counted from now. -/
-def withPart {α : Type} (k : Nat) (x : MetaM α) : MetaM α := do
+/-- `x` with the heartbeats that the policy gives alternative `i` of `all`, counted from now. What has been used is what the context's own count says. -/
+def withPart {α : Type} (p : Policy) (all i : Nat) (x : MetaM α) : MetaM α := do
   let now ← IO.getNumHeartbeats
-  withTheReader Core.Context (fun c => { c with initHeartbeats := now, maxHeartbeats := if c.maxHeartbeats = 0 then 0 else max 1 (c.maxHeartbeats / k) }) x
+  withTheReader Core.Context (fun c => { c with initHeartbeats := now, maxHeartbeats := if c.maxHeartbeats = 0 then 0 else max 1 (p c.maxHeartbeats (now - c.initHeartbeats) all (all - i - 1)) }) x
 
 /-- One alternative, by itself: a contradiction that the kernel hasn't seen, or numbers with their result. -/
 def one (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
@@ -155,7 +158,7 @@ def one (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (
 def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List Way) : ExceptT First MetaM Choice := do
   let mut parts : List Part := []
   for (w, i) in ws.zipIdx do
-    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart ws.length (one watch q lim i w).run
+    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining ws.length i (one watch q lim i w).run
     match ← (liftM tried : ExceptT First MetaM _) with
     | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
     | .ok (.inl l) => parts := parts ++ [.no l]

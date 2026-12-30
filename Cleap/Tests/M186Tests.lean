@@ -11,6 +11,7 @@ doc/TASK-LEAN-AFTER-1379.md M186; doc/reports/REPORT-M186.md. The queries are st
 open Lean Meta Elab
 open Cleap.Bridge.NegTable
 open Cleap.Bridge
+open Cleap.Bridge.M186Policy
 open Cleap.Bridge.M186Shares
 open Cleap.Bridge.M144Stops (Watch Stage)
 
@@ -76,7 +77,7 @@ run_elab do same (← `(stuck3.replyAny (Request.any (stuck3.input 6)) runT3))
 
 The command calls `watch` at the start of each stage, so once for each search. The interruption reaches the user in every part, and no reply is made of it.
 
-Each line has what becomes of the request with an interruption, with twice the limit used up, and with 20,000 used up. **The last differs at `search 2`**: the third alternative has found its result, and with an equal part it isn't checked any more. -/
+Each line has what becomes of the request with an interruption, with twice the limit used up, and with 20,000 used up. **The last differs at `search 2`**: the third alternative has found its result, and with an equal part it isn't checked any more. With all that is left it is. -/
 
 inductive Trouble where
   | interrupt
@@ -86,8 +87,12 @@ inductive Trouble where
   | some
   deriving Repr
 
+/-- What is asked: the command, or its private copy with a policy. -/
+def command (a : NegShow.Asked) (watch : Watch) : MetaM M144Stops.Reply := NegFind.respond a (watch := watch)
+def copy (p : Policy) (a : NegShow.Asked) (watch : Watch) : MetaM M144Stops.Reply := respond p (fun _ => pure ()) a (watch := watch)
+
 /-- What becomes of the request if this happens where a stage begins for the `n`th time, from 0. -/
-def outcome (p : Policy) (e : Term) (at_ : Stage) (n : Nat) (what : Trouble) : TermElabM String := do
+def outcome (run : NegShow.Asked → Watch → MetaM M144Stops.Reply) (e : Term) (at_ : Stage) (n : Nat) (what : Trouble) : TermElabM String := do
   let a ← NegShow.ask e NegFind.findCmd
   let token ← IO.CancelToken.new
   let seen ← IO.mkRef 0
@@ -100,7 +105,7 @@ def outcome (p : Policy) (e : Term) (at_ : Stage) (n : Nat) (what : Trouble) : T
         | .beats => IO.addHeartbeats 400000000
         | .some => IO.addHeartbeats 20000000
   let x : MetaM String := do
-    match ← respond p (fun _ => pure ()) a (watch := watch) with
+    match ← run a watch with
     | .done (.choice (.yes i ..)) => return s!"a result, by alternative {i + 1}"
     | .done (.choice (.no _)) => return "no result"
     | .done r =>
@@ -112,8 +117,8 @@ def outcome (p : Policy) (e : Term) (at_ : Stage) (n : Nat) (what : Trouble) : T
   if (← seen.get) ≤ n then return "not reached"
   return said
 
-def outcomes (p : Policy) (e : Term) (places : List (Stage × Nat)) : TermElabM Unit := do
-  let lines ← places.mapM fun (s, n) => return s!"{(repr s).pretty.replace "Cleap.Bridge.M144Stops.Stage." ""} {n}: {← outcome p e s n .interrupt}; {← outcome p e s n .beats}; {← outcome p e s n .some}"
+def outcomes (run : NegShow.Asked → Watch → MetaM M144Stops.Reply) (e : Term) (places : List (Stage × Nat)) : TermElabM Unit := do
+  let lines ← places.mapM fun (s, n) => return s!"{(repr s).pretty.replace "Cleap.Bridge.M144Stops.Stage." ""} {n}: {← outcome run e s n .interrupt}; {← outcome run e s n .beats}; {← outcome run e s n .some}"
   logInfo ("\n".intercalate lines)
 
 /--
@@ -124,7 +129,7 @@ search 2: interrupted; both stopped, the table while a proof was looked for that
 check 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; the table's reply, and of 3 alternatives 3 open
 -/
 #guard_msgs in
-run_elab do outcomes equal (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3)) [(.request, 0), (.search, 0), (.search, 1), (.search, 2), (.check, 0)]
+run_elab do outcomes (copy equal) (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3)) [(.request, 0), (.search, 0), (.search, 1), (.search, 2), (.check, 0)]
 /--
 info: search 0: interrupted; a result, by alternative 3; a result, by alternative 3
 search 1: interrupted; a result, by alternative 3; a result, by alternative 3
@@ -132,7 +137,17 @@ search 2: interrupted; both stopped, the table while a proof was looked for that
 check 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; a result, by alternative 3
 -/
 #guard_msgs in
-run_elab do outcomes remaining (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3)) [(.search, 0), (.search, 1), (.search, 2), (.check, 0)]
+run_elab do outcomes (copy remaining) (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3)) [(.search, 0), (.search, 1), (.search, 2), (.check, 0)]
+
+/-! **The command keeps the result** where equal parts dropped it (step M186A). -/
+/--
+info: search 0: interrupted; a result, by alternative 3; a result, by alternative 3
+search 1: interrupted; a result, by alternative 3; a result, by alternative 3
+search 2: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; a result, by alternative 3
+check 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; a result, by alternative 3
+-/
+#guard_msgs in
+run_elab do outcomes command (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3)) [(.search, 0), (.search, 1), (.search, 2), (.check, 0)]
 /--
 info: search 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; the table's reply, and of 2 alternatives 1 open
 search 1: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; the table's reply, and of 2 alternatives 1 open
@@ -140,13 +155,13 @@ check 0: interrupted; both stopped, the table while a proof was looked for that 
 round 0: interrupted; both stopped, the table while its search round was read; the table's reply, and of 2 alternatives 1 open
 -/
 #guard_msgs in
-run_elab do outcomes equal (← `(stuck.replyAny (Request.any (stuck.input 6)) runT)) [(.search, 0), (.search, 1), (.check, 0), (.round, 0)]
+run_elab do outcomes (copy equal) (← `(stuck.replyAny (Request.any (stuck.input 6)) runT)) [(.search, 0), (.search, 1), (.check, 0), (.round, 0)]
 
 /-! ## What the proofs rest on -/
 
-/-- info: 'Cleap.Bridge.M186Shares.remaining_within' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M186Policy.remaining_within' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms remaining_within
-/-- info: 'Cleap.Bridge.M186Shares.equal_within' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M186Policy.equal_within' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms equal_within
 
 end Cleap.Tests.M186Tests

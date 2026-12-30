@@ -4,15 +4,15 @@ import Cleap.Bridge.M186Shares
 /-!
 # One request, with what each part spends (step M186)
 
-`m186 KEY LIMIT "SIDES" e` answers for `e` under a heartbeat limit (0 for none), each side on a thread of its own, and prints one line of JSON for each. The sides: `command` is `#logic_neg_find` itself, `equal` the private copy with the command's
-policy, and `remaining` with the other one.
+`m186 KEY LIMIT "SIDES" e` answers for `e` under a heartbeat limit (0 for none), each side on a thread of its own, and prints one line of JSON for each. The sides: `command` is `#logic_neg_find` itself, `equal` the private copy with equal parts, the command's until step M186A,
+and `remaining` with all that is left, the command's since then.
 -/
 
 open Lean Meta Elab Command
 
 namespace M186
 
-open Cleap.Bridge Cleap.Bridge.M186Shares
+open Cleap.Bridge Cleap.Bridge.M186Policy Cleap.Bridge.M186Shares
 
 def json (c : Cost) : Json := Json.mkObj [("piece", match c.piece with | .way i => s!"way {i}" | .joint => "joint" | .single i => s!"single {i}" | .table => "table"), ("allowed", toJson c.allowed), ("used", toJson c.used),
   ("us", toJson c.micros), ("kernel", toJson c.kernel), ("kernelAllowed", toJson c.kernelAllowed), ("ended", c.ended)]
