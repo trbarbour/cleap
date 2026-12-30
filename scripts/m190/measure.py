@@ -3,6 +3,8 @@
 
     python3 scripts/m190/measure.py make              # writes HeldUnread.lean, the queries; then `lake build` here
     python3 scripts/m190/measure.py time DIR REPEAT   # the requests about them, in one process; REPEAT is 0 to 2
+    python3 scripts/m190/measure.py late DIR REPEAT   # the same for the queries that were added after the freeze
+    python3 scripts/m190/measure.py parts DIR         # the parts of every fourth request that the table is asked for in the end; after the times
     python3 scripts/m190/measure.py asked DIR         # steps M170's and M174's 877 requests, both ways, each once; three processes
     python3 scripts/m190/measure.py sweep DIR         # step M143A's 941 requests, both ways, each once; three processes
     python3 scripts/m190/measure.py pack DIR          # every record, compressed, into data/
@@ -12,8 +14,10 @@ The runs and the reader of a displayed guard are those of the steps before."""
 
 from __future__ import annotations
 
+import dataclasses
 import importlib.util
 import itertools
+import lzma
 import re
 import statistics
 import sys
@@ -90,11 +94,17 @@ ALTERNATIVES: dict[str, Alternative] = {
         (lambda i, v: i[0] <= v["a"] + v["b"], lambda _, v: v["a"] + v["b"] <= 9, lambda _, v: v["b"] <= 2 * v["a"], lambda _, v: 2 * v["a"] <= v["b"] + 1),
         lambda _, v: 2 * v["a"] + v["b"],
     ),
-    # The guards of `stops` (step M178), which nothing satisfies: `1 ≤ 9 · (a - 3b) ≤ 2`. The search stops at its limits.
+    # The guards of `stops` (step M178), which nothing satisfies: `1 ≤ 9 · (a - 3b) ≤ 2`. The table can't settle it. The protocol says that the search stops, but since step M182A it has evidence.
     "T": Alternative(
         "atom!(1000000000000 ≤ 200000000009 * a + 1000000000015 * b) &> atom!(9 * a + x ≤ 27 * b + 3) &> atom!(1 ≤ x) &> atom!(27 * b + x ≤ 9 * a) &> a",
         lambda _: set(),
         M179.trap(NAMES, 200000000009, 1000000000015, 10**12, 9, "a", "b", lambda _, v: v["a"]),
+    ),
+    # Added after the freeze: an equation whose search does stop (step M182A's `stuck`). It has a result, found by trying all numbers.
+    "K": Alternative(
+        "atom!(1981 * a + 182 * b + 315 * c + 354 * d = 6933) &> a",
+        lambda _: {a for a in range(4) for b in range(39) for c in range(23) if (left := 6933 - 1981 * a - 182 * b - 315 * c) >= 0 and left % 354 == 0},
+        Way(NAMES, (lambda _, v: 1981 * v["a"] + 182 * v["b"] + 315 * v["c"] + 354 * v["d"] == 6933,), lambda _, v: v["a"]),
     ),
     # Not read: the result is a match; a name for a match, in a guard; an unknown bound inside the value of a name.
     "M": Alternative("atom!(need ≤ b) &> atom!(b ≤ 20) &> (match b with | .zero => N.succ .zero | .succ w => w)", lambda n: {b - 1 if b else 1 for b in range(n, 21)}),
@@ -116,13 +126,17 @@ class Query:
         return f"{self.group}_{self.ways}"
 
     @property
+    def unknowns(self) -> tuple[str, ...]:
+        return (*NAMES, "c", "d") if "K" in self.ways else NAMES
+
+    @property
     def lean(self) -> str:
         *first, last = (f"({ALTERNATIVES[w].text})" for w in self.ways)
         body = last
         for x in reversed(first):
             body = f"{x} <|>\n    ({body})"
         return (
-            f"@[logic] def {self.name} : N :=\n  let need : N := free; let a : N := free; let b : N := free; let x : N := free\n  {body}\n"
+            f"@[logic] def {self.name} : N :=\n  {'; '.join(f'let {x} : N := free' for x in ('need', *self.unknowns))}\n  {body}\n"
             f"#logic_graph {self.name} public need\n#logic_neg_table {self.name} rules [guardAtom, letFree, guardsClash, alternatives, parity, freeN]\n"
         )
 
@@ -144,11 +158,16 @@ QUERIES = [
     *(Query("none", w, ((2, None), (30, None), (2, 6))) for w in ("MH", "GG")),
     Query("nine", "ABABABABM", ((2, None), (25, None), (2, 6))),
 ]
+LATE = [
+    *(Query("knapsack", w, ((2, None), (4, None), (2, 6))) for w in orders("KAM")),
+    # Each alternative of these can be settled, one by the search and the other by the table.
+    *(Query("shared", w, ((2, None), (25, None), (2, 51))) for w in orders("TM")),
+]
 
 
-def held() -> list[Any]:
+def held(queries: list[Query]) -> list[Any]:
     out = []
-    for q in QUERIES:
+    for q in queries:
         run = M178A.RUN.format(q.name)
         for need, value in q.asked:
             ask = f"replyAny (Request.any ({q.name}.input {need}))" if value is None else f"reply (Request.value ({q.name}.input {need}) (.ofNat {value}))"
@@ -157,7 +176,8 @@ def held() -> list[Any]:
     return out
 
 
-ASKED = {(q.group, f"{q.ways}({n})" + ("" if v is None else f" {v}")): (q, n, v) for q in QUERIES for n, v in q.asked}
+def asked_of(queries: list[Query]) -> dict[tuple[str, str], tuple[Query, int, int | None]]:
+    return {(q.group, f"{q.ways}({n})" + ("" if v is None else f" {v}")): (q, n, v) for q in queries for n, v in q.asked}
 
 
 class Everything:
@@ -167,12 +187,15 @@ class Everything:
         self.request = request
 
 
-M179.everything = lambda: [Everything(r) for r in held()]
+def timed(out: Path, repeat: int, queries: list[Query]) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    M179.everything = lambda: [Everything(r) for r in held(queries)]
+    M179.timed(out, repeat)
 
 
 def make() -> None:
     head = "import Cleap.Bridge.AddRefRec\nimport Cleap.Bridge.M190Find\n\n/-! The queries of step M190, written by `measure.py`. -/\n\nopen Cleap.Std (N)\nopen Cleap.Bridge Cleap.Bridge.NegTable\n\nnamespace M190.Held\n\n"
-    (HERE / "HeldUnread.lean").write_text(head + "\n".join(q.lean for q in QUERIES) + "\nend M190.Held\n")
+    (HERE / "HeldUnread.lean").write_text(head + "\n".join(q.lean for q in [*QUERIES, *LATE]) + "\nend M190.Held\n")
 
 
 def asked(out: Path) -> None:
@@ -190,6 +213,13 @@ def asked(out: Path) -> None:
         M143.write(out / "asked.jsonl", [r for part in pool.map(one, range(jobs)) for r in part])
 
 
+def parts(out: Path) -> None:
+    text = {(r["set"], r["request"]): r["text"] for r in M143.load(out / "time-0.jsonl") if r["way"] == "now"}
+    rs = [r for r in held(QUERIES) if r.group not in ("none", "nine") and not by_search(text[r.group, r.key])][::4]
+    body = "".join(r.at_place([f"parts {M143.quoted(f'{r.group}|{r.key}')} {r.term}"]) for r in [rs[0], *rs])
+    M143.write(out / "parts.jsonl", M143.rows(M170A.lean(out, "parts", ["Parts", *(r.module for r in rs)], body), "PARTS")[1:])
+
+
 # A reply, read from its text as a person reads it
 
 
@@ -197,7 +227,7 @@ def right(q: Query, need: int, value: int | None, text: str) -> bool:
     """Whether a reply of the search is right about the query, with each number under the name and the alternative that the text gives to it."""
     k = len(q.ways)
     first, *rest = text.splitlines()
-    ways = [ALTERNATIVES[w].way for w in q.ways]
+    ways = [w and dataclasses.replace(w, names=q.unknowns) for x in q.ways for w in [ALTERNATIVES[x].way]]
     if m := re.fullmatch(r"has a result: (\d+), by alternative (\d+) of (\d+), with (.*)", first):
         w, r = ways[int(m[2]) - 1], int(m[1])
         v = {n: int(y) for n, y in (p.split(" = ") for p in re.split(r", | and ", m[4]))}
@@ -222,8 +252,10 @@ def right(q: Query, need: int, value: int | None, text: str) -> bool:
 # The tables
 
 
-def times(out: Path) -> None:
-    runs = [r for p in sorted(out.glob("time-*.jsonl")) for r in M143.load(p)] or M143.load(out / "time.jsonl")
+def times(out: Path, name: str, queries: list[Query]) -> None:
+    ASKED = asked_of(queries)
+    place = out / "late" if name == "late" else out
+    runs = [r for p in sorted(place.glob("time-*.jsonl")) for r in M143.load(p)] or M143.load(out / f"{name}.jsonl")
     by: dict[tuple[str, str], dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
     for r in runs:
         by[r["set"], r["request"]][r["way"]].append(r)
@@ -247,23 +279,25 @@ def times(out: Path) -> None:
             if not right(q, need, value, said):
                 faults.append((key, said))
         state[key] = (was, now if now == "open" else f"{now}, {'search' if by_search(text[key]['now']) else 'table'}")
-    print(f"## Queries with an alternative that isn't read: {len(by)} requests, medians of {len({r['repeat'] for r in runs})}\n")
+    print(f"## {'Added after the freeze' if name == 'late' else 'Queries with an alternative that isn' + chr(39) + 't read'}: {len(by)} requests, medians of {len({r['repeat'] for r in runs})}\n")
     print(f"wrong, lost or with a wrong text: {len(faults)} {faults or ''}\ntexts of the search read and right: {fast if not faults else 'see above'}")
     print("\nbefore to now: " + "; ".join(f"{a} to {b}: {n}" for (a, b), n in sorted(Counter(state.values()).items())))
     print(f"\nset | requests | true | answered: before | now | s: {' | '.join(WAYS)} | kilo-heartbeats: before | now")
-    for name in [*dict.fromkeys(g for g, _ in by), "all"]:
-        keys = [k for k in by if name in (k[0], "all")]
+    for group in [*dict.fromkeys(g for g, _ in by), "all"]:
+        keys = [k for k in by if group in (k[0], "all")]
         done = [sum(state[k][j] != "open" for k in keys) for j in (0, 1)]
         seconds = " | ".join(f"{sum(mid[k][w][0] for k in keys) / 1000:.1f}" for w in WAYS)
         beats = " | ".join(f"{sum(mid[k][w][1] for k in keys):.0f}" for w in ("before", "now"))
-        print(f"{name} | {len(keys)} | {sum(ASKED[k][0].truth(*ASKED[k][1:]) for k in keys)} | {done[0]} | {done[1]} | {seconds} | {beats}")
+        print(f"{group} | {len(keys)} | {sum(ASKED[k][0].truth(*ASKED[k][1:]) for k in keys)} | {done[0]} | {done[1]} | {seconds} | {beats}")
 
     print("\nwhat it costs, by the end now: requests; ms before, now, before again (medians over requests); the most lost")
     for end in sorted({s[1] for s in state.values()}):
         keys = [k for k in by if state[k][1] == end and k[0] not in ("none", "nine")]
         if keys:
             lost = max(keys, key=lambda k: mid[k]["now"][0] - mid[k]["before"][0])
-            print(f"  {end}: {len(keys)}; {', '.join(f'{statistics.median(mid[k][w][0] for k in keys):.0f}' for w in WAYS)}; {mid[lost]['now'][0] - mid[lost]['before'][0]:.0f} ms, {lost[0]} {lost[1]}")
+            print(
+                f"  {end}: {len(keys)}; {', '.join(f'{statistics.median(mid[k][w][0] for k in keys):.0f}' for w in WAYS)}; {mid[lost]['now'][0] - mid[lost]['before'][0]:.0f} ms, {lost[0]} {lost[1]}"
+            )
 
     print("\norders of the same alternatives: requests with the same end now in all orders, and those with more than one")
     sets: dict[tuple[str, int, int | None], dict[str, tuple[str, str]]] = defaultdict(dict)
@@ -301,8 +335,35 @@ def recorded(out: Path) -> None:
             print(f"  {k}: {spoken(a)}, now {spoken(b)} ({'search' if by_search(b) else 'table'}); kilo-heartbeats {by[k]['before']['beats']}, {by[k]['now']['beats']}")
 
 
+def pack(out: Path) -> None:
+    data = HERE / "data"
+    data.mkdir(exist_ok=True)
+    texts = {name: (out / f"{name}.jsonl").read_bytes() for name in ("asked", "sweep", "parts")}
+    for name, place in (("time", out), ("late", out / "late")):
+        texts[name] = b"".join(p.read_bytes() for p in sorted(place.glob("time-*.jsonl")))
+    for name, text in texts.items():
+        (data / f"{name}.jsonl.xz").write_bytes(lzma.compress(text, preset=9 | lzma.PRESET_EXTREME))
+
+
+def parted(out: Path) -> None:
+    rs = M143.load(out / "parts.jsonl")
+    print(f"\n## Where the time goes when the table is asked in the end\n\n{len(rs)} requests, medians in ms")
+    for part, what in (
+        ("read", "read as the command does"),
+        ("again", "read again, for the alternatives"),
+        ("search", "the searches"),
+        ("check", "the kernel checks what is told"),
+        ("table", "the table"),
+    ):
+        xs = [r[part] / 1000 for r in rs]
+        print(f"  {what}: {statistics.median(xs):.0f}, at most {max(xs):.0f}")
+
+
 def tables(out: Path) -> None:
-    times(out)
+    times(out, "time", QUERIES)
+    print()
+    times(out, "late", LATE)
+    parted(out)
     recorded(out)
 
 
@@ -310,12 +371,13 @@ def main(args: list[str]) -> None:
     match args:
         case ["make"]:
             make()
-        case [("asked" | "sweep" | "pack" | "tables") as what, directory]:
+        case [("asked" | "sweep" | "parts" | "pack" | "tables") as what, directory]:
             Path(directory).mkdir(parents=True, exist_ok=True)
-            {"asked": asked, "sweep": M170A.sweep, "pack": M179.pack, "tables": tables}[what](Path(directory).resolve())
+            {"asked": asked, "parts": parts, "sweep": M170A.sweep, "pack": pack, "tables": tables}[what](Path(directory).resolve())
         case ["time", directory, repeat]:
-            Path(directory).mkdir(parents=True, exist_ok=True)
-            M179.timed(Path(directory).resolve(), int(repeat))
+            timed(Path(directory).resolve(), int(repeat), QUERIES)
+        case ["late", directory, repeat]:
+            timed(Path(directory).resolve() / "late", int(repeat), LATE)
         case _:
             sys.exit(__doc__)
 

@@ -1,6 +1,6 @@
 # Step M190: queries with choices where an alternative isn't read, outside the build. `measure.py` says how to use it, and writes `HeldUnread.lean`. `Before` and `Trial` are this step's; the others are those of the steps in their directories.
 name = "M190"
-defaultTargets = ["Before", "Trial", "HeldUnread", "Held", "HeldBack", "HeldGaps", "HeldValues", "HeldNames", "HeldAny", "HeldOut", "HeldSums", "Total", "Repeat"]
+defaultTargets = ["Before", "Trial", "Parts", "HeldUnread", "Held", "HeldBack", "HeldGaps", "HeldValues", "HeldNames", "HeldAny", "HeldOut", "HeldSums", "Total", "Repeat"]
 
 [leanOptions]
 autoImplicit = false
@@ -16,6 +16,9 @@ name = "Before"
 
 [[lean_lib]]
 name = "Trial"
+
+[[lean_lib]]
+name = "Parts"
 
 [[lean_lib]]
 name = "HeldBack"
