@@ -1,7 +1,7 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- Step CA34N, closed cases, each computed by Agda: a place whose fuel is 10^9, zero or a neighbour, as the text
--- of one place and in the text of several, with answers written by hand. CA31I's comparison would go
+-- of one place and in the text of several, with answers written by hand. The comparison in Before would go
 -- through 10^9 units here.
 module CA34N.Controls where
 

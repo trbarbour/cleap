@@ -1,0 +1,7 @@
+# Step CA34R: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA34R/Controls.agda
+clients/CA34R/Ends.agda
+clients/CA34R/Right.agda
+clients/CA34R/Room.agda
+clients/CA34R/Zero.agda

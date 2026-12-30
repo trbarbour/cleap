@@ -117,7 +117,7 @@ I also planted ten faults in copies of `Place`, and the proofs in `Exact` refuse
 
 - **One short block is where a place loses most.** There the landed list, kept, is as good as the index, and every return pays for a new index and the solver.
 - **With many blocks a place still beats the landed list,** if the pages have 16 answers.
-- **Comparing a slip adds up to two thirds** to the return for one-answer pages, most of it for the 32 long decisions. For the block of 8 names without decisions the cost is the comparison of the fuel, 1,000, in unary. A program with large fuel should compare it as a machine number.
+- **Comparing a slip adds up to two thirds** to the return for one-answer pages, most of it for the 32 long decisions. For the block of 8 names without decisions the cost is the comparison of the fuel, 1,000, in unary. A program with large fuel should compare it as a machine number. (Since step [CA34N](REPORT-CA34N.md) it does.)
 - **"From the first state"** keeps the first state of the request and passes over the answers seen. It is cheap for few answers and grows with their square. It is no way back for a process that kept nothing.
 
 **Live data,** all readers of one request collected at the same time, by GHC's `-t` with a copying collector that sees everything at each of its 134 to 274 collections:

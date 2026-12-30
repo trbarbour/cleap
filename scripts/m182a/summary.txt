@@ -1,0 +1,44 @@
+
+## Steps M170's and M174's requests
+
+877 requests, 877 with the same text; answers before and now: {('n', 'n'): 560, ('y', 'y'): 299, ('-', '-'): 18}
+lost or contradicted: none
+gained (0): 
+
+## Step M143A's requests
+
+941 requests, 940 with the same text; answers before and now: {('n', 'n'): 548, ('y', 'y'): 333, ('-', '-'): 60}
+lost or contradicted: none
+gained (0): 
+
+## Step M182's queries
+
+615 requests, 277 with the same text; answers before and now: {('y', 'y'): 493, ('-', 'y'): 21, ('-', '-'): 87, ('n', 'n'): 7, ('-', 'n'): 7}
+lost or contradicted: none
+gained (28): lost|gained mixed:236, new plain|digits:185, new|back:112, new|back:1179, new|back:763, new|front:1102, new|front:1157, new|front:1286, new|front:1468, new|front:163, new|front:549, new|front:880, new|front:884, new|mixed:0, new|mixed:376, new|mixed:860, new|mixed:975, seen|back:1225, seen|back:238, seen|back:582, seen|front:1117, seen|front:1394, seen|front:465, seen|front:660, seen|mixed:1387, seen|mixed:375, seen|mixed:393, seen|mixed:693
+another text than step M182's private copy with the second search: none
+
+## Step M186's queries with alternatives, at 200,000
+
+95 requests, 91 with the same text; answers before and now: {('y', 'y'): 49, ('n', 'n'): 23, ('-', '-'): 19, ('-', 'n'): 4}
+lost or contradicted: none
+gained (4): ('stops(6)', 200000), ('halts(6)', 200000), ('held13_4_1(6)', 200000), ('held13_8_0(6)', 200000)
+
+## Step M186's queries with alternatives, at 100,000
+
+95 requests, 91 with the same text; answers before and now: {('y', 'y'): 39, ('-', '-'): 30, ('n', 'n'): 22, ('-', 'n'): 4}
+lost or contradicted: none
+gained (4): ('stops(6)', 100000), ('halts(6)', 100000), ('held13_4_1(6)', 100000), ('held13_8_0(6)', 100000)
+
+## Step M186's queries with alternatives, at 50,000
+
+95 requests, 91 with the same text; answers before and now: {('y', 'y'): 29, ('-', '-'): 42, ('n', 'n'): 20, ('-', 'n'): 4}
+lost or contradicted: none
+gained (4): ('stops(6)', 50000), ('halts(6)', 50000), ('held13_4_1(6)', 50000), ('held13_8_0(6)', 50000)
+wrong: none
+
+## Step M179's requests about choices, medians of three
+
+182 requests, 181 with the same text
+s: before 24.8, now 22.6, before again 24.7; thousands of heartbeats: before 202565, now 177877
+  held jam(4) 8: open -> no; 2327 -> 270 ms, before again 2297; 26775 -> 2088

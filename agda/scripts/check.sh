@@ -15,8 +15,8 @@
 # on a machine of its own, those that its matrix lists, but for `roots`, which the jobs `agda-roots` and `agda-verdict` do on
 # three (they must be PARTS: scripts/change_routes.py), and nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
-STUDIES=(studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9)     # these share the studies, one directory for each step
-PARTS=(modules studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 clients generator collision routes roots)
+STUDIES=(studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 studies10 studies11)     # these share the studies, one directory for each step
+PARTS=(modules studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 studies10 studies11 clients generator collision routes roots)
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
 # Part `roots`: the audit of the study in two classes, verified core and executable support, and of its inventory (step
@@ -68,7 +68,7 @@ agda_files() { find "$1" -type f \( -name '*.agda' -o -name '*.lagda' -o -name '
 # would check it again each time. That they are in force is shown by test/refused/Postulate.agda.
 grep -qx 'flags: --safe -W error' cleap-agda.agda-lib || fail "cleap-agda.agda-lib must have the line 'flags: --safe -W error'"
 
-# Parts `modules` and `studies1` to `studies9`: every module and client is accepted, and what must be refused is. Each starts
+# Parts `modules` and `studies1` to `studies11`: every module and client is accepted, and what must be refused is. Each starts
 # from the checked sources and takes some of the groups below; `modules` also checks what the sources import.
 # The source meaning is a second opinion on the runtime only while it doesn't use it, directly or through another module
 # (steps CA2 and CA3; L15). Agda itself says what a file imports, however far away. independent <root>: prints the path
@@ -296,6 +296,16 @@ studies8() {
 studies9() {
   check_sources
   check_groups studies9
+}
+
+studies10() {
+  check_sources
+  check_groups studies10
+}
+
+studies11() {
+  check_sources
+  check_groups studies11
 }
 
 # A fault inside the generator: in `liftArgs`, all arguments of a call get one supply. Replaying the generator accepts

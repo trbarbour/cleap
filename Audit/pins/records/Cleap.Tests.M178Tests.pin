@@ -6,3 +6,5 @@ Cleap.Tests.M178Tests.many.L: validated
 Cleap.Tests.M178Tests.named.L: validated
 Cleap.Tests.M178Tests.one.L: validated
 Cleap.Tests.M178Tests.stops.L: validated
+Cleap.Tests.M178Tests.stuck.L: validated
+Cleap.Tests.M178Tests.stuck3.L: validated
