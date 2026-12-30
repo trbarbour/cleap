@@ -1,0 +1,87 @@
+group    asked  yes   no table | exactly  never enough atLeast  other
+boxes      138    5  133     0 |      88    178      0       0      0
+turned     138    5  133     0 |      88    178      0       0      0
+rest        96   16   80     0 |      90     70      0       0      0
+total       42    6   36     0 |      31    113      0       0      0
+ride        75   15   60     0 |      41    199      0       0      0
+odd          3    0    3     0 |       0      6      0       0      0
+pairUp      56    8   48     0 |      33    159      0       0      0
+eight       20    4   16     0 |      10     22      0       0      0
+stops       65    1   64     0 |      44     79      4       0      1
+random     304   40  264     0 |     173    883      0       0      0
+steps      119   12  107     0 |      77    351      0       0      0
+shared      53    5   48     0 |      30    258      0       0      0
+all       1109  117  992     0 |     705   2496      4       0      1
+
+exact answers where several alternatives are nearest: 36; one that isn't the first of them is named: 0
+exact answers further than for any result: 508; as near: 197
+plain replies read for `boxes`, `turned` and `rest`: 6732
+wrong answers made for a control: 5638, noticed: 5638
+asked again with the new number: 709, with the one before it: 599, another reply than it has to be: 0
+
+ms, median of five: middle, 95%, slowest
+  boxes    23 inputs  plain reply     30     30     31   one input     79     84     96
+  rest     13 inputs  plain reply     26     27     27   one input     75     85     85
+  total    12 inputs  plain reply     21     21     21   one input     56     83     83
+  ride     20 inputs  plain reply     27     28     28   one input     64     67     67
+  pairUp   16 inputs  plain reply     78     80     80   one input    170    193    193
+  eight     3 inputs  plain reply    182    185    185   one input    399    400    400
+  stops    10 inputs  plain reply     35     39     39   one input     87    736    736
+  shared   24 inputs  plain reply     45     46     46   one input    111    164    165
+inputs over 100 ms: 47 of 121
+  nearer 6 = 1, need: 736
+  eight 20 = 13, lo: 400
+  eight 4 = 13, lo: 399
+  eight 12 = 13, lo: 388
+  pairUp 8 12 = 0, lo: 193
+  pairUp 0 5 = 1, hi: 177
+  pairUp 0 12 = 1, lo: 177
+  pairUp 0 12 = 1, hi: 176
+  pairUp 5 5 = 1, lo: 173
+  pairUp 11 5 = 1, lo: 172
+  pairUp 5 12 = 1, lo: 172
+  pairUp 0 5 = 1, lo: 171
+  pairUp 5 12 = 1, hi: 169
+  pairUp 5 5 = 1, hi: 168
+  pairUp 11 12 = 1, lo: 168
+  pairUp 8 5 = 1, lo: 166
+  shared 3 9 0 = 4, needMon: 165
+  pairUp 11 5 = 1, hi: 164
+  shared 3 3 0 = 9, budget: 164
+  pairUp 8 12 = 0, hi: 164
+  pairUp 8 5 = 1, hi: 163
+  pairUp 11 12 = 1, hi: 157
+  shared 3 13 0 = 5, needMon: 156
+  shared 9 13 0 = 7, needMon: 156
+  shared 9 9 0 = 4, needMon: 155
+  shared 7 3 2 = 0, budget: 114
+  shared 7 9 2 = 0, budget: 113
+  shared 3 9 0 = 4, budget: 113
+  shared 3 13 0 = 5, budget: 112
+  shared 3 13 0 = 5, lead: 111
+  shared 3 9 0 = 4, lead: 111
+  shared 7 13 2 = 0, lead: 111
+  shared 7 9 2 = 0, needMon: 111
+  shared 7 9 2 = 0, lead: 111
+  shared 9 13 0 = 7, budget: 110
+  shared 7 13 2 = 0, budget: 110
+  shared 7 3 2 = 0, needMon: 110
+  shared 3 3 0 = 9, needMon: 110
+  shared 7 13 2 = 0, needMon: 110
+  shared 3 3 0 = 9, lead: 109
+  shared 7 3 2 = 0, lead: 109
+  shared 9 13 0 = 7, lead: 107
+  shared 9 9 0 = 4, lead: 106
+  shared 9 9 0 = 4, budget: 105
+  alone 11 = 10, need: 104
+  alone 6 = 117, need: 103
+  nearer 8 = 3, need: 100
+
+neither exact nor never: 5
+  stops, nearer 4 = 1, need up: undecided None, at least None, open [1]; right is None
+  stops, nearer 4 = 1, need down: enough 1, at least None, open [1]; right is 1
+  stops, nearer 6 = 1, need down: enough 1, at least 5, open [1]; right is 1
+  stops, nearer 8 = 1, need down: enough 1, at least 5, open [1]; right is 1
+  stops, nearer 11 = 1, need down: enough 1, at least 8, open [1]; right is 1
+
+wrong: 0

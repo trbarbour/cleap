@@ -1,0 +1,3 @@
+# Step REP175 (doc/TASK-LEAN-AFTER-1440.md): which patterns four extra lists can have, for seven fields.
+Cleap/Bridge/REP175Lists.lean
+Cleap/Tests/REP175Four.lean

@@ -1,0 +1,3 @@
+# Step REP171 (doc/TASK-LEAN-AFTER-1440.md): four rows from two presences that differ, and two families without them.
+Cleap/Bridge/REP171Anchors.lean
+Cleap/Tests/REP171Two.lean

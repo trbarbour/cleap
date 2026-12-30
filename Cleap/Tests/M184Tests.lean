@@ -1,12 +1,13 @@
-import Cleap.Bridge.M184Explain
+import Cleap.Bridge.NegFind
+import Cleap.Bridge.M177Client
 import Cleap.Bridge.M6Client
 import Cleap.Bridge.M7Client
 import Cleap.Bridge.M9Client
 
 /-!
-# Cleap.Tests.M184Tests: how much a table's evidence excludes, said on request (step M184)
+# Cleap.Tests.M184Tests: how much a table's evidence excludes, said on request (steps M184 and M184A)
 
-doc/TASK-LEAN-AFTER-1379.md M184; doc/reports/REPORT-M184.md. The replies are computed again in each build. `scripts/m184` has all 2,145 requests of step M177, and reads the texts back.
+doc/TASK-LEAN-AFTER-1379.md M184; doc/reports/REPORT-M184.md, doc/reports/REPORT-M184A.md. The replies are computed again in each build. `scripts/m184` has all 2,145 requests of step M177, and reads the texts back. `scripts/m184a/check.py` asks them all of the command.
 -/
 
 open Cleap.Bridge
@@ -16,7 +17,7 @@ namespace Cleap.Tests.M184Tests
 
 /-! ## Replies
 
-**Without a request the reply is the command's.** Both are here, letter by letter. -/
+**Without the word nothing is added.** With it the reply begins with the same text. -/
 /--
 info: certified: this value is excluded, by the rule valueClash (tree valueClash(guard 1, private numbers at least 3, 1); witnessed at the canonical valuation of the input)
 reason: the value fixes one private unknown, and with it guard 1 fails at a = 3 and x = 1 and above, where the other guards allow nothing smaller
@@ -24,13 +25,6 @@ cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show gap.reply (.value gap.input (.ofNat 3)) runG
-/--
-info: certified: this value is excluded, by the rule valueClash (tree valueClash(guard 1, private numbers at least 3, 1); witnessed at the canonical valuation of the input)
-reason: the value fixes one private unknown, and with it guard 1 fails at a = 3 and x = 1 and above, where the other guards allow nothing smaller
-cuts of the round, beside the outcome: none
--/
-#guard_msgs in
-#m184_show gap.reply (.value gap.input (.ofNat 3)) runG
 
 /-! **A number between two results.** 1 and 5 are results, so no more can be said than that 3 isn't one. -/
 /--
@@ -49,7 +43,7 @@ in 4 cases:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m184_show (explaining) gap.reply (.value gap.input (.ofNat 3)) runG
+#logic_neg_show (explaining) gap.reply (.value gap.input (.ofNat 3)) runG
 
 /-! **A whole side.** The query has two of its guards twice and one that plays no part. The places are those in the source: 3 and 4 are the same guard, and 3 is named. -/
 /--
@@ -75,7 +69,7 @@ in 5 cases:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m184_show (explaining) repeated.reply (.value repeated.input (.ofNat 1)) runR
+#logic_neg_show (explaining) repeated.reply (.value repeated.input (.ofNat 1)) runR
 
 /-! **No result at all**, asked without a value and with one. The inputs are in the guards as numbers. -/
 /--
@@ -101,7 +95,7 @@ in 3 cases:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m184_show (explaining) M9Client.part.replyAny (Request.any (M9Client.part.input 5 1 1)) M9Client.runP
+#logic_neg_show (explaining) M9Client.part.replyAny (Request.any (M9Client.part.input 5 1 1)) M9Client.runP
 /--
 info: certified: no result at this input, by the rule guardsClash (tree guardsClash(tree of 7 nodes, 6 cases refuted); witnessed at the canonical valuation of the input)
 reason: every case is refuted:
@@ -125,7 +119,7 @@ in 3 cases:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m184_show (explaining) M9Client.part.reply (.value (M9Client.part.input 5 1 1) (.ofNat 2)) M9Client.runP
+#logic_neg_show (explaining) M9Client.part.reply (.value (M9Client.part.input 5 1 1) (.ofNat 2)) M9Client.runP
 
 /-! **A query written by hand** has no names for its unknowns. They are numbered as in the reason above: 1 is `a` and 2 is `x`, in the guards and in the cases. None is left out. -/
 noncomputable def byHand := gap.negQuery
@@ -146,7 +140,7 @@ in 4 cases:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m184_show (explaining) handAnswer
+#logic_neg_show (explaining) handAnswer
 
 /-! ## No explanation, and why -/
 
@@ -158,7 +152,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said (guardsCycle): the guards contradict one another in a cycle, and that may take exact integer bound tightening, which adding up guards can't show
 -/
 #guard_msgs in
-#m184_show (explaining) M7Client.parity.replyAny (Request.any (M7Client.parity.input 1)) M7Client.runP
+#logic_neg_show (explaining) M7Client.parity.replyAny (Request.any (M7Client.parity.input 1)) M7Client.runP
 
 /-! **A sum as the result**, a value that is gone over in pieces, a choice, and a value that is a result. -/
 /--
@@ -168,7 +162,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said (valueClash): the result isn't one unknown, or one more or less, so the value can't be compared with the guards
 -/
 #guard_msgs in
-#m184_show (explaining) M7Client.twiceBeside.reply (.value (M7Client.twiceBeside.input 1) (.ofNat 2)) M7Client.runB
+#logic_neg_show (explaining) M7Client.twiceBeside.reply (.value (M7Client.twiceBeside.input 1) (.ofNat 2)) M7Client.runB
 /--
 info: certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 1); witnessed at the canonical valuation of the input)
 reason: each of the 6 preimages fails a guard (v is the value):
@@ -177,7 +171,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said (fibreCover): the evidence goes over the numbers that give this one value, so it is about no other
 -/
 #guard_msgs in
-#m184_show (explaining) M6Client.coins.reply (.value (M6Client.coins.input 7) (.ofNat 5)) M6Client.runK
+#logic_neg_show (explaining) M6Client.coins.reply (.value (M6Client.coins.input 7) (.ofNat 5)) M6Client.runK
 /--
 info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueClash(tree of 7 nodes, 6 cases refuted), outsideImage); witnessed at the canonical valuation of the input)
 reason: each of the 2 alternatives excludes it:
@@ -187,14 +181,14 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said (alternatives): the evidence has a part for each alternative of a choice, and this explanation can only read one
 -/
 #guard_msgs in
-#m184_show (explaining) M9Client.underOr.reply (.value (M9Client.underOr.input 5 1) (.ofNat 2)) M9Client.runA
+#logic_neg_show (explaining) M9Client.underOr.reply (.value (M9Client.underOr.input 5 1) (.ofNat 2)) M9Client.runA
 /--
 info: has a result: 5, with a = 5 and x = 1 (checked: every guard holds there, and the result is the requested value)
 cuts of the round, beside the outcome: none
 how much is excluded isn't said: the table has no evidence at this request
 -/
 #guard_msgs in
-#m184_show (explaining) gap.reply (.value gap.input (.ofNat 5)) runG
+#logic_neg_show (explaining) gap.reply (.value gap.input (.ofNat 5)) runG
 
 section Limits
 
@@ -214,7 +208,7 @@ run_elab withLimits `(gap.reply (.value gap.input (.ofNat 3)) runG) 1 10000
 #guard_msgs in
 run_elab withLimits `(gap.reply (.value gap.input (.ofNat 3)) runG) 200000 30
 
-/-! The reply with a request is made like the installed command's. If that changes, this doesn't compile. (It isn't a theorem with a name, since it is about programs, and those use choice.) -/
+/-! The reply with the word is made like the one without it. If that changes, this doesn't compile. (It isn't a theorem with a name, since it is about programs, and those use choice.) -/
 example (e : Term) : NegShow.answerText e = NegShow.ask e >>= shownText := rfl
 
 /-- `counted% e` is `e`, and says each time that it is elaborated. -/
@@ -226,7 +220,7 @@ elab "counted% " e:term : term => do
 /-- info: elaborated -/
 #guard_msgs in
 run_elab do
-  let _ ← replyText (← `(counted% gap.reply (.value gap.input (.ofNat 3)) runG)) true
+  let _ ← replyText (← `(counted% gap.reply (.value gap.input (.ofNat 3)) runG))
 
 end Limits
 

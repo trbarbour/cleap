@@ -16,7 +16,7 @@ import Cleap.Bridge.M177Client
 -/
 
 open Lean Meta Elab Command
-open Cleap.Bridge Cleap.Bridge.M177Tree Cleap.Bridge.M177Client
+open Cleap.Bridge Cleap.Bridge.M177Tree Cleap.Bridge.M177Convert Cleap.Bridge.M177Client
 
 namespace M177
 

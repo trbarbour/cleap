@@ -1,0 +1,393 @@
+round,request,way,elapsed ms,allocated bytes
+1,"16 numbers, all different","references alone, scan",63.328,86670536
+1,1024 numbers from 16,"text, scan",127.644,178138904
+1,"1024 different numbers, 16 for each of 64 places","text, scan",118.914,229616408
+1,"1024 numbers from 80, 16 of them without a row","references alone, scan",107.324,137494776
+1,"1 numbers, all different","references alone, index",61.781,85749816
+1,"256 numbers, all different","text, scan",130.643,269759984
+1,"16 numbers, all different","text, index",79.660,139772280
+1,1024 numbers from 256,"text, scan",197.939,334188784
+1,"2048 numbers, all different","references alone, scan",449.659,630463488
+1,"2048 numbers, all different",all keys to their ends,145.946,291683176
+1,1024 numbers from 1,"text, scan",104.928,159461400
+1,"1024 numbers, all different","references alone, index",98.801,140700176
+1,"64 numbers, all different","references alone, scan",49.262,89338320
+1,"16 numbers, all different","text, scan",83.756,139781200
+1,"1024 different numbers, 16 for each of 64 places","text, index",102.445,258504800
+1,"1 numbers, all different","text, scan",60.367,131792104
+1,1024 numbers from 1,"references alone, index",87.260,153028760
+1,"2048 numbers, all different","text, index",442.279,1211391064
+1,start and stop,-,5.230,72640
+1,"1024 numbers from 80, 16 of them without a row","text, index",99.831,235417536
+1,"256 numbers, all different","text, index",92.523,265949200
+1,"64 numbers, all different","references alone, index",65.333,89118312
+1,1024 numbers from 1,"text, index",100.171,197645088
+1,"256 numbers, all different",all keys to their ends,60.013,111933984
+1,1024 numbers from 16,all keys to their ends,94.360,174223176
+1,1024 numbers from 16,"text, index",116.464,213098032
+1,"1024 numbers from 80, 16 of them without a row","text, scan",98.811,212347856
+1,1024 numbers from 256,"text, index",129.140,341522888
+1,1024 numbers from 256,all keys to their ends,71.829,188144016
+1,"2048 numbers, all different","references alone, index",120.848,208004672
+1,"64 numbers, all different","text, index",64.004,165142784
+1,"1024 numbers, all different","text, scan",309.341,763154560
+1,1024 numbers from 256,"references alone, scan",101.592,172274088
+1,1024 numbers from 1,"references alone, scan",82.345,114812224
+1,"2048 numbers, all different","text, scan",592.286,1615401576
+1,"1024 numbers from 80, 16 of them without a row",all keys to their ends,70.058,170562872
+1,"1024 numbers from 80, 16 of them without a row","references alone, index",84.267,161154360
+1,1024 numbers from 256,"references alone, index",143.694,177478352
+1,"64 numbers, all different",all keys to their ends,50.847,92437608
+1,"256 numbers, all different","references alone, index",74.833,99031296
+1,"64 numbers, all different","text, scan",98.285,165339432
+1,"1 numbers, all different","references alone, scan",47.571,85754512
+1,"16 numbers, all different",all keys to their ends,55.395,87494576
+1,"256 numbers, all different","references alone, scan",77.485,102886000
+1,"1024 different numbers, 16 for each of 64 places","references alone, index",84.535,184674536
+1,"1024 different numbers, 16 for each of 64 places","references alone, scan",82.806,155786064
+1,1024 numbers from 16,"references alone, index",73.075,161724376
+1,"1024 numbers, all different","references alone, scan",143.971,238926296
+1,1024 numbers from 1,all keys to their ends,55.779,166111192
+1,1024 numbers from 16,"references alone, scan",71.541,126765168
+1,"1 numbers, all different",all keys to their ends,43.966,85805848
+1,"1 numbers, all different","text, index",56.542,131791424
+1,"16 numbers, all different","references alone, index",44.543,86653160
+1,"1024 numbers, all different","text, index",196.810,670753696
+1,"1024 different numbers, 16 for each of 64 places",all keys to their ends,74.417,196552648
+1,"1024 numbers, all different",all keys to their ends,100.326,188584736
+2,"1024 different numbers, 16 for each of 64 places",all keys to their ends,96.304,196552648
+2,"1024 different numbers, 16 for each of 64 places","references alone, index",108.629,184674536
+2,"1 numbers, all different","references alone, scan",46.085,85754512
+2,"1 numbers, all different",all keys to their ends,51.625,85805848
+2,"1024 different numbers, 16 for each of 64 places","text, index",145.068,258504800
+2,"1024 numbers, all different","references alone, scan",146.993,238926296
+2,"16 numbers, all different",all keys to their ends,61.986,87494576
+2,"1024 numbers from 80, 16 of them without a row","text, index",130.832,235417536
+2,1024 numbers from 1,"text, index",100.262,197645088
+2,"256 numbers, all different","references alone, index",51.899,99031296
+2,"256 numbers, all different","text, scan",105.383,269759984
+2,1024 numbers from 16,"references alone, scan",95.638,126765168
+2,"64 numbers, all different","references alone, scan",64.528,89338320
+2,1024 numbers from 1,"references alone, index",86.413,153028760
+2,"1 numbers, all different","text, index",64.352,131791424
+2,1024 numbers from 16,"text, index",85.244,213098032
+2,"1024 numbers from 80, 16 of them without a row","references alone, index",108.970,161154360
+2,"2048 numbers, all different","text, index",329.661,1211391064
+2,"1024 numbers, all different",all keys to their ends,107.388,188584736
+2,1024 numbers from 256,"text, index",183.253,341522888
+2,"1024 numbers from 80, 16 of them without a row",all keys to their ends,75.957,170562872
+2,1024 numbers from 256,"references alone, index",110.113,177478352
+2,"2048 numbers, all different","references alone, scan",367.231,630463488
+2,1024 numbers from 16,"text, scan",87.928,178138904
+2,"256 numbers, all different","text, index",127.991,265949200
+2,1024 numbers from 256,"references alone, scan",119.460,172274088
+2,"1 numbers, all different","text, scan",79.423,131792104
+2,"1024 numbers from 80, 16 of them without a row","references alone, scan",81.957,137494776
+2,start and stop,-,5.810,72640
+2,"64 numbers, all different","text, scan",70.523,165339432
+2,"64 numbers, all different","references alone, index",55.520,89118312
+2,1024 numbers from 16,"references alone, index",72.633,161724376
+2,"64 numbers, all different","text, index",90.811,165142784
+2,1024 numbers from 1,"references alone, scan",87.531,114812224
+2,1024 numbers from 1,all keys to their ends,88.152,166111192
+2,"1024 different numbers, 16 for each of 64 places","text, scan",124.147,229616408
+2,1024 numbers from 256,"text, scan",147.563,334188784
+2,"256 numbers, all different",all keys to their ends,70.101,111933984
+2,"16 numbers, all different","text, index",79.054,139772280
+2,"1024 numbers from 80, 16 of them without a row","text, scan",100.649,212347856
+2,"2048 numbers, all different",all keys to their ends,107.320,291683176
+2,1024 numbers from 1,"text, scan",75.000,159461400
+2,"256 numbers, all different","references alone, scan",58.194,102886000
+2,1024 numbers from 16,all keys to their ends,66.916,174223176
+2,1024 numbers from 256,all keys to their ends,81.998,188144016
+2,"16 numbers, all different","references alone, scan",59.778,86670536
+2,"1024 numbers, all different","references alone, index",77.841,140700176
+2,"1024 numbers, all different","text, index",256.897,670753696
+2,"2048 numbers, all different","text, scan",815.016,1615401576
+2,"1024 different numbers, 16 for each of 64 places","references alone, scan",86.673,155786064
+2,"16 numbers, all different","text, scan",64.725,139781200
+2,"1 numbers, all different","references alone, index",59.949,85749816
+2,"1024 numbers, all different","text, scan",257.753,763154560
+2,"16 numbers, all different","references alone, index",55.942,86653160
+2,"2048 numbers, all different","references alone, index",117.287,208004672
+2,"64 numbers, all different",all keys to their ends,65.845,92437608
+3,"64 numbers, all different",all keys to their ends,46.232,92437608
+3,1024 numbers from 16,"text, index",85.230,213098032
+3,1024 numbers from 256,"references alone, index",98.532,177478352
+3,"16 numbers, all different","references alone, scan",62.423,86670536
+3,"1024 numbers, all different","references alone, scan",143.267,238926296
+3,1024 numbers from 16,"references alone, scan",69.757,126765168
+3,"2048 numbers, all different",all keys to their ends,155.862,291683176
+3,1024 numbers from 16,all keys to their ends,94.575,174223176
+3,"1024 different numbers, 16 for each of 64 places","references alone, index",90.101,184674536
+3,"1 numbers, all different","references alone, index",60.737,85749816
+3,"1024 numbers from 80, 16 of them without a row",all keys to their ends,96.518,170562872
+3,start and stop,-,5.794,72640
+3,"1024 numbers from 80, 16 of them without a row","references alone, index",111.616,161154360
+3,"256 numbers, all different","text, scan",144.118,269759984
+3,1024 numbers from 256,all keys to their ends,109.274,188144016
+3,"64 numbers, all different","references alone, index",60.177,89118312
+3,"64 numbers, all different","text, index",92.249,165142784
+3,1024 numbers from 1,"references alone, scan",60.341,114812224
+3,"1024 different numbers, 16 for each of 64 places","references alone, scan",84.126,155786064
+3,1024 numbers from 1,"text, scan",96.335,159461400
+3,1024 numbers from 1,all keys to their ends,85.056,166111192
+3,"1024 numbers, all different",all keys to their ends,103.135,188584736
+3,"16 numbers, all different","references alone, index",54.802,86653160
+3,"1024 numbers from 80, 16 of them without a row","references alone, scan",85.897,137494776
+3,1024 numbers from 256,"references alone, scan",106.355,172274088
+3,"2048 numbers, all different","text, index",428.929,1211391064
+3,"2048 numbers, all different","references alone, index",134.458,208004672
+3,1024 numbers from 1,"text, index",78.192,197645088
+3,1024 numbers from 16,"references alone, index",69.462,161724376
+3,"1024 different numbers, 16 for each of 64 places","text, scan",114.747,229616408
+3,1024 numbers from 1,"references alone, index",90.624,153028760
+3,"1024 numbers, all different","text, scan",287.626,763154560
+3,"1 numbers, all different","text, index",62.288,131791424
+3,"1 numbers, all different",all keys to their ends,48.691,85805848
+3,"256 numbers, all different","references alone, scan",62.365,102886000
+3,"1 numbers, all different","text, scan",61.320,131792104
+3,1024 numbers from 256,"text, scan",185.529,334188784
+3,"1024 numbers from 80, 16 of them without a row","text, index",100.357,235417536
+3,"1024 different numbers, 16 for each of 64 places","text, index",143.328,258504800
+3,"1024 different numbers, 16 for each of 64 places",all keys to their ends,102.260,196552648
+3,1024 numbers from 16,"text, scan",120.828,178138904
+3,"64 numbers, all different","text, scan",81.231,165339432
+3,"2048 numbers, all different","references alone, scan",510.896,630463488
+3,"16 numbers, all different","text, scan",62.220,139781200
+3,"64 numbers, all different","references alone, scan",49.714,89338320
+3,"256 numbers, all different","references alone, index",56.252,99031296
+3,"16 numbers, all different","text, index",69.786,139772280
+3,"2048 numbers, all different","text, scan",579.442,1615401576
+3,"1024 numbers, all different","text, index",192.132,670753696
+3,"1024 numbers, all different","references alone, index",78.336,140700176
+3,1024 numbers from 256,"text, index",131.888,341522888
+3,"256 numbers, all different",all keys to their ends,54.471,111933984
+3,"1 numbers, all different","references alone, scan",47.838,85754512
+3,"16 numbers, all different",all keys to their ends,65.101,87494576
+3,"1024 numbers from 80, 16 of them without a row","text, scan",103.790,212347856
+3,"256 numbers, all different","text, index",129.942,265949200
+4,"64 numbers, all different",all keys to their ends,64.898,92437608
+4,"256 numbers, all different","references alone, index",74.240,99031296
+4,"16 numbers, all different","text, scan",90.180,139781200
+4,"1024 numbers from 80, 16 of them without a row","text, scan",136.730,212347856
+4,"1024 numbers, all different",all keys to their ends,81.059,188584736
+4,"2048 numbers, all different",all keys to their ends,124.925,291683176
+4,"16 numbers, all different","references alone, index",47.653,86653160
+4,"1 numbers, all different",all keys to their ends,55.205,85805848
+4,"1 numbers, all different","references alone, index",61.684,85749816
+4,"1 numbers, all different","text, scan",67.297,131792104
+4,"1024 different numbers, 16 for each of 64 places","text, scan",153.254,229616408
+4,1024 numbers from 256,all keys to their ends,79.509,188144016
+4,"256 numbers, all different","references alone, scan",75.508,102886000
+4,"1 numbers, all different","references alone, scan",55.685,85754512
+4,"64 numbers, all different","references alone, index",48.989,89118312
+4,1024 numbers from 256,"references alone, scan",125.927,172274088
+4,1024 numbers from 256,"references alone, index",135.934,177478352
+4,"1024 numbers, all different","references alone, scan",136.801,238926296
+4,"256 numbers, all different","text, index",130.332,265949200
+4,"64 numbers, all different","text, scan",90.623,165339432
+4,"1024 different numbers, 16 for each of 64 places","references alone, scan",82.744,155786064
+4,"256 numbers, all different","text, scan",109.779,269759984
+4,"64 numbers, all different","references alone, scan",55.609,89338320
+4,"1024 different numbers, 16 for each of 64 places","text, index",129.892,258504800
+4,1024 numbers from 16,"references alone, index",103.558,161724376
+4,1024 numbers from 1,all keys to their ends,73.881,166111192
+4,"16 numbers, all different","references alone, scan",50.024,86670536
+4,1024 numbers from 1,"references alone, index",64.291,153028760
+4,"1024 numbers from 80, 16 of them without a row","references alone, scan",108.792,137494776
+4,"1024 numbers from 80, 16 of them without a row","references alone, index",113.304,161154360
+4,"2048 numbers, all different","text, scan",578.169,1615401576
+4,"256 numbers, all different",all keys to their ends,59.785,111933984
+4,1024 numbers from 16,"references alone, scan",103.930,126765168
+4,1024 numbers from 16,"text, scan",128.397,178138904
+4,"1 numbers, all different","text, index",60.806,131791424
+4,"1024 different numbers, 16 for each of 64 places","references alone, index",88.976,184674536
+4,"16 numbers, all different",all keys to their ends,51.415,87494576
+4,"64 numbers, all different","text, index",73.573,165142784
+4,1024 numbers from 256,"text, scan",136.008,334188784
+4,"16 numbers, all different","text, index",59.164,139772280
+4,"2048 numbers, all different","text, index",370.712,1211391064
+4,1024 numbers from 1,"text, index",74.870,197645088
+4,1024 numbers from 16,"text, index",113.381,213098032
+4,"1024 numbers from 80, 16 of them without a row","text, index",130.225,235417536
+4,1024 numbers from 256,"text, index",129.868,341522888
+4,"2048 numbers, all different","references alone, index",97.434,208004672
+4,1024 numbers from 1,"references alone, scan",61.288,114812224
+4,start and stop,-,5.897,72640
+4,"1024 numbers from 80, 16 of them without a row",all keys to their ends,71.209,170562872
+4,1024 numbers from 16,all keys to their ends,67.234,174223176
+4,"1024 different numbers, 16 for each of 64 places",all keys to their ends,72.183,196552648
+4,"1024 numbers, all different","text, scan",258.274,763154560
+4,"1024 numbers, all different","text, index",189.987,670753696
+4,1024 numbers from 1,"text, scan",78.242,159461400
+4,"2048 numbers, all different","references alone, scan",366.534,630463488
+4,"1024 numbers, all different","references alone, index",72.665,140700176
+5,1024 numbers from 16,"references alone, index",98.952,161724376
+5,"256 numbers, all different","text, scan",108.242,269759984
+5,"1024 numbers from 80, 16 of them without a row","text, index",132.627,235417536
+5,"1024 numbers, all different","text, index",188.115,670753696
+5,"1024 numbers from 80, 16 of them without a row",all keys to their ends,72.516,170562872
+5,1024 numbers from 1,"references alone, index",62.904,153028760
+5,"1024 different numbers, 16 for each of 64 places","references alone, scan",102.854,155786064
+5,1024 numbers from 1,"text, scan",81.883,159461400
+5,1024 numbers from 256,"references alone, scan",122.541,172274088
+5,"1 numbers, all different","text, scan",56.071,131792104
+5,"2048 numbers, all different","references alone, index",95.762,208004672
+5,"64 numbers, all different",all keys to their ends,47.918,92437608
+5,"1024 numbers from 80, 16 of them without a row","references alone, scan",107.670,137494776
+5,"1 numbers, all different","references alone, scan",54.597,85754512
+5,"16 numbers, all different",all keys to their ends,44.328,87494576
+5,"16 numbers, all different","text, index",57.090,139772280
+5,"1024 numbers, all different","references alone, scan",191.815,238926296
+5,"2048 numbers, all different",all keys to their ends,148.782,291683176
+5,"1024 different numbers, 16 for each of 64 places","text, scan",157.475,229616408
+5,"1024 numbers, all different","references alone, index",99.641,140700176
+5,1024 numbers from 256,"references alone, index",132.885,177478352
+5,"16 numbers, all different","text, scan",62.803,139781200
+5,1024 numbers from 16,"text, index",98.020,213098032
+5,start and stop,-,5.836,72640
+5,"64 numbers, all different","references alone, scan",50.653,89338320
+5,1024 numbers from 256,"text, scan",139.347,334188784
+5,"16 numbers, all different","references alone, scan",49.089,86670536
+5,"1 numbers, all different",all keys to their ends,62.502,85805848
+5,"2048 numbers, all different","text, index",335.052,1211391064
+5,1024 numbers from 16,"text, scan",89.752,178138904
+5,"64 numbers, all different","text, index",89.910,165142784
+5,"2048 numbers, all different","references alone, scan",488.925,630463488
+5,"1 numbers, all different","text, index",77.138,131791424
+5,"1 numbers, all different","references alone, index",58.629,85749816
+5,"256 numbers, all different","references alone, index",77.955,99031296
+5,"1024 numbers, all different","text, scan",303.028,763154560
+5,"64 numbers, all different","references alone, index",66.129,89118312
+5,"1024 different numbers, 16 for each of 64 places","text, index",140.357,258504800
+5,"256 numbers, all different","references alone, scan",79.518,102886000
+5,1024 numbers from 256,"text, index",184.452,341522888
+5,"1024 different numbers, 16 for each of 64 places","references alone, index",102.556,184674536
+5,1024 numbers from 1,"text, index",72.572,197645088
+5,"1024 numbers, all different",all keys to their ends,107.480,188584736
+5,"256 numbers, all different",all keys to their ends,77.137,111933984
+5,"1024 different numbers, 16 for each of 64 places",all keys to their ends,107.398,196552648
+5,"64 numbers, all different","text, scan",71.814,165339432
+5,"256 numbers, all different","text, index",121.118,265949200
+5,"2048 numbers, all different","text, scan",618.233,1615401576
+5,1024 numbers from 16,"references alone, scan",106.713,126765168
+5,"16 numbers, all different","references alone, index",66.927,86653160
+5,1024 numbers from 1,all keys to their ends,62.895,166111192
+5,"1024 numbers from 80, 16 of them without a row","text, scan",144.335,212347856
+5,1024 numbers from 256,all keys to their ends,94.689,188144016
+5,1024 numbers from 1,"references alone, scan",84.432,114812224
+5,"1024 numbers from 80, 16 of them without a row","references alone, index",107.607,161154360
+5,1024 numbers from 16,all keys to their ends,85.546,174223176
+6,"1024 numbers from 80, 16 of them without a row",all keys to their ends,68.825,170562872
+6,1024 numbers from 16,"text, scan",92.274,178138904
+6,"1024 different numbers, 16 for each of 64 places","text, index",117.680,258504800
+6,"1 numbers, all different",all keys to their ends,45.534,85805848
+6,1024 numbers from 256,"text, scan",142.440,334188784
+6,"1024 numbers from 80, 16 of them without a row","references alone, scan",106.552,137494776
+6,"256 numbers, all different","text, scan",142.823,269759984
+6,"1 numbers, all different","text, index",59.275,131791424
+6,start and stop,-,4.691,72640
+6,"16 numbers, all different","references alone, index",45.760,86653160
+6,1024 numbers from 1,"text, index",94.133,197645088
+6,1024 numbers from 16,"text, index",86.658,213098032
+6,"2048 numbers, all different",all keys to their ends,100.607,291683176
+6,"1024 numbers, all different","references alone, scan",188.714,238926296
+6,"256 numbers, all different",all keys to their ends,55.405,111933984
+6,"1 numbers, all different","text, scan",59.574,131792104
+6,"256 numbers, all different","text, index",130.383,265949200
+6,"1024 different numbers, 16 for each of 64 places","text, scan",144.314,229616408
+6,"64 numbers, all different","text, index",97.509,165142784
+6,"2048 numbers, all different","text, scan",624.867,1615401576
+6,1024 numbers from 256,"references alone, index",108.251,177478352
+6,1024 numbers from 256,all keys to their ends,112.132,188144016
+6,"16 numbers, all different","text, scan",79.102,139781200
+6,1024 numbers from 1,"references alone, index",88.020,153028760
+6,"1024 numbers from 80, 16 of them without a row","references alone, index",79.780,161154360
+6,"1024 numbers, all different","text, scan",322.990,763154560
+6,"1024 numbers, all different",all keys to their ends,76.276,188584736
+6,"256 numbers, all different","references alone, index",52.954,99031296
+6,1024 numbers from 1,"references alone, scan",84.490,114812224
+6,"1024 different numbers, 16 for each of 64 places",all keys to their ends,110.735,196552648
+6,"64 numbers, all different","references alone, scan",49.721,89338320
+6,"16 numbers, all different",all keys to their ends,48.890,87494576
+6,"1024 different numbers, 16 for each of 64 places","references alone, index",128.081,184674536
+6,"64 numbers, all different","text, scan",72.497,165339432
+6,"2048 numbers, all different","references alone, index",151.279,208004672
+6,"16 numbers, all different","references alone, scan",51.456,86670536
+6,"64 numbers, all different","references alone, index",59.885,89118312
+6,"1 numbers, all different","references alone, scan",61.888,85754512
+6,1024 numbers from 256,"references alone, scan",122.212,172274088
+6,"1024 numbers from 80, 16 of them without a row","text, scan",98.245,212347856
+6,"256 numbers, all different","references alone, scan",56.842,102886000
+6,"1024 numbers from 80, 16 of them without a row","text, index",100.519,235417536
+6,1024 numbers from 16,"references alone, scan",87.124,126765168
+6,"64 numbers, all different",all keys to their ends,66.527,92437608
+6,"1024 numbers, all different","references alone, index",73.561,140700176
+6,"1024 different numbers, 16 for each of 64 places","references alone, scan",90.911,155786064
+6,"16 numbers, all different","text, index",60.675,139772280
+6,1024 numbers from 256,"text, index",129.345,341522888
+6,"2048 numbers, all different","references alone, scan",398.593,630463488
+6,"1024 numbers, all different","text, index",267.560,670753696
+6,1024 numbers from 1,all keys to their ends,61.074,166111192
+6,1024 numbers from 16,all keys to their ends,101.044,174223176
+6,1024 numbers from 1,"text, scan",81.446,159461400
+6,"1 numbers, all different","references alone, index",61.083,85749816
+6,1024 numbers from 16,"references alone, index",73.273,161724376
+6,"2048 numbers, all different","text, index",319.138,1211391064
+7,"256 numbers, all different",all keys to their ends,52.653,111933984
+7,"16 numbers, all different","references alone, index",46.961,86653160
+7,"1024 numbers, all different",all keys to their ends,75.052,188584736
+7,1024 numbers from 1,"text, scan",73.862,159461400
+7,"1 numbers, all different","references alone, scan",56.882,85754512
+7,"1 numbers, all different","references alone, index",44.840,85749816
+7,1024 numbers from 256,"references alone, index",143.493,177478352
+7,"16 numbers, all different","text, scan",85.920,139781200
+7,"1024 numbers, all different","references alone, scan",184.559,238926296
+7,1024 numbers from 16,"text, index",123.452,213098032
+7,"1024 different numbers, 16 for each of 64 places","text, scan",154.600,229616408
+7,1024 numbers from 256,"text, index",175.516,341522888
+7,"64 numbers, all different","references alone, scan",54.252,89338320
+7,"1 numbers, all different","text, index",61.069,131791424
+7,"1 numbers, all different",all keys to their ends,63.658,85805848
+7,"2048 numbers, all different","text, index",334.653,1211391064
+7,"2048 numbers, all different","text, scan",823.036,1615401576
+7,"1024 numbers from 80, 16 of them without a row",all keys to their ends,77.007,170562872
+7,"64 numbers, all different",all keys to their ends,58.419,92437608
+7,"1024 different numbers, 16 for each of 64 places","text, index",109.135,258504800
+7,1024 numbers from 256,all keys to their ends,106.112,188144016
+7,1024 numbers from 16,all keys to their ends,96.699,174223176
+7,1024 numbers from 1,all keys to their ends,64.431,166111192
+7,"16 numbers, all different","text, index",57.225,139772280
+7,"64 numbers, all different","references alone, index",48.744,89118312
+7,"1024 different numbers, 16 for each of 64 places",all keys to their ends,79.424,196552648
+7,"2048 numbers, all different",all keys to their ends,117.541,291683176
+7,"256 numbers, all different","references alone, scan",78.764,102886000
+7,"1 numbers, all different","text, scan",56.991,131792104
+7,"2048 numbers, all different","references alone, scan",385.583,630463488
+7,1024 numbers from 16,"references alone, index",69.402,161724376
+7,"64 numbers, all different","text, index",68.637,165142784
+7,"1024 numbers from 80, 16 of them without a row","references alone, index",77.506,161154360
+7,1024 numbers from 1,"references alone, index",75.942,153028760
+7,"1024 numbers from 80, 16 of them without a row","text, index",104.733,235417536
+7,"256 numbers, all different","text, index",112.391,265949200
+7,1024 numbers from 16,"references alone, scan",76.552,126765168
+7,"1024 different numbers, 16 for each of 64 places","references alone, index",122.534,184674536
+7,1024 numbers from 1,"references alone, scan",63.166,114812224
+7,"256 numbers, all different","references alone, index",72.033,99031296
+7,1024 numbers from 256,"references alone, scan",108.215,172274088
+7,"1024 different numbers, 16 for each of 64 places","references alone, scan",85.247,155786064
+7,"256 numbers, all different","text, scan",143.926,269759984
+7,"16 numbers, all different","references alone, scan",60.786,86670536
+7,"16 numbers, all different",all keys to their ends,46.799,87494576
+7,1024 numbers from 1,"text, index",72.537,197645088
+7,"1024 numbers, all different","text, scan",362.640,763154560
+7,"1024 numbers from 80, 16 of them without a row","text, scan",99.349,212347856
+7,1024 numbers from 16,"text, scan",99.702,178138904
+7,start and stop,-,4.438,72640
+7,"2048 numbers, all different","references alone, index",99.859,208004672
+7,"1024 numbers from 80, 16 of them without a row","references alone, scan",103.242,137494776
+7,"1024 numbers, all different","text, index",217.985,670753696
+7,"64 numbers, all different","text, scan",101.786,165339432
+7,"1024 numbers, all different","references alone, index",79.770,140700176
+7,1024 numbers from 256,"text, scan",196.713,334188784

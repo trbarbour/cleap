@@ -1,0 +1,4 @@
+.lake/
+.mypy_cache/
+__pycache__/
+/HeldUnread.lean

@@ -1,0 +1,31 @@
+processors 4, load before 0.90
+milliseconds for one request in a new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up, the order mixed in each round; no run took longer than 600 s.
+Then bytes allocated, and the most live data that a collection saw in a separate run where every collection is a complete one, after each 64 kB (+RTS -A64k -G1).
+Ways: E CA34J's owner, K the owner with one kept answer, R the same and each first answer gets lost, so that each command comes twice, A as K and a list of all answers besides.
+In all of them the step works out the units granted so far.
+demands | way | time | allocated | live
+1024 demands of 1 | E | 6.26 (5.35 to 8.69) | 5645048 | 265360
+1024 demands of 1 | K | 6.32 (5.18 to 7.25) | 5858264 | 268896
+1024 demands of 1 | R | 6.01 (5.66 to 6.37) | 5989464 | 266480
+1024 demands of 1 | A | 6.92 (6.26 to 7.49) | 5958328 | 591656
+4096 demands of 1 | E | 6.69 (6.08 to 7.15) | 9405504 | 265360
+4096 demands of 1 | K | 6.54 (5.97 to 11.94) | 10257696 | 268896
+4096 demands of 1 | R | 7.43 (6.67 to 7.81) | 10782112 | 266480
+4096 demands of 1 | A | 7.68 (6.51 to 8.70) | 10685448 | 968616
+16384 demands of 1 | E | 9.48 (8.41 to 12.13) | 24446672 | 265360
+16384 demands of 1 | K | 9.46 (9.00 to 10.03) | 27854768 | 268896
+16384 demands of 1 | R | 10.74 (9.97 to 11.44) | 29952048 | 266480
+16384 demands of 1 | A | 17.35 (15.47 to 19.80) | 29560576 | 2721320
+nothing | - | 3.63 (2.96 to 4.24) | 72520 | 53576
+
+Bytes for one kept answer: many desks are held at once, each with its own copy of the code. Most live data as above, with the last answer of each desk forgotten and kept,
+and the difference for one desk. The list of desks is gone through 32 times at the end, so there are complete collections while all of it is there.
+desks | last command | forgotten | kept | bytes for one
+16 | the opening | 1119616 | 1121536 | 120
+16 | a demand | 1127240 | 1129288 | 128
+16 | a pause | 1119616 | 1121536 | 120
+16 | a closing | 1119360 | 1120000 | 40
+64 | the opening | 3787024 | 3794704 | 120
+64 | a demand | 3815000 | 3823192 | 128
+64 | a pause | 3787024 | 3794704 | 120
+64 | a closing | 3786000 | 3788560 | 40

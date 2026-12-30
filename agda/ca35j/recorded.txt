@@ -1,0 +1,24 @@
+compared: 25542 runs, half of them only the accepted commands of the other half, and 4257 earlier keepers that are used twice. Each answer, how many commands were accepted, the end and the ticket's last reply
+  in the first half: 83157 commands
+  accepted: 25275
+  an older command again, refused: 2779
+  refused: 42415
+  the answer again after a refusal in between: 6091
+  the answer again: a closing: 1528
+  the answer again: a demand: 5253
+  the answer again: a pause: 1919
+  the answer again: an opening: 6767
+  the old handle with another act, refused: 4026
+refused: 13 malformed requests
+what one request enters: steps over two codes (CA30J.Tied.same-code), commands to the keeper (CA35J.Recovery.recover) and to the owner in it (CA34J.Owner.serve), acts compared (CA35J.Recovery.same-act), demands met (CA31J.Batch.short), starts of the solver (CA15A.Solve.store), bounds of a piece that are added (CA28F.Inspect.bounds-in).
+Ways: E CA34J's owner, K the owner with one kept answer, R the same and each first answer gets lost, so that each command comes twice, A as K and a list of all answers besides.
+In all of them the step works out the units granted so far.
+demands | way | same-code | recover | serve | same-act | short | starts | bounds-in
+1024 demands of 1 | E | 2317 | 0 | 1025 | 0 | 1024 | 128 | 16641
+1024 demands of 1 | K | 2317 | 1025 | 1025 | 0 | 1024 | 128 | 16641
+1024 demands of 1 | R | 4634 | 2050 | 2050 | 1025 | 1024 | 128 | 16641
+1024 demands of 1 | A | 2317 | 1025 | 1025 | 0 | 1024 | 128 | 16641
+4096 demands of 1 | E | 2317 | 0 | 4097 | 0 | 4096 | 128 | 16641
+4096 demands of 1 | K | 2317 | 4097 | 4097 | 0 | 4096 | 128 | 16641
+4096 demands of 1 | R | 4634 | 8194 | 8194 | 4097 | 4096 | 128 | 16641
+4096 demands of 1 | A | 2317 | 4097 | 4097 | 0 | 4096 | 128 | 16641
