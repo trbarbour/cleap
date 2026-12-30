@@ -1,0 +1,24 @@
+seconds; eight jobs: 14 runs, 2682 to 2812, median 2786 files; nine: 36 runs, 2804 to 2963, median 2851 files
+	quantile	eight	its limits	nine	its limits	nine minus eight	its limits	nine, most
+longest study job	median	1,281	1,196 to 1,441	1,228	1,196 to 1,295	-53	-138 to +77	1,380
+longest study job	nine tenths	1,473	1,342 to unknown	1,337	1,313 to 1,380	-136	-201 to +2	1,380
+the same on machines with 200 s for the sources	median	1,103	1,075 to 1,148	974	944 to 998	-129	-161 to -91	1,070
+the same on machines with 200 s for the sources	nine tenths	1,152	1,116 to unknown	1,030	1,011 to 1,070	-122	-142 to -78	1,070
+seconds for the sources, the run's median machine	median	228	208 to 240	219	213 to 232	-10	-22 to +8	262
+seconds for the sources, the run's median machine	nine tenths	252	237 to unknown	250	240 to 262	-2	-14 to +21	262
+longer share of the roots	median	1,129	995 to 1,303	1,220	1,086 to 1,301	+91	-172 to +241	1,475
+longer share of the roots	nine tenths	1,308	1,284 to unknown	1,388	1,347 to 1,475	+80	+36 to +139	1,475
+longest wait of an Agda job for a machine	median	18	13 to 158	22	20 to 73	+4	+0 to +21	520
+longest wait of an Agda job for a machine	nine tenths	217	21 to unknown	246	126 to 520	+29	-123 to +362	520
+waiting on the deciding path	median	26	21 to 43	36	29 to 48	+10	-2 to +19	553
+waiting on the deciding path	nine tenths	73	34 to unknown	294	95 to 553	+221	-57 to +357	553
+longest download of the toolchain	median	41	40 to 43	42	41 to 43	+1	-1 to +2	69
+longest download of the toolchain	nine tenths	44	42 to unknown	47	45 to 69	+3	-6 to +24	69
+whole run, to its verdict	median	1,393	1,312 to 1,473	1,372	1,340 to 1,444	-21	-70 to +84	1,744
+whole run, to its verdict	nine tenths	1,528	1,413 to unknown	1,522	1,485 to 1,744	-6	-61 to +271	1,744
+machine time of the Agda jobs	median	11,708	10,921 to 12,282	12,330	11,930 to 12,638	+622	+63 to +1,405	13,970
+machine time of the Agda jobs	nine tenths	12,388	12,162 to unknown	13,287	12,845 to 13,970	+899	+452 to +1,484	13,970
+machine time of all jobs	median	11,994	11,251 to 12,491	12,496	12,351 to 12,796	+502	+69 to +1,192	14,059
+machine time of all jobs	nine tenths	12,496	12,374 to unknown	13,382	12,960 to 14,059	+886	-790 to +1,287	14,059
+the deciding Agda job with eight: 7 agda, 7 agda-roots
+the deciding Agda job with nine: 19 agda-roots, 17 agda

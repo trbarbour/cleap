@@ -1,3 +1,4 @@
+clients/CA34N/Before.agda
 clients/CA34N/Controls.agda
 clients/CA34N/Restore.agda
 clients/CA34N/Right.agda

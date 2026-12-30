@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Step CA34N: CA32I's and CA33I's way back from a saved text with the fuel compared by the builtin `_==_`, compiled (doc/reports/REPORT-CA34N.md).
+CA31I's `same-nat` is that builtin since the step was adopted, so their own ways back are as fast as this step's. The former comparison is CA34N.Before's.
 Run by hand; the study's check covers agda/clients/CA34N and agda/test/refused/CA34N.
 
     nix-shell agda/toolchain.nix --run 'python3 agda/ca34n/run.py check'                 the calls, the counts and the replies, against the recorded text
@@ -86,8 +87,8 @@ def back(way: str, mine: int, theirs: int) -> tuple[str, str]:
 # ---------------------------------------------------------------------------------------------------------------------
 # The generated calls
 
-def reached(code: Path, start: str) -> tuple[set[str], int]:
-    """All functions that the generated code of `start` can reach, and how many of them call the builtin equality"""
+def reached(code: Path, start: str) -> dict[str, str]:
+    """All functions that the generated code of `start` can reach, with their code"""
     text: dict[tuple[str, str], str] = {}
     place: dict[tuple[str, str], tuple[str, str]] = {}
     for file in code.rglob("*.hs"):
@@ -108,17 +109,19 @@ def reached(code: Path, start: str) -> tuple[set[str], int]:
             if (next_one := place.get((call[1] or here[0], call[2]))) and next_one not in seen:
                 seen.add(next_one)
                 todo.append(next_one)
-    return {text[k].partition("\n")[0] for k in seen}, sum("eqInt" in text[k] for k in seen)
+    return {name: body for name, _, body in (text[k].partition("\n") for k in seen)}
 
 
 def calls(root: Path) -> Iterator[str]:
     code = root / "out" / "MAlonzo" / "Code"
-    yield "functions of the generated code that a way back can reach, and whether CA31I.Place.same-nat is one of them"
+    yield "functions of the generated code that a way back can reach, and how CA31I.Place.same-nat compares if it is one of them"
     for start, has in (("CA32I.Saved._.restore", True), ("CA34N.Restore._.restore", False), ("CA33I.Together._.opened", True), ("CA34N.Restore._.opened", False)):
-        names, builtin = reached(code, start)
-        if ("CA31I.Place.same-nat" in names) != has:
+        found = reached(code, start)
+        if ("CA31I.Place.same-nat" in found) != has:
             fail(f"{start}: same-nat is expected to be {'there' if has else 'gone'}")
-        yield f"  {start}: {len(names)}, {'with' if has else 'without'} same-nat; {builtin} functions call eqInt"
+        if has and ("eqInt" not in found["CA31I.Place.same-nat"] or "subInt" in found["CA31I.Place.same-nat"]):
+            fail(f"same-nat isn't the builtin: {found['CA31I.Place.same-nat']}")
+        yield f"  {start}: {len(found)}, {'same-nat is eqInt' if has else 'without same-nat'}; {sum('eqInt' in body for body in found.values())} functions call eqInt"
 
 
 def readable(name: str) -> str:
@@ -143,13 +146,13 @@ def entered(root: Path, way: str, mine: int, theirs: int) -> dict[str, int]:
 
 def grown(root: Path) -> Iterator[str]:
     yield "functions that are entered more often for a larger fuel, with both counts; all others are entered equally often"
-    names = {"r": "CA32I", "n": "this step, one place", "m": "CA33I", "o": "this step, several places"}
+    names = {"r": "CA32I", "n": "this step, one place", "m": "CA33I", "o": "this step, several places", "u": "the former comparison alone"}
     for way, who in names.items():
-        few, many = (1000, 3000) if way in "rm" else (BIG, 3 * BIG)
+        few, many = (1000, 3000) if way == "u" else (BIG, 3 * BIG)
         for what, more in (("equal", 0), ("the text's one larger", 1)):
             before, after = entered(root, way, few, few + more), entered(root, way, many, many + more)
             rest = ", ".join(f"{f} {before.get(f, 0)} {after.get(f, 0)}" for f in sorted(before.keys() | after.keys()) if before.get(f, 0) != after.get(f, 0))
-            if bool(rest) != (way in "rm"):
+            if bool(rest) != (way == "u"):
                 fail(f"{who}, {what}: {rest}")
             yield f"  {who}, {few:,} and {many:,}, {what}: {rest or 'none'}"
 
@@ -206,7 +209,7 @@ def compared(program: Path) -> Iterator[str]:
     yield f"compared: {alone} texts of one place and {len(asked) // 2 - alone} of several, right and changed ones, each with the old and the new way back; all replies are the account's"
     yield from (f"  {end}: {n}" for end, n in sorted(ends.items()))
 
-    # The same requests with a large fuel. Only the new ways are asked, and the account doesn't walk either.
+    # The same requests with a large fuel. The account doesn't walk either.
     sizes = (0, 1, BIG - 1, BIG, BIG + 1)
     large: list[tuple[str, str]] = []
     for r in rng.sample(list(single.small()), 200):
@@ -220,12 +223,12 @@ def compared(program: Path) -> Iterator[str]:
             caller = many.Caller.of(q)
             for theirs in sizes:
                 t = single.text(single.Saved(1, replace(r, fuel=theirs), p.choices, p.row))
-                large.append((f"n 2. {single.asking(q)} {t}", single.expected(q, found, t, 2)))
+                large.extend((f"{way} 2. {single.asking(q)} {t}", single.expected(q, found, t, 2)) for way in "nr")
                 b = many.text(many.Bundle(many.VERSION, replace(r, fuel=theirs), (many.Spot(p.choices, p.row),) * 2))
-                large.append((f"o 2. {single.asking(q)} {b}", caller.opened(b, 2)))
+                large.extend((f"{way} 2. {single.asking(q)} {b}", caller.opened(b, 2)) for way in "om")
     same(program, large)
-    yield f"compared: {len(large)} texts with fuels of {', '.join(f'{x:,}' for x in sizes)}, each against each, with the new ways back; " + ", ".join(f"{end} {n}" for end, n in sorted(Counter(ending(w) if "-;" not in w else "no such place" for _, w in large).items()))
-    tiny = [back(way, mine, theirs) for way in "nob" for mine in sizes[2:] for theirs in sizes]
+    yield f"compared: {len(large)} texts with fuels of {', '.join(f'{x:,}' for x in sizes)}, each against each, half of them with the old ways back; " + ", ".join(f"{end} {n}" for end, n in sorted(Counter(ending(w) if "-;" not in w else "no such place" for _, w in large).items()))
+    tiny = [back(way, mine, theirs) for way in "nobrm" for mine in sizes[2:] for theirs in sizes]
     same(program, tiny)
     yield f"compared: {len(tiny)} replies for one name, with results written by hand"
     wrong = [" ", "n", "n 1.", f"n 1. {one(5)}", f"o x {one(5)} {one(5)}", "b 1.", "d", "q 1. 1."]
@@ -237,7 +240,7 @@ def compared(program: Path) -> Iterator[str]:
 # ---------------------------------------------------------------------------------------------------------------------
 # Times
 
-WAYS: Final = {"r": "one place, CA32I", "n": "one place, this step", "s": "one place, nothing compared", "d": "one place, only read", "m": "two places, CA33I", "o": "two places, this step", "e": "two places, only read", "u": "same-nat alone", "b": "_==_ alone"}
+WAYS: Final = {"r": "one place, CA32I", "n": "one place, this step", "s": "one place, nothing compared", "d": "one place, only read", "m": "two places, CA33I", "o": "two places, this step", "e": "two places, only read", "u": "the former comparison alone", "b": "_==_ alone"}
 type Job = tuple[str, str]
 
 
@@ -246,6 +249,8 @@ def jobs() -> dict[Job, tuple[list[str], list[str]]]:
     found: dict[Job, tuple[list[str], list[str]]] = {("nothing", "-"): ([], [])}
     for what, mine, theirs in (("1,000, equal", 1000, 1000), ("10^6, equal", 10**6, 10**6), ("10^9, equal", BIG, BIG), ("10^9, the text's one larger", BIG, BIG + 1), ("10^9, the text's one smaller", BIG, BIG - 1), ("10^9, the text's 0", BIG, 0)):
         for way, who in WAYS.items():
+            if way == "u" and what not in ("10^6, equal", "10^9, equal"):
+                continue                                 # ten seconds each
             line, want = back(way, mine, theirs)
             found[what, who] = [line], [want]
     # The largest requests of CA32I's and CA33I's own times, with their fuel of 1,000: five equal ones in one process

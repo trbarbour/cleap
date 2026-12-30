@@ -14,7 +14,7 @@
 
 **I replaced the first one in a private copy.** The two calls take 4.5 ms instead of 11.3 s, and every session is proved to be CA32N's, step by step.
 
-**The second one has the same cure.** That `same-nat` and the builtin `_==_` agree is proved here. I changed only one place, as the brief says.
+**The second one has the same cure.** That `same-nat` and the builtin `_==_` agree is proved here. I changed only one place, as the brief says. (Step [CA34N](REPORT-CA34N.md) has since made `same-nat` the builtin. So `recorded.txt` now has 59 functions and 36 numbers without growth, where this report says 60 and 35. The times here are from before.)
 
 **The third one is no comparison,** so faster arithmetic doesn't help it. The number itself has one constructor for each unit.
 

@@ -1,6 +1,7 @@
 # Step CA34N. ../gate.py explains the kinds.
 driver	ca34n/Main.agda	--cubical-compatible	CA34N.Program as a program; what ca34n/run.py compares, counts and measures
 library	ca34n/ca34n.agda-lib	name: cleap-agda-ca34n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34N/Before.agda	--safe --cubical-compatible
 core-root	clients/CA34N/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA34N/Restore.agda	--safe --cubical-compatible
 core-root	clients/CA34N/Right.agda	--safe --cubical-compatible
