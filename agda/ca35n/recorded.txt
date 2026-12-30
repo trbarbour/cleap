@@ -1,0 +1,68 @@
+compared: 12000 requests with keys and numbers of rows, by the index and by the scan: the whole text, the number of places with all references, and how long all keys are. Three answers for each number from the text of the index
+requests: 12000
+  without a place: 5984
+  with a repeat: 5005
+  with two numbers for one place: 1335
+  with a miss in front of a row: 3127
+  with a place behind a repeat: 1469
+numbers: 90232
+  without a row: 53927
+places written: 9881
+refused: 9 malformed requests
+what one request enters: places compared by the scan (without, position), bits compared for that (sameID), steps of the index along keys (meet), places put in (put), bits of keys made (two for each `spell` but the last of a word)
+request | places | way | without | position | sameID | meet | put | bits of keys made | of
+1 numbers, all different | 1 | text, scan | 1 | 1 | 809121 | 1262 | 23 | 0 | 961
+1 numbers, all different | 1 | text, index | 0 | 0 | 808636 | 1262 | 23 | 0 | 961
+1 numbers, all different | 1 | references alone, scan | 1 | 1 | 809121 | 1262 | 23 | 0 | 961
+1 numbers, all different | 1 | references alone, index | 0 | 0 | 807956 | 1262 | 23 | 0 | 961
+1 numbers, all different | 1 | all keys to their ends | 0 | 0 | 807956 | 1262 | 23 | 485 | 961
+16 numbers, all different | 16 | text, scan | 136 | 136 | 846979 | 15464 | 297 | 0 | 15376
+16 numbers, all different | 16 | text, index | 0 | 0 | 838743 | 15670 | 335 | 95 | 15376
+16 numbers, all different | 16 | references alone, scan | 136 | 136 | 846979 | 15464 | 297 | 0 | 15376
+16 numbers, all different | 16 | references alone, index | 0 | 0 | 837939 | 15670 | 335 | 95 | 15376
+16 numbers, all different | 16 | all keys to their ends | 0 | 0 | 827863 | 15464 | 297 | 7760 | 15376
+64 numbers, all different | 64 | text, scan | 2080 | 2080 | 918755 | 40192 | 766 | 0 | 61504
+64 numbers, all different | 64 | text, index | 0 | 0 | 879309 | 41574 | 1032 | 500 | 61504
+64 numbers, all different | 64 | references alone, scan | 2080 | 2080 | 918755 | 40192 | 766 | 0 | 61504
+64 numbers, all different | 64 | references alone, index | 0 | 0 | 879309 | 41574 | 1032 | 500 | 61504
+64 numbers, all different | 64 | all keys to their ends | 0 | 0 | 844629 | 40192 | 766 | 31040 | 61504
+256 numbers, all different | 256 | text, scan | 32896 | 32896 | 1186278 | 74300 | 1382 | 0 | 246016
+256 numbers, all different | 256 | text, index | 0 | 0 | 927358 | 82134 | 2915 | 2572 | 246016
+256 numbers, all different | 256 | references alone, scan | 32896 | 32896 | 1186278 | 74300 | 1382 | 0 | 246016
+256 numbers, all different | 256 | references alone, index | 0 | 0 | 927358 | 82134 | 2915 | 2572 | 246016
+256 numbers, all different | 256 | all keys to their ends | 0 | 0 | 853918 | 74300 | 1382 | 124160 | 246016
+1024 numbers, all different | 1024 | text, scan | 524800 | 524800 | 3593448 | 85134 | 1566 | 0 | 984064
+1024 numbers, all different | 1024 | text, index | 0 | 0 | 941290 | 123150 | 9688 | 11627 | 984064
+1024 numbers, all different | 1024 | references alone, scan | 524800 | 524800 | 3593448 | 85134 | 1566 | 0 | 984064
+1024 numbers, all different | 1024 | references alone, index | 0 | 0 | 941290 | 123150 | 9688 | 11627 | 984064
+1024 numbers, all different | 1024 | all keys to their ends | 0 | 0 | 854250 | 85134 | 1566 | 496640 | 984064
+2048 numbers, all different | 2048 | text, scan | 2098176 | 2098176 | 10556650 | 85134 | 1566 | 0 | 1968128
+2048 numbers, all different | 2048 | text, index | 0 | 0 | 941290 | 167394 | 19620 | 24576 | 1968128
+2048 numbers, all different | 2048 | references alone, scan | 2098176 | 2098176 | 10556650 | 85134 | 1566 | 0 | 1968128
+2048 numbers, all different | 2048 | references alone, index | 0 | 0 | 941290 | 167394 | 19620 | 24576 | 1968128
+2048 numbers, all different | 2048 | all keys to their ends | 0 | 0 | 854250 | 85134 | 1566 | 993280 | 1968128
+1024 numbers from 256 | 256 | text, scan | 212568 | 131584 | 2508728 | 80319 | 1485 | 0 | 984064
+1024 numbers from 256 | 256 | text, index | 0 | 0 | 935170 | 827455 | 3266 | 496640 | 984064
+1024 numbers from 256 | 256 | references alone, scan | 212568 | 131584 | 2508728 | 80319 | 1485 | 0 | 984064
+1024 numbers from 256 | 256 | references alone, index | 0 | 0 | 935170 | 827455 | 3266 | 496640 | 984064
+1024 numbers from 256 | 256 | all keys to their ends | 0 | 0 | 854250 | 80319 | 1485 | 496640 | 984064
+1024 numbers from 16 | 16 | text, scan | 17151 | 8704 | 1888113 | 15594 | 298 | 0 | 984064
+1024 numbers from 16 | 16 | text, index | 0 | 0 | 839401 | 985600 | 356 | 496640 | 984064
+1024 numbers from 16 | 16 | references alone, scan | 17151 | 8704 | 1888113 | 15594 | 298 | 0 | 984064
+1024 numbers from 16 | 16 | references alone, index | 0 | 0 | 839401 | 985600 | 356 | 496640 | 984064
+1024 numbers from 16 | 16 | all keys to their ends | 0 | 0 | 828521 | 15594 | 298 | 496640 | 984064
+1024 numbers from 1 | 1 | text, scan | 2047 | 1024 | 1801431 | 1262 | 23 | 0 | 984064
+1024 numbers from 1 | 1 | text, index | 0 | 0 | 808636 | 985388 | 24 | 496640 | 984064
+1024 numbers from 1 | 1 | references alone, scan | 2047 | 1024 | 1801431 | 1262 | 23 | 0 | 984064
+1024 numbers from 1 | 1 | references alone, index | 0 | 0 | 808636 | 985388 | 24 | 496640 | 984064
+1024 numbers from 1 | 1 | all keys to their ends | 0 | 0 | 807956 | 1262 | 23 | 496640 | 984064
+1024 numbers from 80, 16 of them without a row | 64 | text, scan | 49884 | 25451 | 1802343 | 41127 | 785 | 0 | 796669
+1024 numbers from 80, 16 of them without a row | 64 | text, index | 0 | 0 | 881115 | 778573 | 1094 | 402065 | 796669
+1024 numbers from 80, 16 of them without a row | 64 | references alone, scan | 49884 | 25451 | 1802343 | 41127 | 785 | 0 | 796669
+1024 numbers from 80, 16 of them without a row | 64 | references alone, index | 0 | 0 | 881115 | 778573 | 1094 | 402065 | 796669
+1024 numbers from 80, 16 of them without a row | 64 | all keys to their ends | 0 | 0 | 845755 | 41127 | 785 | 402065 | 796669
+1024 different numbers, 16 for each of 64 places | 64 | text, scan | 62371 | 33280 | 2033614 | 40194 | 768 | 0 | 984064
+1024 different numbers, 16 for each of 64 places | 64 | text, index | 0 | 0 | 879713 | 965258 | 1077 | 496640 | 984064
+1024 different numbers, 16 for each of 64 places | 64 | references alone, scan | 62371 | 33280 | 2033614 | 40194 | 768 | 0 | 984064
+1024 different numbers, 16 for each of 64 places | 64 | references alone, index | 0 | 0 | 879713 | 965258 | 1077 | 496640 | 984064
+1024 different numbers, 16 for each of 64 places | 64 | all keys to their ends | 0 | 0 | 845033 | 40194 | 768 | 496640 | 984064
