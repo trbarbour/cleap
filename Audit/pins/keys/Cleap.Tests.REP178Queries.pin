@@ -1,0 +1,17 @@
+Cleap.Tests.REP178Queries.branch.A1.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.branch.A1.G`
+Cleap.Tests.REP178Queries.branch.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.branch.A1.G`
+Cleap.Tests.REP178Queries.joined.A1.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.joined.A1.G`
+Cleap.Tests.REP178Queries.joined.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.joined.A1.G`
+Cleap.Tests.REP178Queries.lead.M1.A2.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.lead.M1.A2.G`
+Cleap.Tests.REP178Queries.lead.M1.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.lead.M1.A2.G`
+Cleap.Tests.REP178Queries.leadBranch.M1.A2.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.leadBranch.M1.A2.G`
+Cleap.Tests.REP178Queries.leadBranch.M1.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.leadBranch.M1.A2.G`
+Cleap.Tests.REP178Queries.other.A1.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.other.A1.G`
+Cleap.Tests.REP178Queries.other.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.other.A1.G`
+Cleap.Tests.REP178Queries.second.A1.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.second.A1.G`
+Cleap.Tests.REP178Queries.second.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.second.A1.G`
+Cleap.Tests.REP178Queries.threefold.A1.A2.L: missing proof: no key lemmas: a pair with a pair field
+Cleap.Tests.REP178Queries.threefold.A1.L: missing proof: no key lemmas: a pair with a pair field
+Cleap.Tests.REP178Queries.threefold.L: missing proof: no key lemmas: a pair with a pair field
+Cleap.Tests.REP178Queries.twiceLet.M1.A2.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.twiceLet.M1.A2.G`
+Cleap.Tests.REP178Queries.twiceLet.M1.L: missing proof: the walk fails at `Cleap.Tests.REP178Queries.twiceLet.M1.A2.G`

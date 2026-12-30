@@ -1,0 +1,3 @@
+# Step REP174 (doc/TASK-LEAN-AFTER-1440.md): words from global rows of answers.
+Cleap/Bridge/REP174Words.lean
+Cleap/Tests/REP174Rows.lean
