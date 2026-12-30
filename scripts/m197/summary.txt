@@ -89,8 +89,8 @@ value, 7 requests: 200,000: 6 -> 6; 100,000: 6 -> 6; 50,000: 6 -> 6; 20,000: 5 -
 
 ## The bound
 
-  left: the parts used at most 95% of it (open_8_01234567(6) at 20,000), in 1154 runs; at most 460% of the whole limit, with what they were over
-  share: the parts used at most 95% of it (open_8_01234567(6) at 20,000), in 1154 runs; at most 460% of the whole limit, with what they were over
+  left: the parts used at most 96% of it (open_8_01234567(6) at 20,000), in 1154 runs; at most 460% of the whole limit, with what they were over
+  share: the parts used at most 96% of it (open_8_01234567(6) at 20,000), in 1154 runs; at most 460% of the whole limit, with what they were over
 
 ## Times, medians of three, quiet
 

@@ -165,7 +165,7 @@ def bound(r: Record, limit: int) -> tuple[int, int]:
     parts = [*ways, *founds, *joint, *singles]
     share: int = fast // int(r["ways"])
     used: int = sum(p["used"] for p in parts)
-    return used, fast + (len(ways) + max(1, len(founds))) * share + sum(map(int, map(over, parts)))
+    return used, fast + (len(ways) + max(0, len(founds) - 1)) * share + sum(map(int, map(over, parts)))
 
 
 def tables(out: Path) -> None:
@@ -213,6 +213,7 @@ def tables(out: Path) -> None:
     count = read_ways()
     for s in SIDES[1:]:
         gaps = [(used / most, k, n) for k, n in runs if of(at[k, n, s], "search") for used, most in [bound(at[k, n, s] | {"ways": count[k]}, n)]]
+        assert max(gaps)[0] <= 1, max(gaps)
         plain = [sum(p["used"] for p in at[k, n, s]["parts"] if p["piece"] != "table") / (n * 1000) for k, n in runs]
         print(f"  {s}: the parts used at most {max(gaps)[0]:.0%} of it ({max(gaps)[1]} at {max(gaps)[2]:,}), in {len(gaps)} runs; at most {max(plain):.0%} of the whole limit, with what they were over")
     if list(out.glob("time-*")):
