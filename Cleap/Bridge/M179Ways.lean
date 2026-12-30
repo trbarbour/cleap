@@ -11,7 +11,7 @@ doc/TASK-LEAN-AFTER-1379.md M179; doc/reports/REPORT-M179.md. Step M178 has the 
   and the same numbers.
 * `Excluded`, `excludes_sound`: **"this value is excluded" needs evidence against every alternative.** `Without` is the statement about one of them, and it says nothing about the query.
 
-The study's private command is in `Cleap.Bridge.M179Find`. `#logic_neg_find` doesn't use this.
+`#logic_neg_find` uses this through `Cleap.Bridge.M179Find` (step M179A).
 -/
 
 namespace Cleap.Bridge.M179Ways

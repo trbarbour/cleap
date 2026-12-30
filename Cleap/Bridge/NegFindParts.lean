@@ -365,7 +365,10 @@ structure Lacking where
   rows : List Con
   why : Derivation
 
-def Lacking.text (l : Lacking) : String := conflictText l.names l.rows none l.why
+/-- The guards that can't hold together, and the parts of the equation where a value `m` is requested. -/
+def Lacking.textFor (m : Option Nat) (l : Lacking) : String := conflictText l.names l.rows m l.why
+
+def Lacking.text (l : Lacking) : String := l.textFor none
 
 /-- "alternative 2 of 3", for the one that stands second. -/
 def alternativeText (i k : Nat) : String := s!"alternative {i + 1} of {k}"
@@ -376,12 +379,16 @@ inductive Choice where
   | yes (i k : Nat) (names : List String) (us : List Nat) (m : Nat)
   /-- Every alternative, in the order of the query. -/
   | no (all : List Lacking)
+  /-- Every alternative lacks the requested value `m` (step M179A). -/
+  | excluded (m : Nat) (all : List Lacking)
 
 def Choice.text : Choice → String
   | .yes i k names us m => s!"has a result: {m}, by {alternativeText i k}{NegTable.unknownsText names.reverse us}\n{checkedText}"
-  | .no ls =>
-    let each := ls.zipIdx.map fun (l, i) => s!"{alternativeText i ls.length}, since these can't hold together:\n{l.text}"
-    s!"no result at this input, since no alternative has one:\n{"\n".intercalate each}\n{checkedText}"
+  | .no ls => all "no result at this input, since no alternative has one" none ls
+  | .excluded m ls => all "this value is excluded, since no alternative has it" (some m) ls
+where all (said : String) (m : Option Nat) (ls : List Lacking) : String :=
+  let each := ls.zipIdx.map fun (l, i) => s!"{alternativeText i ls.length}, since these can't hold together:\n{l.textFor m}"
+  s!"{said}:\n{"\n".intercalate each}\n{checkedText}"
 
 /-- **The command's reply**: about the query, or the table's own with the reason. -/
 inductive Reply where

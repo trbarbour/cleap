@@ -79,10 +79,12 @@ run_elab do
   logInfo (← asked (← `(M154Tests.hidden.reply (Request.value (M154Tests.hidden.input 3 11) (.ofNat 11)) runH)))
   logInfo (← asked (← `(M154Tests.same.reply (Request.value (M154Tests.same.input 3) (.ofNat 9)) runS)))
 
-/-! ## What stays with the table: a choice, a `match` and an undefined input. -/
+/-! ## What this reader doesn't take: a choice, a `match` and an undefined input
+
+The alternatives of the choice are read one by one (step M179A). The others stay with the table. -/
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+info: this value is excluded, since no alternative has it:
 ---
 info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
 ---

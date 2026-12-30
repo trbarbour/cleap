@@ -78,7 +78,7 @@ has a result: 5, by alternative 1 of 2, with ada = 4, ben = 1 and agency = 0
 
 More money isn't always better here, since all of it has to be spent.
 
-**3. No.** `all` is the number of shifts or days. Its rule stands before the choice, so it counts for both alternatives.
+**3. Yes, it is.** `all` is the number of shifts or days. Its rule stands before the choice, so it counts for both alternatives.
 
 ```sh
 cat > "$work/All.lean" <<'LEAN'
@@ -124,7 +124,7 @@ alternative 2 of 2, since these can't hold together:
   guard 4: ada + ben ≤ 0
 ```
 
-Five shifts cost at most 650 euros, and five agency days cost more than 1000. Asked as a rule, both numbers are settled by the quick search.
+Five shifts cost at most 650 euros, and five agency days cost more than 1000. These are the reasons that you had for `Request.value`. But now the request is for any result, so the reply is "no result at this input", and the number stands in a guard of yours in place of `the requested value`.
 
 **4. Only the agency is settled.** It can't spend exactly 4110 euros. For own people the search stops at its limit, and this time the table stops too. Lean marks such a reply as an error, because nothing was decided.
 
