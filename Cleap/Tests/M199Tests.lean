@@ -99,6 +99,8 @@ example : ¬ Fits .atLeast (.exactly 5) (.atLeast 6) := by unfold Fits; decide
 
 /-- info: 'Cleap.Bridge.M199Tighten.tight_fixed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms tight_fixed
+/-- info: 'Cleap.Bridge.M199Tighten.fixed_tight_sol' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms fixed_tight_sol
 /-- info: 'Cleap.Bridge.M199Tighten.one_plain' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms one_plain
 /-- info: 'Cleap.Bridge.M199Tighten.fits' depends on axioms: [propext, Quot.sound] -/

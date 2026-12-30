@@ -48,7 +48,7 @@ theorem fixed_holds {p : Nat} {x : List Nat} (hx : x.length = p) (m : Nat) (c : 
   unfold LeastPoint.Con.holds
   rw [M148Short.dot_append, hx, dot_last, decide_eq_decide]
   show dot (c.cs.take p) x + (c.k + c.cs.getD p 0 * m) ≤ 0 ↔ _
-  omega
+  constructor <;> intro _ <;> omega
 
 theorem fixed_sol {p : Nat} {x : List Nat} (hx : x.length = p) (m : Nat) {gs : List Con} : Sol (gs.map (fixed p m)) x ↔ Sol gs (x ++ [m]) := by
   simp only [Sol, List.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, fixed_holds hx]
