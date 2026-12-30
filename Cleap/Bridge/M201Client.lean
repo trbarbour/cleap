@@ -42,6 +42,13 @@ namespace Cleap.Bridge.M201Client
 #logic_graph twin public low
 #logic_neg_table twin rules [guardAtom, letFree, guardsClash, alternatives]
 
+/-- **A guard after a name decides**: `same ≤ low` is guard 2 of the first alternative, and `x + same` is at most `2·low`. -/
+@[logic] def later : N :=
+  let low : N := free; let x : N := free
+  (atom!(1 ≤ x) &> (let same : N := x; atom!(same ≤ low) &> add x same)) <|> (atom!(2 * low + 5 ≤ x) &> x)
+#logic_graph later public low
+#logic_neg_table later rules [guardAtom, letFree, guardsClash, alternatives]
+
 /-- **A guard before the choice** about both unknowns, and then `x + y` or `x + x`. -/
 @[logic] def before : N :=
   let low : N := free; let x : N := free; let y : N := free
@@ -67,6 +74,7 @@ def runO : RunReport opposed.ctx opposed.L := ⟨0, Cleap.Bridge.defaultSchedule
 def runB : RunReport beside.ctx beside.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runN : RunReport named.ctx named.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runT : RunReport twin.ctx twin.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+def runL : RunReport later.ctx later.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runF : RunReport before.ctx before.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runP : RunReport partly.ctx partly.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runM : RunReport many.ctx many.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩

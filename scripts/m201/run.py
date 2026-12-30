@@ -54,18 +54,20 @@ NEW = {
         query("M201Client.many", "low", "x y z", ({1: "x <= 1", 2: "y <= 1", 3: "z <= low"}, "x + y + z"), ({4: "low + 6 <= x"}, "x")),
     )
 }
+# Added after the freeze: in no request above a guard after a name is needed.
+LATE = {q.name: q for q in (query("M201Client.later", "low", "x", ({1: "1 <= x", 2: "x <= low"}, "2 * x"), ({3: "2 * low + 5 <= x"}, "x")),)}
 OLD = M191.asks()
-M191.QUERIES.update(NEW)
+M191.QUERIES.update(NEW | LATE)
 GAPS = "isn't said, since not every alternative's evidence can be read"
 
 
 def asks() -> list[Any]:
-    """Step M191's 819 requests, and new ones."""
+    """Step M191's 819 requests, new ones, and those added after the freeze."""
     out = [M191.Ask("M191", a.query, a.inputs, a.value) for a in OLD]
-    for q in NEW.values():
+    for group, q in [*(("new", q) for q in NEW.values()), *(("late", q) for q in LATE.values())]:
         every = list(product(range(9), repeat=len(q.public)))
         points = sorted(random.Random(f"{SEED} {q.name}").sample(every, min(9, len(every))))
-        out += [M191.Ask("new", q.name, p, v) for p in points for v in (*range(12), None)]
+        out += [M191.Ask(group, q.name, p, v) for p in points for v in (*range(12), None)]
     return out
 
 

@@ -27,3 +27,7 @@ After them `many` got a larger bound and `twin` was added, since the table has n
 ## Time
 
 `run.py time`, one process alone, five rounds in turn, medians: every fourth of the 66 and every 25th of the new. The explanation comes on top of the reply. Each over 100 ms is named.
+
+## Added after the freeze
+
+None of the 1,638 requests needs `twin`'s guard after the name: where that guard alone would exclude a number, the second alternative has it as a result. So the query `later` was added after the first run, with 117 requests in the same way. The tables count it apart (`late`). It isn't in the timing sample.
