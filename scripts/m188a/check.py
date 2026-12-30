@@ -3,7 +3,8 @@
 
     python3 scripts/m188a/check.py DIR    # asks the command, four processes at once, and prints the counts
 
-It asks every request of `scripts/m188/runs.jsonl`: once without a name, and once for each input. The expected line is written here from the record's numbers, which step M188 compared with a count of every case without Lean. The rest of the reply
+It asks every request of `scripts/m188/runs.jsonl`: once without a name, and once for each input. The expected line is written here from the record's numbers, which step M188 compared with a count of every case without Lean. Five directions were open
+in the record. The second search closes them (step M189A), so there the count itself is what is expected. The rest of the reply
 has to be the one without a name. First `lake build Cleap.Bridge.M188Client Cleap.Bridge.M171Client Cleap.Bridge.NegFind` in the project.
 """
 
@@ -44,6 +45,17 @@ class Expected(NamedTuple):
     """An input, what stands before the colon in its line, and a pattern for the rest."""
 
 
+def closed(a: Any, place: int, up: bool, d: dict[str, Any]) -> dict[str, Any]:
+    """The record of one direction. Where it was open, the nearest number by counting, and the first alternative that has it."""
+    if d["kind"] in ("exactly", "never"):
+        return d
+    today = a.today[place]
+    for n in range(today + 1, M188.FAR + 1) if up else range(today - 1, -1, -1):
+        if ways := a.ways((*a.today[:place], n, *a.today[place + 1 :])):
+            return {"kind": "exactly", "n": n, "way": min(ways)}
+    return {"kind": "never"}
+
+
 def cases() -> list[tuple[Any, Expected]]:
     """Each request for step M180A's program, and what is expected of it."""
     every = M188.asks()
@@ -57,7 +69,7 @@ def cases() -> list[tuple[Any, Expected]]:
             for i in r["inputs"]:
                 # Lean counts the inputs from the last one.
                 place = len(a.inputs) - 1 - i["input"]
-                said = [x for word, d in (("more", i["up"]), ("less", i["less"])) if (x := M180A.direction(d, a.today[place], word, a.count)) is not None]
+                said = [x for word, d in (("more", i["up"]), ("less", i["less"])) if (x := M180A.direction(closed(a, place, word == "more", d), a.today[place], word, a.count)) is not None]
                 # Where there is no choice, no alternative is named.
                 rest = ("; ".join(said) or NOTHING).replace(re.escape(", by alternative 1 of 1"), "") if a.count == 1 else "; ".join(said) or NOTHING
                 lines.append((a.inputs[place], f"{a.inputs[place]}, for the result {a.value}", rest))

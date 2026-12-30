@@ -8,7 +8,7 @@ import Cleap.Bridge.M191Explain
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md, doc/trace/M190A.md, doc/trace/M193A.md, doc/trace/M194A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md, doc/reports/REPORT-M190A.md, doc/reports/REPORT-M193A.md, doc/reports/REPORT-M194A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md, doc/trace/M189A.md, doc/trace/M190A.md, doc/trace/M193A.md, doc/trace/M194A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md, doc/reports/REPORT-M189A.md, doc/reports/REPORT-M190A.md, doc/reports/REPORT-M193A.md, doc/reports/REPORT-M194A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -23,7 +23,7 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
   (step M182). An answer of the first one is never lost (`M182Retry.look_keeps`). Where neither has one, the message names the limits that each reached (step M194A). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **A query with a choice between sums** is read as its alternatives, and each has a search of its own (step M178A). One with a result is enough, and "no result" needs evidence against each. One value is asked for in the same way (step M179A). Where an
   alternative isn't read, such as one with a `match`, the others are searched all the same, and only a result can come of it (step M190A).
-* **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171), and have choices: then the nearest number over all alternatives is said, and which one has it (step M180A). In a request for one value, that value is kept, and the nearest number that has it as a result is said (step M188A):
+* **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171), and have choices: then the nearest number over all alternatives is said, and which one has it (step M180A). In a request for one value, that value is kept, and the nearest number that has it as a result is said (step M188A). Each question of this search may have a small second search too (step M189A):
 
 ```
 #logic_neg_find (changing := budget) ans
