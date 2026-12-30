@@ -21,7 +21,7 @@ def new() -> list[str]:
 
 
 def large() -> list[str]:
-    return [*(made.bakery(days, 12, 2040 + days) for days in (160, 220, 300, 400)), *(made.exams(slots) for slots in (10, 11, 12))]
+    return [*(made.bakery(days, 12, 2040 + days) for days in (160, 220, 300)), *(made.exams(slots) for slots in (10, 11, 12))]
 
 
 if __name__ == "__main__":

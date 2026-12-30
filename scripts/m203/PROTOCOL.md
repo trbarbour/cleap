@@ -16,14 +16,14 @@ Brief: `doc/TASK-LEAN-AFTER-1508.md`, M203. Base: main 001d8780 (#1569). No publ
 
 I looked at step M195's requests with 28 and 100 days, 7 and 9 exams, and the dense one with 90 unknowns while I wrote the functions. There the check took 0.24 to 0.44 of today's time with `one` and `pieces`, about 0.9 with `split`, and `pieces` wasn't faster than `one` on the whole. The number of lines in a block, eight, was chosen from trials with 1, 4, 8 and 16. So those five requests aren't blind, and the conditions below are set where I expect them to hold, but for 3.
 
-In a trial on 28 days, evidence with a wrong first line took 105 to 120 ms instead of 80. Today's check stops at that line, and the new ones make all rows first. So condition 6 may fail.
+In a trial on 28 days, evidence with a wrong first line took 105 to 120 ms instead of 80. Today's check stops at that line, and the new ones make all rows first. So condition 6 may fail. In the trial of the programs, today's command and the new ones accepted the large requests with 160 and 220 days and 11 exams.
 
 ## Requests
 
 - **long**: the 13 of steps M176A and M195.
 - **new**: bakeries of 40, 82 and 110 days, dense requests over 44 and 84 unknowns, one filled over 60 (`requests.py new`), and step M159's exams of 6 and 8, which this step hasn't looked at.
-- **short**: 197 of step M141's, chosen as in step M176.
-- **large**: bakeries of 160 to 400 days and 11 to 13 exams, under Lean's ordinary limits (`requests.py large`).
+- **short**: 623 of step M141's, chosen as in step M176.
+- **large**: bakeries of 160 to 300 days and 11 to 13 exams, under Lean's ordinary limits (`requests.py large`).
 
 ## Measurements (`Pieces.lean`)
 

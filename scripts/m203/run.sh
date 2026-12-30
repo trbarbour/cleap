@@ -40,5 +40,5 @@ for run in 0 1 2 3 4 5 6 7 8 9; do for way in without with; do
 done; done
 { sed '$d' "$out/Runs.lean" | sed '$d'; printf 'open M176Runs\n#m195_measured\n'; } > "$out/Text.lean"
 M195_MODE=text M195_FILE="$out/long.in" M195_OUT="$out/long.text" M195_RUNS=1 lake env lean "${options[@]}" "$out/Text.lean"
-python3 -B "$here/m203/editor.py" "$out/Runs.lean" "$out/long.in" "$out/editor.json" bakery-100 exams-9 | cut -c1-300
+python3 -B "$here/m203/hovers.py" "$out/Runs.lean" "$out/long.in" "$out/editor.json" bakery-100 exams-9 | cut -c1-300
 python3 -B "$here/m203/summary.py" --pack "$out" > "$here/m203/recorded.txt"

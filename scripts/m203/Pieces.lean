@@ -101,6 +101,7 @@ elab "#m203_measured" : command => do
     | "limits" => for (way, cmd) in commands.filter (·.1 != "again") do
         let (said, us) ← command cmd (← parse s!"{cmd} asked.ans by {withZeros x.D} as t")
         h.putStrLn s!"{x.name}\t{x.D.lines.length}\t{way}\t{us}\t{answer said}"
+        h.flush
     | _ => throwError "no such mode: {mode}"
     set s
     h.flush
