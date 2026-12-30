@@ -3,6 +3,7 @@
 
     python3 scripts/m190a/measure.py make              # writes HeldUnread.lean, the queries of step M190; then `lake build` here
     python3 scripts/m190a/measure.py time DIR REPEAT   # every third of step M190's requests, in one process; REPEAT is 0 to 2
+    python3 scripts/m190a/measure.py hard DIR REPEAT   # added after the run: the six requests with a search that stops at its limits
     python3 scripts/m190a/measure.py replies DIR       # all 267 of step M190's requests, both ways, each once; three processes
     python3 scripts/m190a/measure.py asked DIR         # steps M170's and M174's 877 requests, both ways, each once; three processes
     python3 scripts/m190a/measure.py sweep DIR         # step M143A's 941 requests, both ways, each once; three processes
@@ -52,9 +53,15 @@ def make() -> None:
     path.write_text(path.read_text().replace("import Cleap.Bridge.M190Find\n", "import Cleap.Bridge.NegFind\n"))
 
 
-def timed(out: Path, repeat: int) -> None:
-    M179.everything = lambda: [M190.Everything(r) for r in M190.held(QUERIES)[::3]]
+def timed(out: Path, repeat: int, requests: list[Any]) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    M179.everything = lambda: [M190.Everything(r) for r in requests]
     M179.timed(out, repeat)
+
+
+def hard() -> list[Any]:
+    """No other request that stays open has a search that stops at its limits, and every third request leaves them all out."""
+    return [r for r in M190.held(QUERIES) if r.group == "knapsack" and r.key.endswith("(4)")]
 
 
 def replies(out: Path) -> None:
@@ -96,14 +103,15 @@ def replied(out: Path) -> None:
     print("before to now: " + "; ".join(f"{a} to {b}: {n}" for (a, b), n in sorted(Counter((end(now["before"][k]), end(now["now"][k])) for k in asked).items())))
 
 
-def times(out: Path) -> None:
+def times(out: Path, name: str, title: str) -> None:
     by: dict[Key, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
-    runs = [r for p in sorted(out.glob("time-*.jsonl")) for r in M143.load(p)] or M143.load(out / "time.jsonl")
+    place = out / "hard" if name == "hard" else out
+    runs = [r for p in sorted(place.glob("time-*.jsonl")) for r in M143.load(p)] or M143.load(out / f"{name}.jsonl")
     for r in runs:
         by[r["set"], r["request"]][r["way"]].append(r)
     mid = {k: {w: (statistics.median(x["us"] for x in xs) / 1000, statistics.median(x["beats"] for x in xs)) for w, xs in ws.items()} for k, ws in by.items()}
     ends = {k: end(ws["now"][0]["text"]) for k, ws in by.items()}
-    print(f"\n## Times: {len(by)} of them, medians of {len({r['repeat'] for r in runs})}\n\nend now | requests | median ms: {' | '.join(WAYS)} | sum of kilo-heartbeats: before | now")
+    print(f"\n## Times, {title}: {len(by)}, medians of {len({r['repeat'] for r in runs})}\n\nend now | requests | median ms: {' | '.join(WAYS)} | sum of kilo-heartbeats: before | now")
     for e in sorted(set(ends.values())):
         for late in (False, True):
             keys = [k for k in by if ends[k] == e and k[0] not in ("none", "nine") and (k[0] in ("knapsack", "shared")) == late]
@@ -122,14 +130,16 @@ def pack(out: Path) -> None:
     data = HERE / "data"
     data.mkdir(exist_ok=True)
     texts = {name: (out / f"{name}.jsonl").read_bytes() for name in ("replies", "asked", "sweep")}
-    texts["time"] = b"".join(p.read_bytes() for p in sorted(out.glob("time-*.jsonl")))
+    for name, place in (("time", out), ("hard", out / "hard")):
+        texts[name] = b"".join(p.read_bytes() for p in sorted(place.glob("time-*.jsonl")))
     for name, text in texts.items():
         (data / f"{name}.jsonl.xz").write_bytes(lzma.compress(text, preset=9 | lzma.PRESET_EXTREME))
 
 
 def tables(out: Path) -> None:
     replied(out)
-    times(out)
+    times(out, "time", "every third request")
+    times(out, "hard", "a search that stops at its limits")
     M190.recorded(out)
 
 
@@ -141,8 +151,9 @@ def main(args: list[str]) -> None:
             Path(directory).mkdir(parents=True, exist_ok=True)
             {"replies": replies, "asked": M190.asked, "sweep": M170A.sweep, "pack": pack, "tables": tables}[what](Path(directory).resolve())
         case ["time", directory, repeat]:
-            Path(directory).mkdir(parents=True, exist_ok=True)
-            timed(Path(directory).resolve(), int(repeat))
+            timed(Path(directory).resolve(), int(repeat), M190.held(QUERIES)[::3])
+        case ["hard", directory, repeat]:
+            timed(Path(directory).resolve() / "hard", int(repeat), hard())
         case _:
             sys.exit(__doc__)
 
