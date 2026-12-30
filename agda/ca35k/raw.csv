@@ -1,0 +1,302 @@
+round,request,turns,elapsed ms,allocated MB
+1,a wheel of 5 blocks and a hub,one solve each in turn,2.461,1.801
+1,14 + 13 + 13 planes,the client alone,769.512,843.790
+1,14 + 13 + 13 planes,the queue first,1293.182,1215.155
+1,14 + 13 + 13 planes,"the client's pairs, then the queue",3482.606,2437.666
+1,14 + 13 + 13 planes,"the client's pairs, then the queue, one order",2830.399,2425.992
+1,14 + 13 + 13 planes,"the client's pairs, then the queue, each set once",4584.014,4915.460
+1,14 + 13 + 13 planes,"reading, and each set once",1177.194,2501.897
+1,14 + 13 + 13 planes,one solve each in turn,3031.955,1761.823
+1,40 lines in five directions,the client alone,423.246,589.804
+1,40 lines in five directions,the queue first,1896.097,1910.711
+1,40 lines in five directions,"the client's pairs, then the queue",2963.706,3682.068
+1,40 lines in five directions,"the client's pairs, then the queue, one order",2609.988,3761.071
+1,40 lines in five directions,"the client's pairs, then the queue, each set once",4153.674,6129.109
+1,40 lines in five directions,"reading, and each set once",1056.823,2470.922
+1,40 lines in five directions,one solve each in turn,2941.640,3432.554
+1,40 blocks in a path,the client alone,33.510,94.366
+1,40 blocks in a path,the queue first,43.459,101.033
+1,40 blocks in a path,"the client's pairs, then the queue",46.477,100.700
+1,40 blocks in a path,"the client's pairs, then the queue, one order",37.368,100.700
+1,40 blocks in a path,"the client's pairs, then the queue, each set once",1079.179,2587.617
+1,40 blocks in a path,"reading, and each set once",1038.498,2504.770
+1,40 blocks in a path,one solve each in turn,39.645,105.459
+1,40 blocks with two images,the client alone,12.085,22.094
+1,40 blocks with two images,the queue first,370.412,432.560
+1,40 blocks with two images,"the client's pairs, then the queue",16.347,28.574
+1,40 blocks with two images,"the client's pairs, then the queue, one order",15.218,28.574
+1,40 blocks with two images,"the client's pairs, then the queue, each set once",1098.518,2580.324
+1,40 blocks with two images,"reading, and each set once",1085.984,2559.683
+1,40 blocks with two images,one solve each in turn,112.966,82.032
+1,10 blocks with one bit each,the client alone,17.027,29.160
+1,10 blocks with one bit each,the queue first,15.553,33.220
+1,10 blocks with one bit each,"the client's pairs, then the queue",27.627,37.011
+1,10 blocks with one bit each,"the client's pairs, then the queue, one order",22.436,32.405
+1,10 blocks with one bit each,"the client's pairs, then the queue, each set once",43.321,74.743
+1,10 blocks with one bit each,"reading, and each set once",19.327,39.158
+1,10 blocks with one bit each,one solve each in turn,31.462,34.806
+1,start and stop,-,1.092,0.073
+1,a wheel of 5 blocks and a hub,the client alone,1.635,1.372
+1,a wheel of 5 blocks and a hub,the queue first,2.435,1.711
+1,a wheel of 5 blocks and a hub,"the client's pairs, then the queue",1.620,1.437
+1,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, one order",1.595,1.437
+1,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, each set once",2.366,1.735
+1,a wheel of 5 blocks and a hub,"reading, and each set once",1.013,0.538
+2,14 + 13 + 13 planes,one solve each in turn,2925.665,1761.823
+2,40 lines in five directions,the client alone,428.515,589.804
+2,40 lines in five directions,the queue first,1791.126,1910.711
+2,40 lines in five directions,"the client's pairs, then the queue",2940.722,3682.068
+2,40 lines in five directions,"the client's pairs, then the queue, one order",2703.869,3761.071
+2,40 lines in five directions,"the client's pairs, then the queue, each set once",4262.546,6129.109
+2,40 lines in five directions,"reading, and each set once",1043.629,2470.922
+2,40 lines in five directions,one solve each in turn,3023.003,3432.554
+2,40 blocks in a path,the client alone,34.066,94.366
+2,40 blocks in a path,the queue first,40.209,101.033
+2,40 blocks in a path,"the client's pairs, then the queue",35.608,100.700
+2,40 blocks in a path,"the client's pairs, then the queue, one order",34.917,100.700
+2,40 blocks in a path,"the client's pairs, then the queue, each set once",1102.108,2587.617
+2,40 blocks in a path,"reading, and each set once",1047.460,2504.770
+2,40 blocks in a path,one solve each in turn,53.426,105.459
+2,40 blocks with two images,the client alone,20.285,22.094
+2,40 blocks with two images,the queue first,370.826,432.560
+2,40 blocks with two images,"the client's pairs, then the queue",14.882,28.574
+2,40 blocks with two images,"the client's pairs, then the queue, one order",15.223,28.574
+2,40 blocks with two images,"the client's pairs, then the queue, each set once",1075.352,2580.324
+2,40 blocks with two images,"reading, and each set once",1080.745,2559.683
+2,40 blocks with two images,one solve each in turn,76.814,82.032
+2,10 blocks with one bit each,the client alone,16.193,29.160
+2,10 blocks with one bit each,the queue first,19.899,33.220
+2,10 blocks with one bit each,"the client's pairs, then the queue",28.477,37.011
+2,10 blocks with one bit each,"the client's pairs, then the queue, one order",23.167,32.405
+2,10 blocks with one bit each,"the client's pairs, then the queue, each set once",43.853,74.743
+2,10 blocks with one bit each,"reading, and each set once",19.194,39.158
+2,10 blocks with one bit each,one solve each in turn,28.526,34.806
+2,start and stop,-,0.939,0.073
+2,a wheel of 5 blocks and a hub,the client alone,1.922,1.372
+2,a wheel of 5 blocks and a hub,the queue first,1.873,1.711
+2,a wheel of 5 blocks and a hub,"the client's pairs, then the queue",1.439,1.437
+2,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, one order",1.658,1.437
+2,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, each set once",1.665,1.735
+2,a wheel of 5 blocks and a hub,"reading, and each set once",1.155,0.538
+2,a wheel of 5 blocks and a hub,one solve each in turn,1.811,1.801
+2,14 + 13 + 13 planes,the client alone,753.225,843.790
+2,14 + 13 + 13 planes,the queue first,1239.964,1215.155
+2,14 + 13 + 13 planes,"the client's pairs, then the queue",3483.786,2437.666
+2,14 + 13 + 13 planes,"the client's pairs, then the queue, one order",2777.011,2425.992
+2,14 + 13 + 13 planes,"the client's pairs, then the queue, each set once",4567.500,4915.460
+2,14 + 13 + 13 planes,"reading, and each set once",1544.533,2501.897
+3,40 lines in five directions,one solve each in turn,2959.867,3432.554
+3,40 blocks in a path,the client alone,29.655,94.366
+3,40 blocks in a path,the queue first,70.865,101.033
+3,40 blocks in a path,"the client's pairs, then the queue",34.806,100.700
+3,40 blocks in a path,"the client's pairs, then the queue, one order",35.093,100.700
+3,40 blocks in a path,"the client's pairs, then the queue, each set once",1094.589,2587.617
+3,40 blocks in a path,"reading, and each set once",1099.387,2504.770
+3,40 blocks in a path,one solve each in turn,57.618,105.459
+3,40 blocks with two images,the client alone,22.986,22.094
+3,40 blocks with two images,the queue first,390.924,432.560
+3,40 blocks with two images,"the client's pairs, then the queue",15.457,28.574
+3,40 blocks with two images,"the client's pairs, then the queue, one order",16.969,28.574
+3,40 blocks with two images,"the client's pairs, then the queue, each set once",1095.350,2580.324
+3,40 blocks with two images,"reading, and each set once",1080.898,2559.683
+3,40 blocks with two images,one solve each in turn,79.569,82.032
+3,10 blocks with one bit each,the client alone,18.545,29.160
+3,10 blocks with one bit each,the queue first,14.834,33.220
+3,10 blocks with one bit each,"the client's pairs, then the queue",27.920,37.011
+3,10 blocks with one bit each,"the client's pairs, then the queue, one order",21.996,32.405
+3,10 blocks with one bit each,"the client's pairs, then the queue, each set once",60.224,74.743
+3,10 blocks with one bit each,"reading, and each set once",18.892,39.158
+3,10 blocks with one bit each,one solve each in turn,23.516,34.806
+3,start and stop,-,0.827,0.073
+3,a wheel of 5 blocks and a hub,the client alone,1.594,1.372
+3,a wheel of 5 blocks and a hub,the queue first,2.200,1.711
+3,a wheel of 5 blocks and a hub,"the client's pairs, then the queue",1.663,1.437
+3,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, one order",1.616,1.437
+3,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, each set once",1.890,1.735
+3,a wheel of 5 blocks and a hub,"reading, and each set once",0.992,0.538
+3,a wheel of 5 blocks and a hub,one solve each in turn,1.849,1.801
+3,14 + 13 + 13 planes,the client alone,1044.633,843.790
+3,14 + 13 + 13 planes,the queue first,1235.980,1215.155
+3,14 + 13 + 13 planes,"the client's pairs, then the queue",3602.250,2437.666
+3,14 + 13 + 13 planes,"the client's pairs, then the queue, one order",2799.429,2425.992
+3,14 + 13 + 13 planes,"the client's pairs, then the queue, each set once",4557.492,4915.460
+3,14 + 13 + 13 planes,"reading, and each set once",1167.231,2501.897
+3,14 + 13 + 13 planes,one solve each in turn,2772.493,1761.823
+3,40 lines in five directions,the client alone,435.410,589.804
+3,40 lines in five directions,the queue first,1791.512,1910.711
+3,40 lines in five directions,"the client's pairs, then the queue",3574.434,3682.068
+3,40 lines in five directions,"the client's pairs, then the queue, one order",2728.818,3761.071
+3,40 lines in five directions,"the client's pairs, then the queue, each set once",4104.768,6129.109
+3,40 lines in five directions,"reading, and each set once",1036.743,2470.922
+4,40 blocks in a path,one solve each in turn,42.538,105.459
+4,40 blocks with two images,the client alone,16.230,22.094
+4,40 blocks with two images,the queue first,363.010,432.560
+4,40 blocks with two images,"the client's pairs, then the queue",14.842,28.574
+4,40 blocks with two images,"the client's pairs, then the queue, one order",15.778,28.574
+4,40 blocks with two images,"the client's pairs, then the queue, each set once",1091.766,2580.324
+4,40 blocks with two images,"reading, and each set once",1058.908,2559.683
+4,40 blocks with two images,one solve each in turn,73.885,82.032
+4,10 blocks with one bit each,the client alone,16.340,29.160
+4,10 blocks with one bit each,the queue first,15.003,33.220
+4,10 blocks with one bit each,"the client's pairs, then the queue",28.969,37.011
+4,10 blocks with one bit each,"the client's pairs, then the queue, one order",23.008,32.405
+4,10 blocks with one bit each,"the client's pairs, then the queue, each set once",43.547,74.743
+4,10 blocks with one bit each,"reading, and each set once",19.830,39.158
+4,10 blocks with one bit each,one solve each in turn,23.529,34.806
+4,start and stop,-,0.761,0.073
+4,a wheel of 5 blocks and a hub,the client alone,2.126,1.372
+4,a wheel of 5 blocks and a hub,the queue first,2.039,1.711
+4,a wheel of 5 blocks and a hub,"the client's pairs, then the queue",1.417,1.437
+4,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, one order",1.444,1.437
+4,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, each set once",1.684,1.735
+4,a wheel of 5 blocks and a hub,"reading, and each set once",1.302,0.538
+4,a wheel of 5 blocks and a hub,one solve each in turn,1.714,1.801
+4,14 + 13 + 13 planes,the client alone,767.357,843.790
+4,14 + 13 + 13 planes,the queue first,1237.304,1215.155
+4,14 + 13 + 13 planes,"the client's pairs, then the queue",3511.247,2437.666
+4,14 + 13 + 13 planes,"the client's pairs, then the queue, one order",2815.902,2425.992
+4,14 + 13 + 13 planes,"the client's pairs, then the queue, each set once",4594.508,4915.460
+4,14 + 13 + 13 planes,"reading, and each set once",1058.450,2501.897
+4,14 + 13 + 13 planes,one solve each in turn,2660.262,1761.823
+4,40 lines in five directions,the client alone,423.704,589.804
+4,40 lines in five directions,the queue first,1773.831,1910.711
+4,40 lines in five directions,"the client's pairs, then the queue",2934.150,3682.068
+4,40 lines in five directions,"the client's pairs, then the queue, one order",2585.266,3761.071
+4,40 lines in five directions,"the client's pairs, then the queue, each set once",4104.757,6129.109
+4,40 lines in five directions,"reading, and each set once",1030.877,2470.922
+4,40 lines in five directions,one solve each in turn,3057.361,3432.554
+4,40 blocks in a path,the client alone,29.964,94.366
+4,40 blocks in a path,the queue first,52.250,101.033
+4,40 blocks in a path,"the client's pairs, then the queue",50.460,100.700
+4,40 blocks in a path,"the client's pairs, then the queue, one order",34.746,100.700
+4,40 blocks in a path,"the client's pairs, then the queue, each set once",1071.061,2587.617
+4,40 blocks in a path,"reading, and each set once",1197.785,2504.770
+5,40 blocks with two images,one solve each in turn,150.648,82.032
+5,10 blocks with one bit each,the client alone,21.147,29.160
+5,10 blocks with one bit each,the queue first,15.741,33.220
+5,10 blocks with one bit each,"the client's pairs, then the queue",32.610,37.011
+5,10 blocks with one bit each,"the client's pairs, then the queue, one order",23.937,32.405
+5,10 blocks with one bit each,"the client's pairs, then the queue, each set once",57.874,74.743
+5,10 blocks with one bit each,"reading, and each set once",26.938,39.158
+5,10 blocks with one bit each,one solve each in turn,23.001,34.806
+5,start and stop,-,1.250,0.073
+5,a wheel of 5 blocks and a hub,the client alone,1.801,1.372
+5,a wheel of 5 blocks and a hub,the queue first,2.460,1.711
+5,a wheel of 5 blocks and a hub,"the client's pairs, then the queue",2.339,1.437
+5,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, one order",1.819,1.437
+5,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, each set once",1.888,1.735
+5,a wheel of 5 blocks and a hub,"reading, and each set once",1.315,0.538
+5,a wheel of 5 blocks and a hub,one solve each in turn,2.403,1.801
+5,14 + 13 + 13 planes,the client alone,766.481,843.790
+5,14 + 13 + 13 planes,the queue first,1241.895,1215.155
+5,14 + 13 + 13 planes,"the client's pairs, then the queue",3428.231,2437.666
+5,14 + 13 + 13 planes,"the client's pairs, then the queue, one order",2736.480,2425.992
+5,14 + 13 + 13 planes,"the client's pairs, then the queue, each set once",4522.865,4915.460
+5,14 + 13 + 13 planes,"reading, and each set once",1047.580,2501.897
+5,14 + 13 + 13 planes,one solve each in turn,2627.545,1761.823
+5,40 lines in five directions,the client alone,414.068,589.804
+5,40 lines in five directions,the queue first,1759.934,1910.711
+5,40 lines in five directions,"the client's pairs, then the queue",2912.756,3682.068
+5,40 lines in five directions,"the client's pairs, then the queue, one order",2558.039,3761.071
+5,40 lines in five directions,"the client's pairs, then the queue, each set once",4107.429,6129.109
+5,40 lines in five directions,"reading, and each set once",1032.371,2470.922
+5,40 lines in five directions,one solve each in turn,2910.050,3432.554
+5,40 blocks in a path,the client alone,29.732,94.366
+5,40 blocks in a path,the queue first,38.433,101.033
+5,40 blocks in a path,"the client's pairs, then the queue",35.197,100.700
+5,40 blocks in a path,"the client's pairs, then the queue, one order",35.998,100.700
+5,40 blocks in a path,"the client's pairs, then the queue, each set once",1095.646,2587.617
+5,40 blocks in a path,"reading, and each set once",1036.960,2504.770
+5,40 blocks in a path,one solve each in turn,38.639,105.459
+5,40 blocks with two images,the client alone,12.171,22.094
+5,40 blocks with two images,the queue first,363.420,432.560
+5,40 blocks with two images,"the client's pairs, then the queue",14.650,28.574
+5,40 blocks with two images,"the client's pairs, then the queue, one order",14.124,28.574
+5,40 blocks with two images,"the client's pairs, then the queue, each set once",1068.774,2580.324
+5,40 blocks with two images,"reading, and each set once",1080.518,2559.683
+6,10 blocks with one bit each,one solve each in turn,23.030,34.806
+6,start and stop,-,0.739,0.073
+6,a wheel of 5 blocks and a hub,the client alone,1.541,1.372
+6,a wheel of 5 blocks and a hub,the queue first,1.813,1.711
+6,a wheel of 5 blocks and a hub,"the client's pairs, then the queue",1.526,1.437
+6,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, one order",2.018,1.437
+6,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, each set once",1.834,1.735
+6,a wheel of 5 blocks and a hub,"reading, and each set once",1.098,0.538
+6,a wheel of 5 blocks and a hub,one solve each in turn,2.309,1.801
+6,14 + 13 + 13 planes,the client alone,767.778,843.790
+6,14 + 13 + 13 planes,the queue first,1241.355,1215.155
+6,14 + 13 + 13 planes,"the client's pairs, then the queue",3401.839,2437.666
+6,14 + 13 + 13 planes,"the client's pairs, then the queue, one order",3441.796,2425.992
+6,14 + 13 + 13 planes,"the client's pairs, then the queue, each set once",4554.818,4915.460
+6,14 + 13 + 13 planes,"reading, and each set once",1085.835,2501.897
+6,14 + 13 + 13 planes,one solve each in turn,2694.799,1761.823
+6,40 lines in five directions,the client alone,525.609,589.804
+6,40 lines in five directions,the queue first,1771.472,1910.711
+6,40 lines in five directions,"the client's pairs, then the queue",2946.443,3682.068
+6,40 lines in five directions,"the client's pairs, then the queue, one order",2599.834,3761.071
+6,40 lines in five directions,"the client's pairs, then the queue, each set once",4101.093,6129.109
+6,40 lines in five directions,"reading, and each set once",1044.808,2470.922
+6,40 lines in five directions,one solve each in turn,2996.087,3432.554
+6,40 blocks in a path,the client alone,31.610,94.366
+6,40 blocks in a path,the queue first,41.626,101.033
+6,40 blocks in a path,"the client's pairs, then the queue",35.670,100.700
+6,40 blocks in a path,"the client's pairs, then the queue, one order",37.930,100.700
+6,40 blocks in a path,"the client's pairs, then the queue, each set once",1106.546,2587.617
+6,40 blocks in a path,"reading, and each set once",1452.244,2504.770
+6,40 blocks in a path,one solve each in turn,57.416,105.459
+6,40 blocks with two images,the client alone,12.414,22.094
+6,40 blocks with two images,the queue first,376.781,432.560
+6,40 blocks with two images,"the client's pairs, then the queue",23.122,28.574
+6,40 blocks with two images,"the client's pairs, then the queue, one order",19.467,28.574
+6,40 blocks with two images,"the client's pairs, then the queue, each set once",1105.695,2580.324
+6,40 blocks with two images,"reading, and each set once",1096.770,2559.683
+6,40 blocks with two images,one solve each in turn,75.585,82.032
+6,10 blocks with one bit each,the client alone,23.785,29.160
+6,10 blocks with one bit each,the queue first,15.772,33.220
+6,10 blocks with one bit each,"the client's pairs, then the queue",29.886,37.011
+6,10 blocks with one bit each,"the client's pairs, then the queue, one order",22.342,32.405
+6,10 blocks with one bit each,"the client's pairs, then the queue, each set once",44.614,74.743
+6,10 blocks with one bit each,"reading, and each set once",19.053,39.158
+7,a wheel of 5 blocks and a hub,"reading, and each set once",1.386,0.538
+7,a wheel of 5 blocks and a hub,one solve each in turn,2.232,1.801
+7,14 + 13 + 13 planes,the client alone,766.171,843.790
+7,14 + 13 + 13 planes,the queue first,1278.801,1215.155
+7,14 + 13 + 13 planes,"the client's pairs, then the queue",3424.573,2437.666
+7,14 + 13 + 13 planes,"the client's pairs, then the queue, one order",2748.174,2425.992
+7,14 + 13 + 13 planes,"the client's pairs, then the queue, each set once",4436.479,4915.460
+7,14 + 13 + 13 planes,"reading, and each set once",1058.278,2501.897
+7,14 + 13 + 13 planes,one solve each in turn,2616.438,1761.823
+7,40 lines in five directions,the client alone,416.612,589.804
+7,40 lines in five directions,the queue first,1776.355,1910.711
+7,40 lines in five directions,"the client's pairs, then the queue",2867.469,3682.068
+7,40 lines in five directions,"the client's pairs, then the queue, one order",2584.409,3761.071
+7,40 lines in five directions,"the client's pairs, then the queue, each set once",4092.259,6129.109
+7,40 lines in five directions,"reading, and each set once",1038.031,2470.922
+7,40 lines in five directions,one solve each in turn,2896.709,3432.554
+7,40 blocks in a path,the client alone,29.197,94.366
+7,40 blocks in a path,the queue first,40.860,101.033
+7,40 blocks in a path,"the client's pairs, then the queue",34.560,100.700
+7,40 blocks in a path,"the client's pairs, then the queue, one order",34.312,100.700
+7,40 blocks in a path,"the client's pairs, then the queue, each set once",1066.526,2587.617
+7,40 blocks in a path,"reading, and each set once",1067.633,2504.770
+7,40 blocks in a path,one solve each in turn,37.457,105.459
+7,40 blocks with two images,the client alone,11.917,22.094
+7,40 blocks with two images,the queue first,362.227,432.560
+7,40 blocks with two images,"the client's pairs, then the queue",14.042,28.574
+7,40 blocks with two images,"the client's pairs, then the queue, one order",13.887,28.574
+7,40 blocks with two images,"the client's pairs, then the queue, each set once",1060.545,2580.324
+7,40 blocks with two images,"reading, and each set once",1069.726,2559.683
+7,40 blocks with two images,one solve each in turn,78.081,82.032
+7,10 blocks with one bit each,the client alone,17.629,29.160
+7,10 blocks with one bit each,the queue first,15.324,33.220
+7,10 blocks with one bit each,"the client's pairs, then the queue",27.938,37.011
+7,10 blocks with one bit each,"the client's pairs, then the queue, one order",22.493,32.405
+7,10 blocks with one bit each,"the client's pairs, then the queue, each set once",45.944,74.743
+7,10 blocks with one bit each,"reading, and each set once",19.035,39.158
+7,10 blocks with one bit each,one solve each in turn,23.094,34.806
+7,start and stop,-,0.815,0.073
+7,a wheel of 5 blocks and a hub,the client alone,1.514,1.372
+7,a wheel of 5 blocks and a hub,the queue first,1.668,1.711
+7,a wheel of 5 blocks and a hub,"the client's pairs, then the queue",1.559,1.437
+7,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, one order",1.532,1.437
+7,a wheel of 5 blocks and a hub,"the client's pairs, then the queue, each set once",1.720,1.735
