@@ -3,9 +3,9 @@ import Cleap.Bridge.M184Explain
 import Cleap.Bridge.M191Parts
 
 /-!
-# Cleap.Bridge.M191Explain: how much a table's evidence excludes for a query with a choice, in words (step M191, an experiment)
+# Cleap.Bridge.M191Explain: how much a table's evidence excludes for a query with a choice, in words (steps M191 and M191A)
 
-doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md. The evidence for each alternative is taken out of the table's answer and made into a tree (`M191Parts.adaptPart`). Lean's kernel computes `explainParts` or `explainNone` **on the query itself**, so also the list of alternatives. Then it is said
+doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md, doc/reports/REPORT-M191A.md. `#logic_neg_show (explaining)` says this where the table's evidence has a part for each alternative, and step M184's explanation elsewhere. The evidence for each alternative is taken out of the table's answer and made into a tree (`M191Parts.adaptPart`). Lean's kernel computes `explainParts` or `explainNone` **on the query itself**, so also the list of alternatives. Then it is said
 what the query excludes, and what each alternative does. Nothing is searched for, and if one alternative's evidence can't be read, nothing is said of the query.
 
 **Guards have the numbers of their own alternative**, as in the table's reply above, and beside them their places in the query where these are others.
@@ -45,6 +45,8 @@ inductive Unsaid where
   | unread (ws : List (Nat × String × Why))
   | miss (m : Miss)
   | kernel
+  /-- This isn't data that can be read. -/
+  | data (what : String)
 
 /-- What is known of one alternative, for the reader. -/
 structure Said where
@@ -68,19 +70,19 @@ def certsOf : libXV.Cert → Option (List LineCert)
   | _ => none
 
 /-- **From the table's answer to a checked explanation.** -/
-def explained (a : Asked) (change : List LineCert → List LineCert := id) : MetaM (Except Unsaid Explained) := do
-  let read (α : Type) [FromExpr α] (e : MetaM Expr) (what : String) : MetaM α := do
-    let some x ← NegFind.read? α (← e) | throwError "#logic_m191: {what} can't be read"
+def explained (a : Asked) (change : List LineCert → List LineCert := id) : MetaM (Except Unsaid Explained) := ExceptT.run do
+  let read (α : Type) [FromExpr α] (e : MetaM Expr) (what : String) : ExceptT Unsaid MetaM α := do
+    let some x ← NegFind.read? α (← e) | throwThe Unsaid (.data what)
     return x
   let status ← mkAppM ``M65Reply.Reply.status #[← a.shown]
   let cert? ← if a.isValue then do
       let .certified c _ ← read (Status libXV.Cert libXV.Root) (pure status) "the answer" | pure none
       pure (certsOf c)
     else do
-      let some ty ← NegFind.read? Cleap.Source.Ty (← whnf a.type).getAppArgs[1]! | throwError "#logic_m191: the answer can't be read"
+      let some ty ← NegFind.read? Cleap.Source.Ty (← whnf a.type).getAppArgs[1]! | throwThe Unsaid (.data "the answer")
       let .absent c ← read (AnyStatus libXV.Cert libXV.Root (Cleap.Source.Val ty)) (pure status) "the answer" | pure none
       pure (certsOf c)
-  let some certs := cert? | return .error .other
+  let some certs := cert? | throwThe Unsaid .other
   let certs := change certs
   let (env, body) := (← a.env, ← a.body)
   let v? ← if a.isValue then some <$> mkAppM ``Request.v #[a.request] else pure none
@@ -94,26 +96,26 @@ def explained (a : Asked) (change : List LineCert → List LineCert := id) : Met
   let names ← M178Find.names (rows.map (·.1)) a.type.getAppArgs
   let parts := (rows.zip certs).map fun ((n, gs, vs), c) => (formOf (.inr c.cert), adaptPart n gs vs c)
   let unread := parts.zipIdx.filterMap fun ((form, r), i) => match r with | .error w => some (i, form, w) | .ok _ => none
-  unless unread.isEmpty do return .error (.unread unread)
+  unless unread.isEmpty do throwThe Unsaid (.unread unread)
   -- One tree for each piece of evidence, also where there are too many or too few. The check counts them.
   let trees := parts.filterMap (·.2.toOption) ++ (certs.drop rows.length).map fun _ => (false, .leaf ⟨[], []⟩)
-  let checked (said lit : Expr) (thm : Name) (requested : Option Nat) (xs : List Part) : MetaM (Except Unsaid Explained) := do
+  let checked (said lit : Expr) (thm : Name) (requested : Option Nat) (xs : List Part) : ExceptT Unsaid MetaM Explained := do
     let proof ← mkAppM thm #[← mkExpectedTypeHint (← mkEqRefl said) (← mkEq said lit)]
-    if (← NegFind.confirms? { statement := ← inferType proof, proof }).isSome then return .error .kernel
+    if (← NegFind.confirms? { statement := ← inferType proof, proof }).isSome then throwThe Unsaid .kernel
     let ways := ((parts.zip (rows.zip names)).zip (places.zip xs)).map fun (((form, _), (_, gs, _), names), ps, x) => ({ form, names, rows := gs, places := ps, part := x } : Said)
-    return .ok { requested, scope := joined xs, ways }
+    return { requested, scope := joined xs, ways }
   match v? with
   | some v => do
     let said ← mkAppM ``explainParts #[env, body, v, toExpr trees]
     match ← read (Except Miss (List Part)) (pure said) "the explanation" with
-    | .error m => return .error (.miss m)
+    | .error m => throwThe Unsaid (.miss m)
     | .ok xs =>
       let value ← read Nat (mkAppM ``AbsCases.numD #[v]) "the value"
       checked said (← mkAppOptM ``Except.ok #[mkConst ``Miss, none, toExpr xs]) ``parts_ok (some value) xs
   | none => do
     let said ← mkAppM ``explainNone #[env, body, toExpr (trees.map (·.2))]
     match ← read (Except Miss (List Nothing)) (pure said) "the explanation" with
-    | .error m => return .error (.miss m)
+    | .error m => throwThe Unsaid (.miss m)
     | .ok xs => checked said (← mkAppOptM ``Except.ok #[mkConst ``Miss, none, toExpr xs]) ``none_ok none (xs.map .nothing)
 
 /-! ## The words -/
@@ -152,11 +154,29 @@ def Unsaid.text : Unsaid → String
   | .miss (.refused i r) => s!"how much is excluded isn't said: for alternative {i + 1}, {r.text}"
   | .miss .count => "how much is excluded isn't said: there isn't one piece of evidence for each alternative"
   | .kernel => "how much is excluded isn't said: the kernel didn't accept the explanation"
+  | .data what => s!"how much is excluded isn't said: {what} can't be read"
 
-/-- What is said of an answer. -/
-def explanation (a : Asked) : MetaM String := do
+/-- What is said of evidence for alternatives. -/
+def choiceText (a : Asked) : MetaM String := do
   match ← explained a with
   | .ok x => return x.text
   | .error w => return w.text
+
+/-! ## The command -/
+
+/-- **The explanation of a table's answer**, whatever its evidence is. -/
+def explanation (a : Asked) : MetaM String := M184Explain.explanation a (choiceText a)
+
+/-- **The reply of `#logic_neg_show (explaining) e`.** The answer is elaborated once: a limit that is reached while the explanation is made can't cost the reply. -/
+def replyText (e : Term) : TermElabM String := do
+  let a ← NegShow.ask e
+  let reply ← M184Explain.shownText a
+  return s!"{reply}\n{← explanation a}"
+
+/-- `#logic_neg_show (explaining) e`. The syntax is in `Cleap.Bridge.NegExplaining`. -/
+@[command_elab NegExplaining.logicNegShowExplaining] def elabExplaining : Command.CommandElab := fun stx => do
+  Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
+  Cleap.Meta.Atomic.atomically do
+    logInfo (← Command.liftTermElabM (replyText ⟨stx[4]⟩))
 
 end Cleap.Bridge.M191Explain
