@@ -177,7 +177,7 @@ The kernel checks both halves of it: a second cap of 4 has a plan, and 1, 2 and 
 - **"No number helps"** means that this input can't make a result possible alone. Try another input.
 - **"Undecided"** in this line means that a search stopped. As everywhere, it isn't a no.
 - [A short exercise](../scripts/lu8/REPAIRS.md) has one exact repair and one that stays open. [Another one](../scripts/lu9/CHOICE.md) is about queries with a choice.
-- You can name one input at a time, and only ask it of a request for any result. The query may give names to sums. For a query with a choice, or where the table was asked, the line says that the change isn't read or isn't known.
+- You can name one input at a time, and only ask it of a request for any result. The query may give names to sums. If it has a choice, the line also says which alternative has the number: `size: exactly 2 more is enough (10), by alternative 2 of 2`. Where the table was asked, the line says that the change isn't known.
 
 ## Where to go next
 
