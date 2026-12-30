@@ -196,6 +196,35 @@ a costly look, that sees nothing: 1 checks: no result at this input, since no al
 #guard_msgs in
 #outcomes either.replyAny (Request.any (either.input 7)) runE
 
+/-! One value of it (step M179A): the question is the command's own, and so are the replies. -/
+
+/--
+info: the look: 1 checks: has a result: 6, by alternative 2 of 2, with a = 3
+nothing: 1 checks: has a result: 6, by alternative 2 of 2, with a = 3
+wrong numbers: 3 checks: has a result: 6, by alternative 2 of 2, with a = 3
+too few numbers: 3 checks: has a result: 6, by alternative 2 of 2, with a = 3
+the look, and heartbeats: 2 checks: has a result: 6, by alternative 2 of 2, with a = 3
+the look, and depth: 2 checks: has a result: 6, by alternative 2 of 2, with a = 3
+the look, and interruption: 1 checks: interrupted
+the look, and another error: 1 checks: thrown: a fault
+a costly look, that sees nothing: 1 checks: has a result: 6, by alternative 2 of 2, with a = 3
+-/
+#guard_msgs in
+#outcomes either.reply (Request.value (either.input 5) (.ofNat 6)) runE
+/--
+info: the look: 1 checks: this value is excluded, since no alternative has it:
+nothing: 1 checks: this value is excluded, since no alternative has it:
+wrong numbers: 3 checks: this value is excluded, since no alternative has it:
+too few numbers: 3 checks: this value is excluded, since no alternative has it:
+the look, and heartbeats: 1 checks: this value is excluded, since no alternative has it:
+the look, and depth: 1 checks: asked the query's table, as `#logic_neg_show` does, since the fast way met Lean's recursion depth limit:
+the look, and interruption: 1 checks: interrupted
+the look, and another error: 1 checks: thrown: a fault
+a costly look, that sees nothing: 1 checks: this value is excluded, since no alternative has it:
+-/
+#guard_msgs in
+#outcomes either.reply (Request.value (either.input 5) (.ofNat 3)) runE
+
 /-! ## An answer that the search doesn't have, and only the table does
 
 One of step M173's drawn requests. The search finds nothing more to try. The look sees a solution, and the table's own is another one. -/
