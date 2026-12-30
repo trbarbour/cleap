@@ -1,9 +1,9 @@
-import Cleap.Bridge.M182Retry
+import Cleap.Bridge.M194Stops
 import Cleap.Bridge.M178Ways
 import Cleap.Bridge.M186Policy
 
 /-!
-# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A, M186A and M193A)
+# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A, M186A, M193A and M194A)
 
 doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/trace/M178A.md. For a request for any result, where each alternative of the query is one that step M163 reads. `Cleap.Bridge.M179Find` asks for one value by the same search:
 
@@ -12,7 +12,7 @@ doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/trace/M178A.md. For
 * The first alternative with a result is the reply, and the kernel checks it on the whole query (`M178Ways.shows`). An alternative before it that had no answer doesn't matter then.
 * **"No result" is said only with evidence against every alternative**, which the kernel checks at once (`M178Ways.excludes`). This check is one more part and has the same rule for its heartbeats (step M193A), so searches that were too long don't take it away.
 * Otherwise nothing is said of the query. The message has what became of each alternative: one without a result is checked by itself (`M178Ways.lacks`), and for one that is open the limits that stopped its
-  search are named, as in step M144. Then the query's table is asked.
+  searches are named (step M194A). Then the query's table is asked.
 
 The command is in `Cleap.Bridge.NegFind`.
 -/
@@ -26,7 +26,7 @@ open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M50Numbers (Nums)
 open Cleap.Bridge.NegFind (Target Known Why Choice Lacking alternativeText read? confirms?)
 open Cleap.Bridge.M144Stops (First Watch within over)
-open Cleap.Bridge.M182Retry (look)
+open Cleap.Bridge.M194Stops (look)
 open Cleap.Bridge.M178Ways (ways count)
 open Cleap.Bridge.M186Policy (Policy remaining)
 
@@ -139,15 +139,15 @@ def withPart {α : Type} (p : Policy) (all i : Nat) (x : MetaM α) : MetaM α :=
 
 /-- One alternative, by itself: a contradiction that the kernel hasn't seen, or numbers with their result. -/
 def one (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
-  let ((found, barriers), spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
+  let (found, spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
     watch .search
     let r := look w.names.length w.rows lim ()
     return (r, ← over)
   let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
   match found with
-  | .stopped why => throwThe First ⟨.stopped why, .search, barriers⟩
-  | .no D => return .inl ⟨w.names, w.rows, D⟩
-  | .yes y =>
+  | .error s => throwThe First ⟨.searches s, .search, []⟩
+  | .ok (.no D) => return .inl ⟨w.names, w.rows, D⟩
+  | .ok (.yes y) =>
     let us := y.reverse
     let some r ← check do watch .check; q.result us i
       | throwThe First ⟨.unread "result", .check, []⟩

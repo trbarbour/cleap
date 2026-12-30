@@ -3,16 +3,16 @@ import Cleap.Tests.M144Tests
 import Cleap.Tests.M178Tests
 
 /-!
-# Cleap.Tests.M194Tests: which limit stopped which search, in the user's words (step M194)
+# Cleap.Tests.M194Tests: which limit stopped which search, in the user's words (steps M194 and M194A)
 
-doc/TASK-LEAN-AFTER-1440.md M194; doc/reports/REPORT-M194.md. One example for each distinction, with the whole message. `scripts/m194` compares the limits with counters that the search doesn't have.
+doc/TASK-LEAN-AFTER-1440.md M194; doc/reports/REPORT-M194.md, doc/reports/REPORT-M194A.md. One example for each distinction, with the whole message. `scripts/m194` compares the limits with counters that the search doesn't have.
 -/
 
 open Lean Meta Elab
 open Cleap.Std (N)
 open Cleap.Bridge.NegTable
 open Cleap.Bridge
-open Cleap.Bridge.M194Stops
+open Cleap.Bridge.M194Stops Cleap.Bridge.M194Words
 open Cleap.Bridge.M135Miss (Barrier)
 open Cleap.Bridge.M144Stops (Watch)
 
@@ -21,13 +21,9 @@ namespace Cleap.Tests.M194Tests
 open Cleap.Tests.M178Tests
 open Cleap.Tests.M144Tests (fresh)
 
-/-- The words of the private copy. **Where the fast way answers, they have to be the command's.** -/
+/-- The command's words, with other limits, or with something at the start of a stage. -/
 def said (e : Term) (lim : M92Joint.Limits := NegFind.commandLimits) (watch : Watch := fun _ => pure ()) : TermElabM Unit := do
-  let a ← NegShow.ask e NegFind.findCmd
-  let t ← fresh (respond a lim (watch := watch))
-  let now ← fresh (NegFind.respond a lim (watch := watch))
-  if t.ended.isNone && t.text lim != now.text then throwError "another reply"
-  logInfo (t.text lim)
+  logInfo (← fresh (NegFind.respond (← NegShow.ask e NegFind.findCmd) lim (watch := watch))).text
 
 /-! ## One example for each distinction -/
 
@@ -42,17 +38,6 @@ def runPurse : RunReport purse.ctx purse.L := ⟨0, Cleap.Bridge.defaultSchedule
 
 /--
 info: asked the query's table, as `#logic_neg_show` does, since the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts):
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: guard 1 pushes up three or more private unknowns, and fails at d = 0, c = 0, b = 0 and a = 0 (1 case left open)
-cuts of the round, beside the outcome: none
--/
-#guard_msgs in
-run_elab do said (← `(purse.replyAny (Request.any purse.input) runPurse))
-
-/-! Today the message names no limit here, and doesn't say that there were two searches. -/
-
-/--
-info: asked the query's table, as `#logic_neg_show` does, since the fast search reached one of its own limits:
 unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
 reason: undecided: guard 1 pushes up three or more private unknowns, and fails at d = 0, c = 0, b = 0 and a = 0 (1 case left open)
 cuts of the round, beside the outcome: none
@@ -183,10 +168,10 @@ the first search reached its limits (1000 derived lines; 8 rounds; a last sum of
 -/
 #guard_msgs in
 #eval IO.println ("\n".intercalate [
-  Stops.text lim ⟨⟨.closed, []⟩, .skipped .complete⟩,
-  Stops.text lim ⟨⟨.limit, [.divisor ⟨.exhausted, ⟨.row 0, 2⟩⟩]⟩, .stopped ⟨.closed, []⟩⟩,
-  Stops.text lim ⟨⟨.fault, [.error none]⟩, .skipped .complete⟩,
-  Stops.text lim ⟨⟨.limit, [.archive, .rounds, .final 1100, .replay 130]⟩, .skipped .complete⟩])
+  Stops.text ⟨⟨lim, .closed, []⟩, .skipped .complete⟩,
+  Stops.text ⟨⟨lim, .limit, [.divisor ⟨.exhausted, ⟨.row 0, 2⟩⟩]⟩, .stopped ⟨M182Retry.small lim, .closed, []⟩⟩,
+  Stops.text ⟨⟨lim, .fault, [.error none]⟩, .skipped .complete⟩,
+  Stops.text ⟨⟨lim, .limit, [.archive, .rounds, .final 1100, .replay 130]⟩, .skipped .complete⟩])
 
 /-- The reason for no second search, in the command's order: the steps come first. -/
 example : whyNot [.divisor ⟨.exhausted, ⟨.row 0, 2⟩⟩, .table (.start 1100), .steps] = some .steps ∧ whyNot [.divisor ⟨.exhausted, ⟨.row 0, 2⟩⟩, .facts] = none ∧ whyNot [.facts] = some .complete := by decide
@@ -197,7 +182,7 @@ example : whyNot [.divisor ⟨.exhausted, ⟨.row 0, 2⟩⟩, .table (.start 110
 #guard_msgs in #print axioms look_same
 /-- info: 'Cleap.Bridge.M194Stops.whyNot_missed' depends on axioms: [propext] -/
 #guard_msgs in #print axioms whyNot_missed
-/-- info: 'Cleap.Bridge.M194Stops.mem_reached' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M194Words.mem_reached' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms mem_reached
 
 end Cleap.Tests.M194Tests
