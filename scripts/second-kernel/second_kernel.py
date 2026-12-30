@@ -4,8 +4,14 @@
 Weekly and by hand (.github/workflows/audit-full.yml), and no required check. It needs a finished `lake build` and
 `lake build export-check`:
 
-    lake env python3 scripts/second-kernel/second_kernel.py --work DIR MODULE...
+    lake env python3 scripts/second-kernel/second_kernel.py --work DIR --write MODULE...
+    lake env python3 scripts/second-kernel/second_kernel.py --work DIR --part K/N
+    lake env python3 scripts/second-kernel/second_kernel.py --work DIR --join
     lake env python3 scripts/second-kernel/second_kernel.py --self-test
+
+`--write` takes steps 1 and 2, and the list of step 3. Each of the N parts takes steps 3 and 4 on its share of the text
+(`cut`), on a machine of its own, since one machine would need longer than GitHub allows (step I47). `--join` requires
+that the parts were cut from the text that step 2 compared and that together they judged every declaration of it.
 
 1. `leanexport`, which comes with Lean, writes the modules and all they import as text.
 2. `export-check` (ExportCheck.lean beside this file) reads the text back and compares it, constant by constant, with the
@@ -18,22 +24,25 @@ Weekly and by hand (.github/workflows/audit-full.yml), and no required check. It
 4. `leanchecker --from-export` checks the text with **Lean's own kernel**, from an empty environment. It finds what went
    wrong around the kernel (a forged `.olean`, a declaration added without a check), and shares every fault of the kernel.
 
-Exit: 0 when all four agree; 1 otherwise, with the reason; 2 for a wrong call.
+Exit: 0 when what was asked for holds; 1 otherwise, with the reason; 2 for a wrong call.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import mmap
 import os
 import re
 import subprocess
 import sys
 import tempfile
 import time
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass, replace
+from array import array
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
 HERE: Final = Path(__file__).resolve().parent
 TREE: Final = HERE.parent.parent
@@ -44,6 +53,21 @@ DECLINED: Final = re.compile(r"^con-ron: inmodel declined (\S+): (.*)$", re.M)
 CENSUS: Final = re.compile(r"^con-ron: inmodel census: \d+ modelled, (\d+) declined ", re.M)
 NAME: Final = re.compile(rb'^\{"in":(\d+),"(?:str|num)":\{(?:"i":(\d+),)?"pre":(\d+)(?:,"str":("(?:[^"\\]|\\.)*"))?\}\}$')
 RECORD: Final = re.compile(rb'^\{"(axiom|def|thm|opaque|inductive|quot)":')
+EXPR: Final = re.compile(rb'"ie":(\d+)')
+LEVEL: Final = re.compile(rb'"il":(\d+)')
+# What both checkers compute with by themselves, so that a part must hold it although nothing in the part names it.
+BUILT_IN: Final = frozenset(["Bool", "Nat", "String", "String.ofList", "Char", "Char.ofNat", "List", "Quot.sound"] + [
+    f"Nat.{f}" for f in ("add", "sub", "mul", "div", "mod", "gcd", "beq", "ble", "land", "lor", "xor", "shiftLeft",
+                         "shiftRight", "pow", "log2", "pred")])
+# What the fields of a line refer to: a name, a level or an expression. The others hold no reference.
+NAMES: Final = frozenset(("name", "pre", "typeName", "induct", "param", "all", "levelParams", "ctor", "ctors"))
+LEVELS: Final = frozenset(("us", "succ", "max", "imax", "sort"))
+EXPRS: Final = frozenset(("fn", "arg", "body", "type", "value", "struct", "expr", "rhs"))
+OTHERS: Final = frozenset((
+    "in", "il", "ie", "i", "str", "num", "const", "app", "lam", "forallE", "letE", "proj", "mdata", "bvar", "natVal",
+    "strVal", "binderInfo", "nondep", "idx", "axiom", "def", "thm", "opaque", "inductive", "quot", "types",
+    "recs", "rules", "cidx", "numFields", "numParams", "numIndices", "numMotives", "numMinors", "numNested", "nfields",
+    "isUnsafe", "isRec", "isReflexive", "k", "kind", "safety", "hints", "regular"))
 
 
 class Failed(Exception):
@@ -81,6 +105,43 @@ class Counts:
                 ("axioms that con-ron declines", self.axioms),
                 ("constants left out because they depend on those", self.dependents))
         return "".join(f"{what}\t{n}\n" for what, n in rows)
+
+
+@dataclass(frozen=True)
+class Part:
+    """The share `index` of `of`. A text of n declarations is dealt out in blocks, one part after the other: a
+    block keeps a theorem beside what it was proved with, and neighbours that are slow alike go to different parts."""
+    index: int
+    of: int
+    block: int = 50
+
+    def __post_init__(self) -> None:
+        if not (0 <= self.index < self.of and self.block > 0):
+            raise Failed(f"no such part: {self}")
+
+    def share(self, n: int) -> list[int]:
+        return [i for i in range(n) if i // self.block % self.of == self.index]
+
+
+@dataclass(frozen=True)
+class Text:
+    """What the parts are cut from, and what they must judge together."""
+    sha256: str           # of the text that `export-check` compared
+    lines: int            # its declarations, a line each: the ones that Lean's own kernel must judge, numbered from 0
+    left: tuple[int, ...]  # those of them that con-ron doesn't judge: what it declines, and what depends on that
+    counts: Counts
+    steps: tuple[Step, ...]
+
+
+@dataclass(frozen=True)
+class Judged:
+    """What one part judged: each list holds the numbers of declarations that the checker accepted."""
+    index: int
+    of: int
+    sha256: str
+    con_ron: tuple[int, ...]
+    lean: tuple[int, ...]
+    steps: tuple[Step, ...]
 
 
 @dataclass(frozen=True)
@@ -135,15 +196,10 @@ def without(export: Path, left: frozenset[str], into: Path) -> int:
         for line in f:
             if left:
                 if line.startswith(b'{"in":'):
-                    if (m := NAME.match(line)) is None:
-                        raise Failed(f"a name that this script can't read: {line!r}")
-                    number, prefix = m.group(2), names.get(int(m.group(3)), "")
-                    last = number.decode() if number is not None else str(json.loads(m.group(4)))
-                    names[int(m.group(1))] = f"{prefix}.{last}" if prefix else last
+                    number, name = name_of(line, names)
+                    names[number] = name
                 elif RECORD.match(line):
-                    [(kind, body)] = json.loads(line).items()
-                    parts = [c for k in ("types", "ctors", "recs") for c in body[k]] if kind == "inductive" else [body]
-                    here = {names[c["name"]] for c in parts}
+                    here = {names[c] for c in constants(line)}
                     if here & left:
                         if not here <= left:
                             raise Failed(f"left out in part: {sorted(here)}")
@@ -153,6 +209,129 @@ def without(export: Path, left: frozenset[str], into: Path) -> int:
     if gone != len(left):
         raise Failed(f"{len(left)} constants to leave out, and {gone} found")
     return gone
+
+
+def name_of(line: bytes, names: Mapping[int, str]) -> tuple[int, str]:
+    """The number and the name of a line that declares a name, after those before it."""
+    if (m := NAME.match(line)) is None:
+        raise Failed(f"a name that this script can't read: {line!r}")
+    prefix, last = names.get(int(m.group(3)), ""), m.group(2).decode() if m.group(2) is not None else str(json.loads(m.group(4)))
+    return int(m.group(1)), f"{prefix}.{last}" if prefix else last
+
+
+def constants(line: bytes) -> list[int]:
+    """The numbers of the names that a declaration gives."""
+    [(kind, body)] = json.loads(line).items()
+    return [c["name"] for k in ("types", "ctors", "recs") for c in body[k]] if kind == "inductive" else [body["name"]]
+
+
+def references(x: object) -> Iterator[tuple[str, int]]:
+    """What a line refers to, as (`in`, `il` or `ie`, number), and (`const`, name) for a constant that it uses. A field
+    that this script doesn't know is an error, so that a part can't silently lack what the field stands for."""
+    if isinstance(x, list):
+        for y in x:
+            yield from references(y)
+    if not isinstance(x, dict):
+        return
+    for key, v in x.items():
+        kind = "in" if key in NAMES else "il" if key in LEVELS else "ie" if key in EXPRS else ""
+        if not kind and key not in OTHERS:
+            raise Failed(f"a field of the export that this script doesn't know: {key}")
+        for y in v if isinstance(v, list) else [v]:
+            if kind and isinstance(y, int):
+                yield kind, y
+            elif not isinstance(y, (int, str)):
+                yield from references(y)
+        if key == "const":
+            yield "const", v["name"]
+        elif key == "proj":
+            yield "const", v["typeName"]
+
+
+def cut(export: Path, part: Part, into: Path) -> dict[int, frozenset[str]]:
+    """Copies the part's share of the declarations with all that they need, in the text's order, and `BUILT_IN`; the
+    numbers of the declarations copied, counted from 0, each with the constants that it gives. Every line comes from the text, so whatever `export-check` found
+    there holds here, and a checker refuses a text that lacks something."""
+    at = {"in": array("q"), "il": array("q", [-1]), "ie": array("q")}
+    at["in"].append(-1)                              # 0 is the empty name, and the level zero: no line has them
+    declared: list[int] = []                         # where each declaration is
+    gives: list[tuple[int, ...]] = []                # the names of its constants
+    giver: dict[int, int] = {}                       # name of a constant -> its declaration
+    names: dict[int, str] = {}
+    always: list[int] = []
+    place = 0
+    with export.open("rb") as f:
+        for line in f:
+            if line.startswith(b'{"in":'):
+                number, name = name_of(line, names)
+                names[number], kind = name, "in"
+            elif (r := RECORD.match(line)) is not None:
+                gives.append(tuple(constants(line)))
+                for c in gives[-1]:
+                    giver[c] = len(declared)
+                    if r.group(1) == b"quot" or names[c] in BUILT_IN:
+                        always.append(len(declared))
+                declared.append(place)
+                kind = ""
+            elif (m := EXPR.search(line)) is not None:
+                number, kind = int(m.group(1)), "ie"
+            elif (m := LEVEL.search(line)) is not None:
+                number, kind = int(m.group(1)), "il"
+            elif place == 0:
+                kind = ""
+            else:
+                raise Failed(f"a line that this script can't read: {line[:200]!r}")
+            if kind:
+                if number != len(at[kind]):
+                    raise Failed(f"{kind} {number} isn't the next one, {len(at[kind])}")
+                at[kind].append(place)
+            place += len(line)
+    done = {k: bytearray(len(v)) for k, v in at.items()}
+    copied = bytearray(len(declared))
+    todo: list[tuple[str, int]] = []
+    keep = array("q", [0])                           # where the lines to copy begin; the first says who wrote the text
+
+    def need(declaration: int) -> None:
+        if not copied[declaration]:
+            copied[declaration] = 1
+            todo.append(("", declaration))
+
+    for d in (*part.share(len(declared)), *always):
+        need(d)
+    with export.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as text:
+        def line_at(where: int) -> bytes:
+            return text[where:text.find(b"\n", where) + 1]
+
+        while todo:
+            kind, number = todo.pop()
+            where = at[kind][number] if kind else declared[number]
+            keep.append(where)
+            for to, n in references(json.loads(line_at(where))):
+                if to == "const":
+                    if n not in giver:
+                        raise Failed(f"a constant without a declaration: name {n}")
+                    need(giver[n])
+                elif at[to][n] >= 0 and not done[to][n]:
+                    done[to][n] = 1
+                    todo.append((to, n))
+        with into.open("wb") as g:
+            for where in sorted(keep):
+                g.write(line_at(where))
+    return {i: frozenset(names[c] for c in gives[i]) for i, c in enumerate(copied) if c}
+
+
+def declarations(export: Path) -> list[frozenset[str]]:
+    """The constants that each declaration of an export gives, in its order."""
+    names: dict[int, str] = {}
+    found: list[frozenset[str]] = []
+    with export.open("rb") as f:
+        for line in f:
+            if line.startswith(b'{"in":'):
+                number, name = name_of(line, names)
+                names[number] = name
+            elif RECORD.match(line):
+                found.append(frozenset(names[c] for c in constants(line)))
+    return found
 
 
 def records(export: Path) -> int:
@@ -210,44 +389,117 @@ def lean_kernel(export: Path) -> str:
     return ran([tool("leanchecker"), "--from-export", str(export)])
 
 
-def run(modules: Sequence[str], work: Path, lists: Lists) -> list[Step]:
-    export, rest, coverage, left = (work / f for f in ("export.ndjson", "con-ron.ndjson", "coverage.tsv", "left-out.txt"))
+def digest(file: Path) -> str:
+    with file.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def taken(steps: Sequence[tuple[str, Callable[[], str]]]) -> tuple[Step, ...]:
+    """Takes the steps one after the other; the first that fails ends this."""
     done: list[Step] = []
-    steps: list[tuple[str, Callable[[], str]]] = [
-        ("leanexport writes the modules", lambda: write(modules, export)),
-        ("export-check: the text is what was compiled, and holds the roots",
-         lambda: compare(modules, export, lists, coverage, left)),
-        ("con-ron's own list of what it declines", lambda: census(export, types_in(lists.declined))),
-        ("the text without them", lambda: f"{without(export, names_in(left), rest)} constants left out"),
-        ("con-ron, another program", lambda: con_ron(rest)),
-        ("leanchecker, Lean's own kernel, on the whole text", lambda: lean_kernel(export))]
     for name, step in steps:
         start = time.monotonic()
         said = step()
         done.append(Step(name, time.monotonic() - start, said))
         print(f"second_kernel: {name}: {said} ({done[-1].seconds:.0f} s)", flush=True)
-    return done
+    return tuple(done)
 
 
-def counted(work: Path, lists: Lists) -> Counts:
-    """After `run`, which fails unless con-ron accepts all of its text and the lists are exact."""
-    listed, left = names_in(lists.declined), names_in(work / "left-out.txt")
-    types, all_names = types_in(lists.declined), frozenset(line.split(" ", 1)[1] for line in listed)
-    if not all_names <= left:
-        raise Failed(f"declined, and not left out: {sorted(all_names - left)}")
-    return Counts(roots=len(names_in(lists.roots)), exported=records(work / "export.ndjson"),
-                  accepted=records(work / "con-ron.ndjson"), types=len(types), axioms=len(listed) - len(types),
-                  dependents=len(left - all_names))
+def save(value: Text | Judged, into: Path) -> None:
+    into.write_text(json.dumps(asdict(value)), encoding="utf-8")
 
 
-def summary(modules: Sequence[str], steps: Sequence[Step], counts: Counts, coverage: Path) -> str:
+def steps_of(rows: Sequence[Mapping[str, Any]]) -> tuple[Step, ...]:
+    return tuple(Step(**row) for row in rows)
+
+
+def text_of(file: Path) -> Text:
+    v = json.loads(file.read_text(encoding="utf-8"))
+    return Text(v["sha256"], v["lines"], tuple(v["left"]), Counts(**v["counts"]), steps_of(v["steps"]))
+
+
+def judged_of(file: Path) -> Judged:
+    v = json.loads(file.read_text(encoding="utf-8"))
+    return Judged(v["index"], v["of"], v["sha256"], tuple(v["con_ron"]), tuple(v["lean"]), steps_of(v["steps"]))
+
+
+def written(modules: Sequence[str], work: Path, lists: Lists) -> Text:
+    """Writes the text, compares it with what was compiled, and says what is to be judged."""
+    export, coverage, left = work / "export.ndjson", work / "coverage.tsv", work / "left-out.txt"
+    steps = taken([
+        ("leanexport writes the modules", lambda: write(modules, export)),
+        ("export-check: the text is what was compiled, and holds the roots",
+         lambda: compare(modules, export, lists, coverage, left)),
+        ("con-ron's own list of what it declines", lambda: census(export, types_in(lists.declined)))])
+    left_names = names_in(left)
+    given = declarations(export)
+    out = tuple(i for i, here in enumerate(given) if here & left_names)
+    if (found := frozenset().union(*(given[i] for i in out))) != left_names:
+        raise Failed(f"to leave out, and not declarations of the text by themselves: {sorted(found ^ left_names)[:9]}")
+    text = Text(digest(export), len(given), out, counted(records(export), len(out), left_names, lists), steps)
+    save(text, work / "text.json")
+    return text
+
+
+def judged(work: Path, part: Part) -> Judged:
+    """Both checkers on one part of the text."""
+    export, mine, rest = (work / f for f in ("export.ndjson", "part.ndjson", "con-ron.ndjson"))
+    left = names_in(work / "left-out.txt")
+    held: dict[int, frozenset[str]] = {}
+
+    def cutting() -> str:
+        held.update(cut(export, part, mine))
+        return f"{len(held)} declarations, {len(part.share(max(held, default=-1) + 1))} of them its share"
+
+    def leaving() -> str:
+        return f"{without(mine, left & frozenset().union(*held.values()), rest)} constants left out"
+
+    steps = taken([(f"part {part.index} of {part.of}: its share and all it needs", cutting),
+                   ("the text without what con-ron declines", leaving),
+                   ("con-ron, another program", lambda: con_ron(rest)),
+                   ("leanchecker, Lean's own kernel", lambda: lean_kernel(mine))])
+    result = Judged(part.index, part.of, digest(export), tuple(i for i, here in held.items() if not here & left),
+                    tuple(held), steps)
+    save(result, work / f"judged-{part.index}.json")
+    return result
+
+
+def joined(text: Text, parts: Sequence[Judged]) -> str:
+    """The parts are of this text, none is missing, and together they judged all of it."""
+    if not parts or sorted(p.index for p in parts) != list(range(parts[0].of)) or any(p.of != parts[0].of for p in parts):
+        raise Failed(f"not every part, once: {sorted((p.index, p.of) for p in parts)}")
+    for p in parts:
+        if p.sha256 != text.sha256:
+            raise Failed(f"part {p.index} was cut from another text")
+    every, left = frozenset(range(text.lines)), frozenset(text.left)
+    for who, want, got in (("con-ron", every - left, frozenset().union(*(p.con_ron for p in parts))),
+                           ("Lean's own kernel", every, frozenset().union(*(p.lean for p in parts)))):
+        if got != want:
+            raise Failed(f"{who}: {len(want - got)} declarations that no part judged, and {len(got - want)} too many")
+    return f"{len(parts)} parts judged all {len(every)} declarations; con-ron, the {len(every - left)} that it doesn't decline"
+
+
+def counted(exported: int, left: int, names: frozenset[str], lists: Lists) -> Counts:
+    """`left` declarations, with the constants `names`, are left out of what con-ron judges."""
+    listed, types = names_in(lists.declined), types_in(lists.declined)
+    all_names = frozenset(line.split(" ", 1)[1] for line in listed)
+    if not all_names <= names:
+        raise Failed(f"declined, and not left out: {sorted(all_names - names)}")
+    return Counts(roots=len(names_in(lists.roots)), exported=exported, accepted=exported - left, types=len(types),
+                  axioms=len(listed) - len(types), dependents=len(names - all_names))
+
+
+def summary(text: Text, parts: Sequence[Judged], coverage: Path) -> str:
     rows = [line.split("\t") for line in coverage.read_text(encoding="utf-8").splitlines()]
-    _, constants, inside, alone, unsafe, unused = rows[-1]
-    table = "".join(f"| {s.name} | {s.seconds:.0f} | {s.says} |\n" for s in steps)
-    numbers = "".join(f"| {line.replace(chr(9), ' | ')} |\n" for line in counts.table().splitlines())
-    return (f"### A second kernel over `{' '.join(modules)}`\n\n| Step | Seconds | Says |\n| --- | --- | --- |\n{table}\n"
+    _, constants_there, inside, alone, unsafe, unused = rows[-1]
+    table = "".join(f"| {s.name} | {s.seconds:.0f} | {s.says} |\n" for s in text.steps)
+    by_part = "".join(f"| {p.index} | {len(p.lean)} | {' | '.join(f'{s.seconds:.0f}' for s in p.steps)} |\n" for p in parts)
+    numbers = "".join(f"| {line.replace(chr(9), ' | ')} |\n" for line in text.counts.table().splitlines())
+    return (f"### A second kernel\n\n| Step | Seconds | Says |\n| --- | --- | --- |\n{table}\n"
+            f"| Part | Declarations | Cut, s | Without the declined, s | con-ron, s | leanchecker, s |\n"
+            f"| --- | --- | --- | --- | --- | --- |\n{by_part}\n"
             f"| Counted | |\n| --- | --- |\n{numbers}\n"
-            f"Of the {constants} constants of this repository's modules there, {inside} are in the export; {alone} of them "
+            f"Of the {constants_there} constants of this repository's modules there, {inside} are in the export; {alone} of them "
             f"depend on what con-ron declines, so only Lean's own kernel judged them. Not in the export: {unsafe} "
             f"unsafe ones and {unused} auxiliaries of Lean's that nothing exported uses. `coverage.tsv` has them by module.\n")
 
@@ -264,12 +516,18 @@ def self_test() -> None:
         declined.write_text("# by hand\ntype Pending\naxiom Assumed\n", encoding="utf-8")
         lists = Lists(roots, declined)
         whole = work / "export.ndjson"
-        steps = run(["Tiny"], work, lists)
-        counts = counted(work, lists)
+        text = written(["Tiny"], work, lists)
+        assert text == text_of(work / "text.json")
+        counts = text.counts
+        trio = [judged(work, Part(k, 3, block=2)) for k in range(3)]
+        assert trio == [judged_of(work / f"judged-{k}.json") for k in range(3)]
+        assert joined(text, trio) == "3 parts judged all 15 declarations; con-ron, the 8 that it doesn't decline"
+        # Each part is smaller than the text, and a declaration that two parts need is in both.
+        assert all(len(p.lean) < text.lines for p in trio) and sum(len(p.lean) for p in trio) > text.lines
         assert counts == Counts(roots=2, exported=15, accepted=8, types=1, axioms=1, dependents=len(names_in(work / "left-out.txt")) - 2)
-        said = summary(["Tiny"], steps, counts, work / "coverage.tsv")
-        assert len(steps) == 6 and "accepted" in said and "| declarations accepted by con-ron | 8 |" in said
-        assert records(whole) == records(work / "con-ron.ndjson") + 7 == 15
+        said = summary(text, trio, work / "coverage.tsv")
+        assert "| declarations accepted by con-ron | 8 |" in said and said.count("\n| 2 | ") == 1
+        assert records(whole) == text.lines == len(text.left) + 8 == 15
         assert {"Pending", "Held", "Pending.rec", "given", "given_same", "Assumed", "assumed_two"} <= names_in(work / "left-out.txt")
         # The faults below are put into the text that both kernels judge whole; `rest` is that text for con-ron.
         good = whole.read_text(encoding="utf-8")
@@ -319,6 +577,27 @@ def self_test() -> None:
             assert good.count(old + "\n") == 1 and old != new, (old, new)
             bad.write_text(good.replace(old + "\n", "") + new + "\n", encoding="utf-8")
 
+        # Parts that don't make up the text.
+        refused("no part", lambda: joined(text, []), "not every part")
+        refused("a missing part", lambda: joined(text, trio[:2]), "not every part")
+        refused("a part twice", lambda: joined(text, [*trio, trio[0]]), "not every part")
+        refused("parts of two divisions", lambda: joined(text, [*trio[:2], replace(trio[2], of=4)]), "not every part")
+        refused("a part of another text", lambda: joined(text, [*trio[:2], replace(trio[2], sha256="0")]), "another text")
+        refused("a part that judged nothing", lambda: joined(text, [replace(trio[0], con_ron=()), *trio[1:]]),
+                "con-ron: 3 declarations that no part judged")
+        refused("a part without Lean's kernel", lambda: joined(text, [replace(trio[0], lean=()), *trio[1:]]),
+                "Lean's own kernel: 4 declarations that no part judged")
+        refused("con-ron on what it declines", lambda: joined(text, [replace(p, con_ron=p.lean) for p in trio]), "7 too many")
+        refused("a part beyond the last", lambda: str(Part(3, 3)), "no such part")
+        # A text that this script can't cut: a field that it doesn't know, a line that is missing, a constant without its
+        # declaration.
+        for what, old, new, why in (
+                ("an unknown field", '"binderInfo":', '"binding":', "a field of the export that this script doesn't know: binding"),
+                ("a missing line", next(x for x in good.splitlines(True) if '"ie":3' in x), "", "isn't the next one"),
+                ("a missing declaration", next(x for x in good.splitlines(True) if x.startswith('{"inductive"')), "",
+                 "a constant without a declaration")):
+            bad.write_text(good.replace(old, new), encoding="utf-8")
+            refused(what, lambda: str(cut(bad, Part(0, 1), work / "cut.ndjson")), why)
         # An empty export: both checkers accept it.
         bad.write_text(good.split("\n", 1)[0] + "\n", encoding="utf-8")
         assert "accepted 0" in con_ron(bad)
@@ -401,33 +680,48 @@ def self_test() -> None:
     print("second_kernel: self-test passed")
 
 
+def part_named(text: str) -> Part:
+    """`K/N` of the command line."""
+    if (m := re.fullmatch(r"(\d+)/(\d+)", text)) is None or not int(m.group(1)) < int(m.group(2)):
+        raise argparse.ArgumentTypeError(f"not K/N with K below N: {text}")
+    return Part(int(m.group(1)), int(m.group(2)))
+
+
 def main(argv: Sequence[str]) -> int:
     parser = argparse.ArgumentParser(description="A second kernel over the compiled libraries.")
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--work", type=Path, help="where the export and coverage.tsv are written")
+    parser.add_argument("--work", type=Path, help="where the text, coverage.tsv and what each part judged are written")
+    parser.add_argument("--write", action="store_true", help="write the text of the modules, and compare it")
+    parser.add_argument("--part", metavar="K/N", type=part_named, help="let both checkers judge part K, from 0, of N")
+    parser.add_argument("--join", action="store_true", help="require that the parts judged all of the text")
     parser.add_argument("modules", nargs="*")
     args = parser.parse_args(argv)
-    if not CHECK.is_file():
+    if (args.write or args.self_test) and not CHECK.is_file():
         parser.error(f"{CHECK} isn't there: run `lake build export-check`")
+    if [args.self_test, args.write, args.part is not None, args.join].count(True) != 1:
+        parser.error("give one of --self-test, --write, --part and --join")
+    if args.write != bool(args.modules) or args.self_test == (args.work is not None):
+        parser.error("--write needs the modules, and it, --part and --join need --work DIR")
     try:
         if args.self_test:
             self_test()
-            return 0
-        if not args.modules or args.work is None:
-            parser.error("give --work DIR and the modules")
-        args.work.mkdir(parents=True, exist_ok=True)
-        lists = Lists(HERE / "roots.txt", HERE / "declined.txt")
-        steps = run(args.modules, args.work, lists)
-        counts = counted(args.work, lists)
+        elif args.write:
+            args.work.mkdir(parents=True, exist_ok=True)
+            text = written(args.modules, args.work, Lists(HERE / "roots.txt", HERE / "declined.txt"))
+            (args.work / "counts.tsv").write_text(text.counts.table(), encoding="utf-8")
+        elif args.part is not None:
+            judged(args.work, args.part)
+        else:
+            text = text_of(args.work / "text.json")
+            parts = sorted(map(judged_of, args.work.glob("judged-*.json")), key=lambda p: p.index)
+            print(f"second_kernel: {joined(text, parts)}")
+            print(text.counts.table(), end="")
+            if (into := os.environ.get("GITHUB_STEP_SUMMARY")) is not None:
+                with open(into, "a", encoding="utf-8") as f:
+                    f.write(summary(text, parts, args.work / "coverage.tsv"))
     except Failed as e:
         print(f"second_kernel: {e}", file=sys.stderr)
         return 1
-    (args.work / "counts.tsv").write_text(counts.table(), encoding="utf-8")
-    print(counts.table(), end="")
-    text = summary(args.modules, steps, counts, args.work / "coverage.tsv")
-    if (into := os.environ.get("GITHUB_STEP_SUMMARY")) is not None:
-        with open(into, "a", encoding="utf-8") as f:
-            f.write(text)
     return 0
 
 
