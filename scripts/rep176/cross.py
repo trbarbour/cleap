@@ -1,0 +1,378 @@
+#!/usr/bin/env python3
+"""Step REP176: can the region of step REP163 where two lists disagree have a shorter completion?
+
+    python3 scripts/rep176/cross.py region LIST OTHER              the region, what stays, and the protected tails in it
+    python3 scripts/rep176/cross.py plain LIST OTHER               lower bounds without branching
+    python3 scripts/rep176/cross.py branch LIST OTHER              one bound for each protected tail that is left out first
+    python3 scripts/rep176/cross.py cuts LIST OTHER SECONDS OUT    bounds with odd sets of demands
+    python3 scripts/rep176/cross.py walk LIST OTHER SECONDS SEED   exact searches in parts of the region, with equal exchanges
+    python3 scripts/rep176/cross.py forced LIST OTHER SECONDS SIZE  each protected tail left out in turn, and the shortest repair near it
+    python3 scripts/rep176/cross.py whole LIST OTHER SECONDS       one exact search with all conditions
+
+LIST is step REP142's list with 1,988 tails, OTHER the first control of step REP153 with 1,994. The *region* is that of step REP163's
+`differ`: the tails of LIST that aren't in OTHER, and those that serve a demand that is served more than once. All others stay. A
+*completion* serves the demands that those which stay leave open. LIST gives one with as many tails as the region.
+
+Step REP163 proves that a shorter list leaves out 14 tails of LIST or more, and at least one of 56 *protected* ones. Those which stay
+are not left out. So a shorter completion leaves out 14 tails of the region, and a protected one in it.
+
+All bounds come from linear programs, rounded, and then checked in whole numbers: each demand has a weight, and no tail may carry more
+than `CAP`. The conditions on what is left out are rows of the program too, with weights that count against the bound.
+
+The plan, committed before the first run on this region, after trials on the region against the second control only. Baseline: 1,059 tails, bound 1,054.
+
+1. `region`, once. If there is no protected tail in it, nothing shorter exists, and that is the result.
+2. `plain`, once: the bound as before, with 14 left out, with a protected one left out, and with both.
+3. `branch`, once. First the bound for each protected tail left out alone. Then these cases, which don't overlap: a protected tail is
+   left out, and those before it stay. The order is by the first bound, the highest first, so that the weakest cases have most that stays.
+   The smallest bound of all cases holds for every shorter completion. 600 s for each program, two hours together.
+4. `cuts`, once, one hour. If S is a set of demands with an odd number, then the tails that serve two of S count one, those that serve
+   three or four count two, and so on, and together they count (|S| + 1) / 2 or more. In each round the shortest odd cycle through each
+   demand gives candidates, and the 1,500 most violated ones are added. It ends early when a round adds less than 0.005.
+5. `forced`, once: for each protected tail, 300 tails near it are free and it is left out. 30 s and four threads for each. The answer is
+   how many tails the shortest repair has more than LIST, or a bound.
+6. `walk`, four runs of 20 minutes with the seeds 1 to 4, one thread each. Each step frees 80 tails that are near each other, and
+   searches for the shortest completion, 20 s at most. If it has as many tails, random prices choose a different one, 3 s at most.
+7. `whole`, once, 30 minutes with four threads.
+
+Success is a completion with 1,058 tails, which is checked against all demands, or a bound of 1,055 or more. A search that ends by its
+time says so and proves nothing.
+"""
+import random
+import re
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts/rep163"))
+from region import ASKS, DEMANDS, EMPTY, INDEX, SERVERS, TAILS, apart, read  # noqa: E402
+
+CAP = 1 << 30
+OUT = 14
+
+
+def protected():
+    """The 56 tails of `Cleap/Tests/REP163StayTails.lean`."""
+    text = (ROOT / "Cleap/Tests/REP163StayTails.lean").read_text()
+    found = re.search(r"def stay : List \(List \(Fin 7\)\) := \[(.*?)\]\.flatMap", text, re.S)[1]
+    tails = [INDEX[w] for line in found.split(",") for w in line.strip().split("0")]
+    assert len(set(tails)) == len(tails) == 56
+    return tails
+
+
+class Region:
+    def __init__(self, file, other):
+        self.tails = read(file)
+        self.free = apart(file, other)
+        self.kept = {d for w in self.tails if w not in self.free for d in ASKS[w]}
+        self.open = [d for d in range(len(DEMANDS)) if d not in self.kept]
+        self.guard = [w for w in protected() if w in self.free]
+        assert all(w in set(self.tails) for w in protected())
+
+    def bound(self, omit=(), stay=(), out=False, guard=False, cuts=(), seconds=600.0, start=None):
+        """The least number of tails, by a linear program. The answer: the checked bound, the solution and the weights."""
+        stay = set(stay)
+        assert stay <= self.free and not stay & set(omit)
+        done = {d for w in stay for d in ASKS[w]}
+        demands = [d for d in self.open if d not in done]
+        place = {d: i for i, d in enumerate(demands)}
+        use = [w for w in sorted({w for d in demands for w in SERVERS[d]} | (self.free & {EMPTY})) if w not in set(omit)]
+        col = {w: j for j, w in enumerate(use)}
+        rows = [[(col[w], 1) for w in SERVERS[d] if w in col] for d in demands]
+        lower = [1] * len(demands)
+        signs = [1] * len(demands)
+        if EMPTY in self.free and EMPTY not in stay:
+            rows.append([(col[EMPTY], 1)]), lower.append(1), signs.append(1)
+        for s in cuts:
+            s = frozenset(s) - done
+            assert len(s) % 2 == 1
+            touch = {w for d in s for w in SERVERS[d] if w in col}
+            rows.append([(col[w], (len(s & set(ASKS[w])) + 1) // 2) for w in sorted(touch)])
+            lower.append((len(s) + 1) // 2), signs.append(1)
+        if out:
+            rest = [w for w in self.free if w not in stay and w not in set(omit)]
+            rows.append([(col[w], -1) for w in rest if w in col])
+            lower.append(OUT - len(set(omit) & self.free) - len(rest)), signs.append(-1)
+        if guard:
+            rest = [w for w in self.guard if w not in stay and w not in set(omit)]
+            rows.append([(col[w], -1) for w in rest if w in col])
+            lower.append(1 - len(set(omit) & set(self.guard)) - len(rest)), signs.append(-1)
+        x, y = program(rows, lower, len(use), seconds)
+        # The rest is in whole numbers. Weights of rows that count against the bound are rounded up.
+        weight = [max(0, int(CAP * 0.9999999 * v)) if s > 0 else max(0, int(CAP * v) + 1) for v, s in zip(y, signs)]
+        load = [0] * len(use)
+        for r, v in zip(rows, weight):
+            for j, a in r:
+                load[j] += a * v
+        top = max(load)
+        if top > CAP:
+            weight = [v * CAP // top if s > 0 else -(-v * CAP // top) for v, s in zip(weight, signs)]
+            load = [0] * len(use)
+            for r, v in zip(rows, weight):
+                for j, a in r:
+                    load[j] += a * v
+        assert max(load) <= CAP and min(weight) >= 0
+        total = sum(v * b for v, b in zip(weight, lower)) + len(stay) * CAP
+        return total / CAP, -(-total // CAP), dict(zip(use, x)), dict(zip(demands, weight)), weight[len(demands):]
+
+
+def program(rows, lower, columns, seconds):
+    import highspy
+    import numpy as np
+    h = highspy.Highs()
+    for option, value in {"output_flag": False, "time_limit": float(seconds), "solver": "ipm", "run_crossover": "off"}.items():
+        h.setOptionValue(option, value)
+    p = highspy.HighsLp()
+    p.num_col_, p.num_row_ = columns, len(rows)
+    p.col_cost_, p.col_lower_, p.col_upper_ = np.ones(columns), np.zeros(columns), np.full(columns, np.inf)
+    p.row_lower_, p.row_upper_ = np.array(lower, float), np.full(len(rows), np.inf)
+    p.a_matrix_.format_ = highspy.MatrixFormat.kRowwise
+    p.a_matrix_.start_ = np.cumsum([0] + [len(r) for r in rows])
+    p.a_matrix_.index_ = np.array([j for r in rows for j, _ in r])
+    p.a_matrix_.value_ = np.array([a for r in rows for _, a in r], float)
+    h.passModel(p)
+    h.run()
+    assert h.getModelStatus() == highspy.HighsModelStatus.kOptimal, h.getModelStatus()
+    s = h.getSolution()
+    return list(s.col_value), list(s.row_dual)
+
+
+def region(r):
+    left = {w for w in r.tails if w not in r.free}
+    print(f"list {len(r.tails)}, region {len(r.free)}, {len(left)} stay, {len(r.open)} open demands, "
+          f"{len({w for d in r.open for w in SERVERS[d]})} tails for them; {len(r.guard)} of the 56 protected tails are in the region")
+    print("  protected:", " ".join(TAILS[w] or "0" for w in r.guard))
+
+
+def plain(r):
+    for name, rows in {"as before": {}, "14 left out": {"out": True}, "a protected one left out": {"guard": True},
+                       "both": {"out": True, "guard": True}}.items():
+        begin = time.time()
+        value, least, x, _, _ = r.bound(**rows)
+        gone = sum(1 - x.get(w, 0.0) for w in r.free)
+        print(f"{name}: {value:.3f}, so {least}; the solution leaves out {gone:.1f}, of the protected ones "
+              f"{sum(1 - x.get(w, 0.0) for w in r.guard):.2f}; {time.time() - begin:.0f} s", flush=True)
+
+
+def branch(r):
+    begin, alone = time.time(), {}
+    for w in r.guard:
+        alone[w] = r.bound(omit=[w], out=True)[0]
+        print(f"without {TAILS[w] or '0'}: {alone[w]:.3f}, {time.time() - begin:.0f} s", flush=True)
+    order, least = sorted(r.guard, key=lambda w: (-alone[w], w)), []
+    for i, w in enumerate(order):
+        if time.time() - begin > 7200:
+            print(f"out of time: {len(order) - i} cases have no bound of their own")
+            least += [alone[v] for v in order[i:]]
+            break
+        value = r.bound(omit=[w], stay=order[:i], out=True)[0]
+        least.append(value)
+        print(f"case {i + 1}, without {TAILS[w] or '0'}: {value:.3f}, {time.time() - begin:.0f} s", flush=True)
+    print(f"all cases: {min(least):.3f} or more")
+
+
+def cycles(r, x):
+    """Odd sets of demands that the solution violates, the most violated first."""
+    import numpy as np
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    place = {d: i for i, d in enumerate(r.open)}
+    n, link = len(r.open), {}
+    for w, v in x.items():
+        if v > 1e-6:
+            a = [place[d] for d in ASKS[w] if d in place]
+            for i in a:
+                for j in a:
+                    if i < j:
+                        link[i, j] = link.get((i, j), 0.0) + v
+    # Two copies of each demand. A way from one copy to the other is an odd cycle.
+    i, j = np.array([k[0] for k in link]), np.array([k[1] for k in link])
+    c = np.maximum(1e-9, 1 - 2 * np.array(list(link.values())))
+    keep = c < 1
+    i, j, c = i[keep], j[keep], c[keep]
+    g = coo_matrix((np.tile(c, 4), (np.concatenate([i, j, i + n, j + n]), np.concatenate([j + n, i + n, j, i]))), (2 * n, 2 * n)).tocsr()
+    found = {}
+    for lot in range(0, n, 256):
+        starts = np.arange(lot, min(n, lot + 256))
+        far, before = dijkstra(g, indices=starts, return_predecessors=True, limit=1.0)
+        for k, s in enumerate(starts):
+            if far[k, s + n] < 1:
+                at, way = s + n, []
+                while at != s:
+                    way.append(at % n)
+                    at = before[k, at]
+                odd = {d for d in way if way.count(d) % 2}
+                if len(odd) % 2 and len(odd) >= 3:
+                    found[frozenset(r.open[d] for d in odd)] = 0.0
+    for s in found:
+        touch = {w for d in s for w in SERVERS[d] if x.get(w, 0.0) > 0}
+        found[s] = (len(s) + 1) / 2 - sum(x[w] * ((len(s & set(ASKS[w])) + 1) // 2) for w in touch)
+    return sorted((s for s in found if found[s] > 1e-3), key=lambda s: (-found[s], sorted(s))), found
+
+
+def cuts(r, seconds, out):
+    begin, sets, before = time.time(), [], 0.0
+    while time.time() - begin < seconds:
+        value, least, x, y, z = r.bound(out=True, guard=True, cuts=sets)
+        sizes = sorted(len(s) for s, v in zip(sets, z[1:] if EMPTY in r.free else z) if v)
+        print(f"{len(sets)} sets: {value:.3f}, so {least}; {len(sizes)} sets have weight, the largest has {max(sizes, default=0)} demands; "
+              f"{time.time() - begin:.0f} s", flush=True)
+        Path(out).write_text("\n".join(" ".join(map(str, sorted(s))) for s in sets) + "\n")
+        if value - before < 0.005 and sets:
+            break
+        before = value
+        new, how = cycles(r, x)
+        print(f"  {len(new)} violated, by {how[new[0]] if new else 0:.3f} at most", flush=True)
+        if not new:
+            break
+        known = set(sets)
+        sets += [s for s in new if s not in known][:1500]
+
+
+def near(r, now, count, dice, start=None):
+    """Tails of the completion that are near each other: they grow from one, by the tails that serve demands of two."""
+    now = set(now)
+    chosen, edge = set(), [dice.choice(sorted(now)) if start is None else start]
+    while len(chosen) < min(count, len(now)):
+        if not edge:
+            edge.append(dice.choice(sorted(now - chosen)))
+        w = edge.pop(dice.randrange(len(edge)))
+        if w in chosen:
+            continue
+        chosen.add(w)
+        for d in ASKS[w]:
+            for v in SERVERS[d]:
+                edge += [u for e in ASKS[v] for u in SERVERS[e] if u in now and u not in chosen][:3]
+        edge = list(dict.fromkeys(edge))
+    return chosen
+
+
+def full(r, now):
+    result = [w for w in r.tails if w not in r.free] + sorted(now)
+    return EMPTY in result and len(set(result)) == len(result) and {d for w in result for d in ASKS[w]} == set(range(len(DEMANDS)))
+
+
+def walk(r, seconds, seed):
+    from ortools.sat.python import cp_model
+    dice, begin, now, steps, moved, unfinished = random.Random(seed), time.time(), set(r.free), 0, 0, 0
+    while time.time() - begin < seconds:
+        part = near(r, now, 80, dice)
+        done = {d for w in now - part for d in ASKS[w]} | r.kept
+        demands = [d for d in r.open if d not in done]
+        m = cp_model.CpModel()
+        x = {w: m.new_bool_var("") for w in sorted({w for d in demands for w in SERVERS[d]} | (part & {EMPTY})) if w not in now - part}
+        for d in demands:
+            m.add_bool_or([x[w] for w in SERVERS[d] if w in x])
+        if EMPTY in part:
+            m.add(x[EMPTY] == 1)
+        m.minimize(sum(x.values()))
+        for w in x:
+            m.add_hint(x[w], w in part)
+        s = cp_model.CpSolver()
+        s.parameters.num_workers, s.parameters.max_time_in_seconds, s.parameters.random_seed = 1, 20.0, seed
+        status = s.solve(m)
+        steps += 1
+        unfinished += status != cp_model.OPTIMAL
+        if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE) or s.objective_value > len(part):
+            continue
+        new = {w for w in x if s.value(x[w])}
+        if len(new) == len(part):
+            # As many tails, but others: random prices, and those that are there now cost more.
+            m.add(sum(x.values()) <= len(part))
+            m.clear_hints()
+            for w in x:
+                m.add_hint(x[w], w in part)
+            m.minimize(sum((dice.randrange(10) + (10 if w in now else 0)) * x[w] for w in x))
+            s.parameters.max_time_in_seconds = 3.0
+            if s.solve(m) in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+                new = {w for w in x if s.value(x[w])}
+        new |= now - part
+        moved += new != now
+        if len(new) < len(now):
+            assert full(r, new)
+            print(f"SHORTER: {len(new)}:", " ".join(TAILS[w] or "0" for w in sorted(new)), flush=True)
+        now = new
+        if steps % 20 == 0:
+            print(f"seed {seed}, {steps} steps, {unfinished} unfinished, {moved} moved, {len(now)} tails, {len(r.free - now)} left out, "
+                  f"{sum(w not in now for w in r.guard)} protected, {time.time() - begin:.0f} s", flush=True)
+    assert full(r, now)
+    print(f"seed {seed}, end: {steps} steps, {unfinished} unfinished, {moved} moved, {len(now)} tails, {len(r.free - now)} left out, "
+          f"{sum(w not in now for w in r.guard)} protected", flush=True)
+
+
+def forced(r, seconds, size):
+    from ortools.sat.python import cp_model
+    more = []
+    for p in r.guard:
+        part = near(r, r.free, size, random.Random(p), p)
+        done = {d for w in r.free - part for d in ASKS[w]} | r.kept
+        demands = [d for d in r.open if d not in done]
+        m = cp_model.CpModel()
+        x = {w: m.new_bool_var("") for w in sorted({w for d in demands for w in SERVERS[d]} | (part & {EMPTY})) if w not in r.free - part}
+        for d in demands:
+            m.add_bool_or([x[w] for w in SERVERS[d] if w in x])
+        if EMPTY in part:
+            m.add(x[EMPTY] == 1)
+        m.add(x[p] == 0)
+        for w in x:
+            m.add_hint(x[w], w in part)
+        m.minimize(sum(x.values()))
+        s = cp_model.CpSolver()
+        s.parameters.num_workers, s.parameters.max_time_in_seconds, s.parameters.random_seed = 4, seconds, 1
+        status = s.solve(m)
+        if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            print(f"without {TAILS[p] or '0'}: {s.status_name(status)}, no repair found", flush=True)
+            continue
+        new = {w for w in x if s.value(x[w])} | (r.free - part)
+        assert full(r, new)
+        more.append(len(new) - len(r.free))
+        print(f"without {TAILS[p] or '0'}: {len(new) - len(r.free):+d}, bound {s.best_objective_bound - len(part):+.0f}, "
+              f"{len(r.free - new)} left out, {s.status_name(status)}, {s.wall_time:.0f} s", flush=True)
+        if len(new) < len(r.free):
+            print(f"SHORTER: {len(new)}:", " ".join(TAILS[w] or "0" for w in sorted(new)), flush=True)
+    print("tails more, and how often:", {k: more.count(k) for k in sorted(set(more))})
+
+
+def whole(r, seconds):
+    from ortools.sat.python import cp_model
+    m = cp_model.CpModel()
+    x = {w: m.new_bool_var("") for w in sorted({w for d in r.open for w in SERVERS[d]} | (r.free & {EMPTY}))}
+    for d in r.open:
+        m.add_bool_or([x[w] for w in SERVERS[d]])
+    if EMPTY in r.free:
+        m.add(x[EMPTY] == 1)
+    m.add(sum(x[w] for w in r.free if w in x) <= len(r.free) - OUT)
+    m.add_bool_or([x[w].negated() for w in r.guard if w in x])
+    m.add(sum(x.values()) <= len(r.free) - 1)
+    m.minimize(sum(x.values()))
+    s = cp_model.CpSolver()
+    s.parameters.num_workers, s.parameters.max_time_in_seconds, s.parameters.random_seed = 4, seconds, 1
+    status = s.solve(m)
+    print(f"{s.status_name(status)}, bound {s.best_objective_bound:.0f}, {s.wall_time:.0f} s")
+    if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        now = {w for w in x if s.value(x[w])}
+        assert full(r, now)
+        print(f"SHORTER: {len(now)}:", " ".join(TAILS[w] or "0" for w in sorted(now)))
+    elif status == cp_model.UNKNOWN:
+        print("The time ended. This proves nothing beyond the bound.")
+
+
+if __name__ == "__main__":
+    assert __debug__, "assertions are needed"
+    command, first, second, *more = sys.argv[1:]
+    here = Region(first, second)
+    if command == "region":
+        region(here)
+    elif command == "plain":
+        plain(here)
+    elif command == "branch":
+        branch(here)
+    elif command == "cuts":
+        cuts(here, float(more[0]), more[1])
+    elif command == "walk":
+        walk(here, float(more[0]), int(more[1]))
+    elif command == "forced":
+        forced(here, float(more[0]), int(more[1]))
+    elif command == "whole":
+        whole(here, float(more[0]))
