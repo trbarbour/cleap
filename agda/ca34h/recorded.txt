@@ -1,0 +1,103 @@
+compared: without a solve, with the answers that are lacking, and after some solves of CA32R's client. Classes that fit are looked for among all choices
+CA33D's families: families: 8197
+CA33D's families: three classes fit, and both tests have the number: 5650
+CA33D's families: no three classes fit, and this test has the number: 0
+CA33D's families: four neighbours, no number: 2547
+CA33D's families: of these, no tuple is in four blocks: 1133
+CA33D's families: after CA32R's client with 1/1 of all solves: a number, CA33D's test: 4026
+CA33D's families: after CA32R's client with 1/1 of all solves: a number, this test: 4758
+CA33D's families: after CA32R's client with 1/1 of all solves: a number, and its own limits don't meet: 65
+CA33D's families: after CA32R's client with 1/2 of all solves: a number, CA33D's test: 3686
+CA33D's families: after CA32R's client with 1/2 of all solves: a number, this test: 4148
+CA33D's families: after CA32R's client with 1/2 of all solves: a number, and its own limits don't meet: 26
+CA33D's families: after CA32R's client with 1/4 of all solves: a number, CA33D's test: 3106
+CA33D's families: after CA32R's client with 1/4 of all solves: a number, this test: 3154
+CA33D's families: after CA32R's client with 1/4 of all solves: a number, and its own limits don't meet: 1
+from graphs: families: 2001
+from graphs: three classes fit, and both tests have the number: 993
+from graphs: no three classes fit, and this test has the number: 7
+from graphs: four neighbours, no number: 1001
+from graphs: of these, no tuple is in four blocks: 0
+from graphs: after CA32R's client with 1/1 of all solves: a number, CA33D's test: 765
+from graphs: after CA32R's client with 1/1 of all solves: a number, this test: 771
+from graphs: after CA32R's client with 1/1 of all solves: a number, and its own limits don't meet: 79
+from graphs: after CA32R's client with 1/2 of all solves: a number, CA33D's test: 758
+from graphs: after CA32R's client with 1/2 of all solves: a number, this test: 764
+from graphs: after CA32R's client with 1/2 of all solves: a number, and its own limits don't meet: 79
+from graphs: after CA32R's client with 1/4 of all solves: a number, CA33D's test: 413
+from graphs: after CA32R's client with 1/4 of all solves: a number, this test: 413
+from graphs: after CA32R's client with 1/4 of all solves: a number, and its own limits don't meet: 0
+refused: 7 malformed requests
+what one request does. All pairs are tested by position first; for the client one solve for each pair is allowed, or all if there are few blocks
+cells: looked up in the ledger; fours: C(n, 4), for a test of any four blocks
+request | the number | fours | way | limits | verdict | paid | cells
+a wheel of 39 blocks and a hub | 16777872 | 91390 | with classes, nothing solved | - | 19 pairs in one class | 0 | 361
+a wheel of 39 blocks and a hub | 16777872 | 91390 | without, nothing solved | - | lacks 78 pairs and 39 triples | 0 | 2303
+a wheel of 39 blocks and a hub | 16777872 | 91390 | with classes | - | 19 pairs in one class | 0 | 722
+a wheel of 39 blocks and a hub | 16777872 | 91390 | without | - | 16777872 | 117 | 4996
+a wheel of 39 blocks and a hub | 16777872 | 91390 | CA32R | 16777872-16777872 | - | 115 | 45113
+a wheel of 39 blocks and a hub | 16777872 | 91390 | CA32R, then with classes | 16777872-16777872 | 19 pairs in one class | 115 | 45474
+a wheel of 39 blocks and a hub | 16777872 | 91390 | CA32R, then without | 16777872-16777872 | lacks 0 pairs and 2 triples | 115 | 47416
+a wheel of 5 blocks and a hub | 240 | 15 | with classes, nothing solved | - | 2 pairs in one class | 0 | 4
+a wheel of 5 blocks and a hub | 240 | 15 | without, nothing solved | - | lacks 10 pairs and 5 triples | 0 | 127
+a wheel of 5 blocks and a hub | 240 | 15 | with classes | - | 2 pairs in one class | 0 | 8
+a wheel of 5 blocks and a hub | 240 | 15 | without | - | 240 | 15 | 304
+a wheel of 5 blocks and a hub | 240 | 15 | CA32R | 240-240 | - | 13 | 811
+a wheel of 5 blocks and a hub | 240 | 15 | CA32R, then with classes | 240-240 | 2 pairs in one class | 13 | 815
+a wheel of 5 blocks and a hub | 240 | 15 | CA32R, then without | 240-240 | lacks 0 pairs and 2 triples | 13 | 938
+14 + 13 + 13 planes | 4078 | 91390 | with classes, nothing solved | - | lacks 533 pairs and 2366 triples | 0 | 39169
+14 + 13 + 13 planes | 4078 | 91390 | without, nothing solved | - | lacks 533 pairs and 2366 triples | 0 | 60827
+14 + 13 + 13 planes | 4078 | 91390 | with classes | - | 4078 | 2899 | 97799
+14 + 13 + 13 planes | 4078 | 91390 | without | - | 4078 | 2899 | 141115
+14 + 13 + 13 planes | 4078 | 91390 | CA32R | 4006-4390 | - | 780 | 296998
+14 + 13 + 13 planes | 4078 | 91390 | CA32R, then with classes | 4006-4390 | lacks 0 pairs and 2119 triples | 780 | 335972
+14 + 13 + 13 planes | 4078 | 91390 | CA32R, then without | 4006-4390 | lacks 0 pairs and 2119 triples | 780 | 357630
+the same, one plane in a wrong class | 4078 | 91390 | with classes, nothing solved | - | 13 pairs in one class | 0 | 248
+the same, one plane in a wrong class | 4078 | 91390 | without, nothing solved | - | lacks 533 pairs and 2366 triples | 0 | 60827
+the same, one plane in a wrong class | 4078 | 91390 | with classes | - | 13 pairs in one class | 0 | 496
+the same, one plane in a wrong class | 4078 | 91390 | without | - | 4078 | 2899 | 141115
+the same, one plane in a wrong class | 4078 | 91390 | CA32R | 4006-4390 | - | 780 | 296998
+the same, one plane in a wrong class | 4078 | 91390 | CA32R, then with classes | 4006-4390 | 13 pairs in one class | 780 | 297246
+the same, one plane in a wrong class | 4078 | 91390 | CA32R, then without | 4006-4390 | lacks 0 pairs and 2119 triples | 780 | 357630
+20 rows and 20 columns | 2160 | 91390 | with classes, nothing solved | - | lacks 400 pairs and 0 triples | 0 | 1180
+20 rows and 20 columns | 2160 | 91390 | without, nothing solved | - | lacks 400 pairs and 0 triples | 0 | 5380
+20 rows and 20 columns | 2160 | 91390 | with classes | - | 2160 | 400 | 2760
+20 rows and 20 columns | 2160 | 91390 | without | - | 2160 | 400 | 11160
+20 rows and 20 columns | 2160 | 91390 | CA32R | 2160-2160 | - | 400 | 123309
+20 rows and 20 columns | 2160 | 91390 | CA32R, then with classes | 2160-2160 | 2160 | 400 | 124889
+20 rows and 20 columns | 2160 | 91390 | CA32R, then without | 2160-2160 | 2160 | 400 | 129089
+40 blocks in a path | 656 | 91390 | with classes, nothing solved | - | lacks 39 pairs and 0 triples | 0 | 1180
+40 blocks in a path | 656 | 91390 | without, nothing solved | - | lacks 39 pairs and 0 triples | 0 | 858
+40 blocks in a path | 656 | 91390 | with classes | - | 656 | 39 | 2760
+40 blocks in a path | 656 | 91390 | without | - | 656 | 39 | 1755
+40 blocks in a path | 656 | 91390 | CA32R | 656-656 | - | 39 | 14891
+40 blocks in a path | 656 | 91390 | CA32R, then with classes | 656-656 | 656 | 39 | 16471
+40 blocks in a path | 656 | 91390 | CA32R, then without | 656-656 | 656 | 39 | 15788
+40 blocks with two images | 512 | 91390 | with classes, nothing solved | - | 380 pairs in one class | 0 | 380
+40 blocks with two images | 512 | 91390 | without, nothing solved | - | 9690 groups of four neighbours | 0 | 12750
+40 blocks with two images | 512 | 91390 | with classes | - | 380 pairs in one class | 0 | 760
+40 blocks with two images | 512 | 91390 | without | - | 9690 groups of four neighbours | 0 | 25500
+40 blocks with two images | 512 | 91390 | CA32R | 512-512 | - | 58 | 16945
+40 blocks with two images | 512 | 91390 | CA32R, then with classes | 512-512 | 380 pairs in one class | 58 | 17325
+40 blocks with two images | 512 | 91390 | CA32R, then without | 512-512 | 9690 groups of four neighbours | 58 | 29695
+10 blocks with one bit each | 1023 | 210 | with classes, nothing solved | - | 12 pairs in one class | 0 | 12
+10 blocks with one bit each | 1023 | 210 | without, nothing solved | - | 210 groups of four neighbours | 0 | 375
+10 blocks with one bit each | 1023 | 210 | with classes | - | 12 pairs in one class | 0 | 24
+10 blocks with one bit each | 1023 | 210 | without | - | 210 groups of four neighbours | 0 | 750
+10 blocks with one bit each | 1023 | 210 | CA32R | 896-1792 | - | 165 | 55254
+10 blocks with one bit each | 1023 | 210 | CA32R, then with classes | 896-1792 | 12 pairs in one class | 165 | 55266
+10 blocks with one bit each | 1023 | 210 | CA32R, then without | 896-1792 | 210 groups of four neighbours | 165 | 55629
+even sums | 7 | 1 | with classes, nothing solved | - | 1 pair in one class | 0 | 1
+even sums | 7 | 1 | without, nothing solved | - | 1 group of four neighbours | 0 | 11
+even sums | 7 | 1 | with classes | - | 1 pair in one class | 0 | 2
+even sums | 7 | 1 | without | - | 1 group of four neighbours | 0 | 22
+even sums | 7 | 1 | CA32R | 7-8 | - | 10 | 549
+even sums | 7 | 1 | CA32R, then with classes | 7-8 | 1 pair in one class | 10 | 550
+even sums | 7 | 1 | CA32R, then without | 7-8 | 1 group of four neighbours | 10 | 560
+odd sums | 8 | 1 | with classes, nothing solved | - | 1 pair in one class | 0 | 1
+odd sums | 8 | 1 | without, nothing solved | - | 1 group of four neighbours | 0 | 11
+odd sums | 8 | 1 | with classes | - | 1 pair in one class | 0 | 2
+odd sums | 8 | 1 | without | - | 1 group of four neighbours | 0 | 22
+odd sums | 8 | 1 | CA32R | 7-8 | - | 10 | 549
+odd sums | 8 | 1 | CA32R, then with classes | 7-8 | 1 pair in one class | 10 | 550
+odd sums | 8 | 1 | CA32R, then without | 7-8 | 1 group of four neighbours | 10 | 560

@@ -1,0 +1,16 @@
+runs	number	files	share 1, median	most	share 2, median	most	longer one, median	nine tenths	a share decided the run's end
+5 study jobs	80	1,705 to 2,191	746	1,130	806	1,402	863	1,084	9
+6 study jobs	66	2,177 to 2,503	874	1,328	908	1,485	1,021	1,237	17
+7 study jobs	69	2,496 to 2,752	994	1,322	936	1,365	1,084	1,298	16
+8 study jobs	14	2,682 to 2,812	1,066	1,311	942	1,269	1,129	1,308	7
+9, first half	18	2,804 to 2,851	1,098	1,408	948	1,230	1,109	1,368	9
+9, second half	18	2,851 to 2,963	1,085	1,475	1,027	1,388	1,245	1,411	10
+
+A line through the 265 runs: +0.28 s for each file, 1,075 s at 2,963 files; the slowest job is 1.79 times the line
+files	longer share, half of the runs	nine tenths	runs with a share at the limit
+2,963	1,176	1,419	0.4%
+3,123	1,224	1,478	0.8%
+3,250	1,263	1,524	1.1%
+3,400	1,308	1,579	1.1%
+3,600	1,369	1,652	1.1%
+3,800	1,430	1,726	4.1%

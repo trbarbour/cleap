@@ -1,0 +1,40 @@
+blocks of CA33E: families: 8000
+blocks of CA33E: asked for all four: the interval alone: 66
+blocks of CA33E: asked for all four: with both studies' tests: 66
+blocks of CA33E: the right number is ruled out: 0
+blocks of CA33E: some number is taken out: 11
+blocks of CA33E: 0 is ruled out, and the interval had it: 0
+blocks of CA33E: 0 is ruled out, and the interval had not: 508
+blocks of CA33E: interval of several numbers: from 0 to the least triple: 66
+blocks of CA33E: interval of several numbers: nothing in all four: 10
+blocks of CA33E: interval of several numbers: the least triple in all four: 16
+all closed sets of three bits: families: 316251
+all closed sets of three bits: asked for all four: the interval alone: 112
+all closed sets of three bits: asked for all four: with both studies' tests: 112
+all closed sets of three bits: the right number is ruled out: 0
+all closed sets of three bits: some number is taken out: 0
+all closed sets of three bits: 0 is ruled out, and the interval had it: 0
+all closed sets of three bits: 0 is ruled out, and the interval had not: 13154
+all closed sets of three bits: interval of several numbers: from 0 to the least triple: 112
+all closed sets of three bits: interval of several numbers: nothing in all four: 56
+all closed sets of three bits: interval of several numbers: the least triple in all four: 56
+closed sets of four to six bits: families: 60000
+closed sets of four to six bits: asked for all four: the interval alone: 8453
+closed sets of four to six bits: asked for all four: with both studies' tests: 8453
+closed sets of four to six bits: the right number is ruled out: 0
+closed sets of four to six bits: some number is taken out: 2318
+closed sets of four to six bits: 0 is ruled out, and the interval had it: 0
+closed sets of four to six bits: 0 is ruled out, and the interval had not: 25984
+closed sets of four to six bits: interval of several numbers: from 0 to the least triple: 8453
+closed sets of four to six bits: interval of several numbers: nothing in all four: 726
+closed sets of four to six bits: interval of several numbers: the least triple in all four: 2277
+any sets: families: 32768
+any sets: asked for all four: the interval alone: 383
+any sets: asked for all four: with both studies' tests: 8660
+any sets: the right number is ruled out: 8624
+any sets: some number is taken out: 8845
+any sets: 0 is ruled out, and the interval had it: 1181
+any sets: 0 is ruled out, and the interval had not: 13923
+any sets: interval of several numbers: from 0 to the least triple: 305
+any sets: interval of several numbers: nothing in all four: 64
+any sets: interval of several numbers: the least triple in all four: 255
