@@ -24,9 +24,13 @@ git archive "$rev" agda | tar -x -C "$work" &&
 
 This takes just the Agda tree from [the tutorial revision](https://github.com/trbarbour/cleap/tree/587cc97b596b432b5c3097c3bceb6f81308cb4c6/agda). It leaves your working tree and branch alone. With a shallow clone missing the revision, fetch the history first or use a full checkout. In a restricted development VM, prepare the pinned shell on the builder first. The example still needs permission to compile its own Agda and Haskell files locally.
 
-If the shell did not open, stop here and resolve the fetch or Nix error before editing anything.
+Without a Nix channel, as on many NixOS machines, Nix first prints an error that the file `nixpkgs` was not found, and then `uses bash from your environment`. That is harmless. The shell is open when the prompt begins with `[nix-shell`. If it did not open, stop here and resolve the fetch or Nix error before editing anything.
+
+Only this block needs a network. Everything after it works offline.
 
 **Inside that shell**, stay in the copied `agda` directory for the rest of the tutorial. The build command follows [the existing driver](../agda/ca11h/run.py). Relative paths to the neighbouring `clients` and `src` directories matter.
+
+You can stop at any point. To go on, change to the `agda` directory inside the printed one and run `nix-shell --pure toolchain.nix` again. Your files are still there, unless the machine has cleared its temporary directory. You can also repeat any block that you aren't sure about.
 
 ```bash
 agda --version
@@ -134,9 +138,7 @@ AGDA
 (cd clients && agda MyPayment.agda)
 ```
 
-A successful check exits without a type error. `refl` asks Agda to reduce the computation and compare the two sides. Change the fuel in this file from 6 to 5 and check again. Expect rejection even though all the pairs are right. The error says `cut != exhausted`. Restore 6 before continuing.
-
-The pinned shell has no editor. Edit the file from another terminal, in the directory that `pwd` prints here, or use `sed`.
+A successful check exits without a type error. `refl` asks Agda to reduce the computation and compare the two sides. Now change the fuel from 6 to 5 and check again. Expect rejection even though all the pairs are right. The error says `cut != exhausted`. Then restore 6. The pinned shell has no editor, so the commands use `sed`. You can also edit the file from another terminal, in the directory that `pwd` prints here.
 
 ```bash
 sed -i 's/tied 4 4 2 6/tied 4 4 2 5/' clients/MyPayment.agda
@@ -159,7 +161,7 @@ Replace twos by threes. Predict the result for four before running it. These com
 
 ```bash
 pwd
-cp clients/CA11H/Workload.agda Workload.original &&
+[ -e Workload.original ] || cp clients/CA11H/Workload.agda Workload.original
 sed '/^change t b c =/s/(y + y)/(y + (y + y))/' Workload.original > clients/CA11H/Workload.agda
 grep '^change t b c =' clients/CA11H/Workload.agda
 (cd ca11h && agda --compile --compile-dir=../threes --ghc-flag=-rtsopts Main.agda)
@@ -168,12 +170,22 @@ printf '%s\n' 'lstr 4 4 2 6' | ./threes/Main
 
 The expected line is `exhausted (4,0) (1,1)`. You have changed the test to x+3y=4. The third number in this invocation now bounds threes. The old `redrawn` example, direct loops and general theorems still describe twos. Keep using `lstr` here.
 
-Run `(cd clients && agda MyPayment.agda)` again. The old prediction should fail. Replace the list in the file with `(4 , 0) ∷ (1 , 1) ∷ []` and check it again. This is a new example check. A general proof for threes would need a revised mathematical specification and a connection to the new program.
+Your prediction from step 4 is now wrong. Check it, correct the list and check it again:
 
-Restore the original module before going on, since the later steps use it. If you changed the prediction, restore that too.
+```bash
+(cd clients && agda MyPayment.agda)
+sed -i 's/(2 , 1) ∷ (0 , 2)/(1 , 1)/' clients/MyPayment.agda
+(cd clients && agda MyPayment.agda)
+```
+
+Agda refuses the old list with `1 != 2 of type Nat` and accepts the new one. This is a new example check. A general proof for threes would need a revised mathematical specification and a connection to the new program.
+
+Restore both files before going on, since the later steps use the original module:
 
 ```bash
 cp Workload.original clients/CA11H/Workload.agda
+sed -i 's/(1 , 1)/(2 , 1) ∷ (0 , 2)/' clients/MyPayment.agda
+(cd clients && agda MyPayment.agda)
 ```
 
 ## 6. Write a problem of your own
@@ -228,7 +240,7 @@ AGDA
 - **`ask`** runs a generated program with three numbers. It is the same for every problem of this shape.
 - **The equations** are your predictions. The last two show an impossible run, with enough fuel and with too little.
 
-Change the answer `(0 , 1)` in `costed` to `(1 , 1)` and check again. Agda refuses it, since the piece of three with its connector already fills the run. Restore `(0 , 1)` before going on, because the program below imports this file.
+Change the answer `(0 , 1)` in `costed` to `(1 , 1)` and check again. Agda refuses it, since the piece of three with its connector already fills the run. Then restore `(0 , 1)`, because the program below imports this file.
 
 ```bash
 sed -i '/^costed :/s/(0 , 1)/(1 , 1)/' clients/Stock.agda
@@ -244,7 +256,7 @@ As in step 4, these are single checks. They don't show that the search is right 
 To use the problem as a program, give it a small driver of its own. This one reads four numbers: the run, the two bounds and the fuel. It borrows the reading and printing from the coin example.
 
 ```bash
-mkdir stock
+mkdir -p stock
 cat > stock/stock.agda-lib <<'LIB'
 name: stock
 include: ../src ../clients .
@@ -422,7 +434,7 @@ fill-client = record { queries = fills ; width = 3 ; fits = λ { (fill _ _ _) �
 reply : String → String
 reply = one-line (short-form 90) fill-client
 AGDA
-mkdir stock-saved
+mkdir -p stock-saved
 sed 's/^name: stock/name: stock-saved/' stock/stock.agda-lib > stock-saved/stock-saved.agda-lib
 cat > stock-saved/Main.agda <<'AGDA'
 {-# OPTIONS --cubical-compatible #-}
@@ -497,7 +509,7 @@ other program
 Without this check the old text would go on in a search with other answers. Restore the program, and the text is good again:
 
 ```bash
-sed -i '/^joined t/s/+ (y + y)))) (pair/+ y))) (pair/; /^costed :/s/(4 , 0) ∷/(4 , 0) ∷ (0 , 1) ∷/' clients/Stock.agda
+sed -i '/^joined t/s/+ (y + y)))) (pair/+ y))) (pair/; /^costed :/s/(4 , 0) ∷ \[\]/(4 , 0) ∷ (0 , 1) ∷ []/' clients/Stock.agda
 (cd stock-saved && agda --compile --compile-dir=../stock-saved-out Main.agda)
 printf '%s\n' "o 4 4 2 $text a30 p1,99" | ./stock-saved-out/Main | head -n 2
 ```
@@ -635,4 +647,10 @@ Exit the shell with `exit`. The directory printed in step 1 is disposable.
 - **Pruning.** Read [bundle](../agda/clients/CA19F/Queries.agda) and [pays-seven](../agda/clients/CA19F/Controls.agda). Here y is bounded by x. The test is x+2y+1+3z=7 and the result is (x+y,z). With bounds 2 and 2 the same three pairs appear as in step 1, for a different reason. [CA19F.Client](../agda/clients/CA19F/Client.agda) takes solver budget first, search fuel second. `ask-quick` may return `not-known` about status. Use `ask` for the reference status. An unsupported guard can fall back to ordinary search.
 - **Regression test.** With Python 3 on PATH, from the original repository root outside the pure shell run `nix-shell agda/toolchain.nix --run 'python3 agda/ca11h/run.py check'`. This compiles another copy and compares it with independent accounts. It does not test the threes edit.
 
-If you see `not a request`, check the four letters, four nonnegative numbers and single spaces. If Agda cannot find modules or the Cubical library, check that you entered the pinned shell and built from the indicated subdirectory. If the old output persists, check the edited source line and use `./threes/Main` for the new binary.
+## If something goes wrong
+
+- **`not a request`:** check the four letters, four nonnegative numbers and single spaces.
+- **`malformed` in step 7:** the variable `text` is empty after you reopen the shell. Repeat the block that sets it.
+- **An error in a file that you didn't write,** such as `CA18B/Payment.agda`, or `missing 5` in step 7: the change of step 5 is still there. Run that step's last block, then repeat the step that failed from its first block.
+- **Agda cannot find modules or the Cubical library:** check that you entered the pinned shell and built from the indicated subdirectory.
+- **The old output persists:** check the edited source line and use `./threes/Main` for the new binary.
