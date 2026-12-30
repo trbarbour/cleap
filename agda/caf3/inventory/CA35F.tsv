@@ -1,0 +1,13 @@
+# Step CA35F. ../gate.py explains the kinds.
+driver	ca35f/Main.agda	--cubical-compatible	prints what CA35F.Program says of each line, for the comparison, the counts and the times
+library	ca35f/ca35f.agda-lib	name: cleap-agda-ca35f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35F/Fourth.agda	--safe --cubical-compatible
+support-root	clients/CA35F/Program.agda	--safe --cubical-compatible	the program that run.py compares, counts and times
+core-root	clients/CA35F/Right.agda	--safe --cubical-compatible
+core-root	clients/CA35F/Solved.agda	--safe --cubical-compatible
+core-root	clients/CA35F/Union.agda	--safe --cubical-compatible
+refused	test/refused/CA35F/HiddenAreDropped.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35F/OtherBlock.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35F/StillAsked.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35F/TurnedIsNotEqual.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
