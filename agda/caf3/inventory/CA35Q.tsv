@@ -1,0 +1,7 @@
+# Step CA35Q. ../gate.py explains the kinds.
+core-root	clients/CA35Q/Caller.agda	--safe --cubical-compatible
+core-root	clients/CA35Q/Compare.agda	--safe --cubical-compatible
+core-root	clients/CA35Q/Controls.agda	--safe --cubical-compatible
+refused	test/refused/CA35Q/CutIsComplete.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35Q/PresetForGuard.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35Q/Weakened.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
