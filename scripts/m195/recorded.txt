@@ -1,0 +1,235 @@
+
+## The original cohort: 13 requests that are left to Lean, 12 rounds
+
+As step M176A counted it, for each three rounds and for all: the sum of the medians to that of `before`, and the medians over 100 ms slower
+
+| Rounds | now | slower | control | slower |
+| --- | ---: | ---: | ---: | ---: |
+| 1 to 3 | 1.003 | 2 | 1.008 | 3 |
+| 4 to 6 | 0.989 | 1 | 0.997 | 1 |
+| 7 to 9 | 1.003 | 2 | 0.989 | 1 |
+| 10 to 12 | 0.994 | 0 | 1.003 | 3 |
+| all | 0.999 | 1 | 0.999 | 0 |
+
+In ms: medians, and the median of the differences in a round
+
+| Request | before | now | control | now less before | slower in | control less before | slower in |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| exams-9 | 8,552 | 8,623 | 8,580 | +46 | 6 of 12 | +60 | 7 of 12 |
+| bakery-28 | 496 | 502 | 496 | +8 | 8 of 12 | -4 | 5 of 12 |
+| exams-5 | 478 | 489 | 490 | +7 | 9 of 12 | +5 | 8 of 12 |
+| exams-7 | 2,604 | 2,574 | 2,550 | -9 | 4 of 12 | -17 | 4 of 12 |
+| bakery-45 | 1,622 | 1,619 | 1,624 | +2 | 6 of 12 | +8 | 8 of 12 |
+| bakery-70 | 3,907 | 3,917 | 3,921 | +0 | 6 of 12 | -10 | 6 of 12 |
+| bakery-91 | 6,355 | 6,285 | 6,331 | +23 | 7 of 12 | -24 | 5 of 12 |
+| bakery-100 | 7,572 | 7,695 | 7,586 | +77 | 9 of 12 | +68 | 8 of 12 |
+| exams-10 | 14,292 | 14,231 | 14,331 | -138 | 4 of 12 | +29 | 7 of 12 |
+| dense-28-8 | 477 | 469 | 473 | -11 | 4 of 12 | -7 | 4 of 12 |
+| dense-56-40 | 1,584 | 1,567 | 1,560 | -9 | 4 of 12 | -10 | 5 of 12 |
+| dense-90-95 | 3,484 | 3,389 | 3,434 | -7 | 6 of 12 | -9 | 6 of 12 |
+| fill-26-25 | 507 | 525 | 508 | +4 | 8 of 12 | +4 | 8 of 12 |
+
+## New requests: 6 requests that are left to Lean, 6 rounds
+
+As step M176A counted it, for each three rounds and for all: the sum of the medians to that of `before`, and the medians over 100 ms slower
+
+| Rounds | now | slower | control | slower |
+| --- | ---: | ---: | ---: | ---: |
+| 1 to 3 | 1.011 | 1 | 1.004 | 0 |
+| 4 to 6 | 1.001 | 0 | 1.017 | 1 |
+| all | 1.004 | 0 | 1.011 | 0 |
+
+In ms: medians, and the median of the differences in a round
+
+| Request | before | now | control | now less before | slower in | control less before | slower in |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-36 | 1,264 | 1,246 | 1,256 | -15 | 2 of 6 | -1 | 3 of 6 |
+| bakery-75 | 5,013 | 5,088 | 5,071 | +52 | 5 of 6 | +18 | 3 of 6 |
+| bakery-95 | 7,726 | 7,642 | 7,801 | -88 | 2 of 6 | +54 | 5 of 6 |
+| dense-40-60 | 1,234 | 1,239 | 1,238 | -3 | 3 of 6 | -2 | 3 of 6 |
+| dense-70-95 | 2,549 | 2,632 | 2,617 | +87 | 6 of 6 | +80 | 4 of 6 |
+| fill-50-20 | 874 | 884 | 879 | +6 | 3 of 6 | +3 | 3 of 6 |
+
+## What the reader does before it hands over
+
+| Request | ms | of the whole command by Lean |
+| --- | ---: | ---: |
+| exams-9 | 11.85 | 0.14% |
+| bakery-28 | 1.13 | 0.23% |
+| exams-5 | 1.83 | 0.38% |
+| exams-7 | 3.91 | 0.15% |
+| bakery-45 | 2.56 | 0.16% |
+| bakery-70 | 6.41 | 0.16% |
+| bakery-91 | 10.54 | 0.17% |
+| bakery-100 | 12.05 | 0.16% |
+| exams-10 | 18.90 | 0.13% |
+| dense-28-8 | 0.76 | 0.16% |
+| dense-56-40 | 3.24 | 0.20% |
+| dense-90-95 | 1.97 | 0.06% |
+| fill-26-25 | 0.99 | 0.20% |
+| bakery-36 | 1.67 | 0.13% |
+| bakery-75 | 7.31 | 0.15% |
+| bakery-95 | 11.05 | 0.14% |
+| dense-40-60 | 0.98 | 0.08% |
+| dense-70-95 | 1.60 | 0.06% |
+| fill-50-20 | 1.14 | 0.13% |
+
+## The original cohort, written out: medians in ms
+
+| Request | evidence, lean | evidence, reader | evidence, silent | check, lean | check, reader | check, silent | rest, lean | rest, reader |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| exams-9 | 4,370.2 | 127.8 | 74.3 | 4,269.4 | 4,190.3 | 4,224.2 | 240.9 | 104.9 |
+| bakery-28 | 261.2 | 15.1 | 8.0 | 288.7 | 272.3 | 280.4 | 12.0 | 6.3 |
+| exams-5 | 195.6 | 16.4 | 10.2 | 329.5 | 331.6 | 330.4 | 9.4 | 6.3 |
+| exams-7 | 1,381.0 | 57.8 | 31.9 | 1,317.9 | 1,310.0 | 1,306.8 | 66.7 | 28.3 |
+| bakery-45 | 1,256.4 | 34.9 | 17.4 | 632.7 | 640.5 | 640.9 | 55.2 | 21.5 |
+| bakery-70 | 2,891.4 | 62.0 | 31.0 | 1,090.7 | 1,046.1 | 1,041.7 | 119.3 | 48.4 |
+| bakery-91 | 5,298.3 | 97.4 | 49.3 | 1,908.0 | 1,890.3 | 2,026.5 | 253.2 | 95.3 |
+| bakery-100 | 5,953.1 | 112.4 | 55.0 | 2,049.6 | 1,995.4 | 2,025.3 | 288.3 | 100.6 |
+| exams-10 | 7,362.9 | 201.1 | 118.3 | 7,756.3 | 8,501.9 | 8,565.7 | 463.7 | 205.6 |
+| dense-28-8 | 182.5 | 13.2 | 7.7 | 295.2 | 288.4 | 301.6 | 9.3 | 5.9 |
+| dense-56-40 | 529.3 | 23.0 | 14.3 | 1,330.0 | 1,322.1 | 1,336.0 | 23.3 | 12.2 |
+| dense-90-95 | 848.8 | 35.1 | 23.6 | 2,801.2 | 2,600.9 | 2,818.2 | 34.9 | 18.5 |
+| fill-26-25 | 216.9 | 15.5 | 9.2 | 321.8 | 322.2 | 333.9 | 10.9 | 6.2 |
+
+Together, request: lean 6.5, reader 6.6 (1.0135), silent 6.6 (1.0151)
+Together, evidence: lean 30,747.7, reader 811.8 (0.0264), silent 450.3 (0.0146)
+Together, check: lean 24,391.0, reader 24,711.9 (1.0132), silent 25,231.6 (1.0345)
+Together, rest: lean 1,587.1, reader 660.0 (0.4159), silent 638.4 (0.4022)
+Together, evidence, heartbeats: lean 382,551.9, reader 6,398.2 (0.0167), silent 4,074.9 (0.0107)
+
+## The original cohort, left to Lean: medians in ms
+
+| Request | evidence, lean | evidence, reader | check, lean | check, reader | rest, lean | rest, reader |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| exams-9 | 4,342.8 | 4,317.5 | 4,249.4 | 4,218.1 | 245.3 | 251.0 |
+| bakery-28 | 285.6 | 265.5 | 287.6 | 293.4 | 12.7 | 11.8 |
+| exams-5 | 195.3 | 201.7 | 319.5 | 310.8 | 9.6 | 9.6 |
+| exams-7 | 1,362.1 | 1,415.3 | 1,303.6 | 1,329.0 | 64.8 | 68.9 |
+| bakery-45 | 1,225.2 | 1,247.5 | 649.6 | 643.0 | 52.5 | 54.4 |
+| bakery-70 | 2,997.7 | 3,007.7 | 1,255.0 | 1,250.0 | 148.6 | 146.2 |
+| bakery-91 | 5,910.5 | 4,980.7 | 2,040.6 | 1,696.4 | 328.5 | 227.3 |
+| bakery-100 | 6,172.4 | 5,975.5 | 2,189.2 | 2,066.4 | 321.5 | 298.2 |
+| exams-10 | 7,595.1 | 7,402.8 | 8,226.6 | 8,017.2 | 488.7 | 444.5 |
+| dense-28-8 | 184.5 | 187.1 | 294.9 | 305.2 | 9.3 | 9.7 |
+| dense-56-40 | 522.3 | 515.2 | 1,306.1 | 1,292.7 | 23.9 | 22.8 |
+| dense-90-95 | 837.6 | 867.6 | 2,935.4 | 2,924.9 | 39.0 | 39.6 |
+| fill-26-25 | 232.0 | 237.2 | 392.7 | 393.6 | 11.9 | 12.1 |
+
+Together, request: lean 7.3, reader 7.3 (1.0073)
+Together, evidence: lean 31,863.2, reader 30,621.4 (0.9610)
+Together, check: lean 25,450.1, reader 24,740.7 (0.9721)
+Together, rest: lean 1,756.4, reader 1,596.3 (0.9088)
+Together, evidence, heartbeats: lean 382,570.2, reader 382,890.3 (1.0008)
+
+## New requests, written out: medians in ms
+
+| Request | evidence, lean | evidence, reader | evidence, silent | check, lean | check, reader | check, silent | rest, lean | rest, reader |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-36 | 1,022.0 | 24.4 | 14.4 | 545.5 | 450.5 | 474.4 | 35.8 | 15.0 |
+| bakery-75 | 3,553.8 | 72.0 | 36.1 | 1,323.4 | 1,263.9 | 1,337.0 | 149.1 | 56.6 |
+| bakery-95 | 6,547.4 | 116.7 | 78.9 | 2,165.4 | 2,234.6 | 2,511.4 | 312.3 | 154.0 |
+| dense-40-60 | 390.4 | 22.9 | 14.3 | 951.1 | 924.7 | 960.5 | 19.5 | 10.6 |
+| dense-70-95 | 716.3 | 34.8 | 22.3 | 2,358.9 | 2,390.8 | 2,345.2 | 33.2 | 17.8 |
+| fill-50-20 | 431.1 | 17.2 | 9.5 | 419.7 | 410.2 | 414.0 | 17.0 | 9.3 |
+
+Together, request: lean 3.4, reader 3.3 (0.9831), silent 3.5 (1.0228)
+Together, evidence: lean 12,661.0, reader 288.1 (0.0228), silent 175.5 (0.0139)
+Together, check: lean 7,764.0, reader 7,674.8 (0.9885), silent 8,042.5 (1.0359)
+Together, rest: lean 567.0, reader 263.2 (0.4643), silent 272.5 (0.4806)
+Together, evidence, heartbeats: lean 142,901.6, reader 2,115.6 (0.0148), silent 1,327.7 (0.0093)
+
+## New requests, left to Lean: medians in ms
+
+| Request | evidence, lean | evidence, reader | check, lean | check, reader | rest, lean | rest, reader |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| bakery-36 | 854.8 | 840.0 | 456.0 | 470.0 | 34.7 | 35.3 |
+| bakery-75 | 3,449.2 | 3,485.6 | 1,299.0 | 1,335.3 | 153.3 | 151.2 |
+| bakery-95 | 5,418.7 | 5,607.6 | 1,794.5 | 1,812.7 | 238.6 | 246.0 |
+| dense-40-60 | 428.9 | 378.8 | 925.1 | 918.4 | 15.4 | 18.1 |
+| dense-70-95 | 710.7 | 668.8 | 2,348.4 | 2,339.5 | 33.7 | 32.1 |
+| fill-50-20 | 443.6 | 451.4 | 427.3 | 429.6 | 17.3 | 18.3 |
+
+Together, request: lean 3.3, reader 3.1 (0.9665)
+Together, evidence: lean 11,306.0, reader 11,432.2 (1.0112)
+Together, check: lean 7,250.2, reader 7,305.6 (1.0076)
+Together, rest: lean 492.9, reader 501.0 (1.0163)
+Together, evidence, heartbeats: lean 142,909.4, reader 143,020.3 (1.0008)
+
+## The kernel's check, in heartbeats (allocations)
+
+- exams-10, written out: reader 41,952,670, silent 41,952,670, lean 42,101,172
+- exams-10, left to Lean: reader 42,101,195, lean 42,101,195
+- bakery-95, written out: reader 10,048,591, silent 10,048,591, lean 10,146,686
+- bakery-95, left to Lean: reader 10,146,704, lean 10,146,704
+
+## An editor
+
+### bakery-28
+
+- lines: 29
+- places: 494
+- the same hover: 494
+- the same definition: 494
+- a control without information: the same hover: 0
+- numbers asked: 352
+- that say the number and its type: {"before": 352, "now": 352, "blind": 0}
+- uses: {".guards": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".sum": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".div": {"in the text": 28, "before": 28, "now": 28, "blind": 0}, ".row": {"in the text": 29, "before": 29, "now": 29, "blind": 0}, ".line": {"in the text": 29, "before": 29, "now": 29, "blind": 0}}
+- said: {"before": ["# asked: asked.t: there is no result at this input"], "now": ["# asked: asked.t: there is no result at this input"], "blind": ["blind asked: asked.t: there is no result at this input"]}
+- hover ms, median: {"before": 9.3, "now": 5.3, "blind": 1.5}
+- hover ms, 95%: {"before": 13.0, "now": 8.5, "blind": 2.0}
+- check ms after an edit: {"before": [1105, 839, 773, 863, 1243, 835], "now": [516, 552, 511, 662, 491, 652], "blind": [597, 487, 589, 540, 514, 593]}
+- memory MB: {"before": 150, "now": 147, "blind": 151}
+- kinds: {".guards": {"before": ["Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"], "now": ["Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"], "blind": ["Can also be used for creating simple functions when combined with `·`. Here are some examples:"]}, ".sum": {"before": ["Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"], "now": ["Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"], "blind": ["expected type is an inductive type with a single constructor `c`."]}, ".div": {"before": ["Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"], "now": ["Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"], "blind": ["expected type is an inductive type with a single constructor `c`."]}, ".row": {"before": ["Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"], "now": ["Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"], "blind": ["", "Can also be used for creating simple functions when combined with `·`. Here are some examples:"]}, ".line": {"before": ["Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"], "now": ["Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"], "blind": ["", "expected type is an inductive type with a single constructor `c`."]}}
+
+### bakery-100
+
+- lines: 101
+- places: 926
+- the same hover: 926
+- the same definition: 926
+- a control without information: the same hover: 0
+- numbers asked: 692
+- that say the number and its type: {"before": 692, "now": 692, "blind": 0}
+- uses: {".guards": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".sum": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".div": {"in the text": 100, "before": 100, "now": 100, "blind": 0}, ".row": {"in the text": 101, "before": 101, "now": 101, "blind": 0}, ".line": {"in the text": 101, "before": 101, "now": 101, "blind": 0}}
+- said: {"before": ["# asked: asked.t: there is no result at this input"], "now": ["# asked: asked.t: there is no result at this input"], "blind": ["blind asked: asked.t: there is no result at this input"]}
+- hover ms, median: {"before": 93.8, "now": 24.3, "blind": 2.1}
+- hover ms, 95%: {"before": 137.0, "now": 36.8, "blind": 2.9}
+- check ms after an edit: {"before": [11890, 11353, 12363, 12252, 11564, 12125], "now": [2755, 3434, 3506, 3098, 3580, 2839], "blind": [2570, 2455, 2700, 2530, 2536, 2989]}
+- memory MB: {"before": 334, "now": 227, "blind": 228}
+- kinds: {".guards": {"before": ["Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"], "now": ["Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"], "blind": ["Can also be used for creating simple functions when combined with `·`. Here are some examples:"]}, ".sum": {"before": ["Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"], "now": ["Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"], "blind": ["expected type is an inductive type with a single constructor `c`."]}, ".div": {"before": ["Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"], "now": ["Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"], "blind": ["expected type is an inductive type with a single constructor `c`."]}, ".row": {"before": ["Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"], "now": ["Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"], "blind": ["", "Can also be used for creating simple functions when combined with `·`. Here are some examples:"]}, ".line": {"before": ["Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"], "now": ["Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"], "blind": ["", "expected type is an inductive type with a single constructor `c`."]}}
+
+### exams-9
+
+- lines: 113
+- places: 543
+- the same hover: 543
+- the same definition: 543
+- a control without information: the same hover: 0
+- numbers asked: 444
+- that say the number and its type: {"before": 444, "now": 444, "blind": 0}
+- uses: {".guards": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".sum": {"in the text": 57, "before": 57, "now": 57, "blind": 0}, ".div": {"in the text": 56, "before": 56, "now": 56, "blind": 0}, ".row": {"in the text": 297, "before": 297, "now": 297, "blind": 0}, ".line": {"in the text": 113, "before": 113, "now": 113, "blind": 0}}
+- said: {"before": ["# asked: asked.t: there is no result at this input"], "now": ["# asked: asked.t: there is no result at this input"], "blind": ["blind asked: asked.t: there is no result at this input"]}
+- hover ms, median: {"before": 87.2, "now": 23.1, "blind": 1.9}
+- hover ms, 95%: {"before": 132.4, "now": 32.6, "blind": 3.2}
+- check ms after an edit: {"before": [10797, 11596, 11247, 11386, 11960, 11174], "now": [5538, 6113, 5158, 5143, 5122, 5243], "blind": [6092, 5095, 5507, 4889, 4737, 4690]}
+- memory MB: {"before": 297, "now": 196, "blind": 201}
+- kinds: {".guards": {"before": ["Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"], "now": ["Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"], "blind": ["Can also be used for creating simple functions when combined with `·`. Here are some examples:"]}, ".sum": {"before": ["Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"], "now": ["Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"], "blind": ["expected type is an inductive type with a single constructor `c`."]}, ".div": {"before": ["Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"], "now": ["Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"], "blind": ["expected type is an inductive type with a single constructor `c`."]}, ".row": {"before": ["Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"], "now": ["Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"], "blind": [""]}, ".line": {"before": ["Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"], "now": ["Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"], "blind": ["", "expected type is an inductive type with a single constructor `c`."]}}
+
+### dense-90-95
+
+- lines: 20
+- places: 514
+- the same hover: 514
+- the same definition: 514
+- a control without information: the same hover: 0
+- numbers asked: 467
+- that say the number and its type: {"before": 467, "now": 467, "blind": 0}
+- uses: {".guards": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".sum": {"in the text": 20, "before": 20, "now": 20, "blind": 0}, ".row": {"in the text": 21, "before": 21, "now": 21, "blind": 0}, ".line": {"in the text": 20, "before": 20, "now": 20, "blind": 0}}
+- said: {"before": ["# asked: asked.t: there is no result at this input"], "now": ["# asked: asked.t: there is no result at this input"], "blind": ["blind asked: asked.t: there is no result at this input"]}
+- hover ms, median: {"before": 18.6, "now": 6.3, "blind": 1.6}
+- hover ms, 95%: {"before": 22.8, "now": 9.1, "blind": 2.2}
+- check ms after an edit: {"before": [3863, 3869, 3903, 3889, 3947, 5567], "now": [3390, 4777, 3177, 2931, 3124, 2947], "blind": [3730, 2939, 2939, 3494, 3031, 3089]}
+- memory MB: {"before": 242, "now": 214, "blind": 217}
+- kinds: {".guards": {"before": ["Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"], "now": ["Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"], "blind": ["Can also be used for creating simple functions when combined with `·`. Here are some examples:"]}, ".sum": {"before": ["Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"], "now": ["Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"], "blind": ["expected type is an inductive type with a single constructor `c`."]}, ".div": {"before": [], "now": [], "blind": []}, ".row": {"before": ["Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"], "now": ["Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"], "blind": [""]}, ".line": {"before": ["Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"], "now": ["Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"], "blind": ["", "expected type is an inductive type with a single constructor `c`."]}}
+

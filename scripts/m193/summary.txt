@@ -1,0 +1,132 @@
+149 requests, 7 limits (0 is none), 3093 runs
+wrong replies: []
+`rest` has another text than the command: []
+lost by `part`: []; another verdict: []
+
+## Answered
+
+M186, one slow, 48 requests: 0: 40 -> 40; 200,000: 40 -> 40; 100,000: 40 -> 40; 50,000: 40 -> 40; 20,000: 24 -> 32; 10,000: 18 -> 18; 5,000: 15 -> 15
+M186, all slow, 9 requests: 0: 6 -> 6; 200,000: 6 -> 6; 100,000: 5 -> 6; 50,000: 3 -> 6; 20,000: 0 -> 3; 10,000: 0 -> 0; 5,000: 0 -> 0
+M186, tests, 4 requests: 0: 4 -> 4; 200,000: 4 -> 4; 100,000: 4 -> 4; 50,000: 4 -> 4; 20,000: 4 -> 4; 10,000: 3 -> 4; 5,000: 2 -> 4
+M186, held, 34 requests: 0: 24 -> 24; 200,000: 28 -> 28; 100,000: 28 -> 28; 50,000: 28 -> 28; 20,000: 21 -> 23; 10,000: 9 -> 15; 5,000: 2 -> 10
+new, trap, 36 requests: 0: 33 -> 33; 200,000: 33 -> 33; 100,000: 33 -> 33; 50,000: 33 -> 33; 20,000: 33 -> 33; 10,000: 33 -> 33; 5,000: 0 -> 33
+new, long, 18 requests: 0: 18 -> 18; 200,000: 18 -> 18; 100,000: 18 -> 18; 50,000: 18 -> 18; 20,000: 18 -> 18; 10,000: 9 -> 15; 5,000: 3 -> 12
+gained at 100,000, 1: no_8_01234567(6)
+gained at 50,000, 3: no_2_01(6), no_4_0123(6), no_8_01234567(6)
+gained at 20,000, 13: no_2_0(6), no_2_1(6), no_2_01(6), no_4_0(6), no_4_2(6), no_4_3(6), no_4_0123(6), no_8_0(6), no_8_4(6), no_8_7(6), no_8_01234567(6), held13_4_1(6), held13_8_0(6)
+gained at 10,000, 13: halts(6), held9_4_0(6), held9_8_5(6), held10_4_0(6), held10_8_4(6), held13_4_1(6), held13_8_0(6), held9_6_0(6), held9_6_3(6), held9_6_5(6), held10_3_0(6), held10_3_1(6), held10_3_2(6)
+gained at 5,000, 52: stops(6), halts(6), held6_4_0(6), held6_8_7(6), held7_4_3(6), held7_8_7(6), held10_4_0(6), held10_8_4(6), held13_4_1(6), held13_8_0(6), trap0_3_0(6), trap0_3_1(6), trap0_3_2(6), trap1_6_0(6), trap1_6_3(6), trap1_6_5(6), trap2_3_0(6), trap2_3_1(6), trap2_3_2(6), trap3_6_0(6), trap3_6_3(6), trap3_6_5(6), trap4_3_0(6), trap4_3_1(6), trap4_3_2(6), trap5_6_0(6), trap5_6_3(6), trap5_6_5(6), trap6_3_0(6), trap6_3_1(6), trap6_3_2(6), trap7_6_0(6), trap7_6_3(6), trap7_6_5(6), trap9_6_0(6), trap9_6_3(6), trap9_6_5(6), trap10_3_0(6), trap10_3_1(6), trap10_3_2(6), trap11_6_0(6), trap11_6_3(6), trap11_6_5(6), held6_3_0(6), held6_3_1(6), held6_3_2(6), held7_6_0(6), held7_6_3(6), held7_6_5(6), held10_3_0(6), held10_3_1(6), held10_3_2(6)
+
+## Why a request has no answer that has one without a limit
+
+200,000, rest: 0
+200,000, part: 0
+100,000, rest: 1
+    1 joint check: the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+100,000, part: 0
+50,000, rest: 3
+    3 joint check: the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+50,000, part: 0
+20,000, rest: 29
+   13 joint check: the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+   11 1 of the finds not checked: the alternatives' heartbeats were used up
+    2 a search ended at a limit of its own
+    1 2 of the finds not checked: the alternatives' heartbeats were used up
+    1 4 of the finds not checked: the alternatives' heartbeats were used up
+    1 8 of the finds not checked: the alternatives' heartbeats were used up
+20,000, part: 16
+   11 1 of the finds not checked: the alternatives' heartbeats were used up
+    2 a search ended at a limit of its own
+    1 2 of the finds not checked: the alternatives' heartbeats were used up
+    1 4 of the finds not checked: the alternatives' heartbeats were used up
+    1 8 of the finds not checked: the alternatives' heartbeats were used up
+10,000, rest: 57
+   24 the request wasn't read in time
+   15 1 of the finds not checked: the alternatives' heartbeats were used up
+   13 joint check: the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+    2 a search ended at a limit of its own
+    1 2 of the finds not checked: the alternatives' heartbeats were used up
+    1 4 of the finds not checked: the alternatives' heartbeats were used up
+    1 8 of the finds not checked: the alternatives' heartbeats were used up
+10,000, part: 44
+   24 the request wasn't read in time
+   15 1 of the finds not checked: the alternatives' heartbeats were used up
+    2 a search ended at a limit of its own
+    1 2 of the finds not checked: the alternatives' heartbeats were used up
+    1 4 of the finds not checked: the alternatives' heartbeats were used up
+    1 8 of the finds not checked: the alternatives' heartbeats were used up
+5,000, rest: 107
+   52 joint check: the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+   47 the request wasn't read in time
+    6 1 of the finds not checked: the alternatives' heartbeats were used up
+    2 a search ended at a limit of its own
+5,000, part: 55
+   47 the request wasn't read in time
+    6 1 of the finds not checked: the alternatives' heartbeats were used up
+    2 a search ended at a limit of its own
+
+## The place of the one expensive alternative: answers with `rest` -> `part`
+
+200,000: first 24 -> 24 of 25, middle 23 -> 23 of 24, last 24 -> 24 of 25
+100,000: first 24 -> 24 of 25, middle 23 -> 23 of 24, last 24 -> 24 of 25
+50,000: first 24 -> 24 of 25, middle 23 -> 23 of 24, last 24 -> 24 of 25
+20,000: first 21 -> 24 of 25, middle 21 -> 23 of 24, last 21 -> 24 of 25
+10,000: first 15 -> 19 of 25, middle 15 -> 19 of 24, last 18 -> 20 of 25
+5,000: first 1 -> 17 of 25, middle 2 -> 17 of 24, last 2 -> 19 of 25
+
+## What the parts use, in thousands of heartbeats
+
+0, rest: 485 alternatives, most 11,510, 0 over by up to 0
+  joint: 76, {'accepted': 76}; allowed at least 0, used at most 32, over by up to 0; the kernel's own count 2,432 of 0; the alternatives before it used up to 38,110
+  table: 6, 6 with a reply, left for it at least 0, used up to 314,176
+0, part: 485 alternatives, most 11,510, 0 over by up to 0
+  joint: 76, {'accepted': 76}; allowed at least 0, used at most 32, over by up to 0; the kernel's own count 2,432 of 0; the alternatives before it used up to 38,110
+  table: 6, 6 with a reply, left for it at least 0, used up to 314,176
+200,000, rest: 593 alternatives, most 11,510, 4 over by up to 5,259
+  joint: 78, {'accepted': 78}; allowed at least 8,514, used at most 32, over by up to 0; the kernel's own count 2,432 of 50,000; the alternatives before it used up to 38,110
+  table: 22, 19 with a reply, left for it at least 104,514, used up to 231,865
+200,000, part: 593 alternatives, most 11,510, 4 over by up to 5,259
+  joint: 78, {'accepted': 78}; allowed at least 8,514, used at most 32, over by up to 0; the kernel's own count 2,432 of 50,000; the alternatives before it used up to 38,110
+  table: 22, 19 with a reply, left for it at least 104,514, used up to 231,865
+100,000, rest: 593 alternatives, most 11,510, 14 over by up to 8,384
+  joint: 78, {'accepted': 77, "the fast way used up its share of Lean's heartbeat limit, while what the search found was checked": 1}; allowed at least 0, used at most 18, over by up to 18; the kernel's own count 2,432 of 25,000; the alternatives before it used up to 38,110
+  table: 23, 9 with a reply, left for it at least 4,514, used up to 141,758
+100,000, part: 593 alternatives, most 11,510, 14 over by up to 8,384
+  joint: 78, {'accepted': 78}; allowed at least 3,125, used at most 32, over by up to 0; the kernel's own count 2,432 of 25,000; the alternatives before it used up to 38,110
+  table: 22, 9 with a reply, left for it at least 4,514, used up to 141,758
+50,000, rest: 593 alternatives, most 11,510, 37 over by up to 9,946
+  joint: 78, {'accepted': 75, "the fast way used up its share of Lean's heartbeat limit, while what the search found was checked": 3}; allowed at least 0, used at most 18, over by up to 18; the kernel's own count 2,432 of 12,500; the alternatives before it used up to 38,110
+  table: 25, 7 with a reply, left for it at least 0, used up to 56,174
+50,000, part: 593 alternatives, most 11,510, 37 over by up to 9,946
+  joint: 78, {'accepted': 78}; allowed at least 1,562, used at most 32, over by up to 0; the kernel's own count 2,432 of 12,500; the alternatives before it used up to 38,110
+  table: 22, 7 with a reply, left for it at least 0, used up to 56,174
+20,000, rest: 640 alternatives, most 11,510, 93 over by up to 10,884
+  joint: 78, {"the fast way used up its share of Lean's heartbeat limit, while what the search found was checked": 13, 'accepted': 65}; allowed at least 0, used at most 18, over by up to 18; the kernel's own count 2,122 of 5,000; the alternatives before it used up to 38,110
+  table: 54, 8 with a reply, left for it at least 0, used up to 21,799
+20,000, part: 640 alternatives, most 11,510, 93 over by up to 10,884
+  joint: 78, {'accepted': 78}; allowed at least 625, used at most 32, over by up to 0; the kernel's own count 2,432 of 5,000; the alternatives before it used up to 38,110
+  table: 41, 8 with a reply, left for it at least 0, used up to 21,799
+10,000, rest: 480 alternatives, most 10,294, 57 over by up to 9,981
+  joint: 62, {'accepted': 49, "the fast way used up its share of Lean's heartbeat limit, while what the search found was checked": 13}; allowed at least 0, used at most 7, over by up to 3; the kernel's own count 662 of 2,500; the alternatives before it used up to 6,200
+  table: 90, 13 with a reply, left for it at least 0, used up to 8,154
+10,000, part: 480 alternatives, most 10,294, 57 over by up to 9,981
+  joint: 62, {'accepted': 62}; allowed at least 312, used at most 12, over by up to 0; the kernel's own count 2,122 of 2,500; the alternatives before it used up to 6,200
+  table: 77, 13 with a reply, left for it at least 0, used up to 8,154
+5,000, rest: 337 alternatives, most 8,053, 69 over by up to 7,616
+  joint: 57, {"the fast way used up its share of Lean's heartbeat limit, while what the search found was checked": 52, 'accepted': 5}; allowed at least 0, used at most 7, over by up to 2; the kernel's own count 587 of 1,250; the alternatives before it used up to 6,200
+  table: 142, 15 with a reply, left for it at least 0, used up to 3,756
+5,000, part: 337 alternatives, most 8,053, 69 over by up to 7,616
+  joint: 57, {'accepted': 57}; allowed at least 156, used at most 12, over by up to 0; the kernel's own count 2,122 of 1,250; the alternatives before it used up to 6,200
+  table: 90, 15 with a reply, left for it at least 0, used up to 3,756
+
+## The bound
+
+rest: with a joint check the parts used at most 89% of the bound, in 431 runs
+part: with a joint check the parts used at most 89% of the bound, in 431 runs
+
+## Times, medians of three, quiet
+
+200,000, 77 requests: command middle 193 ms, most 4574 ms, all 38.0 s; rest middle 193 ms, most 4598 ms, all 38.1 s; part middle 192 ms, most 4571 ms, all 38.0 s
+  more than 100 ms slower: none; more than 100 ms faster: 0
+20,000, 77 requests: command middle 192 ms, most 4221 ms, all 42.7 s; rest middle 193 ms, most 4182 ms, all 42.7 s; part middle 193 ms, most 4473 ms, all 37.9 s
+  more than 100 ms slower: no_8_01234567(6) 4182 -> 4473, no_4_0123(6) 2254 -> 2525; more than 100 ms faster: 9
