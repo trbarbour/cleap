@@ -2,6 +2,8 @@
 
 29 December 2026 · Base `792233c37b65f754441c27bf58c994f6867b4e09` (PR 1437) · Brief: CAF21 in [`doc/TASK-AGDA-CA34.md`](https://github.com/trbarbour/cleap/pull/1439) · [Trace](../trace/CAF21.md) · Everything is under [`agda/caf21/`](../../agda/caf21/)
 
+> **Corrected on 30 December** (section 10). The replays of sections 4, 7 and 8 took the directory CA25Q for 70 seconds, as the logs suggest. It needed about 470. So their figures for eleven jobs were too good. That evening three study jobs also passed 1,600 seconds, and [PR 1496](https://github.com/trbarbour/cleap/pull/1496) proposes eleven jobs with a faster proof in CA25Q. The observed times, section 5 and the memory of section 6 aren't affected.
+
 ## 1. Results
 
 The Agda study runs in nine CI jobs since [PR 1380](https://github.com/trbarbour/cleap/pull/1380), which landed on 29 December at 01:09 UTC. 36 runs with nine jobs, on 2,804 to 2,963 files, are the sample of this report. Just before it was sent, 15 more had ended, on 2,970 to 3,032 files. They are in section 8, and in the table below. No run was cancelled, stopped at the limit or started again.
@@ -183,3 +185,33 @@ The local check took about two hours. A time limit of my own stopped it in `stud
 | `later`: section 8 | [`later.txt`](../../agda/caf21/recorded/later.txt) |
 
 Sixteen faults put into copies of the script are all noticed ([`mutants.txt`](../../agda/caf21/recorded/mutants.txt)).
+
+## 10. Correction: a directory that the logs don't show
+
+**The mistake.** A CI log says when Agda begins a module, not when it ends one. CAF20 and this step took the last line about a directory for its end. For CA25Q that was wrong by minutes: one Agda process went on without printing anything. The first run with eleven jobs showed it, since `studies10` took 1.32 times what the replay said.
+
+**The true times** come from the local run of section 6. There `watch.py` saw each process twice a second, so it also shows when a directory began and ended. Brought to a machine with 200 seconds for the sources, CA25Q needs 466 seconds, and the next longest are CA33T (212), CA33N (197), CA33R (195) and CA33I (190).
+
+**What this changes.** With nine jobs CA25Q was in `studies4`, which section 4 found the longest in 22 of 36 runs. The replay for the 3,073 files of `81f6c2a6d`, with the true times and the machines of section 8, in seconds:
+
+| | Longest job, median | Nine tenths of the runs | Runs with a job of 1,600 or more |
+| --- | ---: | ---: | ---: |
+| Nine jobs | 1,400 | 1,535 | 3.4% |
+| Nine jobs, with a faster proof in CA25Q | 1,382 | 1,511 | 2.3% |
+| Eleven jobs | 1,267 | 1,403 | 0.3% |
+| Eleven jobs, with the faster proof | 1,220 | 1,328 | 0.1% |
+
+The eleven runs with nine jobs on 3,032 to 3,081 files had a median of 1,395 and 1,612 at the most, so the first row fits. These figures replace those of sections 7 and 8 for studies of this size. The scripts in `agda/caf21/` are unchanged and still read the logs.
+
+**Other modules that work long without a word.** Seconds between the last line and the next, or the end of the process, in the same local run. None of them was changed or looked into, so whether they compute with an example, as CA25Q did, is open.
+
+| Module | Seconds | Last announced |
+| --- | ---: | --- |
+| `CA25Q.Controls` | 416 | `CA25Q.Forms` |
+| `CA12F.Cases` | 104 | `CA12F.Programs` |
+| `CA33T.Controls` | 83 | `CA33I.Right` |
+| `CA16E.Programs` | 70 | `CA16E.Rotated` |
+| `CA33C.Controls` | 63 | `CA33C.Written` |
+| `CA12E.Compare` | 51 | `CA12E.Produce` |
+
+The left column names the module that asked for the others, so the time may belong to one between the two. Seven directories (CA31R, CA32D, CA32R, CA33D, CA33E, CA33F, CA33R) are also quiet for 29 to 50 seconds each around `CA30E.Controls`, which each of them checks again. `studies9` was read from a CI log, which shows only gaps between two lines.
