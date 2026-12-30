@@ -1,0 +1,133 @@
+## any: 336 lines
+
+  drawn  before atLeast 44, never 236, open 8
+  drawn  now    atLeast 14, exactly 28, never 238, open 8
+  long   before atLeast 20, exactly 8, never 212
+  long   now    atLeast 18, exactly 8, never 214
+  trap   before atLeast 24, never 120
+  trap   now    atLeast 2, never 142
+  newly proved: no number helps: 26: trap0 8 4 need less, trap0 4 1 cap more, trap2 8 4 need less, trap2 4 1 cap more, trap3 8 4 need less, trap3 4 1 cap more, trap4 8 4 need less, trap4 4 1 cap more, trap5 8 4 need less, trap5 4 1 cap more, trap6 8 4 need less, trap6 4 1 cap more, trap7 8 4 need less, trap7 4 1 cap more, trap8 8 4 need less, trap8 4 1 cap more, trap9 8 4 need less, trap9 4 1 cap more, trap10 8 4 need less, trap10 4 1 cap more, trap11 8 4 need less, trap11 4 1 cap more, drawn13 8 4 need less, drawn13 4 1 cap more, long_held13 8 4 need less, long_held13 4 1 cap more
+  newly exact: 28: drawn7 8 4 need less, drawn7 4 1 cap more, drawn8 8 4 need less, drawn8 4 1 cap more, drawn9 8 4 need less, drawn9 4 1 cap more, drawn10 8 4 need less, drawn10 4 1 cap more, drawn12 8 4 need less, drawn12 4 1 cap more, drawn14 8 4 need less, drawn14 4 1 cap more, drawn15 8 4 need less, drawn15 4 1 cap more, drawn16 8 4 need less, drawn16 4 1 cap more, drawn17 8 4 need less, drawn17 4 1 cap more, drawn18 8 4 need less, drawn18 4 1 cap more, drawn20 8 4 need less, drawn20 4 1 cap more, drawn21 8 4 need less, drawn21 4 1 cap more, drawn22 8 4 need less, drawn22 4 1 cap more, drawn23 8 4 need less, drawn23 4 1 cap more
+  wrong: none; wrong answers made from right ones: 1088, noticed 1088
+
+## value: 112 lines
+
+  drawn  before atLeast 12, exactly 8, never 72, open 4
+  drawn  now    atLeast 3, exactly 17, never 72, open 4
+  long   before atLeast 4, exactly 8, never 68
+  long   now    atLeast 4, exactly 8, never 68
+  trap   before never 48
+  trap   now    never 48
+  newly exact: 9: drawn7 8 4 need less, drawn8 8 4 need less, drawn10 8 4 need less, drawn12 8 4 need less, drawn14 8 4 need less, drawn18 8 4 need less, drawn20 8 4 need less, drawn22 8 4 need less, drawn23 8 4 need less
+  wrong: none; wrong answers made from right ones: 394, noticed 394
+
+## m180a: 932 replies, 21 others
+
+  alone 4, need
+    - need: 5 more is enough (9), by alternative 2 of 2; whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits); whether less helps is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 5 more is enough (9), by alternative 2 of 2
+
+  alone 5, need
+    - need: 4 more is enough (9), by alternative 2 of 2; whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits); whether less helps is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 4 more is enough (9), by alternative 2 of 2
+
+  alone 6, need
+    - need: exactly 3 more is enough (9), by alternative 2 of 2; at least 1 less is needed (5), and whether that is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 3 more is enough (9), by alternative 2 of 2
+
+  alone 7, need
+    - need: exactly 2 more is enough (9), by alternative 2 of 2; at least 1 less is needed (6), and whether that is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 2 more is enough (9), by alternative 2 of 2
+
+  alone 8, need
+    - need: exactly 1 more is enough (9), by alternative 2 of 2; at least 3 less is needed (5), and whether that is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 1 more is enough (9), by alternative 2 of 2
+
+  late 10, need
+    - need: 7 less is enough (3), by alternative 2 of 2; at least 5 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 7 less is enough (3), by alternative 2 of 2
+
+  late 11, need
+    - need: 8 less is enough (3), by alternative 2 of 2; at least 6 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 8 less is enough (3), by alternative 2 of 2
+
+  late 4, need
+    - need: whether more helps is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits); 1 less is enough (3), by alternative 2 of 2; whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 1 less is enough (3), by alternative 2 of 2
+
+  late 5, need
+    - need: whether more helps is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits); 2 less is enough (3), by alternative 2 of 2; whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 2 less is enough (3), by alternative 2 of 2
+
+  late 6, need
+    - need: 3 less is enough (3), by alternative 2 of 2; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 3 less is enough (3), by alternative 2 of 2
+
+  late 7, need
+    - need: 4 less is enough (3), by alternative 2 of 2; at least 1 less is needed (6), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 4 less is enough (3), by alternative 2 of 2
+
+  late 8, need
+    - need: 5 less is enough (3), by alternative 2 of 2; at least 3 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 5 less is enough (3), by alternative 2 of 2
+
+  late 9, need
+    - need: 6 less is enough (3), by alternative 2 of 2; at least 3 less is needed (6), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 6 less is enough (3), by alternative 2 of 2
+
+  lateLast 10, need
+    - need: 7 less is enough (3), by alternative 1 of 2; at least 5 less is needed (5), and whether a smaller change is enough is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 7 less is enough (3), by alternative 1 of 2
+
+  lateLast 11, need
+    - need: 8 less is enough (3), by alternative 1 of 2; at least 6 less is needed (5), and whether a smaller change is enough is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 8 less is enough (3), by alternative 1 of 2
+
+  lateLast 4, need
+    - need: whether more helps is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits); 1 less is enough (3), by alternative 1 of 2; whether a smaller change is enough is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 1 less is enough (3), by alternative 1 of 2
+
+  lateLast 5, need
+    - need: whether more helps is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits); 2 less is enough (3), by alternative 1 of 2; whether a smaller change is enough is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 2 less is enough (3), by alternative 1 of 2
+
+  lateLast 6, need
+    - need: 3 less is enough (3), by alternative 1 of 2; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 3 less is enough (3), by alternative 1 of 2
+
+  lateLast 7, need
+    - need: 4 less is enough (3), by alternative 1 of 2; at least 1 less is needed (6), and whether a smaller change is enough is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 4 less is enough (3), by alternative 1 of 2
+
+  lateLast 8, need
+    - need: 5 less is enough (3), by alternative 1 of 2; at least 3 less is needed (5), and whether a smaller change is enough is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 5 less is enough (3), by alternative 1 of 2
+
+  lateLast 9, need
+    - need: 6 less is enough (3), by alternative 1 of 2; at least 3 less is needed (6), and whether a smaller change is enough is undecided, since alternative 2 of 2 is open (the fast search reached one of its own limits)
+    + need: exactly 6 less is enough (3), by alternative 1 of 2
+
+## m188a: 2920 replies, 4 others
+
+  nearer 11 = 1, need
+    - need, for the result 1: 10 less is enough (1), by alternative 2 of 2; at least 3 less is needed (8), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need, for the result 1: exactly 10 less is enough (1), by alternative 2 of 2
+
+  nearer 4 = 1, need
+    - need, for the result 1: whether more helps is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits); 3 less is enough (1), by alternative 2 of 2; whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need, for the result 1: exactly 3 less is enough (1), by alternative 2 of 2
+
+  nearer 6 = 1, need
+    - need, for the result 1: 5 less is enough (1), by alternative 2 of 2; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need, for the result 1: exactly 5 less is enough (1), by alternative 2 of 2
+
+  nearer 8 = 1, need
+    - need, for the result 1: 7 less is enough (1), by alternative 2 of 2; at least 3 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+    + need, for the result 1: exactly 7 less is enough (1), by alternative 2 of 2
+
+## Times of 224 commands, medians of three, ms
+
+  before: middle 344, most 4519, all 151.0 s; now: middle 361, most 4474, all 154.1 s
+  more than 100 ms slower: any drawn17 8 4 need 696 -> 1288, any long_held14 8 4 need 1315 -> 1827, any drawn14 8 4 need 532 -> 949, any long_no 8 4 need 1795 -> 2161, value drawn14 8 4 need 570 -> 929, value drawn7 8 4 need 541 -> 898, value drawn10 8 4 need 463 -> 811, any drawn3 8 4 need 1321 -> 1665, value drawn20 8 4 need 552 -> 834, any drawn18 8 4 need 296 -> 570, any drawn9 8 4 need 511 -> 778, value long_held15 8 4 need 3375 -> 3635, any drawn20 8 4 need 501 -> 752, any drawn10 8 4 need 381 -> 627, any drawn21 8 4 need 344 -> 570, any drawn6 8 4 need 1419 -> 1637, value drawn12 8 4 need 344 -> 559, any drawn19 8 4 need 521 -> 726, value drawn18 8 4 need 393 -> 593, any drawn15 8 4 need 258 -> 453, any trap1 8 4 need 561 -> 754, any drawn12 8 4 need 230 -> 422, value drawn23 8 4 need 317 -> 507, any long_held16 8 4 need 1751 -> 1932, any drawn7 8 4 need 455 -> 629, any drawn22 8 4 need 263 -> 426, value long_held2 8 4 need 723 -> 885, any drawn11 8 4 need 534 -> 694, any long_held1 8 4 need 2101 -> 2252, value long_no 8 4 cap 1085 -> 1236, value long_held14 8 4 need 819 -> 967, any drawn23 8 4 need 306 -> 436, any drawn16 8 4 need 297 -> 420, any drawn5 8 4 cap 681 -> 786, value drawn15 8 4 need 363 -> 466
+  more than 100 ms faster: 22
+

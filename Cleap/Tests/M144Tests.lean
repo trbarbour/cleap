@@ -46,7 +46,7 @@ it divides a guard by the common divisor of its coefficients, so there is a `c` 
 def runFarther : RunReport farther.ctx farther.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-error: #logic_neg_find: undecided: the query's table was asked, since the fast search reached one of its own limits (the length of the numbers in a table),
+error: #logic_neg_find: undecided: the query's table was asked, since the first search reached its limits (numbers of 1024 bits in a table, where about 1027 were needed), and no second search is made after the limit for the numbers in a table,
 and it stopped at Lean's heartbeat limit (2000), while its reply was read.
 cuts of the round, read but not checked by the kernel: none
 Use `set_option maxHeartbeats <num>` to raise the limit that stopped the table.

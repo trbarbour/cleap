@@ -141,7 +141,7 @@ lake env lean "$work/Grant.lean"
 
 ```text
 undecided by the fast search:
-alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
+alternative 1 of 2 is open, since the first search reached its limits (1000 divisions; 8 rounds), and the second one reached its limits (300 divisions; 40 facts; 8 rounds)
 alternative 2 of 2 has no result, since these can't hold together (checked by the kernel):
   guard 2: 95·ada + 130·ben + 250·agency ≤ 4110
   guard 2: 4110 ≤ 95·ada + 130·ben + 250·agency

@@ -3,14 +3,15 @@
 
     python3 scripts/m180a/check.py DIR    # asks the command, four processes at once, and prints the counts
 
-It asks every request of `scripts/m180/runs.jsonl` about a query with a choice: once without a name, and once for each input. The expected line is written here from the record's numbers, which step M180 compared with a count of every case without
-Lean. The rest of the reply has to be the one without a name. Where there is a result no change is needed. First `lake build Cleap.Bridge.M180Client Cleap.Bridge.M171Client` in the project.
+It asks every request of `scripts/m180/runs.jsonl` about a query with a choice: once without a name, and once for each input. The expected line is written here from recorded numbers: step M189's for the finder `retry`, which is the command's since step
+M189A. That step judged them without Lean. The rest of the reply has to be the one without a name. Where there is a result no change is needed. First `lake build Cleap.Bridge.M180Client Cleap.Bridge.M171Client` in the project.
 """
 
 from __future__ import annotations
 
 import importlib.util
 import json
+import lzma
 import os
 import re
 import subprocess
@@ -73,8 +74,15 @@ def direction(d: dict[str, Any], today: int, word: str, k: int) -> str | None:
     raise ValueError(d["kind"])
 
 
+def retried() -> dict[tuple[str, int], dict[str, Any]]:
+    """What step M189 recorded for the finder that the command has since step M189A: by request and input, as Lean counts it."""
+    text = lzma.decompress((HERE.parent / "m189" / "data" / "lines.jsonl.xz").read_bytes()).decode()
+    return {(r["key"], r["input"]): r for r in map(json.loads, text.splitlines()) if r["side"] == "retry"}
+
+
 def cases() -> list[Case]:
     every = load().asks()
+    now = retried()
     out: list[Case] = []
     for r in map(json.loads, (M180 / "runs.jsonl").read_text().splitlines()):
         a = every[r["index"]]
@@ -82,16 +90,18 @@ def cases() -> list[Case]:
         if a.count == 1:
             continue
         lines: list[tuple[str, str]] = []
-        if r["said"] == "no":
-            assert len(r["inputs"]) == len(a.names)
-            for i in r["inputs"]:
+        mine = [now[a.key, k] for k in range(len(a.names))]
+        # Step M180 recorded "table" for six that the plain reply answers since step M182A.
+        kind: str = mine[0]["said"]
+        if kind == "no":
+            for i in mine:
                 # Lean counts the inputs from the last one.
                 place = len(a.names) - 1 - i["input"]
                 said = [x for x in (direction(i["up"], a.today[place], "more", a.count), direction(i["less"], a.today[place], "less", a.count)) if x is not None]
                 lines.append((a.names[place], "; ".join(said) or "no number helps while the other inputs stay as they are"))
         else:
-            lines = [(x, "no change is needed" if r["said"] == "yes" else FROM_TABLE) for x in a.names]
-        out.append(Case(a.group, a.key, a.lean, a.declared, r["said"], tuple(lines)))
+            lines = [(x, "no change is needed" if kind == "yes" else FROM_TABLE) for x in a.names]
+        out.append(Case(a.group, a.key, a.lean, a.declared, kind, tuple(lines)))
     return out
 
 

@@ -15,7 +15,7 @@ open Lean Meta
 open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegFind (Why Choice Lacking withShare Task problem commandLimits)
 open Cleap.Bridge.M144Stops (First Watch within over after)
-open Cleap.Bridge.M182Retry (look)
+open Cleap.Bridge.M194Stops (look)
 open Cleap.Bridge.M178Find (Way Part Question withPart)
 open Cleap.Bridge.M186Policy (Policy)
 
@@ -77,15 +77,15 @@ def noted {α : Type} (note : Note) (piece : Piece) (ended : α → String) (x :
 
 /-- `M178Find.one`. -/
 def one (kernel : IO.Ref Nat) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
-  let ((found, barriers), spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
+  let (found, spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
     watch .search
     let r := look w.names.length w.rows lim ()
     return (r, ← over)
   let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
   match found with
-  | .stopped why => throwThe First ⟨.stopped why, .search, barriers⟩
-  | .no D => return .inl ⟨w.names, w.rows, D⟩
-  | .yes y =>
+  | .error s => throwThe First ⟨.searches s, .search, []⟩
+  | .ok (.no D) => return .inl ⟨w.names, w.rows, D⟩
+  | .ok (.yes y) =>
     let us := y.reverse
     let some r ← check do watch .check; q.result us i
       | throwThe First ⟨.unread "result", .check, []⟩
@@ -98,10 +98,16 @@ def ending : Except First (Lacking ⊕ List Nat × Nat) → String
   | .error f => f.text
 
 /-- `M178Find.search`. -/
-def search (p : Policy) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List Way) : ExceptT First MetaM Choice := do
+def search (p : Policy) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) : ExceptT First MetaM Choice := do
+  let all := (ws.filterMap id).length
   let mut parts : List Part := []
+  let mut before := 0
   for (w, i) in ws.zipIdx do
-    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart p ws.length i (noted note (.way i) ending fun kernel => (one kernel watch q lim i w).run)
+    let some w := w
+      | parts := parts ++ [.unread]
+        continue
+    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart p all before (noted note (.way i) ending fun kernel => (one kernel watch q lim i w).run)
+    before := before + 1
     match ← (liftM tried : ExceptT First MetaM _) with
     | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
     | .ok (.inl l) => parts := parts ++ [.no l]
@@ -110,7 +116,7 @@ def search (p : Policy) (note : Note) (watch : Watch) (q : Question MetaM) (lim 
     match ← (within (ε := First) (fun r => return ⟨.spent r, .check, []⟩) do watch .check; confirms? kernel (← c)).run with
     | .ok w => return w.map (⟨·, .check, []⟩)
     | .error f => return some f
-  let nos := parts.filterMap fun | .no l => some l | .open _ => none
+  let nos := parts.filterMap fun | .no l => some l | .open _ | .unread => none
   if nos.length = ws.length then
     if let some f ← checked .joint (q.claimNo nos) then throwThe First f
     return q.no nos

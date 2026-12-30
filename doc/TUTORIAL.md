@@ -177,7 +177,7 @@ The kernel checks both halves of it: a second cap of 4 has a plan, and 1, 2 and 
 - **"No number helps"** means that this input can't make a result possible alone. Try another input.
 - **"Undecided"** in this line means that a search stopped. As everywhere, it isn't a no.
 - [A short exercise](../scripts/lu8/REPAIRS.md) has one exact repair and one that stays open. [Another one](../scripts/lu9/CHOICE.md) is about queries with a choice, and [a third](../scripts/lu10/FIX.md) about "exactly", "enough" and "needed", and about asking for one number and a change together.
-- You can name one input at a time, and only ask it of a request for any result. The query may give names to sums. If it has a choice, the line also says which alternative has the number: `size: exactly 2 more is enough (10), by alternative 2 of 2`. Where the table was asked, the line says that the change isn't known.
+- You can name one input at a time. If you ask for one value, the line keeps it, and names it: `size, for the result 3: exactly 10 more is enough (18), by alternative 1 of 2`. The query may give names to sums. If it has a choice, the line also says which alternative has the number: `size: exactly 2 more is enough (10), by alternative 2 of 2`. Where the table was asked, the line says that the change isn't known.
 
 ### Ask how much the evidence excludes
 
@@ -204,7 +204,8 @@ checked by the kernel on the query itself
 
 - **For one requested value** the first line says one of three things: only this number is excluded, or every number up to it, or every number from it on. "This evidence says nothing about any other number" doesn't mean that the others are results.
 - **The cases cover all numbers**, and each needs only the guards that it names. A query without a name for an unknown calls it `unknown 1`.
-- Not all evidence can be explained like this. Then one line says why, and the answer above it stays as certain as before. [The expected messages](../Cleap/Tests/M184Tests.lean) have an example of each kind.
+- **If the query has a choice**, each alternative has its own lines, and the first line says what they exclude together. Guards have the numbers of their alternative, as in the message above them, and beside them their numbers in the query: `by guard 1 (guard 2 of the query)`.
+- Not all evidence can be explained like this. Then one line says why, and the answer above it stays as certain as before. The expected messages have examples: [without a choice](../Cleap/Tests/M184Tests.lean) and [with one](../Cleap/Tests/M191Tests.lean).
 - The file has to import `Cleap.Bridge.NegFind`, as yours does now.
 
 ## Where to go next

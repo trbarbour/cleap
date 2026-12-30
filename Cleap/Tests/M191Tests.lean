@@ -4,9 +4,9 @@ import Cleap.Bridge.M8Client
 import Cleap.Bridge.M9Client
 
 /-!
-# Cleap.Tests.M191Tests: how much a table's evidence excludes where the query has a choice (step M191)
+# Cleap.Tests.M191Tests: how much a table's evidence excludes where the query has a choice (steps M191 and M191A)
 
-doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md. The explanations are computed again in each build. `scripts/m191` has all 126 answers of step M184 and more, and reads the texts back.
+doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md, doc/reports/REPORT-M191A.md. The explanations are computed again in each build. `scripts/m191` has all 126 answers of step M184 and more, and reads the texts back.
 -/
 
 open Cleap.Source (Total Derives Val)
@@ -19,7 +19,12 @@ namespace Cleap.Tests.M191Tests
 
 /-! **Opposed bounds.** One alternative excludes 5 and more, the other 5 and less. Together that is 5 alone. Each has a guard 1, and they are two guards of the query. -/
 /--
-info: how much is excluded: 5 is no result. This evidence says nothing about any other number
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueGuard, valueGuard); witnessed at the canonical valuation of the input)
+reason: each of the 2 alternatives excludes it:
+  alternative 1 (left): the one preimage 5 of the private unknown fails guard 1: a ≤ low (5 ≤ 3) is false
+  alternative 2 (right): the one preimage 5 of the private unknown fails guard 1: high ≤ a (7 ≤ 5) is false
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: 5 is no result. This evidence says nothing about any other number
 alternative 1 of 2: none is 5 or more, by guard 1:
   guard 1: a ≤ 3
   in 2 cases:
@@ -33,11 +38,16 @@ alternative 2 of 2: none is 5 or less, by guard 1 (guard 2 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 apart.reply (.value (apart.input 3 7) (.ofNat 5)) runA
+#logic_neg_show (explaining) apart.reply (.value (apart.input 3 7) (.ofNat 5)) runA
 
 /-! **An alternative without a result.** The table's evidence is about the number 5 only, and so is what is said of this alternative. -/
 /--
-info: how much is excluded: 5 is no result. This evidence says nothing about any other number
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueClash(guard 1, private numbers at least 5, 6), valueClash(guard 1, private numbers at least 5, 0)); witnessed at the canonical valuation of the input)
+reason: each of the 2 alternatives excludes it:
+  alternative 1 (left): the value fixes one private unknown, and with it guard 1 fails at a = 5 and b = 6 and above, where the other guards allow nothing smaller
+  alternative 2 (right): the value fixes one private unknown, and with it guard 1 fails at a = 5 and b = 0 and above, where the other guards allow nothing smaller
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: 5 is no result. This evidence says nothing about any other number
 alternative 1 of 2: none is 5, by guards 1 and 2:
   guard 1: b ≤ a
   guard 2: a + 1 ≤ b
@@ -54,11 +64,16 @@ alternative 2 of 2: none is 5 or more, by guard 1 (guard 3 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 empty.reply (.value (empty.input 3) (.ofNat 5)) runE
+#logic_neg_show (explaining) empty.reply (.value (empty.input 3) (.ofNat 5)) runE
 
 /-! Where the evidence is about the guards alone, the alternative takes nothing away. -/
 /--
-info: how much is excluded: no result is 1 or less
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueClash(guard 1, private numbers at least 1, 0), guardsClash(guard 2, private numbers at least 0, 5)); witnessed at the canonical valuation of the input)
+reason: each of the 2 alternatives excludes it:
+  alternative 1 (left): the value fixes one private unknown, and with it guard 1 fails at a = 1 and b = 0 and above, where the other guards allow nothing smaller
+  alternative 2 (right): no result, since guard 2 fails at private numbers 0, 5 and above, where the other guards allow nothing smaller
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: no result is 1 or less
 alternative 1 of 2: none is 1 or less, by guard 1:
   guard 1: 5 ≤ a
   in 2 cases:
@@ -73,11 +88,16 @@ alternative 2 of 2: no result, by guards 1 and 2 (guards 3 and 4 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 M8Client.unreadSide.reply (.value (M8Client.unreadSide.input 5 3) (.ofNat 1)) M8Client.runU
+#logic_neg_show (explaining) M8Client.unreadSide.reply (.value (M8Client.unreadSide.input 5 3) (.ofNat 1)) M8Client.runU
 
 /-! **A guard before the choice** has the same place for both, and the guards after it don't. -/
 /--
-info: how much is excluded: no result is 4 or less
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueClash(guard 1, private numbers at least 4, 0), valueClash(guard 2, private numbers at least 6, 4)); witnessed at the canonical valuation of the input)
+reason: each of the 2 alternatives excludes it:
+  alternative 1 (left): the value fixes one private unknown, and with it guard 1 fails at a = 4 and b = 0 and above, where the other guards allow nothing smaller
+  alternative 2 (right): the value fixes one private unknown, and with it guard 2 fails at a = 6 and b = 4 and above, where the other guards allow nothing smaller
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: no result is 4 or less
 alternative 1 of 2: none is 4 or less, by guard 1:
   guard 1: 6 ≤ a
   in 2 cases:
@@ -93,11 +113,17 @@ alternative 2 of 2: none is 4 or less, by guards 1 and 2 (guards 1 and 4 of the 
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 before.reply (.value (before.input 6) (.ofNat 4)) runB
+#logic_neg_show (explaining) before.reply (.value (before.input 6) (.ofNat 4)) runB
 
 /-! **Three alternatives**, one with cases. The last one is the number `k` and has no guards. With `k = 5` a side is excluded, with `k = 0` only the number. -/
 /--
-info: how much is excluded: no result is 1 or less
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueClash(tree of 5 nodes, 4 cases refuted), valueClash(guard 1, private numbers at least 1, 0, 0), outsideImage); witnessed at the canonical valuation of the input)
+reason: each of the 3 alternatives excludes it:
+  alternative 1 (left): with the value's equation, each way to share out what a guard lacks is refuted (tree of 5 nodes, 4 cases refuted)
+  alternative 2 (right, left): the value fixes one private unknown, and with it guard 1 fails at a = 1, x = 0 and y = 0 and above, where the other guards allow nothing smaller
+  alternative 3 (right, right): no preimage: the one result at this input is 5
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: no result is 1 or less
 alternative 1 of 3: none is 1 or less, by guards 1, 2 and 3:
   guard 1: 3 ≤ x + y
   guard 2: x ≤ a
@@ -117,9 +143,15 @@ alternative 3 of 3: none is 1 or less, whatever its guards say
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 three.reply (.value (three.input 5) (.ofNat 1)) runT
+#logic_neg_show (explaining) three.reply (.value (three.input 5) (.ofNat 1)) runT
 /--
-info: how much is excluded: 1 is no result. This evidence says nothing about any other number
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueClash(tree of 5 nodes, 4 cases refuted), valueClash(guard 1, private numbers at least 1, 0, 0), outsideImage); witnessed at the canonical valuation of the input)
+reason: each of the 3 alternatives excludes it:
+  alternative 1 (left): with the value's equation, each way to share out what a guard lacks is refuted (tree of 5 nodes, 4 cases refuted)
+  alternative 2 (right, left): the value fixes one private unknown, and with it guard 1 fails at a = 1, x = 0 and y = 0 and above, where the other guards allow nothing smaller
+  alternative 3 (right, right): no preimage: the one result at this input is 0
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: 1 is no result. This evidence says nothing about any other number
 alternative 1 of 3: none is 1 or less, by guards 1, 2 and 3:
   guard 1: 3 ≤ x + y
   guard 2: x ≤ a
@@ -139,11 +171,16 @@ alternative 3 of 3: none is 1 or more, whatever its guards say
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 three.reply (.value (three.input 0) (.ofNat 1)) runT
+#logic_neg_show (explaining) three.reply (.value (three.input 0) (.ofNat 1)) runT
 
 /-! **Any result**, with a cycle in the second alternative that is one sum. -/
 /--
-info: how much is excluded: there is no result at all
+info: certified: no result at this input, by the rule alternatives (tree alternatives(guardsClash(guard 2, private numbers at least 5, 0), guardsClash(cycle of 2 differences)); every total output excluded)
+reason: none of the 2 alternatives has a result:
+  alternative 1 (left): no result, since guard 2 fails at private numbers 5, 0 and above, where the other guards allow nothing smaller
+  alternative 2 (right): no result, since the guards contradict one another: b ≥ a (guard 1), a ≥ b + 1 (guard 2); together b ≥ b + 1
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: there is no result at all
 alternative 1 of 2: no result, by guards 1 and 2:
   guard 1: 5 ≤ a
   guard 2: a ≤ 3
@@ -156,11 +193,16 @@ alternative 2 of 2: no result, by guards 1 and 2 (guards 3 and 4 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 M8Client.sides.replyAny (Request.any (M8Client.sides.input 5 3)) M8Client.runD
+#logic_neg_show (explaining) M8Client.sides.replyAny (Request.any (M8Client.sides.input 5 3)) M8Client.runD
 
 /-! **One name for a choice**, read by both guards: the same guards say other things in each alternative. -/
 /--
-info: how much is excluded: no result is 1 or less
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueGuard, valueGuard); witnessed at the canonical valuation of the input)
+reason: each of the 2 alternatives excludes it:
+  alternative 1 (left): the one preimage 1 of the private unknown fails guard 2: lo + 1 ≤ a (3 + 1 ≤ 1) is false
+  alternative 2 (right): the one preimage 0 of the private unknown fails guard 2: lo ≤ a (3 ≤ 0) is false
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: no result is 1 or less
 alternative 1 of 2: none is 1 or less, by guard 2:
   guard 2: 4 ≤ a
   in 2 cases:
@@ -174,19 +216,29 @@ alternative 2 of 2: none is 1 or less, by guard 2:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 M8Client.readTwice.reply (.value (M8Client.readTwice.input 3) (.ofNat 1)) M8Client.runR
+#logic_neg_show (explaining) M8Client.readTwice.reply (.value (M8Client.readTwice.input 3) (.ofNat 1)) M8Client.runR
 
 /-! **Evidence that can't be read** is named, and nothing is said of the query. The result of the second alternative is `x + x`. -/
 /--
-info: how much is excluded isn't said, since not every alternative's evidence can be read:
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueGuard, outsideImage); witnessed at the canonical valuation of the input)
+reason: each of the 2 alternatives excludes it:
+  alternative 1 (left): the one preimage 1 of the private unknown fails guard 2: 6 * x = size (6 * 1 = 0) is false
+  alternative 2 (right): no preimage: every result at this input is a multiple of 2
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded isn't said, since not every alternative's evidence can be read:
   alternative 2 (outsideImage): the evidence goes over the numbers that give this one value, so it is about no other
 -/
 #guard_msgs in
-#logic_m191 M180Client.boxes.reply (.value (M180Client.boxes.input 0) (.ofNat 1)) M180Client.run
+#logic_neg_show (explaining) M180Client.boxes.reply (.value (M180Client.boxes.input 0) (.ofNat 1)) M180Client.run
 
 /-! **Two guards that push each other up** without an end: with the number in place it comes to one. -/
 /--
-info: how much is excluded: 5 is no result. This evidence says nothing about any other number
+info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueClash(guard 1, private numbers at least 5, 0), valueClash(guard 1, private numbers at least 5, 5)); witnessed at the canonical valuation of the input)
+reason: each of the 2 alternatives excludes it:
+  alternative 1 (left): the value fixes one private unknown, and with it guard 1 fails at a = 5 and b = 0 and above, where the other guards allow nothing smaller
+  alternative 2 (right): the value fixes one private unknown, and with it guard 1 fails at a = 5 and b = 5 and above, where the other guards allow nothing smaller
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded: 5 is no result. This evidence says nothing about any other number
 alternative 1 of 2: none is 5 or more, by guard 1:
   guard 1: a ≤ 3
   in 2 cases:
@@ -202,12 +254,17 @@ alternative 2 of 2: none is 5, by guard 1 (guard 2 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m191 odd.reply (.value (odd.input 3) (.ofNat 5)) runO
+#logic_neg_show (explaining) odd.reply (.value (odd.input 3) (.ofNat 5)) runO
 
-/-! Without evidence for alternatives nothing is said. -/
-/-- info: how much is excluded isn't said here: the answer has no evidence for alternatives -/
+/-! Where the number is a result there is no evidence, and nothing to explain. -/
+/--
+info: has a result: 2, with a = 2 (checked: every guard holds there, and the result is the requested value)
+the result is alternative 1 of 2 (left)
+cuts of the round, beside the outcome: budget cut at stage 2
+how much is excluded isn't said: the table has no evidence at this request
+-/
 #guard_msgs in
-#logic_m191 apart.reply (.value (apart.input 3 7) (.ofNat 2)) runA
+#logic_neg_show (explaining) apart.reply (.value (apart.input 3 7) (.ofNat 2)) runA
 
 section Damaged
 

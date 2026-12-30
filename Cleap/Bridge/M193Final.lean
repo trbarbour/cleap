@@ -6,9 +6,9 @@ import Cleap.Bridge.M186Shares
 doc/TASK-LEAN-AFTER-1440.md M193; doc/reports/REPORT-M193.md. Where every alternative of a query has a contradiction, the kernel checks them all at once, and only then "no result" is said. This joint check starts with what the alternatives left of the fast way.
 A search can't be stopped. So one that is over its part leaves nothing, and contradictions that are there are thrown away.
 
-* `Reserve`: what the joint check may use, as a pure function. `rest` is the command's, all that is left. `part` is **the one reserve that this step tries**: all that is left, and never less than an equal part of an alternative. That is the rule of
+* `Reserve`: what the joint check may use, as a pure function. `rest` is all that is left, the command's until step M193A. `part` is **the one reserve that this step tries**, the command's since then: all that is left, and never less than an equal part of an alternative. That is the rule of
   `M186Policy.remaining`, for one more piece of work, so there is no new number.
-* `search`, `answer`, `respond`: `M186Shares`' private copies, with the reserve as a parameter. With `rest` they are meant to be the command, which the tests and the measurement compare.
+* `search`, `answer`, `respond`: `M186Shares`' private copies, with the reserve as a parameter. With `part` they are meant to be the command, and were that with `rest` before step M193A.
 * `total_within`: **the bound, with every overshoot in it**. `cut_nothing`: a reserve that is only kept back from the alternatives is gone as soon as they are over by as much.
 
 No command reads this module.
@@ -29,13 +29,13 @@ open Cleap.Bridge.M186Shares (Piece Note noted one ending confirms?)
 /-- **The heartbeats for the joint check**: of `limit` for the fast way, `used` are gone after `all` alternatives. -/
 def Reserve : Type := (limit used all : Nat) → Nat
 
-/-- What is left: the command's. -/
+/-- What is left: the command's until step M193A. -/
 def rest : Reserve := fun limit used _ => limit - used
 
 /-- **What is left, and never less than an equal part.** -/
 def part : Reserve := fun limit used all => remaining limit used all 0
 
-/-- The check never has less than in the command. -/
+/-- The check never has less than what is left. -/
 theorem rest_le_part (limit used all : Nat) : rest limit used all ≤ part limit used all := Nat.le_max_left _ _
 
 /-- **And never less than an equal part**, whatever the alternatives used. -/
@@ -111,10 +111,16 @@ def withReserve {α : Type} (r : Reserve) (all : Nat) (x : MetaM α) : MetaM α 
   withTheReader Core.Context (fun c => { c with initHeartbeats := now, maxHeartbeats := if c.maxHeartbeats = 0 then 0 else max 1 (r c.maxHeartbeats (now - c.initHeartbeats) all) }) x
 
 /-- `M186Shares.search` with the command's policy, and a reserve. -/
-def search (r : Reserve) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List Way) : ExceptT First MetaM Choice := do
+def search (r : Reserve) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) : ExceptT First MetaM Choice := do
+  let all := (ws.filterMap id).length
   let mut parts : List Part := []
+  let mut before := 0
   for (w, i) in ws.zipIdx do
-    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining ws.length i (noted note (.way i) ending fun kernel => (one kernel watch q lim i w).run)
+    let some w := w
+      | parts := parts ++ [.unread]
+        continue
+    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (noted note (.way i) ending fun kernel => (one kernel watch q lim i w).run)
+    before := before + 1
     match ← (liftM tried : ExceptT First MetaM _) with
     | .ok (.inr (us, n)) => return .yes i ws.length w.names us n
     | .ok (.inl l) => parts := parts ++ [.no l]
@@ -123,7 +129,7 @@ def search (r : Reserve) (note : Note) (watch : Watch) (q : Question MetaM) (lim
     match ← (within (ε := First) (fun s => return ⟨.spent s, .check, []⟩) do watch .check; confirms? kernel (← c)).run with
     | .ok w => return w.map (⟨·, .check, []⟩)
     | .error f => return some f
-  let nos := parts.filterMap fun | .no l => some l | .open _ => none
+  let nos := parts.filterMap fun | .no l => some l | .open _ | .unread => none
   if nos.length = ws.length then
     if let some f ← (liftM (withReserve r ws.length (checked .joint (q.claimNo nos))) : ExceptT First MetaM _) then throwThe First f
     return q.no nos

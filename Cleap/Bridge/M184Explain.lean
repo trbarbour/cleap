@@ -11,7 +11,7 @@ Here that is added to the reply, with the names of the query and the places of t
 #logic_neg_show (explaining) ans
 ```
 
-prints the reply of `#logic_neg_show ans` and then the explanation, or why there is none. The command without the word is in `Cleap.Bridge.NegTableGen`, with its own elaborator, and nothing here is part of it. The explanation is there wherever `Cleap.Bridge.NegFind` is imported.
+prints the reply of `#logic_neg_show ans` and then the explanation, or why there is none. Its elaborator is in `Cleap.Bridge.M191Explain`, which also has the explanation for a query with a choice. The command without the word is in `Cleap.Bridge.NegTableGen`, with its own elaborator, and nothing here is part of it. The explanation is there wherever `Cleap.Bridge.NegFind` is imported.
 
 **The reply is finished before the explanation begins**, so nothing that happens there can change it. The tree isn't trusted: Lean's kernel computes `explain` on the query's own term, input and value (`explain_ok`), and an explanation that it doesn't accept isn't shown. One that isn't finished within Lean's limits isn't shown either.
 -/
@@ -162,13 +162,14 @@ def reasonText : Why → String
 /-- Why there is no explanation. -/
 def withheld (form reason : String) : String := s!"how much is excluded isn't said ({form}): {reason}"
 
-/-- **The explanation of a table's answer**, or why there is none. A limit of Lean's withholds it. -/
-def explanation (a : Asked) : MetaM String := do
+/-- **The explanation of a table's answer**, or why there is none. `choice` says it where the evidence has a part for each alternative of a choice (step M191). A limit of Lean's withholds either. -/
+def explanation (a : Asked) (choice : MetaM String) : MetaM String := do
   let run : MetaM String := do
     let names ← NegTableGen.operandNames a.type.getAppArgs
     let (form, r) ← convertAnswer a
     match r with
     | .error (.why .noEvidence) => return s!"how much is excluded isn't said: {reasonText .noEvidence}"
+    | .error (.why .choice) => choice
     | .error (.why w) => return withheld form (reasonText w)
     | .error (.refused r) => return withheld form r.text
     | .error .kernel => return withheld form "the kernel didn't accept the explanation"
@@ -185,17 +186,5 @@ def explanation (a : Asked) : MetaM String := do
 /-- What `#logic_neg_show` says of an answer that is elaborated already. `M184Tests` stops if the command's own text is made in another way. -/
 def shownText (a : Asked) : TermElabM String := do
   a.text (← tryCatchRuntimeEx a.settle? fun _ => return none)
-
-/-- **The reply of `#logic_neg_show (explaining) e`.** The answer is elaborated once: a limit that is reached while the explanation is made can't cost the reply. -/
-def replyText (e : Term) : TermElabM String := do
-  let a ← NegShow.ask e
-  let reply ← shownText a
-  return s!"{reply}\n{← explanation a}"
-
-/-- `#logic_neg_show (explaining) e`. The syntax is in `Cleap.Bridge.NegExplaining`. -/
-@[command_elab NegExplaining.logicNegShowExplaining] def elabExplaining : Command.CommandElab := fun stx => do
-  Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
-  Cleap.Meta.Atomic.atomically do
-    logInfo (← Command.liftTermElabM (replyText ⟨stx[4]⟩))
 
 end Cleap.Bridge.M184Explain
