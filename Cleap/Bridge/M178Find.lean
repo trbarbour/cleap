@@ -2,9 +2,9 @@ import Cleap.Bridge.M174Divide
 import Cleap.Bridge.M178Ways
 
 /-!
-# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178 and M178A)
+# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A and M179A)
 
-doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/trace/M178A.md. For a request for any result, where each alternative of the query is one that step M163 reads:
+doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/trace/M178A.md. For a request for any result, where each alternative of the query is one that step M163 reads. `Cleap.Bridge.M179Find` asks for one value by the same search:
 
 * **Each alternative has a search of its own**, with the command's limits and an equal part of the heartbeats of the fast way. So no alternative can take the time of another.
 * The first alternative with a result is the reply, and the kernel checks it on the whole query (`M178Ways.shows`). An alternative before it that had no answer doesn't matter then.
@@ -97,13 +97,36 @@ def claimNo (t : Target) (k : Known) (ls : List Lacking) : MetaM Claim := do
 
 /-! ## The search -/
 
-/-- **What became of an alternative that has shown no result.** `open` is one of which nothing is known. -/
+/-- **What is asked of the alternatives**: any result, or one value (step M179). The search is the same for both. `μ` is always `MetaM`. It is a parameter so that the theorems which Lean makes for this type don't speak of `MetaM`. -/
+structure Question (μ : Type → Type) where
+  /-- The result at these private numbers of an alternative, or `none` if it can't be computed. -/
+  result : List Nat → Nat → μ (Option Nat)
+  claimYes : Nat → List Nat → Nat → μ Claim
+  claimPart : Nat → Lacking → μ Claim
+  claimNo : List Lacking → μ Claim
+  /-- The answer where every alternative lacks what is asked for. -/
+  no : List Lacking → Choice
+  /-- "has no result", said of one alternative, and its contradiction. -/
+  lacks : String
+  text : Lacking → String
+
+/-- Any result. -/
+def anyResult (t : Target) (k : Known) : Question MetaM where
+  result us i := do return (← read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, mkRawNatLit i, k.nums, t.body])).join
+  claimYes := claimYes t k
+  claimPart := claimPart t k
+  claimNo := claimNo t k
+  no := .no
+  lacks := "has no result"
+  text := NegFind.Lacking.text
+
+/-- **What became of an alternative that hasn't shown what is asked for.** `open` is one of which nothing is known. -/
 inductive Part where
   | no (l : Lacking)
   | open (why : First)
 
-def Part.text (i k : Nat) : Part → String
-  | .no l => s!"{alternativeText i k} has no result, since these can't hold together (checked by the kernel):\n{l.text}"
+def Part.text {μ : Type → Type} (q : Question μ) (i k : Nat) : Part → String
+  | .no l => s!"{alternativeText i k} {q.lacks}, since these can't hold together (checked by the kernel):\n{q.text l}"
   | .open f => s!"{alternativeText i k} is open, since {f.text}"
 
 /-- `x` with one part in `k` of the heartbeats that the context allows, counted from now. -/
@@ -112,7 +135,7 @@ def withPart {α : Type} (k : Nat) (x : MetaM α) : MetaM α := do
   withTheReader Core.Context (fun c => { c with initHeartbeats := now, maxHeartbeats := if c.maxHeartbeats = 0 then 0 else max 1 (c.maxHeartbeats / k) }) x
 
 /-- One alternative, by itself: a contradiction that the kernel hasn't seen, or numbers with their result. -/
-def one (watch : Watch) (t : Target) (k : Known) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
+def one (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
   let ((found, barriers), spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
     watch .search
     let r := look w.names.length w.rows lim ()
@@ -123,18 +146,16 @@ def one (watch : Watch) (t : Target) (k : Known) (lim : M92Joint.Limits) (i : Na
   | .no D => return .inl ⟨w.names, w.rows, D⟩
   | .yes y =>
     let us := y.reverse
-    let some (some r) ← check do
-        watch .check
-        read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, mkRawNatLit i, k.nums, t.body])
+    let some r ← check do watch .check; q.result us i
       | throwThe First ⟨.unread "result", .check, []⟩
-    if let some w ← check do confirms? (← claimYes t k i us r) then throwThe First ⟨w, .check, []⟩
+    if let some w ← check do confirms? (← q.claimYes i us r) then throwThe First ⟨w, .check, []⟩
     return .inr (us, r)
 
-/-- **The alternatives in their order**, up to the first one with a result. -/
-def search (watch : Watch) (t : Target) (k : Known) (lim : M92Joint.Limits) (ws : List Way) : ExceptT First MetaM Choice := do
+/-- **The alternatives in their order**, up to the first one that has what is asked for. -/
+def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List Way) : ExceptT First MetaM Choice := do
   let mut parts : List Part := []
   for (w, i) in ws.zipIdx do
-    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart ws.length (one watch t k lim i w).run
+    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart ws.length (one watch q lim i w).run
     match ← (liftM tried : ExceptT First MetaM _) with
     | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
     | .ok (.inl l) => parts := parts ++ [.no l]
@@ -146,11 +167,11 @@ def search (watch : Watch) (t : Target) (k : Known) (lim : M92Joint.Limits) (ws 
   -- Contradictions are checked together if there is one for each alternative, and one by one otherwise.
   let nos := parts.filterMap fun | .no l => some l | .open _ => none
   if nos.length = ws.length then
-    if let some f ← checked (claimNo t k nos) then throwThe First f
-    return .no nos
+    if let some f ← checked (q.claimNo nos) then throwThe First f
+    return q.no nos
   let told ← parts.zipIdx.mapM fun (p, i) => do
-    let .no l := p | return p.text i ws.length
-    return ((← checked (claimPart t k i l)).elim p .open).text i ws.length
+    let .no l := p | return p.text q i ws.length
+    return ((← checked (q.claimPart i l)).elim p .open).text q i ws.length
   throwThe First ⟨.alternatives told, .search, []⟩
 
 end Cleap.Bridge.M178Find

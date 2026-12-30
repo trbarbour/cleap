@@ -1,10 +1,10 @@
-import Cleap.Bridge.M179Find
+import Cleap.Bridge.NegFind
 import Cleap.Tests.M178Tests
 
 /-!
-# Cleap.Tests.M179Tests: asking a query with choices between sums for one value (step M179)
+# Cleap.Tests.M179Tests: asking a query with choices between sums for one value (steps M179 and M179A)
 
-doc/TASK-LEAN-AFTER-1379.md M179; doc/reports/REPORT-M179.md. `both`, `one`, `named`, `stops` and `inner` are step M178's.
+doc/TASK-LEAN-AFTER-1379.md M179; doc/reports/REPORT-M179.md, doc/reports/REPORT-M179A.md. `both`, `one`, `named`, `stops` and `inner` are step M178's.
 -/
 
 open Cleap.Std (N)
@@ -24,13 +24,13 @@ info: has a result: 8, by alternative 2 of 2, with a = 4
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find one.replyAny (Request.any (one.input 7)) runO
+#logic_neg_find one.replyAny (Request.any (one.input 7)) runO
 /--
 info: has a result: 8, by alternative 2 of 2, with a = 4
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find one.reply (Request.value (one.input 7) (.ofNat 8)) runO
+#logic_neg_find one.reply (Request.value (one.input 7) (.ofNat 8)) runO
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -42,7 +42,23 @@ alternative 2 of 2, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find one.reply (Request.value (one.input 7) (.ofNat 9)) runO
+#logic_neg_find one.reply (Request.value (one.input 7) (.ofNat 9)) runO
+
+/-! How an input has to change is said for any result only. -/
+
+/--
+info: this value is excluded, since no alternative has it:
+alternative 1 of 2, since these can't hold together:
+  guard 1: a ≤ 3
+  guard 2: 7 ≤ a
+alternative 2 of 2, since these can't hold together:
+  the requested value: 2·a ≤ 9
+  the requested value: 9 ≤ 2·a
+need: how it has to change is only said for a request for any result (`Request.any`)
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find (changing := need) one.reply (Request.value (one.input 7) (.ofNat 9)) runO
 
 /-! With 7 needed `both` has no result at all. Step M178's tests have the same request, and there the command asks the table in vain. -/
 
@@ -57,13 +73,13 @@ alternative 2 of 2, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find both.reply (Request.value (both.input 7) (.ofNat 6)) runB
+#logic_neg_find both.reply (Request.value (both.input 7) (.ofNat 6)) runB
 /--
 info: has a result: 6, by alternative 2 of 2, with a = 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find both.reply (Request.value (both.input 6) (.ofNat 6)) runB
+#logic_neg_find both.reply (Request.value (both.input 6) (.ofNat 6)) runB
 
 /-! ## Two alternatives with the same value
 
@@ -81,13 +97,13 @@ info: has a result: 6, by alternative 1 of 2, with a = 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find twice.reply (Request.value (twice.input 2) (.ofNat 6)) runT
+#logic_neg_find twice.reply (Request.value (twice.input 2) (.ofNat 6)) runT
 /--
 info: has a result: 9, by alternative 2 of 2, with a = 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find twice.reply (Request.value (twice.input 3) (.ofNat 9)) runT
+#logic_neg_find twice.reply (Request.value (twice.input 3) (.ofNat 9)) runT
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -99,7 +115,7 @@ alternative 2 of 2, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find twice.reply (Request.value (twice.input 3) (.ofNat 7)) runT
+#logic_neg_find twice.reply (Request.value (twice.input 3) (.ofNat 7)) runT
 
 /-! **Both witnesses are accepted**, each for its own alternative only. -/
 
@@ -122,7 +138,7 @@ for another number: refused
 -/
 #guard_msgs in
 run_elab do
-  let a ← NegShow.ask (← `(twice.reply (Request.value (twice.input 2) (.ofNat 6)) runT)) M179Find.findCmd
+  let a ← NegShow.ask (← `(twice.reply (Request.value (twice.input 2) (.ofNat 6)) runT)) NegFind.findCmd
   let t ← NegFind.Target.of a
   let k ← t.known
   let verdict (what : String) (c : MetaM NegShow.Claim) : MetaM String := do
@@ -130,10 +146,10 @@ run_elab do
   let c := M179Find.claimYes t k
   logInfo ("\n".intercalate [← verdict "alternative 1, a = 3" (c 0 [3] 6), ← verdict "alternative 2, a = 2" (c 1 [2] 6), ← verdict "alternative 1, a = 2" (c 0 [2] 6), ← verdict "alternative 2, a = 2, said to be 7" (c 1 [2] 7),
     ← verdict "alternative 1, a = 2, which gives another number than the one that was asked for" (c 0 [2] 4), ← verdict "alternative 3" (c 2 [3] 6)])
-  let b ← NegShow.ask (← `(twice.reply (Request.value (twice.input 3) (.ofNat 7)) runT)) M179Find.findCmd
+  let b ← NegShow.ask (← `(twice.reply (Request.value (twice.input 3) (.ofNat 7)) runT)) NegFind.findCmd
   let t ← NegFind.Target.of b
   let k ← t.known
-  let .value (.no m ps@([p, q])) ← M179Find.respond b | throwError "no contradiction"
+  let .done (.choice (.excluded m ps@([p, q]))) ← NegFind.respond b | throwError "no contradiction"
   let c := M179Find.claimNo t k
   logInfo ("\n".intercalate [← verdict "both" (c m ps), ← verdict "the first only" (c m [p]), ← verdict "the second only" (c m [q]), ← verdict "exchanged" (c m [q, p]), ← verdict "the first twice" (c m [p, p]),
     ← verdict "one too many" (c m [p, q, q]), ← verdict "for another number" (c 6 ps)])
@@ -154,7 +170,7 @@ info: has a result: 5, by alternative 2 of 2, with p = 1 and p#2 = 4
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find alike.reply (Request.value (alike.input 1) (.ofNat 5)) runL
+#logic_neg_find alike.reply (Request.value (alike.input 1) (.ofNat 5)) runL
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -167,7 +183,7 @@ alternative 2 of 2, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find alike.reply (Request.value (alike.input 1) (.ofNat 6)) runL
+#logic_neg_find alike.reply (Request.value (alike.input 1) (.ofNat 6)) runL
 
 /-! ## An alternative whose search stops
 
@@ -188,7 +204,7 @@ alternative 2 of 2, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find stops.reply (Request.value (stops.input 4) (.ofNat 6)) runS
+#logic_neg_find stops.reply (Request.value (stops.input 4) (.ofNat 6)) runS
 
 @[logic] def stuck : N :=
   let need : N := free; let a : N := free; let b : N := free; let x : N := free; let y : N := free
@@ -202,7 +218,7 @@ info: has a result: 5, by alternative 2 of 2, with a = 0, b = 0, x = 0 and y = 5
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find stuck.reply (Request.value (stuck.input 4) (.ofNat 5)) runK
+#logic_neg_find stuck.reply (Request.value (stuck.input 4) (.ofNat 5)) runK
 /--
 info: undecided by the fast search:
 alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
@@ -216,7 +232,7 @@ reason: alternative 1 is undecided
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#m179_find stuck.reply (Request.value (stuck.input 4) (.ofNat 6)) runK
+#logic_neg_find stuck.reply (Request.value (stuck.input 4) (.ofNat 6)) runK
 
 /-! ## Eight alternatives and nine -/
 
@@ -241,7 +257,7 @@ info: has a result: 9, by alternative 6 of 8, with a = 1 and b = 4
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find eight.reply (Request.value (eight.input 2) (.ofNat 9)) run8
+#logic_neg_find eight.reply (Request.value (eight.input 2) (.ofNat 9)) run8
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 8, since these can't hold together:
@@ -272,7 +288,7 @@ alternative 8 of 8, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find eight.reply (Request.value (eight.input 2) (.ofNat 7)) run8
+#logic_neg_find eight.reply (Request.value (eight.input 2) (.ofNat 7)) run8
 /--
 info: asked the query's table, as `#logic_neg_show` does, since its choices give 9 alternatives, more than the fast search takes:
 has a result: 13, with a = 0, b = 4 and c = 9 (checked: every guard holds there, and the result is the requested value)
@@ -280,7 +296,7 @@ the result is alternative 6 of 9 (right, left, right, right)
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#m179_find nine.reply (Request.value (nine.input 2) (.ofNat 13)) run9
+#logic_neg_find nine.reply (Request.value (nine.input 2) (.ofNat 13)) run9
 
 /-! ## What stays with the command
 
@@ -291,7 +307,7 @@ info: has a result: 4, by alternative 2 of 2, with a = 1 and b = 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m179_find named.reply (Request.value (named.input 4) (.ofNat 4)) runN
+#logic_neg_find named.reply (Request.value (named.input 4) (.ofNat 4)) runN
 /--
 info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
 unanswered: no rule of the table applies (the checker is exact for the table at this input)
@@ -299,7 +315,7 @@ reason: alternative 1 is undecided: the result is not read (a sum of numbers tha
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#m179_find inner.reply (Request.value (inner.input 6) (.ofNat 6)) runI
+#logic_neg_find inner.reply (Request.value (inner.input 6) (.ofNat 6)) runI
 
 /-! ## No proof uses the axiom of choice -/
 

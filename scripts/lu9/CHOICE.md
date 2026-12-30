@@ -118,24 +118,25 @@ lake env lean "$work/Grant.lean"
 ```
 
 ```text
-asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-has a result: 4, with ada = 0, ben = 0 and agency = 4 (checked: every guard holds there, and the result is the requested value)
-the result is alternative 2 of 2 (right)
+has a result: 4, by alternative 2 of 2, with ada = 0, ben = 0 and agency = 4
 ```
 
 ```text
-asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: alternative 1 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
+this value is excluded, since no alternative has it:
+alternative 1 of 2, since these can't hold together:
+  guard 2: 1000 ≤ 95·ada + 130·ben + 250·agency
+  guard 3: agency ≤ 0
+  the requested value: ada + ben ≤ 5
+alternative 2 of 2, since these can't hold together:
+  guard 2: 95·ada + 130·ben + 250·agency ≤ 1000
+  the requested value: 5 ≤ agency
 ```
 
-Both replies begin with `asked the query's table`. The quick search doesn't take **one requested number** of a query with a choice, so Lean falls back on the query's table. That takes some seconds.
+- **A number that you have seen can be asked back**, and the same plan comes back with it.
+- For 5 there is a reason for each alternative again. Five shifts of your own people don't cost as much as 1000 euros, and five agency days cost more.
+- `this value is excluded` is about 5 only. You know that there is a plan with 4.
 
-- For 4 the table has the plan, and Lean checks it. This yes is as good as any other.
-- For 5 the table has no answer. **That isn't a no.** Here 5 is in fact impossible, but the reply doesn't say so.
-- The table doesn't always confirm a number that you have seen. In [the second desk session](../lu7/TRY.md#a-reply-that-proves-nothing) it leaves one open.
-
-**What to do:** say the number as a rule, before the choice, and ask for any result. Question 3 below tries it.
+You can also say the number as a rule, before the choice, and ask for any result. Question 3 below tries it.
 
 ## One alternative stays open
 
@@ -170,13 +171,14 @@ Read it in three steps:
 | `has a result … by alternative 2 of 2` | Proved: this plan keeps every rule. Nothing about the other alternative. | 1000 euros |
 | `no result at this input, since no alternative has one` | Proved: there is no plan at all, with a reason for each alternative. | 390 and 500 euros |
 | `alternative 1 of 2 is open` | Nothing is proved about this alternative. | own people, 3435 euros |
-| `asked the query's table` | The second way of asking. Read what comes after it. | 4: yes. 5: open |
+| `this value is excluded, since no alternative has it` | Proved: no plan has **this** result. Nothing about other results. | 5, for 1000 euros |
+| `asked the query's table` | The second way of asking. Read what comes after it. | 3435 euros: a plan |
 
 ## Your turn
 
 1. Take the query as it is, but leave out the outer brackets around the choice. What does Lean say about it, before any question? What does it answer for 390 euros, and why?
 2. Which of these grants work for 20 hours: 475, 480, 510? Decide on paper first.
-3. Can the desk be covered with exactly 5 shifts or days for 1000 euros? Make Lean settle it.
+3. Say the number of shifts or days as a rule, with an input `all`. Is 5 still impossible for 1000 euros? What is different in the reply?
 4. Ask for 20 hours and 4110 euros. What is proved, and what is open? Then find a plan with one more question. *Hint: a plan for many hours is also a plan for 20.*
 5. A course is offered in lengths of 3, 5, 8, 12, 15, 20, 24 and 30 hours. Write a query with one alternative for each, and an input `least`. Ask for 25 hours, and for 31. Then add a ninth offer of 40 hours and ask for 31 again. What changes at the beginning of the reply?
 

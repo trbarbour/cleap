@@ -259,12 +259,12 @@ The alternatives are counted from the left, so alternative 2 is the one in which
 
 ## A reply that proves nothing
 
-In that plan Ada works 5 hours. Can she do with 4 in all? Ask for exactly 5 too, which you have just seen:
+In that plan Ada works 5 hours. Can she do with 4 in all? This time ask the older command, `#logic_neg_show`, which looks the answer up in the query's table. Ask it for exactly 5 too, which you have just seen:
 
 ```sh
 cat >> "$work/OneDay.lean" <<'LEAN'
-#logic_neg_find tight.reply (Request.value (tight.input (adaDay := 4) (benDay := 4)) (.ofNat 4)) runTight
-#logic_neg_find tight.reply (Request.value (tight.input (adaDay := 4) (benDay := 4)) (.ofNat 5)) runTight
+#logic_neg_show tight.reply (Request.value (tight.input (adaDay := 4) (benDay := 4)) (.ofNat 4)) runTight
+#logic_neg_show tight.reply (Request.value (tight.input (adaDay := 4) (benDay := 4)) (.ofNat 5)) runTight
 LEAN
 lake env lean "$work/OneDay.lean"
 ```
@@ -281,14 +281,42 @@ unanswered: no rule of the table applies (the checker is exact for the table at 
 reason: alternative 2 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
 ```
 
-But the truth isn't the same. With 5 hours there is the plan above: Ada 1 and 4, Ben 4 and 0. With 4 there is none: if Ben is away on Monday, Ada needs 5 hours that day, and if Ben is away on Tuesday, Ada needs all 4 there and Ben can't do Monday's 5 alone. **An open reply is neither a no nor a yes.** It says only that this question wasn't settled: Lean doesn't yet search for one requested total when a query has a choice.
+But the truth isn't the same. You have seen a plan with 5 hours. **An open reply is neither a no nor a yes.** It says only that this question wasn't settled. `#logic_neg_find` asks about the query itself, and settles both:
+
+```sh
+cat >> "$work/OneDay.lean" <<'LEAN'
+#logic_neg_find tight.reply (Request.value (tight.input (adaDay := 4) (benDay := 4)) (.ofNat 4)) runTight
+#logic_neg_find tight.reply (Request.value (tight.input (adaDay := 4) (benDay := 4)) (.ofNat 5)) runTight
+LEAN
+lake env lean "$work/OneDay.lean"
+```
+
+```text
+this value is excluded, since no alternative has it:
+alternative 1 of 2, since these can't hold together:
+  guard 1: aMon ≤ 4
+  guard 5: 5 ≤ aMon + bMon
+  guard 7: bMon ≤ 0
+alternative 2 of 2, since these can't hold together:
+  guard 3: bMon ≤ 4
+  guard 5: 5 ≤ aMon + bMon
+  guard 6: 4 ≤ aTue + bTue
+  guard 7: bTue ≤ 0
+  the requested value: aMon + aTue ≤ 4
+```
+
+```text
+has a result: 5, by alternative 2 of 2, with aMon = 1, aTue = 4, bMon = 4 and bTue = 0
+```
+
+If Ben is away on Monday, Ada needs 5 hours that day and has 4. If Ben is away on Tuesday, Ada needs all 4 there, and Ben can't do Monday's 5 alone. `#logic_neg_find` can have an open reply too, when its search stops at a limit.
 
 | Reply | What it means | Here |
 | --- | --- | --- |
 | `has a result` | Proved: this plan keeps every rule. | Monday needs 5, 9 hours in all |
 | `this value is excluded` | Proved: no plan has **this** result. | Monday needs 6, 9 hours in all |
 | `no result at this input` | Proved: there is **no plan at all**. | Monday needs 9 |
-| `unanswered`, `undecided` | **Open.** Nothing is proved either way. | Ada's 4 hours, and her 5 |
+| `unanswered`, `undecided` | **Open.** Nothing is proved either way. | Ada's 4 hours, and her 5, from the table |
 
 ## Good to know
 
