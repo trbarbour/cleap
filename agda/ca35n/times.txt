@@ -1,0 +1,60 @@
+processors 4, load before 0.97
+limits: 120 s, heap 3 GB; -rtsopts; one warm-up, then 7 rounds, the order mixed; none stopped or skipped
+elapsed: the whole process, with reading the request; live: the largest in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 5.8 (4.4-5.9) | 0.1 | 0.05
+1 numbers, all different | text, scan | 60.4 (56.1-79.4) | 131.8 | 4.62
+1 numbers, all different | text, index | 61.1 (56.5-77.1) | 131.8 | 4.60
+1 numbers, all different | references alone, scan | 54.6 (46.1-61.9) | 85.8 | 4.60
+1 numbers, all different | references alone, index | 60.7 (44.8-61.8) | 85.7 | 4.60
+1 numbers, all different | all keys to their ends | 51.6 (44.0-63.7) | 85.8 | 4.60
+16 numbers, all different | text, scan | 79.1 (62.2-90.2) | 139.8 | 4.62
+16 numbers, all different | text, index | 60.7 (57.1-79.7) | 139.8 | 4.61
+16 numbers, all different | references alone, scan | 59.8 (49.1-63.3) | 86.7 | 4.61
+16 numbers, all different | references alone, index | 47.7 (44.5-66.9) | 86.7 | 4.61
+16 numbers, all different | all keys to their ends | 51.4 (44.3-65.1) | 87.5 | 4.61
+64 numbers, all different | text, scan | 81.2 (70.5-101.8) | 165.3 | 4.63
+64 numbers, all different | text, index | 89.9 (64.0-97.5) | 165.1 | 4.61
+64 numbers, all different | references alone, scan | 50.7 (49.3-64.5) | 89.3 | 4.61
+64 numbers, all different | references alone, index | 59.9 (48.7-66.1) | 89.1 | 4.61
+64 numbers, all different | all keys to their ends | 58.4 (46.2-66.5) | 92.4 | 4.61
+256 numbers, all different | text, scan | 130.6 (105.4-144.1) | 269.8 | 4.64
+256 numbers, all different | text, index | 128.0 (92.5-130.4) | 265.9 | 4.66
+256 numbers, all different | references alone, scan | 75.5 (56.8-79.5) | 102.9 | 4.66
+256 numbers, all different | references alone, index | 72.0 (51.9-78.0) | 99.0 | 4.66
+256 numbers, all different | all keys to their ends | 59.8 (52.7-77.1) | 111.9 | 4.66
+1024 numbers, all different | text, scan | 303.0 (257.8-362.6) | 763.2 | 4.79
+1024 numbers, all different | text, index | 196.8 (188.1-267.6) | 670.8 | 4.72
+1024 numbers, all different | references alone, scan | 147.0 (136.8-191.8) | 238.9 | 4.72
+1024 numbers, all different | references alone, index | 78.3 (72.7-99.6) | 140.7 | 4.72
+1024 numbers, all different | all keys to their ends | 100.3 (75.1-107.5) | 188.6 | 4.72
+2048 numbers, all different | text, scan | 618.2 (578.2-823.0) | 1615.4 | 5.55
+2048 numbers, all different | text, index | 335.1 (319.1-442.3) | 1211.4 | 5.02
+2048 numbers, all different | references alone, scan | 398.6 (366.5-510.9) | 630.5 | 4.85
+2048 numbers, all different | references alone, index | 117.3 (95.8-151.3) | 208.0 | 4.85
+2048 numbers, all different | all keys to their ends | 124.9 (100.6-155.9) | 291.7 | 4.85
+1024 numbers from 256 | text, scan | 147.6 (136.0-197.9) | 334.2 | 4.78
+1024 numbers from 256 | text, index | 131.9 (129.1-184.5) | 341.5 | 7.87
+1024 numbers from 256 | references alone, scan | 119.5 (101.6-125.9) | 172.3 | 4.72
+1024 numbers from 256 | references alone, index | 132.9 (98.5-143.7) | 177.5 | 7.60
+1024 numbers from 256 | all keys to their ends | 94.7 (71.8-112.1) | 188.1 | 4.72
+1024 numbers from 16 | text, scan | 99.7 (87.9-128.4) | 178.1 | 4.81
+1024 numbers from 16 | text, index | 98.0 (85.2-123.5) | 213.1 | 4.73
+1024 numbers from 16 | references alone, scan | 87.1 (69.8-106.7) | 126.8 | 4.73
+1024 numbers from 16 | references alone, index | 73.1 (69.4-103.6) | 161.7 | 4.73
+1024 numbers from 16 | all keys to their ends | 94.4 (66.9-101.0) | 174.2 | 4.73
+1024 numbers from 1 | text, scan | 81.4 (73.9-104.9) | 159.5 | 4.82
+1024 numbers from 1 | text, index | 78.2 (72.5-100.3) | 197.6 | 4.76
+1024 numbers from 1 | references alone, scan | 82.3 (60.3-87.5) | 114.8 | 4.76
+1024 numbers from 1 | references alone, index | 86.4 (62.9-90.6) | 153.0 | 4.76
+1024 numbers from 1 | all keys to their ends | 64.4 (55.8-88.2) | 166.1 | 4.76
+1024 numbers from 80, 16 of them without a row | text, scan | 100.6 (98.2-144.3) | 212.3 | 4.80
+1024 numbers from 80, 16 of them without a row | text, index | 104.7 (99.8-132.6) | 235.4 | 4.73
+1024 numbers from 80, 16 of them without a row | references alone, scan | 106.6 (82.0-108.8) | 137.5 | 4.73
+1024 numbers from 80, 16 of them without a row | references alone, index | 107.6 (77.5-113.3) | 161.2 | 4.73
+1024 numbers from 80, 16 of them without a row | all keys to their ends | 72.5 (68.8-96.5) | 170.6 | 4.73
+1024 different numbers, 16 for each of 64 places | text, scan | 144.3 (114.7-157.5) | 229.6 | 4.86
+1024 different numbers, 16 for each of 64 places | text, index | 129.9 (102.4-145.1) | 258.5 | 4.75
+1024 different numbers, 16 for each of 64 places | references alone, scan | 85.2 (82.7-102.9) | 155.8 | 4.75
+1024 different numbers, 16 for each of 64 places | references alone, index | 102.6 (84.5-128.1) | 184.7 | 4.75
+1024 different numbers, 16 for each of 64 places | all keys to their ends | 96.3 (72.2-110.7) | 196.6 | 4.75
