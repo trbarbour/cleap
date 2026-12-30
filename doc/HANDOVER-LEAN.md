@@ -1,5 +1,19 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1508
+
+30 December 2026 · [Review](REVIEW-LEAN-AFTER-1508.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1508.md#dispatch) · [Main through #1569](https://github.com/trbarbour/cleap/tree/001d878051e87f7514eb0b44309bd2989dde4260)
+
+**Start here.** All 21 previous briefs have reports. LU11, M197–205 and REP180–190 can start independently. Reserve LU11 for usability. Prioritise M197–199, REP180–182 and REP185. Claude checks local ownership, schedules and merges.
+
+- **Try it.** [Getting started](GETTING-STARTED.md) · [Fix the request or change the input](../scripts/lu10/FIX.md) · [Answers](../scripts/lu10/ANSWERS.md). A first human trial is still wanted.
+- **Tim's decisions shipped.** #1564 repairs for a requested value, #1565 reserves time for checking joint exclusion, #1566 explains choices on request, #1567 reports both searches, #1568 searches readable alternatives and #1569 retries within repairs. Positive witnesses can still run out of checking time. An unread alternative blocks exclusion by that search.
+- **Advice.** Keep all six. Use M183 alone for the next conditional prototype. M195 repeated the aggregate at 0.999 but 100 days lost 122 ms. M189A gained 88 repair lines. Investigate 15 large slowdowns without a better reply. Preserve the 100 ms rule and exact integer bound tightening. M196 concerns first-round search after tightening, with explicit size limits.
+- **Seven fields.** [REP175A](reports/REPORT-REP175A.md) leaves four absent words, empty plus three absent, or broken views. Bounds remain **6,400–6,427**. The [mask note](NOTE-LEAN-1508-MASKS.md) has checked counts and proposed lemmas for broken views. REP176's regional 1,059 is script evidence, 1,055 proved.
+- **Other proofs.** Use nine tests under REP177's Many₂ only. Preserve REP178's two fuels and REP179's count by choice position. Continue bounded batches and leave I47 to its owner.
+
+Earlier assignments and pending decisions below are historical.
+
 ## Current checkpoint after #1440
 
 29 December 2026 (New York) · [Review](REVIEW-LEAN-AFTER-1440.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1440.md#dispatch) · [Lean base #1504](https://github.com/trbarbour/cleap/tree/9af8c3685439b64c221a5cb0a1358998bd9e1d58) · [Integration through #1506](integration/merge-log.md)
