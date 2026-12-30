@@ -1,0 +1,51 @@
+compared: 7033 families of blocks with up to 4 terms: the sparse agenda, the limits after each of its triples, the limit after each prefix of CA35G's agenda, and two budgets for each family
+  the dense agenda isn't empty: 5274
+    nothing in it has an empty pair: 2030
+    everything in it has one, so the sparse agenda is empty: 806
+    some have one and some don't: 2438
+  the lower limit rises: 4451
+    the last triple of the sparse agenda raises it: 3902
+      and is not the last one of the dense agenda: 1621
+triples: CA35G's agendas have 33245, the sparse ones 22244; of these, 257 have no mass although each pair has one
+until the last rise, all families together: 23464 triples of CA35G's agenda, 20735 of the sparse one, and 2729 that are free
+refused: 10 malformed requests
+the lower limit after so many triples, only where it rises. For CA35G's agenda, in brackets, how many of these triples have no empty pair:
+30 blocks, no pair empty; CA35G's: 406 triples; 1 rises; 0 (0): 0, 406 (406): 320; upper limit 320
+30 blocks, no pair empty; sparse: 406 triples; 1 rises; 0: 0, 406: 320; upper limit 320
+30 blocks, only pairs share tuples; CA35G's: 104 triples; 0 rises; 0 (0): 320; upper limit 320
+30 blocks, only pairs share tuples; sparse: 0 triples; 0 rises; 0: 320; upper limit 320
+30 blocks in different terms, 4 positions; CA35G's: 1034 triples; 4 rises; 0 (0): 0, 91 (91): 4, 276 (226): 8, 599 (429): 12, 800 (535): 16; upper limit 16
+30 blocks in different terms, 4 positions; sparse: 639 triples; 4 rises; 0: 0, 91: 4, 226: 8, 429: 12, 535: 16; upper limit 16
+30 blocks in different terms, 8 positions; CA35G's: 1034 triples; 4 rises; 0 (0): 0, 91 (91): 64, 276 (226): 128, 599 (429): 192, 800 (535): 256; upper limit 256
+30 blocks in different terms, 8 positions; sparse: 639 triples; 4 rises; 0: 0, 91: 64, 226: 128, 429: 192, 535: 256; upper limit 256
+60 blocks in different terms, 4 positions; CA35G's: 4509 triples; 4 rises; 0 (0): 0, 406 (406): 4, 1176 (976): 8, 2594 (1904): 12, 3445 (2365): 16; upper limit 16
+60 blocks in different terms, 4 positions; sparse: 2869 triples; 4 rises; 0: 0, 406: 4, 976: 8, 1904: 12, 2365: 16; upper limit 16
+what one request enters: blocks and joint blocks solved (masses), conditions told to the store (tell), steps to a place in the table of CA35G's agenda (at-three, at-two, at-one), pairs that are looked at (empty-pair),
+steps in the sparse table to change a place (put-) and to read one (found-), readings of the masses of pairs with their steps (pair-at), and rows that a triple is added to (add-to)
+Ways: k the masses of blocks and pairs, the forests and the limits before any triple, without an agenda; 0 the same with CA35G's agenda, but no triple solved; a with the sparse agenda, no triple solved; B all: CA35G's agenda and all its triples; S all: the sparse agenda and all its triples. So 0 less k, and a less k, is the table with its agenda, and B all less 0, and S all less a, is what comes after it
+family; way | answer | masses | tell | at-three | at-two | at-one | empty-pair | put-three | put-two | put-one | found-three | found-two | found-one | pair-at | add-to
+30 blocks, no pair empty; k | 0 320 60 | 465 | 2610 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22562 | 0
+30 blocks, no pair empty; 0 | 0 320 0 406 | 465 | 2610 | 1218 | 13398 | 13398 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22562 | 0
+30 blocks, no pair empty; a | 0 320 0 406 | 465 | 2610 | 0 | 0 | 0 | 2436 | 1218 | 13398 | 13398 | 812 | 8932 | 8932 | 33118 | 0
+30 blocks, no pair empty; B all | 320 320 406 0 | 871 | 7482 | 1218 | 13398 | 13398 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22562 | 1218
+30 blocks, no pair empty; S all | 320 320 406 0 | 871 | 7482 | 0 | 0 | 0 | 2436 | 1218 | 13398 | 13398 | 812 | 8932 | 8932 | 33118 | 1218
+30 blocks, only pairs share tuples; k | 320 320 60 | 465 | 5498 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22859 | 0
+30 blocks, only pairs share tuples; 0 | 320 320 0 104 | 465 | 5498 | 3048 | 624 | 3468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22859 | 0
+30 blocks, only pairs share tuples; a | 320 320 0 0 | 465 | 5498 | 0 | 0 | 0 | 416 | 0 | 0 | 0 | 0 | 0 | 0 | 26923 | 0
+30 blocks, only pairs share tuples; B all | 320 320 104 0 | 569 | 7866 | 3048 | 624 | 3468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22859 | 312
+30 blocks, only pairs share tuples; S all | 320 320 0 0 | 465 | 5498 | 0 | 0 | 0 | 416 | 0 | 0 | 0 | 0 | 0 | 0 | 26923 | 0
+30 blocks in different terms, 4 positions; k | 0 16 60 | 465 | 2640 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40741 | 0
+30 blocks in different terms, 4 positions; 0 | 0 16 0 1034 | 465 | 2640 | 5130 | 27634 | 27834 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40741 | 0
+30 blocks in different terms, 4 positions; a | 0 16 0 639 | 465 | 2640 | 0 | 0 | 0 | 4177 | 3445 | 17385 | 16728 | 1993 | 10696 | 10831 | 60121 | 0
+30 blocks in different terms, 4 positions; B all | 16 16 1034 0 | 1499 | 13889 | 5130 | 27634 | 27834 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40741 | 5170
+30 blocks in different terms, 4 positions; S all | 16 16 639 0 | 1104 | 9669 | 0 | 0 | 0 | 4177 | 3445 | 17385 | 16728 | 1993 | 10696 | 10831 | 60121 | 3195
+30 blocks in different terms, 8 positions; k | 0 256 60 | 465 | 4380 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40741 | 0
+30 blocks in different terms, 8 positions; 0 | 0 256 0 1034 | 465 | 4380 | 5130 | 27634 | 27834 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40741 | 0
+30 blocks in different terms, 8 positions; a | 0 256 0 639 | 465 | 4380 | 0 | 0 | 0 | 4177 | 3445 | 17385 | 16728 | 1993 | 10696 | 10831 | 60121 | 0
+30 blocks in different terms, 8 positions; B all | 256 256 1034 0 | 1499 | 23901 | 5130 | 27634 | 27834 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 40741 | 5170
+30 blocks in different terms, 8 positions; S all | 256 256 639 0 | 1104 | 16521 | 0 | 0 | 0 | 4177 | 3445 | 17385 | 16728 | 1993 | 10696 | 10831 | 60121 | 3195
+60 blocks in different terms, 4 positions; k | 0 16 120 | 1830 | 10680 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 324511 | 0
+60 blocks in different terms, 4 positions; 0 | 0 16 0 4509 | 1830 | 10680 | 22770 | 231424 | 232409 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 324511 | 0
+60 blocks in different terms, 4 positions; a | 0 16 0 2869 | 1830 | 10680 | 0 | 0 | 0 | 18007 | 15755 | 150695 | 147458 | 9053 | 91701 | 92361 | 462016 | 0
+60 blocks in different terms, 4 positions; B all | 16 16 4509 0 | 6339 | 59754 | 22770 | 231424 | 232409 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 324511 | 22545
+60 blocks in different terms, 4 positions; S all | 16 16 2869 0 | 4699 | 42239 | 0 | 0 | 0 | 18007 | 15755 | 150695 | 147458 | 9053 | 91701 | 92361 | 462016 | 14345
