@@ -2,9 +2,9 @@ import Cleap.Bridge.M180Nearest
 import Cleap.Bridge.M179Ways
 
 /-!
-# Cleap.Bridge.M188Fixed: how an input has to change so that one requested number is a result (step M188, an experiment)
+# Cleap.Bridge.M188Fixed: how an input has to change so that one requested number is a result (step M188)
 
-doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md. `#logic_neg_find (changing := x)` says how an input has to change so that there is any result. Here the user keeps the requested number, and asks how the input has to change for that one.
+doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md, doc/reports/REPORT-M188A.md. For a request for any result `#logic_neg_find (changing := x)` says how an input has to change so that there is one. Here the user keeps the requested number, and asks how the input has to change for that one.
 
 **The question about one number is the question about any result, for the query with one more guard.** `pin m e` is the query `e` with the guard "the result is `m`" at each of its results. So nothing has to be searched, read or proved again:
 
@@ -14,7 +14,7 @@ doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md. `#logic_neg_find (
 * `fixed_reading`: step M180's answer for `pin m e` says that. `again`: with the new number the request has a "yes".
 * `no_nearer`: a change for one number is never nearer than the change for any result.
 
-No rule, table or command uses this.
+`#logic_neg_find (changing := x)` uses this for a request for one value (step M188A).
 -/
 
 namespace Cleap.Bridge.M188Fixed

@@ -2,13 +2,13 @@ import Cleap.Bridge.M144Stops
 import Cleap.Bridge.M170Value
 import Cleap.Bridge.M182Retry
 import Cleap.Bridge.M179Find
-import Cleap.Bridge.M180Seek
+import Cleap.Bridge.M188Seek
 import Cleap.Bridge.M191Explain
 
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -22,7 +22,7 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
 * **The search** is an untrusted program with limits of its own (`commandLimits`). It gets each guard divided by the common divisor of its coefficients (step M174). If it stops because a division wasn't tried, a small second search gets the guards as they are written
   (step M182). An answer of the first one is never lost (`M182Retry.look_keeps`). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **A query with a choice between sums** is read as its alternatives, and each has a search of its own (step M178A). One with a result is enough, and "no result" needs evidence against each. One value is asked for in the same way (step M179A).
-* **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171), and have choices: then the nearest number over all alternatives is said, and which one has it (step M180A):
+* **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171), and have choices: then the nearest number over all alternatives is said, and which one has it (step M180A). In a request for one value, that value is kept, and the nearest number that has it as a result is said (step M188A):
 
 ```
 #logic_neg_find (changing := budget) ans
@@ -115,7 +115,7 @@ def respond (a : Asked) (lim : M92Joint.Limits := commandLimits) (part : Nat := 
   after watch a (← withShare part (answer watch a lim).run)
 
 /-- `#logic_neg_find e`, for an answer `e`: whether the query has a result at the request's input, or whether the requested value is one. It has the recursion depth of
-`#logic_neg_show`, for itself only, and declares nothing. `(changing := x)` before `e` names a public input. Where a request for any result has none, the reply then also says how far the nearest number of `x` with a result is, or that
+`#logic_neg_show`, for itself only, and declares nothing. `(changing := x)` before `e` names a public input. Where there is no result, or the requested value isn't one, the reply then also says how far the nearest number of `x` is that gives one, or that
 no number helps, while the other inputs stay as they are. -/
 syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ") ident ") ")? term : command
 
@@ -128,7 +128,7 @@ syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ")
         | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
         | _ => pure none
       match ← respond a, input with
-      | .done r, some (name, i) => logInfo (← M180Seek.replyText a name i r commandLimits)
+      | .done r, some (name, i) => logInfo (← M188Seek.replyText a name i r commandLimits)
       | r, _ => r.say findCmd
 
 end Cleap.Bridge.NegFind

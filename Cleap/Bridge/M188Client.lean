@@ -1,10 +1,9 @@
 import Cleap.Bridge.M180Client
-import Cleap.Bridge.M188Seek
 
 /-!
-# Cleap.Bridge.M188Client: queries for one requested number under a change, and a command (step M188, an experiment)
+# Cleap.Bridge.M188Client: queries for one requested number under a change (step M188)
 
-doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md. `#logic_m188 x, ans` prints the reply of `#logic_neg_find ans`, for a request for one value, with how input `x` has to change so that this value is a result. It is for the tests and isn't offered to users. Step M180's queries are used too.
+doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md. `Cleap.Tests.M188Tests` asks `#logic_neg_find (changing := x)` about them, for one value. Step M180's queries are used too.
 -/
 
 open Cleap.Std
@@ -40,19 +39,5 @@ namespace Cleap.Bridge.M188Client
   atom!(need ≤ t) &> atom!(a ≤ cap) &> atom!(b ≤ cap) &> t
 #logic_graph total public need cap
 #logic_neg_table total rules [guardAtom, letFree, guardsClash]
-
-/-! ## The command -/
-
-open Lean Elab in
-/-- `#logic_m188 x, ans`: the reply to `ans`, with how its input `x` has to change for the requested value. -/
-elab "#logic_m188 " x:ident ", " e:term : command => do
-  Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
-  Cleap.Meta.Atomic.atomically do
-    Command.liftTermElabM do
-      let a ← NegShow.ask e NegFind.findCmd
-      let i ← withRef x (NegFind.Change.named a x.getId)
-      match ← NegFind.respond a with
-      | .done r => logInfo (← M188Seek.replyText a (x.getId.eraseMacroScopes.toString) i r NegFind.commandLimits)
-      | r => r.say NegFind.findCmd
 
 end Cleap.Bridge.M188Client
