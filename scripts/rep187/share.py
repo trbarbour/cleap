@@ -23,6 +23,19 @@ Baseline: each case has all 13,700 weights, 60 KB of source, 43 s and 6.1 GB in 
    estimate for all 558, from the held-out case and from the sizes that the script finds. No full replay.
 Success: the held-out case takes a fifth of 43 s or less, and a fifth of the source. Budget: two hours of the programs.
 If the changes of a case are larger than that, this is the result, with the size.
+
+The first trial. Changes of one common vector are too many. The four known cases need 940 to 1,924 increases, and 5,315 to 8,440 of the
+13,700 tails have to be looked at, for a gain of less than one tail. Asking again with a price for each change that is used (four rounds)
+brought the case with 940 down to 532, with 3,166 tails: more than a fifth. A deep case has to gain five tails.
+
+The second plan, committed before its first run: share the walk, not the weights. All cases ask the same 13,700 x 7 demands, and the
+kernel's time goes into finding them, not into adding. So each demand gets one large number with a lane of 48 bits for each case, and one
+walk checks all cases. A lane has a weight of 16 bits, so a load is allowed if its number has no bit outside of a mask: 16 ones in a lane,
+none for a tail that the case has, 48 for one that it leaves out.
+2. `held`, once: the case as above, with its weights from the program of step REP176.
+3. Lean: one module with five lanes, the four known cases and the held-out one. Controls: a corrupted weight in one lane, and a case left out.
+   Then the time and memory of the same walk with 558 lanes, the five of them repeated, to estimate the full replay. Its source is counted,
+   not written. Success: as above, for each case.
 """
 import json
 import sys
