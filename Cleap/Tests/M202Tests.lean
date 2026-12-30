@@ -1,0 +1,264 @@
+import Cleap.Bridge.AddRefRec
+import Cleap.Bridge.M202Find
+
+/-!
+# Cleap.Tests.M202Tests: names that have unknowns of their own (step M202)
+
+doc/TASK-LEAN-AFTER-1508.md M202; doc/reports/REPORT-M202.md. `#m202_find` moves the unknowns and guards of a name's value in front of the query, and the kernel checks the reply on the query as it was written.
+-/
+
+open Cleap.Std (N)
+open Cleap.Source (Ctx Ty Tm Var Env Val Total Derives Rel)
+open Cleap.Bridge
+open Cleap.Bridge.NegTable
+open Cleap.Bridge.M202Front (front needs over Same)
+
+namespace Cleap.Tests.M202Tests
+
+/-! ## One name used twice
+
+`y` is one number, so `y + y` is even. -/
+
+@[logic] def twice : N :=
+  let sum : N := free
+  let y : N := (let z : N := free; atom!(z ≤ sum) &> atom!(3 ≤ z) &> z)
+  Cleap.Std.add y y
+#guard_msgs (drop info) in #logic_graph twice public sum
+#guard_msgs (drop info) in #logic_neg_table twice rules [guardAtom, letFree, freeN]
+def runT : RunReport twice.ctx twice.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
+cuts of the round, beside the outcome: budget cut at stage 2
+-/
+#guard_msgs in
+#logic_neg_find twice.replyAny (Request.any (twice.input 5)) runT
+/--
+info: has a result: 6, with z = 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find twice.replyAny (Request.any (twice.input 5)) runT
+/--
+info: no result at this input, since these can't hold together:
+  guard 1: z ≤ 2
+  guard 2: 3 ≤ z
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find twice.replyAny (Request.any (twice.input 2)) runT
+/--
+info: has a result: 8, with z = 4
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find twice.reply (Request.value (twice.input 5) (.ofNat 8)) runT
+/--
+info: this value is excluded, since these can't hold together:
+  the requested value: 2·z ≤ 7
+  the requested value: 7 ≤ 2·z
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find twice.reply (Request.value (twice.input 5) (.ofNat 7)) runT
+
+/-! ## Two names, each with a `z` of its own
+
+Now 7 is a result: the two numbers are independent. -/
+
+@[logic] def two : N :=
+  let sum : N := free
+  let y : N := (let z : N := free; atom!(z ≤ sum) &> atom!(3 ≤ z) &> z)
+  let w : N := (let z : N := free; atom!(z ≤ sum) &> atom!(3 ≤ z) &> z)
+  Cleap.Std.add y w
+#guard_msgs (drop info) in #logic_graph two public sum
+#guard_msgs (drop info) in #logic_neg_table two rules [guardAtom, letFree, freeN]
+def runW : RunReport two.ctx two.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: has a result: 7, with z = 4 and z#2 = 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find two.reply (Request.value (two.input 5) (.ofNat 7)) runW
+/--
+info: this value is excluded, since these can't hold together:
+  guard 2: 3 ≤ z
+  guard 4: 3 ≤ z#2
+  the requested value: z + z#2 ≤ 5
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find two.reply (Request.value (two.input 5) (.ofNat 5)) runW
+
+/-! ## Shadowing
+
+The `z` of `y` hides the outer one, inside `y` only. -/
+
+@[logic] def hidden : N :=
+  let sum : N := free
+  let z : N := free
+  let y : N := (let z : N := free; atom!(z + 4 ≤ sum) &> z)
+  atom!(sum ≤ z) &> atom!(z ≤ 9) &> Cleap.Std.add z y
+#guard_msgs (drop info) in #logic_graph hidden public sum
+#guard_msgs (drop info) in #logic_neg_table hidden rules [guardAtom, letFree, freeN]
+def runH : RunReport hidden.ctx hidden.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: has a result: 6, with z = 6 and z#2 = 0
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find hidden.replyAny (Request.any (hidden.input 6)) runH
+/--
+info: has a result: 11, with z = 9 and z#2 = 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find hidden.reply (Request.value (hidden.input 6) (.ofNat 11)) runH
+/--
+info: this value is excluded, since these can't hold together:
+  guard 1: z#2 ≤ 2
+  guard 3: z ≤ 9
+  the requested value: 12 ≤ z + z#2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find hidden.reply (Request.value (hidden.input 6) (.ofNat 12)) runH
+/--
+info: no result at this input, since these can't hold together:
+  guard 1: z#2 + 1 ≤ 0
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find hidden.replyAny (Request.any (hidden.input 3)) runH
+
+/-! ## An alternative beside, with the same spelling -/
+
+@[logic] def beside : N :=
+  let sum : N := free
+  (let y : N := (let z : N := free; atom!(sum + 1 ≤ z) &> atom!(z ≤ 4) &> z); Cleap.Std.add y y) <|> (let z : N := free; atom!(z + 2 = sum) &> z)
+#guard_msgs (drop info) in #logic_graph beside public sum
+#guard_msgs (drop info) in #logic_neg_table beside rules [guardAtom, letFree, alternatives, freeN]
+def runB : RunReport beside.ctx beside.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: has a result: 8, by alternative 1 of 2, with z = 4
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find beside.replyAny (Request.any (beside.input 3)) runB
+/--
+info: has a result: 3, by alternative 2 of 2, with z = 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find beside.replyAny (Request.any (beside.input 5)) runB
+/--
+info: has a result: 1, by alternative 2 of 2, with z = 1
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find beside.reply (Request.value (beside.input 3) (.ofNat 1)) runB
+/--
+info: this value is excluded, since no alternative has it:
+alternative 1 of 2, since these can't hold together:
+  guard 1: 4 ≤ z
+  the requested value: 2·z ≤ 7
+alternative 2 of 2, since these can't hold together:
+  guard 1: z ≤ 1
+  the requested value: 7 ≤ z
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find beside.reply (Request.value (beside.input 3) (.ofNat 7)) runB
+
+/-! ## A name that isn't needed
+
+The guard of `y` can't hold, but no result of the first alternative asks for `y`. So `y` stays where it is, and the alternative has the result of `z`. -/
+
+@[logic] def idle : N :=
+  let sum : N := free
+  (let z : N := free; let y : N := (let w : N := free; atom!(w + 1 ≤ w) &> w); atom!(z = sum) &> (match z with | .zero => y | .succ _ => z)) <|>
+    (let z : N := free; let y : N := (let w : N := free; atom!(w + 1 ≤ w) &> w); atom!(z = sum) &> z) <|>
+    (let y : N := (let z : N := free; atom!(z = sum + 1) &> z); Cleap.Std.add y y)
+#guard_msgs (drop info) in #logic_graph idle public sum
+#guard_msgs (drop info) in #logic_neg_table idle rules [guardAtom, letFree, alternatives, freeN]
+def runI : RunReport idle.ctx idle.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: has a result: 2, by alternative 2 of 3, with z = 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find idle.replyAny (Request.any (idle.input 2)) runI
+/--
+info: has a result: 6, by alternative 3 of 3, with z = 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#m202_find idle.reply (Request.value (idle.input 2) (.ofNat 6)) runI
+/--
+info: undecided by the fast search:
+alternative 1 of 3 is open, since it isn't a plain list of guards with a sum as its result
+alternative 2 of 3 hasn't this value, since these can't hold together (checked by the kernel):
+  guard 1: z ≤ 2
+  the requested value: 5 ≤ z
+alternative 3 of 3 hasn't this value, since these can't hold together (checked by the kernel):
+  guard 1: 3 ≤ z
+  the requested value: 2·z ≤ 5
+asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
+unanswered: no rule of the table applies (the checker is exact for the table at this input)
+reason: alternative 1 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
+cuts of the round, beside the outcome: budget cut at stage 2
+-/
+#guard_msgs in
+#m202_find idle.reply (Request.value (idle.input 2) (.ofNat 5)) runI
+
+/-! ## Outside, as before -/
+
+@[logic] def matched : N :=
+  let sum : N := free
+  let y : N := (let z : N := free; atom!(z ≤ sum) &> (match z with | .zero => z | .succ w => w))
+  Cleap.Std.add y y
+#guard_msgs (drop info) in #logic_graph matched public sum
+#guard_msgs (drop info) in #logic_neg_table matched rules [guardAtom, letFree, freeN]
+def runM : RunReport matched.ctx matched.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
+info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
+cuts of the round, beside the outcome: budget cut at stage 2
+-/
+#guard_msgs in
+#logic_neg_find matched.replyAny (Request.any (matched.input 3)) runM
+/--
+info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
+cuts of the round, beside the outcome: budget cut at stage 2
+-/
+#guard_msgs in
+#m202_find matched.replyAny (Request.any (matched.input 3)) runM
+
+/-! ## The move by itself -/
+
+/-- `let y := (guard; free); 5` with a guard that can't hold: moving the guard would lose the result 5. -/
+def lazyName : Tm [.nat] .nat := .let_ (.guard (.atom .le [] (-1)) (.var .here)) (.var (.there .here))
+example : front lazyName = lazyName := rfl
+example : over (.guard (.atom .le [] (-1)) (.var .here)) (.var (.there .here)) = (.guard (.atom .le [] (-1)) (.let_ (.var .here) (.var (.there .here))) : Tm [.nat] .nat) := rfl
+
+/-- `let y := (let z := free; z); y + x`, where `x` is outside: after the move `x` is one place further out. -/
+example : front (.let_ (.let_ .free (.var .here)) (.guard (.atom .le [(1, .here), (1, .there .here)] 3) (.var .here)) : Tm [.nat] .nat) =
+    .let_ .free (.let_ (.var .here) (.guard (.atom .le [(1, .here), (1, .there (.there .here))] 3) (.var .here))) := rfl
+
+/-! ## The theorems -/
+
+#print axioms Cleap.Bridge.M202Front.same_front
+#print axioms Cleap.Bridge.M202Front.yes_iff
+#print axioms Cleap.Bridge.M202Front.count_front
+
+end Cleap.Tests.M202Tests
