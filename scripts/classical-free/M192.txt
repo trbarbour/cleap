@@ -1,0 +1,2 @@
+# Step M192 (doc/TASK-LEAN-AFTER-1440.md): two readers for the second change, and one answer, an experiment.
+Cleap/Bridge/M192First.lean

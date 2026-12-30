@@ -1,0 +1,81 @@
+## Step M180's requests
+
+336 requests, 596 lines about an input: {'yes': 224, 'no': 372}; the copy's line is the command's in 372 of 372
+lines that the retry changes: 21
+
+directions:
+  ride    plain  exactly 40, never 40
+  ride    retry  exactly 40, never 40
+  ride    whole  exactly 40, never 40
+  boxes   plain  exactly 37, never 17
+  boxes   retry  exactly 37, never 17
+  boxes   whole  exactly 37, never 17
+  odd     plain  never 6
+  odd     retry  never 6
+  odd     whole  never 6
+  pairUp  plain  exactly 60, never 60
+  pairUp  retry  exactly 60, never 60
+  pairUp  whole  exactly 60, never 60
+  eight   plain  exactly 5, never 5
+  eight   retry  exactly 5, never 5
+  eight   whole  exactly 5, never 5
+  stops   plain  atLeast 3, enough 18, exactly 11, never 20, undecided 6
+  stops   retry  exactly 29, never 29
+  stops   whole  exactly 29, never 29
+  random  plain  exactly 88, never 232
+  random  retry  exactly 88, never 232
+  random  whole  exactly 88, never 232
+  steps   plain  exactly 33, never 63
+  steps   retry  exactly 33, never 63
+  steps   whole  exactly 33, never 63
+
+what changes:
+  stops   plain -> retry: {'newly proved: no number helps': 9, 'the same witness, newly proved the nearest': 18}, same 31
+
+wrong: 0
+wrong answers made from right ones: 1328, noticed 1328
+
+## The new desks
+
+224 requests, 448 lines about an input: {'no': 448}; the copy's line is the command's in 448 of 448
+lines that the retry changes: 72
+
+directions:
+  trap    plain  atLeast 12, enough 20, exactly 40, never 120
+  trap    retry  atLeast 1, enough 2, exactly 58, never 131
+  trap    whole  atLeast 1, enough 2, exactly 58, never 131
+  drawn   plain  atLeast 22, enough 40, exactly 80, never 234, undecided 8
+  drawn   retry  atLeast 7, enough 15, exactly 119, never 235, undecided 8
+  drawn   whole  atLeast 7, enough 15, exactly 119, never 235, undecided 8
+  long    plain  atLeast 10, enough 17, exactly 85, never 208
+  long    retry  atLeast 9, enough 15, exactly 87, never 209
+  long    whole  atLeast 9, enough 15, exactly 87, never 209
+
+what changes:
+  trap    plain -> retry: {'the same witness, newly proved the nearest': 18, 'newly proved: no number helps': 11}, same 163
+  drawn   plain -> retry: {'a nearer witness, and proved the nearest': 23, 'a first witness, and proved the nearest': 14, 'the same witness, newly proved the nearest': 2, 'newly proved: no number helps': 1}, same 344
+  long    plain -> retry: {'the same witness, newly proved the nearest': 2, 'newly proved: no number helps': 1}, same 317
+
+wrong: 0
+wrong answers made from right ones: 1178, noticed 1178
+
+## Step M180's record
+
+366 lines as recorded, with the same number of searches; others: []; without a record, because the plain reply was open then: [('alone 4', 0), ('alone 5', 0), ('late 4', 0), ('late 5', 0), ('lateLast 4', 0), ('lateLast 5', 0)]
+
+## Times: the line about one input, medians of three, ms
+
+  stops    29 lines: plain middle 430, most 1145, all 17.6 s, 350 searches, 137 million heartbeats; retry middle 274, most 452, all 9.1 s, 231 searches, 58 million heartbeats; whole middle 274, most 454, all 9.0 s, 231 searches, 58 million heartbeats
+  boxes    27 lines: plain middle 84, most 112, all 2.4 s, 291 searches, 4 million heartbeats; retry middle 82, most 108, all 2.4 s, 291 searches, 4 million heartbeats; whole middle 83, most 107, all 2.4 s, 291 searches, 4 million heartbeats
+  drawn    96 lines: plain middle 148, most 3187, all 30.9 s, 821 searches, 155 million heartbeats; retry middle 148, most 3215, all 32.7 s, 754 searches, 166 million heartbeats; whole middle 147, most 2914, all 32.1 s, 754 searches, 165 million heartbeats
+  eight     5 lines: plain middle 560, most 591, all 2.8 s, 177 searches, 7 million heartbeats; retry middle 555, most 568, all 2.8 s, 177 searches, 7 million heartbeats; whole middle 570, most 624, all 2.9 s, 177 searches, 7 million heartbeats
+  long     80 lines: plain middle 216, most 5840, all 53.8 s, 634 searches, 319 million heartbeats; retry middle 216, most 6183, all 50.4 s, 627 searches, 299 million heartbeats; whole middle 214, most 5931, all 50.4 s, 627 searches, 300 million heartbeats
+  pairUp   60 lines: plain middle 215, most 274, all 13.2 s, 925 searches, 29 million heartbeats; retry middle 219, most 263, all 13.2 s, 925 searches, 29 million heartbeats; whole middle 219, most 255, all 13.2 s, 925 searches, 30 million heartbeats
+  ride     40 lines: plain middle 77, most 96, all 3.1 s, 322 searches, 6 million heartbeats; retry middle 77, most 97, all 3.2 s, 322 searches, 6 million heartbeats; whole middle 80, most 94, all 3.2 s, 322 searches, 6 million heartbeats
+  trap     48 lines: plain middle 113, most 952, all 11.1 s, 412 searches, 62 million heartbeats; retry middle 114, most 600, all 7.7 s, 355 searches, 32 million heartbeats; whole middle 116, most 612, all 7.9 s, 355 searches, 32 million heartbeats
+
+retry: more than 100 ms slower than plain: long_held14 8 4 input 1 1162 -> 1590, drawn6 8 4 input 1 2129 -> 2502, long_open 8 4 input 1 5840 -> 6183, drawn5 8 4 input 1 2319 -> 2531, drawn19 8 4 input 1 460 -> 665, trap1 8 4 input 1 397 -> 600, drawn3 8 4 input 1 1661 -> 1862, drawn10 8 4 input 1 345 -> 538, drawn11 8 4 input 1 442 -> 630, drawn18 8 4 input 1 251 -> 436, drawn17 8 4 input 1 567 -> 722, drawn7 8 4 input 1 254 -> 400, long_held12 8 4 input 1 2480 -> 2617, drawn9 8 4 input 1 301 -> 429, drawn4 8 4 input 1 2605 -> 2733, drawn12 8 4 input 1 214 -> 326, drawn21 8 4 input 1 221 -> 331
+  more than 100 ms faster: 44
+
+whole: more than 100 ms slower than plain: drawn6 8 4 input 1 2129 -> 2517, long_held14 8 4 input 1 1162 -> 1486, drawn3 8 4 input 1 1661 -> 1891, trap1 8 4 input 1 397 -> 612, drawn5 8 4 input 1 2319 -> 2530, drawn18 8 4 input 1 251 -> 427, drawn17 8 4 input 1 567 -> 728, drawn11 8 4 input 1 442 -> 595, drawn19 8 4 input 1 460 -> 599, drawn10 8 4 input 1 345 -> 477, drawn9 8 4 input 1 301 -> 429, drawn12 8 4 input 1 214 -> 321, drawn21 8 4 input 1 221 -> 322
+  more than 100 ms faster: 46
