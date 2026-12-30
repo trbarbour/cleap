@@ -12,6 +12,7 @@ open Cleap.Trace.Obs Cleap.Trace.Obs.FieldsEnv Cleap.Trace.Obs.FieldsEnv.Weights
 
 set_option Elab.async false
 set_option maxRecDepth 100000
+attribute [-instance] Fin.instLinearOrderPackage
 
 /-- **A full list with the tails `frozen` has 1984 tails or more.** In each case these weights show it. -/
 theorem cross {ws : List (List (Fin 7))} (h : Full ws) (kept : ∀ w ∈ frozen, w ∈ ws) : 1984 ≤ ws.length := by

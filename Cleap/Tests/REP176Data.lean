@@ -34,7 +34,8 @@ theorem case_least {N : Place} {stay omit_ : List (List (Fin 7))} {k n : Nat}
       exact (know v (h.nodup v ((List.mem_append.mp hv).elim (kept v) (there v)))).2 hw
   unfold plain at this
   rw [List.length_map, List.length_map] at this
-  exact Nat.lt_of_mul_lt_mul_left (Nat.lt_of_lt_of_le (Nat.le_of_ble_eq_true big) this)
+  exact Nat.lt_of_not_le fun few =>
+    Nat.not_le_of_lt (Nat.lt_of_lt_of_le (Nat.le_of_ble_eq_true big) this) (Nat.mul_le_mul_left cap few)
 
 /-- Nothing to show. -/
 theorem all_nil {β : Type} {p : β → Prop} : ∀ x ∈ ([] : List β), p x := nofun

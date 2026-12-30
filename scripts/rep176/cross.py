@@ -31,7 +31,7 @@ The plan, committed before the first run on this region, after trials on the reg
    The smallest bound of all cases holds for every shorter completion. 600 s for each program, two hours together.
 4. `cuts`, once, one hour. If S is a set of demands with an odd number, then the tails that serve two of S count one, those that serve
    three or four count two, and so on, and together they count (|S| + 1) / 2 or more. In each round the shortest odd cycle through each
-   demand gives candidates, and the 1,500 most violated ones are added. It ends early when a round adds less than 0.005.
+   tail gives candidates, and the 1,500 most violated ones are added. It ends early when a round adds less than 0.005.
 5. `forced`, once: for each protected tail, 300 tails near it are free and it is left out. 30 s and four threads for each. The answer is
    how many tails the shortest repair has more than LIST, or a bound.
 6. `walk`, four runs of 20 minutes with the seeds 1 to 4, one thread each. Each step frees 80 tails that are near each other, and
@@ -43,6 +43,9 @@ completion has 1,059 tails or more. `deep` splits the other 22, once, three hour
 split by one tail that is left out, or else is there. Six tails are tried, whose value in the solution is nearest to a half: four
 protected ones, if there are any, and two others. The split counts whose smaller gain is largest. The case with the lowest bound is
 always next. `OUT` gets all cases, so that others can check them. If no case is left, LIST can't be shortened in the region.
+
+The first run of step 4 is void: its cycles went from demand to demand, and always found three demands of one tail. A test with halves
+showed this. They go from tail to tail now, and the step is repeated.
 
 Success is a completion with 1,058 tails, which is checked against all demands, or a bound of 1,055 or more. A search that ends by its
 time says so and proves nothing.
@@ -297,6 +300,7 @@ open Cleap.Trace.Obs Cleap.Trace.Obs.FieldsEnv Cleap.Trace.Obs.FieldsEnv.Weights
 
 set_option Elab.async false
 set_option maxRecDepth 100000
+attribute [-instance] Fin.instLinearOrderPackage
 
 '''
     foot = "\nend Cleap.Tests.REP176\n"
@@ -367,20 +371,20 @@ def cycles(r, x):
     import numpy as np
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import dijkstra
-    place = {d: i for i, d in enumerate(r.open)}
-    n, link = len(r.open), {}
-    for w, v in x.items():
-        if v > 1e-6:
-            a = [place[d] for d in ASKS[w] if d in place]
-            for i in a:
-                for j in a:
-                    if i < j:
-                        link[i, j] = link.get((i, j), 0.0) + v
-    # Two copies of each demand. A way from one copy to the other is an odd cycle.
+    # The points are the tails that the solution uses. Two that serve a demand are joined by it. What is left for the others of its tails
+    # is the length. An odd way back to a tail that is shorter than 1 has demands that violate the condition.
+    used = sorted(w for w, v in x.items() if v > 1e-6)
+    place, n, link = {w: i for i, w in enumerate(used)}, len(used), {}
+    for d in r.open:
+        here = [w for w in SERVERS[d] if w in place]
+        for v in here:
+            for w in here:
+                if v < w:
+                    k, c = (place[v], place[w]), max(1e-9, sum(x[u] for u in here if u != v and u != w))
+                    if c < 1 and c < link.get(k, (1.0, d))[0]:
+                        link[k] = c, d
     i, j = np.array([k[0] for k in link]), np.array([k[1] for k in link])
-    c = np.maximum(1e-9, 1 - 2 * np.array(list(link.values())))
-    keep = c < 1
-    i, j, c = i[keep], j[keep], c[keep]
+    c = np.array([v[0] for v in link.values()])
     g = coo_matrix((np.tile(c, 4), (np.concatenate([i, j, i + n, j + n]), np.concatenate([j + n, i + n, j, i]))), (2 * n, 2 * n)).tocsr()
     found = {}
     for lot in range(0, n, 256):
@@ -390,11 +394,12 @@ def cycles(r, x):
             if far[k, s + n] < 1:
                 at, way = s + n, []
                 while at != s:
-                    way.append(at % n)
-                    at = before[k, at]
+                    last = before[k, at]
+                    way.append(link[min(at % n, last % n), max(at % n, last % n)][1])
+                    at = last
                 odd = {d for d in way if way.count(d) % 2}
                 if len(odd) % 2 and len(odd) >= 3:
-                    found[frozenset(r.open[d] for d in odd)] = 0.0
+                    found[frozenset(odd)] = 0.0
     for s in found:
         touch = {w for d in s for w in SERVERS[d] if x.get(w, 0.0) > 0}
         found[s] = (len(s) + 1) / 2 - sum(x[w] * ((len(s & set(ASKS[w])) + 1) // 2) for w in touch)

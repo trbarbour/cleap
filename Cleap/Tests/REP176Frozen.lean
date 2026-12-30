@@ -12,6 +12,7 @@ open Cleap.Trace.Obs Cleap.Trace.Obs.FieldsEnv Cleap.Trace.Obs.FieldsEnv.Weights
 
 set_option Elab.async false
 set_option maxRecDepth 100000
+attribute [-instance] Fin.instLinearOrderPackage
 
 /-- The tails of step REP142's list outside of the region. -/
 def frozen : List (List (Fin 7)) := [] :: [

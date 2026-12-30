@@ -12,6 +12,7 @@ open Cleap.Trace.Obs Cleap.Trace.Obs.FieldsEnv Cleap.Trace.Obs.FieldsEnv.Weights
 
 set_option Elab.async false
 set_option maxRecDepth 100000
+attribute [-instance] Fin.instLinearOrderPackage
 
 namespace Case0
 
