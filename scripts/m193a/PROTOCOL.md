@@ -16,3 +16,7 @@ Step M193's 77 timed requests at 200,000 and 20,000: `before` by the copy, `now`
 
 - **Stop** and tell Tim first if an answer is lost at any limit, if a reply is wrong, or if a reply isn't the one that step M193 recorded for its copy. Tim was told that none is lost and that nothing changes at the default limit.
 - Each gain, and each request more than 100 ms slower, is named.
+
+## Changed before the first time was read
+
+One repeat of all 77 requests takes more than eight minutes, nearly all of it for the declarations. Where the joint check wasn't stopped, the command does what it did before. So only the requests are timed whose joint check was stopped at 20,000, at that limit, and for the others the heartbeats of the replies are compared with step M193's records. That step timed the same rule in its copy for all 77.

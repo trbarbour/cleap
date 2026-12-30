@@ -1,1 +1,1 @@
-steps M186, M186A: how much each alternative of a query with choices may use, and a bound for all of them
+steps M186, M186A and M193A: how much each alternative of a query with choices and the final check of no result may use, and a bound for all of them
