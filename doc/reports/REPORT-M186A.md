@@ -1,6 +1,6 @@
 # Report M186A: an alternative may use the time that the others left
 
-This puts step M186's policy `remaining` into `#logic_neg_find`, by Tim's choice "Use what is left" of 30 December 2026 (01:25 UTC). Base: step M182A (PR 1495). Rules fixed before the run: `scripts/m186a/PROTOCOL.md`. Records: `scripts/m186a/data`; tables: `scripts/m186a/summary.txt`.
+This puts step M186's policy `remaining` into `#logic_neg_find`, by Tim's choice "Use what is left" of 30 December 2026 (01:25 UTC). Base: step M182A (PR 1495, landed). Rules fixed before the run: `scripts/m186a/PROTOCOL.md`. Records: `scripts/m186a/data`; tables: `scripts/m186a/summary.txt`.
 
 ## Result
 
@@ -31,7 +31,7 @@ These are the gains that step M186 measured in its copy, without the second sear
 
 - **Step M179's requests about choices**, medians of three quiet repeats: 24.2 s before, 24.1 s now, 24.2 s before once more. The largest loss is 26 ms.
 - **Single runs beside others**: at the default limit three queries took 1.1 to 3.2 s longer, `open_4_0123(6)`, `held15_8_3(6)` and `open_8_0(6)`. They spend the same heartbeats, to within 0.01%. Run three times each with nothing beside them, their medians are 17.23 s before
-  and 17.31 s now, 24.18 and 24.30 s, and 25.69 and 25.57 s. So it was the machine. `held15_8_3(6)` is 116 ms slower in these, where runs of one version differ by up to 0.7 s.
+  and 17.31 s now, 24.18 and 24.30 s, and 25.69 and 25.57 s (`data/quiet.jsonl.xz`). So it was the machine. `held15_8_3(6)` is 116 ms slower in these, where runs of one version differ by up to 0.7 s.
 
 ## 4. Limits
 
