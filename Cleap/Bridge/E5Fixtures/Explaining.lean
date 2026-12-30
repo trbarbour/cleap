@@ -4,9 +4,9 @@ import Audit.RegistrationCheck
 import Cleap.Bridge.E8Rollback
 
 /-!
-# Registration fixture: `#logic_neg_show (explaining)` (step M184A)
+# Registration fixture: `#logic_neg_show (explaining)` (steps M184A and M191A)
 
-CR1 and CA1 of doc/CHECKS.md for the elaborator of `Cleap.Bridge.M184Explain`: an injected kernel failure after its work leaves nothing, and the command itself declares and records nothing.
+CR1 and CA1 of doc/CHECKS.md for the elaborator of `Cleap.Bridge.M191Explain`: an injected kernel failure after its work leaves nothing, and the command itself declares and records nothing.
 -/
 
 namespace Cleap.Bridge.E5Fixtures.Explaining
@@ -14,10 +14,10 @@ namespace Cleap.Bridge.E5Fixtures.Explaining
 open Cleap.Bridge.NegTable Cleap.Bridge.M177Client
 
 /--
-info: rollback: command `Cleap.Bridge.M184Explain.elabExplaining`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 0 declarations
+info: rollback: command `Cleap.Bridge.M191Explain.elabExplaining`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 0 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.M184Explain.elabExplaining in
+#e8_rollback command Cleap.Bridge.M191Explain.elabExplaining in
 #logic_neg_show (explaining) gap.reply (.value gap.input (.ofNat 3)) runG
 
 /--
@@ -35,10 +35,10 @@ in 4 cases:
   if a ≥ 5 and x ≥ 1: none is 3 or less
 checked by the kernel on the query itself
 ---
-info: registration: command `Cleap.Bridge.M184Explain.elabExplaining`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.M191Explain.elabExplaining`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
 #guard_msgs in
-#registration_check command Cleap.Bridge.M184Explain.elabExplaining in
+#registration_check command Cleap.Bridge.M191Explain.elabExplaining in
 #logic_neg_show (explaining) gap.reply (.value gap.input (.ofNat 3)) runG
 
 end Cleap.Bridge.E5Fixtures.Explaining
