@@ -13,8 +13,7 @@ open import CA10C.Polynomials using (+-zero ; +-suc ; +-assoc)
 open import CA10D.Agreement using (newest)
 open import CA10E.Budgets using (≤-trans)
 open import CA11C.Agreement using (at-put)
-open import CA11C.Compressed using (Trie ; leaf ; node ; at ; put ; meet)
-open import CA11C.Count using (looking ; lookingM ; meets)
+open import CA11C.Compressed using (Trie ; leaf ; node ; at ; put ; meet ; Meet ; beyond)
 open import CA11C.Size using (nodes ; bits ; length ; put-nodes ; put-bits ; +-mono)
 open import CA14C.Program using (Keys ; map)
 open import CA15E.Assignments using (same-key ; key-itself)
@@ -287,7 +286,21 @@ module _ (c : Code) (f : Nat) (δ : Decisions) where
   read-the-same g m ws r ks = cong (seen c f δ g) (same-text m ws r ks)
 
 ------------------------------------------------------------------------
--- 4. WORK AND SIZE, by CA11C's counts of the definitions. What a compiled program does is measured.
+-- 4. WORK AND SIZE, counted on the definitions. What a compiled program does is measured.
+
+-- Steps of `at`: calls of `meet`, the last one of each label included. As in CA11C.Count, which is executable support and so not imported here
+meets : ID → ID → Nat
+meets (false ∷ w) (false ∷ i) = suc (meets w i)
+meets (true ∷ w)  (true ∷ i)  = suc (meets w i)
+meets _           _           = 1
+
+looking  : {V : Set} → Trie V → ID → Nat
+lookingM : {V : Set} → Meet → Trie V → Trie V → Nat
+looking leaf           i = 0
+looking (node w _ l r) i = meets w i + lookingM (meet w i) l r
+lookingM (beyond false i) l r = looking l i
+lookingM (beyond true i)  l r = looking r i
+lookingM _                l r = 0
 
 -- Whatever the index has: the number of places isn't in the bound.
 lookup-bound : {V : Set} (T : Trie V) (k : ID) → looking T k ≤ suc (length k)
