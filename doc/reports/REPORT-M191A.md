@@ -1,6 +1,6 @@
 # Report M191A: `#logic_neg_show (explaining)` for queries with a choice
 
-30 December 2026 · decision: Tim's choice "Yes, on request" on the card that followed step M191 · base: main d87f6f04 · trace: `doc/trace/M191A.md`
+30 December 2026 · decision: Tim's choice "Yes, on request" on the card that followed step M191 · base: step M188A · trace: `doc/trace/M191A.md`
 
 **`#logic_neg_show (explaining)` now also explains an answer about a query with a choice.** Before, it said that it can only read evidence for one alternative. At most `low`, or at least `high`, asked for 5 at 3 and 7 (`Cleap/Bridge/M191Client.lean`), below the usual answer:
 
