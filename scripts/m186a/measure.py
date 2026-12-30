@@ -65,8 +65,8 @@ def tables(out: Path) -> None:
         wrong += [(k, n) for k in right if b[k] != "open" != right[k] != b[k]]
         gained = [k for k in right if a[k] == "open" != b[k]]
         same = sum(M186.text(was[k]) == M186.text(now[k]) for k in right)
-        beats = [sum(r["beats"] for r in rs.values()) / 10**9 for rs in (was, now)]
-        print(f"{n}: answered {sum(v != 'open' for v in a.values())} -> {sum(v != 'open' for v in b.values())} of {len(right)}, {same} with the same text; {beats[0]:.0f} -> {beats[1]:.0f} million heartbeats; gained: {', '.join(gained) or 'none'}")
+        beats = [sum(r["beats"] for r in rs.values()) / 10**6 for rs in (was, now)]
+        print(f"{n}: answered {sum(v != 'open' for v in a.values())} -> {sum(v != 'open' for v in b.values())} of {len(right)}, {same} with the same text; {beats[0]:,.0f} -> {beats[1]:,.0f} million heartbeats; gained: {', '.join(gained) or 'none'}")
     print(f"lost: {lost or 'none'}; wrong: {wrong or 'none'}")
     times(out)
     if lost or wrong:
@@ -76,7 +76,8 @@ def tables(out: Path) -> None:
 def times(out: Path) -> None:
     by: dict[tuple[str, str], dict[str, list[Record]]] = defaultdict(lambda: defaultdict(list))
     for r in M179.M143.load(out / "time.jsonl"):
-        by[r["set"], r["request"]][r["way"]].append(r)
+        if not r["request"].startswith("plain("):  # one alternative; the private copy doesn't read it, and the command searches it without a share
+            by[r["set"], r["request"]][r["way"]].append(r)
     ms = {k: {w: statistics.median(r["us"] for r in rs) / 1000 for w, rs in ways.items()} for k, ways in by.items()}
     beats = {k: {w: statistics.median(r["beats"] for r in rs) for w, rs in ways.items()} for k, ways in by.items()}
     other = [k for k, ways in by.items() if len({r["text"] for rs in ways.values() for r in rs}) > 1]

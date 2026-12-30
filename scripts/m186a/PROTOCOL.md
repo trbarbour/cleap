@@ -17,3 +17,7 @@ Seen while the files were written: the tests. `stuck3(5)` keeps its result now w
 
 - **Stop** and tell Tim first if an answer is lost at any limit, if a reply is wrong, or if a request is more than 1 s slower. Tim was told that none is lost.
 - Each gain, and each request more than 100 ms slower, is named.
+
+## Changed after the run
+
+Five of the 182 requests (`plain`) are about a query without a choice, which step M186's copy refuses. They are left out of the comparison, since such a query has no shares.
