@@ -11,7 +11,7 @@ doc/TASK-LEAN-AFTER-1379.md M184; doc/reports/REPORT-M184.md, doc/reports/REPORT
 -/
 
 open Cleap.Bridge
-open Cleap.Bridge.NegTable Cleap.Bridge.M177Client Cleap.Bridge.M177Tree Cleap.Bridge.M184Explain
+open Cleap.Bridge.NegTable Cleap.Bridge.M177Client Cleap.Bridge.M177Tree Cleap.Bridge.M184Explain Cleap.Bridge.M191Explain
 
 namespace Cleap.Tests.M184Tests
 
@@ -172,15 +172,6 @@ how much is excluded isn't said (fibreCover): the evidence goes over the numbers
 -/
 #guard_msgs in
 #logic_neg_show (explaining) M6Client.coins.reply (.value (M6Client.coins.input 7) (.ofNat 5)) M6Client.runK
-/--
-info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueClash(tree of 7 nodes, 6 cases refuted), outsideImage); witnessed at the canonical valuation of the input)
-reason: each of the 2 alternatives excludes it:
-  alternative 1 (left): with the value's equation, each way to share out what a guard lacks is refuted (tree of 7 nodes, 6 cases refuted)
-  alternative 2 (right): no preimage: the one result at this input is 1
-cuts of the round, beside the outcome: budget cut at stage 2
-how much is excluded isn't said (alternatives): the evidence has a part for each alternative of a choice, and this explanation can only read one
--/
-#guard_msgs in
 #logic_neg_show (explaining) M9Client.underOr.reply (.value (M9Client.underOr.input 5 1) (.ofNat 2)) M9Client.runA
 /--
 info: has a result: 5, with a = 5 and x = 1 (checked: every guard holds there, and the result is the requested value)

@@ -204,7 +204,8 @@ checked by the kernel on the query itself
 
 - **For one requested value** the first line says one of three things: only this number is excluded, or every number up to it, or every number from it on. "This evidence says nothing about any other number" doesn't mean that the others are results.
 - **The cases cover all numbers**, and each needs only the guards that it names. A query without a name for an unknown calls it `unknown 1`.
-- Not all evidence can be explained like this. Then one line says why, and the answer above it stays as certain as before. [The expected messages](../Cleap/Tests/M184Tests.lean) have an example of each kind.
+- **If the query has a choice**, each alternative has its own lines, and the first line says what they exclude together. Guards have the numbers of their alternative, as in the message above them, and beside them their numbers in the query: `by guard 1 (guard 2 of the query)`.
+- Not all evidence can be explained like this. Then one line says why, and the answer above it stays as certain as before. The expected messages have examples: [without a choice](../Cleap/Tests/M184Tests.lean) and [with one](../Cleap/Tests/M191Tests.lean).
 - The file has to import `Cleap.Bridge.NegFind`, as yours does now.
 
 ## Where to go next
