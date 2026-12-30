@@ -111,10 +111,16 @@ def withReserve {α : Type} (r : Reserve) (all : Nat) (x : MetaM α) : MetaM α 
   withTheReader Core.Context (fun c => { c with initHeartbeats := now, maxHeartbeats := if c.maxHeartbeats = 0 then 0 else max 1 (r c.maxHeartbeats (now - c.initHeartbeats) all) }) x
 
 /-- `M186Shares.search` with the command's policy, and a reserve. -/
-def search (r : Reserve) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List Way) : ExceptT First MetaM Choice := do
+def search (r : Reserve) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) : ExceptT First MetaM Choice := do
+  let all := (ws.filterMap id).length
   let mut parts : List Part := []
+  let mut before := 0
   for (w, i) in ws.zipIdx do
-    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining ws.length i (noted note (.way i) ending fun kernel => (one kernel watch q lim i w).run)
+    let some w := w
+      | parts := parts ++ [.unread]
+        continue
+    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (noted note (.way i) ending fun kernel => (one kernel watch q lim i w).run)
+    before := before + 1
     match ← (liftM tried : ExceptT First MetaM _) with
     | .ok (.inr (us, n)) => return .yes i ws.length w.names us n
     | .ok (.inl l) => parts := parts ++ [.no l]
@@ -123,7 +129,7 @@ def search (r : Reserve) (note : Note) (watch : Watch) (q : Question MetaM) (lim
     match ← (within (ε := First) (fun s => return ⟨.spent s, .check, []⟩) do watch .check; confirms? kernel (← c)).run with
     | .ok w => return w.map (⟨·, .check, []⟩)
     | .error f => return some f
-  let nos := parts.filterMap fun | .no l => some l | .open _ => none
+  let nos := parts.filterMap fun | .no l => some l | .open _ | .unread => none
   if nos.length = ws.length then
     if let some f ← (liftM (withReserve r ws.length (checked .joint (q.claimNo nos))) : ExceptT First MetaM _) then throwThe First f
     return q.no nos

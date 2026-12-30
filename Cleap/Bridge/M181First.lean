@@ -176,11 +176,17 @@ where
       | .yes y => shown spent y
     trying used (fun _ => q w.names.length w.rows) (shown false) search
   /-- `M178Find.search`, word for word but for `one`, and the last checks don't pay for the attempts either. -/
-  choose (asked : Question MetaM) (ws : List Way) : ExceptT First MetaM Choice := do
+  choose (asked : Question MetaM) (ws : List (Option Way)) : ExceptT First MetaM Choice := do
     let used ← IO.mkRef 0
+    let all := (ws.filterMap id).length
     let mut parts : List Part := []
+    let mut before := 0
     for (w, i) in ws.zipIdx do
-      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining ws.length i (one used asked i w).run
+      let some w := w
+        | parts := parts ++ [.unread]
+          continue
+      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining all before (one used asked i w).run
+      before := before + 1
       match ← (liftM tried : ExceptT First MetaM _) with
       | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
       | .ok (.inl l) => parts := parts ++ [.no l]
@@ -189,7 +195,7 @@ where
       match ← without (← used.get) (within (ε := First) (fun r => return ⟨.spent r, .check, []⟩) do watch .check; confirms? (← c)).run with
       | .ok w => return w.map (⟨·, .check, []⟩)
       | .error f => return some f
-    let nos := parts.filterMap fun | .no l => some l | .open _ => none
+    let nos := parts.filterMap fun | .no l => some l | .open _ | .unread => none
     if nos.length = ws.length then
       if let some f ← (liftM (withPart M186Policy.remaining ws.length ws.length (checked (asked.claimNo nos))) : ExceptT First MetaM _) then throwThe First f
       return asked.no nos
