@@ -1,0 +1,3 @@
+# Step REP180 (doc/TASK-LEAN-AFTER-1508.md): which fields four words have, and one question at a time.
+Cleap/Bridge/REP180Masks.lean
+Cleap/Tests/REP180Seven.lean

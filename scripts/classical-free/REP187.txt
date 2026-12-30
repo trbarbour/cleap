@@ -1,0 +1,6 @@
+# Step REP187 (doc/TASK-LEAN-AFTER-1508.md): many cases of a lower bound from one walk.
+Cleap/Bridge/REP187Lanes.lean
+Cleap/Tests/REP187First.lean
+Cleap/Tests/REP187Five.lean
+Cleap/Tests/REP187Rest.lean
+Cleap/Tests/REP187Weights.lean
