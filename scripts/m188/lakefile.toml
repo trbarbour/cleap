@@ -1,0 +1,15 @@
+# Step M188: how an input has to change for one requested number, outside the build. PROTOCOL.md says what is asked.
+name = "M188Fixed"
+defaultTargets = ["Fixed"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Fixed"
