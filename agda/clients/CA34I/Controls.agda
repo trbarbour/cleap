@@ -18,9 +18,9 @@ open import Saved.Coins using (Coins; coins; payment; redrawn)
 open import Saved.Header using (Owner; owner; as-stored; save)
 open import Saved.Opening
 open import Saved.OpeningRight using (after)
-open import CA34I.Replies
-open import CA34I.Driver
-open import CA34I.Coins
+open import Saved.Replies
+open import Saved.Driver
+open import Saved.Program using (coin-client)
 open import CA34I.Connector
 
 one : Event

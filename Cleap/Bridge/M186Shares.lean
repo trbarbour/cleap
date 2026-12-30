@@ -3,13 +3,8 @@ import Cleap.Bridge.NegFind
 /-!
 # Cleap.Bridge.M186Shares: what each alternative of a query with choices spends (step M186, an experiment)
 
-doc/TASK-LEAN-AFTER-1379.md M186; doc/reports/REPORT-M186.md. `#logic_neg_find` searches the alternatives of a query with choices one after the other (step M178A). Each has an equal part of the heartbeats of the fast way. A search can't be stopped,
-so one may use more than its part, and an easy one uses hardly anything of it.
-
-* `Policy`: **how much the next alternative may use**, as a pure function of the limit, of what has been used, and of the alternatives that are left. `equal` is the command's. `remaining` lets each one use all that is left, and never
-  less than `equal` (`equal_le_remaining`). `remaining_within` bounds what they use together.
-* `search`, `respond`: **a private copy** of `M178Find.search` and `NegFind.respond` for queries with a choice, with the policy as a parameter and a note of each part's cost: every alternative, each check, and the table.
-  With `equal` and no notes it is meant to be the command, which the tests and the measurement compare.
+doc/TASK-LEAN-AFTER-1379.md M186; doc/reports/REPORT-M186.md. `search` and `respond` are **a private copy** of `M178Find.search` and `NegFind.respond` for queries with a choice, with the policy of `Cleap.Bridge.M186Policy` as a parameter and a note of
+each part's cost: every alternative, each check, and the table. With the command's policy and no notes it is meant to be the command, which the tests and the measurement compare. That was `equal` in step M186, and is `remaining` since step M186A.
 
 No command reads this module.
 -/
@@ -21,51 +16,8 @@ open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegFind (Why Choice Lacking withShare Task problem commandLimits)
 open Cleap.Bridge.M144Stops (First Watch within over after)
 open Cleap.Bridge.M182Retry (look)
-open Cleap.Bridge.M178Find (Way Part Question)
-
-/-! ## The policies -/
-
-/-- **The heartbeats for the next alternative**: of `limit` for the fast way, `used` are gone, and it is the first of `left + 1` that are left of `all`. -/
-def Policy : Type := (limit used all left : Nat) → Nat
-
-/-- An equal part, whatever the others used: the command's. -/
-def equal : Policy := fun limit _ all _ => limit / all
-
-/-- **All that is left**, and never less than `equal` gives. -/
-def remaining : Policy := fun limit used all _ => max (limit - used) (limit / all)
-
-/-- No alternative has less than in the command. -/
-theorem equal_le_remaining (limit used all left : Nat) : equal limit used all left ≤ remaining limit used all left := Nat.le_max_right _ _
-
-/-- The heartbeats used after the alternatives, if one of them with `left` after it uses `use left used`, but no more than it may. -/
-def spent (p : Policy) (limit all : Nat) (use : Nat → Nat → Nat) : (left used : Nat) → Nat
-  | 0, used => used
-  | left + 1, used => spent p limit all use left (used + min (use left used) (p limit used all left))
-
-/-- **Where no alternative exceeds what it may use, all of them use less than twice the limit of the fast way**, which is less than half of the whole limit. With `equal` they stay within it. -/
-theorem remaining_within {limit all : Nat} (use : Nat → Nat → Nat) : ∀ {left used : Nat}, spent remaining limit all use left used ≤ max limit used + left * (limit / all)
-  | 0, used => by
-    show used ≤ _
-    have := Nat.le_max_right limit used
-    omega
-  | left + 1, used => by
-    refine Nat.le_trans (remaining_within (left := left) use) ?_
-    have h1 := Nat.min_le_right (use left used) (remaining limit used all left)
-    generalize min (use left used) (remaining limit used all left) = u at h1 ⊢
-    rw [Nat.succ_mul]
-    generalize left * (limit / all) = l
-    unfold remaining at h1
-    generalize limit / all = e at h1 ⊢
-    simp only [Nat.max_def] at h1 ⊢
-    split <;> split at h1 <;> split <;> omega
-
-theorem equal_within {limit all : Nat} (use : Nat → Nat → Nat) : ∀ {left used : Nat}, spent equal limit all use left used ≤ used + left * (limit / all)
-  | 0, used => by show used ≤ _; omega
-  | left + 1, used => by
-    refine Nat.le_trans (equal_within (left := left) use) ?_
-    have h1 : min (use left used) (equal limit used all left) ≤ limit / all := Nat.min_le_right _ _
-    rw [Nat.succ_mul]
-    omega
+open Cleap.Bridge.M178Find (Way Part Question withPart)
+open Cleap.Bridge.M186Policy (Policy)
 
 /-! ## Notes -/
 
@@ -122,11 +74,6 @@ def noted {α : Type} (note : Note) (piece : Piece) (ended : α → String) (x :
   return a
 
 /-! ## The private copy -/
-
-/-- `M178Find.withPart`, with a policy. -/
-def withPart {α : Type} (p : Policy) (all i : Nat) (x : MetaM α) : MetaM α := do
-  let now ← IO.getNumHeartbeats
-  withTheReader Core.Context (fun c => { c with initHeartbeats := now, maxHeartbeats := if c.maxHeartbeats = 0 then 0 else max 1 (p c.maxHeartbeats (now - c.initHeartbeats) all (all - i - 1)) }) x
 
 /-- `M178Find.one`. -/
 def one (kernel : IO.Ref Nat) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do

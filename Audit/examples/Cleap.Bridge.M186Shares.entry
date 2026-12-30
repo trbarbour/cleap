@@ -1,1 +1,1 @@
-step M186: how much each alternative of a query with choices may use, a bound for all of them, and a copy of the command's search that notes the costs
+step M186: a copy of the search of `#logic_neg_find` for queries with choices, which notes what each part costs

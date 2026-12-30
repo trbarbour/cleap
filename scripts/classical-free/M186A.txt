@@ -1,0 +1,2 @@
+# Step M186A (Tim's choice of 30 December 2026): how the alternatives of a query with choices share the time in `#logic_neg_find`.
+Cleap/Bridge/M186Policy.lean

@@ -12,6 +12,9 @@ core-root	clients/Saved/HeaderRight.agda	--safe --cubical-compatible
 core-root	clients/Saved/Opening.agda	--safe --cubical-compatible
 core-root	clients/Saved/OpeningRight.agda	--safe --cubical-compatible
 core-root	clients/Saved/Print.agda	--safe --cubical-compatible
+core-root	clients/Saved/Replies.agda	--safe --cubical-compatible
+core-root	clients/Saved/RepliesRight.agda	--safe --cubical-compatible
+support-root	clients/Saved/Driver.agda	--safe --cubical-compatible	reads requests and writes replies for any queries; compiled in saved/Main and compared by ca34i/run.py
 support-root	clients/Saved/Program.agda	--safe --cubical-compatible	saves and opens the coin queries as a compiled client; what saved/run.py compares and times
 refused	test/refused/Saved/BareNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/Saved/DeclinedForgotten.agda	--safe --cubical-compatible	Agda must refuse it: CoverageIssue
