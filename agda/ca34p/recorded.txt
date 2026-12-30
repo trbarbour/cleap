@@ -1,0 +1,21 @@
+functions that are entered more often for a larger target, with both counts; all others are entered equally often
+  H, the number's first constructor, 1,000,000,000 and 3,000,000,000: none; numᴸ is entered 1 times for 1,000,000,000
+  E, the number to its end, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1001 3001; numᴸ is entered 1001 times for 1,000
+  O, CA19F's route, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1001 3001; numᴸ is entered 1001 times for 1,000
+  P, this step's route, 1,000,000,000 and 3,000,000,000: none; numᴸ is entered 0 times for 1,000,000,000
+  L, then the sum's keys, 1,000,000,000 and 3,000,000,000: none; numᴸ is entered 10 times for 1,000,000,000
+  G, then the hunt through the guard, 1,000,000,000 and 3,000,000,000: none; numᴸ is entered 10 times for 1,000,000,000
+  R, then the solver's report, 1,000,000,000 and 3,000,000,000: none; numᴸ is entered 10 times for 1,000,000,000
+  K, then the keys of all draws, 1,000 and 3,000: CA18B.Hints.keysᴺ 1092 3092, CA28O.Preset.resolve 1092 3092, Search.Programs.numᴸ 1011 3011; numᴸ is entered 1011 times for 1,000
+  q, CA32Q's client, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1011 3011; numᴸ is entered 1011 times for 1,000
+  Q, CA32Q's client with the number kept, 1,000,000,000 and 3,000,000,000: none; numᴸ is entered 10 times for 1,000,000,000
+  w, settled at once, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1011 3011; numᴸ is entered 1011 times for 1,000
+  S, settled at once with the number kept, 1,000,000,000 and 3,000,000,000: none; numᴸ is entered 10 times for 1,000,000,000
+  c, the installed client, 1,000 and 3,000: CA18B.Hints.keysᴺ 1092 3092, CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1011 3011; numᴸ is entered 1011 times for 1,000
+  N, the installed client with the number kept, 1,000 and 3,000: CA18B.Hints.keysᴺ 1092 3092, Search.Programs.numᴸ 1011 3011; numᴸ is entered 1011 times for 1,000
+  o, the ordinary search, 1,000,000,000 and 3,000,000,000: none; numᴸ is entered 15 times for 1,000,000,000
+
+compared: 273401 requests of CA32Q's check, 108234 for this step's client, 127151 for its hunt alone, 9504 each for settling at once and for the installed client, both new, and two landed ways
+compared: 120 routes of ten questions, old and new; only the question without a package has none
+compared: targets of 5, 9, 1,000, 999,999,999, 1,000,000,000, 1,000,000,001, 1,000,000,000,000,000,000,000,000,000,000, each with the ways HPLGRQSo
+refused: 6 malformed requests

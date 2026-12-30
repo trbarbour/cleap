@@ -220,19 +220,41 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find stuck.reply (Request.value (stuck.input 4) (.ofNat 5)) runK
 /--
+info: this value is excluded, since no alternative has it:
+alternative 1 of 2, since these can't hold together:
+  guard 2: 9·a + x ≤ 27·b + 3
+  guard 3: 1 ≤ x
+  guard 4: 27·b + x ≤ 9·a
+alternative 2 of 2, since these can't hold together:
+  guard 2: y ≤ 5
+  the requested value: 6 ≤ y
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find stuck.reply (Request.value (stuck.input 4) (.ofNat 6)) runK
+
+/-! Here the second search of step M182A stops too, so the alternative stays open. -/
+
+@[logic] def stays : N :=
+  let need : N := free; let a : N := free; let b : N := free; let c : N := free; let d : N := free; let y : N := free
+  (atom!(1981 * a + 182 * b + 315 * c + 354 * d = 6933) &> y) <|> (atom!(need ≤ y) &> atom!(y ≤ 5) &> y)
+#guard_msgs (drop info) in #logic_graph stays public need
+#guard_msgs (drop info) in #logic_neg_table stays rules [guardAtom, letFree, guardsClash, alternatives]
+def runY : RunReport stays.ctx stays.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+/--
 info: undecided by the fast search:
-alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
+alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
 alternative 2 of 2 hasn't this value, since these can't hold together (checked by the kernel):
   guard 2: y ≤ 5
   the requested value: 6 ≤ y
 asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
-unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
-searches of the table not exact at this input: alternatives (checker: libXVChecker); not finding a certificate does not mean the input has a result
+unanswered: no rule of the table applies (the checker is exact for the table at this input)
 reason: alternative 1 is undecided
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#logic_neg_find stuck.reply (Request.value (stuck.input 4) (.ofNat 6)) runK
+#logic_neg_find stays.reply (Request.value (stays.input 4) (.ofNat 6)) runY
 
 /-! ## Eight alternatives and nine -/
 

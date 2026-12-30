@@ -1,0 +1,10 @@
+# Step CA34P. ../gate.py explains the kinds.
+driver	ca34p/Main.agda	--cubical-compatible	CA34P.Program as a program; what ca34p/run.py compares, counts and measures
+library	ca34p/ca34p.agda-lib	name: cleap-agda-ca34p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34P/Questions.agda	--safe --cubical-compatible
+core-root	clients/CA34P/Right.agda	--safe --cubical-compatible
+core-root	clients/CA34P/Target.agda	--safe --cubical-compatible
+support-root	clients/CA34P/Program.agda	--safe --cubical-compatible	runs the clients of CA32Q, CA23Q and CA19F with the number read back and with the number kept, and each part alone; what ca34p/run.py compares when compiled
+refused	test/refused/CA34P/ABoundIsNoTarget.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34P/AnotherNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
