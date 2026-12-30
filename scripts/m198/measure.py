@@ -96,6 +96,8 @@ def hard() -> Iterator[Request]:
         ends = {"yes": (True,), "no": (False,), "open": (True, False)}[d.end]
         for p in M189A.POINTS:
             yield Request("alone", f"alone {d.name}", f"alone {d.name} {p}", M189A.declared(d), f"({M189A.request(d, p, None)})", ("need", "cap"), p, None, tuple(map(alone, ends)), "command")
+    for d in M189.desks():
+        ends = {"yes": (True,), "no": (False,), "open": (True, False)}[d.end]
         m, brought = numbers[d.name]
         # That the hard guards hold doesn't say that this number is a result, unless the command brought it.
         yield Request("one", f"one {d.name}", f"one {d.name} {M189A.POINTS[0]} = {m}", M189A.declared(d), f"({M189A.request(d, M189A.POINTS[0], m)})", ("need", "cap"), M189A.POINTS[0], m, tuple(map(alone, (True,) if brought and d.end == "yes" else ends if d.end == "no" else (True, False))), "command")
@@ -254,11 +256,18 @@ def questions(d: Record, c: Count) -> list[str]:
             bad.append(f"the reason is {why}")
             continue
         far = c.reached(why["range"])
-        if (far < o["first"]) == c.up and far != o["first"]:
+        # Where even today's number wasn't excluded, the question may have been about that one alone.
+        if (far < o["first"]) == c.up and far != o["first"] and not (d["lows"][o["way"]] == "unknown" and why["range"] == 0):
             bad.append(f"the question up to {far} doesn't reach {o['first']}")
         if not any(q["end"] == "stopped" and q["range"] == why["range"] and q["says"] == why["says"] for q in d["asked"][o["way"]]):
             bad.append("no such question stopped")
     return bad
+
+
+def spent(name: str, search: Record, allowed: dict[str, int]) -> bool:
+    """Whether the counters stand at this limit, though the search doesn't name it: the last fact or division that was allowed, and no other was wanted. No counter can tell then."""
+    halves = search["halves"]
+    return {"divisions": halves[-1]["divisionsLeft"] == 0, "facts": max(h["facts"] for h in halves) >= allowed["facts"], "rounds": not all(h["rounds"] for h in halves), "steps": halves[-1]["steps"] >= allowed["steps"]}.get(name, False)
 
 
 def stop(q: Record, setting: str) -> tuple[list[str], str, int, int]:
@@ -281,11 +290,12 @@ def stop(q: Record, setting: str) -> tuple[list[str], str, int, int]:
     for which, search, said in sides:
         # The lists of the search with counters are changed too, so that only the counters can notice.
         for name in dict.fromkeys(b[0] for b in said):
-            if name in ("steps", "table"):
+            # The last allowed step may have been made without another one being wanted, so without its name a list with other limits still fits.
+            if name == "table" or (name == "steps" and len(said) == 1):
                 made += 1
                 caught += bool(M194.against(which, changed(search, lambda bs, x=name: [b for b in bs if b[0] != x]), [b for b in said if b[0] != name]))
         for name in ("steps", "divisions", "table", "facts", "rounds"):
-            if name not in {b[0] for b in said}:
+            if name not in {b[0] for b in said} and not spent(name, search, ALLOWED[setting][which]):
                 extra = [name, None] if name == "table" else [name]
                 other = changed(search, lambda bs: bs)
                 other["halves"][-1]["barriers"].append(extra)
@@ -310,11 +320,15 @@ def meet(d: Record, c: Count) -> int | str:
     return (min(ns) if c.up else max(ns)) if ns else "all"
 
 
-def command(d: Record, c: Count, ways: int, any_: bool, *, ours: bool) -> str | None:
+def command(d: Record, c: Count, ways: int, any_: bool, *, ours: bool, named: bool) -> str | None:
     """One direction in the command's words, or in ours without what is in the brackets. A query without a choice has words of its own, without a number that is only enough."""
     word = "more" if c.up else "less"
-    alone = ways == 1 and (any_ or ours)
+    alone = ways == 1 and (any_ or not named)
     low, plan = meet(d, c), d["plan"]
+    if not ours:
+        # The command calls a direction open where nothing was excluded, also if no other number is left (0, or the next one is enough).
+        left = {o["way"] for o in d["open_"]} | {w for w, x in enumerate(d["lows"]) if x == "unknown"}
+        d = {**d, "open_": [{"way": w} for w in sorted(left)]}
     by = lambda n: f"{abs(n - c.today)} {word}"  # noqa: E731
     way = lambda w: "" if alone else f", by alternative {w + 1} of {ways}"  # noqa: E731
     if plan and not d["open_"]:
@@ -322,7 +336,7 @@ def command(d: Record, c: Count, ways: int, any_: bool, *, ours: bool) -> str | 
     if not plan and not d["open_"]:
         return None
     since = " and ".join(f"{'it' if ours and ways == 1 else f'alternative {o['way'] + 1} of {ways}'} is open ({LIMIT})" for o in d["open_"])
-    since = LIMIT if ways == 1 and not ours and (any_ or not plan) else since
+    since = LIMIT if ways == 1 and not ours and (any_ or not named) else since
     needed = None if isinstance(low, str) else f"at least {by(low)} is needed ({low}), and "
     if plan and (ours or not (ways == 1 and any_)):
         return f"{by(plan[0])} is enough ({plan[0]}){way(plan[1])}; {needed or ''}whether a smaller change is enough is undecided, since {since}"
@@ -331,7 +345,9 @@ def command(d: Record, c: Count, ways: int, any_: bool, *, ours: bool) -> str | 
 
 def line(r: Request, name: str, up: tuple[Record, Count], less: tuple[Record, Count], *, ours: bool) -> str:
     ways = len(up[0]["lows"])
-    a, b = (command(d, c, ways, r.value is None, ours=ours) for d, c in (up, less))
+    # For one number the command names even a single alternative where a number is only enough.
+    named = not ours and any(d["plan"] and (d["open_"] or "unknown" in d["lows"]) for d, _ in (up, less))
+    a, b = (command(d, c, ways, r.value is None, ours=ours, named=named) for d, c in (up, less))
     both = f"whether another number helps is undecided, since {LIMIT}"
     said = both if not ours and ways == 1 and a == f"whether more helps is undecided, since {LIMIT}" and b == f"whether less helps is undecided, since {LIMIT}" else "; ".join(x for x in (a, b) if x) or NOTHING
     return f"{name}{'' if r.value is None else f', for the result {r.value}'}: {said}"
@@ -357,12 +373,13 @@ def tables(out: Path) -> None:
     got = records(out, "asked")
     assert len(got) == sum(len(r.names) * len(r.settings.split(",")) for r in rs.values())
     wrong: list[str] = []
-    fits: dict[str, list[Ways]] = {}
+    fits: dict[tuple[str, int | None], list[Ways]] = {}
     seen: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
     ends, lost = Counter[str](), Counter[str]()
     examples: dict[str, list[str]] = defaultdict(list)
+    sharper: dict[str, list[str]] = defaultdict(list)
     different: list[str] = []
-    made = caught = furthers = noticed = stops = asked = 0
+    made = caught = furthers = noticed = stops = asked = twice = 0
     for x in got:
         r = rs[x["key"]]
         where = (r.group, x["setting"])
@@ -372,7 +389,7 @@ def tables(out: Path) -> None:
             continue
         place = r.names.index(x["name"])
         assert x["today"] == r.today[place], label
-        truths = fits.setdefault(r.query, list(r.truths))
+        truths = fits.setdefault((r.query, r.value), list(r.truths))
         good, why = [], []
         for ways in truths:
             sides = {k: count(r, place, k == "up", ways) for k in ("up", "less")}
@@ -384,11 +401,14 @@ def tables(out: Path) -> None:
         if not good:
             wrong += [f"{label}: {b}" for b in why]
             continue
-        fits[r.query] = good
+        fits[r.query, r.value] = good
         pairs = {k: (x[k], count(r, place, k == "up", good[0])) for k in ("up", "less")}
         for k, (d, c) in pairs.items():
+            assert d["open_"] or meet(d, c) in ("unknown", "all") or meet(d, c) == d["plan"][0], label
             kind = ("enough" if d["plan"] else "bound" if meet(d, c) != "unknown" else "nothing known") if d["open_"] else "complete"
             seen[where][kind] += 1
+            if not d["open_"] and "unknown" in d["lows"]:
+                sharper[f"{r.group}, {x['setting']}"].append(f"{label} {k}")
             if d["open_"]:
                 seen[where]["open alternatives"] += len(d["open_"])
                 reasons = {json.dumps([sorted({b[0] for b in o["why"]["says"]["first"]}), o["why"]["says"]["second"] if isinstance(o["why"]["says"]["second"], str) else sorted({b[0] for b in o["why"]["says"]["second"]})]) for o in d["open_"]}
@@ -400,6 +420,8 @@ def tables(out: Path) -> None:
                     examples[f"{r.group}, {x['setting']}: a number that the command leaves out"].append(f"{label} {k}: {d['plan'][0]}")
             for qs in d["asked"]:
                 asked += len(qs)
+                ranges = [q["range"] for q in qs if q["end"] == "stopped"]
+                twice += len(ranges) - len(set(ranges))
                 for q in qs:
                     if q["end"] == "stopped":
                         stops += 1
@@ -423,7 +445,7 @@ def tables(out: Path) -> None:
             wrong.append(f"{label}: our words: {lines['ours']}")
         if x["command"].splitlines()[:-2] != x["ours"].splitlines()[:-2]:
             wrong.append(f"{label}: another plain reply")
-        whole = not any(d["open_"] for d, _ in pairs.values())
+        whole = not any(d["open_"] or "unknown" in d["lows"] for d, _ in pairs.values())
         seen[where]["lines that are complete"] += whole
         seen[where]["the same line"] += lines["command"] == lines["ours"]
         if whole != (lines["command"] == lines["ours"]):
@@ -431,10 +453,13 @@ def tables(out: Path) -> None:
     print(f"## {len(got)} lines\n")
     for (g, s), n in seen.items():
         print(f"{g}, {s}: " + ", ".join(f"{k} {v}" for k, v in n.items()))
-    print(f"\n{asked} questions, {stops} stopped: {dict(ends)}\nwrong lists of limits: {made}, noticed {caught}; wrong intervals: {furthers}, noticed {noticed}")
+    print(f"\n{asked} questions, {stops} stopped ({twice} of them asked again in the same words, and stopped again): {dict(ends)}\nwrong lists of limits: {made}, noticed {caught}; wrong intervals: {furthers}, noticed {noticed}")
     print(f"directions where the command leaves out a number that it found: {dict(lost)}")
     for k, xs in examples.items():
         print(f"  {k}: {len(xs)}, first {xs[:6]}")
+    print("complete here and undecided for the command, since no number is left between today's and the one that is enough, or below 0:")
+    for k, xs in sharper.items():
+        print(f"  {k}: {len(xs)}, first {xs[:4]}")
     print(f"\nthe command's line isn't the one from the intervals: {len(different)}" + "".join(f"\n  {x}" for x in different[:10]))
     print(f"wrong: {len(wrong)}" + "".join(f"\n  {x}" for x in wrong[:30]))
     times(out)

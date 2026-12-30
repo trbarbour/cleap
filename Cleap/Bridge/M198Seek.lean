@@ -326,6 +326,8 @@ def gapText (more : Bool) (g : Gap) : String := match Gap.last? more g with
 /-- Why a gap is open. `today` is needed for how far the question went. -/
 def causeText (today : Nat) (more : Bool) (g : Gap) : Cause → String
   | .asked none s => s!"asked about every number, {s.text}"
+  -- Not even today's number was excluded.
+  | .asked (some 0) s => s!"asked about {today} alone, {s.text}"
   | .asked (some d) s =>
     let far := if more then today + d else today - d
     let rest := if Gap.last? more g = some far then "" else s!"; beyond {far} it wasn't asked"

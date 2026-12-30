@@ -102,11 +102,11 @@ def cause : Cause → Json
   | .lean w => Json.mkObj [("kind", "lean"), ("text", w.text)]
   | .unread => Json.mkObj [("kind", "unread")]
 
-def direction (d : Direction) (asked : List (List Asking)) (qs : List (Option Question)) (lim : Limits) (trace : Bool) : Json := match d with
+def direction (d : Direction) (asked : List (List Asking)) (qs : List (Option Question)) (lim : Limits) : Json := match d with
   | .lost w => Json.mkObj [("lost", w.text)]
-  | .known s => Json.mkObj ([("lows", toJson (s.parts.lows.map low)), ("plan", s.parts.plan.elim .null fun (n, w) => toJson [n, w]),
-      ("open_", toJson (s.open_.map fun o => Json.mkObj [("way", toJson o.way), ("first", toJson o.gap.first), ("before", nat o.gap.before), ("why", cause o.why)]))] ++
-      if trace then [("asked", toJson ((asked.zip qs).map fun (xs, q) => toJson (xs.map (asking q lim))))] else [])
+  | .known s => Json.mkObj [("lows", toJson (s.parts.lows.map low)), ("plan", s.parts.plan.elim .null fun (n, w) => toJson [n, w]),
+      ("open_", toJson (s.open_.map fun o => Json.mkObj [("way", toJson o.way), ("first", toJson o.gap.first), ("before", nat o.gap.before), ("why", cause o.why)])),
+      ("asked", toJson ((asked.zip qs).map fun (xs, q) => toJson (xs.map (asking q lim))))]
 
 /-- What the plain reply is, both replies, and what each took without the plain one. -/
 def line (name : String) (trace : Bool) (i : Nat) (turn : Bool) (e : Term) : CommandElabM Json := do
@@ -118,6 +118,15 @@ def line (name : String) (trace : Bool) (i : Nat) (turn : Bool) (e : Term) : Com
       let some names ← Change.inputNames a | throwError "no names"
       let some x := names[i]? | throwError "no input {i}"
       let said := match r with | .direct (.yes ..) | .choice (.yes ..) => "yes" | .table .. => "table" | _ => "no"
+      let replied (c : Option Changed) : MetaM String := match c with
+        | some c => return Change.withLine r.text (c.text (toString x) (said != "table"))
+        | none => throwError "not read"
+      if trace then
+        let command ← M188Seek.replyText a (toString x) i r lim
+        let base := [("said", toJson said), ("name", toJson (toString x)), ("command", toJson command)]
+        if said != "no" then return Json.mkObj base
+        let (some c, some q) := (← change a i lim, ← request? a i) | throwError "not read"
+        return Json.mkObj (base ++ [("ours", toJson (← replied c)), ("today", toJson c.today), ("ways", toJson c.ways), ("up", direction c.more c.asked.1 (q.questions .atLeast) lim), ("less", direction c.less c.asked.2 (q.questions .atMost) lim)])
       let timed (f : MetaM String) : MetaM (String × Nat) := do
         let t ← IO.monoNanosNow
         Meta.resetCache
@@ -126,10 +135,7 @@ def line (name : String) (trace : Bool) (i : Nat) (turn : Bool) (e : Term) : Com
       let theirs := timed (M188Seek.replyText a (toString x) i r lim)
       let ours := timed (M198Seek.replyText a (toString x) i r lim)
       let (c, o) ← if turn then do let c ← theirs; pure (c, ← ours) else do let o ← ours; pure (← theirs, o)
-      let base := [("said", toJson said), ("name", toJson (toString x)), ("command", toJson c.1), ("ours", toJson o.1), ("us", toJson [c.2, o.2])]
-      if said != "no" || !trace then return Json.mkObj base
-      let (some c, some q) := (← change a i lim, ← request? a i) | throwError "not read"
-      return Json.mkObj (base ++ [("today", toJson c.today), ("ways", toJson c.ways), ("up", direction c.more c.asked.1 (q.questions .atLeast) lim trace), ("less", direction c.less c.asked.2 (q.questions .atMost) lim trace)])
+      return Json.mkObj [("said", toJson said), ("name", toJson (toString x)), ("command", toJson c.1), ("ours", toJson o.1), ("us", toJson [c.2, o.2])]
 
 end M198
 
