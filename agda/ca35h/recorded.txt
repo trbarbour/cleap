@@ -1,0 +1,47 @@
+compared: 3434 families of up to 7 blocks, after every solve, with a look at the limits after each solve or between the rounds, with and without a test of all pairs in front
+  requests: 13736
+  with an empty pair that was known before the first solve: 2868
+  with an empty pair that a solve found: 4066
+  with an empty pair as the last pair of all: 1365
+  with four that share something in pairs: 3536
+what the certificate says that was carried along | what the verdict says first | looks | the same in full | other names | after the last solve | the smallest case with other names: blocks, solves
+a number | a number | 7185 | 7185 | 0 | 7185 | -
+a pair | a pair | 22709 | 8241 | 14468 | 2634 | 3, 0
+a pair | four members | 42117 | 0 | 42117 | 2055 | 4, 0
+a triple | a triple | 2691 | 2691 | 0 | 109 | -
+four members | four members | 9267 | 4613 | 4654 | 1753 | 5, 6
+all other pairs of kinds: none
+refused: 8 malformed requests
+what one request does with 3200 solves in so many parts, and a look at the start and behind each part
+passed: steps of the certificate, with the blocks that it surveyed; neighbours: tests whether two blocks are apart; cells: looked up in the ledger
+request | looks | way | at the end | the same first word | passed | neighbours | cells
+a wheel of 39 blocks and a hub | 1 | carried along | a triple | - | 938 | 3046 | 50499
+a wheel of 39 blocks and a hub | 1 | made afresh | a triple | 1 of 2 | 938 | 6092 | 55105
+a wheel of 39 blocks and a hub | 10 | carried along | a triple | - | 938 | 3046 | 50499
+a wheel of 39 blocks and a hub | 10 | made afresh | a triple | 10 of 11 | 938 | 19799 | 75832
+a wheel of 39 blocks and a hub | 100 | carried along | a triple | - | 938 | 3046 | 50499
+a wheel of 39 blocks and a hub | 100 | made afresh | a triple | 98 of 101 | 938 | 156869 | 283102
+14 + 13 + 13 planes | 1 | carried along | a number | - | 6087 | 43810 | 1401881
+14 + 13 + 13 planes | 1 | made afresh | a number | 1 of 2 | 6087 | 87620 | 1548274
+14 + 13 + 13 planes | 10 | carried along | a number | - | 6087 | 43810 | 1401881
+14 + 13 + 13 planes | 10 | made afresh | a number | 9 of 11 | 6087 | 284765 | 2070412
+14 + 13 + 13 planes | 100 | carried along | a number | - | 6087 | 43810 | 1401881
+14 + 13 + 13 planes | 100 | made afresh | a number | 84 of 101 | 6087 | 2256215 | 7569826
+the planes beside a wheel of 5 blocks and a hub | 1 | carried along | a number | - | 6368 | 44344 | 1428650
+the planes beside a wheel of 5 blocks and a hub | 1 | made afresh | a number | 1 of 2 | 6368 | 88688 | 1575852
+the planes beside a wheel of 5 blocks and a hub | 10 | carried along | a number | - | 6368 | 44344 | 1428650
+the planes beside a wheel of 5 blocks and a hub | 10 | made afresh | a number | 9 of 11 | 6368 | 288236 | 2101608
+the planes beside a wheel of 5 blocks and a hub | 100 | carried along | a number | - | 6368 | 44344 | 1428650
+the planes beside a wheel of 5 blocks and a hub | 100 | made afresh | a number | 84 of 101 | 6368 | 2283716 | 7606112
+the planes and a newer block that crosses them | 1 | carried along | four members | - | 1427 | 21971 | 1533084
+the planes and a newer block that crosses them | 1 | made afresh | four members | 1 of 2 | 1427 | 22103 | 1533216
+the planes and a newer block that crosses them | 10 | carried along | four members | - | 1427 | 21971 | 1533084
+the planes and a newer block that crosses them | 10 | made afresh | four members | 9 of 11 | 1427 | 22697 | 1533810
+the planes and a newer block that crosses them | 100 | carried along | four members | - | 1427 | 21971 | 1533084
+the planes and a newer block that crosses them | 100 | made afresh | four members | 83 of 101 | 1427 | 28637 | 1539750
+the planes and an older block that crosses them | 1 | carried along | four members | - | 1001 | 1812 | 1528057
+the planes and an older block that crosses them | 1 | made afresh | four members | 0 of 2 | 1001 | 1974 | 1528219
+the planes and an older block that crosses them | 10 | carried along | four members | - | 1001 | 1812 | 1528057
+the planes and an older block that crosses them | 10 | made afresh | four members | 0 of 11 | 1001 | 2703 | 1528948
+the planes and an older block that crosses them | 100 | carried along | four members | - | 1001 | 1812 | 1528057
+the planes and an older block that crosses them | 100 | made afresh | four members | 0 of 101 | 1001 | 9993 | 1536238

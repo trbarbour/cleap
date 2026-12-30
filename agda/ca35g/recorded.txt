@@ -1,0 +1,88 @@
+compared: 7016 families of blocks with up to 4 terms: the agenda, both limits after each of 33182 triples, and two budgets for each family, one worked out step by step and one at the end; and a budget of 10^12 in both ways
+  the agenda has triples besides the shared forest's: 809
+    a triple is asked for by two forests or more: 4033
+    a term's own forest gives it a lower limit that is lower than the shared one's: 16
+      for the sum of all terms too: 13
+    the lower limit rises after the shared forest's triples: 47
+      and reaches the mass of the union: 23
+    the shared forest's triples alone give more than CA34G's shared limit: 0
+where the lower limit rises after the shared forest's triples, the last rise needs 180 of the 255 further triples
+refused: 7 malformed requests
+the lower limit of `different terms`, 4 positions, after the shared forest's triples and then after so many more, and the upper limit. Only where it rises:
+10 blocks: 36 triples, 39 more; 0: 8, 3: 12, 16: 16; upper limit 16, certified 1
+20 blocks: 171 triples, 235 more; 0: 8, 71: 12, 169: 16; upper limit 16, certified 1
+30 blocks: 406 triples, 628 more; 0: 8, 193: 12, 394: 16; upper limit 16, certified 1
+what one request enters: blocks and joint blocks solved (CA34G.Forests.masses), conditions told to the store (CA13H.Store.tell), readings of the table for two and for three members with their steps (pair-at, triple-at),
+steps to put an edge in its place (CA30E.Grow.insert), steps to a place in the table of the agenda (CA35G.Refining.at-three, at-two, at-one), and rows that a triple is added to (add-to)
+Ways: c the lower limit of the shared forest and the upper one of the separate forests, by CA34G's table; b CA34G's better limit in each term, all triples at once by the table; 0 the new way before any triple; B 0, half and all: the shared forest's triples, and then none, half and all of the others, each step worked out; L all: the same as B all, worked out at the end
+family; way | answer | masses | tell | pair-at | triple-at | insert | at-three | at-two | at-one | add-to
+10 blocks with the same 256 tuples, 16 terms; c | 98004 98004 | 91 | 2600 | 7662 | 576 | 918 | 0 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 16 terms; b | 98004 98004 | 91 | 2600 | 12366 | 1152 | 918 | 0 | 0 | 0 | 0
+10 blocks with the same 256 tuples, 16 terms; 0 | 0 98004 0 36 | 55 | 1160 | 5742 | 0 | 918 | 648 | 2808 | 2808 | 0
+10 blocks with the same 256 tuples, 16 terms; B 0 | 98004 98004 36 0 | 91 | 2600 | 5742 | 0 | 918 | 648 | 2808 | 2808 | 612
+10 blocks with the same 256 tuples, 16 terms; B half | 98004 98004 36 0 | 91 | 2600 | 5742 | 0 | 918 | 648 | 2808 | 2808 | 612
+10 blocks with the same 256 tuples, 16 terms; B all | 98004 98004 36 0 | 91 | 2600 | 5742 | 0 | 918 | 648 | 2808 | 2808 | 612
+10 blocks with the same 256 tuples, 16 terms; L all | 98004 98004 36 0 | 91 | 2600 | 5742 | 0 | 918 | 648 | 2808 | 2808 | 612
+10 blocks in different terms, 4 positions; c | 8 16 | 91 | 670 | 1977 | 204 | 1131 | 0 | 0 | 0 | 0
+10 blocks in different terms, 4 positions; b | 16 16 | 130 | 1090 | 2991 | 353 | 1131 | 0 | 0 | 0 | 0
+10 blocks in different terms, 4 positions; 0 | 0 16 0 75 | 55 | 280 | 1557 | 0 | 1131 | 333 | 830 | 827 | 0
+10 blocks in different terms, 4 positions; B 0 | 8 16 36 39 | 91 | 671 | 1557 | 0 | 1131 | 333 | 830 | 827 | 180
+10 blocks in different terms, 4 positions; B half | 16 16 55 20 | 110 | 879 | 1557 | 0 | 1131 | 333 | 830 | 827 | 275
+10 blocks in different terms, 4 positions; B all | 16 16 75 0 | 130 | 1095 | 1557 | 0 | 1131 | 333 | 830 | 827 | 375
+10 blocks in different terms, 4 positions; L all | 16 16 75 0 | 130 | 1095 | 1557 | 0 | 1131 | 333 | 830 | 827 | 375
+10 blocks in different terms, 8 positions; c | 128 256 | 91 | 1138 | 1977 | 204 | 1131 | 0 | 0 | 0 | 0
+10 blocks in different terms, 8 positions; b | 256 256 | 130 | 1870 | 2991 | 353 | 1131 | 0 | 0 | 0 | 0
+10 blocks in different terms, 8 positions; 0 | 0 256 0 75 | 55 | 460 | 1557 | 0 | 1131 | 333 | 830 | 827 | 0
+10 blocks in different terms, 8 positions; B 0 | 128 256 36 39 | 91 | 1139 | 1557 | 0 | 1131 | 333 | 830 | 827 | 180
+10 blocks in different terms, 8 positions; B half | 256 256 55 20 | 110 | 1499 | 1557 | 0 | 1131 | 333 | 830 | 827 | 275
+10 blocks in different terms, 8 positions; B all | 256 256 75 0 | 130 | 1875 | 1557 | 0 | 1131 | 333 | 830 | 827 | 375
+10 blocks in different terms, 8 positions; L all | 256 256 75 0 | 130 | 1875 | 1557 | 0 | 1131 | 333 | 830 | 827 | 375
+10 blocks in different terms, 32 positions; c | 2147483648 4294967296 | 91 | 3946 | 1977 | 204 | 1131 | 0 | 0 | 0 | 0
+10 blocks in different terms, 32 positions; b | 4294967296 4294967296 | 130 | 6550 | 2991 | 353 | 1131 | 0 | 0 | 0 | 0
+10 blocks in different terms, 32 positions; 0 | 0 4294967296 0 75 | 55 | 1540 | 1557 | 0 | 1131 | 333 | 830 | 827 | 0
+10 blocks in different terms, 32 positions; B 0 | 2147483648 4294967296 36 39 | 91 | 3947 | 1557 | 0 | 1131 | 333 | 830 | 827 | 180
+10 blocks in different terms, 32 positions; B half | 4294967296 4294967296 55 20 | 110 | 5219 | 1557 | 0 | 1131 | 333 | 830 | 827 | 275
+10 blocks in different terms, 32 positions; B all | 4294967296 4294967296 75 0 | 130 | 6555 | 1557 | 0 | 1131 | 333 | 830 | 827 | 375
+10 blocks in different terms, 32 positions; L all | 4294967296 4294967296 75 0 | 130 | 6555 | 1557 | 0 | 1131 | 333 | 830 | 827 | 375
+20 blocks in different terms, 4 positions; c | 8 16 | 381 | 3011 | 16075 | 1336 | 17817 | 0 | 0 | 0 | 0
+20 blocks in different terms, 4 positions; b | 16 16 | 616 | 5545 | 24722 | 2131 | 17817 | 0 | 0 | 0 | 0
+20 blocks in different terms, 4 positions; 0 | 0 16 0 406 | 210 | 1160 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 0
+20 blocks in different terms, 4 positions; B 0 | 8 16 171 235 | 381 | 3024 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 855
+20 blocks in different terms, 4 positions; B half | 12 16 288 118 | 498 | 4294 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 1440
+20 blocks in different terms, 4 positions; B all | 16 16 406 0 | 616 | 5575 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 2030
+20 blocks in different terms, 4 positions; L all | 16 16 406 0 | 616 | 5575 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 2030
+20 blocks in different terms, 8 positions; c | 128 256 | 381 | 5139 | 16075 | 1336 | 17817 | 0 | 0 | 0 | 0
+20 blocks in different terms, 8 positions; b | 256 256 | 616 | 9553 | 24722 | 2131 | 17817 | 0 | 0 | 0 | 0
+20 blocks in different terms, 8 positions; 0 | 0 256 0 406 | 210 | 1920 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 0
+20 blocks in different terms, 8 positions; B 0 | 128 256 171 235 | 381 | 5152 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 855
+20 blocks in different terms, 8 positions; B half | 192 256 288 118 | 498 | 7358 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 1440
+20 blocks in different terms, 8 positions; B all | 256 256 406 0 | 616 | 9583 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 2030
+20 blocks in different terms, 8 positions; L all | 256 256 406 0 | 616 | 9583 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 2030
+20 blocks in different terms, 32 positions; c | 2147483648 4294967296 | 381 | 17907 | 16075 | 1336 | 17817 | 0 | 0 | 0 | 0
+20 blocks in different terms, 32 positions; b | 4294967296 4294967296 | 616 | 33601 | 24722 | 2131 | 17817 | 0 | 0 | 0 | 0
+20 blocks in different terms, 32 positions; 0 | 0 4294967296 0 406 | 210 | 6480 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 0
+20 blocks in different terms, 32 positions; B 0 | 2147483648 4294967296 171 235 | 381 | 17920 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 855
+20 blocks in different terms, 32 positions; B half | 3221225472 4294967296 288 118 | 498 | 25742 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 1440
+20 blocks in different terms, 32 positions; B all | 4294967296 4294967296 406 0 | 616 | 33631 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 2030
+20 blocks in different terms, 32 positions; L all | 4294967296 4294967296 406 0 | 616 | 33631 | 12143 | 0 | 17817 | 1936 | 7729 | 7778 | 2030
+30 blocks in different terms, 4 positions; c | 8 16 | 871 | 7036 | 54861 | 3792 | 92990 | 0 | 0 | 0 | 0
+30 blocks in different terms, 4 positions; b | 16 16 | 1499 | 13819 | 84646 | 5787 | 92990 | 0 | 0 | 0 | 0
+30 blocks in different terms, 4 positions; 0 | 0 16 0 1034 | 465 | 2640 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 0
+30 blocks in different terms, 4 positions; B 0 | 8 16 406 628 | 871 | 7074 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 2030
+30 blocks in different terms, 4 positions; B half | 12 16 720 314 | 1185 | 10477 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 3600
+30 blocks in different terms, 4 positions; B all | 16 16 1034 0 | 1499 | 13889 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 5170
+30 blocks in different terms, 4 positions; L all | 16 16 1034 0 | 1499 | 13889 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 5170
+30 blocks in different terms, 8 positions; c | 128 256 | 871 | 12024 | 54861 | 3792 | 92990 | 0 | 0 | 0 | 0
+30 blocks in different terms, 8 positions; b | 256 256 | 1499 | 23831 | 84646 | 5787 | 92990 | 0 | 0 | 0 | 0
+30 blocks in different terms, 8 positions; 0 | 0 256 0 1034 | 465 | 4380 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 0
+30 blocks in different terms, 8 positions; B 0 | 128 256 406 628 | 871 | 12062 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 2030
+30 blocks in different terms, 8 positions; B half | 192 256 720 314 | 1185 | 17977 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 3600
+30 blocks in different terms, 8 positions; B all | 256 256 1034 0 | 1499 | 23901 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 5170
+30 blocks in different terms, 8 positions; L all | 256 256 1034 0 | 1499 | 23901 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 5170
+30 blocks in different terms, 32 positions; c | 2147483648 4294967296 | 871 | 41952 | 54861 | 3792 | 92990 | 0 | 0 | 0 | 0
+30 blocks in different terms, 32 positions; b | 4294967296 4294967296 | 1499 | 83903 | 84646 | 5787 | 92990 | 0 | 0 | 0 | 0
+30 blocks in different terms, 32 positions; 0 | 0 4294967296 0 1034 | 465 | 14820 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 0
+30 blocks in different terms, 32 positions; B 0 | 2147483648 4294967296 406 628 | 871 | 41990 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 2030
+30 blocks in different terms, 32 positions; B half | 3221225472 4294967296 720 314 | 1185 | 62977 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 3600
+30 blocks in different terms, 32 positions; B all | 4294967296 4294967296 1034 0 | 1499 | 83973 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 5170
+30 blocks in different terms, 32 positions; L all | 4294967296 4294967296 1034 0 | 1499 | 83973 | 40741 | 0 | 92990 | 5130 | 27634 | 27834 | 5170
