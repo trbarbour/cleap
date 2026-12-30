@@ -1,0 +1,165 @@
+compared, each history, for each of the three: what is told; after each command the charge, each session's family, entry and places, each wish, and each version with how
+many have it, its places, and how many wish; and for each command the places that each walk passes.
+carried, noted at once, a clear: given back, by one: 1919
+carried, noted at once, a clear: given back, by several: 271
+carried, noted at once, a clear: nothing would be given back: 2958
+carried, noted at once, a clear: somebody keeps the version: 4333
+carried, noted at once, a release: given back, by one: 196
+carried, noted at once, a release: given back, by several: 13
+carried, noted at once, a release: nobody has the version: 1927
+carried, noted at once, a release: nothing would be given back: 270
+carried, noted at once, a release: somebody keeps the version: 1866
+carried, noted at once: places in all states: 94375
+carried, noted at once: places passed by the walks: 8051
+carried, noted at once: walks: 9737
+carried, noted at once: wishes that give up more in the longer index: 155
+carried, noted at once: wishes that go on: 256
+carried, noted when needed, a clear: given back, by one: 1919
+carried, noted when needed, a clear: given back, by several: 271
+carried, noted when needed, a clear: nothing would be given back: 2958
+carried, noted when needed, a clear: somebody keeps the version: 4333
+carried, noted when needed, a release: given back, by one: 196
+carried, noted when needed, a release: given back, by several: 13
+carried, noted when needed, a release: nobody has the version: 1927
+carried, noted when needed, a release: nothing would be given back: 270
+carried, noted when needed, a release: somebody keeps the version: 1866
+carried, noted when needed: places in all states: 94375
+carried, noted when needed: places passed by the walks: 4969
+carried, noted when needed: walks: 6403
+carried, noted when needed: wishes that give up more in the longer index: 155
+carried, noted when needed: wishes that go on: 256
+commands in them: 204960
+ending with the version (CA34L), a clear: given back, by one: 1922
+ending with the version (CA34L), a clear: given back, by several: 259
+ending with the version (CA34L), a clear: nothing would be given back: 2923
+ending with the version (CA34L), a clear: somebody keeps the version: 4377
+ending with the version (CA34L), a release: given back, by one: 192
+ending with the version (CA34L), a release: given back, by several: 11
+ending with the version (CA34L), a release: nobody has the version: 1927
+ending with the version (CA34L), a release: nothing would be given back: 263
+ending with the version (CA34L), a release: somebody keeps the version: 1879
+ending with the version (CA34L): places in all states: 94613
+ending with the version (CA34L): places passed by the walks: 7792
+ending with the version (CA34L): walks: 9481
+histories: 8540
+histories in which carried wishes charge less after some command: 25
+requests: 2135
+states in which all with a version wish and nothing can go: 15015
+wishes that end by a lookup: 1939
+wishes that end by a release: 1051
+wishes that end since the version was replaced: 248
+histories in which carried wishes charge more after some command: 2
+noticed: with old normal forms carried, the sessions are others in 9 histories
+refused: 16 malformed requests
+16 paths over the last four keys. What one history enters. Walk: how often a node is met by a walk that writes a way. Names: how often a node, or an end, is met by a search or a
+change under one name or version in a map. Common: how often one is met when the common part is made. Then the most places that are charged, those at the end, and the mean over
+all commands.
+history | wishes | walk | names | common | most charged | charged at the end | charged on average
+8 keys, 2 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 256 families | carried, noted at once | 9216 | 395806 | 4372 | 16 | 0 | 10.8
+8 keys, 2 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 256 families | carried, noted when needed | 1536 | 440421 | 4372 | 16 | 0 | 10.8
+8 keys, 2 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 256 families | ending with the version (CA34L) | 0 | 153522 | 0 | 16 | 0 | 11.0
+8 keys, 2 sessions: all ask for the last place under two names, then a lookup; 1,024 rounds | carried, noted at once | 16384 | 194614 | 5120 | 8 | 8 | 7.7
+8 keys, 2 sessions: all ask for the last place under two names, then a lookup; 1,024 rounds | carried, noted when needed | 16384 | 318529 | 5120 | 8 | 8 | 7.7
+8 keys, 2 sessions: all ask for the last place under two names, then a lookup; 1,024 rounds | ending with the version (CA34L) | 16384 | 172083 | 5120 | 8 | 8 | 7.7
+8 keys, 2 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted at once | 0 | 24588 | 0 | 8 | 8 | 8.0
+8 keys, 2 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted when needed | 0 | 32780 | 0 | 8 | 8 | 8.0
+8 keys, 2 sessions: 2,048 clears of the last place while a sibling keeps the index | ending with the version (CA34L) | 0 | 18442 | 0 | 8 | 8 | 8.0
+8 keys, 2 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted at once | 10250 | 32810 | 10245 | 8 | 8 | 8.0
+8 keys, 2 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted when needed | 10250 | 34880 | 10245 | 8 | 8 | 8.0
+8 keys, 2 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ending with the version (CA34L) | 10250 | 27683 | 10245 | 8 | 8 | 8.0
+8 keys, 2 sessions: many families, each gets its index, clears the last place and goes | carried, noted at once | 16 | 114 | 8 | 8 | 0 | 3.8
+8 keys, 2 sessions: many families, each gets its index, clears the last place and goes | carried, noted when needed | 16 | 154 | 8 | 8 | 0 | 3.8
+8 keys, 2 sessions: many families, each gets its index, clears the last place and goes | ending with the version (CA34L) | 16 | 91 | 8 | 8 | 0 | 3.8
+8 keys, 2 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted at once | 0 | 24602 | 0 | 8 | 8 | 8.0
+8 keys, 2 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted when needed | 0 | 24606 | 0 | 8 | 8 | 8.0
+8 keys, 2 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ending with the version (CA34L) | 0 | 10261 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 16 families | carried, noted at once | 17856 | 240507 | 4056 | 16 | 0 | 9.6
+8 keys, 32 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 16 families | carried, noted when needed | 2976 | 288207 | 4056 | 16 | 0 | 9.6
+8 keys, 32 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 16 families | ending with the version (CA34L) | 0 | 83486 | 0 | 16 | 0 | 10.7
+8 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | carried, noted at once | 16384 | 120064 | 4160 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | carried, noted when needed | 16384 | 261180 | 4160 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | ending with the version (CA34L) | 16384 | 98911 | 4160 | 8 | 8 | 8.0
+8 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted at once | 0 | 65482 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted when needed | 0 | 80143 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | ending with the version (CA34L) | 0 | 46398 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted at once | 11960 | 67310 | 133185 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted when needed | 11960 | 70299 | 133185 | 8 | 8 | 8.0
+8 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ending with the version (CA34L) | 11960 | 56388 | 133185 | 8 | 8 | 8.0
+8 keys, 32 sessions: many families, each gets its index, clears the last place and goes | carried, noted at once | 256 | 4760 | 302 | 8 | 0 | 3.8
+8 keys, 32 sessions: many families, each gets its index, clears the last place and goes | carried, noted when needed | 256 | 6000 | 302 | 8 | 0 | 3.8
+8 keys, 32 sessions: many families, each gets its index, clears the last place and goes | ending with the version (CA34L) | 256 | 3957 | 302 | 8 | 0 | 3.8
+8 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted at once | 0 | 66608 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted when needed | 0 | 66830 | 0 | 8 | 8 | 8.0
+8 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ending with the version (CA34L) | 0 | 27405 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 2 families | carried, noted at once | 18360 | 185387 | 1536 | 16 | 0 | 9.4
+8 keys, 256 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 2 families | carried, noted when needed | 3060 | 222768 | 1536 | 16 | 0 | 9.4
+8 keys, 256 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 2 families | ending with the version (CA34L) | 0 | 61224 | 0 | 16 | 0 | 10.7
+8 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | carried, noted at once | 16384 | 115592 | 4104 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | carried, noted when needed | 16384 | 240604 | 4104 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | ending with the version (CA34L) | 16384 | 94727 | 4104 | 8 | 8 | 8.0
+8 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted at once | 0 | 100797 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted when needed | 0 | 121306 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | ending with the version (CA34L) | 0 | 70017 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted at once | 13752 | 114208 | 1051137 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted when needed | 13752 | 127539 | 1051137 | 8 | 8 | 8.0
+8 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ending with the version (CA34L) | 13752 | 95675 | 1051137 | 8 | 8 | 8.0
+8 keys, 256 sessions: many families, each gets its index, clears the last place and goes | carried, noted at once | 2048 | 60872 | 3860 | 8 | 0 | 3.8
+8 keys, 256 sessions: many families, each gets its index, clears the last place and goes | carried, noted when needed | 2048 | 75241 | 3860 | 8 | 0 | 3.8
+8 keys, 256 sessions: many families, each gets its index, clears the last place and goes | ending with the version (CA34L) | 2048 | 50838 | 3860 | 8 | 0 | 3.8
+8 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted at once | 0 | 109334 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted when needed | 0 | 111892 | 0 | 8 | 8 | 8.0
+8 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ending with the version (CA34L) | 0 | 48147 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 1 family | carried, noted at once | 147420 | 1626501 | 8193 | 16 | 0 | 9.3
+8 keys, 4096 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 1 family | carried, noted when needed | 24570 | 1962434 | 8193 | 16 | 0 | 9.3
+8 keys, 4096 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 1 family | ending with the version (CA34L) | 0 | 487530 | 0 | 16 | 0 | 10.7
+8 keys, 4096 sessions: all ask for the last place under two names, then a lookup; 1 round | carried, noted at once | 32768 | 360567 | 8193 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask for the last place under two names, then a lookup; 1 round | carried, noted when needed | 32768 | 622738 | 8193 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask for the last place under two names, then a lookup; 1 round | ending with the version (CA34L) | 32768 | 311391 | 8193 | 8 | 8 | 8.0
+8 keys, 4096 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted at once | 0 | 172115 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted when needed | 0 | 198752 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: 2,048 clears of the last place while a sibling keeps the index | ending with the version (CA34L) | 0 | 129079 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted at once | 36850 | 448678 | 16787457 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted when needed | 36850 | 712897 | 16787457 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ending with the version (CA34L) | 36850 | 376967 | 16787457 | 8 | 8 | 8.0
+8 keys, 4096 sessions: many families, each gets its index, clears the last place and goes | carried, noted at once | 32768 | 1478906 | 94236 | 8 | 0 | 3.8
+8 keys, 4096 sessions: many families, each gets its index, clears the last place and goes | carried, noted when needed | 32768 | 1806631 | 94236 | 8 | 0 | 3.8
+8 keys, 4096 sessions: many families, each gets its index, clears the last place and goes | ending with the version (CA34L) | 32768 | 1237172 | 94236 | 8 | 0 | 3.8
+8 keys, 4096 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted at once | 0 | 444446 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted when needed | 0 | 501788 | 0 | 8 | 8 | 8.0
+8 keys, 4096 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ending with the version (CA34L) | 0 | 268315 | 0 | 8 | 8 | 8.0
+48 keys, 32 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 16 families | carried, noted at once | 136896 | 240507 | 4056 | 56 | 0 | 48.8
+48 keys, 32 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 16 families | carried, noted when needed | 22816 | 288207 | 4056 | 56 | 0 | 48.8
+48 keys, 32 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 16 families | ending with the version (CA34L) | 0 | 83486 | 0 | 56 | 0 | 50.0
+48 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | carried, noted at once | 98304 | 120064 | 4160 | 48 | 48 | 47.9
+48 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | carried, noted when needed | 98304 | 261180 | 4160 | 48 | 48 | 47.9
+48 keys, 32 sessions: all ask for the last place under two names, then a lookup; 64 rounds | ending with the version (CA34L) | 98304 | 98911 | 4160 | 48 | 48 | 47.9
+48 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted at once | 0 | 65482 | 0 | 48 | 48 | 48.0
+48 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted when needed | 0 | 80143 | 0 | 48 | 48 | 48.0
+48 keys, 32 sessions: 2,048 clears of the last place while a sibling keeps the index | ending with the version (CA34L) | 0 | 46398 | 0 | 48 | 48 | 48.0
+48 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted at once | 92560 | 67310 | 133185 | 48 | 48 | 48.0
+48 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted when needed | 92560 | 70299 | 133185 | 48 | 48 | 48.0
+48 keys, 32 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ending with the version (CA34L) | 92560 | 56388 | 133185 | 48 | 48 | 48.0
+48 keys, 32 sessions: many families, each gets its index, clears the last place and goes | carried, noted at once | 1536 | 4760 | 302 | 48 | 0 | 23.8
+48 keys, 32 sessions: many families, each gets its index, clears the last place and goes | carried, noted when needed | 1536 | 6000 | 302 | 48 | 0 | 23.8
+48 keys, 32 sessions: many families, each gets its index, clears the last place and goes | ending with the version (CA34L) | 1536 | 3957 | 302 | 48 | 0 | 23.8
+48 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted at once | 0 | 66608 | 0 | 48 | 48 | 48.0
+48 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted when needed | 0 | 66830 | 0 | 48 | 48 | 48.0
+48 keys, 32 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ending with the version (CA34L) | 0 | 27405 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 2 families | carried, noted at once | 140760 | 185387 | 1536 | 56 | 0 | 49.3
+48 keys, 256 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 2 families | carried, noted when needed | 23460 | 222768 | 1536 | 56 | 0 | 49.3
+48 keys, 256 sessions: all but one give up one side, that one reads on in 12 lookups and goes, then the others go; 2 families | ending with the version (CA34L) | 0 | 61224 | 0 | 56 | 0 | 50.6
+48 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | carried, noted at once | 98304 | 115592 | 4104 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | carried, noted when needed | 98304 | 240604 | 4104 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask for the last place under two names, then a lookup; 8 rounds | ending with the version (CA34L) | 98304 | 94727 | 4104 | 48 | 48 | 48.0
+48 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted at once | 0 | 100797 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | carried, noted when needed | 0 | 121306 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: 2,048 clears of the last place while a sibling keeps the index | ending with the version (CA34L) | 0 | 70017 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted at once | 105552 | 114208 | 1051137 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | carried, noted when needed | 105552 | 127539 | 1051137 | 48 | 48 | 48.0
+48 keys, 256 sessions: all ask, half of them for the other side of a key that is drawn, and 2,048 more clears | ending with the version (CA34L) | 105552 | 95675 | 1051137 | 48 | 48 | 48.0
+48 keys, 256 sessions: many families, each gets its index, clears the last place and goes | carried, noted at once | 12288 | 60872 | 3860 | 48 | 0 | 23.8
+48 keys, 256 sessions: many families, each gets its index, clears the last place and goes | carried, noted when needed | 12288 | 75241 | 3860 | 48 | 0 | 23.8
+48 keys, 256 sessions: many families, each gets its index, clears the last place and goes | ending with the version (CA34L) | 12288 | 50838 | 3860 | 48 | 0 | 23.8
+48 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted at once | 0 | 109334 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | carried, noted when needed | 0 | 111892 | 0 | 48 | 48 | 48.0
+48 keys, 256 sessions: all but one ask for the last place, and that one makes 2,048 lookups | ending with the version (CA34L) | 0 | 48147 | 0 | 48 | 48 | 48.0

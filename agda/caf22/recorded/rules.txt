@@ -1,0 +1,17 @@
+ok      two local runs: seconds of one in the other, without what was changed
+ok      two local runs: too few directories in both
+ok      the old time stays, a new directory is brought over, a changed one replaced
+ok      a job ends with its last directory, four at a time
+ok      a job without directories
+ok      a job as the replay says it
+ok      a directory that nobody timed
+ok      a directory lives from its first process to its last, with the largest peak
+ok      a repeat costs nothing the first time, nor for a source
+ok      a moved proof is saved where it was imported, not in its own directory
+ok      a pair: the machine is taken out by the directories that import nothing moved
+ok      a pair of different directories
+ok      the shares of the roots, and what both check
+ok      times of modules: thousands are read, and what is no module is left out
+ok      samples: a directory from its first sight to its last, half a second included
+ok      new directories: none that exists, and none twice
+16 of 16 as expected

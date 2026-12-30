@@ -1,0 +1,24 @@
+Each fault was put into a disposable copy of eleven.py, and `rules` ran there.
+
+a changed directory counts for the machines' ratio: exit 1, 1 failed, first: two local runs: seconds of one in the other, without what was changed
+the ratio upside down: exit 1, 2 failed, first: two local runs: seconds of one in the other, without what was changed
+two directories are enough: exit 1, 1 failed, first: two local runs: too few directories in both
+a changed directory keeps its old time: exit 1, 1 failed, first: the old time stays, a new directory is brought over, a changed one replaced
+the new times aren't brought over: exit 1, 1 failed, first: the old time stays, a new directory is brought over, a changed one replaced
+a job ends with the directory that began last: exit 1, 3 failed, first: a job ends with its last directory, four at a time
+a directory that nobody timed takes no time: exit 1, 1 failed, first: a directory that nobody timed
+the job's beginning and end are left out: exit 1, 2 failed, first: a job as the replay says it
+only the last process counts: exit 1, 1 failed, first: a directory lives from its first process to its last, with the largest peak
+the peak of the first process: exit 1, 1 failed, first: a directory lives from its first process to its last, with the largest peak
+the first check counts as a repeat: exit 1, 1 failed, first: a repeat costs nothing the first time, nor for a source
+a source's repetition is negative: exit 1, 1 failed, first: a repeat costs nothing the first time, nor for a source
+what one share checks counts for both: exit 1, 1 failed, first: the shares of the roots, and what both check
+thousands are cut off: exit 1, 1 failed, first: times of modules: thousands are read, and what is no module is left out
+the total is a module: exit 1, 1 failed, first: times of modules: thousands are read, and what is no module is left out
+the last half second is lost: exit 1, 1 failed, first: samples: a directory from its first sight to its last, half a second included
+the machine counts as a directory: exit 1, 1 failed, first: samples: a directory from its first sight to its last, half a second included
+the machine's change isn't taken out: exit 1, 1 failed, first: a pair: the machine is taken out by the directories that import nothing moved
+the machine's change counts twice as saved: exit 1, 1 failed, first: a pair: the machine is taken out by the directories that import nothing moved
+the pairs may differ: exit 1, rules stopped: KeyError: 'A'
+a directory's own proof counts as saved: exit 1, 1 failed, first: a moved proof is saved where it was imported, not in its own directory
+landed directories come again: exit 1, 1 failed, first: new directories: none that exists, and none twice

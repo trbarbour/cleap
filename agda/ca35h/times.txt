@@ -1,0 +1,34 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading, solving and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | looks | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | - | 0.97 (0.72-1.32) | 0.07 | 0.05
+a wheel of 39 blocks and a hub | 1 | carried along | 48.98 (43.17-62.99) | 122.97 | 1.07
+a wheel of 39 blocks and a hub | 1 | made afresh | 48.74 (44.20-66.36) | 123.38 | 1.07
+a wheel of 39 blocks and a hub | 10 | carried along | 48.91 (42.34-71.73) | 123.00 | 1.07
+a wheel of 39 blocks and a hub | 10 | made afresh | 51.42 (47.37-52.53) | 125.30 | 1.07
+a wheel of 39 blocks and a hub | 100 | carried along | 46.62 (42.89-62.52) | 123.67 | 1.07
+a wheel of 39 blocks and a hub | 100 | made afresh | 107.07 (103.57-140.79) | 144.82 | 1.07
+14 + 13 + 13 planes | 1 | carried along | 965.53 (944.27-1010.30) | 843.79 | 0.94
+14 + 13 + 13 planes | 1 | made afresh | 1039.68 (985.59-1395.04) | 849.72 | 0.94
+14 + 13 + 13 planes | 10 | carried along | 1019.95 (938.97-1415.02) | 843.86 | 0.94
+14 + 13 + 13 planes | 10 | made afresh | 1170.32 (1154.02-1661.61) | 870.79 | 1.07
+14 + 13 + 13 planes | 100 | carried along | 1032.03 (949.16-1404.60) | 847.89 | 0.95
+14 + 13 + 13 planes | 100 | made afresh | 2964.48 (2886.79-3832.77) | 1099.81 | 1.09
+the planes beside a wheel of 5 blocks and a hub | 1 | carried along | 1307.05 (1264.02-1462.33) | 1448.40 | 1.10
+the planes beside a wheel of 5 blocks and a hub | 1 | made afresh | 1334.16 (1314.32-1429.87) | 1454.42 | 1.10
+the planes beside a wheel of 5 blocks and a hub | 10 | carried along | 1326.41 (1256.54-1562.11) | 1448.44 | 1.10
+the planes beside a wheel of 5 blocks and a hub | 10 | made afresh | 1529.95 (1519.95-2270.99) | 1475.89 | 1.20
+the planes beside a wheel of 5 blocks and a hub | 100 | carried along | 1303.80 (1296.03-1904.69) | 1625.29 | 1.11
+the planes beside a wheel of 5 blocks and a hub | 100 | made afresh | 3647.21 (3599.04-4006.35) | 1887.71 | 1.23
+the planes and a newer block that crosses them | 1 | carried along | 832.12 (809.42-1171.33) | 925.65 | 0.54
+the planes and a newer block that crosses them | 1 | made afresh | 825.61 (805.98-999.94) | 925.76 | 0.54
+the planes and a newer block that crosses them | 10 | carried along | 817.84 (802.62-1145.39) | 925.69 | 0.54
+the planes and a newer block that crosses them | 10 | made afresh | 838.78 (813.89-1173.97) | 926.32 | 0.54
+the planes and a newer block that crosses them | 100 | carried along | 844.36 (828.83-923.61) | 1019.28 | 0.58
+the planes and a newer block that crosses them | 100 | made afresh | 862.06 (837.76-911.19) | 1037.72 | 0.58
+the planes and an older block that crosses them | 1 | carried along | 971.36 (965.33-1446.26) | 989.11 | 0.55
+the planes and an older block that crosses them | 1 | made afresh | 1002.45 (965.56-1070.73) | 989.34 | 0.56
+the planes and an older block that crosses them | 10 | carried along | 981.80 (963.14-1215.99) | 989.16 | 0.56
+the planes and an older block that crosses them | 10 | made afresh | 996.20 (962.91-1042.04) | 990.43 | 0.56
+the planes and an older block that crosses them | 100 | carried along | 994.55 (972.28-1224.11) | 1109.61 | 0.58
+the planes and an older block that crosses them | 100 | made afresh | 1151.79 (1014.61-1421.17) | 1138.21 | 0.59

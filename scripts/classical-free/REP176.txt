@@ -1,0 +1,10 @@
+# Step REP176 (doc/TASK-LEAN-AFTER-1440.md): a lower bound across the protected region.
+Cleap/Bridge/REP176Bids.lean
+Cleap/Tests/REP176Case0.lean
+Cleap/Tests/REP176Case1.lean
+Cleap/Tests/REP176Case2.lean
+Cleap/Tests/REP176Case3.lean
+Cleap/Tests/REP176Cross.lean
+Cleap/Tests/REP176Data.lean
+Cleap/Tests/REP176Frozen.lean
+Cleap/Tests/REP176Region.lean

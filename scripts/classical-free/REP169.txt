@@ -1,0 +1,3 @@
+# Step REP169 (doc/TASK-LEAN-AFTER-1440.md): actual tables with 1,961 tails.
+Cleap/Bridge/REP169Table.lean
+Cleap/Tests/REP169Seven.lean

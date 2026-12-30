@@ -1,0 +1,29 @@
+9 runs with eleven study jobs, 30 Dec 00:34 to 30 Dec 04:42 UTC: 9 used
+started again: 0; study jobs stopped at the limit: 0, not successful: 0, of 99
+
+run	sort	files	longest study job	seconds	its sources	replay's longest, on the same machines	roots 1	roots 2	decided by	verdict after	machine minutes
+52646908238	change	3,073	studies5	1,199	278	1,162	1,079	1,069	agda	1,236	241
+52660224002	change	3,116	studies5	1,258	264	1,194	1,137	1,037	agda	1,294	260
+52663353889	main	3,116	studies4	1,210	267	1,191	1,272	1,006	agda-roots	1,367	287
+52663573298	change	3,116	studies6	1,308	263	1,245	1,177	1,087	agda	1,345	275
+52666668768	main	3,116	studies6	1,349	270	1,274	924	1,021	agda	1,390	273
+52666880934	change	3,116	studies6	1,398	274	1,294	766	1,429	agda-roots	1,549	245
+52672170902	main	3,116	studies6	1,346	270	1,273	1,103	941	agda	1,380	250
+52680527020	change	3,121	studies3	1,164	268	1,136	1,375	976	agda-roots	1,472	239
+52680958090	change	3,125	studies6	1,404	294	1,384	858	1,236	agda	1,467	258
+
+seconds; eleven: 9 runs, 3073 to 3125, median 3116 files; nine: CAF21's 15 later runs, 2970 to 3032, median 2973 files
+	eleven: median	its limits	nine tenths	most	nine: median	its limits	nine tenths	most
+longest study job	1,308	1,199 to 1,398	1,404	1,404	1,343	1,297 to 1,368	1,492	1,546
+the same on machines with 200 s for the sources	965	914 to 1,026	1,029	1,029	1,030	1,011 to 1,050	1,089	1,090
+seconds for the sources, the run's median machine	243	214 to 251	258	258	218	215 to 244	258	265
+longer share of the roots	1,177	1,079 to 1,375	1,429	1,429	1,163	1,087 to 1,338	1,362	1,375
+longest wait of an Agda job for a machine	21	18 to 93	178	178	152	22 to 219	370	427
+waiting on the deciding path	25	20 to 50	107	107	64	23 to 196	413	454
+longest download of the toolchain	42	39 to 46	51	51	42	40 to 45	47	230
+whole run, to its verdict	1,380	1,294 to 1,472	1,549	1,549	1,472	1,385 to 1,584	1,732	1,867
+machine time of the Agda jobs	14,639	13,832 to 14,870	15,389	15,389	12,801	12,694 to 13,505	13,985	14,287
+machine time of all jobs	15,488	14,456 to 16,517	17,225	17,225	12,904	12,798 to 13,620	14,080	14,379
+
+to 1,600 s: 196 from the longest study job, 171 from the longest share of the roots; to the limit of 1,800: 371
+with none of 9 stopped, fewer than 28% of such runs are, with 95% certainty

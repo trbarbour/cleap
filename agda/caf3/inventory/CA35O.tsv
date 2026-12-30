@@ -1,0 +1,12 @@
+# Step CA35O. ../gate.py explains the kinds.
+driver	ca35o/Main.agda	--cubical-compatible	CA35O.Program as a program; what ca35o/run.py compares, counts and times
+library	ca35o/ca35o.agda-lib	name: cleap-agda-ca35o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35O/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35O/Cost.agda	--safe --cubical-compatible
+core-root	clients/CA35O/Meter.agda	--safe --cubical-compatible
+core-root	clients/CA35O/Metered.agda	--safe --cubical-compatible
+support-root	clients/CA35O/Program.agda	--safe --cubical-compatible	reads a question, a policy, its budgets and a limit on the work, and prints the transcript or its counts; what ca35o/run.py compares, counts and times when compiled
+core-root	clients/CA35O/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA35O/FreeLookAhead.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35O/HalfPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35O/ThirdRefusal.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

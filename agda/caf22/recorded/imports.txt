@@ -1,0 +1,10 @@
+One process, 'agda clients/CA31D/Controls.agda' on an otherwise idle machine, with the interfaces of all modules but these seven. Seconds after the first line.
+
+  0.0  Checking CA31D.Controls
+  0.8  Checking CA28P.Controls
+  0.8  Checking CA24K.Controls
+  3.6  Checking CA27F.Controls
+  9.1  Checking CA29D.Controls
+ 13.9  Checking CA30R.Controls
+ 13.9  Checking CA30E.Controls
+ 50.5  the process ends

@@ -1,0 +1,29 @@
+processors 4, load before 0.98
+limits: 120 s, heap 3 GB; -rtsopts; one warm-up, then 7 rounds, the order mixed; none stopped or skipped
+elapsed: the whole process, with reading the request; live: the largest in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 4.6 (4.1-6.1) | 0.1 | 0.05
+16 places, in the form | normalise | 67.4 (58.6-84.3) | 148.9 | 5.29
+16 places, in the form | CA34T's reader | 103.3 (98.9-157.6) | 238.3 | 9.76
+16 places, in the form | strict reader | 158.1 (132.0-171.5) | 343.3 | 9.76
+256 places, in the form | normalise | 197.5 (182.7-310.0) | 469.8 | 16.60
+256 places, in the form | CA34T's reader | 315.1 (311.3-404.2) | 533.8 | 21.06
+256 places, in the form | strict reader | 422.1 (412.8-521.8) | 865.3 | 21.06
+1024 places, in the form | normalise | 622.5 (607.0-805.3) | 1513.6 | 52.72
+1024 places, in the form | CA34T's reader | 1034.7 (966.9-1085.9) | 1486.0 | 57.22
+1024 places, in the form | strict reader | 1340.9 (1316.9-1393.4) | 2558.8 | 57.22
+1024 places, needed from the last on | normalise | 642.1 (610.9-754.4) | 1513.6 | 52.72
+1024 places, needed from the last on | CA34T's reader | 996.8 (975.6-1124.3) | 1486.6 | 57.22
+1024 places, needed from the last on | strict reader | 818.2 (785.6-850.7) | 1832.1 | 57.22
+1024 places, needed from the last on | CA34T's reader, after | 992.4 (970.9-1509.0) | 1486.6 | 57.22
+1024 places, 64 different ones | normalise | 540.9 (525.7-675.6) | 1095.1 | 52.72
+1024 places, 64 different ones | CA34T's reader | 1013.0 (973.3-1051.2) | 1478.0 | 57.22
+1024 places, 64 different ones | strict reader | 821.2 (796.4-851.0) | 1869.3 | 57.22
+1024 places, 64 different ones | CA34T's reader, after | 155.7 (138.1-208.5) | 302.7 | 12.14
+1024 places, 64 of them needed 16 times | normalise | 538.9 (533.5-596.5) | 1093.2 | 52.71
+1024 places, 64 of them needed 16 times | CA34T's reader | 574.0 (558.5-611.3) | 1140.1 | 57.21
+1024 places, 64 of them needed 16 times | strict reader | 805.8 (785.4-834.6) | 1865.6 | 57.21
+1024 places, 64 of them needed 16 times | CA34T's reader, after | 148.9 (142.0-156.9) | 304.5 | 12.14
+64 places, needed 16 times, in the form | normalise | 105.1 (100.1-137.3) | 257.7 | 7.67
+64 places, needed 16 times, in the form | CA34T's reader | 143.3 (137.3-178.5) | 302.7 | 12.14
+64 places, needed 16 times, in the form | strict reader | 210.8 (203.6-246.5) | 496.5 | 12.14

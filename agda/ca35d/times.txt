@@ -1,0 +1,59 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.93 (0.90-1.01) | 0.07 | 0.05
+14 + 13 + 13 planes | CA34H, nothing solved | 28.33 (21.38-30.87) | 8.19 | 0.37
+14 + 13 + 13 planes | this test, nothing solved | 34.81 (22.25-42.42) | 8.16 | 0.54
+14 + 13 + 13 planes | CA34H, all solved | 198.55 (150.32-223.30) | 519.05 | 0.97
+14 + 13 + 13 planes | this test, all solved | 168.80 (162.27-247.27) | 520.65 | 0.92
+14 + 13 + 13 planes | CA33F's client | 958.87 (814.34-1210.48) | 856.86 | 0.50
+these planes beside a triangle and a block that crosses it | CA34H, nothing solved | 20.14 (15.01-24.58) | 8.67 | 0.51
+these planes beside a triangle and a block that crosses it | this test, nothing solved | 30.10 (23.75-40.61) | 10.09 | 0.63
+these planes beside a triangle and a block that crosses it | CA34H, all solved | 55.51 (49.13-73.57) | 84.97 | 1.03
+these planes beside a triangle and a block that crosses it | this test, all solved | 215.79 (193.07-277.54) | 644.82 | 1.04
+these planes beside a triangle and a block that crosses it | CA33F's client | 1078.90 (983.31-1983.77) | 1318.42 | 0.58
+13 triangles and a block that crosses them | CA34H, nothing solved | 7.60 (5.88-8.49) | 8.04 | 0.70
+13 triangles and a block that crosses them | this test, nothing solved | 7.88 (6.67-8.15) | 8.18 | 0.70
+13 triangles and a block that crosses them | CA34H, all solved | 12.03 (9.16-13.68) | 16.82 | 0.70
+13 triangles and a block that crosses them | this test, all solved | 17.19 (16.04-17.57) | 28.78 | 0.70
+13 triangles and a block that crosses them | CA33F's client | 31.39 (21.91-34.91) | 34.53 | 0.72
+13 triangles and a block that shows everything | CA34H, nothing solved | 5.84 (5.12-6.75) | 8.03 | 0.70
+13 triangles and a block that shows everything | this test, nothing solved | 8.29 (5.50-9.27) | 8.18 | 0.70
+13 triangles and a block that shows everything | CA34H, all solved | 12.54 (9.01-14.81) | 16.69 | 0.70
+13 triangles and a block that shows everything | this test, all solved | 14.56 (12.23-16.40) | 28.46 | 0.70
+13 triangles and a block that shows everything | CA33F's client | 13.02 (9.71-17.66) | 14.41 | 0.71
+1 triangle and a block that crosses them | CA34H, nothing solved | 1.24 (0.92-1.53) | 0.31 | 0.08
+1 triangle and a block that crosses them | this test, nothing solved | 1.22 (0.90-1.46) | 0.32 | 0.08
+1 triangle and a block that crosses them | CA34H, all solved | 1.59 (1.52-1.68) | 0.95 | 0.09
+1 triangle and a block that crosses them | this test, all solved | 2.19 (1.70-2.77) | 1.87 | 0.09
+1 triangle and a block that crosses them | CA33F's client | 1.72 (1.53-1.96) | 1.45 | 0.09
+12 blocks, each two share something and no three | CA34H, nothing solved | 2.65 (1.79-3.25) | 2.40 | 0.16
+12 blocks, each two share something and no three | this test, nothing solved | 3.45 (2.50-3.66) | 2.29 | 0.16
+12 blocks, each two share something and no three | CA34H, all solved | 11.62 (8.37-22.52) | 23.90 | 0.23
+12 blocks, each two share something and no three | this test, all solved | 37.20 (33.13-48.97) | 146.12 | 0.23
+12 blocks, each two share something and no three | CA33F's client | 43.67 (37.76-54.43) | 152.87 | 0.18
+24 blocks, each two share something and no three | CA34H, nothing solved | 12.72 (9.79-13.68) | 17.75 | 0.58
+24 blocks, each two share something and no three | this test, nothing solved | 21.62 (15.37-26.11) | 13.71 | 0.58
+24 blocks, each two share something and no three | CA34H, all solved | 87.65 (84.28-125.82) | 323.83 | 1.05
+24 blocks, each two share something and no three | this test, all solved | 1035.50 (730.33-1171.70) | 3793.02 | 1.07
+24 blocks, each two share something and no three | CA33F's client | 1032.46 (940.11-1696.60) | 3931.45 | 0.72
+a wheel of 39 blocks and a hub | CA34H, nothing solved | 11.00 (8.72-13.09) | 16.35 | 1.04
+a wheel of 39 blocks and a hub | this test, nothing solved | 10.24 (8.08-13.50) | 16.35 | 1.04
+a wheel of 39 blocks and a hub | CA34H, all solved | 36.91 (26.86-69.77) | 114.70 | 1.04
+a wheel of 39 blocks and a hub | this test, all solved | 35.64 (26.83-42.47) | 114.73 | 1.04
+a wheel of 39 blocks and a hub | CA33F's client | 46.17 (38.97-54.96) | 122.53 | 1.05
+40 blocks with two images | CA34H, nothing solved | 10.66 (8.29-15.47) | 13.33 | 0.58
+40 blocks with two images | this test, nothing solved | 19.32 (15.92-31.89) | 10.29 | 0.58
+40 blocks with two images | CA34H, all solved | 45.99 (38.91-59.32) | 90.76 | 0.99
+40 blocks with two images | this test, all solved | 410.38 (378.56-576.95) | 1066.03 | 0.98
+40 blocks with two images | CA33F's client | 16.81 (13.32-19.09) | 21.86 | 0.59
+odd sums | CA34H, nothing solved | 1.15 (0.92-1.43) | 0.15 | 0.07
+odd sums | this test, nothing solved | 1.25 (0.96-1.93) | 0.16 | 0.07
+odd sums | CA34H, all solved | 1.03 (0.86-1.39) | 0.23 | 0.08
+odd sums | this test, all solved | 1.23 (1.15-1.52) | 0.31 | 0.08
+odd sums | CA33F's client | 1.46 (1.19-1.95) | 0.43 | 0.08
+four in a row | CA34H, nothing solved | 1.09 (0.93-1.15) | 0.15 | 0.07
+four in a row | this test, nothing solved | 1.06 (0.83-1.93) | 0.16 | 0.07
+four in a row | CA34H, all solved | 1.16 (0.98-1.52) | 0.23 | 0.08
+four in a row | this test, all solved | 1.17 (0.99-2.13) | 0.31 | 0.08
+four in a row | CA33F's client | 1.39 (1.04-1.55) | 0.43 | 0.08

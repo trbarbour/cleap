@@ -1,0 +1,239 @@
+case,way,round,ms,bytes
+"a chain, mixed",is there a row,0,51.361,136464208
+"a chain, backwards",is there a row,0,50.857,136464208
+"a chain, backwards",the check,0,45.799,88015112
+"a chain, mixed",the check,0,52.341,87987672
+"a chain, in order",the search,0,212.211,233630152
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the check,0,12.070,20517448
+"a chain, in order",the check,0,58.544,87951192
+"a chain, backwards",the search,0,63.011,163319464
+"four blocks, x = 0, x = y, y = z, z = 1 among others",is there a row,0,35.159,123839536
+"one block, one wrong condition among many",the search,0,217.008,437644616
+nothing,read only,0,4.013,76920
+"one block, one wrong condition among many",is there a row,0,127.708,333966024
+"a chain, mixed",the number,0,51.591,136464248
+a chain without a contradiction,the search,0,124.657,160861920
+"one block, one wrong condition among many",the number,0,128.781,333966064
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the search,0,67.229,146540560
+the same with z = 0,the number,0,34.223,124573320
+"a chain, backwards",the number,0,52.466,136464248
+the same with z = 0,the search,0,68.163,146559552
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the number,0,35.213,123839576
+"a chain, mixed",read only,0,39.027,74703608
+a chain without a contradiction,read only,0,36.562,73918328
+"one block, one wrong condition among many",read only,0,68.436,147853352
+a chain without a contradiction,the number,0,100.982,135755880
+"a chain, backwards",read only,0,35.115,74703608
+"a chain, in order",the number,0,61.893,136431480
+a chain without a contradiction,is there a row,0,52.892,135710944
+the same with z = 0,is there a row,0,33.800,123865408
+"a chain, in order",is there a row,0,62.587,136431440
+"a chain, in order",read only,0,34.393,74703608
+"one block, one wrong condition among many",the check,0,68.690,148213904
+the same with z = 0,read only,0,11.881,20046576
+"a chain, mixed",the search,0,166.182,200264776
+"four blocks, x = 0, x = y, y = z, z = 1 among others",read only,0,12.423,20052720
+"a chain, mixed",the check,1,51.136,87987672
+"four blocks, x = 0, x = y, y = z, z = 1 among others",read only,1,11.515,20052720
+"a chain, backwards",is there a row,1,51.548,136464208
+"one block, one wrong condition among many",the number,1,129.025,333966064
+"one block, one wrong condition among many",the search,1,213.873,437644616
+the same with z = 0,read only,1,12.468,20046576
+a chain without a contradiction,the search,1,122.578,160861920
+"a chain, mixed",is there a row,1,52.498,136464208
+"a chain, backwards",the check,1,47.810,88015112
+the same with z = 0,is there a row,1,38.768,123865408
+nothing,read only,1,4.216,76920
+"four blocks, x = 0, x = y, y = z, z = 1 among others",is there a row,1,34.573,123839536
+"a chain, in order",read only,1,35.048,74703608
+a chain without a contradiction,read only,1,35.604,73918328
+"a chain, mixed",the number,1,52.227,136464248
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the number,1,33.551,123839576
+"a chain, backwards",read only,1,35.638,74703608
+"a chain, mixed",read only,1,33.516,74703608
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the search,1,67.729,146540560
+"a chain, in order",the check,1,58.039,87951192
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the check,1,11.716,20517448
+"one block, one wrong condition among many",read only,1,66.683,147853352
+a chain without a contradiction,the number,1,48.225,135755880
+"one block, one wrong condition among many",the check,1,67.033,148213904
+"one block, one wrong condition among many",is there a row,1,130.433,333966024
+the same with z = 0,the search,1,69.983,146559552
+"a chain, backwards",the number,1,51.212,136464248
+"a chain, mixed",the search,1,161.092,200264776
+"a chain, in order",the search,1,226.676,233630152
+the same with z = 0,the number,1,36.038,124573320
+a chain without a contradiction,is there a row,1,52.435,135710944
+"a chain, in order",is there a row,1,63.100,136431440
+"a chain, backwards",the search,1,62.303,163319464
+"a chain, in order",the number,1,61.075,136431480
+"a chain, mixed",the number,2,51.901,136464248
+the same with z = 0,the search,2,67.851,146559552
+"four blocks, x = 0, x = y, y = z, z = 1 among others",read only,2,11.824,20052720
+"a chain, backwards",read only,2,34.069,74703608
+"four blocks, x = 0, x = y, y = z, z = 1 among others",is there a row,2,33.692,123839536
+"a chain, in order",the search,2,214.176,233630152
+the same with z = 0,the number,2,35.763,124573320
+"a chain, in order",read only,2,33.408,74703608
+nothing,read only,2,3.873,76920
+"a chain, mixed",read only,2,33.989,74703608
+the same with z = 0,is there a row,2,33.313,123865408
+"one block, one wrong condition among many",the search,2,214.506,437644616
+"one block, one wrong condition among many",read only,2,69.457,147853352
+"a chain, backwards",is there a row,2,51.132,136464208
+a chain without a contradiction,is there a row,2,50.454,135710944
+"a chain, backwards",the number,2,51.596,136464248
+"a chain, in order",the number,2,59.488,136431480
+"one block, one wrong condition among many",is there a row,2,124.698,333966024
+"one block, one wrong condition among many",the check,2,68.287,148213904
+"a chain, backwards",the search,2,68.497,163319464
+"a chain, mixed",the check,2,48.336,87987672
+"one block, one wrong condition among many",the number,2,119.441,333966064
+a chain without a contradiction,read only,2,34.816,73918328
+"a chain, mixed",the search,2,158.140,200264776
+a chain without a contradiction,the number,2,51.469,135755880
+"a chain, in order",is there a row,2,81.879,136431440
+"a chain, mixed",is there a row,2,53.130,136464208
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the check,2,11.792,20517448
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the number,2,41.693,123839576
+"a chain, in order",the check,2,56.734,87951192
+the same with z = 0,read only,2,11.458,20046576
+"a chain, backwards",the check,2,45.471,88015112
+a chain without a contradiction,the search,2,118.264,160861920
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the search,2,68.303,146540560
+the same with z = 0,the search,3,71.293,146559552
+a chain without a contradiction,read only,3,33.933,73918328
+"a chain, in order",the number,3,61.890,136431480
+"one block, one wrong condition among many",the check,3,67.550,148213904
+"a chain, mixed",read only,3,34.955,74703608
+the same with z = 0,the number,3,35.478,124573320
+"a chain, mixed",the check,3,49.105,87987672
+a chain without a contradiction,the search,3,117.455,160861920
+"a chain, backwards",the number,3,53.122,136464248
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the search,3,67.434,146540560
+a chain without a contradiction,is there a row,3,50.972,135710944
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the check,3,11.443,20517448
+"a chain, in order",the check,3,53.703,87951192
+"a chain, mixed",is there a row,3,49.490,136464208
+nothing,read only,3,3.720,76920
+"a chain, backwards",read only,3,33.369,74703608
+"a chain, backwards",is there a row,3,78.735,136464208
+the same with z = 0,read only,3,11.711,20046576
+"a chain, backwards",the search,3,61.305,163319464
+a chain without a contradiction,the number,3,49.241,135755880
+"four blocks, x = 0, x = y, y = z, z = 1 among others",read only,3,11.337,20052720
+"a chain, mixed",the search,3,156.948,200264776
+"one block, one wrong condition among many",is there a row,3,121.861,333966024
+"a chain, in order",read only,3,34.065,74703608
+"one block, one wrong condition among many",the search,3,202.988,437644616
+"four blocks, x = 0, x = y, y = z, z = 1 among others",is there a row,3,35.030,123839536
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the number,3,33.610,123839576
+"a chain, backwards",the check,3,46.133,88015112
+"a chain, mixed",the number,3,49.626,136464248
+"a chain, in order",is there a row,3,59.726,136431440
+the same with z = 0,is there a row,3,53.472,123865408
+"a chain, in order",the search,3,205.006,233630152
+"one block, one wrong condition among many",read only,3,69.491,147853352
+"one block, one wrong condition among many",the number,3,121.140,333966064
+"a chain, backwards",the check,4,44.206,88015112
+"a chain, mixed",the search,4,154.653,200264776
+"a chain, mixed",read only,4,34.759,74703608
+"four blocks, x = 0, x = y, y = z, z = 1 among others",read only,4,11.411,20052720
+"a chain, in order",read only,4,51.955,74703608
+a chain without a contradiction,the search,4,118.857,160861920
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the search,4,67.324,146540560
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the check,4,11.850,20517448
+"one block, one wrong condition among many",is there a row,4,130.776,333966024
+a chain without a contradiction,the number,4,51.218,135755880
+nothing,read only,4,4.069,76920
+"four blocks, x = 0, x = y, y = z, z = 1 among others",is there a row,4,33.138,123839536
+"one block, one wrong condition among many",the check,4,65.626,148213904
+"a chain, in order",the number,4,55.720,136431480
+a chain without a contradiction,read only,4,35.503,73918328
+"one block, one wrong condition among many",the search,4,206.823,437644616
+"a chain, in order",is there a row,4,61.635,136431440
+the same with z = 0,is there a row,4,34.048,123865408
+"a chain, mixed",is there a row,4,77.749,136464208
+"one block, one wrong condition among many",read only,4,64.907,147853352
+"a chain, backwards",read only,4,36.052,74703608
+the same with z = 0,read only,4,11.541,20046576
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the number,4,33.254,123839576
+the same with z = 0,the number,4,34.890,124573320
+the same with z = 0,the search,4,67.798,146559552
+"a chain, backwards",the number,4,54.321,136464248
+"a chain, in order",the search,4,205.042,233630152
+"a chain, mixed",the number,4,51.007,136464248
+a chain without a contradiction,is there a row,4,50.697,135710944
+"a chain, backwards",is there a row,4,58.022,136464208
+"a chain, backwards",the search,4,59.011,163319464
+"a chain, mixed",the check,4,47.800,87987672
+"a chain, in order",the check,4,50.585,87951192
+"one block, one wrong condition among many",the number,4,120.063,333966064
+"a chain, backwards",read only,5,34.403,74703608
+"a chain, backwards",the number,5,48.482,136464248
+"a chain, mixed",the search,5,154.965,200264776
+a chain without a contradiction,the number,5,50.891,135755880
+"one block, one wrong condition among many",read only,5,66.427,147853352
+"a chain, in order",the search,5,204.462,233630152
+"one block, one wrong condition among many",the search,5,203.300,437644616
+"a chain, mixed",the check,5,49.620,87987672
+nothing,read only,5,4.001,76920
+"a chain, in order",the check,5,54.948,87951192
+"one block, one wrong condition among many",is there a row,5,123.757,333966024
+"a chain, in order",is there a row,5,63.447,136431440
+"a chain, mixed",is there a row,5,52.039,136464208
+a chain without a contradiction,the search,5,121.534,160861920
+a chain without a contradiction,read only,5,34.349,73918328
+"a chain, mixed",read only,5,33.304,74703608
+"a chain, in order",read only,5,31.590,74703608
+"one block, one wrong condition among many",the check,5,65.968,148213904
+"a chain, backwards",the check,5,45.145,88015112
+"one block, one wrong condition among many",the number,5,129.684,333966064
+the same with z = 0,is there a row,5,35.315,123865408
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the number,5,34.281,123839576
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the search,5,67.631,146540560
+"a chain, backwards",is there a row,5,49.186,136464208
+a chain without a contradiction,is there a row,5,50.922,135710944
+the same with z = 0,read only,5,11.415,20046576
+"four blocks, x = 0, x = y, y = z, z = 1 among others",is there a row,5,33.990,123839536
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the check,5,11.552,20517448
+the same with z = 0,the number,5,33.286,124573320
+the same with z = 0,the search,5,68.525,146559552
+"a chain, backwards",the search,5,59.206,163319464
+"a chain, in order",the number,5,57.323,136431480
+"a chain, mixed",the number,5,52.887,136464248
+"four blocks, x = 0, x = y, y = z, z = 1 among others",read only,5,12.262,20052720
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the number,6,32.686,123839576
+a chain without a contradiction,is there a row,6,50.522,135710944
+"a chain, backwards",is there a row,6,51.008,136464208
+"a chain, mixed",read only,6,35.214,74703608
+the same with z = 0,the search,6,66.117,146559552
+"a chain, mixed",the check,6,46.531,87987672
+"one block, one wrong condition among many",read only,6,63.641,147853352
+nothing,read only,6,4.427,76920
+a chain without a contradiction,read only,6,34.010,73918328
+"a chain, mixed",is there a row,6,49.820,136464208
+a chain without a contradiction,the number,6,51.261,135755880
+"one block, one wrong condition among many",the search,6,199.920,437644616
+"a chain, in order",the check,6,56.072,87951192
+the same with z = 0,read only,6,11.519,20046576
+"a chain, in order",read only,6,33.179,74703608
+"one block, one wrong condition among many",is there a row,6,119.776,333966024
+"a chain, in order",is there a row,6,60.324,136431440
+"a chain, mixed",the search,6,164.430,200264776
+the same with z = 0,is there a row,6,33.753,123865408
+"four blocks, x = 0, x = y, y = z, z = 1 among others",is there a row,6,34.424,123839536
+"a chain, backwards",the search,6,65.954,163319464
+"one block, one wrong condition among many",the number,6,119.385,333966064
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the search,6,67.006,146540560
+"a chain, in order",the number,6,57.466,136431480
+"a chain, backwards",the check,6,43.717,88015112
+the same with z = 0,the number,6,32.629,124573320
+a chain without a contradiction,the search,6,120.840,160861920
+"a chain, backwards",read only,6,34.345,74703608
+"a chain, mixed",the number,6,47.592,136464248
+"four blocks, x = 0, x = y, y = z, z = 1 among others",read only,6,11.968,20052720
+"one block, one wrong condition among many",the check,6,68.321,148213904
+"four blocks, x = 0, x = y, y = z, z = 1 among others",the check,6,11.889,20517448
+"a chain, backwards",the number,6,56.998,136464248
+"a chain, in order",the search,6,206.801,233630152
