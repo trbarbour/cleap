@@ -180,7 +180,7 @@ where
     let used ← IO.mkRef 0
     let mut parts : List Part := []
     for (w, i) in ws.zipIdx do
-      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart ws.length (one used asked i w).run
+      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining ws.length i (one used asked i w).run
       match ← (liftM tried : ExceptT First MetaM _) with
       | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
       | .ok (.inl l) => parts := parts ++ [.no l]
