@@ -80,11 +80,19 @@ private
 other-evidence : evidence-of draws 0 (after 1 2) 1 ≡ evidence-of draws 0 (after 3 0) 1 → ⊥
 other-evidence e = apart (trans (sym (fst their-labels)) (trans (same-labels draws compressed list 0 0 (after 1 2) (after 3 0) 1 e) (snd their-labels)))
 
--- The evidence of the two forms is the same, answer for answer, and the paths aren't.
+-- The evidence of the two forms is the same, answer for answer, and the paths aren't. First for
+-- any program: with `draws` in its place, Agda took minutes to compare the two sides.
+private
+  same-for-any : (p : Linked) (first : Nat) (h h′ : Keeping) (rs rs′ : List Request) (q q′ : Nat)
+               → given-by h first (shape p) rs ≡ given-by h′ first (shape (doubled p)) rs′
+               → length (answers-in (notes h q (place-after h first (labelled [] (shape p)) rs))) ≡ length (answers-in (notes h′ q′ (place-after h′ first (labelled [] (shape (doubled p))) rs′)))
+               → _≡_ {A = List (Origin p)} (answers-in (evidence-of p first rs q)) (answers-in (evidence-of (doubled p) first rs′ q′))
+  same-for-any p first h h′ rs rs′ q q′ as-many counts =
+    equally-many (ty p) (source p) (shape p) (shape (doubled p)) (link p) (link (doubled p)) first first (doubled-order p first) h h′ rs rs′ as-many q q′
+      (trans (sym (as-noted p first rs h q)) (trans counts (as-noted (doubled p) first rs′ h′ q′)))
+
 same-answers : _≡_ {A = List (Origin draws)} (answers-in (evidence-of draws 0 (after 1 0) 9)) (answers-in (evidence-of (doubled draws) 0 (after 1 0) 17))
-same-answers = equally-many (ty draws) (source draws) (shape draws) (shape (doubled draws)) (link draws) (link (doubled draws)) 0 0 (doubled-order draws 0)
-  compressed list (after 1 0) (after 1 0) as-many-before 9 17
-  (trans (sym (as-noted draws 0 (after 1 0) compressed 9)) (trans (fst two-noted) (trans (sym (snd two-noted)) (as-noted (doubled draws) 0 (after 1 0) list 17))))
+same-answers = same-for-any draws 0 compressed list (after 1 0) (after 1 0) 9 17 as-many-before (trans (fst two-noted) (sym (snd two-noted)))
 
 other-paths : answers-in (with-paths compressed draws (after 1 0) 9) ≡ answers-in (with-paths list (doubled draws) (after 1 0) 17) → ⊥
 other-paths e = differ (trans (sym (cong answers-in first-form)) (trans e second-form))
