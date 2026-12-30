@@ -1,0 +1,18 @@
+1,901 modules of the study: 2,019 s of their own, checked once; in all directories 25,936 checks and 17,456 s, of which 88% repeat
+
+the most costly repeats
+module	seconds of its own	directories	seconds of all repeats
+CA10F.Workload	2.2	288	638
+CA10F.Linked	5.1	114	579
+CA19F.Queries	10.3	55	557
+CA11H.Linked	5.5	89	487
+CA30R.Controls	26.2	18	445
+CA31D.Controls	25.8	16	387
+CA11H.Workload	3.2	116	366
+CA11H.Lenient	6.3	57	355
+CA25A.Queries	11.3	25	271
+CA10E.Budgets	0.8	296	242
+CA12D.Replay	1.1	173	191
+CA27F.Controls	4.6	33	146
+
+the roots: share 1 has 1,275 s of modules and share 2 1,526; 574 are in both. Two shares can't both be under 1,400 with this overlap; three with the same overlap in each would have 1,125

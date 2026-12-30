@@ -1,0 +1,32 @@
+seen over said, 99 jobs: 0.91 to 1.16, median 1.01; with nine jobs 0.88 to 1.29, median 1.00
+job	seen over said, median	seen on the even machine, median	longest in
+studies1	1.02	593	0
+studies2	1.04	653	0
+studies3	0.98	583	1
+studies4	1.00	617	1
+studies5	1.01	667	2
+studies6	1.01	723	5
+studies7	1.01	652	0
+studies8	0.97	645	0
+studies9	1.03	563	0
+studies10	1.00	574	0
+studies11	1.06	590	0
+
+longest study job	median	its limits	nine tenths	most
+seen	1,308	1,199 to 1,398	1,404	1,404
+replayed on the same machines	1,245	1,162 to 1,294	1,384	1,384
+seconds for the sources: 236 (165 to 294) in these runs, 222 (166 to 299) in CAF21's later ones
+
+Replay of eleven jobs; new directories like the mean of CA34's: 142 s, 7.5 files
+files	machines of	median	nine tenths	runs with a study job of 1,600 s or more	at the limit
+3,073	CAF21 section 10	1,220	1,328
+3,116	these runs	1,245	1,350	0.1%	0.0%
+3,116	CAF21's later runs	1,244	1,356	0.1%	0.0%
+3,266	these runs	1,292	1,393	0.3%	0.0%
+3,266	CAF21's later runs	1,294	1,400	0.4%	0.0%
+3,416	these runs	1,380	1,490	1.7%	0.0%
+3,416	CAF21's later runs	1,382	1,497	1.9%	0.1%
+3,566	these runs	1,471	1,585	8.0%	0.4%
+3,566	CAF21's later runs	1,474	1,593	9.0%	0.5%
+3,716	these runs	1,567	1,689	34.5%	1.9%
+3,716	CAF21's later runs	1,569	1,698	36.4%	2.3%

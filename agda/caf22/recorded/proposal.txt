@@ -1,0 +1,20 @@
+studies6 here, 33 directories, 5 of them import a moved proof; seconds. First pair: before, then after; second pair: after, then before.
+pair	whole job, before	after	directories that import a moved proof	after	the others	after	the job's change, with the others alike
+1	669	641	545	449	1,875	1,988	-10%
+2	746	633	589	441	2,163	1,956	-6%
+for each second that the profile gives the proofs, 0.83 were saved with four directories at a time
+
+module	seconds of the proof	directories	seconds of its repeats
+CA24K.Controls	1.8	38	67
+CA27F.Controls	2.7	33	86
+CA28P.Controls	2.2	32	68
+CA29D.Controls	6.1	29	171
+CA30E.Controls	1.8	19	32
+CA30R.Controls	15.3	18	260
+CA31D.Controls	23.4	16	351
+together	53.3		1,036
+
+Replay at 3,116 files
+	median	nine tenths	directories' seconds on the even machine, studies1 to 11
+now	1,245	1,350	575 630 613 620 671 709 636 677 532 578 541
+with the seven proofs moved	1,188	1,283	555 622 596 598 599 650 625 615 532 562 537
