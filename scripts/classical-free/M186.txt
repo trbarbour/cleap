@@ -1,0 +1,2 @@
+# Step M186 (doc/TASK-LEAN-AFTER-1379.md): what the alternatives of a query with choices spend, an experiment that no command uses.
+Cleap/Bridge/M186Shares.lean
