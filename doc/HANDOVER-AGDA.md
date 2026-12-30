@@ -1,15 +1,18 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA34
+
+[CA34 review](REVIEW-AGDA-CA34.md) · [CA35 and CAF22 briefs](TASK-AGDA-CA35.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
+
+- **Basis.** [Main through #1505](https://github.com/trbarbour/cleap/tree/7e6261fac493e606c37f0c6597398a549b8a5fa4) contains #1439, CA34A–T, CAF21 and both CAU1 updates. #1496 moved to eleven jobs and shortened CA25Q. Use CAF21 §10’s corrected replay (#1500) and observe actual runs.
+- **Tim’s decisions delivered.** #1493 via #1501 adopted builtin equality in CA31I.Place. #1502 installed Saved.Driver and Saved.Replies. Keep Client as default, Certified opt-in and CA34T’s format private. CA34P still needs a proof that a numeral contributes no keys in the installed route.
+- **Semantics.** CA34Q derives dependent sites. A question at depth k concerns y = x − k for all x > k. A branch-specific exclusion can require an explicit guard. CA34R rules out savings from both proposed endpoint tests. CA34S certifies counts without classes, with no repeat payment. Try the [empty-triple test](REVIEW-AGDA-CA34.md#a-stronger-stopping-test-from-the-same-ledger).
+- **Dispatch.** Prioritise A, B, D, I, J, N, P and CAF22. Nine more independent starts. [Q–T](TASK-AGDA-CA35.md#after-landing) wait for named landings. Check local owners including CA23L. Preserve CAU1. Claude chooses concurrency and merges.
+- **Review next.** Check the guarded source examples, certificate cost including ledger reads, driver reuse, and whether the numeral proof removes the measured walk. CA33J residency was corrected in #1443. Use frequent full collections for live data and separate timing runs.
+
 ## Checkpoint after CA33
 
-[CA33 review](REVIEW-AGDA-CA33.md) · [CA34 and CAF21 briefs](TASK-AGDA-CA34.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
-
-- **Basis.** [Main through #1437](https://github.com/trbarbour/cleap/tree/792233c37b65f754441c27bf58c994f6867b4e09) contains #1378, CA33A–T, CAU1’s guide update (#1382) and CAF20. Nine study jobs are in place (#1380). Observe at 3,250 files or 1,600 seconds on any job. Keep the single queue and rule 5.
-- **Decisions.** Keep Client as default and Certified opt-in. CA33P’s held-out data do not justify installing the adaptive credit rule. Test CA33N’s second fuel comparison fix in the actual decoder. Defer changes to Saved and its formats.
-- **Source semantics.** CA33A proves the connector equation from the declaration. The value link alone allows reversed order. CA33B counts remaining open questions. CA33Q translates questions at the call’s actual draw, bound and supply. Raw decision keys are not portable. A question about zero can be unasked.
-- **Counting and paging.** CA33R closes the plane example at 4,078. CA33E’s tightness theorem is about region sizes. Check [additional restrictions for blocks](REVIEW-AGDA-CA33.md#a-constructive-test-for-four-blocks). CA33M’s minimum credit stands, but the short page need not come first if a full page comes last.
-- **Dispatch.** Prioritise A, B, D, E, I, M, N and CAF21. Nine more starts are independent. [Q–T](TASK-AGDA-CA34.md#after-landing) wait for named landings. Check local owners including CA23L. Preserve CAU1. Claude chooses concurrency and merges.
-- **Review next.** Check dependent source questions, the common driver on two clients, proof of no duplicate payments, block-specific interval gains and decoder timings. Look for evidence of a real caller before proposing installation.
+[CA33 review](REVIEW-AGDA-CA33.md) and [CA34 briefs](TASK-AGDA-CA34.md#dispatch) from #1437 cover the previous round.
 
 ## Checkpoint after CA32
 
@@ -49,7 +52,7 @@ Use this page to resume independent review of the Cubical Agda (CA) stream of CL
 
 ## Checkpoint after CA24
 
-Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca33) for dispatch.
+Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca34) for dispatch.
 
 ## Starting a fresh conversation
 
@@ -73,9 +76,9 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 
 ## Standing usability assignment
 
-Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). The [guide](GETTING-STARTED-AGDA.md) now includes a separate client and saved searches. [Claude's report](reports/REPORT-CAU1.md) records the successful cold run of guide `f9656b0f` against source `73d6ec9b` and main `4cbef565`, including expected Agda failures. The later client driver and replay steps were also tried on `97e32c45` and `00ab5f02` respectively (#1114, #1116, #1122).
+Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). The [guide](GETTING-STARTED-AGDA.md) now covers source questions (#1441) and the shared driver (#1505). [Claude’s report](reports/REPORT-CAU1.md) records steps 1–9 in order on one fresh checkout of `587cc97b596b432b5c3097c3bceb6f81308cb4c6` with a warm Nix store in 4 min 4 s. Printed blocks and four deliberate refusals matched. Step 5 now has a restore command. This revision supersedes the older two-checkout instructions.
 
-[#1382](https://github.com/trbarbour/cleap/pull/1382) delivered the fuel exercise and a saved connector search across processes. Claude tested steps 6–7 at `73d6ec9b` and `5a3df3da`, and optional proof step 8 at `5a3df3da` only. Replay at 30 steps yielded the remaining answer and exhaustion. At 20 the reader reported ten missing. Tim’s own first session remains open. Take his first obstacle first, otherwise demonstrate CA33Q’s question translation in a separate checkout at #1437. CA34I privately tests factoring the duplicated driver and owns no guide files. Record tested revisions, remaining friction and the next exercise at each review.
+Tim’s own run remains outstanding. Take his first obstacle first. Otherwise repeat the prose-only edits omitted in the last scripted trial and check recovery on NixOS. CA35I owns a separate driver example. Record tested revisions, friction and next steps at every review.
 
 ## Parallel work and landing
 
