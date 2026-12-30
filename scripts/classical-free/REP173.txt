@@ -1,0 +1,5 @@
+# Step REP173 (doc/TASK-LEAN-AFTER-1440.md): one short surplus word beside full ones never happens for seven fields.
+Cleap/Bridge/REP173Lone.lean
+Cleap/Tests/REP173Certs.lean
+Cleap/Tests/REP173Empty.lean
+Cleap/Tests/REP173Four.lean
