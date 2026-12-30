@@ -1,0 +1,9 @@
+# Step CA35P. ../gate.py explains the kinds.
+driver	ca35p/Main.agda	--cubical-compatible	CA35P.Program as a program; what ca35p/run.py compares, counts and measures
+library	ca35p/ca35p.agda-lib	name: cleap-agda-ca35p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35P/Right.agda	--safe --cubical-compatible
+core-root	clients/CA35P/Skip.agda	--safe --cubical-compatible
+support-root	clients/CA35P/Program.agda	--safe --cubical-compatible	runs the installed client with its own route, with the number kept, and without the search for keys in the amount, and each part alone; what ca35p/run.py compares when compiled
+refused	test/refused/CA35P/AnotherArgument.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35P/OpenAmount.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

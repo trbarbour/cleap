@@ -3,6 +3,7 @@ import Cleap.Bridge.ValRule
 import Cleap.Bridge.WitnessLaw
 import Cleap.Bridge.M6Member
 import Cleap.Bridge.M7Member
+import Cleap.Bridge.NegExplaining
 import Cleap.Bridge.NegShow
 import Cleap.Meta.NegClaim
 

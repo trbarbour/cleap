@@ -1,0 +1,6 @@
+clients/CA35M/Traces.agda
+clients/CA35M/Exact.agda
+clients/CA35M/Last.agda
+clients/CA35M/Desk.agda
+clients/CA35M/Right.agda
+clients/CA35M/Controls.agda

@@ -1,0 +1,3 @@
+# Step REP179 (doc/TASK-LEAN-AFTER-1440.md): a recursive input that the search chooses, an experiment.
+Cleap/Bridge/REP179Chosen.lean
+Cleap/Tests/REP179Client.lean
