@@ -5,7 +5,7 @@ import Cleap.Tests.M178Tests
 /-!
 # Cleap.Tests.M186Tests: what the alternatives spend, and an interruption in each part (step M186)
 
-doc/TASK-LEAN-AFTER-1379.md M186; doc/reports/REPORT-M186.md. The queries are step M178's `stops` and `halts`, with one and two alternatives whose searches stop.
+doc/TASK-LEAN-AFTER-1379.md M186; doc/reports/REPORT-M186.md. The queries are step M178's `stuck` and `stuck3`, with one and two alternatives whose searches stop.
 -/
 
 open Lean Meta Elab
@@ -48,29 +48,29 @@ def same (e : Term) : TermElabM Unit := do
   logInfo ("\n".intercalate (parts.map fun (p, s) => s!"{(repr p).pretty.replace "Cleap.Bridge.M186Shares.Piece." ""}: {s}"))
 
 /--
-info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
-way 1: the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
+info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+way 1: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
 way 2: yes
 -/
 #guard_msgs in
-run_elab do same (← `(halts.replyAny (Request.any (halts.input 5)) runH))
+run_elab do same (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3))
 /--
-info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
+info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
 way 1: no
 single 1: accepted
 table: a reply
 -/
 #guard_msgs in
-run_elab do same (← `(stops.replyAny (Request.any (stops.input 6)) runS))
+run_elab do same (← `(stuck.replyAny (Request.any (stuck.input 6)) runT))
 /--
-info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
-way 1: the fast search reached one of its own limits (a divisor wasn't tried; the number of rounds)
+info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+way 1: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
 way 2: no
 single 2: accepted
 table: a reply
 -/
 #guard_msgs in
-run_elab do same (← `(halts.replyAny (Request.any (halts.input 6)) runH))
+run_elab do same (← `(stuck3.replyAny (Request.any (stuck3.input 6)) runT3))
 
 /-! ## An interruption, and heartbeats used up, at the start of a part
 
@@ -124,7 +124,7 @@ search 2: interrupted; both stopped, the table while a proof was looked for that
 check 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; the table's reply, and of 3 alternatives 3 open
 -/
 #guard_msgs in
-run_elab do outcomes equal (← `(halts.replyAny (Request.any (halts.input 5)) runH)) [(.request, 0), (.search, 0), (.search, 1), (.search, 2), (.check, 0)]
+run_elab do outcomes equal (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3)) [(.request, 0), (.search, 0), (.search, 1), (.search, 2), (.check, 0)]
 /--
 info: search 0: interrupted; a result, by alternative 3; a result, by alternative 3
 search 1: interrupted; a result, by alternative 3; a result, by alternative 3
@@ -132,7 +132,7 @@ search 2: interrupted; both stopped, the table while a proof was looked for that
 check 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; a result, by alternative 3
 -/
 #guard_msgs in
-run_elab do outcomes remaining (← `(halts.replyAny (Request.any (halts.input 5)) runH)) [(.search, 0), (.search, 1), (.search, 2), (.check, 0)]
+run_elab do outcomes remaining (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3)) [(.search, 0), (.search, 1), (.search, 2), (.check, 0)]
 /--
 info: search 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; the table's reply, and of 2 alternatives 1 open
 search 1: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; the table's reply, and of 2 alternatives 1 open
@@ -140,7 +140,7 @@ check 0: interrupted; both stopped, the table while a proof was looked for that 
 round 0: interrupted; both stopped, the table while its search round was read; the table's reply, and of 2 alternatives 1 open
 -/
 #guard_msgs in
-run_elab do outcomes equal (← `(stops.replyAny (Request.any (stops.input 6)) runS)) [(.search, 0), (.search, 1), (.check, 0), (.round, 0)]
+run_elab do outcomes equal (← `(stuck.replyAny (Request.any (stuck.input 6)) runT)) [(.search, 0), (.search, 1), (.check, 0), (.round, 0)]
 
 /-! ## What the proofs rest on -/
 
