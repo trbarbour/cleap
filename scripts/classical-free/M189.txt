@@ -1,3 +1,3 @@
-# Step M189 (doc/TASK-LEAN-AFTER-1440.md): the second search inside the search for a change of an input, an experiment.
+# Step M189 (doc/TASK-LEAN-AFTER-1440.md): the second search inside the search for a change of an input, and the copy that compares the two searches (the command has the second one since step M189A).
 Cleap/Bridge/M189Client.lean
 Cleap/Bridge/M189Retry.lean
