@@ -4,6 +4,8 @@ Brief: `doc/TASK-LEAN-AFTER-1440.md`, M190. Base: main 9af8c368. Rules fixed bef
 
 `#logic_neg_find` reads each alternative of a query with choices as rows of guards. If one can't be read, such as one whose result is a `match`, the whole query goes to the table. The private `#m190_find` searches the alternatives that are read.
 
+**Since step M190A `#logic_neg_find` does this itself** (`doc/reports/REPORT-M190A.md`), and `#m190_find` is gone. The programs in `scripts/m190` ran with the private command at commit f60b7d8b.
+
 ## 1. Result
 
 - **24 more requests are answered** of 243 new ones: 123, before 99. None is lost, and no reply is wrong.
