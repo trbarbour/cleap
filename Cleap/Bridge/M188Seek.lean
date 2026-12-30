@@ -2,11 +2,11 @@ import Cleap.Bridge.M180Seek
 import Cleap.Bridge.M188Fixed
 
 /-!
-# Cleap.Bridge.M188Seek: the search for the change that makes one requested number a result (step M188, an experiment)
+# Cleap.Bridge.M188Seek: the search for the change that makes one requested number a result (step M188)
 
 doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md. The search and the check are step M180's, asked about the query with the guard "the result is `m`" (`M188Fixed.pin`). Only the statement is new: it speaks of the query as it was written, and of the requested value.
 
-A query without choices has one alternative, and is asked in the same way. No command of the library uses this.
+A query without choices has one alternative, and is asked in the same way. `replyText` is the whole reply of `#logic_neg_find (changing := x)`, for a request for one value (step M188A, doc/reports/REPORT-M188A.md) and for any result: there the search is step M171's, or step M180's for a query with choices.
 -/
 
 namespace Cleap.Bridge.M188Seek
@@ -91,11 +91,15 @@ def line (name : String) (m : Nat) (c : Changed) : String :=
   | 1, some more, some less => Change.Changed.text name ⟨c.today, more, less⟩
   | _, _, _ => c.text name
 
-/-- **The reply with the line about input `i`.** It is looked for only where the fast search has shown that the requested value is no result. Of a request for any result nothing is said here: that is step M180's. -/
+/-- **The reply with the line about input `i`** (steps M167A, M171A, M180A and M188A). How it has to change is looked for only where the fast search has shown that there is no result, or that the requested value isn't one. -/
 def replyText (a : Asked) (name : String) (i : Nat) (r : Reply) (lim : M92Joint.Limits) : MetaM String := do
-  let some w ← Wanted.of a | return r.text
+  let unread := s!"{name}: how it has to change isn't read for this query"
   let said : MetaM String := match r with
-    | .direct (.no ..) | .choice (.excluded ..) | .choice (.no _) => return ((← change w i lim).map (line name w.m)).getD s!"{name}: how it has to change isn't read for this query"
+    | .direct (.no _ _ none _) => return ((← M171Seek.change a i lim).map fun (c, _) => c.text name).getD unread
+    | .choice (.no _) => return ((← M180Seek.change a i lim).map (·.text name)).getD unread
+    | .direct (.no _ _ (some _) _) | .choice (.excluded ..) => do
+      let some w ← Wanted.of a | return unread
+      return ((← change w i lim).map (line name w.m)).getD unread
     | .direct (.yes ..) | .choice (.yes ..) => return s!"{name}: no change is needed"
     | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"
   return withLine r.text (← said)

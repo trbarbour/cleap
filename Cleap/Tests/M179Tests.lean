@@ -44,7 +44,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find one.reply (Request.value (one.input 7) (.ofNat 9)) runO
 
-/-! How an input has to change is said for any result only. -/
+/-! How an input has to change is said for the requested value (step M188A). -/
 
 /--
 info: this value is excluded, since no alternative has it:
@@ -54,7 +54,7 @@ alternative 1 of 2, since these can't hold together:
 alternative 2 of 2, since these can't hold together:
   the requested value: 2·a ≤ 9
   the requested value: 9 ≤ 2·a
-need: how it has to change is only said for a request for any result (`Request.any`)
+need, for the result 9: no number helps while the other inputs stay as they are
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
