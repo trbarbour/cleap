@@ -81,7 +81,8 @@ def declared(d: Any) -> str:
 
 def request(d: Any, p: tuple[int, int], m: int | None) -> str:
     x = f"({d.name}.input {p[0]} {p[1]})"
-    return f"{d.name}.replyAny (Request.any {x}) run" if m is None else f"{d.name}.reply (Request.value {x} (.ofNat {m})) run"
+    run = f"(⟨0, Cleap.Bridge.defaultSchedule, 2⟩ : RunReport {d.name}.ctx {d.name}.L)"
+    return f"{d.name}.replyAny (Request.any {x}) {run}" if m is None else f"{d.name}.reply (Request.value {x} (.ofNat {m})) {run}"
 
 
 def wanted() -> dict[str, tuple[int, bool]]:
@@ -158,8 +159,8 @@ def draw(out: Path) -> None:
         got = [r for rs in pool.map(lambda k: lean(ROOT, out / f"draw-{k:02}.lean", [(d.name, declared(d), f"#logic_neg_find {request(d, (4, 4), None)}") for d in parts[k]]), range(len(parts))) for r in rs]
     lines = []
     for r in got:
-        m = re.match(r"info: .*?: has a result: (\d+),|has a result: (\d+),", r["text"])
-        lines.append(f"{r['key']}\t{(m[1] or m[2]) if m else 7}\t{'brought' if m else 'chosen'}\n")
+        m = re.search(r"(?m)has a result: (\d+)(?:,|$)", r["text"])
+        lines.append(f"{r['key']}\t{m[1] if m else 7}\t{'brought' if m else 'chosen'}\n")
     (HERE / "wanted.in").write_text("".join(lines))
     print(Counter(x.split("\t")[2].strip() for x in lines))
 
