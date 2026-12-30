@@ -1,0 +1,3 @@
+# Step REP183 (doc/TASK-LEAN-AFTER-1508.md): four tight faces for seven fields need 1,969 tails.
+Cleap/Tests/REP183Faces.lean
+Cleap/Tests/REP183Weights.lean
