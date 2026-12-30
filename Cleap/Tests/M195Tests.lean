@@ -13,6 +13,7 @@ open Cleap.Bridge.M19Cert
 open Cleap.Bridge.M98Client
 open Cleap.Bridge.NegTable
 open Cleap.Tests.M185Tests (compare read request boxesBy again lists row)
+open Cleap.Meta (valueOrProof?)
 open Lean Meta Elab Command
 
 namespace Cleap.Tests.M195Tests
@@ -27,7 +28,7 @@ def left (cmd : String) (stx : Syntax) : CommandElabM (String × Option (Expr ×
   let env ← getEnv
   let name := `Cleap.Bridge.M98Client.boxes ++ `m195
   let out ← match env.find? name with
-    | some i => pure (said, some (i.type, i.value?), (← liftCoreM (collectAxioms name)).toList.mergeSort (·.toString ≤ ·.toString))
+    | some i => pure (said, some (i.type, valueOrProof? i), (← liftCoreM (collectAxioms name)).toList.mergeSort (·.toString ≤ ·.toString))
     | none => do
       unless count env == count s.env do throwError "something is left behind"
       pure (said, none, [])

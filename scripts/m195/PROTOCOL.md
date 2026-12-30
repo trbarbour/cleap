@@ -44,3 +44,7 @@ Lean's server with 28 and 100 days, 9 exams, and the dense request with 90 unkno
 7. Each median over 100 ms slower is named, whatever it is.
 
 Budget: two hours.
+
+## Added after the counted run
+
+The kernel's check of the reader's term had a median over 100 ms above that of Lean's for 10 exams (+746 ms), and for 95 days without anything for an editor (+346 ms). The two terms are equal, so I counted what the check allocates, for both requests (`beats.tsv`). `Split.lean` records this only since then.

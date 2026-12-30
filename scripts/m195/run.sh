@@ -22,6 +22,10 @@ turn look long look.txt 20
 turn look new new-look.txt 20
 turn parts long parts.txt 6
 turn parts new new-parts.txt 6
+# The two requests whose check was slower for the reader's term in the recorded run: the allocations of the check.
+{ grep '^exams-10'$'\t' "$out/long.in"; grep '^bakery-95'$'\t' "$out/new.in"; } > "$out/more.in"
+turn parts more more.txt 2
+grep 'check, heartbeats' "$out/more.txt" > "$out/beats.txt"
 turn text long long.text 1
 python3 -B "$here/m195/editor.py" "$out/Runs.lean" "$out/long.in" "$out/editor.json" bakery-28 bakery-100 exams-9 dense-90-95 | cut -c1-300
 python3 -B "$here/m195/summary.py" --pack "$out" > "$here/m195/recorded.txt"

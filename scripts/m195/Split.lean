@@ -28,6 +28,7 @@ def split (put : Out) (x : Asked) (what : String) (ev : String) (ways : List (St
       if run > 0 then
         for (part, from_, to) in [("request", start, request), ("evidence", request, evidence), ("check", evidence, checked), ("rest", checked, rest)] do put s!"{what}, {part}" way (run - 1) ((to.1 - from_.1) / 1000)
         put s!"{what}, evidence, heartbeats" way (run - 1) (evidence.2 - request.2)
+        put s!"{what}, check, heartbeats" way (run - 1) (checked.2 - evidence.2)
 
 /-- What the reader does before it hands over: it looks at the syntax up to the last word. In nanoseconds. -/
 def handover (put : Out) (x : Asked) (runs : Nat) : CommandElabM Unit := do

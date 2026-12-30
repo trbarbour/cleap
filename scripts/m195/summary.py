@@ -4,7 +4,7 @@
     summary.py --pack DIR     packs the runs in DIR into the files beside this program, and prints the tables
     summary.py                prints the tables from those
 
-A line of cohort.tsv, parts.tsv and look.tsv has a request, its number of lines, what was timed, a way, and the values in the order of the runs: microseconds, but heartbeats where it says so and nanoseconds in look.tsv. editor.json is as editor.py writes it."""
+A line of a .tsv file has a request, its number of lines, what was timed, a way, and the values in the order of the runs: microseconds, but heartbeats where it says so and nanoseconds in look.tsv. editor.json is as editor.py writes it."""
 import json
 import shutil
 import statistics
@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any, Final
 
 HERE: Final = Path(__file__).resolve().parent
-RUNS: Final = {"cohort": ("cohort-0.txt", "cohort-1.txt"), "new": ("new-cohort.txt",), "parts": ("parts.txt",), "new-parts": ("new-parts.txt",), "look": ("look.txt", "new-look.txt")}
+RUNS: Final = {"cohort": ("cohort-0.txt", "cohort-1.txt"), "new": ("new-cohort.txt",), "parts": ("parts.txt",), "new-parts": ("new-parts.txt",), "look": ("look.txt", "new-look.txt"), "beats": ("beats.txt",)}
 Values = dict[tuple[str, str], dict[str, list[int]]]
 median: Final = statistics.median
 
@@ -91,6 +91,9 @@ def main() -> None:
         print(f"| {name} | {ms:.2f} | {100 * ms / (median((old | new)[name, 'left to Lean']['before']) / 1000):.2f}% |")
     parts("The original cohort", read("parts"))
     parts("New requests", read("new-parts"))
+    print("\n## The kernel's check, in heartbeats (allocations)\n")
+    for (name, what), ways in read("beats").items():
+        print(f"- {name}, {what.split(',')[0]}: " + ", ".join(f"{w} {' and '.join(f'{x:,}' for x in dict.fromkeys(v))}" for w, v in ways.items()))
     print("\n## An editor\n")
     found: dict[str, dict[str, Any]] = json.loads((HERE / "editor.json").read_text(encoding="utf-8"))
     for name, report in found.items():
