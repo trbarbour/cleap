@@ -32,6 +32,10 @@ Source: `doc/TASK-AGDA-CA34.md` (PR 1439), CA34I. Report `doc/reports/REPORT-CA3
 
 **`Guide` repeats 24 lines of the guide,** so that a theorem can speak of them. `run.py` compares these lines with the document.
 
+## Adopted (30 December)
+
+Tim chose to adopt the driver. `Replies`, `Right`, `Driver` and `Coins` are now `Saved.Replies`, `Saved.RepliesRight`, `Saved.Driver` and `Saved.Program`, and `Before` has the coins' former program. The names above are those of the step. [Trace of the saved searches](SAVED.md), report section 9.
+
 ## Left open
 
-Whether the interface becomes shared (Tim). If so, the guide's step 7 (CAU1). A driver for `Saved.Funded`.
+The guide's step 7 (CAU1). A driver for `Saved.Funded`.

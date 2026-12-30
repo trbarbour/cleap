@@ -1,9 +1,9 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- Step CA34I, requests and replies as data, for the saved searches of any `Queries`. No text is
--- read or written here (CA34I.Driver does that), so what is proved of a reply (CA34I.Right)
+-- Requests and replies as data, for the saved searches of any `Queries`. No text is
+-- read or written here (Saved.Driver does that), so what is proved of a reply (Saved.RepliesRight)
 -- doesn't depend on how it is written.
-module CA34I.Replies where
+module Saved.Replies where
 
 open import Kics.Base
 open import CA11J.RoundsStores using (Keeping)

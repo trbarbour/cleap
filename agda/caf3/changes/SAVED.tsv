@@ -1,0 +1,5 @@
+# Tim adopted CA34I's driver on 30 December. ../gate.py explains the lines.
+clients/CA34I/Coins.agda	support-root | --safe --cubical-compatible	absent	its client is now in clients/Saved/Program.agda
+clients/CA34I/Driver.agda	support-root | --safe --cubical-compatible	absent	moved to clients/Saved/Driver.agda, for all saved searches
+clients/CA34I/Replies.agda	core-root | --safe --cubical-compatible	absent	moved to clients/Saved/Replies.agda, for all saved searches
+clients/CA34I/Right.agda	core-root | --safe --cubical-compatible	absent	moved to clients/Saved/RepliesRight.agda with what it proves of

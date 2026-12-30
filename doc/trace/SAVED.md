@@ -17,11 +17,12 @@ Tim adopted a stored format on 26 December. Design with requirements R1 to R10 a
 | CA23O. An explicit choice for the first limit | `Header.First` | `own-exactly`, `as-wanted`; `Controls.first-limits` |
 | CA23O. Mismatched, malformed, in range but different, overrun, repeated moves | | `Controls` |
 | CA23O. The cost of reading, apart | | `run.py` part 5 |
+| One driver for all saved searches, with an interface that stays (Tim, 30 December) | `Driver` (`Client`, `Form`, `one-line`, `every-line`) over `Replies`; `Program` is its client for the coins | `RepliesRight.resumed`; `CA34I.Same` against `CA34I.Before` and `CA34I.Guide`; `agda/ca34i/run.py` |
 | Design, section 10. A limit on all replays of one opened text (27 December) | `Funded`, which gives the names of CA23D, CA24A, CA24O and CA25T in one place | `FundedRight`; `FundedControls`; `DeclinedForgotten` refused; `agda/ca25t/run.py` |
 
 ## Audit classes
 
-`Print`, `Check`, `Header`, `HeaderRight`, `Opening`, `OpeningRight`, `Coins`, `Controls`, `Funded`, `FundedRight` and `FundedControls` are verified core, `--safe --cubical-compatible`. `Program` is support, and `saved/Main` a driver with one postulate for input and output. No module declares a primitive or binds a builtin. `Print` uses Agda's reflection, which the core list has for `Link.Certify`.
+`Print`, `Check`, `Header`, `HeaderRight`, `Opening`, `OpeningRight`, `Coins`, `Controls`, `Funded`, `FundedRight`, `FundedControls`, `Replies` and `RepliesRight` are verified core, `--safe --cubical-compatible`. `Program` and `Driver` are support, and `saved/Main` a driver with one postulate for input and output. No module declares a primitive or binds a builtin. `Print` uses Agda's reflection, which the core list has for `Link.Certify`.
 
 ## Decisions while building
 
@@ -36,3 +37,9 @@ Tim adopted a stored format on 26 December. Design with requirements R1 to R10 a
 Section 9 of the design has the other differences.
 
 **Opening with a credit stands beside `Opening`** (Tim, 27 December, after CA25T, #957). It adds a module and changes none. It is for one search alone.
+
+**One driver, moved here from CA34I** (Tim, 30 December). [Report](../reports/REPORT-CA34I.md#9-adopted-30-december), section 9.
+
+- `CA34I`'s `Replies`, `Right`, `Driver` and `Coins` were moved, not re-exported under the old names. Only CA34I used them, and two names for one module would have to be kept apart by every reader. The four lines in `agda/caf3/changes/SAVED.tsv` say so to the audit.
+- The coins' former program stays as `CA34I.Before`, so that the theorem about equal replies still has something to speak of. It imports the letters and the words for refusals: two copies that match on letters can't be proved equal.
+- `Program` keeps `values`, `line` and `query-of`, and passes on eight names of the driver, one by one. Earlier studies and the guide import them. A name that is added to the driver later doesn't appear in `Program` by itself.
