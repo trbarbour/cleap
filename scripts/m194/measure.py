@@ -2,11 +2,10 @@
 """Step M194: which limit stopped which search. PROTOCOL.md has the rules.
 
     python3 scripts/m194/measure.py traces DIR     # step M182's 13,399 searches and step M186's slow ones, with counters; three processes
-    python3 scripts/m194/measure.py ways DIR       # step M186's queries with alternatives, at three limits, today and with both searches; JOBS processes
-    python3 scripts/m194/measure.py plain DIR      # step M182's 615 queries, whose first search missed a division, and 60 others that are open, in the same way
-    python3 scripts/m194/measure.py asked DIR      # steps M170's and M174's requests, in the same way
-    python3 scripts/m194/measure.py pack DIR       # every record, compressed, into data/
-    python3 scripts/m194/measure.py tables DIR     # the tables of the report; DIR may be scripts/m194/data
+    python3 scripts/m194/measure.py tables DIR     # the tables of the report; DIR may be scripts/m194/data, or have new traces only
+
+The records of the requests (`ways`, `plain`, `asked`) have two sides, `today` and `both`: the command before step M194A, and the private copy that it has been since then. Neither can be asked any more. `scripts/m194a/measure.py runs` asks the same requests of
+the command as it is now, and compares the replies with `both`.
 
 First `lake build` here."""
 
@@ -28,7 +27,8 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 LIMITS = (200_000, 50_000, 10_000)
 JOBS = int(os.environ.get("JOBS", "3"))
-SIDES = os.environ.get("SIDES", "today,both")  # Trial.lean has only `now` since step M194A
+SIDE = "now"
+"""What `Trial.lean` can ask: the command. It refuses another side before anything runs."""
 KINDS = ("traces", "ways", "plain", "asked")
 Record = dict[str, Any]
 
@@ -85,7 +85,7 @@ def trials(out: Path, name: str, files: Iterable[tuple[str, str]]) -> list[Recor
                 sys.exit(f"{path}: {(r.stdout + r.stderr)[-3000:]}")
             done.write_text("".join(x.removeprefix("TRIAL\t") + "\n" for x in r.stdout.splitlines() if x.startswith("TRIAL\t")))
         got = [json.loads(x) for x in done.read_text().splitlines()]
-        assert len(got) == len(re.findall("^trial(?:_under)? ", file[1], re.MULTILINE)) * len(SIDES.split(",")), file[0]
+        assert len(got) == len(re.findall("^trial(?:_under)? ", file[1], re.MULTILINE)), file[0]
         return got
 
     with ThreadPoolExecutor(JOBS) as pool:
@@ -104,13 +104,13 @@ def ways(out: Path) -> None:
         by_query[r.q].append(r)
     files = []
     for i, rs in enumerate(by_query.values()):
-        asked = "".join(f'trial_under {n} "{r.key}" 0 "{SIDES}" {M186.asked(r.q, r.need)}\n' for r in rs for n in limits(r))
+        asked = "".join(f'trial_under {n} "{r.key}" 0 "{SIDE}" {M186.asked(r.q, r.need)}\n' for r in rs for n in limits(r))
         files.append((f"w{i:03}", M186.HEAD + rs[0].declared + asked))
     M182.write(out / "ways.jsonl", trials(out, "ways", files))
 
 
 def plain(out: Path) -> None:
-    M182.write(out / "plain.jsonl", trials(out, "plain", M182.written(M182.chosen(HERE.parent / "m182" / "data"), out, "c", f'trial KEY TURN alone "{SIDES}" TERM\n', 8)))
+    M182.write(out / "plain.jsonl", trials(out, "plain", M182.written(M182.chosen(HERE.parent / "m182" / "data"), out, "c", f'trial KEY TURN alone "{SIDE}" TERM\n', 8)))
 
 
 def asked(out: Path) -> None:
@@ -119,16 +119,9 @@ def asked(out: Path) -> None:
     files = []
     for k in range(3 * M182.JOBS):
         part = rs[k :: 3 * M182.JOBS]
-        body = "".join(r.at_place([f'trial {M182.MAKE.quoted(key)} {i} alone "{SIDES}" {r.term}']) for i, (key, r) in enumerate(part))
+        body = "".join(r.at_place([f'trial {M182.MAKE.quoted(key)} {i} alone "{SIDE}" {r.term}']) for i, (key, r) in enumerate(part))
         files.append((f"a{k}", "import Trial\n" + "".join(f"import {x}\n" for x in sorted({"HeldAny", "HeldNames", *(r.module for _, r in part)})) + body))
     M182.write(out / "asked.jsonl", trials(out, "asked", files))
-
-
-def pack(out: Path) -> None:
-    data = HERE / "data"
-    data.mkdir(exist_ok=True)
-    for name in KINDS:
-        (data / f"{name}.jsonl.xz").write_bytes(lzma.compress((out / f"{name}.jsonl").read_bytes(), preset=9 | lzma.PRESET_EXTREME))
 
 
 def records(directory: Path, name: str) -> list[Record]:
@@ -144,7 +137,14 @@ ALLOWED = {
     "second": {"rounds": 8, "steps": 500, "divisions": 300, "facts": 40, "archive": 1000, "table": 1024, "sum": 1024, "final": 1024, "replay": 1024},
 }
 """The limits as they are written down in steps M155, M161 and M182, and not as the program has them."""
-SKIPPED = {"M194Stops.WhyNot.steps": "steps", "M194Stops.WhyNot.table": "table", "M194Stops.WhyNot.complete": "complete"}
+SKIPPED = ("steps", "table", "complete")
+
+
+def skipped(why: str) -> str:
+    """The constructor of `WhyNot`. It was in `M194Stops` when the records were made, and is in `M194Words` since step M194A."""
+    m = re.fullmatch(r"Cleap\.Bridge\.(?:M194Stops|M194Words)\.WhyNot\.(\w+)", why)
+    assert m and m[1] in SKIPPED, why
+    return m[1]
 
 
 def spent(which: str, search: Record, names: list[str]) -> bool:
@@ -206,8 +206,8 @@ def traced(rs: list[Record]) -> bool:
             continue
         bad += [(r["key"], "first", x) for x in against("first", r["first"], says["first"])]
         if isinstance(says["second"], str):
-            ends[f"no second search: {SKIPPED[says['second'].removeprefix('Cleap.Bridge.')]}"] += 1
-            if SKIPPED[says["second"].removeprefix("Cleap.Bridge.")] != how:
+            ends[f"no second search: {skipped(says['second'])}"] += 1
+            if skipped(says["second"]) != how:
                 bad.append((r["key"], "no second search", says["second"], how))
         else:
             ends["both stopped"] += 1
@@ -271,13 +271,15 @@ def messages(title: str, rs: list[Record]) -> bool:
 
 
 def tables(out: Path) -> None:
-    good = [traced(records(out, "traces")), messages("Queries with alternatives, at 200,000, 50,000 and 10,000", records(out, "ways")), messages("Step M182's queries", records(out, "plain")), messages("Steps M170's and M174's requests", records(out, "asked"))]
+    good = [traced(records(out, "traces"))]
+    if out == HERE / "data":
+        good += [messages("Queries with alternatives, at 200,000, 50,000 and 10,000", records(out, "ways")), messages("Step M182's queries", records(out, "plain")), messages("Steps M170's and M174's requests", records(out, "asked"))]
     if not all(good):
         sys.exit("STOP")
 
 
 def main(args: list[str]) -> None:
-    kinds: dict[str, Callable[[Path], None]] = {"traces": traces, "ways": ways, "plain": plain, "asked": asked, "pack": pack, "tables": tables}
+    kinds: dict[str, Callable[[Path], None]] = {"traces": traces, "tables": tables}
     match args:
         case [kind, d] if kind in kinds:
             Path(d).mkdir(parents=True, exist_ok=True)
