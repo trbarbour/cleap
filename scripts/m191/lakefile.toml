@@ -1,0 +1,15 @@
+# Step M191: what the alternatives of a query exclude, outside the build. PROTOCOL.md says what is asked.
+name = "M191Parts"
+defaultTargets = ["Ways"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Ways"

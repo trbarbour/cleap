@@ -332,6 +332,6 @@ A baker makes loaves, rolls and cakes. A loaf takes 4 places in the oven, a cake
 2. Now the oven has 15 places. Is there a plan? If not, how many more places does it need?
 3. The oven has 19 places, and the baker also wants at least 4 loaves **or** at least 3 cakes. Is there a plan? For this one let the result be the number of loaves.
 4. Which of your replies are a no to one number, and which a no to everything?
-5. *A harder one, back at the desk.* Lean left open whether Ada can do with 4 hours. Which rule can you add to `tight`, so that Lean settles it when you ask for any result?
+5. *A harder one, back at the desk.* The table left open whether Ada can do with 4 hours. Which rule can you add to `tight`, so that a request for any result settles it?
 
 Write `$work/Baker.lean` yourself, beginning with the same six lines as `Hours.lean`. When you have an answer, compare it with [the answers](ANSWERS.md).

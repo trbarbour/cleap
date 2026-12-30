@@ -1,0 +1,13 @@
+# Step CA35M. ../gate.py explains the kinds.
+driver	ca35m/Main.agda	--cubical-compatible	CA35M.Program as a program; what ca35m/run.py compares, counts and times
+library	ca35m/ca35m.agda-lib	name: cleap-agda-ca35m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA35M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35M/Desk.agda	--safe --cubical-compatible
+core-root	clients/CA35M/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA35M/Last.agda	--safe --cubical-compatible
+support-root	clients/CA35M/Program.agda	--safe --cubical-compatible	reads a trace and pages, or a text, and prints where the pages stop and the credit, or the trace that is recorded; what ca35m/run.py compares, counts and times when compiled
+core-root	clients/CA35M/Right.agda	--safe --cubical-compatible
+core-root	clients/CA35M/Traces.agda	--safe --cubical-compatible
+refused	test/refused/CA35M/LastAnswer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35M/OneUnitLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35M/SparseAsDense.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,3 @@
+# Step REP170 (doc/TASK-LEAN-AFTER-1440.md): few binary rows are determined by their small marginals.
+Cleap/Bridge/REP170Marginals.lean
+Cleap/Tests/REP170Rows.lean

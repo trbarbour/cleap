@@ -1,0 +1,13 @@
+a search that stopped shows what the one that never stopped shows
+  places: 147
+  places after a cut page without a row: 17
+  processes that went on: 882
+  with one call too few: 186
+4320 texts judged as by the second account: 250 admitted, 2207 damaged, 373 malformed, 6 other counting, 3 other first limit, 129 other format, 6 other program, 30 other query, 1316 too long
+changed: y at most b, in the source: other program
+changed: the bounds exchanged where the client calls it: other program
+changed: another query of the same module: the text is taken, and the reply is the same
+changed: an answer written the other way round: the text is taken, and the reply is '0,4 1,2 | 138 exhausted' in place of '4,0 2,1 | 138 exhausted'
+compiled in: 111 modules, no proof. Of CA19F: CA19F.HandOver, CA19F.Package, CA19F.Program, CA19F.QQueries
+the client's own lines in Bundles, without comments and imports: 13
+the client's own lines in Program, without comments and imports: 4
