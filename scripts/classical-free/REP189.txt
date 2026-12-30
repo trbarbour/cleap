@@ -1,0 +1,6 @@
+# Step REP189 (doc/TASK-LEAN-AFTER-1508.md): balanced trees and trees of one piece, an experiment.
+Cleap/Bridge/REP189Balance.lean
+Cleap/Bridge/REP189Held.lean
+Cleap/Bridge/REP189Level.lean
+Cleap/Bridge/REP189Order.lean
+Cleap/Tests/REP189Client.lean
