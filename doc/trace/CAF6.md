@@ -130,23 +130,29 @@ CAF20's replay, with today's directories and with more, in seconds:
 
 CAF21 observed the nine jobs (`doc/reports/REPORT-CAF21.md`, PR 1482). In 51 runs the longest study job took 1,546 seconds at the most, and a new look was due when one passes 1,600. The same evening three did, on up to 3,073 files: 1,612 seconds in `studies4` of run 52625595874, 1,609 in `studies4` of run 52628399444 and 1,602 in `studies8` of run 52634127006. All three had slow machines, which needed 294, 305 and 298 seconds for the sources, where 219 is the median. A slow machine of that kind comes up every few runs, so the room has to be enough for it. The coordinator (a Claude session, not Tim) then chose this change.
 
-CAF21's replay, on the machines of the evening of 29 December, in seconds:
+**The first run of this change showed a mistake in the replay.** Its longest study job took 1,186 seconds. But `studies10` took 1,076 on a fast machine, 1.32 times what CAF21's replay said. The reason is the directory CA25Q. It needs about 470 seconds, more than twice as long as any other, and nearly all of that is one Agda process that prints nothing. The logs of CI don't show how long that lasts, so CAF20 and CAF21 had taken it for 70 seconds. In CAF21's local run its processes were watched, which gives the true time of each directory.
 
-| Files | Longest job, median: nine jobs, eleven | Nine tenths of the runs: nine, eleven | Runs with a job of 1,600 or more: nine, eleven |
-| ---: | ---: | ---: | ---: |
-| 2,963 | 1,294, 1,147 | 1,399, 1,228 | 0.3%, 0% |
-| 3,122 | 1,386, 1,227 | 1,483, 1,307 | 1.3%, 0% |
-| 3,257 | 1,494, 1,302 | 1,598, 1,393 | 9.5%, 0.4% |
+**One proof caused it**, `same-answers` in `clients/CA25Q/Controls.agda`: 309 of the module's 315 seconds (`agda --profile=definitions`). To compare its two sides Agda computed with the example program. Now the same is proved for any program first (`same-for-any`), and `same-answers` applies it to the example. Its statement is unchanged, and the module takes 6 seconds.
 
-The runs of that evening were somewhat slower than this replay: 1,343 at the median, where it says 1,294.
+The replay again, with the true times of the directories, for the 3,073 files of `81f6c2a6d`, on the machines of that evening, in seconds:
+
+| | Longest job, median | Nine tenths of the runs | Runs with a job of 1,600 or more |
+| --- | ---: | ---: | ---: |
+| Nine jobs, before | 1,400 | 1,535 | 3.4% |
+| Nine jobs, with the faster proof | 1,382 | 1,511 | 2.3% |
+| Eleven jobs alone | 1,267 | 1,403 | 0.3% |
+| Eleven jobs, with the faster proof | 1,220 | 1,328 | 0.1% |
+
+The eleven runs with nine jobs on 3,032 to 3,081 files had a median of 1,395 and 1,612 at the most.
 
 | Requirement | Met by | Checked by |
 | --- | --- | --- |
-| Stay clear of the limit of 30 minutes, which stays as it is | `STUDIES` in `agda/scripts/check.sh` has eleven parts, and so has the matrix in `ci.yml` | The replay above. The times of the change's own run are still to come |
-| Work that is shared evenly, also when directories are added | Eleven has no divisor in common with twenty, the directories of a round. Ten and twelve have. If rounds get 11 or 22 directories, look again | CAF21 `room`: while 57 directories are added, the longest job is 1.07 to 1.10 times the mean at the sizes looked at |
+| Stay clear of the limit of 30 minutes, which stays as it is | `STUDIES` in `agda/scripts/check.sh` has eleven parts, and so has the matrix in `ci.yml` | The replay above, and the times of the change's own runs |
+| Work that is shared evenly, also when directories are added | Eleven has no divisor in common with twenty, the directories of a round. Ten and twelve have. If rounds get 11 or 22 directories, look again | CAF21 `room`: while 57 directories are added, the longest job is 1.07 to 1.10 times the mean at the sizes looked at. With the true times and the faster proof it is 1.14 times the mean |
 | What it costs in machines | Two jobs more for each run with Agda changes, each about 270 seconds for the toolchain and the sources | An estimate. GitHub ran at most 40 of our jobs at once, so crowded hours may get slower |
 | Enough memory for four groups at once on a machine of 16 GB | The dealing | CAF21 measured all 342 directories of `792233c3`. The four largest of one job come to 12.1 GB at the most, in any order. With nine jobs it is 12.4 GB |
 | The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions on `81f6c2a6d`: 3,143 files with those of `modules`, each once, the same files as with nine jobs. CI's list without `studies11`: refused |
+| The faster proof proves the same | `same-for-any` in `clients/CA25Q/Controls.agda`; the statement of `same-answers` is untouched | All four modules of CA25Q are accepted, its three refused programs are refused as expected, and `agda/caf2/run.sh roots` accepts the changed root |
 | A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies10`, `studies11` or `clients` fails, the script ends with 1 and never says that it passed |
 
 `agda-roots` gets no help from this. One of its two shares ended 19 of CAF21's 36 runs.
