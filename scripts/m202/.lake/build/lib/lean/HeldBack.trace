@@ -1,0 +1,57 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["716e08404f909eb8.olean"],
+  "m": false,
+  "i": "53e13e864e083948.ilean",
+  "c": "be59818f728757ac.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/user/cleap-m185/lists/.lake/build/lib/lean:/home/user/cleap-m185/.lake/build/lib/lean:/home/user/cleap-m185/scripts/m202/.lake/build/lib/lean /opt/lean436dl/lean-4.36.0-linux/bin/lean /home/user/cleap-m185/scripts/m202/../m170/HeldBack.lean -o /home/user/cleap-m185/scripts/m202/.lake/build/lib/lean/HeldBack.olean -i /home/user/cleap-m185/scripts/m202/.lake/build/lib/lean/HeldBack.ilean -c /home/user/cleap-m185/scripts/m202/.lake/build/ir/HeldBack.c --setup /home/user/cleap-m185/scripts/m202/.lake/build/ir/HeldBack.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "../m170/HeldBack.lean:19:0: #logic_graph M170.HeldBack.ladder: public inputs lo : N, hi : N (in this order); private bindings: free t; other u\nobservation: the result, of type N\nladder.graph: the graph, relating each public input to the results it admits\nladder.graph_iff: at the input lo, hi, the number v is in the graph exactly when ∃ t, lo ≤ t + t ∧ ∃ x, t + t + (t + t) + x ≤ hi ∧ 1 ≤ x ∧ v = t + t + (t + t) + x + 1 (on numbers: nested existentials in binding order, one per private binder: t; step G9.1)",
+   "level": "info"},
+  {"message":
+   "../m170/HeldBack.lean:20:0: #logic_neg_table M170.HeldBack.ladder: rules [guardAtom,\n letFree,\n guardsClash,\n parity,\n valueClash] (declared roots; the specification's negative evidence is \"an admissible certificate whose root is in the table holds at the input\")\na table selects roots: subproofs come from the library's rules ([guardAtom,\n guardProjAtom,\n guardProj,\n fail,\n choice,\n guardJoint,\n guardBody,\n letFree,\n letCases,\n caseZero,\n caseSucc,\n pairFst,\n pairSnd,\n freeN,\n parity,\n valueGuard,\n outsideImage,\n fibreCover,\n valueClash,\n guardsClash,\n alternatives]), enabled or not\nchecker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; valueClash, guardsClash and alternatives where no guard is shared out between two unknowns or that search ended, step M9; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input\nread from the graph's record: the selection M170.HeldBack.ladder.pubs and the opened body M170.HeldBack.ladder.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)\nwitness: M170.HeldBack.ladder.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so M170.HeldBack.ladder.witness?_complete is not emitted\nvalue rules: valueClash reads a sum that reads exactly one of two private numbers or more (`let a := free; let b := free; atoms; R`); the body of `M170.HeldBack.ladder` has another shape, so it certifies no value here\nclaims: M170.HeldBack.ladder.negSound (negSound), M170.HeldBack.ladder.negCoversRules (coversRules), registered against M170.HeldBack.ladder.negSpec, about the run M170.HeldBack.ladder.negRun; refComplete is not registered (not proved for this table)\nadded: [M170.HeldBack.ladder.negChecker,\n M170.HeldBack.ladder.negQuery,\n M170.HeldBack.ladder.negTable,\n M170.HeldBack.ladder.negSpec,\n M170.HeldBack.ladder.negRules,\n M170.HeldBack.ladder.negRun,\n M170.HeldBack.ladder.negSound,\n M170.HeldBack.ladder.negCoversRules,\n M170.HeldBack.ladder.reply,\n M170.HeldBack.ladder.replyAny,\n M170.HeldBack.ladder.witness?,\n M170.HeldBack.ladder.input,\n M170.HeldBack.ladder.input_env]",
+   "level": "info"},
+  {"message":
+   "../m170/HeldBack.lean:27:0: #logic_graph M170.HeldBack.fixed: public input n : N; private bindings: free b, a; other t\nobservation: the result, of type N\nfixed.graph: the graph, relating each public input to the results it admits\nfixed.graph_iff: at the input n, the number v is in the graph exactly when ∃ b a, a + b = n ∧ a ≤ b ∧ v = a + b + 1 (on numbers: nested existentials in binding order, one per private binder: b, a; step G9.1)",
+   "level": "info"},
+  {"message":
+   "../m170/HeldBack.lean:28:0: #logic_neg_table M170.HeldBack.fixed: rules [guardAtom,\n letFree,\n guardsClash,\n parity,\n valueClash] (declared roots; the specification's negative evidence is \"an admissible certificate whose root is in the table holds at the input\")\na table selects roots: subproofs come from the library's rules ([guardAtom,\n guardProjAtom,\n guardProj,\n fail,\n choice,\n guardJoint,\n guardBody,\n letFree,\n letCases,\n caseZero,\n caseSucc,\n pairFst,\n pairSnd,\n freeN,\n parity,\n valueGuard,\n outsideImage,\n fibreCover,\n valueClash,\n guardsClash,\n alternatives]), enabled or not\nchecker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; valueClash, guardsClash and alternatives where no guard is shared out between two unknowns or that search ended, step M9; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input\nread from the graph's record: the selection M170.HeldBack.fixed.pubs and the opened body M170.HeldBack.fixed.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)\nwitness: M170.HeldBack.fixed.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so M170.HeldBack.fixed.witness?_complete is not emitted\nvalue rules: valueClash reads a sum that reads exactly one of two private numbers or more (`let a := free; let b := free; atoms; R`); the body of `M170.HeldBack.fixed` has another shape, so it certifies no value here\nclaims: M170.HeldBack.fixed.negSound (negSound), M170.HeldBack.fixed.negCoversRules (coversRules), registered against M170.HeldBack.fixed.negSpec, about the run M170.HeldBack.fixed.negRun; refComplete is not registered (not proved for this table)\nadded: [M170.HeldBack.fixed.negChecker,\n M170.HeldBack.fixed.negQuery,\n M170.HeldBack.fixed.negTable,\n M170.HeldBack.fixed.negSpec,\n M170.HeldBack.fixed.negRules,\n M170.HeldBack.fixed.negRun,\n M170.HeldBack.fixed.negSound,\n M170.HeldBack.fixed.negCoversRules,\n M170.HeldBack.fixed.reply,\n M170.HeldBack.fixed.replyAny,\n M170.HeldBack.fixed.witness?,\n M170.HeldBack.fixed.input,\n M170.HeldBack.fixed.input_env]",
+   "level": "info"},
+  {"message":
+   "../m170/HeldBack.lean:37:0: #logic_graph M170.HeldBack.tariff: public inputs p : N, hi : N (in this order); private bindings: free a; other base, two, all\nobservation: the result, of type N\ntariff.graph: the graph, relating each public input to the results it admits\nM170.HeldBack.tariff.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding of something that is not a value of the inputs (a local binding or a private unknown before the result)); the claims stay over the source term",
+   "level": "info"},
+  {"message":
+   "../m170/HeldBack.lean:38:0: #logic_neg_table M170.HeldBack.tariff: rules [guardAtom,\n letFree,\n guardsClash,\n parity,\n valueClash] (declared roots; the specification's negative evidence is \"an admissible certificate whose root is in the table holds at the input\")\na table selects roots: subproofs come from the library's rules ([guardAtom,\n guardProjAtom,\n guardProj,\n fail,\n choice,\n guardJoint,\n guardBody,\n letFree,\n letCases,\n caseZero,\n caseSucc,\n pairFst,\n pairSnd,\n freeN,\n parity,\n valueGuard,\n outsideImage,\n fibreCover,\n valueClash,\n guardsClash,\n alternatives]), enabled or not\nchecker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; valueClash, guardsClash and alternatives where no guard is shared out between two unknowns or that search ended, step M9; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input\nread from the graph's record: the selection M170.HeldBack.tariff.pubs and the opened body M170.HeldBack.tariff.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)\nwitness: M170.HeldBack.tariff.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so M170.HeldBack.tariff.witness?_complete is not emitted\nvalue rules: valueClash reads a sum that reads exactly one of two private numbers or more (`let a := free; let b := free; atoms; R`); the body of `M170.HeldBack.tariff` has another shape, so it certifies no value here\nclaims: M170.HeldBack.tariff.negSound (negSound), M170.HeldBack.tariff.negCoversRules (coversRules), registered against M170.HeldBack.tariff.negSpec, about the run M170.HeldBack.tariff.negRun; refComplete is not registered (not proved for this table)\nadded: [M170.HeldBack.tariff.negChecker,\n M170.HeldBack.tariff.negQuery,\n M170.HeldBack.tariff.negTable,\n M170.HeldBack.tariff.negSpec,\n M170.HeldBack.tariff.negRules,\n M170.HeldBack.tariff.negRun,\n M170.HeldBack.tariff.negSound,\n M170.HeldBack.tariff.negCoversRules,\n M170.HeldBack.tariff.reply,\n M170.HeldBack.tariff.replyAny,\n M170.HeldBack.tariff.witness?,\n M170.HeldBack.tariff.input,\n M170.HeldBack.tariff.input_env]",
+   "level": "info"}],
+ "inputs":
+ [["deps",
+   [["M202/HeldBack:extraDep", [["@M202:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["Cleap.Bridge.AddRefRec transitive imports (legacy)",
+       "985d18b1ba1549b6"],
+      ["Cleap.Bridge.AddRefRec:importAllArts", "82083b2e86e3268c"],
+      ["Cleap.Bridge.M170Value transitive imports (legacy)",
+       "8795f7cdcdfe84bf"],
+      ["Cleap.Bridge.M170Value:importAllArts", "7659efdce44ff1a5"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["/home/user/cleap-m185/scripts/m202/../m170/HeldBack.lean",
+   "c9cdeb22ef43571f"],
+  ["options",
+   [["-Dbackward.match.sparseCases=false", "d677d91b1fd6d2ce"],
+    ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-DautoImplicit=false", "4a85acb881fd49d0"]]],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: HeldBack", "fefe20eb99c9cfb0"],
+  ["Package.id?: (some M202)", "b426b024d8517da0"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "e58352e5b3b8a0db"}
