@@ -118,8 +118,8 @@ inductive Part where
   | rest
   deriving DecidableEq, Repr
 
-/-- **The command, with any check.** `done` is called after each part. It does nothing in the command, and the measurement reads the time in it. The rest is `M19Confirm.runConfirm`, word for word. -/
-def runWith (cmd : Name) (check : Check) (ans : Term) (w? : Option Term) (nm : Name) (done : Part → BaseIO Unit := fun _ => pure ()) : TermElabM Report := do
+/-- **The command, with any check and any way to elaborate the evidence**, which is Lean's by default, as in the command until step M176A. `done` is called after each part. It does nothing in the command, and the measurement reads the time in it. The rest is `M19Confirm.runConfirm`, word for word. -/
+def runWith (cmd : Name) (check : Check) (ans : Term) (w? : Option Term) (nm : Name) (done : Part → BaseIO Unit := fun _ => pure ()) (elabw : Term → TermElabM Expr := M176Written.elabByLean) : TermElabM Report := do
   let refuse {α : Type} (msg : MessageData) : MetaM α := refuseG cmd msg
   let r ← readAsked ans
   let name := r.query ++ nm
@@ -132,10 +132,7 @@ def runWith (cmd : Name) (check : Check) (ans : Term) (w? : Option Term) (nm : N
       | (some w, _) => pure w
       | (none, said) => refuse m!"no evidence found, and none was supplied:\n{"\n".intercalate (said.map ("  " ++ ·))}\n\
           This says nothing about the request, nor about the table's other rules"
-  let w ← Term.withoutErrToSorry do
-    let w ← Term.elabTermEnsuringType w (mkConst ``M19Cert.Evidence)
-    Term.synthesizeSyntheticMVarsNoPostponing
-    instantiateMVars w
+  let w ← elabw w
   if w.hasMVar || w.hasFVar then refuse m!"the evidence isn't fully determined: {w}"
   done .evidence
   let refused {α : Type} (why : M19Cert.Refusal) : MetaM α := refuse m!"this evidence is refused: {why.text}\nOther evidence may exist"
@@ -190,5 +187,14 @@ syntax (name := m159Before) "#m159_before " term:max (&" by " term:max)? " as " 
 @[command_elab m159Before]
 def elabM159Before : Command.CommandElab := fun stx =>
   atomically (runWith beforeCmd plainCheck ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId)
+
+def beforeReadCmd : Name := .mkSimple "#m176_before"
+
+/-- `#m176_before ans [by w] as name`: `#logic_neg_confirm` as it was until step M176A, which elaborates all evidence by Lean, for comparison. The check is the command's own. -/
+syntax (name := m176Before) "#m176_before " term:max (&" by " term:max)? " as " ident : command
+
+@[command_elab m176Before]
+def elabM176Before : Command.CommandElab := fun stx =>
+  atomically (runWith beforeReadCmd M19Confirm.checked ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId)
 
 end Cleap.Bridge.M159Confirm

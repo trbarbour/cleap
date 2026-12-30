@@ -69,7 +69,7 @@ def replyText (a : Asked) (name : String) (i : Nat) (r : NegFind.Reply) (lim : M
       | some (c, _) => c.text name
       | none => s!"{name}: how it has to change isn't read for this query"
     | .direct (.yes ..) => return s!"{name}: no change is needed"
-    | .direct (.no _ _ (some _) _) => return s!"{name}: how it has to change is only said for a request for any result (`Request.any`)"
+    | .direct (.no _ _ (some _) _) | .choice (.excluded ..) => return s!"{name}: how it has to change is only said for a request for any result (`Request.any`)"
     | .choice (.yes ..) => return s!"{name}: no change is needed"
     | .choice (.no _) => return s!"{name}: how it has to change isn't read for a query with a choice"
     | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"

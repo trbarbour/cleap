@@ -1,0 +1,128 @@
+compared: 7016 families of blocks with up to 4 terms: the chosen forests, each of the greatest weight, the limits of all ways along them, and the mass of the union
+  two terms or more: 4977
+    a tuple of the union has weight in two terms: 4078
+    a term that is 0 on every block beside one that isn't: 705
+  the shared limits aren't equal: 188
+    a term's own forest is heavier for it than the shared one, so the upper limit is lower: 84
+    the lower limit is higher by the separate forests: 46
+    the lower limit is lower by the separate forests: 13
+    the better one in each term is higher than both: 3
+    either limit is better: 92
+    the separate forests close the interval: 28
+refused: 4 malformed requests
+what one request enters: blocks and joint blocks solved (CA34G.Forests.masses), conditions told to the store (CA13H.Store.tell), readings of the table for two and for three members with their steps (pair-at, triple-at),
+steps along the numbers of the terms (first, rest), steps to put an edge in its place (CA30E.Grow.insert), and steps along lists of tuples (CA18H.Lists.total)
+Ways: u only the upper limit of the shared forest; v only the upper one of the separate forests; s both limits of the shared one; c the lower one of the shared, the upper one of the separate forests; o both limits of the separate ones; b the better one in each term; e the mass of the listed union. `In different terms`: four terms, each block in two of them
+family; way | answer | masses | tell | pair-at | triple-at | first | rest | insert | total
+10 blocks with the same 256 tuples, 1 terms; u | 7200 | 55 | 1160 | 183 | 0 | 19 | 0 | 54 | 0
+10 blocks with the same 256 tuples, 1 terms; v | 7200 | 55 | 1160 | 183 | 0 | 73 | 0 | 54 | 0
+10 blocks with the same 256 tuples, 1 terms; s | 7200 7200 | 91 | 2600 | 468 | 36 | 110 | 0 | 54 | 0
+10 blocks with the same 256 tuples, 1 terms; c | 7200 7200 | 91 | 2600 | 642 | 36 | 164 | 0 | 108 | 0
+10 blocks with the same 256 tuples, 1 terms; o | 7200 7200 | 91 | 2600 | 468 | 36 | 164 | 0 | 54 | 0
+10 blocks with the same 256 tuples, 1 terms; b | 7200 7200 | 91 | 2600 | 936 | 72 | 274 | 0 | 108 | 0
+10 blocks with the same 256 tuples, 1 terms; e | 7200 | 0 | 153480 | 0 | 0 | 0 | 0 | 0 | 257
+10 blocks with the same 256 tuples, 4 terms; u | 20472 | 55 | 1160 | 210 | 0 | 76 | 114 | 54 | 0
+10 blocks with the same 256 tuples, 4 terms; v | 20472 | 55 | 1160 | 732 | 0 | 292 | 438 | 216 | 0
+10 blocks with the same 256 tuples, 4 terms; s | 20472 20472 | 91 | 2600 | 1350 | 144 | 440 | 660 | 54 | 0
+10 blocks with the same 256 tuples, 4 terms; c | 20472 20472 | 91 | 2600 | 2046 | 144 | 656 | 984 | 270 | 0
+10 blocks with the same 256 tuples, 4 terms; o | 20472 20472 | 91 | 2600 | 1872 | 144 | 656 | 984 | 216 | 0
+10 blocks with the same 256 tuples, 4 terms; b | 20472 20472 | 91 | 2600 | 3222 | 288 | 1096 | 1644 | 270 | 0
+10 blocks with the same 256 tuples, 4 terms; e | 20472 | 0 | 153480 | 0 | 0 | 0 | 0 | 0 | 257
+10 blocks with the same 256 tuples, 16 terms; u | 98004 | 55 | 1160 | 318 | 0 | 304 | 2280 | 54 | 0
+10 blocks with the same 256 tuples, 16 terms; v | 98004 | 55 | 1160 | 2928 | 0 | 1168 | 8760 | 864 | 0
+10 blocks with the same 256 tuples, 16 terms; s | 98004 98004 | 91 | 2600 | 4878 | 576 | 1760 | 13200 | 54 | 0
+10 blocks with the same 256 tuples, 16 terms; c | 98004 98004 | 91 | 2600 | 7662 | 576 | 2624 | 19680 | 918 | 0
+10 blocks with the same 256 tuples, 16 terms; o | 98004 98004 | 91 | 2600 | 7488 | 576 | 2624 | 19680 | 864 | 0
+10 blocks with the same 256 tuples, 16 terms; b | 98004 98004 | 91 | 2600 | 12366 | 1152 | 4384 | 32880 | 918 | 0
+10 blocks with the same 256 tuples, 16 terms; e | 98004 | 0 | 153480 | 0 | 0 | 0 | 0 | 0 | 257
+10 blocks in different terms, 4 positions; u | 28 | 55 | 280 | 245 | 0 | 76 | 114 | 261 | 0
+10 blocks in different terms, 4 positions; v | 16 | 55 | 280 | 716 | 0 | 252 | 376 | 870 | 0
+10 blocks in different terms, 4 positions; s | 8 28 | 91 | 670 | 1325 | 204 | 440 | 660 | 261 | 0
+10 blocks in different terms, 4 positions; c | 8 16 | 91 | 670 | 1977 | 204 | 616 | 922 | 1131 | 0
+10 blocks in different terms, 4 positions; o | 16 16 | 130 | 1090 | 1666 | 149 | 563 | 851 | 870 | 0
+10 blocks in different terms, 4 positions; b | 16 16 | 130 | 1090 | 2991 | 353 | 1003 | 1511 | 1131 | 0
+10 blocks in different terms, 4 positions; e | 16 | 0 | 2340 | 0 | 0 | 0 | 0 | 0 | 17
+10 blocks in different terms, 6 positions; u | 112 | 55 | 370 | 245 | 0 | 76 | 114 | 261 | 0
+10 blocks in different terms, 6 positions; v | 64 | 55 | 370 | 716 | 0 | 252 | 376 | 870 | 0
+10 blocks in different terms, 6 positions; s | 32 112 | 91 | 904 | 1325 | 204 | 440 | 660 | 261 | 0
+10 blocks in different terms, 6 positions; c | 32 64 | 91 | 904 | 1977 | 204 | 616 | 922 | 1131 | 0
+10 blocks in different terms, 6 positions; o | 64 64 | 130 | 1480 | 1666 | 149 | 563 | 851 | 870 | 0
+10 blocks in different terms, 6 positions; b | 64 64 | 130 | 1480 | 2991 | 353 | 1003 | 1511 | 1131 | 0
+10 blocks in different terms, 6 positions; e | 64 | 0 | 14036 | 0 | 0 | 0 | 0 | 0 | 65
+10 blocks in different terms, 8 positions; u | 448 | 55 | 460 | 245 | 0 | 76 | 114 | 261 | 0
+10 blocks in different terms, 8 positions; v | 256 | 55 | 460 | 716 | 0 | 252 | 376 | 870 | 0
+10 blocks in different terms, 8 positions; s | 128 448 | 91 | 1138 | 1325 | 204 | 440 | 660 | 261 | 0
+10 blocks in different terms, 8 positions; c | 128 256 | 91 | 1138 | 1977 | 204 | 616 | 922 | 1131 | 0
+10 blocks in different terms, 8 positions; o | 256 256 | 130 | 1870 | 1666 | 149 | 563 | 851 | 870 | 0
+10 blocks in different terms, 8 positions; b | 256 256 | 130 | 1870 | 2991 | 353 | 1003 | 1511 | 1131 | 0
+10 blocks in different terms, 8 positions; e | 256 | 0 | 75028 | 0 | 0 | 0 | 0 | 0 | 257
+10 blocks in different terms, 10 positions; u | 1792 | 55 | 550 | 245 | 0 | 76 | 114 | 261 | 0
+10 blocks in different terms, 10 positions; v | 1024 | 55 | 550 | 716 | 0 | 252 | 376 | 870 | 0
+10 blocks in different terms, 10 positions; s | 512 1792 | 91 | 1372 | 1325 | 204 | 440 | 660 | 261 | 0
+10 blocks in different terms, 10 positions; c | 512 1024 | 91 | 1372 | 1977 | 204 | 616 | 922 | 1131 | 0
+10 blocks in different terms, 10 positions; o | 1024 1024 | 130 | 2260 | 1666 | 149 | 563 | 851 | 870 | 0
+10 blocks in different terms, 10 positions; b | 1024 1024 | 130 | 2260 | 2991 | 353 | 1003 | 1511 | 1131 | 0
+10 blocks in different terms, 10 positions; e | 1024 | 0 | 375828 | 0 | 0 | 0 | 0 | 0 | 1025
+10 blocks in different terms, 12 positions; u | 7168 | 55 | 640 | 245 | 0 | 76 | 114 | 261 | 0
+10 blocks in different terms, 12 positions; v | 4096 | 55 | 640 | 716 | 0 | 252 | 376 | 870 | 0
+10 blocks in different terms, 12 positions; s | 2048 7168 | 91 | 1606 | 1325 | 204 | 440 | 660 | 261 | 0
+10 blocks in different terms, 12 positions; c | 2048 4096 | 91 | 1606 | 1977 | 204 | 616 | 922 | 1131 | 0
+10 blocks in different terms, 12 positions; o | 4096 4096 | 130 | 2650 | 1666 | 149 | 563 | 851 | 870 | 0
+10 blocks in different terms, 12 positions; b | 4096 4096 | 130 | 2650 | 2991 | 353 | 1003 | 1511 | 1131 | 0
+10 blocks in different terms, 16 positions; u | 114688 | 55 | 820 | 245 | 0 | 76 | 114 | 261 | 0
+10 blocks in different terms, 16 positions; v | 65536 | 55 | 820 | 716 | 0 | 252 | 376 | 870 | 0
+10 blocks in different terms, 16 positions; s | 32768 114688 | 91 | 2074 | 1325 | 204 | 440 | 660 | 261 | 0
+10 blocks in different terms, 16 positions; c | 32768 65536 | 91 | 2074 | 1977 | 204 | 616 | 922 | 1131 | 0
+10 blocks in different terms, 16 positions; o | 65536 65536 | 130 | 3430 | 1666 | 149 | 563 | 851 | 870 | 0
+10 blocks in different terms, 16 positions; b | 65536 65536 | 130 | 3430 | 2991 | 353 | 1003 | 1511 | 1131 | 0
+10 blocks in different terms, 32 positions; u | 7516192768 | 55 | 1540 | 245 | 0 | 76 | 114 | 261 | 0
+10 blocks in different terms, 32 positions; v | 4294967296 | 55 | 1540 | 716 | 0 | 252 | 376 | 870 | 0
+10 blocks in different terms, 32 positions; s | 2147483648 7516192768 | 91 | 3946 | 1325 | 204 | 440 | 660 | 261 | 0
+10 blocks in different terms, 32 positions; c | 2147483648 4294967296 | 91 | 3946 | 1977 | 204 | 616 | 922 | 1131 | 0
+10 blocks in different terms, 32 positions; o | 4294967296 4294967296 | 130 | 6550 | 1666 | 149 | 563 | 851 | 870 | 0
+10 blocks in different terms, 32 positions; b | 4294967296 4294967296 | 130 | 6550 | 2991 | 353 | 1003 | 1511 | 1131 | 0
+20 blocks in different terms, 4 positions; u | 28 | 210 | 1160 | 1585 | 0 | 156 | 234 | 4265 | 0
+20 blocks in different terms, 4 positions; v | 16 | 210 | 1160 | 5442 | 0 | 912 | 1362 | 13552 | 0
+20 blocks in different terms, 4 positions; s | 8 28 | 381 | 3011 | 10837 | 1336 | 1680 | 2520 | 4265 | 0
+20 blocks in different terms, 4 positions; c | 8 16 | 381 | 3011 | 16075 | 1336 | 2436 | 3648 | 17817 | 0
+20 blocks in different terms, 4 positions; o | 16 16 | 595 | 5314 | 13885 | 795 | 2230 | 3291 | 13552 | 0
+20 blocks in different terms, 4 positions; b | 16 16 | 616 | 5545 | 24722 | 2131 | 3910 | 5811 | 17817 | 0
+20 blocks in different terms, 4 positions; e | 16 | 0 | 4600 | 0 | 0 | 0 | 0 | 0 | 17
+20 blocks in different terms, 6 positions; u | 112 | 210 | 1540 | 1585 | 0 | 156 | 234 | 4265 | 0
+20 blocks in different terms, 6 positions; v | 64 | 210 | 1540 | 5442 | 0 | 912 | 1362 | 13552 | 0
+20 blocks in different terms, 6 positions; s | 32 112 | 381 | 4075 | 10837 | 1336 | 1680 | 2520 | 4265 | 0
+20 blocks in different terms, 6 positions; c | 32 64 | 381 | 4075 | 16075 | 1336 | 2436 | 3648 | 17817 | 0
+20 blocks in different terms, 6 positions; o | 64 64 | 595 | 7234 | 13885 | 795 | 2230 | 3291 | 13552 | 0
+20 blocks in different terms, 6 positions; b | 64 64 | 616 | 7549 | 24722 | 2131 | 3910 | 5811 | 17817 | 0
+20 blocks in different terms, 6 positions; e | 64 | 0 | 27624 | 0 | 0 | 0 | 0 | 0 | 65
+20 blocks in different terms, 8 positions; u | 448 | 210 | 1920 | 1585 | 0 | 156 | 234 | 4265 | 0
+20 blocks in different terms, 8 positions; v | 256 | 210 | 1920 | 5442 | 0 | 912 | 1362 | 13552 | 0
+20 blocks in different terms, 8 positions; s | 128 448 | 381 | 5139 | 10837 | 1336 | 1680 | 2520 | 4265 | 0
+20 blocks in different terms, 8 positions; c | 128 256 | 381 | 5139 | 16075 | 1336 | 2436 | 3648 | 17817 | 0
+20 blocks in different terms, 8 positions; o | 256 256 | 595 | 9154 | 13885 | 795 | 2230 | 3291 | 13552 | 0
+20 blocks in different terms, 8 positions; b | 256 256 | 616 | 9553 | 24722 | 2131 | 3910 | 5811 | 17817 | 0
+20 blocks in different terms, 8 positions; e | 256 | 0 | 147752 | 0 | 0 | 0 | 0 | 0 | 257
+20 blocks in different terms, 10 positions; u | 1792 | 210 | 2300 | 1585 | 0 | 156 | 234 | 4265 | 0
+20 blocks in different terms, 10 positions; v | 1024 | 210 | 2300 | 5442 | 0 | 912 | 1362 | 13552 | 0
+20 blocks in different terms, 10 positions; s | 512 1792 | 381 | 6203 | 10837 | 1336 | 1680 | 2520 | 4265 | 0
+20 blocks in different terms, 10 positions; c | 512 1024 | 381 | 6203 | 16075 | 1336 | 2436 | 3648 | 17817 | 0
+20 blocks in different terms, 10 positions; o | 1024 1024 | 595 | 11074 | 13885 | 795 | 2230 | 3291 | 13552 | 0
+20 blocks in different terms, 10 positions; b | 1024 1024 | 616 | 11557 | 24722 | 2131 | 3910 | 5811 | 17817 | 0
+20 blocks in different terms, 12 positions; u | 7168 | 210 | 2680 | 1585 | 0 | 156 | 234 | 4265 | 0
+20 blocks in different terms, 12 positions; v | 4096 | 210 | 2680 | 5442 | 0 | 912 | 1362 | 13552 | 0
+20 blocks in different terms, 12 positions; s | 2048 7168 | 381 | 7267 | 10837 | 1336 | 1680 | 2520 | 4265 | 0
+20 blocks in different terms, 12 positions; c | 2048 4096 | 381 | 7267 | 16075 | 1336 | 2436 | 3648 | 17817 | 0
+20 blocks in different terms, 12 positions; o | 4096 4096 | 595 | 12994 | 13885 | 795 | 2230 | 3291 | 13552 | 0
+20 blocks in different terms, 12 positions; b | 4096 4096 | 616 | 13561 | 24722 | 2131 | 3910 | 5811 | 17817 | 0
+20 blocks in different terms, 16 positions; u | 114688 | 210 | 3440 | 1585 | 0 | 156 | 234 | 4265 | 0
+20 blocks in different terms, 16 positions; v | 65536 | 210 | 3440 | 5442 | 0 | 912 | 1362 | 13552 | 0
+20 blocks in different terms, 16 positions; s | 32768 114688 | 381 | 9395 | 10837 | 1336 | 1680 | 2520 | 4265 | 0
+20 blocks in different terms, 16 positions; c | 32768 65536 | 381 | 9395 | 16075 | 1336 | 2436 | 3648 | 17817 | 0
+20 blocks in different terms, 16 positions; o | 65536 65536 | 595 | 16834 | 13885 | 795 | 2230 | 3291 | 13552 | 0
+20 blocks in different terms, 16 positions; b | 65536 65536 | 616 | 17569 | 24722 | 2131 | 3910 | 5811 | 17817 | 0
+20 blocks in different terms, 32 positions; u | 7516192768 | 210 | 6480 | 1585 | 0 | 156 | 234 | 4265 | 0
+20 blocks in different terms, 32 positions; v | 4294967296 | 210 | 6480 | 5442 | 0 | 912 | 1362 | 13552 | 0
+20 blocks in different terms, 32 positions; s | 2147483648 7516192768 | 381 | 17907 | 10837 | 1336 | 1680 | 2520 | 4265 | 0
+20 blocks in different terms, 32 positions; c | 2147483648 4294967296 | 381 | 17907 | 16075 | 1336 | 2436 | 3648 | 17817 | 0
+20 blocks in different terms, 32 positions; o | 4294967296 4294967296 | 595 | 32194 | 13885 | 795 | 2230 | 3291 | 13552 | 0
+20 blocks in different terms, 32 positions; b | 4294967296 4294967296 | 616 | 33601 | 24722 | 2131 | 3910 | 5811 | 17817 | 0

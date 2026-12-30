@@ -1,0 +1,12 @@
+ok      the triggers: what is left, and when one is reached
+ok      a run is compared with the replay of the closer size
+ok      the longest job: as it was, by the model, on like machines, with like shares
+ok      memory: the processes of one moment are added, those of two aren't
+ok      memory: a directory's largest process, also between two moments
+ok      memory: the machine counts only while a part is at work
+ok      memory: a directory of no part
+ok      memory: two parts at one moment
+ok      memory in any order: the four largest of each job
+ok      memory in any order: a job with fewer than four
+ok      new directories: none that exists, and none twice
+11 of 11 as expected

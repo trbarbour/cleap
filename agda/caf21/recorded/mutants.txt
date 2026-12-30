@@ -1,0 +1,18 @@
+Each fault was put into a disposable copy of observe.py, and `rules` ran there.
+
+a trigger is reached one file late: exit 1, 1 failed, first: the triggers: what is left, and when one is reached
+the seconds left count from the limit: exit 1, 1 failed, first: the triggers: what is left, and when one is reached
+the middle machine keeps its own speed: exit 1, 1 failed, first: the longest job: as it was, by the model, on like machines, with like shares
+like shares have the least work, not the mean: exit 1, 1 failed, first: the longest job: as it was, by the model, on like machines, with like shares
+the longest job is looked for before the machines count: exit 1, 1 failed, first: the longest job: as it was, by the model, on like machines, with like shares
+only the last process of a moment counts: exit 1, 1 failed, first: memory: the processes of one moment are added, those of two aren't
+moments are added up: exit 1, 1 failed, first: memory: the processes of one moment are added, those of two aren't
+a peak between two moments is lost: exit 1, 1 failed, first: memory: a directory's largest process, also between two moments
+the last peak wins: exit 1, 1 failed, first: memory: a directory's largest process, also between two moments
+the machine counts while nothing runs: exit 1, 2 failed, first: memory: the processes of one moment are added, those of two aren't
+a directory of no part is passed over: exit 1, rules stopped: KeyError: 'B'
+two parts at once are passed over: exit 1, 1 failed, first: memory: two parts at one moment
+the four smallest of a job: exit 1, 1 failed, first: memory in any order: the four largest of each job
+all of a job's directories at once: exit 1, 1 failed, first: memory in any order: the four largest of each job
+landed directories come again: exit 1, 1 failed, first: new directories: none that exists, and none twice
+the farther size is compared: exit 1, 1 failed, first: a run is compared with the replay of the closer size

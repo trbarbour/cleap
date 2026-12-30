@@ -1,0 +1,12 @@
+the start of a process takes 5 ms (4 to 5)
+grants | reader | pages passed | refused | rows | median ms (least to most) | allocated MB | most live MB
+20,000 of 1 | here | 20000 | 0 | 20000 | 37.2 (35.1 to 49.4) | 76.8 | 1.18
+20,000 of 1 | CA33O | 20000 | 0 | 20000 | 36.0 (34.3 to 49.6) | 72.5 | 1.18
+2,000 of 10 | here | 2000 | 0 | 20000 | 14.4 (13.5 to 18.5) | 22.7 | 0.16
+2,000 of 10 | CA33O | 2000 | 0 | 20000 | 13.9 (13.0 to 14.6) | 22.2 | 0.16
+2,000 of 1, each after 10,000 steps of the policy | here | 2000 | 0 | 2000 | 113.9 (112.9 to 147.3) | 328.0 | 0.16
+8,000, halved until pages of at most 100 pass | here | 323 | 7 | 20026 | 12.4 (11.5 to 13.5) | 18.3 | 0.10
+8,000, halved until pages of at most 100 pass | CA33O | 323 | 7 | 20026 | 12.2 (11.6 to 12.9) | 18.2 | 0.09
+2,000 of 10, all refused | here | 0 | 2000 | 0 | 18.3 (16.8 to 19.7) | 38.6 | 0.25
+2,000 of 10, all refused | CA33O | 0 | 2000 | 0 | 17.7 (16.6 to 23.1) | 38.3 | 0.30
+the same with 20 refusals | here | 0 | 20 | 0 | 4.6 (4.2 to 6.2) | 0.5 | 0.07
