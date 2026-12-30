@@ -1,0 +1,41 @@
+load,round (0 is the warm-up),ms of the process
+start and stop,0,3.75
+"never stopped, 8 pages of 10",0,177.04
+"stopped once in the middle, second part",0,184.69
+"only made again, to the end",0,213.61
+"stopped after each page, 8 requests",0,793.51
+"never stopped, 8 pages of 10",1,200.24
+"stopped once in the middle, second part",1,370.64
+"only made again, to the end",1,299.15
+"stopped after each page, 8 requests",1,823.30
+start and stop,1,4.34
+"stopped once in the middle, second part",2,202.19
+"only made again, to the end",2,183.85
+"stopped after each page, 8 requests",2,696.58
+start and stop,2,5.33
+"never stopped, 8 pages of 10",2,197.30
+"only made again, to the end",3,189.63
+"stopped after each page, 8 requests",3,782.63
+start and stop,3,5.41
+"never stopped, 8 pages of 10",3,326.13
+"stopped once in the middle, second part",3,195.49
+"stopped after each page, 8 requests",4,905.95
+start and stop,4,7.25
+"never stopped, 8 pages of 10",4,177.14
+"stopped once in the middle, second part",4,277.31
+"only made again, to the end",4,183.09
+start and stop,5,4.15
+"never stopped, 8 pages of 10",5,185.62
+"stopped once in the middle, second part",5,227.67
+"only made again, to the end",5,269.28
+"stopped after each page, 8 requests",5,623.72
+"never stopped, 8 pages of 10",6,261.21
+"stopped once in the middle, second part",6,241.83
+"only made again, to the end",6,190.38
+"stopped after each page, 8 requests",6,714.91
+start and stop,6,5.34
+"stopped once in the middle, second part",7,230.43
+"only made again, to the end",7,202.43
+"stopped after each page, 8 requests",7,778.28
+start and stop,7,5.24
+"never stopped, 8 pages of 10",7,260.23
