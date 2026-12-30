@@ -1,6 +1,6 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
--- Step CA34I, the second user of the driver: the connector problem of the guide. A run of t from
+-- Step CA34I, a user of Saved.Driver beside the coins: the connector problem of the guide. A run of t from
 -- at most b pieces of length one and c of length three, with connectors. CA31A.Stock has its
 -- generated programs. The first two parts are those of the guide's StockSaved.
 module CA34I.Connector where
@@ -12,7 +12,7 @@ open import Search.Programs using (numᴸ)
 open import CA31A.Stock using (joinedᴸ)
 open import Saved.Opening using (Queries)
 open import Saved.Print using (print-it)
-open import CA34I.Driver using (Client; pair)
+open import Saved.Driver using (Client; pair)
 
 data Fill : Set where
   fill : (t b c : Nat) → Fill

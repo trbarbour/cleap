@@ -4,13 +4,14 @@
     nix-shell agda/toolchain.nix --run 'python3 agda/ca34i/run.py check'               # parts 1 to 5
     nix-shell agda/toolchain.nix --run 'python3 agda/ca34i/run.py measure DIRECTORY'   # part 6: raw.csv and times.txt
 
-1. The bytes. The coins through CA34I.Driver beside the landed saved/Main, and the guide's own files, as step 7 prints them, beside
+1. The bytes. The coins, saved/Main, beside their program before it became a client of Saved.Driver (CA34I.Before, compiled as
+   ca34i/Main), and the guide's own files, as its step 7 printed them at the step's base (from git), beside
    the same files with their part 3 replaced by two lines for the driver. For each request, both write the same.
 2. The replies are those of a second account, written here: arithmetic for the answers, and a judge of texts.
 3. A search is stopped and goes on in other processes, on both stores, with the check divided, and with too few calls.
 4. The program is changed: an old text is refused, and taken again once the change is undone.
-5. What is compiled into each program, and how many lines the user of each writes. Then the adoption is tried on a copy.
-6. Times of the driver beside the landed program.
+5. What is compiled into each program, and how many lines the user of each writes.
+6. Times of the driver beside the programs written by hand.
 Needs `agda` of the study's pin on the PATH, and works on a copy.
 """
 import csv
@@ -28,7 +29,7 @@ from pathlib import Path
 from typing import Final, NoReturn
 
 HERE: Final = Path(__file__).resolve().parents[1]
-GUIDE: Final = HERE.parent / "doc" / "GETTING-STARTED-AGDA.md"
+GUIDE: Final = "792233c37b65f754441c27bf58c994f6867b4e09:doc/GETTING-STARTED-AGDA.md"      # with its own part 3, which a later guide may leave out
 sys.dont_write_bytecode = True
 SYMBOLS: Final = "0123456789."
 NONE: Final = "not a request\n"
@@ -49,7 +50,7 @@ def ran(program: Path, text: str) -> str:
 
 def blocks() -> dict[str, str]:
     """The guide's files for the connector problem, by name."""
-    text = GUIDE.read_text()
+    text = subprocess.run(["git", "show", GUIDE], cwd=HERE, capture_output=True, text=True, check=True).stdout
     return {name: body for name, body in re.findall(r"^cat > (\S+) <<'(?:AGDA|LIB)'\n(.*?)^(?:AGDA|LIB)\n", text, re.M | re.S)}
 
 
@@ -78,7 +79,7 @@ def shortened(saved: str) -> str:
         if f"open import {line}\n" not in head:
             fail(f"the guide has changed: no import of {line}")
         head = head.replace(f"open import {line}\n", "")
-    return head.replace("open import Stock\n", "open import Agda.Builtin.String using (String)\nopen import CA34I.Driver using (Client; pair; one-line; short-form)\nopen import Stock\n") + "-- 3. The driver\n" + USER
+    return head.replace("open import Stock\n", "open import Agda.Builtin.String using (String)\nopen import Saved.Driver using (Client; pair; one-line; short-form)\nopen import Stock\n") + "-- 3. The driver\n" + USER
 
 
 def install(root: Path, short: bool) -> None:
@@ -272,7 +273,7 @@ def compare(kind: str, old: Path, new: Path, many: bool) -> int:
         if ran(old, text) != ran(new, text):
             fail(f"{kind}: {text[:60]!r} differs")
         count["inputs of other shapes"] += 1
-    print(f"{kind}: the driver writes the same bytes as {'the landed program' if many else 'the program of the guide'}")
+    print(f"{kind}: the driver writes the same bytes as {'the program written by hand' if many else 'the program of the guide'}")
     for what, n in sorted(count.items()):
         print(f"  {what}: {n}")
     return print_
@@ -292,7 +293,7 @@ def changed(root: Path, before: dict[str, int], new: dict[str, Path]) -> None:
     change(stock, "(4 , 0) ∷ (0 , 1) ∷ []", "(4 , 0) ∷ []")
     stocks = compiled(root, "stock-saved")
     change(coin, "less (suc n) = n", "less (suc n) = suc n")
-    coins = compiled(root, "ca34i")
+    coins = compiled(root, "saved")
     for kind, program, query in (("coins", coins, [1, 4, 4, 2]), ("connector", stocks, [4, 4, 2])):
         text = ran(new[kind], begun(kind, "l", query, 0, ["p1,99"]) + "\n").splitlines()[-1]
         number = int(text.split(".")[-3])
@@ -314,7 +315,7 @@ def lines_of(text: str) -> int:
     return sum(1 for line in text.splitlines() if line.strip() and not line.strip().startswith("--"))
 
 
-PROOFS: Final = ("Saved.HeaderRight", "Saved.OpeningRight", "Saved.Controls", "CA22M.Exact", "CA22B.Right", "CA34I.Right", "CA34I.Same", "CA34I.Controls")
+PROOFS: Final = ("Saved.HeaderRight", "Saved.OpeningRight", "Saved.Controls", "CA22M.Exact", "CA22B.Right", "Saved.RepliesRight", "CA34I.Same", "CA34I.Controls")
 OWN: Final = ("Kics", "Search", "Link", "Meaning", "Agda")
 
 
@@ -324,49 +325,6 @@ def closure(what: str, program: Path) -> None:
         fail(f"proofs are compiled into {what}: {proofs}")
     rest = sorted(m for m in found if not m.startswith(OWN))
     print(f"{what}: {len(found)} modules, of them {len(rest)} outside {', '.join(OWN)}: {' '.join(rest)}")
-
-
-# What Saved.Program has for all queries, by the names that begin its paragraphs
-GENERAL: Final = ("letter", "symbol-of", "letters", "symbols", "reason", "verdict", "wanted", "none")
-# And what later studies import of the coins' half
-KEPT: Final = ("values", "query-of")
-
-
-def adopted(root: Path) -> None:
-    """The proposal, on a copy: Saved.Driver is CA34I.Driver with the general half of Saved.Program, and Saved.Program is the coins' client."""
-    saved = root / "clients" / "Saved"
-    paragraphs = (saved / "Program.agda").read_text().split("module Saved.Program where")[1].split("\n\n")
-    general = [p.strip("\n") for p in paragraphs if p.strip("\n").split(" ")[0] in GENERAL]
-    kept = "\n\n".join(p.strip("\n") for p in paragraphs if p.strip("\n").split(" ")[0] in KEPT)
-    if len(general) != len(GENERAL):
-        fail("Saved.Program has changed, so this trial has to change too")
-    driver = (root / "clients" / "CA34I" / "Driver.agda").read_text().replace("CA34I.Driver", "Saved.Driver").replace("open import CA34I.Replies\n", "open import Saved.Replies\n")
-    (saved / "Replies.agda").write_text((root / "clients" / "CA34I" / "Replies.agda").read_text().replace("CA34I.Replies", "Saved.Replies"))
-    driver = driver.replace("open import Saved.Program using (letters; symbols; reason; verdict; wanted; none)\n", "").replace("CA22B.Text using (Symbol)", "CA22B.Text using (Symbol; end)")
-    driver = driver.replace("Saved.Header using (First; as-stored)", "Saved.Header using (First; as-stored; exactly; Refusal; Admitted; refused; admitted)")
-    driver = driver.replace("primShowNat)\n", "primShowNat)\nopen Symbol\nopen Refusal\n\n" + "\n\n".join(general) + "\n", 1)
-    (saved / "Driver.agda").write_text(driver)
-    (saved / "Program.agda").write_text("""{-# OPTIONS --safe --cubical-compatible #-}
-module Saved.Program where
-
-open import Kics.Base
-open import Asking using (number; _&_)
-open import CA22M.Program using (only)
-open import Agda.Builtin.Char using (Char)
-open import Agda.Builtin.String using (String; primShowNat)
-open import Saved.Coins
-open import Saved.Driver public hiding (values)
-
-coin-client : Client
-coin-client = record { queries = coins ; width = 4 ; fits = λ { (payment _ _ _) → refl ; (redrawn _ _ _) → refl } ; parts = pair }
-
-program : String → String
-program = every-line whole-form coin-client
-
-""" + kept + "\n")
-    stock = root / "clients" / "StockSaved.agda"
-    stock.write_text(stock.read_text().replace("CA34I.Driver", "Saved.Driver"))
-    print(f"adopted: Saved.Driver has {lines_of(driver)} lines, and Saved.Program {lines_of((saved / 'Program.agda').read_text())}, before {lines_of((HERE / 'clients' / 'Saved' / 'Program.agda').read_text())}")
 
 
 # 6 ------------------------------------------------------------------------------------------------------------------------------
@@ -421,7 +379,7 @@ def main() -> None:
     if sys.argv[1:] != ["check"] and not (len(sys.argv) == 3 and sys.argv[1] == "measure"):
         sys.exit(__doc__)
     with tempfile.TemporaryDirectory() as name:
-        one, two, three, four = (Path(name) / k for k in "1234")
+        one, two, three = (Path(name) / k for k in "123")
         for root, short in ((one, False), (two, True)):
             fresh(root)
             install(root, short)
@@ -429,8 +387,8 @@ def main() -> None:
         if (HERE / "clients" / "CA34I" / "Guide.agda").read_text().split("-- 3. Requests")[1] != part.split("-- 3. Requests")[1]:
             fail("CA34I.Guide isn't part 3 of the guide")
         with ThreadPoolExecutor(2) as pool:                       # one at a time in each copy
-            olds = pool.submit(lambda: (compiled(one, "saved"), compiled(one, "stock-saved")))
-            news = pool.submit(lambda: (compiled(two, "ca34i"), compiled(two, "stock-saved"), compiled(two, "ca34i", "Connector")))
+            olds = pool.submit(lambda: (compiled(one, "ca34i"), compiled(one, "stock-saved")))
+            news = pool.submit(lambda: (compiled(two, "saved"), compiled(two, "stock-saved"), compiled(two, "ca34i", "Connector")))
         coins_old, guide_old = olds.result()
         coins_new, guide_new, connector = news.result()
         if sys.argv[1] == "measure":
@@ -442,26 +400,10 @@ def main() -> None:
         files = blocks()
         guide, short_ = files["clients/StockSaved.agda"], shortened(files["clients/StockSaved.agda"])
         print(f"the user's lines beside Stock.agda and Main.agda: {lines_of(guide)} in the guide, {lines_of(short_)} with the driver; part 3 alone: {lines_of(part)} and {lines_of(USER)}")
-        for what, program in (("coins, landed", coins_old), ("coins, driver", coins_new), ("connector, guide", guide_old), ("connector, driver", guide_new)):
+        for what, program in (("coins, by hand", coins_old), ("coins, driver", coins_new), ("connector, guide", guide_old), ("connector, driver", guide_new)):
             closure(what, program)
         shutil.copytree(two, three, ignore=shutil.ignore_patterns("out-*"))
-        shutil.copytree(two, four, ignore=shutil.ignore_patterns("out-*"))
-        adopted(four)
-        with ThreadPoolExecutor(2) as pool:
-            again = pool.submit(lambda: (compiled(four, "saved"), compiled(four, "stock-saved")))
-            pool.submit(changed, three, prints, {"coins": coins_new, "connector": guide_new}).result()
-            coins_then, guide_then = again.result()
-        for what, program in (("coins, adopted", coins_then), ("connector, adopted", guide_then)):
-            closure(what, program)
-        requests = "n l 1 4 4 2 0 p1,99\no l 90 - 1 4 4 2 1.1.1. p1,9\na 90 - 1 4 4 2 1.\nx\n"
-        if ran(coins_then, requests) != ran(coins_old, requests) or ran(guide_then, "n 4 4 2 p1,99\n") != ran(guide_old, "n 4 4 2 p1,99\n"):
-            fail("the adopted programs write something else")
-        print("adopted: the same bytes for five requests")
-        users = sorted(str(p.relative_to(four)) for p in (four / "clients").rglob("*.agda") if "open import Saved.Program " in p.read_text() and "CA34I" not in p.parts)
-        for user in users:
-            if subprocess.run(["agda", user], cwd=four, capture_output=True).returncode != 0:
-                fail(f"after the adoption {user} is refused")
-        print(f"adopted: {len(users)} modules of earlier studies import Saved.Program, and all are accepted: {' '.join(users)}")
+        changed(three, prints, {"coins": coins_new, "connector": guide_new})
 
 
 if __name__ == "__main__":

@@ -83,8 +83,9 @@ jobs:
     # 30 cut such runs off. 90 since I6 (doc/TASK-I6.md C1): the Lake store starts cold, and a cold
     # build of the whole tree was near 60 minutes on two cores (the private repository's runners; 4 vCPU since it
     # went public). 150 since I45 (doc/trace/I45.md): on four cores a cold build took 59 minutes on 29 December, before
-    # a round with large certificates. It is still there to stop a build that hangs.
-    timeout-minutes: 150
+    # a round with large certificates. 240 since the trial of that night: 143 minutes with the round's certificates, on
+    # the swap space. It is still there to stop a build that hangs.
+    timeout-minutes: 240
     env:
       # CB4: the one switch of this workflow, with the input's default above. Every run but a manual one takes it.
       LIVE_SET: ${{ inputs.live-set || 'traces' }}
@@ -113,7 +114,7 @@ jobs:
       #        1. CB2 (I7.3, K5-K7), a PR's run only: the store published for its base's tree, or, when the last landings
       #           built no Lean, for the tree of the last one that did, as an artifact of the run that built it. Restored only from a green run of this repository, on a head of this
       #           repository, that has landed (scripts/store-artifact.py).
-      #        2. The PR's own newest store (GitHub cache).
+      #        2. The PR's own newest store (GitHub cache): only what its runs added to their base's store (step I46).
       #        3. Only when 1 found nothing: main's store for this exact base, else main's newest (cache).
       #      main's run takes 3 alone. So it compiles again, itself, each module that a landing changed, and no
       #      store of a pull request or an early build ever enters main's caches: what a landing took on the word
@@ -206,7 +207,7 @@ jobs:
         if: steps.keys.outputs.ispr == 'true' && inputs.cold != true
         uses: actions/cache/restore@v5
         with:
-          path: ~/lake-store
+          path: ~/lake-own
           key: ${{ steps.keys.outputs.save }}
           restore-keys: ${{ steps.keys.outputs.own }}
 
@@ -218,6 +219,11 @@ jobs:
           path: ~/lake-store
           key: ${{ steps.keys.outputs.mainbase }}
           restore-keys: ${{ steps.keys.outputs.main }}
+
+      # I46: the list of the base's files says, after the build, which ones are the PR's own.
+      - name: Add the PR's own store to its base's
+        if: steps.keys.outputs.ispr == 'true'
+        run: python3 scripts/own_store.py lay ~/lake-own ~/lake-store "$RUNNER_TEMP/base-files"
 
       - name: Mark the restored store
         run: mkdir -p ~/lake-store && touch ~/lake-restored-marker
@@ -270,6 +276,8 @@ jobs:
       #      can't change what is stored. The store is first pruned to this build's live set, so it stays about
       #      one tree's size. A PR run that added no artifact saves no cache entry; main always saves, so the
       #      next PR finds main's store for its exact base when no published store is found.
+      # I46: a PR saves only the files that its base's store lacks. The whole store is near 1 GB and GitHub keeps 10 GB
+      #      for the repository: whole stores of PRs pushed main's out, and main then built everything again.
       - name: Prune the Lake store to this build's live set
         id: prune
         run: |
@@ -280,6 +288,9 @@ jobs:
           if [ "${{ steps.keys.outputs.ispr }}" = "false" ] || \
              [ -n "$(find "$HOME/lake-store" -type f -newer "$HOME/lake-restored-marker" -print -quit)" ]; then
             echo "save=true" >> "$GITHUB_OUTPUT"
+            if [ "${{ steps.keys.outputs.ispr }}" = "true" ]; then
+              python3 scripts/own_store.py take "$HOME/lake-store" "$RUNNER_TEMP/base-files" "$HOME/lake-own" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
           else
             echo "save=false" >> "$GITHUB_OUTPUT"
             echo "CB1: no new artifact; the restored stores already hold this build"
@@ -314,7 +325,7 @@ jobs:
         if: steps.prune.outputs.save == 'true'
         uses: actions/cache/save@v5
         with:
-          path: ~/lake-store
+          path: ${{ steps.keys.outputs.ispr == 'true' && '~/lake-own' || '~/lake-store' }}
           key: ${{ steps.keys.outputs.save }}
 
       # CB4, a manual run with `recording` only: would the trace files that Lake wrote have given the same live set as
@@ -410,7 +421,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [modules, studies1, studies2, studies3, studies4, studies5, studies6, studies7, studies8, studies9, clients, generator, collision, routes]
+        part: [modules, studies1, studies2, studies3, studies4, studies5, studies6, studies7, studies8, studies9, studies10, studies11, clients, generator, collision, routes]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -515,6 +526,7 @@ jobs:
           python3 scripts/change_routes.py --self-test
           python3 scripts/store-artifact.py --self-test
           python3 scripts/early_docs.py --self-test
+          python3 scripts/own_store.py --self-test
           python3 scripts/early_build.py --self-test
           python3 scripts/test_lake_live.py
           python3 scripts/build_work.py --self-test
@@ -529,7 +541,7 @@ jobs:
       - name: Type-check the integration scripts
         run: |
           python3 -m pip install --quiet mypy
-          python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_docs.py scripts/early_build.py scripts/lake_live.py scripts/test_lake_live.py scripts/build_work.py scripts/main_checks.py scripts/integration_record.py \
+          python3 -m mypy --strict scripts/change_routes.py scripts/store-artifact.py scripts/early_docs.py scripts/own_store.py scripts/early_build.py scripts/lake_live.py scripts/test_lake_live.py scripts/build_work.py scripts/main_checks.py scripts/integration_record.py \
             scripts/integrate.py scripts/merge-log.py scripts/lean_header.py scripts/module_experiment.py scripts/module_files.py scripts/module_chain.py \
             scripts/value_readers.py scripts/second-kernel/second_kernel.py
           MYPYPATH=scripts/i35:scripts/i27:scripts python3 -m mypy --strict scripts/batch_pilot.py scripts/test_batch_pilot.py
