@@ -690,7 +690,7 @@ theorem bound_walk (j : Nat) : ∀ (fuel : Nat) {t : Tab} {b : Best} {left : Nat
         have := ih (h.fine f) e
         revert this
         cases b with
-        | bounded u r | unbounded u => exact fun ⟨len, e, w⟩ => ⟨len + 1, by omega, .cons h w⟩
+        | bounded u r | unbounded u => exact fun ⟨len, e, w⟩ => ⟨len + 1, congrArg (· + 1) e, .cons h w⟩
         | spent => exact fun ⟨u, w⟩ => ⟨u, .cons h w⟩
 
 /-! ## Names that may come twice -/
@@ -749,9 +749,11 @@ theorem bound_ends {j : Nat} (f : Fine names t) (l : LowBut (.unknown j) t) {fue
 theorem bound_uses {j : Nat} (f : Fine names t) (l : LowBut (.unknown j) t) (fuel : Nat) : fuel - (t.bound j fuel).2 < choose names.length t.columns.length := by
   have w := bound_walk j fuel f (Prod.eta (t.bound j fuel)).symm
   revert w
-  cases (t.bound j fuel).1 with
-  | bounded u r | unbounded u => exact fun ⟨len, e, w⟩ => by have := w.within f l; omega
-  | spent => exact fun ⟨u, w⟩ => by have := w.within f l; omega
+  generalize t.bound j fuel = r
+  obtain ⟨b, left⟩ := r
+  cases b with
+  | bounded u r | unbounded u => exact fun ⟨len, e, w⟩ => by rw [e, Nat.add_sub_cancel_left]; exact w.within f l
+  | spent => exact fun ⟨u, w⟩ => Nat.lt_of_le_of_lt (Nat.sub_le _ _) (Nat.lt_of_succ_lt (w.within f l))
 
 /-- **The same with a limit on the size of numbers**, as the command has it: such a search says "limit of steps" only where `Tab.bound` does. -/
 theorem gauge_ends {σ : Type} {g : M57Bits.Gauge σ} {j : Nat} (f : Fine names t) (l : LowBut (.unknown j) t) {fuel : Nat} (h : choose names.length t.columns.length ≤ fuel + 1) (left : Nat) (a a' : σ) :

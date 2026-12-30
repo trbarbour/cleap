@@ -170,13 +170,13 @@ example : reply (tied.bound 0 34) = (some (0, 4), 33) ∧ reply (tied'.bound 0 3
 
 /-- info: 'Cleap.Bridge.M204Bound.Walk.new' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Walk.new
-/-- info: 'Cleap.Bridge.M204Bound.bound_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M204Bound.bound_ends' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms bound_ends
-/-- info: 'Cleap.Bridge.M204Bound.Stand.bound_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M204Bound.Stand.bound_ends' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Stand.bound_ends
-/-- info: 'Cleap.Bridge.M204Bound.Stand.sum_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M204Bound.Stand.sum_ends' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Stand.sum_ends
-/-- info: 'Cleap.Bridge.M204Bound.gauge_ends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M204Bound.gauge_ends' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms gauge_ends
 /-- info: 'Cleap.Tests.M204Tests.broken_never' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms broken_never
