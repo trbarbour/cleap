@@ -15,7 +15,7 @@ open Lean Meta
 open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegFind (Why Choice Lacking withShare Task problem commandLimits)
 open Cleap.Bridge.M144Stops (First Watch within over after)
-open Cleap.Bridge.M182Retry (look)
+open Cleap.Bridge.M194Stops (look)
 open Cleap.Bridge.M178Find (Way Part Question withPart)
 open Cleap.Bridge.M186Policy (Policy)
 
@@ -77,15 +77,15 @@ def noted {α : Type} (note : Note) (piece : Piece) (ended : α → String) (x :
 
 /-- `M178Find.one`. -/
 def one (kernel : IO.Ref Nat) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
-  let ((found, barriers), spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
+  let (found, spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
     watch .search
     let r := look w.names.length w.rows lim ()
     return (r, ← over)
   let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
   match found with
-  | .stopped why => throwThe First ⟨.stopped why, .search, barriers⟩
-  | .no D => return .inl ⟨w.names, w.rows, D⟩
-  | .yes y =>
+  | .error s => throwThe First ⟨.searches s, .search, []⟩
+  | .ok (.no D) => return .inl ⟨w.names, w.rows, D⟩
+  | .ok (.yes y) =>
     let us := y.reverse
     let some r ← check do watch .check; q.result us i
       | throwThe First ⟨.unread "result", .check, []⟩

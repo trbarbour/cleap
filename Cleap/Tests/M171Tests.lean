@@ -55,7 +55,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := extra) odd.replyAny (Request.any (odd.input 8)) run
 
-/-! Where nothing is said about a change: there is a result; a requested value, which is step M170's question; and a query that isn't read. `lo ≤ x` and `x ≤ 3` fail at 5, but **no number is offered from them alone**. -/
+/-! Where nothing is said about a change: there is a result, and a query that isn't read. A requested value is kept, and has a line of its own (step M188A). `lo ≤ x` and `x ≤ 3` fail at 5, but **no number is offered from them alone**. -/
 /--
 info: has a result: 36, with x = 3
 size: no change is needed
@@ -68,7 +68,7 @@ info: this value is excluded, since these can't hold together:
   guard 5: 8 ≤ aMon + bMon
   guard 6: 4 ≤ aTue + bTue
   the requested value: aMon + aTue + bMon + bTue ≤ 11
-needMon: how it has to change is only said for a request for any result (`Request.any`)
+needMon, for the result 11: exactly 1 less is enough (7)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in

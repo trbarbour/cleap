@@ -1,12 +1,12 @@
 import Names
-import Cleap.Bridge.M194Stops
+import Cleap.Bridge.NegFind
 import Cleap.Bridge.AddRefRec
 
 /-!
-# One request, with today's message and with both searches in it (step M194)
+# One request, as `#logic_neg_find` answers it (steps M194 and M194A)
 
-`trial KEY TURN HOW "SIDES" e` has the form of step M182's, so that its requests can be asked here. `trial_under LIMIT KEY TURN "SIDES" e` does so with another heartbeat limit. Each side answers on a thread of its own and prints one line of JSON:
-`today` is `#logic_neg_find`, and `both` the private copy.
+`trial KEY TURN HOW "SIDES" e` has the form of step M182's, so that its requests can be asked here. `trial_under LIMIT KEY TURN "SIDES" e` does so with another heartbeat limit. Each side answers on a thread of its own and prints one line of JSON.
+`now` is the command. Step M194's records have two sides, `today` and `both`: the command before step M194A, and the private copy that became the command.
 -/
 
 open Lean Meta Elab Command
@@ -14,7 +14,6 @@ open Lean Meta Elab Command
 namespace M194
 
 open Cleap.Bridge
-open Cleap.Bridge.M194Stops
 
 /-- `x` on a new thread, which has a count of its own. -/
 def alone {α : Type} (x : CommandElabM α) : CommandElabM α := do
@@ -23,23 +22,12 @@ def alone {α : Type} (x : CommandElabM α) : CommandElabM α := do
   | .ok a => return a
   | .error e => throwError e.toString
 
-/-- `NegFind.elabLogicNegFind` without an input to change, for the private copy. An end with both stops is an error, as in the command. -/
-def both (e : Term) : CommandElabM Unit := do
-  withScope (fun s => { s with opts := NegShow.options s.opts }) do
-    Cleap.Meta.Atomic.atomically do
-      liftTermElabM do
-        let t ← respond (← NegShow.ask e NegFind.findCmd)
-        match t.reply with
-        | .done _ => logInfo (t.text NegFind.commandLimits)
-        | .both .. => throwError "{NegFind.findCmd}: {t.text NegFind.commandLimits}"
-
 def said (side : String) (limit : Option Nat) (e : Term) : CommandElabM Json := do
   modify fun s => { s with messages := {} }
   let (t0, h0) := (← IO.monoNanosNow, ← IO.getNumHeartbeats)
   try withScope (fun s => { s with opts := (limit.map (maxHeartbeats.set s.opts)).getD s.opts }) do
     match side with
-    | "today" => elabCommand (← `(command| #logic_neg_find $e))
-    | "both" => both e
+    | "now" => elabCommand (← `(command| #logic_neg_find $e))
     | _ => throwError "no side {side}"
   catch x => logException x
   let (t1, h1) := (← IO.monoNanosNow, ← IO.getNumHeartbeats)

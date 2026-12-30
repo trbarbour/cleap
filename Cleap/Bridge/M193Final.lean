@@ -6,9 +6,9 @@ import Cleap.Bridge.M186Shares
 doc/TASK-LEAN-AFTER-1440.md M193; doc/reports/REPORT-M193.md. Where every alternative of a query has a contradiction, the kernel checks them all at once, and only then "no result" is said. This joint check starts with what the alternatives left of the fast way.
 A search can't be stopped. So one that is over its part leaves nothing, and contradictions that are there are thrown away.
 
-* `Reserve`: what the joint check may use, as a pure function. `rest` is the command's, all that is left. `part` is **the one reserve that this step tries**: all that is left, and never less than an equal part of an alternative. That is the rule of
+* `Reserve`: what the joint check may use, as a pure function. `rest` is all that is left, the command's until step M193A. `part` is **the one reserve that this step tries**, the command's since then: all that is left, and never less than an equal part of an alternative. That is the rule of
   `M186Policy.remaining`, for one more piece of work, so there is no new number.
-* `search`, `answer`, `respond`: `M186Shares`' private copies, with the reserve as a parameter. With `rest` they are meant to be the command, which the tests and the measurement compare.
+* `search`, `answer`, `respond`: `M186Shares`' private copies, with the reserve as a parameter. With `part` they are meant to be the command, and were that with `rest` before step M193A.
 * `total_within`: **the bound, with every overshoot in it**. `cut_nothing`: a reserve that is only kept back from the alternatives is gone as soon as they are over by as much.
 
 No command reads this module.
@@ -29,13 +29,13 @@ open Cleap.Bridge.M186Shares (Piece Note noted one ending confirms?)
 /-- **The heartbeats for the joint check**: of `limit` for the fast way, `used` are gone after `all` alternatives. -/
 def Reserve : Type := (limit used all : Nat) → Nat
 
-/-- What is left: the command's. -/
+/-- What is left: the command's until step M193A. -/
 def rest : Reserve := fun limit used _ => limit - used
 
 /-- **What is left, and never less than an equal part.** -/
 def part : Reserve := fun limit used all => remaining limit used all 0
 
-/-- The check never has less than in the command. -/
+/-- The check never has less than what is left. -/
 theorem rest_le_part (limit used all : Nat) : rest limit used all ≤ part limit used all := Nat.le_max_left _ _
 
 /-- **And never less than an equal part**, whatever the alternatives used. -/

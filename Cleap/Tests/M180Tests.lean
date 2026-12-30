@@ -131,7 +131,7 @@ alternative 1 of 2, since these can't hold together:
 alternative 2 of 2, since these can't hold together:
   guard 2: 10·x ≤ 12
   guard 2: 12 ≤ 10·x
-size: how it has to change is only said for a request for any result (`Request.any`)
+size, for the result 7: no number helps while the other inputs stay as they are
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in

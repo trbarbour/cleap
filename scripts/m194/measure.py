@@ -28,6 +28,7 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 LIMITS = (200_000, 50_000, 10_000)
 JOBS = int(os.environ.get("JOBS", "3"))
+SIDES = os.environ.get("SIDES", "today,both")  # Trial.lean has only `now` since step M194A
 KINDS = ("traces", "ways", "plain", "asked")
 Record = dict[str, Any]
 
@@ -84,7 +85,7 @@ def trials(out: Path, name: str, files: Iterable[tuple[str, str]]) -> list[Recor
                 sys.exit(f"{path}: {(r.stdout + r.stderr)[-3000:]}")
             done.write_text("".join(x.removeprefix("TRIAL\t") + "\n" for x in r.stdout.splitlines() if x.startswith("TRIAL\t")))
         got = [json.loads(x) for x in done.read_text().splitlines()]
-        assert len(got) == len(re.findall("^trial(?:_under)? ", file[1], re.MULTILINE)) * 2, file[0]
+        assert len(got) == len(re.findall("^trial(?:_under)? ", file[1], re.MULTILINE)) * len(SIDES.split(",")), file[0]
         return got
 
     with ThreadPoolExecutor(JOBS) as pool:
@@ -103,13 +104,13 @@ def ways(out: Path) -> None:
         by_query[r.q].append(r)
     files = []
     for i, rs in enumerate(by_query.values()):
-        asked = "".join(f'trial_under {n} "{r.key}" 0 "today,both" {M186.asked(r.q, r.need)}\n' for r in rs for n in limits(r))
+        asked = "".join(f'trial_under {n} "{r.key}" 0 "{SIDES}" {M186.asked(r.q, r.need)}\n' for r in rs for n in limits(r))
         files.append((f"w{i:03}", M186.HEAD + rs[0].declared + asked))
     M182.write(out / "ways.jsonl", trials(out, "ways", files))
 
 
 def plain(out: Path) -> None:
-    M182.write(out / "plain.jsonl", trials(out, "plain", M182.written(M182.chosen(HERE.parent / "m182" / "data"), out, "c", 'trial KEY TURN alone "today,both" TERM\n', 8)))
+    M182.write(out / "plain.jsonl", trials(out, "plain", M182.written(M182.chosen(HERE.parent / "m182" / "data"), out, "c", f'trial KEY TURN alone "{SIDES}" TERM\n', 8)))
 
 
 def asked(out: Path) -> None:
@@ -118,7 +119,7 @@ def asked(out: Path) -> None:
     files = []
     for k in range(3 * M182.JOBS):
         part = rs[k :: 3 * M182.JOBS]
-        body = "".join(r.at_place([f'trial {M182.MAKE.quoted(key)} {i} alone "today,both" {r.term}']) for i, (key, r) in enumerate(part))
+        body = "".join(r.at_place([f'trial {M182.MAKE.quoted(key)} {i} alone "{SIDES}" {r.term}']) for i, (key, r) in enumerate(part))
         files.append((f"a{k}", "import Trial\n" + "".join(f"import {x}\n" for x in sorted({"HeldAny", "HeldNames", *(r.module for _, r in part)})) + body))
     M182.write(out / "asked.jsonl", trials(out, "asked", files))
 

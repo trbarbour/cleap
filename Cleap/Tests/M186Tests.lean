@@ -49,14 +49,14 @@ def same (e : Term) : TermElabM Unit := do
   logInfo ("\n".intercalate (parts.map fun (p, s) => s!"{(repr p).pretty.replace "Cleap.Bridge.M186Shares.Piece." ""}: {s}"))
 
 /--
-info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
-way 1: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+info: way 0: the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
+way 1: the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
 way 2: yes
 -/
 #guard_msgs in
 run_elab do same (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3))
 /--
-info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+info: way 0: the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
 way 1: no
 single 1: accepted
 table: a reply
@@ -64,8 +64,8 @@ table: a reply
 #guard_msgs in
 run_elab do same (← `(stuck.replyAny (Request.any (stuck.input 6)) runT))
 /--
-info: way 0: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
-way 1: the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+info: way 0: the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
+way 1: the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
 way 2: no
 single 2: accepted
 table: a reply

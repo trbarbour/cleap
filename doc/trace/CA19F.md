@@ -100,3 +100,22 @@ Tim approved the certified client of step CA28O for an offer by name (PR 1202, C
 `Certified` is in the verified core, without builtins beyond the list. It has no definitions of its own.
 
 **A dependency to maintain.** `Certified` imports `CA27B.Chains`, `CA28O.Chains` and `CA28O.ChainsRight`. Through them it rests on CA27C. A change to one of these is a change to this offer, and must keep `CA30A.Agree`. No module of CA19F imports `Certified`, so there is no cycle.
+
+## Later: a large amount given as a number, by name (30 December)
+
+Tim chose on 30 December to offer step CA35P's way for large amounts by name, beside the installed client. It is `CA19F.GivenAmount`. `Client` stays the default, and its values don't change.
+
+| Requirement | Met by | Verified by |
+| --- | --- | --- |
+| The time doesn't grow with the amount | `ask-quick`, `ask`, which leave the amount out of the search for keys | `agda/ca35p/measured.txt` |
+| Only for a caller who says the number, with evidence | `Amount.number` | Refused `CA35P.AnotherArgument`, `CA35P.OpenAmount` |
+| Any other amount is answered as before | `Amount.computed` | `GivenAmountControls.by-client`, `CA35P.Controls.open-amount` |
+| The replies of `Client` | | `same-quick`, `same-outcome`, for every offer, amount, budget and fuel |
+| The theorems for the user | `answers-right`, `told-right`, `outcome-right` | They speak of the same ordinary search as `ClientRight`'s |
+| How it is used | `GivenAmountControls.change`, for all numbers, and `change-right` | `large`, with 10^9 due, and `small` |
+
+`GivenAmount` and `GivenAmountControls` are in the verified core, without builtins beyond the list. `GivenAmount` has no definitions of its own, so CA35P's comparison and times are those of the offer.
+
+**Not in place of `Client`.** The call has one argument more, so a user changes the call and not only the import.
+
+**A dependency to maintain.** `GivenAmount` imports `CA34P.Target`, `CA35P.Skip` and `CA35P.Right`. A change to one of these, or to a step they rest on, is a change to this offer, and must keep `same-quick` and `same-outcome`. No other module of CA19F imports `GivenAmount` but its controls, so there is no cycle.

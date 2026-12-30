@@ -162,7 +162,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #logic_neg_find stuck.replyAny (Request.any (stuck.input 4)) runT
 /--
 info: undecided by the fast search:
-alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+alternative 1 of 2 is open, since the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
 alternative 2 of 2 has no result, since these can't hold together (checked by the kernel):
   guard 1: 6 ≤ a
   guard 2: a ≤ 5
@@ -183,8 +183,8 @@ def runT3 : RunReport stuck3.ctx stuck3.L := ⟨0, Cleap.Bridge.defaultSchedule,
 
 /--
 info: undecided by the fast search:
-alternative 1 of 3 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
-alternative 2 of 3 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+alternative 1 of 3 is open, since the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
+alternative 2 of 3 is open, since the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
 alternative 3 of 3 has no result, since these can't hold together (checked by the kernel):
   guard 1: 6 ≤ a
   guard 2: a ≤ 5

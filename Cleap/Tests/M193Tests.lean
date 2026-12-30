@@ -21,7 +21,7 @@ open Cleap.Tests.M186Tests (outcomes command)
 
 /-! ## The reserve -/
 
-/-- 12,500 for the fast way, and four alternatives. While something is left, both rules give the same. After alternatives that are over, the command's has nothing, and `part` has an equal part. -/
+/-- 12,500 for the fast way, and four alternatives. While something is left, both rules give the same. After alternatives that are over, `rest`, the command's until step M193A, has nothing, and `part` has an equal part. -/
 example : rest 12500 200 4 = 12300 ∧ part 12500 200 4 = 12300 ∧ rest 12500 40000 4 = 0 ∧ part 12500 40000 4 = 3125 := by decide
 
 /-- **The bound is reached**, with an overshoot in one alternative and in the check: the first alternative uses all, the others and the check an equal part. -/
@@ -52,11 +52,11 @@ run_elab do same (← `(stuck.replyAny (Request.any (stuck.input 6)) runT))
 
 Each line has what becomes of the request with an interruption at the start of a part, with twice the whole limit used up there, and with 20,000 used up, which is less than the fast way has. At 7 the search of the second alternative is `search 1`, and the joint check is the only `check`.
 
-**A search that is over takes the reply away in the command, and not with the reserve.** Where the joint check itself uses too much, it is stopped with both. An interruption reaches the user everywhere. -/
+**A search that is over takes the reply away with `rest`, and not with the reserve, which the command has since step M193A.** Where the joint check itself uses too much, it is stopped with both. An interruption reaches the user everywhere. -/
 
 /--
-info: search 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; no result
-search 1: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; no result
+info: search 0: interrupted; no result; no result
+search 1: interrupted; no result; no result
 check 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; no result
 -/
 #guard_msgs in
