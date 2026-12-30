@@ -91,10 +91,8 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #guard_msgs (drop info) in #logic_neg_table either rules [guardAtom, letFree, alternatives]
 def runE : RunReport either.ctx either.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-has a result: 2, with a = 1 and b = 0 (checked: every guard holds there, and the result is the requested value)
-the result is alternative 1 of 2 (left)
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 2, by alternative 1 of 2, with a = 1 and b = 0
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find either.reply (Request.value either.input (.ofNat 2)) runE

@@ -25,7 +25,7 @@ open Cleap.Bridge.M173Refute (pass holdsAt holdsAt_iff seen)
 open Cleap.Bridge.M174Divide (tight sol_tight look)
 open Cleap.Bridge.M144Stops (Watch First Stage within over after)
 open Cleap.Bridge.NegFind (Direct Known Target Why Choice Lacking Problem Meaning Task read? confirms? withShare commandLimits)
-open Cleap.Bridge.M178Find (Way Part numberOf claimYes claimPart claimNo withPart)
+open Cleap.Bridge.M178Find (Way Part Question withPart)
 
 /-! ## The look -/
 
@@ -131,7 +131,7 @@ def answer (q : Quick) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : Exc
   let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
   let (p, claim) ← match ← stage .request (NegFind.problem a) with
     | .ok (.plain p claim) => pure (p, claim)
-    | .ok (.choice t k ws) => return .choice (← choose t k ws)
+    | .ok (.choice t k m ws) => return .choice (← choose (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) ws)
     | .error w => ended .request w
   let check {α : Type} (spent : Bool) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
   let confirmed (spent : Bool) (found : Direct) : ExceptT First MetaM NegFind.Reply := do
@@ -157,15 +157,13 @@ def answer (q : Quick) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : Exc
   trying (← IO.mkRef 0) (fun _ => q p.names.length p.rows) (shown false) search
 where
   /-- `M178Find.one`, with the attempt. -/
-  one (used : IO.Ref Nat) (t : Target) (k : Known) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
+  one (used : IO.Ref Nat) (asked : Question MetaM) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
     let check {α : Type} (spent : Bool) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
     let shown (spent : Bool) (y : List Nat) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
       let us := y.reverse
-      let some (some r) ← check spent do
-          watch .check
-          read? (Option Nat) (← mkAppM ``numberOf #[toExpr us, mkRawNatLit i, k.nums, t.body])
+      let some r ← check spent do watch .check; asked.result us i
         | throwThe First ⟨.unread "result", .check, []⟩
-      if let some w ← check spent do confirms? (← claimYes t k i us r) then throwThe First ⟨w, .check, []⟩
+      if let some w ← check spent do confirms? (← asked.claimYes i us r) then throwThe First ⟨w, .check, []⟩
       return .inr (us, r)
     let search : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
       let ((found, barriers), spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
@@ -178,11 +176,11 @@ where
       | .yes y => shown spent y
     trying used (fun _ => q w.names.length w.rows) (shown false) search
   /-- `M178Find.search`, word for word but for `one`, and the last checks don't pay for the attempts either. -/
-  choose (t : Target) (k : Known) (ws : List Way) : ExceptT First MetaM Choice := do
+  choose (asked : Question MetaM) (ws : List Way) : ExceptT First MetaM Choice := do
     let used ← IO.mkRef 0
     let mut parts : List Part := []
     for (w, i) in ws.zipIdx do
-      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart ws.length (one used t k i w).run
+      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart ws.length (one used asked i w).run
       match ← (liftM tried : ExceptT First MetaM _) with
       | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
       | .ok (.inl l) => parts := parts ++ [.no l]
@@ -193,11 +191,11 @@ where
       | .error f => return some f
     let nos := parts.filterMap fun | .no l => some l | .open _ => none
     if nos.length = ws.length then
-      if let some f ← checked (claimNo t k nos) then throwThe First f
-      return .no nos
+      if let some f ← checked (asked.claimNo nos) then throwThe First f
+      return asked.no nos
     let told ← parts.zipIdx.mapM fun (p, i) => do
-      let .no l := p | return p.text i ws.length
-      return ((← checked (claimPart t k i l)).elim p .open).text i ws.length
+      let .no l := p | return p.text asked i ws.length
+      return ((← checked (asked.claimPart i l)).elim p .open).text asked i ws.length
     throwThe First ⟨.alternatives told, .search, []⟩
 
 /-- `NegFind.respond`, with the attempt. -/
