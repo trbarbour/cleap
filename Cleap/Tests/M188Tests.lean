@@ -2,9 +2,9 @@ import Cleap.Bridge.M188Client
 import Cleap.Bridge.M171Client
 
 /-!
-# Cleap.Tests.M188Tests: how an input has to change so that one requested number is a result (step M188)
+# Cleap.Tests.M188Tests: how an input has to change so that one requested number is a result (steps M188 and M188A)
 
-doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md. The replies are computed again in each build. `scripts/m188` has many more, judged without Lean.
+doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md, doc/reports/REPORT-M188A.md. The replies are computed again in each build. `scripts/m188` has many more, judged without Lean.
 -/
 
 open Cleap.Source (Total Derives Val)
@@ -32,7 +32,7 @@ size, for the result 2: exactly 2 more is enough (10), by alternative 2 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 size, boxes.reply (.value (boxes.input 8) (.ofNat 2)) run
+#logic_neg_find (changing := size) boxes.reply (.value (boxes.input 8) (.ofNat 2)) run
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -45,7 +45,7 @@ size, for the result 3: exactly 10 more is enough (18), by alternative 1 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 size, boxes.reply (.value (boxes.input 8) (.ofNat 3)) run
+#logic_neg_find (changing := size) boxes.reply (.value (boxes.input 8) (.ofNat 3)) run
 /--
 info: no result at this input, since no alternative has one:
 alternative 1 of 2, since these can't hold together:
@@ -73,7 +73,7 @@ size, for the result 2: exactly 2 more is enough (10), by alternative 1 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 size, turned.reply (.value (turned.input 8) (.ofNat 2)) run
+#logic_neg_find (changing := size) turned.reply (.value (turned.input 8) (.ofNat 2)) run
 
 /-! **An impossible target**, though other numbers are results at other sizes. -/
 /--
@@ -88,7 +88,7 @@ size, for the result 5: no number helps while the other inputs stay as they are
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 size, boxes.reply (.value (boxes.input 8) (.ofNat 5)) run
+#logic_neg_find (changing := size) boxes.reply (.value (boxes.input 8) (.ofNat 5)) run
 
 /-! **Zero**, as the requested number and as the new number of the input. From 4 the distance is 1 both ways, by two alternatives. -/
 /--
@@ -104,7 +104,7 @@ stock, for the result 0: exactly 1 more is enough (5), by alternative 2 of 3; ex
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 stock, rest.reply (.value (rest.input 4) (.ofNat 0)) run
+#logic_neg_find (changing := stock) rest.reply (.value (rest.input 4) (.ofNat 0)) run
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 3, since these can't hold together:
@@ -117,7 +117,7 @@ stock, for the result 0: exactly 2 more is enough (3), by alternative 1 of 3; ex
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 stock, rest.reply (.value (rest.input 1) (.ofNat 0)) run
+#logic_neg_find (changing := stock) rest.reply (.value (rest.input 1) (.ofNat 0)) run
 
 /-! **A tie**: with at most 6, both alternatives have the cost 6. The first one is named. -/
 /--
@@ -132,7 +132,7 @@ people, for the result 6: exactly 31 less is enough (12), by alternative 2 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 people, ride.reply (.value (ride.input 43 3) (.ofNat 6)) run
+#logic_neg_find (changing := people) ride.reply (.value (ride.input 43 3) (.ofNat 6)) run
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -145,7 +145,7 @@ people, for the result 6: exactly 18 less is enough (42), by alternative 1 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 people, ride.reply (.value (ride.input 60 6) (.ofNat 6)) run
+#logic_neg_find (changing := people) ride.reply (.value (ride.input 60 6) (.ofNat 6)) run
 
 /-! **A nearer alternative that is open**: 1 is enough, but it isn't called exact. For the number 3 the same alternative is excluded, and the answer is exact. -/
 /--
@@ -159,7 +159,7 @@ need, for the result 1: 5 less is enough (1), by alternative 2 of 2; at least 1 
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 need, nearer.reply (.value (nearer.input 6) (.ofNat 1)) run
+#logic_neg_find (changing := need) nearer.reply (.value (nearer.input 6) (.ofNat 1)) run
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -171,7 +171,7 @@ need, for the result 3: exactly 3 less is enough (3), by alternative 2 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 need, nearer.reply (.value (nearer.input 6) (.ofNat 3)) run
+#logic_neg_find (changing := need) nearer.reply (.value (nearer.input 6) (.ofNat 3)) run
 
 /-! **Without a choice** no alternative is named. -/
 /--
@@ -183,7 +183,7 @@ cap, for the result 7: exactly 2 more is enough (4)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 cap, total.reply (.value (total.input 3 2) (.ofNat 7)) run
+#logic_neg_find (changing := cap) total.reply (.value (total.input 3 2) (.ofNat 7)) run
 /--
 info: this value is excluded, since these can't hold together:
   guard 5: 7 ≤ aMon + bMon
@@ -193,16 +193,16 @@ needMon, for the result 4: exactly 7 less is enough (0)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 needMon, M171Client.shared.reply (.value (M171Client.shared.input 7 13 2) (.ofNat 4)) run
+#logic_neg_find (changing := needMon) M171Client.shared.reply (.value (M171Client.shared.input 7 13 2) (.ofNat 4)) run
 
-/-! **Nothing is said about a change** where the number is a result already, where the table was asked, and for a request for any result. -/
+/-! **Nothing is said about a change** where the number is a result already, and where the table was asked. **For any result** the line is another one: 10 has a result, and so has 6. -/
 /--
 info: has a result: 2, by alternative 1 of 2, with x = 2
 size: no change is needed
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 size, boxes.reply (.value (boxes.input 12) (.ofNat 2)) run
+#logic_neg_find (changing := size) boxes.reply (.value (boxes.input 12) (.ofNat 2)) run
 /--
 info: asked the query's table, as `#logic_neg_show` does, since its choices give 9 alternatives, more than the fast search takes:
 unanswered: no rule of the table applies (the checker is exact for the table at this input)
@@ -211,7 +211,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 lo: how it has to change is only said where the fast search answers
 -/
 #guard_msgs in
-#logic_m188 lo, nine.reply (.value (nine.input 14) (.ofNat 3)) run
+#logic_neg_find (changing := lo) nine.reply (.value (nine.input 14) (.ofNat 3)) run
 /--
 info: no result at this input, since no alternative has one:
 alternative 1 of 2, since these can't hold together:
@@ -220,10 +220,11 @@ alternative 1 of 2, since these can't hold together:
 alternative 2 of 2, since these can't hold together:
   guard 1: 1 ≤ x
   guard 2: 10·x ≤ 8
+size: exactly 2 more is enough (10), by alternative 2 of 2; exactly 2 less is enough (6), by alternative 1 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#logic_m188 size, boxes.replyAny (Request.any (boxes.input 8)) run
+#logic_neg_find (changing := size) boxes.replyAny (Request.any (boxes.input 8)) run
 
 section Search
 
