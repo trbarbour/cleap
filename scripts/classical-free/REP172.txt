@@ -1,0 +1,3 @@
+# Step REP172 (doc/TASK-LEAN-AFTER-1440.md): four words that all presences cut in the same way.
+Cleap/Bridge/REP172Split.lean
+Cleap/Tests/REP172One.lean
