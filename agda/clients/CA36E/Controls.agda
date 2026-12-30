@@ -16,8 +16,7 @@ open import CA30R.Spend using (Question ; triple)
 open import CA32P.Escape using (six-pairs ; four-triples)
 open import CA33D.Controls using (known-with ; unchecked)
 open import CA35D.Controls using (in-a-row ; four-times ; triangle) renaming (said to said-before)
-open import CA35D.Triples using (uncovered)
-open import CA35D.Program using (lacks)
+open import CA35D.Triples using (uncovered) renaming (Verdict to Verdict₃ ; lacking to lacking₃)
 open import CA35E.Controls using (three ; x ; y ; z)
 open import CA35R.Controls using (in-a-ring)
 open import CA35R.Quadruples using (verdict-with)
@@ -25,6 +24,11 @@ open import CA36E.Quads
 
 private variable
   j n : Nat
+
+private
+  lacks : Verdict₃ n → List (Question n)
+  lacks (lacking₃ q qs) = q ∷ qs
+  lacks _               = []
 
 -- All pairs and triples that are needed have answers.
 answered : Family (Block j) n → Ledger n
