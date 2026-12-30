@@ -14,7 +14,7 @@ From an existing CLeaP checkout, run the following. For a new checkout, first ru
 
 ```bash
 git fetch origin main
-rev=73d6ec9bcf1d7d2f39282d86f8a846a5bebb0422
+rev=587cc97b596b432b5c3097c3bceb6f81308cb4c6
 work=$(mktemp -d)
 printf 'Tutorial copy in %s\n' "$work"
 git archive "$rev" agda | tar -x -C "$work" &&
@@ -22,7 +22,7 @@ git archive "$rev" agda | tar -x -C "$work" &&
   nix-shell --pure toolchain.nix
 ```
 
-This takes just the Agda tree from [the tutorial revision](https://github.com/trbarbour/cleap/tree/73d6ec9bcf1d7d2f39282d86f8a846a5bebb0422/agda). It leaves your working tree and branch alone. With a shallow clone missing the revision, fetch the history first or use a full checkout. In a restricted development VM, prepare the pinned shell on the builder first. The example still needs permission to compile its own Agda and Haskell files locally.
+This takes just the Agda tree from [the tutorial revision](https://github.com/trbarbour/cleap/tree/587cc97b596b432b5c3097c3bceb6f81308cb4c6/agda). It leaves your working tree and branch alone. With a shallow clone missing the revision, fetch the history first or use a full checkout. In a restricted development VM, prepare the pinned shell on the builder first. The example still needs permission to compile its own Agda and Haskell files locally.
 
 If the shell did not open, stop here and resolve the fetch or Nix error before editing anything.
 
@@ -170,7 +170,11 @@ The expected line is `exhausted (4,0) (1,1)`. You have changed the test to x+3y=
 
 Run `(cd clients && agda MyPayment.agda)` again. The old prediction should fail. Replace the list in the file with `(4 , 0) ∷ (1 , 1) ∷ []` and check it again. This is a new example check. A general proof for threes would need a revised mathematical specification and a connection to the new program.
 
-To restore the original module, run `cp Workload.original clients/CA11H/Workload.agda` and restore the original prediction too.
+Restore the original module before going on, since the later steps use it. If you changed the prediction, restore that too.
+
+```bash
+cp Workload.original clients/CA11H/Workload.agda
+```
 
 ## 6. Write a problem of your own
 
@@ -322,7 +326,7 @@ cut (4,2)
 
 ## 7. Stop a search and go on later
 
-The study has a second program for the coins, which stops after each page of answers and prints a short text. A later process can go on from that text. Restore `Workload.agda` first if you haven't done so in step 5, because the program is built from it.
+The study has a second program for the coins, which stops after each page of answers and prints a short text. A later process can go on from that text. It is built from `Workload.agda`, as restored in step 5.
 
 ```bash
 (cd saved && agda --compile --compile-dir=../saved-out Main.agda)
@@ -373,7 +377,7 @@ A program that has changed since is refused too, as `other program`. One changed
 
 ### Save the search of your own problem
 
-The connector problem of step 6 can be stopped and reopened too. It needs a file that describes its queries, and a small driver.
+The connector problem of step 6 can be stopped and reopened too. It needs a file that describes its queries, and a small main program.
 
 ```bash
 cat > clients/StockSaved.agda <<'AGDA'
@@ -384,16 +388,10 @@ open import Kics.Base
 open import Kics.Runtime using (Tree; left)
 open import Kics.Types using (observePair)
 open import Search.Programs using (numᴸ)
-open import Asking using (number; _&_)
-open import CA11J.RoundsStores using (list)
-open import CA22M.Client using (Event)
-open import CA22M.Program using (events; only; words)
-open import Saved.Header using (as-stored)
 open import Saved.Opening
 open import Saved.Print using (print-it)
-open import Saved.Program using (letters; symbols; reason; line)
-open import Agda.Builtin.Char using (Char)
-open import Agda.Builtin.String using (String; primStringToList; primStringFromList)
+open import Agda.Builtin.String using (String)
+open import Saved.Driver using (Client; pair; one-line; short-form)
 open import Stock
 
 -- 1. The queries, their numbers, and the way back
@@ -417,35 +415,12 @@ tree-of (fill t b c) = observePair (joinedᴸ (left []) (numᴸ t) (numᴸ b) (n
 fills : Queries
 fills = record { Query = Fill ; Answer = Nat × Nat ; numbers = numbers-of ; query = fill-of ; back = there-and-back ; tree = tree-of ; print = print-it }
 
--- 3. Requests: `n t b c event ...` begins, and `o t b c text event ...` goes on
-text-line : {q : Fill} → Running fills q → String
-text-line r with text-of fills r
-... | just s  = primStringFromList (letters s) & "\n"
-... | nothing = "no text\n"
-
-run-on : {q : Fill} → List Event → Running fills q → String
-run-on []       r = text-line r
-run-on (e ∷ es) r with handle fills e r
-... | shown and r′ = line shown & run-on es r′
-
-query : (t b c : List Char) → Maybe Fill
-query t b c with only (number t) | only (number b) | only (number c)
-... | just t | just b | just c = just (fill t b c)
-... | _      | _      | _      = nothing
-
-perform : List (List Char) → String
-perform (('n' ∷ []) ∷ t ∷ b ∷ c ∷ es) with query t b c | events es
-... | just q | just es = run-on es (from-the-start fills q 0 list)
-... | _      | _       = "not a request\n"
-perform (('o' ∷ []) ∷ t ∷ b ∷ c ∷ s ∷ es) with query t b c | symbols s | events es
-... | just q | just s | just es with open-text fills 90 as-stored q list s
-...   | refused why = reason why
-...   | opened r    = run-on es r
-perform (('o' ∷ []) ∷ _) | _ | _ | _ = "not a request\n"
-perform _ = "not a request\n"
+-- 3. The driver. `n t b c event ...` begins, and `o t b c text event ...` goes on
+fill-client : Client
+fill-client = record { queries = fills ; width = 3 ; fits = λ { (fill _ _ _) → refl } ; parts = pair }
 
 reply : String → String
-reply line = perform (words (primStringToList line))
+reply = one-line (short-form 90) fill-client
 AGDA
 mkdir stock-saved
 sed 's/^name: stock/name: stock-saved/' stock/stock.agda-lib > stock-saved/stock-saved.agda-lib
@@ -470,7 +445,7 @@ AGDA
 
 - **Part 1** gives each query its numbers and the way back. Agda checks `there-and-back`, so two queries can't have the same numbers.
 - **Part 2** names the search. `print-it` takes one number from all the code that `tree-of` reaches, your `joined` included. That number is how a changed program is noticed.
-- **Part 3** is the text interface. It is shorter than the coins' one: always the list store, a first fuel of 0 and a limit of 90 characters.
+- **Part 3** hands them to the study's shared driver, [Saved.Driver](../agda/clients/Saved/Driver.agda). A query has three numbers, which Agda checks in `fits`, and an answer is written as a pair. `short-form 90` fixes what the coins' requests spell out: always the list store, a first fuel of 0 and a limit of 90 characters.
 
 Ask for one answer and keep the text. Each command below starts a new process.
 
@@ -534,19 +509,7 @@ there
 
 ## 8. Optional: the fuel rule for every run
 
-Skip this if you like. Nothing above depends on it. The proofs are newer than the tutorial revision, so they need a second copy, from [a later revision](https://github.com/trbarbour/cleap/tree/5a3df3da925f27308e7ec899c02aec2e32423e3e/agda). Your first copy stays as it is.
-
-Leave the first shell with `exit`. `cd -` then returns to your checkout.
-
-```bash
-later=5a3df3da925f27308e7ec899c02aec2e32423e3e
-proofs=$(mktemp -d)
-git archive "$later" agda | tar -x -C "$proofs" &&
-  cd "$proofs/agda" &&
-  nix-shell --pure toolchain.nix
-```
-
-Inside the new shell. The first check takes about three minutes, because it also checks the proofs that it imports.
+Skip this if you like. Nothing above depends on it. Stay in the same shell and copy. The first check takes about three minutes, because it also checks the proofs that it imports.
 
 ```bash
 cat > clients/FuelForAll.agda <<'AGDA'
@@ -595,17 +558,7 @@ This step is optional too, and doesn't need step 8. In a run of four, suppose yo
 2. It is told "no" to "is it zero short pieces?". Remember that (0,1) uses none.
 3. The first answer is moved, unchanged, to a call of the same program with another **supply**. The supply is the value from which a call makes the names of its choices.
 
-The proofs for this are newer again, so they need a copy of [their own revision](https://github.com/trbarbour/cleap/tree/792233c37b65f754441c27bf58c994f6867b4e09/agda). The earlier copies stay as they are. Leave the shell that you are in with `exit`, and return to your checkout with `cd -`.
-
-```bash
-newer=792233c37b65f754441c27bf58c994f6867b4e09
-questions=$(mktemp -d)
-git archive "$newer" agda | tar -x -C "$questions" &&
-  cd "$questions/agda" &&
-  nix-shell --pure toolchain.nix
-```
-
-Inside the new shell. The first check takes three to four minutes.
+Stay in the same shell and copy. The first check takes three to four minutes, or a few seconds if you did step 8.
 
 ```bash
 cat > clients/ToldBefore.agda <<'AGDA'
@@ -675,7 +628,7 @@ Agda refuses it, because the first answer is (4,0) and not (0,1):
 
 [CA33Q](reports/REPORT-CA33Q.md) proves this for all numbers, any list of answers and every fuel. It covers this problem only. Another program needs a translation of its own.
 
-Exit the shell with `exit`. The directory printed in step 1 is disposable, and so are those in `$proofs` and `$questions`.
+Exit the shell with `exit`. The directory printed in step 1 is disposable.
 
 ## Where to go next
 
