@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import lzma
+import os
 import statistics
 import subprocess
 import sys
@@ -24,7 +25,7 @@ from typing import Any
 from queries import Request, requests
 
 HERE = Path(__file__).resolve().parent
-JOBS = 3
+JOBS = int(os.environ.get("JOBS", "3"))
 SIDES = ("command", "rest", "part")
 LIMITS = (0, 200_000, 100_000, 50_000, 20_000, 10_000, 5_000)
 TIMED = (200_000, 20_000)
@@ -32,7 +33,13 @@ HEAD = "import Trial\nimport Cleap.Tests.M178Tests\nopen Cleap.Std (N)\nopen Cle
 Record = dict[str, Any]
 
 
-def lean(out: Path, name: str, some: list[Request], limits: tuple[int, ...], sides: tuple[str, ...]) -> list[Record]:
+def limits(r: Request) -> tuple[int, ...]:
+    """Without a limit, step M186's queries with four or more alternatives and a search that stays open aren't asked: the table takes minutes, and there is never a joint check. That step's record has them."""
+    ways = r.q.split("_")[1] if "_" in r.q else "2"
+    return LIMITS[1:] if r.right == "open" and int(ways) > 2 else LIMITS
+
+
+def lean(out: Path, name: str, some: list[Request], limits: Callable[[Request], tuple[int, ...]], sides: tuple[str, ...]) -> list[Record]:
     """What Lean says. A file that was finished before isn't run again."""
     path = out / f"{name}.lean"
     done = path.with_suffix(".done")
@@ -43,14 +50,14 @@ def lean(out: Path, name: str, some: list[Request], limits: tuple[int, ...], sid
     for r in some:
         body += r.declared if r.q not in seen else ""
         seen.add(r.q)
-        body += "".join(f'm193 "{r.key}" {limit} "{",".join(sides)}" {r.asked}\n' for limit in limits)
+        body += "".join(f'm193 "{r.key}" {limit} "{",".join(sides)}" {r.asked}\n' for limit in limits(r))
     path.write_text(HEAD + body)
     ran = subprocess.run(["lake", "env", "lean", "-Dbackward.match.sparseCases=false", str(path)], cwd=HERE, capture_output=True, text=True, check=False)
     path.with_suffix(".log").write_text(ran.stdout + ran.stderr)
     if ran.returncode:
         sys.exit(f"{path}: {(ran.stdout + ran.stderr)[-3000:]}")
     got = [json.loads(x.removeprefix("M193\t")) for x in ran.stdout.splitlines() if x.startswith("M193\t")]
-    assert len(got) == len(some) * len(limits) * len(sides), path
+    assert len(got) == sum(len(limits(r)) for r in some) * len(sides), path
     write(done, got)
     return got
 
@@ -61,7 +68,7 @@ def runs(out: Path) -> None:
         by_query[r.q].append(r)
     groups = list(by_query.values())
     with ThreadPoolExecutor(JOBS) as pool:
-        rs = [x for part in pool.map(lambda i: lean(out, f"s{i:03}", groups[i], LIMITS, SIDES), range(len(groups))) for x in part]
+        rs = [x for part in pool.map(lambda i: lean(out, f"s{i:03}", groups[i], limits, SIDES), range(len(groups))) for x in part]
     write(out / "runs.jsonl", rs)
     print(f"{len(rs)} records")
 
@@ -69,8 +76,8 @@ def runs(out: Path) -> None:
 def timed(out: Path, repeat: int) -> None:
     some = [r for r in requests() if r.right == "no"]
     sides = SIDES[repeat:] + SIDES[:repeat]
-    lean(out, f"warm{repeat}", some[:1], (200_000,), sides)
-    write(out / f"time-{repeat}.jsonl", lean(out, f"t{repeat}", some, TIMED, sides))
+    lean(out, f"warm{repeat}", some[:1], lambda _: TIMED[:1], sides)
+    write(out / f"time-{repeat}.jsonl", lean(out, f"t{repeat}", some, lambda _: TIMED, sides))
 
 
 def write(path: Path, rs: Iterable[Record]) -> None:
@@ -138,26 +145,36 @@ def tables(out: Path) -> None:
     rs = records(out, "runs")
     at = {(r["key"], r["limit"], r["side"]): r for r in rs}
     keys = list(every)
-    assert len(at) == len(rs) == len(keys) * len(LIMITS) * len(SIDES)
+    # A query that was asked without a limit before `limits` was written has those records too, and they aren't used.
+    at = {(k, n, s): r for (k, n, s), r in at.items() if n in limits(every[k])}
+    assert len(at) == sum(len(limits(every[k])) for k in keys) * len(SIDES)
+    # Step M186's record is from before the second search, so an answer at the default limit counts first.
+    old = {r["key"]: r for r in records(HERE.parent / "m186" / "data", "shares") if r["limit"] == 0 and r["side"] == "command"}
+    without = {k: next((v for v in map(verdict, [at[k, 0, "command"]] if (k, 0, "command") in at else [at[k, 200_000, "command"], old[k]]) if v != "open"), "open") for k in keys}
+    runs_ = [(k, n) for k in keys for n in limits(every[k])]
+
+    def having(n: int, ks: list[str]) -> list[str]:
+        return [k for k in ks if (k, n) in set(runs_)]
+
     wrong = [k for k, r in at.items() if verdict(r) != "open" and every[k[0]].right != "open" and verdict(r) != every[k[0]].right]
-    other = [(k, n) for k in keys for n in LIMITS if text(at[k, n, "command"]) != text(at[k, n, "rest"])]
+    other = [(k, n) for k, n in runs_ if text(at[k, n, "command"]) != text(at[k, n, "rest"])]
     print(f"{len(keys)} requests, {len(LIMITS)} limits (0 is none), {len(rs)} runs\nwrong replies: {wrong}\n`rest` has another text than the command: {other}")
-    lost = [(k, n) for k in keys for n in LIMITS if verdict(at[k, n, "rest"]) != "open" == verdict(at[k, n, "part"])]
-    turned = [(k, n) for k in keys for n in LIMITS if "open" != verdict(at[k, n, "rest"]) != verdict(at[k, n, "part"]) != "open"]
+    lost = [(k, n) for k, n in runs_ if verdict(at[k, n, "rest"]) != "open" == verdict(at[k, n, "part"])]
+    turned = [(k, n) for k, n in runs_ if "open" != verdict(at[k, n, "rest"]) != verdict(at[k, n, "part"]) != "open"]
     print(f"lost by `part`: {lost}; another verdict: {turned}")
 
     print("\n## Answered\n")
     for g in dict.fromkeys(r.group for r in every.values()):
         ks = [k for k in keys if every[k].group == g]
-        print(f"{g}, {len(ks)} requests: " + "; ".join(f"{n:,}: " + " -> ".join(str(sum(verdict(at[k, n, s]) != "open" for k in ks)) for s in SIDES[1:]) for n in LIMITS))
+        print(f"{g}, {len(ks)} requests: " + "; ".join(f"{n:,}: " + " -> ".join(str(sum(verdict(at[k, n, s]) != "open" for k in having(n, ks))) for s in SIDES[1:]) for n in LIMITS))
     for n in LIMITS:
-        if gains := [k for k in keys if verdict(at[k, n, "rest"]) == "open" != verdict(at[k, n, "part"])]:
+        if gains := [k for k in having(n, keys) if verdict(at[k, n, "rest"]) == "open" != verdict(at[k, n, "part"])]:
             print(f"gained at {n:,}, {len(gains)}: {', '.join(gains)}")
 
     print("\n## Why a request has no answer that has one without a limit\n")
     for n in LIMITS[1:]:
         for s in SIDES[1:]:
-            missing = [k for k in keys if verdict(at[k, 0, "command"]) != "open" == verdict(at[k, n, s])]
+            missing = [k for k in keys if without[k] != "open" == verdict(at[k, n, s])]
             print(f"{n:,}, {s}: {len(missing)}")
             for reason, c in Counter(why(at[k, n, s]) for k in missing).most_common():
                 print(f"  {c:3} {reason}")
@@ -173,7 +190,7 @@ def tables(out: Path) -> None:
     print("\n## What the parts use, in thousands of heartbeats\n")
     for n in LIMITS:
         for s in SIDES[1:]:
-            some = [at[k, n, s] for k in keys]
+            some = [at[k, n, s] for k in having(n, keys)]
             ways, joints, tabled = ([p for x in some for p in of(x, kind)] for kind in ("way", "joint", "table"))
             before = [sum(p["used"] for p in of(x, "way")) for x in some if of(x, "joint")]
             print(f"{n:,}, {s}: {len(ways)} alternatives, most {thousand(max(p['used'] for p in ways))}, {sum(over(p) > 0 for p in ways)} over by up to {thousand(max(map(over, ways)))}")

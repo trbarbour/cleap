@@ -36,3 +36,8 @@ For each part the heartbeats that it may use, uses, and is over by; the kernel's
 - `part` is worth proposing if it gains replies and loses none. Each gain is named.
 - Each request slower by more than 100 ms (median) is named.
 - No command changes in this step.
+
+## Changed while the runs were going
+
+- **Without a limit, the queries with four or more alternatives and a search that stays open are left out.** Their table takes minutes for each side, and the brief asks for the five limits and 5,000. There is never a joint check in them. Whether they have an answer without a limit is taken from the default limit, and then from step M186's record.
+- The first run ended because the machine had no memory left, with other work beside it. It went on from the files that were finished. No result had been read before, apart from how the joint checks of the first 27 queries ended.
