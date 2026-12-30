@@ -1,0 +1,3 @@
+clients/CA36J/Stops.agda
+clients/CA36J/Failing.agda
+clients/CA36J/Right.agda
