@@ -1,0 +1,2 @@
+# Step M199 (doc/TASK-LEAN-AFTER-1508.md): guards divided before the first search for a change of an input.
+Cleap/Bridge/M199Tighten.lean
