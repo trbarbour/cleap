@@ -1,0 +1,10 @@
+# Step CA34C. ../gate.py explains the kinds.
+driver	ca34c/Main.agda	--cubical-compatible	CA34C.Program as a program; what ca34c/run.py runs
+library	ca34c/ca34c.agda-lib	name: cleap-agda-ca34c; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34C/Balanced.agda	--safe --cubical-compatible
+core-root	clients/CA34C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34C/Equal.agda	--safe --cubical-compatible
+support-root	clients/CA34C/Program.agda	--safe --cubical-compatible	reads the requests and prints the replies
+refused	test/refused/CA34C/NotTheSameSum.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34C/OneUseShort.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34C/ShortVisit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

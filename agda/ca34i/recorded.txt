@@ -1,0 +1,40 @@
+coins: the driver writes the same bytes as the landed program
+  inputs of other shapes: 9
+  of the ones run alone, not a request: 778
+  processes that begin or go on: 354
+  spoiled requests: 19957
+  text: damaged: 7104
+  text: malformed: 936
+  text: opened: 504
+  text: other counting: 18
+  text: other first limit: 252
+  text: other format: 384
+  text: other program: 18
+  text: other query: 22
+  text: too long: 2738
+  with too few calls: 60
+connector: the driver writes the same bytes as the program of the guide
+  inputs of other shapes: 9
+  of the ones run alone, not a request: 2176
+  processes that begin or go on: 82
+  spoiled requests: 2998
+  text: damaged: 331
+  text: malformed: 95
+  text: opened: 25
+  text: other counting: 6
+  text: other format: 23
+  text: other program: 12
+  text: other query: 6
+  with too few calls: 10
+the user's lines beside Stock.agda and Main.agda: 54 in the guide, 28 with the driver; part 3 alone: 24 and 4
+coins, landed: 71 modules, of them 36 outside Kics, Search, Link, Meaning, Agda: Asking CA10C.Chains CA10C.Postponed CA10D.Trie CA10E.Budgets CA10F.Program CA10F.Workload CA11B.Strict CA11C.Compressed CA11C.Deep CA11C.Workloads CA11F.Machine CA11H.Workload CA11J.Rounds CA11J.RoundsCounted CA11J.RoundsStores CA13B.Machine CA13D.Arithmetic CA14G.Machine CA14G.Workloads CA17D.Machine CA17D.Workloads CA20I.Counting CA21A.Counting CA21D.Checking CA21D.Reading CA22B.Text CA22M.Client CA22M.Program Main Saved.Check Saved.Coins Saved.Header Saved.Opening Saved.Print Saved.Program
+coins, driver: 74 modules, of them 39 outside Kics, Search, Link, Meaning, Agda: Asking CA10C.Chains CA10C.Postponed CA10D.Trie CA10E.Budgets CA10F.Program CA10F.Workload CA11B.Strict CA11C.Compressed CA11C.Deep CA11C.Workloads CA11F.Machine CA11H.Workload CA11J.Rounds CA11J.RoundsCounted CA11J.RoundsStores CA13B.Machine CA13D.Arithmetic CA14G.Machine CA14G.Workloads CA17D.Machine CA17D.Workloads CA20I.Counting CA21A.Counting CA21D.Checking CA21D.Reading CA22B.Text CA22M.Client CA22M.Program CA34I.Coins CA34I.Driver CA34I.Replies Main Saved.Check Saved.Coins Saved.Header Saved.Opening Saved.Print Saved.Program
+connector, guide: 73 modules, of them 38 outside Kics, Search, Link, Meaning, Agda: Asking CA10C.Chains CA10C.Postponed CA10D.Trie CA10E.Budgets CA10F.Program CA10F.Workload CA11B.Strict CA11C.Compressed CA11C.Deep CA11C.Workloads CA11F.Machine CA11H.Workload CA11J.Rounds CA11J.RoundsCounted CA11J.RoundsStores CA13B.Machine CA13D.Arithmetic CA14G.Machine CA14G.Workloads CA17D.Machine CA17D.Workloads CA20I.Counting CA21A.Counting CA21D.Checking CA21D.Reading CA22B.Text CA22M.Client CA22M.Program Main Saved.Check Saved.Coins Saved.Header Saved.Opening Saved.Print Saved.Program Stock StockSaved
+connector, driver: 75 modules, of them 40 outside Kics, Search, Link, Meaning, Agda: Asking CA10C.Chains CA10C.Postponed CA10D.Trie CA10E.Budgets CA10F.Program CA10F.Workload CA11B.Strict CA11C.Compressed CA11C.Deep CA11C.Workloads CA11F.Machine CA11H.Workload CA11J.Rounds CA11J.RoundsCounted CA11J.RoundsStores CA13B.Machine CA13D.Arithmetic CA14G.Machine CA14G.Workloads CA17D.Machine CA17D.Workloads CA20I.Counting CA21A.Counting CA21D.Checking CA21D.Reading CA22B.Text CA22M.Client CA22M.Program CA34I.Driver CA34I.Replies Main Saved.Check Saved.Coins Saved.Header Saved.Opening Saved.Print Saved.Program Stock StockSaved
+adopted: Saved.Driver has 188 lines, and Saved.Program 20, before 118
+coins: the changed program has another print and says `other program`. The unchanged one takes the text again
+connector: the changed program has another print and says `other program`. The unchanged one takes the text again
+coins, adopted: 73 modules, of them 38 outside Kics, Search, Link, Meaning, Agda: Asking CA10C.Chains CA10C.Postponed CA10D.Trie CA10E.Budgets CA10F.Program CA10F.Workload CA11B.Strict CA11C.Compressed CA11C.Deep CA11C.Workloads CA11F.Machine CA11H.Workload CA11J.Rounds CA11J.RoundsCounted CA11J.RoundsStores CA13B.Machine CA13D.Arithmetic CA14G.Machine CA14G.Workloads CA17D.Machine CA17D.Workloads CA20I.Counting CA21A.Counting CA21D.Checking CA21D.Reading CA22B.Text CA22M.Client CA22M.Program Main Saved.Check Saved.Coins Saved.Driver Saved.Header Saved.Opening Saved.Print Saved.Program Saved.Replies
+connector, adopted: 73 modules, of them 38 outside Kics, Search, Link, Meaning, Agda: Asking CA10C.Chains CA10C.Postponed CA10D.Trie CA10E.Budgets CA10F.Program CA10F.Workload CA11B.Strict CA11C.Compressed CA11C.Deep CA11C.Workloads CA11F.Machine CA11H.Workload CA11J.Rounds CA11J.RoundsCounted CA11J.RoundsStores CA13B.Machine CA13D.Arithmetic CA14G.Machine CA14G.Workloads CA17D.Machine CA17D.Workloads CA20I.Counting CA21A.Counting CA21D.Checking CA21D.Reading CA22B.Text CA22M.Client CA22M.Program Main Saved.Check Saved.Driver Saved.Header Saved.Opening Saved.Print Saved.Replies Stock StockSaved
+adopted: the same bytes for five requests
+adopted: 17 modules of earlier studies import Saved.Program, and all are accepted: clients/CA24O/Program.agda clients/CA25I/Program.agda clients/CA25T/Program.agda clients/CA26H/Program.agda clients/CA26Q/Program.agda clients/CA27I/Program.agda clients/CA27Q/Program.agda clients/CA28I/Program.agda clients/CA28R/Program.agda clients/CA29K/Program.agda clients/CA29L/Program.agda clients/CA30L/Program.agda clients/CA30M/Program.agda clients/CA30S/Program.agda clients/CA31M/Program.agda clients/CA32M/Program.agda clients/CA33M/Program.agda

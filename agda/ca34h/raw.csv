@@ -1,0 +1,498 @@
+round,request,way,elapsed ms,allocated MB
+1,a wheel of 39 blocks and a hub,CA32R,68.668,122.445
+1,a wheel of 39 blocks and a hub,"CA32R, then with classes",56.183,122.571
+1,a wheel of 39 blocks and a hub,"CA32R, then without",63.041,122.655
+1,a wheel of 5 blocks and a hub,"with classes, nothing solved",1.335,0.249
+1,a wheel of 5 blocks and a hub,"without, nothing solved",1.112,0.305
+1,a wheel of 5 blocks and a hub,with classes,1.015,0.256
+1,a wheel of 5 blocks and a hub,without,1.986,1.420
+1,a wheel of 5 blocks and a hub,CA32R,1.848,1.339
+1,a wheel of 5 blocks and a hub,"CA32R, then with classes",1.748,1.345
+1,a wheel of 5 blocks and a hub,"CA32R, then without",1.752,1.357
+1,14 + 13 + 13 planes,"with classes, nothing solved",11.305,7.197
+1,14 + 13 + 13 planes,"without, nothing solved",22.152,8.208
+1,14 + 13 + 13 planes,with classes,138.500,517.079
+1,14 + 13 + 13 planes,without,148.707,519.101
+1,14 + 13 + 13 planes,CA32R,139.527,189.166
+1,14 + 13 + 13 planes,"CA32R, then with classes",159.739,190.628
+1,14 + 13 + 13 planes,"CA32R, then without",147.505,191.639
+1,"the same, one plane in a wrong class","with classes, nothing solved",6.043,5.072
+1,"the same, one plane in a wrong class","without, nothing solved",34.414,8.208
+1,"the same, one plane in a wrong class",with classes,9.150,5.198
+1,"the same, one plane in a wrong class",without,195.933,519.101
+1,"the same, one plane in a wrong class",CA32R,125.255,189.166
+1,"the same, one plane in a wrong class","CA32R, then with classes",128.143,189.293
+1,"the same, one plane in a wrong class","CA32R, then without",140.859,191.639
+1,20 rows and 20 columns,"with classes, nothing solved",6.018,6.659
+1,20 rows and 20 columns,"without, nothing solved",8.361,6.745
+1,20 rows and 20 columns,with classes,16.745,39.364
+1,20 rows and 20 columns,without,18.444,39.537
+1,20 rows and 20 columns,CA32R,59.123,74.187
+1,20 rows and 20 columns,"CA32R, then with classes",59.306,74.501
+1,20 rows and 20 columns,"CA32R, then without",59.410,74.588
+1,40 blocks in a path,"with classes, nothing solved",21.763,32.201
+1,40 blocks in a path,"without, nothing solved",17.580,32.027
+1,40 blocks in a path,with classes,49.167,90.438
+1,40 blocks in a path,without,37.796,90.090
+1,40 blocks in a path,CA32R,52.832,95.946
+1,40 blocks in a path,"CA32R, then with classes",43.062,96.277
+1,40 blocks in a path,"CA32R, then without",44.416,96.103
+1,40 blocks with two images,"with classes, nothing solved",7.341,7.754
+1,40 blocks with two images,"without, nothing solved",11.957,13.351
+1,40 blocks with two images,with classes,5.183,7.942
+1,40 blocks with two images,without,21.529,19.075
+1,40 blocks with two images,CA32R,12.391,21.865
+1,40 blocks with two images,"CA32R, then with classes",18.484,22.058
+1,40 blocks with two images,"CA32R, then without",30.222,27.594
+1,10 blocks with one bit each,"with classes, nothing solved",1.532,0.523
+1,10 blocks with one bit each,"without, nothing solved",1.495,0.687
+1,10 blocks with one bit each,with classes,1.495,0.536
+1,10 blocks with one bit each,without,1.566,0.860
+1,10 blocks with one bit each,CA32R,21.864,29.073
+1,10 blocks with one bit each,"CA32R, then with classes",16.373,29.086
+1,10 blocks with one bit each,"CA32R, then without",17.477,29.245
+1,even sums,"with classes, nothing solved",1.216,0.145
+1,even sums,"without, nothing solved",1.240,0.155
+1,even sums,with classes,1.155,0.149
+1,even sums,without,1.269,0.166
+1,even sums,CA32R,1.402,0.432
+1,even sums,"CA32R, then with classes",1.338,0.436
+1,even sums,"CA32R, then without",1.551,0.441
+1,odd sums,"with classes, nothing solved",0.932,0.145
+1,odd sums,"without, nothing solved",0.996,0.155
+1,odd sums,with classes,0.852,0.149
+1,odd sums,without,1.281,0.166
+1,odd sums,CA32R,1.343,0.432
+1,odd sums,"CA32R, then with classes",1.252,0.436
+1,odd sums,"CA32R, then without",1.164,0.441
+1,start and stop,-,0.842,0.073
+1,a wheel of 39 blocks and a hub,"with classes, nothing solved",21.269,13.398
+1,a wheel of 39 blocks and a hub,"without, nothing solved",11.299,16.374
+1,a wheel of 39 blocks and a hub,with classes,9.746,13.526
+1,a wheel of 39 blocks and a hub,without,49.106,114.718
+2,a wheel of 5 blocks and a hub,with classes,1.311,0.256
+2,a wheel of 5 blocks and a hub,without,1.867,1.420
+2,a wheel of 5 blocks and a hub,CA32R,2.172,1.339
+2,a wheel of 5 blocks and a hub,"CA32R, then with classes",1.796,1.345
+2,a wheel of 5 blocks and a hub,"CA32R, then without",1.797,1.357
+2,14 + 13 + 13 planes,"with classes, nothing solved",11.449,7.197
+2,14 + 13 + 13 planes,"without, nothing solved",22.421,8.208
+2,14 + 13 + 13 planes,with classes,132.898,517.079
+2,14 + 13 + 13 planes,without,194.243,519.101
+2,14 + 13 + 13 planes,CA32R,126.975,189.166
+2,14 + 13 + 13 planes,"CA32R, then with classes",144.847,190.628
+2,14 + 13 + 13 planes,"CA32R, then without",172.449,191.639
+2,"the same, one plane in a wrong class","with classes, nothing solved",4.815,5.072
+2,"the same, one plane in a wrong class","without, nothing solved",23.972,8.208
+2,"the same, one plane in a wrong class",with classes,5.251,5.198
+2,"the same, one plane in a wrong class",without,244.415,519.101
+2,"the same, one plane in a wrong class",CA32R,212.469,189.166
+2,"the same, one plane in a wrong class","CA32R, then with classes",209.059,189.293
+2,"the same, one plane in a wrong class","CA32R, then without",153.558,191.639
+2,20 rows and 20 columns,"with classes, nothing solved",6.669,6.659
+2,20 rows and 20 columns,"without, nothing solved",6.511,6.745
+2,20 rows and 20 columns,with classes,20.690,39.364
+2,20 rows and 20 columns,without,20.949,39.537
+2,20 rows and 20 columns,CA32R,94.378,74.187
+2,20 rows and 20 columns,"CA32R, then with classes",65.016,74.501
+2,20 rows and 20 columns,"CA32R, then without",61.178,74.588
+2,40 blocks in a path,"with classes, nothing solved",15.751,32.201
+2,40 blocks in a path,"without, nothing solved",19.575,32.027
+2,40 blocks in a path,with classes,35.832,90.438
+2,40 blocks in a path,without,36.128,90.090
+2,40 blocks in a path,CA32R,56.621,95.946
+2,40 blocks in a path,"CA32R, then with classes",46.507,96.277
+2,40 blocks in a path,"CA32R, then without",40.311,96.103
+2,40 blocks with two images,"with classes, nothing solved",6.052,7.754
+2,40 blocks with two images,"without, nothing solved",9.071,13.351
+2,40 blocks with two images,with classes,5.033,7.942
+2,40 blocks with two images,without,15.004,19.075
+2,40 blocks with two images,CA32R,14.102,21.865
+2,40 blocks with two images,"CA32R, then with classes",15.988,22.058
+2,40 blocks with two images,"CA32R, then without",23.259,27.594
+2,10 blocks with one bit each,"with classes, nothing solved",1.755,0.523
+2,10 blocks with one bit each,"without, nothing solved",1.831,0.687
+2,10 blocks with one bit each,with classes,1.502,0.536
+2,10 blocks with one bit each,without,2.016,0.860
+2,10 blocks with one bit each,CA32R,24.006,29.073
+2,10 blocks with one bit each,"CA32R, then with classes",21.072,29.086
+2,10 blocks with one bit each,"CA32R, then without",20.983,29.245
+2,even sums,"with classes, nothing solved",1.609,0.145
+2,even sums,"without, nothing solved",1.163,0.155
+2,even sums,with classes,1.088,0.149
+2,even sums,without,1.186,0.166
+2,even sums,CA32R,1.433,0.432
+2,even sums,"CA32R, then with classes",1.447,0.436
+2,even sums,"CA32R, then without",1.384,0.441
+2,odd sums,"with classes, nothing solved",1.050,0.145
+2,odd sums,"without, nothing solved",0.917,0.155
+2,odd sums,with classes,1.016,0.149
+2,odd sums,without,1.130,0.166
+2,odd sums,CA32R,1.429,0.432
+2,odd sums,"CA32R, then with classes",1.127,0.436
+2,odd sums,"CA32R, then without",1.487,0.441
+2,start and stop,-,0.859,0.073
+2,a wheel of 39 blocks and a hub,"with classes, nothing solved",11.503,13.398
+2,a wheel of 39 blocks and a hub,"without, nothing solved",9.936,16.374
+2,a wheel of 39 blocks and a hub,with classes,8.763,13.526
+2,a wheel of 39 blocks and a hub,without,28.730,114.718
+2,a wheel of 39 blocks and a hub,CA32R,40.547,122.445
+2,a wheel of 39 blocks and a hub,"CA32R, then with classes",54.556,122.571
+2,a wheel of 39 blocks and a hub,"CA32R, then without",42.308,122.655
+2,a wheel of 5 blocks and a hub,"with classes, nothing solved",1.439,0.249
+2,a wheel of 5 blocks and a hub,"without, nothing solved",1.050,0.305
+3,14 + 13 + 13 planes,"with classes, nothing solved",11.922,7.197
+3,14 + 13 + 13 planes,"without, nothing solved",30.532,8.208
+3,14 + 13 + 13 planes,with classes,143.608,517.079
+3,14 + 13 + 13 planes,without,149.309,519.101
+3,14 + 13 + 13 planes,CA32R,137.481,189.166
+3,14 + 13 + 13 planes,"CA32R, then with classes",133.980,190.628
+3,14 + 13 + 13 planes,"CA32R, then without",254.685,191.639
+3,"the same, one plane in a wrong class","with classes, nothing solved",5.055,5.072
+3,"the same, one plane in a wrong class","without, nothing solved",29.817,8.208
+3,"the same, one plane in a wrong class",with classes,5.388,5.198
+3,"the same, one plane in a wrong class",without,162.368,519.101
+3,"the same, one plane in a wrong class",CA32R,180.704,189.166
+3,"the same, one plane in a wrong class","CA32R, then with classes",155.557,189.293
+3,"the same, one plane in a wrong class","CA32R, then without",144.177,191.639
+3,20 rows and 20 columns,"with classes, nothing solved",5.906,6.659
+3,20 rows and 20 columns,"without, nothing solved",8.217,6.745
+3,20 rows and 20 columns,with classes,12.482,39.364
+3,20 rows and 20 columns,without,19.518,39.537
+3,20 rows and 20 columns,CA32R,80.613,74.187
+3,20 rows and 20 columns,"CA32R, then with classes",58.895,74.501
+3,20 rows and 20 columns,"CA32R, then without",69.349,74.588
+3,40 blocks in a path,"with classes, nothing solved",17.754,32.201
+3,40 blocks in a path,"without, nothing solved",18.778,32.027
+3,40 blocks in a path,with classes,32.444,90.438
+3,40 blocks in a path,without,45.346,90.090
+3,40 blocks in a path,CA32R,40.247,95.946
+3,40 blocks in a path,"CA32R, then with classes",36.126,96.277
+3,40 blocks in a path,"CA32R, then without",66.168,96.103
+3,40 blocks with two images,"with classes, nothing solved",6.512,7.754
+3,40 blocks with two images,"without, nothing solved",10.283,13.351
+3,40 blocks with two images,with classes,6.247,7.942
+3,40 blocks with two images,without,12.965,19.075
+3,40 blocks with two images,CA32R,17.278,21.865
+3,40 blocks with two images,"CA32R, then with classes",14.634,22.058
+3,40 blocks with two images,"CA32R, then without",17.381,27.594
+3,10 blocks with one bit each,"with classes, nothing solved",1.071,0.523
+3,10 blocks with one bit each,"without, nothing solved",1.698,0.687
+3,10 blocks with one bit each,with classes,1.026,0.536
+3,10 blocks with one bit each,without,1.290,0.860
+3,10 blocks with one bit each,CA32R,23.400,29.073
+3,10 blocks with one bit each,"CA32R, then with classes",20.634,29.086
+3,10 blocks with one bit each,"CA32R, then without",18.148,29.245
+3,even sums,"with classes, nothing solved",1.024,0.145
+3,even sums,"without, nothing solved",1.166,0.155
+3,even sums,with classes,1.014,0.149
+3,even sums,without,0.876,0.166
+3,even sums,CA32R,1.342,0.432
+3,even sums,"CA32R, then with classes",1.190,0.436
+3,even sums,"CA32R, then without",1.435,0.441
+3,odd sums,"with classes, nothing solved",1.097,0.145
+3,odd sums,"without, nothing solved",0.878,0.155
+3,odd sums,with classes,1.026,0.149
+3,odd sums,without,0.955,0.166
+3,odd sums,CA32R,1.151,0.432
+3,odd sums,"CA32R, then with classes",1.539,0.436
+3,odd sums,"CA32R, then without",1.731,0.441
+3,start and stop,-,1.028,0.073
+3,a wheel of 39 blocks and a hub,"with classes, nothing solved",11.824,13.398
+3,a wheel of 39 blocks and a hub,"without, nothing solved",11.723,16.374
+3,a wheel of 39 blocks and a hub,with classes,9.761,13.526
+3,a wheel of 39 blocks and a hub,without,30.519,114.718
+3,a wheel of 39 blocks and a hub,CA32R,42.068,122.445
+3,a wheel of 39 blocks and a hub,"CA32R, then with classes",40.157,122.571
+3,a wheel of 39 blocks and a hub,"CA32R, then without",56.053,122.655
+3,a wheel of 5 blocks and a hub,"with classes, nothing solved",1.157,0.249
+3,a wheel of 5 blocks and a hub,"without, nothing solved",1.173,0.305
+3,a wheel of 5 blocks and a hub,with classes,1.218,0.256
+3,a wheel of 5 blocks and a hub,without,1.715,1.420
+3,a wheel of 5 blocks and a hub,CA32R,1.956,1.339
+3,a wheel of 5 blocks and a hub,"CA32R, then with classes",1.963,1.345
+3,a wheel of 5 blocks and a hub,"CA32R, then without",1.784,1.357
+4,14 + 13 + 13 planes,"CA32R, then with classes",148.389,190.628
+4,14 + 13 + 13 planes,"CA32R, then without",142.604,191.639
+4,"the same, one plane in a wrong class","with classes, nothing solved",3.245,5.072
+4,"the same, one plane in a wrong class","without, nothing solved",29.603,8.208
+4,"the same, one plane in a wrong class",with classes,5.189,5.198
+4,"the same, one plane in a wrong class",without,166.155,519.101
+4,"the same, one plane in a wrong class",CA32R,127.322,189.166
+4,"the same, one plane in a wrong class","CA32R, then with classes",125.729,189.293
+4,"the same, one plane in a wrong class","CA32R, then without",145.219,191.639
+4,20 rows and 20 columns,"with classes, nothing solved",5.906,6.659
+4,20 rows and 20 columns,"without, nothing solved",6.624,6.745
+4,20 rows and 20 columns,with classes,17.864,39.364
+4,20 rows and 20 columns,without,20.237,39.537
+4,20 rows and 20 columns,CA32R,61.626,74.187
+4,20 rows and 20 columns,"CA32R, then with classes",56.663,74.501
+4,20 rows and 20 columns,"CA32R, then without",59.412,74.588
+4,40 blocks in a path,"with classes, nothing solved",19.243,32.201
+4,40 blocks in a path,"without, nothing solved",15.074,32.027
+4,40 blocks in a path,with classes,31.748,90.438
+4,40 blocks in a path,without,30.539,90.090
+4,40 blocks in a path,CA32R,45.039,95.946
+4,40 blocks in a path,"CA32R, then with classes",36.289,96.277
+4,40 blocks in a path,"CA32R, then without",43.158,96.103
+4,40 blocks with two images,"with classes, nothing solved",6.574,7.754
+4,40 blocks with two images,"without, nothing solved",11.256,13.351
+4,40 blocks with two images,with classes,4.483,7.942
+4,40 blocks with two images,without,17.548,19.075
+4,40 blocks with two images,CA32R,17.366,21.865
+4,40 blocks with two images,"CA32R, then with classes",17.575,22.058
+4,40 blocks with two images,"CA32R, then without",18.836,27.594
+4,10 blocks with one bit each,"with classes, nothing solved",1.605,0.523
+4,10 blocks with one bit each,"without, nothing solved",1.608,0.687
+4,10 blocks with one bit each,with classes,1.290,0.536
+4,10 blocks with one bit each,without,1.359,0.860
+4,10 blocks with one bit each,CA32R,17.499,29.073
+4,10 blocks with one bit each,"CA32R, then with classes",21.513,29.086
+4,10 blocks with one bit each,"CA32R, then without",23.183,29.245
+4,even sums,"with classes, nothing solved",1.227,0.145
+4,even sums,"without, nothing solved",0.973,0.155
+4,even sums,with classes,0.934,0.149
+4,even sums,without,1.134,0.166
+4,even sums,CA32R,1.188,0.432
+4,even sums,"CA32R, then with classes",1.476,0.436
+4,even sums,"CA32R, then without",1.629,0.441
+4,odd sums,"with classes, nothing solved",0.959,0.145
+4,odd sums,"without, nothing solved",0.949,0.155
+4,odd sums,with classes,0.972,0.149
+4,odd sums,without,0.744,0.166
+4,odd sums,CA32R,1.474,0.432
+4,odd sums,"CA32R, then with classes",1.254,0.436
+4,odd sums,"CA32R, then without",1.384,0.441
+4,start and stop,-,1.411,0.073
+4,a wheel of 39 blocks and a hub,"with classes, nothing solved",8.129,13.398
+4,a wheel of 39 blocks and a hub,"without, nothing solved",8.631,16.374
+4,a wheel of 39 blocks and a hub,with classes,7.818,13.526
+4,a wheel of 39 blocks and a hub,without,29.088,114.718
+4,a wheel of 39 blocks and a hub,CA32R,38.459,122.445
+4,a wheel of 39 blocks and a hub,"CA32R, then with classes",38.563,122.571
+4,a wheel of 39 blocks and a hub,"CA32R, then without",50.113,122.655
+4,a wheel of 5 blocks and a hub,"with classes, nothing solved",1.340,0.249
+4,a wheel of 5 blocks and a hub,"without, nothing solved",1.020,0.305
+4,a wheel of 5 blocks and a hub,with classes,1.297,0.256
+4,a wheel of 5 blocks and a hub,without,1.310,1.420
+4,a wheel of 5 blocks and a hub,CA32R,1.712,1.339
+4,a wheel of 5 blocks and a hub,"CA32R, then with classes",1.901,1.345
+4,a wheel of 5 blocks and a hub,"CA32R, then without",1.699,1.357
+4,14 + 13 + 13 planes,"with classes, nothing solved",14.540,7.197
+4,14 + 13 + 13 planes,"without, nothing solved",22.598,8.208
+4,14 + 13 + 13 planes,with classes,139.240,517.079
+4,14 + 13 + 13 planes,without,190.648,519.101
+4,14 + 13 + 13 planes,CA32R,131.938,189.166
+5,"the same, one plane in a wrong class",without,205.379,519.101
+5,"the same, one plane in a wrong class",CA32R,132.215,189.166
+5,"the same, one plane in a wrong class","CA32R, then with classes",140.385,189.293
+5,"the same, one plane in a wrong class","CA32R, then without",144.532,191.639
+5,20 rows and 20 columns,"with classes, nothing solved",6.060,6.659
+5,20 rows and 20 columns,"without, nothing solved",6.844,6.745
+5,20 rows and 20 columns,with classes,13.540,39.364
+5,20 rows and 20 columns,without,15.330,39.537
+5,20 rows and 20 columns,CA32R,58.663,74.187
+5,20 rows and 20 columns,"CA32R, then with classes",75.493,74.501
+5,20 rows and 20 columns,"CA32R, then without",60.410,74.588
+5,40 blocks in a path,"with classes, nothing solved",15.784,32.201
+5,40 blocks in a path,"without, nothing solved",17.678,32.027
+5,40 blocks in a path,with classes,31.808,90.438
+5,40 blocks in a path,without,28.715,90.090
+5,40 blocks in a path,CA32R,32.437,95.946
+5,40 blocks in a path,"CA32R, then with classes",35.028,96.277
+5,40 blocks in a path,"CA32R, then without",31.687,96.103
+5,40 blocks with two images,"with classes, nothing solved",6.568,7.754
+5,40 blocks with two images,"without, nothing solved",8.122,13.351
+5,40 blocks with two images,with classes,4.932,7.942
+5,40 blocks with two images,without,11.441,19.075
+5,40 blocks with two images,CA32R,11.225,21.865
+5,40 blocks with two images,"CA32R, then with classes",17.034,22.058
+5,40 blocks with two images,"CA32R, then without",22.549,27.594
+5,10 blocks with one bit each,"with classes, nothing solved",1.256,0.523
+5,10 blocks with one bit each,"without, nothing solved",1.448,0.687
+5,10 blocks with one bit each,with classes,1.254,0.536
+5,10 blocks with one bit each,without,1.563,0.860
+5,10 blocks with one bit each,CA32R,21.351,29.073
+5,10 blocks with one bit each,"CA32R, then with classes",21.143,29.086
+5,10 blocks with one bit each,"CA32R, then without",16.472,29.245
+5,even sums,"with classes, nothing solved",1.027,0.145
+5,even sums,"without, nothing solved",0.879,0.155
+5,even sums,with classes,0.948,0.149
+5,even sums,without,1.193,0.166
+5,even sums,CA32R,1.114,0.432
+5,even sums,"CA32R, then with classes",1.334,0.436
+5,even sums,"CA32R, then without",1.760,0.441
+5,odd sums,"with classes, nothing solved",0.939,0.145
+5,odd sums,"without, nothing solved",1.155,0.155
+5,odd sums,with classes,1.062,0.149
+5,odd sums,without,1.032,0.166
+5,odd sums,CA32R,1.366,0.432
+5,odd sums,"CA32R, then with classes",1.234,0.436
+5,odd sums,"CA32R, then without",1.348,0.441
+5,start and stop,-,0.844,0.073
+5,a wheel of 39 blocks and a hub,"with classes, nothing solved",7.973,13.398
+5,a wheel of 39 blocks and a hub,"without, nothing solved",8.159,16.374
+5,a wheel of 39 blocks and a hub,with classes,11.229,13.526
+5,a wheel of 39 blocks and a hub,without,41.588,114.718
+5,a wheel of 39 blocks and a hub,CA32R,49.647,122.445
+5,a wheel of 39 blocks and a hub,"CA32R, then with classes",58.290,122.571
+5,a wheel of 39 blocks and a hub,"CA32R, then without",46.060,122.655
+5,a wheel of 5 blocks and a hub,"with classes, nothing solved",1.411,0.249
+5,a wheel of 5 blocks and a hub,"without, nothing solved",0.949,0.305
+5,a wheel of 5 blocks and a hub,with classes,1.307,0.256
+5,a wheel of 5 blocks and a hub,without,2.099,1.420
+5,a wheel of 5 blocks and a hub,CA32R,2.154,1.339
+5,a wheel of 5 blocks and a hub,"CA32R, then with classes",2.113,1.345
+5,a wheel of 5 blocks and a hub,"CA32R, then without",2.557,1.357
+5,14 + 13 + 13 planes,"with classes, nothing solved",13.829,7.197
+5,14 + 13 + 13 planes,"without, nothing solved",39.295,8.208
+5,14 + 13 + 13 planes,with classes,142.650,517.079
+5,14 + 13 + 13 planes,without,155.664,519.101
+5,14 + 13 + 13 planes,CA32R,148.459,189.166
+5,14 + 13 + 13 planes,"CA32R, then with classes",135.919,190.628
+5,14 + 13 + 13 planes,"CA32R, then without",192.925,191.639
+5,"the same, one plane in a wrong class","with classes, nothing solved",5.256,5.072
+5,"the same, one plane in a wrong class","without, nothing solved",23.902,8.208
+5,"the same, one plane in a wrong class",with classes,3.769,5.198
+6,20 rows and 20 columns,"without, nothing solved",7.323,6.745
+6,20 rows and 20 columns,with classes,12.250,39.364
+6,20 rows and 20 columns,without,17.938,39.537
+6,20 rows and 20 columns,CA32R,59.963,74.187
+6,20 rows and 20 columns,"CA32R, then with classes",81.292,74.501
+6,20 rows and 20 columns,"CA32R, then without",67.446,74.588
+6,40 blocks in a path,"with classes, nothing solved",15.419,32.201
+6,40 blocks in a path,"without, nothing solved",19.314,32.027
+6,40 blocks in a path,with classes,28.717,90.438
+6,40 blocks in a path,without,28.808,90.090
+6,40 blocks in a path,CA32R,37.476,95.946
+6,40 blocks in a path,"CA32R, then with classes",32.485,96.277
+6,40 blocks in a path,"CA32R, then without",31.097,96.103
+6,40 blocks with two images,"with classes, nothing solved",7.008,7.754
+6,40 blocks with two images,"without, nothing solved",10.378,13.351
+6,40 blocks with two images,with classes,7.186,7.942
+6,40 blocks with two images,without,14.367,19.075
+6,40 blocks with two images,CA32R,17.179,21.865
+6,40 blocks with two images,"CA32R, then with classes",15.671,22.058
+6,40 blocks with two images,"CA32R, then without",22.541,27.594
+6,10 blocks with one bit each,"with classes, nothing solved",1.717,0.523
+6,10 blocks with one bit each,"without, nothing solved",1.400,0.687
+6,10 blocks with one bit each,with classes,1.218,0.536
+6,10 blocks with one bit each,without,1.399,0.860
+6,10 blocks with one bit each,CA32R,16.732,29.073
+6,10 blocks with one bit each,"CA32R, then with classes",17.325,29.086
+6,10 blocks with one bit each,"CA32R, then without",16.605,29.245
+6,even sums,"with classes, nothing solved",1.308,0.145
+6,even sums,"without, nothing solved",1.386,0.155
+6,even sums,with classes,1.090,0.149
+6,even sums,without,1.342,0.166
+6,even sums,CA32R,1.696,0.432
+6,even sums,"CA32R, then with classes",1.586,0.436
+6,even sums,"CA32R, then without",1.865,0.441
+6,odd sums,"with classes, nothing solved",1.003,0.145
+6,odd sums,"without, nothing solved",1.058,0.155
+6,odd sums,with classes,0.932,0.149
+6,odd sums,without,1.159,0.166
+6,odd sums,CA32R,1.473,0.432
+6,odd sums,"CA32R, then with classes",1.194,0.436
+6,odd sums,"CA32R, then without",1.345,0.441
+6,start and stop,-,0.889,0.073
+6,a wheel of 39 blocks and a hub,"with classes, nothing solved",9.833,13.398
+6,a wheel of 39 blocks and a hub,"without, nothing solved",7.505,16.374
+6,a wheel of 39 blocks and a hub,with classes,9.169,13.526
+6,a wheel of 39 blocks and a hub,without,37.917,114.718
+6,a wheel of 39 blocks and a hub,CA32R,44.516,122.445
+6,a wheel of 39 blocks and a hub,"CA32R, then with classes",56.129,122.571
+6,a wheel of 39 blocks and a hub,"CA32R, then without",46.035,122.655
+6,a wheel of 5 blocks and a hub,"with classes, nothing solved",1.377,0.249
+6,a wheel of 5 blocks and a hub,"without, nothing solved",1.094,0.305
+6,a wheel of 5 blocks and a hub,with classes,1.417,0.256
+6,a wheel of 5 blocks and a hub,without,1.756,1.420
+6,a wheel of 5 blocks and a hub,CA32R,2.020,1.339
+6,a wheel of 5 blocks and a hub,"CA32R, then with classes",1.616,1.345
+6,a wheel of 5 blocks and a hub,"CA32R, then without",1.669,1.357
+6,14 + 13 + 13 planes,"with classes, nothing solved",17.131,7.197
+6,14 + 13 + 13 planes,"without, nothing solved",27.673,8.208
+6,14 + 13 + 13 planes,with classes,170.899,517.079
+6,14 + 13 + 13 planes,without,146.264,519.101
+6,14 + 13 + 13 planes,CA32R,127.524,189.166
+6,14 + 13 + 13 planes,"CA32R, then with classes",141.281,190.628
+6,14 + 13 + 13 planes,"CA32R, then without",163.656,191.639
+6,"the same, one plane in a wrong class","with classes, nothing solved",4.013,5.072
+6,"the same, one plane in a wrong class","without, nothing solved",21.758,8.208
+6,"the same, one plane in a wrong class",with classes,4.839,5.198
+6,"the same, one plane in a wrong class",without,165.238,519.101
+6,"the same, one plane in a wrong class",CA32R,129.608,189.166
+6,"the same, one plane in a wrong class","CA32R, then with classes",124.390,189.293
+6,"the same, one plane in a wrong class","CA32R, then without",145.793,191.639
+6,20 rows and 20 columns,"with classes, nothing solved",6.243,6.659
+7,20 rows and 20 columns,"CA32R, then without",93.579,74.588
+7,40 blocks in a path,"with classes, nothing solved",14.755,32.201
+7,40 blocks in a path,"without, nothing solved",22.771,32.027
+7,40 blocks in a path,with classes,28.647,90.438
+7,40 blocks in a path,without,37.170,90.090
+7,40 blocks in a path,CA32R,38.103,95.946
+7,40 blocks in a path,"CA32R, then with classes",38.261,96.277
+7,40 blocks in a path,"CA32R, then without",29.747,96.103
+7,40 blocks with two images,"with classes, nothing solved",4.516,7.754
+7,40 blocks with two images,"without, nothing solved",10.802,13.351
+7,40 blocks with two images,with classes,6.363,7.942
+7,40 blocks with two images,without,16.587,19.075
+7,40 blocks with two images,CA32R,13.389,21.865
+7,40 blocks with two images,"CA32R, then with classes",18.377,22.058
+7,40 blocks with two images,"CA32R, then without",15.602,27.594
+7,10 blocks with one bit each,"with classes, nothing solved",1.055,0.523
+7,10 blocks with one bit each,"without, nothing solved",1.477,0.687
+7,10 blocks with one bit each,with classes,1.167,0.536
+7,10 blocks with one bit each,without,1.584,0.860
+7,10 blocks with one bit each,CA32R,22.353,29.073
+7,10 blocks with one bit each,"CA32R, then with classes",16.385,29.086
+7,10 blocks with one bit each,"CA32R, then without",21.088,29.245
+7,even sums,"with classes, nothing solved",1.598,0.145
+7,even sums,"without, nothing solved",0.834,0.155
+7,even sums,with classes,1.112,0.149
+7,even sums,without,1.045,0.166
+7,even sums,CA32R,1.353,0.432
+7,even sums,"CA32R, then with classes",1.570,0.436
+7,even sums,"CA32R, then without",1.151,0.441
+7,odd sums,"with classes, nothing solved",1.637,0.145
+7,odd sums,"without, nothing solved",1.286,0.155
+7,odd sums,with classes,0.938,0.149
+7,odd sums,without,1.213,0.166
+7,odd sums,CA32R,1.367,0.432
+7,odd sums,"CA32R, then with classes",1.691,0.436
+7,odd sums,"CA32R, then without",1.940,0.441
+7,start and stop,-,0.914,0.073
+7,a wheel of 39 blocks and a hub,"with classes, nothing solved",9.354,13.398
+7,a wheel of 39 blocks and a hub,"without, nothing solved",10.010,16.374
+7,a wheel of 39 blocks and a hub,with classes,10.078,13.526
+7,a wheel of 39 blocks and a hub,without,34.129,114.718
+7,a wheel of 39 blocks and a hub,CA32R,41.756,122.445
+7,a wheel of 39 blocks and a hub,"CA32R, then with classes",55.654,122.571
+7,a wheel of 39 blocks and a hub,"CA32R, then without",38.829,122.655
+7,a wheel of 5 blocks and a hub,"with classes, nothing solved",1.225,0.249
+7,a wheel of 5 blocks and a hub,"without, nothing solved",1.187,0.305
+7,a wheel of 5 blocks and a hub,with classes,1.017,0.256
+7,a wheel of 5 blocks and a hub,without,2.552,1.420
+7,a wheel of 5 blocks and a hub,CA32R,1.720,1.339
+7,a wheel of 5 blocks and a hub,"CA32R, then with classes",1.862,1.345
+7,a wheel of 5 blocks and a hub,"CA32R, then without",1.846,1.357
+7,14 + 13 + 13 planes,"with classes, nothing solved",12.449,7.197
+7,14 + 13 + 13 planes,"without, nothing solved",21.244,8.208
+7,14 + 13 + 13 planes,with classes,177.801,517.079
+7,14 + 13 + 13 planes,without,189.437,519.101
+7,14 + 13 + 13 planes,CA32R,127.299,189.166
+7,14 + 13 + 13 planes,"CA32R, then with classes",136.120,190.628
+7,14 + 13 + 13 planes,"CA32R, then without",151.233,191.639
+7,"the same, one plane in a wrong class","with classes, nothing solved",4.530,5.072
+7,"the same, one plane in a wrong class","without, nothing solved",21.950,8.208
+7,"the same, one plane in a wrong class",with classes,5.006,5.198
+7,"the same, one plane in a wrong class",without,145.070,519.101
+7,"the same, one plane in a wrong class",CA32R,132.215,189.166
+7,"the same, one plane in a wrong class","CA32R, then with classes",127.328,189.293
+7,"the same, one plane in a wrong class","CA32R, then without",143.178,191.639
+7,20 rows and 20 columns,"with classes, nothing solved",6.112,6.659
+7,20 rows and 20 columns,"without, nothing solved",6.118,6.745
+7,20 rows and 20 columns,with classes,15.164,39.364
+7,20 rows and 20 columns,without,15.447,39.537
+7,20 rows and 20 columns,CA32R,58.876,74.187
+7,20 rows and 20 columns,"CA32R, then with classes",59.088,74.501
