@@ -1,0 +1,11 @@
+3,000 requests with up to four statements, x up to 4: supported or not, rows and order as the model says
+  names 1,833, a guard 556, unsupported 611
+  196 of them unsupported in CA35Q's caller; it gives the same reply to all others that are supported
+  909 replies incomplete; in every request the ordinary search and the three ways with the solver give one reply
+5 malformed requests refused
+
+one exclusion among many branches: guard 8 5
+the same, but a second exclusion selected: guard 8 5
+few branches, a long z: guard 1 1
+the same, the second exclusion selected: guard 1 1
+forced by the target: guard 30 30
