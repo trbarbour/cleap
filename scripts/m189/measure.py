@@ -35,7 +35,7 @@ SIDES = ("command", "plain", "retry", "whole")
 TIMED = ("plain", "retry", "whole")
 FAR = 160
 """A number of an input is looked for up to here. Beyond, no guard of any request changes any more."""
-HEAD = "import Trial\nopen Cleap.Std (N)\nopen Cleap.Bridge Cleap.Bridge.NegTable\nset_option maxRecDepth 100000\n"
+HEAD = "import Trial\nopen Cleap.Std\nopen Cleap.Bridge Cleap.Bridge.NegTable\nset_option maxRecDepth 100000\n"
 Record = dict[str, Any]
 Ways = Callable[[Point], frozenset[int]]
 
@@ -109,7 +109,11 @@ def draw(out: Path) -> None:
 
 
 def lean(out: Path, name: str, some: list[Request], sides: tuple[str, ...]) -> list[Record]:
+    """What Lean says. A file that was finished before isn't run again."""
     path = out / f"{name}.lean"
+    done = path.with_suffix(".done")
+    if done.exists():
+        return [json.loads(x) for x in done.read_text().splitlines()]
     path.write_text(HEAD + "".join(f'{r.declared}m189 "{r.key}" {len(r.names)} "{",".join(sides)}" {r.lean}\n' for r in some))
     ran = subprocess.run(["lake", "env", "lean", "-Dbackward.match.sparseCases=false", str(path)], cwd=HERE, capture_output=True, text=True, check=False)
     path.with_suffix(".log").write_text(ran.stdout + ran.stderr)
@@ -117,6 +121,7 @@ def lean(out: Path, name: str, some: list[Request], sides: tuple[str, ...]) -> l
         sys.exit(f"{path}: {(ran.stdout + ran.stderr)[-3000:]}")
     got = [json.loads(x.removeprefix("M189\t")) for x in ran.stdout.splitlines() if x.startswith("M189\t")]
     assert len(got) == sum(len(r.names) for r in some) * len(sides), path
+    write(done, got)
     return got
 
 
@@ -310,8 +315,18 @@ def times(out: Path) -> None:
         print(f"\n{s}: more than 100 ms slower than plain: " + (", ".join(f"{k[0]} input {k[1]} {ms[*k, 'plain']:.0f} -> {ms[*k, s]:.0f}" for d, k in slow if d > 100) or "none") + f"\n  more than 100 ms faster: {sum(d < -100 for d, _ in slow)}")
 
 
+def compared(out: Path) -> bool:
+    """Whether the command says today what step M180's record has. The record's file isn't touched."""
+    old = {(r["key"], i["input"]): i for r in map(json.loads, (HERE.parent / "m180" / "runs.jsonl").read_text().splitlines()) for i in r["inputs"]}
+    now = {(r["key"], r["input"]): r for r in records(out, "lines") if r["side"] == "command" and r["said"] == "no"}
+    same = [t for t in now if t in old and all(old[t][d][f] == now[t][d][f] for d in ("up", "less") for f in ("kind", "n", "least", "way", "searches"))]
+    other, added = sorted(t for t in now if t in old and t not in same), sorted(t for t in now if t not in old)
+    print(f"## Step M180's record\n\n{len(same)} lines as recorded, with the same number of searches; others: {other}; without a record, because the plain reply was open then: {added}\n")
+    return not other
+
+
 def tables(out: Path) -> None:
-    good = [judged("Step M180's requests", recorded(), records(out, "lines")), judged("The new desks", new(), records(out, "desks"))]
+    good = [judged("Step M180's requests", recorded(), records(out, "lines")), judged("The new desks", new(), records(out, "desks")), compared(out)]
     if list(out.glob("time-*")):
         times(out)
     if not all(good):
