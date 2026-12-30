@@ -82,7 +82,7 @@ class Region:
         self.open = [d for d in SERVERS if d not in done]
         self.guard = [w for w in protected() if w in self.free]
 
-    def bound(self, omit=(), stay=(), some=()):
+    def bound(self, omit=(), stay=(), some=(), weights=False):
         """The checked bound, and the solution. `some`: one of these tails is missing."""
         import highspy
         import numpy as np
@@ -124,6 +124,8 @@ class Region:
         total = sum(weight) + price * (len(some) - 1 if some else 0)
         assert total > 0
         value = total / top + len(stay)
+        if weights:
+            return {d: v * 0xFFFF // top for d, v in zip(demands, weight)}
         return value, -(-total // top) + len(stay), x
 
 
@@ -292,6 +294,21 @@ def walk(r, seconds, seed):
     note("end: ")
 
 
+def few(r, least, out):
+    """Few cases that show a bound for Lean: the best protected tails, one missing and those before it there, and at last all of them there."""
+    need = least - 1 + 0.06  # Weights of 16 bits lose a little.
+    with Pool(4) as pool:
+        alone = dict(zip(r.guard, pool.map(solve, [([w], []) for w in r.guard], chunksize=1)))
+        order = sorted(r.guard, key=lambda w: (-alone[w][0], w))
+        sizes = [n for n in range(1, 57) if n % 4 == 0]
+        there = dict(zip(sizes, pool.map(solve, [([], order[:n]) for n in sizes], chunksize=1)))
+    print("alone:", [round(alone[w][0], 2) for w in order])
+    print("the first there:", {n: round(v[0], 2) for n, v in there.items()})
+    n = next((n for n in sizes if there[n][0] >= need), None)
+    Path(out).write_text(json.dumps({"order": order, "alone": [alone[w][0] for w in order], "there": {n: v[0] for n, v in there.items()}}))
+    print(f"{least}: {n} tails there")
+
+
 if __name__ == "__main__":
     assert __debug__, "assertions are needed"
     command, *files = sys.argv[1:3 + 1]
@@ -305,5 +322,7 @@ if __name__ == "__main__":
         deep(HERE, float(more[0]), more[1], more[2])
     elif command == "check":
         check(HERE, more[0])
+    elif command == "few":
+        few(HERE, int(more[0]), more[1])
     elif command == "walk":
         walk(HERE, float(more[0]), int(more[1]))
