@@ -48,8 +48,8 @@ Lean's kernel computes the table (`counts`, `classes`, `triples_left`). The scri
 
 **First unmet obligation**: 30 classes. 17 of them have three common fields, and 13 have fewer. They are to be excluded in a second part, with searches on six fields. A search outside Lean suggests how:
 
-* it found no three faces with only the empty list that agree, which would exclude the 17 classes at once;
-* for the others it found no table with tails of up to six fields. For the larger classes only samples of the orders were tried.
+* for the 17 classes with three common fields it found no table, already with the tails of up to six fields, for all orders of the lists;
+* for the others it found none either, but for the larger classes only samples of the orders were tried.
 
 Neither is a proof, and no theorem uses it.
 
