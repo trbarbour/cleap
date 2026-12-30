@@ -1,0 +1,344 @@
+round,request,way and allowance,elapsed ms,allocated MB
+1,a wheel of 5 blocks and a hub,no classes | 35,1.551,1.379
+1,a wheel of 5 blocks and a hub,CA34H's whole verdict | 35,2.045,1.432
+1,14 + 13 + 13 planes,CA33F | 2898,992.445,837.840
+1,14 + 13 + 13 planes,classes given | 2898,910.711,841.560
+1,14 + 13 + 13 planes,no classes | 2898,1118.275,842.270
+1,14 + 13 + 13 planes,CA34H's whole verdict | 2898,2391.128,1006.195
+1,14 + 13 + 13 planes,CA33F | 10660,1098.236,856.889
+1,14 + 13 + 13 planes,classes given | 10660,761.227,841.995
+1,14 + 13 + 13 planes,no classes | 10660,1419.238,843.888
+1,14 + 13 + 13 planes,CA34H's whole verdict | 10660,2478.188,1010.026
+1,the planes beside a wheel of 5 blocks and a hub,CA33F | 16215,1503.479,1479.835
+1,the planes beside a wheel of 5 blocks and a hub,classes given | 16215,1065.903,1481.994
+1,the planes beside a wheel of 5 blocks and a hub,no classes | 16215,1066.526,1448.530
+1,the planes beside a wheel of 5 blocks and a hub,CA34H's whole verdict | 16215,1873.799,1597.670
+1,the planes and a newer block that crosses them,CA33F | 11480,699.084,923.921
+1,the planes and a newer block that crosses them,classes given | 11480,934.917,925.580
+1,the planes and a newer block that crosses them,no classes | 11480,697.511,925.783
+1,the planes and a newer block that crosses them,CA34H's whole verdict | 11480,674.120,924.310
+1,the planes and an older block that crosses them,CA33F | 11480,837.978,988.386
+1,the planes and an older block that crosses them,classes given | 11480,979.106,990.058
+1,the planes and an older block that crosses them,no classes | 11480,937.818,989.289
+1,the planes and an older block that crosses them,CA34H's whole verdict | 11480,802.435,988.844
+1,40 lines in five directions,CA33F | 10660,447.528,588.962
+1,40 lines in five directions,classes given | 10660,569.942,590.184
+1,40 lines in five directions,no classes | 10660,488.001,589.952
+1,40 lines in five directions,CA34H's whole verdict | 10660,435.406,589.179
+1,40 blocks in a path,CA33F | 10660,31.758,96.041
+1,40 blocks in a path,classes given | 10660,33.353,94.454
+1,40 blocks in a path,no classes | 10660,39.319,94.474
+1,40 blocks in a path,CA34H's whole verdict | 10660,41.851,94.252
+1,40 blocks with two images,CA33F | 10660,16.256,21.888
+1,40 blocks with two images,classes given | 10660,12.727,22.337
+1,40 blocks with two images,no classes | 10660,12.561,22.201
+1,40 blocks with two images,CA34H's whole verdict | 10660,12.632,21.865
+1,10 blocks with one bit each,CA33F | 165,20.008,29.121
+1,10 blocks with one bit each,classes given | 165,21.100,29.184
+1,10 blocks with one bit each,no classes | 165,21.118,29.177
+1,10 blocks with one bit each,CA34H's whole verdict | 165,16.321,29.196
+1,odd sums,CA33F | 10,1.513,0.439
+1,odd sums,classes given | 10,1.622,0.448
+1,odd sums,no classes | 10,2.007,0.451
+1,odd sums,CA34H's whole verdict | 10,1.284,0.453
+1,start and stop,- | -,0.698,0.073
+1,a wheel of 39 blocks and a hub,CA33F | 10660,39.397,122.555
+1,a wheel of 39 blocks and a hub,classes given | 10660,49.377,123.171
+1,a wheel of 39 blocks and a hub,no classes | 10660,52.151,123.100
+1,a wheel of 39 blocks and a hub,CA34H's whole verdict | 10660,42.603,123.240
+1,a wheel of 5 blocks and a hub,CA33F | 35,1.584,1.347
+1,a wheel of 5 blocks and a hub,classes given | 35,2.027,1.363
+2,14 + 13 + 13 planes,classes given | 10660,774.796,841.995
+2,14 + 13 + 13 planes,no classes | 10660,899.589,843.888
+2,14 + 13 + 13 planes,CA34H's whole verdict | 10660,1531.296,1010.026
+2,the planes beside a wheel of 5 blocks and a hub,CA33F | 16215,1051.684,1479.835
+2,the planes beside a wheel of 5 blocks and a hub,classes given | 16215,1102.786,1481.994
+2,the planes beside a wheel of 5 blocks and a hub,no classes | 16215,1034.506,1448.530
+2,the planes beside a wheel of 5 blocks and a hub,CA34H's whole verdict | 16215,2030.975,1597.670
+2,the planes and a newer block that crosses them,CA33F | 11480,744.843,923.921
+2,the planes and a newer block that crosses them,classes given | 11480,1033.453,925.580
+2,the planes and a newer block that crosses them,no classes | 11480,984.676,925.783
+2,the planes and a newer block that crosses them,CA34H's whole verdict | 11480,749.557,924.310
+2,the planes and an older block that crosses them,CA33F | 11480,1006.147,988.386
+2,the planes and an older block that crosses them,classes given | 11480,811.751,990.058
+2,the planes and an older block that crosses them,no classes | 11480,919.195,989.289
+2,the planes and an older block that crosses them,CA34H's whole verdict | 11480,1091.646,988.844
+2,40 lines in five directions,CA33F | 10660,472.055,588.962
+2,40 lines in five directions,classes given | 10660,743.403,590.184
+2,40 lines in five directions,no classes | 10660,432.317,589.952
+2,40 lines in five directions,CA34H's whole verdict | 10660,550.446,589.179
+2,40 blocks in a path,CA33F | 10660,43.569,96.041
+2,40 blocks in a path,classes given | 10660,42.674,94.454
+2,40 blocks in a path,no classes | 10660,27.615,94.474
+2,40 blocks in a path,CA34H's whole verdict | 10660,31.574,94.252
+2,40 blocks with two images,CA33F | 10660,12.415,21.888
+2,40 blocks with two images,classes given | 10660,14.028,22.337
+2,40 blocks with two images,no classes | 10660,13.296,22.201
+2,40 blocks with two images,CA34H's whole verdict | 10660,12.524,21.865
+2,10 blocks with one bit each,CA33F | 165,17.151,29.121
+2,10 blocks with one bit each,classes given | 165,19.121,29.184
+2,10 blocks with one bit each,no classes | 165,16.105,29.177
+2,10 blocks with one bit each,CA34H's whole verdict | 165,19.178,29.196
+2,odd sums,CA33F | 10,1.051,0.439
+2,odd sums,classes given | 10,1.202,0.448
+2,odd sums,no classes | 10,1.636,0.451
+2,odd sums,CA34H's whole verdict | 10,1.585,0.453
+2,start and stop,- | -,0.666,0.073
+2,a wheel of 39 blocks and a hub,CA33F | 10660,49.497,122.555
+2,a wheel of 39 blocks and a hub,classes given | 10660,50.513,123.171
+2,a wheel of 39 blocks and a hub,no classes | 10660,57.522,123.100
+2,a wheel of 39 blocks and a hub,CA34H's whole verdict | 10660,41.273,123.240
+2,a wheel of 5 blocks and a hub,CA33F | 35,2.494,1.347
+2,a wheel of 5 blocks and a hub,classes given | 35,1.675,1.363
+2,a wheel of 5 blocks and a hub,no classes | 35,1.924,1.379
+2,a wheel of 5 blocks and a hub,CA34H's whole verdict | 35,1.948,1.432
+2,14 + 13 + 13 planes,CA33F | 2898,840.864,837.840
+2,14 + 13 + 13 planes,classes given | 2898,1114.513,841.560
+2,14 + 13 + 13 planes,no classes | 2898,804.543,842.270
+2,14 + 13 + 13 planes,CA34H's whole verdict | 2898,2319.085,1006.195
+2,14 + 13 + 13 planes,CA33F | 10660,799.745,856.889
+3,the planes and a newer block that crosses them,CA33F | 11480,935.211,923.921
+3,the planes and a newer block that crosses them,classes given | 11480,741.095,925.580
+3,the planes and a newer block that crosses them,no classes | 11480,1022.137,925.783
+3,the planes and a newer block that crosses them,CA34H's whole verdict | 11480,916.511,924.310
+3,the planes and an older block that crosses them,CA33F | 11480,807.197,988.386
+3,the planes and an older block that crosses them,classes given | 11480,821.513,990.058
+3,the planes and an older block that crosses them,no classes | 11480,865.853,989.289
+3,the planes and an older block that crosses them,CA34H's whole verdict | 11480,1202.685,988.844
+3,40 lines in five directions,CA33F | 10660,417.277,588.962
+3,40 lines in five directions,classes given | 10660,858.619,590.184
+3,40 lines in five directions,no classes | 10660,672.321,589.952
+3,40 lines in five directions,CA34H's whole verdict | 10660,430.881,589.179
+3,40 blocks in a path,CA33F | 10660,42.296,96.041
+3,40 blocks in a path,classes given | 10660,27.936,94.454
+3,40 blocks in a path,no classes | 10660,28.649,94.474
+3,40 blocks in a path,CA34H's whole verdict | 10660,38.439,94.252
+3,40 blocks with two images,CA33F | 10660,12.580,21.888
+3,40 blocks with two images,classes given | 10660,13.149,22.337
+3,40 blocks with two images,no classes | 10660,18.469,22.201
+3,40 blocks with two images,CA34H's whole verdict | 10660,19.255,21.865
+3,10 blocks with one bit each,CA33F | 165,15.832,29.121
+3,10 blocks with one bit each,classes given | 165,21.201,29.184
+3,10 blocks with one bit each,no classes | 165,16.104,29.177
+3,10 blocks with one bit each,CA34H's whole verdict | 165,18.044,29.196
+3,odd sums,CA33F | 10,1.643,0.439
+3,odd sums,classes given | 10,1.341,0.448
+3,odd sums,no classes | 10,1.638,0.451
+3,odd sums,CA34H's whole verdict | 10,1.080,0.453
+3,start and stop,- | -,0.791,0.073
+3,a wheel of 39 blocks and a hub,CA33F | 10660,47.271,122.555
+3,a wheel of 39 blocks and a hub,classes given | 10660,38.297,123.171
+3,a wheel of 39 blocks and a hub,no classes | 10660,40.354,123.100
+3,a wheel of 39 blocks and a hub,CA34H's whole verdict | 10660,69.466,123.240
+3,a wheel of 5 blocks and a hub,CA33F | 35,1.890,1.347
+3,a wheel of 5 blocks and a hub,classes given | 35,2.180,1.363
+3,a wheel of 5 blocks and a hub,no classes | 35,2.031,1.379
+3,a wheel of 5 blocks and a hub,CA34H's whole verdict | 35,1.812,1.432
+3,14 + 13 + 13 planes,CA33F | 2898,746.204,837.840
+3,14 + 13 + 13 planes,classes given | 2898,748.100,841.560
+3,14 + 13 + 13 planes,no classes | 2898,749.745,842.270
+3,14 + 13 + 13 planes,CA34H's whole verdict | 2898,1548.733,1006.195
+3,14 + 13 + 13 planes,CA33F | 10660,843.170,856.889
+3,14 + 13 + 13 planes,classes given | 10660,746.060,841.995
+3,14 + 13 + 13 planes,no classes | 10660,753.739,843.888
+3,14 + 13 + 13 planes,CA34H's whole verdict | 10660,1550.795,1010.026
+3,the planes beside a wheel of 5 blocks and a hub,CA33F | 16215,1038.244,1479.835
+3,the planes beside a wheel of 5 blocks and a hub,classes given | 16215,1030.848,1481.994
+3,the planes beside a wheel of 5 blocks and a hub,no classes | 16215,1016.413,1448.530
+3,the planes beside a wheel of 5 blocks and a hub,CA34H's whole verdict | 16215,1879.822,1597.670
+4,the planes and an older block that crosses them,CA34H's whole verdict | 11480,918.549,988.844
+4,40 lines in five directions,CA33F | 10660,611.159,588.962
+4,40 lines in five directions,classes given | 10660,419.017,590.184
+4,40 lines in five directions,no classes | 10660,439.002,589.952
+4,40 lines in five directions,CA34H's whole verdict | 10660,411.338,589.179
+4,40 blocks in a path,CA33F | 10660,31.052,96.041
+4,40 blocks in a path,classes given | 10660,28.854,94.454
+4,40 blocks in a path,no classes | 10660,43.747,94.474
+4,40 blocks in a path,CA34H's whole verdict | 10660,31.002,94.252
+4,40 blocks with two images,CA33F | 10660,17.979,21.888
+4,40 blocks with two images,classes given | 10660,12.790,22.337
+4,40 blocks with two images,no classes | 10660,12.532,22.201
+4,40 blocks with two images,CA34H's whole verdict | 10660,11.322,21.865
+4,10 blocks with one bit each,CA33F | 165,20.426,29.121
+4,10 blocks with one bit each,classes given | 165,22.143,29.184
+4,10 blocks with one bit each,no classes | 165,20.757,29.177
+4,10 blocks with one bit each,CA34H's whole verdict | 165,15.982,29.196
+4,odd sums,CA33F | 10,1.084,0.439
+4,odd sums,classes given | 10,1.063,0.448
+4,odd sums,no classes | 10,1.067,0.451
+4,odd sums,CA34H's whole verdict | 10,1.038,0.453
+4,start and stop,- | -,0.640,0.073
+4,a wheel of 39 blocks and a hub,CA33F | 10660,38.631,122.555
+4,a wheel of 39 blocks and a hub,classes given | 10660,40.333,123.171
+4,a wheel of 39 blocks and a hub,no classes | 10660,39.052,123.100
+4,a wheel of 39 blocks and a hub,CA34H's whole verdict | 10660,42.832,123.240
+4,a wheel of 5 blocks and a hub,CA33F | 35,1.999,1.347
+4,a wheel of 5 blocks and a hub,classes given | 35,1.475,1.363
+4,a wheel of 5 blocks and a hub,no classes | 35,1.956,1.379
+4,a wheel of 5 blocks and a hub,CA34H's whole verdict | 35,2.102,1.432
+4,14 + 13 + 13 planes,CA33F | 2898,726.488,837.840
+4,14 + 13 + 13 planes,classes given | 2898,767.315,841.560
+4,14 + 13 + 13 planes,no classes | 2898,1156.035,842.270
+4,14 + 13 + 13 planes,CA34H's whole verdict | 2898,1644.105,1006.195
+4,14 + 13 + 13 planes,CA33F | 10660,791.827,856.889
+4,14 + 13 + 13 planes,classes given | 10660,783.489,841.995
+4,14 + 13 + 13 planes,no classes | 10660,758.983,843.888
+4,14 + 13 + 13 planes,CA34H's whole verdict | 10660,1511.778,1010.026
+4,the planes beside a wheel of 5 blocks and a hub,CA33F | 16215,1037.583,1479.835
+4,the planes beside a wheel of 5 blocks and a hub,classes given | 16215,1036.741,1481.994
+4,the planes beside a wheel of 5 blocks and a hub,no classes | 16215,1015.036,1448.530
+4,the planes beside a wheel of 5 blocks and a hub,CA34H's whole verdict | 16215,2701.130,1597.670
+4,the planes and a newer block that crosses them,CA33F | 11480,704.459,923.921
+4,the planes and a newer block that crosses them,classes given | 11480,761.442,925.580
+4,the planes and a newer block that crosses them,no classes | 11480,887.163,925.783
+4,the planes and a newer block that crosses them,CA34H's whole verdict | 11480,769.073,924.310
+4,the planes and an older block that crosses them,CA33F | 11480,812.058,988.386
+4,the planes and an older block that crosses them,classes given | 11480,818.070,990.058
+4,the planes and an older block that crosses them,no classes | 11480,869.890,989.289
+5,40 blocks in a path,no classes | 10660,29.132,94.474
+5,40 blocks in a path,CA34H's whole verdict | 10660,30.552,94.252
+5,40 blocks with two images,CA33F | 10660,12.487,21.888
+5,40 blocks with two images,classes given | 10660,12.398,22.337
+5,40 blocks with two images,no classes | 10660,15.277,22.201
+5,40 blocks with two images,CA34H's whole verdict | 10660,11.959,21.865
+5,10 blocks with one bit each,CA33F | 165,15.600,29.121
+5,10 blocks with one bit each,classes given | 165,16.685,29.184
+5,10 blocks with one bit each,no classes | 165,22.006,29.177
+5,10 blocks with one bit each,CA34H's whole verdict | 165,16.076,29.196
+5,odd sums,CA33F | 10,1.567,0.439
+5,odd sums,classes given | 10,1.239,0.448
+5,odd sums,no classes | 10,1.447,0.451
+5,odd sums,CA34H's whole verdict | 10,1.272,0.453
+5,start and stop,- | -,0.768,0.073
+5,a wheel of 39 blocks and a hub,CA33F | 10660,48.195,122.555
+5,a wheel of 39 blocks and a hub,classes given | 10660,39.959,123.171
+5,a wheel of 39 blocks and a hub,no classes | 10660,55.626,123.100
+5,a wheel of 39 blocks and a hub,CA34H's whole verdict | 10660,42.675,123.240
+5,a wheel of 5 blocks and a hub,CA33F | 35,1.886,1.347
+5,a wheel of 5 blocks and a hub,classes given | 35,1.606,1.363
+5,a wheel of 5 blocks and a hub,no classes | 35,1.630,1.379
+5,a wheel of 5 blocks and a hub,CA34H's whole verdict | 35,1.613,1.432
+5,14 + 13 + 13 planes,CA33F | 2898,716.275,837.840
+5,14 + 13 + 13 planes,classes given | 2898,756.576,841.560
+5,14 + 13 + 13 planes,no classes | 2898,745.585,842.270
+5,14 + 13 + 13 planes,CA34H's whole verdict | 2898,1502.751,1006.195
+5,14 + 13 + 13 planes,CA33F | 10660,1572.738,856.889
+5,14 + 13 + 13 planes,classes given | 10660,792.383,841.995
+5,14 + 13 + 13 planes,no classes | 10660,780.981,843.888
+5,14 + 13 + 13 planes,CA34H's whole verdict | 10660,1639.967,1010.026
+5,the planes beside a wheel of 5 blocks and a hub,CA33F | 16215,1054.469,1479.835
+5,the planes beside a wheel of 5 blocks and a hub,classes given | 16215,1052.003,1481.994
+5,the planes beside a wheel of 5 blocks and a hub,no classes | 16215,1280.096,1448.530
+5,the planes beside a wheel of 5 blocks and a hub,CA34H's whole verdict | 16215,1879.686,1597.670
+5,the planes and a newer block that crosses them,CA33F | 11480,691.185,923.921
+5,the planes and a newer block that crosses them,classes given | 11480,688.956,925.580
+5,the planes and a newer block that crosses them,no classes | 11480,698.637,925.783
+5,the planes and a newer block that crosses them,CA34H's whole verdict | 11480,669.959,924.310
+5,the planes and an older block that crosses them,CA33F | 11480,809.545,988.386
+5,the planes and an older block that crosses them,classes given | 11480,804.446,990.058
+5,the planes and an older block that crosses them,no classes | 11480,927.888,989.289
+5,the planes and an older block that crosses them,CA34H's whole verdict | 11480,986.712,988.844
+5,40 lines in five directions,CA33F | 10660,426.016,588.962
+5,40 lines in five directions,classes given | 10660,442.579,590.184
+5,40 lines in five directions,no classes | 10660,424.198,589.952
+5,40 lines in five directions,CA34H's whole verdict | 10660,538.917,589.179
+5,40 blocks in a path,CA33F | 10660,31.843,96.041
+5,40 blocks in a path,classes given | 10660,42.065,94.454
+6,10 blocks with one bit each,classes given | 165,21.529,29.184
+6,10 blocks with one bit each,no classes | 165,16.490,29.177
+6,10 blocks with one bit each,CA34H's whole verdict | 165,16.336,29.196
+6,odd sums,CA33F | 10,1.064,0.439
+6,odd sums,classes given | 10,0.975,0.448
+6,odd sums,no classes | 10,1.123,0.451
+6,odd sums,CA34H's whole verdict | 10,1.299,0.453
+6,start and stop,- | -,0.821,0.073
+6,a wheel of 39 blocks and a hub,CA33F | 10660,39.975,122.555
+6,a wheel of 39 blocks and a hub,classes given | 10660,40.234,123.171
+6,a wheel of 39 blocks and a hub,no classes | 10660,39.207,123.100
+6,a wheel of 39 blocks and a hub,CA34H's whole verdict | 10660,43.729,123.240
+6,a wheel of 5 blocks and a hub,CA33F | 35,2.169,1.347
+6,a wheel of 5 blocks and a hub,classes given | 35,2.078,1.363
+6,a wheel of 5 blocks and a hub,no classes | 35,1.364,1.379
+6,a wheel of 5 blocks and a hub,CA34H's whole verdict | 35,1.527,1.432
+6,14 + 13 + 13 planes,CA33F | 2898,741.433,837.840
+6,14 + 13 + 13 planes,classes given | 2898,809.508,841.560
+6,14 + 13 + 13 planes,no classes | 2898,747.476,842.270
+6,14 + 13 + 13 planes,CA34H's whole verdict | 2898,1508.818,1006.195
+6,14 + 13 + 13 planes,CA33F | 10660,790.716,856.889
+6,14 + 13 + 13 planes,classes given | 10660,767.450,841.995
+6,14 + 13 + 13 planes,no classes | 10660,779.346,843.888
+6,14 + 13 + 13 planes,CA34H's whole verdict | 10660,1530.399,1010.026
+6,the planes beside a wheel of 5 blocks and a hub,CA33F | 16215,1035.810,1479.835
+6,the planes beside a wheel of 5 blocks and a hub,classes given | 16215,1140.574,1481.994
+6,the planes beside a wheel of 5 blocks and a hub,no classes | 16215,1005.816,1448.530
+6,the planes beside a wheel of 5 blocks and a hub,CA34H's whole verdict | 16215,1861.087,1597.670
+6,the planes and a newer block that crosses them,CA33F | 11480,693.593,923.921
+6,the planes and a newer block that crosses them,classes given | 11480,686.504,925.580
+6,the planes and a newer block that crosses them,no classes | 11480,776.249,925.783
+6,the planes and a newer block that crosses them,CA34H's whole verdict | 11480,684.617,924.310
+6,the planes and an older block that crosses them,CA33F | 11480,788.079,988.386
+6,the planes and an older block that crosses them,classes given | 11480,804.482,990.058
+6,the planes and an older block that crosses them,no classes | 11480,974.576,989.289
+6,the planes and an older block that crosses them,CA34H's whole verdict | 11480,807.131,988.844
+6,40 lines in five directions,CA33F | 10660,418.568,588.962
+6,40 lines in five directions,classes given | 10660,419.303,590.184
+6,40 lines in five directions,no classes | 10660,420.369,589.952
+6,40 lines in five directions,CA34H's whole verdict | 10660,430.774,589.179
+6,40 blocks in a path,CA33F | 10660,31.878,96.041
+6,40 blocks in a path,classes given | 10660,40.740,94.454
+6,40 blocks in a path,no classes | 10660,32.082,94.474
+6,40 blocks in a path,CA34H's whole verdict | 10660,27.829,94.252
+6,40 blocks with two images,CA33F | 10660,11.509,21.888
+6,40 blocks with two images,classes given | 10660,12.551,22.337
+6,40 blocks with two images,no classes | 10660,12.120,22.201
+6,40 blocks with two images,CA34H's whole verdict | 10660,12.281,21.865
+6,10 blocks with one bit each,CA33F | 165,15.811,29.121
+7,start and stop,- | -,0.691,0.073
+7,a wheel of 39 blocks and a hub,CA33F | 10660,36.758,122.555
+7,a wheel of 39 blocks and a hub,classes given | 10660,53.477,123.171
+7,a wheel of 39 blocks and a hub,no classes | 10660,40.025,123.100
+7,a wheel of 39 blocks and a hub,CA34H's whole verdict | 10660,45.170,123.240
+7,a wheel of 5 blocks and a hub,CA33F | 35,1.671,1.347
+7,a wheel of 5 blocks and a hub,classes given | 35,1.655,1.363
+7,a wheel of 5 blocks and a hub,no classes | 35,1.555,1.379
+7,a wheel of 5 blocks and a hub,CA34H's whole verdict | 35,1.604,1.432
+7,14 + 13 + 13 planes,CA33F | 2898,716.017,837.840
+7,14 + 13 + 13 planes,classes given | 2898,852.261,841.560
+7,14 + 13 + 13 planes,no classes | 2898,810.544,842.270
+7,14 + 13 + 13 planes,CA34H's whole verdict | 2898,1511.841,1006.195
+7,14 + 13 + 13 planes,CA33F | 10660,793.755,856.889
+7,14 + 13 + 13 planes,classes given | 10660,773.297,841.995
+7,14 + 13 + 13 planes,no classes | 10660,760.849,843.888
+7,14 + 13 + 13 planes,CA34H's whole verdict | 10660,1976.160,1010.026
+7,the planes beside a wheel of 5 blocks and a hub,CA33F | 16215,1028.037,1479.835
+7,the planes beside a wheel of 5 blocks and a hub,classes given | 16215,1036.732,1481.994
+7,the planes beside a wheel of 5 blocks and a hub,no classes | 16215,992.353,1448.530
+7,the planes beside a wheel of 5 blocks and a hub,CA34H's whole verdict | 16215,1844.360,1597.670
+7,the planes and a newer block that crosses them,CA33F | 11480,917.214,923.921
+7,the planes and a newer block that crosses them,classes given | 11480,714.573,925.580
+7,the planes and a newer block that crosses them,no classes | 11480,704.820,925.783
+7,the planes and a newer block that crosses them,CA34H's whole verdict | 11480,718.636,924.310
+7,the planes and an older block that crosses them,CA33F | 11480,906.638,988.386
+7,the planes and an older block that crosses them,classes given | 11480,802.550,990.058
+7,the planes and an older block that crosses them,no classes | 11480,817.199,989.289
+7,the planes and an older block that crosses them,CA34H's whole verdict | 11480,815.643,988.844
+7,40 lines in five directions,CA33F | 10660,428.501,588.962
+7,40 lines in five directions,classes given | 10660,420.785,590.184
+7,40 lines in five directions,no classes | 10660,422.127,589.952
+7,40 lines in five directions,CA34H's whole verdict | 10660,412.257,589.179
+7,40 blocks in a path,CA33F | 10660,32.390,96.041
+7,40 blocks in a path,classes given | 10660,39.453,94.454
+7,40 blocks in a path,no classes | 10660,29.588,94.474
+7,40 blocks in a path,CA34H's whole verdict | 10660,30.204,94.252
+7,40 blocks with two images,CA33F | 10660,11.470,21.888
+7,40 blocks with two images,classes given | 10660,11.107,22.337
+7,40 blocks with two images,no classes | 10660,12.222,22.201
+7,40 blocks with two images,CA34H's whole verdict | 10660,12.007,21.865
+7,10 blocks with one bit each,CA33F | 165,15.035,29.121
+7,10 blocks with one bit each,classes given | 165,15.535,29.184
+7,10 blocks with one bit each,no classes | 165,16.723,29.177
+7,10 blocks with one bit each,CA34H's whole verdict | 165,17.996,29.196
+7,odd sums,CA33F | 10,1.232,0.439
+7,odd sums,classes given | 10,1.001,0.448
+7,odd sums,no classes | 10,1.075,0.451
+7,odd sums,CA34H's whole verdict | 10,1.011,0.453

@@ -1,0 +1,52 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | allowed | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | - | 0.70 (0.64-0.82) | 0.07 | 0.05
+a wheel of 39 blocks and a hub | CA33F | 10660 | 39.97 (36.76-49.50) | 122.55 | 1.06
+a wheel of 39 blocks and a hub | classes given | 10660 | 40.33 (38.30-53.48) | 123.17 | 1.04
+a wheel of 39 blocks and a hub | no classes | 10660 | 40.35 (39.05-57.52) | 123.10 | 1.07
+a wheel of 39 blocks and a hub | CA34H's whole verdict | 10660 | 42.83 (41.27-69.47) | 123.24 | 1.04
+a wheel of 5 blocks and a hub | CA33F | 35 | 1.89 (1.58-2.49) | 1.35 | 0.09
+a wheel of 5 blocks and a hub | classes given | 35 | 1.68 (1.47-2.18) | 1.36 | 0.09
+a wheel of 5 blocks and a hub | no classes | 35 | 1.63 (1.36-2.03) | 1.38 | 0.09
+a wheel of 5 blocks and a hub | CA34H's whole verdict | 35 | 1.81 (1.53-2.10) | 1.43 | 0.09
+14 + 13 + 13 planes | CA33F | 2898 | 741.43 (716.02-992.45) | 837.84 | 0.50
+14 + 13 + 13 planes | classes given | 2898 | 809.51 (748.10-1114.51) | 841.56 | 0.82
+14 + 13 + 13 planes | no classes | 2898 | 804.54 (745.59-1156.03) | 842.27 | 0.98
+14 + 13 + 13 planes | CA34H's whole verdict | 2898 | 1548.73 (1502.75-2391.13) | 1006.20 | 0.64
+14 + 13 + 13 planes | CA33F | 10660 | 799.75 (790.72-1572.74) | 856.89 | 0.50
+14 + 13 + 13 planes | classes given | 10660 | 773.30 (746.06-792.38) | 841.99 | 0.82
+14 + 13 + 13 planes | no classes | 10660 | 779.35 (753.74-1419.24) | 843.89 | 0.98
+14 + 13 + 13 planes | CA34H's whole verdict | 10660 | 1550.79 (1511.78-2478.19) | 1010.03 | 0.64
+the planes beside a wheel of 5 blocks and a hub | CA33F | 16215 | 1038.24 (1028.04-1503.48) | 1479.84 | 0.61
+the planes beside a wheel of 5 blocks and a hub | classes given | 16215 | 1052.00 (1030.85-1140.57) | 1481.99 | 0.61
+the planes beside a wheel of 5 blocks and a hub | no classes | 16215 | 1016.41 (992.35-1280.10) | 1448.53 | 1.15
+the planes beside a wheel of 5 blocks and a hub | CA34H's whole verdict | 16215 | 1879.69 (1844.36-2701.13) | 1597.67 | 0.73
+the planes and a newer block that crosses them | CA33F | 11480 | 704.46 (691.19-935.21) | 923.92 | 0.54
+the planes and a newer block that crosses them | classes given | 11480 | 741.09 (686.50-1033.45) | 925.58 | 0.55
+the planes and a newer block that crosses them | no classes | 11480 | 776.25 (697.51-1022.14) | 925.78 | 0.59
+the planes and a newer block that crosses them | CA34H's whole verdict | 11480 | 718.64 (669.96-916.51) | 924.31 | 0.55
+the planes and an older block that crosses them | CA33F | 11480 | 812.06 (788.08-1006.15) | 988.39 | 0.55
+the planes and an older block that crosses them | classes given | 11480 | 811.75 (802.55-979.11) | 990.06 | 0.57
+the planes and an older block that crosses them | no classes | 11480 | 919.19 (817.20-974.58) | 989.29 | 0.59
+the planes and an older block that crosses them | CA34H's whole verdict | 11480 | 918.55 (802.44-1202.68) | 988.84 | 0.57
+40 lines in five directions | CA33F | 10660 | 428.50 (417.28-611.16) | 588.96 | 0.43
+40 lines in five directions | classes given | 10660 | 442.58 (419.02-858.62) | 590.18 | 0.44
+40 lines in five directions | no classes | 10660 | 432.32 (420.37-672.32) | 589.95 | 0.46
+40 lines in five directions | CA34H's whole verdict | 10660 | 430.88 (411.34-550.45) | 589.18 | 0.44
+40 blocks in a path | CA33F | 10660 | 31.88 (31.05-43.57) | 96.04 | 2.07
+40 blocks in a path | classes given | 10660 | 39.45 (27.94-42.67) | 94.45 | 2.06
+40 blocks in a path | no classes | 10660 | 29.59 (27.62-43.75) | 94.47 | 2.08
+40 blocks in a path | CA34H's whole verdict | 10660 | 31.00 (27.83-41.85) | 94.25 | 2.06
+40 blocks with two images | CA33F | 10660 | 12.49 (11.47-17.98) | 21.89 | 0.59
+40 blocks with two images | classes given | 10660 | 12.73 (11.11-14.03) | 22.34 | 0.58
+40 blocks with two images | no classes | 10660 | 12.56 (12.12-18.47) | 22.20 | 0.61
+40 blocks with two images | CA34H's whole verdict | 10660 | 12.28 (11.32-19.26) | 21.86 | 0.58
+10 blocks with one bit each | CA33F | 165 | 15.83 (15.04-20.43) | 29.12 | 0.11
+10 blocks with one bit each | classes given | 165 | 21.10 (15.54-22.14) | 29.18 | 0.11
+10 blocks with one bit each | no classes | 165 | 16.72 (16.10-22.01) | 29.18 | 0.11
+10 blocks with one bit each | CA34H's whole verdict | 165 | 16.34 (15.98-19.18) | 29.20 | 0.11
+odd sums | CA33F | 10 | 1.23 (1.05-1.64) | 0.44 | 0.07
+odd sums | classes given | 10 | 1.20 (0.97-1.62) | 0.45 | 0.08
+odd sums | no classes | 10 | 1.45 (1.07-2.01) | 0.45 | 0.08
+odd sums | CA34H's whole verdict | 10 | 1.27 (1.01-1.58) | 0.45 | 0.08

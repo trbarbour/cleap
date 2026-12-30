@@ -1,8 +1,9 @@
 {-# OPTIONS --safe --cubical-compatible #-}
 
 -- Step CA34N, the part that runs: CA32I's way back from the text of one place, and CA33I's from the text of
--- several, with the fuel compared by the builtin `_==_`. CA31I's `same-nat`, which both use, takes one
--- unit off both numbers until one of them is zero. All types and all other functions are theirs.
+-- several, with the fuel compared by the builtin `_==_`. When this was written, CA31I's `same-nat`, which both
+-- use, took one unit off both numbers until one of them was zero (Before). Since then it is the builtin too, so
+-- theirs are as fast. All types and all other functions are theirs.
 module CA34N.Restore where
 
 open import Agda.Builtin.Nat using (_==_)

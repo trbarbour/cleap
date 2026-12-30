@@ -1,0 +1,624 @@
+round,request,way,elapsed ms
+1,"32 blocks, 256 numbers from 16","write, CA33T",40.963
+1,"128 blocks, 256 numbers from 16","the first row of the first alone, each place once",97.743
+1,"32 blocks, 256 numbers, all different","the first row of the first alone, each place once",109.051
+1,"32 blocks, 256 numbers from 1","the first row of the first alone, each place once",37.244
+1,"32 blocks, 256 numbers from 64","the first row of the first alone, CA33T",126.042
+1,"128 blocks, 256 numbers from 64","the first row of the first alone, CA33T",260.754
+1,"128 blocks, 256 numbers from 64","write, CA33T",97.246
+1,"128 blocks, 256 numbers from 64","the first row of each, each place once",210.431
+1,"128 blocks, 256 numbers, all different","the first row of the first alone, each place once",239.458
+1,"32 blocks, 256 numbers from 1","write, each place once",26.939
+1,"32 blocks, 256 numbers from 64","the first row of each, each place once",67.200
+1,"128 blocks, 256 numbers from 64","8 rows from each, each place once",172.403
+1,"32 blocks, 256 numbers, all different","the first row of each, CA33T",112.421
+1,"128 blocks, 1024 numbers, all different","write, CA33T",285.439
+1,"128 blocks, 1024 numbers, all different","the first row of the first alone, CA33T",627.960
+1,start and stop,-,6.422
+1,"128 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",72.410
+1,"32 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",22.438
+1,"32 blocks, 256 numbers from 1","8 rows from each, CA33T",157.108
+1,"32 blocks, 256 numbers from 64","8 rows from each, CA33T",116.964
+1,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",31.838
+1,"128 blocks, 256 numbers from 1","the first row of each, each place once",102.783
+1,"32 blocks, 256 numbers, all different","write, each place once",39.416
+1,"128 blocks, 256 numbers from 16","the first row of each, CA33T",292.647
+1,"32 blocks, 256 numbers, all different","write, CA33T",50.186
+1,"128 blocks, 256 numbers from 1","the first row of the first alone, each place once",135.666
+1,"128 blocks, 256 numbers, all different","the first row of each, CA33T",313.090
+1,"128 blocks, 256 numbers from 16","8 rows from each, CA33T",387.041
+1,"32 blocks, 256 numbers from 1","the first row of each, CA33T",116.110
+1,"128 blocks, 256 numbers, all different","8 rows from each, each place once",311.612
+1,"128 blocks, 256 numbers from 64","the first row of the first alone, each place once",194.465
+1,"32 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",42.080
+1,"32 blocks, 256 numbers from 64","8 rows from each, each place once",64.397
+1,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",257.389
+1,"32 blocks, 256 numbers from 1","the first row of each, each place once",35.945
+1,"32 blocks, 256 numbers from 1","the first row of the first alone, CA33T",97.070
+1,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",127.099
+1,"128 blocks, 1024 numbers, all different","the first row of the first alone, each place once",735.979
+1,"32 blocks, 256 numbers from 16","8 rows from each, each place once",41.174
+1,"128 blocks, 1024 numbers, all different","the first row of each, CA33T",996.759
+1,"128 blocks, 256 numbers from 1","8 rows from each, CA33T",520.061
+1,"128 blocks, 256 numbers from 1","the first row of each, CA33T",539.095
+1,"128 blocks, 256 numbers from 16","8 rows from each, each place once",115.259
+1,"32 blocks, 256 numbers from 16","write, each place once",24.406
+1,"128 blocks, 256 numbers from 64","write, each place once",81.279
+1,"128 blocks, 256 numbers from 1","the first row of the first alone, CA33T",206.046
+1,"128 blocks, 1024 numbers, all different","the first row of each, each place once",1400.980
+1,"128 blocks, 256 numbers, all different","write, CA33T",92.876
+1,"32 blocks, 256 numbers, all different","8 rows from each, each place once",125.564
+1,"32 blocks, 256 numbers from 64","the first row of each, CA33T",154.780
+1,"128 blocks, 256 numbers, all different","8 rows from each, CA33T",325.127
+1,"32 blocks, 256 numbers, all different","the first row of the first alone, CA33T",98.615
+1,"32 blocks, 256 numbers from 16","8 rows from each, CA33T",165.377
+1,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",253.775
+1,"128 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",94.272
+1,"128 blocks, 256 numbers, all different","write, each place once",110.567
+1,"128 blocks, 256 numbers from 1","8 rows from each, each place once",116.385
+1,"32 blocks, 256 numbers from 16","the first row of each, CA33T",150.495
+1,"32 blocks, 256 numbers from 64","write, CA33T",48.565
+1,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",44.106
+1,"128 blocks, 1024 numbers, all different","8 rows from each, each place once",1194.238
+1,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",188.003
+1,"32 blocks, 256 numbers from 64","the first row of the first alone, each place once",54.477
+1,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",199.488
+1,"128 blocks, 256 numbers from 64","the first row of each, CA33T",326.500
+1,"128 blocks, 256 numbers, all different","the first row of each, each place once",346.806
+1,"128 blocks, 256 numbers from 16","the first row of the first alone, CA33T",261.770
+1,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",144.081
+1,"32 blocks, 256 numbers from 1","write, CA33T",47.596
+1,"128 blocks, 256 numbers from 64","8 rows from each, CA33T",425.392
+1,"32 blocks, 256 numbers, all different","8 rows from each, CA33T",163.782
+1,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",80.596
+1,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",115.078
+1,"128 blocks, 256 numbers from 16","write, each place once",91.448
+1,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",44.252
+1,"32 blocks, 256 numbers from 64","write, each place once",36.503
+1,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",186.995
+1,"32 blocks, 256 numbers from 16","the first row of the first alone, CA33T",122.615
+1,"128 blocks, 1024 numbers, all different","write, each place once",336.136
+1,"32 blocks, 256 numbers from 16","the first row of each, each place once",31.045
+1,"128 blocks, 256 numbers from 16","the first row of each, each place once",109.639
+1,"32 blocks, 256 numbers from 16","the first row of the first alone, each place once",30.291
+1,"128 blocks, 256 numbers from 16","write, CA33T",83.809
+1,"128 blocks, 256 numbers, all different","the first row of the first alone, CA33T",197.548
+1,"128 blocks, 256 numbers from 1","write, CA33T",81.357
+1,"32 blocks, 256 numbers from 1","8 rows from each, each place once",28.728
+1,"32 blocks, 256 numbers, all different","the first row of each, each place once",108.991
+1,"128 blocks, 256 numbers from 1","write, each place once",69.307
+1,"128 blocks, 1024 numbers, all different","8 rows from each, CA33T",1003.375
+2,"32 blocks, 256 numbers, all different","the first row of the first alone, CA33T",91.031
+2,"32 blocks, 256 numbers from 64","the first row of each, CA33T",121.597
+2,"32 blocks, 256 numbers from 64","write, each place once",27.670
+2,"128 blocks, 256 numbers, all different","8 rows from each, each place once",315.978
+2,"32 blocks, 256 numbers from 16","8 rows from each, CA33T",112.463
+2,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",71.026
+2,"32 blocks, 256 numbers from 1","the first row of the first alone, each place once",29.011
+2,"128 blocks, 256 numbers from 1","8 rows from each, CA33T",330.252
+2,"32 blocks, 256 numbers from 1","the first row of each, CA33T",132.586
+2,"128 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",106.708
+2,"32 blocks, 256 numbers, all different","the first row of each, each place once",112.494
+2,"128 blocks, 256 numbers from 1","write, each place once",59.195
+2,"32 blocks, 256 numbers from 16","the first row of each, each place once",42.986
+2,"128 blocks, 1024 numbers, all different","the first row of the first alone, CA33T",558.326
+2,"128 blocks, 1024 numbers, all different","write, each place once",248.865
+2,"128 blocks, 256 numbers from 16","write, CA33T",111.368
+2,"128 blocks, 256 numbers, all different","the first row of the first alone, CA33T",205.473
+2,"128 blocks, 256 numbers from 16","8 rows from each, CA33T",322.977
+2,"128 blocks, 1024 numbers, all different","the first row of the first alone, each place once",613.092
+2,"128 blocks, 256 numbers from 64","the first row of the first alone, each place once",122.727
+2,"32 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",29.373
+2,"128 blocks, 256 numbers from 1","8 rows from each, each place once",118.008
+2,"32 blocks, 256 numbers, all different","the first row of each, CA33T",140.401
+2,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",264.648
+2,"128 blocks, 256 numbers from 64","the first row of each, CA33T",301.421
+2,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",33.316
+2,"128 blocks, 256 numbers from 64","write, each place once",80.457
+2,"32 blocks, 256 numbers from 16","the first row of the first alone, each place once",30.201
+2,"128 blocks, 256 numbers from 1","the first row of the first alone, each place once",101.425
+2,"128 blocks, 256 numbers from 64","write, CA33T",91.440
+2,"128 blocks, 256 numbers from 16","8 rows from each, each place once",97.985
+2,"32 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",32.650
+2,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",126.106
+2,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",135.205
+2,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",179.036
+2,"32 blocks, 256 numbers from 64","the first row of the first alone, CA33T",135.945
+2,"32 blocks, 256 numbers from 64","8 rows from each, each place once",53.052
+2,"32 blocks, 256 numbers, all different","write, CA33T",46.914
+2,"128 blocks, 1024 numbers, all different","8 rows from each, each place once",1174.996
+2,"128 blocks, 256 numbers from 1","the first row of each, each place once",100.471
+2,"128 blocks, 256 numbers from 1","the first row of the first alone, CA33T",212.855
+2,"32 blocks, 256 numbers, all different","the first row of the first alone, each place once",96.101
+2,"128 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",73.134
+2,"128 blocks, 256 numbers from 1","write, CA33T",84.330
+2,"32 blocks, 256 numbers from 16","the first row of the first alone, CA33T",110.268
+2,"128 blocks, 256 numbers, all different","8 rows from each, CA33T",307.761
+2,"128 blocks, 256 numbers from 1","the first row of each, CA33T",319.998
+2,"128 blocks, 256 numbers, all different","the first row of the first alone, each place once",224.523
+2,"32 blocks, 256 numbers from 1","the first row of each, each place once",23.522
+2,"32 blocks, 256 numbers from 1","write, each place once",26.767
+2,"128 blocks, 256 numbers from 16","the first row of the first alone, CA33T",200.688
+2,"128 blocks, 256 numbers, all different","the first row of each, each place once",312.367
+2,"32 blocks, 256 numbers from 16","8 rows from each, each place once",30.723
+2,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",128.816
+2,"128 blocks, 256 numbers from 64","the first row of the first alone, CA33T",215.006
+2,"128 blocks, 256 numbers from 64","8 rows from each, each place once",184.750
+2,"32 blocks, 256 numbers from 1","write, CA33T",34.971
+2,"32 blocks, 256 numbers from 1","8 rows from each, CA33T",125.154
+2,"128 blocks, 1024 numbers, all different","write, CA33T",259.994
+2,"32 blocks, 256 numbers from 64","the first row of the first alone, each place once",42.238
+2,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",118.433
+2,"128 blocks, 1024 numbers, all different","8 rows from each, CA33T",1044.303
+2,"128 blocks, 256 numbers from 16","the first row of the first alone, each place once",140.292
+2,"128 blocks, 256 numbers from 64","the first row of each, each place once",137.086
+2,"32 blocks, 256 numbers from 1","the first row of the first alone, CA33T",123.708
+2,"128 blocks, 256 numbers from 64","8 rows from each, CA33T",356.455
+2,"128 blocks, 256 numbers, all different","write, CA33T",97.662
+2,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",134.034
+2,"128 blocks, 1024 numbers, all different","the first row of each, each place once",910.034
+2,"32 blocks, 256 numbers from 1","8 rows from each, each place once",30.997
+2,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",46.032
+2,"32 blocks, 256 numbers from 16","write, CA33T",36.969
+2,"32 blocks, 256 numbers from 16","the first row of each, CA33T",109.851
+2,"128 blocks, 256 numbers, all different","the first row of each, CA33T",349.127
+2,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",36.996
+2,"128 blocks, 256 numbers from 16","write, each place once",86.068
+2,"32 blocks, 256 numbers, all different","8 rows from each, CA33T",133.527
+2,"32 blocks, 256 numbers from 16","write, each place once",24.572
+2,"32 blocks, 256 numbers, all different","write, each place once",40.189
+2,"32 blocks, 256 numbers from 64","write, CA33T",37.375
+2,"128 blocks, 256 numbers from 16","the first row of each, CA33T",271.024
+2,"128 blocks, 256 numbers from 16","the first row of each, each place once",141.529
+2,"128 blocks, 256 numbers, all different","write, each place once",154.061
+2,"32 blocks, 256 numbers, all different","8 rows from each, each place once",128.030
+2,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",259.056
+2,"32 blocks, 256 numbers from 64","8 rows from each, CA33T",124.320
+2,"128 blocks, 1024 numbers, all different","the first row of each, CA33T",974.708
+2,start and stop,-,4.559
+2,"32 blocks, 256 numbers from 64","the first row of each, each place once",83.289
+3,"32 blocks, 256 numbers from 1","8 rows from each, each place once",24.904
+3,"128 blocks, 256 numbers from 1","the first row of each, CA33T",357.931
+3,"128 blocks, 256 numbers from 16","8 rows from each, CA33T",290.506
+3,"32 blocks, 256 numbers from 64","the first row of the first alone, each place once",55.479
+3,"128 blocks, 256 numbers, all different","the first row of the first alone, CA33T",203.591
+3,"128 blocks, 256 numbers from 1","8 rows from each, CA33T",366.136
+3,"128 blocks, 256 numbers from 64","the first row of each, each place once",142.370
+3,"128 blocks, 256 numbers from 1","the first row of the first alone, each place once",117.941
+3,"128 blocks, 256 numbers from 1","write, each place once",84.697
+3,"32 blocks, 256 numbers, all different","the first row of the first alone, each place once",123.526
+3,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",250.586
+3,"32 blocks, 256 numbers, all different","write, CA33T",58.425
+3,"128 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",74.190
+3,"32 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",45.458
+3,"128 blocks, 256 numbers from 16","8 rows from each, each place once",116.024
+3,"32 blocks, 256 numbers from 1","8 rows from each, CA33T",119.444
+3,"32 blocks, 256 numbers from 16","the first row of the first alone, each place once",29.986
+3,"128 blocks, 256 numbers from 1","the first row of each, each place once",108.466
+3,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",154.683
+3,"128 blocks, 256 numbers from 16","the first row of the first alone, CA33T",233.756
+3,"128 blocks, 1024 numbers, all different","write, each place once",257.448
+3,"32 blocks, 256 numbers from 16","the first row of each, CA33T",118.675
+3,"128 blocks, 256 numbers from 1","write, CA33T",117.623
+3,"128 blocks, 256 numbers from 16","the first row of each, CA33T",313.305
+3,"128 blocks, 1024 numbers, all different","write, CA33T",189.402
+3,"128 blocks, 256 numbers from 1","8 rows from each, each place once",104.970
+3,"128 blocks, 256 numbers, all different","write, each place once",104.247
+3,"128 blocks, 256 numbers from 64","the first row of the first alone, each place once",127.105
+3,"32 blocks, 256 numbers, all different","the first row of each, each place once",171.180
+3,"32 blocks, 256 numbers from 64","write, each place once",27.437
+3,"128 blocks, 256 numbers, all different","the first row of the first alone, each place once",224.243
+3,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",92.967
+3,"32 blocks, 256 numbers, all different","write, each place once",40.941
+3,"128 blocks, 256 numbers from 16","write, CA33T",91.651
+3,"128 blocks, 256 numbers from 64","8 rows from each, CA33T",360.587
+3,"128 blocks, 256 numbers from 64","the first row of the first alone, CA33T",256.001
+3,"128 blocks, 1024 numbers, all different","the first row of each, each place once",950.121
+3,"32 blocks, 256 numbers from 16","write, CA33T",34.781
+3,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",105.871
+3,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",45.795
+3,"128 blocks, 256 numbers, all different","8 rows from each, each place once",303.180
+3,"128 blocks, 256 numbers from 16","the first row of the first alone, each place once",103.235
+3,"128 blocks, 256 numbers, all different","8 rows from each, CA33T",284.425
+3,"32 blocks, 256 numbers from 1","the first row of each, CA33T",149.556
+3,"32 blocks, 256 numbers from 1","write, CA33T",38.355
+3,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",33.329
+3,"32 blocks, 256 numbers from 1","the first row of each, each place once",23.617
+3,"128 blocks, 256 numbers from 1","the first row of the first alone, CA33T",272.772
+3,"32 blocks, 256 numbers from 16","the first row of the first alone, CA33T",119.907
+3,"32 blocks, 256 numbers, all different","8 rows from each, each place once",118.851
+3,"128 blocks, 1024 numbers, all different","the first row of the first alone, each place once",626.535
+3,"128 blocks, 256 numbers, all different","write, CA33T",107.790
+3,"32 blocks, 256 numbers from 1","the first row of the first alone, CA33T",126.412
+3,"32 blocks, 256 numbers from 64","8 rows from each, CA33T",160.153
+3,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",268.433
+3,"128 blocks, 256 numbers from 64","write, each place once",81.735
+3,"128 blocks, 1024 numbers, all different","the first row of the first alone, CA33T",558.912
+3,"32 blocks, 256 numbers from 1","write, each place once",46.928
+3,"32 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",28.689
+3,"128 blocks, 256 numbers, all different","the first row of each, CA33T",294.567
+3,"32 blocks, 256 numbers from 64","the first row of each, each place once",65.496
+3,"32 blocks, 256 numbers from 16","write, each place once",23.530
+3,"32 blocks, 256 numbers from 64","the first row of each, CA33T",147.063
+3,"128 blocks, 1024 numbers, all different","the first row of each, CA33T",930.580
+3,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",215.522
+3,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",88.999
+3,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",124.984
+3,"32 blocks, 256 numbers, all different","the first row of the first alone, CA33T",101.945
+3,"128 blocks, 256 numbers from 64","the first row of each, CA33T",551.715
+3,start and stop,-,4.915
+3,"128 blocks, 256 numbers from 64","write, CA33T",125.085
+3,"32 blocks, 256 numbers, all different","8 rows from each, CA33T",118.985
+3,"32 blocks, 256 numbers from 16","the first row of each, each place once",44.950
+3,"32 blocks, 256 numbers, all different","the first row of each, CA33T",161.840
+3,"128 blocks, 256 numbers from 16","write, each place once",92.297
+3,"128 blocks, 256 numbers from 16","the first row of each, each place once",151.373
+3,"32 blocks, 256 numbers from 64","the first row of the first alone, CA33T",100.387
+3,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",42.717
+3,"32 blocks, 256 numbers from 64","write, CA33T",47.182
+3,"128 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",122.223
+3,"32 blocks, 256 numbers from 64","8 rows from each, each place once",51.623
+3,"128 blocks, 1024 numbers, all different","8 rows from each, CA33T",1065.380
+3,"32 blocks, 256 numbers from 1","the first row of the first alone, each place once",24.556
+3,"128 blocks, 256 numbers from 64","8 rows from each, each place once",198.727
+3,"128 blocks, 256 numbers, all different","the first row of each, each place once",449.528
+3,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",120.305
+3,"32 blocks, 256 numbers from 16","8 rows from each, CA33T",130.191
+3,"32 blocks, 256 numbers from 16","8 rows from each, each place once",33.305
+3,"128 blocks, 1024 numbers, all different","8 rows from each, each place once",1067.843
+4,"32 blocks, 256 numbers from 1","8 rows from each, each place once",30.905
+4,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",34.269
+4,"32 blocks, 256 numbers from 64","8 rows from each, CA33T",161.947
+4,"128 blocks, 1024 numbers, all different","write, each place once",240.535
+4,"128 blocks, 256 numbers from 64","8 rows from each, CA33T",370.346
+4,"32 blocks, 256 numbers from 16","the first row of each, CA33T",121.596
+4,"32 blocks, 256 numbers from 64","the first row of each, CA33T",184.130
+4,"32 blocks, 256 numbers, all different","the first row of the first alone, each place once",123.583
+4,"32 blocks, 256 numbers, all different","write, each place once",46.757
+4,"128 blocks, 1024 numbers, all different","the first row of each, CA33T",971.239
+4,"128 blocks, 256 numbers from 16","8 rows from each, each place once",135.321
+4,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",86.489
+4,"32 blocks, 256 numbers, all different","the first row of the first alone, CA33T",102.309
+4,"32 blocks, 256 numbers from 1","the first row of each, each place once",24.341
+4,"128 blocks, 256 numbers from 16","write, each place once",69.682
+4,"128 blocks, 256 numbers from 16","the first row of each, each place once",139.726
+4,"128 blocks, 256 numbers, all different","8 rows from each, each place once",327.367
+4,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",114.867
+4,"32 blocks, 256 numbers from 16","8 rows from each, each place once",30.121
+4,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",156.734
+4,"32 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",40.881
+4,"32 blocks, 256 numbers from 1","the first row of each, CA33T",117.631
+4,"32 blocks, 256 numbers, all different","the first row of each, CA33T",155.894
+4,"128 blocks, 256 numbers from 1","write, CA33T",86.716
+4,"32 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",29.270
+4,"32 blocks, 256 numbers from 16","the first row of the first alone, each place once",30.309
+4,"32 blocks, 256 numbers from 64","write, each place once",32.248
+4,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",250.556
+4,"32 blocks, 256 numbers from 16","write, each place once",23.035
+4,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",41.435
+4,"128 blocks, 1024 numbers, all different","the first row of the first alone, CA33T",595.801
+4,"128 blocks, 256 numbers from 16","the first row of the first alone, each place once",129.475
+4,"128 blocks, 1024 numbers, all different","8 rows from each, each place once",968.601
+4,"128 blocks, 1024 numbers, all different","the first row of the first alone, each place once",636.873
+4,"32 blocks, 256 numbers from 16","the first row of the first alone, CA33T",86.424
+4,"32 blocks, 256 numbers, all different","8 rows from each, CA33T",106.780
+4,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",268.406
+4,"32 blocks, 256 numbers from 16","8 rows from each, CA33T",155.640
+4,"128 blocks, 256 numbers, all different","write, each place once",142.293
+4,"128 blocks, 256 numbers from 64","the first row of the first alone, CA33T",202.661
+4,"32 blocks, 256 numbers from 1","the first row of the first alone, each place once",24.205
+4,"32 blocks, 256 numbers from 64","the first row of the first alone, CA33T",93.470
+4,"128 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",69.368
+4,"128 blocks, 256 numbers, all different","the first row of the first alone, CA33T",207.566
+4,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",116.877
+4,"32 blocks, 256 numbers from 16","write, CA33T",34.821
+4,"128 blocks, 1024 numbers, all different","8 rows from each, CA33T",1040.426
+4,"128 blocks, 256 numbers from 16","the first row of the first alone, CA33T",217.761
+4,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",134.379
+4,start and stop,-,6.573
+4,"128 blocks, 256 numbers from 64","the first row of each, each place once",150.282
+4,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",43.478
+4,"128 blocks, 256 numbers from 64","the first row of each, CA33T",302.588
+4,"128 blocks, 256 numbers, all different","the first row of the first alone, each place once",230.815
+4,"32 blocks, 256 numbers from 64","the first row of each, each place once",46.337
+4,"32 blocks, 256 numbers from 1","write, each place once",19.043
+4,"128 blocks, 256 numbers from 16","the first row of each, CA33T",276.025
+4,"128 blocks, 1024 numbers, all different","the first row of each, each place once",948.074
+4,"128 blocks, 256 numbers from 16","8 rows from each, CA33T",264.594
+4,"32 blocks, 256 numbers from 64","8 rows from each, each place once",60.909
+4,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",253.711
+4,"128 blocks, 256 numbers from 1","the first row of each, each place once",98.895
+4,"32 blocks, 256 numbers from 64","write, CA33T",38.675
+4,"128 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",107.870
+4,"32 blocks, 256 numbers, all different","write, CA33T",37.069
+4,"128 blocks, 256 numbers from 1","the first row of the first alone, each place once",93.772
+4,"128 blocks, 1024 numbers, all different","write, CA33T",184.085
+4,"32 blocks, 256 numbers from 1","8 rows from each, CA33T",114.839
+4,"32 blocks, 256 numbers from 16","the first row of each, each place once",31.020
+4,"32 blocks, 256 numbers from 1","write, CA33T",34.270
+4,"32 blocks, 256 numbers from 64","the first row of the first alone, each place once",38.968
+4,"128 blocks, 256 numbers, all different","the first row of each, CA33T",300.814
+4,"128 blocks, 256 numbers, all different","8 rows from each, CA33T",320.963
+4,"128 blocks, 256 numbers from 64","8 rows from each, each place once",141.962
+4,"128 blocks, 256 numbers from 64","write, each place once",114.024
+4,"32 blocks, 256 numbers from 1","the first row of the first alone, CA33T",87.106
+4,"128 blocks, 256 numbers from 1","write, each place once",62.748
+4,"128 blocks, 256 numbers from 1","8 rows from each, each place once",100.476
+4,"32 blocks, 256 numbers, all different","8 rows from each, each place once",203.544
+4,"128 blocks, 256 numbers from 64","the first row of the first alone, each place once",134.023
+4,"128 blocks, 256 numbers, all different","write, CA33T",96.382
+4,"32 blocks, 256 numbers, all different","the first row of each, each place once",116.881
+4,"128 blocks, 256 numbers from 64","write, CA33T",142.458
+4,"128 blocks, 256 numbers from 1","the first row of the first alone, CA33T",228.490
+4,"128 blocks, 256 numbers from 16","write, CA33T",89.098
+4,"128 blocks, 256 numbers from 1","the first row of each, CA33T",344.862
+4,"128 blocks, 256 numbers from 1","8 rows from each, CA33T",382.428
+4,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",98.588
+4,"128 blocks, 256 numbers, all different","the first row of each, each place once",304.239
+5,"128 blocks, 256 numbers from 1","the first row of the first alone, CA33T",204.547
+5,"32 blocks, 256 numbers from 1","the first row of the first alone, each place once",27.377
+5,"128 blocks, 256 numbers, all different","8 rows from each, CA33T",281.903
+5,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",250.105
+5,"128 blocks, 256 numbers from 16","the first row of each, CA33T",385.828
+5,"32 blocks, 256 numbers, all different","the first row of each, CA33T",113.184
+5,"128 blocks, 256 numbers from 64","the first row of each, CA33T",281.246
+5,"32 blocks, 256 numbers from 1","the first row of the first alone, CA33T",107.363
+5,"32 blocks, 256 numbers, all different","8 rows from each, each place once",140.377
+5,"32 blocks, 256 numbers from 16","the first row of each, each place once",32.389
+5,"32 blocks, 256 numbers from 64","8 rows from each, each place once",46.087
+5,"128 blocks, 256 numbers, all different","the first row of the first alone, CA33T",223.053
+5,"128 blocks, 256 numbers from 64","the first row of each, each place once",154.393
+5,"128 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",112.126
+5,"128 blocks, 256 numbers, all different","the first row of the first alone, each place once",222.748
+5,"128 blocks, 256 numbers from 16","8 rows from each, CA33T",269.029
+5,"32 blocks, 256 numbers from 64","8 rows from each, CA33T",113.095
+5,"128 blocks, 256 numbers from 1","the first row of each, CA33T",336.688
+5,"32 blocks, 256 numbers, all different","write, CA33T",36.599
+5,"32 blocks, 256 numbers from 1","the first row of each, CA33T",116.643
+5,"128 blocks, 1024 numbers, all different","the first row of each, each place once",978.703
+5,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",82.637
+5,"32 blocks, 256 numbers from 16","the first row of the first alone, CA33T",90.635
+5,"128 blocks, 1024 numbers, all different","write, CA33T",171.738
+5,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",109.808
+5,"32 blocks, 256 numbers from 64","write, CA33T",36.596
+5,"32 blocks, 256 numbers, all different","the first row of the first alone, each place once",95.803
+5,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",69.730
+5,"128 blocks, 256 numbers from 64","8 rows from each, CA33T",304.757
+5,"32 blocks, 256 numbers from 1","the first row of each, each place once",29.527
+5,"128 blocks, 256 numbers from 64","8 rows from each, each place once",161.870
+5,"128 blocks, 256 numbers from 64","write, each place once",80.442
+5,start and stop,-,5.026
+5,"128 blocks, 1024 numbers, all different","the first row of the first alone, CA33T",590.202
+5,"128 blocks, 1024 numbers, all different","the first row of the first alone, each place once",609.150
+5,"128 blocks, 256 numbers from 16","the first row of the first alone, each place once",105.957
+5,"128 blocks, 256 numbers from 16","write, CA33T",89.470
+5,"128 blocks, 1024 numbers, all different","8 rows from each, CA33T",959.921
+5,"32 blocks, 256 numbers from 64","write, each place once",27.522
+5,"128 blocks, 1024 numbers, all different","write, each place once",244.127
+5,"32 blocks, 256 numbers from 16","write, each place once",20.076
+5,"128 blocks, 256 numbers from 64","the first row of the first alone, each place once",131.162
+5,"32 blocks, 256 numbers from 64","the first row of each, each place once",44.730
+5,"32 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",21.275
+5,"128 blocks, 256 numbers, all different","the first row of each, CA33T",295.598
+5,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",35.180
+5,"128 blocks, 1024 numbers, all different","the first row of each, CA33T",913.883
+5,"32 blocks, 256 numbers from 64","the first row of each, CA33T",103.887
+5,"128 blocks, 256 numbers, all different","8 rows from each, each place once",310.285
+5,"32 blocks, 256 numbers from 16","the first row of the first alone, each place once",30.089
+5,"32 blocks, 256 numbers from 16","the first row of each, CA33T",109.324
+5,"128 blocks, 256 numbers from 16","8 rows from each, each place once",105.078
+5,"128 blocks, 256 numbers from 16","write, each place once",81.429
+5,"32 blocks, 256 numbers from 1","write, each place once",34.856
+5,"128 blocks, 256 numbers from 16","the first row of each, each place once",100.954
+5,"128 blocks, 256 numbers from 64","the first row of the first alone, CA33T",201.807
+5,"32 blocks, 256 numbers from 64","the first row of the first alone, each place once",45.736
+5,"32 blocks, 256 numbers, all different","the first row of each, each place once",115.521
+5,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",117.957
+5,"32 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",33.460
+5,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",116.206
+5,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",32.754
+5,"128 blocks, 256 numbers from 1","write, each place once",60.428
+5,"128 blocks, 1024 numbers, all different","8 rows from each, each place once",960.695
+5,"128 blocks, 256 numbers from 1","write, CA33T",88.409
+5,"32 blocks, 256 numbers from 16","8 rows from each, CA33T",114.527
+5,"32 blocks, 256 numbers from 16","8 rows from each, each place once",40.518
+5,"32 blocks, 256 numbers from 1","8 rows from each, each place once",24.019
+5,"32 blocks, 256 numbers, all different","write, each place once",37.785
+5,"32 blocks, 256 numbers from 1","8 rows from each, CA33T",113.815
+5,"128 blocks, 256 numbers, all different","write, CA33T",87.400
+5,"128 blocks, 256 numbers from 1","the first row of each, each place once",93.489
+5,"32 blocks, 256 numbers from 64","the first row of the first alone, CA33T",88.903
+5,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",33.517
+5,"128 blocks, 256 numbers from 1","8 rows from each, CA33T",334.712
+5,"32 blocks, 256 numbers, all different","the first row of the first alone, CA33T",97.621
+5,"128 blocks, 256 numbers, all different","write, each place once",96.523
+5,"128 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",70.722
+5,"128 blocks, 256 numbers from 1","8 rows from each, each place once",98.595
+5,"32 blocks, 256 numbers from 1","write, CA33T",33.707
+5,"128 blocks, 256 numbers from 16","the first row of the first alone, CA33T",201.790
+5,"32 blocks, 256 numbers from 16","write, CA33T",35.129
+5,"32 blocks, 256 numbers, all different","8 rows from each, CA33T",135.746
+5,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",194.920
+5,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",240.600
+5,"128 blocks, 256 numbers, all different","the first row of each, each place once",307.647
+5,"128 blocks, 256 numbers from 1","the first row of the first alone, each place once",96.764
+5,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",89.120
+5,"128 blocks, 256 numbers from 64","write, CA33T",88.762
+6,"128 blocks, 256 numbers from 1","write, CA33T",84.719
+6,"32 blocks, 256 numbers from 64","write, each place once",24.985
+6,"128 blocks, 256 numbers from 64","8 rows from each, each place once",149.874
+6,"32 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",40.731
+6,"32 blocks, 256 numbers, all different","the first row of each, each place once",108.280
+6,start and stop,-,4.358
+6,"32 blocks, 256 numbers from 16","write, each place once",21.114
+6,"128 blocks, 256 numbers from 1","the first row of each, CA33T",306.515
+6,"128 blocks, 256 numbers from 64","the first row of each, each place once",153.782
+6,"128 blocks, 256 numbers, all different","the first row of the first alone, CA33T",206.887
+6,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",33.043
+6,"32 blocks, 256 numbers, all different","write, each place once",38.692
+6,"32 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",22.737
+6,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",120.979
+6,"32 blocks, 256 numbers from 1","write, CA33T",34.776
+6,"128 blocks, 1024 numbers, all different","the first row of each, each place once",959.041
+6,"128 blocks, 256 numbers from 16","the first row of each, each place once",103.444
+6,"128 blocks, 256 numbers from 16","8 rows from each, CA33T",314.885
+6,"32 blocks, 256 numbers from 64","the first row of each, each place once",58.952
+6,"32 blocks, 256 numbers from 16","the first row of the first alone, each place once",30.661
+6,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",257.710
+6,"32 blocks, 256 numbers from 64","the first row of each, CA33T",113.656
+6,"128 blocks, 1024 numbers, all different","8 rows from each, each place once",994.482
+6,"128 blocks, 256 numbers, all different","write, each place once",109.899
+6,"128 blocks, 256 numbers from 16","the first row of each, CA33T",273.960
+6,"128 blocks, 256 numbers, all different","8 rows from each, each place once",330.539
+6,"128 blocks, 1024 numbers, all different","the first row of each, CA33T",953.344
+6,"32 blocks, 256 numbers from 1","write, each place once",20.828
+6,"128 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",83.141
+6,"32 blocks, 256 numbers from 64","the first row of the first alone, each place once",43.602
+6,"32 blocks, 256 numbers from 1","the first row of each, each place once",33.324
+6,"128 blocks, 256 numbers, all different","the first row of each, each place once",317.199
+6,"32 blocks, 256 numbers, all different","8 rows from each, each place once",118.069
+6,"128 blocks, 256 numbers, all different","the first row of the first alone, each place once",216.088
+6,"128 blocks, 256 numbers from 16","8 rows from each, each place once",109.770
+6,"128 blocks, 256 numbers from 64","write, CA33T",90.381
+6,"128 blocks, 256 numbers from 1","8 rows from each, each place once",96.935
+6,"128 blocks, 1024 numbers, all different","write, each place once",248.323
+6,"128 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",74.476
+6,"128 blocks, 1024 numbers, all different","the first row of the first alone, each place once",621.953
+6,"128 blocks, 256 numbers from 1","8 rows from each, CA33T",495.061
+6,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",95.004
+6,"128 blocks, 256 numbers from 16","write, each place once",68.034
+6,"128 blocks, 256 numbers, all different","write, CA33T",92.340
+6,"32 blocks, 256 numbers from 16","the first row of the first alone, CA33T",90.783
+6,"32 blocks, 256 numbers from 1","the first row of the first alone, CA33T",94.761
+6,"128 blocks, 256 numbers from 64","the first row of the first alone, CA33T",205.407
+6,"32 blocks, 256 numbers from 1","the first row of the first alone, each place once",24.573
+6,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",56.995
+6,"128 blocks, 256 numbers, all different","8 rows from each, CA33T",293.553
+6,"32 blocks, 256 numbers, all different","write, CA33T",36.297
+6,"128 blocks, 1024 numbers, all different","8 rows from each, CA33T",969.959
+6,"32 blocks, 256 numbers from 64","the first row of the first alone, CA33T",102.229
+6,"32 blocks, 256 numbers from 1","the first row of each, CA33T",114.178
+6,"32 blocks, 256 numbers from 16","the first row of each, CA33T",115.587
+6,"32 blocks, 256 numbers from 16","8 rows from each, each place once",31.271
+6,"32 blocks, 256 numbers, all different","the first row of the first alone, CA33T",95.437
+6,"32 blocks, 256 numbers, all different","8 rows from each, CA33T",117.732
+6,"128 blocks, 256 numbers from 64","the first row of each, CA33T",320.294
+6,"128 blocks, 256 numbers from 64","write, each place once",80.002
+6,"32 blocks, 256 numbers from 16","8 rows from each, CA33T",117.491
+6,"32 blocks, 256 numbers from 1","8 rows from each, each place once",29.905
+6,"128 blocks, 1024 numbers, all different","write, CA33T",185.153
+6,"32 blocks, 256 numbers, all different","the first row of each, CA33T",112.755
+6,"128 blocks, 256 numbers from 1","the first row of each, each place once",104.705
+6,"32 blocks, 256 numbers from 1","8 rows from each, CA33T",124.720
+6,"32 blocks, 256 numbers, all different","the first row of the first alone, each place once",98.462
+6,"32 blocks, 256 numbers from 64","write, CA33T",42.820
+6,"128 blocks, 256 numbers from 64","8 rows from each, CA33T",300.184
+6,"128 blocks, 256 numbers from 16","write, CA33T",90.889
+6,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",123.372
+6,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",79.458
+6,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",118.569
+6,"32 blocks, 256 numbers from 16","the first row of each, each place once",30.478
+6,"32 blocks, 256 numbers from 64","8 rows from each, CA33T",111.598
+6,"32 blocks, 256 numbers from 64","8 rows from each, each place once",61.802
+6,"128 blocks, 256 numbers from 64","the first row of the first alone, each place once",134.262
+6,"128 blocks, 256 numbers from 16","the first row of the first alone, each place once",101.992
+6,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",247.626
+6,"128 blocks, 256 numbers from 1","write, each place once",62.769
+6,"128 blocks, 1024 numbers, all different","the first row of the first alone, CA33T",585.773
+6,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",195.013
+6,"128 blocks, 256 numbers, all different","the first row of each, CA33T",336.094
+6,"128 blocks, 256 numbers from 16","the first row of the first alone, CA33T",253.251
+6,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",86.898
+6,"128 blocks, 256 numbers from 1","the first row of the first alone, each place once",134.447
+6,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",36.759
+6,"128 blocks, 256 numbers from 1","the first row of the first alone, CA33T",226.765
+6,"32 blocks, 256 numbers from 16","write, CA33T",34.737
+7,"128 blocks, 256 numbers, all different","write, CA33T",108.610
+7,"32 blocks, 256 numbers from 16","the first row of each, CA33T",111.128
+7,"128 blocks, 1024 numbers, all different","write, each place once",246.271
+7,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",248.264
+7,"32 blocks, 256 numbers, all different","8 rows from each, each place once",155.814
+7,"32 blocks, 256 numbers from 64","write, CA33T",36.859
+7,"128 blocks, 256 numbers from 16","the first row of each, each place once",117.171
+7,"32 blocks, 256 numbers from 64","the first row of each, each place once",63.724
+7,"128 blocks, 256 numbers, all different","8 rows from each, each place once",340.571
+7,"128 blocks, 256 numbers from 1","write, each place once",66.670
+7,"32 blocks, 256 numbers, all different","the first row of the first alone, CA33T",84.604
+7,"128 blocks, 256 numbers from 64","the first row of the first alone, each place once",124.924
+7,"32 blocks, 256 numbers from 1","the first row of each, CA33T",111.336
+7,"32 blocks, 256 numbers, all different","the first row of each, each place once",161.909
+7,"32 blocks, 256 numbers from 64","the first row of each, CA33T",119.030
+7,"128 blocks, 1024 numbers, all different","the first row of the first alone, CA33T",600.698
+7,"128 blocks, 1024 numbers, all different","8 rows from each, CA33T",1020.648
+7,"32 blocks, 256 numbers, all different","the first row of the first alone, each place once",111.383
+7,"32 blocks, 256 numbers from 1","8 rows from each, each place once",24.220
+7,"128 blocks, 256 numbers from 1","the first row of the first alone, CA33T",340.330
+7,"128 blocks, 1024 numbers, all different","8 rows from each, each place once",1706.592
+7,"128 blocks, 256 numbers from 1","8 rows from each, each place once",117.894
+7,"32 blocks, 256 numbers from 64","the first row of the first alone, CA33T",96.228
+7,"32 blocks, 256 numbers from 1","the first row of each, each place once",35.827
+7,"128 blocks, 256 numbers from 16","the first row of each, CA33T",468.764
+7,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",123.880
+7,"32 blocks, 256 numbers, all different","the first row of each, CA33T",147.714
+7,"32 blocks, 256 numbers from 64","8 rows from each, each place once",70.541
+7,"32 blocks, 256 numbers, all different","write, each place once",42.933
+7,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, CA33T",105.660
+7,"128 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",79.744
+7,"128 blocks, 256 numbers from 16","the first row of the first alone, CA33T",224.612
+7,"32 blocks, 256 numbers from 16","write, each place once",30.425
+7,"32 blocks, 256 numbers from 1","write, each place once",25.231
+7,"128 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",259.436
+7,"32 blocks, 256 numbers from 40, 8 of them without a row","write, each place once",26.654
+7,"128 blocks, 256 numbers from 1","8 rows from each, CA33T",358.517
+7,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",34.241
+7,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",190.589
+7,"128 blocks, 256 numbers from 64","the first row of each, CA33T",470.385
+7,"128 blocks, 256 numbers, all different","the first row of each, CA33T",310.313
+7,"128 blocks, 256 numbers from 16","8 rows from each, CA33T",339.824
+7,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of each, each place once",139.976
+7,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, CA33T",100.041
+7,"128 blocks, 1024 numbers, all different","the first row of each, CA33T",979.180
+7,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",36.812
+7,"128 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",93.329
+7,"32 blocks, 256 numbers from 16","the first row of the first alone, CA33T",101.923
+7,"128 blocks, 256 numbers from 1","the first row of the first alone, each place once",107.200
+7,"128 blocks, 1024 numbers, all different","write, CA33T",187.130
+7,"128 blocks, 256 numbers from 1","the first row of each, CA33T",391.016
+7,"128 blocks, 256 numbers, all different","the first row of each, each place once",451.364
+7,"128 blocks, 256 numbers from 64","8 rows from each, each place once",149.525
+7,"32 blocks, 256 numbers from 64","8 rows from each, CA33T",129.851
+7,"32 blocks, 256 numbers from 1","the first row of the first alone, CA33T",117.787
+7,"128 blocks, 256 numbers from 1","the first row of each, each place once",125.848
+7,"32 blocks, 256 numbers from 16","the first row of each, each place once",32.293
+7,"32 blocks, 256 numbers from 1","8 rows from each, CA33T",119.587
+7,"128 blocks, 1024 numbers, all different","the first row of the first alone, each place once",658.323
+7,"128 blocks, 256 numbers from 16","the first row of the first alone, each place once",108.417
+7,"128 blocks, 256 numbers from 64","8 rows from each, CA33T",323.887
+7,"128 blocks, 256 numbers, all different","the first row of the first alone, CA33T",240.952
+7,"128 blocks, 256 numbers from 64","write, each place once",85.056
+7,"128 blocks, 1024 numbers, all different","the first row of each, each place once",1290.470
+7,"32 blocks, 256 numbers, all different","8 rows from each, CA33T",113.330
+7,"32 blocks, 256 numbers from 16","8 rows from each, each place once",41.297
+7,"32 blocks, 256 numbers from 1","write, CA33T",42.890
+7,"128 blocks, 256 numbers from 64","the first row of each, each place once",161.019
+7,"128 blocks, 256 numbers from 16","8 rows from each, each place once",154.215
+7,"128 blocks, 256 numbers from 1","write, CA33T",95.315
+7,"32 blocks, 256 numbers from 64","the first row of the first alone, each place once",47.970
+7,"128 blocks, 256 numbers from 16","write, each place once",95.409
+7,"32 blocks, 256 numbers from 64","write, each place once",33.774
+7,"128 blocks, 256 numbers from 16","write, CA33T",127.975
+7,"32 blocks, 256 numbers from 40, 8 of them without a row","8 rows from each, each place once",43.773
+7,"128 blocks, 256 numbers from 64","the first row of the first alone, CA33T",264.356
+7,"32 blocks, 256 numbers, all different","write, CA33T",50.180
+7,"128 blocks, 256 numbers, all different","write, each place once",106.853
+7,"128 blocks, 256 numbers from 64","write, CA33T",85.729
+7,"128 blocks, 256 numbers, all different","the first row of the first alone, each place once",339.739
+7,"32 blocks, 256 numbers from 16","8 rows from each, CA33T",139.438
+7,"32 blocks, 256 numbers from 16","the first row of the first alone, each place once",28.469
+7,"32 blocks, 256 numbers from 40, 8 of them without a row","write, CA33T",31.540
+7,"128 blocks, 256 numbers, all different","8 rows from each, CA33T",285.501
+7,"128 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, each place once",140.492
+7,start and stop,-,4.662
+7,"32 blocks, 256 numbers from 1","the first row of the first alone, each place once",28.038
+7,"32 blocks, 256 numbers from 16","write, CA33T",45.297
+7,"32 blocks, 256 numbers from 40, 8 of them without a row","the first row of the first alone, CA33T",77.578

@@ -1,0 +1,122 @@
+compared: 12000 requests with keys and numbers of rows. The text with two rules each, and what a new process reads from it for each number and for the first alone: 1, 3 and all answers.
+CA33T's text for the same numbers, with its places, says the same for each number
+requests: 12000
+  without a place: 6404
+  with a repeat: 4430
+  with two numbers for one place: 961
+  with a miss in front of a row: 2375
+numbers: 66689
+  without a row: 40195
+places written: 8352
+places that CA33T writes for them: 26494
+changed texts: 188282, each judged by the account's own strict reader
+  cut off: malformed 12000
+  one symbol changed: a reference to no place 337, accepted 1112, accepted, a place isn't the request's 17, malformed 9924, other plan 383, other run 156, other version 71
+  one symbol more: a reference to no place 491, malformed 11217, other run 144, other version 148
+  something behind: malformed 12000
+  the number of references one larger: malformed 12000
+  one reference more, to the place behind the last: a reference to no place 12000
+  the number of references one smaller: malformed 11030
+  a reference changed to one far behind the places: a reference to no place 11030
+  a reference changed to a miss: accepted 11030
+  a place more, without a reference: accepted 12000
+  another version: other version 12000
+  another fuel: other run 12000
+  another first decision: other run 12000
+  another plan: other plan 12000
+  CA33T's text for the same numbers: malformed 12000
+  the last place left out, and its references kept: a reference to no place 5596
+  a reference changed to any place: accepted 5596
+this step's texts with CA33I's reader: malformed 12000
+refused: 9 malformed requests
+what one request enters: places compared to find repeats (without) and references (position), bits compared for that (sameID), steps to a place (at), places made again (back), digits read
+request | places | symbols of the text | way | without | position | sameID | at | back | digits read
+32 blocks, 256 numbers, all different | 256 | 202325 | write, CA33T | 0 | 0 | 170885 | 0 | 0 | 13129
+32 blocks, 256 numbers, all different | 256 | 203245 | write, each place once | 32896 | 32896 | 392993 | 0 | 0 | 13129
+32 blocks, 256 numbers, all different | 256 | 202325 | the first row of each, CA33T | 0 | 0 | 86016 | 0 | 256 | 113658
+32 blocks, 256 numbers, all different | 256 | 203245 | the first row of each, each place once | 0 | 0 | 86016 | 32896 | 256 | 114321
+32 blocks, 256 numbers, all different | 256 | 202325 | 8 rows from each, CA33T | 0 | 0 | 86016 | 0 | 256 | 113658
+32 blocks, 256 numbers, all different | 256 | 203245 | 8 rows from each, each place once | 0 | 0 | 86016 | 32896 | 256 | 114321
+32 blocks, 256 numbers, all different | 256 | 202325 | the first row of the first alone, CA33T | 0 | 0 | 336 | 0 | 1 | 113658
+32 blocks, 256 numbers, all different | 256 | 203245 | the first row of the first alone, each place once | 0 | 0 | 336 | 32896 | 1 | 114321
+32 blocks, 256 numbers from 64 | 64 | 202325 | write, CA33T | 0 | 0 | 169525 | 0 | 0 | 13098
+32 blocks, 256 numbers from 64 | 64 | 68852 | write, each place once | 13546 | 8320 | 368081 | 0 | 0 | 13098
+32 blocks, 256 numbers from 64 | 64 | 202325 | the first row of each, CA33T | 0 | 0 | 86016 | 0 | 256 | 113658
+32 blocks, 256 numbers from 64 | 64 | 68852 | the first row of each, each place once | 0 | 0 | 21504 | 8320 | 64 | 46552
+32 blocks, 256 numbers from 64 | 64 | 202325 | 8 rows from each, CA33T | 0 | 0 | 86016 | 0 | 256 | 113658
+32 blocks, 256 numbers from 64 | 64 | 68852 | 8 rows from each, each place once | 0 | 0 | 21504 | 8320 | 64 | 46552
+32 blocks, 256 numbers from 64 | 64 | 202325 | the first row of the first alone, CA33T | 0 | 0 | 336 | 0 | 1 | 113658
+32 blocks, 256 numbers from 64 | 64 | 68852 | the first row of the first alone, each place once | 0 | 0 | 336 | 8320 | 1 | 46552
+32 blocks, 256 numbers from 16 | 16 | 202325 | write, CA33T | 0 | 0 | 152413 | 0 | 0 | 13134
+32 blocks, 256 numbers from 16 | 16 | 35192 | write, each place once | 4120 | 2176 | 335071 | 0 | 0 | 13134
+32 blocks, 256 numbers from 16 | 16 | 202325 | the first row of each, CA33T | 0 | 0 | 86016 | 0 | 256 | 113658
+32 blocks, 256 numbers from 16 | 16 | 35192 | the first row of each, each place once | 0 | 0 | 5376 | 2176 | 16 | 29548
+32 blocks, 256 numbers from 16 | 16 | 202325 | 8 rows from each, CA33T | 0 | 0 | 86016 | 0 | 256 | 113658
+32 blocks, 256 numbers from 16 | 16 | 35192 | 8 rows from each, each place once | 0 | 0 | 5376 | 2176 | 16 | 29548
+32 blocks, 256 numbers from 16 | 16 | 202325 | the first row of the first alone, CA33T | 0 | 0 | 336 | 0 | 1 | 113658
+32 blocks, 256 numbers from 16 | 16 | 35192 | the first row of the first alone, each place once | 0 | 0 | 336 | 2176 | 1 | 29548
+32 blocks, 256 numbers from 1 | 1 | 202325 | write, CA33T | 0 | 0 | 140144 | 0 | 0 | 13182
+32 blocks, 256 numbers from 1 | 1 | 24594 | write, each place once | 511 | 256 | 317461 | 0 | 0 | 13182
+32 blocks, 256 numbers from 1 | 1 | 202325 | the first row of each, CA33T | 0 | 0 | 86016 | 0 | 256 | 113658
+32 blocks, 256 numbers from 1 | 1 | 24594 | the first row of each, each place once | 0 | 0 | 336 | 256 | 1 | 24155
+32 blocks, 256 numbers from 1 | 1 | 202325 | 8 rows from each, CA33T | 0 | 0 | 86016 | 0 | 256 | 113658
+32 blocks, 256 numbers from 1 | 1 | 24594 | 8 rows from each, each place once | 0 | 0 | 336 | 256 | 1 | 24155
+32 blocks, 256 numbers from 1 | 1 | 202325 | the first row of the first alone, CA33T | 0 | 0 | 336 | 0 | 1 | 113658
+32 blocks, 256 numbers from 1 | 1 | 24594 | the first row of the first alone, each place once | 0 | 0 | 336 | 256 | 1 | 24155
+32 blocks, 256 numbers from 40, 8 of them without a row | 32 | 165278 | write, CA33T | 0 | 0 | 161729 | 0 | 0 | 13102
+32 blocks, 256 numbers from 40, 8 of them without a row | 32 | 46397 | write, each place once | 5790 | 2999 | 309228 | 0 | 0 | 13102
+32 blocks, 256 numbers from 40, 8 of them without a row | 32 | 165278 | the first row of each, CA33T | 0 | 0 | 68208 | 0 | 203 | 95002
+32 blocks, 256 numbers from 40, 8 of them without a row | 32 | 46397 | the first row of each, each place once | 0 | 0 | 10752 | 2999 | 32 | 35201
+32 blocks, 256 numbers from 40, 8 of them without a row | 32 | 165278 | 8 rows from each, CA33T | 0 | 0 | 68208 | 0 | 203 | 95002
+32 blocks, 256 numbers from 40, 8 of them without a row | 32 | 46397 | 8 rows from each, each place once | 0 | 0 | 10752 | 2999 | 32 | 35201
+32 blocks, 256 numbers from 40, 8 of them without a row | 32 | 165278 | the first row of the first alone, CA33T | 0 | 0 | 336 | 0 | 1 | 95002
+32 blocks, 256 numbers from 40, 8 of them without a row | 32 | 46397 | the first row of the first alone, each place once | 0 | 0 | 336 | 2999 | 1 | 35201
+128 blocks, 256 numbers, all different | 256 | 344054 | write, CA33T | 0 | 0 | 931090 | 0 | 0 | 48953
+128 blocks, 256 numbers, all different | 256 | 344974 | write, each place once | 32896 | 32896 | 1189308 | 0 | 0 | 48953
+128 blocks, 256 numbers, all different | 256 | 344054 | the first row of each, CA33T | 0 | 0 | 120832 | 0 | 256 | 220540
+128 blocks, 256 numbers, all different | 256 | 344974 | the first row of each, each place once | 0 | 0 | 120832 | 32896 | 256 | 221203
+128 blocks, 256 numbers, all different | 256 | 344054 | 8 rows from each, CA33T | 0 | 0 | 120832 | 0 | 256 | 220540
+128 blocks, 256 numbers, all different | 256 | 344974 | 8 rows from each, each place once | 0 | 0 | 120832 | 32896 | 256 | 221203
+128 blocks, 256 numbers, all different | 256 | 344054 | the first row of the first alone, CA33T | 0 | 0 | 472 | 0 | 1 | 220540
+128 blocks, 256 numbers, all different | 256 | 344974 | the first row of the first alone, each place once | 0 | 0 | 472 | 32896 | 1 | 221203
+128 blocks, 1024 numbers, all different | 1024 | 1094391 | write, CA33T | 0 | 0 | 941290 | 0 | 0 | 51612
+128 blocks, 1024 numbers, all different | 1024 | 1098409 | write, each place once | 524800 | 524800 | 3591290 | 0 | 0 | 51612
+128 blocks, 1024 numbers, all different | 1024 | 1094391 | the first row of each, CA33T | 0 | 0 | 483328 | 0 | 1024 | 598397
+128 blocks, 1024 numbers, all different | 1024 | 1098409 | the first row of each, each place once | 0 | 0 | 483328 | 524800 | 1024 | 601390
+128 blocks, 1024 numbers, all different | 1024 | 1094391 | 8 rows from each, CA33T | 0 | 0 | 483328 | 0 | 1024 | 598397
+128 blocks, 1024 numbers, all different | 1024 | 1098409 | 8 rows from each, each place once | 0 | 0 | 483328 | 524800 | 1024 | 601390
+128 blocks, 1024 numbers, all different | 1024 | 1094391 | the first row of the first alone, CA33T | 0 | 0 | 472 | 0 | 1 | 598397
+128 blocks, 1024 numbers, all different | 1024 | 1098409 | the first row of the first alone, each place once | 0 | 0 | 472 | 524800 | 1 | 601390
+128 blocks, 256 numbers from 64 | 64 | 344054 | write, CA33T | 0 | 0 | 878133 | 0 | 0 | 48970
+128 blocks, 256 numbers from 64 | 64 | 157205 | write, each place once | 13095 | 8320 | 1137465 | 0 | 0 | 48970
+128 blocks, 256 numbers from 64 | 64 | 344054 | the first row of each, CA33T | 0 | 0 | 120832 | 0 | 256 | 220540
+128 blocks, 256 numbers from 64 | 64 | 157205 | the first row of each, each place once | 0 | 0 | 30208 | 8320 | 64 | 126554
+128 blocks, 256 numbers from 64 | 64 | 344054 | 8 rows from each, CA33T | 0 | 0 | 120832 | 0 | 256 | 220540
+128 blocks, 256 numbers from 64 | 64 | 157205 | 8 rows from each, each place once | 0 | 0 | 30208 | 8320 | 64 | 126554
+128 blocks, 256 numbers from 64 | 64 | 344054 | the first row of the first alone, CA33T | 0 | 0 | 472 | 0 | 1 | 220540
+128 blocks, 256 numbers from 64 | 64 | 157205 | the first row of the first alone, each place once | 0 | 0 | 472 | 8320 | 1 | 126554
+128 blocks, 256 numbers from 16 | 16 | 344054 | write, CA33T | 0 | 0 | 838477 | 0 | 0 | 48922
+128 blocks, 256 numbers from 16 | 16 | 110201 | write, each place once | 4060 | 2176 | 1090984 | 0 | 0 | 48922
+128 blocks, 256 numbers from 16 | 16 | 344054 | the first row of each, CA33T | 0 | 0 | 120832 | 0 | 256 | 220540
+128 blocks, 256 numbers from 16 | 16 | 110201 | the first row of each, each place once | 0 | 0 | 7552 | 2176 | 16 | 102830
+128 blocks, 256 numbers from 16 | 16 | 344054 | 8 rows from each, CA33T | 0 | 0 | 120832 | 0 | 256 | 220540
+128 blocks, 256 numbers from 16 | 16 | 110201 | 8 rows from each, each place once | 0 | 0 | 7552 | 2176 | 16 | 102830
+128 blocks, 256 numbers from 16 | 16 | 344054 | the first row of the first alone, CA33T | 0 | 0 | 472 | 0 | 1 | 220540
+128 blocks, 256 numbers from 16 | 16 | 110201 | the first row of the first alone, each place once | 0 | 0 | 472 | 2176 | 1 | 102830
+128 blocks, 256 numbers from 1 | 1 | 344054 | write, CA33T | 0 | 0 | 808636 | 0 | 0 | 49098
+128 blocks, 256 numbers from 1 | 1 | 95433 | write, each place once | 511 | 256 | 1056471 | 0 | 0 | 49098
+128 blocks, 256 numbers from 1 | 1 | 344054 | the first row of each, CA33T | 0 | 0 | 120832 | 0 | 256 | 220540
+128 blocks, 256 numbers from 1 | 1 | 95433 | the first row of each, each place once | 0 | 0 | 472 | 256 | 1 | 95337
+128 blocks, 256 numbers from 1 | 1 | 344054 | 8 rows from each, CA33T | 0 | 0 | 120832 | 0 | 256 | 220540
+128 blocks, 256 numbers from 1 | 1 | 95433 | 8 rows from each, each place once | 0 | 0 | 472 | 256 | 1 | 95337
+128 blocks, 256 numbers from 1 | 1 | 344054 | the first row of the first alone, CA33T | 0 | 0 | 472 | 0 | 1 | 220540
+128 blocks, 256 numbers from 1 | 1 | 95433 | the first row of the first alone, each place once | 0 | 0 | 472 | 256 | 1 | 95337
+128 blocks, 256 numbers from 40, 8 of them without a row | 32 | 294227 | write, CA33T | 0 | 0 | 858216 | 0 | 0 | 48991
+128 blocks, 256 numbers from 40, 8 of them without a row | 32 | 125869 | write, each place once | 5595 | 3401 | 1058285 | 0 | 0 | 48991
+128 blocks, 256 numbers from 40, 8 of them without a row | 32 | 294227 | the first row of each, CA33T | 0 | 0 | 96760 | 0 | 205 | 195448
+128 blocks, 256 numbers from 40, 8 of them without a row | 32 | 125869 | the first row of each, each place once | 0 | 0 | 15104 | 3401 | 32 | 110738
+128 blocks, 256 numbers from 40, 8 of them without a row | 32 | 294227 | 8 rows from each, CA33T | 0 | 0 | 96760 | 0 | 205 | 195448
+128 blocks, 256 numbers from 40, 8 of them without a row | 32 | 125869 | 8 rows from each, each place once | 0 | 0 | 15104 | 3401 | 32 | 110738
+128 blocks, 256 numbers from 40, 8 of them without a row | 32 | 294227 | the first row of the first alone, CA33T | 0 | 0 | 472 | 0 | 1 | 195448
+128 blocks, 256 numbers from 40, 8 of them without a row | 32 | 125869 | the first row of the first alone, each place once | 0 | 0 | 472 | 3401 | 1 | 110738
+a text with the fuel 10^9 is read; units compared: 0
