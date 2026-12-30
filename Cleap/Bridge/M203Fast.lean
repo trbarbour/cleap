@@ -119,11 +119,13 @@ inductive Tree (α : Type) where
   | leaf (a : Option α)
   | node (l r : Tree α)
 
-/-- The first `2 ^ d` things of a list as a tree of depth `d`, and the rest of the list. -/
+/-- The first `2 ^ d` things of a list as a tree of depth `d`, and the rest of the list.
+
+The kernel takes each half apart before it goes on (`Prod.rec`, not `.1` and `.2`). So it holds the list's rest as it stands, not as a chain of rests to work out, and its recursion is about as deep as the tree. With `.1` and `.2` it was in proportion to `2 ^ d`, and 13 exams reached Lean's limit (`REPORT-M203.md`, section 5). -/
 noncomputable def grow {α : Type} (d : Nat) : List α → Tree α × List α :=
   Nat.rec (motive := fun _ => List α → Tree α × List α)
     (fun xs => List.rec (motive := fun _ => Tree α × List α) (.leaf none, []) (fun a xs _ => (.leaf (some a), xs)) xs)
-    (fun _ ih xs => (.node (ih xs).1 (ih (ih xs).2).1, (ih (ih xs).2).2)) d
+    (fun _ ih xs => Prod.rec (motive := fun _ => Tree α × List α) (fun l rest => Prod.rec (motive := fun _ => Tree α × List α) (fun r rest => (.node l r, rest)) (ih rest)) (ih xs)) d
 
 /-- What a tree of depth `d` has at a position. -/
 noncomputable def Tree.at {α : Type} (t : Tree α) (d i : Nat) : Option α :=

@@ -50,3 +50,9 @@ The ways take turns, and another one comes first in each round. One round isn't 
 9. An editor gets the same hover, definition and uses everywhere.
 
 Budget: two hours.
+
+## After the counted run: a repair, and a second run
+
+This part was written after the first run, whose version is commit 4eb400669. There condition 7 failed: with 13 exams `one` stopped at Lean's recursion depth, and today's command accepts. The reason is `grow`, which makes the tree of rows. It is repaired (`REPORT-M203.md`, section 5), and the first run's figures stay.
+
+`again.sh` measures the repaired version with the same inputs, rounds and conditions, for `today`, `again`, `one` and `pieces`: right evidence, wrong evidence and the large requests. The parts, memory, imports and the editor aren't measured again. Its records are the files `repaired-*.tsv`.

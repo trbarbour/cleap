@@ -87,6 +87,9 @@ elab "#m203_measured" : command => do
     return
   let runs := (← env "M203_RUNS").toNat!
   let h ← IO.FS.Handle.mk (← env "M203_OUT") .write
+  let commands := match ← IO.getEnv "M203_WAYS" with
+    | some ways => commands.filter fun c => (ways.splitOn ",").contains c.1
+    | none => commands
   let three := commands.filter fun c => c.1 != "again" && c.1 != "split"
   for x in xs do
     let s ← get
