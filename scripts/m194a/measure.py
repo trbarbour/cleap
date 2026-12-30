@@ -9,7 +9,6 @@
 import importlib.util
 import json
 import lzma
-import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -17,7 +16,6 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
-os.environ["SIDES"] = "now"
 NAMES = ("ways", "plain", "asked")
 
 
