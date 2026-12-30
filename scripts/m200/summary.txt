@@ -1,0 +1,25 @@
+## 1084 questions
+
+ride: questions 80, exactly 39, ties between alternatives 15, never 39, both directions equally far 0, the same line written again 39, asked the other way round 39, back: the second change alone is enough 19, the first is enough 41, back: a nearer number 11, back: the same number 9
+pairUp: questions 120, the first is enough 29, exactly 91, ties between alternatives 70, never 91, both directions equally far 0, the same line written again 91, asked the other way round 91, back: the second change alone is enough 52, back: the same number 22, back: a nearer number 17
+random: questions 320, never 348, exactly 140, ties between alternatives 26, both directions equally far 0, the same line written again 244, asked the other way round 140, back: the second change alone is enough 82, back: the same number 29, the first is enough 76, back: a nearer number 29
+steps: questions 96, never 93, both directions equally far 4, the same line written again 77, exactly 61, ties between alternatives 21, asked the other way round 61, back: the second change alone is enough 59, back: a nearer number 2, the first is enough 19
+parcel: questions 120, exactly 58, ties between alternatives 0, never 164, both directions equally far 0, the same line written again 111, asked the other way round 58, back: a nearer number 29, back: the same number 7, the first is enough 9, back: the second change alone is enough 22
+crates: questions 96, never 98, both directions equally far 3, the same line written again 84, exactly 70, ties between alternatives 0, asked the other way round 70, back: the same number 39, back: a nearer number 21, back: the second change alone is enough 10, the first is enough 12
+hard: questions 18, the first is enough 4, never 19, both directions equally far 0, the same line written again 14, exactly 3, ties between alternatives 0, asked the other way round 3, back: the second change alone is enough 3, enough 6
+unread: questions 18, enough 11, undecided 11, both directions equally far 0, the first is enough 7
+single: questions 216, the first is enough 42, exactly 114, ties between alternatives 0, never 234, both directions equally far 0, the same line written again 174, asked the other way round 114, back: the second change alone is enough 77, back: the same number 26, back: a nearer number 11
+
+all: questions 1084, exactly 576, ties between alternatives 132, never 1086, the same line written again 834, asked the other way round 576, back: the second change alone is enough 324, the first is enough 239, back: a nearer number 120, back: the same number 132, both directions equally far 7, enough 17, undecided 11
+
+a larger first change that needs a larger second one: 61, such as ['ride (5, 0): input 0 to 6 needs 2, to 10 needs 3', 'pairUp (3, 2): input 0 to 6 needs 6, to 11 needs 15', 'pairUp (3, 5): input 0 to 4 needs 6, to 11 needs 15', 'pairUp (5, 0): input 0 to 7 needs 9, to 9 needs 12']
+wrong answers made from right ones: 2425, noticed 2425
+wrong: 0
+
+## Times, medians of three, ms: this line, and the installed reply to the request written again
+
+ride: 80 questions, middle 54 and 79, most 127 and 184
+pairUp: 120 questions, middle 251 and 416, most 334 and 490
+parcel: 120 questions, middle 109 and 174, most 146 and 221
+random: 40 questions, middle 184 and 305, most 417 and 585
+over 1 second: none
