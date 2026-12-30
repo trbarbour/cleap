@@ -519,6 +519,32 @@ there
 0,1 | 112 cut
 ```
 
+**Keep the way rows are written.** The number of the program covers the search and not `parts`, the function that writes an answer. Write the long pieces first, rebuild, and offer the old text:
+
+```bash
+sed -i 's/parts = pair }/parts = λ { (x , y) → pair (y , x) } }/' clients/StockSaved.agda
+(cd stock-saved && agda --compile --compile-dir=../stock-saved-out Main.agda)
+printf '%s\n' "o 4 4 2 $text a30 p1,99" | ./stock-saved-out/Main | head -n 2
+```
+
+```text
+there
+1,0 | 112 cut
+```
+
+The text is accepted, because the place in the search is right. But the first process wrote (4,0) with the short pieces first, and this one writes the same kind of answer the other way round. Nothing in the output says so. If you have to change how rows are written, begin a new search and don't go on from an old text. Restore the file:
+
+```bash
+sed -i 's/parts = λ { (x , y) → pair (y , x) } }/parts = pair }/' clients/StockSaved.agda
+(cd stock-saved && agda --compile --compile-dir=../stock-saved-out Main.agda)
+printf '%s\n' "o 4 4 2 $text a30 p1,99" | ./stock-saved-out/Main | head -n 2
+```
+
+```text
+there
+0,1 | 112 cut
+```
+
 ## 8. Optional: the fuel rule for every run
 
 Skip this if you like. Nothing above depends on it. Stay in the same shell and copy. The first check takes about three minutes, because it also checks the proofs that it imports.
@@ -640,11 +666,60 @@ Agda refuses it, because the first answer is (4,0) and not (0,1):
 
 [CA33Q](reports/REPORT-CA33Q.md) proves this for all numbers, any list of answers and every fuel. It covers this problem only. Another program needs a translation of its own.
 
-Exit the shell with `exit`. The directory printed in step 1 is disposable.
+## 10. Optional: a very large amount
+
+The searches so far count the amount due down one by one, so their time grows with it. If your program has the amount as a plain number, [CA19F.GivenAmount](../agda/clients/CA19F/GivenAmount.agda) avoids that. It is newer than the tutorial revision, so this step takes a second copy, from [a later revision](https://github.com/trbarbour/cleap/tree/001d878051e87f7514eb0b44309bd2989dde4260/agda). Nothing above needs it, and your first copy stays as it is.
+
+Leave the shell with `exit`, and return to your checkout with `cd -`. This needs no download if the checkout has that revision. Otherwise run `git fetch origin main` first.
+
+```bash
+later=001d878051e87f7514eb0b44309bd2989dde4260
+large=$(mktemp -d)
+git archive "$later" agda | tar -x -C "$large" &&
+  cd "$large/agda" &&
+  nix-shell --pure toolchain.nix
+```
+
+The first check takes about four minutes, nearly all of it for the imported proofs.
+
+```bash
+cat > clients/LargeAmount.agda <<'AGDA'
+{-# OPTIONS --safe --cubical-compatible #-}
+module LargeAmount where
+
+open import Kics.Base
+open import Kics.Runtime using (Outcome; outcome; exhausted)
+open import Search.Programs using (numᴸ)
+open import CA19F.GivenAmount
+open import CA19F.Queries using (change-offer)
+
+-- t due, with at most b ones and c twos. The solver budget is 9.
+change : (t b c fuel : Nat) → Outcome (Nat × Nat)
+change t b c fuel = ask 9 fuel change-offer [] (((tt , numᴸ t) , numᴸ b) , numᴸ c) (number (t , refl))
+
+small : change 4 4 2 6 ≡ outcome ((4 , 0) ∷ (2 , 1) ∷ (0 , 2) ∷ []) exhausted
+small = refl
+
+large : change 1000000000 4 2 6 ≡ outcome [] exhausted
+large = refl
+AGDA
+(cd clients && agda LargeAmount.agda)
+```
+
+`small` is the payment of step 1. `large` says that four ones and two twos can't pay a thousand million, and Agda checks it in a few seconds. The last argument, `number (t , refl)`, says which number the amount is. Agda refuses another one:
+
+```bash
+sed -i 's/(number (t , refl))/(number (suc t , refl))/' clients/LargeAmount.agda
+(cd clients && agda LargeAmount.agda)
+```
+
+The error begins with `numᴸ t !=`. For an amount that your program computes, write `computed` in place of `number (t , refl)`. The replies are the same, and the time grows with the amount again. Large numbers of coins cost the same either way.
+
+Exit the shell with `exit`. The directory printed in step 1 is disposable, and so is the one of step 10.
 
 ## Where to go next
 
-- **Pruning.** Read [bundle](../agda/clients/CA19F/Queries.agda) and [pays-seven](../agda/clients/CA19F/Controls.agda). Here y is bounded by x. The test is x+2y+1+3z=7 and the result is (x+y,z). With bounds 2 and 2 the same three pairs appear as in step 1, for a different reason. [CA19F.Client](../agda/clients/CA19F/Client.agda) takes solver budget first, search fuel second. `ask-quick` may return `not-known` about status. Use `ask` for the reference status. An unsupported guard can fall back to ordinary search.
+- **Pruning.** Read [bundle](../agda/clients/CA19F/Queries.agda) and [pays-seven](../agda/clients/CA19F/Controls.agda). Here y is bounded by x. The test is x+2y+1+3z=7 and the result is (x+y,z). With bounds 2 and 2 the same three pairs appear as in step 1, for a different reason. [CA19F.Client](../agda/clients/CA19F/Client.agda) takes solver budget first, search fuel second. `ask-quick` may return `not-known` about status. Use `ask` for the reference status. For large amounts see step 10. An unsupported guard can fall back to ordinary search.
 - **Regression test.** With Python 3 on PATH, from the original repository root outside the pure shell run `nix-shell agda/toolchain.nix --run 'python3 agda/ca11h/run.py check'`. This compiles another copy and compares it with independent accounts. It does not test the threes edit.
 
 ## If something goes wrong
