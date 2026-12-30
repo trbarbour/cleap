@@ -88,13 +88,13 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := hi) between.replyAny (Request.any (between.input (10 ^ 30) 3)) full
 
-/-! ## Where the amount isn't said -/
+/-! ## A requested value, which is kept (step M188A), and where the amount isn't said -/
 
 /--
 info: this value is excluded, since these can't hold together:
   guard 2: y ≤ 3
   the requested value: 4 ≤ y
-hi: how it has to change is only said for a request for any result (`Request.any`)
+hi, for the result 4: exactly 1 more is enough (4)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in

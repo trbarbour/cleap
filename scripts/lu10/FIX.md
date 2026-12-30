@@ -177,34 +177,12 @@ this value is excluded, since no alternative has it:
 ```
 
 ```text
-grant: how it has to change is only said for a request for any result (`Request.any`)
+grant, for the result 5: exactly 250 more is enough (1250), by alternative 2 of 2; exactly 350 less is enough (650), by alternative 1 of 2
 ```
 
-The command can't combine the two. **The way around:** make the number an input. `all` is the number of shifts or days, and its rule stands before the choice. Then ask for any result.
+The line keeps your number: it is about the result 5, and says nothing about other results. **"Exactly" covers both alternatives**: with 1001 to 1249 euros there is no plan with 5, neither with own people nor with the agency.
 
-```sh
-cat >> "$work/Fix.lean" <<'LEAN'
-@[logic] def fixed : N :=
-  let hours : N := free; let grant : N := free; let all : N := free
-  let ada : N := free; let ben : N := free; let agency : N := free
-  atom!(hours ≤ 4 * ada + 6 * ben + 8 * agency) &> atom!(95 * ada + 130 * ben + 250 * agency = grant) &>
-  atom!(ada + ben + agency = all) &>
-  ((atom!(agency ≤ 0) &> add ada ben) <|> (atom!(ada + ben ≤ 0) &> agency))
-
-#logic_graph fixed public hours grant all
-#logic_neg_table fixed rules [guardAtom, letFree, guardsClash, alternatives]
-def runFixed : RunReport fixed.ctx fixed.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
-
-#logic_neg_find (changing := grant) fixed.replyAny (Request.any (fixed.input (hours := 20) (grant := 1000) (all := 5))) runFixed
-LEAN
-lake env lean "$work/Fix.lean"
-```
-
-```text
-grant: exactly 250 more is enough (1250), by alternative 2 of 2; exactly 350 less is enough (650), by alternative 1 of 2
-```
-
-`fixed` is another query, and only you know that it means the same. **So check the result on the desk itself:**
+**Check both grants on the desk itself:**
 
 ```sh
 cat >> "$work/Fix.lean" <<'LEAN'
@@ -222,7 +200,7 @@ has a result: 5, by alternative 2 of 2, with ada = 0, ben = 0 and agency = 5
 has a result: 5, by alternative 1 of 2, with ada = 0, ben = 5 and agency = 0
 ```
 
-This proves that the two grants work for the desk. That nothing nearer does is proved for `fixed` only.
+Now leave the number out and ask for any result of 1000 euros. There is a plan already, so no change is needed. **For one number and for any number the answers can differ**, so say which one you mean.
 
 ## Your turn
 
