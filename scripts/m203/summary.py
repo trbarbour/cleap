@@ -122,7 +122,8 @@ def main() -> None:
     for name, report in found.items():
         print(f"### {name}\n")
         for key, value in report.items():
-            print(f"- {key}: {json.dumps(value, ensure_ascii=False)}")
+            if key != "kinds":
+                print(f"- {key}: {json.dumps(value, ensure_ascii=False)}")
         print()
 
 

@@ -1,0 +1,407 @@
+
+## long: the whole command, medians in ms
+
+| Request | today | again | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| exams-9 | 4,471 | 4,315 | 3,679 | 1,158 | 1,103 |
+| bakery-28 | 252 | 250 | 221 | 112 | 117 |
+| exams-5 | 311 | 323 | 288 | 145 | 145 |
+| exams-7 | 1,287 | 1,281 | 1,059 | 453 | 449 |
+| bakery-45 | 521 | 523 | 458 | 208 | 218 |
+| bakery-70 | 1,138 | 1,117 | 1,001 | 385 | 418 |
+| bakery-91 | 1,732 | 1,798 | 1,640 | 583 | 632 |
+| bakery-100 | 2,272 | 2,241 | 2,030 | 1,045 | 869 |
+| exams-10 | 7,864 | 7,958 | 6,924 | 1,795 | 1,642 |
+| dense-28-8 | 274 | 263 | 224 | 139 | 129 |
+| dense-56-40 | 1,104 | 1,070 | 924 | 472 | 412 |
+| dense-90-95 | 2,662 | 2,606 | 2,354 | 1,101 | 1,080 |
+| fill-26-25 | 291 | 298 | 257 | 145 | 145 |
+| together | 24,179 | 24,043 | 21,060 | 7,741 | 7,360 |
+| to the first | 1.000 | 0.994 | 0.871 | 0.320 | 0.304 |
+
+## long: the check, ms
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| exams-9 | 4,435 | 4,146 | 1,027 | 948 |
+| bakery-28 | 227 | 205 | 92 | 100 |
+| exams-5 | 270 | 241 | 122 | 122 |
+| exams-7 | 1,325 | 1,052 | 406 | 384 |
+| bakery-45 | 501 | 417 | 198 | 188 |
+| bakery-70 | 1,065 | 939 | 303 | 343 |
+| bakery-91 | 2,099 | 1,685 | 576 | 708 |
+| bakery-100 | 2,054 | 1,994 | 590 | 596 |
+| exams-10 | 7,587 | 6,293 | 1,553 | 1,338 |
+| dense-28-8 | 258 | 218 | 125 | 118 |
+| dense-56-40 | 1,081 | 858 | 430 | 400 |
+| dense-90-95 | 2,708 | 2,518 | 1,094 | 1,078 |
+| fill-26-25 | 274 | 234 | 127 | 124 |
+| together | 23,884 | 20,799 | 6,643 | 6,448 |
+| to the first | 1.000 | 0.871 | 0.278 | 0.270 |
+
+## long: all constants checked again by the kernel, ms
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| exams-9 | 4,593 | 3,818 | 1,044 | 980 |
+| bakery-28 | 237 | 209 | 92 | 103 |
+| exams-5 | 268 | 246 | 122 | 122 |
+| exams-7 | 1,252 | 1,098 | 421 | 383 |
+| bakery-45 | 504 | 478 | 179 | 198 |
+| bakery-70 | 1,172 | 950 | 317 | 349 |
+| bakery-91 | 2,088 | 1,848 | 631 | 741 |
+| bakery-100 | 2,077 | 1,778 | 561 | 596 |
+| exams-10 | 7,746 | 6,474 | 1,477 | 1,403 |
+| dense-28-8 | 249 | 223 | 121 | 117 |
+| dense-56-40 | 1,029 | 874 | 423 | 443 |
+| dense-90-95 | 2,671 | 2,499 | 1,073 | 1,036 |
+| fill-26-25 | 265 | 243 | 128 | 124 |
+| together | 24,151 | 20,737 | 6,589 | 6,594 |
+| to the first | 1.000 | 0.859 | 0.273 | 0.273 |
+
+## long: heartbeats of the check, thousands
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| exams-9 | 24,235 | 25,491 | 5,691 | 7,108 |
+| bakery-28 | 1,382 | 1,465 | 643 | 756 |
+| exams-5 | 1,663 | 1,766 | 829 | 927 |
+| exams-7 | 7,107 | 7,507 | 2,456 | 2,926 |
+| bakery-45 | 2,834 | 3,038 | 1,123 | 1,420 |
+| bakery-70 | 5,875 | 6,401 | 1,958 | 2,725 |
+| bakery-91 | 9,307 | 10,176 | 2,726 | 4,005 |
+| bakery-100 | 11,032 | 12,084 | 3,084 | 4,633 |
+| exams-10 | 41,953 | 43,961 | 8,266 | 10,232 |
+| dense-28-8 | 1,417 | 1,520 | 810 | 897 |
+| dense-56-40 | 5,443 | 5,616 | 2,501 | 3,003 |
+| dense-90-95 | 13,667 | 13,728 | 5,853 | 7,676 |
+| fill-26-25 | 1,560 | 1,690 | 856 | 952 |
+| together | 127,476 | 134,444 | 36,795 | 47,260 |
+| to the first | 1.000 | 1.055 | 0.289 | 0.371 |
+
+## long: the rest, ms
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| exams-9 | 78 | 74 | 76 | 73 |
+| bakery-28 | 5 | 5 | 5 | 5 |
+| exams-5 | 4 | 4 | 4 | 4 |
+| exams-7 | 23 | 21 | 21 | 21 |
+| bakery-45 | 16 | 15 | 15 | 15 |
+| bakery-70 | 46 | 38 | 40 | 36 |
+| bakery-91 | 100 | 77 | 80 | 86 |
+| bakery-100 | 77 | 96 | 84 | 72 |
+| exams-10 | 134 | 123 | 129 | 119 |
+| dense-28-8 | 4 | 4 | 4 | 4 |
+| dense-56-40 | 10 | 9 | 9 | 9 |
+| dense-90-95 | 16 | 16 | 15 | 16 |
+| fill-26-25 | 5 | 5 | 5 | 5 |
+| together | 517 | 487 | 488 | 465 |
+| to the first | 1.000 | 0.941 | 0.944 | 0.899 |
+
+## long: new constants
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| exams-9 | 2 | 38 | 2 | 38 |
+| bakery-28 | 2 | 16 | 2 | 16 |
+| exams-5 | 2 | 16 | 2 | 16 |
+| exams-7 | 2 | 24 | 2 | 24 |
+| bakery-45 | 2 | 20 | 2 | 20 |
+| bakery-70 | 2 | 26 | 2 | 26 |
+| bakery-91 | 2 | 32 | 2 | 32 |
+| bakery-100 | 2 | 34 | 2 | 34 |
+| exams-10 | 2 | 46 | 2 | 46 |
+| dense-28-8 | 2 | 14 | 2 | 14 |
+| dense-56-40 | 2 | 14 | 2 | 14 |
+| dense-90-95 | 2 | 14 | 2 | 14 |
+| fill-26-25 | 2 | 16 | 2 | 16 |
+| together | 26 | 310 | 26 | 310 |
+| to the first | 1.000 | 11.923 | 1.000 | 11.923 |
+
+## long: what the pieces are for, checked again, sums of medians in ms
+
+| | split | pieces |
+| --- | ---: | ---: |
+| tables | 45 | 41 |
+| the whole | 333 | 335 |
+| last row | 85 | 78 |
+| following the lines | 11,214 | 1,820 |
+| theorem | 124 | 126 |
+| lines without zeros | 892 | 1,093 |
+| rows of the request | 8,044 | 3,087 |
+
+## long: line 0 wrong, the whole command, ms
+
+| Request | today | one | pieces |
+| --- | ---: | ---: | ---: |
+| exams-9 | 402 | 664 | 837 |
+| bakery-28 | 76 | 102 | 133 |
+| exams-5 | 126 | 118 | 182 |
+| exams-7 | 204 | 347 | 377 |
+| bakery-45 | 165 | 211 | 316 |
+| bakery-70 | 339 | 404 | 454 |
+| bakery-91 | 453 | 453 | 614 |
+| bakery-100 | 516 | 462 | 854 |
+| exams-10 | 973 | 1,609 | 2,074 |
+| dense-28-8 | 135 | 135 | 171 |
+| dense-56-40 | 752 | 661 | 698 |
+| dense-90-95 | 1,343 | 571 | 1,149 |
+| fill-26-25 | 89 | 132 | 136 |
+| together | 5,573 | 5,869 | 7,996 |
+| to the first | 1.000 | 1.053 | 1.435 |
+
+
+## long: last line wrong, the whole command, ms
+
+| Request | today | one | pieces |
+| --- | ---: | ---: | ---: |
+| exams-9 | 15,478 | 10,732 | 9,112 |
+| bakery-28 | 836 | 699 | 620 |
+| exams-5 | 907 | 506 | 723 |
+| exams-7 | 3,545 | 2,504 | 2,776 |
+| bakery-45 | 2,034 | 1,341 | 1,558 |
+| bakery-70 | 3,473 | 2,687 | 2,553 |
+| bakery-91 | 5,968 | 4,300 | 4,118 |
+| bakery-100 | 8,801 | 5,399 | 6,667 |
+| exams-10 | 19,502 | 12,331 | 12,515 |
+| dense-28-8 | 807 | 691 | 656 |
+| dense-56-40 | 2,734 | 2,479 | 2,215 |
+| dense-90-95 | 4,234 | 1,733 | 1,982 |
+| fill-26-25 | 701 | 483 | 449 |
+| together | 69,019 | 45,884 | 45,944 |
+| to the first | 1.000 | 0.665 | 0.666 |
+
+## long: medians over 100 ms slower than today
+
+- exams-9, line 0 wrong, one: +262 ms at the median, slower in 2 of 2 rounds
+- exams-9, line 0 wrong, pieces: +434 ms at the median, slower in 2 of 2 rounds
+- exams-7, line 0 wrong, one: +143 ms at the median, slower in 2 of 2 rounds
+- exams-7, line 0 wrong, pieces: +173 ms at the median, slower in 2 of 2 rounds
+- bakery-45, line 0 wrong, pieces: +151 ms at the median, slower in 2 of 2 rounds
+- bakery-70, line 0 wrong, pieces: +114 ms at the median, slower in 2 of 2 rounds
+- bakery-91, line 0 wrong, pieces: +161 ms at the median, slower in 2 of 2 rounds
+- bakery-100, line 0 wrong, pieces: +338 ms at the median, slower in 2 of 2 rounds
+- exams-10, line 0 wrong, one: +636 ms at the median, slower in 2 of 2 rounds
+- exams-10, line 0 wrong, pieces: +1,102 ms at the median, slower in 2 of 2 rounds
+
+## new: the whole command, medians in ms
+
+| Request | today | again | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| bakery-40 | 430 | 428 | 374 | 181 | 190 |
+| bakery-82 | 1,525 | 1,432 | 1,332 | 503 | 541 |
+| bakery-110 | 2,522 | 2,565 | 2,400 | 775 | 984 |
+| dense-44-70 | 1,024 | 1,030 | 882 | 462 | 398 |
+| dense-84-90 | 2,357 | 2,585 | 2,304 | 1,034 | 1,007 |
+| fill-60-24 | 567 | 572 | 470 | 248 | 232 |
+| exams-6 | 738 | 723 | 582 | 280 | 270 |
+| exams-8 | 2,538 | 2,554 | 2,171 | 834 | 723 |
+| together | 11,701 | 11,889 | 10,514 | 4,318 | 4,346 |
+| to the first | 1.000 | 1.016 | 0.899 | 0.369 | 0.371 |
+
+## new: the check, ms
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-40 | 396 | 328 | 145 | 155 |
+| bakery-82 | 1,385 | 1,184 | 380 | 424 |
+| bakery-110 | 2,665 | 2,193 | 635 | 807 |
+| dense-44-70 | 967 | 837 | 427 | 365 |
+| dense-84-90 | 2,362 | 2,141 | 960 | 956 |
+| fill-60-24 | 557 | 439 | 221 | 205 |
+| exams-6 | 656 | 536 | 235 | 222 |
+| exams-8 | 2,558 | 2,035 | 677 | 598 |
+| together | 11,546 | 9,694 | 3,680 | 3,732 |
+| to the first | 1.000 | 0.840 | 0.319 | 0.323 |
+
+## new: all constants checked again by the kernel, ms
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-40 | 384 | 347 | 147 | 156 |
+| bakery-82 | 1,401 | 1,242 | 405 | 423 |
+| bakery-110 | 2,556 | 2,540 | 721 | 692 |
+| dense-44-70 | 956 | 887 | 418 | 368 |
+| dense-84-90 | 2,344 | 2,149 | 978 | 923 |
+| fill-60-24 | 551 | 458 | 223 | 201 |
+| exams-6 | 635 | 560 | 244 | 225 |
+| exams-8 | 2,534 | 2,087 | 676 | 665 |
+| together | 11,362 | 10,270 | 3,812 | 3,653 |
+| to the first | 1.000 | 0.904 | 0.336 | 0.322 |
+
+## new: heartbeats of the check, thousands
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-40 | 2,356 | 2,534 | 983 | 1,233 |
+| bakery-82 | 7,735 | 8,453 | 2,385 | 3,433 |
+| bakery-110 | 13,126 | 14,392 | 3,499 | 5,366 |
+| dense-44-70 | 5,038 | 5,186 | 2,386 | 2,834 |
+| dense-84-90 | 12,225 | 12,315 | 5,277 | 6,846 |
+| fill-60-24 | 3,080 | 3,253 | 1,447 | 1,633 |
+| exams-6 | 3,556 | 3,758 | 1,460 | 1,694 |
+| exams-8 | 13,427 | 14,092 | 3,877 | 4,513 |
+| together | 60,543 | 63,984 | 21,313 | 27,553 |
+| to the first | 1.000 | 1.057 | 0.352 | 0.455 |
+
+## new: the rest, ms
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-40 | 12 | 11 | 12 | 12 |
+| bakery-82 | 53 | 51 | 54 | 51 |
+| bakery-110 | 93 | 117 | 94 | 87 |
+| dense-44-70 | 8 | 9 | 9 | 8 |
+| dense-84-90 | 14 | 14 | 14 | 15 |
+| fill-60-24 | 11 | 10 | 11 | 10 |
+| exams-6 | 8 | 9 | 9 | 8 |
+| exams-8 | 50 | 36 | 38 | 39 |
+| together | 251 | 257 | 240 | 230 |
+| to the first | 1.000 | 1.025 | 0.957 | 0.914 |
+
+## new: new constants
+
+| Request | today | split | one | pieces |
+| --- | ---: | ---: | ---: | ---: |
+| bakery-40 | 2 | 20 | 2 | 20 |
+| bakery-82 | 2 | 30 | 2 | 30 |
+| bakery-110 | 2 | 36 | 2 | 36 |
+| dense-44-70 | 2 | 14 | 2 | 14 |
+| dense-84-90 | 2 | 14 | 2 | 14 |
+| fill-60-24 | 2 | 14 | 2 | 14 |
+| exams-6 | 2 | 20 | 2 | 20 |
+| exams-8 | 2 | 30 | 2 | 30 |
+| together | 16 | 178 | 16 | 178 |
+| to the first | 1.000 | 11.125 | 1.000 | 11.125 |
+
+## new: what the pieces are for, checked again, sums of medians in ms
+
+| | split | pieces |
+| --- | ---: | ---: |
+| tables | 24 | 23 |
+| the whole | 175 | 172 |
+| following the lines | 4,288 | 1,102 |
+| theorem | 62 | 63 |
+| last row | 51 | 48 |
+| lines without zeros | 475 | 567 |
+| rows of the request | 5,019 | 1,671 |
+
+## new: line 0 wrong, the whole command, ms
+
+| Request | today | one | pieces |
+| --- | ---: | ---: | ---: |
+| bakery-40 | 120 | 174 | 189 |
+| bakery-82 | 272 | 379 | 576 |
+| bakery-110 | 516 | 802 | 991 |
+| dense-44-70 | 627 | 456 | 684 |
+| dense-84-90 | 1,252 | 619 | 1,320 |
+| fill-60-24 | 228 | 283 | 262 |
+| exams-6 | 198 | 225 | 331 |
+| exams-8 | 287 | 490 | 597 |
+| together | 3,500 | 3,428 | 4,949 |
+| to the first | 1.000 | 0.979 | 1.414 |
+
+
+## new: last line wrong, the whole command, ms
+
+| Request | today | one | pieces |
+| --- | ---: | ---: | ---: |
+| bakery-40 | 1,657 | 1,042 | 1,195 |
+| bakery-82 | 5,841 | 4,177 | 4,628 |
+| bakery-110 | 7,955 | 5,555 | 6,091 |
+| dense-44-70 | 2,450 | 1,926 | 1,761 |
+| dense-84-90 | 3,010 | 1,448 | 1,418 |
+| fill-60-24 | 1,377 | 1,091 | 1,098 |
+| exams-6 | 2,236 | 1,589 | 1,675 |
+| exams-8 | 8,122 | 4,994 | 4,694 |
+| together | 32,648 | 21,823 | 22,559 |
+| to the first | 1.000 | 0.668 | 0.691 |
+
+## new: medians over 100 ms slower than today
+
+- dense-84-90, whole, again: +228 ms at the median, slower in 6 of 6 rounds
+- bakery-82, line 0 wrong, one: +107 ms at the median, slower in 2 of 2 rounds
+- bakery-82, line 0 wrong, pieces: +305 ms at the median, slower in 2 of 2 rounds
+- bakery-110, line 0 wrong, one: +286 ms at the median, slower in 2 of 2 rounds
+- bakery-110, line 0 wrong, pieces: +475 ms at the median, slower in 2 of 2 rounds
+- exams-6, line 0 wrong, pieces: +133 ms at the median, slower in 2 of 2 rounds
+- exams-8, line 0 wrong, one: +203 ms at the median, slower in 2 of 2 rounds
+- exams-8, line 0 wrong, pieces: +309 ms at the median, slower in 2 of 2 rounds
+
+## 623 short requests, the whole command, ms together
+
+today 19,327 (1.000), again 19,289 (0.998), split 22,013 (1.139), one 14,258 (0.738), pieces 16,307 (0.844)
+- again: from -14.7 to +14.1 ms at the median, slower in 272
+- split: from -14.9 to +20.3 ms at the median, slower in 596
+- one: from -37.2 to +0.6 ms at the median, slower in 1
+- pieces: from -23.0 to +5.1 ms at the median, slower in 33
+
+## Large requests under the ordinary limits
+
+| Request | Lines | today | split | one | pieces |
+| --- | ---: | --- | --- | --- | --- |
+| bakery-160 | 161 | accepted (6.5 s) | accepted (5.7 s) | accepted (1.9 s) | accepted (2.8 s) |
+| bakery-220 | 221 | accepted (9.7 s) | accepted (10.3 s) | accepted (4.2 s) | accepted (4.7 s) |
+| bakery-300 | 301 | accepted (22.2 s) | accepted (24.1 s) | accepted (6.4 s) | accepted (7.7 s) |
+| exams-11 | 181 | accepted (12.7 s) | accepted (10.9 s) | accepted (2.6 s) | accepted (2.3 s) |
+| exams-12 | 221 | accepted (21.2 s) | accepted (18.5 s) | accepted (3.4 s) | accepted (3.3 s) |
+| exams-13 | 265 | accepted (33.4 s) | accepted (27.8 s) | #: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided. (2.3 s) | accepted (5.6 s) |
+
+## Peak memory of a process, MB, medians
+
+- bakery-100, load: 1,950
+- bakery-100, today: 2,266
+- bakery-100, split: 2,107
+- bakery-100, one: 2,051
+- bakery-100, pieces: 2,015
+- exams-10, load: 1,946
+- exams-10, today: 3,252
+- exams-10, split: 2,158
+- exams-10, one: 2,182
+- exams-10, pieces: 2,063
+- dense-90-95, load: 1,947
+- dense-90-95, today: 2,312
+- dense-90-95, split: 2,135
+- dense-90-95, one: 2,090
+- dense-90-95, pieces: 1,997
+
+## A file with imports alone, ms, medians
+
+- without: 1,376
+- with: 1,278
+
+## An editor
+
+### bakery-100
+
+- lines: 101
+- places: 926
+- the same hover: 926
+- the same definition: 926
+- a control without information: the same hover: 0
+- numbers asked: 692
+- that say the number and its type: {"before": 692, "now": 692, "blind": 0}
+- uses: {".guards": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".sum": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".div": {"in the text": 100, "before": 100, "now": 100, "blind": 0}, ".row": {"in the text": 101, "before": 101, "now": 101, "blind": 0}, ".line": {"in the text": 101, "before": 101, "now": 101, "blind": 0}}
+- said: {"before": ["# asked: asked.t: there is no result at this input"], "now": ["# asked: asked.t: there is no result at this input"], "blind": ["blind asked: asked.t: there is no result at this input"]}
+- hover ms, median: {"before": 27.5, "now": 29.5, "blind": 2.6}
+- hover ms, 95%: {"before": 38.4, "now": 40.5, "blind": 3.2}
+- check ms after an edit: {"before": [2685, 3529, 2738, 3003, 3055, 4125], "now": [1419, 1311, 1509, 1316, 1593, 1413], "blind": [3425, 3529, 3371, 3301, 3033, 3335]}
+- memory MB: {"before": 238, "now": 238, "blind": 238}
+
+### exams-9
+
+- lines: 113
+- places: 543
+- the same hover: 543
+- the same definition: 543
+- a control without information: the same hover: 0
+- numbers asked: 444
+- that say the number and its type: {"before": 444, "now": 444, "blind": 0}
+- uses: {".guards": {"in the text": 1, "before": 1, "now": 1, "blind": 0}, ".sum": {"in the text": 57, "before": 57, "now": 57, "blind": 0}, ".div": {"in the text": 56, "before": 56, "now": 56, "blind": 0}, ".row": {"in the text": 297, "before": 297, "now": 297, "blind": 0}, ".line": {"in the text": 113, "before": 113, "now": 113, "blind": 0}}
+- said: {"before": ["# asked: asked.t: there is no result at this input"], "now": ["# asked: asked.t: there is no result at this input"], "blind": ["blind asked: asked.t: there is no result at this input"]}
+- hover ms, median: {"before": 28.9, "now": 25.6, "blind": 2.3}
+- hover ms, 95%: {"before": 37.3, "now": 35.7, "blind": 2.9}
+- check ms after an edit: {"before": [5448, 6438, 6245, 7134, 6628, 5519], "now": [2067, 2739, 1766, 1686, 1786, 1764], "blind": [6233, 6408, 5590, 7365, 6870, 5193]}
+- memory MB: {"before": 207, "now": 206, "blind": 212}
+

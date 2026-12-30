@@ -1,0 +1,24 @@
+bakery-160	161	today	6524883	accepted
+bakery-160	161	split	5734661	accepted
+bakery-160	161	one	1921102	accepted
+bakery-160	161	pieces	2814714	accepted
+bakery-220	221	today	9732230	accepted
+bakery-220	221	split	10264483	accepted
+bakery-220	221	one	4212748	accepted
+bakery-220	221	pieces	4688805	accepted
+bakery-300	301	today	22200291	accepted
+bakery-300	301	split	24083313	accepted
+bakery-300	301	one	6406125	accepted
+bakery-300	301	pieces	7716771	accepted
+exams-11	181	today	12739723	accepted
+exams-11	181	split	10904256	accepted
+exams-11	181	one	2577648	accepted
+exams-11	181	pieces	2260550	accepted
+exams-12	221	today	21238862	accepted
+exams-12	221	split	18495767	accepted
+exams-12	221	one	3355463	accepted
+exams-12	221	pieces	3250171	accepted
+exams-13	265	today	33382437	accepted
+exams-13	265	split	27800640	accepted
+exams-13	265	one	2265803	#: The check stopped at the recursion depth limit. Whether this evidence is valid remains undecided.
+exams-13	265	pieces	5588245	accepted
