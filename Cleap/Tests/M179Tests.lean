@@ -244,7 +244,7 @@ def runY : RunReport stays.ctx stays.L := ⟨0, Cleap.Bridge.defaultSchedule, 2�
 
 /--
 info: undecided by the fast search:
-alternative 1 of 2 is open, since the fast search reached one of its own limits (a divisor wasn't tried; the number of facts)
+alternative 1 of 2 is open, since the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts)
 alternative 2 of 2 hasn't this value, since these can't hold together (checked by the kernel):
   guard 2: y ≤ 5
   the requested value: 6 ≤ y
