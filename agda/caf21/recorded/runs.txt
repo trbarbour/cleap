@@ -1,0 +1,10 @@
+37 runs with nine study jobs, 29 Dec 00:26 to 29 Dec 06:24 UTC, 2,804 to 2,963 files: 1 failed, 36 used
+by sort: 23 change, 5 landing, 8 main
+started again: 0; study jobs stopped at the limit: 0, not successful: 52427178057 agda (studies4) (failure after 988 s), of 333
+
+study files at 792233c3: 2,963; to the trigger of 3,250: 287
+longest study job: 1,380 s; to the trigger of 1,600 s: 220
+the longest study job of each landing: 1,143, 1,323, 1,220, 1,338, 1,380
+longest share of the roots: 1,475 s
+with none of 36 stopped, fewer than 8.0% of such runs are, with 95% certainty
+of like size, within 25 files of a middle: 22 at the most (2,804 to 2,854 files), of the 36 needed for a tail at one size

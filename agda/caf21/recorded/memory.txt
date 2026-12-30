@@ -1,0 +1,22 @@
+342 directories, each measured once at 792233c3: the largest process 4,481 MB, median 669
+the ten largest: CA16E 4,481, CA25Q 4,333, CA12F 4,070, CA33C 3,975, CA11G 3,162, CA33T 3,143, CA12E 3,076, CA13F 2,813, CA33I 2,506, CA33N 2,413
+CAF12 had measured 148 of them, module by module: here 0.66 to 5.55 times that, median 1.65; the 194 others have 4,333 MB at the most
+
+part	Agda's processes at one moment, MB	the machine	its four largest directories, in any order
+studies1	4,086	4,073	7,254
+studies2	3,860	3,676	7,068
+studies3	4,480	4,609	7,575
+studies4	7,969	6,193	11,556
+studies5	6,200	6,408	12,423
+studies6	7,243	6,842	10,867
+studies7	6,238	6,730	8,857
+studies8	4,293	4,371	7,574
+studies9	4,903	5,315	7,667
+
+jobs	the four largest of one job, in any order, MB	of a machine's 16,000
+7	11,590	72%
+8	14,071	88%
+9	12,423	78%
+10	12,783	80%
+11	12,095	76%
+the four largest of all in one job, which no dealing can exceed: 16,859 (105%)
