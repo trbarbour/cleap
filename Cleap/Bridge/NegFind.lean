@@ -8,7 +8,7 @@ import Cleap.Bridge.M191Explain
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md, doc/trace/M193A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md, doc/reports/REPORT-M193A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
