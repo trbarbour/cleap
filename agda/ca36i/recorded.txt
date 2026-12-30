@@ -1,0 +1,21 @@
+280 searches in 22 rounds of processes. All kept rows are read as those of a search that never stopped, and of arithmetic
+  begun by the landed program: 81
+  begun with an envelope: 199
+  parts without a page: 320
+  refused: no layout is stored with this text: 232
+  refused: other layout: sum first: 57
+  refused: other layout: sum first, with names: 90
+  refused: other layout: z first: 54
+  refused: other layout: z first, with names: 52
+  searches with parts of several programs: 215
+  went on: 628
+  went on from a text without an envelope: 65
+  went on in the layout of the text, in a program with another one: 467
+2164 texts with an envelope, whole and damaged: 4 admitted 0 47, 100 other envelope, 1876 refused inside, 184 unknown layout. No damaged one is taken
+changed: fields swapped where each program names its display: landed: ROWS SWAPPED; envelope: other layout: sum first; bound: other program
+changed: fields swapped in the meaning of the published layouts: no program, CA36I.Frozen isn't accepted
+changed: two published codes exchanged: no program, CA36I.Frozen isn't accepted
+changed: the same rows written by other code: landed: the same rows; envelope: the same rows; bound: other program
+changed: another query of the same source module: landed: the same rows; envelope: the same rows; bound: the same rows
+changed: the search: y at most b, in the source: landed: other program; envelope: other program; bound: other program
+compiled in: 117 modules, no proof but CA36I.Frozen. Of this step: CA36I.Bound, CA36I.Envelope, CA36I.Frozen, CA36I.Layouts, CA36I.Program, CA36I.Variants
