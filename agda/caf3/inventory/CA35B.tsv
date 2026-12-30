@@ -1,0 +1,12 @@
+# Step CA35B. ../gate.py explains the kinds.
+core-root	clients/CA35B/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA35B/Depths.agda	--safe --cubical-compatible
+core-root	clients/CA35B/Except.agda	--safe --cubical-compatible
+core-root	clients/CA35B/Guarded.agda	--safe --cubical-compatible
+core-root	clients/CA35B/Language.agda	--safe --cubical-compatible
+core-root	clients/CA35B/Rows.agda	--safe --cubical-compatible
+core-root	clients/CA35B/Run.agda	--safe --cubical-compatible
+core-root	clients/CA35B/Supported.agda	--safe --cubical-compatible
+refused	test/refused/CA35B/NameForGuard.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35B/NotSupported.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35B/SameStatus.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
