@@ -37,3 +37,13 @@ One example for each distinction is in `Cleap/Tests/M194Tests.lean`, with its wh
 
 - **Stop and tell Tim first** if a reply changes in anything but those words, or if a message is against the counters.
 - No command changes in this step.
+
+## Changed after the first run over the searches
+
+- **The counter for long numbers was wrong, not the message.** The search notes a step only once it is allowed, so the counter never saw the number that was refused, and `measure.py` called 112 right messages wrong. Now each search also runs with 65,536 bits for a table, and the longest number there is compared.
+- **The words were changed.** They named a limit twice, if both halves of a search had reached it, and had no fixed order. "Divisions left out, since there was no room for what they give" is said as the limit for facts, which it was in all 1,268 halves with it. The counters check this in each run.
+- **One search made exactly its 500 steps and then ended for another reason** (`new plain|purse:73`). Its message doesn't name the steps, which is right, since none was refused. `measure.py` lists such a search apart.
+
+## Changed before the first run over the messages
+
+- At 200,000 the queries with four or eight alternatives of which one stays open are left out. There the table takes minutes, and the words are those of two alternatives, which are asked.

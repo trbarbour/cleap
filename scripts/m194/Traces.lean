@@ -7,7 +7,7 @@ import Cleap.Bridge.M194Stops
 
     traces FILE
 
-For each request of `FILE` that the first search doesn't answer, one line of JSON: what `M194Stops.look` says, and both searches run once more with **counters that the search doesn't have**. They count the steps and the divided facts as the search notes them, and keep the longest number of a table. For each half there is
+For each request of `FILE` that the first search doesn't answer, one line of JSON: what `M194Stops.look` says, and both searches run once more with **counters that the search doesn't have**. They count the steps and the divided facts as the search notes them, and keep the longest number of a table. A step that is refused isn't noted, so `wide` is the longest number of a table where 65,536 bits are allowed. For each half there is
 also what it has left of its allowances, and the size of its last state. The limits aren't printed: the program that reads this knows them by itself.
 -/
 
@@ -21,7 +21,7 @@ namespace M194
 
 structure Tables where
   steps : Nat := 0
-  /-- The longest number that a table had or that a step was going to make. -/
+  /-- The longest number that a table had or that a step made. -/
   bits : Nat := 0
 
 structure Sums where
@@ -54,7 +54,8 @@ def half {n : Nat} {gs : List Con} {σ : Type} (facts lines : σ → Nat) (p : P
 
 def search (ord : M175Order.Order) (n : Nat) (gs : List Con) (lim : Limits) : Json :=
   let r := M175Order.findBy ord n gs lim counters {} {}
-  Json.mkObj [("answers", r.found.answers), ("halves", Json.arr (#[half (·.facts.length) (·.lines.length) r.first] ++ (r.second.map (half (·.facts.length) (·.lines.length))).toArray))]
+  let long := M175Order.findBy ord n gs { lim with caps := { lim.caps with table := 65536 } } counters {} {}
+  Json.mkObj [("answers", r.found.answers), ("wide", toJson ((long.second.map (·.ending.last.tables.bits)).getD long.first.ending.last.tables.bits)), ("halves", Json.arr (#[half (·.facts.length) (·.lines.length) r.first] ++ (r.second.map (half (·.facts.length) (·.lines.length))).toArray))]
 
 def told : NegFind.Found → String
   | .yes _ => "yes"

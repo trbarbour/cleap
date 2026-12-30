@@ -2,7 +2,7 @@
 """Step M194: which limit stopped which search. PROTOCOL.md has the rules.
 
     python3 scripts/m194/measure.py traces DIR     # step M182's 13,399 searches and step M186's slow ones, with counters; three processes
-    python3 scripts/m194/measure.py ways DIR       # step M186's queries with alternatives, at three limits, today and with both searches; three processes
+    python3 scripts/m194/measure.py ways DIR       # step M186's queries with alternatives, at three limits, today and with both searches; JOBS processes
     python3 scripts/m194/measure.py plain DIR      # step M182's 615 queries, whose first search missed a division, and 60 others that are open, in the same way
     python3 scripts/m194/measure.py asked DIR      # steps M170's and M174's requests, in the same way
     python3 scripts/m194/measure.py pack DIR       # every record, compressed, into data/
@@ -15,17 +15,19 @@ from __future__ import annotations
 import importlib.util
 import json
 import lzma
+import os
 import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
 LIMITS = (200_000, 50_000, 10_000)
+JOBS = int(os.environ.get("JOBS", "3"))
 KINDS = ("traces", "ways", "plain", "asked")
 Record = dict[str, Any]
 
@@ -66,19 +68,48 @@ def traces(out: Path) -> None:
         (out / "traces.jsonl").write_text("".join(pool.map(one, range(M182.JOBS))))
 
 
+def trials(out: Path, name: str, files: Iterable[tuple[str, str]]) -> list[Record]:
+    """What Lean says to each file. A file that was finished before isn't run again."""
+    directory = out / name
+    directory.mkdir(exist_ok=True)
+
+    def one(file: tuple[str, str]) -> list[Record]:
+        done = directory / f"{file[0]}.jsonl"
+        if not done.exists():
+            path = directory / f"{file[0]}.lean"
+            path.write_text(file[1])
+            r = subprocess.run(["lake", "env", "lean", "-Dbackward.match.sparseCases=false", str(path)], cwd=HERE, capture_output=True, text=True, check=False)
+            path.with_suffix(".log").write_text(r.stdout + r.stderr)
+            if r.returncode:
+                sys.exit(f"{path}: {(r.stdout + r.stderr)[-3000:]}")
+            done.write_text("".join(x.removeprefix("TRIAL\t") + "\n" for x in r.stdout.splitlines() if x.startswith("TRIAL\t")))
+        got = [json.loads(x) for x in done.read_text().splitlines()]
+        assert len(got) == len(re.findall("^trial(?:_under)? ", file[1], re.MULTILINE)) * 2, file[0]
+        return got
+
+    with ThreadPoolExecutor(JOBS) as pool:
+        return [r for rs in pool.map(one, files) for r in rs]
+
+
+def limits(r: Any) -> tuple[int, ...]:
+    """At the largest limit the table takes minutes for a query with four or more alternatives that stays open. Two alternatives have the same words."""
+    ways = r.key.split("_")[1] if "_" in r.key else "2"
+    return LIMITS[1:] if r.right == "open" and int(ways) > 2 else LIMITS
+
+
 def ways(out: Path) -> None:
     by_query: dict[str, list[Any]] = defaultdict(list)
     for r in M186.requests():
         by_query[r.q].append(r)
     files = []
     for i, rs in enumerate(by_query.values()):
-        asked = "".join(f'trial_under {n} "{r.key}" 0 "today,both" {M186.asked(r.q, r.need)}\n' for r in rs for n in LIMITS)
+        asked = "".join(f'trial_under {n} "{r.key}" 0 "today,both" {M186.asked(r.q, r.need)}\n' for r in rs for n in limits(r))
         files.append((f"w{i:03}", M186.HEAD + rs[0].declared + asked))
-    M182.write(out / "ways.jsonl", M182.trials(out, "ways", files))
+    M182.write(out / "ways.jsonl", trials(out, "ways", files))
 
 
 def plain(out: Path) -> None:
-    M182.write(out / "plain.jsonl", M182.trials(out, "plain", M182.written(M182.chosen(HERE.parent / "m182" / "data"), out, "c", 'trial KEY TURN alone "today,both" TERM\n', 8)))
+    M182.write(out / "plain.jsonl", trials(out, "plain", M182.written(M182.chosen(HERE.parent / "m182" / "data"), out, "c", 'trial KEY TURN alone "today,both" TERM\n', 8)))
 
 
 def asked(out: Path) -> None:
@@ -89,7 +120,7 @@ def asked(out: Path) -> None:
         part = rs[k :: 3 * M182.JOBS]
         body = "".join(r.at_place([f'trial {M182.MAKE.quoted(key)} {i} alone "today,both" {r.term}']) for i, (key, r) in enumerate(part))
         files.append((f"a{k}", "import Trial\n" + "".join(f"import {x}\n" for x in sorted({"HeldAny", "HeldNames", *(r.module for _, r in part)})) + body))
-    M182.write(out / "asked.jsonl", M182.trials(out, "asked", files))
+    M182.write(out / "asked.jsonl", trials(out, "asked", files))
 
 
 def pack(out: Path) -> None:
@@ -115,6 +146,12 @@ ALLOWED = {
 SKIPPED = {"M194Stops.WhyNot.steps": "steps", "M194Stops.WhyNot.table": "table", "M194Stops.WhyNot.complete": "complete"}
 
 
+def spent(which: str, search: Record, names: list[str]) -> bool:
+    """Whether the last allowed step was made, none is missing, and the search ended with another reason. Then the limit for steps wasn't in the way."""
+    last = search["halves"][-1]
+    return "steps" not in names and last["steps"] == ALLOWED[which]["steps"] and last["stepsLeft"] == 0 and bool(last["barriers"])
+
+
 def against(which: str, search: Record, said: list[list[Any]]) -> list[str]:
     """What is wrong about the limits that are named for one search. Each named limit has to be reached by the counters, and each limit that the counters show as reached has to be named, as far as the counters can tell."""
     lim, halves, bad = ALLOWED[which], search["halves"], []
@@ -122,7 +159,7 @@ def against(which: str, search: Record, said: list[list[Any]]) -> list[str]:
     if said != [b for h in halves for b in h["barriers"]]:
         bad.append("the search with counters has other limits")
     last = halves[-1]
-    if ("steps" in names) != (last["steps"] >= lim["steps"]):
+    if ("steps" in names) != (last["steps"] >= lim["steps"]) and not spent(which, search, names):
         bad.append(f"steps: {last['steps']} counted")
     if last["steps"] + last["stepsLeft"] != lim["steps"] and "table" not in names:
         bad.append(f"steps: {last['steps']} counted and {last['stepsLeft']} left")
@@ -136,8 +173,10 @@ def against(which: str, search: Record, said: list[list[Any]]) -> list[str]:
         bad.append(f"archive: {[h['lines'] for h in halves]}")
     if "rounds" in names and all(h["rounds"] for h in halves):
         bad.append(f"rounds: {[h['rounds'] for h in halves]} left")
-    if ("table" in names) != (last["bits"] > lim["table"]):
-        bad.append(f"table: {last['bits']} bits")
+    if ("table" in names) != (search["wide"] > lim["table"]):
+        bad.append(f"table: {search['wide']} bits")
+    if "skipped" in names and not any(h["facts"] >= lim["facts"] for h in halves if ["skipped"] in h["barriers"]):
+        bad.append(f"divisions left out: {[h['facts'] for h in halves]} facts")
     for name, bits in (b for b in said if len(b) > 1 and b[0] != "table"):
         if bits <= lim[name]:
             bad.append(f"{name}: {bits} bits")
@@ -149,7 +188,7 @@ def seen(first: Record) -> str:
     last = first["halves"][-1]
     if last["steps"] >= ALLOWED["first"]["steps"]:
         return "steps"
-    if last["bits"] > ALLOWED["first"]["table"]:
+    if first["wide"] > ALLOWED["first"]["table"]:
         return "table"
     return "made" if any(b[0] in ("divisions", "skipped") for h in first["halves"] for b in h["barriers"]) else "complete"
 
@@ -175,7 +214,8 @@ def traced(rs: list[Record]) -> bool:
                 bad.append((r["key"], "a second search", how))
             bad += [(r["key"], "second", x) for x in against("second", r["second"], says["second"])]
         shapes[re.sub(r"about \d+", "about N", says["text"])] += 1
-    print(f"## The searches\n\n{len(rs)} that the first search doesn't answer: {dict(ends)}\nagainst the counters: {len(bad)}")
+    edge = [(r["key"], w) for r in rs if r["found"] == "stopped" for w, said in (("first", r["says"]["first"]), ("second", r["says"]["second"])) if isinstance(said, list) and r[w]["halves"][-1]["steps"] == ALLOWED[w]["steps"] and spent(w, r[w], [b[0] for b in said])]
+    print(f"## The searches\n\n{len(rs)} that the first search doesn't answer: {dict(ends)}\nagainst the counters: {len(bad)}; ended with the last allowed step, but for another reason: {edge}")
     for b in bad[:20]:
         print("  ", *b)
     print(f"\n{len(shapes)} messages, but for the length of a number:")
@@ -198,8 +238,8 @@ def traced(rs: list[Record]) -> bool:
 
 OLD = re.compile(r"the fast search (?:reached one of its own limits(?: \([^()]*(?:\([^()]*\)[^()]*)*\))?|found nothing more to try|put together something that it refuses itself, which is an error in the search)")
 NEW = re.compile(
-    r"the first search (?:stopped at its limits \([^()]*\)|found nothing more to try|put together something[^,]*, which is an error in the search), and "
-    r"(?:the second one (?:stopped at its limits \([^()]*\)|found nothing more to try|put together something[^,]*, which is an error in the search)|no second search is made after the limit for (?:steps|the numbers in a table)|there was no second search, since no division was left out)"
+    r"the first search (?:reached its limits \([^()]*\)|found nothing more to try|put together something[^,]*, which is an error in the search), and "
+    r"(?:the second one (?:reached its limits \([^()]*\)|found nothing more to try|put together something[^,]*, which is an error in the search)|no second search is made after the limit for (?:steps|the numbers in a table)|there was no second search, since no division was left out)"
 )
 
 

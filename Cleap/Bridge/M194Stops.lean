@@ -8,7 +8,7 @@ For a query without a choice it names none of them, unless the table stops too. 
 
 * `Second`: **what became of the second search**, as a value: it stopped at limits of its own, or it wasn't made, and why.
 * `look`: `M182Retry.look`, which also hands over the second search's limits. `look_same`: **the answer and the first search's limits are the command's**, so no answer can change.
-* `Stops.text`: a pure function of the limits and of what was reached. `whyNot_missed`: it says that no second search was made exactly where `M182Retry.missed` is false.
+* `Stops.text`: a pure function of the limits and of what was reached. `mem_reached`: each kind of limit that was reached is named once, and no other. `whyNot_missed`: it says that no second search was made exactly where `M182Retry.missed` is false.
 * `one`, `search`, `answer`, `respond`: **private copies** of the command's parts, which differ in nothing but the words after a stopped search.
 
 No command reads this module.
@@ -143,25 +143,67 @@ def bits? : M92Joint.Halt → Option Nat
   | .start b | .objective b | .step (.long b) => some b
   | .step .zero => none
 
-/-- **A limit, with its value.** -/
-def limitText (lim : Limits) : Barrier → String
-  | .divisor ⟨.exhausted, _⟩ => s!"{lim.divisors} divisions"
-  | .divisor ⟨.skipped, _⟩ => "divisions left out, since there was no room for what they give"
-  | .rounds => s!"{lim.rounds} rounds"
+/-- **The kinds of limits, in the order in which they are named.** -/
+inductive Kind where
+  | steps | divisions | facts | lines | rounds | table | sum | final | replay | error
+  deriving DecidableEq, Repr
+
+def kinds : List Kind := [.steps, .divisions, .facts, .lines, .rounds, .table, .sum, .final, .replay, .error]
+
+/-- Divisions are left out only where no more facts fit, so what was reached then is the limit for facts. -/
+def kind : Barrier → Kind
+  | .divisor ⟨.exhausted, _⟩ => .divisions
+  | .divisor ⟨.skipped, _⟩ | .facts => .facts
+  | .rounds => .rounds
+  | .steps => .steps
+  | .archive => .lines
+  | .table _ => .table
+  | .sum _ => .sum
+  | .final _ => .final
+  | .replay _ => .replay
+  | .error _ => .error
+
+/-- How long a number would have been. -/
+def need? : Barrier → Option Nat
+  | .table h => bits? h
+  | .sum w => some w.bits
+  | .final b | .replay b => some b
+  | _ => none
+
+/-- **A limit with its value**, and the most that was needed, if that is known. A search has two halves, and a number can be too long in each. -/
+def Kind.text (lim : Limits) (need : Option Nat) : Kind → String
   | .steps => s!"{lim.pivots} steps"
+  | .divisions => s!"{lim.divisors} divisions"
   | .facts => s!"{lim.facts} facts"
-  | .archive => s!"{lim.archive} derived lines"
-  | .table h => s!"numbers of {lim.caps.table} bits in a table{((bits? h).map fun b => s!", where about {b} were needed").getD ""}"
-  | .sum w => s!"sums of {lim.caps.rounds} bits, where about {w.bits} were needed"
-  | .final b => s!"a last sum of {lim.caps.final} bits, where about {b} were needed"
-  | .replay b => s!"sums of {lim.caps.rounds} bits in its own check, where about {b} were needed"
-  | .error _ => "a derivation that it refused itself"
+  | .lines => s!"{lim.archive} derived lines"
+  | .rounds => s!"{lim.rounds} rounds"
+  | .table => s!"numbers of {lim.caps.table} bits in a table{more}"
+  | .sum => s!"sums of {lim.caps.rounds} bits{more}"
+  | .final => s!"a last sum of {lim.caps.final} bits{more}"
+  | .replay => s!"sums of {lim.caps.rounds} bits in its own check{more}"
+  | .error => "a derivation that it refused itself"
+where more := (need.map fun b => s!", where about {b} were needed").getD ""
+
+/-- Each kind that was reached, once. -/
+def reached (bs : List Barrier) : List Kind := kinds.filter fun k => bs.any fun b => kind b == k
+
+theorem mem_reached {bs : List Barrier} {k : Kind} : k ∈ reached bs ↔ ∃ b ∈ bs, kind b = k := by
+  unfold reached
+  rw [List.mem_filter, List.any_eq_true]
+  constructor
+  · rintro ⟨_, b, hb, h⟩
+    exact ⟨b, hb, eq_of_beq h⟩
+  · rintro ⟨b, hb, h⟩
+    exact ⟨by cases k <;> decide, b, hb, h ▸ beq_self_eq_true _⟩
+
+def limitsText (lim : Limits) (bs : List Barrier) : String :=
+  "; ".intercalate ((reached bs).map fun k => k.text lim ((bs.filter (kind · == k)).filterMap need?).max?)
 
 /-- What one search says of itself, after its name. -/
-def Ended.text (lim : Limits) (e : Ended) : String := match e.why, (e.barriers.map (limitText lim)).eraseDups with
+def Ended.text (lim : Limits) (e : Ended) : String := match e.why, e.barriers with
   | .fault, _ => "put together something that it refuses itself, which is an error in the search"
   | _, [] => "found nothing more to try"
-  | _, bs => s!"stopped at its limits ({"; ".intercalate bs})"
+  | _, bs => s!"reached its limits ({limitsText lim bs})"
 
 def WhyNot.text : WhyNot → String
   | .steps => "no second search is made after the limit for steps"
