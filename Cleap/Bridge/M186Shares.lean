@@ -20,7 +20,7 @@ open Lean Meta
 open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegFind (Why Choice Lacking withShare Task problem commandLimits)
 open Cleap.Bridge.M144Stops (First Watch within over after)
-open Cleap.Bridge.M174Divide (look)
+open Cleap.Bridge.M182Retry (look)
 open Cleap.Bridge.M178Find (Way Part Question)
 
 /-! ## The policies -/
