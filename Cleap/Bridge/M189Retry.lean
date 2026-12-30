@@ -1,17 +1,17 @@
 import Cleap.Bridge.M180Seek
 
 /-!
-# Cleap.Bridge.M189Retry: the second search inside the search for a change of an input (step M189, an experiment)
+# Cleap.Bridge.M189Retry: the second search inside the search for a change of an input (step M189)
 
-doc/TASK-LEAN-AFTER-1440.md M189; doc/reports/REPORT-M189.md. `#logic_neg_find (changing := x)` looks for the nearest number of `x` with many single searches (`M180Seek.seek`). They are the first search alone, on the guards as written. The plain reply
-has a small second search after a missed division since step M182A. Here the search for a change can have it too.
+doc/TASK-LEAN-AFTER-1440.md M189; doc/reports/REPORT-M189.md. `#logic_neg_find (changing := x)` looks for the nearest number of `x` with many single searches (`M180Seek.seek`). Until step M189A they were the first search alone, on the guards as written. The plain reply
+has a small second search after a missed division since step M182A. Here the search for a change has it too, or not.
 
-* `Finder`: one single search. `plain` is the command's in this place, `retry` adds step M182's second search after a miss that it may repair, and `whole` is all that the plain reply uses: common divisors are divided out before the first search too.
+* `Finder`: one single search. `plain` is the first search alone, `retry` adds step M182's second search after a miss that it may repair, and is the command's since step M189A, and `whole` is all that the plain reply uses: common divisors are divided out before the first search too.
 * `narrow`, `one`, `ask`, `seek`, `change`: **private copies** of `M180Seek`'s, with the finder as a parameter. What they bring goes to `M180Seek.claim`, so the kernel's check is the command's.
-* `retry_keeps`: an answer of a single search is never lost or changed. `one_keeps`: **where the command settles an alternative and its first question was answered, the retry changes nothing.** Where the first question stopped, a second search may
+* `retry_keeps`: an answer of a single search is never lost or changed. `one_keeps`: **where the first search alone settles an alternative and its first question was answered, the retry changes nothing.** Where the first question stopped, a second search may
   bring a plan that is far away, and the ranges after it are others. So nothing is proved there, and the step counts it.
 
-No command reads this module.
+The command uses `M180Seek` and `M167Seek`. It doesn't read this module, which compares the two searches.
 -/
 
 namespace Cleap.Bridge.M189Retry
@@ -34,16 +34,11 @@ open Cleap.Bridge.NegShow (Asked)
 /-- The unknowns, the rows and the limits. -/
 abbrev Finder : Type := Nat → List Con → Limits → Found
 
-/-- The command's, for a change of an input. -/
+/-- The first search alone: the command's until step M189A. -/
 def plain : Finder := fun n gs lim => NegFind.search n gs lim
 
-/-- The same, and step M182's second search after a miss that it may repair. -/
-def retry : Finder := fun n gs lim => match M144Stops.look n gs lim () with
-  | (.stopped why, bs) => if M182Retry.missed bs then match M182Retry.again n gs lim with
-      | .stopped _ => .stopped why
-      | found => found
-    else .stopped why
-  | (found, _) => found
+/-- **The command's, for a change of an input** (step M189A): the same, and step M182's second search after a miss that it may repair. -/
+def retry : Finder := M182Retry.find
 
 /-- The command's, for the plain reply. -/
 def whole : Finder := fun n gs lim => (M182Retry.look n gs lim ()).1
@@ -52,15 +47,7 @@ def whole : Finder := fun n gs lim => (M182Retry.look n gs lim ()).1
 def Keeps (f g : Finder) : Prop := ∀ n gs lim, (∀ why, f n gs lim ≠ .stopped why) → g n gs lim = f n gs lim
 
 /-- **No answer of a single search is lost.** -/
-theorem retry_keeps : Keeps plain retry := fun n gs lim h => by
-  unfold plain at h ⊢
-  rw [← M144Stops.look_search] at h ⊢
-  unfold retry
-  generalize M144Stops.look n gs lim () = r at h ⊢
-  obtain ⟨f, bs⟩ := r
-  cases f with
-  | stopped why => exact absurd rfl (h why)
-  | _ => rfl
+theorem retry_keeps : Keeps plain retry := fun _ _ _ h => M182Retry.find_keeps h
 
 /-! ## The search for a change, with a finder -/
 
@@ -68,8 +55,8 @@ theorem retry_keeps : Keeps plain retry := fun n gs lim h => by
 def askBy (f : Finder) (q : Question) (lim : Limits) (range : Option Nat) : Found :=
   f q.n (q.rows ++ (reach q.side q.today :: (range.map q.within).toList).map (Bound.row q.n (q.n - 1))) lim
 
-/-- With the command's finder it is the command's question. -/
-theorem askBy_plain (q : Question) (lim : Limits) (range : Option Nat) : askBy plain q lim range = q.ask lim range := rfl
+/-- With `retry` it is the command's question. -/
+theorem askBy_retry (q : Question) (lim : Limits) (range : Option Nat) : askBy retry q lim range = q.ask lim range := rfl
 
 /-- `M180Seek.narrow`. -/
 def narrow (f : Finder) (q : Question) (lim : Limits) (first : NegFind.End) : (fuel lo : Nat) → (hi : Option Nat) → (width : Nat) → Option Derivation → Option M167Seek.Plan → Nat → One
@@ -91,18 +78,18 @@ def one (f : Finder) (q : Question) (lim : Limits) (hi : Option Nat) : One := ma
   | .yes y => let p := q.plan y; narrow f q lim .limit 200 0 (some p.distance) 1 none (some p) 1
   | .stopped w => narrow f q lim w 200 0 hi 1 none none 1
 
-/-- **The copy is the command's search.** -/
-theorem narrow_plain (q : Question) (lim : Limits) (first : NegFind.End) : ∀ (fuel lo : Nat) (hi : Option Nat) (width : Nat) (D : Option Derivation) (plan : Option M167Seek.Plan) (asked : Nat),
-    narrow plain q lim first fuel lo hi width D plan asked = M180Seek.narrow q lim first fuel lo hi width D plan asked
+/-- **The copy with `retry` is the command's search.** -/
+theorem narrow_retry (q : Question) (lim : Limits) (first : NegFind.End) : ∀ (fuel lo : Nat) (hi : Option Nat) (width : Nat) (D : Option Derivation) (plan : Option M167Seek.Plan) (asked : Nat),
+    narrow retry q lim first fuel lo hi width D plan asked = M180Seek.narrow q lim first fuel lo hi width D plan asked
   | 0, _, _, _, _, _, _ => rfl
   | fuel + 1, lo, hi, width, D, plan, asked => by
     unfold narrow M180Seek.narrow
-    simp only [askBy_plain, narrow_plain q lim first fuel]
+    simp only [askBy_retry, narrow_retry q lim first fuel]
     rfl
 
-theorem one_plain (q : Question) (lim : Limits) (hi : Option Nat) : one plain q lim hi = M180Seek.one q lim hi := by
+theorem one_retry (q : Question) (lim : Limits) (hi : Option Nat) : one retry q lim hi = M180Seek.one q lim hi := by
   unfold one M180Seek.one
-  simp only [askBy_plain, narrow_plain]
+  simp only [askBy_retry, narrow_retry]
   rfl
 
 /-- Where the search ends without a reason to be open, every question was answered. So a finder that keeps the answers brings the same. -/
