@@ -1,0 +1,260 @@
+round,request,way,elapsed ms,allocated bytes
+1,"1024 different places, each once","one pass, index",1367.239,1498720640
+1,"256 different places, each once",CA35T: write again,420.732,863741880
+1,"16 different places, each 64 times",CA35T: write again,193.151,392182616
+1,"1024 different places, each once",CA35T: write again,1896.115,2568932968
+1,"1024 places, the first reference to no place",CA35T: write again,537.518,1091935024
+1,"1024 places, the first reference to the last",CA35T: write again,843.917,1832029616
+1,"64 different places, each 16 times","one pass, list",150.072,306917720
+1,"1024 places, the last reference to no place","one pass, index",546.212,1094290584
+1,"2048 different places, each once","one pass, list",2208.070,3630853640
+1,"1024 places, the second one stands twice",CA35T: write again,846.387,1832054696
+1,"256 different places, each once","one pass, list",313.597,544682328
+1,"16 different places, each once","one pass, list",102.786,237256768
+1,"1024 places, the first reference to the last","one pass, list",530.684,1091726392
+1,start and stop,-,6.027,72736
+1,"1024 places, the first reference to no place","one pass, index",612.723,1091730144
+1,"64 different places, each 16 times",CA35T: write again,322.907,499951448
+1,"1024 places, the last reference to no place",CA35T: write again,539.074,1112902432
+1,"1024 places, the last one stands twice","one pass, index",622.282,1094361944
+1,"64 different places, each 16 times","one pass, index",186.700,306233184
+1,"1024 places, of another run","one pass, list",778.195,1091709680
+1,"1024 places, the first reference to no place","one pass, list",581.787,1091730144
+1,"1024 places, the second one stands twice","one pass, list",610.590,1091804304
+1,"16 different places, each 64 times","one pass, list",142.456,244474856
+1,"256 different places, each once","one pass, index",346.611,532693032
+1,"1024 places, the first reference to the last","one pass, index",583.243,1091726392
+1,"1024 places, the last one stands twice",CA35T: write again,1064.541,1832055912
+1,"2048 different places, each once","one pass, index",2050.123,2829866936
+1,"16 different places, each 64 times","one pass, index",132.890,244445992
+1,"2048 different places, each once",CA35T: write again,3013.591,4927628880
+1,"1024 places, the second one stands twice","one pass, index",579.758,1091804384
+1,"1024 places, the last reference to no place","one pass, list",558.406,1293213192
+1,"16 different places, each once",CA35T: write again,155.215,342203896
+1,"1024 places, the last one stands twice","one pass, list",574.023,1293272688
+1,"1024 different places, each once","one pass, list",1057.386,1697643248
+1,"16 different places, each once","one pass, index",99.481,237227904
+1,"1024 places, of another run","one pass, index",554.891,1091709680
+1,"1024 places, of another run",CA35T: write again,721.166,1091709832
+2,"16 different places, each once","one pass, list",142.354,237256768
+2,"256 different places, each once","one pass, index",320.050,532693032
+2,"1024 places, of another run","one pass, index",543.313,1091709680
+2,"1024 places, the last one stands twice","one pass, index",676.728,1094361944
+2,"2048 different places, each once",CA35T: write again,2609.474,4927628880
+2,"1024 places, the last reference to no place",CA35T: write again,575.037,1112902432
+2,"1024 different places, each once","one pass, index",1017.006,1498720640
+2,"1024 places, the first reference to no place",CA35T: write again,591.266,1091935024
+2,"256 different places, each once","one pass, list",392.578,544682328
+2,"1024 places, the first reference to the last","one pass, index",558.967,1091726392
+2,"16 different places, each once",CA35T: write again,182.667,342203896
+2,"16 different places, each 64 times","one pass, list",111.142,244474856
+2,"1024 places, the last reference to no place","one pass, list",598.369,1293213192
+2,"1024 places, of another run",CA35T: write again,564.293,1091709832
+2,"64 different places, each 16 times",CA35T: write again,228.960,499951448
+2,"1024 places, the last reference to no place","one pass, index",546.568,1094290584
+2,"2048 different places, each once","one pass, list",2142.185,3630853640
+2,"16 different places, each 64 times",CA35T: write again,147.454,392182616
+2,"2048 different places, each once","one pass, index",2288.325,2829866936
+2,"16 different places, each 64 times","one pass, index",132.110,244445992
+2,"64 different places, each 16 times","one pass, index",155.196,306233184
+2,"1024 places, the first reference to the last","one pass, list",552.039,1091726392
+2,"1024 places, the second one stands twice","one pass, list",534.911,1091804304
+2,start and stop,-,5.367,72736
+2,"1024 places, the last one stands twice",CA35T: write again,835.450,1832055912
+2,"1024 places, the first reference to no place","one pass, list",658.473,1091730144
+2,"1024 different places, each once",CA35T: write again,1548.362,2568932968
+2,"1024 places, the second one stands twice",CA35T: write again,835.556,1832054696
+2,"1024 places, the first reference to the last",CA35T: write again,1104.941,1832029616
+2,"64 different places, each 16 times","one pass, list",173.252,306917720
+2,"256 different places, each once",CA35T: write again,573.973,863741880
+2,"1024 places, the second one stands twice","one pass, index",700.027,1091804384
+2,"1024 places, the first reference to no place","one pass, index",754.055,1091730144
+2,"1024 different places, each once","one pass, list",1497.031,1697643248
+2,"1024 places, the last one stands twice","one pass, list",607.481,1293272688
+2,"16 different places, each once","one pass, index",138.988,237227904
+2,"1024 places, of another run","one pass, list",643.575,1091709680
+3,"64 different places, each 16 times","one pass, list",202.072,306917720
+3,"1024 places, of another run",CA35T: write again,548.710,1091709832
+3,"1024 different places, each once","one pass, index",1017.221,1498720640
+3,"1024 places, the last one stands twice","one pass, index",663.188,1094361944
+3,"1024 places, the first reference to the last","one pass, list",571.368,1091726392
+3,"256 different places, each once",CA35T: write again,567.988,863741880
+3,"1024 places, the last reference to no place",CA35T: write again,600.221,1112902432
+3,start and stop,-,7.458,72736
+3,"1024 places, the second one stands twice","one pass, index",727.010,1091804648
+3,"1024 places, of another run","one pass, list",711.045,1091709680
+3,"1024 places, of another run","one pass, index",612.209,1091709680
+3,"16 different places, each 64 times","one pass, index",110.872,244445992
+3,"1024 different places, each once",CA35T: write again,1392.204,2568932968
+3,"256 different places, each once","one pass, list",321.521,544682328
+3,"1024 places, the last one stands twice",CA35T: write again,817.348,1832055912
+3,"1024 places, the second one stands twice","one pass, list",543.691,1091804304
+3,"1024 places, the second one stands twice",CA35T: write again,789.184,1832054696
+3,"1024 places, the last reference to no place","one pass, index",538.294,1094290584
+3,"1024 places, the last reference to no place","one pass, list",603.142,1293213192
+3,"2048 different places, each once","one pass, list",2202.755,3630853640
+3,"1024 places, the first reference to no place",CA35T: write again,530.509,1091935024
+3,"1024 places, the last one stands twice","one pass, list",609.918,1293272688
+3,"2048 different places, each once",CA35T: write again,2619.670,4927628880
+3,"16 different places, each once","one pass, index",106.440,237227904
+3,"1024 places, the first reference to the last",CA35T: write again,1079.663,1832029616
+3,"1024 places, the first reference to no place","one pass, list",582.086,1091730144
+3,"1024 places, the first reference to the last","one pass, index",534.945,1091726392
+3,"16 different places, each once",CA35T: write again,133.293,342203896
+3,"64 different places, each 16 times",CA35T: write again,232.950,499951448
+3,"64 different places, each 16 times","one pass, index",196.663,306233184
+3,"1024 places, the first reference to no place","one pass, index",591.625,1091730144
+3,"16 different places, each 64 times","one pass, list",143.613,244474856
+3,"2048 different places, each once","one pass, index",2582.255,2829866936
+3,"16 different places, each once","one pass, list",99.444,237256768
+3,"16 different places, each 64 times",CA35T: write again,150.572,392182616
+3,"1024 different places, each once","one pass, list",1157.638,1697643248
+3,"256 different places, each once","one pass, index",317.405,532693032
+4,"64 different places, each 16 times","one pass, list",144.047,306917720
+4,"1024 places, the last reference to no place",CA35T: write again,557.415,1112902432
+4,"256 different places, each once","one pass, list",437.569,544682328
+4,"1024 places, the second one stands twice",CA35T: write again,880.759,1832054696
+4,"1024 places, the first reference to the last","one pass, list",544.961,1091726392
+4,"1024 different places, each once","one pass, list",1491.416,1697643248
+4,"16 different places, each once","one pass, index",140.302,237227904
+4,"1024 places, the first reference to no place","one pass, index",665.060,1091730144
+4,start and stop,-,4.953,72736
+4,"2048 different places, each once","one pass, list",2528.352,3630853640
+4,"16 different places, each 64 times","one pass, index",119.974,244445992
+4,"1024 places, the first reference to no place",CA35T: write again,690.590,1091935024
+4,"1024 places, the last one stands twice","one pass, list",792.799,1293272688
+4,"16 different places, each once",CA35T: write again,134.304,342203896
+4,"1024 different places, each once",CA35T: write again,1904.816,2568932968
+4,"16 different places, each 64 times",CA35T: write again,145.636,392182616
+4,"1024 places, the second one stands twice","one pass, index",528.859,1091804384
+4,"2048 different places, each once","one pass, index",2771.036,2829866936
+4,"1024 different places, each once","one pass, index",1176.634,1498720640
+4,"256 different places, each once","one pass, index",418.935,532693032
+4,"16 different places, each once","one pass, list",95.586,237256768
+4,"16 different places, each 64 times","one pass, list",101.103,244474856
+4,"1024 places, the last reference to no place","one pass, list",584.708,1293213192
+4,"1024 places, the first reference to the last",CA35T: write again,870.972,1832029616
+4,"2048 different places, each once",CA35T: write again,2590.107,4927628880
+4,"256 different places, each once",CA35T: write again,421.600,863741880
+4,"1024 places, of another run","one pass, index",572.018,1091709680
+4,"64 different places, each 16 times","one pass, index",196.161,306233184
+4,"1024 places, the first reference to the last","one pass, index",735.492,1091726392
+4,"1024 places, the second one stands twice","one pass, list",567.405,1091804304
+4,"1024 places, of another run","one pass, list",780.417,1091709680
+4,"1024 places, the last reference to no place","one pass, index",537.656,1094290584
+4,"1024 places, of another run",CA35T: write again,681.230,1091709832
+4,"64 different places, each 16 times",CA35T: write again,210.901,499951448
+4,"1024 places, the last one stands twice",CA35T: write again,789.920,1832055912
+4,"1024 places, the last one stands twice","one pass, index",714.924,1094361944
+4,"1024 places, the first reference to no place","one pass, list",732.579,1091730144
+5,"16 different places, each 64 times",CA35T: write again,144.063,392182616
+5,"1024 places, the last one stands twice",CA35T: write again,834.252,1832055912
+5,"1024 places, the first reference to no place","one pass, list",789.181,1091730144
+5,"16 different places, each once",CA35T: write again,157.249,342203896
+5,"1024 places, the first reference to the last","one pass, index",570.682,1091726392
+5,"64 different places, each 16 times","one pass, list",211.402,306917720
+5,"1024 places, the last reference to no place","one pass, index",521.118,1094290584
+5,"1024 places, of another run",CA35T: write again,608.639,1091709832
+5,"1024 places, the first reference to the last",CA35T: write again,824.874,1832029616
+5,"256 different places, each once","one pass, index",348.329,532693032
+5,"16 different places, each once","one pass, list",130.394,237256768
+5,"2048 different places, each once","one pass, index",1957.783,2829866936
+5,"1024 places, the first reference to no place",CA35T: write again,566.140,1091935024
+5,"1024 different places, each once",CA35T: write again,1331.741,2568932968
+5,"2048 different places, each once","one pass, list",2139.047,3630853640
+5,"16 different places, each 64 times","one pass, index",133.286,244445992
+5,"1024 places, the second one stands twice","one pass, index",532.755,1091804384
+5,"16 different places, each 64 times","one pass, list",103.527,244474856
+5,"1024 places, the last one stands twice","one pass, index",605.356,1094361944
+5,start and stop,-,5.237,72736
+5,"256 different places, each once","one pass, list",326.151,544682328
+5,"64 different places, each 16 times",CA35T: write again,218.648,499951448
+5,"256 different places, each once",CA35T: write again,444.357,863741880
+5,"16 different places, each once","one pass, index",142.179,237227904
+5,"1024 places, of another run","one pass, index",536.667,1091709680
+5,"1024 places, of another run","one pass, list",561.160,1091709680
+5,"1024 places, the last one stands twice","one pass, list",722.127,1293272688
+5,"1024 places, the first reference to no place","one pass, index",545.028,1091730144
+5,"2048 different places, each once",CA35T: write again,2640.663,4927628880
+5,"1024 places, the last reference to no place",CA35T: write again,550.045,1112902432
+5,"1024 different places, each once","one pass, list",1386.191,1697643248
+5,"1024 places, the second one stands twice",CA35T: write again,1081.980,1832054696
+5,"1024 places, the last reference to no place","one pass, list",595.489,1293213192
+5,"64 different places, each 16 times","one pass, index",194.906,306233184
+5,"1024 places, the first reference to the last","one pass, list",678.560,1091726392
+5,"1024 different places, each once","one pass, index",1268.981,1498720640
+5,"1024 places, the second one stands twice","one pass, list",568.809,1091804304
+6,"1024 places, of another run","one pass, list",578.082,1091709680
+6,"256 different places, each once","one pass, index",326.517,532693032
+6,"1024 places, the first reference to no place",CA35T: write again,573.141,1091935024
+6,"16 different places, each 64 times",CA35T: write again,149.528,392182616
+6,"16 different places, each once","one pass, index",107.411,237227904
+6,start and stop,-,6.315,72736
+6,"256 different places, each once",CA35T: write again,431.476,863741880
+6,"1024 places, the last reference to no place","one pass, list",578.934,1293213192
+6,"16 different places, each 64 times","one pass, list",135.549,244474856
+6,"64 different places, each 16 times","one pass, list",211.231,306917720
+6,"1024 places, the last one stands twice","one pass, list",583.794,1293272688
+6,"1024 places, the last one stands twice","one pass, index",599.796,1094361944
+6,"2048 different places, each once","one pass, index",2062.324,2829866936
+6,"2048 different places, each once",CA35T: write again,3811.762,4927628880
+6,"1024 places, of another run",CA35T: write again,555.547,1091709832
+6,"1024 different places, each once","one pass, index",1441.112,1498720640
+6,"1024 places, the second one stands twice","one pass, list",686.320,1091804304
+6,"256 different places, each once","one pass, list",360.748,544682328
+6,"64 different places, each 16 times",CA35T: write again,317.523,499951448
+6,"16 different places, each 64 times","one pass, index",144.672,244445992
+6,"16 different places, each once","one pass, list",103.781,237256768
+6,"1024 places, the last reference to no place",CA35T: write again,617.053,1112902432
+6,"1024 different places, each once","one pass, list",1075.174,1697643248
+6,"1024 places, the first reference to the last","one pass, index",763.225,1091726392
+6,"1024 places, the second one stands twice","one pass, index",558.724,1091804384
+6,"2048 different places, each once","one pass, list",2162.513,3630853640
+6,"1024 places, the first reference to the last","one pass, list",545.748,1091726392
+6,"64 different places, each 16 times","one pass, index",190.221,306233184
+6,"16 different places, each once",CA35T: write again,187.719,342203896
+6,"1024 places, the last reference to no place","one pass, index",713.405,1094290584
+6,"1024 places, the first reference to no place","one pass, index",531.048,1091730144
+6,"1024 places, the last one stands twice",CA35T: write again,862.423,1832055912
+6,"1024 different places, each once",CA35T: write again,1464.149,2568932968
+6,"1024 places, the first reference to no place","one pass, list",542.848,1091730144
+6,"1024 places, the first reference to the last",CA35T: write again,792.739,1832029616
+6,"1024 places, the second one stands twice",CA35T: write again,791.252,1832054696
+6,"1024 places, of another run","one pass, index",545.695,1091709680
+7,"1024 places, the last reference to no place","one pass, index",537.175,1094290584
+7,"1024 different places, each once","one pass, list",1081.621,1697643248
+7,"1024 places, the second one stands twice",CA35T: write again,1029.630,1832054696
+7,"16 different places, each once","one pass, list",100.108,237256768
+7,"256 different places, each once",CA35T: write again,434.041,863741880
+7,"256 different places, each once","one pass, list",457.907,544682328
+7,"2048 different places, each once","one pass, index",2137.813,2829866936
+7,"16 different places, each 64 times","one pass, list",104.044,244474856
+7,"16 different places, each once",CA35T: write again,134.041,342203896
+7,"16 different places, each 64 times",CA35T: write again,147.432,392182616
+7,"1024 places, the first reference to no place",CA35T: write again,571.449,1091935024
+7,"1024 places, the first reference to the last",CA35T: write again,869.026,1832029616
+7,"16 different places, each once","one pass, index",138.803,237227904
+7,"64 different places, each 16 times",CA35T: write again,217.190,499951448
+7,"1024 places, the last one stands twice","one pass, index",805.538,1094361944
+7,"1024 places, the last one stands twice","one pass, list",625.028,1293272688
+7,"1024 different places, each once",CA35T: write again,1432.696,2568932968
+7,"1024 places, the last reference to no place","one pass, list",588.485,1293213192
+7,"16 different places, each 64 times","one pass, index",107.531,244445992
+7,"1024 places, the last one stands twice",CA35T: write again,811.787,1832055912
+7,"1024 places, of another run",CA35T: write again,733.654,1091709832
+7,"1024 places, the first reference to no place","one pass, list",608.038,1091730144
+7,"64 different places, each 16 times","one pass, list",152.720,306917720
+7,"2048 different places, each once",CA35T: write again,2763.575,4927628880
+7,"1024 places, the first reference to the last","one pass, index",755.769,1091726392
+7,"1024 places, of another run","one pass, index",727.992,1091709680
+7,start and stop,-,5.795,72736
+7,"1024 places, the first reference to the last","one pass, list",555.817,1091726392
+7,"1024 places, the second one stands twice","one pass, index",767.629,1091804384
+7,"2048 different places, each once","one pass, list",2213.170,3630853640
+7,"1024 places, the second one stands twice","one pass, list",740.433,1091804304
+7,"1024 places, of another run","one pass, list",748.500,1091709680
+7,"1024 places, the first reference to no place","one pass, index",725.148,1091730144
+7,"1024 different places, each once","one pass, index",1070.332,1498720640
+7,"64 different places, each 16 times","one pass, index",149.186,306233184
+7,"1024 places, the last reference to no place",CA35T: write again,541.281,1112902432
+7,"256 different places, each once","one pass, index",424.860,532693032
