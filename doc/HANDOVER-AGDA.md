@@ -1,14 +1,18 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA35
+
+[CA35 review](REVIEW-AGDA-CA35.md) · [CA36 and CAF23 briefs](TASK-AGDA-CA36.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
+
+- **Basis.** [Main through #1569](https://github.com/trbarbour/cleap/tree/001d878051e87f7514eb0b44309bd2989dde4260) contains #1507, CA35A–T, CAF22 and #1523. Tim chose [GivenAmount](../agda/clients/CA19F/GivenAmount.agda) by name (#1563). Client remains the default and Certified opt-in. The new route skips numeral traversal with evidence and retains computed fallback.
+- **Caller risk.** CA35I reopened a saved search after the display swapped fields. Keep the row interpretation fixed and investigate an explicit schema. Keep CA35T private. CA35Q separates complete, incomplete and unsupported. A failed first guard does not rule out another presentation. The guarded route currently lacks solver support.
+- **Counting.** Read CA35S after ordinary limits stay apart, with probes off by default. Investigate regional progress and [fourth intersection corrections](REVIEW-AGDA-CA35.md#one-more-intersection). Check coverage on unresolved families. CA35K shows that an answer can prevent another payment yet remain invisible to the bounds. Even writing all six orders leaves scheduling questions open.
+- **Dispatch.** Start I, A, D, E, H, K, P and CAF23 first if capacity is limited. Nine further independent starts. [Q–T](TASK-AGDA-CA36.md#after-landing) need named landings. Preserve CAU1 and check local owners including CA23L. Claude chooses concurrency and merges.
+- **CI.** Keep eleven jobs. Observe at 3,400 files or 1,600 seconds on a study or roots job. Put slow closed proofs in separately checked leaf modules. Compare the two largest moves with all seven before changing historical studies. Continue separate live-data and timing runs.
+
 ## Checkpoint after CA34
 
-[CA34 review](REVIEW-AGDA-CA34.md) · [CA35 and CAF22 briefs](TASK-AGDA-CA35.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
-
-- **Basis.** [Main through #1505](https://github.com/trbarbour/cleap/tree/7e6261fac493e606c37f0c6597398a549b8a5fa4) contains #1439, CA34A–T, CAF21 and both CAU1 updates. #1496 moved to eleven jobs and shortened CA25Q. Use CAF21 §10’s corrected replay (#1500) and observe actual runs.
-- **Tim’s decisions delivered.** #1493 via #1501 adopted builtin equality in CA31I.Place. #1502 installed Saved.Driver and Saved.Replies. Keep Client as default, Certified opt-in and CA34T’s format private. CA34P still needs a proof that a numeral contributes no keys in the installed route.
-- **Semantics.** CA34Q derives dependent sites. A question at depth k concerns y = x − k for all x > k. A branch-specific exclusion can require an explicit guard. CA34R rules out savings from both proposed endpoint tests. CA34S certifies counts without classes, with no repeat payment. Try the [empty-triple test](REVIEW-AGDA-CA34.md#a-stronger-stopping-test-from-the-same-ledger).
-- **Dispatch.** Prioritise A, B, D, I, J, N, P and CAF22. Nine more independent starts. [Q–T](TASK-AGDA-CA35.md#after-landing) wait for named landings. Check local owners including CA23L. Preserve CAU1. Claude chooses concurrency and merges.
-- **Review next.** Check the guarded source examples, certificate cost including ledger reads, driver reuse, and whether the numeral proof removes the measured walk. CA33J residency was corrected in #1443. Use frequent full collections for live data and separate timing runs.
+[CA34 review](REVIEW-AGDA-CA34.md) and [CA35 briefs](TASK-AGDA-CA35.md#dispatch) from #1505 cover the previous round.
 
 ## Checkpoint after CA33
 
@@ -52,7 +56,7 @@ Use this page to resume independent review of the Cubical Agda (CA) stream of CL
 
 ## Checkpoint after CA24
 
-Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca34) for dispatch.
+Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca35) for dispatch.
 
 ## Starting a fresh conversation
 
@@ -76,9 +80,9 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 
 ## Standing usability assignment
 
-Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). The [guide](GETTING-STARTED-AGDA.md) now covers source questions (#1441) and the shared driver (#1505). [Claude’s report](reports/REPORT-CAU1.md) records steps 1–9 in order on one fresh checkout of `587cc97b596b432b5c3097c3bceb6f81308cb4c6` with a warm Nix store in 4 min 4 s. Printed blocks and four deliberate refusals matched. Step 5 now has a restore command. This revision supersedes the older two-checkout instructions.
+Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). The [guide](GETTING-STARTED-AGDA.md) uses one source revision, `587cc97b596b432b5c3097c3bceb6f81308cb4c6`. [Claude’s report](reports/REPORT-CAU1.md) records the warm-store run of steps 1–9 in 4 min 4 s, then repeated blocks and recovery (#1523). The emulated NixOS 26.11 guest ran steps 1–7 except two long proofs. It could reopen the shell offline after setup. Its timings do not predict native performance.
 
-Tim’s own run remains outstanding. Take his first obstacle first. Otherwise repeat the prose-only edits omitted in the last scripted trial and check recovery on NixOS. CA35I owns a separate driver example. Record tested revisions, friction and next steps at every review.
+Tim’s own trial remains open. Address his first obstacle first. Otherwise finish guest coverage of step 4 and steps 8–9, and explain how to keep the same row display across processes. Keep the working path pinned. Record revisions, actual coverage, friction and next steps with each review.
 
 ## Parallel work and landing
 
