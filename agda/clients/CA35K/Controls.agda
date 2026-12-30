@@ -11,7 +11,7 @@ open import CA27F.Union using (Block ; block ; joint ; tuples)
 open import CA29D.Forest using (Family)
 open import CA30E.Grow using (each)
 open import CA30R.Ledger
-open import CA30R.Spend using (Question ; triple)
+open import CA30R.Spend using (triple)
 open import CA31P.Hints using (Hints)
 open import CA31R.Tight using (upper-first)
 open import CA32D.Controls using (four-bits)

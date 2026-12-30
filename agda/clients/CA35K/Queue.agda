@@ -7,18 +7,16 @@
 module CA35K.Queue where
 
 open import Kics.Base
-open import Kics.Bag using (sym ; trans ; cong ; subst)
+open import Kics.Bag using (sym ; trans ; cong)
 open import CA13D.Arithmetic using (choose)
 open import CA13H.Language using (Var)
-open import CA29D.Forest using (Family)
 open import CA30E.Grow using (same)
 open import CA30R.Ledger using (Ledger)
 open import CA30R.Spend using (Question ; triple)
-open import CA33F.Tail using (Asked ; plain ; question ; every)
+open import CA33F.Tail using (question)
 open import CA34H.Cliques using (Four ; four)
 open import CA34K.Key
-open import CA34K.Once using (Each ; Different ; each-map)
-open import CA34K.Right using (SameKey)
+open import CA34K.Once using (Each ; Different)
 
 private variable
   n : Nat
