@@ -1,0 +1,91 @@
+49 images on three bits, none of them empty. All 2869685 families of five, by one of each 66372 that don't only differ by the order or the opposite of bits, or by order.
+The other families have up to 6 blocks. CA34H, this test: a number, both with an answer to each question that this test asks for. The client is CA33F's, with all solves that it wants.
+all solves: the pairs and triples that this test asks for, if no question was answered before
+ | families | CA34H | this test | the client's limits don't meet | the client's solves | all solves
+five blocks on three bits, of any four, two share nothing | 1965780 | 1965780 | 1965780 | 36972 | 13596982 | 20827908
+five blocks on three bits, not so, but of any four, three share nothing | 110304 | 0 | 110304 | 11988 | 1110936 | 1698288
+five blocks on three bits, neither, but no four share a tuple | 240 | 0 | 0 | 216 | 3144 | 3720
+five blocks on three bits, some four share a tuple | 793361 | 0 | 0 | 19332 | 6779106 | 12881928
+others, of any four, two share nothing | 6577 | 6577 | 6577 | 67 | 17595 | 27416
+others, not so, but of any four, three share nothing | 194 | 0 | 194 | 37 | 2302 | 3276
+others, neither, but no four share a tuple | 12 | 0 | 0 | 12 | 150 | 170
+others, some four share a tuple | 1414 | 0 | 0 | 321 | 16542 | 28524
+The same tests for the ledger of a client that may take only a part of all solves. With further solves: this test has a number after them, and the client's limits didn't meet.
+ | CA34H | this test | the limits meet | this test, and they don't meet | with further solves | these further solves
+five blocks on three bits, 1/1 of all solves | 1752287 | 1769651 | 2801177 | 44640 | 48960 | 4464
+five blocks on three bits, 1/2 of all solves | 1664307 | 1665147 | 2508941 | 15216 | 158864 | 290924
+five blocks on three bits, 1/4 of all solves | 404465 | 404465 | 754587 | 0 | 1507482 | 7323576
+others, 1/1 of all solves | 4756 | 4826 | 7760 | 92 | 104 | 12
+others, 1/2 of all solves | 4147 | 4168 | 6814 | 34 | 776 | 1579
+others, 1/4 of all solves | 3154 | 3154 | 3854 | 1 | 3239 | 13788
+refused: 8 malformed requests
+what one request does. All pairs are tested by position first; the client may solve all pairs and triples
+cells: looked up in the ledger; triples: how often what is certain of a triple is asked for; fours: groups of four neighbours that were looked into. After the client: CA34H's verdict, this one, and this one after the
+solves that it lacks. These are paid too. Where CA34H names four, it doesn't read the triples. So their answers are given, but never worked out.
+request | the number | way | limits | verdict | paid | cells | triples | fours
+14 + 13 + 13 planes | 4078 | CA34H, nothing solved | - | lacks 533 pairs and 2366 triples | 0 | 60827 | 2366 | -
+14 + 13 + 13 planes | 4078 | this test, nothing solved | - | lacks 533 pairs and 2366 triples | 0 | 83304 | 4732 | 0
+14 + 13 + 13 planes | 4078 | CA34H, all solved | - | 4078 | 2899 | 163592 | 9464 | -
+14 + 13 + 13 planes | 4078 | this test, all solved | - | 4078 | 2899 | 220376 | 14196 | 0
+14 + 13 + 13 planes | 4078 | CA33F's client | 4006-4078 | - | 2899 | 1382817 | 79550 | -
+14 + 13 + 13 planes | 4078 | CA33F's client, then both tests | 4006-4078 | 4078; 4078; 4078 | 2899 | 1763639 | 103210 | 0
+these planes beside a triangle and a block that crosses it | 6222 | CA34H, nothing solved | - | 1 group of four | 0 | 22076 | 0 | -
+these planes beside a triangle and a block that crosses it | 6222 | this test, nothing solved | - | lacks 539 pairs and 2370 triples | 0 | 83614 | 4740 | 0
+these planes beside a triangle and a block that crosses it | 6222 | CA34H, all solved | - | 1 group of four | 2909 | 105690 | 4740 | -
+these planes beside a triangle and a block that crosses it | 6222 | this test, all solved | - | 6222 | 2909 | 221139 | 14226 | 1
+these planes beside a triangle and a block that crosses it | 6222 | CA33F's client | 6150-6222 | - | 2909 | 1379281 | 83284 | -
+these planes beside a triangle and a block that crosses it | 6222 | CA33F's client, then both tests | 6150-6222 | 1 group of four; 6222; 6222 | 2909 | 1697629 | 102256 | 2
+13 triangles and a block that crosses them | 1648 | CA34H, nothing solved | - | 13 groups of four | 0 | 1547 | 0 | -
+13 triangles and a block that crosses them | 1648 | this test, nothing solved | - | lacks 78 pairs and 52 triples | 0 | 3354 | 104 | 0
+13 triangles and a block that crosses them | 1648 | CA34H, all solved | - | 13 groups of four | 130 | 4901 | 104 | -
+13 triangles and a block that crosses them | 1648 | this test, all solved | - | 1648 | 130 | 8567 | 390 | 13
+13 triangles and a block that crosses them | 1648 | CA33F's client | 1648-1648 | - | 104 | 45058 | 3783 | -
+13 triangles and a block that crosses them | 1648 | CA33F's client, then both tests | 1648-1648 | 13 groups of four; lacks 0 pairs and 26 triples; 1648 | 130 | 56056 | 4212 | 26
+13 triangles and a block that shows everything | 2048 | CA34H, nothing solved | - | 13 groups of four | 0 | 1547 | 0 | -
+13 triangles and a block that shows everything | 2048 | this test, nothing solved | - | lacks 78 pairs and 52 triples | 0 | 3354 | 104 | 0
+13 triangles and a block that shows everything | 2048 | CA34H, all solved | - | 13 groups of four | 130 | 4901 | 104 | -
+13 triangles and a block that shows everything | 2048 | this test, all solved | - | 2048 | 130 | 8463 | 390 | 13
+13 triangles and a block that shows everything | 2048 | CA33F's client | 2048-2048 | - | 39 | 9945 | 741 | -
+13 triangles and a block that shows everything | 2048 | CA33F's client, then both tests | 2048-2048 | 13 groups of four; lacks 39 pairs and 52 triples; 2048 | 130 | 19955 | 1131 | 13
+1 triangle and a block that crosses them | 1072 | CA34H, nothing solved | - | 1 group of four | 0 | 11 | 0 | -
+1 triangle and a block that crosses them | 1072 | this test, nothing solved | - | lacks 6 pairs and 4 triples | 0 | 150 | 8 | 0
+1 triangle and a block that crosses them | 1072 | CA34H, all solved | - | 1 group of four | 10 | 161 | 8 | -
+1 triangle and a block that crosses them | 1072 | this test, all solved | - | 1072 | 10 | 443 | 30 | 1
+1 triangle and a block that crosses them | 1072 | CA33F's client | 1072-1072 | - | 8 | 334 | 21 | -
+1 triangle and a block that crosses them | 1072 | CA33F's client, then both tests | 1072-1072 | 1 group of four; lacks 0 pairs and 2 triples; 1072 | 10 | 856 | 54 | 2
+12 blocks, each two share something and no three | 11418 | CA34H, nothing solved | - | 495 groups of four | 0 | 781 | 0 | -
+12 blocks, each two share something and no three | 11418 | this test, nothing solved | - | lacks 66 pairs and 220 triples | 0 | 7458 | 440 | 0
+12 blocks, each two share something and no three | 11418 | CA34H, all solved | - | 495 groups of four | 286 | 8239 | 440 | -
+12 blocks, each two share something and no three | 11418 | this test, all solved | - | 11418 | 286 | 18502 | 1320 | 0
+12 blocks, each two share something and no three | 11418 | CA33F's client | 11418-11418 | - | 286 | 30010 | 2126 | -
+12 blocks, each two share something and no three | 11418 | CA33F's client, then both tests | 11418-11418 | 495 groups of four; 11418; 11418 | 286 | 56163 | 3886 | 0
+24 blocks, each two share something and no three | 6261372 | CA34H, nothing solved | - | 10626 groups of four | 0 | 12926 | 0 | -
+24 blocks, each two share something and no three | 6261372 | this test, nothing solved | - | lacks 276 pairs and 2024 triples | 0 | 67620 | 4048 | 0
+24 blocks, each two share something and no three | 6261372 | CA34H, all solved | - | 10626 groups of four | 2300 | 80546 | 4048 | -
+24 blocks, each two share something and no three | 6261372 | this test, all solved | - | 6261372 | 2300 | 167900 | 12144 | 0
+24 blocks, each two share something and no three | 6261372 | CA33F's client | 6261372-6261372 | - | 2300 | 525740 | 30435 | -
+24 blocks, each two share something and no three | 6261372 | CA33F's client, then both tests | 6261372-6261372 | 10626 groups of four; 6261372; 6261372 | 2300 | 759022 | 46627 | 0
+a wheel of 39 blocks and a hub | 16777872 | CA34H, nothing solved | - | lacks 78 pairs and 39 triples | 0 | 2303 | 39 | -
+a wheel of 39 blocks and a hub | 16777872 | this test, nothing solved | - | lacks 78 pairs and 39 triples | 0 | 2926 | 78 | 0
+a wheel of 39 blocks and a hub | 16777872 | CA34H, all solved | - | 16777872 | 117 | 5619 | 156 | -
+a wheel of 39 blocks and a hub | 16777872 | this test, all solved | - | 16777872 | 117 | 6555 | 234 | 0
+a wheel of 39 blocks and a hub | 16777872 | CA33F's client | 16777872-16777872 | - | 115 | 45113 | 3779 | -
+a wheel of 39 blocks and a hub | 16777872 | CA33F's client, then both tests | 16777872-16777872 | lacks 0 pairs and 2 triples; lacks 0 pairs and 2 triples; 16777872 | 117 | 54823 | 4089 | 0
+40 blocks with two images | 512 | CA34H, nothing solved | - | 9690 groups of four | 0 | 12750 | 0 | -
+40 blocks with two images | 512 | this test, nothing solved | - | lacks 380 pairs and 2280 triples | 0 | 76780 | 4560 | 0
+40 blocks with two images | 512 | CA34H, all solved | - | 9690 groups of four | 2660 | 89530 | 4560 | -
+40 blocks with two images | 512 | this test, all solved | - | 9690 groups of four | 2660 | 810580 | 67260 | 9690
+40 blocks with two images | 512 | CA33F's client | 512-512 | - | 58 | 16945 | 1273 | -
+40 blocks with two images | 512 | CA33F's client, then both tests | 512-512 | 9690 groups of four; 154 groups of four; 154 groups of four | 58 | 465423 | 34705 | 5540
+odd sums | 8 | CA34H, nothing solved | - | 1 group of four | 0 | 11 | 0 | -
+odd sums | 8 | this test, nothing solved | - | lacks 6 pairs and 4 triples | 0 | 150 | 8 | 0
+odd sums | 8 | CA34H, all solved | - | 1 group of four | 10 | 161 | 8 | -
+odd sums | 8 | this test, all solved | - | 1 group of four | 10 | 329 | 22 | 1
+odd sums | 8 | CA33F's client | 7-8 | - | 10 | 549 | 37 | -
+odd sums | 8 | CA33F's client, then both tests | 7-8 | 1 group of four; 1 group of four; 1 group of four | 10 | 988 | 65 | 2
+four in a row | 8 | CA34H, nothing solved | - | 1 group of four | 0 | 11 | 0 | -
+four in a row | 8 | this test, nothing solved | - | lacks 6 pairs and 4 triples | 0 | 150 | 8 | 0
+four in a row | 8 | CA34H, all solved | - | 1 group of four | 10 | 161 | 8 | -
+four in a row | 8 | this test, all solved | - | 1 group of four | 10 | 329 | 22 | 1
+four in a row | 8 | CA33F's client | 7-8 | - | 10 | 549 | 37 | -
+four in a row | 8 | CA33F's client, then both tests | 7-8 | 1 group of four; 1 group of four; 1 group of four | 10 | 988 | 65 | 2

@@ -1,0 +1,4 @@
+# Step M190 (doc/TASK-LEAN-AFTER-1440.md): a query with choices where an alternative isn't read, an experiment.
+Cleap/Bridge/M190Find.lean
+Cleap/Bridge/M190Ways.lean
+Cleap/Tests/M190Tests.lean
