@@ -1,12 +1,11 @@
 import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.NegTableGen
-import Cleap.Bridge.M191Explain
 
 /-!
-# Cleap.Bridge.M191Client: queries whose alternatives exclude different things, and a command that says so (step M191, an experiment)
+# Cleap.Bridge.M191Client: queries whose alternatives exclude different things (step M191)
 
-doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md. `#logic_m191 ans` says how much the evidence for `ans` excludes where the query has a choice. It is for the tests and isn't offered to users.
+doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md. `Cleap.Tests.M191Tests` asks `#logic_neg_show (explaining)` about them.
 -/
 
 open Cleap.Std
@@ -56,12 +55,5 @@ def runE : RunReport empty.ctx empty.L := ⟨0, Cleap.Bridge.defaultSchedule, 2�
 def runB : RunReport before.ctx before.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runT : RunReport three.ctx three.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runO : RunReport odd.ctx odd.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
-
-open Lean Elab in
-/-- What the evidence for each alternative excludes, and what they exclude together. For the tests. -/
-elab "#logic_m191 " e:term : command => do
-  Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
-  Cleap.Meta.Atomic.atomically do
-    Command.liftTermElabM do logInfo (← M191Explain.explanation (← NegShow.ask e `logic_m191))
 
 end Cleap.Bridge.M191Client

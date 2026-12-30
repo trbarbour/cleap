@@ -8,7 +8,7 @@ import Cleap.Bridge.M13Client
 import Cleap.Bridge.M15Client
 import Cleap.Bridge.M38Client
 import Cleap.Bridge.M177Client
-import Cleap.Bridge.M184Explain
+import Cleap.Bridge.M191Explain
 
 /-!
 # The explanations and both trees, for the count (step M184; PROTOCOL.md)
@@ -18,7 +18,7 @@ import Cleap.Bridge.M184Explain
 -/
 
 open Lean Meta Elab Command
-open Cleap.Bridge Cleap.Bridge.M177Tree Cleap.Bridge.M177Convert Cleap.Bridge.M184Explain
+open Cleap.Bridge Cleap.Bridge.M177Tree Cleap.Bridge.M177Convert Cleap.Bridge.M184Explain Cleap.Bridge.M191Explain
 
 namespace M184
 

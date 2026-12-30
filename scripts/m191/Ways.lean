@@ -52,7 +52,7 @@ elab "m191_ask " key:str e:term : command => do
     liftTermElabM do
       let a ← NegShow.ask e
       let ks ← kinds a
-      let main ← explanation a
+      let main ← choiceText a
       let (missing, twice) ← if main.startsWith "how much is excluded:" then do pure (← said a (·.dropLast), ← said a fun cs => cs ++ cs.take 1) else pure ("", "")
       IO.println s!"M191\t{(Json.mkObj [("key", key.getString), ("reply", Json.mkObj [("kinds", toJson ks), ("said", main), ("missing", missing), ("twice", twice)])]).compress}"
 
@@ -93,7 +93,7 @@ elab "m191_time " key:str rounds:num e:term : command => do
       for _ in List.range rounds.getNat do
         plain := (← timed (NegShow.answerText e)) :: plain
         let a ← NegShow.ask e
-        more := (← timed do explanation a) :: more
+        more := (← timed do choiceText a) :: more
       IO.println s!"M191\t{(Json.mkObj [("key", key.getString), ("reply", Json.mkObj [("plainUs", toJson plain), ("moreUs", toJson more)])]).compress}"
 
 end M191

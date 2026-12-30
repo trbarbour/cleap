@@ -1,7 +1,7 @@
 import Cleap.Bridge.M177Adapt
 
 /-!
-# Cleap.Bridge.M191Parts: how much a table's evidence excludes where the query has a choice (step M191, an experiment)
+# Cleap.Bridge.M191Parts: how much a table's evidence excludes where the query has a choice (step M191)
 
 doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md. For a query with a choice the table has one piece of evidence for each alternative. Step M184 explains one piece. Here every alternative gets its own tree of splits, and what they exclude is put together.
 
@@ -11,7 +11,7 @@ doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md. For a query with a
 * `placesOf`, `places_alts`: **the place in the query of each guard of an alternative.** The evidence counts the guards of its own alternative from 1, so guard 1 of the first alternative and guard 1 of the second are different guards, and a guard before the choice is one guard with a number in each.
 * `adaptPart`: the tree of one piece of evidence. Two kinds that step M177 refuses are read too, where they come down to one sum: a cycle of guards as they are written, and a value that the result can't have whatever its unknowns are. In a clash with the value, the value comes first (`clashTree`). Nothing else is searched for.
 
-**Nothing here is trusted but the check.** No rule, table or command uses this.
+**Nothing here is trusted but the check.** `#logic_neg_show (explaining)` uses this (step M191A).
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)
