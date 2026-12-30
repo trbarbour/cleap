@@ -2386,6 +2386,42 @@ Reading it:
 - **A change that must go alone can keep a group small.** #1482 and #1484 formed a group of two, because #1489 was ready, had been passed once, and may not be passed a second time.
 - **The Agda studies run in eleven jobs since #1496.** With nine, three jobs passed 1,600 of their 1,800 seconds in one evening. One directory, CA25Q, had a proof of 309 seconds; the same statement is now proved in under 6.
 
+### 3.30 The round of PRs 1507 and 1508 (30 December), from the API
+
+`scripts/merge-log.py`, for the changes that landed from #1506 to #1561, in landing order. 47 changes landed between 04:12 and 11:08 UTC: 39 in the 9 groups below, and 8 alone, all with `scripts/batch_pilot.py`. The first, #1506, is the log of the round before. The list was compared with the first-parent history of `main`: no landing is missing. The script's table of 26 columns isn't copied here.
+
+| | 3.29 | now |
+|---|---:|---:|
+| changes | 64 | 47 |
+| landings an hour, from the start of the round | 6 | 7 (from 04:12 UTC) |
+| first ready to landing, median, min | 62 | 46 |
+| the same, longest, min | 247 | 92 |
+| landed within 45 min of the first readiness | 22 of 64 | 23 of 47 |
+| ready changes in the queue, at most | 18 | 20 |
+| runner minutes on the change's own last run, median | 33 | 33 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #1513, #1515, #1514, #1516, #1520, #1522, #1521, #1524 | 30 Dec 05:44 | 21 | 72 | 3 | 1 | 21, 142 | 23 |
+| #1510, #1512, #1518, #1517, #1519, #1527, #1528 | 30 Dec 06:06 | 28 | 100 | 2 | 1 | 28, 186 | 31 |
+| #1525, #1526, #1529, #1530, #1531, #1536 | 30 Dec 06:35 | 23 | 61 | 5 | 1 | 23, 98 | 20 |
+| #1532, #1534, #1535 | 30 Dec 06:59 | 36 | 51 | 11 | 1 | 25, 82 | 21 |
+| #1538, #1543, #1545, #1546 | 30 Dec 07:37 | 23 | 51 | 1 | 1 | 23, 73 | 22 |
+| #1539, #1540, #1542, #1547, #1548 | 30 Dec 08:01 | 27 | 92 | -3 | 1 | 27, 144 | 16 |
+| #1549, #1551 | 30 Dec 08:29 | 34 | 47 | 1 | 1 | 34, 61 | 21 |
+| #1553, #1554 | 30 Dec 09:04 | 25 | 39 | 1 | 1 | 25, 54 | 17 |
+| #1557, #1558 | 30 Dec 09:30 | 15 | 25 | -3 | 1 | 15, 31 | 7 |
+
+Reading it:
+
+- **Every group was green at its first run.** The 9 groups took 221 minutes of the queue, against about 871 one after the other by the pilot's estimate.
+- **`main` was red once, for an outside reason.** On the landing of #1525 to #1536 the job `imports` waited five minutes for its download of the build and was cut off (run 52699093802). The same job was green at its second attempt. The queue stood still from 07:26 to 07:35. The pilot goes on after such a halt only when it is told to (`--resume`), and then lands a group that it has tested without testing it again.
+- **A trial held up the other runs.** The first trial of the divided second kernel (step I47) took twelve of the shared machines at once. It was stopped, and the next one takes six at most.
+- **The Agda study jobs keep their distance from the limit.** The longest took 1,502 of its 1,800 seconds, with eleven jobs; the others that were looked at stayed under 1,430.
+- **A must-fail file can be refused for a wrong reason.** #1556 failed one job because an error message of 300 kB didn't fit into the environment of `grep`: in `agda/scripts/check.sh` the variable `out` has a name that Nix exports. This can only refuse too much. The message was shortened; the variable should get another name in a later change.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
