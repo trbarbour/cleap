@@ -1,0 +1,3 @@
+clients/CA35R/Controls.agda
+clients/CA35R/Quadruples.agda
+clients/CA35R/Right.agda

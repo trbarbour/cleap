@@ -1,0 +1,127 @@
+case,way,round,ms,bytes
+"32 groups, 60 hidden names, the last group shares a tuple",certificate made and used,0,283.141,441654776
+"32 groups, no hidden names",certificate made and used,0,225.265,277904056
+"8 groups, 240 hidden names",each fourfold intersection solved,0,1450.804,6271995984
+"the same, but the first group",each fourfold intersection solved,0,661.481,2303797912
+"32 groups, 60 hidden names",certificate given,0,763.194,1919612384
+"32 groups, 60 hidden names",certificate made and used,0,880.932,2377378280
+"8 groups, 240 hidden names",certificate given,0,1200.561,5068382600
+"32 groups, no hidden names",certificate given,0,185.536,263629520
+"32 groups, 60 hidden names, the last group shares a tuple",each fourfold intersection solved,0,660.001,2303927872
+"32 groups, 60 hidden names",each fourfold intersection solved,0,658.522,2303338648
+"the same, but the first group",CA35D's verdict,0,585.114,1909862936
+"8 groups, 240 hidden names",CA35D's verdict,0,1196.705,5061334320
+"32 groups, no hidden names",each fourfold intersection solved,0,194.906,270789208
+"32 groups, no hidden names",CA35D's verdict,0,195.993,260239600
+"the same, but the first group",certificate made and used,0,863.297,2366385320
+"32 groups, 60 hidden names, the last group shares a tuple",CA35D's verdict,0,586.880,1909862936
+"32 groups, 60 hidden names",CA35D's verdict,0,601.764,1909863848
+"8 groups, 240 hidden names",certificate made and used,0,2107.216,6532117424
+"32 groups, 60 hidden names",CA35D's verdict,1,595.170,1909863848
+"the same, but the first group",certificate made and used,1,881.095,2366385320
+"8 groups, 240 hidden names",certificate given,1,1342.493,5068382600
+"32 groups, 60 hidden names",each fourfold intersection solved,1,670.717,2303338648
+"32 groups, 60 hidden names",certificate given,1,698.535,1919612384
+"32 groups, 60 hidden names, the last group shares a tuple",CA35D's verdict,1,637.737,1909862936
+"8 groups, 240 hidden names",CA35D's verdict,1,1249.085,5061334320
+"32 groups, 60 hidden names",certificate made and used,1,868.006,2377378280
+"32 groups, no hidden names",CA35D's verdict,1,188.709,260239600
+"32 groups, 60 hidden names, the last group shares a tuple",certificate made and used,1,276.136,441654776
+"8 groups, 240 hidden names",certificate made and used,1,2113.087,6532117424
+"32 groups, no hidden names",certificate given,1,189.603,263629520
+"the same, but the first group",CA35D's verdict,1,580.738,1909862936
+"8 groups, 240 hidden names",each fourfold intersection solved,1,1482.162,6271995984
+"the same, but the first group",each fourfold intersection solved,1,683.097,2303797912
+"32 groups, no hidden names",each fourfold intersection solved,1,206.906,270789208
+"32 groups, 60 hidden names, the last group shares a tuple",each fourfold intersection solved,1,662.881,2303927872
+"32 groups, no hidden names",certificate made and used,1,219.264,277904056
+"32 groups, 60 hidden names, the last group shares a tuple",CA35D's verdict,2,583.571,1909862936
+"32 groups, 60 hidden names, the last group shares a tuple",certificate made and used,2,270.635,441654776
+"8 groups, 240 hidden names",certificate given,2,1196.236,5068382600
+"32 groups, 60 hidden names",certificate given,2,608.026,1919612384
+"32 groups, 60 hidden names",certificate made and used,2,860.030,2377378280
+"the same, but the first group",certificate made and used,2,907.122,2366385320
+"32 groups, no hidden names",CA35D's verdict,2,186.728,260239600
+"32 groups, 60 hidden names",each fourfold intersection solved,2,654.906,2303338648
+"the same, but the first group",each fourfold intersection solved,2,706.922,2303797912
+"the same, but the first group",CA35D's verdict,2,575.434,1909862936
+"32 groups, no hidden names",each fourfold intersection solved,2,196.993,270789208
+"32 groups, no hidden names",certificate made and used,2,231.638,277904056
+"8 groups, 240 hidden names",certificate made and used,2,2058.589,6532117424
+"32 groups, 60 hidden names, the last group shares a tuple",each fourfold intersection solved,2,654.028,2303927872
+"8 groups, 240 hidden names",CA35D's verdict,2,1208.603,5061334320
+"8 groups, 240 hidden names",each fourfold intersection solved,2,1466.550,6271995984
+"32 groups, no hidden names",certificate given,2,222.448,263629520
+"32 groups, 60 hidden names",CA35D's verdict,2,582.527,1909863848
+"32 groups, 60 hidden names",certificate made and used,3,869.442,2377378280
+"8 groups, 240 hidden names",certificate given,3,1203.555,5068382600
+"32 groups, no hidden names",each fourfold intersection solved,3,200.537,270789208
+"32 groups, 60 hidden names, the last group shares a tuple",CA35D's verdict,3,596.386,1909862936
+"8 groups, 240 hidden names",CA35D's verdict,3,1194.529,5061334320
+"the same, but the first group",certificate made and used,3,843.384,2366385320
+"32 groups, no hidden names",CA35D's verdict,3,298.284,260239600
+"the same, but the first group",each fourfold intersection solved,3,659.851,2303797912
+"32 groups, no hidden names",certificate made and used,3,227.688,277904056
+"32 groups, no hidden names",certificate given,3,186.685,263629520
+"32 groups, 60 hidden names",CA35D's verdict,3,590.621,1909863848
+"32 groups, 60 hidden names",each fourfold intersection solved,3,653.149,2303338648
+"32 groups, 60 hidden names, the last group shares a tuple",certificate made and used,3,268.070,441654776
+"8 groups, 240 hidden names",each fourfold intersection solved,3,1451.082,6271995984
+"32 groups, 60 hidden names",certificate given,3,602.032,1919612384
+"8 groups, 240 hidden names",certificate made and used,3,2060.717,6532117424
+"32 groups, 60 hidden names, the last group shares a tuple",each fourfold intersection solved,3,661.740,2303927872
+"the same, but the first group",CA35D's verdict,3,577.438,1909862936
+"32 groups, 60 hidden names, the last group shares a tuple",certificate made and used,4,273.882,441654776
+"the same, but the first group",CA35D's verdict,4,577.967,1909862936
+"32 groups, no hidden names",each fourfold intersection solved,4,190.989,270789208
+"8 groups, 240 hidden names",certificate made and used,4,2062.042,6532117424
+"32 groups, 60 hidden names",CA35D's verdict,4,584.250,1909863848
+"the same, but the first group",certificate made and used,4,884.732,2366385320
+"8 groups, 240 hidden names",certificate given,4,1250.324,5068382600
+"32 groups, no hidden names",CA35D's verdict,4,187.698,260239600
+"32 groups, 60 hidden names, the last group shares a tuple",each fourfold intersection solved,4,659.316,2303927872
+"32 groups, 60 hidden names",certificate given,4,590.451,1919612384
+"32 groups, 60 hidden names, the last group shares a tuple",CA35D's verdict,4,676.813,1909862936
+"32 groups, 60 hidden names",each fourfold intersection solved,4,705.411,2303338648
+"the same, but the first group",each fourfold intersection solved,4,932.520,2303797912
+"32 groups, 60 hidden names",certificate made and used,4,886.261,2377378280
+"8 groups, 240 hidden names",CA35D's verdict,4,1222.854,5061334320
+"32 groups, no hidden names",certificate given,4,188.986,263629520
+"32 groups, no hidden names",certificate made and used,4,226.218,277904056
+"8 groups, 240 hidden names",each fourfold intersection solved,4,1488.108,6271995984
+"8 groups, 240 hidden names",CA35D's verdict,5,1247.877,5061334320
+"8 groups, 240 hidden names",each fourfold intersection solved,5,1517.225,6271995984
+"32 groups, 60 hidden names",certificate made and used,5,900.695,2377378280
+"the same, but the first group",certificate made and used,5,878.748,2366385320
+"32 groups, no hidden names",certificate given,5,280.306,263629520
+"8 groups, 240 hidden names",certificate given,5,1257.410,5068382600
+"32 groups, 60 hidden names",each fourfold intersection solved,5,695.789,2303338648
+"32 groups, 60 hidden names, the last group shares a tuple",CA35D's verdict,5,599.754,1909862936
+"32 groups, no hidden names",CA35D's verdict,5,193.103,260239600
+"the same, but the first group",each fourfold intersection solved,5,660.712,2303797912
+"8 groups, 240 hidden names",certificate made and used,5,2076.779,6532117424
+"32 groups, 60 hidden names",certificate given,5,611.899,1919612384
+"32 groups, 60 hidden names",CA35D's verdict,5,607.798,1909863848
+"32 groups, no hidden names",each fourfold intersection solved,5,220.024,270789208
+"32 groups, 60 hidden names, the last group shares a tuple",each fourfold intersection solved,5,664.658,2303927872
+"32 groups, no hidden names",certificate made and used,5,234.190,277904056
+"32 groups, 60 hidden names, the last group shares a tuple",certificate made and used,5,282.519,441654776
+"the same, but the first group",CA35D's verdict,5,585.574,1909862936
+"32 groups, 60 hidden names, the last group shares a tuple",CA35D's verdict,6,585.262,1909862936
+"32 groups, 60 hidden names, the last group shares a tuple",each fourfold intersection solved,6,768.928,2303927872
+"8 groups, 240 hidden names",certificate made and used,6,2169.044,6532117424
+"8 groups, 240 hidden names",CA35D's verdict,6,1337.581,5061334320
+"32 groups, 60 hidden names",certificate made and used,6,891.281,2377378280
+"the same, but the first group",CA35D's verdict,6,587.663,1909862936
+"the same, but the first group",certificate made and used,6,861.239,2366385320
+"32 groups, 60 hidden names",CA35D's verdict,6,869.513,1909863848
+"32 groups, no hidden names",certificate given,6,192.138,263629520
+"the same, but the first group",each fourfold intersection solved,6,676.871,2303797912
+"32 groups, 60 hidden names",certificate given,6,598.651,1919612384
+"32 groups, no hidden names",each fourfold intersection solved,6,286.918,270789208
+"8 groups, 240 hidden names",each fourfold intersection solved,6,1546.944,6271995984
+"32 groups, no hidden names",certificate made and used,6,237.713,277904056
+"32 groups, 60 hidden names",each fourfold intersection solved,6,667.067,2303338648
+"32 groups, 60 hidden names, the last group shares a tuple",certificate made and used,6,267.539,441654776
+"32 groups, no hidden names",CA35D's verdict,6,185.153,260239600
+"8 groups, 240 hidden names",certificate given,6,1280.157,5068382600

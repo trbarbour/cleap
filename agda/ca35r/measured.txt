@@ -1,0 +1,39 @@
+ms for a process, the start included: median (range); allocated MB
+32 groups, no hidden names | CA35D's verdict | 188.7 (185.2 to 298.3); 260.2
+32 groups, no hidden names | each fourfold intersection solved | 200.5 (191.0 to 286.9); 270.8
+32 groups, no hidden names | certificate made and used | 227.7 (219.3 to 237.7); 277.9
+32 groups, no hidden names | certificate given | 189.6 (185.5 to 280.3); 263.6
+32 groups, 60 hidden names | CA35D's verdict | 595.2 (582.5 to 869.5); 1909.9
+32 groups, 60 hidden names | each fourfold intersection solved | 667.1 (653.1 to 705.4); 2303.3
+32 groups, 60 hidden names | certificate made and used | 880.9 (860.0 to 900.7); 2377.4
+32 groups, 60 hidden names | certificate given | 608.0 (590.5 to 763.2); 1919.6
+8 groups, 240 hidden names | CA35D's verdict | 1222.9 (1194.5 to 1337.6); 5061.3
+8 groups, 240 hidden names | each fourfold intersection solved | 1482.2 (1450.8 to 1546.9); 6272.0
+8 groups, 240 hidden names | certificate made and used | 2076.8 (2058.6 to 2169.0); 6532.1
+8 groups, 240 hidden names | certificate given | 1250.3 (1196.2 to 1342.5); 5068.4
+32 groups, 60 hidden names, the last group shares a tuple | CA35D's verdict | 596.4 (583.6 to 676.8); 1909.9
+32 groups, 60 hidden names, the last group shares a tuple | each fourfold intersection solved | 661.7 (654.0 to 768.9); 2303.9
+32 groups, 60 hidden names, the last group shares a tuple | certificate made and used | 273.9 (267.5 to 283.1); 441.7
+the same, but the first group | CA35D's verdict | 580.7 (575.4 to 587.7); 1909.9
+the same, but the first group | each fourfold intersection solved | 676.9 (659.9 to 932.5); 2303.8
+the same, but the first group | certificate made and used | 878.7 (843.4 to 907.1); 2366.4
+
+most live kB that a collection saw, one process each, -A1m -G1
+32 groups, no hidden names | CA35D's verdict | 17719
+32 groups, no hidden names | each fourfold intersection solved | 17719
+32 groups, no hidden names | certificate made and used | 17719
+32 groups, no hidden names | certificate given | 17875
+32 groups, 60 hidden names | CA35D's verdict | 27622
+32 groups, 60 hidden names | each fourfold intersection solved | 27622
+32 groups, 60 hidden names | certificate made and used | 86508
+32 groups, 60 hidden names | certificate given | 27782
+8 groups, 240 hidden names | CA35D's verdict | 32521
+8 groups, 240 hidden names | each fourfold intersection solved | 32542
+8 groups, 240 hidden names | certificate made and used | 222296
+8 groups, 240 hidden names | certificate given | 32551
+32 groups, 60 hidden names, the last group shares a tuple | CA35D's verdict | 27622
+32 groups, 60 hidden names, the last group shares a tuple | each fourfold intersection solved | 27622
+32 groups, 60 hidden names, the last group shares a tuple | certificate made and used | 27622
+the same, but the first group | CA35D's verdict | 27622
+the same, but the first group | each fourfold intersection solved | 27622
+the same, but the first group | certificate made and used | 86508
