@@ -1,0 +1,7 @@
+clients/CA36M/Partial.agda
+clients/CA36M/Worst.agda
+clients/CA36M/Same.agda
+clients/CA36M/Real.agda
+clients/CA36M/Right.agda
+clients/CA36M/Controls.agda
+clients/CA36M/Closed.agda
