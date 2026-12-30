@@ -7,6 +7,7 @@ import Cleap.Bridge.M11Client
 import Cleap.Bridge.M13Client
 import Cleap.Bridge.M15Client
 import Cleap.Bridge.M38Client
+import Cleap.Bridge.M177Client
 import Cleap.Bridge.M184Explain
 
 /-!
@@ -17,7 +18,7 @@ import Cleap.Bridge.M184Explain
 -/
 
 open Lean Meta Elab Command
-open Cleap.Bridge Cleap.Bridge.M177Tree Cleap.Bridge.M177Client Cleap.Bridge.M184Explain
+open Cleap.Bridge Cleap.Bridge.M177Tree Cleap.Bridge.M177Convert Cleap.Bridge.M184Explain
 
 namespace M184
 
@@ -31,7 +32,7 @@ structure Side where
   deriving ToJson
 
 structure Reply where
-  /-- Without a request it is the reply of `#logic_neg_show`, and with one it begins with it. -/
+  /-- The reply that the explanation is added to is that of `#logic_neg_show`, and the whole begins with it. -/
   same : Bool
   begins : Bool
   form : String
@@ -86,10 +87,10 @@ elab "m184_ask " key:str e:term : command => do
   Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
     liftTermElabM do
       let plain ← NegShow.answerText e
-      let asked ← replyText e true
+      let asked ← replyText e
       let a ← NegShow.ask e
       let (form, c) ← convertAnswer a
-      let mut r : Reply := { same := (← replyText e false) == plain, begins := asked.startsWith (plain ++ "\n"), form, said := (asked.drop (plain.length + 1)).toString }
+      let mut r : Reply := { same := (← shownText a) == plain, begins := asked.startsWith (plain ++ "\n"), form, said := (asked.drop (plain.length + 1)).toString }
       if let .ok c := c then
         let (full, short) ← sides a c
         r := { r with full, short }

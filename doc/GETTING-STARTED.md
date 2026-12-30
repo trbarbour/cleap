@@ -83,6 +83,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 - **How much is missing?** Name one input before the request: `#logic_neg_find (changing := hi) between.replyAny at31 full` adds the line `hi: exactly 2 more is enough (3)`. [The tutorial](TUTORIAL.md#ask-how-much-is-missing) says how to read it.
 - Where the search isn't made for a request, the message begins with **asked the query's table**, gives the reason, and then shows what `#logic_neg_show` says. A query with more than eight alternatives is one case.
 - If the table is asked and stops at one of Lean's limits, the message begins with **undecided** and has both reasons: why the search had no answer, and where the table stopped. It says nothing about the query. The last line names the option that raises the limit.
+- **How much does the table's evidence exclude?** `#logic_neg_show (explaining)` says it below its usual answer: one number, every number on one side of it, or everything. [The tutorial](TUTORIAL.md#ask-how-much-the-evidence-excludes) has an example.
 - The command declares no theorem and adds nothing to the table. [The tutorial](TUTORIAL.md#ask-the-query-in-place-of-its-table) has a query whose table can't answer although the query has no result.
 
 ## If something goes wrong
