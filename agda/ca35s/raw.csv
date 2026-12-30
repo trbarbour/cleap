@@ -1,0 +1,463 @@
+round,request,way,elapsed ms,allocated MB
+1,"the same, and 1 more in which four share too much","the client, no probes",142.399,228.740
+1,"the same, and 1 more in which four share too much","the client, then up to 8 probes",380.997,314.821
+1,"the same, and 1 more in which four share too much","the client, then probes",194.343,314.822
+1,"the same, and 1 more in which four share too much",the test alone,32.574,39.270
+1,14 + 13 + 13 planes,CA33F's client,825.666,856.864
+1,14 + 13 + 13 planes,"the client, no probes",858.428,862.757
+1,14 + 13 + 13 planes,"the client, then up to 8 probes",879.466,866.814
+1,14 + 13 + 13 planes,"the client, then probes",951.667,866.815
+1,14 + 13 + 13 planes,the test alone,264.509,566.650
+1,these planes beside a triangle and a block that crosses it,CA33F's client,1177.798,1318.428
+1,these planes beside a triangle and a block that crosses it,"the client, no probes",1110.700,1324.364
+1,these planes beside a triangle and a block that crosses it,"the client, then up to 8 probes",1135.725,1328.457
+1,these planes beside a triangle and a block that crosses it,"the client, then probes",1299.977,1328.458
+1,these planes beside a triangle and a block that crosses it,the test alone,295.635,696.505
+1,13 triangles and a block that crosses them,CA33F's client,37.513,34.533
+1,13 triangles and a block that crosses them,"the client, no probes",21.251,34.550
+1,13 triangles and a block that crosses them,"the client, then up to 8 probes",20.563,34.550
+1,13 triangles and a block that crosses them,"the client, then probes",21.242,34.551
+1,13 triangles and a block that crosses them,the test alone,15.714,30.574
+1,13 triangles and a block that shows everything,CA33F's client,9.152,14.416
+1,13 triangles and a block that shows everything,"the client, no probes",12.622,14.423
+1,13 triangles and a block that shows everything,"the client, then up to 8 probes",9.959,14.423
+1,13 triangles and a block that shows everything,"the client, then probes",9.095,14.423
+1,13 triangles and a block that shows everything,the test alone,13.222,20.547
+1,1 triangle and a block that crosses them,CA33F's client,1.707,1.453
+1,1 triangle and a block that crosses them,"the client, no probes",1.421,1.455
+1,1 triangle and a block that crosses them,"the client, then up to 8 probes",1.716,1.455
+1,1 triangle and a block that crosses them,"the client, then probes",1.525,1.455
+1,1 triangle and a block that crosses them,the test alone,1.720,1.951
+1,"12 blocks, each two share something and no three",CA33F's client,40.898,152.868
+1,"12 blocks, each two share something and no three","the client, no probes",36.182,152.915
+1,"12 blocks, each two share something and no three","the client, then up to 8 probes",43.268,152.915
+1,"12 blocks, each two share something and no three","the client, then probes",49.451,152.915
+1,"12 blocks, each two share something and no three",the test alone,40.371,149.436
+1,"24 blocks, each two share something and no three",CA33F's client,924.424,3931.456
+1,"24 blocks, each two share something and no three","the client, no probes",998.676,3931.824
+1,"24 blocks, each two share something and no three","the client, then up to 8 probes",922.447,3931.824
+1,"24 blocks, each two share something and no three","the client, then probes",920.425,3931.825
+1,"24 blocks, each two share something and no three",the test alone,1024.369,3838.740
+1,a wheel of 39 blocks and a hub,CA33F's client,40.801,122.529
+1,a wheel of 39 blocks and a hub,"the client, no probes",93.280,122.548
+1,a wheel of 39 blocks and a hub,"the client, then up to 8 probes",39.895,122.548
+1,a wheel of 39 blocks and a hub,"the client, then probes",38.943,122.549
+1,a wheel of 39 blocks and a hub,the test alone,30.272,116.073
+1,40 blocks with two images,CA33F's client,19.971,21.863
+1,40 blocks with two images,"the client, no probes",12.374,21.872
+1,40 blocks with two images,"the client, then up to 8 probes",14.176,21.872
+1,40 blocks with two images,"the client, then probes",12.902,21.873
+1,40 blocks with two images,the test alone,21.247,13.073
+1,odd sums,CA33F's client,1.626,0.435
+1,odd sums,"the client, no probes",1.507,0.443
+1,odd sums,"the client, then up to 8 probes",1.290,0.450
+1,odd sums,"the client, then probes",1.691,0.450
+1,odd sums,the test alone,1.265,0.370
+1,four in a row,CA33F's client,1.472,0.436
+1,four in a row,"the client, no probes",1.333,0.444
+1,four in a row,"the client, then up to 8 probes",1.254,0.451
+1,four in a row,"the client, then probes",1.199,0.451
+1,four in a row,the test alone,1.090,0.370
+1,start and stop,-,0.820,0.073
+1,"12 regions, one probe for each",CA33F's client,131.728,179.355
+1,"12 regions, one probe for each","the client, no probes",166.424,179.864
+1,"12 regions, one probe for each","the client, then up to 8 probes",286.662,441.675
+1,"12 regions, one probe for each","the client, then probes",365.947,572.767
+1,"12 regions, one probe for each",the test alone,30.533,42.032
+1,"the same, and 1 more in which four share too much",CA33F's client,137.183,228.167
+2,14 + 13 + 13 planes,"the client, then probes",864.345,866.815
+2,14 + 13 + 13 planes,the test alone,259.610,566.650
+2,these planes beside a triangle and a block that crosses it,CA33F's client,991.297,1318.428
+2,these planes beside a triangle and a block that crosses it,"the client, no probes",1007.704,1324.364
+2,these planes beside a triangle and a block that crosses it,"the client, then up to 8 probes",1022.249,1328.457
+2,these planes beside a triangle and a block that crosses it,"the client, then probes",1033.795,1328.458
+2,these planes beside a triangle and a block that crosses it,the test alone,306.988,696.505
+2,13 triangles and a block that crosses them,CA33F's client,25.001,34.533
+2,13 triangles and a block that crosses them,"the client, no probes",27.338,34.550
+2,13 triangles and a block that crosses them,"the client, then up to 8 probes",21.214,34.550
+2,13 triangles and a block that crosses them,"the client, then probes",30.095,34.551
+2,13 triangles and a block that crosses them,the test alone,16.565,30.574
+2,13 triangles and a block that shows everything,CA33F's client,9.828,14.416
+2,13 triangles and a block that shows everything,"the client, no probes",9.766,14.423
+2,13 triangles and a block that shows everything,"the client, then up to 8 probes",9.497,14.423
+2,13 triangles and a block that shows everything,"the client, then probes",9.370,14.423
+2,13 triangles and a block that shows everything,the test alone,13.486,20.547
+2,1 triangle and a block that crosses them,CA33F's client,1.821,1.453
+2,1 triangle and a block that crosses them,"the client, no probes",1.473,1.455
+2,1 triangle and a block that crosses them,"the client, then up to 8 probes",1.994,1.455
+2,1 triangle and a block that crosses them,"the client, then probes",1.569,1.455
+2,1 triangle and a block that crosses them,the test alone,1.910,1.951
+2,"12 blocks, each two share something and no three",CA33F's client,39.386,152.868
+2,"12 blocks, each two share something and no three","the client, no probes",37.434,152.915
+2,"12 blocks, each two share something and no three","the client, then up to 8 probes",37.356,152.915
+2,"12 blocks, each two share something and no three","the client, then probes",37.032,152.915
+2,"12 blocks, each two share something and no three",the test alone,39.585,149.436
+2,"24 blocks, each two share something and no three",CA33F's client,924.158,3931.456
+2,"24 blocks, each two share something and no three","the client, no probes",919.428,3931.824
+2,"24 blocks, each two share something and no three","the client, then up to 8 probes",899.869,3931.824
+2,"24 blocks, each two share something and no three","the client, then probes",912.823,3931.825
+2,"24 blocks, each two share something and no three",the test alone,900.208,3838.740
+2,a wheel of 39 blocks and a hub,CA33F's client,39.664,122.529
+2,a wheel of 39 blocks and a hub,"the client, no probes",38.950,122.548
+2,a wheel of 39 blocks and a hub,"the client, then up to 8 probes",56.081,122.548
+2,a wheel of 39 blocks and a hub,"the client, then probes",50.976,122.549
+2,a wheel of 39 blocks and a hub,the test alone,28.461,116.073
+2,40 blocks with two images,CA33F's client,11.909,21.863
+2,40 blocks with two images,"the client, no probes",12.659,21.872
+2,40 blocks with two images,"the client, then up to 8 probes",11.823,21.872
+2,40 blocks with two images,"the client, then probes",11.928,21.873
+2,40 blocks with two images,the test alone,18.976,13.073
+2,odd sums,CA33F's client,1.598,0.435
+2,odd sums,"the client, no probes",1.278,0.443
+2,odd sums,"the client, then up to 8 probes",1.086,0.450
+2,odd sums,"the client, then probes",1.367,0.450
+2,odd sums,the test alone,1.405,0.370
+2,four in a row,CA33F's client,1.027,0.436
+2,four in a row,"the client, no probes",1.134,0.444
+2,four in a row,"the client, then up to 8 probes",1.143,0.451
+2,four in a row,"the client, then probes",1.114,0.451
+2,four in a row,the test alone,1.315,0.370
+2,start and stop,-,0.744,0.073
+2,"12 regions, one probe for each",CA33F's client,107.070,179.355
+2,"12 regions, one probe for each","the client, no probes",109.335,179.864
+2,"12 regions, one probe for each","the client, then up to 8 probes",261.358,441.675
+2,"12 regions, one probe for each","the client, then probes",344.009,572.767
+2,"12 regions, one probe for each",the test alone,31.039,42.032
+2,"the same, and 1 more in which four share too much",CA33F's client,131.136,228.167
+2,"the same, and 1 more in which four share too much","the client, no probes",133.691,228.740
+2,"the same, and 1 more in which four share too much","the client, then up to 8 probes",219.247,314.821
+2,"the same, and 1 more in which four share too much","the client, then probes",193.926,314.822
+2,"the same, and 1 more in which four share too much",the test alone,42.167,39.270
+2,14 + 13 + 13 planes,CA33F's client,834.384,856.864
+2,14 + 13 + 13 planes,"the client, no probes",831.991,862.757
+2,14 + 13 + 13 planes,"the client, then up to 8 probes",861.930,866.814
+3,13 triangles and a block that crosses them,CA33F's client,21.527,34.533
+3,13 triangles and a block that crosses them,"the client, no probes",20.877,34.550
+3,13 triangles and a block that crosses them,"the client, then up to 8 probes",20.416,34.550
+3,13 triangles and a block that crosses them,"the client, then probes",20.214,34.551
+3,13 triangles and a block that crosses them,the test alone,15.392,30.574
+3,13 triangles and a block that shows everything,CA33F's client,8.573,14.416
+3,13 triangles and a block that shows everything,"the client, no probes",8.746,14.423
+3,13 triangles and a block that shows everything,"the client, then up to 8 probes",8.550,14.423
+3,13 triangles and a block that shows everything,"the client, then probes",8.468,14.423
+3,13 triangles and a block that shows everything,the test alone,13.499,20.547
+3,1 triangle and a block that crosses them,CA33F's client,1.413,1.453
+3,1 triangle and a block that crosses them,"the client, no probes",1.956,1.455
+3,1 triangle and a block that crosses them,"the client, then up to 8 probes",1.981,1.455
+3,1 triangle and a block that crosses them,"the client, then probes",1.919,1.455
+3,1 triangle and a block that crosses them,the test alone,1.789,1.951
+3,"12 blocks, each two share something and no three",CA33F's client,37.128,152.868
+3,"12 blocks, each two share something and no three","the client, no probes",36.633,152.915
+3,"12 blocks, each two share something and no three","the client, then up to 8 probes",39.483,152.915
+3,"12 blocks, each two share something and no three","the client, then probes",36.793,152.915
+3,"12 blocks, each two share something and no three",the test alone,39.072,149.436
+3,"24 blocks, each two share something and no three",CA33F's client,920.400,3931.456
+3,"24 blocks, each two share something and no three","the client, no probes",909.987,3931.824
+3,"24 blocks, each two share something and no three","the client, then up to 8 probes",908.775,3931.824
+3,"24 blocks, each two share something and no three","the client, then probes",924.510,3931.825
+3,"24 blocks, each two share something and no three",the test alone,937.874,3838.740
+3,a wheel of 39 blocks and a hub,CA33F's client,42.750,122.529
+3,a wheel of 39 blocks and a hub,"the client, no probes",40.220,122.548
+3,a wheel of 39 blocks and a hub,"the client, then up to 8 probes",56.776,122.548
+3,a wheel of 39 blocks and a hub,"the client, then probes",39.866,122.549
+3,a wheel of 39 blocks and a hub,the test alone,29.386,116.073
+3,40 blocks with two images,CA33F's client,15.646,21.863
+3,40 blocks with two images,"the client, no probes",12.911,21.872
+3,40 blocks with two images,"the client, then up to 8 probes",12.148,21.872
+3,40 blocks with two images,"the client, then probes",11.828,21.873
+3,40 blocks with two images,the test alone,21.883,13.073
+3,odd sums,CA33F's client,1.287,0.435
+3,odd sums,"the client, no probes",1.618,0.443
+3,odd sums,"the client, then up to 8 probes",1.584,0.450
+3,odd sums,"the client, then probes",1.254,0.450
+3,odd sums,the test alone,1.224,0.370
+3,four in a row,CA33F's client,1.614,0.436
+3,four in a row,"the client, no probes",1.158,0.444
+3,four in a row,"the client, then up to 8 probes",1.203,0.451
+3,four in a row,"the client, then probes",1.467,0.451
+3,four in a row,the test alone,1.238,0.370
+3,start and stop,-,0.902,0.073
+3,"12 regions, one probe for each",CA33F's client,116.856,179.355
+3,"12 regions, one probe for each","the client, no probes",157.499,179.864
+3,"12 regions, one probe for each","the client, then up to 8 probes",284.968,441.675
+3,"12 regions, one probe for each","the client, then probes",470.266,572.767
+3,"12 regions, one probe for each",the test alone,32.354,42.032
+3,"the same, and 1 more in which four share too much",CA33F's client,196.605,228.167
+3,"the same, and 1 more in which four share too much","the client, no probes",207.852,228.740
+3,"the same, and 1 more in which four share too much","the client, then up to 8 probes",285.066,314.821
+3,"the same, and 1 more in which four share too much","the client, then probes",203.802,314.822
+3,"the same, and 1 more in which four share too much",the test alone,32.129,39.270
+3,14 + 13 + 13 planes,CA33F's client,914.166,856.864
+3,14 + 13 + 13 planes,"the client, no probes",1066.920,862.757
+3,14 + 13 + 13 planes,"the client, then up to 8 probes",1121.800,866.814
+3,14 + 13 + 13 planes,"the client, then probes",1146.810,866.815
+3,14 + 13 + 13 planes,the test alone,340.114,566.650
+3,these planes beside a triangle and a block that crosses it,CA33F's client,1168.338,1318.428
+3,these planes beside a triangle and a block that crosses it,"the client, no probes",1728.875,1324.364
+3,these planes beside a triangle and a block that crosses it,"the client, then up to 8 probes",1044.644,1328.457
+3,these planes beside a triangle and a block that crosses it,"the client, then probes",1060.446,1328.458
+3,these planes beside a triangle and a block that crosses it,the test alone,322.919,696.505
+4,13 triangles and a block that shows everything,"the client, then up to 8 probes",12.234,14.422
+4,13 triangles and a block that shows everything,"the client, then probes",16.465,14.423
+4,13 triangles and a block that shows everything,the test alone,24.553,20.547
+4,1 triangle and a block that crosses them,CA33F's client,2.478,1.453
+4,1 triangle and a block that crosses them,"the client, no probes",2.643,1.455
+4,1 triangle and a block that crosses them,"the client, then up to 8 probes",2.123,1.455
+4,1 triangle and a block that crosses them,"the client, then probes",1.574,1.455
+4,1 triangle and a block that crosses them,the test alone,2.150,1.951
+4,"12 blocks, each two share something and no three",CA33F's client,40.478,152.868
+4,"12 blocks, each two share something and no three","the client, no probes",49.209,152.915
+4,"12 blocks, each two share something and no three","the client, then up to 8 probes",35.933,152.915
+4,"12 blocks, each two share something and no three","the client, then probes",57.993,152.915
+4,"12 blocks, each two share something and no three",the test alone,39.951,149.436
+4,"24 blocks, each two share something and no three",CA33F's client,925.087,3931.456
+4,"24 blocks, each two share something and no three","the client, no probes",1147.500,3931.824
+4,"24 blocks, each two share something and no three","the client, then up to 8 probes",999.271,3931.824
+4,"24 blocks, each two share something and no three","the client, then probes",1551.593,3931.825
+4,"24 blocks, each two share something and no three",the test alone,892.946,3838.740
+4,a wheel of 39 blocks and a hub,CA33F's client,41.969,122.529
+4,a wheel of 39 blocks and a hub,"the client, no probes",40.428,122.548
+4,a wheel of 39 blocks and a hub,"the client, then up to 8 probes",68.167,122.548
+4,a wheel of 39 blocks and a hub,"the client, then probes",39.962,122.549
+4,a wheel of 39 blocks and a hub,the test alone,30.399,116.073
+4,40 blocks with two images,CA33F's client,18.028,21.863
+4,40 blocks with two images,"the client, no probes",12.837,21.872
+4,40 blocks with two images,"the client, then up to 8 probes",13.688,21.872
+4,40 blocks with two images,"the client, then probes",13.589,21.873
+4,40 blocks with two images,the test alone,20.255,13.073
+4,odd sums,CA33F's client,1.885,0.435
+4,odd sums,"the client, no probes",1.458,0.443
+4,odd sums,"the client, then up to 8 probes",1.400,0.450
+4,odd sums,"the client, then probes",1.771,0.450
+4,odd sums,the test alone,1.314,0.370
+4,four in a row,CA33F's client,1.117,0.436
+4,four in a row,"the client, no probes",1.264,0.444
+4,four in a row,"the client, then up to 8 probes",1.968,0.451
+4,four in a row,"the client, then probes",1.426,0.451
+4,four in a row,the test alone,1.285,0.370
+4,start and stop,-,1.076,0.073
+4,"12 regions, one probe for each",CA33F's client,127.969,179.355
+4,"12 regions, one probe for each","the client, no probes",158.009,179.864
+4,"12 regions, one probe for each","the client, then up to 8 probes",267.699,441.675
+4,"12 regions, one probe for each","the client, then probes",365.278,572.767
+4,"12 regions, one probe for each",the test alone,32.864,42.032
+4,"the same, and 1 more in which four share too much",CA33F's client,150.231,228.167
+4,"the same, and 1 more in which four share too much","the client, no probes",156.451,228.740
+4,"the same, and 1 more in which four share too much","the client, then up to 8 probes",191.358,314.821
+4,"the same, and 1 more in which four share too much","the client, then probes",281.254,314.822
+4,"the same, and 1 more in which four share too much",the test alone,32.365,39.270
+4,14 + 13 + 13 planes,CA33F's client,802.344,856.864
+4,14 + 13 + 13 planes,"the client, no probes",935.771,862.757
+4,14 + 13 + 13 planes,"the client, then up to 8 probes",1246.225,866.814
+4,14 + 13 + 13 planes,"the client, then probes",887.533,866.815
+4,14 + 13 + 13 planes,the test alone,270.503,566.650
+4,these planes beside a triangle and a block that crosses it,CA33F's client,1380.748,1318.428
+4,these planes beside a triangle and a block that crosses it,"the client, no probes",1017.679,1324.364
+4,these planes beside a triangle and a block that crosses it,"the client, then up to 8 probes",1038.296,1328.457
+4,these planes beside a triangle and a block that crosses it,"the client, then probes",1124.645,1328.458
+4,these planes beside a triangle and a block that crosses it,the test alone,302.074,696.505
+4,13 triangles and a block that crosses them,CA33F's client,22.099,34.533
+4,13 triangles and a block that crosses them,"the client, no probes",22.989,34.550
+4,13 triangles and a block that crosses them,"the client, then up to 8 probes",27.607,34.550
+4,13 triangles and a block that crosses them,"the client, then probes",31.105,34.551
+4,13 triangles and a block that crosses them,the test alone,19.224,30.574
+4,13 triangles and a block that shows everything,CA33F's client,12.658,14.416
+4,13 triangles and a block that shows everything,"the client, no probes",10.397,14.423
+5,1 triangle and a block that crosses them,the test alone,1.735,1.951
+5,"12 blocks, each two share something and no three",CA33F's client,37.404,152.868
+5,"12 blocks, each two share something and no three","the client, no probes",56.085,152.915
+5,"12 blocks, each two share something and no three","the client, then up to 8 probes",52.572,152.915
+5,"12 blocks, each two share something and no three","the client, then probes",48.722,152.915
+5,"12 blocks, each two share something and no three",the test alone,65.021,149.436
+5,"24 blocks, each two share something and no three",CA33F's client,928.294,3931.456
+5,"24 blocks, each two share something and no three","the client, no probes",923.958,3931.824
+5,"24 blocks, each two share something and no three","the client, then up to 8 probes",921.368,3931.824
+5,"24 blocks, each two share something and no three","the client, then probes",938.985,3931.825
+5,"24 blocks, each two share something and no three",the test alone,1073.857,3838.740
+5,a wheel of 39 blocks and a hub,CA33F's client,40.587,122.529
+5,a wheel of 39 blocks and a hub,"the client, no probes",72.990,122.548
+5,a wheel of 39 blocks and a hub,"the client, then up to 8 probes",39.646,122.548
+5,a wheel of 39 blocks and a hub,"the client, then probes",41.852,122.549
+5,a wheel of 39 blocks and a hub,the test alone,33.838,116.073
+5,40 blocks with two images,CA33F's client,14.062,21.863
+5,40 blocks with two images,"the client, no probes",13.317,21.872
+5,40 blocks with two images,"the client, then up to 8 probes",20.170,21.872
+5,40 blocks with two images,"the client, then probes",15.758,21.873
+5,40 blocks with two images,the test alone,18.824,13.073
+5,odd sums,CA33F's client,1.573,0.435
+5,odd sums,"the client, no probes",1.603,0.443
+5,odd sums,"the client, then up to 8 probes",4.827,0.450
+5,odd sums,"the client, then probes",1.364,0.450
+5,odd sums,the test alone,1.236,0.370
+5,four in a row,CA33F's client,1.502,0.436
+5,four in a row,"the client, no probes",2.537,0.444
+5,four in a row,"the client, then up to 8 probes",1.308,0.451
+5,four in a row,"the client, then probes",1.499,0.451
+5,four in a row,the test alone,1.498,0.370
+5,start and stop,-,0.901,0.073
+5,"12 regions, one probe for each",CA33F's client,213.909,179.355
+5,"12 regions, one probe for each","the client, no probes",118.034,179.864
+5,"12 regions, one probe for each","the client, then up to 8 probes",432.843,441.675
+5,"12 regions, one probe for each","the client, then probes",366.141,572.767
+5,"12 regions, one probe for each",the test alone,39.189,42.032
+5,"the same, and 1 more in which four share too much",CA33F's client,152.850,228.167
+5,"the same, and 1 more in which four share too much","the client, no probes",228.234,228.740
+5,"the same, and 1 more in which four share too much","the client, then up to 8 probes",205.514,314.821
+5,"the same, and 1 more in which four share too much","the client, then probes",211.985,314.822
+5,"the same, and 1 more in which four share too much",the test alone,58.993,39.270
+5,14 + 13 + 13 planes,CA33F's client,1070.666,856.864
+5,14 + 13 + 13 planes,"the client, no probes",865.098,862.757
+5,14 + 13 + 13 planes,"the client, then up to 8 probes",1214.371,866.814
+5,14 + 13 + 13 planes,"the client, then probes",1024.896,866.815
+5,14 + 13 + 13 planes,the test alone,282.405,566.650
+5,these planes beside a triangle and a block that crosses it,CA33F's client,1056.312,1318.428
+5,these planes beside a triangle and a block that crosses it,"the client, no probes",1233.400,1324.364
+5,these planes beside a triangle and a block that crosses it,"the client, then up to 8 probes",1187.093,1328.457
+5,these planes beside a triangle and a block that crosses it,"the client, then probes",1099.535,1328.458
+5,these planes beside a triangle and a block that crosses it,the test alone,311.688,696.505
+5,13 triangles and a block that crosses them,CA33F's client,32.095,34.533
+5,13 triangles and a block that crosses them,"the client, no probes",21.615,34.550
+5,13 triangles and a block that crosses them,"the client, then up to 8 probes",22.528,34.550
+5,13 triangles and a block that crosses them,"the client, then probes",21.642,34.551
+5,13 triangles and a block that crosses them,the test alone,18.944,30.574
+5,13 triangles and a block that shows everything,CA33F's client,9.762,14.416
+5,13 triangles and a block that shows everything,"the client, no probes",9.695,14.423
+5,13 triangles and a block that shows everything,"the client, then up to 8 probes",10.012,14.423
+5,13 triangles and a block that shows everything,"the client, then probes",10.396,14.423
+5,13 triangles and a block that shows everything,the test alone,14.027,20.547
+5,1 triangle and a block that crosses them,CA33F's client,1.632,1.453
+5,1 triangle and a block that crosses them,"the client, no probes",2.050,1.455
+5,1 triangle and a block that crosses them,"the client, then up to 8 probes",1.687,1.455
+5,1 triangle and a block that crosses them,"the client, then probes",1.480,1.455
+6,"24 blocks, each two share something and no three","the client, no probes",964.318,3931.824
+6,"24 blocks, each two share something and no three","the client, then up to 8 probes",949.983,3931.824
+6,"24 blocks, each two share something and no three","the client, then probes",993.307,3931.825
+6,"24 blocks, each two share something and no three",the test alone,1141.359,3838.740
+6,a wheel of 39 blocks and a hub,CA33F's client,39.848,122.529
+6,a wheel of 39 blocks and a hub,"the client, no probes",67.720,122.548
+6,a wheel of 39 blocks and a hub,"the client, then up to 8 probes",41.691,122.548
+6,a wheel of 39 blocks and a hub,"the client, then probes",42.085,122.549
+6,a wheel of 39 blocks and a hub,the test alone,31.999,116.073
+6,40 blocks with two images,CA33F's client,13.057,21.863
+6,40 blocks with two images,"the client, no probes",13.378,21.872
+6,40 blocks with two images,"the client, then up to 8 probes",13.401,21.872
+6,40 blocks with two images,"the client, then probes",12.792,21.873
+6,40 blocks with two images,the test alone,18.117,13.073
+6,odd sums,CA33F's client,1.159,0.435
+6,odd sums,"the client, no probes",1.622,0.443
+6,odd sums,"the client, then up to 8 probes",1.645,0.450
+6,odd sums,"the client, then probes",1.850,0.450
+6,odd sums,the test alone,1.459,0.370
+6,four in a row,CA33F's client,1.231,0.436
+6,four in a row,"the client, no probes",1.285,0.444
+6,four in a row,"the client, then up to 8 probes",1.377,0.451
+6,four in a row,"the client, then probes",1.153,0.451
+6,four in a row,the test alone,1.016,0.370
+6,start and stop,-,0.927,0.073
+6,"12 regions, one probe for each",CA33F's client,111.490,179.355
+6,"12 regions, one probe for each","the client, no probes",114.251,179.864
+6,"12 regions, one probe for each","the client, then up to 8 probes",281.014,441.675
+6,"12 regions, one probe for each","the client, then probes",359.724,572.767
+6,"12 regions, one probe for each",the test alone,33.539,42.032
+6,"the same, and 1 more in which four share too much",CA33F's client,144.683,228.167
+6,"the same, and 1 more in which four share too much","the client, no probes",201.337,228.740
+6,"the same, and 1 more in which four share too much","the client, then up to 8 probes",207.439,314.821
+6,"the same, and 1 more in which four share too much","the client, then probes",200.587,314.822
+6,"the same, and 1 more in which four share too much",the test alone,50.008,39.270
+6,14 + 13 + 13 planes,CA33F's client,820.481,856.864
+6,14 + 13 + 13 planes,"the client, no probes",856.189,862.757
+6,14 + 13 + 13 planes,"the client, then up to 8 probes",999.502,866.814
+6,14 + 13 + 13 planes,"the client, then probes",881.635,866.815
+6,14 + 13 + 13 planes,the test alone,268.524,566.650
+6,these planes beside a triangle and a block that crosses it,CA33F's client,1064.729,1318.428
+6,these planes beside a triangle and a block that crosses it,"the client, no probes",1058.180,1324.364
+6,these planes beside a triangle and a block that crosses it,"the client, then up to 8 probes",1064.984,1328.457
+6,these planes beside a triangle and a block that crosses it,"the client, then probes",1073.242,1328.458
+6,these planes beside a triangle and a block that crosses it,the test alone,295.482,696.505
+6,13 triangles and a block that crosses them,CA33F's client,21.407,34.533
+6,13 triangles and a block that crosses them,"the client, no probes",20.917,34.550
+6,13 triangles and a block that crosses them,"the client, then up to 8 probes",27.783,34.550
+6,13 triangles and a block that crosses them,"the client, then probes",20.487,34.551
+6,13 triangles and a block that crosses them,the test alone,16.937,30.574
+6,13 triangles and a block that shows everything,CA33F's client,9.469,14.416
+6,13 triangles and a block that shows everything,"the client, no probes",9.127,14.423
+6,13 triangles and a block that shows everything,"the client, then up to 8 probes",8.694,14.423
+6,13 triangles and a block that shows everything,"the client, then probes",9.493,14.423
+6,13 triangles and a block that shows everything,the test alone,13.323,20.547
+6,1 triangle and a block that crosses them,CA33F's client,1.486,1.453
+6,1 triangle and a block that crosses them,"the client, no probes",1.521,1.455
+6,1 triangle and a block that crosses them,"the client, then up to 8 probes",2.067,1.455
+6,1 triangle and a block that crosses them,"the client, then probes",1.466,1.455
+6,1 triangle and a block that crosses them,the test alone,1.677,1.951
+6,"12 blocks, each two share something and no three",CA33F's client,37.859,152.868
+6,"12 blocks, each two share something and no three","the client, no probes",37.692,152.915
+6,"12 blocks, each two share something and no three","the client, then up to 8 probes",36.795,152.915
+6,"12 blocks, each two share something and no three","the client, then probes",36.491,152.915
+6,"12 blocks, each two share something and no three",the test alone,48.938,149.436
+6,"24 blocks, each two share something and no three",CA33F's client,913.215,3931.456
+7,a wheel of 39 blocks and a hub,"the client, then probes",37.624,122.549
+7,a wheel of 39 blocks and a hub,the test alone,29.605,116.073
+7,40 blocks with two images,CA33F's client,13.042,21.863
+7,40 blocks with two images,"the client, no probes",11.756,21.872
+7,40 blocks with two images,"the client, then up to 8 probes",12.170,21.872
+7,40 blocks with two images,"the client, then probes",11.612,21.873
+7,40 blocks with two images,the test alone,17.976,13.073
+7,odd sums,CA33F's client,1.249,0.435
+7,odd sums,"the client, no probes",1.090,0.443
+7,odd sums,"the client, then up to 8 probes",1.142,0.450
+7,odd sums,"the client, then probes",1.108,0.450
+7,odd sums,the test alone,0.956,0.370
+7,four in a row,CA33F's client,1.052,0.436
+7,four in a row,"the client, no probes",1.066,0.444
+7,four in a row,"the client, then up to 8 probes",1.479,0.451
+7,four in a row,"the client, then probes",1.291,0.451
+7,four in a row,the test alone,1.587,0.370
+7,start and stop,-,0.698,0.073
+7,"12 regions, one probe for each",CA33F's client,108.335,179.355
+7,"12 regions, one probe for each","the client, no probes",111.866,179.864
+7,"12 regions, one probe for each","the client, then up to 8 probes",268.568,441.675
+7,"12 regions, one probe for each","the client, then probes",338.769,572.767
+7,"12 regions, one probe for each",the test alone,29.994,42.032
+7,"the same, and 1 more in which four share too much",CA33F's client,136.618,228.167
+7,"the same, and 1 more in which four share too much","the client, no probes",136.619,228.740
+7,"the same, and 1 more in which four share too much","the client, then up to 8 probes",201.295,314.821
+7,"the same, and 1 more in which four share too much","the client, then probes",197.129,314.822
+7,"the same, and 1 more in which four share too much",the test alone,32.455,39.270
+7,14 + 13 + 13 planes,CA33F's client,813.061,856.864
+7,14 + 13 + 13 planes,"the client, no probes",850.274,862.757
+7,14 + 13 + 13 planes,"the client, then up to 8 probes",890.521,866.814
+7,14 + 13 + 13 planes,"the client, then probes",867.342,866.815
+7,14 + 13 + 13 planes,the test alone,257.621,566.650
+7,these planes beside a triangle and a block that crosses it,CA33F's client,980.045,1318.428
+7,these planes beside a triangle and a block that crosses it,"the client, no probes",1642.001,1324.364
+7,these planes beside a triangle and a block that crosses it,"the client, then up to 8 probes",1630.368,1328.457
+7,these planes beside a triangle and a block that crosses it,"the client, then probes",1279.707,1328.458
+7,these planes beside a triangle and a block that crosses it,the test alone,414.593,696.505
+7,13 triangles and a block that crosses them,CA33F's client,32.374,34.533
+7,13 triangles and a block that crosses them,"the client, no probes",22.047,34.550
+7,13 triangles and a block that crosses them,"the client, then up to 8 probes",31.423,34.550
+7,13 triangles and a block that crosses them,"the client, then probes",40.472,34.551
+7,13 triangles and a block that crosses them,the test alone,23.199,30.574
+7,13 triangles and a block that shows everything,CA33F's client,10.349,14.416
+7,13 triangles and a block that shows everything,"the client, no probes",11.366,14.423
+7,13 triangles and a block that shows everything,"the client, then up to 8 probes",9.740,14.423
+7,13 triangles and a block that shows everything,"the client, then probes",8.946,14.423
+7,13 triangles and a block that shows everything,the test alone,13.660,20.547
+7,1 triangle and a block that crosses them,CA33F's client,1.557,1.453
+7,1 triangle and a block that crosses them,"the client, no probes",1.796,1.455
+7,1 triangle and a block that crosses them,"the client, then up to 8 probes",1.903,1.455
+7,1 triangle and a block that crosses them,"the client, then probes",2.123,1.455
+7,1 triangle and a block that crosses them,the test alone,2.175,1.951
+7,"12 blocks, each two share something and no three",CA33F's client,36.086,152.868
+7,"12 blocks, each two share something and no three","the client, no probes",37.955,152.915
+7,"12 blocks, each two share something and no three","the client, then up to 8 probes",37.074,152.915
+7,"12 blocks, each two share something and no three","the client, then probes",39.352,152.915
+7,"12 blocks, each two share something and no three",the test alone,40.908,149.436
+7,"24 blocks, each two share something and no three",CA33F's client,1025.670,3931.456
+7,"24 blocks, each two share something and no three","the client, no probes",907.808,3931.824
+7,"24 blocks, each two share something and no three","the client, then up to 8 probes",928.391,3931.824
+7,"24 blocks, each two share something and no three","the client, then probes",1038.797,3931.825
+7,"24 blocks, each two share something and no three",the test alone,887.276,3838.740
+7,a wheel of 39 blocks and a hub,CA33F's client,57.212,122.529
+7,a wheel of 39 blocks and a hub,"the client, no probes",40.889,122.548
+7,a wheel of 39 blocks and a hub,"the client, then up to 8 probes",55.806,122.548
