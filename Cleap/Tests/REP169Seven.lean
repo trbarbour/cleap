@@ -275,7 +275,7 @@ theorem noes {φ : Type} {rows : List (φ → Bool)} : ∀ {qs : List φ},
     rw [List.map_cons, List.sum_cons]
     refine Nat.le_trans (Nat.add_le_add_left (noes hs) _) (count_apart fun f hf a b => ?_)
     obtain ⟨r, hr, b⟩ := List.any_eq_true.mp b
-    exact List.countP_eq_zero.mp (h r hr) f hf (Bool.and_eq_true_iff.mpr ⟨a, b⟩)
+    exact Nat.not_lt_zero _ (h r hr ▸ List.countP_pos_iff.mpr ⟨f, hf, Bool.and_eq_true_iff.mpr ⟨a, b⟩⟩)
 
 /-- **No global rows show these views**: each has one word for each of four things, but four rows can't have five. -/
 theorem five_none (rows : List (Fin 7 × Fin 7 → Bool)) : ¬ Shows fiveViews (digits 7) rows := fun S => by
@@ -313,5 +313,72 @@ theorem five_none (rows : List (Fin 7 × Fin 7 → Bool)) : ¬ Shows fiveViews (
 /-- **So agreement and `Open` don't give global words.** Only that these are the spare words of an actual table can exclude such views. -/
 theorem five_odd : Parts 4 fiveViews (digits 7) ∧ Open fiveViews (digits 7) ∧ ¬ ∃ rs, Glues fiveViews (digits 7) rs :=
   ⟨five_parts, five_open, fun ⟨_, G⟩ => five_none _ (glues_shows G)⟩
+
+/-! ## Axioms -/
+
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.parts_spare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.parts_spare
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.has_same' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.has_same
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.steady' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.steady
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.filter_all' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.filter_all
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.without_none' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.without_none
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.map_without_none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.map_without_none
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.absent_glues' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.absent_glues
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.glues_shows' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.glues_shows
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Four.present_tight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Four.present_tight
+/-- info: 'Cleap.Tests.REP169.least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.least
+/-- info: 'Cleap.Tests.REP169.firm' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.firm
+/-- info: 'Cleap.Tests.REP169.distinct' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.distinct
+/-- info: 'Cleap.Tests.REP169.once' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.once
+/-- info: 'Cleap.Tests.REP169.three_vary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.three_vary
+/-- info: 'Cleap.Tests.REP169.left_more' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.left_more
+/-- info: 'Cleap.Tests.REP169.left' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.left
+/-- info: 'Cleap.Tests.REP169.back' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.back
+/-- info: 'Cleap.Tests.REP169.passes_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.passes_map
+/-- info: 'Cleap.Tests.REP169.next_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.next_bound
+/-- info: 'Cleap.Tests.REP169.orders' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.orders
+/-- info: 'Cleap.Tests.REP169.exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.exact
+/-- info: 'Cleap.Tests.REP169.more_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.more_of
+/-- info: 'Cleap.Tests.REP169.loose_of' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.loose_of
+/-- info: 'Cleap.Tests.REP169.empties' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.empties
+/-- info: 'Cleap.Tests.REP169.twice' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.twice
+/-- info: 'Cleap.Tests.REP169.mixed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.mixed
+/-- info: 'Cleap.Tests.REP169.five_parts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.five_parts
+/-- info: 'Cleap.Tests.REP169.five_open' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.five_open
+/-- info: 'Cleap.Tests.REP169.count_apart' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.count_apart
+/-- info: 'Cleap.Tests.REP169.noes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.noes
+/-- info: 'Cleap.Tests.REP169.five_none' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.five_none
+/-- info: 'Cleap.Tests.REP169.five_odd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP169.five_odd
 
 end Cleap.Tests.REP169

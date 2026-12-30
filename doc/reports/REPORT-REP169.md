@@ -48,7 +48,7 @@ These are tables for four fields. For seven no table with 1,961 tails is known, 
 
 ## 6. Cost
 
-COST
+The two modules build in 1.4 s and 4.2 s, once the earlier steps are built. There is no certificate and no search. The theorems rest on the exclusions of steps REP94 and REP138 to REP162, whose modules took this machine about two hours to build again, two at a time.
 
 ## 7. What is left
 
