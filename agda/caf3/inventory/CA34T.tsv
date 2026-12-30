@@ -1,0 +1,10 @@
+# Step CA34T. ../gate.py explains the kinds.
+driver	ca34t/Main.agda	--cubical-compatible	CA34T.Program as a program; what ca34t/run.py compares, counts and times
+library	ca34t/ca34t.agda-lib	name: cleap-agda-ca34t; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34T/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34T/Once.agda	--safe --cubical-compatible
+core-root	clients/CA34T/Right.agda	--safe --cubical-compatible
+support-root	clients/CA34T/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA34T/MissIsNoPlace.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34T/OtherOrderIsOtherRows.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34T/RepeatHasNoPlaceOfItsOwn.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

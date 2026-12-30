@@ -1,0 +1,15 @@
+# Step M186: what each alternative of a query with choices spends, outside the build. `measure.py` says how to use it.
+name = "M186"
+defaultTargets = ["Trial"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Trial"
