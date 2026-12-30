@@ -1,0 +1,40 @@
+directory	process started for	seconds	MB
+CA12F	CA12F/Cases.agda	102	4,748
+CA12F	CA12F/Faults.agda	5	330
+CA12F	CA12F/Matched.agda	7	590
+CA12F	CA12F/Programs.agda	3	257
+CA12F	CA12F/Spine.agda	1	239
+CA12F	CA12F/CalleeSupply.agda	4	304
+CA12F	CA12F/EagerArgument.agda	3	283
+CA12F	CA12F/OneSupply.agda	1	200
+CA12F	CA12F/SwappedSlots.agda	4	304
+CA33T	CA33T/Controls.agda	156	2,833
+CA33T	CA33T/Many.agda	2	162
+CA33T	CA33T/Program.agda	36	657
+CA33T	CA33T/Right.agda	5	325
+CA33T	CA33T/MissTakesNoPlace.agda	4	327
+CA33T	CA33T/PositionIsNoPlace.agda	4	344
+CA30E	CA30E/Best.agda	19	194
+CA30E	CA30E/Controls.agda	31	275
+CA30E	CA30E/Fewest.agda	6	307
+CA30E	CA30E/Grow.agda	1	109
+CA30E	CA30E/OfBlocks.agda	7	327
+CA30E	CA30E/Program.agda	36	450
+CA30E	CA30E/Right.agda	2	141
+CA30E	CA30E/NotSolved.agda	3	185
+CA30E	CA30E/TooEarly.agda	1	101
+
+module	seconds of its own	its slowest definition	seconds	directories that check it
+CA12F.Cases	73.3	nested-coins	49.0	1
+CA33T.Controls	21.9	same-for-all	28.3	1
+CA32T.Controls	7.7	each-way	7.2	4
+CA24K.Controls	2.8	all-small	1.8	38
+CA27F.Controls	4.6	all-small	2.7	33
+CA28P.Controls	2.6	all-small	2.2	32
+CA29D.Controls	5.0	all-small	6.1	29
+CA30E.Controls	2.1	all-tested	1.8	19
+CA30R.Controls	26.2	all-small	15.3	18
+CA31D.Controls	25.8	all-small	23.4	16
+
+9 directories measured twice: here 0.90 to 1.17 times CAF21's peak
+362 directories in eleven jobs: the four largest of one job have 12,184 MB, 76% of a machine (studies8); the largest directory 4,748

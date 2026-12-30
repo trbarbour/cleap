@@ -1,0 +1,498 @@
+family,way,round,milliseconds
+"30 blocks in different terms, 4 positions",c,0,21.389208999949005
+"30 blocks in different terms, 4 positions",B half,0,27.123160999963147
+"10 blocks with the same 256 tuples, 16 terms",B all,0,18.26032799999666
+"20 blocks in different terms, 4 positions",B all,0,12.078727000016443
+"30 blocks in different terms, 32 positions",0,0,303.940672000067
+"30 blocks in different terms, 8 positions",L all,0,64.53814399992552
+"30 blocks in different terms, 4 positions",0,0,21.765817999948922
+"20 blocks in different terms, 8 positions",B 0,0,21.411239000030946
+"30 blocks in different terms, 8 positions",B all,0,57.1472569999969
+"20 blocks in different terms, 4 positions",0,0,10.83047899999201
+"10 blocks in different terms, 32 positions",b,0,47.13820800009216
+"20 blocks in different terms, 8 positions",0,0,14.158507999923131
+"30 blocks in different terms, 8 positions",b,0,60.2467329999854
+"10 blocks in different terms, 4 positions",L all,0,6.742589000054977
+"20 blocks in different terms, 4 positions",B half,0,12.79061399998227
+"10 blocks in different terms, 4 positions",b,0,6.7201690000047165
+"10 blocks in different terms, 8 positions",B half,0,8.638701999984733
+"30 blocks in different terms, 4 positions",L all,0,33.336223999981485
+"20 blocks in different terms, 32 positions",L all,0,251.0607469999968
+"10 blocks with the same 256 tuples, 16 terms",L all,0,19.3807939999715
+"20 blocks in different terms, 8 positions",B half,0,24.58346799994615
+"10 blocks in different terms, 8 positions",0,0,6.619946000000709
+"20 blocks in different terms, 4 positions",L all,0,14.025262000018301
+"20 blocks in different terms, 32 positions",B 0,0,189.39098500004548
+"30 blocks in different terms, 32 positions",c,0,483.15676200002144
+"10 blocks in different terms, 4 positions",0,0,5.3084200000057535
+"10 blocks in different terms, 8 positions",B all,0,9.266342999922017
+"30 blocks in different terms, 32 positions",b,0,630.9236490000103
+"10 blocks with the same 256 tuples, 16 terms",B half,0,19.28453100003935
+"10 blocks in different terms, 32 positions",c,0,52.7266359999885
+"30 blocks in different terms, 32 positions",B 0,0,450.9455649999836
+"20 blocks in different terms, 8 positions",c,0,22.960529999977553
+"20 blocks in different terms, 32 positions",b,0,244.44188199993278
+"30 blocks in different terms, 8 positions",B half,0,52.672897000093144
+"10 blocks in different terms, 32 positions",L all,0,53.875911999966775
+"10 blocks in different terms, 8 positions",L all,0,9.837127999958284
+"30 blocks in different terms, 8 positions",0,0,34.7433119999323
+"20 blocks in different terms, 8 positions",B all,0,27.562619000036648
+"20 blocks in different terms, 4 positions",c,0,10.992914999974346
+nothing,-,0,3.742905999956747
+"10 blocks with the same 256 tuples, 16 terms",b,0,19.413872999962223
+"10 blocks in different terms, 32 positions",B half,0,50.65524799999821
+"10 blocks in different terms, 8 positions",B 0,0,8.310296999979983
+"10 blocks with the same 256 tuples, 16 terms",c,0,19.55723699995815
+"10 blocks with the same 256 tuples, 16 terms",0,0,13.445851000028597
+"10 blocks in different terms, 32 positions",0,0,32.301073999974506
+"10 blocks in different terms, 4 positions",B all,0,5.913506999945639
+"30 blocks in different terms, 8 positions",B 0,0,43.095096999991256
+"20 blocks in different terms, 8 positions",L all,0,27.302401000042664
+"30 blocks in different terms, 4 positions",b,0,29.703232000088065
+"20 blocks in different terms, 8 positions",b,0,27.68076799998198
+"20 blocks in different terms, 32 positions",0,0,121.14724100001695
+"10 blocks in different terms, 8 positions",b,0,8.889433000035751
+"10 blocks in different terms, 4 positions",B 0,0,5.976147000069432
+"10 blocks in different terms, 4 positions",c,0,4.843777000019145
+"30 blocks in different terms, 8 positions",c,0,48.352585999964504
+"10 blocks in different terms, 4 positions",B half,0,6.2340890000314175
+"30 blocks in different terms, 4 positions",B 0,0,22.962551999967218
+"30 blocks in different terms, 32 positions",B half,0,520.2146650000259
+"10 blocks with the same 256 tuples, 16 terms",B 0,0,20.109606999994867
+"20 blocks in different terms, 32 positions",B all,0,231.81040499991923
+"10 blocks in different terms, 8 positions",c,0,7.683599000074537
+"30 blocks in different terms, 4 positions",B all,0,25.21540099996855
+"10 blocks in different terms, 32 positions",B all,0,54.99445099997047
+"20 blocks in different terms, 32 positions",B half,0,217.3717520000764
+"20 blocks in different terms, 32 positions",c,0,204.03367199992317
+"30 blocks in different terms, 32 positions",L all,0,617.5449219999791
+"20 blocks in different terms, 4 positions",b,0,13.946566999948118
+"30 blocks in different terms, 32 positions",B all,0,588.0622130000575
+"10 blocks in different terms, 32 positions",B 0,0,42.88236800005052
+"20 blocks in different terms, 4 positions",B 0,0,10.846011000012368
+"10 blocks in different terms, 8 positions",B 0,1,7.996278000064194
+"10 blocks in different terms, 4 positions",b,1,6.356651000032798
+"20 blocks in different terms, 4 positions",B half,1,9.855484000013348
+"10 blocks in different terms, 8 positions",b,1,8.609205999960068
+"30 blocks in different terms, 32 positions",c,1,521.7426220000334
+"30 blocks in different terms, 8 positions",b,1,63.90288700004021
+"30 blocks in different terms, 8 positions",B half,1,52.36544000001686
+"20 blocks in different terms, 32 positions",L all,1,264.24828099993647
+"30 blocks in different terms, 4 positions",b,1,30.522865999955684
+"10 blocks in different terms, 4 positions",L all,1,6.564025000102447
+"10 blocks with the same 256 tuples, 16 terms",L all,1,18.494731000032516
+"20 blocks in different terms, 4 positions",B 0,1,11.016380000000936
+"10 blocks with the same 256 tuples, 16 terms",b,1,21.092972000019472
+"30 blocks in different terms, 32 positions",0,1,272.5970710000638
+"30 blocks in different terms, 4 positions",B half,1,27.360250000015185
+"10 blocks in different terms, 32 positions",B 0,1,46.02584999997816
+"10 blocks in different terms, 32 positions",L all,1,47.663841000030516
+"20 blocks in different terms, 8 positions",B 0,1,19.811229999959323
+"30 blocks in different terms, 32 positions",B 0,1,457.81830800001444
+"30 blocks in different terms, 4 positions",c,1,21.33166299995537
+"10 blocks with the same 256 tuples, 16 terms",c,1,19.866363999994974
+"20 blocks in different terms, 32 positions",0,1,130.34160899997005
+"20 blocks in different terms, 4 positions",c,1,9.708669000019654
+nothing,-,1,3.8084999999909996
+"20 blocks in different terms, 32 positions",B half,1,180.98433900001965
+"10 blocks in different terms, 8 positions",c,1,8.035886000016035
+"20 blocks in different terms, 8 positions",0,1,14.414998999995987
+"30 blocks in different terms, 32 positions",b,1,631.2243459999536
+"10 blocks in different terms, 8 positions",L all,1,9.838737999984914
+"30 blocks in different terms, 8 positions",0,1,33.21691199994348
+"20 blocks in different terms, 8 positions",L all,1,26.99740599996403
+"20 blocks in different terms, 8 positions",B all,1,25.50767699995049
+"20 blocks in different terms, 4 positions",L all,1,11.605527000028815
+"30 blocks in different terms, 8 positions",L all,1,71.50859299997592
+"30 blocks in different terms, 4 positions",L all,1,32.42890199999238
+"30 blocks in different terms, 8 positions",B all,1,51.92430099998546
+"30 blocks in different terms, 4 positions",B all,1,27.034318999994866
+"20 blocks in different terms, 8 positions",B half,1,19.246007999981884
+"20 blocks in different terms, 32 positions",B 0,1,170.87874200001352
+"30 blocks in different terms, 4 positions",B 0,1,23.473826999975245
+"20 blocks in different terms, 4 positions",0,1,9.357880999914414
+"30 blocks in different terms, 32 positions",B half,1,517.0634190000101
+"20 blocks in different terms, 32 positions",B all,1,227.380777999997
+"10 blocks in different terms, 4 positions",c,1,5.468183999937537
+"10 blocks in different terms, 4 positions",B half,1,6.381694000083371
+"30 blocks in different terms, 8 positions",c,1,47.47280799995224
+"10 blocks in different terms, 32 positions",c,1,53.46486799999184
+"10 blocks in different terms, 32 positions",B half,1,50.33009499993568
+"30 blocks in different terms, 32 positions",B all,1,567.6633979999224
+"10 blocks in different terms, 4 positions",0,1,5.251571000030708
+"30 blocks in different terms, 4 positions",0,1,19.61203200005457
+"20 blocks in different terms, 8 positions",c,1,21.923265000054926
+"30 blocks in different terms, 8 positions",B 0,1,45.694333000028564
+"10 blocks with the same 256 tuples, 16 terms",B 0,1,19.484304999991764
+"10 blocks with the same 256 tuples, 16 terms",B all,1,19.025955000074646
+"20 blocks in different terms, 8 positions",b,1,29.54920900003799
+"20 blocks in different terms, 4 positions",B all,1,11.236306000000695
+"10 blocks in different terms, 32 positions",B all,1,50.82331200003409
+"10 blocks in different terms, 8 positions",0,1,7.41050700003143
+"10 blocks in different terms, 8 positions",B all,1,9.228023999980906
+"30 blocks in different terms, 32 positions",L all,1,587.350992000097
+"20 blocks in different terms, 32 positions",b,1,259.1936970000006
+"10 blocks in different terms, 4 positions",B 0,1,6.041389999950297
+"10 blocks in different terms, 8 positions",B half,1,8.691384000030666
+"10 blocks with the same 256 tuples, 16 terms",0,1,16.824963999965803
+"20 blocks in different terms, 4 positions",b,1,13.572899999985566
+"10 blocks with the same 256 tuples, 16 terms",B half,1,19.03855500006557
+"10 blocks in different terms, 32 positions",0,1,31.440229999930125
+"10 blocks in different terms, 4 positions",B all,1,5.757083000048624
+"10 blocks in different terms, 32 positions",b,1,47.97430600001462
+"20 blocks in different terms, 32 positions",c,1,222.14854100002412
+"10 blocks in different terms, 4 positions",c,2,5.895190999922306
+"10 blocks in different terms, 4 positions",B half,2,6.103402999997343
+"10 blocks in different terms, 4 positions",B 0,2,5.956143000048542
+"20 blocks in different terms, 32 positions",B half,2,207.37402100007785
+"10 blocks in different terms, 32 positions",c,2,44.23244800000248
+"20 blocks in different terms, 8 positions",B half,2,23.344123000015315
+"20 blocks in different terms, 4 positions",B half,2,11.246779999964929
+"10 blocks in different terms, 32 positions",L all,2,49.76102799992077
+"20 blocks in different terms, 8 positions",B 0,2,21.650061999935133
+"10 blocks with the same 256 tuples, 16 terms",0,2,16.09901900008026
+"20 blocks in different terms, 8 positions",0,2,15.422390000026098
+"20 blocks in different terms, 32 positions",b,2,258.65632000000005
+"30 blocks in different terms, 32 positions",B all,2,551.5930049999724
+"30 blocks in different terms, 32 positions",c,2,536.7529210000157
+"20 blocks in different terms, 8 positions",B all,2,23.29578900003071
+"10 blocks in different terms, 32 positions",B half,2,52.602349000039794
+"30 blocks in different terms, 4 positions",0,2,22.685983999963355
+"30 blocks in different terms, 32 positions",B half,2,465.86678000005577
+"30 blocks in different terms, 32 positions",b,2,650.8776260000104
+"10 blocks in different terms, 32 positions",0,2,31.67345099996055
+"20 blocks in different terms, 4 positions",L all,2,15.013432000046123
+"20 blocks in different terms, 4 positions",c,2,10.22491200001241
+"30 blocks in different terms, 4 positions",B 0,2,24.837227000034545
+"10 blocks in different terms, 8 positions",B 0,2,7.1530019999954675
+"30 blocks in different terms, 8 positions",B all,2,55.075396999995974
+"10 blocks with the same 256 tuples, 16 terms",b,2,20.366374999980508
+"30 blocks in different terms, 4 positions",B all,2,27.784168999914982
+"20 blocks in different terms, 4 positions",b,2,12.77563700000428
+"10 blocks in different terms, 8 positions",L all,2,10.07280199996785
+"10 blocks in different terms, 32 positions",B 0,2,42.290912999987995
+"30 blocks in different terms, 8 positions",b,2,60.04183100003502
+"20 blocks in different terms, 4 positions",B all,2,13.465146999919853
+"30 blocks in different terms, 8 positions",0,2,35.64047100007883
+"20 blocks in different terms, 8 positions",c,2,22.321938000004593
+"30 blocks in different terms, 32 positions",L all,2,641.5923729999804
+"10 blocks in different terms, 8 positions",b,2,9.572336000019277
+"10 blocks in different terms, 8 positions",c,2,8.08502299992142
+"20 blocks in different terms, 32 positions",B 0,2,185.2472939999643
+"20 blocks in different terms, 8 positions",b,2,26.013261000002785
+"20 blocks in different terms, 32 positions",c,2,226.8172719999484
+"10 blocks with the same 256 tuples, 16 terms",B all,2,17.44271600000502
+"10 blocks with the same 256 tuples, 16 terms",B half,2,18.17699299999731
+"10 blocks in different terms, 8 positions",0,2,7.10020799999711
+"30 blocks in different terms, 4 positions",c,2,18.308277999949496
+"20 blocks in different terms, 32 positions",L all,2,224.5899480000162
+"30 blocks in different terms, 8 positions",c,2,54.567506000012145
+"30 blocks in different terms, 32 positions",B 0,2,457.19993199998044
+"20 blocks in different terms, 32 positions",B all,2,214.53775300005873
+"20 blocks in different terms, 4 positions",0,2,16.90398499999901
+"30 blocks in different terms, 4 positions",b,2,29.430189999970935
+"10 blocks in different terms, 4 positions",L all,2,6.815246000087427
+"30 blocks in different terms, 4 positions",L all,2,33.52775300004396
+"10 blocks in different terms, 32 positions",B all,2,52.99256599994351
+"10 blocks in different terms, 8 positions",B half,2,8.793113000024277
+"20 blocks in different terms, 32 positions",0,2,124.93610199999239
+"20 blocks in different terms, 8 positions",L all,2,30.050589999973454
+"30 blocks in different terms, 4 positions",B half,2,27.70943799998804
+"10 blocks in different terms, 4 positions",B all,2,6.457887000010487
+"10 blocks with the same 256 tuples, 16 terms",L all,2,18.918114000030073
+"10 blocks in different terms, 8 positions",B all,2,8.62110700006724
+nothing,-,2,3.5082580000107555
+"10 blocks in different terms, 4 positions",b,2,6.2436019999267955
+"10 blocks with the same 256 tuples, 16 terms",B 0,2,18.55536599998686
+"30 blocks in different terms, 8 positions",L all,2,74.36304800000926
+"30 blocks in different terms, 8 positions",B half,2,52.45397899989257
+"10 blocks in different terms, 4 positions",0,2,5.601196000043274
+"30 blocks in different terms, 8 positions",B 0,2,45.27431899998646
+"20 blocks in different terms, 4 positions",B 0,2,12.301593999950455
+"10 blocks in different terms, 32 positions",b,2,52.64312300005258
+"30 blocks in different terms, 32 positions",0,2,281.8060240000477
+"10 blocks with the same 256 tuples, 16 terms",c,2,19.188009999993483
+"20 blocks in different terms, 4 positions",0,3,9.108522000019548
+"30 blocks in different terms, 32 positions",L all,3,605.8852779999597
+"10 blocks in different terms, 8 positions",0,3,7.5496890000295025
+"20 blocks in different terms, 32 positions",B all,3,251.13463499997124
+"30 blocks in different terms, 8 positions",B half,3,52.11646399993697
+"10 blocks in different terms, 4 positions",b,3,6.608991000007336
+"10 blocks with the same 256 tuples, 16 terms",b,3,17.93473600002926
+"30 blocks in different terms, 32 positions",B 0,3,460.7045850000304
+"30 blocks in different terms, 32 positions",B all,3,564.3900239999766
+"20 blocks in different terms, 8 positions",c,3,27.808048999986568
+"10 blocks in different terms, 8 positions",c,3,7.60787599995183
+"10 blocks in different terms, 4 positions",B all,3,6.279040999970675
+"20 blocks in different terms, 32 positions",B 0,3,199.07606599997507
+nothing,-,3,4.112393000013981
+"20 blocks in different terms, 4 positions",L all,3,14.492834000066068
+"30 blocks in different terms, 4 positions",B half,3,23.392614000044887
+"30 blocks in different terms, 8 positions",B all,3,58.00173599993741
+"30 blocks in different terms, 8 positions",b,3,65.02796099994157
+"10 blocks in different terms, 32 positions",B half,3,52.02832000009039
+"20 blocks in different terms, 8 positions",B all,3,25.720236999973167
+"10 blocks in different terms, 4 positions",0,3,4.546863999962625
+"30 blocks in different terms, 32 positions",c,3,506.84213399995315
+"30 blocks in different terms, 4 positions",0,3,20.65370200000416
+"30 blocks in different terms, 4 positions",b,3,28.62850700000763
+"20 blocks in different terms, 4 positions",B all,3,12.496473999931368
+"10 blocks in different terms, 32 positions",B 0,3,47.18538300005548
+"10 blocks with the same 256 tuples, 16 terms",c,3,19.62969900000644
+"20 blocks in different terms, 32 positions",c,3,205.57151099990278
+"10 blocks with the same 256 tuples, 16 terms",B half,3,20.975083999928756
+"10 blocks in different terms, 4 positions",B 0,3,5.638814000008097
+"20 blocks in different terms, 8 positions",0,3,16.151547000049504
+"10 blocks with the same 256 tuples, 16 terms",0,3,14.136140999994495
+"10 blocks in different terms, 8 positions",B all,3,7.857816999944589
+"30 blocks in different terms, 32 positions",b,3,675.1389510000081
+"10 blocks in different terms, 8 positions",B 0,3,8.686301000011554
+"30 blocks in different terms, 4 positions",L all,3,33.01958600002308
+"30 blocks in different terms, 8 positions",0,3,33.44858599996314
+"10 blocks in different terms, 32 positions",L all,3,50.392707000014525
+"30 blocks in different terms, 4 positions",B 0,3,24.53962300000967
+"20 blocks in different terms, 4 positions",c,3,9.627040000054876
+"30 blocks in different terms, 4 positions",B all,3,29.45624900007715
+"20 blocks in different terms, 4 positions",b,3,12.804625000057968
+"20 blocks in different terms, 32 positions",b,3,265.57912799989936
+"10 blocks in different terms, 4 positions",B half,3,6.381663999945886
+"10 blocks with the same 256 tuples, 16 terms",B 0,3,19.36653000007027
+"20 blocks in different terms, 32 positions",L all,3,258.6684539999169
+"20 blocks in different terms, 4 positions",B 0,3,11.754348999943431
+"10 blocks in different terms, 8 positions",b,3,9.172744000011335
+"10 blocks with the same 256 tuples, 16 terms",L all,3,18.210940000017217
+"30 blocks in different terms, 32 positions",0,3,305.30284500002836
+"10 blocks in different terms, 4 positions",L all,3,6.339787999991131
+"30 blocks in different terms, 32 positions",B half,3,461.0213040000417
+"10 blocks in different terms, 8 positions",L all,3,9.756186999993588
+"30 blocks in different terms, 8 positions",L all,3,77.32771199994204
+"30 blocks in different terms, 8 positions",B 0,3,38.449924000019564
+"20 blocks in different terms, 32 positions",B half,3,229.7002729999349
+"10 blocks in different terms, 32 positions",c,3,44.01052500008973
+"20 blocks in different terms, 8 positions",B 0,3,21.695769000075416
+"10 blocks in different terms, 32 positions",b,3,53.52985299998636
+"10 blocks in different terms, 8 positions",B half,3,8.312616000011985
+"10 blocks in different terms, 32 positions",B all,3,54.85580200002005
+"10 blocks with the same 256 tuples, 16 terms",B all,3,21.23301199992511
+"20 blocks in different terms, 32 positions",0,3,131.68768200000613
+"30 blocks in different terms, 8 positions",c,3,47.98722399993949
+"10 blocks in different terms, 4 positions",c,3,5.535794000024907
+"10 blocks in different terms, 32 positions",0,3,34.94966999994631
+"20 blocks in different terms, 4 positions",B half,3,12.119880999989618
+"20 blocks in different terms, 8 positions",B half,3,23.826584000062212
+"20 blocks in different terms, 8 positions",L all,3,27.364723999994567
+"30 blocks in different terms, 4 positions",c,3,19.375035000052776
+"20 blocks in different terms, 8 positions",b,3,23.604095999985475
+"20 blocks in different terms, 4 positions",0,4,9.473947999936172
+"20 blocks in different terms, 8 positions",B 0,4,21.290229999976873
+"10 blocks in different terms, 4 positions",L all,4,6.490058999929715
+"30 blocks in different terms, 4 positions",b,4,30.20026699994105
+"30 blocks in different terms, 8 positions",B all,4,55.07059399997161
+"10 blocks in different terms, 8 positions",B all,4,9.60434500007068
+"10 blocks in different terms, 4 positions",B half,4,7.622732999948312
+"10 blocks in different terms, 4 positions",b,4,5.149500000015905
+"10 blocks with the same 256 tuples, 16 terms",b,4,20.72935800003961
+"10 blocks in different terms, 32 positions",B half,4,48.07628100002148
+"20 blocks in different terms, 8 positions",c,4,21.004907000019557
+"30 blocks in different terms, 8 positions",0,4,32.26070699997763
+"10 blocks in different terms, 8 positions",B half,4,8.79310500010888
+"30 blocks in different terms, 4 positions",0,4,20.880862000012712
+"20 blocks in different terms, 32 positions",L all,4,264.0836440000385
+"10 blocks with the same 256 tuples, 16 terms",B 0,4,20.05130499992447
+"10 blocks in different terms, 8 positions",c,4,7.209654999996928
+"20 blocks in different terms, 4 positions",B all,4,12.738779999949656
+"20 blocks in different terms, 4 positions",L all,4,14.013367999950788
+"10 blocks in different terms, 32 positions",0,4,32.35082000003331
+"10 blocks in different terms, 8 positions",B 0,4,7.930815000008806
+"30 blocks in different terms, 4 positions",c,4,17.422773000021152
+"30 blocks in different terms, 32 positions",b,4,674.42083800006
+"10 blocks with the same 256 tuples, 16 terms",L all,4,20.176135999918188
+"10 blocks in different terms, 8 positions",0,4,6.855700999949477
+"30 blocks in different terms, 32 positions",B all,4,556.2830100000156
+"30 blocks in different terms, 8 positions",L all,4,74.05480599993552
+"20 blocks in different terms, 8 positions",L all,4,27.88698199992723
+"20 blocks in different terms, 32 positions",B half,4,184.83911900000294
+"30 blocks in different terms, 32 positions",B half,4,482.5311319999628
+"10 blocks in different terms, 4 positions",B all,4,5.7025119999707385
+"10 blocks in different terms, 4 positions",B 0,4,5.930948000013814
+"30 blocks in different terms, 32 positions",0,4,277.81411900002695
+"30 blocks in different terms, 8 positions",B 0,4,45.94327800009523
+"30 blocks in different terms, 8 positions",b,4,64.125876999924
+"10 blocks with the same 256 tuples, 16 terms",B all,4,19.570874000010008
+"10 blocks in different terms, 32 positions",c,4,45.77844700008882
+"10 blocks in different terms, 32 positions",B 0,4,45.463995999966755
+"20 blocks in different terms, 4 positions",B half,4,12.788837000016429
+"10 blocks in different terms, 8 positions",b,4,12.806032000071355
+"30 blocks in different terms, 8 positions",B half,4,47.34450299997661
+"10 blocks in different terms, 4 positions",c,4,5.761210000059691
+"20 blocks in different terms, 4 positions",B 0,4,12.023482000017793
+"30 blocks in different terms, 32 positions",c,4,485.4396580000184
+"10 blocks with the same 256 tuples, 16 terms",0,4,15.469909999978881
+"20 blocks in different terms, 32 positions",b,4,265.87029000006623
+"10 blocks in different terms, 4 positions",0,4,4.993222999928548
+"10 blocks with the same 256 tuples, 16 terms",c,4,19.936112999971556
+"30 blocks in different terms, 4 positions",B half,4,25.48952699999063
+"20 blocks in different terms, 8 positions",0,4,16.179167000018424
+"10 blocks in different terms, 32 positions",b,4,44.023437999953785
+"20 blocks in different terms, 32 positions",c,4,212.10760999997547
+"20 blocks in different terms, 32 positions",B all,4,225.99889800005712
+"20 blocks in different terms, 32 positions",B 0,4,194.30907800006025
+"30 blocks in different terms, 32 positions",B 0,4,447.97933899997133
+"10 blocks in different terms, 8 positions",L all,4,9.463885000059236
+"30 blocks in different terms, 4 positions",B 0,4,26.95926100000179
+"20 blocks in different terms, 4 positions",b,4,12.739117000023725
+"10 blocks in different terms, 32 positions",B all,4,53.26107700000193
+"30 blocks in different terms, 4 positions",L all,4,34.10514500001227
+"10 blocks with the same 256 tuples, 16 terms",B half,4,18.39780900002097
+"20 blocks in different terms, 8 positions",B half,4,22.928617999923517
+"20 blocks in different terms, 8 positions",b,4,27.7352120000387
+"20 blocks in different terms, 32 positions",0,4,134.0026850000413
+"10 blocks in different terms, 32 positions",L all,4,53.58892399999604
+"30 blocks in different terms, 8 positions",c,4,49.062008000078094
+"20 blocks in different terms, 8 positions",B all,4,25.886571999990338
+nothing,-,4,4.196705999902406
+"20 blocks in different terms, 4 positions",c,4,9.901865999950132
+"30 blocks in different terms, 32 positions",L all,4,644.0193969999655
+"30 blocks in different terms, 4 positions",B all,4,29.829544999984137
+"20 blocks in different terms, 4 positions",B half,5,12.939195999933872
+"20 blocks in different terms, 32 positions",B 0,5,194.59394400007568
+"30 blocks in different terms, 32 positions",B half,5,457.18068099995435
+"10 blocks with the same 256 tuples, 16 terms",B 0,5,26.249449999909302
+"30 blocks in different terms, 8 positions",B 0,5,43.79824499994811
+"20 blocks in different terms, 4 positions",B 0,5,9.846126000070399
+"10 blocks with the same 256 tuples, 16 terms",L all,5,16.25967400002537
+"10 blocks in different terms, 8 positions",L all,5,8.81826199997704
+"10 blocks in different terms, 4 positions",c,5,5.407499999932952
+"10 blocks in different terms, 32 positions",0,5,38.1641370000807
+"20 blocks in different terms, 4 positions",0,5,9.871900000007372
+"30 blocks in different terms, 4 positions",L all,5,30.257613000003403
+"10 blocks in different terms, 8 positions",b,5,8.904105000056006
+"10 blocks in different terms, 32 positions",B 0,5,46.47072399995977
+"20 blocks in different terms, 4 positions",L all,5,13.62307600004442
+"30 blocks in different terms, 32 positions",b,5,661.7001730000993
+"20 blocks in different terms, 8 positions",b,5,28.92389299995557
+"30 blocks in different terms, 8 positions",0,5,35.65352499992969
+"10 blocks with the same 256 tuples, 16 terms",c,5,19.83130799999344
+"20 blocks in different terms, 32 positions",B half,5,214.12781800006542
+"10 blocks in different terms, 4 positions",L all,5,6.807294999930491
+"10 blocks in different terms, 32 positions",B all,5,52.475650000019414
+"10 blocks in different terms, 8 positions",B 0,5,8.300151999947047
+"10 blocks in different terms, 4 positions",B half,5,5.993800000055671
+"30 blocks in different terms, 8 positions",b,5,69.82508100009
+"10 blocks in different terms, 4 positions",B 0,5,6.16856099998131
+"10 blocks with the same 256 tuples, 16 terms",B half,5,21.201315999974213
+"10 blocks in different terms, 4 positions",b,5,6.5646709999782615
+"20 blocks in different terms, 8 positions",B half,5,24.525111000002653
+"20 blocks in different terms, 32 positions",c,5,186.01642999999513
+"20 blocks in different terms, 4 positions",c,5,10.548297999889655
+"20 blocks in different terms, 32 positions",b,5,275.8605469999793
+"20 blocks in different terms, 8 positions",L all,5,29.59182500001134
+"30 blocks in different terms, 4 positions",B 0,5,23.844862000032663
+"20 blocks in different terms, 8 positions",0,5,17.134830000031798
+"30 blocks in different terms, 4 positions",b,5,27.263323000056516
+"20 blocks in different terms, 8 positions",c,5,18.558781000024283
+"30 blocks in different terms, 32 positions",L all,5,624.1077429999677
+"20 blocks in different terms, 4 positions",B all,5,14.286665999975412
+"10 blocks in different terms, 8 positions",B half,5,8.789623999973628
+nothing,-,5,3.749403000028906
+"30 blocks in different terms, 32 positions",B 0,5,404.9243719999822
+"20 blocks in different terms, 32 positions",L all,5,297.7799170000708
+"10 blocks in different terms, 32 positions",c,5,47.22031899996182
+"30 blocks in different terms, 32 positions",c,5,512.6655109999092
+"20 blocks in different terms, 4 positions",b,5,19.25856200000453
+"10 blocks with the same 256 tuples, 16 terms",B all,5,18.31671600007212
+"10 blocks in different terms, 32 positions",b,5,54.64350500005821
+"10 blocks in different terms, 32 positions",B half,5,46.53208000001996
+"10 blocks in different terms, 4 positions",B all,5,6.192692000013267
+"10 blocks in different terms, 4 positions",0,5,6.310501000029944
+"30 blocks in different terms, 4 positions",B all,5,28.832696999984364
+"20 blocks in different terms, 32 positions",B all,5,232.77859200004514
+"30 blocks in different terms, 8 positions",c,5,48.53213199999118
+"30 blocks in different terms, 4 positions",0,5,20.908350000013343
+"20 blocks in different terms, 32 positions",0,5,131.87429200002043
+"30 blocks in different terms, 4 positions",B half,5,27.94416100005037
+"10 blocks with the same 256 tuples, 16 terms",b,5,19.88855699994474
+"10 blocks in different terms, 8 positions",0,5,6.641981000029773
+"10 blocks in different terms, 8 positions",c,5,10.067157999969822
+"30 blocks in different terms, 4 positions",c,5,21.280269000044427
+"30 blocks in different terms, 8 positions",B half,5,50.88864000003923
+"10 blocks in different terms, 8 positions",B all,5,9.204350999993949
+"10 blocks in different terms, 32 positions",L all,5,51.48314600000958
+"20 blocks in different terms, 8 positions",B 0,5,21.00164199998744
+"10 blocks with the same 256 tuples, 16 terms",0,5,11.726325999916298
+"30 blocks in different terms, 8 positions",L all,5,72.28060599993569
+"30 blocks in different terms, 32 positions",0,5,272.8135720000182
+"20 blocks in different terms, 8 positions",B all,5,26.723088000039752
+"30 blocks in different terms, 32 positions",B all,5,583.0406589999484
+"30 blocks in different terms, 8 positions",B all,5,58.914297999990595
+"10 blocks in different terms, 4 positions",B 0,6,5.977656000027309
+"30 blocks in different terms, 8 positions",L all,6,72.14847800003099
+"20 blocks in different terms, 4 positions",B all,6,13.670202000071185
+"10 blocks with the same 256 tuples, 16 terms",B half,6,18.7611910000669
+"10 blocks with the same 256 tuples, 16 terms",c,6,18.283506999978272
+"10 blocks in different terms, 8 positions",B half,6,7.985956999959853
+"30 blocks in different terms, 8 positions",B half,6,52.883686999962265
+"20 blocks in different terms, 32 positions",B all,6,244.1888050000216
+"10 blocks in different terms, 8 positions",L all,6,9.216952999963723
+"30 blocks in different terms, 4 positions",c,6,21.3934399999971
+"10 blocks with the same 256 tuples, 16 terms",b,6,18.446141000026728
+"10 blocks in different terms, 8 positions",B 0,6,7.051115000081154
+"20 blocks in different terms, 4 positions",B 0,6,11.532259000091472
+"30 blocks in different terms, 4 positions",0,6,20.40131499995823
+"10 blocks in different terms, 4 positions",B all,6,6.211115999917638
+"20 blocks in different terms, 32 positions",B half,6,215.76587099991684
+"10 blocks in different terms, 32 positions",B all,6,53.27163200001905
+"20 blocks in different terms, 4 positions",L all,6,12.549023000019588
+"30 blocks in different terms, 4 positions",B half,6,26.167917000066154
+"20 blocks in different terms, 32 positions",b,6,275.6428909999613
+"10 blocks with the same 256 tuples, 16 terms",L all,6,19.44098000001304
+"30 blocks in different terms, 8 positions",c,6,47.076399000047786
+"20 blocks in different terms, 8 positions",b,6,29.313623999996707
+"20 blocks in different terms, 8 positions",c,6,22.207832000049166
+"20 blocks in different terms, 32 positions",0,6,125.88123700004417
+"10 blocks in different terms, 8 positions",0,6,8.946830000013506
+"20 blocks in different terms, 32 positions",c,6,207.37538200000927
+"20 blocks in different terms, 8 positions",B half,6,25.54834500006109
+"10 blocks with the same 256 tuples, 16 terms",B all,6,16.663089999951808
+"10 blocks in different terms, 32 positions",L all,6,49.42657700007658
+"10 blocks in different terms, 32 positions",c,6,46.2009579999858
+"30 blocks in different terms, 4 positions",L all,6,34.98338100007459
+"10 blocks in different terms, 32 positions",0,6,35.46301999995194
+"30 blocks in different terms, 4 positions",B all,6,29.24331600002006
+"20 blocks in different terms, 32 positions",B 0,6,182.7481400000579
+"20 blocks in different terms, 4 positions",c,6,11.340423999968152
+"30 blocks in different terms, 4 positions",b,6,28.65849200009052
+"30 blocks in different terms, 8 positions",B all,6,54.774277999968035
+"30 blocks in different terms, 32 positions",0,6,301.16921500007265
+"30 blocks in different terms, 4 positions",B 0,6,22.328446999949847
+"20 blocks in different terms, 4 positions",0,6,8.53649900000164
+"30 blocks in different terms, 32 positions",b,6,645.830822999983
+"20 blocks in different terms, 4 positions",B half,6,12.337756999954763
+"30 blocks in different terms, 8 positions",0,6,32.56728899998507
+"20 blocks in different terms, 8 positions",0,6,16.235633999940546
+"30 blocks in different terms, 32 positions",L all,6,619.7035320000168
+"10 blocks in different terms, 4 positions",B half,6,5.962314999919727
+"10 blocks in different terms, 8 positions",b,6,9.289856999998847
+"20 blocks in different terms, 8 positions",L all,6,27.42485199996736
+"20 blocks in different terms, 32 positions",L all,6,248.94112599997698
+"30 blocks in different terms, 32 positions",c,6,515.0919689999682
+"20 blocks in different terms, 8 positions",B all,6,25.19300699998439
+"30 blocks in different terms, 32 positions",B 0,6,416.0435899999584
+"10 blocks in different terms, 32 positions",B 0,6,44.82832700000472
+"10 blocks in different terms, 4 positions",c,6,6.02371000002222
+"10 blocks in different terms, 4 positions",L all,6,5.990159000020867
+"30 blocks in different terms, 32 positions",B half,6,518.5816839999688
+"30 blocks in different terms, 8 positions",b,6,65.64244099990901
+"10 blocks in different terms, 4 positions",0,6,5.4502899999988585
+"20 blocks in different terms, 4 positions",b,6,13.249533000021074
+"30 blocks in different terms, 8 positions",B 0,6,43.58916899991527
+"10 blocks in different terms, 4 positions",b,6,6.330782999953044
+"30 blocks in different terms, 32 positions",B all,6,575.9660530000019
+"10 blocks with the same 256 tuples, 16 terms",B 0,6,16.88080400003855
+"10 blocks in different terms, 32 positions",B half,6,43.23798200005058
+"10 blocks in different terms, 8 positions",c,6,8.115120999946157
+"10 blocks with the same 256 tuples, 16 terms",0,6,14.15831999997863
+"20 blocks in different terms, 8 positions",B 0,6,20.47171200001685
+"10 blocks in different terms, 8 positions",B all,6,7.266146999995726
+"10 blocks in different terms, 32 positions",b,6,54.16793500000949
+nothing,-,6,4.015998999989279

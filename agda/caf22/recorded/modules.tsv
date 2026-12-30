@@ -1,0 +1,1961 @@
+module	seconds	shares	directories
+Agreement	0.326	1 2	0
+Asking	0.064	1 2	256
+CA10A.Answers	0.171	1 2	92
+CA10A.Consumer	0.035	1 2	4
+CA10A.Controls	7.227	1 2	3
+CA10A.Examples	0.072	1	1
+CA10A.FromSearch	0.038	1 2	92
+CA10A.FromSource	0.058	1 2	4
+CA10A.Provider	0.115	1 2	92
+CA10A.Scores	0.023	1 2	92
+CA10A.Served	0.050	1 2	3
+CA10B.Controls	0.180	1	1
+CA10B.Examples	0.590	1	1
+CA10B.Lazy	0.060	1	1
+CA10B.Link	0.115	1 2	92
+CA10B.Mirror	0.499	1 2	92
+CA10B.Observe	0.065	1	1
+CA10B.Provider	0.021	1 2	262
+CA10B.Reader	0.261	1 2	262
+CA10C.Chains	0.087	1 2	48
+CA10C.Count	0.060	1	1
+CA10C.Examples	0.061	1	1
+CA10C.Formula	0.659	1	1
+CA10C.Fresh	0.299	1	1
+CA10C.Modes	0.145	1	1
+CA10C.Polynomials	0.188	1 2	36
+CA10C.Postponed	0.096	1 2	128
+CA10C.Projection	0.146	1	1
+CA10D.Agreement	0.152	1 2	141
+CA10D.Controls	0.105	1 2	9
+CA10D.Reader	0.133	1	1
+CA10D.Store	0.174	1 2	9
+CA10D.Trie	0.051	1 2	146
+CA10D.Workloads	0.085	1 2	13
+CA10E.Budgets	0.821	1 2	296
+CA10E.Controls	0.461	1 2	7
+CA10E.Fuel	0.335	1 2	287
+CA10E.Source	15.251	1	1
+CA10F.Closed	0.396	1 2	254
+CA10F.Exact	0.782	1 2	35
+CA10F.Linked	5.124	1 2	114
+CA10F.Program	0.063	1 2	56
+CA10F.Projected	0.312	1	1
+CA10F.Ranked	1.540	1	1
+CA10F.Workload	2.224	1 2	288
+CA10G.Cases	0.318	1 2	3
+CA10G.Sequence	0.746	1 2	8
+CA10G.Tagged	2.243	1 2	3
+CA10J.Agreement	0.114	1 2	88
+CA10J.Controls	0.076	2	1
+CA10J.Late	0.551	1 2	6
+CA10J.Linked	0.020	1 2	91
+CA10J.Places	0.040	2	2
+CA10J.Program	0.082	1 2	6
+CA10J.Progress	0.246	1 2	68
+CA10J.RightFirst	0.101	1 2	91
+CA10J.Searches	0.030	1 2	89
+CA11A.Bare	0.011	1	1
+CA11A.Consumer	0.129	1	1
+CA11A.Controls	0.028	1	1
+CA11A.Empty	0.017	1	1
+CA11A.Report	0.056	1	1
+CA11A.Requests	0.030	1	1
+CA11A.Source	0.013	1	1
+CA11A.Stored	0.010	1	1
+CA11B.Agreement	0.055	1	1
+CA11B.Controls	0.059	1	1
+CA11B.Demands	0.164	1	1
+CA11B.Engines	0.025	1	1
+CA11B.Reference	0.094	1 2	88
+CA11B.Strict	0.042	1 2	109
+CA11B.Trees	0.047	1	1
+CA11B.Work	0.520	1	1
+CA11C.Agreement	0.374	1 2	84
+CA11C.Compressed	0.116	1 2	87
+CA11C.Controls	0.141	1 2	2
+CA11C.Count	0.093	1	1
+CA11C.Deep	1.187	1 2	45
+CA11C.Joined	0.036	1 2	67
+CA11C.Size	0.319	1 2	24
+CA11C.Store	0.097	1	1
+CA11C.Workloads	0.021	1 2	43
+CA11D.Controls	0.533	2	1
+CA11D.Maps	0.211	1 2	67
+CA11D.Operational	0.684	2	1
+CA11D.Routes	0.103	2	1
+CA11D.Square	0.158	1 2	67
+CA11D.Store	0.350	1 2	67
+CA11D.Unique	0.041	1 2	67
+CA11E.Controls	0.101	1 2	53
+CA11E.Price	0.478	1 2	247
+CA11E.Source	0.065	1	1
+CA11E.Triangle	1.123	1	1
+CA11F.Controls	0.243	1 2	6
+CA11F.Labelled	1.202	1 2	6
+CA11F.Linked	0.287	1 2	3
+CA11F.Machine	0.076	1 2	83
+CA11F.Meaning	0.309	1 2	81
+CA11F.Program	0.146	1	1
+CA11F.Session	0.115	1 2	6
+CA11F.Work	0.368	1 2	81
+CA11G.Boundary	0.067	1	3
+CA11G.Cases	3.242	1	1
+CA11G.Match	8.913	1	3
+CA11G.Programs	21.783	1	1
+CA11G.Source	1.167	1	3
+CA11H.Closed	0.321	1 2	41
+CA11H.Counts	0.041	2	1
+CA11H.Direct	0.014	1 2	32
+CA11H.Engines	0.051	1 2	20
+CA11H.Exact	1.856	1 2	21
+CA11H.Lenient	6.338	1 2	57
+CA11H.Linked	5.537	1 2	89
+CA11H.Program	0.096	2	1
+CA11H.Workload	3.186	1 2	116
+CA11J.Certified	0.104	1 2	66
+CA11J.Compressed	0.737	2	1
+CA11J.Controls	0.173	1 2	14
+CA11J.Deep	0.073	2	1
+CA11J.Engines	0.019	1 2	66
+CA11J.Program	0.214	2	1
+CA11J.Rounds	0.049	1 2	64
+CA11J.RoundsCertified	0.346	1 2	64
+CA11J.RoundsControls	0.131	2	1
+CA11J.RoundsCounted	0.013	1 2	33
+CA11J.RoundsCountedCertified	0.209	2	3
+CA11J.RoundsCountedControls	0.075	2	1
+CA11J.RoundsCountedProgram	0.097	2	1
+CA11J.RoundsStores	0.057	1 2	45
+CA11J.RoundsStoresCertified	0.359	1 2	42
+CA11J.RoundsStoresControls	0.035	2	1
+CA11J.Streams	0.055	2	3
+CA11J.StreamsCertified	0.192	2	3
+CA11J.StreamsControls	0.057	2	1
+CA12A.Account	0.334	2	2
+CA12A.Controls	0.100	1 2	52
+CA12A.Layers	0.065	1 2	53
+CA12A.Order	0.700	2	2
+CA12A.Ranked	0.494	2	2
+CA12A.Work	0.255	1 2	52
+CA12B.Controls	0.282	2	2
+CA12B.Diagnosis	0.191	2	2
+CA12B.Greatest	0.328	2	2
+CA12B.Paths	0.320	2	2
+CA12B.Threshold	0.423	2	2
+CA12C.Compose	0.743	2	1
+CA12C.Controls	0.177	2	1
+CA12C.Support	0.623	2	1
+CA12D.Controls	0.202	1 2	173
+CA12D.Interval	0.470	1 2	173
+CA12D.Numbers	0.249	1 2	173
+CA12D.Program	0.057	1 2	173
+CA12D.Replay	1.110	1 2	173
+CA12E.Compare	10.002	1	1
+CA12E.Derived	28.084	1	1
+CA12E.Meaning	0.140	1	1
+CA12E.Neighbours	0.100	1	1
+CA12E.Produce	0.548	1	1
+CA12E.Programs	7.665	1	1
+CA12E.Quiet	0.231	1	1
+CA12F.Cases	73.342	2	1
+CA12F.Faults	1.481	2	1
+CA12F.Matched	3.926	2	1
+CA12F.Programs	45.022	2	1
+CA12G.Cases	1.161	1	1
+CA12G.Correspond	0.701	1	2
+CA12G.Pair	1.394	1	2
+CA12G.Programs	10.497	1	1
+CA12G.Source	1.006	1	2
+CA12H.Elaborated	0.083	2	1
+CA12H.Entries	3.130	2	2
+CA12H.Expected	0.030	1 2	12
+CA12H.Faults	0.284	2	1
+CA12H.Joined	6.528	2	1
+CA12H.Mini	0.414	2	1
+CA12H.Origins	0.389	1 2	12
+CA12H.Programs	8.743	2	1
+CA12H.Shape	0.110	2	1
+CA12I.Agreement	0.237	1	1
+CA12I.Controls	0.106	1	1
+CA12I.Count	0.196	1	1
+CA12I.Descent	0.149	1	1
+CA12I.Equations	0.147	1	1
+CA12I.Program	0.063	1	1
+CA12I.Workloads	0.021	1	1
+CA13A.Agreement	0.360	1 2	22
+CA13A.Controls	0.086	2	3
+CA13A.Demands	0.197	2	4
+CA13A.Stream	0.089	1 2	23
+CA13A.Strict	0.024	1 2	22
+CA13A.Trees	0.054	1 2	5
+CA13A.Work	0.236	2	3
+CA13B.Controls	0.144	1 2	4
+CA13B.Kept	0.327	1 2	3
+CA13B.Machine	0.068	1 2	53
+CA13B.Program	0.189	1	1
+CA13B.Simulation	0.905	1 2	47
+CA13B.Workloads	0.016	1	1
+CA13C.Controls	0.132	1 2	2
+CA13C.Delivery	0.637	1 2	2
+CA13C.Ghost	0.694	1 2	2
+CA13C.Source	0.076	1	1
+CA13D.Arithmetic	0.394	1 2	123
+CA13D.Controls	0.099	2	1
+CA13D.Cost	0.206	1 2	5
+CA13D.Draws	0.761	1 2	32
+CA13D.General	0.377	1 2	26
+CA13D.Program	0.095	2	1
+CA13D.Threshold	0.492	1 2	26
+CA13D.Tied	0.128	1 2	19
+CA13E.Applied	6.575	1	1
+CA13E.Beside	0.245	1	1
+CA13E.Controls	0.382	1	1
+CA13E.Equations	0.061	1	1
+CA13E.Programs	4.449	1	1
+CA13E.Step	2.648	1	1
+CA13E.UpToAlone	0.601	1	1
+CA13F.Binders	17.094	2	2
+CA13F.Elaborated	0.116	2	1
+CA13F.Lifted	1.642	2	1
+CA13F.Look	0.022	2	2
+CA13F.Meaning	0.110	2	1
+CA13F.Mistaken	41.932	2	1
+CA13F.Observed	1.843	2	1
+CA13F.Reference	0.060	2	2
+CA13F.Reified	7.253	2	1
+CA13F.Requests	0.107	2	2
+CA13F.Spec	0.081	2	2
+CA13F.Wrong	0.059	2	1
+CA13G.Boundary	0.387	2	2
+CA13G.Cases	0.287	2	2
+CA13G.Correspond	0.707	2	2
+CA13G.Eager	0.392	2	2
+CA13G.Observe	0.734	2	2
+CA13G.Same	0.802	2	2
+CA13G.Source	0.115	2	2
+CA13G.Twice	1.396	2	2
+CA13H.Brute	0.035	1 2	139
+CA13H.Controls	0.190	2	2
+CA13H.Enumerate	0.262	1 2	139
+CA13H.Language	0.034	1 2	220
+CA13H.Occurrences	0.103	2	1
+CA13H.Query	0.261	1 2	134
+CA13H.Store	0.580	1 2	220
+CA13I.Cache	0.566	1	1
+CA13I.Controls	1.102	1	1
+CA13I.Keys	0.299	1 2	41
+CA13I.Replay	0.350	1 2	32
+CA14A.Bound	0.136	2	1
+CA14A.Cheap	0.200	2	1
+CA14A.Controls	0.110	2	1
+CA14A.Harmless	0.036	2	1
+CA14A.Stable	0.292	2	1
+CA14B.Controls	0.132	2	1
+CA14B.Correct	0.688	2	1
+CA14B.Loop	0.097	2	1
+CA14B.Policy	0.046	2	1
+CA14C.Contract	0.522	1 2	119
+CA14C.Controls	0.240	1	2
+CA14C.Order	0.373	1 2	119
+CA14C.Paths	1.199	1 2	119
+CA14C.Program	0.092	1 2	119
+CA14C.Project	0.777	1 2	119
+CA14D.Agreement	1.145	1	1
+CA14D.Controls	0.137	1	1
+CA14D.Model	0.057	1	1
+CA14D.Program	0.037	1	1
+CA14D.Solver	0.517	1	1
+CA14E.Cases	25.348	1	1
+CA14E.Expected	0.090	1	1
+CA14E.Link	18.573	1	1
+CA14E.Narrow	0.768	1	1
+CA14E.Programs	12.684	1	1
+CA14E.Scope	2.328	1	1
+CA14F.Controls	0.141	1	1
+CA14F.Generated	0.368	1	1
+CA14F.Lists	0.119	1	1
+CA14F.Occurrences	0.818	1	1
+CA14F.Program	0.063	1	1
+CA14F.Projected	0.098	1	1
+CA14F.Rank	0.073	1	1
+CA14F.Ranked	0.487	1	1
+CA14G.Bands	0.500	1 2	75
+CA14G.Controls	0.189	1 2	3
+CA14G.Counts	0.397	1 2	75
+CA14G.Demand	1.031	1 2	73
+CA14G.Machine	0.167	1 2	77
+CA14G.Program	0.380	1 2	3
+CA14G.Rounds	0.904	1 2	75
+CA14G.Workloads	0.016	1 2	47
+CA15A.Client	0.357	1	1
+CA15A.Controls	0.394	1	1
+CA15A.Reorder	0.344	1	1
+CA15A.Solve	0.378	1 2	117
+CA15A.Translate	0.289	1 2	117
+CA15B.Controls	0.216	2	1
+CA15B.Count	0.694	1 2	67
+CA15B.Later	0.528	1 2	67
+CA15B.Link	0.305	1 2	64
+CA15B.Program	0.090	1 2	68
+CA15B.Regions	0.990	1 2	68
+CA15C.Aged	0.419	1 2	49
+CA15C.Booleans	0.106	1 2	49
+CA15C.Client	0.266	2	1
+CA15C.Controls	0.247	2	1
+CA15C.Finite	0.151	1 2	122
+CA15C.Owing	0.213	2	1
+CA15C.Signature	0.292	1 2	49
+CA15C.Table	0.240	1 2	49
+CA15D.Answer	0.233	1 2	67
+CA15D.Controls	0.451	1	1
+CA15D.Exact	0.849	1 2	67
+CA15D.Listed	0.960	1 2	67
+CA15D.Rows	0.064	1 2	67
+CA15E.Assignments	0.203	1 2	93
+CA15E.Controls	0.196	2	1
+CA15E.Prune	0.196	1 2	83
+CA15E.Settled	0.409	1 2	83
+CA15E.Sound	0.699	1 2	83
+CA15E.Source	0.500	2	1
+CA16A.Controls	0.089	2	1
+CA16A.Cost	0.392	2	1
+CA16A.Demands	0.067	2	1
+CA16A.Programs	0.697	2	2
+CA16B.Controls	0.239	2	1
+CA16B.Names	1.244	2	1
+CA16B.Once	1.035	2	1
+CA16B.Run	0.586	2	1
+CA16B.Source	1.034	2	1
+CA16C.Controls	0.557	1	1
+CA16C.Cost	0.202	1	1
+CA16C.First	0.301	1	1
+CA16C.Footprint	0.081	1 2	4
+CA16C.Reuse	0.947	1 2	4
+CA16D.Cases	0.237	2	1
+CA16D.Fuel	0.452	2	1
+CA16D.ReadOn	0.750	2	1
+CA16D.Restart	0.545	2	1
+CA16D.Source	0.326	2	1
+CA16D.State	1.117	2	1
+CA16E.Agree	0.136	2	1
+CA16E.Expected	0.173	2	1
+CA16E.Further	17.844	2	1
+CA16E.Interpret	3.221	2	1
+CA16E.Mistaken	27.969	2	1
+CA16E.Programs	41.577	2	1
+CA16E.Regression	0.084	2	1
+CA16E.Rename	1.575	2	1
+CA16E.Rotated	36.102	2	1
+CA16E.Shared	0.410	2	1
+CA16E.Tests	0.272	2	1
+CA17A.Controls	0.115	1 2	36
+CA17A.Order	1.726	1 2	54
+CA17A.Prefix	0.886	1 2	54
+CA17A.Served	0.174	1 2	49
+CA17A.Sorting	0.700	1 2	55
+CA17A.Words	0.851	1 2	54
+CA17B.Asked	0.795	2	3
+CA17B.Bounds	0.512	2	3
+CA17B.Controls	0.184	2	3
+CA17B.Late	0.028	2	3
+CA17B.Machine	0.105	1 2	6
+CA17B.Same	0.663	2	3
+CA17C.Agreement	1.094	2	2
+CA17C.Controls	0.185	2	2
+CA17C.Held	0.391	2	2
+CA17C.Pauses	0.703	2	2
+CA17C.Program	0.138	2	2
+CA17C.Switch	0.108	2	2
+CA17D.Client	0.282	2	4
+CA17D.Controls	0.196	2	2
+CA17D.Machine	0.114	1 2	51
+CA17D.Program	0.331	2	3
+CA17D.Same	0.981	1 2	45
+CA17D.Size	0.643	2	2
+CA17D.Workloads	0.031	1 2	40
+CA17E.Boundary	0.643	2	1
+CA17E.Certified	0.337	2	1
+CA17E.Controls	0.801	2	1
+CA17E.Demands	0.131	2	1
+CA17E.Reader	0.018	2	1
+CA17F.Clients	0.417	2	1
+CA17F.Controls	0.042	2	1
+CA17F.Program	0.312	2	1
+CA17F.Requests	0.119	2	1
+CA17F.Same	0.297	2	1
+CA18A.Controls	0.270	1 2	10
+CA18A.Hidden	0.106	1 2	48
+CA18A.Labels	0.972	1 2	48
+CA18A.Occurrences	0.877	1 2	48
+CA18A.Session	1.440	1 2	48
+CA18B.Controls	0.353	2	1
+CA18B.Fee	0.841	1 2	75
+CA18B.Forgiving	0.950	1 2	56
+CA18B.Hints	0.192	1 2	82
+CA18B.Justified	1.365	1 2	82
+CA18B.Numbers	0.190	1 2	82
+CA18B.Payment	0.134	1 2	82
+CA18B.Pruned	0.081	1 2	82
+CA18B.Syntax	1.131	1 2	82
+CA18C.Controls	0.293	1	46
+CA18C.Exact	0.783	1 2	66
+CA18C.Regions	0.121	1 2	66
+CA18C.Spec	0.041	1 2	66
+CA18C.Whole	0.887	1 2	66
+CA18D.Controls	0.648	1	1
+CA18D.Keyed	0.657	1 2	116
+CA18D.Order	0.678	1 2	117
+CA18D.Paths	0.440	1 2	117
+CA18D.Word	0.226	1 2	117
+CA18E.Controls	0.194	2	1
+CA18E.Machine	0.490	2	3
+CA18E.Rebase	0.097	2	3
+CA18E.Replay	0.392	2	3
+CA18F.Atomic	0.632	2	2
+CA18F.Controls	0.241	2	1
+CA18F.Labels	0.329	2	1
+CA18F.Machine	0.104	1 2	3
+CA18F.Parts	0.370	2	1
+CA18F.Replies	0.179	2	2
+CA18F.Same	0.843	2	2
+CA18G.Controls	0.130	2	1
+CA18G.Program	0.062	2	1
+CA18G.Workloads	0.027	2	1
+CA18H.Controls	0.370	2	1
+CA18H.Counting	0.517	1 2	48
+CA18H.Extension	0.183	1 2	48
+CA18H.Grown	0.404	2	1
+CA18H.Lists	0.181	1 2	66
+CA18H.Rows	0.103	1 2	48
+CA19A.Client	0.373	1 2	3
+CA19A.Compile	0.566	1 2	116
+CA19A.Controls	0.163	2	1
+CA19B.Controls	0.244	2	5
+CA19B.Exact	0.785	1 2	25
+CA19B.Plan	0.109	1 2	115
+CA19B.Table	0.439	1 2	112
+CA19B.Told	0.090	1 2	115
+CA19B.Words	0.862	1 2	10
+CA19C.Controls	0.289	1	1
+CA19C.Linked	0.395	1 2	47
+CA19C.Noted	0.068	1 2	63
+CA19C.Positions	0.686	1	44
+CA19C.Resumed	0.174	1 2	47
+CA19D.Apart	0.332	1	43
+CA19D.Commute	0.882	1 2	63
+CA19D.Controls	0.293	1	43
+CA19D.Counts	0.985	1 2	63
+CA19D.Hide	0.141	1 2	63
+CA19D.Spec	0.074	1 2	63
+CA19D.Whole	0.401	1 2	47
+CA19E.Controls	0.286	1	1
+CA19E.Count	0.074	1 2	63
+CA19E.Factor	0.076	1 2	47
+CA19E.Readout	1.302	1	1
+CA19F.Both	0.334	1	1
+CA19F.Client	0.028	1 2	46
+CA19F.ClientRight	0.073	1 2	46
+CA19F.Controls	0.511	1 2	14
+CA19F.HandOver	0.365	1 2	55
+CA19F.Improved	0.033	1 2	17
+CA19F.ImprovedControls	0.171	1	1
+CA19F.ImprovedRight	0.079	1 2	11
+CA19F.Package	0.088	1 2	55
+CA19F.Program	0.140	1 2	55
+CA19F.Queries	10.322	1 2	55
+CA19F.Right	0.398	1 2	53
+CA19G.Controls	0.501	2	1
+CA19G.Index	0.229	1 2	71
+CA19G.Payment	0.066	1 2	4
+CA19G.Program	0.054	2	1
+CA19G.Right	0.669	1 2	62
+CA19G.Summary	0.348	1 2	71
+CA19G.Tools	0.236	1 2	71
+CA19H.Controls	0.246	2	1
+CA19H.Direct	0.018	1 2	4
+CA19H.Early	1.526	2	1
+CA19H.Program	0.053	2	1
+CA19H.Right	0.070	1 2	4
+CA19H.Rule	0.012	1	22
+CA19H.Shape	0.129	2	1
+CA19I.Controls	6.739	1 2	4
+CA19I.Stores	0.274	1 2	42
+CA19J.Controls	0.200	2	7
+CA19J.Marks	0.382	1 2	45
+CA19J.Runs	0.567	1 2	61
+CA19K.Client	0.043	2	1
+CA19K.Controls	0.092	2	1
+CA19K.More	0.417	2	1
+CA19K.Once	0.044	2	1
+CA19K.Program	0.117	2	1
+CA19K.Right	0.053	2	1
+CA19K.Same	0.093	2	1
+CA19L.Controls	0.204	2	1
+CA19L.Program	0.376	2	1
+CA19L.Query	0.040	1 2	28
+CA19L.Record	0.569	2	2
+CA20A.Client	0.030	2	1
+CA20A.Controls	0.080	2	1
+CA20A.Program	0.051	2	1
+CA20A.Right	0.100	2	1
+CA20B.Controls	0.186	2	1
+CA20B.Plans	0.029	1 2	2
+CA20B.Program	0.087	2	1
+CA20B.Shared	0.148	1 2	2
+CA20B.Work	0.812	1 2	2
+CA20C.Assign	0.664	1 2	96
+CA20C.Controls	0.389	1 2	63
+CA20C.Ends	0.313	1 2	107
+CA20C.Match	0.500	1 2	71
+CA20C.Order	0.997	1 2	95
+CA20C.Partition	0.671	1 2	96
+CA20D.Account	0.100	1 2	37
+CA20D.Controls	0.234	1	2
+CA20D.Depth	0.463	1	2
+CA20D.Flat	0.582	1 2	3
+CA20D.InPlace	0.277	1 2	23
+CA20D.Placed	0.471	1	2
+CA20E.Controls	0.322	1	42
+CA20E.Count	0.050	1 2	62
+CA20E.Distinct	0.783	1	42
+CA20E.Fuel	0.315	1	42
+CA20E.Readout	0.164	1 2	46
+CA20F.Behind	0.590	1 2	52
+CA20F.Controls	0.489	1 2	12
+CA20F.Enough	0.362	1 2	52
+CA20F.Judge	0.130	1 2	52
+CA20F.Program	0.141	1	1
+CA20F.Queries	1.230	1 2	37
+CA20F.Right	0.637	1 2	52
+CA20F.Support	0.030	1 2	52
+CA20F.Use	0.077	1 2	52
+CA20G.Lists	0.120	1	1
+CA20G.Tries	0.131	1	1
+CA20H.Controls	0.203	2	1
+CA20H.Program	0.136	2	1
+CA20H.Same	0.178	2	1
+CA20H.Unfolded	0.077	2	1
+CA20I.Controls	0.069	2	1
+CA20I.Counting	0.052	1 2	44
+CA20I.Exact	0.406	1 2	40
+CA20I.Program	0.171	2	1
+CA20J.Checkpoint	0.634	1 2	53
+CA20J.Controls	0.136	2	1
+CA20J.Remaining	0.521	1 2	53
+CA20K.Controls	6.797	2	2
+CA20K.Readers	0.231	1 2	40
+CA20K.Stores	0.797	1 2	40
+CA20L.Controls	0.216	1 2	7
+CA20L.Loose	0.124	1 2	8
+CA20L.Priced	1.008	1 2	26
+CA20L.Product	0.410	1 2	26
+CA20L.Program	0.312	2	1
+CA20M.Asked	0.052	1 2	18
+CA20M.Client	0.047	1 2	18
+CA20M.Controls	0.096	2	1
+CA20M.Outside	1.808	1 2	2
+CA20M.Program	0.049	2	1
+CA20M.Right	0.198	1 2	9
+CA20M.Status	0.714	1 2	9
+CA21A.Controls	0.085	2	1
+CA21A.Counting	0.066	1 2	41
+CA21A.Exact	0.329	1 2	38
+CA21A.Program	0.171	2	1
+CA21B.Controls	0.082	2	1
+CA21B.Exact	0.520	1 2	31
+CA21B.Paging	0.066	1 2	31
+CA21B.Program	0.168	2	1
+CA21C.Compatible	0.326	2	4
+CA21C.Controls	14.513	2	1
+CA21C.Either	0.237	2	4
+CA21D.Checking	0.077	1 2	32
+CA21D.Controls	0.106	2	1
+CA21D.Program	0.190	2	1
+CA21D.Reading	0.052	1 2	29
+CA21D.Right	0.892	1 2	15
+CA21E.Controls	0.138	2	1
+CA21E.Exact	0.610	1 2	21
+CA21E.Fates	0.033	1 2	35
+CA21E.Program	0.141	2	1
+CA21F.Controls	0.193	1	1
+CA21F.Exact	0.998	1 2	63
+CA21F.Paid	0.263	1 2	63
+CA21G.Controls	0.426	1 2	23
+CA21G.Exact	1.410	1 2	66
+CA21G.Position	0.125	1 2	66
+CA21G.Program	0.156	1	1
+CA21H.Block	0.444	1	1
+CA21H.Controls	0.171	1	1
+CA21H.Refine	0.393	1	1
+CA21H.Rows	0.409	1	1
+CA21I.Controls	0.214	1	1
+CA21I.Count	0.094	1 2	4
+CA21I.Exact	0.786	1 2	4
+CA21I.Visible	0.229	1	1
+CA21J.Controls	0.188	1	40
+CA21J.Exact	1.053	1	41
+CA21J.Tuples	0.054	1 2	57
+CA21K.Controls	0.188	2	1
+CA21K.Once	0.046	2	1
+CA21K.Program	0.111	2	1
+CA21K.Right	0.078	2	1
+CA21L.Controls	0.175	2	1
+CA21L.Distinct	0.105	1 2	50
+CA21L.Program	0.181	2	1
+CA21L.Right	0.092	2	1
+CA21L.Use	0.071	2	1
+CA21M.Client	0.139	1 2	2
+CA21M.Controls	0.086	2	1
+CA21M.Program	0.056	2	1
+CA21M.Right	0.353	1 2	2
+CA21N.Certified	9.553	2	9
+CA21N.Client	0.335	2	4
+CA21N.Controls	0.370	2	1
+CA21N.Origin	4.599	1 2	19
+CA21N.Programs	3.519	1 2	23
+CA21N.Split	4.656	1 2	19
+CA21O.Closed	0.234	1 2	4
+CA21O.Controls	0.962	2	1
+CA21O.Exact	2.184	1 2	4
+CA21O.Source	1.725	1 2	4
+CA22A.Controls	0.036	2	1
+CA22A.Exact	0.115	1 2	15
+CA22A.Program	0.110	2	1
+CA22A.Replay	0.024	1 2	16
+CA22B.Controls	0.180	2	1
+CA22B.Header	0.092	1 2	8
+CA22B.Program	0.216	1 2	8
+CA22B.Reopen	0.168	1 2	8
+CA22B.Right	0.664	1 2	8
+CA22B.Text	0.282	1 2	34
+CA22C.Controls	0.109	2	1
+CA22C.Criterion	0.843	2	1
+CA22C.Observing	0.047	2	1
+CA22D.Controls	0.165	1	1
+CA22D.Grouped	0.544	1	1
+CA22D.Priced	0.418	1 2	2
+CA22D.Sets	0.843	1	1
+CA22D.Stands	0.059	1 2	2
+CA22D.Weight	0.244	1	1
+CA22E.Controls	0.172	1	1
+CA22E.Plans	0.041	1	1
+CA22E.Prefix	0.353	1	1
+CA22E.Program	0.088	1	1
+CA22E.Work	0.431	1	1
+CA22F.Controls	0.200	1	1
+CA22F.Exact	0.976	1	1
+CA22F.Program	0.128	1	1
+CA22F.Span	0.064	1	1
+CA22G.Controls	0.173	1 2	2
+CA22G.Exact	1.849	1 2	62
+CA22G.Program	0.187	1	1
+CA22G.Success	0.109	1 2	63
+CA22H.Controls	0.122	2	1
+CA22H.Exact	0.476	1 2	33
+CA22H.Index	0.060	1 2	33
+CA22H.Program	0.152	2	1
+CA22I.Bounds	0.082	1 2	5
+CA22I.Controls	0.155	1	1
+CA22I.Exact	3.753	1 2	5
+CA22I.Program	0.273	1	1
+CA22J.Continue	0.770	1 2	16
+CA22J.Controls	0.392	2	2
+CA22J.Flow	0.344	1 2	16
+CA22J.Program	0.225	2	1
+CA22J.Sums	1.984	2	3
+CA22J.Threaded	0.222	2	2
+CA22K.Condition	0.893	1 2	21
+CA22K.Controls	0.198	1	1
+CA22K.Overhead	0.176	1	1
+CA22K.Program	0.163	1	1
+CA22K.Tests	0.627	1 2	21
+CA22L.Controls	0.238	2	1
+CA22L.Cost	0.222	1 2	52
+CA22L.Judge	0.050	1 2	50
+CA22L.Level	0.456	1 2	50
+CA22L.Program	0.124	2	1
+CA22L.Right	0.518	1 2	50
+CA22L.Use	0.064	1 2	50
+CA22M.Client	0.089	1 2	27
+CA22M.Controls	0.175	1	1
+CA22M.Exact	2.621	1 2	24
+CA22M.Program	0.165	1 2	25
+CA22N.Bridge	0.278	1 2	13
+CA22N.Controls	0.129	2	3
+CA22N.Limits	0.234	2	1
+CA22N.Program	0.228	2	1
+CA22N.Queries	0.194	2	3
+CA22O.Controls	0.300	1 2	6
+CA22O.Program	0.120	2	1
+CA22O.Right	0.162	1 2	50
+CA22O.Search	0.082	1 2	50
+CA22O.SearchRight	0.148	1 2	50
+CA22O.Use	0.094	1 2	50
+CA22P.Client	0.057	1	1
+CA22P.Controls	0.180	1	1
+CA22P.Program	0.096	1	1
+CA22P.Right	0.371	1	1
+CA23A.Compared	0.034	2	1
+CA23A.Controls	0.129	2	1
+CA23A.Exact	1.234	2	1
+CA23A.Paging	0.080	2	1
+CA23A.Program	0.147	2	1
+CA23B.Clamped	0.018	1 2	3
+CA23B.Controls	0.111	2	1
+CA23B.Forgetful	0.061	1 2	15
+CA23B.Program	0.142	1 2	3
+CA23B.Same	0.717	1 2	14
+CA23C.Controls	0.109	1 2	5
+CA23C.Exact	1.349	1 2	10
+CA23C.Origins	0.266	1 2	7
+CA23C.Trace	0.143	1 2	11
+CA23D.Compared	0.034	2	22
+CA23D.Controls	0.227	2	21
+CA23D.Limited	0.101	2	23
+CA23D.Program	0.161	2	21
+CA23D.Within	3.719	2	23
+CA23E.Block	0.764	1 2	4
+CA23E.Carry	0.208	1 2	4
+CA23E.Controls	1.441	1 2	4
+CA23E.Looks	0.234	1 2	4
+CA23E.Moved	0.979	1 2	4
+CA23E.Numbers	0.098	1 2	4
+CA23E.Wins	0.532	1 2	4
+CA23F.Controls	0.160	2	2
+CA23F.Interval	0.109	1 2	34
+CA23F.Numbers	0.106	1 2	22
+CA23F.Program	0.147	1 2	27
+CA23F.Sound	0.715	1 2	19
+CA23F.Truth	0.686	1 2	20
+CA23G.Controls	0.174	2	4
+CA23G.Cost	0.173	2	4
+CA23G.Cursor	0.304	1 2	18
+CA23G.Program	0.153	2	4
+CA23G.Reader	0.105	1 2	18
+CA23G.Right	0.237	1 2	18
+CA23H.Controls	0.184	2	1
+CA23H.Exact	1.138	1 2	5
+CA23H.Page	0.110	1 2	6
+CA23H.Program	0.172	2	1
+CA23I.Cases	0.057	2	3
+CA23I.Controls	0.377	2	3
+CA23I.Exact	0.450	2	3
+CA23J.Choose	0.674	1	1
+CA23J.Controls	0.278	1	1
+CA23J.Demand	0.573	1	1
+CA23J.Front	0.390	1	1
+CA23J.Program	0.162	1	1
+CA23K.Bounded	0.216	1 2	3
+CA23K.Controls	1.017	2	1
+CA23K.Inspect	0.918	1 2	3
+CA23K.Program	0.216	2	1
+CA23K.Shapes	0.025	1 2	3
+CA23K.Source	0.036	2	1
+CA23M.Client	0.051	1 2	13
+CA23M.Controls	0.100	1	1
+CA23M.Direct	0.039	1 2	14
+CA23M.Order	1.092	1 2	2
+CA23M.Program	0.047	1	1
+CA23M.Right	0.273	1 2	2
+CA23N.Choice	0.173	2	1
+CA23N.Closed	0.259	1 2	6
+CA23N.Controls	0.158	2	1
+CA23N.Line	0.231	2	5
+CA23N.Order	0.711	2	5
+CA23N.Query	3.451	1 2	7
+CA23N.Right	0.439	2	5
+CA23P.Controls	0.169	2	1
+CA23P.Exact	1.094	1 2	32
+CA23P.Program	0.169	2	1
+CA23P.Select	0.151	1 2	32
+CA23Q.Controls	0.459	2	1
+CA23Q.Program	0.121	2	1
+CA23Q.Right	0.252	1 2	50
+CA23Q.Use	0.104	1 2	50
+CA23R.Controls	0.235	2	1
+CA23R.Program	0.285	2	1
+CA23R.Queries	0.125	2	2
+CA23R.Routes	0.975	1 2	12
+CA23R.Serve	0.890	1 2	12
+CA23R.Streams	0.471	1 2	15
+CA23S.Bounds	0.584	1	1
+CA23S.Controls	0.376	1	1
+CA23S.Exact	0.766	1	1
+CA23S.Lists	0.513	1	31
+CA23S.Order	0.454	1	1
+CA23S.Universe	0.021	1	1
+CA24A.Compared	0.043	2	6
+CA24A.Controls	0.321	2	2
+CA24A.Declining	0.053	2	18
+CA24A.Program	0.067	2	2
+CA24A.Right	1.001	2	18
+CA24B.Checking	0.071	1 2	13
+CA24B.Controls	0.120	1	1
+CA24B.Exact	1.670	1 2	13
+CA24B.Program	0.138	1	1
+CA24B.Wrong	0.058	1	1
+CA24C.Controls	0.114	1 2	3
+CA24C.Exact	1.229	1 2	9
+CA24C.Observed	0.055	1 2	9
+CA24C.Twins	0.225	1 2	9
+CA24D.Compiled	0.137	1	2
+CA24D.Controls	6.202	1	1
+CA24D.Notes	1.089	1	2
+CA24D.Pages	0.967	1	2
+CA24D.Projection	0.270	1	2
+CA24E.Bound	0.195	2	1
+CA24E.Controls	0.061	2	1
+CA24E.Counted	0.169	2	1
+CA24F.Controls	0.086	2	1
+CA24F.Jump	0.044	2	1
+CA24F.Program	0.074	2	1
+CA24F.Right	0.397	2	1
+CA24G.Change	0.051	1 2	4
+CA24G.Controls	0.119	2	1
+CA24G.Price	0.349	1 2	17
+CA24G.Runs	0.237	1 2	17
+CA24H.Client	0.027	2	1
+CA24H.Controls	0.128	2	1
+CA24H.Even	0.056	2	4
+CA24H.Joined	0.033	2	1
+CA24H.Program	0.046	2	1
+CA24H.Right	0.649	2	4
+CA24I.Controls	0.188	2	3
+CA24I.Program	0.083	2	3
+CA24I.Right	1.252	2	3
+CA24I.Session	0.219	2	3
+CA24J.Controls	2.845	2	1
+CA24J.Count	0.083	2	1
+CA24J.Exact	0.928	2	1
+CA24J.Rows	0.976	2	1
+CA24K.Classes	0.048	1 2	55
+CA24K.Controls	2.769	1	38
+CA24K.Exact	0.554	1	39
+CA24K.Image	0.894	1	40
+CA24L.Controls	0.296	1 2	22
+CA24L.Exact	0.631	1 2	61
+CA24L.Program	0.207	1	1
+CA24L.Slice	0.053	1 2	61
+CA24M.Controls	0.562	2	1
+CA24M.Program	0.163	2	1
+CA24M.Right	0.269	2	2
+CA24M.Settle	0.103	2	2
+CA24N.Controls	0.104	1	1
+CA24N.Program	0.246	1	1
+CA24N.Reach	0.738	1 2	17
+CA24N.Reuse	1.154	1 2	17
+CA24N.Shapes	0.041	1 2	14
+CA24O.Controls	0.606	2	1
+CA24O.Opening	0.058	2	18
+CA24O.Program	0.150	2	7
+CA24O.Right	2.230	2	17
+CA24P.Controls	0.405	2	1
+CA24P.Package	0.090	1 2	48
+CA24P.Program	0.112	2	1
+CA24P.Right	0.455	1 2	48
+CA24Q.Controls	0.489	1	2
+CA24Q.Exact	1.240	1	2
+CA24Q.Interval	0.720	1	2
+CA24Q.Program	0.238	1	1
+CA24Q.Refine	0.146	1	2
+CA24R.Both	0.096	2	1
+CA24R.Compare	1.535	2	1
+CA24R.Controls	17.187	2	1
+CA24R.Program	0.046	2	1
+CA24S.Controls	1.393	2	1
+CA24S.Exact	1.275	2	2
+CA24S.Groups	0.094	2	2
+CA25A.Controls	0.562	1 2	4
+CA25A.Program	0.106	1	1
+CA25A.Queries	11.308	1 2	25
+CA25A.Right	1.149	1 2	18
+CA25A.Twins	2.549	1 2	18
+CA25A.Use	0.044	1 2	24
+CA25B.Controls	0.147	1	1
+CA25B.Right	0.421	1 2	17
+CA25C.Controls	0.816	1	3
+CA25C.Program	0.176	1	1
+CA25C.Right	0.494	1	3
+CA25C.Session	0.165	1	3
+CA25D.Controls	0.512	1	1
+CA25D.Direct	0.068	1 2	16
+CA25D.Exact	0.637	1 2	16
+CA25D.Program	0.057	1 2	8
+CA25E.Against	0.838	1	1
+CA25E.Controls	0.276	1	1
+CA25E.Exact	1.242	1	2
+CA25E.Prefixes	0.134	1	2
+CA25E.Program	0.057	1	1
+CA25E.Trees	1.740	1	2
+CA25F.Controls	0.355	1 2	18
+CA25F.Exact	2.768	1 2	31
+CA25F.Program	0.183	1 2	4
+CA25F.Select	0.120	1 2	31
+CA25G.Client	0.043	2	1
+CA25G.Controls	0.115	2	1
+CA25G.Marked	0.237	2	2
+CA25G.Once	0.924	2	2
+CA25G.Program	0.073	2	1
+CA25G.Right	0.354	2	2
+CA25H.Controls	0.296	2	1
+CA25H.Exact	0.762	2	1
+CA25H.Follow	0.082	2	1
+CA25H.Program	0.203	2	1
+CA25I.Compared	0.026	2	11
+CA25I.Controls	0.230	2	3
+CA25I.Desk	0.164	2	12
+CA25I.Program	0.106	2	11
+CA25I.Right	0.849	2	12
+CA25J.Controls	0.210	2	1
+CA25J.Frugal	0.118	2	12
+CA25J.Program	0.097	2	1
+CA25J.Right	1.150	2	12
+CA25J.Wrong	0.072	2	1
+CA25K.Blind	0.317	1 2	3
+CA25K.Controls	0.199	2	2
+CA25K.Costs	0.368	2	2
+CA25K.Monotone	0.178	2	1
+CA25K.Needed	0.666	1 2	3
+CA25K.Probing	0.348	1 2	5
+CA25K.Reading	0.152	1 2	5
+CA25K.Right	3.294	1 2	3
+CA25L.Controls	0.182	1	1
+CA25L.Direction	0.685	1	4
+CA25L.Draws	0.554	1	4
+CA25L.Enumerate	0.074	1	4
+CA25L.Right	1.444	1	4
+CA25L.Special	0.265	1	3
+CA25M.Client	0.045	1	1
+CA25M.Controls	0.125	1	1
+CA25M.Program	0.074	1	1
+CA25M.Right	0.869	1 2	10
+CA25M.Updates	0.059	1 2	10
+CA25M.Work	0.075	1	1
+CA25N.Controls	0.167	2	1
+CA25N.Program	0.279	2	1
+CA25N.Purse	0.366	1 2	2
+CA25N.Restored	0.098	2	1
+CA25N.Series	0.606	1 2	2
+CA25N.Shapes	0.015	1 2	2
+CA25O.Client	0.842	1 2	3
+CA25O.Controls	0.154	1 2	2
+CA25O.Delay	0.304	1 2	3
+CA25O.Program	0.221	2	1
+CA25P.Controls	0.112	1	3
+CA25P.Program	0.242	1	1
+CA25P.Scoped	0.821	1 2	9
+CA25Q.Compressed	0.242	1	1
+CA25Q.Controls	0.234	1	1
+CA25Q.Doubled	0.826	1	1
+CA25Q.Forms	0.382	1	1
+CA25R.Controls	0.408	1	1
+CA25R.Decide	0.065	1	1
+CA25R.Exact	0.974	1	1
+CA25R.Program	0.263	1	1
+CA25R.Rank	0.196	1	1
+CA25R.Window	1.381	1	1
+CA25S.Classes	0.112	2	1
+CA25S.Controls	4.198	2	1
+CA25S.Exact	1.118	2	1
+CA25S.Free	0.221	2	1
+CA25T.Compared	0.020	2	4
+CA25T.Controls	0.648	2	1
+CA25T.Opening	0.042	2	13
+CA25T.Program	0.104	2	4
+CA25T.Right	0.642	2	13
+CA26A.Controls	0.391	2	1
+CA26A.Program	0.110	2	1
+CA26A.Queries	4.397	2	1
+CA26A.Right	0.262	2	1
+CA26B.Controls	1.522	2	1
+CA26B.Program	0.089	2	1
+CA26B.Queries	16.682	2	1
+CA26B.Right	0.247	2	1
+CA26C.Controls	0.203	2	1
+CA26C.Lists	0.717	2	1
+CA26C.Partition	0.802	2	1
+CA26C.Program	0.110	2	1
+CA26C.Right	0.700	2	1
+CA26C.Visits	0.120	2	1
+CA26D.Controls	0.190	1	1
+CA26D.Count	0.102	1	1
+CA26D.Exact	0.521	1	1
+CA26D.Listed	0.117	1	1
+CA26D.Program	0.093	1	1
+CA26E.Controls	0.131	1	1
+CA26E.Exact	0.850	1	1
+CA26E.Linked	0.105	1	1
+CA26E.Pairs	0.170	1 2	16
+CA26E.Program	0.076	1	1
+CA26F.Block	0.057	1 2	40
+CA26F.Controls	0.332	1 2	10
+CA26F.Digits	0.043	1 2	40
+CA26F.Exact	1.227	1 2	39
+CA26F.Program	0.196	1 2	34
+CA26G.Controls	5.163	2	2
+CA26G.Exact	3.619	2	2
+CA26G.Program	0.235	2	2
+CA26G.Update	0.138	2	2
+CA26H.Compared	0.025	2	2
+CA26H.Controls	0.461	2	1
+CA26H.Paged	0.103	2	14
+CA26H.Program	0.084	2	2
+CA26H.Quota	0.648	2	13
+CA26H.Right	1.873	2	13
+CA26I.Controls	0.138	2	1
+CA26I.Halving	0.390	2	2
+CA26I.Probing	0.085	2	2
+CA26I.Program	0.159	2	1
+CA26I.Reading	0.267	2	2
+CA26I.Right	0.958	2	2
+CA26I.Wrong	0.202	2	1
+CA26J.Controls	0.226	2	1
+CA26J.Owed	0.431	2	1
+CA26J.Pairs	0.364	2	1
+CA26J.Reached	0.679	2	2
+CA26J.Words	0.618	2	2
+CA26K.Controls	0.142	2	1
+CA26K.Remember	0.639	2	1
+CA26L.Closed	0.462	1 2	3
+CA26L.Controls	0.212	2	1
+CA26L.Model	0.866	1 2	3
+CA26L.Query	10.685	1 2	3
+CA26L.Right	0.281	1 2	2
+CA26M.Certified	5.978	2	4
+CA26M.Controls	0.085	2	2
+CA26M.Count	0.898	2	4
+CA26M.Forecast	4.519	2	4
+CA26M.Order	10.349	2	4
+CA26M.Program	0.206	2	1
+CA26M.Programs	2.993	2	4
+CA26N.Building	0.495	2	2
+CA26N.Controls	0.128	2	1
+CA26N.Flow	0.314	2	2
+CA26N.Program	0.249	2	1
+CA26N.Scoped	0.805	2	2
+CA26O.Behind	0.558	1 2	16
+CA26O.Controls	0.353	2	1
+CA26O.Program	0.203	2	1
+CA26O.Right	0.834	1 2	16
+CA26O.Use	0.062	1 2	22
+CA26P.Controls	0.275	1	2
+CA26P.Program	0.114	1	2
+CA26P.Right	0.336	1	2
+CA26P.Session	0.092	1	2
+CA26Q.Controls	0.536	2	1
+CA26Q.Desk	0.281	2	11
+CA26Q.Program	0.065	2	10
+CA26Q.Right	2.301	2	11
+CA26R.Client	1.545	1	1
+CA26R.Controls	0.236	1	1
+CA26R.Program	0.368	1	1
+CA26R.Waits	0.799	1	1
+CA26S.Controls	0.093	1	1
+CA26S.Line	0.155	1	3
+CA26S.Points	0.479	1	3
+CA26S.Program	0.089	1	1
+CA26S.Right	0.913	1	2
+CA26S.Updates	0.904	1	2
+CA26S.Work	0.352	1	1
+CA26T.Controls	0.166	1	1
+CA26T.Exact	0.463	1	1
+CA26T.Fibre	0.523	1	1
+CA26T.Paid	0.960	1	1
+CA26T.Prefixes	0.102	1	1
+CA26T.Program	0.110	1	1
+CA26T.Same	0.468	1	1
+CA27A.Controls	0.283	2	1
+CA27A.Family	0.610	2	1
+CA27A.Program	0.071	2	1
+CA27A.Right	2.734	2	1
+CA27A.Steps	0.174	2	1
+CA27A.Walk	2.390	2	1
+CA27B.Chains	0.571	1 2	31
+CA27B.Controls	0.135	1 2	15
+CA27B.Numbers	0.296	1 2	31
+CA27B.Path	0.279	1 2	31
+CA27B.Program	0.091	1	1
+CA27B.Right	0.555	1 2	31
+CA27C.Ahead	0.883	1 2	31
+CA27C.Controls	0.158	1	1
+CA27C.Program	0.088	1	1
+CA27C.Right	0.521	1 2	31
+CA27C.Use	0.106	1 2	31
+CA27D.Controls	0.161	1	1
+CA27D.Cost	0.805	1 2	14
+CA27D.Exact	1.092	1 2	14
+CA27D.Index	0.068	1 2	14
+CA27D.Program	0.131	1	4
+CA27E.Controls	0.129	1	7
+CA27E.Exact	0.692	1	7
+CA27E.Extend	0.119	1	7
+CA27E.Program	0.173	1	7
+CA27F.Controls	4.573	1	33
+CA27F.Exact	1.301	1	33
+CA27F.Union	0.059	1	34
+CA27G.Controls	0.542	1	14
+CA27G.Exact	1.446	1	14
+CA27G.Index	0.253	1	14
+CA27G.Program	0.251	1	14
+CA27H.Bound	0.736	2	1
+CA27H.Controls	0.121	2	1
+CA27H.Forks	0.061	2	1
+CA27H.Program	0.094	2	1
+CA27I.Bounded	0.182	2	11
+CA27I.Compared	0.080	2	11
+CA27I.Controls	1.589	2	11
+CA27I.Program	0.148	2	3
+CA27I.Right	2.596	2	11
+CA27I.Wire	0.031	2	11
+CA27J.Controls	0.269	1	1
+CA27J.Earliest	0.478	1	1
+CA27J.Fresh	0.735	1 2	2
+CA27J.Held	1.031	1	1
+CA27J.Needed	0.778	1 2	2
+CA27J.Pages	1.901	1	1
+CA27J.Words	0.503	1 2	2
+CA27K.Accept	0.115	2	2
+CA27K.Client	0.165	2	2
+CA27K.Controls	0.154	2	1
+CA27K.Paid	0.433	2	2
+CA27K.Program	0.151	2	2
+CA27K.Safe	1.052	2	2
+CA27L.Controls	0.227	2	1
+CA27L.Insert	0.110	2	3
+CA27L.Program	0.128	2	1
+CA27L.Right	1.123	2	3
+CA27M.Account	0.652	1 2	6
+CA27M.Controls	0.154	1 2	5
+CA27M.Live	1.229	1 2	6
+CA27M.Program	0.356	2	1
+CA27M.Room	0.225	1 2	6
+CA27M.Shapes	0.026	1 2	6
+CA27N.Again	0.681	1	1
+CA27N.Controls	0.141	1	1
+CA27N.Program	0.240	1	1
+CA27N.Reads	0.334	1	1
+CA27N.Shapes	0.025	1	1
+CA27N.Short	0.350	1	1
+CA27O.Controls	0.218	1 2	4
+CA27O.Program	0.150	1	1
+CA27O.Queries	8.221	1 2	5
+CA27O.Right	0.223	1 2	15
+CA27O.Use	0.041	1 2	21
+CA27P.Apart	0.204	1 2	13
+CA27P.Blocks	0.106	1 2	13
+CA27P.Controls	0.538	1 2	8
+CA27P.Exact	1.489	1 2	13
+CA27P.Merge	0.095	1 2	13
+CA27P.Order	0.882	1 2	13
+CA27P.Program	0.218	1	1
+CA27Q.Controls	0.772	2	1
+CA27Q.Program	0.089	2	9
+CA27Q.Right	3.575	2	9
+CA27Q.Shared	0.210	2	10
+CA27R.Bound	0.457	2	1
+CA27R.Certified	0.125	2	1
+CA27R.Choice	0.186	2	1
+CA27R.Controls	0.110	2	1
+CA27R.Program	0.277	2	1
+CA27R.Programs	2.483	2	1
+CA27S.Controls	0.136	1	1
+CA27S.Generated	0.255	1	1
+CA27S.Program	0.151	1	1
+CA27S.Right	0.575	1	1
+CA27S.State	0.110	1	1
+CA27T.Balanced	0.039	2	1
+CA27T.Controls	0.113	2	1
+CA27T.Exact	0.174	2	1
+CA27T.Family	0.762	2	1
+CA27T.Needed	0.503	2	1
+CA27T.Right	0.672	2	1
+CA28A.Controls	0.092	1	1
+CA28A.Exact	0.107	1 2	14
+CA28A.Program	0.087	1	1
+CA28B.Controls	0.169	2	2
+CA28B.Limit	0.555	2	2
+CA28B.Program	0.128	2	2
+CA28B.Right	0.446	2	2
+CA28B.Search	0.498	2	2
+CA28B.Use	0.045	2	2
+CA28C.Controls	0.090	2	1
+CA28C.Draw	0.274	2	2
+CA28C.Exact	0.347	2	2
+CA28C.Hides	0.406	2	2
+CA28C.Price	0.042	2	2
+CA28C.Program	0.196	2	2
+CA28D.Controls	5.636	2	1
+CA28D.Exact	0.961	2	1
+CA28D.Fused	0.091	2	1
+CA28D.Program	0.256	2	1
+CA28E.Controls	0.519	2	1
+CA28E.Cursor	0.067	2	1
+CA28E.Exact	0.396	2	1
+CA28E.Program	0.238	2	1
+CA28F.Controls	0.132	1 2	7
+CA28F.Exact	0.895	1 2	14
+CA28F.Inspect	0.141	1 2	14
+CA28F.Program	0.044	1	1
+CA28G.Before	0.012	1	1
+CA28G.Controls	0.174	1	1
+CA28G.Exact	0.068	1	1
+CA28G.Once	0.012	1	1
+CA28G.Program	0.038	1	1
+CA28H.Controls	0.636	2	1
+CA28H.Exact	0.291	1 2	4
+CA28H.Factors	0.102	1 2	4
+CA28H.Program	0.150	2	1
+CA28I.Compared	0.045	2	1
+CA28I.Controls	0.521	2	1
+CA28I.Program	0.222	2	1
+CA28I.Right	1.290	2	1
+CA28I.Veto	0.064	2	1
+CA28J.Controls	0.172	2	1
+CA28J.Earliest	1.212	2	1
+CA28J.Roots	0.171	2	1
+CA28K.Check	0.073	1 2	7
+CA28K.Controls	0.144	2	1
+CA28K.Program	0.112	2	1
+CA28K.Right	1.034	1 2	7
+CA28K.Work	0.118	2	1
+CA28L.Controls	0.148	1	1
+CA28L.Count	0.473	1	1
+CA28L.Generated	0.247	1	1
+CA28L.Least	0.045	1	1
+CA28L.Program	0.146	1	1
+CA28L.Right	0.793	1	1
+CA28L.Work	0.159	1	1
+CA28M.Client	1.918	1 2	7
+CA28M.Controls	0.149	1	2
+CA28M.Program	0.321	1 2	7
+CA28M.Work	0.661	1 2	7
+CA28N.Bound	0.741	2	1
+CA28N.Client	0.097	2	1
+CA28N.Controls	0.150	2	1
+CA28N.First	0.819	2	1
+CA28N.Latency	0.311	2	1
+CA28N.Later	0.122	2	1
+CA28N.Program	0.262	2	1
+CA28O.Chains	0.413	1 2	28
+CA28O.ChainsRight	0.051	1 2	25
+CA28O.Controls	0.229	1	1
+CA28O.Preset	0.117	1 2	28
+CA28O.PresetRight	0.350	1 2	28
+CA28O.Program	0.169	1	4
+CA28O.Right	0.495	1 2	28
+CA28O.Use	0.066	1 2	28
+CA28O.Way	0.104	1 2	28
+CA28P.Controls	2.624	1	32
+CA28P.Exact	0.378	1	4
+CA28P.Lists	0.512	1	32
+CA28P.Program	0.128	1	1
+CA28P.Three	0.028	1	32
+CA28Q.Bound	1.637	1	13
+CA28Q.Bounded	0.161	1	13
+CA28Q.Controls	0.308	1	1
+CA28Q.Exact	0.568	1	13
+CA28Q.Forks	0.079	1	13
+CA28Q.Program	0.231	1	1
+CA28R.Compared	0.089	2	2
+CA28R.Controls	1.994	2	2
+CA28R.Frames	0.027	2	10
+CA28R.Program	0.153	2	2
+CA28R.Right	3.960	2	2
+CA28R.Session	0.166	2	10
+CA28S.Controls	0.270	2	1
+CA28S.Needed	0.348	2	1
+CA28S.Pairs	0.351	2	1
+CA28S.Promised	0.710	2	1
+CA28S.Unseen	0.373	2	1
+CA28T.Accept	0.135	2	2
+CA28T.Controls	0.141	2	1
+CA28T.Program	0.133	2	1
+CA28T.Safe	0.964	2	1
+CA29A.Call	0.055	2	1
+CA29A.Clients	2.921	2	1
+CA29A.Controls	2.610	2	1
+CA29B.Controls	0.352	1	1
+CA29B.Program	0.120	1	1
+CA29B.Right	0.355	1	1
+CA29B.Session	0.101	1	1
+CA29C.Controls	0.369	1 2	9
+CA29C.Cost	0.728	1 2	9
+CA29C.Exact	0.308	1 2	9
+CA29C.Program	0.137	1	3
+CA29C.Reader	0.063	1 2	9
+CA29C.Told	0.212	1 2	9
+CA29C.Whole	0.223	1 2	9
+CA29D.Controls	5.018	1	29
+CA29D.Exact	2.939	1	30
+CA29D.Forest	0.058	1	30
+CA29D.OfBlocks	0.092	1	29
+CA29D.Program	0.126	1	1
+CA29E.Controls	3.518	1	4
+CA29E.Exact	0.248	1	2
+CA29E.Program	0.141	1	1
+CA29E.Short	0.040	1	4
+CA29F.Controls	0.135	1	6
+CA29F.Exact	0.397	1	6
+CA29F.Program	0.078	1	1
+CA29F.Weights	0.134	1	6
+CA29G.Controls	0.144	1 2	6
+CA29G.Exact	0.176	1 2	12
+CA29G.Program	0.214	1	1
+CA29G.Route	0.042	1 2	12
+CA29H.Bounded	0.094	1 2	3
+CA29H.Controls	0.482	1	1
+CA29H.Exact	0.670	1 2	3
+CA29H.Program	0.192	1	1
+CA29I.Controls	0.505	1	12
+CA29I.Fresh	0.947	1	12
+CA29I.Pool	0.245	1	12
+CA29I.Program	0.280	1	1
+CA29I.Within	1.248	1	12
+CA29J.Ask	0.054	1 2	13
+CA29J.Controls	0.126	1 2	6
+CA29J.Exact	0.799	1 2	13
+CA29J.Program	0.063	1 2	6
+CA29K.Compared	0.071	2	8
+CA29K.Controls	2.177	2	8
+CA29K.Frames	0.037	2	8
+CA29K.Program	0.078	2	8
+CA29K.Right	3.003	2	7
+CA29K.Room	0.166	2	9
+CA29L.Compared	0.096	2	1
+CA29L.Controls	2.854	2	1
+CA29L.Page	0.264	2	1
+CA29L.Program	0.101	2	1
+CA29L.Right	2.398	2	1
+CA29M.Balance	0.769	1 2	5
+CA29M.Controls	0.155	1	1
+CA29M.Making	0.066	1 2	5
+CA29M.MakingRight	0.343	1 2	5
+CA29M.Program	0.306	1 2	5
+CA29M.Scoped	0.226	1 2	5
+CA29M.ScopedRight	1.299	1	1
+CA29M.Tally	0.083	1 2	5
+CA29N.Controls	0.100	1	1
+CA29N.Kept	0.214	1 2	5
+CA29N.KeptRight	0.752	1	1
+CA29N.Program	0.131	1	1
+CA29O.Controls	0.135	1 2	6
+CA29O.Page	0.076	1 2	6
+CA29O.Program	0.255	1 2	6
+CA29O.Right	0.576	1 2	6
+CA29O.Work	0.049	2	1
+CA29P.Controls	0.044	2	1
+CA29P.Program	0.059	2	1
+CA29P.Recognise	0.032	2	1
+CA29P.Right	0.190	2	1
+CA29P.Work	0.094	2	1
+CA29Q.Compare	0.117	2	1
+CA29Q.Controls	0.133	2	1
+CA29Q.Program	0.203	1 2	10
+CA29Q.Proposal	0.092	1 2	10
+CA29Q.ProposalRight	0.823	1 2	8
+CA29R.Controls	0.143	2	1
+CA29R.Program	0.085	2	1
+CA29R.Right	0.108	2	1
+CA29R.Search	0.818	2	1
+CA29R.Use	0.033	2	1
+CA29S.Controls	0.231	1	10
+CA29S.Exact	0.293	1	10
+CA29S.Meet	0.396	1 2	12
+CA29S.Program	0.099	1	2
+CA29S.Queries	10.900	1 2	12
+CA29S.Right	0.317	1 2	12
+CA29S.Use	0.043	1 2	12
+CA29S.Weighed	0.470	1 2	12
+CA29T.Controls	0.116	2	1
+CA29T.Draws	0.268	2	1
+CA29T.Exact	2.978	2	1
+CA29T.Price	0.042	2	1
+CA29T.Program	0.159	2	1
+CA30A.Agree	0.064	2	1
+CA30A.Caller	1.313	1 2	5
+CA30A.Controls	0.313	2	1
+CA30A.Program	0.089	1 2	5
+CA30B.Behind	0.451	1	8
+CA30B.Controls	0.149	1	8
+CA30B.Guard	0.099	1	8
+CA30B.Program	0.079	1	1
+CA30B.Queries	9.784	1	8
+CA30B.Seen	0.557	1	1
+CA30C.Controls	0.131	1	1
+CA30C.Once	0.358	1 2	10
+CA30C.Path	0.189	1 2	10
+CA30C.Program	0.127	1	1
+CA30C.Use	0.166	1 2	10
+CA30D.Controls	4.283	1	5
+CA30D.Exact	1.339	1	27
+CA30D.OfBlocks	0.256	1	1
+CA30D.Program	0.139	1	1
+CA30D.Triples	0.037	1	27
+CA30E.Best	0.034	1	24
+CA30E.Controls	2.083	1	19
+CA30E.Fewest	0.605	1	24
+CA30E.Grow	0.206	1	24
+CA30E.OfBlocks	0.558	1	24
+CA30E.Orders	0.568	1	24
+CA30E.Plan	0.092	1	24
+CA30E.Program	0.220	1	1
+CA30E.Right	2.032	1	24
+CA30F.Controls	4.456	1	3
+CA30F.Exact	1.240	1	1
+CA30F.Plan	0.089	1	3
+CA30F.Program	0.177	1	1
+CA30G.Controls	0.212	1	1
+CA30G.Exact	0.951	1	5
+CA30G.Program	0.172	1	5
+CA30G.Represent	0.165	1	5
+CA30H.Batch	0.196	1 2	11
+CA30H.Controls	0.160	1 2	5
+CA30H.Exact	0.655	1 2	11
+CA30H.Program	0.356	1	1
+CA30I.Controls	0.210	1	2
+CA30I.Cost	0.397	1	2
+CA30I.Exact	1.278	1 2	12
+CA30I.Known	0.081	1 2	12
+CA30I.Program	0.154	1	1
+CA30I.Reader	0.163	1 2	12
+CA30J.Controls	0.213	2	5
+CA30J.Exact	0.389	1 2	11
+CA30J.Program	0.136	2	5
+CA30J.Tied	0.101	1 2	12
+CA30K.Charge	2.648	1	11
+CA30K.Controls	0.555	1	11
+CA30K.Fresh	0.985	1	10
+CA30K.Identity	0.764	1	2
+CA30K.Pool	0.400	1	11
+CA30K.Program	0.366	1	1
+CA30L.Compared	0.096	2	3
+CA30L.Controls	0.892	2	1
+CA30L.Kept	0.217	2	7
+CA30L.Program	0.073	2	3
+CA30L.Right	1.433	2	6
+CA30M.Compared	0.046	2	1
+CA30M.Controls	3.035	2	1
+CA30M.Program	0.068	2	1
+CA30M.Returning	0.137	2	7
+CA30M.Right	3.448	2	6
+CA30N.Balance	0.950	1 2	4
+CA30N.Both	0.315	1 2	4
+CA30N.BothRight	1.592	1 2	4
+CA30N.Controls	0.264	1 2	3
+CA30N.Program	0.227	1	1
+CA30N.Session	0.129	1 2	4
+CA30N.SessionRight	0.077	1 2	4
+CA30O.Controls	0.304	1	1
+CA30O.Join	0.055	1 2	5
+CA30O.Program	0.119	1	1
+CA30O.Right	0.808	1 2	5
+CA30P.Controls	2.628	2	1
+CA30P.Exact	0.425	2	2
+CA30P.Program	0.187	2	1
+CA30P.Shared	0.155	2	2
+CA30Q.Controls	0.262	1 2	7
+CA30Q.Desk	0.145	1 2	9
+CA30Q.Exact	0.213	1 2	7
+CA30Q.Program	0.159	1 2	9
+CA30R.Controls	26.184	1	18
+CA30R.Ledger	0.207	1	23
+CA30R.Program	0.245	1	16
+CA30R.Right	2.703	1	22
+CA30R.Spend	0.239	1	22
+CA30S.Compared	0.105	2	1
+CA30S.Controls	3.581	2	1
+CA30S.Joined	0.135	2	6
+CA30S.Program	0.141	2	1
+CA30S.Right	0.883	2	5
+CA30T.Controls	0.222	2	1
+CA30T.Exact	0.158	2	1
+CA30T.Program	0.258	2	1
+CA30T.Switch	0.201	2	1
+CA31A.Charge	1.193	1 2	5
+CA31A.Controls	1.502	1 2	6
+CA31A.Program	0.096	1	1
+CA31A.Same	0.055	1 2	9
+CA31A.Stock	2.726	1 2	12
+CA31B.Controls	0.218	1	1
+CA31B.Desk	0.093	1	1
+CA31B.Program	0.032	1	1
+CA31B.Right	0.226	1	5
+CA31B.Settle	0.058	1	6
+CA31B.Visits	0.106	1	7
+CA31C.Controls	0.230	1	5
+CA31C.Hunt	1.477	1	7
+CA31C.Look	0.177	1	7
+CA31C.Program	0.262	1	7
+CA31C.Right	0.267	1	5
+CA31C.Use	0.092	1	7
+CA31D.Controls	25.823	1	16
+CA31D.Program	0.227	1	1
+CA31D.Right	7.467	1	18
+CA31D.Two	0.372	1	18
+CA31E.Controls	11.890	1	3
+CA31E.Once	0.499	1	17
+CA31E.Program	0.323	1	1
+CA31E.Resume	0.312	1	17
+CA31E.Right	0.391	1	4
+CA31E.Splits	0.956	1	17
+CA31F.Controls	0.307	1	2
+CA31F.Program	0.210	1	1
+CA31F.Right	1.587	1	12
+CA31F.Sweep	0.209	1	12
+CA31G.Combine	0.732	1	4
+CA31G.Controls	0.809	1	1
+CA31G.Exact	1.172	1	4
+CA31G.OfBlocks	0.571	1	4
+CA31G.Program	0.322	1	4
+CA31H.Chunks	0.082	1 2	9
+CA31H.Controls	1.404	1 2	4
+CA31H.Exact	0.357	1 2	9
+CA31H.Program	0.237	1	1
+CA31I.Controls	0.185	1	1
+CA31I.Cost	0.221	1	1
+CA31I.Exact	1.591	1 2	9
+CA31I.Place	0.175	1 2	11
+CA31I.Program	0.270	1	1
+CA31J.Batch	0.110	2	4
+CA31J.Controls	0.178	2	4
+CA31J.Exact	0.460	2	4
+CA31J.Program	0.071	2	1
+CA31K.Controls	0.214	1	1
+CA31K.Program	0.208	1	1
+CA31K.Rows	1.370	1	7
+CA31K.Same	1.165	1	1
+CA31K.Table	0.318	1	7
+CA31L.Common	0.199	1	9
+CA31L.Controls	0.236	1	9
+CA31L.Cover	0.982	1	9
+CA31L.Kept	3.942	1	9
+CA31L.Program	0.272	1	1
+CA31M.Adding	0.233	2	5
+CA31M.Compared	0.108	2	1
+CA31M.Controls	5.951	2	1
+CA31M.Program	0.126	2	1
+CA31M.Right	2.590	2	4
+CA31N.Controls	0.194	1 2	2
+CA31N.Program	0.226	1 2	3
+CA31N.Shelf	0.435	1 2	3
+CA31N.ShelfRight	0.719	1	1
+CA31O.Controls	0.172	2	4
+CA31O.Program	0.142	2	4
+CA31O.Right	1.096	2	4
+CA31O.Sequence	0.092	2	4
+CA31P.Controls	0.270	1	2
+CA31P.Hints	0.056	1	9
+CA31P.Program	0.259	1	1
+CA31P.Right	0.598	1	1
+CA31Q.Bound	0.636	1	6
+CA31Q.Controls	0.220	1	3
+CA31Q.Desk	0.164	1	3
+CA31Q.Join	0.077	1	5
+CA31Q.Program	0.124	1	5
+CA31Q.Right	0.371	1	4
+CA31R.Client	0.203	1	16
+CA31R.Controls	8.390	1	2
+CA31R.Program	0.353	1	1
+CA31R.Right	2.024	1	3
+CA31R.Splits	0.547	1	16
+CA31R.Tight	0.139	1	16
+CA31S.Agree	2.014	1	6
+CA31S.Controls	0.211	1	2
+CA31S.Counted	0.146	1	6
+CA31S.Program	0.201	1	1
+CA31T.Bridge	1.221	1 2	6
+CA31T.Controls	1.223	2	3
+CA31T.Exact	1.037	1 2	8
+CA31T.Index	0.574	1 2	8
+CA31T.Program	0.340	2	1
+CA31T.Readers	0.084	1 2	8
+CA32A.Controls	2.272	2	1
+CA32A.Exact	1.573	2	5
+CA32A.Loops	0.342	2	7
+CA32A.Problems	0.056	2	5
+CA32A.Sums	0.369	2	5
+CA32B.Charges	0.131	2	4
+CA32B.Controls	0.328	2	1
+CA32B.Dispatch	0.044	2	4
+CA32B.Prices	0.585	2	7
+CA32B.Program	0.061	2	1
+CA32C.Controls	0.186	1	1
+CA32C.Cost	0.407	1	5
+CA32C.Indexed	0.064	1	5
+CA32C.Look	0.243	1	1
+CA32C.Program	0.124	1	1
+CA32C.Same	0.840	1	5
+CA32D.Controls	0.936	1	8
+CA32D.Many	0.224	1	8
+CA32D.Program	0.395	1	1
+CA32D.Right	5.046	1	7
+CA32E.Apart	0.600	1	8
+CA32E.Controls	0.378	1	1
+CA32E.Program	0.281	1	1
+CA32E.Ready	0.214	1	8
+CA32E.Right	0.868	1	8
+CA32F.Controls	0.433	1	1
+CA32F.Program	0.264	1	1
+CA32F.Right	1.117	1	1
+CA32F.Sweeping	0.158	1	1
+CA32G.Controls	0.147	1	3
+CA32G.Exact	0.628	1	3
+CA32G.Product	0.086	1	3
+CA32G.Program	0.123	1	3
+CA32H.Controls	11.045	2	2
+CA32H.Exact	2.709	1 2	7
+CA32H.Levels	0.524	1 2	7
+CA32H.Pages	0.080	1 2	7
+CA32H.Program	0.444	2	1
+CA32H.Size	0.158	1 2	7
+CA32I.Codec	0.236	1 2	7
+CA32I.Controls	0.178	1 2	5
+CA32I.Program	0.184	1 2	7
+CA32I.Right	0.444	1 2	6
+CA32I.Saved	0.277	1 2	7
+CA32J.Controls	0.188	2	1
+CA32J.Exact	0.363	2	3
+CA32J.Pieces	0.101	2	3
+CA32J.Program	0.211	2	3
+CA32K.Agree	3.426	1	5
+CA32K.Controls	0.364	1	1
+CA32K.Index	0.075	1	5
+CA32K.Laws	0.940	1	5
+CA32K.Named	0.256	1	5
+CA32K.Program	0.231	1	1
+CA32K.Small	0.610	1	5
+CA32L.Controls	0.331	1	6
+CA32L.Kept	1.767	1	6
+CA32L.Program	0.262	1	1
+CA32L.Thrift	0.115	1	6
+CA32M.Controls	0.685	2	3
+CA32M.Moving	0.140	2	4
+CA32M.Program	0.168	2	3
+CA32M.Right	6.457	2	3
+CA32M.Steps	4.136	2	4
+CA32N.Controls	0.387	2	1
+CA32N.Program	0.198	1 2	2
+CA32N.Shelf	0.450	1 2	2
+CA32N.ShelfRight	1.206	1 2	2
+CA32O.Controls	0.201	2	3
+CA32O.Program	0.071	2	3
+CA32O.Right	0.833	2	3
+CA32O.Schedule	0.092	2	3
+CA32P.Controls	1.291	1	1
+CA32P.Escape	0.324	1	11
+CA32P.Four	0.765	1	10
+CA32P.Program	0.220	1	1
+CA32P.Right	15.377	1	10
+CA32Q.Bound	0.035	1	2
+CA32Q.Controls	0.230	1	2
+CA32Q.Credit	0.896	1	3
+CA32Q.Desk	0.092	1	2
+CA32Q.Join	0.072	1	4
+CA32Q.Metered	0.088	1	4
+CA32Q.Program	0.115	1	4
+CA32Q.Queries	2.767	1	4
+CA32Q.Right	0.450	1	3
+CA32R.Behind	0.885	1	6
+CA32R.Combined	0.163	1	7
+CA32R.Controls	2.467	1	5
+CA32R.Program	0.274	1	1
+CA32R.Right	1.022	1	6
+CA32S.Agree	1.934	1	4
+CA32S.Controls	0.303	1	2
+CA32S.Indexed	0.094	1	4
+CA32S.Program	0.301	1	1
+CA32T.Controls	7.741	1 2	4
+CA32T.Program	0.229	1 2	5
+CA32T.Reader	0.112	1 2	5
+CA32T.Right	2.281	1 2	5
+CA33A.Linked	2.042	2	3
+CA33A.Meaning	0.317	2	3
+CA33A.Order	0.278	2	3
+CA33A.Reflected	2.581	2	1
+CA33B.Controls	0.399	2	1
+CA33B.Draws	0.480	2	5
+CA33B.Exact	0.206	2	1
+CA33B.Loops	0.311	2	4
+CA33B.Members	0.366	2	2
+CA33B.Search	0.504	2	4
+CA33C.Controls	53.493	2	1
+CA33C.Program	0.076	2	1
+CA33C.Right	0.252	2	2
+CA33C.Written	0.074	2	2
+CA33D.Classes	0.195	1	5
+CA33D.Controls	0.758	1	5
+CA33D.Fourth	1.667	1	5
+CA33D.Program	0.311	1	1
+CA33D.Right	2.510	1	4
+CA33E.Client	0.216	1	5
+CA33E.Controls	0.715	1	5
+CA33E.Interval	0.049	1	5
+CA33E.Program	0.196	1	1
+CA33E.Right	21.050	1	5
+CA33E.Tight	1.327	1	5
+CA33F.Controls	4.451	1	1
+CA33F.Plain	1.165	1	3
+CA33F.Program	0.360	1	1
+CA33F.Rest	2.015	1	1
+CA33F.Right	2.635	1	3
+CA33F.Tail	0.466	1	4
+CA33G.Controls	0.215	1	2
+CA33G.Exact	1.036	1	2
+CA33G.Program	0.113	1	2
+CA33G.Sum	0.100	1	2
+CA33H.Controls	8.822	2	1
+CA33H.Exact	1.681	1 2	3
+CA33H.Pages	0.058	1 2	3
+CA33H.Policy	0.329	1 2	3
+CA33H.Program	0.300	2	1
+CA33I.Controls	0.168	2	2
+CA33I.Program	0.174	1 2	4
+CA33I.Right	34.367	1 2	4
+CA33I.Together	0.096	1 2	4
+CA33I.Whole	0.123	1 2	4
+CA33J.Controls	0.154	2	2
+CA33J.Exact	0.419	2	1
+CA33J.Program	0.254	2	2
+CA33J.Session	0.138	2	2
+CA33K.Agree	2.382	1	3
+CA33K.Controls	0.260	1	1
+CA33K.Families	0.472	1	3
+CA33K.Groups	1.099	1	3
+CA33K.Program	0.269	1	1
+CA33L.Bound	0.844	1	3
+CA33L.Controls	0.351	1	3
+CA33L.Kept	2.280	1	3
+CA33L.Program	0.214	1	1
+CA33L.Reclaim	0.608	1	3
+CA33L.Wishes	0.202	1	3
+CA33M.Controls	1.190	2	2
+CA33M.Lengths	0.370	2	3
+CA33M.Planning	0.057	2	3
+CA33M.Program	0.105	2	2
+CA33M.Reach	2.789	2	2
+CA33M.Right	1.087	2	2
+CA33N.Controls	0.071	1	1
+CA33N.Equal	0.066	1 2	3
+CA33N.Program	0.046	1	1
+CA33N.Shelf	0.234	1	1
+CA33N.ShelfRight	0.388	1	1
+CA33O.Adaptive	0.123	2	2
+CA33O.Controls	0.168	2	2
+CA33O.Program	0.136	2	2
+CA33O.Right	1.200	2	2
+CA33P.Controls	0.088	1	1
+CA33P.Program	0.144	1	1
+CA33P.Queries	2.612	1	1
+CA33P.Right	0.115	1	1
+CA33P.Rule	0.059	1	1
+CA33Q.Mapped	0.206	2	2
+CA33Q.Names	0.611	2	4
+CA33Q.Needed	0.168	2	2
+CA33Q.Yielded	0.145	2	1
+CA33R.Certificate	0.367	1	3
+CA33R.Controls	1.649	1	3
+CA33R.Program	0.453	1	2
+CA33R.Right	3.464	1	1
+CA33R.Stop	1.710	1	3
+CA33S.Accounting	4.415	1	2
+CA33S.Agree	2.311	1	2
+CA33S.Controls	0.243	1	2
+CA33S.Counted	1.802	1	2
+CA33S.Program	0.300	1	1
+CA33S.Settled	1.819	1	2
+CA33S.Shared	0.787	1	2
+CA33S.Wished	0.317	1	2
+CA33T.Controls	21.856	2	1
+CA33T.Many	0.060	1 2	2
+CA33T.Program	0.068	1 2	2
+CA33T.Right	0.411	1 2	2
+CA34A.Asked	0.380	2	2
+CA34A.Bundle	0.432	2	2
+CA34A.Controls	0.126	2	1
+CA34A.Settled	0.488	2	2
+CA34A.Shared	0.480	2	1
+CA34B.Agree	0.311	2	2
+CA34B.Derived	0.379	2	1
+CA34B.Needed	1.221	2	1
+CA34B.Sites	34.635	2	2
+CA34C.Balanced	0.078	2	1
+CA34C.Controls	56.079	2	1
+CA34C.Equal	0.425	2	1
+CA34C.Program	0.078	2	1
+CA34D.Controls	0.494	1	1
+CA34D.Finite	0.773	1	1
+CA34D.Right	3.217	1	1
+CA34D.Same	1.247	1	1
+CA34D.Sets	1.705	1	1
+CA34E.Closed	0.281	1	2
+CA34E.Controls	0.246	1	1
+CA34E.Four	2.404	1	2
+CA34E.Right	0.619	1	2
+CA34F.Bound	0.461	1	2
+CA34F.Controls	0.544	1	1
+CA34F.Fibres	0.497	1	2
+CA34F.Filter	0.036	1	2
+CA34F.Program	0.047	1	1
+CA34F.Right	2.022	1	2
+CA34F.Third	0.121	1	2
+CA34G.Controls	0.534	1	1
+CA34G.Exact	2.040	1	1
+CA34G.Forests	0.309	1	1
+CA34G.Program	0.077	1	1
+CA34H.Cliques	0.111	1	2
+CA34H.Controls	0.563	1	2
+CA34H.Covers	1.620	1	1
+CA34H.Program	0.409	1	1
+CA34H.Right	2.542	1	2
+CA34I.Before	0.117	2	1
+CA34I.Connector	0.396	2	1
+CA34I.Controls	0.122	2	1
+CA34I.Guide	0.059	2	1
+CA34I.Same	1.698	2	1
+CA34J.Controls	0.203	2	1
+CA34J.Exact	1.101	2	1
+CA34J.Owner	0.150	2	1
+CA34J.Program	0.256	2	1
+CA34K.Controls	0.706	1	1
+CA34K.Key	1.394	1	2
+CA34K.Once	0.472	1	2
+CA34K.Right	0.455	1	2
+CA34L.Controls	0.379	1	1
+CA34L.Kept	3.112	1	1
+CA34L.Normal	1.153	1	1
+CA34L.Program	0.323	1	1
+CA34L.Tidy	0.147	1	1
+CA34M.Cheapest	0.684	2	1
+CA34M.Controls	1.037	2	1
+CA34M.Desk	2.488	2	1
+CA34M.Program	0.041	2	1
+CA34M.Right	0.514	2	1
+CA34M.Schedules	0.028	2	1
+CA34N.Before	0.014	2	1
+CA34N.Controls	0.112	2	1
+CA34N.Program	0.064	2	1
+CA34N.Restore	0.039	1 2	2
+CA34N.Right	2.161	1 2	2
+CA34O.Budgeted	0.133	2	1
+CA34O.Controls	0.218	2	1
+CA34O.Program	0.109	2	1
+CA34O.Right	2.031	2	1
+CA34P.Controls	0.071	1	1
+CA34P.Program	0.237	1	1
+CA34P.Questions	0.065	1	1
+CA34P.Right	0.177	1	1
+CA34P.Target	0.070	1	1
+CA34Q.Fails	0.408	2	1
+CA34Q.Mapped	2.385	2	1
+CA34Q.Separate	0.367	2	1
+CA34R.Controls	0.282	1	1
+CA34R.Ends	3.457	1	1
+CA34R.Right	17.256	1	1
+CA34R.Room	2.543	1	1
+CA34R.Zero	0.049	1	1
+CA34S.Certificate	0.637	1	1
+CA34S.Controls	2.595	1	1
+CA34S.Program	0.450	1	1
+CA34S.Right	5.182	1	1
+CA34T.Controls	0.245	1	1
+CA34T.Once	7.079	1	1
+CA34T.Program	0.100	1	1
+CA34T.Right	30.379	1	1
+CA9A.Canonical	0.049	1	1
+CA9A.Labels	0.264	1	1
+CA9A.Naturals	0.465	1	1
+CA9A.Products	0.323	1	1
+CA9B.Clients	0.188	1 2	10
+CA9B.Contract	0.027	1 2	10
+CA9B.Controls	0.878	2	1
+CA9B.Enumerations	0.255	2	1
+CA9B.Examples	0.080	2	1
+CA9B.Histories	0.427	2	1
+CA9B.Joint	0.047	2	1
+CA9B.Keys	0.035	1 2	10
+CA9B.Laws	0.185	1 2	10
+CA9B.Normal	0.671	2	1
+CA9B.Script	0.108	2	1
+CA9B.ScriptProof	0.059	2	1
+CA9B.Stores	0.066	1 2	10
+CA9C.Bridge	2.461	1 2	7
+CA9C.Cases	0.461	1 2	7
+CA9C.Lists	0.952	1 2	101
+CA9C.Observers	0.076	1 2	99
+CA9C.Pairs	1.078	1 2	101
+CA9C.Partial	0.778	1 2	101
+CA9C.Universal	1.211	1 2	9
+Controls	0.168	2	0
+Coverage	27.538	1 2	0
+Everything	0.798	1 2	0
+Interface.Choice	0.033	1 2	0
+Kics.Bag	0.711	1 2	0
+Kics.Base	0.062	1 2	0
+Kics.Counting	0.085	2	0
+Kics.Examples	15.180	1 2	0
+Kics.Lift	0.912	1 2	0
+Kics.Outcome	0.011	1 2	0
+Kics.Runtime	0.427	1 2	0
+Kics.Sharing	0.056	2	0
+Kics.Source	0.012	1 2	0
+Kics.Supplies	0.182	1 2	0
+Kics.Tests	1.004	2	0
+Kics.Types	0.069	1 2	0
+Link.Alike	20.967	1 2	0
+Link.Along	0.347	1 2	0
+Link.Caller	1.422	2	0
+Link.Certify	0.665	1 2	0
+Link.Component	4.020	2	0
+Link.Correct	0.934	1 2	0
+Link.Covers	14.390	1 2	0
+Link.Decided	21.454	1 2	0
+Link.Derive	0.251	1 2	0
+Link.Double	2.439	2	0
+Link.Evidence	0.129	1 2	0
+Link.Faults	0.120	2	0
+Link.Finds	13.546	1 2	0
+Link.Follow	0.599	1 2	0
+Link.OneWay	22.667	1 2	0
+Link.Places	0.334	1 2	0
+Link.Read	0.935	1 2	0
+Link.Reify	0.379	1 2	0
+Link.Runs	3.047	2	0
+Link.Spine	0.540	1 2	0
+Link.Statement	0.159	1 2	0
+Link.States	0.152	1 2	0
+Link.Translate	0.399	1 2	0
+Meaning.Answers	1.877	1 2	0
+Meaning.Approximation	0.693	1 2	0
+Meaning.Contract	0.125	1 2	0
+Meaning.Decisions	18.843	1 2	0
+Meaning.Demand	0.492	1 2	0
+Meaning.Narrow	3.170	1 2	0
+Meaning.Unfold	0.272	1 2	0
+Orders	0.215	1 2	0
+Plain	0.071	2	0
+Reading	0.065	2	0
+Reuse	7.694	2	0
+Saved.Check	0.573	2	21
+Saved.Coins	0.761	2	20
+Saved.Controls	0.379	2	19
+Saved.Driver	0.310	2	20
+Saved.FundedControls	0.270	2	1
+Saved.FundedRight	0.147	2	1
+Saved.Header	0.104	2	21
+Saved.HeaderRight	0.443	2	21
+Saved.Opening	0.095	2	21
+Saved.OpeningRight	0.541	2	20
+Saved.Print	0.228	2	21
+Saved.Program	0.041	2	20
+Saved.Replies	0.073	2	20
+Saved.RepliesRight	0.557	2	1
+Search.Certificate	0.189	1 2	0
+Search.Consumer	2.116	2	0
+Search.Positions	0.062	1 2	0
+Search.Programs	0.029	1 2	0
+Search.Sources	0.023	1 2	0
+Search.UpTo	0.559	1 2	0
+SearchCertified	0.045	2	0
+Translated	13.238	1 2	0

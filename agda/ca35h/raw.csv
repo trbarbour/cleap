@@ -1,0 +1,218 @@
+round,request,looks and way,elapsed ms,allocated MB
+1,14 + 13 + 13 planes,1 | carried along,944.274,843.788
+1,14 + 13 + 13 planes,1 | made afresh,985.592,849.716
+1,14 + 13 + 13 planes,10 | carried along,944.254,843.862
+1,14 + 13 + 13 planes,10 | made afresh,1162.426,870.793
+1,14 + 13 + 13 planes,100 | carried along,1032.028,847.890
+1,14 + 13 + 13 planes,100 | made afresh,2964.477,1099.808
+1,the planes beside a wheel of 5 blocks and a hub,1 | carried along,1462.325,1448.400
+1,the planes beside a wheel of 5 blocks and a hub,1 | made afresh,1326.758,1454.425
+1,the planes beside a wheel of 5 blocks and a hub,10 | carried along,1339.423,1448.443
+1,the planes beside a wheel of 5 blocks and a hub,10 | made afresh,1545.515,1475.890
+1,the planes beside a wheel of 5 blocks and a hub,100 | carried along,1348.845,1625.293
+1,the planes beside a wheel of 5 blocks and a hub,100 | made afresh,3639.620,1887.710
+1,the planes and a newer block that crosses them,1 | carried along,809.417,925.646
+1,the planes and a newer block that crosses them,1 | made afresh,805.976,925.761
+1,the planes and a newer block that crosses them,10 | carried along,802.617,925.692
+1,the planes and a newer block that crosses them,10 | made afresh,827.797,926.318
+1,the planes and a newer block that crosses them,100 | carried along,831.019,1019.282
+1,the planes and a newer block that crosses them,100 | made afresh,900.362,1037.720
+1,the planes and an older block that crosses them,1 | carried along,965.333,989.106
+1,the planes and an older block that crosses them,1 | made afresh,1070.727,989.338
+1,the planes and an older block that crosses them,10 | carried along,967.624,989.160
+1,the planes and an older block that crosses them,10 | made afresh,962.907,990.429
+1,the planes and an older block that crosses them,100 | carried along,972.278,1109.614
+1,the planes and an older block that crosses them,100 | made afresh,1070.838,1138.214
+1,start and stop,- | -,0.720,0.073
+1,a wheel of 39 blocks and a hub,1 | carried along,48.977,122.969
+1,a wheel of 39 blocks and a hub,1 | made afresh,44.205,123.383
+1,a wheel of 39 blocks and a hub,10 | carried along,48.909,123.005
+1,a wheel of 39 blocks and a hub,10 | made afresh,50.388,125.305
+1,a wheel of 39 blocks and a hub,100 | carried along,42.887,123.666
+1,a wheel of 39 blocks and a hub,100 | made afresh,117.686,144.818
+2,the planes beside a wheel of 5 blocks and a hub,1 | made afresh,1314.320,1454.425
+2,the planes beside a wheel of 5 blocks and a hub,10 | carried along,1257.929,1448.443
+2,the planes beside a wheel of 5 blocks and a hub,10 | made afresh,1521.127,1475.890
+2,the planes beside a wheel of 5 blocks and a hub,100 | carried along,1300.061,1625.293
+2,the planes beside a wheel of 5 blocks and a hub,100 | made afresh,3599.041,1887.710
+2,the planes and a newer block that crosses them,1 | carried along,816.189,925.646
+2,the planes and a newer block that crosses them,1 | made afresh,913.280,925.761
+2,the planes and a newer block that crosses them,10 | carried along,817.844,925.692
+2,the planes and a newer block that crosses them,10 | made afresh,1173.971,926.318
+2,the planes and a newer block that crosses them,100 | carried along,844.363,1019.282
+2,the planes and a newer block that crosses them,100 | made afresh,841.338,1037.720
+2,the planes and an older block that crosses them,1 | carried along,968.817,989.106
+2,the planes and an older block that crosses them,1 | made afresh,965.564,989.338
+2,the planes and an older block that crosses them,10 | carried along,963.142,989.160
+2,the planes and an older block that crosses them,10 | made afresh,1000.759,990.429
+2,the planes and an older block that crosses them,100 | carried along,979.859,1109.614
+2,the planes and an older block that crosses them,100 | made afresh,1014.609,1138.214
+2,start and stop,- | -,0.889,0.073
+2,a wheel of 39 blocks and a hub,1 | carried along,43.172,122.969
+2,a wheel of 39 blocks and a hub,1 | made afresh,44.759,123.383
+2,a wheel of 39 blocks and a hub,10 | carried along,43.088,123.005
+2,a wheel of 39 blocks and a hub,10 | made afresh,47.371,125.305
+2,a wheel of 39 blocks and a hub,100 | carried along,44.486,123.666
+2,a wheel of 39 blocks and a hub,100 | made afresh,103.574,144.818
+2,14 + 13 + 13 planes,1 | carried along,954.823,843.788
+2,14 + 13 + 13 planes,1 | made afresh,987.089,849.716
+2,14 + 13 + 13 planes,10 | carried along,938.974,843.862
+2,14 + 13 + 13 planes,10 | made afresh,1154.017,870.793
+2,14 + 13 + 13 planes,100 | carried along,949.157,847.890
+2,14 + 13 + 13 planes,100 | made afresh,2929.090,1099.808
+2,the planes beside a wheel of 5 blocks and a hub,1 | carried along,1267.115,1448.400
+3,the planes and a newer block that crosses them,10 | carried along,818.614,925.692
+3,the planes and a newer block that crosses them,10 | made afresh,825.870,926.318
+3,the planes and a newer block that crosses them,100 | carried along,849.008,1019.282
+3,the planes and a newer block that crosses them,100 | made afresh,845.136,1037.720
+3,the planes and an older block that crosses them,1 | carried along,969.221,989.106
+3,the planes and an older block that crosses them,1 | made afresh,987.188,989.338
+3,the planes and an older block that crosses them,10 | carried along,963.703,989.160
+3,the planes and an older block that crosses them,10 | made afresh,1034.420,990.429
+3,the planes and an older block that crosses them,100 | carried along,989.828,1109.614
+3,the planes and an older block that crosses them,100 | made afresh,1016.839,1138.214
+3,start and stop,- | -,1.266,0.073
+3,a wheel of 39 blocks and a hub,1 | carried along,62.992,122.969
+3,a wheel of 39 blocks and a hub,1 | made afresh,59.238,123.383
+3,a wheel of 39 blocks and a hub,10 | carried along,62.715,123.005
+3,a wheel of 39 blocks and a hub,10 | made afresh,52.525,125.305
+3,a wheel of 39 blocks and a hub,100 | carried along,50.362,123.666
+3,a wheel of 39 blocks and a hub,100 | made afresh,140.791,144.818
+3,14 + 13 + 13 planes,1 | carried along,965.532,843.788
+3,14 + 13 + 13 planes,1 | made afresh,1395.044,849.716
+3,14 + 13 + 13 planes,10 | carried along,1019.946,843.862
+3,14 + 13 + 13 planes,10 | made afresh,1661.610,870.793
+3,14 + 13 + 13 planes,100 | carried along,1025.937,847.890
+3,14 + 13 + 13 planes,100 | made afresh,3058.250,1099.808
+3,the planes beside a wheel of 5 blocks and a hub,1 | carried along,1324.055,1448.400
+3,the planes beside a wheel of 5 blocks and a hub,1 | made afresh,1334.156,1454.425
+3,the planes beside a wheel of 5 blocks and a hub,10 | carried along,1261.708,1448.443
+3,the planes beside a wheel of 5 blocks and a hub,10 | made afresh,1525.937,1475.890
+3,the planes beside a wheel of 5 blocks and a hub,100 | carried along,1297.640,1625.293
+3,the planes beside a wheel of 5 blocks and a hub,100 | made afresh,3647.206,1887.710
+3,the planes and a newer block that crosses them,1 | carried along,826.951,925.646
+3,the planes and a newer block that crosses them,1 | made afresh,825.606,925.761
+4,the planes and an older block that crosses them,10 | made afresh,981.154,990.429
+4,the planes and an older block that crosses them,100 | carried along,1013.288,1109.614
+4,the planes and an older block that crosses them,100 | made afresh,1151.795,1138.214
+4,start and stop,- | -,1.190,0.073
+4,a wheel of 39 blocks and a hub,1 | carried along,62.866,122.969
+4,a wheel of 39 blocks and a hub,1 | made afresh,46.211,123.383
+4,a wheel of 39 blocks and a hub,10 | carried along,44.599,123.005
+4,a wheel of 39 blocks and a hub,10 | made afresh,52.037,125.305
+4,a wheel of 39 blocks and a hub,100 | carried along,46.624,123.666
+4,a wheel of 39 blocks and a hub,100 | made afresh,106.462,144.818
+4,14 + 13 + 13 planes,1 | carried along,973.974,843.788
+4,14 + 13 + 13 planes,1 | made afresh,1090.510,849.716
+4,14 + 13 + 13 planes,10 | carried along,1329.847,843.862
+4,14 + 13 + 13 planes,10 | made afresh,1307.443,870.793
+4,14 + 13 + 13 planes,100 | carried along,1020.876,847.890
+4,14 + 13 + 13 planes,100 | made afresh,3832.775,1099.808
+4,the planes beside a wheel of 5 blocks and a hub,1 | carried along,1307.054,1448.400
+4,the planes beside a wheel of 5 blocks and a hub,1 | made afresh,1349.522,1454.425
+4,the planes beside a wheel of 5 blocks and a hub,10 | carried along,1256.541,1448.443
+4,the planes beside a wheel of 5 blocks and a hub,10 | made afresh,1519.946,1475.890
+4,the planes beside a wheel of 5 blocks and a hub,100 | carried along,1303.796,1625.293
+4,the planes beside a wheel of 5 blocks and a hub,100 | made afresh,3669.343,1887.710
+4,the planes and a newer block that crosses them,1 | carried along,832.115,925.646
+4,the planes and a newer block that crosses them,1 | made afresh,814.012,925.761
+4,the planes and a newer block that crosses them,10 | carried along,814.810,925.692
+4,the planes and a newer block that crosses them,10 | made afresh,813.890,926.318
+4,the planes and a newer block that crosses them,100 | carried along,923.608,1019.282
+4,the planes and a newer block that crosses them,100 | made afresh,911.195,1037.720
+4,the planes and an older block that crosses them,1 | carried along,1446.265,989.106
+4,the planes and an older block that crosses them,1 | made afresh,1031.173,989.338
+4,the planes and an older block that crosses them,10 | carried along,1215.986,989.160
+5,a wheel of 39 blocks and a hub,10 | made afresh,51.946,125.305
+5,a wheel of 39 blocks and a hub,100 | carried along,62.522,123.666
+5,a wheel of 39 blocks and a hub,100 | made afresh,109.093,144.818
+5,14 + 13 + 13 planes,1 | carried along,963.310,843.788
+5,14 + 13 + 13 planes,1 | made afresh,1039.685,849.716
+5,14 + 13 + 13 planes,10 | carried along,991.844,843.862
+5,14 + 13 + 13 planes,10 | made afresh,1159.277,870.793
+5,14 + 13 + 13 planes,100 | carried along,1357.574,847.890
+5,14 + 13 + 13 planes,100 | made afresh,2886.786,1099.808
+5,the planes beside a wheel of 5 blocks and a hub,1 | carried along,1427.297,1448.400
+5,the planes beside a wheel of 5 blocks and a hub,1 | made afresh,1364.362,1454.425
+5,the planes beside a wheel of 5 blocks and a hub,10 | carried along,1326.409,1448.443
+5,the planes beside a wheel of 5 blocks and a hub,10 | made afresh,1529.948,1475.890
+5,the planes beside a wheel of 5 blocks and a hub,100 | carried along,1296.026,1625.293
+5,the planes beside a wheel of 5 blocks and a hub,100 | made afresh,3634.512,1887.710
+5,the planes and a newer block that crosses them,1 | carried along,844.293,925.646
+5,the planes and a newer block that crosses them,1 | made afresh,819.300,925.761
+5,the planes and a newer block that crosses them,10 | carried along,814.992,925.692
+5,the planes and a newer block that crosses them,10 | made afresh,838.784,926.318
+5,the planes and a newer block that crosses them,100 | carried along,828.830,1019.282
+5,the planes and a newer block that crosses them,100 | made afresh,862.055,1037.720
+5,the planes and an older block that crosses them,1 | carried along,971.364,989.106
+5,the planes and an older block that crosses them,1 | made afresh,1005.039,989.338
+5,the planes and an older block that crosses them,10 | carried along,996.597,989.160
+5,the planes and an older block that crosses them,10 | made afresh,996.203,990.429
+5,the planes and an older block that crosses them,100 | carried along,1006.501,1109.614
+5,the planes and an older block that crosses them,100 | made afresh,1368.647,1138.214
+5,start and stop,- | -,0.972,0.073
+5,a wheel of 39 blocks and a hub,1 | carried along,48.317,122.969
+5,a wheel of 39 blocks and a hub,1 | made afresh,66.362,123.383
+5,a wheel of 39 blocks and a hub,10 | carried along,71.734,123.005
+6,14 + 13 + 13 planes,100 | carried along,1404.601,847.890
+6,14 + 13 + 13 planes,100 | made afresh,3321.974,1099.808
+6,the planes beside a wheel of 5 blocks and a hub,1 | carried along,1264.021,1448.400
+6,the planes beside a wheel of 5 blocks and a hub,1 | made afresh,1321.307,1454.425
+6,the planes beside a wheel of 5 blocks and a hub,10 | carried along,1562.112,1448.443
+6,the planes beside a wheel of 5 blocks and a hub,10 | made afresh,1534.990,1475.890
+6,the planes beside a wheel of 5 blocks and a hub,100 | carried along,1311.704,1625.293
+6,the planes beside a wheel of 5 blocks and a hub,100 | made afresh,3718.943,1887.710
+6,the planes and a newer block that crosses them,1 | carried along,1171.334,925.646
+6,the planes and a newer block that crosses them,1 | made afresh,999.942,925.761
+6,the planes and a newer block that crosses them,10 | carried along,1145.387,925.692
+6,the planes and a newer block that crosses them,10 | made afresh,987.310,926.318
+6,the planes and a newer block that crosses them,100 | carried along,842.899,1019.282
+6,the planes and a newer block that crosses them,100 | made afresh,876.553,1037.720
+6,the planes and an older block that crosses them,1 | carried along,996.156,989.106
+6,the planes and an older block that crosses them,1 | made afresh,987.766,989.338
+6,the planes and an older block that crosses them,10 | carried along,986.631,989.160
+6,the planes and an older block that crosses them,10 | made afresh,1042.039,990.429
+6,the planes and an older block that crosses them,100 | carried along,1224.113,1109.614
+6,the planes and an older block that crosses them,100 | made afresh,1421.168,1138.214
+6,start and stop,- | -,1.323,0.073
+6,a wheel of 39 blocks and a hub,1 | carried along,45.200,122.969
+6,a wheel of 39 blocks and a hub,1 | made afresh,48.738,123.383
+6,a wheel of 39 blocks and a hub,10 | carried along,54.339,123.005
+6,a wheel of 39 blocks and a hub,10 | made afresh,51.419,125.305
+6,a wheel of 39 blocks and a hub,100 | carried along,61.070,123.666
+6,a wheel of 39 blocks and a hub,100 | made afresh,104.663,144.818
+6,14 + 13 + 13 planes,1 | carried along,977.750,843.788
+6,14 + 13 + 13 planes,1 | made afresh,1176.098,849.716
+6,14 + 13 + 13 planes,10 | carried along,1415.018,843.862
+6,14 + 13 + 13 planes,10 | made afresh,1170.323,870.793
+7,the planes beside a wheel of 5 blocks and a hub,100 | made afresh,4006.350,1887.710
+7,the planes and a newer block that crosses them,1 | carried along,856.785,925.646
+7,the planes and a newer block that crosses them,1 | made afresh,838.480,925.761
+7,the planes and a newer block that crosses them,10 | carried along,872.254,925.692
+7,the planes and a newer block that crosses them,10 | made afresh,841.715,926.318
+7,the planes and a newer block that crosses them,100 | carried along,850.653,1019.282
+7,the planes and a newer block that crosses them,100 | made afresh,837.764,1037.720
+7,the planes and an older block that crosses them,1 | carried along,971.499,989.106
+7,the planes and an older block that crosses them,1 | made afresh,1002.452,989.338
+7,the planes and an older block that crosses them,10 | carried along,981.804,989.160
+7,the planes and an older block that crosses them,10 | made afresh,981.534,990.429
+7,the planes and an older block that crosses them,100 | carried along,994.550,1109.614
+7,the planes and an older block that crosses them,100 | made afresh,1228.563,1138.214
+7,start and stop,- | -,0.890,0.073
+7,a wheel of 39 blocks and a hub,1 | carried along,60.182,122.969
+7,a wheel of 39 blocks and a hub,1 | made afresh,51.129,123.383
+7,a wheel of 39 blocks and a hub,10 | carried along,42.339,123.005
+7,a wheel of 39 blocks and a hub,10 | made afresh,50.358,125.305
+7,a wheel of 39 blocks and a hub,100 | carried along,43.256,123.666
+7,a wheel of 39 blocks and a hub,100 | made afresh,107.070,144.818
+7,14 + 13 + 13 planes,1 | carried along,1010.296,843.788
+7,14 + 13 + 13 planes,1 | made afresh,992.885,849.716
+7,14 + 13 + 13 planes,10 | carried along,1032.871,843.862
+7,14 + 13 + 13 planes,10 | made afresh,1205.646,870.793
+7,14 + 13 + 13 planes,100 | carried along,1099.207,847.890
+7,14 + 13 + 13 planes,100 | made afresh,2941.125,1099.808
+7,the planes beside a wheel of 5 blocks and a hub,1 | carried along,1280.131,1448.400
+7,the planes beside a wheel of 5 blocks and a hub,1 | made afresh,1429.870,1454.425
+7,the planes beside a wheel of 5 blocks and a hub,10 | carried along,1354.683,1448.443
+7,the planes beside a wheel of 5 blocks and a hub,10 | made afresh,2270.986,1475.890
+7,the planes beside a wheel of 5 blocks and a hub,100 | carried along,1904.694,1625.293
