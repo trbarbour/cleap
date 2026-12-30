@@ -49,7 +49,7 @@ PROOF: Final = "a proof about data; not entered more often for a larger number"
 ONCE: Final = "takes off one, once"
 
 JUDGED: Final = {
-    "Kics.Bag._≟_": EQUAL, "CA31I.Place.same-nat": EQUAL,
+    "Kics.Bag._≟_": EQUAL,
     "CA14C.Contract.≤-or-more": ORDER, "CA15E.Prune.at-most": ORDER, "CA18B.Numbers.greater": ORDER, "CA18B.Numbers.lesser": ORDER, "CA27M.Account.bigger": ORDER,
     "Search.Programs.numᴸ": VALUE,
     **dict.fromkeys(("CA22O.Search.Walk.walkC", "CA23G.Cursor._.later-on", "CA23R.Streams.throughC", "CA28M.Work.survey", "CA28M.Work.surveyC", "CA29M.Making._.make", "CA29M.Making._.makeC",

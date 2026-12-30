@@ -7,6 +7,7 @@
 -- of the solver. A `Slip` is a place with its fuel and decisions as data, to be compared when it comes back.
 module CA31I.Place where
 
+open import Agda.Builtin.Nat using (_==_)
 open import Kics.Base
 open import Kics.Runtime using (ID ; Decisions ; Status ; sameID ; _≤_)
 open import CA11C.Compressed using (at)
@@ -141,11 +142,9 @@ record Slip : Set where
 written-out : {A : Set} (f : Nat) (δ : Decisions) {p : Plan A} → Place f δ p → Slip
 written-out f δ (place π bs) = slip f δ π bs
 
+-- The builtin, so that a fuel of any size is compared in one step
 same-nat : Nat → Nat → Bool
-same-nat zero    zero    = true
-same-nat zero    (suc _) = false
-same-nat (suc _) zero    = false
-same-nat (suc a) (suc b) = same-nat a b
+same-nat = _==_
 
 same-given : Decisions → Decisions → Bool
 same-given []            []            = true
