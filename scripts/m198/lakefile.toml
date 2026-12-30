@@ -1,0 +1,15 @@
+# Step M198: a partial repair as intervals, outside the build. `measure.py` says how to use it.
+name = "M198"
+defaultTargets = ["Trial"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Trial"

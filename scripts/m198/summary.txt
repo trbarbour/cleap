@@ -1,0 +1,34 @@
+## 5668 lines
+
+any, command: plain yes 257, plain no 481, complete 962, lines that are complete 481, the same line 481
+any, steps4: plain yes 257, plain no 481, complete 698, lines that are complete 309, the same line 309, enough 115, open alternatives 333, alternatives with different reasons 0, a gap that its last question doesn't cover 244, a second search ran in a gap 0, nothing known 132, bound 17
+any, bits4: plain yes 257, plain no 481, nothing known 796, open alternatives 2033, alternatives with different reasons 0, a gap that its last question doesn't cover 836, a second search ran in a gap 0, complete 93, lines that are complete 19, the same line 19, enough 73
+any, rounds1: plain yes 257, plain no 481, complete 835, lines that are complete 384, the same line 384, enough 89, open alternatives 191, alternatives with different reasons 0, a gap that its last question doesn't cover 105, a second search ran in a gap 126, nothing known 28, bound 10
+value, command: plain no 403, complete 806, lines that are complete 403, the same line 403, plain yes 52
+value, steps4: plain no 403, complete 663, lines that are complete 317, the same line 317, nothing known 86, open alternatives 154, alternatives with different reasons 0, a gap that its last question doesn't cover 136, a second search ran in a gap 0, enough 50, plain yes 52, bound 7
+value, bits4: plain no 403, nothing known 706, open alternatives 1699, alternatives with different reasons 0, a gap that its last question doesn't cover 708, a second search ran in a gap 0, complete 76, lines that are complete 13, the same line 13, plain yes 52, enough 24
+value, rounds1: plain no 403, complete 779, lines that are complete 380, the same line 380, plain yes 52, enough 6, open alternatives 28, alternatives with different reasons 0, a gap that its last question doesn't cover 24, a second search ran in a gap 27, bound 10, nothing known 11
+choice, command: plain no 448, complete 839, lines that are complete 397, the same line 397, enough 32, open alternatives 57, alternatives with different reasons 0, a gap that its last question doesn't cover 54, a second search ran in a gap 18, bound 17, nothing known 8
+alone, command: plain no 336, complete 630, lines that are complete 298, the same line 298, bound 34, open alternatives 42, alternatives with different reasons 0, a gap that its last question doesn't cover 40, a second search ran in a gap 14, nothing known 8
+one, command: plain no 112, complete 213, lines that are complete 103, the same line 103, nothing known 4, open alternatives 11, alternatives with different reasons 0, a gap that its last question doesn't cover 11, a second search ran in a gap 1, bound 7
+
+34586 questions, 9437 stopped (242 of them asked again in the same words, and stopped again): {'no second search: table': 7674, 'no second search: steps': 1179, 'both searches stopped': 583, 'no second search: complete': 1}
+wrong lists of limits: 46583, noticed 46583; wrong intervals: 6818, noticed 6818
+directions where the command leaves out a number that it found: {'any': 49}
+  any, steps4: a number that the command leaves out: 31, first ['any M171 shared 6 9 0, needMon, steps4 less: 0', 'any M171 shared 6 9 2, needMon, steps4 less: 0', 'any M171 shared 6 11 0, needMon, steps4 less: 0', 'any M171 shared 7 9 0, needMon, steps4 less: 0', 'any M171 shared 7 9 2, needMon, steps4 less: 0', 'any M171 shared 7 11 0, needMon, steps4 less: 0']
+  any, rounds1: a number that the command leaves out: 18, first ['any M171 crates 7, size, rounds1 up: 18', 'any M171 crates 8, size, rounds1 up: 18', 'any M171 crates 8, size, rounds1 less: 6', 'any M171 crates 9, size, rounds1 up: 18', 'any M171 crates 9, size, rounds1 less: 6', 'any M171 crates 10, size, rounds1 up: 18']
+complete here and undecided for the command, since no number is left between today's and the one that is enough, or below 0:
+  any, bits4: 55, first ['any ride ride 5 0, most, bits4 less', 'any ride ride 8 0, most, bits4 less', 'any ride ride 9 0, most, bits4 less', 'any ride ride 13 0, most, bits4 less']
+  any, steps4: 27, first ['any boxes boxes 7, size, steps4 less', 'any boxes boxes 9, size, steps4 up', 'any boxes boxes 11, size, steps4 less', 'any boxes boxes 17, size, steps4 up']
+  any, rounds1: 19, first ['any boxes boxes 7, size, rounds1 less', 'any boxes boxes 9, size, rounds1 up', 'any boxes boxes 11, size, rounds1 less', 'any boxes boxes 17, size, rounds1 up']
+  value, bits4: 50, first ['value boxes boxes 0 = 0, size, bits4 less', 'value boxes boxes 0 = 4, size, bits4 less', 'value turned turned 0 = 2, size, bits4 less', 'value rest rest 0 = 4, stock, bits4 less']
+  value, steps4: 15, first ['value boxes boxes 13 = 2, size, steps4 less', 'value turned turned 21 = 4, size, steps4 less', 'value pairUp pairUp 0 9 = 1, lo, steps4 less', 'value pairUp pairUp 0 12 = 1, lo, steps4 less']
+  value, rounds1: 3, first ['value pairUp pairUp 0 9 = 1, lo, rounds1 less', 'value pairUp pairUp 0 12 = 1, lo, rounds1 less', 'value random g5 1 11 = 2, p, rounds1 less']
+
+the command's line isn't the one from the intervals: 0
+wrong: 0
+
+## Times, medians of three, ms
+
+336 lines: the command's middle 227, all 201.4 s; with intervals middle 244, all 199.0 s
+more than 100 ms slower: alone drawn18 (8, 4) need 443 -> 562, alone drawn19 (8, 4) need 517 -> 846, alone drawn2 (8, 4) need 1454 -> 1818, alone drawn5 (8, 4) need 2414 -> 2815, alone long_held0 (8, 4) need 2254 -> 2414, alone long_held1 (8, 4) need 1792 -> 2159, alone long_held12 (8, 4) need 2450 -> 3571, alone long_held15 (8, 4) need 2941 -> 3208, alone long_open (8, 4) cap 335 -> 463, alone long_yes (8, 4) need 1791 -> 1977, alone trap5 (8, 4) need 224 -> 357, choice drawn13 (8, 4) need 1491 -> 1753, choice drawn2 (8, 4) need 3314 -> 3463, choice drawn4 (8, 4) need 2621 -> 3086, choice drawn5 (8, 4) need 2949 -> 3372, choice drawn6 (8, 4) need 3105 -> 3227, choice long_held16 (8, 4) need 1845 -> 1979, choice long_held3 (8, 4) need 2215 -> 2561, choice long_no (8, 4) need 1318 -> 1623, choice long_open (8, 4) need 7448 -> 7681, choice trap1 (8, 4) need 666 -> 1009, choice trap3 (8, 4) need 326 -> 431, choice trap4 (8, 4) need 369 -> 521, one drawn18 (8, 4) = 4 need 436 -> 569, one drawn4 (8, 4) = 7 need 1644 -> 1931, one drawn5 (8, 4) = 5 need 2733 -> 3267, one long_held5 (8, 4) = 5 need 1508 -> 1907; more than 100 ms faster: 32
