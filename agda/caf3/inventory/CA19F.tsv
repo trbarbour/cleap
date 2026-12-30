@@ -4,6 +4,8 @@ core-root	clients/CA19F/Certified.agda	--safe --cubical-compatible
 core-root	clients/CA19F/Client.agda	--safe --cubical-compatible
 core-root	clients/CA19F/ClientRight.agda	--safe --cubical-compatible
 core-root	clients/CA19F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA19F/GivenAmount.agda	--safe --cubical-compatible
+core-root	clients/CA19F/GivenAmountControls.agda	--safe --cubical-compatible
 core-root	clients/CA19F/HandOver.agda	--safe --cubical-compatible
 core-root	clients/CA19F/Improved.agda	--safe --cubical-compatible
 core-root	clients/CA19F/ImprovedControls.agda	--safe --cubical-compatible
