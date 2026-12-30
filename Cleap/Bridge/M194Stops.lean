@@ -229,10 +229,12 @@ def Why2.text (lim : Limits) (w : Why2) : String := (w.stops.map (·.text lim)).
 inductive Part where
   | no (l : Lacking)
   | open (why : Why2)
+  | unread
 
 def Part.text (lim : Limits) {μ : Type → Type} (q : Question μ) (i k : Nat) : Part → String
   | .no l => M178Find.Part.text q i k (.no l)
   | .open w => s!"{alternativeText i k} is open, since {w.text lim}"
+  | .unread => M178Find.unreadText i k
 
 def within2 {α : Type} (stop : Resource → First) (x : MetaM α) : ExceptT Why2 MetaM α := ExceptT.mk do
   return (← (within (fun r => return stop r) x).run).mapError fun f => ⟨f, none⟩
@@ -255,10 +257,16 @@ def one (watch : Watch) (q : Question MetaM) (lim : Limits) (i : Nat) (w : M178F
     return .inr (us, r)
 
 /-- `M178Find.search`. -/
-def search (watch : Watch) (q : Question MetaM) (lim : Limits) (ws : List M178Find.Way) : ExceptT Why2 MetaM Choice := do
+def search (watch : Watch) (q : Question MetaM) (lim : Limits) (ws : List (Option M178Find.Way)) : ExceptT Why2 MetaM Choice := do
+  let all := (ws.filterMap id).length
   let mut parts : List Part := []
+  let mut before := 0
   for (w, i) in ws.zipIdx do
-    let tried : MetaM (Except Why2 (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining ws.length i (one watch q lim i w).run
+    let some w := w
+      | parts := parts ++ [.unread]
+        continue
+    let tried : MetaM (Except Why2 (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining all before (one watch q lim i w).run
+    before := before + 1
     match ← (liftM tried : ExceptT Why2 MetaM _) with
     | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
     | .ok (.inl l) => parts := parts ++ [.no l]
@@ -267,7 +275,7 @@ def search (watch : Watch) (q : Question MetaM) (lim : Limits) (ws : List M178Fi
     match ← (within2 (⟨.spent ·, .check, []⟩) do watch .check; confirms? (← c)).run with
     | .ok w => return w.map (⟨⟨·, .check, []⟩, none⟩)
     | .error f => return some f
-  let nos := parts.filterMap fun | .no l => some l | .open _ => none
+  let nos := parts.filterMap fun | .no l => some l | .open _ | .unread => none
   if nos.length = ws.length then
     if let some f ← checked (q.claimNo nos) then throwThe Why2 f
     return q.no nos

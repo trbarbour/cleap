@@ -91,7 +91,7 @@ def explained (a : Asked) (change : List LineCert → List LineCert := id) : Met
       mkAppOptM ``Option.none #[← mkAppM ``Cleap.Source.Val #[ty]]
   let rows ← read (List (Nat × List Con × List Con)) (mkAppM ``rowsOf #[env, body, vOpt]) "the list of alternatives"
   let places ← read (List (List Nat)) (mkAppM ``placesOf #[mkRawNatLit 0, body]) "the places of the guards"
-  let names ← M178Find.names (rows.map (·.1)) a.type.getAppArgs
+  let names ← M178Find.names (rows.map (some ·.1)) a.type.getAppArgs
   let parts := (rows.zip certs).map fun ((n, gs, vs), c) => (formOf (.inr c.cert), adaptPart n gs vs c)
   let unread := parts.zipIdx.filterMap fun ((form, r), i) => match r with | .error w => some (i, form, w) | .ok _ => none
   unless unread.isEmpty do return .error (.unread unread)
