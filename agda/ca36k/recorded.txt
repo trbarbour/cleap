@@ -1,0 +1,62 @@
+compared: 9698 families of up to 7 blocks. The client pays the pairs, then the queue pays triples in groups, then the client goes on. All triples are offered, each set of
+members once and in any order. There is a look at the limits after so many payments of the client and after each group. round: after a round of the client's questions, and after
+all that the queue pays. enough: credit for all pairs and triples. half: both histories get as much as all pairs and half of the triples that the client alone pays with enough;
+what the queue gives back goes to the client. wider, narrower: families in which the limits end further apart than those of the client alone, or closer
+look after | choice | credit | the client pays | both pay | from the queue | both pay more | fewer | wider | narrower | both end with the number | only one does: the client alone | with the queue
+1 | if-gaining | enough | 45124 | 45683 | 4600 | 374 | 51 | 2 | 1 | 9222 | 0 | 0
+1 | if-gaining | half | 42789 | 42789 | 1706 | 0 | 0 | 330 | 82 | 8518 | 0 | 24
+2 | if-gaining | enough | 45466 | 46116 | 4723 | 411 | 21 | 2 | 0 | 9219 | 0 | 0
+2 | if-gaining | half | 43118 | 43118 | 1725 | 0 | 0 | 257 | 193 | 8516 | 0 | 25
+4 | if-gaining | enough | 45769 | 46498 | 4825 | 436 | 8 | 0 | 0 | 9219 | 0 | 0
+4 | if-gaining | half | 43408 | 43408 | 1735 | 0 | 0 | 221 | 247 | 8513 | 0 | 26
+a round | if-gaining | enough | 46006 | 46792 | 4884 | 445 | 0 | 0 | 0 | 9219 | 0 | 0
+a round | if-gaining | half | 43644 | 43644 | 1736 | 0 | 0 | 217 | 255 | 8513 | 0 | 26
+1 | all-earlier | enough | 44992 | 45719 | 4635 | 420 | 46 | 0 | 0 | 9203 | 0 | 0
+1 | all-earlier | half | 42717 | 42717 | 1633 | 0 | 0 | 328 | 74 | 8513 | 0 | 22
+2 | all-earlier | enough | 45335 | 46143 | 4749 | 452 | 18 | 0 | 0 | 9200 | 0 | 0
+2 | all-earlier | half | 43046 | 43046 | 1652 | 0 | 0 | 260 | 189 | 8511 | 0 | 23
+4 | all-earlier | enough | 45637 | 46518 | 4844 | 475 | 7 | 0 | 0 | 9200 | 0 | 0
+4 | all-earlier | half | 43335 | 43335 | 1661 | 0 | 0 | 226 | 237 | 8508 | 0 | 24
+a round | all-earlier | enough | 45873 | 46805 | 4896 | 483 | 0 | 0 | 0 | 9200 | 0 | 0
+a round | all-earlier | half | 43570 | 43570 | 1661 | 0 | 0 | 224 | 242 | 8508 | 0 | 24
+each wider case with enough credit, a block's name counted from the newest one:
+if-gaining, a look after 1: family 5392, the client alone 27-29, both 27-30, the same plan; for block 5 the client takes [4, 3, 0] and saves 7, both take [4, 3, 1] and save 6
+if-gaining, a look after 1: family 7255, the client alone 24-26, both 24-27, the same plan; for block 5 the client takes [3, 2, 0] and saves 7, both take [3, 2, 1] and save 6
+if-gaining, a look after 2: family 5392, the client alone 27-29, both 27-30, the same plan; for block 5 the client takes [4, 3, 0] and saves 7, both take [4, 3, 1] and save 6
+if-gaining, a look after 2: family 7255, the client alone 24-26, both 24-27, the same plan; for block 5 the client takes [3, 2, 0] and saves 7, both take [3, 2, 1] and save 6
+paid once: in each history above, and in 2 to 9 moves of any kind for each family, no set of members is paid twice, and each payment tells something
+the model: for 1386 families and both choices, the plan, the choice for each member and the limits are the model's at all 70216 looks
+refused: 9 malformed requests
+what one request does. All pairs are tested by position first; `if-gaining`; the client looks after as many solves as there are further blocks
+offered: triples in the queue; paid: by both; cells: looked up in the ledger; reads of the limits: by both
+request | the number | who pays | offered | limits | paid | from the queue | read in vain | still queued | cells | reads of the limits
+a wheel of 5 blocks and a hub | 240 | the client alone | 0 | 240-240 | 13 | 0 | 0 | 0 | 995 | 6
+a wheel of 5 blocks and a hub | 240 | the queue in groups of 1 | 20 | 240-240 | 13 | 0 | 0 | 20 | 995 | 6
+a wheel of 5 blocks and a hub | 240 | the queue in groups of 2 | 20 | 240-240 | 13 | 0 | 0 | 20 | 995 | 6
+a wheel of 5 blocks and a hub | 240 | the queue in groups of 4 | 20 | 240-240 | 13 | 0 | 0 | 20 | 995 | 6
+a wheel of 5 blocks and a hub | 240 | the queue in one group | 20 | 240-240 | 13 | 0 | 0 | 20 | 995 | 6
+14 + 13 + 13 planes | 4078 | the client alone | 0 | 4078-4078 | 2899 | 0 | 0 | 0 | 1401881 | 76
+14 + 13 + 13 planes | 4078 | the queue in groups of 1 | 1000 | 4078-4078 | 2899 | 232 | 768 | 0 | 4765270 | 302
+14 + 13 + 13 planes | 4078 | the queue in groups of 2 | 1000 | 4078-4078 | 2899 | 232 | 768 | 0 | 3086170 | 186
+14 + 13 + 13 planes | 4078 | the queue in groups of 4 | 1000 | 4078-4078 | 2899 | 232 | 768 | 0 | 2246620 | 128
+14 + 13 + 13 planes | 4078 | the queue in one group | 1000 | 4078-4078 | 2899 | 232 | 768 | 0 | 1421545 | 71
+40 lines in five directions | 64 | the client alone | 0 | 32-64 | 2717 | 0 | 0 | 0 | 873215 | 75
+40 lines in five directions | 64 | the queue in groups of 1 | 1000 | 32-64 | 2638 | 317 | 683 | 0 | 3957114 | 381
+40 lines in five directions | 64 | the queue in groups of 2 | 1000 | 32-64 | 2638 | 317 | 683 | 0 | 2364864 | 223
+40 lines in five directions | 64 | the queue in groups of 4 | 1000 | 32-64 | 2638 | 317 | 683 | 0 | 1568732 | 144
+40 lines in five directions | 64 | the queue in one group | 1000 | 32-64 | 2638 | 317 | 683 | 0 | 772600 | 65
+40 blocks in a path | 656 | the client alone | 0 | 656-656 | 39 | 0 | 0 | 0 | 9858 | 2
+40 blocks in a path | 656 | the queue in groups of 1 | 1000 | 656-656 | 39 | 0 | 0 | 1000 | 9858 | 2
+40 blocks in a path | 656 | the queue in groups of 2 | 1000 | 656-656 | 39 | 0 | 0 | 1000 | 9858 | 2
+40 blocks in a path | 656 | the queue in groups of 4 | 1000 | 656-656 | 39 | 0 | 0 | 1000 | 9858 | 2
+40 blocks in a path | 656 | the queue in one group | 1000 | 656-656 | 39 | 0 | 0 | 1000 | 9858 | 2
+40 blocks with two images | 512 | the client alone | 0 | 512-512 | 58 | 0 | 0 | 0 | 17068 | 3
+40 blocks with two images | 512 | the queue in groups of 1 | 1000 | 512-512 | 58 | 0 | 0 | 1000 | 17068 | 3
+40 blocks with two images | 512 | the queue in groups of 2 | 1000 | 512-512 | 58 | 0 | 0 | 1000 | 17068 | 3
+40 blocks with two images | 512 | the queue in groups of 4 | 1000 | 512-512 | 58 | 0 | 0 | 1000 | 17068 | 3
+40 blocks with two images | 512 | the queue in one group | 1000 | 512-512 | 58 | 0 | 0 | 1000 | 17068 | 3
+10 blocks with one bit each | 1023 | the client alone | 0 | 896-1792 | 165 | 0 | 0 | 0 | 55798 | 40
+10 blocks with one bit each | 1023 | the queue in groups of 1 | 120 | 896-1792 | 165 | 120 | 0 | 0 | 81933 | 131
+10 blocks with one bit each | 1023 | the queue in groups of 2 | 120 | 896-1792 | 165 | 120 | 0 | 0 | 46859 | 71
+10 blocks with one bit each | 1023 | the queue in groups of 4 | 120 | 896-1792 | 165 | 120 | 0 | 0 | 27667 | 40
+10 blocks with one bit each | 1023 | the queue in one group | 120 | 896-1792 | 165 | 120 | 0 | 0 | 10714 | 11
