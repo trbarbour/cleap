@@ -36,4 +36,4 @@ Source: `doc/TASK-AGDA-CA33.md`, CA33N (PR 1378). Starting commit `5a3df3da925f2
 
 ## Left open
 
-`same-nat` in CA31I's place, whose replacement is proved to agree. The amount due in CA32Q's client, which is read unit by unit.
+`same-nat` in CA31I's place, whose replacement is proved to agree. (Done with step CA34N.) The amount due in CA32Q's client, which is read unit by unit.

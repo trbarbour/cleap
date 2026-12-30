@@ -1,0 +1,82 @@
+compared: 9707 families of up to 7 blocks, after every number of solves, with one more than there are pairs and triples. Those where no three classes fit, but the
+certificate has the number, are listed once more by themselves. paid: all solves together, of CA33F's client and with this certificate. The families with fewer and with more of them,
+those where this client is ahead at some allowance, those done without the number, CA33F's and with the certificate, and the certificates that are refused
+families | looks | way | how many | paid, CA33F | paid | fewer | more | ahead | without, CA33F | without | refused
+CA33R's families | between the rounds | all earlier | 8197 | 36452 | 36455 | 0 | 3 | 67 | 455 | 388 | 1279
+from graphs | between the rounds | all earlier | 1501 | 9286 | 9286 | 0 | 0 | 55 | 158 | 103 | 106
+no three classes fit | between the rounds | all earlier | 9 | 124 | 124 | 0 | 0 | 5 | 5 | 0 | 0
+CA33R's families | between the rounds | those that gain | 8197 | 36589 | 36593 | 0 | 4 | 67 | 437 | 370 | 1279
+from graphs | between the rounds | those that gain | 1501 | 9276 | 9276 | 0 | 0 | 55 | 157 | 102 | 106
+no three classes fit | between the rounds | those that gain | 9 | 124 | 124 | 0 | 0 | 5 | 5 | 0 | 0
+CA33R's families | after each solve | all earlier | 8197 | 35577 | 35580 | 0 | 3 | 64 | 449 | 385 | 1136
+from graphs | after each solve | all earlier | 1501 | 9283 | 9283 | 0 | 0 | 55 | 158 | 103 | 106
+no three classes fit | after each solve | all earlier | 9 | 124 | 124 | 0 | 0 | 5 | 5 | 0 | 0
+CA33R's families | after each solve | those that gain | 8197 | 35713 | 35717 | 0 | 4 | 64 | 431 | 367 | 1136
+from graphs | after each solve | those that gain | 1501 | 9273 | 9273 | 0 | 0 | 55 | 157 | 102 | 106
+no three classes fit | after each solve | those that gain | 9 | 124 | 124 | 0 | 0 | 5 | 5 | 0 | 0
+against CA33R's client with classes that fit, over all four settings: families: 29252, paid, classes given: 83395, paid, no classes: 83395, fewer without them: 0, more without them: 0
+made again after each solve, the certificate is always the same
+refused: 8 malformed requests
+what one request does. All pairs are tested by position first; the upper limit first, a look after as many solves as there are further blocks
+paid: pairs and triples; cells: looked up in the ledger; passed: what the certificate went through, with the blocks that it surveyed
+request | the number | way | allowed | limits | certificate | paid | cells | passed
+a wheel of 39 blocks and a hub | 16777872 | CA33F | 10660 | 16777872-16777872 | - | 115 | 45113 | -
+a wheel of 39 blocks and a hub | 16777872 | classes given | 10660 | 16777872-16777872 | refused, names 2 | 115 | 45122 | 1
+a wheel of 39 blocks and a hub | 16777872 | no classes | 10660 | 16777872-16777872 | 38 triples to go | 115 | 50499 | 938
+a wheel of 39 blocks and a hub | 16777872 | no classes, made again | 10660 | 16777872-16777872 | 38 triples to go | 115 | 221497 | 31429
+a wheel of 39 blocks and a hub | 16777872 | CA34H's whole verdict | 10660 | 16777872-16777872 | - | 115 | 58931 | -
+a wheel of 5 blocks and a hub | 240 | CA33F | 35 | 240-240 | - | 13 | 811 | -
+a wheel of 5 blocks and a hub | 240 | classes given | 35 | 240-240 | refused, names 2 | 13 | 820 | 1
+a wheel of 5 blocks and a hub | 240 | no classes | 35 | 240-240 | 4 triples to go | 13 | 995 | 37
+a wheel of 5 blocks and a hub | 240 | no classes, made again | 35 | 240-240 | 4 triples to go | 13 | 1279 | 115
+a wheel of 5 blocks and a hub | 240 | CA34H's whole verdict | 35 | 240-240 | - | 13 | 1573 | -
+14 + 13 + 13 planes | 4078 | CA33F | 2898 | 4006-4104 | - | 2898 | 1254741 | -
+14 + 13 + 13 planes | 4078 | classes given | 2898 | 4006-4104 | 182 questions to go | 2898 | 1353339 | 2964
+14 + 13 + 13 planes | 4078 | no classes | 2898 | 4006-4104 | 182 triples to go | 2898 | 1367977 | 5904
+14 + 13 + 13 planes | 4078 | no classes, made again | 2898 | 4006-4104 | 182 triples to go | 2898 | 143582452 | 4586205
+14 + 13 + 13 planes | 4078 | CA34H's whole verdict | 2898 | 4006-4104 | - | 2898 | 5697413 | -
+14 + 13 + 13 planes | 4078 | CA33F | 10660 | 4006-4078 | - | 2899 | 1382817 | -
+14 + 13 + 13 planes | 4078 | classes given | 10660 | 4078-4078 | 4078 | 2899 | 1358071 | 3146
+14 + 13 + 13 planes | 4078 | no classes | 10660 | 4078-4078 | 4078 | 2899 | 1401881 | 6087
+14 + 13 + 13 planes | 4078 | no classes, made again | 10660 | 4078-4078 | 4078 | 2899 | 143690664 | 4589393
+14 + 13 + 13 planes | 4078 | CA34H's whole verdict | 10660 | 4078-4078 | - | 2899 | 5782979 | -
+the planes beside a wheel of 5 blocks and a hub | 7918 | CA33F | 16215 | 7846-7918 | - | 2914 | 1392815 | -
+the planes beside a wheel of 5 blocks and a hub | 7918 | classes given | 16215 | 7846-7918 | refused, names 2 | 2914 | 1392830 | 1
+the planes beside a wheel of 5 blocks and a hub | 7918 | no classes | 16215 | 7918-7918 | 7918 | 2914 | 1428650 | 6368
+the planes beside a wheel of 5 blocks and a hub | 7918 | no classes, made again | 16215 | 7918-7918 | 7918 | 2914 | 146582609 | 5223677
+the planes beside a wheel of 5 blocks and a hub | 7918 | CA34H's whole verdict | 16215 | 7918-7918 | - | 2914 | 5368406 | -
+the planes and a newer block that crosses them | 4087 | CA33F | 11480 | 4024-4126 | - | 3101 | 1508329 | -
+the planes and a newer block that crosses them | 4087 | classes given | 11480 | 4024-4126 | refused, names 2 | 3101 | 1508398 | 1
+the planes and a newer block that crosses them | 4087 | no classes | 11480 | 4024-4126 | refused, names 4 | 3101 | 1533084 | 1427
+the planes and a newer block that crosses them | 4087 | no classes, made again | 11480 | 4024-4126 | refused, names 4 | 3101 | 61541669 | 2243583
+the planes and a newer block that crosses them | 4087 | CA34H's whole verdict | 11480 | 4024-4126 | - | 3101 | 1513675 | -
+the planes and an older block that crosses them | 4087 | CA33F | 11480 | 4024-4126 | - | 3101 | 1524289 | -
+the planes and an older block that crosses them | 4087 | classes given | 11480 | 4024-4126 | refused, names 2 | 3101 | 1524865 | 170
+the planes and an older block that crosses them | 4087 | no classes | 11480 | 4024-4126 | refused, names 4 | 3101 | 1528057 | 1001
+the planes and an older block that crosses them | 4087 | no classes, made again | 11480 | 4024-4126 | refused, names 4 | 3101 | 8348139 | 1167909
+the planes and an older block that crosses them | 4087 | CA34H's whole verdict | 11480 | 4024-4126 | - | 3101 | 1530850 | -
+40 lines in five directions | 64 | CA33F | 10660 | 32-64 | - | 2717 | 867866 | -
+40 lines in five directions | 64 | classes given | 10660 | 32-64 | refused, names 2 | 2717 | 867918 | 8
+40 lines in five directions | 64 | no classes | 10660 | 32-64 | refused, names 4 | 2717 | 873215 | 1049
+40 lines in five directions | 64 | no classes, made again | 10660 | 32-64 | refused, names 4 | 2717 | 8684864 | 674866
+40 lines in five directions | 64 | CA34H's whole verdict | 10660 | 32-64 | - | 2717 | 870314 | -
+40 blocks in a path | 656 | CA33F | 10660 | 656-656 | - | 39 | 14891 | -
+40 blocks in a path | 656 | classes given | 10660 | 656-656 | 656 | 39 | 8298 | 780
+40 blocks in a path | 656 | no classes | 10660 | 656-656 | 656 | 39 | 9858 | 861
+40 blocks in a path | 656 | no classes, made again | 10660 | 656-656 | 656 | 39 | 9858 | 900
+40 blocks in a path | 656 | CA34H's whole verdict | 10660 | 656-656 | - | 39 | 9977 | -
+40 blocks with two images | 512 | CA33F | 10660 | 512-512 | - | 58 | 16945 | -
+40 blocks with two images | 512 | classes given | 10660 | 512-512 | refused, names 2 | 58 | 16950 | 1
+40 blocks with two images | 512 | no classes | 10660 | 512-512 | 778 pairs to go | 58 | 17068 | 63
+40 blocks with two images | 512 | no classes, made again | 10660 | 512-512 | 778 pairs to go | 58 | 17358 | 295
+40 blocks with two images | 512 | CA34H's whole verdict | 10660 | 512-512 | - | 58 | 16972 | -
+10 blocks with one bit each | 1023 | CA33F | 165 | 896-1792 | - | 165 | 55254 | -
+10 blocks with one bit each | 1023 | classes given | 165 | 896-1792 | refused, names 2 | 165 | 55695 | 1
+10 blocks with one bit each | 1023 | no classes | 165 | 896-1792 | refused, names 4 | 165 | 55798 | 55
+10 blocks with one bit each | 1023 | no classes, made again | 165 | 896-1792 | refused, names 4 | 165 | 58438 | 1300
+10 blocks with one bit each | 1023 | CA34H's whole verdict | 165 | 896-1792 | - | 165 | 55494 | -
+odd sums | 8 | CA33F | 10 | 7-8 | - | 10 | 549 | -
+odd sums | 8 | classes given | 10 | 7-8 | refused, names 2 | 10 | 558 | 1
+odd sums | 8 | no classes | 10 | 7-8 | refused, names 4 | 10 | 583 | 16
+odd sums | 8 | no classes, made again | 10 | 7-8 | refused, names 4 | 10 | 671 | 62
+odd sums | 8 | CA34H's whole verdict | 10 | 7-8 | - | 10 | 591 | -

@@ -1,0 +1,93 @@
+processors 4, load before 1.00
+limits: 120 s, heap 3 GB; -rtsopts; one warm-up, then 7 rounds, the order mixed; none stopped or skipped
+elapsed: the whole process, with reading the request; allocated and live: one more run with -A64k -G1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 4.9 (4.4-6.6) | 0.1 | 0.05
+32 blocks, 256 numbers, all different | write, CA33T | 46.9 (36.3-58.4) | 125.7 | 1.23
+32 blocks, 256 numbers, all different | write, each place once | 40.2 (37.8-46.8) | 130.3 | 1.24
+32 blocks, 256 numbers, all different | the first row of each, CA33T | 140.4 (112.4-161.8) | 234.2 | 7.50
+32 blocks, 256 numbers, all different | the first row of each, each place once | 115.5 (108.3-171.2) | 235.7 | 10.89
+32 blocks, 256 numbers, all different | 8 rows from each, CA33T | 119.0 (106.8-163.8) | 251.4 | 7.50
+32 blocks, 256 numbers, all different | 8 rows from each, each place once | 128.0 (118.1-203.5) | 240.9 | 10.89
+32 blocks, 256 numbers, all different | the first row of the first alone, CA33T | 97.6 (84.6-102.3) | 210.1 | 7.50
+32 blocks, 256 numbers, all different | the first row of the first alone, each place once | 109.1 (95.8-123.6) | 212.1 | 10.89
+32 blocks, 256 numbers from 64 | write, CA33T | 38.7 (36.6-48.6) | 125.5 | 1.23
+32 blocks, 256 numbers from 64 | write, each place once | 27.7 (25.0-36.5) | 62.5 | 1.23
+32 blocks, 256 numbers from 64 | the first row of each, CA33T | 121.6 (103.9-184.1) | 233.6 | 7.50
+32 blocks, 256 numbers from 64 | the first row of each, each place once | 63.7 (44.7-83.3) | 100.0 | 4.44
+32 blocks, 256 numbers from 64 | 8 rows from each, CA33T | 124.3 (111.6-161.9) | 250.7 | 7.50
+32 blocks, 256 numbers from 64 | 8 rows from each, each place once | 60.9 (46.1-70.5) | 102.5 | 4.44
+32 blocks, 256 numbers from 64 | the first row of the first alone, CA33T | 100.4 (88.9-135.9) | 210.1 | 7.50
+32 blocks, 256 numbers from 64 | the first row of the first alone, each place once | 45.7 (39.0-55.5) | 94.1 | 4.44
+32 blocks, 256 numbers from 16 | write, CA33T | 35.1 (34.7-45.3) | 124.9 | 1.23
+32 blocks, 256 numbers from 16 | write, each place once | 23.5 (20.1-30.4) | 44.6 | 1.24
+32 blocks, 256 numbers from 16 | the first row of each, CA33T | 115.6 (109.3-150.5) | 232.3 | 7.50
+32 blocks, 256 numbers from 16 | the first row of each, each place once | 32.3 (30.5-45.0) | 66.1 | 2.81
+32 blocks, 256 numbers from 16 | 8 rows from each, CA33T | 130.2 (112.5-165.4) | 249.6 | 7.50
+32 blocks, 256 numbers from 16 | 8 rows from each, each place once | 33.3 (30.1-41.3) | 68.0 | 2.81
+32 blocks, 256 numbers from 16 | the first row of the first alone, CA33T | 101.9 (86.4-122.6) | 210.1 | 7.50
+32 blocks, 256 numbers from 16 | the first row of the first alone, each place once | 30.2 (28.5-30.7) | 64.5 | 2.81
+32 blocks, 256 numbers from 1 | write, CA33T | 35.0 (33.7-47.6) | 124.7 | 1.23
+32 blocks, 256 numbers from 1 | write, each place once | 26.8 (19.0-46.9) | 38.9 | 1.23
+32 blocks, 256 numbers from 1 | the first row of each, CA33T | 116.6 (111.3-149.6) | 240.6 | 7.50
+32 blocks, 256 numbers from 1 | the first row of each, each place once | 29.5 (23.5-35.9) | 55.7 | 2.32
+32 blocks, 256 numbers from 1 | 8 rows from each, CA33T | 119.6 (113.8-157.1) | 257.5 | 7.50
+32 blocks, 256 numbers from 1 | 8 rows from each, each place once | 28.7 (24.0-31.0) | 57.3 | 2.32
+32 blocks, 256 numbers from 1 | the first row of the first alone, CA33T | 107.4 (87.1-126.4) | 210.1 | 7.50
+32 blocks, 256 numbers from 1 | the first row of the first alone, each place once | 27.4 (24.2-37.2) | 55.3 | 2.32
+32 blocks, 256 numbers from 40, 8 of them without a row | write, CA33T | 40.7 (31.5-45.5) | 106.7 | 1.24
+32 blocks, 256 numbers from 40, 8 of them without a row | write, each place once | 26.7 (21.3-29.4) | 49.7 | 1.24
+32 blocks, 256 numbers from 40, 8 of them without a row | the first row of each, CA33T | 105.7 (82.6-135.2) | 193.0 | 6.21
+32 blocks, 256 numbers from 40, 8 of them without a row | the first row of each, each place once | 43.5 (33.3-57.0) | 76.9 | 3.35
+32 blocks, 256 numbers from 40, 8 of them without a row | 8 rows from each, CA33T | 95.0 (86.5-144.1) | 204.5 | 6.21
+32 blocks, 256 numbers from 40, 8 of them without a row | 8 rows from each, each place once | 37.0 (32.8-45.8) | 78.7 | 3.35
+32 blocks, 256 numbers from 40, 8 of them without a row | the first row of the first alone, CA33T | 79.5 (69.7-120.3) | 177.8 | 6.21
+32 blocks, 256 numbers from 40, 8 of them without a row | the first row of the first alone, each place once | 35.2 (31.8-42.7) | 74.3 | 3.35
+128 blocks, 256 numbers, all different | write, CA33T | 96.4 (87.4-108.6) | 265.1 | 4.64
+128 blocks, 256 numbers, all different | write, each place once | 109.9 (96.5-154.1) | 269.8 | 4.64
+128 blocks, 256 numbers, all different | the first row of each, CA33T | 310.3 (294.6-349.1) | 533.5 | 13.64
+128 blocks, 256 numbers, all different | the first row of each, each place once | 317.2 (304.2-451.4) | 534.9 | 21.08
+128 blocks, 256 numbers, all different | 8 rows from each, CA33T | 293.6 (281.9-325.1) | 550.9 | 13.64
+128 blocks, 256 numbers, all different | 8 rows from each, each place once | 316.0 (303.2-340.6) | 540.2 | 21.08
+128 blocks, 256 numbers, all different | the first row of the first alone, CA33T | 206.9 (197.5-241.0) | 435.3 | 13.64
+128 blocks, 256 numbers, all different | the first row of the first alone, each place once | 224.5 (216.1-339.7) | 437.3 | 21.08
+128 blocks, 1024 numbers, all different | write, CA33T | 187.1 (171.7-285.4) | 667.0 | 4.80
+128 blocks, 1024 numbers, all different | write, each place once | 248.3 (240.5-336.1) | 763.8 | 4.80
+128 blocks, 1024 numbers, all different | the first row of each, CA33T | 971.2 (913.9-996.8) | 1480.2 | 40.60
+128 blocks, 1024 numbers, all different | the first row of each, each place once | 959.0 (910.0-1401.0) | 1495.9 | 57.25
+128 blocks, 1024 numbers, all different | 8 rows from each, CA33T | 1020.6 (959.9-1065.4) | 1708.8 | 40.60
+128 blocks, 1024 numbers, all different | 8 rows from each, each place once | 1067.8 (960.7-1706.6) | 1530.7 | 57.25
+128 blocks, 1024 numbers, all different | the first row of the first alone, CA33T | 590.2 (558.3-628.0) | 1089.5 | 40.60
+128 blocks, 1024 numbers, all different | the first row of the first alone, each place once | 626.5 (609.1-736.0) | 1113.6 | 57.25
+128 blocks, 256 numbers from 64 | write, CA33T | 91.4 (85.7-142.5) | 264.4 | 4.64
+128 blocks, 256 numbers from 64 | write, each place once | 81.3 (80.0-114.0) | 175.5 | 4.64
+128 blocks, 256 numbers from 64 | the first row of each, CA33T | 320.3 (281.2-551.7) | 542.0 | 13.64
+128 blocks, 256 numbers from 64 | the first row of each, each place once | 153.8 (137.1-210.4) | 299.5 | 12.05
+128 blocks, 256 numbers from 64 | 8 rows from each, CA33T | 356.5 (300.2-425.4) | 559.5 | 13.64
+128 blocks, 256 numbers from 64 | 8 rows from each, each place once | 161.9 (142.0-198.7) | 302.1 | 12.05
+128 blocks, 256 numbers from 64 | the first row of the first alone, CA33T | 215.0 (201.8-264.4) | 435.8 | 13.64
+128 blocks, 256 numbers from 64 | the first row of the first alone, each place once | 131.2 (122.7-194.5) | 273.3 | 12.05
+128 blocks, 256 numbers from 16 | write, CA33T | 90.9 (83.8-128.0) | 262.0 | 4.63
+128 blocks, 256 numbers from 16 | write, each place once | 86.1 (68.0-95.4) | 149.2 | 4.63
+128 blocks, 256 numbers from 16 | the first row of each, CA33T | 292.6 (271.0-468.8) | 516.1 | 13.64
+128 blocks, 256 numbers from 16 | the first row of each, each place once | 117.2 (101.0-151.4) | 236.9 | 9.80
+128 blocks, 256 numbers from 16 | 8 rows from each, CA33T | 314.9 (264.6-387.0) | 533.5 | 13.64
+128 blocks, 256 numbers from 16 | 8 rows from each, each place once | 115.3 (98.0-154.2) | 238.7 | 9.80
+128 blocks, 256 numbers from 16 | the first row of the first alone, CA33T | 224.6 (200.7-261.8) | 435.4 | 13.64
+128 blocks, 256 numbers from 16 | the first row of the first alone, each place once | 106.0 (97.7-140.3) | 231.7 | 9.80
+128 blocks, 256 numbers from 1 | write, CA33T | 86.7 (81.4-117.6) | 258.7 | 4.64
+128 blocks, 256 numbers from 1 | write, each place once | 62.8 (59.2-84.7) | 138.5 | 4.64
+128 blocks, 256 numbers from 1 | the first row of each, CA33T | 344.9 (306.5-539.1) | 582.7 | 13.64
+128 blocks, 256 numbers from 1 | the first row of each, each place once | 102.8 (93.5-125.8) | 219.6 | 9.10
+128 blocks, 256 numbers from 1 | 8 rows from each, CA33T | 366.1 (330.3-520.1) | 599.6 | 13.64
+128 blocks, 256 numbers from 1 | 8 rows from each, each place once | 105.0 (96.9-118.0) | 221.2 | 9.10
+128 blocks, 256 numbers from 1 | the first row of the first alone, CA33T | 226.8 (204.5-340.3) | 435.7 | 13.64
+128 blocks, 256 numbers from 1 | the first row of the first alone, each place once | 107.2 (93.8-135.7) | 219.2 | 9.10
+128 blocks, 256 numbers from 40, 8 of them without a row | write, CA33T | 106.7 (83.1-122.2) | 238.4 | 4.64
+128 blocks, 256 numbers from 40, 8 of them without a row | write, each place once | 73.1 (69.4-79.7) | 157.3 | 4.64
+128 blocks, 256 numbers from 40, 8 of them without a row | the first row of each, CA33T | 250.6 (247.6-259.1) | 465.6 | 11.79
+128 blocks, 256 numbers from 40, 8 of them without a row | the first row of each, each place once | 134.0 (116.2-188.0) | 257.2 | 10.55
+128 blocks, 256 numbers from 40, 8 of them without a row | 8 rows from each, CA33T | 257.7 (240.6-268.4) | 477.3 | 11.79
+128 blocks, 256 numbers from 40, 8 of them without a row | 8 rows from each, each place once | 126.1 (118.0-187.0) | 259.0 | 10.55
+128 blocks, 256 numbers from 40, 8 of them without a row | the first row of the first alone, CA33T | 195.0 (179.0-268.4) | 392.3 | 11.79
+128 blocks, 256 numbers from 40, 8 of them without a row | the first row of the first alone, each place once | 116.9 (105.9-140.5) | 245.7 | 10.55

@@ -133,7 +133,7 @@ Four processors, a load of 1.00 before the start. While the timing ran I only ed
 - The comparison is by code, not by meaning.
 - A text isn't protected. Anybody can write a right place. A digest or a signature would be the caller's.
 - Version 1 is a number of this study. Adopting a format in the shared client is Tim's decision.
-- The numbers are read digit by digit, and a large number costs its digits. The fuel is then compared by CA31I in unary.
+- The numbers are read digit by digit, and a large number costs its digits. The fuel was then compared by CA31I in unary. Since step [CA34N](REPORT-CA34N.md) that is one comparison of whole numbers.
 - Names have up to 74 bits, and plans up to 33 blocks.
 
 ## 7. Checks
