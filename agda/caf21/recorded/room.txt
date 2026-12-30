@@ -1,0 +1,10 @@
+342 directories, 2,963 files; each new one like the mean of the last round's: 133 s, 8.0 files
+directories more	files	jobs	longest over mean	longest job, half of the runs	nine tenths	runs with a job at the limit
+0	2,963	9	1.12	1,278	1,388	0.1%
+0	2,963	11	1.10	1,133	1,219	0.0%
+20	3,122	9	1.07	1,369	1,470	0.3%
+20	3,122	11	1.07	1,213	1,298	0.0%
+37	3,257	9	1.06	1,475	1,584	1.2%
+37	3,257	11	1.08	1,286	1,383	0.1%
+57	3,416	9	1.04	1,579	1,689	2.8%
+57	3,416	11	1.08	1,375	1,481	0.3%

@@ -1,0 +1,10 @@
+# Step CA34G. ../gate.py explains the kinds.
+driver	ca34g/Main.agda	--cubical-compatible	CA34G.Program as a program; what ca34g/run.py compares, counts and times
+library	ca34g/ca34g.agda-lib	name: cleap-agda-ca34g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA34G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA34G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA34G/Forests.agda	--safe --cubical-compatible
+support-root	clients/CA34G/Program.agda	--safe --cubical-compatible	reads blocks and several tables of weights and prints limits by one forest or by a forest for each term, and the forests; what ca34g/run.py compares, counts and times when compiled
+refused	test/refused/CA34G/NoTest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34G/OneForest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA34G/TermLeftOut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
