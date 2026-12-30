@@ -1,0 +1,69 @@
+query | asked | no evidence for alternatives | evidence | explained before | now | narrower than true, of the new ones
+M8Client.sides | 46 | 0 | 46 | 46 | 46 | 0
+M8Client.readTwice | 55 | 0 | 55 | 55 | 55 | 0
+M8Client.unreadSide | 22 | 0 | 22 | 22 | 22 | 0
+M9Client.underOr | 3 | 0 | 3 | 3 | 3 | 0
+M191Client.apart | 99 | 87 | 12 | 12 | 12 | 0
+M191Client.empty | 99 | 54 | 45 | 45 | 45 | 0
+M191Client.before | 99 | 63 | 36 | 36 | 36 | 0
+M191Client.three | 99 | 83 | 16 | 16 | 16 | 0
+M191Client.odd | 99 | 54 | 45 | 45 | 45 | 0
+M180Client.boxes | 99 | 79 | 20 | 1 | 20 | 14
+M180Client.ride | 99 | 52 | 47 | 0 | 47 | 17
+M201Client.opposed | 117 | 57 | 60 | 0 | 60 | 0
+M201Client.beside | 117 | 82 | 35 | 0 | 35 | 0
+M201Client.named | 117 | 117 | 0 | 0 | 0 | 0
+M201Client.twin | 117 | 69 | 48 | 0 | 48 | 9
+M201Client.before | 117 | 65 | 52 | 0 | 52 | 24
+M201Client.partly | 117 | 30 | 87 | 0 | 87 | 33
+M201Client.many | 117 | 117 | 0 | 0 | 0 | 0
+M201Client.later | 117 | 55 | 62 | 0 | 62 | 12
+all | 1755 | 1064 | 691 | 281 | 691 | 109
+
+newly explained, by the evidence
+    39 M191 valueGuard and outsideImage
+    27 M191 valueGuard and valueGuard
+    44 late outsideImage and valueGuard
+    18 late valueGuard and valueGuard
+    59 new  fibreCover and outsideImage
+    28 new  fibreCover and valueClash
+    39 new  outsideImage and fibreCover
+    54 new  outsideImage and guardsClash
+    38 new  outsideImage and valueGuard
+     9 new  valueClash and fibreCover
+    33 new  valueClash and guardsClash
+    22 new  valueGuard and valueGuard
+
+still not read: none
+
+excluded, and the most that is true
+     4 from  every
+    24 from  from
+     5 only  every
+    38 only  from
+   213 only  only
+    61 only  upTo
+     1 upTo  every
+    64 upTo  upTo
+
+a piece missing or one too many: refused 820 of 820
+control, wrong explanations and how many were noticed
+  more than the alternatives have in common: 1044 of 1044
+  an alternative left out: 410 of 410
+  two alternatives exchanged: 408 of 408
+  a number in the alternative taken for a place in the query: 287 of 287
+
+ms, median of five: middle, 95 of 100, slowest
+  explained now, 28 requests, the reply: 164, 217, 250
+  explained now, 28 requests, step M191's explanation: 2, 2, 2
+  explained now, 28 requests, this one: 87, 132, 135
+  no evidence for alternatives, or not read, 22 requests, the reply: 118, 228, 228
+  no evidence for alternatives, or not read, 22 requests, step M191's explanation: 1, 1, 1
+  no evidence for alternatives, or not read, 22 requests, this one: 1, 1, 1
+explanations over 100 ms: 4
+  M201Client.before 0 = 7: 135
+  M201Client.before 2 = 6: 132
+  M201Client.before 4 = 5: 121
+  M201Client.twin 5 = 9: 104
+
+wrong: 0
