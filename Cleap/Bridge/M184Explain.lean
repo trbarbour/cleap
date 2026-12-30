@@ -1,14 +1,17 @@
 import Cleap.Bridge.M144Stops
-import Cleap.Bridge.M177Client
+import Cleap.Bridge.M177Convert
 
 /-!
-# Cleap.Bridge.M184Explain: how much a table's evidence excludes, said on request (step M184, an experiment)
+# Cleap.Bridge.M184Explain: how much a table's evidence excludes, said on request (steps M184 and M184A)
 
-doc/TASK-LEAN-AFTER-1379.md M184; doc/reports/REPORT-M184.md. `#logic_neg_show` says that a value is excluded, and by which evidence. Step M177 turns some of that evidence into a tree of splits, and proves how much the tree excludes: only the value, one side of it, or everything.
+doc/TASK-LEAN-AFTER-1379.md M184; doc/reports/REPORT-M184.md, doc/reports/REPORT-M184A.md. `#logic_neg_show` says that a value is excluded, and by which evidence. Step M177 turns some of that evidence into a tree of splits, and proves how much the tree excludes: only the value, one side of it, or everything.
 Here that is added to the reply, with the names of the query and the places of the guards in its source.
 
-* `#m184_show ans` prints what `#logic_neg_show ans` prints, and does nothing else.
-* `#m184_show (explaining) ans` prints the same and then the explanation, or why there is none.
+```
+#logic_neg_show (explaining) ans
+```
+
+prints the reply of `#logic_neg_show ans` and then the explanation, or why there is none. The command without the word is in `Cleap.Bridge.NegTableGen`, with its own elaborator, and nothing here is part of it. The explanation is there wherever `Cleap.Bridge.NegFind` is imported.
 
 **The reply is finished before the explanation begins**, so nothing that happens there can change it. The tree isn't trusted: Lean's kernel computes `explain` on the query's own term, input and value (`explain_ok`), and an explanation that it doesn't accept isn't shown. One that isn't finished within Lean's limits isn't shown either.
 -/
@@ -21,7 +24,7 @@ open Lean Meta Elab
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M168Split (Joint)
 open Cleap.Bridge.M177Tree
-open Cleap.Bridge.M177Client
+open Cleap.Bridge.M177Convert
 open Cleap.Bridge.NegShow (Asked FromExpr)
 
 /-! ## The full and the short tree -/
@@ -183,19 +186,16 @@ def explanation (a : Asked) : MetaM String := do
 def shownText (a : Asked) : TermElabM String := do
   a.text (← tryCatchRuntimeEx a.settle? fun _ => return none)
 
-/-- **The whole reply.** Without a request it is the installed command's text, from the same function. The answer is elaborated once: a limit that is reached while the explanation is made can't cost the reply. -/
-def replyText (e : Term) (explaining : Bool) : TermElabM String := do
-  unless explaining do return ← NegShow.answerText e
+/-- **The reply of `#logic_neg_show (explaining) e`.** The answer is elaborated once: a limit that is reached while the explanation is made can't cost the reply. -/
+def replyText (e : Term) : TermElabM String := do
   let a ← NegShow.ask e
   let reply ← shownText a
   return s!"{reply}\n{← explanation a}"
 
-/-- `#m184_show ans` is `#logic_neg_show ans`. With `(explaining)` the reply also says how much is excluded. -/
-syntax (name := m184Show) "#m184_show " (atomic("(" &"explaining" ")") ppSpace)? term : command
-
-@[command_elab m184Show] def elabM184Show : Command.CommandElab := fun stx => do
+/-- `#logic_neg_show (explaining) e`. The syntax is in `Cleap.Bridge.NegTableGen`. -/
+@[command_elab NegTableGen.logicNegShowExplaining] def elabExplaining : Command.CommandElab := fun stx => do
   Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
   Cleap.Meta.Atomic.atomically do
-    logInfo (← Command.liftTermElabM (replyText ⟨stx[2]⟩ (stx[1].getNumArgs != 0)))
+    logInfo (← Command.liftTermElabM (replyText ⟨stx[4]⟩))
 
 end Cleap.Bridge.M184Explain
