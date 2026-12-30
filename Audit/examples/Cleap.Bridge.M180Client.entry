@@ -1,1 +1,1 @@
-queries with choices for the tests of step M180, and its private command
+queries with choices, whose inputs `#logic_neg_find (changing := x)` is asked about in the tests (step M180)

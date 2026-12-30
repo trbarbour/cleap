@@ -2,9 +2,9 @@ import Cleap.Bridge.M180Client
 import Cleap.Bridge.M171Client
 
 /-!
-# Cleap.Tests.M180Tests: the nearest change of an input over all alternatives (step M180)
+# Cleap.Tests.M180Tests: the nearest change of an input over all alternatives (steps M180 and M180A)
 
-doc/TASK-LEAN-AFTER-1379.md M180; doc/reports/REPORT-M180.md. The replies are computed again in each build. `scripts/m180` has many more, judged without Lean.
+doc/TASK-LEAN-AFTER-1379.md M180; doc/reports/REPORT-M180.md, doc/reports/REPORT-M180A.md. The replies are computed again in each build. `scripts/m180` has many more, judged without Lean.
 -/
 
 open Cleap.Source (Total Derives)
@@ -33,7 +33,7 @@ size: exactly 2 more is enough (10), by alternative 2 of 2; exactly 2 less is en
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := size) boxes.replyAny (Request.any (boxes.input 8)) run
+#logic_neg_find (changing := size) boxes.replyAny (Request.any (boxes.input 8)) run
 
 /-! With 3 at most both can take 9 people. That is a tie, and the first one is named. -/
 /--
@@ -48,7 +48,7 @@ most: exactly 1 more is enough (3), by alternative 1 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := most) ride.replyAny (Request.any (ride.input 9 2)) run
+#logic_neg_find (changing := most) ride.replyAny (Request.any (ride.input 9 2)) run
 
 /-! No alternative helps, for any number. -/
 /--
@@ -63,7 +63,7 @@ extra: no number helps while the other inputs stay as they are
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := extra) odd.replyAny (Request.any (odd.input 3)) run
+#logic_neg_find (changing := extra) odd.replyAny (Request.any (odd.input 3)) run
 
 /-! The first alternative is open from 5 on. So 3 is enough, but **it isn't called exact**. -/
 /--
@@ -77,7 +77,7 @@ need: 3 less is enough (3), by alternative 2 of 2; at least 1 less is needed (5)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := need) late.replyAny (Request.any (late.input 6)) run
+#logic_neg_find (changing := need) late.replyAny (Request.any (late.input 6)) run
 
 /-! Here it is open from 2 on. That is behind the 3, so 3 is exact. -/
 /--
@@ -91,7 +91,7 @@ need: exactly 3 less is enough (3), by alternative 2 of 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := need) behind.replyAny (Request.any (behind.input 6)) run
+#logic_neg_find (changing := need) behind.replyAny (Request.any (behind.input 6)) run
 
 /-! Only an open alternative is left downwards: no number, but a bound. -/
 /--
@@ -104,7 +104,7 @@ need: exactly 1 more is enough (9), by alternative 2 of 2; at least 3 less is ne
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := need) alone.replyAny (Request.any (alone.input 8)) run
+#logic_neg_find (changing := need) alone.replyAny (Request.any (alone.input 8)) run
 
 /-! Where nothing is said about a change: there is a result; the table was asked; and a requested value. -/
 /--
@@ -113,7 +113,7 @@ size: no change is needed
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := size) boxes.replyAny (Request.any (boxes.input 12)) run
+#logic_neg_find (changing := size) boxes.replyAny (Request.any (boxes.input 12)) run
 /--
 info: asked the query's table, as `#logic_neg_show` does, since its choices give 9 alternatives, more than the fast search takes:
 unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
@@ -122,7 +122,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 lo: how it has to change is only said where the fast search answers
 -/
 #guard_msgs in
-#m180_find (changing := lo) nine.replyAny (Request.any (nine.input 17)) run
+#logic_neg_find (changing := lo) nine.replyAny (Request.any (nine.input 17)) run
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -135,7 +135,7 @@ size: how it has to change is only said for a request for any result (`Request.a
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := size) boxes.reply (Request.value (boxes.input 12) (.ofNat 7)) run
+#logic_neg_find (changing := size) boxes.reply (Request.value (boxes.input 12) (.ofNat 7)) run
 
 section Search
 
@@ -164,7 +164,7 @@ run_elab line `(nine.replyAny (Request.any (nine.input 17)) run) `lo
 #guard_msgs in
 run_elab line `(boxes.replyAny (Request.any (boxes.input 8)) run) `size { NegFind.limits with caps := { table := 1, rounds := 1, final := 1 } }
 
-/-! **Without a choice** the reply is the command's. -/
+/-! **Without a choice** the search is step M171's. -/
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 6·x ≤ 8
@@ -173,7 +173,7 @@ size: exactly 4 more is enough (12); exactly 2 less is enough (6)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m180_find (changing := size) M171Client.crates.replyAny (Request.any (M171Client.crates.input 8)) run
+#logic_neg_find (changing := size) M171Client.crates.replyAny (Request.any (M171Client.crates.input 8)) run
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 6·x ≤ 8
