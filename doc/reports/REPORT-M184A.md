@@ -1,6 +1,6 @@
 # Report M184A: `#logic_neg_show (explaining)` says how much is excluded
 
-30 December 2026 · decision: Tim's choice "Yes, on request" on the card that followed step M184 · base: main 1e25141e with step M180A · trace: `doc/trace/M184A.md`
+30 December 2026 · decision: Tim's choice "Yes, on request" on the card that followed step M184 · base: main 909fd7e1 · trace: `doc/trace/M184A.md`
 
 **`#logic_neg_show (explaining)` now says, below its usual answer, how much the table's evidence excludes**: only the requested number, every number on one side of it, or everything. For `part` 5 1 1, five hours needed and caps of 1 and 1:
 
@@ -21,10 +21,11 @@ Without the word every reply is what it was, byte for byte.
 
 ## What changed
 
-- `Cleap.Bridge.NegTableGen` declares the second form. The first form's syntax and elaborator aren't edited.
+- `Cleap.Bridge.NegExplaining` declares the second form, and `Cleap.Bridge.NegTableGen` imports it. Nothing else changes there: the first form's syntax and elaborator aren't edited.
 - `Cleap.Bridge.M184Explain` gives the second form its meaning. The words, the limits and the kernel's check are step M184's, as Tim saw them on the card. `Cleap.Bridge.NegFind` imports it.
 - `Cleap.Bridge.M177Convert` is the part of `M177Client` that reads a table's evidence, moved as it was. So a user doesn't import that file's test queries and its command `#logic_m177`.
 - `#m184_show`, the private command of the study, is removed. Its tests now ask the public command, with the same printed replies.
+- The registration check (`Audit/Registration.lean`) also lists `M184Explain`, so it demands a fixture for the new command.
 - The tutorial has a section about it, and Getting started a line.
 
 ## Why there are two forms
@@ -46,7 +47,7 @@ The third is chosen. A file without the import gets: "the explanation isn't impo
 - **The command itself, asked all 2,145 requests of step M184**: `scripts/m184a/check.py`. Each reply is the one without the word and then the recorded explanation, letter by letter. 282 have an explanation, which step M184 compared with trying every case without Lean. The others have the recorded reason why there is none.
 - **Without the word**: the same 2,145 requests asked of a build from before this step (`check.py DIR BASE`). No reply is different.
 - **It leaves nothing behind**: no declaration, and nothing after a failure (`E5Fixtures/Explaining`).
-- **The guides**: `scripts/lu8/session.py run`, GUIDES.
+- **The guides**: `scripts/lu8/session.py run`, 46 steps with 102 printed replies, all as printed. The two new ones are the tutorial's.
 
 The whole comparison takes about 20 minutes on four cores. Nothing is timed again: the explanation is the code that step M184 timed, 43 ms in the middle and 68 ms at most, beside a reply of 115 ms.
 

@@ -192,8 +192,8 @@ def replyText (e : Term) : TermElabM String := do
   let reply ← shownText a
   return s!"{reply}\n{← explanation a}"
 
-/-- `#logic_neg_show (explaining) e`. The syntax is in `Cleap.Bridge.NegTableGen`. -/
-@[command_elab NegTableGen.logicNegShowExplaining] def elabExplaining : Command.CommandElab := fun stx => do
+/-- `#logic_neg_show (explaining) e`. The syntax is in `Cleap.Bridge.NegExplaining`. -/
+@[command_elab NegExplaining.logicNegShowExplaining] def elabExplaining : Command.CommandElab := fun stx => do
   Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
   Cleap.Meta.Atomic.atomically do
     logInfo (← Command.liftTermElabM (replyText ⟨stx[4]⟩))

@@ -23,7 +23,7 @@ ROOT = HERE.parent.parent
 JOBS = os.cpu_count() or 1
 MARK = "M184A\n"
 PART = 50
-"""Requests in one file. Lean takes longer for each command the longer the file is."""
+"""Requests in one file. The slow queries stand together, so short files share them out."""
 
 
 def load() -> Any:

@@ -1,2 +1,3 @@
 # Step M184A (Tim's choice after step M184): `#logic_neg_show (explaining)`, the reading of a table's evidence.
 Cleap/Bridge/M177Convert.lean
+Cleap/Bridge/NegExplaining.lean

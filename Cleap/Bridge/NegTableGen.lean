@@ -3,6 +3,7 @@ import Cleap.Bridge.ValRule
 import Cleap.Bridge.WitnessLaw
 import Cleap.Bridge.M6Member
 import Cleap.Bridge.M7Member
+import Cleap.Bridge.NegExplaining
 import Cleap.Bridge.NegShow
 import Cleap.Meta.NegClaim
 
@@ -1181,14 +1182,6 @@ syntax (name := logicNegShow) "#logic_neg_show " term : command
   Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
   Cleap.Meta.Atomic.atomically do
     logInfo (← Command.liftTermElabM (NegShow.answerText e))
-
-/-- `#logic_neg_show (explaining) e` prints the reply of `#logic_neg_show e`, and then how much the evidence excludes. What says it needs the finders' reader, which is built on this file. So the form is
-declared here, where every client of a table sees it, and `Cleap.Bridge.M184Explain` gives it its meaning. -/
-syntax (name := logicNegShowExplaining) (priority := high) "#logic_neg_show " atomic("(" &"explaining" ") ") term : command
-
-/-- What the form says where nothing explains. Lean asks the newest elaborator first, so this one is asked only in a file that doesn't import the other. -/
-@[command_elab logicNegShowExplaining] def elabNotImported : Command.CommandElab := fun _ =>
-  throwError m!"{showCmd} (explaining): the explanation isn't imported here; add `import Cleap.Bridge.NegFind` to the imports of this file"
 
 /-! ## A5.1: the published rule inventory (Z1)
 

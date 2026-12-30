@@ -32,8 +32,8 @@ point, is named like a generator module (`isGeneratorNamed`), and is in neither 
 
 Since step G6.3 the joint readers, `Cleap.Meta.PairEnvEmit` and `Cleap.Bridge.GraphGenPair` are
 reusable-bridge modules of the library list, so their entry points are the generator's. What remains is
-step R1's rule-table generator, which builds on an example, and the commands of steps M19 and LU4, which build on that. -/
-def exampleGeneratorModules : List Name := [`Cleap.Bridge.M19Confirm, `Cleap.Bridge.NegFind, `Cleap.Bridge.NegTableGen]
+step R1's rule-table generator, which builds on an example, and the commands of steps M19, LU4 and M184A, which build on that. -/
+def exampleGeneratorModules : List Name := [`Cleap.Bridge.M184Explain, `Cleap.Bridge.M19Confirm, `Cleap.Bridge.NegFind, `Cleap.Bridge.NegTableGen]
 
 /-- The modules whose entry points are the generator's: generator and bridge modules of the library
 list (the bridge holds the pairing, `Cleap.Meta.PairGen`), minus the audit's and the foundation
