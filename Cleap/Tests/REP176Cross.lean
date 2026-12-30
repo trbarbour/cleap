@@ -69,4 +69,91 @@ theorem heavy_omitted : walk 4 2 [] (start (two 1 2 1 3) [0, 1]) [[0, 1], [1, 0]
 theorem carrying_refused : walk 5 2 [] (start (two 1 2 1 3) [0, 1]) [] [[1]] = 0 ∧
     walk 5 2 [] (start (two 0 2 0 0) [0, 1]) [] [[]] = 2 + 1 := by decide +kernel
 
+/-! ## Axioms -/
+
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.least
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.mem_after' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.mem_after
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.mem_ends' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.mem_ends
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.ends_mem' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.ends_mem
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.fits_or' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.fits_or
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.join_some' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.join_some
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.when_some' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.when_some
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.at_step' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.at_step
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.at_same' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.at_same
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.on_map' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.on_map
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.heavy_map' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.heavy_map
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.spare_map' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.spare_map
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.off_map' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.off_map
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.mem_turn' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.mem_turn
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.apart_perm' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.apart_perm
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.of_onward' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.of_onward
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.mem_onward' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.mem_onward
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.onward_nodup' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.onward_nodup
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_append' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_append
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.sum_flat' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.sum_flat
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.walk_from' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.walk_from
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Weights.walk_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Weights.walk_sound
+/-- info: 'Cleap.Tests.REP176.case_least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.case_least
+/-- info: 'Cleap.Tests.REP176.all_nil' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.all_nil
+/-- info: 'Cleap.Tests.REP176.all_cons' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.all_cons
+/-- info: 'Cleap.Tests.REP176.Case0.done' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.Case0.done
+/-- info: 'Cleap.Tests.REP176.Case0.least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.Case0.least
+/-- info: 'Cleap.Tests.REP176.Case1.done' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.Case1.done
+/-- info: 'Cleap.Tests.REP176.Case1.least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.Case1.least
+/-- info: 'Cleap.Tests.REP176.Case2.done' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.Case2.done
+/-- info: 'Cleap.Tests.REP176.Case2.least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.Case2.least
+/-- info: 'Cleap.Tests.REP176.Case3.done' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.Case3.done
+/-- info: 'Cleap.Tests.REP176.Case3.least' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.Case3.least
+/-- info: 'Cleap.Tests.REP176.cross' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.cross
+/-- info: 'Cleap.Tests.REP176.region_bound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.region_bound
+/-- info: 'Cleap.Tests.REP176.of_inOrder' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.of_inOrder
+/-- info: 'Cleap.Tests.REP176.region_reached' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.region_reached
+/-- info: 'Cleap.Tests.REP176.shorter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.shorter
+/-- info: 'Cleap.Tests.REP176.small' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.small
+/-- info: 'Cleap.Tests.REP176.heavy_refused' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.heavy_refused
+/-- info: 'Cleap.Tests.REP176.heavy_omitted' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.heavy_omitted
+/-- info: 'Cleap.Tests.REP176.carrying_refused' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP176.carrying_refused
+
 end Cleap.Tests.REP176

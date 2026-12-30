@@ -5,6 +5,8 @@
     python3 scripts/rep176/cross.py plain LIST OTHER               lower bounds without branching
     python3 scripts/rep176/cross.py branch LIST OTHER              one bound for each protected tail that is left out first
     python3 scripts/rep176/cross.py deep LIST OTHER SECONDS OUT    the cases that are open after `branch`, split further
+    python3 scripts/rep176/cross.py finish LIST OTHER SECONDS IN OUT   goes on with the cases of `deep`, faster
+    python3 scripts/rep176/cross.py verify LIST OTHER TREE         solves all closed cases again, and checks that there are no others
     python3 scripts/rep176/cross.py cases LIST OTHER LEAST OUT     few cases that show a bound, for Lean
     python3 scripts/rep176/cross.py lean LIST OTHER LEAST CASES    write the cases as Lean modules
     python3 scripts/rep176/cross.py cuts LIST OTHER SECONDS OUT    bounds with odd sets of demands
@@ -43,6 +45,11 @@ completion has 1,059 tails or more. `deep` splits the other 22, once, three hour
 split by one tail that is left out, or else is there. Six tails are tried, whose value in the solution is nearest to a half: four
 protected ones, if there are any, and two others. The split counts whose smaller gain is largest. The case with the lowest bound is
 always next. `OUT` gets all cases, so that others can check them. If no case is left, LIST can't be shortened in the region.
+
+A third plan, after 6,000 s of `deep`, whose bound was 1,058 then, and before the first run of its own. If cases are open at the end,
+`finish` goes on with them, once, four hours, four processes. It tries three tails for each split, two of them protected, and keeps the
+solutions. All else is as in `deep`. If no case is left, `verify` solves each closed case again and checks the tree. `whole` is run
+only if cases are left.
 
 The first run of step 4 is void: its cycles went from demand to demand, and always found three demands of one tail. A test with halves
 showed this. They go from tail to tail now, and the step is repeated.
@@ -248,6 +255,106 @@ def deep(r, seconds, out):
         print(f"end: {len(tree)} cases, {len(heap) + len(running)} open, bound {low:.3f}, {time.time() - begin:.0f} s", flush=True)
         Path(out).write_text(json.dumps(tree))
         pool.terminate()
+
+
+def halves(x, known):
+    return sorted((w for w, v in x.items() if 0.02 < v < 0.98 and w not in known), key=lambda w: (abs(x[w] - 0.5), w))
+
+
+def solved(omit, stay):
+    value, least, x, _, _ = HERE.bound(omit=omit, stay=stay, out=True)
+    return value, least, halves(x, set(omit) | set(stay))[:40]
+
+
+def quick(task):
+    omit, stay, order = task
+    if order is None:
+        order = solved(omit, stay)[2]
+    guard, best = [w for w in order if w in HERE.guard][:2], None
+    for w in guard + [w for w in order if w not in guard][:3 - len(guard)]:
+        a, b = solved(omit + [w], stay), solved(omit, stay + [w])
+        score = min(a[0], b[0], GOAL), a[0] + b[0]
+        if best is None or score > best[0]:
+            best = score, w, a, b
+    return best
+
+
+def finish(r, seconds, file, out):
+    import heapq
+    import json
+    from multiprocessing import Pool
+    global HERE
+    HERE = r
+    tree, begin, heap, running, said = json.loads(Path(file).read_text()), time.time(), [], {}, 0
+    for i, c in enumerate(tree):
+        if c["split"] is None and c["least"] < GOAL:
+            heapq.heappush(heap, (c["value"], i, [INDEX[w] for w in c["omit"]], [INDEX[w] for w in c["stay"]], None))
+    print(f"{len(tree)} cases, {len(heap)} open", flush=True)
+
+    def note(at):
+        low = min([h[0] for h in heap] + [v[0] for v in running.values()], default=GOAL)
+        print(f"{at}{len(tree)} cases, {len(heap) + len(running)} open, bound {low:.3f}, {time.time() - begin:.0f} s", flush=True)
+        Path(out).write_text(json.dumps(tree))
+
+    with Pool(4) as pool:
+        while (heap or running) and time.time() - begin < seconds:
+            while heap and len(running) < 4:
+                value, i, omit, stay, order = heapq.heappop(heap)
+                running[i] = value, omit, stay, pool.apply_async(quick, ((omit, stay, order),))
+            for i, (_, omit, stay, job) in list(running.items()):
+                if not job.ready():
+                    continue
+                best = job.get()
+                assert best is not None, "a solution without halves"
+                del running[i]
+                _, w, a, b = best
+                tree[i]["split"] = TAILS[w]
+                for o, k, (value, least, order) in ((omit + [w], stay, a), (omit, stay + [w], b)):
+                    tree.append({"omit": [TAILS[v] for v in o], "stay": [TAILS[v] for v in k], "value": value, "least": least, "split": None})
+                    if least < GOAL:
+                        heapq.heappush(heap, (value, len(tree) - 1, o, k, order))
+                if len(tree) >= said + 50:
+                    said = len(tree)
+                    note("")
+            time.sleep(0.02)
+        note("end: ")
+        pool.terminate()
+
+
+def again(task):
+    return HERE.bound(omit=task[0], stay=task[1], out=True)[1]
+
+
+def verify(r, file):
+    """The cases cover everything: at first one protected tail is missing and those before it are there, and each split has both parts."""
+    import json
+    from multiprocessing import Pool
+    global HERE
+    HERE = r
+    tree = {}
+    for c in json.loads(Path(file).read_text()):
+        key = tuple(INDEX[w] for w in c["omit"]), tuple(INDEX[w] for w in c["stay"])
+        assert key not in tree
+        tree[key] = c["split"]
+    first = sorted((k for k in tree if len(k[0]) == 1 and set(k[1]) <= set(r.guard) and len(set(k[0]) & set(r.guard)) == 1),
+                   key=lambda k: len(k[1]))
+    order = max((k[1] + k[0] for k in first if len(k[1]) == len(r.guard) - 1), default=())
+    assert set(order) == set(r.guard) and len(order) == 56
+    todo, leaves = [((w,), order[:i]) for i, w in enumerate(order)], []
+    seen = 0
+    while todo:
+        omit, stay = todo.pop()
+        split, seen = tree[omit, stay], seen + 1
+        if split is None:
+            leaves.append((list(omit), list(stay)))
+        else:
+            w = INDEX[split]
+            assert w not in omit + stay
+            todo += [(omit + (w,), stay), (omit, stay + (w,))]
+    assert seen == len(tree)
+    with Pool(4) as pool:
+        least = min(pool.imap_unordered(again, leaves, chunksize=8))
+    print(f"{seen} cases, {len(leaves)} not split, all of them have {least} or more")
 
 
 def cases(r, least, out):
@@ -565,6 +672,10 @@ if __name__ == "__main__":
         branch(here)
     elif command == "deep":
         deep(here, float(more[0]), more[1])
+    elif command == "finish":
+        finish(here, float(more[0]), more[1], more[2])
+    elif command == "verify":
+        verify(here, more[0])
     elif command == "cases":
         cases(here, int(more[0]), more[1])
     elif command == "lean":
