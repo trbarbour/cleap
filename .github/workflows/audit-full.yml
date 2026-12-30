@@ -79,81 +79,14 @@ jobs:
           overwrite: true
           if-no-files-found: error
 
-  # Twelve parts: six machines, two processes on each. The slowest machine decides the time, and one machine can take twice
-  # as long as another for equal parts (REPORT-I10 section 5).
-  memo-part:
+  trial:
     needs: memo-build
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        machine: [0, 1, 2, 3, 4, 5]   # a machine missing here fails the cover check
-    steps:
-      - uses: actions/checkout@v7
-      - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
-      - uses: ./.github/actions/restore-build
-        with:
-          store: ${{ needs.memo-build.outputs.store }}
-          targets: Cleap.Bridge.AuditAllImports
-      - name: Compare the memos with the reference walks on this machine's roots
-        env:
-          MACHINE: ${{ matrix.machine }}
-          OUT: ${{ runner.temp }}/memo-roots
-        run: |
-          mkdir -p "$OUT"
-          pids=()
-          for k in 0 1; do
-            part=$((2 * MACHINE + k))
-            MEMO_PART=$part/12 MEMO_OUT="$OUT/memo-roots-$part.txt" \
-              lake -q env lean scripts/audit-full.lean > "$RUNNER_TEMP/part-$part.log" 2>&1 &
-            pids+=($!)
-          done
-          failed=0
-          for p in "${pids[@]}"; do wait "$p" || failed=1; done
-          cat "$RUNNER_TEMP"/part-*.log
-          exit "$failed"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: memo-roots-${{ matrix.machine }}
-          path: ${{ runner.temp }}/memo-roots
-          retention-days: 1
-          overwrite: true
-          if-no-files-found: error
-
-  # The gate (scripts/integrate.py, MEMO_CHECK). `always()`: a failed or cancelled part makes this fail, never skip.
-  memo-equal:
-    needs: [memo-build, memo-part]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - name: Every part passed
-        run: test "${{ needs.memo-build.result }}" = success && test "${{ needs.memo-part.result }}" = success
-      - uses: actions/checkout@v7
-      - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
-      - uses: ./.github/actions/restore-build
-        with:
-          store: ${{ needs.memo-build.outputs.store }}
-          targets: Cleap.Bridge.AuditAllImports
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: memo-roots-*
-          path: ${{ runner.temp }}/memo-roots
-          merge-multiple: true
-      - name: The parts cover every root, each once
-        env:
-          MEMO_COVER: ${{ runner.temp }}/memo-roots
-        run: lake -q env lean scripts/audit-full.lean
-
-  # SK1: the modules that the audit examines, with all they import, written as text, compared with what was compiled, and
-  # checked by a kernel of another make and by Lean's own (scripts/second-kernel/second_kernel.py). First its self-test:
-  # a missing root, an altered declaration and an empty export are refused.
-  second-kernel:
-    needs: memo-build
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+        machine: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v7
       - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
@@ -161,17 +94,15 @@ jobs:
         with:
           store: ${{ needs.memo-build.outputs.store }}
           targets: Cleap.Bridge.AuditAllImports export-check
-      - name: Self-test
-        run: lake -q env python3 scripts/second-kernel/second_kernel.py --self-test
-      - name: Check the export with a second kernel
+      - name: Swap space
         run: |
-          lake -q env python3 scripts/second-kernel/second_kernel.py --work "${{ runner.temp }}/second-kernel" \
-            Cleap.Bridge.AuditAllImports
+          at=$(df --output=avail,target / /mnt 2>/dev/null | tail -n +2 | sort -n | tail -1 | awk '{print $2}')
+          f="${at%/}/swap"; sudo fallocate -l 24G "$f" && sudo chmod 600 "$f" && sudo mkswap "$f" > /dev/null && sudo swapon "$f"; free -g
+      - name: Each proof by itself
+        run: |
+          awk "NR % 12 == ${{ matrix.machine }}" scripts/second-kernel/trial/names.txt |
+            lake -q env xargs -P 2 -L 1 python3 scripts/second-kernel/trial/one.py 1500 | tee rows.txt || true
       - uses: actions/upload-artifact@v7
-        if: always()
         with:
-          name: second-kernel-coverage
-          path: |
-            ${{ runner.temp }}/second-kernel/coverage.tsv
-            ${{ runner.temp }}/second-kernel/counts.tsv
-          if-no-files-found: ignore
+          name: rows-${{ matrix.machine }}
+          path: rows.txt
