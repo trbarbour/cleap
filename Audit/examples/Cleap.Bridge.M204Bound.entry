@@ -1,0 +1,1 @@
+step M204: the search for the bound of an unknown or a sum never has the same columns twice, so it ends; the premises are that no constant is negative and that the names have one order (an experiment)
