@@ -34,3 +34,5 @@ Source: the brief CA25Q in `doc/TASK-AGDA-CA25.md` (PR 927), which waits for CA2
 ## Left open
 
 See the report, section 5.
+
+**30 December, with the change to eleven study jobs (`doc/trace/CAF6.md`).** `same-answers` took 309 seconds, because Agda computed with `draws` to compare its two sides. It now applies `same-for-any`, the same fact for any program. The statement is unchanged, and `Controls` takes 6 seconds.
