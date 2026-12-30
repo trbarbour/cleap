@@ -150,7 +150,7 @@ class Seen:
 @dataclass(frozen=True)
 class Answer:
     seen: tuple[Seen, ...]
-    number: int | None          # the verdict's
+    number: int | None          # the verdict's, if it was asked for
     named: Members | None       # or four blocks that it names
     paid: tuple[Members, ...]   # the earliest first, if they were asked for
 
@@ -159,7 +159,8 @@ class Answer:
         return self.seen[-1]
 
 
-def answer(line: str, parts: int, with_paid: bool) -> Answer:
+def answer(line: str, parts: int, in_full: bool) -> Answer:
+    """in_full: with the verdict in the end and what was paid, as for a big letter"""
     numbers = iter([int(n) for n in line.split()])
 
     def some(many: int) -> tuple[int, ...]:
@@ -170,16 +171,18 @@ def answer(line: str, parts: int, with_paid: bool) -> Answer:
         seen.append(Seen((low, high), *rest))
     number: int | None = None
     named: Members | None = None
-    match next(numbers):
-        case 0:
-            number = next(numbers)
-        case 1:
-            named = some(4)
-        case 2:
-            pass
-        case other:
-            fail(f"no verdict: {other}")
-    paid = tuple(some(2 + next(numbers)) for _ in range(next(numbers))) if with_paid else ()
+    paid: tuple[Members, ...] = ()
+    if in_full:
+        match next(numbers):
+            case 0:
+                number = next(numbers)
+            case 1:
+                named = some(4)
+            case 2:
+                pass
+            case other:
+                fail(f"no verdict: {other}")
+        paid = tuple(some(2 + next(numbers)) for _ in range(next(numbers)))
     if list(numbers):
         fail(f"more than was asked for: {line}")
     return Answer(tuple(seen), number, named, paid)
@@ -310,24 +313,32 @@ def asked_of(item: Load, way: Way) -> str:
     return request(way.engine, item.family, enough if way.budget is None else way.budget, (enough,), len(item.family.blocks) - 1)
 
 
-def ending(item: Load, way: Way, line: str) -> tuple[str, str, str, int, int]:
-    """The client's own limits, the limits with the verdict, the verdict, the solves and the probes"""
-    got = answer(line, 1, False)
-    end = got.end
-    if not end.own[0] <= end.low <= item.union <= end.high <= end.own[1] or got.number not in (None, item.union):
+def ending(item: Load, way: Way, line: str) -> tuple[str, str, int, int]:
+    """The client's own limits, the limits with the verdict, the solves and the probes"""
+    end = answer(line, 1, False).end
+    if not end.own[0] <= end.low <= item.union <= end.high <= end.own[1]:
         fail(f"{item.name}, {way.name}: {line}; the number is {item.union}")
-    verdict = "-" if way.engine == "o" else str(got.number) if got.number is not None else "four named" if got.named else "lacks some"
-    return "-" if way.engine == "t" else f"{end.own[0]}-{end.own[1]}", f"{end.low}-{end.high}", verdict, everything(item.family) + 1 - end.left, end.probes
+    return "-" if way.engine == "t" else f"{end.own[0]}-{end.own[1]}", f"{end.low}-{end.high}", everything(item.family) + 1 - end.left, end.probes
+
+
+def verdict(program: Program, item: Load, way: Way) -> str:
+    """What the test says of the ledger in the end. It is asked for in a further run that isn't counted."""
+    if way.engine == "o":
+        return "-"
+    got = answer(program.ask([asked_of(item, way).replace(way.engine, way.engine.upper(), 1)], program.path.parent / "all.tix")[0], 1, True)
+    if got.number not in (None, item.union):
+        fail(f"{item.name}, {way.name}: the verdict is {got.number}; the number is {item.union}")
+    return str(got.number) if got.number is not None else "four named" if got.named else "lacks some"
 
 
 def counted(program: Program) -> list[str]:
     lines = ["what one request does. The credit is enough for all pairs and triples; pairs that share nothing are found by position first",
              "limits: the client's own; with the verdict: after CA35D's test on the ledger. solves: all that are paid, the probes too. cells: looked up in the ledger",
-             "request | the number | way | limits | with the verdict | the verdict says | solves | probes | cells"]
+             "request | the number | way | limits | with the verdict | solves | probes | cells | the verdict on this ledger, not counted"]
     for item in loads():
         for way in WAYS:
             line, ticks = program.work(asked_of(item, way))
-            lines.append(" | ".join(map(str, [item.name, item.union, way.name, *ending(item, way, line), program.functions(ticks, "CA30R.Ledger")["look"]])))
+            lines.append(" | ".join(map(str, [item.name, item.union, way.name, *ending(item, way, line), program.functions(ticks, "CA30R.Ledger")["look"], verdict(program, item, way)])))
     return lines
 
 

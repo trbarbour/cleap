@@ -1,69 +1,69 @@
 limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
 the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
 request | way | elapsed ms: median (range) | allocated MB | live MB
-start and stop | - | 0.67 (0.59-1.13) | 0.07 | 0.05
-12 regions, one probe for each | CA33F's client | 103.66 (99.46-109.00) | 179.36 | 1.99
-12 regions, one probe for each | the client, no probes | 107.59 (101.92-109.89) | 180.32 | 1.99
-12 regions, one probe for each | the client, then up to 8 probes | 257.22 (248.02-261.30) | 442.13 | 1.99
-12 regions, one probe for each | the client, then probes | 337.09 (328.56-428.16) | 573.28 | 1.99
-12 regions, one probe for each | the test alone | 31.70 (29.49-42.91) | 42.31 | 1.96
-the same, and 1 more in which four share too much | CA33F's client | 137.28 (127.49-160.37) | 228.17 | 2.47
-the same, and 1 more in which four share too much | the client, no probes | 135.08 (131.12-139.99) | 229.25 | 2.47
-the same, and 1 more in which four share too much | the client, then up to 8 probes | 189.68 (184.74-276.61) | 315.25 | 2.47
-the same, and 1 more in which four share too much | the client, then probes | 188.17 (183.93-197.24) | 315.25 | 2.50
-the same, and 1 more in which four share too much | the test alone | 31.71 (29.42-48.92) | 39.38 | 2.47
-14 + 13 + 13 planes | CA33F's client | 781.59 (766.70-1025.55) | 856.86 | 0.50
-14 + 13 + 13 planes | the client, no probes | 864.49 (833.88-1412.56) | 868.19 | 0.87
-14 + 13 + 13 planes | the client, then up to 8 probes | 884.03 (866.17-1013.78) | 872.24 | 0.86
-14 + 13 + 13 planes | the client, then probes | 892.06 (864.42-1217.66) | 872.24 | 0.86
-14 + 13 + 13 planes | the test alone | 297.90 (287.74-424.70) | 572.18 | 1.49
-these planes beside a triangle and a block that crosses it | CA33F's client | 952.49 (938.33-966.44) | 1318.43 | 0.58
-these planes beside a triangle and a block that crosses it | the client, no probes | 1035.02 (1016.02-1105.82) | 1329.83 | 0.92
-these planes beside a triangle and a block that crosses it | the client, then up to 8 probes | 1066.70 (1058.49-1166.71) | 1333.93 | 0.92
-these planes beside a triangle and a block that crosses it | the client, then probes | 1064.72 (1043.47-1111.47) | 1333.93 | 0.92
-these planes beside a triangle and a block that crosses it | the test alone | 338.28 (331.32-481.41) | 702.06 | 1.61
-13 triangles and a block that crosses them | CA33F's client | 22.72 (20.27-30.54) | 34.53 | 0.71
-13 triangles and a block that crosses them | the client, no probes | 22.30 (20.55-43.13) | 34.80 | 0.71
-13 triangles and a block that crosses them | the client, then up to 8 probes | 22.36 (21.47-29.98) | 34.80 | 0.73
-13 triangles and a block that crosses them | the client, then probes | 21.59 (20.76-28.76) | 34.80 | 0.73
-13 triangles and a block that crosses them | the test alone | 17.87 (16.66-23.60) | 30.79 | 0.70
-13 triangles and a block that shows everything | CA33F's client | 9.36 (8.32-12.51) | 14.42 | 0.71
-13 triangles and a block that shows everything | the client, no probes | 9.53 (8.97-13.24) | 14.64 | 0.73
-13 triangles and a block that shows everything | the client, then up to 8 probes | 10.82 (8.73-13.51) | 14.64 | 0.73
-13 triangles and a block that shows everything | the client, then probes | 9.96 (8.87-13.23) | 14.64 | 0.71
-13 triangles and a block that shows everything | the test alone | 14.85 (13.85-15.60) | 20.76 | 0.70
-1 triangle and a block that crosses them | CA33F's client | 1.51 (1.35-1.71) | 1.45 | 0.09
-1 triangle and a block that crosses them | the client, no probes | 1.73 (1.38-2.40) | 1.47 | 0.09
-1 triangle and a block that crosses them | the client, then up to 8 probes | 1.53 (1.39-1.79) | 1.47 | 0.09
-1 triangle and a block that crosses them | the client, then probes | 1.48 (1.41-1.55) | 1.47 | 0.09
-1 triangle and a block that crosses them | the test alone | 1.77 (1.71-2.63) | 1.97 | 0.09
-12 blocks, each two share something and no three | CA33F's client | 36.24 (35.20-37.90) | 152.87 | 0.18
-12 blocks, each two share something and no three | the client, no probes | 39.16 (37.03-54.36) | 153.37 | 0.20
-12 blocks, each two share something and no three | the client, then up to 8 probes | 37.94 (37.00-39.04) | 153.37 | 0.20
-12 blocks, each two share something and no three | the client, then probes | 37.99 (37.17-50.59) | 153.37 | 0.20
-12 blocks, each two share something and no three | the test alone | 40.79 (39.46-44.76) | 149.88 | 0.31
-24 blocks, each two share something and no three | CA33F's client | 904.92 (881.05-1287.35) | 3931.46 | 0.72
-24 blocks, each two share something and no three | the client, no probes | 919.45 (895.26-1176.53) | 3935.78 | 0.89
-24 blocks, each two share something and no three | the client, then up to 8 probes | 928.52 (901.11-943.69) | 3935.78 | 0.89
-24 blocks, each two share something and no three | the client, then probes | 911.90 (903.69-923.75) | 3935.78 | 0.89
-24 blocks, each two share something and no three | the test alone | 930.86 (870.56-1046.16) | 3842.66 | 2.69
-a wheel of 39 blocks and a hub | CA33F's client | 38.24 (37.33-40.18) | 122.53 | 1.05
-a wheel of 39 blocks and a hub | the client, no probes | 40.51 (36.62-45.31) | 122.79 | 1.05
-a wheel of 39 blocks and a hub | the client, then up to 8 probes | 39.21 (37.87-73.43) | 122.79 | 1.05
-a wheel of 39 blocks and a hub | the client, then probes | 40.91 (38.62-56.10) | 122.79 | 1.05
-a wheel of 39 blocks and a hub | the test alone | 29.95 (29.19-34.69) | 116.24 | 1.05
-40 blocks with two images | CA33F's client | 11.53 (10.97-15.52) | 21.86 | 0.59
-40 blocks with two images | the client, no probes | 12.72 (11.43-16.72) | 21.88 | 0.59
-40 blocks with two images | the client, then up to 8 probes | 12.09 (11.29-13.08) | 21.88 | 0.59
-40 blocks with two images | the client, then probes | 11.32 (10.99-16.21) | 21.88 | 0.60
-40 blocks with two images | the test alone | 18.36 (17.53-19.77) | 13.08 | 0.71
-odd sums | CA33F's client | 1.22 (1.11-1.30) | 0.44 | 0.08
-odd sums | the client, no probes | 1.20 (1.05-1.56) | 0.45 | 0.08
-odd sums | the client, then up to 8 probes | 1.24 (1.04-1.59) | 0.46 | 0.08
-odd sums | the client, then probes | 1.13 (1.03-1.30) | 0.46 | 0.08
-odd sums | the test alone | 1.14 (0.95-1.43) | 0.38 | 0.08
-four in a row | CA33F's client | 1.03 (0.94-2.00) | 0.44 | 0.08
-four in a row | the client, no probes | 1.17 (1.04-1.38) | 0.45 | 0.08
-four in a row | the client, then up to 8 probes | 1.13 (0.98-1.65) | 0.46 | 0.08
-four in a row | the client, then probes | 1.24 (1.14-1.73) | 0.46 | 0.08
-four in a row | the test alone | 1.28 (0.87-1.54) | 0.38 | 0.08
+start and stop | - | 0.90 (0.70-1.08) | 0.07 | 0.05
+12 regions, one probe for each | CA33F's client | 116.86 (107.07-213.91) | 179.36 | 1.99
+12 regions, one probe for each | the client, no probes | 118.03 (109.34-166.42) | 179.86 | 1.99
+12 regions, one probe for each | the client, then up to 8 probes | 281.01 (261.36-432.84) | 441.68 | 1.99
+12 regions, one probe for each | the client, then probes | 365.28 (338.77-470.27) | 572.77 | 1.99
+12 regions, one probe for each | the test alone | 32.35 (29.99-39.19) | 42.03 | 1.97
+the same, and 1 more in which four share too much | CA33F's client | 144.68 (131.14-196.60) | 228.17 | 2.47
+the same, and 1 more in which four share too much | the client, no probes | 156.45 (133.69-228.23) | 228.74 | 2.47
+the same, and 1 more in which four share too much | the client, then up to 8 probes | 207.44 (191.36-381.00) | 314.82 | 2.47
+the same, and 1 more in which four share too much | the client, then probes | 200.59 (193.93-281.25) | 314.82 | 2.47
+the same, and 1 more in which four share too much | the test alone | 32.57 (32.13-58.99) | 39.27 | 2.45
+14 + 13 + 13 planes | CA33F's client | 825.67 (802.34-1070.67) | 856.86 | 0.50
+14 + 13 + 13 planes | the client, no probes | 858.43 (831.99-1066.92) | 862.76 | 0.87
+14 + 13 + 13 planes | the client, then up to 8 probes | 999.50 (861.93-1246.22) | 866.81 | 0.86
+14 + 13 + 13 planes | the client, then probes | 887.53 (864.35-1146.81) | 866.81 | 0.86
+14 + 13 + 13 planes | the test alone | 268.52 (257.62-340.11) | 566.65 | 1.49
+these planes beside a triangle and a block that crosses it | CA33F's client | 1064.73 (980.05-1380.75) | 1318.43 | 0.58
+these planes beside a triangle and a block that crosses it | the client, no probes | 1110.70 (1007.70-1728.88) | 1324.36 | 0.92
+these planes beside a triangle and a block that crosses it | the client, then up to 8 probes | 1064.98 (1022.25-1630.37) | 1328.46 | 0.92
+these planes beside a triangle and a block that crosses it | the client, then probes | 1099.53 (1033.80-1299.98) | 1328.46 | 0.92
+these planes beside a triangle and a block that crosses it | the test alone | 306.99 (295.48-414.59) | 696.50 | 1.61
+13 triangles and a block that crosses them | CA33F's client | 25.00 (21.41-37.51) | 34.53 | 0.73
+13 triangles and a block that crosses them | the client, no probes | 21.61 (20.88-27.34) | 34.55 | 0.71
+13 triangles and a block that crosses them | the client, then up to 8 probes | 22.53 (20.42-31.42) | 34.55 | 0.71
+13 triangles and a block that crosses them | the client, then probes | 21.64 (20.21-40.47) | 34.55 | 0.73
+13 triangles and a block that crosses them | the test alone | 16.94 (15.39-23.20) | 30.57 | 0.70
+13 triangles and a block that shows everything | CA33F's client | 9.76 (8.57-12.66) | 14.42 | 0.73
+13 triangles and a block that shows everything | the client, no probes | 9.77 (8.75-12.62) | 14.42 | 0.73
+13 triangles and a block that shows everything | the client, then up to 8 probes | 9.74 (8.55-12.23) | 14.42 | 0.72
+13 triangles and a block that shows everything | the client, then probes | 9.37 (8.47-16.46) | 14.42 | 0.73
+13 triangles and a block that shows everything | the test alone | 13.50 (13.22-24.55) | 20.55 | 0.70
+1 triangle and a block that crosses them | CA33F's client | 1.63 (1.41-2.48) | 1.45 | 0.09
+1 triangle and a block that crosses them | the client, no probes | 1.80 (1.42-2.64) | 1.46 | 0.09
+1 triangle and a block that crosses them | the client, then up to 8 probes | 1.98 (1.69-2.12) | 1.46 | 0.09
+1 triangle and a block that crosses them | the client, then probes | 1.57 (1.47-2.12) | 1.46 | 0.09
+1 triangle and a block that crosses them | the test alone | 1.79 (1.68-2.17) | 1.95 | 0.09
+12 blocks, each two share something and no three | CA33F's client | 37.86 (36.09-40.90) | 152.87 | 0.18
+12 blocks, each two share something and no three | the client, no probes | 37.69 (36.18-56.09) | 152.91 | 0.20
+12 blocks, each two share something and no three | the client, then up to 8 probes | 37.36 (35.93-52.57) | 152.91 | 0.20
+12 blocks, each two share something and no three | the client, then probes | 39.35 (36.49-57.99) | 152.91 | 0.20
+12 blocks, each two share something and no three | the test alone | 40.37 (39.07-65.02) | 149.44 | 0.31
+24 blocks, each two share something and no three | CA33F's client | 924.42 (913.22-1025.67) | 3931.46 | 0.72
+24 blocks, each two share something and no three | the client, no probes | 923.96 (907.81-1147.50) | 3931.82 | 0.89
+24 blocks, each two share something and no three | the client, then up to 8 probes | 922.45 (899.87-999.27) | 3931.82 | 0.89
+24 blocks, each two share something and no three | the client, then probes | 938.99 (912.82-1551.59) | 3931.82 | 0.89
+24 blocks, each two share something and no three | the test alone | 937.87 (887.28-1141.36) | 3838.74 | 2.69
+a wheel of 39 blocks and a hub | CA33F's client | 40.80 (39.66-57.21) | 122.53 | 1.05
+a wheel of 39 blocks and a hub | the client, no probes | 40.89 (38.95-93.28) | 122.55 | 1.05
+a wheel of 39 blocks and a hub | the client, then up to 8 probes | 55.81 (39.65-68.17) | 122.55 | 1.05
+a wheel of 39 blocks and a hub | the client, then probes | 39.96 (37.62-50.98) | 122.55 | 1.05
+a wheel of 39 blocks and a hub | the test alone | 30.27 (28.46-33.84) | 116.07 | 1.05
+40 blocks with two images | CA33F's client | 14.06 (11.91-19.97) | 21.86 | 0.59
+40 blocks with two images | the client, no probes | 12.84 (11.76-13.38) | 21.87 | 0.59
+40 blocks with two images | the client, then up to 8 probes | 13.40 (11.82-20.17) | 21.87 | 0.60
+40 blocks with two images | the client, then probes | 12.79 (11.61-15.76) | 21.87 | 0.60
+40 blocks with two images | the test alone | 18.98 (17.98-21.88) | 13.07 | 0.71
+odd sums | CA33F's client | 1.57 (1.16-1.89) | 0.43 | 0.08
+odd sums | the client, no probes | 1.51 (1.09-1.62) | 0.44 | 0.08
+odd sums | the client, then up to 8 probes | 1.40 (1.09-4.83) | 0.45 | 0.08
+odd sums | the client, then probes | 1.37 (1.11-1.85) | 0.45 | 0.08
+odd sums | the test alone | 1.27 (0.96-1.46) | 0.37 | 0.08
+four in a row | CA33F's client | 1.23 (1.03-1.61) | 0.44 | 0.08
+four in a row | the client, no probes | 1.26 (1.07-2.54) | 0.44 | 0.08
+four in a row | the client, then up to 8 probes | 1.31 (1.14-1.97) | 0.45 | 0.08
+four in a row | the client, then probes | 1.29 (1.11-1.50) | 0.45 | 0.08
+four in a row | the test alone | 1.28 (1.02-1.59) | 0.37 | 0.08

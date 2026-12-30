@@ -7,69 +7,69 @@ others | 8197 | 36589 | 7760 | 7852 | 7864 | 25 | 24 | 6771 | 19909 | 22079 | 19
 refused: 8 malformed requests
 what one request does. The credit is enough for all pairs and triples; pairs that share nothing are found by position first
 limits: the client's own; with the verdict: after CA35D's test on the ledger. solves: all that are paid, the probes too. cells: looked up in the ledger
-request | the number | way | limits | with the verdict | the verdict says | solves | probes | cells
-12 regions, one probe for each | 96 | CA33F's client | 84-96 | 84-96 | - | 180 | 0 | 130685
-12 regions, one probe for each | 96 | the client, no probes | 84-96 | 84-96 | lacks some | 180 | 0 | 142193
-12 regions, one probe for each | 96 | the client, then up to 8 probes | 84-96 | 84-96 | lacks some | 188 | 8 | 339817
-12 regions, one probe for each | 96 | the client, then probes | 84-96 | 96-96 | 96 | 192 | 12 | 442391
-12 regions, one probe for each | 96 | the test alone | - | 96-96 | 96 | 192 | 192 | 34506
-the same, and 1 more in which four share too much | 104 | CA33F's client | 91-104 | 91-104 | - | 192 | 0 | 152995
-the same, and 1 more in which four share too much | 104 | the client, no probes | 91-104 | 91-104 | lacks some | 192 | 0 | 165645
-the same, and 1 more in which four share too much | 104 | the client, then up to 8 probes | 91-104 | 91-104 | four named | 194 | 2 | 232249
-the same, and 1 more in which four share too much | 104 | the client, then probes | 91-104 | 91-104 | four named | 194 | 2 | 232249
-the same, and 1 more in which four share too much | 104 | the test alone | - | 0-234 | four named | 133 | 133 | 29603
-14 + 13 + 13 planes | 4078 | CA33F's client | 4006-4078 | 4006-4078 | - | 2899 | 0 | 1382817
-14 + 13 + 13 planes | 4078 | the client, no probes | 4006-4078 | 4078-4078 | 4078 | 2899 | 0 | 1678073
-14 + 13 + 13 planes | 4078 | the client, then up to 8 probes | 4006-4078 | 4078-4078 | 4078 | 2899 | 0 | 1794410
-14 + 13 + 13 planes | 4078 | the client, then probes | 4006-4078 | 4078-4078 | 4078 | 2899 | 0 | 1794410
-14 + 13 + 13 planes | 4078 | the test alone | - | 4078-4078 | 4078 | 2899 | 2899 | 610272
-these planes beside a triangle and a block that crosses it | 6222 | CA33F's client | 6150-6222 | 6150-6222 | - | 2909 | 0 | 1379281
-these planes beside a triangle and a block that crosses it | 6222 | the client, no probes | 6150-6222 | 6222-6222 | 6222 | 2909 | 0 | 1675553
-these planes beside a triangle and a block that crosses it | 6222 | the client, then up to 8 probes | 6150-6222 | 6222-6222 | 6222 | 2909 | 0 | 1792340
-these planes beside a triangle and a block that crosses it | 6222 | the client, then probes | 6150-6222 | 6222-6222 | 6222 | 2909 | 0 | 1792340
-these planes beside a triangle and a block that crosses it | 6222 | the test alone | - | 6222-6222 | 6222 | 2909 | 2909 | 613250
-13 triangles and a block that crosses them | 1648 | CA33F's client | 1648-1648 | 1648-1648 | - | 104 | 0 | 45058
-13 triangles and a block that crosses them | 1648 | the client, no probes | 1648-1648 | 1648-1648 | lacks some | 104 | 0 | 48971
-13 triangles and a block that crosses them | 1648 | the client, then up to 8 probes | 1648-1648 | 1648-1648 | lacks some | 104 | 0 | 48971
-13 triangles and a block that crosses them | 1648 | the client, then probes | 1648-1648 | 1648-1648 | lacks some | 104 | 0 | 48971
-13 triangles and a block that crosses them | 1648 | the test alone | - | 1648-1648 | 1648 | 130 | 130 | 33280
-13 triangles and a block that shows everything | 2048 | CA33F's client | 2048-2048 | 2048-2048 | - | 39 | 0 | 9945
-13 triangles and a block that shows everything | 2048 | the client, no probes | 2048-2048 | 2048-2048 | lacks some | 39 | 0 | 13299
-13 triangles and a block that shows everything | 2048 | the client, then up to 8 probes | 2048-2048 | 2048-2048 | lacks some | 39 | 0 | 13299
-13 triangles and a block that shows everything | 2048 | the client, then probes | 2048-2048 | 2048-2048 | lacks some | 39 | 0 | 13299
-13 triangles and a block that shows everything | 2048 | the test alone | - | 2048-2048 | 2048 | 91 | 91 | 29302
-1 triangle and a block that crosses them | 1072 | CA33F's client | 1072-1072 | 1072-1072 | - | 8 | 0 | 334
-1 triangle and a block that crosses them | 1072 | the client, no probes | 1072-1072 | 1072-1072 | lacks some | 8 | 0 | 527
-1 triangle and a block that crosses them | 1072 | the client, then up to 8 probes | 1072-1072 | 1072-1072 | lacks some | 8 | 0 | 527
-1 triangle and a block that crosses them | 1072 | the client, then probes | 1072-1072 | 1072-1072 | lacks some | 8 | 0 | 527
-1 triangle and a block that crosses them | 1072 | the test alone | - | 1072-1072 | 1072 | 10 | 10 | 1858
-12 blocks, each two share something and no three | 11418 | CA33F's client | 11418-11418 | 11418-11418 | - | 286 | 0 | 30010
-12 blocks, each two share something and no three | 11418 | the client, no probes | 11418-11418 | 11418-11418 | 11418 | 286 | 0 | 42696
-12 blocks, each two share something and no three | 11418 | the client, then up to 8 probes | 11418-11418 | 11418-11418 | 11418 | 286 | 0 | 42696
-12 blocks, each two share something and no three | 11418 | the client, then probes | 11418-11418 | 11418-11418 | 11418 | 286 | 0 | 42696
-12 blocks, each two share something and no three | 11418 | the test alone | - | 11418-11418 | 11418 | 286 | 286 | 79585
-24 blocks, each two share something and no three | 6261372 | CA33F's client | 6261372-6261372 | 6261372-6261372 | - | 2300 | 0 | 525740
-24 blocks, each two share something and no three | 6261372 | the client, no probes | 6261372-6261372 | 6261372-6261372 | 6261372 | 2300 | 0 | 635918
-24 blocks, each two share something and no three | 6261372 | the client, then up to 8 probes | 6261372-6261372 | 6261372-6261372 | 6261372 | 2300 | 0 | 635918
-24 blocks, each two share something and no three | 6261372 | the client, then probes | 6261372-6261372 | 6261372-6261372 | 6261372 | 2300 | 0 | 635918
-24 blocks, each two share something and no three | 6261372 | the test alone | - | 6261372-6261372 | 6261372 | 2300 | 2300 | 961469
-a wheel of 39 blocks and a hub | 16777872 | CA33F's client | 16777872-16777872 | 16777872-16777872 | - | 115 | 0 | 45113
-a wheel of 39 blocks and a hub | 16777872 | the client, no probes | 16777872-16777872 | 16777872-16777872 | lacks some | 115 | 0 | 48521
-a wheel of 39 blocks and a hub | 16777872 | the client, then up to 8 probes | 16777872-16777872 | 16777872-16777872 | lacks some | 115 | 0 | 48521
-a wheel of 39 blocks and a hub | 16777872 | the client, then probes | 16777872-16777872 | 16777872-16777872 | lacks some | 115 | 0 | 48521
-a wheel of 39 blocks and a hub | 16777872 | the test alone | - | 16777872-16777872 | 16777872 | 117 | 117 | 19549
-40 blocks with two images | 512 | CA33F's client | 512-512 | 512-512 | - | 58 | 0 | 16945
-40 blocks with two images | 512 | the client, no probes | 512-512 | 512-512 | four named | 58 | 0 | 17046
-40 blocks with two images | 512 | the client, then up to 8 probes | 512-512 | 512-512 | four named | 58 | 0 | 17046
-40 blocks with two images | 512 | the client, then probes | 512-512 | 512-512 | four named | 58 | 0 | 17046
-40 blocks with two images | 512 | the test alone | - | 0-10240 | four named | 380 | 380 | 79383
-odd sums | 8 | CA33F's client | 7-8 | 7-8 | - | 10 | 0 | 549
-odd sums | 8 | the client, no probes | 7-8 | 7-8 | four named | 10 | 0 | 793
-odd sums | 8 | the client, then up to 8 probes | 7-8 | 7-8 | four named | 10 | 0 | 915
-odd sums | 8 | the client, then probes | 7-8 | 7-8 | four named | 10 | 0 | 915
-odd sums | 8 | the test alone | - | 0-16 | four named | 10 | 10 | 1341
-four in a row | 8 | CA33F's client | 7-8 | 7-8 | - | 10 | 0 | 549
-four in a row | 8 | the client, no probes | 7-8 | 7-8 | four named | 10 | 0 | 793
-four in a row | 8 | the client, then up to 8 probes | 7-8 | 7-8 | four named | 10 | 0 | 915
-four in a row | 8 | the client, then probes | 7-8 | 7-8 | four named | 10 | 0 | 915
-four in a row | 8 | the test alone | - | 0-16 | four named | 10 | 10 | 1341
+request | the number | way | limits | with the verdict | solves | probes | cells | the verdict on this ledger, not counted
+12 regions, one probe for each | 96 | CA33F's client | 84-96 | 84-96 | 180 | 0 | 130685 | -
+12 regions, one probe for each | 96 | the client, no probes | 84-96 | 84-96 | 180 | 0 | 136439 | lacks some
+12 regions, one probe for each | 96 | the client, then up to 8 probes | 84-96 | 84-96 | 188 | 8 | 334039 | lacks some
+12 regions, one probe for each | 96 | the client, then probes | 84-96 | 96-96 | 192 | 12 | 435401 | 96
+12 regions, one probe for each | 96 | the test alone | - | 96-96 | 192 | 192 | 28284 | 96
+the same, and 1 more in which four share too much | 104 | CA33F's client | 91-104 | 91-104 | 192 | 0 | 152995 | -
+the same, and 1 more in which four share too much | 104 | the client, no probes | 91-104 | 91-104 | 192 | 0 | 159320 | lacks some
+the same, and 1 more in which four share too much | 104 | the client, then up to 8 probes | 91-104 | 91-104 | 194 | 2 | 227605 | four named
+the same, and 1 more in which four share too much | 104 | the client, then probes | 91-104 | 91-104 | 194 | 2 | 227605 | four named
+the same, and 1 more in which four share too much | 104 | the test alone | - | 0-234 | 133 | 133 | 25823 | four named
+14 + 13 + 13 planes | 4078 | CA33F's client | 4006-4078 | 4006-4078 | 2899 | 0 | 1382817 | -
+14 + 13 + 13 planes | 4078 | the client, no probes | 4006-4078 | 4078-4078 | 2899 | 0 | 1530445 | 4078
+14 + 13 + 13 planes | 4078 | the client, then up to 8 probes | 4006-4078 | 4078-4078 | 2899 | 0 | 1646782 | 4078
+14 + 13 + 13 planes | 4078 | the client, then probes | 4006-4078 | 4078-4078 | 2899 | 0 | 1646782 | 4078
+14 + 13 + 13 planes | 4078 | the test alone | - | 4078-4078 | 2899 | 2899 | 473200 | 4078
+these planes beside a triangle and a block that crosses it | 6222 | CA33F's client | 6150-6222 | 6150-6222 | 2909 | 0 | 1379281 | -
+these planes beside a triangle and a block that crosses it | 6222 | the client, no probes | 6150-6222 | 6222-6222 | 2909 | 0 | 1527417 | 6222
+these planes beside a triangle and a block that crosses it | 6222 | the client, then up to 8 probes | 6150-6222 | 6222-6222 | 2909 | 0 | 1644204 | 6222
+these planes beside a triangle and a block that crosses it | 6222 | the client, then probes | 6150-6222 | 6222-6222 | 2909 | 0 | 1644204 | 6222
+these planes beside a triangle and a block that crosses it | 6222 | the test alone | - | 6222-6222 | 2909 | 2909 | 475725 | 6222
+13 triangles and a block that crosses them | 1648 | CA33F's client | 1648-1648 | 1648-1648 | 104 | 0 | 45058 | -
+13 triangles and a block that crosses them | 1648 | the client, no probes | 1648-1648 | 1648-1648 | 104 | 0 | 45058 | lacks some
+13 triangles and a block that crosses them | 1648 | the client, then up to 8 probes | 1648-1648 | 1648-1648 | 104 | 0 | 45058 | lacks some
+13 triangles and a block that crosses them | 1648 | the client, then probes | 1648-1648 | 1648-1648 | 104 | 0 | 45058 | lacks some
+13 triangles and a block that crosses them | 1648 | the test alone | - | 1648-1648 | 130 | 130 | 28067 | 1648
+13 triangles and a block that shows everything | 2048 | CA33F's client | 2048-2048 | 2048-2048 | 39 | 0 | 9945 | -
+13 triangles and a block that shows everything | 2048 | the client, no probes | 2048-2048 | 2048-2048 | 39 | 0 | 9945 | lacks some
+13 triangles and a block that shows everything | 2048 | the client, then up to 8 probes | 2048-2048 | 2048-2048 | 39 | 0 | 9945 | lacks some
+13 triangles and a block that shows everything | 2048 | the client, then probes | 2048-2048 | 2048-2048 | 39 | 0 | 9945 | lacks some
+13 triangles and a block that shows everything | 2048 | the test alone | - | 2048-2048 | 91 | 91 | 24193 | 2048
+1 triangle and a block that crosses them | 1072 | CA33F's client | 1072-1072 | 1072-1072 | 8 | 0 | 334 | -
+1 triangle and a block that crosses them | 1072 | the client, no probes | 1072-1072 | 1072-1072 | 8 | 0 | 334 | lacks some
+1 triangle and a block that crosses them | 1072 | the client, then up to 8 probes | 1072-1072 | 1072-1072 | 8 | 0 | 334 | lacks some
+1 triangle and a block that crosses them | 1072 | the client, then probes | 1072-1072 | 1072-1072 | 8 | 0 | 334 | lacks some
+1 triangle and a block that crosses them | 1072 | the test alone | - | 1072-1072 | 10 | 10 | 1565 | 1072
+12 blocks, each two share something and no three | 11418 | CA33F's client | 11418-11418 | 11418-11418 | 286 | 0 | 30010 | -
+12 blocks, each two share something and no three | 11418 | the client, no probes | 11418-11418 | 11418-11418 | 286 | 0 | 30010 | 11418
+12 blocks, each two share something and no three | 11418 | the client, then up to 8 probes | 11418-11418 | 11418-11418 | 286 | 0 | 30010 | 11418
+12 blocks, each two share something and no three | 11418 | the client, then probes | 11418-11418 | 11418-11418 | 286 | 0 | 30010 | 11418
+12 blocks, each two share something and no three | 11418 | the test alone | - | 11418-11418 | 286 | 286 | 68541 | 11418
+24 blocks, each two share something and no three | 6261372 | CA33F's client | 6261372-6261372 | 6261372-6261372 | 2300 | 0 | 525740 | -
+24 blocks, each two share something and no three | 6261372 | the client, no probes | 6261372-6261372 | 6261372-6261372 | 2300 | 0 | 525740 | 6261372
+24 blocks, each two share something and no three | 6261372 | the client, then up to 8 probes | 6261372-6261372 | 6261372-6261372 | 2300 | 0 | 525740 | 6261372
+24 blocks, each two share something and no three | 6261372 | the client, then probes | 6261372-6261372 | 6261372-6261372 | 2300 | 0 | 525740 | 6261372
+24 blocks, each two share something and no three | 6261372 | the test alone | - | 6261372-6261372 | 2300 | 2300 | 861189 | 6261372
+a wheel of 39 blocks and a hub | 16777872 | CA33F's client | 16777872-16777872 | 16777872-16777872 | 115 | 0 | 45113 | -
+a wheel of 39 blocks and a hub | 16777872 | the client, no probes | 16777872-16777872 | 16777872-16777872 | 115 | 0 | 45113 | lacks some
+a wheel of 39 blocks and a hub | 16777872 | the client, then up to 8 probes | 16777872-16777872 | 16777872-16777872 | 115 | 0 | 45113 | lacks some
+a wheel of 39 blocks and a hub | 16777872 | the client, then probes | 16777872-16777872 | 16777872-16777872 | 115 | 0 | 45113 | lacks some
+a wheel of 39 blocks and a hub | 16777872 | the test alone | - | 16777872-16777872 | 117 | 117 | 15920 | 16777872
+40 blocks with two images | 512 | CA33F's client | 512-512 | 512-512 | 58 | 0 | 16945 | -
+40 blocks with two images | 512 | the client, no probes | 512-512 | 512-512 | 58 | 0 | 16945 | four named
+40 blocks with two images | 512 | the client, then up to 8 probes | 512-512 | 512-512 | 58 | 0 | 16945 | four named
+40 blocks with two images | 512 | the client, then probes | 512-512 | 512-512 | 58 | 0 | 16945 | four named
+40 blocks with two images | 512 | the test alone | - | 0-10240 | 380 | 380 | 79282 | four named
+odd sums | 8 | CA33F's client | 7-8 | 7-8 | 10 | 0 | 549 | -
+odd sums | 8 | the client, no probes | 7-8 | 7-8 | 10 | 0 | 671 | four named
+odd sums | 8 | the client, then up to 8 probes | 7-8 | 7-8 | 10 | 0 | 793 | four named
+odd sums | 8 | the client, then probes | 7-8 | 7-8 | 10 | 0 | 793 | four named
+odd sums | 8 | the test alone | - | 0-16 | 10 | 10 | 1239 | four named
+four in a row | 8 | CA33F's client | 7-8 | 7-8 | 10 | 0 | 549 | -
+four in a row | 8 | the client, no probes | 7-8 | 7-8 | 10 | 0 | 671 | four named
+four in a row | 8 | the client, then up to 8 probes | 7-8 | 7-8 | 10 | 0 | 793 | four named
+four in a row | 8 | the client, then probes | 7-8 | 7-8 | 10 | 0 | 793 | four named
+four in a row | 8 | the test alone | - | 0-16 | 10 | 10 | 1239 | four named

@@ -96,37 +96,37 @@ All hold by `refl`. Blocks have three bits x, y, z.
 
 ## 6. Counted and measured
 
-The credit is enough for all pairs and triples. Median of seven rounds in ms for the whole process. "Cells" are looked up in the ledger.
+The credit is enough for all pairs and triples. Median of seven rounds in ms for the whole process. "Cells" are looked up in the ledger. The verdict is read only where the client needs it.
 
 | Blocks | Way | Limits | Solves | Of these probes | Cells | ms |
 | --- | --- | --- | --- | --- | --- | --- |
-| **40 blocks with two images** | CA33F's client | 512 | 58 | – | 16,945 | 11.5 |
-|  | With the test | 512 | 58 | 0 | 17,046 | 11.3 |
-|  | The test alone | none, four are named | 380 | 380 | 79,383 | 18.4 |
-| 13 triangles and a block that shows everything | CA33F's client | 2,048 | 39 | – | 9,945 | 9.4 |
-|  | With the test | 2,048 | 39 | 0 | 13,299 | 10.0 |
-|  | The test alone | 2,048 | 91 | 91 | 29,302 | 14.9 |
-| 13 triangles and a block that crosses them | CA33F's client | 1,648 | 104 | – | 45,058 | 22.7 |
-|  | With the test | 1,648 | 104 | 0 | 48,971 | 21.6 |
-|  | The test alone | 1,648 | 130 | 130 | 33,280 | 17.9 |
-| **40 planes beside a triangle and a block that crosses it** | CA33F's client | 6,150 to 6,222 | 2,909 | – | 1,379,281 | 952 |
-|  | With the test | 6,222 | 2,909 | 0 | 1,792,340 | 1,065 |
-|  | The test alone | 6,222 | 2,909 | 2,909 | 613,250 | 338 |
-| **12 groups of five, one probe for each** | CA33F's client | 84 to 96 | 180 | – | 130,685 | 104 |
-|  | With up to 8 probes | 84 to 96 | 188 | 8 | 339,817 | 257 |
-|  | With enough probes | 96 | 192 | 12 | 442,391 | 337 |
-|  | The test alone | 96 | 192 | 192 | 34,506 | 32 |
-| The same, and one more in which four share too much | CA33F's client | 91 to 104 | 192 | – | 152,995 | 137 |
-|  | With enough probes | 91 to 104 | 194 | 2 | 232,249 | 188 |
-|  | The test alone | none, four are named | 133 | 133 | 29,603 | 32 |
+| **40 blocks with two images** | CA33F's client | 512 | 58 | – | 16,945 | 14.1 |
+|  | With the test | 512 | 58 | 0 | 16,945 | 12.8 |
+|  | The test alone | none, four are named | 380 | 380 | 79,282 | 19.0 |
+| 13 triangles and a block that shows everything | CA33F's client | 2,048 | 39 | – | 9,945 | 9.8 |
+|  | With the test | 2,048 | 39 | 0 | 9,945 | 9.4 |
+|  | The test alone | 2,048 | 91 | 91 | 24,193 | 13.5 |
+| 13 triangles and a block that crosses them | CA33F's client | 1,648 | 104 | – | 45,058 | 25.0 |
+|  | With the test | 1,648 | 104 | 0 | 45,058 | 21.6 |
+|  | The test alone | 1,648 | 130 | 130 | 28,067 | 16.9 |
+| **40 planes beside a triangle and a block that crosses it** | CA33F's client | 6,150 to 6,222 | 2,909 | – | 1,379,281 | 1,065 |
+|  | With the test | 6,222 | 2,909 | 0 | 1,644,204 | 1,100 |
+|  | The test alone | 6,222 | 2,909 | 2,909 | 475,725 | 307 |
+| **12 groups of five, one probe for each** | CA33F's client | 84 to 96 | 180 | – | 130,685 | 117 |
+|  | With up to 8 probes | 84 to 96 | 188 | 8 | 334,039 | 281 |
+|  | With enough probes | 96 | 192 | 12 | 435,401 | 365 |
+|  | The test alone | 96 | 192 | 192 | 28,284 | 32 |
+| The same, and one more in which four share too much | CA33F's client | 91 to 104 | 192 | – | 152,995 | 145 |
+|  | With enough probes | 91 to 104 | 194 | 2 | 227,605 | 201 |
+|  | The test alone | none, four are named | 133 | 133 | 25,823 | 33 |
 
-- **The ordinary limits finish sooner** in the first three. Then the test isn't read at all, and beside the client's own work nothing can be measured.
-- **For the planes the ledger is enough,** as CA35D found. Reading it takes about a tenth more time and no solve.
-- **A probe is dear, not for its solve but for the client's look at its limits after it.** Twelve probes take 233 ms, and the 180 solves before them 104 ms.
+- **The ordinary limits finish sooner** in the first three. Then the test isn't read at all: exactly as many cells are looked up as by the client alone, and the ranges of the times overlap.
+- **For the planes the ledger is enough,** as CA35D found. Reading it looks up a fifth more cells and costs no solve. The ranges of the times overlap.
+- **A probe is dear, not for its solve but for the client's look at its limits after it.** Twelve probes take about 250 ms, and the 180 solves before them 117 ms.
 - **Losing: where the test needs as many solves as the client, the test alone is about three times as fast.** It doesn't look at limits on the way. These solves are cheap. If a solve were dear, only their number would count.
 - **For the 40 blocks with two images the four are named after 380 solves.** CA35D's plain way pays 2,660.
 
-Times come from GHC's runtime, after a warm-up, interleaved, with a new process each time. Starting and stopping take 0.67 ms. Live data are at most 2.69 MB, measured in a further run with GHC's option `-G1` and frequent collections. Limits of 60 s and 2 GB weren't reached. The larger families' numbers were worked out by hand. Ranges and five more families are in [`times.txt`](../../agda/ca35s/times.txt), counts in [`recorded.txt`](../../agda/ca35s/recorded.txt), samples in [`raw.csv`](../../agda/ca35s/raw.csv).
+Times come from GHC's runtime, after a warm-up, interleaved, with a new process each time. Starting and stopping take 0.90 ms. Live data are at most 2.69 MB, measured in a further run with GHC's option `-G1` and frequent collections. Limits of 60 s and 2 GB weren't reached. The larger families' numbers were worked out by hand. Ranges and five more families are in [`times.txt`](../../agda/ca35s/times.txt), counts in [`recorded.txt`](../../agda/ca35s/recorded.txt), samples in [`raw.csv`](../../agda/ca35s/raw.csv).
 
 ## 7. Limits
 

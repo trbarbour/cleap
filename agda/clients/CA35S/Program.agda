@@ -7,9 +7,10 @@
 --   o    CA33F's own client
 -- The first number says how many solves lie between two looks at the client's limits (0: only between the rounds), and the second is the budget for
 -- probes. Then comes the family as in CA31R.Program, and then how many parts the credit has, and these.
--- The answer after each part: the client's limits, the limits with the verdict, how many probes were paid, and how many solves are left. In the end
--- the verdict: 0 and a number, or 1 and four names, or 2. Then with a big letter (C, T) each question that was paid with their number first, the earliest first: 0
--- and the pair, or 1 and the triple. For o the limits twice, 0, and how many are left. Its verdict is always 2.
+-- The answer after each part: the client's limits, the limits with the verdict, how many probes were paid, and how many solves are left. For o the
+-- limits twice and 0 probes. That is all that a small letter prints, and all that is counted and timed: the verdict isn't read where the client
+-- doesn't need it. With a big letter (C, T) there comes the verdict in the end, whether it was needed or not: 0 and a number, or 1 and four names, or 2.
+-- Then each question that was paid with their number first, the earliest first: 0 and the pair, or 1 and the triple.
 module CA35S.Program where
 
 open import Kics.Base
@@ -138,18 +139,18 @@ each-part more look (a ∷ as) w       = after (more a w)
 module _ {j n : Nat} (as : Family (Block j) n) (zeros : Hints n) (period : Maybe Nat) (allowed : Nat) (what : What) (parts : List Nat) where
 
   in-the-end : Verdict n → List (Asked n) → List Nat
-  in-the-end v qs = said v (by what)
+  in-the-end v qs = by what
     where
     by : What → List Nat
     by end-only      = []
-    by questions-too = long qs ∷ in-order qs []
+    by questions-too = said v (long qs ∷ in-order qs [])
 
   with-client : Family Nat n → List Nat
   with-client ns = each-part spend-more (λ s → view (best (client s)) (limits s) (probed s) (in-the-end (verdict ns (ledger (ledger-of (client s)))) (paid s))) parts (opening zeros allowed , 0)
     where open Closing if-gaining 0 joint tuples as ns upper-first period
 
   original : Family Nat n → List Nat
-  original ns = each-part add (λ c → view (best c) (best c) 0 (2 ∷ [])) parts (start-with zeros , 0)
+  original ns = each-part add (λ c → view (best c) (best c) 0 []) parts (start-with zeros , 0)
     where open Dropping if-gaining 0 joint tuples as ns upper-first period renaming (start to start-with)
 
   -- The test alone. Only the single blocks are known, so the number is between 0 and their sum.
