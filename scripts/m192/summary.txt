@@ -1,0 +1,52 @@
+group    asked | quick reader the other | read by both, the same the same written again
+M172       510 |          510         0 |                    510                    510
+desk       336 |          112       224 |                    112                    336
+random     640 |           96       544 |                     96                    640
+steps      160 |           40       120 |                     40                    160
+twice       96 |            0        96 |                      0                     96
+cancels     96 |            0        96 |                      0                     96
+seesaw      48 |            0        48 |                      0                     48
+shift       32 |            0        32 |                      0                     32
+crates      48 |            0        48 |                      0                     48
+shadow      90 |           30        60 |                     30                     90
+all       2056 |          788      1268 |                    788                   2056
+
+`shadow`, `clear` and `flat` with different answers: 0 of 30
+answers with another first number, where the truth is another: 4816, noticed: 4816
+
+ms, median of five: middle, 95%, slowest
+  large desks (18)
+    step M192          776    995    995
+    step M172          757    969    969, step M192 slower by     23     39     39
+    step M183          840    935    935, step M192 slower by    -67     60     60
+  other plain (30)
+    step M192           62    173    175
+    step M172           55    158    159, step M192 slower by      8     16     17
+    step M183           56    170    171, step M192 slower by      5      9     10
+  named sums (50)
+    step M192           91    182    186
+    step M183           81    169    170, step M192 slower by     10     19     20
+
+the large desks, one by one: step M192, step M172, step M183
+  desk 424 mbThu:=5 lbTue            821   825   853
+  desk 424 lbTue:=0 lbThu            778   756   846
+  desk 424 laTue:=0 mbWed            408   386   633
+  desk 427 mcWed:=5 mbWed            752   735   829
+  desk 427 lbWed:=1 lcWed            770   762   834
+  desk 427 mbMon:=0 lbTue            429   411   648
+  desk 428 mcThu:=6 cyn              925   928   894
+  desk 428 needMon:=5 lcThu          781   758   858
+  desk 428 lbWed:=7 mbTue            419   393   633
+  desk 439 mcThu:=3 needThu          966   932   912
+  desk 439 needMon:=4 mcThu          773   735   834
+  desk 439 lcTue:=4 maThu            444   420   650
+  desk 452 mbWed:=4 needMon          957   927   930
+  desk 452 needMon:=0 lbWed          829   790   895
+  desk 452 lbTue:=1 lcWed            449   421   659
+  desk 472 lbWed:=0 budget           995   969   935
+  desk 472 needMon:=5 lbWed          827   805   879
+  desk 472 ben:=7 needThu            461   429   674
+more than 100 ms slower than the reader plain: 0
+more than 100 ms slower than the reader named: 0
+
+wrong: 0
