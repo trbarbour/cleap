@@ -160,20 +160,34 @@ def tool(name: str) -> str:
     return str(found)
 
 
+def shown(command: Sequence[str], env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+    """Runs a command and passes on what it writes to standard error, line by line."""
+    lines: list[str] = []
+    with tempfile.TemporaryFile("w+", encoding="utf-8") as out:
+        with subprocess.Popen(command, stdout=out, stderr=subprocess.PIPE, text=True, env=env) as run:
+            assert run.stderr is not None
+            for line in run.stderr:
+                print(line, end="", file=sys.stderr, flush=True)
+                lines.append(line)
+        out.seek(0)
+        return subprocess.CompletedProcess(command, run.returncode, out.read(), "".join(lines))
+
+
 def ran(command: Sequence[str], out: Path | None = None, exits: int = 0, live: bool = False, **settings: str) -> str:
     """Runs a step; its output, or the end of it as the reason why the step failed. With `live`, what it writes to standard
-    error goes to ours at once and is not returned."""
+    error is also shown at once."""
     env = {**os.environ, **settings}
     if live:
-        done = subprocess.run(command, stdout=subprocess.PIPE, text=True, check=False, env=env)
+        done = shown(command, env)
     elif out is None:
         done = subprocess.run(command, capture_output=True, text=True, check=False, env=env)
     else:
         with out.open("w", encoding="utf-8") as f:
             done = subprocess.run(command, stdout=f, stderr=subprocess.PIPE, text=True, check=False, env=env)
-    said = ((done.stdout or "") + (done.stderr or "")).strip()
+    said = ((done.stdout or "") + done.stderr).strip()
     if done.returncode != exits:
-        brief = "\n".join(line if len(line) <= 400 else line[:400] + " ..." for line in said.splitlines()[:40])
+        lines = [line if len(line) <= 400 else line[:400] + " ..." for line in said.splitlines()]
+        brief = "\n".join(lines if len(lines) <= 40 else [*lines[:20], "...", *lines[-20:]])
         raise Failed(f"{Path(command[0]).name}: exit {done.returncode}\n{brief}")
     return said
 
