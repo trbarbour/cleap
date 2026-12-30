@@ -191,7 +191,7 @@ where
       | .error f => return some f
     let nos := parts.filterMap fun | .no l => some l | .open _ => none
     if nos.length = ws.length then
-      if let some f ← checked (asked.claimNo nos) then throwThe First f
+      if let some f ← (liftM (withPart M186Policy.remaining ws.length ws.length (checked (asked.claimNo nos))) : ExceptT First MetaM _) then throwThe First f
       return asked.no nos
     let told ← parts.zipIdx.mapM fun (p, i) => do
       let .no l := p | return p.text asked i ws.length

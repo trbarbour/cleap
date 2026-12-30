@@ -1,11 +1,11 @@
 /-!
-# Cleap.Bridge.M186Policy: how the alternatives of a query share the time of the fast way (steps M186 and M186A)
+# Cleap.Bridge.M186Policy: how the alternatives of a query share the time of the fast way (steps M186, M186A and M193A)
 
 doc/reports/REPORT-M186.md, doc/reports/REPORT-M186A.md; doc/trace/M186.md, doc/trace/M186A.md. `#logic_neg_find` searches the alternatives of a query with choices one after the other (`M178Find.search`). A search can't be stopped, so one may use
 more than it is allowed, and an easy one uses hardly anything.
 
 * `Policy`: **how much the next alternative may use**, as a pure function of the limit, of what has been used, and of the alternatives that are left.
-* `remaining`: **the command's**, by Tim's choice of 30 December 2026. Each one may use all that is left, and never less than an equal part (`equal_le_remaining`). `remaining_within` bounds what they use together.
+* `remaining`: **the command's**, by Tim's choice of 30 December 2026. Each one may use all that is left, and never less than an equal part (`equal_le_remaining`). `remaining_within` bounds what they use together, and `remaining_with_check` that with the joint check of "no result", which is one more part (step M193A).
 * `equal`: an equal part for each, the command's before.
 -/
 
@@ -44,6 +44,15 @@ theorem remaining_within {limit all : Nat} (use : Nat → Nat → Nat) : ∀ {le
     generalize limit / all = e at h1 ⊢
     simp only [Nat.max_def] at h1 ⊢
     split <;> split at h1 <;> split <;> omega
+
+/-- **With the joint check of "no result" as one more part** (step M193A): where no part exceeds what it may use, all of them use at most two and a half times the limit of the fast way, which is five eighths of the whole limit. What a search uses beyond its part comes on top, since it can't be
+stopped (`M193Final.total_within`). -/
+theorem remaining_with_check {limit all : Nat} (h : 2 ≤ all) (use : Nat → Nat → Nat) : spent remaining limit all use (all + 1) 0 ≤ 2 * limit + limit / 2 := by
+  refine Nat.le_trans (remaining_within use) ?_
+  have h1 := Nat.mul_div_le limit all
+  have h2 := Nat.div_le_div_left h (by decide : 0 < 2) (a := limit)
+  rw [Nat.succ_mul, Nat.max_eq_left (Nat.zero_le _)]
+  omega
 
 theorem equal_within {limit all : Nat} (use : Nat → Nat → Nat) : ∀ {left used : Nat}, spent equal limit all use left used ≤ used + left * (limit / all)
   | 0, used => by show used ≤ _; omega
