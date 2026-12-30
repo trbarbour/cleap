@@ -15,7 +15,7 @@
 
 Each better line is complete now: the number is proved the nearest, or it is proved that no number helps. **Of the recorded requests no line is open any more.** The desks were chosen to be hard, so their share says nothing about a user's queries.
 
-On these hard desks 224 commands take 154 s instead of 151 s together, and the middle one 361 ms instead of 344. 35 are more than 100 ms slower, by 0.6 s at most, and 22 are more than 100 ms faster. Where no search stops the same searches run as before (section 4).
+On these hard desks 224 commands take 154 s instead of 151 s together, and the middle one 361 ms instead of 344. 35 are more than 100 ms slower, by 0.6 s at most, and 22 are more than 100 ms faster. Where no search stops the same searches run as before (`find_keeps`).
 
 ## 1. What changed
 
@@ -27,10 +27,10 @@ The kernel checks each line as before, and the words are the same. Queries witho
 
 A desk of step M189, with its hard offer alone. Its guards need a long search, and don't know the inputs. So whether they can hold decides each answer, and the judge needs no Lean.
 
-- 26 directions: newly proved that no number helps. 24 of them are step M175's trap.
+- 26 directions: newly proved that no number helps. 22 of them are step M175's trap.
 - 28 directions: newly exact.
 - For one requested number: 9 newly exact.
-- 42 directions stay open: the first search used up its steps, or the second one stopped too.
+- 42 directions stay open, and 11 for one requested number: the first search used up its steps, or the second one stopped too.
 
 **Why this was measured and not only proved.** `find_keeps` is about one question. Where the first question of a direction was open and is now answered with a plan far away, the search goes on in other ranges. It could then stop where the old one didn't. No line did.
 
