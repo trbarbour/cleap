@@ -6,7 +6,7 @@
 
 **The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
 
-Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10).
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10). It was then tried on NixOS, and every block was made safe to repeat (section 11).
 
 This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
 
@@ -178,7 +178,41 @@ The step's commands were run as printed from fresh copies of the guide's source 
 
 **Runs.** All blocks of steps 1 to 9 were run as printed and in order, in one fresh copy, with a warm Nix store: 4 min 4 s. Every printed output came back, and the four deliberate mistakes were refused: `cut != exhausted`, `0 != 1`, `⊤ !=< ⊥` and `4 != 0`. The edits that the guide describes only in words were not repeated. Step 9 alone, without step 8, takes about three and a half minutes, and after step 8 a few seconds.
 
-## 11. Next
+## 11. Repeating, recovering, and NixOS
+
+**A reader can now repeat any block, and stop and go on.** Before, two repetitions did harm. The guide was also tried on a NixOS machine that had never had Agda, and steps 1 to 7 work there. These trials are Claude's, from commands. The source is still `587cc97b`.
+
+**Every block twice.** All blocks after the one that opens the shell were run twice each, in order, in one fresh copy.
+
+| Repeated | What happened | Correction |
+| --- | --- | --- |
+| Step 5's change | The saved original was overwritten with the changed file. The program then paid with fours, and the restore didn't bring back twos | The original is saved only once |
+| Step 7's restore | The prediction got (0,1) twice, and Agda refused the reader's file | The command matches the shortened list only |
+| `mkdir` in steps 6 and 7 | A harmless error | `mkdir -p` |
+
+With the corrections all 26 blocks give the printed output both times (5 min 35 s, with the second trial below beside it).
+
+**The edits that were only in words.** All of them gave what the guide says. Those of step 5, the old prediction, the corrected list and its restore, are commands now. Tried too: status or first answer alone (`lsts`, `lst1`), fuel 5 and 6 for the run of twelve, `fit` in place of `joined` in the terminal program, 30 steps given as 20 and 10, malformed requests, and the regression test (23,070 runs, 1 min 25 s).
+
+**Recovery.** With step 5's restore left out, step 7 answers `missing 5`, and step 8 fails in the study's own `CA18B/Payment.agda`. Nothing pointed back to step 5. The guide now has a section "If something goes wrong" with these signs. After step 5's last block, step 7 repeated from its first block gives the printed output.
+
+**On NixOS.** The guest is [`scripts/lu8/guest.nix`](../../scripts/lu8/guest.nix): NixOS 26.11 with its own store of 572 paths and no Agda, 4 virtual cores, 9 GB. QEMU emulated the processor, so the times are ten to fifteen times those of section 2 and say little about a real machine. The commands were typed into a terminal.
+
+| Step | Emulated |
+| --- | ---: |
+| Clone | 47 s |
+| Copy the source and open the shell, all downloads included | 7 min 53 s |
+| Compile and get the first answer | 10 min 43 s |
+| Steps 2 and 3, and the first check of step 4 | 15 s |
+| Terminal closed, network cut, the shell opened again | 40 s |
+| The rest of step 4 without its two long proofs, and steps 5 to 7, all without a network | 17 min |
+
+- **All printed lines of steps 1 to 7 came back,** and the deliberate mistakes were refused.
+- **Network.** The clone needs github.com. Opening the shell needs github.com and cache.nixos.org, here through a proxy. The guest's store grew to 5.7 GB. After that nothing needs a network.
+- **First friction there.** Without a channel, `nix-shell` prints an error that `nixpkgs` was not found, although all is well. The guide told the reader to stop at a Nix error. It now names this one, and says how to see that the shell is open.
+- **Not run there:** the two long proofs of step 4, and steps 8 and 9.
+
+## 12. Next
 
 - **Open:** Tim's own first session. These runs are Claude's.
 - **Next exercise:** the first obstacle that Tim reports.

@@ -1,0 +1,8 @@
+# Step CA35C. ../gate.py explains the kinds.
+core-root	clients/CA35C/Asked.agda	--safe --cubical-compatible
+core-root	clients/CA35C/Bounds.agda	--safe --cubical-compatible
+core-root	clients/CA35C/Chain.agda	--safe --cubical-compatible
+core-root	clients/CA35C/Controls.agda	--safe --cubical-compatible
+refused	test/refused/CA35C/Numeral.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35C/OneBranch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA35C/WrongBranch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

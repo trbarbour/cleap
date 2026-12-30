@@ -1,0 +1,5 @@
+Cleap.Tests.REP178Queries.again.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.REP178Queries.between.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.REP178Queries.callingDeep.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP178Queries.deep.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.REP178Queries.number.L: internal 1 over future frames; public: fixed; no call site observed uses one

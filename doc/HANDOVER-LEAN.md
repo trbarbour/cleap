@@ -1,5 +1,19 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1440
+
+29 December 2026 (New York) · [Review](REVIEW-LEAN-AFTER-1440.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1440.md#dispatch) · [Lean base #1504](https://github.com/trbarbour/cleap/tree/9af8c3685439b64c221a5cb0a1358998bd9e1d58) · [Integration through #1506](integration/merge-log.md)
+
+**Start here.** All 21 previous assignments have reports. LU10, M188–196 and REP169–179 can start independently. Keep one usability thread. Prioritise M188–190 and REP169–173. Claude checks owners, schedules and merges.
+
+- **Try it.** [Getting started](GETTING-STARTED.md), [choice exercise](../scripts/lu9/CHOICE.md) and [answers](../scripts/lu9/ANSWERS.md). A first human trial remains open.
+- **Shipped decisions.** #1438 reads written evidence directly. #1481 searches for a requested choice value and #1491 repairs a named input on choices. Combining these is M188. #1495 retries missed divisions, #1503 shares remaining time and #1504 explains table exclusions on request. M176A's two frozen timing failures remain recorded despite reassuring paired repeats. Keep the 100 ms rule. No new exceptions.
+- **Advice.** Decline M181's preliminary search, defer M183 pending the simpler reader trial and keep M187's completeness claim confined to sufficiently funded rational refutation. Preserve exact integer bound tightening. Keep nine tests conditional on REP165's criterion.
+- **Proofs.** REP162A closes all 107 projections. Seven fields need **6,400–6,427 fixed orders**. See the [quartet note](NOTE-LEAN-1440-FOUR.md) before attempting 6,401. REP163 excludes small local improvements. REP166–168 lead to joined matches and counting draws conditional on the chosen input.
+- **Integration.** I45/I46 landed. Monitor retention of main's build store and peak memory. Keep bounded batches and the single integrator.
+
+Earlier assignments and pending decisions below are historical.
+
 ## Current checkpoint after #1379
 
 29 December 2026 · [Review](REVIEW-LEAN-AFTER-1379.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1379.md#dispatch) · [Main through #1437](https://github.com/trbarbour/cleap/tree/792233c37b65f754441c27bf58c994f6867b4e09)

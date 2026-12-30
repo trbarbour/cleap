@@ -1,0 +1,41 @@
+stores,pages,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+lists,the trace alone,0,328.02,327.98,761.598
+compressed,whole pages of the same lengths,0,190.25,190.06,713.929
+compressed,"one answer within 10,000, five times",0,211.81,211.67,713.756
+lists,whole pages of the same lengths,0,324.04,323.31,672.262
+lists,"one answer within 10,000, five times",0,327.27,327.23,672.089
+lists,"one answer within 10,000, five times",1,320.04,319.94,672.089
+lists,whole pages of the same lengths,1,323.66,322.93,672.262
+compressed,"one answer within 10,000, five times",1,181.28,181.12,713.756
+compressed,whole pages of the same lengths,1,185.49,184.72,713.929
+lists,the trace alone,1,342.40,342.19,761.598
+lists,the trace alone,2,326.69,325.70,761.598
+compressed,whole pages of the same lengths,2,178.67,178.70,713.929
+compressed,"one answer within 10,000, five times",2,179.75,178.66,713.756
+lists,whole pages of the same lengths,2,314.55,314.97,672.262
+lists,"one answer within 10,000, five times",2,342.04,341.68,672.089
+lists,"one answer within 10,000, five times",3,320.10,318.81,672.089
+lists,whole pages of the same lengths,3,340.49,339.70,672.262
+compressed,"one answer within 10,000, five times",3,182.05,181.96,713.756
+compressed,whole pages of the same lengths,3,181.58,180.65,713.929
+lists,the trace alone,3,319.99,319.82,761.598
+lists,the trace alone,4,320.30,320.47,761.598
+compressed,whole pages of the same lengths,4,175.24,174.82,713.929
+compressed,"one answer within 10,000, five times",4,174.90,174.43,713.756
+lists,whole pages of the same lengths,4,312.69,312.77,672.262
+lists,"one answer within 10,000, five times",4,550.49,550.66,672.089
+lists,"one answer within 10,000, five times",5,324.82,323.46,672.089
+lists,whole pages of the same lengths,5,446.58,446.70,672.262
+compressed,"one answer within 10,000, five times",5,266.61,266.35,713.756
+compressed,whole pages of the same lengths,5,178.45,178.49,713.929
+lists,the trace alone,5,324.27,323.86,761.598
+lists,the trace alone,6,333.35,333.29,761.598
+compressed,whole pages of the same lengths,6,186.40,185.80,713.929
+compressed,"one answer within 10,000, five times",6,315.01,315.04,713.756
+lists,whole pages of the same lengths,6,520.60,521.04,672.262
+lists,"one answer within 10,000, five times",6,450.67,450.90,672.089
+lists,"one answer within 10,000, five times",7,314.70,314.06,672.089
+lists,whole pages of the same lengths,7,390.59,391.01,672.262
+compressed,"one answer within 10,000, five times",7,177.78,177.59,713.756
+compressed,whole pages of the same lengths,7,178.62,178.74,713.929
+lists,the trace alone,7,318.59,318.29,761.598
