@@ -1,0 +1,32 @@
+all 2,869,685 families of five of the 49 masks, without the program: the equation holds for the 2,779,028 with fewer than five candidates, and the lower limit for all
+
+by the number of candidates
+candidates | families | no four share a tuple
+0 | 2,076,084 | 2,076,084
+1 | 635,712 | 240
+2 | 64,856 | 0
+3 | 2,376 | 0
+4 | 0 | 0
+5 | 90,657 | 0
+
+CA35S's client, beside this test with all answers. Representatives are families up to the order of bits, of blocks, and opposite bits
+CA35S's client | candidates | representatives | families | representatives with a number here | families with a number here
+known without probes | 0 | 47,432 | 2,071,764 | 47,432 | 2,071,764
+known without probes | 1 | 14,264 | 619,644 | 14,264 | 619,644
+known without probes | 2 | 1,706 | 62,984 | 1,706 | 62,984
+known without probes | 3 | 58 | 2,088 | 58 | 2,088
+known without probes | 5 | 2,356 | 89,337 | 1 | 24
+known with probes | 0 | 103 | 4,320 | 103 | 4,320
+still open | 1 | 363 | 16,068 | 363 | 16,068
+still open | 2 | 47 | 1,872 | 47 | 1,872
+still open | 3 | 9 | 288 | 9 | 288
+still open | 5 | 34 | 1,320 | 2 | 96
+known without probes: 65,816 | 2,845,817 | 63,461 | 2,756,504
+known with probes: 103 | 4,320 | 103 | 4,320
+still open: 453 | 19,548 | 421 | 18,324
+
+8,197 CA35D's other families, with up to 6 blocks and hidden names: 6,856 without candidates, 1,082 with candidates and a number, 259 in which five are named; at most 15 candidates
+
+3,000 families of six or seven blocks on three bits: 1,270 without candidates, 1,260 with candidates and a number, 470 in which five are named; at most 35 candidates
+
+6 malformed requests refused
