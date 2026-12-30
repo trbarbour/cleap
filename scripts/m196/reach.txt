@@ -1,0 +1,9 @@
+kind	asked	room	no	no, room	first round	first round, room
+circle	100	0	47	0	47	0
+crowd	100	0	43	0	43	0
+digits	100	21	41	11	40	10
+purse	100	48	8	8	0	0
+strip	24	24	24	24	24	24
+thick	100	0	48	0	42	0
+twos	86	54	86	54	86	54
+all	610	147	297	97	282	88
