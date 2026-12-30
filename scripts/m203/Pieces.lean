@@ -2,7 +2,7 @@
 /-!
 # Step M203: one computation and pieces, against `#logic_neg_confirm`
 
-`run.sh` puts step M176's `Runs.lean` without its last line, step M195's `Split.lean` without its last two, and this into one file, and runs it in step M121's package. So the queries, the evidence as text and the comparison of answers are step M176's. `PROTOCOL.md` says what is measured. `M203_MODE` is `whole`, `wrong`, `parts`, `limits`, `memory` or `none`.
+`run.sh` puts step M176's `Runs.lean` without its last line, step M195's `Split.lean` without its last two, and this into one file, and runs it in step M121's package. So the queries, the evidence as text and the comparison of answers are step M176's. `PROTOCOL.md` says what is measured. `M203_MODE` is `whole`, `wrong`, `parse`, `parts`, `limits`, `memory` or `none`.
 -/
 
 namespace M203Runs
@@ -15,7 +15,7 @@ def commands : List (String × String) :=
 
 def answer (s : Said) : String := if s.statement.isSome then "accepted" else (("".intercalate s.messages).splitOn "\n").head!
 
-/-- Whole commands in turns, after one round that isn't counted. All have to say the same, and to leave the same statement and axioms. -/
+/-- Commands in turns, from their syntax to their message, after one round that isn't counted. All have to say the same, and to leave the same statement and axioms. -/
 def rounds (put : Out) (x : Asked) (what : String) (D : Derivation) (good : Bool) (runs : Nat) (ways : List (String × String)) : CommandElabM Unit := do
   let mut first? : Option Said := none
   for run in [0:runs + 1] do
@@ -26,6 +26,15 @@ def rounds (put : Out) (x : Asked) (what : String) (D : Derivation) (good : Bool
       | none => first? := some said
       | some first => unless first == said do throwError "{x.name}, {what}, {way}: {said.messages}\nand not\n{first.messages}"
       if run > 0 then put what way (run - 1) us
+
+/-- Reading the command's text into syntax, which `rounds` doesn't time. It is the same work for each way: the texts differ in the command's name alone. -/
+def parsing (put : Out) (x : Asked) (runs : Nat) : CommandElabM Unit := do
+  for run in [0:runs + 1] do
+    let text := s!"#logic_neg_confirm asked.ans by {withZeros x.D} as t"
+    let start ← IO.monoNanosNow
+    discard <| parse text
+    let us := ((← IO.monoNanosNow) - start) / 1000
+    if run > 0 then put "text to syntax" "all" (run - 1) us
 
 def checks : List (String × M159Confirm.Check) :=
   [("today", M19Confirm.checked), ("split", M203Pieces.splitCheck), ("one", M203Pieces.oneCheck), ("pieces", M203Pieces.pieceCheck)]
@@ -100,6 +109,7 @@ elab "#m203_measured" : command => do
     | "wrong" =>
       rounds put x "line 0 wrong" (raised 0 x.D) false runs three
       rounds put x "last line wrong" (raised (x.D.lines.length - 1) x.D) false runs three
+    | "parse" => parsing put x runs
     | "parts" => parts put x runs
     | "limits" => for (way, cmd) in commands.filter (·.1 != "again") do
         let (said, us) ← command cmd (← parse s!"{cmd} asked.ans by {withZeros x.D} as t")

@@ -5,7 +5,7 @@ Brief: `doc/TASK-LEAN-AFTER-1508.md`, M203. Rules fixed before the counted run: 
 ## 1. Result
 
 - **Pieces alone save little.** With today's functions, a check put together from lemmas takes 0.87 of the time over 13 long requests, and 1.14 over short ones.
-- **Functions written for the kernel save most.** One computation with them takes 0.28 of today's check, and the whole command 0.32. For 10 exams that is 1.8 s instead of 7.9 s. Eight new requests take 0.37, and 623 short ones 0.74.
+- **Functions written for the kernel save most.** One computation with them takes 0.28 of today's check, and the whole command 0.33. For 10 exams that is 1.9 s instead of 7.9 s. Eight new requests take 0.38, and 623 short ones 0.74.
 - **Pieces add nothing measurable to those functions**: 0.97 of the one computation for long requests, 1.01 for new ones. The limit was 0.9. They leave 14 to 46 new constants instead of 2.
 - **Three of nine conditions failed**, one of them that pieces are worth their lemmas. Evidence with a wrong *first* line is answered up to 0.6 s later in one computation, up to 1.1 s later in pieces. And in the counted version the one computation stopped at Lean's recursion depth for 13 exams, which today's command accepts. I found the cause and repaired it (section 5).
 
@@ -36,7 +36,7 @@ So the new functions keep rows in a balanced tree, and count positions with the 
 - *Pieces*: the new functions in the same lemmas.
 - *Control*: today's command a second time in each round.
 
-**Whole command**, medians of six rounds in ms:
+**The command from its syntax to its message**, medians of six rounds in ms:
 
 | Request | Today | Control | Split | One | Pieces |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -66,6 +66,16 @@ So the new functions keep rows in a balanced tree, and count positions with the 
 | **new, together** | **11,701** | **11,889** | **10,514** | **4,318** | **4,346** |
 | new, to today | 1.000 | 1.016 | 0.899 | 0.369 | 0.371 |
 
+**These times leave out turning the text into syntax**, and so do all times of commands below. The protocol counts it, and my program didn't, which the review of the pull request found. It is the same work for each way, so I measured it by itself afterwards, six times: 3 to 94 ms, for 10 exams 64. With it:
+
+| To today | Text to syntax, together | One | Pieces |
+| --- | ---: | ---: | ---: |
+| long | 236 ms | 0.327 | 0.311 |
+| new | 183 ms | 0.379 | 0.381 |
+| 623 short | 240 ms | 0.741 | 0.846 |
+
+No difference between two ways changes, and no condition.
+
 **The check alone**, with all intermediate lemmas and tables:
 
 | Together, to today | Split | One | Pieces |
@@ -86,7 +96,7 @@ I haven't measured another kernel. Step I47 found that one keeps what it has wor
 
 ## 4. Wrong evidence
 
-The same words in all cases. Whole command, medians of two rounds, together:
+The same words in all cases. From syntax to message, medians of two rounds, together:
 
 | | Today | One | Pieces |
 | --- | ---: | ---: | ---: |
@@ -131,9 +141,9 @@ What is left grows with the lines of a bakery, about half a level for each line,
 
 | | Today | Control | One | Pieces |
 | --- | ---: | ---: | ---: | ---: |
-| long, whole command | 26.9 s | 0.980 | 0.296 | 0.296 |
-| new, whole command | 13.2 s | 0.986 | 0.374 | 0.334 |
-| 623 short | 19.4 s | 0.996 | 0.741 | 0.824 |
+| long, right | 26.9 s | 0.980 | 0.296 | 0.296 |
+| new, right | 13.2 s | 0.986 | 0.374 | 0.334 |
+| 623 short, right | 19.4 s | 0.996 | 0.741 | 0.824 |
 | long, first line wrong | 4.2 s | | 1.076 | 1.410 |
 | long, last line wrong | 52.3 s | | 0.643 | 0.650 |
 | new, first line wrong | 2.7 s | | 0.937 | 1.275 |
@@ -143,6 +153,7 @@ What is left grows with the lines of a bakery, about half a level for each line,
 - **A wrong first line is still noticed later**, so condition 6 fails again. Medians over 100 ms slower with one computation: 10 exams +353 ms, 9 exams +228, 7 exams +111, 100 days +108, and of the new ones 8 exams +143 and 110 days +133. In pieces: 10 exams +592, 9 exams +449, 7 exams +125, 100, 91 and 70 days +223, +215 and +160, and of the new ones 110 and 82 days +298 and +172, 8 exams +251.
 - For right evidence only the control was over 100 ms slower, at 110 days.
 - For the new requests pieces took 0.894 of one computation, mostly at one dense request. For the long ones it was 1.002, so I don't build on it.
+- With the time from text to syntax, one computation takes 0.302 for the long requests, 0.382 for the new ones and 0.744 for the short ones.
 - I didn't measure the check alone, memory, imports or the editor again.
 
 ## 6. An editor
@@ -156,7 +167,7 @@ As counted, before the repair:
 | | |
 | --- | --- |
 | 1. the same words, statement and axioms, and nothing left after a refusal | held, but for the stop in 7 |
-| 2. the whole command at most 0.7 of today | held: one 0.320 and 0.369, pieces 0.304 and 0.371 |
+| 2. the whole command at most 0.7 of today | held: one 0.327 and 0.379, pieces 0.311 and 0.381 |
 | 3. pieces at most 0.9 of one computation | **failed**: 0.971 and 1.014 |
 | 4. short requests at most 1.02 | held: one 0.738, pieces 0.844 |
 | 5. all checks of the kernel together less than today's, for each request | held |

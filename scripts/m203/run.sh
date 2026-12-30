@@ -26,6 +26,7 @@ turn whole short 3
 turn wrong long 2
 turn wrong new 2
 turn limits large 1
+for set in long new short; do turn parse $set 6; done
 : > "$out/memory.txt"
 for run in 0 1 2; do for name in bakery-100 exams-10 dense-90-95; do for way in load today split one pieces; do
   peak=$(M203_MODE=memory M203_WAY=$way M203_NAME=$name M203_FILE="$out/long.in" python3 -B "$here/m150/peak.py" lake env lean "${options[@]}" "$out/Runs.lean")

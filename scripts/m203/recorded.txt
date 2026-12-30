@@ -550,3 +550,14 @@ today 19,410 (1.000), again 19,335 (0.996), one 14,380 (0.741), pieces 16,001 (0
 | exams-11 | 181 | accepted (14.5 s) | accepted (3.0 s) | accepted (3.9 s) |
 | exams-12 | 221 | accepted (26.3 s) | accepted (3.4 s) | accepted (4.8 s) |
 | exams-13 | 265 | accepted (38.2 s) | accepted (5.0 s) | accepted (5.0 s) |
+
+## With the time from text to syntax: sums of medians in ms, and to today
+
+| Run | text to syntax | today | again | one | pieces |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| long | 236 | 24,415 | 24,279 (0.994) | 7,978 (0.327) | 7,596 (0.311) |
+| new | 183 | 11,884 | 12,072 (1.016) | 4,501 (0.379) | 4,529 (0.381) |
+| short | 240 | 19,567 | 19,529 (0.998) | 14,497 (0.741) | 16,546 (0.846) |
+| repaired-long | 236 | 27,087 | 26,554 (0.980) | 8,177 (0.302) | 8,191 (0.302) |
+| repaired-new | 183 | 13,427 | 13,247 (0.987) | 5,135 (0.382) | 4,612 (0.343) |
+| repaired-short | 240 | 19,649 | 19,574 (0.996) | 14,620 (0.744) | 16,241 (0.827) |

@@ -56,3 +56,7 @@ Budget: two hours.
 This part was written after the first run, whose version is commit 4eb400669. There condition 7 failed: with 13 exams `one` stopped at Lean's recursion depth, and today's command accepts. The reason is `grow`, which makes the tree of rows. It is repaired (`REPORT-M203.md`, section 5), and the first run's figures stay.
 
 `again.sh` measures the repaired version with the same inputs, rounds and conditions, for `today`, `again`, `one` and `pieces`: right evidence, wrong evidence and the large requests. The parts, memory, imports and the editor aren't measured again. Its records are the files `repaired-*.tsv`.
+
+## After the review: from text to syntax
+
+*Whole* above means from the command's text to its message. `rounds` in `Pieces.lean` starts its clock when the text is syntax already. So `parse` measures that part by itself, once for all ways, since their texts differ in the command's name alone. `summary.py` adds it to the sums (`parse-*.tsv`).

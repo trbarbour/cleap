@@ -30,7 +30,7 @@ def packed(lines: list[str]) -> str:
 
 
 def pack(out: Path) -> None:
-    for name in (*RUNS, "memory", "imports"):
+    for name in (*RUNS, *(f"parse-{c}" for c in ("long", "new", "short")), "memory", "imports"):
         (HERE / f"{name}.tsv").write_text(packed((out / f"{name}.txt").read_text(encoding="utf-8").splitlines()), encoding="utf-8")
     shutil.copyfile(out / "limits-large.txt", HERE / "limits.tsv")
     shutil.copyfile(out / "editor.json", HERE / "editor.json")
@@ -71,6 +71,17 @@ def slower(rows: Values, base: str = "today") -> None:
             if gap > 100:
                 pairs = [a - b for a, b in zip(runs, r[base], strict=True)]
                 print(f"- {name}, {what}, {way}: {gap:+,.0f} ms at the median, slower in {sum(p > 0 for p in pairs)} of {len(pairs)} rounds")
+
+
+def with_syntax() -> None:
+    """The sums with the time from text to syntax, which is the same for each way and was measured after the runs."""
+    print("\n## With the time from text to syntax: sums of medians in ms, and to today\n\n| Run | text to syntax | today | again | one | pieces |\n| --- |" + " ---: |" * 5)
+    for run in ("", "repaired-"):
+        for cohort in ("long", "new", "short"):
+            syntax = sum(median(r["all"]) for r in read(f"parse-{cohort}").values()) / 1000
+            rows = read(f"{run}whole-{cohort}").values()
+            sums = [syntax + sum(median(r[w]) for r in rows) / 1000 for w in ("today", "again", "one", "pieces")]
+            print(f"| {run}{cohort} | {syntax:,.0f} | {sums[0]:,.0f} | " + " | ".join(f"{x:,.0f} ({x / sums[0]:.3f})" for x in sums[1:]) + " |")
 
 
 def shorts(short: Values, ways: tuple[str, ...]) -> None:
@@ -161,6 +172,7 @@ def main() -> None:
         print()
     if (HERE / "repaired-limits.tsv").exists():
         repaired()
+    with_syntax()
 
 
 if __name__ == "__main__":
