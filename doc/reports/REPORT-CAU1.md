@@ -1,12 +1,12 @@
 # CAU1: using the Agda study from its guide
 
-27 to 29 December 2026 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
+27 to 30 December 2026 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
 
 ## 1. Result
 
 **The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
 
-Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9).
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10).
 
 This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
 
@@ -168,7 +168,17 @@ The step's commands were run as printed from fresh copies of the guide's source 
 
 **Runs.** CA33Q is newer than the guide's pin and than step 8's copy, so the step makes a copy of its own, at `792233c37b65f754441c27bf58c994f6867b4e09`, `main` with #1437. Its blocks were run there as printed, from a fresh copy. The first check took 3 min 27 s with the refused one, nearly all for the imported proofs. The step doesn't run at the two older revisions. Steps 1 to 8 are unchanged and weren't run again.
 
-## 10. Next
+## 10. The shared driver, and one revision for the guide
+
+**The reader's file for saved searches has 28 lines of code, where it had 54.** Tim adopted a shared driver, `Saved.Driver` ([PR 1502](https://github.com/trbarbour/cleap/pull/1502), from [CA34I](REPORT-CA34I.md)). It does what the friction in section 8 asked for. The replies and the saved texts are the same as before, character for character, and so is the number for the program.
+
+**The guide now takes all its steps from one revision,** `587cc97b596b432b5c3097c3bceb6f81308cb4c6`, the first with the driver. It replaces `73d6ec9b`. That revision also has the proofs for steps 8 and 9, so the two extra copies are gone.
+
+**Friction found on the way.** Step 5 changes the coins' program, and only a sentence said how to undo it. With one copy, a reader who missed it would get other replies in step 7 and errors in steps 8 and 9. The first scripted run did exactly that. The restore is now a command of its own.
+
+**Runs.** All blocks of steps 1 to 9 were run as printed and in order, in one fresh copy, with a warm Nix store: 4 min 4 s. Every printed output came back, and the four deliberate mistakes were refused: `cut != exhausted`, `0 != 1`, `⊤ !=< ⊥` and `4 != 0`. The edits that the guide describes only in words were not repeated. Step 9 alone, without step 8, takes about three and a half minutes, and after step 8 a few seconds.
+
+## 11. Next
 
 - **Open:** Tim's own first session. These runs are Claude's.
 - **Next exercise:** the first obstacle that Tim reports.
