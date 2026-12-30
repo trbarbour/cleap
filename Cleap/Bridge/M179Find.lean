@@ -2,9 +2,9 @@ import Cleap.Bridge.M178Find
 import Cleap.Bridge.M179Ways
 
 /-!
-# Cleap.Bridge.M179Find: how `#logic_neg_find` answers a query with choices where one value is requested (steps M179 and M179A)
+# Cleap.Bridge.M179Find: how `#logic_neg_find` answers a query with choices where one value is requested (steps M179, M179A and M190A)
 
-doc/reports/REPORT-M179.md, doc/reports/REPORT-M179A.md; doc/trace/M179A.md. The search is `M178Find.search`, as for any result. Here is what differs:
+doc/reports/REPORT-M179.md, doc/reports/REPORT-M179A.md; doc/trace/M179A.md. The search is `M178Find.search`, as for any result, also where some alternative isn't read. Here is what differs:
 
 * **The rows** of an alternative are its guards' and the two of the requested value (step M170).
 * The first alternative with the value is the reply, and the kernel checks it on the whole query (`M179Ways.shows`).
@@ -22,7 +22,7 @@ open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M50Numbers (Nums)
 open Cleap.Bridge.NegFind (Target Known Why Lacking read?)
 open Cleap.Bridge.M178Ways (ways count)
-open Cleap.Bridge.M178Find (Way Question maxWays names)
+open Cleap.Bridge.M178Find (Way Question maxWays readWays)
 
 /-! ## The request -/
 
@@ -30,14 +30,12 @@ open Cleap.Bridge.M178Find (Way Question maxWays names)
 def rows {Γ : Ctx} {a : Ty} (ns : Nums Γ) (e : Tm Γ a) (m : Option Nat) : List (Option (Nat × List Con)) := (ways e).map fun b => M170Value.valueRows ns b m
 
 /-- **The alternatives of a query with choices and the requested number**, or why they aren't searched. -/
-def alternatives (k : Known) (body : Expr) (args : Array Expr) : MetaM (Except Why (Nat × List Way)) := do
+def alternatives (k : Known) (body : Expr) (args : Array Expr) : MetaM (Except Why (Nat × List (Option Way))) := do
   let some n ← read? Nat (← mkAppM ``count #[body]) | return .error (.unread "query")
   if n ≤ 1 then return .error (.outside .form)
   if n > maxWays then return .error (.many n)
   let some (some m) ← read? (Option Nat) k.value | return .error (.unread "requested value")
-  let some rs ← read? (List (Option (Nat × List Con))) (← mkAppM ``rows #[k.nums, body, k.value]) | return .error (.unread "guards")
-  let some rs := rs.mapM id | return .error (.outside .form)
-  return .ok (m, (← names (rs.map (·.1)) args).zipWith (fun xs (_, gs) => ⟨xs, gs⟩) rs)
+  return (← readWays (← mkAppM ``rows #[k.nums, body, k.value]) args).map (m, ·)
 
 /-! ## What the kernel is asked -/
 

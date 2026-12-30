@@ -3,14 +3,14 @@ import Cleap.Bridge.M179Ways
 /-!
 # Cleap.Bridge.M190Ways: what one alternative says of a query whose other alternatives aren't read (step M190)
 
-doc/TASK-LEAN-AFTER-1440.md M190; doc/reports/REPORT-M190.md. The search of `#logic_neg_find` reads an alternative as rows of guards. An alternative with a `match`, for instance, has no rows. Here is what the others still say:
+doc/TASK-LEAN-AFTER-1440.md M190; doc/reports/REPORT-M190.md, doc/reports/REPORT-M190A.md. The search of `#logic_neg_find` reads an alternative as rows of guards. An alternative with a `match`, for instance, has no rows. Here is what the others still say:
 
 * `into`: **a result of one alternative is a result of the query**, whatever the others are. Its place in `ways` is all that this needs. So `M179Ways.Shown.yes` and `M178Ways.Shown.yes`, which the kernel checks on the query as it was
   written, need no change.
 * `unread_any`, `unread_value`: **no evidence is accepted for "no result", or for "this value is excluded", where one alternative isn't read.** So such a reply can't be given by mistake.
 * `perm_iff`: **the order of the alternatives doesn't matter** for what the query has.
 
-**Nothing here is trusted beyond the kernel.** Only `Cleap.Bridge.M190Find` uses it, an experiment.
+**Nothing here is trusted beyond the kernel.** `#logic_neg_find` searches such queries since step M190A (`Cleap.Bridge.M178Find`), and these theorems say why it may.
 -/
 
 namespace Cleap.Bridge.M190Ways
