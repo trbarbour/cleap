@@ -1,0 +1,18 @@
+functions that are entered more often for a larger amount, with both counts; all others are entered equally often
+  CA19F's route, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1001 3001
+  CA34P's route, 1,000,000,000 and 3,000,000,000: none
+  then the installed gathering, 1,000 and 3,000: CA18B.Hints.keysᴺ 1092 3092, Search.Programs.numᴸ 1011 3011
+  then this step's gathering, 1,000,000,000 and 3,000,000,000: none
+  the installed client, 1,000 and 3,000: CA18B.Hints.keysᴺ 1092 3092, CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1011 3011
+  the installed client with the number kept, 1,000 and 3,000: CA18B.Hints.keysᴺ 1092 3092, Search.Programs.numᴸ 1011 3011
+  this step's client, 1,000,000,000 and 3,000,000,000: none
+  the installed client, at once, 1,000 and 3,000: CA18B.Hints.keysᴺ 1092 3092, CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1011 3011
+  this step's client, at once, 1,000,000,000 and 3,000,000,000: none
+  the ordinary search, 1,000,000,000 and 3,000,000,000: none
+  for an amount of 3 this step's client enters less often than the installed one with the number kept: CA18B.Hints.keysᴺ by 4, CA19F.Client.whole by 1, CA19F.Program.keysᴱ by 7, CA21L.Distinct.keys-indexed by 1, CA22O.Use.draw-keys by 1, CA24P.Package.once by 2, CA24P.Package.report-of by 1, CA24P.Package.settled-by by 1, CA24P.Package.whole by 1, CA34P.QQuestions.both-after by 1, CA34P.Target.ask-installed-with by 1, CA34P.Target.route-with by 1, Kics.Base._++_ by 1, Search.Programs.numᴸ by 4
+  for an amount of 3 this step's client enters more often than the installed one with the number kept: CA19F.Package.owed by 1, CA19F.Package.program by 1, CA35P.Skip.ask by 1, CA35P.Skip.at-end by 5, CA35P.Skip.gathered-but by 1, CA35P.Skip.keys-but by 7, CA35P.Skip.whole-but by 1, CA35P.Skip.whole-on by 1
+
+compared: 49012 requests with the account in Python, 6804 for each of seven ways and the rest for keys and routes. Of the 6804, nothing is due in 1264, 324 have no package, and in 890 the status isn't known at once
+compared: 1125 requests with an amount that is worked out, and 900 with one that is a choice, against the ordinary search; its answers are those of both amounts
+compared: amounts of 0, 4, 5, 9, 1,000, 999,999,999, 1,000,000,000, 1,000,000,001, 1,000,000,000,000,000,000,000,000,000,000, each with CA34P's route, then this step's gathering, this step's client, this step's client, at once, the ordinary search
+refused: 7 malformed requests
