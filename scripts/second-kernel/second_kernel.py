@@ -5,13 +5,14 @@ Weekly and by hand (.github/workflows/audit-full.yml), and no required check. It
 `lake build export-check`:
 
     lake env python3 scripts/second-kernel/second_kernel.py --work DIR --write MODULE...
-    lake env python3 scripts/second-kernel/second_kernel.py --work DIR --part K/N
+    lake env python3 scripts/second-kernel/second_kernel.py --work DIR --part CHECKER-K-of-N
     lake env python3 scripts/second-kernel/second_kernel.py --work DIR --join
     lake env python3 scripts/second-kernel/second_kernel.py --self-test
 
-`--write` takes steps 1 and 2, and the list of step 3. Each of the N parts takes steps 3 and 4 on its share of the text
-(`cut`), on a machine of its own, since one machine would need longer than GitHub allows (step I47). `--join` requires
-that the parts were cut from the text that step 2 compared and that together they judged every declaration of it.
+`--write` takes steps 1 and 2, and the list of step 3. For each of the checkers of steps 3 and 4, `con-ron` and `lean`, the
+text is dealt out to N parts, and each takes that step on its share (`cut`), on a machine of its own: one machine would need
+longer than GitHub allows (step I47). `--join` requires that the parts were cut from the text that step 2 compared, and that
+for each checker they together judged every declaration that it has to judge.
 
 1. `leanexport`, which comes with Lean, writes the modules and all they import as text.
 2. `export-check` (ExportCheck.lean beside this file) reads the text back and compares it, constant by constant, with the
@@ -41,8 +42,9 @@ import time
 from array import array
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import asdict, dataclass, replace
+from enum import StrEnum, unique
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, assert_never
 
 HERE: Final = Path(__file__).resolve().parent
 TREE: Final = HERE.parent.parent
@@ -107,6 +109,13 @@ class Counts:
         return "".join(f"{what}\t{n}\n" for what, n in rows)
 
 
+@unique
+class Checker(StrEnum):
+    """Who judges a part."""
+    CON_RON = "con-ron"
+    LEAN = "lean"
+
+
 @dataclass(frozen=True)
 class Part:
     """The share `index` of `of`. A text of n declarations is dealt out in blocks, one part after the other: a
@@ -135,12 +144,12 @@ class Text:
 
 @dataclass(frozen=True)
 class Judged:
-    """What one part judged: each list holds the numbers of declarations that the checker accepted."""
+    """What one checker judged of one part: the numbers of the declarations that it accepted."""
+    by: Checker
     index: int
     of: int
     sha256: str
-    con_ron: tuple[int, ...]
-    lean: tuple[int, ...]
+    accepted: tuple[int, ...]
     steps: tuple[Step, ...]
 
 
@@ -439,7 +448,7 @@ def text_of(file: Path) -> Text:
 
 def judged_of(file: Path) -> Judged:
     v = json.loads(file.read_text(encoding="utf-8"))
-    return Judged(v["index"], v["of"], v["sha256"], tuple(v["con_ron"]), tuple(v["lean"]), steps_of(v["steps"]))
+    return Judged(Checker(v["by"]), v["index"], v["of"], v["sha256"], tuple(v["accepted"]), steps_of(v["steps"]))
 
 
 def written(modules: Sequence[str], work: Path, lists: Lists) -> Text:
@@ -460,8 +469,8 @@ def written(modules: Sequence[str], work: Path, lists: Lists) -> Text:
     return text
 
 
-def judged(work: Path, part: Part) -> Judged:
-    """Both checkers on one part of the text."""
+def judged(work: Path, by: Checker, part: Part) -> Judged:
+    """One checker on one part of the text."""
     export, mine, rest = (work / f for f in ("export.ndjson", "part.ndjson", "con-ron.ndjson"))
     left = names_in(work / "left-out.txt")
     held: dict[int, frozenset[str]] = {}
@@ -473,28 +482,34 @@ def judged(work: Path, part: Part) -> Judged:
     def leaving() -> str:
         return f"{without(mine, left & frozenset().union(*held.values()), rest)} constants left out"
 
-    steps = taken([(f"part {part.index} of {part.of}: its share and all it needs", cutting),
-                   ("the text without what con-ron declines", leaving),
-                   ("con-ron, another program", lambda: con_ron(rest)),
-                   ("leanchecker, Lean's own kernel", lambda: lean_kernel(mine))])
-    result = Judged(part.index, part.of, digest(export), tuple(i for i, here in held.items() if not here & left),
-                    tuple(held), steps)
-    save(result, work / f"judged-{part.index}.json")
+    steps = [(f"part {part.index} of {part.of}: its share and all it needs", cutting)]
+    match by:
+        case Checker.CON_RON:
+            steps += [("the text without what con-ron declines", leaving), ("con-ron, another program", lambda: con_ron(rest))]
+        case Checker.LEAN:
+            steps += [("leanchecker, Lean's own kernel", lambda: lean_kernel(mine))]
+        case _:
+            assert_never(by)
+    done = taken(steps)
+    accepted = tuple(i for i, here in held.items() if by is Checker.LEAN or not here & left)
+    result = Judged(by, part.index, part.of, digest(export), accepted, done)
+    save(result, work / f"judged-{by}-{part.index}.json")
     return result
 
 
 def joined(text: Text, parts: Sequence[Judged]) -> str:
-    """The parts are of this text, none is missing, and together they judged all of it."""
-    if not parts or sorted(p.index for p in parts) != list(range(parts[0].of)) or any(p.of != parts[0].of for p in parts):
-        raise Failed(f"not every part, once: {sorted((p.index, p.of) for p in parts)}")
+    """The parts are of this text, none is missing, and for each checker they together judged all that it has to judge."""
+    every, left = frozenset(range(text.lines)), frozenset(text.left)
+    want: dict[Checker, frozenset[int]] = {Checker.CON_RON: every - left, Checker.LEAN: every}
     for p in parts:
         if p.sha256 != text.sha256:
-            raise Failed(f"part {p.index} was cut from another text")
-    every, left = frozenset(range(text.lines)), frozenset(text.left)
-    for who, want, got in (("con-ron", every - left, frozenset().union(*(p.con_ron for p in parts))),
-                           ("Lean's own kernel", every, frozenset().union(*(p.lean for p in parts)))):
-        if got != want:
-            raise Failed(f"{who}: {len(want - got)} declarations that no part judged, and {len(got - want)} too many")
+            raise Failed(f"part {p.index} of {p.by} was cut from another text")
+    for by in Checker:
+        mine = [p for p in parts if p.by is by]
+        if not mine or sorted(p.index for p in mine) != list(range(mine[0].of)) or any(p.of != mine[0].of for p in mine):
+            raise Failed(f"{by}: not every part, once: {sorted((p.index, p.of) for p in mine)}")
+        if (got := frozenset().union(*(p.accepted for p in mine))) != want[by]:
+            raise Failed(f"{by}: {len(want[by] - got)} declarations that no part judged, and {len(got - want[by])} too many")
     return f"{len(parts)} parts judged all {len(every)} declarations; con-ron, the {len(every - left)} that it doesn't decline"
 
 
@@ -512,11 +527,11 @@ def summary(text: Text, parts: Sequence[Judged], coverage: Path) -> str:
     rows = [line.split("\t") for line in coverage.read_text(encoding="utf-8").splitlines()]
     _, constants_there, inside, alone, unsafe, unused = rows[-1]
     table = "".join(f"| {s.name} | {s.seconds:.0f} | {s.says} |\n" for s in text.steps)
-    by_part = "".join(f"| {p.index} | {len(p.lean)} | {' | '.join(f'{s.seconds:.0f}' for s in p.steps)} |\n" for p in parts)
+    by_part = "".join(f"| {p.by} | {p.index} | {len(p.accepted)} | {p.steps[0].seconds:.0f} | {p.steps[-1].seconds:.0f} |\n"
+                      for p in parts)
     numbers = "".join(f"| {line.replace(chr(9), ' | ')} |\n" for line in text.counts.table().splitlines())
     return (f"### A second kernel\n\n| Step | Seconds | Says |\n| --- | --- | --- |\n{table}\n"
-            f"| Part | Declarations | Cut, s | Without the declined, s | con-ron, s | leanchecker, s |\n"
-            f"| --- | --- | --- | --- | --- | --- |\n{by_part}\n"
+            f"| Checker | Part | Declarations | Cut, s | Judged, s |\n| --- | --- | --- | --- | --- |\n{by_part}\n"
             f"| Counted | |\n| --- | --- |\n{numbers}\n"
             f"Of the {constants_there} constants of this repository's modules there, {inside} are in the export; {alone} of them "
             f"depend on what con-ron declines, so only Lean's own kernel judged them. Not in the export: {unsafe} "
@@ -538,14 +553,15 @@ def self_test() -> None:
         text = written(["Tiny"], work, lists)
         assert text == text_of(work / "text.json")
         counts = text.counts
-        trio = [judged(work, Part(k, 3, block=2)) for k in range(3)]
-        assert trio == [judged_of(work / f"judged-{k}.json") for k in range(3)]
-        assert joined(text, trio) == "3 parts judged all 15 declarations; con-ron, the 8 that it doesn't decline"
+        trio = [judged(work, Checker.CON_RON, Part(k, 3, block=2)) for k in range(3)]
+        pair = [judged(work, Checker.LEAN, Part(k, 2, block=2)) for k in range(2)]
+        assert trio + pair == [judged_of(work / f"judged-{p.by}-{p.index}.json") for p in trio + pair]
+        assert joined(text, trio + pair) == "5 parts judged all 15 declarations; con-ron, the 8 that it doesn't decline"
         # Each part is smaller than the text, and a declaration that two parts need is in both.
-        assert all(len(p.lean) < text.lines for p in trio) and sum(len(p.lean) for p in trio) > text.lines
+        assert all(len(p.accepted) < text.lines for p in pair) and sum(len(p.accepted) for p in pair) > text.lines
         assert counts == Counts(roots=2, exported=15, accepted=8, types=1, axioms=1, dependents=len(names_in(work / "left-out.txt")) - 2)
-        said = summary(text, trio, work / "coverage.tsv")
-        assert "| declarations accepted by con-ron | 8 |" in said and said.count("\n| 2 | ") == 1
+        said = summary(text, trio + pair, work / "coverage.tsv")
+        assert "| declarations accepted by con-ron | 8 |" in said and said.count("\n| con-ron | 2 | ") == said.count("\n| lean | 1 | ") == 1
         assert records(whole) == text.lines == len(text.left) + 8 == 15
         assert {"Pending", "Held", "Pending.rec", "given", "given_same", "Assumed", "assumed_two"} <= names_in(work / "left-out.txt")
         # The faults below are put into the text that both kernels judge whole; `rest` is that text for con-ron.
@@ -597,16 +613,21 @@ def self_test() -> None:
             bad.write_text(good.replace(old + "\n", "") + new + "\n", encoding="utf-8")
 
         # Parts that don't make up the text.
-        refused("no part", lambda: joined(text, []), "not every part")
-        refused("a missing part", lambda: joined(text, trio[:2]), "not every part")
-        refused("a part twice", lambda: joined(text, [*trio, trio[0]]), "not every part")
-        refused("parts of two divisions", lambda: joined(text, [*trio[:2], replace(trio[2], of=4)]), "not every part")
-        refused("a part of another text", lambda: joined(text, [*trio[:2], replace(trio[2], sha256="0")]), "another text")
-        refused("a part that judged nothing", lambda: joined(text, [replace(trio[0], con_ron=()), *trio[1:]]),
+        refused("no part", lambda: joined(text, []), "con-ron: not every part")
+        refused("no part for con-ron", lambda: joined(text, pair), "con-ron: not every part")
+        refused("no part for Lean's kernel", lambda: joined(text, trio), "lean: not every part")
+        refused("a missing part", lambda: joined(text, trio[:2] + pair), "con-ron: not every part")
+        refused("a missing part of the other", lambda: joined(text, trio + pair[:1]), "lean: not every part")
+        refused("a part twice", lambda: joined(text, [*trio, trio[0], *pair]), "not every part")
+        refused("parts of two divisions", lambda: joined(text, [*trio[:2], replace(trio[2], of=4), *pair]), "not every part")
+        refused("a part of another text", lambda: joined(text, [*trio[:2], replace(trio[2], sha256="0"), *pair]), "another text")
+        refused("a part that judged nothing", lambda: joined(text, [replace(trio[0], accepted=()), *trio[1:], *pair]),
                 "con-ron: 3 declarations that no part judged")
-        refused("a part without Lean's kernel", lambda: joined(text, [replace(trio[0], lean=()), *trio[1:]]),
-                "Lean's own kernel: 4 declarations that no part judged")
-        refused("con-ron on what it declines", lambda: joined(text, [replace(p, con_ron=p.lean) for p in trio]), "7 too many")
+        refused("a part that Lean's kernel didn't judge", lambda: joined(text, [*trio, replace(pair[0], accepted=()), pair[1]]),
+                "declarations that no part judged, and 0 too many")
+        refused("con-ron on what it declines",
+                lambda: joined(text, [replace(p, by=Checker.CON_RON) for p in pair] + pair), "con-ron: 0 declarations that no "
+                "part judged, and 7 too many")
         refused("a part beyond the last", lambda: str(Part(3, 3)), "no such part")
         # A text that this script can't cut: a field that it doesn't know, a line that is missing, a constant without its
         # declaration.
@@ -699,11 +720,11 @@ def self_test() -> None:
     print("second_kernel: self-test passed")
 
 
-def part_named(text: str) -> Part:
-    """`K/N` of the command line."""
-    if (m := re.fullmatch(r"(\d+)/(\d+)", text)) is None or not int(m.group(1)) < int(m.group(2)):
-        raise argparse.ArgumentTypeError(f"not K/N with K below N: {text}")
-    return Part(int(m.group(1)), int(m.group(2)))
+def part_named(text: str) -> tuple[Checker, Part]:
+    """`CHECKER-K-of-N` of the command line; it is also the name of the artifact."""
+    if (m := re.fullmatch(rf"({'|'.join(Checker)})-(\d+)-of-(\d+)", text)) is None or not int(m[2]) < int(m[3]):
+        raise argparse.ArgumentTypeError(f"not CHECKER-K-of-N, with one of {', '.join(Checker)} and K below N: {text}")
+    return Checker(m[1]), Part(int(m[2]), int(m[3]))
 
 
 def main(argv: Sequence[str]) -> int:
@@ -711,7 +732,8 @@ def main(argv: Sequence[str]) -> int:
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--work", type=Path, help="where the text, coverage.tsv and what each part judged are written")
     parser.add_argument("--write", action="store_true", help="write the text of the modules, and compare it")
-    parser.add_argument("--part", metavar="K/N", type=part_named, help="let both checkers judge part K, from 0, of N")
+    parser.add_argument("--part", metavar="CHECKER-K-of-N", type=part_named,
+                        help="let one checker judge part K, from 0, of N")
     parser.add_argument("--join", action="store_true", help="require that the parts judged all of the text")
     parser.add_argument("modules", nargs="*")
     args = parser.parse_args(argv)
@@ -729,10 +751,10 @@ def main(argv: Sequence[str]) -> int:
             text = written(args.modules, args.work, Lists(HERE / "roots.txt", HERE / "declined.txt"))
             (args.work / "counts.tsv").write_text(text.counts.table(), encoding="utf-8")
         elif args.part is not None:
-            judged(args.work, args.part)
+            judged(args.work, *args.part)
         else:
             text = text_of(args.work / "text.json")
-            parts = sorted(map(judged_of, args.work.glob("judged-*.json")), key=lambda p: p.index)
+            parts = sorted(map(judged_of, args.work.glob("judged-*.json")), key=lambda p: (p.by, p.index))
             print(f"second_kernel: {joined(text, parts)}")
             print(text.counts.table(), end="")
             if (into := os.environ.get("GITHUB_STEP_SUMMARY")) is not None:
