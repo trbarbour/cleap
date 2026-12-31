@@ -1,0 +1,11 @@
+# Step CA37I. ../gate.py explains the kinds.
+driver	ca37i/Main.agda	--cubical-compatible	CA37I.Adapter as a program; what ca37i/run.py compares and times
+library	ca37i/ca37i.agda-lib	name: cleap-agda-ca37i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37I/Handing.agda	--safe --cubical-compatible
+core-root	clients/CA37I/Mixing.agda	--safe --cubical-compatible
+core-root	clients/CA37I/Releases.agda	--safe --cubical-compatible
+support-root	clients/CA37I/Adapter.agda	--safe --cubical-compatible	five releases of one application, and the way back
+support-root	clients/CA37I/Controls.agda	--safe --cubical-compatible	releases, replies and lives, by computation
+refused	test/refused/CA37I/Dishonest.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37I/OtherLayout.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37I/ReadMixed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

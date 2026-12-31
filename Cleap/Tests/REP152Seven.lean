@@ -247,9 +247,27 @@ theorem five : Absent₃ REP147.fiveTable (digits 5) [0, 2, 4, 1, 3] [2, 3, 0, 1
     (digits 5).map (fun x => (left x [[0, 2, 4, 1, 3], [2, 3, 0, 1], [1, 3, 4, 2, 0]]).length) = [0, 0, 0, 0, 1] :=
   ⟨REP147.five_four.1, by decide⟩
 
+/-! The tables are checked in four stretches: a kernel keeps what it has evaluated until a proof is done, and in one proof that
+is too much for the second kernel (step I47). -/
+
+theorem all_halves {α : Type} {p : α → Bool} {l : List α} (k : Nat) (h : (l.take k).all p = true)
+    (h' : (l.drop k).all p = true) : l.all p = true := by
+  rw [← List.take_append_drop k l, List.all_append, h, h']
+  rfl
+
+/-- Whether the tables of these lists serve all words, but for their list. -/
+def allReal (ts : List (Word × List Nat)) : Bool := ts.all fun k => k.2.all fun n => REP150.lacksAll n 6 [k.1]
+
+theorem stretch₁ : allReal ((known.take 12).take 6) = true := by decide +kernel
+theorem stretch₂ : allReal ((known.take 12).drop 6) = true := by decide +kernel
+theorem stretch₃ : allReal ((known.drop 12).take 6) = true := by decide +kernel
+theorem stretch₄ : allReal ((known.drop 12).drop 6) = true := by decide +kernel
+theorem none_real : (none₆.all fun n => REP150.lacksAll n 6 []) = true := by decide +kernel
+
 /-- **All tables are real**: each serves all words, but for its list. -/
 theorem real : (known.all fun k => k.2.all fun n => REP150.lacksAll n 6 [k.1]) = true ∧
-    (none₆.all fun n => REP150.lacksAll n 6 []) = true := by decide +kernel
+    (none₆.all fun n => REP150.lacksAll n 6 []) = true :=
+  ⟨all_halves 12 (all_halves 6 stretch₁ stretch₂) (all_halves 6 stretch₃ stretch₄), none_real⟩
 
 /-- **The table is needed**: the certificate of `3, 2, 5, 0, 1` is refused without its only table. -/
 theorem lost_table : REP150.right { c32501 with parts := base [] :: c32501.parts.tail } 1 = false := by decide +kernel

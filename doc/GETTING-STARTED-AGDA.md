@@ -545,6 +545,82 @@ there
 0,1 | 112 cut
 ```
 
+### Recover after a stop
+
+A search that stops more than once has three rules: go on from the newest text that worked, allow all the steps so far, and keep the old text when a process fails. Try what happens without each of them. The program is the one that you just restored. This time every whole reply goes to a file of its own:
+
+```bash
+printf '%s\n' 'n 4 4 2 p1,99' | ./stock-saved-out/Main | tee kept.1
+printf '%s\n' "o 4 4 2 $(tail -n 1 kept.1) a30 p1,99" | ./stock-saved-out/Main | tee kept.2
+```
+
+```text
+4,0 | 30 cut
+1.1.515230249956190252.4.4.2.0.30.30.
+there
+0,1 | 112 cut
+1.1.515230249956190252.4.4.2.0.112.81.
+```
+
+Both answers are shown now. Predict what the older text gives:
+
+```bash
+printf '%s\n' "o 4 4 2 $(tail -n 1 kept.1) a30 p1,99" | ./stock-saved-out/Main | head -n 2
+```
+
+```text
+there
+0,1 | 112 cut
+```
+
+(0,1) comes a second time. The older text is still valid, so no process can notice this. Only you know that `kept.2` is newer.
+
+Now close the shell with `exit` and open it again with `nix-shell --pure toolchain.nix`, in the same directory. The variable `text` is gone and the files are there. Go on from the newest one, first with one step too few:
+
+```bash
+printf '%s\n' "o 4 4 2 $(tail -n 1 kept.2) a111 p1,99" | ./stock-saved-out/Main
+```
+
+```text
+missing 1
+missing 1
+no text
+```
+
+The second process added only 82 steps, but the number 112 counts from the start of the search, and a new process makes all of those steps again. The page can't be shown before that, so it reports the missing step too. This reply has no text, so it must not replace `kept.2`. Nothing is lost, and the right number recovers the search:
+
+```bash
+printf '%s\n' "o 4 4 2 $(tail -n 1 kept.2) a112 p1,99" | ./stock-saved-out/Main | tee kept.3
+```
+
+```text
+there
+| 119 exhausted
+1.1.515230249956190252.4.4.2.0.119.77.
+```
+
+The rows of `kept.1`, `kept.2` and `kept.3` together are (4,0) and (0,1), each once, as in a search that never stopped.
+
+**When there is no new page or no new row.** Ask for no page at all, and then for one that may take only three steps:
+
+```bash
+printf '%s\n' "o 4 4 2 $(tail -n 1 kept.2) a112" | ./stock-saved-out/Main
+printf '%s\n' "o 4 4 2 $(tail -n 1 kept.2) a112 p1,3" | ./stock-saved-out/Main
+```
+
+```text
+there
+1.1.515230249956190252.4.4.2.0.112.81.
+there
+| 115 cut
+1.1.515230249956190252.4.4.2.0.115.67.
+```
+
+- **No page:** no line has a number. The text is the old one, so the number stays 112, the last one that was shown.
+- **A page without a row:** the three steps found no answer. The search still moved, so the text is new. Keep it, and allow 115 next time.
+
+If you have lost the number, it stands in the text, last but one.
+
 ## 8. Optional: the fuel rule for every run
 
 Skip this if you like. Nothing above depends on it. Stay in the same shell and copy. The first check takes about three minutes, because it also checks the proofs that it imports.
