@@ -1,4 +1,5 @@
 import Cleap.Bridge.M188Client
+import Cleap.Bridge.M188Seek
 import Cleap.Bridge.M171Client
 import Cleap.Bridge.M189Client
 

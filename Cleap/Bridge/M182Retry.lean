@@ -2,7 +2,7 @@ import Cleap.Bridge.M174Divide
 import Cleap.Bridge.M175Order
 
 /-!
-# Cleap.Bridge.M182Retry: a small second search after a missed division (steps M182, M182A and M189A)
+# Cleap.Bridge.M182Retry: a small second search after a missed division (steps M182, M182A, M189A and M199A)
 
 doc/TASK-LEAN-AFTER-1379.md M182; doc/reports/REPORT-M182.md, doc/reports/REPORT-M182A.md. The search of `#logic_neg_find` tries 1,000 divisions at most. If that is what stopped it, a second search may find what the first one missed.
 
@@ -10,7 +10,7 @@ doc/TASK-LEAN-AFTER-1379.md M182; doc/reports/REPORT-M182.md, doc/reports/REPORT
 * `small`: the second search's limits, about a quarter of the first one's. Sums may have 1,024 bits in every round.
 * `again`: the second search. Easy facts are divided first (step M175), and it gets **the guards as they were written**. The first search has them divided by their common divisors, and that has cost some points.
 * `look`: the command's two searches: that search, and `again` after such a miss. The command calls it through `M194Stops.look`, which also says what stopped them. `look_keeps`: **an answer of the first search is never lost or changed.** `look_cases`: nothing else can come of it.
-* `find`: the same for one question about a change of an input, without dividing the guards first. `find_keeps`: nothing is lost there either.
+* `find`: the same without dividing the guards first. It was the search for a change of an input from step M189A until step M199A, which uses `look` for it too. Only studies call it now. `find_keeps`: nothing is lost there either.
 
 **Nothing here is trusted**: each answer brings its evidence, and the kernel checks it on the query.
 -/
@@ -54,7 +54,7 @@ theorem look_keeps {n : Nat} {gs : List Con} {lim : Limits} (h : ∀ why, (M174D
   | stopped why => exact absurd rfl (h why)
   | _ => rfl
 
-/-- **The first search on the guards as they were written, and the second one after a miss that it may repair.** The search for a change of an input asks each of its questions so (step M189A). -/
+/-- **The first search on the guards as they were written, and the second one after a miss that it may repair.** From step M189A until step M199A the search for a change of an input asked each of its questions so. -/
 def find (n : Nat) (gs : List Con) (lim : Limits) : Found := match M144Stops.look n gs lim () with
   | (.stopped why, bs) => if missed bs then match again n gs lim with
       | .stopped _ => .stopped why
