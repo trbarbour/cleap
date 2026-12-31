@@ -1,0 +1,316 @@
+round,request,way,elapsed ms,allocated MB
+1,"the same twelve, and a block in two of them | by position | a look after each solve",parts kept,701.695,358.600
+1,"the same twelve, and a block in two of them | by position | a look after each solve",both kept,233.307,269.274
+1,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",own limits,624.931,301.459
+1,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",afresh,994.788,479.977
+1,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",parts kept,696.707,319.490
+1,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",both kept,209.768,233.071
+1,"12 regions, one probe for each | by solves | a look after 100 solves",own limits,2806.199,934.606
+1,"12 regions, one probe for each | by solves | a look after 100 solves",afresh,4186.134,963.364
+1,"12 regions, one probe for each | by solves | a look after 100 solves",parts kept,3446.563,972.517
+1,"12 regions, one probe for each | by solves | a look after 100 solves",both kept,918.987,820.813
+1,"the same twelve, and a block in two of them | by solves | a look after 100 solves",own limits,3078.694,612.618
+1,"the same twelve, and a block in two of them | by solves | a look after 100 solves",afresh,4196.938,649.922
+1,"the same twelve, and a block in two of them | by solves | a look after 100 solves",parts kept,3182.420,658.828
+1,"the same twelve, and a block in two of them | by solves | a look after 100 solves",both kept,739.903,494.291
+1,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",own limits,2905.384,570.183
+1,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",afresh,2857.474,605.299
+1,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",parts kept,4120.232,613.839
+1,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",both kept,775.472,449.221
+1,"12 regions, one probe for each | by position | one look in the end",own limits,508.045,572.302
+1,"12 regions, one probe for each | by position | one look in the end",afresh,464.278,572.302
+1,"12 regions, one probe for each | by position | one look in the end",parts kept,471.590,574.350
+1,"12 regions, one probe for each | by position | one look in the end",both kept,500.319,574.752
+1,"12 regions, one probe for each | by solves | one look in the end",own limits,1017.642,774.064
+1,"12 regions, one probe for each | by solves | one look in the end",afresh,958.351,774.064
+1,"12 regions, one probe for each | by solves | one look in the end",parts kept,975.683,777.297
+1,"12 regions, one probe for each | by solves | one look in the end",both kept,1095.103,777.700
+1,"the same, and 1 more in which four share too much | by position | a look after each solve",own limits,924.627,441.583
+1,"the same, and 1 more in which four share too much | by position | a look after each solve",afresh,1255.490,621.053
+1,"the same, and 1 more in which four share too much | by position | a look after each solve",parts kept,1007.462,454.461
+1,"the same, and 1 more in which four share too much | by position | a look after each solve",both kept,338.081,355.847
+1,14 + 13 + 13 planes | by position | a look after 100 solves,own limits,2198.638,948.354
+1,14 + 13 + 13 planes | by position | a look after 100 solves,afresh,2217.596,951.541
+1,14 + 13 + 13 planes | by position | a look after 100 solves,parts kept,2339.036,950.694
+1,14 + 13 + 13 planes | by position | a look after 100 solves,both kept,1794.512,863.647
+1,14 + 13 + 13 planes | by position | one look in the end,own limits,1281.428,862.755
+1,14 + 13 + 13 planes | by position | one look in the end,afresh,1660.805,862.755
+1,14 + 13 + 13 planes | by position | one look in the end,parts kept,1746.158,863.968
+1,14 + 13 + 13 planes | by position | one look in the end,both kept,1701.163,862.301
+1,start and stop | - | -,-,1.097,0.073
+1,"12 regions, one probe for each | by position | a look after each solve",own limits,1014.119,708.879
+1,"12 regions, one probe for each | by position | a look after each solve",afresh,1736.699,873.828
+1,"12 regions, one probe for each | by position | a look after each solve",parts kept,1242.077,726.093
+1,"12 regions, one probe for each | by position | a look after each solve",both kept,714.877,635.501
+1,"the same twelve, and a block in two of them | by position | a look after each solve",own limits,869.950,341.693
+1,"the same twelve, and a block in two of them | by position | a look after each solve",afresh,1384.666,521.202
+2,"12 regions, one probe for each | by solves | a look after 100 solves",afresh,3780.632,963.364
+2,"12 regions, one probe for each | by solves | a look after 100 solves",parts kept,4044.093,972.517
+2,"12 regions, one probe for each | by solves | a look after 100 solves",both kept,1183.510,820.813
+2,"the same twelve, and a block in two of them | by solves | a look after 100 solves",own limits,4580.922,612.618
+2,"the same twelve, and a block in two of them | by solves | a look after 100 solves",afresh,5209.819,649.922
+2,"the same twelve, and a block in two of them | by solves | a look after 100 solves",parts kept,3903.208,658.828
+2,"the same twelve, and a block in two of them | by solves | a look after 100 solves",both kept,959.337,494.291
+2,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",own limits,4124.115,570.183
+2,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",afresh,5575.681,605.299
+2,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",parts kept,3793.407,613.839
+2,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",both kept,811.248,449.221
+2,"12 regions, one probe for each | by position | one look in the end",own limits,732.480,572.302
+2,"12 regions, one probe for each | by position | one look in the end",afresh,634.904,572.302
+2,"12 regions, one probe for each | by position | one look in the end",parts kept,511.988,574.350
+2,"12 regions, one probe for each | by position | one look in the end",both kept,549.398,574.752
+2,"12 regions, one probe for each | by solves | one look in the end",own limits,879.172,774.064
+2,"12 regions, one probe for each | by solves | one look in the end",afresh,828.368,774.064
+2,"12 regions, one probe for each | by solves | one look in the end",parts kept,930.763,777.297
+2,"12 regions, one probe for each | by solves | one look in the end",both kept,919.930,777.700
+2,"the same, and 1 more in which four share too much | by position | a look after each solve",own limits,989.539,441.583
+2,"the same, and 1 more in which four share too much | by position | a look after each solve",afresh,1408.902,621.053
+2,"the same, and 1 more in which four share too much | by position | a look after each solve",parts kept,1020.133,454.461
+2,"the same, and 1 more in which four share too much | by position | a look after each solve",both kept,464.810,355.847
+2,14 + 13 + 13 planes | by position | a look after 100 solves,own limits,2880.694,948.354
+2,14 + 13 + 13 planes | by position | a look after 100 solves,afresh,2713.766,951.541
+2,14 + 13 + 13 planes | by position | a look after 100 solves,parts kept,3642.219,950.694
+2,14 + 13 + 13 planes | by position | a look after 100 solves,both kept,1572.599,863.647
+2,14 + 13 + 13 planes | by position | one look in the end,own limits,1260.489,862.755
+2,14 + 13 + 13 planes | by position | one look in the end,afresh,1360.626,862.755
+2,14 + 13 + 13 planes | by position | one look in the end,parts kept,1270.159,863.968
+2,14 + 13 + 13 planes | by position | one look in the end,both kept,1160.728,862.301
+2,start and stop | - | -,-,1.072,0.073
+2,"12 regions, one probe for each | by position | a look after each solve",own limits,956.235,708.879
+2,"12 regions, one probe for each | by position | a look after each solve",afresh,1809.132,873.828
+2,"12 regions, one probe for each | by position | a look after each solve",parts kept,1170.435,726.093
+2,"12 regions, one probe for each | by position | a look after each solve",both kept,539.947,635.501
+2,"the same twelve, and a block in two of them | by position | a look after each solve",own limits,814.735,341.693
+2,"the same twelve, and a block in two of them | by position | a look after each solve",afresh,1094.000,521.202
+2,"the same twelve, and a block in two of them | by position | a look after each solve",parts kept,749.944,358.600
+2,"the same twelve, and a block in two of them | by position | a look after each solve",both kept,255.473,269.274
+2,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",own limits,640.763,301.459
+2,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",afresh,979.507,479.977
+2,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",parts kept,651.458,319.490
+2,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",both kept,206.227,233.071
+2,"12 regions, one probe for each | by solves | a look after 100 solves",own limits,3005.530,934.606
+3,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",own limits,3984.013,570.183
+3,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",afresh,3352.680,605.299
+3,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",parts kept,3341.512,613.839
+3,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",both kept,683.376,449.221
+3,"12 regions, one probe for each | by position | one look in the end",own limits,524.794,572.302
+3,"12 regions, one probe for each | by position | one look in the end",afresh,464.587,572.302
+3,"12 regions, one probe for each | by position | one look in the end",parts kept,484.228,574.350
+3,"12 regions, one probe for each | by position | one look in the end",both kept,461.794,574.752
+3,"12 regions, one probe for each | by solves | one look in the end",own limits,835.587,774.064
+3,"12 regions, one probe for each | by solves | one look in the end",afresh,702.070,774.064
+3,"12 regions, one probe for each | by solves | one look in the end",parts kept,788.652,777.297
+3,"12 regions, one probe for each | by solves | one look in the end",both kept,1094.909,777.700
+3,"the same, and 1 more in which four share too much | by position | a look after each solve",own limits,794.746,441.583
+3,"the same, and 1 more in which four share too much | by position | a look after each solve",afresh,1175.417,621.053
+3,"the same, and 1 more in which four share too much | by position | a look after each solve",parts kept,837.208,454.461
+3,"the same, and 1 more in which four share too much | by position | a look after each solve",both kept,293.890,355.847
+3,14 + 13 + 13 planes | by position | a look after 100 solves,own limits,2022.923,948.354
+3,14 + 13 + 13 planes | by position | a look after 100 solves,afresh,1953.215,951.541
+3,14 + 13 + 13 planes | by position | a look after 100 solves,parts kept,2533.538,950.694
+3,14 + 13 + 13 planes | by position | a look after 100 solves,both kept,1433.292,863.647
+3,14 + 13 + 13 planes | by position | one look in the end,own limits,1112.704,862.755
+3,14 + 13 + 13 planes | by position | one look in the end,afresh,1035.989,862.755
+3,14 + 13 + 13 planes | by position | one look in the end,parts kept,1081.178,863.968
+3,14 + 13 + 13 planes | by position | one look in the end,both kept,1050.384,862.301
+3,start and stop | - | -,-,0.848,0.073
+3,"12 regions, one probe for each | by position | a look after each solve",own limits,924.996,708.879
+3,"12 regions, one probe for each | by position | a look after each solve",afresh,1209.747,873.828
+3,"12 regions, one probe for each | by position | a look after each solve",parts kept,905.152,726.093
+3,"12 regions, one probe for each | by position | a look after each solve",both kept,478.649,635.501
+3,"the same twelve, and a block in two of them | by position | a look after each solve",own limits,666.948,341.693
+3,"the same twelve, and a block in two of them | by position | a look after each solve",afresh,1099.481,521.202
+3,"the same twelve, and a block in two of them | by position | a look after each solve",parts kept,1002.165,358.600
+3,"the same twelve, and a block in two of them | by position | a look after each solve",both kept,354.497,269.274
+3,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",own limits,628.865,301.459
+3,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",afresh,1030.523,479.977
+3,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",parts kept,819.646,319.490
+3,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",both kept,232.507,233.071
+3,"12 regions, one probe for each | by solves | a look after 100 solves",own limits,3146.863,934.606
+3,"12 regions, one probe for each | by solves | a look after 100 solves",afresh,3420.169,963.364
+3,"12 regions, one probe for each | by solves | a look after 100 solves",parts kept,3361.572,972.517
+3,"12 regions, one probe for each | by solves | a look after 100 solves",both kept,964.851,820.813
+3,"the same twelve, and a block in two of them | by solves | a look after 100 solves",own limits,3336.869,612.618
+3,"the same twelve, and a block in two of them | by solves | a look after 100 solves",afresh,3590.329,649.922
+3,"the same twelve, and a block in two of them | by solves | a look after 100 solves",parts kept,3193.111,658.828
+3,"the same twelve, and a block in two of them | by solves | a look after 100 solves",both kept,737.240,494.291
+4,"12 regions, one probe for each | by position | one look in the end",both kept,492.444,574.752
+4,"12 regions, one probe for each | by solves | one look in the end",own limits,687.628,774.064
+4,"12 regions, one probe for each | by solves | one look in the end",afresh,730.508,774.064
+4,"12 regions, one probe for each | by solves | one look in the end",parts kept,976.382,777.297
+4,"12 regions, one probe for each | by solves | one look in the end",both kept,825.524,777.700
+4,"the same, and 1 more in which four share too much | by position | a look after each solve",own limits,1008.929,441.583
+4,"the same, and 1 more in which four share too much | by position | a look after each solve",afresh,1378.146,621.053
+4,"the same, and 1 more in which four share too much | by position | a look after each solve",parts kept,1112.762,454.461
+4,"the same, and 1 more in which four share too much | by position | a look after each solve",both kept,389.451,355.847
+4,14 + 13 + 13 planes | by position | a look after 100 solves,own limits,2534.667,948.354
+4,14 + 13 + 13 planes | by position | a look after 100 solves,afresh,2342.501,951.541
+4,14 + 13 + 13 planes | by position | a look after 100 solves,parts kept,2595.918,950.694
+4,14 + 13 + 13 planes | by position | a look after 100 solves,both kept,1894.875,863.647
+4,14 + 13 + 13 planes | by position | one look in the end,own limits,1375.220,862.755
+4,14 + 13 + 13 planes | by position | one look in the end,afresh,1284.046,862.755
+4,14 + 13 + 13 planes | by position | one look in the end,parts kept,1133.080,863.968
+4,14 + 13 + 13 planes | by position | one look in the end,both kept,1125.484,862.301
+4,start and stop | - | -,-,1.175,0.073
+4,"12 regions, one probe for each | by position | a look after each solve",own limits,879.148,708.879
+4,"12 regions, one probe for each | by position | a look after each solve",afresh,1133.079,873.828
+4,"12 regions, one probe for each | by position | a look after each solve",parts kept,1108.166,726.093
+4,"12 regions, one probe for each | by position | a look after each solve",both kept,558.804,635.501
+4,"the same twelve, and a block in two of them | by position | a look after each solve",own limits,647.300,341.693
+4,"the same twelve, and a block in two of them | by position | a look after each solve",afresh,989.194,521.202
+4,"the same twelve, and a block in two of them | by position | a look after each solve",parts kept,724.263,358.600
+4,"the same twelve, and a block in two of them | by position | a look after each solve",both kept,241.021,269.274
+4,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",own limits,628.488,301.459
+4,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",afresh,1137.824,479.977
+4,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",parts kept,645.498,319.490
+4,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",both kept,200.405,233.071
+4,"12 regions, one probe for each | by solves | a look after 100 solves",own limits,2887.818,934.606
+4,"12 regions, one probe for each | by solves | a look after 100 solves",afresh,2988.872,963.364
+4,"12 regions, one probe for each | by solves | a look after 100 solves",parts kept,3265.416,972.517
+4,"12 regions, one probe for each | by solves | a look after 100 solves",both kept,870.838,820.813
+4,"the same twelve, and a block in two of them | by solves | a look after 100 solves",own limits,2799.890,612.618
+4,"the same twelve, and a block in two of them | by solves | a look after 100 solves",afresh,2891.937,649.922
+4,"the same twelve, and a block in two of them | by solves | a look after 100 solves",parts kept,3224.735,658.828
+4,"the same twelve, and a block in two of them | by solves | a look after 100 solves",both kept,742.597,494.291
+4,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",own limits,3443.454,570.183
+4,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",afresh,4370.724,605.299
+4,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",parts kept,3848.219,613.839
+4,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",both kept,678.899,449.221
+4,"12 regions, one probe for each | by position | one look in the end",own limits,517.341,572.302
+4,"12 regions, one probe for each | by position | one look in the end",afresh,475.914,572.302
+4,"12 regions, one probe for each | by position | one look in the end",parts kept,483.620,574.350
+5,"the same, and 1 more in which four share too much | by position | a look after each solve",parts kept,888.853,454.461
+5,"the same, and 1 more in which four share too much | by position | a look after each solve",both kept,346.704,355.847
+5,14 + 13 + 13 planes | by position | a look after 100 solves,own limits,2033.004,948.354
+5,14 + 13 + 13 planes | by position | a look after 100 solves,afresh,1975.979,951.541
+5,14 + 13 + 13 planes | by position | a look after 100 solves,parts kept,1941.294,950.694
+5,14 + 13 + 13 planes | by position | a look after 100 solves,both kept,1084.378,863.647
+5,14 + 13 + 13 planes | by position | one look in the end,own limits,1048.419,862.755
+5,14 + 13 + 13 planes | by position | one look in the end,afresh,1730.931,862.755
+5,14 + 13 + 13 planes | by position | one look in the end,parts kept,1076.454,863.968
+5,14 + 13 + 13 planes | by position | one look in the end,both kept,1092.135,862.301
+5,start and stop | - | -,-,1.087,0.073
+5,"12 regions, one probe for each | by position | a look after each solve",own limits,967.757,708.879
+5,"12 regions, one probe for each | by position | a look after each solve",afresh,1164.921,873.828
+5,"12 regions, one probe for each | by position | a look after each solve",parts kept,887.900,726.093
+5,"12 regions, one probe for each | by position | a look after each solve",both kept,471.657,635.501
+5,"the same twelve, and a block in two of them | by position | a look after each solve",own limits,628.281,341.693
+5,"the same twelve, and a block in two of them | by position | a look after each solve",afresh,1003.972,521.202
+5,"the same twelve, and a block in two of them | by position | a look after each solve",parts kept,650.679,358.600
+5,"the same twelve, and a block in two of them | by position | a look after each solve",both kept,225.117,269.274
+5,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",own limits,573.194,301.459
+5,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",afresh,879.299,479.977
+5,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",parts kept,628.596,319.490
+5,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",both kept,195.804,233.071
+5,"12 regions, one probe for each | by solves | a look after 100 solves",own limits,2811.352,934.606
+5,"12 regions, one probe for each | by solves | a look after 100 solves",afresh,2912.273,963.364
+5,"12 regions, one probe for each | by solves | a look after 100 solves",parts kept,3204.758,972.517
+5,"12 regions, one probe for each | by solves | a look after 100 solves",both kept,773.640,820.813
+5,"the same twelve, and a block in two of them | by solves | a look after 100 solves",own limits,2651.177,612.618
+5,"the same twelve, and a block in two of them | by solves | a look after 100 solves",afresh,3310.744,649.922
+5,"the same twelve, and a block in two of them | by solves | a look after 100 solves",parts kept,3028.118,658.828
+5,"the same twelve, and a block in two of them | by solves | a look after 100 solves",both kept,754.830,494.291
+5,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",own limits,2649.951,570.183
+5,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",afresh,3107.216,605.299
+5,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",parts kept,3169.031,613.839
+5,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",both kept,532.502,449.221
+5,"12 regions, one probe for each | by position | one look in the end",own limits,419.722,572.302
+5,"12 regions, one probe for each | by position | one look in the end",afresh,428.291,572.302
+5,"12 regions, one probe for each | by position | one look in the end",parts kept,448.830,574.350
+5,"12 regions, one probe for each | by position | one look in the end",both kept,407.401,574.752
+5,"12 regions, one probe for each | by solves | one look in the end",own limits,626.399,774.064
+5,"12 regions, one probe for each | by solves | one look in the end",afresh,591.215,774.064
+5,"12 regions, one probe for each | by solves | one look in the end",parts kept,611.402,777.297
+5,"12 regions, one probe for each | by solves | one look in the end",both kept,624.060,777.700
+5,"the same, and 1 more in which four share too much | by position | a look after each solve",own limits,745.146,441.583
+5,"the same, and 1 more in which four share too much | by position | a look after each solve",afresh,1046.771,621.053
+6,14 + 13 + 13 planes | by position | one look in the end,afresh,995.284,862.755
+6,14 + 13 + 13 planes | by position | one look in the end,parts kept,1045.679,863.968
+6,14 + 13 + 13 planes | by position | one look in the end,both kept,1152.659,862.301
+6,start and stop | - | -,-,0.693,0.073
+6,"12 regions, one probe for each | by position | a look after each solve",own limits,837.055,708.879
+6,"12 regions, one probe for each | by position | a look after each solve",afresh,1074.266,873.828
+6,"12 regions, one probe for each | by position | a look after each solve",parts kept,1080.806,726.093
+6,"12 regions, one probe for each | by position | a look after each solve",both kept,431.925,635.501
+6,"the same twelve, and a block in two of them | by position | a look after each solve",own limits,610.321,341.693
+6,"the same twelve, and a block in two of them | by position | a look after each solve",afresh,911.453,521.202
+6,"the same twelve, and a block in two of them | by position | a look after each solve",parts kept,643.019,358.600
+6,"the same twelve, and a block in two of them | by position | a look after each solve",both kept,216.533,269.274
+6,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",own limits,557.897,301.459
+6,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",afresh,873.456,479.977
+6,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",parts kept,595.305,319.490
+6,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",both kept,176.775,233.071
+6,"12 regions, one probe for each | by solves | a look after 100 solves",own limits,2713.009,934.606
+6,"12 regions, one probe for each | by solves | a look after 100 solves",afresh,2712.691,963.364
+6,"12 regions, one probe for each | by solves | a look after 100 solves",parts kept,2791.911,972.517
+6,"12 regions, one probe for each | by solves | a look after 100 solves",both kept,751.397,820.813
+6,"the same twelve, and a block in two of them | by solves | a look after 100 solves",own limits,2836.656,612.618
+6,"the same twelve, and a block in two of them | by solves | a look after 100 solves",afresh,2756.824,649.922
+6,"the same twelve, and a block in two of them | by solves | a look after 100 solves",parts kept,4118.876,658.828
+6,"the same twelve, and a block in two of them | by solves | a look after 100 solves",both kept,598.746,494.291
+6,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",own limits,2624.193,570.183
+6,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",afresh,2721.574,605.299
+6,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",parts kept,2773.697,613.839
+6,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",both kept,522.134,449.221
+6,"12 regions, one probe for each | by position | one look in the end",own limits,391.938,572.302
+6,"12 regions, one probe for each | by position | one look in the end",afresh,400.306,572.302
+6,"12 regions, one probe for each | by position | one look in the end",parts kept,413.188,574.350
+6,"12 regions, one probe for each | by position | one look in the end",both kept,406.048,574.752
+6,"12 regions, one probe for each | by solves | one look in the end",own limits,598.269,774.064
+6,"12 regions, one probe for each | by solves | one look in the end",afresh,598.492,774.064
+6,"12 regions, one probe for each | by solves | one look in the end",parts kept,635.716,777.297
+6,"12 regions, one probe for each | by solves | one look in the end",both kept,619.121,777.700
+6,"the same, and 1 more in which four share too much | by position | a look after each solve",own limits,710.850,441.583
+6,"the same, and 1 more in which four share too much | by position | a look after each solve",afresh,1015.986,621.053
+6,"the same, and 1 more in which four share too much | by position | a look after each solve",parts kept,746.553,454.461
+6,"the same, and 1 more in which four share too much | by position | a look after each solve",both kept,257.302,355.847
+6,14 + 13 + 13 planes | by position | a look after 100 solves,own limits,1786.602,948.354
+6,14 + 13 + 13 planes | by position | a look after 100 solves,afresh,1748.528,951.541
+6,14 + 13 + 13 planes | by position | a look after 100 solves,parts kept,1755.152,950.694
+6,14 + 13 + 13 planes | by position | a look after 100 solves,both kept,1007.115,863.647
+6,14 + 13 + 13 planes | by position | one look in the end,own limits,986.531,862.755
+7,"12 regions, one probe for each | by position | a look after each solve",both kept,445.139,635.501
+7,"the same twelve, and a block in two of them | by position | a look after each solve",own limits,608.274,341.693
+7,"the same twelve, and a block in two of them | by position | a look after each solve",afresh,944.990,521.202
+7,"the same twelve, and a block in two of them | by position | a look after each solve",parts kept,764.616,358.600
+7,"the same twelve, and a block in two of them | by position | a look after each solve",both kept,227.616,269.274
+7,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",own limits,574.682,301.459
+7,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",afresh,906.499,479.977
+7,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",parts kept,611.900,319.490
+7,"the same twelve, and the oldest block is in two of them | by position | a look after each solve",both kept,186.176,233.071
+7,"12 regions, one probe for each | by solves | a look after 100 solves",own limits,2988.177,934.606
+7,"12 regions, one probe for each | by solves | a look after 100 solves",afresh,2845.147,963.364
+7,"12 regions, one probe for each | by solves | a look after 100 solves",parts kept,2871.014,972.517
+7,"12 regions, one probe for each | by solves | a look after 100 solves",both kept,795.798,820.813
+7,"the same twelve, and a block in two of them | by solves | a look after 100 solves",own limits,2661.642,612.618
+7,"the same twelve, and a block in two of them | by solves | a look after 100 solves",afresh,3373.027,649.922
+7,"the same twelve, and a block in two of them | by solves | a look after 100 solves",parts kept,2946.781,658.828
+7,"the same twelve, and a block in two of them | by solves | a look after 100 solves",both kept,706.058,494.291
+7,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",own limits,2692.847,570.183
+7,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",afresh,2736.179,605.299
+7,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",parts kept,2884.491,613.839
+7,"the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves",both kept,555.104,449.221
+7,"12 regions, one probe for each | by position | one look in the end",own limits,434.289,572.302
+7,"12 regions, one probe for each | by position | one look in the end",afresh,434.230,572.302
+7,"12 regions, one probe for each | by position | one look in the end",parts kept,441.874,574.350
+7,"12 regions, one probe for each | by position | one look in the end",both kept,436.338,574.752
+7,"12 regions, one probe for each | by solves | one look in the end",own limits,627.447,774.064
+7,"12 regions, one probe for each | by solves | one look in the end",afresh,821.826,774.064
+7,"12 regions, one probe for each | by solves | one look in the end",parts kept,796.749,777.297
+7,"12 regions, one probe for each | by solves | one look in the end",both kept,659.313,777.700
+7,"the same, and 1 more in which four share too much | by position | a look after each solve",own limits,731.236,441.583
+7,"the same, and 1 more in which four share too much | by position | a look after each solve",afresh,1051.098,621.053
+7,"the same, and 1 more in which four share too much | by position | a look after each solve",parts kept,1103.879,454.461
+7,"the same, and 1 more in which four share too much | by position | a look after each solve",both kept,263.994,355.847
+7,14 + 13 + 13 planes | by position | a look after 100 solves,own limits,1823.337,948.354
+7,14 + 13 + 13 planes | by position | a look after 100 solves,afresh,1760.347,951.541
+7,14 + 13 + 13 planes | by position | a look after 100 solves,parts kept,2248.593,950.694
+7,14 + 13 + 13 planes | by position | a look after 100 solves,both kept,1091.035,863.647
+7,14 + 13 + 13 planes | by position | one look in the end,own limits,1020.565,862.755
+7,14 + 13 + 13 planes | by position | one look in the end,afresh,1587.941,862.755
+7,14 + 13 + 13 planes | by position | one look in the end,parts kept,1030.575,863.968
+7,14 + 13 + 13 planes | by position | one look in the end,both kept,1021.552,862.301
+7,start and stop | - | -,-,0.749,0.073
+7,"12 regions, one probe for each | by position | a look after each solve",own limits,958.854,708.879
+7,"12 regions, one probe for each | by position | a look after each solve",afresh,1652.067,873.828
+7,"12 regions, one probe for each | by position | a look after each solve",parts kept,864.327,726.093

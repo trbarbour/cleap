@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CI's audit by two jobs, ../caf3/shares.py, against the gate in one run (step CAF8, doc/reports/REPORT-CAF8.md). Everything happens on copies. Needs Nix.
+"""CI's audit by a job for each share, ../caf3/shares.py, against the gate in one run (step CAF8, doc/reports/REPORT-CAF8.md). Everything happens on copies. Needs Nix.
 
     trial.py mutants [NAME...]     the changed studies of CAF3's mutants.py: both audits on each, some minutes
     trial.py roots                 changes that matter because the roots are divided, the same way
@@ -10,6 +10,7 @@ Exit codes: 0 as expected, 1 not.
 from __future__ import annotations
 
 import argparse
+import io
 import os
 import re
 import resource
@@ -21,6 +22,7 @@ import threading
 import time
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stderr
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final
@@ -34,7 +36,7 @@ import mutants                          # noqa: E402
 import shares                           # noqa: E402
 from mutants import BORROWS, CORE, DROPPED, LABELS, NUMBER, SMALL, Copy, adding, module, root, support    # noqa: E402
 
-FIRST, SECOND = shares.SHARES
+FIRST, SECOND, *OTHERS = shares.SHARES
 
 
 def shares_py(repo: Path, *args: str) -> list[str]:
@@ -43,7 +45,7 @@ def shares_py(repo: Path, *args: str) -> list[str]:
 
 
 def by_jobs(repo: Path, scratch: Path, *verdict: str) -> list[list[str]]:
-    """CI's three jobs, one after the other. A job that fails doesn't stop the verdict."""
+    """CI's jobs, one after the other. A job that fails doesn't stop the verdict."""
     files = [str(scratch / f"roots-{n}.json") for n in shares.SHARES]
     return [shares_py(repo, "collect", str(n), f) for n, f in zip(shares.SHARES, files)] + [shares_py(repo, "verdict", *files, *verdict)]
 
@@ -106,7 +108,7 @@ def differential(name: str, start: Path, at: Path, change: Callable[[Copy], None
     ok = now.code == code and (equal(now, two) if apart is None else two.code == apart)
     text = f"{'ok    ' if ok else 'FAILED'}  exit {now.code} and {two.code}, {len(now.findings)} and {len(two.findings)} findings  {name}\n"
     subprocess.run(["rm", "-rf", str(at), str(scratch)], check=True)
-    return ok, text if ok else text + f"--- now\n{now.text}--- two jobs\n{two.text}"
+    return ok, text if ok else text + f"--- now\n{now.text}--- by jobs\n{two.text}"
 
 
 @dataclass(frozen=True)
@@ -128,16 +130,19 @@ def rooted(directory: str, name: str) -> tuple[str, ...]:
 
 
 def two_places(first: Mapping[str, str], second: Mapping[str, str]) -> Callable[[Copy], None]:
-    """New roots for both jobs. The first ones join the small study's own directory, whose roots stay together; the others are a
-    study by themselves, which goes to the other job. If they don't, the case tests nothing, and stops."""
+    """New roots for two jobs. The first ones join the small study's own directory, whose roots stay together; the others are a
+    study by themselves, which goes to another job. Any further job gets a sound study of its own. If it isn't so, the case tests nothing, and stops."""
     def change(c: Copy) -> None:
         paths = [[rooted(d, n) for n in fs] for d, fs in (("CA9A", first), ("CA99", second))]
         for lines, files in zip(paths, (first, second)):
             for (_, path, _), text in zip(lines, files.values()):
                 c.add(path, text)
-        c.admit(*paths[0], *paths[1])
-        one, two = shares.shares_of(c.agda)
-        assert {l[1] for l in paths[0]} <= set(one) and {l[1] for l in paths[1]} == set(two), (one, two)
+        sound = [rooted(f"CA9B{n}", "Sound") for n in OTHERS]
+        for (_, path, _), n in zip(sound, OTHERS):
+            c.add(path, module(f"CA9B{n}.Sound"))
+        c.admit(*paths[0], *paths[1], *sound)
+        found = [set(s) for s in shares.shares_of(c.agda)]
+        assert any({l[1] for l in paths[0]} < s for s in found) and all({l[1] for l in ls} in found for ls in (paths[1], *([l] for l in sound))), found
     return change
 
 
@@ -212,12 +217,17 @@ def faults() -> int:
             return r.returncode, r.stdout + r.stderr
 
         one, two, changed = at / "one.json", at / "two.json", at / "changed.json"
+        rest = [at / f"share-{n}.json" for n in OTHERS]
         with ThreadPoolExecutor(2) as pool:
-            assert [r[0] for r in pool.map(lambda j: run("collect", *j), ((str(FIRST), one), (str(SECOND), two)))] == [0, 0]
+            assert not any(r[0] for r in pool.map(lambda j: run("collect", str(j[0]), j[1]), zip(shares.SHARES, (one, two, *rest))))
         a, b = shares.read_collected(one), shares.read_collected(two)
 
         def verdict(*files: Path) -> tuple[int, str]:
-            return run("verdict", *(files or (one, two)), "--base", first)
+            """With these for the first two shares; the other shares have their own."""
+            return run("verdict", *(files or (one, two)), *rest, "--base", first)
+
+        def those(*of: int) -> str:
+            return f"the results are those of the shares {sorted([*of, *OTHERS])}, not one of each"
 
         def with_second(new: shares.Collected) -> tuple[int, str]:
             changed.write_text(new.text(), encoding="utf-8")
@@ -239,9 +249,21 @@ def faults() -> int:
         expect("one result is missing", verdict(one, at / "nowhere.json"), 2, "there is no nowhere.json")
         expect("both are missing", verdict(at / "neither.json", at / "nowhere.json"), 2, "there is no neither.json")
         expect("no result at all", run("verdict", "--base", first), 2, "the results are those of the shares []")
-        expect("one result alone", verdict(one), 2, "the results are those of the shares [1]")
-        expect("the same result twice", verdict(one, one), 2, "the results are those of the shares [1, 1]")
-        expect("a third result", verdict(one, two, two), 2, "the results are those of the shares [1, 2, 2]")
+        expect("one result alone", verdict(one), 2, those(FIRST))
+        expect("the same result twice", verdict(one, one), 2, those(FIRST, FIRST))
+        expect("a result too many", verdict(one, two, two), 2, those(FIRST, SECOND, SECOND))
+        for n, own in zip(OTHERS, rest):
+            others_own = [f for f in rest if f != own]
+            expect(f"share {n} is missing", run("verdict", one, two, *others_own, "--base", first), 2, "not one of each")
+            expect(f"share {n} comes twice", verdict(one, two, own), 2, those(FIRST, SECOND, n))
+            expect(f"share {n} under another share's number", run("verdict", one, own, own, *others_own, "--base", first), 2, "not one of each")
+            c = shares.read_collected(own)
+            for what, new, says in (("breaks a rule in a shared module that the others don't see", with_line(c, "breach\tKics.Base\tpostulates x"), "the shares disagree about Kics.Base"),
+                                    ("lacks its evidence", replace(c, code=137, out=""), f"share {n}: the collector of evidence ended with exit code 137"),
+                                    ("is about a root less", replace(c, roots=c.roots[1:]), f"share {n} was collected for other roots than this commit gives it"),
+                                    ("is from another tree", replace(c, tree="0" * 40), f"share {n} was collected from another commit")):
+                changed.write_text(new.text(), encoding="utf-8")
+                expect(f"share {n} {what}", run("verdict", one, two, changed, *others_own, "--base", first), 2, says)
         # For which roots.
         others = "share 2 was collected for other roots than this commit gives it"
         expect("a result under the other share's number", with_second(replace(a, share=SECOND)), 2, others)
@@ -268,6 +290,12 @@ def faults() -> int:
             o.write_text(replace(r, toolchain=a.toolchain[:-5] + "x.drv").text(), encoding="utf-8")
         expect("the same other toolchain in both", verdict(*odd), 2, "share 1 was collected with another toolchain than this commit's")
         expect("made from another tree", with_second(replace(b, tree="0" * 40)), 2, "share 2 was collected from another commit")
+        # It says what it is at, and that changes nothing in what the command gives.
+        said_so = io.StringIO()
+        with redirect_stderr(said_so):
+            w = shares.watched(["sh", "-c", "echo out; echo err >&2; sleep 1; exit 3"], dict(os.environ), 0.3)
+        expect("a job says what it is at", (w.returncode, said_so.getvalue()), 3, "sleep 0 s")
+        expect("and its output is whole", (w.returncode, repr((w.stdout, w.stderr))), 3, repr(("out\n", "err\n")))
         # A job is killed: no file, and so no verdict.
         late = at / "late.json"
         job = subprocess.Popen(shares_py(repo, "collect", "2", str(late)), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
@@ -290,16 +318,16 @@ def faults() -> int:
         expect("the verdict on changed files", verdict(), 2, "aren't those of the commit")
         mutants.commit(repo)
         expect("the results of the commit before", verdict(), 2, "share 1 was collected from another commit")
-        claims = [at / "claim-1.json", at / "claim-2.json"]
+        claims = [at / f"claim-{n}.json" for n in shares.SHARES]
         # The commit's new root goes into a share: results that claim the new commit are for other roots than it has.
         more = Copy(repo / "agda")
         more.add("clients/CA99/More.agda", module("CA99.More", "Kics.Base"))
         more.text("caf3/inventory/NEW.tsv", lambda t: t + f"core-root\tclients/CA99/More.agda\t{CORE}\n")
         mutants.commit(repo)
         source = shares.source_of(repo)
-        for r, c in zip((a, b), claims):
-            c.write_text(replace(r, commit=source[0], tree=source[1]).text(), encoding="utf-8")
-        expect("a new root, and results that claim the new commit", verdict(*claims), 2, "was collected for other roots than this commit gives it")
+        for r, claim in zip((a, b, *map(shares.read_collected, rest)), claims):
+            claim.write_text(replace(r, commit=source[0], tree=source[1]).text(), encoding="utf-8")
+        expect("a new root, and results that claim the new commit", run("verdict", *claims, "--base", first), 2, "was collected for other roots than this commit gives it")
         Copy(repo / "agda").line(LABELS, f"support-root\t{LABELS}\t{CORE}\tit only prints")
         mutants.commit(repo)
         code, text = verdict()

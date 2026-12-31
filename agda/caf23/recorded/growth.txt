@@ -1,0 +1,12 @@
+CA19F checks 78 modules of the study before PR 1563 and 129 after
+more: 51, in 21 directories; 37 s of the 47 that CAF22 timed
+other directories that import the new modules of CA19F: 0
+
+directories that check it	at CAF22's base, of 362	today, of 382
+CA24K.Controls	38	46
+CA27F.Controls	33	41
+CA28P.Controls	32	39
+CA29D.Controls	29	36
+CA30E.Controls	19	25
+CA30R.Controls	18	24
+CA31D.Controls	16	22

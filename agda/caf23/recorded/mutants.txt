@@ -1,0 +1,19 @@
+Each fault was put into a disposable copy of agda/caf23, and `rules` ran there.
+
+at the trigger isn't reached yet: exit 1, 1 failed, first: a trigger: at it, not below it, for any job
+the files' trigger isn't reached at 3,400: exit 1, 1 failed, first: a trigger: at it, not below it, for any job
+the moved proof stays too: exit 1, 2 failed, first: a moved proof takes its time along
+the module's time becomes negative: exit 1, 1 failed, first: a proof that seems longer than its module is all of it
+the moved proof takes no time: exit 1, 2 failed, first: a moved proof takes its time along
+a module in all shares counts for each: exit 1, 1 failed, first: a share's work, and what is checked twice or more, each counted once
+only what exactly two shares check counts as repeated: exit 1, 1 failed, first: a share's work, and what is checked twice or more, each counted once
+a failed run counts: exit 1, 1 failed, first: a run that failed isn't timed
+one run is enough: exit 1, rules stopped: TypeError: Both.__init__() missing 1 required positional argument: 'two'
+the noise as a part of the first round: exit 1, 1 failed, first: two rounds: their mean and how far they are apart
+the mean is the better round: exit 1, 1 failed, first: two rounds: their mean and how far they are apart
+a line may be there twice: exit 1, 1 failed, first: no neighbour, or two: nothing is written
+the new line stands behind: exit 1, 1 failed, first: a new line stands in front of its neighbour
+an unknown step is left out silently: exit 1, 1 failed, first: a proof that isn't one of the seven
+each run has machines of its own: exit 1, 1 failed, first: two runs on two machines: the second one waits for the first machine that is free
+a run ends with its last job in the line: exit 1, 1 failed, first: two runs on two machines: the second one waits for the first machine that is free
+a later round has the names of the last one: exit 1, 1 failed, first: later rounds have twenty new directories each

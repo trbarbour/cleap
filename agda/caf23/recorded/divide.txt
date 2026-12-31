@@ -1,0 +1,15 @@
+seconds of the modules' own time, once each, by CAF22's times; a module without one counts by its length
+proofs moved	divided by the times of	jobs	seconds of each share	longest	checked in more than one share
+(2,091 modules; 573 have a time of 26 December in caf3/cost.tsv, 1,959 one of CAF22)
+unchanged	26 December	2	1,765 1,337	1,765	732
+unchanged	26 December	3	1,019 1,098 1,220	1,220	636
+unchanged	CAF22	2	1,501 1,501	1,501	632
+unchanged	CAF22	3	1,145 1,146 1,144	1,146	736
+two	26 December	2	1,734 1,319	1,734	684
+two	26 December	3	1,032 1,092 1,218	1,218	641
+two	CAF22	2	1,561 1,560	1,561	752
+two	CAF22	3	1,152 1,150 1,151	1,152	741
+seven	26 December	2	1,720 1,316	1,720	667
+seven	26 December	3	1,027 1,092 1,204	1,204	629
+seven	CAF22	2	1,530 1,530	1,530	690
+seven	CAF22	3	1,133 1,131 1,132	1,133	690

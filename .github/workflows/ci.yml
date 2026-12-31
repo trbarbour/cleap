@@ -421,7 +421,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [modules, studies1, studies2, studies3, studies4, studies5, studies6, studies7, studies8, studies9, studies10, studies11, clients, generator, collision, routes]
+        part: [modules, studies1, studies2, studies3, studies4, studies5, studies6, studies7, studies8, studies9, studies10, studies11, studies12, studies13, studies14, clients, generator, collision, routes]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -431,7 +431,7 @@ jobs:
       - name: Check the study (${{ matrix.part }})
         run: ./agda/scripts/check.sh ${{ matrix.part }}
 
-  # CAF3, CAF8: the audit of the study in two classes, whose longest part, Agda's own check of all that the roots reach, two
+  # CAF3, CAF8: the audit of the study in two classes, whose longest part, Agda's own check of all that the roots reach, three
   #      machines share. Each writes down what Agda says about its share of the roots, and the next job judges.
   agda-roots:
     needs: changes
@@ -441,7 +441,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2]
+        share: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -480,7 +480,7 @@ jobs:
           pattern: agda-roots-*
           path: ${{ runner.temp }}/roots
           merge-multiple: true
-      - name: Judge the evidence of both shares
+      - name: Judge the evidence of all shares
         env:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
@@ -493,7 +493,7 @@ jobs:
             base=$BEFORE
             git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --quiet --no-tags --depth=1 origin "$base" || true
           fi
-          python3 agda/caf3/shares.py verdict --base "$base" "$RUNNER_TEMP/roots/roots-1.json" "$RUNNER_TEMP/roots/roots-2.json"
+          python3 agda/caf3/shares.py verdict --base "$base" "$RUNNER_TEMP/roots/roots-1.json" "$RUNNER_TEMP/roots/roots-2.json" "$RUNNER_TEMP/roots/roots-3.json"
 
   # Checks that read only the sources: they need no build, so they start at once.
   scripts:

@@ -1,10 +1,10 @@
 import Cleap.Bridge.AddRefRec
-import Cleap.Bridge.M202Find
+import Cleap.Bridge.NegFind
 
 /-!
-# Cleap.Tests.M202Tests: names that have unknowns of their own (step M202)
+# Cleap.Tests.M202Tests: names that have unknowns of their own (steps M202 and M202A)
 
-doc/TASK-LEAN-AFTER-1508.md M202; doc/reports/REPORT-M202.md. `#m202_find` moves the unknowns and guards of a name's value in front of the query, and the kernel checks the reply on the query as it was written.
+doc/TASK-LEAN-AFTER-1508.md M202; doc/reports/REPORT-M202.md, doc/reports/REPORT-M202A.md. `#logic_neg_find` reads a query once more, with the unknowns and guards of its names in front, if it has no answer otherwise. The kernel checks the reply on the query as it was written.
 -/
 
 open Cleap.Std (N)
@@ -28,19 +28,11 @@ namespace Cleap.Tests.M202Tests
 def runT : RunReport twice.ctx twice.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
--/
-#guard_msgs in
-#logic_neg_find twice.replyAny (Request.any (twice.input 5)) runT
-/--
 info: has a result: 6, with z = 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find twice.replyAny (Request.any (twice.input 5)) runT
+#logic_neg_find twice.replyAny (Request.any (twice.input 5)) runT
 /--
 info: no result at this input, since these can't hold together:
   guard 1: z ≤ 2
@@ -48,13 +40,13 @@ info: no result at this input, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find twice.replyAny (Request.any (twice.input 2)) runT
+#logic_neg_find twice.replyAny (Request.any (twice.input 2)) runT
 /--
 info: has a result: 8, with z = 4
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find twice.reply (Request.value (twice.input 5) (.ofNat 8)) runT
+#logic_neg_find twice.reply (Request.value (twice.input 5) (.ofNat 8)) runT
 /--
 info: this value is excluded, since these can't hold together:
   the requested value: 2·z ≤ 7
@@ -62,7 +54,7 @@ info: this value is excluded, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find twice.reply (Request.value (twice.input 5) (.ofNat 7)) runT
+#logic_neg_find twice.reply (Request.value (twice.input 5) (.ofNat 7)) runT
 
 /-! ## Two names, each with a `z` of its own
 
@@ -82,7 +74,7 @@ info: has a result: 7, with z = 4 and z#2 = 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find two.reply (Request.value (two.input 5) (.ofNat 7)) runW
+#logic_neg_find two.reply (Request.value (two.input 5) (.ofNat 7)) runW
 /--
 info: this value is excluded, since these can't hold together:
   guard 2: 3 ≤ z
@@ -91,7 +83,7 @@ info: this value is excluded, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find two.reply (Request.value (two.input 5) (.ofNat 5)) runW
+#logic_neg_find two.reply (Request.value (two.input 5) (.ofNat 5)) runW
 
 /-! ## Shadowing
 
@@ -111,13 +103,13 @@ info: has a result: 6, with z = 6 and z#2 = 0
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find hidden.replyAny (Request.any (hidden.input 6)) runH
+#logic_neg_find hidden.replyAny (Request.any (hidden.input 6)) runH
 /--
 info: has a result: 11, with z = 9 and z#2 = 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find hidden.reply (Request.value (hidden.input 6) (.ofNat 11)) runH
+#logic_neg_find hidden.reply (Request.value (hidden.input 6) (.ofNat 11)) runH
 /--
 info: this value is excluded, since these can't hold together:
   guard 1: z#2 ≤ 2
@@ -126,14 +118,14 @@ info: this value is excluded, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find hidden.reply (Request.value (hidden.input 6) (.ofNat 12)) runH
+#logic_neg_find hidden.reply (Request.value (hidden.input 6) (.ofNat 12)) runH
 /--
 info: no result at this input, since these can't hold together:
   guard 1: z#2 + 1 ≤ 0
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find hidden.replyAny (Request.any (hidden.input 3)) runH
+#logic_neg_find hidden.replyAny (Request.any (hidden.input 3)) runH
 
 /-! ## An alternative beside, with the same spelling -/
 
@@ -145,23 +137,23 @@ found by a search over whole numbers, not with the table, and checked by the ker
 def runB : RunReport beside.ctx beside.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-info: has a result: 8, by alternative 1 of 2, with z = 4
+info: has a result: 1, by alternative 2 of 2, with z = 1
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find beside.replyAny (Request.any (beside.input 3)) runB
+#logic_neg_find beside.replyAny (Request.any (beside.input 3)) runB
 /--
 info: has a result: 3, by alternative 2 of 2, with z = 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find beside.replyAny (Request.any (beside.input 5)) runB
+#logic_neg_find beside.replyAny (Request.any (beside.input 5)) runB
 /--
 info: has a result: 1, by alternative 2 of 2, with z = 1
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find beside.reply (Request.value (beside.input 3) (.ofNat 1)) runB
+#logic_neg_find beside.reply (Request.value (beside.input 3) (.ofNat 1)) runB
 /--
 info: this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
@@ -173,7 +165,7 @@ alternative 2 of 2, since these can't hold together:
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find beside.reply (Request.value (beside.input 3) (.ofNat 7)) runB
+#logic_neg_find beside.reply (Request.value (beside.input 3) (.ofNat 7)) runB
 
 /-! ## A name that isn't needed
 
@@ -193,13 +185,13 @@ info: has a result: 2, by alternative 2 of 3, with z = 2
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find idle.replyAny (Request.any (idle.input 2)) runI
+#logic_neg_find idle.replyAny (Request.any (idle.input 2)) runI
 /--
 info: has a result: 6, by alternative 3 of 3, with z = 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find idle.reply (Request.value (idle.input 2) (.ofNat 6)) runI
+#logic_neg_find idle.reply (Request.value (idle.input 2) (.ofNat 6)) runI
 /--
 info: undecided by the fast search:
 alternative 1 of 3 is open, since it isn't a plain list of guards with a sum as its result
@@ -215,7 +207,7 @@ reason: alternative 1 is undecided: the result is not read (a sum of numbers tha
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
-#m202_find idle.reply (Request.value (idle.input 2) (.ofNat 5)) runI
+#logic_neg_find idle.reply (Request.value (idle.input 2) (.ofNat 5)) runI
 
 /-! ## Outside, as before -/
 
@@ -235,14 +227,48 @@ cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in
 #logic_neg_find matched.replyAny (Request.any (matched.input 3)) runM
+
+/-! ## How an input has to change
+
+What is said of an input is read from the query as it was written, so of this one nothing is said. -/
+
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
+info: no result at this input, since these can't hold together:
+  guard 1: z ≤ 2
+  guard 2: 3 ≤ z
+sum: how it has to change isn't read for this query
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m202_find matched.replyAny (Request.any (matched.input 3)) runM
+#logic_neg_find (changing := sum) twice.replyAny (Request.any (twice.input 2)) runT
+
+/-! ## Only where it is needed
+
+`beside` at 5 has an answer in the alternative that is read as it was written, so there is no second reading. At 3 there is one, and what is known of the second alternative is kept: `z` is searched once. -/
+
+open Lean Meta Elab Term in
+/-- The stages of a reply, in their order. -/
+def stages (e : Term) : TermElabM Unit := do
+  let seen ← IO.mkRef (#[] : Array M144Stops.Stage)
+  let _ ← NegFind.respond (← NegShow.ask e NegFind.findCmd) (watch := fun s => seen.modify (·.push s))
+  logInfo (", ".intercalate ((← seen.get).toList.map fun s => ((repr s).pretty.splitOn ".").getLast!))
+
+/--
+info: request, search, check
+-/
+#guard_msgs in
+run_elab stages (← `(beside.replyAny (Request.any (beside.input 5)) runB))
+/--
+info: request, search, search, check
+-/
+#guard_msgs in
+run_elab stages (← `(beside.reply (Request.value (beside.input 3) (.ofNat 7)) runB))
+
+/-! What is known of an alternative is kept only for the same rows, under the names of the second reading. -/
+
+open Cleap.Bridge.M178Find (Way Part again) in
+example (l : NegFind.Lacking) (w : Way) : again (some ⟨["z"], []⟩) (.no l) (some ⟨["z#2"], []⟩) = .inl (.no { l with names := ["z#2"] }) ∧ again (some ⟨["z"], []⟩) (.no l) (some ⟨["w", "z"], []⟩) = .inr ⟨["w", "z"], []⟩ ∧
+    again none .unread (some w) = .inr w ∧ again (some w) (.no l) none = .inl .unread := ⟨rfl, rfl, rfl, rfl⟩
 
 /-! ## The move by itself -/
 
