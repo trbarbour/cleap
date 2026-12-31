@@ -134,6 +134,8 @@ end Cleap.Tests.REP195
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Orders.mem_support
 /-- info: 'Cleap.Trace.Obs.FieldsEnv.Orders.common_perm' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Orders.common_perm
+/-- info: 'Cleap.Trace.Obs.FieldsEnv.Orders.own_orders' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Orders.own_orders
 /-- info: 'Cleap.Trace.Obs.FieldsEnv.Orders.necessary' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Trace.Obs.FieldsEnv.Orders.necessary
 /-- info: 'Cleap.Trace.Obs.FieldsEnv.Orders.obeys_iff' depends on axioms: [propext, Quot.sound] -/

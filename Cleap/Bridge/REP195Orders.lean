@@ -56,9 +56,12 @@ def edge (T : List Rule) (ms : List (List Bool)) (m : List Bool) : Option Edge :
 
 def edges (T : List Rule) (ms : List (List Bool)) : List Edge := ms.filterMap (edge T ms)
 
-/-- **One order for each list**, the same for all fields: each pair of lists with a rule obeys it. -/
-def Fits (T : List Rule) (ms : List (List Bool)) : Prop :=
-  ∃ w : Nat → Word, (∀ i, w i ∈ orders (support ms i)) ∧ ∀ e ∈ edges T ms, label (w e.i) (w e.j) ∈ e.seconds
+/-- **These orders of the lists fit**, the same for all fields: each pair of lists with a rule obeys it. -/
+def Obeys (T : List Rule) (ms : List (List Bool)) (w : Nat → Word) : Prop :=
+  (∀ i, w i ∈ orders (support ms i)) ∧ ∀ e ∈ edges T ms, label (w e.i) (w e.j) ∈ e.seconds
+
+/-- **One order for each list**, such that they fit. -/
+def Fits (T : List Rule) (ms : List (List Bool)) : Prop := ∃ w, Obeys T ms w
 
 /-- **No pair of lists is impossible by itself.** -/
 def possible (T : List Rule) (ms : List (List Bool)) : Bool := (edges T ms).all fun e => !e.seconds.isEmpty
@@ -122,12 +125,13 @@ theorem mem_support {i f : Nat} : f ∈ support (pattern ys rs) i ↔ ∃ h : f 
 theorem common_perm {p p' q q' : Word} (hp : ∀ x, x ∈ p ↔ x ∈ p') (hq : q.Perm q') : common p q = common p' q' :=
   ((hq.filter _).length_eq).trans (congrArg _ (List.filter_congr fun x _ => decide_eq_decide.mpr (hp x)))
 
-/-- **A table for seven fields gives orders that fit**: its own four lists, in the names that the pattern gives. All rules are
-used for tables of six fields. -/
-theorem necessary {T : List Rule} (known : ∀ r ∈ T, r.Holds) (E : Extras ws xs rs) (hx : xs.Nodup) (h₇ : xs.length = 7)
-    (h₄ : rs.length = 4) (ne : ∀ r ∈ rs, r ≠ []) (hy : ys.Perm xs) : Fits T (pattern ys rs) := by
+/-- **The four lists of a table for seven fields fit**, in the names that the pattern gives. All rules are used for tables of six
+fields. -/
+theorem own_orders {T : List Rule} (known : ∀ r ∈ T, r.Holds) (E : Extras ws xs rs) (hx : xs.Nodup) (h₇ : xs.length = 7)
+    (h₄ : rs.length = 4) (ne : ∀ r ∈ rs, r ≠ []) (hy : ys.Perm xs) :
+    Obeys T (pattern ys rs) fun i => (rs.getD i []).map (pos · ys) := by
   have ny : ys.Nodup := hy.nodup_iff.mpr hx
-  have own (i : Nat) : (rs.getD i []).Nodup ∧ ∀ x ∈ rs.getD i [], x ∈ xs := by
+  have hr (i : Nat) : (rs.getD i []).Nodup ∧ ∀ x ∈ rs.getD i [], x ∈ xs := by
     rw [List.getD_eq_getElem?_getD]
     cases e : rs[i]? with
     | none => exact ⟨.nil, nofun⟩
@@ -135,12 +139,12 @@ theorem necessary {T : List Rule} (known : ∀ r ∈ T, r.Holds) (E : Extras ws 
   have inj : ∀ x ∈ xs, ∀ y ∈ xs, pos x ys = pos y ys → x = y := fun x hx y hy' e =>
     pos_inj (hy.mem_iff.mpr hx) (hy.mem_iff.mpr hy') e
   have nw (i : Nat) : ((rs.getD i []).map (pos · ys)).Nodup :=
-    List.pairwise_map.mpr ((own i).1.imp_of_mem fun ha hb n e => n (inj _ ((own i).2 _ ha) _ ((own i).2 _ hb) e))
+    List.pairwise_map.mpr ((hr i).1.imp_of_mem fun ha hb n e => n (inj _ ((hr i).2 _ ha) _ ((hr i).2 _ hb) e))
   have mw (i f : Nat) : f ∈ (rs.getD i []).map (pos · ys) ↔ f ∈ support (pattern ys rs) i := by
     rw [mem_support, List.mem_map]
     constructor
     · intro ⟨x, m, e⟩
-      obtain ⟨g, l, rfl⟩ := List.getElem_of_mem (hy.mem_iff.mpr ((own i).2 x m))
+      obtain ⟨g, l, rfl⟩ := List.getElem_of_mem (hy.mem_iff.mpr ((hr i).2 x m))
       rw [pos_get ny l] at e
       subst e
       exact ⟨l, m⟩
@@ -149,22 +153,22 @@ theorem necessary {T : List Rule} (known : ∀ r ∈ T, r.Holds) (E : Extras ws 
     Extra.same_perm (nw i) (support_nodup ..) fun f => (mw i f).symm
   -- a rule, at the face of a field that lists `i` and `j` lack
   have use {x : α} (hx' : x ∈ xs) {i j : Nat} (h : left x rs = [rs.getD i [], rs.getD j []] ∨ left x rs = [rs.getD j [], rs.getD i []])
-      {r : Rule} (hr : rule T (support (pattern ys rs) i) (support (pattern ys rs) j) = some r) :
+      {r : Rule} (ru : rule T (support (pattern ys rs) i) (support (pattern ys rs) j) = some r) :
       label ((rs.getD i []).map (pos · ys)) ((rs.getD j []).map (pos · ys)) ∈ r.seconds := by
-    obtain ⟨mr, ea, eb, ec⟩ := rule_spec hr
+    obtain ⟨mr, ea, eb, ec⟩ := rule_spec ru
     have S : Lacks (keep (without x xs) ws) [rs.getD i [], rs.getD j []] (without x xs) :=
       h.elim (face E hx ne) fun h => (face E hx ne h).swap
     have mem {k : Nat} (h : rs.getD k [] ∈ left x rs) : ∀ y ∈ rs.getD k [], y ∈ without x xs := fun y hy =>
-      mem_without.mpr ⟨(own k).2 y hy, fun e => (mem_left.mp h).2 (e ▸ hy)⟩
+      mem_without.mpr ⟨(hr k).2 y hy, fun e => (mem_left.mp h).2 (e ▸ hy)⟩
     have mi : rs.getD i [] ∈ left x rs := h.elim (fun h => h ▸ .head _) fun h => h ▸ .tail _ (.head _)
     have mj : rs.getD j [] ∈ left x rs := h.elim (fun h => h ▸ .tail _ (.head _)) fun h => h ▸ .head _
-    have k := known r mr α _ _ _ _ (hx.sublist List.filter_sublist) (Nat.succ.inj ((without_length hx hx').trans h₇)) (own i).1
-      (own j).1 (mem mi) (mem mj) S
+    have k := known r mr α _ _ _ _ (hx.sublist List.filter_sublist) (Nat.succ.inj ((without_length hx hx').trans h₇)) (hr i).1
+      (hr j).1 (mem mi) (mem mj) S
       ((ea.trans ((perm i).length_eq.trans (List.length_map _))).symm)
       ((eb.trans ((perm j).length_eq.trans (List.length_map _))).symm)
-      ((ec.trans ((common_perm (fun f => (mw i f).symm) (perm j)).trans (common_map inj (own i).2 (own j).2))).symm)
-    rwa [label_map inj (own i).2 (own j).2]
-  refine ⟨fun i => (rs.getD i []).map (pos · ys), fun i => mem_orders (nw i) (support_nodup ..) (mw i), fun e he => ?_⟩
+      ((ec.trans ((common_perm (fun f => (mw i f).symm) (perm j)).trans (common_map inj (hr i).2 (hr j).2))).symm)
+    rwa [label_map inj (hr i).2 (hr j).2]
+  refine ⟨fun i => mem_orders (nw i) (support_nodup ..) (mw i), fun e he => ?_⟩
   obtain ⟨m, hm, he⟩ := List.mem_filterMap.mp he
   obtain ⟨x, hx', rfl⟩ := List.mem_map.mp hm
   have hx' := hy.mem_iff.mp hx'
@@ -179,13 +183,18 @@ theorem necessary {T : List Rule} (known : ∀ r ∈ T, r.Holds) (E : Extras ws 
     cases b : Nat.ble (support (pattern ys rs) i).length (support (pattern ys rs) j).length with
     | true =>
       rw [b] at he
-      obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.mp he
-      exact use hx' (.inl l) hr
+      obtain ⟨r, ru, rfl⟩ := Option.map_eq_some_iff.mp he
+      exact use hx' (.inl l) ru
     | false =>
       rw [b] at he
-      obtain ⟨r, hr, rfl⟩ := Option.map_eq_some_iff.mp he
-      exact use hx' (.inr l) hr
+      obtain ⟨r, ru, rfl⟩ := Option.map_eq_some_iff.mp he
+      exact use hx' (.inr l) ru
   next => cases he
+
+/-- **A table for seven fields gives orders that fit.** -/
+theorem necessary {T : List Rule} (known : ∀ r ∈ T, r.Holds) (E : Extras ws xs rs) (hx : xs.Nodup) (h₇ : xs.length = 7)
+    (h₄ : rs.length = 4) (ne : ∀ r ∈ rs, r ≠ []) (hy : ys.Perm xs) : Fits T (pattern ys rs) :=
+  ⟨_, own_orders known E hx h₇ h₄ ne hy⟩
 
 end
 
