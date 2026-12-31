@@ -1,0 +1,90 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.83 (0.71-1.11) | 0.07 | 0.05
+12 regions, one probe for each | CA35S, no probes | 150.43 (142.00-152.56) | 179.86 | 2.00
+12 regions, one probe for each | by region, no probes | 148.85 (142.72-163.51) | 180.73 | 1.99
+12 regions, one probe for each | CA35S, 8 probes | 355.62 (342.87-403.56) | 441.67 | 2.00
+12 regions, one probe for each | by region, 8 probes | 360.40 (338.44-416.98) | 442.58 | 2.00
+12 regions, one probe for each | CA35S, enough probes | 461.09 (435.41-522.06) | 572.77 | 1.99
+12 regions, one probe for each | by region, enough probes | 507.65 (453.18-739.93) | 572.77 | 1.99
+the same twelve, and a block in two of them | CA35S, no probes | 166.45 (155.25-240.50) | 192.30 | 2.06
+the same twelve, and a block in two of them | by region, no probes | 166.98 (156.46-184.09) | 193.22 | 2.06
+the same twelve, and a block in two of them | CA35S, 8 probes | 187.88 (181.57-197.91) | 228.19 | 2.06
+the same twelve, and a block in two of them | by region, 8 probes | 192.30 (185.67-204.18) | 229.12 | 2.06
+the same twelve, and a block in two of them | CA35S, enough probes | 189.02 (180.70-291.22) | 228.19 | 2.07
+the same twelve, and a block in two of them | by region, enough probes | 196.52 (188.51-275.37) | 229.12 | 2.07
+the same, and 1 more in which four share too much | CA35S, no probes | 183.57 (177.69-190.20) | 228.74 | 2.47
+the same, and 1 more in which four share too much | by region, no probes | 187.85 (182.31-200.47) | 229.69 | 2.47
+the same, and 1 more in which four share too much | CA35S, 8 probes | 250.71 (244.85-266.88) | 314.82 | 2.47
+the same, and 1 more in which four share too much | by region, 8 probes | 262.53 (253.27-316.35) | 315.77 | 2.47
+the same, and 1 more in which four share too much | CA35S, enough probes | 256.17 (243.01-359.86) | 314.82 | 2.47
+the same, and 1 more in which four share too much | by region, enough probes | 262.48 (248.03-280.48) | 315.77 | 2.47
+14 + 13 + 13 planes | CA35S, no probes | 1063.55 (1034.40-1454.27) | 862.76 | 0.86
+14 + 13 + 13 planes | by region, no probes | 1048.63 (1027.49-1097.24) | 862.76 | 0.86
+14 + 13 + 13 planes | CA35S, 8 probes | 1094.94 (1074.41-1252.47) | 866.81 | 0.86
+14 + 13 + 13 planes | by region, 8 probes | 1095.92 (1074.27-1667.76) | 866.81 | 0.86
+14 + 13 + 13 planes | CA35S, enough probes | 1105.90 (1078.18-1359.97) | 866.81 | 0.86
+14 + 13 + 13 planes | by region, enough probes | 1130.51 (1078.73-1415.34) | 866.81 | 0.86
+these planes beside a triangle and a block that crosses it | CA35S, no probes | 1352.98 (1325.20-1518.96) | 1324.36 | 0.92
+these planes beside a triangle and a block that crosses it | by region, no probes | 1404.00 (1358.08-1995.25) | 1324.36 | 0.92
+these planes beside a triangle and a block that crosses it | CA35S, 8 probes | 1419.04 (1363.65-1830.15) | 1328.46 | 0.92
+these planes beside a triangle and a block that crosses it | by region, 8 probes | 1462.33 (1379.50-2174.50) | 1328.46 | 0.92
+these planes beside a triangle and a block that crosses it | CA35S, enough probes | 1400.35 (1355.39-1517.16) | 1328.46 | 0.92
+these planes beside a triangle and a block that crosses it | by region, enough probes | 1391.59 (1357.86-1467.54) | 1328.46 | 0.92
+13 triangles and a block that crosses them | CA35S, no probes | 27.02 (25.93-30.35) | 34.55 | 0.71
+13 triangles and a block that crosses them | by region, no probes | 28.22 (25.65-30.36) | 34.55 | 0.71
+13 triangles and a block that crosses them | CA35S, 8 probes | 28.34 (26.77-29.87) | 34.55 | 0.71
+13 triangles and a block that crosses them | by region, 8 probes | 29.75 (26.47-30.95) | 34.55 | 0.71
+13 triangles and a block that crosses them | CA35S, enough probes | 29.81 (25.92-34.71) | 34.55 | 0.71
+13 triangles and a block that crosses them | by region, enough probes | 29.13 (26.50-49.60) | 34.55 | 0.71
+13 triangles and a block that shows everything | CA35S, no probes | 13.08 (11.79-19.75) | 14.42 | 0.71
+13 triangles and a block that shows everything | by region, no probes | 13.52 (12.32-14.25) | 14.42 | 0.71
+13 triangles and a block that shows everything | CA35S, 8 probes | 13.37 (11.83-14.41) | 14.42 | 0.71
+13 triangles and a block that shows everything | by region, 8 probes | 12.46 (11.48-17.48) | 14.42 | 0.73
+13 triangles and a block that shows everything | CA35S, enough probes | 12.88 (11.43-13.44) | 14.42 | 0.71
+13 triangles and a block that shows everything | by region, enough probes | 12.41 (11.49-14.92) | 14.42 | 0.71
+1 triangle and a block that crosses them | CA35S, no probes | 1.86 (1.68-1.93) | 1.45 | 0.09
+1 triangle and a block that crosses them | by region, no probes | 1.89 (1.62-2.17) | 1.45 | 0.09
+1 triangle and a block that crosses them | CA35S, 8 probes | 1.84 (1.59-1.91) | 1.45 | 0.09
+1 triangle and a block that crosses them | by region, 8 probes | 1.85 (1.70-2.32) | 1.45 | 0.09
+1 triangle and a block that crosses them | CA35S, enough probes | 1.81 (1.65-2.11) | 1.45 | 0.09
+1 triangle and a block that crosses them | by region, enough probes | 1.92 (1.70-2.44) | 1.45 | 0.09
+12 blocks, each two share something and no three | CA35S, no probes | 44.03 (40.41-51.61) | 152.91 | 0.20
+12 blocks, each two share something and no three | by region, no probes | 42.89 (39.77-48.60) | 152.91 | 0.20
+12 blocks, each two share something and no three | CA35S, 8 probes | 42.20 (39.01-51.19) | 152.91 | 0.20
+12 blocks, each two share something and no three | by region, 8 probes | 42.29 (40.47-75.52) | 152.91 | 0.20
+12 blocks, each two share something and no three | CA35S, enough probes | 44.29 (40.17-47.81) | 152.91 | 0.20
+12 blocks, each two share something and no three | by region, enough probes | 44.35 (41.14-52.80) | 152.91 | 0.20
+24 blocks, each two share something and no three | CA35S, no probes | 1265.68 (1143.30-1373.59) | 3931.82 | 0.89
+24 blocks, each two share something and no three | by region, no probes | 1210.11 (1150.98-1274.16) | 3931.82 | 0.89
+24 blocks, each two share something and no three | CA35S, 8 probes | 1217.87 (1145.71-1493.22) | 3931.82 | 0.89
+24 blocks, each two share something and no three | by region, 8 probes | 1207.40 (1129.61-1302.35) | 3931.82 | 0.89
+24 blocks, each two share something and no three | CA35S, enough probes | 1234.70 (1195.10-1367.18) | 3931.82 | 0.89
+24 blocks, each two share something and no three | by region, enough probes | 1225.94 (1179.95-2283.38) | 3931.82 | 0.89
+a wheel of 39 blocks and a hub | CA35S, no probes | 55.33 (53.14-64.56) | 122.55 | 1.05
+a wheel of 39 blocks and a hub | by region, no probes | 56.04 (49.29-74.99) | 122.55 | 1.05
+a wheel of 39 blocks and a hub | CA35S, 8 probes | 56.67 (52.03-76.07) | 122.55 | 1.05
+a wheel of 39 blocks and a hub | by region, 8 probes | 55.64 (49.86-111.55) | 122.55 | 1.05
+a wheel of 39 blocks and a hub | CA35S, enough probes | 56.73 (49.46-94.00) | 122.55 | 1.05
+a wheel of 39 blocks and a hub | by region, enough probes | 53.17 (48.18-62.50) | 122.55 | 1.05
+40 blocks with two images | CA35S, no probes | 16.04 (14.55-18.20) | 21.87 | 0.59
+40 blocks with two images | by region, no probes | 16.82 (14.88-17.74) | 21.87 | 0.59
+40 blocks with two images | CA35S, 8 probes | 16.10 (13.88-21.25) | 21.87 | 0.59
+40 blocks with two images | by region, 8 probes | 16.77 (15.13-17.70) | 21.87 | 0.59
+40 blocks with two images | CA35S, enough probes | 16.69 (14.62-18.28) | 21.87 | 0.59
+40 blocks with two images | by region, enough probes | 16.24 (14.92-18.63) | 21.87 | 0.59
+odd sums | CA35S, no probes | 1.37 (1.26-1.51) | 0.44 | 0.08
+odd sums | by region, no probes | 1.33 (1.18-1.49) | 0.44 | 0.08
+odd sums | CA35S, 8 probes | 1.34 (1.30-1.56) | 0.45 | 0.08
+odd sums | by region, 8 probes | 1.40 (1.12-1.66) | 0.45 | 0.08
+odd sums | CA35S, enough probes | 1.34 (1.20-2.35) | 0.45 | 0.08
+odd sums | by region, enough probes | 1.49 (1.32-1.73) | 0.45 | 0.08
+four in a row | CA35S, no probes | 1.38 (1.21-2.11) | 0.44 | 0.08
+four in a row | by region, no probes | 1.27 (1.24-2.51) | 0.45 | 0.08
+four in a row | CA35S, 8 probes | 1.43 (1.32-1.75) | 0.45 | 0.08
+four in a row | by region, 8 probes | 1.43 (1.29-2.03) | 0.45 | 0.08
+four in a row | CA35S, enough probes | 1.47 (1.28-1.64) | 0.45 | 0.08
+four in a row | by region, enough probes | 1.29 (1.15-1.47) | 0.45 | 0.08
+14 + 13 + 13 planes | CA35S, credit 300 | 61.64 (58.55-62.94) | 51.56 | 0.67
+14 + 13 + 13 planes | by region, credit 300 | 61.57 (59.96-67.67) | 51.67 | 0.67

@@ -1,0 +1,41 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["a2db16b31afa21ba.olean"],
+  "m": false,
+  "i": "0bc6833ccfc449be.ilean",
+  "c": "5c16d5fb5178f1f6.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/user/cleap-m185/lists/.lake/build/lib/lean:/home/user/cleap-m185/.lake/build/lib/lean:/home/user/cleap-m185/scripts/m202/.lake/build/lib/lean /opt/lean436dl/lean-4.36.0-linux/bin/lean /home/user/cleap-m185/scripts/m202/../m143/Total.lean -o /home/user/cleap-m185/scripts/m202/.lake/build/lib/lean/Total.olean -i /home/user/cleap-m185/scripts/m202/.lake/build/lib/lean/Total.ilean -c /home/user/cleap-m185/scripts/m202/.lake/build/ir/Total.c --setup /home/user/cleap-m185/scripts/m202/.lake/build/ir/Total.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "../m143/Total.lean:40:0: #logic_graph M143.Total.adaTotal: public inputs needMon : N, needTue : N, needWed : N, needThu : N, ada : N, ben : N, cyn : N, budget : N, laMon : N, laTue : N, laWed : N, laThu : N, lbMon : N, lbTue : N, lbWed : N, lbThu : N, lcMon : N, lcTue : N, lcWed : N, lcThu : N, maMon : N, maTue : N, maWed : N, maThu : N, mbMon : N, mbTue : N, mbWed : N, mbThu : N, mcMon : N, mcTue : N, mcWed : N, mcThu : N (in this order); private bindings: free aMon, aTue, aWed, aThu, bMon, bTue, bWed, bThu, cMon, cTue, cWed, cThu, total\nobservation: the result, of type N\nadaTotal.graph: the graph, relating each public input to the results it admits\nadaTotal.graph_iff: at the input needMon, needTue, needWed, needThu, ada, ben, cyn, budget, laMon, laTue, laWed, laThu, lbMon, lbTue, lbWed, lbThu, lcMon, lcTue, lcWed, lcThu, maMon, maTue, maWed, maThu, mbMon, mbTue, mbWed, mbThu, mcMon, mcTue, mcWed, mcThu, the number v is in the graph exactly when ∃ aMon aTue aWed aThu bMon bTue bWed bThu cMon cTue cWed cThu total,\n  laMon ≤ aMon ∧\n    aMon ≤ maMon ∧\n      laTue ≤ aTue ∧\n        aTue ≤ maTue ∧\n          laWed ≤ aWed ∧\n            aWed ≤ maWed ∧\n              laThu ≤ aThu ∧\n                aThu ≤ maThu ∧\n                  lbMon ≤ bMon ∧\n                    bMon ≤ mbMon ∧\n                      lbTue ≤ bTue ∧\n                        bTue ≤ mbTue ∧\n                          lbWed ≤ bWed ∧\n                            bWed ≤ mbWed ∧\n                              lbThu ≤ bThu ∧\n                                bThu ≤ mbThu ∧\n                                  lcMon ≤ cMon ∧\n                                    cMon ≤ mcMon ∧\n                                      lcTue ≤ cTue ∧\n                                        cTue ≤ mcTue ∧\n                                          lcWed ≤ cWed ∧\n                                            cWed ≤ mcWed ∧\n                                              lcThu ≤ cThu ∧ cThu ≤ mcThu ∧ needMon ≤ aMon + (bMon + cMon) ∧ ⋯ (on numbers: nested existentials in binding order, one per private binder: aMon, aTue, aWed, aThu, bMon, bTue, bWed, bThu, cMon, cTue, cWed, cThu, total; step G9.1)",
+   "level": "info"},
+  {"message":
+   "../m143/Total.lean:44:0: #logic_neg_table M143.Total.adaTotal: rules [guardAtom,\n letFree,\n valueClash,\n guardsClash] (declared roots; the specification's negative evidence is \"an admissible certificate whose root is in the table holds at the input\")\na table selects roots: subproofs come from the library's rules ([guardAtom,\n guardProjAtom,\n guardProj,\n fail,\n choice,\n guardJoint,\n guardBody,\n letFree,\n letCases,\n caseZero,\n caseSucc,\n pairFst,\n pairSnd,\n freeN,\n parity,\n valueGuard,\n outsideImage,\n fibreCover,\n valueClash,\n guardsClash,\n alternatives]), enabled or not\nchecker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; valueClash, guardsClash and alternatives where no guard is shared out between two unknowns or that search ended, step M9; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input\nread from the graph's record: the selection M143.Total.adaTotal.pubs and the opened body M143.Total.adaTotal.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)\nwitness: M143.Total.adaTotal.witness?, the result at the least private numbers that satisfy the guards (found by raising them from zero, then checked), passed to M143.Total.adaTotal.replyAny after a supplied one; nothing found says nothing by itself, so M143.Total.adaTotal.witness?_complete is not emitted\nclaims: M143.Total.adaTotal.negSound (negSound), M143.Total.adaTotal.negCoversRules (coversRules), registered against M143.Total.adaTotal.negSpec, about the run M143.Total.adaTotal.negRun; refComplete is not registered (not proved for this table)\nadded: [M143.Total.adaTotal.negChecker,\n M143.Total.adaTotal.negQuery,\n M143.Total.adaTotal.negTable,\n M143.Total.adaTotal.negSpec,\n M143.Total.adaTotal.negRules,\n M143.Total.adaTotal.negRun,\n M143.Total.adaTotal.negSound,\n M143.Total.adaTotal.negCoversRules,\n M143.Total.adaTotal.reply,\n M143.Total.adaTotal.replyAny,\n M143.Total.adaTotal.witness?,\n M143.Total.adaTotal.input,\n M143.Total.adaTotal.input_env]",
+   "level": "info"}],
+ "inputs":
+ [["deps",
+   [["M202/Total:extraDep", [["@M202:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["Cleap.Bridge.LU3Client transitive imports (legacy)",
+       "60345d252695482e"],
+      ["Cleap.Bridge.LU3Client:importAllArts", "b8ed2465e9685607"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["/home/user/cleap-m185/scripts/m202/../m143/Total.lean", "37d70a8f1c627aee"],
+  ["options",
+   [["-Dbackward.match.sparseCases=false", "d677d91b1fd6d2ce"],
+    ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-DautoImplicit=false", "4a85acb881fd49d0"]]],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: Total", "0821aee71aee0b91"],
+  ["Package.id?: (some M202)", "b426b024d8517da0"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "3022908e4921ab74"}

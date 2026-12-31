@@ -1,0 +1,6 @@
+clients/CA36E/Controls.agda
+clients/CA36E/Fifth.agda
+clients/CA36E/Members.agda
+clients/CA36E/Quads.agda
+clients/CA36E/Right.agda
+clients/CA36E/Sums.agda

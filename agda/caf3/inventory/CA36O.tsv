@@ -1,0 +1,12 @@
+# Step CA36O. ../gate.py explains the kinds.
+driver	ca36o/Main.agda	--cubical-compatible	CA36O.Program as a program; what ca36o/run.py compares, counts and times
+library	ca36o/ca36o.agda-lib	name: cleap-agda-ca36o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36O/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36O/Language.agda	--safe --cubical-compatible
+support-root	clients/CA36O/Program.agda	--safe --cubical-compatible	reads limits and a policy as a list of numbers, and prints the grant or the transcript with the steps of each call; what ca36o/run.py compares, counts and times when compiled
+core-root	clients/CA36O/Right.agda	--safe --cubical-compatible
+core-root	clients/CA36O/Stepped.agda	--safe --cubical-compatible
+core-root	clients/CA36O/Steps.agda	--safe --cubical-compatible
+refused	test/refused/CA36O/GrantAndOne.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36O/OneStepLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36O/UndecidedAsNone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

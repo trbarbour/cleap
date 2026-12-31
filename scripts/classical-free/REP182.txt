@@ -1,0 +1,3 @@
+# Step REP182 (doc/TASK-LEAN-AFTER-1508.md): four spare words, two of them with the same fields.
+Cleap/Bridge/REP182Double.lean
+Cleap/Tests/REP182Three.lean
