@@ -1,0 +1,7 @@
+group      a result   complete       open  different
+any             257        481          0          0
+value            52        403          0          0
+choice            0        397         51          0
+alone             0        298         38          0
+one               0        103          9          0
+

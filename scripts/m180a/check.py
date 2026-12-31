@@ -4,7 +4,7 @@
     python3 scripts/m180a/check.py DIR    # asks the command, four processes at once, and prints the counts
 
 It asks every request of `scripts/m180/runs.jsonl` about a query with a choice: once without a name, and once for each input. The expected line is written here from recorded numbers: step M189's for the finder `retry`, which is the command's since step
-M189A. That step judged them without Lean. The rest of the reply has to be the one without a name. Where there is a result no change is needed. First `lake build Cleap.Bridge.M180Client Cleap.Bridge.M171Client` in the project.
+M189A, and also since step M199A for these requests. That step judged them without Lean. The rest of the reply has to be the one without a name. Where there is a result no change is needed. First `lake build Cleap.Bridge.M180Client Cleap.Bridge.M171Client` in the project.
 """
 
 from __future__ import annotations

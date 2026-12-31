@@ -45,6 +45,18 @@ def works(hours: int, grant: int) -> bool:
     return hours <= LONGEST[grant]
 
 
+def short(line: str) -> str:
+    """The line without the reasons in brackets after an open number: they have semicolons and numbers of their own (step M198A)."""
+    out, rest = "", line
+    while m := re.search(r" is open [^(;]*\(", rest):
+        depth, end = 1, m.end()
+        while depth:
+            depth += {"(": 1, ")": -1}.get(rest[end], 0)
+            end += 1
+        out, rest = out + rest[: m.end() - 2], rest[end:]
+    return out + rest
+
+
 def right(line: str, hours: int, grant: int, x: Input) -> bool:
     """Every part of the line, against all numbers of the input on that side."""
     today = hours if x == "hours" else grant
@@ -56,7 +68,7 @@ def right(line: str, hours: int, grant: int, x: Input) -> bool:
     above = [n for n in range(today + 1, today + 2 if x == "hours" else FAR) if good(n)]
     below = [n for n in range(today) if good(n)]
     said = {"more": False, "less": False}
-    for part in line.split("; "):
+    for part in short(line).split("; "):
         if part.startswith("no number helps"):
             return not above and not below
         side = "less" if " less " in part else "more"
@@ -79,6 +91,7 @@ def right(line: str, hours: int, grant: int, x: Input) -> bool:
 
 def controls() -> None:
     """The check tells a right line from wrong ones."""
+    assert short("since alternative 1 of 2 is open from 5 on (asked up to 6, its limits (4 steps; 2 facts); beyond 6 not) and it is open at 4 (x); more") == "since alternative 1 of 2 is open from 5 on and it is open at 4; more"
     good = "exactly 5 more is enough (1005), by alternative 1 of 2; exactly 5 less is enough (995), by alternative 1 of 2"
     assert right(good, 40, 1000, "grant")
     for bad in (
