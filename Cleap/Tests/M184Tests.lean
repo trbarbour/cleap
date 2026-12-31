@@ -154,12 +154,20 @@ how much is excluded isn't said (guardsCycle): the guards contradict one another
 #guard_msgs in
 #logic_neg_show (explaining) M7Client.parity.replyAny (Request.any (M7Client.parity.input 1)) M7Client.runP
 
-/-! **A sum as the result**, a value that is gone over in pieces, a choice, and a value that is a result. -/
+/-! **A sum as the result**, a value that is gone over in pieces, and a value that is a result. The first two are explained since step M214A (`M214Tests`). -/
 /--
 info: certified: this value is excluded, by the rule valueClash (tree valueClash(guard 2, private numbers at least 1, 1); witnessed at the canonical valuation of the input)
 reason: the value fixes one private unknown, and with it guard 2 fails at a = 1 and b = 1 and above, where the other guards allow nothing smaller
 cuts of the round, beside the outcome: budget cut at stage 2
-how much is excluded isn't said (valueClash): the result isn't one unknown, or one more or less, so the value can't be compared with the guards
+how much is excluded: no result is 2 or less
+by guards 1 and 2 alone:
+  guard 1: 1 ≤ b
+  guard 2: 2·b ≤ a
+in 3 cases:
+  if b = 0: no result, by guard 1
+  if b ≥ 1 and a ≤ 1: no result, by guard 2
+  if b ≥ 1 and a ≥ 2: none is 2 or less
+checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_show (explaining) M7Client.twiceBeside.reply (.value (M7Client.twiceBeside.input 1) (.ofNat 2)) M7Client.runB
@@ -168,11 +176,23 @@ info: certified: this value is excluded, by the rule fibreCover (tree fibreCover
 reason: each of the 6 preimages fails a guard (v is the value):
   a from 0 to 5 and b from 5 to 0: guard 1, 2 * a + 3 * b = k, fails (a from 0 to v)
 cuts of the round, beside the outcome: budget cut at stage 2
-how much is excluded isn't said (fibreCover): the evidence goes over the numbers that give this one value, so it is about no other
+how much is excluded: no result is 5 or more
+by guard 1 alone:
+  guard 1: 2·a + 3·b = 7
+in 11 cases:
+  if b = 0 and a ≤ 4: none is 5 or more
+  if b = 0 and a ≥ 5: no result, by guard 1
+  if b = 1 and a ≤ 3: none is 5 or more
+  if b = 1 and a ≥ 4: no result, by guard 1
+  if b = 2 and a ≤ 2: none is 5 or more
+  if b = 2 and a ≥ 3: no result, by guard 1
+  if b = 3 and a ≤ 1: none is 5 or more
+  if b = 3 and a ≥ 2: no result, by guard 1
+  and 3 more cases
+checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_show (explaining) M6Client.coins.reply (.value (M6Client.coins.input 7) (.ofNat 5)) M6Client.runK
-#logic_neg_show (explaining) M9Client.underOr.reply (.value (M9Client.underOr.input 5 1) (.ofNat 2)) M9Client.runA
 /--
 info: has a result: 5, with a = 5 and x = 1 (checked: every guard holds there, and the result is the requested value)
 cuts of the round, beside the outcome: none
