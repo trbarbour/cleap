@@ -320,9 +320,9 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #guard_msgs in
 #logic_neg_find nine.reply (Request.value (nine.input 2) (.ofNat 13)) run9
 
-/-! ## What stays with the command
+/-! ## Names
 
-A name for a choice is one choice for all its uses. Unknowns that are bound inside the value of a name aren't read. -/
+A name for a choice is one choice for all its uses. Unknowns that are bound inside the value of a name are read since step M202A (`M202Tests`). -/
 
 /--
 info: has a result: 4, by alternative 2 of 2, with a = 1 and b = 2
@@ -331,10 +331,8 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find named.reply (Request.value (named.input 4) (.ofNat 4)) runN
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: alternative 1 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 6, by alternative 2 of 2, with q = 5 and r = 1
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find inner.reply (Request.value (inner.input 6) (.ofNat 6)) runI
