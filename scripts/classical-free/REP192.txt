@@ -1,0 +1,5 @@
+# Step REP192 (doc/TASK-LEAN-AFTER-1570.md, REP192): no table for six fields lacks just a list of three fields and one of four.
+Cleap/Bridge/REP192Full.lean
+Cleap/Bridge/REP192Names.lean
+Cleap/Tests/REP192Four.lean
+Cleap/Tests/REP192Search.lean
