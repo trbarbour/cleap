@@ -459,7 +459,7 @@ def revision_of(agda: Path) -> str:
 
 
 def check(agda: Path, base: str | None, audited: bool, result: Path | None, evidence: Callable[[Path, Sequence[str]], Evidence] = collect) -> int:
-    """`evidence` is one run of the collector, or what CI's two jobs collected (shares.py)."""
+    """`evidence` is one run of the collector, or what CI's jobs collected, one for each share (shares.py)."""
     findings: list[str] = []
     unknown: list[str] = []
 
