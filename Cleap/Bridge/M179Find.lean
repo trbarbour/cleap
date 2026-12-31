@@ -41,16 +41,16 @@ def alternatives (k : Known) (body : Expr) (args : Array Expr) : MetaM (Except W
 
 def claimYes (t : Target) (k : Known) (i : Nat) (us : List Nat) (r : Nat) : MetaM Claim := do
   let args := #[mkRawNatLit i, toExpr us, mkRawNatLit r]
-  M178Find.prove k ``M179Ways.shows_sound (← mkAppM ``M179Ways.shows (#[k.nums, t.body, k.value] ++ args)) (← mkAppM ``M179Ways.Shown (#[t.input, t.body, t.ask] ++ args))
+  t.prove k ``M179Ways.shows_sound (← mkAppM ``M179Ways.shows (#[k.nums, t.body, k.value] ++ args)) (← mkAppM ``M179Ways.Shown (#[t.input, t.body, t.ask] ++ args))
 
 /-- About alternative `i` only. -/
 def claimPart (t : Target) (k : Known) (r i : Nat) (l : Lacking) : MetaM Claim := do
   let args := #[mkRawNatLit r, mkRawNatLit i, mkRawNatLit l.names.length, toExpr l.rows]
-  M178Find.prove k ``M179Ways.lacks_sound (← mkAppM ``M179Ways.lacks (#[k.nums, t.body, k.value] ++ args.push (toExpr l.why))) (← mkAppM ``M179Ways.Without (#[t.input, t.body, t.ask] ++ args))
+  t.prove k ``M179Ways.lacks_sound (← mkAppM ``M179Ways.lacks (#[k.nums, t.body, k.value] ++ args.push (toExpr l.why))) (← mkAppM ``M179Ways.Without (#[t.input, t.body, t.ask] ++ args))
 
 def claimNo (t : Target) (k : Known) (r : Nat) (ls : List Lacking) : MetaM Claim := do
   let args := #[mkRawNatLit r, toExpr (ls.map fun l => (l.names.length, l.rows))]
-  M178Find.prove k ``M179Ways.excludes_sound (← mkAppM ``M179Ways.excludes (#[k.nums, t.body, k.value] ++ args.push (toExpr (ls.map (·.why))))) (← mkAppM ``M179Ways.Excluded (#[t.input, t.body, t.ask] ++ args))
+  t.prove k ``M179Ways.excludes_sound (← mkAppM ``M179Ways.excludes (#[k.nums, t.body, k.value] ++ args.push (toExpr (ls.map (·.why))))) (← mkAppM ``M179Ways.Excluded (#[t.input, t.body, t.ask] ++ args))
 
 /-- **The value `m`.** An answer of the search has the value's two rows, so its result is `m`. The kernel computes it again. -/
 def oneValue (t : Target) (k : Known) (m : Nat) : Question MetaM where
