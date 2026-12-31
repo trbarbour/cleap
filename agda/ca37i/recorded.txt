@@ -1,0 +1,23 @@
+400 searches, up to 19 processes in one, without those that gave no page. The reader gets the rows, in order, of the account
+  one call too few: no page and no text: 365
+  refused by release 1: other format: 177
+  refused by release 2, strict: other layout: 440
+  refused by release 3, strict: no layout is stored with this text: 97
+  refused by release 3, strict: other layout: 367
+  text handed over to release 1: 295
+  text held back from release 1: 325
+  went on: 2734
+  went on after a change of release: 2194
+  went on in a release whose own layout is another one: 797
+200 searches of release 3 whose text was stripped for release 1. Nothing was refused, and who reads the right rows is what CA37I.Mixing says
+  no reader is: 110
+  only the reader of release 1 is: 36
+  only the reader of release 3 is: 54
+release | no envelope | sum first | z first | unknown code | other version
+release 1 | goes on, sum first | refused: other format | refused: other format | refused: other format | refused: other format
+release 2 | goes on, sum first | goes on, sum first | goes on, z first | refused: unknown layout | refused: other envelope
+release 3 | goes on, sum first | goes on, sum first | goes on, z first | refused: unknown layout | refused: other envelope
+release 2, strict | goes on, sum first | goes on, sum first | refused: other layout: z first | refused: unknown layout | refused: other envelope
+release 3, strict | refused: no layout is stored with this text | refused: other layout: sum first | goes on, z first | refused: unknown layout | refused: other envelope
+text for release 1, checked | given | given | held: other layout: z first | held: unknown layout | held: other envelope
+text for release 1, stripped | given | given | given | as it was | as it was
