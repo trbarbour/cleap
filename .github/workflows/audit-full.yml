@@ -5,8 +5,9 @@
 # roots (the shared walks whole, in both orders, against the reference walks of its own roots); `memo-equal` passes
 # only if every part did and the parts' lists of roots cover every root, each once. The `paths` below are the one
 # list of the gate's paths (I10 K2): scripts/integrate.py reads them from here.
-# SK1 (step I21.4, doc/TASK-I21.md R5): the job `second-kernel`, weekly and by hand only. It has nothing to do with the
-# gate, and doesn't run for a pull request, where a red job would hold the change up.
+# SK1 (step I21.4, doc/TASK-I21.md R5; divided in step I47): the jobs `second-text`, `second-part` and `second-kernel`,
+# weekly and by hand only. They have nothing to do with the gate, and don't run for a pull request, where a red job would
+# hold the change up.
 name: Audit memo equality
 
 on:
@@ -33,7 +34,7 @@ env:
 jobs:
   memo-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240   # as ci.yml's `build`: from nothing it takes 143 to 147 minutes (I46)
     outputs:
       store: memo-store-${{ github.run_id }}.tar.zst
     steps:
@@ -61,6 +62,16 @@ jobs:
         with:
           auto-config: false
           use-github-cache: false
+
+      - name: Add swap space for the largest modules, as in ci.yml (I45)
+        run: |
+          at=$(df --output=avail,target / /mnt 2>/dev/null | tail -n +2 | sort -n | tail -1 | awk '{print $2}')
+          f="${at%/}/build-swap"
+          if sudo fallocate -l 24G "$f" && sudo chmod 600 "$f" && sudo mkswap "$f" > /dev/null && sudo swapon "$f"; then
+            free -g
+          else
+            sudo rm -f "$f"; echo "::warning::no swap space was added"; df -h
+          fi
 
       - name: Build what the audit job loads
         run: lake build --wfail Cleap.Bridge.AuditAllImports export-check -o "${{ runner.temp }}/lake-live.jsonl"
@@ -148,12 +159,14 @@ jobs:
 
   # SK1: the modules that the audit examines, with all they import, written as text, compared with what was compiled, and
   # checked by a kernel of another make and by Lean's own (scripts/second-kernel/second_kernel.py). First its self-test:
-  # a missing root, an altered declaration and an empty export are refused.
-  second-kernel:
+  # a missing root, an altered declaration, an empty export and parts that don't make up the text are refused.
+  # I47: the text is dealt out to 24 parts for the other checker and to 12 for Lean's own, a machine for each and six at a
+  # time. One machine would need more hours than GitHub gives a job.
+  second-text:
     needs: memo-build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
@@ -163,15 +176,101 @@ jobs:
           targets: Cleap.Bridge.AuditAllImports export-check
       - name: Self-test
         run: lake -q env python3 scripts/second-kernel/second_kernel.py --self-test
-      - name: Check the export with a second kernel
+      - name: Write the text, and compare it with what was compiled
         run: |
-          lake -q env python3 scripts/second-kernel/second_kernel.py --work "${{ runner.temp }}/second-kernel" \
+          lake -q env python3 scripts/second-kernel/second_kernel.py --work "${{ runner.temp }}/second-kernel" --write \
             Cleap.Bridge.AuditAllImports
+      - name: Pack the text
+        run: |
+          zstd -q -T0 --rm "${{ runner.temp }}/second-kernel/export.ndjson"
+          ls -l "${{ runner.temp }}/second-kernel"
       - uses: actions/upload-artifact@v7
-        if: always()
+        with:
+          name: second-text
+          path: |
+            ${{ runner.temp }}/second-kernel/export.ndjson.zst
+            ${{ runner.temp }}/second-kernel/left-out.txt
+            ${{ runner.temp }}/second-kernel/text.json
+            ${{ runner.temp }}/second-kernel/coverage.tsv
+            ${{ runner.temp }}/second-kernel/counts.tsv
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+          if-no-files-found: error
+
+  second-part:
+    needs: second-text
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6   # the other runs of the repository share the machines
+      matrix:
+        part: [   # `--join` fails if one is missing here
+          con-ron-0-of-24, con-ron-1-of-24, con-ron-2-of-24, con-ron-3-of-24, con-ron-4-of-24, con-ron-5-of-24,
+          con-ron-6-of-24, con-ron-7-of-24, con-ron-8-of-24, con-ron-9-of-24, con-ron-10-of-24, con-ron-11-of-24,
+          con-ron-12-of-24, con-ron-13-of-24, con-ron-14-of-24, con-ron-15-of-24, con-ron-16-of-24, con-ron-17-of-24,
+          con-ron-18-of-24, con-ron-19-of-24, con-ron-20-of-24, con-ron-21-of-24, con-ron-22-of-24, con-ron-23-of-24,
+          lean-0-of-12, lean-1-of-12, lean-2-of-12, lean-3-of-12, lean-4-of-12, lean-5-of-12,
+          lean-6-of-12, lean-7-of-12, lean-8-of-12, lean-9-of-12, lean-10-of-12, lean-11-of-12]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Lean
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: second-text
+          path: ${{ runner.temp }}/second-kernel
+      - name: Add swap space, since con-ron takes up to 14 GB for one proof, and the text beside it
+        run: |
+          at=$(df --output=avail,target / /mnt 2>/dev/null | tail -n +2 | sort -n | tail -1 | awk '{print $2}')
+          f="${at%/}/build-swap"
+          if sudo fallocate -l 24G "$f" && sudo chmod 600 "$f" && sudo mkswap "$f" > /dev/null && sudo swapon "$f"; then
+            free -g
+          else
+            sudo rm -f "$f"; echo "::warning::no swap space was added"; df -h
+          fi
+      - name: This part's checker
+        run: |
+          zstd -q -d --rm "${{ runner.temp }}/second-kernel/export.ndjson.zst"
+          python3 scripts/second-kernel/second_kernel.py --work "${{ runner.temp }}/second-kernel" --part ${{ matrix.part }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: second-judged-${{ matrix.part }}
+          path: ${{ runner.temp }}/second-kernel/judged-*.json
+          retention-days: 1
+          overwrite: true
+          if-no-files-found: error
+
+  # The verdict. `always()`: a failed or cancelled part makes this fail, never skip.
+  second-kernel:
+    needs: [second-text, second-part]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Every part passed
+        run: test "${{ needs.second-text.result }}" = success && test "${{ needs.second-part.result }}" = success
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: second-text
+          path: ${{ runner.temp }}/second-kernel
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: second-judged-*
+          path: ${{ runner.temp }}/second-kernel
+          merge-multiple: true
+      - name: The parts judged all of the text
+        run: python3 scripts/second-kernel/second_kernel.py --work "${{ runner.temp }}/second-kernel" --join
+      - uses: actions/upload-artifact@v7
         with:
           name: second-kernel-coverage
           path: |
             ${{ runner.temp }}/second-kernel/coverage.tsv
             ${{ runner.temp }}/second-kernel/counts.tsv
-          if-no-files-found: ignore
+          if-no-files-found: error
