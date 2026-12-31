@@ -3,8 +3,10 @@
 
     python3 scripts/m209/measure.py ask DIR       # both searches for every request of step M198; JOBS processes, four unless it is set
     python3 scripts/m209/measure.py time DIR      # after ask: the lines with a repeat, and as many without, one process, three rounds
+    python3 scripts/m209/measure.py again DIR     # after time: the lines that were more than 100 ms slower or faster, eight rounds
     python3 scripts/m209/measure.py pack DIR      # the records, compressed, into data/
     python3 scripts/m209/measure.py tables DIR    # the counts; DIR may be scripts/m209/data
+    python3 scripts/m209/measure.py baseline      # the 242 repeated stops of step M198's record, line by line
     python3 scripts/m209/measure.py keys          # from step M198's record: what a key needs
 
 First `lake build` here. A file that is finished isn't asked again."""
@@ -92,7 +94,15 @@ def timed(out: Path) -> None:
         write(out / f"time-{k}.jsonl", lean(out, f"time{k}", some, k))
 
 
-NAMES = ("asked", *(f"time-{k}" for k in range(ROUNDS)))
+AGAIN = ("choice drawn2 (8, 4)", "choice drawn3 (8, 4)", "choice long_held15 (8, 4)", "choice long_held15 (13, 2)")
+
+
+def again(out: Path) -> None:
+    some = [r for r in M198.requests() if r.key in AGAIN]
+    write(out / "again.jsonl", [r for k in range(8) for r in lean(out, f"again{k}", some, k)])
+
+
+NAMES = ("asked", *(f"time-{k}" for k in range(ROUNDS)), "again")
 
 
 def pack(out: Path) -> None:
@@ -145,6 +155,14 @@ def tables(out: Path) -> None:
                 slower.append(f"{key} {name} {a:.0f} -> {b:.0f}")
         if us:
             print(f"{word}: {len(us)} lines, {sum(a for a, _ in us):.0f} -> {sum(b for _, b in us):.0f}, middle {statistics.median(a for a, _ in us):.0f} -> {statistics.median(b for _, b in us):.0f}; most saved {max(a - b for a, b in us):.0f}; heartbeats {sum(a for a, _ in beats):.1f} -> {sum(b for _, b in beats):.1f}; more than 100 ms slower: {', '.join(slower) or 'none'}")
+    print("\nAgain, medians of eight rounds, ms")
+    more: dict[str, list[Record]] = defaultdict(list)
+    for r in records(out, "again"):
+        if r["said"] == "no" and r["name"] == "need":
+            more[r["key"]].append(r)
+    for key, rs in more.items():
+        a, b = ([sum(r[s]["us"][i] for s in ("up", "less")) / 1000 for r in rs] for i in (0, 1))
+        print(f"{key:28s} {statistics.median(a):6.0f} -> {statistics.median(b):6.0f}, slower in {sum(y > x for x, y in zip(a, b, strict=True))} of {len(rs)}; looked up {repeats(rs[0])}")
     if different:
         sys.exit("STOP")
 
@@ -177,13 +195,43 @@ def keys() -> None:
         print(f"{part:16s} {pairs:8d} {pairs - agree:8d}")
 
 
+def baseline() -> None:
+    """The questions that one alternative was asked again, in step M198's record."""
+    counts: dict[str, Counter[str]] = defaultdict(Counter)
+    lines: list[str] = []
+    for r in M198.records(HERE.parent / "m198" / "data", "asked"):
+        if r["said"] != "no":
+            continue
+        for s in ("up", "less"):
+            stops: list[str] = []
+            for w, qs in enumerate(r[s].get("asked", []), 1):
+                first: dict[str, str] = {}
+                for q in qs:
+                    end = json.dumps([q["end"], q.get("at"), q.get("says")])
+                    if (range_ := str(q["range"])) not in first:
+                        first[range_] = end
+                        continue
+                    assert first[range_] == end, "the same question with two answers"
+                    counts[r["setting"]][q["end"]] += 1
+                    if q["end"] == "stopped":
+                        stops.append(f"alternative {w} range {range_}")
+            if stops:
+                lines.append(f"{r['key']}, {r['name']}, {r['setting']}, {s}: {'; '.join(stops)}")
+    print("\n".join(lines))
+    for setting, c in counts.items():
+        print(f"{setting:10s} " + ", ".join(f"{n} {end}" for end, n in sorted(c.items())))
+    print(f"repeated stops: {sum(c['stopped'] for c in counts.values())}")
+
+
 def main(args: list[str]) -> None:
     match args:
+        case ["baseline"]:
+            baseline()
         case ["keys"]:
             keys()
-        case [("ask" | "time" | "pack" | "tables") as kind, d]:
+        case [("ask" | "time" | "again" | "pack" | "tables") as kind, d]:
             Path(d).mkdir(parents=True, exist_ok=True)
-            {"ask": ask, "time": timed, "pack": pack, "tables": tables}[kind](Path(d).resolve())
+            {"ask": ask, "time": timed, "again": again, "pack": pack, "tables": tables}[kind](Path(d).resolve())
         case _:
             sys.exit(__doc__)
 

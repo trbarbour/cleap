@@ -24,3 +24,7 @@ One process, nothing else running, three rounds in turn: both searches, for the 
 
 - **Stop and tell Tim** if a report differs.
 - No command changes in this step.
+
+## Added after the three rounds
+
+Four lines were more than 100 ms slower or faster in the medians, and single rounds differ by up to 4 s for the same work. So `again` asks these four eight times, the order changed each time. No rule changes.
