@@ -1,0 +1,494 @@
+exams-9	113	check	split	3715865,4757991,4576395,3603185
+exams-9	113	check, heartbeats	split	25491330,25491330,25491330,25491330
+exams-9	113	rest	split	77101,77153,71886,70630
+exams-9	113	constants	split	38,38,38,38
+exams-9	113	again, tables	split	7517,8402,7462,7559
+exams-9	113	again, all	split	3800013,3835680,4051728,3610305
+exams-9	113	again, the whole	split	47863,46961,57067,47923
+exams-9	113	again, last row	split	9600,9011,10213,8408
+exams-9	113	again, following the lines	split	2594111,2626890,2748713,2463607
+exams-9	113	again, theorem	split	18030,24735,17871,16954
+exams-9	113	again, lines without zeros	split	129050,132778,147191,126031
+exams-9	113	again, rows of the request	split	993839,986900,1063208,939820
+exams-9	113	check	one	1049866,941813,1053566,1005079
+exams-9	113	check, heartbeats	one	5691177,5691177,5691177,5691177
+exams-9	113	rest	one	79128,73189,77725,74808
+exams-9	113	constants	one	2,2,2,2
+exams-9	113	again, all	one	1060059,942727,1288773,1027717
+exams-9	113	again, the whole	one	1039541,923314,1267189,1007508
+exams-9	113	again, theorem	one	20517,19412,21583,20209
+exams-9	113	check	pieces	945947,950622,977715,931630
+exams-9	113	check, heartbeats	pieces	7108139,7108139,7108139,7108139
+exams-9	113	rest	pieces	75852,71742,74565,71218
+exams-9	113	constants	pieces	38,38,38,38
+exams-9	113	again, tables	pieces	6153,6716,6579,6893
+exams-9	113	again, all	pieces	973950,942194,1048943,985468
+exams-9	113	again, the whole	pieces	48992,47795,52774,50708
+exams-9	113	again, last row	pieces	8072,7273,7964,7708
+exams-9	113	again, following the lines	pieces	269857,265065,295093,272183
+exams-9	113	again, theorem	pieces	18311,18017,18002,18343
+exams-9	113	again, lines without zeros	pieces	174848,169940,216556,183623
+exams-9	113	again, rows of the request	pieces	447714,427385,451973,446006
+exams-9	113	check	today	4116051,4364981,5014078,4505951
+exams-9	113	check, heartbeats	today	24234523,24234523,24234523,24234523
+exams-9	113	rest	today	74069,79393,77438,80051
+exams-9	113	constants	today	2,2,2,2
+exams-9	113	again, all	today	4118654,5372825,4774498,4412028
+exams-9	113	again, the whole	today	4098814,5349467,4752014,4390471
+exams-9	113	again, theorem	today	19840,23357,22484,21556
+bakery-28	29	check	split	198892,208004,204853,205151
+bakery-28	29	check, heartbeats	split	1464790,1464790,1464790,1464790
+bakery-28	29	rest	split	4804,4764,4775,4822
+bakery-28	29	constants	split	16,16,16,16
+bakery-28	29	again, tables	split	928,949,965,894
+bakery-28	29	again, all	split	200212,212766,206182,216570
+bakery-28	29	again, last row	split	2534,2639,2537,2400
+bakery-28	29	again, following the lines	split	64457,67571,66553,73226
+bakery-28	29	again, the whole	split	4835,5038,5033,4956
+bakery-28	29	again, theorem	split	1295,1298,1336,1288
+bakery-28	29	again, lines without zeros	split	10322,10922,10396,10396
+bakery-28	29	again, rows of the request	split	115837,124346,119360,123406
+bakery-28	29	check	one	97731,92675,90483,91165
+bakery-28	29	check, heartbeats	one	642510,642510,642510,642510
+bakery-28	29	rest	one	4847,5486,4797,4726
+bakery-28	29	constants	one	2,2,2,2
+bakery-28	29	again, all	one	105780,93209,91000,91537
+bakery-28	29	again, the whole	one	104274,91799,89474,90096
+bakery-28	29	again, theorem	one	1505,1410,1525,1440
+bakery-28	29	check	pieces	104042,99161,100123,96614
+bakery-28	29	check, heartbeats	pieces	755930,755930,755930,755930
+bakery-28	29	rest	pieces	4773,4695,4927,4830
+bakery-28	29	constants	pieces	16,16,16,16
+bakery-28	29	again, tables	pieces	846,814,1135,716
+bakery-28	29	again, all	pieces	105279,96736,108302,99944
+bakery-28	29	again, last row	pieces	2349,2120,2316,2194
+bakery-28	29	again, following the lines	pieces	20569,19035,21102,18330
+bakery-28	29	again, the whole	pieces	4648,4621,7191,4455
+bakery-28	29	again, theorem	pieces	1282,1315,1375,1279
+bakery-28	29	again, lines without zeros	pieces	15312,14415,15961,15568
+bakery-28	29	again, rows of the request	pieces	60270,54413,59219,57400
+bakery-28	29	check	today	250834,226056,228062,222637
+bakery-28	29	check, heartbeats	today	1381527,1381527,1381527,1381527
+bakery-28	29	rest	today	5293,4792,5808,4977
+bakery-28	29	constants	today	2,2,2,2
+bakery-28	29	again, all	today	261280,237591,236288,220665
+bakery-28	29	again, the whole	today	259634,236029,234877,219226
+bakery-28	29	again, theorem	today	1645,1562,1410,1438
+exams-5	25	check	split	237436,233895,244665,244104
+exams-5	25	check, heartbeats	split	1765903,1765903,1765903,1765903
+exams-5	25	rest	split	4502,4208,4418,4409
+exams-5	25	constants	split	16,16,16,16
+exams-5	25	again, tables	split	977,1012,1047,1066
+exams-5	25	again, all	split	244553,231113,253550,247721
+exams-5	25	again, last row	split	2212,1995,2283,2261
+exams-5	25	again, following the lines	split	115850,109003,122349,117772
+exams-5	25	again, the whole	split	4608,4514,4725,4742
+exams-5	25	again, theorem	split	1151,1120,1147,1137
+exams-5	25	again, lines without zeros	split	10290,9998,10121,10463
+exams-5	25	again, rows of the request	split	109460,103469,111874,110275
+exams-5	25	check	one	118015,130317,117595,125978
+exams-5	25	check, heartbeats	one	829424,829424,829424,829424
+exams-5	25	rest	one	4416,4441,4346,4604
+exams-5	25	constants	one	2,2,2,2
+exams-5	25	again, all	one	120652,122829,120264,125069
+exams-5	25	again, the whole	one	119364,121616,119057,123822
+exams-5	25	again, theorem	one	1287,1213,1207,1246
+exams-5	25	check	pieces	119755,124575,116884,125719
+exams-5	25	check, heartbeats	pieces	927165,927165,927165,927165
+exams-5	25	rest	pieces	4427,4702,4134,4417
+exams-5	25	constants	pieces	16,16,16,16
+exams-5	25	again, tables	pieces	989,974,930,1043
+exams-5	25	again, all	pieces	121798,115127,130084,122983
+exams-5	25	again, last row	pieces	2323,2082,2065,2241
+exams-5	25	again, following the lines	pieces	34428,32804,33814,35337
+exams-5	25	again, the whole	pieces	4255,3990,4007,4283
+exams-5	25	again, theorem	pieces	1100,1101,1099,1146
+exams-5	25	again, lines without zeros	pieces	15487,14468,15040,15553
+exams-5	25	again, rows of the request	pieces	63214,59706,73127,63377
+exams-5	25	check	today	277806,258955,269411,270351
+exams-5	25	check, heartbeats	today	1663354,1663354,1663354,1663354
+exams-5	25	rest	today	4327,4229,4387,4407
+exams-5	25	constants	today	2,2,2,2
+exams-5	25	again, all	today	269318,253706,268908,267130
+exams-5	25	again, the whole	today	268089,252461,267691,265912
+exams-5	25	again, theorem	today	1228,1244,1216,1217
+exams-7	61	check	split	1031431,1023110,1072210,1086249
+exams-7	61	check, heartbeats	split	7506858,7506858,7506858,7506858
+exams-7	61	rest	split	20569,20527,20492,22796
+exams-7	61	constants	split	24,24,24,24
+exams-7	61	again, tables	split	3652,3701,4425,3725
+exams-7	61	again, all	split	1057517,1100383,1255752,1094651
+exams-7	61	again, last row	split	4807,4918,5133,4952
+exams-7	61	again, the whole	split	15732,17367,16394,17597
+exams-7	61	again, theorem	split	5885,5831,9803,5758
+exams-7	61	again, following the lines	split	617011,638780,795217,630976
+exams-7	61	again, lines without zeros	split	43248,46616,43621,45204
+exams-7	61	again, rows of the request	split	367178,383167,381158,386435
+exams-7	61	check	one	401154,375648,562568,410757
+exams-7	61	check, heartbeats	one	2455908,2455908,2455908,2455908
+exams-7	61	rest	one	21519,20921,38925,21134
+exams-7	61	constants	one	2,2,2,2
+exams-7	61	again, all	one	391274,390919,600037,451349
+exams-7	61	again, the whole	one	385238,384996,590655,445305
+exams-7	61	again, theorem	one	6036,5923,9381,6043
+exams-7	61	check	pieces	384064,384241,386942,381351
+exams-7	61	check, heartbeats	pieces	2925889,2925889,2925889,2925889
+exams-7	61	rest	pieces	20505,21488,21497,21719
+exams-7	61	constants	pieces	24,24,24,24
+exams-7	61	again, tables	pieces	3284,3335,3421,3556
+exams-7	61	again, all	pieces	379122,387097,379397,399830
+exams-7	61	again, last row	pieces	4575,4659,4631,4807
+exams-7	61	again, the whole	pieces	15777,15524,15124,16058
+exams-7	61	again, theorem	pieces	5194,5582,5453,5250
+exams-7	61	again, following the lines	pieces	110393,113949,111340,114657
+exams-7	61	again, lines without zeros	pieces	59470,60104,57160,60753
+exams-7	61	again, rows of the request	pieces	180426,183942,182264,194747
+exams-7	61	check	today	1373237,1270027,1276502,1570675
+exams-7	61	check, heartbeats	today	7107028,7107028,7107028,7107028
+exams-7	61	rest	today	23585,22562,22265,22582
+exams-7	61	constants	today	2,2,2,2
+exams-7	61	again, all	today	1226252,1230465,1274096,1300215
+exams-7	61	again, the whole	today	1220145,1224773,1268176,1294320
+exams-7	61	again, theorem	today	6107,5691,5919,5894
+bakery-45	46	check	split	416076,415281,495937,417308
+bakery-45	46	check, heartbeats	split	3038317,3038317,3038317,3038317
+bakery-45	46	rest	split	14056,14580,15323,14656
+bakery-45	46	constants	split	20,20,20,20
+bakery-45	46	again, tables	split	2120,1700,2603,1805
+bakery-45	46	again, all	split	442172,440268,678728,514170
+bakery-45	46	again, the whole	split	11273,11391,14248,11535
+bakery-45	46	again, following the lines	split	148840,140366,218612,151774
+bakery-45	46	again, theorem	split	3441,3646,3427,3591
+bakery-45	46	again, last row	split	3855,3959,3932,3808
+bakery-45	46	again, lines without zeros	split	24045,24077,40171,23472
+bakery-45	46	again, rows of the request	split	248594,255127,395732,318180
+bakery-45	46	check	one	178535,172206,217779,234069
+bakery-45	46	check, heartbeats	one	1122945,1122945,1122945,1122945
+bakery-45	46	rest	one	15065,15871,14603,21707
+bakery-45	46	constants	one	2,2,2,2
+bakery-45	46	again, all	one	178494,178301,178519,243985
+bakery-45	46	again, the whole	one	174458,174201,174456,237924
+bakery-45	46	again, theorem	one	4036,4100,4063,6060
+bakery-45	46	check	pieces	182061,184450,190582,262756
+bakery-45	46	check, heartbeats	pieces	1420384,1420384,1420384,1420384
+bakery-45	46	rest	pieces	14342,14650,14362,20717
+bakery-45	46	constants	pieces	20,20,20,20
+bakery-45	46	again, tables	pieces	1442,2145,1602,1936
+bakery-45	46	again, all	pieces	185614,199884,195201,263063
+bakery-45	46	again, the whole	pieces	10727,12236,11167,15216
+bakery-45	46	again, following the lines	pieces	35629,41136,37599,48724
+bakery-45	46	again, theorem	pieces	3427,3407,3490,5024
+bakery-45	46	again, last row	pieces	3341,3257,3536,4624
+bakery-45	46	again, lines without zeros	pieces	32863,35522,34203,46036
+bakery-45	46	again, rows of the request	pieces	98183,102177,103602,141501
+bakery-45	46	check	today	496419,488909,524819,505790
+bakery-45	46	check, heartbeats	today	2834101,2834101,2834101,2834101
+bakery-45	46	rest	today	15693,15206,16313,15862
+bakery-45	46	constants	today	2,2,2,2
+bakery-45	46	again, all	today	494885,513124,747946,492032
+bakery-45	46	again, the whole	today	490901,509174,743607,487904
+bakery-45	46	again, theorem	today	3983,3950,4339,4127
+bakery-70	71	check	split	946639,1060116,891800,931674
+bakery-70	71	check, heartbeats	split	6400699,6400699,6400699,6400699
+bakery-70	71	rest	split	39348,38415,35692,37500
+bakery-70	71	constants	split	26,26,26,26
+bakery-70	71	again, tables	split	2066,2640,2907,2647
+bakery-70	71	again, all	split	916014,1082669,961910,938725
+bakery-70	71	again, last row	split	6300,7873,6436,10852
+bakery-70	71	again, the whole	split	24716,24957,26280,25739
+bakery-70	71	again, theorem	split	9914,11029,9432,9862
+bakery-70	71	again, following the lines	split	297894,341117,296618,302830
+bakery-70	71	again, lines without zeros	split	57984,67084,67483,58694
+bakery-70	71	again, rows of the request	split	517137,627965,552752,528099
+bakery-70	71	check	one	297288,314571,307653,297953
+bakery-70	71	check, heartbeats	one	1958068,1958068,1958068,1958068
+bakery-70	71	rest	one	37591,41751,38521,40822
+bakery-70	71	constants	one	2,2,2,2
+bakery-70	71	again, all	one	316160,318037,345581,314675
+bakery-70	71	again, the whole	one	306266,307976,335772,304533
+bakery-70	71	again, theorem	one	9893,10061,9809,10141
+bakery-70	71	check	pieces	334831,351823,394841,326959
+bakery-70	71	check, heartbeats	pieces	2724762,2724762,2724762,2724762
+bakery-70	71	rest	pieces	35642,36428,42078,35510
+bakery-70	71	constants	pieces	26,26,26,26
+bakery-70	71	again, tables	pieces	1992,1935,2199,2043
+bakery-70	71	again, all	pieces	346186,331550,403655,351582
+bakery-70	71	again, last row	pieces	5626,5877,6534,6318
+bakery-70	71	again, the whole	pieces	24437,25390,29017,23292
+bakery-70	71	again, theorem	pieces	8804,9246,10606,9214
+bakery-70	71	again, following the lines	pieces	54562,54521,67423,58311
+bakery-70	71	again, lines without zeros	pieces	70095,69018,87138,68273
+bakery-70	71	again, rows of the request	pieces	180667,165560,200734,184129
+bakery-70	71	check	today	1054382,1433863,1071651,1057783
+bakery-70	71	check, heartbeats	today	5874836,5874836,5874836,5874836
+bakery-70	71	rest	today	52508,84671,38560,37886
+bakery-70	71	constants	today	2,2,2,2
+bakery-70	71	again, all	today	1029286,1352573,1314416,1020106
+bakery-70	71	again, the whole	today	1019108,1330200,1304556,1010345
+bakery-70	71	again, theorem	today	10177,22373,9859,9761
+bakery-91	92	check	split	1522166,1926217,1751526,1618166
+bakery-91	92	check, heartbeats	split	10176475,10176475,10176475,10176475
+bakery-91	92	rest	split	79911,79834,67289,73976
+bakery-91	92	constants	split	32,32,32,32
+bakery-91	92	again, tables	split	3873,3881,3688,3319
+bakery-91	92	again, all	split	1862177,2025035,1833074,1793242
+bakery-91	92	again, last row	split	9357,9114,6900,6790
+bakery-91	92	again, the whole	split	56524,54166,47116,55666
+bakery-91	92	again, theorem	split	14664,20015,30272,21104
+bakery-91	92	again, following the lines	split	619024,637113,539738,523454
+bakery-91	92	again, lines without zeros	split	136763,134867,113267,112559
+bakery-91	92	again, rows of the request	split	1021968,1165875,1092091,1070347
+bakery-91	92	check	one	576675,574767,508484,613986
+bakery-91	92	check, heartbeats	one	2725781,2725781,2725781,2725781
+bakery-91	92	rest	one	85429,90539,67935,74324
+bakery-91	92	constants	one	2,2,2,2
+bakery-91	92	again, all	one	628512,638268,523694,632659
+bakery-91	92	again, the whole	one	605276,615451,503982,607334
+bakery-91	92	again, theorem	one	23235,22816,19712,25325
+bakery-91	92	check	pieces	703379,716027,712984,566691
+bakery-91	92	check, heartbeats	pieces	4004627,4004627,4004627,4004627
+bakery-91	92	rest	pieces	82502,93227,89391,69607
+bakery-91	92	constants	pieces	32,32,32,32
+bakery-91	92	again, tables	pieces	3541,4145,3694,2831
+bakery-91	92	again, all	pieces	714258,770217,767321,544639
+bakery-91	92	again, last row	pieces	8626,9215,8718,6216
+bakery-91	92	again, the whole	pieces	57736,62085,59142,42971
+bakery-91	92	again, theorem	pieces	21684,27243,23450,16983
+bakery-91	92	again, following the lines	pieces	104922,110686,111456,76820
+bakery-91	92	again, lines without zeros	pieces	168766,171370,201199,114328
+bakery-91	92	again, rows of the request	pieces	348978,385470,359658,284487
+bakery-91	92	check	today	2281319,2354548,1917068,1863543
+bakery-91	92	check, heartbeats	today	9307496,9307496,9307496,9307496
+bakery-91	92	rest	today	103610,96719,77631,138010
+bakery-91	92	constants	today	2,2,2,2
+bakery-91	92	again, all	today	2229217,2236087,1946059,1848375
+bakery-91	92	again, the whole	today	2203278,2209735,1928774,1800765
+bakery-91	92	again, theorem	today	25938,26351,17284,47610
+bakery-100	101	check	split	2153784,1833304,1617601,2438866
+bakery-100	101	check, heartbeats	split	12084489,12084489,12084489,12084489
+bakery-100	101	rest	split	142240,82288,71896,109456
+bakery-100	101	constants	split	34,34,34,34
+bakery-100	101	again, tables	split	3563,3082,3201,4447
+bakery-100	101	again, all	split	1763660,1594955,1792954,2090331
+bakery-100	101	again, the whole	split	51441,44842,51160,70532
+bakery-100	101	again, last row	split	8598,7755,9427,9219
+bakery-100	101	again, following the lines	split	527635,489736,531815,648231
+bakery-100	101	again, theorem	split	18967,17365,23267,25892
+bakery-100	101	again, lines without zeros	split	126373,107999,114021,171504
+bakery-100	101	again, rows of the request	split	1027082,924174,1060060,1160503
+bakery-100	101	check	one	578691,602176,529446,657603
+bakery-100	101	check, heartbeats	one	3083854,3083854,3083854,3083854
+bakery-100	101	rest	one	89436,76343,77699,99546
+bakery-100	101	constants	one	2,2,2,2
+bakery-100	101	again, all	one	553423,569066,542504,610378
+bakery-100	101	again, the whole	one	533265,549693,522503,579410
+bakery-100	101	again, theorem	one	20157,19373,20000,30968
+bakery-100	101	check	pieces	564904,610948,581757,653794
+bakery-100	101	check, heartbeats	pieces	4632710,4632710,4632710,4632710
+bakery-100	101	rest	pieces	71516,72098,68445,76074
+bakery-100	101	constants	pieces	34,34,34,34
+bakery-100	101	again, tables	pieces	2767,3118,2531,2736
+bakery-100	101	again, all	pieces	567673,659664,552665,623487
+bakery-100	101	again, the whole	pieces	51694,76857,47907,52352
+bakery-100	101	again, last row	pieces	7641,7749,7519,7845
+bakery-100	101	again, following the lines	pieces	83662,103635,82700,86835
+bakery-100	101	again, theorem	pieces	23082,21748,17737,21475
+bakery-100	101	again, lines without zeros	pieces	132548,135057,121102,155002
+bakery-100	101	again, rows of the request	pieces	266277,311498,273166,297238
+bakery-100	101	check	today	2215439,2177304,1785534,1930229
+bakery-100	101	check, heartbeats	today	11032461,11032461,11032461,11032461
+bakery-100	101	rest	today	77445,75916,73418,90338
+bakery-100	101	constants	today	2,2,2,2
+bakery-100	101	again, all	today	1940102,2632435,1786697,2214056
+bakery-100	101	again, the whole	today	1918747,2612656,1768850,2186357
+bakery-100	101	again, theorem	today	21355,19779,17846,27698
+exams-10	145	check	split	6314287,6318412,5692401,6271174
+exams-10	145	check, heartbeats	split	43961220,43961220,43961220,43961220
+exams-10	145	rest	split	120626,145364,116285,125708
+exams-10	145	constants	split	46,46,46,46
+exams-10	145	again, tables	split	8046,8189,7880,8288
+exams-10	145	again, all	split	6371841,6576172,5982353,6597852
+exams-10	145	again, the whole	split	86075,85887,73854,90583
+exams-10	145	again, last row	split	12764,12415,11984,12050
+exams-10	145	again, theorem	split	33842,35049,32619,38439
+exams-10	145	again, following the lines	split	4565786,4783070,4337353,4754311
+exams-10	145	again, lines without zeros	split	260625,217106,189115,223860
+exams-10	145	again, rows of the request	split	1404701,1434454,1329545,1470318
+exams-10	145	check	one	1650292,1873086,1361672,1455113
+exams-10	145	check, heartbeats	one	8265848,8265848,8265848,8265848
+exams-10	145	rest	one	202425,134026,124456,122380
+exams-10	145	constants	one	2,2,2,2
+exams-10	145	again, all	one	1551194,1518011,1399194,1436419
+exams-10	145	again, the whole	one	1487740,1479054,1364778,1403333
+exams-10	145	again, theorem	one	63453,38957,34415,33086
+exams-10	145	check	pieces	1339589,1383436,1336155,1293072
+exams-10	145	check, heartbeats	pieces	10232158,10232158,10232158,10232158
+exams-10	145	rest	pieces	109863,125813,122589,114830
+exams-10	145	constants	pieces	46,46,46,46
+exams-10	145	again, tables	pieces	7375,9304,7362,7187
+exams-10	145	again, all	pieces	1354321,1461996,1417582,1388481
+exams-10	145	again, the whole	pieces	81763,88614,82632,87128
+exams-10	145	again, last row	pieces	7756,10066,10035,10058
+exams-10	145	again, theorem	pieces	26591,35628,34957,33963
+exams-10	145	again, following the lines	pieces	344795,398302,381954,381069
+exams-10	145	again, lines without zeros	pieces	263251,283359,258700,255496
+exams-10	145	again, rows of the request	pieces	622786,636721,641939,613577
+exams-10	145	check	today	8305266,7771602,7388020,7402741
+exams-10	145	check, heartbeats	today	41952658,41952658,41952658,41952658
+exams-10	145	rest	today	134247,132806,123076,135327
+exams-10	145	constants	today	2,2,2,2
+exams-10	145	again, all	today	8893904,7846363,7264125,7646007
+exams-10	145	again, the whole	today	8853021,7807232,7229701,7604346
+exams-10	145	again, theorem	today	40883,39130,34424,41661
+dense-28-8	20	check	split	220386,213801,229467,215782
+dense-28-8	20	check, heartbeats	split	1520349,1520349,1520349,1520349
+dense-28-8	20	rest	split	4356,4261,4443,4249
+dense-28-8	20	constants	split	14,14,14,14
+dense-28-8	20	again, tables	split	1307,1422,1430,1543
+dense-28-8	20	again, all	split	221868,216904,228248,223281
+dense-28-8	20	again, last row	split	4407,4186,4383,4461
+dense-28-8	20	again, the whole	split	4373,4395,4543,4388
+dense-28-8	20	again, following the lines	split	99981,97767,103610,102543
+dense-28-8	20	again, theorem	split	1044,1100,1117,1046
+dense-28-8	20	again, lines without zeros	split	13343,11769,12193,12432
+dense-28-8	20	again, rows of the request	split	97412,96260,100969,96867
+dense-28-8	20	check	one	125080,120540,124418,125076
+dense-28-8	20	check, heartbeats	one	809522,809522,809522,809522
+dense-28-8	20	rest	one	4210,4311,4362,4377
+dense-28-8	20	constants	one	2,2,2,2
+dense-28-8	20	again, all	one	118956,120387,122544,130036
+dense-28-8	20	again, the whole	one	117768,119152,121316,128753
+dense-28-8	20	again, theorem	one	1188,1235,1227,1283
+dense-28-8	20	check	pieces	115069,117690,117492,120962
+dense-28-8	20	check, heartbeats	pieces	897070,897070,897070,897070
+dense-28-8	20	rest	pieces	4273,4373,4323,4250
+dense-28-8	20	constants	pieces	14,14,14,14
+dense-28-8	20	again, tables	pieces	1154,1341,1145,1151
+dense-28-8	20	again, all	pieces	116299,125279,117354,115844
+dense-28-8	20	again, last row	pieces	4753,4293,4163,4229
+dense-28-8	20	again, the whole	pieces	4049,4249,4126,4086
+dense-28-8	20	again, following the lines	pieces	43560,46934,44209,43424
+dense-28-8	20	again, theorem	pieces	1058,1097,1136,1068
+dense-28-8	20	again, lines without zeros	pieces	14729,15331,15336,14690
+dense-28-8	20	again, rows of the request	pieces	46994,52030,47235,47194
+dense-28-8	20	check	today	257572,267178,259036,252539
+dense-28-8	20	check, heartbeats	today	1417280,1417280,1417280,1417280
+dense-28-8	20	rest	today	4356,4964,4345,4246
+dense-28-8	20	constants	today	2,2,2,2
+dense-28-8	20	again, all	today	246490,247169,251604,257237
+dense-28-8	20	again, the whole	today	245141,245877,250339,256037
+dense-28-8	20	again, theorem	today	1349,1291,1264,1199
+dense-56-40	20	check	split	862495,837088,854494,862378
+dense-56-40	20	check, heartbeats	split	5615671,5615671,5615671,5615671
+dense-56-40	20	rest	split	10653,8687,8409,8239
+dense-56-40	20	constants	split	14,14,14,14
+dense-56-40	20	again, tables	split	3116,2881,3058,3460
+dense-56-40	20	again, all	split	946467,863483,869500,877807
+dense-56-40	20	again, last row	split	7676,7076,7285,7624
+dense-56-40	20	again, the whole	split	8179,7093,8528,8604
+dense-56-40	20	again, following the lines	split	423374,374257,380132,418828
+dense-56-40	20	again, theorem	split	2285,2272,2184,2206
+dense-56-40	20	again, lines without zeros	split	40500,38204,40018,39585
+dense-56-40	20	again, rows of the request	split	461335,431696,428291,397496
+dense-56-40	20	check	one	452525,439111,391237,420536
+dense-56-40	20	check, heartbeats	one	2501319,2501319,2501319,2501319
+dense-56-40	20	rest	one	8866,9078,9364,9151
+dense-56-40	20	constants	one	2,2,2,2
+dense-56-40	20	again, all	one	430567,510216,410856,415353
+dense-56-40	20	again, the whole	one	428076,507704,408356,411907
+dense-56-40	20	again, theorem	one	2491,2511,2500,3446
+dense-56-40	20	check	pieces	395726,478706,404777,385126
+dense-56-40	20	check, heartbeats	pieces	3002944,3002944,3002944,3002944
+dense-56-40	20	rest	pieces	8997,12933,9046,8978
+dense-56-40	20	constants	pieces	14,14,14,14
+dense-56-40	20	again, tables	pieces	2844,4789,4181,2647
+dense-56-40	20	again, all	pieces	390685,506996,495415,382183
+dense-56-40	20	again, last row	pieces	6936,6978,7277,6744
+dense-56-40	20	again, the whole	pieces	7373,9389,9232,7226
+dense-56-40	20	again, following the lines	pieces	177812,212478,211507,175457
+dense-56-40	20	again, theorem	pieces	2349,3321,2324,2265
+dense-56-40	20	again, lines without zeros	pieces	43550,44839,43743,42456
+dense-56-40	20	again, rows of the request	pieces	149819,225199,217148,145385
+dense-56-40	20	check	today	1106754,1081003,1080487,1030282
+dense-56-40	20	check, heartbeats	today	5442708,5442708,5442708,5442708
+dense-56-40	20	rest	today	9871,8920,9802,9509
+dense-56-40	20	constants	today	2,2,2,2
+dense-56-40	20	again, all	today	1181915,1007967,1032781,1025812
+dense-56-40	20	again, the whole	today	1179372,1005478,1030279,1023319
+dense-56-40	20	again, theorem	today	2543,2488,2502,2492
+dense-90-95	20	check	split	2572532,2463158,4471869,2101552
+dense-90-95	20	check, heartbeats	split	13728034,13728034,13728034,13728034
+dense-90-95	20	rest	split	16616,16149,43769,13893
+dense-90-95	20	constants	split	14,14,14,14
+dense-90-95	20	again, tables	split	6105,5790,7350,5845
+dense-90-95	20	again, all	split	2528306,2469309,3463059,2142984
+dense-90-95	20	again, last row	split	10160,9604,10885,9548
+dense-90-95	20	again, the whole	split	11932,11777,12116,12062
+dense-90-95	20	again, following the lines	split	964401,924212,1236144,824292
+dense-90-95	20	again, theorem	split	3754,3507,7706,3566
+dense-90-95	20	again, lines without zeros	split	82650,73794,83716,70593
+dense-90-95	20	again, rows of the request	split	1449301,1440622,2105140,1217074
+dense-90-95	20	check	one	1082182,1105029,1119764,1016461
+dense-90-95	20	check, heartbeats	one	5852949,5852949,5852949,5852949
+dense-90-95	20	rest	one	15640,14219,14821,16119
+dense-90-95	20	constants	one	2,2,2,2
+dense-90-95	20	again, all	one	1117847,1027582,1134101,1006892
+dense-90-95	20	again, the whole	one	1113387,1023573,1130021,1002777
+dense-90-95	20	again, theorem	one	4460,4009,4079,4114
+dense-90-95	20	check	pieces	1102297,1049582,1128902,1054410
+dense-90-95	20	check, heartbeats	pieces	7676278,7676278,7676278,7676278
+dense-90-95	20	rest	pieces	14827,16638,15497,15699
+dense-90-95	20	constants	pieces	14,14,14,14
+dense-90-95	20	again, tables	pieces	5714,5418,5867,5325
+dense-90-95	20	again, all	pieces	1062452,1009535,1129726,962864
+dense-90-95	20	again, last row	pieces	9342,9322,13485,9014
+dense-90-95	20	again, the whole	pieces	12372,11277,12162,11143
+dense-90-95	20	again, following the lines	pieces	432563,418099,472268,405111
+dense-90-95	20	again, theorem	pieces	3808,3632,3854,3826
+dense-90-95	20	again, lines without zeros	pieces	76908,76832,81587,76567
+dense-90-95	20	again, rows of the request	pieces	521744,484953,540499,451874
+dense-90-95	20	check	today	2638789,2797267,2776274,2639392
+dense-90-95	20	check, heartbeats	today	13667251,13667251,13667251,13667251
+dense-90-95	20	rest	today	15689,16116,16211,16933
+dense-90-95	20	constants	today	2,2,2,2
+dense-90-95	20	again, all	today	2637785,2703325,2967371,2433922
+dense-90-95	20	again, the whole	today	2633799,2699252,2963278,2429758
+dense-90-95	20	again, theorem	today	3985,4072,4093,4164
+fill-26-25	25	check	split	237086,228763,239498,230998
+fill-26-25	25	check, heartbeats	split	1690134,1690134,1690134,1690134
+fill-26-25	25	rest	split	4825,4723,4838,4810
+fill-26-25	25	constants	split	16,16,16,16
+fill-26-25	25	again, tables	split	1334,1447,1419,1468
+fill-26-25	25	again, all	split	245251,242895,242465,239322
+fill-26-25	25	again, last row	split	4153,4227,4307,4147
+fill-26-25	25	again, following the lines	split	121655,120996,118509,119263
+fill-26-25	25	again, the whole	split	5056,5010,5012,5044
+fill-26-25	25	again, theorem	split	1273,1252,1246,1232
+fill-26-25	25	again, lines without zeros	split	14358,14410,14414,13602
+fill-26-25	25	again, rows of the request	split	97419,95551,97556,94563
+fill-26-25	25	check	one	129947,123329,128484,125888
+fill-26-25	25	check, heartbeats	one	856146,856146,856146,856146
+fill-26-25	25	rest	one	4644,4667,4763,4855
+fill-26-25	25	constants	one	2,2,2,2
+fill-26-25	25	again, all	one	127610,127795,131401,128321
+fill-26-25	25	again, the whole	one	126235,126474,129980,126843
+fill-26-25	25	again, theorem	one	1374,1320,1420,1478
+fill-26-25	25	check	pieces	123202,123853,126967,125071
+fill-26-25	25	check, heartbeats	pieces	952198,952198,952198,952198
+fill-26-25	25	rest	pieces	4974,4777,4969,4789
+fill-26-25	25	constants	pieces	16,16,16,16
+fill-26-25	25	again, tables	pieces	1227,1212,1273,1383
+fill-26-25	25	again, all	pieces	123722,124608,125304,123605
+fill-26-25	25	again, last row	pieces	4189,4151,4130,4222
+fill-26-25	25	again, following the lines	pieces	47926,47660,48162,47304
+fill-26-25	25	again, the whole	pieces	4576,4580,4624,4500
+fill-26-25	25	again, theorem	pieces	1261,1273,1267,1230
+fill-26-25	25	again, lines without zeros	pieces	17931,19684,18807,18200
+fill-26-25	25	again, rows of the request	pieces	46608,46045,47037,46763
+fill-26-25	25	check	today	277062,268402,273718,273634
+fill-26-25	25	check, heartbeats	today	1560467,1560467,1560467,1560467
+fill-26-25	25	rest	today	5014,4728,4855,4784
+fill-26-25	25	constants	today	2,2,2,2
+fill-26-25	25	again, all	today	256371,258900,270236,275774
+fill-26-25	25	again, the whole	today	254898,257463,268820,274247
+fill-26-25	25	again, theorem	today	1473,1436,1415,1526

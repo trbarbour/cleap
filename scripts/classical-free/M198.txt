@@ -1,0 +1,4 @@
+# Step M198 (doc/TASK-LEAN-AFTER-1508.md): what a partial repair leaves open, as intervals with the reasons of both searches (no command uses it).
+Cleap/Bridge/M198Client.lean
+Cleap/Bridge/M198Gaps.lean
+Cleap/Bridge/M198Seek.lean

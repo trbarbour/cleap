@@ -1,0 +1,218 @@
+round,request,who pays,elapsed ms,allocated MB
+1,14 + 13 + 13 planes,the queue in groups of 1,2648.630,2133.146
+1,14 + 13 + 13 planes,the queue in groups of 2,1839.121,1331.996
+1,14 + 13 + 13 planes,the queue in groups of 4,1435.922,1270.564
+1,14 + 13 + 13 planes,the queue in one group,1029.834,845.306
+1,40 lines in five directions,the client alone,477.241,590.043
+1,40 lines in five directions,the queue in groups of 1,2148.387,3006.625
+1,40 lines in five directions,the queue in groups of 2,1292.767,1470.888
+1,40 lines in five directions,the queue in groups of 4,933.767,1317.955
+1,40 lines in five directions,the queue in one group,487.676,539.973
+1,40 blocks in a path,the client alone,29.822,94.370
+1,40 blocks in a path,the queue in groups of 1,37.759,107.493
+1,40 blocks in a path,the queue in groups of 2,37.037,105.410
+1,40 blocks in a path,the queue in groups of 4,36.936,105.893
+1,40 blocks in a path,the queue in one group,35.998,103.526
+1,40 blocks with two images,the client alone,12.764,22.099
+1,40 blocks with two images,the queue in groups of 1,18.983,34.185
+1,40 blocks with two images,the queue in groups of 2,16.560,32.659
+1,40 blocks with two images,the queue in groups of 4,17.161,32.683
+1,40 blocks with two images,the queue in one group,16.541,31.234
+1,10 blocks with one bit each,the client alone,16.073,29.174
+1,10 blocks with one bit each,the queue in groups of 1,27.415,36.206
+1,10 blocks with one bit each,the queue in groups of 2,19.277,30.723
+1,10 blocks with one bit each,the queue in groups of 4,14.096,27.798
+1,10 blocks with one bit each,the queue in one group,8.834,25.149
+1,start and stop,-,0.657,0.073
+1,a wheel of 5 blocks and a hub,the client alone,1.495,1.373
+1,a wheel of 5 blocks and a hub,the queue in groups of 1,1.546,1.460
+1,a wheel of 5 blocks and a hub,the queue in groups of 2,1.461,1.444
+1,a wheel of 5 blocks and a hub,the queue in groups of 4,1.547,1.436
+1,a wheel of 5 blocks and a hub,the queue in one group,1.623,1.430
+1,14 + 13 + 13 planes,the client alone,886.575,844.045
+2,40 lines in five directions,the queue in groups of 4,946.513,1317.955
+2,40 lines in five directions,the queue in one group,495.789,539.973
+2,40 blocks in a path,the client alone,31.410,94.370
+2,40 blocks in a path,the queue in groups of 1,37.111,107.493
+2,40 blocks in a path,the queue in groups of 2,36.575,105.410
+2,40 blocks in a path,the queue in groups of 4,34.841,105.893
+2,40 blocks in a path,the queue in one group,36.227,103.526
+2,40 blocks with two images,the client alone,12.774,22.099
+2,40 blocks with two images,the queue in groups of 1,18.536,34.185
+2,40 blocks with two images,the queue in groups of 2,16.915,32.659
+2,40 blocks with two images,the queue in groups of 4,17.033,32.683
+2,40 blocks with two images,the queue in one group,16.465,31.234
+2,10 blocks with one bit each,the client alone,16.204,29.174
+2,10 blocks with one bit each,the queue in groups of 1,27.784,36.206
+2,10 blocks with one bit each,the queue in groups of 2,18.399,30.723
+2,10 blocks with one bit each,the queue in groups of 4,14.556,27.798
+2,10 blocks with one bit each,the queue in one group,9.190,25.149
+2,start and stop,-,0.696,0.073
+2,a wheel of 5 blocks and a hub,the client alone,1.639,1.373
+2,a wheel of 5 blocks and a hub,the queue in groups of 1,1.688,1.460
+2,a wheel of 5 blocks and a hub,the queue in groups of 2,1.539,1.444
+2,a wheel of 5 blocks and a hub,the queue in groups of 4,1.683,1.436
+2,a wheel of 5 blocks and a hub,the queue in one group,1.598,1.430
+2,14 + 13 + 13 planes,the client alone,881.519,844.045
+2,14 + 13 + 13 planes,the queue in groups of 1,2670.301,2133.146
+2,14 + 13 + 13 planes,the queue in groups of 2,1841.768,1331.996
+2,14 + 13 + 13 planes,the queue in groups of 4,1444.488,1270.564
+2,14 + 13 + 13 planes,the queue in one group,1096.270,845.306
+2,40 lines in five directions,the client alone,474.062,590.043
+2,40 lines in five directions,the queue in groups of 1,2131.619,3006.625
+2,40 lines in five directions,the queue in groups of 2,1259.295,1470.888
+3,40 blocks with two images,the client alone,13.326,22.099
+3,40 blocks with two images,the queue in groups of 1,18.730,34.185
+3,40 blocks with two images,the queue in groups of 2,16.690,32.659
+3,40 blocks with two images,the queue in groups of 4,16.578,32.683
+3,40 blocks with two images,the queue in one group,16.163,31.234
+3,10 blocks with one bit each,the client alone,15.814,29.174
+3,10 blocks with one bit each,the queue in groups of 1,27.813,36.206
+3,10 blocks with one bit each,the queue in groups of 2,18.577,30.723
+3,10 blocks with one bit each,the queue in groups of 4,14.189,27.798
+3,10 blocks with one bit each,the queue in one group,9.108,25.149
+3,start and stop,-,0.643,0.073
+3,a wheel of 5 blocks and a hub,the client alone,1.382,1.373
+3,a wheel of 5 blocks and a hub,the queue in groups of 1,1.436,1.460
+3,a wheel of 5 blocks and a hub,the queue in groups of 2,1.488,1.444
+3,a wheel of 5 blocks and a hub,the queue in groups of 4,1.420,1.436
+3,a wheel of 5 blocks and a hub,the queue in one group,1.503,1.430
+3,14 + 13 + 13 planes,the client alone,879.085,844.045
+3,14 + 13 + 13 planes,the queue in groups of 1,2680.023,2133.146
+3,14 + 13 + 13 planes,the queue in groups of 2,1858.651,1331.996
+3,14 + 13 + 13 planes,the queue in groups of 4,1565.098,1270.564
+3,14 + 13 + 13 planes,the queue in one group,1035.569,845.306
+3,40 lines in five directions,the client alone,479.134,590.043
+3,40 lines in five directions,the queue in groups of 1,2143.300,3006.625
+3,40 lines in five directions,the queue in groups of 2,1262.741,1470.888
+3,40 lines in five directions,the queue in groups of 4,916.933,1317.955
+3,40 lines in five directions,the queue in one group,479.629,539.973
+3,40 blocks in a path,the client alone,28.726,94.370
+3,40 blocks in a path,the queue in groups of 1,37.000,107.493
+3,40 blocks in a path,the queue in groups of 2,34.517,105.410
+3,40 blocks in a path,the queue in groups of 4,34.829,105.893
+3,40 blocks in a path,the queue in one group,33.677,103.526
+4,10 blocks with one bit each,the queue in groups of 2,18.410,30.723
+4,10 blocks with one bit each,the queue in groups of 4,13.974,27.798
+4,10 blocks with one bit each,the queue in one group,8.902,25.149
+4,start and stop,-,0.623,0.073
+4,a wheel of 5 blocks and a hub,the client alone,1.443,1.373
+4,a wheel of 5 blocks and a hub,the queue in groups of 1,1.513,1.460
+4,a wheel of 5 blocks and a hub,the queue in groups of 2,1.513,1.444
+4,a wheel of 5 blocks and a hub,the queue in groups of 4,1.452,1.436
+4,a wheel of 5 blocks and a hub,the queue in one group,1.448,1.430
+4,14 + 13 + 13 planes,the client alone,864.800,844.045
+4,14 + 13 + 13 planes,the queue in groups of 1,2605.848,2133.146
+4,14 + 13 + 13 planes,the queue in groups of 2,1816.820,1331.996
+4,14 + 13 + 13 planes,the queue in groups of 4,1426.093,1270.564
+4,14 + 13 + 13 planes,the queue in one group,1019.186,845.306
+4,40 lines in five directions,the client alone,474.845,590.043
+4,40 lines in five directions,the queue in groups of 1,2117.659,3006.625
+4,40 lines in five directions,the queue in groups of 2,1261.020,1470.888
+4,40 lines in five directions,the queue in groups of 4,953.084,1317.955
+4,40 lines in five directions,the queue in one group,494.306,539.973
+4,40 blocks in a path,the client alone,30.025,94.370
+4,40 blocks in a path,the queue in groups of 1,36.175,107.493
+4,40 blocks in a path,the queue in groups of 2,35.851,105.410
+4,40 blocks in a path,the queue in groups of 4,36.933,105.893
+4,40 blocks in a path,the queue in one group,35.665,103.526
+4,40 blocks with two images,the client alone,13.283,22.099
+4,40 blocks with two images,the queue in groups of 1,18.181,34.185
+4,40 blocks with two images,the queue in groups of 2,16.685,32.659
+4,40 blocks with two images,the queue in groups of 4,17.010,32.683
+4,40 blocks with two images,the queue in one group,15.853,31.234
+4,10 blocks with one bit each,the client alone,15.725,29.174
+4,10 blocks with one bit each,the queue in groups of 1,26.990,36.206
+5,a wheel of 5 blocks and a hub,the queue in groups of 4,1.494,1.436
+5,a wheel of 5 blocks and a hub,the queue in one group,1.375,1.430
+5,14 + 13 + 13 planes,the client alone,885.682,844.045
+5,14 + 13 + 13 planes,the queue in groups of 1,2657.629,2133.146
+5,14 + 13 + 13 planes,the queue in groups of 2,1837.873,1331.996
+5,14 + 13 + 13 planes,the queue in groups of 4,1440.957,1270.564
+5,14 + 13 + 13 planes,the queue in one group,1042.487,845.306
+5,40 lines in five directions,the client alone,467.059,590.043
+5,40 lines in five directions,the queue in groups of 1,2107.344,3006.625
+5,40 lines in five directions,the queue in groups of 2,1247.749,1470.888
+5,40 lines in five directions,the queue in groups of 4,925.668,1317.955
+5,40 lines in five directions,the queue in one group,490.433,539.973
+5,40 blocks in a path,the client alone,30.376,94.370
+5,40 blocks in a path,the queue in groups of 1,36.015,107.493
+5,40 blocks in a path,the queue in groups of 2,37.469,105.410
+5,40 blocks in a path,the queue in groups of 4,37.420,105.893
+5,40 blocks in a path,the queue in one group,35.852,103.526
+5,40 blocks with two images,the client alone,13.342,22.099
+5,40 blocks with two images,the queue in groups of 1,18.817,34.185
+5,40 blocks with two images,the queue in groups of 2,17.171,32.659
+5,40 blocks with two images,the queue in groups of 4,16.437,32.683
+5,40 blocks with two images,the queue in one group,17.312,31.234
+5,10 blocks with one bit each,the client alone,16.449,29.174
+5,10 blocks with one bit each,the queue in groups of 1,27.461,36.206
+5,10 blocks with one bit each,the queue in groups of 2,18.637,30.723
+5,10 blocks with one bit each,the queue in groups of 4,13.738,27.798
+5,10 blocks with one bit each,the queue in one group,8.673,25.149
+5,start and stop,-,0.638,0.073
+5,a wheel of 5 blocks and a hub,the client alone,1.458,1.373
+5,a wheel of 5 blocks and a hub,the queue in groups of 1,1.401,1.460
+5,a wheel of 5 blocks and a hub,the queue in groups of 2,1.457,1.444
+6,40 lines in five directions,the client alone,472.871,590.043
+6,40 lines in five directions,the queue in groups of 1,2153.709,3006.625
+6,40 lines in five directions,the queue in groups of 2,1257.157,1470.888
+6,40 lines in five directions,the queue in groups of 4,927.080,1317.955
+6,40 lines in five directions,the queue in one group,496.701,539.973
+6,40 blocks in a path,the client alone,29.545,94.370
+6,40 blocks in a path,the queue in groups of 1,36.194,107.493
+6,40 blocks in a path,the queue in groups of 2,36.748,105.410
+6,40 blocks in a path,the queue in groups of 4,35.116,105.893
+6,40 blocks in a path,the queue in one group,35.099,103.526
+6,40 blocks with two images,the client alone,12.869,22.099
+6,40 blocks with two images,the queue in groups of 1,18.356,34.185
+6,40 blocks with two images,the queue in groups of 2,16.984,32.659
+6,40 blocks with two images,the queue in groups of 4,16.117,32.683
+6,40 blocks with two images,the queue in one group,15.791,31.234
+6,10 blocks with one bit each,the client alone,16.062,29.174
+6,10 blocks with one bit each,the queue in groups of 1,26.904,36.206
+6,10 blocks with one bit each,the queue in groups of 2,17.972,30.723
+6,10 blocks with one bit each,the queue in groups of 4,13.909,27.798
+6,10 blocks with one bit each,the queue in one group,8.534,25.149
+6,start and stop,-,0.575,0.073
+6,a wheel of 5 blocks and a hub,the client alone,1.451,1.373
+6,a wheel of 5 blocks and a hub,the queue in groups of 1,1.312,1.460
+6,a wheel of 5 blocks and a hub,the queue in groups of 2,1.439,1.444
+6,a wheel of 5 blocks and a hub,the queue in groups of 4,1.361,1.436
+6,a wheel of 5 blocks and a hub,the queue in one group,1.426,1.430
+6,14 + 13 + 13 planes,the client alone,873.178,844.045
+6,14 + 13 + 13 planes,the queue in groups of 1,2647.447,2133.146
+6,14 + 13 + 13 planes,the queue in groups of 2,1845.314,1331.996
+6,14 + 13 + 13 planes,the queue in groups of 4,1467.944,1270.564
+6,14 + 13 + 13 planes,the queue in one group,1048.504,845.306
+7,40 blocks in a path,the queue in groups of 2,36.345,105.410
+7,40 blocks in a path,the queue in groups of 4,35.957,105.893
+7,40 blocks in a path,the queue in one group,35.194,103.526
+7,40 blocks with two images,the client alone,12.821,22.099
+7,40 blocks with two images,the queue in groups of 1,18.689,34.185
+7,40 blocks with two images,the queue in groups of 2,17.273,32.659
+7,40 blocks with two images,the queue in groups of 4,17.275,32.683
+7,40 blocks with two images,the queue in one group,17.214,31.234
+7,10 blocks with one bit each,the client alone,16.186,29.174
+7,10 blocks with one bit each,the queue in groups of 1,27.582,36.206
+7,10 blocks with one bit each,the queue in groups of 2,19.004,30.723
+7,10 blocks with one bit each,the queue in groups of 4,13.996,27.798
+7,10 blocks with one bit each,the queue in one group,8.869,25.149
+7,start and stop,-,0.660,0.073
+7,a wheel of 5 blocks and a hub,the client alone,1.416,1.373
+7,a wheel of 5 blocks and a hub,the queue in groups of 1,1.533,1.460
+7,a wheel of 5 blocks and a hub,the queue in groups of 2,1.537,1.444
+7,a wheel of 5 blocks and a hub,the queue in groups of 4,1.519,1.436
+7,a wheel of 5 blocks and a hub,the queue in one group,1.512,1.430
+7,14 + 13 + 13 planes,the client alone,876.656,844.045
+7,14 + 13 + 13 planes,the queue in groups of 1,2678.047,2133.146
+7,14 + 13 + 13 planes,the queue in groups of 2,1861.418,1331.996
+7,14 + 13 + 13 planes,the queue in groups of 4,1483.523,1270.564
+7,14 + 13 + 13 planes,the queue in one group,1042.127,845.306
+7,40 lines in five directions,the client alone,485.741,590.043
+7,40 lines in five directions,the queue in groups of 1,2209.278,3006.625
+7,40 lines in five directions,the queue in groups of 2,1323.524,1470.888
+7,40 lines in five directions,the queue in groups of 4,950.322,1317.955
+7,40 lines in five directions,the queue in one group,501.802,539.973
+7,40 blocks in a path,the client alone,32.076,94.370
+7,40 blocks in a path,the queue in groups of 1,39.353,107.493

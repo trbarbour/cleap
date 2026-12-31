@@ -1,0 +1,78 @@
+compared: 9698 families of up to 7 blocks. All groups of four are offered, with their members in any order. Each question that is paid tells
+something, none is paid twice, the limits are always around the number, and the queue pays and drops what CA35K's account says. With one entry and with six entries
+each line is the same, for all turns. other limits, other payments: families in which CA35K's ledger ends with others than one entry
+looks | turns | paid | entries: one | CA35K's | six | other limits | other payments
+between the rounds | the client alone | 46006 | 7067 | 7067 | 42402 | 0 | 0
+between the rounds | the queue first | 74580 | 35688 | 214118 | 214128 | 0 | 0
+between the rounds | the client's pairs, then the queue | 46447 | 7508 | 30193 | 45048 | 0 | 0
+between the rounds | one solve each in turn | 62122 | 23789 | 142424 | 142734 | 0 | 0
+between the rounds | any turns | 49372 | 10463 | 33773 | 62778 | 0 | 0
+after each solve | the client alone | 45124 | 6997 | 6997 | 41982 | 0 | 0
+after each solve | the queue first | 72866 | 35688 | 214118 | 214128 | 0 | 0
+after each solve | the client's pairs, then the queue | 45615 | 7488 | 30138 | 44928 | 0 | 0
+after each solve | one solve each in turn | 60932 | 23673 | 141728 | 142038 | 0 | 0
+after each solve | any turns | 48438 | 10442 | 34047 | 62652 | 0 | 0
+refused: 9 malformed requests
+what one request does. All pairs are tested by position first; the upper limit first, a look after as many solves as there are further blocks
+cells: looked up by the readers; passed: entries that are passed over to make a row, and then a cell
+request | the number | turns | ledger | limits | from the queue | entries | cells | passed for rows | passed for cells
+a wheel of 5 blocks and a hub | 240 | the client alone | one entry | 240-240 | 0 | 3 | 990 | 91 | 222
+a wheel of 5 blocks and a hub | 240 | the client alone | CA35K's | 240-240 | 0 | 3 | 995 | 0 | 0
+a wheel of 5 blocks and a hub | 240 | the client alone | six entries | 240-240 | 0 | 18 | 990 | 0 | 0
+a wheel of 5 blocks and a hub | 240 | the queue first | one entry | 240-240 | 5 | 5 | 1436 | 376 | 482
+a wheel of 5 blocks and a hub | 240 | the queue first | CA35K's | 240-240 | 5 | 30 | 1436 | 0 | 0
+a wheel of 5 blocks and a hub | 240 | the queue first | six entries | 240-240 | 5 | 30 | 1436 | 0 | 0
+a wheel of 5 blocks and a hub | 240 | the client's pairs, then the queue | one entry | 240-240 | 0 | 3 | 990 | 91 | 222
+a wheel of 5 blocks and a hub | 240 | the client's pairs, then the queue | CA35K's | 240-240 | 0 | 3 | 995 | 0 | 0
+a wheel of 5 blocks and a hub | 240 | the client's pairs, then the queue | six entries | 240-240 | 0 | 18 | 990 | 0 | 0
+a wheel of 5 blocks and a hub | 240 | one solve each in turn | one entry | 240-240 | 5 | 5 | 1531 | 402 | 556
+a wheel of 5 blocks and a hub | 240 | one solve each in turn | CA35K's | 240-240 | 5 | 30 | 1531 | 0 | 0
+a wheel of 5 blocks and a hub | 240 | one solve each in turn | six entries | 240-240 | 5 | 30 | 1531 | 0 | 0
+14 + 13 + 13 planes | 4078 | the client alone | one entry | 4078-4078 | 0 | 2366 | 1396603 | 19648805 | 13582233
+14 + 13 + 13 planes | 4078 | the client alone | CA35K's | 4078-4078 | 0 | 2366 | 1401881 | 0 | 0
+14 + 13 + 13 planes | 4078 | the client alone | six entries | 4078-4078 | 0 | 14196 | 1396603 | 0 | 0
+14 + 13 + 13 planes | 4078 | the queue first | one entry | 4078-4078 | 435 | 2366 | 2251967 | 20500909 | 14218181
+14 + 13 + 13 planes | 4078 | the queue first | CA35K's | 4078-4078 | 435 | 4541 | 2256270 | 0 | 0
+14 + 13 + 13 planes | 4078 | the queue first | six entries | 4078-4078 | 435 | 14196 | 2251967 | 0 | 0
+14 + 13 + 13 planes | 4078 | the client's pairs, then the queue | one entry | 4078-4078 | 381 | 2366 | 6876899 | 27921229 | 34293100
+14 + 13 + 13 planes | 4078 | the client's pairs, then the queue | CA35K's | 4078-4078 | 381 | 4271 | 6881550 | 0 | 0
+14 + 13 + 13 planes | 4078 | the client's pairs, then the queue | six entries | 4078-4078 | 381 | 14196 | 6876899 | 0 | 0
+14 + 13 + 13 planes | 4078 | one solve each in turn | one entry | 4078-4078 | 435 | 2366 | 5363536 | 23797638 | 24357717
+14 + 13 + 13 planes | 4078 | one solve each in turn | CA35K's | 4078-4078 | 435 | 4541 | 5367839 | 0 | 0
+14 + 13 + 13 planes | 4078 | one solve each in turn | six entries | 4078-4078 | 435 | 14196 | 5363536 | 0 | 0
+40 lines in five directions | 64 | the client alone | one entry | 32-64 | 0 | 1993 | 873215 | 8270849 | 9684187
+40 lines in five directions | 64 | the client alone | CA35K's | 32-64 | 0 | 1993 | 873215 | 0 | 0
+40 lines in five directions | 64 | the client alone | six entries | 32-64 | 0 | 11958 | 873215 | 0 | 0
+40 lines in five directions | 64 | the queue first | one entry | 32-64 | 1467 | 2855 | 4170212 | 17943407 | 17622035
+40 lines in five directions | 64 | the queue first | CA35K's | 32-64 | 1467 | 10190 | 4170212 | 0 | 0
+40 lines in five directions | 64 | the queue first | six entries | 32-64 | 1467 | 17130 | 4170212 | 0 | 0
+40 lines in five directions | 64 | the client's pairs, then the queue | one entry | 32-64 | 554 | 1942 | 6291047 | 15972822 | 29044542
+40 lines in five directions | 64 | the client's pairs, then the queue | CA35K's | 32-64 | 554 | 4712 | 6291055 | 0 | 0
+40 lines in five directions | 64 | the client's pairs, then the queue | six entries | 32-64 | 554 | 11652 | 6291047 | 0 | 0
+40 lines in five directions | 64 | one solve each in turn | one entry | 32-64 | 768 | 2156 | 6887071 | 22000370 | 43690570
+40 lines in five directions | 64 | one solve each in turn | CA35K's | 32-64 | 768 | 5996 | 6887071 | 0 | 0
+40 lines in five directions | 64 | one solve each in turn | six entries | 32-64 | 768 | 12936 | 6887071 | 0 | 0
+40 blocks with two images | 512 | the client alone | one entry | 512-512 | 0 | 0 | 17068 | 58 | 1293
+40 blocks with two images | 512 | the client alone | CA35K's | 512-512 | 0 | 0 | 17068 | 0 | 0
+40 blocks with two images | 512 | the client alone | six entries | 512-512 | 0 | 0 | 17068 | 0 | 0
+40 blocks with two images | 512 | the queue first | one entry | 512-512 | 390 | 390 | 953528 | 575598 | 204266
+40 blocks with two images | 512 | the queue first | CA35K's | 512-512 | 390 | 2340 | 953528 | 0 | 0
+40 blocks with two images | 512 | the queue first | six entries | 512-512 | 390 | 2340 | 953528 | 0 | 0
+40 blocks with two images | 512 | the client's pairs, then the queue | one entry | 512-512 | 0 | 0 | 17068 | 58 | 1293
+40 blocks with two images | 512 | the client's pairs, then the queue | CA35K's | 512-512 | 0 | 0 | 17068 | 0 | 0
+40 blocks with two images | 512 | the client's pairs, then the queue | six entries | 512-512 | 0 | 0 | 17068 | 0 | 0
+40 blocks with two images | 512 | one solve each in turn | one entry | 512-512 | 39 | 39 | 234427 | 25204 | 88050
+40 blocks with two images | 512 | one solve each in turn | CA35K's | 512-512 | 39 | 234 | 234427 | 0 | 0
+40 blocks with two images | 512 | one solve each in turn | six entries | 512-512 | 39 | 234 | 234427 | 0 | 0
+10 blocks with one bit each | 1023 | the client alone | one entry | 896-1792 | 0 | 120 | 55798 | 70898 | 176427
+10 blocks with one bit each | 1023 | the client alone | CA35K's | 896-1792 | 0 | 120 | 55798 | 0 | 0
+10 blocks with one bit each | 1023 | the client alone | six entries | 896-1792 | 0 | 720 | 55798 | 0 | 0
+10 blocks with one bit each | 1023 | the queue first | one entry | 896-1792 | 120 | 120 | 34757 | 73112 | 81575
+10 blocks with one bit each | 1023 | the queue first | CA35K's | 896-1792 | 120 | 720 | 34757 | 0 | 0
+10 blocks with one bit each | 1023 | the queue first | six entries | 896-1792 | 120 | 720 | 34757 | 0 | 0
+10 blocks with one bit each | 1023 | the client's pairs, then the queue | one entry | 896-1792 | 120 | 120 | 91527 | 157034 | 291775
+10 blocks with one bit each | 1023 | the client's pairs, then the queue | CA35K's | 896-1792 | 120 | 720 | 91527 | 0 | 0
+10 blocks with one bit each | 1023 | the client's pairs, then the queue | six entries | 896-1792 | 120 | 720 | 91527 | 0 | 0
+10 blocks with one bit each | 1023 | one solve each in turn | one entry | 896-1792 | 83 | 120 | 69131 | 127985 | 224771
+10 blocks with one bit each | 1023 | one solve each in turn | CA35K's | 896-1792 | 83 | 535 | 69791 | 0 | 0
+10 blocks with one bit each | 1023 | one solve each in turn | six entries | 896-1792 | 83 | 720 | 69131 | 0 | 0

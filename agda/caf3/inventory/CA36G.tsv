@@ -1,0 +1,12 @@
+# Step CA36G. ../gate.py explains the kinds.
+driver	ca36g/Main.agda	--cubical-compatible	CA36G.Program as a program; what ca36g/run.py compares, counts and times
+library	ca36g/ca36g.agda-lib	name: cleap-agda-ca36g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36G/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36G/Exact.agda	--safe --cubical-compatible
+core-root	clients/CA36G/Kept.agda	--safe --cubical-compatible
+support-root	clients/CA36G/Program.agda	--safe --cubical-compatible	reads families of blocks with terms and a budget and prints the sparse agenda or the limits after its triples; what ca36g/run.py compares, counts and times when compiled
+core-root	clients/CA36G/Sparse.agda	--safe --cubical-compatible
+refused	test/refused/CA36G/EmptyInOneTerm.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36G/FreeOnesStay.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36G/LastLeftOut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36G/SameBudgetSameLimit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
