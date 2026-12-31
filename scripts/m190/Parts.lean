@@ -19,7 +19,7 @@ elab "parts " key:str e:term : command => Command.withScope (fun s => { s with o
     let (first, _) ← micros (NegFind.problem a)
     let (again, r) ← micros (M190Find.request a)
     let .ok (asked, ws) := r | throwError "nothing is searched"
-    let found ← ws.zipIdx.filterMapM fun (w, i) => w.mapM fun w => return (i, ← micros (M178Find.one (fun _ => pure ()) asked NegFind.commandLimits i w).run)
+    let found ← ws.zipIdx.filterMapM fun (w, i) => w.mapM fun w => return (i, ← micros (M178Find.one (fun _ => pure ()) asked NegFind.commandLimits 1 0 i w).run)
     let checks ← found.filterMapM fun
       | (i, _, .ok (.inl l)) => return some (← micros do NegFind.confirms? (← asked.claimPart i l)).1
       | _ => return none

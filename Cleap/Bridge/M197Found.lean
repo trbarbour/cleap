@@ -6,13 +6,13 @@ import Cleap.Bridge.M193Final
 doc/TASK-LEAN-AFTER-1508.md M197; doc/reports/REPORT-M197.md. An alternative of a query with choices has one part of the fast way's heartbeats, for its search and for the check of what it finds. A search can't be stopped. So one that uses up the part leaves nothing for the check,
 and a result that is there is thrown away.
 
-* `Allowance`: what the check of a found result may use, as a pure function. `left` is the command's: what its search left of the part. `share` is **the one allowance that this step tries**: all that is left of the fast way, and never less than an equal part. That is the rule of
+* `Allowance`: what the check of a found result may use, as a pure function. `left` was the command's: what its search left of the part. `share` is **the one allowance that this step tries**: all that is left of the fast way, and never less than an equal part. That is the rule of
   `M186Policy.remaining`, which each search and the joint check of "no result" have already, so there is no new number.
 * `left_le_share`: no check gets less than it has now.
 * `run_within`: **the bound for the whole fast way**, with every search, every check and all that they are over. `three_quarters`: where nothing is over, the fast way leaves the table a quarter of the whole limit, whatever is found.
-* `search`, `answer`, `respond`: a private copy of the command with the allowance as a parameter, and a note of what each part costs. With `left` it is meant to be the command.
+* `search`, `answer`, `respond`: a private copy of the command with the allowance as a parameter, and a note of what each part costs. With `left` it is meant to be the command before step M197A.
 
-No command reads this module.
+`#logic_neg_find` has `share` since step M197A, by Tim's choice of 31 December 2026, in its own code (`M178Find.one`). Its message names the check, where this copy names the search, if a check is stopped after a search that used up its part. No command reads this module.
 -/
 
 namespace Cleap.Bridge.M197Found
@@ -32,10 +32,10 @@ open Cleap.Bridge.M193Final (Work overs)
 /-- **The heartbeats for the check of a found result.** Of `limit` for the fast way, `used` are gone, and there are `all` alternatives. The one with the result had `part`, and its search has used `gone` of it. -/
 def Allowance : Type := (limit used all part gone : Nat) → Nat
 
-/-- What the search left of its part: the command's. -/
+/-- What the search left of its part: the command's until step M197A. -/
 def left : Allowance := fun _ _ _ part gone => part - gone
 
-/-- **All that is left of the fast way, and never less than an equal part.** -/
+/-- **All that is left of the fast way, and never less than an equal part**: the command's since step M197A. -/
 def share : Allowance := fun limit used all _ _ => remaining limit used all 0
 
 /-- **No check gets less than now.** `before` was used when the alternative began. -/
@@ -46,7 +46,7 @@ theorem left_le_share (limit before all gone others : Nat) : left limit (before 
   repeat' split
   all_goals omega
 
-/-- After a search that used up its part the command has nothing for the check. -/
+/-- After a search that used up its part `left` has nothing for the check. -/
 theorem left_nothing {limit used all part gone : Nat} (h : part ≤ gone) : left limit used all part gone = 0 := Nat.sub_eq_zero_of_le h
 
 /-- With `share` it has an equal part at least, whatever was used. -/
@@ -177,7 +177,7 @@ theorem found_le : ∀ ts : List Tried, found ts ≤ ts.length
     simp only [found, List.length_cons]
     omega
 
-/-- **With at most one found result and nothing over**, the fast way uses at most twice its limit, which is a quarter of the whole limit. That is what the command has, where a check is inside its alternative's part. So only a second found result, after a check that failed, can cost the table more. -/
+/-- **With at most one found result and nothing over**, the fast way uses at most twice its limit, which is a quarter of the whole limit. That is what `left` has, where a check is inside its alternative's part. So only a second found result, after a check that failed, can cost the table more. -/
 theorem one_found {limit all : Nat} (ts : List Tried) (last : Last) (few : ts.length ≤ all) (fits : last.Fits ts) (one : found ts ≤ 1) (h : allOver ts last = 0) : run limit all ts last ≤ 2 * limit := by
   have b := run_within limit all ts last fits
   have m : (ts.length + (found ts - 1)) * (limit / all) ≤ all * (limit / all) := Nat.mul_le_mul_right _ (by omega)
