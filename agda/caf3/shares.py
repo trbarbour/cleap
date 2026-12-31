@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""The audit of the Agda study by two jobs and a verdict, as CI runs it (doc/reports/REPORT-CAF8.md).
+"""The audit of the Agda study by three jobs and a verdict, as CI runs it (doc/reports/REPORT-CAF8.md).
 
-    shares.py collect SHARE FILE                                       the evidence for the roots of share 1 or 2
-    shares.py verdict FILE FILE [--base REVISION] [--result FILE]      the gate, with that evidence
+    shares.py collect SHARE FILE                                       the evidence for the roots of share 1, 2 or 3
+    shares.py verdict FILE FILE FILE [--base REVISION] [--result FILE] the gate, with that evidence
     shares.py show                                                     the roots of each share
 
-By hand, `gate.py check` does all of it in one run: CI's three jobs only end sooner. Each command works on the commit of the
-checkout that it lies in, and derives for itself which roots are in which share. So the jobs need nothing of each other but the two
+By hand, `gate.py check` does all of it in one run: CI's four jobs only end sooner. Each command works on the commit of the
+checkout that it lies in, and derives for itself which roots are in which share. So the jobs need nothing of each other but the
 files, and each has Agda check all that its roots reach.
 
-The verdict is gate.py's, with all its rules. Only the evidence comes from two runs of the collector and not from one. It is believed if
+The verdict is gate.py's, with all its rules. Only the evidence comes from three runs of the collector and not from one. It is believed if
   - there is one file for each share, about the commit and the tree of agda/ that the verdict has itself;
   - each is about exactly the roots that the verdict puts in that share, and was made with the toolchain that the commit pins;
   - each is what the gate accepts from the collector;
-  - the two agree on every module that both describe.
-One run of Agda also refuses two modules that bind the same builtin. Two runs can't see that, and needn't: no audited module may
+  - they agree on every module that two of them describe.
+One run of Agda also refuses two modules that bind the same builtin. Separate runs can't see that, and needn't: no audited module may
 bind one at all, and each run reports those that do.
 
 Exit codes are the gate's: 0 passed, 1 findings, 2 no verdict.
@@ -22,6 +22,7 @@ Exit codes are the gate's: 0 passed, 1 findings, 2 no verdict.
 from __future__ import annotations
 
 import argparse
+import functools
 import io
 import json
 import os
@@ -30,6 +31,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -42,7 +44,7 @@ import gate                                                     # noqa: E402
 from gate import INVENTORY, ROOTS, Evidence, NoVerdict          # noqa: E402
 
 REPO: Final = HERE.parent.parent
-SHARES: Final = (1, 2)          # CI's job `agda-roots` has one machine for each: scripts/change_routes.py compares the two lists
+SHARES: Final = (1, 2, 3)       # CI's job `agda-roots` has one machine for each: scripts/change_routes.py compares the two lists
 FORMAT: Final = "agda-roots-1"
 Shares = tuple[tuple[str, ...], ...]
 IMPORT: Final = re.compile(r"^\s*(?:open\s+)?import\s+(\S+)", re.M)
@@ -178,6 +180,42 @@ def toolchain_of(agda: Path) -> str:
     return name
 
 
+def busy(top: int) -> str:
+    """The two processes below `top` with the most processor time, from /proc: name, seconds and MB. It is only for whoever reads the log."""
+    found: dict[int, tuple[int, str, float, int]] = {}
+    for p in Path("/proc").iterdir():
+        if p.name.isdigit():
+            try:
+                name, _, rest = (p / "stat").read_text().partition("(")[2].rpartition(")")
+            except OSError:         # it has ended meanwhile
+                continue
+            f = rest.split()
+            found[int(p.name)] = int(f[1]), name, (int(f[11]) + int(f[12])) / os.sysconf("SC_CLK_TCK"), int(f[21]) * os.sysconf("SC_PAGE_SIZE") >> 20
+
+    def is_below(pid: int) -> bool:
+        while pid in found and pid != top:
+            pid = found[pid][0]
+        return pid == top
+    most = sorted((x for pid, x in found.items() if is_below(pid)), key=lambda x: -x[2])[:2]
+    return ", ".join(f"{name} {seconds:.0f} s {mb} MB" for _, name, seconds, mb in most) or "no process"
+
+
+def watched(command: Sequence[str], env: Mapping[str, str], every: float) -> subprocess.CompletedProcess[str]:
+    """Runs it to its end, and says every so many seconds what it is at. Its own output comes whole and at the end, so without this a job
+    that is stopped at CI's limit leaves nothing to tell slow work from a download that hangs."""
+    begin = time.monotonic()
+    with subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as p:
+        while True:
+            try:
+                out, err = p.communicate(timeout=every)
+                return subprocess.CompletedProcess(command, p.returncode, out, err)
+            except subprocess.TimeoutExpired:
+                print(f"after {time.monotonic() - begin:.0f} s: {busy(p.pid)}", file=sys.stderr, flush=True)
+            except BaseException:
+                p.kill()
+                raise
+
+
 def collect(share: int) -> Collected:
     """On a copy of the commit's own files, so nothing that lies in the checkout is there, such as interfaces."""
     commit, tree = source_of(REPO)
@@ -190,7 +228,7 @@ def collect(share: int) -> Collected:
         if not roots:
             return Collected(share, commit, tree, name, roots, 0, "", "")       # the study has a single root
         env = {k: v for k, v in os.environ.items() if k != "CLEAP_AGDA_CAF3"}
-        r = subprocess.run([str(agda / "caf3/audit.sh"), *roots], env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        r = watched([str(agda / "caf3/audit.sh"), *roots], env, 60)
     return Collected(share, commit, tree, name, roots, r.returncode, r.stdout, "\n".join(r.stderr.splitlines()[-40:]))
 
 
@@ -221,7 +259,7 @@ def believed(source: tuple[str, str], shares: Shares, toolchain: Callable[[], st
             wrong.append(f"share {r.share}: {e}")
     if wrong:
         raise NoVerdict("; ".join(wrong))
-    return parts[0] if len(parts) == 1 else joined(parts[0], parts[1])
+    return functools.reduce(joined, parts)
 
 
 def joined(one: Evidence, two: Evidence) -> Evidence:
