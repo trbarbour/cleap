@@ -1,0 +1,3 @@
+# Step REP198 (doc/TASK-LEAN-AFTER-1570.md): three tight faces of one arrangement need 1,966 tails for seven fields.
+Cleap/Tests/REP198Three.lean
+Cleap/Tests/REP198Weights.lean

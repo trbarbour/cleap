@@ -1,0 +1,53 @@
+| questions | different | reach the second search | it answers | the rule skips | of them answered | answered with the first search's counts |
+| --- | --- | --- | --- | --- | --- | --- |
+| m189a | 1186 | 137 | 107 | 14 | 0 | 0 |
+| m199 | 536 | 0 | 0 | 0 | 0 | 0 |
+| m180a | 3467 | 26 | 26 | 0 | 0 | 0 |
+| m188a | 10541 | 5 | 5 | 0 | 0 | 0 |
+| eq | 1000 | 187 | 2 | 163 | 2 | 0 |
+| band | 1000 | 218 | 9 | 43 | 3 | 0 |
+| two | 1000 | 275 | 0 | 165 | 0 | 0 |
+| mix | 1000 | 22 | 2 | 14 | 1 | 0 |
+| common | 600 | 57 | 0 | 0 | 0 | 0 |
+| behind | 600 | 28 | 0 | 0 | 0 | 0 |
+| wide | 600 | 53 | 0 | 0 | 0 | 0 |
+
+Wrong answers: none
+
+Skipped by the rule, and answered by the second search:
+
+- eq 21 712: `[([59, 290, 819, 456, 890], -1455), ([-59, -290, -819, -456, -890], 1455)]`, yes [5, 4, 0, 0, 0]; the first search: stopped trying at guard 0 by 65, facts, none allowed at guard 1 by 50, facts
+- eq 24 780: `[([922, 541, 130, 574, 270, 647], -2728), ([-922, -541, -130, -574, -270, -647], 2728)]`, yes [0, 0, 8, 2, 2, 0]; the first search: stopped trying at guard 0 by 54, facts, none allowed at guard 1 by 29, facts
+- band 21 193: `[([141, 460, 488, 697, -146], -2277), ([-141, -460, -488, -697, 146], 2270), ([0, 3, 0, 2, 0], -58)]`, yes [3, 1, 0, 2, 0]; the first search: stopped trying at guard 0 by 58, none allowed at guard 1 by 250, facts
+- band 21 685: `[([52, 560, 283, 620], -2057), ([-52, -560, -283, -620], 2050), ([0, 2, 0, 3], -17)]`, yes [34, 0, 1, 0]; the first search: stopped trying at guard 0 by 57, facts, none allowed at guard 1 by 328, facts
+- band 23 941: `[([525, 918, 589, -298], -2260), ([-525, -918, -589, 298], 2252), ([0, 2, 1, 1], -54)]`, yes [6, 0, 0, 3]; the first search: stopped trying at guard 0 by 57, facts, none allowed at guard 1 by 30, facts
+- mix 22 343: `[([117, 61, -297, 264, 43, 39], -2135), ([295, 187, -154, -292, -292, -287], 2979), ([-163, 65, 37, 11, 163, 146], -1637), ([-286, 166, 35, 241, 257, 230], -3904)]`, yes [0, 2, 3, 11, 0, 0]; the first search: stopped trying at guard 0 by 61, none allowed at guard 3 by 191, facts
+
+How the first search ended, and what the second one did, for the known requests:
+
+- 79: none allowed, sum, none allowed, sum: yes
+- 22: stopped trying, none allowed, rounds: no
+- 12: stopped trying, none allowed, facts: stopped
+- 10: stopped trying, none allowed, facts: stopped, skipped
+- 4: stopped trying, none allowed, rounds: stopped
+- 4: stopped trying, facts, none allowed, rounds: stopped, skipped
+- 4: stopped trying, sum, none allowed, sum, rounds: no
+- 4: stopped trying, sum, none allowed, sum, facts: yes
+
+Step M199's six losses and nine commands with the same work:
+
+- `any long_held14 8 4 need`: 2 second searches; stopped trying at guard 2 by 52, none allowed at guard 2 by 952, facts; then stopped trying at guard 2 by 12, none allowed at guard 2 by 210, steps
+- `any drawn3 8 4 need`: 2 second searches; stopped trying at guard 2 by 52, facts, none allowed at guard 2 by 952, rounds; then stopped trying at guard 2 by 32, facts, none allowed at guard 2 by 272, steps (skipped)
+- `any drawn6 8 4 need`: 2 second searches; stopped trying at guard 2 by 69, none allowed at guard 3 by 262, facts; then stopped trying at guard 2 by 32, none allowed at guard 2 by 272, steps
+- `any drawn19 8 4 need`: 2 second searches; stopped trying at guard 5 by 48, none allowed at guard 5 by 910, facts; then stopped trying at guard 5 by 28, none allowed at guard 5 by 230, facts (skipped)
+- `any trap1 8 4 need`: 2 second searches; stopped trying at guard 2 by 54, none allowed at guard 2 by 950, rounds; then stopped trying at guard 2 by 27, none allowed at guard 2 by 245, rounds
+- `any drawn11 8 4 need`: 2 second searches; stopped trying at guard 2 by 55, none allowed at guard 2 by 949, facts; then stopped trying at guard 2 by 32, none allowed at guard 2 by 264, facts
+- `any long_no 8 4 need`: 0 second searches
+- `value long_held15 8 4 need`: 0 second searches
+- `any long_held16 8 4 need`: 0 second searches
+- `value long_held2 8 4 need`: 0 second searches
+- `any long_held1 8 4 need`: 0 second searches
+- `value long_no 8 4 cap`: 0 second searches
+- `value long_held14 8 4 need`: 0 second searches
+- `any drawn5 8 4 cap`: 0 second searches
+- `value drawn15 8 4 need`: 0 second searches

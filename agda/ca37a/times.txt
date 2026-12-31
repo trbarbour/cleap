@@ -1,0 +1,117 @@
+ms for a process, the start included: median (range); allocated MB
+few branches, a long z | whole request, new | 2 | 36.3 (33.7 to 46.0); 55.3
+few branches, a long z | whole request, old | 2 | 34.7 (32.3 to 46.1); 55.4
+forced by the target | one selection for 92 targets, new | 30 | 6740.8 (6494.9 to 8187.7); 25741.8
+forced by the target | one selection for 92 targets, old | 30 | 8399.0 (7649.2 to 9920.6); 27942.5
+forced by the target | whole request, new | 30 | 11.6 (11.2 to 14.3); 10.7
+forced by the target | whole request, old | 30 | 657.1 (548.2 to 850.5); 2211.4
+four exclusions, none works | new selection | 10 | 5.2 (4.4 to 6.1); 0.2
+four exclusions, none works | new selection | 20 | 5.0 (4.7 to 5.3); 0.2
+four exclusions, none works | new selection | 30 | 4.9 (4.1 to 5.5); 0.2
+four exclusions, none works | new selection | 40 | 4.9 (3.8 to 6.8); 0.3
+four exclusions, none works | new selection | 80 | 5.0 (4.4 to 5.8); 0.5
+four exclusions, none works | new selection | 160 | 5.5 (4.8 to 6.7); 1.2
+four exclusions, none works | old selection | 10 | 8.1 (6.4 to 10.6); 4.9
+four exclusions, none works | old selection | 20 | 18.9 (17.6 to 20.3); 24.8
+four exclusions, none works | old selection | 30 | 32.8 (26.0 to 36.8); 70.0
+four exclusions, none works | old selection | 40 | 55.2 (43.5 to 64.3); 150.2
+not (8, 5) | new selection | 10 | 4.6 (4.1 to 5.2); 0.2
+not (8, 5) | new selection | 20 | 5.2 (3.7 to 5.6); 0.2
+not (8, 5) | new selection | 30 | 5.2 (3.7 to 7.5); 0.3
+not (8, 5) | new selection | 40 | 5.3 (3.9 to 6.2); 0.4
+not (8, 5) | new selection | 80 | 5.5 (4.9 to 6.2); 1.1
+not (8, 5) | new selection | 160 | 7.4 (5.4 to 8.7); 3.7
+not (8, 5) | old selection | 10 | 12.4 (10.8 to 15.5); 16.0
+not (8, 5) | old selection | 20 | 74.7 (68.1 to 98.7); 211.1
+not (8, 5) | old selection | 30 | 400.0 (292.8 to 480.9); 1183.2
+not (8, 5) | old selection | 40 | 1301.9 (1109.0 to 1676.3); 4285.8
+nothing | - | 0 | 5.3 (4.5 to 6.8); 0.1
+the last pair excluded | new selection | 10 | 4.2 (3.8 to 5.9); 0.2
+the last pair excluded | new selection | 20 | 5.6 (4.5 to 6.3); 0.2
+the last pair excluded | new selection | 30 | 5.1 (3.7 to 8.3); 0.3
+the last pair excluded | new selection | 40 | 5.2 (4.5 to 5.5); 0.5
+the last pair excluded | new selection | 80 | 5.3 (4.3 to 7.9); 1.4
+the last pair excluded | new selection | 160 | 9.0 (7.4 to 10.5); 5.1
+the last pair excluded | old selection | 10 | 15.4 (10.8 to 17.1); 19.6
+the last pair excluded | old selection | 20 | 144.2 (116.9 to 162.6); 360.6
+the last pair excluded | old selection | 30 | 718.0 (636.7 to 832.6); 2201.0
+the last pair excluded | old selection | 40 | 2505.1 (2115.8 to 3084.0); 8235.9
+three exclusions, the third selected | new selection | 10 | 5.2 (3.9 to 5.9); 0.2
+three exclusions, the third selected | new selection | 20 | 5.7 (5.2 to 6.1); 0.2
+three exclusions, the third selected | new selection | 30 | 5.0 (4.1 to 5.6); 0.3
+three exclusions, the third selected | new selection | 40 | 4.9 (4.3 to 13.0); 0.4
+three exclusions, the third selected | new selection | 80 | 5.3 (4.5 to 6.1); 1.1
+three exclusions, the third selected | new selection | 160 | 7.9 (7.1 to 11.3); 3.7
+three exclusions, the third selected | old selection | 10 | 22.5 (17.0 to 28.5); 31.8
+three exclusions, the third selected | old selection | 20 | 99.5 (87.8 to 112.4); 285.6
+three exclusions, the third selected | old selection | 30 | 471.4 (422.9 to 574.0); 1395.8
+three exclusions, the third selected | old selection | 40 | 1462.5 (1362.2 to 2061.9); 4756.0
+x is 1 and x is 2, and two exclusions | new selection | 10 | 4.9 (3.7 to 6.7); 0.1
+x is 1 and x is 2, and two exclusions | new selection | 20 | 5.0 (3.9 to 5.7); 0.2
+x is 1 and x is 2, and two exclusions | new selection | 30 | 4.7 (3.7 to 6.6); 0.2
+x is 1 and x is 2, and two exclusions | new selection | 40 | 4.8 (4.1 to 6.2); 0.3
+x is 1 and x is 2, and two exclusions | new selection | 80 | 5.5 (4.4 to 6.8); 0.6
+x is 1 and x is 2, and two exclusions | new selection | 160 | 6.7 (6.0 to 8.5); 2.1
+x is 1 and x is 2, and two exclusions | old selection | 10 | 5.3 (4.6 to 10.4); 0.4
+x is 1 and x is 2, and two exclusions | old selection | 20 | 6.1 (5.0 to 6.8); 1.9
+x is 1 and x is 2, and two exclusions | old selection | 30 | 7.6 (6.6 to 8.0); 5.5
+x is 1 and x is 2, and two exclusions | old selection | 40 | 11.4 (8.1 to 12.6); 12.2
+
+most live kB that a collection saw, one process each, -A64k -G1
+nothing | - | 0 | 53
+not (8, 5) | new selection | 10 | 70
+not (8, 5) | old selection | 10 | 71
+not (8, 5) | new selection | 20 | 75
+not (8, 5) | old selection | 20 | 72
+not (8, 5) | new selection | 30 | 81
+not (8, 5) | old selection | 30 | 73
+not (8, 5) | new selection | 40 | 93
+not (8, 5) | old selection | 40 | 73
+not (8, 5) | new selection | 80 | 157
+not (8, 5) | new selection | 160 | 386
+the last pair excluded | new selection | 10 | 70
+the last pair excluded | old selection | 10 | 71
+the last pair excluded | new selection | 20 | 78
+the last pair excluded | old selection | 20 | 72
+the last pair excluded | new selection | 30 | 87
+the last pair excluded | old selection | 30 | 72
+the last pair excluded | new selection | 40 | 97
+the last pair excluded | old selection | 40 | 73
+the last pair excluded | new selection | 80 | 161
+the last pair excluded | new selection | 160 | 405
+three exclusions, the third selected | new selection | 10 | 70
+three exclusions, the third selected | old selection | 10 | 72
+three exclusions, the third selected | new selection | 20 | 75
+three exclusions, the third selected | old selection | 20 | 72
+three exclusions, the third selected | new selection | 30 | 86
+three exclusions, the third selected | old selection | 30 | 73
+three exclusions, the third selected | new selection | 40 | 94
+three exclusions, the third selected | old selection | 40 | 74
+three exclusions, the third selected | new selection | 80 | 155
+three exclusions, the third selected | new selection | 160 | 384
+four exclusions, none works | new selection | 10 | 73
+four exclusions, none works | old selection | 10 | 71
+four exclusions, none works | new selection | 20 | 74
+four exclusions, none works | old selection | 20 | 72
+four exclusions, none works | new selection | 30 | 79
+four exclusions, none works | old selection | 30 | 73
+four exclusions, none works | new selection | 40 | 83
+four exclusions, none works | old selection | 40 | 73
+four exclusions, none works | new selection | 80 | 95
+four exclusions, none works | new selection | 160 | 124
+x is 1 and x is 2, and two exclusions | new selection | 10 | 69
+x is 1 and x is 2, and two exclusions | old selection | 10 | 71
+x is 1 and x is 2, and two exclusions | new selection | 20 | 78
+x is 1 and x is 2, and two exclusions | old selection | 20 | 73
+x is 1 and x is 2, and two exclusions | new selection | 30 | 79
+x is 1 and x is 2, and two exclusions | old selection | 30 | 75
+x is 1 and x is 2, and two exclusions | new selection | 40 | 91
+x is 1 and x is 2, and two exclusions | old selection | 40 | 76
+x is 1 and x is 2, and two exclusions | new selection | 80 | 159
+x is 1 and x is 2, and two exclusions | new selection | 160 | 354
+few branches, a long z | whole request, old | 2 | 554
+few branches, a long z | whole request, new | 2 | 536
+forced by the target | whole request, old | 30 | 616
+forced by the target | whole request, new | 30 | 667
+forced by the target | one selection for 92 targets, old | 30 | 1854
+forced by the target | one selection for 92 targets, new | 30 | 1899

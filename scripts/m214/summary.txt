@@ -1,0 +1,67 @@
+requests | evidence | explained today | explained now | a reason | no evidence
+M184 | absence | 0 | 0 | 66 | 0
+M184 | alternatives | 126 | 0 | 0 | 0
+M184 | fibreCover | 0 | 252 | 23 | 0
+M184 | guardsClash | 13 | 0 | 0 | 0
+M184 | guardsCycle | 0 | 66 | 143 | 0
+M184 | guardsTree | 113 | 0 | 0 | 0
+M184 | guardsTree with a cycle | 0 | 0 | 11 | 0
+M184 | no evidence | 0 | 0 | 0 | 1099
+M184 | outsideImage | 0 | 50 | 0 | 0
+M184 | valueClash | 106 | 16 | 0 | 0
+M184 | valueGuard | 8 | 11 | 0 | 0
+M184 | valueTree | 42 | 0 | 0 | 0
+new | absence | 0 | 0 | 39 | 0
+new | fibreCover | 0 | 87 | 0 | 0
+new | guardsClash | 69 | 0 | 0 | 0
+new | no evidence | 0 | 0 | 0 | 454
+new | outsideImage | 0 | 36 | 0 | 0
+new | valueGuard | 0 | 17 | 0 | 0
+
+new query | explained today | explained now | a reason | no evidence
+double | 0 | 53 | 39 | 25
+pair | 4 | 87 | 0 | 26
+renamed | 0 | 0 | 0 | 117
+total | 0 | 0 | 0 | 117
+triple | 65 | 0 | 0 | 52
+thrice | 0 | 0 | 0 | 117
+
+explained now: what is excluded, and whether more is true
+    66 cycle, every: as wide as possible
+    46 sum, every: as wide as possible
+    94 sum, from: as wide as possible
+     9 sum, from: every is true
+    34 sum, only: as wide as possible
+     8 sum, only: from is true
+    26 sum, only: undecided
+    13 sum, only: upTo is true
+   117 sum, upTo: as wide as possible
+   122 sum, upTo: every is true
+
+evidence missing, or there twice: refused for 535 of 535
+an unknown without a bound, and so tried farther: 195
+control, wrong explanations and how many were noticed
+  the other side: 296 of 342
+  a number changed in a case: 464 of 464
+  two guards exchanged: 232 of 232
+  one side of a value alone: 162 of 162
+
+ms, median of five: middle, 95 of 100, slowest
+  explained now, 31 requests, the reply: 100, 332, 910
+  explained now, 31 requests, today's explanation: 2, 3, 3
+  explained now, 31 requests, this one: 63, 126, 138
+  a reason, 15 requests, the reply: 447, 1413, 1413
+  a reason, 15 requests, today's explanation: 2, 3, 3
+  a reason, 15 requests, this one: 4, 4, 4
+  no evidence, 11 requests, the reply: 121, 230, 230
+  no evidence, 11 requests, today's explanation: 1, 1, 1
+  no evidence, 11 requests, this one: 1, 1, 1
+  explained today, 2 requests, the reply: 122, 124, 124
+  explained today, 2 requests, today's explanation: 34, 37, 37
+  explained today, 2 requests, this one: 31, 31, 31
+explanations over 100 ms: 3
+  M7Client.capped 0 1 = 8: 138
+  M6Client.parity 6 = 9: 126
+  M6Client.coins 3 = 6: 125
+
+wrong: 0

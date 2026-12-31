@@ -107,7 +107,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := need) alone.replyAny (Request.any (alone.input 8)) run
 
-/-! **An open alternative.** The first search uses up its steps on it from 5 on, and there is no second one. So 3 is enough, but **it isn't called exact**. -/
+/-! **An open alternative.** Both searches stop on it from 5 on (since step M189A there is a second one). So 3 is enough, but **it isn't called exact**. -/
 /--
 info: no result at this input, since no alternative has one:
 alternative 1 of 2, since these can't hold together:
@@ -115,7 +115,7 @@ alternative 1 of 2, since these can't hold together:
 alternative 2 of 2, since these can't hold together:
   guard 1: 6 ≤ a
   guard 2: a ≤ 3
-need: 3 less is enough (3), by alternative 2 of 2; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+need: 3 less is enough (3), by alternative 2 of 2; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open from 5 down to 4 (asked down to 5, the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (500 steps; 300 divisions; 40 facts); beyond 5 it wasn't asked)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
@@ -128,7 +128,7 @@ alternative 1 of 2, since these can't hold together:
   guard 1: 3 ≤ 0
 alternative 2 of 2, since these can't hold together:
   guard 1: 1 ≤ 0
-need: exactly 1 more is enough (9), by alternative 2 of 2; at least 3 less is needed (5), and whether that is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+need: exactly 1 more is enough (9), by alternative 2 of 2; at least 3 less is needed (5), and whether that is enough is undecided, since alternative 1 of 2 is open from 5 down to 0 (asked down to 2, the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (500 steps; 300 divisions; 40 facts); beyond 2 it wasn't asked)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
