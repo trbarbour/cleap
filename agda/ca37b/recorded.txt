@@ -1,0 +1,18 @@
+3,000 requests with up to four statements, x up to 4
+  names 1,829, a written guard 298, a guard beside the request 625, unsupported 248, as the model says
+  535 of those with a guard beside them are contradictions
+  what CA36Q supports keeps its route and its reply
+  the ordinary search and the three helpers give one reply, 936 of them incomplete, 158 with a guard beside the request
+  rows and order as the model says
+4 malformed requests refused
+
+requests of the same meaning, with every fuel from 0 to 7, every target to 13 and z up to 1
+  x up to 2: 451 requests, 56 supported meanings, 3 of them with more than one guard; the replies are alike
+  x up to 3: 1,406 requests, 152 supported meanings, 3 of them with more than one guard; the replies are alike
+  x up to 4: 3,976 requests, 254 supported meanings, 3 of them with more than one guard; the replies are alike
+
+how much one guard can say, by the model
+  x up to 1: 8 sets of pairs, 7 said by names, 1 more with one guard
+  x up to 2: 64 sets of pairs, 35 said by names, 21 more with one guard
+  x up to 3: 1,024 sets of pairs, 155 said by names, 253 more with one guard
+  x up to 4: 32,768 sets of pairs, 651 said by names, 2,009 more with one guard

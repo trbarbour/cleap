@@ -1,0 +1,330 @@
+round,case,way,x up to,ms,bytes
+1,a written guard,with all pairs,10,9.741,19575520
+1,"y is 1, beyond",with all pairs,30,420.381,1704641224
+1,names,with all pairs,20,51.428,182197888
+1,y isn't x's bound,with all pairs,20,184.501,559461768
+1,a written guard,CA36A's selection,10,12.444,19575504
+1,"y is 1, beyond",CA36A's selection,10,5.418,373208
+1,"y isn't 1, beyond",with all pairs,20,20.435,47302864
+1,"y isn't 1, beyond",with all pairs,30,63.897,190950304
+1,x is 0 and x is 1,with all pairs,30,184.396,638876456
+1,y isn't x's bound,CA36A's selection,10,10.757,10223816
+1,names,with all pairs,30,335.269,1110131528
+1,"y isn't 1, a long z",exclusion when known,2,31.543,55694600
+1,names,CA36A's selection,10,9.004,9964792
+1,"y isn't 1, a long z",ordinary search,2,232.228,125742088
+1,"y isn't 1, beyond",CA36A's selection,20,5.925,2181640
+1,nothing,-,0,4.025,72520
+1,x is 0 and x is 1,with all pairs,20,38.382,98718728
+1,y isn't x's bound,with all pairs,10,17.674,30539896
+1,"y isn't 10, one target",exclusion when known,10,16.798,30956048
+1,x is 0 and x is 1,CA36A's selection,30,4.806,1464248
+1,"y isn't 1, beyond",CA36A's selection,10,3.814,511464
+1,"y isn't 10, one target",the route alone,10,16.938,30540536
+1,y isn't x's bound,with all pairs,30,820.655,3393708808
+1,names,CA36A's selection,20,65.035,182197872
+1,a written guard,with all pairs,20,117.127,360583248
+1,"y is 1, beyond",CA36A's selection,30,6.679,3746264
+1,x is 0 and x is 1,CA36A's selection,20,4.309,558568
+1,x is 0 and x is 1,with all pairs,10,6.502,4989168
+1,y isn't x's bound,CA36A's selection,30,344.421,1130841352
+1,x is 0 and x is 1,CA36A's selection,10,4.835,188872
+1,a written guard,with all pairs,30,639.905,2201030128
+1,"y isn't 10, one target",exclusion when decided,10,16.564,31174408
+1,y isn't x's bound,CA36A's selection,20,65.486,186397712
+1,a written guard,CA36A's selection,30,651.519,2201030112
+1,"y is 1, beyond",CA36A's selection,20,5.087,1423344
+1,"y isn't 1, a long z",exclusion when decided,2,32.480,55359728
+1,"y is 1, beyond",with all pairs,10,11.399,15449448
+1,"y isn't 1, beyond",with all pairs,10,6.715,5203184
+1,a written guard,CA36A's selection,20,118.074,360583232
+1,"y isn't 1, a long z",target only,2,46.912,88688232
+1,names,with all pairs,10,9.045,9964808
+1,"y is 1, beyond",with all pairs,20,100.551,280620744
+1,names,CA36A's selection,30,329.075,1110131512
+1,"y isn't 1, a long z",the route alone,2,4.305,190800
+1,"y isn't 10, one target",target only,10,17.426,31268480
+1,"y isn't 10, one target",ordinary search,10,16.608,31379752
+1,"y isn't 1, beyond",CA36A's selection,30,6.581,5927000
+2,names,CA36A's selection,20,59.725,182197872
+2,names,CA36A's selection,30,312.924,1110131512
+2,"y isn't 10, one target",exclusion when decided,10,18.084,31174408
+2,x is 0 and x is 1,CA36A's selection,30,6.377,1464248
+2,a written guard,with all pairs,20,118.808,360583248
+2,x is 0 and x is 1,CA36A's selection,10,4.161,188872
+2,y isn't x's bound,with all pairs,20,184.620,559461768
+2,"y isn't 1, a long z",ordinary search,2,228.723,125742088
+2,y isn't x's bound,CA36A's selection,10,10.003,10223816
+2,names,with all pairs,10,9.144,9964808
+2,"y isn't 10, one target",the route alone,10,16.135,30540536
+2,"y isn't 1, beyond",CA36A's selection,20,5.109,2181640
+2,"y isn't 1, beyond",CA36A's selection,10,4.031,511464
+2,"y is 1, beyond",with all pairs,10,11.742,15449448
+2,"y isn't 10, one target",ordinary search,10,21.686,31379752
+2,"y isn't 1, beyond",with all pairs,20,21.086,47302864
+2,"y isn't 1, a long z",exclusion when decided,2,33.183,55359728
+2,a written guard,with all pairs,10,11.204,19575520
+2,"y is 1, beyond",CA36A's selection,10,5.115,373208
+2,names,CA36A's selection,10,8.243,9964792
+2,nothing,-,0,3.827,72520
+2,a written guard,CA36A's selection,30,682.875,2201030112
+2,y isn't x's bound,with all pairs,10,17.017,30539896
+2,"y is 1, beyond",with all pairs,30,521.475,1704641224
+2,a written guard,with all pairs,30,713.402,2201030128
+2,"y isn't 1, a long z",target only,2,51.714,88688232
+2,"y isn't 1, beyond",with all pairs,30,64.907,190950304
+2,"y isn't 10, one target",target only,10,17.001,31268480
+2,y isn't x's bound,CA36A's selection,30,347.287,1130841352
+2,"y isn't 1, a long z",exclusion when known,2,35.329,55694600
+2,a written guard,CA36A's selection,10,10.846,19575504
+2,x is 0 and x is 1,with all pairs,10,8.135,4989168
+2,"y isn't 1, beyond",with all pairs,10,7.071,5203184
+2,"y isn't 1, a long z",the route alone,2,4.042,190800
+2,y isn't x's bound,with all pairs,30,1010.960,3393708808
+2,x is 0 and x is 1,CA36A's selection,20,5.923,558568
+2,"y is 1, beyond",with all pairs,20,99.338,280620744
+2,"y isn't 1, beyond",CA36A's selection,30,7.191,5927000
+2,a written guard,CA36A's selection,20,118.997,360583232
+2,x is 0 and x is 1,with all pairs,20,29.820,98718728
+2,names,with all pairs,20,63.151,182197888
+2,y isn't x's bound,CA36A's selection,20,67.076,186397712
+2,names,with all pairs,30,373.228,1110131528
+2,"y is 1, beyond",CA36A's selection,30,5.650,3746264
+2,"y isn't 10, one target",exclusion when known,10,16.996,30956048
+2,"y is 1, beyond",CA36A's selection,20,6.335,1423344
+2,x is 0 and x is 1,with all pairs,30,190.278,638876456
+3,y isn't x's bound,CA36A's selection,20,66.233,186397712
+3,"y isn't 1, a long z",the route alone,2,4.313,190800
+3,"y is 1, beyond",with all pairs,20,100.826,280620744
+3,a written guard,with all pairs,10,12.212,19575520
+3,x is 0 and x is 1,CA36A's selection,30,6.055,1464248
+3,"y isn't 1, a long z",ordinary search,2,232.184,125742088
+3,"y isn't 1, beyond",with all pairs,30,63.964,190950304
+3,"y isn't 10, one target",exclusion when decided,10,19.888,31174408
+3,names,with all pairs,20,62.712,182197888
+3,nothing,-,0,4.078,72520
+3,"y isn't 1, a long z",exclusion when decided,2,35.431,55359728
+3,y isn't x's bound,with all pairs,20,185.286,559461768
+3,y isn't x's bound,with all pairs,10,17.427,30539896
+3,a written guard,with all pairs,30,641.818,2201030128
+3,"y is 1, beyond",with all pairs,30,519.399,1704641224
+3,"y is 1, beyond",with all pairs,10,11.773,15449448
+3,"y is 1, beyond",CA36A's selection,20,4.913,1423344
+3,x is 0 and x is 1,with all pairs,10,6.711,4989168
+3,"y isn't 1, beyond",CA36A's selection,20,4.824,2181640
+3,"y isn't 1, a long z",exclusion when known,2,32.774,55694600
+3,a written guard,CA36A's selection,10,10.667,19575504
+3,"y isn't 1, beyond",CA36A's selection,30,8.879,5927000
+3,"y isn't 1, beyond",with all pairs,20,22.171,47302864
+3,"y is 1, beyond",CA36A's selection,30,6.426,3746264
+3,"y is 1, beyond",CA36A's selection,10,3.966,373208
+3,"y isn't 1, a long z",target only,2,68.389,88688232
+3,names,with all pairs,10,8.816,9964808
+3,names,CA36A's selection,30,332.261,1110131512
+3,y isn't x's bound,with all pairs,30,1296.186,3393708808
+3,names,CA36A's selection,10,10.318,9964792
+3,a written guard,CA36A's selection,20,118.204,360583232
+3,x is 0 and x is 1,CA36A's selection,20,5.696,558568
+3,y isn't x's bound,CA36A's selection,10,11.770,10223816
+3,"y isn't 10, one target",target only,10,17.256,31268480
+3,x is 0 and x is 1,with all pairs,30,193.604,638876456
+3,"y isn't 1, beyond",with all pairs,10,8.495,5203184
+3,"y isn't 10, one target",the route alone,10,22.710,30540536
+3,names,with all pairs,30,349.614,1110131528
+3,a written guard,with all pairs,20,118.479,360583248
+3,"y isn't 10, one target",ordinary search,10,17.115,31379752
+3,x is 0 and x is 1,CA36A's selection,10,5.066,188872
+3,x is 0 and x is 1,with all pairs,20,38.719,98718728
+3,names,CA36A's selection,20,83.361,182197872
+3,y isn't x's bound,CA36A's selection,30,370.946,1130841352
+3,a written guard,CA36A's selection,30,657.449,2201030112
+3,"y isn't 10, one target",exclusion when known,10,17.489,30956048
+3,"y isn't 1, beyond",CA36A's selection,10,5.638,511464
+4,y isn't x's bound,CA36A's selection,20,65.752,186397712
+4,x is 0 and x is 1,CA36A's selection,10,5.430,188872
+4,names,with all pairs,30,339.134,1110131528
+4,"y isn't 1, beyond",CA36A's selection,10,4.781,511464
+4,"y isn't 1, beyond",with all pairs,30,64.971,190950304
+4,a written guard,CA36A's selection,20,117.944,360583232
+4,names,CA36A's selection,30,331.006,1110131512
+4,names,with all pairs,20,65.284,182197888
+4,names,CA36A's selection,10,11.736,9964792
+4,"y isn't 10, one target",ordinary search,10,27.101,31379752
+4,"y is 1, beyond",CA36A's selection,30,7.521,3746264
+4,y isn't x's bound,with all pairs,30,1019.934,3393708808
+4,names,CA36A's selection,20,75.243,182197872
+4,y isn't x's bound,with all pairs,10,18.134,30539896
+4,x is 0 and x is 1,CA36A's selection,30,6.683,1464248
+4,y isn't x's bound,CA36A's selection,30,340.171,1130841352
+4,x is 0 and x is 1,with all pairs,30,188.151,638876456
+4,"y isn't 1, a long z",exclusion when decided,2,32.908,55359728
+4,"y isn't 1, beyond",with all pairs,10,8.993,5203184
+4,"y is 1, beyond",with all pairs,20,101.018,280620744
+4,a written guard,with all pairs,10,14.221,19575520
+4,"y isn't 10, one target",target only,10,21.143,31268480
+4,nothing,-,0,5.110,72520
+4,x is 0 and x is 1,with all pairs,10,9.082,4989168
+4,"y isn't 1, beyond",with all pairs,20,22.386,47302864
+4,x is 0 and x is 1,with all pairs,20,38.451,98718728
+4,"y isn't 1, a long z",the route alone,2,5.294,190800
+4,"y isn't 1, beyond",CA36A's selection,30,8.997,5927000
+4,"y isn't 1, a long z",exclusion when known,2,34.767,55694600
+4,"y is 1, beyond",with all pairs,30,693.175,1704641224
+4,a written guard,CA36A's selection,30,666.084,2201030112
+4,names,with all pairs,10,11.798,9964808
+4,y isn't x's bound,CA36A's selection,10,12.269,10223816
+4,"y is 1, beyond",CA36A's selection,10,5.655,373208
+4,"y isn't 10, one target",exclusion when decided,10,17.384,31174408
+4,a written guard,with all pairs,20,121.991,360583248
+4,"y is 1, beyond",with all pairs,10,13.041,15449448
+4,x is 0 and x is 1,CA36A's selection,20,5.771,558568
+4,"y isn't 1, beyond",CA36A's selection,20,6.470,2181640
+4,"y isn't 10, one target",exclusion when known,10,16.249,30956048
+4,"y isn't 1, a long z",ordinary search,2,284.815,125742088
+4,"y is 1, beyond",CA36A's selection,20,4.955,1423344
+4,a written guard,CA36A's selection,10,11.930,19575504
+4,"y isn't 10, one target",the route alone,10,16.595,30540536
+4,"y isn't 1, a long z",target only,2,47.198,88688232
+4,y isn't x's bound,with all pairs,20,153.684,559461768
+4,a written guard,with all pairs,30,753.034,2201030128
+5,"y isn't 1, a long z",target only,2,48.776,88688232
+5,y isn't x's bound,with all pairs,20,154.914,559461768
+5,x is 0 and x is 1,with all pairs,20,37.117,98718728
+5,"y isn't 1, a long z",exclusion when known,2,27.938,55694600
+5,"y is 1, beyond",CA36A's selection,20,4.463,1423344
+5,names,CA36A's selection,10,8.882,9964792
+5,"y isn't 1, beyond",CA36A's selection,30,8.030,5927000
+5,y isn't x's bound,CA36A's selection,20,68.876,186397712
+5,names,CA36A's selection,20,51.623,182197872
+5,a written guard,with all pairs,20,118.365,360583248
+5,a written guard,CA36A's selection,10,19.730,19575504
+5,x is 0 and x is 1,CA36A's selection,30,4.553,1464248
+5,"y isn't 1, beyond",with all pairs,30,53.965,190950304
+5,"y isn't 10, one target",exclusion when known,10,19.261,30956048
+5,x is 0 and x is 1,with all pairs,30,190.713,638876456
+5,names,with all pairs,30,333.445,1110131528
+5,y isn't x's bound,with all pairs,30,998.640,3393708808
+5,"y is 1, beyond",with all pairs,30,592.718,1704641224
+5,nothing,-,0,5.090,72520
+5,"y is 1, beyond",CA36A's selection,30,7.416,3746264
+5,"y is 1, beyond",CA36A's selection,10,3.955,373208
+5,y isn't x's bound,CA36A's selection,10,9.109,10223816
+5,a written guard,with all pairs,10,11.812,19575520
+5,names,CA36A's selection,30,337.353,1110131512
+5,a written guard,with all pairs,30,691.805,2201030128
+5,"y isn't 1, beyond",CA36A's selection,20,5.569,2181640
+5,names,with all pairs,10,10.295,9964808
+5,names,with all pairs,20,63.366,182197888
+5,y isn't x's bound,with all pairs,10,17.042,30539896
+5,x is 0 and x is 1,CA36A's selection,10,4.268,188872
+5,y isn't x's bound,CA36A's selection,30,338.761,1130841352
+5,"y isn't 1, beyond",with all pairs,20,27.234,47302864
+5,"y isn't 1, beyond",CA36A's selection,10,4.701,511464
+5,"y isn't 10, one target",the route alone,10,20.829,30540536
+5,"y isn't 1, a long z",ordinary search,2,231.966,125742088
+5,"y isn't 10, one target",target only,10,18.117,31268480
+5,x is 0 and x is 1,with all pairs,10,7.213,4989168
+5,"y isn't 1, a long z",the route alone,2,4.622,190800
+5,"y isn't 10, one target",exclusion when decided,10,16.942,31174408
+5,x is 0 and x is 1,CA36A's selection,20,4.137,558568
+5,"y isn't 10, one target",ordinary search,10,16.263,31379752
+5,"y is 1, beyond",with all pairs,10,11.569,15449448
+5,"y isn't 1, beyond",with all pairs,10,6.816,5203184
+5,"y isn't 1, a long z",exclusion when decided,2,33.993,55359728
+5,a written guard,CA36A's selection,20,121.056,360583232
+5,"y is 1, beyond",with all pairs,20,107.230,280620744
+5,a written guard,CA36A's selection,30,642.132,2201030112
+6,"y is 1, beyond",with all pairs,30,539.965,1704641224
+6,names,CA36A's selection,30,341.252,1110131512
+6,"y is 1, beyond",CA36A's selection,10,5.065,373208
+6,y isn't x's bound,with all pairs,20,188.292,559461768
+6,names,with all pairs,10,9.191,9964808
+6,nothing,-,0,4.950,72520
+6,a written guard,CA36A's selection,20,118.099,360583232
+6,"y isn't 1, a long z",the route alone,2,4.213,190800
+6,"y isn't 1, beyond",with all pairs,30,63.299,190950304
+6,x is 0 and x is 1,CA36A's selection,30,4.891,1464248
+6,x is 0 and x is 1,with all pairs,10,8.188,4989168
+6,names,CA36A's selection,10,8.596,9964792
+6,y isn't x's bound,CA36A's selection,30,377.973,1130841352
+6,"y isn't 10, one target",target only,10,17.432,31268480
+6,a written guard,with all pairs,30,637.426,2201030128
+6,"y isn't 1, beyond",with all pairs,10,9.275,5203184
+6,"y isn't 1, beyond",CA36A's selection,30,7.825,5927000
+6,"y is 1, beyond",with all pairs,20,103.817,280620744
+6,"y isn't 1, a long z",ordinary search,2,231.786,125742088
+6,x is 0 and x is 1,CA36A's selection,20,5.228,558568
+6,names,CA36A's selection,20,65.003,182197872
+6,names,with all pairs,30,337.888,1110131528
+6,y isn't x's bound,with all pairs,30,919.629,3393708808
+6,"y isn't 1, beyond",with all pairs,20,19.327,47302864
+6,x is 0 and x is 1,with all pairs,20,35.915,98718728
+6,a written guard,with all pairs,10,13.096,19575520
+6,x is 0 and x is 1,CA36A's selection,10,4.097,188872
+6,"y isn't 10, one target",the route alone,10,16.713,30540536
+6,y isn't x's bound,CA36A's selection,10,7.545,10223816
+6,a written guard,with all pairs,20,119.950,360583248
+6,"y isn't 10, one target",exclusion when known,10,17.733,30956048
+6,a written guard,CA36A's selection,30,654.328,2201030112
+6,"y is 1, beyond",with all pairs,10,11.936,15449448
+6,"y isn't 1, beyond",CA36A's selection,10,4.481,511464
+6,y isn't x's bound,with all pairs,10,18.047,30539896
+6,names,with all pairs,20,63.886,182197888
+6,a written guard,CA36A's selection,10,13.405,19575504
+6,"y is 1, beyond",CA36A's selection,30,8.029,3746264
+6,"y is 1, beyond",CA36A's selection,20,5.807,1423344
+6,y isn't x's bound,CA36A's selection,20,66.358,186397712
+6,"y isn't 1, a long z",exclusion when known,2,29.029,55694600
+6,x is 0 and x is 1,with all pairs,30,188.841,638876456
+6,"y isn't 1, a long z",target only,2,54.566,88688232
+6,"y isn't 1, a long z",exclusion when decided,2,27.262,55359728
+6,"y isn't 10, one target",ordinary search,10,14.071,31379752
+6,"y isn't 1, beyond",CA36A's selection,20,5.136,2181640
+6,"y isn't 10, one target",exclusion when decided,10,17.458,31174408
+7,x is 0 and x is 1,with all pairs,10,7.095,4989168
+7,a written guard,CA36A's selection,20,119.340,360583232
+7,"y isn't 1, beyond",CA36A's selection,10,4.419,511464
+7,"y isn't 1, a long z",exclusion when known,2,33.274,55694600
+7,names,CA36A's selection,20,63.941,182197872
+7,names,with all pairs,20,72.705,182197888
+7,"y is 1, beyond",with all pairs,20,101.023,280620744
+7,names,with all pairs,30,334.251,1110131528
+7,x is 0 and x is 1,CA36A's selection,30,6.188,1464248
+7,"y isn't 1, a long z",the route alone,2,3.881,190800
+7,"y isn't 10, one target",the route alone,10,16.191,30540536
+7,"y is 1, beyond",with all pairs,10,12.543,15449448
+7,y isn't x's bound,CA36A's selection,10,9.030,10223816
+7,names,with all pairs,10,8.758,9964808
+7,names,CA36A's selection,30,338.764,1110131512
+7,"y isn't 1, beyond",CA36A's selection,20,6.129,2181640
+7,"y isn't 1, a long z",exclusion when decided,2,33.423,55359728
+7,"y is 1, beyond",CA36A's selection,20,4.830,1423344
+7,a written guard,CA36A's selection,10,14.949,19575504
+7,"y isn't 1, beyond",CA36A's selection,30,6.847,5927000
+7,y isn't x's bound,CA36A's selection,30,362.689,1130841352
+7,"y isn't 1, beyond",with all pairs,30,76.952,190950304
+7,names,CA36A's selection,10,8.965,9964792
+7,y isn't x's bound,with all pairs,30,1025.823,3393708808
+7,"y is 1, beyond",with all pairs,30,532.301,1704641224
+7,"y isn't 1, beyond",with all pairs,20,21.615,47302864
+7,"y isn't 10, one target",exclusion when known,10,18.330,30956048
+7,"y isn't 1, a long z",ordinary search,2,242.661,125742088
+7,x is 0 and x is 1,with all pairs,30,199.929,638876456
+7,a written guard,with all pairs,30,555.304,2201030128
+7,x is 0 and x is 1,CA36A's selection,10,5.489,188872
+7,x is 0 and x is 1,CA36A's selection,20,3.821,558568
+7,nothing,-,0,4.363,72520
+7,a written guard,with all pairs,10,12.329,19575520
+7,"y is 1, beyond",CA36A's selection,10,3.990,373208
+7,"y isn't 10, one target",ordinary search,10,17.141,31379752
+7,"y isn't 1, a long z",target only,2,41.288,88688232
+7,"y isn't 1, beyond",with all pairs,10,8.926,5203184
+7,"y isn't 10, one target",target only,10,19.341,31268480
+7,y isn't x's bound,with all pairs,20,214.550,559461768
+7,a written guard,CA36A's selection,30,864.849,2201030112
+7,"y isn't 10, one target",exclusion when decided,10,18.397,31174408
+7,a written guard,with all pairs,20,100.277,360583248
+7,y isn't x's bound,CA36A's selection,20,73.226,186397712
+7,y isn't x's bound,with all pairs,10,22.343,30539896
+7,"y is 1, beyond",CA36A's selection,30,6.218,3746264
+7,x is 0 and x is 1,with all pairs,20,30.931,98718728
