@@ -1,0 +1,40 @@
+compared: every eighth of the families of five blocks that stand for all on three bits, and others with up to 6 blocks. All pairs and triples are asked, in groups of 0 to 4 and in any order.
+After each group the fresh test, a glance and a sweep are compared with an account from the rows: the number, or how many pairs, triples and groups of four are open
+ | families | looks | with a number | never one | with an empty pair that takes two triples or more | the glance has more left than the sweep | the fresh test names four, the others still wait for pairs
+five blocks on three bits | 8297 | 99592 | 17249 | 13881 | 2568 | 65652 | 7985
+others | 8197 | 67919 | 15866 | 10620 | 1259 | 39512 | 6416
+refused: 12 malformed requests
+what one request does. cells: looked up in the ledger by all, and by the looks only, that is less those without a look. All three ways give the same limits after each part
+request | looks | solves | with a number after look | way | cells | by the looks
+12 regions: the client, then a look after each probe | 0 | 192 | - | no look | 422573 | 0
+12 regions: the client, then a look after each probe | 13 | 192 | 13 | fresh | 498809 | 76236
+12 regions: the client, then a look after each probe | 13 | 192 | 13 | glance | 433097 | 10524
+12 regions: the client, then a look after each probe | 13 | 192 | 13 | sweep | 434153 | 11580
+12 regions: the test alone, a look after each solve | 0 | 192 | - | no look | 17040 | 0
+12 regions: the test alone, a look after each solve | 192 | 192 | 192 | fresh | 948486 | 931446
+12 regions: the test alone, a look after each solve | 192 | 192 | 192 | glance | 29194 | 12154
+12 regions: the test alone, a look after each solve | 192 | 192 | 192 | sweep | 105528 | 88488
+the same, unchanged: 184 solves, then 100 looks | 0 | 184 | - | no look | 16901 | 0
+the same, unchanged: 184 solves, then 100 looks | 101 | 184 | - | fresh | 521800 | 504899
+the same, unchanged: 184 solves, then 100 looks | 101 | 184 | - | glance | 25386 | 8485
+the same, unchanged: 184 solves, then 100 looks | 101 | 184 | - | sweep | 36709 | 19808
+the same and one that is too close, each solve | 0 | 133 | - | no look | 18088 | 0
+the same and one that is too close, each solve | 133 | 133 | - | fresh | 740235 | 722147
+the same and one that is too close, each solve | 133 | 133 | - | glance | 26696 | 8608
+the same and one that is too close, each solve | 133 | 133 | - | sweep | 70815 | 52727
+13 triangles and a block that crosses them, each solve | 0 | 130 | - | no look | 17669 | 0
+13 triangles and a block that crosses them, each solve | 130 | 130 | 130 | fresh | 483901 | 466232
+13 triangles and a block that crosses them, each solve | 130 | 130 | 130 | glance | 28990 | 11321
+13 triangles and a block that crosses them, each solve | 130 | 130 | 130 | sweep | 76026 | 58357
+40 blocks with two images, each solve | 0 | 380 | - | no look | 79080 | 0
+40 blocks with two images, each solve | 380 | 380 | - | fresh | 5170999 | 5091919
+40 blocks with two images, each solve | 380 | 380 | - | glance | 81499 | 2419
+40 blocks with two images, each solve | 380 | 380 | - | sweep | 224761 | 145681
+12 blocks, each two share something and no three, each solve | 0 | 286 | - | no look | 49379 | 0
+12 blocks, each two share something and no three, each solve | 286 | 286 | 286 | fresh | 2258223 | 2208844
+12 blocks, each two share something and no three, each solve | 286 | 286 | 286 | glance | 81728 | 32349
+12 blocks, each two share something and no three, each solve | 286 | 286 | 286 | sweep | 2680480 | 2631101
+14 + 13 + 13 planes, each 100 solves | 0 | 2899 | - | no look | 441909 | 0
+14 + 13 + 13 planes, each 100 solves | 30 | 2899 | 29 | fresh | 3303924 | 2862015
+14 + 13 + 13 planes, each 100 solves | 30 | 2899 | 29 | glance | 523316 | 81407
+14 + 13 + 13 planes, each 100 solves | 30 | 2899 | 29 | sweep | 966500 | 524591

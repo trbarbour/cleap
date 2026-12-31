@@ -1,0 +1,36 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.99 (0.76-1.04) | 0.07 | 0.05
+12 regions: the client, then a look after each probe | no look | 377.22 (368.78-576.02) | 576.14 | 1.98
+12 regions: the client, then a look after each probe | fresh | 404.00 (399.58-457.92) | 582.28 | 1.98
+12 regions: the client, then a look after each probe | glance | 390.34 (375.12-434.51) | 577.06 | 2.00
+12 regions: the client, then a look after each probe | sweep | 378.16 (372.24-402.31) | 577.10 | 2.00
+12 regions: the test alone, a look after each solve | no look | 25.09 (23.70-35.14) | 34.62 | 2.02
+12 regions: the test alone, a look after each solve | fresh | 336.60 (331.79-502.47) | 77.18 | 1.98
+12 regions: the test alone, a look after each solve | glance | 33.37 (31.14-42.47) | 43.56 | 1.96
+12 regions: the test alone, a look after each solve | sweep | 64.68 (62.61-89.34) | 45.92 | 2.13
+the same, unchanged: 184 solves, then 100 looks | no look | 23.21 (22.48-24.44) | 33.93 | 1.97
+the same, unchanged: 184 solves, then 100 looks | fresh | 184.82 (183.87-190.53) | 62.62 | 1.95
+the same, unchanged: 184 solves, then 100 looks | glance | 29.49 (28.74-31.10) | 41.12 | 1.95
+the same, unchanged: 184 solves, then 100 looks | sweep | 37.98 (35.92-47.38) | 42.78 | 2.12
+the same and one that is too close, each solve | no look | 26.70 (24.94-37.19) | 40.68 | 2.49
+the same and one that is too close, each solve | fresh | 294.89 (286.41-378.64) | 63.95 | 2.47
+the same and one that is too close, each solve | glance | 36.67 (30.26-43.44) | 40.41 | 2.45
+the same and one that is too close, each solve | sweep | 50.93 (43.45-64.56) | 41.34 | 2.67
+13 triangles and a block that crosses them, each solve | no look | 20.55 (14.25-21.82) | 31.34 | 0.72
+13 triangles and a block that crosses them, each solve | fresh | 115.27 (110.73-168.63) | 47.39 | 0.71
+13 triangles and a block that crosses them, each solve | glance | 19.30 (17.80-26.29) | 31.38 | 0.78
+13 triangles and a block that crosses them, each solve | sweep | 32.37 (29.49-42.57) | 33.00 | 0.78
+40 blocks with two images, each solve | no look | 23.58 (22.79-30.83) | 16.05 | 0.81
+40 blocks with two images, each solve | fresh | 1040.64 (1016.96-1088.68) | 156.65 | 0.97
+40 blocks with two images, each solve | glance | 37.65 (36.67-48.57) | 84.84 | 0.99
+40 blocks with two images, each solve | sweep | 75.95 (55.91-92.13) | 89.04 | 1.00
+12 blocks, each two share something and no three, each solve | no look | 35.48 (34.01-49.70) | 120.54 | 0.36
+12 blocks, each two share something and no three, each solve | fresh | 317.19 (310.39-394.15) | 229.09 | 0.35
+12 blocks, each two share something and no three, each solve | glance | 44.86 (43.78-65.49) | 152.31 | 0.44
+12 blocks, each two share something and no three, each solve | sweep | 354.11 (341.73-436.80) | 191.93 | 0.60
+14 + 13 + 13 planes, each 100 solves | no look | 291.55 (284.26-437.96) | 565.33 | 1.49
+14 + 13 + 13 planes, each 100 solves | fresh | 1217.77 (1204.01-1541.44) | 660.09 | 1.51
+14 + 13 + 13 planes, each 100 solves | glance | 339.46 (332.07-446.74) | 569.27 | 2.48
+14 + 13 + 13 planes, each 100 solves | sweep | 456.59 (447.81-569.53) | 574.99 | 2.46

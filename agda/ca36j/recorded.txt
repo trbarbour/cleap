@@ -1,0 +1,12 @@
+200 searches in many processes: all lines, numbers and texts are those of the search that never stopped, and all rows, in order, those of the account
+  most stops in one search: 29
+  failed: malformed: 246
+  failed: missing 1: 215
+  failed: other query: 272
+  reopened: 2206
+  reopened after a cut page without a row: 628
+  reopened with no new transition: 1367
+  reopened without a page: 383
+stopped after each transition, 1 4 1: 41 processes, 40 transitions, the rows and the last text of the search that never stopped
+stopped after each transition, 2 7 2: 139 processes, 138 transitions, the rows and the last text of the search that never stopped
+the first text opened twice: rows 0,1 and then 0,1 2,0. So 0,1 is there twice, and no process can notice it

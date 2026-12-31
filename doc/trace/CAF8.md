@@ -65,3 +65,5 @@ Tim approved it on 26 December, without CAF7's runner.
 **The verdict names the toolchain itself.** The first form only compared the two jobs with each other. The review of #753 noted that they could agree on a wrong one. The verdict's job has Nix for this, and doesn't run Agda.
 
 **Rejected: a job that makes the plan.** The others would wait for it, and its file would be one more thing to believe. **Rejected: shares as parts of `check.sh`.** By hand one run is cheaper than two.
+
+**New times for the balance, 30 December (CAF23).** `agda/caf3/cost.tsv` had the times of 573 modules at `790d90c`, and the study now has 2,091. A module without a time counts by its length, so the two shares came out uneven, and the first took up to 1,675 of the 1,800 seconds that CI allows. The file now has CAF22's times of 1,959 modules, measured at `7e6261fa`. Only the balance reads it. Every root is still in exactly one share, which the verdict checks.

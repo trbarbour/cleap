@@ -1,0 +1,223 @@
+## Names with unknowns of their own: 187 requests about 34 queries, medians of 3
+
+wrong, lost or with a wrong text: 0 
+texts of the search read back: 175
+
+before to now: open to no, search: 51; open to open: 23; open to yes, search: 66; yes, search to yes, search: 47
+
+set | requests | true | answered: before | now | s: before | now | before again | kilo-heartbeats: before | now
+name | 24 | 13 | 0 | 24 | 3.0 | 2.5 | 3.0 | 23016 | 13047
+names | 24 | 13 | 0 | 24 | 3.3 | 4.7 | 3.3 | 23693 | 23536
+scope | 18 | 11 | 2 | 18 | 3.1 | 2.4 | 3.1 | 21499 | 12584
+choice | 18 | 11 | 3 | 14 | 5.1 | 3.9 | 4.9 | 33235 | 22545
+outside | 12 | 7 | 0 | 0 | 2.4 | 2.6 | 2.4 | 17380 | 18745
+m190 | 91 | 66 | 42 | 84 | 40.4 | 22.9 | 40.7 | 280404 | 134202
+all | 187 | 121 | 47 | 164 | 57.3 | 39.1 | 57.5 | 399227 | 224659
+
+what it costs, by the end before and now: requests; median ms before, now, before again; the 90th of 100 before, now; the most lost
+  open to no, search: 51; 169, 161, 169; 829, 239; 96 ms, names unequal(1) 4
+  open to open: 11; 683, 882, 707; 795, 930; 227 ms, m190 two_HMA(2) 51
+  open to open (same text): 12; 173, 192, 173; 318, 311; 37 ms, outside value(2)
+  open to yes, search: 66; 213, 183, 198; 760, 215; 127 ms, names unequal(1)
+  yes, search to yes, search: 15; 118, 200, 118; 136, 213; 103 ms, m190 easy_HAB(2)
+  yes, search to yes, search (same text): 32; 108, 179, 108; 127, 196; 93 ms, m190 easy_HBA(2) 3
+
+more than 100 ms slower: m190 two_HMA(2) 51 227 ms; m190 two_HAM(2) 51 167 ms; m190 two_MAH(2) 51 156 ms; m190 two_MHA(2) 51 144 ms; names unequal(1) 127 ms; names unequal(2) 123 ms; m190 none_MH(30) 121 ms; choice partner(2) 20 106 ms; names unequal(1) 6 105 ms; m190 easy_HAB(2) 103 ms
+the largest difference of the command from itself: 134 ms, m190 easy_AHB(2) 12
+
+each request: truth; before; now; ms before, now, before again; kilo-heartbeats before, now
+  name once(2): yes; open; yes, search; 104, 79, 106; 809, 471
+  name once(4): yes; open; yes, search; 88, 87, 104; 809, 471
+  name once(5): no; open; no, search; 109, 68, 91; 809, 366
+  name once(2) 4: yes; open; yes, search; 107, 87, 113; 826, 490
+  name once(2) 2: no; open; no, search; 113, 77, 111; 821, 382
+  name once(2) 6: no; open; no, search; 116, 87, 115; 830, 383
+  name twice(1): yes; open; yes, search; 108, 100, 101; 871, 527
+  name twice(4): yes; open; yes, search; 116, 95, 118; 870, 530
+  name twice(5): no; open; no, search; 117, 82, 124; 870, 407
+  name twice(1) 6: yes; open; yes, search; 119, 90, 128; 892, 550
+  name twice(1) 5: no; open; no, search; 123, 91, 121; 889, 427
+  name twice(1) 10: no; open; no, search; 128, 88, 127; 901, 427
+  name pair(22): yes; open; yes, search; 121, 128, 125; 904, 675
+  name pair(7): no; open; no, search; 123, 102, 123; 904, 524
+  name pair(2): no; open; no, search; 102, 116, 114; 904, 526
+  name pair(22) 8: yes; open; yes, search; 103, 133, 109; 930, 699
+  name pair(22) 10: yes; open; yes, search; 109, 128, 110; 935, 699
+  name pair(22) 9: no; open; no, search; 128, 116, 129; 933, 549
+  name guarded(1): yes; open; yes, search; 165, 130, 161; 1217, 702
+  name guarded(3): yes; open; yes, search; 168, 131, 151; 1217, 705
+  name guarded(4): no; open; no, search; 167, 99, 168; 1217, 532
+  name guarded(1) 5: yes; open; yes, search; 165, 130, 175; 1223, 724
+  name guarded(1) 3: yes; open; yes, search; 173, 143, 177; 1219, 727
+  name guarded(1) 2: no; open; no, search; 174, 116, 143; 1216, 554
+  names two(2): yes; open; yes, search; 135, 214, 136; 951, 1012
+  names two(4): yes; open; yes, search; 110, 179, 133; 951, 1012
+  names two(5): no; open; no, search; 137, 148, 139; 951, 762
+  names two(2) 5: yes; open; yes, search; 137, 199, 131; 970, 1039
+  names two(2) 3: no; open; no, search; 134, 160, 139; 965, 787
+  names two(2) 9: no; open; no, search; 120, 182, 138; 979, 787
+  names unequal(1): yes; open; yes, search; 146, 273, 143; 1032, 1358
+  names unequal(2): yes; open; yes, search; 148, 270, 145; 1032, 1361
+  names unequal(3): no; open; no, search; 146, 231, 145; 1032, 1013
+  names unequal(1) 6: yes; open; yes, search; 151, 256, 150; 1054, 1385
+  names unequal(1) 7: no; open; no, search; 147, 220, 146; 1056, 1041
+  names unequal(1) 4: no; open; no, search; 119, 214, 144; 1049, 1040
+  names chain(0): yes; open; yes, search; 133, 193, 137; 975, 998
+  names chain(4): yes; open; yes, search; 144, 203, 135; 976, 1003
+  names chain(5): no; open; no, search; 140, 154, 139; 976, 748
+  names chain(3) 8: yes; open; yes, search; 141, 222, 147; 1002, 1029
+  names chain(3) 10: yes; open; yes, search; 140, 204, 140; 1006, 1030
+  names chain(3) 5: no; open; no, search; 143, 173, 144; 994, 775
+  names nested(2): yes; open; yes, search; 128, 189, 132; 937, 1001
+  names nested(4): yes; open; yes, search; 132, 188, 114; 937, 1001
+  names nested(5): no; open; no, search; 132, 140, 127; 937, 759
+  names nested(2) 12: yes; open; yes, search; 135, 199, 135; 973, 1025
+  names nested(2) 13: no; open; no, search; 138, 168, 135; 975, 785
+  names nested(4) 16: no; open; no, search; 141, 150, 141; 983, 785
+  scope hidden(2): yes; open; yes, search; 138, 163, 161; 1167, 848
+  scope hidden(4): yes; open; yes, search; 165, 161, 166; 1167, 848
+  scope hidden(5): no; open; no, search; 146, 130, 163; 1167, 650
+  scope hidden(2) 7: yes; open; yes, search; 168, 166, 150; 1178, 872
+  scope hidden(2) 6: no; open; no, search; 169, 144, 171; 1175, 674
+  scope hidden(2) 11: no; open; no, search; 169, 145, 170; 1187, 674
+  scope outer(2): yes; open; yes, search; 170, 141, 161; 1156, 740
+  scope outer(5): yes; open; yes, search; 164, 144, 162; 1156, 740
+  scope outer(6): no; open; no, search; 157, 100, 165; 1156, 559
+  scope outer(2) 7: yes; open; yes, search; 157, 144, 158; 1167, 765
+  scope outer(2) 14: no; open; no, search; 150, 129, 146; 1185, 585
+  scope outer(2) 3: no; open; no, search; 159, 126, 169; 1158, 585
+  scope beside(1): yes; open; yes, search; 243, 115, 228; 1573, 730
+  scope beside(6): yes; yes, search; yes, search; 62, 123, 65; 361, 675
+  scope beside(2): yes; open; yes, search; 245, 138, 242; 1576, 733
+  scope beside(4) 1: yes; yes, search; yes, search; 58, 101, 52; 309, 635
+  scope beside(4) 8: yes; open; yes, search; 303, 118, 268; 1832, 634
+  scope beside(4) 7: no; open; no, search; 303, 138, 302; 1829, 637
+  choice inside(1): yes; open; yes, search; 214, 148, 182; 1417, 826
+  choice inside(5): yes; open; yes, search; 213, 148, 214; 1417, 815
+  choice inside(1) 6: yes; open; yes, search; 286, 137, 286; 1801, 728
+  choice inside(1) 12: yes; open; yes, search; 303, 143, 285; 1815, 729
+  choice inside(1) 7: no; open; no, search; 277, 148, 278; 1803, 730
+  choice inside(5) 8: no; open; no, search; 268, 161, 278; 1805, 730
+  choice partner(2): yes; open; yes, search; 334, 149, 274; 2369, 808
+  choice partner(21): no; open; open; 325, 401, 319; 2243, 2589
+  choice partner(2) 6: yes; open; yes, search; 336, 114, 390; 2720, 688
+  choice partner(2) 19: yes; open; open; 408, 475, 413; 2751, 3111
+  choice partner(2) 20: no; open; open; 401, 506, 407; 2753, 3113
+  choice partner(5) 3: no; open; open; 397, 474, 401; 2718, 3078
+  choice idle(1): yes; yes, search; yes, search; 74, 136, 74; 426, 800
+  choice idle(5): yes; yes, search; yes, search; 80, 133, 73; 427, 802
+  choice idle(3) 8: yes; open; yes, search; 347, 130, 342; 2139, 749
+  choice idle(3) 3: yes; yes, search; yes, search; 68, 130, 62; 360, 747
+  choice idle(3) 5: no; open; no, search; 360, 165, 333; 2132, 751
+  choice idle(5) 8: no; open; no, search; 361, 159, 338; 2139, 751
+  outside value(2): yes; open; open; 123, 160, 138; 878, 1100
+  outside value(7): no; open; open; 124, 144, 123; 878, 1100
+  outside value(2) 4: yes; open; open; 128, 164, 131; 895, 1117
+  outside value(2) 5: no; open; open; 142, 172, 142; 897, 1120
+  outside unsure(3): yes; open; open; 170, 195, 172; 1147, 1265
+  outside unsure(0): yes; open; open; 179, 191, 173; 1147, 1265
+  outside unsure(3) 2: yes; open; open; 175, 193, 175; 1145, 1265
+  outside unsure(3) 4: no; open; open; 164, 191, 163; 1150, 1270
+  outside nine(1): yes; open; open; 318, 311, 319; 2154, 2154
+  outside nine(5): no; open; open; 264, 290, 273; 2154, 2154
+  outside nine(1) 3: yes; open; open; 340, 337, 320; 2463, 2463
+  outside nine(1) 7: no; open; open; 304, 302, 304; 2472, 2472
+  m190 easy_ABH(2): yes; yes, search; yes, search; 113, 164, 122; 736, 1201
+  m190 easy_ABH(8): yes; yes, search; yes, search; 139, 197, 133; 768, 1233
+  m190 easy_ABH(15): yes; open; yes, search; 681, 218, 693; 4777, 1245
+  m190 easy_ABH(25): no; open; no, search; 708, 218, 671; 4803, 1076
+  m190 easy_ABH(2) 6: yes; yes, search; yes, search; 106, 190, 112; 646, 1123
+  m190 easy_ABH(2) 3: yes; yes, search; yes, search; 104, 187, 110; 647, 1124
+  m190 easy_ABH(2) 12: yes; open; yes, search; 857, 196, 885; 6029, 1125
+  m190 easy_ABH(2) 51: no; open; no, search; 869, 250, 888; 6027, 1127
+  m190 easy_AHB(2): yes; yes, search; yes, search; 121, 187, 102; 736, 1200
+  m190 easy_AHB(8): yes; yes, search; yes, search; 136, 212, 145; 769, 1243
+  m190 easy_AHB(15): yes; open; yes, search; 687, 211, 656; 4715, 1244
+  m190 easy_AHB(25): no; open; no, search; 697, 239, 701; 4741, 1075
+  m190 easy_AHB(2) 6: yes; yes, search; yes, search; 105, 167, 107; 646, 1122
+  m190 easy_AHB(2) 3: yes; yes, search; yes, search; 119, 195, 115; 647, 1124
+  m190 easy_AHB(2) 12: yes; open; yes, search; 760, 191, 895; 5731, 1124
+  m190 easy_AHB(2) 51: no; open; no, search; 871, 237, 826; 5728, 1127
+  m190 easy_BAH(2): yes; yes, search; yes, search; 126, 192, 121; 764, 1229
+  m190 easy_BAH(8): yes; yes, search; yes, search; 116, 196, 126; 767, 1232
+  m190 easy_BAH(15): yes; open; yes, search; 723, 240, 692; 4778, 1246
+  m190 easy_BAH(25): no; open; no, search; 690, 236, 715; 4804, 1075
+  m190 easy_BAH(2) 6: yes; yes, search; yes, search; 116, 177, 118; 646, 1123
+  m190 easy_BAH(2) 3: yes; yes, search; yes, search; 109, 179, 109; 646, 1123
+  m190 easy_BAH(2) 12: yes; open; yes, search; 840, 214, 796; 5822, 1125
+  m190 easy_BAH(2) 51: no; open; no, search; 851, 242, 847; 5865, 1127
+  m190 easy_BHA(2): yes; yes, search; yes, search; 131, 190, 126; 764, 1228
+  m190 easy_BHA(8): yes; yes, search; yes, search; 127, 203, 125; 767, 1231
+  m190 easy_BHA(15): yes; open; yes, search; 684, 212, 683; 4723, 1244
+  m190 easy_BHA(25): no; open; no, search; 708, 221, 689; 4749, 1075
+  m190 easy_BHA(2) 6: yes; yes, search; yes, search; 102, 177, 107; 646, 1122
+  m190 easy_BHA(2) 3: yes; yes, search; yes, search; 110, 181, 109; 646, 1122
+  m190 easy_BHA(2) 12: yes; open; yes, search; 801, 170, 852; 5822, 1124
+  m190 easy_BHA(2) 51: no; open; no, search; 860, 237, 842; 5865, 1127
+  m190 easy_HAB(2): yes; yes, search; yes, search; 119, 222, 131; 737, 1239
+  m190 easy_HAB(8): yes; yes, search; yes, search; 134, 210, 138; 769, 1242
+  m190 easy_HAB(15): yes; open; yes, search; 714, 206, 689; 4659, 1242
+  m190 easy_HAB(25): no; open; no, search; 680, 226, 685; 4685, 1075
+  m190 easy_HAB(2) 6: yes; yes, search; yes, search; 113, 191, 104; 646, 1122
+  m190 easy_HAB(2) 3: yes; yes, search; yes, search; 113, 196, 116; 647, 1124
+  m190 easy_HAB(2) 12: yes; open; yes, search; 838, 193, 831; 5528, 1122
+  m190 easy_HAB(2) 51: no; open; no, search; 781, 236, 825; 5570, 1127
+  m190 easy_HBA(2): yes; yes, search; yes, search; 119, 207, 126; 765, 1239
+  m190 easy_HBA(8): yes; yes, search; yes, search; 129, 200, 129; 768, 1242
+  m190 easy_HBA(15): yes; open; yes, search; 628, 202, 670; 4659, 1242
+  m190 easy_HBA(25): no; open; no, search; 720, 223, 682; 4685, 1075
+  m190 easy_HBA(2) 6: yes; yes, search; yes, search; 115, 189, 108; 646, 1122
+  m190 easy_HBA(2) 3: yes; yes, search; yes, search; 99, 192, 114; 646, 1124
+  m190 easy_HBA(2) 12: yes; open; yes, search; 788, 164, 821; 5529, 1123
+  m190 easy_HBA(2) 51: no; open; no, search; 814, 242, 867; 5571, 1127
+  m190 hard_EH(10): yes; yes, search; yes, search; 98, 149, 98; 585, 998
+  m190 hard_EH(7): yes; open; yes, search; 753, 203, 741; 5688, 1046
+  m190 hard_EH(10) 2: yes; yes, search; yes, search; 86, 145, 84; 485, 913
+  m190 hard_EH(10) 41: no; open; no, search; 799, 208, 769; 5776, 916
+  m190 hard_HE(10): yes; yes, search; yes, search; 101, 178, 104; 585, 1044
+  m190 hard_HE(7): yes; open; yes, search; 540, 191, 564; 3858, 1044
+  m190 hard_HE(10) 2: yes; yes, search; yes, search; 87, 152, 85; 486, 914
+  m190 hard_HE(10) 41: no; open; no, search; 670, 194, 694; 4594, 916
+  m190 hard_SH(8): yes; yes, search; yes, search; 146, 218, 133; 808, 1290
+  m190 hard_SH(10): yes; open; yes, search; 774, 215, 736; 6373, 1245
+  m190 hard_SH(8) 13: no; open; no, search; 870, 231, 879; 6688, 1117
+  m190 hard_SH(8) 41: no; open; no, search; 829, 230, 780; 6755, 1117
+  m190 hard_HS(8): yes; yes, search; yes, search; 137, 213, 149; 809, 1243
+  m190 hard_HS(10): yes; open; yes, search; 621, 207, 634; 4432, 1243
+  m190 hard_HS(8) 13: no; open; no, search; 761, 249, 743; 5112, 1117
+  m190 hard_HS(8) 41: no; open; no, search; 753, 239, 763; 5179, 1117
+  m190 two_AMH(2): yes; yes, search; yes, search; 115, 180, 100; 681, 1136
+  m190 two_AMH(4): yes; open; yes, search; 685, 205, 677; 4803, 1179
+  m190 two_AMH(2) 6: yes; yes, search; yes, search; 104, 163, 97; 576, 1042
+  m190 two_AMH(2) 51: no; open; open; 833, 930, 819; 5625, 6094
+  m190 two_AHM(2): yes; yes, search; yes, search; 114, 184, 104; 681, 1135
+  m190 two_AHM(4): yes; open; yes, search; 653, 208, 642; 4584, 1178
+  m190 two_AHM(2) 6: yes; yes, search; yes, search; 96, 167, 97; 576, 1042
+  m190 two_AHM(2) 51: no; open; open; 783, 882, 790; 5367, 5836
+  m190 two_MAH(2): yes; yes, search; yes, search; 112, 187, 116; 682, 1136
+  m190 two_MAH(4): yes; open; yes, search; 567, 203, 675; 4743, 1179
+  m190 two_MAH(2) 6: yes; yes, search; yes, search; 96, 169, 97; 576, 1042
+  m190 two_MAH(2) 51: no; open; open; 795, 950, 707; 5461, 5931
+  m190 two_MHA(2): yes; yes, search; yes, search; 118, 211, 117; 682, 1174
+  m190 two_MHA(4): yes; open; yes, search; 654, 210, 667; 4743, 1177
+  m190 two_MHA(2) 6: yes; yes, search; yes, search; 101, 191, 103; 576, 1042
+  m190 two_MHA(2) 51: no; open; open; 773, 917, 770; 5461, 5930
+  m190 two_HAM(2): yes; yes, search; yes, search; 111, 196, 118; 682, 1173
+  m190 two_HAM(4): yes; open; yes, search; 646, 187, 657; 4529, 1177
+  m190 two_HAM(2) 6: yes; yes, search; yes, search; 87, 185, 107; 576, 1042
+  m190 two_HAM(2) 51: no; open; open; 731, 897, 775; 5209, 5679
+  m190 two_HMA(2): yes; yes, search; yes, search; 120, 209, 121; 682, 1173
+  m190 two_HMA(4): yes; open; yes, search; 642, 215, 648; 4529, 1177
+  m190 two_HMA(2) 6: yes; yes, search; yes, search; 102, 158, 103; 576, 1042
+  m190 two_HMA(2) 51: no; open; open; 683, 910, 772; 5209, 5678
+  m190 none_MH(2): yes; open; yes, search; 513, 189, 515; 3798, 1013
+  m190 none_MH(30): no; open; open; 494, 615, 481; 3566, 3994
+  m190 none_MH(2) 6: yes; open; yes, search; 591, 159, 610; 4288, 868
+
+## Steps M170's and M174's requests
+
+877 requests, 0 with another text; heartbeats +1.0%
+
+## Step M143A's recorded requests
+
+941 requests, 0 with another text; heartbeats +0.0%

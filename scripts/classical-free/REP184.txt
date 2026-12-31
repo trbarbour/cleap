@@ -1,0 +1,12 @@
+# Step REP184 (doc/TASK-LEAN-AFTER-1508.md): three long masks and one short word.
+Cleap/Bridge/REP184Forced.lean
+Cleap/Bridge/REP184Short.lean
+Cleap/Tests/REP184Board.lean
+Cleap/Tests/REP184End.lean
+Cleap/Tests/REP184Faces.lean
+Cleap/Tests/REP184Kept.lean
+Cleap/Tests/REP184Last.lean
+Cleap/Tests/REP184Mid.lean
+Cleap/Tests/REP184Pairs.lean
+Cleap/Tests/REP184Seven.lean
+Cleap/Tests/REP184Weights.lean

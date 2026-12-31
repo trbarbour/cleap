@@ -1,0 +1,9 @@
+# Step CA36F. ../gate.py explains the kinds.
+driver	ca36f/Main.agda	--cubical-compatible	CA36F.Program as a program; what ca36f/run.py compares and measures
+library	ca36f/ca36f.agda-lib	name: cleap-agda-ca36f; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36F/Batch.agda	--safe --cubical-compatible
+core-root	clients/CA36F/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36F/Right.agda	--safe --cubical-compatible
+support-root	clients/CA36F/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA36F/Once.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36F/WrongAnswer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

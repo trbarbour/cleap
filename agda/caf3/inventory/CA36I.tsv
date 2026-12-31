@@ -1,0 +1,16 @@
+# Step CA36I. ../gate.py explains the kinds.
+driver	ca36i/Main.agda	--cubical-compatible	CA36I.Variants as a program; what ca36i/run.py compares and times
+library	ca36i/ca36i.agda-lib	name: cleap-agda-ca36i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36I/Bound.agda	--safe --cubical-compatible
+core-root	clients/CA36I/Envelope.agda	--safe --cubical-compatible
+core-root	clients/CA36I/EnvelopeRight.agda	--safe --cubical-compatible
+core-root	clients/CA36I/Frozen.agda	--safe --cubical-compatible
+core-root	clients/CA36I/Layouts.agda	--safe --cubical-compatible
+core-root	clients/CA36I/LayoutsRight.agda	--safe --cubical-compatible
+core-root	clients/CA36I/Sessions.agda	--safe --cubical-compatible
+support-root	clients/CA36I/Controls.agda	--safe --cubical-compatible	requests and replies as text, by computation
+support-root	clients/CA36I/Program.agda	--safe --cubical-compatible	an application around Saved.Driver with an envelope, and a client whose display counts for the print
+support-root	clients/CA36I/Variants.agda	--safe --cubical-compatible	the programs that ca36i/run.py compares and times when compiled
+refused	test/refused/CA36I/OtherCode.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36I/OtherDisplay.agda	--safe --cubical-compatible	Agda must refuse it: MismatchedProjectionsError
+refused	test/refused/CA36I/SwappedPage.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

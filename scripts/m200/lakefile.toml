@@ -1,0 +1,15 @@
+# Step M200: a second change under a first one, over all alternatives, outside the build. `measure.py` says how to use it.
+name = "M200"
+defaultTargets = ["Trial"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Trial"

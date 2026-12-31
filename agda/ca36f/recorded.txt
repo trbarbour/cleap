@@ -1,0 +1,57 @@
+compared: 4000 families of 4 to 8 blocks, also with hidden names, and 30857 requests in any order of members, a quarter of them asked again. Each way gives the numbers from the rows, in the order of the requests
+groups, as the account forms them: by the oldest three 14268, the same, no groups of one 7075, by frequency 11310, the same by frequency, no groups of one 6266
+refused: 5 malformed requests
+
+what one line of requests does. triples: solved and kept; joined: blocks restricted to a triple; fresh: joins of all four. These three are also the account's.
+conditions: how many the solver takes in; meet: steps along names in CA13H's store
+requests | way | triples | joined | fresh | conditions | meet
+16 with the oldest three in common | each a fresh join | 0 | 0 | 16 | 3088 | 299656
+16 with the oldest three in common | by the oldest three | 1 | 16 | 0 | 1153 | 41785
+16 with the oldest three in common | the same, no groups of one | 1 | 16 | 0 | 1153 | 41785
+16 with the oldest three in common | by frequency | 1 | 16 | 0 | 1153 | 41785
+16 with the oldest three in common | the same by frequency, no groups of one | 1 | 16 | 0 | 1153 | 41785
+16 with the newest three in common | each a fresh join | 0 | 0 | 16 | 3088 | 299656
+16 with the newest three in common | by the oldest three | 16 | 16 | 0 | 3088 | 167576
+16 with the newest three in common | the same, no groups of one | 0 | 0 | 16 | 3088 | 299656
+16 with the newest three in common | by frequency | 1 | 16 | 0 | 1153 | 41785
+16 with the newest three in common | the same by frequency, no groups of one | 1 | 16 | 0 | 1153 | 41785
+the first 16, each three times | each a fresh join | 0 | 0 | 48 | 9264 | 898968
+the first 16, each three times | by the oldest three | 1 | 16 | 0 | 1153 | 41785
+the first 16, each three times | the same, no groups of one | 1 | 16 | 0 | 1153 | 41785
+the first 16, each three times | by frequency | 1 | 16 | 0 | 1153 | 41785
+the first 16, each three times | the same by frequency, no groups of one | 1 | 16 | 0 | 1153 | 41785
+one request | each a fresh join | 0 | 0 | 1 | 193 | 18721
+one request | by the oldest three | 1 | 1 | 0 | 193 | 10465
+one request | the same, no groups of one | 0 | 0 | 1 | 193 | 18721
+one request | by frequency | 1 | 1 | 0 | 193 | 10465
+one request | the same by frequency, no groups of one | 0 | 0 | 1 | 193 | 18721
+8 without a common block | each a fresh join | 0 | 0 | 8 | 1544 | 150312
+8 without a common block | by the oldest three | 8 | 8 | 0 | 1544 | 84264
+8 without a common block | the same, no groups of one | 0 | 0 | 8 | 1544 | 150312
+8 without a common block | by frequency | 8 | 8 | 0 | 1544 | 84264
+8 without a common block | the same by frequency, no groups of one | 0 | 0 | 8 | 1544 | 150312
+8 without a common block, long hidden names | each a fresh join | 0 | 0 | 8 | 3824 | 915855
+8 without a common block, long hidden names | by the oldest three | 8 | 8 | 0 | 3824 | 570279
+8 without a common block, long hidden names | the same, no groups of one | 0 | 0 | 8 | 3824 | 915855
+8 without a common block, long hidden names | by frequency | 8 | 8 | 0 | 3824 | 570279
+8 without a common block, long hidden names | the same by frequency, no groups of one | 0 | 0 | 8 | 3824 | 915855
+all 70 fours of 8 blocks | each a fresh join | 0 | 0 | 70 | 13510 | 1311010
+all 70 fours of 8 blocks | by the oldest three | 35 | 70 | 0 | 8995 | 439499
+all 70 fours of 8 blocks | the same, no groups of one | 20 | 55 | 15 | 8995 | 563339
+all 70 fours of 8 blocks | by frequency | 35 | 70 | 0 | 8995 | 439499
+all 70 fours of 8 blocks | the same by frequency, no groups of one | 20 | 55 | 15 | 8995 | 563339
+16 with three long hidden blocks in common | each a fresh join | 0 | 0 | 16 | 5812 | 1058515
+16 with three long hidden blocks in common | by the oldest three | 1 | 16 | 0 | 457 | 64270
+16 with three long hidden blocks in common | the same, no groups of one | 1 | 16 | 0 | 457 | 64270
+16 with three long hidden blocks in common | by frequency | 1 | 16 | 0 | 457 | 64270
+16 with three long hidden blocks in common | the same by frequency, no groups of one | 1 | 16 | 0 | 457 | 64270
+16 long hidden blocks, three short ones in common | each a fresh join | 0 | 0 | 16 | 2164 | 147427
+16 long hidden blocks, three short ones in common | by the oldest three | 1 | 16 | 0 | 1939 | 116767
+16 long hidden blocks, three short ones in common | the same, no groups of one | 1 | 16 | 0 | 1939 | 116767
+16 long hidden blocks, three short ones in common | by frequency | 1 | 16 | 0 | 1939 | 116767
+16 long hidden blocks, three short ones in common | the same by frequency, no groups of one | 1 | 16 | 0 | 1939 | 116767
+16 with an empty triple in common | each a fresh join | 0 | 0 | 16 | 3072 | 296448
+16 with an empty triple in common | by the oldest three | 1 | 0 | 0 | 129 | 8385
+16 with an empty triple in common | the same, no groups of one | 1 | 0 | 0 | 129 | 8385
+16 with an empty triple in common | by frequency | 1 | 0 | 0 | 129 | 8385
+16 with an empty triple in common | the same by frequency, no groups of one | 1 | 0 | 0 | 129 | 8385

@@ -1,0 +1,89 @@
+what,entries,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+the pages with that credit,10690,0,322.48,321.63,672.089
+plan with them,10690,0,5.95,5.30,3.360
+record the entries,10690,0,354.77,352.53,761.598
+the pages with that credit,5000,0,426.08,426.07,672.089
+plan with them,5000,0,5.22,4.79,1.727
+record the entries,5000,0,403.25,403.48,656.609
+the pages with that credit,1000,0,358.42,358.00,672.089
+plan with them,1000,0,4.09,3.65,0.438
+record the entries,1000,0,297.11,294.12,600.093
+the pages with that credit,0,0,373.92,370.25,672.089
+plan with them,0,0,4.13,3.84,0.091
+plan with them,0,1,4.26,3.63,0.091
+the pages with that credit,0,1,521.52,521.30,672.089
+record the entries,1000,1,265.60,265.05,600.093
+plan with them,1000,1,4.88,4.32,0.438
+the pages with that credit,1000,1,316.46,314.60,672.089
+record the entries,5000,1,348.99,347.80,656.609
+plan with them,5000,1,4.59,4.08,1.727
+the pages with that credit,5000,1,340.41,340.00,672.089
+record the entries,10690,1,358.93,357.92,761.598
+plan with them,10690,1,5.85,5.18,3.360
+the pages with that credit,10690,1,381.39,380.93,672.089
+the pages with that credit,10690,2,368.24,362.13,672.089
+plan with them,10690,2,5.15,4.89,3.360
+record the entries,10690,2,396.14,394.59,761.598
+the pages with that credit,5000,2,440.57,440.45,672.089
+plan with them,5000,2,4.64,4.39,1.727
+record the entries,5000,2,294.27,293.38,656.609
+the pages with that credit,1000,2,327.48,324.26,672.089
+plan with them,1000,2,3.69,3.52,0.438
+record the entries,1000,2,270.59,269.02,600.093
+the pages with that credit,0,2,377.72,374.49,672.089
+plan with them,0,2,4.28,3.80,0.091
+plan with them,0,3,3.58,3.40,0.091
+the pages with that credit,0,3,409.43,407.86,672.089
+record the entries,1000,3,279.57,277.29,600.093
+plan with them,1000,3,4.94,4.05,0.438
+the pages with that credit,1000,3,429.20,427.23,672.089
+record the entries,5000,3,319.68,315.77,656.609
+plan with them,5000,3,4.07,3.89,1.727
+the pages with that credit,5000,3,312.39,311.37,672.089
+record the entries,10690,3,318.42,318.00,761.598
+plan with them,10690,3,6.53,6.02,3.360
+the pages with that credit,10690,3,429.75,429.81,672.089
+the pages with that credit,10690,4,315.79,314.36,672.089
+plan with them,10690,4,5.02,4.53,3.360
+record the entries,10690,4,323.79,323.20,761.598
+the pages with that credit,5000,4,312.86,311.18,672.089
+plan with them,5000,4,4.06,3.92,1.727
+record the entries,5000,4,282.27,282.03,656.609
+the pages with that credit,1000,4,324.11,321.90,672.089
+plan with them,1000,4,3.70,3.52,0.438
+record the entries,1000,4,256.92,256.64,600.093
+the pages with that credit,0,4,337.25,334.19,672.089
+plan with them,0,4,3.94,3.42,0.091
+plan with them,0,5,4.11,3.93,0.091
+the pages with that credit,0,5,314.47,311.12,672.089
+record the entries,1000,5,258.95,257.98,600.093
+plan with them,1000,5,4.09,3.55,0.438
+the pages with that credit,1000,5,307.09,306.50,672.089
+record the entries,5000,5,297.42,296.61,656.609
+plan with them,5000,5,3.96,3.88,1.727
+the pages with that credit,5000,5,311.28,310.74,672.089
+record the entries,10690,5,324.89,323.60,761.598
+plan with them,10690,5,4.54,4.31,3.360
+the pages with that credit,10690,5,317.45,316.05,672.089
+the pages with that credit,10690,6,317.23,315.99,672.089
+plan with them,10690,6,5.20,4.62,3.360
+record the entries,10690,6,328.57,327.08,761.598
+the pages with that credit,5000,6,328.19,325.12,672.089
+plan with them,5000,6,4.52,4.11,1.727
+record the entries,5000,6,287.48,286.53,656.609
+the pages with that credit,1000,6,305.79,305.68,672.089
+plan with them,1000,6,4.02,3.86,0.438
+record the entries,1000,6,267.08,267.25,600.093
+the pages with that credit,0,6,309.99,309.64,672.089
+plan with them,0,6,3.95,3.44,0.091
+plan with them,0,7,3.42,3.22,0.091
+the pages with that credit,0,7,315.76,315.18,672.089
+record the entries,1000,7,266.10,266.05,600.093
+plan with them,1000,7,3.98,3.40,0.438
+the pages with that credit,1000,7,320.47,319.64,672.089
+record the entries,5000,7,280.79,280.73,656.609
+plan with them,5000,7,4.52,4.11,1.727
+the pages with that credit,5000,7,317.33,314.91,672.089
+record the entries,10690,7,311.39,310.53,761.598
+plan with them,10690,7,5.10,4.51,3.360
+the pages with that credit,10690,7,468.53,468.50,672.089

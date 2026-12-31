@@ -1,0 +1,6 @@
+clients/CA36C/Client.agda
+clients/CA36C/Controls.agda
+clients/CA36C/Count.agda
+clients/CA36C/Kept.agda
+clients/CA36C/Presets.agda
+clients/CA36C/Verdict.agda

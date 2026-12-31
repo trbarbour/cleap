@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Steps LU8 to LU10: both guides, both desk sessions and the exercises on repairs, on a choice and on fixing a request, block by block as a reader has them.
+"""Steps LU8 to LU11: both guides, both desk sessions and the exercises on repairs, on a choice, on fixing a request and on two alternatives at once, block by block as a reader has them.
 
     session.py script > FILE   # one Bash script with all blocks, to run at the root of a checkout, also on a machine without Python
     session.py judge FILE      # what that script printed, against the replies in the documents
     session.py run             # both, here
-    session.py plans           # the questions of the three exercises without Lean, by trying all plans
+    session.py plans           # the questions of the four exercises without Lean, by trying all plans
 
 The blocks are taken from the documents. `doc/TUTORIAL.md` also says in words where a block of Lean goes and what a reader changes: `tutorial` does that with `sed`.
 The clone and the shell for NixOS are left out: the script starts in a checkout, and its first step is the first build."""
@@ -112,7 +112,8 @@ def steps() -> list[Step]:
     again = build._replace(name="the same build again")
     choice = [*printed("scripts/lu9/CHOICE.md", "<!-- section -->"), *printed("scripts/lu9/ANSWERS.md", "# Answers")]
     fix = [*printed("scripts/lu10/FIX.md", "<!-- section -->"), *printed("scripts/lu10/ANSWERS.md", "# Answers")]
-    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix]
+    both = [*printed("scripts/lu11/TOGETHER.md", "<!-- section -->"), *printed("scripts/lu11/ANSWERS.md", "# Answers")]
+    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix, *both]
 
 
 def script() -> str:
@@ -187,6 +188,16 @@ def longest(grant: int) -> int:
 OFFERS = (3, 5, 8, 12, 15, 20, 24, 30)
 
 
+def boxes(size: int) -> set[int]:
+    """The counts: full boxes of 6, at most three, or of 10, at most two, which count double."""
+    return {x for x in range(1, 4) if 6 * x == size} | {2 * x for x in range(1, 3) if 10 * x == size}
+
+
+def offer(size: int) -> set[int]:
+    """Full boxes of 6, at most three, or of 10, at most four, of which one is free."""
+    return {x for x in range(1, 4) if 6 * x == size} | {x - 1 for x in range(1, 5) if 10 * x == size}
+
+
 def facts() -> Iterator[tuple[str, bool]]:
     yield "200 people need 4 empty seats", [e for e in range(5) if filled(200, e)] == [4]
     yield "200 people, no seat empty: 204 and 196 are the nearest", [n for n in range(196, 206) if filled(n, 0)] == [196, 204]
@@ -208,6 +219,14 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "1000 euros cover 32 hours at most", longest(1000) == 32
     five = [g for g in range(3000) if any(sum(c) == 5 for c in covers(20, g))]
     yield "5 shifts or days: 650 and 1250 euros are the nearest to 1000", (max(g for g in five if g < 1000), min(g for g in five if g >= 1000)) == (650, 1250)
+    sizes = range(100)
+    yield "boxes: 6 and 10 are the nearest sizes to 8", [s for s in range(6, 11) if boxes(s)] == [6, 10]
+    yield "boxes: 18 is the only size for the count 3, none has 5, and 10 and 12 have 2", [[s for s in sizes if n in boxes(s)] for n in (3, 5, 2)] == [[18], [], [10, 12]]
+    yield "the offer: 2 for 12 things, 1 for 20, none for 8", [offer(s) for s in (12, 20, 8)] == [{2}, {1}, set()]
+    yield "the offer: 20 and 30 are the nearest sizes to 25", [s for s in range(20, 31) if offer(s)] == [20, 30]
+    yield "the order: of 3 to 7 pieces only 3 and 7", [n for n in range(3, 8) if n <= 3 or 7 <= n] == [3, 7]
+    yield "the order: 5 pieces need 5 on the shelf, or a lot of 5", min(s for s in sizes if 5 <= s) == 5 and max(lot for lot in sizes if lot <= 5) == 5
+    yield "2870 euros: a plan for 124 hours, none for 125 or more", longest(2870) == 124
 
 
 if __name__ == "__main__":

@@ -1,0 +1,239 @@
+round,case,way,budget,ms,bytes
+1,one branch among many,exclusion when decided,1000,270.216,585909664
+1,one branch among many,target only,5,223.298,609521944
+1,"few branches, a long z",target only,1000,66.634,91350984
+1,one branch among many,target only,0,138.493,52298136
+1,"few branches, a long z",target only,5,120.006,138323328
+1,forced by the target,CA35Q's caller,0,21.686,31793640
+1,"few branches, a long z",target only,0,255.420,17640488
+1,forced by the target,exclusion when decided,5,13.490,10456104
+1,"few branches, a long z",exclusion when known,0,243.613,27719416
+1,"few branches, a long z",ordinary,0,352.227,151559832
+1,one branch among many,exclusion when decided,0,339.151,69854272
+1,forced by the target,exclusion when decided,1000,11.233,10456720
+1,forced by the target,target only,5,12.880,12246016
+1,nothing,-,0,4.616,72520
+1,forced by the target,exclusion when decided,0,73.558,17948672
+1,"few branches, a long z",CA35Q's caller,0,387.380,155442952
+1,forced by the target,target only,0,22.330,12309768
+1,forced by the target,target only,1000,11.466,12246632
+1,forced by the target,exclusion when known,1000,11.309,6875720
+1,one branch among many,exclusion when known,1000,189.844,593151400
+1,"few branches, a long z",exclusion when decided,1000,36.393,58022888
+1,"few branches, a long z",exclusion when known,1000,37.461,58349848
+1,one branch among many,exclusion when known,0,331.727,174893208
+1,one branch among many,ordinary,0,184.668,373541272
+1,one branch among many,target only,1000,266.000,588752440
+1,"few branches, a long z",exclusion when decided,0,248.557,15588896
+1,"few branches, a long z",exclusion when known,5,98.927,108657200
+1,one branch among many,exclusion when decided,5,206.720,607490528
+1,forced by the target,exclusion when known,0,79.311,33880408
+1,forced by the target,exclusion when known,5,9.924,6875104
+1,forced by the target,ordinary,0,20.776,30653048
+1,one branch among many,exclusion when known,5,208.853,617150296
+1,"few branches, a long z",exclusion when decided,5,88.955,96359768
+1,one branch among many,CA35Q's caller,0,152.199,384928808
+2,one branch among many,target only,0,116.222,52298136
+2,one branch among many,target only,1000,185.613,588752440
+2,forced by the target,exclusion when known,5,10.792,6875104
+2,one branch among many,exclusion when known,1000,190.247,593151400
+2,forced by the target,target only,5,10.948,12246016
+2,forced by the target,exclusion when known,0,70.151,33880408
+2,forced by the target,ordinary,0,25.417,30653048
+2,forced by the target,target only,0,22.518,12309768
+2,"few branches, a long z",exclusion when known,5,95.084,108657200
+2,one branch among many,exclusion when known,0,305.991,174893208
+2,one branch among many,exclusion when decided,1000,265.158,585909664
+2,"few branches, a long z",exclusion when decided,1000,37.221,58022888
+2,one branch among many,exclusion when decided,0,277.364,69854272
+2,"few branches, a long z",exclusion when known,1000,46.005,58349848
+2,one branch among many,ordinary,0,157.880,373541272
+2,"few branches, a long z",exclusion when decided,5,78.179,96359768
+2,forced by the target,exclusion when decided,0,82.249,17948672
+2,"few branches, a long z",CA35Q's caller,0,397.712,155442952
+2,"few branches, a long z",ordinary,0,381.288,151559832
+2,"few branches, a long z",target only,5,111.838,138323328
+2,forced by the target,exclusion when decided,1000,13.890,10456720
+2,forced by the target,target only,1000,12.740,12246632
+2,"few branches, a long z",exclusion when decided,0,228.315,15588896
+2,"few branches, a long z",target only,0,274.186,17640488
+2,one branch among many,exclusion when decided,5,206.520,607490528
+2,one branch among many,exclusion when known,5,201.727,617150296
+2,one branch among many,target only,5,184.400,609521944
+2,nothing,-,0,5.428,72520
+2,forced by the target,exclusion when decided,5,12.126,10456104
+2,one branch among many,CA35Q's caller,0,147.988,384928808
+2,forced by the target,exclusion when known,1000,10.955,6875720
+2,"few branches, a long z",exclusion when known,0,239.568,27719416
+2,forced by the target,CA35Q's caller,0,26.428,31793640
+2,"few branches, a long z",target only,1000,52.584,91350984
+3,"few branches, a long z",target only,5,151.017,138323328
+3,one branch among many,exclusion when decided,1000,212.351,585909664
+3,forced by the target,ordinary,0,26.512,30653048
+3,forced by the target,exclusion when decided,5,13.245,10456104
+3,"few branches, a long z",exclusion when decided,1000,37.183,58022888
+3,forced by the target,exclusion when known,1000,10.298,6875720
+3,"few branches, a long z",exclusion when known,0,282.973,27719416
+3,"few branches, a long z",exclusion when decided,5,76.067,96359768
+3,one branch among many,CA35Q's caller,0,138.650,384928808
+3,forced by the target,exclusion when decided,1000,12.938,10456720
+3,nothing,-,0,5.209,72520
+3,forced by the target,exclusion when decided,0,76.187,17948672
+3,forced by the target,exclusion when known,5,9.760,6875104
+3,"few branches, a long z",exclusion when decided,0,231.785,15588896
+3,one branch among many,exclusion when decided,5,203.475,607490528
+3,one branch among many,exclusion when decided,0,285.538,69854272
+3,"few branches, a long z",exclusion when known,1000,42.850,58349848
+3,forced by the target,target only,1000,12.421,12246632
+3,"few branches, a long z",ordinary,0,283.310,151559832
+3,one branch among many,exclusion when known,5,197.107,617150296
+3,"few branches, a long z",CA35Q's caller,0,356.225,155442952
+3,forced by the target,target only,0,25.604,12309768
+3,one branch among many,target only,0,104.646,52298136
+3,"few branches, a long z",target only,0,373.220,17640488
+3,"few branches, a long z",target only,1000,54.024,91350984
+3,"few branches, a long z",exclusion when known,5,81.540,108657200
+3,forced by the target,target only,5,12.051,12246016
+3,one branch among many,target only,1000,194.645,588752440
+3,forced by the target,exclusion when known,0,86.809,33880408
+3,forced by the target,CA35Q's caller,0,20.937,31793640
+3,one branch among many,ordinary,0,151.216,373541272
+3,one branch among many,exclusion when known,0,335.280,174893208
+3,one branch among many,target only,5,235.599,609521944
+3,one branch among many,exclusion when known,1000,193.238,593151400
+4,"few branches, a long z",target only,5,127.236,138323328
+4,"few branches, a long z",exclusion when decided,1000,38.514,58022888
+4,one branch among many,exclusion when decided,0,275.719,69854272
+4,forced by the target,ordinary,0,23.661,30653048
+4,"few branches, a long z",ordinary,0,325.679,151559832
+4,forced by the target,exclusion when known,1000,9.075,6875720
+4,one branch among many,target only,5,197.145,609521944
+4,one branch among many,CA35Q's caller,0,183.668,384928808
+4,forced by the target,target only,5,11.193,12246016
+4,nothing,-,0,5.598,72520
+4,forced by the target,exclusion when decided,5,12.637,10456104
+4,"few branches, a long z",exclusion when decided,0,242.970,15588896
+4,one branch among many,exclusion when known,0,337.407,174893208
+4,one branch among many,ordinary,0,166.932,373541272
+4,one branch among many,exclusion when decided,5,205.372,607490528
+4,"few branches, a long z",target only,1000,55.549,91350984
+4,"few branches, a long z",exclusion when known,1000,40.909,58349848
+4,one branch among many,exclusion when known,1000,198.990,593151400
+4,one branch among many,exclusion when decided,1000,197.094,585909664
+4,forced by the target,exclusion when decided,1000,9.563,10456720
+4,forced by the target,target only,0,24.538,12309768
+4,"few branches, a long z",exclusion when known,0,230.079,27719416
+4,forced by the target,target only,1000,12.683,12246632
+4,one branch among many,target only,0,101.226,52298136
+4,forced by the target,CA35Q's caller,0,21.442,31793640
+4,"few branches, a long z",exclusion when decided,5,90.668,96359768
+4,forced by the target,exclusion when decided,0,76.840,17948672
+4,"few branches, a long z",target only,0,316.663,17640488
+4,forced by the target,exclusion when known,0,69.005,33880408
+4,"few branches, a long z",CA35Q's caller,0,287.328,155442952
+4,forced by the target,exclusion when known,5,9.993,6875104
+4,one branch among many,exclusion when known,5,212.373,617150296
+4,one branch among many,target only,1000,181.333,588752440
+4,"few branches, a long z",exclusion when known,5,82.123,108657200
+5,"few branches, a long z",target only,1000,49.848,91350984
+5,"few branches, a long z",exclusion when known,1000,43.127,58349848
+5,one branch among many,ordinary,0,174.451,373541272
+5,forced by the target,target only,5,12.818,12246016
+5,"few branches, a long z",target only,0,271.065,17640488
+5,forced by the target,CA35Q's caller,0,24.133,31793640
+5,one branch among many,exclusion when decided,5,253.618,607490528
+5,"few branches, a long z",exclusion when known,0,234.076,27719416
+5,forced by the target,exclusion when known,0,65.750,33880408
+5,one branch among many,target only,1000,236.016,588752440
+5,one branch among many,target only,0,113.309,52298136
+5,one branch among many,exclusion when known,1000,187.719,593151400
+5,"few branches, a long z",target only,5,120.950,138323328
+5,forced by the target,target only,1000,12.734,12246632
+5,"few branches, a long z",ordinary,0,394.364,151559832
+5,"few branches, a long z",exclusion when decided,0,265.007,15588896
+5,forced by the target,ordinary,0,25.390,30653048
+5,forced by the target,exclusion when decided,1000,10.753,10456720
+5,nothing,-,0,5.333,72520
+5,forced by the target,exclusion when known,5,8.723,6875104
+5,"few branches, a long z",exclusion when decided,5,98.870,96359768
+5,one branch among many,exclusion when decided,0,276.546,69854272
+5,one branch among many,target only,5,259.640,609521944
+5,one branch among many,CA35Q's caller,0,178.002,384928808
+5,"few branches, a long z",exclusion when decided,1000,48.298,58022888
+5,one branch among many,exclusion when known,5,236.819,617150296
+5,forced by the target,target only,0,25.198,12309768
+5,forced by the target,exclusion when known,1000,11.639,6875720
+5,forced by the target,exclusion when decided,5,13.569,10456104
+5,forced by the target,exclusion when decided,0,65.062,17948672
+5,"few branches, a long z",CA35Q's caller,0,283.823,155442952
+5,"few branches, a long z",exclusion when known,5,98.215,108657200
+5,one branch among many,exclusion when decided,1000,265.794,585909664
+5,one branch among many,exclusion when known,0,348.460,174893208
+6,one branch among many,target only,1000,251.658,588752440
+6,forced by the target,exclusion when known,0,87.203,33880408
+6,"few branches, a long z",target only,1000,62.765,91350984
+6,one branch among many,ordinary,0,148.668,373541272
+6,nothing,-,0,5.533,72520
+6,one branch among many,target only,5,184.529,609521944
+6,"few branches, a long z",exclusion when known,5,113.665,108657200
+6,"few branches, a long z",exclusion when decided,5,79.281,96359768
+6,"few branches, a long z",target only,5,151.686,138323328
+6,forced by the target,CA35Q's caller,0,26.112,31793640
+6,forced by the target,ordinary,0,28.279,30653048
+6,one branch among many,exclusion when known,1000,189.656,593151400
+6,one branch among many,exclusion when known,5,222.470,617150296
+6,forced by the target,exclusion when decided,5,11.787,10456104
+6,one branch among many,exclusion when decided,1000,243.540,585909664
+6,forced by the target,target only,0,25.306,12309768
+6,one branch among many,exclusion when decided,0,359.165,69854272
+6,"few branches, a long z",CA35Q's caller,0,329.519,155442952
+6,one branch among many,target only,0,101.493,52298136
+6,forced by the target,target only,5,18.980,12246016
+6,one branch among many,exclusion when known,0,344.947,174893208
+6,"few branches, a long z",exclusion when decided,1000,46.200,58022888
+6,"few branches, a long z",exclusion when known,1000,43.221,58349848
+6,forced by the target,exclusion when decided,0,74.160,17948672
+6,forced by the target,exclusion when known,5,10.633,6875104
+6,forced by the target,exclusion when decided,1000,9.803,10456720
+6,"few branches, a long z",exclusion when decided,0,241.544,15588896
+6,one branch among many,CA35Q's caller,0,152.255,384928808
+6,"few branches, a long z",exclusion when known,0,295.999,27719416
+6,one branch among many,exclusion when decided,5,224.030,607490528
+6,"few branches, a long z",target only,0,320.493,17640488
+6,"few branches, a long z",ordinary,0,298.486,151559832
+6,forced by the target,target only,1000,13.475,12246632
+6,forced by the target,exclusion when known,1000,11.530,6875720
+7,"few branches, a long z",exclusion when known,0,266.981,27719416
+7,one branch among many,exclusion when known,0,332.564,174893208
+7,forced by the target,target only,0,24.520,12309768
+7,forced by the target,exclusion when known,1000,10.434,6875720
+7,one branch among many,ordinary,0,144.763,373541272
+7,one branch among many,CA35Q's caller,0,208.039,384928808
+7,forced by the target,target only,5,10.635,12246016
+7,"few branches, a long z",exclusion when decided,0,240.671,15588896
+7,one branch among many,target only,0,136.480,52298136
+7,one branch among many,exclusion when known,1000,217.863,593151400
+7,"few branches, a long z",exclusion when decided,5,109.991,96359768
+7,forced by the target,exclusion when decided,5,13.490,10456104
+7,"few branches, a long z",target only,1000,65.534,91350984
+7,one branch among many,exclusion when decided,0,316.878,69854272
+7,"few branches, a long z",exclusion when known,1000,48.039,58349848
+7,forced by the target,exclusion when decided,0,78.486,17948672
+7,"few branches, a long z",CA35Q's caller,0,304.230,155442952
+7,forced by the target,target only,1000,10.662,12246632
+7,forced by the target,ordinary,0,22.158,30653048
+7,forced by the target,exclusion when known,0,66.225,33880408
+7,"few branches, a long z",exclusion when decided,1000,45.681,58022888
+7,one branch among many,exclusion when decided,1000,305.500,585909664
+7,forced by the target,exclusion when decided,1000,13.360,10456720
+7,nothing,-,0,4.973,72520
+7,forced by the target,exclusion when known,5,9.126,6875104
+7,"few branches, a long z",exclusion when known,5,88.676,108657200
+7,"few branches, a long z",target only,0,281.129,17640488
+7,one branch among many,target only,1000,220.306,588752440
+7,forced by the target,CA35Q's caller,0,26.097,31793640
+7,one branch among many,target only,5,246.134,609521944
+7,one branch among many,exclusion when known,5,232.490,617150296
+7,"few branches, a long z",target only,5,142.736,138323328
+7,"few branches, a long z",ordinary,0,309.143,151559832
+7,one branch among many,exclusion when decided,5,274.077,607490528

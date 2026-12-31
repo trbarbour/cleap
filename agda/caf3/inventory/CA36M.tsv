@@ -1,0 +1,14 @@
+# Step CA36M. ../gate.py explains the kinds.
+driver	ca36m/Main.agda	--cubical-compatible	CA36M.Program as a program; what ca36m/run.py compares, counts and times
+library	ca36m/ca36m.agda-lib	name: cleap-agda-ca36m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36M/Closed.agda	--safe --cubical-compatible
+core-root	clients/CA36M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36M/Partial.agda	--safe --cubical-compatible
+support-root	clients/CA36M/Program.agda	--safe --cubical-compatible	reads the first entries of a trace, perhaps an end, and pages, and prints the credit; what ca36m/run.py compares, counts and times when compiled
+core-root	clients/CA36M/Real.agda	--safe --cubical-compatible
+core-root	clients/CA36M/Right.agda	--safe --cubical-compatible
+core-root	clients/CA36M/Same.agda	--safe --cubical-compatible
+core-root	clients/CA36M/Worst.agda	--safe --cubical-compatible
+refused	test/refused/CA36M/EndTooEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36M/OneUnitLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36M/SameTotals.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
