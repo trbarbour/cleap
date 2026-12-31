@@ -1,0 +1,54 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.60 (0.52-0.66) | 0.07 | 0.05
+12 regions, one probe for each | CA36D: CA35S's probes for the whole, 8 probes | 206.45 (201.28-209.37) | 442.58 | 1.98
+12 regions, one probe for each | in rotation, 8 probes | 211.72 (209.11-223.69) | 444.92 | 1.98
+12 regions, one probe for each | the smallest region first, 8 probes | 212.43 (210.58-221.00) | 446.57 | 1.98
+12 regions, one probe for each | CA36D: CA35S's probes for the whole, enough probes | 265.31 (261.69-272.24) | 572.77 | 1.99
+12 regions, one probe for each | in rotation, enough probes | 274.27 (271.09-281.43) | 577.08 | 1.98
+12 regions, one probe for each | the smallest region first, enough probes | 278.10 (274.70-284.36) | 580.92 | 2.00
+12 regions, one probe for each | the regions alone, in rotation, enough probes | 1305.92 (1292.28-1540.65) | 1731.00 | 1.98
+12 regions, one probe for each | the regions alone, the smallest first, enough probes | 1109.87 (1103.66-1316.03) | 1229.89 | 1.98
+the same, and one that is blocked | CA36D: CA35S's probes for the whole, 8 probes | 149.78 (147.90-173.15) | 315.77 | 2.50
+the same, and one that is blocked | in rotation, 8 probes | 271.01 (265.07-295.91) | 572.21 | 2.47
+the same, and one that is blocked | the smallest region first, 8 probes | 271.28 (266.60-420.96) | 573.88 | 2.47
+the same, and one that is blocked | CA36D: CA35S's probes for the whole, enough probes | 147.83 (145.81-162.96) | 315.77 | 2.49
+the same, and one that is blocked | in rotation, enough probes | 392.80 (388.50-421.66) | 830.68 | 2.50
+the same, and one that is blocked | the smallest region first, enough probes | 394.56 (388.80-429.87) | 835.23 | 2.50
+the same, and one that is blocked | the regions alone, in rotation, enough probes | 1803.31 (1764.14-1926.68) | 2349.93 | 2.47
+the same, and one that is blocked | the regions alone, the smallest first, enough probes | 1470.54 (1456.66-1531.66) | 1597.13 | 2.47
+12 regions, one to three probes for each | CA36D: CA35S's probes for the whole, 8 probes | 259.77 (257.53-277.40) | 559.40 | 2.36
+12 regions, one to three probes for each | in rotation, 8 probes | 269.07 (265.31-274.81) | 561.97 | 2.36
+12 regions, one to three probes for each | the smallest region first, 8 probes | 271.76 (267.24-278.21) | 562.85 | 2.35
+12 regions, one to three probes for each | CA36D: CA35S's probes for the whole, enough probes | 552.68 (544.05-592.13) | 1207.40 | 2.38
+12 regions, one to three probes for each | in rotation, enough probes | 584.89 (581.99-830.31) | 1218.93 | 2.36
+12 regions, one to three probes for each | the smallest region first, enough probes | 590.86 (588.98-610.83) | 1226.65 | 2.36
+12 regions, one to three probes for each | the regions alone, in rotation, enough probes | 1874.60 (1859.23-1938.97) | 2457.67 | 2.37
+12 regions, one to three probes for each | the regions alone, the smallest first, enough probes | 1649.38 (1628.27-1682.95) | 2012.78 | 2.35
+the same mixed ones, and one that is blocked | CA36D: CA35S's probes for the whole, 8 probes | 331.29 (326.45-339.61) | 735.88 | 2.93
+the same mixed ones, and one that is blocked | in rotation, 8 probes | 341.96 (335.14-507.14) | 738.78 | 2.93
+the same mixed ones, and one that is blocked | the smallest region first, 8 probes | 335.23 (330.23-353.10) | 739.67 | 2.93
+the same mixed ones, and one that is blocked | CA36D: CA35S's probes for the whole, enough probes | 382.89 (373.31-388.01) | 844.06 | 2.93
+the same mixed ones, and one that is blocked | in rotation, enough probes | 789.36 (779.31-809.27) | 1719.98 | 2.93
+the same mixed ones, and one that is blocked | the smallest region first, enough probes | 799.90 (785.56-809.00) | 1729.19 | 2.93
+the same mixed ones, and one that is blocked | the regions alone, in rotation, enough probes | 2499.77 (2456.01-2534.13) | 3358.25 | 2.93
+the same mixed ones, and one that is blocked | the regions alone, the smallest first, enough probes | 2165.67 (2141.72-2310.62) | 2682.43 | 2.93
+the mixed ones, and the oldest block is in two of them | CA36D: CA35S's probes for the whole, 8 probes | 280.22 (275.32-286.37) | 620.65 | 2.45
+the mixed ones, and the oldest block is in two of them | in rotation, 8 probes | 286.94 (283.74-294.15) | 623.23 | 2.45
+the mixed ones, and the oldest block is in two of them | the smallest region first, 8 probes | 288.58 (284.74-292.02) | 624.11 | 2.46
+the mixed ones, and the oldest block is in two of them | CA36D: CA35S's probes for the whole, enough probes | 301.35 (297.56-315.71) | 666.35 | 2.46
+the mixed ones, and the oldest block is in two of them | in rotation, enough probes | 610.99 (597.43-620.89) | 1312.70 | 2.45
+the mixed ones, and the oldest block is in two of them | the smallest region first, enough probes | 610.86 (603.46-625.11) | 1319.40 | 2.45
+the mixed ones, and the oldest block is in two of them | the regions alone, in rotation, enough probes | 1985.59 (1959.42-2070.37) | 2456.80 | 2.46
+the mixed ones, and the oldest block is in two of them | the regions alone, the smallest first, enough probes | 1735.41 (1712.75-2262.78) | 1983.81 | 2.46
+the mixed ones, and the oldest block seems to be in two | CA36D: CA35S's probes for the whole, 8 probes | 123.25 (119.54-123.96) | 255.16 | 2.46
+the mixed ones, and the oldest block seems to be in two | in rotation, 8 probes | 288.85 (284.85-293.16) | 617.51 | 2.46
+the mixed ones, and the oldest block seems to be in two | the smallest region first, 8 probes | 289.03 (281.47-291.87) | 618.40 | 2.46
+the mixed ones, and the oldest block seems to be in two | CA36D: CA35S's probes for the whole, enough probes | 121.21 (116.59-123.34) | 255.16 | 2.46
+the mixed ones, and the oldest block seems to be in two | in rotation, enough probes | 618.63 (605.15-902.52) | 1301.16 | 2.46
+the mixed ones, and the oldest block seems to be in two | the smallest region first, enough probes | 613.37 (599.19-621.65) | 1306.91 | 2.46
+the mixed ones, and the oldest block seems to be in two | the regions alone, in rotation, enough probes | 2026.24 (1985.33-2101.85) | 2552.44 | 2.46
+the mixed ones, and the oldest block seems to be in two | the regions alone, the smallest first, enough probes | 1776.25 (1738.63-1836.86) | 2025.60 | 2.46
+14 + 13 + 13 planes | CA36D: CA35S's probes for the whole, enough probes | 695.07 (686.01-702.40) | 866.81 | 0.86
+14 + 13 + 13 planes | in rotation, enough probes | 695.54 (686.82-703.34) | 866.93 | 0.88
