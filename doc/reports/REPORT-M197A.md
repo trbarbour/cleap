@@ -36,5 +36,6 @@ Every other request does what it did before, with the same heartbeats (section 2
 ## 4. Limits
 
 - Only a query with choices has parts. Nothing changes for any other request: its search and its check share the fast way's limit.
-- If a found result's check fails, a later alternative may find another, and each such check can cost the table one more equal part. In step M197's records two results were found in one request twice, both at 10,000, and no found result's check failed at 50,000 or more. **No request is known whose table settles it after such a failed check**: step M212 looks for one.
+- **An answer of the table can be lost, near the limit at which the table just manages.** If a found result's check fails, the table has one equal part less than before, at most an eighth of the whole limit with two alternatives and a thirty-second with eight. None of the 222 requests shows it. Step M212 looked for one and found two, after the measurement above: step M186's `held3` and `held0`, each with seven easy alternatives without a result. `held3` is
+  answered by the table from about 11,000 with the old rule and from about 11,300 now, and `held0` from about 8,300 and 8,600. From 17,000 and 10,500 up the fast way answers both itself. The bound on it is `M186Policy.total_within`.
 - Nothing new is trusted. The rule decides only whether the check is made, and the kernel checks what the message says.
