@@ -476,6 +476,15 @@ theorem confirmFastAny_eq : confirmFastAny tbl ρ e w = confirmAny tbl ρ e w :=
 
 variable {tbl ρ e v w}
 
+/-- **Whether some line adds up more than 500 rows.** `sumF` recurses once for each row that a line adds up, about twice as deep as step M166's function, and reaches Lean's limit at about 1,000. The command asks this only after a stop at that limit, to see whether the function before could get further. No theorem depends on it. -/
+def longSum (w : Evidence) : Bool :=
+  let long (D : Derivation) : Bool := D.lines.any fun l => match l.how with
+    | .sum ps => !(ps.drop 500).isEmpty
+    | .div .. => false
+  match w with
+  | .guards D | .value D => long D
+  | .rule _ | .sum _ => false
+
 theorem confirm_of_fast (h : confirmFast tbl ρ e v w = true) : confirm tbl ρ e v w = true := (confirmFast_eq ..).symm.trans h
 theorem confirmAny_of_fast (h : confirmFastAny tbl ρ e w = true) : confirmAny tbl ρ e w = true := (confirmFastAny_eq ..).symm.trans h
 end

@@ -27,3 +27,9 @@ Conditions:
 5. No dense request needs more heartbeats. One that does is named.
 
 Budget: an hour and a half.
+
+## After the counted run: the stops again
+
+All 37 requests of part 1 kept their answers, but 23 were 0.5 to 1.3 s slower (`answers-first.txt`). In that version the check before ran after every stop at the recursion depth. In most of these requests a large public number is the reason, and both checks stop at it. Now it runs only if a line adds up more than 500 rows (`M203Fast.longSum`). Part 1 is run again with that version, by the same rules. The times of part 2 are from the first version, since nothing there stops at that depth.
+
+**Result.** The 23 are no longer slower. `computed-right-5001` was 114 ms slower, with 0.54 s and 0.83 s in its two runs. So the two requests that begin with `computed` were timed again, twelve runs each in the order before, now, now, before: `answers-repeated.txt` (command, request, three times in microseconds).

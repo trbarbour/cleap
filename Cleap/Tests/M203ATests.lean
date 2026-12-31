@@ -39,6 +39,9 @@ elab "#accepted_by " c:command : command => do
 #guard_msgs in
 #accepted_by #logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (longSum 1300 0)) as t
 
+/-- Whether there is such a line, in each kind of evidence. -/
+example : M203Fast.longSum (.guards (longSum 500 0)) = false ∧ M203Fast.longSum (.guards (longSum 501 0)) = true ∧ M203Fast.longSum (.value (longSum 501 0)) = true ∧ M203Fast.longSum (.rule (.inl (.freeN 4 [1, 1, 1]))) = false := by decide +kernel
+
 /- The words are those of the command before: right evidence, a wrong first line and a wrong last line, and evidence that is too deep for both checks. -/
 /--
 info: accepted, by [Quot.sound, propext]

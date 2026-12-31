@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step M203A: `#logic_neg_confirm` before and now. Outside the build and CI. PROTOCOL.md says what is claimed.
-#   LAKE_ARTIFACT_CACHE=false scripts/m203a/run.sh DIR
+#   LAKE_ARTIFACT_CACHE=false [M203A_PART=stops] scripts/m203a/run.sh DIR
 # Use a machine that does nothing else, with 16 GB. It takes about an hour.
 set -euo pipefail
 out=$(mkdir -p "$1" && cd "$1" && pwd)
@@ -16,7 +16,11 @@ stops before before-1
 stops now after-1
 stops now after-2
 stops before before-2
+for side in before-1 after-1 after-2 before-2; do
+  [ "$(wc -l < "$out/$side")" = 37 ] || { echo "$side doesn't have the 37 requests" >&2; exit 1; }
+done
 python3 -B "$here/m166a/answers.py" "$out" > "$out/answers.txt" || echo "a claim about the stops fails: $out/answers.txt" >&2
+if [ "${M203A_PART:-}" = stops ]; then exit; fi
 cd "$here/m121"
 lake build m121 KicsLean/Cleap.Bridge.M203Pieces KicsLean/Cleap.Bridge.M176Read KicsLean/Cleap.Bridge.M159Confirm KicsLean/Cleap.Bridge.M121Client KicsLean/Cleap.Bridge.M121Long KicsLean/Cleap.Bridge.M116Tests > /dev/null
 { sed '$d' "$here/m176/Runs.lean" | sed 's/^import Measure$/&\nimport Cleap.Bridge.M203Pieces/'; sed '$d' "$here/m195/Split.lean" | sed '$d'; cat "$here/m203/Pieces.lean"; } > "$out/Runs.lean"
