@@ -3,7 +3,7 @@
 
 Needs python-sat. Nothing in Lean relies on it: the kernel hasn't checked these refutations, and no proof is written.
 
-    python3 scripts/rep196/look.py --hard       the 14 classes of `classes` in REP196Star.lean that have two such fields, 5 minutes
+    python3 scripts/rep196/look.py --hard       the 13 classes of `classes` in REP196Star.lean that have two such fields, 5 minutes
     python3 scripts/rep196/look.py --common     all classes of step REP186A's patterns with two such fields or more, some hours
 
 The faces without g and without h are tight, so each is one of six known tables (step REP62). There are 172 ways to put two of them together
@@ -31,7 +31,7 @@ Face = tuple[int, str, tuple[str, ...]]  # the number of the way, the field that
 FIVE = "01234"
 
 HARD = ["156 256 356 456", "1256 1256 3456 3456", "01256 356 456 456", "01256 3456 356 456", "0156 2356 456 456", "0156 256 356 456",
-        "01256 256 3456 3456", "0156 2356 2456 3456", "01256 1256 3456 3456", "01256 0126 3456 3456", "01256 01256 3456 3456",
+        "01256 256 3456 3456", "0156 2356 2456 3456", "01256 1256 3456 3456", "01256 01256 3456 3456",
         "01256 01356 23456 456", "01256 0156 23456 3456", "01356 02456 1256 3456"]
 
 
@@ -168,6 +168,7 @@ def main() -> None:
     ways()  # once, before the processes start
     with Pool() as pool:
         for text in classes:
+            assert all("5" in w and "6" in w for w in text.split()), text  # they become g and h
             start = time.time()
             choices: dict[tuple[str, ...], list[tuple[str, tuple[str, ...]]]] = {}
             for place in permutations(FIVE):

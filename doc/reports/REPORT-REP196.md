@@ -10,7 +10,7 @@
 
 I call three such lists a star. Every one of the five patterns has a field whose face lacks just a star. In step REP186A's list, **125 of the 16,514 patterns** have such a field, so 16,389 are left (`patterns`, `remains`, `countLeft`). The other 120 have three or more fields in three lists. The note's tests already discard them, but without a proof in Lean.
 
-**By program only, 114 of the 117 patterns are impossible** (section 4). The remaining three weren't tried. Lean has checked none of this but the five patterns.
+**By program only, 102 of the 117 patterns are impossible** (section 4). The remaining 15 weren't tried. Lean has checked none of this but the five patterns.
 
 The bounds stay at 6,400 to 6,427.
 
@@ -36,7 +36,7 @@ The brief suggests the two tight faces and the order of the pairs. They aren't n
 
 ## 4. What a program finds about the other 112
 
-`scripts/rep196/look.py` tries the idea of the brief for the 14 classes in which two fields are in all four lists. The faces without these two are tight. There are 172 ways to put two tight faces together (step REP74), and 54 up to exchange and reading backwards. For each way, and each choice of which fields the other five are, a solver looks for the face without one of the five. In such a face, only the tails with both common fields are open.
+`scripts/rep196/look.py` tries the idea of the brief for the 13 classes in which two fields are in all four lists. The faces without these two are tight. There are 172 ways to put two tight faces together (step REP74), and 54 up to exchange and reading backwards. For each way, and each choice of which fields the other five are, a solver looks for the face without one of the five. In such a face, only the tails with both common fields are open.
 
 | Fields of the four lists | Choices | Left | Searches |
 | --- | ---: | ---: | ---: |
@@ -49,17 +49,16 @@ The brief suggests the two tight faces and the order of the pairs. They aren't n
 | `01256`, `256`, `3456`, `3456` | 1,620 | 0 | 3,240 |
 | `0156`, `2356`, `2456`, `3456` | 540 | 0 | 1,080 |
 | `01256`, `1256`, `3456`, `3456` | 1,620 | 0 | 1,700 |
-| `01256`, `0126`, `3456`, `3456` | 540 | 0 | 2,653 |
-| `01256`, `01256`, `3456`, `3456` | 540 | 0 | 0 |
+| `01256`, `01256`, `3456`, `3456` | 540 | 0 | 2,653 |
 | `01256`, `01356`, `23456`, `456` | 1,620 | 0 | 5,940 |
 | `01256`, `0156`, `23456`, `3456` | 810 | 0 | 4,006 |
 | `01356`, `02456`, `1256`, `3456` | 1,620 | 0 | 3,240 |
 
-**No choice is left in any of the 14 classes.** So 114 of the 117 patterns are impossible, if the program and the solver are right. It took 34,830 searches and eight minutes. The searches are counted once, where they first occur.
+**No choice is left in any of the 13 classes.** So 102 of the 117 patterns are impossible, if the program and the solver are right. It took 34,830 searches and eight minutes. The searches are counted once, where they first occur.
 
 Each search takes a small fraction of a second. **This isn't a proof**, and the solver isn't checked. As controls the program finds a table for step REP150's pair `012` and `345`, and one for a star with five fields.
 
-The class `0126, 0126, 3456, 3456`, with three patterns, has only one field in all lists. It would need another start.
+The classes `0126, 0126, 3456, 3456`, with three patterns, and `01256, 0126, 3456, 3456`, with twelve, have only one field in all lists. They would need another start.
 
 ## 5. Controls
 
@@ -72,7 +71,7 @@ The class `0126, 0126, 3456, 3456`, with three patterns, has only one field in a
 
 ## 6. What is not met
 
-**First unmet obligation**: the other 112 patterns in Lean. The 13 classes of section 4 look within reach. Each would need its choices of tight faces, as in step REP184's `Board`, and short certificates.
+**First unmet obligation**: the other 112 patterns in Lean. The other 11 classes of section 4, with 97 of them, look within reach. Each would need its choices of tight faces, as in step REP184's `Board`, and short certificates.
 
 The 117 patterns themselves are input from the note's replay. That the other patterns with at most two such fields are impossible is the matter of steps REP191 to REP195.
 
