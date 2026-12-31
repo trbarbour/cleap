@@ -1,17 +1,16 @@
 import Cleap.Bridge.M166Rows
 
 /-!
-# Cleap.Bridge.M203Fast: the check of a derivation, written for the kernel, and put together from pieces (step M203, an experiment)
+# Cleap.Bridge.M203Fast: the check of a derivation, written for the kernel (step M203)
 
 doc/TASK-LEAN-AFTER-1508.md M203; doc/reports/REPORT-M203.md. The kernel's check of long evidence (`M166Rows.rowCheck`) spends most of its time on finding rows by their position in a list, and on the position of each unknown, which it counts out by a recursive function.
 
 * **The same functions for the kernel**, written with recursors, as step M150 did for `scanRaw`: `vixF`, `placeF`, `gatherF`, `rowsF`, `addToF`, `lineF`. Each has a theorem that it is the function that it stands for.
 * `Tree`, `grow`, `Tree.at`: rows in a tree, so that a position is found in as many steps as the tree is deep. `at_grow`: it is the list's.
-* `linesF`: the lines from a number on. `linesF_eq`: **it accepts what `rowFirst` accepts.** `linesF_append`: it can be cut anywhere.
+* `linesF`: the lines from a number on. `linesF_eq`: **it accepts what `rowFirst` accepts.**
 * `rowCheckF`, `confirmFast`, `confirmFastAny`: the whole check as one computation. `confirmFast_eq`, `confirmFastAny_eq`: **they are step M19's.**
-* `rowCheck_of_pieces`, `rowCheck_of_split`: the whole check from lemmas about its pieces, with these functions and with those of step M166.
 
-**No rule, table or public command reads this module.**
+**`#logic_neg_confirm` has the kernel compute `confirmFast` since step M203A** (doc/reports/REPORT-M203A.md). `M203Cuts` puts the same check together from lemmas about its pieces, which no public command does.
 -/
 
 namespace Cleap.Bridge.M203Fast
@@ -81,16 +80,16 @@ noncomputable def leadF (n : Nat) (pub : Nat → Int) (fuel : Nat) : {Δ : Ctx} 
 theorem leadF_eq (n : Nat) (pub : Nat → Int) : ∀ (fuel : Nat) {Δ : Ctx} {c : Ty} (e : Tm Δ c), leadF n pub fuel e = atomsThin n pub (AbsRules.leadAtoms e)
   | 0, _, _, _ => rfl
   | fuel + 1, _, _, e => by
-    show (match e with | .guard (.atom r ts k) e => withRows r (gatherF n ts, pubF n pub k ts) (leadF n pub fuel e) | _ => []) = _
-    split
-    · rename_i r ts k e
-      rw [leadF_eq n pub fuel e, gatherF_eq, pubF_eq]
-      cases r <;> rfl
-    · rename_i h
-      unfold AbsRules.leadAtoms
-      split
-      · rename_i r ts k e; exact absurd rfl (h r ts k e)
-      · rfl
+    -- By constructors: `split` would leave equations of 4 MB for the two matches.
+    cases e with
+    | guard c e =>
+      cases c with
+      | atom r ts k =>
+        show withRows r (gatherF n ts, pubF n pub k ts) (leadF n pub fuel e) = atomsThin n pub (AbsRules.leadAtoms (.guard (.atom r ts k) e))
+        rw [leadF_eq n pub fuel e, gatherF_eq, pubF_eq]
+        cases r <;> rfl
+      | _ => rfl
+    | _ => rfl
 
 /-- More guards than any query has. -/
 def many : Nat := 100000
@@ -105,13 +104,14 @@ noncomputable def rowsF (pub : Nat → Int) (fuel : Nat) : {Δ : Ctx} → {c : T
 theorem rowsF_eq (pub : Nat → Int) : ∀ (fuel : Nat) {Δ : Ctx} {c : Ty} (e : Tm Δ c) (n : Nat), rowsF pub fuel e n = thinRows pub n e
   | 0, _, _, _, _ => rfl
   | fuel + 1, _, _, e, n => by
-    show (match e with | .let_ (a := .nat) .free b => rowsF pub fuel b (Nat.succ n) | e => (n, leadF n pub many e)) = _
-    split
-    · rename_i b
-      rw [rowsF_eq pub fuel b, thinRows]
-    · rename_i e h
-      rw [leadF_eq, thinRows]
-      exact h
+    cases e with
+    | @let_ _ a _ x b =>
+      cases a with
+      | nat => cases x with
+        | free => exact rowsF_eq pub fuel b (n + 1)
+        | _ => exact congrArg (Prod.mk n) (leadF_eq n pub many _)
+      | _ => exact congrArg (Prod.mk n) (leadF_eq n pub many _)
+    | _ => exact congrArg (Prod.mk n) (leadF_eq n pub many _)
 
 /-! ## Rows in a tree -/
 
@@ -376,26 +376,6 @@ theorem linesF_eq (hR : Holds d R rs) (hT : Holds d T (ls.map (·.says))) : ∀ 
       (match thinWrong n (rowFind n rs ls i) l with | some w => some (Refused.line i w) | none => rowFirst n rs ls (i + 1) part).isNone
     rw [lineF_eq (n := n) (srcF_eq hR hT i), linesF_eq hR hT (i + 1) part]
     cases thinWrong n (rowFind n rs ls i) l <;> rfl
-
-/-- **The lines may be cut anywhere.** `j` is the number of the first line of the second part. -/
-theorem linesF_append {b : List ThinLine} : ∀ {a : List ThinLine} {i j : Nat}, linesF n d R T a i = true → Nat.add i a.length = j → linesF n d R T b j = true → linesF n d R T (a ++ b) i = true
-  | [], _, _, _, rfl, h => h
-  | l :: a, i, j, h, hj, hb => by
-    have h := two_iff.mp h
-    refine two_iff.mpr ⟨h.1, linesF_append h.2 (Eq.trans ?_ hj) hb⟩
-    show i + 1 + a.length = i + (a.length + 1)
-    omega
-
-/-- Step M166's lines may be cut anywhere too. -/
-theorem rowFirst_append {b : List ThinLine} : ∀ {a : List ThinLine} {i j : Nat}, rowFirst n rs ls i a = none → Nat.add i a.length = j → rowFirst n rs ls j b = none → rowFirst n rs ls i (a ++ b) = none
-  | [], _, _, _, rfl, h => h
-  | l :: a, i, j, h, hj, hb => by
-    unfold rowFirst at h
-    show rowFirst n rs ls i (l :: (a ++ b)) = none
-    unfold rowFirst
-    split at h
-    · cases h
-    · exact rowFirst_append h (Eq.trans (by show i + 1 + a.length = i + (a.length + 1); omega) hj) hb
 end
 
 /-- Whether the last row can't be satisfied. -/
@@ -498,55 +478,6 @@ variable {tbl ρ e v w}
 
 theorem confirm_of_fast (h : confirmFast tbl ρ e v w = true) : confirm tbl ρ e v w = true := (confirmFast_eq ..).symm.trans h
 theorem confirmAny_of_fast (h : confirmFastAny tbl ρ e w = true) : confirmAny tbl ρ e w = true := (confirmFastAny_eq ..).symm.trans h
-
-/-! ## The whole check from its pieces -/
-
-/-- **From lemmas about pieces**: the rows of the request are those of the tree `R`, the lines without their zeros are `ls`, `T` has their rows, all lines follow, and the last row can't hold. The premise about the lines is put together with `linesF_append`. -/
-theorem rowCheck_of_pieces {n d : Nat} {rs : List Thin} {D : Derivation} {dense : Option Refused} {R T : Tree Thin} {ls : List ThinLine} (hR : Holds d R rs) (hL : thinLines (scanFast n) D.lines = some ls)
-    (hT : Holds d T (ls.map (·.says))) (h : linesF n d R T ls 0 = true) (hE : lastF n d R T ls.length D.last = true) : (checkRowsWith (scanFast n) n rs D dense).isNone = true := by
-  unfold checkRowsWith
-  rw [hL]
-  show (rowCheck n rs ⟨ls, D.last⟩).isNone = true
-  rw [rowCheck_none]
-  exact Bool.and_eq_true_iff.mpr ⟨(linesF_eq hR hT 0 ls).symm.trans h, (lastF_eq (E := ⟨ls, D.last⟩) hR hT).symm.trans hE⟩
-
-/-- The same with step M166's own functions. -/
-theorem rowCheck_of_split {n : Nat} {rs : List Thin} {D : Derivation} {dense : Option Refused} {ls : List ThinLine} (hL : thinLines (scanFast n) D.lines = some ls)
-    (h : rowFirst n rs ls 0 ls = none) (hE : rowLast n rs ⟨ls, D.last⟩ = none) : (checkRowsWith (scanFast n) n rs D dense).isNone = true := by
-  unfold checkRowsWith
-  rw [hL]
-  show (rowCheck n rs ⟨ls, D.last⟩).isNone = true
-  rw [rowCheck_none, h, hE]; rfl
-
-/-- The rows of evidence about the guards, as a tree. -/
-theorem guards_of_pieces {n d : Nat} {D : Derivation} {R T : Tree Thin} {ls : List ThinLine} (hn : (guardRowsF ρ e).1 = n) (hR : Holds d R (guardRowsF ρ e).2) (hL : thinLines (scanFast n) D.lines = some ls)
-    (hT : Holds d T (ls.map (·.says))) (h : linesF n d R T ls 0 = true) (hE : lastF n d R T ls.length D.last = true) : (Evidence.guards D).ok ρ e v = true := by
-  subst hn
-  rw [← okRows_eq]
-  unfold okRows checkGuardRows; dsimp only
-  rw [← rowsF_eq (numIx ρ) many e 0]
-  exact rowCheck_of_pieces hR hL hT h hE
-
-theorem value_of_pieces {n d : Nat} {D : Derivation} {R T : Tree Thin} {ls : List ThinLine} (hn : (valueRowsF ρ e v).1 = n) (hR : Holds d R (valueRowsF ρ e v).2) (hL : thinLines (scanFast n) D.lines = some ls)
-    (hT : Holds d T (ls.map (·.says))) (h : linesF n d R T ls 0 = true) (hE : lastF n d R T ls.length D.last = true) : (Evidence.value D).ok ρ e v = true := by
-  subst hn
-  rw [← okRows_eq]
-  unfold okRows checkValueRows; dsimp only
-  rw [← rowsF_eq (numIx ρ) many e 0]
-  exact rowCheck_of_pieces hR hL hT h hE
-
-/-- With step M166's rows and lines, as they are. -/
-theorem guards_of_split {n : Nat} {rs : List Thin} {D : Derivation} {ls : List ThinLine} (hR : thinRows (numIx ρ) 0 e = (n, rs)) (hL : thinLines (scanFast n) D.lines = some ls)
-    (h : rowFirst n rs ls 0 ls = none) (hE : rowLast n rs ⟨ls, D.last⟩ = none) : (Evidence.guards D).ok ρ e v = true := by
-  rw [← okRows_eq]
-  unfold okRows checkGuardRows; dsimp only
-  rw [hR]
-  exact rowCheck_of_split hL h hE
-
-/-- The table has the rule, and the evidence checks: that is `confirm`. -/
-theorem confirm_of_ok (hr : decide (w.root ∈ tbl.names) = true) (h : w.ok ρ e v = true) : confirm tbl ρ e v w = true := Bool.and_eq_true_iff.mpr ⟨hr, h⟩
-theorem confirmAny_of_ok (hr : decide (w.root ∈ tbl.names) = true) (hs : w.scope = .noResult) (h : w.ok ρ e .bot = true) : confirmAny tbl ρ e w = true :=
-  Bool.and_eq_true_iff.mpr ⟨decide_eq_true hs, confirm_of_ok hr h⟩
 end
 
 end Cleap.Bridge.M203Fast
