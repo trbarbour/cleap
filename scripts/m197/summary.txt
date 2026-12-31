@@ -1,0 +1,102 @@
+## Step M193's requests, with the command's rule
+
+another text of `left` than of the command: none
+another verdict than in step M193A's record: none
+  200,000, left: 0 without an answer: 
+  100,000, left: 0 without an answer: 
+  50,000, left: 0 without an answer: 
+  20,000, left: 16 without an answer: a result was found and not checked 14; a search ended at a limit of its own 2
+  10,000, left: 44 without an answer: the request wasn't read in time 24; a result was found and not checked 18; a search ended at a limit of its own 2
+  5,000, left: 55 without an answer: the request wasn't read in time 47; a result was found and not checked 6; a search ended at a limit of its own 2
+
+## All 222 requests
+
+wrong: none; lost: none; another verdict: none; `left` has another text than the command: none
+
+M193, 149 requests: 200,000: 129 -> 129; 100,000: 129 -> 129; 50,000: 129 -> 129; 20,000: 113 -> 126; 10,000: 85 -> 97; 5,000: 74 -> 76
+place, 18 requests: 200,000: 18 -> 18; 100,000: 18 -> 18; 50,000: 18 -> 18; 20,000: 13 -> 18; 10,000: 6 -> 15; 5,000: 0 -> 6
+unread, 14 requests: 200,000: 14 -> 14; 100,000: 14 -> 14; 50,000: 14 -> 14; 20,000: 10 -> 14; 10,000: 4 -> 12; 5,000: 0 -> 6
+two, 20 requests: 200,000: 18 -> 18; 100,000: 18 -> 18; 50,000: 18 -> 18; 20,000: 9 -> 18; 10,000: 0 -> 15; 5,000: 1 -> 7
+table, 7 requests: 200,000: 0 -> 0; 100,000: 0 -> 0; 50,000: 0 -> 0; 20,000: 0 -> 0; 10,000: 0 -> 0; 5,000: 0 -> 0
+both, 7 requests: 200,000: 7 -> 7; 100,000: 7 -> 7; 50,000: 7 -> 7; 20,000: 5 -> 7; 10,000: 2 -> 6; 5,000: 0 -> 3
+value, 7 requests: 200,000: 6 -> 6; 100,000: 6 -> 6; 50,000: 6 -> 6; 20,000: 5 -> 6; 10,000: 3 -> 5; 5,000: 1 -> 3
+200,000: gained 0: none
+    another text, the same verdict, 0: none
+100,000: gained 0: none
+    another text, the same verdict, 0: none
+50,000: gained 0: none
+    another text, the same verdict, 0: none
+20,000: gained 34: yes_2_0(6), yes_2_1(6), yes_2_01(6), yes_4_0(6), yes_4_2(6), yes_4_3(6), yes_4_0123(6), yes_8_0(6), yes_8_4(6), yes_8_7(6), yes_8_01234567(6), held4_4_2(6), held5_4_3(6), place_easy_easy_held4_easy(6), place_easy_easy_easy_held4(6), place_held5_easy_easy_easy(6), place_easy_easy_held5_easy(6), place_easy_easy_easy_held5(6), unread_unread_yes_easy(6), unread_yes_easy_unread(6), unread_unread_held5_easy(6), unread_held5_easy_unread(6), two_held6_held0_easy(6), two_held7_held1_easy(6), two_held9_held3_easy(6), two_held10_held4_easy(6), two_easy_held4_held10(6), two_held11_held5_easy(6), two_easy_held5_held11(6), two_yes_held0(6), two_held4_held5(6), both_yes_easy_unreadWith(6), both_held5_easy_unreadWith(6), value_easy_held4_easy_easy(6)=1
+    another text, the same verdict, 30: yes_2_0(4), yes_4_0(4), yes_8_0(4), held0_4_2(6), held0_8_6(6), held3_4_0(6), held3_8_3(6), held4_8_1(6), place_held0_easy_easy_easy(6), place_easy_easy_held0_easy(6), place_easy_easy_easy_held0(6), place_held3_easy_easy_easy(6), place_easy_easy_held3_easy(6), place_easy_easy_easy_held3(6), place_held4_easy_easy_easy(6), unread_unread_held0_easy(6), unread_held0_easy_unread(6), unread_unread_held3_easy(6), unread_held3_easy_unread(6), unread_unread_held4_easy(6), unread_held4_easy_unread(6), two_easy_held0_held6(6), two_easy_held3_held9(6), two_held0_held1(6), two_held2_held3(6), two_held3_held4(6), both_held0_easy_unreadWith(6), both_held3_easy_unreadWith(6), both_held4_easy_unreadWith(6), value_easy_held3_easy_easy(6)=0
+10,000: gained 50: yes_2_0(6), yes_2_1(6), yes_2_01(6), yes_4_0(6), yes_4_2(6), yes_4_3(6), yes_4_0123(6), yes_8_01234567(6), held2_4_3(6), held2_8_1(6), held3_4_0(6), held4_4_2(6), place_held2_easy_easy_easy(6), place_easy_easy_held2_easy(6), place_easy_easy_easy_held2(6), place_held3_easy_easy_easy(6), place_easy_easy_held3_easy(6), place_easy_easy_easy_held3(6), place_held4_easy_easy_easy(6), place_easy_easy_held4_easy(6), place_easy_easy_easy_held4(6), unread_unread_yes_easy(6), unread_yes_easy_unread(6), unread_unread_held2_easy(6), unread_held2_easy_unread(6), unread_unread_held3_easy(6), unread_held3_easy_unread(6), unread_unread_held4_easy(6), unread_held4_easy_unread(6), two_held6_held0_easy(6), two_easy_held0_held6(6), two_held7_held1_easy(6), two_easy_held1_held7(6), two_held8_held2_easy(6), two_easy_held2_held8(6), two_held9_held3_easy(6), two_easy_held3_held9(6), two_held10_held4_easy(6), two_easy_held4_held10(6), two_yes_held0(6), two_held0_held1(6), two_held1_held2(6), two_held2_held3(6), two_held3_held4(6), both_yes_easy_unreadWith(6), both_held2_easy_unreadWith(6), both_held3_easy_unreadWith(6), both_held4_easy_unreadWith(6), value_easy_held3_easy_easy(6)=0, value_easy_held4_easy_easy(6)=1
+    another text, the same verdict, 17: yes_2_0(4), yes_4_0(4), held0_4_2(6), held1_4_3(6), held1_8_1(6), place_held0_easy_easy_easy(6), place_easy_easy_held0_easy(6), place_easy_easy_easy_held0(6), place_held1_easy_easy_easy(6), place_easy_easy_held1_easy(6), place_easy_easy_easy_held1(6), unread_unread_held0_easy(6), unread_held0_easy_unread(6), unread_unread_held1_easy(6), unread_held1_easy_unread(6), both_held0_easy_unreadWith(6), both_held1_easy_unreadWith(6)
+5,000: gained 25: held1_4_3(6), held2_4_3(6), place_held1_easy_easy_easy(6), place_easy_easy_held1_easy(6), place_easy_easy_easy_held1(6), place_held2_easy_easy_easy(6), place_easy_easy_held2_easy(6), place_easy_easy_easy_held2(6), unread_unread_held0_easy(6), unread_held0_easy_unread(6), unread_unread_held1_easy(6), unread_held1_easy_unread(6), unread_unread_held2_easy(6), unread_held2_easy_unread(6), two_held7_held1_easy(6), two_easy_held1_held7(6), two_held8_held2_easy(6), two_easy_held2_held8(6), two_held0_held1(6), two_held1_held2(6), both_held0_easy_unreadWith(6), both_held1_easy_unreadWith(6), both_held2_easy_unreadWith(6), value_easy_held1_easy_easy(6)=40, value_easy_held2_easy_easy(6)=7
+    another text, the same verdict, 0: none
+
+## Reasons, new requests
+
+  200,000, left: 0 without an answer: 
+  200,000, share: 0 without an answer: 
+  100,000, left: 0 without an answer: 
+  100,000, share: 0 without an answer: 
+  50,000, left: 0 without an answer: 
+  50,000, share: 0 without an answer: 
+  20,000, left: 21 without an answer: a result was found and not checked 21
+  20,000, share: 0 without an answer: 
+  10,000, left: 48 without an answer: a result was found and not checked 38; the request wasn't read in time 10
+  10,000, share: 10 without an answer: the request wasn't read in time 10
+  5,000, left: 61 without an answer: the request wasn't read in time 35; a result was found and not checked 26
+  5,000, share: 38 without an answer: the request wasn't read in time 35; a result was found and not checked 3
+
+## Reasons, all
+
+  200,000, left: 0 without an answer: 
+  200,000, share: 0 without an answer: 
+  100,000, left: 0 without an answer: 
+  100,000, share: 0 without an answer: 
+  50,000, left: 0 without an answer: 
+  50,000, share: 0 without an answer: 
+  20,000, left: 37 without an answer: a result was found and not checked 35; a search ended at a limit of its own 2
+  20,000, share: 3 without an answer: a search ended at a limit of its own 2; a result was found and not checked 1
+  10,000, left: 92 without an answer: a result was found and not checked 56; the request wasn't read in time 34; a search ended at a limit of its own 2
+  10,000, share: 42 without an answer: the request wasn't read in time 34; a result was found and not checked 6; a search ended at a limit of its own 2
+  5,000, left: 116 without an answer: the request wasn't read in time 82; a result was found and not checked 32; a search ended at a limit of its own 2
+  5,000, share: 91 without an answer: the request wasn't read in time 82; a result was found and not checked 7; a search ended at a limit of its own 2
+
+## The table
+
+  200,000: asked 32 -> 32; with an answer before 2, of these not needed now 0, the same now 2, lost 0
+  100,000: asked 32 -> 32; with an answer before 2, of these not needed now 0, the same now 2, lost 0
+  50,000: asked 32 -> 32; with an answer before 2, of these not needed now 0, the same now 2, lost 0
+  20,000: asked 94 -> 33; with an answer before 27, of these not needed now 27, the same now 0, lost 0
+  10,000: asked 147 -> 82; with an answer before 25, of these not needed now 15, the same now 10, lost 0
+  5,000: asked 162 -> 137; with an answer before 16, of these not needed now 0, the same now 16, lost 0
+
+## What the parts use, in thousands of heartbeats
+
+  200,000, left: 729 searches, 4 over by up to 5,259; 112 found, {'accepted': 112}; the check had at least 34,989, used at most 1,035, over by up to 0; the kernel's own count at most 911 of 50,000
+  200,000, share: 729 searches, 4 over by up to 5,259; 112 found, {'accepted': 112}; the check had at least 34,983, used at most 1,035, over by up to 0; the kernel's own count at most 911 of 50,000
+  100,000, left: 729 searches, 14 over by up to 8,384; 112 found, {'accepted': 112}; the check had at least 9,990, used at most 1,035, over by up to 0; the kernel's own count at most 911 of 25,000
+  100,000, share: 729 searches, 14 over by up to 8,384; 112 found, {'accepted': 112}; the check had at least 9,990, used at most 1,035, over by up to 0; the kernel's own count at most 911 of 25,000
+  50,000, left: 729 searches, 39 over by up to 9,946; 112 found, {'accepted': 112}; the check had at least 1,562, used at most 1,035, over by up to 0; the kernel's own count at most 911 of 12,500
+  50,000, share: 729 searches, 39 over by up to 9,946; 112 found, {'accepted': 112}; the check had at least 1,562, used at most 1,035, over by up to 0; the kernel's own count at most 911 of 12,500
+  20,000, left: 824 searches, 149 over by up to 10,884; 128 found, {'stopped': 78, 'accepted': 50}; the check had at least 0, used at most 286, over by up to 0; the kernel's own count at most 813 of 5,000
+  20,000, share: 731 searches, 133 over by up to 10,884; 112 found, {'accepted': 111, 'stopped': 1}; the check had at least 625, used at most 1,033, over by up to 2; the kernel's own count at most 911 of 5,000
+  10,000, left: 644 searches, 121 over by up to 9,981; 101 found, {'stopped': 88, 'accepted': 13}; the check had at least 0, used at most 174, over by up to 0; the kernel's own count at most 299 of 2,500
+  10,000, share: 556 searches, 105 over by up to 9,981; 88 found, {'accepted': 78, 'stopped': 10}; the check had at least 312, used at most 578, over by up to 2; the kernel's own count at most 490 of 2,500
+  5,000, left: 425 searches, 102 over by up to 7,617; 37 found, {'accepted': 3, 'stopped': 34}; the check had at least 0, used at most 120, over by up to 0; the kernel's own count at most 299 of 1,250
+  5,000, share: 398 searches, 99 over by up to 7,617; 35 found, {'accepted': 28, 'stopped': 7}; the check had at least 156, used at most 321, over by up to 7; the kernel's own count at most 300 of 1,250
+
+## The bound
+
+  left: the parts used at most 96% of it (open_8_01234567(6) at 20,000), in 1154 runs; at most 460% of the whole limit, with what they were over
+  share: the parts used at most 96% of it (open_8_01234567(6) at 20,000), in 1154 runs; at most 460% of the whole limit, with what they were over
+
+## Times, medians of three, quiet
+
+another reply, 20,000, 64 requests: command middle 2034 ms, most 5288 ms, all 131.3 s; left middle 2091 ms, most 5641 ms, all 132.0 s; share middle 907 ms, most 1798 ms, all 62.4 s
+  more than 100 ms slower: yes_4_0(4) 963 -> 1083; more than 100 ms faster: 61
+by lot, 20,000, 20 requests: command middle 271 ms, most 949 ms, all 7.1 s; left middle 277 ms, most 935 ms, all 6.9 s; share middle 278 ms, most 922 ms, all 7.1 s
+  more than 100 ms slower: none; more than 100 ms faster: 0
+by lot, 200,000, 20 requests: command middle 276 ms, most 931 ms, all 7.3 s; left middle 284 ms, most 853 ms, all 7.0 s; share middle 284 ms, most 930 ms, all 7.2 s
+  more than 100 ms slower: none; more than 100 ms faster: 0

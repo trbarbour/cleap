@@ -1,0 +1,9 @@
+# Step CA36H: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA36H/Carried.agda
+clients/CA36H/Controls.agda
+clients/CA36H/Follow.agda
+clients/CA36H/FollowRight.agda
+clients/CA36H/Right.agda
+# Executable support, imported by none of them and without Agda.Builtin.Strict: clients/CA36H/Program.agda
+# Outside both classes, since it does input and output: ca36h/Main.agda

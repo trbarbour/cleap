@@ -1,0 +1,610 @@
+round,request,way,elapsed ms,allocated MB
+1,"the same twelve, and a block in two of them","CA35S, no probes",158.428,192.297
+1,"the same twelve, and a block in two of them","by region, no probes",156.896,193.220
+1,"the same twelve, and a block in two of them","CA35S, 8 probes",187.881,228.192
+1,"the same twelve, and a block in two of them","by region, 8 probes",188.673,229.116
+1,"the same twelve, and a block in two of them","CA35S, enough probes",182.584,228.193
+1,"the same twelve, and a block in two of them","by region, enough probes",188.510,229.117
+1,"the same, and 1 more in which four share too much","CA35S, no probes",182.558,228.739
+1,"the same, and 1 more in which four share too much","by region, no probes",182.311,229.695
+1,"the same, and 1 more in which four share too much","CA35S, 8 probes",248.377,314.820
+1,"the same, and 1 more in which four share too much","by region, 8 probes",316.350,315.766
+1,"the same, and 1 more in which four share too much","CA35S, enough probes",243.007,314.821
+1,"the same, and 1 more in which four share too much","by region, enough probes",248.029,315.767
+1,14 + 13 + 13 planes,"CA35S, no probes",1063.545,862.756
+1,14 + 13 + 13 planes,"by region, no probes",1038.682,862.756
+1,14 + 13 + 13 planes,"CA35S, 8 probes",1074.410,866.813
+1,14 + 13 + 13 planes,"by region, 8 probes",1233.169,866.813
+1,14 + 13 + 13 planes,"CA35S, enough probes",1101.800,866.814
+1,14 + 13 + 13 planes,"by region, enough probes",1164.722,866.814
+1,these planes beside a triangle and a block that crosses it,"CA35S, no probes",1340.481,1324.363
+1,these planes beside a triangle and a block that crosses it,"by region, no probes",1475.875,1324.363
+1,these planes beside a triangle and a block that crosses it,"CA35S, 8 probes",1532.914,1328.456
+1,these planes beside a triangle and a block that crosses it,"by region, 8 probes",1379.498,1328.457
+1,these planes beside a triangle and a block that crosses it,"CA35S, enough probes",1363.784,1328.457
+1,these planes beside a triangle and a block that crosses it,"by region, enough probes",1357.863,1328.457
+1,13 triangles and a block that crosses them,"CA35S, no probes",27.019,34.550
+1,13 triangles and a block that crosses them,"by region, no probes",26.333,34.550
+1,13 triangles and a block that crosses them,"CA35S, 8 probes",26.773,34.550
+1,13 triangles and a block that crosses them,"by region, 8 probes",29.762,34.550
+1,13 triangles and a block that crosses them,"CA35S, enough probes",25.924,34.550
+1,13 triangles and a block that crosses them,"by region, enough probes",26.503,34.550
+1,13 triangles and a block that shows everything,"CA35S, no probes",11.794,14.422
+1,13 triangles and a block that shows everything,"by region, no probes",12.316,14.422
+1,13 triangles and a block that shows everything,"CA35S, 8 probes",11.829,14.422
+1,13 triangles and a block that shows everything,"by region, 8 probes",11.483,14.422
+1,13 triangles and a block that shows everything,"CA35S, enough probes",11.427,14.422
+1,13 triangles and a block that shows everything,"by region, enough probes",11.664,14.422
+1,1 triangle and a block that crosses them,"CA35S, no probes",1.675,1.454
+1,1 triangle and a block that crosses them,"by region, no probes",2.173,1.454
+1,1 triangle and a block that crosses them,"CA35S, 8 probes",1.733,1.454
+1,1 triangle and a block that crosses them,"by region, 8 probes",1.787,1.454
+1,1 triangle and a block that crosses them,"CA35S, enough probes",1.910,1.455
+1,1 triangle and a block that crosses them,"by region, enough probes",1.918,1.455
+1,"12 blocks, each two share something and no three","CA35S, no probes",40.406,152.914
+1,"12 blocks, each two share something and no three","by region, no probes",39.769,152.914
+1,"12 blocks, each two share something and no three","CA35S, 8 probes",39.007,152.914
+1,"12 blocks, each two share something and no three","by region, 8 probes",41.292,152.914
+1,"12 blocks, each two share something and no three","CA35S, enough probes",40.316,152.914
+1,"12 blocks, each two share something and no three","by region, enough probes",44.353,152.914
+1,"24 blocks, each two share something and no three","CA35S, no probes",1265.676,3931.823
+1,"24 blocks, each two share something and no three","by region, no probes",1249.773,3931.823
+1,"24 blocks, each two share something and no three","CA35S, 8 probes",1155.604,3931.823
+1,"24 blocks, each two share something and no three","by region, 8 probes",1164.478,3931.823
+1,"24 blocks, each two share something and no three","CA35S, enough probes",1291.516,3931.824
+1,"24 blocks, each two share something and no three","by region, enough probes",1706.564,3931.824
+1,a wheel of 39 blocks and a hub,"CA35S, no probes",53.706,122.548
+1,a wheel of 39 blocks and a hub,"by region, no probes",55.607,122.548
+1,a wheel of 39 blocks and a hub,"CA35S, 8 probes",52.551,122.548
+1,a wheel of 39 blocks and a hub,"by region, 8 probes",49.860,122.548
+1,a wheel of 39 blocks and a hub,"CA35S, enough probes",94.000,122.548
+1,a wheel of 39 blocks and a hub,"by region, enough probes",52.637,122.548
+1,40 blocks with two images,"CA35S, no probes",16.541,21.872
+1,40 blocks with two images,"by region, no probes",17.129,21.872
+1,40 blocks with two images,"CA35S, 8 probes",16.100,21.872
+1,40 blocks with two images,"by region, 8 probes",16.774,21.872
+1,40 blocks with two images,"CA35S, enough probes",18.054,21.872
+1,40 blocks with two images,"by region, enough probes",16.066,21.872
+1,odd sums,"CA35S, no probes",1.338,0.443
+1,odd sums,"by region, no probes",1.333,0.444
+1,odd sums,"CA35S, 8 probes",1.342,0.449
+1,odd sums,"by region, 8 probes",1.124,0.451
+1,odd sums,"CA35S, enough probes",1.221,0.449
+1,odd sums,"by region, enough probes",1.323,0.451
+1,four in a row,"CA35S, no probes",1.587,0.443
+1,four in a row,"by region, no probes",1.256,0.445
+1,four in a row,"CA35S, 8 probes",1.663,0.450
+1,four in a row,"by region, 8 probes",1.507,0.451
+1,four in a row,"CA35S, enough probes",1.549,0.450
+1,four in a row,"by region, enough probes",1.315,0.452
+1,14 + 13 + 13 planes,"CA35S, credit 300",59.844,51.558
+1,14 + 13 + 13 planes,"by region, credit 300",59.961,51.671
+1,start and stop,-,0.714,0.073
+1,"12 regions, one probe for each","CA35S, no probes",142.707,179.863
+1,"12 regions, one probe for each","by region, no probes",147.949,180.725
+1,"12 regions, one probe for each","CA35S, 8 probes",356.607,441.675
+1,"12 regions, one probe for each","by region, 8 probes",361.112,442.583
+1,"12 regions, one probe for each","CA35S, enough probes",483.027,572.766
+1,"12 regions, one probe for each","by region, enough probes",455.841,572.766
+2,"the same, and 1 more in which four share too much","by region, no probes",188.021,229.695
+2,"the same, and 1 more in which four share too much","CA35S, 8 probes",255.267,314.820
+2,"the same, and 1 more in which four share too much","by region, 8 probes",262.533,315.766
+2,"the same, and 1 more in which four share too much","CA35S, enough probes",263.736,314.821
+2,"the same, and 1 more in which four share too much","by region, enough probes",262.478,315.767
+2,14 + 13 + 13 planes,"CA35S, no probes",1042.250,862.756
+2,14 + 13 + 13 planes,"by region, no probes",1027.487,862.756
+2,14 + 13 + 13 planes,"CA35S, 8 probes",1078.763,866.813
+2,14 + 13 + 13 planes,"by region, 8 probes",1081.527,866.813
+2,14 + 13 + 13 planes,"CA35S, enough probes",1085.806,866.814
+2,14 + 13 + 13 planes,"by region, enough probes",1100.472,866.814
+2,these planes beside a triangle and a block that crosses it,"CA35S, no probes",1341.116,1324.363
+2,these planes beside a triangle and a block that crosses it,"by region, no probes",1358.084,1324.363
+2,these planes beside a triangle and a block that crosses it,"CA35S, 8 probes",1368.773,1328.456
+2,these planes beside a triangle and a block that crosses it,"by region, 8 probes",1394.167,1328.457
+2,these planes beside a triangle and a block that crosses it,"CA35S, enough probes",1496.897,1328.457
+2,these planes beside a triangle and a block that crosses it,"by region, enough probes",1391.404,1328.457
+2,13 triangles and a block that crosses them,"CA35S, no probes",28.228,34.550
+2,13 triangles and a block that crosses them,"by region, no probes",28.221,34.550
+2,13 triangles and a block that crosses them,"CA35S, 8 probes",28.182,34.550
+2,13 triangles and a block that crosses them,"by region, 8 probes",30.955,34.550
+2,13 triangles and a block that crosses them,"CA35S, enough probes",30.249,34.550
+2,13 triangles and a block that crosses them,"by region, enough probes",49.604,34.550
+2,13 triangles and a block that shows everything,"CA35S, no probes",19.748,14.422
+2,13 triangles and a block that shows everything,"by region, no probes",12.835,14.422
+2,13 triangles and a block that shows everything,"CA35S, 8 probes",13.867,14.422
+2,13 triangles and a block that shows everything,"by region, 8 probes",12.464,14.422
+2,13 triangles and a block that shows everything,"CA35S, enough probes",13.340,14.422
+2,13 triangles and a block that shows everything,"by region, enough probes",14.918,14.422
+2,1 triangle and a block that crosses them,"CA35S, no probes",1.873,1.454
+2,1 triangle and a block that crosses them,"by region, no probes",1.884,1.454
+2,1 triangle and a block that crosses them,"CA35S, 8 probes",1.837,1.454
+2,1 triangle and a block that crosses them,"by region, 8 probes",1.696,1.454
+2,1 triangle and a block that crosses them,"CA35S, enough probes",2.114,1.455
+2,1 triangle and a block that crosses them,"by region, enough probes",2.122,1.455
+2,"12 blocks, each two share something and no three","CA35S, no probes",43.637,152.914
+2,"12 blocks, each two share something and no three","by region, no probes",42.891,152.914
+2,"12 blocks, each two share something and no three","CA35S, 8 probes",41.113,152.914
+2,"12 blocks, each two share something and no three","by region, 8 probes",42.449,152.914
+2,"12 blocks, each two share something and no three","CA35S, enough probes",44.844,152.914
+2,"12 blocks, each two share something and no three","by region, enough probes",45.016,152.914
+2,"24 blocks, each two share something and no three","CA35S, no probes",1180.803,3931.823
+2,"24 blocks, each two share something and no three","by region, no probes",1180.627,3931.823
+2,"24 blocks, each two share something and no three","CA35S, 8 probes",1145.710,3931.823
+2,"24 blocks, each two share something and no three","by region, 8 probes",1153.115,3931.823
+2,"24 blocks, each two share something and no three","CA35S, enough probes",1198.526,3931.824
+2,"24 blocks, each two share something and no three","by region, enough probes",1201.727,3931.824
+2,a wheel of 39 blocks and a hub,"CA35S, no probes",55.331,122.548
+2,a wheel of 39 blocks and a hub,"by region, no probes",56.038,122.548
+2,a wheel of 39 blocks and a hub,"CA35S, 8 probes",56.666,122.548
+2,a wheel of 39 blocks and a hub,"by region, 8 probes",55.641,122.548
+2,a wheel of 39 blocks and a hub,"CA35S, enough probes",52.388,122.548
+2,a wheel of 39 blocks and a hub,"by region, enough probes",53.170,122.548
+2,40 blocks with two images,"CA35S, no probes",15.298,21.872
+2,40 blocks with two images,"by region, no probes",15.740,21.872
+2,40 blocks with two images,"CA35S, 8 probes",16.008,21.872
+2,40 blocks with two images,"by region, 8 probes",16.652,21.872
+2,40 blocks with two images,"CA35S, enough probes",16.688,21.872
+2,40 blocks with two images,"by region, enough probes",16.238,21.872
+2,odd sums,"CA35S, no probes",1.425,0.443
+2,odd sums,"by region, no probes",1.434,0.444
+2,odd sums,"CA35S, 8 probes",1.382,0.449
+2,odd sums,"by region, 8 probes",1.396,0.451
+2,odd sums,"CA35S, enough probes",1.518,0.449
+2,odd sums,"by region, enough probes",1.551,0.451
+2,four in a row,"CA35S, no probes",1.363,0.443
+2,four in a row,"by region, no probes",1.267,0.445
+2,four in a row,"CA35S, 8 probes",1.324,0.450
+2,four in a row,"by region, 8 probes",2.034,0.451
+2,four in a row,"CA35S, enough probes",1.635,0.450
+2,four in a row,"by region, enough probes",1.474,0.452
+2,14 + 13 + 13 planes,"CA35S, credit 300",61.638,51.558
+2,14 + 13 + 13 planes,"by region, credit 300",61.599,51.671
+2,start and stop,-,0.793,0.073
+2,"12 regions, one probe for each","CA35S, no probes",152.561,179.863
+2,"12 regions, one probe for each","by region, no probes",163.511,180.725
+2,"12 regions, one probe for each","CA35S, 8 probes",358.074,441.675
+2,"12 regions, one probe for each","by region, 8 probes",352.017,442.583
+2,"12 regions, one probe for each","CA35S, enough probes",461.093,572.766
+2,"12 regions, one probe for each","by region, enough probes",479.513,572.766
+2,"the same twelve, and a block in two of them","CA35S, no probes",168.793,192.297
+2,"the same twelve, and a block in two of them","by region, no probes",166.976,193.220
+2,"the same twelve, and a block in two of them","CA35S, 8 probes",190.253,228.192
+2,"the same twelve, and a block in two of them","by region, 8 probes",191.718,229.116
+2,"the same twelve, and a block in two of them","CA35S, enough probes",189.017,228.193
+2,"the same twelve, and a block in two of them","by region, enough probes",196.518,229.117
+2,"the same, and 1 more in which four share too much","CA35S, no probes",186.902,228.739
+3,14 + 13 + 13 planes,"CA35S, 8 probes",1106.989,866.813
+3,14 + 13 + 13 planes,"by region, 8 probes",1095.919,866.813
+3,14 + 13 + 13 planes,"CA35S, enough probes",1118.950,866.814
+3,14 + 13 + 13 planes,"by region, enough probes",1415.339,866.814
+3,these planes beside a triangle and a block that crosses it,"CA35S, no probes",1352.975,1324.363
+3,these planes beside a triangle and a block that crosses it,"by region, no probes",1995.253,1324.363
+3,these planes beside a triangle and a block that crosses it,"CA35S, 8 probes",1363.655,1328.456
+3,these planes beside a triangle and a block that crosses it,"by region, 8 probes",2174.497,1328.457
+3,these planes beside a triangle and a block that crosses it,"CA35S, enough probes",1400.354,1328.457
+3,these planes beside a triangle and a block that crosses it,"by region, enough probes",1380.338,1328.457
+3,13 triangles and a block that crosses them,"CA35S, no probes",25.927,34.550
+3,13 triangles and a block that crosses them,"by region, no probes",25.648,34.550
+3,13 triangles and a block that crosses them,"CA35S, 8 probes",29.693,34.550
+3,13 triangles and a block that crosses them,"by region, 8 probes",27.683,34.550
+3,13 triangles and a block that crosses them,"CA35S, enough probes",28.774,34.550
+3,13 triangles and a block that crosses them,"by region, enough probes",29.131,34.550
+3,13 triangles and a block that shows everything,"CA35S, no probes",12.659,14.422
+3,13 triangles and a block that shows everything,"by region, no probes",14.252,14.422
+3,13 triangles and a block that shows everything,"CA35S, 8 probes",13.374,14.422
+3,13 triangles and a block that shows everything,"by region, 8 probes",17.481,14.422
+3,13 triangles and a block that shows everything,"CA35S, enough probes",12.884,14.422
+3,13 triangles and a block that shows everything,"by region, enough probes",12.413,14.422
+3,1 triangle and a block that crosses them,"CA35S, no probes",1.880,1.454
+3,1 triangle and a block that crosses them,"by region, no probes",1.620,1.454
+3,1 triangle and a block that crosses them,"CA35S, 8 probes",1.908,1.454
+3,1 triangle and a block that crosses them,"by region, 8 probes",1.820,1.454
+3,1 triangle and a block that crosses them,"CA35S, enough probes",1.648,1.455
+3,1 triangle and a block that crosses them,"by region, enough probes",1.700,1.455
+3,"12 blocks, each two share something and no three","CA35S, no probes",44.805,152.914
+3,"12 blocks, each two share something and no three","by region, no probes",46.409,152.914
+3,"12 blocks, each two share something and no three","CA35S, 8 probes",42.200,152.914
+3,"12 blocks, each two share something and no three","by region, 8 probes",42.285,152.914
+3,"12 blocks, each two share something and no three","CA35S, enough probes",43.179,152.914
+3,"12 blocks, each two share something and no three","by region, enough probes",42.332,152.914
+3,"24 blocks, each two share something and no three","CA35S, no probes",1330.346,3931.823
+3,"24 blocks, each two share something and no three","by region, no probes",1150.975,3931.823
+3,"24 blocks, each two share something and no three","CA35S, 8 probes",1161.917,3931.823
+3,"24 blocks, each two share something and no three","by region, 8 probes",1129.610,3931.823
+3,"24 blocks, each two share something and no three","CA35S, enough probes",1367.179,3931.824
+3,"24 blocks, each two share something and no three","by region, enough probes",1211.265,3931.824
+3,a wheel of 39 blocks and a hub,"CA35S, no probes",54.194,122.548
+3,a wheel of 39 blocks and a hub,"by region, no probes",54.349,122.548
+3,a wheel of 39 blocks and a hub,"CA35S, 8 probes",56.133,122.548
+3,a wheel of 39 blocks and a hub,"by region, 8 probes",54.497,122.548
+3,a wheel of 39 blocks and a hub,"CA35S, enough probes",49.460,122.548
+3,a wheel of 39 blocks and a hub,"by region, enough probes",48.177,122.548
+3,40 blocks with two images,"CA35S, no probes",14.553,21.872
+3,40 blocks with two images,"by region, no probes",14.877,21.872
+3,40 blocks with two images,"CA35S, 8 probes",13.883,21.872
+3,40 blocks with two images,"by region, 8 probes",15.135,21.872
+3,40 blocks with two images,"CA35S, enough probes",14.616,21.872
+3,40 blocks with two images,"by region, enough probes",14.923,21.872
+3,odd sums,"CA35S, no probes",1.256,0.443
+3,odd sums,"by region, no probes",1.193,0.444
+3,odd sums,"CA35S, 8 probes",1.301,0.449
+3,odd sums,"by region, 8 probes",1.156,0.451
+3,odd sums,"CA35S, enough probes",1.261,0.449
+3,odd sums,"by region, enough probes",1.443,0.451
+3,four in a row,"CA35S, no probes",1.232,0.443
+3,four in a row,"by region, no probes",1.244,0.445
+3,four in a row,"CA35S, 8 probes",1.386,0.450
+3,four in a row,"by region, 8 probes",1.288,0.451
+3,four in a row,"CA35S, enough probes",1.322,0.450
+3,four in a row,"by region, enough probes",1.146,0.452
+3,14 + 13 + 13 planes,"CA35S, credit 300",62.087,51.558
+3,14 + 13 + 13 planes,"by region, credit 300",60.313,51.671
+3,start and stop,-,0.826,0.073
+3,"12 regions, one probe for each","CA35S, no probes",141.998,179.863
+3,"12 regions, one probe for each","by region, no probes",148.855,180.725
+3,"12 regions, one probe for each","CA35S, 8 probes",344.390,441.675
+3,"12 regions, one probe for each","by region, 8 probes",338.437,442.583
+3,"12 regions, one probe for each","CA35S, enough probes",435.410,572.766
+3,"12 regions, one probe for each","by region, enough probes",683.065,572.766
+3,"the same twelve, and a block in two of them","CA35S, no probes",155.248,192.297
+3,"the same twelve, and a block in two of them","by region, no probes",156.460,193.220
+3,"the same twelve, and a block in two of them","CA35S, 8 probes",183.872,228.192
+3,"the same twelve, and a block in two of them","by region, 8 probes",197.778,229.116
+3,"the same twelve, and a block in two of them","CA35S, enough probes",180.697,228.193
+3,"the same twelve, and a block in two of them","by region, enough probes",275.368,229.117
+3,"the same, and 1 more in which four share too much","CA35S, no probes",177.685,228.739
+3,"the same, and 1 more in which four share too much","by region, no probes",186.313,229.695
+3,"the same, and 1 more in which four share too much","CA35S, 8 probes",244.853,314.820
+3,"the same, and 1 more in which four share too much","by region, 8 probes",253.267,315.766
+3,"the same, and 1 more in which four share too much","CA35S, enough probes",253.756,314.821
+3,"the same, and 1 more in which four share too much","by region, enough probes",251.737,315.767
+3,14 + 13 + 13 planes,"CA35S, no probes",1061.583,862.756
+3,14 + 13 + 13 planes,"by region, no probes",1048.631,862.756
+4,these planes beside a triangle and a block that crosses it,"by region, 8 probes",1462.330,1328.457
+4,these planes beside a triangle and a block that crosses it,"CA35S, enough probes",1355.392,1328.457
+4,these planes beside a triangle and a block that crosses it,"by region, enough probes",1391.593,1328.457
+4,13 triangles and a block that crosses them,"CA35S, no probes",26.670,34.550
+4,13 triangles and a block that crosses them,"by region, no probes",30.360,34.550
+4,13 triangles and a block that crosses them,"CA35S, 8 probes",28.336,34.550
+4,13 triangles and a block that crosses them,"by region, 8 probes",29.751,34.550
+4,13 triangles and a block that crosses them,"CA35S, enough probes",28.201,34.550
+4,13 triangles and a block that crosses them,"by region, enough probes",27.495,34.550
+4,13 triangles and a block that shows everything,"CA35S, no probes",11.928,14.422
+4,13 triangles and a block that shows everything,"by region, no probes",13.591,14.422
+4,13 triangles and a block that shows everything,"CA35S, 8 probes",14.409,14.422
+4,13 triangles and a block that shows everything,"by region, 8 probes",12.148,14.422
+4,13 triangles and a block that shows everything,"CA35S, enough probes",13.438,14.422
+4,13 triangles and a block that shows everything,"by region, enough probes",12.225,14.422
+4,1 triangle and a block that crosses them,"CA35S, no probes",1.753,1.454
+4,1 triangle and a block that crosses them,"by region, no probes",1.865,1.454
+4,1 triangle and a block that crosses them,"CA35S, 8 probes",1.593,1.454
+4,1 triangle and a block that crosses them,"by region, 8 probes",1.848,1.454
+4,1 triangle and a block that crosses them,"CA35S, enough probes",1.690,1.455
+4,1 triangle and a block that crosses them,"by region, enough probes",2.442,1.455
+4,"12 blocks, each two share something and no three","CA35S, no probes",41.882,152.914
+4,"12 blocks, each two share something and no three","by region, no probes",43.720,152.914
+4,"12 blocks, each two share something and no three","CA35S, 8 probes",41.438,152.914
+4,"12 blocks, each two share something and no three","by region, 8 probes",40.939,152.914
+4,"12 blocks, each two share something and no three","CA35S, enough probes",47.810,152.914
+4,"12 blocks, each two share something and no three","by region, enough probes",41.138,152.914
+4,"24 blocks, each two share something and no three","CA35S, no probes",1143.302,3931.823
+4,"24 blocks, each two share something and no three","by region, no probes",1274.160,3931.823
+4,"24 blocks, each two share something and no three","CA35S, 8 probes",1339.353,3931.823
+4,"24 blocks, each two share something and no three","by region, 8 probes",1239.112,3931.823
+4,"24 blocks, each two share something and no three","CA35S, enough probes",1195.096,3931.824
+4,"24 blocks, each two share something and no three","by region, enough probes",1225.942,3931.824
+4,a wheel of 39 blocks and a hub,"CA35S, no probes",53.135,122.548
+4,a wheel of 39 blocks and a hub,"by region, no probes",49.291,122.548
+4,a wheel of 39 blocks and a hub,"CA35S, 8 probes",52.035,122.548
+4,a wheel of 39 blocks and a hub,"by region, 8 probes",111.552,122.548
+4,a wheel of 39 blocks and a hub,"CA35S, enough probes",53.010,122.548
+4,a wheel of 39 blocks and a hub,"by region, enough probes",51.899,122.548
+4,40 blocks with two images,"CA35S, no probes",16.041,21.872
+4,40 blocks with two images,"by region, no probes",15.269,21.872
+4,40 blocks with two images,"CA35S, 8 probes",16.359,21.872
+4,40 blocks with two images,"by region, 8 probes",15.647,21.872
+4,40 blocks with two images,"CA35S, enough probes",17.028,21.872
+4,40 blocks with two images,"by region, enough probes",15.571,21.872
+4,odd sums,"CA35S, no probes",1.374,0.443
+4,odd sums,"by region, no probes",1.180,0.444
+4,odd sums,"CA35S, 8 probes",1.302,0.449
+4,odd sums,"by region, 8 probes",1.257,0.451
+4,odd sums,"CA35S, enough probes",1.196,0.449
+4,odd sums,"by region, enough probes",1.498,0.451
+4,four in a row,"CA35S, no probes",1.211,0.443
+4,four in a row,"by region, no probes",1.270,0.445
+4,four in a row,"CA35S, 8 probes",1.397,0.450
+4,four in a row,"by region, 8 probes",1.381,0.451
+4,four in a row,"CA35S, enough probes",1.279,0.450
+4,four in a row,"by region, enough probes",1.275,0.452
+4,14 + 13 + 13 planes,"CA35S, credit 300",58.549,51.558
+4,14 + 13 + 13 planes,"by region, credit 300",61.358,51.671
+4,start and stop,-,0.978,0.073
+4,"12 regions, one probe for each","CA35S, no probes",143.080,179.863
+4,"12 regions, one probe for each","by region, no probes",142.725,180.725
+4,"12 regions, one probe for each","CA35S, 8 probes",345.666,441.675
+4,"12 regions, one probe for each","by region, 8 probes",416.984,442.583
+4,"12 regions, one probe for each","CA35S, enough probes",458.413,572.766
+4,"12 regions, one probe for each","by region, enough probes",453.182,572.766
+4,"the same twelve, and a block in two of them","CA35S, no probes",166.452,192.297
+4,"the same twelve, and a block in two of them","by region, no probes",164.512,193.220
+4,"the same twelve, and a block in two of them","CA35S, 8 probes",181.574,228.192
+4,"the same twelve, and a block in two of them","by region, 8 probes",185.667,229.116
+4,"the same twelve, and a block in two of them","CA35S, enough probes",186.139,228.193
+4,"the same twelve, and a block in two of them","by region, enough probes",243.077,229.117
+4,"the same, and 1 more in which four share too much","CA35S, no probes",183.817,228.739
+4,"the same, and 1 more in which four share too much","by region, no probes",186.160,229.695
+4,"the same, and 1 more in which four share too much","CA35S, 8 probes",250.713,314.820
+4,"the same, and 1 more in which four share too much","by region, 8 probes",280.943,315.766
+4,"the same, and 1 more in which four share too much","CA35S, enough probes",252.841,314.821
+4,"the same, and 1 more in which four share too much","by region, enough probes",251.792,315.767
+4,14 + 13 + 13 planes,"CA35S, no probes",1034.398,862.756
+4,14 + 13 + 13 planes,"by region, no probes",1047.307,862.756
+4,14 + 13 + 13 planes,"CA35S, 8 probes",1103.736,866.813
+4,14 + 13 + 13 planes,"by region, 8 probes",1074.267,866.813
+4,14 + 13 + 13 planes,"CA35S, enough probes",1078.181,866.814
+4,14 + 13 + 13 planes,"by region, enough probes",1078.731,866.814
+4,these planes beside a triangle and a block that crosses it,"CA35S, no probes",1325.198,1324.363
+4,these planes beside a triangle and a block that crosses it,"by region, no probes",1404.000,1324.363
+4,these planes beside a triangle and a block that crosses it,"CA35S, 8 probes",1430.267,1328.456
+5,13 triangles and a block that crosses them,"CA35S, enough probes",29.814,34.550
+5,13 triangles and a block that crosses them,"by region, enough probes",28.493,34.550
+5,13 triangles and a block that shows everything,"CA35S, no probes",14.107,14.422
+5,13 triangles and a block that shows everything,"by region, no probes",13.807,14.422
+5,13 triangles and a block that shows everything,"CA35S, 8 probes",13.310,14.422
+5,13 triangles and a block that shows everything,"by region, 8 probes",14.196,14.422
+5,13 triangles and a block that shows everything,"CA35S, enough probes",12.768,14.422
+5,13 triangles and a block that shows everything,"by region, enough probes",13.180,14.422
+5,1 triangle and a block that crosses them,"CA35S, no probes",1.811,1.454
+5,1 triangle and a block that crosses them,"by region, no probes",2.124,1.454
+5,1 triangle and a block that crosses them,"CA35S, 8 probes",1.870,1.454
+5,1 triangle and a block that crosses them,"by region, 8 probes",2.324,1.454
+5,1 triangle and a block that crosses them,"CA35S, enough probes",1.814,1.455
+5,1 triangle and a block that crosses them,"by region, enough probes",1.909,1.455
+5,"12 blocks, each two share something and no three","CA35S, no probes",44.030,152.914
+5,"12 blocks, each two share something and no three","by region, no probes",41.987,152.914
+5,"12 blocks, each two share something and no three","CA35S, 8 probes",45.517,152.914
+5,"12 blocks, each two share something and no three","by region, 8 probes",43.484,152.914
+5,"12 blocks, each two share something and no three","CA35S, enough probes",46.034,152.914
+5,"12 blocks, each two share something and no three","by region, enough probes",52.804,152.914
+5,"24 blocks, each two share something and no three","CA35S, no probes",1373.588,3931.823
+5,"24 blocks, each two share something and no three","by region, no probes",1224.957,3931.823
+5,"24 blocks, each two share something and no three","CA35S, 8 probes",1307.167,3931.823
+5,"24 blocks, each two share something and no three","by region, 8 probes",1232.679,3931.823
+5,"24 blocks, each two share something and no three","CA35S, enough probes",1219.647,3931.824
+5,"24 blocks, each two share something and no three","by region, enough probes",1286.674,3931.824
+5,a wheel of 39 blocks and a hub,"CA35S, no probes",61.916,122.548
+5,a wheel of 39 blocks and a hub,"by region, no probes",58.203,122.548
+5,a wheel of 39 blocks and a hub,"CA35S, 8 probes",76.073,122.548
+5,a wheel of 39 blocks and a hub,"by region, 8 probes",58.940,122.548
+5,a wheel of 39 blocks and a hub,"CA35S, enough probes",61.691,122.548
+5,a wheel of 39 blocks and a hub,"by region, enough probes",62.495,122.548
+5,40 blocks with two images,"CA35S, no probes",18.205,21.872
+5,40 blocks with two images,"by region, no probes",17.080,21.872
+5,40 blocks with two images,"CA35S, 8 probes",15.719,21.872
+5,40 blocks with two images,"by region, 8 probes",16.934,21.872
+5,40 blocks with two images,"CA35S, enough probes",16.073,21.872
+5,40 blocks with two images,"by region, enough probes",18.322,21.872
+5,odd sums,"CA35S, no probes",1.393,0.443
+5,odd sums,"by region, no probes",1.444,0.444
+5,odd sums,"CA35S, 8 probes",1.562,0.449
+5,odd sums,"by region, 8 probes",1.404,0.451
+5,odd sums,"CA35S, enough probes",2.352,0.449
+5,odd sums,"by region, enough probes",1.728,0.451
+5,four in a row,"CA35S, no probes",2.106,0.443
+5,four in a row,"by region, no probes",1.391,0.445
+5,four in a row,"CA35S, 8 probes",1.751,0.450
+5,four in a row,"by region, 8 probes",1.318,0.451
+5,four in a row,"CA35S, enough probes",1.631,0.450
+5,four in a row,"by region, enough probes",1.286,0.452
+5,14 + 13 + 13 planes,"CA35S, credit 300",60.800,51.558
+5,14 + 13 + 13 planes,"by region, credit 300",66.516,51.671
+5,start and stop,-,1.111,0.073
+5,"12 regions, one probe for each","CA35S, no probes",150.843,179.863
+5,"12 regions, one probe for each","by region, no probes",147.361,180.725
+5,"12 regions, one probe for each","CA35S, 8 probes",355.617,441.675
+5,"12 regions, one probe for each","by region, 8 probes",360.403,442.583
+5,"12 regions, one probe for each","CA35S, enough probes",522.064,572.766
+5,"12 regions, one probe for each","by region, enough probes",642.677,572.766
+5,"the same twelve, and a block in two of them","CA35S, no probes",160.337,192.297
+5,"the same twelve, and a block in two of them","by region, no probes",184.088,193.220
+5,"the same twelve, and a block in two of them","CA35S, 8 probes",186.151,228.192
+5,"the same twelve, and a block in two of them","by region, 8 probes",198.728,229.116
+5,"the same twelve, and a block in two of them","CA35S, enough probes",291.216,228.193
+5,"the same twelve, and a block in two of them","by region, enough probes",200.993,229.117
+5,"the same, and 1 more in which four share too much","CA35S, no probes",190.204,228.739
+5,"the same, and 1 more in which four share too much","by region, no probes",187.850,229.695
+5,"the same, and 1 more in which four share too much","CA35S, 8 probes",266.876,314.820
+5,"the same, and 1 more in which four share too much","by region, 8 probes",260.386,315.766
+5,"the same, and 1 more in which four share too much","CA35S, enough probes",258.682,314.821
+5,"the same, and 1 more in which four share too much","by region, enough probes",280.478,315.767
+5,14 + 13 + 13 planes,"CA35S, no probes",1183.370,862.756
+5,14 + 13 + 13 planes,"by region, no probes",1053.997,862.756
+5,14 + 13 + 13 planes,"CA35S, 8 probes",1082.031,866.813
+5,14 + 13 + 13 planes,"by region, 8 probes",1089.201,866.813
+5,14 + 13 + 13 planes,"CA35S, enough probes",1210.496,866.814
+5,14 + 13 + 13 planes,"by region, enough probes",1149.094,866.814
+5,these planes beside a triangle and a block that crosses it,"CA35S, no probes",1390.900,1324.363
+5,these planes beside a triangle and a block that crosses it,"by region, no probes",1520.349,1324.363
+5,these planes beside a triangle and a block that crosses it,"CA35S, 8 probes",1419.042,1328.456
+5,these planes beside a triangle and a block that crosses it,"by region, 8 probes",1598.916,1328.457
+5,these planes beside a triangle and a block that crosses it,"CA35S, enough probes",1397.677,1328.457
+5,these planes beside a triangle and a block that crosses it,"by region, enough probes",1393.697,1328.457
+5,13 triangles and a block that crosses them,"CA35S, no probes",26.945,34.550
+5,13 triangles and a block that crosses them,"by region, no probes",28.013,34.550
+5,13 triangles and a block that crosses them,"CA35S, 8 probes",26.848,34.550
+5,13 triangles and a block that crosses them,"by region, 8 probes",26.475,34.550
+6,13 triangles and a block that shows everything,"by region, enough probes",11.485,14.422
+6,1 triangle and a block that crosses them,"CA35S, no probes",1.862,1.454
+6,1 triangle and a block that crosses them,"by region, no probes",2.095,1.454
+6,1 triangle and a block that crosses them,"CA35S, 8 probes",1.845,1.454
+6,1 triangle and a block that crosses them,"by region, 8 probes",2.282,1.454
+6,1 triangle and a block that crosses them,"CA35S, enough probes",1.758,1.455
+6,1 triangle and a block that crosses them,"by region, enough probes",1.789,1.455
+6,"12 blocks, each two share something and no three","CA35S, no probes",44.206,152.914
+6,"12 blocks, each two share something and no three","by region, no probes",40.362,152.914
+6,"12 blocks, each two share something and no three","CA35S, 8 probes",43.090,152.914
+6,"12 blocks, each two share something and no three","by region, 8 probes",40.475,152.914
+6,"12 blocks, each two share something and no three","CA35S, enough probes",40.169,152.914
+6,"12 blocks, each two share something and no three","by region, enough probes",41.546,152.914
+6,"24 blocks, each two share something and no three","CA35S, no probes",1288.442,3931.823
+6,"24 blocks, each two share something and no three","by region, no probes",1165.548,3931.823
+6,"24 blocks, each two share something and no three","CA35S, 8 probes",1217.874,3931.823
+6,"24 blocks, each two share something and no three","by region, 8 probes",1207.402,3931.823
+6,"24 blocks, each two share something and no three","CA35S, enough probes",1356.521,3931.824
+6,"24 blocks, each two share something and no three","by region, enough probes",1179.954,3931.824
+6,a wheel of 39 blocks and a hub,"CA35S, no probes",55.571,122.548
+6,a wheel of 39 blocks and a hub,"by region, no probes",57.846,122.548
+6,a wheel of 39 blocks and a hub,"CA35S, 8 probes",58.046,122.548
+6,a wheel of 39 blocks and a hub,"by region, 8 probes",54.434,122.548
+6,a wheel of 39 blocks and a hub,"CA35S, enough probes",56.729,122.548
+6,a wheel of 39 blocks and a hub,"by region, enough probes",57.140,122.548
+6,40 blocks with two images,"CA35S, no probes",15.329,21.872
+6,40 blocks with two images,"by region, no probes",16.822,21.872
+6,40 blocks with two images,"CA35S, 8 probes",21.248,21.872
+6,40 blocks with two images,"by region, 8 probes",17.451,21.872
+6,40 blocks with two images,"CA35S, enough probes",18.282,21.872
+6,40 blocks with two images,"by region, enough probes",18.628,21.872
+6,odd sums,"CA35S, no probes",1.336,0.443
+6,odd sums,"by region, no probes",1.488,0.444
+6,odd sums,"CA35S, 8 probes",1.333,0.449
+6,odd sums,"by region, 8 probes",1.656,0.451
+6,odd sums,"CA35S, enough probes",1.340,0.449
+6,odd sums,"by region, enough probes",1.353,0.451
+6,four in a row,"CA35S, no probes",1.518,0.443
+6,four in a row,"by region, no probes",2.512,0.445
+6,four in a row,"CA35S, 8 probes",1.515,0.450
+6,four in a row,"by region, 8 probes",1.430,0.451
+6,four in a row,"CA35S, enough probes",1.463,0.450
+6,four in a row,"by region, enough probes",1.272,0.452
+6,14 + 13 + 13 planes,"CA35S, credit 300",62.936,51.558
+6,14 + 13 + 13 planes,"by region, credit 300",67.665,51.671
+6,start and stop,-,0.826,0.073
+6,"12 regions, one probe for each","CA35S, no probes",150.434,179.863
+6,"12 regions, one probe for each","by region, no probes",157.652,180.725
+6,"12 regions, one probe for each","CA35S, 8 probes",342.868,441.675
+6,"12 regions, one probe for each","by region, 8 probes",350.843,442.583
+6,"12 regions, one probe for each","CA35S, enough probes",456.194,572.766
+6,"12 regions, one probe for each","by region, enough probes",739.933,572.766
+6,"the same twelve, and a block in two of them","CA35S, no probes",175.319,192.297
+6,"the same twelve, and a block in two of them","by region, no probes",173.303,193.220
+6,"the same twelve, and a block in two of them","CA35S, 8 probes",192.530,228.192
+6,"the same twelve, and a block in two of them","by region, 8 probes",192.299,229.116
+6,"the same twelve, and a block in two of them","CA35S, enough probes",192.694,228.193
+6,"the same twelve, and a block in two of them","by region, enough probes",194.980,229.117
+6,"the same, and 1 more in which four share too much","CA35S, no probes",182.432,228.739
+6,"the same, and 1 more in which four share too much","by region, no probes",193.279,229.695
+6,"the same, and 1 more in which four share too much","CA35S, 8 probes",249.863,314.820
+6,"the same, and 1 more in which four share too much","by region, 8 probes",292.127,315.766
+6,"the same, and 1 more in which four share too much","CA35S, enough probes",256.173,314.821
+6,"the same, and 1 more in which four share too much","by region, enough probes",264.875,315.767
+6,14 + 13 + 13 planes,"CA35S, no probes",1454.270,862.756
+6,14 + 13 + 13 planes,"by region, no probes",1050.009,862.756
+6,14 + 13 + 13 planes,"CA35S, 8 probes",1094.939,866.813
+6,14 + 13 + 13 planes,"by region, 8 probes",1187.648,866.813
+6,14 + 13 + 13 planes,"CA35S, enough probes",1105.896,866.814
+6,14 + 13 + 13 planes,"by region, enough probes",1130.511,866.814
+6,these planes beside a triangle and a block that crosses it,"CA35S, no probes",1518.963,1324.363
+6,these planes beside a triangle and a block that crosses it,"by region, no probes",1365.602,1324.363
+6,these planes beside a triangle and a block that crosses it,"CA35S, 8 probes",1830.150,1328.456
+6,these planes beside a triangle and a block that crosses it,"by region, 8 probes",1391.999,1328.457
+6,these planes beside a triangle and a block that crosses it,"CA35S, enough probes",1517.161,1328.457
+6,these planes beside a triangle and a block that crosses it,"by region, enough probes",1461.567,1328.457
+6,13 triangles and a block that crosses them,"CA35S, no probes",30.352,34.550
+6,13 triangles and a block that crosses them,"by region, no probes",28.406,34.550
+6,13 triangles and a block that crosses them,"CA35S, 8 probes",29.869,34.550
+6,13 triangles and a block that crosses them,"by region, 8 probes",29.104,34.550
+6,13 triangles and a block that crosses them,"CA35S, enough probes",30.356,34.550
+6,13 triangles and a block that crosses them,"by region, enough probes",29.973,34.550
+6,13 triangles and a block that shows everything,"CA35S, no probes",19.500,14.422
+6,13 triangles and a block that shows everything,"by region, no probes",13.220,14.422
+6,13 triangles and a block that shows everything,"CA35S, 8 probes",13.561,14.422
+6,13 triangles and a block that shows everything,"by region, 8 probes",12.990,14.422
+6,13 triangles and a block that shows everything,"CA35S, enough probes",13.296,14.422
+7,"12 blocks, each two share something and no three","CA35S, no probes",51.607,152.914
+7,"12 blocks, each two share something and no three","by region, no probes",48.598,152.914
+7,"12 blocks, each two share something and no three","CA35S, 8 probes",51.193,152.914
+7,"12 blocks, each two share something and no three","by region, 8 probes",75.515,152.914
+7,"12 blocks, each two share something and no three","CA35S, enough probes",44.287,152.914
+7,"12 blocks, each two share something and no three","by region, enough probes",45.762,152.914
+7,"24 blocks, each two share something and no three","CA35S, no probes",1215.175,3931.823
+7,"24 blocks, each two share something and no three","by region, no probes",1210.107,3931.823
+7,"24 blocks, each two share something and no three","CA35S, 8 probes",1493.224,3931.823
+7,"24 blocks, each two share something and no three","by region, 8 probes",1302.350,3931.823
+7,"24 blocks, each two share something and no three","CA35S, enough probes",1234.696,3931.824
+7,"24 blocks, each two share something and no three","by region, enough probes",2283.379,3931.824
+7,a wheel of 39 blocks and a hub,"CA35S, no probes",64.555,122.548
+7,a wheel of 39 blocks and a hub,"by region, no probes",74.987,122.548
+7,a wheel of 39 blocks and a hub,"CA35S, 8 probes",62.781,122.548
+7,a wheel of 39 blocks and a hub,"by region, 8 probes",58.120,122.548
+7,a wheel of 39 blocks and a hub,"CA35S, enough probes",65.689,122.548
+7,a wheel of 39 blocks and a hub,"by region, enough probes",57.117,122.548
+7,40 blocks with two images,"CA35S, no probes",17.090,21.872
+7,40 blocks with two images,"by region, no probes",17.739,21.872
+7,40 blocks with two images,"CA35S, 8 probes",19.217,21.872
+7,40 blocks with two images,"by region, 8 probes",17.703,21.872
+7,40 blocks with two images,"CA35S, enough probes",16.441,21.872
+7,40 blocks with two images,"by region, enough probes",17.617,21.872
+7,odd sums,"CA35S, no probes",1.507,0.443
+7,odd sums,"by region, no probes",1.289,0.444
+7,odd sums,"CA35S, 8 probes",1.433,0.449
+7,odd sums,"by region, 8 probes",1.494,0.451
+7,odd sums,"CA35S, enough probes",1.815,0.449
+7,odd sums,"by region, enough probes",1.493,0.451
+7,four in a row,"CA35S, no probes",1.381,0.443
+7,four in a row,"by region, no probes",1.596,0.445
+7,four in a row,"CA35S, 8 probes",1.426,0.450
+7,four in a row,"by region, 8 probes",1.437,0.451
+7,four in a row,"CA35S, enough probes",1.466,0.450
+7,four in a row,"by region, enough probes",1.346,0.452
+7,14 + 13 + 13 planes,"CA35S, credit 300",62.335,51.558
+7,14 + 13 + 13 planes,"by region, credit 300",61.574,51.671
+7,start and stop,-,0.864,0.073
+7,"12 regions, one probe for each","CA35S, no probes",150.555,179.863
+7,"12 regions, one probe for each","by region, no probes",151.971,180.725
+7,"12 regions, one probe for each","CA35S, 8 probes",403.558,441.675
+7,"12 regions, one probe for each","by region, 8 probes",384.723,442.583
+7,"12 regions, one probe for each","CA35S, enough probes",480.369,572.766
+7,"12 regions, one probe for each","by region, enough probes",507.655,572.766
+7,"the same twelve, and a block in two of them","CA35S, no probes",240.505,192.297
+7,"the same twelve, and a block in two of them","by region, no probes",170.129,193.220
+7,"the same twelve, and a block in two of them","CA35S, 8 probes",197.913,228.192
+7,"the same twelve, and a block in two of them","by region, 8 probes",204.177,229.116
+7,"the same twelve, and a block in two of them","CA35S, enough probes",198.718,228.193
+7,"the same twelve, and a block in two of them","by region, enough probes",191.208,229.117
+7,"the same, and 1 more in which four share too much","CA35S, no probes",183.575,228.739
+7,"the same, and 1 more in which four share too much","by region, no probes",200.470,229.695
+7,"the same, and 1 more in which four share too much","CA35S, 8 probes",264.913,314.820
+7,"the same, and 1 more in which four share too much","by region, 8 probes",262.474,315.766
+7,"the same, and 1 more in which four share too much","CA35S, enough probes",359.858,314.821
+7,"the same, and 1 more in which four share too much","by region, enough probes",268.907,315.767
+7,14 + 13 + 13 planes,"CA35S, no probes",1170.294,862.756
+7,14 + 13 + 13 planes,"by region, no probes",1097.238,862.756
+7,14 + 13 + 13 planes,"CA35S, 8 probes",1252.469,866.813
+7,14 + 13 + 13 planes,"by region, 8 probes",1667.761,866.813
+7,14 + 13 + 13 planes,"CA35S, enough probes",1359.971,866.814
+7,14 + 13 + 13 planes,"by region, enough probes",1119.091,866.814
+7,these planes beside a triangle and a block that crosses it,"CA35S, no probes",1360.996,1324.363
+7,these planes beside a triangle and a block that crosses it,"by region, no probes",1366.563,1324.363
+7,these planes beside a triangle and a block that crosses it,"CA35S, 8 probes",1392.019,1328.456
+7,these planes beside a triangle and a block that crosses it,"by region, 8 probes",2089.271,1328.457
+7,these planes beside a triangle and a block that crosses it,"CA35S, enough probes",1428.182,1328.457
+7,these planes beside a triangle and a block that crosses it,"by region, enough probes",1467.535,1328.457
+7,13 triangles and a block that crosses them,"CA35S, no probes",28.738,34.550
+7,13 triangles and a block that crosses them,"by region, no probes",29.351,34.550
+7,13 triangles and a block that crosses them,"CA35S, 8 probes",29.243,34.550
+7,13 triangles and a block that crosses them,"by region, 8 probes",30.110,34.550
+7,13 triangles and a block that crosses them,"CA35S, enough probes",34.707,34.550
+7,13 triangles and a block that crosses them,"by region, enough probes",43.623,34.550
+7,13 triangles and a block that shows everything,"CA35S, no probes",13.079,14.422
+7,13 triangles and a block that shows everything,"by region, no probes",13.516,14.422
+7,13 triangles and a block that shows everything,"CA35S, 8 probes",12.753,14.422
+7,13 triangles and a block that shows everything,"by region, 8 probes",12.257,14.422
+7,13 triangles and a block that shows everything,"CA35S, enough probes",12.441,14.422
+7,13 triangles and a block that shows everything,"by region, enough probes",13.212,14.422
+7,1 triangle and a block that crosses them,"CA35S, no probes",1.930,1.454
+7,1 triangle and a block that crosses them,"by region, no probes",1.885,1.454
+7,1 triangle and a block that crosses them,"CA35S, 8 probes",1.747,1.454
+7,1 triangle and a block that crosses them,"by region, 8 probes",1.890,1.454
+7,1 triangle and a block that crosses them,"CA35S, enough probes",1.837,1.455
+7,1 triangle and a block that crosses them,"by region, enough probes",2.118,1.455

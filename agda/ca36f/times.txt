@@ -1,0 +1,54 @@
+a whole process, reading and printing included, for the same line 5 times; one warm-up, then 7 rounds in mixed order; none was stopped
+live: the most that a collection saw in one more run with -G1 -A64k
+requests | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 1.07 (0.96-1.22) | 0.07 | 0.05
+16 with the oldest three in common | each a fresh join | 220.94 (177.87-279.68) | 778.67 | 1.05
+16 with the oldest three in common | by the oldest three | 70.25 (53.18-81.37) | 246.32 | 1.06
+16 with the oldest three in common | the same, no groups of one | 77.56 (56.28-88.42) | 246.32 | 1.05
+16 with the oldest three in common | by frequency | 75.91 (65.55-78.66) | 249.23 | 1.06
+16 with the oldest three in common | the same by frequency, no groups of one | 75.42 (53.15-82.66) | 249.23 | 1.07
+16 with the newest three in common | each a fresh join | 172.52 (151.60-254.12) | 778.67 | 1.05
+16 with the newest three in common | by the oldest three | 188.71 (149.10-191.50) | 680.12 | 1.05
+16 with the newest three in common | the same, no groups of one | 225.62 (166.64-245.25) | 778.87 | 1.05
+16 with the newest three in common | by frequency | 60.67 (55.47-92.12) | 245.71 | 1.03
+16 with the newest three in common | the same by frequency, no groups of one | 65.96 (56.47-92.70) | 245.71 | 1.05
+the first 16, each three times | each a fresh join | 542.59 (457.84-664.85) | 2283.80 | 1.09
+the first 16, each three times | by the oldest three | 64.74 (52.62-156.08) | 250.73 | 1.09
+the first 16, each three times | the same, no groups of one | 67.92 (57.26-95.59) | 250.74 | 1.09
+the first 16, each three times | by frequency | 67.82 (61.18-84.34) | 259.61 | 1.10
+the first 16, each three times | the same by frequency, no groups of one | 73.14 (55.17-84.75) | 259.61 | 1.10
+one request | each a fresh join | 17.21 (14.16-26.41) | 52.55 | 0.42
+one request | by the oldest three | 16.97 (12.91-20.66) | 46.39 | 0.52
+one request | the same, no groups of one | 14.47 (12.42-18.45) | 52.56 | 0.42
+one request | by frequency | 16.24 (12.18-26.03) | 46.43 | 0.51
+one request | the same by frequency, no groups of one | 17.11 (13.56-21.73) | 52.59 | 0.42
+8 without a common block | each a fresh join | 128.94 (100.42-142.37) | 422.30 | 1.50
+8 without a common block | by the oldest three | 116.73 (86.17-127.93) | 373.55 | 1.51
+8 without a common block | the same, no groups of one | 133.64 (100.95-152.65) | 422.61 | 1.49
+8 without a common block | by frequency | 100.91 (84.56-142.19) | 375.05 | 1.51
+8 without a common block | the same by frequency, no groups of one | 113.56 (93.84-145.48) | 424.11 | 1.50
+8 without a common block, long hidden names | each a fresh join | 444.08 (414.58-646.12) | 1706.65 | 7.65
+8 without a common block, long hidden names | by the oldest three | 433.00 (331.96-495.03) | 1154.33 | 7.65
+8 without a common block, long hidden names | the same, no groups of one | 477.42 (414.88-603.89) | 1706.96 | 7.65
+8 without a common block, long hidden names | by frequency | 400.75 (304.05-439.51) | 1155.83 | 7.65
+8 without a common block, long hidden names | the same by frequency, no groups of one | 483.60 (413.01-629.98) | 1708.45 | 7.63
+all 70 fours of 8 blocks | each a fresh join | 781.37 (685.26-893.11) | 3303.50 | 0.68
+all 70 fours of 8 blocks | by the oldest three | 440.65 (367.91-513.92) | 1856.44 | 0.71
+all 70 fours of 8 blocks | the same, no groups of one | 461.42 (371.89-658.19) | 1949.33 | 0.70
+all 70 fours of 8 blocks | by frequency | 431.43 (352.81-531.65) | 1860.58 | 0.70
+all 70 fours of 8 blocks | the same by frequency, no groups of one | 416.22 (384.37-473.82) | 1953.48 | 0.70
+16 with three long hidden blocks in common | each a fresh join | 303.39 (297.45-373.88) | 1636.87 | 0.86
+16 with three long hidden blocks in common | by the oldest three | 45.95 (33.04-55.01) | 128.35 | 0.85
+16 with three long hidden blocks in common | the same, no groups of one | 45.26 (34.43-55.69) | 128.35 | 0.85
+16 with three long hidden blocks in common | by frequency | 43.10 (32.05-56.49) | 131.26 | 0.86
+16 with three long hidden blocks in common | the same by frequency, no groups of one | 47.33 (31.54-60.92) | 131.26 | 0.86
+16 long hidden blocks, three short ones in common | each a fresh join | 164.23 (125.71-208.19) | 368.64 | 3.85
+16 long hidden blocks, three short ones in common | by the oldest three | 145.89 (111.87-175.08) | 319.56 | 3.86
+16 long hidden blocks, three short ones in common | the same, no groups of one | 149.66 (123.98-160.03) | 319.56 | 3.86
+16 long hidden blocks, three short ones in common | by frequency | 156.60 (130.85-182.90) | 322.47 | 3.85
+16 long hidden blocks, three short ones in common | the same by frequency, no groups of one | 138.24 (122.02-180.87) | 322.47 | 3.85
+16 with an empty triple in common | each a fresh join | 96.68 (88.58-140.29) | 500.97 | 0.77
+16 with an empty triple in common | by the oldest three | 19.60 (17.92-22.73) | 41.84 | 0.76
+16 with an empty triple in common | the same, no groups of one | 13.72 (12.64-21.71) | 41.84 | 0.76
+16 with an empty triple in common | by frequency | 22.69 (15.74-31.17) | 44.75 | 0.76
+16 with an empty triple in common | the same by frequency, no groups of one | 19.83 (15.40-25.51) | 44.75 | 0.76

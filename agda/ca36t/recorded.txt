@@ -1,0 +1,19 @@
+compiled: the original program
+compiled: fields swapped, refuses other layouts
+compiled: names added and fields swapped, keeps the layout of a text
+compiled: another search: y at most b
+compiled: the landed client with its fields swapped
+300 searches, up to 20 processes in one, without those that refused. The reader of the last text gets the rows, in order, of the account
+  begun by the landed client: 171
+  begun: keeping: 48
+  begun: original: 42
+  begun: swapped: 39
+  moved to the envelope: 156
+  refused by original: other layout: 501
+  refused by search: other layout: 485
+  refused by search: other program: 598
+  refused by swapped: other layout: 924
+  searches written by several programs: 225
+  went on: 2262
+  went on in a program with another layout: 714
+landed clients, one of them changed: 100 searches, a changed client wrote rows in 26, and 22 screens are wrong. Nothing was refused
