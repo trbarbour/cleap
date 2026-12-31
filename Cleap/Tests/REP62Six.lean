@@ -464,8 +464,64 @@ def cert₆ : List Nat := read [
 /-- What is asked of each table. -/
 def marked (s : Nat) : Bool := has S₆ s [0, 1, 3, 4, 5] && !has S₆ s [1, 2, 3, 4, 5]
 
+/-! The run is checked in two halves, so that a second kernel with a fixed limit on its steps can judge it too (step I47). -/
+
+/-- The run on a part of the certificate: the states that are left, and those kept. -/
+def runPart (S : Setup) (d full : Nat) (t : Tree (List Nat)) : List Nat → List Nat → List Nat → Option (List Nat × List Nat)
+  | [], st, acc => some (st, acc)
+  | _ :: _, [], _ => none
+  | c :: cs, s :: st, acc => match step S full s st acc (t.get d c) with
+    | none => none
+    | some (st', acc') => runPart S d full t cs st' acc'
+
+theorem run_append {S : Setup} {d full : Nat} {t : Tree (List Nat)} {ds : List Nat} :
+    ∀ {cs st acc : List Nat} {r : List Nat × List Nat}, runPart S d full t cs st acc = some r →
+      run S d full t (cs ++ ds) st acc = run S d full t ds r.1 r.2
+  | [], _, _, _, h => Option.some.inj h ▸ rfl
+  | _ :: _, [], _, _, h => nomatch h
+  | c :: cs, s :: st, acc, r, h => by
+    unfold runPart at h
+    cases e : step S full s st acc (t.get d c) with
+    | none => rw [e] at h; cases h
+    | some p => rw [e] at h; rw [List.cons_append, run, e]; exact run_append h
+
+/-- The end of a run, and what is asked of the tables found. -/
+def ends (S : Setup) (d n : Nat) (p : Nat → Bool) (cs : List Nat) (r : List Nat × List Nat) : Bool :=
+  match run S d (Nat.sub (Nat.shiftLeft 1 S.size) 2) (Tree.build d S.words) cs r.1 r.2 with
+  | none => false
+  | some sols => Nat.beq sols.length n && sols.all p && allDiffer S sols
+
+theorem finds_halves {S : Setup} {d n : Nat} {p : Nat → Bool} {cert : List Nat} {s : Nat} {r : List Nat × List Nat} (k : Nat)
+    (b : begin S (pairs S.xs) 0 = some s)
+    (h₁ : runPart S d (Nat.sub (Nat.shiftLeft 1 S.size) 2) (Tree.build d S.words) (cert.take k) [s] [] = some r)
+    (h₂ : ends S d n p (cert.drop k) r = true) : finds S d n p cert = true := by
+  have h := run_append (ds := cert.drop k) h₁
+  rw [List.take_append_drop] at h
+  have e : search S d cert =
+      run S d (Nat.sub (Nat.shiftLeft 1 S.size) 2) (Tree.build d S.words) (cert.drop k) r.1 r.2 := by rw [search, b]; exact h
+  rw [finds, e]
+  exact h₂
+
+/-- The state that the search starts from. -/
+def start₆ : Nat := (begin S₆ (pairs S₆.xs) 0).getD 0
+
+/-- Where the certificate is divided. -/
+def half : Nat := 7828
+
+/-- The states in the middle of the run, as a term. -/
+elab "middle%" : term => do
+  return Lean.toExpr ((runPart S₆ 11 (Nat.sub (Nat.shiftLeft 1 S₆.size) 2) (Tree.build 11 S₆.words) (cert₆.take half) [start₆] []).getD ([], []))
+
+/-- The states that are left and those kept in the middle of the run. -/
+def middle : List Nat × List Nat := middle%
+
+theorem first_half : runPart S₆ 11 (Nat.sub (Nat.shiftLeft 1 S₆.size) 2) (Tree.build 11 S₆.words) (cert₆.take half) [start₆] [] =
+    some middle := by decide +kernel
+
+theorem second_half : ends S₆ 11 6 marked (cert₆.drop half) middle = true := by decide +kernel
+
 /-- **Six tables for six letters**, all of them with the one word and without the other. -/
-theorem found_six : finds S₆ 11 6 marked cert₆ = true := by decide +kernel
+theorem found_six : finds S₆ 11 6 marked cert₆ = true := finds_halves half (by decide +kernel) first_half second_half
 
 /-- **Each normalized tight table has `[0, 1, 3, 4, 5]` and doesn't have `[1, 2, 3, 4, 5]`.** -/
 theorem separated {F : List Nat → Prop} (T : Tight (List.range 6) F) (N : Normal (List.range 6) F) :

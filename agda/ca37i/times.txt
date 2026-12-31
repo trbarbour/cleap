@@ -1,0 +1,5 @@
+8 stops | processes | ms of all processes: median (range) | allocated MB, all | largest live MB in one
+release 1 only | 9 | 1260 (1129-1402) | 2283.5 | 0.61
+releases 1, 2 and 3 in turn, with the check | 11 | 1201 (1158-1412) | 2283.8 | 0.61
+
+Agda's own GHC flags and -rtsopts. Seven rounds after a warm-up, in turn; limit 600 s for a process, none stopped. Live data: the largest at a collection in one more run with -A64k -G1 -F0.1, so after every 64 kB up to the end
