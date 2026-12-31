@@ -87,7 +87,7 @@ The plan was written after a first look at 10 of the 85 arrangements, with bound
 | No other tail lacks one of the three fields | not needed: the bounds hold with any other tails |
 | In Lean one arrangement above 1,961 or more, for any fields | 1,966, any fields |
 | At most 20 seconds in the kernel for each theorem | under 6 s for each part of the walk |
-| Weights of one arrangement stored at most | one, 67 KB with its proofs |
+| Weights of one arrangement stored at most | one, 59 KB with its proofs |
 | Controls: a weight too large, a tail that isn't there, a compatible arrangement | section 7 |
 
 ## 6. Cost
