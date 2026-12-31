@@ -1,0 +1,79 @@
+a whole process, reading and printing included, for the same request 5 times; one warm-up, then 7 rounds in mixed order; none was stopped
+live: the most that a collection saw in one more run with -G1 -A64k
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 1.01 (0.92-1.05) | 0.07 | 0.05
+the ordinary limits meet: 24 blocks in 16 regions | the client | 5.72 (5.42-8.18) | 11.93 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | the client with all probes | 8.02 (5.29-12.15) | 11.93 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | then this step, by frequency | 7.26 (5.91-10.14) | 11.93 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | then this step, by the oldest three | 7.58 (5.68-10.97) | 11.93 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | then this step, fresh joins | 8.48 (5.13-9.18) | 11.93 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | then this step, at most 3 fours | 6.51 (5.98-10.43) | 11.93 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | this step alone | 4.83 (4.08-6.44) | 9.63 | 0.24
+the ordinary limits meet: 24 blocks in 16 regions | direct, nothing empty | 11.34 (10.50-20.46) | 43.67 | 0.11
+one ring of four | the client | 4.83 (3.55-9.30) | 5.06 | 0.08
+one ring of four | the client with all probes | 3.67 (3.10-4.81) | 5.09 | 0.08
+one ring of four | then this step, by frequency | 4.52 (4.06-6.80) | 6.17 | 0.09
+one ring of four | then this step, by the oldest three | 4.93 (4.11-6.87) | 6.14 | 0.09
+one ring of four | then this step, fresh joins | 5.75 (4.28-6.51) | 6.41 | 0.09
+one ring of four | then this step, at most 3 fours | 5.45 (4.48-8.48) | 6.17 | 0.09
+one ring of four | this step alone | 4.80 (3.57-4.86) | 5.47 | 0.09
+one ring of four | direct, every choice | 4.12 (3.69-6.42) | 9.55 | 0.12
+one ring of four | direct, nothing empty | 5.11 (3.66-6.40) | 9.55 | 0.17
+4 rings | the client | 18.83 (16.53-22.14) | 31.61 | 0.14
+4 rings | the client with all probes | 17.91 (16.37-31.57) | 31.64 | 0.14
+4 rings | then this step, by frequency | 23.44 (20.29-31.70) | 36.84 | 0.14
+4 rings | then this step, by the oldest three | 26.93 (20.50-29.63) | 36.44 | 0.14
+4 rings | then this step, fresh joins | 21.69 (20.38-32.03) | 37.37 | 0.14
+4 rings | then this step, at most 3 fours | 22.88 (20.41-35.14) | 35.80 | 0.14
+4 rings | this step alone | 11.78 (10.76-17.32) | 24.30 | 0.14
+4 rings | direct, nothing empty | 13.76 (12.41-27.21) | 51.37 | 0.19
+12 rings | the client | 210.30 (203.10-307.74) | 351.09 | 1.13
+12 rings | the client with all probes | 210.30 (200.51-291.12) | 351.13 | 1.12
+12 rings | then this step, by frequency | 231.78 (223.13-340.26) | 372.85 | 1.13
+12 rings | then this step, by the oldest three | 238.48 (230.79-326.45) | 369.56 | 1.12
+12 rings | then this step, fresh joins | 256.52 (221.84-374.37) | 371.25 | 1.13
+12 rings | then this step, at most 3 fours | 296.07 (222.31-415.97) | 360.63 | 1.13
+12 rings | this step alone | 80.46 (65.51-94.65) | 130.04 | 1.10
+12 rings | direct, nothing empty | 56.15 (54.69-76.54) | 267.63 | 0.23
+12 fives in which four share something | the client | 439.91 (396.13-575.36) | 718.32 | 1.99
+12 fives in which four share something | the client with all probes | 630.64 (596.21-832.31) | 1051.19 | 2.03
+12 fives in which four share something | then this step, by frequency | 474.85 (428.95-635.74) | 739.40 | 1.99
+12 fives in which four share something | then this step, by the oldest three | 512.50 (429.80-646.61) | 739.40 | 2.03
+12 fives in which four share something | then this step, fresh joins | 461.88 (432.13-852.63) | 739.40 | 1.98
+12 fives in which four share something | then this step, at most 3 fours | 465.48 (435.70-699.29) | 739.40 | 1.98
+12 fives in which four share something | this step alone | 117.32 (111.21-200.49) | 204.94 | 1.96
+12 fives in which four share something | direct, nothing empty | 88.22 (83.78-119.06) | 417.45 | 0.25
+16 fours with a common triple | the client | 44.32 (41.09-60.36) | 73.71 | 0.17
+16 fours with a common triple | the client with all probes | 43.79 (41.61-57.27) | 73.86 | 0.17
+16 fours with a common triple | then this step, by frequency | 59.65 (56.05-111.89) | 84.63 | 0.17
+16 fours with a common triple | then this step, by the oldest three | 60.63 (55.29-87.34) | 81.72 | 0.17
+16 fours with a common triple | then this step, fresh joins | 60.35 (54.31-77.47) | 89.24 | 0.17
+16 fours with a common triple | then this step, at most 3 fours | 56.60 (54.13-76.08) | 78.84 | 0.17
+16 fours with a common triple | this step alone | 25.97 (24.44-34.73) | 46.79 | 0.16
+16 fours with a common triple | direct, nothing empty | 31.41 (24.44-37.49) | 113.31 | 0.18
+the same with long hidden names | the client | 1317.03 (1128.76-1774.85) | 5867.19 | 2.38
+the same with long hidden names | the client with all probes | 1249.27 (1149.19-1600.44) | 5867.34 | 2.39
+the same with long hidden names | then this step, by frequency | 1278.73 (1245.74-1433.74) | 6010.77 | 2.42
+the same with long hidden names | then this step, by the oldest three | 1280.91 (1253.38-1547.43) | 6007.86 | 2.42
+the same with long hidden names | then this step, fresh joins | 1531.95 (1433.83-1847.74) | 7257.46 | 2.42
+the same with long hidden names | then this step, at most 3 fours | 1258.93 (1203.02-1407.52) | 5935.93 | 2.41
+the same with long hidden names | this step alone | 1285.85 (1140.33-1472.59) | 5963.38 | 2.43
+the same with long hidden names | direct, nothing empty | 4507.85 (4451.06-5210.87) | 12567.04 | 11.61
+7 blocks that all share something | the client | 16.76 (13.90-21.41) | 27.23 | 0.10
+7 blocks that all share something | the client with all probes | 17.13 (14.09-19.91) | 27.27 | 0.10
+7 blocks that all share something | then this step, by frequency | 29.86 (24.13-32.04) | 47.10 | 0.12
+7 blocks that all share something | then this step, by the oldest three | 27.70 (22.86-36.27) | 45.23 | 0.10
+7 blocks that all share something | then this step, fresh joins | 29.03 (25.04-37.30) | 57.41 | 0.10
+7 blocks that all share something | then this step, at most 3 fours | 23.43 (21.96-27.50) | 31.67 | 0.10
+7 blocks that all share something | this step alone | 22.46 (16.09-25.22) | 40.61 | 0.12
+7 blocks that all share something | direct, every choice | 217.65 (180.32-275.43) | 777.41 | 2.17
+7 blocks that all share something | direct, nothing empty | 255.49 (228.81-413.10) | 777.39 | 4.71
+9 blocks that all share something | the client | 44.66 (42.30-59.17) | 90.39 | 0.11
+9 blocks that all share something | the client with all probes | 43.68 (41.82-47.77) | 90.43 | 0.11
+9 blocks that all share something | then this step, by frequency | 86.18 (81.87-91.68) | 187.25 | 0.23
+9 blocks that all share something | then this step, by the oldest three | 83.76 (80.00-98.95) | 179.05 | 0.16
+9 blocks that all share something | then this step, fresh joins | 99.88 (93.00-143.03) | 257.84 | 0.15
+9 blocks that all share something | then this step, at most 3 fours | 72.13 (67.06-84.88) | 102.29 | 0.13
+9 blocks that all share something | this step alone | 58.60 (57.62-91.46) | 167.20 | 0.23
+9 blocks that all share something | direct, every choice | 8586.10 (8280.55-12815.39) | 31068.83 | 53.12
+9 blocks that all share something | direct, nothing empty | 12958.48 (12163.24-16311.66) | 31068.57 | 120.18
