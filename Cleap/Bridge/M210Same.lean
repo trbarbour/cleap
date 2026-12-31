@@ -2,7 +2,19 @@ import Cleap.Bridge.M161Last
 import Cleap.Bridge.M182Retry
 
 /-!
-# Cleap.Bridge.M210Same
+# Cleap.Bridge.M210Same: when longer sums and another order can't help the second search (step M210)
+
+doc/TASK-LEAN-AFTER-1570.md M210; doc/reports/REPORT-M210.md. After a missed division the search for a change of an input makes a small second search (`M182Retry.look`). It differs from the first one in four ways: longer sums in the rounds, easy facts first, the guards as they were written,
+and smaller counts of steps, divisions and facts. Here is a test on the guards and on what stopped the first search, after which the first three make no difference.
+
+* `walk_dividable`: facts that no divisor is tried on don't matter to a pass of divisions. `walk_leaves`: a pass that wants more divisions than are allowed leaves one out, and then none is allowed any more or the search has stopped trying them.
+* `over_same`: **from then on the order of the facts doesn't matter**, in any later round. `rounds_same`: so the order has to be compared on the guards alone.
+* `find_same`: the finder with the order is the finder without it, with the same reply, limits, steps and notes.
+* `quiet`: the test. `quiet_only`: **after a first search without an answer that passes it, the second search with the first one's counts has no answer either.**
+
+**It does not say that the second search has none**: with its smaller counts it can find what a larger search misses (`Cleap/Tests/M210Tests.lean`, `fewer_finds`). So the test is no reason to skip it.
+
+**Nothing here is trusted**, and no rule, table or command reads this module.
 -/
 
 namespace Cleap.Bridge.M210Same
