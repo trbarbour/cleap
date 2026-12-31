@@ -1,0 +1,10 @@
+# Step CA36A. ../gate.py explains the kinds.
+core-root	clients/CA36A/Caller.agda	--safe --cubical-compatible
+core-root	clients/CA36A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36A/Others.agda	--safe --cubical-compatible
+core-root	clients/CA36A/Same.agda	--safe --cubical-compatible
+core-root	clients/CA36A/Select.agda	--safe --cubical-compatible
+core-root	clients/CA36A/Wider.agda	--safe --cubical-compatible
+refused	test/refused/CA36A/FirstOnly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36A/OneLeftOut.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36A/RefusedIsEmpty.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

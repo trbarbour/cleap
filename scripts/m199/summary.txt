@@ -1,0 +1,121 @@
+# Step M189A
+
+## any: 336 lines
+
+  drawn  before atLeast 14, exactly 28, never 238, open 8
+  drawn  now    atLeast 14, exactly 28, never 238, open 8
+  long   before atLeast 18, exactly 8, never 214
+  long   now    atLeast 18, exactly 8, never 214
+  trap   before atLeast 2, never 142
+  trap   now    atLeast 2, never 142
+  wrong: none; wrong answers made from right ones: 1088, noticed 1088
+
+## value: 112 lines
+
+  drawn  before atLeast 3, exactly 17, never 72, open 4
+  drawn  now    atLeast 3, exactly 17, never 72, open 4
+  long   before atLeast 4, exactly 8, never 68
+  long   now    atLeast 4, exactly 8, never 68
+  trap   before never 48
+  trap   now    never 48
+  wrong: none; wrong answers made from right ones: 394, noticed 394
+
+## m180a: 932 replies, 0 others
+
+## m188a: 2920 replies, 0 others
+
+## Times of 224 commands, medians of three, ms
+
+  before: middle 426, most 5190, all 187.4 s; now: middle 423, most 4893, all 182.4 s
+  more than 100 ms slower: any long_held12 8 4 need 3865 -> 4163, value drawn2 8 4 need 2592 -> 2883, any long_held1 8 4 need 2772 -> 2953, value long_held11 8 4 need 1305 -> 1483, any drawn17 8 4 need 1490 -> 1652, value drawn17 8 4 need 1031 -> 1153, value long_held15 8 4 cap 832 -> 934
+  more than 100 ms faster: 24
+
+# New desks
+
+## any: 192 lines
+
+  linked before atLeast 3, exactly 12, never 113
+  linked now    exactly 12, never 116
+  mixed  before exactly 6, never 74
+  mixed  now    exactly 6, never 74
+  three  before atLeast 6, exactly 4, never 70
+  three  now    exactly 4, never 76
+  two    before exactly 6, never 90
+  two    now    exactly 6, never 90
+  newly proved: no number helps: 9: three1 8 4 need less, three1 4 1 cap more, three7 8 4 need less, three7 4 1 cap more, three13 8 4 need less, three13 4 1 cap more, linked1 8 4 need more, linked5 8 4 need more, linked7 8 4 need more
+  wrong: none; wrong answers made from right ones: 768, noticed 768
+
+## value: 32 lines
+
+  mixed  before exactly 3, never 17
+  mixed  now    exactly 3, never 17
+  three  before atLeast 3, exactly 2, never 15
+  three  now    exactly 2, never 18
+  two    before exactly 3, never 21
+  two    now    exactly 3, never 21
+  newly proved: no number helps: 3: three1 8 4 need less, three7 8 4 need less, three13 8 4 need less
+  wrong: none; wrong answers made from right ones: 128, noticed 128
+
+## Times of 80 commands, medians of three, ms
+
+  before: middle 211, most 1237, all 26.5 s; now: middle 169, most 251, all 13.8 s
+  more than 100 ms slower: none
+  more than 100 ms faster: 28
+
+## Step M189A's 35 losses, asked again
+
+  ms without and with the second search, one after the other | ms with it and with tightened guards too, in the long run | heartbeats: what the second search adds, and what tightening adds
+
+  any long_held14 8 4 need | 1650, 2092 | 2367, 2177 | +26.6%, +0.0%
+  any long_no 8 4 need | 2038, 1978 | 2243, 2011 | +0.0%, +0.1%
+  any drawn3 8 4 need | 1541, 1875 | 1934, 1902 | +24.1%, +0.0%
+  value long_held15 8 4 need | 4311, 4243 | 4508, 4445 | +0.0%, +0.0%
+  any drawn6 8 4 need | 1757, 2021 | 2267, 2208 | +18.4%, -0.0%
+  any drawn19 8 4 need | 646, 841 | 926, 982 | +33.0%, +0.0%
+  any trap1 8 4 need | 592, 906 | 982, 961 | +42.3%, +0.0%
+  any long_held16 8 4 need | 2448, 2334 | 2815, 2470 | +0.0%, +0.0%
+  value long_held2 8 4 need | 976, 902 | 1043, 1056 | +0.0%, +0.1%
+  any drawn11 8 4 need | 623, 807 | 888, 858 | +31.9%, +0.0%
+  any long_held1 8 4 need | 2660, 2595 | 2772, 2953 | -0.0%, +0.0%
+  value long_no 8 4 cap | 1121, 1101 | 1265, 1153 | +0.0%, +0.1%
+  value long_held14 8 4 need | 989, 949 | 1074, 1004 | +0.0%, +0.1%
+  any drawn5 8 4 cap | 745, 760 | 861, 739 | +0.0%, +0.1%
+  value drawn15 8 4 need | 460, 414 | 447, 444 | -0.0%, +0.2%
+  all 15 without a better answer | 22557, 23820 | 26394, 25363
+
+  any drawn17 8 4 need | 832, 1450 | 1490, 1652 | +87.1%, +0.0%
+  any drawn14 8 4 need | 627, 1072 | 1166, 1147 | +82.6%, +0.1%
+  value drawn14 8 4 need | 714, 1087 | 1211, 1177 | +80.3%, +0.1%
+  value drawn7 8 4 need | 565, 850 | 1034, 922 | +69.0%, -0.8%
+  value drawn10 8 4 need | 507, 933 | 994, 1007 | +92.3%, -0.6%
+  value drawn20 8 4 need | 638, 949 | 992, 877 | +81.7%, -15.5%
+  any drawn18 8 4 need | 329, 687 | 690, 712 | +142.6%, +0.1%
+  any drawn9 8 4 need | 511, 885 | 1120, 908 | +80.1%, +0.2%
+  any drawn20 8 4 need | 641, 900 | 913, 711 | +87.7%, -24.2%
+  any drawn10 8 4 need | 410, 737 | 825, 811 | +98.6%, +0.1%
+  any drawn21 8 4 need | 387, 681 | 680, 728 | +111.9%, +0.1%
+  value drawn12 8 4 need | 383, 619 | 657, 719 | +84.0%, +0.1%
+  value drawn18 8 4 need | 422, 701 | 724, 729 | +79.0%, +0.1%
+  any drawn15 8 4 need | 308, 501 | 525, 516 | +98.8%, +0.1%
+  any drawn12 8 4 need | 276, 514 | 543, 534 | +121.8%, +0.1%
+  value drawn23 8 4 need | 382, 545 | 563, 596 | +68.9%, +0.1%
+  any drawn7 8 4 need | 466, 732 | 833, 733 | +80.2%, -2.4%
+  any drawn22 8 4 need | 287, 421 | 438, 474 | +89.2%, +0.2%
+  any drawn23 8 4 need | 293, 478 | 519, 537 | +98.5%, +0.1%
+  any drawn16 8 4 need | 336, 506 | 511, 572 | +47.9%, +0.3%
+  all 20 with a better answer | 9313, 15248 | 16429, 16062
+
+  more than 100 ms slower again: 26 of 35
+
+## Step M189A's commands with a common divisor, and the others
+
+  with: 76 commands, before 48.1 s, now 47.5 s; heartbeats -0.7%; apart by -212 to 181 ms
+  without: 148 commands, before 139.4 s, now 134.9 s; heartbeats +0.1%; apart by -722 to 298 ms
+  any long_held12 8 4 need: +298 ms, heartbeats +0.0%, common divisor 1
+  value drawn2 8 4 need: +291 ms, heartbeats +0.0%, common divisor 1
+  any long_held1 8 4 need: +181 ms, heartbeats +0.0%, common divisor 7
+  value long_held11 8 4 need: +178 ms, heartbeats +0.3%, common divisor 2
+  any drawn17 8 4 need: +162 ms, heartbeats +0.0%, common divisor 1
+  value drawn17 8 4 need: +122 ms, heartbeats +0.1%, common divisor 1
+  value long_held15 8 4 cap: +102 ms, heartbeats +0.1%, common divisor 1
+

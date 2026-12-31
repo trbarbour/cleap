@@ -1,0 +1,41 @@
+processors 4, load before 1.00
+limits: 120 s, heap 3 GB; -rtsopts; one warm-up, then 7 rounds, the order mixed; none stopped or skipped
+elapsed: the whole process, with reading the request; live: the largest in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 5.8 (5.0-7.5) | 0.1 | 0.05
+16 different places, each once | CA35T: write again | 155.2 (133.3-187.7) | 342.2 | 9.76
+16 different places, each once | one pass, index | 138.8 (99.5-142.2) | 237.2 | 9.76
+16 different places, each once | one pass, list | 102.8 (95.6-142.4) | 237.3 | 9.76
+256 different places, each once | CA35T: write again | 434.0 (420.7-574.0) | 863.7 | 21.06
+256 different places, each once | one pass, index | 346.6 (317.4-424.9) | 532.7 | 21.06
+256 different places, each once | one pass, list | 360.7 (313.6-457.9) | 544.7 | 21.06
+1024 different places, each once | CA35T: write again | 1464.1 (1331.7-1904.8) | 2568.9 | 57.22
+1024 different places, each once | one pass, index | 1176.6 (1017.0-1441.1) | 1498.7 | 57.22
+1024 different places, each once | one pass, list | 1157.6 (1057.4-1497.0) | 1697.6 | 57.22
+2048 different places, each once | CA35T: write again | 2640.7 (2590.1-3811.8) | 4927.6 | 105.48
+2048 different places, each once | one pass, index | 2137.8 (1957.8-2771.0) | 2829.9 | 105.48
+2048 different places, each once | one pass, list | 2202.8 (2139.0-2528.4) | 3630.9 | 105.48
+64 different places, each 16 times | CA35T: write again | 229.0 (210.9-322.9) | 500.0 | 12.14
+64 different places, each 16 times | one pass, index | 190.2 (149.2-196.7) | 306.2 | 12.14
+64 different places, each 16 times | one pass, list | 173.3 (144.0-211.4) | 306.9 | 12.14
+16 different places, each 64 times | CA35T: write again | 147.5 (144.1-193.2) | 392.2 | 9.87
+16 different places, each 64 times | one pass, index | 132.1 (107.5-144.7) | 244.4 | 9.87
+16 different places, each 64 times | one pass, list | 111.1 (101.1-143.6) | 244.5 | 9.87
+1024 places, the last reference to no place | CA35T: write again | 557.4 (539.1-617.1) | 1112.9 | 57.22
+1024 places, the last reference to no place | one pass, index | 538.3 (521.1-713.4) | 1094.3 | 57.22
+1024 places, the last reference to no place | one pass, list | 588.5 (558.4-603.1) | 1293.2 | 57.22
+1024 places, the last one stands twice | CA35T: write again | 834.3 (789.9-1064.5) | 1832.1 | 57.22
+1024 places, the last one stands twice | one pass, index | 663.2 (599.8-805.5) | 1094.4 | 57.22
+1024 places, the last one stands twice | one pass, list | 609.9 (574.0-792.8) | 1293.3 | 57.22
+1024 places, the second one stands twice | CA35T: write again | 846.4 (789.2-1082.0) | 1832.1 | 57.22
+1024 places, the second one stands twice | one pass, index | 579.8 (528.9-767.6) | 1091.8 | 57.22
+1024 places, the second one stands twice | one pass, list | 568.8 (534.9-740.4) | 1091.8 | 57.22
+1024 places, the first reference to the last | CA35T: write again | 869.0 (792.7-1104.9) | 1832.0 | 57.22
+1024 places, the first reference to the last | one pass, index | 583.2 (534.9-763.2) | 1091.7 | 57.22
+1024 places, the first reference to the last | one pass, list | 552.0 (530.7-678.6) | 1091.7 | 57.22
+1024 places, the first reference to no place | CA35T: write again | 571.4 (530.5-690.6) | 1091.9 | 57.22
+1024 places, the first reference to no place | one pass, index | 612.7 (531.0-754.1) | 1091.7 | 57.22
+1024 places, the first reference to no place | one pass, list | 608.0 (542.8-789.2) | 1091.7 | 57.22
+1024 places, of another run | CA35T: write again | 608.6 (548.7-733.7) | 1091.7 | 57.22
+1024 places, of another run | one pass, index | 554.9 (536.7-728.0) | 1091.7 | 57.22
+1024 places, of another run | one pass, list | 711.0 (561.2-780.4) | 1091.7 | 57.22

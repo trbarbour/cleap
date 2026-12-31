@@ -1,0 +1,121 @@
+load,way,round (0 is the warm-up),ms of the process
+start and stop,landed,0,3.77
+"never stopped, 7 pages of 10",landed,0,78.14
+"stopped after the first page, second part",landed,0,77.19
+"2,000 verdicts on a text",landed,0,34.96
+"500 small searches, begun and sealed",landed,0,20.85
+start and stop,envelope,0,3.19
+"never stopped, 7 pages of 10",envelope,0,78.11
+"stopped after the first page, second part",envelope,0,77.78
+"2,000 verdicts on a text",envelope,0,37.07
+"500 small searches, begun and sealed",envelope,0,21.89
+start and stop,bound,0,3.53
+"never stopped, 7 pages of 10",bound,0,76.22
+"stopped after the first page, second part",bound,0,77.97
+"2,000 verdicts on a text",bound,0,29.62
+"500 small searches, begun and sealed",bound,0,18.88
+"never stopped, 7 pages of 10",landed,1,76.31
+"stopped after the first page, second part",landed,1,78.58
+"2,000 verdicts on a text",landed,1,34.96
+"500 small searches, begun and sealed",landed,1,20.66
+start and stop,envelope,1,3.18
+"never stopped, 7 pages of 10",envelope,1,79.04
+"stopped after the first page, second part",envelope,1,78.81
+"2,000 verdicts on a text",envelope,1,36.72
+"500 small searches, begun and sealed",envelope,1,21.17
+start and stop,bound,1,3.12
+"never stopped, 7 pages of 10",bound,1,78.24
+"stopped after the first page, second part",bound,1,78.53
+"2,000 verdicts on a text",bound,1,29.63
+"500 small searches, begun and sealed",bound,1,18.71
+start and stop,landed,1,3.17
+"stopped after the first page, second part",landed,2,78.07
+"2,000 verdicts on a text",landed,2,35.08
+"500 small searches, begun and sealed",landed,2,20.32
+start and stop,envelope,2,3.58
+"never stopped, 7 pages of 10",envelope,2,76.54
+"stopped after the first page, second part",envelope,2,79.82
+"2,000 verdicts on a text",envelope,2,37.45
+"500 small searches, begun and sealed",envelope,2,20.94
+start and stop,bound,2,3.17
+"never stopped, 7 pages of 10",bound,2,79.81
+"stopped after the first page, second part",bound,2,77.93
+"2,000 verdicts on a text",bound,2,30.71
+"500 small searches, begun and sealed",bound,2,18.86
+start and stop,landed,2,3.07
+"never stopped, 7 pages of 10",landed,2,77.81
+"2,000 verdicts on a text",landed,3,34.87
+"500 small searches, begun and sealed",landed,3,20.29
+start and stop,envelope,3,3.04
+"never stopped, 7 pages of 10",envelope,3,78.07
+"stopped after the first page, second part",envelope,3,76.25
+"2,000 verdicts on a text",envelope,3,36.71
+"500 small searches, begun and sealed",envelope,3,21.30
+start and stop,bound,3,3.31
+"never stopped, 7 pages of 10",bound,3,80.31
+"stopped after the first page, second part",bound,3,81.66
+"2,000 verdicts on a text",bound,3,29.36
+"500 small searches, begun and sealed",bound,3,19.57
+start and stop,landed,3,3.39
+"never stopped, 7 pages of 10",landed,3,78.71
+"stopped after the first page, second part",landed,3,76.70
+"500 small searches, begun and sealed",landed,4,21.04
+start and stop,envelope,4,3.25
+"never stopped, 7 pages of 10",envelope,4,78.48
+"stopped after the first page, second part",envelope,4,78.17
+"2,000 verdicts on a text",envelope,4,36.87
+"500 small searches, begun and sealed",envelope,4,21.04
+start and stop,bound,4,3.22
+"never stopped, 7 pages of 10",bound,4,76.74
+"stopped after the first page, second part",bound,4,79.26
+"2,000 verdicts on a text",bound,4,29.05
+"500 small searches, begun and sealed",bound,4,19.04
+start and stop,landed,4,3.12
+"never stopped, 7 pages of 10",landed,4,77.15
+"stopped after the first page, second part",landed,4,78.25
+"2,000 verdicts on a text",landed,4,34.57
+start and stop,envelope,5,3.22
+"never stopped, 7 pages of 10",envelope,5,76.90
+"stopped after the first page, second part",envelope,5,75.66
+"2,000 verdicts on a text",envelope,5,36.90
+"500 small searches, begun and sealed",envelope,5,21.50
+start and stop,bound,5,3.42
+"never stopped, 7 pages of 10",bound,5,78.09
+"stopped after the first page, second part",bound,5,76.95
+"2,000 verdicts on a text",bound,5,29.41
+"500 small searches, begun and sealed",bound,5,18.83
+start and stop,landed,5,3.29
+"never stopped, 7 pages of 10",landed,5,78.07
+"stopped after the first page, second part",landed,5,77.88
+"2,000 verdicts on a text",landed,5,35.37
+"500 small searches, begun and sealed",landed,5,20.86
+"never stopped, 7 pages of 10",envelope,6,79.01
+"stopped after the first page, second part",envelope,6,77.81
+"2,000 verdicts on a text",envelope,6,36.51
+"500 small searches, begun and sealed",envelope,6,21.71
+start and stop,bound,6,3.33
+"never stopped, 7 pages of 10",bound,6,79.88
+"stopped after the first page, second part",bound,6,79.47
+"2,000 verdicts on a text",bound,6,30.18
+"500 small searches, begun and sealed",bound,6,19.38
+start and stop,landed,6,4.50
+"never stopped, 7 pages of 10",landed,6,79.75
+"stopped after the first page, second part",landed,6,79.57
+"2,000 verdicts on a text",landed,6,34.88
+"500 small searches, begun and sealed",landed,6,21.08
+start and stop,envelope,6,3.45
+"stopped after the first page, second part",envelope,7,78.03
+"2,000 verdicts on a text",envelope,7,37.04
+"500 small searches, begun and sealed",envelope,7,21.61
+start and stop,bound,7,3.25
+"never stopped, 7 pages of 10",bound,7,79.85
+"stopped after the first page, second part",bound,7,80.14
+"2,000 verdicts on a text",bound,7,29.57
+"500 small searches, begun and sealed",bound,7,18.66
+start and stop,landed,7,3.19
+"never stopped, 7 pages of 10",landed,7,83.85
+"stopped after the first page, second part",landed,7,78.53
+"2,000 verdicts on a text",landed,7,35.40
+"500 small searches, begun and sealed",landed,7,20.92
+start and stop,envelope,7,4.52
+"never stopped, 7 pages of 10",envelope,7,81.13

@@ -1,0 +1,7 @@
+clients/CA36I/Layouts.agda
+clients/CA36I/LayoutsRight.agda
+clients/CA36I/Envelope.agda
+clients/CA36I/EnvelopeRight.agda
+clients/CA36I/Sessions.agda
+clients/CA36I/Frozen.agda
+clients/CA36I/Bound.agda

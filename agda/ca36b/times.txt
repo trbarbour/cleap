@@ -1,0 +1,71 @@
+ms for a process, the start included: median (range); allocated MB
+nothing | - | 0 | 5.3 (4.6 to 5.6); 0.1
+one branch among many | ordinary | 0 | 157.9 (144.8 to 184.7); 373.5
+one branch among many | CA35Q's caller | 0 | 152.3 (138.7 to 208.0); 384.9
+one branch among many | target only | 0 | 113.3 (101.2 to 138.5); 52.3
+one branch among many | target only | 5 | 223.3 (184.4 to 259.6); 609.5
+one branch among many | target only | 1000 | 220.3 (181.3 to 266.0); 588.8
+one branch among many | exclusion when decided | 0 | 285.5 (275.7 to 359.2); 69.9
+one branch among many | exclusion when decided | 5 | 206.7 (203.5 to 274.1); 607.5
+one branch among many | exclusion when decided | 1000 | 265.2 (197.1 to 305.5); 585.9
+one branch among many | exclusion when known | 0 | 335.3 (306.0 to 348.5); 174.9
+one branch among many | exclusion when known | 5 | 212.4 (197.1 to 236.8); 617.2
+one branch among many | exclusion when known | 1000 | 190.2 (187.7 to 217.9); 593.2
+few branches, a long z | ordinary | 0 | 325.7 (283.3 to 394.4); 151.6
+few branches, a long z | CA35Q's caller | 0 | 329.5 (283.8 to 397.7); 155.4
+few branches, a long z | target only | 0 | 281.1 (255.4 to 373.2); 17.6
+few branches, a long z | target only | 5 | 127.2 (111.8 to 151.7); 138.3
+few branches, a long z | target only | 1000 | 55.5 (49.8 to 66.6); 91.4
+few branches, a long z | exclusion when decided | 0 | 241.5 (228.3 to 265.0); 15.6
+few branches, a long z | exclusion when decided | 5 | 89.0 (76.1 to 110.0); 96.4
+few branches, a long z | exclusion when decided | 1000 | 38.5 (36.4 to 48.3); 58.0
+few branches, a long z | exclusion when known | 0 | 243.6 (230.1 to 296.0); 27.7
+few branches, a long z | exclusion when known | 5 | 95.1 (81.5 to 113.7); 108.7
+few branches, a long z | exclusion when known | 1000 | 43.1 (37.5 to 48.0); 58.3
+forced by the target | ordinary | 0 | 25.4 (20.8 to 28.3); 30.7
+forced by the target | CA35Q's caller | 0 | 24.1 (20.9 to 26.4); 31.8
+forced by the target | target only | 0 | 24.5 (22.3 to 25.6); 12.3
+forced by the target | target only | 5 | 12.1 (10.6 to 19.0); 12.2
+forced by the target | target only | 1000 | 12.7 (10.7 to 13.5); 12.2
+forced by the target | exclusion when decided | 0 | 76.2 (65.1 to 82.2); 17.9
+forced by the target | exclusion when decided | 5 | 13.2 (11.8 to 13.6); 10.5
+forced by the target | exclusion when decided | 1000 | 11.2 (9.6 to 13.9); 10.5
+forced by the target | exclusion when known | 0 | 70.2 (65.8 to 87.2); 33.9
+forced by the target | exclusion when known | 5 | 9.9 (8.7 to 10.8); 6.9
+forced by the target | exclusion when known | 1000 | 11.0 (9.1 to 11.6); 6.9
+
+most live kB that a collection saw, one process each, -A64k -G1
+nothing | - | 0 | 53
+one branch among many | ordinary | 0 | 496
+one branch among many | CA35Q's caller | 0 | 497
+one branch among many | target only | 0 | 4855
+one branch among many | target only | 5 | 1646
+one branch among many | target only | 1000 | 1466
+one branch among many | exclusion when decided | 0 | 4714
+one branch among many | exclusion when decided | 5 | 1642
+one branch among many | exclusion when decided | 1000 | 1340
+one branch among many | exclusion when known | 0 | 4681
+one branch among many | exclusion when known | 5 | 1638
+one branch among many | exclusion when known | 1000 | 1329
+few branches, a long z | ordinary | 0 | 208
+few branches, a long z | CA35Q's caller | 0 | 207
+few branches, a long z | target only | 0 | 1128
+few branches, a long z | target only | 5 | 879
+few branches, a long z | target only | 1000 | 565
+few branches, a long z | exclusion when decided | 0 | 1019
+few branches, a long z | exclusion when decided | 5 | 778
+few branches, a long z | exclusion when decided | 1000 | 443
+few branches, a long z | exclusion when known | 0 | 1026
+few branches, a long z | exclusion when known | 5 | 807
+few branches, a long z | exclusion when known | 1000 | 563
+forced by the target | ordinary | 0 | 232
+forced by the target | CA35Q's caller | 0 | 232
+forced by the target | target only | 0 | 610
+forced by the target | target only | 5 | 610
+forced by the target | target only | 1000 | 650
+forced by the target | exclusion when decided | 0 | 593
+forced by the target | exclusion when decided | 5 | 593
+forced by the target | exclusion when decided | 1000 | 587
+forced by the target | exclusion when known | 0 | 608
+forced by the target | exclusion when known | 5 | 608
+forced by the target | exclusion when known | 1000 | 585

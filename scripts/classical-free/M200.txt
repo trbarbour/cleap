@@ -1,0 +1,4 @@
+# Step M200 (doc/TASK-LEAN-AFTER-1508.md): a second change under a first one, over all alternatives of a query with choices (no command uses it).
+Cleap/Bridge/M200Choices.lean
+Cleap/Bridge/M200Client.lean
+Cleap/Bridge/M200Seek.lean

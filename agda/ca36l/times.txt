@@ -1,0 +1,71 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | turns | ledger | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | - | 0.79 (0.68-0.86) | 0.07 | 0.05
+a wheel of 5 blocks and a hub | the client alone | one entry | 1.69 (1.63-1.94) | 1.65 | 0.11
+a wheel of 5 blocks and a hub | the client alone | CA35K's | 1.57 (1.52-1.73) | 1.45 | 0.09
+a wheel of 5 blocks and a hub | the client alone | six entries | 1.62 (1.50-2.00) | 1.46 | 0.10
+a wheel of 5 blocks and a hub | the queue first | one entry | 2.10 (2.02-2.38) | 2.34 | 0.10
+a wheel of 5 blocks and a hub | the queue first | CA35K's | 1.78 (1.64-2.00) | 1.79 | 0.09
+a wheel of 5 blocks and a hub | the queue first | six entries | 1.86 (1.65-1.94) | 1.79 | 0.09
+a wheel of 5 blocks and a hub | the client's pairs, then the queue | one entry | 1.75 (1.70-1.98) | 1.72 | 0.11
+a wheel of 5 blocks and a hub | the client's pairs, then the queue | CA35K's | 1.61 (1.44-1.93) | 1.52 | 0.10
+a wheel of 5 blocks and a hub | the client's pairs, then the queue | six entries | 1.66 (1.58-1.90) | 1.53 | 0.10
+a wheel of 5 blocks and a hub | one solve each in turn | one entry | 2.18 (2.07-2.34) | 2.43 | 0.10
+a wheel of 5 blocks and a hub | one solve each in turn | CA35K's | 1.90 (1.75-1.99) | 1.87 | 0.10
+a wheel of 5 blocks and a hub | one solve each in turn | six entries | 1.88 (1.67-2.05) | 1.87 | 0.10
+14 + 13 + 13 planes | the client alone | one entry | 2680.51 (2585.72-2747.61) | 5079.68 | 9.62
+14 + 13 + 13 planes | the client alone | CA35K's | 888.38 (885.09-899.76) | 844.81 | 0.99
+14 + 13 + 13 planes | the client alone | six entries | 1425.94 (1404.54-1432.29) | 881.74 | 1.98
+14 + 13 + 13 planes | the queue first | one entry | 3521.79 (3417.43-3916.69) | 6015.64 | stopped at 60 s
+14 + 13 + 13 planes | the queue first | CA35K's | 1488.76 (1465.54-1533.89) | 1216.17 | 1.52
+14 + 13 + 13 planes | the queue first | six entries | 1859.06 (1848.61-2342.88) | 1245.97 | 2.40
+14 + 13 + 13 planes | the client's pairs, then the queue | one entry | 8010.03 (7820.04-10686.18) | 8970.00 | stopped at 60 s
+14 + 13 + 13 planes | the client's pairs, then the queue | CA35K's | 3956.27 (3865.69-4109.92) | 2438.68 | 1.66
+14 + 13 + 13 planes | the client's pairs, then the queue | six entries | 4619.94 (4557.17-4778.22) | 2471.99 | 2.47
+14 + 13 + 13 planes | one solve each in turn | one entry | 6044.67 (5991.27-7306.71) | 7508.98 | stopped at 60 s
+14 + 13 + 13 planes | one solve each in turn | CA35K's | 3110.54 (3080.92-4498.40) | 1762.06 | 4.46
+14 + 13 + 13 planes | one solve each in turn | six entries | 3460.89 (3417.55-3649.59) | 1791.85 | 6.18
+40 lines in five directions | the client alone | one entry | 1317.80 (1283.36-1383.67) | 2475.38 | 3.18
+40 lines in five directions | the client alone | CA35K's | 477.62 (473.45-490.64) | 590.04 | 0.57
+40 lines in five directions | the client alone | six entries | 582.86 (574.96-659.85) | 621.49 | 1.10
+40 lines in five directions | the queue first | one entry | 4488.31 (4177.80-5230.83) | 7039.32 | stopped at 60 s
+40 lines in five directions | the queue first | CA35K's | 2088.50 (2014.34-2196.68) | 1910.94 | 1.85
+40 lines in five directions | the queue first | six entries | 2179.10 (2105.27-2225.66) | 1932.59 | 2.22
+40 lines in five directions | the client's pairs, then the queue | one entry | 6933.15 (6427.72-7226.40) | 7969.75 | stopped at 60 s
+40 lines in five directions | the client's pairs, then the queue | CA35K's | 3475.63 (3427.66-3512.15) | 3682.30 | 1.23
+40 lines in five directions | the client's pairs, then the queue | six entries | 3535.12 (3501.01-3950.98) | 3704.00 | 1.62
+40 lines in five directions | one solve each in turn | one entry | 7698.09 (7039.65-11808.49) | 9093.40 | stopped at 60 s
+40 lines in five directions | one solve each in turn | CA35K's | 3438.09 (3259.46-3774.20) | 3361.27 | 5.22
+40 lines in five directions | one solve each in turn | six entries | 3463.50 (3348.92-3897.63) | 3382.93 | 6.06
+40 blocks with two images | the client alone | one entry | 18.78 (17.60-19.75) | 28.79 | 1.27
+40 blocks with two images | the client alone | CA35K's | 13.62 (12.74-14.15) | 23.46 | 0.61
+40 blocks with two images | the client alone | six entries | 13.78 (13.32-14.40) | 23.46 | 0.61
+40 blocks with two images | the queue first | one entry | 647.66 (621.44-669.56) | 940.50 | 1.86
+40 blocks with two images | the queue first | CA35K's | 428.81 (426.80-437.50) | 433.92 | 1.28
+40 blocks with two images | the queue first | six entries | 438.16 (428.42-441.52) | 433.92 | 1.28
+40 blocks with two images | the client's pairs, then the queue | one entry | 22.62 (21.07-23.88) | 35.27 | 1.94
+40 blocks with two images | the client's pairs, then the queue | CA35K's | 16.67 (15.81-17.77) | 29.94 | 1.29
+40 blocks with two images | the client's pairs, then the queue | six entries | 16.27 (15.08-18.40) | 29.94 | 1.29
+40 blocks with two images | one solve each in turn | one entry | 126.32 (120.84-140.19) | 129.19 | 2.23
+40 blocks with two images | one solve each in turn | CA35K's | 87.28 (85.93-94.87) | 70.15 | 1.63
+40 blocks with two images | one solve each in turn | six entries | 88.67 (85.49-94.78) | 70.15 | 1.63
+10 blocks with one bit each | the client alone | one entry | 29.00 (27.24-31.50) | 57.77 | 0.21
+10 blocks with one bit each | the client alone | CA35K's | 16.84 (16.04-18.71) | 29.35 | 0.12
+10 blocks with one bit each | the client alone | six entries | 19.95 (19.05-20.80) | 30.09 | 0.15
+10 blocks with one bit each | the queue first | one entry | 23.28 (22.84-25.83) | 67.93 | 0.24
+10 blocks with one bit each | the queue first | CA35K's | 15.41 (15.06-17.21) | 33.41 | 0.21
+10 blocks with one bit each | the queue first | six entries | 15.75 (14.55-16.29) | 33.41 | 0.21
+10 blocks with one bit each | the client's pairs, then the queue | one entry | 48.28 (46.30-50.98) | 101.52 | 0.32
+10 blocks with one bit each | the client's pairs, then the queue | CA35K's | 29.02 (27.92-31.37) | 37.20 | 0.23
+10 blocks with one bit each | the client's pairs, then the queue | six entries | 29.31 (28.58-35.52) | 37.20 | 0.23
+10 blocks with one bit each | one solve each in turn | one entry | 42.05 (41.23-43.67) | 87.64 | 0.40
+10 blocks with one bit each | one solve each in turn | CA35K's | 24.57 (23.95-25.46) | 33.94 | 0.34
+10 blocks with one bit each | one solve each in turn | six entries | 25.19 (24.27-26.86) | 34.16 | 0.36
+one entry again, for the six that were stopped: one more run each with the same options, no limit on the time, three at once. By hand, live MB:
+14 + 13 + 13 planes | the queue first | 11.89 | 75 s
+14 + 13 + 13 planes | one solve each in turn | 13.39 | 96 s
+14 + 13 + 13 planes | the client's pairs, then the queue | 10.19 | 110 s
+40 lines in five directions | the queue first | 5.67 | 80 s
+40 lines in five directions | the client's pairs, then the queue | 4.41 | 83 s
+40 lines in five directions | one solve each in turn | 6.56 | 110 s

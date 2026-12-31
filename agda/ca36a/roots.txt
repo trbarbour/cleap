@@ -1,0 +1,6 @@
+clients/CA36A/Caller.agda
+clients/CA36A/Controls.agda
+clients/CA36A/Others.agda
+clients/CA36A/Same.agda
+clients/CA36A/Select.agda
+clients/CA36A/Wider.agda
