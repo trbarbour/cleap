@@ -1,0 +1,13 @@
+# Step CA37P. ../gate.py explains the kinds.
+driver	ca37p/Main.agda	--cubical-compatible	CA37P.Program as a program; what ca37p/run.py compares and measures
+library	ca37p/ca37p.agda-lib	name: cleap-agda-ca37p; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37P/Laws.agda	--safe --cubical-compatible
+core-root	clients/CA37P/Order.agda	--safe --cubical-compatible
+core-root	clients/CA37P/Right.agda	--safe --cubical-compatible
+core-root	clients/CA37P/Route.agda	--safe --cubical-compatible
+core-root	clients/CA37P/Till.agda	--safe --cubical-compatible
+support-root	clients/CA37P/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA37P/OtherBranch.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37P/StillOpen.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37P/TooEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
