@@ -1,0 +1,32 @@
+the sum: singles - pairs + triples - fours. For all 3453 families here it falls short of the union by C(m-1, 4) for each row in m blocks, so exactly if some row is in five. A direct count of the rows says so
+
+19548 families of five blocks on three bits that the client leaves open, 453 up to symmetry
+most blocks that a row is in: 3: 216, 4: 18108, 5: 1224
+the sum isn't the union: 1224
+some five of which each four share a row: 1224; some of them share none: 0; all of them share none: 0
+CA36R's step | number known | named, and they share a row | named without a common row, but five others have one | named, and no row is in five blocks | the sum isn't the union, but the number is known
+alone | 18324 | 1224 | 0 | 0 | 0
+after the client | 18324 | 1224 | 0 | 0 | 0
+known to the client before: 0
+those without a common row in the named five, alone (A) or after the client (F). A row is given by its place in the order of all rows
+
+3000 held-out families
+most blocks that a row is in: 4: 1459, 5: 1042, 6: 413, 7: 79, 8: 7
+the sum isn't the union: 1541
+some five of which each four share a row: 1542; some of them share none: 16; all of them share none: 1
+CA36R's step | number known | named, and they share a row | named without a common row, but five others have one | named, and no row is in five blocks | the sum isn't the union, but the number is known
+alone | 1458 | 1537 | 4 | 1 | 0
+after the client | 2094 | 901 | 4 | 1 | 636
+known to the client before: 1618
+those without a common row in the named five, alone (A) or after the client (F). A row is given by its place in the order of all rows
+A | family 311, 1 times | named (0, 1, 4, 5, 6) | row 8 is not in 6, row 17 is not in 5, row 10 is not in 4, row 0 is not in 1, row 14 is not in 0 | no row is in five; the sum is 32 and the union 32 | limits 32 to 88
+F | family 311, 1 times | named (0, 1, 4, 5, 6) | row 8 is not in 6, row 17 is not in 5, row 10 is not in 4, row 0 is not in 1, row 14 is not in 0 | no row is in five; the sum is 32 and the union 32 | limits 32 to 33
+A | family 1034, 1 times | named (1, 2, 3, 4, 6) | row 3 is not in 6, row 28 is not in 4, row 1 is not in 3, row 8 is not in 2, row 12 is not in 1 | row 28 is in (0, 1, 2, 3, 6) | limits 29 to 84
+F | family 1034, 1 times | named (1, 2, 3, 4, 6) | row 3 is not in 6, row 28 is not in 4, row 1 is not in 3, row 8 is not in 2, row 12 is not in 1 | row 28 is in (0, 1, 2, 3, 6) | limits 29 to 36
+A | family 2163, 1 times | named (0, 5, 6, 7, 8) | row 4 is not in 8, row 5 is not in 7, row 18 is not in 6, row 16 is not in 5, row 20 is not in 0 | row 13 is in (0, 1, 2, 3, 5) | limits 15 to 104
+F | family 2163, 1 times | named (0, 5, 6, 7, 8) | row 4 is not in 8, row 5 is not in 7, row 18 is not in 6, row 16 is not in 5, row 20 is not in 0 | row 13 is in (0, 1, 2, 3, 5) | limits 28 to 38
+A | family 2267, 1 times | named (3, 4, 5, 6, 7) | row 21 is not in 7, row 19 is not in 6, row 11 is not in 5, row 14 is not in 4, row 27 is not in 3 | row 21 is in (0, 1, 2, 3, 4) | limits 0 to 112
+F | family 2267, 1 times | named (3, 4, 5, 6, 7) | row 21 is not in 7, row 19 is not in 6, row 11 is not in 5, row 14 is not in 4, row 27 is not in 3 | row 21 is in (0, 1, 2, 3, 4) | limits 28 to 40
+A | family 2429, 1 times | named (0, 1, 2, 4, 5) | row 29 is not in 5, row 6 is not in 4, row 12 is not in 2, row 0 is not in 1, row 13 is not in 0 | row 6 is in (0, 1, 2, 3, 5) | limits 29 to 80
+F | family 2429, 1 times | named (0, 1, 2, 4, 5) | row 29 is not in 5, row 6 is not in 4, row 12 is not in 2, row 0 is not in 1, row 13 is not in 0 | row 6 is in (0, 1, 2, 3, 5) | limits 29 to 34
+family 311: masks 168428805, 16776960, 855638016, 178260640, 3284386755, 65535, 3425946675, 12336; most 4; misleading ((0, 1, 4, 5, 6),); the client says 28 to 33, alone five, after the client five

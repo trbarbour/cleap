@@ -1,0 +1,26 @@
+diff --git a/Cleap/Bridge/M182Retry.lean b/Cleap/Bridge/M182Retry.lean
+index 13995dbbb..6956edec4 100644
+--- a/Cleap/Bridge/M182Retry.lean
++++ b/Cleap/Bridge/M182Retry.lean
+@@ -36,8 +36,20 @@ def order : Order := firstOf (easy 128 1000)
+ /-- **The second search.** -/
+ def again (n : Nat) (gs : List Con) (lim : Limits) : Found := foundOf (runBy order n gs (small lim))
+ 
++def quietly (n : Nat) (gs : List Con) (lim : Limits) : Unit → Found × List Barrier := fun _ =>
++  match M174Divide.look n gs lim () with
++  | (.stopped why, bs) => if missed bs then match again n gs lim with
++      | .stopped _ => (.stopped why, bs)
++      | found => (found, bs)
++    else (.stopped why, bs)
++  | r => r
++
++/-- Step M210: the same search, which prints its question first. -/
++@[noinline] def loud (n : Nat) (gs : List Con) (lim : Limits) : Unit → Found × List Barrier := fun _ =>
++  dbgTrace s!"M210 {n} {gs.map fun g => (g.cs, g.k)}" fun _ => quietly n gs lim ()
++
+ /-- **The first search, and the second one after a miss that it may repair.** With it, what stopped the first search. -/
+-@[noinline] def look (n : Nat) (gs : List Con) (lim : Limits) : Unit → Found × List Barrier := fun _ =>
++@[implemented_by loud] def look (n : Nat) (gs : List Con) (lim : Limits) : Unit → Found × List Barrier := fun _ =>
+   match M174Divide.look n gs lim () with
+   | (.stopped why, bs) => if missed bs then match again n gs lim with
+       | .stopped _ => (.stopped why, bs)
