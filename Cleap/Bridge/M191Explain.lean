@@ -105,8 +105,8 @@ def Read.orSum (r : Read) (rows : Nat × List Con × List Con) (c : LineCert) : 
   | .error _, .guardsClash .. | .error _, .guardsCycle .. | .error _, .guardsTree _ => r
   | .error _, _ => { r with tree := .error sumReason }
 
-/-- **From the table's answer to a checked explanation.** -/
-def explained (a : Asked) (change : List LineCert → List LineCert := id) : MetaM (Except Unsaid Explained) := ExceptT.run do
+/-- **From the table's answer to a checked explanation.** `certsOf` takes the evidence for each alternative out of the answer's. -/
+def explained (a : Asked) (change : List LineCert → List LineCert := id) (certsOf : libXV.Cert → Option (List LineCert) := certsOf) : MetaM (Except Unsaid Explained) := ExceptT.run do
   let read (α : Type) [FromExpr α] (e : MetaM Expr) (what : String) : ExceptT Unsaid MetaM α := do
     let some x ← NegFind.read? α (← e) | throwThe Unsaid (.data what)
     return x

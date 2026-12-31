@@ -162,15 +162,18 @@ def reasonText : Why → String
 /-- Why there is no explanation. -/
 def withheld (form reason : String) : String := s!"how much is excluded isn't said ({form}): {reason}"
 
-/-- **The explanation of a table's answer**, or why there is none. `choice` says it where the evidence has a part for each alternative of a choice (step M191). A limit of Lean's withholds either. -/
-def explanation (a : Asked) (choice : MetaM String) : MetaM String := do
+/-- **The explanation of a table's answer**, or why there is none. `choice` says it where the evidence has a part for each alternative of a choice (step M191). `more` may read evidence that isn't read here, whatever the reason; nothing does so yet but step M214's experiment. A limit of Lean's withholds either. -/
+def explanation (a : Asked) (choice : MetaM String) (more : Why → Option (MetaM (Option String)) := fun _ => none) : MetaM String := do
   let run : MetaM String := do
     let names ← NegTableGen.operandNames a.type.getAppArgs
     let (form, r) ← convertAnswer a
     match r with
     | .error (.why .noEvidence) => return s!"how much is excluded isn't said: {reasonText .noEvidence}"
     | .error (.why .choice) => choice
-    | .error (.why w) => return withheld form (reasonText w)
+    | .error (.why w) =>
+      if let some read := more w then
+        if let some s ← read then return s
+      return withheld form (reasonText w)
     | .error (.refused r) => return withheld form r.text
     | .error .kernel => return withheld form "the kernel didn't accept the explanation"
     | .ok c =>
