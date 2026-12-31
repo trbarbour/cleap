@@ -1,0 +1,105 @@
+grants,reader,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"one that doubles a number for ever, a million steps",here,0,432.08,429.66,7090.370
+"one that doubles a number for ever, 100,000 steps",here,0,16.01,15.14,84.168
+"a program without an end, a million steps",here,0,98.91,98.69,92.889
+"a program without an end, 100,000 steps",here,0,11.48,11.19,9.409
+"2,000 of 10, all refused for the flag, counted to 10 first",here,0,17.00,16.77,47.763
+"20,000 of 1, counted to 10 first",here,0,58.43,58.00,166.583
+"20,000 of 1, granted at once",CA35O,0,30.56,30.29,81.920
+"20,000 of 1, granted at once",here,0,32.03,31.55,87.047
+the same with steps for 20 calls,here,0,6.33,6.23,8.412
+"2,000 of 10, counted to 1,000 first",here,0,162.36,162.38,826.211
+"2,000 of 10, counted to 10 first",here,0,13.73,13.49,31.637
+"2,000 of 10, granted at once",CA35O,0,11.62,11.11,23.182
+"2,000 of 10, granted at once",here,0,10.99,10.64,23.668
+"2,000 of 10, granted at once",here,1,12.60,11.65,23.668
+"2,000 of 10, granted at once",CA35O,1,11.67,11.39,23.182
+"2,000 of 10, counted to 10 first",here,1,14.12,13.79,31.637
+"2,000 of 10, counted to 1,000 first",here,1,163.70,162.10,826.211
+the same with steps for 20 calls,here,1,6.32,5.88,8.412
+"20,000 of 1, granted at once",here,1,30.61,30.35,87.047
+"20,000 of 1, granted at once",CA35O,1,29.18,28.91,81.920
+"20,000 of 1, counted to 10 first",here,1,48.31,47.95,166.583
+"2,000 of 10, all refused for the flag, counted to 10 first",here,1,16.56,16.10,47.763
+"a program without an end, 100,000 steps",here,1,9.28,8.65,9.409
+"a program without an end, a million steps",here,1,72.96,72.54,92.889
+"one that doubles a number for ever, 100,000 steps",here,1,15.28,15.09,84.168
+"one that doubles a number for ever, a million steps",here,1,415.81,415.56,7090.370
+"one that doubles a number for ever, a million steps",here,2,398.27,398.22,7090.370
+"one that doubles a number for ever, 100,000 steps",here,2,15.17,14.58,84.168
+"a program without an end, a million steps",here,2,83.64,82.91,92.889
+"a program without an end, 100,000 steps",here,2,9.26,8.60,9.409
+"2,000 of 10, all refused for the flag, counted to 10 first",here,2,15.80,15.54,47.763
+"20,000 of 1, counted to 10 first",here,2,49.45,48.81,166.583
+"20,000 of 1, granted at once",CA35O,2,38.14,36.66,81.920
+"20,000 of 1, granted at once",here,2,31.76,31.63,87.047
+the same with steps for 20 calls,here,2,7.04,6.93,8.412
+"2,000 of 10, counted to 1,000 first",here,2,211.69,211.71,826.211
+"2,000 of 10, counted to 10 first",here,2,17.93,17.57,31.637
+"2,000 of 10, granted at once",CA35O,2,14.84,14.65,23.182
+"2,000 of 10, granted at once",here,2,13.17,12.42,23.668
+"2,000 of 10, granted at once",here,3,15.02,14.60,23.668
+"2,000 of 10, granted at once",CA35O,3,11.61,10.95,23.182
+"2,000 of 10, counted to 10 first",here,3,16.09,15.30,31.637
+"2,000 of 10, counted to 1,000 first",here,3,226.61,226.33,826.211
+the same with steps for 20 calls,here,3,8.11,7.90,8.412
+"20,000 of 1, granted at once",here,3,43.45,42.82,87.047
+"20,000 of 1, granted at once",CA35O,3,39.18,38.66,81.920
+"20,000 of 1, counted to 10 first",here,3,49.60,49.04,166.583
+"2,000 of 10, all refused for the flag, counted to 10 first",here,3,22.34,21.91,47.763
+"a program without an end, 100,000 steps",here,3,9.30,8.65,9.409
+"a program without an end, a million steps",here,3,78.89,78.40,92.889
+"one that doubles a number for ever, 100,000 steps",here,3,20.26,19.79,84.168
+"one that doubles a number for ever, a million steps",here,3,403.12,403.47,7090.370
+"one that doubles a number for ever, a million steps",here,4,420.90,421.49,7090.370
+"one that doubles a number for ever, 100,000 steps",here,4,16.46,16.26,84.168
+"a program without an end, a million steps",here,4,77.00,76.10,92.889
+"a program without an end, 100,000 steps",here,4,9.64,9.13,9.409
+"2,000 of 10, all refused for the flag, counted to 10 first",here,4,16.20,15.61,47.763
+"20,000 of 1, counted to 10 first",here,4,49.06,48.38,166.583
+"20,000 of 1, granted at once",CA35O,4,34.17,33.81,81.920
+"20,000 of 1, granted at once",here,4,35.94,35.30,87.047
+the same with steps for 20 calls,here,4,7.55,6.60,8.412
+"2,000 of 10, counted to 1,000 first",here,4,165.98,165.74,826.211
+"2,000 of 10, counted to 10 first",here,4,17.73,17.45,31.637
+"2,000 of 10, granted at once",CA35O,4,13.77,13.60,23.182
+"2,000 of 10, granted at once",here,4,15.20,15.15,23.668
+"2,000 of 10, granted at once",here,5,12.60,11.61,23.668
+"2,000 of 10, granted at once",CA35O,5,11.30,11.23,23.182
+"2,000 of 10, counted to 10 first",here,5,14.58,13.93,31.637
+"2,000 of 10, counted to 1,000 first",here,5,252.42,250.64,826.211
+the same with steps for 20 calls,here,5,6.44,6.20,8.412
+"20,000 of 1, granted at once",here,5,31.90,30.77,87.047
+"20,000 of 1, granted at once",CA35O,5,29.24,29.13,81.920
+"20,000 of 1, counted to 10 first",here,5,49.23,48.35,166.583
+"2,000 of 10, all refused for the flag, counted to 10 first",here,5,20.86,20.65,47.763
+"a program without an end, 100,000 steps",here,5,9.41,9.08,9.409
+"a program without an end, a million steps",here,5,76.33,76.20,92.889
+"one that doubles a number for ever, 100,000 steps",here,5,16.47,16.27,84.168
+"one that doubles a number for ever, a million steps",here,5,510.92,510.86,7090.370
+"one that doubles a number for ever, a million steps",here,6,462.19,461.60,7090.370
+"one that doubles a number for ever, 100,000 steps",here,6,20.09,19.87,84.168
+"a program without an end, a million steps",here,6,76.84,73.33,92.889
+"a program without an end, 100,000 steps",here,6,10.85,10.45,9.409
+"2,000 of 10, all refused for the flag, counted to 10 first",here,6,15.68,15.38,47.763
+"20,000 of 1, counted to 10 first",here,6,48.95,48.88,166.583
+"20,000 of 1, granted at once",CA35O,6,39.04,38.68,81.920
+"20,000 of 1, granted at once",here,6,39.46,38.93,87.047
+the same with steps for 20 calls,here,6,7.11,6.48,8.412
+"2,000 of 10, counted to 1,000 first",here,6,165.15,164.55,826.211
+"2,000 of 10, counted to 10 first",here,6,13.57,13.40,31.637
+"2,000 of 10, granted at once",CA35O,6,11.82,11.35,23.182
+"2,000 of 10, granted at once",here,6,15.88,15.04,23.668
+"2,000 of 10, granted at once",here,7,16.32,15.74,23.668
+"2,000 of 10, granted at once",CA35O,7,11.58,11.53,23.182
+"2,000 of 10, counted to 10 first",here,7,17.98,17.53,31.637
+"2,000 of 10, counted to 1,000 first",here,7,220.14,219.85,826.211
+the same with steps for 20 calls,here,7,7.02,6.68,8.412
+"20,000 of 1, granted at once",here,7,31.92,31.44,87.047
+"20,000 of 1, granted at once",CA35O,7,30.01,29.75,81.920
+"20,000 of 1, counted to 10 first",here,7,49.65,49.24,166.583
+"2,000 of 10, all refused for the flag, counted to 10 first",here,7,19.11,18.76,47.763
+"a program without an end, 100,000 steps",here,7,13.89,13.44,9.409
+"a program without an end, a million steps",here,7,104.35,104.25,92.889
+"one that doubles a number for ever, 100,000 steps",here,7,17.23,16.09,84.168
+"one that doubles a number for ever, a million steps",here,7,402.11,398.83,7090.370

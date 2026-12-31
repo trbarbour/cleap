@@ -1,0 +1,6 @@
+# Step REP188 (doc/TASK-LEAN-AFTER-1508.md): the second large region for seven fields needs 1,366 tails.
+Cleap/Tests/REP188First.lean
+Cleap/Tests/REP188Region.lean
+Cleap/Tests/REP188Rest.lean
+Cleap/Tests/REP188Shared.lean
+Cleap/Tests/REP188Weights.lean

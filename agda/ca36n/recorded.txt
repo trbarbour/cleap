@@ -1,0 +1,68 @@
+compared: 37850 texts. What the pass says by the index and by the list, and the reply of CA35T's strict reader and of both ways here
+text | texts | taken | other form | no place | other header or malformed | unchanged by the normaliser and refused | no place behind another fault
+as CA34T writes it | 1500 | 1500 | 0 | 0 | 0 | 0 | 0
+a place that no request has, asked for twice | 1500 | 0 | 1500 | 0 | 0 | 0 | 0
+changed: cut off | 1500 | 0 | 0 | 0 | 1500 | 1500 | 0
+changed: one symbol changed | 1500 | 136 | 3 | 45 | 1316 | 1361 | 0
+changed: one symbol more | 1500 | 0 | 0 | 70 | 1430 | 1500 | 0
+changed: something behind | 1500 | 0 | 0 | 0 | 1500 | 1500 | 0
+changed: the number of references one larger | 1500 | 0 | 0 | 0 | 1500 | 1500 | 0
+changed: one reference more, to the place behind the last | 1500 | 0 | 0 | 1500 | 0 | 1500 | 0
+changed: the number of references one smaller | 1387 | 0 | 0 | 0 | 1387 | 1387 | 0
+changed: a reference changed to one far behind the places | 1387 | 0 | 0 | 1387 | 0 | 1387 | 0
+changed: a reference changed to a miss | 1387 | 1244 | 143 | 0 | 0 | 0 | 0
+changed: a place more, without a reference | 1500 | 0 | 1500 | 0 | 0 | 0 | 0
+changed: another version | 1500 | 0 | 0 | 0 | 1500 | 1500 | 0
+changed: another fuel | 1500 | 0 | 0 | 0 | 1500 | 1500 | 0
+changed: another first decision | 1500 | 0 | 0 | 0 | 1500 | 1500 | 0
+changed: another plan | 1500 | 0 | 0 | 0 | 1500 | 1500 | 0
+changed: CA33T's text for the same numbers | 1500 | 0 | 0 | 0 | 1500 | 1500 | 0
+places in any order | 314 | 119 | 195 | 0 | 0 | 0 | 0
+a place that lost its references | 314 | 0 | 314 | 0 | 0 | 0 | 0
+places that stand twice | 696 | 0 | 696 | 0 | 0 | 0 | 0
+a place for each number | 696 | 127 | 569 | 0 | 0 | 0 | 0
+twice, unused, of no request, and in any order | 696 | 0 | 696 | 0 | 0 | 0 | 0
+a place twice, and a reference to no place | 696 | 0 | 0 | 696 | 0 | 696 | 696
+changed: the last place left out, and its references kept | 696 | 0 | 0 | 696 | 0 | 696 | 0
+changed: a reference changed to any place | 696 | 616 | 80 | 0 | 0 | 0 | 0
+all small texts | 7885 | 121 | 3158 | 4606 | 0 | 4606 | 4068
+all | 37850 | 3863 | 8854 | 9000 | 16133 | 25133 | 4764
+refused: 6 malformed requests
+what one request enters: references walked (walk) and only bounded (bounds), comparisons of two places (same-spot), steps of an index along keys (meet), places put in (put), steps that make keys (spell), steps to a place for a reply or for writing (at), numbers written, the check of the spelling by the decoder included
+request | places | references | symbols | reply | way | walk | bounds | same-spot | meet | put | spell | at | numbers written
+16 different places, each once | 16 | 16 | 109615 | taken | CA35T: write again | 0 | 0 | 0 | 743866 | 13711 | 88 | 272 | 209928
+16 different places, each once | 16 | 16 | 109615 | taken | one pass, index | 17 | 0 | 0 | 743866 | 13711 | 88 | 136 | 101076
+16 different places, each once | 16 | 16 | 109615 | taken | one pass, list | 17 | 0 | 120 | 743645 | 13679 | 474 | 136 | 101076
+256 different places, each once | 256 | 256 | 344974 | taken | CA35T: write again | 0 | 0 | 0 | 11164533 | 206737 | 2531 | 65792 | 559848
+256 different places, each once | 256 | 256 | 344974 | taken | one pass, index | 257 | 0 | 0 | 11164533 | 206737 | 2531 | 32896 | 217716
+256 different places, each once | 256 | 256 | 344974 | taken | one pass, list | 257 | 0 | 32640 | 11156853 | 205192 | 133672 | 32896 | 217716
+1024 different places, each once | 1024 | 1024 | 1098409 | taken | CA35T: write again | 0 | 0 | 0 | 44670039 | 829024 | 11672 | 1049600 | 1679592
+1024 different places, each once | 1024 | 1024 | 1098409 | taken | one pass, index | 1025 | 0 | 0 | 44670039 | 829024 | 11672 | 524800 | 590964
+1024 different places, each once | 1024 | 1024 | 1098409 | taken | one pass, list | 1025 | 0 | 523776 | 44631937 | 820890 | 2153692 | 524800 | 590964
+2048 different places, each once | 2048 | 2048 | 2103977 | taken | CA35T: write again | 0 | 0 | 0 | 88551768 | 1645223 | 24576 | 4196352 | 3172584
+2048 different places, each once | 2048 | 2048 | 2103977 | taken | one pass, index | 2049 | 0 | 0 | 88551768 | 1645223 | 24576 | 2098176 | 1088628
+2048 different places, each once | 2048 | 2048 | 2103977 | taken | one pass, list | 2049 | 0 | 2096128 | 88469504 | 1627136 | 8622080 | 2098176 | 1088628
+64 different places, each 16 times | 64 | 1024 | 159402 | taken | CA35T: write again | 0 | 0 | 0 | 3986568 | 56643 | 496640 | 66560 | 282792
+64 different places, each 16 times | 64 | 1024 | 159402 | taken | one pass, index | 1025 | 0 | 0 | 3062871 | 56582 | 520 | 33280 | 125364
+64 different places, each 16 times | 64 | 1024 | 159402 | taken | one pass, list | 1025 | 0 | 2016 | 3061462 | 56314 | 8384 | 33280 | 125364
+16 different places, each 64 times | 16 | 1024 | 112074 | taken | CA35T: write again | 0 | 0 | 0 | 1713585 | 13722 | 496640 | 17408 | 212952
+16 different places, each 64 times | 16 | 1024 | 112074 | taken | one pass, index | 1025 | 0 | 0 | 743866 | 13711 | 88 | 8704 | 102084
+16 different places, each 64 times | 16 | 1024 | 112074 | taken | one pass, list | 1025 | 0 | 120 | 743645 | 13679 | 474 | 8704 | 102084
+1024 places, the last reference to no place | 1024 | 1025 | 1098414 | no place 1024 | CA35T: write again | 0 | 0 | 0 | 0 | 0 | 0 | 525825 | 590965
+1024 places, the last reference to no place | 1024 | 1025 | 1098414 | no place 1024 | one pass, index | 1025 | 0 | 0 | 38102 | 8134 | 11672 | 0 | 590965
+1024 places, the last reference to no place | 1024 | 1025 | 1098414 | no place 1024 | one pass, list | 1025 | 0 | 523776 | 0 | 0 | 2153692 | 0 | 590965
+1024 places, the last one stands twice | 1024 | 1024 | 1098409 | other form | CA35T: write again | 0 | 0 | 0 | 39045 | 8135 | 12616 | 1049600 | 1181926
+1024 places, the last one stands twice | 1024 | 1024 | 1098409 | other form | one pass, index | 1024 | 1 | 0 | 39045 | 8135 | 12616 | 0 | 590964
+1024 places, the last one stands twice | 1024 | 1024 | 1098409 | other form | one pass, list | 1024 | 1 | 523776 | 0 | 0 | 2154504 | 0 | 590964
+1024 places, the second one stands twice | 1024 | 1024 | 1098409 | other form | CA35T: write again | 0 | 0 | 0 | 39020 | 8128 | 12617 | 1049600 | 1181926
+1024 places, the second one stands twice | 1024 | 1024 | 1098409 | other form | one pass, index | 2 | 1023 | 0 | 962 | 1 | 970 | 0 | 590964
+1024 places, the second one stands twice | 1024 | 1024 | 1098409 | other form | one pass, list | 2 | 1023 | 1 | 0 | 0 | 970 | 0 | 590964
+1024 places, the first reference to the last | 1024 | 1024 | 1098409 | other form | CA35T: write again | 0 | 0 | 0 | 38106 | 8133 | 11672 | 1049600 | 1181994
+1024 places, the first reference to the last | 1024 | 1024 | 1098409 | other form | one pass, index | 1 | 1025 | 0 | 0 | 0 | 0 | 0 | 590964
+1024 places, the first reference to the last | 1024 | 1024 | 1098409 | other form | one pass, list | 1 | 1025 | 0 | 0 | 0 | 0 | 0 | 590964
+1024 places, the first reference to no place | 1024 | 1025 | 1098414 | no place 5000 | CA35T: write again | 0 | 0 | 0 | 0 | 0 | 0 | 1025 | 590965
+1024 places, the first reference to no place | 1024 | 1025 | 1098414 | no place 5000 | one pass, index | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 590965
+1024 places, the first reference to no place | 1024 | 1025 | 1098414 | no place 5000 | one pass, list | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 590965
+1024 places, of another run | 1024 | 1024 | 1098409 | other run | CA35T: write again | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 590964
+1024 places, of another run | 1024 | 1024 | 1098409 | other run | one pass, index | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 590964
+1024 places, of another run | 1024 | 1024 | 1098409 | other run | one pass, list | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 590964

@@ -1,0 +1,51 @@
+measured on Intel(R) Xeon(R) Processor @ 2.10GHz: 49 jobs, one warm-up and 7 rounds in mixed order, 3 stopped by 10 s or -M2g
+ms for a process, the start included: median (range); allocated MB
+after y is not x, 1,000,000 due | CA35A's client | 242.0 (214.7 to 328.6); 161.9
+after y is not x, 1,000,000 due | GivenAmount after answers | 4.5 (3.7 to 5.2); 0.1
+after y is not x, 1,000,000 due | GivenAmount after answers, as computed | 247.6 (228.0 to 315.4); 209.9
+after y is not x, 1,000,000 due | settled, with the number | 4.8 (4.1 to 6.3); 0.1
+after y is not x, 1,000,000,000 due | CA35A's client | stopped by the time limit after 10.1 s
+after y is not x, 1,000,000,000 due | GivenAmount after answers | 4.4 (4.0 to 6.1); 0.1
+after y is not x, 1,000,000,000 due | GivenAmount after answers, as computed | stopped by the time limit after 10.1 s
+after y is not x, 1,000,000,000 due | settled, with the number | 4.8 (3.6 to 6.7); 0.1
+after y is not x, 10,000 due | CA35A's client | 5.4 (4.7 to 6.2); 1.7
+after y is not x, 10,000 due | GivenAmount after answers | 4.7 (4.4 to 5.5); 0.1
+after y is not x, 10,000 due | GivenAmount after answers, as computed | 5.6 (4.9 to 8.4); 2.2
+after y is not x, 10,000 due | settled, with the number | 4.8 (4.0 to 5.6); 0.1
+after y is not x, 10,000,000 due | CA35A's client | 2613.7 (2544.6 to 2692.8); 1618.5
+after y is not x, 10,000,000 due | GivenAmount after answers | 4.2 (3.9 to 8.7); 0.1
+after y is not x, 10,000,000 due | GivenAmount after answers, as computed | 3150.1 (3075.7 to 3380.4); 2098.5
+after y is not x, 10,000,000 due | settled, with the number | 4.2 (3.6 to 5.3); 0.1
+after y is not x, 5 due | CA35A's client | 4.5 (3.8 to 5.2); 0.2
+after y is not x, 5 due | GivenAmount after answers | 4.5 (3.8 to 6.5); 0.2
+after y is not x, 5 due | GivenAmount after answers, as computed | 4.4 (3.9 to 5.9); 0.2
+after y is not x, 5 due | settled, with the number | 4.8 (4.2 to 5.9); 0.2
+after y is not x, x up to 20, 1,000,000 due | CA35A's client | 228.4 (222.4 to 273.5); 163.1
+after y is not x, x up to 20, 1,000,000 due | GivenAmount after answers, as computed | 245.3 (239.8 to 384.3); 211.0
+after y is not x, x up to 20, 1,000,000,000 due | GivenAmount after answers | 5.5 (4.9 to 7.0); 1.2
+after y is not x, x up to 20, 1,000,000,000 due | settled, with the number | 5.6 (4.5 to 6.6); 1.3
+after y is not x, x up to 60, 1,000,000 due | CA35A's client | 249.9 (235.4 to 287.2); 178.4
+after y is not x, x up to 60, 1,000,000 due | GivenAmount after answers, as computed | 260.1 (241.8 to 299.2); 225.7
+after y is not x, x up to 60, 1,000,000,000 due | GivenAmount after answers | 19.6 (16.9 to 28.3); 15.9
+after y is not x, x up to 60, 1,000,000,000 due | settled, with the number | 20.9 (18.2 to 25.9); 16.6
+nothing | - | 4.9 (4.0 to 5.5); 0.1
+without answers, 1,000,000 due | CA35A's client | 227.2 (211.1 to 313.6); 161.9
+without answers, 1,000,000 due | GivenAmount | 5.2 (3.9 to 14.7); 0.1
+without answers, 1,000,000 due | GivenAmount after answers | 4.5 (3.7 to 6.2); 0.1
+without answers, 1,000,000 due | settled, with the number | 4.7 (4.0 to 6.0); 0.1
+without answers, 1,000,000,000 due | CA35A's client | stopped by the time limit after 10.1 s
+without answers, 1,000,000,000 due | GivenAmount | 4.4 (4.0 to 5.9); 0.1
+without answers, 1,000,000,000 due | GivenAmount after answers | 5.1 (4.1 to 6.4); 0.1
+without answers, 1,000,000,000 due | settled, with the number | 4.6 (4.0 to 6.0); 0.1
+without answers, 10,000 due | CA35A's client | 4.7 (4.6 to 6.3); 1.7
+without answers, 10,000 due | GivenAmount | 4.9 (4.0 to 5.8); 0.1
+without answers, 10,000 due | GivenAmount after answers | 4.7 (3.8 to 5.2); 0.1
+without answers, 10,000 due | settled, with the number | 4.6 (3.9 to 5.2); 0.1
+without answers, 10,000,000 due | CA35A's client | 2622.6 (2587.7 to 3327.9); 1618.5
+without answers, 10,000,000 due | GivenAmount | 4.5 (4.1 to 5.1); 0.1
+without answers, 10,000,000 due | GivenAmount after answers | 4.4 (3.7 to 5.5); 0.1
+without answers, 10,000,000 due | settled, with the number | 4.2 (4.0 to 5.3); 0.1
+without answers, 5 due | CA35A's client | 4.8 (4.1 to 5.1); 0.2
+without answers, 5 due | GivenAmount | 4.7 (4.2 to 6.2); 0.2
+without answers, 5 due | GivenAmount after answers | 5.0 (3.8 to 5.5); 0.2
+without answers, 5 due | settled, with the number | 4.4 (3.9 to 5.4); 0.2

@@ -1,0 +1,109 @@
+compared: 66372 families of five blocks that stand for all 2869685 on three bits, 8197 others with up to 6 blocks, and 1500 with two sides of 2 to 5 blocks.
+Each with the whole credit and no probes, with probes, and with a credit and a budget that are cut at random, given at once and in parts. All regions and their limits are looked at
+With no period the client looks at its own limits only between its rounds, so with a cut credit these can be older than its ledger. One row has a look after each solve instead
+ | credit, probes | families | two regions or more | the client's limits meet | the limits by region meet | narrower by region | by how much together | the regions' sum alone is wider on a side
+five blocks on three bits | whole, none | 2869685 | 1018988 | 2845817 | 2845817 | 0 | 0 | 0
+five blocks on three bits | whole, enough | 2869685 | 1018988 | 2850137 | 2850137 | 0 | 0 | 0
+five blocks on three bits | cut | 2869685 | 859426 | 1828325 | 1836061 | 88084 | 206302 | 990
+five blocks on three bits | cut, a look after each solve | 2869685 | 834490 | 1867633 | 1867633 | 9542 | 10856 | 4734
+five blocks on three bits: with a credit in parts, the limits by region are wider on a side after a further part 2112 times
+others | whole, none | 8197 | 3812 | 7852 | 7852 | 0 | 0 | 0
+others | whole, enough | 8197 | 3812 | 7864 | 7864 | 0 | 0 | 0
+others | cut | 8197 | 3715 | 5785 | 5792 | 197 | 710 | 5
+others | cut, a look after each solve | 8197 | 3704 | 5825 | 5825 | 2 | 2 | 12
+others: with a credit in parts, the limits by region are wider on a side after a further part 2 times
+two sides | whole, none | 1500 | 1282 | 1402 | 1408 | 6 | 10 | 0
+two sides | whole, enough | 1500 | 1282 | 1411 | 1416 | 5 | 9 | 0
+two sides | cut | 1500 | 1130 | 1027 | 1035 | 123 | 944 | 0
+two sides | cut, a look after each solve | 1500 | 1115 | 1031 | 1036 | 9 | 17 | 11
+two sides: with a credit in parts, the limits by region are wider on a side after a further part 5 times
+refused: 8 malformed requests
+what one request does. The credit is enough for all pairs and triples if no other is named; pairs that share nothing are found by position first
+limits: CA35S's; by region: both together. solves: all that are paid, the probes too. cells: looked up in the ledger. renamed: thirds that are copied into the ledger of a region
+request | the number | way | limits | by region | solves | probes | cells | renamed | regions, not counted
+12 regions, one probe for each | 96 | CA35S, no probes | 84-96 | - | 180 | 0 | 136439 | 0 | -
+12 regions, one probe for each | 96 | by region, no probes | 84-96 | 84-96 | 180 | 0 | 143501 | 72 | 12
+12 regions, one probe for each | 96 | CA35S, 8 probes | 84-96 | - | 188 | 8 | 334039 | 0 | -
+12 regions, one probe for each | 96 | by region, 8 probes | 84-96 | 92-96 | 188 | 8 | 341925 | 120 | 12
+12 regions, one probe for each | 96 | CA35S, enough probes | 96-96 | - | 192 | 12 | 435401 | 0 | -
+12 regions, one probe for each | 96 | by region, enough probes | 96-96 | 96-96 | 192 | 12 | 435401 | 0 | 12
+the same twelve, and a block in two of them | 96 | CA35S, no probes | 86-96 | - | 192 | 0 | 144051 | 0 | -
+the same twelve, and a block in two of them | 96 | by region, no probes | 86-96 | 86-96 | 192 | 0 | 150891 | 76 | 11
+the same twelve, and a block in two of them | 96 | CA35S, 8 probes | 86-96 | - | 193 | 1 | 171624 | 0 | -
+the same twelve, and a block in two of them | 96 | by region, 8 probes | 86-96 | 86-96 | 193 | 1 | 178464 | 79 | 11
+the same twelve, and a block in two of them | 96 | CA35S, enough probes | 86-96 | - | 193 | 1 | 171624 | 0 | -
+the same twelve, and a block in two of them | 96 | by region, enough probes | 86-96 | 86-96 | 193 | 1 | 178464 | 79 | 11
+the same, and 1 more in which four share too much | 104 | CA35S, no probes | 91-104 | - | 192 | 0 | 159320 | 0 | -
+the same, and 1 more in which four share too much | 104 | by region, no probes | 91-104 | 91-104 | 192 | 0 | 167062 | 74 | 13
+the same, and 1 more in which four share too much | 104 | CA35S, 8 probes | 91-104 | - | 194 | 2 | 227605 | 0 | -
+the same, and 1 more in which four share too much | 104 | by region, 8 probes | 91-104 | 91-104 | 194 | 2 | 235226 | 86 | 13
+the same, and 1 more in which four share too much | 104 | CA35S, enough probes | 91-104 | - | 194 | 2 | 227605 | 0 | -
+the same, and 1 more in which four share too much | 104 | by region, enough probes | 91-104 | 91-104 | 194 | 2 | 235226 | 86 | 13
+14 + 13 + 13 planes | 4078 | CA35S, no probes | 4078-4078 | - | 2899 | 0 | 1530445 | 0 | -
+14 + 13 + 13 planes | 4078 | by region, no probes | 4078-4078 | 4078-4078 | 2899 | 0 | 1530445 | 0 | 1
+14 + 13 + 13 planes | 4078 | CA35S, 8 probes | 4078-4078 | - | 2899 | 0 | 1646782 | 0 | -
+14 + 13 + 13 planes | 4078 | by region, 8 probes | 4078-4078 | 4078-4078 | 2899 | 0 | 1646782 | 0 | 1
+14 + 13 + 13 planes | 4078 | CA35S, enough probes | 4078-4078 | - | 2899 | 0 | 1646782 | 0 | -
+14 + 13 + 13 planes | 4078 | by region, enough probes | 4078-4078 | 4078-4078 | 2899 | 0 | 1646782 | 0 | 1
+these planes beside a triangle and a block that crosses it | 6222 | CA35S, no probes | 6222-6222 | - | 2909 | 0 | 1527417 | 0 | -
+these planes beside a triangle and a block that crosses it | 6222 | by region, no probes | 6222-6222 | 6222-6222 | 2909 | 0 | 1527417 | 0 | 2
+these planes beside a triangle and a block that crosses it | 6222 | CA35S, 8 probes | 6222-6222 | - | 2909 | 0 | 1644204 | 0 | -
+these planes beside a triangle and a block that crosses it | 6222 | by region, 8 probes | 6222-6222 | 6222-6222 | 2909 | 0 | 1644204 | 0 | 2
+these planes beside a triangle and a block that crosses it | 6222 | CA35S, enough probes | 6222-6222 | - | 2909 | 0 | 1644204 | 0 | -
+these planes beside a triangle and a block that crosses it | 6222 | by region, enough probes | 6222-6222 | 6222-6222 | 2909 | 0 | 1644204 | 0 | 2
+13 triangles and a block that crosses them | 1648 | CA35S, no probes | 1648-1648 | - | 104 | 0 | 45058 | 0 | -
+13 triangles and a block that crosses them | 1648 | by region, no probes | 1648-1648 | 1648-1648 | 104 | 0 | 45058 | 0 | 1
+13 triangles and a block that crosses them | 1648 | CA35S, 8 probes | 1648-1648 | - | 104 | 0 | 45058 | 0 | -
+13 triangles and a block that crosses them | 1648 | by region, 8 probes | 1648-1648 | 1648-1648 | 104 | 0 | 45058 | 0 | 1
+13 triangles and a block that crosses them | 1648 | CA35S, enough probes | 1648-1648 | - | 104 | 0 | 45058 | 0 | -
+13 triangles and a block that crosses them | 1648 | by region, enough probes | 1648-1648 | 1648-1648 | 104 | 0 | 45058 | 0 | 1
+13 triangles and a block that shows everything | 2048 | CA35S, no probes | 2048-2048 | - | 39 | 0 | 9945 | 0 | -
+13 triangles and a block that shows everything | 2048 | by region, no probes | 2048-2048 | 2048-2048 | 39 | 0 | 9945 | 0 | 1
+13 triangles and a block that shows everything | 2048 | CA35S, 8 probes | 2048-2048 | - | 39 | 0 | 9945 | 0 | -
+13 triangles and a block that shows everything | 2048 | by region, 8 probes | 2048-2048 | 2048-2048 | 39 | 0 | 9945 | 0 | 1
+13 triangles and a block that shows everything | 2048 | CA35S, enough probes | 2048-2048 | - | 39 | 0 | 9945 | 0 | -
+13 triangles and a block that shows everything | 2048 | by region, enough probes | 2048-2048 | 2048-2048 | 39 | 0 | 9945 | 0 | 1
+1 triangle and a block that crosses them | 1072 | CA35S, no probes | 1072-1072 | - | 8 | 0 | 334 | 0 | -
+1 triangle and a block that crosses them | 1072 | by region, no probes | 1072-1072 | 1072-1072 | 8 | 0 | 334 | 0 | 1
+1 triangle and a block that crosses them | 1072 | CA35S, 8 probes | 1072-1072 | - | 8 | 0 | 334 | 0 | -
+1 triangle and a block that crosses them | 1072 | by region, 8 probes | 1072-1072 | 1072-1072 | 8 | 0 | 334 | 0 | 1
+1 triangle and a block that crosses them | 1072 | CA35S, enough probes | 1072-1072 | - | 8 | 0 | 334 | 0 | -
+1 triangle and a block that crosses them | 1072 | by region, enough probes | 1072-1072 | 1072-1072 | 8 | 0 | 334 | 0 | 1
+12 blocks, each two share something and no three | 11418 | CA35S, no probes | 11418-11418 | - | 286 | 0 | 30010 | 0 | -
+12 blocks, each two share something and no three | 11418 | by region, no probes | 11418-11418 | 11418-11418 | 286 | 0 | 30010 | 0 | 1
+12 blocks, each two share something and no three | 11418 | CA35S, 8 probes | 11418-11418 | - | 286 | 0 | 30010 | 0 | -
+12 blocks, each two share something and no three | 11418 | by region, 8 probes | 11418-11418 | 11418-11418 | 286 | 0 | 30010 | 0 | 1
+12 blocks, each two share something and no three | 11418 | CA35S, enough probes | 11418-11418 | - | 286 | 0 | 30010 | 0 | -
+12 blocks, each two share something and no three | 11418 | by region, enough probes | 11418-11418 | 11418-11418 | 286 | 0 | 30010 | 0 | 1
+24 blocks, each two share something and no three | 6261372 | CA35S, no probes | 6261372-6261372 | - | 2300 | 0 | 525740 | 0 | -
+24 blocks, each two share something and no three | 6261372 | by region, no probes | 6261372-6261372 | 6261372-6261372 | 2300 | 0 | 525740 | 0 | 1
+24 blocks, each two share something and no three | 6261372 | CA35S, 8 probes | 6261372-6261372 | - | 2300 | 0 | 525740 | 0 | -
+24 blocks, each two share something and no three | 6261372 | by region, 8 probes | 6261372-6261372 | 6261372-6261372 | 2300 | 0 | 525740 | 0 | 1
+24 blocks, each two share something and no three | 6261372 | CA35S, enough probes | 6261372-6261372 | - | 2300 | 0 | 525740 | 0 | -
+24 blocks, each two share something and no three | 6261372 | by region, enough probes | 6261372-6261372 | 6261372-6261372 | 2300 | 0 | 525740 | 0 | 1
+a wheel of 39 blocks and a hub | 16777872 | CA35S, no probes | 16777872-16777872 | - | 115 | 0 | 45113 | 0 | -
+a wheel of 39 blocks and a hub | 16777872 | by region, no probes | 16777872-16777872 | 16777872-16777872 | 115 | 0 | 45113 | 0 | 1
+a wheel of 39 blocks and a hub | 16777872 | CA35S, 8 probes | 16777872-16777872 | - | 115 | 0 | 45113 | 0 | -
+a wheel of 39 blocks and a hub | 16777872 | by region, 8 probes | 16777872-16777872 | 16777872-16777872 | 115 | 0 | 45113 | 0 | 1
+a wheel of 39 blocks and a hub | 16777872 | CA35S, enough probes | 16777872-16777872 | - | 115 | 0 | 45113 | 0 | -
+a wheel of 39 blocks and a hub | 16777872 | by region, enough probes | 16777872-16777872 | 16777872-16777872 | 115 | 0 | 45113 | 0 | 1
+40 blocks with two images | 512 | CA35S, no probes | 512-512 | - | 58 | 0 | 16945 | 0 | -
+40 blocks with two images | 512 | by region, no probes | 512-512 | 512-512 | 58 | 0 | 16945 | 0 | 2
+40 blocks with two images | 512 | CA35S, 8 probes | 512-512 | - | 58 | 0 | 16945 | 0 | -
+40 blocks with two images | 512 | by region, 8 probes | 512-512 | 512-512 | 58 | 0 | 16945 | 0 | 2
+40 blocks with two images | 512 | CA35S, enough probes | 512-512 | - | 58 | 0 | 16945 | 0 | -
+40 blocks with two images | 512 | by region, enough probes | 512-512 | 512-512 | 58 | 0 | 16945 | 0 | 2
+odd sums | 8 | CA35S, no probes | 7-8 | - | 10 | 0 | 671 | 0 | -
+odd sums | 8 | by region, no probes | 7-8 | 7-8 | 10 | 0 | 674 | 0 | 1
+odd sums | 8 | CA35S, 8 probes | 7-8 | - | 10 | 0 | 793 | 0 | -
+odd sums | 8 | by region, 8 probes | 7-8 | 7-8 | 10 | 0 | 796 | 0 | 1
+odd sums | 8 | CA35S, enough probes | 7-8 | - | 10 | 0 | 793 | 0 | -
+odd sums | 8 | by region, enough probes | 7-8 | 7-8 | 10 | 0 | 796 | 0 | 1
+four in a row | 8 | CA35S, no probes | 7-8 | - | 10 | 0 | 671 | 0 | -
+four in a row | 8 | by region, no probes | 7-8 | 7-8 | 10 | 0 | 674 | 0 | 1
+four in a row | 8 | CA35S, 8 probes | 7-8 | - | 10 | 0 | 793 | 0 | -
+four in a row | 8 | by region, 8 probes | 7-8 | 7-8 | 10 | 0 | 796 | 0 | 1
+four in a row | 8 | CA35S, enough probes | 7-8 | - | 10 | 0 | 793 | 0 | -
+four in a row | 8 | by region, enough probes | 7-8 | 7-8 | 10 | 0 | 796 | 0 | 1
+14 + 13 + 13 planes | 4078 | CA35S, credit 300 | 3376-7520 | - | 300 | 0 | 160172 | 0 | -
+14 + 13 + 13 planes | 4078 | by region, credit 300 | 3376-7520 | 3376-7520 | 300 | 0 | 160458 | 0 | 1

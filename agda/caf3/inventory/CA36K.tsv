@@ -1,0 +1,14 @@
+# Step CA36K. ../gate.py explains the kinds.
+driver	ca36k/Main.agda	--cubical-compatible	prints what CA36K.Program says of each line, for the comparison, the counts and the times
+library	ca36k/ca36k.agda-lib	name: cleap-agda-ca36k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36K/Batches.agda	--safe --cubical-compatible
+core-root	clients/CA36K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36K/Histories.agda	--safe --cubical-compatible
+core-root	clients/CA36K/Inside.agda	--safe --cubical-compatible
+core-root	clients/CA36K/Paid.agda	--safe --cubical-compatible
+support-root	clients/CA36K/Program.agda	--safe --cubical-compatible	the program that run.py compares, counts and times
+core-root	clients/CA36K/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA36K/LookLater.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36K/NotSteady.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36K/OneAnswerMore.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36K/PaidAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
