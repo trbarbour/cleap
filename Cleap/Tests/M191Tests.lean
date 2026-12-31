@@ -218,15 +218,24 @@ checked by the kernel on the query itself
 #guard_msgs in
 #logic_neg_show (explaining) M8Client.readTwice.reply (.value (M8Client.readTwice.input 3) (.ofNat 1)) M8Client.runR
 
-/-! **Evidence that can't be read** is named, and nothing is said of the query. The result of the second alternative is `x + x`. -/
+/-! **The result of the second alternative is `x + x`.** Its evidence is read since step M201A (`M201Tests`). -/
 /--
 info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueGuard, outsideImage); witnessed at the canonical valuation of the input)
 reason: each of the 2 alternatives excludes it:
   alternative 1 (left): the one preimage 1 of the private unknown fails guard 2: 6 * x = size (6 * 1 = 0) is false
   alternative 2 (right): no preimage: every result at this input is a multiple of 2
 cuts of the round, beside the outcome: budget cut at stage 2
-how much is excluded isn't said, since not every alternative's evidence can be read:
-  alternative 2 (outsideImage): the evidence goes over the numbers that give this one value, so it is about no other
+how much is excluded: 1 is no result. This evidence says nothing about any other number
+alternative 1 of 2: none is 1 or more, by guard 2:
+  guard 2: 6·x = 0
+  in 2 cases:
+    if x = 0: none is 1 or more
+    if x ≥ 1: no result, by guard 2
+alternative 2 of 2: none is 1, whatever its guards say
+  in 2 cases:
+    if x = 0: none is 1 or more
+    if x ≥ 1: none is 1 or less
+checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_show (explaining) M180Client.boxes.reply (.value (M180Client.boxes.input 0) (.ofNat 1)) M180Client.run

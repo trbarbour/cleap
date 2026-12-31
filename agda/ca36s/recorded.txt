@@ -1,0 +1,65 @@
+compared after each solve: 66372 families of five blocks that stand for all 2869685 on three bits, 8197 others with up to 6 blocks, and 1500 with two sides of 2 to 5 blocks.
+Each with all solves and probes that it can use, one at a time. A fresh reading of the ledger has the same limits, the same regions and the same limits for each one, every time
+Then the same credit in parts by chance. All limits and parts are as with single solves at the same place
+What a solve is about is counted from the second one on, since the parts before it are known then
+ | pairs by position first | looks at its own limits | families | looks | solves | a part is cut in two | parts that a solve is about | parts that it isn't about | families that end with two parts or more
+five blocks on three bits | no | between the rounds | 2869685 | 57393700 | 28520028 | 1321872 | 25650343 | 2119742 | 1024060
+five blocks on three bits | no | after each solve | 2869685 | 57393700 | 27559210 | 1172666 | 24689525 | 1855032 | 919132
+five blocks on three bits | yes | between the rounds | 2869685 | 57393700 | 21499204 | 787574 | 18629985 | 2965238 | 1018988
+five blocks on three bits | yes | after each solve | 2869685 | 57393700 | 20669760 | 733496 | 17800541 | 2743176 | 980372
+others | no | between the rounds | 8197 | 103391 | 39064 | 756 | 32293 | 9838 | 3907
+others | no | after each solve | 8197 | 103391 | 38025 | 662 | 31254 | 9378 | 3863
+others | yes | between the rounds | 8197 | 103391 | 35938 | 624 | 29220 | 8908 | 3905
+others | yes | after each solve | 8197 | 103391 | 35037 | 553 | 28319 | 8513 | 3867
+two sides | no | between the rounds | 1500 | 111922 | 36521 | 1567 | 35021 | 13115 | 1280
+two sides | no | after each solve | 1500 | 111922 | 36240 | 1492 | 34740 | 12912 | 1242
+two sides | yes | between the rounds | 1500 | 111922 | 25668 | 912 | 24169 | 13892 | 1280
+two sides | yes | after each solve | 1500 | 111922 | 25405 | 869 | 23906 | 13643 | 1259
+refused: 9 malformed requests
+what one request does. The client can use all its credit and has probes enough. The solves that find an empty pair by position aren't counted
+own limits: only those of the client, without regions. cells: looked up in ledgers; of regions: limits that are worked out for one region; renamed: thirds that are copied into the ledger of a region
+request | pairs | looks | limits | solves | probes | number of looks | way | parts in the end | cells | of regions | renamed
+12 regions, one probe for each | by position | a look after each solve | 96-96 | 192 | 12 | 192 | own limits | - | 1391081 | 0 | 0
+12 regions, one probe for each | by position | a look after each solve | 96-96 | 192 | 12 | 192 | afresh | 12 | 2572523 | 2292 | 3816
+12 regions, one probe for each | by position | a look after each solve | 96-96 | 192 | 12 | 192 | parts kept | 12 | 1472346 | 202 | 384
+12 regions, one probe for each | by position | a look after each solve | 96-96 | 192 | 12 | 192 | both kept | 12 | 517904 | 202 | 384
+the same twelve, and a block in two of them | by position | a look after each solve | 86-96 | 193 | 1 | 193 | own limits | - | 1200034 | 0 | 0
+the same twelve, and a block in two of them | by position | a look after each solve | 86-96 | 193 | 1 | 193 | afresh | 11 | 2506313 | 2123 | 3005
+the same twelve, and a block in two of them | by position | a look after each solve | 86-96 | 193 | 1 | 193 | parts kept | 11 | 1324028 | 203 | 365
+the same twelve, and a block in two of them | by position | a look after each solve | 86-96 | 193 | 1 | 193 | both kept | 11 | 307434 | 203 | 365
+the same twelve, and the oldest block is in two of them | by position | a look after each solve | 85-96 | 193 | 0 | 193 | own limits | - | 1106787 | 0 | 0
+the same twelve, and the oldest block is in two of them | by position | a look after each solve | 85-96 | 193 | 0 | 193 | afresh | 11 | 2403326 | 2123 | 3003
+the same twelve, and the oldest block is in two of them | by position | a look after each solve | 85-96 | 193 | 0 | 193 | parts kept | 11 | 1232188 | 203 | 363
+the same twelve, and the oldest block is in two of them | by position | a look after each solve | 85-96 | 193 | 0 | 193 | both kept | 11 | 271114 | 203 | 363
+12 regions, one probe for each | by solves | a look after 100 solves | 96-96 | 1854 | 12 | 19 | own limits | - | 7145579 | 0 | 0
+12 regions, one probe for each | by solves | a look after 100 solves | 96-96 | 1854 | 12 | 19 | afresh | 12 | 7428692 | 37 | 30
+12 regions, one probe for each | by solves | a look after 100 solves | 96-96 | 1854 | 12 | 19 | parts kept | 12 | 7528903 | 25 | 30
+12 regions, one probe for each | by solves | a look after 100 solves | 96-96 | 1854 | 12 | 19 | both kept | 12 | 1145207 | 25 | 30
+the same twelve, and a block in two of them | by solves | a look after 100 solves | 86-96 | 1907 | 1 | 20 | own limits | - | 7445097 | 0 | 0
+the same twelve, and a block in two of them | by solves | a look after 100 solves | 86-96 | 1907 | 1 | 20 | afresh | 11 | 7819329 | 53 | 149
+the same twelve, and a block in two of them | by solves | a look after 100 solves | 86-96 | 1907 | 1 | 20 | parts kept | 11 | 7940444 | 33 | 125
+the same twelve, and a block in two of them | by solves | a look after 100 solves | 86-96 | 1907 | 1 | 20 | both kept | 11 | 1014799 | 33 | 125
+the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves | 85-96 | 1907 | 0 | 20 | own limits | - | 7406993 | 0 | 0
+the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves | 85-96 | 1907 | 0 | 20 | afresh | 11 | 7782637 | 55 | 147
+the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves | 85-96 | 1907 | 0 | 20 | parts kept | 11 | 7880526 | 32 | 117
+the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves | 85-96 | 1907 | 0 | 20 | both kept | 11 | 954795 | 32 | 117
+12 regions, one probe for each | by position | one look in the end | 96-96 | 192 | 12 | 1 | own limits | - | 429563 | 0 | 0
+12 regions, one probe for each | by position | one look in the end | 96-96 | 192 | 12 | 1 | afresh | 12 | 429563 | 0 | 0
+12 regions, one probe for each | by position | one look in the end | 96-96 | 192 | 12 | 1 | parts kept | 12 | 429563 | 0 | 0
+12 regions, one probe for each | by position | one look in the end | 96-96 | 192 | 12 | 1 | both kept | 12 | 432905 | 0 | 0
+12 regions, one probe for each | by solves | one look in the end | 96-96 | 1854 | 12 | 1 | own limits | - | 758427 | 0 | 0
+12 regions, one probe for each | by solves | one look in the end | 96-96 | 1854 | 12 | 1 | afresh | 12 | 758427 | 0 | 0
+12 regions, one probe for each | by solves | one look in the end | 96-96 | 1854 | 12 | 1 | parts kept | 12 | 758427 | 0 | 0
+12 regions, one probe for each | by solves | one look in the end | 96-96 | 1854 | 12 | 1 | both kept | 12 | 761769 | 0 | 0
+the same, and 1 more in which four share too much | by position | a look after each solve | 91-104 | 194 | 2 | 194 | own limits | - | 1299774 | 0 | 0
+the same, and 1 more in which four share too much | by position | a look after each solve | 91-104 | 194 | 2 | 194 | afresh | 13 | 2614444 | 2522 | 2941
+the same, and 1 more in which four share too much | by position | a look after each solve | 91-104 | 194 | 2 | 194 | parts kept | 13 | 1380854 | 206 | 277
+the same, and 1 more in which four share too much | by position | a look after each solve | 91-104 | 194 | 2 | 194 | both kept | 13 | 313756 | 206 | 277
+14 + 13 + 13 planes | by position | a look after 100 solves | 4078-4078 | 2899 | 0 | 29 | own limits | - | 4244703 | 0 | 0
+14 + 13 + 13 planes | by position | a look after 100 solves | 4078-4078 | 2899 | 0 | 29 | afresh | 1 | 4252711 | 0 | 0
+14 + 13 + 13 planes | by position | a look after 100 solves | 4078-4078 | 2899 | 0 | 29 | parts kept | 1 | 4254596 | 0 | 0
+14 + 13 + 13 planes | by position | a look after 100 solves | 4078-4078 | 2899 | 0 | 29 | both kept | 1 | 1479395 | 0 | 0
+14 + 13 + 13 planes | by position | one look in the end | 4078-4078 | 2899 | 0 | 1 | own limits | - | 1530445 | 0 | 0
+14 + 13 + 13 planes | by position | one look in the end | 4078-4078 | 2899 | 0 | 1 | afresh | 1 | 1530445 | 0 | 0
+14 + 13 + 13 planes | by position | one look in the end | 4078-4078 | 2899 | 0 | 1 | parts kept | 1 | 1530445 | 0 | 0
+14 + 13 + 13 planes | by position | one look in the end | 4078-4078 | 2899 | 0 | 1 | both kept | 1 | 1469124 | 0 | 0

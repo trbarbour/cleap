@@ -1,0 +1,14 @@
+ok      a trigger: at it, not below it, for any job
+ok      a moved proof takes its time along
+ok      a proof that seems longer than its module is all of it
+ok      a share's work, and what is checked twice or more, each counted once
+ok      two rounds: their mean and how far they are apart
+ok      later rounds have twenty new directories each
+ok      two runs on two machines: the second one waits for the first machine that is free
+ok      a run that failed isn't timed
+ok      a copy that ran once
+ok      a new line stands in front of its neighbour
+ok      no neighbour, or two: nothing is written
+ok      a proof that isn't one of the seven
+ok      the two largest are among the seven
+13 of 13 as expected

@@ -1,0 +1,18 @@
+seconds of `shares.py collect` here, both shares of a copy side by side. A series runs forwards and then backwards, so that each copy has the same mean place in time
+
+series 1	share 1, first	second	share 2, first	second	longer one, mean	against unchanged	both added, mean	against unchanged
+unchanged	1,723	1,566	1,377	1,235	1,644	+0.0%	2,950	+0.0%
+newer times	1,403	1,523	1,435	1,542	1,488	-9.5%	2,952	+0.0%
+the same share of the same copy, twice: 10.9% apart at the most, 8.9% in the median
+
+series 2	share 1, first	second	share 2, first	second	longer one, mean	against unchanged	both added, mean	against unchanged
+unchanged	1,566	1,508	1,235	1,207	1,537	+0.0%	2,758	+0.0%
+two	1,611	1,554	1,286	1,251	1,582	+3.0%	2,851	+3.4%
+seven	1,526	1,580	1,239	1,280	1,553	+1.0%	2,812	+2.0%
+the same share of the same copy, twice: 3.8% apart at the most, 3.4% in the median
+
+the job studies6, seconds from the first directory to the last
+copy	first round	second	mean	against unchanged	directories that import a moved proof, added	the others, added	against unchanged, with the others alike
+unchanged	732	672	702	+0.0%	728	1,916	+0.0%
+two	742	663	702	+0.1%	658	1,912	+0.3%
+seven	761	664	712	+1.5%	589	2,022	-3.8%
