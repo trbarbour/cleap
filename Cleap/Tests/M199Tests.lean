@@ -1,9 +1,11 @@
+import Cleap.Bridge.M199Client
 import Cleap.Bridge.M199Tighten
+import Cleap.Bridge.NegFind
 
 /-!
-# Cleap.Tests.M199Tests: guards divided before the first search for a change of an input (step M199)
+# Cleap.Tests.M199Tests: guards divided before the first search for a change of an input (steps M199 and M199A)
 
-doc/TASK-LEAN-AFTER-1508.md M199; doc/reports/REPORT-M199.md. The kernel checks each statement on rows; the replies of the finders are computed again in each build.
+doc/TASK-LEAN-AFTER-1508.md M199; doc/reports/REPORT-M199.md, doc/reports/REPORT-M199A.md. The kernel checks each statement on rows; the replies of the finders are computed again in each build.
 -/
 
 namespace Cleap.Tests.M199Tests
@@ -77,6 +79,43 @@ def says (q : Question) (range : Option Nat) : Found → String
 
 /-- **The written rows and the divided ones exclude the same ranges.** -/
 example (d : Nat) (y : List Nat) : Sol ((asked gap (some d)).map tight) y ↔ Sol (asked gap (some d)) y := asked_sol
+
+/-! ## The command (step M199A)
+
+`screws` with 8 bags. The first line is the command's. Before step M199A it was the second one, from the copy `M189Retry.retry`. -/
+
+open Lean Elab Command Term in
+/-- The line about an input that a finder brings, with the kernel's checks. -/
+def by_ (f : Cleap.Bridge.M189Retry.Finder) (e : TermElabM Term) (x : Name) : TermElabM Unit := do
+  let a ← Cleap.Bridge.NegShow.ask (← e)
+  logInfo (((← Cleap.Bridge.M189Retry.change f a (← Cleap.Bridge.NegFind.Change.named a x) commandLimits).map (·.text (toString x))).getD "not read")
+
+open Cleap.Bridge Cleap.Bridge.NegTable
+
+/--
+info: no result at this input, since these can't hold together:
+  guard 1: 28001 ≤ 7000·boxes
+  guard 2: 7000·boxes ≤ 29200
+bags: no number helps while the other inputs stay as they are
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find (changing := bags) M199Client.screws.replyAny (Request.any (M199Client.screws.input 8)) (⟨0, defaultSchedule, 2⟩ : RunReport M199Client.screws.ctx M199Client.screws.L)
+/-- info: bags: at least 15 more is needed (23), and whether that is enough is undecided, since alternative 1 of 1 is open (the fast search reached one of its own limits) -/
+#guard_msgs in
+run_elab by_ retry `(M199Client.screws.replyAny (Request.any (M199Client.screws.input 8)) (⟨0, defaultSchedule, 2⟩ : RunReport M199Client.screws.ctx M199Client.screws.L)) `bags
+
+/-! With more left over there is a nearest number, and it is found as before. -/
+
+/--
+info: no result at this input, since these can't hold together:
+  guard 1: 28001 ≤ 7000·boxes
+  guard 2: 7000·boxes ≤ 31600
+bags: exactly 1 more is enough (9); exactly 1 less is enough (7)
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+-/
+#guard_msgs in
+#logic_neg_find (changing := bags) M199Client.loose.replyAny (Request.any (M199Client.loose.input 8)) (⟨0, defaultSchedule, 2⟩ : RunReport M199Client.loose.ctx M199Client.loose.L)
 
 /-! ## Adverse controls -/
 

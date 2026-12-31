@@ -27,7 +27,7 @@ open Cleap.Bridge.M167Repair (reach)
 open Cleap.Bridge.M167Seek (Question)
 open Cleap.Bridge.M180Nearest
 open Cleap.Bridge.M180Seek (One)
-open Cleap.Bridge.M194Stops (Answer whyNot whyNot_missed found)
+open Cleap.Bridge.M194Stops (Answer found)
 open Cleap.Bridge.M194Words (Stops)
 open Cleap.Bridge.M198Gaps
 open Cleap.Bridge.NegFind
@@ -36,37 +36,11 @@ open Cleap.Bridge.NegShow (Asked Claim)
 
 /-! ## One question -/
 
-/-- `M182Retry.find`, with the reasons. -/
-def look (n : Nat) (gs : List Con) (lim : Limits) : Except Stops Answer := match M144Stops.look n gs lim () with
-  | (.no D, _) => .ok (.no D)
-  | (.yes y, _) => .ok (.yes y)
-  | (.stopped why, bs) => match whyNot bs with
-    | some w => .error ⟨⟨lim, why, bs⟩, .skipped w⟩
-    | none => match M194Stops.again n gs lim with
-      | (.no D, _) => .ok (.no D)
-      | (.yes y, _) => .ok (.yes y)
-      | (.stopped later, cs) => .error ⟨⟨lim, why, bs⟩, .stopped ⟨M182Retry.small lim, later, cs⟩⟩
+/-- The command's search, with the reasons: `M194Stops.look`. Until step M199A it was `M182Retry.find`, on the guards as written. -/
+def look (n : Nat) (gs : List Con) (lim : Limits) : Except Stops Answer := M194Stops.look n gs lim ()
 
 /-- **The command's answer.** -/
-theorem look_same (n : Nat) (gs : List Con) (lim : Limits) : found (look n gs lim) = M182Retry.find n gs lim := by
-  unfold look M182Retry.find
-  generalize M144Stops.look n gs lim () = r
-  obtain ⟨f, bs⟩ := r
-  cases f with
-  | stopped why =>
-    dsimp only
-    cases h : whyNot bs with
-    | some w =>
-      have : M182Retry.missed bs = false := Bool.eq_false_iff.mpr fun hm => nomatch h ▸ (whyNot_missed bs).mpr hm
-      rw [this]
-      rfl
-    | none =>
-      rw [(whyNot_missed bs).mp h, ite_eq_left rfl]
-      have ha : M182Retry.again n gs lim = (M194Stops.again n gs lim).1 := rfl
-      rw [ha]
-      obtain ⟨g, cs⟩ := M194Stops.again n gs lim
-      cases g <;> rfl
-  | _ => rfl
+theorem look_same (n : Nat) (gs : List Con) (lim : Limits) : found (look n gs lim) = (M182Retry.look n gs lim ()).1 := M194Stops.look_same n gs lim
 
 /-- `M167Seek.Question.ask`, with the reasons. -/
 def ask (q : Question) (lim : Limits) (range : Option Nat) : Except Stops Answer :=
