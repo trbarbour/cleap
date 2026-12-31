@@ -1,0 +1,7 @@
+stops | way | ms of all processes: median (range) | allocated MB, all | largest live MB in one
+0 | landed | 231 (225-262) | 403.4 | 0.61
+0 | envelope | 233 (228-269) | 403.5 | 0.61
+8 | landed | 1244 (1189-1601) | 2283.5 | 0.61
+8 | envelope | 1225 (1141-1301) | 2283.6 | 0.61
+
+Agda's own GHC flags and -rtsopts. Seven rounds after a warm-up, in turn; limit 600 s for a process, none stopped. Live data: the largest at a collection in one more run with -A64k -G1 -F0.1, so after every 64 kB up to the end
