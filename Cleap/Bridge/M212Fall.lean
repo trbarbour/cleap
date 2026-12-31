@@ -74,7 +74,8 @@ theorem after_share (limit : Nat) (s : Step) (used : Nat) :
   | none => exact ⟨Nat.le_refl _, Nat.le_refl _⟩
   | some p =>
     simp only [Option.isSome_some, ite_true]
-    omega
+    -- One goal at a time, since `omega` uses `Classical.choice` for a conjunction.
+    constructor <;> omega
 
 /-- **What failed checks cost the table**: at most one equal part for each found result more than with the old rule, whatever stands between them. So an answer that the table had with the old rule can be lost only if it had less than that to spare. -/
 theorem ran_share (limit : Nat) : ∀ (ss : List Step) (used : Nat), ran share limit ss used ≤ ran left limit ss used + parts limit ss

@@ -96,7 +96,7 @@ def share(r: Record, p: Record) -> int:
 def bound(r: Record) -> int:
     """`M186Policy.total_within`."""
     ps = fast(r)
-    return int(r["limit"]) * 250 + sum(share(r, p) for p in ps[1:]) + sum(max(0, over(p)) for p in ps)
+    return int(int(r["limit"]) * 250 + sum(share(r, p) for p in ps[1:]) + sum(max(0, over(p)) for p in ps))
 
 
 def spans(limits: list[int]) -> str:
