@@ -8,7 +8,7 @@ deletions and without the empty word, exactly one of any three letters is in the
 *arrangement* says which one it is, for some triples or all.
 
 * `items₆`: 57 sets of words, each with a certificate that no table has them. Nothing relies on how they were found
-  (`scripts/rep72/certificate.rs`). **`right₆`** (the run in the kernel, about a minute): the check accepts them all.
+  (`scripts/rep72/certificate.rs`). **`right₆`** (five runs in the kernel, about a minute): the check accepts them all.
 * `hard₆`: the twelve that the step from six letters to seven uses: three arrangements of four letters and nine of six.
   **`hard_known`**: no table has them, under any names (`image_refuted`).
 -/
@@ -665,8 +665,42 @@ def items₆ : List Item := [
     0x128f3d555c6a23e559d6e35de7246914263623a34a84e96d24b84f9713754004000322000],
     uses := [(0, [0, 1, 2, 3, 4, 5], false), (0, [0, 1, 2, 3, 4, 5], true)] }]
 
-/-- **The kernel accepts them.** -/
-theorem right₆ : checkAll S₆ 11 [] items₆ = true := by decide +kernel
+/-! The check is run in five stretches: a kernel keeps what it has evaluated until a proof is done, and in one proof that is
+too much for the second kernel (step I47). -/
+
+theorem checkAll_append {S : Setup} {d : Nat} {bs : List Item} : ∀ {as : List Item} {base : List (Nat × List (List Nat))},
+    checkAll S d base (as ++ bs) =
+      (checkAll S d base as && checkAll S d ((as.map fun it => (S.xs.length, it.start)).reverse ++ base) bs)
+  | [], _ => rfl
+  | a :: as, base => by
+    rw [List.cons_append, checkAll, checkAll, checkAll_append, Bool.and_assoc, List.map_cons, List.reverse_cons,
+      List.append_assoc, List.singleton_append]
+
+/-- `List.take_add` without the axiom of choice. -/
+theorem take_more {α : Type} : ∀ (l : List α) (k n : Nat), l.take (k + n) = l.take k ++ (l.drop k).take n
+  | _, 0, _ => by rw [Nat.zero_add]; rfl
+  | [], k + 1, n => by rw [List.take_nil, List.take_nil, List.drop_nil, List.take_nil]; rfl
+  | a :: l, k + 1, n => by rw [Nat.succ_add]; exact congrArg (a :: ·) (take_more l k n)
+
+/-- Whether the `n` items after the first `k` are right, which may use those `k`. -/
+def stretch (k n : Nat) : Bool :=
+  checkAll S₆ 11 ((items₆.take k).map fun it => (S₆.xs.length, it.start)).reverse ((items₆.drop k).take n)
+
+theorem further {k n : Nat} (h : checkAll S₆ 11 [] (items₆.take k) = true) (h' : stretch k n = true) :
+    checkAll S₆ 11 [] (items₆.take (k + n)) = true := by
+  rw [take_more, checkAll_append, h, List.append_nil]
+  exact h'
+
+theorem stretch₁ : stretch 0 23 = true := by decide +kernel
+theorem stretch₂ : stretch 23 1 = true := by decide +kernel
+theorem stretch₃ : stretch 24 17 = true := by decide +kernel
+theorem stretch₄ : stretch 41 7 = true := by decide +kernel
+theorem stretch₅ : stretch 48 9 = true := by decide +kernel
+
+/-- **All items are right.** -/
+theorem right₆ : checkAll S₆ 11 [] items₆ = true := by
+  have h := further (further (further (further (further (k := 0) rfl stretch₁) stretch₂) stretch₃) stretch₄) stretch₅
+  rwa [List.take_of_length_le (Nat.le_of_ble_eq_true rfl)] at h
 
 /-- Those that the step to seven letters uses. -/
 def hard₆ : List (Nat × List (List Nat)) :=
