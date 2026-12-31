@@ -4,6 +4,7 @@
 --
 -- * The arguments are those that the generated source programs give to `bundle` (`with-fee-is`, `maybe-fee-is`).
 -- * Every way gives CA34A's loops for the number that is due: rows, order, repetitions and status.
+-- * As long as the fee is open, the reply is the source program's (`open-is`).
 -- * So whoever applies the answer about the fee first (`early`) gets what the search with all answers gives (`early-is-late`).
 module CA37P.Laws where
 
@@ -75,6 +76,10 @@ module _ (k m b c : Nat) (l : Answers) where
       same-tree : tree-after δ (maybe-fee-tree r b p e c) ≡ tree-after δ (tree-at s b t c)
       same-tree = tested δ (Package.program P) (Package.owed P) s (with-due b (fee-maybe r p e) c) t (fee-settled r p e f ε)
         where P = package-of bundle-offer tt
+
+    -- While the fee is open the reply is that of the source program too, by the fallback.
+    open-is : open-fee k m b c l r p e ≡ search m (derived-names (left (right r)) b p c l) (maybe-fee-tree r b p e c)
+    open-is = after-right k m bundle-offer (left (right r)) (with-due b (fee-maybe r p e) c) Before.computed (derived-names (left (right r)) b p c l)
 
     early-is-late : (f : Bool) → early k m b c l r p e f ≡ late k m b c l r p e f
     early-is-late f = trans (typed-right (left (right r)) (due f p e)) (sym (late-right f))
