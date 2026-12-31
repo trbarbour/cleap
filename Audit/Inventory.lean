@@ -475,16 +475,38 @@ def sortEntries (es : List Entry) : List Entry :=
 /-- The import lines of the generated list of examples. -/
 def examplesFileImports : List Name := [`Audit.Library]
 
+/-- How many entries one list literal of the generated module holds. Lean elaborates a literal by recursion over it, and one
+of some 1,630 entries passes the default `maxRecDepth` (step I49). -/
+def blockSize : Nat := 100
+
+/-- `es` in blocks of `size` entries, the last one perhaps shorter. -/
+def blocksOf (size : Nat) (es : List Entry) : List (List Entry) :=
+  (List.range ((es.length + size - 1) / size)).map fun i => (es.drop (i * size)).take size
+
+#guard blocksOf 2 [] == []
+#guard blocksOf 2 [(`A, ""), (`B, "")] == [[(`A, ""), (`B, "")]]
+#guard blocksOf 2 [(`A, ""), (`B, ""), (`C, "")] == [[(`A, ""), (`B, "")], [(`C, "")]]
+-- Nothing is lost and the order stays, at every length around the edge of a block.
+#guard [0, 1, 99, 100, 101, 1650].all fun n =>
+  let es : List Entry := (List.range n).map fun i => (Name.mkSimple s!"M{i}", "")
+  (blocksOf blockSize es).flatten == es && (blocksOf blockSize es).all (fun b => 0 < b.length && b.length ≤ blockSize)
+
+/-- One block of the generated list, as a definition of its own. -/
+def renderBlock (i : Nat) (es : List Entry) : String :=
+  "\n".intercalate ([s!"private def block{i} : List Entry := ["] ++ es.map renderEntry ++ ["  ]", ""])
+
 /-- The whole text of the module `Audit.InventoryExamples` for the entries `es`. -/
 def renderExamplesFile (es : List Entry) : String :=
+  let blocks := blocksOf blockSize (sortEntries es)
   "\n".intercalate ([generatedNotice,
     "-- The examples of the module inventory (`Audit/Inventory.lean`): tests, clients, examples, tools.",
     s!"-- Its source is one file for each module, `{entriesDir}/<Module>.entry` (step I10.3): add an entry there.",
     "\n".intercalate (examplesFileImports.map (s!"import {·}")), "", "namespace Audit.Inventory", "",
-    "open Lean Cleap.Meta.Inventory", "",
+    "open Lean Cleap.Meta.Inventory", ""] ++
+    blocks.mapIdx renderBlock ++ [
     s!"/-- The examples: tests, clients, examples, tools (from `{entriesDir}/`). -/",
-    "def exampleModules : List Entry := ["] ++
-    (sortEntries es).map renderEntry ++ ["  ]", "", "end Audit.Inventory"]) ++ "\n"
+    "def exampleModules : List Entry := [",
+    ",\n".intercalate ((List.range blocks.length).map (s!"    block{·}")), "  ].flatten", "", "end Audit.Inventory"]) ++ "\n"
 
 /-- **The generated files** (step I43): each module, what it imports and its whole text, for the examples' entries and the
 modules of the fixtures' directory. -/
