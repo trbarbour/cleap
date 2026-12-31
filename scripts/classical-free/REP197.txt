@@ -1,0 +1,3 @@
+# Step REP197 (doc/TASK-LEAN-AFTER-1570.md, REP197): known faces and the orders of the absent lists together.
+Cleap/Tests/REP197Both.lean
+Cleap/Tests/REP197Check.lean
