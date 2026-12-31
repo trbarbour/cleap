@@ -41,6 +41,10 @@ if [ -z "${CLEAP_AGDA_TOOLCHAIN:-}" ]; then
   exec nix-shell --pure "$here/toolchain.nix" --run "$(printf '%q ' "$here/scripts/check.sh" "$@")"
 fi
 
+# nix-shell exports a variable `out`, and a function's own `out` below would be exported with it: a message of Agda's over
+# 128 kB would then keep every program from starting (step I48).
+export -n out
+
 fail() { echo "agda check: $*" >&2; exit 1; }
 
 [ $# -gt 0 ] || set -- "${PARTS[@]}"
