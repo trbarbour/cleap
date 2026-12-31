@@ -7,7 +7,7 @@ import Cleap.Bridge.NegFind
 /-!
 # Cleap.Tests.M198Tests: what an incomplete repair leaves open (step M198)
 
-doc/TASK-LEAN-AFTER-1508.md M198; doc/reports/REPORT-M198.md. The replies are computed again in each build. `scripts/m198` has many more, judged without Lean.
+doc/TASK-LEAN-AFTER-1508.md M198; doc/reports/REPORT-M198.md, doc/reports/REPORT-M198A.md. `#logic_neg_find (changing := x)` has these words since step M198A. The replies are computed again in each build. `scripts/m198` has many more, judged without Lean.
 -/
 
 open Cleap.Source (Total Derives)
@@ -42,7 +42,7 @@ alternative 2 of 3, since these can't hold together:
 alternative 3 of 3, since these can't hold together:
   guard 1: 6 ≤ a
   guard 2: a ≤ 3
-need: 3 less is enough (3), by alternative 3 of 3; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 3 is open (the fast search reached one of its own limits) and alternative 2 of 3 is open (the fast search reached one of its own limits)
+need: 3 less is enough (3), by alternative 3 of 3; at least 1 less is needed (5), and whether a smaller change is enough is undecided, since alternative 1 of 3 is open from 5 down to 4 (asked down to 5, the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (500 steps; 300 divisions; 40 facts); beyond 5 it wasn't asked) and alternative 2 of 3 is open at 4 (asked down to 4, the first search reached its limits (1000 divisions; 60 facts), and the second one reached its limits (300 divisions; 40 facts))
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
@@ -55,11 +55,11 @@ info: need: 3 less is enough (3), by alternative 3 of 3; at least 1 less is need
 #guard_msgs in
 run_elab line `(twoStops.replyAny (Request.any (twoStops.input 6)) ⟨0, defaultSchedule, 2⟩) `need
 
-/-! **A far number is found, and then a nearer question stops.** The command doesn't mention the 0. -/
+/-! **A far number is found, and then a nearer question stops.** Until step M198A the command didn't mention the 0. -/
 /--
 info: no result at this input, since these can't hold together:
   guard 1: 3·w + 1 ≤ 0
-need: at least 1 less is needed (7), and whether that is enough is undecided, since the fast search reached one of its own limits
+need: 8 less is enough (0); at least 1 less is needed (7), and whether a smaller change is enough is undecided, since it is open from 7 down to 1 (asked down to 6, the first search reached its limits (2000 steps; 1000 divisions), and no second search is made after the limit for steps; beyond 6 it wasn't asked)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
@@ -72,7 +72,7 @@ info: need: 8 less is enough (0); at least 1 less is needed (7), and whether a s
 #guard_msgs in
 run_elab line `(farFirst.replyAny (Request.any (farFirst.input 8)) ⟨0, defaultSchedule, 2⟩) `need
 
-/-! **An alternative that isn't read** is open as a whole, and the other one still has a number. The plain reply knows nothing of today's 6 then. -/
+/-! **An alternative that isn't read** is open as a whole, and the other one still has a number. The plain reply knows nothing of today's 6 then, so the command says nothing about a change. -/
 /--
 info: undecided by the fast search:
 alternative 1 of 2 has no result, since these can't hold together (checked by the kernel):
@@ -95,7 +95,7 @@ info: need: the fast search hasn't decided about 6 itself; whether more helps is
 #guard_msgs in
 run_elab line `(unread.replyAny (Request.any (unread.input 6)) ⟨0, defaultSchedule, 2⟩) `need (shown := false)
 
-/-! **A complete answer has the command's words**, for any result and for one number. -/
+/-! **A complete answer has the words that it had before**, for any result and for one number. -/
 /--
 info: no result at this input, since no alternative has one:
 alternative 1 of 2, since these can't hold together:
@@ -167,6 +167,12 @@ theorem all_open : gap? .atLeast 8 none .unknown = some ⟨9, none⟩ ∧ gap? .
 /-- Nothing is open where the exclusion reaches the number that is enough, goes beyond it, or has no end. -/
 theorem closed : gap? .atLeast 8 (some 12) (.before 12) = none ∧ gap? .atLeast 8 (some 12) (.before 20) = none ∧ gap? .atMost 8 (some 3) (.before 2) = none ∧ gap? .atMost 8 none .all = none := ⟨rfl, rfl, rfl, rfl⟩
 
+/-- **No number is left** below 0 or between neighbours. Then "exactly" may be said although nothing was excluded, and this is step M208's second point: `strongest`. -/
+theorem none_left : (⟨[.unknown], some (7, 0)⟩ : Parts).gaps .atMost 8 = [none] ∧ (⟨[.unknown, .unknown], some (9, 1)⟩ : Parts).gaps .atLeast 8 = [none, none] ∧ (⟨[.unknown], none⟩ : Parts).gaps .atMost 0 = [none] := ⟨rfl, rfl, rfl⟩
+
+/-- With one number between them there is a gap. -/
+theorem one_left : (⟨[.unknown], some (6, 0)⟩ : Parts).gaps .atMost 8 = [some ⟨7, some 6⟩] := rfl
+
 /-- **Refused**: evidence that doesn't reach so far, that is for the other alternative, or too little of it, and a number that isn't enough. -/
 theorem refused : [parts? at8 boxes! 0 .atLeast [some (.upTo 12 six none), some (.upTo 10 ten none)] none, parts? at8 boxes! 0 .atLeast [some (.upTo 9 ten none), some (.upTo 9 ten none)] none,
     parts? at8 boxes! 0 .atLeast [some (.upTo 12 six none)] none, parts? at8 boxes! 0 .atLeast [none, none] (some ⟨0, 10, [1]⟩)].all (· matches .error _) = true := by decide +kernel
@@ -182,6 +188,12 @@ theorem refused : [parts? at8 boxes! 0 .atLeast [some (.upTo 12 six none), some 
 /-- info: 'Cleap.Bridge.M198Gaps.no_gap' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms no_gap
+/-- info: 'Cleap.Bridge.M198Gaps.strongest' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms strongest
+/-- info: 'Cleap.Bridge.M198Gaps.gap_adjacent' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms gap_adjacent
 /-- info: 'Cleap.Bridge.M198Seek.one_same' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms M198Seek.one_same
