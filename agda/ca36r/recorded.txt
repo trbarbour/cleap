@@ -1,0 +1,102 @@
+of 66372 families of five on three bits, which stand for all, CA35S's client with all its probes leaves 453 open. They stand for 19548
+the others are new random families of 5 to 9 blocks in which some four share a tuple. Each reply agrees with the account: the limits, what is paid and what is named
+mean width: of the limits, highest less lowest. fours: how many are solved
+
+left open by the client: 453 families
+way | families | number known | five named | mean width | pairs and triples | fours
+the client, no probes | 19548 | 0 | 0 | 1.12 | 272928 | 0
+the client with all probes | 19548 | 0 | 0 | 1.12 | 277500 | 0
+the client, then this step | 19548 | 18324 | 1224 | 0.07 | 281508 | 9792
+the same, budgets of up to 3 in up to 3 turns | 19548 | 7332 | 120 | 5.21 | 183744 | 2268
+this step alone | 19548 | 18324 | 1224 | 0.74 | 281508 | 27276
+direct counting: 605988 choices of members, the single ones too, of which 402312 share something. The program counted each choice for 453 families, and the choices that share something for 453, and got each number
+
+held out: 3000 families
+way | families | number known | five named | mean width | pairs and triples | fours
+the client, no probes | 3000 | 1618 | 0 | 1.34 | 84209 | 0
+the client with all probes | 3000 | 1618 | 0 | 1.34 | 84259 | 0
+the client, then this step | 3000 | 2094 | 906 | 0.94 | 88921 | 17324
+the same, budgets of up to 3 in up to 3 turns | 3000 | 976 | 5 | 16.15 | 50997 | 529
+this step alone | 3000 | 1458 | 1542 | 20.99 | 95953 | 27098
+direct counting: 717224 choices of members, the single ones too, of which 157999 share something. The program counted each choice for 808 families, and the choices that share something for 2497, and got each number
+
+refused: 7 malformed requests
+
+what one request does. The credit and the budgets are enough for all, if nothing else is said. ends: `client` if only the client was asked, `five` if five are named
+before, after: the pairs and triples that the client pays, and this step. joins: of two blocks. restricted: blocks that a solved triple is restricted to. numbers: how often tuples are counted. conditions: how many the solver takes in
+request | blocks | the number | way | limits | ends | before | after | fours | joins | restricted | numbers | conditions
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | the client | 80 | client | 0 | 0 | 0 | 0 | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | the client with all probes | 80 | client | 0 | 0 | 0 | 0 | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | then this step, by frequency | 80 | settled | 0 | 0 | 0 | 0 | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | then this step, by the oldest three | 80 | settled | 0 | 0 | 0 | 0 | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | then this step, fresh joins | 80 | settled | 0 | 0 | 0 | 0 | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | then this step, at most 3 fours | 80 | settled | 0 | 0 | 0 | 0 | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | this step alone | 80 | settled | 0 | 0 | 0 | 0 | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | direct, nothing empty | 80 | - | - | - | - | 276 | 0 | 300 | 4004
+one ring of four | 4 | 7 | the client | 7-8 | client | 10 | 0 | 0 | 14 | 0 | 14 | 238
+one ring of four | 4 | 7 | the client with all probes | 7-8 | client | 10 | 0 | 0 | 14 | 0 | 14 | 238
+one ring of four | 4 | 7 | then this step, by frequency | 7 | settled | 10 | 0 | 1 | 16 | 1 | 15 | 279
+one ring of four | 4 | 7 | then this step, by the oldest three | 7 | settled | 10 | 0 | 1 | 16 | 1 | 15 | 279
+one ring of four | 4 | 7 | then this step, fresh joins | 7 | settled | 10 | 0 | 1 | 17 | 0 | 15 | 279
+one ring of four | 4 | 7 | then this step, at most 3 fours | 7 | settled | 10 | 0 | 1 | 16 | 1 | 15 | 279
+one ring of four | 4 | 7 | this step alone | 7 | settled | 0 | 10 | 1 | 16 | 1 | 15 | 279
+one ring of four | 4 | 7 | direct, every choice | 7 | - | - | - | - | 11 | 0 | 15 | 375
+one ring of four | 4 | 7 | direct, nothing empty | 7 | - | - | - | - | 11 | 0 | 15 | 375
+4 rings | 16 | 28 | the client | 28-32 | client | 40 | 0 | 0 | 56 | 0 | 56 | 952
+4 rings | 16 | 28 | the client with all probes | 28-32 | client | 40 | 0 | 0 | 56 | 0 | 56 | 952
+4 rings | 16 | 28 | then this step, by frequency | 28 | settled | 40 | 0 | 4 | 64 | 4 | 60 | 1116
+4 rings | 16 | 28 | then this step, by the oldest three | 28 | settled | 40 | 0 | 4 | 64 | 4 | 60 | 1116
+4 rings | 16 | 28 | then this step, fresh joins | 28 | settled | 40 | 0 | 4 | 68 | 0 | 60 | 1116
+4 rings | 16 | 28 | then this step, at most 3 fours | 28-32 | 1 fours left | 40 | 0 | 3 | 62 | 3 | 59 | 1075
+4 rings | 16 | 28 | this step alone | 28 | settled | 0 | 40 | 4 | 64 | 4 | 60 | 1116
+4 rings | 16 | 28 | direct, nothing empty | 28 | - | - | - | - | 140 | 0 | 156 | 2780
+12 rings | 48 | 84 | the client | 84-96 | client | 120 | 0 | 0 | 168 | 0 | 168 | 2856
+12 rings | 48 | 84 | the client with all probes | 84-96 | client | 120 | 0 | 0 | 168 | 0 | 168 | 2856
+12 rings | 48 | 84 | then this step, by frequency | 84 | settled | 120 | 0 | 12 | 192 | 12 | 180 | 3348
+12 rings | 48 | 84 | then this step, by the oldest three | 84 | settled | 120 | 0 | 12 | 192 | 12 | 180 | 3348
+12 rings | 48 | 84 | then this step, fresh joins | 84 | settled | 120 | 0 | 12 | 204 | 0 | 180 | 3348
+12 rings | 48 | 84 | then this step, at most 3 fours | 84-96 | 9 fours left | 120 | 0 | 3 | 174 | 3 | 171 | 2979
+12 rings | 48 | 84 | this step alone | 84 | settled | 0 | 120 | 12 | 192 | 12 | 180 | 3348
+12 rings | 48 | 84 | direct, nothing empty | 84 | - | - | - | - | 1188 | 0 | 1236 | 18964
+12 fives in which four share something | 60 | 96 | the client | 84-96 | client | 144 | 0 | 0 | 168 | 0 | 204 | 3096
+12 fives in which four share something | 60 | 96 | the client with all probes | 84-96 | client | 146 | 0 | 0 | 172 | 0 | 206 | 3156
+12 fives in which four share something | 60 | 96 | then this step, by frequency | 96 | settled | 144 | 24 | 0 | 216 | 0 | 228 | 3816
+12 fives in which four share something | 60 | 96 | then this step, by the oldest three | 96 | settled | 144 | 24 | 0 | 216 | 0 | 228 | 3816
+12 fives in which four share something | 60 | 96 | then this step, fresh joins | 96 | settled | 144 | 24 | 0 | 216 | 0 | 228 | 3816
+12 fives in which four share something | 60 | 96 | then this step, at most 3 fours | 96 | settled | 144 | 24 | 0 | 216 | 0 | 228 | 3816
+12 fives in which four share something | 60 | 96 | this step alone | 96 | settled | 0 | 168 | 12 | 240 | 12 | 240 | 4320
+12 fives in which four share something | 60 | 96 | direct, nothing empty | 96 | - | - | - | - | 1878 | 0 | 1938 | 30382
+16 fours with a common triple | 19 | 112 | the client | 112-128 | client | 100 | 0 | 0 | 149 | 0 | 119 | 1759
+16 fours with a common triple | 19 | 112 | the client with all probes | 112-128 | client | 100 | 0 | 0 | 149 | 0 | 119 | 1759
+16 fours with a common triple | 19 | 112 | then this step, by frequency | 112 | settled | 100 | 0 | 16 | 151 | 16 | 135 | 1968
+16 fours with a common triple | 19 | 112 | then this step, by the oldest three | 112 | settled | 100 | 0 | 16 | 151 | 16 | 135 | 1968
+16 fours with a common triple | 19 | 112 | then this step, fresh joins | 112 | settled | 100 | 0 | 16 | 197 | 0 | 135 | 2223
+16 fours with a common triple | 19 | 112 | then this step, at most 3 fours | 112-128 | 13 fours left | 100 | 0 | 3 | 151 | 3 | 122 | 1812
+16 fours with a common triple | 19 | 112 | this step alone | 112 | settled | 0 | 100 | 16 | 151 | 16 | 135 | 1968
+16 fours with a common triple | 19 | 112 | direct, nothing empty | 112 | - | - | - | - | 236 | 0 | 255 | 5159
+the same with long hidden names | 19 | 112 | the client | 112-128 | client | 220 | 0 | 0 | 269 | 0 | 239 | 42523
+the same with long hidden names | 19 | 112 | the client with all probes | 112-128 | client | 220 | 0 | 0 | 269 | 0 | 239 | 42523
+the same with long hidden names | 19 | 112 | then this step, by frequency | 112 | settled | 220 | 0 | 16 | 271 | 16 | 255 | 44195
+the same with long hidden names | 19 | 112 | then this step, by the oldest three | 112 | settled | 220 | 0 | 16 | 271 | 16 | 255 | 44195
+the same with long hidden names | 19 | 112 | then this step, fresh joins | 112 | settled | 220 | 0 | 16 | 317 | 0 | 255 | 47915
+the same with long hidden names | 19 | 112 | then this step, at most 3 fours | 112-128 | 13 fours left | 220 | 0 | 3 | 271 | 3 | 242 | 43038
+the same with long hidden names | 19 | 112 | this step alone | 112 | settled | 0 | 220 | 16 | 271 | 16 | 255 | 44195
+the same with long hidden names | 19 | 112 | direct, nothing empty | 112 | - | - | - | - | 236 | 0 | 255 | 57904
+7 blocks that all share something | 7 | 127 | the client | 112-176 | client | 56 | 0 | 0 | 91 | 0 | 63 | 791
+7 blocks that all share something | 7 | 127 | the client with all probes | 112-176 | client | 56 | 0 | 0 | 91 | 0 | 63 | 791
+7 blocks that all share something | 7 | 127 | then this step, by frequency | 112-176 | five | 56 | 0 | 35 | 131 | 35 | 98 | 1411
+7 blocks that all share something | 7 | 127 | then this step, by the oldest three | 112-176 | five | 56 | 0 | 35 | 131 | 35 | 98 | 1411
+7 blocks that all share something | 7 | 127 | then this step, fresh joins | 112-176 | five | 56 | 0 | 35 | 196 | 0 | 98 | 1666
+7 blocks that all share something | 7 | 127 | then this step, at most 3 fours | 112-176 | 32 fours left | 56 | 0 | 3 | 93 | 3 | 66 | 832
+7 blocks that all share something | 7 | 127 | this step alone | 56-448 | five | 0 | 56 | 35 | 131 | 35 | 98 | 1411
+7 blocks that all share something | 7 | 127 | direct, every choice | 127 | - | - | - | - | 120 | 0 | 127 | 7855
+7 blocks that all share something | 7 | 127 | direct, nothing empty | 127 | - | - | - | - | 120 | 0 | 127 | 7855
+9 blocks that all share something | 9 | 511 | the client | 448-832 | client | 120 | 0 | 0 | 204 | 0 | 129 | 2169
+9 blocks that all share something | 9 | 511 | the client with all probes | 448-832 | client | 120 | 0 | 0 | 204 | 0 | 129 | 2169
+9 blocks that all share something | 9 | 511 | then this step, by frequency | 448-832 | five | 120 | 0 | 126 | 316 | 126 | 255 | 4605
+9 blocks that all share something | 9 | 511 | then this step, by the oldest three | 448-832 | five | 120 | 0 | 126 | 316 | 126 | 255 | 4605
+9 blocks that all share something | 9 | 511 | then this step, fresh joins | 448-832 | five | 120 | 0 | 126 | 582 | 0 | 255 | 6075
+9 blocks that all share something | 9 | 511 | then this step, at most 3 fours | 448-832 | 123 fours left | 120 | 0 | 3 | 206 | 3 | 132 | 2220
+9 blocks that all share something | 9 | 511 | this step alone | 0-2304 | five | 0 | 120 | 126 | 316 | 126 | 255 | 4605
+9 blocks that all share something | 9 | 511 | direct, every choice | 511 | - | - | - | - | 502 | 0 | 511 | 93811
+9 blocks that all share something | 9 | 511 | direct, nothing empty | 511 | - | - | - | - | 502 | 0 | 511 | 93811

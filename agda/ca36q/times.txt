@@ -1,0 +1,77 @@
+ms for a process, the start included: median (range); allocated MB
+nothing | - | 0 | 5.0 (4.3 to 5.6); 0.1
+one exclusion among many branches | selection alone | 0 | 74.7 (72.3 to 89.5); 210.7
+one exclusion among many branches | ordinary, no selection | 0 | 146.8 (137.5 to 161.4); 373.5
+one exclusion among many branches | when decided, no selection | 1000 | 204.0 (195.0 to 271.2); 585.9
+one exclusion among many branches | ordinary search | 0 | 216.3 (204.2 to 319.6); 595.9
+one exclusion among many branches | solver, target only | 1000 | 248.6 (236.9 to 316.3); 799.7
+one exclusion among many branches | exclusion when decided | 1000 | 274.3 (261.7 to 351.8); 796.9
+one exclusion among many branches | exclusion when known | 1000 | 275.1 (262.7 to 304.6); 804.1
+the same, but a second exclusion selected | selection alone | 0 | 124.2 (103.9 to 144.3); 301.1
+the same, but a second exclusion selected | ordinary search | 0 | 248.7 (228.3 to 310.4); 644.3
+the same, but a second exclusion selected | solver, target only | 1000 | 268.8 (261.6 to 281.7); 847.8
+the same, but a second exclusion selected | exclusion when decided | 1000 | 287.7 (276.2 to 298.6); 844.8
+the same, but a second exclusion selected | exclusion when known | 1000 | 286.1 (274.8 to 333.7); 852.0
+few branches, a long z | selection alone | 0 | 5.3 (4.6 to 6.0); 0.2
+few branches, a long z | ordinary, no selection | 0 | 289.3 (280.9 to 375.7); 151.6
+few branches, a long z | when decided, no selection | 1000 | 38.0 (35.9 to 51.4); 58.0
+few branches, a long z | ordinary search | 0 | 300.8 (280.0 to 371.4); 155.5
+few branches, a long z | solver, target only | 1000 | 53.2 (49.6 to 70.8); 91.4
+few branches, a long z | exclusion when decided | 1000 | 38.0 (35.3 to 48.3); 58.1
+few branches, a long z | exclusion when known | 1000 | 39.7 (35.2 to 44.6); 58.4
+the same, the second exclusion selected | selection alone | 0 | 5.3 (4.8 to 7.8); 0.2
+the same, the second exclusion selected | ordinary search | 0 | 252.5 (230.1 to 327.4); 129.0
+the same, the second exclusion selected | solver, target only | 1000 | 52.7 (48.6 to 71.2); 88.7
+the same, the second exclusion selected | exclusion when decided | 1000 | 35.0 (34.2 to 45.9); 55.4
+the same, the second exclusion selected | exclusion when known | 1000 | 36.9 (34.5 to 49.5); 55.7
+forced by the target | selection alone | 0 | 704.2 (657.2 to 842.5); 2199.9
+forced by the target | ordinary, no selection | 0 | 23.2 (20.2 to 27.0); 30.7
+forced by the target | when decided, no selection | 1000 | 10.9 (9.9 to 12.7); 10.5
+forced by the target | ordinary search | 0 | 680.3 (654.7 to 841.2); 2232.7
+forced by the target | solver, target only | 1000 | 671.0 (657.7 to 848.1); 2213.2
+forced by the target | exclusion when decided | 1000 | 692.5 (655.1 to 877.4); 2211.4
+forced by the target | exclusion when known | 1000 | 673.9 (661.5 to 797.3); 2207.8
+not (8, 5), x up to 10 | selection alone | 0 | 13.8 (11.9 to 14.9); 15.9
+not (8, 5), x up to 20 | selection alone | 0 | 88.4 (75.7 to 104.9); 210.7
+not (8, 5), x up to 40 | selection alone | 0 | 1235.6 (1177.3 to 1352.1); 4283.5
+all targets up to 91, one selection | ordinary search | 1000 | 2058.5 (2006.4 to 2575.2); 5148.3
+all targets up to 91, one selection | exclusion when decided | 1000 | 8205.9 (8064.5 to 9934.4); 27942.5
+
+most live kB that a collection saw, one process each, -A64k -G1
+nothing | - | 0 | 53
+one exclusion among many branches | selection alone | 0 | 72
+one exclusion among many branches | ordinary, no selection | 0 | 495
+one exclusion among many branches | when decided, no selection | 1000 | 1347
+one exclusion among many branches | ordinary search | 0 | 496
+one exclusion among many branches | solver, target only | 1000 | 1459
+one exclusion among many branches | exclusion when decided | 1000 | 1450
+one exclusion among many branches | exclusion when known | 1000 | 1340
+the same, but a second exclusion selected | selection alone | 0 | 72
+the same, but a second exclusion selected | ordinary search | 0 | 462
+the same, but a second exclusion selected | solver, target only | 1000 | 1256
+the same, but a second exclusion selected | exclusion when decided | 1000 | 1313
+the same, but a second exclusion selected | exclusion when known | 1000 | 1247
+few branches, a long z | selection alone | 0 | 69
+few branches, a long z | ordinary, no selection | 0 | 208
+few branches, a long z | when decided, no selection | 1000 | 565
+few branches, a long z | ordinary search | 0 | 207
+few branches, a long z | solver, target only | 1000 | 546
+few branches, a long z | exclusion when decided | 1000 | 552
+few branches, a long z | exclusion when known | 1000 | 558
+the same, the second exclusion selected | selection alone | 0 | 70
+the same, the second exclusion selected | ordinary search | 0 | 205
+the same, the second exclusion selected | solver, target only | 1000 | 546
+the same, the second exclusion selected | exclusion when decided | 1000 | 554
+the same, the second exclusion selected | exclusion when known | 1000 | 542
+forced by the target | selection alone | 0 | 72
+forced by the target | ordinary, no selection | 0 | 233
+forced by the target | when decided, no selection | 1000 | 481
+forced by the target | ordinary search | 0 | 231
+forced by the target | solver, target only | 1000 | 659
+forced by the target | exclusion when decided | 1000 | 616
+forced by the target | exclusion when known | 1000 | 522
+not (8, 5), x up to 10 | selection alone | 0 | 71
+not (8, 5), x up to 20 | selection alone | 0 | 72
+not (8, 5), x up to 40 | selection alone | 0 | 73
+all targets up to 91, one selection | ordinary search | 1000 | 2049
+all targets up to 91, one selection | exclusion when decided | 1000 | 1645

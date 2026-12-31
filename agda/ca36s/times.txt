@@ -1,0 +1,48 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | pairs | looks | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | - | - | 1.07 (0.69-1.18) | 0.07 | 0.05
+12 regions, one probe for each | by position | a look after each solve | own limits | 956.23 (837.05-1014.12) | 708.88 | 2.00
+12 regions, one probe for each | by position | a look after each solve | afresh | 1209.75 (1074.27-1809.13) | 873.83 | 1.99
+12 regions, one probe for each | by position | a look after each solve | parts kept | 1080.81 (864.33-1242.08) | 726.09 | 2.00
+12 regions, one probe for each | by position | a look after each solve | both kept | 478.65 (431.93-714.88) | 635.50 | 2.01
+the same twelve, and a block in two of them | by position | a look after each solve | own limits | 647.30 (608.27-869.95) | 341.69 | 2.08
+the same twelve, and a block in two of them | by position | a look after each solve | afresh | 1003.97 (911.45-1384.67) | 521.20 | 2.08
+the same twelve, and a block in two of them | by position | a look after each solve | parts kept | 724.26 (643.02-1002.16) | 358.60 | 2.07
+the same twelve, and a block in two of them | by position | a look after each solve | both kept | 233.31 (216.53-354.50) | 269.27 | 2.09
+the same twelve, and the oldest block is in two of them | by position | a look after each solve | own limits | 624.93 (557.90-640.76) | 301.46 | 2.09
+the same twelve, and the oldest block is in two of them | by position | a look after each solve | afresh | 979.51 (873.46-1137.82) | 479.98 | 2.09
+the same twelve, and the oldest block is in two of them | by position | a look after each solve | parts kept | 645.50 (595.30-819.65) | 319.49 | 2.09
+the same twelve, and the oldest block is in two of them | by position | a look after each solve | both kept | 200.41 (176.77-232.51) | 233.07 | 2.09
+12 regions, one probe for each | by solves | a look after 100 solves | own limits | 2887.82 (2713.01-3146.86) | 934.61 | 4.39
+12 regions, one probe for each | by solves | a look after 100 solves | afresh | 2988.87 (2712.69-4186.13) | 963.36 | 4.40
+12 regions, one probe for each | by solves | a look after 100 solves | parts kept | 3265.42 (2791.91-4044.09) | 972.52 | 4.62
+12 regions, one probe for each | by solves | a look after 100 solves | both kept | 870.84 (751.40-1183.51) | 820.81 | 1.64
+the same twelve, and a block in two of them | by solves | a look after 100 solves | own limits | 2836.66 (2651.18-4580.92) | 612.62 | 4.60
+the same twelve, and a block in two of them | by solves | a look after 100 solves | afresh | 3373.03 (2756.82-5209.82) | 649.92 | 4.59
+the same twelve, and a block in two of them | by solves | a look after 100 solves | parts kept | 3193.11 (2946.78-4118.88) | 658.83 | 4.79
+the same twelve, and a block in two of them | by solves | a look after 100 solves | both kept | 739.90 (598.75-959.34) | 494.29 | 1.58
+the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves | own limits | 2905.38 (2624.19-4124.11) | 570.18 | 4.64
+the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves | afresh | 3107.22 (2721.57-5575.68) | 605.30 | 4.65
+the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves | parts kept | 3341.51 (2773.70-4120.23) | 613.84 | 4.83
+the same twelve, and the oldest block is in two of them | by solves | a look after 100 solves | both kept | 678.90 (522.13-811.25) | 449.22 | 1.74
+12 regions, one probe for each | by position | one look in the end | own limits | 508.04 (391.94-732.48) | 572.30 | 1.99
+12 regions, one probe for each | by position | one look in the end | afresh | 464.28 (400.31-634.90) | 572.30 | 1.99
+12 regions, one probe for each | by position | one look in the end | parts kept | 471.59 (413.19-511.99) | 574.35 | 1.99
+12 regions, one probe for each | by position | one look in the end | both kept | 461.79 (406.05-549.40) | 574.75 | 1.99
+12 regions, one probe for each | by solves | one look in the end | own limits | 687.63 (598.27-1017.64) | 774.06 | 0.94
+12 regions, one probe for each | by solves | one look in the end | afresh | 730.51 (591.22-958.35) | 774.06 | 0.94
+12 regions, one probe for each | by solves | one look in the end | parts kept | 796.75 (611.40-976.38) | 777.30 | 6.04
+12 regions, one probe for each | by solves | one look in the end | both kept | 825.52 (619.12-1095.10) | 777.70 | 6.04
+the same, and 1 more in which four share too much | by position | a look after each solve | own limits | 794.75 (710.85-1008.93) | 441.58 | 2.51
+the same, and 1 more in which four share too much | by position | a look after each solve | afresh | 1175.42 (1015.99-1408.90) | 621.05 | 2.51
+the same, and 1 more in which four share too much | by position | a look after each solve | parts kept | 1007.46 (746.55-1112.76) | 454.46 | 2.48
+the same, and 1 more in which four share too much | by position | a look after each solve | both kept | 338.08 (257.30-464.81) | 355.85 | 2.51
+14 + 13 + 13 planes | by position | a look after 100 solves | own limits | 2033.00 (1786.60-2880.69) | 948.35 | 0.87
+14 + 13 + 13 planes | by position | a look after 100 solves | afresh | 1975.98 (1748.53-2713.77) | 951.54 | 0.87
+14 + 13 + 13 planes | by position | a look after 100 solves | parts kept | 2339.04 (1755.15-3642.22) | 950.69 | 1.03
+14 + 13 + 13 planes | by position | a look after 100 solves | both kept | 1433.29 (1007.12-1894.88) | 863.65 | 1.31
+14 + 13 + 13 planes | by position | one look in the end | own limits | 1112.70 (986.53-1375.22) | 862.76 | 0.86
+14 + 13 + 13 planes | by position | one look in the end | afresh | 1360.63 (995.28-1730.93) | 862.76 | 0.86
+14 + 13 + 13 planes | by position | one look in the end | parts kept | 1081.18 (1030.58-1746.16) | 863.97 | 5.11
+14 + 13 + 13 planes | by position | one look in the end | both kept | 1125.48 (1021.55-1701.16) | 862.30 | 5.14
