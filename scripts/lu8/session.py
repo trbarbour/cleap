@@ -220,7 +220,7 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "Ada alone, 20 hours in at most 6 shifts: 5 or 6", [n for n in range(30) if 20 <= 4 * n and n <= 6] == [5, 6]
     yield "Ada alone, 20 hours: 5 shifts at least", min(m for m in range(30) if any(20 <= 4 * n for n in range(m + 1))) == 5
     yield "20 hours: 485 and 510 euros are the nearest to 500, and 515 doesn't work", [g for g in range(485, 516) if covers(20, g)] == [485, 510]
-    yield "2870 euros cover 124 hours at most, 3435 euros 152", (longest(2870), longest(3435)) == (124, 152)
+    yield "4345 euros cover 194 hours at most, 3435 euros 152", (longest(4345), longest(3435)) == (194, 152)
     yield "40 hours: 995 and 1005 euros are the nearest to 1000", [g for g in range(995, 1006) if covers(40, g)] == [995, 1005]
     yield "1000 euros cover 32 hours at most", longest(1000) == 32
     five = [g for g in range(3000) if any(sum(c) == 5 for c in covers(20, g))]
@@ -232,7 +232,7 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "the offer: 20 and 30 are the nearest sizes to 25", [s for s in range(20, 31) if offer(s)] == [20, 30]
     yield "the order: of 3 to 7 pieces only 3 and 7", [n for n in range(3, 8) if n <= 3 or 7 <= n] == [3, 7]
     yield "the order: 5 pieces need 5 on the shelf, or a lot of 5", min(s for s in sizes if 5 <= s) == 5 and max(lot for lot in sizes if lot <= 5) == 5
-    yield "2870 euros: a plan for 124 hours, none for 125 or more", longest(2870) == 124
+    yield "3765 euros: a plan for 168 hours, none for 169 or more", longest(3765) == 168
     yield "the boxes: 20 things count 4", boxes(20) == {4}
     yield "the games: 2, 3 and 4 players with 2 seats", games(2) == {2, 3, 4}
     yield "the games: with 4 seats 8 players and not 7", 8 in games(4) and 7 not in games(4)
