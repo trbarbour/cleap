@@ -1,0 +1,16 @@
+# Step CA36S. ../gate.py explains the kinds.
+driver	ca36s/Main.agda	--cubical-compatible	prints what CA36S.Program says of each line, for the comparison, the counts and the times
+library	ca36s/ca36s.agda-lib	name: cleap-agda-ca36s; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36S/Client.agda	--safe --cubical-compatible
+core-root	clients/CA36S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36S/Joined.agda	--safe --cubical-compatible
+core-root	clients/CA36S/JoinedRight.agda	--safe --cubical-compatible
+core-root	clients/CA36S/Kept.agda	--safe --cubical-compatible
+core-root	clients/CA36S/Mixed.agda	--safe --cubical-compatible
+core-root	clients/CA36S/Once.agda	--safe --cubical-compatible
+support-root	clients/CA36S/Program.agda	--safe --cubical-compatible	answers of the compiled comparison: limits by region after each part of the credit, afresh and kept
+core-root	clients/CA36S/Right.agda	--safe --cubical-compatible
+core-root	clients/CA36S/Writes.agda	--safe --cubical-compatible
+refused	test/refused/CA36S/OpenPair.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36S/OtherPart.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36S/RenewedOnly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

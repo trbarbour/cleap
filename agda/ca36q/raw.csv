@@ -1,0 +1,260 @@
+round,case,way,budget,ms,bytes
+1,"the same, but a second exclusion selected",selection alone,0,107.477,301073056
+1,one exclusion among many branches,ordinary search,0,204.151,595903160
+1,"few branches, a long z",ordinary search,0,371.368,155503016
+1,one exclusion among many branches,exclusion when known,1000,262.652,804125288
+1,forced by the target,exclusion when known,1000,797.263,2207794016
+1,forced by the target,ordinary search,0,841.201,2232710576
+1,"few branches, a long z","when decided, no selection",1000,36.652,58027280
+1,"the same, the second exclusion selected",selection alone,0,4.947,203072
+1,"the same, but a second exclusion selected",exclusion when known,1000,298.718,851998136
+1,forced by the target,selection alone,0,704.162,2199935104
+1,one exclusion among many branches,exclusion when decided,1000,262.621,796883552
+1,one exclusion among many branches,"when decided, no selection",1000,271.216,585914048
+1,forced by the target,exclusion when decided,1000,877.381,2211375016
+1,nothing,-,0,5.011,72520
+1,"not (8, 5), x up to 10",selection alone,0,13.793,15888896
+1,"few branches, a long z",selection alone,0,4.564,167808
+1,"few branches, a long z",exclusion when known,1000,44.140,58409448
+1,"the same, the second exclusion selected",exclusion when decided,1000,43.143,55376312
+1,"few branches, a long z","ordinary, no selection",0,375.652,151564224
+1,"all targets up to 91, one selection",exclusion when decided,1000,9934.435,27942542720
+1,"not (8, 5), x up to 20",selection alone,0,81.900,210703432
+1,forced by the target,"when decided, no selection",1000,11.011,10461112
+1,"few branches, a long z",exclusion when decided,1000,48.336,58082488
+1,one exclusion among many branches,"solver, target only",1000,316.285,799726328
+1,forced by the target,"solver, target only",1000,848.083,2213164928
+1,"the same, the second exclusion selected","solver, target only",1000,51.274,88704816
+1,"the same, but a second exclusion selected",exclusion when decided,1000,277.611,844832856
+1,"few branches, a long z","solver, target only",1000,53.176,91410584
+1,"the same, but a second exclusion selected","solver, target only",1000,281.748,847812752
+1,forced by the target,"ordinary, no selection",0,26.957,30657440
+1,"the same, the second exclusion selected",ordinary search,0,255.977,128996216
+1,one exclusion among many branches,selection alone,0,74.685,210703760
+1,"the same, the second exclusion selected",exclusion when known,1000,34.816,55711184
+1,"the same, but a second exclusion selected",ordinary search,0,228.320,644250120
+1,one exclusion among many branches,"ordinary, no selection",0,161.441,373545664
+1,"all targets up to 91, one selection",ordinary search,1000,2058.481,5148292128
+1,"not (8, 5), x up to 40",selection alone,0,1352.073,4283457672
+2,one exclusion among many branches,"when decided, no selection",1000,201.276,585914048
+2,one exclusion among many branches,"solver, target only",1000,246.575,799726328
+2,"all targets up to 91, one selection",ordinary search,1000,2006.376,5148292128
+2,"the same, the second exclusion selected",exclusion when decided,1000,34.958,55376312
+2,"the same, but a second exclusion selected","solver, target only",1000,275.757,847812752
+2,"few branches, a long z",exclusion when known,1000,39.734,58409448
+2,"the same, but a second exclusion selected",selection alone,0,103.904,301073056
+2,forced by the target,exclusion when known,1000,664.589,2207794016
+2,one exclusion among many branches,exclusion when decided,1000,351.808,796883552
+2,forced by the target,"solver, target only",1000,702.170,2213164928
+2,one exclusion among many branches,selection alone,0,76.661,210703760
+2,"few branches, a long z",exclusion when decided,1000,42.191,58082488
+2,"the same, the second exclusion selected",ordinary search,0,235.432,128996216
+2,"not (8, 5), x up to 40",selection alone,0,1235.568,4283457672
+2,"few branches, a long z",selection alone,0,5.470,167808
+2,"the same, the second exclusion selected",selection alone,0,5.644,203072
+2,"the same, but a second exclusion selected",exclusion when known,1000,274.775,851998136
+2,"few branches, a long z",ordinary search,0,309.941,155503016
+2,"the same, but a second exclusion selected",exclusion when decided,1000,276.159,844832856
+2,"few branches, a long z","solver, target only",1000,70.848,91410584
+2,"few branches, a long z","ordinary, no selection",0,280.925,151564224
+2,forced by the target,exclusion when decided,1000,655.122,2211375016
+2,forced by the target,"when decided, no selection",1000,12.727,10461112
+2,nothing,-,0,5.630,72520
+2,"the same, the second exclusion selected","solver, target only",1000,71.176,88704816
+2,"not (8, 5), x up to 20",selection alone,0,103.851,210703432
+2,one exclusion among many branches,exclusion when known,1000,275.097,804125288
+2,forced by the target,selection alone,0,659.195,2199935104
+2,forced by the target,ordinary search,0,719.933,2232710576
+2,"few branches, a long z","when decided, no selection",1000,38.012,58027280
+2,one exclusion among many branches,ordinary search,0,213.061,595903160
+2,forced by the target,"ordinary, no selection",0,20.165,30657440
+2,"not (8, 5), x up to 10",selection alone,0,12.535,15888896
+2,"the same, but a second exclusion selected",ordinary search,0,234.302,644250120
+2,"the same, the second exclusion selected",exclusion when known,1000,49.471,55711184
+2,one exclusion among many branches,"ordinary, no selection",0,142.805,373545664
+2,"all targets up to 91, one selection",exclusion when decided,1000,9375.476,27942542720
+3,"few branches, a long z","when decided, no selection",1000,51.408,58027280
+3,"not (8, 5), x up to 40",selection alone,0,1283.751,4283457672
+3,"the same, but a second exclusion selected",selection alone,0,131.420,301073056
+3,"the same, the second exclusion selected",exclusion when decided,1000,38.130,55376312
+3,forced by the target,exclusion when decided,1000,795.136,2211375016
+3,one exclusion among many branches,ordinary search,0,319.649,595903160
+3,"few branches, a long z",exclusion when known,1000,38.059,58409448
+3,nothing,-,0,4.776,72520
+3,forced by the target,"ordinary, no selection",0,23.294,30657440
+3,"all targets up to 91, one selection",exclusion when decided,1000,8107.035,27942542720
+3,"all targets up to 91, one selection",ordinary search,1000,2575.179,5148292128
+3,"few branches, a long z","solver, target only",1000,52.573,91410584
+3,one exclusion among many branches,exclusion when known,1000,304.589,804125288
+3,one exclusion among many branches,exclusion when decided,1000,338.968,796883552
+3,"the same, the second exclusion selected","solver, target only",1000,64.520,88704816
+3,forced by the target,"when decided, no selection",1000,11.585,10461112
+3,forced by the target,selection alone,0,824.945,2199935104
+3,"the same, the second exclusion selected",selection alone,0,7.790,203072
+3,"the same, the second exclusion selected",ordinary search,0,327.422,128996216
+3,"the same, but a second exclusion selected",exclusion when known,1000,333.709,851998136
+3,forced by the target,exclusion when known,1000,678.767,2207794016
+3,"the same, the second exclusion selected",exclusion when known,1000,35.590,55711184
+3,"the same, but a second exclusion selected","solver, target only",1000,261.748,847812752
+3,one exclusion among many branches,"ordinary, no selection",0,146.803,373545664
+3,forced by the target,ordinary search,0,782.380,2232710576
+3,"not (8, 5), x up to 20",selection alone,0,78.486,210703432
+3,forced by the target,"solver, target only",1000,664.692,2213164928
+3,one exclusion among many branches,selection alone,0,73.794,210703760
+3,"few branches, a long z",selection alone,0,6.005,167808
+3,"few branches, a long z","ordinary, no selection",0,296.145,151564224
+3,"not (8, 5), x up to 10",selection alone,0,13.904,15888896
+3,"few branches, a long z",exclusion when decided,1000,38.959,58082488
+3,"the same, but a second exclusion selected",exclusion when decided,1000,298.633,844832856
+3,one exclusion among many branches,"when decided, no selection",1000,243.580,585914048
+3,"few branches, a long z",ordinary search,0,321.095,155503016
+3,"the same, but a second exclusion selected",ordinary search,0,310.380,644250120
+3,one exclusion among many branches,"solver, target only",1000,288.837,799726328
+4,"few branches, a long z","when decided, no selection",1000,48.505,58027280
+4,"few branches, a long z",exclusion when known,1000,44.595,58409448
+4,one exclusion among many branches,exclusion when decided,1000,272.155,796883552
+4,forced by the target,selection alone,0,657.181,2199935104
+4,forced by the target,exclusion when decided,1000,702.075,2211375016
+4,"the same, but a second exclusion selected",ordinary search,0,295.064,644250120
+4,one exclusion among many branches,"ordinary, no selection",0,160.874,373545664
+4,"not (8, 5), x up to 10",selection alone,0,13.546,15888896
+4,nothing,-,0,4.978,72520
+4,"the same, but a second exclusion selected",exclusion when known,1000,286.141,851998136
+4,"few branches, a long z","solver, target only",1000,56.897,91410584
+4,forced by the target,exclusion when known,1000,701.442,2207794016
+4,"the same, the second exclusion selected",exclusion when known,1000,34.457,55711184
+4,one exclusion among many branches,selection alone,0,75.123,210703760
+4,one exclusion among many branches,exclusion when known,1000,278.371,804125288
+4,"few branches, a long z",ordinary search,0,300.766,155503016
+4,forced by the target,"ordinary, no selection",0,21.236,30657440
+4,"the same, but a second exclusion selected",exclusion when decided,1000,276.604,844832856
+4,"the same, but a second exclusion selected",selection alone,0,144.269,301073056
+4,one exclusion among many branches,"solver, target only",1000,261.802,799726328
+4,one exclusion among many branches,"when decided, no selection",1000,195.038,585914048
+4,"few branches, a long z",exclusion when decided,1000,38.033,58082488
+4,"the same, the second exclusion selected",ordinary search,0,252.454,128996216
+4,forced by the target,ordinary search,0,672.597,2232710576
+4,"the same, but a second exclusion selected","solver, target only",1000,262.271,847812752
+4,one exclusion among many branches,ordinary search,0,281.506,595903160
+4,"all targets up to 91, one selection",ordinary search,1000,2141.301,5148292128
+4,"few branches, a long z","ordinary, no selection",0,283.064,151564224
+4,forced by the target,"solver, target only",1000,671.047,2213164928
+4,forced by the target,"when decided, no selection",1000,9.904,10461112
+4,"all targets up to 91, one selection",exclusion when decided,1000,8205.885,27942542720
+4,"the same, the second exclusion selected",selection alone,0,4.767,203072
+4,"not (8, 5), x up to 40",selection alone,0,1219.207,4283457672
+4,"few branches, a long z",selection alone,0,5.073,167808
+4,"the same, the second exclusion selected","solver, target only",1000,52.672,88704816
+4,"the same, the second exclusion selected",exclusion when decided,1000,34.414,55376312
+4,"not (8, 5), x up to 20",selection alone,0,97.083,210703432
+5,"few branches, a long z",ordinary search,0,283.190,155503016
+5,"the same, the second exclusion selected","solver, target only",1000,66.212,88704816
+5,"not (8, 5), x up to 20",selection alone,0,104.892,210703432
+5,one exclusion among many branches,selection alone,0,74.125,210703760
+5,forced by the target,"solver, target only",1000,664.498,2213164928
+5,"few branches, a long z","when decided, no selection",1000,35.907,58027280
+5,"the same, the second exclusion selected",selection alone,0,5.315,203072
+5,"not (8, 5), x up to 40",selection alone,0,1177.347,4283457672
+5,forced by the target,ordinary search,0,654.739,2232710576
+5,one exclusion among many branches,"solver, target only",1000,248.552,799726328
+5,one exclusion among many branches,"when decided, no selection",1000,203.980,585914048
+5,"the same, but a second exclusion selected",exclusion when decided,1000,287.717,844832856
+5,forced by the target,exclusion when known,1000,673.937,2207794016
+5,one exclusion among many branches,exclusion when known,1000,268.850,804125288
+5,"the same, but a second exclusion selected",exclusion when known,1000,276.013,851998136
+5,"few branches, a long z","solver, target only",1000,49.603,91410584
+5,forced by the target,"ordinary, no selection",0,23.186,30657440
+5,"few branches, a long z",exclusion when decided,1000,36.245,58082488
+5,"the same, the second exclusion selected",exclusion when decided,1000,45.942,55376312
+5,nothing,-,0,4.301,72520
+5,one exclusion among many branches,exclusion when decided,1000,261.703,796883552
+5,"few branches, a long z",selection alone,0,5.358,167808
+5,one exclusion among many branches,ordinary search,0,216.297,595903160
+5,one exclusion among many branches,"ordinary, no selection",0,151.831,373545664
+5,"all targets up to 91, one selection",ordinary search,1000,2385.537,5148292128
+5,"all targets up to 91, one selection",exclusion when decided,1000,8158.260,27942542720
+5,"the same, the second exclusion selected",exclusion when known,1000,45.306,55711184
+5,"not (8, 5), x up to 10",selection alone,0,14.949,15888896
+5,"the same, but a second exclusion selected","solver, target only",1000,261.557,847812752
+5,"few branches, a long z",exclusion when known,1000,43.012,58409448
+5,"the same, but a second exclusion selected",ordinary search,0,280.022,644250120
+5,forced by the target,selection alone,0,716.831,2199935104
+5,"the same, the second exclusion selected",ordinary search,0,263.717,128996216
+5,"few branches, a long z","ordinary, no selection",0,289.304,151564224
+5,forced by the target,exclusion when decided,1000,692.537,2211375016
+5,"the same, but a second exclusion selected",selection alone,0,135.324,301073056
+5,forced by the target,"when decided, no selection",1000,10.490,10461112
+6,"all targets up to 91, one selection",exclusion when decided,1000,9071.311,27942542720
+6,one exclusion among many branches,"solver, target only",1000,240.218,799726328
+6,forced by the target,exclusion when known,1000,661.542,2207794016
+6,"few branches, a long z",ordinary search,0,281.188,155503016
+6,one exclusion among many branches,"ordinary, no selection",0,137.516,373545664
+6,nothing,-,0,5.183,72520
+6,one exclusion among many branches,ordinary search,0,211.647,595903160
+6,"the same, the second exclusion selected",ordinary search,0,242.891,128996216
+6,"few branches, a long z",exclusion when decided,1000,36.196,58082488
+6,"few branches, a long z","when decided, no selection",1000,36.990,58027280
+6,"the same, the second exclusion selected",exclusion when known,1000,38.191,55711184
+6,"the same, the second exclusion selected",exclusion when decided,1000,34.165,55376312
+6,"the same, but a second exclusion selected",exclusion when decided,1000,290.126,844832856
+6,"the same, but a second exclusion selected","solver, target only",1000,268.813,847812752
+6,"not (8, 5), x up to 40",selection alone,0,1241.950,4283457672
+6,"the same, but a second exclusion selected",selection alone,0,106.210,301073056
+6,forced by the target,"when decided, no selection",1000,10.908,10461112
+6,one exclusion among many branches,exclusion when decided,1000,277.002,796883552
+6,"few branches, a long z",selection alone,0,5.252,167808
+6,"few branches, a long z","solver, target only",1000,55.082,91410584
+6,one exclusion among many branches,"when decided, no selection",1000,198.305,585914048
+6,"few branches, a long z",exclusion when known,1000,35.721,58409448
+6,"the same, but a second exclusion selected",ordinary search,0,248.661,644250120
+6,forced by the target,"solver, target only",1000,657.704,2213164928
+6,forced by the target,"ordinary, no selection",0,25.335,30657440
+6,"the same, but a second exclusion selected",exclusion when known,1000,277.454,851998136
+6,forced by the target,exclusion when decided,1000,667.987,2211375016
+6,"few branches, a long z","ordinary, no selection",0,297.179,151564224
+6,one exclusion among many branches,selection alone,0,89.494,210703760
+6,"the same, the second exclusion selected",selection alone,0,5.170,203072
+6,"not (8, 5), x up to 10",selection alone,0,11.917,15888896
+6,"the same, the second exclusion selected","solver, target only",1000,48.622,88704816
+6,one exclusion among many branches,exclusion when known,1000,287.220,804125288
+6,"not (8, 5), x up to 20",selection alone,0,75.709,210703432
+6,forced by the target,ordinary search,0,674.617,2232710576
+6,forced by the target,selection alone,0,842.537,2199935104
+6,"all targets up to 91, one selection",ordinary search,1000,2058.522,5148292128
+7,"the same, the second exclusion selected",selection alone,0,5.685,203072
+7,"the same, but a second exclusion selected",ordinary search,0,228.598,644250120
+7,forced by the target,selection alone,0,658.848,2199935104
+7,one exclusion among many branches,"when decided, no selection",1000,262.682,585914048
+7,one exclusion among many branches,ordinary search,0,271.158,595903160
+7,one exclusion among many branches,exclusion when decided,1000,274.262,796883552
+7,"the same, but a second exclusion selected",exclusion when decided,1000,292.552,844832856
+7,"few branches, a long z",exclusion when decided,1000,35.289,58082488
+7,one exclusion among many branches,selection alone,0,72.312,210703760
+7,"few branches, a long z",ordinary search,0,280.006,155503016
+7,forced by the target,exclusion when known,1000,668.540,2207794016
+7,forced by the target,ordinary search,0,680.289,2232710576
+7,one exclusion among many branches,"ordinary, no selection",0,143.598,373545664
+7,"few branches, a long z",selection alone,0,5.044,167808
+7,"the same, the second exclusion selected",exclusion when decided,1000,34.455,55376312
+7,"the same, the second exclusion selected",exclusion when known,1000,36.855,55711184
+7,one exclusion among many branches,exclusion when known,1000,264.500,804125288
+7,"the same, the second exclusion selected",ordinary search,0,230.059,128996216
+7,"few branches, a long z","solver, target only",1000,52.233,91410584
+7,"the same, the second exclusion selected","solver, target only",1000,49.238,88704816
+7,"not (8, 5), x up to 40",selection alone,0,1214.935,4283457672
+7,"not (8, 5), x up to 20",selection alone,0,88.426,210703432
+7,"few branches, a long z","when decided, no selection",1000,40.247,58027280
+7,"the same, but a second exclusion selected","solver, target only",1000,276.761,847812752
+7,forced by the target,"solver, target only",1000,709.068,2213164928
+7,"all targets up to 91, one selection",ordinary search,1000,2026.260,5148292128
+7,nothing,-,0,5.621,72520
+7,forced by the target,exclusion when decided,1000,656.033,2211375016
+7,forced by the target,"ordinary, no selection",0,20.342,30657440
+7,"the same, but a second exclusion selected",exclusion when known,1000,291.145,851998136
+7,forced by the target,"when decided, no selection",1000,10.552,10461112
+7,"all targets up to 91, one selection",exclusion when decided,1000,8064.504,27942542720
+7,"not (8, 5), x up to 10",selection alone,0,14.033,15888896
+7,"the same, but a second exclusion selected",selection alone,0,124.191,301073056
+7,"few branches, a long z","ordinary, no selection",0,283.507,151564224
+7,"few branches, a long z",exclusion when known,1000,35.249,58409448
+7,one exclusion among many branches,"solver, target only",1000,236.861,799726328
