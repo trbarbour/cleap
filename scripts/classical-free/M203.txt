@@ -1,0 +1,3 @@
+# Step M203 (doc/TASK-LEAN-AFTER-1508.md): the kernel's check with faster functions, and in pieces.
+Cleap/Bridge/M203Fast.lean
+Cleap/Bridge/M203Pieces.lean
