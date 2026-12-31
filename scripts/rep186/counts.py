@@ -6,7 +6,8 @@
 A pattern says for each of seven fields which of the four lists have it, as a number with one bit for each list. A class takes
 patterns together that differ in the order of the lists. Fields that one list lacks at most have a face among step REP152's
 tables. "proved" is what REP186Four.lean excludes: six such fields or more. "joined" also takes away the patterns whose faces are
-in no choice of tables that agree in pairs. Nothing in Lean relies on this.
+in no choice of tables that agree in pairs. "REP183": at most three fields are in all
+lists, which REP186AJoin.lean proves too. Nothing in Lean relies on this.
 """
 import sys
 from collections import Counter, defaultdict
@@ -141,6 +142,7 @@ def main():
     size = Counter(canon(p) for p in combinations_with_replacement(range(16), 7) if allowed(p))
     show("REP175A", size, size)
     show("proved", [c for c in size if sum(map(faced, c)) <= 5], size)
+    show("proved, REP183", [c for c in size if sum(map(faced, c)) <= 5 and c.count(15) <= 3], size)
     left = {c for c in size if not any(map(faced, c))}
     found = {(fields, lists) for fields, lists, _ in joins(read_tables(sys.stdin), range(1, 8))}
     print("choices of lists by the number of fields with a face:", dict(sorted(Counter(len(f) for f, _ in found).items())))
@@ -148,7 +150,7 @@ def main():
         left.update(c for c in serves(fields, lists) if c in size)
     show("joined", left, size)
     show("joined, proved", [c for c in left if sum(map(faced, c)) <= 5], size)
-    show("the same, REP183", [c for c in left if sum(map(faced, c)) <= 5 and c.count(15) <= 3], size)
+    show("all three", [c for c in left if sum(map(faced, c)) <= 5 and c.count(15) <= 3], size)
 
 
 if __name__ == "__main__":

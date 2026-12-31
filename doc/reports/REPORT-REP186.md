@@ -12,7 +12,7 @@ So **17,064 of the 18,294 patterns are left** (1,092 of 1,194 classes). All patt
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Patterns of step REP175A | 227 | 1,350 | 3,609 | 4,911 | 4,073 | 2,894 | 1,059 | 171 |
 | Left by theorem | 227 | 1,350 | 3,609 | 4,911 | 4,073 | 2,894 | **0** | **0** |
-| Left by program (section 4) | 227 | 1,350 | 3,609 | 4,573 | 2,888 | 1,552 | 0 | 0 |
+| Left by theorem and program together (section 4) | 227 | 1,350 | 3,609 | 4,573 | 2,888 | 1,552 | 0 | 0 |
 
 **Axioms.** `propext` and `Quot.sound` at most, pinned.
 
@@ -33,7 +33,7 @@ Most time went into finding a word again and into the set of words that serve a 
 
 ## 4. What the program finds beyond the theorem
 
-`scripts/rep186/counts.py` also joins fewer faces. If the patterns are excluded for which no tables agree in pairs, **14,199 patterns (918 classes) are left**. This isn't proved here. It removes patterns with three, four or five faces only, so it can't finish the case: 5,186 patterns have two faces or fewer. With at most three fields in all lists (step REP183) it would be 13,689 patterns (871 classes).
+`scripts/rep186/counts.py` also joins fewer faces. If the patterns are excluded for which no tables agree in pairs, **14,199 patterns (918 classes) are left** together with the theorem. By itself the program leaves 14,363 (932 classes), with 152 and 12 patterns for six and seven fields. This isn't proved here. It removes patterns with three, four or five faces only, so it can't finish the case: 5,186 patterns have two faces or fewer. With at most three fields in all lists (step REP183) it would be 13,689 patterns (871 classes).
 
 ## 5. Checks and controls
 
