@@ -2,7 +2,7 @@ import Cleap.Bridge.M170Value
 import Cleap.Bridge.M191Parts
 
 /-!
-# Cleap.Bridge.M201Sum: how much is excluded where an alternative's result is a sum (step M201, an experiment)
+# Cleap.Bridge.M201Sum: how much is excluded where an alternative's result is a sum (step M201)
 
 doc/TASK-LEAN-AFTER-1508.md M201; doc/reports/REPORT-M201.md. Step M191 explains the table's evidence for a query with a choice, one tree of splits for each alternative. It can compare the requested value with the guards only if the
 result is one unknown, or one more or less. Here the result may be any sum, such as `x + x`, read by step M163's plan: **one coefficient for each unknown**. So `x + x` and a name for it are `2·x`, and `x + y` stays a sum of two.
@@ -12,7 +12,7 @@ result is one unknown, or one more or less. Here the result may be any sum, such
 * `Piece`, `explainPieces`, `pieces_ok`: one explanation for each alternative, step M191's or this one. **The query excludes exactly what every alternative excludes.**
 * `sumTree`: the tree of the table's evidence. It puts the value in first and raises least numbers, as step M191 does. If the value is shared out between two unknowns, there is a case for each number of the first. Nothing else is searched for.
 
-**Nothing here is trusted but the check.** Only `Cleap.Bridge.M201Explain` uses it.
+**Nothing here is trusted but the check.** `#logic_neg_show (explaining)` uses this (step M201A, `Cleap.Bridge.M191Explain`).
 -/
 
 open Cleap.Source (Ctx Ty Tm Val Env Total Derives)
