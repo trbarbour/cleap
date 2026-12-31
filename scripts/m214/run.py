@@ -127,6 +127,8 @@ def tables(runs: Path, times: Path) -> None:
                 wrong.append(f"{a.key}: other words")
             continue
         refused += r["refused"]
+        if not r["refused"]:
+            wrong.append(f"{a.key}: an explanation from evidence that is missing, or there twice")
         s = M184.read(r["said"])
         # An explanation of one or two cases may leave the value unsaid. Then it is the one asked for.
         s = replace(s, value=a.value if s.value is None else s.value)
