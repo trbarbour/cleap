@@ -4,11 +4,12 @@ import Cleap.Bridge.M194Stops
 import Cleap.Bridge.M179Find
 import Cleap.Bridge.M188Seek
 import Cleap.Bridge.M191Explain
+import Cleap.Bridge.M202Front
 
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md, doc/trace/M189A.md, doc/trace/M190A.md, doc/trace/M193A.md, doc/trace/M194A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md, doc/reports/REPORT-M189A.md, doc/reports/REPORT-M190A.md, doc/reports/REPORT-M193A.md, doc/reports/REPORT-M194A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md, doc/trace/M189A.md, doc/trace/M190A.md, doc/trace/M193A.md, doc/trace/M194A.md, doc/trace/M202A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md, doc/reports/REPORT-M189A.md, doc/reports/REPORT-M190A.md, doc/reports/REPORT-M193A.md, doc/reports/REPORT-M194A.md, doc/reports/REPORT-M202A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -23,6 +24,8 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
   (step M182). An answer of the first one is never lost (`M182Retry.look_keeps`). Where neither has one, the message names the limits that each reached (step M194A). **Lean's kernel checks what the message says**, on the query's own term and input.
 * **A query with a choice between sums** is read as its alternatives, and each has a search of its own (step M178A). One with a result is enough, and "no result" needs evidence against each. One value is asked for in the same way (step M179A). Where an
   alternative isn't read, such as one with a `match`, the others are searched all the same, and only a result can come of it (step M190A).
+* **A name may have unknowns, guards and choices of its own**, as in `let y := (let z := free; z ≤ 7 &> z); y + y` (step M202A). If the query, or an alternative that is needed, isn't read as it was written, then the same query is read with these in front (`M202Front.front`). This is a
+  second attempt: where the first reading gives an answer, it isn't made. The kernel checks the reply on the query as it was written.
 * **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171), and have choices: then the nearest number over all alternatives is said, and which one has it (step M180A). In a request for one value, that value is kept, and the nearest number that has it as a result is said (step M188A). Each question of this search may have a small second search too (step M189A):
 
 ```
@@ -64,24 +67,48 @@ inductive Task (μ : Type) where
   | plain (p : Problem) (claim : μ)
   | choice (t : Target) (k : Known) (m : Option Nat) (ways : List (Option M178Find.Way))
 
+/-- **The same query with the unknowns, guards and choices of its names in front**, and the proof that it has the same results (step M202). -/
+def front (t : Target) : MetaM Target :=
+  return { t with body := ← mkAppM ``M202Front.front #[t.body], same := some (← mkAppM ``M202Front.same_front #[← mkAppM ``NegTable.Inp.env #[t.input], t.body]) }
+
+/-- The alternatives of `t`'s query, with the requested number if there is one. -/
+def alternatives (a : Asked) (t : Target) (k : Known) : MetaM (Except Why (Option Nat × List (Option M178Find.Way))) := do
+  if a.isValue then return (← M179Find.alternatives k t.body a.type.getAppArgs).map fun (m, ws) => (some m, ws)
+  return (← M178Find.alternatives k t.body a.type.getAppArgs).map (none, ·)
+
+/-- **`t`'s query, read by coefficients** (steps M163 and M170). If it isn't read so, it may have choices, and then each alternative is read by itself. -/
+def coefficients (a : Asked) (t : Target) (k : Known) : MetaM (Except Why (Task Meaning)) := do
+  let (rows, claim) ← if a.isValue then pure (← mkAppM ``M170Value.valueRows #[k.nums, t.body, k.value], M170Value.claim)
+    else pure (← mkAppM ``M163Any.anyRows #[k.nums, t.body], M163Any.claim)
+  let some rows ← read? (Option (Nat × List Con)) rows | return .error (.unread "guards")
+  let some (n, gs) := rows | return (← alternatives a t k).map fun (m, ws) => .choice t k m ws
+  let names ← if t.same.isNone then allNames n a.type.getAppArgs else (·.headD []) <$> M178Find.names [some n] a.type.getAppArgs
+  return .ok (.plain ⟨k, t.body, ``M163Any.numberOf, names, gs⟩ (claim t k))
+
 /-- **The request in rows**, or why the search isn't for it. A plain list of guards is read as it stands where any result will do. A requested value is always read by coefficients (step M170), and so is any result of a query that
-gives names to sums (step M163). If a query isn't read so either, it may have choices, and then each alternative is read by itself. -/
+gives names to sums (step M163). A query of which nothing is read so is read once more, with what its names have in front (step M202A). -/
 def problem (a : Asked) : MetaM (Except Why (Task Meaning)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
-  let coefficients (rows : Expr) (claim : Target → Known → Meaning) (otherwise : MetaM (Except Why (Task Meaning))) : MetaM (Except Why (Task Meaning)) := do
-    let some rows ← read? (Option (Nat × List Con)) rows | return .error (.unread "guards")
-    let some (n, gs) := rows | otherwise
-    return .ok (.plain ⟨k, t.body, ``M163Any.numberOf, ← allNames n a.type.getAppArgs, gs⟩ (claim t k))
   if let some w := w then if w matches .supplied | .listing | .input then return .error (.outside w)
-  if a.isValue then return ← coefficients (← mkAppM ``M170Value.valueRows #[k.nums, t.body, k.value]) M170Value.claim do
-    return (← M179Find.alternatives k t.body a.type.getAppArgs).map fun (m, ws) => .choice t k (some m) ws
-  if w.isSome then
-    return ← coefficients (← mkAppM ``M163Any.anyRows #[k.nums, t.body]) M163Any.claim do
-      return (← M178Find.alternatives k t.body a.type.getAppArgs).map (.choice t k none)
+  if a.isValue || w.isSome then
+    match ← coefficients a t k with
+    | .error (.outside .form) => return (← coefficients a (← front t) k).orElseLazy fun _ => .error (.outside .form)
+    | p => return p
   let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
   return .ok (.plain ⟨k, t.body, ``numberOf, privateNames n (← operandNames a.type.getAppArgs), gs⟩ fun d => d.claim t k)
+
+/-- What is asked of the alternatives. -/
+def question (t : Target) (k : Known) (m : Option Nat) : M178Find.Question MetaM := m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)
+
+/-- **The second reading of the alternatives** (step M202A), if it reads one more than `ws` and none less. -/
+def more (a : Asked) (t : Target) (k : Known) (ws : List (Option M178Find.Way)) : MetaM (Option (M178Find.Question MetaM × List (Option M178Find.Way))) := do
+  if t.same.isSome then return none
+  let t ← front t
+  let .ok (m, ws') ← alternatives a t k | return none
+  unless ws.length = ws'.length && (ws.zip ws').all (fun (w, w') => w.isNone || w'.isSome) && ws'.countP Option.isNone < ws.countP Option.isNone do return none
+  return some (question t k m, ws')
 
 /-- **The fast way**, with the stage of each end. -/
 def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM Reply := do
@@ -89,7 +116,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   let ended {α : Type} (s : Stage) (w : Why) : ExceptT First MetaM α := throwThe First ⟨w, s, []⟩
   let (p, claim) ← match ← stage .request (problem a) with
     | .ok (.plain p claim) => pure (p, claim)
-    | .ok (.choice t k m ws) => return .choice (← M178Find.search watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
+    | .ok (.choice t k m ws) => return .choice (← M178Find.search watch (question t k m) lim ws (more a t k ws))
     | .error w => ended .request w
   let (found, spent) ← stage .search do
     let r := look p.names.length p.rows lim ()
