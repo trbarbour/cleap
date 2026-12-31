@@ -1,0 +1,15 @@
+# Step CA36L. ../gate.py explains the kinds.
+driver	ca36l/Main.agda	--cubical-compatible	prints what CA36L.Program says of each line, for the comparison, the counts and the times
+library	ca36l/ca36l.agda-lib	name: cleap-agda-ca36l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36L/Client.agda	--safe --cubical-compatible
+core-root	clients/CA36L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36L/Entries.agda	--safe --cubical-compatible
+core-root	clients/CA36L/Follows.agda	--safe --cubical-compatible
+core-root	clients/CA36L/Import.agda	--safe --cubical-compatible
+core-root	clients/CA36L/Imported.agda	--safe --cubical-compatible
+support-root	clients/CA36L/Program.agda	--safe --cubical-compatible	prints what the client and its queue end with, for each kind of ledger, for the comparison, the counts and the times
+core-root	clients/CA36L/Right.agda	--safe --cubical-compatible
+core-root	clients/CA36L/Same.agda	--safe --cubical-compatible
+refused	test/refused/CA36L/OverwrittenCount.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36L/SixEntries.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36L/TwoCounts.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

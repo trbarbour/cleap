@@ -1,0 +1,428 @@
+round,request,turns and ledger,elapsed ms,allocated MB
+1,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | one entry",1.984,1.719
+1,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | CA35K's",1.793,1.516
+1,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | six entries",1.902,1.527
+1,a wheel of 5 blocks and a hub,one solve each in turn | one entry,2.313,2.430
+1,a wheel of 5 blocks and a hub,one solve each in turn | CA35K's,1.995,1.875
+1,a wheel of 5 blocks and a hub,one solve each in turn | six entries,2.051,1.875
+1,14 + 13 + 13 planes,the client alone | one entry,2747.612,5079.684
+1,14 + 13 + 13 planes,the client alone | CA35K's,899.765,844.809
+1,14 + 13 + 13 planes,the client alone | six entries,1431.561,881.736
+1,14 + 13 + 13 planes,the queue first | one entry,3916.691,6015.636
+1,14 + 13 + 13 planes,the queue first | CA35K's,1533.890,1216.170
+1,14 + 13 + 13 planes,the queue first | six entries,2342.878,1245.966
+1,14 + 13 + 13 planes,"the client's pairs, then the queue | one entry",10686.178,8969.999
+1,14 + 13 + 13 planes,"the client's pairs, then the queue | CA35K's",3938.342,2438.682
+1,14 + 13 + 13 planes,"the client's pairs, then the queue | six entries",4638.319,2471.989
+1,14 + 13 + 13 planes,one solve each in turn | one entry,6103.900,7508.981
+1,14 + 13 + 13 planes,one solve each in turn | CA35K's,3127.335,1762.055
+1,14 + 13 + 13 planes,one solve each in turn | six entries,3491.188,1791.851
+1,40 lines in five directions,the client alone | one entry,1383.673,2475.379
+1,40 lines in five directions,the client alone | CA35K's,490.641,590.042
+1,40 lines in five directions,the client alone | six entries,659.854,621.495
+1,40 lines in five directions,the queue first | one entry,5230.834,7039.316
+1,40 lines in five directions,the queue first | CA35K's,2088.501,1910.936
+1,40 lines in five directions,the queue first | six entries,2179.098,1932.591
+1,40 lines in five directions,"the client's pairs, then the queue | one entry",7087.619,7969.746
+1,40 lines in five directions,"the client's pairs, then the queue | CA35K's",3496.975,3682.301
+1,40 lines in five directions,"the client's pairs, then the queue | six entries",3501.011,3704.001
+1,40 lines in five directions,one solve each in turn | one entry,7356.785,9093.402
+1,40 lines in five directions,one solve each in turn | CA35K's,3774.198,3361.269
+1,40 lines in five directions,one solve each in turn | six entries,3897.628,3382.926
+1,40 blocks with two images,the client alone | one entry,17.851,28.787
+1,40 blocks with two images,the client alone | CA35K's,13.620,23.455
+1,40 blocks with two images,the client alone | six entries,13.470,23.456
+1,40 blocks with two images,the queue first | one entry,647.664,940.503
+1,40 blocks with two images,the queue first | CA35K's,428.783,433.918
+1,40 blocks with two images,the queue first | six entries,428.423,433.919
+1,40 blocks with two images,"the client's pairs, then the queue | one entry",21.095,35.267
+1,40 blocks with two images,"the client's pairs, then the queue | CA35K's",15.810,29.935
+1,40 blocks with two images,"the client's pairs, then the queue | six entries",15.473,29.936
+1,40 blocks with two images,one solve each in turn | one entry,124.725,129.190
+1,40 blocks with two images,one solve each in turn | CA35K's,86.383,70.152
+1,40 blocks with two images,one solve each in turn | six entries,85.490,70.152
+1,10 blocks with one bit each,the client alone | one entry,28.304,57.768
+1,10 blocks with one bit each,the client alone | CA35K's,16.250,29.351
+1,10 blocks with one bit each,the client alone | six entries,19.054,30.090
+1,10 blocks with one bit each,the queue first | one entry,22.838,67.927
+1,10 blocks with one bit each,the queue first | CA35K's,15.055,33.410
+1,10 blocks with one bit each,the queue first | six entries,14.549,33.411
+1,10 blocks with one bit each,"the client's pairs, then the queue | one entry",46.301,101.516
+1,10 blocks with one bit each,"the client's pairs, then the queue | CA35K's",28.668,37.201
+1,10 blocks with one bit each,"the client's pairs, then the queue | six entries",28.579,37.201
+1,10 blocks with one bit each,one solve each in turn | one entry,41.856,87.636
+1,10 blocks with one bit each,one solve each in turn | CA35K's,24.575,33.940
+1,10 blocks with one bit each,one solve each in turn | six entries,25.047,34.160
+1,start and stop,- | -,0.819,0.073
+1,a wheel of 5 blocks and a hub,the client alone | one entry,1.937,1.653
+1,a wheel of 5 blocks and a hub,the client alone | CA35K's,1.526,1.451
+1,a wheel of 5 blocks and a hub,the client alone | six entries,1.573,1.461
+1,a wheel of 5 blocks and a hub,the queue first | one entry,2.097,2.335
+1,a wheel of 5 blocks and a hub,the queue first | CA35K's,1.930,1.790
+1,a wheel of 5 blocks and a hub,the queue first | six entries,1.905,1.790
+2,14 + 13 + 13 planes,the client alone | CA35K's,888.380,844.809
+2,14 + 13 + 13 planes,the client alone | six entries,1408.711,881.736
+2,14 + 13 + 13 planes,the queue first | one entry,3417.433,6015.636
+2,14 + 13 + 13 planes,the queue first | CA35K's,1466.270,1216.170
+2,14 + 13 + 13 planes,the queue first | six entries,1857.235,1245.966
+2,14 + 13 + 13 planes,"the client's pairs, then the queue | one entry",7873.862,8969.999
+2,14 + 13 + 13 planes,"the client's pairs, then the queue | CA35K's",3956.272,2438.682
+2,14 + 13 + 13 planes,"the client's pairs, then the queue | six entries",4606.990,2471.989
+2,14 + 13 + 13 planes,one solve each in turn | one entry,5991.268,7508.981
+2,14 + 13 + 13 planes,one solve each in turn | CA35K's,4498.398,1762.055
+2,14 + 13 + 13 planes,one solve each in turn | six entries,3441.989,1791.851
+2,40 lines in five directions,the client alone | one entry,1288.701,2475.379
+2,40 lines in five directions,the client alone | CA35K's,475.022,590.042
+2,40 lines in five directions,the client alone | six entries,578.752,621.495
+2,40 lines in five directions,the queue first | one entry,4488.309,7039.316
+2,40 lines in five directions,the queue first | CA35K's,2129.753,1910.936
+2,40 lines in five directions,the queue first | six entries,2191.077,1932.591
+2,40 lines in five directions,"the client's pairs, then the queue | one entry",7027.774,7969.746
+2,40 lines in five directions,"the client's pairs, then the queue | CA35K's",3445.482,3682.301
+2,40 lines in five directions,"the client's pairs, then the queue | six entries",3597.330,3704.001
+2,40 lines in five directions,one solve each in turn | one entry,7754.127,9093.402
+2,40 lines in five directions,one solve each in turn | CA35K's,3546.967,3361.269
+2,40 lines in five directions,one solve each in turn | six entries,3492.464,3382.926
+2,40 blocks with two images,the client alone | one entry,19.181,28.787
+2,40 blocks with two images,the client alone | CA35K's,13.840,23.455
+2,40 blocks with two images,the client alone | six entries,13.479,23.456
+2,40 blocks with two images,the queue first | one entry,669.562,940.503
+2,40 blocks with two images,the queue first | CA35K's,437.493,433.918
+2,40 blocks with two images,the queue first | six entries,440.520,433.919
+2,40 blocks with two images,"the client's pairs, then the queue | one entry",22.658,35.267
+2,40 blocks with two images,"the client's pairs, then the queue | CA35K's",16.445,29.935
+2,40 blocks with two images,"the client's pairs, then the queue | six entries",18.397,29.936
+2,40 blocks with two images,one solve each in turn | one entry,140.193,129.190
+2,40 blocks with two images,one solve each in turn | CA35K's,94.867,70.152
+2,40 blocks with two images,one solve each in turn | six entries,94.780,70.152
+2,10 blocks with one bit each,the client alone | one entry,31.505,57.768
+2,10 blocks with one bit each,the client alone | CA35K's,18.710,29.351
+2,10 blocks with one bit each,the client alone | six entries,20.802,30.090
+2,10 blocks with one bit each,the queue first | one entry,25.830,67.927
+2,10 blocks with one bit each,the queue first | CA35K's,15.259,33.410
+2,10 blocks with one bit each,the queue first | six entries,15.538,33.411
+2,10 blocks with one bit each,"the client's pairs, then the queue | one entry",48.729,101.516
+2,10 blocks with one bit each,"the client's pairs, then the queue | CA35K's",29.640,37.201
+2,10 blocks with one bit each,"the client's pairs, then the queue | six entries",35.518,37.201
+2,10 blocks with one bit each,one solve each in turn | one entry,42.052,87.636
+2,10 blocks with one bit each,one solve each in turn | CA35K's,24.535,33.940
+2,10 blocks with one bit each,one solve each in turn | six entries,24.960,34.160
+2,start and stop,- | -,0.852,0.073
+2,a wheel of 5 blocks and a hub,the client alone | one entry,1.685,1.653
+2,a wheel of 5 blocks and a hub,the client alone | CA35K's,1.565,1.451
+2,a wheel of 5 blocks and a hub,the client alone | six entries,1.625,1.461
+2,a wheel of 5 blocks and a hub,the queue first | one entry,2.177,2.335
+2,a wheel of 5 blocks and a hub,the queue first | CA35K's,1.779,1.790
+2,a wheel of 5 blocks and a hub,the queue first | six entries,1.944,1.790
+2,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | one entry",1.766,1.719
+2,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | CA35K's",1.653,1.516
+2,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | six entries",1.638,1.527
+2,a wheel of 5 blocks and a hub,one solve each in turn | one entry,2.341,2.430
+2,a wheel of 5 blocks and a hub,one solve each in turn | CA35K's,1.897,1.875
+2,a wheel of 5 blocks and a hub,one solve each in turn | six entries,1.858,1.875
+2,14 + 13 + 13 planes,the client alone | one entry,2680.505,5079.684
+3,14 + 13 + 13 planes,"the client's pairs, then the queue | six entries",4778.222,2471.989
+3,14 + 13 + 13 planes,one solve each in turn | one entry,7306.707,7508.981
+3,14 + 13 + 13 planes,one solve each in turn | CA35K's,3217.476,1762.055
+3,14 + 13 + 13 planes,one solve each in turn | six entries,3649.594,1791.851
+3,40 lines in five directions,the client alone | one entry,1343.736,2475.379
+3,40 lines in five directions,the client alone | CA35K's,486.684,590.042
+3,40 lines in five directions,the client alone | six entries,600.986,621.495
+3,40 lines in five directions,the queue first | one entry,4688.298,7039.316
+3,40 lines in five directions,the queue first | CA35K's,2090.363,1910.936
+3,40 lines in five directions,the queue first | six entries,2190.971,1932.591
+3,40 lines in five directions,"the client's pairs, then the queue | one entry",6933.154,7969.746
+3,40 lines in five directions,"the client's pairs, then the queue | CA35K's",3431.868,3682.301
+3,40 lines in five directions,"the client's pairs, then the queue | six entries",3535.125,3704.001
+3,40 lines in five directions,one solve each in turn | one entry,11808.490,9093.402
+3,40 lines in five directions,one solve each in turn | CA35K's,3438.090,3361.269
+3,40 lines in five directions,one solve each in turn | six entries,3506.903,3382.926
+3,40 blocks with two images,the client alone | one entry,19.746,28.787
+3,40 blocks with two images,the client alone | CA35K's,14.092,23.455
+3,40 blocks with two images,the client alone | six entries,14.123,23.456
+3,40 blocks with two images,the queue first | one entry,649.769,940.503
+3,40 blocks with two images,the queue first | CA35K's,431.226,433.918
+3,40 blocks with two images,the queue first | six entries,438.163,433.919
+3,40 blocks with two images,"the client's pairs, then the queue | one entry",22.924,35.267
+3,40 blocks with two images,"the client's pairs, then the queue | CA35K's",17.769,29.935
+3,40 blocks with two images,"the client's pairs, then the queue | six entries",16.267,29.936
+3,40 blocks with two images,one solve each in turn | one entry,127.793,129.190
+3,40 blocks with two images,one solve each in turn | CA35K's,88.787,70.152
+3,40 blocks with two images,one solve each in turn | six entries,87.022,70.152
+3,10 blocks with one bit each,the client alone | one entry,29.683,57.768
+3,10 blocks with one bit each,the client alone | CA35K's,16.835,29.351
+3,10 blocks with one bit each,the client alone | six entries,19.820,30.090
+3,10 blocks with one bit each,the queue first | one entry,23.279,67.927
+3,10 blocks with one bit each,the queue first | CA35K's,15.412,33.410
+3,10 blocks with one bit each,the queue first | six entries,15.914,33.411
+3,10 blocks with one bit each,"the client's pairs, then the queue | one entry",47.983,101.516
+3,10 blocks with one bit each,"the client's pairs, then the queue | CA35K's",29.015,37.201
+3,10 blocks with one bit each,"the client's pairs, then the queue | six entries",28.804,37.201
+3,10 blocks with one bit each,one solve each in turn | one entry,42.125,87.636
+3,10 blocks with one bit each,one solve each in turn | CA35K's,24.513,33.940
+3,10 blocks with one bit each,one solve each in turn | six entries,25.544,34.160
+3,start and stop,- | -,0.858,0.073
+3,a wheel of 5 blocks and a hub,the client alone | one entry,1.743,1.653
+3,a wheel of 5 blocks and a hub,the client alone | CA35K's,1.577,1.451
+3,a wheel of 5 blocks and a hub,the client alone | six entries,1.670,1.461
+3,a wheel of 5 blocks and a hub,the queue first | one entry,2.018,2.335
+3,a wheel of 5 blocks and a hub,the queue first | CA35K's,1.702,1.790
+3,a wheel of 5 blocks and a hub,the queue first | six entries,1.859,1.790
+3,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | one entry",1.727,1.719
+3,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | CA35K's",1.611,1.516
+3,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | six entries",1.807,1.527
+3,a wheel of 5 blocks and a hub,one solve each in turn | one entry,2.130,2.430
+3,a wheel of 5 blocks and a hub,one solve each in turn | CA35K's,1.852,1.875
+3,a wheel of 5 blocks and a hub,one solve each in turn | six entries,1.931,1.875
+3,14 + 13 + 13 planes,the client alone | one entry,2692.761,5079.684
+3,14 + 13 + 13 planes,the client alone | CA35K's,885.087,844.809
+3,14 + 13 + 13 planes,the client alone | six entries,1413.709,881.736
+3,14 + 13 + 13 planes,the queue first | one entry,3467.261,6015.636
+3,14 + 13 + 13 planes,the queue first | CA35K's,1465.537,1216.170
+3,14 + 13 + 13 planes,the queue first | six entries,1853.819,1245.966
+3,14 + 13 + 13 planes,"the client's pairs, then the queue | one entry",7827.353,8969.999
+3,14 + 13 + 13 planes,"the client's pairs, then the queue | CA35K's",3865.692,2438.682
+4,40 lines in five directions,the queue first | one entry,4177.798,7039.316
+4,40 lines in five directions,the queue first | CA35K's,2034.287,1910.936
+4,40 lines in five directions,the queue first | six entries,2109.022,1932.591
+4,40 lines in five directions,"the client's pairs, then the queue | one entry",6785.610,7969.746
+4,40 lines in five directions,"the client's pairs, then the queue | CA35K's",3500.211,3682.301
+4,40 lines in five directions,"the client's pairs, then the queue | six entries",3950.984,3704.001
+4,40 lines in five directions,one solve each in turn | one entry,8256.077,9093.402
+4,40 lines in five directions,one solve each in turn | CA35K's,3451.670,3361.269
+4,40 lines in five directions,one solve each in turn | six entries,3463.500,3382.926
+4,40 blocks with two images,the client alone | one entry,19.279,28.787
+4,40 blocks with two images,the client alone | CA35K's,14.150,23.455
+4,40 blocks with two images,the client alone | six entries,14.403,23.456
+4,40 blocks with two images,the queue first | one entry,638.099,940.503
+4,40 blocks with two images,the queue first | CA35K's,428.353,433.918
+4,40 blocks with two images,the queue first | six entries,430.024,433.919
+4,40 blocks with two images,"the client's pairs, then the queue | one entry",21.253,35.267
+4,40 blocks with two images,"the client's pairs, then the queue | CA35K's",16.671,29.935
+4,40 blocks with two images,"the client's pairs, then the queue | six entries",15.864,29.936
+4,40 blocks with two images,one solve each in turn | one entry,120.839,129.190
+4,40 blocks with two images,one solve each in turn | CA35K's,86.311,70.152
+4,40 blocks with two images,one solve each in turn | six entries,89.101,70.152
+4,10 blocks with one bit each,the client alone | one entry,29.000,57.768
+4,10 blocks with one bit each,the client alone | CA35K's,16.940,29.351
+4,10 blocks with one bit each,the client alone | six entries,20.294,30.090
+4,10 blocks with one bit each,the queue first | one entry,23.839,67.927
+4,10 blocks with one bit each,the queue first | CA35K's,15.700,33.410
+4,10 blocks with one bit each,the queue first | six entries,16.290,33.411
+4,10 blocks with one bit each,"the client's pairs, then the queue | one entry",48.277,101.516
+4,10 blocks with one bit each,"the client's pairs, then the queue | CA35K's",27.921,37.201
+4,10 blocks with one bit each,"the client's pairs, then the queue | six entries",29.312,37.201
+4,10 blocks with one bit each,one solve each in turn | one entry,41.871,87.636
+4,10 blocks with one bit each,one solve each in turn | CA35K's,24.675,33.940
+4,10 blocks with one bit each,one solve each in turn | six entries,25.679,34.160
+4,start and stop,- | -,0.677,0.073
+4,a wheel of 5 blocks and a hub,the client alone | one entry,1.674,1.653
+4,a wheel of 5 blocks and a hub,the client alone | CA35K's,1.584,1.451
+4,a wheel of 5 blocks and a hub,the client alone | six entries,1.528,1.461
+4,a wheel of 5 blocks and a hub,the queue first | one entry,2.099,2.335
+4,a wheel of 5 blocks and a hub,the queue first | CA35K's,1.642,1.790
+4,a wheel of 5 blocks and a hub,the queue first | six entries,1.725,1.790
+4,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | one entry",1.696,1.719
+4,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | CA35K's",1.613,1.516
+4,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | six entries",1.590,1.527
+4,a wheel of 5 blocks and a hub,one solve each in turn | one entry,2.070,2.430
+4,a wheel of 5 blocks and a hub,one solve each in turn | CA35K's,1.822,1.875
+4,a wheel of 5 blocks and a hub,one solve each in turn | six entries,1.871,1.875
+4,14 + 13 + 13 planes,the client alone | one entry,2596.453,5079.684
+4,14 + 13 + 13 planes,the client alone | CA35K's,889.934,844.809
+4,14 + 13 + 13 planes,the client alone | six entries,1432.292,881.736
+4,14 + 13 + 13 planes,the queue first | one entry,3551.913,6015.636
+4,14 + 13 + 13 planes,the queue first | CA35K's,1498.509,1216.170
+4,14 + 13 + 13 planes,the queue first | six entries,1900.331,1245.966
+4,14 + 13 + 13 planes,"the client's pairs, then the queue | one entry",8332.277,8969.999
+4,14 + 13 + 13 planes,"the client's pairs, then the queue | CA35K's",4109.922,2438.682
+4,14 + 13 + 13 planes,"the client's pairs, then the queue | six entries",4695.896,2471.989
+4,14 + 13 + 13 planes,one solve each in turn | one entry,6014.860,7508.981
+4,14 + 13 + 13 planes,one solve each in turn | CA35K's,3080.921,1762.055
+4,14 + 13 + 13 planes,one solve each in turn | six entries,3440.635,1791.851
+4,40 lines in five directions,the client alone | one entry,1285.363,2475.379
+4,40 lines in five directions,the client alone | CA35K's,473.452,590.042
+4,40 lines in five directions,the client alone | six entries,574.957,621.495
+5,40 lines in five directions,one solve each in turn | CA35K's,3298.933,3361.269
+5,40 lines in five directions,one solve each in turn | six entries,3440.404,3382.926
+5,40 blocks with two images,the client alone | one entry,18.657,28.787
+5,40 blocks with two images,the client alone | CA35K's,13.333,23.455
+5,40 blocks with two images,the client alone | six entries,13.775,23.456
+5,40 blocks with two images,the queue first | one entry,662.318,940.503
+5,40 blocks with two images,the queue first | CA35K's,437.503,433.918
+5,40 blocks with two images,the queue first | six entries,439.770,433.919
+5,40 blocks with two images,"the client's pairs, then the queue | one entry",23.883,35.267
+5,40 blocks with two images,"the client's pairs, then the queue | CA35K's",17.040,29.935
+5,40 blocks with two images,"the client's pairs, then the queue | six entries",17.589,29.936
+5,40 blocks with two images,one solve each in turn | one entry,126.321,129.190
+5,40 blocks with two images,one solve each in turn | CA35K's,87.276,70.152
+5,40 blocks with two images,one solve each in turn | six entries,88.670,70.152
+5,10 blocks with one bit each,the client alone | one entry,28.670,57.768
+5,10 blocks with one bit each,the client alone | CA35K's,16.600,29.351
+5,10 blocks with one bit each,the client alone | six entries,19.952,30.090
+5,10 blocks with one bit each,the queue first | one entry,23.250,67.927
+5,10 blocks with one bit each,the queue first | CA35K's,15.702,33.410
+5,10 blocks with one bit each,the queue first | six entries,15.753,33.411
+5,10 blocks with one bit each,"the client's pairs, then the queue | one entry",50.043,101.516
+5,10 blocks with one bit each,"the client's pairs, then the queue | CA35K's",31.371,37.201
+5,10 blocks with one bit each,"the client's pairs, then the queue | six entries",29.929,37.201
+5,10 blocks with one bit each,one solve each in turn | one entry,42.248,87.636
+5,10 blocks with one bit each,one solve each in turn | CA35K's,25.465,33.940
+5,10 blocks with one bit each,one solve each in turn | six entries,26.858,34.160
+5,start and stop,- | -,0.786,0.073
+5,a wheel of 5 blocks and a hub,the client alone | one entry,1.755,1.653
+5,a wheel of 5 blocks and a hub,the client alone | CA35K's,1.731,1.451
+5,a wheel of 5 blocks and a hub,the client alone | six entries,2.003,1.461
+5,a wheel of 5 blocks and a hub,the queue first | one entry,2.383,2.335
+5,a wheel of 5 blocks and a hub,the queue first | CA35K's,2.001,1.790
+5,a wheel of 5 blocks and a hub,the queue first | six entries,1.914,1.790
+5,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | one entry",1.807,1.719
+5,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | CA35K's",1.599,1.516
+5,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | six entries",1.659,1.527
+5,a wheel of 5 blocks and a hub,one solve each in turn | one entry,2.178,2.430
+5,a wheel of 5 blocks and a hub,one solve each in turn | CA35K's,1.984,1.875
+5,a wheel of 5 blocks and a hub,one solve each in turn | six entries,2.001,1.875
+5,14 + 13 + 13 planes,the client alone | one entry,2585.720,5079.684
+5,14 + 13 + 13 planes,the client alone | CA35K's,887.003,844.809
+5,14 + 13 + 13 planes,the client alone | six entries,1428.533,881.736
+5,14 + 13 + 13 planes,the queue first | one entry,3521.789,6015.636
+5,14 + 13 + 13 planes,the queue first | CA35K's,1492.210,1216.170
+5,14 + 13 + 13 planes,the queue first | six entries,1859.056,1245.966
+5,14 + 13 + 13 planes,"the client's pairs, then the queue | one entry",8010.030,8969.999
+5,14 + 13 + 13 planes,"the client's pairs, then the queue | CA35K's",3970.175,2438.682
+5,14 + 13 + 13 planes,"the client's pairs, then the queue | six entries",4586.571,2471.989
+5,14 + 13 + 13 planes,one solve each in turn | one entry,6044.673,7508.981
+5,14 + 13 + 13 planes,one solve each in turn | CA35K's,3091.144,1762.055
+5,14 + 13 + 13 planes,one solve each in turn | six entries,3496.587,1791.851
+5,40 lines in five directions,the client alone | one entry,1317.796,2475.379
+5,40 lines in five directions,the client alone | CA35K's,477.206,590.042
+5,40 lines in five directions,the client alone | six entries,582.797,621.495
+5,40 lines in five directions,the queue first | one entry,4810.857,7039.316
+5,40 lines in five directions,the queue first | CA35K's,2196.680,1910.936
+5,40 lines in five directions,the queue first | six entries,2225.664,1932.591
+5,40 lines in five directions,"the client's pairs, then the queue | one entry",7226.404,7969.746
+5,40 lines in five directions,"the client's pairs, then the queue | CA35K's",3512.154,3682.301
+5,40 lines in five directions,"the client's pairs, then the queue | six entries",3616.780,3704.001
+5,40 lines in five directions,one solve each in turn | one entry,7698.094,9093.402
+6,40 blocks with two images,the queue first | six entries,441.518,433.919
+6,40 blocks with two images,"the client's pairs, then the queue | one entry",22.621,35.267
+6,40 blocks with two images,"the client's pairs, then the queue | CA35K's",16.832,29.935
+6,40 blocks with two images,"the client's pairs, then the queue | six entries",17.049,29.936
+6,40 blocks with two images,one solve each in turn | one entry,133.597,129.190
+6,40 blocks with two images,one solve each in turn | CA35K's,89.904,70.152
+6,40 blocks with two images,one solve each in turn | six entries,90.942,70.152
+6,10 blocks with one bit each,the client alone | one entry,30.035,57.768
+6,10 blocks with one bit each,the client alone | CA35K's,17.262,29.351
+6,10 blocks with one bit each,the client alone | six entries,20.222,30.090
+6,10 blocks with one bit each,the queue first | one entry,24.396,67.927
+6,10 blocks with one bit each,the queue first | CA35K's,17.210,33.410
+6,10 blocks with one bit each,the queue first | six entries,15.903,33.411
+6,10 blocks with one bit each,"the client's pairs, then the queue | one entry",50.985,101.516
+6,10 blocks with one bit each,"the client's pairs, then the queue | CA35K's",30.763,37.201
+6,10 blocks with one bit each,"the client's pairs, then the queue | six entries",29.920,37.201
+6,10 blocks with one bit each,one solve each in turn | one entry,43.667,87.636
+6,10 blocks with one bit each,one solve each in turn | CA35K's,25.396,33.940
+6,10 blocks with one bit each,one solve each in turn | six entries,25.193,34.160
+6,start and stop,- | -,0.698,0.073
+6,a wheel of 5 blocks and a hub,the client alone | one entry,1.688,1.653
+6,a wheel of 5 blocks and a hub,the client alone | CA35K's,1.574,1.451
+6,a wheel of 5 blocks and a hub,the client alone | six entries,1.676,1.461
+6,a wheel of 5 blocks and a hub,the queue first | one entry,2.151,2.335
+6,a wheel of 5 blocks and a hub,the queue first | CA35K's,1.872,1.790
+6,a wheel of 5 blocks and a hub,the queue first | six entries,1.762,1.790
+6,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | one entry",1.750,1.719
+6,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | CA35K's",1.930,1.516
+6,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | six entries",1.738,1.527
+6,a wheel of 5 blocks and a hub,one solve each in turn | one entry,2.262,2.430
+6,a wheel of 5 blocks and a hub,one solve each in turn | CA35K's,1.933,1.875
+6,a wheel of 5 blocks and a hub,one solve each in turn | six entries,1.884,1.875
+6,14 + 13 + 13 planes,the client alone | one entry,2682.637,5079.684
+6,14 + 13 + 13 planes,the client alone | CA35K's,890.885,844.809
+6,14 + 13 + 13 planes,the client alone | six entries,1425.944,881.736
+6,14 + 13 + 13 planes,the queue first | one entry,3838.982,6015.636
+6,14 + 13 + 13 planes,the queue first | CA35K's,1488.762,1216.170
+6,14 + 13 + 13 planes,the queue first | six entries,1867.552,1245.966
+6,14 + 13 + 13 planes,"the client's pairs, then the queue | one entry",8820.440,8969.999
+6,14 + 13 + 13 planes,"the client's pairs, then the queue | CA35K's",4032.668,2438.682
+6,14 + 13 + 13 planes,"the client's pairs, then the queue | six entries",4619.940,2471.989
+6,14 + 13 + 13 planes,one solve each in turn | one entry,6066.040,7508.981
+6,14 + 13 + 13 planes,one solve each in turn | CA35K's,3110.542,1762.055
+6,14 + 13 + 13 planes,one solve each in turn | six entries,3460.893,1791.851
+6,40 lines in five directions,the client alone | one entry,1328.721,2475.379
+6,40 lines in five directions,the client alone | CA35K's,487.504,590.042
+6,40 lines in five directions,the client alone | six entries,601.257,621.495
+6,40 lines in five directions,the queue first | one entry,4260.034,7039.316
+6,40 lines in five directions,the queue first | CA35K's,2078.060,1910.936
+6,40 lines in five directions,the queue first | six entries,2105.274,1932.591
+6,40 lines in five directions,"the client's pairs, then the queue | one entry",6657.343,7969.746
+6,40 lines in five directions,"the client's pairs, then the queue | CA35K's",3427.655,3682.301
+6,40 lines in five directions,"the client's pairs, then the queue | six entries",3517.293,3704.001
+6,40 lines in five directions,one solve each in turn | one entry,7039.645,9093.402
+6,40 lines in five directions,one solve each in turn | CA35K's,3259.458,3361.269
+6,40 lines in five directions,one solve each in turn | six entries,3348.921,3382.926
+6,40 blocks with two images,the client alone | one entry,17.599,28.787
+6,40 blocks with two images,the client alone | CA35K's,12.741,23.455
+6,40 blocks with two images,the client alone | six entries,13.320,23.456
+6,40 blocks with two images,the queue first | one entry,621.443,940.503
+6,40 blocks with two images,the queue first | CA35K's,426.796,433.918
+7,10 blocks with one bit each,the client alone | one entry,27.241,57.768
+7,10 blocks with one bit each,the client alone | CA35K's,16.043,29.351
+7,10 blocks with one bit each,the client alone | six entries,19.478,30.090
+7,10 blocks with one bit each,the queue first | one entry,23.244,67.927
+7,10 blocks with one bit each,the queue first | CA35K's,15.096,33.410
+7,10 blocks with one bit each,the queue first | six entries,15.612,33.411
+7,10 blocks with one bit each,"the client's pairs, then the queue | one entry",47.850,101.516
+7,10 blocks with one bit each,"the client's pairs, then the queue | CA35K's",28.962,37.201
+7,10 blocks with one bit each,"the client's pairs, then the queue | six entries",28.579,37.201
+7,10 blocks with one bit each,one solve each in turn | one entry,41.226,87.636
+7,10 blocks with one bit each,one solve each in turn | CA35K's,23.951,33.940
+7,10 blocks with one bit each,one solve each in turn | six entries,24.273,34.160
+7,start and stop,- | -,0.699,0.073
+7,a wheel of 5 blocks and a hub,the client alone | one entry,1.628,1.653
+7,a wheel of 5 blocks and a hub,the client alone | CA35K's,1.524,1.451
+7,a wheel of 5 blocks and a hub,the client alone | six entries,1.499,1.461
+7,a wheel of 5 blocks and a hub,the queue first | one entry,2.041,2.335
+7,a wheel of 5 blocks and a hub,the queue first | CA35K's,1.684,1.790
+7,a wheel of 5 blocks and a hub,the queue first | six entries,1.646,1.790
+7,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | one entry",1.721,1.719
+7,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | CA35K's",1.437,1.516
+7,a wheel of 5 blocks and a hub,"the client's pairs, then the queue | six entries",1.579,1.527
+7,a wheel of 5 blocks and a hub,one solve each in turn | one entry,2.066,2.430
+7,a wheel of 5 blocks and a hub,one solve each in turn | CA35K's,1.747,1.875
+7,a wheel of 5 blocks and a hub,one solve each in turn | six entries,1.669,1.875
+7,14 + 13 + 13 planes,the client alone | one entry,2599.751,5079.684
+7,14 + 13 + 13 planes,the client alone | CA35K's,887.060,844.809
+7,14 + 13 + 13 planes,the client alone | six entries,1404.540,881.736
+7,14 + 13 + 13 planes,the queue first | one entry,3423.514,6015.636
+7,14 + 13 + 13 planes,the queue first | CA35K's,1479.709,1216.170
+7,14 + 13 + 13 planes,the queue first | six entries,1848.608,1245.966
+7,14 + 13 + 13 planes,"the client's pairs, then the queue | one entry",7820.042,8969.999
+7,14 + 13 + 13 planes,"the client's pairs, then the queue | CA35K's",3930.518,2438.682
+7,14 + 13 + 13 planes,"the client's pairs, then the queue | six entries",4557.167,2471.989
+7,14 + 13 + 13 planes,one solve each in turn | one entry,6027.467,7508.981
+7,14 + 13 + 13 planes,one solve each in turn | CA35K's,3094.107,1762.055
+7,14 + 13 + 13 planes,one solve each in turn | six entries,3417.552,1791.851
+7,40 lines in five directions,the client alone | one entry,1283.360,2475.379
+7,40 lines in five directions,the client alone | CA35K's,477.618,590.042
+7,40 lines in five directions,the client alone | six entries,582.857,621.495
+7,40 lines in five directions,the queue first | one entry,4208.148,7039.316
+7,40 lines in five directions,the queue first | CA35K's,2014.335,1910.936
+7,40 lines in five directions,the queue first | six entries,2145.926,1932.591
+7,40 lines in five directions,"the client's pairs, then the queue | one entry",6427.722,7969.746
+7,40 lines in five directions,"the client's pairs, then the queue | CA35K's",3475.629,3682.301
+7,40 lines in five directions,"the client's pairs, then the queue | six entries",3507.685,3704.001
+7,40 lines in five directions,one solve each in turn | one entry,7396.130,9093.402
+7,40 lines in five directions,one solve each in turn | CA35K's,3401.041,3361.269
+7,40 lines in five directions,one solve each in turn | six entries,3435.105,3382.926
+7,40 blocks with two images,the client alone | one entry,18.784,28.787
+7,40 blocks with two images,the client alone | CA35K's,13.544,23.455
+7,40 blocks with two images,the client alone | six entries,13.869,23.456
+7,40 blocks with two images,the queue first | one entry,639.060,940.503
+7,40 blocks with two images,the queue first | CA35K's,428.807,433.918
+7,40 blocks with two images,the queue first | six entries,428.463,433.919
+7,40 blocks with two images,"the client's pairs, then the queue | one entry",21.073,35.267
+7,40 blocks with two images,"the client's pairs, then the queue | CA35K's",15.847,29.935
+7,40 blocks with two images,"the client's pairs, then the queue | six entries",15.082,29.936
+7,40 blocks with two images,one solve each in turn | one entry,121.352,129.190
+7,40 blocks with two images,one solve each in turn | CA35K's,85.928,70.152
+7,40 blocks with two images,one solve each in turn | six entries,85.643,70.152
