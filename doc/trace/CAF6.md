@@ -156,3 +156,26 @@ The eleven runs with nine jobs on 3,032 to 3,081 files had a median of 1,395 and
 | A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `modules`, `studies10`, `studies11` or `clients` fails, the script ends with 1 and never says that it passed |
 
 `agda-roots` gets no help from this. One of its two shares ended 19 of CAF21's 36 runs.
+
+## Fourteen study jobs (31 December, CAF23, a change of its own)
+
+`main` has 3,431 study files on 31 December, above CAF22's mark of 3,400. No study job of the 71 runs since CAF22 reached 1,600 seconds, but the longest of the 15 runs with more than 3,300 files took 1,469 in the median and 1,554 at the most. The coordinator (a Claude session, not Tim) chose to make room before the next round's packages.
+
+CAF23's replay, on the machines of these runs, in seconds. A round adds twenty directories to the base `001d8780`:
+
+| Rounds | Longest job, median: eleven, thirteen, fourteen | Nine tenths of the runs | Runs with a job of 1,600 or more |
+| ---: | ---: | ---: | ---: |
+| 0 | 1,283, 1,164, 1,116 | 1,400, 1,275, 1,216 | 0.6%, 0%, 0% |
+| 1 | 1,371, 1,242, 1,190 | 1,498, 1,362, 1,298 | 2.7%, 0.3%, 0% |
+| 2 | 1,462, 1,325, 1,264 | 1,595, 1,449, 1,378 | 9.4%, 1.3%, 0.3% |
+
+`main` is about one round after that base, so the replay is some 7% too good.
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Stay clear of the limit of 30 minutes, which stays as it is | `STUDIES` in `agda/scripts/check.sh` has fourteen parts, and so has the matrix in `ci.yml` | The replay above. The times of the change's own run are still to come |
+| Work that is shared evenly, also when directories are added | Fourteen shares only the factor 2 with twenty, the directories of a round, so a letter comes back to the same job after seven rounds | The replay deals the real names in the script's order, and the twenty of each later round |
+| What it costs in machines | Three jobs more for each run with Agda changes, each about 5 minutes for the toolchain and the sources. A run then has 22 long jobs side by side, with the three shares of the roots | GitHub ran at most 40 of our jobs at once. One run fits. When two start together, four jobs wait some minutes. A simulation has them end after 19 and 22 minutes, after 19 both with eleven study jobs, and after 25 with two shares of the roots |
+| Enough memory for four groups at once on a machine of 16 GB | The dealing | The four largest measured groups of one job come to 11.5 GB at the most, in `studies5`. 38 newer groups aren't measured, so this is a lower bound |
+| The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions: 3,501 files with those of `modules`, each once, the same files as with eleven jobs. CI's list without `studies14`: refused |
+| A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `studies12` or `studies14` fails, the script ends with 1 and never says that it passed |
