@@ -1,0 +1,14 @@
+# Step CA36D. ../gate.py explains the kinds.
+driver	ca36d/Main.agda	--cubical-compatible	prints what CA36D.Program says of each line, for the comparison, the counts and the times
+library	ca36d/ca36d.agda-lib	name: cleap-agda-ca36d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36D/Client.agda	--safe --cubical-compatible
+core-root	clients/CA36D/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA36D/Program.agda	--safe --cubical-compatible	prints CA35S's limits, the limits by region and the regions, for the comparison, the counts and the times
+core-root	clients/CA36D/Regions.agda	--safe --cubical-compatible
+core-root	clients/CA36D/Resumed.agda	--safe --cubical-compatible
+core-root	clients/CA36D/Right.agda	--safe --cubical-compatible
+core-root	clients/CA36D/Sides.agda	--safe --cubical-compatible
+core-root	clients/CA36D/Split.agda	--safe --cubical-compatible
+refused	test/refused/CA36D/OneOpen.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36D/OutsideDropped.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36D/UnknownPair.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

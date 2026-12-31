@@ -1,0 +1,15 @@
+the start of a process takes 3 ms (3 to 3)
+grants | reader | rows | refused | steps | comparisons | median ms (least to most) | allocated MB | most live MB
+2,000 of 10, granted at once | here | 20000 | 0 | 2001 | 0 | 15.0 (12.6 to 16.3) | 23.7 | 0.16
+2,000 of 10, granted at once | CA35O | 20000 | 0 | - | - | 11.7 (11.3 to 14.8) | 23.2 | 0.16
+2,000 of 10, counted to 10 first | here | 20000 | 0 | 66033 | 22011 | 16.1 (13.6 to 18.0) | 31.6 | 0.16
+2,000 of 10, counted to 1,000 first | here | 20000 | 0 | 6009003 | 2003001 | 211.7 (163.7 to 252.4) | 826.2 | 0.18
+the same with steps for 20 calls | here | 200 | 0 | 60060 | 20020 | 7.0 (6.3 to 8.1) | 8.4 | 0.10
+20,000 of 1, granted at once | here | 20000 | 0 | 20001 | 0 | 31.9 (30.6 to 43.4) | 87.0 | 1.18
+20,000 of 1, granted at once | CA35O | 20000 | 0 | - | - | 34.2 (29.2 to 39.2) | 81.9 | 1.18
+20,000 of 1, counted to 10 first | here | 20000 | 0 | 660033 | 220011 | 49.2 (48.3 to 49.6) | 166.6 | 1.18
+2,000 of 10, all refused for the flag, counted to 10 first | here | 0 | 2000 | 66033 | 22011 | 16.6 (15.7 to 22.3) | 47.8 | 0.25
+a program without an end, 100,000 steps | here | 0 | 0 | 100000 | 50000 | 9.4 (9.3 to 13.9) | 9.4 | 2.74
+a program without an end, a million steps | here | 0 | 0 | 1000000 | 500000 | 77.0 (73.0 to 104.3) | 92.9 | 28.77
+one that doubles a number for ever, 100,000 steps | here | 0 | 0 | 100000 | 33333 | 16.5 (15.2 to 20.3) | 84.2 | 1.75
+one that doubles a number for ever, a million steps | here | 0 | 0 | 1000000 | 333333 | 415.8 (398.3 to 510.9) | 7090.4 | 19.09

@@ -1,0 +1,26 @@
+functions that are entered more often for a larger amount, with both counts; all others are entered equally often
+  after y is not x, settled, with the number, 1,000,000,000 and 3,000,000,000: none
+  after y is not x, at first, with the number, 1,000,000,000 and 3,000,000,000: none
+  after y is not x, with a hunt, with the number, 1,000,000,000 and 3,000,000,000: none
+  after y is not x, GivenAmount after answers, 1,000,000,000 and 3,000,000,000: none
+  after y is not x, GivenAmount after answers, at once, 1,000,000,000 and 3,000,000,000: none
+  after y is not x, the keys of the draws, 1,000,000,000 and 3,000,000,000: none
+  after y is not x, the ordinary search, 1,000,000,000 and 3,000,000,000: none
+  after y is not x, settled, as computed, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1006 3006
+  after y is not x, at first, as computed, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1006 3006
+  after y is not x, GivenAmount after answers, as computed, 1,000 and 3,000: CA18B.Hints.keysᴺ 1026 3026, CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, CA28O.Preset.resolve 1028 3028, Search.Programs.numᴸ 1006 3006
+  after y is not x, GivenAmount after answers, at once, as computed, 1,000 and 3,000: CA18B.Hints.keysᴺ 1026 3026, CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, CA28O.Preset.resolve 1028 3028, Search.Programs.numᴸ 1006 3006
+  after y is not x, CA35A's client, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1006 3006
+  after y is not x, CA35A's client at first, 1,000 and 3,000: CA19F.Program.numeral? 1001 3001, CA19F.Program.suc-of 1000 3000, Search.Programs.numᴸ 1006 3006
+  without answers, settled, with the number, 1,000,000,000 and 3,000,000,000: none
+  without answers, GivenAmount after answers, 1,000,000,000 and 3,000,000,000: none
+  without answers, GivenAmount, 1,000,000,000 and 3,000,000,000: none
+  5 due, without answers, reading the request left out: GivenAmount after answers enters functions 8395 times, GivenAmount enters functions 8303 times, CA35A's client enters functions 8555 times, settled, with the number enters functions 8536 times
+  GivenAmount after answers against GivenAmount, more: CA28O.Preset.pick by 17, CA28O.Preset.resolve by 50, CA28O.Preset.resolve-all by 6, CA28O.Preset.resolve-pair by 1, CA28O.Preset.resolve-point by 1, CA36P.Caller.ask-after by 1, Kics.Runtime.decided by 17; less: CA35P.Skip.ask by 1
+  settled, with the number against CA35A's client, more: CA34P.QQuestions.target-of by 1, CA34P.Target.route-with by 1, CA36P.Caller.route-of by 1, CA36P.Caller.settle by 1; less: CA19F.Package.owed by 1, CA19F.Package.route by 1, CA19F.Package.route-for by 1, CA19F.Program.numeral? by 6, CA19F.Program.suc-of by 5, CA31B.Settle.settle-tried by 1, Link.Read.valueᴸ by 2, Search.Programs.numᴸ by 6
+
+compared: 19602 questions, each in 12 ways, against the account from the rows: 14496 after decisions, 2430 without a package, 5668 cut, 720 open at first, 2116 open at once by GivenAmount's keys
+compared: GivenAmount on the 4752 without decisions, the same replies
+compared: 6336 requests about bundle after "y isn't x", 288 of them with 10^9 due; the rows are those of the loops
+compared: 45 open amounts, each open and decided both ways, as computed; a decided one has the replies of its number
+refused: 8 malformed requests

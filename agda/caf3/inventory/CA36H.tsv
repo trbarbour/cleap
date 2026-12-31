@@ -1,0 +1,12 @@
+# Step CA36H. ../gate.py explains the kinds.
+driver	ca36h/Main.agda	--cubical-compatible	CA36H.Program as a program; what ca36h/run.py compares, counts and times
+library	ca36h/ca36h.agda-lib	name: cleap-agda-ca36h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA36H/Carried.agda	--safe --cubical-compatible
+core-root	clients/CA36H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA36H/Follow.agda	--safe --cubical-compatible
+core-root	clients/CA36H/FollowRight.agda	--safe --cubical-compatible
+core-root	clients/CA36H/Right.agda	--safe --cubical-compatible
+support-root	clients/CA36H/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA36H/GlanceIsNoCount.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36H/PairsComeFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA36H/TooEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

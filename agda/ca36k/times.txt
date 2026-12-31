@@ -1,0 +1,34 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | who pays | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.64 (0.57-0.70) | 0.07 | 0.05
+a wheel of 5 blocks and a hub | the client alone | 1.45 (1.38-1.64) | 1.37 | 0.09
+a wheel of 5 blocks and a hub | the queue in groups of 1 | 1.51 (1.31-1.69) | 1.46 | 0.10
+a wheel of 5 blocks and a hub | the queue in groups of 2 | 1.49 (1.44-1.54) | 1.44 | 0.10
+a wheel of 5 blocks and a hub | the queue in groups of 4 | 1.49 (1.36-1.68) | 1.44 | 0.10
+a wheel of 5 blocks and a hub | the queue in one group | 1.50 (1.38-1.62) | 1.43 | 0.10
+14 + 13 + 13 planes | the client alone | 879.09 (864.80-886.58) | 844.04 | 0.99
+14 + 13 + 13 planes | the queue in groups of 1 | 2657.63 (2605.85-2680.02) | 2133.15 | 2.10
+14 + 13 + 13 planes | the queue in groups of 2 | 1841.77 (1816.82-1861.42) | 1332.00 | 1.94
+14 + 13 + 13 planes | the queue in groups of 4 | 1444.49 (1426.09-1565.10) | 1270.56 | 1.87
+14 + 13 + 13 planes | the queue in one group | 1042.13 (1019.19-1096.27) | 845.31 | 1.89
+40 lines in five directions | the client alone | 474.85 (467.06-485.74) | 590.04 | 0.57
+40 lines in five directions | the queue in groups of 1 | 2143.30 (2107.34-2209.28) | 3006.63 | 1.74
+40 lines in five directions | the queue in groups of 2 | 1261.02 (1247.75-1323.52) | 1470.89 | 1.59
+40 lines in five directions | the queue in groups of 4 | 933.77 (916.93-953.08) | 1317.96 | 1.51
+40 lines in five directions | the queue in one group | 494.31 (479.63-501.80) | 539.97 | 1.58
+40 blocks in a path | the client alone | 30.02 (28.73-32.08) | 94.37 | 2.09
+40 blocks in a path | the queue in groups of 1 | 37.00 (36.02-39.35) | 107.49 | 3.35
+40 blocks in a path | the queue in groups of 2 | 36.58 (34.52-37.47) | 105.41 | 3.23
+40 blocks in a path | the queue in groups of 4 | 35.96 (34.83-37.42) | 105.89 | 3.15
+40 blocks in a path | the queue in one group | 35.66 (33.68-36.23) | 103.53 | 3.10
+40 blocks with two images | the client alone | 12.87 (12.76-13.34) | 22.10 | 0.61
+40 blocks with two images | the queue in groups of 1 | 18.69 (18.18-18.98) | 34.19 | 1.87
+40 blocks with two images | the queue in groups of 2 | 16.91 (16.56-17.27) | 32.66 | 1.74
+40 blocks with two images | the queue in groups of 4 | 17.01 (16.12-17.27) | 32.68 | 1.66
+40 blocks with two images | the queue in one group | 16.46 (15.79-17.31) | 31.23 | 1.62
+10 blocks with one bit each | the client alone | 16.07 (15.72-16.45) | 29.17 | 0.12
+10 blocks with one bit each | the queue in groups of 1 | 27.46 (26.90-27.81) | 36.21 | 0.20
+10 blocks with one bit each | the queue in groups of 2 | 18.58 (17.97-19.28) | 30.72 | 0.19
+10 blocks with one bit each | the queue in groups of 4 | 14.00 (13.74-14.56) | 27.80 | 0.18
+10 blocks with one bit each | the queue in one group | 8.87 (8.53-9.19) | 25.15 | 0.20
