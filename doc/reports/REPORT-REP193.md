@@ -1,6 +1,6 @@
 # Report: step REP193 (two absent lists of four fields)
 
-31 December 2026 · Claude for Timothy Barbour · Brief REP193 in `doc/TASK-LEAN-AFTER-1570.md` (PR 1635) · Base BASEBASE · Lean 4.36.0 · Tests `Cleap/Tests/REP193*.lean`, result in `REP193Four.lean` · Trace [REP193](../trace/REP193.md)
+31 December 2026 · Claude for Timothy Barbour · Brief REP193 in `doc/TASK-LEAN-AFTER-1570.md` (PR 1635) · Base `e09f24f230f2c1b1ced7ee339ba192b522900799` (#1659) · Lean 4.36.0 · Tests `Cleap/Tests/REP193*.lean`, result in `REP193Four.lean` · Trace [REP193](../trace/REP193.md)
 
 ## 1. Answer
 
