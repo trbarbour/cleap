@@ -35,7 +35,7 @@ A table is followed from what is known about its tails. At first these are the s
 
 ## 4. For the join
 
-`remains` has the same premises as `REP175A.remains` and drops the case of the empty list. **First unmet obligation**: the case of four absent lists (REP186, and REP180 to REP184 for repeated ones), and the one without four words that give the spare ones.
+`remains` has the same premises as `REP175A.remains` and drops the case of the empty list. **First unmet obligation**: the case of four absent lists (REP186), and the one without four words that give the spare ones (REP180 to REP184).
 
 ## 5. Checks and reproduction
 

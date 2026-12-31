@@ -1,0 +1,2 @@
+# Step REP186A (doc/TASK-LEAN-AFTER-1508.md): steps REP180 to REP186 joined.
+Cleap/Tests/REP186AJoin.lean
