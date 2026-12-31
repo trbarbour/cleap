@@ -265,7 +265,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 
 /-! ## What isn't read as it stands
 
-A requested value has a search of its own for each alternative (step M179A, `M179Tests`). More than eight alternatives aren't searched, here sixteen. In `inner` the value of a name binds unknowns of its own, which step M163's reader doesn't take. The table is asked at once. -/
+A requested value has a search of its own for each alternative (step M179A, `M179Tests`). More than eight alternatives aren't searched, here sixteen. In `inner` the value of a name binds unknowns of its own, which step M163's reader doesn't take. It is read once more with these in front (step M202A). -/
 
 /--
 info: this value is excluded, since no alternative has it:
