@@ -11,7 +11,7 @@ Here that is added to the reply, with the names of the query and the places of t
 #logic_neg_show (explaining) ans
 ```
 
-prints the reply of `#logic_neg_show ans` and then the explanation, or why there is none. Its elaborator is in `Cleap.Bridge.M191Explain`, which also has the explanation for a query with a choice. The command without the word is in `Cleap.Bridge.NegTableGen`, with its own elaborator, and nothing here is part of it. The explanation is there wherever `Cleap.Bridge.NegFind` is imported.
+prints the reply of `#logic_neg_show ans` and then the explanation, or why there is none. Its elaborator is in `Cleap.Bridge.M191Explain`, which also has the explanation for a query with a choice, and for a sum without one. The command without the word is in `Cleap.Bridge.NegTableGen`, with its own elaborator, and nothing here is part of it. The explanation is there wherever `Cleap.Bridge.NegFind` is imported.
 
 **The reply is finished before the explanation begins**, so nothing that happens there can change it. The tree isn't trusted: Lean's kernel computes `explain` on the query's own term, input and value (`explain_ok`), and an explanation that it doesn't accept isn't shown. One that isn't finished within Lean's limits isn't shown either.
 -/
@@ -162,8 +162,8 @@ def reasonText : Why → String
 /-- Why there is no explanation. -/
 def withheld (form reason : String) : String := s!"how much is excluded isn't said ({form}): {reason}"
 
-/-- **The explanation of a table's answer**, or why there is none. `choice` says it where the evidence has a part for each alternative of a choice (step M191). `more` may read evidence that isn't read here, whatever the reason; nothing does so yet but step M214's experiment. A limit of Lean's withholds either. -/
-def explanation (a : Asked) (choice : MetaM String) (more : Why → Option (MetaM (Option String)) := fun _ => none) : MetaM String := do
+/-- **The explanation of a table's answer**, or why there is none. `choice` says it where the evidence has a part for each alternative of a choice (step M191). `more` may read evidence that isn't read here, for some of the reasons (step M214A). If it has nothing to say either, the reason stays. A limit of Lean's withholds either. -/
+def explanation (a : Asked) (choice : MetaM String) (more : Why → Option (MetaM (Option String))) : MetaM String := do
   let run : MetaM String := do
     let names ← NegTableGen.operandNames a.type.getAppArgs
     let (form, r) ← convertAnswer a
