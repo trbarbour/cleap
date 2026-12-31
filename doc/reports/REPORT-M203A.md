@@ -28,6 +28,10 @@ The control is the command before, a second time in each round.
 
 **A second try.** Adding up a line recurses once for each row in it, about twice as deep as before. A line of 1,100 rows was accepted before, and the new check stops at Lean's recursion depth. So after such a stop the command asks the kernel whether a line adds up more than 500 rows (`longSum`), and if so the check before decides. Many lines alone are no problem: 1,200 short ones are accepted, and where each refers to the one before, the command before stopped at the heartbeat limit and the new one doesn't.
 
+**A lower depth limit**, set by the user, can stop the new check at a shorter sum, or at evidence that needs a few levels more. So below Lean's ordinary limit of 512 the check before decides after every stop at the depth. The review of the pull request found this.
+
+**Rows that the evidence doesn't use** hardly count for the depth: with 100, 1,000 and 3,000 unused guards the new check needs 5, 6 and 7 levels, and the check before 2. They do cost time, since the new check counts all rows first. That is also why a wrong first line is noticed later, and it is step M206's subject.
+
 **The check before stays**, as `M19Confirm.rowsChecked` for that second try, and as the private command `#m203_before` for comparison.
 
 **Other designs**
@@ -112,7 +116,7 @@ The last is over the 100 ms limit, by 14 ms. Its two new runs differ by 0.3 s. O
 ## 6. Tests
 
 - `M203Tests` compares the command, the command before and step M203's three on every kind of evidence and refusal.
-- `M203ATests`: which check accepted, a line of 1,300 rows with right and wrong evidence, one that is too deep for both, and the theorem.
+- `M203ATests`: which check accepted, a line of 1,300 rows with right and wrong evidence, one that is too deep for both, 100 and 300 rows with the depth limit 100, and the theorem.
 - `M166ATests` and `M127Tests` name the new check. The tests of steps M19, M48, M98, M107A, M128A, M139A and M176A pass unchanged.
 
 ## Commands

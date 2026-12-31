@@ -39,6 +39,17 @@ elab "#accepted_by " c:command : command => do
 #guard_msgs in
 #accepted_by #logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (longSum 1300 0)) as t
 
+/-! With a lower depth limit a shorter sum is too deep already, and the check before gets its turn too. -/
+
+/-- info: [Cleap.Bridge.M203Fast.confirmFastAny] -/
+#guard_msgs in
+set_option maxRecDepth 100 in
+#accepted_by #logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (longSum 100 0)) as t
+/-- info: [Cleap.Bridge.M166Rows.confirmRowsAny] -/
+#guard_msgs in
+set_option maxRecDepth 100 in
+#accepted_by #logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (longSum 300 0)) as t
+
 /-- Whether there is such a line, in each kind of evidence. -/
 example : M203Fast.longSum (.guards (longSum 500 0)) = false ∧ M203Fast.longSum (.guards (longSum 501 0)) = true ∧ M203Fast.longSum (.value (longSum 501 0)) = true ∧ M203Fast.longSum (.rule (.inl (.freeN 4 [1, 1, 1]))) = false := by decide +kernel
 

@@ -198,11 +198,12 @@ def rowsChecked : Asked → Expr → MetaM (M128Verdict.Verdict Exception) :=
 
 /-- **The command's check**: `confirmFast`, which keeps those rows in a tree (step M203A).
 
-In a line that adds up very many rows it recurses about twice as deep as `rowsChecked`. So **where it stops at the recursion depth and the evidence has such a line, `rowsChecked` decides**, with the whole heartbeat limit again. What the command accepted before is then still accepted. The kernel says whether there is such a line, so the evidence may be a computation. Other stops at that depth, such as those of a public number that is counted, would come again, and that would double the time of the answer. -/
+In a line that adds up very many rows it recurses about twice as deep as `rowsChecked`. So **where it stops at the recursion depth and the evidence has such a line, `rowsChecked` decides**, with the whole heartbeat limit again. What the command accepted before is then still accepted. The kernel says whether there is such a line, so the evidence may be a computation. Other stops at that depth, such as those of a public number that is counted, would come again, and that would double the time of the answer. Where a user sets the depth below Lean's ordinary limit, a few levels more can matter for any evidence, so there `rowsChecked` decides after every such stop. -/
 def checked (r : Asked) (w : Expr) : MetaM (M128Verdict.Verdict Exception) := do
   match ← computed ``M203Fast.confirmFast ``M203Fast.confirmFastAny ``M203Fast.confirm_of_fast ``M203Fast.confirmAny_of_fast r w with
   | .stopped limit e =>
     if limit == .depth then
+      if maxRecDepth.get (← getOptions) < defaultMaxRecDepth then return ← rowsChecked r w
       if ← M128Verdict.holds (← mkEq (mkApp (mkConst ``M203Fast.longSum) w) (mkConst ``Bool.true)) (← mkEqRefl (mkConst ``Bool.true)) then return ← rowsChecked r w
     return .stopped limit e
   | v => return v
