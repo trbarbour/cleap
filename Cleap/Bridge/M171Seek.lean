@@ -6,7 +6,7 @@ import Cleap.Bridge.M171Change
 doc/TASK-LEAN-AFTER-1314.md M171; doc/reports/REPORT-M171.md, doc/reports/REPORT-M171A.md. `#logic_neg_find (changing := x)` uses this. The search is step M167's (`M167Seek.seek`) and the words are step M167A's (`Change.Changed.text`), both as they are. Only the rows and the kernel's check are step M171's.
 
 * `change`: both directions for input `i`, or `none` where the query isn't read. **Nothing is searched then, so no number can come from the part that is read.**
-* The reply with the line about the input is put together in `Cleap.Bridge.M188Seek`, for queries with and without choices.
+* The reply with the line about the input is put together in `Cleap.Bridge.M198Seek`, for queries with and without choices.
 
 The limits are an argument, since `NegFind` imports this file.
 -/
