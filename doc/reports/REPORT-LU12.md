@@ -1,6 +1,6 @@
 # Report: step LU12 (a reader's own first query)
 
-31 December 2026 · brief: `doc/TASK-LEAN-AFTER-1570.md`, LU12 · base: main @BASE@, Lean 4.36.0 · trace: `doc/trace/LU12.md`
+31 December 2026 · brief: `doc/TASK-LEAN-AFTER-1570.md`, LU12 · base: main cc2962ce with the head of PR 1648 (step M197A, 2ec5d8dd) merged, so with steps M197A, M198A and M199A, Lean 4.36.0 · trace: `doc/trace/LU12.md`
 
 **There is a twenty-minute session in which a reader writes a query of their own.** It starts from a file that works, and it says what to do when Lean can't help. **No person has tried it yet.** No command or default changes. Two replies in the exercises of steps LU10 and LU11 were out of date, and have other numbers now.
 
@@ -21,7 +21,7 @@ The last exercise is a query about something of the reader's own. It has no answ
 
 ## 2. Checks
 
-- **From a fresh checkout without a network.** A clone with no build products, in a process that can reach no other machine, built everything and ran all steps of the guides, the desk sessions and the five exercises: **@FULL@**. Lean itself was installed before. This was Ubuntu. The NixOS trial of step LU8 wasn't repeated.
+- **From a fresh checkout without a network.** A clone with no build products, in a process that can reach no other machine, built everything and ran all steps of the guides, the desk sessions and the five exercises: **77 of 77 steps, 159 replies**. Lean itself was installed before. This was Ubuntu. The NixOS trial of step LU8 wasn't repeated.
 - The new page and its answers are 10 of the steps, with 17 replies. They need no other module than step LU8's checklist builds.
 - `session.py plans` confirms the page's numbers by trying all cases, five new facts among them.
 
