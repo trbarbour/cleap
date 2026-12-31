@@ -21,7 +21,7 @@ from typing import Any
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import queries as Q  # noqa: E402
+import falls as Q  # noqa: E402
 
 M197 = Q.M197
 text, verdict, of, over = M197.text, M197.verdict, M197.of, M197.over
@@ -73,7 +73,7 @@ def pack(out: Path) -> None:
 
 def failed(r: Record) -> int:
     """The found results whose check failed."""
-    return sum(p["ended"] != "accepted" for p in of(r, "found"))
+    return sum(1 for p in of(r, "found") if p["ended"] != "accepted")
 
 
 def fell(r: Record) -> bool:
