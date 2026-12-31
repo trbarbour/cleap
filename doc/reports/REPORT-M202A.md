@@ -25,7 +25,7 @@ In `let y := (let z := free; z ≤ 7 &> z); y + y` the unknown `z` belongs to th
 
 All 175 texts of the search were read back and are right. 15 have other words than step M202's private command: the alternatives that are read as they were written come first now, so another result may be shown.
 
-Two requests in older tests had stayed open and have a result now, `inner` in `M178Tests` and `hidden` in `M190Tests`. Both are right.
+Three requests in older tests had stayed open and have a result now: `inner` in `M178Tests`, for one value also in `M179Tests`, and `hidden` in `M190Tests`. All are right.
 
 ## 3. Times
 
