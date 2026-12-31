@@ -2,9 +2,9 @@ import Cleap.Bridge.M167Repair
 import Cleap.Bridge.M182Retry
 
 /-!
-# Cleap.Bridge.M167Seek: looking for the repair of one chosen input (steps M167 and M189A)
+# Cleap.Bridge.M167Seek: looking for the repair of one chosen input (steps M167, M189A and M199A)
 
-doc/TASK-LEAN-AFTER-1258.md M167; doc/reports/REPORT-M167.md. `seek` asks `#logic_neg_find`'s own searches, with the command's limits (`M182Retry.find`), about rows with one open input. It is a program without effects and is trusted in nothing:
+doc/TASK-LEAN-AFTER-1258.md M167; doc/reports/REPORT-M167.md. `seek` asks `#logic_neg_find`'s own searches, with the command's limits (`M182Retry.look`), about rows with one open input. It is a program without effects and is trusted in nothing:
 `M167Repair.answer?` checks what it proposes, and `repair` lets the kernel check the statement. `#logic_neg_find` uses `seek` for an input that the user names (step M167A).
 
 1. **Is there any plan in this direction?** If not, the answer is `never`.
@@ -41,9 +41,9 @@ def Question.within (q : Question) (d : Nat) : Bound := match q.side with
   | .atLeast => ⟨0, .atMost, q.today + d⟩
   | .atMost => ⟨0, .atLeast, (q.today : Int) - d⟩
 
-/-- One question: with every number in this range, or with every number in this direction. A small second search follows after a missed division (step M189A). -/
+/-- One question: with every number in this range, or with every number in this direction. It is the plain reply's search: each row is divided by its common divisor first (step M199A), and a small second search follows after a missed division (step M189A). -/
 def Question.ask (q : Question) (lim : M92Joint.Limits) (range : Option Nat) : NegFind.Found :=
-  M182Retry.find q.n (q.rows ++ (reach q.side q.today :: (range.map q.within).toList).map (Bound.row q.n (q.n - 1))) lim
+  (M182Retry.look q.n (q.rows ++ (reach q.side q.today :: (range.map q.within).toList).map (Bound.row q.n (q.n - 1))) lim ()).1
 
 /-- A plan: how far away, and the private numbers, the outermost first. -/
 structure Plan where
