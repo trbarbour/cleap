@@ -13,7 +13,7 @@
 # Step CA1 adds the routes: the core is checked in three modes from the same text, one option apart, compiled where the
 # backend allows it, and run; answers and generated code must be those in agda/expected. CI's job `agda` runs each part
 # on a machine of its own, those that its matrix lists, but for `roots`, which the jobs `agda-roots` and `agda-verdict` do on
-# three (they must be PARTS: scripts/change_routes.py), and nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
+# four (they must be PARTS: scripts/change_routes.py), and nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
 STUDIES=(studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 studies10 studies11)     # these share the studies, one directory for each step
 PARTS=(modules studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 studies10 studies11 clients generator collision routes roots)

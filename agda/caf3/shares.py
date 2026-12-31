@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""The audit of the Agda study by two jobs and a verdict, as CI runs it (doc/reports/REPORT-CAF8.md).
+"""The audit of the Agda study by three jobs and a verdict, as CI runs it (doc/reports/REPORT-CAF8.md).
 
-    shares.py collect SHARE FILE                                       the evidence for the roots of share 1 or 2
-    shares.py verdict FILE FILE [--base REVISION] [--result FILE]      the gate, with that evidence
+    shares.py collect SHARE FILE                                       the evidence for the roots of share 1, 2 or 3
+    shares.py verdict FILE FILE FILE [--base REVISION] [--result FILE] the gate, with that evidence
     shares.py show                                                     the roots of each share
 
-By hand, `gate.py check` does all of it in one run: CI's three jobs only end sooner. Each command works on the commit of the
-checkout that it lies in, and derives for itself which roots are in which share. So the jobs need nothing of each other but the two
+By hand, `gate.py check` does all of it in one run: CI's four jobs only end sooner. Each command works on the commit of the
+checkout that it lies in, and derives for itself which roots are in which share. So the jobs need nothing of each other but the
 files, and each has Agda check all that its roots reach.
 
-The verdict is gate.py's, with all its rules. Only the evidence comes from two runs of the collector and not from one. It is believed if
+The verdict is gate.py's, with all its rules. Only the evidence comes from three runs of the collector and not from one. It is believed if
   - there is one file for each share, about the commit and the tree of agda/ that the verdict has itself;
   - each is about exactly the roots that the verdict puts in that share, and was made with the toolchain that the commit pins;
   - each is what the gate accepts from the collector;
-  - the two agree on every module that both describe.
-One run of Agda also refuses two modules that bind the same builtin. Two runs can't see that, and needn't: no audited module may
+  - they agree on every module that two of them describe.
+One run of Agda also refuses two modules that bind the same builtin. Separate runs can't see that, and needn't: no audited module may
 bind one at all, and each run reports those that do.
 
 Exit codes are the gate's: 0 passed, 1 findings, 2 no verdict.
@@ -22,6 +22,7 @@ Exit codes are the gate's: 0 passed, 1 findings, 2 no verdict.
 from __future__ import annotations
 
 import argparse
+import functools
 import io
 import json
 import os
@@ -42,7 +43,7 @@ import gate                                                     # noqa: E402
 from gate import INVENTORY, ROOTS, Evidence, NoVerdict          # noqa: E402
 
 REPO: Final = HERE.parent.parent
-SHARES: Final = (1, 2)          # CI's job `agda-roots` has one machine for each: scripts/change_routes.py compares the two lists
+SHARES: Final = (1, 2, 3)       # CI's job `agda-roots` has one machine for each: scripts/change_routes.py compares the two lists
 FORMAT: Final = "agda-roots-1"
 Shares = tuple[tuple[str, ...], ...]
 IMPORT: Final = re.compile(r"^\s*(?:open\s+)?import\s+(\S+)", re.M)
@@ -221,7 +222,7 @@ def believed(source: tuple[str, str], shares: Shares, toolchain: Callable[[], st
             wrong.append(f"share {r.share}: {e}")
     if wrong:
         raise NoVerdict("; ".join(wrong))
-    return parts[0] if len(parts) == 1 else joined(parts[0], parts[1])
+    return functools.reduce(joined, parts)
 
 
 def joined(one: Evidence, two: Evidence) -> Evidence:
