@@ -21,7 +21,7 @@ def line (e : TermElabM Term) (x : Name) (lim : M92Joint.Limits := NegFind.comma
   let i ← NegFind.Change.named a x
   let text (c : Option M180Seek.Changed) := (c.map (·.text (toString x))).getD "not read"
   let now := text (← M180Seek.change a i lim)
-  unless text (← M189Retry.change M189Retry.retry a i lim) = now do throwError "the copy says something else"
+  unless text (← M189Retry.change M189Retry.whole a i lim) = now do throwError "the copy says something else"
   let before := text (← M189Retry.change M189Retry.plain a i lim)
   logInfo (if before = now then m!"both: {now}" else m!"before: {before}\nnow: {now}")
 
@@ -89,7 +89,7 @@ def told : NegFind.Found → Char
   | .no _ => 'n'
   | .stopped _ => '-'
 
-/-- The first search alone, the command's search for a change, the search of the plain reply, and whether the first miss is one for a second search. -/
+/-- The first search alone, with a second one after it, the command's search, and whether the first miss is one for a second search. -/
 def ends (n : Nat) (gs : List Con) : String × Bool :=
   let lim := NegFind.commandLimits
   (String.ofList [told (M189Retry.plain n gs lim), told (M189Retry.retry n gs lim), told (M189Retry.whole n gs lim)], M182Retry.missed (M144Stops.look n gs lim ()).2)
@@ -140,8 +140,8 @@ example : ¬ M189Retry.Keeps M189Retry.plain fun _ _ _ => .stopped .limit := fun
 
 /-- info: 'Cleap.Bridge.M189Retry.retry_keeps' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms M189Retry.retry_keeps
-/-- info: 'Cleap.Bridge.M189Retry.one_retry' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms M189Retry.one_retry
+/-- info: 'Cleap.Bridge.M189Retry.one_whole' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms M189Retry.one_whole
 /-- info: 'Cleap.Bridge.M182Retry.find_keeps' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms M182Retry.find_keeps
 /-- info: 'Cleap.Bridge.M189Retry.one_keeps' depends on axioms: [propext] -/

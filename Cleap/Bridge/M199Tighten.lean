@@ -1,7 +1,7 @@
 import Cleap.Bridge.M189Retry
 
 /-!
-# Cleap.Bridge.M199Tighten: guards divided before the first search for a change of an input (step M199, an experiment)
+# Cleap.Bridge.M199Tighten: guards divided before the first search for a change of an input (steps M199 and M199A)
 
 doc/TASK-LEAN-AFTER-1508.md M199; doc/reports/REPORT-M199.md. `#logic_neg_find (changing := x)` searches the guards as written, with `x` as one more unknown. Here each guard is first divided by the common divisor of its coefficients (`M174Divide.tight`), as
 for the plain reply. `x` has a coefficient too, so the divisor may be another one once a number is put in for `x`.
@@ -11,7 +11,7 @@ for the plain reply. `x` has a coefficient too, so the divisor may be another on
 * `asked_sol`: a question about a range has the same solutions, with its bounds. `whole_plain`, `one_plain`: **where no guard has a common divisor, the search for a change is the same one, question by question.**
 * `fits`: two checked answers never contradict each other, whichever search proposed them. Each is checked on the written query, so the term, the number and its minimality don't depend on the division.
 
-`M189Retry.whole` is the search with the division. The command doesn't read this module.
+`M189Retry.whole` is the search with the division, and the command's since step M199A (`M189Retry.one_whole`). `M189Retry.retry` is the one before. The command doesn't read this module.
 -/
 
 namespace Cleap.Bridge.M199Tighten
@@ -174,9 +174,8 @@ theorem narrow_same {f g : Finder} {q : Question} {lim : Limits} (h : ∀ range,
     unfold narrow
     simp only [h, narrow_same h first fuel]
 
-/-- **So is the search in one direction of one alternative**, with all its questions. -/
-theorem one_plain {q : Question} (h : ∀ c ∈ q.rows, gcds c.cs ≤ 1) (lim : Limits) (hi : Option Nat) : one whole q lim hi = M180Seek.one q lim hi := by
-  rw [← M189Retry.one_retry]
+/-- **So is the search in one direction of one alternative**, with all its questions: step M199A changed nothing there. -/
+theorem one_plain {q : Question} (h : ∀ c ∈ q.rows, gcds c.cs ≤ 1) (lim : Limits) (hi : Option Nat) : one whole q lim hi = one retry q lim hi := by
   unfold one
   simp only [whole_plain h, narrow_same (whole_plain h lim)]
 
