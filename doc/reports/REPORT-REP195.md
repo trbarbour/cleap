@@ -1,6 +1,6 @@
 # Report: step REP195 (one order of each absent list for all faces)
 
-31 December 2026 · Claude for Timothy Barbour · Brief REP195 in `doc/TASK-LEAN-AFTER-1570.md` (PR 1635) · Base BASEBASE · Lean 4.36.0 · Library `Cleap/Bridge/REP195Orders.lean`, tests `Cleap/Tests/REP195Count.lean` · Trace [REP195](../trace/REP195.md)
+31 December 2026 · Claude for Timothy Barbour · Brief REP195 in `doc/TASK-LEAN-AFTER-1570.md` (PR 1635) · Base `e09f24f230f2c1b1ced7ee339ba192b522900799` (#1659) · Lean 4.36.0 · Library `Cleap/Bridge/REP195Orders.lean`, tests `Cleap/Tests/REP195Count.lean` · Trace [REP195](../trace/REP195.md)
 
 ## 1. Answer
 
