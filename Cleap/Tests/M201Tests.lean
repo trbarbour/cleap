@@ -1,11 +1,11 @@
 import Cleap.Bridge.M180Client
 import Cleap.Bridge.M201Client
-import Cleap.Bridge.M201Explain
+import Cleap.Bridge.NegFind
 
 /-!
-# Cleap.Tests.M201Tests: how much is excluded where an alternative's result is a sum (step M201)
+# Cleap.Tests.M201Tests: how much is excluded where an alternative's result is a sum (steps M201 and M201A)
 
-doc/TASK-LEAN-AFTER-1508.md M201; doc/reports/REPORT-M201.md. The explanations are computed again in each build. `scripts/m201` has all 66 answers that step M191A left open and more, and reads the texts back.
+doc/TASK-LEAN-AFTER-1508.md M201; doc/reports/REPORT-M201.md, doc/reports/REPORT-M201A.md. The explanations are computed again in each build. `scripts/m201` has all 66 answers that step M191A left open and more, and reads the texts back.
 -/
 
 open Cleap.Source (Total Derives Val)
@@ -16,20 +16,9 @@ namespace Cleap.Tests.M201Tests
 
 /-! ## Explanations
 
-One of the 66: `x` from `6x = 6`, or `x + x`. The step before said nothing of the query, since it couldn't read the second alternative. -/
+One of the 66: `x` from `6x = 6`, or `x + x`. Step M191 said nothing of the query, since it couldn't read the second alternative. -/
 
 def runS : RunReport M180Client.boxes.ctx M180Client.boxes.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
-/--
-info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueGuard, outsideImage); witnessed at the canonical valuation of the input)
-reason: each of the 2 alternatives excludes it:
-  alternative 1 (left): the one preimage 3 of the private unknown fails guard 2: 6 * x = size (6 * 3 = 6) is false
-  alternative 2 (right): no preimage: every result at this input is a multiple of 2
-cuts of the round, beside the outcome: budget cut at stage 2
-how much is excluded isn't said, since not every alternative's evidence can be read:
-  alternative 2 (outsideImage): the evidence goes over the numbers that give this one value, so it is about no other
--/
-#guard_msgs in
-#logic_neg_show (explaining) M180Client.boxes.reply (Request.value (M180Client.boxes.input 6) (.ofNat 3)) runS
 /--
 info: certified: this value is excluded, by the rule alternatives (tree alternatives(valueGuard, outsideImage); witnessed at the canonical valuation of the input)
 reason: each of the 2 alternatives excludes it:
@@ -49,7 +38,7 @@ alternative 2 of 2: none is 3, whatever its guards say
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m201_show M180Client.boxes.reply (Request.value (M180Client.boxes.input 6) (.ofNat 3)) runS
+#logic_neg_show (explaining) M180Client.boxes.reply (Request.value (M180Client.boxes.input 6) (.ofNat 3)) runS
 
 /-! **Opposed.** `a + a` from 8 on, or `a` up to 2: the first excludes 6 and less, the second 6 and more. Together that is 6 alone. -/
 /--
@@ -72,7 +61,7 @@ alternative 2 of 2: none is 6 or more, by guard 1 (guard 2 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m201_show opposed.reply (Request.value (opposed.input 4 2) (.ofNat 6)) runO
+#logic_neg_show (explaining) opposed.reply (Request.value (opposed.input 4 2) (.ofNat 6)) runO
 
 /-! **`x + y` isn't `x + x`.** For 5 the first is bounded by both of its guards, and the second can't be odd. -/
 /--
@@ -98,7 +87,7 @@ alternative 2 of 2: none is 5, whatever its guards say
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m201_show beside.reply (Request.value (beside.input 1) (.ofNat 5)) runB
+#logic_neg_show (explaining) beside.reply (Request.value (beside.input 1) (.ofNat 5)) runB
 
 /-! **Another name for `x`** is still `x`: `x + same` can't be odd, but `x + y` can, and there two guards say that it is more than 5. -/
 /--
@@ -124,7 +113,7 @@ alternative 2 of 2: none is 5 or less, by guards 1 and 2 (guards 3 and 4 of the 
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m201_show twin.reply (Request.value (twin.input 2) (.ofNat 5)) runT
+#logic_neg_show (explaining) twin.reply (Request.value (twin.input 2) (.ofNat 5)) runT
 
 /-! **A guard after a name, and a guard before the choice** have their own places. -/
 /--
@@ -147,7 +136,7 @@ alternative 2 of 2: none is 6 or less, by guard 1 (guard 3 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m201_show later.reply (Request.value (later.input 2) (.ofNat 6)) runL
+#logic_neg_show (explaining) later.reply (Request.value (later.input 2) (.ofNat 6)) runL
 /--
 info: certified: this value is excluded, by the rule alternatives (tree alternatives(fibreCover(guard 1), valueClash(guard 2, private numbers at least 1, 0)); witnessed at the canonical valuation of the input)
 reason: each of the 2 alternatives excludes it:
@@ -172,7 +161,7 @@ alternative 2 of 2: none is 2 or less, by guard 2:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m201_show before.reply (Request.value (before.input 1) (.ofNat 2)) runF
+#logic_neg_show (explaining) before.reply (Request.value (before.input 1) (.ofNat 2)) runF
 
 /-! **Partly outside.** The second result adds a `match`. Its guards leave no result, so its value isn't needed. -/
 /--
@@ -196,7 +185,7 @@ alternative 2 of 2: no result, by guards 1 and 2 (guards 2 and 3 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m201_show partly.reply (Request.value (partly.input 3) (.ofNat 4)) runP
+#logic_neg_show (explaining) partly.reply (Request.value (partly.input 3) (.ofNat 4)) runP
 
 /-! **Not enough evidence**: the table has none about three unknowns, or about `3x`. Nothing is searched for, and nothing is said. -/
 /--
@@ -206,7 +195,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said: the table has no evidence at this request
 -/
 #guard_msgs in
-#m201_show many.reply (Request.value (many.input 2) (.ofNat 5)) runM
+#logic_neg_show (explaining) many.reply (Request.value (many.input 2) (.ofNat 5)) runM
 /--
 info: unanswered: no rule of the table applies (the checker is exact for the table at this input)
 reason: alternative 1 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
@@ -214,7 +203,36 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said: the table has no evidence at this request
 -/
 #guard_msgs in
-#m201_show named.reply (Request.value (named.input 1) (.ofNat 1)) runN
+#logic_neg_show (explaining) named.reply (Request.value (named.input 1) (.ofNat 1)) runN
+
+/-! ## Wrong evidence, for `opposed` at 4 and 2 and the number 6
+
+The kernel's check counts the pieces. Exchanged pieces don't fit, and evidence of another kind isn't turned into a tree where the sum can have the value. -/
+
+open Lean Meta Elab in
+/-- The explanation with other evidence. -/
+def damaged (change : List ValRule.LineCert → List ValRule.LineCert) : TermElabM Unit := do
+  match ← M191Explain.explained (← NegShow.ask (← `(opposed.reply (Request.value (opposed.input 4 2) (.ofNat 6)) runO))) change with
+  | .ok x => logInfo x.text
+  | .error w => logInfo w.text
+
+/--
+info: how much is excluded isn't said: there isn't one piece of evidence for each alternative
+-/
+#guard_msgs in
+run_elab damaged (·.dropLast)
+/--
+info: how much is excluded isn't said: there isn't one piece of evidence for each alternative
+-/
+#guard_msgs in
+run_elab damaged fun cs => cs ++ cs
+/--
+info: how much is excluded isn't said, since not every alternative's evidence can be read:
+  alternative 1 (guardsCycle): the guards contradict one another in a cycle, and that may take exact integer bound tightening, which adding up guards can't show
+  alternative 2 (guardsCycle): the guards contradict one another in a cycle, and that may take exact integer bound tightening, which adding up guards can't show
+-/
+#guard_msgs in
+run_elab damaged fun cs => cs.map fun _ => .guardsCycle 0 [0, 1]
 
 /-! ## What is read of a sum -/
 
