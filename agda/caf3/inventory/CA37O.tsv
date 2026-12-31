@@ -1,0 +1,13 @@
+# Step CA37O. ../gate.py explains the kinds.
+driver	ca37o/Main.agda	--cubical-compatible	CA37O.Program as a program; what ca37o/run.py compares, counts and times
+library	ca37o/ca37o.agda-lib	name: cleap-agda-ca37o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37O/Against.agda	--safe --cubical-compatible
+core-root	clients/CA37O/Bounded.agda	--safe --cubical-compatible
+core-root	clients/CA37O/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37O/Costs.agda	--safe --cubical-compatible
+support-root	clients/CA37O/Program.agda	--safe --cubical-compatible	reads limits, a largest number and a policy as a list of numbers, and prints the grant or the transcript with the steps and operations of each call; what ca37o/run.py compares, counts and times when compiled
+core-root	clients/CA37O/Reader.agda	--safe --cubical-compatible
+core-root	clients/CA37O/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA37O/OneLess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37O/TooLargeAsNone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37O/TooLargeAsUndecided.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

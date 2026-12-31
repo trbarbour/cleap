@@ -1,0 +1,6 @@
+clients/CA37O/Bounded.agda
+clients/CA37O/Costs.agda
+clients/CA37O/Against.agda
+clients/CA37O/Reader.agda
+clients/CA37O/Right.agda
+clients/CA37O/Controls.agda
