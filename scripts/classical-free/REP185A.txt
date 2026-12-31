@@ -1,0 +1,15 @@
+# Step REP185A (doc/TASK-LEAN-AFTER-1508.md, REP185): no table for seven fields has the empty list and three absent ones.
+Cleap/Bridge/REP185ARoute.lean
+Cleap/Bridge/REP185AStates.lean
+Cleap/Bridge/REP185ATable.lean
+Cleap/Tests/REP185ACheck.lean
+Cleap/Tests/REP185ACover.lean
+Cleap/Tests/REP185AData.lean
+Cleap/Tests/REP185ANone.lean
+Cleap/Tests/REP185ASearch0.lean
+Cleap/Tests/REP185ASearch1.lean
+Cleap/Tests/REP185ASearch2.lean
+Cleap/Tests/REP185ASound.lean
+Cleap/Tests/REP185ASteps0.lean
+Cleap/Tests/REP185ASteps1.lean
+Cleap/Tests/REP185ASteps2.lean
