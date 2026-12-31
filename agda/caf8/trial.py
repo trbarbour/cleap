@@ -10,6 +10,7 @@ Exit codes: 0 as expected, 1 not.
 from __future__ import annotations
 
 import argparse
+import io
 import os
 import re
 import resource
@@ -21,6 +22,7 @@ import threading
 import time
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stderr
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final
@@ -288,6 +290,12 @@ def faults() -> int:
             o.write_text(replace(r, toolchain=a.toolchain[:-5] + "x.drv").text(), encoding="utf-8")
         expect("the same other toolchain in both", verdict(*odd), 2, "share 1 was collected with another toolchain than this commit's")
         expect("made from another tree", with_second(replace(b, tree="0" * 40)), 2, "share 2 was collected from another commit")
+        # It says what it is at, and that changes nothing in what the command gives.
+        said_so = io.StringIO()
+        with redirect_stderr(said_so):
+            w = shares.watched(["sh", "-c", "echo out; echo err >&2; sleep 1; exit 3"], dict(os.environ), 0.3)
+        expect("a job says what it is at", (w.returncode, said_so.getvalue()), 3, "sleep 0 s")
+        expect("and its output is whole", (w.returncode, repr((w.stdout, w.stderr))), 3, repr(("out\n", "err\n")))
         # A job is killed: no file, and so no verdict.
         late = at / "late.json"
         job = subprocess.Popen(shares_py(repo, "collect", "2", str(late)), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)

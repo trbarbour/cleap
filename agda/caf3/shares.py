@@ -31,6 +31,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -179,6 +180,42 @@ def toolchain_of(agda: Path) -> str:
     return name
 
 
+def busy(top: int) -> str:
+    """The two processes below `top` with the most processor time, from /proc: name, seconds and MB. It is only for whoever reads the log."""
+    found: dict[int, tuple[int, str, float, int]] = {}
+    for p in Path("/proc").iterdir():
+        if p.name.isdigit():
+            try:
+                name, _, rest = (p / "stat").read_text().partition("(")[2].rpartition(")")
+            except OSError:         # it has ended meanwhile
+                continue
+            f = rest.split()
+            found[int(p.name)] = int(f[1]), name, (int(f[11]) + int(f[12])) / os.sysconf("SC_CLK_TCK"), int(f[21]) * os.sysconf("SC_PAGE_SIZE") >> 20
+
+    def is_below(pid: int) -> bool:
+        while pid in found and pid != top:
+            pid = found[pid][0]
+        return pid == top
+    most = sorted((x for pid, x in found.items() if is_below(pid)), key=lambda x: -x[2])[:2]
+    return ", ".join(f"{name} {seconds:.0f} s {mb} MB" for _, name, seconds, mb in most) or "no process"
+
+
+def watched(command: Sequence[str], env: Mapping[str, str], every: float) -> subprocess.CompletedProcess[str]:
+    """Runs it to its end, and says every so many seconds what it is at. Its own output comes whole and at the end, so without this a job
+    that is stopped at CI's limit leaves nothing to tell slow work from a download that hangs."""
+    begin = time.monotonic()
+    with subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as p:
+        while True:
+            try:
+                out, err = p.communicate(timeout=every)
+                return subprocess.CompletedProcess(command, p.returncode, out, err)
+            except subprocess.TimeoutExpired:
+                print(f"after {time.monotonic() - begin:.0f} s: {busy(p.pid)}", file=sys.stderr, flush=True)
+            except BaseException:
+                p.kill()
+                raise
+
+
 def collect(share: int) -> Collected:
     """On a copy of the commit's own files, so nothing that lies in the checkout is there, such as interfaces."""
     commit, tree = source_of(REPO)
@@ -191,7 +228,7 @@ def collect(share: int) -> Collected:
         if not roots:
             return Collected(share, commit, tree, name, roots, 0, "", "")       # the study has a single root
         env = {k: v for k, v in os.environ.items() if k != "CLEAP_AGDA_CAF3"}
-        r = subprocess.run([str(agda / "caf3/audit.sh"), *roots], env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        r = watched([str(agda / "caf3/audit.sh"), *roots], env, 60)
     return Collected(share, commit, tree, name, roots, r.returncode, r.stdout, "\n".join(r.stderr.splitlines()[-40:]))
 
 
