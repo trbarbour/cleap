@@ -1,0 +1,13 @@
+# Step CA37D. ../gate.py explains the kinds.
+driver	ca37d/Main.agda	--cubical-compatible	prints what CA37D.Program says of each line, for the comparison, the counts and the times
+library	ca37d/ca37d.agda-lib	name: cleap-agda-ca37d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37D/Accounts.agda	--safe --cubical-compatible
+core-root	clients/CA37D/Client.agda	--safe --cubical-compatible
+core-root	clients/CA37D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37D/Own.agda	--safe --cubical-compatible
+support-root	clients/CA37D/Program.agda	--safe --cubical-compatible	prints the limits by region, the paid questions and what each region paid, for the comparison, the counts and the times
+core-root	clients/CA37D/Right.agda	--safe --cubical-compatible
+core-root	clients/CA37D/Turns.agda	--safe --cubical-compatible
+refused	test/refused/CA37D/BlockedStaysOpen.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37D/NotPaidByEach.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37D/TwicePlaced.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
