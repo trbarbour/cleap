@@ -1,0 +1,17 @@
+# Step REP186 (doc/TASK-LEAN-AFTER-1508.md, REP186): four absent lists for seven fields leave two fields that two of them lack.
+Cleap/Bridge/REP186Faces.lean
+Cleap/Bridge/REP186Fast.lean
+Cleap/Tests/REP186Check.lean
+Cleap/Tests/REP186Data.lean
+Cleap/Tests/REP186Four.lean
+Cleap/Tests/REP186Joined.lean
+Cleap/Tests/REP186Search0.lean
+Cleap/Tests/REP186Search1.lean
+Cleap/Tests/REP186Search2.lean
+Cleap/Tests/REP186Search3.lean
+Cleap/Tests/REP186Sound.lean
+Cleap/Tests/REP186Tried0.lean
+Cleap/Tests/REP186Tried1.lean
+Cleap/Tests/REP186Tried2.lean
+Cleap/Tests/REP186Tried3.lean
+Cleap/Tests/REP186Words.lean
