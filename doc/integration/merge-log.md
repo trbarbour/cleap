@@ -2422,6 +2422,40 @@ Reading it:
 - **The Agda study jobs keep their distance from the limit.** The longest took 1,502 of its 1,800 seconds, with eleven jobs; the others that were looked at stayed under 1,430.
 - **A must-fail file can be refused for a wrong reason.** #1556 failed one job because an error message of 300 kB didn't fit into the environment of `grep`: in `agda/scripts/check.sh` the variable `out` has a name that Nix exports. This can only refuse too much. The message was shortened; the variable should get another name in a later change.
 
+### 3.31 The round of PRs 1570 and 1571 (30 and 31 December), from the API
+
+`scripts/merge-log.py`, for the changes that landed from #1562 to #1631, in landing order. 61 changes landed between 11:15 UTC on 30 December and 06:15 UTC on 31 December. The first is the log of the round before, seven are choices of Tim's between the two rounds, and the round itself began at 19:46. 30 landed alone, the others in the shared tests below, all with `scripts/batch_pilot.py`. The list was compared with the first-parent history of `main`: no landing is missing. The script's table of 26 columns isn't copied here.
+
+| | 3.30 | now |
+|---|---:|---:|
+| changes | 47 | 61 |
+| landings an hour, from the start of the round | 7 | 5 (from 19:46 UTC) |
+| first ready to landing, median, min | 46 | 78 |
+| the same, longest, min | 92 | 234 |
+| landed within 45 min of the first readiness | 23 of 47 | 19 of 61 |
+| ready changes in the queue, at most | 20 | 23 |
+| runner minutes on the change's own last run, median | 33 | 34 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #1575, #1578, #1581 | 30 Dec 20:58 | 23 | 33 | 9 | 1 | 23, 55 | 49 |
+| #1579, #1585, #1587, #1588, #1590 | 30 Dec 21:42 | 22 | 54 | 1 | 1 | 22, 93 | 31 |
+| #1576, #1577, #1580, #1582, #1589, #1593 | 30 Dec 22:56 | 27 | 94 | -1 | 1 | 27, 168 | 25 |
+| #1592, #1600, #1604, #1603, #1607, #1608 | 30 Dec 23:25 | 19 | 66 | -8 | 1 | 19, 106 | 27 |
+| #1584, #1586, #1594, #1596, #1601, #1602, #1598, #1605 | 30 Dec 23:45 | 29 | 166 | -5 | 1 | 29, 260 | 11 |
+| #1606, #1610, #1614 | 31 Dec 00:15 | 29 | 51 | 2 | 1 | 29, 78 | 31 |
+| #1615, #1618 (red) | 31 Dec 01:29 | 19 | 10 | 9 | 3 | 27, 26 | - |
+
+Reading it:
+
+- **The waits are longer for two reasons, both of them limits of our own checks.** From 21:21 to 23:25 UTC no Agda package landed, because the first of the two `agda-roots` jobs took 1,675 of its 1,800 seconds on the first run of #1586, and 1,624 on #1605. The queue waited for a division by newer times (#1599). In the three shared tests after it the longer job took at most 1,461 seconds. #1623 adds a third job. Its first landing test ended red at 04:16 UTC, because the new job stood at its limit of 30 minutes; the same commit took 923 seconds when it ran again. Its log couldn't tell a slow machine from a program that stood still, so each of these jobs now says every minute what it does. #1623 landed 234 minutes after it was first ready, the longest wait of the round. In its test the longest part took 1,177 seconds.
+- **One shared test was red, the second since the pilot began.** #1615 and #1618 were sound. The list of example modules that the build writes had 1,636 rows with both, and Lean's recursion limit ends one list literal between 1,630 and 1,632 (run 52879227041). #1618 failed alone as well. Since #1626 (step I49) the build writes the list in blocks. By the stop rule no more groups are made after that until Tim decides, so the changes after 01:37 UTC landed one at a time: 12 in 278 minutes.
+- **The seven shared tests** took 176 minutes of the queue, against about 786 one after the other by the pilot's estimate. The red one is among them.
+- **A must-fail file with a long message can pass now.** #1586 met the fault that 3.30 names; #1611 (step I48) repairs `agda/scripts/check.sh`.
+- **The second kernel's trials share the machines.** The third trial was stopped at 20:46 to leave six machines to the round, and started again after it. One start lost its machine after 54 minutes, without a verdict.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
