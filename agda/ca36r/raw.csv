@@ -1,0 +1,533 @@
+round,request,way,elapsed ms,allocated MB
+1,one ring of four,"direct, nothing empty",5.139,9.554
+1,9 blocks that all share something,"then this step, at most 3 fours",72.624,102.289
+1,the ordinary limits meet: 24 blocks in 16 regions,"direct, nothing empty",11.513,43.669
+1,12 rings,this step alone,94.647,130.040
+1,one ring of four,this step alone,3.640,5.474
+1,7 blocks that all share something,"then this step, at most 3 fours",23.148,31.668
+1,the same with long hidden names,"direct, nothing empty",4451.059,12567.044
+1,7 blocks that all share something,"then this step, by frequency",31.782,47.102
+1,16 fours with a common triple,this step alone,24.786,46.788
+1,12 rings,the client,210.301,351.090
+1,one ring of four,"then this step, by the oldest three",6.004,6.139
+1,7 blocks that all share something,"then this step, fresh joins",33.383,57.407
+1,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by frequency",8.472,11.929
+1,9 blocks that all share something,"then this step, by frequency",89.783,187.253
+1,the same with long hidden names,"then this step, by the oldest three",1276.023,6007.860
+1,4 rings,this step alone,17.323,24.295
+1,12 rings,the client with all probes,207.009,351.126
+1,12 fives in which four share something,"then this step, fresh joins",432.131,739.400
+1,9 blocks that all share something,the client,45.785,90.389
+1,16 fours with a common triple,"direct, nothing empty",24.440,113.310
+1,start and stop,-,0.943,0.073
+1,16 fours with a common triple,"then this step, by frequency",56.054,84.632
+1,12 rings,"then this step, by frequency",223.131,372.846
+1,9 blocks that all share something,"direct, nothing empty",12371.453,31068.567
+1,16 fours with a common triple,"then this step, fresh joins",58.707,89.242
+1,one ring of four,"then this step, at most 3 fours",4.519,6.170
+1,12 fives in which four share something,"then this step, by the oldest three",446.768,739.400
+1,the ordinary limits meet: 24 blocks in 16 regions,"then this step, at most 3 fours",6.509,11.925
+1,4 rings,"then this step, by frequency",20.723,36.844
+1,the ordinary limits meet: 24 blocks in 16 regions,the client,5.459,11.926
+1,the same with long hidden names,the client with all probes,1149.187,5867.344
+1,16 fours with a common triple,"then this step, by the oldest three",61.030,81.724
+1,12 fives in which four share something,"direct, nothing empty",88.215,417.454
+1,12 fives in which four share something,the client,439.909,718.319
+1,the same with long hidden names,"then this step, at most 3 fours",1203.023,5935.927
+1,9 blocks that all share something,the client with all probes,47.772,90.426
+1,one ring of four,"then this step, fresh joins",4.283,6.405
+1,7 blocks that all share something,the client with all probes,14.091,27.269
+1,the same with long hidden names,"then this step, fresh joins",1487.723,7257.457
+1,12 rings,"direct, nothing empty",54.692,267.627
+1,the same with long hidden names,the client,1128.761,5867.191
+1,7 blocks that all share something,"then this step, by the oldest three",23.589,45.234
+1,12 rings,"then this step, at most 3 fours",223.998,360.625
+1,12 fives in which four share something,the client with all probes,832.312,1051.188
+1,4 rings,"then this step, fresh joins",21.693,37.371
+1,the ordinary limits meet: 24 blocks in 16 regions,this step alone,4.083,9.633
+1,4 rings,"then this step, by the oldest three",26.974,36.442
+1,12 rings,"then this step, fresh joins",256.519,371.250
+1,12 fives in which four share something,this step alone,113.895,204.938
+1,9 blocks that all share something,"direct, every choice",8280.550,31068.826
+1,one ring of four,the client,3.671,5.058
+1,16 fours with a common triple,the client with all probes,41.613,73.858
+1,12 fives in which four share something,"then this step, at most 3 fours",497.514,739.395
+1,the same with long hidden names,"then this step, by frequency",1245.739,6010.769
+1,16 fours with a common triple,"then this step, at most 3 fours",56.597,78.845
+1,9 blocks that all share something,"then this step, by the oldest three",79.996,179.053
+1,the ordinary limits meet: 24 blocks in 16 regions,"then this step, fresh joins",5.793,11.929
+1,4 rings,"direct, nothing empty",13.678,51.374
+1,12 rings,"then this step, by the oldest three",236.594,369.559
+1,one ring of four,the client with all probes,3.523,5.095
+1,4 rings,"then this step, at most 3 fours",22.882,35.798
+1,9 blocks that all share something,this step alone,58.175,167.205
+1,9 blocks that all share something,"then this step, fresh joins",106.457,257.841
+1,one ring of four,"direct, every choice",6.423,9.554
+1,12 fives in which four share something,"then this step, by frequency",428.946,739.400
+1,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by the oldest three",5.904,11.929
+1,7 blocks that all share something,"direct, every choice",180.317,777.413
+1,16 fours with a common triple,the client,41.090,73.706
+1,7 blocks that all share something,this step alone,16.090,40.615
+1,4 rings,the client,18.833,31.609
+1,7 blocks that all share something,the client,13.903,27.232
+1,one ring of four,"then this step, by frequency",4.271,6.174
+1,the same with long hidden names,this step alone,1140.333,5963.381
+1,the ordinary limits meet: 24 blocks in 16 regions,the client with all probes,7.144,11.930
+1,7 blocks that all share something,"direct, nothing empty",228.815,777.393
+1,4 rings,the client with all probes,16.367,31.645
+2,the ordinary limits meet: 24 blocks in 16 regions,this step alone,4.321,9.633
+2,one ring of four,"then this step, by frequency",4.060,6.174
+2,one ring of four,the client with all probes,3.101,5.095
+2,16 fours with a common triple,"then this step, fresh joins",54.313,89.242
+2,4 rings,"then this step, by the oldest three",20.501,36.442
+2,12 fives in which four share something,"then this step, at most 3 fours",435.697,739.395
+2,12 rings,this step alone,65.512,130.040
+2,12 rings,the client with all probes,200.515,351.126
+2,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by the oldest three",5.684,11.929
+2,4 rings,"then this step, by frequency",20.573,36.844
+2,the same with long hidden names,"then this step, at most 3 fours",1221.844,5935.927
+2,the same with long hidden names,the client,1237.428,5867.191
+2,16 fours with a common triple,"then this step, at most 3 fours",55.008,78.845
+2,12 fives in which four share something,the client,417.103,718.319
+2,7 blocks that all share something,the client with all probes,17.134,27.269
+2,12 rings,"then this step, by frequency",230.517,372.846
+2,9 blocks that all share something,"then this step, by frequency",81.871,187.253
+2,one ring of four,"direct, nothing empty",3.658,9.554
+2,the same with long hidden names,"direct, nothing empty",4463.795,12567.044
+2,the ordinary limits meet: 24 blocks in 16 regions,the client with all probes,8.025,11.930
+2,7 blocks that all share something,"direct, every choice",184.995,777.413
+2,the ordinary limits meet: 24 blocks in 16 regions,the client,5.419,11.926
+2,4 rings,"then this step, at most 3 fours",20.412,35.798
+2,12 rings,"then this step, by the oldest three",230.792,369.559
+2,7 blocks that all share something,"direct, nothing empty",387.702,777.393
+2,4 rings,this step alone,11.682,24.295
+2,9 blocks that all share something,the client with all probes,43.684,90.426
+2,12 rings,"direct, nothing empty",55.348,267.627
+2,9 blocks that all share something,this step alone,57.859,167.205
+2,12 fives in which four share something,the client with all probes,647.323,1051.188
+2,9 blocks that all share something,"direct, every choice",8518.026,31068.826
+2,one ring of four,this step alone,4.324,5.474
+2,one ring of four,"then this step, at most 3 fours",5.446,6.170
+2,the same with long hidden names,"then this step, fresh joins",1477.463,7257.457
+2,16 fours with a common triple,"then this step, by the oldest three",60.635,81.724
+2,the same with long hidden names,the client with all probes,1215.937,5867.344
+2,12 fives in which four share something,"direct, nothing empty",86.712,417.454
+2,the ordinary limits meet: 24 blocks in 16 regions,"direct, nothing empty",10.528,43.669
+2,7 blocks that all share something,"then this step, by the oldest three",23.571,45.234
+2,12 fives in which four share something,"then this step, by the oldest three",429.804,739.400
+2,the same with long hidden names,"then this step, by the oldest three",1275.685,6007.860
+2,12 fives in which four share something,"then this step, by frequency",635.738,739.400
+2,9 blocks that all share something,"then this step, by the oldest three",81.897,179.053
+2,7 blocks that all share something,"then this step, by frequency",25.826,47.102
+2,12 rings,the client,307.736,351.090
+2,9 blocks that all share something,"then this step, at most 3 fours",72.127,102.289
+2,one ring of four,"direct, every choice",3.857,9.554
+2,7 blocks that all share something,this step alone,16.684,40.615
+2,16 fours with a common triple,this step alone,25.970,46.788
+2,4 rings,"direct, nothing empty",12.425,51.374
+2,4 rings,the client,16.531,31.609
+2,16 fours with a common triple,"direct, nothing empty",31.411,113.310
+2,7 blocks that all share something,"then this step, fresh joins",25.459,57.407
+2,16 fours with a common triple,the client with all probes,41.904,73.858
+2,the ordinary limits meet: 24 blocks in 16 regions,"then this step, fresh joins",5.130,11.929
+2,one ring of four,"then this step, by the oldest three",4.108,6.139
+2,4 rings,"then this step, fresh joins",20.990,37.371
+2,the same with long hidden names,"then this step, by frequency",1274.231,6010.769
+2,9 blocks that all share something,"direct, nothing empty",14903.862,31068.567
+2,16 fours with a common triple,"then this step, by frequency",59.646,84.632
+2,12 fives in which four share something,"then this step, fresh joins",466.402,739.400
+2,4 rings,the client with all probes,27.688,31.645
+2,7 blocks that all share something,the client,16.760,27.232
+2,12 rings,"then this step, at most 3 fours",360.192,360.625
+2,12 fives in which four share something,this step alone,112.009,204.938
+2,9 blocks that all share something,"then this step, fresh joins",99.881,257.841
+2,one ring of four,"then this step, fresh joins",6.510,6.405
+2,one ring of four,the client,4.833,5.058
+2,7 blocks that all share something,"then this step, at most 3 fours",26.515,31.668
+2,9 blocks that all share something,the client,50.610,90.389
+2,12 rings,"then this step, fresh joins",232.614,371.250
+2,the ordinary limits meet: 24 blocks in 16 regions,"then this step, at most 3 fours",5.978,11.925
+2,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by frequency",5.907,11.929
+2,16 fours with a common triple,the client,44.316,73.706
+2,start and stop,-,0.919,0.073
+2,the same with long hidden names,this step alone,1229.050,5963.381
+3,12 rings,"then this step, fresh joins",320.042,371.250
+3,9 blocks that all share something,"then this step, by frequency",83.101,187.253
+3,one ring of four,"direct, every choice",3.693,9.554
+3,16 fours with a common triple,"then this step, at most 3 fours",60.183,78.845
+3,7 blocks that all share something,"then this step, by frequency",24.129,47.102
+3,the ordinary limits meet: 24 blocks in 16 regions,"direct, nothing empty",11.341,43.669
+3,the ordinary limits meet: 24 blocks in 16 regions,the client,5.723,11.926
+3,9 blocks that all share something,"then this step, fresh joins",96.419,257.841
+3,12 rings,"direct, nothing empty",56.152,267.627
+3,12 rings,"then this step, by the oldest three",238.476,369.559
+3,4 rings,this step alone,10.755,24.295
+3,9 blocks that all share something,the client with all probes,42.549,90.426
+3,7 blocks that all share something,this step alone,25.222,40.615
+3,4 rings,"direct, nothing empty",13.765,51.374
+3,12 fives in which four share something,this step alone,168.995,204.938
+3,the same with long hidden names,"then this step, at most 3 fours",1258.928,5935.927
+3,one ring of four,the client,4.984,5.058
+3,one ring of four,"then this step, at most 3 fours",4.923,6.170
+3,7 blocks that all share something,"then this step, by the oldest three",30.427,45.234
+3,7 blocks that all share something,the client with all probes,16.852,27.269
+3,7 blocks that all share something,"then this step, at most 3 fours",23.926,31.668
+3,9 blocks that all share something,the client,42.300,90.389
+3,7 blocks that all share something,"direct, every choice",217.653,777.413
+3,9 blocks that all share something,"then this step, at most 3 fours",71.154,102.289
+3,start and stop,-,0.969,0.073
+3,16 fours with a common triple,the client,60.364,73.706
+3,16 fours with a common triple,"direct, nothing empty",37.486,113.310
+3,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by the oldest three",6.262,11.929
+3,one ring of four,the client with all probes,3.672,5.095
+3,12 fives in which four share something,"then this step, by the oldest three",512.499,739.400
+3,the ordinary limits meet: 24 blocks in 16 regions,the client with all probes,8.828,11.930
+3,4 rings,the client with all probes,17.911,31.645
+3,9 blocks that all share something,"direct, every choice",12815.389,31068.826
+3,one ring of four,"direct, nothing empty",6.404,9.554
+3,9 blocks that all share something,"direct, nothing empty",13163.333,31068.567
+3,12 fives in which four share something,"then this step, fresh joins",448.310,739.400
+3,the same with long hidden names,"then this step, by the oldest three",1280.910,6007.860
+3,12 rings,the client with all probes,210.304,351.126
+3,7 blocks that all share something,"then this step, fresh joins",29.034,57.407
+3,12 fives in which four share something,"then this step, by frequency",474.846,739.400
+3,12 rings,"then this step, by frequency",340.260,372.846
+3,9 blocks that all share something,"then this step, by the oldest three",91.100,179.053
+3,4 rings,"then this step, at most 3 fours",21.089,35.798
+3,the ordinary limits meet: 24 blocks in 16 regions,"then this step, at most 3 fours",10.430,11.925
+3,16 fours with a common triple,"then this step, by the oldest three",60.444,81.724
+3,16 fours with a common triple,this step alone,31.709,46.788
+3,one ring of four,this step alone,4.831,5.474
+3,12 rings,this step alone,69.972,130.040
+3,12 fives in which four share something,the client,438.553,718.319
+3,4 rings,"then this step, by the oldest three",26.934,36.442
+3,one ring of four,"then this step, fresh joins",5.677,6.405
+3,12 fives in which four share something,"then this step, at most 3 fours",480.826,739.395
+3,4 rings,"then this step, by frequency",23.438,36.844
+3,the same with long hidden names,this step alone,1285.851,5963.381
+3,16 fours with a common triple,"then this step, fresh joins",57.648,89.242
+3,9 blocks that all share something,this step alone,62.610,167.205
+3,one ring of four,"then this step, by the oldest three",5.200,6.139
+3,4 rings,the client,22.139,31.609
+3,one ring of four,"then this step, by frequency",4.522,6.174
+3,12 rings,the client,204.455,351.090
+3,the ordinary limits meet: 24 blocks in 16 regions,this step alone,6.436,9.633
+3,7 blocks that all share something,the client,18.618,27.232
+3,the ordinary limits meet: 24 blocks in 16 regions,"then this step, fresh joins",8.477,11.929
+3,the same with long hidden names,"then this step, by frequency",1278.735,6010.769
+3,the same with long hidden names,the client with all probes,1321.843,5867.344
+3,12 fives in which four share something,"direct, nothing empty",89.992,417.454
+3,4 rings,"then this step, fresh joins",24.195,37.371
+3,12 rings,"then this step, at most 3 fours",415.969,360.625
+3,the same with long hidden names,"then this step, fresh joins",1694.343,7257.457
+3,16 fours with a common triple,"then this step, by frequency",56.788,84.632
+3,12 fives in which four share something,the client with all probes,600.224,1051.188
+3,7 blocks that all share something,"direct, nothing empty",240.156,777.393
+3,the same with long hidden names,the client,1171.074,5867.191
+3,the same with long hidden names,"direct, nothing empty",4501.842,12567.044
+3,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by frequency",10.140,11.929
+3,16 fours with a common triple,the client with all probes,54.231,73.858
+4,12 rings,"then this step, fresh joins",321.125,371.250
+4,12 fives in which four share something,"then this step, fresh joins",457.032,739.400
+4,one ring of four,"then this step, fresh joins",5.950,6.405
+4,the same with long hidden names,the client,1317.030,5867.191
+4,7 blocks that all share something,"then this step, by the oldest three",27.695,45.234
+4,4 rings,the client with all probes,31.575,31.645
+4,one ring of four,"then this step, by frequency",6.803,6.174
+4,the ordinary limits meet: 24 blocks in 16 regions,"direct, nothing empty",20.464,43.669
+4,the ordinary limits meet: 24 blocks in 16 regions,the client with all probes,12.150,11.930
+4,the same with long hidden names,the client with all probes,1600.440,5867.344
+4,12 fives in which four share something,"then this step, by the oldest three",527.954,739.400
+4,the ordinary limits meet: 24 blocks in 16 regions,this step alone,5.466,9.633
+4,12 rings,"then this step, by frequency",231.778,372.846
+4,12 rings,"direct, nothing empty",56.931,267.627
+4,12 fives in which four share something,the client,575.357,718.319
+4,4 rings,"then this step, at most 3 fours",27.453,35.798
+4,one ring of four,"direct, nothing empty",4.561,9.554
+4,16 fours with a common triple,"direct, nothing empty",27.826,113.310
+4,9 blocks that all share something,"then this step, by frequency",84.383,187.253
+4,the same with long hidden names,"then this step, by frequency",1388.438,6010.769
+4,the ordinary limits meet: 24 blocks in 16 regions,"then this step, at most 3 fours",7.671,11.925
+4,one ring of four,"direct, every choice",6.159,9.554
+4,9 blocks that all share something,this step alone,77.144,167.205
+4,the ordinary limits meet: 24 blocks in 16 regions,the client,7.867,11.926
+4,12 fives in which four share something,"direct, nothing empty",119.058,417.454
+4,the same with long hidden names,"then this step, fresh joins",1561.086,7257.457
+4,7 blocks that all share something,the client with all probes,19.909,27.269
+4,one ring of four,"then this step, by the oldest three",4.619,6.139
+4,one ring of four,the client with all probes,3.857,5.095
+4,9 blocks that all share something,"then this step, by the oldest three",98.954,179.053
+4,4 rings,the client,21.170,31.609
+4,12 fives in which four share something,this step alone,111.213,204.938
+4,7 blocks that all share something,"then this step, by frequency",29.856,47.102
+4,the ordinary limits meet: 24 blocks in 16 regions,"then this step, fresh joins",9.181,11.929
+4,9 blocks that all share something,"direct, every choice",8586.096,31068.826
+4,4 rings,"then this step, by the oldest three",27.419,36.442
+4,4 rings,this step alone,11.777,24.295
+4,12 rings,this step alone,80.461,130.040
+4,one ring of four,this step alone,4.859,5.474
+4,the same with long hidden names,"direct, nothing empty",4509.948,12567.044
+4,7 blocks that all share something,"direct, every choice",190.644,777.413
+4,9 blocks that all share something,"direct, nothing empty",12638.402,31068.567
+4,7 blocks that all share something,the client,15.266,27.232
+4,16 fours with a common triple,the client,58.440,73.706
+4,16 fours with a common triple,"then this step, fresh joins",73.420,89.242
+4,start and stop,-,1.041,0.073
+4,12 rings,"then this step, by the oldest three",260.390,369.559
+4,one ring of four,the client,9.299,5.058
+4,16 fours with a common triple,"then this step, by the oldest three",87.343,81.724
+4,4 rings,"then this step, fresh joins",24.579,37.371
+4,7 blocks that all share something,"then this step, at most 3 fours",23.432,31.668
+4,12 fives in which four share something,"then this step, at most 3 fours",699.286,739.395
+4,9 blocks that all share something,"then this step, at most 3 fours",70.324,102.289
+4,the same with long hidden names,"then this step, at most 3 fours",1407.517,5935.927
+4,the same with long hidden names,"then this step, by the oldest three",1547.432,6007.860
+4,16 fours with a common triple,"then this step, by frequency",111.890,84.632
+4,12 rings,"then this step, at most 3 fours",305.484,360.625
+4,4 rings,"direct, nothing empty",27.211,51.374
+4,4 rings,"then this step, by frequency",31.702,36.844
+4,one ring of four,"then this step, at most 3 fours",8.477,6.170
+4,7 blocks that all share something,"direct, nothing empty",413.098,777.393
+4,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by frequency",7.263,11.929
+4,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by the oldest three",10.974,11.929
+4,7 blocks that all share something,"then this step, fresh joins",37.304,57.407
+4,9 blocks that all share something,"then this step, fresh joins",143.025,257.841
+4,the same with long hidden names,this step alone,1472.591,5963.381
+4,12 fives in which four share something,"then this step, by frequency",447.175,739.400
+4,7 blocks that all share something,this step alone,22.964,40.615
+4,16 fours with a common triple,this step alone,25.040,46.788
+4,9 blocks that all share something,the client with all probes,43.592,90.426
+4,12 rings,the client,259.174,351.090
+4,16 fours with a common triple,the client with all probes,44.475,73.858
+4,9 blocks that all share something,the client,43.744,90.389
+4,12 rings,the client with all probes,230.452,351.126
+4,12 fives in which four share something,the client with all probes,630.642,1051.188
+4,16 fours with a common triple,"then this step, at most 3 fours",73.749,78.845
+5,12 rings,this step alone,90.137,130.040
+5,16 fours with a common triple,"then this step, by the oldest three",55.293,81.724
+5,9 blocks that all share something,the client,44.661,90.389
+5,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by frequency",7.170,11.929
+5,7 blocks that all share something,the client with all probes,17.466,27.269
+5,12 rings,"then this step, at most 3 fours",296.069,360.625
+5,the ordinary limits meet: 24 blocks in 16 regions,"then this step, at most 3 fours",8.366,11.925
+5,4 rings,"then this step, by frequency",27.989,36.844
+5,one ring of four,"then this step, at most 3 fours",6.014,6.170
+5,16 fours with a common triple,"then this step, at most 3 fours",76.076,78.845
+5,7 blocks that all share something,"then this step, by frequency",30.235,47.102
+5,9 blocks that all share something,"then this step, by the oldest three",89.290,179.053
+5,16 fours with a common triple,this step alone,29.628,46.788
+5,12 fives in which four share something,the client,447.059,718.319
+5,9 blocks that all share something,"then this step, by frequency",87.991,187.253
+5,12 fives in which four share something,"then this step, by frequency",606.556,739.400
+5,one ring of four,this step alone,4.860,5.474
+5,start and stop,-,1.044,0.073
+5,16 fours with a common triple,"then this step, fresh joins",60.350,89.242
+5,one ring of four,"then this step, fresh joins",5.754,6.405
+5,12 rings,the client,234.813,351.090
+5,one ring of four,"direct, nothing empty",5.112,9.554
+5,one ring of four,"then this step, by frequency",5.641,6.174
+5,16 fours with a common triple,"direct, nothing empty",33.458,113.310
+5,4 rings,this step alone,16.201,24.295
+5,one ring of four,the client with all probes,4.806,5.095
+5,7 blocks that all share something,"then this step, at most 3 fours",27.500,31.668
+5,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by the oldest three",7.845,11.929
+5,the ordinary limits meet: 24 blocks in 16 regions,"direct, nothing empty",10.615,43.669
+5,12 fives in which four share something,"then this step, at most 3 fours",465.483,739.395
+5,the same with long hidden names,"direct, nothing empty",5210.874,12567.044
+5,12 rings,"then this step, by frequency",293.332,372.846
+5,7 blocks that all share something,"direct, nothing empty",255.494,777.393
+5,16 fours with a common triple,the client with all probes,57.271,73.858
+5,7 blocks that all share something,the client,21.414,27.232
+5,12 fives in which four share something,"direct, nothing empty",83.782,417.454
+5,the same with long hidden names,this step alone,1276.504,5963.381
+5,9 blocks that all share something,"direct, every choice",10778.290,31068.826
+5,the same with long hidden names,the client,1774.853,5867.191
+5,12 fives in which four share something,"then this step, by the oldest three",646.606,739.400
+5,4 rings,the client,19.683,31.609
+5,9 blocks that all share something,the client with all probes,43.809,90.426
+5,one ring of four,"then this step, by the oldest three",6.868,6.139
+5,12 fives in which four share something,"then this step, fresh joins",619.103,739.400
+5,the same with long hidden names,"then this step, by the oldest three",1482.719,6007.860
+5,12 rings,"then this step, fresh joins",374.370,371.250
+5,4 rings,"then this step, fresh joins",32.034,37.371
+5,7 blocks that all share something,"then this step, by the oldest three",36.271,45.234
+5,12 rings,"direct, nothing empty",66.309,267.627
+5,one ring of four,the client,6.386,5.058
+5,12 fives in which four share something,this step alone,200.490,204.938
+5,7 blocks that all share something,this step alone,24.059,40.615
+5,9 blocks that all share something,"direct, nothing empty",16311.661,31068.567
+5,the ordinary limits meet: 24 blocks in 16 regions,"then this step, fresh joins",8.701,11.929
+5,the same with long hidden names,"then this step, by frequency",1389.301,6010.769
+5,16 fours with a common triple,the client,41.201,73.706
+5,the ordinary limits meet: 24 blocks in 16 regions,the client with all probes,8.396,11.930
+5,7 blocks that all share something,"direct, every choice",221.590,777.413
+5,the same with long hidden names,"then this step, at most 3 fours",1305.545,5935.927
+5,4 rings,"direct, nothing empty",14.541,51.374
+5,12 fives in which four share something,the client with all probes,596.206,1051.188
+5,the ordinary limits meet: 24 blocks in 16 regions,the client,8.181,11.926
+5,4 rings,"then this step, by the oldest three",21.016,36.442
+5,12 rings,"then this step, by the oldest three",272.903,369.559
+5,4 rings,"then this step, at most 3 fours",24.875,35.798
+5,the ordinary limits meet: 24 blocks in 16 regions,this step alone,5.311,9.633
+5,12 rings,the client with all probes,214.812,351.126
+5,4 rings,the client with all probes,22.139,31.645
+5,9 blocks that all share something,"then this step, fresh joins",125.113,257.841
+5,9 blocks that all share something,"then this step, at most 3 fours",67.059,102.289
+5,the same with long hidden names,"then this step, fresh joins",1531.951,7257.457
+5,9 blocks that all share something,this step alone,57.619,167.205
+5,one ring of four,"direct, every choice",4.122,9.554
+5,the same with long hidden names,the client with all probes,1315.244,5867.344
+5,16 fours with a common triple,"then this step, by frequency",56.828,84.632
+5,7 blocks that all share something,"then this step, fresh joins",25.044,57.407
+6,9 blocks that all share something,this step alone,58.598,167.205
+6,one ring of four,the client with all probes,3.504,5.095
+6,7 blocks that all share something,"then this step, fresh joins",25.722,57.407
+6,12 rings,"direct, nothing empty",76.544,267.627
+6,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by the oldest three",8.401,11.929
+6,start and stop,-,1.008,0.073
+6,4 rings,the client,17.914,31.609
+6,7 blocks that all share something,"then this step, by frequency",32.037,47.102
+6,16 fours with a common triple,"then this step, at most 3 fours",55.788,78.845
+6,12 fives in which four share something,this step alone,125.450,204.938
+6,the ordinary limits meet: 24 blocks in 16 regions,the client with all probes,5.292,11.930
+6,12 fives in which four share something,the client,445.033,718.319
+6,9 blocks that all share something,"direct, nothing empty",12958.478,31068.567
+6,the same with long hidden names,the client with all probes,1249.270,5867.344
+6,one ring of four,"then this step, by the oldest three",4.933,6.139
+6,16 fours with a common triple,"then this step, fresh joins",77.468,89.242
+6,the same with long hidden names,"then this step, at most 3 fours",1271.626,5935.927
+6,12 rings,the client,206.663,351.090
+6,7 blocks that all share something,this step alone,21.389,40.615
+6,the same with long hidden names,"direct, nothing empty",4868.001,12567.044
+6,16 fours with a common triple,the client with all probes,42.126,73.858
+6,the ordinary limits meet: 24 blocks in 16 regions,"then this step, at most 3 fours",6.129,11.925
+6,7 blocks that all share something,"then this step, by the oldest three",33.996,45.234
+6,12 fives in which four share something,"then this step, by frequency",455.862,739.400
+6,12 fives in which four share something,the client with all probes,617.117,1051.188
+6,16 fours with a common triple,"then this step, by frequency",80.681,84.632
+6,9 blocks that all share something,the client with all probes,41.824,90.426
+6,one ring of four,"direct, every choice",4.192,9.554
+6,16 fours with a common triple,the client,56.073,73.706
+6,12 fives in which four share something,"then this step, at most 3 fours",455.675,739.395
+6,7 blocks that all share something,the client with all probes,18.507,27.269
+6,the ordinary limits meet: 24 blocks in 16 regions,"then this step, fresh joins",8.968,11.929
+6,12 rings,the client with all probes,291.121,351.126
+6,4 rings,"then this step, by the oldest three",29.629,36.442
+6,the same with long hidden names,the client,1344.665,5867.191
+6,4 rings,"then this step, at most 3 fours",35.140,35.798
+6,7 blocks that all share something,the client,20.635,27.232
+6,16 fours with a common triple,this step alone,34.730,46.788
+6,12 rings,"then this step, by frequency",259.467,372.846
+6,the same with long hidden names,"then this step, fresh joins",1847.742,7257.457
+6,the same with long hidden names,"then this step, by the oldest three",1371.423,6007.860
+6,9 blocks that all share something,"then this step, by frequency",91.683,187.253
+6,the same with long hidden names,"then this step, by frequency",1433.738,6010.769
+6,7 blocks that all share something,"direct, every choice",238.555,777.413
+6,7 blocks that all share something,"then this step, at most 3 fours",22.730,31.668
+6,16 fours with a common triple,"direct, nothing empty",36.220,113.310
+6,4 rings,"then this step, by frequency",27.779,36.844
+6,one ring of four,"then this step, by frequency",6.630,6.174
+6,one ring of four,this step alone,3.570,5.474
+6,12 rings,"then this step, fresh joins",236.990,371.250
+6,9 blocks that all share something,"then this step, at most 3 fours",82.708,102.289
+6,12 fives in which four share something,"then this step, fresh joins",852.631,739.400
+6,the same with long hidden names,this step alone,1310.873,5963.381
+6,12 rings,"then this step, by the oldest three",235.567,369.559
+6,4 rings,this step alone,10.975,24.295
+6,9 blocks that all share something,"then this step, by the oldest three",83.763,179.053
+6,12 fives in which four share something,"then this step, by the oldest three",637.366,739.400
+6,the ordinary limits meet: 24 blocks in 16 regions,this step alone,4.831,9.633
+6,one ring of four,"then this step, fresh joins",4.491,6.405
+6,one ring of four,the client,3.548,5.058
+6,4 rings,the client with all probes,17.029,31.645
+6,9 blocks that all share something,the client,43.791,90.389
+6,the ordinary limits meet: 24 blocks in 16 regions,the client,5.443,11.926
+6,one ring of four,"direct, nothing empty",4.502,9.554
+6,the ordinary limits meet: 24 blocks in 16 regions,"direct, nothing empty",14.740,43.669
+6,9 blocks that all share something,"direct, every choice",8789.376,31068.826
+6,16 fours with a common triple,"then this step, by the oldest three",71.194,81.724
+6,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by frequency",6.625,11.929
+6,12 rings,"then this step, at most 3 fours",240.431,360.625
+6,9 blocks that all share something,"then this step, fresh joins",93.001,257.841
+6,12 fives in which four share something,"direct, nothing empty",112.563,417.454
+6,12 rings,this step alone,71.539,130.040
+6,4 rings,"direct, nothing empty",16.644,51.374
+6,one ring of four,"then this step, at most 3 fours",4.484,6.170
+6,4 rings,"then this step, fresh joins",21.640,37.371
+6,7 blocks that all share something,"direct, nothing empty",247.199,777.393
+7,12 fives in which four share something,"direct, nothing empty",88.092,417.454
+7,4 rings,the client with all probes,17.597,31.645
+7,the same with long hidden names,the client,1359.556,5867.191
+7,the ordinary limits meet: 24 blocks in 16 regions,"then this step, at most 3 fours",6.081,11.925
+7,one ring of four,the client,4.752,5.058
+7,9 blocks that all share something,the client with all probes,44.412,90.426
+7,one ring of four,"then this step, by the oldest three",4.402,6.139
+7,16 fours with a common triple,"then this step, fresh joins",71.606,89.242
+7,the ordinary limits meet: 24 blocks in 16 regions,this step alone,4.248,9.633
+7,7 blocks that all share something,this step alone,22.464,40.615
+7,12 rings,the client with all probes,202.801,351.126
+7,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by the oldest three",7.580,11.929
+7,one ring of four,"then this step, by frequency",4.184,6.174
+7,7 blocks that all share something,"direct, every choice",275.433,777.413
+7,12 rings,the client,203.103,351.090
+7,7 blocks that all share something,"direct, nothing empty",319.111,777.393
+7,one ring of four,this step alone,4.797,5.474
+7,the ordinary limits meet: 24 blocks in 16 regions,"then this step, fresh joins",7.787,11.929
+7,12 fives in which four share something,the client with all probes,755.536,1051.188
+7,7 blocks that all share something,"then this step, fresh joins",34.824,57.407
+7,the ordinary limits meet: 24 blocks in 16 regions,"then this step, by frequency",7.556,11.929
+7,the same with long hidden names,"then this step, by frequency",1276.370,6010.769
+7,12 fives in which four share something,"then this step, by frequency",492.108,739.400
+7,9 blocks that all share something,the client,59.169,90.389
+7,one ring of four,"then this step, at most 3 fours",5.893,6.170
+7,12 fives in which four share something,this step alone,117.319,204.938
+7,9 blocks that all share something,this step alone,91.461,167.205
+7,12 fives in which four share something,"then this step, by the oldest three",491.995,739.400
+7,the same with long hidden names,"then this step, at most 3 fours",1229.272,5935.927
+7,the same with long hidden names,"then this step, by the oldest three",1253.382,6007.860
+7,16 fours with a common triple,this step alone,24.444,46.788
+7,4 rings,"direct, nothing empty",12.414,51.374
+7,16 fours with a common triple,"then this step, at most 3 fours",54.132,78.845
+7,the same with long hidden names,the client with all probes,1223.993,5867.344
+7,the ordinary limits meet: 24 blocks in 16 regions,the client with all probes,6.792,11.930
+7,the same with long hidden names,"direct, nothing empty",4507.854,12567.044
+7,the ordinary limits meet: 24 blocks in 16 regions,"direct, nothing empty",10.498,43.669
+7,4 rings,the client,16.930,31.609
+7,7 blocks that all share something,"then this step, by the oldest three",22.857,45.234
+7,9 blocks that all share something,"then this step, fresh joins",93.534,257.841
+7,12 fives in which four share something,the client,396.126,718.319
+7,the same with long hidden names,"then this step, fresh joins",1433.834,7257.457
+7,9 blocks that all share something,"direct, every choice",8393.696,31068.826
+7,7 blocks that all share something,"then this step, at most 3 fours",21.959,31.668
+7,9 blocks that all share something,"then this step, at most 3 fours",84.877,102.289
+7,12 fives in which four share something,"then this step, fresh joins",461.875,739.400
+7,12 rings,"then this step, fresh joins",221.837,371.250
+7,4 rings,"then this step, by frequency",20.292,36.844
+7,12 rings,"then this step, at most 3 fours",222.313,360.625
+7,12 rings,this step alone,93.675,130.040
+7,16 fours with a common triple,the client with all probes,43.786,73.858
+7,one ring of four,"direct, nothing empty",5.455,9.554
+7,4 rings,"then this step, fresh joins",20.376,37.371
+7,9 blocks that all share something,"direct, nothing empty",12163.240,31068.567
+7,12 rings,"then this step, by the oldest three",326.451,369.559
+7,the ordinary limits meet: 24 blocks in 16 regions,the client,6.041,11.926
+7,12 rings,"direct, nothing empty",56.032,267.627
+7,the same with long hidden names,this step alone,1321.290,5963.381
+7,7 blocks that all share something,the client with all probes,14.609,27.269
+7,one ring of four,"then this step, fresh joins",5.923,6.405
+7,one ring of four,the client with all probes,3.962,5.095
+7,16 fours with a common triple,"direct, nothing empty",25.007,113.310
+7,9 blocks that all share something,"then this step, by the oldest three",82.701,179.053
+7,16 fours with a common triple,the client,44.025,73.706
+7,7 blocks that all share something,the client,15.469,27.232
+7,7 blocks that all share something,"then this step, by frequency",24.636,47.102
+7,16 fours with a common triple,"then this step, by frequency",68.960,84.632
+7,4 rings,"then this step, at most 3 fours",21.276,35.798
+7,one ring of four,"direct, every choice",3.979,9.554
+7,start and stop,-,1.049,0.073
+7,4 rings,this step alone,12.312,24.295
+7,12 fives in which four share something,"then this step, at most 3 fours",443.173,739.395
+7,9 blocks that all share something,"then this step, by frequency",86.183,187.253
+7,12 rings,"then this step, by frequency",229.115,372.846
+7,16 fours with a common triple,"then this step, by the oldest three",56.985,81.724
+7,4 rings,"then this step, by the oldest three",21.879,36.442
