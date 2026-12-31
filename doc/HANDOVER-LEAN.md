@@ -1,5 +1,20 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1570
+
+31 December 2026 · [Review](REVIEW-LEAN-AFTER-1570.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1570.md#dispatch) · [Main through #1632](https://github.com/trbarbour/cleap/tree/d9903a84b871aaf2d4d1d959928b16f54725d6b1)
+
+**Start here.** All 21 previous assignments have reports. LU12, M206–214 and REP191–201 can start independently. Reserve LU12 for usability. Prioritise M206–207, M212 and REP191–194. Claude checks ownership, schedules and merges.
+
+- **Integration decision pending.** The second red batch stopped the pilot under [rule 5](CHECKS.md). Land serially pending Tim's decision. I recommend restarting the bounded pilot after I49, which fixed the failure that also reproduced alone. [I47 #1634](https://github.com/trbarbour/cleap/pull/1634) was open at review. Keep the weekly second-kernel work with its owner.
+- **Try it.** [Getting started](GETTING-STARTED.md) · [Combined exercise](../scripts/lu11/TOGETHER.md) · [Answers](../scripts/lu11/ANSWERS.md). The earlier exercises replayed cleanly. A first human trial remains open.
+- **Tim's decisions shipped.** M201A explains choice evidence for supported sum results (#1629). M202A retries reading named unknowns (#1627). Repairs do not yet share that second reading.
+- **Recommendations awaiting Tim.** M197 positive checks after replay, M198 both omissions fixed with detailed intervals on request, M199 exact integer bound tightening in repairs, M200 a user-fixed first input. Pursue repaired M203 one, defer switching pending early rejection and depth tests. No new timing exceptions. M204 proves bound-search termination under its premises and M205 proves acceptance of lifted evidence.
+- **Seven fields.** [REP186A](reports/REPORT-REP186A.md) excludes broken and empty cases. Four absent words remain. Bounds **6,400–6,427**. The [independent replay](NOTE-LEAN-1570-FACES.md) leaves 6,490 of 16,514 patterns experimentally, including 117 of the difficult 5,186. Prove the local exclusions and shared ordering before relying on this reduction.
+- **Other proofs.** Keep large derived weight files out of the repository. REP189 leaves interior waiting runs open. REP190 needs an automated two-fuel reader and a path theorem for that text.
+
+Earlier assignments and pending decisions below are historical.
+
 ## Current checkpoint after #1508
 
 30 December 2026 · [Review](REVIEW-LEAN-AFTER-1508.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1508.md#dispatch) · [Main through #1569](https://github.com/trbarbour/cleap/tree/001d878051e87f7514eb0b44309bd2989dde4260)
