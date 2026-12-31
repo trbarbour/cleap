@@ -136,7 +136,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 
 /-! ## In the other order, and an unknown bound inside the value of a name
 
-The places are those of the query as it is written. The inner unknown `z` isn't one of the alternatives that are read. -/
+The places are those of the query as it is written. The inner unknown `z` isn't one of the alternatives that are read at first. Where these have no result, the query is read again with `z` in front (step M202A). -/
 
 @[logic] def hidden : N :=
   let need : N := free; let a : N := free
@@ -159,17 +159,8 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find hidden.reply (Request.value (hidden.input 7) (.ofNat 16)) runH
 /--
-info: undecided by the fast search:
-alternative 1 of 3 is open, since it isn't a plain list of guards with a sum as its result
-alternative 2 of 3 is open, since it isn't a plain list of guards with a sum as its result
-alternative 3 of 3 has no result, since these can't hold together (checked by the kernel):
-  guard 1: 13 ≤ a + d
-  guard 2: a ≤ 2·d
-  guard 3: d ≤ 4
-asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: alternative 1 is undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 10, by alternative 1 of 3, with a = 0 and z = 5
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find hidden.replyAny (Request.any (hidden.input 13)) runH

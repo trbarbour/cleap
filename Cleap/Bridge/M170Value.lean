@@ -227,9 +227,7 @@ end Rows
 
 /-- What `found` says, as a statement about the query's own term and input, with the proof that the kernel checks. -/
 def claim (t : Target) (k : Known) (found : NegFind.Direct) : MetaM Claim := do
-  let yes := mkConst ``true
-  let claim (thm : Name) (test statement : Expr) : MetaM Claim :=
-    return { statement, proof := ← mkAppM thm #[k.proof, ← mkExpectedTypeHint (← mkEqRefl yes) (← mkEq test yes)] }
+  let claim := t.prove k
   match found with
   | .yes _ us r =>
     let args := #[toExpr us, mkRawNatLit r]

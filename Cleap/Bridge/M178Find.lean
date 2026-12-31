@@ -3,7 +3,7 @@ import Cleap.Bridge.M178Ways
 import Cleap.Bridge.M186Policy
 
 /-!
-# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A, M186A, M190A, M193A and M194A)
+# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A, M186A, M190A, M193A, M194A and M202A)
 
 doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/reports/REPORT-M190A.md; doc/trace/M178A.md, doc/trace/M190A.md. For a request for any result, where step M163 reads at least one alternative of the query. `Cleap.Bridge.M179Find` asks for one value by the same search:
 
@@ -15,6 +15,7 @@ doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/reports/REPORT-M190
   searches are named (step M194A). Then the query's table is asked.
 * **An alternative that isn't read**, such as one with a `match`, is open, and the others are searched all the same (step M190A). A result of one of them is the query's (`M190Ways.into`), and no evidence is accepted for "no result" then
   (`M190Ways.unread_any`). It takes no part of the time.
+* **Only if the query is still undecided then**, it is read once more with the unknowns and guards of its names in front (`more`, step M202A), and the alternatives that this adds are searched.
 
 The command is in `Cleap.Bridge.NegFind`.
 -/
@@ -55,7 +56,18 @@ def unknowns : Expr → List (List Name)
   | .app f e => if f.getAppFn.isConstOf ``Logic.ensure then unknowns e else [[]]
   | _ => [[]]
 
-/-- The names of the private unknowns of each alternative, innermost first. As in step M163, they are numbered where the definition doesn't have as many as the rows. `sizes` has `none` for an alternative that isn't read, where there is nothing to compare. -/
+/-- The same, with the unknowns in the value of a name that isn't a choice: those of the query with its names' unknowns in front (step M202A), if every name is needed. -/
+def allUnknowns : Expr → List (List Name)
+  | .mdata _ e => allUnknowns e
+  | .letE x _ val body _ =>
+    if val.getAppFn.isConstOf ``Logic.free then (allUnknowns body).map (x.eraseMacroScopes :: ·)
+    else (allUnknowns val).flatMap fun xs => (allUnknowns body).map (xs ++ ·)
+  | .app (.app f l) (.lam _ _ r _) => if f.getAppFn.isConstOf ``Logic.choice then allUnknowns l ++ allUnknowns r else [[]]
+  | .app f e => if f.getAppFn.isConstOf ``Logic.ensure then allUnknowns e else [[]]
+  | _ => [[]]
+
+/-- **The names of the private unknowns of each alternative**, innermost first. `sizes` says how many the rows of each have, or `none` for an alternative that isn't read. An alternative whose rows have as many as `unknowns` or `allUnknowns` gets those names. Otherwise its unknowns are
+numbered, so no name is given to the wrong one. -/
 def names (sizes : List (Option Nat)) (args : Array Expr) : MetaM (List (List String)) := do
   let numbered := sizes.map fun n => NegFind.privateNames (n.getD 0) []
   for x in args do
@@ -63,8 +75,12 @@ def names (sizes : List (Option Nat)) (args : Array Expr) : MetaM (List (List St
     unless (← getEnv).contains (q ++ `pubs) do break
     let inputs := (← GraphGen.readPubs q).map (·.pos)
     let some body := Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q)) | break
-    let found := (unknowns body).map fun xs => ((NegFind.apart xs).zipIdx.filterMap fun (x, j) => if j ∈ inputs then none else some x).reverse
-    if found.length = sizes.length && (found.zip sizes).all fun (xs, n) => n.all (· = xs.length) then return found
+    let pick (named : List (List Name)) (otherwise : List (List String)) : List (List String) :=
+      if named.length ≠ sizes.length then otherwise
+      else (named.zip (sizes.zip otherwise)).map fun (xs, n, ys) =>
+        let own := (NegFind.apart xs).zipIdx.filterMap fun (x, j) => if j ∈ inputs then none else some x
+        if n = some own.length then own.reverse else ys
+    return pick (unknowns body) (pick (allUnknowns body) numbered)
   return numbered
 
 /-- One alternative, to be searched. -/
@@ -87,22 +103,18 @@ def alternatives (k : Known) (body : Expr) (args : Array Expr) : MetaM (Except W
 
 /-! ## What the kernel is asked -/
 
-def prove (k : Known) (thm : Name) (test statement : Expr) : MetaM Claim := do
-  let yes := mkConst ``true
-  return { statement, proof := ← mkAppM thm #[k.proof, ← mkExpectedTypeHint (← mkEqRefl yes) (← mkEq test yes)] }
-
 def claimYes (t : Target) (k : Known) (i : Nat) (us : List Nat) (r : Nat) : MetaM Claim := do
   let args := #[mkRawNatLit i, toExpr us, mkRawNatLit r]
-  prove k ``M178Ways.shows_sound (← mkAppM ``M178Ways.shows (#[k.nums, t.body] ++ args)) (← mkAppM ``M178Ways.Shown (#[t.input, t.body] ++ args))
+  t.prove k ``M178Ways.shows_sound (← mkAppM ``M178Ways.shows (#[k.nums, t.body] ++ args)) (← mkAppM ``M178Ways.Shown (#[t.input, t.body] ++ args))
 
 /-- About alternative `i` only. -/
 def claimPart (t : Target) (k : Known) (i : Nat) (l : Lacking) : MetaM Claim := do
   let args := #[mkRawNatLit i, mkRawNatLit l.names.length, toExpr l.rows]
-  prove k ``M178Ways.lacks_sound (← mkAppM ``M178Ways.lacks (#[k.nums, t.body] ++ args.push (toExpr l.why))) (← mkAppM ``M178Ways.Without (#[t.input, t.body] ++ args))
+  t.prove k ``M178Ways.lacks_sound (← mkAppM ``M178Ways.lacks (#[k.nums, t.body] ++ args.push (toExpr l.why))) (← mkAppM ``M178Ways.Without (#[t.input, t.body] ++ args))
 
 def claimNo (t : Target) (k : Known) (ls : List Lacking) : MetaM Claim := do
   let parts := toExpr (ls.map fun l => (l.names.length, l.rows))
-  prove k ``M178Ways.excludes_sound (← mkAppM ``M178Ways.excludes #[k.nums, ← mkAppM ``ways #[t.body], parts, toExpr (ls.map (·.why))]) (← mkAppM ``M178Ways.Excluded #[t.input, t.body, parts])
+  t.prove k ``M178Ways.excludes_sound (← mkAppM ``M178Ways.excludes #[k.nums, ← mkAppM ``ways #[t.body], parts, toExpr (ls.map (·.why))]) (← mkAppM ``M178Ways.Excluded #[t.input, t.body, parts])
 
 /-! ## The search -/
 
@@ -165,21 +177,49 @@ def one (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (
     if let some w ← check do confirms? (← q.claimYes i us r) then throwThe First ⟨w, .check, []⟩
     return .inr (us, r)
 
-/-- **The alternatives in their order**, up to the first one that has what is asked for. One that isn't read is passed over, and then "no result" is never said. -/
-def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) : ExceptT First MetaM Choice := do
-  let all := (ws.filterMap id).length
+/-- What is known of an alternative, kept for its second reading if that has the same rows. The names are the new ones. Any other alternative that is read now is searched. -/
+def again (was : Option Way) (p : Part) (now : Option Way) : Part ⊕ Way := match was, now with
+  | _, none => .inl .unread
+  | none, some w => .inr w
+  | some v, some w =>
+    if v.names.length = w.names.length && v.rows == w.rows then
+      .inl <| match p with
+        | .no l => .no { l with names := w.names }
+        | p => p
+    else .inr w
+
+/-- **The alternatives in their order**, up to the first one that has what is asked for. One that isn't read is passed over, and then "no result" is never said.
+
+If no alternative has it and one isn't read, `more` is asked for a second reading of all of them, with what is asked then (step M202A). So this costs nothing where the first reading was enough. Each alternative that is new is searched, with the same rule for its heartbeats. -/
+def search (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : MetaM (Option (Question MetaM × List (Option Way))) := pure none) : ExceptT First MetaM Choice := do
+  let round (q : Question MetaM) (todo : List (Part ⊕ Way)) : ExceptT First MetaM (Choice ⊕ List Part) := do
+    let all := todo.countP Sum.isRight
+    let mut parts : List Part := []
+    let mut before := 0
+    for (x, i) in todo.zipIdx do
+      match x with
+      | .inl p => parts := parts ++ [p]
+      | .inr w =>
+        let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (one watch q lim i w).run
+        before := before + 1
+        match ← (liftM tried : ExceptT First MetaM _) with
+        | .ok (.inr (us, r)) => return .inl (.yes i ws.length w.names us r)
+        | .ok (.inl l) => parts := parts ++ [.no l]
+        | .error f => parts := parts ++ [.open f]
+    return .inr parts
+  let mut q := q
   let mut parts : List Part := []
-  let mut before := 0
-  for (w, i) in ws.zipIdx do
-    let some w := w
-      | parts := parts ++ [.unread]
-        continue
-    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (one watch q lim i w).run
-    before := before + 1
-    match ← (liftM tried : ExceptT First MetaM _) with
-    | .ok (.inr (us, r)) => return .yes i ws.length w.names us r
-    | .ok (.inl l) => parts := parts ++ [.no l]
-    | .error f => parts := parts ++ [.open f]
+  match ← round q (ws.map fun w => w.elim (.inl .unread) .inr) with
+  | .inl c => return c
+  | .inr ps => parts := ps
+  if ws.any Option.isNone then
+    -- If Lean's limits stop this reading, the first one stays.
+    let read : MetaM (Except First (Option (Question MetaM × List (Option Way)))) := withPart remaining ws.length ws.length (within (fun r => return ⟨.spent r, .request, []⟩) more).run
+    if let .ok (some (q', ws')) ← (liftM read : ExceptT First MetaM _) then
+      q := q'
+      match ← round q (((ws.zip parts).zip ws').map fun ((w, p), w') => again w p w') with
+      | .inl c => return c
+      | .inr ps => parts := ps
   let checked (c : MetaM Claim) : MetaM (Option First) := do
     match ← (within (ε := First) (fun r => return ⟨.spent r, .check, []⟩) do watch .check; confirms? (← c)).run with
     | .ok w => return w.map (⟨·, .check, []⟩)
