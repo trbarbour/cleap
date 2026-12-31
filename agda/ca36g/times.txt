@@ -1,0 +1,38 @@
+processors 4, load before 1.00
+milliseconds for one request in one new process, starting and stopping included: median (least to most) of 7 rounds after a warm-up,
+the order mixed in each round; no run took longer than 600 s; bytes allocated; and the most live data, from a further run with a complete collection after each 64 kB (+RTS -A64k -G1).
+Ways: k the masses of blocks and pairs, the forests and the limits before any triple, without an agenda; 0 the same with CA35G's agenda, but no triple solved; a with the sparse agenda, no triple solved; B all: CA35G's agenda and all its triples; S all: the sparse agenda and all its triples. So 0 less k, and a less k, is the table with its agenda, and B all less 0, and S all less a, is what comes after it
+family; way | time | allocated | live
+30 blocks, no pair empty; k | 16.89 (15.81 to 18.20) | 23046008 | 2141264
+30 blocks, no pair empty; 0 | 20.62 (19.63 to 21.09) | 35875680 | 2144144
+30 blocks, no pair empty; a | 17.94 (17.63 to 20.06) | 26668312 | 2144144
+30 blocks, no pair empty; B all | 26.81 (25.29 to 28.31) | 68103736 | 2144040
+30 blocks, no pair empty; S all | 26.84 (24.15 to 29.64) | 58896352 | 2144040
+30 blocks, only pairs share tuples; k | 9.69 (9.34 to 10.76) | 13367680 | 271472
+30 blocks, only pairs share tuples; 0 | 11.75 (11.00 to 12.59) | 23068208 | 262616
+30 blocks, only pairs share tuples; a | 10.13 (9.56 to 11.42) | 13809552 | 273872
+30 blocks, only pairs share tuples; B all | 13.28 (12.25 to 14.20) | 30661512 | 273768
+30 blocks, only pairs share tuples; S all | 9.90 (9.55 to 10.83) | 13810728 | 273768
+30 blocks in different terms, 4 positions; k | 16.61 (15.58 to 17.68) | 20186384 | 982976
+30 blocks in different terms, 4 positions; 0 | 23.98 (21.66 to 26.01) | 39644016 | 988088
+30 blocks in different terms, 4 positions; a | 20.14 (18.50 to 21.41) | 25974576 | 984520
+30 blocks in different terms, 4 positions; B all | 32.56 (30.27 to 38.78) | 79178912 | 985456
+30 blocks in different terms, 4 positions; S all | 28.13 (25.44 to 28.72) | 54964016 | 988320
+30 blocks in different terms, 8 positions; k | 30.46 (28.62 to 36.48) | 50474568 | 2426904
+30 blocks in different terms, 8 positions; 0 | 37.70 (35.88 to 39.90) | 69932192 | 2433704
+30 blocks in different terms, 8 positions; a | 33.57 (31.45 to 38.83) | 56262752 | 2434040
+30 blocks in different terms, 8 positions; B all | 64.22 (60.53 to 65.54) | 191594416 | 2433136
+30 blocks in different terms, 8 positions; S all | 54.16 (52.68 to 88.85) | 150515200 | 2433136
+60 blocks in different terms, 4 positions; k | 107.09 (97.38 to 108.38) | 172035960 | 3673176
+60 blocks in different terms, 4 positions; 0 | 177.32 (164.72 to 180.96) | 360067064 | 3913280
+60 blocks in different terms, 4 positions; a | 130.93 (120.64 to 136.77) | 221516384 | 3686720
+60 blocks in different terms, 4 positions; B all | 215.05 (204.38 to 227.93) | 535143488 | 3957192
+60 blocks in different terms, 4 positions; S all | 161.24 (157.25 to 164.72) | 352667272 | 3686616
+nothing; - | 4.02 (3.83 to 5.19) | 72520 | 53576
+the table with its agenda, and what comes after it: differences of the medians in ms, and of the bytes allocated
+family | table, CA35G's | table, sparse | after it, CA35G's | after it, sparse
+30 blocks, no pair empty | 3.73, 12829672 | 1.05, 3622304 | 6.19, 32228056 | 8.90, 32228040
+30 blocks, only pairs share tuples | 2.05, 9700528 | 0.43, 441872 | 1.53, 7593304 | -0.23, 1176
+30 blocks in different terms, 4 positions | 7.37, 19457632 | 3.53, 5788192 | 8.58, 39534896 | 8.00, 28989440
+30 blocks in different terms, 8 positions | 7.24, 19457624 | 3.11, 5788184 | 26.52, 121662224 | 20.59, 94252448
+60 blocks in different terms, 4 positions | 70.22, 188031104 | 23.84, 49480424 | 37.74, 175076424 | 30.30, 131150888
