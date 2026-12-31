@@ -1,0 +1,25 @@
+evidence for 711 + 1005 + 418 roots at d9903a84b
+ok      exit 0  as it was collected: gate: passed
+ok      exit 2  share 1 is missing: there is no roots-1.json
+ok      exit 2  share 1 also in the place of share 2: the results are those of the shares [1, 1, 3], not one of each
+ok      exit 2  share 1 under the number of share 2: share 2 was collected for other roots than this commit gives it
+ok      exit 2  share 1 from the commit before: share 1 was collected from another commit
+ok      exit 2  share 1 from another state of agda/: share 1 was collected from another commit
+ok      exit 2  share 1 about a root less: share 1 was collected for other roots than this commit gives it
+ok      exit 2  share 1 was stopped: share 1: the collector of evidence ended with exit code 137
+ok      exit 2  share 2 is missing: there is no roots-2.json
+ok      exit 2  share 2 also in the place of share 3: the results are those of the shares [1, 2, 2], not one of each
+ok      exit 2  share 2 under the number of share 3: share 3 was collected for other roots than this commit gives it
+ok      exit 2  share 2 from the commit before: share 2 was collected from another commit
+ok      exit 2  share 2 from another state of agda/: share 2 was collected from another commit
+ok      exit 2  share 2 about a root less: share 2 was collected for other roots than this commit gives it
+ok      exit 2  share 2 was stopped: share 2: the collector of evidence ended with exit code 137
+ok      exit 2  share 3 is missing: there is no roots-3.json
+ok      exit 2  share 3 also in the place of share 1: the results are those of the shares [2, 3, 3], not one of each
+ok      exit 2  share 3 under the number of share 1: share 1 was collected for other roots than this commit gives it
+ok      exit 2  share 3 from the commit before: share 3 was collected from another commit
+ok      exit 2  share 3 from another state of agda/: share 3 was collected from another commit
+ok      exit 2  share 3 about a root less: share 3 was collected for other roots than this commit gives it
+ok      exit 2  share 3 was stopped: share 3: the collector of evidence ended with exit code 137
+ok      exit 2  all shares from the commit before, with the same agda/: share 1 was collected from another commit
+23 of 23 as expected

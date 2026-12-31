@@ -1,0 +1,5 @@
+# ../../caf8/trial.py faults, twice
+FAILED  exit 1  interfaces lie in the checkout: the same result, byte for byte
+41 of 42 as expected
+# again
+42 of 42 as expected

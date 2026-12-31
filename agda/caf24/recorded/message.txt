@@ -1,0 +1,15 @@
+ok      exit 0  a message of over 100,000 characters: files of clients and refusals as expected
+ok      exit 0  a message of over 140,000 characters: files of clients and refusals as expected
+ok      exit 0  a message of over 600,000 characters: files of clients and refusals as expected
+ok      exit 0  without I48's line, over 100,000: files of clients and refusals as expected
+ok      exit 1  without I48's line, over 140,000: is refused, but not with UnequalTerms
+ok      exit 1  without I48's line, over 600,000: is refused, but not with UnequalTerms
+ok      exit 1  without that line, for the reason that I48 names: Argument list too long
+ok      exit 1  a long message with another error than the file expects: is refused, but not with NotInScope
+ok      exit 1  a long message without the words that the file asks for: is refused, but not because 'of type Nat'
+ok      exit 1  the statement is true, so Agda accepts it: Bad.agda is accepted; expected UnequalTerms
+ok      of the 59 variables that nix-shell exports, the script sets HOME, name
+ok      and without I48's line also out
+ok      in the audit: one share has no evidence, and the others have theirs: [2, 0, 0]
+ok      exit 2  and there is no verdict: the collector of evidence ended with exit code
+14 of 14 as expected
