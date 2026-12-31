@@ -229,6 +229,29 @@ theorem exactly_iff {s : Parts} (hs : s.Means ρ e i side) {n w : Nat} (hp : s.p
   rw [hp]
   exact ⟨fun h => h.2.2, fun h => ⟨(hs.2.2 n w hp).1, (hs.2.2 n w hp).2.works, h⟩⟩
 
+/-- **Without gaps "exactly" may be said** (step M208). -/
+theorem strongest {s : Parts} (hs : s.Means ρ e i side) (h0 : ¬ Works ρ e i side ((inputs ρ).getD i 0)) {n w : Nat} (hp : s.plan = some (n, w)) (hg : ∀ g ∈ s.gaps side ((inputs ρ).getD i 0), g = none) : (Answer.exactly n).Means ρ e i side :=
+  (exactly_iff hs hp).mpr (no_gap hs h0 hg)
+
+/-- Without gaps and without a number that is enough, no number helps. -/
+theorem strongest_none {s : Parts} (hs : s.Means ρ e i side) (h0 : ¬ Works ρ e i side ((inputs ρ).getD i 0)) (hp : s.plan = none) (hg : ∀ g ∈ s.gaps side ((inputs ρ).getD i 0), g = none) (m : Nat) : ¬ Works ρ e i side m := by
+  have h := no_gap hs h0 hg
+  rw [hp] at h
+  exact h m
+
+/-- **A number that is said to be enough has a result by the alternative that is named**, whatever is open and wherever a nearer question stopped. -/
+theorem enough_works {s : Parts} (hs : s.Means ρ e i side) {n w : Nat} (hp : s.plan = some (n, w)) : ByWay ρ e i side w n ∧ Works ρ e i side n :=
+  ⟨(hs.2.2 n w hp).2, (hs.2.2 n w hp).2.works⟩
+
 end Meaning
+
+/-! ## Where no number is left (step M208) -/
+
+/-- Below 0 there is none, also if nothing was excluded. -/
+theorem gap_zero (n : Option Nat) : gap? .atMost 0 n .unknown = none := rfl
+
+/-- Between today's number and the next one there is none, also if nothing was excluded. -/
+theorem gap_adjacent (t : Nat) : gap? .atLeast t (some (t + 1)) .unknown = none ∧ gap? .atMost (t + 1) (some t) .unknown = none := by
+  constructor <;> simp [gap?, next?, Far]
 
 end Cleap.Bridge.M198Gaps
