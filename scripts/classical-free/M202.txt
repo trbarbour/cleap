@@ -1,4 +1,3 @@
 # Step M202 (doc/TASK-LEAN-AFTER-1508.md): names that have unknowns of their own, moved in front of the query.
-Cleap/Bridge/M202Find.lean
 Cleap/Bridge/M202Front.lean
 Cleap/Tests/M202Tests.lean

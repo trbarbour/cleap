@@ -417,6 +417,8 @@ structure Target where
   ask : Expr
   supplied : Expr
   listing : Expr
+  /-- Where `body` isn't the query as it was written: a proof that both have the same results (step M202A). What the kernel is asked then has this beside it. -/
+  same : Option Expr := none
 
 def Target.of (a : Asked) : MetaM Target := do
   let field (f : Name) : MetaM Expr := mkAppM f #[a.request]
@@ -459,12 +461,17 @@ deriving instance ToExpr for M23Round.Rule
 deriving instance ToExpr for M23Round.Line
 deriving instance ToExpr for M23Round.Derivation
 
+/-- `statement` by `thm`, for the request's numbers: its premises are that these are the ones that were read, and that `test` is `true`. **It speaks of the query as it was written** (`Target.same`). -/
+def Target.prove (t : Target) (k : Known) (thm : Name) (test statement : Expr) : MetaM Claim := do
+  let yes := mkConst ``true
+  let proof ← mkAppM thm #[k.proof, ← mkExpectedTypeHint (← mkEqRefl yes) (← mkEq test yes)]
+  let some same := t.same | return { statement, proof }
+  return { statement := mkAnd statement (← inferType same), proof := ← mkAppM ``And.intro #[proof, same] }
+
 /-- **What the message says, as a statement about the query's own term and input.** Its proof has two premises: the request's numbers are the ones that were read, and a test on them, which
 the kernel computes to `true`. -/
 def Direct.claim (t : Target) (k : Known) (d : Direct) : MetaM Claim := do
-  let yes := mkConst ``true
-  let claim (thm : Name) (test statement : Expr) : MetaM Claim := do
-    return { statement, proof := ← mkAppM thm #[k.proof, ← mkExpectedTypeHint (← mkEqRefl yes) (← mkEq test yes)] }
+  let claim := t.prove k
   match d with
   | .yes _ us r =>
     let args := #[toExpr us, mkRawNatLit r]
