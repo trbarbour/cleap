@@ -1,0 +1,30 @@
+What was checked on the private copies of the base 001d8780, by the landed gate and check. Paths of temporary directories are left out.
+
+T: CA30R and CA31D moved (10 files). S: all seven moved (35 files). R: the newer times. H: R and the patch for three shares. X: T with one number changed in clients/CA31D/All.agda.
+
+== The gate on the inventory alone: gate.py check without the audit
+T, S, R: passed
+T without the inventory line of CA31D.All: a finding, the module "is new and has no line"
+
+== Traces: scripts/check-trace.sh
+T, S: ok
+
+== The whole audit: shares.py collect for each share, then shares.py verdict --base 001d8780
+unchanged, R, T, S: gate: passed
+H, three shares:
+  all three: exit 0 | gate: passed
+  four files, the third twice: exit 2 | gate: no verdict, which isn't a pass
+  the second comes twice, the third not: exit 2 | gate: no verdict, which isn't a pass
+  the third from another tree: exit 2 | gate: no verdict, which isn't a pass
+  the third is missing: exit 2 | gate: no verdict, which isn't a pass
+
+== The seven directories in T and in S: check.sh, told to take only these
+CA24K CA27F CA28P CA29D CA30E CA30R CA31D: all clients accepted, all 24 refused programs refused with the error that they name. Exit 0 for both copies
+
+== A deliberately false moved proof, X: the statement of `all-small` says 1 instead of 0
+check.sh for CA31D:
+  agda check: clients/CA31D/All.agda is not accepted
+  exit 1
+The audit's collector for the root clients/CA31D/All.agda:
+  T: accepted
+  X: no evidence: Agda doesn't accept the roots: clients/CA31D/All.agda:36.13-17: error: [UnequalTerms] 0 != 1 of type Nat
