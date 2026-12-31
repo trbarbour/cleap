@@ -1,12 +1,12 @@
 # CAU1: using the Agda study from its guide
 
-27 to 30 December 2026 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
+27 to 31 December 2026 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
 
 ## 1. Result
 
 **The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
 
-Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10). It was then tried on NixOS, and every block was made safe to repeat (section 11). The whole guide then ran on NixOS, and it now warns about the row display and has a step for large amounts (section 12).
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10). It was then tried on NixOS, and every block was made safe to repeat (section 11). The whole guide then ran on NixOS, and it now warns about the row display and has a step for large amounts (section 12). On 31 December step 7 got a recovery exercise (section 13).
 
 This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
 
@@ -245,7 +245,37 @@ Other checks ran beside the guest for part of the time. Natively the two proofs 
 
 The new blocks of step 7, with the rest of that step, and those of step 10 ran twice each as printed, in fresh copies. The first check of step 10 took just under four minutes. The other steps have the same commands as in section 11.
 
-## 13. Next
+## 13. Recovering a saved search
+
+**Step 7 now ends with a recovery exercise, asked for in the plan for CA37 ([PR 1637](https://github.com/trbarbour/cleap/pull/1637)).** [CA36J](REPORT-CA36J.md) proved that any number of stops gives the rows of one search that never stopped, if the user keeps three rules: go on from the newest text that worked, allow all the steps so far, and keep the old text after a failure. The exercise lets the reader break the first two and recover. It uses the connector program of step 7 at the guide's revision, `587cc97b`. Nothing in the study changed.
+
+Each request begins with `o 4 4 2` and the text of the file named, except the first.
+
+| Tried | Reply |
+| --- | --- |
+| Save twice, `n 4 4 2 p1,99` to `kept.1`, then `a30 p1,99` to `kept.2` | `4,0`, number 30, then `0,1`, number 112 |
+| The older text again, `kept.1` with `a30 p1,99` | `there`, `0,1`, number 112. The duplicate, with no warning |
+| One step too few after a new shell, `kept.2` with `a111 p1,99` | `missing 1` twice, `no text` |
+| Recovery, `kept.2` with `a112 p1,99` to `kept.3` | `there`, no more rows, `119 exhausted` |
+| No page, `kept.2` with `a112` | `there`, and the same text |
+| A page that ends without a row, `kept.2` with `a112 p1,3` | `there`, number 115, `cut`, and a new text |
+
+**Whole replies are kept, each in a file of its own.** So no block overwrites a good text, every block can be repeated, and the texts survive the end of the shell, which the variable `text` of the earlier blocks doesn't. The rows and the number to allow stay beside their text.
+
+**Coverage.** Here, in a copy of the guide's revision, steps 1, 6 and 7 ran in order, then the five new blocks twice each, every time in a new `--pure` shell. All ten replies equal the printed ones, byte for byte. The same steps then ran on a fresh emulated NixOS guest as in section 12: 572 store paths and no Agda at first, 3,207 paths and 5.7 GB after the shell was open once, then no network. There each new block was typed twice, the shell was left and opened again where the guide says so, and once more at the end. All replies were as printed. Steps 2 to 5 and 8 to 10 didn't change and were not run again.
+
+| Step, on the guest | Emulated |
+| --- | ---: |
+| Clone | 55 s |
+| Copy the source and open the shell, all downloads included | 7 min 12 s |
+| **Network cut.** Open the shell again in a new terminal | 39 s |
+| Step 1, compile and get the first answer | 10 min 52 s |
+| Step 6 | 2 min 58 s |
+| Step 7, before the exercise | 11 min 5 s |
+| The exercise, each block twice | Under 1 s a block |
+| Leave the shell and open it again | 42 s and 43 s, with the next request |
+
+## 14. Next
 
 - **Open:** Tim's own first session. These runs are Claude's.
 - **Next exercise:** the first obstacle that Tim reports.
