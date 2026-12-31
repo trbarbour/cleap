@@ -43,9 +43,11 @@
 | k blocks that show something need at most 2^k - k - 1 solves, one for each choice of two or more. **With that budget the number is known** | `one-turn`, `from-unknown`, `all-choices` |
 | Each subtraction is from a number that is at least as large | `shared-inside`, `one-member` |
 | A budget is paid in full, or the work is done and no more was paid | `charged` |
-| **Two budgets, one after the other, do and pay the same as one with both amounts,** also for the empty solves | `in-parts` |
+| **Work that is stopped and gone on with (`go`) does and pays the same as with both budgets at once,** also for the empty solves. This is about the work without the test whether the limits meet | `in-parts` |
 | A turn never makes the limits wider. If they meet, it pays nothing | `narrower`, `no-need` |
 | The small block shows the same tuples as the solution it is made from | `packed-shows` |
+
+**Several turns can pay less than one.** `turn` pays nothing if the limits have met, although work is left, and only a new turn makes that test. Take three blocks of one bit, visited in this order: no condition, x is 0, x is 1. One turn with 4 pays 4 solves, 2 of them empty. Turns with 3 and 1 pay 3, 1 of them empty, because the limits meet after the third one. That turns never pay more than one turn is checked in section 5 and not proved.
 
 These hold for every number of blocks, of positions and of hidden names, for every list of budgets, and from any safe limits. The solves of each block by itself aren't part of the budget: there is one for each block.
 
@@ -63,6 +65,7 @@ Not proved: that no choice of blocks is solved twice. The model checks it in sec
 | A block that shows nothing beside the ring | As without it | `with-none` |
 | No block, and one | 0 and 4, nothing paid | `few` |
 | Limits that meet before | Nothing paid | `nothing-to-do` |
+| Three blocks of one bit, 4 solves at once, and 3 and then 1 | 2 and 2 both times; 2 empty of 4, and 1 empty of 3 | `less-in-turns` |
 
 | Wrong account | Refused file |
 | --- | --- |

@@ -5,7 +5,7 @@
 module CA37G.Controls where
 
 open import Kics.Base
-open import CA13H.Language using (Var ; _is_ ; _≐_ ; _≢_)
+open import CA13H.Language using (Var ; Atom ; _is_ ; _≐_ ; _≢_)
 open import CA27F.Union using (Block ; block)
 open import CA29D.Controls using (by-table)
 open import CA29D.Forest using (Family)
@@ -86,3 +86,15 @@ few = refl , refl
 
 nothing-to-do : shown-by (turns (99 ∷ []) (started 7 7 in-a-ring)) ≡ shown 7 7 0 0
 nothing-to-do = refl
+
+private
+  x₀ : Var 1
+  x₀ = inl tt
+
+  bit : List (Atom 1) → Block 1
+  bit = block 1 (tt , x₀)
+
+-- The limits can meet before the work is done. The next turn sees that, and one long turn doesn't.
+less-in-turns : (count (((tt , bit (x₀ is true ∷ [])) , bit (x₀ is false ∷ [])) , bit []) (4 ∷ []) ≡ shown 2 2 2 4)
+              × (count (((tt , bit (x₀ is true ∷ [])) , bit (x₀ is false ∷ [])) , bit []) (3 ∷ 1 ∷ []) ≡ shown 2 2 1 3)
+less-in-turns = refl , refl

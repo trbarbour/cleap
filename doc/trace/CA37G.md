@@ -8,7 +8,7 @@ Source: `doc/TASK-AGDA-CA37.md`, CA37G (PR 1637). Report `doc/reports/REPORT-CA3
 | R2. Exact at completion | `Holds` | `counted-right`, `one-turn`; `StopsEarly` refused; 10,000 compiled families |
 | R3. Sound limits on exhaustion | `low-of`, `high-of`, `look` | `around`, `unknown-around`; `too-small`, `found-counts`; each turn of the compiled families |
 | R4. Failed joint solves are accounted for | `empty` beside `paid` | `charged`, `in-parts`; `EmptyIsFree` refused |
-| R5. Resumed work is accounted for | `Work` is a value, `turn` | `in-parts`; `PaidAgain` refused |
+| R5. Resumed work is accounted for | `Work` is a value, `go` | `in-parts` for the work; `less-in-turns` for `turn`, which can pay less; `PaidAgain` refused |
 | R6. Natural-number identities that justify each subtraction | One subtraction, from the member's own number | `one-member`, `shared-inside` |
 | R7. Repeated blocks | A covered block ends its part | `same-five`, `same-four`; `recorded.txt` |
 | R8. An empty image | Left out by `members` | `with-none`; `recorded.txt` |

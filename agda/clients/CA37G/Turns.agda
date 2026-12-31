@@ -4,8 +4,8 @@
 --
 -- * k members need at most one solve for each choice of two or more of them (`all-choices`), and with that budget the work is done (`enough`).
 -- * A budget is paid in full, or the work is done and no more was paid (`charged`).
--- * Two budgets, one after the other, do and pay what one with both amounts does, also the empty solves (`in-parts`). So a stop costs nothing, and nothing
---   is solved again.
+-- * For the work itself, `go`, two budgets one after the other do and pay what one with both amounts does, also the empty solves (`in-parts`). So a stop
+--   costs nothing, and nothing is solved again. `turn` also tests whether the limits meet, and then it pays nothing. So several turns can pay less than one.
 -- * No turn makes the limits wider (`narrower`). If they meet, a turn pays nothing (`no-need`).
 module CA37G.Turns where
 
