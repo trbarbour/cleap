@@ -1,0 +1,16 @@
+runs	files	longest study job	longest share	routes	clients	generator	longest wait for a machine
+CAF24's 37	3,482 (3,458 to 3,637)	1,289 (1,201 to 1,453)	1,151 (829 to 1,250)	320 (258 to 1,536)	187 (159 to 235)	157 (123 to 178)	261 (7 to 983)
+of them from 3,600 files on	3,614 (3,607 to 3,637)	1,318 (1,274 to 1,453)	1,210 (1,029 to 1,231)	332 (272 to 365)	174 (167 to 228)	149 (125 to 178)	19 (7 to 168)
+7 new	3,637 (3,637 to 3,645)	1,346 (1,231 to 1,547)	1,276 (1,102 to 1,417)	301 (264 to 379)	209 (162 to 220)	138 (125 to 168)	21 (14 to 364)
+
+forecast of the longest study job, from	files	median	nine tenths	1,600 s or more	the 1,547 s of a new run, or more
+CAF24's runs	3,637	1,329	1,424	0.2%	0.6%
+CAF24's runs	3,816	1,397	1,493	1.0%	3.2%
+CAF24's runs	3,995	1,476	1,577	6.2%	17.8%
+those and the new ones	3,637	1,331	1,426	0.2%	0.6%
+those and the new ones	3,816	1,399	1,494	0.9%	3.1%
+those and the new ones	3,995	1,479	1,578	6.2%	18.6%
+longest study job of a new run: studies8 2, studies5 2, studies2 1, studies3 1, studies1 1
+agda (studies5), 14 runs from 3,600 files on, always the same directories: 1,193 (945 to 1,547) s
+longest share of CAF24's runs: agda-roots (1) 13, agda-roots (2) 10, agda-roots (3) 14
+longest share of the new runs: agda-roots (2) 6, agda-roots (3) 1
