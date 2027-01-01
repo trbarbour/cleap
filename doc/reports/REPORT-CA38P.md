@@ -57,7 +57,7 @@ All of it takes `Facts` as an argument, and names no private definition.
 - **With the code changed, the landed clients fail at the first change,** the test on two truth values. What the other changes alone would do to them wasn't tried.
 - **The fault in the last two copies** is a loop that takes the later of two pairs. Its type is still right, so CA36A.Wider checks without the statement. With the statement the fault shows in the file that has it.
 - **A change of the code can need a change in the proof beside it.** It did for the test on truth values and for the loop over numbers. No client file changed.
-- **Four local functions had to get a name** in the copies: the last step of `names?`, the two steps of `try-pair` and the last step of `decide`. Agda has no way to name a `where` function from outside, not even in the same file.
+- **Four local functions had to get a name** in the copies: the last step of `names?`, the two steps of `try-pair` and the last step of `decide`. A proof outside can't name a function of a plain `where`, not even in the same file.
 
 **Audit closure.** CA37Q's caller reaches 206 modules. Ten of them use reflection, and three of those are the `Hidden` modules. In the copy it reaches 209, and seven use reflection. These seven are the same in all clients (`Kics.Lift`, `CA19F.HandOver` and five of `Link`).
 
