@@ -1,6 +1,6 @@
 # Report: step REP197 (known faces and orders of the absent lists together)
 
-31 December 2026 · Claude for Timothy Barbour · Brief REP197 in `doc/TASK-LEAN-AFTER-1570.md` (PR 1635) · Base `e09f24f230f2c1b1ced7ee339ba192b522900799` (#1659) · Lean 4.36.0 · Tests `Cleap/Tests/REP197{Check,Both}.lean` · Trace [REP197](../trace/REP197.md)
+31 December 2026 · Claude for Timothy Barbour · Brief REP197 in `doc/TASK-LEAN-AFTER-1570.md` (PR 1635) · Base `a070526b940d63a3b6245b22d0ab64e845a9ef09` (#1681) · Lean 4.36.0 · Tests `Cleap/Tests/REP197{Check,Both}.lean` · Trace [REP197](../trace/REP197.md)
 
 ## 1. Answer
 
