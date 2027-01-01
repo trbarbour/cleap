@@ -1,0 +1,197 @@
+round,request,moves,way,elapsed ms,allocated MB
+1,14 + 13 + 13 planes,the queue in one group,alone,1053.184,845.306
+1,10 blocks with one bit each,the queue in one group,memory,11.325,29.393
+1,24 blocks by chance,the queue in one group,alone,291.179,270.472
+1,24 blocks by chance,the queue in groups of 100,memory,557.404,467.174
+1,14 + 13 + 13 planes,the queue in groups of 4,number,4809.145,3875.936
+1,40 lines in five directions,the queue in groups of 4,number,3350.922,4360.162
+1,14 + 13 + 13 planes,the queue in groups of 4,memory,4629.241,3065.589
+1,10 blocks with one bit each,the queue in groups of 4,memory,19.763,35.275
+1,10 blocks with one bit each,the queue in groups of 4,number,20.219,36.515
+1,24 blocks by chance,the queue in groups of 4,number,1622.720,1311.402
+1,40 lines in five directions,the queue in one group,memory,1002.527,1155.950
+1,14 + 13 + 13 planes,the queue in one group,memory,2079.374,1701.571
+1,24 blocks by chance,the queue in groups of 4,memory,1541.574,1071.972
+1,40 lines in five directions,the queue in groups of 4,alone,962.824,1317.955
+1,start and stop,-,-,0.730,0.073
+1,10 blocks with one bit each,the queue in one group,alone,9.103,25.149
+1,10 blocks with one bit each,the queue in one group,number,11.070,29.518
+1,40 lines in five directions,the queue in groups of 4,memory,2807.621,3092.364
+1,10 blocks with one bit each,the queue in groups of 4,alone,13.719,27.798
+1,24 blocks by chance,the queue in groups of 4,alone,731.514,546.120
+1,24 blocks by chance,the queue in one group,memory,537.846,443.572
+1,14 + 13 + 13 planes,the queue in one group,number,2056.092,1708.758
+1,14 + 13 + 13 planes,the queue in groups of 4,alone,1457.512,1270.564
+1,24 blocks by chance,the queue in groups of 100,alone,302.776,281.322
+1,40 lines in five directions,the queue in one group,alone,503.118,539.973
+1,40 lines in five directions,the queue in one group,number,999.502,1166.783
+1,24 blocks by chance,the queue in one group,number,531.875,445.746
+1,24 blocks by chance,the queue in groups of 100,number,581.281,477.925
+2,24 blocks by chance,the queue in one group,memory,536.456,443.572
+2,14 + 13 + 13 planes,the queue in groups of 4,alone,1476.061,1270.564
+2,14 + 13 + 13 planes,the queue in groups of 4,number,4741.754,3875.936
+2,24 blocks by chance,the queue in one group,alone,293.120,270.472
+2,40 lines in five directions,the queue in one group,number,982.212,1166.783
+2,14 + 13 + 13 planes,the queue in one group,number,2024.132,1708.758
+2,24 blocks by chance,the queue in groups of 4,memory,1517.476,1071.972
+2,40 lines in five directions,the queue in groups of 4,memory,2873.208,3092.364
+2,40 lines in five directions,the queue in groups of 4,number,3228.677,4360.162
+2,14 + 13 + 13 planes,the queue in one group,memory,2085.616,1701.571
+2,24 blocks by chance,the queue in one group,number,528.760,445.746
+2,24 blocks by chance,the queue in groups of 100,alone,303.201,281.322
+2,10 blocks with one bit each,the queue in groups of 4,alone,13.893,27.798
+2,40 lines in five directions,the queue in one group,alone,492.991,539.973
+2,10 blocks with one bit each,the queue in one group,memory,11.187,29.393
+2,40 lines in five directions,the queue in one group,memory,996.729,1155.950
+2,24 blocks by chance,the queue in groups of 100,number,575.909,477.925
+2,24 blocks by chance,the queue in groups of 4,alone,764.637,546.120
+2,10 blocks with one bit each,the queue in one group,alone,9.541,25.149
+2,10 blocks with one bit each,the queue in groups of 4,number,20.739,36.515
+2,40 lines in five directions,the queue in groups of 4,alone,940.235,1317.955
+2,14 + 13 + 13 planes,the queue in one group,alone,1043.673,845.306
+2,24 blocks by chance,the queue in groups of 100,memory,564.323,467.174
+2,start and stop,-,-,0.616,0.073
+2,10 blocks with one bit each,the queue in groups of 4,memory,19.493,35.275
+2,10 blocks with one bit each,the queue in one group,number,10.807,29.518
+2,24 blocks by chance,the queue in groups of 4,number,1613.903,1311.402
+2,14 + 13 + 13 planes,the queue in groups of 4,memory,4563.497,3065.589
+3,40 lines in five directions,the queue in groups of 4,alone,959.791,1317.955
+3,10 blocks with one bit each,the queue in one group,memory,10.854,29.393
+3,10 blocks with one bit each,the queue in one group,number,11.365,29.518
+3,14 + 13 + 13 planes,the queue in one group,alone,1061.103,845.306
+3,40 lines in five directions,the queue in one group,number,1027.855,1166.783
+3,24 blocks by chance,the queue in groups of 4,alone,752.975,546.120
+3,10 blocks with one bit each,the queue in groups of 4,memory,20.624,35.275
+3,24 blocks by chance,the queue in groups of 4,number,1631.682,1311.402
+3,24 blocks by chance,the queue in one group,number,536.443,445.746
+3,14 + 13 + 13 planes,the queue in groups of 4,number,4800.814,3875.936
+3,start and stop,-,-,0.746,0.073
+3,24 blocks by chance,the queue in groups of 4,memory,1508.081,1071.972
+3,40 lines in five directions,the queue in groups of 4,number,3350.831,4360.162
+3,10 blocks with one bit each,the queue in one group,alone,8.755,25.149
+3,14 + 13 + 13 planes,the queue in groups of 4,memory,4559.244,3065.589
+3,10 blocks with one bit each,the queue in groups of 4,alone,13.740,27.798
+3,24 blocks by chance,the queue in groups of 100,number,567.915,477.925
+3,24 blocks by chance,the queue in one group,memory,520.180,443.572
+3,10 blocks with one bit each,the queue in groups of 4,number,19.981,36.515
+3,40 lines in five directions,the queue in groups of 4,memory,2800.885,3092.364
+3,40 lines in five directions,the queue in one group,alone,488.521,539.973
+3,40 lines in five directions,the queue in one group,memory,978.574,1155.950
+3,14 + 13 + 13 planes,the queue in one group,number,2042.321,1708.758
+3,14 + 13 + 13 planes,the queue in groups of 4,alone,1450.277,1270.564
+3,24 blocks by chance,the queue in groups of 100,memory,555.551,467.174
+3,24 blocks by chance,the queue in groups of 100,alone,300.451,281.322
+3,24 blocks by chance,the queue in one group,alone,286.498,270.472
+3,14 + 13 + 13 planes,the queue in one group,memory,2051.168,1701.571
+4,40 lines in five directions,the queue in groups of 4,alone,943.791,1317.955
+4,40 lines in five directions,the queue in groups of 4,memory,2848.872,3092.364
+4,14 + 13 + 13 planes,the queue in groups of 4,memory,4627.033,3065.589
+4,24 blocks by chance,the queue in groups of 100,number,563.873,477.925
+4,40 lines in five directions,the queue in one group,memory,978.125,1155.950
+4,10 blocks with one bit each,the queue in groups of 4,memory,20.164,35.275
+4,14 + 13 + 13 planes,the queue in one group,alone,1041.311,845.306
+4,14 + 13 + 13 planes,the queue in groups of 4,number,4715.569,3875.936
+4,24 blocks by chance,the queue in groups of 4,number,1591.632,1311.402
+4,start and stop,-,-,0.684,0.073
+4,24 blocks by chance,the queue in groups of 100,memory,562.856,467.174
+4,24 blocks by chance,the queue in one group,number,518.589,445.746
+4,14 + 13 + 13 planes,the queue in groups of 4,alone,1440.154,1270.564
+4,24 blocks by chance,the queue in one group,alone,280.294,270.472
+4,40 lines in five directions,the queue in groups of 4,number,3244.260,4360.162
+4,10 blocks with one bit each,the queue in groups of 4,alone,14.142,27.798
+4,14 + 13 + 13 planes,the queue in one group,number,2031.565,1708.758
+4,24 blocks by chance,the queue in groups of 4,memory,1499.140,1071.972
+4,24 blocks by chance,the queue in groups of 4,alone,724.971,546.120
+4,24 blocks by chance,the queue in groups of 100,alone,293.837,281.322
+4,40 lines in five directions,the queue in one group,alone,487.934,539.973
+4,10 blocks with one bit each,the queue in one group,number,11.042,29.518
+4,10 blocks with one bit each,the queue in one group,memory,10.709,29.393
+4,10 blocks with one bit each,the queue in one group,alone,9.135,25.149
+4,24 blocks by chance,the queue in one group,memory,519.133,443.572
+4,40 lines in five directions,the queue in one group,number,970.528,1166.783
+4,10 blocks with one bit each,the queue in groups of 4,number,20.090,36.515
+4,14 + 13 + 13 planes,the queue in one group,memory,2043.308,1701.571
+5,24 blocks by chance,the queue in groups of 4,alone,710.918,546.120
+5,40 lines in five directions,the queue in groups of 4,number,3152.685,4360.162
+5,24 blocks by chance,the queue in groups of 100,number,556.369,477.925
+5,40 lines in five directions,the queue in one group,number,953.869,1166.783
+5,24 blocks by chance,the queue in groups of 100,alone,292.841,281.322
+5,24 blocks by chance,the queue in groups of 4,number,1604.271,1311.402
+5,10 blocks with one bit each,the queue in one group,alone,8.739,25.149
+5,start and stop,-,-,0.649,0.073
+5,10 blocks with one bit each,the queue in groups of 4,number,20.138,36.515
+5,40 lines in five directions,the queue in groups of 4,alone,919.489,1317.955
+5,14 + 13 + 13 planes,the queue in groups of 4,alone,1425.176,1270.564
+5,14 + 13 + 13 planes,the queue in one group,number,2019.017,1708.758
+5,14 + 13 + 13 planes,the queue in groups of 4,memory,4608.603,3065.589
+5,24 blocks by chance,the queue in groups of 4,memory,1521.034,1071.972
+5,10 blocks with one bit each,the queue in one group,memory,10.965,29.393
+5,10 blocks with one bit each,the queue in groups of 4,memory,20.491,35.275
+5,14 + 13 + 13 planes,the queue in one group,memory,2060.210,1701.571
+5,24 blocks by chance,the queue in one group,number,525.455,445.746
+5,10 blocks with one bit each,the queue in one group,number,10.829,29.518
+5,40 lines in five directions,the queue in one group,memory,976.794,1155.950
+5,24 blocks by chance,the queue in one group,alone,277.812,270.472
+5,24 blocks by chance,the queue in one group,memory,519.338,443.572
+5,40 lines in five directions,the queue in groups of 4,memory,2823.888,3092.364
+5,40 lines in five directions,the queue in one group,alone,514.079,539.973
+5,14 + 13 + 13 planes,the queue in groups of 4,number,4884.997,3875.936
+5,10 blocks with one bit each,the queue in groups of 4,alone,14.266,27.798
+5,24 blocks by chance,the queue in groups of 100,memory,575.938,467.174
+5,14 + 13 + 13 planes,the queue in one group,alone,1068.229,845.306
+6,24 blocks by chance,the queue in one group,alone,293.556,270.472
+6,10 blocks with one bit each,the queue in one group,memory,10.843,29.393
+6,14 + 13 + 13 planes,the queue in groups of 4,number,4863.977,3875.936
+6,10 blocks with one bit each,the queue in groups of 4,memory,20.274,35.275
+6,40 lines in five directions,the queue in groups of 4,number,3372.207,4360.162
+6,14 + 13 + 13 planes,the queue in groups of 4,alone,1487.272,1270.564
+6,start and stop,-,-,0.776,0.073
+6,14 + 13 + 13 planes,the queue in one group,alone,1069.881,845.306
+6,24 blocks by chance,the queue in one group,number,535.231,445.746
+6,24 blocks by chance,the queue in groups of 100,memory,582.391,467.174
+6,40 lines in five directions,the queue in one group,number,1034.276,1166.783
+6,40 lines in five directions,the queue in one group,alone,518.366,539.973
+6,24 blocks by chance,the queue in groups of 4,memory,1560.010,1071.972
+6,24 blocks by chance,the queue in groups of 4,number,1664.788,1311.402
+6,40 lines in five directions,the queue in groups of 4,alone,986.479,1317.955
+6,40 lines in five directions,the queue in one group,memory,1023.094,1155.950
+6,14 + 13 + 13 planes,the queue in groups of 4,memory,4707.422,3065.589
+6,14 + 13 + 13 planes,the queue in one group,memory,2096.752,1701.571
+6,24 blocks by chance,the queue in groups of 100,number,592.468,477.925
+6,40 lines in five directions,the queue in groups of 4,memory,2955.553,3092.364
+6,24 blocks by chance,the queue in groups of 100,alone,314.434,281.322
+6,10 blocks with one bit each,the queue in groups of 4,alone,14.977,27.798
+6,10 blocks with one bit each,the queue in groups of 4,number,21.289,36.515
+6,14 + 13 + 13 planes,the queue in one group,number,2080.923,1708.758
+6,24 blocks by chance,the queue in one group,memory,542.771,443.572
+6,10 blocks with one bit each,the queue in one group,number,11.173,29.518
+6,24 blocks by chance,the queue in groups of 4,alone,746.533,546.120
+6,10 blocks with one bit each,the queue in one group,alone,10.366,25.149
+7,40 lines in five directions,the queue in one group,alone,508.563,539.973
+7,14 + 13 + 13 planes,the queue in one group,alone,1065.842,845.306
+7,40 lines in five directions,the queue in one group,memory,989.971,1155.950
+7,24 blocks by chance,the queue in groups of 4,number,1654.780,1311.402
+7,14 + 13 + 13 planes,the queue in groups of 4,alone,1467.125,1270.564
+7,14 + 13 + 13 planes,the queue in groups of 4,number,4847.675,3875.936
+7,10 blocks with one bit each,the queue in one group,number,11.326,29.518
+7,14 + 13 + 13 planes,the queue in groups of 4,memory,4718.850,3065.589
+7,40 lines in five directions,the queue in one group,number,1027.788,1166.783
+7,10 blocks with one bit each,the queue in one group,memory,11.571,29.393
+7,24 blocks by chance,the queue in groups of 100,number,591.618,477.925
+7,10 blocks with one bit each,the queue in one group,alone,9.428,25.149
+7,14 + 13 + 13 planes,the queue in one group,memory,2101.277,1701.571
+7,start and stop,-,-,0.778,0.073
+7,24 blocks by chance,the queue in groups of 4,memory,1550.939,1071.972
+7,10 blocks with one bit each,the queue in groups of 4,memory,22.563,35.275
+7,24 blocks by chance,the queue in one group,alone,297.360,270.472
+7,10 blocks with one bit each,the queue in groups of 4,alone,14.420,27.798
+7,24 blocks by chance,the queue in groups of 100,memory,572.674,467.174
+7,24 blocks by chance,the queue in one group,memory,543.075,443.572
+7,24 blocks by chance,the queue in groups of 4,alone,750.969,546.120
+7,10 blocks with one bit each,the queue in groups of 4,number,21.862,36.515
+7,24 blocks by chance,the queue in one group,number,535.297,445.746
+7,40 lines in five directions,the queue in groups of 4,alone,975.418,1317.955
+7,40 lines in five directions,the queue in groups of 4,number,3437.955,4360.162
+7,24 blocks by chance,the queue in groups of 100,alone,315.433,281.322
+7,14 + 13 + 13 planes,the queue in one group,number,2120.013,1708.758
+7,40 lines in five directions,the queue in groups of 4,memory,2995.404,3092.364

@@ -1,0 +1,554 @@
+round,request,way,elapsed ms,allocated MB
+1,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",399.659,581.484
+1,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",498.726,589.928
+1,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",452.904,583.898
+1,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",397.359,581.496
+1,"12 regions, one probe for each | by position | after each solve",CA36S,417.430,634.768
+1,"12 regions, one probe for each | by position | after each solve","shape, each solve",410.490,637.109
+1,"12 regions, one probe for each | by position | after each solve","shape, each 16",421.137,636.678
+1,"12 regions, one probe for each | by position | after each solve","shape, doubled",490.553,636.669
+1,"12 regions, one probe for each | by position | after each solve","all limits, each solve",411.573,643.972
+1,"12 regions, one probe for each | by position | after each solve","all limits, each 16",497.280,636.987
+1,"12 regions, one probe for each | by position | after each solve","all limits, doubled",421.560,636.682
+1,"the same twelve, and the oldest block is in two of them | by position | one in the end",CA36S,143.748,197.753
+1,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each solve",181.192,198.430
+1,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each 16",145.869,197.825
+1,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, doubled",150.854,197.817
+1,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each solve",171.995,213.790
+1,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each 16",204.487,201.335
+1,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, doubled",152.693,199.879
+1,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart",CA36S,160.197,199.976
+1,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",206.404,200.463
+1,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",150.775,200.120
+1,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",150.287,200.112
+1,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",169.938,213.674
+1,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",151.778,201.927
+1,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",149.878,200.124
+1,"the same twelve, and the oldest block is in two of them | by position | after each solve",CA36S,212.239,233.158
+1,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each solve",204.981,233.703
+1,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each 16",178.441,233.393
+1,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, doubled",176.695,233.320
+1,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each solve",182.014,234.681
+1,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each 16",184.209,233.413
+1,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, doubled",178.947,233.331
+1,"12 regions, one probe for each | by solves | one in the end",CA36S,607.806,780.487
+1,"12 regions, one probe for each | by solves | one in the end","shape, each solve",822.934,944.439
+1,"12 regions, one probe for each | by solves | one in the end","shape, each 16",679.712,795.288
+1,"12 regions, one probe for each | by solves | one in the end","shape, doubled",624.179,790.446
+1,"12 regions, one probe for each | by solves | one in the end","all limits, each 16",15917.923,2253.172
+1,"12 regions, one probe for each | by solves | one in the end","all limits, doubled",3778.543,1039.867
+1,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart",CA36S,729.151,790.451
+1,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each solve",652.120,861.200
+1,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each 16",685.642,795.804
+1,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, doubled",646.457,790.962
+1,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, each 16",16317.357,2255.883
+1,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, doubled",3609.088,1040.302
+1,"12 regions, one probe for each | by solves | each 100 solves",CA36S,834.088,820.888
+1,"12 regions, one probe for each | by solves | each 100 solves","shape, each solve",766.279,825.553
+1,"12 regions, one probe for each | by solves | each 100 solves","shape, each 16",711.639,821.433
+1,"12 regions, one probe for each | by solves | each 100 solves","shape, doubled",717.492,821.336
+1,"12 regions, one probe for each | by solves | each 100 solves","all limits, each 16",15824.462,2278.615
+1,"12 regions, one probe for each | by solves | each 100 solves","all limits, doubled",3620.387,1070.718
+1,14 + 13 + 13 planes | by position | one in the end,CA36S,1050.736,862.302
+1,14 + 13 + 13 planes | by position | one in the end,"shape, each solve",1097.531,922.563
+1,14 + 13 + 13 planes | by position | one in the end,"shape, each 16",1056.427,864.063
+1,14 + 13 + 13 planes | by position | one in the end,"shape, doubled",1043.130,863.841
+1,14 + 13 + 13 planes | by position | one in the end,"all limits, each 16",8179.095,2369.306
+1,14 + 13 + 13 planes | by position | one in the end,"all limits, doubled",1352.829,918.851
+1,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart",CA36S,1138.113,863.223
+1,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",1047.388,865.790
+1,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",1075.226,864.176
+1,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",1065.274,863.954
+1,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",8127.357,2369.419
+1,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",1354.388,918.872
+1,14 + 13 + 13 planes | by position | each 100 solves,CA36S,1024.795,863.661
+1,14 + 13 + 13 planes | by position | each 100 solves,"shape, each solve",1027.699,865.100
+1,14 + 13 + 13 planes | by position | each 100 solves,"shape, each 16",1040.098,864.404
+1,14 + 13 + 13 planes | by position | each 100 solves,"shape, doubled",1050.304,864.333
+1,14 + 13 + 13 planes | by position | each 100 solves,"all limits, each 16",8002.863,2369.588
+1,14 + 13 + 13 planes | by position | each 100 solves,"all limits, doubled",1353.209,919.342
+1,start and stop | - | -,-,0.816,0.073
+1,"12 regions, one probe for each | by position | one in the end",CA36S,387.877,577.539
+1,"12 regions, one probe for each | by position | one in the end","shape, each solve",424.710,579.647
+1,"12 regions, one probe for each | by position | one in the end","shape, each 16",470.799,579.217
+1,"12 regions, one probe for each | by position | one in the end","shape, doubled",397.391,579.134
+1,"12 regions, one probe for each | by position | one in the end","all limits, each solve",415.209,590.342
+1,"12 regions, one probe for each | by position | one in the end","all limits, each 16",493.255,583.376
+1,"12 regions, one probe for each | by position | one in the end","all limits, doubled",521.535,580.927
+1,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart",CA36S,539.543,581.286
+1,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",537.267,581.865
+1,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",400.574,581.566
+2,"the same twelve, and the oldest block is in two of them | by position | one in the end",CA36S,144.177,197.753
+2,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each solve",137.270,198.430
+2,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each 16",150.078,197.825
+2,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, doubled",201.706,197.817
+2,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each solve",195.879,213.724
+2,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each 16",200.809,201.335
+2,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, doubled",148.798,199.879
+2,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart",CA36S,209.482,199.976
+2,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",177.005,200.463
+2,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",181.248,200.120
+2,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",155.683,200.112
+2,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",169.143,213.674
+2,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",203.949,201.927
+2,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",160.740,200.124
+2,"the same twelve, and the oldest block is in two of them | by position | after each solve",CA36S,174.574,233.158
+2,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each solve",177.106,233.703
+2,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each 16",172.720,233.393
+2,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, doubled",168.634,233.320
+2,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each solve",184.070,234.681
+2,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each 16",178.906,233.413
+2,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, doubled",176.691,233.331
+2,"12 regions, one probe for each | by solves | one in the end",CA36S,599.393,780.487
+2,"12 regions, one probe for each | by solves | one in the end","shape, each solve",643.188,943.817
+2,"12 regions, one probe for each | by solves | one in the end","shape, each 16",613.351,795.288
+2,"12 regions, one probe for each | by solves | one in the end","shape, doubled",619.430,790.446
+2,"12 regions, one probe for each | by solves | one in the end","all limits, each 16",15802.362,2253.172
+2,"12 regions, one probe for each | by solves | one in the end","all limits, doubled",3556.441,1039.867
+2,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart",CA36S,608.025,790.451
+2,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each solve",631.358,864.018
+2,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each 16",636.602,795.804
+2,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, doubled",609.101,790.962
+2,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, each 16",15755.210,2255.883
+2,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, doubled",3709.183,1040.302
+2,"12 regions, one probe for each | by solves | each 100 solves",CA36S,949.583,820.888
+2,"12 regions, one probe for each | by solves | each 100 solves","shape, each solve",720.075,825.488
+2,"12 regions, one probe for each | by solves | each 100 solves","shape, each 16",739.850,821.433
+2,"12 regions, one probe for each | by solves | each 100 solves","shape, doubled",711.373,821.336
+2,"12 regions, one probe for each | by solves | each 100 solves","all limits, each 16",15963.644,2278.615
+2,"12 regions, one probe for each | by solves | each 100 solves","all limits, doubled",3642.289,1070.718
+2,14 + 13 + 13 planes | by position | one in the end,CA36S,1046.401,862.302
+2,14 + 13 + 13 planes | by position | one in the end,"shape, each solve",1029.148,920.793
+2,14 + 13 + 13 planes | by position | one in the end,"shape, each 16",1033.273,864.063
+2,14 + 13 + 13 planes | by position | one in the end,"shape, doubled",1076.992,863.841
+2,14 + 13 + 13 planes | by position | one in the end,"all limits, each 16",8122.046,2369.306
+2,14 + 13 + 13 planes | by position | one in the end,"all limits, doubled",1345.301,918.851
+2,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart",CA36S,1026.989,863.223
+2,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",1094.004,865.790
+2,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",1025.510,864.176
+2,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",1028.766,863.954
+2,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",8215.051,2369.419
+2,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",1367.995,918.872
+2,14 + 13 + 13 planes | by position | each 100 solves,CA36S,1076.469,863.661
+2,14 + 13 + 13 planes | by position | each 100 solves,"shape, each solve",1202.371,865.100
+2,14 + 13 + 13 planes | by position | each 100 solves,"shape, each 16",1033.342,864.404
+2,14 + 13 + 13 planes | by position | each 100 solves,"shape, doubled",1032.329,864.333
+2,14 + 13 + 13 planes | by position | each 100 solves,"all limits, each 16",8138.157,2369.588
+2,14 + 13 + 13 planes | by position | each 100 solves,"all limits, doubled",1408.738,919.342
+2,start and stop | - | -,-,0.712,0.073
+2,"12 regions, one probe for each | by position | one in the end",CA36S,382.224,577.539
+2,"12 regions, one probe for each | by position | one in the end","shape, each solve",388.784,579.647
+2,"12 regions, one probe for each | by position | one in the end","shape, each 16",381.916,579.217
+2,"12 regions, one probe for each | by position | one in the end","shape, doubled",390.327,579.134
+2,"12 regions, one probe for each | by position | one in the end","all limits, each solve",399.920,590.342
+2,"12 regions, one probe for each | by position | one in the end","all limits, each 16",394.155,583.376
+2,"12 regions, one probe for each | by position | one in the end","all limits, doubled",400.086,580.927
+2,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart",CA36S,389.671,581.286
+2,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",395.657,581.865
+2,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",400.121,581.566
+2,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",401.475,581.484
+2,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",413.576,589.928
+2,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",400.375,583.898
+2,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",401.856,581.496
+2,"12 regions, one probe for each | by position | after each solve",CA36S,446.348,634.768
+2,"12 regions, one probe for each | by position | after each solve","shape, each solve",415.502,637.109
+2,"12 regions, one probe for each | by position | after each solve","shape, each 16",413.866,636.678
+2,"12 regions, one probe for each | by position | after each solve","shape, doubled",408.395,636.669
+2,"12 regions, one probe for each | by position | after each solve","all limits, each solve",411.525,643.972
+2,"12 regions, one probe for each | by position | after each solve","all limits, each 16",411.435,636.987
+2,"12 regions, one probe for each | by position | after each solve","all limits, doubled",413.593,636.682
+3,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",173.005,213.674
+3,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",151.360,201.927
+3,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",145.269,200.124
+3,"the same twelve, and the oldest block is in two of them | by position | after each solve",CA36S,167.291,233.158
+3,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each solve",174.093,233.703
+3,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each 16",171.971,233.393
+3,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, doubled",224.758,233.320
+3,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each solve",172.797,234.681
+3,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each 16",170.890,233.413
+3,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, doubled",171.012,233.331
+3,"12 regions, one probe for each | by solves | one in the end",CA36S,587.323,780.487
+3,"12 regions, one probe for each | by solves | one in the end","shape, each solve",650.344,941.490
+3,"12 regions, one probe for each | by solves | one in the end","shape, each 16",626.713,795.288
+3,"12 regions, one probe for each | by solves | one in the end","shape, doubled",614.758,790.446
+3,"12 regions, one probe for each | by solves | one in the end","all limits, each 16",15599.273,2253.172
+3,"12 regions, one probe for each | by solves | one in the end","all limits, doubled",3528.901,1039.867
+3,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart",CA36S,611.679,790.451
+3,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each solve",630.500,862.675
+3,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each 16",623.871,795.804
+3,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, doubled",601.993,790.962
+3,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, each 16",15328.704,2255.883
+3,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, doubled",3531.038,1040.302
+3,"12 regions, one probe for each | by solves | each 100 solves",CA36S,717.540,820.888
+3,"12 regions, one probe for each | by solves | each 100 solves","shape, each solve",779.654,825.553
+3,"12 regions, one probe for each | by solves | each 100 solves","shape, each 16",702.556,821.433
+3,"12 regions, one probe for each | by solves | each 100 solves","shape, doubled",699.915,821.336
+3,"12 regions, one probe for each | by solves | each 100 solves","all limits, each 16",15692.771,2278.615
+3,"12 regions, one probe for each | by solves | each 100 solves","all limits, doubled",3693.020,1070.718
+3,14 + 13 + 13 planes | by position | one in the end,CA36S,1073.549,862.302
+3,14 + 13 + 13 planes | by position | one in the end,"shape, each solve",1038.945,919.089
+3,14 + 13 + 13 planes | by position | one in the end,"shape, each 16",1020.084,864.063
+3,14 + 13 + 13 planes | by position | one in the end,"shape, doubled",1032.676,863.841
+3,14 + 13 + 13 planes | by position | one in the end,"all limits, each 16",7974.874,2369.306
+3,14 + 13 + 13 planes | by position | one in the end,"all limits, doubled",1335.564,918.851
+3,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart",CA36S,1013.795,863.223
+3,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",1026.791,865.790
+3,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",1025.892,864.176
+3,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",1013.635,863.954
+3,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",8036.815,2369.419
+3,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",1349.488,918.872
+3,14 + 13 + 13 planes | by position | each 100 solves,CA36S,1011.628,863.661
+3,14 + 13 + 13 planes | by position | each 100 solves,"shape, each solve",1030.334,865.100
+3,14 + 13 + 13 planes | by position | each 100 solves,"shape, each 16",1070.988,864.404
+3,14 + 13 + 13 planes | by position | each 100 solves,"shape, doubled",1065.979,864.333
+3,14 + 13 + 13 planes | by position | each 100 solves,"all limits, each 16",8121.453,2369.588
+3,14 + 13 + 13 planes | by position | each 100 solves,"all limits, doubled",1338.051,919.342
+3,start and stop | - | -,-,0.752,0.073
+3,"12 regions, one probe for each | by position | one in the end",CA36S,381.945,577.539
+3,"12 regions, one probe for each | by position | one in the end","shape, each solve",385.347,579.647
+3,"12 regions, one probe for each | by position | one in the end","shape, each 16",390.086,579.217
+3,"12 regions, one probe for each | by position | one in the end","shape, doubled",425.565,579.134
+3,"12 regions, one probe for each | by position | one in the end","all limits, each solve",398.919,590.342
+3,"12 regions, one probe for each | by position | one in the end","all limits, each 16",392.544,583.376
+3,"12 regions, one probe for each | by position | one in the end","all limits, doubled",392.145,580.927
+3,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart",CA36S,400.238,581.286
+3,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",390.624,581.865
+3,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",433.820,581.566
+3,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",393.312,581.484
+3,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",400.943,589.928
+3,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",430.425,583.898
+3,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",392.012,581.496
+3,"12 regions, one probe for each | by position | after each solve",CA36S,404.949,634.768
+3,"12 regions, one probe for each | by position | after each solve","shape, each solve",410.027,637.109
+3,"12 regions, one probe for each | by position | after each solve","shape, each 16",414.021,636.678
+3,"12 regions, one probe for each | by position | after each solve","shape, doubled",406.802,636.669
+3,"12 regions, one probe for each | by position | after each solve","all limits, each solve",408.437,643.972
+3,"12 regions, one probe for each | by position | after each solve","all limits, each 16",425.309,636.987
+3,"12 regions, one probe for each | by position | after each solve","all limits, doubled",412.200,636.682
+3,"the same twelve, and the oldest block is in two of them | by position | one in the end",CA36S,153.689,197.753
+3,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each solve",141.826,198.430
+3,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each 16",142.289,197.825
+3,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, doubled",140.905,197.817
+3,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each solve",161.310,213.823
+3,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each 16",148.122,201.335
+3,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, doubled",157.554,199.879
+3,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart",CA36S,146.871,199.976
+3,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",142.829,200.463
+3,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",147.118,200.120
+3,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",143.943,200.112
+4,"12 regions, one probe for each | by solves | one in the end","shape, each solve",628.755,940.671
+4,"12 regions, one probe for each | by solves | one in the end","shape, each 16",616.369,795.288
+4,"12 regions, one probe for each | by solves | one in the end","shape, doubled",691.715,790.446
+4,"12 regions, one probe for each | by solves | one in the end","all limits, each 16",15597.664,2253.172
+4,"12 regions, one probe for each | by solves | one in the end","all limits, doubled",3480.542,1039.867
+4,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart",CA36S,600.875,790.451
+4,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each solve",613.992,864.018
+4,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each 16",614.910,795.804
+4,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, doubled",590.774,790.962
+4,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, each 16",15506.047,2255.883
+4,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, doubled",3671.054,1040.302
+4,"12 regions, one probe for each | by solves | each 100 solves",CA36S,721.719,820.888
+4,"12 regions, one probe for each | by solves | each 100 solves","shape, each solve",715.959,825.488
+4,"12 regions, one probe for each | by solves | each 100 solves","shape, each 16",703.142,821.433
+4,"12 regions, one probe for each | by solves | each 100 solves","shape, doubled",706.267,821.336
+4,"12 regions, one probe for each | by solves | each 100 solves","all limits, each 16",15711.794,2278.615
+4,"12 regions, one probe for each | by solves | each 100 solves","all limits, doubled",3624.867,1070.718
+4,14 + 13 + 13 planes | by position | one in the end,CA36S,1019.300,862.302
+4,14 + 13 + 13 planes | by position | one in the end,"shape, each solve",1025.516,920.793
+4,14 + 13 + 13 planes | by position | one in the end,"shape, each 16",1022.594,864.063
+4,14 + 13 + 13 planes | by position | one in the end,"shape, doubled",1027.468,863.841
+4,14 + 13 + 13 planes | by position | one in the end,"all limits, each 16",8024.498,2369.306
+4,14 + 13 + 13 planes | by position | one in the end,"all limits, doubled",1318.240,918.851
+4,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart",CA36S,1007.107,863.223
+4,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",1057.416,865.790
+4,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",1024.581,864.176
+4,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",1025.212,863.954
+4,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",8001.655,2369.419
+4,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",1332.443,918.872
+4,14 + 13 + 13 planes | by position | each 100 solves,CA36S,1013.863,863.661
+4,14 + 13 + 13 planes | by position | each 100 solves,"shape, each solve",1019.348,865.100
+4,14 + 13 + 13 planes | by position | each 100 solves,"shape, each 16",1025.194,864.404
+4,14 + 13 + 13 planes | by position | each 100 solves,"shape, doubled",1033.922,864.333
+4,14 + 13 + 13 planes | by position | each 100 solves,"all limits, each 16",8136.381,2369.588
+4,14 + 13 + 13 planes | by position | each 100 solves,"all limits, doubled",1320.683,919.342
+4,start and stop | - | -,-,0.649,0.073
+4,"12 regions, one probe for each | by position | one in the end",CA36S,382.359,577.539
+4,"12 regions, one probe for each | by position | one in the end","shape, each solve",390.851,579.647
+4,"12 regions, one probe for each | by position | one in the end","shape, each 16",391.806,579.217
+4,"12 regions, one probe for each | by position | one in the end","shape, doubled",389.111,579.134
+4,"12 regions, one probe for each | by position | one in the end","all limits, each solve",394.492,589.883
+4,"12 regions, one probe for each | by position | one in the end","all limits, each 16",404.140,583.376
+4,"12 regions, one probe for each | by position | one in the end","all limits, doubled",405.103,580.927
+4,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart",CA36S,393.178,581.286
+4,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",393.886,581.865
+4,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",385.857,581.566
+4,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",393.499,581.484
+4,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",402.994,589.928
+4,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",395.520,583.898
+4,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",390.246,581.496
+4,"12 regions, one probe for each | by position | after each solve",CA36S,405.159,634.768
+4,"12 regions, one probe for each | by position | after each solve","shape, each solve",406.639,637.109
+4,"12 regions, one probe for each | by position | after each solve","shape, each 16",408.812,636.678
+4,"12 regions, one probe for each | by position | after each solve","shape, doubled",411.988,636.669
+4,"12 regions, one probe for each | by position | after each solve","all limits, each solve",409.898,643.972
+4,"12 regions, one probe for each | by position | after each solve","all limits, each 16",411.548,636.987
+4,"12 regions, one probe for each | by position | after each solve","all limits, doubled",410.366,636.682
+4,"the same twelve, and the oldest block is in two of them | by position | one in the end",CA36S,148.481,197.753
+4,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each solve",143.023,198.430
+4,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each 16",182.757,197.825
+4,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, doubled",169.121,197.817
+4,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each solve",160.715,213.724
+4,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each 16",149.689,201.335
+4,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, doubled",156.353,199.879
+4,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart",CA36S,152.323,199.976
+4,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",146.839,200.463
+4,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",144.649,200.120
+4,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",143.918,200.112
+4,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",161.158,213.674
+4,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",151.418,201.927
+4,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",146.650,200.124
+4,"the same twelve, and the oldest block is in two of them | by position | after each solve",CA36S,170.517,233.158
+4,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each solve",172.915,233.703
+4,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each 16",168.640,233.393
+4,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, doubled",174.053,233.320
+4,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each solve",171.441,234.681
+4,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each 16",171.321,233.413
+4,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, doubled",198.516,233.331
+4,"12 regions, one probe for each | by solves | one in the end",CA36S,590.194,780.487
+5,"12 regions, one probe for each | by solves | each 100 solves",CA36S,707.024,820.888
+5,"12 regions, one probe for each | by solves | each 100 solves","shape, each solve",715.199,825.488
+5,"12 regions, one probe for each | by solves | each 100 solves","shape, each 16",758.855,821.433
+5,"12 regions, one probe for each | by solves | each 100 solves","shape, doubled",701.037,821.336
+5,"12 regions, one probe for each | by solves | each 100 solves","all limits, each 16",15612.936,2278.615
+5,"12 regions, one probe for each | by solves | each 100 solves","all limits, doubled",3633.876,1070.718
+5,14 + 13 + 13 planes | by position | one in the end,CA36S,1016.956,862.302
+5,14 + 13 + 13 planes | by position | one in the end,"shape, each solve",1020.647,918.303
+5,14 + 13 + 13 planes | by position | one in the end,"shape, each 16",1031.823,864.063
+5,14 + 13 + 13 planes | by position | one in the end,"shape, doubled",1065.961,863.841
+5,14 + 13 + 13 planes | by position | one in the end,"all limits, each 16",8155.557,2369.306
+5,14 + 13 + 13 planes | by position | one in the end,"all limits, doubled",1335.072,918.851
+5,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart",CA36S,1025.093,863.223
+5,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",1021.032,865.790
+5,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",1019.693,864.176
+5,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",1046.785,863.954
+5,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",8135.038,2369.419
+5,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",1343.640,918.872
+5,14 + 13 + 13 planes | by position | each 100 solves,CA36S,1032.043,863.661
+5,14 + 13 + 13 planes | by position | each 100 solves,"shape, each solve",1027.204,865.100
+5,14 + 13 + 13 planes | by position | each 100 solves,"shape, each 16",1016.699,864.404
+5,14 + 13 + 13 planes | by position | each 100 solves,"shape, doubled",1077.544,864.333
+5,14 + 13 + 13 planes | by position | each 100 solves,"all limits, each 16",8174.457,2369.588
+5,14 + 13 + 13 planes | by position | each 100 solves,"all limits, doubled",1364.682,919.342
+5,start and stop | - | -,-,0.730,0.073
+5,"12 regions, one probe for each | by position | one in the end",CA36S,474.506,577.539
+5,"12 regions, one probe for each | by position | one in the end","shape, each solve",398.572,579.647
+5,"12 regions, one probe for each | by position | one in the end","shape, each 16",389.027,579.217
+5,"12 regions, one probe for each | by position | one in the end","shape, doubled",402.341,579.134
+5,"12 regions, one probe for each | by position | one in the end","all limits, each solve",406.562,590.342
+5,"12 regions, one probe for each | by position | one in the end","all limits, each 16",413.651,583.376
+5,"12 regions, one probe for each | by position | one in the end","all limits, doubled",399.652,580.927
+5,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart",CA36S,409.726,581.286
+5,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",392.854,581.865
+5,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",396.222,581.566
+5,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",457.234,581.484
+5,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",403.761,589.928
+5,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",396.602,583.898
+5,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",394.595,581.496
+5,"12 regions, one probe for each | by position | after each solve",CA36S,413.424,634.768
+5,"12 regions, one probe for each | by position | after each solve","shape, each solve",427.259,637.109
+5,"12 regions, one probe for each | by position | after each solve","shape, each 16",421.421,636.678
+5,"12 regions, one probe for each | by position | after each solve","shape, doubled",414.124,636.669
+5,"12 regions, one probe for each | by position | after each solve","all limits, each solve",417.085,643.972
+5,"12 regions, one probe for each | by position | after each solve","all limits, each 16",414.598,636.987
+5,"12 regions, one probe for each | by position | after each solve","all limits, doubled",422.558,636.682
+5,"the same twelve, and the oldest block is in two of them | by position | one in the end",CA36S,159.493,197.753
+5,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each solve",145.620,198.430
+5,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each 16",144.461,197.825
+5,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, doubled",138.490,197.817
+5,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each solve",161.166,213.790
+5,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each 16",197.901,201.335
+5,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, doubled",150.154,199.879
+5,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart",CA36S,145.834,199.976
+5,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",144.921,200.463
+5,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",147.172,200.120
+5,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",148.495,200.112
+5,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",164.905,213.674
+5,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",150.336,201.927
+5,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",144.711,200.124
+5,"the same twelve, and the oldest block is in two of them | by position | after each solve",CA36S,170.004,233.158
+5,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each solve",171.137,233.703
+5,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each 16",171.154,233.393
+5,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, doubled",170.524,233.320
+5,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each solve",172.136,234.681
+5,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each 16",172.517,233.413
+5,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, doubled",172.316,233.331
+5,"12 regions, one probe for each | by solves | one in the end",CA36S,586.695,780.487
+5,"12 regions, one probe for each | by solves | one in the end","shape, each solve",630.699,941.064
+5,"12 regions, one probe for each | by solves | one in the end","shape, each 16",631.421,795.288
+5,"12 regions, one probe for each | by solves | one in the end","shape, doubled",602.225,790.446
+5,"12 regions, one probe for each | by solves | one in the end","all limits, each 16",15565.214,2253.172
+5,"12 regions, one probe for each | by solves | one in the end","all limits, doubled",3568.648,1039.867
+5,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart",CA36S,608.570,790.451
+5,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each solve",641.432,864.084
+5,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each 16",624.854,795.804
+5,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, doubled",698.839,790.962
+5,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, each 16",15631.953,2255.883
+5,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, doubled",3567.847,1040.302
+6,14 + 13 + 13 planes | by position | one in the end,"all limits, doubled",1346.122,918.851
+6,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart",CA36S,1056.271,863.223
+6,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",1151.104,865.790
+6,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",1030.896,864.176
+6,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",1089.626,863.954
+6,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",8238.305,2369.419
+6,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",1356.980,918.872
+6,14 + 13 + 13 planes | by position | each 100 solves,CA36S,1045.745,863.661
+6,14 + 13 + 13 planes | by position | each 100 solves,"shape, each solve",1132.015,865.100
+6,14 + 13 + 13 planes | by position | each 100 solves,"shape, each 16",1084.291,864.404
+6,14 + 13 + 13 planes | by position | each 100 solves,"shape, doubled",1087.997,864.333
+6,14 + 13 + 13 planes | by position | each 100 solves,"all limits, each 16",8543.124,2369.588
+6,14 + 13 + 13 planes | by position | each 100 solves,"all limits, doubled",1427.952,919.342
+6,start and stop | - | -,-,1.099,0.073
+6,"12 regions, one probe for each | by position | one in the end",CA36S,394.539,577.539
+6,"12 regions, one probe for each | by position | one in the end","shape, each solve",413.732,579.647
+6,"12 regions, one probe for each | by position | one in the end","shape, each 16",417.894,579.217
+6,"12 regions, one probe for each | by position | one in the end","shape, doubled",405.768,579.134
+6,"12 regions, one probe for each | by position | one in the end","all limits, each solve",439.324,590.342
+6,"12 regions, one probe for each | by position | one in the end","all limits, each 16",420.360,583.376
+6,"12 regions, one probe for each | by position | one in the end","all limits, doubled",412.450,580.927
+6,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart",CA36S,408.799,581.286
+6,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",398.255,581.865
+6,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",415.037,581.566
+6,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",408.559,581.484
+6,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",426.143,589.928
+6,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",407.789,583.898
+6,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",407.656,581.496
+6,"12 regions, one probe for each | by position | after each solve",CA36S,435.108,634.768
+6,"12 regions, one probe for each | by position | after each solve","shape, each solve",428.032,637.109
+6,"12 regions, one probe for each | by position | after each solve","shape, each 16",448.063,636.678
+6,"12 regions, one probe for each | by position | after each solve","shape, doubled",436.757,636.669
+6,"12 regions, one probe for each | by position | after each solve","all limits, each solve",423.625,643.972
+6,"12 regions, one probe for each | by position | after each solve","all limits, each 16",431.196,636.987
+6,"12 regions, one probe for each | by position | after each solve","all limits, doubled",432.853,636.682
+6,"the same twelve, and the oldest block is in two of them | by position | one in the end",CA36S,207.809,197.753
+6,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each solve",142.581,198.430
+6,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each 16",158.933,197.825
+6,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, doubled",163.295,197.817
+6,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each solve",176.774,213.790
+6,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each 16",159.547,201.335
+6,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, doubled",150.778,199.879
+6,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart",CA36S,157.828,199.976
+6,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",158.441,200.463
+6,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",156.268,200.120
+6,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",165.819,200.112
+6,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",183.906,213.773
+6,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",154.225,201.927
+6,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",148.584,200.124
+6,"the same twelve, and the oldest block is in two of them | by position | after each solve",CA36S,181.558,233.158
+6,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each solve",174.051,233.703
+6,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each 16",181.070,233.393
+6,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, doubled",176.691,233.320
+6,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each solve",180.214,234.681
+6,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each 16",201.295,233.413
+6,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, doubled",183.876,233.331
+6,"12 regions, one probe for each | by solves | one in the end",CA36S,602.995,780.487
+6,"12 regions, one probe for each | by solves | one in the end","shape, each solve",647.859,941.457
+6,"12 regions, one probe for each | by solves | one in the end","shape, each 16",647.137,795.288
+6,"12 regions, one probe for each | by solves | one in the end","shape, doubled",665.994,790.446
+6,"12 regions, one probe for each | by solves | one in the end","all limits, each 16",16097.954,2253.172
+6,"12 regions, one probe for each | by solves | one in the end","all limits, doubled",3629.497,1039.867
+6,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart",CA36S,665.608,790.451
+6,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each solve",634.389,860.774
+6,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each 16",686.778,795.804
+6,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, doubled",619.488,790.962
+6,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, each 16",16398.951,2255.883
+6,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, doubled",3688.779,1040.302
+6,"12 regions, one probe for each | by solves | each 100 solves",CA36S,721.187,820.888
+6,"12 regions, one probe for each | by solves | each 100 solves","shape, each solve",758.306,825.553
+6,"12 regions, one probe for each | by solves | each 100 solves","shape, each 16",1002.199,821.433
+6,"12 regions, one probe for each | by solves | each 100 solves","shape, doubled",749.031,821.336
+6,"12 regions, one probe for each | by solves | each 100 solves","all limits, each 16",16632.098,2278.615
+6,"12 regions, one probe for each | by solves | each 100 solves","all limits, doubled",3767.282,1070.718
+6,14 + 13 + 13 planes | by position | one in the end,CA36S,1055.972,862.302
+6,14 + 13 + 13 planes | by position | one in the end,"shape, each solve",1043.578,918.303
+6,14 + 13 + 13 planes | by position | one in the end,"shape, each 16",1043.604,864.063
+6,14 + 13 + 13 planes | by position | one in the end,"shape, doubled",1102.204,863.841
+6,14 + 13 + 13 planes | by position | one in the end,"all limits, each 16",8772.825,2369.306
+7,14 + 13 + 13 planes | by position | each 100 solves,"all limits, each 16",8485.042,2369.588
+7,14 + 13 + 13 planes | by position | each 100 solves,"all limits, doubled",1436.331,919.342
+7,start and stop | - | -,-,0.793,0.073
+7,"12 regions, one probe for each | by position | one in the end",CA36S,397.177,577.539
+7,"12 regions, one probe for each | by position | one in the end","shape, each solve",400.388,579.647
+7,"12 regions, one probe for each | by position | one in the end","shape, each 16",415.071,579.217
+7,"12 regions, one probe for each | by position | one in the end","shape, doubled",409.803,579.134
+7,"12 regions, one probe for each | by position | one in the end","all limits, each solve",421.239,590.342
+7,"12 regions, one probe for each | by position | one in the end","all limits, each 16",426.260,583.376
+7,"12 regions, one probe for each | by position | one in the end","all limits, doubled",431.235,580.927
+7,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart",CA36S,417.685,581.286
+7,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",445.692,581.865
+7,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",488.252,581.566
+7,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",414.826,581.484
+7,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",423.323,589.928
+7,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",417.586,583.898
+7,"12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",423.991,581.496
+7,"12 regions, one probe for each | by position | after each solve",CA36S,455.107,634.768
+7,"12 regions, one probe for each | by position | after each solve","shape, each solve",518.182,637.109
+7,"12 regions, one probe for each | by position | after each solve","shape, each 16",446.554,636.678
+7,"12 regions, one probe for each | by position | after each solve","shape, doubled",465.798,636.669
+7,"12 regions, one probe for each | by position | after each solve","all limits, each solve",436.487,643.972
+7,"12 regions, one probe for each | by position | after each solve","all limits, each 16",426.109,636.987
+7,"12 regions, one probe for each | by position | after each solve","all limits, doubled",499.588,636.682
+7,"the same twelve, and the oldest block is in two of them | by position | one in the end",CA36S,155.129,197.753
+7,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each solve",154.011,198.430
+7,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, each 16",155.050,197.825
+7,"the same twelve, and the oldest block is in two of them | by position | one in the end","shape, doubled",152.073,197.817
+7,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each solve",179.110,213.724
+7,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, each 16",223.723,201.335
+7,"the same twelve, and the oldest block is in two of them | by position | one in the end","all limits, doubled",148.205,199.879
+7,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart",CA36S,156.828,199.976
+7,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",158.600,200.463
+7,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",163.687,200.120
+7,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",163.345,200.112
+7,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each solve",175.959,213.773
+7,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",155.261,201.927
+7,"the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",152.820,200.124
+7,"the same twelve, and the oldest block is in two of them | by position | after each solve",CA36S,182.302,233.158
+7,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each solve",186.936,233.703
+7,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, each 16",181.614,233.393
+7,"the same twelve, and the oldest block is in two of them | by position | after each solve","shape, doubled",178.072,233.320
+7,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each solve",173.048,234.681
+7,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, each 16",178.343,233.413
+7,"the same twelve, and the oldest block is in two of them | by position | after each solve","all limits, doubled",178.781,233.331
+7,"12 regions, one probe for each | by solves | one in the end",CA36S,613.279,780.487
+7,"12 regions, one probe for each | by solves | one in the end","shape, each solve",686.616,942.047
+7,"12 regions, one probe for each | by solves | one in the end","shape, each 16",733.263,795.288
+7,"12 regions, one probe for each | by solves | one in the end","shape, doubled",640.358,790.446
+7,"12 regions, one probe for each | by solves | one in the end","all limits, each 16",16535.754,2253.172
+7,"12 regions, one probe for each | by solves | one in the end","all limits, doubled",3791.927,1039.867
+7,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart",CA36S,642.389,790.451
+7,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each solve",665.610,864.084
+7,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, each 16",664.695,795.804
+7,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","shape, doubled",651.091,790.962
+7,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, each 16",16588.426,2255.883
+7,"12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart","all limits, doubled",3787.873,1040.302
+7,"12 regions, one probe for each | by solves | each 100 solves",CA36S,775.661,820.888
+7,"12 regions, one probe for each | by solves | each 100 solves","shape, each solve",812.456,825.553
+7,"12 regions, one probe for each | by solves | each 100 solves","shape, each 16",791.925,821.433
+7,"12 regions, one probe for each | by solves | each 100 solves","shape, doubled",778.528,821.336
+7,"12 regions, one probe for each | by solves | each 100 solves","all limits, each 16",16537.152,2278.615
+7,"12 regions, one probe for each | by solves | each 100 solves","all limits, doubled",3830.419,1070.718
+7,14 + 13 + 13 planes | by position | one in the end,CA36S,1088.900,862.302
+7,14 + 13 + 13 planes | by position | one in the end,"shape, each solve",1052.100,918.303
+7,14 + 13 + 13 planes | by position | one in the end,"shape, each 16",1059.559,864.063
+7,14 + 13 + 13 planes | by position | one in the end,"shape, doubled",1114.826,863.841
+7,14 + 13 + 13 planes | by position | one in the end,"all limits, each 16",8372.276,2369.306
+7,14 + 13 + 13 planes | by position | one in the end,"all limits, doubled",1367.215,918.851
+7,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart",CA36S,1042.680,863.223
+7,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each solve",1065.198,865.790
+7,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, each 16",1074.815,864.176
+7,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","shape, doubled",1051.456,863.954
+7,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, each 16",8225.665,2369.419
+7,"14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart","all limits, doubled",1379.130,918.872
+7,14 + 13 + 13 planes | by position | each 100 solves,CA36S,1062.131,863.661
+7,14 + 13 + 13 planes | by position | each 100 solves,"shape, each solve",1076.107,865.100
+7,14 + 13 + 13 planes | by position | each 100 solves,"shape, each 16",1100.714,864.404
+7,14 + 13 + 13 planes | by position | each 100 solves,"shape, doubled",1071.572,864.333

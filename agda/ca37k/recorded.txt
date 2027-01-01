@@ -1,0 +1,64 @@
+the client looks after each of its solves. alone: CA36K's client. number: a look after each move too, and the best number is kept. memory: the names are kept too
+both: families. by how much: rows, for all these families. found: the limits meet at the number. pays: solves of pairs and triples until then, or until nothing is left to ask
+families | moves | both | alone: number found | number: found | memory: found | memory narrower than number | by how much in all | wider | number narrower than alone | alone pays | number pays | memory pays
+up to 6 blocks | the client pays one at a time | 1000 | 956 | 956 | 956 | 0 | 0 | 0 | 0 | 4192 | 4192 | 4192
+up to 6 blocks | the client, 4 at a time | 1000 | 956 | 956 | 956 | 0 | 0 | 0 | 0 | 4192 | 4192 | 4192
+up to 6 blocks | pairs, then the queue one at a time | 1000 | 956 | 956 | 956 | 0 | 0 | 0 | 0 | 4261 | 4261 | 4261
+up to 6 blocks | pairs, then the queue in groups of 4 | 1000 | 956 | 956 | 956 | 0 | 0 | 0 | 0 | 4285 | 4285 | 4285
+up to 6 blocks | pairs, then the queue in one group | 1000 | 956 | 956 | 956 | 0 | 0 | 0 | 0 | 4295 | 4295 | 4295
+up to 6 blocks | moves of any kind | 1000 | 956 | 956 | 956 | 0 | 0 | 0 | 0 | 4478 | 4478 | 4478
+held out: 5 to 9 blocks | the client pays one at a time | 500 | 259 | 259 | 259 | 1 | 1 | 0 | 0 | 13947 | 13947 | 13947
+held out: 5 to 9 blocks | the client, 4 at a time | 500 | 259 | 259 | 259 | 1 | 1 | 0 | 0 | 13947 | 13947 | 13947
+held out: 5 to 9 blocks | pairs, then the queue one at a time | 500 | 259 | 259 | 259 | 0 | 0 | 0 | 0 | 14953 | 14953 | 14953
+held out: 5 to 9 blocks | pairs, then the queue in groups of 4 | 500 | 259 | 259 | 259 | 3 | 3 | 0 | 0 | 15017 | 15017 | 15017
+held out: 5 to 9 blocks | pairs, then the queue in one group | 500 | 259 | 259 | 259 | 1 | 1 | 0 | 0 | 15090 | 15090 | 15090
+held out: 5 to 9 blocks | moves of any kind | 500 | 259 | 259 | 259 | 1 | 1 | 0 | 0 | 14399 | 14399 | 14399
+held out: 9 blocks of 5 bits | the client pays one at a time | 200 | 22 | 22 | 23 | 7 | 8 | 0 | 0 | 12727 | 12727 | 12727
+held out: 9 blocks of 5 bits | the client, 4 at a time | 200 | 22 | 22 | 22 | 5 | 5 | 0 | 0 | 12727 | 12727 | 12727
+held out: 9 blocks of 5 bits | pairs, then the queue one at a time | 200 | 21 | 21 | 22 | 7 | 8 | 0 | 0 | 14529 | 14529 | 14519
+held out: 9 blocks of 5 bits | pairs, then the queue in groups of 4 | 200 | 21 | 21 | 23 | 10 | 11 | 0 | 0 | 14588 | 14588 | 14588
+held out: 9 blocks of 5 bits | pairs, then the queue in one group | 200 | 21 | 21 | 21 | 1 | 1 | 0 | 0 | 14696 | 14696 | 14696
+held out: 9 blocks of 5 bits | moves of any kind | 200 | 22 | 22 | 22 | 1 | 1 | 0 | 0 | 12962 | 12962 | 12962
+held out: 12 blocks of 6 bits | the client pays one at a time | 60 | 1 | 1 | 1 | 7 | 13 | 0 | 0 | 9394 | 9394 | 9394
+held out: 12 blocks of 6 bits | the client, 4 at a time | 60 | 1 | 1 | 1 | 7 | 13 | 0 | 0 | 9394 | 9394 | 9394
+held out: 12 blocks of 6 bits | pairs, then the queue one at a time | 60 | 1 | 1 | 1 | 10 | 18 | 0 | 0 | 11902 | 11902 | 11902
+held out: 12 blocks of 6 bits | pairs, then the queue in groups of 4 | 60 | 1 | 1 | 1 | 9 | 14 | 0 | 0 | 11902 | 11902 | 11902
+held out: 12 blocks of 6 bits | pairs, then the queue in one group | 60 | 1 | 1 | 1 | 1 | 2 | 0 | 0 | 11902 | 11902 | 11902
+held out: 12 blocks of 6 bits | moves of any kind | 60 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 9445 | 9445 | 9445
+looks with a new pair: 37716
+looks with a new pair at which the client's ledger alone is wider than before: 19
+looks with a new pair at which the memory alone is wider than before: 19
+looks without a new pair: 113199
+looks without a new pair at which the client's ledger alone is wider than before: 5964
+looks without a new pair at which the memory alone is wider than before: 0
+refused: 32 malformed requests
+
+what one request does. The client looks after as many solves as there are further blocks. cells: read in the ledger. gains: of a choice, worked out. entries: names in the notes that a look writes
+request | the number | moves | way | limits | paid | cells | possible | gains | entries
+14 + 13 + 13 planes | 4078 | the queue in groups of 4 | alone | 4078-4078 | 2899 | 2246620 | 945287 | 3161 | 0
+14 + 13 + 13 planes | 4078 | the queue in groups of 4 | number | 4078-4078 | 2899 | 7420039 | 3233280 | 25043 | 0
+14 + 13 + 13 planes | 4078 | the queue in groups of 4 | memory | 4078-4078 | 2899 | 7817345 | 3827146 | 25043 | 133822
+14 + 13 + 13 planes | 4078 | the queue in one group | alone | 4078-4078 | 2899 | 1421545 | 549593 | 1679 | 0
+14 + 13 + 13 planes | 4078 | the queue in one group | number | 4078-4078 | 2899 | 2797963 | 1109028 | 3641 | 0
+14 + 13 + 13 planes | 4078 | the queue in one group | memory | 4078-4078 | 2899 | 2800355 | 1113760 | 3641 | 1105
+40 lines in five directions | 64 | the queue in groups of 4 | alone | 32-64 | 2638 | 1568732 | 349514 | 4411 | 0
+40 lines in five directions | 64 | the queue in groups of 4 | number | 32-64 | 2638 | 5056539 | 1139404 | 26537 | 0
+40 lines in five directions | 64 | the queue in groups of 4 | memory | 32-64 | 2638 | 4958137 | 1237562 | 26537 | 136583
+40 lines in five directions | 64 | the queue in one group | alone | 32-64 | 2638 | 772600 | 149279 | 1919 | 0
+40 lines in five directions | 64 | the queue in one group | number | 32-64 | 2638 | 1556766 | 303971 | 4125 | 0
+40 lines in five directions | 64 | the queue in one group | memory | 32-64 | 2638 | 1555206 | 304751 | 4125 | 1127
+10 blocks with one bit each | 1023 | the queue in groups of 4 | alone | 896-1792 | 165 | 27667 | 6746 | 197 | 0
+10 blocks with one bit each | 1023 | the queue in groups of 4 | number | 896-1792 | 165 | 50991 | 13025 | 857 | 0
+10 blocks with one bit each | 1023 | the queue in groups of 4 | memory | 896-1792 | 165 | 49724 | 13198 | 857 | 1404
+10 blocks with one bit each | 1023 | the queue in one group | alone | 896-1792 | 165 | 10714 | 1480 | 32 | 0
+10 blocks with one bit each | 1023 | the queue in one group | number | 896-1792 | 165 | 16244 | 2493 | 112 | 0
+10 blocks with one bit each | 1023 | the queue in one group | memory | 896-1792 | 165 | 16117 | 2501 | 112 | 99
+24 blocks by chance | 256 | the queue in groups of 4 | alone | 240-496 | 1455 | 1281095 | 385407 | 3896 | 0
+24 blocks by chance | 256 | the queue in groups of 4 | number | 240-496 | 1455 | 2770299 | 829856 | 16889 | 0
+24 blocks by chance | 256 | the queue in groups of 4 | memory | 240-496 | 1455 | 2708648 | 837757 | 16889 | 68295
+24 blocks by chance | 256 | the queue in groups of 100 | alone | 240-496 | 1455 | 469151 | 104308 | 984 | 0
+24 blocks by chance | 256 | the queue in groups of 100 | number | 240-496 | 1455 | 931577 | 211979 | 2457 | 0
+24 blocks by chance | 256 | the queue in groups of 100 | memory | 240-496 | 1455 | 928592 | 212306 | 2457 | 3015
+24 blocks by chance | 256 | the queue in one group | alone | 240-496 | 1455 | 437103 | 93180 | 868 | 0
+24 blocks by chance | 256 | the queue in one group | number | 240-496 | 1455 | 861008 | 188205 | 1909 | 0
+24 blocks by chance | 256 | the queue in one group | memory | 240-496 | 1455 | 860232 | 188257 | 1909 | 567

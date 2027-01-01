@@ -1,0 +1,14 @@
+# Step CA37K. ../gate.py explains the kinds.
+driver	ca37k/Main.agda	--cubical-compatible	CA37K.Program as a program; what ca37k/run.py compares, counts and times
+library	ca37k/ca37k.agda-lib	name: cleap-agda-ca37k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37K/Client.agda	--safe --cubical-compatible
+core-root	clients/CA37K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37K/Histories.agda	--safe --cubical-compatible
+support-root	clients/CA37K/Program.agda	--safe --cubical-compatible	reads families of blocks with moves and prints the limits with a memory, or with the best number only; what ca37k/run.py compares, counts and times when compiled
+core-root	clients/CA37K/Recall.agda	--safe --cubical-compatible
+core-root	clients/CA37K/Right.agda	--safe --cubical-compatible
+core-root	clients/CA37K/Safe.agda	--safe --cubical-compatible
+core-root	clients/CA37K/Wider.agda	--safe --cubical-compatible
+refused	test/refused/CA37K/AnyPair.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37K/NeverLooked.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37K/NumberEnough.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

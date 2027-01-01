@@ -267,22 +267,24 @@ structure Changed where
 def openOf (side : Side) (today : Nat) (ps : Parts) (causes : List (Option Cause)) : List Open :=
   ((ps.gaps side today).zip causes).zipIdx.filterMap fun ((g, c), w) => g.map (⟨w, ·, c.getD .many⟩)
 
-/-- **How input `i` has to change, and what is open.** -/
-def change (a : Asked) (i : Nat) (lim : Limits) : MetaM (Option Changed) := do
-  let some r ← request? a i | return none
+/-- **How the input of `r` has to change, and what is open.** `claim` is what the kernel is asked. -/
+def changed (r : Request) (lim : Limits) (claim : Side → Sought → Parts → MetaM Claim := claim r) : MetaM Changed := do
   let go (side : Side) : MetaM (Direction × List (List Asking)) := do
     let run : MetaM (Direction × List (List Asking)) := do
       let s ← seek (r.questions side) lim
       let asked := s.parts.map (·.asked)
       let ps := s.proposal
-      if let some w ← confirms? (← claim r side s ps) then return (.lost w, asked)
+      if let some w ← confirms? (← claim side s ps) then return (.lost w, asked)
       return (.known ⟨ps, openOf side r.today ps (s.parts.map (·.why))⟩, asked)
     match ← (M144Stops.within (fun r => return Why.spent r) run).run with
     | .ok r => return r
     | .error w => return (.lost w, [])
   let (more, up) ← go .atLeast
   let (less, down) ← go .atMost
-  return some ⟨r.today, (r.questions .atLeast).length, r.value, more, less, up, down⟩
+  return ⟨r.today, (r.questions .atLeast).length, r.value, more, less, up, down⟩
+
+/-- `changed`, for input `i` of the request. -/
+def change (a : Asked) (i : Nat) (lim : Limits) : MetaM (Option Changed) := do (← request? a i).mapM (changed · lim)
 
 /-! ## The words -/
 

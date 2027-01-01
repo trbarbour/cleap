@@ -1,0 +1,273 @@
+exams-9	113	check	lazy	855140
+exams-9	113	check, heartbeats	lazy	5653255
+exams-9	113	rest	lazy	62045
+exams-9	113	constants	lazy	2
+exams-9	113	again, all	lazy	960561
+exams-9	113	again, the whole	lazy	941325
+exams-9	113	again, theorem	lazy	19235
+exams-9	113	check	before	3998050
+exams-9	113	check, heartbeats	before	24234546
+exams-9	113	rest	before	72276
+exams-9	113	constants	before	2
+exams-9	113	again, all	before	3937824
+exams-9	113	again, the whole	before	3918005
+exams-9	113	again, theorem	before	19819
+exams-9	113	check	now	813436
+exams-9	113	check, heartbeats	now	5582161
+exams-9	113	rest	now	64517
+exams-9	113	constants	now	2
+exams-9	113	again, all	now	750037
+exams-9	113	again, the whole	now	731922
+exams-9	113	again, theorem	now	18115
+bakery-28	29	check	lazy	91756
+bakery-28	29	check, heartbeats	lazy	641948
+bakery-28	29	rest	lazy	4772
+bakery-28	29	constants	lazy	2
+bakery-28	29	again, all	lazy	92407
+bakery-28	29	again, the whole	lazy	90968
+bakery-28	29	again, theorem	lazy	1438
+bakery-28	29	check	before	221635
+bakery-28	29	check, heartbeats	before	1381559
+bakery-28	29	rest	before	4881
+bakery-28	29	constants	before	2
+bakery-28	29	again, all	before	211362
+bakery-28	29	again, the whole	before	209948
+bakery-28	29	again, theorem	before	1413
+bakery-28	29	check	now	86598
+bakery-28	29	check, heartbeats	now	633041
+bakery-28	29	rest	now	4744
+bakery-28	29	constants	now	2
+bakery-28	29	again, all	now	87758
+bakery-28	29	again, the whole	now	86313
+bakery-28	29	again, theorem	now	1444
+exams-5	25	check	lazy	117721
+exams-5	25	check, heartbeats	lazy	812145
+exams-5	25	rest	lazy	4306
+exams-5	25	constants	lazy	2
+exams-5	25	again, all	lazy	116623
+exams-5	25	again, the whole	lazy	115426
+exams-5	25	again, theorem	lazy	1196
+exams-5	25	check	before	247902
+exams-5	25	check, heartbeats	before	1663344
+exams-5	25	rest	before	4360
+exams-5	25	constants	before	2
+exams-5	25	again, all	before	261306
+exams-5	25	again, the whole	before	260073
+exams-5	25	again, theorem	before	1233
+exams-5	25	check	now	111743
+exams-5	25	check, heartbeats	now	803009
+exams-5	25	rest	now	4252
+exams-5	25	constants	now	2
+exams-5	25	again, all	now	111057
+exams-5	25	again, the whole	now	109815
+exams-5	25	again, theorem	now	1242
+exams-7	61	check	lazy	372574
+exams-7	61	check, heartbeats	lazy	2443055
+exams-7	61	rest	lazy	20694
+exams-7	61	constants	lazy	2
+exams-7	61	again, all	lazy	382293
+exams-7	61	again, the whole	lazy	376492
+exams-7	61	again, theorem	lazy	5801
+exams-7	61	check	before	1230234
+exams-7	61	check, heartbeats	before	7107017
+exams-7	61	rest	before	20695
+exams-7	61	constants	before	2
+exams-7	61	again, all	before	1150715
+exams-7	61	again, the whole	before	1144120
+exams-7	61	again, theorem	before	6594
+exams-7	61	check	now	346424
+exams-7	61	check, heartbeats	now	2403240
+exams-7	61	rest	now	20798
+exams-7	61	constants	now	2
+exams-7	61	again, all	now	359814
+exams-7	61	again, the whole	now	354012
+exams-7	61	again, theorem	now	5801
+bakery-45	46	check	lazy	170670
+bakery-45	46	check, heartbeats	lazy	1111826
+bakery-45	46	rest	lazy	14613
+bakery-45	46	constants	lazy	2
+bakery-45	46	again, all	lazy	169887
+bakery-45	46	again, the whole	lazy	165903
+bakery-45	46	again, theorem	lazy	3983
+bakery-45	46	check	before	438600
+bakery-45	46	check, heartbeats	before	2834091
+bakery-45	46	rest	before	14459
+bakery-45	46	constants	before	2
+bakery-45	46	again, all	before	424760
+bakery-45	46	again, the whole	before	420786
+bakery-45	46	again, theorem	before	3973
+bakery-45	46	check	now	153715
+bakery-45	46	check, heartbeats	now	1100350
+bakery-45	46	rest	now	14503
+bakery-45	46	constants	now	2
+bakery-45	46	again, all	now	157587
+bakery-45	46	again, the whole	now	153621
+bakery-45	46	again, theorem	now	3966
+bakery-70	71	check	lazy	338093
+bakery-70	71	check, heartbeats	lazy	1922219
+bakery-70	71	rest	lazy	53775
+bakery-70	71	constants	lazy	2
+bakery-70	71	again, all	lazy	369688
+bakery-70	71	again, the whole	lazy	355226
+bakery-70	71	again, theorem	lazy	14462
+bakery-70	71	check	before	899470
+bakery-70	71	check, heartbeats	before	5874824
+bakery-70	71	rest	before	31632
+bakery-70	71	constants	before	2
+bakery-70	71	again, all	before	827464
+bakery-70	71	again, the whole	before	818983
+bakery-70	71	again, theorem	before	8481
+bakery-70	71	check	now	245677
+bakery-70	71	check, heartbeats	now	1907315
+bakery-70	71	rest	now	31410
+bakery-70	71	constants	now	2
+bakery-70	71	again, all	now	243247
+bakery-70	71	again, the whole	now	234715
+bakery-70	71	again, theorem	now	8532
+bakery-91	92	check	lazy	401916
+bakery-91	92	check, heartbeats	lazy	2697205
+bakery-91	92	rest	lazy	61793
+bakery-91	92	constants	lazy	2
+bakery-91	92	again, all	lazy	441337
+bakery-91	92	again, the whole	lazy	426048
+bakery-91	92	again, theorem	lazy	15288
+bakery-91	92	check	before	1470344
+bakery-91	92	check, heartbeats	before	9307482
+bakery-91	92	rest	before	60628
+bakery-91	92	constants	before	2
+bakery-91	92	again, all	before	1475906
+bakery-91	92	again, the whole	before	1460098
+bakery-91	92	again, theorem	before	15808
+bakery-91	92	check	now	373991
+bakery-91	92	check, heartbeats	now	2678961
+bakery-91	92	rest	now	56717
+bakery-91	92	constants	now	2
+bakery-91	92	again, all	now	386013
+bakery-91	92	again, the whole	now	371434
+bakery-91	92	again, theorem	now	14579
+bakery-100	101	check	lazy	484053
+bakery-100	101	check, heartbeats	lazy	3062830
+bakery-100	101	rest	lazy	72472
+bakery-100	101	constants	lazy	2
+bakery-100	101	again, all	lazy	508907
+bakery-100	101	again, the whole	lazy	490414
+bakery-100	101	again, theorem	lazy	18493
+bakery-100	101	check	before	1824260
+bakery-100	101	check, heartbeats	before	11032469
+bakery-100	101	rest	before	116324
+bakery-100	101	constants	before	2
+bakery-100	101	again, all	before	2021260
+bakery-100	101	again, the whole	before	1991300
+bakery-100	101	again, theorem	before	29960
+bakery-100	101	check	now	476856
+bakery-100	101	check, heartbeats	now	3038881
+bakery-100	101	rest	now	72729
+bakery-100	101	constants	now	2
+bakery-100	101	again, all	now	485930
+bakery-100	101	again, the whole	now	467425
+bakery-100	101	again, theorem	now	18504
+exams-10	145	check	lazy	1325658
+exams-10	145	check, heartbeats	lazy	8072185
+exams-10	145	rest	lazy	116343
+exams-10	145	constants	lazy	2
+exams-10	145	again, all	lazy	1430279
+exams-10	145	again, the whole	lazy	1394903
+exams-10	145	again, theorem	lazy	35376
+exams-10	145	check	before	6526152
+exams-10	145	check, heartbeats	before	41952649
+exams-10	145	rest	before	110392
+exams-10	145	constants	before	2
+exams-10	145	again, all	before	6911694
+exams-10	145	again, the whole	before	6880957
+exams-10	145	again, theorem	before	30736
+exams-10	145	check	now	1254381
+exams-10	145	check, heartbeats	now	8029470
+exams-10	145	rest	now	119540
+exams-10	145	constants	now	2
+exams-10	145	again, all	now	1335154
+exams-10	145	again, the whole	now	1302471
+exams-10	145	again, theorem	now	32682
+dense-28-8	20	check	lazy	118255
+dense-28-8	20	check, heartbeats	lazy	802554
+dense-28-8	20	rest	lazy	4142
+dense-28-8	20	constants	lazy	2
+dense-28-8	20	again, all	lazy	120376
+dense-28-8	20	again, the whole	lazy	119220
+dense-28-8	20	again, theorem	lazy	1155
+dense-28-8	20	check	before	240308
+dense-28-8	20	check, heartbeats	before	1417280
+dense-28-8	20	rest	before	4302
+dense-28-8	20	constants	before	2
+dense-28-8	20	again, all	before	190195
+dense-28-8	20	again, the whole	before	189084
+dense-28-8	20	again, theorem	before	1110
+dense-28-8	20	check	now	93288
+dense-28-8	20	check, heartbeats	now	798696
+dense-28-8	20	rest	now	4154
+dense-28-8	20	constants	now	2
+dense-28-8	20	again, all	now	94138
+dense-28-8	20	again, the whole	now	93048
+dense-28-8	20	again, theorem	now	1090
+dense-56-40	20	check	lazy	369809
+dense-56-40	20	check, heartbeats	lazy	2494288
+dense-56-40	20	rest	lazy	8354
+dense-56-40	20	constants	lazy	2
+dense-56-40	20	again, all	lazy	389126
+dense-56-40	20	again, the whole	lazy	386760
+dense-56-40	20	again, theorem	lazy	2365
+dense-56-40	20	check	before	911824
+dense-56-40	20	check, heartbeats	before	5442710
+dense-56-40	20	rest	before	8352
+dense-56-40	20	constants	before	2
+dense-56-40	20	again, all	before	918125
+dense-56-40	20	again, the whole	before	915682
+dense-56-40	20	again, theorem	before	2442
+dense-56-40	20	check	now	383980
+dense-56-40	20	check, heartbeats	now	2490495
+dense-56-40	20	rest	now	8705
+dense-56-40	20	constants	now	2
+dense-56-40	20	again, all	now	383426
+dense-56-40	20	again, the whole	now	380980
+dense-56-40	20	again, theorem	now	2445
+dense-90-95	20	check	lazy	953106
+dense-90-95	20	check, heartbeats	lazy	5845869
+dense-90-95	20	rest	lazy	13941
+dense-90-95	20	constants	lazy	2
+dense-90-95	20	again, all	lazy	945814
+dense-90-95	20	again, the whole	lazy	941960
+dense-90-95	20	again, theorem	lazy	3853
+dense-90-95	20	check	before	2426779
+dense-90-95	20	check, heartbeats	before	13667253
+dense-90-95	20	rest	before	14494
+dense-90-95	20	constants	before	2
+dense-90-95	20	again, all	before	2211308
+dense-90-95	20	again, the whole	before	2207346
+dense-90-95	20	again, theorem	before	3962
+dense-90-95	20	check	now	884859
+dense-90-95	20	check, heartbeats	now	5842125
+dense-90-95	20	rest	now	13650
+dense-90-95	20	constants	now	2
+dense-90-95	20	again, all	now	897255
+dense-90-95	20	again, the whole	now	893388
+dense-90-95	20	again, theorem	now	3866
+fill-26-25	25	check	lazy	108376
+fill-26-25	25	check, heartbeats	lazy	853147
+fill-26-25	25	rest	lazy	4637
+fill-26-25	25	constants	lazy	2
+fill-26-25	25	again, all	lazy	120143
+fill-26-25	25	again, the whole	lazy	118879
+fill-26-25	25	again, theorem	lazy	1264
+fill-26-25	25	check	before	225178
+fill-26-25	25	check, heartbeats	before	1560467
+fill-26-25	25	rest	before	4038
+fill-26-25	25	constants	before	2
+fill-26-25	25	again, all	before	225625
+fill-26-25	25	again, the whole	before	224454
+fill-26-25	25	again, theorem	before	1170
+fill-26-25	25	check	now	104424
+fill-26-25	25	check, heartbeats	now	846131
+fill-26-25	25	rest	now	4551
+fill-26-25	25	constants	now	2
+fill-26-25	25	again, all	now	102958
+fill-26-25	25	again, the whole	now	101788
+fill-26-25	25	again, theorem	now	1169

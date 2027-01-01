@@ -1,0 +1,3 @@
+# Step M206 (January 2027): a check of evidence that reads only the rows that a line asks for. A study.
+Cleap/Bridge/M206Confirm.lean
+Cleap/Bridge/M206Lazy.lean
