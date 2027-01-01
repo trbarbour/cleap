@@ -1,0 +1,7 @@
+# Step CA37E. ../gate.py explains the kinds.
+core-root	clients/CA37E/Blocks.agda	--safe --cubical-compatible
+core-root	clients/CA37E/Chain.agda	--safe --cubical-compatible
+core-root	clients/CA37E/Family311.agda	--safe --cubical-compatible
+core-root	clients/CA37E/Rows.agda	--safe --cubical-compatible
+refused	test/refused/CA37E/NamedIsShared.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37E/SumIsUnion.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

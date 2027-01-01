@@ -1,0 +1,18 @@
+400 owners, each reply as in the account. All rows in the output are the rows of the search, in order
+  went on: 3539
+    with no page: 806
+    with pages and the same number again: 1491
+  an older valid text: 662
+  too few calls: 819
+  a limit that the text doesn't fit: 906
+  a text of another query: 990
+  a text named before there is one: 386
+1550 texts with 185 places: texts with one number stand after the same rows
+mistake | landed client, texts by hand | screen | owner, if the text is named | owner, if no text is named
+a repeated request, since the reply was lost | goes on: 0,1 | 0,1 0,1 | not the latest text | goes on: 2,0
+an older valid text | goes on: 0,1 2,0 | 0,1 0,1 2,0 | not the latest text | goes on: 2,0
+the text of a page that nobody saw | goes on: no rows | 0,1 | not the latest text | goes on: 2,0
+a call too few | missing 1 | 0,1 | missing 1 | missing 1
+the text of another query | other query | 0,1 | not the latest text | goes on: 2,0
+one wrong symbol | damaged | 0,1 | not the latest text | goes on: 2,0
+the latest text | goes on: 2,0 | 0,1 2,0 | goes on: 2,0 | goes on: 2,0

@@ -150,7 +150,7 @@ hours: 6 less is enough (124), by alternative 1 of 2; at least 3 less is needed 
 ```
 
 ```text
-hours: at least 7 less is needed (153), and whether that is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+hours: at least 7 less is needed (153), and whether that is enough is undecided, since alternative 1 of 2 is open from 153 down to 0 (asked down to 146, the first search reached its limits (1000 divisions; 8 rounds), and the second one reached its limits (500 steps; 300 divisions; 40 facts); beyond 146 it wasn't asked)
 ```
 
 | The line says | Proved | Open |

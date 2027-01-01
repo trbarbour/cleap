@@ -1,0 +1,15 @@
+# Step M214: how much is excluded where the result of a query without a choice is a sum, outside the build. PROTOCOL.md says what is asked.
+name = "M214"
+defaultTargets = ["One"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "One"

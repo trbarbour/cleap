@@ -1,0 +1,7 @@
+# Step CA37L: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA37L/Answers.agda
+clients/CA37L/Controls.agda
+clients/CA37L/NewZero.agda
+clients/CA37L/Paths.agda
+clients/CA37L/Shared.agda

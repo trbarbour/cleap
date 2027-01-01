@@ -1,0 +1,97 @@
+ms for a process, the start included: median (range); allocated MB
+a written guard | CA36A's selection | 10 | 12.4 (10.7 to 19.7); 19.6
+a written guard | CA36A's selection | 20 | 118.2 (117.9 to 121.1); 360.6
+a written guard | CA36A's selection | 30 | 657.4 (642.1 to 864.8); 2201.0
+a written guard | with all pairs | 10 | 12.2 (9.7 to 14.2); 19.6
+a written guard | with all pairs | 20 | 118.5 (100.3 to 122.0); 360.6
+a written guard | with all pairs | 30 | 641.8 (555.3 to 753.0); 2201.0
+names | CA36A's selection | 10 | 9.0 (8.2 to 11.7); 10.0
+names | CA36A's selection | 20 | 65.0 (51.6 to 83.4); 182.2
+names | CA36A's selection | 30 | 332.3 (312.9 to 341.3); 1110.1
+names | with all pairs | 10 | 9.1 (8.8 to 11.8); 10.0
+names | with all pairs | 20 | 63.4 (51.4 to 72.7); 182.2
+names | with all pairs | 30 | 337.9 (333.4 to 373.2); 1110.1
+nothing | - | 0 | 4.4 (3.8 to 5.1); 0.1
+x is 0 and x is 1 | CA36A's selection | 10 | 4.8 (4.1 to 5.5); 0.2
+x is 0 and x is 1 | CA36A's selection | 20 | 5.2 (3.8 to 5.9); 0.6
+x is 0 and x is 1 | CA36A's selection | 30 | 6.1 (4.6 to 6.7); 1.5
+x is 0 and x is 1 | with all pairs | 10 | 7.2 (6.5 to 9.1); 5.0
+x is 0 and x is 1 | with all pairs | 20 | 37.1 (29.8 to 38.7); 98.7
+x is 0 and x is 1 | with all pairs | 30 | 190.3 (184.4 to 199.9); 638.9
+y is 1, beyond | CA36A's selection | 10 | 5.1 (4.0 to 5.7); 0.4
+y is 1, beyond | CA36A's selection | 20 | 5.0 (4.5 to 6.3); 1.4
+y is 1, beyond | CA36A's selection | 30 | 6.7 (5.7 to 8.0); 3.7
+y is 1, beyond | with all pairs | 10 | 11.8 (11.4 to 13.0); 15.4
+y is 1, beyond | with all pairs | 20 | 101.0 (99.3 to 107.2); 280.6
+y is 1, beyond | with all pairs | 30 | 532.3 (420.4 to 693.2); 1704.6
+y isn't 1, a long z | exclusion when decided | 2 | 33.2 (27.3 to 35.4); 55.4
+y isn't 1, a long z | exclusion when known | 2 | 32.8 (27.9 to 35.3); 55.7
+y isn't 1, a long z | ordinary search | 2 | 232.2 (228.7 to 284.8); 125.7
+y isn't 1, a long z | target only | 2 | 48.8 (41.3 to 68.4); 88.7
+y isn't 1, a long z | the route alone | 2 | 4.3 (3.9 to 5.3); 0.2
+y isn't 1, beyond | CA36A's selection | 10 | 4.5 (3.8 to 5.6); 0.5
+y isn't 1, beyond | CA36A's selection | 20 | 5.6 (4.8 to 6.5); 2.2
+y isn't 1, beyond | CA36A's selection | 30 | 7.8 (6.6 to 9.0); 5.9
+y isn't 1, beyond | with all pairs | 10 | 8.5 (6.7 to 9.3); 5.2
+y isn't 1, beyond | with all pairs | 20 | 21.6 (19.3 to 27.2); 47.3
+y isn't 1, beyond | with all pairs | 30 | 64.0 (54.0 to 77.0); 191.0
+y isn't 10, one target | exclusion when decided | 10 | 17.5 (16.6 to 19.9); 31.2
+y isn't 10, one target | exclusion when known | 10 | 17.5 (16.2 to 19.3); 31.0
+y isn't 10, one target | ordinary search | 10 | 17.1 (14.1 to 27.1); 31.4
+y isn't 10, one target | target only | 10 | 17.4 (17.0 to 21.1); 31.3
+y isn't 10, one target | the route alone | 10 | 16.7 (16.1 to 22.7); 30.5
+y isn't x's bound | CA36A's selection | 10 | 10.0 (7.5 to 12.3); 10.2
+y isn't x's bound | CA36A's selection | 20 | 66.4 (65.5 to 73.2); 186.4
+y isn't x's bound | CA36A's selection | 30 | 347.3 (338.8 to 378.0); 1130.8
+y isn't x's bound | with all pairs | 10 | 17.7 (17.0 to 22.3); 30.5
+y isn't x's bound | with all pairs | 20 | 184.6 (153.7 to 214.6); 559.5
+y isn't x's bound | with all pairs | 30 | 1011.0 (820.7 to 1296.2); 3393.7
+
+most live kB that a collection saw, one process each, -A64k -G1
+nothing | - | 0 | 53
+names | CA36A's selection | 10 | 71
+names | with all pairs | 10 | 71
+names | CA36A's selection | 20 | 72
+names | with all pairs | 20 | 72
+names | CA36A's selection | 30 | 73
+names | with all pairs | 30 | 73
+a written guard | CA36A's selection | 10 | 71
+a written guard | with all pairs | 10 | 71
+a written guard | CA36A's selection | 20 | 72
+a written guard | with all pairs | 20 | 72
+a written guard | CA36A's selection | 30 | 72
+a written guard | with all pairs | 30 | 72
+y isn't x's bound | CA36A's selection | 10 | 71
+y isn't x's bound | with all pairs | 10 | 71
+y isn't x's bound | CA36A's selection | 20 | 72
+y isn't x's bound | with all pairs | 20 | 72
+y isn't x's bound | CA36A's selection | 30 | 72
+y isn't x's bound | with all pairs | 30 | 79
+x is 0 and x is 1 | CA36A's selection | 10 | 70
+x is 0 and x is 1 | with all pairs | 10 | 72
+x is 0 and x is 1 | CA36A's selection | 20 | 73
+x is 0 and x is 1 | with all pairs | 20 | 73
+x is 0 and x is 1 | CA36A's selection | 30 | 74
+x is 0 and x is 1 | with all pairs | 30 | 75
+y isn't 1, beyond | CA36A's selection | 10 | 71
+y isn't 1, beyond | with all pairs | 10 | 73
+y isn't 1, beyond | CA36A's selection | 20 | 72
+y isn't 1, beyond | with all pairs | 20 | 72
+y isn't 1, beyond | CA36A's selection | 30 | 72
+y isn't 1, beyond | with all pairs | 30 | 78
+y is 1, beyond | CA36A's selection | 10 | 71
+y is 1, beyond | with all pairs | 10 | 72
+y is 1, beyond | CA36A's selection | 20 | 72
+y is 1, beyond | with all pairs | 20 | 72
+y is 1, beyond | CA36A's selection | 30 | 72
+y is 1, beyond | with all pairs | 30 | 86
+y isn't 1, a long z | the route alone | 2 | 70
+y isn't 1, a long z | ordinary search | 2 | 203
+y isn't 1, a long z | target only | 2 | 561
+y isn't 1, a long z | exclusion when decided | 2 | 518
+y isn't 1, a long z | exclusion when known | 2 | 545
+y isn't 10, one target | the route alone | 10 | 71
+y isn't 10, one target | ordinary search | 10 | 77
+y isn't 10, one target | target only | 10 | 99
+y isn't 10, one target | exclusion when decided | 10 | 98
+y isn't 10, one target | exclusion when known | 10 | 97

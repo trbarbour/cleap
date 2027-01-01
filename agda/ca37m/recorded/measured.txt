@@ -1,0 +1,22 @@
+the start of a process takes 3 ms (3 to 5)
+first limit | answers | transitions seen | over here, first later end | places at the end | median ms (least to most) | allocated MB | most live MB
+0 | no answer | 10 | 1, 1 | 17 | 3 (3 to 4) | 0.1 | 0.05
+0 | no answer | 14 | 1, 1 | 33 | 3 (3 to 6) | 0.1 | 0.05
+0 | no answer | 18 | 1, 1 | 51 | 3 (3 to 5) | 0.2 | 0.05
+0 | every fourth | 10 | 1, 1 | 5 | 3 (3 to 7) | 0.1 | 0.05
+0 | every fourth | 14 | 1, 1 | 5 | 3 (3 to 6) | 0.1 | 0.05
+0 | every fourth | 18 | 1, 1 | 5 | 3 (3 to 5) | 0.1 | 0.05
+3 | no answer | 10 | 1, 1 | 56 | 3 (3 to 4) | 0.2 | 0.05
+3 | no answer | 14 | 1, 1 | 86 | 4 (3 to 6) | 0.2 | 0.05
+3 | no answer | 18 | 1, 1 | 116 | 4 (4 to 4) | 0.3 | 0.05
+3 | every fourth | 10 | 1, 1 | 28 | 3 (3 to 5) | 0.1 | 0.05
+3 | every fourth | 14 | 1, 1 | 31 | 4 (3 to 5) | 0.1 | 0.05
+3 | every fourth | 18 | 1, 1 | 32 | 4 (3 to 5) | 0.2 | 0.05
+20 | no answer | 10 | 1, 1 | 232 | 5 (5 to 7) | 0.2 | 0.05
+20 | no answer | 14 | 1, 1 | 1596 | 49 (48 to 63) | 1.1 | 0.29
+20 | no answer | 18 | 1, 1 | 10945 | 2269 (2133 to 3535) | 7.7 | 2.09
+20 | every fourth | 10 | 1, 1 | 63 | 4 (3 to 5) | 0.1 | 0.05
+20 | every fourth | 14 | 1, 1 | 238 | 5 (5 to 7) | 0.2 | 0.05
+20 | every fourth | 18 | 1, 1 | 869 | 18 (17 to 25) | 0.6 | 0.12
+0 | no answer | 40 | 1, 1 | 289 | 10 (9 to 15) | 1.1 | 0.10
+0 | no answer | 80 | 1, 1 | 1281 | 163 (161 to 227) | 8.9 | 0.32

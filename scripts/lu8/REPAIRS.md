@@ -82,10 +82,10 @@ no result at this input, since these can't hold together:
 no result at this input, since these can't hold together:
   guard 1: 2687 ≤ 49·small + 57·large
   guard 2: 49·small + 57·large ≤ 2687
-people: whether another number helps is undecided, since the fast search reached one of its own limits
+people: 49 more is enough (2736); whether a smaller change is enough is undecided, since it is open from 2688 up to 2735 (asked about 2687 alone, the first search reached its limits (1000 divisions; 8 rounds), and the second one reached its limits (300 divisions; 8 rounds)); 2687 less is enough (0); whether a smaller change is enough is undecided, since it is open from 2686 down to 1 (asked about 2687 alone, the first search reached its limits (1000 divisions; 8 rounds), and the second one reached its limits (300 divisions; 8 rounds))
 ```
 
-"Undecided" isn't "no number helps". Ask for the neighbours one by one, and both work:
+So 2736 people would do, and so would none. **The line also names the numbers that are still open**: 2688 to 2735, and 2686 down to 1. In brackets it says how far they were asked, and what stopped both searches. "Undecided" isn't "no number helps". Ask for the neighbours one by one, and both work:
 
 ```sh
 cat >> "$work/Buses.lean" <<'LEAN'
@@ -108,4 +108,4 @@ has a result: 54, with small = 49 and large = 5
 | `exactly 4 more is enough (204)` | 204 works, and nothing from 200 to 203 | 205 and beyond |
 | `no number helps while the other inputs stay as they are` | no other number of this input works | changing two inputs together |
 | `at least 7 more is needed (59), and whether that is enough is undecided` | nothing below 59 works | 59 itself, and beyond |
-| `whether another number helps is undecided` | nothing about other numbers | all of them |
+| `49 more is enough (2736); whether a smaller change is enough is undecided`, and `open from 2688 up to 2735` | 2736 works | 2688 to 2735, and everything beyond 2736 |
