@@ -1,0 +1,10 @@
+# Step CA37G: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA37G/Controls.agda
+clients/CA37G/OfBlocks.agda
+clients/CA37G/Packed.agda
+clients/CA37G/Right.agda
+clients/CA37G/Turns.agda
+clients/CA37G/Walk.agda
+# Executable support, imported by none of them with Agda.Builtin.Strict: clients/CA37G/Program.agda
+# Outside both classes, since it does input and output: ca37g/Main.agda

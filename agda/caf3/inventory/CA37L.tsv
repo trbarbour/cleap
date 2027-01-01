@@ -1,0 +1,9 @@
+# Step CA37L. ../gate.py explains the kinds.
+core-root	clients/CA37L/Answers.agda	--safe --cubical-compatible
+core-root	clients/CA37L/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37L/NewZero.agda	--safe --cubical-compatible
+core-root	clients/CA37L/Paths.agda	--safe --cubical-compatible
+core-root	clients/CA37L/Shared.agda	--safe --cubical-compatible
+refused	test/refused/CA37L/AfterTheSplit.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37L/OneSided.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37L/WayRound.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
