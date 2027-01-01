@@ -44,7 +44,7 @@ No bound changes: seven fields need 6,400 to 6,427 orders.
 
 On the base above, all with success: `lake build --wfail Cleap.Tests.REP193Four`, the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check`, `import-bounds.py` and `value_readers.py`. The full build and the self-tests are left to CI.
 
-The kernel takes about 7 minutes of processor time in six modules, which can be built side by side. Each has three or four proofs and needs up to 5.5 GB. 21 of the 23 proofs have at most 30,000 steps and take about 20 seconds. The two for `0, 1, 4, 3` and `0, 1, 2, 4` take up to 28 seconds, since each is one search.
+The kernel takes about 7 minutes of processor time in six modules, which can be built side by side. Each has three to six proofs and needs up to 5.5 GB. A proof with 30,000 steps takes about 20 seconds, of which more than half goes into the masks of the words. The certificates for `0, 1, 4, 3` and `0, 1, 2, 4` are longer, 63,056 and 56,663 steps. Each is cut into three parts of 14 to 16 seconds, where few states are open (`cut_sound`).
 
 ```text
 rustc --edition 2021 -O -C target-cpu=native -o /tmp/search193 scripts/rep193/search.rs
