@@ -2,9 +2,9 @@
 
 25 December 2026 UTC · [Coordinator instructions](../CLAUDE.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md)
 
-**Latest Lean dispatch after #1570** · [Review](REVIEW-LEAN-AFTER-1570.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1570.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-1570)
+**Latest Lean dispatch after #1635** · [Review](REVIEW-LEAN-AFTER-1635.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1635.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-1635)
 
-LU12, M206–214 and REP191–201 start independently on #1632. This replaces earlier Lean start lists. Preserve local owners and reserve LU12 for usability. Land serially pending Tim's decision on the pilot.
+LU13, M215–223 and REP202–212 start independently on #1699. Reserve LU13 for usability. Prioritise M215, M217–218, REP202–205 and REP210. Preserve local owners, including #1700. Follow CHECKS rule 5 for bounded batches. This supersedes previous Lean start lists.
 
 Keep one repository and one coordinator. Develop and review work in parallel. When authorised to merge, use one integrator for `main`. A research question in one stream should hold up another only when its answer is a real dependency.
 
