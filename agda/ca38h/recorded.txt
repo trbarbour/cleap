@@ -1,0 +1,45 @@
+the model has the same limits, solves, empty solves and used answers, with and without turns; a finished count has the number
+a finished count has used as many known answers as it pays less than CA37G's. Both count with one turn
+families of | families | solves of CA37G | solves | known answers used | solves that find nothing | narrower than CA37G with the same credit | wider
+CA35F's comparison, answers from elsewhere | 8000 | 43210 | 38021 | 5189 | 7455 | 0 | 0
+CA35F's comparison, after the client | 8000 | 13890 | 12025 | 2511 | 1550 | 200 | 0
+5 to 9 blocks, of which some four share a tuple, answers from elsewhere | 1000 | 39168 | 34796 | 4372 | 6356 | 0 | 0
+5 to 9 blocks, of which some four share a tuple, after the client | 1000 | 13953 | 12960 | 1856 | 2129 | 88 | 0
+the same, with repeated blocks and an empty one, answers from elsewhere | 500 | 28116 | 25020 | 3096 | 3915 | 0 | 0
+the same, with repeated blocks and an empty one, after the client | 500 | 8780 | 8244 | 1032 | 1132 | 41 | 0
+answers 0 that another answer denies: 3644
+turns that end before the work: 2248
+ledgers with an empty triple: 432
+ledgers that say nothing: 1788
+refused: 8 malformed requests
+
+what one request does. nothing: how many of the solves found nothing. used: known answers. asked: how often the view was asked. places: how many places were passed while rows and cells were looked for.
+thirds: how many lists of third blocks were looked at. changed: places passed to make the view. denied: answers compared with others. joins: of two blocks, the client's too
+input | blocks | the number | way | limits before | client's solves | limits | solves | nothing | used | asked | places | thirds | changed | denied | joins
+12 rings, after the client with credit 0 | 48 | 84 | CA37G | 48-192 | 0 | 84 | 1188 | 1056 | 0 | 0 | 0 | 0 | 0 | 0 | 1188
+12 rings, after the client with credit 0 | 48 | 84 | with the ledger | 48-192 | 0 | 84 | 132 | 0 | 1056 | 1188 | 58272 | 132 | 0 | 0 | 132
+12 rings, after the client with credit 100 | 48 | 84 | CA37G | 84-96 | 100 | 84 | 1188 | 1056 | 0 | 0 | 0 | 0 | 0 | 0 | 1308
+12 rings, after the client with credit 100 | 48 | 84 | with the ledger | 84-96 | 100 | 84 | 132 | 0 | 1056 | 1188 | 58272 | 132 | 0 | 0 | 260
+12 rings, after the client with all it wants | 48 | 84 | CA37G | 84-96 | 120 | 84 | 1188 | 1056 | 0 | 0 | 0 | 0 | 0 | 0 | 1356
+12 rings, after the client with all it wants | 48 | 84 | with the ledger | 84-96 | 120 | 84 | 132 | 0 | 1056 | 1188 | 58272 | 132 | 0 | 0 | 300
+12 fives in which four share something, after the client with all it wants | 60 | 96 | CA37G | 84-96 | 144 | 96 | 1464 | 1332 | 0 | 0 | 0 | 0 | 0 | 0 | 1632
+12 fives in which four share something, after the client with all it wants | 60 | 96 | with the ledger | 84-96 | 144 | 96 | 132 | 0 | 1332 | 1464 | 90036 | 132 | 0 | 0 | 300
+16 fours with a common triple, after the client with all it wants | 19 | 112 | CA37G | 112-128 | 100 | 112 | 236 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 385
+16 fours with a common triple, after the client with all it wants | 19 | 112 | with the ledger | 112-128 | 100 | 112 | 116 | 0 | 120 | 236 | 5745 | 116 | 0 | 0 | 265
+the same with long hidden names, after the client with all it wants | 19 | 112 | CA37G | 112-128 | 220 | 112 | 236 | 120 | 0 | 0 | 0 | 0 | 0 | 0 | 505
+the same with long hidden names, after the client with all it wants | 19 | 112 | with the ledger | 112-128 | 220 | 112 | 116 | 0 | 120 | 236 | 5745 | 116 | 0 | 0 | 385
+9 blocks that all share something, after the client with credit 60 | 9 | 511 | CA37G | 448-832 | 60 | 511 | 502 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 552
+9 blocks that all share something, after the client with credit 60 | 9 | 511 | with the ledger | 448-832 | 60 | 511 | 502 | 0 | 0 | 502 | 5486 | 502 | 0 | 0 | 586
+12 rings, answers given | 48 | 84 | CA37G | - | - | 84 | 1188 | 1056 | 0 | 0 | 0 | 0 | 0 | 0 | 1188
+12 rings, answers given | 48 | 84 | no answer | - | - | 84 | 1188 | 1056 | 0 | 1188 | 58272 | 1188 | 0 | 0 | 1188
+12 rings, answers given | 48 | 84 | 20 zeros | - | - | 84 | 1168 | 1036 | 20 | 1188 | 58272 | 1168 | 1712 | 420 | 1168
+12 rings, answers given | 48 | 84 | all zeros | - | - | 84 | 132 | 0 | 1056 | 1188 | 58272 | 132 | 103488 | 1116192 | 132
+12 rings, answers given | 48 | 84 | all zeros, other order | - | - | 84 | 132 | 0 | 1056 | 1188 | 58272 | 132 | 103488 | 1116192 | 132
+12 rings, answers given | 48 | 84 | all zeros, and a false 0 beside each other answer | - | - | 84 | 132 | 0 | 1056 | 1188 | 58272 | 132 | 103488 | 1346916 | 132
+9 blocks that all share something, answers given | 9 | 511 | CA37G | - | - | 511 | 502 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 502
+9 blocks that all share something, answers given | 9 | 511 | no answer | - | - | 511 | 502 | 0 | 0 | 502 | 5486 | 502 | 0 | 0 | 502
+9 blocks that all share something, answers given | 9 | 511 | 36 positive answers, and a false 0 beside each | - | - | 511 | 502 | 0 | 0 | 502 | 5486 | 502 | 0 | 666 | 502
+64 blocks that share nothing, answers given | 64 | 64 | CA37G | - | - | 64 | 2016 | 2016 | 0 | 0 | 0 | 0 | 0 | 0 | 2016
+64 blocks that share nothing, answers given | 64 | 64 | no answer | - | - | 64 | 2016 | 2016 | 0 | 2016 | 131040 | 2016 | 0 | 0 | 2016
+64 blocks that share nothing, answers given | 64 | 64 | 100 zeros | - | - | 64 | 1916 | 1916 | 100 | 2016 | 131040 | 1916 | 12299 | 10100 | 1916
+64 blocks that share nothing, answers given | 64 | 64 | all zeros | - | - | 64 | 0 | 0 | 2016 | 2016 | 131040 | 0 | 260001 | 4066272 | 0
