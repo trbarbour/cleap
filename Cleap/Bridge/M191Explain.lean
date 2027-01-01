@@ -3,9 +3,9 @@ import Cleap.Bridge.M184Explain
 import Cleap.Bridge.M201Sum
 
 /-!
-# Cleap.Bridge.M191Explain: how much a table's evidence excludes for a query with a choice, in words (steps M191, M191A and M201A)
+# Cleap.Bridge.M191Explain: how much a table's evidence excludes for a query with a choice, in words (steps M191, M191A, M201A and M214A)
 
-doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md, doc/reports/REPORT-M191A.md. `#logic_neg_show (explaining)` says this where the table's evidence has a part for each alternative, and step M184's explanation elsewhere. The evidence for each alternative is taken out of the table's answer and made into a tree (`M191Parts.adaptPart`). Lean's kernel computes `explainPieces` or `explainNone` **on the query itself**, so also the list of alternatives. Then it is said
+doc/TASK-LEAN-AFTER-1440.md M191; doc/reports/REPORT-M191.md, doc/reports/REPORT-M191A.md. `#logic_neg_show (explaining)` says this where the table's evidence has a part for each alternative, and step M184's explanation elsewhere. Where step M184 has only a reason, a query without a choice is read here too, as a query with one alternative. The evidence for each alternative is taken out of the table's answer and made into a tree (`M191Parts.adaptPart`). Lean's kernel computes `explainPieces` or `explainNone` **on the query itself**, so also the list of alternatives. Then it is said
 what the query excludes, and what each alternative does. If the result of an alternative is a **sum**, such as `x + x`, the evidence about its value is read with a coefficient for each unknown (`M201Sum.sumTree`, step M201; doc/reports/REPORT-M201.md, doc/reports/REPORT-M201A.md). Nothing is searched for, and if one alternative's evidence can't be read, nothing is said of the query.
 
 **Guards have the numbers of their own alternative**, as in the table's reply above, and beside them their places in the query where these are others.
@@ -105,8 +105,8 @@ def Read.orSum (r : Read) (rows : Nat × List Con × List Con) (c : LineCert) : 
   | .error _, .guardsClash .. | .error _, .guardsCycle .. | .error _, .guardsTree _ => r
   | .error _, _ => { r with tree := .error sumReason }
 
-/-- **From the table's answer to a checked explanation.** -/
-def explained (a : Asked) (change : List LineCert → List LineCert := id) : MetaM (Except Unsaid Explained) := ExceptT.run do
+/-- **From the table's answer to a checked explanation.** `certsOf` takes the evidence for each alternative out of the answer's. -/
+def explained (a : Asked) (change : List LineCert → List LineCert := id) (certsOf : libXV.Cert → Option (List LineCert) := certsOf) : MetaM (Except Unsaid Explained) := ExceptT.run do
   let read (α : Type) [FromExpr α] (e : MetaM Expr) (what : String) : ExceptT Unsaid MetaM α := do
     let some x ← NegFind.read? α (← e) | throwThe Unsaid (.data what)
     return x
@@ -209,8 +209,34 @@ def choiceText (a : Asked) : MetaM String := do
 
 /-! ## The command -/
 
+/-! ## A query without a choice
+
+**It is a query with one alternative.** So where step M184 can only give a reason, the evidence is read again as that of the one alternative, with a coefficient for each unknown (step M214; doc/reports/REPORT-M214.md, doc/reports/REPORT-M214A.md). `pieces_ok` and `none_ok` are about the query as it was written. -/
+
+/-- The evidence of a query without a choice, as that of its one alternative. -/
+def oneOf : libXV.Cert → Option (List LineCert)
+  | .inr c => c.line?.map ([·])
+  | .inl _ => none
+
+/-- What a piece says, for step M184's words. They need no tree, so that of a sum is left empty. -/
+def saysOf : Piece → Says
+  | .plain (.value x) => .value x
+  | .plain (.nothing x) => .nothing x
+  | .sum x => .value ⟨⟨x.shown, true⟩, x.scope, x.cases, .leaf ⟨[], []⟩⟩
+
+/-- **The explanation as evidence for one alternative**, in step M184's words, or `none`. `change` is for the tests: wrong evidence. -/
+def oneText (a : Asked) (change : List LineCert → List LineCert := id) : MetaM (Option String) := do
+  match ← explained a change oneOf with
+  | .ok { requested, ways := [x], .. } => return some (M184Explain.text x.names x.rows (requested.getD 0) (saysOf x.piece))
+  | _ => return none
+
+/-- The reasons of step M184 after which the evidence is read again. The others are about no evidence, or about a choice. -/
+def again : Why → Bool
+  | .value | .otherRule | .cycle => true
+  | _ => false
+
 /-- **The explanation of a table's answer**, whatever its evidence is. -/
-def explanation (a : Asked) : MetaM String := M184Explain.explanation a (choiceText a)
+def explanation (a : Asked) : MetaM String := M184Explain.explanation a (choiceText a) fun w => if again w then some (oneText a) else none
 
 /-- **The reply of `#logic_neg_show (explaining) e`.** The answer is elaborated once: a limit that is reached while the explanation is made can't cost the reply. -/
 def replyText (e : Term) : TermElabM String := do

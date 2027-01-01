@@ -2,14 +2,14 @@ import Cleap.Bridge.M144Stops
 import Cleap.Bridge.M170Value
 import Cleap.Bridge.M194Stops
 import Cleap.Bridge.M179Find
-import Cleap.Bridge.M188Seek
+import Cleap.Bridge.M198Seek
 import Cleap.Bridge.M191Explain
 import Cleap.Bridge.M202Front
 
 /-!
 # Cleap.Bridge.NegFind: `#logic_neg_find`, the fast way to ask whether a query has a result (step LU4)
 
-doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md, doc/trace/M189A.md, doc/trace/M190A.md, doc/trace/M193A.md, doc/trace/M194A.md, doc/trace/M199A.md, doc/trace/M202A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md, doc/reports/REPORT-M189A.md, doc/reports/REPORT-M190A.md, doc/reports/REPORT-M193A.md, doc/reports/REPORT-M194A.md, doc/reports/REPORT-M199A.md, doc/reports/REPORT-M202A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
+doc/trace/LU4.md, doc/trace/M143A.md, doc/trace/M163A.md, doc/trace/M170A.md, doc/trace/M171A.md, doc/trace/M178A.md, doc/trace/M179A.md, doc/trace/M180A.md, doc/trace/M182A.md, doc/trace/M186A.md, doc/trace/M188A.md, doc/trace/M189A.md, doc/trace/M190A.md, doc/trace/M193A.md, doc/trace/M194A.md, doc/trace/M197A.md, doc/trace/M198A.md, doc/trace/M199A.md, doc/trace/M202A.md; doc/reports/REPORT-M143A.md, doc/reports/REPORT-M163A.md, doc/reports/REPORT-M170A.md, doc/reports/REPORT-M171A.md, doc/reports/REPORT-M178A.md, doc/reports/REPORT-M179A.md, doc/reports/REPORT-M180A.md, doc/reports/REPORT-M182A.md, doc/reports/REPORT-M186A.md, doc/reports/REPORT-M188A.md, doc/reports/REPORT-M189A.md, doc/reports/REPORT-M190A.md, doc/reports/REPORT-M193A.md, doc/reports/REPORT-M194A.md, doc/reports/REPORT-M197A.md, doc/reports/REPORT-M198A.md, doc/reports/REPORT-M199A.md, doc/reports/REPORT-M202A.md. For an answer `ans` of a generated table (`q.reply …` or `q.replyAny …`):
 
 ```
 #logic_neg_find ans
@@ -22,11 +22,11 @@ used.** So it can answer where the table, as `#logic_neg_show` displays it, has 
   the command displays can be asked back.
 * **The search** is an untrusted program with limits of its own (`commandLimits`). It gets each guard divided by the common divisor of its coefficients (step M174). If it stops because a division wasn't tried, a small second search gets the guards as they are written
   (step M182). An answer of the first one is never lost (`M182Retry.look_keeps`). Where neither has one, the message names the limits that each reached (step M194A). **Lean's kernel checks what the message says**, on the query's own term and input.
-* **A query with a choice between sums** is read as its alternatives, and each has a search of its own (step M178A). One with a result is enough, and "no result" needs evidence against each. One value is asked for in the same way (step M179A). Where an
+* **A query with a choice between sums** is read as its alternatives, and each has a search of its own (step M178A). One with a result is enough, and "no result" needs evidence against each. What a search finds is still checked if the search used up its time (step M197A). One value is asked for in the same way (step M179A). Where an
   alternative isn't read, such as one with a `match`, the others are searched all the same, and only a result can come of it (step M190A).
 * **A name may have unknowns, guards and choices of its own**, as in `let y := (let z := free; z ≤ 7 &> z); y + y` (step M202A). If the query, or an alternative that is needed, isn't read as it was written, then the same query is read with these in front (`M202Front.front`). This is a
   second attempt: where the first reading gives an answer, it isn't made. The kernel checks the reply on the query as it was written.
-* **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171), and have choices: then the nearest number over all alternatives is said, and which one has it (step M180A). In a request for one value, that value is kept, and the nearest number that has it as a result is said (step M188A). Each question of this search is asked as for the plain reply: guards divided by their common divisors (step M199A), and perhaps a small second search (step M189A):
+* **How one input has to change** is added where the user names it (step M167A), and only there. A query may give names to sums for this too (step M171), and have choices: then the nearest number over all alternatives is said, and which one has it (step M180A). In a request for one value, that value is kept, and the nearest number that has it as a result is said (step M188A). Each question of this search is asked as for the plain reply: guards divided by their common divisors (step M199A), and perhaps a small second search (step M189A). **Where the nearest number isn't settled**, the line names the numbers that are still open, how far they were asked, and what stopped both searches (step M198A):
 
 ```
 #logic_neg_find (changing := budget) ans
@@ -156,7 +156,7 @@ syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ")
         | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
         | _ => pure none
       match ← respond a, input with
-      | .done r, some (name, i) => logInfo (← M188Seek.replyText a name i r commandLimits)
+      | .done r, some (name, i) => logInfo (← M198Seek.replyText a name i r commandLimits)
       | r, _ => r.say findCmd
 
 end Cleap.Bridge.NegFind

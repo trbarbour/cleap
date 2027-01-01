@@ -1,0 +1,3 @@
+# Step REP200 (doc/TASK-LEAN-AFTER-1570.md, REP200): texts with two fuels, read from definitions.
+Cleap/Bridge/REP200Read.lean
+Cleap/Tests/REP200Client.lean

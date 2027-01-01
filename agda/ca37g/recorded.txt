@@ -1,0 +1,80 @@
+the model has the same limits, solves and empty solves after each turn, the number at the end, and no choice of members that is solved twice
+at most: what `all-choices` allows, all choices of two or more blocks that show something. The last column: the choices of two or more that share something
+families of | families | blocks | solves | that find nothing | at most | choices that share something
+CA35F's comparison | 8000 | 28472 | 43268 | 12694 | 65896 | 38282
+5 to 9 blocks, of which some four share a tuple | 1500 | 10542 | 61313 | 16543 | 265398 | 70531
+the same, with repeated blocks and an empty one | 500 | 4494 | 28110 | 7114 | 431006 | 79148
+turns that stop before the end: 15474
+turns that make the limits narrower: 14857
+turns whose limits meet before the work is done: 7
+refused: 6 malformed requests
+
+what one request does. solves: of two or more members together. nothing: how many of them found nothing. joins: of two blocks. stores: how often conditions are solved. conditions: how many the solver takes in
+request | blocks | the number | way | limits | solves | nothing | joins | stores | conditions
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | the client | 80 | 0 | - | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | the client, then CA36R | 80 | 0 | - | 0 | 24 | 128
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | the unproved count | 80 | - | - | 276 | 300 | 4004
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | this count | 80 | 276 | 276 | 276 | 300 | 4944
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | this count, whole joint blocks | 80 | 276 | 276 | 276 | 300 | 4068
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | this count, 50 solves | 10-80 | 50 | 50 | 50 | 74 | 1002
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | this count, 500 solves | 80 | 276 | 276 | 276 | 300 | 4944
+12 rings | 48 | 84 | the client | 84-96 | 120 | - | 168 | 168 | 2856
+12 rings | 48 | 84 | the client, then CA36R | 84 | 132 | - | 192 | 192 | 3348
+12 rings | 48 | 84 | the unproved count | 84 | - | - | 1188 | 1236 | 18964
+12 rings | 48 | 84 | this count | 84 | 1188 | 1056 | 1188 | 1236 | 22756
+12 rings | 48 | 84 | this count, whole joint blocks | 84 | 1188 | 1056 | 1188 | 1236 | 18964
+12 rings | 48 | 84 | this count, 50 solves | 4-189 | 50 | 44 | 50 | 98 | 1190
+12 rings | 48 | 84 | this count, 500 solves | 21-165 | 500 | 467 | 500 | 548 | 9694
+12 fives in which four share something | 60 | 96 | the client | 84-96 | 144 | - | 168 | 204 | 3096
+12 fives in which four share something | 60 | 96 | the client, then CA36R | 96 | 168 | - | 216 | 228 | 3816
+12 fives in which four share something | 60 | 96 | the unproved count | 96 | - | - | 1878 | 1938 | 30382
+12 fives in which four share something | 60 | 96 | this count | 96 | 1464 | 1332 | 1464 | 1524 | 27744
+12 fives in which four share something | 60 | 96 | this count, whole joint blocks | 96 | 1464 | 1332 | 1464 | 1524 | 21464
+12 fives in which four share something | 60 | 96 | this count, 50 solves | 4-212 | 50 | 44 | 50 | 110 | 1248
+12 fives in which four share something | 60 | 96 | this count, 500 solves | 21-189 | 500 | 469 | 500 | 560 | 9667
+16 fours with a common triple | 19 | 112 | the client | 112-128 | 100 | - | 149 | 119 | 1759
+16 fours with a common triple | 19 | 112 | the client, then CA36R | 112 | 116 | - | 151 | 136 | 1968
+16 fours with a common triple | 19 | 112 | the unproved count | 112 | - | - | 236 | 255 | 5159
+16 fours with a common triple | 19 | 112 | this count | 112 | 236 | 120 | 236 | 255 | 4767
+16 fours with a common triple | 19 | 112 | this count, whole joint blocks | 112 | 236 | 120 | 236 | 255 | 5159
+16 fours with a common triple | 19 | 112 | this count, 50 solves | 64-248 | 50 | 36 | 50 | 69 | 1051
+16 fours with a common triple | 19 | 112 | this count, 500 solves | 112 | 236 | 120 | 236 | 255 | 4767
+the same with long hidden names | 19 | 112 | the client | 112-128 | 220 | - | 269 | 239 | 42523
+the same with long hidden names | 19 | 112 | the client, then CA36R | 112 | 236 | - | 271 | 256 | 44195
+the same with long hidden names | 19 | 112 | the unproved count | 112 | - | - | 236 | 255 | 57904
+the same with long hidden names | 19 | 112 | this count | 112 | 236 | 120 | 236 | 255 | 6230
+the same with long hidden names | 19 | 112 | this count, whole joint blocks | 112 | 236 | 120 | 236 | 255 | 57904
+the same with long hidden names | 19 | 112 | this count, 50 solves | 64-248 | 50 | 36 | 50 | 69 | 2514
+the same with long hidden names | 19 | 112 | this count, 500 solves | 112 | 236 | 120 | 236 | 255 | 6230
+7 blocks that all share something | 7 | 127 | the client | 112-176 | 56 | - | 91 | 63 | 791
+7 blocks that all share something | 7 | 127 | the client, then CA36R | 112-176 | 91 | - | 131 | 118 | 1411
+7 blocks that all share something | 7 | 127 | the unproved count | 127 | - | - | 120 | 127 | 7855
+7 blocks that all share something | 7 | 127 | this count | 127 | 120 | 0 | 120 | 127 | 2527
+7 blocks that all share something | 7 | 127 | this count, whole joint blocks | 127 | 120 | 0 | 120 | 127 | 7855
+7 blocks that all share something | 7 | 127 | this count, 50 solves | 64-415 | 50 | 0 | 50 | 57 | 1057
+7 blocks that all share something | 7 | 127 | this count, 500 solves | 127 | 120 | 0 | 120 | 127 | 2527
+9 blocks that all share something | 9 | 511 | the client | 448-832 | 120 | - | 204 | 129 | 2169
+9 blocks that all share something | 9 | 511 | the client, then CA36R | 448-832 | 246 | - | 316 | 311 | 4605
+9 blocks that all share something | 9 | 511 | this count | 511 | 502 | 0 | 502 | 511 | 13563
+9 blocks that all share something | 9 | 511 | this count, whole joint blocks | 511 | 502 | 0 | 502 | 511 | 93811
+9 blocks that all share something | 9 | 511 | this count, 50 solves | 256-2176 | 50 | 0 | 50 | 59 | 1359
+9 blocks that all share something | 9 | 511 | this count, 500 solves | 319-703 | 500 | 0 | 500 | 509 | 13509
+11 blocks that all share something | 11 | 2047 | the client | 1792-3840 | 220 | - | 385 | 231 | 4851
+11 blocks that all share something | 11 | 2047 | the client, then CA36R | 1792-3840 | 550 | - | 625 | 681 | 11811
+11 blocks that all share something | 11 | 2047 | this count | 2047 | 2036 | 0 | 2036 | 2047 | 67199
+11 blocks that all share something | 11 | 2047 | this count, 50 solves | 1024-10752 | 50 | 0 | 50 | 61 | 1661
+11 blocks that all share something | 11 | 2047 | this count, 500 solves | 1024-10752 | 500 | 0 | 500 | 511 | 16511
+9 blocks that are the same | 9 | 256 | the client | 256 | 8 | - | 8 | 17 | 97
+9 blocks that are the same | 9 | 256 | the client, then CA36R | 256 | 8 | - | 8 | 17 | 97
+9 blocks that are the same | 9 | 256 | the unproved count | 256 | - | - | 502 | 511 | 93811
+9 blocks that are the same | 9 | 256 | this count | 256 | 8 | 0 | 8 | 17 | 225
+9 blocks that are the same | 9 | 256 | this count, whole joint blocks | 256 | 8 | 0 | 8 | 17 | 97
+9 blocks that are the same | 9 | 256 | this count, 50 solves | 256 | 8 | 0 | 8 | 17 | 225
+9 blocks that are the same | 9 | 256 | this count, 500 solves | 256 | 8 | 0 | 8 | 17 | 225
+12 rings and an empty block | 49 | 84 | the client | 84-96 | 120 | - | 168 | 169 | 2858
+12 rings and an empty block | 49 | 84 | the client, then CA36R | 84 | 132 | - | 192 | 193 | 3350
+12 rings and an empty block | 49 | 84 | the unproved count | 84 | - | - | 1188 | 1237 | 18966
+12 rings and an empty block | 49 | 84 | this count | 84 | 1188 | 1056 | 1188 | 1237 | 22758
+12 rings and an empty block | 49 | 84 | this count, whole joint blocks | 84 | 1188 | 1056 | 1188 | 1237 | 18966
+12 rings and an empty block | 49 | 84 | this count, 50 solves | 4-189 | 50 | 44 | 50 | 99 | 1192
+12 rings and an empty block | 49 | 84 | this count, 500 solves | 21-165 | 500 | 467 | 500 | 549 | 9696
