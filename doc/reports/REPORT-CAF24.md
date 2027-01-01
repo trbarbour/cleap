@@ -40,7 +40,7 @@
 | three or four | 14 | 288 | 609 | 1,531 | 2,009 | 1,267 |
 | five or six | 9 | 499 | 983 | 2,151 | 2,452 | 1,296 |
 
-- **The limit of 40 is real.** 26 of the 37 runs had a job that waited for over a minute. While one did, 37 to 40 of our jobs ran nearly always, those of all workflows counted, and never more than 40.
+- **The limit of 40 is real.** 26 of the 37 runs had a job that waited for over a minute. While one did, 37 to 40 of our jobs ran, those of all workflows counted, and never more.
 - **Long jobs elsewhere count too.** On the morning of 31 December a trial of the weekly second kernel held 6 machines. The run of PR 1632 beside it waited 614 seconds.
 - **Waiting doesn't make the jobs longer.** The longest study job is the same in all four rows, within the noise.
 - The verdicts of 2,064 and 2,426 seconds belong to runs that also built the Lean library, so there the Agda jobs didn't decide.

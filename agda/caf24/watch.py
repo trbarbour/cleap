@@ -91,10 +91,10 @@ def most_at_once(jobs: Iterable[Job], begin: int, end: int) -> int:
 
 def running(jobs: Sequence[Job], run: Run) -> tuple[int, int] | None:
     """How many of these jobs ran while an Agda job of this run had waited for longer than an ordinary start: the least and the most, each
-    quarter of a minute. None: nothing waited so long."""
+    quarter of a minute of each wait, and not between two waits. None: nothing waited so long."""
     late = [(ends.before(run, j)[0] + WAITS, j.started) for j in agda_of(run) if j.started is not None and ends.wait(run, j) > WAITS]
     counts = [sum(j.started <= t < j.ended for j in jobs if j.started is not None and j.ended is not None)
-              for t in range(min((a for a, _ in late), default=0), max((b for _, b in late), default=0), 15)]
+              for t in sorted({t for a, b in late for t in range(a, b, 15)})]
     return (min(counts), max(counts)) if counts else None
 
 
@@ -254,6 +254,8 @@ def rules() -> int:
         ("at once: two that overlap by a second", most_at_once([job("x", 0, 6), job("y", 5, 9)], 0, 9) == 2),
         ("at once: what ran before or after doesn't count", most_at_once([job("x", 0, 5), job("y", 6, 9)], 5, 6) == 0),
         ("while a job waited: from a minute after it could start until it did", running([job("x", 0, 100), job("y", 70, 80)], run("w", job("agda (studies1)", 90, 99))) == (1, 2)),
+        ("what ran between two waits doesn't count",
+         running([job("x", 0, 90), job("y", 200, 400)], run("w", job("agda (studies1)", 90, 99), job("agda-roots (1)", 90, 200), job("agda-verdict", 300, 310))) == (1, 1)),
         ("an ordinary start is no wait", running([job("x", 0, 100)], run("w", job("agda (studies1)", WAITS, 99))) is None),
         ("beside: another run's study job while this one's roots still ran", beside(a, [a, b, c]) == [b]),
         ("beside: a run without study jobs doesn't count, nor one that starts when this one ends", beside(a, [a, c, d]) == []),
