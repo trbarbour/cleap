@@ -1,0 +1,13 @@
+# Step CA37M. ../gate.py explains the kinds.
+driver	ca37m/Main.agda	--cubical-compatible	CA37M.Program as a program; what ca37m/run.py compares, counts and times
+library	ca37m/ca37m.agda-lib	name: cleap-agda-ca37m; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37M/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37M/Desk.agda	--safe --cubical-compatible
+core-root	clients/CA37M/Fits.agda	--safe --cubical-compatible
+core-root	clients/CA37M/Places.agda	--safe --cubical-compatible
+support-root	clients/CA37M/Program.agda	--safe --cubical-compatible	reads what was seen of a search, and prints the ends that are left and the credit, and runs the search of a small tree; what ca37m/run.py compares, counts and times when compiled
+core-root	clients/CA37M/Runs.agda	--safe --cubical-compatible
+core-root	clients/CA37M/Searches.agda	--safe --cubical-compatible
+refused	test/refused/CA37M/LessThanLeast.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37M/NoGap.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37M/TwoEnds.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,17 @@
+way,round (0 is the warm-up),ms of all processes
+"releases 1, 2 and 3 in turn, with the check",0,1180.73
+release 1 only,0,1266.88
+release 1 only,1,1259.76
+"releases 1, 2 and 3 in turn, with the check",1,1201.30
+"releases 1, 2 and 3 in turn, with the check",2,1179.46
+release 1 only,2,1271.04
+release 1 only,3,1209.08
+"releases 1, 2 and 3 in turn, with the check",3,1157.71
+"releases 1, 2 and 3 in turn, with the check",4,1283.55
+release 1 only,4,1393.86
+release 1 only,5,1401.86
+"releases 1, 2 and 3 in turn, with the check",5,1289.28
+"releases 1, 2 and 3 in turn, with the check",6,1411.90
+release 1 only,6,1128.51
+release 1 only,7,1216.00
+"releases 1, 2 and 3 in turn, with the check",7,1160.83

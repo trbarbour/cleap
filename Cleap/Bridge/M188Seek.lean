@@ -6,7 +6,7 @@ import Cleap.Bridge.M188Fixed
 
 doc/TASK-LEAN-AFTER-1440.md M188; doc/reports/REPORT-M188.md. The search and the check are step M180's, asked about the query with the guard "the result is `m`" (`M188Fixed.pin`). Only the statement is new: it speaks of the query as it was written, and of the requested value.
 
-A query without choices has one alternative, and is asked in the same way. `replyText` is the whole reply of `#logic_neg_find (changing := x)`, for a request for one value (step M188A, doc/reports/REPORT-M188A.md) and for any result: there the search is step M171's, or step M180's for a query with choices.
+A query without choices has one alternative, and is asked in the same way. `replyText` was the whole reply of `#logic_neg_find (changing := x)` until step M198A, for a request for one value (step M188A, doc/reports/REPORT-M188A.md) and for any result: there the search is step M171's, or step M180's for a query with choices.
 -/
 
 namespace Cleap.Bridge.M188Seek
@@ -91,7 +91,7 @@ def line (name : String) (m : Nat) (c : Changed) : String :=
   | 1, some more, some less => Change.Changed.text name ⟨c.today, more, less⟩
   | _, _, _ => c.text name
 
-/-- **The reply with the line about input `i`** (steps M167A, M171A, M180A and M188A). How it has to change is looked for only where the fast search has shown that there is no result, or that the requested value isn't one. -/
+/-- **The reply with the line about input `i`** (steps M167A, M171A, M180A and M188A): the command's until step M198A, which names what is still open (`M198Seek.replyText`). Only studies call it now. How it has to change is looked for only where the fast search has shown that there is no result, or that the requested value isn't one. -/
 def replyText (a : Asked) (name : String) (i : Nat) (r : Reply) (lim : M92Joint.Limits) : MetaM String := do
   let unread := s!"{name}: how it has to change isn't read for this query"
   let said : MetaM String := match r with
