@@ -114,6 +114,15 @@ def inventory():
     return [{"class": text_of(c), "patterns": size[c], "common": c.count(15)} for c in rest]
 
 
+def resumed(path: Path):
+    """The file of one shard, to go on writing. A last line that was cut off, by a stop while it was written, is taken away."""
+    if path.exists():
+        content = path.read_bytes()
+        with open(path, "r+b") as f:
+            f.truncate(content.rfind(b"\n") + 1)
+    return open(path, "a")
+
+
 class Faces:
     """All searches so far, those of other shards too."""
 
@@ -124,7 +133,7 @@ class Faces:
                 if line.endswith("\n"):
                     way, x, lists, answer, *most = json.loads(line)
                     self.learn((way, x, tuple(lists)), answer, *most)
-        self.file = open(out / f"faces-{name}.jsonl", "a")
+        self.file = resumed(out / f"faces-{name}.jsonl")
         self.new = 0
 
     def learn(self, key, answer, most=BUDGETS[-1]):
@@ -271,7 +280,7 @@ def main():
         todo = [t["class"] for t in json.loads((a.dir / "inventory.json").read_text())][i::n]
         have = done(a.dir, kind)
         faces = None if a.whole else Faces(a.dir, str(i))
-        with open(a.dir / f"{kind}-{i}.jsonl", "a") as f:
+        with resumed(a.dir / f"{kind}-{i}.jsonl") as f:
             for text in todo:
                 if text not in have:
                     r = whole(text) if a.whole else run(text, faces)
