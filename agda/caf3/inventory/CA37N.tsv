@@ -1,0 +1,11 @@
+# Step CA37N. ../gate.py explains the kinds.
+driver	ca37n/Main.agda	--cubical-compatible	CA37N.Program as a program; what ca37n/run.py compares, counts and times
+library	ca37n/ca37n.agda-lib	name: cleap-agda-ca37n; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37N/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37N/Places.agda	--safe --cubical-compatible
+core-root	clients/CA37N/Quick.agda	--safe --cubical-compatible
+core-root	clients/CA37N/Right.agda	--safe --cubical-compatible
+support-root	clients/CA37N/Program.agda	--safe --cubical-compatible	the request reader around the readers with the tree; uses CA34T.Program, CA35T.Program and CA36N.Program
+refused	test/refused/CA37N/SecondFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37N/TooFewJoins.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37N/WrongCount.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
