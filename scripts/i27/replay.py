@@ -170,7 +170,7 @@ def may_pair(main: str, front: Item, other: Item, passed_twice: frozenset[int], 
     tip, c2 = land(first, agda.head, agda.merge)
     a, b = (pair.Change(i.pr, i.head, files_of(i.merge), pair.Review(i.head, True, ""), True,
                         rebuilds=rebuilds(tip, files_of(i.merge)) if i.stream == "lean" else frozenset()) for i in (lean, agda))
-    own = pair.own_directories(tip, a.files | b.files, cwd=ROOT)
+    own = pair.own_directories(main, tip, a.files | b.files, cwd=ROOT)
     got = pair.eligible(a, b, base_red=None, front=front.pr, overtaken=passed_twice, conflicted=c1 | c2, own=own, rules=rules)
     return got.why if isinstance(got, pair.Refused) else ()
 
@@ -383,7 +383,7 @@ def census() -> None:
         count[stream] = count.get(stream, 0) + 1
         if stream != "lean":
             continue
-        n, own = len(rebuilds(sha, files)), pair.own_directories(sha, files, cwd=ROOT)
+        n, own = len(rebuilds(sha, files)), pair.own_directories(f"{sha}^1", sha, files, cwd=ROOT)
 
         def why(rules: pair.Rules) -> str:
             w = {pair.excluded(p, own, rules) for p in files} - {None}

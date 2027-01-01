@@ -219,7 +219,7 @@ def prepare(s: Store, base: str, pr: int, head: str) -> Member | tuple[Refusal, 
     refuse(Why.CONFLICT, merge.conflicted - WHITELIST)
     refuse(Why.GENERATOR, files & (s.generator(base) | s.generator(since)))
     refuse(Why.LISTED, files & (pf.INVENTORY_WRITES - WHITELIST))
-    own = pair.own_directories(merge.tree, files, cwd=s.path)
+    own = pair.own_directories(base, merge.tree, files, cwd=s.path)
     refuse(Why.ALONE, {f"{w} ({p})" for p in files if (w := pair.excluded(p, own, pair.PROPOSED)) is not None})
     if integrate.memo_touched(sorted(files), integrate.memo_paths()):
         refuse(Why.ALONE, ["the memo comparison's paths"])

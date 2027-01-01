@@ -197,7 +197,7 @@ def test_own_scripts() -> None:
 
         def own(files: dict[str, str], base: str = start) -> frozenset[str]:
             tip = commit(base, files)
-            return pair.own_directories(tip, integrate.git("diff", "--name-only", base, tip, cwd=d).splitlines(), cwd=d)
+            return pair.own_directories(base, tip, integrate.git("diff", "--name-only", base, tip, cwd=d).splitlines(), cwd=d)
         new: dict[str, str] = {"scripts/x9/run.py": "print()\n"}
         edit: dict[str, str] = {"scripts/x9/run.py": "print(1)\n"}
         there = commit(start, new)
@@ -223,6 +223,11 @@ def test_own_scripts() -> None:
                 assert own({**files, "Cleap/M.lean": text + "\n"}, base) == want, text
             # Another word that holds the name.
             assert own({**files, "scripts/check-y.sh": "scripts/x99/run.py; scripts/ax9/run.py; x9-b\n"}, base) == mine
+        # A check that reads one file of every study: a new study may bring its own, an edit of one is tested alone.
+        by_pattern = commit(there, {"scripts/check-y.sh": "git ls-files 'scripts/*/build.json' | xargs grep -L x\n"})
+        assert own({"scripts/x9/build.json": "{}\n"}, by_pattern) == none
+        assert own({"scripts/x9/run.py": "print(2)\n"}, by_pattern) == mine
+        assert own({"scripts/z7/build.json": "{}\n", "scripts/z7/run.py": ""}, by_pattern) == frozenset({"scripts/z7/"})
         # A script that a check on `main` uses already stays part of the checks.
         assert own({"scripts/x9/run.py": "print(2)\n"}, commit(there, {"scripts/check-y.sh": "scripts/x9/run.py\n"})) == none
         assert own({"scripts/new.py": "", "Cleap/M.lean": ""}) == none

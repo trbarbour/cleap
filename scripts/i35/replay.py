@@ -162,7 +162,7 @@ def rebuilds(merge: str) -> frozenset[str]:
 def alone(i: Item, rules: Rules) -> str | None:
     if rules.classes is None:
         return None
-    own = pair.own_directories(i.merge, i.files, cwd=ROOT)
+    own = pair.own_directories(f"{i.merge}^1", i.merge, i.files, cwd=ROOT)
     kinds = sorted({w for p in i.files - rules.audit if (w := pair.excluded(p, own, rules.classes)) is not None})
     if kinds:
         return " and ".join(kinds)
