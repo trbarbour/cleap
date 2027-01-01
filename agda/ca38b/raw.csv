@@ -1,0 +1,988 @@
+round,case,way,ms,bytes
+1,"a contradiction, x up to 5",target only,4.411,426520
+1,"two, at the end, x up to 5",CA37Q's selection alone,3.785,152712
+1,"none: three pairs, x up to 10",CA37Q's caller,4.139,233272
+1,"none: three pairs, x up to 5",CA37Q's caller,3.664,157968
+1,"none: y is 1, x up to 30",CA37Q's selection alone,7.835,8725272
+1,"one guard, x up to 30",CA37Q's caller,39.445,93341200
+1,"two, near the start, x up to 30",CA37Q's caller,4.061,393904
+1,"none: three pairs, x up to 20",selection alone,4.562,909584
+1,"two, at the end, x up to 10",ordinary,6.508,4719000
+1,"none: y is 1, x up to 5",target only,4.446,711512
+1,"two, at the end, x up to 30",target only,223.771,800028952
+1,"one guard, x up to 5",selection alone,4.478,131872
+1,"none: three pairs, x up to 20",target only,4.104,909984
+1,"names, x up to 30",CA37Q's caller,37.245,92860024
+1,"one guard, x up to 20",selection alone,4.140,231864
+1,"none: three pairs, x up to 30",ordinary,4.663,1953136
+1,"none: three pairs, x up to 20",ordinary,4.600,909984
+1,nothing,-,3.819,72520
+1,"two, at the end, x up to 20",target only,50.488,160736136
+1,"none: y is 1, x up to 10",selection alone,7.683,11758888
+1,"a contradiction, x up to 30",CA37Q's caller,4.229,632504
+1,"none: y is 1, x up to 20",selection alone,76.596,298386296
+1,"a contradiction, x up to 20",selection alone,4.235,253400
+1,"none: three pairs, x up to 5",target only,4.272,190464
+1,"names, x up to 20",CA37Q's caller,12.305,28227400
+1,"two, near the start, x up to 5",ordinary,5.322,1082728
+1,"names, x up to 10",CA37Q's caller,6.693,4334040
+1,"names, x up to 5",ordinary,4.113,853720
+1,"names, x up to 5",selection alone,3.812,126208
+1,"one guard, x up to 30",ordinary,39.319,93341328
+1,"two, near the start, x up to 20",ordinary,14.135,28674128
+1,"a contradiction, x up to 10",target only,4.506,954816
+1,"names, x up to 5",CA37Q's selection alone,3.839,126064
+1,"two, near the start, x up to 10",ordinary,6.753,4626280
+1,"two, at the end, x up to 20",selection alone,4.157,622280
+1,"none: three pairs, x up to 5",selection alone,3.984,190064
+1,"two, at the end, x up to 10",target only,10.037,14250232
+1,"two, near the start, x up to 30",target only,216.978,798771464
+1,"one guard, x up to 30",CA37Q's selection alone,4.080,344040
+1,"a contradiction, x up to 10",selection alone,3.964,165128
+1,"none: three pairs, x up to 5",ordinary,4.652,190464
+1,"two, at the end, x up to 30",CA37Q's caller,4.126,798208
+1,"none: y is 1, x up to 10",CA37Q's selection alone,4.155,507256
+1,"none: three pairs, x up to 10",ordinary,3.811,337608
+1,"a contradiction, x up to 10",CA37Q's caller,3.772,208552
+1,"two, near the start, x up to 30",selection alone,3.940,549104
+1,"one guard, x up to 10",target only,9.759,14058456
+1,"none: y is 1, x up to 20",CA37Q's caller,5.157,2798320
+1,"two, at the end, x up to 20",CA37Q's selection alone,3.912,436184
+1,"none: three pairs, x up to 20",CA37Q's caller,3.943,493368
+1,"none: y is 1, x up to 10",ordinary,7.494,11759288
+1,"names, x up to 10",selection alone,3.863,141960
+1,"one guard, x up to 30",selection alone,3.775,344184
+1,"none: three pairs, x up to 30",selection alone,4.587,1952736
+1,"names, x up to 20",CA37Q's selection alone,3.647,192152
+1,"two, near the start, x up to 20",selection alone,3.758,331904
+1,"two, near the start, x up to 5",selection alone,3.764,161896
+1,"none: y is 1, x up to 5",ordinary,3.742,711512
+1,"one guard, x up to 20",CA37Q's caller,12.865,28568664
+1,"two, at the end, x up to 30",selection alone,4.488,1260336
+1,"two, near the start, x up to 5",CA37Q's caller,3.896,147496
+1,"one guard, x up to 10",selection alone,3.884,156312
+1,"none: three pairs, x up to 10",target only,3.857,337608
+1,"a contradiction, x up to 20",target only,6.732,4336208
+1,"one guard, x up to 20",ordinary,12.669,28568792
+1,"none: three pairs, x up to 30",CA37Q's selection alone,4.243,918992
+1,"names, x up to 10",ordinary,5.647,4334168
+1,"names, x up to 10",CA37Q's selection alone,3.798,141816
+1,"none: y is 1, x up to 30",ordinary,582.694,2112679464
+1,"one guard, x up to 20",CA37Q's selection alone,4.043,231720
+1,"two, near the start, x up to 10",CA37Q's caller,4.056,172128
+1,"names, x up to 5",target only,4.650,1317776
+1,"none: three pairs, x up to 10",CA37Q's selection alone,3.758,232824
+1,"a contradiction, x up to 5",CA37Q's selection alone,3.691,136536
+1,"two, at the end, x up to 10",CA37Q's selection alone,4.118,216776
+1,"names, x up to 30",CA37Q's selection alone,3.908,268072
+1,"none: y is 1, x up to 5",selection alone,4.646,711112
+1,"two, near the start, x up to 10",CA37Q's selection alone,4.373,171680
+1,"a contradiction, x up to 5",CA37Q's caller,4.040,171504
+1,"none: y is 1, x up to 30",CA37Q's caller,8.187,8725720
+1,"none: y is 1, x up to 20",target only,78.613,298386696
+1,"two, near the start, x up to 10",target only,10.501,14146936
+1,"one guard, x up to 10",ordinary,6.529,4555344
+1,"two, near the start, x up to 10",selection alone,4.474,201888
+1,"none: y is 1, x up to 30",selection alone,594.433,2112679064
+1,"names, x up to 5",CA37Q's caller,4.233,853592
+1,"none: y is 1, x up to 20",CA37Q's selection alone,4.899,2797872
+1,"one guard, x up to 20",target only,49.015,160063568
+1,"a contradiction, x up to 5",selection alone,4.180,136680
+1,"one guard, x up to 5",CA37Q's selection alone,3.888,131728
+1,"none: y is 1, x up to 10",target only,7.899,11759288
+1,"one guard, x up to 5",CA37Q's caller,4.537,1034680
+1,"a contradiction, x up to 5",ordinary,3.974,171632
+1,"none: y is 1, x up to 5",CA37Q's caller,3.993,183512
+1,"a contradiction, x up to 10",ordinary,4.087,208680
+1,"a contradiction, x up to 20",CA37Q's selection alone,3.909,253256
+1,"names, x up to 30",ordinary,35.904,92860152
+1,"a contradiction, x up to 30",selection alone,4.253,381264
+1,"two, at the end, x up to 20",ordinary,14.111,29144424
+1,"two, at the end, x up to 5",target only,5.464,2470048
+1,"names, x up to 10",target only,8.478,8894584
+1,"two, near the start, x up to 20",CA37Q's selection alone,4.172,251776
+1,"one guard, x up to 30",target only,219.140,798583072
+1,"two, at the end, x up to 30",CA37Q's selection alone,4.968,797760
+1,"none: three pairs, x up to 20",CA37Q's selection alone,3.944,492920
+1,"names, x up to 20",ordinary,12.686,28227528
+1,"two, at the end, x up to 10",selection alone,3.977,265496
+1,"two, near the start, x up to 5",target only,5.143,2455208
+1,"two, at the end, x up to 30",ordinary,42.907,94611360
+1,"two, near the start, x up to 20",target only,49.388,160178512
+1,"two, at the end, x up to 5",selection alone,4.001,169888
+1,"none: y is 1, x up to 20",ordinary,77.851,298386696
+1,"a contradiction, x up to 20",CA37Q's caller,4.211,362544
+1,"two, at the end, x up to 20",CA37Q's caller,4.082,436632
+1,"none: y is 1, x up to 30",target only,598.606,2112679464
+1,"one guard, x up to 10",CA37Q's caller,6.251,4555216
+1,"a contradiction, x up to 30",target only,10.531,12206168
+1,"two, near the start, x up to 5",CA37Q's selection alone,4.382,147048
+1,"two, at the end, x up to 5",ordinary,4.355,1095728
+1,"names, x up to 20",selection alone,4.045,192296
+1,"names, x up to 30",selection alone,4.809,268216
+1,"one guard, x up to 5",ordinary,4.578,1034808
+1,"a contradiction, x up to 30",CA37Q's selection alone,4.370,381120
+1,"none: three pairs, x up to 30",target only,5.054,1953136
+1,"names, x up to 20",target only,38.865,113892672
+1,"names, x up to 30",target only,183.300,617022384
+1,"one guard, x up to 10",CA37Q's selection alone,4.253,156168
+1,"two, near the start, x up to 30",CA37Q's selection alone,4.437,393456
+1,"two, at the end, x up to 5",CA37Q's caller,4.045,153160
+1,"two, near the start, x up to 30",ordinary,41.633,93532216
+1,"a contradiction, x up to 10",CA37Q's selection alone,4.580,164984
+1,"a contradiction, x up to 20",ordinary,4.507,362672
+1,"none: three pairs, x up to 5",CA37Q's selection alone,4.101,157520
+1,"two, at the end, x up to 10",CA37Q's caller,4.481,217224
+1,"two, near the start, x up to 20",CA37Q's caller,3.932,252224
+1,"none: three pairs, x up to 10",selection alone,4.202,337208
+1,"none: y is 1, x up to 10",CA37Q's caller,4.114,507704
+1,"none: y is 1, x up to 5",CA37Q's selection alone,4.531,183064
+1,"none: three pairs, x up to 30",CA37Q's caller,4.242,919440
+1,"a contradiction, x up to 30",ordinary,4.479,632632
+1,"one guard, x up to 5",target only,5.689,2395944
+2,"two, near the start, x up to 5",target only,5.608,2455208
+2,"none: y is 1, x up to 5",ordinary,4.517,711512
+2,"none: y is 1, x up to 5",CA37Q's selection alone,4.092,183064
+2,"none: y is 1, x up to 20",selection alone,78.440,298386296
+2,"one guard, x up to 10",ordinary,6.527,4555344
+2,"one guard, x up to 20",ordinary,13.504,28568792
+2,"none: three pairs, x up to 10",target only,4.437,337608
+2,"two, at the end, x up to 10",target only,10.397,14250232
+2,"one guard, x up to 5",target only,5.673,2395944
+2,"names, x up to 10",CA37Q's caller,6.234,4334040
+2,"names, x up to 30",CA37Q's caller,38.321,92860024
+2,"none: three pairs, x up to 20",CA37Q's caller,4.346,493368
+2,"none: y is 1, x up to 20",CA37Q's caller,5.366,2798320
+2,"one guard, x up to 30",ordinary,39.800,93341328
+2,"none: three pairs, x up to 30",target only,5.352,1953136
+2,"a contradiction, x up to 5",target only,4.171,426520
+2,"one guard, x up to 30",CA37Q's caller,49.010,93341200
+2,"names, x up to 5",target only,5.009,1317776
+2,"one guard, x up to 30",CA37Q's selection alone,4.050,344040
+2,"names, x up to 5",ordinary,4.289,853720
+2,"two, near the start, x up to 10",CA37Q's selection alone,3.979,171680
+2,"none: y is 1, x up to 10",target only,8.848,11759288
+2,"none: three pairs, x up to 30",CA37Q's selection alone,4.766,918992
+2,"two, near the start, x up to 30",CA37Q's selection alone,4.023,393456
+2,"two, near the start, x up to 10",ordinary,6.746,4626280
+2,"none: three pairs, x up to 30",ordinary,5.373,1953136
+2,"one guard, x up to 30",target only,227.741,798583072
+2,"none: y is 1, x up to 30",selection alone,836.206,2112679064
+2,"a contradiction, x up to 10",selection alone,4.588,165128
+2,"a contradiction, x up to 30",ordinary,4.555,632632
+2,"names, x up to 20",CA37Q's selection alone,4.067,192152
+2,"none: y is 1, x up to 5",selection alone,4.232,711112
+2,"none: three pairs, x up to 5",CA37Q's caller,4.142,157968
+2,"none: three pairs, x up to 5",target only,4.299,190464
+2,"two, at the end, x up to 30",CA37Q's selection alone,4.830,797760
+2,"names, x up to 30",target only,186.215,617022384
+2,"one guard, x up to 10",CA37Q's selection alone,4.235,156168
+2,"a contradiction, x up to 20",CA37Q's caller,4.052,362544
+2,"two, at the end, x up to 5",selection alone,4.322,169888
+2,"none: three pairs, x up to 10",CA37Q's caller,4.125,233272
+2,"a contradiction, x up to 20",CA37Q's selection alone,3.839,253256
+2,"two, near the start, x up to 30",CA37Q's caller,3.962,393904
+2,"none: y is 1, x up to 30",target only,594.473,2112679464
+2,"two, at the end, x up to 20",CA37Q's selection alone,4.208,436184
+2,"none: y is 1, x up to 30",CA37Q's caller,9.678,8725720
+2,"a contradiction, x up to 30",target only,10.476,12206168
+2,"none: y is 1, x up to 10",selection alone,8.274,11758888
+2,"two, at the end, x up to 10",ordinary,6.302,4719000
+2,"one guard, x up to 30",selection alone,3.957,344184
+2,"none: three pairs, x up to 20",target only,4.558,909984
+2,"names, x up to 20",CA37Q's caller,12.247,28227400
+2,"one guard, x up to 10",CA37Q's caller,6.870,4555216
+2,"none: y is 1, x up to 20",CA37Q's selection alone,5.831,2797872
+2,"none: y is 1, x up to 20",target only,78.019,298386696
+2,"two, at the end, x up to 5",CA37Q's caller,3.944,153160
+2,"two, at the end, x up to 10",CA37Q's selection alone,3.895,216776
+2,"two, near the start, x up to 30",target only,221.418,798771464
+2,"two, near the start, x up to 20",ordinary,13.567,28674128
+2,"a contradiction, x up to 30",selection alone,4.099,381264
+2,"a contradiction, x up to 5",CA37Q's selection alone,4.512,136536
+2,"none: three pairs, x up to 10",selection alone,3.991,337208
+2,"a contradiction, x up to 5",CA37Q's caller,3.974,171504
+2,"none: three pairs, x up to 10",ordinary,4.641,337608
+2,"none: y is 1, x up to 30",CA37Q's selection alone,8.603,8725272
+2,"none: three pairs, x up to 20",ordinary,4.675,909984
+2,"two, at the end, x up to 20",target only,54.657,160736136
+2,"none: y is 1, x up to 10",ordinary,8.459,11759288
+2,"two, near the start, x up to 20",target only,52.108,160178512
+2,"one guard, x up to 10",target only,10.311,14058456
+2,"none: three pairs, x up to 20",CA37Q's selection alone,4.622,492920
+2,"names, x up to 20",target only,39.117,113892672
+2,"one guard, x up to 20",CA37Q's caller,13.114,28568664
+2,"none: three pairs, x up to 5",ordinary,4.072,190464
+2,"a contradiction, x up to 20",target only,6.402,4336208
+2,"two, at the end, x up to 30",selection alone,4.422,1260336
+2,"two, at the end, x up to 30",CA37Q's caller,4.608,798208
+2,"none: three pairs, x up to 10",CA37Q's selection alone,3.974,232824
+2,"names, x up to 10",target only,8.384,8894584
+2,"two, at the end, x up to 5",target only,5.683,2470048
+2,"one guard, x up to 20",selection alone,3.914,231864
+2,"two, near the start, x up to 20",CA37Q's caller,3.833,252224
+2,"two, at the end, x up to 20",CA37Q's caller,4.216,436632
+2,"none: y is 1, x up to 20",ordinary,79.767,298386696
+2,"a contradiction, x up to 5",selection alone,4.096,136680
+2,"one guard, x up to 20",target only,51.633,160063568
+2,"a contradiction, x up to 5",ordinary,3.927,171632
+2,"two, at the end, x up to 20",selection alone,4.206,622280
+2,"two, near the start, x up to 20",selection alone,4.241,331904
+2,"none: three pairs, x up to 30",CA37Q's caller,4.613,919440
+2,"names, x up to 10",selection alone,3.668,141960
+2,"none: three pairs, x up to 5",CA37Q's selection alone,3.717,157520
+2,"a contradiction, x up to 10",target only,4.235,954816
+2,"two, at the end, x up to 20",ordinary,14.035,29144424
+2,"two, near the start, x up to 5",ordinary,4.741,1082728
+2,"two, near the start, x up to 20",CA37Q's selection alone,4.170,251776
+2,"two, at the end, x up to 30",target only,219.356,800028952
+2,"none: y is 1, x up to 30",ordinary,584.651,2112679464
+2,"a contradiction, x up to 30",CA37Q's selection alone,4.034,381120
+2,"two, at the end, x up to 10",selection alone,3.967,265496
+2,"two, at the end, x up to 30",ordinary,41.561,94611360
+2,"a contradiction, x up to 10",CA37Q's selection alone,3.844,164984
+2,nothing,-,3.520,72520
+2,"two, near the start, x up to 5",selection alone,3.612,161896
+2,"one guard, x up to 5",CA37Q's selection alone,3.690,131728
+2,"names, x up to 30",CA37Q's selection alone,3.572,268072
+2,"names, x up to 10",CA37Q's selection alone,3.658,141816
+2,"a contradiction, x up to 20",selection alone,3.662,253400
+2,"a contradiction, x up to 30",CA37Q's caller,4.384,632504
+2,"none: y is 1, x up to 10",CA37Q's caller,3.795,507704
+2,"one guard, x up to 5",ordinary,4.031,1034808
+2,"none: three pairs, x up to 5",selection alone,4.058,190064
+2,"two, near the start, x up to 30",selection alone,4.091,549104
+2,"one guard, x up to 5",selection alone,3.754,131872
+2,"two, near the start, x up to 10",CA37Q's caller,4.143,172128
+2,"names, x up to 20",ordinary,12.503,28227528
+2,"names, x up to 5",CA37Q's selection alone,4.180,126064
+2,"two, near the start, x up to 10",selection alone,3.946,201888
+2,"a contradiction, x up to 20",ordinary,3.962,362672
+2,"none: y is 1, x up to 5",CA37Q's caller,3.692,183512
+2,"names, x up to 20",selection alone,3.682,192296
+2,"two, near the start, x up to 5",CA37Q's selection alone,3.935,147048
+2,"none: three pairs, x up to 20",selection alone,4.222,909584
+2,"names, x up to 5",CA37Q's caller,4.184,853592
+2,"a contradiction, x up to 10",ordinary,3.674,208680
+2,"one guard, x up to 10",selection alone,3.551,156312
+2,"names, x up to 5",selection alone,3.845,126208
+2,"two, near the start, x up to 30",ordinary,37.111,93532216
+2,"two, at the end, x up to 10",CA37Q's caller,3.864,217224
+2,"two, at the end, x up to 5",CA37Q's selection alone,3.654,152712
+2,"names, x up to 10",ordinary,5.445,4334168
+2,"two, near the start, x up to 10",target only,9.825,14146936
+2,"two, at the end, x up to 5",ordinary,4.571,1095728
+2,"a contradiction, x up to 10",CA37Q's caller,3.934,208552
+2,"two, near the start, x up to 5",CA37Q's caller,3.934,147496
+2,"names, x up to 30",ordinary,35.476,92860152
+2,"none: y is 1, x up to 5",target only,4.457,711512
+2,"none: three pairs, x up to 30",selection alone,4.669,1952736
+2,"one guard, x up to 5",CA37Q's caller,4.463,1034680
+2,"names, x up to 30",selection alone,3.896,268216
+2,"none: y is 1, x up to 10",CA37Q's selection alone,3.824,507256
+2,"one guard, x up to 20",CA37Q's selection alone,3.897,231720
+3,"none: y is 1, x up to 10",CA37Q's caller,3.764,507704
+3,"a contradiction, x up to 30",target only,10.636,12206168
+3,"a contradiction, x up to 5",ordinary,4.381,171632
+3,"none: y is 1, x up to 20",target only,76.526,298386696
+3,"two, at the end, x up to 30",CA37Q's selection alone,4.332,797760
+3,"two, at the end, x up to 5",CA37Q's selection alone,4.501,152712
+3,"names, x up to 5",ordinary,3.987,853720
+3,"two, near the start, x up to 30",CA37Q's caller,3.722,393904
+3,"a contradiction, x up to 10",CA37Q's selection alone,3.788,164984
+3,"none: y is 1, x up to 10",target only,7.547,11759288
+3,"two, near the start, x up to 10",target only,9.750,14146936
+3,"none: three pairs, x up to 30",ordinary,4.746,1953136
+3,"a contradiction, x up to 30",CA37Q's selection alone,4.056,381120
+3,"a contradiction, x up to 20",CA37Q's selection alone,3.795,253256
+3,"two, near the start, x up to 20",CA37Q's selection alone,3.655,251776
+3,"names, x up to 30",CA37Q's caller,35.655,92860024
+3,"two, at the end, x up to 5",target only,5.330,2470048
+3,"none: three pairs, x up to 5",target only,3.709,190464
+3,"none: y is 1, x up to 30",CA37Q's selection alone,7.461,8725272
+3,"two, at the end, x up to 30",target only,216.687,800028952
+3,"one guard, x up to 30",CA37Q's selection alone,4.820,344040
+3,"two, near the start, x up to 30",ordinary,37.768,93532216
+3,"none: three pairs, x up to 30",selection alone,5.271,1952736
+3,"none: y is 1, x up to 30",CA37Q's caller,7.770,8725720
+3,"a contradiction, x up to 30",selection alone,4.067,381264
+3,"names, x up to 5",CA37Q's selection alone,3.775,126064
+3,"two, near the start, x up to 20",CA37Q's caller,3.662,252224
+3,"none: three pairs, x up to 20",target only,4.292,909984
+3,"one guard, x up to 5",ordinary,4.067,1034808
+3,"two, at the end, x up to 5",CA37Q's caller,3.976,153160
+3,"none: three pairs, x up to 20",selection alone,3.950,909584
+3,"names, x up to 20",CA37Q's caller,12.130,28227400
+3,"names, x up to 5",CA37Q's caller,4.084,853592
+3,"names, x up to 10",ordinary,5.569,4334168
+3,"one guard, x up to 30",ordinary,38.986,93341328
+3,"none: three pairs, x up to 30",target only,4.871,1953136
+3,"a contradiction, x up to 5",target only,4.046,426520
+3,"a contradiction, x up to 30",CA37Q's caller,4.933,632504
+3,"one guard, x up to 20",CA37Q's selection alone,3.868,231720
+3,"none: y is 1, x up to 20",selection alone,77.064,298386296
+3,"two, near the start, x up to 30",selection alone,4.026,549104
+3,"none: y is 1, x up to 20",CA37Q's selection alone,5.221,2797872
+3,"two, at the end, x up to 10",target only,9.796,14250232
+3,"two, near the start, x up to 10",CA37Q's caller,3.967,172128
+3,"none: y is 1, x up to 20",ordinary,76.947,298386696
+3,"names, x up to 20",ordinary,12.796,28227528
+3,"none: y is 1, x up to 10",CA37Q's selection alone,4.195,507256
+3,"two, at the end, x up to 5",selection alone,3.786,169888
+3,"two, near the start, x up to 10",CA37Q's selection alone,3.834,171680
+3,"two, near the start, x up to 5",selection alone,3.980,161896
+3,"names, x up to 5",target only,4.525,1317776
+3,"none: three pairs, x up to 20",CA37Q's selection alone,3.769,492920
+3,"none: three pairs, x up to 10",ordinary,3.903,337608
+3,"none: three pairs, x up to 5",selection alone,3.547,190064
+3,"a contradiction, x up to 30",ordinary,4.260,632632
+3,"two, at the end, x up to 10",CA37Q's caller,3.857,217224
+3,"one guard, x up to 20",CA37Q's caller,13.180,28568664
+3,"names, x up to 30",selection alone,3.851,268216
+3,"two, at the end, x up to 10",ordinary,6.181,4719000
+3,"none: three pairs, x up to 10",target only,3.815,337608
+3,"none: three pairs, x up to 20",CA37Q's caller,3.791,493368
+3,"none: y is 1, x up to 20",CA37Q's caller,5.024,2798320
+3,"one guard, x up to 10",target only,9.855,14058456
+3,"a contradiction, x up to 10",ordinary,3.770,208680
+3,"names, x up to 20",target only,38.137,113892672
+3,"two, at the end, x up to 10",selection alone,3.880,265496
+3,"a contradiction, x up to 20",selection alone,3.704,253400
+3,"two, at the end, x up to 30",ordinary,42.097,94611360
+3,"one guard, x up to 10",ordinary,5.856,4555344
+3,"a contradiction, x up to 20",CA37Q's caller,4.074,362544
+3,"a contradiction, x up to 5",CA37Q's caller,3.750,171504
+3,"none: y is 1, x up to 30",target only,582.650,2112679464
+3,"one guard, x up to 10",CA37Q's selection alone,4.457,156168
+3,"two, near the start, x up to 5",ordinary,4.233,1082728
+3,"two, at the end, x up to 20",selection alone,3.762,622280
+3,"a contradiction, x up to 20",target only,6.274,4336208
+3,"names, x up to 10",CA37Q's selection alone,3.858,141816
+3,"two, near the start, x up to 5",CA37Q's caller,3.839,147496
+3,"two, at the end, x up to 20",CA37Q's caller,4.671,436632
+3,"none: three pairs, x up to 5",CA37Q's caller,3.556,157968
+3,"none: three pairs, x up to 20",ordinary,3.984,909984
+3,"names, x up to 10",CA37Q's caller,6.428,4334040
+3,"none: three pairs, x up to 10",CA37Q's selection alone,3.668,232824
+3,"names, x up to 30",ordinary,39.320,92860152
+3,"none: y is 1, x up to 5",selection alone,4.400,711112
+3,"two, at the end, x up to 10",CA37Q's selection alone,3.599,216776
+3,"none: three pairs, x up to 10",selection alone,3.746,337208
+3,"none: three pairs, x up to 5",CA37Q's selection alone,3.584,157520
+3,"one guard, x up to 5",target only,4.928,2395944
+3,"one guard, x up to 30",CA37Q's caller,37.794,93341200
+3,"two, at the end, x up to 5",ordinary,4.830,1095728
+3,"two, near the start, x up to 30",target only,212.609,798771464
+3,"two, near the start, x up to 20",selection alone,4.128,331904
+3,"one guard, x up to 5",selection alone,3.680,131872
+3,"names, x up to 5",selection alone,3.504,126208
+3,"two, near the start, x up to 20",ordinary,12.844,28674128
+3,"names, x up to 10",target only,7.934,8894584
+3,"none: y is 1, x up to 30",selection alone,665.616,2112679064
+3,"none: y is 1, x up to 5",target only,4.973,711512
+3,"names, x up to 10",selection alone,3.706,141960
+3,"none: y is 1, x up to 5",CA37Q's selection alone,3.772,183064
+3,"a contradiction, x up to 10",CA37Q's caller,3.669,208552
+3,"two, at the end, x up to 20",target only,50.754,160736136
+3,"a contradiction, x up to 5",selection alone,4.184,136680
+3,"two, at the end, x up to 20",ordinary,14.390,29144424
+3,"names, x up to 20",selection alone,4.048,192296
+3,"none: y is 1, x up to 30",ordinary,586.289,2112679464
+3,nothing,-,4.543,72520
+3,"a contradiction, x up to 20",ordinary,3.968,362672
+3,"one guard, x up to 5",CA37Q's selection alone,3.910,131728
+3,"none: three pairs, x up to 10",CA37Q's caller,4.012,233272
+3,"one guard, x up to 10",CA37Q's caller,5.832,4555216
+3,"one guard, x up to 30",target only,217.579,798583072
+3,"a contradiction, x up to 5",CA37Q's selection alone,4.053,136536
+3,"a contradiction, x up to 10",selection alone,3.936,165128
+3,"names, x up to 30",target only,178.640,617022384
+3,"none: y is 1, x up to 10",ordinary,8.094,11759288
+3,"one guard, x up to 30",selection alone,4.025,344184
+3,"one guard, x up to 20",selection alone,3.996,231864
+3,"none: three pairs, x up to 5",ordinary,4.054,190464
+3,"one guard, x up to 5",CA37Q's caller,4.404,1034680
+3,"a contradiction, x up to 10",target only,4.594,954816
+3,"two, near the start, x up to 5",CA37Q's selection alone,4.500,147048
+3,"two, near the start, x up to 30",CA37Q's selection alone,5.292,393456
+3,"names, x up to 30",CA37Q's selection alone,4.120,268072
+3,"none: three pairs, x up to 30",CA37Q's caller,4.658,919440
+3,"two, near the start, x up to 10",selection alone,4.207,201888
+3,"two, near the start, x up to 10",ordinary,6.319,4626280
+3,"none: y is 1, x up to 5",ordinary,4.244,711512
+3,"two, near the start, x up to 20",target only,51.458,160178512
+3,"one guard, x up to 10",selection alone,4.046,156312
+3,"none: y is 1, x up to 5",CA37Q's caller,4.737,183512
+3,"two, at the end, x up to 30",selection alone,4.325,1260336
+3,"none: three pairs, x up to 30",CA37Q's selection alone,4.124,918992
+3,"one guard, x up to 20",target only,50.291,160063568
+3,"two, at the end, x up to 30",CA37Q's caller,4.456,798208
+3,"one guard, x up to 20",ordinary,12.682,28568792
+3,"names, x up to 20",CA37Q's selection alone,4.159,192152
+3,"none: y is 1, x up to 10",selection alone,8.004,11758888
+3,"two, at the end, x up to 20",CA37Q's selection alone,4.415,436184
+3,"two, near the start, x up to 5",target only,5.446,2455208
+4,"none: y is 1, x up to 10",CA37Q's caller,3.973,507704
+4,"one guard, x up to 20",selection alone,3.664,231864
+4,"none: three pairs, x up to 5",CA37Q's selection alone,3.839,157520
+4,"a contradiction, x up to 20",CA37Q's selection alone,4.163,253256
+4,"two, at the end, x up to 30",selection alone,4.790,1260336
+4,"names, x up to 10",target only,8.098,8894584
+4,"none: y is 1, x up to 5",ordinary,4.041,711512
+4,"two, at the end, x up to 5",selection alone,3.808,169888
+4,"names, x up to 5",CA37Q's caller,4.555,853592
+4,"a contradiction, x up to 20",selection alone,4.229,253400
+4,"names, x up to 20",target only,38.821,113892672
+4,"two, near the start, x up to 5",CA37Q's caller,3.991,147496
+4,"none: y is 1, x up to 10",CA37Q's selection alone,4.137,507256
+4,"none: y is 1, x up to 20",selection alone,77.189,298386296
+4,"a contradiction, x up to 5",CA37Q's caller,4.046,171504
+4,"none: three pairs, x up to 20",target only,4.235,909984
+4,"none: y is 1, x up to 5",selection alone,4.114,711112
+4,"a contradiction, x up to 20",CA37Q's caller,3.732,362544
+4,"two, near the start, x up to 5",ordinary,4.255,1082728
+4,"a contradiction, x up to 5",ordinary,3.715,171632
+4,"none: three pairs, x up to 5",selection alone,3.784,190064
+4,"two, near the start, x up to 30",ordinary,38.395,93532216
+4,"names, x up to 5",ordinary,4.355,853720
+4,"names, x up to 30",CA37Q's selection alone,4.264,268072
+4,"two, near the start, x up to 20",selection alone,4.294,331904
+4,"a contradiction, x up to 20",ordinary,4.474,362672
+4,"two, at the end, x up to 30",CA37Q's selection alone,4.303,797760
+4,"none: three pairs, x up to 30",CA37Q's selection alone,4.406,918992
+4,"a contradiction, x up to 5",target only,3.983,426520
+4,"none: y is 1, x up to 5",target only,4.330,711512
+4,"none: y is 1, x up to 5",CA37Q's selection alone,3.720,183064
+4,"none: three pairs, x up to 30",CA37Q's caller,4.254,919440
+4,"names, x up to 10",selection alone,3.603,141960
+4,"one guard, x up to 20",CA37Q's caller,12.665,28568664
+4,"none: y is 1, x up to 20",ordinary,77.131,298386696
+4,"two, near the start, x up to 10",selection alone,4.050,201888
+4,"two, near the start, x up to 5",CA37Q's selection alone,4.005,147048
+4,"a contradiction, x up to 30",target only,10.106,12206168
+4,"one guard, x up to 10",ordinary,5.845,4555344
+4,"two, near the start, x up to 20",CA37Q's caller,3.736,252224
+4,"two, near the start, x up to 10",target only,9.291,14146936
+4,"none: three pairs, x up to 10",target only,3.810,337608
+4,"a contradiction, x up to 5",CA37Q's selection alone,3.618,136536
+4,"two, at the end, x up to 30",target only,215.769,800028952
+4,"none: three pairs, x up to 20",ordinary,4.331,909984
+4,"a contradiction, x up to 30",CA37Q's caller,4.059,632504
+4,"none: y is 1, x up to 30",CA37Q's selection alone,7.711,8725272
+4,"a contradiction, x up to 20",target only,6.436,4336208
+4,"a contradiction, x up to 10",CA37Q's caller,3.730,208552
+4,"names, x up to 10",ordinary,5.523,4334168
+4,nothing,-,3.565,72520
+4,"names, x up to 30",ordinary,35.365,92860152
+4,"names, x up to 20",ordinary,12.166,28227528
+4,"names, x up to 30",target only,178.374,617022384
+4,"none: three pairs, x up to 10",CA37Q's caller,3.910,233272
+4,"one guard, x up to 30",CA37Q's selection alone,3.877,344040
+4,"two, at the end, x up to 10",selection alone,3.792,265496
+4,"two, at the end, x up to 10",target only,10.232,14250232
+4,"one guard, x up to 20",CA37Q's selection alone,3.773,231720
+4,"names, x up to 10",CA37Q's selection alone,3.621,141816
+4,"two, at the end, x up to 10",CA37Q's caller,3.650,217224
+4,"none: y is 1, x up to 10",selection alone,7.530,11758888
+4,"two, at the end, x up to 5",CA37Q's caller,3.555,153160
+4,"none: three pairs, x up to 5",target only,3.559,190464
+4,"two, at the end, x up to 20",selection alone,4.010,622280
+4,"one guard, x up to 30",target only,216.466,798583072
+4,"none: three pairs, x up to 30",selection alone,4.807,1952736
+4,"one guard, x up to 5",CA37Q's caller,4.243,1034680
+4,"none: y is 1, x up to 30",CA37Q's caller,7.682,8725720
+4,"none: y is 1, x up to 10",target only,7.465,11759288
+4,"none: y is 1, x up to 20",target only,76.779,298386696
+4,"a contradiction, x up to 10",CA37Q's selection alone,3.932,164984
+4,"a contradiction, x up to 10",ordinary,3.971,208680
+4,"none: y is 1, x up to 20",CA37Q's caller,5.867,2798320
+4,"one guard, x up to 30",ordinary,41.741,93341328
+4,"two, at the end, x up to 5",ordinary,4.511,1095728
+4,"none: y is 1, x up to 5",CA37Q's caller,4.082,183512
+4,"one guard, x up to 5",ordinary,4.581,1034808
+4,"a contradiction, x up to 30",ordinary,4.127,632632
+4,"none: y is 1, x up to 10",ordinary,7.974,11759288
+4,"two, near the start, x up to 5",selection alone,4.143,161896
+4,"names, x up to 10",CA37Q's caller,5.992,4334040
+4,"names, x up to 20",CA37Q's selection alone,5.044,192152
+4,"none: three pairs, x up to 5",ordinary,3.960,190464
+4,"none: three pairs, x up to 30",ordinary,4.853,1953136
+4,"two, near the start, x up to 30",selection alone,4.622,549104
+4,"none: three pairs, x up to 20",selection alone,4.486,909584
+4,"two, near the start, x up to 30",CA37Q's caller,4.268,393904
+4,"two, at the end, x up to 30",ordinary,43.575,94611360
+4,"two, at the end, x up to 20",target only,51.622,160736136
+4,"one guard, x up to 20",ordinary,13.645,28568792
+4,"none: three pairs, x up to 10",CA37Q's selection alone,4.397,232824
+4,"none: y is 1, x up to 30",selection alone,591.247,2112679064
+4,"a contradiction, x up to 10",selection alone,3.912,165128
+4,"two, near the start, x up to 10",CA37Q's caller,3.892,172128
+4,"one guard, x up to 5",CA37Q's selection alone,3.760,131728
+4,"two, near the start, x up to 30",target only,216.318,798771464
+4,"two, near the start, x up to 5",target only,5.231,2455208
+4,"none: y is 1, x up to 30",ordinary,584.239,2112679464
+4,"two, at the end, x up to 10",CA37Q's selection alone,3.986,216776
+4,"two, near the start, x up to 30",CA37Q's selection alone,3.868,393456
+4,"none: y is 1, x up to 30",target only,583.461,2112679464
+4,"one guard, x up to 5",selection alone,3.961,131872
+4,"names, x up to 30",CA37Q's caller,36.576,92860024
+4,"names, x up to 30",selection alone,3.877,268216
+4,"two, at the end, x up to 20",CA37Q's selection alone,3.851,436184
+4,"one guard, x up to 30",CA37Q's caller,38.358,93341200
+4,"names, x up to 5",CA37Q's selection alone,4.154,126064
+4,"names, x up to 5",selection alone,3.816,126208
+4,"two, near the start, x up to 20",ordinary,12.606,28674128
+4,"none: three pairs, x up to 20",CA37Q's selection alone,4.150,492920
+4,"a contradiction, x up to 5",selection alone,3.629,136680
+4,"one guard, x up to 20",target only,49.679,160063568
+4,"one guard, x up to 5",target only,5.338,2395944
+4,"none: three pairs, x up to 30",target only,4.709,1953136
+4,"one guard, x up to 10",CA37Q's selection alone,3.791,156168
+4,"two, at the end, x up to 20",ordinary,13.820,29144424
+4,"two, at the end, x up to 20",CA37Q's caller,4.175,436632
+4,"a contradiction, x up to 30",selection alone,4.270,381264
+4,"two, at the end, x up to 10",ordinary,5.870,4719000
+4,"none: three pairs, x up to 5",CA37Q's caller,3.753,157968
+4,"names, x up to 5",target only,4.479,1317776
+4,"a contradiction, x up to 30",CA37Q's selection alone,3.828,381120
+4,"one guard, x up to 30",selection alone,3.767,344184
+4,"two, at the end, x up to 30",CA37Q's caller,4.025,798208
+4,"one guard, x up to 10",CA37Q's caller,5.725,4555216
+4,"a contradiction, x up to 10",target only,4.189,954816
+4,"none: y is 1, x up to 20",CA37Q's selection alone,5.360,2797872
+4,"two, at the end, x up to 5",target only,5.223,2470048
+4,"one guard, x up to 10",selection alone,3.822,156312
+4,"two, near the start, x up to 20",target only,49.397,160178512
+4,"none: three pairs, x up to 20",CA37Q's caller,4.065,493368
+4,"two, near the start, x up to 20",CA37Q's selection alone,3.796,251776
+4,"names, x up to 20",selection alone,3.753,192296
+4,"two, near the start, x up to 10",CA37Q's selection alone,3.954,171680
+4,"none: three pairs, x up to 10",selection alone,3.690,337208
+4,"none: three pairs, x up to 10",ordinary,3.839,337608
+4,"two, near the start, x up to 10",ordinary,5.935,4626280
+4,"names, x up to 20",CA37Q's caller,12.698,28227400
+4,"one guard, x up to 10",target only,11.011,14058456
+4,"two, at the end, x up to 5",CA37Q's selection alone,3.907,152712
+5,"none: three pairs, x up to 10",CA37Q's caller,3.847,233272
+5,"none: y is 1, x up to 20",CA37Q's selection alone,5.492,2797872
+5,"none: three pairs, x up to 30",CA37Q's caller,4.222,919440
+5,"one guard, x up to 5",selection alone,3.849,131872
+5,"two, near the start, x up to 30",target only,220.440,798771464
+5,"none: three pairs, x up to 10",ordinary,4.340,337608
+5,"two, near the start, x up to 5",ordinary,4.674,1082728
+5,"names, x up to 10",CA37Q's caller,6.346,4334040
+5,"none: three pairs, x up to 5",ordinary,3.916,190464
+5,"none: y is 1, x up to 20",CA37Q's caller,5.255,2798320
+5,"two, near the start, x up to 30",CA37Q's caller,3.899,393904
+5,"a contradiction, x up to 30",ordinary,4.420,632632
+5,"none: three pairs, x up to 20",selection alone,4.205,909584
+5,"none: three pairs, x up to 5",CA37Q's selection alone,3.810,157520
+5,"names, x up to 20",ordinary,13.172,28227528
+5,"a contradiction, x up to 5",CA37Q's selection alone,4.010,136536
+5,"names, x up to 5",CA37Q's selection alone,4.154,126064
+5,"none: y is 1, x up to 20",ordinary,77.754,298386696
+5,"none: three pairs, x up to 5",selection alone,4.140,190064
+5,"two, at the end, x up to 10",selection alone,4.131,265496
+5,"a contradiction, x up to 5",CA37Q's caller,3.938,171504
+5,"none: y is 1, x up to 5",ordinary,4.254,711512
+5,"two, near the start, x up to 30",selection alone,3.996,549104
+5,"one guard, x up to 30",CA37Q's selection alone,3.868,344040
+5,"none: three pairs, x up to 20",ordinary,4.426,909984
+5,"two, near the start, x up to 10",target only,10.087,14146936
+5,"two, at the end, x up to 5",CA37Q's caller,4.529,153160
+5,"none: y is 1, x up to 30",ordinary,789.240,2112679464
+5,"a contradiction, x up to 20",selection alone,4.033,253400
+5,"one guard, x up to 5",target only,5.357,2395944
+5,"two, at the end, x up to 5",selection alone,3.945,169888
+5,"one guard, x up to 20",target only,49.086,160063568
+5,"names, x up to 30",target only,180.229,617022384
+5,"none: y is 1, x up to 10",CA37Q's selection alone,4.509,507256
+5,"two, at the end, x up to 5",CA37Q's selection alone,3.996,152712
+5,"names, x up to 30",CA37Q's selection alone,3.842,268072
+5,nothing,-,3.712,72520
+5,"a contradiction, x up to 20",target only,7.933,4336208
+5,"none: y is 1, x up to 30",selection alone,587.469,2112679064
+5,"none: three pairs, x up to 20",target only,4.575,909984
+5,"two, at the end, x up to 30",selection alone,4.615,1260336
+5,"none: y is 1, x up to 5",CA37Q's selection alone,3.774,183064
+5,"a contradiction, x up to 20",CA37Q's selection alone,3.595,253256
+5,"names, x up to 10",selection alone,3.540,141960
+5,"none: three pairs, x up to 30",ordinary,4.540,1953136
+5,"none: y is 1, x up to 5",CA37Q's caller,3.585,183512
+5,"a contradiction, x up to 10",target only,4.102,954816
+5,"two, at the end, x up to 20",CA37Q's selection alone,3.937,436184
+5,"one guard, x up to 20",CA37Q's caller,12.545,28568664
+5,"one guard, x up to 30",selection alone,4.004,344184
+5,"a contradiction, x up to 30",CA37Q's selection alone,4.079,381120
+5,"two, at the end, x up to 20",ordinary,14.249,29144424
+5,"none: three pairs, x up to 30",CA37Q's selection alone,4.574,918992
+5,"one guard, x up to 30",CA37Q's caller,39.700,93341200
+5,"names, x up to 10",ordinary,5.884,4334168
+5,"names, x up to 5",selection alone,4.926,126208
+5,"two, near the start, x up to 10",CA37Q's selection alone,4.054,171680
+5,"two, at the end, x up to 10",ordinary,6.804,4719000
+5,"two, near the start, x up to 30",CA37Q's selection alone,4.041,393456
+5,"two, at the end, x up to 5",ordinary,4.881,1095728
+5,"a contradiction, x up to 5",ordinary,3.857,171632
+5,"one guard, x up to 5",ordinary,4.497,1034808
+5,"one guard, x up to 10",selection alone,4.093,156312
+5,"two, at the end, x up to 30",ordinary,42.548,94611360
+5,"names, x up to 20",CA37Q's caller,12.877,28227400
+5,"a contradiction, x up to 20",ordinary,4.137,362672
+5,"one guard, x up to 10",ordinary,5.940,4555344
+5,"names, x up to 30",ordinary,36.437,92860152
+5,"names, x up to 10",target only,8.157,8894584
+5,"one guard, x up to 10",CA37Q's caller,6.172,4555216
+5,"names, x up to 20",selection alone,3.915,192296
+5,"none: three pairs, x up to 10",CA37Q's selection alone,3.723,232824
+5,"none: three pairs, x up to 20",CA37Q's selection alone,3.857,492920
+5,"two, at the end, x up to 20",CA37Q's caller,4.088,436632
+5,"none: y is 1, x up to 20",target only,77.927,298386696
+5,"none: y is 1, x up to 10",CA37Q's caller,4.172,507704
+5,"none: y is 1, x up to 5",selection alone,4.218,711112
+5,"a contradiction, x up to 30",selection alone,4.342,381264
+5,"a contradiction, x up to 20",CA37Q's caller,4.132,362544
+5,"a contradiction, x up to 30",CA37Q's caller,4.381,632504
+5,"two, at the end, x up to 30",target only,223.665,800028952
+5,"two, near the start, x up to 10",selection alone,4.300,201888
+5,"none: three pairs, x up to 10",target only,4.339,337608
+5,"two, at the end, x up to 10",target only,10.137,14250232
+5,"two, at the end, x up to 20",target only,50.641,160736136
+5,"a contradiction, x up to 10",CA37Q's selection alone,4.038,164984
+5,"none: y is 1, x up to 30",CA37Q's caller,7.415,8725720
+5,"two, near the start, x up to 10",CA37Q's caller,3.849,172128
+5,"a contradiction, x up to 30",target only,10.153,12206168
+5,"a contradiction, x up to 10",selection alone,3.943,165128
+5,"none: y is 1, x up to 5",target only,4.780,711512
+5,"one guard, x up to 30",ordinary,38.194,93341328
+5,"one guard, x up to 20",CA37Q's selection alone,3.966,231720
+5,"none: three pairs, x up to 30",selection alone,4.661,1952736
+5,"two, near the start, x up to 20",CA37Q's caller,3.680,252224
+5,"names, x up to 20",CA37Q's selection alone,3.801,192152
+5,"two, near the start, x up to 5",CA37Q's selection alone,3.509,147048
+5,"a contradiction, x up to 10",CA37Q's caller,3.682,208552
+5,"two, near the start, x up to 5",selection alone,3.349,161896
+5,"none: y is 1, x up to 30",target only,581.346,2112679464
+5,"two, near the start, x up to 5",CA37Q's caller,4.066,147496
+5,"none: three pairs, x up to 5",target only,3.941,190464
+5,"none: y is 1, x up to 10",ordinary,7.258,11759288
+5,"a contradiction, x up to 5",selection alone,3.545,136680
+5,"one guard, x up to 20",selection alone,3.689,231864
+5,"none: y is 1, x up to 20",selection alone,76.442,298386296
+5,"none: three pairs, x up to 10",selection alone,3.917,337208
+5,"names, x up to 20",target only,37.417,113892672
+5,"one guard, x up to 5",CA37Q's selection alone,3.661,131728
+5,"two, at the end, x up to 10",CA37Q's selection alone,3.725,216776
+5,"none: three pairs, x up to 20",CA37Q's caller,3.787,493368
+5,"two, near the start, x up to 30",ordinary,36.585,93532216
+5,"two, at the end, x up to 10",CA37Q's caller,3.827,217224
+5,"none: three pairs, x up to 30",target only,4.607,1953136
+5,"two, near the start, x up to 20",target only,49.358,160178512
+5,"two, at the end, x up to 20",selection alone,4.236,622280
+5,"one guard, x up to 5",CA37Q's caller,4.114,1034680
+5,"a contradiction, x up to 5",target only,3.869,426520
+5,"two, at the end, x up to 5",target only,5.478,2470048
+5,"one guard, x up to 10",target only,10.870,14058456
+5,"names, x up to 5",target only,4.887,1317776
+5,"two, near the start, x up to 20",ordinary,13.763,28674128
+5,"none: y is 1, x up to 30",CA37Q's selection alone,8.157,8725272
+5,"names, x up to 30",CA37Q's caller,39.275,92860024
+5,"two, at the end, x up to 30",CA37Q's selection alone,4.375,797760
+5,"none: y is 1, x up to 10",selection alone,7.463,11758888
+5,"names, x up to 10",CA37Q's selection alone,4.177,141816
+5,"names, x up to 5",CA37Q's caller,4.243,853592
+5,"one guard, x up to 30",target only,216.219,798583072
+5,"two, at the end, x up to 30",CA37Q's caller,4.874,798208
+5,"none: y is 1, x up to 10",target only,8.041,11759288
+5,"two, near the start, x up to 20",selection alone,4.144,331904
+5,"one guard, x up to 20",ordinary,12.534,28568792
+5,"one guard, x up to 10",CA37Q's selection alone,3.879,156168
+5,"two, near the start, x up to 5",target only,4.928,2455208
+5,"none: three pairs, x up to 5",CA37Q's caller,3.601,157968
+5,"two, near the start, x up to 10",ordinary,5.746,4626280
+5,"two, near the start, x up to 20",CA37Q's selection alone,4.036,251776
+5,"a contradiction, x up to 10",ordinary,3.678,208680
+5,"names, x up to 30",selection alone,3.498,268216
+5,"names, x up to 5",ordinary,4.095,853720
+6,"two, at the end, x up to 5",CA37Q's caller,3.661,153160
+6,"two, at the end, x up to 30",target only,220.770,800028952
+6,"a contradiction, x up to 10",CA37Q's selection alone,4.176,164984
+6,"one guard, x up to 5",target only,5.310,2395944
+6,nothing,-,3.617,72520
+6,"names, x up to 10",selection alone,3.744,141960
+6,"two, near the start, x up to 30",CA37Q's caller,3.778,393904
+6,"none: y is 1, x up to 20",CA37Q's caller,5.231,2798320
+6,"two, near the start, x up to 20",CA37Q's selection alone,3.905,251776
+6,"names, x up to 5",CA37Q's caller,3.985,853592
+6,"a contradiction, x up to 10",target only,4.280,954816
+6,"two, at the end, x up to 30",CA37Q's caller,4.155,798208
+6,"two, near the start, x up to 10",CA37Q's caller,3.884,172128
+6,"a contradiction, x up to 20",CA37Q's caller,3.867,362544
+6,"two, near the start, x up to 30",CA37Q's selection alone,3.863,393456
+6,"a contradiction, x up to 10",ordinary,3.864,208680
+6,"none: y is 1, x up to 30",CA37Q's caller,7.680,8725720
+6,"two, at the end, x up to 20",selection alone,4.065,622280
+6,"two, near the start, x up to 5",selection alone,3.845,161896
+6,"none: y is 1, x up to 5",target only,4.122,711512
+6,"names, x up to 20",selection alone,4.317,192296
+6,"a contradiction, x up to 10",CA37Q's caller,3.805,208552
+6,"two, at the end, x up to 20",target only,51.318,160736136
+6,"a contradiction, x up to 20",ordinary,4.183,362672
+6,"none: y is 1, x up to 20",ordinary,76.822,298386696
+6,"a contradiction, x up to 5",ordinary,4.266,171632
+6,"two, near the start, x up to 20",target only,49.488,160178512
+6,"a contradiction, x up to 20",selection alone,3.942,253400
+6,"one guard, x up to 20",ordinary,12.760,28568792
+6,"two, at the end, x up to 30",ordinary,42.840,94611360
+6,"two, near the start, x up to 5",CA37Q's selection alone,3.988,147048
+6,"names, x up to 30",ordinary,38.087,92860152
+6,"two, at the end, x up to 10",target only,10.007,14250232
+6,"one guard, x up to 10",selection alone,4.079,156312
+6,"names, x up to 30",CA37Q's caller,37.068,92860024
+6,"two, near the start, x up to 10",CA37Q's selection alone,4.576,171680
+6,"one guard, x up to 30",ordinary,38.487,93341328
+6,"two, at the end, x up to 10",selection alone,4.173,265496
+6,"a contradiction, x up to 5",selection alone,3.944,136680
+6,"none: y is 1, x up to 10",CA37Q's selection alone,3.847,507256
+6,"two, near the start, x up to 30",ordinary,38.244,93532216
+6,"two, at the end, x up to 30",selection alone,4.899,1260336
+6,"none: three pairs, x up to 20",CA37Q's selection alone,4.041,492920
+6,"none: y is 1, x up to 5",CA37Q's caller,3.813,183512
+6,"none: three pairs, x up to 20",CA37Q's caller,3.959,493368
+6,"none: three pairs, x up to 30",selection alone,5.113,1952736
+6,"none: three pairs, x up to 30",CA37Q's caller,4.417,919440
+6,"none: three pairs, x up to 20",target only,4.403,909984
+6,"none: three pairs, x up to 30",CA37Q's selection alone,4.280,918992
+6,"names, x up to 20",CA37Q's caller,13.004,28227400
+6,"none: three pairs, x up to 20",selection alone,6.153,909584
+6,"two, near the start, x up to 20",ordinary,13.739,28674128
+6,"none: y is 1, x up to 30",selection alone,588.333,2112679064
+6,"none: three pairs, x up to 10",selection alone,4.017,337208
+6,"two, at the end, x up to 30",CA37Q's selection alone,4.121,797760
+6,"none: three pairs, x up to 10",CA37Q's caller,3.919,233272
+6,"names, x up to 20",ordinary,12.785,28227528
+6,"two, near the start, x up to 20",selection alone,4.199,331904
+6,"none: three pairs, x up to 10",target only,3.958,337608
+6,"names, x up to 5",ordinary,4.122,853720
+6,"two, at the end, x up to 20",ordinary,14.097,29144424
+6,"a contradiction, x up to 5",CA37Q's selection alone,4.117,136536
+6,"one guard, x up to 20",selection alone,3.789,231864
+6,"two, at the end, x up to 10",CA37Q's caller,4.065,217224
+6,"names, x up to 10",ordinary,5.853,4334168
+6,"one guard, x up to 10",CA37Q's caller,5.955,4555216
+6,"two, near the start, x up to 5",CA37Q's caller,4.137,147496
+6,"names, x up to 30",CA37Q's selection alone,3.734,268072
+6,"none: three pairs, x up to 20",ordinary,4.337,909984
+6,"a contradiction, x up to 10",selection alone,3.813,165128
+6,"two, at the end, x up to 20",CA37Q's caller,4.164,436632
+6,"two, near the start, x up to 5",target only,5.374,2455208
+6,"a contradiction, x up to 5",target only,4.088,426520
+6,"names, x up to 10",target only,8.219,8894584
+6,"two, near the start, x up to 30",target only,220.247,798771464
+6,"two, near the start, x up to 10",ordinary,5.927,4626280
+6,"none: three pairs, x up to 10",CA37Q's selection alone,3.756,232824
+6,"none: three pairs, x up to 5",ordinary,3.849,190464
+6,"one guard, x up to 5",ordinary,4.123,1034808
+6,"one guard, x up to 20",CA37Q's selection alone,3.564,231720
+6,"two, near the start, x up to 5",ordinary,4.153,1082728
+6,"two, at the end, x up to 10",ordinary,5.827,4719000
+6,"one guard, x up to 30",selection alone,3.905,344184
+6,"a contradiction, x up to 20",CA37Q's selection alone,3.967,253256
+6,"one guard, x up to 10",target only,10.206,14058456
+6,"one guard, x up to 30",CA37Q's caller,39.939,93341200
+6,"a contradiction, x up to 30",CA37Q's selection alone,3.905,381120
+6,"none: y is 1, x up to 30",CA37Q's selection alone,7.818,8725272
+6,"two, near the start, x up to 10",target only,10.690,14146936
+6,"one guard, x up to 5",CA37Q's caller,4.666,1034680
+6,"names, x up to 5",CA37Q's selection alone,3.824,126064
+6,"one guard, x up to 10",CA37Q's selection alone,3.810,156168
+6,"none: y is 1, x up to 5",CA37Q's selection alone,3.930,183064
+6,"a contradiction, x up to 5",CA37Q's caller,4.605,171504
+6,"names, x up to 30",selection alone,4.814,268216
+6,"names, x up to 20",CA37Q's selection alone,3.954,192152
+6,"none: y is 1, x up to 20",CA37Q's selection alone,5.471,2797872
+6,"two, at the end, x up to 5",target only,5.737,2470048
+6,"none: y is 1, x up to 5",ordinary,4.100,711512
+6,"two, at the end, x up to 20",CA37Q's selection alone,4.112,436184
+6,"none: y is 1, x up to 10",ordinary,7.801,11759288
+6,"two, near the start, x up to 30",selection alone,4.073,549104
+6,"two, at the end, x up to 5",ordinary,4.636,1095728
+6,"one guard, x up to 30",CA37Q's selection alone,4.253,344040
+6,"one guard, x up to 20",target only,51.818,160063568
+6,"none: three pairs, x up to 30",ordinary,5.183,1953136
+6,"one guard, x up to 30",target only,223.580,798583072
+6,"none: three pairs, x up to 5",selection alone,4.036,190064
+6,"a contradiction, x up to 30",ordinary,4.353,632632
+6,"one guard, x up to 5",CA37Q's selection alone,3.965,131728
+6,"a contradiction, x up to 30",target only,11.443,12206168
+6,"one guard, x up to 5",selection alone,4.194,131872
+6,"a contradiction, x up to 20",target only,6.841,4336208
+6,"names, x up to 5",selection alone,3.994,126208
+6,"one guard, x up to 10",ordinary,6.324,4555344
+6,"two, near the start, x up to 20",CA37Q's caller,4.080,252224
+6,"none: three pairs, x up to 5",CA37Q's caller,3.623,157968
+6,"none: y is 1, x up to 10",selection alone,7.795,11758888
+6,"none: y is 1, x up to 10",target only,8.201,11759288
+6,"names, x up to 10",CA37Q's caller,5.810,4334040
+6,"two, at the end, x up to 5",CA37Q's selection alone,3.901,152712
+6,"none: y is 1, x up to 10",CA37Q's caller,4.175,507704
+6,"names, x up to 20",target only,38.377,113892672
+6,"a contradiction, x up to 30",selection alone,3.958,381264
+6,"none: three pairs, x up to 5",CA37Q's selection alone,3.800,157520
+6,"none: three pairs, x up to 10",ordinary,3.772,337608
+6,"two, near the start, x up to 10",selection alone,3.761,201888
+6,"none: y is 1, x up to 30",target only,597.497,2112679464
+6,"two, at the end, x up to 10",CA37Q's selection alone,4.530,216776
+6,"names, x up to 5",target only,4.879,1317776
+6,"none: three pairs, x up to 5",target only,4.245,190464
+6,"none: y is 1, x up to 5",selection alone,4.160,711112
+6,"none: three pairs, x up to 30",target only,4.779,1953136
+6,"names, x up to 30",target only,182.635,617022384
+6,"two, at the end, x up to 5",selection alone,4.056,169888
+6,"a contradiction, x up to 30",CA37Q's caller,4.521,632504
+6,"names, x up to 10",CA37Q's selection alone,3.883,141816
+6,"none: y is 1, x up to 20",target only,77.494,298386696
+6,"one guard, x up to 20",CA37Q's caller,13.402,28568664
+6,"none: y is 1, x up to 30",ordinary,597.494,2112679464
+6,"none: y is 1, x up to 20",selection alone,76.962,298386296
+7,"two, near the start, x up to 20",selection alone,4.103,331904
+7,"names, x up to 10",ordinary,5.869,4334168
+7,"a contradiction, x up to 20",CA37Q's selection alone,4.349,253256
+7,"two, near the start, x up to 5",selection alone,4.119,161896
+7,"two, at the end, x up to 5",ordinary,4.658,1095728
+7,"none: y is 1, x up to 5",target only,4.378,711512
+7,"none: y is 1, x up to 20",ordinary,80.110,298386696
+7,"two, near the start, x up to 5",target only,5.836,2455208
+7,"none: y is 1, x up to 30",target only,590.975,2112679464
+7,"two, at the end, x up to 10",target only,10.879,14250232
+7,"one guard, x up to 5",target only,6.034,2395944
+7,"none: y is 1, x up to 5",selection alone,4.589,711112
+7,"one guard, x up to 30",CA37Q's selection alone,4.526,344040
+7,"names, x up to 30",selection alone,4.333,268216
+7,"one guard, x up to 5",ordinary,4.329,1034808
+7,"none: three pairs, x up to 5",CA37Q's caller,4.005,157968
+7,"two, near the start, x up to 5",CA37Q's selection alone,3.935,147048
+7,"a contradiction, x up to 10",CA37Q's caller,4.410,208552
+7,"none: three pairs, x up to 30",CA37Q's selection alone,4.786,918992
+7,"one guard, x up to 5",selection alone,3.971,131872
+7,"a contradiction, x up to 20",CA37Q's caller,4.372,362544
+7,"names, x up to 20",selection alone,4.123,192296
+7,"two, near the start, x up to 5",CA37Q's caller,4.569,147496
+7,"none: three pairs, x up to 5",ordinary,4.159,190464
+7,"one guard, x up to 20",CA37Q's caller,13.379,28568664
+7,"two, near the start, x up to 30",CA37Q's selection alone,4.608,393456
+7,"names, x up to 20",target only,39.801,113892672
+7,"two, at the end, x up to 30",CA37Q's selection alone,4.485,797760
+7,"names, x up to 20",ordinary,13.556,28227528
+7,"one guard, x up to 30",target only,222.268,798583072
+7,"two, near the start, x up to 10",CA37Q's caller,4.662,172128
+7,"one guard, x up to 5",CA37Q's selection alone,4.111,131728
+7,"two, near the start, x up to 30",selection alone,4.164,549104
+7,"names, x up to 5",CA37Q's caller,5.769,853592
+7,"names, x up to 20",CA37Q's selection alone,4.878,192152
+7,"two, at the end, x up to 5",selection alone,4.016,169888
+7,"names, x up to 10",selection alone,3.674,141960
+7,"two, at the end, x up to 10",ordinary,6.617,4719000
+7,"a contradiction, x up to 30",CA37Q's selection alone,4.001,381120
+7,"a contradiction, x up to 10",target only,4.379,954816
+7,"two, near the start, x up to 30",ordinary,39.755,93532216
+7,"one guard, x up to 30",selection alone,4.527,344184
+7,"names, x up to 10",target only,8.953,8894584
+7,"names, x up to 30",CA37Q's selection alone,4.160,268072
+7,"two, at the end, x up to 20",selection alone,4.026,622280
+7,"none: y is 1, x up to 5",ordinary,3.917,711512
+7,"two, near the start, x up to 5",ordinary,4.202,1082728
+7,"none: y is 1, x up to 30",ordinary,596.130,2112679464
+7,"none: three pairs, x up to 20",target only,4.615,909984
+7,"two, near the start, x up to 20",CA37Q's selection alone,3.888,251776
+7,"none: three pairs, x up to 30",CA37Q's caller,4.501,919440
+7,"two, near the start, x up to 10",selection alone,4.149,201888
+7,"a contradiction, x up to 30",selection alone,3.937,381264
+7,"two, at the end, x up to 30",ordinary,41.735,94611360
+7,"none: y is 1, x up to 30",CA37Q's selection alone,7.832,8725272
+7,"two, near the start, x up to 30",target only,216.923,798771464
+7,"one guard, x up to 30",ordinary,41.219,93341328
+7,"one guard, x up to 20",target only,50.137,160063568
+7,"none: three pairs, x up to 5",CA37Q's selection alone,3.935,157520
+7,"none: three pairs, x up to 10",ordinary,4.212,337608
+7,"a contradiction, x up to 10",ordinary,3.814,208680
+7,"two, at the end, x up to 30",selection alone,4.325,1260336
+7,"names, x up to 10",CA37Q's caller,5.627,4334040
+7,"none: y is 1, x up to 10",target only,7.519,11759288
+7,"none: three pairs, x up to 30",target only,4.718,1953136
+7,"none: y is 1, x up to 10",ordinary,7.639,11759288
+7,"two, near the start, x up to 10",CA37Q's selection alone,3.862,171680
+7,"a contradiction, x up to 30",target only,10.097,12206168
+7,"a contradiction, x up to 5",CA37Q's selection alone,3.884,136536
+7,"none: y is 1, x up to 20",CA37Q's caller,5.906,2798320
+7,"two, near the start, x up to 20",CA37Q's caller,4.092,252224
+7,"one guard, x up to 5",CA37Q's caller,5.275,1034680
+7,"none: y is 1, x up to 20",selection alone,77.276,298386296
+7,"a contradiction, x up to 10",selection alone,3.918,165128
+7,"none: y is 1, x up to 20",CA37Q's selection alone,5.347,2797872
+7,"one guard, x up to 10",ordinary,5.877,4555344
+7,"none: y is 1, x up to 10",selection alone,8.324,11758888
+7,"names, x up to 10",CA37Q's selection alone,5.145,141816
+7,"one guard, x up to 30",CA37Q's caller,40.588,93341200
+7,"names, x up to 5",target only,5.059,1317776
+7,"two, near the start, x up to 20",target only,50.060,160178512
+7,"a contradiction, x up to 5",selection alone,4.139,136680
+7,"a contradiction, x up to 30",CA37Q's caller,4.457,632504
+7,"a contradiction, x up to 30",ordinary,4.678,632632
+7,"two, near the start, x up to 10",ordinary,6.258,4626280
+7,"none: y is 1, x up to 5",CA37Q's selection alone,3.712,183064
+7,"none: y is 1, x up to 30",CA37Q's caller,7.613,8725720
+7,"none: three pairs, x up to 20",CA37Q's selection alone,5.013,492920
+7,"names, x up to 20",CA37Q's caller,12.321,28227400
+7,"names, x up to 5",selection alone,4.077,126208
+7,"one guard, x up to 10",selection alone,3.738,156312
+7,"none: three pairs, x up to 10",CA37Q's selection alone,3.879,232824
+7,"none: y is 1, x up to 10",CA37Q's selection alone,3.751,507256
+7,"a contradiction, x up to 5",CA37Q's caller,3.791,171504
+7,"a contradiction, x up to 10",CA37Q's selection alone,4.072,164984
+7,"two, at the end, x up to 5",CA37Q's caller,3.658,153160
+7,"two, at the end, x up to 10",CA37Q's caller,3.716,217224
+7,"none: three pairs, x up to 30",selection alone,4.576,1952736
+7,"none: three pairs, x up to 10",selection alone,4.917,337208
+7,"a contradiction, x up to 20",ordinary,5.053,362672
+7,"a contradiction, x up to 20",target only,6.964,4336208
+7,"none: three pairs, x up to 5",target only,3.821,190464
+7,"two, near the start, x up to 10",target only,10.772,14146936
+7,"none: y is 1, x up to 30",selection alone,588.499,2112679064
+7,"two, near the start, x up to 30",CA37Q's caller,3.917,393904
+7,"two, at the end, x up to 30",CA37Q's caller,3.903,798208
+7,"names, x up to 30",CA37Q's caller,35.928,92860024
+7,"names, x up to 5",ordinary,4.419,853720
+7,"two, at the end, x up to 5",target only,5.347,2470048
+7,"names, x up to 30",ordinary,37.967,92860152
+7,"two, near the start, x up to 20",ordinary,13.740,28674128
+7,"none: three pairs, x up to 10",CA37Q's caller,4.532,233272
+7,"two, at the end, x up to 20",ordinary,14.001,29144424
+7,"one guard, x up to 10",target only,10.086,14058456
+7,"two, at the end, x up to 30",target only,222.541,800028952
+7,nothing,-,4.196,72520
+7,"none: three pairs, x up to 30",ordinary,5.028,1953136
+7,"two, at the end, x up to 10",selection alone,4.373,265496
+7,"one guard, x up to 20",ordinary,13.718,28568792
+7,"one guard, x up to 20",selection alone,3.997,231864
+7,"a contradiction, x up to 5",ordinary,3.906,171632
+7,"none: three pairs, x up to 20",CA37Q's caller,4.088,493368
+7,"names, x up to 5",CA37Q's selection alone,3.922,126064
+7,"names, x up to 30",target only,182.089,617022384
+7,"two, at the end, x up to 20",target only,52.546,160736136
+7,"a contradiction, x up to 5",target only,4.250,426520
+7,"none: three pairs, x up to 20",selection alone,4.436,909584
+7,"one guard, x up to 10",CA37Q's caller,6.065,4555216
+7,"one guard, x up to 20",CA37Q's selection alone,3.844,231720
+7,"one guard, x up to 10",CA37Q's selection alone,4.936,156168
+7,"none: y is 1, x up to 10",CA37Q's caller,3.725,507704
+7,"a contradiction, x up to 20",selection alone,3.955,253400
+7,"two, at the end, x up to 10",CA37Q's selection alone,3.553,216776
+7,"none: three pairs, x up to 10",target only,3.731,337608
+7,"none: y is 1, x up to 20",target only,77.338,298386696
+7,"none: three pairs, x up to 5",selection alone,4.147,190064
+7,"two, at the end, x up to 20",CA37Q's selection alone,4.143,436184
+7,"two, at the end, x up to 5",CA37Q's selection alone,3.943,152712
+7,"two, at the end, x up to 20",CA37Q's caller,4.094,436632
+7,"none: three pairs, x up to 20",ordinary,4.112,909984
+7,"none: y is 1, x up to 5",CA37Q's caller,3.762,183512

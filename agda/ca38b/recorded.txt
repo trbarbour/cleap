@@ -1,0 +1,9 @@
+requests with up to four statements, x up to 4: how many need names only, a guard, two, or more, and the incomplete replies
+  random: names 1,765, guard 989, two 147, none 99, cut 946
+  duplicate: names 423, guard 428, two 83, none 66, cut 230
+  inconsistent: names 0, guard 1,000, two 0, none 0, cut 165
+  CA37Q's routes and replies are kept, and the two pairs are the first ones that the model finds
+  both strategies give one reply, rows and order as the model says
+
+273 meanings with two presentations each, all with two guards: one route, and one reply at every fuel (5,542 compared)
+4 malformed requests refused
