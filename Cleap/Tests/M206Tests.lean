@@ -1,10 +1,11 @@
+import Cleap.Bridge.M203Pieces
 import Cleap.Bridge.M206Confirm
 import Cleap.Tests.M203ATests
 
 /-!
-# Cleap.Tests.M206Tests: a check that reads only the rows that a line asks for (step M206)
+# Cleap.Tests.M206Tests: a check that reads only the rows that a line asks for (steps M206, M206A)
 
-doc/TASK-LEAN-AFTER-1570.md M206; doc/reports/REPORT-M206.md. `confirmLazy_eq` proves for all requests and all evidence what is shown here for some. The requests and helpers are those of `M166Tests`, `M203Tests` and `M203ATests`. Lines and positions are counted from 0.
+doc/TASK-LEAN-AFTER-1570.md M206; doc/reports/REPORT-M206.md, REPORT-M206A.md. `confirmMixed_eq` and `confirmLazy_eq` prove for all requests and all evidence what is shown here for some. The requests and helpers are those of `M166Tests`, `M203Tests` and `M203ATests`. Lines and positions are counted from 0.
 -/
 
 open Cleap.Source (Val)
@@ -15,7 +16,7 @@ open Cleap.Bridge.M121Client Cleap.Bridge.M13Client Cleap.Bridge.M98Client
 open Cleap.Bridge.M121Long (baked)
 open Cleap.Bridge.M150Sparse (Thin ThinLine)
 open Cleap.Bridge.M166Rows (rowFirst)
-open Cleap.Bridge.M203Fast Cleap.Bridge.M206Lazy
+open Cleap.Bridge.M203Fast Cleap.Bridge.M206Lazy Cleap.Bridge.M206Every
 open Cleap.Tests.M166Tests Cleap.Tests.M203Tests
 open Lean Meta Elab Command
 
@@ -67,19 +68,19 @@ example : (List.range 4).map (fun wrong => linesM 5 2 3 (rows 5) (three wrong) 2
 
 /-! ## The same words, statement and axioms -/
 
-/-- **`#m206_lazy` and `#m206_mixed` say the same as `#logic_neg_confirm` and `#m203_before`, prove the same by the same axioms, and leave nothing after a refusal.** -/
+/-- **`#logic_neg_confirm` and `#m206_lazy` say the same as the command until step M206A (`#m203_one`) and until step M203A (`#m203_before`), prove the same by the same axioms, and leave nothing after a refusal.** -/
 def alike (query : Name) (ans w : Term) : CommandElabM String := do
   let s ← get
   let t := mkIdent `m203
   let before ← left "#m203_before" (← `(#m203_before $ans by $w as $t)) query
   set s
-  let now ← left "#logic_neg_confirm" (← `(#logic_neg_confirm $ans by $w as $t)) query
+  let trees ← left "#m203_one" (← `(#m203_one $ans by $w as $t)) query
   set s
   let lazy ← left "#m206_lazy" (← `(#m206_lazy $ans by $w as $t)) query
   set s
-  let mixed ← left "#m206_mixed" (← `(#m206_mixed $ans by $w as $t)) query
+  let now ← left "#logic_neg_confirm" (← `(#logic_neg_confirm $ans by $w as $t)) query
   set s
-  for x in [now, lazy, mixed] do
+  for x in [trees, lazy, now] do
     unless x == before do throwError "not the same:\n{before.1}\n{x.1}"
     if x.2.1.isNone && x.2.2.2 != 0 then throwError "something is left behind"
   return if before.2.1.isSome then s!"accepted, by {before.2.2.1}" else (before.1.splitOn "\n").head!
@@ -178,8 +179,8 @@ set_option maxHeartbeats 100 in
 
 /-- info: [Cleap.Bridge.M206Lazy.confirmMixedAny] -/
 #guard_msgs in
-#accepted_by #m206_mixed (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (baked 12 ten 48)) as t
-/-- info: [Cleap.Bridge.M206Lazy.confirmLazyAny] -/
+#accepted_by #logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (baked 12 ten 48)) as t
+/-- info: [Cleap.Bridge.M206Every.confirmLazyAny] -/
 #guard_msgs in
 #accepted_by #m206_lazy (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (baked 12 ten 48)) as t
 
