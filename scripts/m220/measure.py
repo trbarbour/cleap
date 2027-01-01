@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step M220: up to two equal parts for the check of a found result. PROTOCOL.md has the rules.
 
-    python3 scripts/m220/measure.py run KIND DIR    # constructed, held, near, six or ordinary
+    python3 scripts/m220/measure.py run KIND DIR    # constructed, held, more, near, six or ordinary
     python3 scripts/m220/measure.py time DIR        # one process, with nothing else running
     python3 scripts/m220/measure.py pack DIR
     python3 scripts/m220/measure.py tables DIR      # DIR or data. Ends with an error if a rule says stop
@@ -39,6 +39,7 @@ SETS: dict[str, tuple[list[Run], tuple[str, ...]]] = {
     "ordinary": ([(r, M197.LIMITS) for r in Q.ordinary()], RULES[1:]),
     "constructed": ([(r, M212.GRID) for r in Q.constructed()], RULES),
     "held": ([(r, M212.GRID) for r in Q.held()], RULES),
+    "more": ([(r, M212.GRID[:22]) for r in Q.more()], RULES),
 }
 AT_ONCE = 7
 """The limits of one request in one file, so that a run can be stopped and taken up again."""

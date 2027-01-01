@@ -21,6 +21,8 @@ Step M212's records, in which the three checks were stopped with one part (264, 
 2. **Held out** (30, `held.py`): the same guards in numbers and at places that no step tried: `held0` to `held4`, 3 alternatives (place 2), 6 (place 4), 12 (first) and 16 (first, last), all others easy; and five pairs of expensive ones that step M212 doesn't have, with six easy ones after them. **With 16 alternatives a part is small, so these are the ones where the rule may lose.**
 3. **Ordinary use** (222): step M197's own requests.
 
+**Added after the first held out run, before its own**: the command searches at most eight alternatives, so the 15 requests with 12 and 16 go to the table at once and try nothing. In their place, `more` (28): `yes`, and `held0` to `held5`, whose check is the dearest known (1.03 million), at places that no step tried: third of 5, fourth of 7, fourth and sixth of 8. The rule stays as it is. The limits are the grid's up to 16,720: from 16.5 million on two parts of eight are enough for every check here. **If a loss against `share` can be found with these guards, it is here.**
+
 ## Limits
 
 - 1 and 2: the grid of step M212, 39 limits from 6,000 to 38,310 thousand heartbeats, with `left`, `share` and `spare`; and step M197's six with `command` too.

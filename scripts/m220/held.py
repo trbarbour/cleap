@@ -36,6 +36,12 @@ def held() -> list[Any]:
     return [q.request() for q in out]
 
 
+def more() -> list[Any]:
+    """Added when the command turned out to search at most eight alternatives."""
+    none = Q212.NONE
+    return [Q212.Query("more", f"more_{y}_{n}_{p}", (none,) * p + (y,) + (none,) * (n - 1 - p)).request() for y in ("yes", *SLOW, "held5") for n, p in ((5, 2), (7, 3), (8, 3), (8, 5))]
+
+
 def constructed() -> list[Any]:
     return list(Q212.requests())
 
