@@ -1,0 +1,372 @@
+round,request,way,elapsed ms,allocated MB
+1,"12 regions, one probe for each","in rotation, a look after each solve, read anew",737.017,941.424
+1,"12 regions, one probe for each","in rotation, a look after each solve, queues, never ahead",550.072,776.888
+1,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, read anew",1303.387,1752.061
+1,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, never ahead",1131.079,1699.676
+1,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each solve",1132.285,1699.879
+1,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1132.993,1699.702
+1,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, read anew",1343.414,1772.291
+1,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1149.910,1710.830
+1,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, read anew",1831.884,2340.011
+1,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, queues, never ahead",1422.794,2070.737
+1,"the same mixed ones, and one that is blocked","in rotation, one look in the end, read anew",777.596,1721.485
+1,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, never ahead",750.117,1715.734
+1,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each solve",751.001,1745.016
+1,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each 16 solves",748.116,1719.744
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, read anew",824.257,1781.595
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, queues, never ahead",778.011,1763.290
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, read anew",1599.655,2239.043
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, queues, never ahead",1231.000,1985.244
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, read anew",2462.558,3359.747
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, never ahead",2134.317,3262.180
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each solve",2150.062,3310.223
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each 16 solves",2143.687,3266.931
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, read anew",2529.305,3442.131
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",2189.259,3331.747
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, read anew",3467.263,4160.588
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, queues, never ahead",2613.065,3720.094
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, read anew",606.925,1309.776
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, never ahead",596.463,1306.245
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each solve",595.084,1360.269
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each 16 solves",583.003,1307.400
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, read anew",665.892,1393.852
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, queues, never ahead",625.480,1379.777
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, read anew",1350.721,1814.290
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, queues, never ahead",1045.900,1579.092
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, read anew",2056.464,2564.522
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, never ahead",1746.077,2483.883
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each solve",1751.557,2560.136
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1750.902,2484.110
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, read anew",2126.942,2678.769
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1835.127,2589.069
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, read anew",2865.543,3358.240
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, queues, never ahead",2177.607,2964.379
+1,14 + 13 + 13 planes,"in rotation, one look in the end, read anew",699.313,869.208
+1,14 + 13 + 13 planes,"in rotation, one look in the end, queues, never ahead",721.288,872.228
+1,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each solve",718.046,928.321
+1,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each 16 solves",714.898,872.945
+1,start and stop,-,0.855,0.073
+1,"12 regions, one probe for each","in rotation, one look in the end, read anew",276.455,584.383
+1,"12 regions, one probe for each","in rotation, one look in the end, queues, never ahead",386.741,581.206
+1,"12 regions, one probe for each","in rotation, one look in the end, queues, after each solve",265.666,581.540
+1,"12 regions, one probe for each","in rotation, one look in the end, queues, after each 16 solves",268.306,581.232
+1,"12 regions, one probe for each","in rotation, a look after each 16 solves, read anew",303.315,600.050
+1,"12 regions, one probe for each","in rotation, a look after each 16 solves, queues, never ahead",290.236,590.436
+2,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1166.001,1710.830
+2,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, read anew",2230.565,2340.011
+2,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, queues, never ahead",1405.493,2070.737
+2,"the same mixed ones, and one that is blocked","in rotation, one look in the end, read anew",822.707,1721.485
+2,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, never ahead",756.225,1715.734
+2,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each solve",757.671,1745.016
+2,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each 16 solves",758.782,1719.744
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, read anew",872.786,1781.595
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, queues, never ahead",797.158,1763.290
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, read anew",1637.633,2239.043
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, queues, never ahead",1261.935,1985.244
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, read anew",2451.496,3359.747
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, never ahead",2151.360,3262.180
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each solve",2148.219,3310.027
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each 16 solves",2148.173,3266.931
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, read anew",2538.041,3442.131
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",2177.889,3331.747
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, read anew",3389.010,4160.588
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, queues, never ahead",2592.951,3720.094
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, read anew",597.106,1309.776
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, never ahead",580.005,1306.245
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each solve",590.616,1360.269
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each 16 solves",579.354,1307.400
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, read anew",655.993,1393.852
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, queues, never ahead",617.221,1379.777
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, read anew",1350.346,1814.290
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, queues, never ahead",1023.176,1579.092
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, read anew",1978.993,2564.522
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, never ahead",1735.455,2483.883
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each solve",1748.678,2560.136
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1954.922,2484.110
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, read anew",2048.196,2678.769
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1779.631,2589.069
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, read anew",2842.349,3358.240
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, queues, never ahead",2171.349,2964.379
+2,14 + 13 + 13 planes,"in rotation, one look in the end, read anew",698.616,869.208
+2,14 + 13 + 13 planes,"in rotation, one look in the end, queues, never ahead",722.725,872.228
+2,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each solve",718.504,929.140
+2,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each 16 solves",713.175,872.945
+2,start and stop,-,0.566,0.073
+2,"12 regions, one probe for each","in rotation, one look in the end, read anew",276.921,584.383
+2,"12 regions, one probe for each","in rotation, one look in the end, queues, never ahead",268.024,581.206
+2,"12 regions, one probe for each","in rotation, one look in the end, queues, after each solve",267.159,581.540
+2,"12 regions, one probe for each","in rotation, one look in the end, queues, after each 16 solves",266.230,581.232
+2,"12 regions, one probe for each","in rotation, a look after each 16 solves, read anew",301.659,600.050
+2,"12 regions, one probe for each","in rotation, a look after each 16 solves, queues, never ahead",288.933,590.436
+2,"12 regions, one probe for each","in rotation, a look after each solve, read anew",737.524,941.424
+2,"12 regions, one probe for each","in rotation, a look after each solve, queues, never ahead",546.064,776.888
+2,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, read anew",1292.615,1752.061
+2,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, never ahead",1127.082,1699.676
+2,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each solve",1132.052,1699.879
+2,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1131.010,1699.702
+2,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, read anew",1328.387,1772.291
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, read anew",836.595,1781.595
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, queues, never ahead",787.409,1763.290
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, read anew",1619.657,2239.043
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, queues, never ahead",1257.185,1985.244
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, read anew",2470.392,3359.747
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, never ahead",2160.631,3262.180
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each solve",2159.167,3310.027
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each 16 solves",2156.181,3266.931
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, read anew",2544.231,3442.131
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",2173.785,3331.747
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, read anew",3355.119,4160.588
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, queues, never ahead",2567.310,3720.094
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, read anew",589.204,1309.776
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, never ahead",572.876,1306.245
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each solve",575.389,1360.269
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each 16 solves",568.913,1307.400
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, read anew",634.752,1393.852
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, queues, never ahead",602.210,1379.777
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, read anew",1316.265,1814.290
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, queues, never ahead",1007.432,1579.092
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, read anew",1953.522,2564.522
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, never ahead",1707.805,2483.883
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each solve",1716.647,2560.136
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1707.556,2484.110
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, read anew",2016.739,2678.769
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1748.832,2589.069
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, read anew",2862.940,3358.240
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, queues, never ahead",2147.887,2964.379
+3,14 + 13 + 13 planes,"in rotation, one look in the end, read anew",695.519,869.208
+3,14 + 13 + 13 planes,"in rotation, one look in the end, queues, never ahead",715.481,872.228
+3,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each solve",714.471,927.829
+3,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each 16 solves",710.020,872.945
+3,start and stop,-,0.571,0.073
+3,"12 regions, one probe for each","in rotation, one look in the end, read anew",272.812,584.383
+3,"12 regions, one probe for each","in rotation, one look in the end, queues, never ahead",266.676,581.206
+3,"12 regions, one probe for each","in rotation, one look in the end, queues, after each solve",262.950,581.540
+3,"12 regions, one probe for each","in rotation, one look in the end, queues, after each 16 solves",265.138,581.232
+3,"12 regions, one probe for each","in rotation, a look after each 16 solves, read anew",299.028,600.050
+3,"12 regions, one probe for each","in rotation, a look after each 16 solves, queues, never ahead",283.821,590.436
+3,"12 regions, one probe for each","in rotation, a look after each solve, read anew",732.599,941.424
+3,"12 regions, one probe for each","in rotation, a look after each solve, queues, never ahead",545.666,776.888
+3,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, read anew",1393.675,1752.061
+3,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, never ahead",1190.826,1699.676
+3,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each solve",1121.067,1699.879
+3,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1117.231,1699.702
+3,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, read anew",1311.362,1772.291
+3,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1133.836,1710.830
+3,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, read anew",1808.870,2340.011
+3,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, queues, never ahead",1389.937,2070.737
+3,"the same mixed ones, and one that is blocked","in rotation, one look in the end, read anew",763.586,1721.485
+3,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, never ahead",751.490,1715.734
+3,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each solve",762.784,1745.016
+3,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each 16 solves",757.956,1719.744
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each 16 solves",2176.360,3266.931
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, read anew",2556.058,3442.131
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",2193.212,3331.747
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, read anew",3395.785,4160.588
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, queues, never ahead",2595.613,3720.094
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, read anew",631.107,1309.776
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, never ahead",587.555,1306.245
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each solve",588.147,1360.269
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each 16 solves",581.058,1307.400
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, read anew",649.316,1393.852
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, queues, never ahead",622.161,1379.777
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, read anew",1349.857,1814.290
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, queues, never ahead",1030.869,1579.092
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, read anew",2148.926,2564.522
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, never ahead",1728.788,2483.883
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each solve",1729.938,2560.136
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1721.962,2484.110
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, read anew",2045.493,2678.769
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1769.246,2589.069
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, read anew",2823.122,3358.240
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, queues, never ahead",2151.820,2964.379
+4,14 + 13 + 13 planes,"in rotation, one look in the end, read anew",698.050,869.208
+4,14 + 13 + 13 planes,"in rotation, one look in the end, queues, never ahead",717.498,872.228
+4,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each solve",714.111,927.928
+4,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each 16 solves",711.963,872.945
+4,start and stop,-,0.645,0.073
+4,"12 regions, one probe for each","in rotation, one look in the end, read anew",275.521,584.383
+4,"12 regions, one probe for each","in rotation, one look in the end, queues, never ahead",265.253,581.206
+4,"12 regions, one probe for each","in rotation, one look in the end, queues, after each solve",265.114,581.540
+4,"12 regions, one probe for each","in rotation, one look in the end, queues, after each 16 solves",266.756,581.232
+4,"12 regions, one probe for each","in rotation, a look after each 16 solves, read anew",304.281,600.050
+4,"12 regions, one probe for each","in rotation, a look after each 16 solves, queues, never ahead",287.667,590.436
+4,"12 regions, one probe for each","in rotation, a look after each solve, read anew",740.963,941.424
+4,"12 regions, one probe for each","in rotation, a look after each solve, queues, never ahead",551.921,776.888
+4,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, read anew",1300.107,1752.061
+4,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, never ahead",1132.639,1699.676
+4,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each solve",1127.773,1699.879
+4,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1130.551,1699.702
+4,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, read anew",1322.979,1772.291
+4,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1148.140,1710.830
+4,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, read anew",1818.895,2340.011
+4,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, queues, never ahead",1391.826,2070.737
+4,"the same mixed ones, and one that is blocked","in rotation, one look in the end, read anew",766.541,1721.485
+4,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, never ahead",928.121,1715.734
+4,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each solve",745.566,1744.819
+4,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each 16 solves",746.571,1719.744
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, read anew",824.891,1781.595
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, queues, never ahead",781.695,1763.290
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, read anew",1604.821,2239.043
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, queues, never ahead",1244.042,1985.244
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, read anew",2445.543,3359.747
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, never ahead",2137.169,3262.180
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each solve",2139.765,3310.027
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each solve",579.435,1360.269
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each 16 solves",575.741,1307.400
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, read anew",641.815,1393.852
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, queues, never ahead",616.934,1379.777
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, read anew",1337.704,1814.290
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, queues, never ahead",1017.677,1579.092
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, read anew",1955.924,2564.522
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, never ahead",1714.193,2483.883
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each solve",1736.023,2560.136
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1718.393,2484.110
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, read anew",2537.614,2678.769
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1757.986,2589.069
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, read anew",3099.994,3358.240
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, queues, never ahead",2154.368,2964.379
+5,14 + 13 + 13 planes,"in rotation, one look in the end, read anew",698.644,869.208
+5,14 + 13 + 13 planes,"in rotation, one look in the end, queues, never ahead",716.284,872.228
+5,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each solve",712.872,927.469
+5,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each 16 solves",711.016,872.945
+5,start and stop,-,0.580,0.073
+5,"12 regions, one probe for each","in rotation, one look in the end, read anew",271.982,584.383
+5,"12 regions, one probe for each","in rotation, one look in the end, queues, never ahead",264.044,581.206
+5,"12 regions, one probe for each","in rotation, one look in the end, queues, after each solve",265.094,581.540
+5,"12 regions, one probe for each","in rotation, one look in the end, queues, after each 16 solves",264.865,581.232
+5,"12 regions, one probe for each","in rotation, a look after each 16 solves, read anew",298.802,600.050
+5,"12 regions, one probe for each","in rotation, a look after each 16 solves, queues, never ahead",286.800,590.436
+5,"12 regions, one probe for each","in rotation, a look after each solve, read anew",734.669,941.424
+5,"12 regions, one probe for each","in rotation, a look after each solve, queues, never ahead",544.373,776.888
+5,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, read anew",1290.407,1752.061
+5,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, never ahead",1121.197,1699.676
+5,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each solve",1128.231,1699.879
+5,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1167.851,1699.702
+5,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, read anew",2038.061,1772.291
+5,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1142.923,1710.830
+5,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, read anew",1798.205,2340.011
+5,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, queues, never ahead",1368.886,2070.737
+5,"the same mixed ones, and one that is blocked","in rotation, one look in the end, read anew",762.527,1721.485
+5,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, never ahead",733.671,1715.734
+5,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each solve",741.964,1744.819
+5,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each 16 solves",743.900,1719.744
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, read anew",821.372,1781.595
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, queues, never ahead",769.829,1763.290
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, read anew",1587.621,2239.043
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, queues, never ahead",1226.187,1985.244
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, read anew",2427.407,3359.747
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, never ahead",2158.928,3262.180
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each solve",2154.179,3310.223
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each 16 solves",2143.361,3266.931
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, read anew",2529.062,3442.131
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",2164.973,3331.747
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, read anew",3401.355,4160.588
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, queues, never ahead",2592.249,3720.094
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, read anew",596.491,1309.776
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, never ahead",588.122,1306.245
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, never ahead",1712.927,2483.883
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each solve",1801.414,2560.136
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1711.797,2484.110
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, read anew",2026.698,2678.769
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1759.294,2589.069
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, read anew",2882.753,3358.240
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, queues, never ahead",2472.759,2964.379
+6,14 + 13 + 13 planes,"in rotation, one look in the end, read anew",697.308,869.208
+6,14 + 13 + 13 planes,"in rotation, one look in the end, queues, never ahead",722.751,872.228
+6,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each solve",722.099,928.288
+6,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each 16 solves",710.700,872.945
+6,start and stop,-,0.624,0.073
+6,"12 regions, one probe for each","in rotation, one look in the end, read anew",271.268,584.383
+6,"12 regions, one probe for each","in rotation, one look in the end, queues, never ahead",263.446,581.206
+6,"12 regions, one probe for each","in rotation, one look in the end, queues, after each solve",261.794,581.540
+6,"12 regions, one probe for each","in rotation, one look in the end, queues, after each 16 solves",268.333,581.232
+6,"12 regions, one probe for each","in rotation, a look after each 16 solves, read anew",299.329,600.050
+6,"12 regions, one probe for each","in rotation, a look after each 16 solves, queues, never ahead",291.523,590.436
+6,"12 regions, one probe for each","in rotation, a look after each solve, read anew",730.096,941.424
+6,"12 regions, one probe for each","in rotation, a look after each solve, queues, never ahead",544.582,776.888
+6,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, read anew",1286.373,1752.061
+6,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, never ahead",1116.613,1699.676
+6,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each solve",1122.354,1699.879
+6,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1117.140,1699.702
+6,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, read anew",1311.780,1772.291
+6,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1133.809,1710.830
+6,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, read anew",1808.950,2340.011
+6,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, queues, never ahead",1383.138,2070.737
+6,"the same mixed ones, and one that is blocked","in rotation, one look in the end, read anew",767.026,1721.485
+6,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, never ahead",743.484,1715.734
+6,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each solve",747.321,1744.819
+6,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each 16 solves",744.271,1719.744
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, read anew",820.843,1781.595
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, queues, never ahead",788.767,1763.290
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, read anew",1599.495,2239.043
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, queues, never ahead",1246.333,1985.244
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, read anew",2461.951,3359.747
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, never ahead",2161.696,3262.180
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each solve",2156.640,3310.223
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each 16 solves",2164.339,3266.931
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, read anew",2532.344,3442.131
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",2157.452,3331.747
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, read anew",3352.330,4160.588
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, queues, never ahead",2566.935,3720.094
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, read anew",587.271,1309.776
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, never ahead",578.549,1306.245
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each solve",576.142,1360.269
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each 16 solves",562.198,1307.400
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, read anew",628.824,1393.852
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, queues, never ahead",602.126,1379.777
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, read anew",1328.572,1814.290
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, queues, never ahead",1003.013,1579.092
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, read anew",1935.023,2564.522
+7,14 + 13 + 13 planes,"in rotation, one look in the end, read anew",676.561,869.208
+7,14 + 13 + 13 planes,"in rotation, one look in the end, queues, never ahead",693.844,872.228
+7,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each solve",697.277,927.862
+7,14 + 13 + 13 planes,"in rotation, one look in the end, queues, after each 16 solves",687.805,872.945
+7,start and stop,-,0.525,0.073
+7,"12 regions, one probe for each","in rotation, one look in the end, read anew",263.920,584.383
+7,"12 regions, one probe for each","in rotation, one look in the end, queues, never ahead",255.556,581.206
+7,"12 regions, one probe for each","in rotation, one look in the end, queues, after each solve",252.441,581.540
+7,"12 regions, one probe for each","in rotation, one look in the end, queues, after each 16 solves",251.222,581.232
+7,"12 regions, one probe for each","in rotation, a look after each 16 solves, read anew",289.544,600.050
+7,"12 regions, one probe for each","in rotation, a look after each 16 solves, queues, never ahead",275.700,590.436
+7,"12 regions, one probe for each","in rotation, a look after each solve, read anew",728.759,941.424
+7,"12 regions, one probe for each","in rotation, a look after each solve, queues, never ahead",536.198,776.888
+7,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, read anew",1268.786,1752.061
+7,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, never ahead",1172.671,1699.676
+7,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each solve",1100.879,1699.879
+7,"12 regions, one probe for each","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1093.938,1699.702
+7,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, read anew",1289.017,1772.291
+7,"12 regions, one probe for each","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1125.999,1710.830
+7,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, read anew",1769.336,2340.011
+7,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, queues, never ahead",1348.390,2070.737
+7,"the same mixed ones, and one that is blocked","in rotation, one look in the end, read anew",748.179,1721.485
+7,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, never ahead",731.408,1715.734
+7,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each solve",727.123,1745.016
+7,"the same mixed ones, and one that is blocked","in rotation, one look in the end, queues, after each 16 solves",720.638,1719.744
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, read anew",792.447,1781.595
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, queues, never ahead",755.752,1763.290
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, read anew",1563.861,2239.043
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, queues, never ahead",1204.733,1985.244
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, read anew",2374.518,3359.747
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, never ahead",2046.729,3262.180
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each solve",2054.155,3310.223
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, one look in the end, queues, after each 16 solves",2039.497,3266.931
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, read anew",2411.378,3442.131
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",2061.470,3331.747
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, read anew",3208.245,4160.588
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, queues, never ahead",2481.001,3720.094
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, read anew",572.252,1309.776
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, never ahead",565.752,1306.245
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each solve",573.014,1360.269
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, one look in the end, queues, after each 16 solves",561.870,1307.400
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, read anew",610.444,1393.852
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each 16 solves, queues, never ahead",573.077,1379.777
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, read anew",1277.730,1814.290
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, a look after each solve, queues, never ahead",975.383,1579.092
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, read anew",1929.399,2564.522
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, never ahead",1681.991,2483.883
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each solve",1676.648,2560.136
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, one look in the end, queues, after each 16 solves",1760.913,2484.110
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, read anew",1986.993,2678.769
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each 16 solves, queues, never ahead",1727.075,2589.069
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, read anew",2750.415,3358.240
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, a look after each solve, queues, never ahead",2075.281,2964.379
