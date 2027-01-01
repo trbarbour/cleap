@@ -156,36 +156,40 @@ def answer (q : Quick) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : Exc
     | .yes y => shown spent y
   trying (← IO.mkRef 0) (fun _ => q p.names.length p.rows) (shown false) search
 where
-  /-- `M178Find.one`, with the attempt. -/
-  one (used : IO.Ref Nat) (asked : Question MetaM) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
-    let check {α : Type} (spent : Bool) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
-    let shown (spent : Bool) (y : List Nat) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
+  /-- `M178Find.one`, with the attempt. `late` gives the check of what the search finds a part of its own (step M197A). -/
+  one (used : IO.Ref Nat) (late : {α : Type} → MetaM α → MetaM α) (asked : Question MetaM) (i : Nat) (w : Way) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
+    let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, .check, []⟩) x
+    let shown (y : List Nat) : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
       let us := y.reverse
-      let some r ← check spent do watch .check; asked.result us i
+      let some r ← check do watch .check; asked.result us i
         | throwThe First ⟨.unread "result", .check, []⟩
-      if let some w ← check spent do confirms? (← asked.claimYes i us r) then throwThe First ⟨w, .check, []⟩
+      if let some w ← check do confirms? (← asked.claimYes i us r) then throwThe First ⟨w, .check, []⟩
       return .inr (us, r)
     let search : ExceptT First MetaM (Lacking ⊕ List Nat × Nat) := do
-      let ((found, barriers), spent) ← within (fun r => return ⟨.spent r, .search, []⟩) do
+      let (found, barriers) ← within (fun r => return ⟨.spent r, .search, []⟩) do
         watch .search
         let r := look w.names.length w.rows lim ()
-        return (r, ← over)
+        return r
       match found with
       | .stopped why => throwThe First ⟨.stopped why, .search, barriers⟩
       | .no D => return .inl ⟨w.names, w.rows, D⟩
-      | .yes y => shown spent y
-    trying used (fun _ => q w.names.length w.rows) (shown false) search
+      | .yes y => ExceptT.mk (late (shown y).run)
+    trying used (fun _ => q w.names.length w.rows) shown search
   /-- `M178Find.search`, word for word but for `one`, and the last checks don't pay for the attempts either. -/
   choose (asked : Question MetaM) (ws : List (Option Way)) : ExceptT First MetaM Choice := do
     let used ← IO.mkRef 0
+    let fast ← readThe Core.Context
     let all := (ws.filterMap id).length
+    let late {α : Type} (x : MetaM α) : MetaM α := do
+      let u ← used.get
+      withTheReader Core.Context (fun c => { c with initHeartbeats := fast.initHeartbeats + u, maxHeartbeats := fast.maxHeartbeats }) (withPart M186Policy.remaining all all x)
     let mut parts : List Part := []
     let mut before := 0
     for (w, i) in ws.zipIdx do
       let some w := w
         | parts := parts ++ [.unread]
           continue
-      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining all before (one used asked i w).run
+      let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart M186Policy.remaining all before (one used late asked i w).run
       before := before + 1
       match ← (liftM tried : ExceptT First MetaM _) with
       | .ok (.inr (us, r)) => return .yes i ws.length w.names us r

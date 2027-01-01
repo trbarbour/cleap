@@ -139,11 +139,11 @@ check 0: interrupted; both stopped, the table while a proof was looked for that 
 #guard_msgs in
 run_elab do outcomes (copy remaining) (← `(stuck3.replyAny (Request.any (stuck3.input 5)) runT3)) [(.search, 0), (.search, 1), (.search, 2), (.check, 0)]
 
-/-! **The command keeps the result** where equal parts dropped it (step M186A). -/
+/-! **The command keeps the result** where equal parts dropped it (step M186A), and also where the search used up the whole limit, since the check has a part of its own (step M197A). -/
 /--
 info: search 0: interrupted; a result, by alternative 3; a result, by alternative 3
 search 1: interrupted; a result, by alternative 3; a result, by alternative 3
-search 2: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; a result, by alternative 3
+search 2: interrupted; a result, by alternative 3; a result, by alternative 3
 check 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; a result, by alternative 3
 -/
 #guard_msgs in

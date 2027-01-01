@@ -44,6 +44,21 @@ example : 4 * 1000 ≤ run 1000 2 [⟨⟨1000, 3000⟩, none⟩] .none := by dec
 /-- The contradictions that are checked one by one have only what is left, so they add nothing to the bound. -/
 example : run 1000 2 [⟨⟨1000, 0⟩, none⟩, ⟨⟨500, 0⟩, none⟩] (.singles [⟨9999, 0⟩]) = 1500 := by decide
 
+/-! ## The bound for the command
+
+Three alternatives with an equal part of 400 each, of 1,200. `M186Policy.total` counts every piece of work, and `Load.all` is 0 for one without an equal part. -/
+
+open Cleap.Bridge.M186Policy (total shares)
+
+/-- **It is reached** for one alternative after the other, a found result whose check fails, and one search that is over by 5: the limit, and an equal part for each piece after the first. -/
+example : total 1200 [⟨3, 1200, 0⟩, ⟨3, 400, 0⟩, ⟨3, 400, 5⟩, ⟨3, 400, 0⟩] 0 = 1200 + 3 * 400 + 5 := by decide
+
+/-- **With a second reading** of the query (step M202A), here a round of two alternatives after the reading: the parts of the new round are larger, since fewer share the limit. -/
+example : total 1200 [⟨3, 1200, 0⟩, ⟨3, 400, 0⟩, ⟨2, 600, 0⟩, ⟨2, 600, 0⟩, ⟨2, 600, 0⟩] 0 = 1200 + shares 1200 [⟨3, 0, 0⟩, ⟨2, 0, 0⟩, ⟨2, 0, 0⟩, ⟨2, 0, 0⟩] := by decide
+
+/-- What is checked one by one has only what is left. -/
+example : total 1200 [⟨3, 1200, 0⟩, ⟨0, 9999, 0⟩] 0 = 1200 := by decide
+
 /-! ## The copy gives the command's reply -/
 
 def copy (r : Allowance) (a : NegShow.Asked) (watch : Watch) : MetaM M144Stops.Reply := respond r (fun _ => pure ()) a (watch := watch)
@@ -63,11 +78,11 @@ run_elab do same (← `(stuck.replyAny (Request.any (stuck.input 6)) runT))
 
 As in `M193Tests`: each line has what becomes of the request with an interruption at the start of a part, with twice the whole limit used up there, and with 20,000 used up, which is less than the fast way has. At 6 the search of the second alternative is `search 1`, and `check 0` reads the result that it found.
 
-**A search that is over takes the result away with `left`, and not with `share`.** Where the check itself uses too much, it is stopped with both. An interruption reaches the user everywhere. -/
+**A search that is over takes the result away with `left`, and not with `share`, which is the command's rule since step M197A.** Where the check itself uses too much, it is stopped with both. An interruption reaches the user everywhere. -/
 
 /--
 info: search 0: interrupted; a result, by alternative 2; a result, by alternative 2
-search 1: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; a result, by alternative 2
+search 1: interrupted; a result, by alternative 2; a result, by alternative 2
 check 0: interrupted; both stopped, the table while a proof was looked for that its inputs are defined; a result, by alternative 2
 -/
 #guard_msgs in
@@ -95,6 +110,29 @@ check 0: interrupted; both stopped, the table while a proof was looked for that 
 -/
 #guard_msgs in
 run_elab do outcomes (copy share) (← `(both.replyAny (Request.any (both.input 7)) runB)) [(.search, 0), (.search, 1), (.check, 0)]
+
+/-! ## A check that is stopped after a search that is over
+
+The check had an equal part of its own, so it is named, and not the search. -/
+
+/--
+info: undecided by the fast search:
+alternative 1 of 2 is open, since the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+alternative 2 of 2 is open, since the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
+unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+reason: alternative 2 is undecided: no witness is looked for, since the result is not read as a sum of numbers
+cuts of the round, beside the outcome: budget cut at stage 2
+-/
+#guard_msgs in
+run_elab do
+  let a ← NegShow.ask (← `(both.replyAny (Request.any (both.input 6)) runB)) NegFind.findCmd
+  let searches ← IO.mkRef 0
+  let watch : Watch := fun
+    | .search => do searches.modify (· + 1); if (← searches.get) = 2 then IO.addHeartbeats 60000000
+    | .check => IO.addHeartbeats 60000000
+    | _ => pure ()
+  logInfo (← fresh (command a watch)).text
 
 /-! ## A check that the kernel stops
 
@@ -135,6 +173,8 @@ run_elab do parts share 40 (← `(both.replyAny (Request.any (both.input 6)) run
 
 /-! ## What the proofs rest on -/
 
+/-- info: 'Cleap.Bridge.M186Policy.total_within' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Bridge.M186Policy.total_within
 /-- info: 'Cleap.Bridge.M197Found.run_within' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms run_within
 /-- info: 'Cleap.Bridge.M197Found.one_found' depends on axioms: [propext, Quot.sound] -/

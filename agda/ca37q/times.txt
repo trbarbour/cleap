@@ -1,0 +1,139 @@
+ms for a process, the start included: median (range); allocated MB
+nothing | - | 4.3 (3.6 to 5.1); 0.1
+few branches, a long z | CA37B's selection alone | 4.2 (3.4 to 5.0); 0.2
+few branches, a long z | selection alone | 3.8 (3.2 to 6.3); 0.1
+few branches, a long z | the rule | 33.7 (27.7 to 37.2); 55.3
+few branches, a long z | ordinary | 233.5 (231.4 to 247.5); 125.7
+few branches, a long z | target only | 47.5 (40.8 to 48.6); 88.6
+few branches, a long z | full pruning | 33.9 (32.5 to 46.7); 55.3
+few branches, a long z | CA37B's caller | 34.3 (31.8 to 41.4); 55.4
+many branches, a short z | CA37B's selection alone | 145.0 (114.4 to 148.0); 443.2
+many branches, a short z | selection alone | 4.1 (3.5 to 5.5); 0.2
+many branches, a short z | the rule | 14.0 (13.2 to 18.0); 26.6
+many branches, a short z | ordinary | 13.4 (12.7 to 16.7); 26.6
+many branches, a short z | target only | 103.5 (102.2 to 139.7); 379.8
+many branches, a short z | full pruning | 109.7 (106.7 to 150.1); 379.7
+many branches, a short z | CA37B's caller | 256.7 (239.8 to 363.7); 822.6
+between, z up to 14 | CA37B's selection alone | 23.3 (20.2 to 25.2); 54.9
+between, z up to 14 | selection alone | 4.3 (3.0 to 5.5); 0.2
+between, z up to 14 | the rule | 30.6 (30.2 to 39.2); 76.1
+between, z up to 14 | ordinary | 33.4 (30.7 to 39.0); 76.1
+between, z up to 14 | target only | 46.4 (46.4 to 57.0); 134.7
+between, z up to 14 | full pruning | 49.1 (47.9 to 72.6); 134.9
+between, z up to 14 | CA37B's caller | 67.5 (65.0 to 84.9); 189.6
+between, z up to 22 | CA37B's selection alone | 24.0 (22.6 to 30.1); 54.9
+between, z up to 22 | selection alone | 4.0 (3.6 to 5.5); 0.2
+between, z up to 22 | the rule | 85.9 (83.9 to 87.7); 236.3
+between, z up to 22 | ordinary | 92.4 (73.5 to 117.8); 190.0
+between, z up to 22 | target only | 79.5 (78.4 to 105.7); 236.0
+between, z up to 22 | full pruning | 86.8 (85.1 to 116.6); 236.3
+between, z up to 22 | CA37B's caller | 99.9 (98.8 to 105.9); 291.0
+many branches, a longer z | CA37B's selection alone | 277.9 (218.7 to 284.8); 849.6
+many branches, a longer z | selection alone | 4.3 (3.7 to 5.6); 0.3
+many branches, a longer z | the rule | 304.4 (298.2 to 311.9); 1067.6
+many branches, a longer z | ordinary | 327.1 (287.8 to 422.9); 817.0
+many branches, a longer z | target only | 291.6 (283.7 to 393.8); 1065.2
+many branches, a longer z | full pruning | 310.5 (254.8 to 469.6); 1067.6
+many branches, a longer z | CA37B's caller | 582.4 (532.5 to 596.2); 1916.9
+forced by the target | CA37B's selection alone | 644.5 (537.9 to 875.0); 2201.0
+forced by the target | selection alone | 4.7 (3.7 to 5.8); 0.3
+forced by the target | the rule | 21.4 (19.2 to 24.1); 30.9
+forced by the target | ordinary | 21.4 (19.2 to 24.2); 30.9
+forced by the target | target only | 10.0 (8.6 to 13.5); 12.5
+forced by the target | full pruning | 9.1 (8.8 to 12.1); 10.7
+forced by the target | CA37B's caller | 653.6 (587.8 to 660.0); 2211.4
+names only | CA37B's selection alone | 8.9 (8.8 to 12.0); 10.0
+names only | selection alone | 4.1 (3.6 to 5.5); 0.1
+names only | the rule | 36.3 (29.2 to 48.5); 112.6
+names only | ordinary | 261.8 (216.5 to 268.1); 333.3
+names only | target only | 37.5 (30.7 to 42.9); 112.6
+names only | full pruning | 37.4 (31.4 to 40.0); 112.6
+names only | CA37B's caller | 41.2 (39.0 to 42.8); 122.4
+a contradiction | CA37B's selection alone | 192.4 (184.8 to 209.7); 638.9
+a contradiction | selection alone | 4.5 (3.5 to 5.6); 0.4
+a contradiction | the rule | 7.0 (6.7 to 8.9); 1.7
+a contradiction | ordinary | 6.8 (6.0 to 7.7); 2.2
+a contradiction | target only | 13.9 (11.4 to 16.4); 17.5
+a contradiction | full pruning | 7.2 (6.6 to 8.2); 1.7
+a contradiction | CA37B's caller | 190.8 (189.0 to 197.8); 640.2
+unsupported: y is 1 | CA37B's selection alone | 534.5 (428.8 to 808.0); 1704.6
+unsupported: y is 1 | selection alone | 8.1 (7.0 to 8.3); 8.7
+unsupported: y is 1 | the rule | 8.0 (7.5 to 10.5); 8.7
+unsupported: y is 1 | ordinary | 7.5 (7.0 to 10.3); 8.7
+unsupported: y is 1 | target only | 7.8 (7.3 to 10.1); 8.7
+unsupported: y is 1 | full pruning | 8.1 (7.4 to 11.0); 8.7
+unsupported: y is 1 | CA37B's caller | 532.1 (425.2 to 607.0); 1704.6
+
+the 60 unseen requests: the sum of the medians, the longest one, how often within 2 ms of the best of three
+the rule | 1164 | 192 | 55
+ordinary | 4417 | 1016 | 40
+target only | 1382 | 187 | 44
+full pruning | 1430 | 191 | 40
+the best of three each time | 1051 | 187 | 60
+where the rule loses most: unseen 26, 167 for 117; unseen 38, 56 for 19; unseen 19, 12 for 4; unseen 15, 192 for 187; unseen 31, 28 for 25
+
+most live kB that a collection saw, one process each, -A64k -G1
+nothing | - | 53
+few branches, a long z | CA37B's selection alone | 70
+few branches, a long z | selection alone | 69
+few branches, a long z | the rule | 563
+few branches, a long z | ordinary | 203
+few branches, a long z | target only | 562
+few branches, a long z | full pruning | 563
+few branches, a long z | CA37B's caller | 540
+many branches, a short z | CA37B's selection alone | 72
+many branches, a short z | selection alone | 81
+many branches, a short z | the rule | 221
+many branches, a short z | ordinary | 221
+many branches, a short z | target only | 913
+many branches, a short z | full pruning | 904
+many branches, a short z | CA37B's caller | 909
+between, z up to 14 | CA37B's selection alone | 72
+between, z up to 14 | selection alone | 73
+between, z up to 14 | the rule | 238
+between, z up to 14 | ordinary | 238
+between, z up to 14 | target only | 611
+between, z up to 14 | full pruning | 617
+between, z up to 14 | CA37B's caller | 635
+between, z up to 22 | CA37B's selection alone | 72
+between, z up to 22 | selection alone | 73
+between, z up to 22 | the rule | 846
+between, z up to 22 | ordinary | 306
+between, z up to 22 | target only | 840
+between, z up to 22 | full pruning | 846
+between, z up to 22 | CA37B's caller | 848
+many branches, a longer z | CA37B's selection alone | 72
+many branches, a longer z | selection alone | 78
+many branches, a longer z | the rule | 1856
+many branches, a longer z | ordinary | 730
+many branches, a longer z | target only | 1829
+many branches, a longer z | full pruning | 1908
+many branches, a longer z | CA37B's caller | 1856
+forced by the target | CA37B's selection alone | 72
+forced by the target | selection alone | 86
+forced by the target | the rule | 232
+forced by the target | ordinary | 232
+forced by the target | target only | 654
+forced by the target | full pruning | 667
+forced by the target | CA37B's caller | 616
+names only | CA37B's selection alone | 72
+names only | selection alone | 70
+names only | the rule | 482
+names only | ordinary | 278
+names only | target only | 461
+names only | full pruning | 461
+names only | CA37B's caller | 469
+a contradiction | CA37B's selection alone | 75
+a contradiction | selection alone | 87
+a contradiction | the rule | 154
+a contradiction | ordinary | 138
+a contradiction | target only | 528
+a contradiction | full pruning | 154
+a contradiction | CA37B's caller | 146
+unsupported: y is 1 | CA37B's selection alone | 86
+unsupported: y is 1 | selection alone | 90
+unsupported: y is 1 | the rule | 91
+unsupported: y is 1 | ordinary | 91
+unsupported: y is 1 | target only | 91
+unsupported: y is 1 | full pruning | 91
+unsupported: y is 1 | CA37B's caller | 86

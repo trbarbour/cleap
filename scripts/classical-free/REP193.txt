@@ -1,0 +1,9 @@
+# Step REP193 (doc/TASK-LEAN-AFTER-1570.md, REP193): two absent lists of four fields don't share just three, for six fields.
+Cleap/Tests/REP193Check.lean
+Cleap/Tests/REP193Four.lean
+Cleap/Tests/REP193Search0.lean
+Cleap/Tests/REP193Search1.lean
+Cleap/Tests/REP193Search2.lean
+Cleap/Tests/REP193Search3.lean
+Cleap/Tests/REP193Search4.lean
+Cleap/Tests/REP193Search5.lean
