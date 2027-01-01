@@ -1,0 +1,7 @@
+lines | characters | ms: median (range) | allocated MB | largest live MB
+2000 | 42403 | 16 (14-20) | 28.9 | 1.11
+4000 | 85362 | 26 (25-34) | 58.2 | 2.18
+8000 | 174272 | 47 (44-52) | 119.2 | 4.34
+16000 | 354090 | 93 (92-107) | 242.7 | 8.80
+
+Startup: 4.4 ms. Seven rounds after a warm-up, in turn; limit 600 s, none stopped. Live data: one more run with -A64k -G1 -F0.1

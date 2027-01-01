@@ -3,7 +3,7 @@ import Cleap.Bridge.M107Read
 import Cleap.Bridge.M128Verdict
 import Cleap.Bridge.M139Link
 import Cleap.Bridge.M176Written
-import Cleap.Bridge.M203Fast
+import Cleap.Bridge.M206Lazy
 import Cleap.Bridge.M19Cert
 import Cleap.Bridge.M48Read
 import Cleap.Bridge.NegTableGen
@@ -34,7 +34,7 @@ guards. It needs the entry `guardsClash` in the table and can exclude every valu
 about that value only. A refusal names the first line that doesn't follow, also where a public number is large (step M107A).
 Where a number is itself a long computation, or the reason is some hundred generated lines deep, the reason can't be read, and no line is named. **Where the kernel stops at a limit, a reason is named only if the kernel proves it. Otherwise the command says that nothing is decided** (steps M128A, M139A). No finder of this command makes a derivation: they are always supplied.
 
-**The kernel's check** of a derivation works on rows without zeros (`M166Rows`, step M166A), and finds them in a tree, with functions written for the kernel (`M203Fast`, step M203A). It is proved equal to `confirm`, which the theorem states.
+**The kernel's check** of a derivation works on rows without zeros (`M166Rows`, step M166A), and finds them in a tree, with functions written for the kernel (`M203Fast`, step M203A). For the first 16 lines it looks a row up only when a line asks for it, so a wrong line there is refused before all rows are made (`M206Lazy`, step M206A). It is proved equal to `confirm`, which the theorem states.
 
 **Reading the evidence.** A derivation that is written out is read from its syntax, and its term is the one that Lean's elaborator gives (`M176Written`, step M176A). All other evidence is elaborated by Lean.
 
@@ -196,17 +196,25 @@ def computed (f g ofF ofG : Name) (r : Asked) (w : Expr) : MetaM (M128Verdict.Ve
 def rowsChecked : Asked → Expr → MetaM (M128Verdict.Verdict Exception) :=
   computed ``M166Rows.confirmRows ``M166Rows.confirmRowsAny ``M166Rows.confirm_of_rows ``M166Rows.confirmAny_of_rows
 
-/-- **The command's check**: `confirmFast`, which keeps those rows in a tree (step M203A).
+/-- A check with step M203's functions, and `rowsChecked` in reserve.
 
-In a line that adds up very many rows it recurses about twice as deep as `rowsChecked`. So **where it stops at the recursion depth and the evidence has such a line, `rowsChecked` decides**, with the whole heartbeat limit again. What the command accepted before is then still accepted. The kernel says whether there is such a line, so the evidence may be a computation. Other stops at that depth, such as those of a public number that is counted, would come again, and that would double the time of the answer. Where a user sets the depth below Lean's ordinary limit, a few levels more can matter for any evidence, so there `rowsChecked` decides after every such stop. -/
-def checked (r : Asked) (w : Expr) : MetaM (M128Verdict.Verdict Exception) := do
-  match ← computed ``M203Fast.confirmFast ``M203Fast.confirmFastAny ``M203Fast.confirm_of_fast ``M203Fast.confirmAny_of_fast r w with
+In a line that adds up very many rows they recurse about twice as deep as `rowsChecked`. So **where the check stops at the recursion depth and the evidence has such a line, `rowsChecked` decides**, with the whole heartbeat limit again. What the command accepted before step M203A is then still accepted. The kernel says whether there is such a line, so the evidence may be a computation. Other stops at that depth, such as those of a public number that is counted, would come again, and that would double the time of the answer. Where a user sets the depth below Lean's ordinary limit, a few levels more can matter for any evidence, so there `rowsChecked` decides after every such stop. -/
+def withReserve (f g ofF ofG : Name) (r : Asked) (w : Expr) : MetaM (M128Verdict.Verdict Exception) := do
+  match ← computed f g ofF ofG r w with
   | .stopped limit e =>
     if limit == .depth then
       if maxRecDepth.get (← getOptions) < defaultMaxRecDepth then return ← rowsChecked r w
       if ← M128Verdict.holds (← mkEq (mkApp (mkConst ``M203Fast.longSum) w) (mkConst ``Bool.true)) (← mkEqRefl (mkConst ``Bool.true)) then return ← rowsChecked r w
     return .stopped limit e
   | v => return v
+
+/-- The check with `confirmFast`, which makes trees of all rows before it looks at the first line. The command had it from step M203A to step M206A. -/
+def treesChecked : Asked → Expr → MetaM (M128Verdict.Verdict Exception) :=
+  withReserve ``M203Fast.confirmFast ``M203Fast.confirmFastAny ``M203Fast.confirm_of_fast ``M203Fast.confirmAny_of_fast
+
+/-- **The command's check**: `confirmMixed`, which makes those trees only if the first 16 lines follow and there are more (step M206A). -/
+def checked : Asked → Expr → MetaM (M128Verdict.Verdict Exception) :=
+  withReserve ``M206Lazy.confirmMixed ``M206Lazy.confirmMixedAny ``M206Lazy.confirm_of_mixed ``M206Lazy.confirmAny_of_mixed
 
 /-- Why the evidence is refused, where that can be read. It is read from an equal term with the public numbers written out, where there is one: `Meta` counts a unary number, and stops at some hundred.
 `.error`: the reading failed or stopped at a limit of its own, which says nothing about the evidence. An interruption is thrown on. -/

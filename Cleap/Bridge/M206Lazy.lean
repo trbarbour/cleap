@@ -1,16 +1,15 @@
 import Cleap.Bridge.M203Fast
 
 /-!
-# Cleap.Bridge.M206Lazy: a check that reads only the rows that a line asks for (step M206, a study)
+# Cleap.Bridge.M206Lazy: the kernel's check, which reads only the rows that a line asks for, for the first lines (steps M206, M206A)
 
-doc/TASK-LEAN-AFTER-1570.md M206; doc/reports/REPORT-M206.md. `M203Fast` walks through all rows of the request, to choose the depth of its trees and to make them, before it looks at the first line. So evidence with a wrong first line is refused later than by the check before it.
+doc/TASK-LEAN-AFTER-1570.md M206; doc/reports/REPORT-M206.md, REPORT-M206A.md. `#logic_neg_confirm` has the kernel compute `confirmMixed` since step M206A. `M203Fast` walks through all rows of the request, to choose the depth of its trees and to make them, before it looks at the first line. So evidence with a wrong first line is refused later than by the check before it.
 
 * `atL`: a thing of a list by its position, found by halving. **It is the list's, for each depth and position** (`atL_eq`), so nothing has to be counted before, and no other check stands behind it.
-* `linesL`, `checkL`, `confirmLazy`, `confirmLazyAny`: step M203's check with that lookup. `confirmLazy_eq`, `confirmLazyAny_eq`: **they are step M19's**, for each evidence, right or wrong.
+* `linesM`, `checkM`, `confirmMixed`, `confirmMixedAny`: the first `ahead` lines with that lookup, and the others with step M203's trees, which are made only if the first lines follow. `confirmMixed_eq`, `confirmMixedAny_eq`: **they are step M19's**, for each evidence, right or wrong.
 
 The halves aren't kept in a term. The kernel keeps what `dropF xs k` is, for the same `xs` and `k`, so each half is walked through once.
-
-**No public command reads this module.**
+The form that looks every row up so, for a comparison, is in `M206Every`.
 -/
 
 namespace Cleap.Bridge.M206Lazy
@@ -92,18 +91,6 @@ theorem srcL_eq (n d : Nat) (rs : List Thin) (ls : List ThinLine) (b : Nat) (s :
     | true => rw [ite_eq_left (Nat.blt_eq.mp h)]; rfl
     | false => rw [ite_eq_right fun e => by rw [Nat.blt_eq.mpr e] at h; cases h]; rfl
 
-/-- Whether the lines from number `i` on follow. It ends at the first that doesn't. -/
-noncomputable def linesL (n d : Nat) (rs : List Thin) (ls all : List ThinLine) : Nat → Bool :=
-  List.rec (motive := fun _ => Nat → Bool) (fun _ => true) (fun l _ ih i => bif lineF (srcL n d rs ls i) l then ih (Nat.succ i) else false) all
-
-theorem linesL_eq (n d : Nat) (rs : List Thin) (ls : List ThinLine) : ∀ (i : Nat) (part : List ThinLine), linesL n d rs ls part i = (rowFirst n rs ls i part).isNone
-  | _, [] => rfl
-  | i, l :: part => by
-    show (bif lineF (srcL n d rs ls i) l then linesL n d rs ls part (i + 1) else false) =
-      (match thinWrong n (rowFind n rs ls i) l with | some w => some (Refused.line i w) | none => rowFirst n rs ls (i + 1) part).isNone
-    rw [lineF_eq (n := n) (srcL_eq n d rs ls i), linesL_eq n d rs ls (i + 1) part]
-    cases thinWrong n (rowFind n rs ls i) l <;> rfl
-
 theorem lengthF_eq {α : Type} : ∀ xs : List α, lengthF xs = xs.length
   | [] => rfl
   | _ :: xs => congrArg Nat.succ (lengthF_eq xs)
@@ -118,19 +105,6 @@ theorem lastL_eq (n d : Nat) (rs : List Thin) (E : ThinDerivation) : lastL n d r
   cases rowFind n rs E.lines E.lines.length E.last with
   | error => rfl
   | ok r => show (thinEnds r).isNone = ((thinEnds r).map Refused.last).isNone; cases thinEnds r <;> rfl
-
-/-- `checkRowsWith`. Lines of another width are left to `dense`, as there. -/
-noncomputable def checkL (d n : Nat) (rs : List Thin) (D : Derivation) (dense : Bool) : Bool :=
-  Option.rec (motive := fun _ => Bool) dense (fun ls => bif linesL n d rs ls ls 0 then lastL n d rs ls D.last else false) (thinLines (scanFast n) D.lines)
-
-theorem checkL_eq (d n : Nat) (rs : List Thin) (D : Derivation) (dense : Option Refused) : checkL d n rs D dense.isNone = (checkRowsWith (scanFast n) n rs D dense).isNone := by
-  unfold checkL checkRowsWith
-  cases thinLines (scanFast n) D.lines with
-  | none => rfl
-  | some ls =>
-    show (bif linesL n d rs ls ls 0 then lastL n d rs ls D.last else false) = (rowCheck n rs ⟨ls, D.last⟩).isNone
-    rw [linesL_eq, lastL_eq n d rs ⟨ls, D.last⟩, rowCheck_none]
-    cases (rowFirst n rs ls 0 ls).isNone <;> rfl
 
 /-! ## The first lines so, and the rest with trees -/
 
@@ -182,32 +156,6 @@ variable {Γ : Ctx} {a : Ty} (tbl : Table libXV.Root) (ρ : Env Γ) (e : Tm Γ a
 /-- How often a list is halved: a position below 1,024 is found in ten steps. No theorem asks for it. -/
 def halvings : Nat := 10
 
-/-- `okRows`. -/
-noncomputable def okLazy : Evidence → Bool
-  | .guards D => checkL halvings (guardRowsF ρ e).1 (guardRowsF ρ e).2 D (check (system (numIx ρ) 0 e).1 (system (numIx ρ) 0 e).2 D).isNone
-  | .value D => checkL halvings (valueRowsF ρ e v).1 (valueRowsF ρ e v).2 D (check (valueSystem ρ e v).1 (valueSystem ρ e v).2 D).isNone
-  | w => w.ok ρ e v
-
-theorem okLazy_eq : okLazy ρ e v w = w.ok ρ e v := by
-  refine Eq.trans ?_ (okRows_eq ρ e v w)
-  cases w with
-  | rule | sum => rfl
-  | guards D => unfold okLazy okRows checkGuardRows guardRowsF; dsimp only; rw [checkL_eq, rowsF_eq]
-  | value D => unfold okLazy okRows checkValueRows valueRowsF guardRowsF; dsimp only; rw [checkL_eq, rowsF_eq]
-
-noncomputable def confirmLazy : Bool := decide (w.root ∈ tbl.names) && okLazy ρ e v w
-noncomputable def confirmLazyAny : Bool := decide (w.scope = .noResult) && confirmLazy tbl ρ e .bot w
-
-/-- **They are step M19's `confirm` and `confirmAny`**, for every request and all evidence. -/
-theorem confirmLazy_eq : confirmLazy tbl ρ e v w = confirm tbl ρ e v w := by unfold confirmLazy confirm; rw [okLazy_eq]
-theorem confirmLazyAny_eq : confirmLazyAny tbl ρ e w = confirmAny tbl ρ e w := by unfold confirmLazyAny confirmAny; rw [confirmLazy_eq]
-
-variable {tbl ρ e v w}
-theorem confirm_of_lazy (h : confirmLazy tbl ρ e v w = true) : confirm tbl ρ e v w = true := (confirmLazy_eq ..).symm.trans h
-theorem confirmAny_of_lazy (h : confirmLazyAny tbl ρ e w = true) : confirmAny tbl ρ e w = true := (confirmLazyAny_eq ..).symm.trans h
-
-variable (tbl ρ e v w)
-
 /-- How many lines are checked before the trees are made. -/
 def ahead : Nat := 16
 
@@ -227,7 +175,7 @@ theorem okMixed_eq : okMixed ρ e v w = w.ok ρ e v := by
 noncomputable def confirmMixed : Bool := decide (w.root ∈ tbl.names) && okMixed ρ e v w
 noncomputable def confirmMixedAny : Bool := decide (w.scope = .noResult) && confirmMixed tbl ρ e .bot w
 
-/-- **They too are step M19's.** -/
+/-- **They are step M19's `confirm` and `confirmAny`**, for every request and all evidence. -/
 theorem confirmMixed_eq : confirmMixed tbl ρ e v w = confirm tbl ρ e v w := by unfold confirmMixed confirm; rw [okMixed_eq]
 theorem confirmMixedAny_eq : confirmMixedAny tbl ρ e w = confirmAny tbl ρ e w := by unfold confirmMixedAny confirmAny; rw [confirmMixed_eq]
 
