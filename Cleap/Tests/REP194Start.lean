@@ -181,25 +181,46 @@ noncomputable def imageOf (t n : Nat) : Nat := digit images% (Nat.add (Nat.mul 1
 
 theorem masks_right : ((List.range 1957).all fun n => Nat.beq (maskOf n) (mask S₆ (wordOf n))) = true := by decide +kernel
 
-theorem rows_right : ((List.range 1957).all fun n => Absent.same (rowOf n) (row S₆ wordOf n)) = true := by decide +kernel
+/-- Whether 700 rows from `i` on are right, as far as there are words. -/
+noncomputable def rowsFrom (i : Nat) : Bool := (List.range 700).all fun n =>
+  when% (Nat.blt (i + n) 1957) (Absent.same (rowOf (i + n)) (row S₆ wordOf (i + n))) true
 
-/-- Whether three parts of the table of the images are right. -/
-noncomputable def images (t : Nat) : Bool := [t, t + 1, t + 2].all fun t => (List.range 1957).all fun n =>
+theorem rows₀ : rowsFrom 0 = true := by decide +kernel
+theorem rows₁ : rowsFrom 700 = true := by decide +kernel
+theorem rows₂ : rowsFrom 1400 = true := by decide +kernel
+
+theorem rows_right : ∀ n < 1957, Absent.same (rowOf n) (row S₆ wordOf n) = true := fun n hn => by
+  have go {i : Nat} (h : rowsFrom i = true) (h₁ : i ≤ n) (h₂ : n < i + 700) : Absent.same (rowOf n) (row S₆ wordOf n) = true := by
+    have := List.all_eq_true.mp h (n - i) (List.mem_range.mpr (by omega))
+    rw [Nat.add_sub_cancel' h₁, Nat.blt_eq.mpr hn] at this; exact this
+  rcases Nat.lt_or_ge n 700 with h | h
+  · exact go rows₀ (Nat.zero_le _) (by omega)
+  · rcases Nat.lt_or_ge n 1400 with h' | h'
+    · exact go rows₁ h h'
+    · exact go rows₂ h' (by omega)
+
+/-- Whether two parts of the table of the images are right. -/
+noncomputable def images (t : Nat) : Bool := [t, t + 1].all fun t => (List.range 1957).all fun n =>
   Nat.beq (imageOf t n) (code S₆ (turn t (wordOf n)))
 
 theorem images₀ : images 0 = true := by decide +kernel
-theorem images₃ : images 3 = true := by decide +kernel
+theorem images₂ : images 2 = true := by decide +kernel
+theorem images₄ : images 4 = true := by decide +kernel
 theorem images₆ : images 6 = true := by decide +kernel
-theorem images₉ : images 9 = true := by decide +kernel
+theorem images₈ : images 8 = true := by decide +kernel
+theorem images₁₀ : images 10 = true := by decide +kernel
 
 theorem images_right : ∀ t < 12, ∀ n < 1957, Nat.beq (imageOf t n) (code S₆ (turn t (wordOf n))) = true := fun t ht n hn => by
-  have go {i : Nat} (h : images i = true) (m : t ∈ [i, i + 1, i + 2]) :=
+  have go {i : Nat} (h : images i = true) (m : t ∈ [i, i + 1]) :=
     List.all_eq_true.mp (List.all_eq_true.mp h t m) n (List.mem_range.mpr hn)
-  rcases (by decide : ∀ t < 12, t ∈ [0, 1, 2] ∨ t ∈ [3, 4, 5] ∨ t ∈ [6, 7, 8] ∨ t ∈ [9, 10, 11]) t ht with m | m | m | m
+  rcases (by decide : ∀ t < 12, t ∈ [0, 1] ∨ t ∈ [2, 3] ∨ t ∈ [4, 5] ∨ t ∈ [6, 7] ∨ t ∈ [8, 9] ∨ t ∈ [10, 11]) t ht with
+    m | m | m | m | m | m
   · exact go images₀ m
-  · exact go images₃ m
+  · exact go images₂ m
+  · exact go images₄ m
   · exact go images₆ m
-  · exact go images₉ m
+  · exact go images₈ m
+  · exact go images₁₀ m
 
 /-! ## The course -/
 
@@ -210,7 +231,7 @@ theorem right_ {data sets : Nat → Nat} (h : ∀ i, sets i = together ((course 
   mask_ n hn := Nat.eq_of_beq_eq_true (List.all_eq_true.mp masks_right n (List.mem_range.mpr hn))
   rows n := by
     by_cases hn : n < 1957
-    · exact Absent.same_iff.mp (List.all_eq_true.mp rows_right n (List.mem_range.mpr hn))
+    · exact Absent.same_iff.mp (rows_right n hn)
     · have e : Nat.blt n 1957 = false := Bool.eq_false_iff.mpr fun h => hn (Nat.blt_eq.mp h)
       show rowOf n = row S₆ wordOf n
       unfold rowOf Shared.row
