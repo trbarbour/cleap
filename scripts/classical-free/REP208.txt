@@ -1,0 +1,8 @@
+# Step REP208 (doc/TASK-LEAN-AFTER-1635.md): four absent lists with at most one common field.
+Cleap/Bridge/REP208Sets.lean
+Cleap/Tests/REP208Check.lean
+Cleap/Tests/REP208Fields.lean
+Cleap/Tests/REP208Group.lean
+Cleap/Tests/REP208LessonsA.lean
+Cleap/Tests/REP208LessonsB.lean
+Cleap/Tests/REP208LessonsC.lean
