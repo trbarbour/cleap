@@ -46,18 +46,18 @@ example : run 1000 2 [⟨⟨1000, 0⟩, none⟩, ⟨⟨500, 0⟩, none⟩] (.sin
 
 /-! ## The bound for the command
 
-Three alternatives with an equal part of 400 each, of 1,200. `M186Policy.total` counts every piece of work, and `Load.all` is 0 for one without an equal part. -/
+Three alternatives with an equal part of 400 each, of 1,200. `M186Policy.total` counts every piece of work. `Load.all` is 0 for one without an equal part, and `Load.parts` is 2 for the check of a found result (step M220A). -/
 
 open Cleap.Bridge.M186Policy (total shares)
 
-/-- **It is reached** for one alternative after the other, a found result whose check fails, and one search that is over by 5: the limit, and an equal part for each piece after the first. -/
-example : total 1200 [⟨3, 1200, 0⟩, ⟨3, 400, 0⟩, ⟨3, 400, 5⟩, ⟨3, 400, 0⟩] 0 = 1200 + 3 * 400 + 5 := by decide
+/-- **It is reached** for one alternative after the other, two found results whose checks fail, and one search that is over by 5: the limit, and for each piece after the first its one or two equal parts. -/
+example : total 1200 [⟨3, 1200, 0, 1⟩, ⟨3, 800, 0, 2⟩, ⟨3, 400, 5, 1⟩, ⟨3, 800, 0, 2⟩] 0 = 1200 + 5 * 400 + 5 := by decide
 
 /-- **With a second reading** of the query (step M202A), here a round of two alternatives after the reading: the parts of the new round are larger, since fewer share the limit. -/
-example : total 1200 [⟨3, 1200, 0⟩, ⟨3, 400, 0⟩, ⟨2, 600, 0⟩, ⟨2, 600, 0⟩, ⟨2, 600, 0⟩] 0 = 1200 + shares 1200 [⟨3, 0, 0⟩, ⟨2, 0, 0⟩, ⟨2, 0, 0⟩, ⟨2, 0, 0⟩] := by decide
+example : total 1200 [⟨3, 1200, 0, 1⟩, ⟨3, 400, 0, 1⟩, ⟨2, 600, 0, 1⟩, ⟨2, 1200, 0, 2⟩, ⟨2, 600, 0, 1⟩] 0 = 1200 + shares 1200 [⟨3, 0, 0, 1⟩, ⟨2, 0, 0, 1⟩, ⟨2, 0, 0, 2⟩, ⟨2, 0, 0, 1⟩] := by decide
 
 /-- What is checked one by one has only what is left. -/
-example : total 1200 [⟨3, 1200, 0⟩, ⟨0, 9999, 0⟩] 0 = 1200 := by decide
+example : total 1200 [⟨3, 1200, 0, 1⟩, ⟨0, 9999, 0, 1⟩] 0 = 1200 := by decide
 
 /-! ## The copy gives the command's reply -/
 

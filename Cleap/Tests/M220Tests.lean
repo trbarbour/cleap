@@ -62,7 +62,7 @@ def told (r : Rule) (thousand : Nat) (e : Term) : TermElabM Unit := do
   let lines := (← notes.get).toList.filter fun (p, _) => match p with | .single _ | .search (_ + 1) => false | _ => true
   logInfo ("\n".intercalate (lines.map (fun (p, s) => s!"{(repr p).pretty.replace "Cleap.Bridge.M197Found.Piece." ""}: {s}") ++ (reply.text.splitOn "\n").filter (·.startsWith "has a result")))
 
-/-! **At 11,000 the command's rule loses the table's answer, and here the check gives it.** -/
+/-! **At 11,000 the rule of step M197A loses the table's answer, and here the check gives it.** -/
 
 /--
 info: search 0: yes
@@ -79,6 +79,14 @@ has a result: 0, by alternative 1 of 8, with x5 = 9, x4 = 1, x3 = 0, x2 = 0, x1 
 -/
 #guard_msgs in
 run_elab do told spare 11000 (← `(fall.replyAny (Request.any (fall.input 1)) runF))
+
+/-! **The command has the same answer since step M220A**: the alternative's result, and not the table's. -/
+
+/-- info: has a result: 0, by alternative 1 of 8, with x5 = 9, x4 = 1, x3 = 0, x2 = 0, x1 = 122 and x0 = 0 -/
+#guard_msgs in
+run_elab do
+  let a ← NegShow.ask (← `(fall.replyAny (Request.any (fall.input 1)) runF)) NegFind.findCmd
+  logInfo ((← fresh <| limited 11000 <| Cleap.Tests.M186Tests.command a (fun _ => pure ())).text.splitOn "\n").head!
 
 /-! With still less, two parts aren't enough either, and the table has too little with any rule. -/
 
