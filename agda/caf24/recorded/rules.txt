@@ -1,0 +1,12 @@
+ok      at once: a job that ends when another starts has left
+ok      at once: two that overlap by a second
+ok      at once: what ran before or after doesn't count
+ok      while a job waited: from a minute after it could start until it did
+ok      an ordinary start is no wait
+ok      beside: another run's study job while this one's roots still ran
+ok      beside: a run without study jobs doesn't count, nor one that starts when this one ends
+ok      the first attempt alone has its shares
+ok      a trigger: at it and not below
+ok      a median with its range
+ok      no run is no verdict
+11 of 11 as expected

@@ -1,0 +1,14 @@
+518 jobs of 37 runs: seen over said, median 1.06, 0.90 to 1.27
+tree	files	study jobs	longest, median	nine tenths	runs with 1,600 s or more
+before the round	3,458	14	1,251	1,342	0.0%
+before the round	3,458	17	1,150	1,258	0.0%
+after it	3,637	14	1,329	1,424	0.2%
+after it	3,637	17	1,205	1,308	0.0%
+one round more	3,816	14	1,397	1,493	1.0%
+one round more	3,816	17	1,259	1,360	0.0%
+two	3,995	14	1,476	1,577	6.2%
+two	3,995	17	1,322	1,429	0.3%
+three	4,174	14	1,549	1,654	26.0%
+three	4,174	17	1,389	1,510	1.9%
+seen before the round's last third, under 3,500 files: 25 runs, longest study job 1,282 (1,201 to 1,431)
+seen from 3,600 files on: 7 runs, longest study job 1,318 (1,274 to 1,453)

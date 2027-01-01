@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """The Agda check in CI since PR 1632: three shares of the roots, 14 study jobs (step CAF24; doc/reports/REPORT-CAF24.md).
 
-    observe.py rules       the analysis on small made-up runs with known answers
-    observe.py runs        each run: waiting, setup, longest jobs, machine time, what ran beside it, and what reaches a trigger
-    observe.py replay      the runs against CAF23's replay
-    observe.py read DIR    makes recorded/{runs,jobs,shards,others}.tsv from what caf17/collect.sh put into DIR
+    watch.py rules     the analysis on small made-up runs with known answers
+    watch.py runs      each run: waiting, setup, longest jobs, machine time, what ran beside it, and what reaches a trigger
+    watch.py replay    the runs against CAF23's replay
+    watch.py ahead     the next rounds, by that replay corrected with these runs: a calculation
+    watch.py read DIR  makes recorded/{runs,jobs,shards,others}.tsv from what caf17/collect.sh put into DIR. Jobs of
+                         earlier runs may lie in DIR/jobs too: a long one may still have held machines
 
 Times are GitHub's own. Nothing here asks GitHub, runs Agda or changes a file outside recorded/. Exit codes: 0 as expected, 1 not, 2 no verdict.
 """
@@ -42,6 +44,10 @@ SHARES: Final = 3
 FILES: Final = 3600
 SLOW: Final = 1600
 WAITS: Final = 60           # seconds: a longer wait isn't the ordinary start of a machine
+BASE: Final = "d9903a84b871aaf2d4d1d959928b16f54725d6b1"        # PR 1632
+AFTER: Final = "3a96df949173d7534a39a741414fbe384f462b2f"       # all twenty packages of the round are in
+NEWEST: Final = "CA37"
+LAST: Final = 37
 SAID: Final = {0: "CAF23's base", 1: "one round after it", 2: "two rounds"}
 
 
@@ -52,9 +58,13 @@ def records() -> tuple[list[Run], list[Seen]]:
 
 
 def others() -> list[Job]:
-    """The jobs of our other workflows, which take machines too."""
-    with (RECORDED / "others.tsv").open(encoding="utf-8", newline="") as f:
-        return [Job(r["job"], int(r["attempt"]), int(r["created"]), int(r["started"]), int(r["ended"]), r["result"]) for r in csv.DictReader(f, delimiter="\t")]
+    """The jobs of runs without study jobs and of our other workflows, which take machines too."""
+    return [Job(r["job"], int(r["attempt"]), int(r["created"]), int(r["started"]), int(r["ended"]), r["result"]) for r in rows("others.tsv")]
+
+
+def rows(name: str) -> list[dict[str, str]]:
+    with (RECORDED / name).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
 
 
 def roots_of(run: Run) -> dict[str, Job]:
@@ -108,6 +118,7 @@ class Line:
     setup: float            # of a study job: the toolchain and the sources, before its first directory; the median of the 14
     study: tuple[str, int]  # the longest one
     roots: tuple[int, ...]
+    other: tuple[str, int]  # the longest of the other Agda jobs, which are short as a rule
     agda: float             # machine minutes of the Agda jobs, first attempt
     again: float            # and of what ran again
     verdict: int | None     # seconds until `all green`
@@ -123,7 +134,8 @@ def line(x: Seen, runs: Sequence[Run], more: Sequence[Job]) -> Line:
     again = [j for j in ends.used(x.run) if j.attempt > 1 and j.kind.startswith("agda") and j.ended is not None]
     done = [j.ended for j in run.jobs if j.name == ends.VERDICT and j.ended is not None]
     return Line(x.size, max(ends.wait(run, j) for j in agda_of(run)), statistics.median(s.tools + s.sources for s in x.shards.values()), study,
-                tuple(j.seconds for _, j in sorted(roots_of(run).items())), sum(j.seconds for j in agda_of(run)) / 60, sum(j.seconds for j in again) / 60,
+                tuple(j.seconds for _, j in sorted(roots_of(run).items())),
+                max(((j.name, j.seconds) for j in agda_of(run) if not j.study and j.kind == "agda"), key=lambda p: p[1]), sum(j.seconds for j in agda_of(run)) / 60, sum(j.seconds for j in again) / 60,
                 done[0] - run.created if done else None, len(beside(run, runs)), most_at_once(every, *span(run)), running(every, run))
 
 
@@ -148,20 +160,27 @@ def show_runs() -> int:
     print(f"{len(seen)} runs with {STUDIES} study jobs and {SHARES} shares, {clock(seen[0].run.created)} to {clock(seen[-1].run.created)} UTC: "
           + ", ".join(f"{n} {w}" for w, n in sorted(Counter(ends.unfit(first(x.run)) or "used" for x in seen).items())) + f"; started again: {sum(x.run.attempts > 1 for x in seen)}")
     print("not successful: " + ("; ".join(f"{x.run.run} {j.name} {j.result} after {j.seconds:,} s" for x in seen for j in agda_of(x.run) if j.result != "success") or "none"))
-    print("\nrun\tsort\tfiles\tlongest wait\tsetup, median\tlongest study job\tseconds\troots 1\troots 2\troots 3\tAgda machine minutes\tagain\tverdict after\tother Agda runs at the time\tjobs of ours at once\tand while one waited")
+    print("\nrun\tsort\tfiles\tlongest wait\tsetup, median\tlongest study job\tseconds\troots 1\troots 2\troots 3\tlongest other\tseconds\tAgda machine minutes\tagain\tverdict after\tother Agda runs at the time\tjobs of ours at once\tand while one waited")
     lines = [(x, line(x, runs, more)) for x in good]
     for x, n in lines:
-        print("\t".join([x.run.run, x.run.source, f"{n.files:,}", str(n.waited), f"{n.setup:.0f}", n.study[0][6:-1], f"{n.study[1]:,}", *(f"{r:,}" for r in n.roots), f"{n.agda:.0f}", f"{n.again:.0f}",
+        print("\t".join([x.run.run, x.run.source, f"{n.files:,}", str(n.waited), f"{n.setup:.0f}", n.study[0][6:-1], f"{n.study[1]:,}", *(f"{r:,}" for r in n.roots), n.other[0][6:-1], f"{n.other[1]:,}", f"{n.agda:.0f}", f"{n.again:.0f}",
                          f"{n.verdict:,}" if n.verdict is not None else "none", str(n.others), str(n.at_once), "{} to {}".format(*n.while_waiting) if n.while_waiting else ""]))
     print("\nmedian and range\truns\tfiles\tlongest wait\tsetup\tlongest study job\tlongest share\tAgda machine minutes\tverdict after")
-    for what, mine in (("alone", [n for _, n in lines if not n.others]), ("beside another Agda run", [n for _, n in lines if n.others]), ("all", [n for _, n in lines])):
+    kind: list[tuple[str, Callable[[Line], bool]]] = [
+        ("no other Agda run at the time", lambda n: n.others == 0), ("one or two", lambda n: 1 <= n.others <= 2), ("three or four", lambda n: 3 <= n.others <= 4), ("five or six", lambda n: n.others >= 5),
+        ("under 3,500 files", lambda n: n.files < 3500), ("3,500 to 3,599", lambda n: 3500 <= n.files < FILES), ("from 3,600 on", lambda n: n.files >= FILES), ("all", lambda n: True)]
+    for what, mine in ((what, [n for _, n in lines if of(n)]) for what, of in kind):
         print("\t".join([what, str(len(mine)), *(middle(v) for v in ([n.files for n in mine], [n.waited for n in mine], [n.setup for n in mine], [n.study[1] for n in mine], [max(n.roots) for n in mine],
                                                                      [n.agda for n in mine], [n.verdict for n in mine if n.verdict is not None]))]))
-    kinds = Counter(max([("a study job", n.study[1]), ("a share of the roots", max(n.roots))], key=lambda p: p[1])[0] for _, n in lines)
-    print("\nthe longest Agda job was " + ", ".join(f"{k} in {v}" for k, v in sorted(kinds.items())) + f"; a wait of over {WAITS} s in {sum(n.waited > WAITS for _, n in lines)} of {len(lines)} runs")
+    kinds = Counter(max([("a study job", n.study[1]), ("a share of the roots", max(n.roots)), (n.other[0], n.other[1])], key=lambda p: p[1])[0] for _, n in lines)
+    apart = [max(n.roots) / min(n.roots) - 1 for _, n in lines]
+    nine = [shards.place([n.study[1] for _, n in lines if (n.files < 3500) == small], 0.9) for small in (True, False)]
+    print(f"\nnine tenths of the longest study jobs are at most {nine[0]:,} s under 3,500 files and {nine[1]:,} from there on; the longest share of a run took {statistics.median(apart):.0%} more than the shortest in the median, {max(apart):.0%} at the most")
+    print("longest study job: " + ", ".join(f"{name[6:-1]} {k}" for name, k in Counter(n.study[0] for _, n in lines).most_common()))
+    print("the longest Agda job was " + ", ".join(f"{k} in {v}" for k, v in sorted(kinds.items())) + f"; a wait of over {WAITS} s in {sum(n.waited > WAITS for _, n in lines)} of {len(lines)} runs")
     print("at a trigger: " + ("; ".join(f"{x.run.run} {w}" for x in seen for w in reached(0 if ends.unfit(first(x.run)) else x.size, {j.name: j.seconds for j in agda_of(x.run)})) or "none") + ". A job counts also where another one of its run failed")
     if good:
-        t = [shards.known(max(n.study[1], *n.roots)) for _, n in lines]
+        t = [shards.known(max(n.study[1], n.other[1], *n.roots)) for _, n in lines]
         sure = shards.limits(t, 0.5)
         print(f"the longest Agda job of a run: median {statistics.median(x.low for x in t):,.0f}, which with 95% certainty is " + (f"{sure.low:,.0f} to {sure.high:,.0f}" if sure.low > 0 and sure.high < 1e9 else f"not known any closer from {len(t)} runs")
               + f". If none of {len(t)} reached {SLOW:,} s, the share of runs that do is under {1 - 0.05 ** (1 / len(t)):.0%} with the same certainty, if the runs are independent")
@@ -191,6 +210,30 @@ def show_replay() -> int:
         whole.append(max(jobs.values()) / max(said.values()))
         print(f"{x.run.run}\t{x.size:,}\t{max(jobs.values()):,}\t{max(said.values()):,.0f}\t{whole[-1]:.2f}\t{statistics.median(each):.2f}\t{min(each):.2f}\t{max(each):.2f}")
     print(f"longest study job, seen over said: median {statistics.median(whole):.2f}, {min(whole):.2f} to {max(whole):.2f}")
+    return 0
+
+
+def show_ahead() -> int:
+    """The next rounds, by CAF22's model with what these runs showed: their machines, and how far each of their jobs was from the model."""
+    _, seen = records()
+    good = usable(seen)
+    model = eleven.model()
+    errors = tuple(sorted(eleven.study_jobs(x)[n] / model.said(s) for x in good for n, s in x.shards.items()))
+    luck = Luck(tuple(sorted(s.sources for x in good for s in x.shards.values())), errors, 30, model.rest)
+    print(f"{len(errors)} jobs of {len(good)} runs: seen over said, median {statistics.median(errors):.2f}, {errors[0]:.2f} to {errors[-1]:.2f}")
+    print(f"tree\tfiles\tstudy jobs\tlongest, median\tnine tenths\truns with {SLOW:,} s or more")
+    sizes = [(name, revision, later) for name, revision, later in (("before the round", BASE, 0), ("after it", AFTER, 0), ("one round more", AFTER, 1), ("two", AFTER, 2), ("three", AFTER, 3))]
+    size = statistics.fmean(n for g, n in eleven.files_at(AFTER).items() if g.startswith(NEWEST))
+    for name, revision, later in sizes:
+        count = eleven.files_at(revision)
+        groups = [*count, *limit.rounds(LAST, later)]
+        more = later * 20 * size
+        for jobs in (STUDIES, 17):
+            c = clocks(split.deal(groups, jobs), {g: model.seconds.get(g, model.new) for g in groups}, jobs)
+            print(f"{name}\t{sum(count.values()) + more:,.0f}\t{jobs}\t{luck.longest(c, 0.5):,}\t{luck.longest(c, 0.9):,}\t{1 - luck.in_time(c, SLOW):.1%}")
+    small, large = [x for x in good if x.size < 3500], [x for x in good if x.size >= 3600]
+    for name, xs in (("seen before the round's last third, under 3,500 files", small), ("seen from 3,600 files on", large)):
+        print(f"{name}: {len(xs)} runs, longest study job {middle([max(eleven.study_jobs(x).values()) for x in xs])}")
     return 0
 
 
@@ -225,12 +268,14 @@ def read(place: Path) -> int:
     RECORDED.mkdir(exist_ok=True)
     with replaced.object(shards, "RECORDED", RECORDED):
         code = shards.read(place) or 0
-    lines = ["run\tworkflow\tattempt\tjob\tcreated\tstarted\tended\tresult"]
-    for r in sorted(map(json.loads, (place / "runs.jsonl").read_text(encoding="utf-8").splitlines()), key=lambda r: int(r["id"])):
-        jobs = place / f"jobs/{r['id']}.jsonl"
-        for j in map(json.loads, jobs.read_text(encoding="utf-8").splitlines()) if r["name"] != "CI" and jobs.exists() else ():
-            if j["conclusion"] != "skipped" and j["started_at"] and j["completed_at"]:
-                lines.append("\t".join(map(str, (r["id"], r["name"], j["run_attempt"], j["name"], *(ends.second(j[k]) for k in ("created_at", "started_at", "completed_at")), j["conclusion"]))))
+    # Every other job that had a machine in this time, of whatever workflow, for a job waits when all of ours together are too many.
+    known = {r["run"] for r in rows("jobs.tsv")}
+    begin = min(int(r["created"]) for r in rows("runs.tsv"))
+    lines = ["run\tattempt\tjob\tcreated\tstarted\tended\tresult"]
+    for path in sorted((place / "jobs").glob("*.jsonl")):
+        for j in map(json.loads, path.read_text(encoding="utf-8").splitlines()) if path.stem not in known else ():
+            if j["conclusion"] != "skipped" and j["started_at"] and j["completed_at"] and ends.second(j["completed_at"]) > begin:
+                lines.append("\t".join(map(str, (path.stem, j["run_attempt"], j["name"], *(ends.second(j[k]) for k in ("created_at", "started_at", "completed_at")), j["conclusion"]))))
     (RECORDED / "others.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return code
 
@@ -238,7 +283,7 @@ def read(place: Path) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
-    commands: Mapping[str, Callable[[], int]] = {"rules": rules, "runs": show_runs, "replay": show_replay}
+    commands: Mapping[str, Callable[[], int]] = {"rules": rules, "runs": show_runs, "replay": show_replay, "ahead": show_ahead}
     for c in commands:
         sub.add_parser(c)
     sub.add_parser("read").add_argument("place", type=Path)
