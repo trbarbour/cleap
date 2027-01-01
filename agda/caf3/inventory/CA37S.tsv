@@ -1,0 +1,14 @@
+# Step CA37S. ../gate.py explains the kinds.
+driver	ca37s/Main.agda	--cubical-compatible	prints what CA37S.Program says of each line, for the comparison, the counts and the times
+library	ca37s/ca37s.agda-lib	name: cleap-agda-ca37s; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37S/Client.agda	--safe --cubical-compatible
+core-root	clients/CA37S/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37S/Fair.agda	--safe --cubical-compatible
+support-root	clients/CA37S/Program.agda	--safe --cubical-compatible	gives the core primForce and its law, and the request reader; CA37D's client and the queues answer
+core-root	clients/CA37S/Published.agda	--safe --cubical-compatible
+core-root	clients/CA37S/Queues.agda	--safe --cubical-compatible
+core-root	clients/CA37S/Right.agda	--safe --cubical-compatible
+core-root	clients/CA37S/Stay.agda	--safe --cubical-compatible
+refused	test/refused/CA37S/KeptTooLong.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37S/LooksOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37S/StillOne.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,400 @@
+round,case,way,x up to,ms,bytes
+1,"not (8, 5)",old selection,40,1108.955,4285824528
+1,"four exclusions, none works",old selection,30,36.821,69961928
+1,forced by the target,"whole request, new",30,11.274,10685560
+1,"few branches, a long z","whole request, old",2,34.073,55376312
+1,"x is 1 and x is 2, and two exclusions",old selection,40,12.569,12239384
+1,"not (8, 5)",old selection,20,70.494,211086928
+1,the last pair excluded,old selection,30,811.104,2201030120
+1,"not (8, 5)",new selection,40,6.187,392368
+1,"four exclusions, none works",new selection,10,4.354,161872
+1,"three exclusions, the third selected",old selection,40,2061.861,4755970320
+1,"three exclusions, the third selected",new selection,160,7.064,3666192
+1,"x is 1 and x is 2, and two exclusions",new selection,10,4.906,130240
+1,"three exclusions, the third selected",old selection,20,99.196,285616800
+1,the last pair excluded,new selection,20,6.136,229488
+1,"not (8, 5)",old selection,30,376.810,1183249528
+1,"few branches, a long z","whole request, new",2,34.335,55295896
+1,"not (8, 5)",new selection,10,4.593,152112
+1,"x is 1 and x is 2, and two exclusions",old selection,20,6.124,1889944
+1,"three exclusions, the third selected",new selection,40,4.781,396216
+1,nothing,-,0,4.494,72520
+1,"x is 1 and x is 2, and two exclusions",new selection,40,4.699,259136
+1,the last pair excluded,new selection,40,5.255,488848
+1,the last pair excluded,old selection,20,116.922,360583240
+1,"x is 1 and x is 2, and two exclusions",old selection,10,6.587,411208
+1,the last pair excluded,new selection,160,8.827,5137024
+1,"four exclusions, none works",new selection,160,4.886,1174960
+1,"four exclusions, none works",new selection,40,3.795,292568
+1,"x is 1 and x is 2, and two exclusions",old selection,30,7.964,5512664
+1,"four exclusions, none works",old selection,10,6.901,4852568
+1,"four exclusions, none works",new selection,30,4.885,245088
+1,"three exclusions, the third selected",new selection,80,4.538,1076536
+1,the last pair excluded,old selection,10,15.380,19575512
+1,"three exclusions, the third selected",new selection,10,4.119,154760
+1,"four exclusions, none works",new selection,20,4.859,201592
+1,"x is 1 and x is 2, and two exclusions",new selection,20,3.860,158816
+1,"three exclusions, the third selected",old selection,30,428.079,1395754360
+1,"x is 1 and x is 2, and two exclusions",new selection,160,7.405,2070872
+1,"x is 1 and x is 2, and two exclusions",new selection,80,4.441,632576
+1,"four exclusions, none works",old selection,20,19.535,24818672
+1,the last pair excluded,new selection,30,5.065,340768
+1,the last pair excluded,new selection,80,4.267,1449168
+1,the last pair excluded,new selection,10,3.760,154960
+1,"not (8, 5)",new selection,20,3.712,206608
+1,"not (8, 5)",new selection,160,5.374,3657544
+1,the last pair excluded,old selection,40,2329.960,8235924200
+1,forced by the target,"one selection for 92 targets, old",30,9920.633,27942539096
+1,forced by the target,"whole request, old",30,832.973,2211375016
+1,"four exclusions, none works",new selection,80,5.817,522488
+1,"three exclusions, the third selected",new selection,20,5.732,209656
+1,"x is 1 and x is 2, and two exclusions",new selection,30,4.650,201776
+1,"four exclusions, none works",old selection,40,48.969,150204368
+1,"not (8, 5)",new selection,30,5.954,286688
+1,"not (8, 5)",old selection,10,10.833,15960712
+1,"not (8, 5)",new selection,80,5.545,1071088
+1,"three exclusions, the third selected",old selection,10,17.048,31821624
+1,forced by the target,"one selection for 92 targets, new",30,6494.924,25741839088
+1,"three exclusions, the third selected",new selection,30,5.004,290136
+2,forced by the target,"one selection for 92 targets, old",30,9520.396,27942539096
+2,forced by the target,"whole request, new",30,11.558,10685560
+2,"not (8, 5)",new selection,20,5.580,206608
+2,"not (8, 5)",new selection,30,5.202,286688
+2,forced by the target,"whole request, old",30,633.512,2211375016
+2,"three exclusions, the third selected",new selection,20,6.105,209656
+2,"not (8, 5)",new selection,160,8.748,3657544
+2,"x is 1 and x is 2, and two exclusions",new selection,40,6.215,259136
+2,"x is 1 and x is 2, and two exclusions",old selection,10,5.276,411208
+2,the last pair excluded,new selection,80,7.923,1449168
+2,the last pair excluded,old selection,30,718.013,2201030120
+2,"four exclusions, none works",old selection,40,53.140,150204368
+2,the last pair excluded,new selection,20,6.269,229488
+2,"x is 1 and x is 2, and two exclusions",new selection,30,4.467,201776
+2,"not (8, 5)",old selection,10,13.230,15960712
+2,"four exclusions, none works",new selection,40,4.871,292568
+2,"x is 1 and x is 2, and two exclusions",new selection,160,6.697,2070872
+2,"three exclusions, the third selected",new selection,40,4.899,396216
+2,"three exclusions, the third selected",new selection,30,5.054,290136
+2,"four exclusions, none works",old selection,10,8.140,4852568
+2,"few branches, a long z","whole request, old",2,46.104,55376312
+2,"four exclusions, none works",old selection,20,18.802,24818672
+2,"three exclusions, the third selected",old selection,40,1496.137,4755970320
+2,"x is 1 and x is 2, and two exclusions",new selection,10,4.800,130240
+2,the last pair excluded,new selection,40,5.234,488848
+2,"x is 1 and x is 2, and two exclusions",old selection,40,11.294,12239384
+2,"four exclusions, none works",new selection,80,5.586,522488
+2,nothing,-,0,5.393,72520
+2,the last pair excluded,new selection,10,4.860,154960
+2,the last pair excluded,old selection,20,153.264,360583240
+2,"four exclusions, none works",new selection,160,6.692,1174960
+2,the last pair excluded,old selection,10,14.699,19575512
+2,"x is 1 and x is 2, and two exclusions",old selection,20,6.316,1889944
+2,"x is 1 and x is 2, and two exclusions",old selection,30,7.237,5512664
+2,"few branches, a long z","whole request, new",2,43.694,55295896
+2,"four exclusions, none works",new selection,20,5.042,201592
+2,"three exclusions, the third selected",old selection,10,19.288,31821624
+2,"not (8, 5)",new selection,40,4.297,392368
+2,"x is 1 and x is 2, and two exclusions",new selection,80,5.190,632576
+2,"three exclusions, the third selected",new selection,80,5.256,1076536
+2,the last pair excluded,new selection,160,9.015,5137024
+2,"three exclusions, the third selected",old selection,30,479.563,1395754360
+2,"four exclusions, none works",new selection,10,5.598,161872
+2,"three exclusions, the third selected",new selection,160,7.651,3666192
+2,"not (8, 5)",old selection,40,1676.301,4285824528
+2,"x is 1 and x is 2, and two exclusions",new selection,20,4.883,158816
+2,"four exclusions, none works",old selection,30,34.043,69961928
+2,"four exclusions, none works",new selection,30,4.694,245088
+2,"not (8, 5)",new selection,80,6.198,1071088
+2,"three exclusions, the third selected",old selection,20,103.874,285616800
+2,forced by the target,"one selection for 92 targets, new",30,8187.671,25741839088
+2,"not (8, 5)",old selection,30,445.759,1183249528
+2,"not (8, 5)",old selection,20,79.816,211086928
+2,the last pair excluded,old selection,40,2822.587,8235924200
+2,the last pair excluded,new selection,30,8.302,340768
+2,"not (8, 5)",new selection,10,5.045,152112
+2,"three exclusions, the third selected",new selection,10,5.524,154760
+3,the last pair excluded,new selection,30,5.079,340768
+3,"four exclusions, none works",new selection,40,5.537,292568
+3,"four exclusions, none works",old selection,20,17.630,24818672
+3,"not (8, 5)",old selection,40,1381.043,4285824528
+3,"three exclusions, the third selected",new selection,20,5.426,209656
+3,"four exclusions, none works",old selection,40,57.689,150204368
+3,"three exclusions, the third selected",new selection,160,7.462,3666192
+3,"four exclusions, none works",new selection,160,6.408,1174960
+3,forced by the target,"one selection for 92 targets, old",30,8232.652,27942539096
+3,"not (8, 5)",old selection,20,74.697,211086928
+3,"few branches, a long z","whole request, old",2,35.299,55376312
+3,nothing,-,0,5.109,72520
+3,"x is 1 and x is 2, and two exclusions",new selection,160,6.643,2070872
+3,the last pair excluded,old selection,30,636.663,2201030120
+3,"four exclusions, none works",new selection,30,5.289,245088
+3,the last pair excluded,old selection,20,144.236,360583240
+3,the last pair excluded,old selection,10,16.980,19575512
+3,"x is 1 and x is 2, and two exclusions",old selection,20,6.053,1889944
+3,forced by the target,"whole request, new",30,12.964,10685560
+3,"x is 1 and x is 2, and two exclusions",old selection,10,10.444,411208
+3,"four exclusions, none works",new selection,80,5.328,522488
+3,"three exclusions, the third selected",new selection,30,5.173,290136
+3,"not (8, 5)",new selection,80,5.361,1071088
+3,"x is 1 and x is 2, and two exclusions",new selection,10,5.802,130240
+3,"x is 1 and x is 2, and two exclusions",old selection,30,7.674,5512664
+3,"three exclusions, the third selected",old selection,20,100.783,285616800
+3,"few branches, a long z","whole request, new",2,33.681,55295896
+3,"x is 1 and x is 2, and two exclusions",new selection,30,6.551,201776
+3,"three exclusions, the third selected",new selection,10,3.915,154760
+3,"four exclusions, none works",new selection,10,4.365,161872
+3,"not (8, 5)",old selection,10,12.449,15960712
+3,"not (8, 5)",new selection,30,4.672,286688
+3,"three exclusions, the third selected",new selection,40,4.639,396216
+3,the last pair excluded,old selection,40,2296.616,8235924200
+3,"not (8, 5)",new selection,10,4.632,152112
+3,"four exclusions, none works",old selection,10,10.556,4852568
+3,"three exclusions, the third selected",new selection,80,4.588,1076536
+3,forced by the target,"whole request, old",30,657.127,2211375016
+3,forced by the target,"one selection for 92 targets, new",30,6691.525,25741839088
+3,"x is 1 and x is 2, and two exclusions",new selection,80,6.327,632576
+3,the last pair excluded,new selection,20,5.644,229488
+3,the last pair excluded,new selection,40,5.164,488848
+3,the last pair excluded,new selection,10,4.247,154960
+3,"four exclusions, none works",old selection,30,26.004,69961928
+3,"three exclusions, the third selected",old selection,40,1913.498,4755970320
+3,"not (8, 5)",new selection,40,5.847,392368
+3,"three exclusions, the third selected",old selection,30,423.501,1395754360
+3,"x is 1 and x is 2, and two exclusions",old selection,40,12.440,12239384
+3,"three exclusions, the third selected",old selection,10,22.483,31821624
+3,the last pair excluded,new selection,160,10.170,5137024
+3,the last pair excluded,new selection,80,5.624,1449168
+3,"not (8, 5)",new selection,20,4.829,206608
+3,"not (8, 5)",old selection,30,480.903,1183249528
+3,"not (8, 5)",new selection,160,7.783,3657544
+3,"x is 1 and x is 2, and two exclusions",new selection,20,5.347,158816
+3,"x is 1 and x is 2, and two exclusions",new selection,40,4.828,259136
+3,"four exclusions, none works",new selection,20,4.700,201592
+4,the last pair excluded,new selection,30,4.742,340768
+4,the last pair excluded,new selection,80,5.262,1449168
+4,"not (8, 5)",old selection,30,292.835,1183249528
+4,"x is 1 and x is 2, and two exclusions",old selection,30,7.638,5512664
+4,"three exclusions, the third selected",new selection,30,4.979,290136
+4,"three exclusions, the third selected",new selection,160,7.901,3666192
+4,"not (8, 5)",new selection,80,6.071,1071088
+4,"not (8, 5)",new selection,30,4.739,286688
+4,"not (8, 5)",old selection,20,95.712,211086928
+4,"not (8, 5)",new selection,10,5.177,152112
+4,"few branches, a long z","whole request, new",2,41.773,55295896
+4,"four exclusions, none works",new selection,30,5.197,245088
+4,the last pair excluded,old selection,40,3084.017,8235924200
+4,"not (8, 5)",new selection,20,5.216,206608
+4,the last pair excluded,old selection,20,152.300,360583240
+4,"four exclusions, none works",new selection,20,5.114,201592
+4,"four exclusions, none works",old selection,20,17.613,24818672
+4,"three exclusions, the third selected",new selection,20,5.240,209656
+4,the last pair excluded,new selection,40,4.506,488848
+4,the last pair excluded,new selection,10,5.880,154960
+4,forced by the target,"whole request, new",30,11.397,10685560
+4,the last pair excluded,old selection,30,832.647,2201030120
+4,the last pair excluded,new selection,20,5.881,229488
+4,"x is 1 and x is 2, and two exclusions",new selection,40,4.777,259136
+4,"x is 1 and x is 2, and two exclusions",new selection,30,5.309,201776
+4,"four exclusions, none works",old selection,40,57.467,150204368
+4,"four exclusions, none works",old selection,30,35.002,69961928
+4,"x is 1 and x is 2, and two exclusions",new selection,80,5.732,632576
+4,"x is 1 and x is 2, and two exclusions",new selection,160,6.468,2070872
+4,"three exclusions, the third selected",old selection,40,1371.620,4755970320
+4,the last pair excluded,new selection,160,10.076,5137024
+4,"four exclusions, none works",new selection,80,4.617,522488
+4,"four exclusions, none works",new selection,40,4.195,292568
+4,"not (8, 5)",old selection,10,13.011,15960712
+4,forced by the target,"one selection for 92 targets, old",30,9366.399,27942539096
+4,"not (8, 5)",new selection,160,8.645,3657544
+4,the last pair excluded,old selection,10,17.134,19575512
+4,"four exclusions, none works",old selection,10,9.641,4852568
+4,"not (8, 5)",new selection,40,5.290,392368
+4,"three exclusions, the third selected",new selection,80,5.792,1076536
+4,"x is 1 and x is 2, and two exclusions",old selection,20,6.008,1889944
+4,forced by the target,"one selection for 92 targets, new",30,7552.879,25741839088
+4,"x is 1 and x is 2, and two exclusions",old selection,40,12.088,12239384
+4,"x is 1 and x is 2, and two exclusions",new selection,10,6.678,130240
+4,"not (8, 5)",old selection,40,1301.854,4285824528
+4,"x is 1 and x is 2, and two exclusions",old selection,10,5.332,411208
+4,nothing,-,0,4.897,72520
+4,"three exclusions, the third selected",old selection,20,87.817,285616800
+4,"three exclusions, the third selected",new selection,40,5.668,396216
+4,"x is 1 and x is 2, and two exclusions",new selection,20,5.310,158816
+4,"three exclusions, the third selected",old selection,10,23.157,31821624
+4,"few branches, a long z","whole request, old",2,34.673,55376312
+4,"three exclusions, the third selected",old selection,30,542.830,1395754360
+4,forced by the target,"whole request, old",30,850.463,2211375016
+4,"four exclusions, none works",new selection,160,5.337,1174960
+4,"four exclusions, none works",new selection,10,5.323,161872
+4,"three exclusions, the third selected",new selection,10,5.328,154760
+5,"four exclusions, none works",new selection,80,4.995,522488
+5,the last pair excluded,old selection,30,819.175,2201030120
+5,"x is 1 and x is 2, and two exclusions",new selection,40,5.882,259136
+5,"three exclusions, the third selected",old selection,10,25.595,31821624
+5,"x is 1 and x is 2, and two exclusions",new selection,160,8.461,2070872
+5,"x is 1 and x is 2, and two exclusions",old selection,20,6.801,1889944
+5,forced by the target,"whole request, new",30,14.339,10685560
+5,"x is 1 and x is 2, and two exclusions",new selection,10,5.587,130240
+5,"four exclusions, none works",new selection,20,4.699,201592
+5,"not (8, 5)",new selection,10,4.382,152112
+5,"three exclusions, the third selected",new selection,80,6.081,1076536
+5,the last pair excluded,new selection,30,5.036,340768
+5,"x is 1 and x is 2, and two exclusions",new selection,80,6.833,632576
+5,"not (8, 5)",new selection,20,5.171,206608
+5,"not (8, 5)",new selection,160,7.410,3657544
+5,"not (8, 5)",new selection,40,5.566,392368
+5,"three exclusions, the third selected",new selection,20,5.510,209656
+5,"three exclusions, the third selected",new selection,160,11.272,3666192
+5,"x is 1 and x is 2, and two exclusions",new selection,30,5.110,201776
+5,"three exclusions, the third selected",old selection,20,112.428,285616800
+5,"four exclusions, none works",old selection,20,18.893,24818672
+5,"not (8, 5)",old selection,30,399.995,1183249528
+5,"four exclusions, none works",old selection,40,64.346,150204368
+5,nothing,-,0,5.261,72520
+5,the last pair excluded,new selection,20,5.401,229488
+5,"three exclusions, the third selected",old selection,30,471.422,1395754360
+5,"not (8, 5)",old selection,40,1545.823,4285824528
+5,"not (8, 5)",new selection,30,5.402,286688
+5,"three exclusions, the third selected",new selection,40,6.119,396216
+5,"four exclusions, none works",new selection,40,4.917,292568
+5,the last pair excluded,old selection,10,10.835,19575512
+5,"x is 1 and x is 2, and two exclusions",old selection,30,7.798,5512664
+5,"three exclusions, the third selected",old selection,40,1382.347,4755970320
+5,"not (8, 5)",old selection,10,12.280,15960712
+5,"not (8, 5)",old selection,20,98.659,211086928
+5,the last pair excluded,new selection,80,5.904,1449168
+5,"three exclusions, the third selected",new selection,10,5.944,154760
+5,the last pair excluded,old selection,20,162.622,360583240
+5,forced by the target,"whole request, old",30,689.582,2211375016
+5,the last pair excluded,old selection,40,2505.069,8235924200
+5,"x is 1 and x is 2, and two exclusions",old selection,40,10.664,12239384
+5,forced by the target,"one selection for 92 targets, old",30,8171.710,27942539096
+5,"x is 1 and x is 2, and two exclusions",new selection,20,5.723,158816
+5,"four exclusions, none works",new selection,10,4.873,161872
+5,the last pair excluded,new selection,160,7.405,5137024
+5,"four exclusions, none works",new selection,160,4.846,1174960
+5,the last pair excluded,new selection,10,4.100,154960
+5,the last pair excluded,new selection,40,4.981,488848
+5,"three exclusions, the third selected",new selection,30,4.054,290136
+5,"four exclusions, none works",old selection,10,6.455,4852568
+5,"not (8, 5)",new selection,80,4.923,1071088
+5,forced by the target,"one selection for 92 targets, new",30,6554.315,25741839088
+5,"few branches, a long z","whole request, new",2,46.031,55295896
+5,"four exclusions, none works",new selection,30,5.484,245088
+5,"x is 1 and x is 2, and two exclusions",old selection,10,5.696,411208
+5,"four exclusions, none works",old selection,30,31.331,69961928
+5,"few branches, a long z","whole request, old",2,32.271,55376312
+6,"x is 1 and x is 2, and two exclusions",new selection,160,6.843,2070872
+6,"four exclusions, none works",old selection,30,32.843,69961928
+6,"few branches, a long z","whole request, new",2,36.332,55295896
+6,"not (8, 5)",new selection,30,7.529,286688
+6,"four exclusions, none works",new selection,10,6.129,161872
+6,"x is 1 and x is 2, and two exclusions",old selection,40,11.449,12239384
+6,the last pair excluded,old selection,30,659.179,2201030120
+6,"not (8, 5)",old selection,10,15.470,15960712
+6,nothing,-,0,6.833,72520
+6,"not (8, 5)",new selection,80,5.688,1071088
+6,"x is 1 and x is 2, and two exclusions",old selection,10,5.309,411208
+6,"four exclusions, none works",new selection,40,5.125,292568
+6,"three exclusions, the third selected",new selection,160,8.501,3666192
+6,"three exclusions, the third selected",new selection,20,5.674,209656
+6,the last pair excluded,new selection,160,8.963,5137024
+6,"not (8, 5)",new selection,10,4.557,152112
+6,the last pair excluded,new selection,40,5.285,488848
+6,forced by the target,"whole request, new",30,11.220,10685560
+6,the last pair excluded,old selection,10,16.277,19575512
+6,"three exclusions, the third selected",old selection,30,574.028,1395754360
+6,"four exclusions, none works",old selection,20,19.023,24818672
+6,forced by the target,"one selection for 92 targets, old",30,7649.193,27942539096
+6,"not (8, 5)",old selection,30,444.279,1183249528
+6,"four exclusions, none works",old selection,40,43.485,150204368
+6,forced by the target,"one selection for 92 targets, new",30,6740.795,25741839088
+6,forced by the target,"whole request, old",30,548.166,2211375016
+6,"three exclusions, the third selected",new selection,40,13.038,396216
+6,the last pair excluded,new selection,20,4.541,229488
+6,"not (8, 5)",new selection,160,6.126,3657544
+6,"x is 1 and x is 2, and two exclusions",new selection,80,4.711,632576
+6,the last pair excluded,new selection,10,4.205,154960
+6,"three exclusions, the third selected",new selection,30,5.594,290136
+6,"three exclusions, the third selected",new selection,80,5.414,1076536
+6,"not (8, 5)",old selection,40,1203.022,4285824528
+6,the last pair excluded,old selection,20,131.870,360583240
+6,"not (8, 5)",new selection,20,5.596,206608
+6,"four exclusions, none works",new selection,30,4.145,245088
+6,"x is 1 and x is 2, and two exclusions",new selection,40,4.073,259136
+6,"three exclusions, the third selected",new selection,10,4.204,154760
+6,"x is 1 and x is 2, and two exclusions",new selection,10,3.719,130240
+6,"x is 1 and x is 2, and two exclusions",old selection,30,6.582,5512664
+6,"x is 1 and x is 2, and two exclusions",new selection,30,3.675,201776
+6,"not (8, 5)",new selection,40,3.861,392368
+6,"three exclusions, the third selected",old selection,20,99.479,285616800
+6,the last pair excluded,old selection,40,2568.806,8235924200
+6,"x is 1 and x is 2, and two exclusions",new selection,20,4.364,158816
+6,the last pair excluded,new selection,80,5.199,1449168
+6,the last pair excluded,new selection,30,3.747,340768
+6,"few branches, a long z","whole request, old",2,34.147,55376312
+6,"four exclusions, none works",new selection,80,4.394,522488
+6,"four exclusions, none works",new selection,160,5.901,1174960
+6,"not (8, 5)",old selection,20,68.101,211086928
+6,"four exclusions, none works",new selection,20,5.258,201592
+6,"x is 1 and x is 2, and two exclusions",old selection,20,4.990,1889944
+6,"four exclusions, none works",old selection,10,6.405,4852568
+6,"three exclusions, the third selected",old selection,40,1462.531,4755970320
+6,"three exclusions, the third selected",old selection,10,28.519,31821624
+7,the last pair excluded,new selection,160,10.458,5137024
+7,"not (8, 5)",new selection,80,4.963,1071088
+7,"three exclusions, the third selected",new selection,30,4.364,290136
+7,"x is 1 and x is 2, and two exclusions",new selection,10,3.823,130240
+7,"not (8, 5)",new selection,20,3.812,206608
+7,"not (8, 5)",old selection,20,70.434,211086928
+7,"four exclusions, none works",old selection,20,20.324,24818672
+7,"not (8, 5)",old selection,30,364.290,1183249528
+7,"three exclusions, the third selected",new selection,20,5.881,209656
+7,"four exclusions, none works",new selection,40,6.833,292568
+7,"few branches, a long z","whole request, new",2,34.242,55295896
+7,"four exclusions, none works",old selection,10,9.454,4852568
+7,the last pair excluded,new selection,20,5.155,229488
+7,"not (8, 5)",old selection,10,11.244,15960712
+7,"not (8, 5)",new selection,30,3.730,286688
+7,"three exclusions, the third selected",new selection,40,4.336,396216
+7,"three exclusions, the third selected",old selection,30,422.930,1395754360
+7,"few branches, a long z","whole request, old",2,40.190,55376312
+7,the last pair excluded,new selection,30,6.135,340768
+7,"x is 1 and x is 2, and two exclusions",old selection,10,4.597,411208
+7,"four exclusions, none works",new selection,30,4.699,245088
+7,forced by the target,"whole request, old",30,651.472,2211375016
+7,"x is 1 and x is 2, and two exclusions",old selection,30,7.350,5512664
+7,"not (8, 5)",new selection,40,3.926,392368
+7,the last pair excluded,old selection,20,117.876,360583240
+7,"x is 1 and x is 2, and two exclusions",new selection,160,6.040,2070872
+7,the last pair excluded,old selection,40,2115.815,8235924200
+7,"three exclusions, the third selected",new selection,160,9.560,3666192
+7,the last pair excluded,old selection,10,14.996,19575512
+7,"not (8, 5)",new selection,10,4.072,152112
+7,"four exclusions, none works",new selection,20,5.030,201592
+7,"four exclusions, none works",old selection,30,26.802,69961928
+7,the last pair excluded,new selection,40,5.473,488848
+7,"four exclusions, none works",new selection,80,4.769,522488
+7,forced by the target,"one selection for 92 targets, old",30,8399.020,27942539096
+7,"x is 1 and x is 2, and two exclusions",old selection,20,5.478,1889944
+7,"x is 1 and x is 2, and two exclusions",old selection,40,8.100,12239384
+7,"three exclusions, the third selected",old selection,20,98.565,285616800
+7,"four exclusions, none works",new selection,10,5.191,161872
+7,"three exclusions, the third selected",old selection,10,17.453,31821624
+7,"x is 1 and x is 2, and two exclusions",new selection,40,5.581,259136
+7,"three exclusions, the third selected",new selection,80,4.999,1076536
+7,the last pair excluded,new selection,80,4.946,1449168
+7,"x is 1 and x is 2, and two exclusions",new selection,30,4.714,201776
+7,"not (8, 5)",new selection,160,5.895,3657544
+7,"four exclusions, none works",old selection,40,55.248,150204368
+7,the last pair excluded,old selection,30,640.142,2201030120
+7,forced by the target,"whole request, new",30,12.406,10685560
+7,"not (8, 5)",old selection,40,1193.294,4285824528
+7,"three exclusions, the third selected",new selection,10,5.238,154760
+7,forced by the target,"one selection for 92 targets, new",30,6943.491,25741839088
+7,nothing,-,0,6.531,72520
+7,"x is 1 and x is 2, and two exclusions",new selection,80,5.504,632576
+7,"four exclusions, none works",new selection,160,5.508,1174960
+7,the last pair excluded,new selection,10,4.869,154960
+7,"x is 1 and x is 2, and two exclusions",new selection,20,4.972,158816
+7,"three exclusions, the third selected",old selection,40,1362.163,4755970320

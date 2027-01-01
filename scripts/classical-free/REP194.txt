@@ -1,0 +1,15 @@
+# Step REP194 (doc/TASK-LEAN-AFTER-1570.md, REP194): two absent lists with three fields and five for six fields.
+Cleap/Bridge/REP194Places.lean
+Cleap/Bridge/REP194Shared.lean
+Cleap/Tests/REP194Five.lean
+Cleap/Tests/REP194Lessons.lean
+Cleap/Tests/REP194Part0.lean
+Cleap/Tests/REP194Part1.lean
+Cleap/Tests/REP194Part2.lean
+Cleap/Tests/REP194Part3.lean
+Cleap/Tests/REP194Part4.lean
+Cleap/Tests/REP194Part5.lean
+Cleap/Tests/REP194Part6.lean
+Cleap/Tests/REP194Part7.lean
+Cleap/Tests/REP194Search.lean
+Cleap/Tests/REP194Start.lean

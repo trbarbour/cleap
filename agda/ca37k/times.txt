@@ -1,0 +1,31 @@
+a whole process for one request, reading and printing included; one warm-up, then 7 rounds in mixed order; none was stopped by the limits of 60 s and 2g
+live: the most that a collection saw in one more run with -G1 -A64k -F0.1
+request | moves | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | - | 0.73 (0.62-0.78) | 0.07 | 0.05
+14 + 13 + 13 planes | the queue in groups of 4 | alone | 1457.51 (1425.18-1487.27) | 1270.56 | 1.87
+14 + 13 + 13 planes | the queue in groups of 4 | number | 4809.15 (4715.57-4885.00) | 3875.94 | 1.86
+14 + 13 + 13 planes | the queue in groups of 4 | memory | 4627.03 (4559.24-4718.85) | 3065.59 | 1.88
+14 + 13 + 13 planes | the queue in one group | alone | 1061.10 (1041.31-1069.88) | 845.31 | 1.89
+14 + 13 + 13 planes | the queue in one group | number | 2042.32 (2019.02-2120.01) | 1708.76 | 2.00
+14 + 13 + 13 planes | the queue in one group | memory | 2079.37 (2043.31-2101.28) | 1701.57 | 1.95
+40 lines in five directions | the queue in groups of 4 | alone | 959.79 (919.49-986.48) | 1317.96 | 1.51
+40 lines in five directions | the queue in groups of 4 | number | 3350.83 (3152.68-3437.95) | 4360.16 | 1.50
+40 lines in five directions | the queue in groups of 4 | memory | 2848.87 (2800.89-2995.40) | 3092.36 | 1.54
+40 lines in five directions | the queue in one group | alone | 503.12 (487.93-518.37) | 539.97 | 1.58
+40 lines in five directions | the queue in one group | number | 999.50 (953.87-1034.28) | 1166.78 | 1.68
+40 lines in five directions | the queue in one group | memory | 989.97 (976.79-1023.09) | 1155.95 | 1.64
+10 blocks with one bit each | the queue in groups of 4 | alone | 14.14 (13.72-14.98) | 27.80 | 0.18
+10 blocks with one bit each | the queue in groups of 4 | number | 20.22 (19.98-21.86) | 36.51 | 0.19
+10 blocks with one bit each | the queue in groups of 4 | memory | 20.27 (19.49-22.56) | 35.28 | 0.19
+10 blocks with one bit each | the queue in one group | alone | 9.14 (8.74-10.37) | 25.15 | 0.20
+10 blocks with one bit each | the queue in one group | number | 11.07 (10.81-11.37) | 29.52 | 0.20
+10 blocks with one bit each | the queue in one group | memory | 10.97 (10.71-11.57) | 29.39 | 0.20
+24 blocks by chance | the queue in groups of 4 | alone | 746.53 (710.92-764.64) | 546.12 | 1.14
+24 blocks by chance | the queue in groups of 4 | number | 1622.72 (1591.63-1664.79) | 1311.40 | 1.14
+24 blocks by chance | the queue in groups of 4 | memory | 1521.03 (1499.14-1560.01) | 1071.97 | 1.16
+24 blocks by chance | the queue in groups of 100 | alone | 302.78 (292.84-315.43) | 281.32 | 1.10
+24 blocks by chance | the queue in groups of 100 | number | 575.91 (556.37-592.47) | 477.92 | 1.11
+24 blocks by chance | the queue in groups of 100 | memory | 564.32 (555.55-582.39) | 467.17 | 1.12
+24 blocks by chance | the queue in one group | alone | 291.18 (277.81-297.36) | 270.47 | 1.18
+24 blocks by chance | the queue in one group | number | 531.88 (518.59-536.44) | 445.75 | 1.22
+24 blocks by chance | the queue in one group | memory | 536.46 (519.13-543.07) | 443.57 | 1.19

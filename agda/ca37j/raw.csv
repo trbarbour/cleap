@@ -1,0 +1,33 @@
+way,round (0 is the warm-up),ms of all processes
+"owner, one process",0,1094.02
+"by hand, one process",0,1112.56
+"by hand, nine processes",0,1170.54
+never stopped,0,214.52
+"by hand, one process",1,1076.44
+"by hand, nine processes",1,1330.52
+never stopped,1,215.31
+"owner, one process",1,1052.82
+"by hand, nine processes",2,1132.50
+never stopped,2,217.21
+"owner, one process",2,1063.57
+"by hand, one process",2,1059.75
+never stopped,3,219.45
+"owner, one process",3,1066.80
+"by hand, one process",3,1070.53
+"by hand, nine processes",3,1107.63
+"owner, one process",4,1060.59
+"by hand, one process",4,1065.06
+"by hand, nine processes",4,1143.29
+never stopped,4,221.11
+"by hand, one process",5,1038.06
+"by hand, nine processes",5,1134.32
+never stopped,5,207.33
+"owner, one process",5,1038.10
+"by hand, nine processes",6,1076.51
+never stopped,6,206.32
+"owner, one process",6,1024.98
+"by hand, one process",6,989.68
+never stopped,7,197.16
+"owner, one process",7,1000.89
+"by hand, one process",7,990.16
+"by hand, nine processes",7,1054.68

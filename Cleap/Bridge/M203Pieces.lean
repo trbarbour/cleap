@@ -1,5 +1,5 @@
 import Cleap.Bridge.M159Confirm
-import Cleap.Bridge.M203Fast
+import Cleap.Bridge.M203Cuts
 
 /-!
 # Cleap.Bridge.M203Pieces: `#logic_neg_confirm` with a check in pieces (step M203, an experiment)
@@ -269,8 +269,8 @@ def typeArgs (r : Asked) : MetaM (Array Expr) := do
 def confirming (r : Asked) (w : Expr) (evidence : PieceM Expr) : PieceM Expr := do
   let args := (← typeArgs r) ++ #[r.tbl, r.ρ, r.body]
   let (whole, args) := match r.point? with
-    | some (v, _) => (mkConst ``M203Fast.confirm_of_ok, args ++ #[v, w])
-    | none => (mkConst ``M203Fast.confirmAny_of_ok, args ++ #[w])
+    | some (v, _) => (mkConst ``M203Cuts.confirm_of_ok, args ++ #[v, w])
+    | none => (mkConst ``M203Cuts.confirmAny_of_ok, args ++ #[w])
   let .forallE _ enabled _ _ ← instantiateForall (← inferType whole) args | throwError "the theorem has no premise"
   let stmt ← mkEq (← r.at_ ``M19Cert.confirm ``M19Cert.confirmAny w) trueE
   let named ← addThm enabled (reflE (mkConst ``Bool) trueE)
@@ -314,10 +314,10 @@ def fastPieces (r : Asked) (w : Expr) (x : Parts) : PieceM Expr := confirming r 
     let h ← addThm (isTrue (mkAppN (mkConst ``M203Fast.linesF) #[n, dE, R, T, s, natE i])) (reflE (mkConst ``Bool) trueE)
     done := done.push (s, h, k)
     i := i + k
-  let h := if done.isEmpty then reflE (mkConst ``Bool) trueE else fold (fun a b i j ha hj hb => mkAppN (mkConst ``M203Fast.linesF_append) #[n, dE, R, T, b, a, i, j, ha, hj, hb]) done.toList 0
+  let h := if done.isEmpty then reflE (mkConst ``Bool) trueE else fold (fun a b i j ha hj hb => mkAppN (mkConst ``M203Cuts.linesF_append) #[n, dE, R, T, b, a, i, j, ha, hj, hb]) done.toList 0
   let hLast ← addThm (isTrue (mkAppN (mkConst ``M203Fast.lastF) #[n, dE, R, T, mkApp2 (mkConst ``List.length [0]) lineT ls, last])) (reflE (mkConst ``Bool) trueE)
   let part (f : Name) (p q h : Expr) := mkApp3 (mkConst f) p q h
-  return mkAppN (mkConst (if x.guards then ``M203Fast.guards_of_pieces else ``M203Fast.value_of_pieces)) ((← typeArgs r) ++
+  return mkAppN (mkConst (if x.guards then ``M203Cuts.guards_of_pieces else ``M203Cuts.value_of_pieces)) ((← typeArgs r) ++
     #[r.ρ, r.body, v, n, dE, x.derivation, R, T, ls, part ``And.left p1 p2 hRows, part ``And.right p1 p2 hRows, part ``And.left q1 q2 hLines, part ``And.right q1 q2 hLines, h, hLast])
 
 /-- The pieces with the functions of the public command. -/
@@ -345,17 +345,14 @@ def splitPieces (r : Asked) (w : Expr) (x : Parts) : PieceM Expr := confirming r
     let h ← addThm (eqE refusedT (mkAppN (mkConst ``M166Rows.rowFirst) #[n, R, L, natE i, s]) none') (reflE refusedT none')
     done := done.push (s, h, k)
     i := i + k
-  let h := if done.isEmpty then reflE refusedT none' else fold (fun a b i j ha hj hb => mkAppN (mkConst ``M203Fast.rowFirst_append) #[n, R, L, b, a, i, j, ha, hj, hb]) done.toList 0
+  let h := if done.isEmpty then reflE refusedT none' else fold (fun a b i j ha hj hb => mkAppN (mkConst ``M203Cuts.rowFirst_append) #[n, R, L, b, a, i, j, ha, hj, hb]) done.toList 0
   let hLast ← addThm (eqE refusedT (mkApp3 (mkConst ``M203Fast.rowLast) n R (mkApp2 (mkConst ``M150Sparse.ThinDerivation.mk) L last)) none') (reflE refusedT none')
-  return mkAppN (mkConst ``M203Fast.guards_of_split) ((← typeArgs r) ++ #[r.ρ, r.body, v, n, R, x.derivation, L, hRows, hLines, h, hLast])
+  return mkAppN (mkConst ``M203Cuts.guards_of_split) ((← typeArgs r) ++ #[r.ρ, r.body, v, n, R, x.derivation, L, hRows, hLines, h, hLast])
 
 /-! ## The checks and their commands -/
 
-/-- One computation. -/
-def oneCheck : Check := fun r w => do
-  match ← auxLemma (← mkEq (← r.at_ ``M203Fast.confirmFast ``M203Fast.confirmFastAny w) trueE) (reflE (mkConst ``Bool) trueE) with
-  | .accepted ok => return .accepted (← mkAppM (if r.point?.isSome then ``M203Fast.confirm_of_fast else ``M203Fast.confirmAny_of_fast) #[ok])
-  | v => return v
+/-- One computation. Since step M203A it is the command's own check. -/
+def oneCheck : Check := M19Confirm.checked
 
 /-- The pieces, and `whole` where they can't be made. -/
 def inPieces (make : Asked → Expr → Parts → PieceM Expr) (whole : Check) : Check := fun r w => do
@@ -367,7 +364,7 @@ def inPieces (make : Asked → Expr → Parts → PieceM Expr) (whole : Check) :
   | .error (.verdict v) => return v
 
 def pieceCheck : Check := inPieces fastPieces oneCheck
-def splitCheck : Check := inPieces splitPieces M19Confirm.checked
+def splitCheck : Check := inPieces splitPieces M19Confirm.rowsChecked
 
 def oneCmd : Name := .mkSimple "#m203_one"
 

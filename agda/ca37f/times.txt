@@ -1,0 +1,76 @@
+a whole process, reading and printing included, for the same request 5 times or for 200 families; one warm-up, then 7 rounds in mixed order; none was stopped
+live: the most that a collection saw in one more run with -G1 -A64k
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.80 (0.68-1.10) | 0.07 | 0.05
+the ordinary limits meet: 24 blocks in 16 regions | no fours | 6.04 (5.70-6.60) | 11.93 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | no fours, and all anchors of one | 7.54 (7.06-8.18) | 13.68 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | no fours, and all anchors of two | 6.96 (6.65-7.72) | 12.72 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | all fours | 5.86 (5.56-6.47) | 11.93 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | a look with one, then two | 6.30 (5.64-9.47) | 11.93 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | a look with two | 6.30 (5.75-6.66) | 11.93 | 0.26
+one ring of four | no fours | 3.92 (3.54-4.32) | 5.08 | 0.08
+one ring of four | no fours, and all anchors of one | 3.78 (3.63-4.30) | 5.11 | 0.08
+one ring of four | no fours, and all anchors of two | 3.91 (3.71-4.00) | 5.15 | 0.08
+one ring of four | all fours | 4.14 (3.93-4.62) | 6.06 | 0.09
+one ring of four | a look with one, then two | 4.43 (4.09-4.70) | 6.18 | 0.09
+one ring of four | a look with two | 4.40 (4.08-4.84) | 6.14 | 0.09
+4 rings | no fours | 18.71 (18.08-19.36) | 31.31 | 0.14
+4 rings | no fours, and all anchors of one | 20.06 (18.28-21.69) | 31.85 | 0.14
+4 rings | no fours, and all anchors of two | 22.82 (21.95-24.36) | 32.93 | 0.14
+4 rings | all fours | 21.36 (20.35-22.08) | 35.82 | 0.14
+4 rings | a look with one, then two | 25.76 (24.19-27.69) | 37.97 | 0.14
+4 rings | a look with two | 25.52 (24.86-26.72) | 37.44 | 0.14
+12 rings | no fours | 247.41 (242.01-259.78) | 340.14 | 1.13
+12 rings | no fours, and all anchors of one | 256.47 (245.13-271.03) | 344.52 | 1.12
+12 rings | no fours, and all anchors of two | 322.35 (310.04-334.62) | 355.21 | 1.13
+12 rings | all fours | 267.27 (256.22-292.37) | 358.39 | 1.13
+12 rings | a look with one, then two | 339.96 (327.07-348.27) | 378.99 | 1.13
+12 rings | a look with two | 332.10 (324.58-345.29) | 374.61 | 1.13
+12 fives in which four share something | no fours | 526.38 (506.86-539.52) | 709.21 | 1.99
+12 fives in which four share something | no fours, and all anchors of one | 531.04 (510.99-587.32) | 727.84 | 1.98
+12 fives in which four share something | no fours, and all anchors of two | 689.12 (667.97-712.42) | 758.86 | 1.99
+12 fives in which four share something | all fours | 545.96 (517.73-573.93) | 709.21 | 1.99
+12 fives in which four share something | a look with one, then two | 523.83 (511.32-549.61) | 709.21 | 2.03
+12 fives in which four share something | a look with two | 528.99 (506.63-539.04) | 709.21 | 1.99
+16 fours with a common triple | no fours | 49.35 (45.73-51.75) | 69.13 | 0.18
+16 fours with a common triple | no fours, and all anchors of one | 48.79 (46.74-52.66) | 69.94 | 0.18
+16 fours with a common triple | no fours, and all anchors of two | 60.03 (57.79-62.36) | 72.69 | 0.18
+16 fours with a common triple | all fours | 55.91 (53.84-59.41) | 78.42 | 0.17
+16 fours with a common triple | a look with one, then two | 67.49 (66.31-69.16) | 82.80 | 0.17
+16 fours with a common triple | a look with two | 66.68 (66.23-71.65) | 81.98 | 0.17
+the same with long hidden names | no fours | 1232.85 (1173.67-1350.92) | 5849.14 | 2.38
+the same with long hidden names | no fours, and all anchors of one | 1244.54 (1190.37-1294.66) | 5849.96 | 2.39
+the same with long hidden names | no fours, and all anchors of two | 1264.46 (1177.54-1327.36) | 5852.67 | 2.39
+the same with long hidden names | all fours | 1244.94 (1220.38-1416.53) | 5991.08 | 2.42
+the same with long hidden names | a look with one, then two | 1279.55 (1219.77-1387.17) | 5995.42 | 2.42
+the same with long hidden names | a look with two | 1279.61 (1217.30-1401.92) | 5994.61 | 2.42
+7 blocks that all share something | no fours | 18.00 (16.70-19.36) | 28.04 | 0.09
+7 blocks that all share something | no fours, and all anchors of one | 17.78 (17.28-18.84) | 28.17 | 0.10
+7 blocks that all share something | no fours, and all anchors of two | 18.62 (17.73-20.60) | 28.61 | 0.10
+7 blocks that all share something | all fours | 24.26 (23.08-28.90) | 46.27 | 0.12
+7 blocks that all share something | a look with one, then two | 25.51 (24.06-26.42) | 46.96 | 0.13
+7 blocks that all share something | a look with two | 25.10 (24.98-39.30) | 46.83 | 0.12
+9 blocks that all share something | no fours | 58.05 (53.97-59.42) | 93.44 | 0.13
+9 blocks that all share something | no fours, and all anchors of one | 57.30 (53.16-61.17) | 93.66 | 0.13
+9 blocks that all share something | no fours, and all anchors of two | 60.02 (57.99-60.40) | 94.74 | 0.13
+9 blocks that all share something | all fours | 88.87 (82.40-90.01) | 185.36 | 0.23
+9 blocks that all share something | a look with one, then two | 89.93 (86.80-96.21) | 186.87 | 0.23
+9 blocks that all share something | a look with two | 90.10 (85.39-93.95) | 186.66 | 0.23
+9 blocks of 4 kinds that all share something | no fours | 34.81 (33.85-35.92) | 31.02 | 0.11
+9 blocks of 4 kinds that all share something | no fours, and all anchors of one | 35.87 (34.25-38.41) | 31.23 | 0.11
+9 blocks of 4 kinds that all share something | no fours, and all anchors of two | 37.88 (36.28-40.42) | 32.37 | 0.11
+9 blocks of 4 kinds that all share something | all fours | 54.42 (53.28-57.05) | 70.14 | 0.22
+9 blocks of 4 kinds that all share something | a look with one, then two | 36.24 (36.01-37.21) | 31.35 | 0.11
+9 blocks of 4 kinds that all share something | a look with two | 35.45 (34.23-38.88) | 31.14 | 0.11
+12 blocks of 6 kinds that all share something | no fours | 151.42 (146.12-172.28) | 146.61 | 0.21
+12 blocks of 6 kinds that all share something | no fours, and all anchors of one | 154.81 (149.58-156.20) | 146.99 | 0.21
+12 blocks of 6 kinds that all share something | no fours, and all anchors of two | 155.57 (149.55-172.16) | 149.95 | 0.21
+12 blocks of 6 kinds that all share something | all fours | 283.79 (279.27-298.95) | 437.89 | 0.67
+12 blocks of 6 kinds that all share something | a look with one, then two | 153.86 (149.18-160.97) | 147.22 | 0.21
+12 blocks of 6 kinds that all share something | a look with two | 153.50 (150.37-158.93) | 146.84 | 0.21
+the first 200 of 1114 open held-out families, once | no fours | 475.93 (438.18-485.72) | 615.38 | 0.21
+the first 200 of 1114 open held-out families, once | no fours, and all anchors of one | 463.73 (428.35-473.56) | 621.85 | 0.21
+the first 200 of 1114 open held-out families, once | no fours, and all anchors of two | 509.24 (501.20-518.61) | 643.61 | 0.21
+the first 200 of 1114 open held-out families, once | all fours | 619.59 (598.02-626.60) | 870.57 | 0.28
+the first 200 of 1114 open held-out families, once | a look with one, then two | 508.24 (487.92-518.70) | 672.57 | 0.22
+the first 200 of 1114 open held-out families, once | a look with two | 495.43 (478.87-517.98) | 666.66 | 0.22

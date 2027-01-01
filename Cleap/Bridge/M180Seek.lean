@@ -9,7 +9,7 @@ doc/TASK-LEAN-AFTER-1379.md M180; doc/reports/REPORT-M180.md, doc/reports/REPORT
 
 * The alternatives are searched in their order. **Once one has a result at some distance, the others are only asked about nearer numbers.** So most of them take a single search, and a far repair of their own isn't looked for.
 * In one alternative the range is widened and halved as in step M167. The best plan is kept also where a later search stops.
-* The whole reply of `#logic_neg_find (changing := x)` is put together in `Cleap.Bridge.M188Seek`.
+* The whole reply of `#logic_neg_find (changing := x)` is put together in `Cleap.Bridge.M198Seek`.
 -/
 
 namespace Cleap.Bridge.M180Seek

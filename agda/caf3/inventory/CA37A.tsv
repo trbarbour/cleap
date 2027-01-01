@@ -1,0 +1,13 @@
+# Step CA37A. ../gate.py explains the kinds.
+driver	ca37a/Main.agda	--cubical-compatible	CA37A.Program as a program; what ca37a/run.py compares and measures
+library	ca37a/ca37a.agda-lib	name: cleap-agda-ca37a; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37A/Caller.agda	--safe --cubical-compatible
+core-root	clients/CA37A/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37A/Hidden.agda	--safe --cubical-compatible
+core-root	clients/CA37A/Lists.agda	--safe --cubical-compatible
+core-root	clients/CA37A/Select.agda	--safe --cubical-compatible
+core-root	clients/CA37A/Table.agda	--safe --cubical-compatible
+support-root	clients/CA37A/Program.agda	--safe --cubical-compatible	the program of the compiled comparison: characters and strings
+refused	test/refused/CA37A/LaterFirst.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37A/MarkedAnyway.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37A/NoEvidence.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

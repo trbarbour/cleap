@@ -1,0 +1,6 @@
+way | ms: median (range) | allocated MB | largest live MB in one process
+landed client by hand, nine processes | 799 (793-809) | 2283.5 | 0.61
+owner, releases 1, 2 and 3 in turn, one process | 754 (745-774) | 2282.5 | 0.61
+the same in nine processes, each with a restart | 807 (798-815) | 2284.3 | 0.61
+
+Bounds 20 and 20, target 60, nine pages. Agda's own GHC flags and -rtsopts. Seven rounds after a warm-up, in turn; limit 600 s for a process, none stopped. Live data: the largest at a collection in one more run with -A64k -G1 -F0.1, so after every 64 kB up to the end

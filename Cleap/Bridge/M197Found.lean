@@ -6,13 +6,13 @@ import Cleap.Bridge.M193Final
 doc/TASK-LEAN-AFTER-1508.md M197; doc/reports/REPORT-M197.md. An alternative of a query with choices has one part of the fast way's heartbeats, for its search and for the check of what it finds. A search can't be stopped. So one that uses up the part leaves nothing for the check,
 and a result that is there is thrown away.
 
-* `Allowance`: what the check of a found result may use, as a pure function. `left` is the command's: what its search left of the part. `share` is **the one allowance that this step tries**: all that is left of the fast way, and never less than an equal part. That is the rule of
+* `Allowance`: what the check of a found result may use, as a pure function. `left` was the command's: what its search left of the part. `share` is **the one allowance that this step tries**: all that is left of the fast way, and never less than an equal part. That is the rule of
   `M186Policy.remaining`, which each search and the joint check of "no result" have already, so there is no new number.
 * `left_le_share`: no check gets less than it has now.
 * `run_within`: **the bound for the whole fast way**, with every search, every check and all that they are over. `three_quarters`: where nothing is over, the fast way leaves the table a quarter of the whole limit, whatever is found.
-* `search`, `answer`, `respond`: a private copy of the command with the allowance as a parameter, and a note of what each part costs. With `left` it is meant to be the command.
+* `search`, `answer`, `respond`: a private copy of the command with the allowance as a parameter, and a note of what each part costs. With `left` it is meant to be the command before step M197A.
 
-No command reads this module.
+`#logic_neg_find` has `share` since step M197A, by Tim's choice of 31 December 2026, in its own code (`M178Find.one`). Since step M212 this copy also makes the command's second reading (step M202A) and has its words, so with `share` it is meant to be the command. No command reads this module.
 -/
 
 namespace Cleap.Bridge.M197Found
@@ -20,7 +20,7 @@ namespace Cleap.Bridge.M197Found
 open Lean Meta
 open Cleap.Bridge.NegShow (Asked Claim)
 open Cleap.Bridge.NegFind (Choice Lacking withShare problem commandLimits)
-open Cleap.Bridge.M144Stops (First Watch within over after)
+open Cleap.Bridge.M144Stops (First Watch within after)
 open Cleap.Bridge.M194Stops (look)
 open Cleap.Bridge.M178Find (Way Part Question withPart)
 open Cleap.Bridge.M186Policy (remaining)
@@ -32,10 +32,10 @@ open Cleap.Bridge.M193Final (Work overs)
 /-- **The heartbeats for the check of a found result.** Of `limit` for the fast way, `used` are gone, and there are `all` alternatives. The one with the result had `part`, and its search has used `gone` of it. -/
 def Allowance : Type := (limit used all part gone : Nat) → Nat
 
-/-- What the search left of its part: the command's. -/
+/-- What the search left of its part: the command's until step M197A. -/
 def left : Allowance := fun _ _ _ part gone => part - gone
 
-/-- **All that is left of the fast way, and never less than an equal part.** -/
+/-- **All that is left of the fast way, and never less than an equal part**: the command's since step M197A. -/
 def share : Allowance := fun limit used all _ _ => remaining limit used all 0
 
 /-- **No check gets less than now.** `before` was used when the alternative began. -/
@@ -46,7 +46,7 @@ theorem left_le_share (limit before all gone others : Nat) : left limit (before 
   repeat' split
   all_goals omega
 
-/-- After a search that used up its part the command has nothing for the check. -/
+/-- After a search that used up its part `left` has nothing for the check. -/
 theorem left_nothing {limit used all part gone : Nat} (h : part ≤ gone) : left limit used all part gone = 0 := Nat.sub_eq_zero_of_le h
 
 /-- With `share` it has an equal part at least, whatever was used. -/
@@ -177,7 +177,7 @@ theorem found_le : ∀ ts : List Tried, found ts ≤ ts.length
     simp only [found, List.length_cons]
     omega
 
-/-- **With at most one found result and nothing over**, the fast way uses at most twice its limit, which is a quarter of the whole limit. That is what the command has, where a check is inside its alternative's part. So only a second found result, after a check that failed, can cost the table more. -/
+/-- **With at most one found result and nothing over**, the fast way uses at most twice its limit, which is a quarter of the whole limit. That is what `left` has, where a check is inside its alternative's part. So only a second found result, after a check that failed, can cost the table more. -/
 theorem one_found {limit all : Nat} (ts : List Tried) (last : Last) (few : ts.length ≤ all) (fits : last.Fits ts) (one : found ts ≤ 1) (h : allOver ts last = 0) : run limit all ts last ≤ 2 * limit := by
   have b := run_within limit all ts last fits
   have m : (ts.length + (found ts - 1)) * (limit / all) ≤ all * (limit / all) := Nat.mul_le_mul_right _ (by omega)
@@ -201,12 +201,16 @@ inductive Piece where
   | found (i : Nat)
   | joint
   | single (i : Nat)
+  /-- The second reading of the query. -/
+  | reading
   | table
   deriving Repr, DecidableEq
 
 /-- `M186Shares.Cost` for these pieces. -/
 structure Cost where
   piece : Piece
+  /-- The alternatives of its round, or 0 if it has no equal part. -/
+  all : Nat := 0
   /-- 0 for no limit. -/
   allowed : Nat
   used : Nat
@@ -219,14 +223,14 @@ structure Cost where
 abbrev Note : Type := Cost → BaseIO Unit
 
 /-- `M186Shares.noted`. -/
-def noted {α : Type} (note : Note) (piece : Piece) (ended : α → String) (x : IO.Ref Nat → MetaM α) : MetaM α := do
+def noted {α : Type} (note : Note) (piece : Piece) (all : Nat) (ended : α → String) (x : IO.Ref Nat → MetaM α) : MetaM α := do
   let (t0, h0) := (← IO.monoNanosNow, ← IO.getNumHeartbeats)
   let c ← readThe Core.Context
   let kernel ← IO.mkRef 0
   let a ← x kernel
   let (t1, h1) := (← IO.monoNanosNow, ← IO.getNumHeartbeats)
   let allowed := if c.maxHeartbeats = 0 then 0 else max 1 (c.maxHeartbeats - (h0 - c.initHeartbeats))
-  note { piece, allowed, used := h1 - h0, micros := (t1 - t0) / 1000, kernel := ← kernel.get, kernelAllowed := Core.getMaxHeartbeats (← getOptions), ended := ended a }
+  note { piece, all, allowed, used := h1 - h0, micros := (t1 - t0) / 1000, kernel := ← kernel.get, kernelAllowed := Core.getMaxHeartbeats (← getOptions), ended := ended a }
   return a
 
 /-! ## The private copy -/
@@ -243,57 +247,71 @@ def ending {α : Type} (good : α → String) : Except First α → String
   | .error f => f.text
 
 /-- `M178Find.one`, with the check of a found result in `checked`. -/
-def one (note : Note) (checked : {α : Type} → MetaM α → MetaM α) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (i : Nat) (w : Way) : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := do
-  let searched ← noted note (.search i) (ending fun (r, _) => match r with | .ok (.no _) => "no" | .ok (.yes _) => "yes" | .error _ => "open") fun _ => (within (ε := First) (fun r => return ⟨.spent r, .search, []⟩) do
+def one (note : Note) (checked : {α : Type} → MetaM α → MetaM α) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (all i : Nat) (w : Way) : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := do
+  let searched ← noted note (.search i) all (ending fun r => match r with | .ok (.no _) => "no" | .ok (.yes _) => "yes" | .error _ => "open") fun _ => (within (ε := First) (fun r => return ⟨.spent r, .search, []⟩) do
     watch .search
     let r := look w.names.length w.rows lim ()
-    return (r, ← over)).run
+    return r).run
   match searched with
   | .error f => return .error f
-  | .ok (.error s, _) => return .error ⟨.searches s, .search, []⟩
-  | .ok (.ok (.no D), _) => return .ok (.inl ⟨w.names, w.rows, D⟩)
-  | .ok (.ok (.yes y), spent) =>
+  | .ok (.error s) => return .error ⟨.searches s, .search, []⟩
+  | .ok (.ok (.no D)) => return .ok (.inl ⟨w.names, w.rows, D⟩)
+  | .ok (.ok (.yes y)) =>
     let us := y.reverse
-    checked <| noted note (.found i) (ending fun _ => "accepted") fun kernel => ExceptT.run do
-      let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
+    checked <| noted note (.found i) all (ending fun _ => "accepted") fun kernel => ExceptT.run do
+      let check {α : Type} (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, .check, []⟩) x
       let some r ← check do watch .check; q.result us i
         | throwThe First ⟨.unread "result", .check, []⟩
       if let some w ← check do confirms? kernel (← q.claimYes i us r) then throwThe First ⟨w, .check, []⟩
       return .inr (us, r)
 
-/-- `M178Find.search`. -/
-def search (r : Allowance) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) : ExceptT First MetaM Choice := do
+/-- `M178Find.search`, with both rounds. -/
+def search (r : Allowance) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : MetaM (Option (Question MetaM × List (Option Way))) := pure none) : ExceptT First MetaM Choice := do
   let fast ← readThe Core.Context
-  let all := (ws.filterMap id).length
+  let round (q : Question MetaM) (todo : List (Part ⊕ Way)) : ExceptT First MetaM (Choice ⊕ List Part) := do
+    let all := todo.countP Sum.isRight
+    let mut parts : List Part := []
+    let mut before := 0
+    for (x, i) in todo.zipIdx do
+      match x with
+      | .inl p => parts := parts ++ [p]
+      | .inr w =>
+        let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (one note (withAllowance r fast all) watch q lim all i w)
+        before := before + 1
+        match ← (liftM tried : ExceptT First MetaM _) with
+        | .ok (.inr (us, n)) => return .inl (.yes i ws.length w.names us n)
+        | .ok (.inl l) => parts := parts ++ [.no l]
+        | .error f => parts := parts ++ [.open f]
+    return .inr parts
+  let mut q := q
   let mut parts : List Part := []
-  let mut before := 0
-  for (w, i) in ws.zipIdx do
-    let some w := w
-      | parts := parts ++ [.unread]
-        continue
-    let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (one note (withAllowance r fast all) watch q lim i w)
-    before := before + 1
-    match ← (liftM tried : ExceptT First MetaM _) with
-    | .ok (.inr (us, n)) => return .yes i ws.length w.names us n
-    | .ok (.inl l) => parts := parts ++ [.no l]
-    | .error f => parts := parts ++ [.open f]
-  let checked (piece : Piece) (c : MetaM Claim) : MetaM (Option First) := noted note piece (fun | none => "accepted" | some f => f.text) fun kernel => do
+  match ← round q (ws.map fun w => w.elim (.inl .unread) .inr) with
+  | .inl c => return c
+  | .inr ps => parts := ps
+  if ws.any Option.isNone then
+    let read : MetaM (Except First (Option (Question MetaM × List (Option Way)))) := withPart remaining ws.length ws.length <| noted note .reading ws.length (ending fun x => if x.isSome then "more" else "nothing") fun _ => (within (fun r => return ⟨.spent r, .request, []⟩) more).run
+    if let .ok (some (q', ws')) ← (liftM read : ExceptT First MetaM _) then
+      q := q'
+      match ← round q (((ws.zip parts).zip ws').map fun ((w, p), w') => M178Find.again w p w') with
+      | .inl c => return c
+      | .inr ps => parts := ps
+  let checked (piece : Piece) (all : Nat) (c : MetaM Claim) : MetaM (Option First) := noted note piece all (fun | none => "accepted" | some f => f.text) fun kernel => do
     match ← (within (ε := First) (fun s => return ⟨.spent s, .check, []⟩) do watch .check; confirms? kernel (← c)).run with
     | .ok w => return w.map (⟨·, .check, []⟩)
     | .error f => return some f
   let nos := parts.filterMap fun | .no l => some l | .open _ | .unread => none
   if nos.length = ws.length then
-    if let some f ← (liftM (withPart remaining ws.length ws.length (checked .joint (q.claimNo nos))) : ExceptT First MetaM _) then throwThe First f
+    if let some f ← (liftM (withPart remaining ws.length ws.length (checked .joint ws.length (q.claimNo nos))) : ExceptT First MetaM _) then throwThe First f
     return q.no nos
   let told ← parts.zipIdx.mapM fun (p, i) => do
     let .no l := p | return p.text q i ws.length
-    return ((← checked (.single i) (q.claimPart i l)).elim p .open).text q i ws.length
+    return ((← checked (.single i) 0 (q.claimPart i l)).elim p .open).text q i ws.length
   throwThe First ⟨.alternatives told, .search, []⟩
 
 /-- `NegFind.answer` for a query with a choice. Any other request isn't one for this step. -/
 def answer (r : Allowance) (note : Note) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Reply := do
   match ← within (fun s => return ⟨.spent s, .request, []⟩) (do watch .request; problem a) with
-  | .ok (.choice t k m ws) => return .choice (← search r note watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
+  | .ok (.choice t k m ws) => return .choice (← search r note watch (NegFind.question t k m) lim ws (NegFind.more a t k ws))
   | .ok (.plain ..) => throwError "a query without a choice"
   | .error w => throwThe First ⟨w, .request, []⟩
 
@@ -301,6 +319,6 @@ def answer (r : Allowance) (note : Note) (watch : Watch) (a : Asked) (lim : M92J
 def respond (r : Allowance) (note : Note) (a : Asked) (lim : M92Joint.Limits := commandLimits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
   match ← withShare part (answer r note watch a lim).run with
   | .ok x => after watch a (.ok x)
-  | .error f => noted note .table (fun | .done _ => "a reply" | .both _ s => s.limit.text) fun _ => after watch a (.error f)
+  | .error f => noted note .table 0 (fun | .done _ => "a reply" | .both _ s => s.limit.text) fun _ => after watch a (.error f)
 
 end Cleap.Bridge.M197Found
