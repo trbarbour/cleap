@@ -34,7 +34,7 @@ Write down a guess for each. "I don't know" is fine.
 1. Ada alone, 20 hours, at most 6 shifts: are 5 shifts possible?
 2. The same: are 9 possible? If not, which other numbers aren't?
 3. The desk, 20 hours, 500 euros: there is no plan. Which grant is the nearest one that works?
-4. The desk, 130 hours, 2870 euros: there is no plan. Suppose Lean says that 124 hours are enough. Do you know then that 125 are too many?
+4. The desk, 201 hours, 4345 euros: there is no plan. Suppose Lean says that 7 hours less are needed. Do you know then that 194 hours work?
 5. The desk, 160 hours, 3435 euros: there is no plan. Suppose Lean says that at least 7 hours less are *needed*. Is there a plan for 153?
 
 ## Fix the request
@@ -139,14 +139,14 @@ Some replies prove less. Ask how the hours have to change, for questions 4 and 5
 
 ```sh
 cat >> "$work/Fix.lean" <<'LEAN'
-#logic_neg_find (changing := hours) desk.replyAny (Request.any (desk.input (hours := 130) (grant := 2870))) run
+#logic_neg_find (changing := hours) desk.replyAny (Request.any (desk.input (hours := 201) (grant := 4345))) run
 #logic_neg_find (changing := hours) desk.replyAny (Request.any (desk.input (hours := 160) (grant := 3435))) run
 LEAN
 lake env lean "$work/Fix.lean"
 ```
 
 ```text
-hours: 6 less is enough (124), by alternative 1 of 2; at least 3 less is needed (127), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits)
+hours: 201 less is enough (0), by alternative 1 of 2; at least 7 less is needed (194), and whether a smaller change is enough is undecided, since alternative 1 of 2 is open from 194 down to 1 (asked down to 187, the first search reached its limits (1000 divisions; 8 rounds), and the second one reached its limits (500 steps; 300 divisions; 40 facts); beyond 187 it wasn't asked)
 ```
 
 ```text
@@ -156,10 +156,10 @@ hours: at least 7 less is needed (153), and whether that is enough is undecided,
 | The line says | Proved | Open |
 | --- | --- | --- |
 | `exactly 10 more is enough (510)` | 510 works, 501 to 509 don't | 511 and beyond |
-| `6 less is enough (124)`, `at least 3 less is needed (127)` | 124 works, 128 and 129 don't | **125, 126 and 127** |
+| `201 less is enough (0)`, `at least 7 less is needed (194)` | 0 works, 195 to 200 don't | **1 to 194** |
 | `at least 7 less is needed (153)` | 154 to 159 don't work | **153, and everything below** |
 
-There is no "exactly" in the last two rows. An open number is neither a yes nor a no. You can ask for it by itself, and exercises 1 and 2 do that.
+There is no "exactly" in the last two rows. "0 hours" is right, and no use to anybody: "enough" doesn't mean "near". The brackets say how far Lean looked and what stopped it. An open number is neither a yes nor a no. You can ask for it by itself, and exercises 1 and 2 do that.
 
 ## One number and a change, together
 
@@ -204,7 +204,7 @@ Now leave the number out and ask for any result of 1000 euros. There is a plan a
 
 ## Your turn
 
-1. Settle question 4: which is the largest number of hours that 2870 euros can cover?
+1. Settle question 4: which is the largest number of hours that 4345 euros can cover?
 2. Settle question 5 in the same way, for 3435 euros.
 3. The desk, 40 hours, 1000 euros. Which is the smaller change, the hours or the grant? Predict it, then ask for both.
 4. Ada alone, 20 hours, at most 6 shifts: ask with `(explaining)` whether 4 shifts are possible. Do you have to fix the request upwards or downwards? Then give Ada at most 4 shifts and make Lean say how `most` has to change.

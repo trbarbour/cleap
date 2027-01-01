@@ -1,0 +1,750 @@
+round,request,way,elapsed ms,allocated bytes
+1,"1024 places, the last one first",CA34T: list,1090.070,1500038264
+1,"alone: 16 places, each once, 16384 times",tree,94.886,146834896
+1,"alone: 1024 places, each once, 256 times",tree,142.176,195189288
+1,"alone: 256 places, the last one alone, 1024 times",list,38.856,49553864
+1,"256 places, each once",strict: tree,367.747,532602872
+1,"1024 places, and at last a reference to no place",strict: tree,590.707,1094290936
+1,"2048 places, each once",strict: list,2194.281,2829865384
+1,"alone: 8 places, the first one alone, 32768 times",list,11.722,10401984
+1,"alone: 1024 places, the last one alone, 256 times",list,39.257,48372408
+1,"alone: 4 places, the first one alone, 65536 times",list,21.105,20725824
+1,"alone: 8 places, each once, 32768 times",tree,93.522,141614208
+1,"alone: 32 places, each once, 8192 times",list,135.046,218224256
+1,"alone: 2 places, each once, 131072 times",tree,86.767,131614088
+1,"1024 places, each 8 times",CA34T: tree,1236.072,1770674440
+1,"1024 places, each once",strict: tree,1104.815,1482171848
+1,"alone: 8 places, the last one alone, 32768 times",tree,70.128,107134944
+1,"16 places, each once",strict: list,101.264,237917056
+1,"alone: 2 places, the last one alone, 131072 times",list,94.343,61260080
+1,"alone: 4 places, the last one alone, 65536 times",list,48.980,50610240
+1,"alone: 24 places, each once, 10922 times",list,118.184,174513024
+1,start and stop,-,5.351,72784
+1,"alone: 256 places, the last one alone, 1024 times",tree,50.591,107659720
+1,"1024 places, and only the last one is needed, 1024 times",CA34T: tree,824.780,1098208072
+1,"1024 places, and at last a reference to no place",CA34T: list,654.317,1112902640
+1,"alone: 16 places, the first one alone, 16384 times",list,9.360,5224880
+1,"2048 places, each once",CA34T: list,2094.182,2824122328
+1,"1024 places, and only the first one is needed, once",strict: tree,595.419,1088796416
+1,"alone: 64 places, each once, 4096 times",tree,132.521,165083552
+1,"16 places, each once",CA34T: tree,131.271,237899160
+1,"alone: 24 places, the last one alone, 10922 times",list,49.268,41706096
+1,"alone: 12 places, the first one alone, 21845 times",list,10.982,6961520
+1,"16 places, each once",CA34T: list,102.750,237898696
+1,"alone: 64 places, the first one alone, 4096 times",tree,30.089,91766536
+1,"1024 places, each 8 times",strict: list,1161.352,1938631344
+1,"alone: 4 places, each once, 65536 times",tree,128.657,136727632
+1,"alone: 32 places, the first one alone, 8192 times",list,7.557,2668640
+1,"alone: 12 places, the last one alone, 21845 times",list,34.461,43488440
+1,"1024 places, each 8 times",strict: tree,1110.916,1773251392
+1,"alone: 4 places, the last one alone, 65536 times",tree,63.139,113000512
+1,"alone: 256 places, the first one alone, 1024 times",list,4.562,424072
+1,"alone: 256 places, each once, 1024 times",list,541.125,1402524048
+1,"alone: 1 places, the last one alone, 262144 times",tree,113.639,128729520
+1,"alone: 12 places, each once, 21845 times",tree,90.417,143583600
+1,"alone: 16 places, the first one alone, 16384 times",tree,22.808,94879952
+1,"alone: 16 places, the last one alone, 16384 times",tree,45.712,103006672
+1,"alone: 8 places, the first one alone, 32768 times",tree,32.875,98222048
+1,"alone: 256 places, each once, 1024 times",tree,139.543,184078736
+1,"1024 places, the last one first",CA34T: tree,1051.104,1479594912
+1,"alone: 24 places, the first one alone, 10922 times",tree,23.594,94480928
+1,"alone: 64 places, the first one alone, 4096 times",list,6.163,1390568
+1,"alone: 4 places, each once, 65536 times",list,77.504,75910224
+1,"1024 places, and only the last one is needed, 1024 times",strict: list,582.498,1092263944
+1,"alone: 1 places, each once, 262144 times",list,96.283,82592176
+1,"256 places, each once",CA34T: tree,360.752,532071680
+1,"1024 places, each once",strict: list,1206.507,1502614840
+1,"alone: 24 places, the last one alone, 10922 times",tree,54.349,101296528
+1,"alone: 1 places, the first one alone, 262144 times",tree,112.713,128729520
+1,"alone: 8 places, each once, 32768 times",list,90.269,93117568
+1,"256 places, each once",strict: list,327.443,533793696
+1,"alone: 2 places, each once, 131072 times",list,98.588,72893832
+1,"64 places, each 64 times",CA34T: list,185.547,382230712
+1,"alone: 1 places, the first one alone, 262144 times",list,106.390,82592176
+1,"alone: 1024 places, each once, 256 times",list,1184.185,5428595240
+1,"alone: 16 places, the last one alone, 16384 times",list,35.948,42582480
+1,"alone: 12 places, each once, 21845 times",list,98.040,112825840
+1,"alone: 64 places, the last one alone, 4096 times",tree,57.845,105070616
+1,"1024 places, the last one first",strict: list,568.934,1091726384
+1,"alone: 64 places, each once, 4096 times",list,187.244,390461856
+1,"1024 places, and only the first one is needed, once",CA34T: list,602.661,1089413176
+1,"1024 places, and at last a reference to no place",strict: list,621.160,1094290616
+1,"alone: 1 places, each once, 262144 times",tree,148.712,128729520
+1,"1024 places, each 8 times",CA34T: list,1145.692,1936054752
+1,"alone: 24 places, each once, 10922 times",tree,149.606,148737104
+1,"1024 places, and at last a reference to no place",CA34T: tree,584.514,1092418816
+1,"alone: 256 places, the first one alone, 1024 times",tree,26.898,91684776
+1,"alone: 32 places, the first one alone, 8192 times",tree,24.632,92913536
+1,"alone: 24 places, the first one alone, 10922 times",list,10.031,3520688
+1,"alone: 2 places, the last one alone, 131072 times",tree,79.270,119980336
+1,"256 places, each once",CA34T: list,360.318,533262864
+1,"alone: 2 places, the first one alone, 131072 times",tree,78.882,111591728
+1,"alone: 1024 places, the first one alone, 256 times",tree,26.845,90406728
+1,"64 places, each 64 times",CA34T: tree,243.205,377675640
+1,"64 places, each 64 times",strict: tree,240.977,377778168
+1,"alone: 8 places, the last one alone, 32768 times",list,44.175,45268960
+1,"alone: 1 places, the last one alone, 262144 times",list,104.301,82592176
+1,"alone: 32 places, each once, 8192 times",tree,117.575,154457728
+1,"2048 places, each once",CA34T: tree,3084.134,2741571352
+1,"2048 places, each once",strict: tree,2085.388,2747085392
+1,"alone: 16 places, each once, 16384 times",list,101.780,133203408
+1,"alone: 12 places, the first one alone, 21845 times",tree,28.964,97139504
+1,"alone: 2 places, the first one alone, 131072 times",list,55.052,41337136
+1,"alone: 1024 places, the first one alone, 256 times",list,5.479,174120
+1,"alone: 32 places, the last one alone, 8192 times",list,30.091,43368592
+1,"alone: 64 places, the last one alone, 4096 times",list,41.869,46907416
+1,"1024 places, and only the first one is needed, once",CA34T: tree,556.523,1089847112
+1,"alone: 32 places, the last one alone, 8192 times",tree,44.741,102482064
+1,"1024 places, and only the last one is needed, 1024 times",CA34T: list,580.956,1139356704
+1,"1024 places, and only the last one is needed, 1024 times",strict: tree,569.311,1092264008
+1,"16 places, each once",strict: tree,115.050,237917880
+1,"alone: 12 places, the last one alone, 21845 times",tree,51.675,104479680
+1,"1024 places, the last one first",strict: tree,591.962,1091726448
+1,"alone: 4 places, the first one alone, 65536 times",tree,46.696,103563328
+1,"1024 places, each once",CA34T: tree,1073.704,1479594912
+1,"alone: 1024 places, the last one alone, 256 times",tree,68.414,105165496
+1,"1024 places, each once",CA34T: list,1047.346,1500038264
+1,"64 places, each 64 times",strict: list,162.532,382332880
+1,"1024 places, and only the first one is needed, once",strict: list,556.632,1088796360
+2,"256 places, each once",strict: list,331.425,533793696
+2,"1024 places, each once",strict: list,1073.577,1502614840
+2,"1024 places, each once",CA34T: tree,1063.296,1479594912
+2,"alone: 1 places, the first one alone, 262144 times",tree,109.748,128729520
+2,"64 places, each 64 times",CA34T: list,167.866,382230712
+2,"alone: 64 places, the first one alone, 4096 times",tree,21.536,91766536
+2,"alone: 32 places, the last one alone, 8192 times",list,32.112,43368592
+2,"1024 places, and only the first one is needed, once",strict: list,587.260,1088796360
+2,"1024 places, and at last a reference to no place",strict: tree,592.561,1094290672
+2,"alone: 24 places, each once, 10922 times",list,133.192,174513024
+2,"1024 places, each 8 times",strict: list,1163.105,1938631344
+2,"alone: 256 places, the last one alone, 1024 times",list,58.043,49553864
+2,"16 places, each once",strict: tree,108.006,237917880
+2,"alone: 16 places, the last one alone, 16384 times",tree,46.922,103006672
+2,"alone: 32 places, the first one alone, 8192 times",list,5.990,2668640
+2,"1024 places, the last one first",strict: tree,577.133,1091726448
+2,"alone: 4 places, the last one alone, 65536 times",list,48.870,50610240
+2,"alone: 24 places, the first one alone, 10922 times",list,8.525,3520688
+2,"alone: 2 places, the last one alone, 131072 times",tree,116.562,119980336
+2,"alone: 12 places, each once, 21845 times",list,91.925,112825840
+2,"alone: 2 places, each once, 131072 times",list,117.611,72893832
+2,"alone: 12 places, the first one alone, 21845 times",list,12.391,6961520
+2,"alone: 4 places, the last one alone, 65536 times",tree,66.600,113000512
+2,"alone: 8 places, the first one alone, 32768 times",tree,40.584,98222048
+2,"1024 places, and only the last one is needed, 1024 times",CA34T: tree,612.444,1098208336
+2,"alone: 1024 places, each once, 256 times",list,1578.209,5428595240
+2,"16 places, each once",strict: list,126.477,237917056
+2,"alone: 1024 places, the last one alone, 256 times",list,55.182,48372408
+2,"alone: 8 places, each once, 32768 times",list,88.672,93117568
+2,"1024 places, and only the first one is needed, once",strict: tree,574.968,1088796416
+2,"alone: 2 places, each once, 131072 times",tree,98.612,131614088
+2,"alone: 4 places, each once, 65536 times",tree,112.990,136727632
+2,"alone: 12 places, the last one alone, 21845 times",list,53.531,43488440
+2,"alone: 1024 places, each once, 256 times",tree,174.701,195189288
+2,"alone: 16 places, each once, 16384 times",list,115.452,133203408
+2,"64 places, each 64 times",CA34T: tree,180.605,377675640
+2,"1024 places, and at last a reference to no place",CA34T: tree,600.777,1092418816
+2,"1024 places, and at last a reference to no place",CA34T: list,608.323,1112902640
+2,"alone: 24 places, the last one alone, 10922 times",tree,51.085,101296528
+2,"alone: 16 places, each once, 16384 times",tree,97.436,146834896
+2,"alone: 1 places, each once, 262144 times",list,144.439,82592176
+2,"alone: 64 places, the first one alone, 4096 times",list,8.297,1390568
+2,"1024 places, the last one first",CA34T: list,1173.035,1500038264
+2,"alone: 24 places, the last one alone, 10922 times",list,49.865,41706096
+2,"alone: 256 places, the last one alone, 1024 times",tree,63.859,107659720
+2,"alone: 1 places, the last one alone, 262144 times",list,110.002,82592176
+2,"1024 places, and only the last one is needed, 1024 times",strict: list,697.586,1092263944
+2,"alone: 1024 places, the first one alone, 256 times",list,7.328,174120
+2,"alone: 4 places, the first one alone, 65536 times",list,30.973,20725824
+2,"1024 places, each 8 times",strict: tree,1674.662,1773251392
+2,"alone: 32 places, the first one alone, 8192 times",tree,23.769,92913536
+2,"1024 places, each 8 times",CA34T: tree,1382.170,1770674440
+2,"alone: 32 places, the last one alone, 8192 times",tree,49.700,102482064
+2,"1024 places, and only the last one is needed, 1024 times",CA34T: list,585.085,1139356704
+2,"alone: 16 places, the first one alone, 16384 times",tree,24.337,94879952
+2,"64 places, each 64 times",strict: list,177.224,382332880
+2,"alone: 32 places, each once, 8192 times",tree,115.320,154457728
+2,"1024 places, and only the first one is needed, once",CA34T: list,650.555,1089413176
+2,"alone: 64 places, the last one alone, 4096 times",tree,39.812,105070616
+2,"alone: 2 places, the first one alone, 131072 times",list,42.172,41337136
+2,"alone: 4 places, the first one alone, 65536 times",tree,47.254,103563328
+2,"alone: 1024 places, the last one alone, 256 times",tree,48.609,105165496
+2,"1024 places, each 8 times",CA34T: list,1096.944,1936054752
+2,"alone: 256 places, the first one alone, 1024 times",tree,19.771,91684776
+2,"alone: 12 places, each once, 21845 times",tree,102.321,143583600
+2,"alone: 4 places, each once, 65536 times",list,75.394,75910224
+2,"2048 places, each once",strict: list,1986.057,2829865384
+2,"1024 places, and at last a reference to no place",strict: list,547.671,1094290616
+2,"alone: 32 places, each once, 8192 times",list,121.219,218224256
+2,"alone: 256 places, the first one alone, 1024 times",list,4.811,424072
+2,"alone: 8 places, the last one alone, 32768 times",tree,55.283,107134944
+2,"1024 places, and only the last one is needed, 1024 times",strict: tree,546.756,1092264008
+2,"alone: 2 places, the first one alone, 131072 times",tree,85.724,111591728
+2,"alone: 8 places, the last one alone, 32768 times",list,40.034,45268960
+2,"alone: 1 places, each once, 262144 times",tree,106.017,128729520
+2,"alone: 24 places, the first one alone, 10922 times",tree,21.913,94480928
+2,"1024 places, the last one first",CA34T: tree,1030.608,1479594912
+2,"alone: 16 places, the first one alone, 16384 times",list,7.923,5224880
+2,"1024 places, and only the first one is needed, once",CA34T: tree,540.306,1089847112
+2,"alone: 8 places, each once, 32768 times",tree,95.090,141614208
+2,"2048 places, each once",CA34T: tree,2026.574,2741571352
+2,"alone: 256 places, each once, 1024 times",list,391.386,1402524048
+2,"alone: 16 places, the last one alone, 16384 times",list,37.053,42582480
+2,"alone: 1024 places, the first one alone, 256 times",tree,22.186,90406728
+2,"alone: 1 places, the first one alone, 262144 times",list,109.914,82592176
+2,"256 places, each once",CA34T: list,368.083,533262864
+2,"1024 places, the last one first",strict: list,573.448,1091726384
+2,"256 places, each once",strict: tree,340.124,532602872
+2,"alone: 1 places, the last one alone, 262144 times",tree,122.130,128729520
+2,"1024 places, each once",CA34T: list,1089.650,1500038264
+2,"alone: 8 places, the first one alone, 32768 times",list,13.126,10401984
+2,"2048 places, each once",CA34T: list,2207.121,2824122328
+2,"alone: 64 places, each once, 4096 times",list,244.151,390461856
+2,"alone: 24 places, each once, 10922 times",tree,142.084,148737104
+2,"alone: 12 places, the last one alone, 21845 times",tree,55.230,104479680
+2,"alone: 256 places, each once, 1024 times",tree,140.755,184078736
+2,"alone: 64 places, the last one alone, 4096 times",list,32.740,46907416
+2,"64 places, each 64 times",strict: tree,164.635,377778168
+2,"16 places, each once",CA34T: list,104.282,237898960
+2,"2048 places, each once",strict: tree,2041.179,2747085392
+2,"alone: 12 places, the first one alone, 21845 times",tree,25.292,97139504
+2,start and stop,-,5.982,72784
+2,"alone: 2 places, the last one alone, 131072 times",list,61.743,61260080
+2,"256 places, each once",CA34T: tree,330.520,532071680
+2,"1024 places, each once",strict: tree,1043.857,1482171848
+2,"16 places, each once",CA34T: tree,141.652,237899160
+2,"alone: 64 places, each once, 4096 times",tree,118.103,165083552
+3,"1024 places, and at last a reference to no place",CA34T: tree,554.758,1092418816
+3,"alone: 16 places, the first one alone, 16384 times",list,8.348,5224880
+3,"alone: 12 places, the first one alone, 21845 times",list,9.776,6961520
+3,"2048 places, each once",strict: tree,2026.841,2747085392
+3,"alone: 2 places, each once, 131072 times",list,69.940,72893832
+3,"alone: 24 places, each once, 10922 times",list,120.171,174513024
+3,"alone: 8 places, each once, 32768 times",tree,88.898,141614208
+3,"alone: 24 places, the last one alone, 10922 times",tree,49.273,101296528
+3,"alone: 16 places, the last one alone, 16384 times",tree,54.185,103006672
+3,"256 places, each once",strict: tree,321.177,532602872
+3,"alone: 1024 places, each once, 256 times",list,1305.836,5428595240
+3,"16 places, each once",CA34T: list,101.561,237898696
+3,"alone: 256 places, the first one alone, 1024 times",tree,18.346,91684776
+3,"1024 places, and only the last one is needed, 1024 times",CA34T: list,549.112,1139356704
+3,"alone: 12 places, the first one alone, 21845 times",tree,25.866,97139504
+3,"1024 places, and at last a reference to no place",CA34T: list,558.100,1112902640
+3,"64 places, each 64 times",strict: tree,178.403,377778168
+3,"alone: 64 places, the first one alone, 4096 times",tree,28.248,91766536
+3,"alone: 1024 places, the last one alone, 256 times",tree,47.157,105165496
+3,"alone: 64 places, the last one alone, 4096 times",tree,40.928,105070616
+3,"alone: 64 places, each once, 4096 times",list,256.151,390461856
+3,"alone: 2 places, the last one alone, 131072 times",tree,74.714,119980336
+3,"alone: 24 places, the first one alone, 10922 times",list,6.810,3520688
+3,"1024 places, the last one first",strict: list,563.735,1091726384
+3,"alone: 64 places, the last one alone, 4096 times",list,32.269,46907416
+3,"alone: 32 places, each once, 8192 times",tree,154.590,154457728
+3,"alone: 32 places, each once, 8192 times",list,122.628,218224256
+3,"alone: 12 places, each once, 21845 times",tree,118.544,143583600
+3,"alone: 2 places, the last one alone, 131072 times",list,65.267,61260080
+3,"alone: 256 places, each once, 1024 times",list,403.832,1402524048
+3,"alone: 256 places, the last one alone, 1024 times",list,40.393,49553864
+3,"1024 places, the last one first",strict: tree,604.507,1091726448
+3,"256 places, each once",CA34T: list,396.235,533262864
+3,"1024 places, and only the first one is needed, once",CA34T: tree,550.871,1089847112
+3,"16 places, each once",strict: list,102.563,237917056
+3,"1024 places, and only the last one is needed, 1024 times",CA34T: tree,568.733,1098208072
+3,"alone: 32 places, the last one alone, 8192 times",tree,65.028,102482064
+3,"alone: 24 places, each once, 10922 times",tree,98.955,148737104
+3,"alone: 4 places, each once, 65536 times",tree,98.379,136727632
+3,"alone: 32 places, the last one alone, 8192 times",list,33.077,43368592
+3,"alone: 4 places, the last one alone, 65536 times",tree,54.088,113000512
+3,"1024 places, the last one first",CA34T: list,1084.837,1500038264
+3,"alone: 1 places, the first one alone, 262144 times",tree,123.992,128729520
+3,"1024 places, each once",strict: tree,1059.354,1482171848
+3,"16 places, each once",CA34T: tree,109.985,237899160
+3,"alone: 16 places, the first one alone, 16384 times",tree,25.865,94879952
+3,"1024 places, and at last a reference to no place",strict: list,575.187,1094290616
+3,"2048 places, each once",CA34T: list,2090.114,2824122328
+3,"alone: 1024 places, the last one alone, 256 times",list,40.138,48372408
+3,"alone: 1 places, the last one alone, 262144 times",list,100.369,82592176
+3,"1024 places, each 8 times",strict: list,1117.563,1938631344
+3,"alone: 32 places, the first one alone, 8192 times",tree,30.172,92913536
+3,"1024 places, and only the first one is needed, once",strict: tree,567.126,1088796416
+3,"alone: 256 places, the first one alone, 1024 times",list,4.988,424072
+3,"1024 places, each 8 times",CA34T: tree,1082.137,1770674440
+3,"1024 places, and at last a reference to no place",strict: tree,531.208,1094290672
+3,"alone: 64 places, each once, 4096 times",tree,117.943,165083552
+3,"1024 places, and only the last one is needed, 1024 times",strict: tree,552.727,1092264008
+3,"64 places, each 64 times",CA34T: tree,155.827,377675640
+3,"alone: 16 places, each once, 16384 times",list,93.387,133203408
+3,"1024 places, and only the first one is needed, once",CA34T: list,624.776,1089413176
+3,"alone: 2 places, the first one alone, 131072 times",tree,69.334,111591728
+3,"alone: 8 places, the first one alone, 32768 times",tree,48.508,98222048
+3,"2048 places, each once",CA34T: tree,2279.619,2741571352
+3,"64 places, each 64 times",CA34T: list,226.987,382230712
+3,"alone: 256 places, each once, 1024 times",tree,145.920,184078736
+3,"alone: 12 places, each once, 21845 times",list,94.378,112825840
+3,"alone: 16 places, the last one alone, 16384 times",list,40.101,42582480
+3,"1024 places, each once",CA34T: tree,1118.807,1479594912
+3,"alone: 1024 places, the first one alone, 256 times",list,5.959,174120
+3,"alone: 1024 places, each once, 256 times",tree,138.031,195189288
+3,"256 places, each once",CA34T: tree,331.278,532071680
+3,"alone: 8 places, each once, 32768 times",list,93.412,93117568
+3,"alone: 12 places, the last one alone, 21845 times",tree,49.947,104479680
+3,"1024 places, the last one first",CA34T: tree,1134.457,1479594912
+3,"256 places, each once",strict: list,352.516,533793696
+3,"alone: 8 places, the last one alone, 32768 times",tree,53.255,107134944
+3,"2048 places, each once",strict: list,2032.462,2829865384
+3,"alone: 24 places, the last one alone, 10922 times",list,52.677,41706096
+3,"alone: 1 places, the last one alone, 262144 times",tree,116.032,128729520
+3,"alone: 24 places, the first one alone, 10922 times",tree,22.608,94480928
+3,"alone: 1024 places, the first one alone, 256 times",tree,18.156,90406728
+3,"1024 places, each once",strict: list,1050.139,1502614840
+3,"1024 places, each 8 times",CA34T: list,1117.086,1936054752
+3,"alone: 4 places, the last one alone, 65536 times",list,55.384,50610240
+3,"16 places, each once",strict: tree,104.173,237917880
+3,start and stop,-,6.953,72784
+3,"1024 places, each once",CA34T: list,1053.615,1500038264
+3,"alone: 2 places, each once, 131072 times",tree,86.263,131614088
+3,"alone: 2 places, the first one alone, 131072 times",list,42.414,41337136
+3,"alone: 16 places, each once, 16384 times",tree,133.445,146834896
+3,"alone: 1 places, each once, 262144 times",list,105.118,82592176
+3,"alone: 4 places, each once, 65536 times",list,66.242,75910224
+3,"alone: 4 places, the first one alone, 65536 times",list,24.827,20725824
+3,"alone: 8 places, the first one alone, 32768 times",list,10.442,10401984
+3,"1024 places, each 8 times",strict: tree,1135.529,1773251392
+3,"1024 places, and only the last one is needed, 1024 times",strict: list,540.375,1092263944
+3,"alone: 64 places, the first one alone, 4096 times",list,5.929,1390568
+3,"alone: 256 places, the last one alone, 1024 times",tree,41.517,107659720
+3,"alone: 1 places, each once, 262144 times",tree,117.671,128729520
+3,"alone: 32 places, the first one alone, 8192 times",list,6.049,2668640
+3,"alone: 1 places, the first one alone, 262144 times",list,101.168,82592176
+3,"alone: 12 places, the last one alone, 21845 times",list,34.311,43488440
+3,"64 places, each 64 times",strict: list,158.292,382332880
+3,"1024 places, and only the first one is needed, once",strict: list,555.468,1088796360
+3,"alone: 4 places, the first one alone, 65536 times",tree,43.279,103563328
+3,"alone: 8 places, the last one alone, 32768 times",list,38.711,45268960
+4,"1024 places, and at last a reference to no place",CA34T: tree,691.149,1092418816
+4,"1024 places, and only the first one is needed, once",CA34T: tree,575.090,1089847112
+4,"2048 places, each once",CA34T: list,2080.155,2824122328
+4,"alone: 64 places, the last one alone, 4096 times",tree,41.619,105070616
+4,"alone: 2 places, the last one alone, 131072 times",tree,72.306,119980336
+4,"alone: 8 places, the last one alone, 32768 times",list,37.446,45268960
+4,"1024 places, the last one first",strict: list,537.421,1091726384
+4,"1024 places, each once",strict: list,1036.551,1502614840
+4,"256 places, each once",strict: tree,317.990,532602872
+4,"16 places, each once",CA34T: tree,98.785,237899160
+4,"alone: 2 places, the first one alone, 131072 times",list,38.608,41337136
+4,"alone: 12 places, the first one alone, 21845 times",tree,27.065,97139504
+4,"1024 places, and only the first one is needed, once",CA34T: list,581.308,1089413176
+4,"256 places, each once",strict: list,399.456,533793696
+4,"1024 places, each 8 times",strict: tree,1074.910,1773251392
+4,"alone: 12 places, each once, 21845 times",tree,91.675,143583600
+4,"alone: 12 places, the last one alone, 21845 times",tree,47.224,104479680
+4,"alone: 1 places, the first one alone, 262144 times",tree,104.604,128729520
+4,"1024 places, and only the last one is needed, 1024 times",strict: list,541.327,1092263944
+4,"64 places, each 64 times",CA34T: tree,198.445,377675640
+4,"alone: 1024 places, the last one alone, 256 times",tree,48.689,105165496
+4,"1024 places, and only the last one is needed, 1024 times",CA34T: list,538.975,1139356704
+4,"1024 places, each 8 times",strict: list,1101.556,1938631344
+4,"16 places, each once",strict: list,103.463,237917056
+4,"alone: 24 places, the first one alone, 10922 times",tree,22.063,94480928
+4,"alone: 32 places, the last one alone, 8192 times",list,31.525,43368592
+4,"1024 places, and only the last one is needed, 1024 times",CA34T: tree,538.049,1098208072
+4,"64 places, each 64 times",strict: tree,156.663,377778168
+4,"64 places, each 64 times",CA34T: list,157.591,382230712
+4,"1024 places, and only the first one is needed, once",strict: list,574.771,1088796360
+4,"alone: 64 places, the first one alone, 4096 times",tree,21.385,91766536
+4,"alone: 2 places, each once, 131072 times",list,73.044,72893832
+4,"alone: 256 places, the first one alone, 1024 times",list,6.229,424072
+4,"alone: 1 places, the last one alone, 262144 times",list,100.931,82592176
+4,"alone: 2 places, the last one alone, 131072 times",list,85.568,61260080
+4,"alone: 8 places, the first one alone, 32768 times",tree,29.612,98222048
+4,"1024 places, and at last a reference to no place",strict: list,554.560,1094290616
+4,"alone: 32 places, the first one alone, 8192 times",list,8.735,2668640
+4,"alone: 256 places, each once, 1024 times",list,409.763,1402524048
+4,"alone: 8 places, each once, 32768 times",tree,144.929,141614208
+4,"alone: 32 places, the first one alone, 8192 times",tree,21.946,92913536
+4,"alone: 16 places, the last one alone, 16384 times",tree,51.487,103006672
+4,"alone: 1024 places, the first one alone, 256 times",list,4.568,174120
+4,start and stop,-,4.436,72784
+4,"alone: 4 places, the first one alone, 65536 times",tree,43.259,103563328
+4,"1024 places, the last one first",CA34T: tree,1026.326,1479594912
+4,"1024 places, and only the last one is needed, 1024 times",strict: tree,607.209,1092264008
+4,"alone: 1 places, the first one alone, 262144 times",list,98.296,82592176
+4,"alone: 4 places, the last one alone, 65536 times",tree,52.387,113000512
+4,"alone: 256 places, the first one alone, 1024 times",tree,25.528,91684776
+4,"alone: 4 places, each once, 65536 times",tree,95.930,136727632
+4,"alone: 2 places, each once, 131072 times",tree,85.436,131614088
+4,"1024 places, and at last a reference to no place",strict: tree,563.851,1094290672
+4,"1024 places, each once",strict: tree,1176.331,1482171848
+4,"1024 places, each 8 times",CA34T: tree,1120.500,1770674440
+4,"alone: 32 places, each once, 8192 times",tree,111.773,154457728
+4,"alone: 16 places, each once, 16384 times",list,92.745,133203408
+4,"alone: 1024 places, each once, 256 times",list,1158.166,5428595240
+4,"alone: 256 places, each once, 1024 times",tree,136.358,184078736
+4,"alone: 1024 places, the last one alone, 256 times",list,39.165,48372408
+4,"1024 places, each once",CA34T: tree,1035.575,1479594912
+4,"2048 places, each once",CA34T: tree,1998.091,2741571352
+4,"alone: 4 places, the first one alone, 65536 times",list,21.100,20725824
+4,"2048 places, each once",strict: tree,2007.362,2747085392
+4,"alone: 256 places, the last one alone, 1024 times",list,41.572,49553864
+4,"256 places, each once",CA34T: list,318.049,533262864
+4,"alone: 1 places, each once, 262144 times",tree,113.980,128729520
+4,"1024 places, and at last a reference to no place",CA34T: list,534.337,1112902640
+4,"1024 places, the last one first",CA34T: list,1037.430,1500038264
+4,"alone: 24 places, the first one alone, 10922 times",list,6.173,3520688
+4,"alone: 24 places, the last one alone, 10922 times",tree,44.842,101296528
+4,"alone: 1024 places, the first one alone, 256 times",tree,17.201,90406728
+4,"alone: 24 places, each once, 10922 times",tree,97.801,148737104
+4,"1024 places, each once",CA34T: list,1023.789,1500038264
+4,"alone: 4 places, each once, 65536 times",list,69.087,75910224
+4,"16 places, each once",strict: tree,101.796,237917880
+4,"alone: 32 places, the last one alone, 8192 times",tree,44.943,102482064
+4,"alone: 24 places, each once, 10922 times",list,114.546,174513024
+4,"256 places, each once",CA34T: tree,325.300,532071680
+4,"1024 places, the last one first",strict: tree,574.000,1091726448
+4,"alone: 4 places, the last one alone, 65536 times",list,46.650,50610240
+4,"alone: 8 places, each once, 32768 times",list,101.303,93117568
+4,"alone: 256 places, the last one alone, 1024 times",tree,48.475,107659720
+4,"alone: 1 places, each once, 262144 times",list,100.344,82592176
+4,"alone: 12 places, each once, 21845 times",list,93.092,112825840
+4,"alone: 64 places, the last one alone, 4096 times",list,34.809,46907416
+4,"alone: 16 places, each once, 16384 times",tree,98.839,146834896
+4,"alone: 64 places, each once, 4096 times",list,185.737,390461856
+4,"alone: 1024 places, each once, 256 times",tree,137.897,195189288
+4,"alone: 16 places, the first one alone, 16384 times",list,9.303,5224880
+4,"alone: 1 places, the last one alone, 262144 times",tree,105.812,128729520
+4,"alone: 32 places, each once, 8192 times",list,130.585,218224256
+4,"alone: 12 places, the last one alone, 21845 times",list,37.894,43488440
+4,"alone: 8 places, the first one alone, 32768 times",list,12.854,10401984
+4,"alone: 12 places, the first one alone, 21845 times",list,13.548,6961520
+4,"2048 places, each once",strict: list,2169.571,2829865384
+4,"alone: 64 places, each once, 4096 times",tree,121.187,165083552
+4,"alone: 16 places, the first one alone, 16384 times",tree,24.823,94879952
+4,"alone: 8 places, the last one alone, 32768 times",tree,72.023,107134944
+4,"16 places, each once",CA34T: list,101.574,237898696
+4,"1024 places, and only the first one is needed, once",strict: tree,572.524,1088796416
+4,"alone: 64 places, the first one alone, 4096 times",list,7.555,1390568
+4,"alone: 2 places, the first one alone, 131072 times",tree,93.314,111591728
+4,"alone: 24 places, the last one alone, 10922 times",list,34.152,41706096
+4,"1024 places, each 8 times",CA34T: list,1349.958,1936054752
+4,"alone: 16 places, the last one alone, 16384 times",list,44.586,42582480
+4,"64 places, each 64 times",strict: list,196.617,382332880
+5,"alone: 24 places, the last one alone, 10922 times",list,50.458,41706096
+5,"1024 places, and at last a reference to no place",strict: tree,566.585,1094290672
+5,"alone: 64 places, the first one alone, 4096 times",tree,18.390,91766536
+5,"alone: 1 places, the first one alone, 262144 times",list,106.053,82592176
+5,"alone: 1024 places, each once, 256 times",list,1210.871,5428595240
+5,"alone: 32 places, the first one alone, 8192 times",tree,23.819,92913536
+5,"alone: 1024 places, the last one alone, 256 times",tree,49.885,105165496
+5,"alone: 32 places, each once, 8192 times",list,127.165,218224256
+5,"alone: 12 places, the last one alone, 21845 times",list,49.914,43488440
+5,"16 places, each once",strict: list,148.649,237917056
+5,"alone: 8 places, each once, 32768 times",list,93.045,93117568
+5,"1024 places, and at last a reference to no place",strict: list,653.712,1094290616
+5,"alone: 256 places, the first one alone, 1024 times",list,6.130,424072
+5,"256 places, each once",CA34T: tree,398.386,532071680
+5,"1024 places, the last one first",strict: tree,587.778,1091726448
+5,"2048 places, each once",CA34T: tree,2065.829,2741571352
+5,"alone: 2 places, each once, 131072 times",list,112.590,72893832
+5,"alone: 8 places, each once, 32768 times",tree,91.197,141614208
+5,"alone: 256 places, each once, 1024 times",list,393.196,1402524048
+5,"alone: 2 places, each once, 131072 times",tree,92.303,131614088
+5,"alone: 12 places, the first one alone, 21845 times",list,13.464,6961520
+5,"2048 places, each once",CA34T: list,2141.868,2824122328
+5,"alone: 16 places, the last one alone, 16384 times",list,37.192,42582480
+5,"alone: 1024 places, each once, 256 times",tree,140.810,195189288
+5,"16 places, each once",CA34T: list,122.904,237898696
+5,"1024 places, each 8 times",strict: list,1168.887,1938631344
+5,"alone: 2 places, the first one alone, 131072 times",tree,111.954,111591728
+5,"1024 places, and only the last one is needed, 1024 times",strict: list,796.774,1092263944
+5,"64 places, each 64 times",strict: list,172.790,382332880
+5,"alone: 2 places, the last one alone, 131072 times",list,93.489,61260080
+5,"alone: 64 places, the last one alone, 4096 times",tree,42.650,105070616
+5,"1024 places, each once",CA34T: list,1102.839,1500038264
+5,"1024 places, the last one first",CA34T: list,1248.846,1500038264
+5,"alone: 4 places, the last one alone, 65536 times",tree,55.362,113000512
+5,"2048 places, each once",strict: tree,2303.379,2747085392
+5,"alone: 16 places, each once, 16384 times",tree,130.629,146834896
+5,start and stop,-,6.162,72784
+5,"alone: 12 places, the first one alone, 21845 times",tree,28.026,97139504
+5,"1024 places, each 8 times",CA34T: tree,1128.494,1770674440
+5,"alone: 24 places, the first one alone, 10922 times",list,7.196,3520688
+5,"64 places, each 64 times",CA34T: list,162.651,382230712
+5,"alone: 12 places, each once, 21845 times",tree,99.652,143583600
+5,"1024 places, and only the first one is needed, once",CA34T: list,561.154,1089413176
+5,"1024 places, and only the first one is needed, once",strict: tree,866.384,1088796416
+5,"alone: 8 places, the last one alone, 32768 times",list,45.100,45268960
+5,"1024 places, each once",strict: tree,1094.080,1482171848
+5,"1024 places, and only the last one is needed, 1024 times",CA34T: tree,575.467,1098208072
+5,"alone: 32 places, each once, 8192 times",tree,148.987,154457728
+5,"alone: 1 places, the last one alone, 262144 times",list,143.678,82592176
+5,"alone: 8 places, the first one alone, 32768 times",list,13.139,10401984
+5,"alone: 32 places, the last one alone, 8192 times",list,34.060,43368592
+5,"1024 places, each once",strict: list,1291.662,1502614840
+5,"alone: 1 places, the last one alone, 262144 times",tree,117.235,128729520
+5,"alone: 8 places, the last one alone, 32768 times",tree,60.174,107134944
+5,"64 places, each 64 times",strict: tree,174.139,377778168
+5,"1024 places, the last one first",strict: list,565.306,1091726384
+5,"alone: 24 places, the first one alone, 10922 times",tree,32.176,94480928
+5,"alone: 24 places, each once, 10922 times",tree,113.935,148737104
+5,"alone: 12 places, the last one alone, 21845 times",tree,55.255,104479680
+5,"1024 places, each once",CA34T: tree,1071.463,1479594912
+5,"alone: 16 places, the first one alone, 16384 times",list,7.744,5224880
+5,"alone: 16 places, each once, 16384 times",list,104.548,133203408
+5,"16 places, each once",strict: tree,134.126,237917880
+5,"alone: 12 places, each once, 21845 times",list,95.876,112825840
+5,"alone: 2 places, the first one alone, 131072 times",list,40.717,41337136
+5,"1024 places, and only the first one is needed, once",CA34T: tree,633.103,1089847112
+5,"alone: 8 places, the first one alone, 32768 times",tree,39.731,98222048
+5,"alone: 32 places, the last one alone, 8192 times",tree,67.346,102482064
+5,"alone: 1 places, each once, 262144 times",list,105.798,82592176
+5,"alone: 4 places, the first one alone, 65536 times",tree,46.568,103563328
+5,"alone: 4 places, each once, 65536 times",tree,98.044,136727632
+5,"alone: 1 places, each once, 262144 times",tree,108.274,128729520
+5,"64 places, each 64 times",CA34T: tree,163.038,377675640
+5,"alone: 1024 places, the first one alone, 256 times",tree,18.888,90406728
+5,"1024 places, and at last a reference to no place",CA34T: tree,592.462,1092418816
+5,"alone: 16 places, the first one alone, 16384 times",tree,22.764,94879952
+5,"256 places, each once",CA34T: list,360.134,533262864
+5,"2048 places, each once",strict: list,2058.306,2829865384
+5,"1024 places, and at last a reference to no place",CA34T: list,560.776,1112902640
+5,"alone: 64 places, each once, 4096 times",list,171.151,390461856
+5,"alone: 1024 places, the first one alone, 256 times",list,5.639,174120
+5,"alone: 2 places, the last one alone, 131072 times",tree,77.381,119980336
+5,"256 places, each once",strict: tree,336.817,532602872
+5,"1024 places, and only the first one is needed, once",strict: list,560.319,1088796360
+5,"alone: 4 places, the last one alone, 65536 times",list,42.724,50610240
+5,"alone: 4 places, each once, 65536 times",list,71.973,75910224
+5,"alone: 24 places, each once, 10922 times",list,124.298,174513024
+5,"alone: 16 places, the last one alone, 16384 times",tree,60.594,103006672
+5,"alone: 256 places, each once, 1024 times",tree,153.459,184078736
+5,"alone: 256 places, the last one alone, 1024 times",tree,62.764,107659720
+5,"alone: 4 places, the first one alone, 65536 times",list,25.425,20725824
+5,"alone: 256 places, the first one alone, 1024 times",tree,22.068,91684776
+5,"256 places, each once",strict: list,369.004,533793696
+5,"1024 places, each 8 times",strict: tree,1115.656,1773251392
+5,"1024 places, and only the last one is needed, 1024 times",CA34T: list,553.685,1139356704
+5,"16 places, each once",CA34T: tree,136.649,237899160
+5,"alone: 1 places, the first one alone, 262144 times",tree,140.864,128729520
+5,"alone: 256 places, the last one alone, 1024 times",list,39.271,49553864
+5,"1024 places, each 8 times",CA34T: list,1064.093,1936054752
+5,"alone: 64 places, each once, 4096 times",tree,105.028,165083552
+5,"alone: 64 places, the first one alone, 4096 times",list,4.956,1390568
+5,"alone: 64 places, the last one alone, 4096 times",list,31.410,46907416
+5,"alone: 1024 places, the last one alone, 256 times",list,39.078,48372408
+5,"1024 places, and only the last one is needed, 1024 times",strict: tree,539.179,1092264008
+5,"alone: 32 places, the first one alone, 8192 times",list,5.834,2668640
+5,"alone: 24 places, the last one alone, 10922 times",tree,45.809,101296528
+5,"1024 places, the last one first",CA34T: tree,1051.681,1479594912
+6,"alone: 1024 places, each once, 256 times",list,1113.581,5428595240
+6,"alone: 16 places, the last one alone, 16384 times",list,31.774,42582480
+6,"1024 places, each once",CA34T: tree,1038.920,1479594912
+6,"alone: 8 places, the last one alone, 32768 times",tree,57.702,107134944
+6,"alone: 256 places, the last one alone, 1024 times",list,38.105,49553864
+6,"1024 places, and only the last one is needed, 1024 times",CA34T: list,561.260,1139356704
+6,"16 places, each once",strict: tree,101.438,237917880
+6,start and stop,-,4.382,72784
+6,"1024 places, the last one first",CA34T: tree,1037.364,1479594912
+6,"alone: 32 places, each once, 8192 times",tree,109.984,154457728
+6,"alone: 16 places, the first one alone, 16384 times",list,7.319,5224880
+6,"alone: 8 places, each once, 32768 times",tree,92.834,141614208
+6,"alone: 64 places, the first one alone, 4096 times",tree,18.777,91766536
+6,"alone: 2 places, each once, 131072 times",list,112.063,72893832
+6,"1024 places, and only the first one is needed, once",strict: tree,546.160,1088796416
+6,"16 places, each once",CA34T: tree,104.331,237899160
+6,"1024 places, and only the last one is needed, 1024 times",CA34T: tree,549.067,1098208072
+6,"alone: 1024 places, the last one alone, 256 times",list,51.457,48372408
+6,"1024 places, each 8 times",CA34T: list,1192.485,1936054752
+6,"alone: 2 places, the first one alone, 131072 times",tree,67.666,111591728
+6,"alone: 12 places, the last one alone, 21845 times",tree,50.196,104479680
+6,"alone: 12 places, the first one alone, 21845 times",list,10.221,6961520
+6,"1024 places, each once",strict: tree,1000.694,1482171848
+6,"64 places, each 64 times",strict: tree,160.054,377778168
+6,"alone: 16 places, each once, 16384 times",tree,95.562,146834896
+6,"alone: 12 places, the first one alone, 21845 times",tree,26.962,97139504
+6,"alone: 1024 places, the first one alone, 256 times",tree,17.472,90406728
+6,"alone: 24 places, each once, 10922 times",tree,95.486,148737104
+6,"1024 places, each once",strict: list,1054.953,1502614840
+6,"alone: 4 places, each once, 65536 times",tree,99.824,136727632
+6,"alone: 1 places, each once, 262144 times",tree,101.365,128729520
+6,"alone: 24 places, the last one alone, 10922 times",list,33.389,41706096
+6,"alone: 1 places, the first one alone, 262144 times",tree,100.888,128729520
+6,"alone: 32 places, the first one alone, 8192 times",list,5.799,2668640
+6,"1024 places, and at last a reference to no place",strict: tree,531.176,1094290672
+6,"alone: 4 places, the last one alone, 65536 times",tree,53.485,113000512
+6,"alone: 1024 places, each once, 256 times",tree,128.531,195189288
+6,"alone: 32 places, the first one alone, 8192 times",tree,20.715,92913536
+6,"1024 places, and only the first one is needed, once",CA34T: list,553.595,1089413176
+6,"alone: 24 places, the first one alone, 10922 times",list,5.933,3520688
+6,"256 places, each once",CA34T: list,311.422,533262864
+6,"alone: 32 places, the last one alone, 8192 times",list,32.359,43368592
+6,"alone: 16 places, the last one alone, 16384 times",tree,47.205,103006672
+6,"alone: 64 places, each once, 4096 times",list,158.432,390461856
+6,"alone: 8 places, each once, 32768 times",list,82.277,93117568
+6,"alone: 4 places, each once, 65536 times",list,70.272,75910224
+6,"alone: 4 places, the first one alone, 65536 times",tree,39.231,103563328
+6,"alone: 12 places, the last one alone, 21845 times",list,34.443,43488440
+6,"alone: 24 places, the first one alone, 10922 times",tree,21.506,94480928
+6,"1024 places, and only the last one is needed, 1024 times",strict: tree,533.823,1092264008
+6,"alone: 1 places, each once, 262144 times",list,133.855,82592176
+6,"alone: 1 places, the last one alone, 262144 times",tree,105.721,128729520
+6,"alone: 2 places, the first one alone, 131072 times",list,41.681,41337136
+6,"alone: 256 places, each once, 1024 times",list,371.793,1402524048
+6,"16 places, each once",CA34T: list,106.735,237898696
+6,"alone: 64 places, the last one alone, 4096 times",tree,40.762,105070616
+6,"64 places, each 64 times",strict: list,157.383,382332880
+6,"2048 places, each once",strict: list,1938.377,2829865384
+6,"1024 places, and only the first one is needed, once",CA34T: tree,628.633,1089847112
+6,"1024 places, each 8 times",strict: list,1134.597,1938631344
+6,"1024 places, the last one first",strict: list,524.778,1091726384
+6,"64 places, each 64 times",CA34T: tree,155.776,377675640
+6,"alone: 32 places, the last one alone, 8192 times",tree,46.461,102482064
+6,"256 places, each once",strict: list,324.607,533793696
+6,"alone: 12 places, each once, 21845 times",tree,93.237,143583600
+6,"alone: 8 places, the last one alone, 32768 times",list,53.174,45268960
+6,"alone: 24 places, the last one alone, 10922 times",tree,50.952,101296528
+6,"alone: 8 places, the first one alone, 32768 times",list,10.488,10401984
+6,"alone: 1 places, the last one alone, 262144 times",list,98.003,82592176
+6,"1024 places, the last one first",CA34T: list,1082.359,1500038264
+6,"alone: 8 places, the first one alone, 32768 times",tree,31.135,98222048
+6,"1024 places, and only the first one is needed, once",strict: list,558.861,1088796360
+6,"alone: 32 places, each once, 8192 times",list,119.976,218224256
+6,"1024 places, and at last a reference to no place",CA34T: tree,547.160,1092418816
+6,"2048 places, each once",CA34T: tree,1993.359,2741571352
+6,"256 places, each once",strict: tree,313.436,532602872
+6,"alone: 4 places, the first one alone, 65536 times",list,20.708,20725824
+6,"256 places, each once",CA34T: tree,317.278,532071680
+6,"1024 places, each 8 times",CA34T: tree,1079.264,1770674440
+6,"alone: 64 places, the first one alone, 4096 times",list,5.095,1390568
+6,"alone: 1 places, the first one alone, 262144 times",list,96.766,82592176
+6,"2048 places, each once",strict: tree,1993.381,2747085392
+6,"alone: 256 places, the first one alone, 1024 times",list,5.008,424072
+6,"1024 places, and at last a reference to no place",CA34T: list,533.146,1112902640
+6,"alone: 16 places, the first one alone, 16384 times",tree,22.163,94879952
+6,"alone: 64 places, each once, 4096 times",tree,109.582,165083552
+6,"1024 places, the last one first",strict: tree,530.094,1091726712
+6,"alone: 1024 places, the last one alone, 256 times",tree,50.018,105165496
+6,"alone: 4 places, the last one alone, 65536 times",list,49.519,50610240
+6,"1024 places, each once",CA34T: list,1034.493,1500038264
+6,"alone: 256 places, each once, 1024 times",tree,135.493,184078736
+6,"1024 places, and only the last one is needed, 1024 times",strict: list,540.999,1092263944
+6,"1024 places, and at last a reference to no place",strict: list,529.120,1094290616
+6,"alone: 2 places, the last one alone, 131072 times",tree,76.022,119980336
+6,"alone: 256 places, the first one alone, 1024 times",tree,18.573,91684776
+6,"alone: 64 places, the last one alone, 4096 times",list,31.682,46907416
+6,"alone: 24 places, each once, 10922 times",list,129.560,174513024
+6,"alone: 2 places, each once, 131072 times",tree,87.903,131614088
+6,"64 places, each 64 times",CA34T: list,214.666,382230712
+6,"alone: 12 places, each once, 21845 times",list,89.813,112825840
+6,"16 places, each once",strict: list,129.711,237917056
+6,"alone: 2 places, the last one alone, 131072 times",list,67.439,61260080
+6,"2048 places, each once",CA34T: list,2070.022,2824122328
+6,"alone: 16 places, each once, 16384 times",list,93.382,133203408
+6,"alone: 1024 places, the first one alone, 256 times",list,4.707,174120
+6,"1024 places, each 8 times",strict: tree,1073.808,1773251392
+6,"alone: 256 places, the last one alone, 1024 times",tree,54.852,107659720
+7,"alone: 1 places, each once, 262144 times",list,98.846,82592176
+7,"1024 places, the last one first",strict: list,578.830,1091726384
+7,"alone: 2 places, the last one alone, 131072 times",tree,104.363,119980336
+7,"alone: 32 places, each once, 8192 times",list,127.767,218224256
+7,"256 places, each once",CA34T: tree,321.110,532071680
+7,"1024 places, each once",CA34T: list,1071.466,1500038264
+7,"alone: 12 places, the last one alone, 21845 times",tree,60.097,104479680
+7,"1024 places, each once",strict: tree,1082.204,1482171848
+7,"alone: 1 places, the first one alone, 262144 times",tree,108.031,128729520
+7,"alone: 16 places, the last one alone, 16384 times",tree,50.644,103006672
+7,"256 places, each once",strict: list,327.274,533793696
+7,"alone: 8 places, the first one alone, 32768 times",tree,32.353,98222048
+7,"1024 places, each 8 times",strict: list,1147.447,1938631344
+7,"16 places, each once",strict: tree,109.366,237917880
+7,"1024 places, each once",strict: list,1051.793,1502614840
+7,"alone: 4 places, the last one alone, 65536 times",list,41.489,50610240
+7,"alone: 4 places, each once, 65536 times",list,69.231,75910224
+7,"256 places, each once",strict: tree,312.304,532602872
+7,"1024 places, and at last a reference to no place",CA34T: tree,539.563,1092418816
+7,"alone: 64 places, the last one alone, 4096 times",tree,41.372,105070616
+7,"alone: 12 places, the first one alone, 21845 times",tree,27.447,97139504
+7,"alone: 4 places, each once, 65536 times",tree,103.086,136727632
+7,"alone: 256 places, each once, 1024 times",tree,141.793,184078736
+7,"alone: 16 places, each once, 16384 times",tree,101.042,146834896
+7,"2048 places, each once",strict: list,1994.530,2829865384
+7,"1024 places, each 8 times",strict: tree,1086.457,1773251392
+7,"alone: 24 places, the last one alone, 10922 times",tree,43.754,101296528
+7,"alone: 256 places, the last one alone, 1024 times",list,34.048,49553864
+7,"alone: 32 places, each once, 8192 times",tree,116.610,154457728
+7,"alone: 16 places, the last one alone, 16384 times",list,34.011,42582480
+7,"alone: 24 places, the last one alone, 10922 times",list,34.373,41706096
+7,"alone: 1024 places, the last one alone, 256 times",tree,45.303,105165496
+7,"alone: 1024 places, each once, 256 times",tree,124.778,195189288
+7,"alone: 24 places, the first one alone, 10922 times",list,7.216,3520688
+7,"256 places, each once",CA34T: list,313.240,533262864
+7,"alone: 16 places, each once, 16384 times",list,101.788,133203408
+7,"1024 places, the last one first",CA34T: list,1028.800,1500038264
+7,"1024 places, and only the first one is needed, once",CA34T: list,587.166,1089413176
+7,"alone: 64 places, each once, 4096 times",tree,106.730,165083552
+7,"1024 places, the last one first",CA34T: tree,1028.542,1479594912
+7,"alone: 24 places, the first one alone, 10922 times",tree,22.921,94480928
+7,"1024 places, and only the first one is needed, once",strict: list,542.831,1088796360
+7,"64 places, each 64 times",strict: list,185.225,382332880
+7,"2048 places, each once",CA34T: list,2136.380,2824122328
+7,"alone: 12 places, the first one alone, 21845 times",list,11.085,6961520
+7,"1024 places, and only the last one is needed, 1024 times",strict: tree,572.408,1092264008
+7,"1024 places, and only the first one is needed, once",strict: tree,567.227,1088796416
+7,"alone: 256 places, the first one alone, 1024 times",list,5.650,424072
+7,"alone: 256 places, each once, 1024 times",list,399.503,1402524048
+7,"alone: 16 places, the first one alone, 16384 times",tree,24.392,94879952
+7,"1024 places, and only the last one is needed, 1024 times",strict: list,553.208,1092263944
+7,"alone: 1 places, the first one alone, 262144 times",list,142.843,82592176
+7,"alone: 64 places, the first one alone, 4096 times",list,6.038,1390568
+7,"alone: 8 places, the last one alone, 32768 times",list,67.796,45268960
+7,"16 places, each once",strict: list,117.331,237917056
+7,"alone: 12 places, each once, 21845 times",list,97.303,112825840
+7,"alone: 8 places, the first one alone, 32768 times",list,15.439,10401984
+7,"1024 places, and at last a reference to no place",strict: list,529.136,1094290616
+7,"alone: 1 places, the last one alone, 262144 times",list,101.538,82592176
+7,"1024 places, and only the last one is needed, 1024 times",CA34T: tree,552.896,1098208072
+7,"alone: 64 places, the first one alone, 4096 times",tree,20.197,91766536
+7,"1024 places, the last one first",strict: tree,541.649,1091726448
+7,"1024 places, and at last a reference to no place",CA34T: list,616.023,1112902640
+7,"alone: 8 places, the last one alone, 32768 times",tree,58.076,107134944
+7,"alone: 1 places, the last one alone, 262144 times",tree,110.001,128729520
+7,"alone: 4 places, the first one alone, 65536 times",tree,51.122,103563328
+7,"alone: 1024 places, the first one alone, 256 times",list,6.132,174120
+7,"alone: 12 places, each once, 21845 times",tree,95.145,143583600
+7,"alone: 32 places, the first one alone, 8192 times",list,6.032,2668640
+7,"alone: 2 places, the first one alone, 131072 times",list,39.251,41337136
+7,"alone: 1024 places, the last one alone, 256 times",list,44.222,48372408
+7,"alone: 8 places, each once, 32768 times",tree,90.127,141614208
+7,"1024 places, and only the last one is needed, 1024 times",CA34T: list,763.156,1139356704
+7,"alone: 2 places, the last one alone, 131072 times",list,60.766,61260080
+7,"64 places, each 64 times",CA34T: list,151.658,382230712
+7,"alone: 24 places, each once, 10922 times",list,114.044,174513024
+7,"alone: 1024 places, each once, 256 times",list,1121.495,5428595240
+7,"alone: 4 places, the last one alone, 65536 times",tree,50.596,113000512
+7,"16 places, each once",CA34T: tree,98.117,237899160
+7,"alone: 2 places, the first one alone, 131072 times",tree,63.567,111591728
+7,"2048 places, each once",strict: tree,1926.126,2747085392
+7,"alone: 16 places, the first one alone, 16384 times",list,8.255,5224880
+7,"alone: 256 places, the first one alone, 1024 times",tree,17.661,91684776
+7,"1024 places, each once",CA34T: tree,992.981,1479594912
+7,"alone: 32 places, the last one alone, 8192 times",list,45.065,43368592
+7,"alone: 2 places, each once, 131072 times",tree,93.969,131614088
+7,"1024 places, each 8 times",CA34T: list,1065.308,1936054752
+7,"16 places, each once",CA34T: list,100.386,237898696
+7,"alone: 2 places, each once, 131072 times",list,101.183,72893832
+7,"alone: 32 places, the last one alone, 8192 times",tree,48.493,102482064
+7,"alone: 1024 places, the first one alone, 256 times",tree,19.764,90406728
+7,"1024 places, each 8 times",CA34T: tree,1159.645,1770674440
+7,"1024 places, and only the first one is needed, once",CA34T: tree,535.770,1089847112
+7,"64 places, each 64 times",strict: tree,159.545,377778168
+7,"alone: 32 places, the first one alone, 8192 times",tree,30.648,92913536
+7,"alone: 24 places, each once, 10922 times",tree,94.679,148737104
+7,"alone: 8 places, each once, 32768 times",list,102.922,93117568
+7,"2048 places, each once",CA34T: tree,1937.799,2741571352
+7,"alone: 1 places, each once, 262144 times",tree,106.859,128729520
+7,"alone: 64 places, each once, 4096 times",list,159.597,390461856
+7,"alone: 12 places, the last one alone, 21845 times",list,36.479,43488440
+7,"alone: 256 places, the last one alone, 1024 times",tree,42.350,107659720
+7,start and stop,-,4.458,72784
+7,"64 places, each 64 times",CA34T: tree,183.708,377675640
+7,"alone: 4 places, the first one alone, 65536 times",list,21.724,20725824
+7,"1024 places, and at last a reference to no place",strict: tree,551.969,1094290672
+7,"alone: 64 places, the last one alone, 4096 times",list,32.709,46907416

@@ -1,0 +1,2129 @@
+round,case,way,ms,bytes
+1,unseen 01,the rule,4.579,509288
+1,unseen 56,full pruning,17.891,51115608
+1,"many branches, a longer z",ordinary,323.532,816992648
+1,unseen 16,target only,6.377,3573248
+1,unsupported: y is 1,ordinary,7.692,8725832
+1,unseen 47,ordinary,40.950,31382728
+1,unseen 41,target only,14.850,26202560
+1,unseen 44,ordinary,4.745,779296
+1,unseen 32,target only,24.289,70697424
+1,unseen 10,full pruning,20.612,66699128
+1,names only,full pruning,31.429,112618024
+1,unseen 46,ordinary,5.890,3480408
+1,"many branches, a short z",CA37B's caller,249.416,822642816
+1,unseen 33,full pruning,10.195,14678320
+1,unseen 39,ordinary,27.029,21237288
+1,"few branches, a long z",CA37B's selection alone,4.244,190744
+1,unseen 41,the rule,15.929,26257248
+1,unseen 18,the rule,4.295,889904
+1,unseen 13,ordinary,27.061,35722552
+1,a contradiction,the rule,7.416,1697568
+1,unseen 24,target only,18.359,56651544
+1,"between, z up to 14",CA37B's selection alone,23.457,54860408
+1,"many branches, a short z",ordinary,14.184,26593536
+1,"many branches, a short z",full pruning,109.029,379718448
+1,unseen 53,ordinary,25.032,74498600
+1,"few branches, a long z",ordinary,232.214,125673960
+1,unseen 32,full pruning,30.514,70029368
+1,unseen 11,target only,7.559,7312912
+1,unseen 38,the rule,64.212,153543736
+1,unseen 59,target only,5.059,1375120
+1,unseen 51,target only,6.228,2074328
+1,unseen 12,ordinary,5.907,7013584
+1,unseen 40,the rule,5.673,1953736
+1,unseen 58,target only,37.578,108168200
+1,unseen 13,full pruning,10.913,18872752
+1,unseen 28,the rule,51.178,139776392
+1,unseen 13,target only,10.608,18872752
+1,unseen 12,the rule,6.646,7013600
+1,unseen 42,full pruning,7.070,7175592
+1,unseen 21,the rule,22.646,97243920
+1,unseen 54,ordinary,4.670,373456
+1,unseen 37,ordinary,12.238,30418168
+1,a contradiction,selection alone,4.680,381280
+1,unseen 07,full pruning,21.811,59343360
+1,unseen 21,full pruning,26.895,97243904
+1,unsupported: y is 1,target only,7.641,8725832
+1,unseen 26,target only,161.487,684108968
+1,unseen 48,the rule,6.926,4093768
+1,unseen 52,full pruning,41.454,98488384
+1,unseen 16,ordinary,4.503,2211256
+1,unseen 37,the rule,15.473,30418184
+1,unseen 42,ordinary,6.876,6827376
+1,unseen 26,full pruning,170.675,683091864
+1,unseen 57,ordinary,12.503,16829440
+1,unseen 03,ordinary,7.822,8384560
+1,unseen 02,the rule,11.418,25977376
+1,unseen 21,target only,27.138,97243904
+1,unseen 40,ordinary,6.067,1953736
+1,unseen 15,full pruning,191.444,755672896
+1,unseen 47,full pruning,10.408,15213328
+1,unseen 44,the rule,4.777,779296
+1,unseen 47,target only,9.267,16505032
+1,unseen 09,the rule,9.535,13732176
+1,unseen 45,full pruning,23.445,73071848
+1,unseen 38,target only,16.971,39628536
+1,"many branches, a short z",CA37B's selection alone,118.409,443162824
+1,unseen 14,target only,45.271,135236592
+1,unsupported: y is 1,full pruning,8.841,8725832
+1,unseen 31,target only,26.874,80307456
+1,unseen 35,the rule,4.263,279928
+1,unseen 09,full pruning,30.473,94393104
+1,unseen 10,target only,24.534,66699128
+1,unseen 48,ordinary,6.352,4093752
+1,names only,selection alone,4.031,141976
+1,unseen 07,ordinary,117.536,113450136
+1,unseen 19,the rule,11.598,19693904
+1,unseen 45,target only,23.788,72816576
+1,unseen 28,full pruning,58.589,219555824
+1,unseen 33,target only,13.427,14661832
+1,unseen 27,the rule,4.939,1987552
+1,unseen 31,the rule,24.052,80307472
+1,unseen 49,the rule,5.291,2506616
+1,"between, z up to 22",CA37B's selection alone,22.632,54860408
+1,unseen 50,target only,46.751,117187816
+1,unseen 26,ordinary,115.610,363923464
+1,unseen 59,the rule,5.096,1531784
+1,"between, z up to 22",full pruning,87.859,236276968
+1,unseen 56,target only,21.108,51066152
+1,forced by the target,full pruning,8.790,10685560
+1,unseen 17,ordinary,3.841,312632
+1,unseen 58,the rule,24.898,66765032
+1,unseen 07,target only,18.975,60646064
+1,unseen 15,ordinary,956.972,1302190768
+1,unseen 30,full pruning,8.136,11697520
+1,"few branches, a long z",CA37B's caller,31.825,55359728
+1,unseen 14,the rule,9.054,20831136
+1,unseen 49,full pruning,5.301,2506600
+1,unseen 03,target only,29.051,56920896
+1,unseen 29,the rule,8.104,8935920
+1,unseen 23,ordinary,5.298,2976984
+1,unseen 48,full pruning,13.908,30534984
+1,unseen 50,the rule,46.079,117187832
+1,unseen 49,target only,5.732,2506600
+1,unseen 25,ordinary,200.549,147393688
+1,names only,CA37B's selection alone,8.905,9971616
+1,unseen 45,the rule,11.293,17610720
+1,unseen 16,the rule,4.677,2211272
+1,unsupported: y is 1,selection alone,7.836,8725432
+1,"few branches, a long z",the rule,33.812,55291568
+1,unseen 49,ordinary,9.046,7321080
+1,unseen 18,target only,4.652,1771984
+1,unseen 55,full pruning,26.381,58103568
+1,unsupported: y is 1,the rule,7.826,8725928
+1,unseen 47,the rule,8.910,15213344
+1,unseen 16,full pruning,5.458,3410336
+1,unseen 06,the rule,4.409,129464
+1,unseen 20,full pruning,17.124,57486040
+1,unseen 06,target only,6.032,166704
+1,unseen 55,ordinary,32.464,45284848
+1,unseen 59,full pruning,14.322,1375120
+1,unseen 26,the rule,268.489,683091880
+1,unseen 32,the rule,32.452,77063000
+1,unseen 22,full pruning,7.276,5578200
+1,unseen 56,the rule,6.605,5643960
+1,unseen 08,target only,27.336,53016200
+1,unseen 31,ordinary,122.391,185758600
+1,"many branches, a longer z",target only,292.316,1065249128
+1,unseen 17,the rule,5.277,312632
+1,unseen 19,full pruning,6.235,685464
+1,unseen 55,the rule,25.825,58103584
+1,unseen 11,ordinary,10.089,14088496
+1,unseen 52,target only,28.510,98900808
+1,unseen 14,full pruning,41.301,135482680
+1,unseen 41,ordinary,105.187,201263536
+1,unseen 20,ordinary,164.780,167291672
+1,unseen 19,ordinary,12.802,19693888
+1,unseen 57,full pruning,17.240,31794584
+1,unseen 44,target only,4.503,294760
+1,unseen 10,ordinary,9.238,16119288
+1,unseen 15,the rule,188.062,755672912
+1,unseen 06,full pruning,4.206,135128
+1,unseen 42,the rule,7.766,6827392
+1,unseen 39,full pruning,12.156,13893632
+1,nothing,-,3.858,72520
+1,unseen 18,ordinary,4.434,889888
+1,unseen 32,ordinary,26.233,77062984
+1,unseen 23,the rule,5.737,2977000
+1,unseen 05,the rule,4.114,139448
+1,unseen 30,ordinary,1012.485,1300645808
+1,unseen 22,ordinary,6.887,6793968
+1,unseen 36,ordinary,7.889,6161320
+1,unseen 33,the rule,5.640,3008032
+1,names only,the rule,38.672,112618040
+1,unseen 29,target only,37.384,120069688
+1,unseen 21,ordinary,89.015,209941168
+1,names only,ordinary,263.715,333348040
+1,"between, z up to 22",selection alone,4.525,173160
+1,unseen 29,full pruning,40.966,120327768
+1,unseen 00,ordinary,6.831,6128624
+1,unseen 43,target only,23.011,76287128
+1,"between, z up to 14",ordinary,38.959,76085256
+1,"between, z up to 14",CA37B's caller,84.914,189621840
+1,unseen 53,target only,69.402,288473664
+1,unseen 12,full pruning,9.315,9480080
+1,unseen 53,full pruning,71.448,288950216
+1,unseen 01,full pruning,5.453,1916168
+1,unsupported: y is 1,CA37B's caller,425.212,1704642432
+1,unseen 30,the rule,8.714,11697536
+1,"between, z up to 22",CA37B's caller,99.617,290962528
+1,names only,target only,30.654,112618024
+1,unseen 24,ordinary,7.723,10588776
+1,unseen 02,target only,10.859,23789504
+1,"between, z up to 14",the rule,30.171,76085272
+1,forced by the target,CA37B's caller,653.463,2211375032
+1,forced by the target,target only,11.563,12475472
+1,unseen 38,full pruning,18.602,39628536
+1,unseen 40,full pruning,4.719,475760
+1,unseen 42,target only,7.308,7175592
+1,"many branches, a longer z",full pruning,303.277,1067594496
+1,unseen 04,target only,4.770,683040
+1,unseen 24,full pruning,19.642,57072792
+1,forced by the target,selection alone,3.983,341440
+1,unseen 22,the rule,6.633,6793984
+1,unseen 06,ordinary,3.803,129448
+1,unseen 37,full pruning,60.213,221796864
+1,unseen 23,full pruning,4.833,1706104
+1,unseen 58,full pruning,42.273,108869720
+1,unseen 51,full pruning,5.545,2066784
+1,unseen 18,full pruning,5.110,1771984
+1,forced by the target,ordinary,19.957,30882376
+1,names only,CA37B's caller,41.278,122447760
+1,unseen 45,ordinary,11.521,17610704
+1,a contradiction,ordinary,6.574,2243264
+1,unseen 09,ordinary,8.985,13732160
+1,"between, z up to 22",the rule,86.495,236276984
+1,unseen 28,ordinary,53.204,139776376
+1,unseen 54,the rule,4.907,373472
+1,unseen 59,ordinary,5.056,1531768
+1,unseen 41,full pruning,15.203,26257232
+1,unseen 33,ordinary,4.623,3008016
+1,"between, z up to 22",target only,78.367,235982968
+1,unseen 57,the rule,11.608,16829456
+1,a contradiction,full pruning,7.005,1697552
+1,"few branches, a long z",selection alone,3.503,122616
+1,unseen 17,full pruning,4.342,324648
+1,unseen 34,ordinary,8.481,10062816
+1,a contradiction,CA37B's selection alone,200.278,638877208
+1,unseen 27,full pruning,5.025,1169664
+1,unseen 20,target only,19.030,57486040
+1,unseen 07,the rule,22.530,59343376
+1,"between, z up to 14",full pruning,49.147,134936280
+1,unsupported: y is 1,CA37B's selection alone,428.805,1704642032
+1,unseen 30,target only,10.846,11697520
+1,unseen 00,the rule,6.950,6128640
+1,unseen 05,target only,4.153,138816
+1,a contradiction,target only,11.374,17513432
+1,unseen 01,ordinary,4.164,509272
+1,unseen 08,full pruning,20.043,53237832
+1,unseen 04,the rule,4.219,495720
+1,unseen 00,target only,7.281,6417208
+1,unseen 52,ordinary,66.049,131521832
+1,unseen 36,the rule,7.844,6161336
+1,unseen 00,full pruning,7.523,6417208
+1,unseen 44,full pruning,4.230,294760
+1,unseen 08,ordinary,22.584,57506056
+1,unseen 02,ordinary,12.549,25977360
+1,unseen 51,ordinary,5.010,1019616
+1,unseen 37,target only,60.037,221362168
+1,unseen 22,target only,9.426,5578200
+1,forced by the target,the rule,21.409,30882376
+1,"between, z up to 14",selection alone,5.007,173160
+1,unseen 38,ordinary,60.795,153543720
+1,"few branches, a long z",full pruning,34.204,55291552
+1,unseen 12,target only,8.721,9547320
+1,"many branches, a short z",selection alone,3.473,236768
+1,unseen 05,full pruning,4.767,138816
+1,unseen 01,target only,5.026,1910264
+1,unseen 51,the rule,4.147,1019632
+1,unseen 34,the rule,6.877,5815728
+1,unseen 11,full pruning,6.814,7312912
+1,unseen 54,full pruning,4.278,682608
+1,unseen 20,the rule,23.703,57486056
+1,unseen 24,the rule,7.931,10588792
+1,"many branches, a longer z",CA37B's caller,596.238,1916888816
+1,a contradiction,CA37B's caller,197.794,640193528
+1,unseen 03,the rule,6.591,8384576
+1,unseen 40,target only,5.018,475760
+1,unseen 43,ordinary,210.516,218993040
+1,unseen 27,target only,5.000,1169664
+1,unseen 57,target only,15.680,31685720
+1,forced by the target,CA37B's selection alone,644.461,2201030776
+1,"many branches, a longer z",CA37B's selection alone,218.687,849641976
+1,"many branches, a short z",the rule,17.738,26593552
+1,unseen 52,the rule,23.277,98488400
+1,unseen 34,full pruning,9.253,5815712
+1,unseen 04,ordinary,4.247,495704
+1,unseen 50,full pruning,46.396,117187816
+1,unseen 04,full pruning,4.822,683040
+1,unseen 27,ordinary,4.871,1987536
+1,"many branches, a short z",target only,102.361,379834848
+1,unseen 56,ordinary,7.900,5643960
+1,unseen 23,target only,4.029,1698960
+1,unseen 14,ordinary,9.665,20831120
+1,unseen 46,full pruning,3.742,323448
+1,unseen 46,the rule,5.248,3480424
+1,unseen 31,full pruning,20.030,80307456
+1,unseen 58,ordinary,27.992,66765016
+1,"many branches, a longer z",the rule,311.919,1067594512
+1,unseen 43,full pruning,26.452,76287128
+1,unseen 03,full pruning,22.620,56920896
+1,unseen 08,the rule,18.929,57506072
+1,unseen 17,target only,4.010,324648
+1,unseen 25,target only,47.684,98165272
+1,unseen 48,target only,14.678,30520384
+1,unseen 25,full pruning,46.975,96537760
+1,"between, z up to 14",target only,46.370,134688680
+1,unseen 46,target only,4.608,323448
+1,unseen 15,target only,188.970,756251768
+1,unseen 55,target only,24.290,58177056
+1,"many branches, a longer z",selection alone,4.390,345880
+1,"few branches, a long z",target only,47.305,88620056
+1,unseen 29,ordinary,8.338,8935904
+1,unseen 53,the rule,24.775,74498616
+1,unseen 11,the rule,7.461,7312928
+1,unseen 39,target only,11.108,14964512
+1,unseen 19,target only,4.277,685464
+1,unseen 09,target only,29.769,94187096
+1,unseen 39,the rule,11.131,13893648
+1,unseen 43,the rule,26.259,76287144
+1,unseen 10,the rule,9.152,16119304
+1,unseen 35,ordinary,3.966,279912
+1,unseen 35,target only,3.717,276392
+1,unseen 54,target only,3.988,682608
+1,unseen 36,target only,6.790,8633360
+1,unseen 35,full pruning,4.075,279880
+1,unseen 02,full pruning,13.597,23881728
+1,unseen 05,ordinary,3.627,139448
+1,unseen 36,full pruning,7.259,7915352
+1,unseen 13,the rule,9.864,18872768
+1,unseen 50,ordinary,567.571,687847488
+1,unseen 25,the rule,47.589,96537776
+1,"between, z up to 22",ordinary,117.808,190000344
+1,unseen 34,target only,7.246,5815712
+1,unseen 28,target only,47.125,220110000
+2,"between, z up to 22",CA37B's caller,99.470,290962528
+2,names only,ordinary,216.467,333348040
+2,names only,CA37B's selection alone,9.865,9971616
+2,unseen 30,the rule,10.457,11697536
+2,unseen 05,target only,4.226,138816
+2,unseen 23,ordinary,5.205,2976984
+2,unseen 16,the rule,4.694,2211272
+2,unseen 11,the rule,9.926,7312928
+2,"between, z up to 14",ordinary,31.382,76085256
+2,unseen 04,ordinary,3.719,495704
+2,unseen 39,the rule,10.888,13893648
+2,unseen 34,ordinary,9.251,10062816
+2,unseen 49,the rule,5.342,2506616
+2,unseen 31,target only,20.928,80307456
+2,unseen 53,target only,72.482,288473664
+2,unseen 40,full pruning,4.993,475760
+2,unseen 48,ordinary,6.187,4093752
+2,unseen 18,ordinary,3.931,889888
+2,unseen 57,full pruning,19.403,31794584
+2,"many branches, a short z",CA37B's caller,260.715,822642816
+2,unseen 30,target only,8.308,11697520
+2,unseen 43,target only,40.220,76287128
+2,unseen 24,full pruning,23.346,57072792
+2,unseen 32,target only,26.426,70697424
+2,unseen 38,the rule,56.444,153543736
+2,unseen 51,ordinary,4.815,1019616
+2,unseen 05,the rule,4.011,139448
+2,unseen 06,target only,3.910,166704
+2,unseen 14,the rule,9.627,20831136
+2,unseen 13,target only,10.463,18872752
+2,"many branches, a short z",target only,103.473,379834848
+2,unseen 53,the rule,26.157,74498616
+2,unseen 25,target only,47.421,98165272
+2,unseen 06,the rule,4.130,129464
+2,unseen 01,ordinary,5.221,509272
+2,unseen 49,ordinary,8.496,7321080
+2,unseen 51,the rule,4.676,1019632
+2,unseen 59,the rule,4.550,1531784
+2,unseen 49,full pruning,5.154,2506600
+2,unseen 07,ordinary,120.167,113450136
+2,unseen 41,the rule,17.243,26257248
+2,unseen 37,the rule,12.802,30418184
+2,unseen 54,full pruning,4.578,682608
+2,unseen 29,ordinary,8.122,8935904
+2,unseen 30,ordinary,1003.424,1300645808
+2,unseen 50,ordinary,578.711,687847488
+2,unseen 04,target only,4.645,683040
+2,unseen 35,the rule,3.870,279928
+2,unseen 43,the rule,28.322,76287144
+2,unseen 25,full pruning,46.780,96537760
+2,unseen 17,full pruning,5.916,324648
+2,unsupported: y is 1,CA37B's caller,529.320,1704642432
+2,unseen 15,ordinary,1071.778,1302190768
+2,unseen 01,full pruning,6.939,1916168
+2,unseen 47,full pruning,9.475,15213328
+2,unseen 15,full pruning,196.573,755672896
+2,unseen 58,ordinary,27.845,66765016
+2,unseen 16,full pruning,5.391,3410336
+2,unseen 49,target only,5.119,2506600
+2,unseen 34,full pruning,6.559,5815712
+2,unseen 52,the rule,27.519,98488400
+2,unseen 26,ordinary,116.717,363923464
+2,unseen 40,target only,5.429,475760
+2,unseen 13,the rule,9.750,18872768
+2,unseen 41,target only,14.688,26202560
+2,unseen 41,full pruning,15.804,26257232
+2,unseen 52,target only,29.076,98900808
+2,unseen 06,ordinary,4.052,129448
+2,unseen 20,ordinary,164.244,167291672
+2,unseen 48,full pruning,14.754,30534984
+2,unseen 19,target only,5.020,685464
+2,unseen 42,target only,7.588,7175592
+2,unseen 44,the rule,3.944,779296
+2,unseen 15,the rule,192.027,755672912
+2,unseen 26,the rule,131.949,683091880
+2,a contradiction,CA37B's caller,190.841,640193528
+2,unseen 04,full pruning,4.572,683040
+2,unseen 36,the rule,9.566,6161336
+2,unseen 28,full pruning,58.347,219555824
+2,unseen 37,ordinary,12.893,30418168
+2,forced by the target,CA37B's caller,654.500,2211375032
+2,unseen 58,target only,42.268,108168200
+2,unseen 01,the rule,3.921,509288
+2,unseen 33,ordinary,4.963,3008016
+2,unseen 14,target only,39.493,135236592
+2,unseen 03,full pruning,22.303,56920896
+2,unseen 03,ordinary,8.888,8384560
+2,unseen 48,the rule,5.735,4093768
+2,unseen 29,the rule,8.086,8935920
+2,unseen 45,ordinary,11.508,17610704
+2,unseen 16,ordinary,4.745,2211256
+2,unseen 19,full pruning,5.056,685464
+2,unseen 17,the rule,3.918,312632
+2,unseen 40,the rule,5.886,1953736
+2,unseen 51,full pruning,5.280,2066784
+2,unseen 39,target only,12.027,14964512
+2,unseen 21,target only,28.138,97243904
+2,unseen 10,the rule,11.936,16119304
+2,unseen 38,target only,18.742,39628536
+2,unseen 30,full pruning,8.233,11697520
+2,a contradiction,ordinary,7.671,2243264
+2,unseen 46,full pruning,4.097,323448
+2,unseen 45,target only,23.021,72816576
+2,unseen 50,the rule,47.121,117187832
+2,unseen 27,full pruning,4.953,1169664
+2,unseen 23,full pruning,5.037,1706104
+2,"between, z up to 14",target only,46.399,134688680
+2,unseen 05,full pruning,4.211,138816
+2,unseen 42,the rule,7.088,6827392
+2,"few branches, a long z",selection alone,3.195,122616
+2,names only,full pruning,35.662,112618024
+2,unseen 56,target only,26.342,51066152
+2,"between, z up to 22",full pruning,86.762,236276968
+2,"between, z up to 14",CA37B's selection alone,21.126,54860408
+2,unseen 20,full pruning,19.285,57486040
+2,unseen 47,target only,12.778,16505032
+2,unseen 52,ordinary,66.135,131521832
+2,unseen 56,ordinary,8.315,5643960
+2,unseen 21,full pruning,27.184,97243904
+2,unsupported: y is 1,selection alone,8.145,8725432
+2,unseen 27,target only,4.321,1169664
+2,unseen 31,full pruning,25.548,80307456
+2,unseen 17,ordinary,4.380,312632
+2,"many branches, a longer z",full pruning,254.809,1067594496
+2,unseen 39,ordinary,27.735,21237288
+2,unsupported: y is 1,full pruning,8.240,8725832
+2,unseen 45,the rule,11.421,17610720
+2,unseen 32,the rule,25.521,77063000
+2,unseen 58,the rule,26.529,66765032
+2,"many branches, a short z",CA37B's selection alone,145.617,443162824
+2,unseen 55,the rule,27.063,58103584
+2,unseen 07,the rule,22.603,59343376
+2,unseen 27,the rule,4.740,1987552
+2,names only,selection alone,4.190,141976
+2,unseen 47,the rule,11.795,15213344
+2,"few branches, a long z",full pruning,32.471,55291552
+2,"between, z up to 14",CA37B's caller,68.573,189621840
+2,"many branches, a longer z",CA37B's selection alone,275.863,849641976
+2,"between, z up to 14",the rule,32.317,76085272
+2,unseen 41,ordinary,86.036,201263536
+2,"many branches, a short z",the rule,15.533,26593552
+2,"few branches, a long z",target only,48.553,88620056
+2,unseen 07,full pruning,23.239,59343360
+2,unseen 00,ordinary,6.612,6128624
+2,"many branches, a longer z",ordinary,327.052,816992648
+2,forced by the target,target only,11.237,12475472
+2,names only,target only,39.808,112618024
+2,unseen 56,full pruning,37.245,51115608
+2,nothing,-,5.141,72520
+2,unseen 08,target only,24.630,53016200
+2,unseen 35,full pruning,5.154,279880
+2,"many branches, a short z",ordinary,16.742,26593536
+2,unseen 44,target only,5.165,294760
+2,forced by the target,the rule,24.057,30882376
+2,"many branches, a short z",selection alone,4.124,236768
+2,"few branches, a long z",CA37B's selection alone,4.761,190744
+2,unseen 51,target only,4.399,2074328
+2,unseen 59,full pruning,5.627,1375120
+2,unseen 02,ordinary,11.770,25977360
+2,unseen 58,full pruning,47.027,108869720
+2,unseen 34,target only,7.999,5815712
+2,"few branches, a long z",CA37B's caller,35.690,55359728
+2,unseen 03,target only,35.860,56920896
+2,unseen 12,target only,11.828,9547320
+2,unseen 22,the rule,8.916,6793984
+2,unseen 00,full pruning,7.533,6417208
+2,unseen 09,target only,29.506,94187096
+2,forced by the target,ordinary,24.046,30882376
+2,unseen 14,ordinary,13.096,20831120
+2,unsupported: y is 1,CA37B's selection alone,591.503,1704642032
+2,"between, z up to 22",selection alone,3.598,173160
+2,unseen 04,the rule,4.850,495720
+2,"between, z up to 22",target only,84.484,235982968
+2,unseen 25,the rule,52.360,96537776
+2,unseen 19,the rule,12.038,19693904
+2,unseen 33,target only,9.624,14661832
+2,unseen 09,the rule,10.296,13732176
+2,unseen 28,target only,61.654,220110000
+2,unseen 24,the rule,8.929,10588792
+2,forced by the target,full pruning,10.080,10685560
+2,unseen 55,ordinary,46.416,45284848
+2,unseen 11,full pruning,11.235,7312912
+2,unseen 59,ordinary,9.282,1531768
+2,"many branches, a longer z",target only,291.587,1065249128
+2,unseen 52,full pruning,26.206,98488384
+2,unseen 38,ordinary,61.625,153543720
+2,unseen 28,ordinary,54.431,139776376
+2,unseen 56,the rule,9.477,5643960
+2,unseen 54,the rule,4.202,373472
+2,unseen 46,ordinary,5.503,3480408
+2,unseen 46,target only,4.176,323448
+2,unseen 25,ordinary,211.115,147393688
+2,unseen 05,ordinary,4.479,139448
+2,unseen 42,ordinary,7.174,6827376
+2,unseen 45,full pruning,23.785,73071848
+2,"few branches, a long z",ordinary,235.408,125673960
+2,"between, z up to 14",selection alone,5.468,173160
+2,"between, z up to 14",full pruning,48.640,134936280
+2,unseen 31,the rule,20.859,80307472
+2,unseen 53,full pruning,93.402,288950216
+2,unseen 50,target only,47.039,117187816
+2,unseen 57,target only,19.888,31685720
+2,unseen 36,ordinary,7.579,6161320
+2,unseen 37,target only,57.194,221362168
+2,unseen 44,full pruning,5.068,294760
+2,unseen 33,full pruning,8.551,14678320
+2,"many branches, a longer z",the rule,298.198,1067594512
+2,unseen 09,ordinary,8.552,13732160
+2,unseen 06,full pruning,3.988,135128
+2,unseen 48,target only,11.246,30520384
+2,unseen 21,ordinary,75.620,209941168
+2,unseen 11,ordinary,11.512,14088496
+2,unseen 54,ordinary,5.042,373456
+2,unseen 02,full pruning,14.687,23881728
+2,unseen 08,the rule,21.150,57506072
+2,unseen 35,ordinary,4.914,279912
+2,unseen 31,ordinary,119.773,185758600
+2,unseen 59,target only,5.496,1375120
+2,unseen 26,full pruning,157.119,683091864
+2,a contradiction,target only,15.645,17513432
+2,"many branches, a longer z",CA37B's caller,532.510,1916888816
+2,unseen 18,target only,6.836,1771984
+2,unseen 22,full pruning,7.095,5578200
+2,unseen 57,ordinary,11.558,16829440
+2,unseen 22,target only,6.669,5578200
+2,names only,CA37B's caller,38.950,122447760
+2,a contradiction,the rule,7.389,1697568
+2,unseen 10,target only,24.556,66699128
+2,unseen 27,ordinary,5.165,1987536
+2,unseen 46,the rule,5.336,3480424
+2,unseen 18,full pruning,4.963,1771984
+2,"many branches, a longer z",selection alone,3.854,345880
+2,"many branches, a short z",full pruning,109.737,379718448
+2,unseen 35,target only,4.524,276392
+2,unseen 12,full pruning,10.145,9480080
+2,unseen 23,the rule,6.423,2977000
+2,unseen 36,target only,7.445,8633360
+2,unseen 12,ordinary,6.476,7013584
+2,unseen 29,target only,37.692,120069688
+2,"few branches, a long z",the rule,33.696,55291568
+2,unsupported: y is 1,the rule,10.459,8725928
+2,unseen 55,full pruning,22.501,58103568
+2,unseen 36,full pruning,7.420,7915352
+2,unseen 37,full pruning,77.932,221796864
+2,unseen 43,full pruning,29.485,76287128
+2,"between, z up to 22",the rule,87.691,236276984
+2,unseen 00,target only,9.737,6417208
+2,unseen 47,ordinary,41.104,31382728
+2,unseen 32,ordinary,23.383,77062984
+2,unseen 17,target only,4.520,324648
+2,unseen 20,the rule,17.053,57486056
+2,a contradiction,selection alone,4.547,381280
+2,unseen 02,target only,13.248,23789504
+2,unseen 43,ordinary,216.350,218993040
+2,unseen 38,full pruning,23.214,39628536
+2,unseen 21,the rule,27.155,97243920
+2,forced by the target,selection alone,3.678,341440
+2,unseen 44,ordinary,4.522,779296
+2,unseen 00,the rule,5.959,6128640
+2,unseen 57,the rule,11.526,16829456
+2,unseen 13,full pruning,11.017,18872752
+2,unseen 13,ordinary,33.606,35722552
+2,unseen 42,full pruning,6.541,7175592
+2,unseen 16,target only,6.247,3573248
+2,unseen 02,the rule,11.619,25977376
+2,unseen 40,ordinary,5.419,1953736
+2,a contradiction,full pruning,6.575,1697552
+2,unseen 07,target only,18.813,60646064
+2,unseen 11,target only,7.279,7312912
+2,unseen 22,ordinary,6.125,6793968
+2,unseen 14,full pruning,40.026,135482680
+2,unsupported: y is 1,ordinary,7.125,8725832
+2,unsupported: y is 1,target only,7.472,8725832
+2,unseen 55,target only,24.398,58177056
+2,a contradiction,CA37B's selection alone,199.785,638877208
+2,unseen 10,ordinary,9.828,16119288
+2,unseen 53,ordinary,23.325,74498600
+2,names only,the rule,36.331,112618040
+2,unseen 26,target only,204.444,684108968
+2,unseen 34,the rule,7.114,5815728
+2,unseen 23,target only,4.702,1698960
+2,unseen 20,target only,18.563,57486040
+2,unseen 18,the rule,4.102,889904
+2,unseen 08,full pruning,25.878,53237832
+2,unseen 39,full pruning,15.316,13893632
+2,unseen 15,target only,185.616,756251768
+2,unseen 28,the rule,46.290,139776392
+2,unseen 03,the rule,7.332,8384576
+2,unseen 19,ordinary,11.519,19693888
+2,unseen 10,full pruning,24.668,66699128
+2,unseen 09,full pruning,30.339,94393104
+2,forced by the target,CA37B's selection alone,655.850,2201030776
+2,unseen 08,ordinary,21.509,57506056
+2,"between, z up to 22",CA37B's selection alone,23.015,54860408
+2,unseen 33,the rule,5.452,3008032
+2,unseen 24,ordinary,7.350,10588776
+2,unseen 24,target only,21.149,56651544
+2,unseen 50,full pruning,46.466,117187816
+2,unseen 54,target only,4.513,682608
+2,unseen 29,full pruning,33.604,120327768
+2,unseen 32,full pruning,30.096,70029368
+2,"between, z up to 22",ordinary,86.500,190000344
+2,unseen 01,target only,5.320,1910264
+2,unseen 12,the rule,6.434,7013600
+3,unseen 14,ordinary,9.678,20831120
+3,unseen 53,target only,69.470,288473664
+3,unseen 00,target only,7.490,6417208
+3,unseen 31,ordinary,119.945,185758600
+3,unseen 44,target only,4.512,294760
+3,unseen 58,ordinary,26.891,66765016
+3,"many branches, a longer z",target only,289.450,1065249128
+3,"few branches, a long z",full pruning,32.905,55291552
+3,unseen 44,the rule,4.574,779296
+3,unseen 17,the rule,4.829,312632
+3,unseen 54,target only,3.936,682608
+3,unseen 13,full pruning,9.972,18872752
+3,unseen 08,target only,19.856,53016200
+3,unseen 57,full pruning,14.048,31794584
+3,unseen 53,the rule,23.093,74498616
+3,unseen 54,ordinary,4.080,373456
+3,unseen 44,full pruning,4.041,294760
+3,unseen 34,full pruning,6.363,5815712
+3,unseen 03,ordinary,6.834,8384560
+3,unseen 13,target only,10.394,18872752
+3,unseen 55,ordinary,29.782,45284848
+3,unseen 50,full pruning,46.719,117187816
+3,unseen 33,full pruning,9.998,14678320
+3,"few branches, a long z",CA37B's caller,41.421,55359728
+3,"many branches, a longer z",ordinary,329.411,816992648
+3,unseen 04,ordinary,4.759,495704
+3,"between, z up to 14",CA37B's caller,66.571,189621840
+3,unseen 22,target only,7.295,5578200
+3,"between, z up to 14",CA37B's selection alone,23.066,54860408
+3,unseen 18,ordinary,4.350,889888
+3,unseen 58,full pruning,40.680,108869720
+3,unseen 33,target only,9.391,14661832
+3,unseen 38,target only,18.811,39628536
+3,unseen 34,target only,6.734,5815712
+3,unseen 40,full pruning,4.548,475760
+3,unseen 01,the rule,4.315,509288
+3,unseen 30,full pruning,8.695,11697520
+3,names only,CA37B's caller,40.876,122447760
+3,"between, z up to 14",ordinary,36.024,76085256
+3,unseen 01,ordinary,4.525,509272
+3,unseen 47,ordinary,54.595,31382728
+3,unseen 11,full pruning,7.361,7312912
+3,unseen 57,target only,15.637,31685720
+3,unseen 39,full pruning,11.469,13893632
+3,unseen 56,ordinary,6.908,5643960
+3,unseen 37,full pruning,58.670,221796864
+3,unseen 33,ordinary,5.769,3008016
+3,unseen 28,full pruning,60.101,219555824
+3,unseen 36,the rule,7.837,6161336
+3,unseen 21,ordinary,98.721,209941168
+3,unsupported: y is 1,the rule,7.964,8725928
+3,unseen 41,full pruning,18.238,26257232
+3,unseen 05,target only,4.195,138816
+3,unseen 27,target only,4.626,1169664
+3,unseen 42,target only,7.452,7175592
+3,unseen 43,ordinary,222.158,218993040
+3,unseen 54,the rule,4.254,373472
+3,unseen 38,full pruning,17.359,39628536
+3,unseen 01,full pruning,5.138,1916168
+3,unseen 22,full pruning,6.466,5578200
+3,unseen 26,full pruning,205.518,683091864
+3,unseen 28,target only,57.070,220110000
+3,forced by the target,full pruning,9.456,10685560
+3,unseen 52,ordinary,65.954,131521832
+3,unseen 39,the rule,12.238,13893648
+3,unseen 04,full pruning,4.321,683040
+3,unseen 18,target only,4.667,1771984
+3,unseen 47,the rule,9.303,15213344
+3,unseen 20,target only,18.813,57486040
+3,unseen 20,ordinary,163.063,167291672
+3,"between, z up to 22",target only,80.753,235982968
+3,unseen 29,target only,38.110,120069688
+3,unseen 25,full pruning,49.788,96537760
+3,a contradiction,target only,13.949,17513432
+3,unseen 24,target only,20.026,56651544
+3,unseen 37,the rule,16.158,30418184
+3,unseen 42,full pruning,7.899,7175592
+3,unseen 51,the rule,4.243,1019632
+3,unseen 02,the rule,11.371,25977376
+3,"many branches, a longer z",the rule,304.389,1067594512
+3,"between, z up to 14",selection alone,4.207,173160
+3,unseen 14,full pruning,43.317,135482680
+3,unseen 51,full pruning,5.484,2066784
+3,unseen 24,full pruning,23.373,57072792
+3,unseen 39,target only,15.287,14964512
+3,"between, z up to 22",CA37B's selection alone,25.329,54860408
+3,unseen 06,the rule,3.943,129464
+3,unseen 35,the rule,4.151,279928
+3,"between, z up to 14",the rule,30.333,76085272
+3,unseen 10,ordinary,9.445,16119288
+3,forced by the target,the rule,19.836,30882376
+3,"few branches, a long z",target only,46.657,88620056
+3,unseen 02,full pruning,15.490,23881728
+3,unseen 11,ordinary,10.118,14088496
+3,unseen 33,the rule,5.705,3008032
+3,unseen 10,target only,24.725,66699128
+3,"many branches, a longer z",selection alone,4.267,345880
+3,"many branches, a short z",ordinary,12.687,26593536
+3,unseen 48,full pruning,18.608,30534984
+3,unseen 23,ordinary,5.201,2976984
+3,unseen 32,target only,25.528,70697424
+3,unseen 35,target only,4.317,276392
+3,unseen 08,the rule,22.737,57506072
+3,unseen 29,full pruning,41.176,120327768
+3,unseen 21,target only,27.108,97243904
+3,unseen 05,the rule,4.349,139448
+3,unseen 19,ordinary,11.814,19693888
+3,unseen 45,ordinary,10.991,17610704
+3,unseen 16,ordinary,5.377,2211256
+3,unsupported: y is 1,ordinary,7.517,8725832
+3,"many branches, a short z",selection alone,3.498,236768
+3,unseen 03,full pruning,18.616,56920896
+3,"few branches, a long z",CA37B's selection alone,3.818,190744
+3,"between, z up to 14",target only,46.406,134688680
+3,"between, z up to 22",full pruning,85.299,236276968
+3,unseen 22,ordinary,6.810,6793968
+3,unseen 52,target only,27.985,98900808
+3,"many branches, a short z",CA37B's selection alone,114.355,443162824
+3,a contradiction,CA37B's selection alone,192.378,638877208
+3,unseen 10,the rule,9.805,16119304
+3,unseen 02,target only,12.411,23789504
+3,unseen 23,the rule,5.283,2977000
+3,unseen 00,full pruning,5.972,6417208
+3,forced by the target,ordinary,19.196,30882376
+3,unseen 28,the rule,51.016,139776392
+3,"many branches, a short z",the rule,13.934,26593552
+3,unseen 46,full pruning,4.125,323448
+3,unseen 04,the rule,4.140,495720
+3,unseen 07,the rule,22.185,59343376
+3,"many branches, a longer z",CA37B's caller,582.354,1916888816
+3,unseen 34,ordinary,11.495,10062816
+3,unseen 27,ordinary,4.911,1987536
+3,unseen 13,ordinary,43.486,35722552
+3,unseen 17,ordinary,3.994,312632
+3,unseen 56,full pruning,17.526,51115608
+3,unseen 25,the rule,47.013,96537776
+3,unseen 22,the rule,7.271,6793984
+3,unseen 19,full pruning,4.647,685464
+3,unseen 42,ordinary,6.817,6827376
+3,unseen 23,target only,4.783,1698960
+3,unseen 32,full pruning,31.286,70029368
+3,unseen 50,the rule,49.412,117187832
+3,unseen 11,target only,7.792,7312912
+3,unseen 55,target only,23.861,58177056
+3,unseen 54,full pruning,4.498,682608
+3,unseen 49,target only,5.132,2506600
+3,unseen 59,ordinary,3.984,1531768
+3,unseen 26,target only,166.209,684108968
+3,unseen 23,full pruning,6.669,1706104
+3,unseen 19,the rule,11.570,19693904
+3,unseen 28,ordinary,47.152,139776376
+3,"few branches, a long z",selection alone,4.046,122616
+3,unseen 47,full pruning,8.941,15213328
+3,unseen 21,the rule,39.237,97243920
+3,unseen 48,the rule,5.953,4093768
+3,unseen 41,the rule,17.284,26257248
+3,unseen 27,the rule,4.876,1987552
+3,"many branches, a longer z",full pruning,310.549,1067594496
+3,unseen 52,full pruning,27.757,98488384
+3,unseen 05,ordinary,4.181,139448
+3,unseen 57,the rule,11.069,16829456
+3,unseen 06,target only,3.797,166704
+3,unseen 19,target only,4.131,685464
+3,unseen 36,ordinary,6.921,6161320
+3,unseen 15,ordinary,1004.810,1302190768
+3,unseen 56,the rule,7.159,5643960
+3,unseen 46,ordinary,5.844,3480408
+3,unseen 46,the rule,5.703,3480424
+3,unseen 07,target only,22.535,60646064
+3,unseen 00,the rule,6.425,6128640
+3,unseen 13,the rule,10.339,18872768
+3,unseen 03,the rule,6.882,8384576
+3,unseen 59,target only,4.309,1375120
+3,names only,the rule,29.217,112618040
+3,unseen 07,ordinary,119.233,113450136
+3,names only,target only,36.591,112618024
+3,unseen 47,target only,12.769,16505032
+3,unseen 08,ordinary,22.996,57506056
+3,unseen 16,the rule,5.016,2211272
+3,unseen 11,the rule,7.093,7312928
+3,unseen 49,ordinary,7.133,7321080
+3,unseen 58,target only,37.316,108168200
+3,unseen 37,ordinary,12.936,30418168
+3,unseen 09,the rule,9.621,13732176
+3,names only,full pruning,40.025,112618024
+3,"many branches, a short z",full pruning,106.715,379718448
+3,unseen 26,ordinary,117.986,363923464
+3,unseen 30,the rule,10.565,11697536
+3,"few branches, a long z",the rule,33.967,55291568
+3,unseen 40,ordinary,6.028,1953736
+3,unseen 05,full pruning,3.937,138816
+3,unseen 17,full pruning,3.921,324648
+3,unseen 49,the rule,4.748,2506616
+3,unseen 29,the rule,7.546,8935920
+3,unseen 17,target only,3.797,324648
+3,"between, z up to 22",CA37B's caller,98.793,290962528
+3,unseen 43,target only,26.632,76287128
+3,unseen 09,target only,30.375,94187096
+3,unseen 51,ordinary,4.472,1019616
+3,unseen 35,full pruning,4.068,279880
+3,unseen 44,ordinary,4.426,779296
+3,"between, z up to 22",selection alone,3.626,173160
+3,unseen 31,the rule,28.862,80307472
+3,a contradiction,full pruning,7.274,1697552
+3,unseen 10,full pruning,24.768,66699128
+3,unseen 06,ordinary,4.288,129448
+3,"many branches, a short z",target only,102.168,379834848
+3,unseen 55,the rule,25.455,58103584
+3,unseen 45,target only,24.113,72816576
+3,unseen 09,full pruning,29.951,94393104
+3,forced by the target,CA37B's caller,653.587,2211375032
+3,unseen 09,ordinary,9.579,13732160
+3,unseen 15,the rule,192.369,755672912
+3,a contradiction,CA37B's caller,191.040,640193528
+3,unseen 53,ordinary,24.981,74498600
+3,unseen 56,target only,19.679,51066152
+3,names only,CA37B's selection alone,8.937,9971616
+3,unseen 08,full pruning,24.300,53237832
+3,unseen 59,the rule,5.501,1531784
+3,unseen 12,target only,8.110,9547320
+3,unsupported: y is 1,CA37B's selection alone,534.488,1704642032
+3,unseen 37,target only,80.743,221362168
+3,unseen 06,full pruning,4.419,135128
+3,unseen 57,ordinary,9.650,16829440
+3,"few branches, a long z",ordinary,233.422,125673960
+3,unseen 29,ordinary,8.699,8935904
+3,"between, z up to 22",the rule,85.874,236276984
+3,forced by the target,target only,9.476,12475472
+3,unseen 02,ordinary,12.181,25977360
+3,unseen 21,full pruning,28.134,97243904
+3,unseen 46,target only,5.713,323448
+3,unseen 12,ordinary,5.904,7013584
+3,unseen 38,ordinary,57.440,153543720
+3,names only,selection alone,4.022,141976
+3,unseen 26,the rule,164.260,683091880
+3,a contradiction,ordinary,6.800,2243264
+3,forced by the target,selection alone,5.164,341440
+3,unseen 38,the rule,56.278,153543736
+3,unseen 04,target only,4.086,683040
+3,unseen 49,full pruning,6.243,2506600
+3,unseen 01,target only,5.074,1910264
+3,unseen 07,full pruning,22.405,59343360
+3,unseen 25,ordinary,196.912,147393688
+3,unseen 50,ordinary,598.025,687847488
+3,unsupported: y is 1,target only,7.984,8725832
+3,forced by the target,CA37B's selection alone,644.837,2201030776
+3,unseen 36,target only,7.727,8633360
+3,unseen 43,the rule,27.450,76287144
+3,unseen 27,full pruning,4.746,1169664
+3,unseen 32,ordinary,26.481,77062984
+3,unseen 15,target only,192.358,756251768
+3,nothing,-,4.924,72520
+3,unseen 42,the rule,9.253,6827392
+3,unseen 24,ordinary,7.899,10588776
+3,unseen 53,full pruning,75.370,288950216
+3,unseen 20,the rule,20.775,57486056
+3,unseen 36,full pruning,8.413,7915352
+3,unseen 16,target only,6.866,3573248
+3,"many branches, a short z",CA37B's caller,239.814,822642816
+3,unseen 48,ordinary,6.026,4093752
+3,"many branches, a longer z",CA37B's selection alone,276.513,849641976
+3,unseen 43,full pruning,27.152,76287128
+3,unseen 14,target only,39.140,135236592
+3,unseen 24,the rule,7.961,10588792
+3,unseen 00,ordinary,6.405,6128624
+3,unseen 55,full pruning,26.319,58103568
+3,names only,ordinary,223.571,333348040
+3,unseen 32,the rule,26.181,77063000
+3,unsupported: y is 1,full pruning,8.017,8725832
+3,unseen 45,full pruning,23.328,73071848
+3,unseen 15,full pruning,189.564,755672896
+3,unsupported: y is 1,CA37B's caller,532.056,1704642432
+3,unseen 50,target only,64.239,117187816
+3,unseen 16,full pruning,5.257,3410336
+3,"between, z up to 22",ordinary,91.485,190000344
+3,unseen 39,ordinary,27.592,21237288
+3,unseen 41,ordinary,90.651,201263536
+3,unseen 58,the rule,27.157,66765032
+3,unseen 20,full pruning,16.072,57486040
+3,unseen 18,full pruning,5.151,1771984
+3,unseen 31,full pruning,25.763,80307456
+3,a contradiction,the rule,7.042,1697568
+3,unseen 12,the rule,6.157,7013600
+3,unseen 12,full pruning,8.248,9480080
+3,unseen 18,the rule,4.097,889904
+3,unseen 25,target only,47.677,98165272
+3,unseen 41,target only,14.377,26202560
+3,unseen 30,ordinary,1018.404,1300645808
+3,a contradiction,selection alone,4.287,381280
+3,unseen 30,target only,9.549,11697520
+3,unseen 03,target only,23.376,56920896
+3,unseen 14,the rule,10.189,20831136
+3,unseen 59,full pruning,4.842,1375120
+3,unseen 48,target only,11.987,30520384
+3,unseen 34,the rule,6.417,5815728
+3,unseen 31,target only,24.008,80307456
+3,unseen 40,the rule,6.128,1953736
+3,unseen 45,the rule,11.374,17610720
+3,unsupported: y is 1,selection alone,8.290,8725432
+3,"between, z up to 14",full pruning,48.071,134936280
+3,unseen 51,target only,5.480,2074328
+3,unseen 35,ordinary,3.859,279912
+3,unseen 52,the rule,28.457,98488400
+3,unseen 40,target only,4.822,475760
+4,unseen 14,the rule,8.440,20831136
+4,unseen 22,full pruning,6.416,5578200
+4,a contradiction,the rule,6.747,1697568
+4,unseen 34,target only,6.402,5815712
+4,unseen 45,ordinary,11.695,17610704
+4,unseen 03,full pruning,21.596,56920896
+4,names only,ordinary,253.617,333348040
+4,"many branches, a longer z",full pruning,314.711,1067594496
+4,"many branches, a short z",the rule,13.666,26593552
+4,unseen 35,ordinary,4.133,279912
+4,unseen 54,ordinary,3.907,373456
+4,unseen 21,the rule,28.072,97243920
+4,"many branches, a longer z",selection alone,4.125,345880
+4,unseen 12,ordinary,6.404,7013584
+4,unseen 50,target only,46.059,117187816
+4,unseen 52,target only,28.064,98900808
+4,unseen 30,the rule,9.459,11697536
+4,unseen 19,ordinary,11.425,19693888
+4,unseen 06,the rule,3.753,129464
+4,a contradiction,target only,12.145,17513432
+4,unseen 17,target only,3.699,324648
+4,unseen 11,ordinary,8.540,14088496
+4,"many branches, a short z",full pruning,110.392,379718448
+4,unseen 17,ordinary,4.454,312632
+4,unseen 18,full pruning,5.145,1771984
+4,unseen 08,full pruning,23.393,53237832
+4,unseen 05,the rule,4.043,139448
+4,unseen 23,target only,5.796,1698960
+4,unseen 57,the rule,10.916,16829456
+4,unseen 31,target only,25.834,80307456
+4,names only,selection alone,5.453,141976
+4,unseen 27,the rule,4.583,1987552
+4,unseen 33,target only,9.719,14661832
+4,unseen 48,full pruning,14.111,30534984
+4,unseen 15,full pruning,200.667,755672896
+4,unseen 06,full pruning,4.935,135128
+4,unseen 15,target only,187.017,756251768
+4,unseen 44,target only,4.728,294760
+4,unseen 19,full pruning,4.846,685464
+4,names only,the rule,30.115,112618040
+4,unseen 22,ordinary,7.413,6793968
+4,"few branches, a long z",the rule,33.403,55291568
+4,unseen 21,ordinary,94.232,209941168
+4,unseen 23,full pruning,5.187,1706104
+4,unseen 53,target only,69.331,288473664
+4,unseen 36,full pruning,7.775,7915352
+4,unseen 38,the rule,55.746,153543736
+4,unseen 20,full pruning,27.286,57486040
+4,unseen 39,the rule,11.970,13893648
+4,unseen 12,full pruning,8.648,9480080
+4,forced by the target,full pruning,9.105,10685560
+4,unsupported: y is 1,the rule,7.477,8725928
+4,unseen 03,target only,21.957,56920896
+4,unseen 00,target only,7.491,6417208
+4,unseen 36,the rule,7.222,6161336
+4,unseen 35,the rule,4.078,279928
+4,"many branches, a short z",ordinary,13.137,26593536
+4,"between, z up to 14",full pruning,49.579,134936280
+4,unseen 45,full pruning,23.700,73071848
+4,unseen 13,target only,10.879,18872752
+4,unseen 24,the rule,7.857,10588792
+4,unseen 01,full pruning,4.783,1916168
+4,unseen 17,the rule,3.781,312632
+4,unseen 18,the rule,3.518,889904
+4,unseen 25,ordinary,202.084,147393688
+4,unseen 59,full pruning,4.535,1375120
+4,unseen 28,full pruning,57.262,219555824
+4,unseen 05,full pruning,4.205,138816
+4,forced by the target,selection alone,3.887,341440
+4,unseen 52,the rule,27.139,98488400
+4,a contradiction,CA37B's selection alone,187.130,638877208
+4,"between, z up to 14",the rule,30.616,76085272
+4,unseen 10,ordinary,9.784,16119288
+4,a contradiction,selection alone,4.004,381280
+4,unseen 24,target only,17.873,56651544
+4,unseen 24,ordinary,7.785,10588776
+4,unseen 12,the rule,5.935,7013600
+4,unseen 01,target only,4.860,1910264
+4,names only,target only,32.184,112618024
+4,unseen 51,the rule,4.674,1019632
+4,unseen 11,full pruning,7.214,7312912
+4,unseen 31,full pruning,25.179,80307456
+4,unseen 21,target only,29.710,97243904
+4,unseen 04,target only,4.737,683040
+4,unseen 41,ordinary,87.068,201263536
+4,unseen 19,target only,4.101,685464
+4,unseen 42,ordinary,7.179,6827376
+4,unseen 47,full pruning,9.789,15213328
+4,"between, z up to 22",ordinary,73.514,190000344
+4,unseen 37,target only,60.589,221362168
+4,"between, z up to 14",CA37B's selection alone,23.253,54860408
+4,unseen 29,ordinary,8.067,8935904
+4,unsupported: y is 1,selection alone,7.043,8725432
+4,unseen 56,ordinary,7.371,5643960
+4,unseen 32,full pruning,30.804,70029368
+4,unseen 49,ordinary,8.524,7321080
+4,unseen 23,ordinary,5.164,2976984
+4,unsupported: y is 1,ordinary,6.993,8725832
+4,"many branches, a longer z",the rule,305.512,1067594512
+4,unseen 53,ordinary,21.555,74498600
+4,unseen 50,the rule,47.372,117187832
+4,unseen 02,target only,13.503,23789504
+4,unseen 13,ordinary,33.665,35722552
+4,"few branches, a long z",full pruning,33.859,55291552
+4,unseen 57,full pruning,18.014,31794584
+4,unseen 40,the rule,5.830,1953736
+4,unseen 28,target only,55.787,220110000
+4,"between, z up to 14",CA37B's caller,67.453,189621840
+4,unseen 02,ordinary,12.114,25977360
+4,unseen 31,the rule,24.948,80307472
+4,unseen 42,target only,7.929,7175592
+4,unseen 04,full pruning,4.289,683040
+4,"few branches, a long z",ordinary,231.438,125673960
+4,unseen 48,ordinary,6.060,4093752
+4,unseen 36,ordinary,7.272,6161320
+4,unseen 56,the rule,6.632,5643960
+4,forced by the target,ordinary,20.033,30882376
+4,unseen 25,target only,47.799,98165272
+4,unseen 41,full pruning,16.009,26257232
+4,unseen 53,the rule,25.541,74498616
+4,unseen 27,target only,4.552,1169664
+4,"between, z up to 14",target only,46.414,134688680
+4,unseen 02,full pruning,14.035,23881728
+4,unseen 55,full pruning,26.062,58103568
+4,names only,CA37B's caller,41.325,122447760
+4,unseen 56,target only,19.676,51066152
+4,unseen 59,the rule,4.991,1531784
+4,unseen 58,the rule,24.304,66765032
+4,unseen 00,the rule,6.411,6128640
+4,unseen 08,ordinary,21.304,57506056
+4,unseen 49,full pruning,4.750,2506600
+4,forced by the target,target only,8.635,12475472
+4,unseen 46,the rule,5.729,3480424
+4,unseen 20,target only,17.285,57486040
+4,"few branches, a long z",selection alone,3.819,122616
+4,unseen 07,ordinary,116.314,113450136
+4,unseen 58,full pruning,43.428,108869720
+4,unseen 13,the rule,10.719,18872768
+4,names only,CA37B's selection alone,8.849,9971616
+4,unseen 26,the rule,167.317,683091880
+4,unseen 07,the rule,19.145,59343376
+4,unseen 28,ordinary,53.935,139776376
+4,unseen 26,target only,149.516,684108968
+4,"between, z up to 22",the rule,83.857,236276984
+4,unseen 40,full pruning,4.665,475760
+4,a contradiction,ordinary,5.986,2243264
+4,unseen 11,the rule,7.186,7312928
+4,unseen 29,the rule,7.888,8935920
+4,"many branches, a longer z",CA37B's selection alone,284.838,849641976
+4,unseen 37,ordinary,13.091,30418168
+4,unseen 22,target only,7.153,5578200
+4,"many branches, a short z",CA37B's caller,256.702,822642816
+4,unseen 43,full pruning,38.402,76287128
+4,forced by the target,the rule,22.897,30882376
+4,unseen 33,full pruning,10.142,14678320
+4,unseen 53,full pruning,72.489,288950216
+4,unseen 15,ordinary,1024.672,1302190768
+4,unsupported: y is 1,CA37B's caller,480.866,1704642432
+4,unseen 32,target only,26.767,70697424
+4,"many branches, a short z",selection alone,4.126,236768
+4,unseen 57,target only,14.349,31685720
+4,unseen 17,full pruning,3.919,324648
+4,unseen 38,full pruning,17.326,39628536
+4,unseen 10,the rule,7.889,16119304
+4,unseen 41,target only,14.262,26202560
+4,unseen 14,target only,41.259,135236592
+4,unseen 52,full pruning,29.328,98488384
+4,unsupported: y is 1,target only,7.261,8725832
+4,unseen 49,the rule,5.011,2506616
+4,unseen 30,ordinary,1050.554,1300645808
+4,unseen 48,the rule,6.050,4093768
+4,unseen 20,the rule,19.316,57486056
+4,a contradiction,CA37B's caller,190.785,640193528
+4,unseen 10,full pruning,24.923,66699128
+4,unseen 33,ordinary,7.240,3008016
+4,unseen 41,the rule,15.717,26257248
+4,unseen 54,target only,4.632,682608
+4,unseen 10,target only,21.685,66699128
+4,"between, z up to 22",full pruning,85.638,236276968
+4,unseen 16,the rule,4.989,2211272
+4,unseen 44,full pruning,5.599,294760
+4,unseen 39,target only,11.418,14964512
+4,unseen 18,target only,4.691,1771984
+4,"many branches, a longer z",ordinary,312.797,816992648
+4,unseen 43,target only,29.651,76287128
+4,unseen 50,ordinary,581.900,687847488
+4,unseen 00,full pruning,10.556,6417208
+4,"between, z up to 22",target only,79.117,235982968
+4,unseen 08,target only,21.079,53016200
+4,unseen 59,target only,4.705,1375120
+4,unseen 23,the rule,5.786,2977000
+4,unseen 39,full pruning,10.549,13893632
+4,"many branches, a longer z",target only,288.858,1065249128
+4,"between, z up to 14",ordinary,33.812,76085256
+4,unseen 47,ordinary,41.054,31382728
+4,unseen 34,the rule,7.540,5815728
+4,unseen 32,ordinary,33.490,77062984
+4,unseen 02,the rule,12.027,25977376
+4,unseen 22,the rule,7.240,6793984
+4,unseen 50,full pruning,47.926,117187816
+4,unseen 18,ordinary,4.534,889888
+4,unseen 32,the rule,25.684,77063000
+4,unseen 09,target only,31.874,94187096
+4,unseen 51,full pruning,5.461,2066784
+4,unseen 07,full pruning,21.444,59343360
+4,"few branches, a long z",target only,47.538,88620056
+4,unseen 15,the rule,197.182,755672912
+4,unseen 43,ordinary,211.219,218993040
+4,unseen 25,full pruning,67.896,96537760
+4,a contradiction,full pruning,7.564,1697552
+4,unseen 30,target only,9.697,11697520
+4,unseen 31,ordinary,115.410,185758600
+4,unseen 33,the rule,5.449,3008032
+4,unseen 21,full pruning,28.075,97243904
+4,unseen 42,full pruning,7.795,7175592
+4,unseen 26,full pruning,162.040,683091864
+4,unseen 35,target only,4.328,276392
+4,unseen 20,ordinary,159.638,167291672
+4,unseen 16,target only,6.083,3573248
+4,unseen 16,ordinary,5.129,2211256
+4,unseen 34,ordinary,8.267,10062816
+4,unseen 54,the rule,3.911,373472
+4,unseen 28,the rule,50.155,139776392
+4,unseen 06,target only,4.377,166704
+4,unseen 38,ordinary,60.179,153543720
+4,unseen 29,full pruning,40.960,120327768
+4,unseen 44,ordinary,4.806,779296
+4,"many branches, a longer z",CA37B's caller,567.235,1916888816
+4,unseen 14,full pruning,41.767,135482680
+4,unseen 47,target only,10.569,16505032
+4,unseen 58,target only,39.587,108168200
+4,"between, z up to 14",selection alone,4.006,173160
+4,unseen 04,ordinary,3.833,495704
+4,"few branches, a long z",CA37B's caller,33.161,55359728
+4,unseen 09,the rule,9.450,13732176
+4,unseen 47,the rule,10.484,15213344
+4,unseen 43,the rule,27.404,76287144
+4,unseen 09,full pruning,29.614,94393104
+4,unseen 08,the rule,23.794,57506072
+4,unseen 05,target only,4.236,138816
+4,nothing,-,4.348,72520
+4,unseen 57,ordinary,11.739,16829440
+4,unseen 01,the rule,3.419,509288
+4,unseen 46,ordinary,5.466,3480408
+4,unseen 46,full pruning,3.782,323448
+4,unseen 30,full pruning,9.162,11697520
+4,unseen 16,full pruning,7.041,3410336
+4,unseen 19,the rule,10.902,19693904
+4,unseen 40,target only,4.858,475760
+4,unseen 37,full pruning,60.326,221796864
+4,unseen 46,target only,5.591,323448
+4,unseen 00,ordinary,6.381,6128624
+4,unseen 24,full pruning,19.172,57072792
+4,unseen 37,the rule,12.102,30418184
+4,unseen 54,full pruning,4.395,682608
+4,unseen 03,the rule,6.868,8384576
+4,unseen 49,target only,5.252,2506600
+4,"many branches, a short z",target only,108.096,379834848
+4,unseen 09,ordinary,8.490,13732160
+4,forced by the target,CA37B's caller,623.707,2211375032
+4,unseen 39,ordinary,27.714,21237288
+4,unseen 01,ordinary,4.397,509272
+4,names only,full pruning,37.414,112618024
+4,unseen 56,full pruning,20.648,51115608
+4,unseen 38,target only,19.312,39628536
+4,"between, z up to 22",CA37B's caller,104.972,290962528
+4,"few branches, a long z",CA37B's selection alone,4.283,190744
+4,unseen 55,target only,24.246,58177056
+4,unseen 26,ordinary,114.550,363923464
+4,unseen 07,target only,24.137,60646064
+4,unseen 45,the rule,11.678,17610720
+4,unsupported: y is 1,CA37B's selection alone,530.132,1704642032
+4,"many branches, a short z",CA37B's selection alone,144.299,443162824
+4,unseen 06,ordinary,5.436,129448
+4,unseen 51,target only,5.480,2074328
+4,unseen 51,ordinary,4.035,1019616
+4,unseen 55,ordinary,30.545,45284848
+4,unseen 13,full pruning,10.623,18872752
+4,unseen 44,the rule,4.949,779296
+4,unseen 03,ordinary,5.815,8384560
+4,unseen 12,target only,7.910,9547320
+4,unseen 04,the rule,3.796,495720
+4,"between, z up to 22",CA37B's selection alone,24.015,54860408
+4,unseen 42,the rule,7.273,6827392
+4,unseen 59,ordinary,4.670,1531768
+4,unseen 58,ordinary,22.776,66765016
+4,unseen 35,full pruning,4.071,279880
+4,unseen 27,full pruning,4.626,1169664
+4,unseen 11,target only,7.178,7312912
+4,unseen 40,ordinary,6.059,1953736
+4,unseen 27,ordinary,4.610,1987536
+4,unseen 36,target only,8.152,8633360
+4,unseen 45,target only,23.834,72816576
+4,unseen 05,ordinary,4.911,139448
+4,unseen 34,full pruning,6.721,5815712
+4,unseen 25,the rule,48.901,96537776
+4,forced by the target,CA37B's selection alone,537.890,2201030776
+4,unseen 14,ordinary,11.603,20831120
+4,unseen 29,target only,37.876,120069688
+4,unsupported: y is 1,full pruning,8.122,8725832
+4,"between, z up to 22",selection alone,3.938,173160
+4,unseen 55,the rule,25.636,58103584
+4,unseen 52,ordinary,63.299,131521832
+4,unseen 48,target only,15.280,30520384
+5,unseen 16,target only,6.305,3573248
+5,unseen 29,full pruning,39.915,120327768
+5,unseen 51,full pruning,5.307,2066784
+5,"many branches, a short z",CA37B's caller,258.006,822642816
+5,unseen 43,target only,31.359,76287128
+5,unseen 15,full pruning,185.924,755672896
+5,"between, z up to 22",target only,79.508,235982968
+5,unseen 04,the rule,5.773,495720
+5,unsupported: y is 1,CA37B's selection alone,532.152,1704642032
+5,unseen 31,target only,28.264,80307456
+5,unseen 44,the rule,4.614,779296
+5,unseen 15,target only,191.061,756251768
+5,unseen 32,target only,25.445,70697424
+5,unseen 53,target only,69.132,288473664
+5,a contradiction,the rule,6.923,1697568
+5,unseen 58,target only,49.669,108168200
+5,"few branches, a long z",full pruning,46.697,55291552
+5,unseen 11,target only,7.613,7312912
+5,unseen 36,the rule,7.634,6161336
+5,unseen 19,full pruning,4.810,685464
+5,unseen 07,ordinary,117.447,113450136
+5,unseen 33,full pruning,10.163,14678320
+5,unseen 04,ordinary,4.165,495704
+5,forced by the target,CA37B's selection alone,638.029,2201030776
+5,unseen 01,full pruning,6.617,1916168
+5,unseen 40,full pruning,6.075,475760
+5,unseen 00,the rule,6.405,6128640
+5,unseen 00,full pruning,7.297,6417208
+5,nothing,-,3.563,72520
+5,"few branches, a long z",selection alone,6.311,122616
+5,unseen 10,full pruning,24.655,66699128
+5,unseen 55,target only,25.137,58177056
+5,unseen 05,the rule,4.297,139448
+5,unseen 05,ordinary,3.495,139448
+5,unseen 21,the rule,29.626,97243920
+5,unseen 24,the rule,8.147,10588792
+5,unseen 09,ordinary,9.078,13732160
+5,unseen 10,the rule,9.390,16119304
+5,unseen 54,full pruning,4.279,682608
+5,unseen 09,the rule,8.351,13732176
+5,unseen 33,the rule,5.097,3008032
+5,unseen 22,the rule,6.912,6793984
+5,"many branches, a short z",ordinary,12.750,26593536
+5,unseen 30,the rule,11.943,11697536
+5,unseen 37,the rule,12.551,30418184
+5,unseen 59,ordinary,4.910,1531768
+5,unseen 02,target only,12.291,23789504
+5,unseen 17,full pruning,3.840,324648
+5,"many branches, a longer z",target only,283.698,1065249128
+5,unseen 48,target only,13.876,30520384
+5,unseen 03,ordinary,9.165,8384560
+5,unseen 36,ordinary,7.356,6161320
+5,unseen 22,target only,7.124,5578200
+5,unseen 21,target only,27.429,97243904
+5,unseen 52,full pruning,29.571,98488384
+5,unseen 49,target only,5.313,2506600
+5,unseen 27,ordinary,4.774,1987536
+5,unseen 29,ordinary,7.247,8935904
+5,unseen 05,target only,3.868,138816
+5,"between, z up to 14",selection alone,3.039,173160
+5,unseen 03,full pruning,21.595,56920896
+5,unseen 06,target only,3.992,166704
+5,unseen 47,the rule,9.162,15213344
+5,unseen 03,target only,21.641,56920896
+5,unseen 14,full pruning,44.157,135482680
+5,unseen 28,target only,55.496,220110000
+5,unseen 58,the rule,26.670,66765032
+5,names only,target only,37.531,112618024
+5,unseen 43,full pruning,28.724,76287128
+5,unseen 14,the rule,10.372,20831136
+5,unseen 29,the rule,8.421,8935920
+5,names only,the rule,48.516,112618040
+5,unseen 59,the rule,5.293,1531784
+5,unseen 00,ordinary,6.162,6128624
+5,"few branches, a long z",target only,48.425,88620056
+5,unseen 31,full pruning,24.500,80307456
+5,unseen 06,full pruning,4.601,135128
+5,unseen 38,the rule,65.681,153543736
+5,unseen 09,full pruning,29.792,94393104
+5,"few branches, a long z",ordinary,234.672,125673960
+5,unseen 19,the rule,12.654,19693904
+5,unseen 34,ordinary,8.631,10062816
+5,unseen 52,ordinary,64.087,131521832
+5,unseen 50,ordinary,597.631,687847488
+5,unseen 08,the rule,22.658,57506072
+5,unseen 51,ordinary,4.399,1019616
+5,unseen 37,full pruning,62.254,221796864
+5,unseen 52,target only,28.366,98900808
+5,unseen 12,full pruning,8.701,9480080
+5,unseen 49,ordinary,8.343,7321080
+5,unseen 45,target only,23.281,72816576
+5,names only,ordinary,261.843,333348040
+5,unseen 23,full pruning,5.053,1706104
+5,a contradiction,CA37B's selection alone,184.753,638877208
+5,"many branches, a longer z",selection alone,5.324,345880
+5,unseen 32,ordinary,24.743,77062984
+5,unsupported: y is 1,full pruning,7.411,8725832
+5,unseen 13,target only,10.140,18872752
+5,unseen 06,the rule,4.052,129464
+5,unseen 16,full pruning,5.686,3410336
+5,unseen 44,target only,3.857,294760
+5,unseen 17,target only,3.715,324648
+5,unseen 53,ordinary,23.196,74498600
+5,unseen 33,target only,9.964,14661832
+5,unseen 35,target only,3.892,276392
+5,"between, z up to 22",full pruning,85.055,236276968
+5,unseen 46,target only,4.195,323448
+5,unseen 41,the rule,15.253,26257248
+5,unseen 07,target only,18.936,60646064
+5,unseen 02,full pruning,14.346,23881728
+5,"many branches, a short z",selection alone,4.121,236768
+5,unseen 52,the rule,29.032,98488400
+5,"between, z up to 22",selection alone,4.043,173160
+5,a contradiction,ordinary,5.951,2243264
+5,unseen 05,full pruning,3.692,138816
+5,unseen 35,the rule,3.995,279928
+5,unseen 23,the rule,4.803,2977000
+5,unseen 07,the rule,23.472,59343376
+5,forced by the target,selection alone,4.651,341440
+5,unseen 31,ordinary,121.209,185758600
+5,unseen 01,target only,6.470,1910264
+5,unseen 28,full pruning,55.891,219555824
+5,unseen 18,full pruning,5.366,1771984
+5,unseen 49,full pruning,5.423,2506600
+5,unseen 44,full pruning,4.159,294760
+5,unseen 27,full pruning,4.199,1169664
+5,unseen 54,ordinary,3.833,373456
+5,unseen 57,ordinary,11.130,16829440
+5,unseen 42,the rule,6.039,6827392
+5,"between, z up to 14",full pruning,52.335,134936280
+5,unseen 51,the rule,5.607,1019632
+5,forced by the target,the rule,19.205,30882376
+5,unseen 29,target only,31.389,120069688
+5,unseen 42,full pruning,7.920,7175592
+5,forced by the target,full pruning,9.079,10685560
+5,"many branches, a short z",target only,102.957,379834848
+5,unseen 27,target only,4.900,1169664
+5,unseen 22,ordinary,6.612,6793968
+5,unseen 18,the rule,4.115,889904
+5,unseen 40,ordinary,5.618,1953736
+5,"many branches, a short z",CA37B's selection alone,145.596,443162824
+5,unsupported: y is 1,ordinary,9.669,8725832
+5,unseen 46,the rule,5.503,3480424
+5,unseen 35,ordinary,4.104,279912
+5,unseen 39,target only,11.736,14964512
+5,unseen 13,the rule,10.509,18872768
+5,unseen 39,ordinary,26.678,21237288
+5,unseen 30,ordinary,1015.760,1300645808
+5,unseen 41,full pruning,21.183,26257232
+5,unseen 24,full pruning,22.699,57072792
+5,unseen 57,the rule,16.997,16829456
+5,unseen 51,target only,4.782,2074328
+5,unseen 57,target only,14.925,31685720
+5,unseen 47,full pruning,9.962,15213328
+5,unseen 20,the rule,18.654,57486056
+5,unseen 33,ordinary,5.342,3008016
+5,unseen 10,ordinary,8.421,16119288
+5,unseen 34,the rule,7.746,5815728
+5,names only,CA37B's selection alone,11.963,9971616
+5,unseen 11,full pruning,7.740,7312912
+5,unseen 07,full pruning,22.917,59343360
+5,unseen 27,the rule,5.279,1987552
+5,"between, z up to 14",CA37B's selection alone,25.220,54860408
+5,unseen 23,ordinary,5.507,2976984
+5,unseen 56,full pruning,21.611,51115608
+5,unseen 54,the rule,4.183,373472
+5,unseen 23,target only,5.943,1698960
+5,unseen 20,ordinary,168.089,167291672
+5,unseen 17,ordinary,4.299,312632
+5,unseen 18,ordinary,4.389,889888
+5,unseen 15,the rule,195.967,755672912
+5,unseen 28,ordinary,52.481,139776376
+5,unseen 14,target only,53.499,135236592
+5,unseen 59,target only,5.029,1375120
+5,unseen 48,ordinary,5.402,4093752
+5,unseen 42,target only,7.444,7175592
+5,unseen 25,the rule,46.302,96537776
+5,unseen 38,ordinary,57.626,153543720
+5,"between, z up to 14",ordinary,33.366,76085256
+5,unseen 22,full pruning,6.803,5578200
+5,names only,full pruning,35.973,112618024
+5,unseen 20,full pruning,19.410,57486040
+5,unseen 01,the rule,4.194,509288
+5,"between, z up to 22",CA37B's selection alone,30.092,54860408
+5,unseen 43,ordinary,223.123,218993040
+5,unsupported: y is 1,CA37B's caller,532.974,1704642432
+5,unseen 21,ordinary,85.039,209941168
+5,unseen 25,ordinary,206.261,147393688
+5,unseen 42,ordinary,6.906,6827376
+5,unseen 37,target only,65.818,221362168
+5,unseen 35,full pruning,4.636,279880
+5,"many branches, a longer z",full pruning,314.940,1067594496
+5,unseen 41,target only,15.216,26202560
+5,unseen 50,the rule,48.787,117187832
+5,unseen 59,full pruning,4.535,1375120
+5,unseen 36,full pruning,7.509,7915352
+5,unseen 48,full pruning,15.071,30534984
+5,unseen 46,full pruning,4.203,323448
+5,unseen 32,the rule,25.149,77063000
+5,unseen 50,full pruning,47.034,117187816
+5,unseen 08,full pruning,23.696,53237832
+5,unseen 58,full pruning,34.562,108869720
+5,unseen 45,full pruning,24.232,73071848
+5,unseen 37,ordinary,13.209,30418168
+5,unseen 47,target only,10.259,16505032
+5,unseen 40,the rule,5.837,1953736
+5,unseen 08,ordinary,23.522,57506056
+5,forced by the target,ordinary,24.181,30882376
+5,unseen 39,full pruning,11.463,13893632
+5,unseen 53,full pruning,73.424,288950216
+5,unseen 34,full pruning,7.303,5815712
+5,unseen 24,ordinary,7.982,10588776
+5,"many branches, a longer z",CA37B's caller,578.726,1916888816
+5,unseen 12,ordinary,6.814,7013584
+5,unseen 38,target only,18.104,39628536
+5,unseen 50,target only,47.763,117187816
+5,unseen 30,full pruning,10.438,11697520
+5,unseen 34,target only,6.886,5815712
+5,unseen 04,full pruning,4.093,683040
+5,unseen 16,the rule,5.794,2211272
+5,unseen 16,ordinary,4.733,2211256
+5,"few branches, a long z",CA37B's selection alone,3.508,190744
+5,unseen 24,target only,22.164,56651544
+5,unseen 11,ordinary,9.732,14088496
+5,"many branches, a longer z",ordinary,328.219,816992648
+5,unseen 26,ordinary,127.195,363923464
+5,unseen 56,target only,17.216,51066152
+5,unsupported: y is 1,the rule,7.983,8725928
+5,unseen 18,target only,4.995,1771984
+5,unseen 11,the rule,6.896,7312928
+5,unseen 09,target only,30.510,94187096
+5,names only,selection alone,3.590,141976
+5,unseen 47,ordinary,39.746,31382728
+5,unseen 02,the rule,12.005,25977376
+5,unseen 56,ordinary,7.284,5643960
+5,unseen 13,full pruning,10.673,18872752
+5,unseen 56,the rule,6.152,5643960
+5,unseen 57,full pruning,13.381,31794584
+5,unseen 55,the rule,21.002,58103584
+5,forced by the target,CA37B's caller,659.967,2211375032
+5,unseen 15,ordinary,1007.588,1302190768
+5,unseen 06,ordinary,4.499,129448
+5,"many branches, a short z",the rule,13.225,26593552
+5,unseen 26,the rule,157.613,683091880
+5,unseen 21,full pruning,26.848,97243904
+5,unseen 25,target only,47.943,98165272
+5,a contradiction,target only,13.126,17513432
+5,unseen 44,ordinary,4.875,779296
+5,unseen 54,target only,4.412,682608
+5,unseen 14,ordinary,9.685,20831120
+5,unseen 41,ordinary,89.698,201263536
+5,unseen 13,ordinary,33.855,35722552
+5,unseen 30,target only,9.490,11697520
+5,unseen 01,ordinary,3.995,509272
+5,unseen 58,ordinary,26.833,66765016
+5,unsupported: y is 1,target only,7.822,8725832
+5,unseen 38,full pruning,18.230,39628536
+5,unseen 49,the rule,5.598,2506616
+5,unseen 39,the rule,10.765,13893648
+5,a contradiction,selection alone,3.550,381280
+5,names only,CA37B's caller,41.233,122447760
+5,"between, z up to 14",target only,47.117,134688680
+5,unseen 43,the rule,27.084,76287144
+5,unseen 32,full pruning,30.998,70029368
+5,"between, z up to 14",the rule,30.779,76085272
+5,unseen 04,target only,4.703,683040
+5,unseen 17,the rule,4.022,312632
+5,unseen 26,target only,169.027,684108968
+5,"between, z up to 22",CA37B's caller,99.864,290962528
+5,unseen 12,target only,8.246,9547320
+5,unseen 48,the rule,7.485,4093768
+5,unseen 12,the rule,6.221,7013600
+5,unseen 40,target only,4.421,475760
+5,unseen 19,ordinary,9.303,19693888
+5,"few branches, a long z",CA37B's caller,32.680,55359728
+5,unseen 03,the rule,7.598,8384576
+5,unseen 19,target only,4.759,685464
+5,unseen 08,target only,20.363,53016200
+5,"few branches, a long z",the rule,33.588,55291568
+5,unseen 31,the rule,27.660,80307472
+5,forced by the target,target only,10.008,12475472
+5,a contradiction,CA37B's caller,188.982,640193528
+5,unseen 55,full pruning,26.707,58103568
+5,unseen 28,the rule,54.931,139776392
+5,unseen 20,target only,19.184,57486040
+5,"many branches, a short z",full pruning,150.066,379718448
+5,unseen 02,ordinary,11.184,25977360
+5,unseen 26,full pruning,160.753,683091864
+5,unseen 36,target only,7.991,8633360
+5,"between, z up to 22",the rule,85.988,236276984
+5,unseen 55,ordinary,29.458,45284848
+5,unseen 00,target only,8.424,6417208
+5,a contradiction,full pruning,8.154,1697552
+5,"between, z up to 22",ordinary,92.374,190000344
+5,unseen 25,full pruning,46.758,96537760
+5,unsupported: y is 1,selection alone,7.915,8725432
+5,unseen 46,ordinary,4.993,3480408
+5,"many branches, a longer z",the rule,302.230,1067594512
+5,unseen 45,the rule,14.638,17610720
+5,"between, z up to 14",CA37B's caller,65.385,189621840
+5,unseen 10,target only,24.436,66699128
+5,"many branches, a longer z",CA37B's selection alone,278.465,849641976
+5,unseen 53,the rule,24.636,74498616
+5,unseen 45,ordinary,11.342,17610704
+6,unseen 57,ordinary,11.645,16829440
+6,forced by the target,full pruning,9.134,10685560
+6,unseen 46,the rule,5.757,3480424
+6,unseen 17,ordinary,5.150,312632
+6,"between, z up to 14",ordinary,32.670,76085256
+6,nothing,-,4.036,72520
+6,unseen 02,target only,16.827,23789504
+6,unseen 44,the rule,4.812,779296
+6,unseen 31,full pruning,25.948,80307456
+6,unseen 24,full pruning,24.367,57072792
+6,"many branches, a short z",ordinary,13.718,26593536
+6,unseen 18,full pruning,5.404,1771984
+6,unseen 46,target only,4.752,323448
+6,unseen 09,ordinary,10.294,13732160
+6,unseen 36,full pruning,7.740,7915352
+6,unseen 52,full pruning,28.057,98488384
+6,unseen 53,the rule,24.790,74498616
+6,names only,full pruning,37.789,112618024
+6,unseen 08,target only,22.768,53016200
+6,unseen 54,full pruning,4.736,682608
+6,unseen 17,full pruning,4.914,324648
+6,names only,the rule,36.153,112618040
+6,unseen 38,ordinary,59.074,153543720
+6,unseen 26,full pruning,163.978,683091864
+6,names only,target only,42.890,112618024
+6,unseen 30,ordinary,1020.174,1300645808
+6,unseen 36,ordinary,7.733,6161320
+6,unseen 16,the rule,5.909,2211272
+6,unseen 40,full pruning,4.236,475760
+6,unseen 55,target only,33.423,58177056
+6,unseen 09,the rule,10.126,13732176
+6,unseen 21,ordinary,96.726,209941168
+6,names only,CA37B's caller,42.791,122447760
+6,"between, z up to 22",selection alone,5.492,173160
+6,unseen 09,target only,29.759,94187096
+6,unseen 30,the rule,15.527,11697536
+6,unseen 46,ordinary,6.905,3480408
+6,unseen 08,full pruning,22.767,53237832
+6,unseen 49,full pruning,5.700,2506600
+6,unseen 48,ordinary,5.941,4093752
+6,"many branches, a short z",CA37B's caller,241.710,822642816
+6,unseen 53,target only,71.629,288473664
+6,unseen 15,ordinary,1014.310,1302190768
+6,unseen 39,the rule,11.680,13893648
+6,unseen 22,full pruning,6.891,5578200
+6,unseen 29,target only,34.100,120069688
+6,unsupported: y is 1,target only,8.327,8725832
+6,unseen 54,target only,5.571,682608
+6,unseen 56,target only,19.956,51066152
+6,"many branches, a longer z",CA37B's selection alone,278.349,849641976
+6,unseen 48,full pruning,20.306,30534984
+6,unseen 26,ordinary,153.677,363923464
+6,unseen 01,the rule,4.985,509288
+6,unseen 03,full pruning,22.429,56920896
+6,unseen 51,the rule,5.596,1019632
+6,a contradiction,CA37B's selection alone,189.459,638877208
+6,unseen 08,ordinary,22.991,57506056
+6,unseen 14,full pruning,59.616,135482680
+6,unsupported: y is 1,CA37B's selection alone,808.050,1704642032
+6,"many branches, a longer z",CA37B's caller,584.995,1916888816
+6,unseen 22,the rule,6.623,6793984
+6,a contradiction,ordinary,7.672,2243264
+6,unseen 37,ordinary,11.041,30418168
+6,unseen 39,ordinary,27.525,21237288
+6,unseen 40,the rule,7.153,1953736
+6,unseen 28,target only,53.893,220110000
+6,unseen 59,the rule,5.901,1531784
+6,"few branches, a long z",the rule,37.164,55291568
+6,unseen 52,target only,33.543,98900808
+6,unseen 33,full pruning,14.251,14678320
+6,names only,CA37B's selection alone,8.807,9971616
+6,"few branches, a long z",ordinary,247.498,125673960
+6,unseen 25,ordinary,253.123,147393688
+6,unseen 05,ordinary,4.996,139448
+6,unseen 19,target only,4.381,685464
+6,unseen 54,the rule,3.873,373472
+6,unseen 23,target only,4.724,1698960
+6,unseen 56,the rule,7.263,5643960
+6,unseen 03,target only,20.644,56920896
+6,unseen 07,full pruning,23.788,59343360
+6,unseen 08,the rule,20.924,57506072
+6,unseen 55,the rule,25.314,58103584
+6,unseen 50,target only,48.546,117187816
+6,unseen 58,ordinary,26.080,66765016
+6,"many branches, a longer z",ordinary,422.924,816992648
+6,unseen 27,ordinary,7.532,1987536
+6,unseen 49,ordinary,9.251,7321080
+6,"many branches, a short z",full pruning,112.721,379718448
+6,unseen 53,full pruning,76.318,288950216
+6,unseen 11,the rule,8.532,7312928
+6,unseen 44,full pruning,4.754,294760
+6,unseen 57,full pruning,21.478,31794584
+6,unseen 47,full pruning,9.931,15213328
+6,"between, z up to 22",the rule,84.937,236276984
+6,unseen 12,the rule,7.126,7013600
+6,unsupported: y is 1,full pruning,7.537,8725832
+6,unseen 35,target only,4.059,276392
+6,"between, z up to 22",CA37B's selection alone,25.622,54860408
+6,unseen 22,target only,7.363,5578200
+6,unseen 41,the rule,16.153,26257248
+6,unseen 12,target only,8.162,9547320
+6,unseen 34,full pruning,6.958,5815712
+6,unseen 34,the rule,6.689,5815728
+6,unseen 45,full pruning,25.518,73071848
+6,"between, z up to 14",target only,56.424,134688680
+6,unseen 17,the rule,4.445,312632
+6,unseen 11,ordinary,12.992,14088496
+6,unseen 14,the rule,11.003,20831136
+6,unseen 03,ordinary,7.934,8384560
+6,unseen 29,the rule,8.249,8935920
+6,unseen 10,the rule,9.966,16119304
+6,"between, z up to 14",CA37B's caller,74.739,189621840
+6,unseen 51,full pruning,7.535,2066784
+6,unseen 27,target only,5.394,1169664
+6,unseen 46,full pruning,4.091,323448
+6,unseen 12,full pruning,10.361,9480080
+6,unseen 15,the rule,193.063,755672912
+6,unseen 50,full pruning,64.510,117187816
+6,names only,selection alone,5.451,141976
+6,unseen 42,the rule,8.609,6827392
+6,"few branches, a long z",target only,47.906,88620056
+6,unseen 18,ordinary,4.587,889888
+6,"many branches, a longer z",the rule,302.028,1067594512
+6,unseen 00,the rule,6.754,6128640
+6,unseen 21,target only,38.321,97243904
+6,unseen 07,the rule,23.197,59343376
+6,unseen 42,full pruning,7.828,7175592
+6,unseen 00,ordinary,6.588,6128624
+6,unseen 55,full pruning,26.442,58103568
+6,unseen 31,the rule,29.894,80307472
+6,unseen 05,the rule,4.306,139448
+6,unseen 33,target only,11.480,14661832
+6,unseen 28,the rule,58.414,139776392
+6,unseen 10,ordinary,8.650,16119288
+6,unseen 10,full pruning,21.326,66699128
+6,unseen 23,the rule,5.645,2977000
+6,unseen 30,full pruning,9.584,11697520
+6,unseen 31,ordinary,117.404,185758600
+6,unseen 35,ordinary,4.209,279912
+6,unseen 14,ordinary,10.994,20831120
+6,unseen 14,target only,39.701,135236592
+6,unseen 54,ordinary,4.274,373456
+6,forced by the target,CA37B's selection alone,631.439,2201030776
+6,unseen 39,full pruning,15.316,13893632
+6,unseen 15,full pruning,211.280,755672896
+6,unseen 40,ordinary,7.574,1953736
+6,unseen 13,full pruning,14.238,18872752
+6,unseen 04,target only,4.403,683040
+6,unseen 07,ordinary,116.854,113450136
+6,unseen 59,target only,6.707,1375120
+6,unseen 24,the rule,10.279,10588792
+6,unseen 25,target only,48.235,98165272
+6,unseen 04,ordinary,5.776,495704
+6,unseen 56,ordinary,7.942,5643960
+6,unseen 25,full pruning,61.611,96537760
+6,forced by the target,target only,9.897,12475472
+6,unseen 49,the rule,6.715,2506616
+6,unseen 19,full pruning,4.532,685464
+6,"few branches, a long z",CA37B's selection alone,3.445,190744
+6,unseen 31,target only,23.877,80307456
+6,unseen 50,ordinary,538.614,687847488
+6,names only,ordinary,263.858,333348040
+6,"few branches, a long z",CA37B's caller,34.279,55359728
+6,"between, z up to 22",CA37B's caller,105.863,290962528
+6,unseen 07,target only,28.589,60646064
+6,unseen 43,target only,27.562,76287128
+6,unseen 23,full pruning,5.269,1706104
+6,"between, z up to 14",CA37B's selection alone,23.520,54860408
+6,unseen 37,the rule,13.222,30418184
+6,forced by the target,ordinary,22.115,30882376
+6,unseen 44,ordinary,4.660,779296
+6,unseen 43,the rule,26.209,76287144
+6,unseen 37,target only,57.776,221362168
+6,unseen 24,target only,22.453,56651544
+6,unseen 42,target only,9.931,7175592
+6,unseen 33,the rule,6.836,3008032
+6,unsupported: y is 1,the rule,8.469,8725928
+6,"many branches, a short z",target only,111.307,379834848
+6,unseen 37,full pruning,62.130,221796864
+6,unseen 41,ordinary,88.715,201263536
+6,unseen 45,target only,23.528,72816576
+6,unseen 58,full pruning,41.474,108869720
+6,unseen 05,full pruning,5.996,138816
+6,unseen 04,the rule,6.324,495720
+6,unseen 29,ordinary,8.537,8935904
+6,unseen 32,full pruning,46.805,70029368
+6,unseen 21,the rule,35.074,97243920
+6,unseen 57,target only,16.488,31685720
+6,unseen 30,target only,8.911,11697520
+6,unseen 27,full pruning,5.126,1169664
+6,unseen 41,target only,14.701,26202560
+6,unseen 15,target only,184.834,756251768
+6,unseen 06,full pruning,5.717,135128
+6,unseen 38,the rule,65.178,153543736
+6,unseen 29,full pruning,46.545,120327768
+6,unseen 26,the rule,171.377,683091880
+6,unseen 50,the rule,51.663,117187832
+6,unseen 48,target only,17.456,30520384
+6,unseen 18,target only,6.506,1771984
+6,"many branches, a short z",CA37B's selection alone,145.008,443162824
+6,unseen 34,target only,7.144,5815712
+6,unseen 27,the rule,4.912,1987552
+6,unseen 06,ordinary,3.602,129448
+6,unseen 01,target only,5.543,1910264
+6,"between, z up to 14",selection alone,4.366,173160
+6,unseen 40,target only,5.857,475760
+6,"many branches, a short z",the rule,18.028,26593552
+6,"between, z up to 14",full pruning,72.648,134936280
+6,unseen 56,full pruning,23.297,51115608
+6,unseen 09,full pruning,31.039,94393104
+6,"many branches, a longer z",target only,293.304,1065249128
+6,unseen 04,full pruning,4.647,683040
+6,unseen 45,ordinary,12.466,17610704
+6,unsupported: y is 1,CA37B's caller,607.011,1704642432
+6,unseen 06,the rule,4.329,129464
+6,"few branches, a long z",selection alone,3.427,122616
+6,unseen 21,full pruning,28.747,97243904
+6,"between, z up to 14",the rule,30.248,76085272
+6,unseen 36,target only,10.467,8633360
+6,a contradiction,CA37B's caller,194.655,640193528
+6,unseen 47,the rule,10.014,15213344
+6,unseen 38,target only,25.731,39628536
+6,unseen 11,full pruning,8.624,7312912
+6,unseen 01,full pruning,5.833,1916168
+6,unseen 45,the rule,11.437,17610720
+6,unseen 26,target only,159.113,684108968
+6,unseen 20,full pruning,20.145,57486040
+6,unseen 32,ordinary,27.128,77062984
+6,forced by the target,selection alone,5.361,341440
+6,unseen 52,the rule,29.049,98488400
+6,unseen 24,ordinary,8.566,10588776
+6,unseen 13,target only,11.104,18872752
+6,unseen 20,the rule,19.624,57486056
+6,unseen 34,ordinary,10.672,10062816
+6,unseen 32,target only,25.367,70697424
+6,unseen 43,full pruning,30.904,76287128
+6,unseen 43,ordinary,226.895,218993040
+6,unseen 00,full pruning,8.690,6417208
+6,unsupported: y is 1,ordinary,10.322,8725832
+6,a contradiction,full pruning,7.239,1697552
+6,unseen 16,full pruning,7.120,3410336
+6,unseen 10,target only,25.759,66699128
+6,unseen 51,target only,6.468,2074328
+6,unseen 28,full pruning,58.673,219555824
+6,unseen 48,the rule,8.201,4093768
+6,unseen 33,ordinary,6.200,3008016
+6,unseen 18,the rule,4.887,889904
+6,a contradiction,the rule,8.856,1697568
+6,forced by the target,the rule,23.193,30882376
+6,unseen 13,ordinary,36.153,35722552
+6,unseen 25,the rule,47.521,96537776
+6,"many branches, a longer z",full pruning,469.633,1067594496
+6,unseen 16,target only,7.314,3573248
+6,unseen 35,the rule,4.613,279928
+6,a contradiction,selection alone,4.487,381280
+6,unseen 59,full pruning,6.108,1375120
+6,unseen 32,the rule,26.051,77063000
+6,unseen 55,ordinary,34.003,45284848
+6,unseen 59,ordinary,6.777,1531768
+6,unseen 51,ordinary,5.376,1019616
+6,unseen 11,target only,7.666,7312912
+6,"between, z up to 22",full pruning,94.534,236276968
+6,unseen 39,target only,14.701,14964512
+6,unseen 57,the rule,14.749,16829456
+6,unseen 52,ordinary,89.922,131521832
+6,unseen 19,ordinary,10.926,19693888
+6,"between, z up to 22",ordinary,97.760,190000344
+6,unseen 00,target only,9.947,6417208
+6,unseen 03,the rule,8.038,8384576
+6,unseen 47,target only,10.810,16505032
+6,unseen 23,ordinary,6.754,2976984
+6,a contradiction,target only,16.430,17513432
+6,unseen 02,ordinary,12.498,25977360
+6,unseen 36,the rule,9.682,6161336
+6,unseen 28,ordinary,52.515,139776376
+6,unseen 58,the rule,26.110,66765032
+6,unseen 58,target only,38.706,108168200
+6,unsupported: y is 1,selection alone,8.164,8725432
+6,unseen 19,the rule,13.322,19693904
+6,unseen 35,full pruning,4.748,279880
+6,unseen 38,full pruning,26.233,39628536
+6,"between, z up to 22",target only,105.707,235982968
+6,"many branches, a short z",selection alone,5.480,236768
+6,unseen 02,the rule,14.861,25977376
+6,unseen 02,full pruning,15.181,23881728
+6,unseen 13,the rule,11.804,18872768
+6,unseen 53,ordinary,33.556,74498600
+6,unseen 01,ordinary,5.642,509272
+6,unseen 16,ordinary,5.920,2211256
+6,unseen 06,target only,4.036,166704
+6,unseen 41,full pruning,16.702,26257232
+6,unseen 20,target only,21.058,57486040
+6,"many branches, a longer z",selection alone,3.718,345880
+6,"few branches, a long z",full pruning,32.958,55291552
+6,unseen 05,target only,5.288,138816
+6,unseen 12,ordinary,6.963,7013584
+6,unseen 49,target only,5.568,2506600
+6,unseen 22,ordinary,7.551,6793968
+6,unseen 17,target only,5.692,324648
+6,forced by the target,CA37B's caller,659.104,2211375032
+6,unseen 44,target only,5.855,294760
+6,unseen 47,ordinary,41.234,31382728
+6,unseen 20,ordinary,168.620,167291672
+6,unseen 42,ordinary,7.233,6827376
+7,unseen 25,ordinary,212.025,147393688
+7,unseen 03,ordinary,9.529,8384560
+7,unseen 34,target only,7.150,5815712
+7,"between, z up to 22",the rule,85.597,236276984
+7,forced by the target,selection alone,5.764,341440
+7,unseen 52,target only,42.734,98900808
+7,names only,full pruning,39.612,112618024
+7,unseen 30,full pruning,11.823,11697520
+7,"many branches, a longer z",CA37B's selection alone,277.856,849641976
+7,unseen 48,full pruning,15.210,30534984
+7,unseen 11,ordinary,8.798,14088496
+7,"between, z up to 14",target only,57.009,134688680
+7,names only,selection alone,4.070,141976
+7,unseen 39,target only,16.535,14964512
+7,unseen 37,target only,60.530,221362168
+7,"many branches, a longer z",CA37B's caller,591.854,1916888816
+7,unseen 14,full pruning,50.397,135482680
+7,names only,ordinary,268.103,333348040
+7,unseen 54,target only,6.631,682608
+7,unseen 38,ordinary,59.182,153543720
+7,"many branches, a longer z",selection alone,5.602,345880
+7,unsupported: y is 1,CA37B's caller,538.188,1704642432
+7,unseen 12,target only,8.713,9547320
+7,"many branches, a longer z",the rule,305.419,1067594512
+7,unseen 34,full pruning,7.156,5815712
+7,"between, z up to 22",ordinary,93.903,190000344
+7,unseen 12,ordinary,7.044,7013584
+7,"between, z up to 22",selection alone,4.060,173160
+7,unseen 01,the rule,4.080,509288
+7,unseen 21,the rule,26.891,97243920
+7,unseen 56,ordinary,7.400,5643960
+7,unseen 02,ordinary,15.336,25977360
+7,unsupported: y is 1,ordinary,7.520,8725832
+7,unseen 23,ordinary,5.250,2976984
+7,unseen 07,the rule,22.919,59343376
+7,a contradiction,the rule,6.952,1697568
+7,unseen 08,the rule,22.462,57506072
+7,unseen 31,target only,24.721,80307456
+7,names only,CA37B's caller,39.631,122447760
+7,"many branches, a longer z",ordinary,287.800,816992648
+7,unseen 54,full pruning,4.847,682608
+7,unseen 10,ordinary,8.411,16119288
+7,unseen 47,target only,9.602,16505032
+7,unseen 38,target only,17.777,39628536
+7,unseen 24,the rule,7.334,10588792
+7,unseen 43,target only,27.522,76287128
+7,unseen 42,the rule,7.329,6827392
+7,unseen 30,ordinary,858.899,1300645808
+7,unseen 22,ordinary,9.008,6793968
+7,unseen 55,ordinary,27.388,45284848
+7,unseen 53,full pruning,100.693,288950216
+7,unseen 55,target only,25.945,58177056
+7,unseen 28,target only,90.115,220110000
+7,unseen 33,full pruning,10.123,14678320
+7,unsupported: y is 1,full pruning,11.044,8725832
+7,"between, z up to 14",full pruning,47.889,134936280
+7,unseen 20,full pruning,21.084,57486040
+7,unseen 03,the rule,7.744,8384576
+7,unseen 17,target only,4.409,324648
+7,unseen 15,target only,181.320,756251768
+7,unseen 40,the rule,7.629,1953736
+7,unseen 05,full pruning,4.256,138816
+7,unseen 30,target only,9.268,11697520
+7,unseen 54,ordinary,4.105,373456
+7,unseen 52,the rule,29.380,98488400
+7,unseen 22,full pruning,6.884,5578200
+7,"between, z up to 14",ordinary,30.746,76085256
+7,unseen 49,full pruning,5.797,2506600
+7,unseen 16,full pruning,5.586,3410336
+7,unseen 10,full pruning,21.333,66699128
+7,forced by the target,CA37B's caller,587.788,2211375032
+7,unseen 32,ordinary,25.274,77062984
+7,unseen 44,target only,4.784,294760
+7,forced by the target,the rule,19.645,30882376
+7,unseen 15,ordinary,847.884,1302190768
+7,unseen 42,target only,10.378,7175592
+7,"many branches, a short z",the rule,14.020,26593552
+7,unseen 26,full pruning,135.558,683091864
+7,unseen 57,the rule,11.484,16829456
+7,unseen 32,full pruning,38.109,70029368
+7,unseen 19,target only,4.977,685464
+7,unseen 20,target only,23.842,57486040
+7,unseen 59,ordinary,5.435,1531768
+7,unseen 36,ordinary,7.836,6161320
+7,unseen 04,the rule,3.949,495720
+7,unseen 41,full pruning,15.492,26257232
+7,unseen 28,ordinary,47.696,139776376
+7,unseen 06,ordinary,4.393,129448
+7,unseen 22,the rule,7.542,6793984
+7,unseen 15,full pruning,165.999,755672896
+7,unseen 58,target only,38.649,108168200
+7,unseen 35,the rule,3.820,279928
+7,unseen 13,the rule,10.475,18872768
+7,"between, z up to 14",the rule,39.206,76085272
+7,unseen 53,the rule,25.022,74498616
+7,unseen 01,ordinary,4.655,509272
+7,unseen 14,ordinary,9.831,20831120
+7,unseen 46,full pruning,4.013,323448
+7,unseen 26,target only,159.421,684108968
+7,"between, z up to 14",selection alone,4.276,173160
+7,"between, z up to 14",CA37B's selection alone,20.158,54860408
+7,unseen 58,the rule,27.763,66765032
+7,unseen 28,full pruning,51.248,219555824
+7,unseen 03,full pruning,28.612,56920896
+7,unseen 59,full pruning,5.184,1375120
+7,unseen 45,full pruning,28.088,73071848
+7,unseen 27,target only,6.076,1169664
+7,unseen 44,the rule,5.930,779296
+7,unseen 02,the rule,13.003,25977376
+7,unseen 29,full pruning,41.024,120327768
+7,unseen 08,target only,25.920,53016200
+7,unseen 40,target only,5.209,475760
+7,unseen 06,the rule,4.856,129464
+7,"few branches, a long z",target only,40.841,88620056
+7,unseen 13,target only,11.723,18872752
+7,unseen 06,target only,4.610,166704
+7,names only,CA37B's selection alone,11.198,9971616
+7,unseen 23,the rule,5.387,2977000
+7,unseen 57,full pruning,17.628,31794584
+7,unseen 45,the rule,14.147,17610720
+7,unseen 47,ordinary,44.907,31382728
+7,a contradiction,full pruning,7.087,1697552
+7,unseen 43,full pruning,27.289,76287128
+7,"many branches, a longer z",target only,393.795,1065249128
+7,unseen 49,ordinary,8.956,7321080
+7,unseen 09,ordinary,9.795,13732160
+7,unseen 09,the rule,8.425,13732176
+7,unseen 52,ordinary,55.376,131521832
+7,unseen 46,the rule,6.170,3480424
+7,unseen 42,ordinary,8.060,6827376
+7,unseen 33,the rule,5.097,3008032
+7,unseen 09,target only,31.373,94187096
+7,unseen 19,the rule,12.677,19693904
+7,unseen 01,full pruning,5.731,1916168
+7,unseen 56,the rule,8.519,5643960
+7,unseen 11,target only,8.430,7312912
+7,unseen 32,the rule,28.145,77063000
+7,unseen 35,ordinary,3.601,279912
+7,unseen 10,target only,25.188,66699128
+7,unseen 06,full pruning,5.069,135128
+7,unseen 08,ordinary,22.643,57506056
+7,unsupported: y is 1,the rule,8.566,8725928
+7,unseen 41,target only,14.338,26202560
+7,"between, z up to 14",CA37B's caller,64.990,189621840
+7,names only,the rule,38.405,112618040
+7,unseen 24,ordinary,10.883,10588776
+7,unseen 24,target only,22.549,56651544
+7,unseen 51,target only,6.633,2074328
+7,"few branches, a long z",the rule,27.685,55291568
+7,unseen 15,the rule,191.949,755672912
+7,unseen 21,target only,29.962,97243904
+7,unseen 47,the rule,13.321,15213344
+7,unseen 00,full pruning,8.987,6417208
+7,unseen 44,full pruning,5.068,294760
+7,"few branches, a long z",CA37B's selection alone,5.015,190744
+7,unseen 58,full pruning,42.508,108869720
+7,unseen 41,the rule,22.923,26257248
+7,unseen 18,the rule,4.733,889904
+7,unseen 07,target only,32.862,60646064
+7,unseen 20,the rule,21.417,57486056
+7,unseen 04,ordinary,6.653,495704
+7,unseen 50,the rule,71.863,117187832
+7,unseen 42,full pruning,11.319,7175592
+7,"many branches, a short z",full pruning,107.370,379718448
+7,unseen 36,full pruning,8.177,7915352
+7,unseen 55,the rule,26.039,58103584
+7,unseen 35,target only,4.737,276392
+7,unseen 27,the rule,5.136,1987552
+7,unseen 18,target only,4.761,1771984
+7,"between, z up to 22",target only,79.294,235982968
+7,unseen 55,full pruning,26.474,58103568
+7,unseen 56,target only,26.002,51066152
+7,unseen 32,target only,29.416,70697424
+7,unseen 58,ordinary,29.628,66765016
+7,unseen 36,target only,9.561,8633360
+7,a contradiction,ordinary,6.838,2243264
+7,unseen 12,the rule,8.604,7013600
+7,unseen 27,full pruning,6.547,1169664
+7,"many branches, a short z",CA37B's caller,363.707,822642816
+7,unseen 39,ordinary,29.596,21237288
+7,unseen 45,target only,27.893,72816576
+7,"few branches, a long z",full pruning,36.005,55291552
+7,unseen 25,full pruning,49.901,96537760
+7,nothing,-,5.042,72520
+7,unseen 47,full pruning,10.552,15213328
+7,unseen 40,ordinary,6.519,1953736
+7,unseen 52,full pruning,33.029,98488384
+7,"many branches, a short z",target only,139.659,379834848
+7,unseen 37,full pruning,70.954,221796864
+7,unseen 03,target only,22.081,56920896
+7,unseen 48,target only,20.676,30520384
+7,"many branches, a short z",selection alone,4.635,236768
+7,unseen 11,full pruning,7.731,7312912
+7,unseen 45,ordinary,12.316,17610704
+7,unseen 27,ordinary,5.038,1987536
+7,unseen 16,target only,6.888,3573248
+7,unseen 31,ordinary,143.749,185758600
+7,unseen 19,full pruning,6.296,685464
+7,unseen 39,full pruning,14.297,13893632
+7,unseen 56,full pruning,24.921,51115608
+7,unseen 59,target only,6.447,1375120
+7,unseen 12,full pruning,9.325,9480080
+7,unseen 51,full pruning,6.786,2066784
+7,unseen 19,ordinary,13.305,19693888
+7,unseen 41,ordinary,113.379,201263536
+7,unseen 46,ordinary,7.773,3480408
+7,unseen 44,ordinary,5.928,779296
+7,unsupported: y is 1,target only,10.062,8725832
+7,unseen 50,full pruning,51.307,117187816
+7,forced by the target,ordinary,21.384,30882376
+7,unseen 40,full pruning,6.077,475760
+7,unseen 43,ordinary,241.319,218993040
+7,unseen 35,full pruning,4.660,279880
+7,unseen 22,target only,8.869,5578200
+7,unseen 29,the rule,8.511,8935920
+7,unseen 07,full pruning,25.564,59343360
+7,unseen 30,the rule,9.802,11697536
+7,unseen 00,target only,9.848,6417208
+7,"few branches, a long z",selection alone,4.121,122616
+7,unseen 26,the rule,169.006,683091880
+7,unseen 21,full pruning,41.911,97243904
+7,unseen 17,the rule,5.919,312632
+7,unseen 51,ordinary,5.437,1019616
+7,unseen 36,the rule,8.354,6161336
+7,unseen 53,ordinary,24.590,74498600
+7,unseen 04,full pruning,4.696,683040
+7,unseen 23,target only,6.380,1698960
+7,"many branches, a short z",ordinary,13.403,26593536
+7,unseen 38,the rule,53.158,153543736
+7,unseen 05,target only,5.878,138816
+7,unseen 04,target only,5.944,683040
+7,unseen 57,target only,19.049,31685720
+7,unseen 23,full pruning,6.189,1706104
+7,"between, z up to 22",CA37B's caller,100.838,290962528
+7,unseen 13,ordinary,35.804,35722552
+7,unseen 00,the rule,7.161,6128640
+7,unseen 33,ordinary,6.983,3008016
+7,unseen 01,target only,5.400,1910264
+7,unseen 59,the rule,4.986,1531784
+7,unseen 43,the rule,30.639,76287144
+7,a contradiction,selection alone,5.579,381280
+7,names only,target only,38.268,112618024
+7,unseen 34,ordinary,10.016,10062816
+7,unseen 08,full pruning,25.359,53237832
+7,unseen 18,full pruning,5.737,1771984
+7,unseen 02,full pruning,12.809,23881728
+7,unseen 54,the rule,5.022,373472
+7,"between, z up to 22",CA37B's selection alone,24.012,54860408
+7,unseen 29,ordinary,10.980,8935904
+7,unseen 21,ordinary,92.980,209941168
+7,a contradiction,target only,15.508,17513432
+7,a contradiction,CA37B's selection alone,209.710,638877208
+7,unseen 16,ordinary,6.008,2211256
+7,unseen 38,full pruning,23.993,39628536
+7,unseen 37,the rule,14.034,30418184
+7,unseen 24,full pruning,28.124,57072792
+7,unseen 10,the rule,12.212,16119304
+7,unseen 09,full pruning,37.988,94393104
+7,a contradiction,CA37B's caller,190.630,640193528
+7,unseen 02,target only,17.596,23789504
+7,unseen 25,target only,60.017,98165272
+7,unseen 39,the rule,12.686,13893648
+7,unseen 50,target only,58.012,117187816
+7,unseen 18,ordinary,5.525,889888
+7,unseen 14,target only,39.780,135236592
+7,forced by the target,target only,13.527,12475472
+7,unseen 51,the rule,5.041,1019632
+7,unseen 11,the rule,8.359,7312928
+7,unseen 13,full pruning,12.165,18872752
+7,unseen 25,the rule,46.953,96537776
+7,unseen 37,ordinary,13.188,30418168
+7,unseen 14,the rule,11.771,20831136
+7,unsupported: y is 1,selection alone,8.235,8725432
+7,unseen 48,the rule,6.024,4093768
+7,unseen 49,the rule,5.394,2506616
+7,unseen 17,ordinary,4.376,312632
+7,unseen 53,target only,72.023,288473664
+7,unsupported: y is 1,CA37B's selection alone,541.827,1704642032
+7,unseen 05,ordinary,4.544,139448
+7,unseen 26,ordinary,115.902,363923464
+7,unseen 34,the rule,6.745,5815728
+7,forced by the target,CA37B's selection alone,874.993,2201030776
+7,unseen 20,ordinary,168.896,167291672
+7,unseen 17,full pruning,4.370,324648
+7,forced by the target,full pruning,12.117,10685560
+7,"many branches, a longer z",full pruning,268.670,1067594496
+7,unseen 07,ordinary,175.329,113450136
+7,"between, z up to 22",full pruning,116.591,236276968
+7,unseen 31,the rule,39.796,80307472
+7,"few branches, a long z",CA37B's caller,35.904,55359728
+7,unseen 00,ordinary,8.005,6128624
+7,unseen 48,ordinary,7.698,4093752
+7,unseen 16,the rule,6.284,2211272
+7,unseen 50,ordinary,592.616,687847488
+7,unseen 31,full pruning,34.719,80307456
+7,unseen 28,the rule,75.725,139776392
+7,unseen 49,target only,7.877,2506600
+7,unseen 05,the rule,5.117,139448
+7,"few branches, a long z",ordinary,233.462,125673960
+7,unseen 57,ordinary,12.228,16829440
+7,unseen 46,target only,5.670,323448
+7,"many branches, a short z",CA37B's selection alone,148.016,443162824
+7,unseen 33,target only,12.354,14661832
+7,unseen 29,target only,50.097,120069688

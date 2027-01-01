@@ -1,0 +1,82 @@
+live data in runs of their own, three for each: -G1 -A64k -F0.1, so all data are collected very often, to the end. The largest seen, in MB
+All limits after each of more than 1000 solves are left out, since they take minutes
+request | pairs | looks | way | live MB, least and most of three
+start and stop | - | - | - | 0.05-0.05
+12 regions, one probe for each | by position | one in the end | CA36S | 3.15-3.15
+12 regions, one probe for each | by position | one in the end | shape, each solve | 2.60-2.60
+12 regions, one probe for each | by position | one in the end | shape, each 16 | 2.65-2.65
+12 regions, one probe for each | by position | one in the end | shape, doubled | 2.79-2.79
+12 regions, one probe for each | by position | one in the end | all limits, each solve | 2.55-2.55
+12 regions, one probe for each | by position | one in the end | all limits, each 16 | 2.61-2.61
+12 regions, one probe for each | by position | one in the end | all limits, doubled | 2.75-2.75
+12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart | CA36S | 3.00-3.00
+12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart | shape, each solve | 2.62-2.62
+12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart | shape, each 16 | 2.70-2.70
+12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart | shape, doubled | 2.79-2.79
+12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart | all limits, each solve | 2.59-2.59
+12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart | all limits, each 16 | 2.61-2.61
+12 regions, one probe for each | by position | 1, 2, 4, 8 .. solves apart | all limits, doubled | 2.79-2.79
+12 regions, one probe for each | by position | after each solve | CA36S | 2.94-2.94
+12 regions, one probe for each | by position | after each solve | shape, each solve | 2.65-2.65
+12 regions, one probe for each | by position | after each solve | shape, each 16 | 2.65-2.65
+12 regions, one probe for each | by position | after each solve | shape, doubled | 2.65-2.65
+12 regions, one probe for each | by position | after each solve | all limits, each solve | 2.66-2.66
+12 regions, one probe for each | by position | after each solve | all limits, each 16 | 2.65-2.65
+12 regions, one probe for each | by position | after each solve | all limits, doubled | 2.65-2.65
+the same twelve, and the oldest block is in two of them | by position | one in the end | CA36S | 3.23-3.23
+the same twelve, and the oldest block is in two of them | by position | one in the end | shape, each solve | 2.70-2.70
+the same twelve, and the oldest block is in two of them | by position | one in the end | shape, each 16 | 2.75-2.75
+the same twelve, and the oldest block is in two of them | by position | one in the end | shape, doubled | 2.85-2.85
+the same twelve, and the oldest block is in two of them | by position | one in the end | all limits, each solve | 2.65-2.65
+the same twelve, and the oldest block is in two of them | by position | one in the end | all limits, each 16 | 2.71-2.71
+the same twelve, and the oldest block is in two of them | by position | one in the end | all limits, doubled | 2.79-2.79
+the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart | CA36S | 3.06-3.06
+the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart | shape, each solve | 2.68-2.68
+the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart | shape, each 16 | 2.69-2.69
+the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart | shape, doubled | 2.83-2.83
+the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart | all limits, each solve | 2.65-2.65
+the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart | all limits, each 16 | 2.66-2.66
+the same twelve, and the oldest block is in two of them | by position | 1, 2, 4, 8 .. solves apart | all limits, doubled | 2.83-2.83
+the same twelve, and the oldest block is in two of them | by position | after each solve | CA36S | 2.97-2.97
+the same twelve, and the oldest block is in two of them | by position | after each solve | shape, each solve | 2.67-2.67
+the same twelve, and the oldest block is in two of them | by position | after each solve | shape, each 16 | 2.67-2.67
+the same twelve, and the oldest block is in two of them | by position | after each solve | shape, doubled | 2.67-2.67
+the same twelve, and the oldest block is in two of them | by position | after each solve | all limits, each solve | 2.67-2.67
+the same twelve, and the oldest block is in two of them | by position | after each solve | all limits, each 16 | 2.67-2.67
+the same twelve, and the oldest block is in two of them | by position | after each solve | all limits, doubled | 2.67-2.67
+12 regions, one probe for each | by solves | one in the end | CA36S | 6.04-6.04
+12 regions, one probe for each | by solves | one in the end | shape, each solve | 1.10-1.10
+12 regions, one probe for each | by solves | one in the end | shape, each 16 | 1.09-1.09
+12 regions, one probe for each | by solves | one in the end | shape, doubled | 3.35-3.35
+12 regions, one probe for each | by solves | one in the end | all limits, each 16 | 4.85-4.85
+12 regions, one probe for each | by solves | one in the end | all limits, doubled | 4.86-4.86
+12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart | CA36S | 3.49-3.49
+12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart | shape, each solve | 1.09-1.09
+12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart | shape, each 16 | 1.09-1.09
+12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart | shape, doubled | 3.36-3.36
+12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart | all limits, each 16 | 4.80-4.80
+12 regions, one probe for each | by solves | 1, 2, 4, 8 .. solves apart | all limits, doubled | 4.92-4.92
+12 regions, one probe for each | by solves | each 100 solves | CA36S | 1.64-1.64
+12 regions, one probe for each | by solves | each 100 solves | shape, each solve | 1.18-1.18
+12 regions, one probe for each | by solves | each 100 solves | shape, each 16 | 1.18-1.18
+12 regions, one probe for each | by solves | each 100 solves | shape, doubled | 1.18-1.18
+12 regions, one probe for each | by solves | each 100 solves | all limits, each 16 | 4.81-4.81
+12 regions, one probe for each | by solves | each 100 solves | all limits, doubled | 4.87-4.87
+14 + 13 + 13 planes | by position | one in the end | CA36S | 5.29-5.29
+14 + 13 + 13 planes | by position | one in the end | shape, each solve | 1.08-1.08
+14 + 13 + 13 planes | by position | one in the end | shape, each 16 | 1.08-1.08
+14 + 13 + 13 planes | by position | one in the end | shape, doubled | 2.25-2.25
+14 + 13 + 13 planes | by position | one in the end | all limits, each 16 | 1.94-1.94
+14 + 13 + 13 planes | by position | one in the end | all limits, doubled | 2.95-2.95
+14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart | CA36S | 2.46-2.46
+14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart | shape, each solve | 1.01-1.01
+14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart | shape, each 16 | 1.01-1.01
+14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart | shape, doubled | 2.26-2.26
+14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart | all limits, each 16 | 2.02-2.02
+14 + 13 + 13 planes | by position | 1, 2, 4, 8 .. solves apart | all limits, doubled | 3.09-3.09
+14 + 13 + 13 planes | by position | each 100 solves | CA36S | 1.48-1.48
+14 + 13 + 13 planes | by position | each 100 solves | shape, each solve | 0.96-0.96
+14 + 13 + 13 planes | by position | each 100 solves | shape, each 16 | 0.98-0.98
+14 + 13 + 13 planes | by position | each 100 solves | shape, doubled | 1.09-1.09
+14 + 13 + 13 planes | by position | each 100 solves | all limits, each 16 | 1.98-1.98
+14 + 13 + 13 planes | by position | each 100 solves | all limits, doubled | 1.72-1.72

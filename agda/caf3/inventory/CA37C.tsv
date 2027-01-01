@@ -1,0 +1,10 @@
+# Step CA37C. ../gate.py explains the kinds.
+core-root	clients/CA37C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37C/Count.agda	--safe --cubical-compatible
+core-root	clients/CA37C/Decide.agda	--safe --cubical-compatible
+core-root	clients/CA37C/Depths.agda	--safe --cubical-compatible
+core-root	clients/CA37C/OneDraw.agda	--safe --cubical-compatible
+core-root	clients/CA37C/Rows.agda	--safe --cubical-compatible
+refused	test/refused/CA37C/LastCounts.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37C/NoOutcome.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37C/OneOfTwo.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

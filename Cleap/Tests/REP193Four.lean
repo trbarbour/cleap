@@ -34,26 +34,28 @@ set_option maxRecDepth 100000
 
 /-! ## The lists that are refuted -/
 
-/-- All certificates. -/
-def parts : List (List Case) := [part0_0, part0_1, part0_2, part1_0, part1_1, part1_2, part1_3, part2_0, part2_1, part2_2, part2_3,
-  part3_0, part3_1, part3_2, part3_3, part4_0, part4_1, part4_2, part4_3, part5_0, part5_1, part5_2, part5_3]
+/-- The certificates that the kernel checks as a whole. -/
+def parts : List (List Case) := [
+  part0_0, part0_1, part1_0, part1_1, part1_2, part2_0, part2_1, part2_2, part2_3, part3_0, part3_1, part3_2, part3_3, part4_0, part4_1,
+  part4_2, part4_3, part5_0, part5_1, part5_2, part5_3]
 
-/-- One list of each class. -/
-def searched : List Word := parts.flatMap (List.map Prod.fst)
+/-- One list of each class. The certificates of the first two are cut into three parts each. -/
+def searched : List Word := [0, 1, 4, 3] :: [0, 1, 2, 4] :: parts.flatMap (List.map Prod.fst)
 
 theorem all_right : ∀ l ∈ parts, right l = true :=
-    List.forall_mem_cons.mpr ⟨right0_0, List.forall_mem_cons.mpr ⟨right0_1, List.forall_mem_cons.mpr ⟨right0_2, List.forall_mem_cons.mpr
-    ⟨right1_0, List.forall_mem_cons.mpr ⟨right1_1, List.forall_mem_cons.mpr ⟨right1_2, List.forall_mem_cons.mpr ⟨right1_3,
-    List.forall_mem_cons.mpr ⟨right2_0, List.forall_mem_cons.mpr ⟨right2_1, List.forall_mem_cons.mpr ⟨right2_2, List.forall_mem_cons.mpr
-    ⟨right2_3, List.forall_mem_cons.mpr ⟨right3_0, List.forall_mem_cons.mpr ⟨right3_1, List.forall_mem_cons.mpr ⟨right3_2,
-    List.forall_mem_cons.mpr ⟨right3_3, List.forall_mem_cons.mpr ⟨right4_0, List.forall_mem_cons.mpr ⟨right4_1, List.forall_mem_cons.mpr
-    ⟨right4_2, List.forall_mem_cons.mpr ⟨right4_3, List.forall_mem_cons.mpr ⟨right5_0, List.forall_mem_cons.mpr ⟨right5_1,
-    List.forall_mem_cons.mpr ⟨right5_2, List.forall_mem_cons.mpr ⟨right5_3, List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
+  List.forall_mem_cons.mpr ⟨right0_0, List.forall_mem_cons.mpr ⟨right0_1, List.forall_mem_cons.mpr ⟨right1_0, List.forall_mem_cons.mpr
+  ⟨right1_1, List.forall_mem_cons.mpr ⟨right1_2, List.forall_mem_cons.mpr ⟨right2_0, List.forall_mem_cons.mpr ⟨right2_1,
+  List.forall_mem_cons.mpr ⟨right2_2, List.forall_mem_cons.mpr ⟨right2_3, List.forall_mem_cons.mpr ⟨right3_0, List.forall_mem_cons.mpr
+  ⟨right3_1, List.forall_mem_cons.mpr ⟨right3_2, List.forall_mem_cons.mpr ⟨right3_3, List.forall_mem_cons.mpr ⟨right4_0,
+  List.forall_mem_cons.mpr ⟨right4_1, List.forall_mem_cons.mpr ⟨right4_2, List.forall_mem_cons.mpr ⟨right4_3, List.forall_mem_cons.mpr
+  ⟨right5_0, List.forall_mem_cons.mpr ⟨right5_1, List.forall_mem_cons.mpr ⟨right5_2, List.forall_mem_cons.mpr ⟨right5_3,
+  List.forall_mem_nil _⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
-theorem refuted : ∀ u ∈ searched, Refuted 4 u := fun u hu => by
-  obtain ⟨l, hl, h⟩ := List.mem_flatMap.mp hu
-  obtain ⟨c, hc, rfl⟩ := List.mem_map.mp h
-  exact right_sound (all_right l hl) c hc
+theorem refuted : ∀ u ∈ searched, Refuted 4 u :=
+  List.forall_mem_cons.mpr ⟨refuted0143, List.forall_mem_cons.mpr ⟨refuted0124, fun u hu => by
+    obtain ⟨l, hl, h⟩ := List.mem_flatMap.mp hu
+    obtain ⟨c, hc, rfl⟩ := List.mem_map.mp h
+    exact right_sound (all_right l hl) c hc⟩⟩
 
 /-- **Two absent lists of four fields don't have just three fields in common.** -/
 theorem three_shared : Only 4 4 3 [] := only_of (by decide) (by decide +kernel) refuted
@@ -147,20 +149,38 @@ end Cleap.Tests.REP193
 
 /-- info: 'Cleap.Tests.REP193.right_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right_sound
+/-- info: 'Cleap.Tests.REP193.same_eq' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.same_eq
+/-- info: 'Cleap.Tests.REP193.walk_append' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.walk_append
+/-- info: 'Cleap.Tests.REP193.cut_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.cut_sound
+/-- info: 'Cleap.Tests.REP193.first0143' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.first0143
+/-- info: 'Cleap.Tests.REP193.second0143' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.second0143
+/-- info: 'Cleap.Tests.REP193.third0143' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.third0143
+/-- info: 'Cleap.Tests.REP193.refuted0143' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.refuted0143
 /-- info: 'Cleap.Tests.REP193.right0_0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right0_0
 /-- info: 'Cleap.Tests.REP193.right0_1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right0_1
-/-- info: 'Cleap.Tests.REP193.right0_2' depends on axioms: [propext] -/
-#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right0_2
+/-- info: 'Cleap.Tests.REP193.first0124' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.first0124
+/-- info: 'Cleap.Tests.REP193.second0124' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.second0124
+/-- info: 'Cleap.Tests.REP193.third0124' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.third0124
+/-- info: 'Cleap.Tests.REP193.refuted0124' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.refuted0124
 /-- info: 'Cleap.Tests.REP193.right1_0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right1_0
 /-- info: 'Cleap.Tests.REP193.right1_1' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right1_1
 /-- info: 'Cleap.Tests.REP193.right1_2' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right1_2
-/-- info: 'Cleap.Tests.REP193.right1_3' depends on axioms: [propext] -/
-#guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right1_3
 /-- info: 'Cleap.Tests.REP193.right2_0' depends on axioms: [propext] -/
 #guard_msgs (whitespace := lax) in #print axioms Cleap.Tests.REP193.right2_0
 /-- info: 'Cleap.Tests.REP193.right2_1' depends on axioms: [propext] -/

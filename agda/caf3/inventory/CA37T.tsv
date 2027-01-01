@@ -1,0 +1,10 @@
+# Step CA37T. ../gate.py explains the kinds.
+driver	ca37t/Main.agda	--cubical-compatible	CA37T.Desk as a program; what ca37t/run.py compares and times
+library	ca37t/ca37t.agda-lib	name: cleap-agda-ca37t; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37T/Owner.agda	--safe --cubical-compatible
+core-root	clients/CA37T/OwnerRight.agda	--safe --cubical-compatible
+support-root	clients/CA37T/Controls.agda	--safe --cubical-compatible	releases, a failed migration and restarts, by computation
+support-root	clients/CA37T/Desk.agda	--safe --cubical-compatible	the owner as a program for the bundle queries, beside the landed client
+refused	test/refused/CA37T/AnotherQuery.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37T/BareToStrict.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37T/OldReleaseReadsNew.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
