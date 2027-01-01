@@ -1,0 +1,5 @@
+clients/CA38K/Bound.agda
+clients/CA38K/Controls.agda
+clients/CA38K/First.agda
+clients/CA38K/Right.agda
+clients/CA38K/Spent.agda
