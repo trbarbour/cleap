@@ -48,6 +48,16 @@ def times(cases: dict[Case, Rounds]) -> None:
         print(f"| {name} | {what} | {before:,.0f} | {now:,.0f} | {median(ds):+,.0f} | {sum(d > 0 for d in ds)} of {len(ds)} | {median(cs):+,.0f} ({min(cs):+,.0f} to {max(cs):+,.0f}) | {difference(rounds[0]):+,.0f} | {verdict(ds)} |")
 
 
+def losses(cases: dict[Case, Rounds]) -> None:
+    """Every round over 100 ms slower, with the same round's control."""
+    print("\nRounds over 100 ms slower, 0 is the one that isn't counted:")
+    for (name, what), rounds in cases.items():
+        if not what.endswith("objects"):
+            for i, r in sorted(rounds.items()):
+                if difference(r) > 100:
+                    print(f"- {name}, {what}, round {i}: {difference(r):+,.0f} ms, control {control(r):+,.0f}")
+
+
 def counts(cases: dict[Case, Rounds], end: str) -> None:
     print(f"| Request | Before, {end} | Now | Now / before |\n| --- | ---: | ---: | ---: |")
     for (name, what), rounds in cases.items():
@@ -65,6 +75,7 @@ if __name__ == "__main__":
             cases = read(path)
             if mode in ("command", "check", "wrong", "switch"):
                 times(cases)
+                losses(cases)
             if mode in ("check", "wrong", "switch"):
                 print()
                 counts(cases, "objects")
