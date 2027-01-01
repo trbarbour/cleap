@@ -1,0 +1,127 @@
+round,request,"as it was, ms","faster, ms"
+1,"16 places, each once",89.498,120.271
+1,"256 places, each once",287.269,252.460
+1,"1024 places, each once",1225.271,868.622
+1,"1024 places, each 8 times",1292.882,869.801
+1,"1024 places, and at last a reference to no place",468.466,387.263
+1,"the same 1024, another version",466.936,498.729
+2,"16 places, each once",88.195,119.023
+2,"256 places, each once",363.390,362.690
+2,"1024 places, each once",979.536,836.725
+2,"1024 places, each 8 times",1031.901,846.058
+2,"1024 places, and at last a reference to no place",472.933,545.582
+2,"the same 1024, another version",459.106,365.274
+3,"16 places, each once",86.195,85.775
+3,"256 places, each once",288.621,258.329
+3,"1024 places, each once",951.669,1141.402
+3,"1024 places, each 8 times",1342.148,974.311
+3,"1024 places, and at last a reference to no place",657.992,403.812
+3,"the same 1024, another version",486.763,371.792
+4,"16 places, each once",91.272,103.327
+4,"256 places, each once",309.717,267.319
+4,"1024 places, each once",961.908,863.508
+4,"1024 places, each 8 times",1317.222,964.069
+4,"1024 places, and at last a reference to no place",481.696,549.818
+4,"the same 1024, another version",551.163,375.409
+5,"16 places, each once",91.606,119.419
+5,"256 places, each once",370.274,263.115
+5,"1024 places, each once",945.416,864.861
+5,"1024 places, each 8 times",964.596,921.885
+5,"1024 places, and at last a reference to no place",480.345,391.154
+5,"the same 1024, another version",687.291,391.040
+6,"16 places, each once",90.246,114.296
+6,"256 places, each once",278.925,372.609
+6,"1024 places, each once",929.356,843.962
+6,"1024 places, each 8 times",1098.736,1350.162
+6,"1024 places, and at last a reference to no place",487.172,371.737
+6,"the same 1024, another version",470.377,494.945
+7,"16 places, each once",116.870,81.794
+7,"256 places, each once",397.223,262.931
+7,"1024 places, each once",1213.044,982.334
+7,"1024 places, each 8 times",1145.884,1021.449
+7,"1024 places, and at last a reference to no place",636.847,392.205
+7,"the same 1024, another version",464.795,375.857
+8,"16 places, each once",87.404,83.554
+8,"256 places, each once",300.539,258.717
+8,"1024 places, each once",1024.610,840.575
+8,"1024 places, each 8 times",926.651,1183.793
+8,"1024 places, and at last a reference to no place",632.878,382.772
+8,"the same 1024, another version",640.096,381.747
+9,"16 places, each once",91.646,84.932
+9,"256 places, each once",286.225,252.692
+9,"1024 places, each once",914.519,1144.802
+9,"1024 places, each 8 times",1302.330,1040.521
+9,"1024 places, and at last a reference to no place",468.101,532.277
+9,"the same 1024, another version",460.174,389.383
+10,"16 places, each once",114.852,120.811
+10,"256 places, each once",347.595,255.069
+10,"1024 places, each once",913.997,845.397
+10,"1024 places, each 8 times",941.126,925.665
+10,"1024 places, and at last a reference to no place",647.308,397.329
+10,"the same 1024, another version",490.445,368.076
+11,"16 places, each once",101.264,82.218
+11,"256 places, each once",284.417,259.016
+11,"1024 places, each once",910.955,824.679
+11,"1024 places, each 8 times",928.183,867.743
+11,"1024 places, and at last a reference to no place",480.547,393.225
+11,"the same 1024, another version",449.497,385.161
+12,"16 places, each once",121.047,85.557
+12,"256 places, each once",287.408,337.132
+12,"1024 places, each once",924.844,826.576
+12,"1024 places, each 8 times",951.984,939.630
+12,"1024 places, and at last a reference to no place",508.100,533.921
+12,"the same 1024, another version",623.022,388.756
+13,"16 places, each once",86.139,85.060
+13,"256 places, each once",367.919,361.282
+13,"1024 places, each once",977.429,1145.774
+13,"1024 places, each 8 times",1363.527,1125.246
+13,"1024 places, and at last a reference to no place",498.326,409.700
+13,"the same 1024, another version",692.090,485.251
+14,"16 places, each once",117.164,84.878
+14,"256 places, each once",389.425,361.770
+14,"1024 places, each once",920.427,917.686
+14,"1024 places, each 8 times",936.026,927.956
+14,"1024 places, and at last a reference to no place",488.573,385.663
+14,"the same 1024, another version",613.494,372.753
+15,"16 places, each once",90.058,107.558
+15,"256 places, each once",331.698,252.551
+15,"1024 places, each once",1189.739,1131.810
+15,"1024 places, each 8 times",940.109,1044.256
+15,"1024 places, and at last a reference to no place",493.601,535.139
+15,"the same 1024, another version",645.663,457.950
+16,"16 places, each once",88.440,84.591
+16,"256 places, each once",302.777,345.056
+16,"1024 places, each once",930.161,852.321
+16,"1024 places, each 8 times",976.899,1059.546
+16,"1024 places, and at last a reference to no place",491.474,385.932
+16,"the same 1024, another version",484.321,383.305
+17,"16 places, each once",95.476,89.887
+17,"256 places, each once",282.250,262.220
+17,"1024 places, each once",1194.592,995.203
+17,"1024 places, each 8 times",1361.066,1194.351
+17,"1024 places, and at last a reference to no place",636.653,523.530
+17,"the same 1024, another version",477.100,376.377
+18,"16 places, each once",88.025,85.498
+18,"256 places, each once",285.458,361.361
+18,"1024 places, each once",957.850,831.106
+18,"1024 places, each 8 times",946.543,1163.302
+18,"1024 places, and at last a reference to no place",466.902,382.828
+18,"the same 1024, another version",647.559,499.060
+19,"16 places, each once",97.000,110.265
+19,"256 places, each once",273.132,260.042
+19,"1024 places, each once",934.587,838.146
+19,"1024 places, each 8 times",966.249,907.069
+19,"1024 places, and at last a reference to no place",468.856,534.620
+19,"the same 1024, another version",584.347,364.122
+20,"16 places, each once",83.866,82.582
+20,"256 places, each once",285.502,347.854
+20,"1024 places, each once",910.379,822.009
+20,"1024 places, each 8 times",1153.264,876.248
+20,"1024 places, and at last a reference to no place",657.987,410.159
+20,"the same 1024, another version",466.705,472.051
+21,"16 places, each once",88.296,87.114
+21,"256 places, each once",283.236,265.672
+21,"1024 places, each once",941.737,831.054
+21,"1024 places, each 8 times",1036.249,885.266
+21,"1024 places, and at last a reference to no place",483.052,516.946
+21,"the same 1024, another version",624.673,494.440

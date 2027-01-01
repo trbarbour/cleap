@@ -7,6 +7,7 @@ agda/clients/CA38N and agda/test/refused/CA38N only.
     nix-shell agda/toolchain.nix --run 'python3 agda/ca38n/run.py check'          compare and count, against the recorded text
     nix-shell agda/toolchain.nix --run 'python3 agda/ca38n/run.py record'         the same, but write agda/ca38n/recorded.txt
     nix-shell agda/toolchain.nix --run 'python3 agda/ca38n/run.py measure 7 FILE' times: a warm-up and 7 rounds, raw samples in FILE
+    nix-shell agda/toolchain.nix --run 'python3 agda/ca38n/run.py pairs 21 FILE'  the strict reader with both decoders, side by side
 
 Needs `agda` of the study's pin on the PATH, and works on a copy.
 """
@@ -329,9 +330,36 @@ def measured(program: Path, rounds: int, raw: Path) -> None:
     print(f"limits: {LIMIT:.0f} s, heap 3 GB; -rtsopts; one warm-up, then {rounds} rounds, the order mixed; none stopped or skipped")
     print("elapsed: the whole process, with reading the request; live: the largest in one more run with -G1 -A64k -F0.1")
     print("request | way | elapsed ms: median (range) | allocated MB | live MB")
-    for (name, way, request, want), times, bytes_ in zip(plan, taken, allocated, strict=True):
-        _, seen = once(program, request, want, "-G1", "-A64k", "-F0.1")
+    # How much is live doesn't depend on the time, so these slow runs go side by side.
+    with ThreadPoolExecutor(4) as pool:
+        most = list(pool.map(lambda p: once(program, p[2], p[3], "-G1", "-A64k", "-F0.1")[1], plan))
+    for (name, way, _, _), times, bytes_, seen in zip(plan, taken, allocated, most, strict=True):
         print(f"{name} | {way} | {statistics.median(times):.1f} ({min(times):.1f}-{max(times):.1f}) | {bytes_ / 1e6:.1f} | {int(seen['max_bytes_used']) / 1e6:.2f}")
+
+
+PAIRED: Final = ("16 places, each once", "256 places, each once", "1024 places, each once", "1024 places, each 8 times", "1024 places, and at last a reference to no place", "the same 1024, another version")
+
+
+def paired(program: Path, rounds: int, raw: Path) -> None:
+    """The strict reader alone. Both decoders read a text one right after the other, in alternating order, so that a slow moment of the machine hits both."""
+    taken: dict[str, list[tuple[float, float]]] = {name: [] for name in PAIRED}
+    strict = [run for run in runs() if run.way.startswith("strict")]
+    plan = [(name, tuple(run for run in strict if run.name == name)) for name in PAIRED]
+    with raw.open("w", newline="") as file:
+        table = csv.writer(file, lineterminator="\n")
+        table.writerow(["round", "request", "as it was, ms", "faster, ms"])
+        for turn in range(rounds + 1):
+            for name, two in plan:
+                before, after = (once(program, run.line, run.want)[0] for run in two) if turn % 2 else reversed([once(program, run.line, run.want)[0] for run in reversed(two)])
+                if turn:
+                    taken[name].append((before, after))
+                    table.writerow([turn, name, f"{before:.3f}", f"{after:.3f}"])
+    print(f"strict reader, pairs: one warm-up, then {rounds} rounds, the order alternating")
+    print("request | as it was ms: median (range) | faster ms: median (range) | faster by the pair: median of the quotient (its middle half) | pairs in which it was faster")
+    for name, pairs in taken.items():
+        a, b = [x for x, _ in pairs], [y for _, y in pairs]
+        low, middle, high = statistics.quantiles([y / x for x, y in pairs], n=4)
+        print(f"{name} | {statistics.median(a):.1f} ({min(a):.1f}-{max(a):.1f}) | {statistics.median(b):.1f} ({min(b):.1f}-{max(b):.1f}) | {middle:.3f} ({low:.3f}-{high:.3f}) | {sum(y < x for x, y in pairs)} of {len(pairs)}")
 
 
 def main() -> None:
@@ -348,6 +376,9 @@ def main() -> None:
         case ["measure", number, file] if number.isdigit() and int(number) >= 5:
             with tempfile.TemporaryDirectory() as name:
                 measured(build(Path(name), "-rtsopts").path, int(number), Path(file).resolve())
+        case ["pairs", number, file] if number.isdigit() and int(number) >= 5:
+            with tempfile.TemporaryDirectory() as name:
+                paired(build(Path(name), "-rtsopts").path, int(number), Path(file).resolve())
         case _:
             sys.exit(__doc__)
 
