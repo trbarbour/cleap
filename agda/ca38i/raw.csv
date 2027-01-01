@@ -1,0 +1,25 @@
+way,round (0 is the warm-up),ms of all processes
+nine pages in one command,0,197.29
+"a page a process, each from the first text",0,1106.77
+"a page a process, each from the layout",0,1340.07
+"a page a process, each from the first text",1,1168.84
+"a page a process, each from the layout",1,1269.88
+nine pages in one command,1,193.58
+"a page a process, each from the layout",2,1208.40
+nine pages in one command,2,263.21
+"a page a process, each from the first text",2,1295.20
+nine pages in one command,3,200.15
+"a page a process, each from the first text",3,1189.66
+"a page a process, each from the layout",3,1246.64
+"a page a process, each from the first text",4,1395.35
+"a page a process, each from the layout",4,1262.48
+nine pages in one command,4,246.49
+"a page a process, each from the layout",5,1408.20
+nine pages in one command,5,254.43
+"a page a process, each from the first text",5,1258.72
+nine pages in one command,6,224.37
+"a page a process, each from the first text",6,1279.89
+"a page a process, each from the layout",6,1184.32
+"a page a process, each from the first text",7,1297.20
+"a page a process, each from the layout",7,1351.55
+nine pages in one command,7,199.30
