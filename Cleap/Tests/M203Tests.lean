@@ -2,7 +2,7 @@ import Cleap.Bridge.M203Pieces
 import Cleap.Tests.M166Tests
 
 /-!
-# Cleap.Tests.M203Tests: a check in one computation and in pieces, against `#logic_neg_confirm` (step M203)
+# Cleap.Tests.M203Tests: a check in one computation and in pieces, against `#logic_neg_confirm` (steps M203 and M203A)
 
 doc/TASK-LEAN-AFTER-1508.md M203; doc/reports/REPORT-M203.md. `confirmFast_eq`, `guards_of_pieces` and `value_of_pieces` prove for all requests what is shown here for some. The requests and helpers are those of `M166Tests`. Lines and positions are counted from 0.
 -/
@@ -70,11 +70,13 @@ def left (cmd : String) (stx : Syntax) (query : Name) : CommandElabM (String × 
   set s
   return out
 
-/-- **The public command and the three private ones say the same, prove the same by the same axioms, and leave nothing after a refusal.** The answer names how many constants the pieces are, where there are more than for one computation. -/
+/-- **The public command, as it is since step M203A and as it was before (`#m203_before`), and the three private ones say the same, prove the same by the same axioms, and leave nothing after a refusal.** The answer names how many constants the pieces are, where there are more than for one computation. -/
 def same (query : Name) (ans w : Term) : CommandElabM String := do
   let s ← get
   let t := mkIdent `m203
-  let today ← left "#logic_neg_confirm" (← `(#logic_neg_confirm $ans by $w as $t)) query
+  let before ← left "#m203_before" (← `(#m203_before $ans by $w as $t)) query
+  set s
+  let now ← left "#logic_neg_confirm" (← `(#logic_neg_confirm $ans by $w as $t)) query
   set s
   let one ← left "#m203_one" (← `(#m203_one $ans by $w as $t)) query
   set s
@@ -82,11 +84,11 @@ def same (query : Name) (ans w : Term) : CommandElabM String := do
   set s
   let split ← left "#m203_split" (← `(#m203_split $ans by $w as $t)) query
   set s
-  for x in [one, pieces, split] do
-    unless (x.1, x.2.1, x.2.2.1) == (today.1, today.2.1, today.2.2.1) do throwError "not the same:\n{today.1}\n{x.1}"
+  for x in [now, one, pieces, split] do
+    unless (x.1, x.2.1, x.2.2.1) == (before.1, before.2.1, before.2.2.1) do throwError "not the same:\n{before.1}\n{x.1}"
     if x.2.1.isNone && x.2.2.2 != 0 then throwError "something is left behind"
   let more := if pieces.2.2.2 > one.2.2.2 then s!", {pieces.2.2.2} constants in pieces" else ""
-  return if today.2.1.isSome then s!"accepted, by {today.2.2.1}{more}" else (today.1.splitOn "\n").head!
+  return if before.2.1.isSome then s!"accepted, by {before.2.2.1}{more}" else (before.1.splitOn "\n").head!
 
 elab "#equal " q:ident ans:term:max ws:("|" term)+ : command => do
   let query ← liftCoreM (realizeGlobalConstNoOverload (mkIdentFrom q (q.getId ++ `negQuery)))
@@ -280,14 +282,14 @@ example : ∀ n ∈ List.range 40, (blocks perBlock (List.range n)).flatten = Li
 /-- info: 'Cleap.Bridge.M203Fast.confirmFastAny_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms confirmFastAny_eq
-/-- info: 'Cleap.Bridge.M203Fast.guards_of_pieces' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M203Cuts.guards_of_pieces' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
-#print axioms guards_of_pieces
-/-- info: 'Cleap.Bridge.M203Fast.value_of_pieces' depends on axioms: [propext, Quot.sound] -/
+#print axioms M203Cuts.guards_of_pieces
+/-- info: 'Cleap.Bridge.M203Cuts.value_of_pieces' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
-#print axioms value_of_pieces
-/-- info: 'Cleap.Bridge.M203Fast.guards_of_split' depends on axioms: [propext, Quot.sound] -/
+#print axioms M203Cuts.value_of_pieces
+/-- info: 'Cleap.Bridge.M203Cuts.guards_of_split' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
-#print axioms guards_of_split
+#print axioms M203Cuts.guards_of_split
 
 end Cleap.Tests.M203Tests
