@@ -1,0 +1,10 @@
+# Step CA37H. ../gate.py explains the kinds.
+driver	ca37h/Main.agda	--cubical-compatible	CA37H.Program as a program; what ca37h/run.py compares, counts and times
+library	ca37h/ca37h.agda-lib	name: cleap-agda-ca37h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA37H/Paced.agda	--safe --cubical-compatible
+core-root	clients/CA37H/Right.agda	--safe --cubical-compatible
+support-root	clients/CA37H/Program.agda	--safe --cubical-compatible	gives the core primForce and its law, and the request reader; uses CA36S.Program
+refused	test/refused/CA37H/DropsWork.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37H/NotItsTurn.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37H/TooFewSolves.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
