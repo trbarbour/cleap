@@ -1,0 +1,109 @@
+## near: 4 requests, 58 pairs with a limit, 174 runs
+
+wrong: none
+answers: left 43, share 27, spare 58
+left -> share: won 0, lost 16
+    lost: after_held0_8_0 at 8,300, 8,400, 8,500; after_held3_8_0 at 11,000, 11,100, 11,200; after_held3_8_7 at 14,100, 14,200, 14,300, 14,400, 14,500; competing_held0_held5 at 17,400, 17,500, 17,600, 17,700, 17,800
+left -> spare: won 15, lost 0
+    lost: none
+share -> spare: won 31, lost 0
+    lost: none
+    won: after_held0_8_0 at 8,000, 8,100, 8,200, 8,300, 8,400, 8,500; after_held3_8_0 at 10,700, 10,800, 10,900, 11,000, 11,100, 11,200; after_held3_8_7 at 13,800, 13,900, 14,000, 14,100, 14,200, 14,300, 14,400, 14,500; competing_held0_held5 at 16,800, 16,900, 17,000, 17,100, 17,200, 17,300, 17,400, 17,500, 17,600, 17,700, 17,800
+left, share, spare: +++ 27, +-+ 16, --+ 15
+a check accepted with `share` and not with `spare`: none
+more than `share` and an equal part for each found result, thousand heartbeats, at most: 0 (no run at 0)
+the first limit where the table answers after a failed check, over what the check needs, smallest: competing_held0_held5 16.9, after_held3_8_0 21.3, after_held0_8_0 25.9, after_held3_8_7 27.0
+
+## six: 67 requests, 402 pairs with a limit, 1608 runs
+
+wrong: none
+answers: left 289, share 323, spare 342
+left -> share: won 34, lost 0
+    lost: none
+left -> spare: won 53, lost 0
+    lost: none
+share -> spare: won 19, lost 0
+    lost: none
+    won: after_held0_4_0 at 5,000; after_held0_8_7 at 10,000; after_held1_8_0 at 5,000; after_held1_8_7 at 5,000; after_held2_8_0 at 5,000; after_held2_8_7 at 5,000; after_held3_8_0 at 10,000; after_held3_8_7 at 10,000; after_held4_8_0 at 10,000; after_held4_8_7 at 10,000; competing_held0_held3 at 10,000; competing_held3_held0 at 10,000; competing_held0_held4 at 10,000; second_held0_named at 10,000; held_held0_6_3 at 5,000; held_held1_6_3 at 5,000; held_held2_6_3 at 5,000; held_held3_6_3 at 10,000; pair_held1_held4 at 10,000
+left, share, spare: +++ 289, -++ 34, --+ 19, --- 60
+`share` has another text than the command: none
+a check accepted with `share` and not with `spare`: none
+more than `share` and an equal part for each found result, thousand heartbeats, at most: 3 (after_held0_8_7 at 5,000)
+a check that is stopped all the same cost the table more than now in 2 runs, part of the whole limit: middle 3.1%, at most 3.2% (after_held0_8_7 at 5,000)
+the first limit where the table answers after a failed check, over what the check needs, smallest: competing_held0_held5 19.4, held_held0_6_3 31.0, held_held0_3_1 31.2, after_held0_2_0 31.3
+
+## ordinary: 222 requests, 1332 pairs with a limit, 2664 runs
+
+wrong: none
+answers: share 1016, spare 1029
+share -> spare: won 13, lost 0
+    lost: none
+    won: yes_8_0(6) at 10,000; yes_8_4(6) at 10,000; yes_8_7(6) at 10,000; held0_4_2(6) at 5,000; held0_8_6(6) at 10,000; held1_8_1(6) at 5,000; held2_8_1(6) at 5,000; held3_8_3(6) at 10,000; held4_8_1(6) at 10,000; held5_8_5(6) at 20,000; place_held0_easy_easy_easy(6) at 5,000; place_easy_easy_held0_easy(6) at 5,000; place_easy_easy_easy_held0(6) at 5,000
+a check accepted with `share` and not with `spare`: none
+more than `share` and an equal part for each found result, thousand heartbeats, at most: 2 (held0_8_6(6) at 5,000)
+a check that is stopped all the same cost the table more than now in 1 runs, part of the whole limit: middle 3.2%, at most 3.2% (held0_8_6(6) at 5,000)
+
+## constructed: 37 requests, 1443 pairs with a limit, 4329 runs
+
+wrong: none
+answers: left 811, share 1052, spare 1211
+left -> share: won 244, lost 3
+    lost: after_held0_8_0 at 8,440; after_held3_8_7 at 14,440; competing_held0_held5 at 17,550
+left -> spare: won 400, lost 0
+    lost: none
+share -> spare: won 159, lost 0
+    lost: none
+    won: after_held0_8_0 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440; after_held0_8_7 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260; after_held1_8_0 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040; after_held1_8_7 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440; after_held2_8_0 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860; after_held2_8_7 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860; after_held3_4_0 at 6,620, 6,950, 7,290, 7,660, 8,040; after_held3_8_0 at 8,440, 8,860, 9,310, 9,770, 10,260, 10,780; after_held3_8_7 at 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470, 13,100, 13,750, 14,440; after_held4_4_0 at 6,000; after_held4_8_0 at 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880; after_held4_8_7 at 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880; competing_held0_held3 at 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470, 13,100, 13,750, 14,440, 15,160, 15,920; competing_held3_held0 at 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470, 13,100, 13,750, 14,440, 15,160, 15,920; competing_held0_held5 at 16,720, 17,550; competing_held0_held4 at 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880; competing_held2_held3 at 8,040, 8,440, 8,860, 9,310; competing_held3_held2 at 8,860; second_held0_named at 9,310, 9,770, 10,260, 10,780; second_held3_named at 13,750, 14,440, 15,160, 15,920, 16,720
+left, share, spare: +++ 808, +-+ 3, -++ 244, --+ 156, --- 232
+a check accepted with `share` and not with `spare`: none
+more than `share` and an equal part for each found result, thousand heartbeats, at most: 8 (competing_held0_held5 at 13,750)
+a check that is stopped all the same cost the table more than now in 27 runs, part of the whole limit: middle 3.1%, at most 3.2% (after_held3_8_7 at 7,660)
+the first limit where the table answers after a failed check, over what the check needs, smallest: competing_held0_held5 17.0, after_held3_2_0 20.9, after_held3_4_0 21.9, after_held3_8_0 21.9
+
+## held: 30 requests, 1170 pairs with a limit, 3510 runs
+
+wrong: none
+answers: left 803, share 960, spare 1010
+left -> share: won 157, lost 0
+    lost: none
+left -> spare: won 207, lost 0
+    lost: none
+share -> spare: won 50, lost 0
+    lost: none
+    won: held_held0_6_3 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660; held_held1_6_3 at 6,000, 6,300; held_held2_6_3 at 6,000, 6,300, 6,620; held_held3_3_1 at 6,000; held_held3_6_3 at 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880; held_held4_6_3 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860; pair_held1_held3 at 7,660, 8,040, 8,440; pair_held1_held4 at 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880
+left, share, spare: +++ 803, -++ 157, --+ 50, --- 160
+a check accepted with `share` and not with `spare`: none
+more than `share` and an equal part for each found result, thousand heartbeats, at most: 0 (held_held0_12_0 at 6,000)
+the first limit where the table answers after a failed check, over what the check needs, smallest: held_held3_3_1 21.8, held_held3_6_3 24.0, held_held0_3_1 27.6, held_held0_6_3 30.3
+
+## more: 28 requests, 616 pairs with a limit, 1848 runs
+
+wrong: none
+answers: left 150, share 262, spare 495
+left -> share: won 116, lost 4
+    lost: more_held0_8_3 at 9,770; more_held0_8_5 at 10,260; more_held3_7_3 at 12,470; more_held3_8_3 at 12,470
+left -> spare: won 345, lost 0
+    lost: none
+share -> spare: won 233, lost 0
+    lost: none
+    won: more_yes_5_2 at 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310; more_yes_7_3 at 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470, 13,100, 13,750, 14,440, 15,160, 15,920; more_yes_8_3 at 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470, 13,100, 13,750, 14,440, 15,160, 15,920, 16,720; more_yes_8_5 at 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470, 13,100, 13,750, 14,440, 15,160, 15,920, 16,720; more_held0_5_2 at 6,000, 6,300; more_held0_7_3 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860; more_held0_8_3 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770; more_held0_8_5 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260; more_held1_7_3 at 6,000, 6,300, 6,620, 6,950, 7,290; more_held1_8_3 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440; more_held1_8_5 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440; more_held2_7_3 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660; more_held2_8_3 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860; more_held2_8_5 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860; more_held3_5_2 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260; more_held3_7_3 at 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470; more_held3_8_3 at 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470; more_held3_8_5 at 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880, 12,470, 13,100; more_held4_5_2 at 6,000, 6,300, 6,620, 6,950, 7,290; more_held4_7_3 at 6,000, 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260; more_held4_8_3 at 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880; more_held4_8_5 at 6,300, 6,620, 6,950, 7,290, 7,660, 8,040, 8,440, 8,860, 9,310, 9,770, 10,260, 10,780, 11,310, 11,880; more_held5_5_2 at 10,780, 11,310, 11,880, 12,470, 13,100, 13,750, 14,440, 15,160, 15,920, 16,720; more_held5_7_3 at 15,160, 15,920, 16,720; more_held5_8_3 at 16,720; more_held5_8_5 at 16,720
+left, share, spare: +++ 146, +-+ 4, -++ 116, --+ 229, --- 121
+a check accepted with `share` and not with `spare`: none
+more than `share` and an equal part for each found result, thousand heartbeats, at most: 8 (more_held3_7_3 at 6,300)
+a check that is stopped all the same cost the table more than now in 58 runs, part of the whole limit: middle 3.1%, at most 3.7% (more_held3_7_3 at 6,300)
+the first limit where the table answers after a failed check, over what the check needs, smallest: more_held3_5_2 22.9, more_held3_7_3 24.0, more_held3_8_3 24.0, more_held3_8_5 26.4
+
+## Times at 20,000, medians of three, 67 requests
+
+share 81.0 s, share again 79.7 s; more than 100 ms slower: competing_held0_held3 2141 -> 3377, held_held0_12_0 583 -> 720, second_held3_named 1146 -> 1278; the most 1236 ms, competing_held0_held3; more than 100 ms faster: competing_held0_held5 5002 -> 3296, competing_held0_held4 2458 -> 2214, after_held3_8_7 989 -> 755, held_held2_16_15 2194 -> 1964, held12_4_0(6) 2353 -> 2157, alone_held0_1 1796 -> 1610, after_held0_4_0 824 -> 652, after_held1_8_7 668 -> 558, competing_held2_held3 873 -> 769
+share 81.0 s, spare 79.3 s; more than 100 ms slower: after_held0_8_7 855 -> 1122, after_held3_8_0 854 -> 1048, after_held4_8_7 804 -> 962, after_held1_8_0 652 -> 796, competing_held3_held0 891 -> 1012; the most 267 ms, after_held0_8_7; more than 100 ms faster: competing_held0_held5 5002 -> 2780, competing_held0_held4 2458 -> 2201, after_held2_2_0 661 -> 541
+
+## Times at 20,000, medians of five, 5 requests
+
+share 4.1 s, spare 4.0 s; more than 100 ms slower: none; the most -1 ms, competing_held3_held0; more than 100 ms faster: none
+
+## Times at 10,000, medians of five, 13 requests
+
+share 19.8 s, spare 15.5 s; more than 100 ms slower: competing_held0_held3 1905 -> 2066, pair_held1_held4 2583 -> 2710; the most 161 ms, competing_held0_held3; more than 100 ms faster: competing_held3_held0 1882 -> 899, competing_held3_held2 1458 -> 871, after_held0_8_0 1336 -> 829, after_held3_8_7 1195 -> 765, after_held4_8_7 1221 -> 804, after_held0_8_7 1269 -> 875, after_held4_8_0 1178 -> 800, held_held3_6_3 1196 -> 845, second_held0_named 1297 -> 975, after_held3_8_0 1181 -> 876
+
+66 of the requests at 20,000 have the same reply; their heartbeats differ by at most 0.0 thousand (yes_4_0(4))

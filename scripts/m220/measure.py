@@ -107,6 +107,20 @@ def named(ts: list[tuple[str, int]]) -> str:
     return "; ".join(f"{k} at {M212.spans(ns)}" for k, ns in by.items()) or "none"
 
 
+def distance(at: At, runs: list[tuple[str, int]]) -> None:
+    """A loss needs a check that is stopped with the rule's parts at a limit where the table has an answer without them. With 8 alternatives a part is a 32nd of the whole limit, so that limit has to be below 32 times what the check needs with `share`, and 16 times with `spare`."""
+    first: dict[str, int] = {}
+    need: dict[str, int] = {}
+    for k, n in runs:
+        if verdict(at[k, n, "left"]) != "open" and M212.fell(at[k, n, "left"]):
+            first[k] = min(n, first.get(k, n))
+        for p in of(at[k, n, "spare"], "found"):
+            if p["ended"] == "accepted":
+                need[k] = max(p["used"], need.get(k, 0))
+    far = sorted((first[k] * 1000 / need[k], k) for k in first.keys() & need.keys())
+    print("the first limit where the table answers after a failed check, over what the check needs, smallest: " + ", ".join(f"{k} {x:.1f}" for x, k in far[:4]))
+
+
 def tables(out: Path) -> None:
     stop: list[str] = []
     for name, (some, sides) in SETS.items():
@@ -144,6 +158,8 @@ def tables(out: Path) -> None:
         cost = [(d / (n * 1000), k, n) for d, e, k, n in pairs if e and d > NOISE]
         if cost:
             print(f"a check that is stopped all the same cost the table more than now in {len(cost)} runs, part of the whole limit: middle {statistics.median(c for c, *_ in cost):.1%}, at most {max(cost)[0]:.1%} ({max(cost)[1]} at {max(cost)[2]:,})")
+        if "left" in sides:
+            distance(at, runs)
         print()
     if any(out.glob("time.*")):
         times(out)
