@@ -1,0 +1,66 @@
+  1 wrong evidence: refused, reason not read -> refused, reason not read
+ 22 wrong evidence: refused, with a reason -> refused, with a reason
+  2 wrong evidence: undecided -> undecided
+  4 right evidence: accepted -> accepted
+  8 right evidence: undecided -> undecided
+request, ms before, ms after, ratio
+right-1	32.6	17.8	0.547
+first-1	50.0	35.4	0.709
+second-1	67.1	43.2	0.643
+end-1	72.0	44.6	0.619
+right-2001	365.5	283.0	0.774
+first-2001	410.2	312.2	0.761
+second-2001	414.5	337.6	0.815
+end-2001	469.1	323.7	0.690
+right-5001	825.0	1180.7	1.431
+first-5001	639.3	1210.6	1.894
+second-5001	629.3	1260.6	2.003
+end-5001	640.8	1210.4	1.889
+right-7001	619.3	1202.2	1.941
+first-7001	650.9	1279.6	1.966
+second-7001	630.9	1261.8	2.000
+end-7001	612.9	1189.3	1.940
+right-20001	581.2	1227.2	2.111
+first-20001	597.5	1191.6	1.994
+second-20001	633.5	1199.9	1.894
+end-20001	620.9	1233.6	1.987
+right-1000000001	586.1	1638.6	2.796
+first-1000000001	607.2	1139.5	1.877
+second-1000000001	618.7	1150.0	1.859
+end-1000000001	615.1	1202.3	1.955
+chain-100	354.3	137.3	0.387
+chainbad-100	730.9	534.9	0.732
+chain-400	4036.4	552.6	0.137
+chainbad-400	6547.5	2457.8	0.375
+stop-chain-50	817.6	1375.3	1.682
+stop-chainbad-50	943.6	1435.5	1.521
+stop-chain-100	1161.3	1650.6	1.421
+stop-chainbad-100	1565.0	2068.5	1.322
+stop-value	700.3	1334.0	1.905
+computed-right-5001	708.5	1380.2	1.948
+computed-first-5001	700.1	1387.9	1.982
+beats-right	127.6	125.6	0.985
+beats-first	129.5	125.2	0.967
+right-5001: more than 100 ms longer
+first-5001: more than 100 ms longer
+second-5001: more than 100 ms longer
+end-5001: more than 100 ms longer
+right-7001: more than 100 ms longer
+first-7001: more than 100 ms longer
+second-7001: more than 100 ms longer
+end-7001: more than 100 ms longer
+right-20001: more than 100 ms longer
+first-20001: more than 100 ms longer
+second-20001: more than 100 ms longer
+end-20001: more than 100 ms longer
+right-1000000001: more than 100 ms longer
+first-1000000001: more than 100 ms longer
+second-1000000001: more than 100 ms longer
+end-1000000001: more than 100 ms longer
+stop-chain-50: more than 100 ms longer
+stop-chainbad-50: more than 100 ms longer
+stop-chain-100: more than 100 ms longer
+stop-chainbad-100: more than 100 ms longer
+stop-value: more than 100 ms longer
+computed-right-5001: more than 100 ms longer
+computed-first-5001: more than 100 ms longer

@@ -135,7 +135,7 @@ The cause was `grow`, which makes the tree. It gave each half the rest of the li
 | one, as counted | 25 | 49 | 97 | 97 | 49 | 97 | 25 |
 | one, repaired | 17 | 25 | 37 | 52 | 17 | 17 | 17 |
 
-What is left grows with the lines of a bakery, about half a level for each line, and today's a quarter. **So one computation would reach the limit at about 1,000 lines**, and today's later. I didn't find the reason, and didn't try evidence of that length: at 300 lines today's command takes about 20 s.
+What is left grows with the longest sum in the evidence, about half a level for each row that one line adds up, and today's a quarter. A bakery's last line adds up a row for each day. Many lines alone don't matter: 1,200 short ones are accepted. **So one computation reaches the limit at a line that adds up about 1,000 rows, and today's at about 2,000.** (Corrected in step M203A. This section had said that the number of lines decides.)
 
 **The second run**, with the repaired function, the same inputs and conditions:
 
