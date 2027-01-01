@@ -225,22 +225,30 @@ def replyText (how : How) (a : Asked) (name : String) (i : Nat) (r : Reply) (lim
       | x => line x.isSome
   return NegFind.Change.withLine r.text (← said)
 
+/-- The reply, as `NegFind.respond` makes it. -/
+def respond (how : How) (a : Asked) : MetaM M144Stops.Reply := do
+  after (fun _ => pure ()) a (← withShare 4 (answer how (fun _ => pure ()) a commandLimits).run)
+
 /-- **The whole reply**, with the line about an input if one is named. -/
 def say (how : How) (a : Asked) (input : Option (String × Nat)) : MetaM String := do
-  match ← after (fun _ => pure ()) a (← withShare 4 (answer how (fun _ => pure ()) a commandLimits).run), input with
+  match ← respond how a, input with
   | .done r, some (name, i) => replyText how a name i r commandLimits
   | .done r, none => return r.text
   | .both f s, _ => return M144Stops.bothText f s
 
 /-- `#m217_find` has the form of `#logic_neg_find`. -/
-elab "#m217_find " x:(atomic("(" &"changing" " := ") ident ") ")? e:term : command => do
+syntax (name := m217Find) "#m217_find " (atomic("(" &"changing" " := ") ident ") ")? term : command
+
+@[command_elab m217Find] def elabFind : Command.CommandElab := fun stx => do
   Command.withScope (fun s => { s with opts := NegShow.options s.opts }) do
   Cleap.Meta.Atomic.atomically do
     Command.liftTermElabM do
-      let a ← NegShow.ask e NegFind.findCmd
-      let input ← match x with
-        | some x => some <$> (return (x.raw[3].getId.eraseMacroScopes.toString, ← Change.named a x.raw[3].getId))
-        | none => pure none
-      logInfo (← say .quick a input)
+      let a ← NegShow.ask ⟨stx[2]⟩ findCmd
+      let input ← match stx[1].getArgs with
+        | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
+        | _ => pure none
+      match ← respond .quick a, input with
+      | .done r, some (name, i) => logInfo (← replyText .quick a name i r commandLimits)
+      | r, _ => r.say findCmd
 
 end Cleap.Bridge.M217Reply
