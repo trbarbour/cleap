@@ -1,0 +1,48 @@
+functions that are entered more often for a price of 3,000,000,000 than for 1,000,000,000 (3,000 and 1,000 where the amount is read)
+  the price, typed in: none
+  the sum, typed in: none
+  price and fee, with the number: none
+  price and fee, as computed: CA18B.Hints.keysᴺ 1027 3027, CA19F.Program.numeral? 1002 3002, CA19F.Program.suc-of 1001 3001, CA28O.Preset.resolve 1029 3029, Kics.Examples._+ᴸ_ 1001 3001, Search.Programs.numᴸ 1008 3008
+  no fee, the new route: none
+  the fee, the new route: none
+  no fee, as computed: none
+  the fee, as computed: none
+  no fee, applied first: none
+  the fee, applied first: none
+  the fee still open: none
+  price and fee, ordinary search: none
+  no fee, ordinary search: none
+  the fee, ordinary search: none
+  the fee still open, ordinary search: none
+  no way computes a proof: CA37P.Till.plus-right, CA37P.Till.fee-settled are never entered
+functions entered, reading the request left out: price 4, fee 1, x up to 2, y is not x
+  the sum, typed in: 2639, of them upToᴸ 12, minusᴸ 0, resolve 32, decided 31
+  price and fee, with the number: 2641, of them upToᴸ 12, minusᴸ 0, resolve 32, decided 31
+  price and fee, as computed: 2683, of them upToᴸ 12, minusᴸ 0, resolve 38, decided 31
+  the fee, the new route: 2708, of them upToᴸ 12, minusᴸ 0, resolve 32, decided 42
+  the fee, applied first: 2671, of them upToᴸ 12, minusᴸ 0, resolve 32, decided 31
+  the fee, as computed: 816, of them upToᴸ 12, minusᴸ 33, resolve 0, decided 102
+  the fee, ordinary search: 697, of them upToᴸ 12, minusᴸ 33, resolve 0, decided 70
+  the fee still open: 838, of them upToᴸ 12, minusᴸ 33, resolve 0, decided 96
+functions entered, reading the request left out: price 1,000,000,000, fee 1, x up to 20, y is not x
+  the sum, typed in: 25125, of them upToᴸ 274, minusᴸ 0, resolve 2049, decided 482
+  price and fee, with the number: 25127, of them upToᴸ 274, minusᴸ 0, resolve 2049, decided 482
+  the fee, the new route: 26135, of them upToᴸ 274, minusᴸ 0, resolve 2049, decided 733
+  the fee, applied first: 25378, of them upToᴸ 274, minusᴸ 0, resolve 2049, decided 482
+  the fee, as computed: 557732, of them upToᴸ 274, minusᴸ 8751, resolve 0, decided 49717
+  the fee, ordinary search: 546511, of them upToᴸ 274, minusᴸ 8751, resolve 0, decided 46686
+  the fee still open: 580725, of them upToᴸ 274, minusᴸ 8751, resolve 0, decided 52338
+functions entered, reading the request left out: price 40, fee 1, x up to 20, y is not x
+  the sum, typed in: 2960421, of them upToᴸ 274, minusᴸ 0, resolve 2377, decided 16363
+  price and fee, with the number: 2960423, of them upToᴸ 274, minusᴸ 0, resolve 2377, decided 16363
+  price and fee, as computed: 2960681, of them upToᴸ 274, minusᴸ 0, resolve 2419, decided 16363
+  the fee, the new route: 2964043, of them upToᴸ 274, minusᴸ 0, resolve 2377, decided 16711
+  the fee, applied first: 2962995, of them upToᴸ 274, minusᴸ 0, resolve 2377, decided 16363
+  the fee, as computed: 567111, of them upToᴸ 274, minusᴸ 8751, resolve 0, decided 50933
+  the fee, ordinary search: 555030, of them upToᴸ 274, minusᴸ 8751, resolve 0, decided 47618
+  the fee still open: 598995, of them upToᴸ 274, minusᴸ 8751, resolve 0, decided 54687
+
+compared: 34272 questions in 15 ways against the account, with rows, order and status
+compared: 204 questions in 14 ways against the account, with rows, order and status, 10^9 in the price, the fee or both
+among them: 10566 the sum, typed in: cut, 9906 the sum, typed in: with rows, 10566 the fee, the new route: cut, 9906 the fee, the new route: with rows, 15462 the fee still open: cut, 11157 the fee still open: with rows
+refused: 9 malformed requests

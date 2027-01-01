@@ -1,0 +1,12 @@
+most live kB that a collection saw, one process each, -A64k -G1
+price 100,000, x up to 2 | the sum, typed in | 70
+price 100,000, x up to 2 | price and fee, with the number | 70
+price 100,000, x up to 2 | price and fee, as computed | 7365
+price 100,000, x up to 2 | the fee, the new route | 70
+price 100,000, x up to 2 | the fee, applied first | 70
+price 100,000, x up to 2 | the fee, as computed | 70
+price 1,000,000,000, x up to 60 | the sum, typed in | 3306
+price 1,000,000,000, x up to 60 | price and fee, with the number | 3306
+price 1,000,000,000, x up to 60 | the fee, the new route | 3306
+price 1,000,000,000, x up to 60 | the fee, applied first | 3306
+price 1,000,000,000, x up to 60 | the fee, as computed | 1088

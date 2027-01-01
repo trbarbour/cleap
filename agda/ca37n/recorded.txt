@@ -1,0 +1,47 @@
+compared: 37809 texts. CA34T's reader and CA36N's strict one, each as it was and with the tree
+texts | taken by both | taken by CA34T's reader alone | no place | more than one reference to no place | no place and a fault of the form besides | other header or malformed
+37809 | 3879 | 8831 | 8991 | 1905 | 5115 | 16108
+following references alone: 4525 lists of references to 0 to 70 places, in 1442 of them one to no place. Along the list and in the tree
+refused: 6 malformed requests
+what one request enters: steps along the list (at) and in the tree (fetch), entries joined when the tree is made (two-by-two), and places whose reply is worked out (activated)
+request | places | references | reply | way | at | fetch | two-by-two | activated
+16 places, each once | 16 | 16 | taken | CA34T: list | 136 | 0 | 0 | 16
+16 places, each once | 16 | 16 | taken | CA34T: tree | 0 | 80 | 19 | 16
+16 places, each once | 16 | 16 | taken | strict: list | 136 | 0 | 0 | 16
+16 places, each once | 16 | 16 | taken | strict: tree | 0 | 80 | 19 | 16
+256 places, each once | 256 | 256 | taken | CA34T: list | 32896 | 0 | 0 | 256
+256 places, each once | 256 | 256 | taken | CA34T: tree | 0 | 2304 | 263 | 256
+256 places, each once | 256 | 256 | taken | strict: list | 32896 | 0 | 0 | 256
+256 places, each once | 256 | 256 | taken | strict: tree | 0 | 2304 | 263 | 256
+1024 places, each once | 1024 | 1024 | taken | CA34T: list | 524800 | 0 | 0 | 1024
+1024 places, each once | 1024 | 1024 | taken | CA34T: tree | 0 | 11264 | 1033 | 1024
+1024 places, each once | 1024 | 1024 | taken | strict: list | 524800 | 0 | 0 | 1024
+1024 places, each once | 1024 | 1024 | taken | strict: tree | 0 | 11264 | 1033 | 1024
+2048 places, each once | 2048 | 2048 | taken | CA34T: list | 2098176 | 0 | 0 | 2048
+2048 places, each once | 2048 | 2048 | taken | CA34T: tree | 0 | 24576 | 2058 | 2048
+2048 places, each once | 2048 | 2048 | taken | strict: list | 2098176 | 0 | 0 | 2048
+2048 places, each once | 2048 | 2048 | taken | strict: tree | 0 | 24576 | 2058 | 2048
+1024 places, the last one first | 1024 | 1024 | taken | CA34T: list | 524800 | 0 | 0 | 1024
+1024 places, the last one first | 1024 | 1024 | taken | CA34T: tree | 0 | 11264 | 1033 | 1024
+1024 places, the last one first | 1024 | 1024 | other form | strict: list | 0 | 0 | 0 | 0
+1024 places, the last one first | 1024 | 1024 | other form | strict: tree | 0 | 0 | 0 | 0
+64 places, each 64 times | 64 | 4096 | taken | CA34T: list | 133120 | 0 | 0 | 64
+64 places, each 64 times | 64 | 4096 | taken | CA34T: tree | 0 | 28672 | 69 | 64
+64 places, each 64 times | 64 | 4096 | taken | strict: list | 133120 | 0 | 0 | 64
+64 places, each 64 times | 64 | 4096 | taken | strict: tree | 0 | 28672 | 69 | 64
+1024 places, each 8 times | 1024 | 8192 | taken | CA34T: list | 4198400 | 0 | 0 | 1024
+1024 places, each 8 times | 1024 | 8192 | taken | CA34T: tree | 0 | 90112 | 1033 | 1024
+1024 places, each 8 times | 1024 | 8192 | taken | strict: list | 4198400 | 0 | 0 | 1024
+1024 places, each 8 times | 1024 | 8192 | taken | strict: tree | 0 | 90112 | 1033 | 1024
+1024 places, and at last a reference to no place | 1024 | 1025 | no place 1024 | CA34T: list | 525825 | 0 | 0 | 0
+1024 places, and at last a reference to no place | 1024 | 1025 | no place 1024 | CA34T: tree | 0 | 11275 | 1033 | 0
+1024 places, and at last a reference to no place | 1024 | 1025 | no place 1024 | strict: list | 0 | 0 | 0 | 0
+1024 places, and at last a reference to no place | 1024 | 1025 | no place 1024 | strict: tree | 0 | 0 | 0 | 0
+1024 places, and only the last one is needed, 1024 times | 1024 | 1024 | taken | CA34T: list | 1048576 | 0 | 0 | 1
+1024 places, and only the last one is needed, 1024 times | 1024 | 1024 | taken | CA34T: tree | 0 | 11264 | 1033 | 1
+1024 places, and only the last one is needed, 1024 times | 1024 | 1024 | other form | strict: list | 0 | 0 | 0 | 0
+1024 places, and only the last one is needed, 1024 times | 1024 | 1024 | other form | strict: tree | 0 | 0 | 0 | 0
+1024 places, and only the first one is needed, once | 1024 | 1 | taken | CA34T: list | 1 | 0 | 0 | 1
+1024 places, and only the first one is needed, once | 1024 | 1 | taken | CA34T: tree | 0 | 11 | 1033 | 1
+1024 places, and only the first one is needed, once | 1024 | 1 | other form | strict: list | 0 | 0 | 0 | 0
+1024 places, and only the first one is needed, once | 1024 | 1 | other form | strict: tree | 0 | 0 | 0 | 0

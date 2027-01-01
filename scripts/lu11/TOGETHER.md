@@ -37,7 +37,7 @@ Do you want to work without a network later? [The checklist](../lu8/OFFLINE.md) 
 2. The count has to be 3. What is the nearest size now?
 3. In another query the second way is written so that Lean can't read it. The first way has a plan. Does Lean find it? And if the first way has none, does Lean say "no result"?
 4. The shelf has 3 pieces, the factory starts at 7. You want 5, and that is impossible. Does the reason also exclude 4 and 6?
-5. The desk has no plan for 125 hours and 2870 euros. One hour less is enough. Suppose Lean says that it is open whether more hours help. Do you know better?
+5. The desk has no plan for 175 hours and 3765 euros. Suppose Lean says that at least 7 hours less are needed. Is there a plan for 168 hours then?
 
 ## One number, or any number
 
@@ -223,7 +223,7 @@ namespace Together
 #logic_neg_table desk rules [guardAtom, letFree, guardsClash, alternatives]
 def runDesk : RunReport desk.ctx desk.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
-#logic_neg_find (changing := hours) desk.replyAny (Request.any (desk.input (hours := 125) (grant := 2870))) runDesk
+#logic_neg_find (changing := hours) desk.replyAny (Request.any (desk.input (hours := 175) (grant := 3765))) runDesk
 LEAN
 lake env lean "$work/Desk.lean"
 ```
@@ -233,15 +233,28 @@ no result at this input, since no alternative has one:
 ```
 
 ```text
-hours: at least 1 more is needed (126), and whether that is enough is undecided, since alternative 1 of 2 is open (the fast search reached one of its own limits); exactly 1 less is enough (124), by alternative 1 of 2
+hours: at least 7 less is needed (168), and whether that is enough is undecided, since alternative 1 of 2 is open from 168 down to 0 (asked down to 161, the first search reached its limits (1000 divisions; 8 rounds), and the second one reached its limits (500 steps; 300 divisions; 40 facts); beyond 161 it wasn't asked)
 ```
 
-The line has a part for each direction:
+The two directions are separate:
 
-- **Less: settled.** 124 hours work.
-- **More: open.** 125 hours don't work, so at least one more would be needed. That is no news, and Lean says nothing else about 126 and beyond.
+- **More: settled.** The line has no part about "more", because no larger number of hours helps.
+- **Less: open.** 169 to 174 hours don't work. About 168 and below Lean says nothing, and the brackets say what stopped it.
 
-**Here you know better than the line.** A plan for more hours would also cover 125, and there is none for 125. So more hours can't help. Lean doesn't use this argument. It searched, and stopped.
+**"Needed" isn't "enough".** So ask for 168 by itself:
+
+```sh
+cat >> "$work/Desk.lean" <<'LEAN'
+#logic_neg_find desk.replyAny (Request.any (desk.input (hours := 168) (grant := 3765))) runDesk
+LEAN
+lake env lean "$work/Desk.lean"
+```
+
+```text
+has a result: 33, by alternative 1 of 2, with ada = 15, ben = 18 and agency = 0
+```
+
+Now it is settled: 7 hours less is the nearest change. The line gave one half of that, and your question the other.
 
 ## Your turn
 

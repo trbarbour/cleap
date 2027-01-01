@@ -1,0 +1,209 @@
+policy,reader,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"doubles for ever, a million steps, 2^100000",lazy counts,0,716.76,716.72,2410.950
+"without an end, a million steps",lazy counts,0,488.41,488.63,404.285
+"a numeral of 16,000 digits, largest 9",numeral not worked out,0,4.50,4.07,2.674
+"a numeral of 16,000 digits, largest 9",here,0,23.49,23.29,57.853
+"a numeral of 4,000 digits, largest 9",numeral not worked out,0,3.81,3.33,0.727
+"a numeral of 4,000 digits, largest 9",here,0,5.09,4.42,4.581
+"a numeral of 1,000 digits, largest 9",numeral not worked out,0,3.12,3.02,0.240
+"a numeral of 1,000 digits, largest 9",here,0,3.17,2.91,0.590
+"100,000 steps on a number of 100,000 bits",here,0,347.16,346.74,3776.565
+"100,000 steps on a number of 10,000 bits",here,0,20.70,20.22,107.420
+"100,000 steps on a number of 1,000 bits",here,0,12.02,11.74,50.734
+"100,000 steps on a number of 60 bits",here,0,11.39,11.15,48.884
+"doubles for ever, a million steps, 2^100000",here,0,183.41,182.97,2383.194
+"doubles for ever, a million steps, 2^62",CA36O,0,375.04,375.30,7090.370
+"doubles for ever, a million steps, 2^62",here,0,3.81,3.24,0.245
+"without an end, a million steps",CA36O,0,65.03,64.39,92.889
+"without an end, a million steps",here,0,48.27,47.98,316.153
+"20,000 of 1, granted at once",CA36O,0,29.66,29.43,87.047
+"20,000 of 1, granted at once",here,0,29.40,29.06,89.613
+the same with 999 as the largest number,here,0,3.27,3.07,0.160
+"2,000 of 10, counted to 1,000 first",CA36O,0,156.29,156.31,826.211
+"2,000 of 10, counted to 1,000 first",here,0,422.58,422.12,2956.338
+"2,000 of 10, counted to 10 first",CA36O,0,13.62,13.05,31.637
+"2,000 of 10, counted to 10 first",here,0,16.45,16.05,56.167
+"2,000 of 10, granted at once",CA36O,0,10.90,10.78,23.668
+"2,000 of 10, granted at once",here,0,10.71,10.40,23.930
+"2,000 of 10, granted at once",here,1,10.18,10.02,23.930
+"2,000 of 10, granted at once",CA36O,1,10.77,10.29,23.668
+"2,000 of 10, counted to 10 first",here,1,15.49,15.39,56.167
+"2,000 of 10, counted to 10 first",CA36O,1,12.63,12.24,31.637
+"2,000 of 10, counted to 1,000 first",here,1,414.35,414.52,2956.338
+"2,000 of 10, counted to 1,000 first",CA36O,1,156.95,156.76,826.211
+the same with 999 as the largest number,here,1,3.93,3.38,0.160
+"20,000 of 1, granted at once",here,1,29.73,29.22,89.613
+"20,000 of 1, granted at once",CA36O,1,29.85,29.58,87.047
+"without an end, a million steps",here,1,49.42,49.24,316.153
+"without an end, a million steps",CA36O,1,75.51,75.61,92.889
+"doubles for ever, a million steps, 2^62",here,1,3.85,3.40,0.245
+"doubles for ever, a million steps, 2^62",CA36O,1,385.01,384.74,7090.370
+"doubles for ever, a million steps, 2^100000",here,1,182.45,182.27,2383.194
+"100,000 steps on a number of 60 bits",here,1,11.41,10.75,48.884
+"100,000 steps on a number of 1,000 bits",here,1,11.33,10.86,50.734
+"100,000 steps on a number of 10,000 bits",here,1,19.45,19.23,107.420
+"100,000 steps on a number of 100,000 bits",here,1,353.10,353.09,3776.565
+"a numeral of 1,000 digits, largest 9",here,1,3.97,3.87,0.590
+"a numeral of 1,000 digits, largest 9",numeral not worked out,1,3.25,3.11,0.240
+"a numeral of 4,000 digits, largest 9",here,1,5.05,4.59,4.581
+"a numeral of 4,000 digits, largest 9",numeral not worked out,1,3.14,2.91,0.727
+"a numeral of 16,000 digits, largest 9",here,1,21.70,21.69,57.853
+"a numeral of 16,000 digits, largest 9",numeral not worked out,1,4.40,3.82,2.674
+"without an end, a million steps",lazy counts,1,473.34,473.52,404.285
+"doubles for ever, a million steps, 2^100000",lazy counts,1,720.53,720.91,2410.950
+"doubles for ever, a million steps, 2^100000",lazy counts,2,724.20,724.88,2410.950
+"without an end, a million steps",lazy counts,2,494.95,494.88,404.285
+"a numeral of 16,000 digits, largest 9",numeral not worked out,2,4.47,4.15,2.674
+"a numeral of 16,000 digits, largest 9",here,2,21.71,21.41,57.853
+"a numeral of 4,000 digits, largest 9",numeral not worked out,2,3.24,3.15,0.727
+"a numeral of 4,000 digits, largest 9",here,2,4.87,4.33,4.581
+"a numeral of 1,000 digits, largest 9",numeral not worked out,2,3.14,2.80,0.240
+"a numeral of 1,000 digits, largest 9",here,2,3.11,2.95,0.590
+"100,000 steps on a number of 100,000 bits",here,2,350.76,351.36,3776.565
+"100,000 steps on a number of 10,000 bits",here,2,21.50,21.02,107.420
+"100,000 steps on a number of 1,000 bits",here,2,12.46,12.19,50.734
+"100,000 steps on a number of 60 bits",here,2,10.43,10.38,48.884
+"doubles for ever, a million steps, 2^100000",here,2,190.93,190.61,2383.194
+"doubles for ever, a million steps, 2^62",CA36O,2,396.94,397.11,7090.370
+"doubles for ever, a million steps, 2^62",here,2,3.89,3.59,0.245
+"without an end, a million steps",CA36O,2,68.77,68.59,92.889
+"without an end, a million steps",here,2,48.54,47.97,316.153
+"20,000 of 1, granted at once",CA36O,2,29.66,29.58,87.047
+"20,000 of 1, granted at once",here,2,30.40,29.95,89.613
+the same with 999 as the largest number,here,2,3.85,3.41,0.160
+"2,000 of 10, counted to 1,000 first",CA36O,2,156.17,155.73,826.211
+"2,000 of 10, counted to 1,000 first",here,2,401.99,402.26,2956.338
+"2,000 of 10, counted to 10 first",CA36O,2,13.17,12.69,31.637
+"2,000 of 10, counted to 10 first",here,2,15.32,15.04,56.167
+"2,000 of 10, granted at once",CA36O,2,10.74,10.55,23.668
+"2,000 of 10, granted at once",here,2,10.06,9.98,23.930
+"2,000 of 10, granted at once",here,3,10.95,10.63,23.930
+"2,000 of 10, granted at once",CA36O,3,10.35,10.09,23.668
+"2,000 of 10, counted to 10 first",here,3,15.21,14.74,56.167
+"2,000 of 10, counted to 10 first",CA36O,3,12.65,12.06,31.637
+"2,000 of 10, counted to 1,000 first",here,3,403.88,403.84,2956.338
+"2,000 of 10, counted to 1,000 first",CA36O,3,156.27,156.20,826.211
+the same with 999 as the largest number,here,3,3.89,3.30,0.160
+"20,000 of 1, granted at once",here,3,29.86,29.34,89.613
+"20,000 of 1, granted at once",CA36O,3,29.46,29.32,87.047
+"without an end, a million steps",here,3,47.83,47.50,316.153
+"without an end, a million steps",CA36O,3,65.71,65.52,92.889
+"doubles for ever, a million steps, 2^62",here,3,3.30,3.22,0.245
+"doubles for ever, a million steps, 2^62",CA36O,3,376.18,376.18,7090.370
+"doubles for ever, a million steps, 2^100000",here,3,168.61,168.34,2383.194
+"100,000 steps on a number of 60 bits",here,3,11.38,11.18,48.884
+"100,000 steps on a number of 1,000 bits",here,3,12.12,11.50,50.734
+"100,000 steps on a number of 10,000 bits",here,3,19.99,19.86,107.420
+"100,000 steps on a number of 100,000 bits",here,3,348.49,348.31,3776.565
+"a numeral of 1,000 digits, largest 9",here,3,3.81,3.43,0.590
+"a numeral of 1,000 digits, largest 9",numeral not worked out,3,3.17,2.91,0.240
+"a numeral of 4,000 digits, largest 9",here,3,4.33,4.21,4.581
+"a numeral of 4,000 digits, largest 9",numeral not worked out,3,3.21,3.10,0.727
+"a numeral of 16,000 digits, largest 9",here,3,22.51,22.12,57.853
+"a numeral of 16,000 digits, largest 9",numeral not worked out,3,4.48,4.10,2.674
+"without an end, a million steps",lazy counts,3,495.86,496.21,404.285
+"doubles for ever, a million steps, 2^100000",lazy counts,3,742.48,742.93,2410.950
+"doubles for ever, a million steps, 2^100000",lazy counts,4,714.21,714.72,2410.950
+"without an end, a million steps",lazy counts,4,484.00,483.97,404.285
+"a numeral of 16,000 digits, largest 9",numeral not worked out,4,4.42,4.07,2.674
+"a numeral of 16,000 digits, largest 9",here,4,21.61,21.47,57.853
+"a numeral of 4,000 digits, largest 9",numeral not worked out,4,3.81,3.31,0.727
+"a numeral of 4,000 digits, largest 9",here,4,4.30,4.24,4.581
+"a numeral of 1,000 digits, largest 9",numeral not worked out,4,3.13,2.84,0.240
+"a numeral of 1,000 digits, largest 9",here,4,3.11,3.02,0.590
+"100,000 steps on a number of 100,000 bits",here,4,359.24,359.00,3776.565
+"100,000 steps on a number of 10,000 bits",here,4,20.54,20.18,107.420
+"100,000 steps on a number of 1,000 bits",here,4,12.02,11.68,50.734
+"100,000 steps on a number of 60 bits",here,4,11.01,10.55,48.884
+"doubles for ever, a million steps, 2^100000",here,4,186.92,186.67,2383.194
+"doubles for ever, a million steps, 2^62",CA36O,4,402.49,402.51,7090.370
+"doubles for ever, a million steps, 2^62",here,4,3.86,3.58,0.245
+"without an end, a million steps",CA36O,4,70.11,69.77,92.889
+"without an end, a million steps",here,4,48.59,48.30,316.153
+"20,000 of 1, granted at once",CA36O,4,30.12,29.64,87.047
+"20,000 of 1, granted at once",here,4,30.96,30.54,89.613
+the same with 999 as the largest number,here,4,3.93,3.34,0.160
+"2,000 of 10, counted to 1,000 first",CA36O,4,157.05,156.97,826.211
+"2,000 of 10, counted to 1,000 first",here,4,414.77,414.64,2956.338
+"2,000 of 10, counted to 10 first",CA36O,4,13.12,12.85,31.637
+"2,000 of 10, counted to 10 first",here,4,16.22,15.65,56.167
+"2,000 of 10, granted at once",CA36O,4,11.30,10.75,23.668
+"2,000 of 10, granted at once",here,4,10.08,9.86,23.930
+"2,000 of 10, granted at once",here,5,10.67,10.46,23.930
+"2,000 of 10, granted at once",CA36O,5,10.81,10.44,23.668
+"2,000 of 10, counted to 10 first",here,5,15.71,15.37,56.167
+"2,000 of 10, counted to 10 first",CA36O,5,12.41,11.99,31.637
+"2,000 of 10, counted to 1,000 first",here,5,421.29,421.44,2956.338
+"2,000 of 10, counted to 1,000 first",CA36O,5,157.59,157.27,826.211
+the same with 999 as the largest number,here,5,3.97,3.57,0.160
+"20,000 of 1, granted at once",here,5,29.77,29.54,89.613
+"20,000 of 1, granted at once",CA36O,5,30.56,30.38,87.047
+"without an end, a million steps",here,5,50.15,49.86,316.153
+"without an end, a million steps",CA36O,5,68.42,68.33,92.889
+"doubles for ever, a million steps, 2^62",here,5,3.76,3.28,0.245
+"doubles for ever, a million steps, 2^62",CA36O,5,397.92,397.70,7090.370
+"doubles for ever, a million steps, 2^100000",here,5,182.67,182.57,2383.194
+"100,000 steps on a number of 60 bits",here,5,11.08,11.00,48.884
+"100,000 steps on a number of 1,000 bits",here,5,12.15,12.03,50.734
+"100,000 steps on a number of 10,000 bits",here,5,20.82,20.16,107.420
+"100,000 steps on a number of 100,000 bits",here,5,359.67,359.57,3776.565
+"a numeral of 1,000 digits, largest 9",here,5,3.88,3.61,0.590
+"a numeral of 1,000 digits, largest 9",numeral not worked out,5,3.27,2.97,0.240
+"a numeral of 4,000 digits, largest 9",here,5,4.31,4.28,4.581
+"a numeral of 4,000 digits, largest 9",numeral not worked out,5,3.14,2.90,0.727
+"a numeral of 16,000 digits, largest 9",here,5,24.26,23.92,57.853
+"a numeral of 16,000 digits, largest 9",numeral not worked out,5,4.47,3.98,2.674
+"without an end, a million steps",lazy counts,5,489.55,489.71,404.285
+"doubles for ever, a million steps, 2^100000",lazy counts,5,732.61,733.68,2410.950
+"doubles for ever, a million steps, 2^100000",lazy counts,6,699.82,700.61,2410.950
+"without an end, a million steps",lazy counts,6,501.42,501.28,404.285
+"a numeral of 16,000 digits, largest 9",numeral not worked out,6,4.48,4.27,2.674
+"a numeral of 16,000 digits, largest 9",here,6,22.61,22.33,57.853
+"a numeral of 4,000 digits, largest 9",numeral not worked out,6,3.78,3.21,0.727
+"a numeral of 4,000 digits, largest 9",here,6,4.38,4.09,4.581
+"a numeral of 1,000 digits, largest 9",numeral not worked out,6,3.25,2.95,0.240
+"a numeral of 1,000 digits, largest 9",here,6,3.27,2.78,0.590
+"100,000 steps on a number of 100,000 bits",here,6,359.05,359.23,3776.565
+"100,000 steps on a number of 10,000 bits",here,6,20.54,20.28,107.420
+"100,000 steps on a number of 1,000 bits",here,6,12.11,11.96,50.734
+"100,000 steps on a number of 60 bits",here,6,11.48,11.10,48.884
+"doubles for ever, a million steps, 2^100000",here,6,185.50,185.45,2383.194
+"doubles for ever, a million steps, 2^62",CA36O,6,393.21,393.75,7090.370
+"doubles for ever, a million steps, 2^62",here,6,4.79,4.44,0.245
+"without an end, a million steps",CA36O,6,70.09,70.01,92.889
+"without an end, a million steps",here,6,50.29,50.00,316.153
+"20,000 of 1, granted at once",CA36O,6,30.72,30.51,87.047
+"20,000 of 1, granted at once",here,6,29.27,29.11,89.613
+the same with 999 as the largest number,here,6,3.22,3.15,0.160
+"2,000 of 10, counted to 1,000 first",CA36O,6,158.34,158.26,826.211
+"2,000 of 10, counted to 1,000 first",here,6,425.38,425.22,2956.338
+"2,000 of 10, counted to 10 first",CA36O,6,12.74,12.53,31.637
+"2,000 of 10, counted to 10 first",here,6,16.56,16.42,56.167
+"2,000 of 10, granted at once",CA36O,6,11.62,11.48,23.668
+"2,000 of 10, granted at once",here,6,10.39,10.31,23.930
+"2,000 of 10, granted at once",here,7,11.03,10.71,23.930
+"2,000 of 10, granted at once",CA36O,7,11.05,10.60,23.668
+"2,000 of 10, counted to 10 first",here,7,15.78,15.38,56.167
+"2,000 of 10, counted to 10 first",CA36O,7,13.14,12.75,31.637
+"2,000 of 10, counted to 1,000 first",here,7,411.61,411.67,2956.338
+"2,000 of 10, counted to 1,000 first",CA36O,7,159.02,158.42,826.211
+the same with 999 as the largest number,here,7,3.88,3.50,0.160
+"20,000 of 1, granted at once",here,7,38.82,38.53,89.613
+"20,000 of 1, granted at once",CA36O,7,30.65,30.50,87.047
+"without an end, a million steps",here,7,49.63,49.32,316.153
+"without an end, a million steps",CA36O,7,71.61,71.20,92.889
+"doubles for ever, a million steps, 2^62",here,7,3.47,3.42,0.245
+"doubles for ever, a million steps, 2^62",CA36O,7,394.13,393.87,7090.370
+"doubles for ever, a million steps, 2^100000",here,7,185.67,185.95,2383.194
+"100,000 steps on a number of 60 bits",here,7,11.58,11.27,48.884
+"100,000 steps on a number of 1,000 bits",here,7,11.97,11.75,50.734
+"100,000 steps on a number of 10,000 bits",here,7,20.66,20.36,107.420
+"100,000 steps on a number of 100,000 bits",here,7,349.25,349.13,3776.565
+"a numeral of 1,000 digits, largest 9",here,7,3.85,3.40,0.590
+"a numeral of 1,000 digits, largest 9",numeral not worked out,7,3.24,3.07,0.240
+"a numeral of 4,000 digits, largest 9",here,7,4.94,4.47,4.581
+"a numeral of 4,000 digits, largest 9",numeral not worked out,7,3.73,3.12,0.727
+"a numeral of 16,000 digits, largest 9",here,7,23.41,23.23,57.853
+"a numeral of 16,000 digits, largest 9",numeral not worked out,7,4.34,3.96,2.674
+"without an end, a million steps",lazy counts,7,502.86,503.50,404.285
+"doubles for ever, a million steps, 2^100000",lazy counts,7,745.15,745.86,2410.950
