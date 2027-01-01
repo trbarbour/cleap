@@ -273,25 +273,11 @@ def test_eligibility(w: World) -> None:
         refused("Agda check", b=files(w.agda, path))
     for path in ("agda/x9/x9.agda-lib", "agda/x9/expected.txt", "agda/clients/X/M.agda", "agda/test/refused/X/M.agda"):
         assert isinstance(pair.eligible(w.lean, files(w.agda, path), base_red=None, front=1), pair.Eligible), path
-    # The proposed rule: a directory of the change's own, and only that.
+    # The adopted rule: a directory of a study's own, and only that. Which ones are: test_own_scripts in scripts/test_batch_pilot.py.
     mine = files(w.lean, "scripts/x/measure.py")
     assert isinstance(pair.eligible(mine, w.agda, base_red=None, front=1, rules=pair.PROPOSED, own=frozenset({"scripts/x/"})), pair.Eligible)
     refused("workflow", a=mine, rules=pair.PROPOSED)
     refused("workflow", a=files(mine, "scripts/new.py"), rules=pair.PROPOSED, own=frozenset({"scripts/x/"}))
-
-
-def test_own_directories(w: World) -> None:
-    def own(files: dict[str, str | None], base: str = w.base) -> frozenset[str]:
-        tip = commit(w.path, base, files)
-        return pair.own_directories(base, tip, git(w.path, "diff", "--name-only", base, tip).splitlines(), cwd=w.path)
-    new: dict[str, str | None] = {"scripts/x9/run.py": "print()\n"}
-    assert own(new) == {"scripts/x9/"}
-    assert own({**new, "doc/a.md": "scripts/x9/run.py\n"}) == {"scripts/x9/"}
-    for reader in (".github/workflows/other.yml", "scripts/check-y.sh", "agda/scripts/more.sh", "lakefile.toml", "scripts/tool"):
-        assert own({**new, reader: "run scripts/x9/run.py\n"}) == frozenset(), reader
-    assert own({**new, "scripts/check-y.sh": 'here=$(dirname "$0"); "$here"/x9/run.py\n'}) == frozenset()
-    base = commit(w.path, w.base, new)
-    assert own({"scripts/x9/run.py": "print(1)\n"}, base) == frozenset(), "a directory that was there before"
 
 
 def test_conflict(w: World) -> None:
@@ -556,7 +542,7 @@ def test_failure(w: World) -> None:
 
 
 TESTS: Final[tuple[Callable[[World], None], ...]] = (
-    test_eligibility, test_own_directories, test_conflict, test_binding, test_both_suites, test_required_checks, test_decision,
+    test_eligibility, test_conflict, test_binding, test_both_suites, test_required_checks, test_decision,
     test_evidence, test_lands, test_movement, test_interval, test_abandoned, test_failure)
 
 

@@ -15,6 +15,8 @@ near-root threshold, the memo comparison's paths and git's merge as GitHub makes
 """
 from __future__ import annotations
 
+import fnmatch
+import functools
 import re
 import subprocess
 import sys
@@ -62,19 +64,20 @@ class Change:
 
 @dataclass(frozen=True)
 class Rules:
-    """`own_scripts`: a directory `scripts/<name>/` that the change itself creates, and that nothing which runs in a
-    check names, is the change's own and excludes nothing. Today every program under scripts/ excludes."""
+    """`own_scripts`: a directory `scripts/<name>/` that no check can reach is a study's own and excludes nothing. Otherwise every
+    program under scripts/ excludes, as in B2."""
     own_scripts: bool
 
 
 TODAY: Final = Rules(own_scripts=False)       # B2 of step I8 as it stands, but for its refusal of every Agda change
-PROPOSED: Final = Rules(own_scripts=True)     # needs Tim's decision
+PROPOSED: Final = Rules(own_scripts=True)     # adopted: step I35 for a new directory, step I50 for an older one
 
 # What decides how the Agda check judges: its scripts, pin and accepted answers, files at the root of agda/, and whatever isn't an
 # Agda module in a directory that it copies (library files; the clients' accepted answers, clients/expected.txt and search.txt).
 # A study's own files, beside its own runs in agda/<code>/, are none of these.
 AGDA_CHECK: Final = re.compile(r"^agda/(scripts/|expected/|newer/|[^/]*$|(src|clients|test|driver)/(.*/)?[^/]*(?<!\.agda)$)")
 OWN_DIRECTORY: Final = re.compile(r"^(scripts/[^/]+/)")
+ANY_DIRECTORY: Final = re.compile(r"""scripts/[^/\s"'`]*\*[^/\s"'`]*/[^\s"'`]+""")     # such as every study's build file
 
 
 def excluded(path: str, own: frozenset[str], rules: Rules) -> str | None:
@@ -154,25 +157,76 @@ def eligible(a: Change, b: Change, *, base_red: str | None, front: int, overtake
 
 
 def own_directories(base: str, tip: str, files: Iterable[str], cwd: str | None = None) -> frozenset[str]:
-    """The directories scripts/<name>/ among `files` that don't exist in `base`, and whose name followed by a slash occurs
-    in no file of `tip` that a check runs or reads as its program: the workflows, the build file, and scripts/ and
-    agda/scripts/ outside the directory itself."""
+    """The directories scripts/<name>/ among `files` that no check can reach on `tip`: a study's own, new in this change or there
+    before it (step I50; Tim, 1 January 2027). One that was there stays out if a check reads one of `files` in it by a pattern."""
+    touched: dict[str, list[str]] = {}
+    for p in files:
+        if (m := OWN_DIRECTORY.match(p)) is not None:
+            touched.setdefault(m.group(1), []).append(p)
+    if not touched:
+        return frozenset()
+    reach = reached(tip, cwd)
+    read = {d for d, inside in touched.items() if any(fnmatch.fnmatchcase(p, pattern) for p in inside for pattern in reach.patterns)}
+    return frozenset(d for d in touched if d not in reach.directories
+                     and (d not in read or not integrate.git("ls-tree", base, d, cwd=cwd)))
+
+
+@dataclass(frozen=True)
+class Reach:
+    """What a check may run or read in the directories scripts/<name>/. `patterns`: paths with a `*` for the name."""
+    directories: frozenset[str]
+    patterns: frozenset[str]
+
+
+@functools.cache
+def reached(tip: str, cwd: str | None = None) -> Reach:
+    """The directories scripts/<name>/ of `tip` that a check may run or read, and the patterns by which one reads files of all.
+    Every program outside them is taken to run in a check: the workflows, the build file, the scripts beside them, the Agda
+    programs. A directory is reached when such a program has its name as a word, in a comment too, or a program of a directory that
+    is reached already. A Lean module outside scripts/ is compiled and no more, and it cites studies in its comments: there only a
+    name after `scripts/` in a string counts."""
+    paths = integrate.git("ls-tree", "-r", "-z", "--name-only", tip, cwd=cwd).rstrip("\0").split("\0")
+    inside: dict[str, list[str]] = {}
+    todo: list[str] = []
+    for p in filter(is_program, paths):
+        m = OWN_DIRECTORY.match(p)
+        (todo if m is None else inside.setdefault(m.group(1), [])).append(p)
+    every = {m.group(1): m.group(1).split("/")[1] for m in map(OWN_DIRECTORY.match, paths) if m is not None}
     out: set[str] = set()
-    for d in {m.group(1) for m in map(OWN_DIRECTORY.match, files) if m is not None}:
-        if integrate.git("ls-tree", base, d, cwd=cwd):
-            continue
-        name = d.split("/")[1]
-        r = subprocess.run(["git", "grep", "-lE", rf"(^|[^[:alnum:]_-]){re.escape(name)}/", tip, "--", ".github", "lakefile.toml", "scripts",
-                            "agda/scripts", f":!{d}"], cwd=cwd, capture_output=True, text=True, check=False)
-        if r.returncode not in (0, 1) or r.stderr:
-            raise integrate.ApiError(f"git grep {name}: {r.stderr.strip()}")
-        if not any(is_program(p) for p in r.stdout.splitlines()):
-            out.add(d)
-    return frozenset(out)
+    patterns: set[str] = set()
+    while todo:
+        named: set[str] = set()
+        for path, text in contents(tip, todo, cwd).items():
+            if path.endswith(".lean") and not path.startswith("scripts/"):
+                quoted = {n for string in re.findall(r'(?<=")[^"`\n]*', text) for n in re.findall(r"scripts/([^/\s]+)", string)}
+                named |= {d for d, n in every.items() if n in quoted}
+            else:
+                words = set(re.findall(r"[\w-]+", text))
+                patterns |= set(ANY_DIRECTORY.findall(text))
+                named |= {d for d, n in every.items() if n in words or (not re.fullmatch(r"[\w-]+", n) and n in text)}
+        todo = [p for d in sorted(named - out) for p in inside.get(d, [])]
+        out |= named
+    return Reach(frozenset(out), frozenset(patterns))
+
+
+def contents(tip: str, paths: list[str], cwd: str | None) -> dict[str, str]:
+    """The text of each path in `tip`, in one call of git."""
+    r = subprocess.run(["git", "cat-file", "--batch", "-z"], input="".join(f"{tip}:{p}\0" for p in paths).encode(), cwd=cwd,
+                       capture_output=True, check=False)
+    if r.returncode != 0:
+        raise integrate.ApiError(f"git cat-file: {r.stderr.decode().strip()}")
+    out, at = {}, 0
+    for p in paths:
+        end = r.stdout.index(b"\n", at)
+        _, kind, size = r.stdout[at:end].decode().rsplit(" ", 2)
+        assert kind == "blob", p
+        out[p], at = r.stdout[end + 1:end + 1 + int(size)].decode(errors="replace"), end + 2 + int(size)
+    assert at == len(r.stdout), "git gave more than was asked for"
+    return out
 
 
 def is_program(path: str) -> bool:
-    return path.endswith((".yml", ".yaml", ".toml", ".sh", ".py", ".lean")) or "." not in path.rsplit("/", 1)[-1]
+    return path.endswith((".yml", ".yaml", ".toml", ".nix", ".sh", ".py", ".lean", ".rs")) or "." not in path.rsplit("/", 1)[-1]
 
 
 # ---------------------------------------------------------------------------------------------------------------
