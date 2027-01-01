@@ -1,0 +1,38 @@
+requests                        lines            questions            looked up  directions with one
+any command                       738                 4091                    0                    0
+any steps4                        738                 4165                   72                   46
+any bits4                         738                 4406                   58                   46
+any rounds1                       738                 4193                   56                   36
+value command                     455                 2941                    0                    0
+value steps4                      455                 2899                   10                    6
+value bits4                       455                 3676                   30                   20
+value rounds1                     455                 2961                    1                    1
+choice command                    448                 3570                   32                   17
+alone command                     336                  853                    0                    0
+one command                       112                  349                    0                    0
+different: 0 
+
+Times of the search for both directions, medians of 3, ms; allocations in thousand heartbeats
+with a repeat: 17 lines, 56926 -> 56151, middle 3148 -> 3140; most saved 721; heartbeats 324.1 -> 319.9; more than 100 ms slower: choice long_held15 (8, 4) need 6390 -> 6729, choice long_held15 (13, 2) need 6133 -> 6486
+without: 51 lines, 4177 -> 4204, middle 1 -> 1; most saved 25; heartbeats 26.0 -> 26.0; more than 100 ms slower: none
+
+Again, medians of eight rounds, ms
+choice drawn2 (8, 4)           3467 ->   3453, slower in 4 of 8; looked up 2
+choice drawn3 (8, 4)           2099 ->   1268, slower in 0 of 8; looked up 1
+choice long_held15 (8, 4)      6310 ->   6060, slower in 2 of 8; looked up 2
+choice long_held15 (13, 2)     6194 ->   6171, slower in 5 of 8; looked up 3
+
+Without Lean, from step M198's record: baseline (the last lines), keys
+bits4      83 stopped
+steps4     29 no, 90 stopped
+rounds1    25 no, 66 stopped
+command    29 no, 3 stopped
+repeated stops: 242
+
+34261 different questions; pairs that agree in all but one part, and those with another answer
+alternative         23801     4691
+direction           10333     2048
+requested value       580      131
+today's number      94447    25954
+limits              34476    14358
+range               30408    13900

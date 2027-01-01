@@ -1,0 +1,11 @@
+# Step CA37J. ../gate.py explains the kinds.
+driver	ca37j/Main.agda	--cubical-compatible	CA37J.Desk as a program; what ca37j/run.py compares and times
+library	ca37j/ca37j.agda-lib	name: cleap-agda-ca37j; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37J/ByHand.agda	--safe --cubical-compatible
+core-root	clients/CA37J/Owner.agda	--safe --cubical-compatible
+core-root	clients/CA37J/OwnerRight.agda	--safe --cubical-compatible
+support-root	clients/CA37J/Controls.agda	--safe --cubical-compatible	an owner and its commands, by computation
+support-root	clients/CA37J/Desk.agda	--safe --cubical-compatible	the owner as a program for the bundle queries, beside the landed client
+refused	test/refused/CA37J/OlderText.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37J/OneCallFewer.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA37J/SeenTwice.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

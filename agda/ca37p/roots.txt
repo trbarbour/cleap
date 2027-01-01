@@ -1,0 +1,6 @@
+clients/CA37P/Controls.agda
+clients/CA37P/Laws.agda
+clients/CA37P/Order.agda
+clients/CA37P/Right.agda
+clients/CA37P/Route.agda
+clients/CA37P/Till.agda
