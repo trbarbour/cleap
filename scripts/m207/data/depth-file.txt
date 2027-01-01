@@ -1,0 +1,18 @@
+bakery-160	8	before	42	26413
+bakery-160	8	one	82	5654
+bakery-160	8	trees of 16	82	5907
+exams-11	10	before	25	69740
+exams-11	10	one	25	10845
+exams-11	10	trees of 18	25	11545
+bakery-220	8	before	57	49712
+bakery-220	8	one	112	9094
+bakery-220	8	trees of 16	112	9441
+exams-12	10	before	30	112619
+exams-12	10	one	30	14641
+exams-12	10	trees of 18	30	15548
+bakery-300	9	before	77	94404
+bakery-300	9	one	152	14895
+bakery-300	9	trees of 17	152	15372
+exams-13	10	before	36	176449
+exams-13	10	one	36	19508
+exams-13	10	trees of 18	36	20510

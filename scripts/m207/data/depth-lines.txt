@@ -1,0 +1,138 @@
+lines 1	1	before	3	42
+lines 1	1	one	2	39
+lines 1	1	trees of 1	2	37
+lines 1	1	trees of 2	3	38
+lines 1	1	trees of 5	3	40
+lines 1	1	trees of 9	4	43
+lines 2	1	before	3	45
+lines 2	1	one	3	41
+lines 2	1	trees of 1	2	39
+lines 2	1	trees of 2	3	40
+lines 2	1	trees of 5	3	42
+lines 2	1	trees of 9	4	45
+lines 3	2	before	3	47
+lines 3	2	one	3	43
+lines 3	2	trees of 2	3	41
+lines 3	2	trees of 3	3	42
+lines 3	2	trees of 6	4	44
+lines 3	2	trees of 10	5	47
+lines 4	2	before	3	49
+lines 4	2	one	3	45
+lines 4	2	trees of 2	3	43
+lines 4	2	trees of 3	3	44
+lines 4	2	trees of 6	4	46
+lines 4	2	trees of 10	5	49
+lines 5	3	before	3	52
+lines 5	3	one	3	47
+lines 5	3	trees of 3	3	46
+lines 5	3	trees of 4	3	46
+lines 5	3	trees of 7	4	49
+lines 5	3	trees of 11	5	52
+lines 7	3	before	3	57
+lines 7	3	one	3	51
+lines 7	3	trees of 3	3	49
+lines 7	3	trees of 4	3	50
+lines 7	3	trees of 7	4	52
+lines 7	3	trees of 11	5	56
+lines 8	3	before	3	59
+lines 8	3	one	3	53
+lines 8	3	trees of 3	3	50
+lines 8	3	trees of 4	3	52
+lines 8	3	trees of 7	4	54
+lines 8	3	trees of 11	5	58
+lines 9	4	before	3	61
+lines 9	4	one	3	55
+lines 9	4	trees of 4	3	53
+lines 9	4	trees of 5	4	54
+lines 9	4	trees of 8	4	57
+lines 9	4	trees of 12	5	60
+lines 15	4	before	3	76
+lines 15	4	one	4	66
+lines 15	4	trees of 4	3	63
+lines 15	4	trees of 5	4	64
+lines 15	4	trees of 8	4	67
+lines 15	4	trees of 12	5	71
+lines 16	4	before	3	78
+lines 16	4	one	4	68
+lines 16	4	trees of 4	4	65
+lines 16	4	trees of 5	4	67
+lines 16	4	trees of 8	5	70
+lines 16	4	trees of 12	6	74
+lines 17	5	before	3	81
+lines 17	5	one	4	70
+lines 17	5	trees of 5	4	68
+lines 17	5	trees of 6	4	69
+lines 17	5	trees of 9	5	72
+lines 17	5	trees of 13	6	76
+lines 31	5	before	5	115
+lines 31	5	one	5	96
+lines 31	5	trees of 5	5	92
+lines 31	5	trees of 6	5	93
+lines 31	5	trees of 9	5	97
+lines 31	5	trees of 13	6	103
+lines 32	5	before	5	117
+lines 32	5	one	5	99
+lines 32	5	trees of 5	5	94
+lines 32	5	trees of 6	5	96
+lines 32	5	trees of 9	5	100
+lines 32	5	trees of 13	6	105
+lines 33	6	before	5	119
+lines 33	6	one	5	100
+lines 33	6	trees of 6	5	97
+lines 33	6	trees of 7	5	99
+lines 33	6	trees of 10	5	103
+lines 33	6	trees of 14	6	108
+lines 63	6	before	9	192
+lines 63	6	one	9	157
+lines 63	6	trees of 6	9	150
+lines 63	6	trees of 7	9	152
+lines 63	6	trees of 10	9	158
+lines 63	6	trees of 14	9	165
+lines 64	6	before	9	194
+lines 64	6	one	9	159
+lines 64	6	trees of 6	9	151
+lines 64	6	trees of 7	9	154
+lines 64	6	trees of 10	9	160
+lines 64	6	trees of 14	9	168
+lines 65	7	before	9	197
+lines 65	7	one	9	161
+lines 65	7	trees of 7	9	156
+lines 65	7	trees of 8	9	158
+lines 65	7	trees of 11	9	164
+lines 65	7	trees of 15	9	172
+lines 255	8	before	33	655
+lines 255	8	one	33	522
+lines 255	8	trees of 8	33	500
+lines 255	8	trees of 9	33	506
+lines 255	8	trees of 12	33	522
+lines 255	8	trees of 16	33	545
+lines 256	8	before	33	658
+lines 256	8	one	33	525
+lines 256	8	trees of 8	33	502
+lines 256	8	trees of 9	33	508
+lines 256	8	trees of 12	33	525
+lines 256	8	trees of 16	33	548
+lines 257	9	before	33	660
+lines 257	9	one	33	527
+lines 257	9	trees of 9	33	510
+lines 257	9	trees of 10	33	516
+lines 257	9	trees of 13	33	533
+lines 257	9	trees of 17	33	555
+lines 1023	10	before	129	2508
+lines 1023	10	one	129	2012
+lines 1023	10	trees of 10	129	1927
+lines 1023	10	trees of 11	129	1947
+lines 1023	10	trees of 14	129	2008
+lines 1023	10	trees of 18	129	2088
+lines 1024	10	before	129	2511
+lines 1024	10	one	129	2015
+lines 1024	10	trees of 10	129	1929
+lines 1024	10	trees of 11	129	1950
+lines 1024	10	trees of 14	129	2011
+lines 1024	10	trees of 18	129	2092
+lines 1025	11	before	129	2513
+lines 1025	11	one	129	2017
+lines 1025	11	trees of 11	129	1952
+lines 1025	11	trees of 12	129	1973
+lines 1025	11	trees of 15	129	2033
+lines 1025	11	trees of 19	129	2114
