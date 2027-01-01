@@ -24,7 +24,7 @@ Step M212's records, in which the three checks were stopped with one part (264, 
 ## Limits
 
 - 1 and 2: the grid of step M212, 39 limits from 6,000 to 38,310 thousand heartbeats, with `left`, `share` and `spare`; and step M197's six with `command` too.
-- The three lost answers and the one between the grid's limits (`after_held3_8_0`): every 100 thousand heartbeats from 8,000 to 18,500.
+- The three lost answers and the one between the grid's limits (`after_held3_8_0`): every 100 thousand heartbeats around each, 8,000 to 9,000, 10,700 to 12,000, 13,800 to 15,200 and 16,800 to 18,500. (First it was 8,000 to 18,500 for all four, which took too long. It was changed before any result was seen.)
 - 3: step M197's six limits, `share` and `spare`.
 
 ## What is written down
