@@ -1,7 +1,7 @@
 import Cleap.Tests.M203Tests
 
 /-!
-# Cleap.Tests.M203ATests: `#logic_neg_confirm` with the check of `M203Fast` (step M203A)
+# Cleap.Tests.M203ATests: `#logic_neg_confirm` with the functions of `M203Fast` (step M203A)
 
 doc/reports/REPORT-M203A.md. `M203Tests` compares the command with the one before, `#m203_before`, on every kind of evidence and refusal, and `M166ATests` shows what the kernel computes. Here is what happens where the new check stops at the recursion depth.
 -/
@@ -32,7 +32,7 @@ elab "#accepted_by " c:command : command => do
 
 /-! **A line that adds up more than about 1,000 rows** is too deep for the new check. Then the one before decides, so what was accepted still is. -/
 
-/-- info: [Cleap.Bridge.M203Fast.confirmFastAny] -/
+/-- info: [Cleap.Bridge.M206Lazy.confirmMixedAny] -/
 #guard_msgs in
 #accepted_by #logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (longSum 800 0)) as t
 /-- info: [Cleap.Bridge.M166Rows.confirmRowsAny] -/
@@ -41,7 +41,7 @@ elab "#accepted_by " c:command : command => do
 
 /-! With a lower depth limit a shorter sum is too deep already, and the check before gets its turn too. -/
 
-/-- info: [Cleap.Bridge.M203Fast.confirmFastAny] -/
+/-- info: [Cleap.Bridge.M206Lazy.confirmMixedAny] -/
 #guard_msgs in
 set_option maxRecDepth 100 in
 #accepted_by #logic_neg_confirm (bakery.replyAny (Request.any (bakery.input 48)) runBakery) by (.guards (longSum 100 0)) as t
