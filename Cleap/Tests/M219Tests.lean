@@ -151,6 +151,26 @@ here alternative 2 of 2 is the query with full = true
 #guard_msgs in
 #m219_find unused 4 for 5
 
+/-! ## A name without a value
+
+Where `long` holds and there are fewer than 3 hours, `work` has no value. The query doesn't use it there, so that does no harm. -/
+
+@[logic] def idle (hours : N) : N :=
+  let long : Bool := free
+  let work : N := (match long with | true => (atom!(3 ≤ hours) &> hours) | false => .succ .zero)
+  match long with
+  | true => .zero
+  | false => work
+
+/--
+info: has a result: 0, by alternative 2 of 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+here alternative 1 of 2 is the query with long = false
+here alternative 2 of 2 is the query with long = true
+-/
+#guard_msgs in
+#m219_find idle 1 for 0
+
 /-! ## Shadowing
 
 The `b` of `x` is another one than the `b` outside. -/
@@ -257,6 +277,36 @@ here alternative 3 of 3 is the query with a = true
 -/
 #guard_msgs in
 #m219_find (changing := n) inner 5 for 7
+
+/-! ## A name that matters only in a branch
+
+`work` is used only where `open_` holds, so only that case has cases for `long`. -/
+
+@[logic] def later (hours : N) : N :=
+  let open_ : Bool := free
+  let work : N := (let long : Bool := free; let x : N := free; atom!(x ≤ hours) &> (match long with | true => Cleap.Std.add x x | false => x))
+  match open_ with
+  | true => Cleap.Std.add work (match open_ with | true => .succ .zero | false => work)
+  | false => .zero
+
+/--
+info: this value is excluded, since no alternative has it:
+alternative 1 of 3, since these can't hold together:
+  the requested value: 7 ≤ 0
+alternative 2 of 3, since these can't hold together:
+  guard 1: x ≤ 2
+  the requested value: 7 ≤ x + 1
+alternative 3 of 3, since these can't hold together:
+  guard 1: x ≤ 2
+  the requested value: 7 ≤ 2·x + 1
+hours, for the result 7: exactly 1 more is enough (3), by alternative 3 of 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
+here alternative 1 of 3 is the query with open_ = false
+here alternative 2 of 3 is the query with open_ = true and long = false
+here alternative 3 of 3 is the query with open_ = true and long = true
+-/
+#guard_msgs in
+#m219_find (changing := hours) later 2 for 7
 
 /-! ## Eight alternatives, and a ninth
 

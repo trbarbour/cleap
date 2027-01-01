@@ -31,7 +31,7 @@ open Cleap.Bridge.M180Nearest (Refusal openAll)
 open Cleap.Bridge.M198Gaps (Parts parts? parts_reading)
 open Cleap.Bridge.M178Find (Way maxWays)
 open Cleap.Bridge.M167Seek (Question)
-open Cleap.Bridge.M219Split (coins known cases split)
+open Cleap.Bridge.M219Split (cases most split)
 open Cleap.Bridge.NegFind hiding front problem more answer respond
 open Cleap.Bridge.M198Seek hiding request? claim change replyText Request
 
@@ -47,23 +47,15 @@ def bits : {Γ : Ctx} → {a : Ty} → Tm Γ a → List (Option Bool)
   | _, _, _ => []
 
 /-- **For each alternative of the split query** the one of the query that it is a case of, from 0, and its values. -/
-def origins {Γ : Ctx} {a : Ty} (e : Tm Γ a) : List (Nat × List (Option Bool)) :=
-  (M178Ways.ways e).zipIdx.flatMap fun (b, w) => (M178Ways.ways (coins b)).flatMap fun c => (M178Ways.ways (known c)).map fun _ => (w, bits c)
+def origins {Γ : Ctx} {a : Ty} (e : Tm Γ a) : List (Nat × List (Option Bool)) := (M178Ways.ways e).zipIdx.flatMap fun (b, w) => (cases most b).map fun c => (w, bits c)
 
-theorem origins_length {Γ : Ctx} {a : Ty} (e : Tm Γ a) : (origins e).length = ((M178Ways.ways e).flatMap cases).length := by
-  unfold origins cases
+theorem origins_length {Γ : Ctx} {a : Ty} (e : Tm Γ a) : (origins e).length = ((M178Ways.ways e).flatMap (cases most)).length := by
+  unfold origins
   generalize M178Ways.ways e = bs
   generalize 0 = k
   induction bs generalizing k with
   | nil => rfl
-  | cons b bs ih =>
-    rw [List.zipIdx_cons, List.flatMap_cons, List.flatMap_cons, List.length_append, List.length_append, ih (k + 1)]
-    congr 1
-    dsimp only
-    clear ih
-    induction M178Ways.ways (coins b) with
-    | nil => rfl
-    | cons c cs ih => rw [List.flatMap_cons, List.flatMap_cons, List.length_append, List.length_append, ih, List.length_map]
+  | cons b bs ih => rw [List.zipIdx_cons, List.flatMap_cons, List.flatMap_cons, List.length_append, List.length_append, ih (k + 1), List.length_map]
 
 /-! ## The request -/
 

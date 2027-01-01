@@ -6,7 +6,7 @@ import Cleap.Bridge.M211Each
 doc/TASK-LEAN-AFTER-1635.md M219; doc/reports/REPORT-M219.md. No reader of the "no result" proofs reads a `match`. Here an alternative that matches on a named unknown of type `Bool` is written out twice, once for each value of the name.
 
 * **The name has its value, and every `match` on it is the branch of that value** (`pick`). The unknown is not drawn again for each `match`. `pick_iff`: that is the same query wherever the name has this value.
-* `coins` writes the unknown as the choice of its two values, where it is bound. Only an unknown that the query matches on is written so.
+* `coin` writes the first such unknown as the choice of its two values, where it is bound, and `cases` goes on with the next one in each case. An unknown that the query doesn't match on stays as it is.
 * **`split_iff`: the split query has a total value exactly where the query has it, in the same environment.** So an answer about the one is an answer about the other, and so is a changed input (`works_split`).
 * `split` puts the unknowns, guards and choices of names in front too, as step M211's `each` does. Without a `match` to split it is that.
 -/
@@ -87,20 +87,18 @@ def matched : {Γ : Ctx} → {a : Ty} → Var Γ .bit → Tm Γ a → Bool
 
 /-! ## One draw for each unknown -/
 
-/-- Whether there is an unknown to write so. -/
+/-- Whether there is an unknown to write so. One in the value of a name counts only if the query needs that name: otherwise both cases would be the same. -/
 def tossed : {Γ : Ctx} → {a : Ty} → Tm Γ a → Bool
   | _, _, .let_ (a := .bit) .free body => matched .here body || tossed body
-  | _, _, .let_ e body => tossed e || tossed body
+  | _, _, .let_ e body => (tossed e && needs .here body) || tossed body
   | _, _, .guard _ e => tossed e
-  | _, _, .choice l r => tossed l || tossed r
   | _, _, _ => false
 
-/-- **Each `Bool` unknown that the query matches on, as the choice of its two values**, where it is bound. Inside the value of a name only if the query needs that name: otherwise both cases would be the same. -/
-def coins : {Γ : Ctx} → {a : Ty} → Tm Γ a → Tm Γ a
-  | _, _, .let_ (a := .bit) .free body => .let_ (if matched .here body then .choice .zero .one else .free) (coins body)
-  | _, _, .let_ e body => .let_ (if tossed e && needs .here body then coins e else e) (coins body)
-  | _, _, .guard c e => .guard c (coins e)
-  | _, _, .choice l r => .choice (coins l) (coins r)
+/-- **The first `Bool` unknown that the query matches on, as the choice of its two values**, where it is bound. -/
+def coin : {Γ : Ctx} → {a : Ty} → Tm Γ a → Tm Γ a
+  | _, _, .let_ (a := .bit) .free body => if matched .here body then .let_ (.choice .zero .one) body else .let_ .free (coin body)
+  | _, _, .let_ e body => if tossed e && needs .here body then .let_ (coin e) body else .let_ e (coin body)
+  | _, _, .guard c e => .guard c (coin e)
   | _, _, e => e
 
 theorem free_bit {Γ : Ctx} {a : Ty} {ρ : Env Γ} {body : Tm (.bit :: Γ) a} {v : Val a} : Derives ρ (.let_ .free body) v ↔ Derives ρ (.let_ (.choice .zero .one) body) v := by
@@ -114,17 +112,14 @@ theorem free_bit {Γ : Ctx} {a : Ty} {ρ : Env Γ} {body : Tm (.bit :: Γ) a} {v
   · rintro ⟨u, _, h⟩; exact ⟨u, .free, h⟩
 
 /-- **The same values**, total or not. -/
-theorem coins_iff {Γ : Ctx} {a : Ty} (e : Tm Γ a) : ∀ {ρ : Env Γ} {v : Val a}, Derives ρ (coins e) v ↔ Derives ρ e v := by
-  fun_induction coins e with
-  | case1 _ _ body ih =>
-    intro ρ v
-    split
-    · rw [← free_bit, Derives.let_iff, Derives.let_iff]; simp only [ih]
-    · simp only [Derives.let_iff, ih]
-  | case2 _ _ _ e body _ ih1 ih2 => intro ρ v; split <;> simp only [Derives.let_iff, ih1, ih2]
-  | case3 _ _ c e ih => intro ρ v; simp only [Derives.guard_iff, ih]
-  | case4 _ _ l r ih1 ih2 => intro ρ v; rw [Derives.choice_iff, Derives.choice_iff, ih1, ih2]
-  | case5 => exact .rfl
+theorem coin_iff {Γ : Ctx} {a : Ty} (e : Tm Γ a) : ∀ {ρ : Env Γ} {v : Val a}, Derives ρ (coin e) v ↔ Derives ρ e v := by
+  fun_induction coin e with
+  | case1 => exact free_bit.symm
+  | case2 _ _ body _ ih => intro ρ v; simp only [Derives.let_iff, ih]
+  | case3 _ _ _ e body _ _ ih => intro ρ v; simp only [Derives.let_iff, ih]
+  | case4 _ _ _ e body _ _ ih => intro ρ v; simp only [Derives.let_iff, ih]
+  | case5 _ _ c e ih => intro ρ v; simp only [Derives.guard_iff, ih]
+  | case6 => exact .rfl
 
 /-! ## The names with a value -/
 
@@ -156,21 +151,40 @@ theorem known_iff {Γ : Ctx} {a : Ty} (e : Tm Γ a) : ∀ {ρ : Env Γ} {v : Val
 
 /-! ## The query with its cases -/
 
-/-- The cases of one alternative: the alternative itself if it matches on no unknown. A `match` that is resolved may have a choice in the branch. -/
-def cases {Γ : Ctx} {a : Ty} (b : Tm Γ a) : List (Tm Γ a) := (ways (coins b)).flatMap fun c => ways (known c)
+/-- **The cases of one alternative**: the alternative itself if it matches on no unknown. The unknowns are taken one after the other, from the outside. So one that matters only in a branch has cases only there, and a name that is used only in a branch is
+looked into when that branch is chosen. A branch may have a choice, whose alternatives are cases too. `fuel` bounds how many unknowns are taken. -/
+def cases {Γ : Ctx} {a : Ty} : Nat → Tm Γ a → List (Tm Γ a)
+  | 0, b => [b]
+  | fuel + 1, b => (ways (known b)).flatMap fun c => if tossed c then (ways (coin c)).flatMap (cases fuel) else [c]
 
-theorem cases_iff {Γ : Ctx} {a : Ty} (b : Tm Γ a) {ρ : Env Γ} {v : Val a} : (∃ c ∈ cases b, Derives ρ c v) ↔ Derives ρ b v := by
-  rw [← coins_iff b, M178Ways.derives_iff (coins b)]
-  constructor
-  · rintro ⟨c, hc, h⟩
-    obtain ⟨d, hd, hc⟩ := List.mem_flatMap.mp hc
-    exact ⟨d, hd, (known_iff d).mp ((M178Ways.derives_iff (known d)).mpr ⟨c, hc, h⟩)⟩
-  · rintro ⟨d, hd, h⟩
-    obtain ⟨c, hc, h⟩ := (M178Ways.derives_iff (known d)).mp ((known_iff d).mpr h)
-    exact ⟨c, List.mem_flatMap.mpr ⟨d, hd, hc⟩, h⟩
+theorem cases_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {v : Val a} : ∀ (fuel : Nat) (b : Tm Γ a), (∃ c ∈ cases fuel b, Derives ρ c v) ↔ Derives ρ b v
+  | 0, b => by simp [cases]
+  | fuel + 1, b => by
+    rw [← known_iff b, M178Ways.derives_iff (known b)]
+    have one (c : Tm Γ a) : (∃ d ∈ (if tossed c then (ways (coin c)).flatMap (cases fuel) else [c]), Derives ρ d v) ↔ Derives ρ c v := by
+      split
+      · rw [← coin_iff c, M178Ways.derives_iff (coin c)]
+        constructor
+        · rintro ⟨d, hd, h⟩
+          obtain ⟨c', hc, hd⟩ := List.mem_flatMap.mp hd
+          exact ⟨c', hc, (cases_iff fuel c').mp ⟨d, hd, h⟩⟩
+        · rintro ⟨c', hc, h⟩
+          obtain ⟨d, hd, h⟩ := (cases_iff fuel c').mpr h
+          exact ⟨d, List.mem_flatMap.mpr ⟨c', hc, hd⟩, h⟩
+      · simp
+    constructor
+    · rintro ⟨d, hd, h⟩
+      obtain ⟨c, hc, hd⟩ := List.mem_flatMap.mp hd
+      exact ⟨c, hc, (one c).mp ⟨d, hd, h⟩⟩
+    · rintro ⟨c, hc, h⟩
+      obtain ⟨d, hd, h⟩ := (one c).mpr h
+      exact ⟨d, List.mem_flatMap.mpr ⟨c, hc, hd⟩, h⟩
+
+/-- Each unknown that is taken gives one more alternative at least, and the command searches eight (`M178Find.maxWays`). So more wouldn't help. -/
+def most : Nat := 8
 
 /-- **The query written out once for each alternative and each of its cases**, and in each one what the names have in front that it needs (step M211). -/
-def split {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Tm Γ a := match ((ways e).flatMap cases).map front with
+def split {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Tm Γ a := match ((ways e).flatMap (cases most)).map front with
   | [] => e
   | b :: bs => gather b bs
 
@@ -180,15 +194,15 @@ theorem gather_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {v : Val a} : ∀ (bs : Lis
 
 /-- **The same total values**, in the same environment: both directions. -/
 theorem split_iff {Γ : Ctx} {a : Ty} (e : Tm Γ a) {ρ : Env Γ} {v : Val a} (hv : Total v) : Derives ρ (split e) v ↔ Derives ρ e v := by
-  have h : (∃ c ∈ ((ways e).flatMap cases).map front, Derives ρ c v) ↔ Derives ρ e v := by
+  have h : (∃ c ∈ ((ways e).flatMap (cases most)).map front, Derives ρ c v) ↔ Derives ρ e v := by
     rw [M178Ways.derives_iff e]
     constructor
     · rintro ⟨_, hc, h⟩
       obtain ⟨c, hm, rfl⟩ := List.mem_map.mp hc
       obtain ⟨b, hb, hc⟩ := List.mem_flatMap.mp hm
-      exact ⟨b, hb, (cases_iff b).mp ⟨c, hc, (front_iff _ hv).mp h⟩⟩
+      exact ⟨b, hb, (cases_iff most b).mp ⟨c, hc, (front_iff _ hv).mp h⟩⟩
     · rintro ⟨b, hb, h⟩
-      obtain ⟨c, hc, h⟩ := (cases_iff b).mpr h
+      obtain ⟨c, hc, h⟩ := (cases_iff most b).mpr h
       exact ⟨_, List.mem_map.mpr ⟨c, List.mem_flatMap.mpr ⟨b, hb, hc⟩, rfl⟩, (front_iff _ hv).mpr h⟩
   unfold split
   split

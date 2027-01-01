@@ -1,0 +1,1 @@
+step M219: a query split by the values of its Bool unknowns has the same total values, and an answer about a changed input holds of the query as written
