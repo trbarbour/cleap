@@ -1,0 +1,146 @@
+an empty input: 3.8 ms (3.4 to 4.7)
+
+all, 180 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 732 (706 to 788), 41; 4; 5; ; 0
+  ordinary | 71255 (68244 to 77466), 64313; 2613; 10000; 9344; 104; 2
+  target only | 18557 (18130 to 19549), 60244; 578; 2414; 195; 134; 0
+  full pruning | 19572 (19200 to 20621), 60093; 620; 2516; 260; 127; 0
+  z >= 16 | 19387 (18800 to 20876), 58832; 649; 2597; 265; 128; 0
+  aimed | 18496 (17986 to 20443), 56601; 599; 2455; 290; 138; 0
+  the best of the three | 17463
+
+all but the large ones, 160 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 649 (628 to 699), 35; 4; 5; ; 0
+  ordinary | 6840 (6620 to 7221), 12746; 158; 745; 417; 100; 0
+  target only | 4339 (4237 to 4478), 10666; 96; 509; 74; 120; 0
+  full pruning | 4366 (4265 to 4516), 10568; 95; 511; 78; 124; 0
+  z >= 16 | 4317 (4190 to 4472), 10005; 97; 506; 93; 125; 0
+  aimed | 4024 (3923 to 4277), 8873; 100; 502; 54; 130; 0
+  the best of the three | 3729
+
+edge, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 81 (78 to 86), 4; 4; 4; ; 0
+  ordinary | 1124 (1090 to 1204), 2963; 134; 158; 96; 6; 0
+  target only | 1065 (1037 to 1101), 3684; 185; 220; 74; 17; 0
+  full pruning | 1081 (1064 to 1121), 3679; 188; 217; 78; 16; 0
+  z >= 16 | 1045 (996 to 1093), 3244; 121; 220; 93; 13; 0
+  aimed | 884 (849 to 1003), 2472; 110; 158; 17; 16; 0
+  the best of the three | 853
+
+dense, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 80 (78 to 84), 3; 4; 4; ; 0
+  ordinary | 1567 (1487 to 1643), 2949; 308; 327; 214; 6; 0
+  target only | 879 (853 to 912), 2696; 103; 153; 6; 17; 0
+  full pruning | 897 (874 to 952), 2689; 106; 159; 7; 15; 0
+  z >= 16 | 883 (863 to 928), 2652; 108; 156; 6; 16; 0
+  aimed | 904 (878 to 932), 2686; 122; 148; 46; 19; 0
+  the best of the three | 865
+
+forced, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 83 (78 to 88), 5; 4; 5; ; 0
+  ordinary | 740 (707 to 769), 2042; 67; 318; 245; 10; 0
+  target only | 292 (283 to 308), 732; 51; 72; 26; 16; 0
+  full pruning | 298 (287 to 332), 728; 53; 75; 28; 15; 0
+  z >= 16 | 413 (397 to 432), 1022; 61; 74; 51; 13; 0
+  aimed | 267 (262 to 279), 581; 26; 72; 15; 18; 0
+  the best of the three | 247
+
+large, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 83 (78 to 88), 6; 4; 4; ; 0
+  ordinary | 64415 (61558 to 70700), 51566; 10000; 10000; 9344; 4; 2
+  target only | 14218 (13881 to 15071), 49578; 1370; 2414; 195; 14; 0
+  full pruning | 15206 (14934 to 16105), 49525; 1630; 2516; 260; 3; 0
+  z >= 16 | 15070 (14548 to 16515), 48827; 1635; 2597; 265; 3; 0
+  aimed | 14471 (14063 to 16388), 47727; 1660; 2455; 290; 8; 0
+  the best of the three | 13734
+
+contradiction, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 81 (79 to 90), 5; 4; 4; ; 0
+  ordinary | 116 (112 to 120), 42; 10; 11; 6; 17; 0
+  target only | 137 (131 to 151), 94; 10; 13; 6; 10; 0
+  full pruning | 103 (99 to 112), 18; 7; 7; 1; 20; 0
+  z >= 16 | 114 (110 to 119), 35; 10; 11; 6; 18; 0
+  aimed | 142 (139 to 149), 100; 11; 13; 6; 10; 0
+  the best of the three | 97
+
+unsupported, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 83 (80 to 88), 8; 4; 4; ; 0
+  ordinary | 87 (86 to 94), 16; 5; 8; 1; 20; 0
+  target only | 87 (82 to 93), 15; 5; 7; 1; 20; 0
+  full pruning | 87 (83 to 92), 15; 5; 7; 0; 20; 0
+  z >= 16 | 88 (84 to 92), 16; 5; 8; 1; 20; 0
+  aimed | 88 (84 to 96), 16; 5; 8; 1; 20; 0
+  the best of the three | 84
+
+small fuel, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 80 (78 to 88), 4; 4; 4; ; 0
+  ordinary | 208 (200 to 229), 406; 25; 38; 15; 19; 0
+  target only | 450 (433 to 467), 1128; 69; 94; 56; 5; 0
+  full pruning | 462 (449 to 479), 1129; 73; 92; 54; 5; 0
+  z >= 16 | 346 (331 to 374), 836; 75; 93; 55; 12; 0
+  aimed | 324 (317 to 341), 790; 38; 92; 54; 10; 0
+  the best of the three | 192
+
+small budget, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 81 (77 to 87), 3; 4; 4; ; 0
+  ordinary | 2493 (2374 to 2672), 3875; 579; 745; 417; 7; 0
+  target only | 1251 (1227 to 1287), 2051; 162; 509; 11; 17; 0
+  full pruning | 1260 (1232 to 1280), 2049; 167; 511; 10; 15; 0
+  z >= 16 | 1248 (1228 to 1285), 1937; 172; 506; 16; 16; 0
+  aimed | 1241 (1223 to 1298), 1968; 164; 502; 22; 18; 0
+  the best of the three | 1223
+
+mixed, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 81 (78 to 87), 3; 4; 4; ; 0
+  ordinary | 505 (489 to 524), 453; 63; 321; 262; 15; 0
+  target only | 179 (171 to 192), 265; 23; 60; 3; 18; 0
+  full pruning | 178 (172 to 192), 261; 24; 60; 4; 18; 0
+  z >= 16 | 180 (171 to 189), 262; 26; 62; 4; 17; 0
+  aimed | 175 (170 to 189), 260; 26; 59; 3; 19; 0
+  the best of the three | 169
+
+where z >= 16 loses most, in ms: its time, the best, and ordinary, target only, full pruning
+  large, x up to 36, z up to 29, target 47, budget 1000, fuel 1000, ((4, 36, 0),): 1635, 1370; 1737, 1370, 1630
+  large, x up to 30, z up to 19, target 115, budget 1000, fuel 1000, ((7, 13, 10),): 483, 284; 284, 479, 488
+  large, x up to 22, z up to 87, target 104, budget 1000, fuel 1000, ((7, 6, 0),): 2597, 2414; 10000, 2414, 2516
+  large, x up to 24, z up to 22, target 50, budget 1000, fuel 1000, ((7, 18, 13),): 391, 259; 259, 340, 370
+  large, x up to 30, z up to 38, target 104, budget 1000, fuel 1000, ((4, 30, 0),): 1238, 1140; 2714, 1140, 1203
+  edge, x up to 25, z up to 15, target 7, budget 1000, fuel 1000, ((7, 14, 7),): 121, 28; 125, 28, 36
+
+where aimed loses most, in ms: its time, the best, and ordinary, target only, full pruning
+  large, x up to 36, z up to 29, target 47, budget 1000, fuel 1000, ((4, 36, 0),): 1660, 1370; 1737, 1370, 1630
+  large, x up to 23, z up to 27, target 64, budget 1000, fuel 1000, ((2, 13, 0),): 419, 195; 414, 197, 195
+  large, x up to 30, z up to 19, target 115, budget 1000, fuel 1000, ((7, 13, 10),): 469, 284; 284, 479, 488
+  small fuel, x up to 18, z up to 29, target 93, budget 1000, fuel 23, ((2, 14, 0),): 92, 38; 38, 94, 92
+  dense, x up to 18, z up to 20, target 55, budget 1000, fuel 1000, ((2, 5, 0),): 122, 75; 114, 75, 75
+  large, x up to 22, z up to 87, target 104, budget 1000, fuel 1000, ((7, 6, 0),): 2455, 2414; 10000, 2414, 2516
+
+most live kB that a collection saw, one process each, -A64k -G1; the first three test requests of each group
+an empty input: 53
+edge, x up to 8, z up to 17, target 8 | selection alone 70; ordinary 131; target only 204; full pruning 205; z >= 16 197; aimed 214
+edge, x up to 14, z up to 15, target 80 | selection alone 74; ordinary 203; target only 174; full pruning 174; z >= 16 203; aimed 196
+edge, x up to 25, z up to 15, target 83 | selection alone 82; ordinary 549; target only 886; full pruning 886; z >= 16 549; aimed 551
+dense, x up to 12, z up to 16, target 44 | selection alone 70; ordinary 198; target only 309; full pruning 309; z >= 16 309; aimed 306
+dense, x up to 16, z up to 24, target 57 | selection alone 76; ordinary 406; target only 891; full pruning 936; z >= 16 936; aimed 869
+dense, x up to 14, z up to 23, target 56 | selection alone 72; ordinary 329; target only 704; full pruning 689; z >= 16 689; aimed 704
+forced, x up to 22, z up to 12, target 4 | selection alone 76; ordinary 341; target only 354; full pruning 354; z >= 16 341; aimed 377
+forced, x up to 13, z up to 1, target 4 | selection alone 72; ordinary 112; target only 177; full pruning 174; z >= 16 112; aimed 111
+forced, x up to 20, z up to 12, target 94 | selection alone 75; ordinary 312; target only 306; full pruning 298; z >= 16 312; aimed 305
+large, x up to 40, z up to 24, target 171 | selection alone 92; ordinary 1773; target only 1967; full pruning 1724; z >= 16 1724; aimed 1974
+large, x up to 24, z up to 22, target 50 | selection alone 79; ordinary 745; target only 2094; full pruning 2060; z >= 16 2060; aimed 741
+large, x up to 23, z up to 27, target 64 | selection alone 76; ordinary 747; target only 1416; full pruning 1416; z >= 16 1416; aimed 747
+contradiction, x up to 26, z up to 13, target 90 | selection alone 83; ordinary 142; target only 119; full pruning 119; z >= 16 142; aimed 142
+contradiction, x up to 17, z up to 29, target 49 | selection alone 76; ordinary 113; target only 231; full pruning 103; z >= 16 103; aimed 284
+contradiction, x up to 13, z up to 35, target 94 | selection alone 73; ordinary 108; target only 206; full pruning 93; z >= 16 93; aimed 197
+unsupported, x up to 10, z up to 12, target 57 | selection alone 71; ordinary 72; target only 72; full pruning 72; z >= 16 72; aimed 72
+unsupported, x up to 24, z up to 18, target 87 | selection alone 81; ordinary 81; target only 81; full pruning 81; z >= 16 81; aimed 81
+unsupported, x up to 24, z up to 28, target 31 | selection alone 81; ordinary 81; target only 81; full pruning 81; z >= 16 81; aimed 81
+small fuel, x up to 12, z up to 2, target 20 | selection alone 72; ordinary 75; target only 124; full pruning 133; z >= 16 75; aimed 76
+small fuel, x up to 3, z up to 35, target 38 | selection alone 69; ordinary 78; target only 180; full pruning 181; z >= 16 181; aimed 181
+small fuel, x up to 19, z up to 17, target 25 | selection alone 76; ordinary 199; target only 417; full pruning 385; z >= 16 385; aimed 199
+small budget, x up to 3, z up to 20, target 32 | selection alone 69; ordinary 98; target only 194; full pruning 217; z >= 16 196; aimed 217
+small budget, x up to 20, z up to 8, target 3 | selection alone 75; ordinary 236; target only 298; full pruning 298; z >= 16 236; aimed 289
+small budget, x up to 17, z up to 35, target 90 | selection alone 74; ordinary 568; target only 1358; full pruning 1326; z >= 16 1326; aimed 1351
+mixed, x up to 14, z up to 15, target 75 | selection alone 74; ordinary 115; target only 112; full pruning 112; z >= 16 115; aimed 113
+mixed, x up to 10, z up to 0, target 3 | selection alone 70; ordinary 91; target only 111; full pruning 122; z >= 16 91; aimed 91
+mixed, x up to 23, z up to 0, target 44 | selection alone 80; ordinary 81; target only 81; full pruning 81; z >= 16 81; aimed 81

@@ -7,6 +7,7 @@ check covers agda/clients/CA38A and agda/test/refused/CA38A.
     nix-shell agda/toolchain.nix --run 'python3 agda/ca38a/run.py measure 7 <raw.csv>'   a warm-up and 7 rounds; needs an idle machine
     nix-shell agda/toolchain.nix --run 'python3 agda/ca38a/run.py live'                  the most live data of one run each
     python3 agda/ca38a/run.py table <raw.csv>                                            the summary, from the raw samples
+    python3 agda/ca38a/run.py fit agda/ca38a/training.csv                                how the aimed rule was fitted
 
 The requests are explained in agda/clients/CA38A/Program.agda. The model here lists the triples (x, y, z). It decides what names can say by
 trying all answers by depth, as bit sets, and has no tree, no keys and no solver.
@@ -20,7 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from functools import cache
 from itertools import product
 from pathlib import Path
@@ -129,7 +130,7 @@ def reachable(b: int, t: int, c: int) -> int:
 
 
 def picks(b: int, t: int, c: int) -> str:
-    return " ".join("solver" if solver else "ordinary" for solver in (c >= 16, (c + 1) ** 2 > 3 * (reachable(b, t, c) + 1)))
+    return " ".join("solver" if solver else "ordinary" for solver in (c >= 16, (c + 1) ** 2 >= 3 * (reachable(b, t, c) + 1)))
 
 
 def right(line: str, q: Query, fuel: int, kind: str, reply: str) -> bool:
@@ -272,6 +273,23 @@ def table(raw: Path) -> None:
             print(f"  {one.group}, x up to {one.b}, z up to {one.c}, target {one.t}, budget {one.budget}, fuel {one.fuel}, {one.said}: {middle[i, way]:.0f}, {best[i]:.0f}; {', '.join(f'{middle[i, way]:.0f}' for way in 'otd')}")
 
 
+def fit(raw: Path) -> None:
+    """What rules of the aimed form would have spent on the training requests"""
+    todo = cases("training")
+    with raw.open(newline="") as file:
+        ms = {(int(row["request"]), row["way"]): LIMIT * 1000 if row["ms"] == "stopped" else float(row["ms"]) for row in csv.DictReader(file)}
+
+    def spent(solver: str, rule: Callable[[Case], bool]) -> float:
+        return sum(ms[i, solver if rule(one) else "o"] for i, one in enumerate(todo))
+
+    print("ms for the training requests, with the solver for the target only and with full pruning")
+    for name, rule in [("never the solver", lambda one: False), ("always", lambda one: True), ("z >= 16", lambda one: one.c >= 16)]:
+        print(f"  {name}: {spent('t', rule):.0f}, {spent('d', rule):.0f}")
+    for k in range(1, 7):
+        print(f"  (z's bound + 1)^2 >= {k} (open pairs + 1): " + ", ".join(f"{spent(way, lambda one: (one.c + 1) ** 2 >= k * (reachable(one.b, one.t, one.c) + 1)):.0f}" for way in "td"))
+    print(f"  the best of the three: {sum(min(ms[i, way] for way in 'otd') for i in range(len(todo))):.0f}")
+
+
 def live(program: Path) -> None:
     print("most live kB that a collection saw, one process each, -A64k -G1; the first three test requests of each group")
     print(f"an empty input: {int(known(once(program, '', '-A64k', '-G1'))) // 1000}")
@@ -297,6 +315,8 @@ def build(root: Path) -> Path:
 def main(way: str, *rest: str) -> None:
     if way == "table":
         return table(Path(rest[0]))
+    if way == "fit":
+        return fit(Path(rest[0]))
     with tempfile.TemporaryDirectory() as name:
         program = build(Path(name))
         if way == "measure":
