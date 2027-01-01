@@ -1,0 +1,138 @@
+a whole process, reading and printing included, for 300 families or the same request 5 times; one warm-up, then 7 rounds in mixed order
+a process is stopped after 10 s. What was stopped in the warm-up isn't measured: its time is only known to be more than that
+live: the most that a collection saw in one more run with -G1 -A64k
+request | credit | way | numbers known | elapsed ms: median (range) | allocated MB | live MB
+start and stop | 0 | - | 0 of 0 | 0.78 (0.61-1.67) | 0.07 | 0.05
+the first held-out families | 0 | direct at once | 0 of 300 | 9.53 (7.63-10.93) | 27.56 | 0.14
+the first held-out families | 0 | 0, then direct by region | 0 of 300 | 107.19 (95.43-136.77) | 101.72 | 0.15
+the first held-out families | 0 | 20, then direct by region | 0 of 300 | 104.61 (101.55-133.73) | 101.78 | 0.15
+the first held-out families | 0 | all of the client, then direct by region | 0 of 300 | 103.75 (97.73-136.11) | 101.72 | 0.15
+the first held-out families | 0 | ordinary alone | 0 of 300 | 67.29 (65.20-87.51) | 73.51 | 0.14
+the first held-out families | 0 | joined (CA37R) | 0 of 300 | 54.10 (51.89-65.75) | 62.92 | 0.14
+the first held-out families | 0 | the option | 0 of 300 | 56.65 (49.76-64.61) | 80.44 | 0.15
+the first held-out families | 40 | direct at once | 166 of 300 | 93.34 (86.17-124.02) | 364.12 | 0.18
+the first held-out families | 40 | 0, then direct by region | 166 of 300 | 206.31 (181.06-242.77) | 438.19 | 0.19
+the first held-out families | 40 | 20, then direct by region | 108 of 300 | 202.84 (184.55-257.60) | 394.87 | 0.18
+the first held-out families | 40 | all of the client, then direct by region | 165 of 300 | 230.55 (210.84-293.79) | 417.84 | 0.18
+the first held-out families | 40 | ordinary alone | 154 of 300 | 206.63 (190.21-260.45) | 355.05 | 0.15
+the first held-out families | 40 | joined (CA37R) | 196 of 300 | 235.00 (230.00-297.07) | 396.19 | 0.16
+the first held-out families | 40 | the option | 166 of 300 | 134.48 (130.21-182.85) | 416.94 | 0.19
+the first held-out families | enough | direct at once | 300 of 300 | 137.91 (125.07-183.48) | 510.97 | 0.37
+the first held-out families | enough | 0, then direct by region | 300 of 300 | 249.08 (220.10-304.04) | 584.89 | 0.37
+the first held-out families | enough | 20, then direct by region | 300 of 300 | 279.91 (255.59-377.76) | 657.38 | 0.37
+the first held-out families | enough | all of the client, then direct by region | 300 of 300 | 392.10 (349.68-471.43) | 814.13 | 0.39
+the first held-out families | enough | ordinary alone | 156 of 300 | 250.67 (242.63-295.04) | 447.76 | 0.15
+the first held-out families | enough | joined (CA37R) | 300 of 300 | 519.14 (498.96-648.29) | 852.76 | 0.38
+the first held-out families | enough | the option | 300 of 300 | 178.97 (170.41-217.76) | 563.75 | 0.37
+fresh: as before, unfiltered | enough | direct at once | 300 of 300 | 93.48 (90.46-131.17) | 378.01 | 0.33
+fresh: as before, unfiltered | enough | 0, then direct by region | 300 of 300 | 177.30 (167.50-223.36) | 440.01 | 0.33
+fresh: as before, unfiltered | enough | 20, then direct by region | 300 of 300 | 206.97 (194.79-274.12) | 483.73 | 0.34
+fresh: as before, unfiltered | enough | all of the client, then direct by region | 300 of 300 | 242.39 (237.45-298.86) | 529.49 | 0.36
+fresh: as before, unfiltered | enough | ordinary alone | 203 of 300 | 186.58 (166.37-221.94) | 312.77 | 0.15
+fresh: as before, unfiltered | enough | joined (CA37R) | 300 of 300 | 310.36 (293.18-385.75) | 524.80 | 0.37
+fresh: as before, unfiltered | enough | the option | 300 of 300 | 146.72 (131.95-158.29) | 422.80 | 0.34
+fresh: low overlap | enough | direct at once | 300 of 300 | 339.74 (330.59-478.47) | 1482.87 | 0.62
+fresh: low overlap | enough | 0, then direct by region | 300 of 300 | 590.35 (573.93-815.48) | 1650.07 | 0.66
+fresh: low overlap | enough | 20, then direct by region | 300 of 300 | 663.65 (615.69-829.00) | 1799.95 | 0.67
+fresh: low overlap | enough | all of the client, then direct by region | 300 of 300 | 834.10 (818.48-908.09) | 2245.96 | 0.70
+fresh: low overlap | enough | ordinary alone | 202 of 300 | 624.78 (589.17-678.50) | 1297.35 | 0.29
+fresh: low overlap | enough | joined (CA37R) | 300 of 300 | 813.56 (775.47-929.17) | 1726.14 | 0.70
+fresh: low overlap | enough | the option | 300 of 300 | 584.47 (577.51-789.21) | 1676.21 | 0.62
+fresh: containment | enough | direct at once | 300 of 300 | 110.80 (107.47-162.85) | 460.52 | 0.28
+fresh: containment | enough | 0, then direct by region | 300 of 300 | 220.16 (206.18-286.20) | 533.24 | 0.30
+fresh: containment | enough | 20, then direct by region | 300 of 300 | 134.06 (131.55-164.45) | 350.81 | 0.30
+fresh: containment | enough | all of the client, then direct by region | 300 of 300 | 116.88 (97.11-142.96) | 249.16 | 0.17
+fresh: containment | enough | ordinary alone | 300 of 300 | 83.87 (81.36-112.00) | 229.36 | 0.16
+fresh: containment | enough | joined (CA37R) | 300 of 300 | 89.86 (84.78-120.23) | 229.61 | 0.16
+fresh: containment | enough | the option | 300 of 300 | 197.07 (149.51-213.86) | 508.57 | 0.29
+fresh: repeated images | enough | direct at once | 300 of 300 | 85.36 (84.25-123.80) | 379.33 | 0.27
+fresh: repeated images | enough | 0, then direct by region | 300 of 300 | 272.55 (261.17-388.65) | 510.55 | 0.29
+fresh: repeated images | enough | 20, then direct by region | 300 of 300 | 244.75 (228.12-299.61) | 766.23 | 0.29
+fresh: repeated images | enough | all of the client, then direct by region | 300 of 300 | 312.89 (269.03-366.17) | 916.32 | 0.28
+fresh: repeated images | enough | ordinary alone | 295 of 300 | 264.89 (239.55-339.38) | 882.65 | 0.28
+fresh: repeated images | enough | joined (CA37R) | 300 of 300 | 302.71 (252.50-362.79) | 905.00 | 0.30
+fresh: repeated images | enough | the option | 300 of 300 | 118.70 (115.11-156.65) | 455.80 | 0.28
+fresh: large hidden chains | enough | direct at once | 300 of 300 | 373.50 (351.53-398.56) | 1622.73 | 1.12
+fresh: large hidden chains | enough | 0, then direct by region | 300 of 300 | 555.41 (532.46-616.89) | 2068.61 | 1.21
+fresh: large hidden chains | enough | 20, then direct by region | 300 of 300 | 1559.81 (1517.85-2041.30) | 7744.20 | 1.21
+fresh: large hidden chains | enough | all of the client, then direct by region | 300 of 300 | 2868.45 (2807.45-3727.37) | 15016.13 | 1.23
+fresh: large hidden chains | enough | ordinary alone | 164 of 300 | 2731.67 (2596.08-3653.38) | 14338.16 | 1.20
+fresh: large hidden chains | enough | joined (CA37R) | 300 of 300 | 3347.91 (3207.11-3845.90) | 17138.00 | 1.23
+fresh: large hidden chains | enough | the option | 300 of 300 | 508.00 (467.72-659.64) | 2044.06 | 1.20
+fresh: separate regions in sight | enough | direct at once | 300 of 300 | 1778.66 (1720.20-2413.41) | 8257.50 | 0.82
+fresh: separate regions in sight | enough | 0, then direct by region | 300 of 300 | 1578.21 (1527.99-2000.61) | 3753.18 | 2.94
+fresh: separate regions in sight | enough | 20, then direct by region | 300 of 300 | 2074.60 (2004.63-2668.34) | 4250.22 | 2.94
+fresh: separate regions in sight | enough | all of the client, then direct by region | 300 of 300 | 5082.97 (4906.69-5849.92) | 7425.55 | 2.95
+fresh: separate regions in sight | enough | ordinary alone | 245 of 300 | 4991.01 (4919.66-5806.55) | 7305.13 | 2.94
+fresh: separate regions in sight | enough | joined (CA37R) | 300 of 300 | 5539.25 (5219.48-6349.39) | 7407.62 | 2.94
+fresh: separate regions in sight | enough | the option | 300 of 300 | 2467.22 (2303.90-3254.94) | 5380.91 | 3.44
+fresh: separate regions behind hidden names | enough | direct at once | 300 of 300 | 1906.50 (1760.70-2180.97) | 8335.64 | 1.31
+fresh: separate regions behind hidden names | enough | 0, then direct by region | - | more than 10000, stopped | - | -
+fresh: separate regions behind hidden names | enough | 20, then direct by region | - | more than 10000, stopped | - | -
+fresh: separate regions behind hidden names | enough | all of the client, then direct by region | 300 of 300 | 8408.88 (8259.90-9867.11) | 26857.57 | 1.97
+fresh: separate regions behind hidden names | enough | ordinary alone | 253 of 300 | 8733.56 (8225.04-11053.28) | 26762.82 | 1.97
+fresh: separate regions behind hidden names | enough | joined (CA37R) | 300 of 300 | 8886.84 (8467.41-13865.71) | 26847.04 | 1.97
+fresh: separate regions behind hidden names | enough | the option | - | more than 10000, stopped | - | -
+the ordinary limits meet: 24 blocks in 16 regions | enough | direct at once | 5 of 5 | 20.15 (14.35-22.21) | 65.25 | 0.15
+the ordinary limits meet: 24 blocks in 16 regions | enough | 0, then direct by region | 5 of 5 | 7.47 (5.57-9.13) | 12.83 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | enough | 20, then direct by region | 5 of 5 | 6.48 (5.68-9.79) | 12.83 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | enough | all of the client, then direct by region | 5 of 5 | 6.68 (5.63-9.15) | 12.83 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | enough | ordinary alone | 5 of 5 | 5.89 (5.07-7.92) | 11.91 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | enough | joined (CA37R) | 5 of 5 | 5.83 (4.86-10.09) | 11.92 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | enough | the option | 5 of 5 | 9.08 (8.79-13.41) | 19.87 | 0.32
+12 rings | enough | direct at once | 5 of 5 | 71.92 (65.82-120.92) | 325.75 | 0.46
+12 rings | enough | 0, then direct by region | 5 of 5 | 58.96 (52.95-87.06) | 136.21 | 1.13
+12 rings | enough | 20, then direct by region | 5 of 5 | 72.20 (67.26-114.41) | 150.66 | 1.13
+12 rings | enough | all of the client, then direct by region | 5 of 5 | 247.59 (207.51-285.55) | 395.81 | 1.11
+12 rings | enough | ordinary alone | 0 of 5 | 237.26 (190.18-325.76) | 335.29 | 1.13
+12 rings | enough | joined (CA37R) | 5 of 5 | 291.90 (284.16-378.57) | 368.67 | 1.13
+12 rings | enough | the option | 5 of 5 | 79.85 (74.51-86.86) | 186.80 | 1.39
+12 fives in which four share something | enough | direct at once | 5 of 5 | 81.38 (78.59-114.65) | 385.84 | 0.43
+12 fives in which four share something | enough | 0, then direct by region | 5 of 5 | 100.50 (97.12-144.09) | 200.43 | 1.98
+12 fives in which four share something | enough | 20, then direct by region | 5 of 5 | 139.85 (119.26-184.82) | 220.46 | 2.01
+12 fives in which four share something | enough | all of the client, then direct by region | 5 of 5 | 559.40 (414.97-836.79) | 747.75 | 2.03
+12 fives in which four share something | enough | ordinary alone | 0 of 5 | 650.42 (589.49-806.32) | 1020.10 | 1.99
+12 fives in which four share something | enough | joined (CA37R) | 5 of 5 | 437.57 (410.50-608.82) | 702.44 | 2.03
+12 fives in which four share something | enough | the option | 5 of 5 | 164.19 (146.96-209.70) | 297.36 | 2.43
+16 fours with a common triple | enough | direct at once | 5 of 5 | 24.93 (21.85-33.11) | 84.99 | 0.29
+16 fours with a common triple | enough | 0, then direct by region | 5 of 5 | 29.92 (28.99-38.19) | 92.57 | 0.32
+16 fours with a common triple | enough | 20, then direct by region | 5 of 5 | 37.51 (33.90-51.69) | 99.00 | 0.34
+16 fours with a common triple | enough | all of the client, then direct by region | 5 of 5 | 63.98 (55.60-89.43) | 151.82 | 0.34
+16 fours with a common triple | enough | ordinary alone | 0 of 5 | 38.15 (34.29-48.30) | 65.00 | 0.17
+16 fours with a common triple | enough | joined (CA37R) | 5 of 5 | 61.27 (59.01-80.48) | 78.12 | 0.17
+16 fours with a common triple | enough | the option | 5 of 5 | 33.20 (23.23-35.47) | 89.91 | 0.29
+the same with long hidden names | enough | direct at once | 5 of 5 | 74.38 (70.43-108.52) | 243.97 | 2.13
+the same with long hidden names | enough | 0, then direct by region | 5 of 5 | 142.97 (136.18-175.70) | 321.94 | 2.46
+the same with long hidden names | enough | 20, then direct by region | 5 of 5 | 236.49 (205.25-291.33) | 717.86 | 2.47
+the same with long hidden names | enough | all of the client, then direct by region | 5 of 5 | 1133.26 (1081.57-1489.89) | 5996.07 | 2.48
+the same with long hidden names | enough | ordinary alone | 0 of 5 | 1028.96 (1016.42-1299.38) | 5839.16 | 2.38
+the same with long hidden names | enough | joined (CA37R) | 5 of 5 | 1097.92 (1052.54-1168.80) | 5984.14 | 2.42
+the same with long hidden names | enough | the option | 5 of 5 | 99.80 (83.66-140.74) | 312.10 | 2.30
+9 blocks that all share something | enough | direct at once | 5 of 5 | 122.94 (115.46-174.45) | 446.77 | 2.15
+9 blocks that all share something | enough | 0, then direct by region | 5 of 5 | 124.21 (116.22-170.73) | 449.40 | 2.21
+9 blocks that all share something | enough | 20, then direct by region | 5 of 5 | 129.85 (123.31-160.34) | 455.69 | 2.21
+9 blocks that all share something | enough | all of the client, then direct by region | 5 of 5 | 189.34 (153.70-234.86) | 531.92 | 2.25
+9 blocks that all share something | enough | ordinary alone | 0 of 5 | 43.01 (38.72-56.28) | 85.26 | 0.11
+9 blocks that all share something | enough | joined (CA37R) | 5 of 5 | 202.57 (188.06-278.61) | 617.78 | 2.23
+9 blocks that all share something | enough | the option | 5 of 5 | 136.98 (117.83-170.44) | 448.06 | 2.21
+12 rings behind long hidden names | enough | direct at once | 5 of 5 | 138.32 (131.12-186.19) | 515.63 | 2.46
+12 rings behind long hidden names | enough | 0, then direct by region | 5 of 5 | 1692.44 (1682.20-1897.36) | 760.39 | 4.95
+12 rings behind long hidden names | enough | 20, then direct by region | 5 of 5 | 1715.16 (1635.43-2008.40) | 930.16 | 4.88
+12 rings behind long hidden names | enough | all of the client, then direct by region | 5 of 5 | 2210.34 (2112.85-2856.41) | 11476.02 | 3.22
+12 rings behind long hidden names | enough | ordinary alone | 0 of 5 | 2103.30 (2032.21-2321.04) | 11333.04 | 3.08
+12 rings behind long hidden names | enough | joined (CA37R) | 5 of 5 | 2301.32 (2198.99-2961.92) | 11668.19 | 3.08
+12 rings behind long hidden names | enough | the option | 5 of 5 | 173.52 (159.19-229.68) | 616.62 | 2.82
+11 blocks that all share something | enough | direct at once | 5 of 5 | 724.56 (655.48-951.79) | 2627.07 | 11.69
+11 blocks that all share something | enough | 0, then direct by region | 5 of 5 | 686.86 (659.90-795.21) | 2631.47 | 11.68
+11 blocks that all share something | enough | 20, then direct by region | 5 of 5 | 686.99 (659.47-760.81) | 2640.30 | 11.71
+11 blocks that all share something | enough | all of the client, then direct by region | 5 of 5 | 796.17 (771.36-948.17) | 2853.51 | 11.72
+11 blocks that all share something | enough | ordinary alone | 0 of 5 | 116.29 (107.82-163.42) | 226.54 | 0.15
+11 blocks that all share something | enough | joined (CA37R) | 5 of 5 | 937.28 (910.47-1243.39) | 3137.75 | 11.69
+11 blocks that all share something | enough | the option | 5 of 5 | 679.88 (661.71-939.91) | 2629.22 | 11.71
+15 blocks that all share something | enough | direct at once | - | more than 10000, stopped | - | -
+15 blocks that all share something | enough | 0, then direct by region | - | more than 10000, stopped | - | -
+15 blocks that all share something | enough | 20, then direct by region | - | more than 10000, stopped | - | -
+15 blocks that all share something | enough | all of the client, then direct by region | - | more than 10000, stopped | - | -
+15 blocks that all share something | enough | ordinary alone | 0 of 5 | 606.83 (577.18-770.25) | 1036.06 | 0.30
+15 blocks that all share something | enough | joined (CA37R) | - | more than 10000, stopped | - | -
+15 blocks that all share something | enough | the option | - | more than 10000, stopped | - | -
