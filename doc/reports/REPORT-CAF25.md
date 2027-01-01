@@ -75,7 +75,7 @@ Seven runs from 1 January 03:37 to 19:56 UTC that CAF24 doesn't have ([`runs.txt
 - **The median fits the forecast, the tail doesn't quite.** CAF24's forecast for 3,637 files was 1,329 seconds in the median and 1,424 at nine tenths. Three of seven runs were over the latter (1,445, 1,473 and 1,547), where one is expected. By the forecast, 1,547 or more happens in 0.6% of the runs. With the new runs in it the forecast stays as it is: 1.0% at 1,600 seconds or more after one more round and 6% after two. I take those as the least to expect.
 - **It is the machines, not a new slow proof.** `studies5` was the job of 1,547 and of 1,473. In the 14 runs from 3,600 files on it always had the same directories, and took 945 to 1,547 seconds.
 - **The second share of the roots** was the longest in six of the seven, which was in no share's favour before. At 1,417 seconds it is still far from the limit. If that goes on, a newer `cost.tsv` evens the shares out, as in CAF23.
-- **Waiting** passed a minute in three of the seven, and none of the long jobs was one that waited.
+- **Waiting** passed a minute in three of the seven.
 
 So CAF24's marks stay: 3,900 files, or 1,600 seconds in a study job or a share. Since the tail is longer than calculated, the second may well come first, and the 17 study jobs of CAF24 are then the next step.
 
