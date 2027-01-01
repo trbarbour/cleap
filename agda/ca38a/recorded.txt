@@ -1,0 +1,186 @@
+3,000 requests with up to four statements, x up to 4, every way with a budget of its own
+  names 1,737, a guard 1,013, unsupported 250, as the model says
+  the three searches and both rules give one reply, 1,314 of them incomplete; rows and order as the model says
+  both rules pick as in the model, and differ in 1,296
+
+the test requests of cases.py: group, x and z up to, target; the route; what z >= 16 and the aimed rule pick
+  edge, 8, 17, 8: guard; solver solver
+  edge, 14, 15, 80: names; ordinary solver
+  edge, 25, 15, 83: names; ordinary ordinary
+  edge, 13, 17, 61: guard; solver solver
+  edge, 25, 15, 7: guard; ordinary solver
+  edge, 3, 16, 19: names; solver solver
+  edge, 9, 17, 30: names; solver solver
+  edge, 25, 16, 118: guard; solver solver
+  edge, 22, 15, 61: guard; ordinary ordinary
+  edge, 6, 17, 5: names; solver solver
+  edge, 21, 17, 47: names; solver ordinary
+  edge, 5, 16, 28: guard; solver solver
+  edge, 12, 15, 59: guard; ordinary solver
+  edge, 10, 17, 21: guard; solver solver
+  edge, 16, 15, 44: names; ordinary ordinary
+  edge, 25, 17, 83: names; solver ordinary
+  edge, 15, 16, 36: names; solver ordinary
+  edge, 13, 16, 49: guard; solver ordinary
+  edge, 12, 16, 82: names; solver solver
+  edge, 3, 16, 49: names; solver solver
+  dense, 12, 16, 44: names; solver solver
+  dense, 16, 24, 57: guard; solver solver
+  dense, 14, 23, 56: guard; solver solver
+  dense, 14, 21, 54: guard; solver solver
+  dense, 5, 7, 19: guard; ordinary ordinary
+  dense, 12, 14, 40: guard; ordinary ordinary
+  dense, 11, 15, 38: names; ordinary solver
+  dense, 6, 6, 19: guard; ordinary ordinary
+  dense, 16, 31, 67: guard; solver solver
+  dense, 14, 23, 44: guard; solver solver
+  dense, 18, 20, 55: names; solver ordinary
+  dense, 8, 13, 29: guard; ordinary solver
+  dense, 12, 16, 45: guard; solver solver
+  dense, 9, 25, 52: guard; solver solver
+  dense, 7, 12, 25: names; ordinary solver
+  dense, 18, 29, 79: names; solver solver
+  dense, 14, 20, 47: names; solver solver
+  dense, 12, 23, 52: names; solver solver
+  dense, 4, 19, 37: names; solver solver
+  dense, 4, 6, 19: names; ordinary solver
+  forced, 22, 12, 4: names; ordinary solver
+  forced, 13, 1, 4: guard; ordinary ordinary
+  forced, 20, 12, 94: guard; ordinary solver
+  forced, 20, 8, 85: names; ordinary solver
+  forced, 10, 18, 2: guard; solver solver
+  forced, 31, 1, 94: guard; ordinary ordinary
+  forced, 15, 18, 1: guard; solver solver
+  forced, 33, 18, 152: guard; solver solver
+  forced, 13, 2, 5: guard; ordinary ordinary
+  forced, 6, 4, 29: guard; ordinary solver
+  forced, 27, 4, 94: names; ordinary solver
+  forced, 19, 1, 57: names; ordinary ordinary
+  forced, 32, 0, 4: names; ordinary ordinary
+  forced, 21, 4, 1: guard; ordinary solver
+  forced, 19, 2, 61: names; ordinary ordinary
+  forced, 13, 2, 3: names; ordinary ordinary
+  forced, 32, 4, 108: guard; ordinary solver
+  forced, 14, 0, 6: names; ordinary ordinary
+  forced, 16, 4, 57: guard; ordinary solver
+  forced, 9, 1, 1: guard; ordinary ordinary
+  large, 40, 24, 171: guard; solver solver
+  large, 24, 22, 50: guard; solver ordinary
+  large, 23, 27, 64: names; solver ordinary
+  large, 36, 29, 47: guard; solver ordinary
+  large, 26, 51, 213: names; solver solver
+  large, 16, 48, 49: guard; solver solver
+  large, 30, 38, 104: guard; solver solver
+  large, 20, 60, 100: guard; solver solver
+  large, 28, 36, 112: guard; solver solver
+  large, 25, 38, 14: guard; solver solver
+  large, 17, 76, 258: guard; solver solver
+  large, 22, 75, 86: names; solver solver
+  large, 32, 15, 34: guard; ordinary ordinary
+  large, 26, 43, 57: guard; solver solver
+  large, 30, 19, 115: guard; solver solver
+  large, 21, 55, 197: guard; solver solver
+  large, 22, 87, 104: guard; solver solver
+  large, 15, 68, 35: guard; solver solver
+  large, 17, 55, 64: guard; solver solver
+  large, 18, 45, 89: guard; solver solver
+  contradiction, 26, 13, 90: names; ordinary ordinary
+  contradiction, 17, 29, 49: guard; solver solver
+  contradiction, 13, 35, 94: guard; solver solver
+  contradiction, 8, 27, 77: guard; solver solver
+  contradiction, 27, 13, 66: names; ordinary ordinary
+  contradiction, 25, 31, 17: guard; solver solver
+  contradiction, 23, 20, 130: guard; solver solver
+  contradiction, 9, 0, 21: guard; ordinary ordinary
+  contradiction, 26, 9, 2: names; ordinary solver
+  contradiction, 18, 4, 35: guard; ordinary ordinary
+  contradiction, 26, 5, 1: guard; ordinary solver
+  contradiction, 23, 10, 33: names; ordinary ordinary
+  contradiction, 21, 17, 15: guard; solver solver
+  contradiction, 30, 30, 150: guard; solver solver
+  contradiction, 5, 21, 29: guard; solver solver
+  contradiction, 21, 21, 35: guard; solver ordinary
+  contradiction, 10, 8, 44: guard; ordinary solver
+  contradiction, 8, 7, 22: names; ordinary ordinary
+  contradiction, 23, 23, 118: guard; solver solver
+  contradiction, 20, 3, 14: guard; ordinary ordinary
+  unsupported, 10, 12, 57: none; ordinary solver
+  unsupported, 24, 18, 87: none; solver ordinary
+  unsupported, 24, 28, 31: none; solver solver
+  unsupported, 17, 16, 8: none; solver solver
+  unsupported, 8, 36, 17: none; solver solver
+  unsupported, 28, 24, 100: none; solver ordinary
+  unsupported, 20, 26, 119: none; solver solver
+  unsupported, 7, 14, 2: none; ordinary solver
+  unsupported, 3, 23, 71: none; solver solver
+  unsupported, 12, 20, 47: none; solver solver
+  unsupported, 28, 26, 96: none; solver ordinary
+  unsupported, 20, 29, 22: none; solver solver
+  unsupported, 28, 11, 83: none; ordinary ordinary
+  unsupported, 18, 26, 108: none; solver solver
+  unsupported, 23, 35, 7: none; solver solver
+  unsupported, 28, 4, 50: none; ordinary ordinary
+  unsupported, 5, 14, 39: guard; ordinary solver
+  unsupported, 13, 21, 17: none; solver solver
+  unsupported, 17, 34, 61: none; solver solver
+  unsupported, 19, 39, 17: none; solver solver
+  small fuel, 12, 2, 20: guard; ordinary ordinary
+  small fuel, 3, 35, 38: guard; solver solver
+  small fuel, 19, 17, 25: guard; solver ordinary
+  small fuel, 4, 24, 55: guard; solver solver
+  small fuel, 20, 6, 53: guard; ordinary ordinary
+  small fuel, 9, 22, 9: names; solver solver
+  small fuel, 18, 29, 93: names; solver solver
+  small fuel, 17, 6, 60: guard; ordinary solver
+  small fuel, 14, 17, 24: guard; solver solver
+  small fuel, 16, 2, 27: guard; ordinary ordinary
+  small fuel, 19, 13, 10: names; ordinary solver
+  small fuel, 5, 1, 17: guard; ordinary ordinary
+  small fuel, 7, 35, 68: names; solver solver
+  small fuel, 4, 14, 50: guard; ordinary solver
+  small fuel, 20, 11, 79: names; ordinary solver
+  small fuel, 8, 17, 8: names; solver solver
+  small fuel, 19, 7, 44: names; ordinary ordinary
+  small fuel, 9, 24, 80: names; solver solver
+  small fuel, 18, 6, 25: guard; ordinary ordinary
+  small fuel, 5, 25, 75: names; solver solver
+  small budget, 3, 20, 32: guard; solver solver
+  small budget, 20, 8, 3: names; ordinary solver
+  small budget, 17, 35, 90: guard; solver solver
+  small budget, 12, 6, 36: guard; ordinary ordinary
+  small budget, 17, 38, 114: names; solver solver
+  small budget, 10, 28, 54: names; solver solver
+  small budget, 3, 23, 66: names; solver solver
+  small budget, 6, 26, 45: names; solver solver
+  small budget, 12, 15, 52: names; ordinary solver
+  small budget, 13, 0, 13: names; ordinary ordinary
+  small budget, 8, 22, 20: names; solver solver
+  small budget, 6, 22, 12: guard; solver solver
+  small budget, 5, 11, 19: names; ordinary solver
+  small budget, 16, 13, 55: names; ordinary ordinary
+  small budget, 14, 17, 48: names; solver ordinary
+  small budget, 12, 24, 97: guard; solver solver
+  small budget, 12, 33, 21: names; solver solver
+  small budget, 15, 32, 132: guard; solver solver
+  small budget, 18, 22, 24: names; solver solver
+  small budget, 20, 14, 76: names; ordinary ordinary
+  mixed, 14, 15, 75: names; ordinary solver
+  mixed, 10, 0, 3: guard; ordinary ordinary
+  mixed, 23, 0, 44: none; ordinary ordinary
+  mixed, 0, 22, 16: guard; solver solver
+  mixed, 1, 0, 3: names; ordinary ordinary
+  mixed, 2, 0, 2: names; ordinary ordinary
+  mixed, 3, 11, 25: names; ordinary solver
+  mixed, 7, 7, 44: none; ordinary solver
+  mixed, 14, 7, 63: names; ordinary solver
+  mixed, 11, 15, 12: guard; ordinary solver
+  mixed, 10, 1, 8: guard; ordinary ordinary
+  mixed, 8, 45, 64: names; solver solver
+  mixed, 2, 11, 3: names; ordinary solver
+  mixed, 8, 45, 54: guard; solver solver
+  mixed, 13, 32, 8: names; solver solver
+  mixed, 24, 1, 46: names; ordinary ordinary
+  mixed, 11, 1, 12: guard; ordinary ordinary
+  mixed, 16, 11, 19: names; ordinary ordinary
+  mixed, 8, 4, 12: names; ordinary ordinary
+  mixed, 16, 1, 44: names; ordinary ordinary

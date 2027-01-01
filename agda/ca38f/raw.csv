@@ -1,0 +1,428 @@
+round,request,way,elapsed ms,allocated MB
+1,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the largest",6.308,12.719
+1,the same with long hidden names,no look,1214.529,5849.146
+1,9 blocks of 4 kinds that all share something,16 certificates,35.515,32.728
+1,9 blocks of 4 kinds that all share something,no look,31.867,31.023
+1,9 blocks that all share something,"CA37F, the largest",57.630,94.745
+1,"the first 200 of 1114 open held-out families, once",16 certificates,466.968,664.075
+1,4 rings,no look,15.512,31.312
+1,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the first",5.259,12.719
+1,16 fours with a common triple,no look,43.034,69.129
+1,12 blocks of 6 kinds that all share something,no look,136.127,146.614
+1,12 fives in which four share something,"CA37F, the largest",537.258,743.691
+1,12 fives in which four share something,all certificates,487.862,744.808
+1,7 blocks that all share something,no look,21.197,28.047
+1,12 rings,16 certificates,324.639,358.325
+1,one ring of four,"CA37F, the largest",3.557,5.153
+1,the ordinary limits meet: 24 blocks in 16 regions,no look,5.519,11.931
+1,9 blocks of 4 kinds that all share something,"CA37F, the first",39.520,31.173
+1,"the first 200 of 1114 open held-out families, once",no look,518.952,615.488
+1,9 blocks that all share something,"CA37F, the first",68.468,94.745
+1,12 fives in which four share something,"CA37F, the first",501.893,743.691
+1,the same with long hidden names,"CA37F, the largest",1137.529,5852.670
+1,start and stop,-,1.077,0.073
+1,9 blocks that all share something,all certificates,57.452,95.052
+1,4 rings,"CA37F, the first",26.706,32.929
+1,one ring of four,16 certificates,3.919,5.178
+1,7 blocks that all share something,all certificates,21.858,28.759
+1,4 rings,all certificates,20.636,33.299
+1,7 blocks that all share something,"CA37F, the largest",20.798,28.610
+1,16 fours with a common triple,"CA37F, the largest",53.062,72.692
+1,16 fours with a common triple,"CA37F, the first",50.934,72.692
+1,16 fours with a common triple,16 certificates,59.220,73.561
+1,the same with long hidden names,"CA37F, the first",1521.936,5852.670
+1,the same with long hidden names,16 certificates,1299.145,5853.539
+1,one ring of four,"CA37F, the first",4.666,5.153
+1,12 rings,no look,196.265,340.073
+1,16 fours with a common triple,all certificates,49.251,73.566
+1,9 blocks that all share something,no look,51.040,93.445
+1,12 rings,"CA37F, the largest",242.079,355.146
+1,the same with long hidden names,all certificates,1151.307,5853.545
+1,12 blocks of 6 kinds that all share something,"CA37F, the largest",159.082,150.002
+1,9 blocks of 4 kinds that all share something,"CA37F, the largest",37.290,32.401
+1,12 blocks of 6 kinds that all share something,16 certificates,151.916,149.829
+1,one ring of four,all certificates,4.580,5.184
+1,12 fives in which four share something,16 certificates,605.261,744.802
+1,9 blocks that all share something,16 certificates,55.595,95.047
+1,one ring of four,no look,4.163,5.078
+1,"the first 200 of 1114 open held-out families, once","CA37F, the largest",570.916,644.495
+1,the ordinary limits meet: 24 blocks in 16 regions,all certificates,6.040,12.815
+1,4 rings,16 certificates,26.873,33.294
+1,12 fives in which four share something,no look,430.194,708.786
+1,9 blocks of 4 kinds that all share something,all certificates,46.481,53.802
+1,12 rings,"CA37F, the first",240.445,355.146
+1,12 rings,all certificates,270.446,358.331
+1,7 blocks that all share something,16 certificates,17.825,28.753
+1,4 rings,"CA37F, the largest",21.212,32.929
+1,"the first 200 of 1114 open held-out families, once",all certificates,497.768,680.940
+1,"the first 200 of 1114 open held-out families, once","CA37F, the first",441.383,629.538
+1,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,5.692,12.809
+1,7 blocks that all share something,"CA37F, the first",15.571,28.610
+1,12 blocks of 6 kinds that all share something,all certificates,205.218,221.380
+1,12 blocks of 6 kinds that all share something,"CA37F, the first",174.182,146.896
+2,9 blocks of 4 kinds that all share something,all certificates,47.076,53.802
+2,9 blocks of 4 kinds that all share something,16 certificates,40.174,32.728
+2,"the first 200 of 1114 open held-out families, once","CA37F, the largest",529.474,644.495
+2,"the first 200 of 1114 open held-out families, once",all certificates,569.677,680.940
+2,12 blocks of 6 kinds that all share something,"CA37F, the first",138.199,146.896
+2,12 rings,"CA37F, the largest",244.888,355.146
+2,9 blocks of 4 kinds that all share something,"CA37F, the largest",47.395,32.401
+2,the ordinary limits meet: 24 blocks in 16 regions,all certificates,9.107,12.815
+2,9 blocks that all share something,"CA37F, the first",66.900,94.745
+2,9 blocks of 4 kinds that all share something,no look,40.319,31.023
+2,7 blocks that all share something,"CA37F, the first",22.252,28.610
+2,4 rings,16 certificates,19.761,33.294
+2,4 rings,no look,17.849,31.312
+2,the same with long hidden names,"CA37F, the largest",1542.605,5852.670
+2,one ring of four,"CA37F, the largest",5.189,5.153
+2,9 blocks of 4 kinds that all share something,"CA37F, the first",29.595,31.173
+2,"the first 200 of 1114 open held-out families, once","CA37F, the first",435.915,629.538
+2,the same with long hidden names,"CA37F, the first",1101.450,5852.670
+2,12 blocks of 6 kinds that all share something,16 certificates,140.487,149.829
+2,12 fives in which four share something,"CA37F, the first",717.222,743.691
+2,the same with long hidden names,all certificates,1449.425,5853.545
+2,12 rings,all certificates,247.642,358.331
+2,16 fours with a common triple,"CA37F, the first",64.927,72.692
+2,12 blocks of 6 kinds that all share something,all certificates,172.396,221.380
+2,16 fours with a common triple,16 certificates,65.059,73.561
+2,12 fives in which four share something,"CA37F, the largest",490.433,743.691
+2,7 blocks that all share something,all certificates,18.475,28.759
+2,4 rings,"CA37F, the first",27.483,32.929
+2,7 blocks that all share something,16 certificates,17.279,28.753
+2,"the first 200 of 1114 open held-out families, once",no look,418.189,615.488
+2,one ring of four,no look,3.659,5.078
+2,one ring of four,16 certificates,3.674,5.178
+2,9 blocks that all share something,all certificates,54.408,95.052
+2,one ring of four,"CA37F, the first",4.319,5.153
+2,9 blocks that all share something,no look,58.906,93.445
+2,9 blocks that all share something,"CA37F, the largest",54.065,94.745
+2,12 blocks of 6 kinds that all share something,no look,126.839,146.614
+2,16 fours with a common triple,"CA37F, the largest",47.928,72.692
+2,12 rings,16 certificates,232.167,358.325
+2,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the first",6.870,12.719
+2,12 rings,no look,180.812,340.073
+2,start and stop,-,0.824,0.073
+2,12 rings,"CA37F, the first",245.508,355.146
+2,16 fours with a common triple,all certificates,48.879,73.566
+2,4 rings,"CA37F, the largest",20.124,32.929
+2,"the first 200 of 1114 open held-out families, once",16 certificates,450.964,664.075
+2,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the largest",8.651,12.719
+2,12 fives in which four share something,16 certificates,503.533,744.802
+2,the same with long hidden names,16 certificates,1088.287,5853.539
+2,12 fives in which four share something,no look,396.241,708.786
+2,7 blocks that all share something,"CA37F, the largest",19.500,28.610
+2,12 fives in which four share something,all certificates,508.684,744.808
+2,the same with long hidden names,no look,1142.457,5849.146
+2,4 rings,all certificates,22.945,33.299
+2,the ordinary limits meet: 24 blocks in 16 regions,no look,5.623,11.931
+2,12 blocks of 6 kinds that all share something,"CA37F, the largest",136.037,150.002
+2,one ring of four,all certificates,4.974,5.184
+2,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,6.985,12.809
+2,7 blocks that all share something,no look,16.903,28.047
+2,16 fours with a common triple,no look,53.641,69.129
+2,9 blocks that all share something,16 certificates,65.981,95.047
+3,one ring of four,all certificates,4.331,5.184
+3,the same with long hidden names,"CA37F, the first",1669.366,5852.670
+3,16 fours with a common triple,16 certificates,58.208,73.561
+3,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the largest",7.403,12.719
+3,12 rings,"CA37F, the largest",248.591,355.146
+3,the same with long hidden names,"CA37F, the largest",1160.492,5852.670
+3,12 fives in which four share something,all certificates,612.561,744.808
+3,the same with long hidden names,all certificates,1376.312,5853.545
+3,12 blocks of 6 kinds that all share something,16 certificates,133.251,149.829
+3,"the first 200 of 1114 open held-out families, once",16 certificates,468.487,664.075
+3,9 blocks of 4 kinds that all share something,all certificates,54.429,53.802
+3,start and stop,-,0.775,0.073
+3,9 blocks of 4 kinds that all share something,16 certificates,42.034,32.728
+3,4 rings,no look,17.230,31.312
+3,16 fours with a common triple,all certificates,57.329,73.566
+3,one ring of four,16 certificates,4.926,5.178
+3,one ring of four,"CA37F, the first",4.415,5.153
+3,9 blocks that all share something,"CA37F, the largest",66.242,94.745
+3,12 blocks of 6 kinds that all share something,"CA37F, the largest",157.023,150.002
+3,9 blocks that all share something,no look,54.490,93.445
+3,7 blocks that all share something,"CA37F, the largest",22.020,28.610
+3,12 rings,all certificates,299.371,358.331
+3,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,8.766,12.809
+3,7 blocks that all share something,all certificates,20.796,28.759
+3,9 blocks that all share something,all certificates,67.658,95.052
+3,16 fours with a common triple,"CA37F, the largest",65.138,72.692
+3,12 rings,16 certificates,223.488,358.325
+3,9 blocks that all share something,16 certificates,50.235,95.047
+3,9 blocks of 4 kinds that all share something,no look,32.975,31.023
+3,the ordinary limits meet: 24 blocks in 16 regions,all certificates,7.246,12.815
+3,7 blocks that all share something,"CA37F, the first",17.215,28.610
+3,4 rings,"CA37F, the largest",23.576,32.929
+3,"the first 200 of 1114 open held-out families, once",no look,481.412,615.488
+3,the same with long hidden names,no look,1185.482,5849.146
+3,9 blocks of 4 kinds that all share something,"CA37F, the largest",44.812,32.401
+3,7 blocks that all share something,no look,17.672,28.047
+3,12 blocks of 6 kinds that all share something,"CA37F, the first",168.169,146.896
+3,12 blocks of 6 kinds that all share something,all certificates,159.011,221.380
+3,4 rings,16 certificates,19.865,33.294
+3,7 blocks that all share something,16 certificates,17.661,28.753
+3,one ring of four,"CA37F, the largest",4.543,5.153
+3,12 rings,no look,177.365,340.073
+3,12 fives in which four share something,16 certificates,482.167,744.802
+3,9 blocks of 4 kinds that all share something,"CA37F, the first",31.944,31.173
+3,16 fours with a common triple,"CA37F, the first",50.662,72.692
+3,one ring of four,no look,4.751,5.078
+3,12 fives in which four share something,"CA37F, the largest",491.211,743.691
+3,the same with long hidden names,16 certificates,1180.798,5853.539
+3,"the first 200 of 1114 open held-out families, once","CA37F, the first",430.173,629.538
+3,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the first",5.656,12.719
+3,"the first 200 of 1114 open held-out families, once","CA37F, the largest",457.316,644.495
+3,9 blocks that all share something,"CA37F, the first",55.083,94.745
+3,the ordinary limits meet: 24 blocks in 16 regions,no look,6.100,11.931
+3,12 fives in which four share something,"CA37F, the first",527.476,743.691
+3,16 fours with a common triple,no look,51.133,69.129
+3,12 blocks of 6 kinds that all share something,no look,172.419,146.614
+3,12 fives in which four share something,no look,408.650,708.786
+3,12 rings,"CA37F, the first",275.986,355.146
+3,"the first 200 of 1114 open held-out families, once",all certificates,599.467,680.940
+3,4 rings,"CA37F, the first",22.480,32.929
+3,4 rings,all certificates,27.828,33.299
+4,one ring of four,all certificates,3.586,5.184
+4,4 rings,16 certificates,22.659,33.294
+4,the ordinary limits meet: 24 blocks in 16 regions,no look,8.185,11.931
+4,9 blocks that all share something,no look,50.287,93.445
+4,12 rings,all certificates,271.331,358.331
+4,12 fives in which four share something,all certificates,553.062,744.808
+4,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,8.035,12.809
+4,"the first 200 of 1114 open held-out families, once",all certificates,458.164,680.940
+4,"the first 200 of 1114 open held-out families, once",16 certificates,594.106,664.075
+4,"the first 200 of 1114 open held-out families, once",no look,441.385,615.488
+4,12 blocks of 6 kinds that all share something,no look,140.307,146.614
+4,16 fours with a common triple,all certificates,52.798,73.566
+4,4 rings,"CA37F, the largest",25.287,32.929
+4,"the first 200 of 1114 open held-out families, once","CA37F, the largest",456.354,644.495
+4,one ring of four,16 certificates,4.383,5.178
+4,16 fours with a common triple,"CA37F, the largest",54.886,72.692
+4,16 fours with a common triple,16 certificates,56.198,73.561
+4,12 rings,"CA37F, the largest",359.815,355.146
+4,4 rings,"CA37F, the first",20.252,32.929
+4,one ring of four,no look,4.264,5.078
+4,12 blocks of 6 kinds that all share something,"CA37F, the largest",158.136,150.002
+4,4 rings,no look,20.485,31.312
+4,one ring of four,"CA37F, the largest",4.419,5.153
+4,9 blocks of 4 kinds that all share something,no look,32.138,31.023
+4,the same with long hidden names,16 certificates,1181.377,5853.539
+4,7 blocks that all share something,"CA37F, the first",17.632,28.610
+4,one ring of four,"CA37F, the first",3.823,5.153
+4,the ordinary limits meet: 24 blocks in 16 regions,all certificates,8.565,12.815
+4,12 blocks of 6 kinds that all share something,16 certificates,150.378,149.829
+4,9 blocks that all share something,"CA37F, the largest",54.907,94.745
+4,4 rings,all certificates,18.266,33.299
+4,12 fives in which four share something,"CA37F, the first",476.361,743.691
+4,7 blocks that all share something,"CA37F, the largest",23.316,28.610
+4,12 fives in which four share something,16 certificates,510.963,744.802
+4,7 blocks that all share something,no look,16.815,28.047
+4,"the first 200 of 1114 open held-out families, once","CA37F, the first",422.037,629.538
+4,16 fours with a common triple,"CA37F, the first",51.775,72.692
+4,7 blocks that all share something,all certificates,21.815,28.759
+4,12 rings,no look,204.730,340.073
+4,7 blocks that all share something,16 certificates,16.822,28.753
+4,the same with long hidden names,no look,1170.915,5849.146
+4,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the first",8.659,12.719
+4,9 blocks of 4 kinds that all share something,"CA37F, the largest",34.924,32.401
+4,12 rings,16 certificates,251.829,358.325
+4,12 blocks of 6 kinds that all share something,all certificates,161.574,221.380
+4,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the largest",7.834,12.719
+4,the same with long hidden names,"CA37F, the first",1141.339,5852.670
+4,the same with long hidden names,"CA37F, the largest",1166.549,5852.670
+4,9 blocks of 4 kinds that all share something,all certificates,44.370,53.802
+4,9 blocks of 4 kinds that all share something,"CA37F, the first",40.869,31.173
+4,start and stop,-,1.221,0.073
+4,12 fives in which four share something,no look,414.178,708.786
+4,9 blocks of 4 kinds that all share something,16 certificates,34.599,32.728
+4,9 blocks that all share something,"CA37F, the first",61.453,94.745
+4,9 blocks that all share something,16 certificates,54.970,95.047
+4,the same with long hidden names,all certificates,1125.236,5853.545
+4,12 rings,"CA37F, the first",257.161,355.146
+4,9 blocks that all share something,all certificates,52.024,95.052
+4,12 blocks of 6 kinds that all share something,"CA37F, the first",136.974,146.896
+4,16 fours with a common triple,no look,36.827,69.129
+4,12 fives in which four share something,"CA37F, the largest",514.210,743.691
+5,the same with long hidden names,16 certificates,1198.031,5853.539
+5,4 rings,no look,19.379,31.312
+5,9 blocks that all share something,"CA37F, the first",58.857,94.745
+5,12 rings,"CA37F, the first",241.890,355.146
+5,9 blocks that all share something,all certificates,57.470,95.052
+5,7 blocks that all share something,16 certificates,22.988,28.753
+5,9 blocks of 4 kinds that all share something,"CA37F, the largest",44.030,32.401
+5,12 blocks of 6 kinds that all share something,"CA37F, the largest",143.411,150.002
+5,7 blocks that all share something,no look,16.927,28.047
+5,16 fours with a common triple,"CA37F, the largest",50.644,72.692
+5,"the first 200 of 1114 open held-out families, once",no look,549.844,615.488
+5,12 fives in which four share something,16 certificates,490.997,744.802
+5,one ring of four,all certificates,3.562,5.184
+5,9 blocks of 4 kinds that all share something,"CA37F, the first",31.081,31.173
+5,"the first 200 of 1114 open held-out families, once","CA37F, the largest",427.335,644.495
+5,the ordinary limits meet: 24 blocks in 16 regions,all certificates,5.798,12.815
+5,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the first",8.013,12.719
+5,12 rings,"CA37F, the largest",270.551,355.146
+5,12 fives in which four share something,all certificates,504.456,744.808
+5,9 blocks that all share something,"CA37F, the largest",57.015,94.745
+5,12 rings,16 certificates,231.805,358.325
+5,16 fours with a common triple,16 certificates,49.704,73.561
+5,the ordinary limits meet: 24 blocks in 16 regions,no look,4.807,11.931
+5,the same with long hidden names,no look,1092.139,5849.146
+5,9 blocks of 4 kinds that all share something,16 certificates,32.212,32.728
+5,start and stop,-,0.916,0.073
+5,one ring of four,"CA37F, the largest",5.011,5.153
+5,12 fives in which four share something,no look,385.694,708.786
+5,4 rings,"CA37F, the first",18.958,32.929
+5,one ring of four,no look,3.329,5.078
+5,9 blocks that all share something,16 certificates,57.088,95.047
+5,12 fives in which four share something,"CA37F, the first",545.687,743.691
+5,the same with long hidden names,all certificates,1169.270,5853.545
+5,one ring of four,"CA37F, the first",4.748,5.153
+5,"the first 200 of 1114 open held-out families, once",all certificates,568.553,680.940
+5,12 fives in which four share something,"CA37F, the largest",529.694,743.691
+5,"the first 200 of 1114 open held-out families, once","CA37F, the first",448.768,629.538
+5,"the first 200 of 1114 open held-out families, once",16 certificates,458.863,664.075
+5,4 rings,16 certificates,26.193,33.294
+5,12 blocks of 6 kinds that all share something,"CA37F, the first",132.521,146.896
+5,one ring of four,16 certificates,3.740,5.178
+5,7 blocks that all share something,"CA37F, the largest",17.138,28.610
+5,12 rings,no look,197.219,340.073
+5,16 fours with a common triple,all certificates,68.502,73.566
+5,16 fours with a common triple,"CA37F, the first",49.860,72.692
+5,the same with long hidden names,"CA37F, the largest",1256.502,5852.670
+5,7 blocks that all share something,"CA37F, the first",17.042,28.610
+5,9 blocks that all share something,no look,53.580,93.445
+5,12 rings,all certificates,228.443,358.331
+5,4 rings,all certificates,19.400,33.299
+5,4 rings,"CA37F, the largest",25.139,32.929
+5,9 blocks of 4 kinds that all share something,no look,33.364,31.023
+5,12 blocks of 6 kinds that all share something,all certificates,163.180,221.380
+5,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the largest",8.389,12.719
+5,12 blocks of 6 kinds that all share something,no look,145.785,146.614
+5,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,6.136,12.809
+5,the same with long hidden names,"CA37F, the first",1221.637,5852.670
+5,9 blocks of 4 kinds that all share something,all certificates,54.004,53.802
+5,7 blocks that all share something,all certificates,16.489,28.759
+5,12 blocks of 6 kinds that all share something,16 certificates,168.484,149.829
+5,16 fours with a common triple,no look,51.023,69.129
+6,9 blocks that all share something,all certificates,57.806,95.052
+6,the same with long hidden names,no look,1220.831,5849.146
+6,9 blocks of 4 kinds that all share something,"CA37F, the first",42.213,31.173
+6,"the first 200 of 1114 open held-out families, once",all certificates,472.278,680.940
+6,16 fours with a common triple,no look,43.696,69.129
+6,9 blocks that all share something,"CA37F, the largest",55.601,94.745
+6,4 rings,no look,21.917,31.312
+6,"the first 200 of 1114 open held-out families, once","CA37F, the first",449.096,629.538
+6,start and stop,-,0.995,0.073
+6,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,6.336,12.809
+6,7 blocks that all share something,"CA37F, the first",17.233,28.610
+6,the same with long hidden names,"CA37F, the first",1115.452,5852.670
+6,12 fives in which four share something,all certificates,478.770,744.808
+6,9 blocks that all share something,"CA37F, the first",59.217,94.745
+6,12 rings,"CA37F, the largest",245.230,355.146
+6,4 rings,all certificates,25.682,33.299
+6,"the first 200 of 1114 open held-out families, once",no look,430.067,615.488
+6,4 rings,"CA37F, the first",27.603,32.929
+6,12 blocks of 6 kinds that all share something,no look,137.828,146.614
+6,one ring of four,"CA37F, the first",3.914,5.153
+6,12 fives in which four share something,no look,438.120,708.786
+6,16 fours with a common triple,16 certificates,49.850,73.561
+6,the same with long hidden names,16 certificates,1053.820,5853.539
+6,the ordinary limits meet: 24 blocks in 16 regions,no look,5.984,11.931
+6,7 blocks that all share something,no look,21.031,28.047
+6,16 fours with a common triple,all certificates,63.887,73.566
+6,9 blocks of 4 kinds that all share something,16 certificates,34.756,32.728
+6,12 blocks of 6 kinds that all share something,"CA37F, the first",185.057,146.896
+6,12 fives in which four share something,"CA37F, the first",518.069,743.691
+6,12 rings,no look,181.603,340.073
+6,9 blocks of 4 kinds that all share something,"CA37F, the largest",35.730,32.401
+6,one ring of four,no look,4.904,5.078
+6,12 rings,all certificates,234.670,358.331
+6,one ring of four,"CA37F, the largest",5.010,5.153
+6,12 fives in which four share something,"CA37F, the largest",512.536,743.691
+6,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the largest",6.038,12.719
+6,one ring of four,16 certificates,3.639,5.178
+6,12 rings,"CA37F, the first",254.883,355.146
+6,"the first 200 of 1114 open held-out families, once","CA37F, the largest",462.287,644.495
+6,9 blocks that all share something,16 certificates,52.544,95.047
+6,7 blocks that all share something,all certificates,16.692,28.759
+6,9 blocks of 4 kinds that all share something,no look,30.728,31.023
+6,9 blocks that all share something,no look,53.663,93.445
+6,7 blocks that all share something,16 certificates,16.611,28.753
+6,12 blocks of 6 kinds that all share something,all certificates,191.450,221.380
+6,12 fives in which four share something,16 certificates,558.745,744.802
+6,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the first",6.359,12.719
+6,16 fours with a common triple,"CA37F, the first",63.087,72.692
+6,4 rings,"CA37F, the largest",26.279,32.929
+6,the same with long hidden names,all certificates,1078.359,5853.545
+6,4 rings,16 certificates,24.250,33.294
+6,one ring of four,all certificates,3.623,5.184
+6,12 blocks of 6 kinds that all share something,"CA37F, the largest",188.597,150.002
+6,16 fours with a common triple,"CA37F, the largest",53.343,72.692
+6,7 blocks that all share something,"CA37F, the largest",16.645,28.610
+6,"the first 200 of 1114 open held-out families, once",16 certificates,471.462,664.075
+6,12 blocks of 6 kinds that all share something,16 certificates,165.874,149.829
+6,9 blocks of 4 kinds that all share something,all certificates,53.686,53.802
+6,the same with long hidden names,"CA37F, the largest",1225.881,5852.670
+6,the ordinary limits meet: 24 blocks in 16 regions,all certificates,8.497,12.815
+6,12 rings,16 certificates,256.399,358.325
+7,4 rings,all certificates,21.819,33.299
+7,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,5.984,12.809
+7,12 rings,all certificates,242.140,358.331
+7,7 blocks that all share something,no look,16.202,28.047
+7,"the first 200 of 1114 open held-out families, once","CA37F, the largest",445.330,644.495
+7,"the first 200 of 1114 open held-out families, once",16 certificates,430.153,664.075
+7,9 blocks of 4 kinds that all share something,"CA37F, the first",32.326,31.173
+7,16 fours with a common triple,16 certificates,45.350,73.561
+7,the ordinary limits meet: 24 blocks in 16 regions,no look,7.393,11.931
+7,12 rings,"CA37F, the largest",248.323,355.146
+7,the same with long hidden names,"CA37F, the first",1101.984,5852.670
+7,12 blocks of 6 kinds that all share something,no look,136.068,146.614
+7,16 fours with a common triple,"CA37F, the first",45.680,72.692
+7,one ring of four,"CA37F, the largest",4.246,5.153
+7,"the first 200 of 1114 open held-out families, once","CA37F, the first",440.666,629.538
+7,"the first 200 of 1114 open held-out families, once",all certificates,450.435,680.940
+7,12 fives in which four share something,"CA37F, the first",502.278,743.691
+7,12 fives in which four share something,no look,375.625,708.786
+7,9 blocks of 4 kinds that all share something,all certificates,43.463,53.802
+7,one ring of four,all certificates,3.800,5.184
+7,7 blocks that all share something,all certificates,20.800,28.759
+7,16 fours with a common triple,all certificates,50.187,73.566
+7,7 blocks that all share something,16 certificates,20.875,28.753
+7,9 blocks that all share something,16 certificates,55.546,95.047
+7,the same with long hidden names,no look,1075.139,5849.146
+7,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the first",6.119,12.719
+7,one ring of four,16 certificates,3.256,5.178
+7,9 blocks that all share something,all certificates,57.493,95.052
+7,12 blocks of 6 kinds that all share something,"CA37F, the largest",125.011,150.002
+7,16 fours with a common triple,"CA37F, the largest",49.637,72.692
+7,the same with long hidden names,16 certificates,1264.739,5853.539
+7,"the first 200 of 1114 open held-out families, once",no look,402.476,615.488
+7,4 rings,"CA37F, the first",20.065,32.929
+7,the same with long hidden names,"CA37F, the largest",1165.933,5852.670
+7,7 blocks that all share something,"CA37F, the first",22.323,28.610
+7,12 blocks of 6 kinds that all share something,16 certificates,165.412,149.829
+7,9 blocks that all share something,"CA37F, the first",65.781,94.745
+7,7 blocks that all share something,"CA37F, the largest",16.572,28.610
+7,12 fives in which four share something,"CA37F, the largest",565.190,743.691
+7,16 fours with a common triple,no look,67.465,69.129
+7,4 rings,"CA37F, the largest",19.405,32.929
+7,9 blocks that all share something,"CA37F, the largest",67.088,94.745
+7,12 rings,"CA37F, the first",236.353,355.146
+7,the same with long hidden names,all certificates,1146.958,5853.545
+7,12 rings,no look,196.513,340.073
+7,9 blocks of 4 kinds that all share something,16 certificates,30.064,32.728
+7,12 blocks of 6 kinds that all share something,all certificates,167.571,221.380
+7,12 fives in which four share something,16 certificates,545.852,744.802
+7,the ordinary limits meet: 24 blocks in 16 regions,"CA37F, the largest",7.840,12.719
+7,one ring of four,no look,3.241,5.078
+7,12 rings,16 certificates,362.227,358.325
+7,4 rings,16 certificates,19.679,33.294
+7,start and stop,-,0.880,0.073
+7,4 rings,no look,23.149,31.312
+7,12 fives in which four share something,all certificates,520.754,744.808
+7,9 blocks of 4 kinds that all share something,"CA37F, the largest",35.492,32.401
+7,9 blocks of 4 kinds that all share something,no look,39.136,31.023
+7,12 blocks of 6 kinds that all share something,"CA37F, the first",179.246,146.896
+7,the ordinary limits meet: 24 blocks in 16 regions,all certificates,8.519,12.815
+7,9 blocks that all share something,no look,49.429,93.445
+7,one ring of four,"CA37F, the first",4.671,5.153

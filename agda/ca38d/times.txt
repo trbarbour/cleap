@@ -1,0 +1,48 @@
+a whole process, reading and printing included, for the same request 5 times or for 300 families; one warm-up, then 7 rounds in mixed order; none was stopped
+live: the most that a collection saw in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.79 (0.57-0.86) | 0.07 | 0.05
+the first 300 held-out families, once | the ordinary client | 295.76 (260.72-363.68) | 472.98 | 0.22
+the first 300 held-out families, once | the sum, then direct, all in one turn | 634.21 (555.21-774.88) | 905.70 | 0.43
+the first 300 held-out families, once | the sum, then direct, four a turn | 803.27 (612.97-842.86) | 969.69 | 0.37
+the first 300 held-out families, once | direct by region after the client, in one turn | 514.90 (394.92-536.36) | 862.01 | 0.41
+the first 300 held-out families, once | direct by region after the client, four a turn | 448.28 (396.62-551.09) | 865.09 | 0.26
+the first 300 held-out families, once | direct alone, in one turn | 200.70 (145.33-214.89) | 527.34 | 0.38
+the first 300 held-out families, once | direct alone, four a turn | 168.32 (147.94-210.49) | 531.36 | 0.18
+the first 300 held-out families, once | the ordinary client, with the cap | 276.97 (263.30-361.23) | 473.06 | 0.22
+the first 300 held-out families, once | the sum, then direct, all in one turn, with the cap | 608.98 (543.49-734.85) | 880.25 | 0.43
+the first 300 held-out families, once | the sum, then direct, four a turn, with the cap | 632.29 (594.11-839.88) | 970.96 | 0.39
+the first 300 held-out families, once | direct by region after the client, in one turn, with the cap | 409.49 (388.68-559.49) | 847.13 | 0.41
+the first 300 held-out families, once | direct by region after the client, four a turn, with the cap | 406.06 (386.43-567.24) | 850.10 | 0.26
+the first 300 held-out families, once | direct alone, in one turn, with the cap | 148.11 (141.62-206.85) | 527.41 | 0.37
+the first 300 held-out families, once | direct alone, four a turn, with the cap | 193.83 (145.67-209.41) | 531.19 | 0.18
+family 311 | the sum, then direct, all in one turn | 31.20 (25.81-34.45) | 39.82 | 0.17
+family 311 | direct alone, in one turn | 7.17 (6.27-9.34) | 16.87 | 0.16
+family 311 | direct alone, four a turn | 7.14 (5.93-9.14) | 16.96 | 0.11
+family 311 | the sum, then direct, all in one turn, with the cap | 22.56 (18.53-25.36) | 23.08 | 0.10
+family 311 | direct alone, in one turn, with the cap | 6.74 (5.83-9.54) | 16.87 | 0.16
+family 311 | direct alone, four a turn, with the cap | 8.42 (6.75-8.71) | 16.96 | 0.11
+the chain, 16 of 16 rows | the sum, then direct, all in one turn | 9.93 (7.43-11.12) | 12.40 | 0.12
+the chain, 16 of 16 rows | direct alone, in one turn | 3.21 (2.85-4.64) | 5.73 | 0.11
+the chain, 16 of 16 rows | direct alone, four a turn | 3.76 (2.80-4.72) | 5.77 | 0.09
+the chain, 16 of 16 rows | the sum, then direct, all in one turn, with the cap | 9.20 (7.98-11.19) | 12.41 | 0.12
+the chain, 16 of 16 rows | direct alone, in one turn, with the cap | 4.34 (3.28-4.97) | 5.73 | 0.11
+the chain, 16 of 16 rows | direct alone, four a turn, with the cap | 4.26 (3.24-4.75) | 5.78 | 0.09
+the chain, 15 of 16 rows | the sum, then direct, all in one turn | 10.67 (7.58-11.42) | 12.35 | 0.12
+the chain, 15 of 16 rows | direct alone, in one turn | 4.16 (2.90-4.79) | 5.68 | 0.11
+the chain, 15 of 16 rows | direct alone, four a turn | 4.02 (3.43-5.68) | 5.72 | 0.09
+the chain, 15 of 16 rows | the sum, then direct, all in one turn, with the cap | 10.30 (7.59-13.06) | 12.35 | 0.12
+the chain, 15 of 16 rows | direct alone, in one turn, with the cap | 4.08 (3.35-4.46) | 5.68 | 0.11
+the chain, 15 of 16 rows | direct alone, four a turn, with the cap | 4.17 (2.92-4.72) | 5.72 | 0.09
+9 blocks that all share, 511 of 512 rows | the sum, then direct, all in one turn | 245.27 (207.91-298.87) | 635.08 | 2.29
+9 blocks that all share, 511 of 512 rows | direct alone, in one turn | 132.59 (127.91-191.57) | 447.58 | 2.22
+9 blocks that all share, 511 of 512 rows | direct alone, four a turn | 105.47 (102.16-156.52) | 448.51 | 0.23
+9 blocks that all share, 511 of 512 rows | the sum, then direct, all in one turn, with the cap | 219.96 (204.47-299.50) | 635.09 | 2.30
+9 blocks that all share, 511 of 512 rows | direct alone, in one turn, with the cap | 134.34 (128.56-179.12) | 447.58 | 2.22
+9 blocks that all share, 511 of 512 rows | direct alone, four a turn, with the cap | 117.42 (103.19-158.69) | 448.51 | 0.23
+9 blocks without conditions, 512 of 512 rows | the sum, then direct, all in one turn | 3.80 (2.86-4.40) | 4.44 | 0.10
+9 blocks without conditions, 512 of 512 rows | direct alone, in one turn | 5.67 (3.48-6.09) | 11.33 | 0.13
+9 blocks without conditions, 512 of 512 rows | direct alone, four a turn | 5.47 (3.95-6.12) | 11.36 | 0.13
+9 blocks without conditions, 512 of 512 rows | the sum, then direct, all in one turn, with the cap | 3.96 (3.70-4.41) | 4.45 | 0.10
+9 blocks without conditions, 512 of 512 rows | direct alone, in one turn, with the cap | 2.06 (1.60-2.49) | 2.11 | 0.12
+9 blocks without conditions, 512 of 512 rows | direct alone, four a turn, with the cap | 2.01 (1.62-2.27) | 2.13 | 0.12
