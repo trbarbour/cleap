@@ -1,0 +1,2711 @@
+{
+ "bakery-100": {
+  "characters": 34734,
+  "text lines": {
+   "one": 1,
+   "lines": 101,
+   "narrow": 418
+  },
+  "places": 227,
+  "the same hover and range": {
+   "now, one": 227,
+   "now, lines": 227,
+   "now, narrow": 227,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 227
+  },
+  "the same definition": {
+   "now, one": 227,
+   "now, lines": 227,
+   "now, narrow": 227,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 227
+  },
+  "the same uses": {
+   "now, one": 5,
+   "now, lines": 5,
+   "now, narrow": 5,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 227,
+   "now, lines": 227,
+   "now, narrow": 227,
+   "blind, one": 227,
+   "blind, lines": 227,
+   "hidden, one": 227
+  },
+  "uses": {
+   "now, one": [
+    1,
+    103,
+    202,
+    203,
+    203
+   ],
+   "now, lines": [
+    1,
+    103,
+    202,
+    203,
+    203
+   ],
+   "now, narrow": [
+    1,
+    103,
+    202,
+    203,
+    203
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 18.2,
+   "now, lines": 18.5,
+   "now, narrow": 17.2,
+   "blind, one": 1.3,
+   "blind, lines": 0.5,
+   "hidden, one": 17.6
+  },
+  "memory MB": {
+   "now, one": 240,
+   "now, lines": 241,
+   "now, narrow": 237,
+   "blind, one": 241,
+   "blind, lines": 242,
+   "hidden, one": 241
+  },
+  "check ms after an edit": {
+   "now, one": [
+    1118,
+    1127,
+    1159,
+    1161,
+    1375,
+    1385
+   ],
+   "now, lines": [
+    927,
+    1011,
+    988,
+    1018,
+    988,
+    1027
+   ],
+   "now, narrow": [
+    1112,
+    1040,
+    943,
+    1031,
+    1067,
+    980
+   ],
+   "blind, one": [
+    866,
+    891,
+    968,
+    906,
+    1306,
+    1037
+   ],
+   "blind, lines": [
+    1013,
+    904,
+    860,
+    878,
+    1046,
+    1285
+   ],
+   "hidden, one": [
+    992,
+    958,
+    991,
+    1082,
+    1041,
+    1214
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    20,
+    20,
+    24,
+    21,
+    21,
+    22
+   ],
+   "now, lines": [
+    21,
+    21,
+    23,
+    25,
+    25,
+    23
+   ],
+   "now, narrow": [
+    19,
+    22,
+    22,
+    20,
+    25,
+    22
+   ],
+   "blind, one": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "blind, lines": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "hidden, one": [
+    23,
+    20,
+    19,
+    19,
+    19,
+    25
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 50 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 3"
+    ]
+   ]
+  }
+ },
+ "exams-10": {
+  "characters": 49766,
+  "text lines": {
+   "one": 1,
+   "lines": 145,
+   "narrow": 526
+  },
+  "places": 146,
+  "the same hover and range": {
+   "now, one": 146,
+   "now, lines": 146,
+   "now, narrow": 146,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 146
+  },
+  "the same definition": {
+   "now, one": 146,
+   "now, lines": 146,
+   "now, narrow": 146,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 146
+  },
+  "the same uses": {
+   "now, one": 5,
+   "now, lines": 5,
+   "now, narrow": 5,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 146,
+   "now, lines": 146,
+   "now, narrow": 146,
+   "blind, one": 146,
+   "blind, lines": 146,
+   "hidden, one": 146
+  },
+  "uses": {
+   "now, one": [
+    1,
+    219,
+    218,
+    561,
+    291
+   ],
+   "now, lines": [
+    1,
+    219,
+    218,
+    561,
+    291
+   ],
+   "now, narrow": [
+    1,
+    219,
+    218,
+    561,
+    291
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 27.5,
+   "now, lines": 28.0,
+   "now, narrow": 28.9,
+   "blind, one": 1.4,
+   "blind, lines": 0.6,
+   "hidden, one": 28.3
+  },
+  "memory MB": {
+   "now, one": 241,
+   "now, lines": 240,
+   "now, narrow": 241,
+   "blind, one": 237,
+   "blind, lines": 239,
+   "hidden, one": 242
+  },
+  "check ms after an edit": {
+   "now, one": [
+    2527,
+    2342,
+    2513,
+    2921,
+    2394,
+    2931
+   ],
+   "now, lines": [
+    2121,
+    1890,
+    2112,
+    3120,
+    1979,
+    2085
+   ],
+   "now, narrow": [
+    1931,
+    1892,
+    1917,
+    2031,
+    2013,
+    1887
+   ],
+   "blind, one": [
+    1781,
+    1907,
+    1864,
+    1990,
+    1860,
+    1864
+   ],
+   "blind, lines": [
+    1840,
+    1759,
+    1957,
+    2010,
+    1934,
+    2011
+   ],
+   "hidden, one": [
+    1986,
+    1918,
+    1994,
+    2686,
+    2277,
+    1928
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    28,
+    31,
+    26,
+    38,
+    32,
+    33
+   ],
+   "now, lines": [
+    38,
+    30,
+    33,
+    44,
+    28,
+    31
+   ],
+   "now, narrow": [
+    32,
+    30,
+    30,
+    34,
+    34,
+    34
+   ],
+   "blind, one": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "blind, lines": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "hidden, one": [
+    28,
+    26,
+    28,
+    39,
+    26,
+    23
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant -11"
+    ]
+   ]
+  }
+ },
+ "exams-13": {
+  "characters": 146966,
+  "text lines": {
+   "one": 1,
+   "lines": 265,
+   "narrow": 1516
+  },
+  "places": 156,
+  "the same hover and range": {
+   "now, one": 156,
+   "now, lines": 156,
+   "now, narrow": 156,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 156
+  },
+  "the same definition": {
+   "now, one": 156,
+   "now, lines": 156,
+   "now, narrow": 156,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 156
+  },
+  "the same uses": {
+   "now, one": 5,
+   "now, lines": 5,
+   "now, narrow": 5,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 156,
+   "now, lines": 156,
+   "now, narrow": 156,
+   "blind, one": 156,
+   "blind, lines": 156,
+   "hidden, one": 156
+  },
+  "uses": {
+   "now, one": [
+    1,
+    399,
+    398,
+    1215,
+    531
+   ],
+   "now, lines": [
+    1,
+    399,
+    398,
+    1215,
+    531
+   ],
+   "now, narrow": [
+    1,
+    399,
+    398,
+    1215,
+    531
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 98.9,
+   "now, lines": 91.2,
+   "now, narrow": 95.3,
+   "blind, one": 2.5,
+   "blind, lines": 0.5,
+   "hidden, one": 85.7
+  },
+  "memory MB": {
+   "now, one": 456,
+   "now, lines": 450,
+   "now, narrow": 458,
+   "blind, one": 447,
+   "blind, lines": 440,
+   "hidden, one": 461
+  },
+  "check ms after an edit": {
+   "now, one": [
+    8154,
+    7260,
+    7354,
+    7454,
+    7160,
+    7552
+   ],
+   "now, lines": [
+    4603,
+    4495,
+    4694,
+    4508,
+    4495,
+    4667
+   ],
+   "now, narrow": [
+    4862,
+    4424,
+    4876,
+    4583,
+    4508,
+    4574
+   ],
+   "blind, one": [
+    4603,
+    4255,
+    4415,
+    4457,
+    4245,
+    4301
+   ],
+   "blind, lines": [
+    4353,
+    4617,
+    4488,
+    4654,
+    4148,
+    4618
+   ],
+   "hidden, one": [
+    5154,
+    4682,
+    5025,
+    4775,
+    4517,
+    4583
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    87,
+    79,
+    81,
+    64,
+    79,
+    72
+   ],
+   "now, lines": [
+    85,
+    66,
+    73,
+    75,
+    87,
+    77
+   ],
+   "now, narrow": [
+    78,
+    62,
+    67,
+    69,
+    63,
+    80
+   ],
+   "blind, one": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "blind, lines": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "hidden, one": [
+    74,
+    55,
+    63,
+    54,
+    56,
+    60
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ]
+  }
+ },
+ "dense-5-60": {
+  "characters": 18757,
+  "text lines": {
+   "one": 1,
+   "lines": 60,
+   "narrow": 206
+  },
+  "places": 152,
+  "the same hover and range": {
+   "now, one": 152,
+   "now, lines": 152,
+   "now, narrow": 152,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 152
+  },
+  "the same definition": {
+   "now, one": 152,
+   "now, lines": 152,
+   "now, narrow": 152,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 152
+  },
+  "the same uses": {
+   "now, one": 4,
+   "now, lines": 4,
+   "now, narrow": 4,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 152,
+   "now, lines": 152,
+   "now, narrow": 152,
+   "blind, one": 152,
+   "blind, lines": 152,
+   "hidden, one": 152
+  },
+  "uses": {
+   "now, one": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "now, lines": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "now, narrow": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 7.2,
+   "now, lines": 7.6,
+   "now, narrow": 7.3,
+   "blind, one": 0.7,
+   "blind, lines": 0.4,
+   "hidden, one": 7.0
+  },
+  "memory MB": {
+   "now, one": 200,
+   "now, lines": 203,
+   "now, narrow": 198,
+   "blind, one": 203,
+   "blind, lines": 204,
+   "hidden, one": 200
+  },
+  "check ms after an edit": {
+   "now, one": [
+    1247,
+    1223,
+    1269,
+    1256,
+    1278,
+    1288
+   ],
+   "now, lines": [
+    1202,
+    1170,
+    1198,
+    1218,
+    1231,
+    1231
+   ],
+   "now, narrow": [
+    1194,
+    1191,
+    1203,
+    1267,
+    1251,
+    1241
+   ],
+   "blind, one": [
+    1118,
+    1133,
+    1181,
+    1178,
+    1217,
+    1230
+   ],
+   "blind, lines": [
+    1109,
+    1119,
+    1214,
+    1160,
+    1181,
+    1176
+   ],
+   "hidden, one": [
+    1157,
+    1196,
+    1214,
+    1239,
+    1321,
+    1319
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    9,
+    150,
+    11,
+    11,
+    13,
+    11
+   ],
+   "now, lines": [
+    10,
+    150,
+    11,
+    12,
+    13,
+    12
+   ],
+   "now, narrow": [
+    11,
+    151,
+    13,
+    12,
+    13,
+    12
+   ],
+   "blind, one": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "blind, lines": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "hidden, one": [
+    10,
+    149,
+    9,
+    10,
+    11,
+    10
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [5, 12, 7, 1, 6, 19, 0, 6, 0, 10, 18, 11, 14, 14, 9, 4, 5, 7, 0, 0, 19, 9, 1, 6, 8, 10, 5, 5, 9, 0, 6, 9, 8, 0, 1, 8, 4, 0, 24, 5, 10, 0, 19, 0, 11, 2, 12, 0, 18, 34, 6, 9, 10, 9, 0, 0, 7, 20, 17, 15, 5, 0, 12, 19, 6, 2, 1, 3, 2, 15, 6, 1, 7, 9, 16, 5, 0, 4, 24, 15] with the constant 66"
+    ]
+   ]
+  }
+ },
+ "dense-25-60": {
+  "characters": 21375,
+  "text lines": {
+   "one": 1,
+   "lines": 60,
+   "narrow": 235
+  },
+  "places": 167,
+  "the same hover and range": {
+   "now, one": 167,
+   "now, lines": 167,
+   "now, narrow": 167,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 167
+  },
+  "the same definition": {
+   "now, one": 167,
+   "now, lines": 167,
+   "now, narrow": 167,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 167
+  },
+  "the same uses": {
+   "now, one": 4,
+   "now, lines": 4,
+   "now, narrow": 4,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 167,
+   "now, lines": 167,
+   "now, narrow": 167,
+   "blind, one": 167,
+   "blind, lines": 167,
+   "hidden, one": 167
+  },
+  "uses": {
+   "now, one": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "now, lines": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "now, narrow": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 8.7,
+   "now, lines": 8.9,
+   "now, narrow": 7.5,
+   "blind, one": 0.8,
+   "blind, lines": 0.5,
+   "hidden, one": 7.7
+  },
+  "memory MB": {
+   "now, one": 214,
+   "now, lines": 214,
+   "now, narrow": 210,
+   "blind, one": 213,
+   "blind, lines": 215,
+   "hidden, one": 211
+  },
+  "check ms after an edit": {
+   "now, one": [
+    1772,
+    1708,
+    1704,
+    1709,
+    1920,
+    1801
+   ],
+   "now, lines": [
+    1693,
+    1810,
+    1664,
+    1641,
+    2230,
+    1705
+   ],
+   "now, narrow": [
+    1661,
+    1696,
+    1690,
+    1693,
+    1800,
+    1690
+   ],
+   "blind, one": [
+    1615,
+    1623,
+    1638,
+    1589,
+    1653,
+    1635
+   ],
+   "blind, lines": [
+    1618,
+    1632,
+    1651,
+    1651,
+    1819,
+    1657
+   ],
+   "hidden, one": [
+    1674,
+    1671,
+    1661,
+    1645,
+    1690,
+    1694
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    11,
+    11,
+    12,
+    10,
+    12,
+    16
+   ],
+   "now, lines": [
+    11,
+    11,
+    12,
+    12,
+    13,
+    17
+   ],
+   "now, narrow": [
+    11,
+    11,
+    12,
+    13,
+    14,
+    16
+   ],
+   "blind, one": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "blind, lines": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "hidden, one": [
+    10,
+    10,
+    11,
+    11,
+    10,
+    15
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [14, 46, 48, 33, 55, 76, 30, 10, 32, 77, 30, 36, 43, 44, 14, 52, 30, 35, 20, 33, 30, 40, 27, 36, 45, 72, 38, 53, 49, 36, 27, 58, 15, 58, 53, 65, 44, 45, 51, 25, 34, 35, 30, 13, 40, 21, 66, 26, 32, 64, 24, 47, 47, 53, 46, 29, 58, 32, 45, 16, 34, 32, 36, 30, 58, 62, 34, 35, 52, 56, 61, 52, 48, 33, 29, 28, 38, 41, 58, 42] with the constant 67"
+    ]
+   ]
+  }
+ },
+ "dense-50-60": {
+  "characters": 23350,
+  "text lines": {
+   "one": 1,
+   "lines": 60,
+   "narrow": 257
+  },
+  "places": 172,
+  "the same hover and range": {
+   "now, one": 172,
+   "now, lines": 172,
+   "now, narrow": 172,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 172
+  },
+  "the same definition": {
+   "now, one": 172,
+   "now, lines": 172,
+   "now, narrow": 172,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 172
+  },
+  "the same uses": {
+   "now, one": 4,
+   "now, lines": 4,
+   "now, narrow": 4,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 172,
+   "now, lines": 172,
+   "now, narrow": 172,
+   "blind, one": 172,
+   "blind, lines": 172,
+   "hidden, one": 172
+  },
+  "uses": {
+   "now, one": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "now, lines": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "now, narrow": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 8.5,
+   "now, lines": 7.2,
+   "now, narrow": 7.7,
+   "blind, one": 0.7,
+   "blind, lines": 0.4,
+   "hidden, one": 7.0
+  },
+  "memory MB": {
+   "now, one": 221,
+   "now, lines": 221,
+   "now, narrow": 220,
+   "blind, one": 227,
+   "blind, lines": 225,
+   "hidden, one": 220
+  },
+  "check ms after an edit": {
+   "now, one": [
+    2092,
+    2114,
+    2238,
+    2114,
+    2161,
+    2573
+   ],
+   "now, lines": [
+    2372,
+    2083,
+    2036,
+    2053,
+    2078,
+    2110
+   ],
+   "now, narrow": [
+    2072,
+    2054,
+    2308,
+    2130,
+    2192,
+    2352
+   ],
+   "blind, one": [
+    2058,
+    2009,
+    1998,
+    2032,
+    2391,
+    1999
+   ],
+   "blind, lines": [
+    2002,
+    2026,
+    2064,
+    2170,
+    2105,
+    2048
+   ],
+   "hidden, one": [
+    2186,
+    2056,
+    2076,
+    2084,
+    2416,
+    2124
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    12,
+    11,
+    11,
+    11,
+    12,
+    10
+   ],
+   "now, lines": [
+    12,
+    13,
+    11,
+    12,
+    12,
+    12
+   ],
+   "now, narrow": [
+    13,
+    11,
+    13,
+    11,
+    11,
+    10
+   ],
+   "blind, one": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "blind, lines": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "hidden, one": [
+    11,
+    12,
+    11,
+    10,
+    12,
+    10
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 30 is the first that doesn't follow: what follows is another row: [67, 75, 108, 83, 58, 124, 67, 58, 84, 98, 106, 62, 101, 74, 64, 90, 45, 81, 78, 70, 55, 105, 80, 76, 58, 78, 95, 66, 64, 69, 70, 68, 86, 64, 61, 71, 117, 64, 75, 70, 84, 76, 60, 73, 77, 111, 104, 96, 78, 66, 86, 68, 91, 88, 88, 91, 54, 86, 56, 100, 76, 74, 67, 76, 64, 67, 65, 65, 69, 62, 86, 89, 109, 85, 78, 106, 108, 85, 123, 69] with the constant 72"
+    ]
+   ]
+  }
+ },
+ "dense-100-60": {
+  "characters": 25224,
+  "text lines": {
+   "one": 1,
+   "lines": 60,
+   "narrow": 281
+  },
+  "places": 173,
+  "the same hover and range": {
+   "now, one": 173,
+   "now, lines": 173,
+   "now, narrow": 173,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 173
+  },
+  "the same definition": {
+   "now, one": 173,
+   "now, lines": 173,
+   "now, narrow": 173,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 173
+  },
+  "the same uses": {
+   "now, one": 4,
+   "now, lines": 4,
+   "now, narrow": 4,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 173,
+   "now, lines": 173,
+   "now, narrow": 173,
+   "blind, one": 173,
+   "blind, lines": 173,
+   "hidden, one": 173
+  },
+  "uses": {
+   "now, one": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "now, lines": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "now, narrow": [
+    1,
+    121,
+    122,
+    121
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 7.4,
+   "now, lines": 6.6,
+   "now, narrow": 7.3,
+   "blind, one": 0.7,
+   "blind, lines": 0.5,
+   "hidden, one": 6.9
+  },
+  "memory MB": {
+   "now, one": 236,
+   "now, lines": 238,
+   "now, narrow": 236,
+   "blind, one": 240,
+   "blind, lines": 238,
+   "hidden, one": 238
+  },
+  "check ms after an edit": {
+   "now, one": [
+    2657,
+    2649,
+    2716,
+    2795,
+    2849,
+    2818
+   ],
+   "now, lines": [
+    2571,
+    2577,
+    2687,
+    2963,
+    2718,
+    2785
+   ],
+   "now, narrow": [
+    2592,
+    2580,
+    2610,
+    3787,
+    2805,
+    3063
+   ],
+   "blind, one": [
+    2486,
+    2528,
+    2619,
+    2685,
+    2634,
+    2672
+   ],
+   "blind, lines": [
+    2529,
+    2562,
+    2564,
+    2583,
+    2650,
+    2763
+   ],
+   "hidden, one": [
+    2584,
+    2728,
+    2661,
+    2727,
+    2900,
+    2686
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    11,
+    13,
+    12,
+    11,
+    12,
+    14
+   ],
+   "now, lines": [
+    11,
+    11,
+    11,
+    17,
+    11,
+    13
+   ],
+   "now, narrow": [
+    10,
+    10,
+    11,
+    13,
+    12,
+    13
+   ],
+   "blind, one": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "blind, lines": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "hidden, one": [
+    9,
+    11,
+    12,
+    10,
+    12,
+    12
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused, but the reason can't be read:"
+    ]
+   ]
+  }
+ },
+ "dense-25-30": {
+  "characters": 10301,
+  "text lines": {
+   "one": 1,
+   "lines": 30,
+   "narrow": 115
+  },
+  "places": 159,
+  "the same hover and range": {
+   "now, one": 159,
+   "now, lines": 159,
+   "now, narrow": 159,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 159
+  },
+  "the same definition": {
+   "now, one": 159,
+   "now, lines": 159,
+   "now, narrow": 159,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 159
+  },
+  "the same uses": {
+   "now, one": 4,
+   "now, lines": 4,
+   "now, narrow": 4,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 159,
+   "now, lines": 159,
+   "now, narrow": 159,
+   "blind, one": 159,
+   "blind, lines": 159,
+   "hidden, one": 159
+  },
+  "uses": {
+   "now, one": [
+    1,
+    61,
+    62,
+    61
+   ],
+   "now, lines": [
+    1,
+    61,
+    62,
+    61
+   ],
+   "now, narrow": [
+    1,
+    61,
+    62,
+    61
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 4.1,
+   "now, lines": 4.0,
+   "now, narrow": 4.0,
+   "blind, one": 0.6,
+   "blind, lines": 0.5,
+   "hidden, one": 3.8
+  },
+  "memory MB": {
+   "now, one": 202,
+   "now, lines": 202,
+   "now, narrow": 203,
+   "blind, one": 202,
+   "blind, lines": 203,
+   "hidden, one": 201
+  },
+  "check ms after an edit": {
+   "now, one": [
+    1022,
+    1014,
+    1054,
+    986,
+    1049,
+    984
+   ],
+   "now, lines": [
+    1165,
+    982,
+    1022,
+    977,
+    1017,
+    992
+   ],
+   "now, narrow": [
+    1094,
+    994,
+    970,
+    989,
+    991,
+    1112
+   ],
+   "blind, one": [
+    971,
+    956,
+    969,
+    950,
+    983,
+    988
+   ],
+   "blind, lines": [
+    995,
+    1220,
+    977,
+    930,
+    951,
+    952
+   ],
+   "hidden, one": [
+    969,
+    988,
+    1018,
+    1009,
+    1137,
+    993
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "now, lines": [
+    6,
+    7,
+    7,
+    8,
+    8,
+    6
+   ],
+   "now, narrow": [
+    6,
+    7,
+    7,
+    6,
+    7,
+    7
+   ],
+   "blind, one": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "blind, lines": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "hidden, one": [
+    6,
+    6,
+    6,
+    5,
+    7,
+    5
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 15 is the first that doesn't follow: what follows is another row: [19, 21, 17, 19, 24, 20, 28, 13, 18, 24, 31, 34, 12, 12, 40, 46, 14, 20, 12, 32, 23, 15, 23, 29, 14, 38, 27, 30, 37, 0, 16, 17, 26, 38, 0, 40, 31, 18, 28, 23, 24, 22, 9, 20, 27, 17, 7, 21, 9, 16, 15, 13, 17, 16, 24, 28, 62, 12, 6, 8, 26, 27, 19, 21, 10, 9, 19, 14, 22, 25, 14, 2, 28, 11, 22, 12, 28, 4, 16, 37] with the constant 38"
+    ]
+   ]
+  }
+ },
+ "dense-25-120": {
+  "characters": 46527,
+  "text lines": {
+   "one": 1,
+   "lines": 120,
+   "narrow": 506
+  },
+  "places": 175,
+  "the same hover and range": {
+   "now, one": 175,
+   "now, lines": 175,
+   "now, narrow": 175,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 175
+  },
+  "the same definition": {
+   "now, one": 175,
+   "now, lines": 175,
+   "now, narrow": 175,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 175
+  },
+  "the same uses": {
+   "now, one": 4,
+   "now, lines": 4,
+   "now, narrow": 4,
+   "blind, one": 0,
+   "blind, lines": 0,
+   "hidden, one": 0
+  },
+  "places with a hover": {
+   "now, one": 175,
+   "now, lines": 175,
+   "now, narrow": 175,
+   "blind, one": 175,
+   "blind, lines": 175,
+   "hidden, one": 175
+  },
+  "uses": {
+   "now, one": [
+    1,
+    241,
+    242,
+    241
+   ],
+   "now, lines": [
+    1,
+    241,
+    242,
+    241
+   ],
+   "now, narrow": [
+    1,
+    241,
+    242,
+    241
+   ],
+   "blind, one": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "blind, lines": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "hidden, one": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "hover ms, median": {
+   "now, one": 18.8,
+   "now, lines": 16.5,
+   "now, narrow": 17.8,
+   "blind, one": 1.3,
+   "blind, lines": 0.5,
+   "hidden, one": 18.0
+  },
+  "memory MB": {
+   "now, one": 231,
+   "now, lines": 228,
+   "now, narrow": 229,
+   "blind, one": 243,
+   "blind, lines": 233,
+   "hidden, one": 233
+  },
+  "check ms after an edit": {
+   "now, one": [
+    3665,
+    3559,
+    3501,
+    3450,
+    3490,
+    3532
+   ],
+   "now, lines": [
+    3313,
+    3225,
+    3400,
+    3197,
+    3323,
+    3282
+   ],
+   "now, narrow": [
+    3304,
+    3317,
+    3365,
+    3180,
+    3438,
+    3229
+   ],
+   "blind, one": [
+    3256,
+    3309,
+    3375,
+    3263,
+    3280,
+    3128
+   ],
+   "blind, lines": [
+    3191,
+    3255,
+    3140,
+    3300,
+    3207,
+    3127
+   ],
+   "hidden, one": [
+    3502,
+    3462,
+    3377,
+    3426,
+    3386,
+    3354
+   ]
+  },
+  "first hover ms after an edit": {
+   "now, one": [
+    173,
+    20,
+    22,
+    22,
+    20,
+    22
+   ],
+   "now, lines": [
+    181,
+    21,
+    23,
+    22,
+    23,
+    20
+   ],
+   "now, narrow": [
+    170,
+    20,
+    23,
+    22,
+    21,
+    20
+   ],
+   "blind, one": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "blind, lines": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "hidden, one": [
+    173,
+    17,
+    20,
+    17,
+    17,
+    30
+   ]
+  },
+  "right, wrong, right, wrong then right, right then wrong": {
+   "now, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ]
+   ],
+   "now, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ]
+   ],
+   "now, narrow": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ]
+   ],
+   "blind, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ]
+   ],
+   "blind, lines": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ]
+   ],
+   "hidden, one": [
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "# asked: asked.t: there is no result at this input"
+    ],
+    [
+     "#: this evidence is refused: line 60 is the first that doesn't follow: what follows is another row: [88, 92, 37, 56, 86, 84, 56, 87, 119, 85, 48, 94, 95, 79, 70, 55, 84, 60, 51, 86, 62, 105, 95, 131, 90, 72, 80, 65, 39, 81, 77, 91, 64, 70, 42, 96, 85, 61, 53, 68, 74, 73, 57, 63, 78, 78, 56, 122, 79, 96, 71, 61, 73, 118, 88, 52, 83, 64, 63, 105, 75, 62, 78, 76, 85, 66, 100, 77, 61, 62, 67, 101, 80, 72, 135, 126, 75, 56, 72, 86] with the constant 110"
+    ]
+   ]
+  }
+ }
+}
