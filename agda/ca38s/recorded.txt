@@ -1,0 +1,87 @@
+after CA35S's client without probes, and with all pairs and triples that are needed. mean width: of the limits, highest less lowest
+
+held out, of 3000: 1114 families in which only fours are lacking. 773 have a five with a positive bound
+way | number known without direct solves | mean width then | known with 40 | pairs and triples | fours | direct solves | all solves
+CA37R, the first five | 295 | 2.48 | 459 | 48641 | 2189 | 52732 | 103562
+no certificates | 208 | 2.53 | 423 | 48641 | 17324 | 56207 | 122172
+1 certificate | 295 | 2.48 | 459 | 48641 | 2189 | 52732 | 103562
+4 certificates | 325 | 2.42 | 481 | 48641 | 2189 | 51107 | 101937
+16 certificates | 358 | 2.37 | 503 | 48641 | 2189 | 49320 | 100150
+64 certificates | 374 | 2.34 | 516 | 48641 | 2189 | 48453 | 99283
+all certificates | 374 | 2.34 | 516 | 48641 | 2189 | 48453 | 99283
+no fours, no evidence, region by region | 0 | 3.06 | 360 | 48641 | 0 | 63542 | 112183
+direct counting alone | 0 | 52.39 | 356 | 0 | 0 | 63595 | 63595
+limits before direct counting, against those with all fours: 1 certificate 50 wider, 119 narrower; 4 certificates 50 wider, 158 narrower; 16 certificates 50 wider, 197 narrower; 64 certificates 50 wider, 213 narrower; all certificates 50 wider, 213 narrower
+different fives, and the best pivots' totals: 1 certificate 773, 973; 4 certificates 1461, 1879; 16 certificates 2562, 3101; 64 certificates 3522, 4033; all certificates 3667, 4117
+
+dense, of 400: 371 families in which only fours are lacking. 370 have a five with a positive bound
+way | number known without direct solves | mean width then | known with 40 | pairs and triples | fours | direct solves | all solves
+CA37R, the first five | 0 | 8.45 | 3 | 50717 | 31 | 66149 | 116897
+no certificates | 0 | 8.45 | 3 | 50717 | 65034 | 66149 | 181900
+1 certificate | 0 | 8.45 | 3 | 50717 | 31 | 66149 | 116897
+4 certificates | 0 | 8.44 | 3 | 50717 | 31 | 66149 | 116897
+16 certificates | 0 | 8.44 | 3 | 50717 | 31 | 66149 | 116897
+64 certificates | 1 | 8.44 | 4 | 50717 | 31 | 66071 | 116819
+all certificates | 3 | 8.42 | 5 | 50717 | 31 | 65980 | 116728
+no fours, no evidence, region by region | 0 | 8.46 | 3 | 50717 | 0 | 66149 | 116866
+direct counting alone | 0 | 151.83 | 3 | 0 | 0 | 66169 | 66169
+limits before direct counting, against those with all fours: 1 certificate 0 wider, 0 narrower; 4 certificates 0 wider, 1 narrower; 16 certificates 0 wider, 1 narrower; 64 certificates 0 wider, 2 narrower; all certificates 0 wider, 5 narrower
+different fives, and the best pivots' totals: 1 certificate 370, 1325; 4 certificates 1158, 3886; 16 certificates 3519, 10303; 64 certificates 11730, 24842; all certificates 38803, 55042
+
+gathered in several turns as in one: 389
+small budgets, the last turn goes on with the sum: 135
+small budgets, the last turn gathers more: 20
+small budgets, the last turn counts directly: 228
+
+one request each, with enough for direct counting
+request | blocks | the number | way | entries | best pivot | limits before direct counting | fours | direct solves
+the chain, five share one tuple | 5 | 16 | CA37R, the first five | - | 0 | 15 to 18 | 5 | 26
+the chain, five share one tuple | 5 | 16 | 16 certificates | 0 | 0 | 15 to 18 | 5 | 26
+the chain, five share one tuple | 5 | 16 | all certificates | 0 | 0 | 15 to 18 | 5 | 26
+the chain, five share nothing | 5 | 15 | CA37R, the first five | - | 0 | 15 to 18 | 5 | 26
+the chain, five share nothing | 5 | 15 | 16 certificates | 0 | 0 | 15 to 18 | 5 | 26
+the chain, five share nothing | 5 | 15 | all certificates | 0 | 0 | 15 to 18 | 5 | 26
+family 311 | 8 | 32 | CA37R, the first five | - | 0 | 32 to 33 | 9 | 63
+family 311 | 8 | 32 | 16 certificates | 0 | 0 | 32 to 33 | 9 | 63
+family 311 | 8 | 32 | all certificates | 0 | 0 | 32 to 33 | 9 | 63
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | CA37R, the first five | - | 0 | 80 to 80 | 0 | 0
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | 16 certificates | 0 | 0 | 80 to 80 | 0 | 0
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | all certificates | 0 | 0 | 80 to 80 | 0 | 0
+one ring of four | 4 | 7 | CA37R, the first five | - | 0 | 7 to 7 | 1 | 0
+one ring of four | 4 | 7 | 16 certificates | 0 | 0 | 7 to 7 | 1 | 0
+one ring of four | 4 | 7 | all certificates | 0 | 0 | 7 to 7 | 1 | 0
+12 rings | 48 | 84 | CA37R, the first five | - | 0 | 84 to 84 | 12 | 0
+12 rings | 48 | 84 | 16 certificates | 0 | 0 | 84 to 84 | 12 | 0
+12 rings | 48 | 84 | all certificates | 0 | 0 | 84 to 84 | 12 | 0
+12 fives in which four share something | 60 | 96 | CA37R, the first five | - | 0 | 96 to 96 | 0 | 0
+12 fives in which four share something | 60 | 96 | 16 certificates | 0 | 0 | 96 to 96 | 0 | 0
+12 fives in which four share something | 60 | 96 | all certificates | 0 | 0 | 96 to 96 | 0 | 0
+16 fours with a common triple | 19 | 112 | CA37R, the first five | - | 0 | 112 to 112 | 16 | 0
+16 fours with a common triple | 19 | 112 | 16 certificates | 0 | 0 | 112 to 112 | 16 | 0
+16 fours with a common triple | 19 | 112 | all certificates | 0 | 0 | 112 to 112 | 16 | 0
+the same with long hidden names | 19 | 112 | CA37R, the first five | - | 0 | 112 to 112 | 16 | 0
+the same with long hidden names | 19 | 112 | 16 certificates | 0 | 0 | 112 to 112 | 16 | 0
+the same with long hidden names | 19 | 112 | all certificates | 0 | 0 | 112 to 112 | 16 | 0
+7 blocks that all share something | 7 | 127 | CA37R, the first five | - | 0 | 112 to 176 | 35 | 120
+7 blocks that all share something | 7 | 127 | 16 certificates | 0 | 0 | 112 to 176 | 35 | 120
+7 blocks that all share something | 7 | 127 | all certificates | 0 | 0 | 112 to 176 | 35 | 120
+9 blocks that all share something | 9 | 511 | CA37R, the first five | - | 0 | 448 to 832 | 126 | 502
+9 blocks that all share something | 9 | 511 | 16 certificates | 0 | 0 | 448 to 832 | 126 | 502
+9 blocks that all share something | 9 | 511 | all certificates | 0 | 0 | 448 to 832 | 126 | 502
+11 blocks that all share something | 11 | 2047 | CA37R, the first five | - | 0 | 1792 to 3840 | 330 | 2036
+11 blocks that all share something | 11 | 2047 | 16 certificates | 0 | 0 | 1792 to 3840 | 330 | 2036
+11 blocks that all share something | 11 | 2047 | all certificates | 0 | 0 | 1792 to 3840 | 330 | 2036
+
+refused: 6 malformed requests
+
+inner work for these 300 dense and held-out families together: joins of two blocks, conditions that the solver takes in, numbers read by the scan, notes in the book
+way | joins | conditions | read | notes
+CA37R, the first five | 63573 | 720786 | 14740 | 0
+no certificates | 77764 | 969239 | 0 | 0
+1 certificate | 63573 | 720786 | 14740 | 241
+4 certificates | 63328 | 717765 | 31874 | 1609
+16 certificates | 63146 | 715458 | 55284 | 10555
+64 certificates | 62889 | 711952 | 66656 | 83394
+all certificates | 62889 | 711952 | 66656 | 2460783
+no fours, no evidence, region by region | 64152 | 733375 | 0 | 0
+direct counting alone | 29206 | 449425 | 0 | 0
