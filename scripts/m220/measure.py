@@ -123,7 +123,8 @@ def tables(out: Path) -> None:
         print(f"a check accepted with `share` and not with `spare`: {named(gone)}")
         stop += ["accepts_mono"] * bool(gone)
         pairs = [(M212.used(b) - M212.used(a), sum(M212.share(b, p) for p in of(b, "found")), k, n) for k, n in runs for a, b in [(at[k, n, "share"], at[k, n, "spare"])] if not checked(b)]
-        most = max(pairs, key=lambda p: p[0] - p[1])
+        # In `near` every check is accepted with `spare`, so there is none.
+        most = max(pairs, key=lambda p: p[0] - p[1], default=(0, 0, "no run", 0))
         print(f"more than `share` and an equal part for each found result, thousand heartbeats, at most: {(most[0] - most[1]) / 1000:.0f} ({most[2]} at {most[3]:,})")
         stop += ["ran_spare"] * (most[0] - most[1] > NOISE)
         cost = [(d / (n * 1000), k, n) for d, e, k, n in pairs if e and d > NOISE]

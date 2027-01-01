@@ -80,11 +80,15 @@ has a result: 0, by alternative 1 of 8, with x5 = 9, x4 = 1, x3 = 0, x2 = 0, x1 
 #guard_msgs in
 run_elab do told spare 11000 (← `(fall.replyAny (Request.any (fall.input 1)) runF))
 
-/-! With still less, two parts aren't enough, and the table has too little with any rule. -/
+/-! With still less, two parts aren't enough either, and the table has too little with any rule. -/
 
-/-- info: table: Lean's heartbeat limit (6000) -/
+/--
+info: search 0: yes
+found 0: the fast way used up its share of Lean's heartbeat limit, while what the search found was checked
+table: Lean's heartbeat limit (7500)
+-/
 #guard_msgs in
-run_elab do told spare 6000 (← `(fall.replyAny (Request.any (fall.input 1)) runF))
+run_elab do told spare 7500 (← `(fall.replyAny (Request.any (fall.input 1)) runF))
 
 /-! ## The second reading
 
