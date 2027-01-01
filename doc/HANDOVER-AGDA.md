@@ -1,14 +1,18 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA37
+
+[CA37 review](REVIEW-AGDA-CA37.md) · [CA38 and CAF25 briefs](TASK-AGDA-CA38.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
+
+- **Basis.** [Main through #1699](https://github.com/trbarbour/cleap/tree/ee6f58ca95016c5ff6ebb078d4919f7ee78657e3) contains #1637, CA37A–T, CAF24, CAU1’s recovery exercise and I50. Tim chose on 31 December to keep displays fixed while searches are stored. Keep the owner, envelope and restart studies private. Keep Client as default, GivenAmount and Certified opt-in. CA37P needs no interface change.
+- **Counting.** Read CA37E §5 alongside CA36R. Of the 906, 905 genuinely overlap, four of those in a different group. Family 311 has no such overlap. CA37F §2 and Anchor’s opening comment reverse the inequality. The code proves a lower bound on the common count. Test the [universe cap and pivot bound](REVIEW-AGDA-CA37.md#two-bounds-to-try-first). Compare direct and short-prefix routes over the full sample before recommending a named option. Unique direct subset payments still need a proof.
+- **Callers.** CA37Q’s z ≥ 16 strategy is measured on one bundle. Check fresh workloads and dependence on private names. Keep the intersection of published intervals and reserve rotation for fairness. CA37T assumes the right search, layout and displayed number. A stop within a multi-page command still needs proof.
+- **Dispatch.** Prioritise D, E, F, G, K, A, I and CAF25. Nine more independent starts. [Q–T](TASK-AGDA-CA38.md#after-landing) require named results. Check local assignments including CA23L. Reserve CAU1. Claude chooses concurrency and merges.
+- **CI.** Keep fourteen study jobs and three roots shares. Look again at 3,900 files or 1,600 seconds on a study job or share. Trial progress logging privately. Follow [I50](trace/I50.md) and CHECKS rule 5 for eligible study scripts. Full CI still runs on shared landings.
+
 ## Checkpoint after CA36
 
-[CA36 review](REVIEW-AGDA-CA36.md) · [CA37 and CAF24 briefs](TASK-AGDA-CA37.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
-
-- **Basis.** [Main through #1632](https://github.com/trbarbour/cleap/tree/d9903a84b871aaf2d4d1d959928b16f54725d6b1) contains #1571, CA36A–T, CAF23, I48 and #1595. Client remains the default, GivenAmount and Certified opt-in. Defer changing GivenAmount for initial answers. Keep saved row displays fixed today. Recommend a named envelope before a real cross-release application, subject to Tim’s decision.
-- **Counting correction.** [A named five](REVIEW-AGDA-CA36.md#a-named-five-is-a-question) proves each four has a witness. These may differ. In my regeneration, 1,542 families triggered this standalone test and 1,541 had a common row in some five. Family 311 separates them. Check the client-first 906 separately. A pair anchor and three triple counts detected 1,395 true cases with full information. Verify savings and the cost of weaker bounds. Keep the direct counter private and budgeted.
-- **Callers.** CA36Q preserves earlier successes. Selection at bound 40 allocated over 4 GB. Pruning can lose even with a shared selection. Keep helpers explicit. CA36S improves frequent regional reads. Intersect published limits over time. CA36K shows that changing the greedy plan can hide a better upper bound.
-- **Dispatch.** Prioritise E, F, A, D, I, K, G and CAF24. Nine more independent starts. [Q–T](TASK-AGDA-CA37.md#after-landing) require named landings. Preserve CAU1 and check local owners including CA23L. Claude chooses concurrency and merges.
-- **CI.** #1599 refreshed weights, #1623 added the third roots share and #1632 moved to fourteen study jobs. Observe at 3,600 files or any Agda job of 1,600 seconds. Drop historical proof moves. Preserve separate audit coverage and I48’s long diagnostic fix.
+[CA36 review](REVIEW-AGDA-CA36.md) and [CA37 briefs](TASK-AGDA-CA37.md#dispatch) from #1632 cover the previous round.
 
 ## Checkpoint after CA35
 
@@ -60,7 +64,7 @@ Use this page to resume independent review of the Cubical Agda (CA) stream of CL
 
 ## Checkpoint after CA24
 
-Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca36) for dispatch.
+Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca37) for dispatch.
 
 ## Starting a fresh conversation
 
@@ -84,9 +88,9 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 
 ## Standing usability assignment
 
-Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). [The guide](GETTING-STARTED-AGDA.md) pins steps 1–9 to `587cc97b596b432b5c3097c3bceb6f81308cb4c6`. Optional step 10 uses a separate copy of #1569 for GivenAmount. [Claude’s report §12](reports/REPORT-CAU1.md) records all nine main steps on a fresh emulated NixOS guest, including both long proofs. After setup the shell reopened offline. All 39 lines and five deliberate refusals matched. The new step 7 and 10 blocks were repeated in fresh copies. Do not infer native speed from emulation.
+Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). The [guide](GETTING-STARTED-AGDA.md) pins steps 1–9 to `587cc97b596b432b5c3097c3bceb6f81308cb4c6`. Optional step 10 uses #1569 separately. [Claude’s report](reports/REPORT-CAU1.md) §12 records the full nine-step guest trial. §13 covers #1644’s step 7 recovery exercise on NixOS, repeated blocks and offline shell restarts. Unchanged steps 2–5 and 8–10 were outside that repeat.
 
-Tim’s own trial remains open. Take his first obstacle first. Otherwise add a recovery exercise using CA36J’s rules. Continue from the latest successful text, budget the cumulative number and retain the previous text on failure. Keep the renderer fixed. Record revisions, coverage, friction and next steps with each review.
+Tim’s own trial remains open. Take his first obstacle first. Otherwise provide a short route to the first answer and a later return. Retain the newest successful text, allow the cumulative number of calls and preserve that text on failure. Keep the display fixed. Record tested revisions, coverage, friction and next steps with each review.
 
 ## Parallel work and landing
 

@@ -1,0 +1,180 @@
+bakery-300	301	right	before	0	4694851
+bakery-300	301	right	now	0	4655038
+bakery-300	301	right	now, again	0	4889871
+bakery-300	301	right	before, again	0	5181808
+bakery-300	301	right	now	1	4859015
+bakery-300	301	right	before, again	1	4542702
+bakery-300	301	right	before	1	4693848
+bakery-300	301	right	now, again	1	4498325
+bakery-300	301	right	before, again	2	4479014
+bakery-300	301	right	now, again	2	4332982
+bakery-300	301	right	now	2	4544474
+bakery-300	301	right	before	2	4683133
+bakery-300	301	right	now, again	3	4610156
+bakery-300	301	right	before	3	4466702
+bakery-300	301	right	before, again	3	4064017
+bakery-300	301	right	now	3	4144036
+bakery-300	301	right	before	4	4357605
+bakery-300	301	right	now	4	4673186
+bakery-300	301	right	now, again	4	5872685
+bakery-300	301	right	before, again	4	4847718
+bakery-300	301	right	now	5	4454436
+bakery-300	301	right	before, again	5	4496644
+bakery-300	301	right	before	5	4368858
+bakery-300	301	right	now, again	5	4079931
+bakery-300	301	right	before, again	6	4621638
+bakery-300	301	right	now, again	6	5390170
+bakery-300	301	right	now	6	4339777
+bakery-300	301	right	before	6	4151898
+bakery-300	301	right	now, again	7	4117274
+bakery-300	301	right	before	7	4683741
+bakery-300	301	right	before, again	7	7385449
+bakery-300	301	right	now	7	5371864
+bakery-300	301	right	before	8	4260304
+bakery-300	301	right	now	8	4944164
+bakery-300	301	right	now, again	8	4749052
+bakery-300	301	right	before, again	8	4636710
+bakery-100	101	last line wrong	before	0	3295661
+bakery-100	101	last line wrong	now	0	3414952
+bakery-100	101	last line wrong	now, again	0	3510257
+bakery-100	101	last line wrong	before, again	0	3597438
+bakery-100	101	last line wrong	now	1	3044573
+bakery-100	101	last line wrong	before, again	1	3091712
+bakery-100	101	last line wrong	before	1	3113073
+bakery-100	101	last line wrong	now, again	1	3169775
+bakery-100	101	last line wrong	before, again	2	3122176
+bakery-100	101	last line wrong	now, again	2	3099154
+bakery-100	101	last line wrong	now	2	3087791
+bakery-100	101	last line wrong	before	2	3172134
+bakery-100	101	last line wrong	now, again	3	3173039
+bakery-100	101	last line wrong	before	3	3092805
+bakery-100	101	last line wrong	before, again	3	3087676
+bakery-100	101	last line wrong	now	3	3100611
+bakery-100	101	last line wrong	before	4	3069005
+bakery-100	101	last line wrong	now	4	3143114
+bakery-100	101	last line wrong	now, again	4	3170463
+bakery-100	101	last line wrong	before, again	4	3113020
+bakery-100	101	last line wrong	now	5	3176050
+bakery-100	101	last line wrong	before, again	5	3046963
+bakery-100	101	last line wrong	before	5	3163223
+bakery-100	101	last line wrong	now, again	5	3156882
+bakery-100	101	last line wrong	before, again	6	3057582
+bakery-100	101	last line wrong	now, again	6	3122760
+bakery-100	101	last line wrong	now	6	3199791
+bakery-100	101	last line wrong	before	6	3194551
+bakery-100	101	last line wrong	now, again	7	3195072
+bakery-100	101	last line wrong	before	7	3299494
+bakery-100	101	last line wrong	before, again	7	3140877
+bakery-100	101	last line wrong	now	7	3183757
+bakery-100	101	last line wrong	before	8	3030727
+bakery-100	101	last line wrong	now	8	2914884
+bakery-100	101	last line wrong	now, again	8	2966921
+bakery-100	101	last line wrong	before, again	8	2909826
+exams-10	145	last line wrong	before	0	8318123
+exams-10	145	last line wrong	now	0	8317527
+exams-10	145	last line wrong	now, again	0	8491278
+exams-10	145	last line wrong	before, again	0	8028128
+exams-10	145	last line wrong	now	1	8543666
+exams-10	145	last line wrong	before, again	1	9309103
+exams-10	145	last line wrong	before	1	7926560
+exams-10	145	last line wrong	now, again	1	7818322
+exams-10	145	last line wrong	before, again	2	8147341
+exams-10	145	last line wrong	now, again	2	8471417
+exams-10	145	last line wrong	now	2	8170313
+exams-10	145	last line wrong	before	2	8232449
+exams-10	145	last line wrong	now, again	3	8082558
+exams-10	145	last line wrong	before	3	7522313
+exams-10	145	last line wrong	before, again	3	7775202
+exams-10	145	last line wrong	now	3	7830490
+exams-10	145	last line wrong	before	4	7663274
+exams-10	145	last line wrong	now	4	9119372
+exams-10	145	last line wrong	now, again	4	8253717
+exams-10	145	last line wrong	before, again	4	8431752
+exams-10	145	last line wrong	now	5	8319754
+exams-10	145	last line wrong	before, again	5	8170051
+exams-10	145	last line wrong	before	5	8269476
+exams-10	145	last line wrong	now, again	5	7745589
+exams-10	145	last line wrong	before, again	6	7460976
+exams-10	145	last line wrong	now, again	6	8834155
+exams-10	145	last line wrong	now	6	8358948
+exams-10	145	last line wrong	before	6	8457782
+exams-10	145	last line wrong	now, again	7	8450434
+exams-10	145	last line wrong	before	7	8865913
+exams-10	145	last line wrong	before, again	7	7512689
+exams-10	145	last line wrong	now	7	7660768
+exams-10	145	last line wrong	before	8	7658119
+exams-10	145	last line wrong	now	8	8103744
+exams-10	145	last line wrong	now, again	8	7548401
+exams-10	145	last line wrong	before, again	8	7313929
+bakery-110	111	last line wrong	before	0	3311467
+bakery-110	111	last line wrong	now	0	3360520
+bakery-110	111	last line wrong	now, again	0	3552757
+bakery-110	111	last line wrong	before, again	0	3587578
+bakery-110	111	last line wrong	now	1	3589961
+bakery-110	111	last line wrong	before, again	1	3531811
+bakery-110	111	last line wrong	before	1	3510751
+bakery-110	111	last line wrong	now, again	1	3439785
+bakery-110	111	last line wrong	before, again	2	3527084
+bakery-110	111	last line wrong	now, again	2	3755128
+bakery-110	111	last line wrong	now	2	3620045
+bakery-110	111	last line wrong	before	2	3577154
+bakery-110	111	last line wrong	now, again	3	3299588
+bakery-110	111	last line wrong	before	3	3320298
+bakery-110	111	last line wrong	before, again	3	3329514
+bakery-110	111	last line wrong	now	3	3381107
+bakery-110	111	last line wrong	before	4	3358230
+bakery-110	111	last line wrong	now	4	3269729
+bakery-110	111	last line wrong	now, again	4	3324256
+bakery-110	111	last line wrong	before, again	4	3453720
+bakery-110	111	last line wrong	now	5	3437746
+bakery-110	111	last line wrong	before, again	5	3263749
+bakery-110	111	last line wrong	before	5	3499107
+bakery-110	111	last line wrong	now, again	5	3509418
+bakery-110	111	last line wrong	before, again	6	4532373
+bakery-110	111	last line wrong	now, again	6	4069267
+bakery-110	111	last line wrong	now	6	3897333
+bakery-110	111	last line wrong	before	6	3749789
+bakery-110	111	last line wrong	now, again	7	3546774
+bakery-110	111	last line wrong	before	7	3432139
+bakery-110	111	last line wrong	before, again	7	3353506
+bakery-110	111	last line wrong	now	7	3292347
+bakery-110	111	last line wrong	before	8	3649797
+bakery-110	111	last line wrong	now	8	3243962
+bakery-110	111	last line wrong	now, again	8	3373289
+bakery-110	111	last line wrong	before, again	8	3391224
+exams-7	61	last line wrong	before	0	1890993
+exams-7	61	last line wrong	now	0	1940262
+exams-7	61	last line wrong	now, again	0	1810575
+exams-7	61	last line wrong	before, again	0	1773134
+exams-7	61	last line wrong	now	1	1916583
+exams-7	61	last line wrong	before, again	1	2017460
+exams-7	61	last line wrong	before	1	2124261
+exams-7	61	last line wrong	now, again	1	2081966
+exams-7	61	last line wrong	before, again	2	2106450
+exams-7	61	last line wrong	now, again	2	2068029
+exams-7	61	last line wrong	now	2	2006803
+exams-7	61	last line wrong	before	2	1933618
+exams-7	61	last line wrong	now, again	3	1770188
+exams-7	61	last line wrong	before	3	1735587
+exams-7	61	last line wrong	before, again	3	1770435
+exams-7	61	last line wrong	now	3	1816358
+exams-7	61	last line wrong	before	4	1878886
+exams-7	61	last line wrong	now	4	2538972
+exams-7	61	last line wrong	now, again	4	2057078
+exams-7	61	last line wrong	before, again	4	2040215
+exams-7	61	last line wrong	now	5	2066949
+exams-7	61	last line wrong	before, again	5	1994567
+exams-7	61	last line wrong	before	5	2016791
+exams-7	61	last line wrong	now, again	5	1983219
+exams-7	61	last line wrong	before, again	6	2105523
+exams-7	61	last line wrong	now, again	6	2223997
+exams-7	61	last line wrong	now	6	2029976
+exams-7	61	last line wrong	before	6	2015654
+exams-7	61	last line wrong	now, again	7	2013724
+exams-7	61	last line wrong	before	7	1975866
+exams-7	61	last line wrong	before, again	7	1883288
+exams-7	61	last line wrong	now	7	1851921
+exams-7	61	last line wrong	before	8	1872708
+exams-7	61	last line wrong	now	8	1850790
+exams-7	61	last line wrong	now, again	8	1912922
+exams-7	61	last line wrong	before, again	8	1921536

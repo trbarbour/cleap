@@ -1,5 +1,21 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1635
+
+1 January 2027 · [Review](REVIEW-LEAN-AFTER-1635.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1635.md#dispatch) · [Main through #1699](https://github.com/trbarbour/cleap/tree/ee6f58ca95016c5ff6ebb078d4919f7ee78657e3)
+
+All 21 previous briefs have results, M208 in M198A. LU13, M215–223 and REP202–212 start independently on #1699. Reserve LU13 for usability. Prioritise M215, M217–218, REP202–205 and REP210. Preserve local owners, including #1700. Follow CHECKS rule 5 for bounded batches. Claude checks ownership, schedules and merges.
+
+- **First session.** [Getting started](GETTING-STARTED.md) · [Write a query](../scripts/lu12/OWN.md). #1699 updates LU12 after #1698. Scripted replay only. Human feedback remains open.
+- **Tim's choices shipped.** M197A late checks, M198A full reasons, M199A tightening, M203A kernel check, M214A sum explanations and M211A named repairs. M200 remains experimental on this evidence.
+- **Pending at review.** Tim chose M206 mixed. [#1700](https://github.com/trbarbour/cleap/pull/1700) inspected at [edfc8587](https://github.com/trbarbour/cleap/commit/edfc858785ee7aec7983a005ae9ebe6b4c0dcec6). Verify final head, landing and CI. Retain original timing misses. Repeat 300 days and distinguish the study from the integrated command. No timing exceptions.
+- **Advice.** Keep M197A despite three constructed losses. Defer M209 caching, reject the tested M210 skip. Preserve M213's limits and pursue sum bounds. Check M211's eight slow replies without a better line.
+- **Seven fields.** [REP197A](reports/REPORT-REP197A.md) leaves **6,400–6,427**. Excluding all remaining tables raises the lower bound only. Script counts 4,393 patterns, Lean predicted 4,405. Resolve the length-three discrepancy. [Relative order counts](REVIEW-LEAN-AFTER-1635.md#choosing-local-searches) favour four and five.
+- **Other proofs.** REP199 needs a realisable client. Join REP200 and REP201 with both fuels and draw separation. Keep path positions distinct from valuations.
+- **Integration.** Tim restarted batching with a fresh count ([§3.32](integration/merge-log.md)). I50 landed. Check the next weekly second kernel after I47.
+
+Earlier dispatches and pending decisions below are historical.
+
 ## Current checkpoint after #1570
 
 31 December 2026 · [Review](REVIEW-LEAN-AFTER-1570.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1570.md#dispatch) · [Main through #1632](https://github.com/trbarbour/cleap/tree/d9903a84b871aaf2d4d1d959928b16f54725d6b1)
