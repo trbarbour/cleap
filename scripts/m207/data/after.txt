@@ -1,0 +1,288 @@
+dense-20-45	least limit	one	208
+dense-20-45	least limit	before	352
+dense-20-45	enough	one	accepted	138
+dense-20-45	interrupted half way	one	interrupted	85
+dense-20-45	half	one	stopped at the heartbeat limit	84
+dense-20-45	half, interrupted late	one	stopped at the heartbeat limit	76
+dense-20-45	wrong	one	refused	41
+dense-20-45	enough	always	accepted	135
+dense-20-45	interrupted half way	always	interrupted	84
+dense-20-45	half	always	stopped at the heartbeat limit	165
+dense-20-45	half, interrupted late	always	interrupted	146
+dense-20-45	wrong	always	refused	41
+fill-40-19	least limit	one	160
+fill-40-19	least limit	before	288
+fill-40-19	enough	one	accepted	131
+fill-40-19	interrupted half way	one	interrupted	80
+fill-40-19	half	one	stopped at the heartbeat limit	82
+fill-40-19	half, interrupted late	one	interrupted	80
+fill-40-19	wrong	one	refused	58
+fill-40-19	enough	always	accepted	132
+fill-40-19	interrupted half way	always	interrupted	82
+fill-40-19	half	always	stopped at the heartbeat limit	173
+fill-40-19	half, interrupted late	always	interrupted	151
+fill-40-19	wrong	always	refused	59
+bakery-28	least limit	one	88
+bakery-28	least limit	before	192
+bakery-28	enough	one	accepted	87
+bakery-28	interrupted half way	one	interrupted	52
+bakery-28	half	one	stopped at the heartbeat limit	61
+bakery-28	half, interrupted late	one	interrupted	58
+bakery-28	wrong	one	refused	54
+bakery-28	enough	always	accepted	86
+bakery-28	interrupted half way	always	interrupted	52
+bakery-28	half	always	stopped at the heartbeat limit	114
+bakery-28	half, interrupted late	always	interrupted	97
+bakery-28	wrong	always	refused	54
+exams-5	least limit	one	128
+exams-5	least limit	before	256
+exams-5	enough	one	accepted	109
+exams-5	interrupted half way	one	interrupted	65
+exams-5	half	one	stopped at the heartbeat limit	77
+exams-5	half, interrupted late	one	interrupted	75
+exams-5	wrong	one	refused	62
+exams-5	enough	always	accepted	111
+exams-5	interrupted half way	always	interrupted	67
+exams-5	half	always	stopped at the heartbeat limit	149
+exams-5	half, interrupted late	always	interrupted	128
+exams-5	wrong	always	refused	60
+exams-7	least limit	one	384
+exams-7	least limit	before	1024
+exams-7	enough	one	accepted	341
+exams-7	interrupted half way	one	interrupted	210
+exams-7	half	one	stopped at the heartbeat limit	226
+exams-7	half, interrupted late	one	interrupted	224
+exams-7	wrong	one	refused	167
+exams-7	enough	always	accepted	349
+exams-7	interrupted half way	always	interrupted	216
+exams-7	half	always	stopped at the heartbeat limit	420
+exams-7	half, interrupted late	always	stopped at the heartbeat limit	376
+exams-7	wrong	always	refused	139
+dense-8-5	least limit	one	64
+dense-8-5	least limit	before	88
+dense-8-5	enough	one	accepted	53
+dense-8-5	interrupted half way	one	interrupted	32
+dense-8-5	half	one	stopped at the heartbeat limit	37
+dense-8-5	half, interrupted late	one	interrupted	35
+dense-8-5	wrong	one	refused	29
+dense-8-5	enough	always	accepted	51
+dense-8-5	interrupted half way	always	interrupted	31
+dense-8-5	half	always	stopped at the heartbeat limit	72
+dense-8-5	half, interrupted late	always	interrupted	61
+dense-8-5	wrong	always	refused	29
+dense-32-25	least limit	one	256
+dense-32-25	least limit	before	416
+dense-32-25	enough	one	accepted	188
+dense-32-25	interrupted half way	one	interrupted	116
+dense-32-25	half	one	stopped at the heartbeat limit	108
+dense-32-25	half, interrupted late	one	interrupted	106
+dense-32-25	wrong	one	refused	62
+dense-32-25	enough	always	accepted	192
+dense-32-25	interrupted half way	always	interrupted	119
+dense-32-25	half	always	stopped at the heartbeat limit	243
+dense-32-25	half, interrupted late	always	interrupted	214
+dense-32-25	wrong	always	refused	60
+dense-64-5	least limit	one	208
+dense-64-5	least limit	before	384
+dense-64-5	enough	one	accepted	178
+dense-64-5	interrupted half way	one	interrupted	109
+dense-64-5	half	one	stopped at the heartbeat limit	113
+dense-64-5	half, interrupted late	one	interrupted	110
+dense-64-5	wrong	one	refused	83
+dense-64-5	enough	always	accepted	177
+dense-64-5	interrupted half way	always	interrupted	108
+dense-64-5	half	always	stopped at the heartbeat limit	237
+dense-64-5	half, interrupted late	always	interrupted	207
+dense-64-5	wrong	always	refused	87
+fill-16-15	least limit	one	72
+fill-16-15	least limit	before	104
+fill-16-15	enough	one	accepted	60
+fill-16-15	interrupted half way	one	interrupted	38
+fill-16-15	half	one	stopped at the heartbeat limit	42
+fill-16-15	half, interrupted late	one	interrupted	41
+fill-16-15	wrong	one	refused	32
+fill-16-15	enough	always	accepted	60
+fill-16-15	interrupted half way	always	interrupted	38
+fill-16-15	half	always	stopped at the heartbeat limit	87
+fill-16-15	half, interrupted late	always	interrupted	75
+fill-16-15	wrong	always	refused	33
+fill-64-15	least limit	one	208
+fill-64-15	least limit	before	448
+fill-64-15	enough	one	accepted	166
+fill-64-15	interrupted half way	one	interrupted	104
+fill-64-15	half	one	stopped at the heartbeat limit	91
+fill-64-15	half, interrupted late	one	stopped at the heartbeat limit	90
+fill-64-15	wrong	one	refused	61
+fill-64-15	enough	always	accepted	146
+fill-64-15	interrupted half way	always	interrupted	91
+fill-64-15	half	always	stopped at the heartbeat limit	198
+fill-64-15	half, interrupted late	always	interrupted	174
+fill-64-15	wrong	always	refused	63
+fill-64-31	least limit	one	352
+fill-64-31	least limit	before	640
+fill-64-31	enough	one	accepted	235
+fill-64-31	interrupted half way	one	interrupted	147
+fill-64-31	half	one	stopped at the heartbeat limit	134
+fill-64-31	half, interrupted late	one	stopped at the heartbeat limit	136
+fill-64-31	wrong	one	refused	89
+fill-64-31	enough	always	accepted	248
+fill-64-31	interrupted half way	always	interrupted	156
+fill-64-31	half	always	stopped at the heartbeat limit	297
+fill-64-31	half, interrupted late	always	interrupted	263
+fill-64-31	wrong	always	refused	93
+bakery-45	least limit	one	160
+bakery-45	least limit	before	384
+bakery-45	enough	one	accepted	126
+bakery-45	interrupted half way	one	interrupted	77
+bakery-45	half	one	stopped at the heartbeat limit	97
+bakery-45	half, interrupted late	one	interrupted	94
+bakery-45	wrong	one	refused	92
+bakery-45	enough	always	accepted	147
+bakery-45	interrupted half way	always	interrupted	89
+bakery-45	half	always	stopped at the heartbeat limit	190
+bakery-45	half, interrupted late	always	interrupted	164
+bakery-45	wrong	always	refused	92
+bakery-70	least limit	one	288
+bakery-70	least limit	before	768
+bakery-70	enough	one	accepted	248
+bakery-70	interrupted half way	one	interrupted	151
+bakery-70	half	one	stopped at the heartbeat limit	165
+bakery-70	half, interrupted late	one	interrupted	164
+bakery-70	wrong	one	refused	153
+bakery-70	enough	always	accepted	262
+bakery-70	interrupted half way	always	interrupted	168
+bakery-70	half	always	stopped at the heartbeat limit	254
+bakery-70	half, interrupted late	always	interrupted	218
+bakery-70	wrong	always	refused	128
+bakery-91	least limit	one	416
+bakery-91	least limit	before	1152
+bakery-91	enough	one	accepted	333
+bakery-91	interrupted half way	one	interrupted	202
+bakery-91	half	one	stopped at the heartbeat limit	200
+bakery-91	half, interrupted late	one	interrupted	198
+bakery-91	wrong	one	refused	208
+bakery-91	enough	always	accepted	390
+bakery-91	interrupted half way	always	interrupted	240
+bakery-91	half	always	stopped at the heartbeat limit	418
+bakery-91	half, interrupted late	always	interrupted	359
+bakery-91	wrong	always	refused	215
+exams-6	least limit	one	224
+exams-6	least limit	before	512
+exams-6	enough	one	accepted	204
+exams-6	interrupted half way	one	interrupted	126
+exams-6	half	one	stopped at the heartbeat limit	141
+exams-6	half, interrupted late	one	interrupted	138
+exams-6	wrong	one	refused	104
+exams-6	enough	always	accepted	208
+exams-6	interrupted half way	always	interrupted	129
+exams-6	half	always	stopped at the heartbeat limit	267
+exams-6	half, interrupted late	always	interrupted	231
+exams-6	wrong	always	refused	99
+exams-8	least limit	one	576
+exams-8	least limit	before	1792
+exams-8	enough	one	accepted	555
+exams-8	interrupted half way	one	interrupted	340
+exams-8	half	one	stopped at the heartbeat limit	345
+exams-8	half, interrupted late	one	interrupted	340
+exams-8	wrong	one	refused	264
+exams-8	enough	always	accepted	579
+exams-8	interrupted half way	always	interrupted	354
+exams-8	half	always	stopped at the heartbeat limit	561
+exams-8	half, interrupted late	always	interrupted	483
+exams-8	wrong	always	refused	262
+dense-12-35	least limit	one	128
+dense-12-35	least limit	before	192
+dense-12-35	enough	one	accepted	91
+dense-12-35	interrupted half way	one	interrupted	56
+dense-12-35	half	one	stopped at the heartbeat limit	59
+dense-12-35	half, interrupted late	one	interrupted	58
+dense-12-35	wrong	one	refused	40
+dense-12-35	enough	always	accepted	95
+dense-12-35	interrupted half way	always	interrupted	58
+dense-12-35	half	always	stopped at the heartbeat limit	119
+dense-12-35	half, interrupted late	always	interrupted	104
+dense-12-35	wrong	always	refused	35
+fill-80-19	least limit	one	320
+fill-80-19	least limit	before	640
+fill-80-19	enough	one	accepted	211
+fill-80-19	interrupted half way	one	interrupted	132
+fill-80-19	half	one	stopped at the heartbeat limit	127
+fill-80-19	half, interrupted late	one	interrupted	126
+fill-80-19	wrong	one	refused	79
+fill-80-19	enough	always	accepted	230
+fill-80-19	interrupted half way	always	interrupted	142
+fill-80-19	half	always	stopped at the heartbeat limit	325
+fill-80-19	half, interrupted late	always	interrupted	286
+fill-80-19	wrong	always	refused	95
+bakery-40	least limit	one	144
+bakery-40	least limit	before	320
+bakery-40	enough	one	accepted	132
+bakery-40	interrupted half way	one	interrupted	81
+bakery-40	half	one	stopped at the heartbeat limit	95
+bakery-40	half, interrupted late	one	interrupted	93
+bakery-40	wrong	one	refused	81
+bakery-40	enough	always	accepted	133
+bakery-40	interrupted half way	always	interrupted	81
+bakery-40	half	always	stopped at the heartbeat limit	173
+bakery-40	half, interrupted late	always	interrupted	148
+bakery-40	wrong	always	refused	78
+bakery-82	least limit	one	384
+bakery-82	least limit	before	1024
+bakery-82	enough	one	accepted	325
+bakery-82	interrupted half way	one	interrupted	198
+bakery-82	half	one	stopped at the heartbeat limit	213
+bakery-82	half, interrupted late	one	interrupted	208
+bakery-82	wrong	one	refused	195
+bakery-82	enough	always	accepted	331
+bakery-82	interrupted half way	always	interrupted	198
+bakery-82	half	always	stopped at the heartbeat limit	402
+bakery-82	half, interrupted late	always	interrupted	343
+bakery-82	wrong	always	refused	191
+bakery-110	least limit	one	576
+bakery-110	least limit	before	1664
+bakery-110	enough	one	accepted	517
+bakery-110	interrupted half way	one	interrupted	316
+bakery-110	half	one	stopped at the heartbeat limit	304
+bakery-110	half, interrupted late	one	interrupted	297
+bakery-110	wrong	one	refused	292
+bakery-110	enough	always	accepted	491
+bakery-110	interrupted half way	always	interrupted	296
+bakery-110	half	always	stopped at the heartbeat limit	554
+bakery-110	half, interrupted late	always	interrupted	476
+bakery-110	wrong	always	refused	284
+dense-44-70	least limit	one	512
+dense-44-70	least limit	before	896
+dense-44-70	enough	one	accepted	354
+dense-44-70	interrupted half way	one	interrupted	217
+dense-44-70	half	one	stopped at the heartbeat limit	196
+dense-44-70	half, interrupted late	one	interrupted	192
+dense-44-70	wrong	one	refused	84
+dense-44-70	enough	always	accepted	368
+dense-44-70	interrupted half way	always	interrupted	227
+dense-44-70	half	always	stopped at the heartbeat limit	436
+dense-44-70	half, interrupted late	always	interrupted	387
+dense-44-70	wrong	always	refused	84
+dense-84-90	least limit	one	1024
+dense-84-90	least limit	before	2048
+dense-84-90	enough	one	accepted	862
+dense-84-90	interrupted half way	one	interrupted	526
+dense-84-90	half	one	stopped at the heartbeat limit	465
+dense-84-90	half, interrupted late	one	stopped at the heartbeat limit	420
+dense-84-90	wrong	one	refused	158
+dense-84-90	enough	always	accepted	838
+dense-84-90	interrupted half way	always	interrupted	526
+dense-84-90	half	always	stopped at the heartbeat limit	900
+dense-84-90	half, interrupted late	always	interrupted	803
+dense-84-90	wrong	always	refused	155
+fill-60-24	least limit	one	256
+fill-60-24	least limit	before	416
+fill-60-24	enough	one	accepted	212
+fill-60-24	interrupted half way	one	interrupted	130
+fill-60-24	half	one	stopped at the heartbeat limit	129
+fill-60-24	half, interrupted late	one	interrupted	126
+fill-60-24	wrong	one	refused	85
+fill-60-24	enough	always	accepted	207
+fill-60-24	interrupted half way	always	interrupted	124
+fill-60-24	half	always	stopped at the heartbeat limit	276
+fill-60-24	half, interrupted late	always	interrupted	242
+fill-60-24	wrong	always	refused	85

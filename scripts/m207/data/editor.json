@@ -1,0 +1,463 @@
+{
+ "bakery-100": {
+  "lines": 101,
+  "places": 926,
+  "the same hover": 926,
+  "the same definition": 926,
+  "a control without information: the same hover": 0,
+  "numbers asked": 692,
+  "that say the number and its type": {
+   "before": 692,
+   "now": 692,
+   "blind": 0
+  },
+  "uses": {
+   ".guards": {
+    "in the text": 1,
+    "before": 1,
+    "now": 1,
+    "blind": 0
+   },
+   ".sum": {
+    "in the text": 1,
+    "before": 1,
+    "now": 1,
+    "blind": 0
+   },
+   ".div": {
+    "in the text": 100,
+    "before": 100,
+    "now": 100,
+    "blind": 0
+   },
+   ".row": {
+    "in the text": 101,
+    "before": 101,
+    "now": 101,
+    "blind": 0
+   },
+   ".line": {
+    "in the text": 101,
+    "before": 101,
+    "now": 101,
+    "blind": 0
+   }
+  },
+  "said": {
+   "before": [
+    "# asked: asked.t: there is no result at this input"
+   ],
+   "now": [
+    "# asked: asked.t: there is no result at this input"
+   ],
+   "blind": [
+    "blind asked: asked.t: there is no result at this input"
+   ]
+  },
+  "hover ms, median": {
+   "before": 20.2,
+   "now": 20.9,
+   "blind": 1.8
+  },
+  "hover ms, 95%": {
+   "before": 25.8,
+   "now": 28.0,
+   "blind": 2.2
+  },
+  "check ms after an edit": {
+   "before": [
+    2424,
+    2289,
+    2446,
+    2511,
+    2460,
+    2446
+   ],
+   "now": [
+    1278,
+    1193,
+    1148,
+    1124,
+    1163,
+    1196
+   ],
+   "blind": [
+    925,
+    1034,
+    819,
+    1017,
+    895,
+    936
+   ]
+  },
+  "memory MB": {
+   "before": 229,
+   "now": 230,
+   "blind": 235
+  },
+  "kinds": {
+   ".guards": {
+    "before": [
+     "Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"
+    ],
+    "now": [
+     "Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"
+    ],
+    "blind": [
+     "Can also be used for creating simple functions when combined with `·`. Here are some examples:"
+    ]
+   },
+   ".sum": {
+    "before": [
+     "Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"
+    ],
+    "blind": [
+     "expected type is an inductive type with a single constructor `c`."
+    ]
+   },
+   ".div": {
+    "before": [
+     "Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"
+    ],
+    "blind": [
+     "expected type is an inductive type with a single constructor `c`."
+    ]
+   },
+   ".row": {
+    "before": [
+     "Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"
+    ],
+    "blind": [
+     "",
+     "Can also be used for creating simple functions when combined with `·`. Here are some examples:"
+    ]
+   },
+   ".line": {
+    "before": [
+     "Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"
+    ],
+    "blind": [
+     "",
+     "expected type is an inductive type with a single constructor `c`."
+    ]
+   }
+  }
+ },
+ "exams-10": {
+  "lines": 145,
+  "places": 587,
+  "the same hover": 587,
+  "the same definition": 587,
+  "a control without information: the same hover": 0,
+  "numbers asked": 486,
+  "that say the number and its type": {
+   "before": 486,
+   "now": 486,
+   "blind": 0
+  },
+  "uses": {
+   ".guards": {
+    "in the text": 1,
+    "before": 1,
+    "now": 1,
+    "blind": 0
+   },
+   ".sum": {
+    "in the text": 73,
+    "before": 73,
+    "now": 73,
+    "blind": 0
+   },
+   ".div": {
+    "in the text": 72,
+    "before": 72,
+    "now": 72,
+    "blind": 0
+   },
+   ".row": {
+    "in the text": 415,
+    "before": 415,
+    "now": 415,
+    "blind": 0
+   },
+   ".line": {
+    "in the text": 145,
+    "before": 145,
+    "now": 145,
+    "blind": 0
+   }
+  },
+  "said": {
+   "before": [
+    "# asked: asked.t: there is no result at this input"
+   ],
+   "now": [
+    "# asked: asked.t: there is no result at this input"
+   ],
+   "blind": [
+    "blind asked: asked.t: there is no result at this input"
+   ]
+  },
+  "hover ms, median": {
+   "before": 33.1,
+   "now": 30.2,
+   "blind": 1.8
+  },
+  "hover ms, 95%": {
+   "before": 46.0,
+   "now": 37.8,
+   "blind": 2.3
+  },
+  "check ms after an edit": {
+   "before": [
+    8095,
+    8046,
+    7993,
+    8486,
+    7985,
+    8039
+   ],
+   "now": [
+    2733,
+    2604,
+    2522,
+    2355,
+    2388,
+    2513
+   ],
+   "blind": [
+    1775,
+    1817,
+    1997,
+    1793,
+    1876,
+    1872
+   ]
+  },
+  "memory MB": {
+   "before": 236,
+   "now": 231,
+   "blind": 227
+  },
+  "kinds": {
+   ".guards": {
+    "before": [
+     "Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"
+    ],
+    "now": [
+     "Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"
+    ],
+    "blind": [
+     "Can also be used for creating simple functions when combined with `·`. Here are some examples:"
+    ]
+   },
+   ".sum": {
+    "before": [
+     "Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"
+    ],
+    "blind": [
+     "expected type is an inductive type with a single constructor `c`."
+    ]
+   },
+   ".div": {
+    "before": [
+     "Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Rule.div (d : Nat) (of : Src) : Rule"
+    ],
+    "blind": [
+     "expected type is an inductive type with a single constructor `c`."
+    ]
+   },
+   ".row": {
+    "before": [
+     "Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"
+    ],
+    "blind": [
+     ""
+    ]
+   },
+   ".line": {
+    "before": [
+     "Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"
+    ],
+    "blind": [
+     "",
+     "Can also be used for creating simple functions when combined with `·`. Here are some examples:",
+     "expected type is an inductive type with a single constructor `c`."
+    ]
+   }
+  }
+ },
+ "exams-13": {
+  "lines": 265,
+  "places": 743,
+  "the same hover": 743,
+  "the same definition": 743,
+  "a control without information: the same hover": 0,
+  "numbers asked": 646,
+  "that say the number and its type": {
+   "before": 646,
+   "now": 646,
+   "blind": 0
+  },
+  "uses": {
+   ".guards": {
+    "in the text": 1,
+    "before": 1,
+    "now": 1,
+    "blind": 0
+   },
+   ".sum": {
+    "in the text": 133,
+    "before": 133,
+    "now": 133,
+    "blind": 0
+   },
+   ".div": {
+    "in the text": 132,
+    "before": 132,
+    "now": 132,
+    "blind": 0
+   },
+   ".row": {
+    "in the text": 949,
+    "before": 949,
+    "now": 949,
+    "blind": 0
+   },
+   ".line": {
+    "in the text": 265,
+    "before": 265,
+    "now": 265,
+    "blind": 0
+   }
+  },
+  "said": {
+   "before": [
+    "# asked: asked.t: there is no result at this input"
+   ],
+   "now": [
+    "# asked: asked.t: there is no result at this input"
+   ],
+   "blind": [
+    "blind asked: asked.t: there is no result at this input"
+   ]
+  },
+  "hover ms, median": {
+   "before": 90.6,
+   "now": 93.1,
+   "blind": 3.2
+  },
+  "hover ms, 95%": {
+   "before": 123.4,
+   "now": 126.4,
+   "blind": 4.6
+  },
+  "check ms after an edit": {
+   "before": [
+    38925,
+    40430,
+    39836,
+    38754,
+    39718,
+    36901
+   ],
+   "now": [
+    9477,
+    9068,
+    9424,
+    10586,
+    8973,
+    8502
+   ],
+   "blind": [
+    4674,
+    4705,
+    4865,
+    5099,
+    5233,
+    5139
+   ]
+  },
+  "memory MB": {
+   "before": 459,
+   "now": 443,
+   "blind": 430
+  },
+  "kinds": {
+   ".guards": {
+    "before": [
+     "Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"
+    ],
+    "now": [
+     "Cleap.Bridge.M19Cert.Evidence.guards (D : Derivation) : M19Cert.Evidence"
+    ],
+    "blind": [
+     "Can also be used for creating simple functions when combined with `·`. Here are some examples:"
+    ]
+   },
+   ".sum": {
+    "before": [
+     "Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Rule.sum (parts : List (Int × Src)) : Rule"
+    ],
+    "blind": [
+     "expected type is an inductive type with a single constructor `c`."
+    ]
+   },
+   ".div": {
+    "before": [],
+    "now": [],
+    "blind": []
+   },
+   ".row": {
+    "before": [
+     "Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Src.row (i : Nat) : Src"
+    ],
+    "blind": [
+     ""
+    ]
+   },
+   ".line": {
+    "before": [
+     "Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"
+    ],
+    "now": [
+     "Cleap.Bridge.M23Round.Src.line (i : Nat) : Src"
+    ],
+    "blind": [
+     "",
+     "expected type is an inductive type with a single constructor `c`."
+    ]
+   }
+  }
+ }
+}
