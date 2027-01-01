@@ -3,11 +3,9 @@
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
 
-**Latest Lean assignments after #1570** · [Review](doc/REVIEW-LEAN-AFTER-1570.md)
-and [dispatch](doc/TASK-LEAN-AFTER-1570.md#dispatch) supersede earlier Lean
-lists. Twenty-one independent starts on #1632. Reserve LU12 for usability.
-Prioritise M206–207, M212 and REP191–194. Preserve existing owners.
-Land serially pending Tim's decision on the paused pilot (CHECKS rule 5).
+**Latest Lean assignments after #1635** · [Review](doc/REVIEW-LEAN-AFTER-1635.md) · [Twenty-one briefs](doc/TASK-LEAN-AFTER-1635.md#dispatch) · [Checkpoint](doc/HANDOVER-LEAN.md#current-checkpoint-after-1635)
+
+LU13, M215–223 and REP202–212 start independently on #1699. Reserve LU13 for usability. Prioritise M215, M217–218, REP202–205 and REP210. Preserve local owners, including #1700. Follow CHECKS rule 5 for bounded batches. This supersedes previous Lean start lists.
 
 One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
