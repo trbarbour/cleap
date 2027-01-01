@@ -1,6 +1,6 @@
 # Step CA37R: fewer futile fours, and a direct count for what is left (1 January)
 
-Source: `doc/TASK-AGDA-CA37.md`, CA37R (PR 1637). Starting commit `464081702d59badc3065e2cc0e5b19bd8c7f4da6`, which has CA37E, CA37F and CA37G. Report `doc/reports/REPORT-CA37R.md`. New files only, under `agda/clients/CA37R/`, `agda/test/refused/CA37R/` and `agda/ca37r/`, with their lines in `agda/caf3/inventory/CA37R.tsv`. All shared files are unchanged.
+Source: `doc/TASK-AGDA-CA37.md`, CA37R (PR 1637). Starting commit `4a43aff6a16dac057b5784f3416a0d97ffea5d02`, which has CA37E, CA37F and CA37G. Report `doc/reports/REPORT-CA37R.md`. New files only, under `agda/clients/CA37R/`, `agda/test/refused/CA37R/` and `agda/ca37r/`, with their lines in `agda/caf3/inventory/CA37R.tsv`. All shared files are unchanged.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |

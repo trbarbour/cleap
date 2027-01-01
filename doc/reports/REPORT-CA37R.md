@@ -1,6 +1,6 @@
 # Report: step CA37R (the last part of a count, with fewer futile fours and a direct count)
 
-1 January 2027 · Claude for Timothy Barbour · Brief: CA37R in `doc/TASK-AGDA-CA37.md` (PR 1637) · Builds on [CA36R](REPORT-CA36R.md), [CA37E](REPORT-CA37E.md), [CA37F](REPORT-CA37F.md) and [CA37G](REPORT-CA37G.md) · Trace [`doc/trace/CA37R.md`](../trace/CA37R.md) · Base `464081702d59badc3065e2cc0e5b19bd8c7f4da6` · Sources [`agda/clients/CA37R/`](../../agda/clients/CA37R), [`agda/test/refused/CA37R/`](../../agda/test/refused/CA37R), [`agda/ca37r/`](../../agda/ca37r)
+1 January 2027 · Claude for Timothy Barbour · Brief: CA37R in `doc/TASK-AGDA-CA37.md` (PR 1637) · Builds on [CA36R](REPORT-CA36R.md), [CA37E](REPORT-CA37E.md), [CA37F](REPORT-CA37F.md) and [CA37G](REPORT-CA37G.md) · Trace [`doc/trace/CA37R.md`](../trace/CA37R.md) · Base `4a43aff6a16dac057b5784f3416a0d97ffea5d02` · Sources [`agda/clients/CA37R/`](../../agda/clients/CA37R), [`agda/test/refused/CA37R/`](../../agda/test/refused/CA37R), [`agda/ca37r/`](../../agda/ca37r)
 
 ## 1. Answer
 
@@ -133,7 +133,7 @@ A whole process that answers a request five times, or 200 families once: the med
 | Command, in `agda/` | Result |
 | --- | --- |
 | `bash caf2/run.sh roots $(cat ca37r/roots.txt)` | Accepted |
-| `python3 -B caf3/gate.py inventory --base 46408170…` | Accepted |
+| `python3 -B caf3/gate.py inventory --base 4a43aff6…` | Accepted |
 | `nix-shell toolchain.nix --run 'python3 ca37r/run.py check'` | The recorded text. Most of the time goes into building |
 | `nix-shell toolchain.nix --run 'python3 ca37r/run.py measure 7 raw.csv'` | `times.txt` |
 | `mypy --strict ca37r/run.py` | No issues |
