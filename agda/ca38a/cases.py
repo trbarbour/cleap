@@ -75,6 +75,8 @@ def large(r: Random) -> Case:
 
 
 def contradiction(r: Random) -> Case:
+    """Meant as contradictions, and the first three kinds are. The fourth one leaves y = 0 where x is at most u. That was found in review, after the
+    timing, so the frozen requests stay as they were. `run.py table` shows the two sorts apart."""
     b, c = r.randint(3, 30), r.randint(0, 40)
     u = r.randint(0, b - 1)
     said: Said = r.choice((((1, u, 0), (1, b, 0)), ((1, u, 0), (2, u, 0)), ((3, u, 0), (4, u, 0)), ((5, u, 0), (6, u, 0))))

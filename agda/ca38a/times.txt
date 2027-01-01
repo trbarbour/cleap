@@ -63,6 +63,24 @@ contradiction, 20 requests: sum of the medians in ms (the sums of single rounds)
   aimed | 142 (139 to 149), 100; 11; 13; 6; 10; 0
   the best of the three | 97
 
+  of these, no pair is left, 15 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 61 (60 to 68), 4; 4; 4; ; 0
+  ordinary | 77 (75 to 81), 17; 7; 7; 3; 14; 0
+  target only | 110 (105 to 124), 88; 13; 13; 6; 5; 0
+  full pruning | 77 (74 to 82), 11; 7; 7; 1; 15; 0
+  z >= 16 | 75 (72 to 80), 10; 7; 7; 1; 15; 0
+  aimed | 104 (101 to 109), 76; 13; 13; 6; 7; 0
+  the best of the three | 71
+
+  of these, y = 0 is left, 5 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
+  selection alone | 20 (19 to 22), 1; 4; 4; ; 0
+  ordinary | 39 (37 to 42), 25; 11; 11; 6; 3; 0
+  target only | 27 (25 to 27), 6; 7; 7; 0; 5; 0
+  full pruning | 26 (25 to 29), 6; 7; 7; 0; 5; 0
+  z >= 16 | 39 (38 to 41), 25; 11; 11; 6; 3; 0
+  aimed | 38 (36 to 40), 25; 11; 11; 6; 3; 0
+  the best of the three | 26
+
 unsupported, 20 requests: sum of the medians in ms (the sums of single rounds), allocated MB; 95th percentile; longest; greatest loss against the best of the three searches; within 2 ms of it; stopped after 10 s
   selection alone | 83 (80 to 88), 8; 4; 4; ; 0
   ordinary | 87 (86 to 94), 16; 5; 8; 1; 20; 0

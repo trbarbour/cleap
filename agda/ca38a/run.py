@@ -266,6 +266,9 @@ def table(raw: Path) -> None:
     summary("all but the large ones", [i for i, one in enumerate(todo) if one.group != "large"])
     for group in dict.fromkeys(one.group for one in todo):
         summary(group, [i for i, one in enumerate(todo) if one.group == group])
+        if group == "contradiction":
+            for title, rows in (("  of these, no pair is left", False), ("  of these, y = 0 is left", True)):
+                summary(title, [i for i, one in enumerate(todo) if one.group == group and (mask(one.b, one.said) != 0) == rows])
     for way in "an":
         print(f"\nwhere {WAYS[way]} loses most, in ms: its time, the best, and ordinary, target only, full pruning")
         for i in sorted(range(len(todo)), key=lambda i: best[i] - middle[i, way])[:6]:

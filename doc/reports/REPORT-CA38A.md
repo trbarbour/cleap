@@ -53,7 +53,7 @@ The number is sensitive, and 10% of gain in training became less than 1% in the 
 
 ## 4. By kind of request
 
-Sums of 20 requests each, in ms:
+Sums of 20 requests each, in ms, apart from the contradictions:
 
 | Kind | Ordinary | Target | Full | z ≥ 16 | Aimed | Best |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,8 @@ Sums of 20 requests each, in ms:
 | dense answers | 1,567 | 879 | 897 | 883 | 904 | 865 |
 | forced target | 740 | 292 | 298 | 413 | 267 | 247 |
 | large, x²z from 12,000 to 48,000 | over 64,415 | 14,218 | 15,206 | 15,070 | 14,471 | 13,734 |
-| contradictions | 116 | 137 | 103 | 114 | 142 | 97 |
+| contradictions, 15 requests | 77 | 110 | 77 | 75 | 104 | 71 |
+| meant as contradictions, but y = 0 is left, 5 requests | 39 | 27 | 26 | 39 | 38 | 26 |
 | meant as unsupported | 87 | 87 | 87 | 88 | 88 | 84 |
 | little fuel | 208 | 450 | 462 | 346 | 324 | 192 |
 | little budget for the solver | 2,493 | 1,251 | 1,260 | 1,248 | 1,241 | 1,223 |
@@ -69,6 +70,7 @@ Sums of 20 requests each, in ms:
 
 - **The edge at 16 is wrong in both directions.** With x up to 25, z up to 15 and target 7, the rule takes 121 ms and the solver 28. With x up to 30, z up to 19 and target 115, it takes 483 ms and the ordinary search 284.
 - **Full pruning is hardly ever worth more** than the target alone. It wins on contradictions, by about 2 ms each.
+- **One kind of "contradiction" wasn't one.** "y is x less u, or 0" and "y is 0, or not x less u" agree at y = 0. Review found it after the timing. The requests were fixed before the test, so they stay, and the two sorts are shown apart. No other number changes.
 - **With little fuel the ordinary search is best.** The fuel cuts it early, and the solver has done its work by then. Neither rule looks at the fuel.
 - **CA37Q saw more:** 1,164 ms for the rule against 1,382 on its 60 requests. It left out large requests. So short z with many pairs, where the ordinary search wins, weighed more in its sum. I haven't checked whether that is the whole reason.
 
