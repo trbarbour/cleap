@@ -1,0 +1,2 @@
+# Step M206A (Tim, 1 January 2027): `#logic_neg_confirm` reads only the rows that a line asks for, for the first 16 lines. The form for all lines is in a study.
+Cleap/Bridge/M206Every.lean
