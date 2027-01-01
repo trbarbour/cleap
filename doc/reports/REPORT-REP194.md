@@ -44,7 +44,7 @@ Step REP186's fast search is too weak here. Its certificates are trees, and for 
 | Lists for one lesson | up to 616 |
 | Certificates as text | 4.0 MB, six bits for each character |
 | Search program | 28 minutes, one core |
-| Kernel | 17 minutes in all, one core; no theorem above 17 seconds |
+| Kernel | 17 minutes in all, one core; no theorem above 20 seconds |
 | Memory | up to 5 GB for one module |
 
 **No cutoff counts as an answer.** The program has no limit on its search, and the kernel checks what it writes. Nothing relies on the program.
