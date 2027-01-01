@@ -277,7 +277,7 @@ def runs() -> Iterator[Run]:
             yield Run(x.name, way, f"{letter} 1. {asking(x.caller.request)} {x.text}", lenient if letter.endswith("v") else strict)
 
 
-STAGES: Final = ("the text", "read as numbers", "the value", "written again", "compared", "the decoder as it was", "and the header", "the spelling", "put as numbers", "numbers compared", "the faster decoder")
+STAGES: Final = ("the text", "read as numbers", "the value", "its numbers again", "written as a text", "compared", "the decoder as it was", "and the header", "the spelling", "the header tested", "the faster decoder")
 STAGED: Final = ("256 places, each once", "1024 places, each once", "64 places, each 64 times")
 
 
@@ -301,7 +301,7 @@ def counted(program: Program) -> list[str]:
             fail(f"{run.name}, {run.way}: {answer[:2000]}; expected {run.want[:2000]}")
         spelled, short = program.functions(ticks, "CA38N.Spelled"), run.want if refused(run.want) or run.want == "other form" else "taken"
         lines.append(" | ".join(map(str, [run.name, sizes[run.name], short, run.way, program.functions(ticks, "CA22B.Text").get("digits", 0),
-                                          sum(n for f, n in spelled.items() if f in ("well'45'spelled", "after'45'zero", "inside")), program.functions(ticks, "CA38N.Decoder").get("same'45'numbers", 0)])))
+                                          sum(n for f, n in spelled.items() if f in ("well'45'spelled", "after'45'zero", "inside")), program.functions(ticks, "CA38N.Decoder").get("begins", 0)])))
     return lines
 
 

@@ -17,7 +17,7 @@ open import CA33I.Whole
 open import CA34N.Restore using (same-run)
 open import CA34T.Once using (Shared ; Reference ; format ; decode)
 
-open import CA38N.Decoder using (same-numbers)
+open import CA38N.Decoder using (header-front)
 open import CA38N.Quick using (decode-shared)
 open import CA38N.Spelled using (well-spelled)
 
@@ -108,6 +108,16 @@ module _ (c : Code) (f : Nat) (δ : Decisions) where
       from : List Nat → Nat
       from ns = total ns + of (get format ns)
 
+    -- To write it, CA33I's decoder first makes all numbers of the value again.
+    numbers-again : Nat
+    numbers-again = symbols text + from (read text)
+      where
+      of : Maybe (Shared × List Nat) → Nat
+      of nothing        = 0
+      of (just (x , _)) = weight x + passes k total (put format x [])
+      from : List Nat → Nat
+      from ns = total ns + of (get format ns)
+
     written-again : Nat
     written-again = symbols text + from (read text)
       where
@@ -131,7 +141,7 @@ module _ (c : Code) (f : Nat) (δ : Decisions) where
       from : List Nat → Nat
       from ns = total ns + of (get format ns)
 
-    -- The faster decoder's own stages: the spelling, then the value as numbers again, and then these compared
+    -- The faster decoder's own stages: the spelling, and then the header's numbers made again and compared
     spelling-seen : Nat
     spelling-seen = symbols text + from (read text)
       where
@@ -144,29 +154,15 @@ module _ (c : Code) (f : Nat) (δ : Decisions) where
       from : List Nat → Nat
       from ns = total ns + of (get format ns)
 
-    put-again : Nat
-    put-again = symbols text + from (read text)
+    header-tested : Nat
+    header-tested = symbols text + from (read text)
       where
       one : Bool → Nat
       one true  = 1
       one false = 0
-      of : Maybe (Shared × List Nat) → Nat
-      of nothing        = 0
-      of (just (x , _)) = (weight x + one (well-spelled text)) + passes k total (put format x [])
-      from : List Nat → Nat
-      from ns = total ns + of (get format ns)
-
-    numbers-compared : Nat
-    numbers-compared = symbols text + from (read text)
-      where
-      one : Bool → Nat
-      one true  = 1
-      one false = 0
-      on : Shared → List Nat → List Nat → Nat
-      on x ms ns = (weight x + one (well-spelled text)) + (total ms + one (same-numbers ms ns))
       of : List Nat → Maybe (Shared × List Nat) → Nat
       of ns nothing        = 0
-      of ns (just (x , _)) = on x (put format x []) ns
+      of ns (just (x , _)) = passes k weight x + (one (well-spelled text) + one (header-front x ns))
       from : List Nat → Nat
       from ns = total ns + of ns (get format ns)
 

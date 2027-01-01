@@ -5,8 +5,8 @@
 --   fv k r t     what `qv` says, with the faster decoder       fx k r t     the same, and of each answer only its first number
 --   fH k r t     what `qH` says, with the faster decoder
 --   st s k r t   a reader stopped after stage s, with k passes over what that stage made (`CA38N.Stages`): 0 the text, 1 read as numbers, 2 the value,
---                3 written again, 4 compared, 5 CA34T's decoder alone, 6 and the header; and of the faster one 7 the spelling, 8 the value put as numbers,
---                9 numbers compared, 10 the faster decoder alone
+--                3 its numbers made again, 4 these written as a text, 5 compared, 6 CA34T's decoder alone, 7 and the header; and of the faster one
+--                8 the spelling, 9 the header's numbers made again and compared, 10 the faster decoder alone
 module CA38N.Program where
 
 open import Kics.Base
@@ -42,13 +42,13 @@ line cs = by (parts cs)
     at c f δ 0 = just (the-text c f δ k t)
     at c f δ 1 = just (the-numbers c f δ k t)
     at c f δ 2 = just (the-value c f δ k t)
-    at c f δ 3 = just (written-again c f δ k t)
-    at c f δ 4 = just (all-compared c f δ k t)
-    at c f δ 5 = just (decoded-alone c f δ k t)
-    at c f δ 6 = just (and-the-header c f δ k t)
-    at c f δ 7 = just (spelling-seen c f δ k t)
-    at c f δ 8 = just (put-again c f δ k t)
-    at c f δ 9 = just (numbers-compared c f δ k t)
+    at c f δ 3 = just (numbers-again c f δ k t)
+    at c f δ 4 = just (written-again c f δ k t)
+    at c f δ 5 = just (all-compared c f δ k t)
+    at c f δ 6 = just (decoded-alone c f δ k t)
+    at c f δ 7 = just (and-the-header c f δ k t)
+    at c f δ 8 = just (spelling-seen c f δ k t)
+    at c f δ 9 = just (header-tested c f δ k t)
     at c f δ 10 = just (faster-alone c f δ k t)
     at _ _ _ _ = nothing
   lenient : (Shown → Shown) → List Symbol → List Symbol → List Symbol → String

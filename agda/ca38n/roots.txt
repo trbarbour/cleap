@@ -2,6 +2,7 @@
 # Verified core. For agda/caf2/run.sh roots:
 clients/CA38N/Controls.agda
 clients/CA38N/Decoder.agda
+clients/CA38N/Exact.agda
 clients/CA38N/Quick.agda
 clients/CA38N/Right.agda
 clients/CA38N/Spelled.agda

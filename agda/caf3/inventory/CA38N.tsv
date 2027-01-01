@@ -3,6 +3,7 @@ driver	ca38n/Main.agda	--cubical-compatible	CA38N.Program as a program; what ca3
 library	ca38n/ca38n.agda-lib	name: cleap-agda-ca38n; include: ../src ../clients .; depend: cubical; flags: -W error
 core-root	clients/CA38N/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA38N/Decoder.agda	--safe --cubical-compatible
+core-root	clients/CA38N/Exact.agda	--safe --cubical-compatible
 core-root	clients/CA38N/Quick.agda	--safe --cubical-compatible
 core-root	clients/CA38N/Right.agda	--safe --cubical-compatible
 core-root	clients/CA38N/Spelled.agda	--safe --cubical-compatible

@@ -36,8 +36,8 @@ misspelled = refl , refl , refl , refl , refl
 ------------------------------------------------------------------------
 -- 2. Two codecs
 
-module Numbers = Faster (listed number)
-module Plans   = Faster code
+module Numbers = Faster (listed number) (whole-front (listed number))
+module Plans   = Faster code (whole-front code)
 
 -- Two numbers; one is missing; one is too many; and a needless 0 in the last one
 lists : (Numbers.decode-faster (write (2 ∷ 5 ∷ 16 ∷ [])) ≡ just (5 ∷ 16 ∷ [])) × ((Numbers.decode-faster (write (2 ∷ 5 ∷ [])) ≡ nothing)
@@ -70,8 +70,17 @@ strict f = strictly-faster fork f [] (all-answers f) indexed
 zero-before : List Symbol → List Symbol
 zero-before cs = d0 ∷ cs
 
+-- The size of the plan one larger: the second number, behind the version
+larger : List Nat → List Nat
+larger (v ∷ m ∷ ns) = v ∷ suc m ∷ ns
+larger ns           = ns
+
 opaque
   unfolding encode decode-shared
+
+  -- The codec reads the plan with the larger size too. The header's numbers tell.
+  larger-size : (lenient 5 (write (larger (read (text (first ∷ []) (1 ∷ []))))) ≡ inl (unfit Several.malformed)) × (lenient 5 (write (read (text (first ∷ []) (1 ∷ [])))) ≡ inr (just at-0 ∷ []))
+  larger-size = refl , refl
 
   -- In the one form: a miss and a repeat
   taken : (lenient 5 (text (first ∷ last ∷ []) (1 ∷ 0 ∷ 2 ∷ 1 ∷ [])) ≡ inr (just at-0 ∷ nothing ∷ just at-1 ∷ just at-0 ∷ []))

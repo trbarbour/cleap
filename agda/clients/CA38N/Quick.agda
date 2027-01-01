@@ -16,9 +16,9 @@ open import CA38N.Decoder
 -- Opaque for the reason given in CA34T.Once
 opaque
   decode-shared : List Symbol → Maybe Shared
-  decode-shared = Faster.decode-faster format
+  decode-shared = Faster.decode-faster format header-front
 
-  is-faster : (text : List Symbol) → decode-shared text ≡ Faster.decode-faster format text
+  is-faster : (text : List Symbol) → decode-shared text ≡ Faster.decode-faster format header-front text
   is-faster text = refl
 
 module _ (c : Code) (f : Nat) (δ : Decisions) {B : Set} (g : Maybe (Here c f δ) → B) where
