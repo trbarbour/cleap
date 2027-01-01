@@ -230,13 +230,13 @@ cuts of the round, beside the outcome: budget cut at stage 2
 
 /-! ## How an input has to change
 
-What is said of an input is read from the query as it was written, so of this one nothing is said. -/
+This is read from the same second reading (step M211A). `M211Tests` has more of it. -/
 
 /--
 info: no result at this input, since these can't hold together:
   guard 1: z ≤ 2
   guard 2: 3 ≤ z
-sum: how it has to change isn't read for this query
+sum: exactly 1 more is enough (3)
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in

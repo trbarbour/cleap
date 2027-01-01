@@ -134,7 +134,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := need) M189Client.partsOnly.replyAny (Request.any (M189Client.partsOnly.input 8)) run
 
-/-! Where nothing is said about a change: there is a result; the table was asked; and a requested value. -/
+/-! Where nothing is said about a change: there is a result; there are more alternatives than are read; and a requested value. -/
 /--
 info: has a result: 2, by alternative 1 of 2, with x = 2
 size: no change is needed
@@ -147,7 +147,7 @@ info: asked the query's table, as `#logic_neg_show` does, since its choices give
 unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
 reason: alternative 1 is undecided: no witness is looked for, since the result is not read as a sum of numbers
 cuts of the round, beside the outcome: budget cut at stage 2
-lo: how it has to change is only said where the fast search answers
+lo: how it has to change isn't read for this query
 -/
 #guard_msgs in
 #logic_neg_find (changing := lo) nine.replyAny (Request.any (nine.input 17)) run

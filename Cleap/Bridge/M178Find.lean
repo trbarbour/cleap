@@ -3,7 +3,7 @@ import Cleap.Bridge.M178Ways
 import Cleap.Bridge.M186Policy
 
 /-!
-# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A, M186A, M190A, M193A, M194A, M197A and M202A)
+# Cleap.Bridge.M178Find: how `#logic_neg_find` answers a query with choices (steps M178, M178A, M179A, M186A, M190A, M193A, M194A, M197A, M202A and M211A)
 
 doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/reports/REPORT-M190A.md; doc/trace/M178A.md, doc/trace/M190A.md. For a request for any result, where step M163 reads at least one alternative of the query. `Cleap.Bridge.M179Find` asks for one value by the same search:
 
@@ -57,17 +57,20 @@ def unknowns : Expr → List (List Name)
   | .app f e => if f.getAppFn.isConstOf ``Logic.ensure then unknowns e else [[]]
   | _ => [[]]
 
-/-- The same, with the unknowns in the value of a name that isn't a choice: those of the query with its names' unknowns in front (step M202A), if every name is needed. -/
-def allUnknowns : Expr → List (List Name)
-  | .mdata _ e => allUnknowns e
+/-- **The unknowns of each alternative with what its names have in front** (steps M202 and M211A), with the outer variables that it mentions, as positions. The unknowns of a name count only where the alternative mentions the name. -/
+def usedUnknowns : Expr → List (List Name × List Nat)
+  | .mdata _ e => usedUnknowns e
   | .letE x _ val body _ =>
-    if val.getAppFn.isConstOf ``Logic.free then (allUnknowns body).map (x.eraseMacroScopes :: ·)
-    else (allUnknowns val).flatMap fun xs => (allUnknowns body).map (xs ++ ·)
-  | .app (.app f l) (.lam _ _ r _) => if f.getAppFn.isConstOf ``Logic.choice then allUnknowns l ++ allUnknowns r else [[]]
-  | .app f e => if f.getAppFn.isConstOf ``Logic.ensure then allUnknowns e else [[]]
-  | _ => [[]]
+    if val.getAppFn.isConstOf ``Logic.free then (usedUnknowns body).map fun (xs, us) => (x.eraseMacroScopes :: xs, outer us)
+    else (usedUnknowns val).flatMap fun (ys, vs) => (usedUnknowns body).map fun (xs, us) => if 0 ∈ us then (ys ++ xs, vs ++ outer us) else (xs, outer us)
+  | e@(.app (.app f l) (.lam _ _ r _)) => if f.getAppFn.isConstOf ``Logic.choice then usedUnknowns l ++ (usedUnknowns r).map (fun (xs, us) => (xs, outer us)) else [([], loose e)]
+  | e@(.app f b) => if f.getAppFn.isConstOf ``Logic.ensure then (usedUnknowns b).map fun (xs, us) => (xs, loose f ++ us) else [([], loose e)]
+  | e => [([], loose e)]
+where
+  loose (e : Expr) : List Nat := (List.range e.looseBVarRange).filter e.hasLooseBVar
+  outer (us : List Nat) : List Nat := (us.filter (0 < ·)).map (· - 1)
 
-/-- **The names of the private unknowns of each alternative**, innermost first. `sizes` says how many the rows of each have, or `none` for an alternative that isn't read. An alternative whose rows have as many as `unknowns` or `allUnknowns` gets those names. Otherwise its unknowns are
+/-- **The names of the private unknowns of each alternative**, innermost first. `sizes` says how many the rows of each have, or `none` for an alternative that isn't read. An alternative whose rows have as many as `unknowns` or `usedUnknowns` gets those names. Every name that is needed is mentioned, so with as many they are the same. Otherwise its unknowns are
 numbered, so no name is given to the wrong one. -/
 def names (sizes : List (Option Nat)) (args : Array Expr) : MetaM (List (List String)) := do
   let numbered := sizes.map fun n => NegFind.privateNames (n.getD 0) []
@@ -81,7 +84,7 @@ def names (sizes : List (Option Nat)) (args : Array Expr) : MetaM (List (List St
       else (named.zip (sizes.zip otherwise)).map fun (xs, n, ys) =>
         let own := (NegFind.apart xs).zipIdx.filterMap fun (x, j) => if j ∈ inputs then none else some x
         if n = some own.length then own.reverse else ys
-    return pick (unknowns body) (pick (allUnknowns body) numbered)
+    return pick (unknowns body) (pick ((usedUnknowns body).map (·.1)) numbered)
   return numbered
 
 /-- One alternative, to be searched. -/
