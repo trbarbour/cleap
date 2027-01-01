@@ -1,0 +1,14 @@
+# Step CA38D. ../gate.py explains the kinds.
+driver	ca38d/Main.agda	--cubical-compatible	prints what CA38D.Program says of each line, for the comparison, the counts and the times
+library	ca38d/ca38d.agda-lib	name: cleap-agda-ca38d; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA38D/Cap.agda	--safe --cubical-compatible
+core-root	clients/CA38D/Client.agda	--safe --cubical-compatible
+core-root	clients/CA38D/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA38D/Family311.agda	--safe --cubical-compatible
+core-root	clients/CA38D/Fewer.agda	--safe --cubical-compatible
+support-root	clients/CA38D/Program.agda	--safe --cubical-compatible	Program of the cap by visible rows: CA37R's caller with and without it, and direct counting
+core-root	clients/CA38D/Right.agda	--safe --cubical-compatible
+core-root	clients/CA38D/Universe.agda	--safe --cubical-compatible
+refused	test/refused/CA38D/Above.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38D/ForResults.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38D/NotSettled.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

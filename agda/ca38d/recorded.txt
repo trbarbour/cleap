@@ -1,0 +1,114 @@
+all 3000 held-out families. 1274 unions have all 2^j rows, by width: 3 bits 522 of 847, 4 bits 435 of 1018, 5 bits 317 of 1135
+each way gives the number, with the cap and without it. Each direct count is what CA37R's model says, and the cap never costs a solve of any kind
+the client's upper limit is above the cap: 438
+and with the cap the limits meet: 73
+a single block has all rows: 18
+
+way | cap | pairs and triples of the client | of the sum | fours | direct solves | that find nothing | sum, fours and direct | families that pay less
+the sum, then direct, all in one turn | no | 84209 | 4712 | 2189 | 52732 | 11581 | 59633 | -
+the sum, then direct, all in one turn | yes | 84209 | 4454 | 2050 | 48826 | 10780 | 55330 | 84
+the sum, then direct, four a turn | no | 84209 | 4712 | 1967 | 52697 | 11567 | 59376 | -
+the sum, then direct, four a turn | yes | 84209 | 4454 | 1828 | 48794 | 10773 | 55076 | 92
+direct by region after the client, in one turn | no | 84209 | 0 | 0 | 72058 | 17624 | 72058 | -
+direct by region after the client, in one turn | yes | 84209 | 0 | 0 | 68077 | 16788 | 68077 | 73
+direct by region after the client, four a turn | no | 84209 | 0 | 0 | 72000 | 17606 | 72000 | -
+direct by region after the client, four a turn | yes | 84209 | 0 | 0 | 68020 | 16776 | 68020 | 78
+direct by region after the client, one a turn | no | 84209 | 0 | 0 | 71916 | 17588 | 71916 | -
+direct by region after the client, one a turn | yes | 84209 | 0 | 0 | 67933 | 16765 | 67933 | 88
+direct alone, in one turn | no | 0 | 0 | 0 | 121711 | 33181 | 121711 | -
+direct alone, in one turn | yes | 0 | 0 | 0 | 121266 | 33051 | 121266 | 18
+direct alone, four a turn | no | 0 | 0 | 0 | 121705 | 33175 | 121705 | -
+direct alone, four a turn | yes | 0 | 0 | 0 | 121200 | 33048 | 121200 | 71
+direct alone, one a turn | no | 0 | 0 | 0 | 121695 | 33165 | 121695 | -
+direct alone, one a turn | yes | 0 | 0 | 0 | 121077 | 33039 | 121077 | 170
+
+the sum, then direct, all in one turn: where the number is known, without the cap (rows) and with it (columns)
+ | at the end of the client | with pairs and triples | with fours | at the change to direct counting | with direct solves | all
+at the end of the client | 1714 | 0 | 0 | 0 | 0 | 1714
+with pairs and triples | 0 | 172 | 0 | 0 | 0 | 172
+with fours | 13 | 4 | 191 | 0 | 0 | 208
+at the change to direct counting | 0 | 0 | 0 | 87 | 0 | 87
+with direct solves | 62 | 0 | 1 | 4 | 752 | 819
+all | 1789 | 176 | 192 | 91 | 752 | 3000
+pairs and triples saved | 258 | 0 | 0 | 0 | 0 | 258
+fours saved | 122 | 17 | 0 | 0 | 0 | 139
+direct solves saved | 3661 | 0 | 63 | 182 | 0 | 3906
+
+the sum, then direct, four a turn: where the number is known, without the cap (rows) and with it (columns)
+ | at the end of the client | with pairs and triples | with fours | at the change to direct counting | with direct solves | all
+at the end of the client | 1714 | 0 | 0 | 0 | 0 | 1714
+with pairs and triples | 0 | 172 | 0 | 0 | 0 | 172
+with fours | 13 | 4 | 191 | 0 | 0 | 208
+at the change to direct counting | 0 | 0 | 0 | 87 | 0 | 87
+with direct solves | 62 | 0 | 1 | 4 | 752 | 819
+all | 1789 | 176 | 192 | 91 | 752 | 3000
+pairs and triples saved | 258 | 0 | 0 | 0 | 0 | 258
+fours saved | 114 | 17 | 8 | 0 | 0 | 139
+direct solves saved | 3656 | 0 | 63 | 180 | 4 | 3903
+
+the ordinary client with a look after each solve: 82789 solves. Its lower limit reaches 2^j in 765 families. They spend 18562 solves, and 15039 until then, so a cap inside the client could save at most 3523, in 403 families
+
+`below` is the smaller one for 2074 requests, the widest with 10^18 bits. refused: 8 malformed requests
+
+what one request does. joins: of two blocks. conditions: how many the solver takes in. doublings: of the cap, in all turns
+request | way | cap | the number | pairs and triples | fours | direct solves | joins | conditions | caps | doublings
+family 311 | the sum, then direct, all in one turn | no | 32 | 53 | 9 | 63 | 154 | 1708 | 0 | 0
+family 311 | the sum, then direct, all in one turn | yes | 32 | 53 | 9 | 0 | 91 | 788 | 2 | 10
+family 311 | the sum, then direct, four a turn | no | 32 | 53 | 8 | 63 | 154 | 1697 | 0 | 0
+family 311 | the sum, then direct, four a turn | yes | 32 | 53 | 8 | 0 | 91 | 777 | 201 | 1005
+family 311 | direct by region after the client, in one turn | no | 32 | 50 | 0 | 63 | 136 | 1503 | 0 | 0
+family 311 | direct by region after the client, in one turn | yes | 32 | 50 | 0 | 63 | 136 | 1503 | 1 | 5
+family 311 | direct by region after the client, four a turn | no | 32 | 50 | 0 | 63 | 136 | 1503 | 0 | 0
+family 311 | direct by region after the client, four a turn | yes | 32 | 50 | 0 | 63 | 136 | 1503 | 1 | 5
+family 311 | direct alone, in one turn | no | 32 | 0 | 0 | 63 | 63 | 934 | 0 | 0
+family 311 | direct alone, in one turn | yes | 32 | 0 | 0 | 63 | 63 | 934 | 1 | 5
+family 311 | direct alone, four a turn | no | 32 | 0 | 0 | 63 | 63 | 934 | 0 | 0
+family 311 | direct alone, four a turn | yes | 32 | 0 | 0 | 63 | 63 | 934 | 1 | 5
+the chain, 16 of 16 rows | the sum, then direct, all in one turn | no | 16 | 20 | 5 | 26 | 64 | 571 | 0 | 0
+the chain, 16 of 16 rows | the sum, then direct, all in one turn | yes | 16 | 20 | 5 | 26 | 64 | 571 | 2 | 8
+the chain, 16 of 16 rows | the sum, then direct, four a turn | no | 16 | 20 | 5 | 26 | 64 | 571 | 0 | 0
+the chain, 16 of 16 rows | the sum, then direct, four a turn | yes | 16 | 20 | 5 | 26 | 64 | 571 | 201 | 804
+the chain, 16 of 16 rows | direct by region after the client, in one turn | no | 16 | 20 | 0 | 26 | 56 | 497 | 0 | 0
+the chain, 16 of 16 rows | direct by region after the client, in one turn | yes | 16 | 20 | 0 | 26 | 56 | 497 | 1 | 4
+the chain, 16 of 16 rows | direct by region after the client, four a turn | no | 16 | 20 | 0 | 26 | 56 | 497 | 0 | 0
+the chain, 16 of 16 rows | direct by region after the client, four a turn | yes | 16 | 20 | 0 | 26 | 56 | 497 | 1 | 4
+the chain, 16 of 16 rows | direct alone, in one turn | no | 16 | 0 | 0 | 26 | 26 | 322 | 0 | 0
+the chain, 16 of 16 rows | direct alone, in one turn | yes | 16 | 0 | 0 | 26 | 26 | 322 | 1 | 4
+the chain, 16 of 16 rows | direct alone, four a turn | no | 16 | 0 | 0 | 26 | 26 | 322 | 0 | 0
+the chain, 16 of 16 rows | direct alone, four a turn | yes | 16 | 0 | 0 | 26 | 26 | 322 | 1 | 4
+the chain, 15 of 16 rows | the sum, then direct, all in one turn | no | 15 | 20 | 5 | 26 | 64 | 569 | 0 | 0
+the chain, 15 of 16 rows | the sum, then direct, all in one turn | yes | 15 | 20 | 5 | 26 | 64 | 569 | 2 | 8
+the chain, 15 of 16 rows | the sum, then direct, four a turn | no | 15 | 20 | 5 | 26 | 64 | 569 | 0 | 0
+the chain, 15 of 16 rows | the sum, then direct, four a turn | yes | 15 | 20 | 5 | 26 | 64 | 569 | 201 | 804
+the chain, 15 of 16 rows | direct by region after the client, in one turn | no | 15 | 20 | 0 | 26 | 56 | 495 | 0 | 0
+the chain, 15 of 16 rows | direct by region after the client, in one turn | yes | 15 | 20 | 0 | 26 | 56 | 495 | 1 | 4
+the chain, 15 of 16 rows | direct by region after the client, four a turn | no | 15 | 20 | 0 | 26 | 56 | 495 | 0 | 0
+the chain, 15 of 16 rows | direct by region after the client, four a turn | yes | 15 | 20 | 0 | 26 | 56 | 495 | 1 | 4
+the chain, 15 of 16 rows | direct alone, in one turn | no | 15 | 0 | 0 | 26 | 26 | 320 | 0 | 0
+the chain, 15 of 16 rows | direct alone, in one turn | yes | 15 | 0 | 0 | 26 | 26 | 320 | 1 | 4
+the chain, 15 of 16 rows | direct alone, four a turn | no | 15 | 0 | 0 | 26 | 26 | 320 | 0 | 0
+the chain, 15 of 16 rows | direct alone, four a turn | yes | 15 | 0 | 0 | 26 | 26 | 320 | 1 | 4
+9 blocks that all share, 511 of 512 rows | the sum, then direct, all in one turn | no | 511 | 120 | 126 | 502 | 818 | 18186 | 0 | 0
+9 blocks that all share, 511 of 512 rows | the sum, then direct, all in one turn | yes | 511 | 120 | 126 | 502 | 818 | 18186 | 2 | 18
+9 blocks that all share, 511 of 512 rows | the sum, then direct, four a turn | no | 511 | 120 | 60 | 502 | 764 | 16959 | 0 | 0
+9 blocks that all share, 511 of 512 rows | the sum, then direct, four a turn | yes | 511 | 120 | 60 | 502 | 764 | 16959 | 201 | 1809
+9 blocks that all share, 511 of 512 rows | direct by region after the client, in one turn | no | 511 | 120 | 0 | 502 | 706 | 15741 | 0 | 0
+9 blocks that all share, 511 of 512 rows | direct by region after the client, in one turn | yes | 511 | 120 | 0 | 502 | 706 | 15741 | 1 | 9
+9 blocks that all share, 511 of 512 rows | direct by region after the client, four a turn | no | 511 | 120 | 0 | 502 | 706 | 15741 | 0 | 0
+9 blocks that all share, 511 of 512 rows | direct by region after the client, four a turn | yes | 511 | 120 | 0 | 502 | 706 | 15741 | 1 | 9
+9 blocks that all share, 511 of 512 rows | direct alone, in one turn | no | 511 | 0 | 0 | 502 | 502 | 13572 | 0 | 0
+9 blocks that all share, 511 of 512 rows | direct alone, in one turn | yes | 511 | 0 | 0 | 502 | 502 | 13572 | 1 | 9
+9 blocks that all share, 511 of 512 rows | direct alone, four a turn | no | 511 | 0 | 0 | 502 | 502 | 13572 | 0 | 0
+9 blocks that all share, 511 of 512 rows | direct alone, four a turn | yes | 511 | 0 | 0 | 502 | 502 | 13572 | 1 | 9
+9 blocks without conditions, 512 of 512 rows | the sum, then direct, all in one turn | no | 512 | 8 | 0 | 0 | 8 | 72 | 0 | 0
+9 blocks without conditions, 512 of 512 rows | the sum, then direct, all in one turn | yes | 512 | 8 | 0 | 0 | 8 | 72 | 2 | 18
+9 blocks without conditions, 512 of 512 rows | the sum, then direct, four a turn | no | 512 | 8 | 0 | 0 | 8 | 72 | 0 | 0
+9 blocks without conditions, 512 of 512 rows | the sum, then direct, four a turn | yes | 512 | 8 | 0 | 0 | 8 | 72 | 201 | 1809
+9 blocks without conditions, 512 of 512 rows | direct by region after the client, in one turn | no | 512 | 8 | 0 | 0 | 8 | 72 | 0 | 0
+9 blocks without conditions, 512 of 512 rows | direct by region after the client, in one turn | yes | 512 | 8 | 0 | 0 | 8 | 72 | 1 | 9
+9 blocks without conditions, 512 of 512 rows | direct by region after the client, four a turn | no | 512 | 8 | 0 | 0 | 8 | 72 | 0 | 0
+9 blocks without conditions, 512 of 512 rows | direct by region after the client, four a turn | yes | 512 | 8 | 0 | 0 | 8 | 72 | 1 | 9
+9 blocks without conditions, 512 of 512 rows | direct alone, in one turn | no | 512 | 0 | 0 | 8 | 8 | 216 | 0 | 0
+9 blocks without conditions, 512 of 512 rows | direct alone, in one turn | yes | 512 | 0 | 0 | 0 | 0 | 0 | 1 | 9
+9 blocks without conditions, 512 of 512 rows | direct alone, four a turn | no | 512 | 0 | 0 | 8 | 8 | 216 | 0 | 0
+9 blocks without conditions, 512 of 512 rows | direct alone, four a turn | yes | 512 | 0 | 0 | 0 | 0 | 0 | 1 | 9
