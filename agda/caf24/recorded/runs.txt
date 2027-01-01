@@ -1,0 +1,57 @@
+38 runs with 14 study jobs and 3 shares, 31 Dec 05:52 to 01 Jan 03:13 UTC: 1 failed, 37 used; started again: 0
+not successful: 53070869038 agda (studies10) failure after 952 s
+
+run	sort	files	longest wait	setup, median	longest study job	seconds	roots 1	roots 2	roots 3	longest other	seconds	Agda machine minutes	again	verdict after	other Agda runs at the time	jobs of ours at once	and while one waited
+52911574592	change	3,458	614	278	studies5	1,345	919	787	758	modules	402	305	0	1,993	1	40	38 to 40
+52915896337	change	3,458	17	247	studies5	1,348	771	902	862	modules	320	294	0	1,383	0	37	
+52920558797	main	3,458	15	278	studies5	1,349	892	1,120	1,146	routes	381	321	0	1,399	0	34	
+53026826561	change	3,458	9	260	studies12	1,315	946	1,142	1,093	modules	436	312	0	2,064	0	25	
+53033370167	main	3,458	18	287	studies2	1,258	968	936	1,187	modules	353	319	0	2,426	1	38	
+53035890217	change	3,466	21	282	studies8	1,244	782	767	854	modules	434	298	0	1,274	2	40	
+53036447052	change	3,464	292	274	studies2	1,275	1,061	894	1,182	modules	371	313	0	1,516	3	40	40 to 40
+53039060610	change	3,468	19	262	studies2	1,313	1,020	1,237	734	routes	353	303	0	1,346	3	40	
+53039264916	change	3,466	609	255	studies11	1,239	1,151	1,066	1,184	routes	1,536	328	0	2,009	4	40	38 to 40
+53041642339	landing	3,472	209	257	studies8	1,284	940	1,128	1,122	modules	326	308	0	1,641	4	40	39 to 40
+53042771433	change	3,468	829	253	studies5	1,353	814	1,164	840	routes	332	292	0	2,200	5	40	37 to 40
+53042921823	change	3,468	835	262	studies10	1,343	944	894	1,151	routes	380	299	0	2,452	5	40	38 to 40
+53044026175	change	3,468	813	267	studies5	1,431	744	1,099	932	modules	388	309	0	2,419	5	40	38 to 40
+53044992287	main	3,472	983	252	studies3	1,259	787	726	829	modules	319	292	0	2,296	5	40	37 to 40
+53046036255	change	3,481	360	274	studies14	1,245	832	1,219	881	modules	409	314	0	2,151	6	40	38 to 40
+53049202753	change	3,482	102	258	studies2	1,308	990	930	822	modules	448	303	0	1,355	4	40	40 to 40
+53049781524	change	3,480	283	250	studies7	1,201	1,038	793	866	routes	364	290	0	1,387	4	40	38 to 40
+53050896001	change	3,482	311	284	studies4	1,226	1,013	1,135	1,180	routes	347	327	0	1,578	4	40	39 to 40
+53052021749	change	3,478	188	270	studies3	1,237	781	1,172	861	modules	336	304	0	1,428	4	40	38 to 40
+53053130372	change	3,481	263	255	studies8	1,296	955	869	748	modules	396	301	0	1,469	5	40	38 to 40
+53054037017	main	3,482	320	238	studies8	1,278	1,062	783	784	routes	366	286	0	1,586	4	40	37 to 40
+53055050559	change	3,492	261	254	studies11	1,259	1,133	992	745	routes	359	299	0	1,477	4	40	39 to 40
+53055758163	change	3,489	434	246	studies2	1,282	1,039	734	888	modules	298	290	0	1,706	5	40	37 to 40
+53057100528	landing	3,537	185	259	studies8	1,224	853	1,250	730	modules	430	294	0	1,342	4	40	38 to 40
+53057626474	change	3,492	499	258	studies5	1,376	1,063	788	961	modules	413	297	0	1,569	5	40	39 to 40
+53058587953	change	3,493	329	257	studies14	1,225	943	957	1,167	modules	330	298	0	1,650	5	40	38 to 40
+53059649172	main	3,537	352	284	studies2	1,248	1,035	750	1,192	modules	392	324	0	1,546	4	40	39 to 40
+53060541132	change	3,545	348	264	studies2	1,346	1,008	951	742	routes	321	309	0	1,709	4	40	39 to 40
+53061543579	change	3,546	342	256	studies7	1,290	1,170	727	1,247	modules	407	315	0	1,692	4	40	37 to 40
+53063367024	change	3,544	80	256	studies8	1,289	1,149	1,064	885	modules	357	306	0	1,391	2	40	40 to 40
+53067446955	landing	3,607	17	288	studies5	1,453	1,231	1,028	1,177	modules	320	346	0	1,480	0	34	
+53070385366	main	3,607	18	258	studies9	1,302	1,229	1,140	783	routes	354	315	0	1,341	2	40	
+53070686649	change	3,619	168	268	studies3	1,274	869	1,214	1,196	modules	404	328	0	1,374	2	40	40 to 40
+53074221451	change	3,618	7	264	studies10	1,426	968	1,075	1,155	modules	437	337	0	1,455	2	40	
+53075259698	change	3,614	135	266	studies12	1,286	1,210	967	997	modules	400	328	0	1,320	1	40	39 to 40
+53077712183	main	3,614	22	228	studies2	1,318	937	879	1,029	modules	365	296	0	1,365	0	26	
+53080700005	landing	3,637	19	258	studies11	1,399	950	1,037	1,182	modules	446	329	0	1,427	0	26	
+
+median and range	runs	files	longest wait	setup	longest study job	longest share	Agda machine minutes	verdict after
+no other Agda run at the time	6	3,532 (3,458 to 3,637)	17 (9 to 22)	259 (228 to 288)	1,348 (1,315 to 1,453)	1,144 (902 to 1,231)	316 (294 to 346)	1,413 (1,365 to 2,064)
+one or two	8	3,576 (3,458 to 3,619)	50 (7 to 614)	266 (256 to 287)	1,288 (1,244 to 1,426)	1,171 (854 to 1,229)	317 (298 to 337)	1,382 (1,274 to 2,426)
+three or four	14	3,482 (3,464 to 3,546)	288 (19 to 609)	258 (238 to 284)	1,267 (1,201 to 1,346)	1,176 (990 to 1,250)	306 (286 to 328)	1,531 (1,342 to 2,009)
+five or six	9	3,481 (3,468 to 3,493)	499 (263 to 983)	257 (246 to 274)	1,296 (1,225 to 1,431)	1,099 (829 to 1,219)	298 (290 to 314)	2,151 (1,469 to 2,452)
+under 3,500 files	25	3,472 (3,458 to 3,493)	292 (9 to 983)	258 (238 to 287)	1,282 (1,201 to 1,431)	1,133 (829 to 1,237)	303 (286 to 328)	1,586 (1,274 to 2,452)
+3,500 to 3,599	5	3,544 (3,537 to 3,546)	342 (80 to 352)	259 (256 to 284)	1,289 (1,224 to 1,346)	1,192 (1,008 to 1,250)	309 (294 to 324)	1,546 (1,342 to 1,709)
+from 3,600 on	7	3,614 (3,607 to 3,637)	19 (7 to 168)	264 (228 to 288)	1,318 (1,274 to 1,453)	1,210 (1,029 to 1,231)	328 (296 to 346)	1,374 (1,320 to 1,480)
+all	37	3,482 (3,458 to 3,637)	261 (7 to 983)	259 (228 to 288)	1,289 (1,201 to 1,453)	1,151 (829 to 1,250)	306 (286 to 346)	1,516 (1,274 to 2,452)
+
+nine tenths of the longest study jobs are at most 1,353 s under 3,500 files and 1,426 from there on; the longest share of a run took 29% more than the shortest in the median, 72% at the most
+longest study job: studies2 8, studies5 7, studies8 6, studies11 3, studies3 3, studies12 2, studies10 2, studies14 2, studies7 2, studies4 1, studies9 1
+the longest Agda job was a share of the roots in 1, a study job in 35, agda (routes) in 1; a wait of over 60 s in 26 of 37 runs
+at a trigger: 53067446955 3,607 files; 53070385366 3,607 files; 53070686649 3,619 files; 53074221451 3,618 files; 53075259698 3,614 files; 53077712183 3,614 files; 53080700005 3,637 files. A job counts also where another one of its run failed
+the longest Agda job of a run: median 1,290, which with 95% certainty is 1,275 to 1,318. If none of 37 reached 1,600 s, the share of runs that do is under 8% with the same certainty, if the runs are independent
