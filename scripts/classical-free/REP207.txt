@@ -1,0 +1,14 @@
+# Step REP207 (doc/TASK-LEAN-AFTER-1635.md, REP207): two absent lists with the same five fields, for six fields.
+Cleap/Tests/REP207Five.lean
+Cleap/Tests/REP207Lessons.lean
+Cleap/Tests/REP207Orders.lean
+Cleap/Tests/REP207Part0.lean
+Cleap/Tests/REP207Part1.lean
+Cleap/Tests/REP207Part2.lean
+Cleap/Tests/REP207Part3.lean
+Cleap/Tests/REP207Part4.lean
+Cleap/Tests/REP207Part5.lean
+Cleap/Tests/REP207Part6.lean
+Cleap/Tests/REP207Part7.lean
+Cleap/Tests/REP207Search.lean
+Cleap/Tests/REP207Start.lean
