@@ -1,0 +1,23 @@
+400 searches, each reply as in the account. At the end each screen has the rows of the search, in order
+  processes: 4158
+  commands that went on: 5113
+  commands with a call too few: 1249
+  commands that a release refused: 2299
+  outputs that were cut: 2313
+    with a page seen and its text lost: 459
+  restarts from an older text: 1294
+  commands with another text of this search: 1667
+  restarts from the text at that number: 2113
+  restarts from a newer text: 208
+  begun again, since no text was seen: 143
+100 searches where a page was seen and its text was lost: 100 screens are wrong if the user goes on from the last text, and 0 after a restart with the number on the screen
+restart with 0,1 on the screen, sum first | reply to release 2 | rows on the screen
+the text of 20, and 20 | goes on | 0,1 2,0, right
+an older text, and 20 | goes on | 0,1 2,0, right
+a newer text, and 20 | goes on | 0,1 2,0, right
+the text of another query, and 20 | not a text of this search | 0,1
+a text with another first limit, and 20 | not a text of this search | 0,1
+a text with one wrong symbol, and 20 | not a text of this search | 0,1
+the text of 20, and a wrong number, 10 | goes on | 0,1 0,1 2,0, wrong
+the text of 20, and a number after the end, 99 | no such number | 0,1
+the text of another search of this query, with z first, and 20 | goes on | 0,1 0,2, wrong
