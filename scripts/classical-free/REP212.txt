@@ -1,0 +1,5 @@
+# Step REP212 (doc/TASK-LEAN-AFTER-1635.md): programs with three shared bits, and step REP199's balanced tree, an experiment.
+Cleap/Bridge/REP212Balance.lean
+Cleap/Bridge/REP212Client.lean
+Cleap/Bridge/REP212Mirror.lean
+Cleap/Tests/REP212Three.lean
