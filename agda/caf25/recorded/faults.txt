@@ -16,25 +16,28 @@ ok      a child that is silent for 4 s and then refuses: exit 1, and the same wo
 ok          nothing is left of it, and nobody waits for its output
 ok      a child that works for 4 s without a word: exit 0, and the same words
 ok          nothing is left of it, and nobody waits for its output
-ok      3 lines while it is asleep, such as: progress after 3 s: 1 modules finished, 0 since the last line, the last one 2 s ago: faulty/_build/Examples.agdai; sleep 0 s in faulty: 4
-ok      3 lines while it is busy, such as: progress after 2 s: 1 modules finished, 0 since the last line, the last one 2 s ago: faulty/_build/Examples.agdai; sha256sum 1 s in faulty: /dev/zero; timeout 0 s in faulty: /dev/zero
+ok      a child that leaves its own dead child unburied for 4 s: exit 0, and the same words
+ok          nothing is left of it, and nobody waits for its output
+ok      3 lines while it is asleep, such as: progress after 2 s: 1 modules finished, 0 since the last line, the last one 2 s ago: faulty/_build/Examples.agdai; sleep 0 s in faulty: 4
+ok      3 lines while it is busy, such as: progress after 3 s: 1 modules finished, 0 since the last line, the last one 2 s ago: faulty/_build/Examples.agdai; timeout 0 s in faulty: /dev/zero; sha256sum 1 s in faulty: /dev/zero
+ok      3 lines beside a dead process, such as: progress after 2 s: 1 modules finished, 0 since the last line, the last one 2 s ago: faulty/_build/Examples.agdai; perl 0 s in faulty: fork or exit; sleep 4
 ok      the two differ in the processor time that they name: 0 and 2 s
 ok      the files that are finished are counted on: [1, 2, 3, 3]
-ok      SIGINT to the script alone: exit -2 as before; then 3 and 3 processes are left
+ok      SIGINT to the script alone: exit -2 as before; 1.5 s later 3 and 3 processes are left
+ok          and nobody holds its output for longer than 1.9 s
+ok      SIGINT to all of it: exit -2 as before; 1.5 s later 0 and 0 processes are left
 ok          and nobody holds its output for longer than 1.5 s
-ok      SIGINT to all of it: exit -2 as before; then 0 and 0 processes are left
+ok      SIGTERM to the script alone: exit -15 as before; 1.5 s later 3 and 3 processes are left
+ok          and nobody holds its output for longer than 1.9 s
+ok      SIGTERM to all of it: exit -15 as before; 1.5 s later 0 and 0 processes are left
 ok          and nobody holds its output for longer than 1.5 s
-ok      SIGTERM to the script alone: exit -15 as before; then 3 and 3 processes are left
+ok      SIGHUP to the script alone: exit -1 as before; 1.5 s later 3 and 3 processes are left
+ok          and nobody holds its output for longer than 1.9 s
+ok      SIGHUP to all of it: exit -1 as before; 1.5 s later 0 and 0 processes are left
 ok          and nobody holds its output for longer than 1.5 s
-ok      SIGTERM to all of it: exit -15 as before; then 0 and 0 processes are left
-ok          and nobody holds its output for longer than 1.5 s
-ok      SIGHUP to the script alone: exit -1 as before; then 3 and 3 processes are left
-ok          and nobody holds its output for longer than 1.5 s
-ok      SIGHUP to all of it: exit -1 as before; then 0 and 0 processes are left
-ok          and nobody holds its output for longer than 1.5 s
-ok      SIGKILL to the script alone: exit -9 as before; then 3 and 4 processes are left
-ok          and nobody holds its output for longer than 1.7 s
-ok      SIGKILL to all of it: exit -9 as before; then 0 and 0 processes are left
+ok      SIGKILL to the script alone: exit -9 as before; 1.5 s later 3 and 3 processes are left
+ok          and nobody holds its output for longer than 2.0 s
+ok      SIGKILL to all of it: exit -9 as before; 1.5 s later 0 and 0 processes are left
 ok          and nobody holds its output for longer than 1.5 s
 ok      it is killed at once: a good study passes, and nothing is left
 ok      it is killed at once: a bad one fails, and nothing is left
@@ -47,6 +50,6 @@ ok      it stops at a fault of its own: a bad one fails, and nothing is left
 ok      it is stuck: a good study passes, and nothing is left
 ok      it is stuck: a bad one fails, and nothing is left
 ok      control: an end that hides the failure is seen
-ok      control: a reporter that nobody stops is seen while it is there
+ok      control: a reporter that doesn't miss its script is seen: 3 and 4 processes are left
 ok      control: lines on standard output are seen
-51 of 51 as expected
+54 of 54 as expected

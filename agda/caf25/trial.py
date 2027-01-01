@@ -58,7 +58,7 @@ def patch() -> int:
 # In place of Agda, for the part `generator`, which calls it four times: for its version, twice to accept a file and once to refuse one.
 AGENT: Final = r"""#!/usr/bin/env bash
 case $1 in --version) echo "a stand-in"; exit 0;; esac
-mkdir -p _build; f=${1##*/}; : > "_build/$f""i"
+mkdir -p _build; f=${1##*/}; : > "_build/$f""i"; : > '@READY@'
 @DO@
 case $1 in src/Reuse.agda) echo 'it has type Agrees twoOthersᴱ twoOthersᴸ observePair'; exit 42;; *) echo "Checking $1"; exit 0;; esac
 """
@@ -71,6 +71,7 @@ class Ran:
     err: str            # without the lines of progress
     told: tuple[str, ...]
     left: tuple[str, ...]       # processes of its session that are still there when it has ended
+    later: tuple[str, ...]      # and 1.5 s after that, if somebody still holds its output: longer than from one line of progress to the next
     late: float         # seconds from its end until nobody held its output any more
 
 
@@ -95,7 +96,7 @@ def plain(text: str) -> str:
 
 
 def run(script: str, do: str = "", part: Sequence[str] = ("generator",), stop: tuple[int, float] | None = None, group: bool = False) -> Ran:
-    """The script on a copy of the study, with the stand-in first on the path. `stop`: a signal, and after how many seconds; to the script alone, or
+    """The script on a copy of the study, with the stand-in first on the path. `stop`: a signal, and how many seconds after the first call of Agda; to the script alone, or
     to all that it started too."""
     with tempfile.TemporaryDirectory(prefix="caf25-") as d:
         repo, bin_ = Path(d) / "study", Path(d) / "bin"
@@ -103,7 +104,7 @@ def run(script: str, do: str = "", part: Sequence[str] = ("generator",), stop: t
         packed = subprocess.run(["git", "-C", AGDA.parent, "archive", "HEAD", "agda"], capture_output=True, check=True).stdout
         subprocess.run(["tar", "x", "-C", repo], input=packed, check=True)
         (repo / CHECK).write_text(script, encoding="utf-8")
-        (bin_ / "agda").write_text(AGENT.replace("@DO@", do), encoding="utf-8")
+        (bin_ / "agda").write_text(AGENT.replace("@READY@", str(Path(d) / "ready")).replace("@DO@", do), encoding="utf-8")
         (bin_ / "agda").chmod(0o755)
         env = {"PATH": f"{bin_}:{os.environ['PATH']}", "HOME": d, "CLEAP_AGDA_TOOLCHAIN": "1", "LANG": "C.UTF-8", "out": "exported, as by nix-shell"}
         with (Path(d) / "out").open("w+", encoding="utf-8") as out, (Path(d) / "err").open("w+", encoding="utf-8") as err:
@@ -111,12 +112,17 @@ def run(script: str, do: str = "", part: Sequence[str] = ("generator",), stop: t
             p = subprocess.Popen([repo / CHECK, *part], env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err, start_new_session=True, pass_fds=(w,))
             os.close(w)
             if stop is not None:
+                while not (Path(d) / "ready").exists():         # the copying before the first call may take any time
+                    assert p.poll() is None, "it ended before it called Agda"
+                    time.sleep(0.01)
                 time.sleep(stop[1])
                 (os.killpg if group else os.kill)(p.pid, stop[0])
             code, ended = p.wait(), time.monotonic()
-            left = session(p.pid)
+            left, later = session(p.pid), None
             os.set_blocking(r, False)
             while time.monotonic() < ended + 15:
+                if later is None and time.monotonic() > ended + 1.5:
+                    later = session(p.pid)
                 try:
                     if os.read(r, 1) == b"":
                         break
@@ -128,7 +134,7 @@ def run(script: str, do: str = "", part: Sequence[str] = ("generator",), stop: t
             said, wrong = out.read(), err.read()
         if session(p.pid):
             os.killpg(p.pid, signal.SIGKILL)
-        return Ran(code, plain(said), plain(LINE.sub("", wrong)), tuple(l.rstrip("\n") for l in LINE.findall(wrong)), tuple(left), late)
+        return Ran(code, plain(said), plain(LINE.sub("", wrong)), tuple(l.rstrip("\n") for l in LINE.findall(wrong)), tuple(left), tuple(later or ()), late)
 
 
 def hangup(err: str) -> str:
@@ -167,6 +173,7 @@ def faults() -> int:
         ("a child that is silent for 4 s", ON.format("sleep 4"), 0, "passed"),
         ("a child that is silent for 4 s and then refuses", ON.format("sleep 4; exit 42"), 1, "is refused by its own replay"),
         ("a child that works for 4 s without a word", ON.format(SPIN), 0, "passed"),
+        ("a child that leaves its own dead child unburied for 4 s", ON.format("perl -e 'fork or exit; sleep 4'"), 0, "passed"),
     ]
     told: dict[str, tuple[str, ...]] = {}
     for name, do, code, says in same:
@@ -175,8 +182,9 @@ def faults() -> int:
         t.expect(f"{name}: exit {code}, and the same words", a.code == code and says in a.out + a.err and alike(a, b), (a, b))
         t.expect("    nothing is left of it, and nobody waits for its output", not b.left and b.late < 0.5 and not a.told, b)
     asleep, busy = (told[f"a child that {w}"] for w in ("is silent for 4 s", "works for 4 s without a word"))
-    for name, lines in (("asleep", asleep), ("busy", busy)):
-        t.expect(f"{len(lines)} lines while it is {name}, such as: {lines[1] if len(lines) > 1 else lines}", 2 <= len(lines) <= 6 and all("1 modules finished" in l and "Examples.agda" in l for l in lines), lines)
+    unburied = told["a child that leaves its own dead child unburied for 4 s"]
+    for name, lines in (("asleep", asleep), ("busy", busy), ("beside a dead process", unburied)):
+        t.expect(f"{len(lines)} lines {"" if "dead" in name else "while it is "}{name}, such as: {lines[1] if len(lines) > 1 else lines}", 2 <= len(lines) <= 6 and all("1 modules finished" in l and "Examples.agda" in l for l in lines), lines)
     used = [[int(m) for l in ls for m in re.findall(r"; \w+ (\d+) s in", l)] for ls in (asleep, busy)]
     t.expect(f"the two differ in the processor time that they name: {sum(used[0])} and {sum(used[1])} s", sum(used[0]) == 0 and sum(used[1]) >= 2, told)
     counted = [int(l.split(" s: ")[1].split()[0]) for l in run(new, "sleep 1.5").told]
@@ -185,14 +193,13 @@ def faults() -> int:
     # It is stopped, as by GitHub's runner or by hand.
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP, signal.SIGKILL):
         for group in (False, True):
-            a, b = (run(s, ON.format("sleep 4"), stop=(sig, 2.5), group=group) for s in (old, new))
-            tellers = [l for l in b.left if l not in a.left and "check.sh" in l]
-            t.expect(f"{sig.name} to {'all of it' if group else 'the script alone'}: exit {a.code} as before; then {len(a.left)} and {len(b.left)} processes are left",
-                     (a.code, a.out, hangup(a.err)) == (b.code, b.out, hangup(b.err)) and len(b.left) <= len(a.left) + (sig is signal.SIGKILL and not group), (a, b, tellers))
+            a, b = (run(s, ON.format("sleep 4"), stop=(sig, 2), group=group) for s in (old, new))
+            t.expect(f"{sig.name} to {'all of it' if group else 'the script alone'}: exit {a.code} as before; 1.5 s later {len(a.later)} and {len(b.later)} processes are left",
+                     (a.code, a.out, hangup(a.err)) == (b.code, b.out, hangup(b.err)) and len(b.later) == len(a.later), (a, b))
             t.expect(f"    and nobody holds its output for longer than {max(a.late, 1.5):.1f} s", b.late < a.late + 1.5, (a.late, b))
 
     # The reporter itself fails. That must not decide anything.
-    for name, edit in (("it is killed at once", ("  exec >&2; set +e\n", "  kill -9 $BASHPID\n")), ("it ends with an error", ("  exec >&2; set +e\n", "  exit 7\n")), ("it is never there", (">(tell $$ 1)", ">(:)")),
+    for name, edit in (("it is killed at once", ("  exec >&2; set +eu\n", "  kill -9 $BASHPID\n")), ("it ends with an error", ("  exec >&2; set +eu\n", "  exit 7\n")), ("it is never there", (">(tell $$ 1)", ">(:)")),
                        ("it stops at a fault of its own", ("    work=\n", "    work=$((1 / 0))\n")), ("it is stuck", ("    work=\n", "    read -r _\n"))):
         for what, do, code in (("a good study passes", "", 0), ("a bad one fails", ON.format("sleep 2; exit 42"), 1)):
             a, b = run(old, do), run(once(new, *edit), do)
@@ -202,9 +209,9 @@ def faults() -> int:
     bad = ON.format("exit 42")
     m = run(once(new, 'rm -rf "$tmp"\' EXIT; fi', 'rm -rf "$tmp"; exit 0\' EXIT; fi'), bad)
     t.expect("control: an end that hides the failure is seen", not alike(run(old, bad), m), m)
-    m = run(once(new, 'kill "$teller" 2>/dev/null || :; wait "$teller" 2>/dev/null || :; ', ""), ON.format("sleep 2"), stop=(signal.SIGKILL, 1.5))
-    t.expect("control: a reporter that nobody stops is seen while it is there", any("check.sh" in l for l in m.left), m)
-    m = run(once(new, "exec >&2; set +e", "set +e"), ON.format("sleep 2"))
+    alone = [run(x, ON.format("sleep 4"), stop=(signal.SIGKILL, 2)) for x in (old, once(new, '    [ "${parent[$BASHPID]:-}" = "$main" ] || return 0\n', ""))]
+    t.expect(f"control: a reporter that doesn't miss its script is seen: {len(alone[0].later)} and {len(alone[1].later)} processes are left", len(alone[1].later) > len(alone[0].later), alone)
+    m = run(once(new, "exec >&2; set +eu", "set +eu"), ON.format("sleep 2"))
     t.expect("control: lines on standard output are seen", not alike(run(old, ON.format("sleep 2")), m), m)
     print(f"{t.good} of {t.all} as expected")
     return 0 if t.good == t.all else 1

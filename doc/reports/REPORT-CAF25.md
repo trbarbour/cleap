@@ -4,20 +4,20 @@
 
 ## 1. Results and recommendation
 
-1. **The reporter works and changes nothing else.** With and without it, the three parts said the same words and ended with the same status on success, refusal, a silent child, a killed child, messages of 600 kB and cancellation: 51 of 51 cases with a stand-in for Agda, and the real `routes`, `clients` and `generator` once as they are and `routes` once with a wrong expected answer.
+1. **The reporter works and changes nothing else.** With and without it, the three parts said the same words and ended with the same status on success, refusal, a silent child, a killed child, messages of 600 kB and cancellation: 54 of 54 cases with a stand-in for Agda, and the real `routes`, `clients` and `generator` once as they are and `routes` once with a wrong expected answer.
 2. **It tells slow from stalled.** Each line gives the modules finished, how many of them since the last line, the last one with its age, and each program at work with its file and the processor time it got since the last line.
-3. **It costs 22 ms of processor time a line**, so nothing that can be measured in a job of minutes.
+3. **It costs 24 ms of processor time a line**, so nothing that can be measured in a job of minutes.
 4. **Since CAF24 no mark is reached**: 3,645 files of 3,900, and no job of 1,600 seconds in seven new runs. But one study job took 1,547, and three of the seven had a longer one than nine tenths of the forecast. The margin is thinner than CAF24 said.
 
 **Recommendation: adopt the change that `python3 agda/caf25/trial.py patch` prints**, as a small PR of its own to `agda/scripts/check.sh`. It adds one function and the line that starts it. No workflow, limit, root or repeat changes. **The way back** is to revert that commit: nothing else reads the lines. It isn't adopted here.
 
 ## 2. What a line says
 
-From the real run, shortened ([`real.txt`](../../agda/caf25/recorded/real.txt) has all 13; the trial asks every 20 seconds, the proposal every 60):
+From the real run, shortened ([`real.txt`](../../agda/caf25/recorded/real.txt) has all 15; the trial asks every 20 seconds, the proposal every 60):
 
 ```
-progress after 121 s: 158 modules finished, 4 since the last line, the last one 4 s ago: route-erased-cubical/…/src/Link/Alike.agdai;
-  agda 15 s in route-cubical-compatible: src/Controls.agda; agda 16 s in route-cubical: src/Controls.agda; …
+progress after 142 s: 156 modules finished, 2 since the last line, the last one 1 s ago: route-erased-cubical/…/src/Link/Alike.agdai;
+  agda 16 s in route-cubical: src/Controls.agda; agda 15 s in route-cubical-compatible: src/Controls.agda; …
 ```
 
 | What one sees | What it means |
@@ -45,18 +45,20 @@ progress after 121 s: 158 modules finished, 4 since the last line, the last one 
 | Success | 0, the same words |
 | Refused where it should be accepted; accepted where it should be refused; Agda killed | 1, the same words |
 | 600 kB of messages, with the expected words and without | 0 and 1, the same words |
-| A child asleep for 4 s, one that works for 4 s, one that sleeps and then refuses | 0, 0, 1; asleep shows 0 s of processor time and busy 2 |
-| INT, TERM, HUP or KILL, to the script alone and to all of it | the same status; no reporter holds the output for longer than before |
+| A child asleep for 4 s, one that works for 4 s, one that sleeps and then refuses | 0, 0, 1; asleep shows 0 s of processor time and busy its seconds |
+| A child that doesn't bury its own dead child at once | 0, and the lines go on |
+| INT, TERM, HUP or KILL, to the script alone and to all of it | the same status; one and a half seconds later as many processes are left as before |
 | The reporter is killed, fails, is missing, stops at a fault of its own, or is stuck | a good study passes, a bad one fails |
-| Controls: an exit that hides the failure, a reporter that nobody stops, lines on standard output | all three are seen by the trial |
+| Controls: an exit that hides the failure, a reporter that doesn't miss its script, lines on standard output | all three are seen by the trial |
 
-After every ordinary end no process was left and the output was closed at once. Three things to know:
+After every ordinary end no process was left and the output was closed at once. Four things to know:
 
 - **Killing the script alone leaves its parts running**, also today: three processes in the trial. With KILL the reporter is a fourth, until its next line, which is a minute at the most.
+- **Codex found two faults in my first version.** A process that had ended but was still listed stopped the reporter for good, which the fifth row now covers. And the cancelled cases counted from the start of the script, so that on a slow machine they met its copying. Now they wait for the first call of Agda.
 - **A hang-up sent to all of it** makes bash say "Hangup" in some runs and not in others, in the landed script too (5 of 8 each). The trial leaves that line out.
 - **Each line is cut at 1,000 characters**, so that many programs can't flood the log.
 
-The real parts ([`real.txt`](../../agda/caf25/recorded/real.txt)), all three at once on four processors: 310 seconds without it and 280 with it, which is noise. With a wrong expected answer `routes` failed with the same four lines both times.
+The real parts ([`real.txt`](../../agda/caf25/recorded/real.txt)), all three at once on four processors: 309 seconds without it and 323 with it, and 310 and 280 in an earlier pair, which is noise. With a wrong expected answer `routes` failed with the same four lines both times.
 
 ## 4. The jobs since CAF24
 

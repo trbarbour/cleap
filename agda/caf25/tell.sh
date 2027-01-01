@@ -5,7 +5,7 @@
 tell() {
   local main=$1 every=$2 pid p rest now count last before=0 at work line
   local -A parent=() name=() used=() had=()
-  exec >&2; set +e
+  exec >&2; set +eu
   while :; do
     read -rt "$every" _; [ $? -gt 128 ] || return 0
     parent=() name=() used=()
@@ -21,6 +21,7 @@ tell() {
       p=$pid; while [ "${p:-0}" -gt 1 ] && [ "$p" != "$main" ]; do p=${parent[$p]:-0}; done
       [ "$p" = "$main" ] || continue
       at=$(readlink "/proc/$pid/cwd" 2>/dev/null); { mapfile -d '' -t rest < "/proc/$pid/cmdline"; } 2>/dev/null || continue
+      [ ${#rest[@]} -gt 0 ] || continue     # it has ended, and its parent hasn't asked for it yet
       work+="; ${name[$pid]} $(((used[$pid] - ${had[$pid]:-0}) / 100)) s in ${at#"$tmp/"}: ${rest[-1]:0:80}"
     done
     had=(); for pid in "${!used[@]}"; do had[$pid]=${used[$pid]}; done
