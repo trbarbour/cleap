@@ -24,17 +24,16 @@ def written (between : String) (D : Derivation) : String :=
   s!"(.guards ⟨[{s!",{between}".intercalate (D.lines.map fun l => s!"⟨{how l.how}, ({l.says.1}, {l.says.2})⟩")}], {((src D.last).drop 1).dropEnd 1}⟩)"
 
 /-- The same syntax, but not as the user's own. Hovers look at its place, and Lean's search for names passes over it. -/
-partial def hidden : Syntax → Syntax
-  | .node i k args => .node (hide i) k (args.map hidden)
-  | .atom i v => .atom (hide i) v
-  | .ident i r n p => .ident (hide i) r n p
-  | .missing => .missing
-where hide : SourceInfo → SourceInfo
-  | .original _ a _ b => .synthetic a b true
-  | i => i
+def hidden (stx : Syntax) : Syntax :=
+  let hide : SourceInfo → SourceInfo | .original _ a _ b => .synthetic a b true | i => i
+  stx.rewriteBottomUp fun
+    | .node i k args => .node (hide i) k args
+    | .atom i v => .atom (hide i) v
+    | .ident i r n p => .ident (hide i) r n p
+    | .missing => .missing
 
 /-- One note: place, term and definition. -/
-partial def noted : InfoTree → Option (Option Syntax.Range × Expr × Name)
+def noted : InfoTree → Option (Option Syntax.Range × Expr × Name)
   | .context _ t => noted t
   | .node (.ofTermInfo i) _ => some (i.stx.getRange?, i.expr, i.elaborator)
   | _ => none
