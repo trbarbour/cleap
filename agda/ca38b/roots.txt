@@ -1,0 +1,11 @@
+clients/CA38B/Caller.agda
+clients/CA38B/Choose.agda
+clients/CA38B/Controls.agda
+clients/CA38B/Fast.agda
+clients/CA38B/Hidden.agda
+clients/CA38B/Rows.agda
+clients/CA38B/Searched.agda
+clients/CA38B/Small.agda
+clients/CA38B/Solver.agda
+clients/CA38B/SolverRight.agda
+clients/CA38B/Two.agda
