@@ -117,36 +117,10 @@ lake env lean "$work/Own.lean"
 ```
 
 ```text
-asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered
+has a result: 8, by alternative 1 of 2, with n = 4
 ```
 
-**This isn't a no.** 8 is still possible, with two teams of 4. Lean says that it can't read the query in this form, and that the table has no evidence either.
-
-**What helps: put the unknown and its rules in front of everything else.** `team` becomes the unknown itself:
-
-```sh
-cat >> "$work/Own.lean" <<'LEAN'
-
-@[logic] def games : N :=
-  let seats : N := free
-  let team : N := free
-  atom!(1 ≤ team) &> atom!(team ≤ seats) &> (add team team <|> .succ team)
-
-#logic_graph games public seats
-#logic_neg_table games rules [guardAtom, letFree, valueGuard, guardsClash, alternatives]
-def runGames : RunReport games.ctx games.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
-
-#logic_neg_find games.reply (Request.value (games.input 4) (.ofNat 8)) runGames
-LEAN
-lake env lean "$work/Own.lean"
-```
-
-```text
-has a result: 8, by alternative 1 of 2, with team = 4
-```
-
-The brackets around the choice matter. Without them the rules would hold for the first way only.
+Both ways use the same `team`, so its rules are written once. Lean names its number by the inner name, `n`.
 
 ## Seven players
 
@@ -154,7 +128,7 @@ Guess: how many seats does a bench need for 7 players, and which way do they pla
 
 ```sh
 cat >> "$work/Own.lean" <<'LEAN'
-#logic_neg_find (changing := seats) games.reply (Request.value (games.input 4) (.ofNat 7)) runGames
+#logic_neg_find (changing := seats) evening.reply (Request.value (evening.input 4) (.ofNat 7)) runEvening
 LEAN
 lake env lean "$work/Own.lean"
 ```
@@ -162,11 +136,11 @@ lake env lean "$work/Own.lean"
 ```text
 this value is excluded, since no alternative has it:
 alternative 1 of 2, since these can't hold together:
-  the requested value: 2·team ≤ 7
-  the requested value: 7 ≤ 2·team
+  the requested value: 2·n ≤ 7
+  the requested value: 7 ≤ 2·n
 alternative 2 of 2, since these can't hold together:
-  guard 2: team ≤ 4
-  the requested value: 7 ≤ team + 1
+  guard 2: n ≤ 4
+  the requested value: 7 ≤ n + 1
 seats, for the result 7: exactly 2 more is enough (6), by alternative 2 of 2
 ```
 
@@ -176,30 +150,93 @@ Two equal teams never make 7, whatever the bench. One team of 6 and the host do.
 
 ```sh
 cat >> "$work/Own.lean" <<'LEAN'
-#logic_neg_find games.reply (Request.value (games.input 6) (.ofNat 7)) runGames
-#logic_neg_find games.reply (Request.value (games.input 5) (.ofNat 7)) runGames
+#logic_neg_find evening.reply (Request.value (evening.input 6) (.ofNat 7)) runEvening
+#logic_neg_find evening.reply (Request.value (evening.input 5) (.ofNat 7)) runEvening
 LEAN
 lake env lean "$work/Own.lean"
 ```
 
 ```text
-has a result: 7, by alternative 2 of 2, with team = 6
+has a result: 7, by alternative 2 of 2, with n = 6
 ```
 
 ```text
 alternative 2 of 2, since these can't hold together:
-  guard 2: team ≤ 5
-  the requested value: 7 ≤ team + 1
+  guard 2: n ≤ 5
+  the requested value: 7 ≤ n + 1
 ```
 
 ## When Lean can't help
 
-You can meet each of these with a query of your own. Two of them, with the first query, `teams`:
+One more way to play: a team comes, one of its players goes home, and the others play. So a team of 8 gives 7 players. The second way is now a `match`: of `rest + 1` players, `rest` stay.
+
+Guess: 7 players, with 8 seats. What should Lean say?
 
 ```sh
 cat >> "$work/Own.lean" <<'LEAN'
-#logic_neg_show teams.reply (Request.value (teams.input 4) (.ofNat 7)) runTeams
-#logic_neg_find (changing := seats) teams.reply (Request.value (teams.input 4) (.ofNat 10)) runTeams
+
+@[logic] def leaver : N :=
+  let seats : N := free
+  let team : N := (let n : N := free; atom!(1 ≤ n) &> atom!(n ≤ seats) &> n)
+  add team team <|> (match team with | .zero => .zero | .succ rest => rest)
+
+#logic_graph leaver public seats
+#logic_neg_table leaver rules [guardAtom, letFree, valueGuard, guardsClash, alternatives]
+def runLeaver : RunReport leaver.ctx leaver.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+#logic_neg_find leaver.reply (Request.value (leaver.input 8) (.ofNat 7)) runLeaver
+LEAN
+lake env lean "$work/Own.lean"
+```
+
+```text
+undecided by the fast search:
+alternative 1 of 2 hasn't this value, since these can't hold together (checked by the kernel):
+  the requested value: 2·n ≤ 7
+  the requested value: 7 ≤ 2·n
+alternative 2 of 2 is open, since it isn't a plain list of guards with a sum as its result
+asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
+unanswered: no rule of the table applies
+```
+
+**This isn't a no.** You know that 7 is possible. Lean says that it can't read the second way, and that the table has no evidence either.
+
+**What helps: write the `match` as a rule with one more unknown.** `rest` becomes a number of its own, with `rest + 1 = team`:
+
+```sh
+cat >> "$work/Own.lean" <<'LEAN'
+
+@[logic] def stayers : N :=
+  let seats : N := free
+  let team : N := (let n : N := free; atom!(1 ≤ n) &> atom!(n ≤ seats) &> n)
+  let rest : N := free
+  add team team <|> (atom!(rest + 1 = team) &> rest)
+
+#logic_graph stayers public seats
+#logic_neg_table stayers rules [guardAtom, letFree, valueGuard, guardsClash, alternatives]
+def runStayers : RunReport stayers.ctx stayers.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+#logic_neg_find stayers.reply (Request.value (stayers.input 8) (.ofNat 7)) runStayers
+#logic_neg_find (changing := seats) stayers.reply (Request.value (stayers.input 4) (.ofNat 7)) runStayers
+LEAN
+lake env lean "$work/Own.lean"
+```
+
+```text
+has a result: 7, by alternative 2 of 2, with n = 8 and rest = 7
+```
+
+```text
+seats, for the result 7: exactly 4 more is enough (8), by alternative 2 of 2
+```
+
+`stayers` is another query. That it means the same as `leaver` is your own claim, not Lean's.
+
+**The table alone knows less than the search.** Ask it about the evening, where the search has already excluded 7:
+
+```sh
+cat >> "$work/Own.lean" <<'LEAN'
+#logic_neg_show evening.reply (Request.value (evening.input 4) (.ofNat 7)) runEvening
 LEAN
 lake env lean "$work/Own.lean"
 ```
@@ -208,23 +245,19 @@ lake env lean "$work/Own.lean"
 unanswered: no rule of the table applies
 ```
 
-```text
-seats: how it has to change isn't read for this query
-```
-
 | Lean says | It means | Try |
 | --- | --- | --- |
-| `unanswered: no rule of the table applies` | the table has no evidence. That is neither yes nor no | ask with `#logic_neg_find`, which searches first. For `teams` it has already said that 7 is excluded |
-| `the query isn't a plain list of guards with a sum as its result` | the search can't read the query | put the unknowns and their rules in front, as in `games`. A `match` can often be a rule with one more unknown |
-| `how it has to change isn't read for this query` | the reply above that line holds, but there is no repair | the same: unknowns in front |
-| `how it has to change is only said where the fast search answers` | the search had no answer, so there is no repair either | the same, or smaller numbers |
+| `unanswered: no rule of the table applies` | the table has no evidence. That is neither yes nor no | ask with `#logic_neg_find`, which searches first |
+| `isn't a plain list of guards with a sum as its result` | the search can't read the query, or this way of it | write a `match` as a rule with one more unknown, as in `stayers` |
+| `how it has to change isn't read for this query` | the reply above that line holds, but there is no repair | the same |
+| `reached its limits` | the search stopped before it knew | smaller numbers, or one question for each number |
 | `failed to synthesize instance of type class OfNat N 3` | a numeral stands outside a rule | write `.succ` for one more, or use an unknown with a rule such as `atom!(guests = 3)` |
 
 If nothing helps, choose another number for the input yourself and ask again. A reply `has a result` or `is excluded` is checked by the kernel, whoever chose the number.
 
 ## Your turn
 
-1. Which numbers of players does `games` have for benches with 2 seats? Write down all, then ask for two of them and for one that you left out.
+1. Which numbers of players does `evening` have for benches with 2 seats? Write down all, then ask for two of them and for one that you left out.
 2. Ask how `seats` has to change for 10 players, starting from 4. Check the proposal.
 3. Now let the two teams differ in size, in a new query `mixed`, without the host. *Hint: two unknowns.* Are 7 players possible with 4 seats?
 4. Write a query about something of your own, with one input, one unknown and at most two ways. Say beforehand which result should be possible and which shouldn't. Ask for both.

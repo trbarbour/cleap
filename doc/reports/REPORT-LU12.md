@@ -40,3 +40,14 @@ In `FIX.md` the two open requests now differ in the end: seven hours less are ne
 
 - **A first reader.** The short form is for people only. Entries go to `scripts/lu7/READERS.md`, which has none.
 - **A natural first form isn't read.** `let team := (let n := free; …; n); add team team <|> .succ team` is declined by `#logic_neg_find`, although each alternative uses the name: `M202Front.needs` has no case for a choice. That a choice needs the name when both sides do follows from `needs_total` in four lines. The command wasn't tried with it. The owner of step M202A measures it with step M211. Changing the command is Tim's choice, and would change the section "A second way to play".
+
+## 5. After step M211A (1 January 2027)
+
+Tim chose that the command reads such a name also before a choice. So the page's second query is answered as it stands, and this was changed:
+
+| Section | Now |
+| --- | --- |
+| "A second way to play", "Seven players" | one query, `evening`, without the rewritten `games` |
+| "When Lean can't help" | a third way to play is a `match`, which Lean still doesn't read. Written as a rule with one more unknown, it is read, and repaired |
+
+Sections 1 to 4 describe the page before this change. All 78 steps of `scripts/lu8/session.py` give their printed replies, and no other page needed a change.

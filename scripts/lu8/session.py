@@ -237,6 +237,7 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "the games: 2, 3 and 4 players with 2 seats", games(2) == {2, 3, 4}
     yield "the games: with 4 seats 8 players and not 7", 8 in games(4) and 7 not in games(4)
     yield "the games: 7 players need 6 seats, 10 need 5", [min(s for s in sizes if n in games(s)) for n in (7, 10)] == [6, 5]
+    yield "one player goes home: 7 players need 8 seats", [s for s in range(1, 10) if any(7 in (2 * team, team - 1) for team in range(1, s + 1))] == [8, 9]
     yield "7 players in two teams that differ, with 4 seats", any(a + b == 7 for a in range(1, 5) for b in range(1, 5))
 
 
