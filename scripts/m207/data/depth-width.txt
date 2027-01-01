@@ -1,0 +1,120 @@
+width 1	1	before	3	46
+width 1	1	one	3	37
+width 1	1	trees of 1	3	36
+width 1	1	trees of 2	3	37
+width 1	1	trees of 5	3	39
+width 1	1	trees of 9	4	43
+width 2	1	before	3	58
+width 2	1	one	3	45
+width 2	1	trees of 1	3	43
+width 2	1	trees of 2	3	44
+width 2	1	trees of 5	3	47
+width 2	1	trees of 9	4	50
+width 3	1	before	3	72
+width 3	1	one	3	53
+width 3	1	trees of 1	3	51
+width 3	1	trees of 2	3	52
+width 3	1	trees of 5	3	54
+width 3	1	trees of 9	4	58
+width 4	1	before	3	86
+width 4	1	one	3	60
+width 4	1	trees of 1	3	58
+width 4	1	trees of 2	3	60
+width 4	1	trees of 5	3	62
+width 4	1	trees of 9	4	65
+width 5	1	before	4	101
+width 5	1	one	3	68
+width 5	1	trees of 1	3	66
+width 5	1	trees of 2	3	67
+width 5	1	trees of 5	3	70
+width 5	1	trees of 9	4	73
+width 7	1	before	4	133
+width 7	1	one	3	83
+width 7	1	trees of 1	3	82
+width 7	1	trees of 2	3	83
+width 7	1	trees of 5	3	85
+width 7	1	trees of 9	4	88
+width 8	1	before	4	151
+width 8	1	one	3	91
+width 8	1	trees of 1	3	89
+width 8	1	trees of 2	3	90
+width 8	1	trees of 5	3	93
+width 8	1	trees of 9	4	96
+width 9	1	before	5	169
+width 9	1	one	3	99
+width 9	1	trees of 1	3	97
+width 9	1	trees of 2	3	98
+width 9	1	trees of 5	3	101
+width 9	1	trees of 9	4	104
+width 15	1	before	6	296
+width 15	1	one	4	147
+width 15	1	trees of 1	4	146
+width 15	1	trees of 2	4	147
+width 15	1	trees of 5	4	149
+width 15	1	trees of 9	4	152
+width 16	1	before	6	320
+width 16	1	one	4	155
+width 16	1	trees of 1	4	154
+width 16	1	trees of 2	4	155
+width 16	1	trees of 5	4	157
+width 16	1	trees of 9	4	161
+width 17	1	before	7	345
+width 17	1	one	4	164
+width 17	1	trees of 1	4	162
+width 17	1	trees of 2	4	163
+width 17	1	trees of 5	4	166
+width 17	1	trees of 9	4	169
+width 31	1	before	10	788
+width 31	1	one	6	285
+width 31	1	trees of 1	6	284
+width 31	1	trees of 2	6	285
+width 31	1	trees of 5	6	287
+width 31	1	trees of 9	6	291
+width 32	1	before	10	826
+width 32	1	one	6	294
+width 32	1	trees of 1	6	293
+width 32	1	trees of 2	6	294
+width 32	1	trees of 5	6	296
+width 32	1	trees of 9	6	300
+width 33	1	before	11	866
+width 33	1	one	6	304
+width 33	1	trees of 1	6	302
+width 33	1	trees of 2	6	303
+width 33	1	trees of 5	6	305
+width 33	1	trees of 9	6	309
+width 63	1	before	18	2497
+width 63	1	one	10	602
+width 63	1	trees of 1	10	601
+width 63	1	trees of 2	10	602
+width 63	1	trees of 5	10	604
+width 63	1	trees of 9	10	608
+width 64	1	before	18	2567
+width 64	1	one	10	613
+width 64	1	trees of 1	10	611
+width 64	1	trees of 2	10	613
+width 64	1	trees of 5	10	615
+width 64	1	trees of 9	10	618
+width 65	1	before	19	2638
+width 65	1	one	10	624
+width 65	1	trees of 1	10	622
+width 65	1	trees of 2	10	623
+width 65	1	trees of 5	10	626
+width 65	1	trees of 9	10	629
+width 127	1	before	34	9271
+width 127	1	one	18	1399
+width 127	1	trees of 1	18	1398
+width 127	1	trees of 2	18	1399
+width 127	1	trees of 5	18	1401
+width 127	1	trees of 9	18	1404
+width 128	1	before	34	9417
+width 128	1	one	18	1413
+width 128	1	trees of 1	18	1412
+width 128	1	trees of 2	18	1413
+width 128	1	trees of 5	18	1415
+width 128	1	trees of 9	18	1419
+width 129	1	before	35	9564
+width 129	1	one	18	1428
+width 129	1	trees of 1	18	1426
+width 129	1	trees of 2	18	1427
+width 129	1	trees of 5	18	1429
+width 129	1	trees of 9	18	1433
