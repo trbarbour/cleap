@@ -1,0 +1,78 @@
+## A changed input: 1131 requests about 44 queries
+
+set | requests | before: complete | open, a number | open | nothing | now: complete | open, a number | open | nothing
+name | 135 | 0 | 0 | 0 | 135 | 135 | 0 | 0 | 0
+names | 127 | 0 | 0 | 0 | 127 | 127 | 0 | 0 | 0
+scope | 95 | 0 | 33 | 0 | 62 | 95 | 0 | 0 | 0
+choice | 80 | 0 | 30 | 0 | 50 | 64 | 7 | 9 | 0
+outside | 87 | 0 | 0 | 0 | 87 | 0 | 0 | 0 | 87
+m190 | 288 | 0 | 104 | 72 | 112 | 176 | 49 | 63 | 0
+after | 210 | 0 | 0 | 0 | 210 | 210 | 0 | 0 | 0
+unread | 109 | 33 | 0 | 0 | 76 | 33 | 22 | 9 | 45
+all | 1131 | 33 | 167 | 72 | 859 | 840 | 78 | 81 | 132
+any result | 89 | 5 | 0 | 0 | 84 | 70 | 4 | 0 | 15
+one value | 1042 | 28 | 167 | 72 | 775 | 770 | 74 | 81 | 117
+
+lines that are the same before and now: 33; whole replies: 33
+complete, but nothing helps: 225
+nothing said now: {'outside nine': 30, 'outside unsure': 33, 'outside value': 24, 'unread alone': 45}
+
+## One value against any result: 217 pairs of directions with a number, never nearer unless it is in the faults
+
+## Asked again directly: 233 requests
+
+the number: yes: 718
+the one before an exact number: no: 640
+the one before an exact number: open: 4
+
+## The plain reply: 246 requests, and the 233 above
+
+set | requests | true | answered: before | now | same text
+name | 24 | 13 | 24 | 24 | 24
+names | 24 | 13 | 24 | 24 | 24
+scope | 18 | 11 | 18 | 18 | 18
+choice | 18 | 11 | 14 | 14 | 18
+outside | 12 | 7 | 0 | 0 | 12
+m190 | 91 | 66 | 84 | 84 | 91
+after | 42 | 24 | 11 | 42 | 11
+unread | 17 | 10 | 8 | 8 | 17
+asked again | 233 | 119 | 180 | 229 | 184
+no to no: 138; open to no: 44; open to open: 36; open to yes: 36; yes to yes: 225
+
+FAULTS: 0
+
+## Times: 176 requests, medians of four rounds, ms
+
+kind | requests | before: median, 90th, most | now: median, 90th, most | the most lost
+change: complete to complete | 3 | 125, 125, 125 | 126, 129, 129 | 4, unread never 7 2 change
+change: nothing said to complete | 54 | 165, 247, 261 | 394, 569, 600 | 396, names unequal 5 8 change
+change: nothing said to nothing said | 12 | 169, 312, 391 | 224, 330, 361 | 109, outside value 1 1 change
+change: nothing said to open | 15 | 757, 841, 879 | 1411, 1547, 1818 | 978, m190 two_MHA 5 20 change
+change: nothing said to open, with a number that is enough | 12 | 634, 821, 862 | 1210, 1455, 1758 | 960, m190 two_AMH 5 0 change
+change: open to complete | 11 | 416, 450, 455 | 1004, 1057, 1076 | 659, m190 easy_HAB 2 9 change
+change: open, with a number that is enough to complete | 25 | 379, 446, 483 | 827, 1034, 1098 | 652, m190 easy_AHB 6 0 change
+plain | 44 | 147, 288, 762 | 152, 356, 917 | 164, m190 two_HMA 2 51 plain
+
+more than 100 ms slower: 125: m190 two_MHA 5 20 change 978; m190 two_AMH 5 0 change 960; m190 two_MHA 8 20 change 762; m190 two_AHM 1 20 change 725; m190 two_MHA 1 20 change 724; m190 two_HMA 7 20 change 704; m190 two_AMH 3 20 change 691; m190 two_HMA 8 20 change 682; m190 two_HMA 7 0 change 680; m190 two_MAH 8 20 change 668; m190 two_MAH 7 0 change 659; m190 easy_HAB 2 9 change 659; m190 two_HAM 3 20 change 657; m190 two_AHM 7 0 change 655; m190 easy_AHB 6 0 change 652; m190 two_HAM 1 20 change 649; m190 easy_ABH 2 9 change 621; m190 easy_HBA 0 9 change 610; m190 easy_HBA 4 0 change 608; m190 two_AHM 0 20 change 598; m190 two_AMH 8 0 change 593; m190 easy_BHA 2 9 change 592; m190 two_HAM 2 0 change 583; m190 easy_BHA 8 0 change 581; m190 easy_HAB 4 9 change 578; m190 easy_ABH 7 9 change 576; m190 easy_HAB 2 0 change 575; m190 two_MAH 5 20 change 574; m190 easy_AHB 0 9 change 574; m190 easy_BHA 2 0 change 573; m190 easy_BAH 3 0 change 569; m190 easy_ABH 4 0 change 569; m190 easy_BAH 8 0 change 545; m190 easy_AHB 7 9 change 527; m190 easy_BAH 5 9 change 515; m190 easy_HBA 3 9 change 508; m190 none_MH 6 0 change 486; m190 hard_EH 0 5 change 485; m190 hard_SH 8 1 change 482; m190 hard_SH 6 7 change 482; m190 hard_HS 1 0 change 475; m190 hard_SH 7 0 change 474; m190 hard_EH 4 0 change 463; m190 none_MH 3 20 change 453; m190 hard_HE 1 0 change 446; m190 none_MH 7 20 change 445; m190 hard_HS 5 0 change 441; m190 hard_HS 4 0 change 441; m190 hard_EH 7 0 change 422; m190 hard_HE 7 5 change 400; names unequal 5 8 change 396; after uses 5 0 change 355; after third 7 8 change 355; choice partner 8 20 change 355; m190 hard_HE 7 0 change 350; after uses 8 0 change 348; after third 5 4 change 342; names unequal 5 2 change 336; after uses 6 1 change 336; after third 7 7 change 326; names unequal 6 2 change 314; choice partner 3 0 change 284; scope outer 1 15 change 280; scope outer 8 0 change 266; scope hidden 7 1 change 262; names chain 5 11 change 259; choice inside 5 0 change 258; names two 4 9 change 247; choice inside 8 18 change 246; names two 6 9 change 245; after halves 3 0 change 244; unread partner7 1 0 change 242; names nested 8 1 change 241; names two 5 9 change 240; names nested 0 1 change 239; choice partner 8 0 change 238; choice idle 5 6 change 235; unread partner7 5 8 change 235; scope outer 6 0 change 234; after halves 3 13 change 232; after drop 5 0 change 232; after halves 6 13 change 231; names chain 1 1 change 230; choice idle 5 0 change 228; choice inside 6 18 change 226; names chain 0 1 change 223; after drop 2 0 change 218; after drop 6 0 change 216; names nested 2 1 change 214; scope hidden 4 5 change 212; scope hidden 5 10 change 211; after between 8 4 change 209; after between 0 5 change 191; after between 5 5 change 189; name pair 0 6 change 189; name twice 7 0 change 187; name guarded 7 3 change 186; name twice 6 1 change 184; name guarded 2 1 change 184; name once 8 1 change 180; choice idle 5 13 change 173; scope beside 6 10 change 170; m190 two_HMA 2 51 plain 164; m190 easy_BHA 2 51 plain 161; after one 4 0 change 158; name pair 6 1 change 155; m190 two_AMH 2 51 plain 155; name pair 5 1 change 151; scope beside 6 0 change 151; m190 easy_BAH 25 any plain 151; name guarded 1 1 change 151; scope beside 0 10 change 145; m190 easy_AHB 2 51 plain 144; after one 1 7 change 142; after one 7 0 change 141; after both 6 4 change 141; after both 5 0 change 140; name once 5 5 change 136; after both 6 8 change 135; unread partner7 6 any change 128; name once 1 6 change 127; m190 hard_SH 8 13 plain 121; outside value 1 1 change 109; name twice 5 any change 106; m190 easy_HAB 2 12 plain 102
+
+## Step M198A's lines
+
+the same: 2089
+
+## The plain requests of steps M170, M174 and M143A
+
+asked: 877 requests, 0 with another text
+sweep: 941 requests, 0 with another text
+
+## Written by hand, ms
+
+request | as written: #logic_neg_find, #m211_find | by hand: #logic_neg_find, #m211_find
+name twice 5 any change | 86, 179 | 110, 110
+name twice 6 8 change | 92, 240 | 137, 136
+name twice 7 4 change | 90, 239 | 137, 137
+names two 5 any change | 146, 324 | 170, 165
+names two 6 8 change | 156, 451 | 208, 207
+names two 7 4 change | 157, 418 | 204, 205
+after both 5 any change | 166, 254 | 148, 154
+after both 6 8 change | 208, 342 | 207, 208
+after both 7 4 change | 209, 349 | 208, 210

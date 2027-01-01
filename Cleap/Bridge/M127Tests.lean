@@ -446,7 +446,7 @@ def landed (guarded : Bool) : CommandElabM Unit := do
     withReader ({ · with cancelTk? := some t }) <| atomically <| liftTermElabM do
       let r ← M19Confirm.readAsked (← `((boxes.replyAny (Request.any (boxes.input 5 1)) runBoxes)))
       let w ← mkAppM ``Evidence.guards #[← mkAppM ``lines #[toExpr c]]
-      let stmt ← mkEq (← r.at_ ``M166Rows.confirmRows ``M166Rows.confirmRowsAny w) (mkConst ``Bool.true)
+      let stmt ← mkEq (← r.at_ ``M203Fast.confirmFast ``M203Fast.confirmFastAny w) (mkConst ``Bool.true)
       let proof ← mkEqRefl (mkConst ``Bool.true)
       if stop then t.set
       mkAuxLemma [] stmt proof
@@ -463,7 +463,7 @@ def landed (guarded : Bool) : CommandElabM Unit := do
 /--
 info: interrupted
   its auxiliary theorem: a theorem for the elaborator, nothing for the kernel
-  it says: M166Rows.confirmRowsAny boxes.negTable (boxes.input 5 1).env boxes.negQuery.body (Evidence.guards (lines 2)) = true
+  it says: M203Fast.confirmFastAny boxes.negTable (boxes.input 5 1).env boxes.negQuery.body (Evidence.guards (lines 2)) = true
 -/
 #guard_msgs in
 #eval landed false

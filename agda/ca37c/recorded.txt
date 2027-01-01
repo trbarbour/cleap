@@ -1,0 +1,12 @@
+73 lists of old answers, x up to 2, v from 0 to 3: how many new answers the rows without v need
+  one: CA36C's; elsewhere: one, to another draw; two; more: any number; no list: none at all
+  x: 273 one, 0 elsewhere, 0 two, 0 more, 19 no list
+  y: 186 one, 39 elsewhere, 22 two, 0 more, 45 no list
+  z: 147 one, 0 elsewhere, 12 two, 16 more, 117 no list
+no row (x, y) comes twice for a target
+
+new answers to one draw only, for every set of branches
+  bounds up to 1: 18 requests, 9 by one answer, none that needs more
+  bounds up to 2: 189 requests, 104 by one answer, none that needs more
+  bounds up to 3: 1,620 requests, 855 by one answer, none that needs more
+  bounds up to 4: 12,555 requests, 6,186 by one answer, none that needs more
