@@ -125,7 +125,7 @@ BUDGETS: Final = (0, 1, 2, 5, 20, 1000)
 
 def reachable(b: int, t: int, c: int) -> int:
     """The open pairs of CA38A.Rule, row by row in closed form"""
-    return sum(max(0, min(x, (t - 1 - x) // 2) - max(0, -((3 * c + 1 + x - t) // -2)) + 1) for x in range(b + 1))
+    return sum(max(0, min(x, (t - 1 - x) // 2) - max(0, -((3 * c + 1 + x - t) // 2)) + 1) for x in range(b + 1))
 
 
 def picks(b: int, t: int, c: int) -> str:
