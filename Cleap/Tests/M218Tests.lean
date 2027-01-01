@@ -200,6 +200,29 @@ run_elab damaged fun cs => cs.map fun _ => .fibreCover []
 #guard_msgs in
 run_elab damaged fun cs => cs.map fun | .fibreCover ps => .fibreCover (ps.map fun p => { p with guard := 2 }) | c => c
 
+open Lean Meta Elab in
+/-- The same for a query with a choice: `local_` at 3 and 5, asked for 2. -/
+def damagedChoice (change : List ValRule.LineCert → List ValRule.LineCert) : TermElabM Unit := do
+  let a ← NegShow.ask (← `(local_.reply (Request.value (local_.input 3 5) (.ofNat 2)) runL))
+  logInfo (match ← M218Explain.explained a M191Explain.certsOf change with | .ok _ => "explained" | .error _ => "nothing")
+
+/-- info: explained -/
+#guard_msgs in
+run_elab damagedChoice id
+/-! One alternative's evidence missing, all of it twice, the two exchanged, no guard named. -/
+/-- info: nothing -/
+#guard_msgs in
+run_elab damagedChoice (·.dropLast)
+/-- info: nothing -/
+#guard_msgs in
+run_elab damagedChoice fun cs => cs ++ cs
+/-- info: nothing -/
+#guard_msgs in
+run_elab damagedChoice (·.reverse)
+/-- info: nothing -/
+#guard_msgs in
+run_elab damagedChoice fun cs => cs.map fun _ => .fibreCover []
+
 /-! ## An unknown twice, and a scale -/
 
 local notation "repeated!" => repeated.negQuery.body

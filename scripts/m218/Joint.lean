@@ -31,7 +31,10 @@ elab "m218_ask " key:str e:term : command => do
       let a ← NegShow.ask e
       let (form, _) ← M177Convert.convertAnswer a
       let (old, new) := (← M191Explain.explanation a, ← M218Explain.explanation a)
-      let refused ← if old == new || form == "alternatives" then pure true else pure ((← M218Explain.oneText a (·.dropLast)).isNone && (← M218Explain.oneText a fun cs => cs ++ cs).isNone)
+      let quiet (change : List ValRule.LineCert → List ValRule.LineCert) : TermElabM Bool := do
+        if form == "alternatives" then return (← M218Explain.explained a M191Explain.certsOf change) matches .error _
+        else return (← M218Explain.oneText a change).isNone
+      let refused ← if old == new then pure true else pure ((← quiet (·.dropLast)) && (← quiet fun cs => cs ++ cs))
       IO.println s!"M191\t{(Json.mkObj [("key", key.getString), ("reply", Json.mkObj [("form", form), ("before", old), ("said", new), ("refused", toJson refused)])]).compress}"
 
 def timed {α : Type} (x : TermElabM α) : TermElabM Nat := do
