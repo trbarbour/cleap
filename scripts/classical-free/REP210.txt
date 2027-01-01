@@ -1,0 +1,3 @@
+# Step REP210 (doc/TASK-LEAN-AFTER-1635.md, REP210): counts for a generated definition, from the text that the reader gives.
+Cleap/Bridge/REP210Count.lean
+Cleap/Tests/REP210Client.lean
