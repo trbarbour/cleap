@@ -106,13 +106,16 @@ checked by the kernel on the query itself
 
 /-! ## What keeps its reply
 
-A reason stays where the readers have no explanation either. Here `k ≤ a + b` and `a + b ≤ 1` contradict one another as they are, but raising one least number at a time doesn't show it. -/
+A reason stays where the readers have no explanation either. This one is explained since step M218A (`M218Tests`): `k ≤ a + b` and `a + b ≤ 1` contradict one another as they are. -/
 /--
 info: certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 1); witnessed at the canonical valuation of the input)
 reason: each of the 2 preimages fails a guard (v is the value):
   a from 0 to 1 and b from 1 to 0: guard 1, k ≤ a + b, fails (a from 0 to v)
 cuts of the round, beside the outcome: budget cut at stage 2
-how much is excluded isn't said (fibreCover): the evidence goes over the numbers that give this one value, so it is about no other
+how much is excluded: no result is 1 or less
+by guard 1 alone:
+  guard 1: 2 ≤ a + b
+checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_show (explaining) M7Client.together.reply (Request.value (M7Client.together.input 2) (.ofNat 1)) ⟨0, defaultSchedule, 2⟩
