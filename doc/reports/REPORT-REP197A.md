@@ -1,6 +1,6 @@
 # Report: step REP197A (the order rules hold, and what is left)
 
-1 January 2027 · Claude for Timothy Barbour · The join of steps REP191 to REP198 in `doc/TASK-LEAN-AFTER-1570.md` (PR 1635), note `doc/NOTE-LEAN-1570-FACES.md` · Base BASEBASE · Lean 4.36.0 · Test `Cleap/Tests/REP197AJoin.lean` · Program `scripts/rep197a/left.py` · Trace [REP197A](../trace/REP197A.md)
+1 January 2027 · Claude for Timothy Barbour · The join of steps REP191 to REP198 in `doc/TASK-LEAN-AFTER-1570.md` (PR 1635), note `doc/NOTE-LEAN-1570-FACES.md` · Base `2fea07c93e7bbc5c30ac4232adec73a20801e5ea` (#1689) · Lean 4.36.0 · Test `Cleap/Tests/REP197AJoin.lean` · Program `scripts/rep197a/left.py` · Trace [REP197A](../trace/REP197A.md)
 
 ## 1. Answer
 
