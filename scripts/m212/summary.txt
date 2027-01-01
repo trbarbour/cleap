@@ -1,0 +1,119 @@
+37 requests, 3808 runs; wrong: none; `share` has another text than the command: none
+
+## Step M197's six limits
+
+limit: answers with the old rule -> now; won, lost; answers of the table after a failed check, before -> now; the most that one request was over by, million
+  200,000: 37 -> 37; won 0, lost 0; 0 -> 0; 0.0
+  100,000: 37 -> 37; won 0, lost 0; 0 -> 0; 0.0
+  50,000: 37 -> 37; won 0, lost 0; 5 -> 0; 1.5
+  20,000: 32 -> 35; won 3, lost 0; 17 -> 1; 8.0
+  10,000: 8 -> 21; won 13, lost 0; 6 -> 1; 10.3
+  5,000: 3 -> 9; won 6, lost 0; 0 -> 0; 7.6
+  all: won 22, lost 0, of 222
+
+## The grid, 39 limits
+
+limit: answers with the old rule -> now; won, lost; answers of the table after a failed check, before -> now; the most that one request was over by, million
+  6,000: 3 -> 12; won 9, lost 0; 0 -> 0; 7.4
+  6,300: 3 -> 13; won 10, lost 0; 0 -> 0; 7.3
+  6,620: 3 -> 13; won 10, lost 0; 0 -> 0; 7.2
+  6,950: 4 -> 14; won 10, lost 0; 0 -> 0; 7.1
+  7,290: 5 -> 15; won 10, lost 0; 0 -> 0; 10.8
+  7,660: 4 -> 14; won 10, lost 0; 0 -> 0; 10.8
+  8,040: 2 -> 12; won 10, lost 0; 0 -> 0; 10.8
+  8,440: 7 -> 14; won 8, lost 1 (after_held0_8_0); 5 -> 0; 10.7
+  8,860: 8 -> 16; won 8, lost 0; 6 -> 1; 10.6
+  9,310: 8 -> 20; won 12, lost 0; 6 -> 1; 10.5
+  9,770: 8 -> 21; won 13, lost 0; 6 -> 1; 10.4
+  10,260: 8 -> 21; won 13, lost 0; 6 -> 0; 10.2
+  10,780: 10 -> 22; won 12, lost 0; 8 -> 0; 10.1
+  11,310: 16 -> 24; won 8, lost 0; 14 -> 1; 9.9
+  11,880: 18 -> 26; won 8, lost 0; 14 -> 1; 9.8
+  12,470: 18 -> 29; won 11, lost 0; 14 -> 1; 9.8
+  13,100: 19 -> 30; won 11, lost 0; 14 -> 1; 9.7
+  13,750: 20 -> 30; won 10, lost 0; 15 -> 1; 9.7
+  14,440: 21 -> 30; won 10, lost 1 (after_held3_8_7); 16 -> 1; 9.6
+  15,160: 21 -> 31; won 10, lost 0; 16 -> 2; 9.4
+  15,920: 22 -> 31; won 9, lost 0; 17 -> 2; 9.2
+  16,720: 23 -> 33; won 10, lost 0; 18 -> 0; 8.9
+  17,550: 26 -> 34; won 9, lost 1 (competing_held0_held5); 20 -> 0; 8.7
+  18,430: 30 -> 35; won 5, lost 0; 18 -> 1; 8.4
+  19,350: 32 -> 35; won 3, lost 0; 17 -> 1; 8.2
+  20,320: 32 -> 35; won 3, lost 0; 17 -> 1; 7.9
+  21,330: 32 -> 35; won 3, lost 0; 17 -> 1; 7.6
+  22,400: 33 -> 35; won 2, lost 0; 11 -> 1; 7.3
+  23,520: 33 -> 35; won 2, lost 0; 10 -> 1; 7.0
+  24,700: 33 -> 35; won 2, lost 0; 5 -> 1; 6.7
+  25,930: 34 -> 35; won 1, lost 0; 3 -> 1; 6.3
+  27,230: 34 -> 35; won 1, lost 0; 3 -> 1; 6.0
+  28,590: 35 -> 35; won 0, lost 0; 3 -> 1; 5.6
+  30,020: 35 -> 35; won 0, lost 0; 3 -> 1; 5.2
+  31,520: 35 -> 35; won 0, lost 0; 3 -> 1; 4.8
+  33,100: 35 -> 35; won 0, lost 0; 3 -> 0; 4.3
+  34,750: 35 -> 35; won 0, lost 0; 3 -> 0; 3.9
+  36,490: 35 -> 35; won 0, lost 0; 3 -> 0; 3.4
+  38,310: 35 -> 35; won 0, lost 0; 3 -> 0; 2.9
+  all: won 253, lost 3, of 1443
+
+## Each request on the grid
+
+first limit with an answer, before -> now; won at; lost at; the table after a failed check, now, at
+  after     after_held0_2_0: 8,440 -> 6,000; won 7; lost none; none
+  after     after_held0_4_0: 8,440 -> 6,000; won 7; lost none; none
+  after     after_held0_8_0: 8,440 -> 8,860; won 0; lost 8,440; 8,860 to 9,770
+  after     after_held0_8_7: 11,310 -> 10,780; won 1; lost none; none
+  after     after_held1_2_0: 8,440 -> 6,000; won 7; lost none; none
+  after     after_held1_4_0: 8,440 -> 6,000; won 7; lost none; none
+  after     after_held1_8_0: 8,860 -> 8,440; won 1; lost none; none
+  after     after_held1_8_7: 11,310 -> 8,860; won 5; lost none; none
+  after     after_held2_2_0: 10,780 -> 6,000; won 12; lost none; none
+  after     after_held2_4_0: 11,310 -> 6,000; won 13; lost none; none
+  after     after_held2_8_0: 11,310 -> 9,310; won 4; lost none; none
+  after     after_held2_8_7: 13,750 -> 9,310; won 8; lost none; none
+  after     after_held3_2_0: 10,780 -> 6,000; won 12; lost none; none
+  after     after_held3_4_0: 11,310 -> 8,440; won 6; lost none; none
+  after     after_held3_8_0: 11,310 -> 11,310; won 0; lost none; 11,310 to 15,920
+  after     after_held3_8_7: 14,440 -> 15,160; won 0; lost 14,440; 15,160 to 15,920
+  after     after_held4_2_0: 18,430 -> 6,000; won 23; lost none; none
+  after     after_held4_4_0: 18,430 -> 6,300; won 22; lost none; none
+  after     after_held4_8_0: 18,430 -> 12,470; won 8; lost none; none
+  after     after_held4_8_7: 22,400 -> 12,470; won 12; lost none; none
+  competing competing_held0_held3: 6,000 -> 6,000; won 0; lost none; none
+  competing competing_held3_held0: 7,290 -> 7,290; won 3; lost none; none
+  competing competing_held0_held5: 6,000 -> 6,000; won 0; lost 17,550; 18,430 to 31,520
+  competing competing_held0_held4: 6,000 -> 6,000; won 7; lost none; none
+  competing competing_held2_held3: 17,550 -> 9,770; won 12; lost none; none
+  competing competing_held3_held2: 7,290 -> 7,290; won 11; lost none; none
+  second    second_held0_easy: 19,350 -> 6,000; won 24; lost none; none
+  second    second_held0_named: 25,930 -> 11,310; won 17; lost none; none
+  second    second_held3_easy: 18,430 -> 9,310; won 14; lost none; none
+  second    second_held3_named: 28,590 -> 17,550; won 10; lost none; none
+  second    second_held0_held3: 12,470 -> 12,470; won 0; lost none; none
+  second    second_held0_held5: 13,100 -> 13,100; won 0; lost none; none
+  alone     alone_held0_1: 11,880 -> 11,880; won 0; lost none; none
+  alone     alone_held0_2: 11,880 -> 11,880; won 0; lost none; none
+  alone     held12_4_0(6): - -> -; won 0; lost none; none
+  alone     held12_8_2(6): - -> -; won 0; lost none; none
+  slow      yes_4_0(4): 6,950 -> 6,950; won 0; lost none; none
+
+## The theorems
+
+  more than `left` and an equal part for each found result, thousand heartbeats, at most: 8
+  what a failed check cost the table, part of the whole limit: at most 6.3% (after_held0_4_0 at 5,000), in the middle 3.1%, 247 runs
+  most of the bound `total_within` that a run used: 100% (second_held0_held5 at 28,590, share)
+
+## Times, medians of three, quiet
+
+20,000, 37 requests: before 51.8 s, now 34.4 s
+  the table after a failed check -> a check accepted: 16, 27.9 -> 13.0 s
+  a check accepted -> a check accepted: 11, 6.6 -> 6.6 s
+  open -> a check accepted: 3, 4.8 -> 2.2 s
+  the table after a failed check -> the table after a failed check: 1, 2.2 -> 2.3 s
+  the table -> the table: 4, 6.4 -> 6.4 s
+  open -> open: 2, 3.9 -> 3.9 s
+  more than 100 ms slower: none; the most 65 ms, competing_held0_held5
+12,500, 5 requests: before 5.9 s, now 3.8 s
+  the table after a failed check -> a check accepted: 3, 3.5 -> 1.7 s
+  the table after a failed check -> the table after a failed check: 1, 1.3 -> 1.4 s
+  open -> a check accepted: 1, 1.1 -> 0.6 s
+  more than 100 ms slower: none; the most 49 ms, after_held3_8_0
