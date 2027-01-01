@@ -1,0 +1,11 @@
+# Step CA38I. ../gate.py explains the kinds.
+driver	ca38i/Main.agda	--cubical-compatible	CA38I.Desk as a program; what ca38i/run.py compares and times
+library	ca38i/ca38i.agda-lib	name: cleap-agda-ca38i; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA38I/Between.agda	--safe --cubical-compatible
+core-root	clients/CA38I/Resume.agda	--safe --cubical-compatible
+core-root	clients/CA38I/Through.agda	--safe --cubical-compatible
+support-root	clients/CA38I/Controls.agda	--safe --cubical-compatible	interrupted commands, restarts and a wrong number, by computation
+support-root	clients/CA38I/Desk.agda	--safe --cubical-compatible	CA37T.Desk, and a restart from a layout and a number
+refused	test/refused/CA38I/AnotherLayout.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38I/TextOfTheWhole.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38I/WrongNumber.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
