@@ -1,1 +1,1 @@
-step M206: the check of `M203Fast` with rows looked up in the list, for all lines or for the first 16 (an experiment)
+step M206A: the check of `#logic_neg_confirm`, with rows looked up in the list for the first 16 lines, and then step M203's trees
