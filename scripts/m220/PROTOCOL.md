@@ -35,6 +35,8 @@ Each set apart. For each limit and each pair of rules: answers won and lost, by 
 
 Times: one process, nothing else running, three repeats with the sides in turn, medians, at 20,000: the constructed and the held out requests, `share` against `spare` and against itself a second time. Each request more than 100 ms slower is named, and every loss at a first run.
 
+**Added after the first times**: `share` against itself was up to 1.2 s apart there, in both directions, so the machine wasn't steady. What was more than 100 ms slower is timed again, five pairs in alternating order, and so are the requests with another reply at 10,000.
+
 ## Hypotheses
 
 1. The three answers and the one between the limits come back.

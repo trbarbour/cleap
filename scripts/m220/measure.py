@@ -3,6 +3,7 @@
 
     python3 scripts/m220/measure.py run KIND DIR    # constructed, held, more, near, six or ordinary
     python3 scripts/m220/measure.py time DIR        # one process, with nothing else running
+    python3 scripts/m220/measure.py again DIR       # the same, after `time` and `six`
     python3 scripts/m220/measure.py pack DIR
     python3 scripts/m220/measure.py tables DIR      # DIR or data. Ends with an error if a rule says stop
 
@@ -68,9 +69,21 @@ def timed(out: Path) -> None:
     M197.write(out / "time.jsonl", M197.lean(out, "time-20", some, (20_000,), ("share", "spare", "share", "spare", "share", "share", "share", "share", "spare")))
 
 
+def again(out: Path) -> None:
+    """Five pairs, each side first in turn: what was more than 100 ms slower in `time`, and what has another reply at 10,000."""
+    at = M212.index(M197.records(out, "six"))
+    some = Q.constructed() + Q.held()
+    share, _, spare = middles(out, "time")
+    slow = [r for r in some if spare[r.key, 20_000] - share[r.key, 20_000] > 100]
+    other = [r for r in some if text(at[r.key, 10_000, "share"]) != text(at[r.key, 10_000, "spare"])]
+    sides = ("share", "spare", "spare", "share") * 2 + ("share", "spare")
+    M197.lean(out, "warm-again", some[:1], (20_000,), RULES)
+    M197.write(out / "again.jsonl", M197.lean(out, "again-20", slow, (20_000,), sides) + M197.lean(out, "again-10", other, (10_000,), sides))
+
+
 def pack(out: Path) -> None:
     (HERE / "data").mkdir(exist_ok=True)
-    for name in (*SETS, "time"):
+    for name in (*SETS, "time", "again"):
         (HERE / "data" / f"{name}.jsonl.xz").write_bytes(lzma.compress((out / f"{name}.jsonl").read_bytes(), preset=9 | lzma.PRESET_EXTREME))
 
 
@@ -138,25 +151,48 @@ def tables(out: Path) -> None:
         sys.exit(f"STOP: {', '.join(stop)}")
 
 
+Middles = dict[tuple[str, int], float]
+
+
+def middles(out: Path, name: str) -> tuple[Middles, Middles, Middles]:
+    """Milliseconds: `share`; `share` a second time, which is every other one of its runs; `spare`."""
+    got: dict[tuple[str, int, str], list[int]] = defaultdict(list)
+    for r in M197.records(out, name):
+        got[r["key"], r["limit"], r["side"]].append(r["us"])
+    keys = list(dict.fromkeys((k, n) for k, n, _ in got))
+
+    def middle(side: str, step: slice) -> Middles:
+        return {(k, n): float(statistics.median(got[k, n, side][step])) / 1000 for k, n in keys}
+
+    if name == "again":
+        return middle("share", slice(None)), middle("share", slice(None)), middle("spare", slice(None))
+    return middle("share", slice(0, None, 2)), middle("share", slice(1, None, 2)), middle("spare", slice(None))
+
+
 def times(out: Path) -> None:
-    got: dict[tuple[str, str], list[Record]] = defaultdict(list)
+    for name, title in (("time", "medians of three"), ("again", "medians of five")):
+        share, control, spare = middles(out, name)
+        for n in sorted({n for _, n in share}, reverse=True):
+            keys = [k for k, m in share if m == n]
+            print(f"## Times at {n:,}, {title}, {len(keys)} requests\n")
+            for side, other in (("share again", control), ("spare", spare)):
+                if name == "again" and side != "spare":
+                    continue
+                d = sorted(((other[k, n] - share[k, n], k) for k in keys), reverse=True)
+
+                def told(ks: list[str]) -> str:
+                    return ", ".join(f"{k} {share[k, n]:.0f} -> {other[k, n]:.0f}" for k in ks) or "none"
+
+                print(f"share {sum(share[k, n] for k in keys) / 1000:.1f} s, {side} {sum(other[k, n] for k in keys) / 1000:.1f} s; more than 100 ms slower: {told([k for x, k in d if x > 100])}; the most {d[0][0]:.0f} ms, {d[0][1]}; more than 100 ms faster: {told([k for x, k in reversed(d) if x < -100])}")
+            print()
+    beats: dict[tuple[str, str], list[int]] = defaultdict(list)
+    said: dict[tuple[str, str], str] = {}
     for r in M197.records(out, "time"):
-        got[r["key"], r["side"]].append(r)
-    keys = [r.key for r in Q.constructed() + Q.held()]
-
-    def middle(rs: list[Record]) -> float:
-        return float(statistics.median(r["us"] for r in rs)) / 1000
-
-    # There are six runs of `share`: every other one is its own control.
-    share = {k: middle(got[k, "share"][0::2]) for k in keys}
-    control = {k: middle(got[k, "share"][1::2]) for k in keys}
-    spare = {k: middle(got[k, "spare"]) for k in keys}
-    print(f"## Times at 20,000, medians of three, {len(keys)} requests\n\nshare {sum(share.values()) / 1000:.1f} s, share again {sum(control.values()) / 1000:.1f} s, spare {sum(spare.values()) / 1000:.1f} s")
-    for title, other in (("share again", control), ("spare", spare)):
-        d = sorted(((other[k] - share[k], k) for k in keys), reverse=True)
-        print(f"{title}: more than 100 ms slower: " + (", ".join(f"{k} {share[k]:.0f} -> {other[k]:.0f}" for x, k in d if x > 100) or "none") + f"; the most {d[0][0]:.0f} ms, {d[0][1]}; more than 100 ms faster: " + (", ".join(f"{k} {share[k]:.0f} -> {other[k]:.0f}" for x, k in reversed(d) if x < -100) or "none"))
-    first = [(k, got[k, "share"][0]["us"] / 1000, got[k, "spare"][0]["us"] / 1000) for k in keys]
-    print("first runs, more than 100 ms slower: " + (", ".join(f"{k} {a:.0f} -> {b:.0f}" for k, a, b in first if b - a > 100) or "none"))
+        beats[r["key"], r["side"]].append(r["beats"])
+        said[r["key"], r["side"]] = text(r)
+    same = [k for k, s in said if s == "share" and said[k, "share"] == said[k, "spare"]]
+    gap = max((abs(statistics.median(beats[k, "spare"]) - statistics.median(beats[k, "share"])), k) for k in same)
+    print(f"{len(same)} of the requests at 20,000 have the same reply; their heartbeats differ by at most {gap[0] / 1000:.1f} thousand ({gap[1]})")
 
 
 def main(args: list[str]) -> None:
@@ -164,8 +200,8 @@ def main(args: list[str]) -> None:
         case ["run", kind, d] if kind in SETS:
             Path(d).mkdir(parents=True, exist_ok=True)
             run(Path(d).resolve(), kind)
-        case ["time" | "pack" | "tables" as kind, d]:
-            {"time": timed, "pack": pack, "tables": tables}[kind](Path(d).resolve())
+        case ["time" | "again" | "pack" | "tables" as kind, d]:
+            {"time": timed, "again": again, "pack": pack, "tables": tables}[kind](Path(d).resolve())
         case _:
             sys.exit(__doc__)
 
