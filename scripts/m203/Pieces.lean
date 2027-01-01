@@ -9,9 +9,9 @@ namespace M203Runs
 
 open M176Runs
 
-/-- The commands. `again` is the public one a second time: what differs from the first is scatter. -/
+/-- The commands. `today` is the public one as it was in step M203, and `again` the same a second time: what differs from the first is scatter. `now` is the public one since step M203A, with the check of `one`. -/
 def commands : List (String × String) :=
-  [("today", "#logic_neg_confirm"), ("again", "#logic_neg_confirm"), ("split", "#m203_split"), ("one", "#m203_one"), ("pieces", "#m203_pieces")]
+  [("today", "#m203_before"), ("again", "#m203_before"), ("now", "#logic_neg_confirm"), ("split", "#m203_split"), ("one", "#m203_one"), ("pieces", "#m203_pieces")]
 
 def answer (s : Said) : String := if s.statement.isSome then "accepted" else (("".intercalate s.messages).splitOn "\n").head!
 
@@ -36,8 +36,9 @@ def parsing (put : Out) (x : Asked) (runs : Nat) : CommandElabM Unit := do
     let us := ((← IO.monoNanosNow) - start) / 1000
     if run > 0 then put "text to syntax" "all" (run - 1) us
 
+/-- The checks of those commands, without `again`. -/
 def checks : List (String × M159Confirm.Check) :=
-  [("today", M19Confirm.checked), ("split", M203Pieces.splitCheck), ("one", M203Pieces.oneCheck), ("pieces", M203Pieces.pieceCheck)]
+  [("today", M19Confirm.rowsChecked), ("now", M19Confirm.checked), ("split", M203Pieces.splitCheck), ("one", M203Pieces.oneCheck), ("pieces", M203Pieces.pieceCheck)]
 
 /-- What a new constant is for. -/
 def purpose (c : ConstantInfo) : String := Id.run do
@@ -51,7 +52,7 @@ def purpose (c : ConstantInfo) : String := Id.run do
   return "the whole"
 
 /-- The check alone, as a part of the command, in microseconds and heartbeats. Then **the kernel checks every constant again** that the command added, with nothing of `Meta` between: by what it is for, and together. -/
-def parts (put : Out) (x : Asked) (runs : Nat) : CommandElabM Unit := do
+def parts (put : Out) (x : Asked) (runs : Nat) (checks : List (String × M159Confirm.Check) := checks) : CommandElabM Unit := do
   let stx ← parse (text (withZeros x.D))
   for run in [0:runs + 1] do
     for (way, how) in turned checks run do
@@ -96,9 +97,10 @@ elab "#m203_measured" : command => do
     return
   let runs := (← env "M203_RUNS").toNat!
   let h ← IO.FS.Handle.mk (← env "M203_OUT") .write
-  let commands := match ← IO.getEnv "M203_WAYS" with
-    | some ways => commands.filter fun c => (ways.splitOn ",").contains c.1
-    | none => commands
+  -- `now` and `one` have the same check, so a run that names no ways leaves `now` out.
+  let ways := ((← IO.getEnv "M203_WAYS").getD "today,again,split,one,pieces").splitOn ","
+  let commands := commands.filter fun c => ways.contains c.1
+  let checks := checks.filter fun c => ways.contains c.1
   let three := commands.filter fun c => c.1 != "again" && c.1 != "split"
   for x in xs do
     let s ← get
@@ -110,7 +112,7 @@ elab "#m203_measured" : command => do
       rounds put x "line 0 wrong" (raised 0 x.D) false runs three
       rounds put x "last line wrong" (raised (x.D.lines.length - 1) x.D) false runs three
     | "parse" => parsing put x runs
-    | "parts" => parts put x runs
+    | "parts" => parts put x runs checks
     | "limits" => for (way, cmd) in commands.filter (·.1 != "again") do
         let (said, us) ← command cmd (← parse s!"{cmd} asked.ans by {withZeros x.D} as t")
         h.putStrLn s!"{x.name}\t{x.D.lines.length}\t{way}\t{us}\t{answer said}"

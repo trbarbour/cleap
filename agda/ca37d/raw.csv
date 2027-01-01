@@ -1,0 +1,358 @@
+round,request,way,elapsed ms,allocated MB
+1,"12 regions, one probe for each","the regions alone, in rotation, enough probes",1540.651,1731.001
+1,"12 regions, one probe for each","the regions alone, the smallest first, enough probes",1186.945,1229.887
+1,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",162.370,315.767
+1,"the same, and one that is blocked","in rotation, 8 probes",295.909,572.207
+1,"the same, and one that is blocked","the smallest region first, 8 probes",293.211,573.877
+1,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",162.959,315.768
+1,"the same, and one that is blocked","in rotation, enough probes",421.657,830.675
+1,"the same, and one that is blocked","the smallest region first, enough probes",429.873,835.226
+1,"the same, and one that is blocked","the regions alone, in rotation, enough probes",1926.680,2349.935
+1,"the same, and one that is blocked","the regions alone, the smallest first, enough probes",1531.664,1597.127
+1,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, 8 probes",277.402,559.400
+1,"12 regions, one to three probes for each","in rotation, 8 probes",274.813,561.971
+1,"12 regions, one to three probes for each","the smallest region first, 8 probes",278.209,562.854
+1,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, enough probes",592.129,1207.404
+1,"12 regions, one to three probes for each","in rotation, enough probes",703.170,1218.929
+1,"12 regions, one to three probes for each","the smallest region first, enough probes",610.827,1226.645
+1,"12 regions, one to three probes for each","the regions alone, in rotation, enough probes",1935.558,2457.668
+1,"12 regions, one to three probes for each","the regions alone, the smallest first, enough probes",1682.705,2012.781
+1,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",339.612,735.879
+1,"the same mixed ones, and one that is blocked","in rotation, 8 probes",347.903,738.776
+1,"the same mixed ones, and one that is blocked","the smallest region first, 8 probes",350.732,739.674
+1,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",388.010,844.060
+1,"the same mixed ones, and one that is blocked","in rotation, enough probes",804.634,1719.984
+1,"the same mixed ones, and one that is blocked","the smallest region first, enough probes",809.005,1729.189
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, enough probes",2515.388,3358.248
+1,"the same mixed ones, and one that is blocked","the regions alone, the smallest first, enough probes",2165.669,2682.431
+1,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, 8 probes",280.220,620.648
+1,"the mixed ones, and the oldest block is in two of them","in rotation, 8 probes",290.465,623.231
+1,"the mixed ones, and the oldest block is in two of them","the smallest region first, 8 probes",289.959,624.107
+1,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, enough probes",302.077,666.347
+1,"the mixed ones, and the oldest block is in two of them","in rotation, enough probes",610.994,1312.703
+1,"the mixed ones, and the oldest block is in two of them","the smallest region first, enough probes",625.105,1319.403
+1,"the mixed ones, and the oldest block is in two of them","the regions alone, in rotation, enough probes",1984.748,2456.796
+1,"the mixed ones, and the oldest block is in two of them","the regions alone, the smallest first, enough probes",1794.707,1983.813
+1,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, 8 probes",123.300,255.159
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, 8 probes",288.851,617.512
+1,"the mixed ones, and the oldest block seems to be in two","the smallest region first, 8 probes",289.035,618.397
+1,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, enough probes",120.885,255.160
+1,"the mixed ones, and the oldest block seems to be in two","in rotation, enough probes",614.714,1301.164
+1,"the mixed ones, and the oldest block seems to be in two","the smallest region first, enough probes",613.369,1306.908
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, enough probes",2018.988,2552.439
+1,"the mixed ones, and the oldest block seems to be in two","the regions alone, the smallest first, enough probes",1776.251,2025.602
+1,14 + 13 + 13 planes,"CA36D: CA35S's probes for the whole, enough probes",694.233,866.815
+1,14 + 13 + 13 planes,"in rotation, enough probes",695.539,866.929
+1,start and stop,-,0.576,0.073
+1,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, 8 probes",207.310,442.584
+1,"12 regions, one probe for each","in rotation, 8 probes",212.678,444.916
+1,"12 regions, one probe for each","the smallest region first, 8 probes",216.335,446.572
+1,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, enough probes",266.656,572.767
+1,"12 regions, one probe for each","in rotation, enough probes",276.063,577.085
+1,"12 regions, one probe for each","the smallest region first, enough probes",278.616,580.920
+2,"the same, and one that is blocked","the smallest region first, enough probes",400.925,835.226
+2,"the same, and one that is blocked","the regions alone, in rotation, enough probes",1782.032,2349.935
+2,"the same, and one that is blocked","the regions alone, the smallest first, enough probes",1480.237,1597.127
+2,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, 8 probes",261.551,559.400
+2,"12 regions, one to three probes for each","in rotation, 8 probes",272.044,561.971
+2,"12 regions, one to three probes for each","the smallest region first, 8 probes",272.823,562.854
+2,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, enough probes",567.007,1207.404
+2,"12 regions, one to three probes for each","in rotation, enough probes",609.156,1218.929
+2,"12 regions, one to three probes for each","the smallest region first, enough probes",601.889,1226.645
+2,"12 regions, one to three probes for each","the regions alone, in rotation, enough probes",1935.561,2457.668
+2,"12 regions, one to three probes for each","the regions alone, the smallest first, enough probes",1682.954,2012.781
+2,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",338.577,735.879
+2,"the same mixed ones, and one that is blocked","in rotation, 8 probes",345.414,738.776
+2,"the same mixed ones, and one that is blocked","the smallest region first, 8 probes",353.096,739.674
+2,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",383.796,844.060
+2,"the same mixed ones, and one that is blocked","in rotation, enough probes",809.267,1719.984
+2,"the same mixed ones, and one that is blocked","the smallest region first, enough probes",808.322,1729.189
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, enough probes",2534.127,3358.248
+2,"the same mixed ones, and one that is blocked","the regions alone, the smallest first, enough probes",2191.607,2682.431
+2,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, 8 probes",286.368,620.648
+2,"the mixed ones, and the oldest block is in two of them","in rotation, 8 probes",293.331,623.231
+2,"the mixed ones, and the oldest block is in two of them","the smallest region first, 8 probes",292.015,624.107
+2,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, enough probes",311.104,666.347
+2,"the mixed ones, and the oldest block is in two of them","in rotation, enough probes",613.575,1312.703
+2,"the mixed ones, and the oldest block is in two of them","the smallest region first, enough probes",623.512,1319.403
+2,"the mixed ones, and the oldest block is in two of them","the regions alone, in rotation, enough probes",2070.366,2456.796
+2,"the mixed ones, and the oldest block is in two of them","the regions alone, the smallest first, enough probes",2262.775,1983.813
+2,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, 8 probes",123.957,255.159
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, 8 probes",293.164,617.512
+2,"the mixed ones, and the oldest block seems to be in two","the smallest region first, 8 probes",291.784,618.397
+2,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, enough probes",122.614,255.160
+2,"the mixed ones, and the oldest block seems to be in two","in rotation, enough probes",625.563,1301.164
+2,"the mixed ones, and the oldest block seems to be in two","the smallest region first, enough probes",620.651,1306.908
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, enough probes",2027.163,2552.439
+2,"the mixed ones, and the oldest block seems to be in two","the regions alone, the smallest first, enough probes",1763.043,2025.602
+2,14 + 13 + 13 planes,"CA36D: CA35S's probes for the whole, enough probes",695.069,866.815
+2,14 + 13 + 13 planes,"in rotation, enough probes",690.667,866.929
+2,start and stop,-,0.613,0.073
+2,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, 8 probes",206.377,442.584
+2,"12 regions, one probe for each","in rotation, 8 probes",212.173,444.916
+2,"12 regions, one probe for each","the smallest region first, 8 probes",212.429,446.572
+2,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, enough probes",266.060,572.767
+2,"12 regions, one probe for each","in rotation, enough probes",278.153,577.085
+2,"12 regions, one probe for each","the smallest region first, enough probes",278.099,580.920
+2,"12 regions, one probe for each","the regions alone, in rotation, enough probes",1325.191,1731.001
+2,"12 regions, one probe for each","the regions alone, the smallest first, enough probes",1316.030,1229.887
+2,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",173.147,315.767
+2,"the same, and one that is blocked","in rotation, 8 probes",271.094,572.207
+2,"the same, and one that is blocked","the smallest region first, 8 probes",420.961,573.877
+2,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",152.769,315.768
+2,"the same, and one that is blocked","in rotation, enough probes",400.283,830.675
+3,"12 regions, one to three probes for each","in rotation, enough probes",830.314,1218.929
+3,"12 regions, one to three probes for each","the smallest region first, enough probes",600.058,1226.645
+3,"12 regions, one to three probes for each","the regions alone, in rotation, enough probes",1938.966,2457.668
+3,"12 regions, one to three probes for each","the regions alone, the smallest first, enough probes",1664.154,2012.781
+3,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",337.750,735.879
+3,"the same mixed ones, and one that is blocked","in rotation, 8 probes",507.141,738.776
+3,"the same mixed ones, and one that is blocked","the smallest region first, 8 probes",334.380,739.674
+3,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",384.187,844.060
+3,"the same mixed ones, and one that is blocked","in rotation, enough probes",796.204,1719.984
+3,"the same mixed ones, and one that is blocked","the smallest region first, enough probes",800.678,1729.189
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, enough probes",2534.016,3358.248
+3,"the same mixed ones, and one that is blocked","the regions alone, the smallest first, enough probes",2187.631,2682.431
+3,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, 8 probes",286.045,620.648
+3,"the mixed ones, and the oldest block is in two of them","in rotation, 8 probes",294.150,623.231
+3,"the mixed ones, and the oldest block is in two of them","the smallest region first, 8 probes",291.260,624.107
+3,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, enough probes",315.708,666.347
+3,"the mixed ones, and the oldest block is in two of them","in rotation, enough probes",617.911,1312.703
+3,"the mixed ones, and the oldest block is in two of them","the smallest region first, enough probes",619.226,1319.403
+3,"the mixed ones, and the oldest block is in two of them","the regions alone, in rotation, enough probes",1986.002,2456.796
+3,"the mixed ones, and the oldest block is in two of them","the regions alone, the smallest first, enough probes",1736.261,1983.813
+3,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, 8 probes",122.165,255.159
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, 8 probes",290.539,617.512
+3,"the mixed ones, and the oldest block seems to be in two","the smallest region first, 8 probes",290.598,618.397
+3,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, enough probes",123.336,255.160
+3,"the mixed ones, and the oldest block seems to be in two","in rotation, enough probes",902.518,1301.164
+3,"the mixed ones, and the oldest block seems to be in two","the smallest region first, enough probes",608.978,1306.908
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, enough probes",2026.240,2552.439
+3,"the mixed ones, and the oldest block seems to be in two","the regions alone, the smallest first, enough probes",1780.073,2025.602
+3,14 + 13 + 13 planes,"CA36D: CA35S's probes for the whole, enough probes",697.162,866.815
+3,14 + 13 + 13 planes,"in rotation, enough probes",703.343,866.929
+3,start and stop,-,0.524,0.073
+3,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, 8 probes",206.450,442.584
+3,"12 regions, one probe for each","in rotation, 8 probes",210.839,444.916
+3,"12 regions, one probe for each","the smallest region first, 8 probes",212.093,446.572
+3,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, enough probes",264.141,572.767
+3,"12 regions, one probe for each","in rotation, enough probes",271.425,577.085
+3,"12 regions, one probe for each","the smallest region first, enough probes",275.438,580.920
+3,"12 regions, one probe for each","the regions alone, in rotation, enough probes",1305.247,1731.001
+3,"12 regions, one probe for each","the regions alone, the smallest first, enough probes",1109.871,1229.887
+3,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",148.867,315.767
+3,"the same, and one that is blocked","in rotation, 8 probes",271.011,572.207
+3,"the same, and one that is blocked","the smallest region first, 8 probes",270.636,573.877
+3,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",147.629,315.768
+3,"the same, and one that is blocked","in rotation, enough probes",390.919,830.675
+3,"the same, and one that is blocked","the smallest region first, enough probes",388.796,835.226
+3,"the same, and one that is blocked","the regions alone, in rotation, enough probes",1874.708,2349.935
+3,"the same, and one that is blocked","the regions alone, the smallest first, enough probes",1470.537,1597.127
+3,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, 8 probes",261.638,559.400
+3,"12 regions, one to three probes for each","in rotation, 8 probes",269.070,561.971
+3,"12 regions, one to three probes for each","the smallest region first, 8 probes",271.758,562.854
+3,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, enough probes",552.682,1207.404
+4,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",375.257,844.060
+4,"the same mixed ones, and one that is blocked","in rotation, enough probes",785.374,1719.984
+4,"the same mixed ones, and one that is blocked","the smallest region first, enough probes",791.897,1729.189
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, enough probes",2465.042,3358.248
+4,"the same mixed ones, and one that is blocked","the regions alone, the smallest first, enough probes",2142.167,2682.431
+4,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, 8 probes",276.351,620.648
+4,"the mixed ones, and the oldest block is in two of them","in rotation, 8 probes",284.688,623.231
+4,"the mixed ones, and the oldest block is in two of them","the smallest region first, 8 probes",286.885,624.107
+4,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, enough probes",301.348,666.347
+4,"the mixed ones, and the oldest block is in two of them","in rotation, enough probes",602.754,1312.703
+4,"the mixed ones, and the oldest block is in two of them","the smallest region first, enough probes",610.858,1319.403
+4,"the mixed ones, and the oldest block is in two of them","the regions alone, in rotation, enough probes",1959.416,2456.796
+4,"the mixed ones, and the oldest block is in two of them","the regions alone, the smallest first, enough probes",1728.102,1983.813
+4,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, 8 probes",123.246,255.159
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, 8 probes",289.393,617.512
+4,"the mixed ones, and the oldest block seems to be in two","the smallest region first, 8 probes",291.866,618.397
+4,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, enough probes",121.210,255.160
+4,"the mixed ones, and the oldest block seems to be in two","in rotation, enough probes",622.125,1301.164
+4,"the mixed ones, and the oldest block seems to be in two","the smallest region first, enough probes",621.650,1306.908
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, enough probes",2101.852,2552.439
+4,"the mixed ones, and the oldest block seems to be in two","the regions alone, the smallest first, enough probes",1836.855,2025.602
+4,14 + 13 + 13 planes,"CA36D: CA35S's probes for the whole, enough probes",695.680,866.815
+4,14 + 13 + 13 planes,"in rotation, enough probes",699.490,866.929
+4,start and stop,-,0.600,0.073
+4,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, 8 probes",209.373,442.584
+4,"12 regions, one probe for each","in rotation, 8 probes",223.693,444.916
+4,"12 regions, one probe for each","the smallest region first, 8 probes",220.998,446.572
+4,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, enough probes",272.244,572.767
+4,"12 regions, one probe for each","in rotation, enough probes",281.428,577.085
+4,"12 regions, one probe for each","the smallest region first, enough probes",284.359,580.920
+4,"12 regions, one probe for each","the regions alone, in rotation, enough probes",1305.918,1731.001
+4,"12 regions, one probe for each","the regions alone, the smallest first, enough probes",1117.643,1229.887
+4,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",150.028,315.767
+4,"the same, and one that is blocked","in rotation, 8 probes",274.327,572.207
+4,"the same, and one that is blocked","the smallest region first, 8 probes",272.959,573.877
+4,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",149.472,315.768
+4,"the same, and one that is blocked","in rotation, enough probes",396.729,830.675
+4,"the same, and one that is blocked","the smallest region first, enough probes",400.960,835.226
+4,"the same, and one that is blocked","the regions alone, in rotation, enough probes",1803.313,2349.935
+4,"the same, and one that is blocked","the regions alone, the smallest first, enough probes",1488.175,1597.127
+4,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, 8 probes",259.767,559.400
+4,"12 regions, one to three probes for each","in rotation, 8 probes",268.479,561.971
+4,"12 regions, one to three probes for each","the smallest region first, 8 probes",274.388,562.854
+4,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, enough probes",560.436,1207.404
+4,"12 regions, one to three probes for each","in rotation, enough probes",584.890,1218.929
+4,"12 regions, one to three probes for each","the smallest region first, enough probes",589.967,1226.645
+4,"12 regions, one to three probes for each","the regions alone, in rotation, enough probes",1874.604,2457.668
+4,"12 regions, one to three probes for each","the regions alone, the smallest first, enough probes",1647.717,2012.781
+4,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",331.288,735.879
+4,"the same mixed ones, and one that is blocked","in rotation, 8 probes",341.959,738.776
+4,"the same mixed ones, and one that is blocked","the smallest region first, 8 probes",336.102,739.674
+5,"the mixed ones, and the oldest block is in two of them","the smallest region first, 8 probes",288.576,624.107
+5,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, enough probes",300.954,666.347
+5,"the mixed ones, and the oldest block is in two of them","in rotation, enough probes",597.429,1312.703
+5,"the mixed ones, and the oldest block is in two of them","the smallest region first, enough probes",603.456,1319.403
+5,"the mixed ones, and the oldest block is in two of them","the regions alone, in rotation, enough probes",1969.021,2456.796
+5,"the mixed ones, and the oldest block is in two of them","the regions alone, the smallest first, enough probes",1735.415,1983.813
+5,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, 8 probes",123.516,255.159
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, 8 probes",288.087,617.512
+5,"the mixed ones, and the oldest block seems to be in two","the smallest region first, 8 probes",287.179,618.397
+5,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, enough probes",122.852,255.160
+5,"the mixed ones, and the oldest block seems to be in two","in rotation, enough probes",618.633,1301.164
+5,"the mixed ones, and the oldest block seems to be in two","the smallest region first, enough probes",619.701,1306.908
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, enough probes",2064.962,2552.439
+5,"the mixed ones, and the oldest block seems to be in two","the regions alone, the smallest first, enough probes",1830.544,2025.602
+5,14 + 13 + 13 planes,"CA36D: CA35S's probes for the whole, enough probes",702.402,866.815
+5,14 + 13 + 13 planes,"in rotation, enough probes",697.297,866.929
+5,start and stop,-,0.626,0.073
+5,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, 8 probes",207.555,442.584
+5,"12 regions, one probe for each","in rotation, 8 probes",211.721,444.916
+5,"12 regions, one probe for each","the smallest region first, 8 probes",212.020,446.572
+5,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, enough probes",265.311,572.767
+5,"12 regions, one probe for each","in rotation, enough probes",272.702,577.085
+5,"12 regions, one probe for each","the smallest region first, enough probes",284.181,580.920
+5,"12 regions, one probe for each","the regions alone, in rotation, enough probes",1308.411,1731.001
+5,"12 regions, one probe for each","the regions alone, the smallest first, enough probes",1104.412,1229.887
+5,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",149.782,315.767
+5,"the same, and one that is blocked","in rotation, 8 probes",267.020,572.207
+5,"the same, and one that is blocked","the smallest region first, 8 probes",271.284,573.877
+5,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",147.832,315.768
+5,"the same, and one that is blocked","in rotation, enough probes",388.505,830.675
+5,"the same, and one that is blocked","the smallest region first, enough probes",393.141,835.226
+5,"the same, and one that is blocked","the regions alone, in rotation, enough probes",1778.306,2349.935
+5,"the same, and one that is blocked","the regions alone, the smallest first, enough probes",1468.254,1597.127
+5,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, 8 probes",259.030,559.400
+5,"12 regions, one to three probes for each","in rotation, 8 probes",265.310,561.971
+5,"12 regions, one to three probes for each","the smallest region first, 8 probes",267.246,562.854
+5,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, enough probes",544.055,1207.404
+5,"12 regions, one to three probes for each","in rotation, enough probes",582.992,1218.929
+5,"12 regions, one to three probes for each","the smallest region first, enough probes",588.984,1226.645
+5,"12 regions, one to three probes for each","the regions alone, in rotation, enough probes",1864.823,2457.668
+5,"12 regions, one to three probes for each","the regions alone, the smallest first, enough probes",1640.385,2012.781
+5,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",328.806,735.879
+5,"the same mixed ones, and one that is blocked","in rotation, 8 probes",336.909,738.776
+5,"the same mixed ones, and one that is blocked","the smallest region first, 8 probes",333.104,739.674
+5,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",375.892,844.060
+5,"the same mixed ones, and one that is blocked","in rotation, enough probes",779.312,1719.984
+5,"the same mixed ones, and one that is blocked","the smallest region first, enough probes",785.560,1729.189
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, enough probes",2475.863,3358.248
+5,"the same mixed ones, and one that is blocked","the regions alone, the smallest first, enough probes",2310.622,2682.431
+5,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, 8 probes",276.432,620.648
+5,"the mixed ones, and the oldest block is in two of them","in rotation, 8 probes",286.937,623.231
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, 8 probes",284.847,617.512
+6,"the mixed ones, and the oldest block seems to be in two","the smallest region first, 8 probes",281.470,618.397
+6,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, enough probes",117.821,255.160
+6,"the mixed ones, and the oldest block seems to be in two","in rotation, enough probes",606.660,1301.164
+6,"the mixed ones, and the oldest block seems to be in two","the smallest region first, enough probes",599.187,1306.908
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, enough probes",1985.326,2552.439
+6,"the mixed ones, and the oldest block seems to be in two","the regions alone, the smallest first, enough probes",1738.626,2025.602
+6,14 + 13 + 13 planes,"CA36D: CA35S's probes for the whole, enough probes",686.009,866.815
+6,14 + 13 + 13 planes,"in rotation, enough probes",686.945,866.929
+6,start and stop,-,0.586,0.073
+6,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, 8 probes",204.473,442.584
+6,"12 regions, one probe for each","in rotation, 8 probes",209.212,444.916
+6,"12 regions, one probe for each","the smallest region first, 8 probes",210.577,446.572
+6,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, enough probes",261.693,572.767
+6,"12 regions, one probe for each","in rotation, enough probes",271.088,577.085
+6,"12 regions, one probe for each","the smallest region first, enough probes",276.466,580.920
+6,"12 regions, one probe for each","the regions alone, in rotation, enough probes",1292.282,1731.001
+6,"12 regions, one probe for each","the regions alone, the smallest first, enough probes",1103.661,1229.887
+6,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",147.896,315.767
+6,"the same, and one that is blocked","in rotation, 8 probes",265.075,572.207
+6,"the same, and one that is blocked","the smallest region first, 8 probes",268.316,573.877
+6,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",146.067,315.768
+6,"the same, and one that is blocked","in rotation, enough probes",392.800,830.675
+6,"the same, and one that is blocked","the smallest region first, enough probes",394.561,835.226
+6,"the same, and one that is blocked","the regions alone, in rotation, enough probes",1811.035,2349.935
+6,"the same, and one that is blocked","the regions alone, the smallest first, enough probes",1462.849,1597.127
+6,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, 8 probes",258.998,559.400
+6,"12 regions, one to three probes for each","in rotation, 8 probes",269.199,561.971
+6,"12 regions, one to three probes for each","the smallest region first, 8 probes",267.823,562.854
+6,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, enough probes",546.875,1207.404
+6,"12 regions, one to three probes for each","in rotation, enough probes",582.081,1218.929
+6,"12 regions, one to three probes for each","the smallest region first, enough probes",590.855,1226.645
+6,"12 regions, one to three probes for each","the regions alone, in rotation, enough probes",1859.228,2457.668
+6,"12 regions, one to three probes for each","the regions alone, the smallest first, enough probes",1628.274,2012.781
+6,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",326.449,735.879
+6,"the same mixed ones, and one that is blocked","in rotation, 8 probes",335.141,738.776
+6,"the same mixed ones, and one that is blocked","the smallest region first, 8 probes",330.226,739.674
+6,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",373.307,844.060
+6,"the same mixed ones, and one that is blocked","in rotation, enough probes",785.705,1719.984
+6,"the same mixed ones, and one that is blocked","the smallest region first, enough probes",791.231,1729.189
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, enough probes",2456.012,3358.248
+6,"the same mixed ones, and one that is blocked","the regions alone, the smallest first, enough probes",2141.718,2682.431
+6,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, 8 probes",275.318,620.648
+6,"the mixed ones, and the oldest block is in two of them","in rotation, 8 probes",283.738,623.231
+6,"the mixed ones, and the oldest block is in two of them","the smallest region first, 8 probes",284.741,624.107
+6,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, enough probes",297.565,666.347
+6,"the mixed ones, and the oldest block is in two of them","in rotation, enough probes",606.549,1312.703
+6,"the mixed ones, and the oldest block is in two of them","the smallest region first, enough probes",608.826,1319.403
+6,"the mixed ones, and the oldest block is in two of them","the regions alone, in rotation, enough probes",2063.317,2456.796
+6,"the mixed ones, and the oldest block is in two of them","the regions alone, the smallest first, enough probes",1712.750,1983.813
+6,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, 8 probes",120.363,255.159
+7,14 + 13 + 13 planes,"CA36D: CA35S's probes for the whole, enough probes",690.255,866.815
+7,14 + 13 + 13 planes,"in rotation, enough probes",686.822,866.929
+7,start and stop,-,0.659,0.073
+7,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, 8 probes",201.282,442.584
+7,"12 regions, one probe for each","in rotation, 8 probes",209.114,444.916
+7,"12 regions, one probe for each","the smallest region first, 8 probes",213.203,446.572
+7,"12 regions, one probe for each","CA36D: CA35S's probes for the whole, enough probes",263.914,572.767
+7,"12 regions, one probe for each","in rotation, enough probes",274.272,577.085
+7,"12 regions, one probe for each","the smallest region first, enough probes",274.702,580.920
+7,"12 regions, one probe for each","the regions alone, in rotation, enough probes",1294.671,1731.001
+7,"12 regions, one probe for each","the regions alone, the smallest first, enough probes",1105.716,1229.887
+7,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",148.983,315.767
+7,"the same, and one that is blocked","in rotation, 8 probes",267.745,572.207
+7,"the same, and one that is blocked","the smallest region first, 8 probes",266.603,573.877
+7,"the same, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",145.811,315.768
+7,"the same, and one that is blocked","in rotation, enough probes",388.715,830.675
+7,"the same, and one that is blocked","the smallest region first, enough probes",393.264,835.226
+7,"the same, and one that is blocked","the regions alone, in rotation, enough probes",1764.144,2349.935
+7,"the same, and one that is blocked","the regions alone, the smallest first, enough probes",1456.662,1597.127
+7,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, 8 probes",257.530,559.400
+7,"12 regions, one to three probes for each","in rotation, 8 probes",268.876,561.971
+7,"12 regions, one to three probes for each","the smallest region first, 8 probes",267.242,562.854
+7,"12 regions, one to three probes for each","CA36D: CA35S's probes for the whole, enough probes",551.317,1207.404
+7,"12 regions, one to three probes for each","in rotation, enough probes",581.985,1218.929
+7,"12 regions, one to three probes for each","the smallest region first, enough probes",589.040,1226.645
+7,"12 regions, one to three probes for each","the regions alone, in rotation, enough probes",1868.902,2457.668
+7,"12 regions, one to three probes for each","the regions alone, the smallest first, enough probes",1649.383,2012.781
+7,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, 8 probes",328.567,735.879
+7,"the same mixed ones, and one that is blocked","in rotation, 8 probes",340.616,738.776
+7,"the same mixed ones, and one that is blocked","the smallest region first, 8 probes",335.230,739.674
+7,"the same mixed ones, and one that is blocked","CA36D: CA35S's probes for the whole, enough probes",382.894,844.060
+7,"the same mixed ones, and one that is blocked","in rotation, enough probes",789.356,1719.984
+7,"the same mixed ones, and one that is blocked","the smallest region first, enough probes",799.902,1729.189
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, enough probes",2499.769,3358.248
+7,"the same mixed ones, and one that is blocked","the regions alone, the smallest first, enough probes",2162.672,2682.431
+7,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, 8 probes",280.220,620.648
+7,"the mixed ones, and the oldest block is in two of them","in rotation, 8 probes",286.252,623.231
+7,"the mixed ones, and the oldest block is in two of them","the smallest region first, 8 probes",288.152,624.107
+7,"the mixed ones, and the oldest block is in two of them","CA36D: CA35S's probes for the whole, enough probes",299.398,666.347
+7,"the mixed ones, and the oldest block is in two of them","in rotation, enough probes",620.890,1312.703
+7,"the mixed ones, and the oldest block is in two of them","the smallest region first, enough probes",608.780,1319.403
+7,"the mixed ones, and the oldest block is in two of them","the regions alone, in rotation, enough probes",1985.587,2456.796
+7,"the mixed ones, and the oldest block is in two of them","the regions alone, the smallest first, enough probes",1732.594,1983.813
+7,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, 8 probes",119.543,255.159
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, 8 probes",287.191,617.512
+7,"the mixed ones, and the oldest block seems to be in two","the smallest region first, 8 probes",285.249,618.397
+7,"the mixed ones, and the oldest block seems to be in two","CA36D: CA35S's probes for the whole, enough probes",116.587,255.160
+7,"the mixed ones, and the oldest block seems to be in two","in rotation, enough probes",605.153,1301.164
+7,"the mixed ones, and the oldest block seems to be in two","the smallest region first, enough probes",604.545,1306.908
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, in rotation, enough probes",2000.138,2552.439
+7,"the mixed ones, and the oldest block seems to be in two","the regions alone, the smallest first, enough probes",1766.723,2025.602

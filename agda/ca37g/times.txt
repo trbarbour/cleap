@@ -1,0 +1,72 @@
+a whole process for one request, reading and printing included; one warm-up, then 7 rounds in mixed order; none was stopped by the limits of 60 s and 2 GB
+live: the most that a collection saw in one more run with -G1 -A64k
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.66 (0.60-0.80) | 0.07 | 0.05
+the ordinary limits meet: 24 blocks in 16 regions | the client | 1.98 (1.86-2.05) | 2.47 | 0.24
+the ordinary limits meet: 24 blocks in 16 regions | the client, then CA36R | 1.96 (1.85-2.14) | 2.47 | 0.24
+the ordinary limits meet: 24 blocks in 16 regions | the unproved count | 3.44 (3.20-3.53) | 8.82 | 0.10
+the ordinary limits meet: 24 blocks in 16 regions | this count | 4.85 (4.70-5.30) | 13.14 | 0.14
+the ordinary limits meet: 24 blocks in 16 regions | this count, whole joint blocks | 3.43 (3.41-3.62) | 9.05 | 0.12
+the ordinary limits meet: 24 blocks in 16 regions | this count, 50 solves | 1.98 (1.89-2.06) | 3.16 | 0.14
+the ordinary limits meet: 24 blocks in 16 regions | this count, 500 solves | 4.80 (4.72-4.96) | 13.14 | 0.14
+12 rings | the client | 46.85 (46.44-48.89) | 67.18 | 1.12
+12 rings | the client, then CA36R | 52.73 (52.11-54.09) | 71.72 | 1.12
+12 rings | the unproved count | 12.67 (12.31-13.47) | 53.61 | 0.22
+12 rings | this count | 15.94 (15.45-16.54) | 65.29 | 0.44
+12 rings | this count, whole joint blocks | 13.98 (13.69-14.18) | 53.94 | 0.98
+12 rings | this count, 50 solves | 2.81 (2.73-2.92) | 4.58 | 0.23
+12 rings | this count, 500 solves | 8.32 (8.07-8.64) | 28.01 | 0.28
+12 fives in which four share something | the client | 95.99 (93.05-101.56) | 137.30 | 2.02
+12 fives in which four share something | the client, then CA36R | 104.21 (102.00-112.83) | 141.53 | 2.02
+12 fives in which four share something | the unproved count | 18.98 (18.88-19.79) | 83.58 | 0.24
+12 fives in which four share something | this count | 19.36 (18.98-20.05) | 77.31 | 0.44
+12 fives in which four share something | this count, whole joint blocks | 13.11 (12.50-13.82) | 50.09 | 0.71
+12 fives in which four share something | this count, 50 solves | 2.98 (2.89-3.14) | 4.71 | 0.24
+12 fives in which four share something | this count, 500 solves | 9.02 (8.55-9.33) | 27.75 | 0.29
+16 fours with a common triple | the client | 9.14 (8.88-9.76) | 13.56 | 0.17
+16 fours with a common triple | the client, then CA36R | 12.18 (11.89-12.67) | 15.74 | 0.17
+16 fours with a common triple | the unproved count | 6.35 (6.30-6.62) | 22.75 | 0.18
+16 fours with a common triple | this count | 6.23 (5.99-6.28) | 17.09 | 0.28
+16 fours with a common triple | this count, whole joint blocks | 7.56 (7.44-7.95) | 22.77 | 0.66
+16 fours with a common triple | this count, 50 solves | 2.37 (2.25-2.49) | 3.85 | 0.15
+16 fours with a common triple | this count, 500 solves | 6.12 (5.94-6.76) | 17.09 | 0.28
+the same with long hidden names | the client | 237.60 (233.05-246.43) | 1169.53 | 2.32
+the same with long hidden names | the client, then CA36R | 246.28 (236.84-259.33) | 1198.25 | 2.35
+the same with long hidden names | the unproved count | 837.05 (817.56-870.08) | 2513.49 | 11.49
+the same with long hidden names | this count | 18.26 (16.34-19.65) | 48.88 | 2.07
+the same with long hidden names | this count, whole joint blocks | 848.50 (839.59-863.24) | 2513.91 | 63.21
+the same with long hidden names | this count, 50 solves | 14.72 (13.49-16.13) | 35.41 | 2.06
+the same with long hidden names | this count, 500 solves | 18.39 (18.05-21.21) | 48.88 | 2.06
+7 blocks that all share something | the client | 3.97 (3.83-4.16) | 5.34 | 0.09
+7 blocks that all share something | the client, then CA36R | 5.96 (5.77-6.22) | 9.31 | 0.12
+7 blocks that all share something | the unproved count | 43.58 (42.18-45.67) | 155.56 | 4.05
+7 blocks that all share something | this count | 6.02 (5.77-6.14) | 13.67 | 0.43
+7 blocks that all share something | this count, whole joint blocks | 58.98 (57.69-61.52) | 155.53 | 11.82
+7 blocks that all share something | this count, 50 solves | 3.12 (3.03-3.32) | 5.71 | 0.21
+7 blocks that all share something | this count, 500 solves | 5.89 (5.72-6.18) | 13.67 | 0.43
+9 blocks that all share something | the client | 9.84 (9.67-10.13) | 17.72 | 0.11
+9 blocks that all share something | the client, then CA36R | 17.62 (17.32-18.21) | 37.09 | 0.22
+9 blocks that all share something | the unproved count | 2233.94 (2203.28-2275.05) | 6213.77 | 120.18
+9 blocks that all share something | this count | 26.19 (24.81-27.32) | 89.44 | 2.21
+9 blocks that all share something | this count, whole joint blocks | 2482.86 (2414.23-2570.59) | 6212.79 | 502.14
+9 blocks that all share something | this count, 50 solves | 4.25 (4.04-4.80) | 9.35 | 0.28
+9 blocks that all share something | this count, 500 solves | 26.01 (25.15-31.25) | 89.03 | 2.21
+11 blocks that all share something | the client | 24.00 (23.61-25.54) | 47.21 | 0.15
+11 blocks that all share something | the client, then CA36R | 51.53 (50.92-53.72) | 118.01 | 0.45
+11 blocks that all share something | this count | 145.04 (143.23-149.96) | 525.57 | 11.67
+11 blocks that all share something | this count, 50 solves | 5.98 (5.75-6.73) | 15.01 | 0.38
+11 blocks that all share something | this count, 500 solves | 36.02 (34.76-38.54) | 123.14 | 2.61
+9 blocks that are the same | the client | 1.19 (1.12-1.39) | 1.02 | 0.10
+9 blocks that are the same | the client, then CA36R | 1.27 (1.20-1.37) | 1.02 | 0.10
+9 blocks that are the same | the unproved count | 2211.88 (2175.45-2247.36) | 6240.13 | 120.01
+9 blocks that are the same | this count | 1.54 (1.46-1.85) | 2.12 | 0.12
+9 blocks that are the same | this count, whole joint blocks | 1.05 (0.99-1.12) | 0.83 | 0.09
+9 blocks that are the same | this count, 50 solves | 1.58 (1.56-1.67) | 2.12 | 0.12
+9 blocks that are the same | this count, 500 solves | 1.52 (1.44-1.80) | 2.12 | 0.12
+12 rings and an empty block | the client | 49.97 (47.83-50.47) | 71.75 | 1.15
+12 rings and an empty block | the client, then CA36R | 56.02 (54.17-58.04) | 75.97 | 1.15
+12 rings and an empty block | the unproved count | 12.75 (12.34-12.91) | 53.62 | 0.22
+12 rings and an empty block | this count | 16.16 (15.70-16.41) | 65.30 | 0.44
+12 rings and an empty block | this count, whole joint blocks | 14.18 (13.90-16.77) | 53.95 | 0.92
+12 rings and an empty block | this count, 50 solves | 2.93 (2.71-3.20) | 4.59 | 0.23
+12 rings and an empty block | this count, 500 solves | 8.27 (7.85-8.53) | 28.02 | 0.28
