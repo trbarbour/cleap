@@ -296,8 +296,13 @@ def faults(r: Request, said: str) -> Iterator[str]:
         yield "a result that there isn't"
     if said.startswith(("no result", "this value is excluded")) and true:
         yield "no result, and there is one"
-    if r.value is not None and (m := re.match(r"has a result: (\d+)", said)) and int(m[1]) != r.value:
-        yield "another result than was asked for"
+    if m := re.match(r"has a result: (\d+)", said):
+        if int(m[1]) not in results(r.query.body, dict(zip(INPUTS, r.inputs, strict=True))):
+            yield f"{m[1]} isn't a result"
+        if r.value is not None and int(m[1]) != r.value:
+            yield "another result than was asked for"
+    elif said.startswith("has a result"):
+        yield "a result without its number"
     if not r.changing:
         return
     line, today = line_of(said, r), r.inputs[INPUTS.index(r.changing)]

@@ -11,7 +11,7 @@ guards and a sum, a `match` or a choice. Names are used again on purpose. Seed 2
 
 **Truth.** `results` goes over the values of each unknown in a loop. It gives each name one value, and knows nothing of alternatives, cases or moved guards. A line about a change is compared with all numbers up to 24 of the input.
 
-**A fault** is a result that there isn't, "no result" where there is one, another result than was asked for, a number that is said to be enough and isn't, an "exactly" that isn't the nearest, or "no number helps" where one does. One fault means that the trial has failed.
+**A fault** is a result that there isn't, a number given as a result that isn't one, "no result" where there is one, another result than was asked for, a number that is said to be enough and isn't, an "exactly" that isn't the nearest, or "no number helps" where one does. One fault means that the trial has failed.
 An open answer is no fault. It is counted.
 
 **Times** are of one run on a shared computer, and only give the size. No comparison is made with them: today these queries can't be asked at all.
@@ -20,3 +20,5 @@ An open answer is no fault. It is counted.
 
 The run with seed 2 had 18 faults in 216 requests, all about results that the truth denied. **The truth was wrong.** In each of those queries a name has no possible value and isn't used. The language is lazy, so such a name does no harm, as `Derives.let_iff` says with `⊥`. `results` evaluated every name. It now
 lets a name have no value, which matters only where the name is used. The records of seed 2 were judged again. Since the truth was changed after a look at them, **seed 3 is the held-out run**: 40 new queries, with this truth, the same rules, and the same command. It is run once.
+
+After seed 3 a review found that the number in a reply to "any result" wasn't compared with the truth. Now it is. The records of all three seeds were judged again, and nothing changed.
