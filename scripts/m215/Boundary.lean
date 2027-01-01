@@ -2,7 +2,7 @@
 /-!
 # Step M215: the mixed check against the one before, at its switch and at the limits
 
-`run.sh` puts this after step M207's `Depth.lean`. `PROTOCOL.md` says what is measured. `M215_MODE` is `command`, `check`, `switch`, `beats` or `days`.
+`run.sh` puts this after step M207's `Depth.lean`. `PROTOCOL.md` says what is measured. `M215_MODE` is `command`, `check`, `wrong`, `switch`, `beats` or `days`.
 -/
 
 namespace M215Runs
@@ -74,7 +74,7 @@ partial def needed (b : Expr) : MetaM Nat := do
     if 1000 * (yes - no) ≤ yes then return yes
     let m := (no + yes) / 2
     if ← ok m then between no m else between m yes
-  let limit ← up 1000000
+  let limit ← up 1000
   between (limit / 2) limit
 
 /-- `lines` lines, of which line `i` repeats row `7 * i`, and the last one says `1 ≤ 0`. -/
@@ -100,6 +100,8 @@ elab "#m215_measured" : command => do
       if x.name == "bakery-300" then inTurns put x "right" x.D true runs else inTurns put x "last line wrong" (raised (x.D.lines.length - 1) x.D) false runs
       set s
     | "check" => prepared x do kernelTurns put x "right" true runs
+    -- Added after the first runs, for the one request that they left open.
+    | "wrong" => prepared { x with D := raised (x.D.lines.length - 1) x.D } do kernelTurns put x "last line wrong" false runs
     | "switch" =>
       if x.D.lines.length == 20 then for i in [14, 15, 16, 17] do prepared { x with D := raised i x.D } do kernelTurns put x s!"line {i} wrong" false runs
       else prepared x do kernelTurns put x "right" true runs

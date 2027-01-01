@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step M215: the boundary of the mixed check. Outside the build and CI. PROTOCOL.md says what is claimed.
-#   LAKE_ARTIFACT_CACHE=false scripts/m215/run.sh DIR [command|check|switch|beats|days]...
+#   LAKE_ARTIFACT_CACHE=false scripts/m215/run.sh DIR [command|check|wrong|switch|beats|days]...
 # 16 GB, and a machine that does nothing else.
 set -euo pipefail
 out=$(mkdir -p "$1" && cd "$1" && pwd); shift
@@ -15,12 +15,12 @@ if [ ! -f "$out/days.in" ]; then
   python3 -B "$here/m203/requests.py" large "$out/large.in"
   python3 -B "$here/m203/requests.py" new "$out/made.in"
   { grep -P '^bakery-300\t' "$out/large.in"; grep -hP '^(bakery-100|exams-10)\t' "$out/held.in"; grep -hP '^bakery-110\t' "$out/made.in"; grep -hP '^exams-7\t' "$out"/m159-*.in; } > "$out/command.in"
-  cp "$out/command.in" "$out/check.in"
+  cp "$out/command.in" "$out/check.in"; cp "$out/command.in" "$out/wrong.in"
   # Step M207's 24, and 300 days.
   { grep -hP '^(bakery-(28|45|70|91)|exams-(5|6|7|8)|dense-(8-5|12-35|20-45|32-25|64-5)|fill-(16-15|40-19|64-15|64-31|80-19))\t' "$out"/m159-*.in; cat "$out/made.in"; grep -P '^bakery-300\t' "$out/large.in"; } > "$out/beats.in"
   python3 -B "$here/m215/days.py" "$out/days.in"
 fi
-[ $# -gt 0 ] || set -- command check switch beats days
+[ $# -gt 0 ] || set -- command check wrong switch beats days
 for mode in "$@"; do
   file="$out/$mode.in"; [ "$mode" != switch ] || unset file
   env ${file:+M215_FILE="$file"} M176_MODE=none M215_MODE="$mode" M215_RUNS="${M215_RUNS:-8}" M215_OUT="$out/$mode.part" lake env lean "${options[@]}" "$out/Boundary.lean"
