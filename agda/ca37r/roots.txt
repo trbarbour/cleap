@@ -1,0 +1,8 @@
+clients/CA37R/Apart.agda
+clients/CA37R/Client.agda
+clients/CA37R/Controls.agda
+clients/CA37R/Excess.agda
+clients/CA37R/Family311.agda
+clients/CA37R/Parts.agda
+clients/CA37R/PartsRight.agda
+clients/CA37R/Right.agda

@@ -1,0 +1,96 @@
+a whole process, reading and printing included, for the same request 5 times or for 200 families; one warm-up, then 7 rounds in mixed order; none was stopped
+live: the most that a collection saw in one more run with -G1 -A64k
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.77 (0.64-0.96) | 0.07 | 0.05
+the chain, five share one tuple | this client | 8.09 (7.87-8.65) | 12.40 | 0.12
+the chain, five share one tuple | this client without the excess | 7.90 (7.53-11.79) | 12.48 | 0.12
+the chain, five share one tuple | all fours, then region by region | 7.66 (7.11-7.96) | 12.31 | 0.12
+the chain, five share one tuple | no fours, region by region | 6.73 (6.65-9.35) | 10.60 | 0.11
+the chain, five share one tuple | no fours, all blocks together | 6.45 (6.18-8.10) | 10.30 | 0.11
+the chain, five share one tuple | no sum, region by region | 6.19 (5.86-10.08) | 10.11 | 0.12
+the chain, five share one tuple | no sum, all blocks together | 3.40 (3.33-3.96) | 5.73 | 0.11
+the chain, five share nothing | this client | 8.22 (7.55-8.75) | 12.35 | 0.12
+the chain, five share nothing | this client without the excess | 8.52 (8.11-12.13) | 12.43 | 0.12
+the chain, five share nothing | all fours, then region by region | 7.91 (7.56-8.34) | 12.26 | 0.12
+the chain, five share nothing | no fours, region by region | 6.86 (6.27-7.27) | 10.55 | 0.12
+the chain, five share nothing | no fours, all blocks together | 6.68 (6.25-10.11) | 10.25 | 0.12
+the chain, five share nothing | no sum, region by region | 6.05 (5.53-6.73) | 10.05 | 0.12
+the chain, five share nothing | no sum, all blocks together | 3.48 (3.25-4.14) | 5.68 | 0.11
+family 311 | this client | 25.08 (24.16-34.82) | 39.82 | 0.17
+family 311 | this client without the excess | 25.15 (23.32-26.54) | 40.04 | 0.17
+family 311 | all fours, then region by region | 23.20 (22.68-24.54) | 39.37 | 0.17
+family 311 | no fours, region by region | 20.86 (19.62-22.10) | 35.39 | 0.17
+family 311 | no fours, all blocks together | 20.12 (19.42-22.77) | 34.65 | 0.17
+family 311 | no sum, region by region | 17.18 (16.14-17.76) | 32.71 | 0.17
+family 311 | no sum, all blocks together | 7.03 (6.74-8.02) | 16.87 | 0.16
+the ordinary limits meet: 24 blocks in 16 regions | this client | 6.22 (5.48-8.83) | 11.96 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | this client without the excess | 6.38 (5.54-9.37) | 11.96 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | all fours, then region by region | 7.80 (7.24-12.21) | 14.55 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | no fours, region by region | 7.95 (7.57-9.96) | 14.54 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | no fours, all blocks together | 6.56 (6.17-7.65) | 13.02 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | no sum, region by region | 8.08 (7.38-10.26) | 14.54 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | no sum, all blocks together | 16.84 (16.04-19.41) | 66.36 | 0.15
+one ring of four | this client | 4.36 (4.18-6.60) | 6.40 | 0.09
+one ring of four | this client without the excess | 4.49 (4.14-6.31) | 6.40 | 0.09
+one ring of four | all fours, then region by region | 4.58 (4.38-6.31) | 6.64 | 0.09
+one ring of four | no fours, region by region | 5.77 (5.31-8.29) | 10.55 | 0.11
+one ring of four | no fours, all blocks together | 5.21 (5.04-5.55) | 10.28 | 0.11
+one ring of four | no sum, region by region | 5.49 (5.22-7.57) | 10.26 | 0.11
+one ring of four | no sum, all blocks together | 3.51 (3.08-4.36) | 5.67 | 0.10
+12 rings | this client | 346.66 (327.78-525.31) | 378.33 | 1.13
+12 rings | this client without the excess | 341.80 (328.68-420.65) | 377.35 | 1.13
+12 rings | all fours, then region by region | 275.52 (269.99-461.64) | 369.45 | 1.13
+12 rings | no fours, region by region | 280.75 (271.02-351.71) | 409.63 | 1.13
+12 rings | no fours, all blocks together | 322.71 (311.94-518.74) | 665.29 | 1.12
+12 rings | no sum, region by region | 268.22 (252.69-307.52) | 403.72 | 1.13
+12 rings | no sum, all blocks together | 78.69 (74.67-128.91) | 328.58 | 0.45
+12 fives in which four share something | this client | 534.37 (528.02-630.33) | 713.00 | 2.03
+12 fives in which four share something | this client without the excess | 562.66 (524.88-704.93) | 712.90 | 1.99
+12 fives in which four share something | all fours, then region by region | 562.82 (532.36-592.26) | 722.49 | 2.03
+12 fives in which four share something | no fours, region by region | 549.01 (524.35-572.24) | 722.48 | 1.98
+12 fives in which four share something | no fours, all blocks together | 540.04 (498.59-565.32) | 717.50 | 2.03
+12 fives in which four share something | no sum, region by region | 527.27 (510.86-588.18) | 755.55 | 2.00
+12 fives in which four share something | no sum, all blocks together | 90.59 (85.99-133.54) | 389.59 | 0.43
+16 fours with a common triple | this client | 69.35 (67.87-77.43) | 83.20 | 0.18
+16 fours with a common triple | this client without the excess | 70.43 (67.48-78.18) | 83.20 | 0.17
+16 fours with a common triple | all fours, then region by region | 60.61 (57.63-85.48) | 84.37 | 0.21
+16 fours with a common triple | no fours, region by region | 78.40 (72.32-118.14) | 157.90 | 0.35
+16 fours with a common triple | no fours, all blocks together | 68.35 (64.09-79.87) | 153.64 | 0.34
+16 fours with a common triple | no sum, region by region | 64.64 (62.16-71.74) | 155.48 | 0.34
+16 fours with a common triple | no sum, all blocks together | 23.27 (22.21-36.93) | 85.86 | 0.29
+the same with long hidden names | this client | 1393.06 (1241.87-2127.30) | 6124.95 | 2.42
+the same with long hidden names | this client without the excess | 1437.96 (1330.62-1978.49) | 6124.95 | 2.42
+the same with long hidden names | all fours, then region by region | 1344.26 (1304.89-1429.95) | 6190.95 | 2.42
+the same with long hidden names | no fours, region by region | 1335.79 (1290.75-2424.90) | 6137.33 | 2.50
+the same with long hidden names | no fours, all blocks together | 1280.62 (1245.53-1358.14) | 6068.48 | 2.39
+the same with long hidden names | no sum, region by region | 1265.53 (1221.28-1495.41) | 6070.31 | 2.51
+the same with long hidden names | no sum, all blocks together | 117.01 (107.51-211.72) | 309.44 | 2.27
+7 blocks that all share something | this client | 45.57 (44.09-53.93) | 115.47 | 0.47
+7 blocks that all share something | this client without the excess | 45.87 (41.97-47.18) | 115.81 | 0.47
+7 blocks that all share something | all fours, then region by region | 46.73 (43.07-73.55) | 115.24 | 0.47
+7 blocks that all share something | no fours, region by region | 38.24 (35.53-57.24) | 96.65 | 0.45
+7 blocks that all share something | no fours, all blocks together | 37.69 (35.88-39.35) | 95.93 | 0.45
+7 blocks that all share something | no sum, region by region | 33.46 (32.99-35.19) | 94.58 | 0.45
+7 blocks that all share something | no sum, all blocks together | 22.53 (20.83-39.80) | 68.33 | 0.44
+9 blocks that all share something | this client | 231.19 (216.25-315.49) | 635.08 | 2.26
+9 blocks that all share something | this client without the excess | 222.17 (209.12-273.36) | 635.77 | 2.29
+9 blocks that all share something | all fours, then region by region | 217.82 (205.05-239.19) | 634.47 | 2.29
+9 blocks that all share something | no fours, region by region | 179.82 (174.11-195.75) | 541.73 | 2.22
+9 blocks that all share something | no fours, all blocks together | 178.43 (169.75-190.75) | 540.39 | 2.23
+9 blocks that all share something | no sum, region by region | 171.08 (167.48-301.73) | 535.86 | 2.23
+9 blocks that all share something | no sum, all blocks together | 133.61 (125.71-159.72) | 447.58 | 2.22
+11 blocks that all share something | this client | 1021.11 (999.07-1058.40) | 3223.97 | 11.44
+11 blocks that all share something | this client without the excess | 1043.19 (974.90-1879.37) | 3225.07 | 11.79
+11 blocks that all share something | all fours, then region by region | 1027.88 (976.70-1383.94) | 3222.57 | 11.83
+11 blocks that all share something | no fours, region by region | 916.28 (890.11-1557.79) | 2878.30 | 11.57
+11 blocks that all share something | no fours, all blocks together | 911.40 (872.25-938.08) | 2876.07 | 11.80
+11 blocks that all share something | no sum, region by region | 888.89 (844.88-1221.94) | 2864.76 | 11.69
+11 blocks that all share something | no sum, all blocks together | 775.39 (715.18-819.46) | 2628.77 | 11.71
+the first 200 open held-out families, once | this client, no direct budget | 621.78 (603.11-794.85) | 739.26 | 0.23
+the first 200 open held-out families, once | this client | 739.25 (719.88-1085.28) | 1216.01 | 0.39
+the first 200 open held-out families, once | this client without the excess | 687.30 (665.57-745.95) | 1204.12 | 0.39
+the first 200 open held-out families, once | all fours, then region by region | 812.50 (802.16-883.89) | 1412.71 | 0.39
+the first 200 open held-out families, once | no fours, region by region | 645.86 (633.75-719.14) | 1194.48 | 0.39
+the first 200 open held-out families, once | no fours, all blocks together | 628.30 (595.40-799.73) | 1168.16 | 0.40
+the first 200 open held-out families, once | no sum, region by region | 454.12 (450.40-471.64) | 1073.85 | 0.38
+the first 200 open held-out families, once | no sum, all blocks together | 156.76 (143.63-247.43) | 559.80 | 0.35

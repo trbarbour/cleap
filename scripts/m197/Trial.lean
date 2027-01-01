@@ -14,7 +14,7 @@ namespace M197
 
 open Cleap.Bridge Cleap.Bridge.M197Found
 
-def json (c : Cost) : Json := Json.mkObj [("piece", match c.piece with | .search i => s!"search {i}" | .found i => s!"found {i}" | .joint => "joint" | .single i => s!"single {i}" | .table => "table"), ("allowed", toJson c.allowed), ("used", toJson c.used),
+def json (c : Cost) : Json := Json.mkObj [("piece", match c.piece with | .search i => s!"search {i}" | .found i => s!"found {i}" | .joint => "joint" | .reading => "reading" | .single i => s!"single {i}" | .table => "table"), ("all", toJson c.all), ("allowed", toJson c.allowed), ("used", toJson c.used),
   ("us", toJson c.micros), ("kernel", toJson c.kernel), ("kernelAllowed", toJson c.kernelAllowed), ("ended", c.ended)]
 
 /-- `x` on a new thread, which has a count of its own. -/

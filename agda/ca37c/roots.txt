@@ -1,0 +1,6 @@
+clients/CA37C/Controls.agda
+clients/CA37C/Count.agda
+clients/CA37C/Decide.agda
+clients/CA37C/Depths.agda
+clients/CA37C/OneDraw.agda
+clients/CA37C/Rows.agda

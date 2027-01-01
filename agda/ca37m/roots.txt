@@ -1,0 +1,6 @@
+clients/CA37M/Places.agda
+clients/CA37M/Runs.agda
+clients/CA37M/Searches.agda
+clients/CA37M/Fits.agda
+clients/CA37M/Desk.agda
+clients/CA37M/Controls.agda

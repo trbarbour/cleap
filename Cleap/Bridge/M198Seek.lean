@@ -1,18 +1,19 @@
-import Cleap.Bridge.M188Seek
+import Cleap.Bridge.M180Seek
+import Cleap.Bridge.M188Fixed
 import Cleap.Bridge.M194Stops
 import Cleap.Bridge.M198Gaps
 
 /-!
-# Cleap.Bridge.M198Seek: the command's search for the nearest change, with what it asked and what stopped it (step M198, an experiment)
+# Cleap.Bridge.M198Seek: the command's search for the nearest change, with what it asked and what stopped it (steps M198 and M198A)
 
-doc/TASK-LEAN-AFTER-1508.md M198; doc/reports/REPORT-M198.md. The search is that of `#logic_neg_find (changing := x)` and asks nothing more. It also keeps every question with its end, and of the one that stopped the limits of both searches (step M194A).
+doc/TASK-LEAN-AFTER-1508.md M198; doc/reports/REPORT-M198.md, doc/reports/REPORT-M198A.md. `replyText` is the whole reply of `#logic_neg_find (changing := x)`, for queries with and without choices, for any result and for one value. The search is step M180's, and asks nothing more. It also keeps every question with its end, and of the one that stopped the limits of both searches (step M194A).
 
-* `look`: one question, with the reasons. `look_same`: its answer is the command's.
-* `one`: one alternative, with its questions. **`one_same`: without them it is `M180Seek.one`**, so the exclusion and the plan are the command's.
-* An alternative that isn't read takes no search and stays open as a whole. The command says nothing about a change then.
-* `Direction.text`: a complete answer has the command's words. In an open one each alternative that is open is named with **the numbers that it leaves open** (`M198Gaps.gap?`), how far it was asked, and why both searches ended.
+* `look`: one question, with the reasons. `look_same`: its answer is the plain reply's search's.
+* `one`: one alternative, with its questions. **`one_same`: without them it is `M180Seek.one`**, so the exclusion and the plan are that search's.
+* An alternative that isn't read takes no search and stays open as a whole. `#logic_neg_find` asks the table then, and says nothing about a change.
+* `Direction.text`: a complete answer has the words of steps M171 and M180. In an open one each alternative that is open is named with **the numbers that it leaves open** (`M198Gaps.gap?`), how far it was asked, and why both searches ended.
 
-What is open is computed from the kernel's own result (`M198Gaps.parts?`). How far was asked and why it stopped is what the search reports of itself, and no proof is about it. No command uses this.
+What is open is computed from the kernel's own result (`M198Gaps.parts?`). How far was asked and why it stopped is what the search reports of itself, and no proof is about it.
 -/
 
 namespace Cleap.Bridge.M198Seek
@@ -39,7 +40,7 @@ open Cleap.Bridge.NegShow (Asked Claim)
 /-- The command's search, with the reasons: `M194Stops.look`. Until step M199A it was `M182Retry.find`, on the guards as written. -/
 def look (n : Nat) (gs : List Con) (lim : Limits) : Except Stops Answer := M194Stops.look n gs lim ()
 
-/-- **The command's answer.** -/
+/-- **The answer is that search's.** -/
 theorem look_same (n : Nat) (gs : List Con) (lim : Limits) : found (look n gs lim) = (M182Retry.look n gs lim ()).1 := M194Stops.look_same n gs lim
 
 /-- `M167Seek.Question.ask`, with the reasons. -/
@@ -75,7 +76,7 @@ inductive Cause where
   | unread
   deriving Repr
 
-/-- What the command keeps of it. -/
+/-- What `M180Seek.one` keeps of it. -/
 def Cause.end_ : Cause → NegFind.End
   | .asked _ s => s.first.why
   | _ => .limit
@@ -87,7 +88,7 @@ structure Walk where
   plan : Option M167Seek.Plan
   why : Option Cause
 
-/-- What the command keeps. -/
+/-- What `M180Seek.one` keeps. -/
 def Walk.one (w : Walk) : One := ⟨w.asked.length, w.out, w.plan, w.why.map Cause.end_⟩
 
 /-- `M180Seek.narrow`. -/
@@ -141,7 +142,7 @@ theorem narrow_same (q : Question) (lim : Limits) (first : Cause) : ∀ (fuel lo
       · rfl
       · exact go _
 
-/-- **The command's search of one alternative**: the same number of questions, exclusion, plan and end. -/
+/-- **It is step M180's search of one alternative**: the same number of questions, exclusion, plan and end. -/
 theorem one_same (q : Question) (lim : Limits) (hi : Option Nat) : (one q lim hi).one = M180Seek.one q lim hi := by
   unfold one M180Seek.one
   dsimp only
@@ -266,22 +267,24 @@ structure Changed where
 def openOf (side : Side) (today : Nat) (ps : Parts) (causes : List (Option Cause)) : List Open :=
   ((ps.gaps side today).zip causes).zipIdx.filterMap fun ((g, c), w) => g.map (⟨w, ·, c.getD .many⟩)
 
-/-- **How input `i` has to change, and what is open.** -/
-def change (a : Asked) (i : Nat) (lim : Limits) : MetaM (Option Changed) := do
-  let some r ← request? a i | return none
+/-- **How the input of `r` has to change, and what is open.** `claim` is what the kernel is asked. -/
+def changed (r : Request) (lim : Limits) (claim : Side → Sought → Parts → MetaM Claim := claim r) : MetaM Changed := do
   let go (side : Side) : MetaM (Direction × List (List Asking)) := do
     let run : MetaM (Direction × List (List Asking)) := do
       let s ← seek (r.questions side) lim
       let asked := s.parts.map (·.asked)
       let ps := s.proposal
-      if let some w ← confirms? (← claim r side s ps) then return (.lost w, asked)
+      if let some w ← confirms? (← claim side s ps) then return (.lost w, asked)
       return (.known ⟨ps, openOf side r.today ps (s.parts.map (·.why))⟩, asked)
     match ← (M144Stops.within (fun r => return Why.spent r) run).run with
     | .ok r => return r
     | .error w => return (.lost w, [])
   let (more, up) ← go .atLeast
   let (less, down) ← go .atMost
-  return some ⟨r.today, (r.questions .atLeast).length, r.value, more, less, up, down⟩
+  return ⟨r.today, (r.questions .atLeast).length, r.value, more, less, up, down⟩
+
+/-- `changed`, for input `i` of the request. -/
+def change (a : Asked) (i : Nat) (lim : Limits) : MetaM (Option Changed) := do (← request? a i).mapM (changed · lim)
 
 /-! ## The words -/
 
@@ -317,7 +320,7 @@ def Open.text (today ways : Nat) (more : Bool) (o : Open) : String :=
 /-- For all alternatives together. -/
 def Parts.low (side : Side) (ps : Parts) : Low := ps.lows.foldr (Low.meet side) .all
 
-/-- One direction, or nothing where no number helps. **Without gaps the words are the command's**, and with them it only says more of each open alternative. -/
+/-- One direction, or nothing where no number helps. **Without gaps the words are those of steps M171 and M180**, and with them it only says more of each open alternative. -/
 def Direction.text (today ways : Nat) (more : Bool) : Direction → Option String
   | .lost w => some s!"whether {if more then "more" else "less"} helps is undecided, since {reason w}"
   | .known ⟨ps, os⟩ =>
@@ -342,10 +345,13 @@ def Changed.text (name : String) (shown : Bool) (c : Changed) : String :=
   let first := if shown then "" else s!"the fast search hasn't decided about {c.today} itself; "
   s!"{name}{(c.value.map fun m => s!", for the result {m}").getD ""}: {first}{said}"
 
-/-- **The reply with the line about input `i`**, as `M188Seek.replyText`. Where the table was asked, that says nothing about a change. Here the alternatives that are read still get their search. -/
+/-- **The reply with the line about input `i`** (step M198A; the whole reply of `#logic_neg_find (changing := x)`). How it has to change is looked for only where the fast search has shown that there is no result, or that the requested value isn't one. -/
 def replyText (a : Asked) (name : String) (i : Nat) (r : Reply) (lim : Limits) : MetaM String := do
-  if r matches .direct (.yes ..) | .choice (.yes ..) then return ← M188Seek.replyText a name i r lim
-  let some c ← change a i lim | return ← M188Seek.replyText a name i r lim
-  return NegFind.Change.withLine r.text (c.text name !(r matches .table ..))
+  let said : MetaM String := match r with
+    | .direct (.no ..) | .choice (.no _) | .choice (.excluded ..) =>
+      return ((← change a i lim).map (·.text name true)).getD s!"{name}: how it has to change isn't read for this query"
+    | .direct (.yes ..) | .choice (.yes ..) => return s!"{name}: no change is needed"
+    | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"
+  return NegFind.Change.withLine r.text (← said)
 
 end Cleap.Bridge.M198Seek
