@@ -1,0 +1,13 @@
+seed 1: 6 queries, 31 requests, 31 read with cases, 0 errors
+  replies: truth no, reply no: 22, truth yes, reply yes: 9
+  lines about a change: nearest: 5, no number helps: 17
+  ms: median 1397, ninth tenth 2968, longest 4037
+seed 2: 40 queries, 216 requests, 171 read with cases, 0 errors
+  replies: truth no, reply no: 118, truth no, reply open: 3, truth yes, reply open: 1, truth yes, reply yes: 94
+  lines about a change: nearest: 36, no number helps: 91, nothing said: 4
+  ms: median 662, ninth tenth 2121, longest 4604
+seed 3: 40 queries, 224 requests, 197 read with cases, 0 errors
+  replies: truth no, reply no: 126, truth no, reply open: 4, truth yes, reply yes: 94
+  lines about a change: nearest: 32, no number helps: 94, nothing said: 4
+  ms: median 859, ninth tenth 2563, longest 5044
+FAULTS: 0
