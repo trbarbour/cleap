@@ -1,0 +1,11 @@
+Cleap.Tests.REP211Queries.bothOf.G: validated
+Cleap.Tests.REP211Queries.clashing.G: validated
+Cleap.Tests.REP211Queries.halfKnown.G: validated
+Cleap.Tests.REP211Queries.idleLast.G: validated
+Cleap.Tests.REP211Queries.idlePair.G: validated
+Cleap.Tests.REP211Queries.namedPair.G: validated
+Cleap.Tests.REP211Queries.nestedPair.G: validated
+Cleap.Tests.REP211Queries.onlyFirst.G: validated
+Cleap.Tests.REP211Queries.onlyLast.G: validated
+Cleap.Tests.REP211Queries.opensItself.G: validated
+Cleap.Tests.REP211Queries.twoPairs.G: validated
