@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The tests of scripts/batch_pilot.py. The scheduler's own are scripts/i35/test_batch.py.
 
-`test_pure`: the rules, the verdict of a red run, the journal, the commit of a batch. `test_landings`: the whole loop against a
+`test_pure`: the rules, the verdict of a red run, the journal, the commit of a batch. `test_own_scripts`: which scripts are a study's own. `test_landings`: the whole loop against a
 stand-in for GitHub over a real repository, which refuses a merge request as `main`'s protection does.
 """
 from __future__ import annotations
@@ -30,6 +30,7 @@ import batch
 import integrate
 import integration_record as record
 import main_checks
+import pair
 from batch import Candidate, Conflict, Entry, Form, Line, Member
 
 
@@ -174,6 +175,62 @@ def test_pure() -> None:
 
 
 START: Final = datetime(2026, 12, 25, tzinfo=timezone.utc)
+
+
+def test_own_scripts() -> None:
+    """Which directories scripts/<name>/ are a study's own, so that a change in one may share a landing (I27's rule, step I50)."""
+    with tempfile.TemporaryDirectory() as d:
+        def git(*a: str) -> str:
+            return integrate.git(*a, env=dict(integrate.CANDIDATE_IDENTITY), cwd=d)
+
+        def commit(parent: str | None, files: dict[str, str]) -> str:
+            if parent is not None:
+                git("checkout", "-q", "--detach", parent)
+            for p, text in files.items():
+                Path(d, p).parent.mkdir(parents=True, exist_ok=True)
+                Path(d, p).write_text(text)
+            git("add", "-A")
+            git("commit", "-q", "-m", "x")
+            return git("rev-parse", "HEAD")
+        git("init", "-q")
+        start = commit(None, {"Cleap/L.lean": "-- l\n"})
+
+        def own(files: dict[str, str], base: str = start) -> frozenset[str]:
+            tip = commit(base, files)
+            return pair.own_directories(base, tip, integrate.git("diff", "--name-only", base, tip, cwd=d).splitlines(), cwd=d)
+        new: dict[str, str] = {"scripts/x9/run.py": "print()\n"}
+        edit: dict[str, str] = {"scripts/x9/run.py": "print(1)\n"}
+        there = commit(start, new)
+        none: frozenset[str] = frozenset()
+        mine = frozenset({"scripts/x9/"})
+        for files, base in ((new, start), (edit, there), ({"scripts/x9/data.tsv": "1\n"}, there)):   # a new directory, an edit, more data
+            assert own(files, base) == mine
+            assert own({**files, "doc/a.md": "scripts/x9/run.py\n"}, base) == mine
+            for reader in (".github/workflows/other.yml", "scripts/check-y.sh", "scripts/checks.d/900-y.sh", "agda/scripts/more.sh", "agda/c1/run.py",
+                           "lakefile.toml", "flake.nix", "scripts/tool"):
+                # `checks.d` is reached because a script names it, as test-checks.sh does.
+                named = {**files, "scripts/all.sh": "for f in scripts/checks.d/*.sh; do bash $f; done\n", reader: "run scripts/x9/run.py\n"}
+                assert own(named, base) == none, reader
+            assert own({**files, "scripts/check-y.sh": 'here=$(dirname "$0"); "$here"/x9/run.py\n'}, base) == none
+            assert own({**files, "scripts/check-y.py": 'sys.path.insert(0, str(ROOT / "scripts" / "x9"))\n'}, base) == none
+            # Through a directory that is reached, and through one that isn't.
+            through: dict[str, str] = {**files, "scripts/y8/go.sh": "scripts/x9/run.py\n"}
+            assert own(through, base) == mine | {"scripts/y8/"}
+            assert own({**through, "scripts/check-y.sh": "scripts/y8/go.sh\n"}, base) == none
+            # A module may read a file of a study when it is compiled. In its comments a study is only cited.
+            for text, want in (('include_str "../scripts/x9/data.tsv"', none), ('#eval read "scripts/a/b scripts/x9/c"', none),
+                               ("-- written by `scripts/x9/run.py`", mine), ('/- "X9". Written by `scripts/x9/run.py` -/', mine)):
+                assert own({**files, "Cleap/M.lean": text + "\n"}, base) == want, text
+            # Another word that holds the name.
+            assert own({**files, "scripts/check-y.sh": "scripts/x99/run.py; scripts/ax9/run.py; x9-b\n"}, base) == mine
+        # A check that reads one file of every study: a new study may bring its own, an edit of one is tested alone.
+        by_pattern = commit(there, {"scripts/check-y.sh": "git ls-files 'scripts/*/build.json' | xargs grep -L x\n"})
+        assert own({"scripts/x9/build.json": "{}\n"}, by_pattern) == none
+        assert own({"scripts/x9/run.py": "print(2)\n"}, by_pattern) == mine
+        assert own({"scripts/z7/build.json": "{}\n", "scripts/z7/run.py": ""}, by_pattern) == frozenset({"scripts/z7/"})
+        # A script that a check on `main` uses already stays part of the checks.
+        assert own({"scripts/x9/run.py": "print(2)\n"}, commit(there, {"scripts/check-y.sh": "scripts/x9/run.py\n"})) == none
+        assert own({"scripts/new.py": "", "Cleap/M.lean": ""}) == none
 
 
 @dataclass
@@ -666,5 +723,6 @@ def test_landings() -> None:
 
 if __name__ == "__main__":
     test_pure()
+    test_own_scripts()
     test_landings()
     print("test_batch_pilot: passed")

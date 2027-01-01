@@ -111,7 +111,7 @@ reason: none of the 2 alternatives has a result:
   alternative 1 (left): no result, since each way to share out what a guard lacks is refuted (tree of 4 nodes, 3 cases refuted)
   alternative 2 (right): no result, since guard 2 fails at private numbers 0, 11 and above, where the other guards allow nothing smaller
 cuts of the round, beside the outcome: budget cut at stage 2
-sum: how it has to change is only said where the fast search answers
+sum: exactly 1 more is enough (12), by alternative 1 of 2; exactly 1 less is enough (10), by alternative 1 of 2
 -/
 #guard_msgs in
 #logic_neg_find (changing := sum) coins.replyAny (Request.any (coins.input 11)) runC

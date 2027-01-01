@@ -2,15 +2,16 @@ import Cleap.Bridge.M180Seek
 import Cleap.Bridge.M188Fixed
 import Cleap.Bridge.M194Stops
 import Cleap.Bridge.M198Gaps
+import Cleap.Bridge.M211Each
 
 /-!
-# Cleap.Bridge.M198Seek: the command's search for the nearest change, with what it asked and what stopped it (steps M198 and M198A)
+# Cleap.Bridge.M198Seek: the command's search for the nearest change, with what it asked and what stopped it (steps M198, M198A and M211A)
 
 doc/TASK-LEAN-AFTER-1508.md M198; doc/reports/REPORT-M198.md, doc/reports/REPORT-M198A.md. `replyText` is the whole reply of `#logic_neg_find (changing := x)`, for queries with and without choices, for any result and for one value. The search is step M180's, and asks nothing more. It also keeps every question with its end, and of the one that stopped the limits of both searches (step M194A).
 
 * `look`: one question, with the reasons. `look_same`: its answer is the plain reply's search's.
 * `one`: one alternative, with its questions. **`one_same`: without them it is `M180Seek.one`**, so the exclusion and the plan are that search's.
-* An alternative that isn't read takes no search and stays open as a whole. `#logic_neg_find` asks the table then, and says nothing about a change.
+* An alternative that isn't read takes no search and stays open as a whole. `#logic_neg_find` asks the table then. The others may still have a number that is enough, and the line says it (step M211A).
 * `Direction.text`: a complete answer has the words of steps M171 and M180. In an open one each alternative that is open is named with **the numbers that it leaves open** (`M198Gaps.gap?`), how far it was asked, and why both searches ended.
 
 What is open is computed from the kernel's own result (`M198Gaps.parts?`). How far was asked and why it stopped is what the search reports of itself, and no proof is about it.
@@ -206,11 +207,18 @@ structure Request where
   known : Known
   value : Option Nat
   body : Expr
+  /-- Whether the questions are about the second reading, `M211Each.each` of `body` (step M211A). -/
+  moved : Bool
   input : Nat
   today : Nat
   questions : Side → List (Option Question)
 
-/-- `none` where there are too many alternatives, or none is read. -/
+/-- What is read of each alternative of `body` with input `i` open. -/
+def readOpen (k : Known) (body : Expr) (i : Nat) : MetaM (List (Option (Nat × List Con))) := do
+  let some rows ← read? (List (Option (Nat × List Con))) (← mkAppM ``openAll #[k.nums, body, mkRawNatLit i]) | throwError "{findCmd}: the guards couldn't be read"
+  return rows
+
+/-- **What is asked.** `none` where there are too many alternatives, or none is read. If an alternative isn't read as it was written, the query is read once more, with what its names have in front, and that reading is taken if it has one more and none less (step M211A). For one value that is done to the query with its guard. -/
 def request? (a : Asked) (i : Nat) : MetaM (Option Request) := do
   let t ← Target.of a
   let k ← t.known
@@ -221,17 +229,21 @@ def request? (a : Asked) (i : Nat) : MetaM (Option Request) := do
   let some n ← read? Nat (← mkAppM ``M178Ways.count #[body]) | throwError "{findCmd}: the query couldn't be read"
   if n > M178Find.maxWays then return none
   let some today ← read? (Option Nat) (← mkAppM ``M171Change.today? #[k.nums, mkRawNatLit i]) | throwError "{findCmd}: the inputs couldn't be read"
-  let some rows ← read? (List (Option (Nat × List Con))) (← mkAppM ``openAll #[k.nums, body, mkRawNatLit i]) | throwError "{findCmd}: the guards couldn't be read"
   let some today := today | return none
+  let first ← readOpen k body i
+  let second ← if first.all Option.isSome then pure first else readOpen k (← mkAppM ``M211Each.each #[body]) i
+  let moved := second.countP Option.isNone < first.countP Option.isNone && (first.zip second).all fun (x, y) => x.isNone || y.isSome
+  let rows := if moved then second else first
   if rows.all Option.isNone then return none
-  return some ⟨t, k, value, body, i, today, fun side => rows.map (·.map fun (n, gs) => ⟨n, gs, today, side⟩)⟩
+  return some ⟨t, k, value, body, moved, i, today, fun side => rows.map (·.map fun (n, gs) => ⟨n, gs, today, side⟩)⟩
 
-/-- The statement about the query's own term and input, with `parts_reading` as its proof. The kernel computes the premise. -/
+/-- The statement about the query's own term and input, **as it was written**, with `parts_reading` or `M211Each.each_reading` as its proof. The kernel computes the premise, which is about the second reading if the questions were. -/
 def claim (r : Request) (side : Side) (s : Sought) (ps : Parts) : MetaM Claim := do
-  let got ← mkAppM ``parts? #[r.known.nums, r.body, mkRawNatLit r.input, toExpr side, toExpr (s.parts.map (·.out)), toExpr s.plan]
+  let body ← if r.moved then mkAppM ``M211Each.each #[r.body] else pure r.body
+  let got ← mkAppM ``parts? #[r.known.nums, body, mkRawNatLit r.input, toExpr side, toExpr (s.parts.map (·.out)), toExpr s.plan]
   let ok ← mkAppOptM ``Except.ok #[mkConst ``Refusal, none, toExpr ps]
   return { statement := ← mkAppM ``Parts.Means #[← mkAppM ``NegTable.Inp.env #[r.target.input], r.body, mkRawNatLit r.input, toExpr side, toExpr ps]
-           proof := ← mkAppM ``parts_reading #[r.known.proof, ← mkExpectedTypeHint (← mkEqRefl ok) (← mkEq got ok)] }
+           proof := ← mkAppM (if r.moved then ``M211Each.each_reading else ``parts_reading) #[r.known.proof, ← mkExpectedTypeHint (← mkEqRefl ok) (← mkEq got ok)] }
 
 /-- What the evidence should come to. The kernel decides whether it does. -/
 def Sought.proposal (s : Sought) : Parts :=
@@ -267,24 +279,22 @@ structure Changed where
 def openOf (side : Side) (today : Nat) (ps : Parts) (causes : List (Option Cause)) : List Open :=
   ((ps.gaps side today).zip causes).zipIdx.filterMap fun ((g, c), w) => g.map (⟨w, ·, c.getD .many⟩)
 
-/-- **How the input of `r` has to change, and what is open.** `claim` is what the kernel is asked. -/
-def changed (r : Request) (lim : Limits) (claim : Side → Sought → Parts → MetaM Claim := claim r) : MetaM Changed := do
+/-- **How input `i` has to change, and what is open.** -/
+def change (a : Asked) (i : Nat) (lim : Limits) : MetaM (Option Changed) := do
+  let some r ← request? a i | return none
   let go (side : Side) : MetaM (Direction × List (List Asking)) := do
     let run : MetaM (Direction × List (List Asking)) := do
       let s ← seek (r.questions side) lim
       let asked := s.parts.map (·.asked)
       let ps := s.proposal
-      if let some w ← confirms? (← claim side s ps) then return (.lost w, asked)
+      if let some w ← confirms? (← claim r side s ps) then return (.lost w, asked)
       return (.known ⟨ps, openOf side r.today ps (s.parts.map (·.why))⟩, asked)
     match ← (M144Stops.within (fun r => return Why.spent r) run).run with
     | .ok r => return r
     | .error w => return (.lost w, [])
   let (more, up) ← go .atLeast
   let (less, down) ← go .atMost
-  return ⟨r.today, (r.questions .atLeast).length, r.value, more, less, up, down⟩
-
-/-- `changed`, for input `i` of the request. -/
-def change (a : Asked) (i : Nat) (lim : Limits) : MetaM (Option Changed) := do (← request? a i).mapM (changed · lim)
+  return some ⟨r.today, (r.questions .atLeast).length, r.value, more, less, up, down⟩
 
 /-! ## The words -/
 
@@ -345,13 +355,28 @@ def Changed.text (name : String) (shown : Bool) (c : Changed) : String :=
   let first := if shown then "" else s!"the fast search hasn't decided about {c.today} itself; "
   s!"{name}{(c.value.map fun m => s!", for the result {m}").getD ""}: {first}{said}"
 
-/-- **The reply with the line about input `i`** (step M198A; the whole reply of `#logic_neg_find (changing := x)`). How it has to change is looked for only where the fast search has shown that there is no result, or that the requested value isn't one. -/
+/-- What the table says of today's number: `true` where it is excluded, `false` where it has what is asked for, and `none` where that is open. -/
+def excluded : NegShow.Record → Option Bool
+  | .value r => match r.status with
+    | .hasResult .. | .certified .. => some false
+    | .excluded | .excludedUnknown _ => some true
+    | _ => none
+  | .any r => match r.status with
+    | .hasResult .. => some false
+    | .absent _ => some true
+    | _ => none
+
+/-- **The reply with the line about input `i`** (step M198A; the whole reply of `#logic_neg_find (changing := x)`). How it has to change is looked for where today's number has no result, or not the requested one, as far as is known. That is so too where the table was asked because an alternative
+isn't read or a search stopped: a number that is enough by another alternative is enough all the same (step M211A). If the table hasn't excluded today's number either, the line says so first. -/
 def replyText (a : Asked) (name : String) (i : Nat) (r : Reply) (lim : Limits) : MetaM String := do
+  let line (shown : Bool) : MetaM String := return ((← change a i lim).map (·.text name shown)).getD s!"{name}: how it has to change isn't read for this query"
   let said : MetaM String := match r with
-    | .direct (.no ..) | .choice (.no _) | .choice (.excluded ..) =>
-      return ((← change a i lim).map (·.text name true)).getD s!"{name}: how it has to change isn't read for this query"
+    | .direct (.no ..) | .choice (.no _) | .choice (.excluded ..) => line true
     | .direct (.yes ..) | .choice (.yes ..) => return s!"{name}: no change is needed"
-    | .table .. => return s!"{name}: how it has to change is only said where the fast search answers"
+    | .table (.outside .supplied) .. | .table (.outside .listing) .. | .table (.outside .input) .. => return s!"{name}: how it has to change is only said where the fast search answers"
+    | .table _ _ record => match excluded record with
+      | some false => return s!"{name}: no change is needed"
+      | x => line x.isSome
   return NegFind.Change.withLine r.text (← said)
 
 end Cleap.Bridge.M198Seek

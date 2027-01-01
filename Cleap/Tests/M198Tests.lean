@@ -72,7 +72,7 @@ info: need: 8 less is enough (0); at least 1 less is needed (7), and whether a s
 #guard_msgs in
 run_elab line `(farFirst.replyAny (Request.any (farFirst.input 8)) ⟨0, defaultSchedule, 2⟩) `need
 
-/-! **An alternative that isn't read** is open as a whole, and the other one still has a number. The plain reply knows nothing of today's 6 then, so the command says nothing about a change. -/
+/-! **An alternative that isn't read** is open as a whole, and the other one still has a number. The plain reply knows nothing of today's 6 then, and the line says so first (step M211A). -/
 /--
 info: undecided by the fast search:
 alternative 1 of 2 has no result, since these can't hold together (checked by the kernel):
@@ -83,7 +83,7 @@ asked the query's table, as `#logic_neg_show` does, since not every alternative 
 unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
 reason: alternative 2 is undecided: no witness is looked for, since the result is not read as a sum of numbers
 cuts of the round, beside the outcome: budget cut at stage 2
-need: how it has to change is only said where the fast search answers
+need: the fast search hasn't decided about 6 itself; whether more helps is undecided, since alternative 2 of 2 is open from 7 on (it isn't a plain list of guards with a sum as its result); 3 less is enough (3), by alternative 1 of 2; whether a smaller change is enough is undecided, since alternative 2 of 2 is open from 5 down to 4 (it isn't a plain list of guards with a sum as its result)
 -/
 #guard_msgs in
 #logic_neg_find (changing := need) unread.replyAny (Request.any (unread.input 6)) ⟨0, defaultSchedule, 2⟩

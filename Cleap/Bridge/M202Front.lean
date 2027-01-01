@@ -12,7 +12,7 @@ doc/TASK-LEAN-AFTER-1508.md M202; doc/reports/REPORT-M202.md. `let y := (let z :
 * `front_iff`: **the query has the same total results before and after**, for every query. `yes_iff`: so what is asked for is there in one exactly where it is in the other.
 * `count_front`: the number of alternatives is the same. They keep their order, so alternative `i` is the one that the text shows.
 
-**Nothing here is trusted beyond the kernel.** `#logic_neg_find` reads a query so where it can't read it as it was written (`NegFind.front`, step M202A).
+**Nothing here is trusted beyond the kernel.** `#logic_neg_find` reads a query so where it can't read it as it was written (`NegFind.front`, step M202A; each alternative by itself since step M211A, `M211Each.each`).
 -/
 
 namespace Cleap.Bridge.M202Front
