@@ -4,7 +4,7 @@
     tables.py --pack DIR DIR2     packs run.sh's records of the first run and of the one with `mixed` into the files beside this program, and prints the tables
     tables.py                     prints the tables from those
 
-The files are as step M203's summary.py describes them. `now` is the public command, `again` the same a second time, `lazy` is `#m206_lazy`, `mixed` is `#m206_mixed`, and `before` the command until step M203A."""
+The files are as step M203's summary.py describes them. `now` is the public command of that time (`#m203_one`), `again` the same a second time, `lazy` is `#m206_lazy`, `mixed` was `#m206_mixed` and is the public command since step M206A, and `before` the command until step M203A."""
 import shutil
 import sys
 from pathlib import Path

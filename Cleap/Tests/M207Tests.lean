@@ -4,7 +4,7 @@ import Cleap.Tests.M203ATests
 /-!
 # Cleap.Tests.M207Tests: one computation at its first depth failure, where notation is redefined, and where it is interrupted (step M207)
 
-doc/TASK-LEAN-AFTER-1570.md M207; doc/reports/REPORT-M207.md. `#m203_one` has the check of `#logic_neg_confirm`: step M203's computation, and the one before it where that stops at the depth.
+doc/TASK-LEAN-AFTER-1570.md M207; doc/reports/REPORT-M207.md. `#m203_one` has the check that `#logic_neg_confirm` had until step M206A: step M203's computation, and the one before it where that stops at the depth.
 -/
 
 open Cleap.Bridge

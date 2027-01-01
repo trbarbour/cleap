@@ -19,7 +19,7 @@ Base: main cad34b50, with [step M203A](REPORT-M203A.md). Task: `doc/TASK-LEAN-AF
 
 **All seven requests that step M203A made slower are back**: at most 21 ms slower than before, where they were up to 331 ms slower.
 
-**Recommendation: use the mixed check in `#logic_neg_confirm`.** Answers, theorem and axioms stay the same. It is Tim's decision, and adoption would be a step of its own.
+**Recommendation: use the mixed check in `#logic_neg_confirm`.** Answers, theorem and axioms stay the same. It is Tim's decision, and adoption would be a step of its own. (Tim chose it on 1 January 2027: [step M206A](REPORT-M206A.md). `#m206_mixed` is gone, since the public command has its check. What is called "now" here is `#m203_one`.)
 
 ## 2. Cause and design
 
