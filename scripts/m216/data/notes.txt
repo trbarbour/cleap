@@ -1,0 +1,324 @@
+bakery-100	one	parsing	0	28879
+bakery-100	one	evidence, without notes	0	31788
+bakery-100	one	request	0	1902
+bakery-100	one	evidence, with notes	0	65405
+bakery-100	one	check	0	450948
+bakery-100	one	statement and message	0	61807
+bakery-100	one	findReferences	0	89795
+bakery-100	one	findReferences, shared	0	44197
+bakery-100	one	findModuleRefs	0	92569
+bakery-100	one	characters, a count	0	34765
+bakery-100	one	notes, a count	0	11930
+bakery-100	one	names, a count	0	408
+bakery-100	lines	parsing	0	34784
+bakery-100	lines	evidence, without notes	0	35214
+bakery-100	lines	request	0	369
+bakery-100	lines	evidence, with notes	0	69422
+bakery-100	lines	check	0	439366
+bakery-100	lines	statement and message	0	58270
+bakery-100	lines	findReferences	0	4389
+bakery-100	lines	findReferences, shared	0	43251
+bakery-100	lines	findModuleRefs	0	8151
+bakery-100	lines	characters, a count	0	34765
+bakery-100	lines	notes, a count	0	11930
+bakery-100	lines	names, a count	0	408
+bakery-100	narrow	parsing	0	34431
+bakery-100	narrow	evidence, without notes	0	34128
+bakery-100	narrow	request	0	390
+bakery-100	narrow	evidence, with notes	0	71317
+bakery-100	narrow	check	0	438661
+bakery-100	narrow	statement and message	0	64094
+bakery-100	narrow	findReferences	0	3961
+bakery-100	narrow	findReferences, shared	0	44433
+bakery-100	narrow	findModuleRefs	0	7898
+bakery-100	narrow	characters, a count	0	34765
+bakery-100	narrow	notes, a count	0	11930
+bakery-100	narrow	names, a count	0	408
+exams-10	one	parsing	0	51451
+exams-10	one	evidence, without notes	0	61156
+exams-10	one	request	0	433
+exams-10	one	evidence, with notes	0	115086
+exams-10	one	check	0	1259086
+exams-10	one	statement and message	0	107998
+exams-10	one	findReferences	0	223952
+exams-10	one	findReferences, shared	0	95832
+exams-10	one	findModuleRefs	0	230470
+exams-10	one	characters, a count	0	49797
+exams-10	one	notes, a count	0	17375
+exams-10	one	names, a count	0	854
+exams-10	lines	parsing	0	54843
+exams-10	lines	evidence, without notes	0	62973
+exams-10	lines	request	0	474
+exams-10	lines	evidence, with notes	0	119487
+exams-10	lines	check	0	1247487
+exams-10	lines	statement and message	0	111818
+exams-10	lines	findReferences	0	6488
+exams-10	lines	findReferences, shared	0	96277
+exams-10	lines	findModuleRefs	0	12106
+exams-10	lines	characters, a count	0	49797
+exams-10	lines	notes, a count	0	17375
+exams-10	lines	names, a count	0	854
+exams-10	narrow	parsing	0	55230
+exams-10	narrow	evidence, without notes	0	63904
+exams-10	narrow	request	0	408
+exams-10	narrow	evidence, with notes	0	128146
+exams-10	narrow	check	0	1378998
+exams-10	narrow	statement and message	0	102210
+exams-10	narrow	findReferences	0	6233
+exams-10	narrow	findReferences, shared	0	94631
+exams-10	narrow	findModuleRefs	0	12010
+exams-10	narrow	characters, a count	0	49797
+exams-10	narrow	notes, a count	0	17375
+exams-10	narrow	names, a count	0	854
+exams-13	one	parsing	0	159722
+exams-13	one	evidence, without notes	0	170845
+exams-13	one	request	0	506
+exams-13	one	evidence, with notes	0	313430
+exams-13	one	check	0	3053211
+exams-13	one	statement and message	0	430986
+exams-13	one	findReferences	0	1332908
+exams-13	one	findReferences, shared	0	309103
+exams-13	one	findModuleRefs	0	1354887
+exams-13	one	characters, a count	0	146997
+exams-13	one	notes, a count	0	50375
+exams-13	one	names, a count	0	1748
+exams-13	lines	parsing	0	160466
+exams-13	lines	evidence, without notes	0	170927
+exams-13	lines	request	0	541
+exams-13	lines	evidence, with notes	0	325946
+exams-13	lines	check	0	3174143
+exams-13	lines	statement and message	0	468782
+exams-13	lines	findReferences	0	20518
+exams-13	lines	findReferences, shared	0	313523
+exams-13	lines	findModuleRefs	0	32040
+exams-13	lines	characters, a count	0	146997
+exams-13	lines	notes, a count	0	50375
+exams-13	lines	names, a count	0	1748
+exams-13	narrow	parsing	0	185311
+exams-13	narrow	evidence, without notes	0	177819
+exams-13	narrow	request	0	512
+exams-13	narrow	evidence, with notes	0	341659
+exams-13	narrow	check	0	3122203
+exams-13	narrow	statement and message	0	487785
+exams-13	narrow	findReferences	0	19514
+exams-13	narrow	findReferences, shared	0	313070
+exams-13	narrow	findModuleRefs	0	31274
+exams-13	narrow	characters, a count	0	146997
+exams-13	narrow	notes, a count	0	50375
+exams-13	narrow	names, a count	0	1748
+dense-5-60	one	parsing	0	16736
+dense-5-60	one	evidence, without notes	0	20339
+dense-5-60	one	request	0	411
+dense-5-60	one	evidence, with notes	0	38877
+dense-5-60	one	check	0	929674
+dense-5-60	one	statement and message	0	30604
+dense-5-60	one	findReferences	0	24202
+dense-5-60	one	findReferences, shared	0	22306
+dense-5-60	one	findModuleRefs	0	25430
+dense-5-60	one	characters, a count	0	18788
+dense-5-60	one	notes, a count	0	5970
+dense-5-60	one	names, a count	0	245
+dense-5-60	lines	parsing	0	17003
+dense-5-60	lines	evidence, without notes	0	20497
+dense-5-60	lines	request	0	572
+dense-5-60	lines	evidence, with notes	0	41137
+dense-5-60	lines	check	0	916259
+dense-5-60	lines	statement and message	0	29312
+dense-5-60	lines	findReferences	0	2006
+dense-5-60	lines	findReferences, shared	0	21497
+dense-5-60	lines	findModuleRefs	0	3604
+dense-5-60	lines	characters, a count	0	18788
+dense-5-60	lines	notes, a count	0	5970
+dense-5-60	lines	names, a count	0	245
+dense-5-60	narrow	parsing	0	17331
+dense-5-60	narrow	evidence, without notes	0	20658
+dense-5-60	narrow	request	0	499
+dense-5-60	narrow	evidence, with notes	0	40704
+dense-5-60	narrow	check	0	970762
+dense-5-60	narrow	statement and message	0	31026
+dense-5-60	narrow	findReferences	0	2040
+dense-5-60	narrow	findReferences, shared	0	21823
+dense-5-60	narrow	findModuleRefs	0	2908
+dense-5-60	narrow	characters, a count	0	18788
+dense-5-60	narrow	notes, a count	0	5970
+dense-5-60	narrow	names, a count	0	245
+dense-25-60	one	parsing	0	16625
+dense-25-60	one	evidence, without notes	0	21654
+dense-25-60	one	request	0	452
+dense-25-60	one	evidence, with notes	0	40472
+dense-25-60	one	check	0	1422504
+dense-25-60	one	statement and message	0	30390
+dense-25-60	one	findReferences	0	27573
+dense-25-60	one	findReferences, shared	0	23049
+dense-25-60	one	findModuleRefs	0	28950
+dense-25-60	one	characters, a count	0	21406
+dense-25-60	one	notes, a count	0	6013
+dense-25-60	one	names, a count	0	245
+dense-25-60	lines	parsing	0	17733
+dense-25-60	lines	evidence, without notes	0	22662
+dense-25-60	lines	request	0	463
+dense-25-60	lines	evidence, with notes	0	41094
+dense-25-60	lines	check	0	1399453
+dense-25-60	lines	statement and message	0	32054
+dense-25-60	lines	findReferences	0	2334
+dense-25-60	lines	findReferences, shared	0	22318
+dense-25-60	lines	findModuleRefs	0	3464
+dense-25-60	lines	characters, a count	0	21406
+dense-25-60	lines	notes, a count	0	6013
+dense-25-60	lines	names, a count	0	245
+dense-25-60	narrow	parsing	0	16762
+dense-25-60	narrow	evidence, without notes	0	24090
+dense-25-60	narrow	request	0	411
+dense-25-60	narrow	evidence, with notes	0	41944
+dense-25-60	narrow	check	0	1402245
+dense-25-60	narrow	statement and message	0	32789
+dense-25-60	narrow	findReferences	0	1941
+dense-25-60	narrow	findReferences, shared	0	22734
+dense-25-60	narrow	findModuleRefs	0	3655
+dense-25-60	narrow	characters, a count	0	21406
+dense-25-60	narrow	notes, a count	0	6013
+dense-25-60	narrow	names, a count	0	245
+dense-50-60	one	parsing	0	29091
+dense-50-60	one	evidence, without notes	0	57673
+dense-50-60	one	request	0	543
+dense-50-60	one	evidence, with notes	0	49262
+dense-50-60	one	check	0	1846042
+dense-50-60	one	statement and message	0	30977
+dense-50-60	one	findReferences	0	30554
+dense-50-60	one	findReferences, shared	0	24568
+dense-50-60	one	findModuleRefs	0	30571
+dense-50-60	one	characters, a count	0	23381
+dense-50-60	one	notes, a count	0	6092
+dense-50-60	one	names, a count	0	245
+dense-50-60	lines	parsing	0	16863
+dense-50-60	lines	evidence, without notes	0	25799
+dense-50-60	lines	request	0	429
+dense-50-60	lines	evidence, with notes	0	44768
+dense-50-60	lines	check	0	1780295
+dense-50-60	lines	statement and message	0	32628
+dense-50-60	lines	findReferences	0	2188
+dense-50-60	lines	findReferences, shared	0	23856
+dense-50-60	lines	findModuleRefs	0	3449
+dense-50-60	lines	characters, a count	0	23381
+dense-50-60	lines	notes, a count	0	6092
+dense-50-60	lines	names, a count	0	245
+dense-50-60	narrow	parsing	0	16372
+dense-50-60	narrow	evidence, without notes	0	26399
+dense-50-60	narrow	request	0	415
+dense-50-60	narrow	evidence, with notes	0	47614
+dense-50-60	narrow	check	0	1853676
+dense-50-60	narrow	statement and message	0	33322
+dense-50-60	narrow	findReferences	0	1991
+dense-50-60	narrow	findReferences, shared	0	23365
+dense-50-60	narrow	findModuleRefs	0	3639
+dense-50-60	narrow	characters, a count	0	23381
+dense-50-60	narrow	notes, a count	0	6092
+dense-50-60	narrow	names, a count	0	245
+dense-100-60	one	parsing	0	30034
+dense-100-60	one	evidence, without notes	0	61719
+dense-100-60	one	request	0	542
+dense-100-60	one	evidence, with notes	0	98477
+dense-100-60	one	check	0	2439001
+dense-100-60	one	statement and message	0	34934
+dense-100-60	one	findReferences	0	31368
+dense-100-60	one	findReferences, shared	0	25332
+dense-100-60	one	findModuleRefs	0	33124
+dense-100-60	one	characters, a count	0	25255
+dense-100-60	one	notes, a count	0	6230
+dense-100-60	one	names, a count	0	245
+dense-100-60	lines	parsing	0	17711
+dense-100-60	lines	evidence, without notes	0	36364
+dense-100-60	lines	request	0	416
+dense-100-60	lines	evidence, with notes	0	53982
+dense-100-60	lines	check	0	2455782
+dense-100-60	lines	statement and message	0	35415
+dense-100-60	lines	findReferences	0	2363
+dense-100-60	lines	findReferences, shared	0	24327
+dense-100-60	lines	findModuleRefs	0	3447
+dense-100-60	lines	characters, a count	0	25255
+dense-100-60	lines	notes, a count	0	6230
+dense-100-60	lines	names, a count	0	245
+dense-100-60	narrow	parsing	0	17886
+dense-100-60	narrow	evidence, without notes	0	34164
+dense-100-60	narrow	request	0	474
+dense-100-60	narrow	evidence, with notes	0	53888
+dense-100-60	narrow	check	0	2460512
+dense-100-60	narrow	statement and message	0	34414
+dense-100-60	narrow	findReferences	0	1963
+dense-100-60	narrow	findReferences, shared	0	24263
+dense-100-60	narrow	findModuleRefs	0	3520
+dense-100-60	narrow	characters, a count	0	25255
+dense-100-60	narrow	notes, a count	0	6230
+dense-100-60	narrow	names, a count	0	245
+dense-25-30	one	parsing	0	7868
+dense-25-30	one	evidence, without notes	0	11500
+dense-25-30	one	request	0	392
+dense-25-30	one	evidence, with notes	0	19938
+dense-25-30	one	check	0	685987
+dense-25-30	one	statement and message	0	15385
+dense-25-30	one	findReferences	0	7195
+dense-25-30	one	findReferences, shared	0	10382
+dense-25-30	one	findModuleRefs	0	7414
+dense-25-30	one	characters, a count	0	10332
+dense-25-30	one	notes, a count	0	3020
+dense-25-30	one	names, a count	0	125
+dense-25-30	lines	parsing	0	7500
+dense-25-30	lines	evidence, without notes	0	11089
+dense-25-30	lines	request	0	344
+dense-25-30	lines	evidence, with notes	0	20171
+dense-25-30	lines	check	0	664196
+dense-25-30	lines	statement and message	0	15656
+dense-25-30	lines	findReferences	0	932
+dense-25-30	lines	findReferences, shared	0	10231
+dense-25-30	lines	findModuleRefs	0	1402
+dense-25-30	lines	characters, a count	0	10332
+dense-25-30	lines	notes, a count	0	3020
+dense-25-30	lines	names, a count	0	125
+dense-25-30	narrow	parsing	0	7441
+dense-25-30	narrow	evidence, without notes	0	11162
+dense-25-30	narrow	request	0	361
+dense-25-30	narrow	evidence, with notes	0	20091
+dense-25-30	narrow	check	0	684665
+dense-25-30	narrow	statement and message	0	16200
+dense-25-30	narrow	findReferences	0	890
+dense-25-30	narrow	findReferences, shared	0	11026
+dense-25-30	narrow	findModuleRefs	0	1343
+dense-25-30	narrow	characters, a count	0	10332
+dense-25-30	narrow	notes, a count	0	3020
+dense-25-30	narrow	names, a count	0	125
+dense-25-120	one	parsing	0	33997
+dense-25-120	one	evidence, without notes	0	43681
+dense-25-120	one	request	0	416
+dense-25-120	one	evidence, with notes	0	81534
+dense-25-120	one	check	0	2822420
+dense-25-120	one	statement and message	0	64268
+dense-25-120	one	findReferences	0	114065
+dense-25-120	one	findReferences, shared	0	53942
+dense-25-120	one	findModuleRefs	0	114115
+dense-25-120	one	characters, a count	0	46558
+dense-25-120	one	notes, a count	0	11980
+dense-25-120	one	names, a count	0	485
+dense-25-120	lines	parsing	0	35786
+dense-25-120	lines	evidence, without notes	0	43804
+dense-25-120	lines	request	0	362
+dense-25-120	lines	evidence, with notes	0	83417
+dense-25-120	lines	check	0	2756236
+dense-25-120	lines	statement and message	0	66587
+dense-25-120	lines	findReferences	0	4678
+dense-25-120	lines	findReferences, shared	0	53108
+dense-25-120	lines	findModuleRefs	0	8017
+dense-25-120	lines	characters, a count	0	46558
+dense-25-120	lines	notes, a count	0	11980
+dense-25-120	lines	names, a count	0	485
+dense-25-120	narrow	parsing	0	37149
+dense-25-120	narrow	evidence, without notes	0	44725
+dense-25-120	narrow	request	0	440
+dense-25-120	narrow	evidence, with notes	0	83925
+dense-25-120	narrow	check	0	3772096
+dense-25-120	narrow	statement and message	0	130509
+dense-25-120	narrow	findReferences	0	7324
+dense-25-120	narrow	findReferences, shared	0	91047
+dense-25-120	narrow	findModuleRefs	0	13232
+dense-25-120	narrow	characters, a count	0	46558
+dense-25-120	narrow	notes, a count	0	11980
+dense-25-120	narrow	names, a count	0	485
