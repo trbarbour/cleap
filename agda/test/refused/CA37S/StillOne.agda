@@ -2,7 +2,7 @@
 
 -- Step CA37S: the solve that says that two parts share nothing makes two queues of one, also if nobody looks.
 -- expect: UnequalTerms
--- because: 1 != 0 of type Nat
+-- because: 2 != 1 of type Nat
 module CA37S.StillOne where
 
 open import Kics.Base
