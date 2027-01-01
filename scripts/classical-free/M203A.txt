@@ -1,0 +1,2 @@
+# Step M203A (Tim, 31 December 2026): `#logic_neg_confirm` checks with functions written for the kernel. The theorems about pieces are in a study.
+Cleap/Bridge/M203Cuts.lean

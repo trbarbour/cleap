@@ -197,4 +197,13 @@ syntax (name := m176Before) "#m176_before " term:max (&" by " term:max)? " as " 
 def elabM176Before : Command.CommandElab := fun stx =>
   atomically (runWith beforeReadCmd M19Confirm.checked ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId)
 
+def beforeFastCmd : Name := .mkSimple "#m203_before"
+
+/-- `#m203_before ans [by w] as name`: `#logic_neg_confirm` with the check that it had from step M166A to step M203A, for comparison. The evidence is read as in the command. -/
+syntax (name := m203Before) "#m203_before " term:max (&" by " term:max)? " as " ident : command
+
+@[command_elab m203Before]
+def elabM203Before : Command.CommandElab := fun stx =>
+  atomically (runWith beforeFastCmd M19Confirm.rowsChecked ⟨stx[1]⟩ (if stx[2].isNone then none else some ⟨stx[2][1]⟩) stx[4].getId (elabw := M176Written.elabEvidence))
+
 end Cleap.Bridge.M159Confirm

@@ -1,0 +1,361 @@
+
+## long: from syntax to message, medians in ms
+
+| Request | today | again | now |
+| --- | ---: | ---: | ---: |
+| exams-9 | 6,888 | 6,986 | 1,968 |
+| bakery-28 | 280 | 305 | 136 |
+| exams-5 | 397 | 466 | 223 |
+| exams-7 | 1,434 | 1,432 | 539 |
+| bakery-45 | 588 | 582 | 244 |
+| bakery-70 | 1,129 | 1,134 | 431 |
+| bakery-91 | 1,926 | 1,897 | 651 |
+| bakery-100 | 2,311 | 2,316 | 794 |
+| exams-10 | 8,672 | 8,701 | 2,084 |
+| dense-28-8 | 330 | 317 | 178 |
+| dense-56-40 | 1,463 | 1,629 | 822 |
+| dense-90-95 | 2,703 | 2,646 | 1,176 |
+| fill-26-25 | 327 | 345 | 169 |
+| together | 28,446 | 28,756 | 9,415 |
+| to the first | 1.000 | 1.011 | 0.331 |
+
+Medians over 100 ms slower than before:
+
+- dense-56-40, whole, again: +166 ms at the median, slower in 2 of 4 rounds
+
+## new: from syntax to message, medians in ms
+
+| Request | today | again | now |
+| --- | ---: | ---: | ---: |
+| bakery-40 | 512 | 587 | 258 |
+| bakery-82 | 1,645 | 1,607 | 574 |
+| bakery-110 | 2,904 | 2,818 | 919 |
+| dense-44-70 | 1,059 | 1,047 | 488 |
+| dense-84-90 | 2,577 | 2,532 | 1,119 |
+| fill-60-24 | 705 | 789 | 358 |
+| exams-6 | 762 | 787 | 342 |
+| exams-8 | 2,717 | 2,623 | 862 |
+| together | 12,881 | 12,792 | 4,921 |
+| to the first | 1.000 | 0.993 | 0.382 |
+
+Medians over 100 ms slower than before:
+
+
+## dense: from syntax to message, medians in ms
+
+| Request | today | again | now |
+| --- | ---: | ---: | ---: |
+| dense-10-4 | 163 | 159 | 93 |
+| dense-10-15 | 159 | 162 | 94 |
+| dense-10-45 | 264 | 239 | 213 |
+| dense-10-90 | 336 | 337 | 177 |
+| dense-20-4 | 307 | 310 | 186 |
+| dense-20-15 | 301 | 296 | 162 |
+| dense-20-45 | 467 | 458 | 234 |
+| dense-20-90 | 630 | 610 | 293 |
+| dense-40-4 | 402 | 283 | 245 |
+| dense-40-15 | 599 | 583 | 451 |
+| dense-40-45 | 1,237 | 1,218 | 540 |
+| dense-40-90 | 1,092 | 1,163 | 533 |
+| dense-72-4 | 538 | 536 | 273 |
+| dense-72-15 | 1,119 | 1,108 | 474 |
+| dense-72-45 | 1,516 | 1,492 | 643 |
+| dense-72-90 | 1,887 | 1,886 | 866 |
+| fill-24-23 | 283 | 282 | 155 |
+| fill-40-19 | 596 | 599 | 303 |
+| fill-72-17 | 782 | 778 | 306 |
+| dense-8-5 | 134 | 138 | 82 |
+| dense-8-25 | 175 | 173 | 98 |
+| dense-8-50 | 354 | 386 | 193 |
+| dense-8-100 | 265 | 269 | 139 |
+| dense-16-5 | 177 | 186 | 102 |
+| dense-16-25 | 278 | 289 | 149 |
+| dense-16-50 | 368 | 362 | 199 |
+| dense-16-100 | 486 | 515 | 243 |
+| dense-32-5 | 231 | 241 | 133 |
+| dense-32-25 | 545 | 566 | 279 |
+| dense-32-50 | 660 | 661 | 326 |
+| dense-32-100 | 1,022 | 988 | 449 |
+| dense-64-5 | 942 | 828 | 411 |
+| dense-64-25 | 1,059 | 1,082 | 489 |
+| dense-64-50 | 1,517 | 1,332 | 610 |
+| dense-64-100 | 1,789 | 1,836 | 791 |
+| fill-16-15 | 154 | 154 | 82 |
+| fill-32-15 | 266 | 395 | 134 |
+| fill-64-15 | 640 | 637 | 248 |
+| fill-64-31 | 917 | 940 | 469 |
+| dense-6-10 | 147 | 140 | 84 |
+| dense-6-35 | 271 | 275 | 161 |
+| dense-6-70 | 203 | 200 | 111 |
+| dense-6-100 | 375 | 356 | 209 |
+| dense-12-10 | 187 | 183 | 106 |
+| dense-12-35 | 265 | 263 | 144 |
+| dense-12-70 | 343 | 340 | 171 |
+| dense-12-100 | 406 | 448 | 208 |
+| dense-24-10 | 448 | 432 | 252 |
+| dense-24-35 | 474 | 485 | 244 |
+| dense-24-70 | 570 | 581 | 288 |
+| dense-24-100 | 678 | 685 | 340 |
+| dense-48-10 | 495 | 504 | 243 |
+| dense-48-35 | 836 | 959 | 425 |
+| dense-48-70 | 1,207 | 1,729 | 615 |
+| dense-48-100 | 1,371 | 1,304 | 616 |
+| dense-80-10 | 1,027 | 1,042 | 435 |
+| dense-80-35 | 1,560 | 1,692 | 741 |
+| dense-80-70 | 2,100 | 2,087 | 884 |
+| dense-80-100 | 2,459 | 2,433 | 1,059 |
+| fill-20-19 | 231 | 247 | 126 |
+| fill-48-15 | 484 | 469 | 207 |
+| fill-80-19 | 994 | 978 | 379 |
+| together | 41,787 | 42,312 | 19,913 |
+| to the first | 1.000 | 1.013 | 0.477 |
+
+Medians over 100 ms slower than before:
+
+- fill-32-15, whole, again: +129 ms at the median, slower in 2 of 3 rounds
+- dense-48-35, whole, again: +123 ms at the median, slower in 3 of 3 rounds
+- dense-48-70, whole, again: +522 ms at the median, slower in 2 of 3 rounds
+- dense-80-35, whole, again: +131 ms at the median, slower in 2 of 3 rounds
+
+## dense: heartbeats of the check, thousands
+
+| Request | today | now |
+| --- | ---: | ---: |
+| dense-10-4 | 738 | 446 |
+| dense-10-15 | 731 | 447 |
+| dense-10-45 | 1,080 | 595 |
+| dense-10-90 | 1,423 | 747 |
+| dense-20-4 | 868 | 530 |
+| dense-20-15 | 1,352 | 771 |
+| dense-20-45 | 1,934 | 1,015 |
+| dense-20-90 | 2,555 | 1,279 |
+| dense-40-4 | 1,224 | 708 |
+| dense-40-15 | 2,603 | 1,312 |
+| dense-40-45 | 3,852 | 1,860 |
+| dense-40-90 | 5,092 | 2,419 |
+| dense-72-4 | 2,637 | 1,264 |
+| dense-72-15 | 5,387 | 2,287 |
+| dense-72-45 | 7,817 | 3,394 |
+| dense-72-90 | 10,038 | 4,435 |
+| fill-24-23 | 1,371 | 754 |
+| fill-40-19 | 2,033 | 975 |
+| fill-72-17 | 4,305 | 1,561 |
+| dense-8-5 | 619 | 384 |
+| dense-8-25 | 816 | 480 |
+| dense-8-50 | 1,006 | 552 |
+| dense-8-100 | 1,254 | 665 |
+| dense-16-5 | 853 | 525 |
+| dense-16-25 | 1,320 | 735 |
+| dense-16-50 | 1,666 | 881 |
+| dense-16-100 | 2,165 | 1,104 |
+| dense-32-5 | 1,099 | 646 |
+| dense-32-25 | 2,488 | 1,281 |
+| dense-32-50 | 3,184 | 1,577 |
+| dense-32-100 | 4,216 | 2,043 |
+| dense-64-5 | 2,784 | 1,311 |
+| dense-64-25 | 5,542 | 2,450 |
+| dense-64-50 | 6,972 | 3,100 |
+| dense-64-100 | 9,098 | 4,113 |
+| fill-16-15 | 732 | 431 |
+| fill-32-15 | 1,397 | 696 |
+| fill-64-15 | 3,466 | 1,290 |
+| fill-64-31 | 4,678 | 2,066 |
+| dense-6-10 | 622 | 380 |
+| dense-6-35 | 746 | 435 |
+| dense-6-70 | 906 | 501 |
+| dense-6-100 | 1,031 | 556 |
+| dense-12-10 | 760 | 478 |
+| dense-12-35 | 1,144 | 641 |
+| dense-12-70 | 1,468 | 773 |
+| dense-12-100 | 1,713 | 885 |
+| dense-24-10 | 1,257 | 719 |
+| dense-24-35 | 2,059 | 1,083 |
+| dense-24-70 | 2,669 | 1,335 |
+| dense-24-100 | 3,166 | 1,566 |
+| dense-48-10 | 2,517 | 1,230 |
+| dense-48-35 | 4,258 | 2,021 |
+| dense-48-70 | 5,580 | 2,597 |
+| dense-48-100 | 6,516 | 3,048 |
+| dense-80-10 | 5,604 | 2,274 |
+| dense-80-35 | 8,315 | 3,480 |
+| dense-80-70 | 10,454 | 4,472 |
+| dense-80-100 | 11,969 | 5,244 |
+| fill-20-19 | 1,025 | 584 |
+| fill-48-15 | 2,304 | 983 |
+| fill-80-19 | 5,243 | 1,855 |
+| together | 193,727 | 90,266 |
+| to the first | 1.000 | 0.466 |
+
+More heartbeats than before: none
+
+## 623 short requests, the whole command, ms together
+
+today 26,040 (1.000), again 26,049 (1.000), now 19,045 (0.731)
+- again: from -29.1 to +27.7 ms at the median, slower in 321
+- now: from -41.6 to +4.9 ms at the median, slower in 7
+
+## long: line 0 wrong, ms
+
+| Request | today | now |
+| --- | ---: | ---: |
+| exams-9 | 514 | 777 |
+| bakery-28 | 100 | 121 |
+| exams-5 | 121 | 149 |
+| exams-7 | 248 | 365 |
+| bakery-45 | 155 | 201 |
+| bakery-70 | 338 | 348 |
+| bakery-91 | 391 | 489 |
+| bakery-100 | 745 | 891 |
+| exams-10 | 696 | 1,083 |
+| dense-28-8 | 223 | 133 |
+| dense-56-40 | 635 | 478 |
+| dense-90-95 | 1,449 | 875 |
+| fill-26-25 | 117 | 151 |
+| together | 5,731 | 6,062 |
+| to the first | 1.000 | 1.058 |
+
+
+## long: last line wrong, ms
+
+| Request | today | now |
+| --- | ---: | ---: |
+| exams-9 | 13,067 | 9,082 |
+| bakery-28 | 766 | 601 |
+| exams-5 | 800 | 608 |
+| exams-7 | 3,557 | 2,612 |
+| bakery-45 | 1,498 | 1,141 |
+| bakery-70 | 3,348 | 2,563 |
+| bakery-91 | 5,647 | 4,458 |
+| bakery-100 | 6,465 | 6,358 |
+| exams-10 | 16,973 | 10,648 |
+| dense-28-8 | 609 | 465 |
+| dense-56-40 | 2,628 | 2,065 |
+| dense-90-95 | 4,283 | 1,850 |
+| fill-26-25 | 1,108 | 747 |
+| together | 60,748 | 43,198 |
+| to the first | 1.000 | 0.711 |
+
+Medians over 100 ms slower than before:
+
+- exams-9, line 0 wrong, now: +263 ms at the median, slower in 2 of 2 rounds
+- exams-7, line 0 wrong, now: +117 ms at the median, slower in 2 of 2 rounds
+- bakery-100, line 0 wrong, now: +146 ms at the median, slower in 2 of 2 rounds
+- exams-10, line 0 wrong, now: +388 ms at the median, slower in 2 of 2 rounds
+
+## new: line 0 wrong, ms
+
+| Request | today | now |
+| --- | ---: | ---: |
+| bakery-40 | 145 | 192 |
+| bakery-82 | 338 | 456 |
+| bakery-110 | 801 | 964 |
+| dense-44-70 | 876 | 666 |
+| dense-84-90 | 1,442 | 740 |
+| fill-60-24 | 209 | 250 |
+| exams-6 | 248 | 343 |
+| exams-8 | 538 | 791 |
+| together | 4,599 | 4,401 |
+| to the first | 1.000 | 0.957 |
+
+
+## new: last line wrong, ms
+
+| Request | today | now |
+| --- | ---: | ---: |
+| bakery-40 | 1,560 | 1,329 |
+| bakery-82 | 4,659 | 3,525 |
+| bakery-110 | 9,953 | 7,481 |
+| dense-44-70 | 3,850 | 3,008 |
+| dense-84-90 | 4,307 | 1,928 |
+| fill-60-24 | 1,504 | 1,326 |
+| exams-6 | 2,370 | 1,858 |
+| exams-8 | 10,721 | 7,273 |
+| together | 38,924 | 27,727 |
+| to the first | 1.000 | 0.712 |
+
+Medians over 100 ms slower than before:
+
+- bakery-82, line 0 wrong, now: +117 ms at the median, slower in 2 of 2 rounds
+- bakery-110, line 0 wrong, now: +162 ms at the median, slower in 2 of 2 rounds
+- exams-8, line 0 wrong, now: +253 ms at the median, slower in 2 of 2 rounds
+
+## Large requests under the ordinary limits
+
+| Request | Lines | today | now |
+| --- | ---: | --- | --- |
+| bakery-160 | 161 | accepted (6.0 s) | accepted (2.0 s) |
+| bakery-220 | 221 | accepted (12.5 s) | accepted (4.8 s) |
+| bakery-300 | 301 | accepted (19.0 s) | accepted (5.2 s) |
+| exams-11 | 181 | accepted (15.1 s) | accepted (2.6 s) |
+| exams-12 | 221 | accepted (27.7 s) | accepted (3.8 s) |
+| exams-13 | 265 | accepted (37.9 s) | accepted (5.0 s) |
+
+## Where checks stop
+
+  1 wrong evidence: refused, reason not read -> refused, reason not read
+ 22 wrong evidence: refused, with a reason -> refused, with a reason
+  2 wrong evidence: undecided -> undecided
+  4 right evidence: accepted -> accepted
+  8 right evidence: undecided -> undecided
+request, ms before, ms after, ratio
+right-1	32.6	17.8	0.547
+first-1	50.0	35.4	0.709
+second-1	67.1	43.2	0.643
+end-1	72.0	44.6	0.619
+right-2001	365.5	283.0	0.774
+first-2001	410.2	312.2	0.761
+second-2001	414.5	337.6	0.815
+end-2001	469.1	323.7	0.690
+right-5001	825.0	1180.7	1.431
+first-5001	639.3	1210.6	1.894
+second-5001	629.3	1260.6	2.003
+end-5001	640.8	1210.4	1.889
+right-7001	619.3	1202.2	1.941
+first-7001	650.9	1279.6	1.966
+second-7001	630.9	1261.8	2.000
+end-7001	612.9	1189.3	1.940
+right-20001	581.2	1227.2	2.111
+first-20001	597.5	1191.6	1.994
+second-20001	633.5	1199.9	1.894
+end-20001	620.9	1233.6	1.987
+right-1000000001	586.1	1638.6	2.796
+first-1000000001	607.2	1139.5	1.877
+second-1000000001	618.7	1150.0	1.859
+end-1000000001	615.1	1202.3	1.955
+chain-100	354.3	137.3	0.387
+chainbad-100	730.9	534.9	0.732
+chain-400	4036.4	552.6	0.137
+chainbad-400	6547.5	2457.8	0.375
+stop-chain-50	817.6	1375.3	1.682
+stop-chainbad-50	943.6	1435.5	1.521
+stop-chain-100	1161.3	1650.6	1.421
+stop-chainbad-100	1565.0	2068.5	1.322
+stop-value	700.3	1334.0	1.905
+computed-right-5001	708.5	1380.2	1.948
+computed-first-5001	700.1	1387.9	1.982
+beats-right	127.6	125.6	0.985
+beats-first	129.5	125.2	0.967
+right-5001: more than 100 ms longer
+first-5001: more than 100 ms longer
+second-5001: more than 100 ms longer
+end-5001: more than 100 ms longer
+right-7001: more than 100 ms longer
+first-7001: more than 100 ms longer
+second-7001: more than 100 ms longer
+end-7001: more than 100 ms longer
+right-20001: more than 100 ms longer
+first-20001: more than 100 ms longer
+second-20001: more than 100 ms longer
+end-20001: more than 100 ms longer
+right-1000000001: more than 100 ms longer
+first-1000000001: more than 100 ms longer
+second-1000000001: more than 100 ms longer
+end-1000000001: more than 100 ms longer
+stop-chain-50: more than 100 ms longer
+stop-chainbad-50: more than 100 ms longer
+stop-chain-100: more than 100 ms longer
+stop-chainbad-100: more than 100 ms longer
+stop-value: more than 100 ms longer
+computed-right-5001: more than 100 ms longer
+computed-first-5001: more than 100 ms longer
+

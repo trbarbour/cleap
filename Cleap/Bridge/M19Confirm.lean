@@ -2,8 +2,8 @@ import Cleap.Bridge.M14Find
 import Cleap.Bridge.M107Read
 import Cleap.Bridge.M128Verdict
 import Cleap.Bridge.M139Link
-import Cleap.Bridge.M166Rows
 import Cleap.Bridge.M176Written
+import Cleap.Bridge.M203Fast
 import Cleap.Bridge.M19Cert
 import Cleap.Bridge.M48Read
 import Cleap.Bridge.NegTableGen
@@ -34,7 +34,7 @@ guards. It needs the entry `guardsClash` in the table and can exclude every valu
 about that value only. A refusal names the first line that doesn't follow, also where a public number is large (step M107A).
 Where a number is itself a long computation, or the reason is some hundred generated lines deep, the reason can't be read, and no line is named. **Where the kernel stops at a limit, a reason is named only if the kernel proves it. Otherwise the command says that nothing is decided** (steps M128A, M139A). No finder of this command makes a derivation: they are always supplied.
 
-**The kernel's check** of a derivation works on rows without zeros (`M166Rows`, step M166A). It is proved equal to `confirm`, which the theorem states.
+**The kernel's check** of a derivation works on rows without zeros (`M166Rows`, step M166A), and finds them in a tree, with functions written for the kernel (`M203Fast`, step M203A). It is proved equal to `confirm`, which the theorem states.
 
 **Reading the evidence.** A derivation that is written out is read from its syntax, and its term is the one that Lean's elaborator gives (`M176Written`, step M176A). All other evidence is elaborated by Lean.
 
@@ -185,11 +185,27 @@ def readRefusal (e : Expr) : MetaM (Option M19Cert.Refusal) := do
 
 /-! ## The command -/
 
-/-- **The computation as a lemma**, by the kernel. It is what `decide +kernel` makes, so `Meta` never evaluates it. The kernel computes `confirmRows`, which leaves the zeros out of a derivation's rows (step M166A), and the proof of `.accepted` says `confirm … = true`, since the two are equal. The kernel's answer is kept as it is: a check that stopped at a limit isn't evidence that is wrong. -/
-def checked (r : Asked) (w : Expr) : MetaM (M128Verdict.Verdict Exception) := do
-  let stmt ← mkEq (← r.at_ ``M166Rows.confirmRows ``M166Rows.confirmRowsAny w) (mkConst ``Bool.true)
+/-- **A computation as a lemma**, by the kernel. It is what `decide +kernel` makes, so `Meta` never evaluates it. `f` is the check about one value and `g` the one about every value, and `ofF` and `ofG` prove from them that `confirm … = true`, which the proof of `.accepted` says. The kernel's answer is kept as it is: a check that stopped at a limit isn't evidence that is wrong. -/
+def computed (f g ofF ofG : Name) (r : Asked) (w : Expr) : MetaM (M128Verdict.Verdict Exception) := do
+  let stmt ← mkEq (← r.at_ f g w) (mkConst ``Bool.true)
   match ← M128Verdict.auxLemma stmt (← mkEqRefl (mkConst ``Bool.true)) with
-  | .accepted ok => return .accepted (← mkAppM (if r.point?.isSome then ``M166Rows.confirm_of_rows else ``M166Rows.confirmAny_of_rows) #[ok])
+  | .accepted ok => return .accepted (← mkAppM (if r.point?.isSome then ofF else ofG) #[ok])
+  | v => return v
+
+/-- The check with `confirmRows`, which leaves the zeros out of a derivation's rows. The command had it from step M166A to step M203A. -/
+def rowsChecked : Asked → Expr → MetaM (M128Verdict.Verdict Exception) :=
+  computed ``M166Rows.confirmRows ``M166Rows.confirmRowsAny ``M166Rows.confirm_of_rows ``M166Rows.confirmAny_of_rows
+
+/-- **The command's check**: `confirmFast`, which keeps those rows in a tree (step M203A).
+
+In a line that adds up very many rows it recurses about twice as deep as `rowsChecked`. So **where it stops at the recursion depth and the evidence has such a line, `rowsChecked` decides**, with the whole heartbeat limit again. What the command accepted before is then still accepted. The kernel says whether there is such a line, so the evidence may be a computation. Other stops at that depth, such as those of a public number that is counted, would come again, and that would double the time of the answer. Where a user sets the depth below Lean's ordinary limit, a few levels more can matter for any evidence, so there `rowsChecked` decides after every such stop. -/
+def checked (r : Asked) (w : Expr) : MetaM (M128Verdict.Verdict Exception) := do
+  match ← computed ``M203Fast.confirmFast ``M203Fast.confirmFastAny ``M203Fast.confirm_of_fast ``M203Fast.confirmAny_of_fast r w with
+  | .stopped limit e =>
+    if limit == .depth then
+      if maxRecDepth.get (← getOptions) < defaultMaxRecDepth then return ← rowsChecked r w
+      if ← M128Verdict.holds (← mkEq (mkApp (mkConst ``M203Fast.longSum) w) (mkConst ``Bool.true)) (← mkEqRefl (mkConst ``Bool.true)) then return ← rowsChecked r w
+    return .stopped limit e
   | v => return v
 
 /-- Why the evidence is refused, where that can be read. It is read from an equal term with the public numbers written out, where there is one: `Meta` counts a unary number, and stops at some hundred.
