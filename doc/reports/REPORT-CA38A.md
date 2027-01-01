@@ -4,7 +4,7 @@
 
 ## 1. Answer
 
-**CA37Q's rule stays safe on new requests, but its advantage doesn't travel.** Always using the solver for the target does as well, without a rule. 180 untouched requests, a third of them hard on purpose:
+**CA37Q's rule stays safe on new requests, but its advantage doesn't travel.** Always using the solver for the target does as well, without a rule. 180 untouched requests, 20 of each of nine kinds, most of them chosen to be hard:
 
 | Search | All, ms | Without the 20 large ones | Longest | Greatest loss | Stopped after 10 s |
 | --- | --- | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Sums of 20 requests each, in ms:
 - **The edge at 16 is wrong in both directions.** With x up to 25, z up to 15 and target 7, the rule takes 121 ms and the solver 28. With x up to 30, z up to 19 and target 115, it takes 483 ms and the ordinary search 284.
 - **Full pruning is hardly ever worth more** than the target alone. It wins on contradictions, by about 2 ms each.
 - **With little fuel the ordinary search is best.** The fuel cuts it early, and the solver has done its work by then. Neither rule looks at the fuel.
-- **Why CA37Q saw more:** its 60 requests had small bounds, and long z were rare and large requests left out. There the rule took 1,164 ms against 1,382.
+- **CA37Q saw more:** 1,164 ms for the rule against 1,382 on its 60 requests. It left out large requests. So short z with many pairs, where the ordinary search wins, weighed more in its sum. I haven't checked whether that is the whole reason.
 
 **Selection alone** takes at most 5 ms for a process, whose start is 4, on all 180 requests. The aimed rule's own work is at most 84 kB of allocation.
 
@@ -90,7 +90,7 @@ Times are compiled behaviour, not theorems. Percentiles, ranges and allocation a
 ## 6. Limits
 
 - One tree (`bundle`), one machine. The sums are mostly about the large requests, which is why the table in section 1 also leaves them out.
-- "Meant as unsupported" are kinds of request that one guard seldom says. A few are supported, and `recorded.txt` shows which.
+- "Meant as unsupported" are kinds of request that one guard seldom says. One of the 20 is supported, and `recorded.txt` shows which.
 - Training samples are medians of three runs, not seven.
 - **Two refused files,** each with an accepted twin: `TargetIgnored` and `CutIsComplete`.
 
