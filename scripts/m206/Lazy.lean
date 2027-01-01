@@ -9,12 +9,12 @@ namespace M206Runs
 
 open M176Runs M203Runs
 
-/-- `now` is the public command, and `again` the same a second time: what differs from the first is scatter. `before` is the command as it was until step M203A. -/
+/-- `now` is the public command as it was from step M203A to step M206A, and `again` the same a second time: what differs from the first is scatter. `mixed` is the public command since step M206A. `before` is the command as it was until step M203A. -/
 def commands : List (String × String) :=
-  [("now", "#logic_neg_confirm"), ("again", "#logic_neg_confirm"), ("lazy", "#m206_lazy"), ("mixed", "#m206_mixed"), ("before", "#m203_before")]
+  [("now", "#m203_one"), ("again", "#m203_one"), ("lazy", "#m206_lazy"), ("mixed", "#logic_neg_confirm"), ("before", "#m203_before")]
 
 def checks : List (String × M159Confirm.Check) :=
-  [("now", M19Confirm.checked), ("lazy", M206Confirm.lazyCheck), ("mixed", M206Confirm.mixedCheck), ("before", M19Confirm.rowsChecked)]
+  [("now", M19Confirm.treesChecked), ("lazy", M206Confirm.lazyCheck), ("mixed", M19Confirm.checked), ("before", M19Confirm.rowsChecked)]
 
 /-- The least recursion depth at which the kernel accepts the check, by halving, up to 4,000. -/
 def least (check : Name) (D : Expr) : MetaM Nat := do
@@ -54,7 +54,7 @@ elab "#m206_measured" : command => do
         h.putStrLn s!"{x.name}\t{n}\t{way}\t{us}\t{answer said}"
     | "depth" => withScope (fun s => { s with opts := unlimited s.opts }) do
         elabCommand (← parse s!"noncomputable def asked.D : Cleap.Bridge.M23Round.Derivation := {derivation toString x.D}")
-        for (way, how) in [("now", ``M203Fast.okFast), ("lazy", ``M206Lazy.okLazy), ("mixed", ``M206Lazy.okMixed), ("before", ``M166Rows.okRows)].filter (ways.contains ·.1) do
+        for (way, how) in [("now", ``M203Fast.okFast), ("lazy", ``M206Every.okLazy), ("mixed", ``M206Lazy.okMixed), ("before", ``M166Rows.okRows)].filter (ways.contains ·.1) do
           put "depth" way 0 (← liftTermElabM (least how (mkConst `asked.D)))
     | _ => throwError "no such mode: {mode}"
     set s

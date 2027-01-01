@@ -351,8 +351,8 @@ def splitPieces (r : Asked) (w : Expr) (x : Parts) : PieceM Expr := confirming r
 
 /-! ## The checks and their commands -/
 
-/-- One computation. Since step M203A it is the command's own check. -/
-def oneCheck : Check := M19Confirm.checked
+/-- One computation. It was the command's own check from step M203A to step M206A. -/
+def oneCheck : Check := M19Confirm.treesChecked
 
 /-- The pieces, and `whole` where they can't be made. -/
 def inPieces (make : Asked → Expr → Parts → PieceM Expr) (whole : Check) : Check := fun r w => do
