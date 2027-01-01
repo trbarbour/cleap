@@ -57,8 +57,11 @@ def sharedReferences (text : FileMap) (trees : Array InfoTree) : Array Reference
 def rounds : CommandElabM Nat := return (← env "M216_RUNS").toNat!
 
 /-- What the reader notes: place, term, and where the notation is defined. -/
-def noted (trees : PersistentArray InfoTree) : Array (Option Syntax.Range × Expr × Name) :=
-  trees.toArray.filterMap fun | .node (.ofTermInfo i) _ => some (i.stx.getRange?, i.expr, i.elaborator) | _ => none
+def noted (trees : PersistentArray InfoTree) : Array (Option Syntax.Range × Expr × Name) := trees.toArray.filterMap one
+where one : InfoTree → Option (Option Syntax.Range × Expr × Name)
+  | .context _ t => one t
+  | .node (.ofTermInfo i) _ => some (i.stx.getRange?, i.expr, i.elaborator)
+  | _ => none
 
 /-- One run of the command on this text, with its parts in microseconds. The state is put back. The notes are returned. -/
 def parts (put : String → Nat → CommandElabM Unit) (src : String) : CommandElabM (Array (Option Syntax.Range × Expr × Name)) := do
@@ -91,6 +94,8 @@ def parts (put : String → Nat → CommandElabM Unit) (src : String) : CommandE
   put "notes, a count" trees.size
   put "names, a count" theirs.size
   let notes := noted (← get).infoState.trees
+  -- All but the command's own.
+  unless notes.size + 2 > trees.size do throwError "{notes.size} of {trees.size} notes were read"
   set s
   return notes
 
