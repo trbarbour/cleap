@@ -61,8 +61,8 @@ One process, medians. The machine wasn't steady at first: two series of the same
 
 ## 6. Found beside it
 
-**On this `main` the command has fewer answers at low limits than on step M212's.** Since step M211A the second reading costs more, 1.47 million heartbeats in place of 0.89 for `second_held0_easy`. So that request has no answer from 6,000 to 8,040, and `second_held3_easy` none from 9,310 to 11,880, where both had one on 31 December. The reading is stopped in its own part, so no rule for the check changes that. Step M219 looks at the
-second reading, and its owner has the two requests.
+**On this `main` the command has fewer answers at low limits than on step M212's.** Since step M211A the second reading costs more, 1.47 million heartbeats in place of 0.89 for `second_held0_easy`. So that request has no answer from 6,000 to 8,040, and `second_held3_easy` none from 9,310 to 11,880, where both had one on 31 December. The reading is stopped in its own part, so no rule for the check changes that. Step M217
+(PR 1718) has a cheaper second reading. Its owner asked both requests with it and reports the answers back at these limits.
 
 ## 7. Limits
 
