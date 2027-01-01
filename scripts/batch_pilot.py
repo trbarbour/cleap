@@ -372,7 +372,7 @@ def why_alone(main: str, head: str) -> str | None:
         return "a part of it is on main already"                # in a batch it would look like an incident
     if any(AGDA_AUDIT.match(p) for p in files):
         return "the Agda audit's own programs"
-    own = pair.own_directories(main, tip, files)
+    own = pair.own_directories(tip, files)
     if kinds := sorted({w for p in files if (w := pair.excluded(p, own, pair.PROPOSED)) is not None}):
         return " and ".join(kinds)
     if integrate.memo_touched(sorted(files), integrate.memo_paths()):
