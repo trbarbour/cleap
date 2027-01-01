@@ -47,7 +47,7 @@ def query(name: str, result: str, *guards: str) -> Any:
 # Written by hand from the definitions, and not from what Lean says about them.
 NEW = (
     query("M218Client.swapped", "b + a", "k <= a + b"),
-    query("M218Client.strict", "a + b", "k < a + b"),
+    query("M218Client.strict", "a + b", "k + 1 <= a + b"),  # k < a + b; the judge reads <= and ==
     query("M218Client.scaled", "a + b", "3 * k <= 2 * a + 3 * b + a"),
     query("M218Client.uneven", "a + b", "k <= a + 2 * b"),
     query("M218Client.crossed", "a + b", "k <= a + 2 * b", "k <= 2 * a + b"),

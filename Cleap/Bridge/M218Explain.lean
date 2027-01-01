@@ -7,7 +7,7 @@ import Cleap.Bridge.M218Joint
 doc/TASK-LEAN-AFTER-1635.md M218; doc/reports/REPORT-M218.md. `#m218_show e` prints what `#logic_neg_show (explaining) e` prints, and reads one more kind of evidence: one guard that is enough with one side of the value (`M218Joint.jointTree`).
 It is only asked where the public command has a reason and no explanation, so nothing else gets other words. The check is the public one, `M201Sum.pieces_ok`, on the query itself.
 
-The public command isn't changed. `scripts/m218/adopt.patch` is the change that would do this there, one more case in `M201Sum.sumTree`; `explained` here repeats its surroundings only because this step leaves them alone.
+The public command isn't changed. `scripts/m218/adopt.patch` is the change that would do this there: `M191Explain.Read.orSum` asks `M218Joint.tree` in place of `M201Sum.sumTree`; `explained` here repeats its surroundings only because this step leaves them alone.
 -/
 
 open Cleap.Bridge.NegTable

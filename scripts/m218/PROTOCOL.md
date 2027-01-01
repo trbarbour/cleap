@@ -31,3 +31,7 @@ Brief: `doc/TASK-LEAN-AFTER-1635.md`, M218 (PR 1702). Base: main b89a8f2a.
 ## Time
 
 One process alone, five rounds in turn, medians: the 23, and as many requests explained today. Each explanation over 100 ms is named, and each that is more than 100 ms slower than today's.
+
+## Changed after the run
+
+The judge reads guards with `<=` and `==` only, and stopped at the query `strict`. Its guard is now written there as `k + 1 <= a + b` in place of `k < a + b`, which is the same for whole numbers. No request was asked again.

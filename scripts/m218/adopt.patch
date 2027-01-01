@@ -1,0 +1,30 @@
+diff --git a/Cleap/Bridge/M191Explain.lean b/Cleap/Bridge/M191Explain.lean
+index 6b787393f..69da34517 100644
+--- a/Cleap/Bridge/M191Explain.lean
++++ b/Cleap/Bridge/M191Explain.lean
+@@ -1,6 +1,6 @@
+ import Cleap.Bridge.M178Find
+ import Cleap.Bridge.M184Explain
+-import Cleap.Bridge.M201Sum
++import Cleap.Bridge.M218Joint
+ 
+ /-!
+ # Cleap.Bridge.M191Explain: how much a table's evidence excludes for a query with a choice, in words (steps M191, M191A, M201A and M214A)
+@@ -22,7 +22,7 @@ open Cleap.Bridge.M177Tree
+ open Cleap.Bridge.M177Convert
+ open Cleap.Bridge.M184Explain (nameOf assumedText caseScope scopeText guardText shownCases reasonText)
+ open Cleap.Bridge.M191Parts (Part Miss adaptPart rowsOf placesOf explainNone none_ok)
+-open Cleap.Bridge.M201Sum (Found Evidence Piece explainPieces pieces_ok sumTree joined)
++open Cleap.Bridge.M201Sum (Found Evidence Piece explainPieces pieces_ok joined)
+ open Cleap.Bridge.NegShow (Asked FromExpr)
+ open Cleap.Bridge.ValRule (LineCert ValCert libXV)
+ 
+@@ -100,7 +100,7 @@ def Read.plain (rows : Nat × List Con × List Con) (c : LineCert) : Read :=
+ /-- **Where that isn't read and the result is a sum**, by its coefficients. Evidence that is about the guards alone keeps its own reason if this doesn't read it either. -/
+ def Read.orSum (r : Read) (rows : Nat × List Con × List Con) (c : LineCert) : Read :=
+   let (n, gs, vs) := rows
+-  match sumTree n gs vs c, c with
++  match M218Joint.tree n gs vs c, c with
+   | .ok t, _ => { r with unknowns := n, rows := gs, tree := .ok (.sum t) }
+   | .error _, .guardsClash .. | .error _, .guardsCycle .. | .error _, .guardsTree _ => r
+   | .error _, _ => { r with tree := .error sumReason }
