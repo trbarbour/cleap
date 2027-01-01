@@ -1,0 +1,100 @@
+dense-20-45	20	least limit	before	0	194750
+dense-20-45	20	least limit	now	0	199125
+dense-20-45	20	least limit	before, again	0	194750
+dense-20-45	20	least limit	now, again	0	199125
+fill-40-19	19	least limit	before	0	150500
+fill-40-19	19	least limit	now	0	155000
+fill-40-19	19	least limit	before, again	0	150500
+fill-40-19	19	least limit	now, again	0	155000
+bakery-28	29	least limit	before	0	83062
+bakery-28	29	least limit	now	0	85812
+bakery-28	29	least limit	before, again	0	83062
+bakery-28	29	least limit	now, again	0	85812
+exams-5	25	least limit	before	0	111625
+exams-5	25	least limit	now	0	117375
+exams-5	25	least limit	before, again	0	111625
+exams-5	25	least limit	now, again	0	117375
+exams-7	61	least limit	before	0	343250
+exams-7	61	least limit	now	0	349000
+exams-7	61	least limit	before, again	0	343250
+exams-7	61	least limit	now, again	0	349000
+dense-8-5	20	least limit	before	0	55718
+dense-8-5	20	least limit	now	0	60187
+dense-8-5	20	least limit	before, again	0	55718
+dense-8-5	20	least limit	now, again	0	60187
+dense-32-25	20	least limit	before	0	235000
+dense-32-25	20	least limit	now	0	239375
+dense-32-25	20	least limit	before, again	0	235000
+dense-32-25	20	least limit	now, again	0	239375
+dense-64-5	20	least limit	before	0	192125
+dense-64-5	20	least limit	now	0	196500
+dense-64-5	20	least limit	before, again	0	192125
+dense-64-5	20	least limit	now, again	0	196500
+fill-16-15	15	least limit	before	0	62187
+fill-16-15	15	least limit	now	0	64250
+fill-16-15	15	least limit	before, again	0	62187
+fill-16-15	15	least limit	now, again	0	64250
+fill-64-15	15	least limit	before	0	194750
+fill-64-15	15	least limit	now	0	196750
+fill-64-15	15	least limit	before, again	0	194750
+fill-64-15	15	least limit	now, again	0	196750
+fill-64-31	31	least limit	before	0	334500
+fill-64-31	31	least limit	now	0	338750
+fill-64-31	31	least limit	before, again	0	334500
+fill-64-31	31	least limit	now, again	0	338750
+bakery-45	46	least limit	before	0	149125
+bakery-45	46	least limit	now	0	151250
+bakery-45	46	least limit	before, again	0	149125
+bakery-45	46	least limit	now, again	0	151250
+bakery-70	71	least limit	before	0	266750
+bakery-70	71	least limit	now	0	267750
+bakery-70	71	least limit	before, again	0	266750
+bakery-70	71	least limit	now, again	0	267750
+bakery-91	92	least limit	before	0	384000
+bakery-91	92	least limit	now	0	384750
+bakery-91	92	least limit	before, again	0	384000
+bakery-91	92	least limit	now, again	0	384750
+exams-6	41	least limit	before	0	203125
+exams-6	41	least limit	now	0	209750
+exams-6	41	least limit	before, again	0	203125
+exams-6	41	least limit	now, again	0	209750
+exams-8	85	least limit	before	0	541500
+exams-8	85	least limit	now	0	546500
+exams-8	85	least limit	before, again	0	541500
+exams-8	85	least limit	now, again	0	546500
+dense-12-35	20	least limit	before	0	114375
+dense-12-35	20	least limit	now	0	118812
+dense-12-35	20	least limit	before, again	0	114375
+dense-12-35	20	least limit	now, again	0	118812
+fill-80-19	19	least limit	before	0	286750
+fill-80-19	19	least limit	now	0	291250
+fill-80-19	19	least limit	before, again	0	286750
+fill-80-19	19	least limit	now, again	0	291250
+bakery-40	41	least limit	before	0	128625
+bakery-40	41	least limit	now	0	130750
+bakery-40	41	least limit	before, again	0	128625
+bakery-40	41	least limit	now, again	0	130750
+bakery-82	83	least limit	before	0	331500
+bakery-82	83	least limit	now	0	332250
+bakery-82	83	least limit	before, again	0	331500
+bakery-82	83	least limit	now, again	0	332250
+bakery-110	111	least limit	before	0	501500
+bakery-110	111	least limit	now	0	502000
+bakery-110	111	least limit	before, again	0	501500
+bakery-110	111	least limit	now, again	0	502000
+dense-44-70	20	least limit	before	0	469500
+dense-44-70	20	least limit	now	0	474000
+dense-44-70	20	least limit	before, again	0	469500
+dense-44-70	20	least limit	now, again	0	474000
+dense-84-90	20	least limit	before	0	993500
+dense-84-90	20	least limit	now	0	998000
+dense-84-90	20	least limit	before, again	0	993500
+dense-84-90	20	least limit	now, again	0	998000
+fill-60-24	24	least limit	before	0	220750
+fill-60-24	24	least limit	now	0	225125
+fill-60-24	24	least limit	before, again	0	220750
+fill-60-24	24	least limit	now, again	0	225125
+bakery-300	301	least limit	before	0	2508000
+bakery-300	301	least limit	now	0	2502000
+bakery-300	301	least limit	before, again	0	2508000
+bakery-300	301	least limit	now, again	0	2502000

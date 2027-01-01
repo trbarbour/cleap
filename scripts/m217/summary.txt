@@ -1,0 +1,67 @@
+## Every request
+
+set | requests | the command's text, with `quick` | with `tested` | the recorded text | another, only in names
+old | 1572 | 1572 | 1572 | 1537 | 35
+fresh | 340 | 340 | 340 | 0 | 0
+
+## The lines about a change
+
+fresh, complete: 163
+fresh, nothing said: 82
+fresh, open: 37
+fresh, open, with a number that is enough: 22
+old, complete: 840
+old, nothing said: 132
+old, open: 81
+old, open, with a number that is enough: 78
+
+## The new queries, asked plainly
+
+truth no, reply no: 31
+truth no, reply open: 11
+truth yes, reply open: 5
+truth yes, reply yes: 40
+
+## The eight, milliseconds, medians of eight rounds
+
+request | slow | self | quick | tested | never | the first round: slow | quick
+m190 two_HMA 2 51 plain | 1113 | 1099 | 914 | 892 | 762 | 1088 | 916
+m190 easy_BHA 2 51 plain | 434 | 433 | 254 | 257 | 861 | 394 | 243
+m190 two_AMH 2 51 plain | 1101 | 1090 | 918 | 931 | 780 | 1100 | 908
+m190 easy_BAH 25 any plain | 406 | 408 | 235 | 238 | 688 | 412 | 218
+m190 easy_AHB 2 51 plain | 419 | 419 | 246 | 250 | 834 | 423 | 256
+m190 hard_SH 8 13 plain | 373 | 375 | 229 | 229 | 895 | 366 | 226
+m190 easy_HAB 2 12 plain | 310 | 308 | 184 | 186 | 823 | 346 | 183
+outside value 1 1 change | 218 | 214 | 207 | 192 | 150 | 219 | 174
+
+## The sample, milliseconds: median, ninth tenth, longest; medians of three rounds
+
+set | requests | slow | self | quick | tested
+change | 132 | 584, 1541, 1666 | 604, 1515, 1713 | 498, 1134, 1523 | 494, 1128, 1313
+change, new queries | 18 | 495, 849, 872 | 509, 850, 856 | 477, 883, 917 | 465, 841, 891
+plain | 44 | 176, 408, 1089 | 170, 417, 1137 | 164, 321, 869 | 160, 360, 922
+plain, new queries | 9 | 190, 452, 452 | 186, 442, 442 | 192, 443, 443 | 190, 434, 434
+
+self against slow: median 0, from -107 to 111; more than 20 ms slower: 30; more than 100 ms slower: ['m190 two_MAH 7 0 change 111', 'm190 two_HMA 8 20 change 111']; in the first round: ['m190 hard_SH 6 7 change 206', 'm190 two_MAH 7 0 change 161', 'm190 two_HMA 8 20 change 187', 'm190 none_MH 3 20 change 111', 'm190 none_MH 7 20 change 136', 'after one 7 0 change 110']
+
+quick against slow: median -22, from -529 to 68; more than 20 ms slower: 7; more than 100 ms slower: none; in the first round: none
+
+tested against slow: median -22, from -500 to 46; more than 20 ms slower: 5; more than 100 ms slower: none; in the first round: ['unread alone 7 any change 109']
+
+FAULTS: 0
+
+## Recorded requests of earlier steps
+
+`lines`:
+
+group      a result   complete       open  different
+any             257        481          0          0
+value            52        403          0          0
+choice            0        397         51          0
+alone             0        298         38          0
+one               0        103          9          0
+
+`plain`:
+
+step M202A's asked: 877 requests, 877 the same, 0 with names for `unknown N`, 0 DIFFERENT
+step M202A's sweep: 941 requests, 941 the same, 0 with names for `unknown N`, 0 DIFFERENT

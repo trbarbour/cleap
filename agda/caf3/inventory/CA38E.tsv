@@ -1,0 +1,9 @@
+# Step CA38E. ../gate.py explains the kinds.
+core-root	clients/CA38E/Blocks.agda	--safe --cubical-compatible
+core-root	clients/CA38E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA38E/Evidence.agda	--safe --cubical-compatible
+core-root	clients/CA38E/Right.agda	--safe --cubical-compatible
+core-root	clients/CA38E/Subsets.agda	--safe --cubical-compatible
+refused	test/refused/CA38E/AnotherOrder.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38E/EveryFive.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38E/TwoPivots.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

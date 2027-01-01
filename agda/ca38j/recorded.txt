@@ -1,0 +1,13 @@
+1. Transcripts, cut after every character. Each account is the same as the reader's
+  cuts: 11331
+  cuts that leave a part of a line: 10659
+  transcripts: 42
+  lines: 630
+2. One character of a line. Each line is read or refused as in the account
+  changed: refused: 4646, of these with a digit changed, left out or added: 366, read as another line: 366
+  left out: refused: 142, of these with a digit changed, left out or added: 28, read as another line: 28
+  added: refused: 4892, of these with a digit changed, left out or added: 540, read as another line: 540
+3. A page line two times
+  repeated lines with rows: read, and the number didn't grow: 13
+  repeated lines without rows: read, and nothing tells: 24
+4. The facts about strings hold for 104000 numbers, up to 10^40

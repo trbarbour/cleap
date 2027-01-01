@@ -1,0 +1,67 @@
+questions | family | asked | second search | with an answer | common divisor | begins at the first mark | at both | may be left out
+recorded | m189a | 137 | 137 | 107 | 61 | 72 | 16 | 0
+recorded | m180a | 26 | 26 | 26 | 0 | 26 | 0 | 0
+recorded | m188a | 5 | 5 | 5 | 0 | 5 | 0 | 0
+recorded | two | 275 | 275 | 0 | 18 | 257 | 257 | 0
+recorded | eq | 187 | 187 | 2 | 1 | 186 | 186 | 0
+recorded | band | 218 | 218 | 9 | 50 | 168 | 168 | 0
+recorded | mix | 22 | 22 | 2 | 3 | 19 | 14 | 0
+recorded | common | 57 | 57 | 0 | 57 | 0 | 0 | 0
+recorded | behind | 28 | 28 | 0 | 3 | 25 | 25 | 0
+recorded | wide | 53 | 53 | 0 | 5 | 48 | 48 | 0
+held out | eq | 200 | 39 | 1 | 3 | 36 | 36 | 0
+held out | band | 200 | 35 | 1 | 6 | 29 | 29 | 0
+held out | two | 200 | 62 | 0 | 3 | 59 | 59 | 0
+held out | mix | 200 | 8 | 0 | 0 | 8 | 8 | 0
+held out | common | 200 | 25 | 1 | 25 | 0 | 0 | 0
+held out | behind | 200 | 7 | 0 | 1 | 6 | 6 | 0
+held out | wide | 200 | 22 | 1 | 1 | 21 | 21 | 0
+together | | 2408 | 1206 | 155 | 237 | 965 | 873 | 0
+
+most steps before the first divisions of a first half: 42; the second search has 500
+recorded: steps of the second search that the first one had made already, in per cent: middle 15.0, 95 of 100 55.6, most 79.2
+held out: steps of the second search that the first one had made already, in per cent: middle 14.4, 95 of 100 42.0, most 53.7
+
+ms, median of four rounds, then the middle and the largest of the questions
+  recorded, 24 questions
+    the command's two searches: 379, 820; together 9223
+    the same from the marks: 461, 924; together 11455
+    the first search: 233, 481; together 5956
+    the first search with marks: 317, 786; together 8486
+    the second search: 146, 196; together 3078
+    the second search from the marks: 137, 192; together 2950
+    saved of the second search: 4.1 per cent; of both: -24.2 per cent
+  held out, 24 questions
+    the command's two searches: 450, 897; together 11655
+    the same from the marks: 556, 1217; together 15638
+    the first search: 264, 665; together 8139
+    the first search with marks: 363, 1251; together 12925
+    the second search: 175, 330; together 4177
+    the second search from the marks: 167, 375; together 4196
+    saved of the second search: -0.5 per cent; of both: -34.2 per cent
+more than 100 ms slower: 23
+  eq 21 324: 404 -> 516
+  eq 22 252: 465 -> 593
+  eq 22 468: 440 -> 543
+  eq 23 112: 662 -> 914
+  eq 23 556: 378 -> 480
+  two 23 710: 446 -> 568
+  two 24 126: 820 -> 924
+  eq 24 328: 667 -> 901
+  behind 125: 648 -> 897
+  eq 11: 447 -> 571
+  eq 157: 300 -> 402
+  band 27: 598 -> 858
+  band 150: 343 -> 443
+  two 4: 553 -> 782
+  two 38: 572 -> 854
+  two 59: 592 -> 870
+  two 76: 440 -> 607
+  two 95: 734 -> 1072
+  two 120: 779 -> 1121
+  two 143: 743 -> 1123
+  behind 57: 598 -> 876
+  wide 92: 708 -> 858
+  wide 149: 897 -> 1217
+
+wrong: 0

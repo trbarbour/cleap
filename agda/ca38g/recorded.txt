@@ -1,0 +1,11 @@
+the model pays for the same choices of blocks in the same order, and each has the number of tuples that the model counts; no choice comes twice
+the credit in turns never pays more than at once, its limits are never wider, and if it pays less, they have met
+families of | families | solves of one turn | that find nothing | solves of the turns | families whose turns pay less
+CA35F's comparison | 8000 | 37831 | 10964 | 37815 | 16
+3 to 6 blocks on one or two bits | 2000 | 11030 | 2860 | 11005 | 25
+5 to 9 blocks, of which some four share a tuple | 1000 | 25228 | 6739 | 25228 | 0
+the same, with repeated blocks and an empty one | 500 | 15919 | 3792 | 15919 | 0
+entries for four blocks or more: 5219
+budgets that end before the work: 2294
+limits that meet at the beginning: 61
+refused: 5 malformed requests
