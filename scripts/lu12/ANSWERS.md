@@ -4,25 +4,25 @@
 
 ```sh
 cat >> "$work/Own.lean" <<'LEAN'
-#logic_neg_find games.reply (Request.value (games.input 2) (.ofNat 3)) runGames
-#logic_neg_find games.reply (Request.value (games.input 2) (.ofNat 4)) runGames
-#logic_neg_find games.reply (Request.value (games.input 2) (.ofNat 5)) runGames
+#logic_neg_find evening.reply (Request.value (evening.input 2) (.ofNat 3)) runEvening
+#logic_neg_find evening.reply (Request.value (evening.input 2) (.ofNat 4)) runEvening
+#logic_neg_find evening.reply (Request.value (evening.input 2) (.ofNat 5)) runEvening
 LEAN
 lake env lean "$work/Own.lean"
 ```
 
 ```text
-has a result: 3, by alternative 2 of 2, with team = 2
+has a result: 3, by alternative 2 of 2, with n = 2
 ```
 
 ```text
-has a result: 4, by alternative 1 of 2, with team = 2
+has a result: 4, by alternative 1 of 2, with n = 2
 ```
 
 ```text
 alternative 2 of 2, since these can't hold together:
-  guard 2: team ≤ 2
-  the requested value: 5 ≤ team + 1
+  guard 2: n ≤ 2
+  the requested value: 5 ≤ n + 1
 ```
 
 Each of these questions is about one number. That 2, 3 and 4 are **all** results is your own argument.
@@ -31,8 +31,8 @@ Each of these questions is about one number. That 2, 3 and 4 are **all** results
 
 ```sh
 cat >> "$work/Own.lean" <<'LEAN'
-#logic_neg_find (changing := seats) games.reply (Request.value (games.input 4) (.ofNat 10)) runGames
-#logic_neg_find games.reply (Request.value (games.input 5) (.ofNat 10)) runGames
+#logic_neg_find (changing := seats) evening.reply (Request.value (evening.input 4) (.ofNat 10)) runEvening
+#logic_neg_find evening.reply (Request.value (evening.input 5) (.ofNat 10)) runEvening
 LEAN
 lake env lean "$work/Own.lean"
 ```
@@ -42,7 +42,7 @@ seats, for the result 10: exactly 1 more is enough (5), by alternative 1 of 2
 ```
 
 ```text
-has a result: 10, by alternative 1 of 2, with team = 5
+has a result: 10, by alternative 1 of 2, with n = 5
 ```
 
 **3. Yes**, 4 against 3. With two names there are two choices:
