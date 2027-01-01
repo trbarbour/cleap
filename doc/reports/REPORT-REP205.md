@@ -63,7 +63,7 @@ It is step REP194's, where cases share results (`REP194Shared`). A lesson says t
 | Steps | 1,928,541 |
 | Certificates as text | 7.7 MB, six bits for each character |
 | Search program | 35 minutes, one core, 2 GB |
-| Kernel | 29 minutes in all, one core, on a busy machine; no theorem above 10 seconds in the two modules that were timed by theorem |
+| Kernel | 29 minutes in all, one core, on a busy machine; each single proof was timed: none takes more than 18 seconds |
 | Memory | 3.3 GB for one module, measured |
 
 Plain trees as in step REP193 would take about five million steps, by an estimate from 41 of the 116 lists. The program goes through the lists twice, which saves a tenth of the steps. **No cutoff counts as an answer**: the program has no limit, and the kernel checks what it writes.
@@ -90,7 +90,7 @@ I propose no change to the library, and there is no decision for Tim.
 
 ## 6. Checks and reproduction
 
-CHECKS
+On the base above, all with success: `lake build --wfail Cleap.Tests.REP205Effect` (1,137 jobs, all modules of this step) and the scripts `check-{owner-imports,source-deps,forbidden,guard-order,classical,compat,trace}.sh`, `gen-e3-company.py --check`, `import-bounds.py` and `value_readers.py`. The build of the whole repository, `lake test` and the self-tests are left to CI.
 
 ```sh
 lake build Cleap.Tests.REP205Effect        # the certificates take about 20 minutes
