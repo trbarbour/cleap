@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Steps LU8 to LU12: both guides, both desk sessions and the exercises on repairs, on a choice, on fixing a request, on two alternatives at once and on a first query of the reader, block by block as a reader has them.
+"""Steps LU8 to LU13: both guides, both desk sessions and the exercises on repairs, on a choice, on fixing a request, on two alternatives at once, on a first query of the reader and on the nearest change, block by block as a reader has them.
 
     session.py script > FILE   # one Bash script with all blocks, to run at the root of a checkout, also on a machine without Python
     session.py judge FILE      # what that script printed, against the replies in the documents
     session.py run             # both, here
-    session.py plans           # the questions of the five exercises without Lean, by trying all plans
+    session.py plans           # the questions of the six exercises without Lean, by trying all plans
 
 The blocks are taken from the documents. `doc/TUTORIAL.md` also says in words where a block of Lean goes and what a reader changes: `tutorial` does that with `sed`.
 The clone and the shell for NixOS are left out: the script starts in a checkout, and its first step is the first build."""
@@ -114,7 +114,8 @@ def steps() -> list[Step]:
     fix = [*printed("scripts/lu10/FIX.md", "<!-- section -->"), *printed("scripts/lu10/ANSWERS.md", "# Answers")]
     both = [*printed("scripts/lu11/TOGETHER.md", "<!-- section -->"), *printed("scripts/lu11/ANSWERS.md", "# Answers")]
     own = [*printed("scripts/lu12/OWN.md", "<!-- section -->"), *printed("scripts/lu12/ANSWERS.md", "# Answers")]
-    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix, *both, *own]
+    nearest = [*printed("scripts/lu13/NEAREST.md", "<!-- section -->"), *printed("scripts/lu13/ANSWERS.md", "# Answers")]
+    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix, *both, *own, *nearest]
 
 
 def script() -> str:
@@ -204,6 +205,11 @@ def games(seats: int) -> set[int]:
     return {players for team in range(1, seats + 1) for players in (2 * team, team + 1)}
 
 
+def playing(seats: int) -> set[int]:
+    """Two equal teams, or three of which one person is the referee."""
+    return {players for team in range(1, seats + 1) for players in (2 * team, 3 * team - 1)}
+
+
 def facts() -> Iterator[tuple[str, bool]]:
     yield "200 people need 4 empty seats", [e for e in range(5) if filled(200, e)] == [4]
     yield "200 people, no seat empty: 204 and 196 are the nearest", [n for n in range(196, 206) if filled(n, 0)] == [196, 204]
@@ -238,6 +244,8 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "the games: with 4 seats 8 players and not 7", 8 in games(4) and 7 not in games(4)
     yield "the games: 7 players need 6 seats, 10 need 5", [min(s for s in sizes if n in games(s)) for n in (7, 10)] == [6, 5]
     yield "one player goes home: 7 players need 8 seats", [s for s in range(1, 10) if any(7 in (2 * team, team - 1) for team in range(1, s + 1))] == [8, 9]
+    yield "a referee: 5, 8 and 5 seats are the nearest to 4 for 14, 16 and 10 players", [min(s for s in sizes if n in playing(s)) for n in (14, 16, 10)] == [5, 8, 5]
+    yield "a referee: three teams never give 16 or 10 players", all(3 * team - 1 not in (16, 10) for team in sizes)
     yield "7 players in two teams that differ, with 4 seats", any(a + b == 7 for a in range(1, 5) for b in range(1, 5))
 
 

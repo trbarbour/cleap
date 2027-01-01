@@ -1,12 +1,12 @@
 # CAU1: using the Agda study from its guide
 
-27 to 31 December 2026 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
+27 December 2026 to 1 January 2027 · Brief: [CAU1](https://github.com/trbarbour/cleap/blob/562f049e35cbf8ed47c3d9a1cc0cc14a59342080/doc/TASK-AGDA-CAU1.md) ([PR 1044](https://github.com/trbarbour/cleap/pull/1044))
 
 ## 1. Result
 
 **The guide works as written.** Claude followed it from a cold Nix store. Every documented command gave the documented output, and both predictions that should fail were refused by Agda for the right reason. The same holds from a second fresh copy and on current `main`.
 
-Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10). It was then tried on NixOS, and every block was made safe to repeat (section 11). The whole guide then ran on NixOS, and it now warns about the row display and has a step for large amounts (section 12). On 31 December step 7 got a recovery exercise (section 13).
+Two small additions would help a first reader (section 4). They came after [PR 1042](https://github.com/trbarbour/cleap/pull/1042), which brought the guide. A second problem of the reader's own also works, and the guide now has a step for it (section 5). On 29 December two exercises on that problem followed: predicting what each fuel finds (section 7), and saving the search and reopening it in another process (section 8). A third, on answers given before the search, followed the same day (section 9). On 30 December the example of step 7 took over the shared driver, and the guide moved to one newer revision (section 10). It was then tried on NixOS, and every block was made safe to repeat (section 11). The whole guide then ran on NixOS, and it now warns about the row display and has a step for large amounts (section 12). On 31 December step 7 got a recovery exercise (section 13). On 1 January the guide got a short route, with a first session that ends at the first answer and a way back (section 14).
 
 This was Claude's own run, mostly scripted, by a reader who knew the brief. It shows that the commands work. It doesn't show how clear the text is to a person. **Tim has not reported on the guide yet.**
 
@@ -275,7 +275,37 @@ Each request begins with `o 4 4 2` and the text of the file named, except the fi
 | The exercise, each block twice | Under 1 s a block |
 | Leave the shell and open it again | 42 s and 43 s, with the next request |
 
-## 14. Next
+## 14. A short first session, and a return on another day
+
+**A first session can now end at the first answer, and one command leads back to it.** The plan for CA38 asked for this ([PR 1701](https://github.com/trbarbour/cleap/pull/1701)). The trial used only the guide, from a new clone on a clean emulated NixOS machine: first answer, leave, restart the machine, and return 11 days later by its clock, without a network. It worked, and every reply was as printed.
+
+**What was in the way, and what changed in the guide**
+
+| Friction | Change |
+| --- | --- |
+| The working copy was in `/tmp`. NixOS deletes what is older than ten days there. On the guest a test directory in `/tmp` was gone after the jump, and the new copy was still there | Step 1 makes the copy in the home directory. The source revision is the same |
+| The way back was one sentence before the first build, and it needed the printed name | "Stop, and return another day" comes right after the first answer, with one command |
+| Nothing said which steps belong together, or what a good end looks like | A table of sessions at the top, with links and the sign of success. It repeats no command of a step |
+| It wasn't said when a return needs a network | It needs none, unless Nix's garbage was collected. Both were tried: without a network the command then fails, and with one it downloads the toolchain again |
+| A stop in the middle of step 5 leaves the changed program | The return names the block that restores it. This was tried too |
+
+**Cold and warm times**
+
+| | Here | Emulated guest |
+| --- | ---: | ---: |
+| Clone | Not measured | 1 min 17 s |
+| Open the shell, first time | 41 s | 10 min 2 s |
+| First build and answer | 1 min 8 s | 14 min 24 s |
+| Same block again, nothing to build | 4 s | 20 s |
+| **Return:** open the shell again | 2 s | 58 s after the restart, 37 s later |
+| Ask again without a build | Under 1 s | Under 1 s |
+| Return after collecting garbage, with a network | Not tried | 7 min 31 s |
+
+Here the Agda toolchain was already in the store, so 41 s is no cold time. Section 2 has one: 40 s. The guest began with 572 store paths and no Agda, and had 3,207 paths and 5.7 GB after the first session.
+
+**Coverage.** On the guest: step 1 with its second block twice, then after the restart the return, steps 2 and 3, step 4 without the two long proofs, and step 5 with a stop after its first block, a return and its last block. Here: step 1 and the return, in a new home directory. Steps 6 to 10 have the same commands as before and were not run again. A person's first session is still missing. This was Claude, who knew the guide.
+
+## 15. Next
 
 - **Open:** Tim's own first session. These runs are Claude's.
 - **Next exercise:** the first obstacle that Tim reports.

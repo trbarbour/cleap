@@ -1,0 +1,15 @@
+3000 held-out families, with each pair and each triple counted. A five has the best bound from any two of its blocks
+every row is in some block: 1274
+the sum with fours misses something: 1541
+some five has a positive bound: 1395
+the best pivot is more than the best entry: 774
+the best entry is all that is missed, and that isn't 0: 568
+the best pivot is all that is missed, and that isn't 0: 1055
+all entries added are more than what is missed: 233
+
+all families together: missed | best entries | best pivots | all entries added
+bounds from pairs | 7843 | 1813 | 6198 | 7033
+exact numbers | 7843 | 2016 | 7780 | 9255
+with exact numbers the best pivot is all that is missed in 1490 of 1541
+
+Agda computes the same best entry, best pivot and sum from 40 of these books, given as 319 entries in random order, and refuses one that is changed
