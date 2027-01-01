@@ -22,7 +22,7 @@ import tempfile
 from collections import Counter
 from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from importlib.util import module_from_spec, spec_from_file_location
 from multiprocessing import get_context
 from pathlib import Path
@@ -74,6 +74,7 @@ class Told(Protocol):
     low: int
     high: int
     direct: bool
+    found: int
     paid: int
     empty: int
     regions: tuple[Region, ...]
@@ -127,7 +128,8 @@ new_program: Final[Callable[[Path, Path], Program]] = _count.new_program
 timed: Final[Callable[..., Sample]] = _count.timed
 spread: Final[Callable[[list[float]], str]] = _count.spread
 read: Final[Callable[[Account, str], Told]] = _joined.told
-right: Final[Callable[[Account, Asked, Told, str], None]] = _joined.right
+_right: Final[Callable[[Account, Asked, Told, str], None]] = _joined.right
+_changed: Final[Callable[..., Told]] = replace
 followed: Final[Callable[[Told, Sequence[int]], tuple[Told, list[Members]]]] = _joined.followed
 ANY: Final[Asked] = _count.as_asked((_joined.ALL,))
 
@@ -269,6 +271,20 @@ COLUMNS: Final = ("number known", "mean width", "solves", "by the client", "four
 type Table = dict[tuple[Way, int], Counter[str]]
 
 
+def five_share(of: Account, least: int, members: tuple[int, ...] = ()) -> bool:
+    """Do some five different blocks share as many tuples? Each block more can only make it less, so a choice that shares too little isn't followed."""
+    if members and of.shared(members) < least:
+        return False
+    return len(members) == 5 or any(five_share(of, least, (*members, m)) for m in of.everyone if not members or m > members[-1])
+
+
+def right(of: Account, got: Told, what: str) -> None:
+    """CA37R's check. There the largest number that five share is looked for among all choices of five, and with 65 blocks that takes many minutes."""
+    _right(of, ANY, _changed(got, found=0), what)
+    if got.found and not five_share(of, got.found):
+        fail(f"{what}: no five share so many: {got}")
+
+
 def compared_part(path: Path, ofs: list[Account]) -> tuple[Table, Counter[str], list[bool]]:
     """Each reply against the account, and all direct counting against the model"""
     program = new_program(path, path.parent / f"part{id(ofs)}.hpc")
@@ -285,7 +301,7 @@ def compared_part(path: Path, ofs: list[Account]) -> tuple[Table, Counter[str], 
     for of, said in zip(ofs, replies, strict=True):
         for (way, credit), r in said.items():
             what = f"{way.name}, {request(way, of.family, credit)}"
-            right(of, ANY, r, what)
+            right(of, r, what)
             if spent(r) > credit:
                 fail(f"{what}: {spent(r)} solves")
             if list(map(int, next(short).split())) != [r.low, r.high, spent(r)]:
@@ -383,8 +399,8 @@ ONE_BY_ONE: Final = (STRAIGHT, BY_REGION, WAYS[4], CLIENT_FIRST, *WAYS[-3:])
 
 
 def counted(program: Program) -> list[str]:
-    lines = ["what one request does with enough credit. blocks solved: each time that a block, or a join of some, is solved. conditions: how many the solver takes in", "",
-             "request | blocks | the number | way | limits | by the client | fours | direct | blocks solved | joins | conditions"]
+    lines = ["what one request does with enough credit. all solved: each time that the conditions of a block, or of some together, are solved, so single blocks count here too. conditions: how many the solver takes in", "",
+             "request | blocks | the number | way | limits | by the client | fours | direct | all solved | joins | conditions"]
     for name, of in loads():
         if len(of.everyone) == 15:                       # too much for the program that counts
             continue
@@ -395,7 +411,7 @@ def counted(program: Program) -> list[str]:
                 fail(f"{name}, {way.name}: {got}, and the number is {of.union}")
             # The short reply does the same work, as far as it is counted here.
             brief, again = program.work(request(way, of.family, ENOUGH, short=True))
-            numbers = [[program.functions(t, module)[f] for module, f in (("CA35F.Solved", "solve-block"), ("CA27F.Union", "joint"), ("CA13H.Store", "tell"))] for t in (ticks, again)]
+            numbers = [[program.functions(t, module)[f] for module, f in (("CA13H.Store", "solve"), ("CA27F.Union", "joint"), ("CA13H.Store", "tell"))] for t in (ticks, again)]
             if numbers[0] != numbers[1] or list(map(int, brief.split())) != [got.low, got.high, spent(got)]:
                 fail(f"{name}, {way.name}: the short reply does other work: {numbers}, {brief}")
             lines.append(" | ".join(map(str, [name, len(of.everyone), of.union, way.name, got.low if got.known else f"{got.low} to {got.high}", len(got.count.before) + len(got.count.paid), len(got.count.fours), got.paid, *numbers[0]])))

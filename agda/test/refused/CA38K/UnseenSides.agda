@@ -2,7 +2,7 @@
 
 -- Must be refused. Step CA38K: the blocks of two sides share nothing, but they say so only about a hidden name. The option is said to take each side alone.
 -- expect: UnequalTerms
--- because: straight != (after 0) of type Policy
+-- because: straight != after 0 of type
 module CA38K.UnseenSides where
 
 open import Kics.Base
