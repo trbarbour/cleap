@@ -1,0 +1,92 @@
+compared: 6638 families of five blocks that stand for all 286607 on three bits, 8197 others with up to 6 blocks, and 1500 with two sides of 2 to 5 blocks.
+Each with a credit and a budget that are cut at random, or with the whole credit and enough probes; looks after each solve, after each fourth one, and only in the end.
+Each of these is answered by CA37D's client and by the queues, in turn never ahead, after the solves 1, 3, 7, 15 and so on, after each solve, after each 16 solves. Each pair of lines is the same.
+ | credit | probes | families | two regions or more | a split between two probes | a reading got wider | less is known with a look after each fourth solve | less is known with one in the end | how far apart together: after each | each fourth | one in the end
+five blocks on three bits | whole | in rotation | 286607 | 101062 | 0 | 6180 | 0 | 0 | 2208 | 2208 | 2208
+five blocks on three bits | whole | the smallest region first | 286607 | 101062 | 0 | 6180 | 0 | 0 | 2208 | 2208 | 2208
+five blocks on three bits | whole | the regions alone, in rotation | 286607 | 101136 | 69016 | 0 | 0 | 0 | 19972 | 19972 | 19972
+five blocks on three bits | whole | the regions alone, the smallest first | 286607 | 101136 | 69016 | 0 | 0 | 0 | 19972 | 19972 | 19972
+five blocks on three bits | cut | in rotation | 286607 | 85284 | 0 | 4908 | 144 | 144 | 569472 | 569616 | 569616
+five blocks on three bits | cut | the smallest region first | 286607 | 85284 | 0 | 4908 | 144 | 144 | 569472 | 569616 | 569616
+five blocks on three bits | cut | the regions alone, in rotation | 286607 | 72018 | 34618 | 0 | 0 | 0 | 1315796 | 1315796 | 1315796
+five blocks on three bits | cut | the regions alone, the smallest first | 286607 | 72018 | 34522 | 0 | 0 | 0 | 1314956 | 1314956 | 1314956
+others | whole | in rotation | 8197 | 3812 | 0 | 137 | 0 | 0 | 703 | 703 | 703
+others | whole | the smallest region first | 8197 | 3812 | 0 | 137 | 0 | 0 | 703 | 703 | 703
+others | whole | the regions alone, in rotation | 8197 | 3804 | 337 | 0 | 0 | 0 | 2762 | 2762 | 2762
+others | whole | the regions alone, the smallest first | 8197 | 3804 | 337 | 0 | 0 | 0 | 2762 | 2762 | 2762
+others | cut | in rotation | 8197 | 3722 | 0 | 119 | 11 | 11 | 17875 | 17895 | 17895
+others | cut | the smallest region first | 8197 | 3722 | 0 | 119 | 11 | 11 | 17875 | 17895 | 17895
+others | cut | the regions alone, in rotation | 8197 | 3647 | 131 | 0 | 0 | 0 | 31463 | 31463 | 31463
+others | cut | the regions alone, the smallest first | 8197 | 3647 | 132 | 0 | 0 | 0 | 31463 | 31463 | 31463
+two sides | whole | in rotation | 1500 | 1257 | 0 | 237 | 1 | 1 | 188 | 189 | 189
+two sides | whole | the smallest region first | 1500 | 1257 | 0 | 237 | 1 | 1 | 188 | 189 | 189
+two sides | whole | the regions alone, in rotation | 1500 | 1239 | 621 | 2 | 0 | 0 | 1183 | 1183 | 1183
+two sides | whole | the regions alone, the smallest first | 1500 | 1239 | 619 | 6 | 0 | 0 | 1183 | 1183 | 1183
+two sides | cut | in rotation | 1500 | 1133 | 0 | 218 | 9 | 11 | 6410 | 6438 | 6445
+two sides | cut | the smallest region first | 1500 | 1133 | 0 | 218 | 9 | 11 | 6410 | 6438 | 6445
+two sides | cut | the regions alone, in rotation | 1500 | 837 | 97 | 2 | 0 | 0 | 25974 | 25974 | 25974
+two sides | cut | the regions alone, the smallest first | 1500 | 837 | 108 | 3 | 2 | 2 | 26179 | 26181 | 26181
+refused: 8 malformed requests
+what a caller knows after each 16 solves, if they looked after each solve, at these marks only, or never before. The client asks itself, looks at its own limits between its rounds only, and the probes follow in rotation
+request | looks after each solve | of these, a reading that says less than was published before | marks | of these, less is known with looks at the marks | and without any look before | by at most
+12 regions, one probe for each | 209 | 0 | 13 | 0 | 0 | 0
+the same, and one that is blocked | 209 | 8 | 13 | 1 | 1 | 2
+12 regions, one to three probes for each | 241 | 0 | 15 | 0 | 0 | 0
+the same mixed ones, and one that is blocked | 241 | 17 | 15 | 1 | 1 | 2
+the mixed ones, and the oldest block is in two of them | 241 | 8 | 15 | 0 | 0 | 0
+the mixed ones, and the oldest block seems to be in two | 241 | 0 | 15 | 0 | 0 | 0
+what one request does. Credit and budget are enough for all pairs and triples; pairs that share nothing are found by position first
+regions read: a region's ledger, limits and next question from the whole ledger. cells: looked up in a ledger. renamed: thirds that are copied into the ledger of a region. settled: how often the queues were brought up to date ahead
+request | the number | way | published | looks | probes | queues made | next questions looked for | cells | renamed | settled
+12 regions, one probe for each | 96 | in rotation, one look in the end, read anew | 96-96 | 2 | 12 | 0 | 0 | 492575 | 216 | 0
+12 regions, one probe for each | 96 | in rotation, one look in the end, queues, never ahead | 96-96 | 2 | 12 | 204 | 24 | 448439 | 216 | 0
+12 regions, one probe for each | 96 | in rotation, one look in the end, queues, after each solve | 96-96 | 2 | 12 | 204 | 24 | 448439 | 216 | 2496
+12 regions, one probe for each | 96 | in rotation, one look in the end, queues, after each 16 solves | 96-96 | 2 | 12 | 204 | 24 | 448439 | 216 | 156
+12 regions, one probe for each | 96 | in rotation, a look after each 16 solves, read anew | 96-96 | 14 | 12 | 0 | 0 | 622211 | 396 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each 16 solves, queues, never ahead | 96-96 | 14 | 12 | 204 | 24 | 532190 | 295 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each solve, read anew | 96-96 | 194 | 12 | 0 | 0 | 2642525 | 4032 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each solve, queues, never ahead | 96-96 | 194 | 12 | 204 | 24 | 1489626 | 396 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, one look in the end, read anew | 96-96 | 2 | 192 | 0 | 0 | 3469312 | 2016 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, one look in the end, queues, never ahead | 96-96 | 2 | 192 | 204 | 204 | 2809336 | 2016 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, one look in the end, queues, after each solve | 96-96 | 2 | 192 | 204 | 204 | 2809336 | 2016 | 2496
+12 regions, one probe for each | 96 | the regions alone, in rotation, one look in the end, queues, after each 16 solves | 96-96 | 2 | 192 | 204 | 204 | 2809336 | 2016 | 156
+12 regions, one probe for each | 96 | the regions alone, in rotation, a look after each 16 solves, read anew | 96-96 | 14 | 192 | 0 | 0 | 3595398 | 3096 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, a look after each 16 solves, queues, never ahead | 96-96 | 14 | 192 | 204 | 204 | 2913972 | 2016 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, a look after each solve, read anew | 96-96 | 194 | 192 | 0 | 0 | 5562358 | 22932 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, a look after each solve, queues, never ahead | 96-96 | 194 | 192 | 204 | 204 | 3806869 | 2016 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, one look in the end, read anew | 103-104 | 2 | 26 | 0 | 0 | 1204496 | 1180 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, one look in the end, queues, never ahead | 103-104 | 2 | 26 | 251 | 39 | 1088912 | 468 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, one look in the end, queues, after each solve | 103-104 | 2 | 26 | 251 | 39 | 1088912 | 468 | 3332
+the same mixed ones, and one that is blocked | 104 | in rotation, one look in the end, queues, after each 16 solves | 103-104 | 2 | 26 | 251 | 39 | 1088912 | 468 | 196
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each 16 solves, read anew | 103-104 | 16 | 26 | 0 | 0 | 1408663 | 1492 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each 16 solves, queues, never ahead | 103-104 | 16 | 26 | 251 | 39 | 1210061 | 546 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each solve, read anew | 103-104 | 240 | 26 | 0 | 0 | 4692959 | 7591 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each solve, queues, never ahead | 103-104 | 240 | 26 | 251 | 39 | 2754372 | 651 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, one look in the end, read anew | 102-104 | 2 | 237 | 0 | 0 | 5791328 | 12186 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, one look in the end, queues, never ahead | 102-104 | 2 | 237 | 250 | 250 | 4616582 | 2460 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, one look in the end, queues, after each solve | 102-104 | 2 | 237 | 250 | 250 | 4616582 | 2460 | 3318
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, one look in the end, queues, after each 16 solves | 102-104 | 2 | 237 | 250 | 250 | 4616582 | 2460 | 196
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, a look after each 16 solves, read anew | 102-104 | 16 | 237 | 0 | 0 | 5985760 | 13824 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, a look after each 16 solves, queues, never ahead | 102-104 | 16 | 237 | 250 | 250 | 4768224 | 2460 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, a look after each solve, read anew | 102-104 | 239 | 237 | 0 | 0 | 9097885 | 41610 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, a look after each solve, queues, never ahead | 102-104 | 239 | 237 | 250 | 250 | 6123111 | 2460 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | in rotation, one look in the end, read anew | 95-96 | 2 | 23 | 0 | 0 | 987337 | 1128 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | in rotation, one look in the end, queues, never ahead | 95-96 | 2 | 23 | 237 | 35 | 896776 | 434 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | in rotation, one look in the end, queues, after each solve | 95-96 | 2 | 23 | 246 | 35 | 896776 | 434 | 2907
+the mixed ones, and the oldest block seems to be in two | 96 | in rotation, one look in the end, queues, after each 16 solves | 95-96 | 2 | 23 | 238 | 35 | 896776 | 434 | 174
+the mixed ones, and the oldest block seems to be in two | 96 | in rotation, a look after each 16 solves, read anew | 95-96 | 16 | 23 | 0 | 0 | 1178117 | 1451 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | in rotation, a look after each 16 solves, queues, never ahead | 95-96 | 16 | 23 | 238 | 35 | 1008580 | 506 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | in rotation, a look after each solve, read anew | 95-96 | 236 | 23 | 0 | 0 | 4207129 | 6879 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | in rotation, a look after each solve, queues, never ahead | 95-96 | 236 | 23 | 246 | 35 | 2400453 | 627 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | the regions alone, in rotation, one look in the end, read anew | 94-97 | 2 | 230 | 0 | 0 | 5030788 | 11586 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | the regions alone, in rotation, one look in the end, queues, never ahead | 94-97 | 2 | 230 | 242 | 242 | 4047783 | 2316 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | the regions alone, in rotation, one look in the end, queues, after each solve | 94-97 | 2 | 230 | 242 | 242 | 4047783 | 2316 | 2826
+the mixed ones, and the oldest block seems to be in two | 96 | the regions alone, in rotation, one look in the end, queues, after each 16 solves | 94-97 | 2 | 230 | 242 | 242 | 4047783 | 2316 | 172
+the mixed ones, and the oldest block seems to be in two | 96 | the regions alone, in rotation, a look after each 16 solves, read anew | 94-97 | 16 | 230 | 0 | 0 | 5226965 | 13470 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | the regions alone, in rotation, a look after each 16 solves, queues, never ahead | 94-97 | 16 | 230 | 242 | 242 | 4201369 | 2316 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | the regions alone, in rotation, a look after each solve, read anew | 94-97 | 232 | 230 | 0 | 0 | 8256393 | 41166 | 0
+the mixed ones, and the oldest block seems to be in two | 96 | the regions alone, in rotation, a look after each solve, queues, never ahead | 94-97 | 232 | 230 | 242 | 242 | 5566260 | 2316 | 0
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, read anew | 4078-4078 | 2 | 0 | 0 | 0 | 1730658 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, queues, never ahead | 4078-4078 | 2 | 0 | 0 | 0 | 1731971 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, queues, after each solve | 4078-4078 | 2 | 0 | 2900 | 0 | 1731971 | 0 | 5798
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, queues, after each 16 solves | 4078-4078 | 2 | 0 | 2897 | 0 | 1731971 | 0 | 362
