@@ -8,7 +8,7 @@
 | 2. The nearest for the count 3 | 18 | `for the result 3` |
 | 3. A way that Lean can't read | a plan of the other way is found. "No result" isn't said by the search | `by alternative 1 of 2`, and `alternative 2 of 2 is open` |
 | 4. Does the reason for 5 exclude 4 and 6? | no, although both are impossible | `This evidence says nothing about any other number` |
-| 5. Do more hours help? | no, and you know it from the no for 125 | `undecided` is about the search, not about the desk |
+| 5. Is there a plan for 168 hours? | the line doesn't say. Asked by itself, there is one | `is needed`, and `whether that is enough is undecided` |
 
 **1. 10 for the count 2, and no size for the count 5.**
 

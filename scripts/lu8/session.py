@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Steps LU8 to LU11: both guides, both desk sessions and the exercises on repairs, on a choice, on fixing a request and on two alternatives at once, block by block as a reader has them.
+"""Steps LU8 to LU12: both guides, both desk sessions and the exercises on repairs, on a choice, on fixing a request, on two alternatives at once and on a first query of the reader, block by block as a reader has them.
 
     session.py script > FILE   # one Bash script with all blocks, to run at the root of a checkout, also on a machine without Python
     session.py judge FILE      # what that script printed, against the replies in the documents
     session.py run             # both, here
-    session.py plans           # the questions of the four exercises without Lean, by trying all plans
+    session.py plans           # the questions of the five exercises without Lean, by trying all plans
 
 The blocks are taken from the documents. `doc/TUTORIAL.md` also says in words where a block of Lean goes and what a reader changes: `tutorial` does that with `sed`.
 The clone and the shell for NixOS are left out: the script starts in a checkout, and its first step is the first build."""
@@ -113,7 +113,8 @@ def steps() -> list[Step]:
     choice = [*printed("scripts/lu9/CHOICE.md", "<!-- section -->"), *printed("scripts/lu9/ANSWERS.md", "# Answers")]
     fix = [*printed("scripts/lu10/FIX.md", "<!-- section -->"), *printed("scripts/lu10/ANSWERS.md", "# Answers")]
     both = [*printed("scripts/lu11/TOGETHER.md", "<!-- section -->"), *printed("scripts/lu11/ANSWERS.md", "# Answers")]
-    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix, *both]
+    own = [*printed("scripts/lu12/OWN.md", "<!-- section -->"), *printed("scripts/lu12/ANSWERS.md", "# Answers")]
+    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix, *both, *own]
 
 
 def script() -> str:
@@ -198,6 +199,11 @@ def offer(size: int) -> set[int]:
     return {x for x in range(1, 4) if 6 * x == size} | {x - 1 for x in range(1, 5) if 10 * x == size}
 
 
+def games(seats: int) -> set[int]:
+    """The players: two equal teams, or one team and the host."""
+    return {players for team in range(1, seats + 1) for players in (2 * team, team + 1)}
+
+
 def facts() -> Iterator[tuple[str, bool]]:
     yield "200 people need 4 empty seats", [e for e in range(5) if filled(200, e)] == [4]
     yield "200 people, no seat empty: 204 and 196 are the nearest", [n for n in range(196, 206) if filled(n, 0)] == [196, 204]
@@ -214,7 +220,7 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "Ada alone, 20 hours in at most 6 shifts: 5 or 6", [n for n in range(30) if 20 <= 4 * n and n <= 6] == [5, 6]
     yield "Ada alone, 20 hours: 5 shifts at least", min(m for m in range(30) if any(20 <= 4 * n for n in range(m + 1))) == 5
     yield "20 hours: 485 and 510 euros are the nearest to 500, and 515 doesn't work", [g for g in range(485, 516) if covers(20, g)] == [485, 510]
-    yield "2870 euros cover 124 hours at most, 3435 euros 152", (longest(2870), longest(3435)) == (124, 152)
+    yield "4345 euros cover 194 hours at most, 3435 euros 152", (longest(4345), longest(3435)) == (194, 152)
     yield "40 hours: 995 and 1005 euros are the nearest to 1000", [g for g in range(995, 1006) if covers(40, g)] == [995, 1005]
     yield "1000 euros cover 32 hours at most", longest(1000) == 32
     five = [g for g in range(3000) if any(sum(c) == 5 for c in covers(20, g))]
@@ -226,7 +232,12 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "the offer: 20 and 30 are the nearest sizes to 25", [s for s in range(20, 31) if offer(s)] == [20, 30]
     yield "the order: of 3 to 7 pieces only 3 and 7", [n for n in range(3, 8) if n <= 3 or 7 <= n] == [3, 7]
     yield "the order: 5 pieces need 5 on the shelf, or a lot of 5", min(s for s in sizes if 5 <= s) == 5 and max(lot for lot in sizes if lot <= 5) == 5
-    yield "2870 euros: a plan for 124 hours, none for 125 or more", longest(2870) == 124
+    yield "3765 euros: a plan for 168 hours, none for 169 or more", longest(3765) == 168
+    yield "the boxes: 20 things count 4", boxes(20) == {4}
+    yield "the games: 2, 3 and 4 players with 2 seats", games(2) == {2, 3, 4}
+    yield "the games: with 4 seats 8 players and not 7", 8 in games(4) and 7 not in games(4)
+    yield "the games: 7 players need 6 seats, 10 need 5", [min(s for s in sizes if n in games(s)) for n in (7, 10)] == [6, 5]
+    yield "7 players in two teams that differ, with 4 seats", any(a + b == 7 for a in range(1, 5) for b in range(1, 5))
 
 
 if __name__ == "__main__":

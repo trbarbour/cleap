@@ -1,6 +1,6 @@
 # Readers' log for the desk sessions
 
-What **people** did with [the first](../lu6/TRY.md) or [the second](TRY.md) desk session, or with an exercise: [a choice](../lu9/CHOICE.md), [fix the request, or change the input](../lu10/FIX.md) or [two alternatives at once](../lu11/TOGETHER.md). Runs by a script or by Claude don't belong here: they are in the reports of steps LU6 to LU11.
+What **people** did with [the first](../lu6/TRY.md) or [the second](TRY.md) desk session, or with an exercise: [a choice](../lu9/CHOICE.md), [fix the request, or change the input](../lu10/FIX.md), [two alternatives at once](../lu11/TOGETHER.md) or [your own first query](../lu12/OWN.md), which has [a shorter form](../lu12/FEEDBACK.md). Runs by a script or by Claude don't belong here: they are in the reports of steps LU6 to LU12.
 
 **No reader yet** (30 December 2026).
 

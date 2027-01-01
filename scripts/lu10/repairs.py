@@ -36,7 +36,7 @@ def requests() -> list[tuple[int, int, Input]]:
     lot = random.Random(10)
     large = [(h, g) for g in range(2500, 4600, 5) for h in range(100, 215, 5) if LONGEST[g] < h <= g // 20]
     small = [(h, g) for h in (8, 20, 40) for g in range(100, 1100, 90) if LONGEST[g] < h]
-    chosen = [(20, 500), (130, 2870), (160, 3435), (40, 1000), *small, *lot.sample(large, 40)]
+    chosen = [(20, 500), (130, 2870), (201, 4345), (160, 3435), (40, 1000), *small, *lot.sample(large, 40)]
     names: tuple[Input, Input] = ("hours", "grant")
     return [(h, g, x) for h, g in chosen for x in names]
 
