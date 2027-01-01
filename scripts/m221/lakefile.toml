@@ -1,0 +1,14 @@
+# Step M221: the second search from the first one's marks, outside the build. PROTOCOL.md says what is asked.
+name = "M221"
+defaultTargets = ["Ask"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Ask"

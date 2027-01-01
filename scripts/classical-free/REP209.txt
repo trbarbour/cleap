@@ -1,0 +1,4 @@
+# Step REP209 (doc/TASK-LEAN-AFTER-1635.md, REP209): three tight faces, matched with the patterns of four absent lists.
+Cleap/Tests/REP209Narrow.lean
+Cleap/Tests/REP209Seven.lean
+Cleap/Tests/REP209Weak.lean

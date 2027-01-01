@@ -1,0 +1,64 @@
+a whole process, reading and printing included, for the same request 5 times or for 200 families; one warm-up, then 7 rounds in mixed order; none was stopped
+live: the most that a collection saw in one more run with -G1 -A64k
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.92 (0.78-1.22) | 0.07 | 0.05
+the first 200 of 1114 open held-out families, once | no look | 441.39 (402.48-549.84) | 615.49 | 0.21
+the first 200 of 1114 open held-out families, once | CA37F, the first | 440.67 (422.04-449.10) | 629.54 | 0.21
+the first 200 of 1114 open held-out families, once | CA37F, the largest | 457.32 (427.34-570.92) | 644.49 | 0.21
+the first 200 of 1114 open held-out families, once | 16 certificates | 466.97 (430.15-594.11) | 664.08 | 0.23
+the first 200 of 1114 open held-out families, once | all certificates | 497.77 (450.44-599.47) | 680.94 | 0.27
+the ordinary limits meet: 24 blocks in 16 regions | no look | 5.98 (4.81-8.18) | 11.93 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | CA37F, the first | 6.36 (5.26-8.66) | 12.72 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | CA37F, the largest | 7.83 (6.04-8.65) | 12.72 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | 16 certificates | 6.34 (5.69-8.77) | 12.81 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | all certificates | 8.50 (5.80-9.11) | 12.81 | 0.25
+one ring of four | no look | 4.16 (3.24-4.90) | 5.08 | 0.08
+one ring of four | CA37F, the first | 4.42 (3.82-4.75) | 5.15 | 0.08
+one ring of four | CA37F, the largest | 4.54 (3.56-5.19) | 5.15 | 0.08
+one ring of four | 16 certificates | 3.74 (3.26-4.93) | 5.18 | 0.08
+one ring of four | all certificates | 3.80 (3.56-4.97) | 5.18 | 0.08
+4 rings | no look | 19.38 (15.51-23.15) | 31.31 | 0.14
+4 rings | CA37F, the first | 22.48 (18.96-27.60) | 32.93 | 0.14
+4 rings | CA37F, the largest | 23.58 (19.40-26.28) | 32.93 | 0.14
+4 rings | 16 certificates | 22.66 (19.68-26.87) | 33.29 | 0.14
+4 rings | all certificates | 21.82 (18.27-27.83) | 33.30 | 0.14
+12 rings | no look | 196.26 (177.37-204.73) | 340.07 | 1.12
+12 rings | CA37F, the first | 245.51 (236.35-275.99) | 355.15 | 1.13
+12 rings | CA37F, the largest | 248.32 (242.08-359.81) | 355.15 | 1.13
+12 rings | 16 certificates | 251.83 (223.49-362.23) | 358.33 | 1.13
+12 rings | all certificates | 247.64 (228.44-299.37) | 358.33 | 1.13
+12 fives in which four share something | no look | 408.65 (375.62-438.12) | 708.79 | 2.03
+12 fives in which four share something | CA37F, the first | 518.07 (476.36-717.22) | 743.69 | 2.00
+12 fives in which four share something | CA37F, the largest | 514.21 (490.43-565.19) | 743.69 | 2.00
+12 fives in which four share something | 16 certificates | 510.96 (482.17-605.26) | 744.80 | 2.03
+12 fives in which four share something | all certificates | 508.68 (478.77-612.56) | 744.81 | 1.99
+16 fours with a common triple | no look | 51.02 (36.83-67.47) | 69.13 | 0.17
+16 fours with a common triple | CA37F, the first | 50.93 (45.68-64.93) | 72.69 | 0.17
+16 fours with a common triple | CA37F, the largest | 53.06 (47.93-65.14) | 72.69 | 0.17
+16 fours with a common triple | 16 certificates | 56.20 (45.35-65.06) | 73.56 | 0.22
+16 fours with a common triple | all certificates | 52.80 (48.88-68.50) | 73.57 | 0.22
+the same with long hidden names | no look | 1170.91 (1075.14-1220.83) | 5849.15 | 2.39
+the same with long hidden names | CA37F, the first | 1141.34 (1101.45-1669.37) | 5852.67 | 2.39
+the same with long hidden names | CA37F, the largest | 1166.55 (1137.53-1542.61) | 5852.67 | 2.39
+the same with long hidden names | 16 certificates | 1181.38 (1053.82-1299.14) | 5853.54 | 2.39
+the same with long hidden names | all certificates | 1151.31 (1078.36-1449.42) | 5853.55 | 2.38
+7 blocks that all share something | no look | 16.93 (16.20-21.20) | 28.05 | 0.10
+7 blocks that all share something | CA37F, the first | 17.23 (15.57-22.32) | 28.61 | 0.10
+7 blocks that all share something | CA37F, the largest | 19.50 (16.57-23.32) | 28.61 | 0.10
+7 blocks that all share something | 16 certificates | 17.66 (16.61-22.99) | 28.75 | 0.10
+7 blocks that all share something | all certificates | 20.80 (16.49-21.86) | 28.76 | 0.10
+9 blocks that all share something | no look | 53.58 (49.43-58.91) | 93.44 | 0.13
+9 blocks that all share something | CA37F, the first | 61.45 (55.08-68.47) | 94.75 | 0.13
+9 blocks that all share something | CA37F, the largest | 57.02 (54.07-67.09) | 94.75 | 0.13
+9 blocks that all share something | 16 certificates | 55.55 (50.23-65.98) | 95.05 | 0.13
+9 blocks that all share something | all certificates | 57.47 (52.02-67.66) | 95.05 | 0.13
+9 blocks of 4 kinds that all share something | no look | 32.97 (30.73-40.32) | 31.02 | 0.12
+9 blocks of 4 kinds that all share something | CA37F, the first | 32.33 (29.59-42.21) | 31.17 | 0.12
+9 blocks of 4 kinds that all share something | CA37F, the largest | 37.29 (34.92-47.40) | 32.40 | 0.12
+9 blocks of 4 kinds that all share something | 16 certificates | 34.76 (30.06-42.03) | 32.73 | 0.12
+9 blocks of 4 kinds that all share something | all certificates | 47.08 (43.46-54.43) | 53.80 | 0.30
+12 blocks of 6 kinds that all share something | no look | 137.83 (126.84-172.42) | 146.61 | 0.21
+12 blocks of 6 kinds that all share something | CA37F, the first | 168.17 (132.52-185.06) | 146.90 | 0.21
+12 blocks of 6 kinds that all share something | CA37F, the largest | 157.02 (125.01-188.60) | 150.00 | 0.21
+12 blocks of 6 kinds that all share something | 16 certificates | 151.92 (133.25-168.48) | 149.83 | 0.21
+12 blocks of 6 kinds that all share something | all certificates | 167.57 (159.01-205.22) | 221.38 | 0.48

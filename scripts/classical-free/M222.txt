@@ -1,0 +1,4 @@
+# Step M222 (doc/TASK-LEAN-AFTER-1635.md): the second half of the finder has the limits of sums of two unknowns, rounded down.
+Cleap/Bridge/M222Steps.lean
+Cleap/Bridge/M222Sum.lean
+Cleap/Bridge/M222Later.lean

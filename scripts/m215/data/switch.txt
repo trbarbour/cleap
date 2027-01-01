@@ -1,0 +1,1026 @@
+20 rows, 15 lines	15	right, objects	before	0	208047
+20 rows, 15 lines	15	right, objects	now	0	200398
+20 rows, 15 lines	15	right	before	0	23042
+20 rows, 15 lines	15	right	now	0	22786
+20 rows, 15 lines	15	right	now, again	0	31830
+20 rows, 15 lines	15	right	before, again	0	22973
+20 rows, 15 lines	15	right	now	1	25216
+20 rows, 15 lines	15	right	before, again	1	23234
+20 rows, 15 lines	15	right	before	1	24279
+20 rows, 15 lines	15	right	now, again	1	23670
+20 rows, 15 lines	15	right	before, again	2	23136
+20 rows, 15 lines	15	right	now, again	2	23869
+20 rows, 15 lines	15	right	now	2	23049
+20 rows, 15 lines	15	right	before	2	24202
+20 rows, 15 lines	15	right	now, again	3	22949
+20 rows, 15 lines	15	right	before	3	23951
+20 rows, 15 lines	15	right	before, again	3	24056
+20 rows, 15 lines	15	right	now	3	26270
+20 rows, 15 lines	15	right	before	4	32053
+20 rows, 15 lines	15	right	now	4	31260
+20 rows, 15 lines	15	right	now, again	4	31885
+20 rows, 15 lines	15	right	before, again	4	31991
+20 rows, 15 lines	15	right	now	5	31983
+20 rows, 15 lines	15	right	before, again	5	30999
+20 rows, 15 lines	15	right	before	5	31191
+20 rows, 15 lines	15	right	now, again	5	30889
+20 rows, 15 lines	15	right	before, again	6	27001
+20 rows, 15 lines	15	right	now, again	6	23150
+20 rows, 15 lines	15	right	now	6	22525
+20 rows, 15 lines	15	right	before	6	22654
+20 rows, 15 lines	15	right	now, again	7	23415
+20 rows, 15 lines	15	right	before	7	23077
+20 rows, 15 lines	15	right	before, again	7	23994
+20 rows, 15 lines	15	right	now	7	23532
+20 rows, 15 lines	15	right	before	8	22750
+20 rows, 15 lines	15	right	now	8	22587
+20 rows, 15 lines	15	right	now, again	8	23073
+20 rows, 15 lines	15	right	before, again	8	22598
+20 rows, 16 lines	16	right, objects	before	0	212758
+20 rows, 16 lines	16	right, objects	now	0	224885
+20 rows, 16 lines	16	right	before	0	24493
+20 rows, 16 lines	16	right	now	0	26782
+20 rows, 16 lines	16	right	now, again	0	26464
+20 rows, 16 lines	16	right	before, again	0	24654
+20 rows, 16 lines	16	right	now	1	26942
+20 rows, 16 lines	16	right	before, again	1	24174
+20 rows, 16 lines	16	right	before	1	23962
+20 rows, 16 lines	16	right	now, again	1	26329
+20 rows, 16 lines	16	right	before, again	2	23387
+20 rows, 16 lines	16	right	now, again	2	26830
+20 rows, 16 lines	16	right	now	2	26299
+20 rows, 16 lines	16	right	before	2	24941
+20 rows, 16 lines	16	right	now, again	3	28577
+20 rows, 16 lines	16	right	before	3	30572
+20 rows, 16 lines	16	right	before, again	3	23300
+20 rows, 16 lines	16	right	now	3	26258
+20 rows, 16 lines	16	right	before	4	22850
+20 rows, 16 lines	16	right	now	4	25911
+20 rows, 16 lines	16	right	now, again	4	25159
+20 rows, 16 lines	16	right	before, again	4	22870
+20 rows, 16 lines	16	right	now	5	25720
+20 rows, 16 lines	16	right	before, again	5	23020
+20 rows, 16 lines	16	right	before	5	22673
+20 rows, 16 lines	16	right	now, again	5	24944
+20 rows, 16 lines	16	right	before, again	6	22967
+20 rows, 16 lines	16	right	now, again	6	25072
+20 rows, 16 lines	16	right	now	6	24814
+20 rows, 16 lines	16	right	before	6	22474
+20 rows, 16 lines	16	right	now, again	7	29290
+20 rows, 16 lines	16	right	before	7	23747
+20 rows, 16 lines	16	right	before, again	7	22907
+20 rows, 16 lines	16	right	now	7	24975
+20 rows, 16 lines	16	right	before	8	24690
+20 rows, 16 lines	16	right	now	8	27682
+20 rows, 16 lines	16	right	now, again	8	27310
+20 rows, 16 lines	16	right	before, again	8	28933
+20 rows, 17 lines	17	right, objects	before	0	217297
+20 rows, 17 lines	17	right, objects	now	0	229192
+20 rows, 17 lines	17	right	before	0	23699
+20 rows, 17 lines	17	right	now	0	26775
+20 rows, 17 lines	17	right	now, again	0	27645
+20 rows, 17 lines	17	right	before, again	0	24006
+20 rows, 17 lines	17	right	now	1	26832
+20 rows, 17 lines	17	right	before, again	1	24432
+20 rows, 17 lines	17	right	before	1	24105
+20 rows, 17 lines	17	right	now, again	1	26869
+20 rows, 17 lines	17	right	before, again	2	25974
+20 rows, 17 lines	17	right	now, again	2	27774
+20 rows, 17 lines	17	right	now	2	27174
+20 rows, 17 lines	17	right	before	2	24378
+20 rows, 17 lines	17	right	now, again	3	26817
+20 rows, 17 lines	17	right	before	3	24614
+20 rows, 17 lines	17	right	before, again	3	23488
+20 rows, 17 lines	17	right	now	3	25914
+20 rows, 17 lines	17	right	before	4	24019
+20 rows, 17 lines	17	right	now	4	26768
+20 rows, 17 lines	17	right	now, again	4	26817
+20 rows, 17 lines	17	right	before, again	4	23864
+20 rows, 17 lines	17	right	now	5	28447
+20 rows, 17 lines	17	right	before, again	5	23243
+20 rows, 17 lines	17	right	before	5	23330
+20 rows, 17 lines	17	right	now, again	5	27248
+20 rows, 17 lines	17	right	before, again	6	23686
+20 rows, 17 lines	17	right	now, again	6	26402
+20 rows, 17 lines	17	right	now	6	27727
+20 rows, 17 lines	17	right	before	6	25549
+20 rows, 17 lines	17	right	now, again	7	28144
+20 rows, 17 lines	17	right	before	7	31100
+20 rows, 17 lines	17	right	before, again	7	24219
+20 rows, 17 lines	17	right	now	7	26318
+20 rows, 17 lines	17	right	before	8	23928
+20 rows, 17 lines	17	right	now	8	28278
+20 rows, 17 lines	17	right	now, again	8	27256
+20 rows, 17 lines	17	right	before, again	8	25159
+20 rows, 18 lines	18	right, objects	before	0	221872
+20 rows, 18 lines	18	right, objects	now	0	233885
+20 rows, 18 lines	18	right	before	0	26398
+20 rows, 18 lines	18	right	now	0	28719
+20 rows, 18 lines	18	right	now, again	0	27964
+20 rows, 18 lines	18	right	before, again	0	25370
+20 rows, 18 lines	18	right	now	1	27137
+20 rows, 18 lines	18	right	before, again	1	24591
+20 rows, 18 lines	18	right	before	1	24503
+20 rows, 18 lines	18	right	now, again	1	27807
+20 rows, 18 lines	18	right	before, again	2	25236
+20 rows, 18 lines	18	right	now, again	2	27446
+20 rows, 18 lines	18	right	now	2	27257
+20 rows, 18 lines	18	right	before	2	24285
+20 rows, 18 lines	18	right	now, again	3	27480
+20 rows, 18 lines	18	right	before	3	24018
+20 rows, 18 lines	18	right	before, again	3	24278
+20 rows, 18 lines	18	right	now	3	26774
+20 rows, 18 lines	18	right	before	4	25798
+20 rows, 18 lines	18	right	now	4	28021
+20 rows, 18 lines	18	right	now, again	4	26774
+20 rows, 18 lines	18	right	before, again	4	34787
+20 rows, 18 lines	18	right	now	5	35362
+20 rows, 18 lines	18	right	before, again	5	24903
+20 rows, 18 lines	18	right	before	5	25418
+20 rows, 18 lines	18	right	now, again	5	26979
+20 rows, 18 lines	18	right	before, again	6	24012
+20 rows, 18 lines	18	right	now, again	6	26256
+20 rows, 18 lines	18	right	now	6	26499
+20 rows, 18 lines	18	right	before	6	24313
+20 rows, 18 lines	18	right	now, again	7	27576
+20 rows, 18 lines	18	right	before	7	24091
+20 rows, 18 lines	18	right	before, again	7	23639
+20 rows, 18 lines	18	right	now	7	27142
+20 rows, 18 lines	18	right	before	8	24361
+20 rows, 18 lines	18	right	now	8	26224
+20 rows, 18 lines	18	right	now, again	8	27038
+20 rows, 18 lines	18	right	before, again	8	24675
+20 rows, 20 lines	20	line 14 wrong, objects	before	0	206487
+20 rows, 20 lines	20	line 14 wrong, objects	now	0	192219
+20 rows, 20 lines	20	line 14 wrong	before	0	22493
+20 rows, 20 lines	20	line 14 wrong	now	0	22066
+20 rows, 20 lines	20	line 14 wrong	now, again	0	21906
+20 rows, 20 lines	20	line 14 wrong	before, again	0	22829
+20 rows, 20 lines	20	line 14 wrong	now	1	21969
+20 rows, 20 lines	20	line 14 wrong	before, again	1	22877
+20 rows, 20 lines	20	line 14 wrong	before	1	24774
+20 rows, 20 lines	20	line 14 wrong	now, again	1	21584
+20 rows, 20 lines	20	line 14 wrong	before, again	2	22893
+20 rows, 20 lines	20	line 14 wrong	now, again	2	21290
+20 rows, 20 lines	20	line 14 wrong	now	2	21659
+20 rows, 20 lines	20	line 14 wrong	before	2	21857
+20 rows, 20 lines	20	line 14 wrong	now, again	3	21196
+20 rows, 20 lines	20	line 14 wrong	before	3	21698
+20 rows, 20 lines	20	line 14 wrong	before, again	3	21471
+20 rows, 20 lines	20	line 14 wrong	now	3	20752
+20 rows, 20 lines	20	line 14 wrong	before	4	21758
+20 rows, 20 lines	20	line 14 wrong	now	4	21248
+20 rows, 20 lines	20	line 14 wrong	now, again	4	20444
+20 rows, 20 lines	20	line 14 wrong	before, again	4	22614
+20 rows, 20 lines	20	line 14 wrong	now	5	21200
+20 rows, 20 lines	20	line 14 wrong	before, again	5	23298
+20 rows, 20 lines	20	line 14 wrong	before	5	22266
+20 rows, 20 lines	20	line 14 wrong	now, again	5	21457
+20 rows, 20 lines	20	line 14 wrong	before, again	6	22309
+20 rows, 20 lines	20	line 14 wrong	now, again	6	21725
+20 rows, 20 lines	20	line 14 wrong	now	6	22161
+20 rows, 20 lines	20	line 14 wrong	before	6	23100
+20 rows, 20 lines	20	line 14 wrong	now, again	7	20932
+20 rows, 20 lines	20	line 14 wrong	before	7	21634
+20 rows, 20 lines	20	line 14 wrong	before, again	7	21901
+20 rows, 20 lines	20	line 14 wrong	now	7	23607
+20 rows, 20 lines	20	line 14 wrong	before	8	26017
+20 rows, 20 lines	20	line 14 wrong	now	8	21950
+20 rows, 20 lines	20	line 14 wrong	now, again	8	21787
+20 rows, 20 lines	20	line 14 wrong	before, again	8	22546
+20 rows, 20 lines	20	line 15 wrong, objects	before	0	209807
+20 rows, 20 lines	20	line 15 wrong, objects	now	0	195942
+20 rows, 20 lines	20	line 15 wrong	before	0	22814
+20 rows, 20 lines	20	line 15 wrong	now	0	22766
+20 rows, 20 lines	20	line 15 wrong	now, again	0	22720
+20 rows, 20 lines	20	line 15 wrong	before, again	0	22639
+20 rows, 20 lines	20	line 15 wrong	now	1	22145
+20 rows, 20 lines	20	line 15 wrong	before, again	1	23564
+20 rows, 20 lines	20	line 15 wrong	before	1	23191
+20 rows, 20 lines	20	line 15 wrong	now, again	1	22140
+20 rows, 20 lines	20	line 15 wrong	before, again	2	22963
+20 rows, 20 lines	20	line 15 wrong	now, again	2	22547
+20 rows, 20 lines	20	line 15 wrong	now	2	21829
+20 rows, 20 lines	20	line 15 wrong	before	2	22379
+20 rows, 20 lines	20	line 15 wrong	now, again	3	22076
+20 rows, 20 lines	20	line 15 wrong	before	3	23399
+20 rows, 20 lines	20	line 15 wrong	before, again	3	22832
+20 rows, 20 lines	20	line 15 wrong	now	3	23382
+20 rows, 20 lines	20	line 15 wrong	before	4	23037
+20 rows, 20 lines	20	line 15 wrong	now	4	21486
+20 rows, 20 lines	20	line 15 wrong	now, again	4	20890
+20 rows, 20 lines	20	line 15 wrong	before, again	4	22163
+20 rows, 20 lines	20	line 15 wrong	now	5	21638
+20 rows, 20 lines	20	line 15 wrong	before, again	5	22180
+20 rows, 20 lines	20	line 15 wrong	before	5	22186
+20 rows, 20 lines	20	line 15 wrong	now, again	5	20884
+20 rows, 20 lines	20	line 15 wrong	before, again	6	22270
+20 rows, 20 lines	20	line 15 wrong	now, again	6	22217
+20 rows, 20 lines	20	line 15 wrong	now	6	21670
+20 rows, 20 lines	20	line 15 wrong	before	6	22367
+20 rows, 20 lines	20	line 15 wrong	now, again	7	21466
+20 rows, 20 lines	20	line 15 wrong	before	7	21585
+20 rows, 20 lines	20	line 15 wrong	before, again	7	21988
+20 rows, 20 lines	20	line 15 wrong	now	7	21646
+20 rows, 20 lines	20	line 15 wrong	before	8	22148
+20 rows, 20 lines	20	line 15 wrong	now	8	21692
+20 rows, 20 lines	20	line 15 wrong	now, again	8	21696
+20 rows, 20 lines	20	line 15 wrong	before, again	8	22544
+20 rows, 20 lines	20	line 16 wrong, objects	before	0	213124
+20 rows, 20 lines	20	line 16 wrong, objects	now	0	226654
+20 rows, 20 lines	20	line 16 wrong	before	0	25650
+20 rows, 20 lines	20	line 16 wrong	now	0	31210
+20 rows, 20 lines	20	line 16 wrong	now, again	0	27440
+20 rows, 20 lines	20	line 16 wrong	before, again	0	24478
+20 rows, 20 lines	20	line 16 wrong	now	1	27839
+20 rows, 20 lines	20	line 16 wrong	before, again	1	23642
+20 rows, 20 lines	20	line 16 wrong	before	1	23568
+20 rows, 20 lines	20	line 16 wrong	now, again	1	26803
+20 rows, 20 lines	20	line 16 wrong	before, again	2	23721
+20 rows, 20 lines	20	line 16 wrong	now, again	2	35816
+20 rows, 20 lines	20	line 16 wrong	now	2	36130
+20 rows, 20 lines	20	line 16 wrong	before	2	32638
+20 rows, 20 lines	20	line 16 wrong	now, again	3	36821
+20 rows, 20 lines	20	line 16 wrong	before	3	32231
+20 rows, 20 lines	20	line 16 wrong	before, again	3	37438
+20 rows, 20 lines	20	line 16 wrong	now	3	35545
+20 rows, 20 lines	20	line 16 wrong	before	4	32233
+20 rows, 20 lines	20	line 16 wrong	now	4	36525
+20 rows, 20 lines	20	line 16 wrong	now, again	4	35365
+20 rows, 20 lines	20	line 16 wrong	before, again	4	31027
+20 rows, 20 lines	20	line 16 wrong	now	5	28870
+20 rows, 20 lines	20	line 16 wrong	before, again	5	23384
+20 rows, 20 lines	20	line 16 wrong	before	5	23112
+20 rows, 20 lines	20	line 16 wrong	now, again	5	26137
+20 rows, 20 lines	20	line 16 wrong	before, again	6	23569
+20 rows, 20 lines	20	line 16 wrong	now, again	6	26346
+20 rows, 20 lines	20	line 16 wrong	now	6	30524
+20 rows, 20 lines	20	line 16 wrong	before	6	25687
+20 rows, 20 lines	20	line 16 wrong	now, again	7	29840
+20 rows, 20 lines	20	line 16 wrong	before	7	30211
+20 rows, 20 lines	20	line 16 wrong	before, again	7	26472
+20 rows, 20 lines	20	line 16 wrong	now	7	31693
+20 rows, 20 lines	20	line 16 wrong	before	8	25069
+20 rows, 20 lines	20	line 16 wrong	now	8	32207
+20 rows, 20 lines	20	line 16 wrong	now, again	8	29416
+20 rows, 20 lines	20	line 16 wrong	before, again	8	25410
+20 rows, 20 lines	20	line 17 wrong, objects	before	0	216438
+20 rows, 20 lines	20	line 17 wrong, objects	now	0	229976
+20 rows, 20 lines	20	line 17 wrong	before	0	35011
+20 rows, 20 lines	20	line 17 wrong	now	0	39334
+20 rows, 20 lines	20	line 17 wrong	now, again	0	40647
+20 rows, 20 lines	20	line 17 wrong	before, again	0	34552
+20 rows, 20 lines	20	line 17 wrong	now	1	37890
+20 rows, 20 lines	20	line 17 wrong	before, again	1	34756
+20 rows, 20 lines	20	line 17 wrong	before	1	35028
+20 rows, 20 lines	20	line 17 wrong	now, again	1	38206
+20 rows, 20 lines	20	line 17 wrong	before, again	2	34762
+20 rows, 20 lines	20	line 17 wrong	now, again	2	37249
+20 rows, 20 lines	20	line 17 wrong	now	2	26906
+20 rows, 20 lines	20	line 17 wrong	before	2	24160
+20 rows, 20 lines	20	line 17 wrong	now, again	3	25952
+20 rows, 20 lines	20	line 17 wrong	before	3	23280
+20 rows, 20 lines	20	line 17 wrong	before, again	3	23287
+20 rows, 20 lines	20	line 17 wrong	now	3	26301
+20 rows, 20 lines	20	line 17 wrong	before	4	23111
+20 rows, 20 lines	20	line 17 wrong	now	4	25903
+20 rows, 20 lines	20	line 17 wrong	now, again	4	26706
+20 rows, 20 lines	20	line 17 wrong	before, again	4	23680
+20 rows, 20 lines	20	line 17 wrong	now	5	26736
+20 rows, 20 lines	20	line 17 wrong	before, again	5	23567
+20 rows, 20 lines	20	line 17 wrong	before	5	23322
+20 rows, 20 lines	20	line 17 wrong	now, again	5	26448
+20 rows, 20 lines	20	line 17 wrong	before, again	6	23598
+20 rows, 20 lines	20	line 17 wrong	now, again	6	27782
+20 rows, 20 lines	20	line 17 wrong	now	6	27724
+20 rows, 20 lines	20	line 17 wrong	before	6	23468
+20 rows, 20 lines	20	line 17 wrong	now, again	7	26931
+20 rows, 20 lines	20	line 17 wrong	before	7	23640
+20 rows, 20 lines	20	line 17 wrong	before, again	7	23627
+20 rows, 20 lines	20	line 17 wrong	now	7	27389
+20 rows, 20 lines	20	line 17 wrong	before	8	24903
+20 rows, 20 lines	20	line 17 wrong	now	8	27070
+20 rows, 20 lines	20	line 17 wrong	now, again	8	27013
+20 rows, 20 lines	20	line 17 wrong	before, again	8	24502
+20 rows, 32 lines	32	right, objects	before	0	253654
+20 rows, 32 lines	32	right, objects	now	0	272771
+20 rows, 32 lines	32	right	before	0	42531
+20 rows, 32 lines	32	right	now	0	46713
+20 rows, 32 lines	32	right	now, again	0	47833
+20 rows, 32 lines	32	right	before, again	0	42522
+20 rows, 32 lines	32	right	now	1	36666
+20 rows, 32 lines	32	right	before, again	1	28577
+20 rows, 32 lines	32	right	before	1	27496
+20 rows, 32 lines	32	right	now, again	1	30498
+20 rows, 32 lines	32	right	before, again	2	27057
+20 rows, 32 lines	32	right	now, again	2	30893
+20 rows, 32 lines	32	right	now	2	30839
+20 rows, 32 lines	32	right	before	2	27026
+20 rows, 32 lines	32	right	now, again	3	31283
+20 rows, 32 lines	32	right	before	3	27140
+20 rows, 32 lines	32	right	before, again	3	29719
+20 rows, 32 lines	32	right	now	3	31411
+20 rows, 32 lines	32	right	before	4	27459
+20 rows, 32 lines	32	right	now	4	32150
+20 rows, 32 lines	32	right	now, again	4	30717
+20 rows, 32 lines	32	right	before, again	4	27171
+20 rows, 32 lines	32	right	now	5	31080
+20 rows, 32 lines	32	right	before, again	5	27678
+20 rows, 32 lines	32	right	before	5	28223
+20 rows, 32 lines	32	right	now, again	5	31150
+20 rows, 32 lines	32	right	before, again	6	27683
+20 rows, 32 lines	32	right	now, again	6	29937
+20 rows, 32 lines	32	right	now	6	29870
+20 rows, 32 lines	32	right	before	6	26927
+20 rows, 32 lines	32	right	now, again	7	31754
+20 rows, 32 lines	32	right	before	7	28240
+20 rows, 32 lines	32	right	before, again	7	28711
+20 rows, 32 lines	32	right	now	7	31609
+20 rows, 32 lines	32	right	before	8	26615
+20 rows, 32 lines	32	right	now	8	29339
+20 rows, 32 lines	32	right	now, again	8	30903
+20 rows, 32 lines	32	right	before, again	8	27221
+200 rows, 15 lines	15	right, objects	before	0	1215152
+200 rows, 15 lines	15	right, objects	now	0	1199613
+200 rows, 15 lines	15	right	before	0	197891
+200 rows, 15 lines	15	right	now	0	203046
+200 rows, 15 lines	15	right	now, again	0	201792
+200 rows, 15 lines	15	right	before, again	0	202099
+200 rows, 15 lines	15	right	now	1	212052
+200 rows, 15 lines	15	right	before, again	1	202491
+200 rows, 15 lines	15	right	before	1	202530
+200 rows, 15 lines	15	right	now, again	1	206106
+200 rows, 15 lines	15	right	before, again	2	202231
+200 rows, 15 lines	15	right	now, again	2	207299
+200 rows, 15 lines	15	right	now	2	207210
+200 rows, 15 lines	15	right	before	2	202731
+200 rows, 15 lines	15	right	now, again	3	208124
+200 rows, 15 lines	15	right	before	3	203673
+200 rows, 15 lines	15	right	before, again	3	205584
+200 rows, 15 lines	15	right	now	3	205876
+200 rows, 15 lines	15	right	before	4	203143
+200 rows, 15 lines	15	right	now	4	209105
+200 rows, 15 lines	15	right	now, again	4	208086
+200 rows, 15 lines	15	right	before, again	4	204258
+200 rows, 15 lines	15	right	now	5	205129
+200 rows, 15 lines	15	right	before, again	5	201686
+200 rows, 15 lines	15	right	before	5	204595
+200 rows, 15 lines	15	right	now, again	5	213691
+200 rows, 15 lines	15	right	before, again	6	207541
+200 rows, 15 lines	15	right	now, again	6	150570
+200 rows, 15 lines	15	right	now	6	145215
+200 rows, 15 lines	15	right	before	6	138722
+200 rows, 15 lines	15	right	now, again	7	138513
+200 rows, 15 lines	15	right	before	7	135623
+200 rows, 15 lines	15	right	before, again	7	137848
+200 rows, 15 lines	15	right	now	7	138429
+200 rows, 15 lines	15	right	before	8	136202
+200 rows, 15 lines	15	right	now	8	145779
+200 rows, 15 lines	15	right	now, again	8	137987
+200 rows, 15 lines	15	right	before, again	8	135842
+200 rows, 16 lines	16	right, objects	before	0	1220531
+200 rows, 16 lines	16	right, objects	now	0	1274741
+200 rows, 16 lines	16	right	before	0	134195
+200 rows, 16 lines	16	right	now	0	147901
+200 rows, 16 lines	16	right	now, again	0	149466
+200 rows, 16 lines	16	right	before, again	0	133797
+200 rows, 16 lines	16	right	now	1	149039
+200 rows, 16 lines	16	right	before, again	1	135773
+200 rows, 16 lines	16	right	before	1	138429
+200 rows, 16 lines	16	right	now, again	1	151965
+200 rows, 16 lines	16	right	before, again	2	141104
+200 rows, 16 lines	16	right	now, again	2	149445
+200 rows, 16 lines	16	right	now	2	150120
+200 rows, 16 lines	16	right	before	2	139796
+200 rows, 16 lines	16	right	now, again	3	154798
+200 rows, 16 lines	16	right	before	3	148672
+200 rows, 16 lines	16	right	before, again	3	144425
+200 rows, 16 lines	16	right	now	3	159662
+200 rows, 16 lines	16	right	before	4	144718
+200 rows, 16 lines	16	right	now	4	160354
+200 rows, 16 lines	16	right	now, again	4	163376
+200 rows, 16 lines	16	right	before, again	4	146358
+200 rows, 16 lines	16	right	now	5	158554
+200 rows, 16 lines	16	right	before, again	5	142121
+200 rows, 16 lines	16	right	before	5	145251
+200 rows, 16 lines	16	right	now, again	5	157865
+200 rows, 16 lines	16	right	before, again	6	142198
+200 rows, 16 lines	16	right	now, again	6	164731
+200 rows, 16 lines	16	right	now	6	163785
+200 rows, 16 lines	16	right	before	6	146131
+200 rows, 16 lines	16	right	now, again	7	157802
+200 rows, 16 lines	16	right	before	7	140086
+200 rows, 16 lines	16	right	before, again	7	139927
+200 rows, 16 lines	16	right	now	7	157946
+200 rows, 16 lines	16	right	before	8	140835
+200 rows, 16 lines	16	right	now	8	158172
+200 rows, 16 lines	16	right	now, again	8	156425
+200 rows, 16 lines	16	right	before, again	8	140522
+200 rows, 17 lines	17	right, objects	before	0	1225309
+200 rows, 17 lines	17	right, objects	now	0	1259931
+200 rows, 17 lines	17	right	before	0	135890
+200 rows, 17 lines	17	right	now	0	146083
+200 rows, 17 lines	17	right	now, again	0	148013
+200 rows, 17 lines	17	right	before, again	0	157409
+200 rows, 17 lines	17	right	now	1	144717
+200 rows, 17 lines	17	right	before, again	1	136950
+200 rows, 17 lines	17	right	before	1	145708
+200 rows, 17 lines	17	right	now, again	1	144378
+200 rows, 17 lines	17	right	before, again	2	134963
+200 rows, 17 lines	17	right	now, again	2	147254
+200 rows, 17 lines	17	right	now	2	143361
+200 rows, 17 lines	17	right	before	2	184797
+200 rows, 17 lines	17	right	now, again	3	218643
+200 rows, 17 lines	17	right	before	3	203895
+200 rows, 17 lines	17	right	before, again	3	203500
+200 rows, 17 lines	17	right	now	3	216554
+200 rows, 17 lines	17	right	before	4	207497
+200 rows, 17 lines	17	right	now	4	229706
+200 rows, 17 lines	17	right	now, again	4	236874
+200 rows, 17 lines	17	right	before, again	4	229555
+200 rows, 17 lines	17	right	now	5	238569
+200 rows, 17 lines	17	right	before, again	5	204672
+200 rows, 17 lines	17	right	before	5	171530
+200 rows, 17 lines	17	right	now, again	5	151075
+200 rows, 17 lines	17	right	before, again	6	140442
+200 rows, 17 lines	17	right	now, again	6	148345
+200 rows, 17 lines	17	right	now	6	151039
+200 rows, 17 lines	17	right	before	6	140838
+200 rows, 17 lines	17	right	now, again	7	157771
+200 rows, 17 lines	17	right	before	7	139168
+200 rows, 17 lines	17	right	before, again	7	139232
+200 rows, 17 lines	17	right	now	7	145438
+200 rows, 17 lines	17	right	before	8	144036
+200 rows, 17 lines	17	right	now	8	153990
+200 rows, 17 lines	17	right	now, again	8	190062
+200 rows, 17 lines	17	right	before, again	8	157601
+200 rows, 18 lines	18	right, objects	before	0	1230126
+200 rows, 18 lines	18	right, objects	now	0	1264794
+200 rows, 18 lines	18	right	before	0	141064
+200 rows, 18 lines	18	right	now	0	151875
+200 rows, 18 lines	18	right	now, again	0	149315
+200 rows, 18 lines	18	right	before, again	0	154576
+200 rows, 18 lines	18	right	now	1	172623
+200 rows, 18 lines	18	right	before, again	1	144861
+200 rows, 18 lines	18	right	before	1	149736
+200 rows, 18 lines	18	right	now, again	1	154378
+200 rows, 18 lines	18	right	before, again	2	145282
+200 rows, 18 lines	18	right	now, again	2	166331
+200 rows, 18 lines	18	right	now	2	157321
+200 rows, 18 lines	18	right	before	2	169309
+200 rows, 18 lines	18	right	now, again	3	155452
+200 rows, 18 lines	18	right	before	3	148772
+200 rows, 18 lines	18	right	before, again	3	146916
+200 rows, 18 lines	18	right	now	3	217889
+200 rows, 18 lines	18	right	before	4	208664
+200 rows, 18 lines	18	right	now	4	228541
+200 rows, 18 lines	18	right	now, again	4	235276
+200 rows, 18 lines	18	right	before, again	4	204580
+200 rows, 18 lines	18	right	now	5	170833
+200 rows, 18 lines	18	right	before, again	5	147280
+200 rows, 18 lines	18	right	before	5	149159
+200 rows, 18 lines	18	right	now, again	5	171044
+200 rows, 18 lines	18	right	before, again	6	146193
+200 rows, 18 lines	18	right	now, again	6	162444
+200 rows, 18 lines	18	right	now	6	167172
+200 rows, 18 lines	18	right	before	6	150481
+200 rows, 18 lines	18	right	now, again	7	161722
+200 rows, 18 lines	18	right	before	7	148773
+200 rows, 18 lines	18	right	before, again	7	145555
+200 rows, 18 lines	18	right	now	7	159555
+200 rows, 18 lines	18	right	before	8	152556
+200 rows, 18 lines	18	right	now	8	166730
+200 rows, 18 lines	18	right	now, again	8	197433
+200 rows, 18 lines	18	right	before, again	8	161615
+200 rows, 20 lines	20	line 14 wrong, objects	before	0	1213802
+200 rows, 20 lines	20	line 14 wrong, objects	now	0	643233
+200 rows, 20 lines	20	line 14 wrong	before	0	135249
+200 rows, 20 lines	20	line 14 wrong	now	0	76686
+200 rows, 20 lines	20	line 14 wrong	now, again	0	76252
+200 rows, 20 lines	20	line 14 wrong	before, again	0	138272
+200 rows, 20 lines	20	line 14 wrong	now	1	76819
+200 rows, 20 lines	20	line 14 wrong	before, again	1	136658
+200 rows, 20 lines	20	line 14 wrong	before	1	131212
+200 rows, 20 lines	20	line 14 wrong	now, again	1	76240
+200 rows, 20 lines	20	line 14 wrong	before, again	2	133176
+200 rows, 20 lines	20	line 14 wrong	now, again	2	75591
+200 rows, 20 lines	20	line 14 wrong	now	2	75639
+200 rows, 20 lines	20	line 14 wrong	before	2	140352
+200 rows, 20 lines	20	line 14 wrong	now, again	3	76834
+200 rows, 20 lines	20	line 14 wrong	before	3	136599
+200 rows, 20 lines	20	line 14 wrong	before, again	3	140786
+200 rows, 20 lines	20	line 14 wrong	now	3	76098
+200 rows, 20 lines	20	line 14 wrong	before	4	134643
+200 rows, 20 lines	20	line 14 wrong	now	4	75797
+200 rows, 20 lines	20	line 14 wrong	now, again	4	76111
+200 rows, 20 lines	20	line 14 wrong	before, again	4	132202
+200 rows, 20 lines	20	line 14 wrong	now	5	78849
+200 rows, 20 lines	20	line 14 wrong	before, again	5	135569
+200 rows, 20 lines	20	line 14 wrong	before	5	133220
+200 rows, 20 lines	20	line 14 wrong	now, again	5	76559
+200 rows, 20 lines	20	line 14 wrong	before, again	6	136829
+200 rows, 20 lines	20	line 14 wrong	now, again	6	78717
+200 rows, 20 lines	20	line 14 wrong	now	6	74628
+200 rows, 20 lines	20	line 14 wrong	before	6	134991
+200 rows, 20 lines	20	line 14 wrong	now, again	7	76400
+200 rows, 20 lines	20	line 14 wrong	before	7	140785
+200 rows, 20 lines	20	line 14 wrong	before, again	7	135570
+200 rows, 20 lines	20	line 14 wrong	now	7	74922
+200 rows, 20 lines	20	line 14 wrong	before	8	133111
+200 rows, 20 lines	20	line 14 wrong	now	8	75718
+200 rows, 20 lines	20	line 14 wrong	now, again	8	76077
+200 rows, 20 lines	20	line 14 wrong	before, again	8	133418
+200 rows, 20 lines	20	line 15 wrong, objects	before	0	1217384
+200 rows, 20 lines	20	line 15 wrong, objects	now	0	685314
+200 rows, 20 lines	20	line 15 wrong	before	0	137805
+200 rows, 20 lines	20	line 15 wrong	now	0	83113
+200 rows, 20 lines	20	line 15 wrong	now, again	0	80946
+200 rows, 20 lines	20	line 15 wrong	before, again	0	136091
+200 rows, 20 lines	20	line 15 wrong	now	1	82853
+200 rows, 20 lines	20	line 15 wrong	before, again	1	138504
+200 rows, 20 lines	20	line 15 wrong	before	1	138148
+200 rows, 20 lines	20	line 15 wrong	now, again	1	82762
+200 rows, 20 lines	20	line 15 wrong	before, again	2	133825
+200 rows, 20 lines	20	line 15 wrong	now, again	2	79476
+200 rows, 20 lines	20	line 15 wrong	now	2	84701
+200 rows, 20 lines	20	line 15 wrong	before	2	135776
+200 rows, 20 lines	20	line 15 wrong	now, again	3	80197
+200 rows, 20 lines	20	line 15 wrong	before	3	133747
+200 rows, 20 lines	20	line 15 wrong	before, again	3	133429
+200 rows, 20 lines	20	line 15 wrong	now	3	88274
+200 rows, 20 lines	20	line 15 wrong	before	4	155696
+200 rows, 20 lines	20	line 15 wrong	now	4	85099
+200 rows, 20 lines	20	line 15 wrong	now, again	4	79346
+200 rows, 20 lines	20	line 15 wrong	before, again	4	137155
+200 rows, 20 lines	20	line 15 wrong	now	5	79192
+200 rows, 20 lines	20	line 15 wrong	before, again	5	129952
+200 rows, 20 lines	20	line 15 wrong	before	5	141847
+200 rows, 20 lines	20	line 15 wrong	now, again	5	80584
+200 rows, 20 lines	20	line 15 wrong	before, again	6	137379
+200 rows, 20 lines	20	line 15 wrong	now, again	6	81594
+200 rows, 20 lines	20	line 15 wrong	now	6	79849
+200 rows, 20 lines	20	line 15 wrong	before	6	139914
+200 rows, 20 lines	20	line 15 wrong	now, again	7	80062
+200 rows, 20 lines	20	line 15 wrong	before	7	129911
+200 rows, 20 lines	20	line 15 wrong	before, again	7	137052
+200 rows, 20 lines	20	line 15 wrong	now	7	85076
+200 rows, 20 lines	20	line 15 wrong	before	8	140036
+200 rows, 20 lines	20	line 15 wrong	now	8	79676
+200 rows, 20 lines	20	line 15 wrong	now, again	8	77365
+200 rows, 20 lines	20	line 15 wrong	before, again	8	133264
+200 rows, 20 lines	20	line 16 wrong, objects	before	0	1220956
+200 rows, 20 lines	20	line 16 wrong, objects	now	0	1257374
+200 rows, 20 lines	20	line 16 wrong	before	0	134435
+200 rows, 20 lines	20	line 16 wrong	now	0	145074
+200 rows, 20 lines	20	line 16 wrong	now, again	0	143154
+200 rows, 20 lines	20	line 16 wrong	before, again	0	132841
+200 rows, 20 lines	20	line 16 wrong	now	1	149787
+200 rows, 20 lines	20	line 16 wrong	before, again	1	135600
+200 rows, 20 lines	20	line 16 wrong	before	1	134811
+200 rows, 20 lines	20	line 16 wrong	now, again	1	151864
+200 rows, 20 lines	20	line 16 wrong	before, again	2	134519
+200 rows, 20 lines	20	line 16 wrong	now, again	2	147262
+200 rows, 20 lines	20	line 16 wrong	now	2	144256
+200 rows, 20 lines	20	line 16 wrong	before	2	147403
+200 rows, 20 lines	20	line 16 wrong	now, again	3	147561
+200 rows, 20 lines	20	line 16 wrong	before	3	136140
+200 rows, 20 lines	20	line 16 wrong	before, again	3	139931
+200 rows, 20 lines	20	line 16 wrong	now	3	149851
+200 rows, 20 lines	20	line 16 wrong	before	4	133918
+200 rows, 20 lines	20	line 16 wrong	now	4	142885
+200 rows, 20 lines	20	line 16 wrong	now, again	4	149235
+200 rows, 20 lines	20	line 16 wrong	before, again	4	136382
+200 rows, 20 lines	20	line 16 wrong	now	5	141093
+200 rows, 20 lines	20	line 16 wrong	before, again	5	133840
+200 rows, 20 lines	20	line 16 wrong	before	5	136010
+200 rows, 20 lines	20	line 16 wrong	now, again	5	143603
+200 rows, 20 lines	20	line 16 wrong	before, again	6	133204
+200 rows, 20 lines	20	line 16 wrong	now, again	6	149588
+200 rows, 20 lines	20	line 16 wrong	now	6	146325
+200 rows, 20 lines	20	line 16 wrong	before	6	136590
+200 rows, 20 lines	20	line 16 wrong	now, again	7	143856
+200 rows, 20 lines	20	line 16 wrong	before	7	134721
+200 rows, 20 lines	20	line 16 wrong	before, again	7	136965
+200 rows, 20 lines	20	line 16 wrong	now	7	147484
+200 rows, 20 lines	20	line 16 wrong	before	8	139758
+200 rows, 20 lines	20	line 16 wrong	now	8	148138
+200 rows, 20 lines	20	line 16 wrong	now, again	8	144850
+200 rows, 20 lines	20	line 16 wrong	before, again	8	134681
+200 rows, 20 lines	20	line 17 wrong, objects	before	0	1224564
+200 rows, 20 lines	20	line 17 wrong, objects	now	0	1260982
+200 rows, 20 lines	20	line 17 wrong	before	0	134707
+200 rows, 20 lines	20	line 17 wrong	now	0	147427
+200 rows, 20 lines	20	line 17 wrong	now, again	0	144205
+200 rows, 20 lines	20	line 17 wrong	before, again	0	134570
+200 rows, 20 lines	20	line 17 wrong	now	1	147583
+200 rows, 20 lines	20	line 17 wrong	before, again	1	136515
+200 rows, 20 lines	20	line 17 wrong	before	1	136614
+200 rows, 20 lines	20	line 17 wrong	now, again	1	164122
+200 rows, 20 lines	20	line 17 wrong	before, again	2	138199
+200 rows, 20 lines	20	line 17 wrong	now, again	2	152529
+200 rows, 20 lines	20	line 17 wrong	now	2	155822
+200 rows, 20 lines	20	line 17 wrong	before	2	156214
+200 rows, 20 lines	20	line 17 wrong	now, again	3	148867
+200 rows, 20 lines	20	line 17 wrong	before	3	136780
+200 rows, 20 lines	20	line 17 wrong	before, again	3	136042
+200 rows, 20 lines	20	line 17 wrong	now	3	146524
+200 rows, 20 lines	20	line 17 wrong	before	4	139803
+200 rows, 20 lines	20	line 17 wrong	now	4	160313
+200 rows, 20 lines	20	line 17 wrong	now, again	4	160058
+200 rows, 20 lines	20	line 17 wrong	before, again	4	149316
+200 rows, 20 lines	20	line 17 wrong	now	5	160520
+200 rows, 20 lines	20	line 17 wrong	before, again	5	162478
+200 rows, 20 lines	20	line 17 wrong	before	5	148442
+200 rows, 20 lines	20	line 17 wrong	now, again	5	157389
+200 rows, 20 lines	20	line 17 wrong	before, again	6	141764
+200 rows, 20 lines	20	line 17 wrong	now, again	6	154678
+200 rows, 20 lines	20	line 17 wrong	now	6	157950
+200 rows, 20 lines	20	line 17 wrong	before	6	157168
+200 rows, 20 lines	20	line 17 wrong	now, again	7	155396
+200 rows, 20 lines	20	line 17 wrong	before	7	141576
+200 rows, 20 lines	20	line 17 wrong	before, again	7	148792
+200 rows, 20 lines	20	line 17 wrong	now	7	163828
+200 rows, 20 lines	20	line 17 wrong	before	8	137864
+200 rows, 20 lines	20	line 17 wrong	now	8	147282
+200 rows, 20 lines	20	line 17 wrong	now, again	8	154784
+200 rows, 20 lines	20	line 17 wrong	before, again	8	140424
+200 rows, 32 lines	32	right, objects	before	0	1298302
+200 rows, 32 lines	32	right, objects	now	0	1331985
+200 rows, 32 lines	32	right	before	0	145452
+200 rows, 32 lines	32	right	now	0	163197
+200 rows, 32 lines	32	right	now, again	0	156032
+200 rows, 32 lines	32	right	before, again	0	148035
+200 rows, 32 lines	32	right	now	1	159631
+200 rows, 32 lines	32	right	before, again	1	150723
+200 rows, 32 lines	32	right	before	1	148441
+200 rows, 32 lines	32	right	now, again	1	156847
+200 rows, 32 lines	32	right	before, again	2	153387
+200 rows, 32 lines	32	right	now, again	2	157029
+200 rows, 32 lines	32	right	now	2	160701
+200 rows, 32 lines	32	right	before	2	146427
+200 rows, 32 lines	32	right	now, again	3	154965
+200 rows, 32 lines	32	right	before	3	146273
+200 rows, 32 lines	32	right	before, again	3	150758
+200 rows, 32 lines	32	right	now	3	168086
+200 rows, 32 lines	32	right	before	4	157963
+200 rows, 32 lines	32	right	now	4	164610
+200 rows, 32 lines	32	right	now, again	4	157936
+200 rows, 32 lines	32	right	before, again	4	145582
+200 rows, 32 lines	32	right	now	5	169063
+200 rows, 32 lines	32	right	before, again	5	162701
+200 rows, 32 lines	32	right	before	5	148384
+200 rows, 32 lines	32	right	now, again	5	160126
+200 rows, 32 lines	32	right	before, again	6	145901
+200 rows, 32 lines	32	right	now, again	6	163589
+200 rows, 32 lines	32	right	now	6	158050
+200 rows, 32 lines	32	right	before	6	157890
+200 rows, 32 lines	32	right	now, again	7	159876
+200 rows, 32 lines	32	right	before	7	155631
+200 rows, 32 lines	32	right	before, again	7	155686
+200 rows, 32 lines	32	right	now	7	162062
+200 rows, 32 lines	32	right	before	8	174146
+200 rows, 32 lines	32	right	now	8	165586
+200 rows, 32 lines	32	right	now, again	8	156907
+200 rows, 32 lines	32	right	before, again	8	150004
+1000 rows, 15 lines	15	right, objects	before	0	5674047
+1000 rows, 15 lines	15	right, objects	now	0	5530388
+1000 rows, 15 lines	15	right	before	0	807601
+1000 rows, 15 lines	15	right	now	0	923500
+1000 rows, 15 lines	15	right	now, again	0	916251
+1000 rows, 15 lines	15	right	before, again	0	939082
+1000 rows, 15 lines	15	right	now	1	908196
+1000 rows, 15 lines	15	right	before, again	1	927801
+1000 rows, 15 lines	15	right	before	1	919152
+1000 rows, 15 lines	15	right	now, again	1	895129
+1000 rows, 15 lines	15	right	before, again	2	907606
+1000 rows, 15 lines	15	right	now, again	2	892887
+1000 rows, 15 lines	15	right	now	2	772807
+1000 rows, 15 lines	15	right	before	2	728856
+1000 rows, 15 lines	15	right	now, again	3	643117
+1000 rows, 15 lines	15	right	before	3	705666
+1000 rows, 15 lines	15	right	before, again	3	716167
+1000 rows, 15 lines	15	right	now	3	681684
+1000 rows, 15 lines	15	right	before	4	708635
+1000 rows, 15 lines	15	right	now	4	705605
+1000 rows, 15 lines	15	right	now, again	4	736952
+1000 rows, 15 lines	15	right	before, again	4	891262
+1000 rows, 15 lines	15	right	now	5	773277
+1000 rows, 15 lines	15	right	before, again	5	791394
+1000 rows, 15 lines	15	right	before	5	742909
+1000 rows, 15 lines	15	right	now, again	5	714739
+1000 rows, 15 lines	15	right	before, again	6	707308
+1000 rows, 15 lines	15	right	now, again	6	711213
+1000 rows, 15 lines	15	right	now	6	1065985
+1000 rows, 15 lines	15	right	before	6	1132808
+1000 rows, 15 lines	15	right	now, again	7	850200
+1000 rows, 15 lines	15	right	before	7	743213
+1000 rows, 15 lines	15	right	before, again	7	713358
+1000 rows, 15 lines	15	right	now	7	671431
+1000 rows, 15 lines	15	right	before	8	731022
+1000 rows, 15 lines	15	right	now	8	720678
+1000 rows, 15 lines	15	right	now, again	8	682368
+1000 rows, 15 lines	15	right	before, again	8	719730
+1000 rows, 16 lines	16	right, objects	before	0	5679695
+1000 rows, 16 lines	16	right, objects	now	0	5811548
+1000 rows, 16 lines	16	right	before	0	686969
+1000 rows, 16 lines	16	right	now	0	771448
+1000 rows, 16 lines	16	right	now, again	0	852047
+1000 rows, 16 lines	16	right	before, again	0	716550
+1000 rows, 16 lines	16	right	now	1	772656
+1000 rows, 16 lines	16	right	before, again	1	878747
+1000 rows, 16 lines	16	right	before	1	993257
+1000 rows, 16 lines	16	right	now, again	1	1023445
+1000 rows, 16 lines	16	right	before, again	2	995058
+1000 rows, 16 lines	16	right	now, again	2	953083
+1000 rows, 16 lines	16	right	now	2	754956
+1000 rows, 16 lines	16	right	before	2	1040812
+1000 rows, 16 lines	16	right	now, again	3	1099806
+1000 rows, 16 lines	16	right	before	3	1061226
+1000 rows, 16 lines	16	right	before, again	3	798994
+1000 rows, 16 lines	16	right	now	3	754072
+1000 rows, 16 lines	16	right	before	4	817375
+1000 rows, 16 lines	16	right	now	4	934414
+1000 rows, 16 lines	16	right	now, again	4	722171
+1000 rows, 16 lines	16	right	before, again	4	720192
+1000 rows, 16 lines	16	right	now	5	807609
+1000 rows, 16 lines	16	right	before, again	5	687548
+1000 rows, 16 lines	16	right	before	5	705136
+1000 rows, 16 lines	16	right	now, again	5	732963
+1000 rows, 16 lines	16	right	before, again	6	643825
+1000 rows, 16 lines	16	right	now, again	6	735822
+1000 rows, 16 lines	16	right	now	6	728605
+1000 rows, 16 lines	16	right	before	6	702574
+1000 rows, 16 lines	16	right	now, again	7	750585
+1000 rows, 16 lines	16	right	before	7	706066
+1000 rows, 16 lines	16	right	before, again	7	687368
+1000 rows, 16 lines	16	right	now	7	738932
+1000 rows, 16 lines	16	right	before	8	708958
+1000 rows, 16 lines	16	right	now	8	785138
+1000 rows, 16 lines	16	right	now, again	8	770706
+1000 rows, 16 lines	16	right	before, again	8	732304
+1000 rows, 17 lines	17	right, objects	before	0	5684714
+1000 rows, 17 lines	17	right, objects	now	0	5715156
+1000 rows, 17 lines	17	right	before	0	745061
+1000 rows, 17 lines	17	right	now	0	772296
+1000 rows, 17 lines	17	right	now, again	0	726929
+1000 rows, 17 lines	17	right	before, again	0	860455
+1000 rows, 17 lines	17	right	now	1	1034859
+1000 rows, 17 lines	17	right	before, again	1	1037540
+1000 rows, 17 lines	17	right	before	1	1032902
+1000 rows, 17 lines	17	right	now, again	1	1047640
+1000 rows, 17 lines	17	right	before, again	2	1021849
+1000 rows, 17 lines	17	right	now, again	2	1047995
+1000 rows, 17 lines	17	right	now	2	1038605
+1000 rows, 17 lines	17	right	before	2	1026658
+1000 rows, 17 lines	17	right	now, again	3	1028142
+1000 rows, 17 lines	17	right	before	3	1078267
+1000 rows, 17 lines	17	right	before, again	3	1016776
+1000 rows, 17 lines	17	right	now	3	895086
+1000 rows, 17 lines	17	right	before	4	644322
+1000 rows, 17 lines	17	right	now	4	673516
+1000 rows, 17 lines	17	right	now, again	4	661886
+1000 rows, 17 lines	17	right	before, again	4	668563
+1000 rows, 17 lines	17	right	now	5	676796
+1000 rows, 17 lines	17	right	before, again	5	630413
+1000 rows, 17 lines	17	right	before	5	660209
+1000 rows, 17 lines	17	right	now, again	5	660871
+1000 rows, 17 lines	17	right	before, again	6	644452
+1000 rows, 17 lines	17	right	now, again	6	696549
+1000 rows, 17 lines	17	right	now	6	712264
+1000 rows, 17 lines	17	right	before	6	765339
+1000 rows, 17 lines	17	right	now, again	7	919695
+1000 rows, 17 lines	17	right	before	7	936831
+1000 rows, 17 lines	17	right	before, again	7	740600
+1000 rows, 17 lines	17	right	now	7	671299
+1000 rows, 17 lines	17	right	before	8	669894
+1000 rows, 17 lines	17	right	now	8	722212
+1000 rows, 17 lines	17	right	now, again	8	718698
+1000 rows, 17 lines	17	right	before, again	8	698939
+1000 rows, 18 lines	18	right, objects	before	0	5689776
+1000 rows, 18 lines	18	right, objects	now	0	5720281
+1000 rows, 18 lines	18	right	before	0	702668
+1000 rows, 18 lines	18	right	now	0	675171
+1000 rows, 18 lines	18	right	now, again	0	661258
+1000 rows, 18 lines	18	right	before, again	0	693360
+1000 rows, 18 lines	18	right	now	1	660089
+1000 rows, 18 lines	18	right	before, again	1	640376
+1000 rows, 18 lines	18	right	before	1	679452
+1000 rows, 18 lines	18	right	now, again	1	674323
+1000 rows, 18 lines	18	right	before, again	2	659992
+1000 rows, 18 lines	18	right	now, again	2	693480
+1000 rows, 18 lines	18	right	now	2	662713
+1000 rows, 18 lines	18	right	before	2	653721
+1000 rows, 18 lines	18	right	now, again	3	788049
+1000 rows, 18 lines	18	right	before	3	674470
+1000 rows, 18 lines	18	right	before, again	3	646377
+1000 rows, 18 lines	18	right	now	3	705372
+1000 rows, 18 lines	18	right	before	4	854356
+1000 rows, 18 lines	18	right	now	4	1023856
+1000 rows, 18 lines	18	right	now, again	4	955218
+1000 rows, 18 lines	18	right	before, again	4	828554
+1000 rows, 18 lines	18	right	now	5	672922
+1000 rows, 18 lines	18	right	before, again	5	666322
+1000 rows, 18 lines	18	right	before	5	670794
+1000 rows, 18 lines	18	right	now, again	5	664378
+1000 rows, 18 lines	18	right	before, again	6	659907
+1000 rows, 18 lines	18	right	now, again	6	695992
+1000 rows, 18 lines	18	right	now	6	710294
+1000 rows, 18 lines	18	right	before	6	722898
+1000 rows, 18 lines	18	right	now, again	7	789960
+1000 rows, 18 lines	18	right	before	7	755536
+1000 rows, 18 lines	18	right	before, again	7	695813
+1000 rows, 18 lines	18	right	now	7	701364
+1000 rows, 18 lines	18	right	before	8	713821
+1000 rows, 18 lines	18	right	now	8	695272
+1000 rows, 18 lines	18	right	now, again	8	686927
+1000 rows, 18 lines	18	right	before, again	8	697346
+1000 rows, 20 lines	20	line 14 wrong, objects	before	0	5672434
+1000 rows, 20 lines	20	line 14 wrong, objects	now	0	643233
+1000 rows, 20 lines	20	line 14 wrong	before	0	1066085
+1000 rows, 20 lines	20	line 14 wrong	now	0	121990
+1000 rows, 20 lines	20	line 14 wrong	now, again	0	121560
+1000 rows, 20 lines	20	line 14 wrong	before, again	0	851009
+1000 rows, 20 lines	20	line 14 wrong	now	1	85220
+1000 rows, 20 lines	20	line 14 wrong	before, again	1	674090
+1000 rows, 20 lines	20	line 14 wrong	before	1	762187
+1000 rows, 20 lines	20	line 14 wrong	now, again	1	77477
+1000 rows, 20 lines	20	line 14 wrong	before, again	2	654405
+1000 rows, 20 lines	20	line 14 wrong	now, again	2	75689
+1000 rows, 20 lines	20	line 14 wrong	now	2	75284
+1000 rows, 20 lines	20	line 14 wrong	before	2	670188
+1000 rows, 20 lines	20	line 14 wrong	now, again	3	76798
+1000 rows, 20 lines	20	line 14 wrong	before	3	642233
+1000 rows, 20 lines	20	line 14 wrong	before, again	3	674532
+1000 rows, 20 lines	20	line 14 wrong	now	3	78644
+1000 rows, 20 lines	20	line 14 wrong	before	4	679939
+1000 rows, 20 lines	20	line 14 wrong	now	4	75535
+1000 rows, 20 lines	20	line 14 wrong	now, again	4	77092
+1000 rows, 20 lines	20	line 14 wrong	before, again	4	662181
+1000 rows, 20 lines	20	line 14 wrong	now	5	78252
+1000 rows, 20 lines	20	line 14 wrong	before, again	5	635900
+1000 rows, 20 lines	20	line 14 wrong	before	5	683439
+1000 rows, 20 lines	20	line 14 wrong	now, again	5	75717
+1000 rows, 20 lines	20	line 14 wrong	before, again	6	695250
+1000 rows, 20 lines	20	line 14 wrong	now, again	6	78086
+1000 rows, 20 lines	20	line 14 wrong	now	6	76688
+1000 rows, 20 lines	20	line 14 wrong	before	6	649483
+1000 rows, 20 lines	20	line 14 wrong	now, again	7	75441
+1000 rows, 20 lines	20	line 14 wrong	before	7	636611
+1000 rows, 20 lines	20	line 14 wrong	before, again	7	748164
+1000 rows, 20 lines	20	line 14 wrong	now	7	84437
+1000 rows, 20 lines	20	line 14 wrong	before	8	974928
+1000 rows, 20 lines	20	line 14 wrong	now	8	114192
+1000 rows, 20 lines	20	line 14 wrong	now, again	8	111055
+1000 rows, 20 lines	20	line 14 wrong	before, again	8	716280
+1000 rows, 20 lines	20	line 15 wrong, objects	before	0	5676261
+1000 rows, 20 lines	20	line 15 wrong, objects	now	0	685314
+1000 rows, 20 lines	20	line 15 wrong	before	0	648770
+1000 rows, 20 lines	20	line 15 wrong	now	0	92745
+1000 rows, 20 lines	20	line 15 wrong	now, again	0	117062
+1000 rows, 20 lines	20	line 15 wrong	before, again	0	802621
+1000 rows, 20 lines	20	line 15 wrong	now	1	84459
+1000 rows, 20 lines	20	line 15 wrong	before, again	1	646006
+1000 rows, 20 lines	20	line 15 wrong	before	1	649391
+1000 rows, 20 lines	20	line 15 wrong	now, again	1	83271
+1000 rows, 20 lines	20	line 15 wrong	before, again	2	632816
+1000 rows, 20 lines	20	line 15 wrong	now, again	2	81806
+1000 rows, 20 lines	20	line 15 wrong	now	2	78604
+1000 rows, 20 lines	20	line 15 wrong	before	2	629020
+1000 rows, 20 lines	20	line 15 wrong	now, again	3	102172
+1000 rows, 20 lines	20	line 15 wrong	before	3	654244
+1000 rows, 20 lines	20	line 15 wrong	before, again	3	635979
+1000 rows, 20 lines	20	line 15 wrong	now	3	80164
+1000 rows, 20 lines	20	line 15 wrong	before	4	633233
+1000 rows, 20 lines	20	line 15 wrong	now	4	108607
+1000 rows, 20 lines	20	line 15 wrong	now, again	4	94548
+1000 rows, 20 lines	20	line 15 wrong	before, again	4	735736
+1000 rows, 20 lines	20	line 15 wrong	now	5	98477
+1000 rows, 20 lines	20	line 15 wrong	before, again	5	719511
+1000 rows, 20 lines	20	line 15 wrong	before	5	704071
+1000 rows, 20 lines	20	line 15 wrong	now, again	5	89072
+1000 rows, 20 lines	20	line 15 wrong	before, again	6	704775
+1000 rows, 20 lines	20	line 15 wrong	now, again	6	87793
+1000 rows, 20 lines	20	line 15 wrong	now	6	85375
+1000 rows, 20 lines	20	line 15 wrong	before	6	684736
+1000 rows, 20 lines	20	line 15 wrong	now, again	7	88732
+1000 rows, 20 lines	20	line 15 wrong	before	7	687837
+1000 rows, 20 lines	20	line 15 wrong	before, again	7	718720
+1000 rows, 20 lines	20	line 15 wrong	now	7	86728
+1000 rows, 20 lines	20	line 15 wrong	before	8	710803
+1000 rows, 20 lines	20	line 15 wrong	now	8	87319
+1000 rows, 20 lines	20	line 15 wrong	now, again	8	85705
+1000 rows, 20 lines	20	line 15 wrong	before, again	8	788908
+1000 rows, 20 lines	20	line 16 wrong, objects	before	0	5680082
+1000 rows, 20 lines	20	line 16 wrong, objects	now	0	5712578
+1000 rows, 20 lines	20	line 16 wrong	before	0	644715
+1000 rows, 20 lines	20	line 16 wrong	now	0	679354
+1000 rows, 20 lines	20	line 16 wrong	now, again	0	660724
+1000 rows, 20 lines	20	line 16 wrong	before, again	0	638120
+1000 rows, 20 lines	20	line 16 wrong	now	1	681694
+1000 rows, 20 lines	20	line 16 wrong	before, again	1	646718
+1000 rows, 20 lines	20	line 16 wrong	before	1	637395
+1000 rows, 20 lines	20	line 16 wrong	now, again	1	661720
+1000 rows, 20 lines	20	line 16 wrong	before, again	2	632094
+1000 rows, 20 lines	20	line 16 wrong	now, again	2	635874
+1000 rows, 20 lines	20	line 16 wrong	now	2	661584
+1000 rows, 20 lines	20	line 16 wrong	before	2	728482
+1000 rows, 20 lines	20	line 16 wrong	now, again	3	643730
+1000 rows, 20 lines	20	line 16 wrong	before	3	665130
+1000 rows, 20 lines	20	line 16 wrong	before, again	3	634297
+1000 rows, 20 lines	20	line 16 wrong	now	3	647184
+1000 rows, 20 lines	20	line 16 wrong	before	4	662653
+1000 rows, 20 lines	20	line 16 wrong	now	4	650538
+1000 rows, 20 lines	20	line 16 wrong	now, again	4	645958
+1000 rows, 20 lines	20	line 16 wrong	before, again	4	651579
+1000 rows, 20 lines	20	line 16 wrong	now	5	643683
+1000 rows, 20 lines	20	line 16 wrong	before, again	5	655201
+1000 rows, 20 lines	20	line 16 wrong	before	5	627926
+1000 rows, 20 lines	20	line 16 wrong	now, again	5	638179
+1000 rows, 20 lines	20	line 16 wrong	before, again	6	663264
+1000 rows, 20 lines	20	line 16 wrong	now, again	6	648599
+1000 rows, 20 lines	20	line 16 wrong	now	6	633547
+1000 rows, 20 lines	20	line 16 wrong	before	6	663138
+1000 rows, 20 lines	20	line 16 wrong	now, again	7	641952
+1000 rows, 20 lines	20	line 16 wrong	before	7	646413
+1000 rows, 20 lines	20	line 16 wrong	before, again	7	659598
+1000 rows, 20 lines	20	line 16 wrong	now	7	657888
+1000 rows, 20 lines	20	line 16 wrong	before	8	807341
+1000 rows, 20 lines	20	line 16 wrong	now	8	938696
+1000 rows, 20 lines	20	line 16 wrong	now, again	8	673236
+1000 rows, 20 lines	20	line 16 wrong	before, again	8	650793
+1000 rows, 20 lines	20	line 17 wrong, objects	before	0	5683936
+1000 rows, 20 lines	20	line 17 wrong, objects	now	0	5716436
+1000 rows, 20 lines	20	line 17 wrong	before	0	654418
+1000 rows, 20 lines	20	line 17 wrong	now	0	658756
+1000 rows, 20 lines	20	line 17 wrong	now, again	0	645348
+1000 rows, 20 lines	20	line 17 wrong	before, again	0	658146
+1000 rows, 20 lines	20	line 17 wrong	now	1	664016
+1000 rows, 20 lines	20	line 17 wrong	before, again	1	683124
+1000 rows, 20 lines	20	line 17 wrong	before	1	662373
+1000 rows, 20 lines	20	line 17 wrong	now, again	1	659860
+1000 rows, 20 lines	20	line 17 wrong	before, again	2	658914
+1000 rows, 20 lines	20	line 17 wrong	now, again	2	686438
+1000 rows, 20 lines	20	line 17 wrong	now	2	651447
+1000 rows, 20 lines	20	line 17 wrong	before	2	663716
+1000 rows, 20 lines	20	line 17 wrong	now, again	3	672095
+1000 rows, 20 lines	20	line 17 wrong	before	3	652953
+1000 rows, 20 lines	20	line 17 wrong	before, again	3	682091
+1000 rows, 20 lines	20	line 17 wrong	now	3	683666
+1000 rows, 20 lines	20	line 17 wrong	before	4	651682
+1000 rows, 20 lines	20	line 17 wrong	now	4	676989
+1000 rows, 20 lines	20	line 17 wrong	now, again	4	695282
+1000 rows, 20 lines	20	line 17 wrong	before, again	4	653892
+1000 rows, 20 lines	20	line 17 wrong	now	5	670553
+1000 rows, 20 lines	20	line 17 wrong	before, again	5	668438
+1000 rows, 20 lines	20	line 17 wrong	before	5	659198
+1000 rows, 20 lines	20	line 17 wrong	now, again	5	667867
+1000 rows, 20 lines	20	line 17 wrong	before, again	6	667568
+1000 rows, 20 lines	20	line 17 wrong	now, again	6	693015
+1000 rows, 20 lines	20	line 17 wrong	now	6	673589
+1000 rows, 20 lines	20	line 17 wrong	before	6	665647
+1000 rows, 20 lines	20	line 17 wrong	now, again	7	673282
+1000 rows, 20 lines	20	line 17 wrong	before	7	652895
+1000 rows, 20 lines	20	line 17 wrong	before, again	7	748342
+1000 rows, 20 lines	20	line 17 wrong	now	7	735490
+1000 rows, 20 lines	20	line 17 wrong	before	8	758955
+1000 rows, 20 lines	20	line 17 wrong	now	8	761601
+1000 rows, 20 lines	20	line 17 wrong	now, again	8	699334
+1000 rows, 20 lines	20	line 17 wrong	before, again	8	639291
+1000 rows, 32 lines	32	right, objects	before	0	5766268
+1000 rows, 32 lines	32	right, objects	now	0	5793660
+1000 rows, 32 lines	32	right	before	0	710160
+1000 rows, 32 lines	32	right	now	0	683239
+1000 rows, 32 lines	32	right	now, again	0	685115
+1000 rows, 32 lines	32	right	before, again	0	694972
+1000 rows, 32 lines	32	right	now	1	674616
+1000 rows, 32 lines	32	right	before, again	1	661934
+1000 rows, 32 lines	32	right	before	1	692729
+1000 rows, 32 lines	32	right	now, again	1	677619
+1000 rows, 32 lines	32	right	before, again	2	660025
+1000 rows, 32 lines	32	right	now, again	2	695473
+1000 rows, 32 lines	32	right	now	2	668243
+1000 rows, 32 lines	32	right	before	2	671508
+1000 rows, 32 lines	32	right	now, again	3	698547
+1000 rows, 32 lines	32	right	before	3	672125
+1000 rows, 32 lines	32	right	before, again	3	693063
+1000 rows, 32 lines	32	right	now	3	700883
+1000 rows, 32 lines	32	right	before	4	660069
+1000 rows, 32 lines	32	right	now	4	679887
+1000 rows, 32 lines	32	right	now, again	4	708128
+1000 rows, 32 lines	32	right	before, again	4	670895
+1000 rows, 32 lines	32	right	now	5	669055
+1000 rows, 32 lines	32	right	before, again	5	695036
+1000 rows, 32 lines	32	right	before	5	670410
+1000 rows, 32 lines	32	right	now, again	5	665898
+1000 rows, 32 lines	32	right	before, again	6	688673
+1000 rows, 32 lines	32	right	now, again	6	676858
+1000 rows, 32 lines	32	right	now	6	672884
+1000 rows, 32 lines	32	right	before	6	709066
+1000 rows, 32 lines	32	right	now, again	7	684243
+1000 rows, 32 lines	32	right	before	7	659619
+1000 rows, 32 lines	32	right	before, again	7	690310
+1000 rows, 32 lines	32	right	now	7	677787
+1000 rows, 32 lines	32	right	before	8	718794
+1000 rows, 32 lines	32	right	now	8	706130
+1000 rows, 32 lines	32	right	now, again	8	689975
+1000 rows, 32 lines	32	right	before, again	8	671383

@@ -1,0 +1,20 @@
+1. One command, cut after every character. Each restart ends with the rows of the search, in order
+  commands: 126
+  cuts: 12420
+  cuts inside a line: 11538
+  boundaries: 882
+  boundaries after a page without rows: 399
+  boundaries before the first page of the command: 252
+  restarts: 3528
+2. Any number of stops. Each screen has the rows of the search, in order
+  processes: 1410
+  outputs that were cut: 1382
+  searches: 400
+3. Another number than the one on the screen. Each reply is as forecast
+  too small: rows come twice, and nothing is noticed: 969
+  the right number: 10
+  wrong, but no row between the two numbers: the same rows: 304
+  too large: rows are lost, and nothing is noticed: 359
+  after the end: no such number, and nothing is shown: 20
+   The number of a cut line, without its last digits
+  wrong: 15

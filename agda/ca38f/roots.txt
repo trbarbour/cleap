@@ -1,0 +1,7 @@
+clients/CA38F/Controls.agda
+clients/CA38F/Exact.agda
+clients/CA38F/Keys.agda
+clients/CA38F/Largest.agda
+clients/CA38F/Right.agda
+clients/CA38F/Stream.agda
+clients/CA38F/Strict.agda

@@ -1,11 +1,11 @@
 import Cleap.Bridge.AddRefRec
-import Cleap.Bridge.M197Found
+import Cleap.Bridge.M220Spare
 
 /-!
 # One request, with what each part spends (step M197)
 
 `m197 KEY LIMIT "SIDES" e` answers for `e` under a heartbeat limit (0 for none), each side on a thread of its own, and prints one line of JSON for each. The sides: `command` is `#logic_neg_find` itself, `left` the private copy with the command's rule for the check of a found result, and
-`share` with this step's. From step M193's file.
+`share` with this step's. `spare` is step M220's. From step M193's file.
 -/
 
 open Lean Meta Elab Command
@@ -27,8 +27,9 @@ def alone {α : Type} (x : CommandElabM α) : CommandElabM α := do
 def body (notes : IO.Ref (Array Cost)) (side : String) (e : Term) : CommandElabM Unit := do
   let allowance ← match side with
     | "command" => elabCommand (← `(command| #logic_neg_find $e)); return
-    | "left" => pure left
-    | "share" => pure share
+    | "left" => pure left.rule
+    | "share" => pure share.rule
+    | "spare" => pure M220Spare.spare
     | _ => throwError "no side {side}"
   withScope (fun s => { s with opts := NegShow.options s.opts }) do
     Cleap.Meta.Atomic.atomically do
