@@ -2456,6 +2456,43 @@ Reading it:
 - **A must-fail file with a long message can pass now.** #1586 met the fault that 3.30 names; #1611 (step I48) repairs `agda/scripts/check.sh`.
 - **The second kernel's trials share the machines.** The third trial was stopped at 20:46 to leave six machines to the round, and started again after it. One start lost its machine after 54 minutes, without a verdict.
 
+### 3.32 The round of PRs 1635 and 1637 (31 December and 1 January), from the API
+
+`scripts/merge-log.py`, for the changes that landed from #1633 to #1695, in landing order. 54 changes landed between 06:23 UTC on 31 December and 04:51 UTC on 1 January. The first three are the log of the round before, the fourteen Agda study jobs (#1632) and the repair of the weekly second kernel (#1634); the round itself began with its first plan at 20:32. 18 landed alone, the others in the shared tests below, which `scripts/batch_pilot.py` made. The list was compared with the first-parent history of `main`: no landing is missing; #1639, a study, is in the history of #1649 and came with it. The script's table of 26 columns isn't copied here.
+
+| | 3.31 | now |
+|---|---:|---:|
+| changes | 61 | 54 |
+| landings an hour, from the start of the round | 5 | 6 (from 20:32 UTC) |
+| first ready to landing, median, min | 78 | 76.5 |
+| the same, longest, min | 234 | 196 |
+| landed within 45 min of the first readiness | 19 of 61 | 13 of 54 |
+| ready changes in the queue, at most | 23 | 19 |
+| runner minutes on the change's own last run, median | 34 | 36 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #1640, #1641 | 31 Dec 21:29 | 29 | 36 | 7 | 1 | 29, 49 | 48 |
+| #1642, #1647, #1652, #1654 | 31 Dec 22:00 | 31 | 54 | 8 | 1 | 31, 86 | 30 |
+| #1646, #1655, #1656, #1660, #1661, #1662 | 31 Dec 23:39 | 26 | 133 | -9 | 1 | 26, 200 | 30 |
+| #1658, #1657, #1650, #1663 | 01 Jan 00:30 | 20 | 63 | -1 | 1 | 20, 93 | 44 |
+| #1648, #1665, #1670 | 01 Jan 00:51 | 18 | 38 | -4 | 1 | 18, 60 | 36 |
+| #1664, #1666, #1667, #1669, #1673, #1674, #1675, #1676 | 01 Jan 01:09 | 28 | 121 | 3 | 1 | 28, 223 | 14 |
+| #1671, #1679, #1680, #1683, #1686 | 01 Jan 01:57 | 22 | 60 | 0 | 1 | 22, 86 | 24 |
+| #1687, #1688 | 01 Jan 03:11 | 26 | 37 | 1 | 1 | 26, 50 | 27 |
+| #1691, #1692 | 01 Jan 03:37 | 14 | 25 | -4 | 1 | 14, 32 | 20 |
+
+Reading it:
+
+- **Shared landings are on again, with a new count.** After the second red test (3.31) the pilot had stopped making groups. Tim chose "Go on, count anew" on a card at 19:34 UTC on 31 December. As the program's own fourth rule says, it then began a new journal, so the table holds only the groups since that choice. None was red.
+- **The nine shared tests** took 214 minutes of the queue for 36 changes, against about 879 one after the other by the pilot's estimate.
+- **The changes that landed alone are what the others waited for.** Between 22:33 and 03:11 UTC, eight of them took 148 minutes of the queue: #1643, #1645, #1649, #1653, #1668, #1678, #1682 and #1685. Between 22:31 and 00:05 only three changes landed, while the queue grew to 19. Two of the eight, #1645 and #1678, were ordinary Agda changes: no younger change could join without passing another change a second time.
+- **Three of the eight were alone only for a study's script.** #1653, #1682 and #1685 each edit a script of a study that is in `main` already (`scripts/m203/Pieces.lean`, `scripts/rep193/write.py`, `scripts/m197/Trial.lean`). The rule exempts a study's own new scripts, but not an edit of an old one, and counts it as a change to the checks. That was 47 minutes. Whether such an edit may share is a question about the rule, so it is Tim's; nothing is changed here.
+- **#1648 waited longest, 196 minutes.** It conflicted with #1643 in the list of reports at the top of `Cleap/Bridge/NegFind.lean`, had to be joined by its author and tested again, and then waited for a group with #1657, one of whose modules it rebuilds.
+- **Machines were short at times.** When several runs were open at once, one shared test waited ten minutes for its first machine, and the jobs of one Agda run took up to eleven minutes to start. No job reached its time limit. CAF24 (`doc/reports/REPORT-CAF24.md`) measured these waits over the round and keeps 14 study jobs and three `agda-roots` shares.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
