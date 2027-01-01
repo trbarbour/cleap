@@ -77,7 +77,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
 certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
 cuts of the round, beside the outcome: budget cut at stage 2
-lo: how it has to change is only said where the fast search answers
+lo: how it has to change isn't read for this query
 -/
 #guard_msgs in
 #logic_neg_find (changing := lo) partly.replyAny (Request.any (partly.input 5)) run

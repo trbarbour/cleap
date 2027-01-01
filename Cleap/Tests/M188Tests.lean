@@ -211,7 +211,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find (changing := needMon) M171Client.shared.reply (.value (M171Client.shared.input 7 13 2) (.ofNat 4)) run
 
-/-! **Nothing is said about a change** where the number is a result already, and where the table was asked. **For any result** the line is another one: 10 has a result, and so has 6. -/
+/-! **Nothing is said about a change** where the number is a result already, and where no alternative is read. **For any result** the line is another one: 10 has a result, and so has 6. -/
 /--
 info: has a result: 2, by alternative 1 of 2, with x = 2
 size: no change is needed
@@ -224,7 +224,7 @@ info: asked the query's table, as `#logic_neg_show` does, since its choices give
 unanswered: no rule of the table applies (the checker is exact for the table at this input)
 reason: alternative 1 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
 cuts of the round, beside the outcome: budget cut at stage 2
-lo: how it has to change is only said where the fast search answers
+lo: how it has to change isn't read for this query
 -/
 #guard_msgs in
 #logic_neg_find (changing := lo) nine.reply (.value (nine.input 14) (.ofNat 3)) run

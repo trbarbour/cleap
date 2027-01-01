@@ -2,7 +2,7 @@ import Cleap.Bridge.M198Gaps
 import Cleap.Bridge.M202Front
 
 /-!
-# Cleap.Bridge.M211Each: each alternative by itself, with what its names have in front, and what that says of a changed input (step M211, an experiment)
+# Cleap.Bridge.M211Each: each alternative by itself, with what its names have in front, and what that says of a changed input (step M211)
 
 doc/TASK-LEAN-AFTER-1570.md M211; doc/reports/REPORT-M211.md. Step M202's `front` moves the unknowns, guards and choices of a name in front of the query if the query needs the name. It asks that of the whole query, and says no wherever a choice follows.
 
@@ -10,7 +10,7 @@ doc/TASK-LEAN-AFTER-1570.md M211; doc/reports/REPORT-M211.md. Step M202's `front
 * `works_front`: an input's number has a result after the move exactly where it has one before. This holds for every number of the input, since step M202's theorem holds for every environment.
 * **`parts_each`: what is said about a change of an input for the moved query holds of the query as it was written**, alternative by alternative: what is excluded, and the number that is enough. `again`: asked with that number, the query as it was written has a result. `again_for`: and the requested value, if there is one.
 
-No rule, table or public command uses this.
+`#logic_neg_find` reads a query so where it can't read it as it was written (`NegFind.front`, `M198Seek.request?`; step M211A).
 -/
 
 namespace Cleap.Bridge.M211Each

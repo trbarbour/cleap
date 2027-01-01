@@ -1,0 +1,81 @@
+## check.py new
+step M211: 1377 requests, 1347 the same, 30 with names for `unknown N`, 0 DIFFERENT
+its numbers, asked directly: 233 requests, 227 the same, 6 with names for `unknown N`, 0 DIFFERENT
+
+## check.py lines
+group      a result   complete       open  different
+any             257        481          0          0
+value            52        403          0          0
+choice            0        397         51          0
+alone             0        298         38          0
+one               0        103          9          0
+
+
+## check.py plain
+step M202A's asked: 877 requests, 877 the same, 0 with names for `unknown N`, 0 DIFFERENT
+step M202A's sweep: 941 requests, 941 the same, 0 with names for `unknown N`, 0 DIFFERENT
+
+## check.py time
+milliseconds, medians | requests | before | the study's command | the command
+change | 132 | 256 | 508 | 598
+plain | 44 | 147 | 152 | 176
+the command beside the study's, medians of the ratio: 1.18 for 24 requests that the second reading doesn't change, 1.16 for the other 152
+more than 100 ms slower after division by 1.18: m190 two_HAM 3 20 change (1368, 1482)
+more than 100 ms slower than the study's command: 52
+  after halves 6 13 change: 486, now 586
+  unread partner7 5 8 change: 576, now 677
+  after uses 8 0 change: 582, now 684
+  m190 hard_HE 7 5 change: 729, now 831
+  m190 easy_HAB 2 0 change: 997, now 1101
+  after halves 3 0 change: 492, now 597
+  after one 7 0 change: 379, now 487
+  m190 easy_AHB 2 51 plain: 356, now 465
+  after halves 3 13 change: 489, now 599
+  after uses 6 1 change: 569, now 680
+  after one 4 0 change: 397, now 510
+  m190 hard_HS 1 0 change: 854, now 973
+  choice partner 3 0 change: 691, now 810
+  after between 0 5 change: 322, now 445
+  m190 hard_HS 4 0 change: 827, now 949
+  after one 1 7 change: 386, now 513
+  after uses 5 0 change: 583, now 713
+  m190 easy_HBA 0 9 change: 1004, now 1135
+  after between 5 5 change: 318, now 448
+  m190 hard_HS 5 0 change: 829, now 960
+  after third 7 8 change: 599, now 730
+  m190 easy_HBA 3 9 change: 954, now 1086
+  after third 5 4 change: 580, now 727
+  after between 8 4 change: 337, now 485
+  m190 easy_BAH 5 9 change: 945, now 1096
+  m190 hard_HE 7 0 change: 697, now 849
+  m190 easy_BAH 3 0 change: 981, now 1136
+  m190 two_MAH 8 20 change: 1547, now 1703
+  m190 easy_BHA 8 0 change: 986, now 1146
+  after third 7 7 change: 569, now 738
+  m190 easy_AHB 7 9 change: 942, now 1126
+  m190 easy_BAH 8 0 change: 938, now 1122
+  m190 two_AHM 1 20 change: 1482, now 1674
+  m190 two_AMH 2 51 plain: 917, now 1110
+  m190 two_HMA 2 51 plain: 897, now 1103
+  m190 two_HMA 7 20 change: 1488, now 1723
+  m190 two_AHM 0 20 change: 1411, now 1650
+  m190 two_AMH 3 20 change: 1460, now 1701
+  m190 none_MH 7 20 change: 1016, now 1272
+  m190 none_MH 3 20 change: 1027, now 1282
+  m190 two_AMH 8 0 change: 1455, now 1713
+  m190 none_MH 6 0 change: 1054, now 1327
+  m190 two_MHA 8 20 change: 1494, now 1776
+  m190 two_MHA 1 20 change: 1503, now 1792
+  m190 two_HAM 2 0 change: 1404, now 1716
+  m190 two_HAM 1 20 change: 1370, now 1693
+  m190 two_AHM 7 0 change: 1365, now 1688
+  m190 two_HMA 7 0 change: 1380, now 1704
+  m190 two_MAH 5 20 change: 1407, now 1736
+  m190 two_HMA 8 20 change: 1390, now 1727
+  m190 two_MAH 7 0 change: 1427, now 1777
+  m190 two_HAM 3 20 change: 1368, now 1744
+the longest: m190 two_MHA 1 20 change, 1792 ms
+the sample: 176 requests, 173 the same, 3 with names for `unknown N`, 0 DIFFERENT
+
+## scripts/lu8/session.py run
+75 of 77 steps as printed. The other two are in scripts/lu12/OWN.md: `evening` has an answer now, and so has the line about `seats` for `teams`.
