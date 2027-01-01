@@ -1,0 +1,138 @@
+rows 1	1	before	3	42
+rows 1	1	one	2	39
+rows 1	1	trees of 1	2	37
+rows 1	1	trees of 2	3	38
+rows 1	1	trees of 5	3	40
+rows 1	1	trees of 9	4	43
+rows 2	2	before	3	49
+rows 2	2	one	3	45
+rows 2	2	trees of 2	3	44
+rows 2	2	trees of 3	3	44
+rows 2	2	trees of 6	4	47
+rows 2	2	trees of 10	5	49
+rows 3	2	before	3	55
+rows 3	2	one	3	51
+rows 3	2	trees of 2	3	49
+rows 3	2	trees of 3	3	50
+rows 3	2	trees of 6	4	52
+rows 3	2	trees of 10	5	55
+rows 4	3	before	3	62
+rows 4	3	one	3	56
+rows 4	3	trees of 3	3	55
+rows 4	3	trees of 4	3	56
+rows 4	3	trees of 7	4	58
+rows 4	3	trees of 11	5	61
+rows 5	3	before	3	69
+rows 5	3	one	3	62
+rows 5	3	trees of 3	3	61
+rows 5	3	trees of 4	3	62
+rows 5	3	trees of 7	4	64
+rows 5	3	trees of 11	5	67
+rows 7	3	before	3	82
+rows 7	3	one	3	74
+rows 7	3	trees of 3	3	71
+rows 7	3	trees of 4	3	73
+rows 7	3	trees of 7	4	75
+rows 7	3	trees of 11	5	78
+rows 8	4	before	3	89
+rows 8	4	one	3	79
+rows 8	4	trees of 4	3	78
+rows 8	4	trees of 5	4	79
+rows 8	4	trees of 8	4	81
+rows 8	4	trees of 12	5	84
+rows 9	4	before	3	95
+rows 9	4	one	3	85
+rows 9	4	trees of 4	3	84
+rows 9	4	trees of 5	4	84
+rows 9	4	trees of 8	4	86
+rows 9	4	trees of 12	5	89
+rows 15	4	before	3	135
+rows 15	4	one	4	119
+rows 15	4	trees of 4	4	116
+rows 15	4	trees of 5	4	117
+rows 15	4	trees of 8	5	120
+rows 15	4	trees of 12	6	122
+rows 16	5	before	3	142
+rows 16	5	one	4	125
+rows 16	5	trees of 5	4	123
+rows 16	5	trees of 6	4	124
+rows 16	5	trees of 9	5	126
+rows 16	5	trees of 13	6	129
+rows 17	5	before	3	149
+rows 17	5	one	4	130
+rows 17	5	trees of 5	4	128
+rows 17	5	trees of 6	4	129
+rows 17	5	trees of 9	5	131
+rows 17	5	trees of 13	6	134
+rows 31	5	before	3	242
+rows 31	5	one	4	209
+rows 31	5	trees of 5	4	205
+rows 31	5	trees of 6	4	206
+rows 31	5	trees of 9	5	208
+rows 31	5	trees of 13	6	211
+rows 32	6	before	3	248
+rows 32	6	one	4	215
+rows 32	6	trees of 6	4	212
+rows 32	6	trees of 7	5	212
+rows 32	6	trees of 10	5	215
+rows 32	6	trees of 14	6	218
+rows 33	6	before	3	255
+rows 33	6	one	4	220
+rows 33	6	trees of 6	4	217
+rows 33	6	trees of 7	5	218
+rows 33	6	trees of 10	5	220
+rows 33	6	trees of 14	6	223
+rows 63	6	before	3	455
+rows 63	6	one	5	388
+rows 63	6	trees of 6	4	381
+rows 63	6	trees of 7	5	383
+rows 63	6	trees of 10	5	385
+rows 63	6	trees of 14	6	388
+rows 64	7	before	3	461
+rows 64	7	one	5	393
+rows 64	7	trees of 7	5	389
+rows 64	7	trees of 8	5	389
+rows 64	7	trees of 11	6	392
+rows 64	7	trees of 15	7	394
+rows 65	7	before	3	468
+rows 65	7	one	5	399
+rows 65	7	trees of 7	5	394
+rows 65	7	trees of 8	5	395
+rows 65	7	trees of 11	6	397
+rows 65	7	trees of 15	7	400
+rows 255	8	before	3	1732
+rows 255	8	one	5	1458
+rows 255	8	trees of 8	5	1440
+rows 255	8	trees of 9	6	1442
+rows 255	8	trees of 12	6	1444
+rows 255	8	trees of 16	7	1447
+rows 256	9	before	3	1738
+rows 256	9	one	5	1464
+rows 256	9	trees of 9	6	1447
+rows 256	9	trees of 10	6	1448
+rows 256	9	trees of 13	7	1450
+rows 256	9	trees of 17	8	1453
+rows 257	9	before	3	1745
+rows 257	9	one	5	1470
+rows 257	9	trees of 9	6	1453
+rows 257	9	trees of 10	6	1453
+rows 257	9	trees of 13	7	1456
+rows 257	9	trees of 17	8	1459
+rows 1023	10	before	3	6841
+rows 1023	10	one	6	5736
+rows 1023	10	trees of 10	6	5669
+rows 1023	10	trees of 11	6	5672
+rows 1023	10	trees of 14	7	5674
+rows 1023	10	trees of 18	8	5677
+rows 1024	11	before	3	6847
+rows 1024	11	one	6	5742
+rows 1024	11	trees of 11	6	5677
+rows 1024	11	trees of 12	7	5678
+rows 1024	11	trees of 15	7	5680
+rows 1024	11	trees of 19	8	5683
+rows 1025	11	before	3	6854
+rows 1025	11	one	6	5747
+rows 1025	11	trees of 11	6	5683
+rows 1025	11	trees of 12	7	5684
+rows 1025	11	trees of 15	7	5686
+rows 1025	11	trees of 19	8	5689

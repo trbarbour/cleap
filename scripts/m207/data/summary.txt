@@ -1,0 +1,175 @@
+
+lines: levels for the check before, the new one, and that with the deepest trees
+  lines 1          3     2     4
+  lines 2          3     3     4
+  lines 3          3     3     5
+  lines 4          3     3     5
+  lines 5          3     3     5
+  lines 7          3     3     5
+  lines 8          3     3     5
+  lines 9          3     3     5
+  lines 15         3     4     5
+  lines 16         3     4     6
+  lines 17         3     4     6
+  lines 31         5     5     6
+  lines 32         5     5     6
+  lines 33         5     5     6
+  lines 63         9     9     9
+  lines 64         9     9     9
+  lines 65         9     9     9
+  lines 255       33    33    33
+  lines 256       33    33    33
+  lines 257       33    33    33
+  lines 1023     129   129   129
+  lines 1024     129   129   129
+  lines 1025     129   129   129
+
+chain: levels for the check before, the new one, and that with the deepest trees
+  chain 1          3     2     4
+  chain 2          3     3     4
+  chain 3          3     3     5
+  chain 4          3     3     5
+  chain 5          3     3     5
+  chain 7          3     3     5
+  chain 8          3     3     5
+  chain 9          3     3     5
+  chain 15         3     4     5
+  chain 16         3     4     6
+  chain 17         3     4     6
+  chain 31         5     5     6
+  chain 32         5     5     6
+  chain 33         5     5     6
+  chain 63         9     9     9
+  chain 64         9     9     9
+  chain 65         9     9     9
+  chain 255       33    33    33
+  chain 256       33    33    33
+  chain 257       33    33    33
+
+rows: levels for the check before, the new one, and that with the deepest trees
+  rows 1           3     2     4
+  rows 2           3     3     5
+  rows 3           3     3     5
+  rows 4           3     3     5
+  rows 5           3     3     5
+  rows 7           3     3     5
+  rows 8           3     3     5
+  rows 9           3     3     5
+  rows 15          3     4     6
+  rows 16          3     4     6
+  rows 17          3     4     6
+  rows 31          3     4     6
+  rows 32          3     4     6
+  rows 33          3     4     6
+  rows 63          3     5     6
+  rows 64          3     5     7
+  rows 65          3     5     7
+  rows 255         3     5     7
+  rows 256         3     5     8
+  rows 257         3     5     8
+  rows 1023        3     6     8
+  rows 1024        3     6     8
+  rows 1025        3     6     8
+
+sum: levels for the check before, the new one, and that with the deepest trees
+  sum 1            3     3     4
+  sum 2            3     3     4
+  sum 3            3     4     4
+  sum 4            4     4     4
+  sum 5            4     5     5
+  sum 7            4     6     6
+  sum 8            5     6     6
+  sum 9            5     7     7
+  sum 15           6    10    10
+  sum 16           7    10    10
+  sum 17           7    11    11
+  sum 31          10    18    18
+  sum 32          11    18    18
+  sum 33          11    19    19
+  sum 63          18    34    34
+  sum 64          19    34    34
+  sum 65          19    35    35
+  sum 255         66   130   130
+  sum 256         67   130   130
+  sum 257         67   131   131
+  sum 1019       257   512   512
+  sum 1020       258   512   512
+  sum 1021       258   513   513
+
+width: levels for the check before, the new one, and that with the deepest trees
+  width 1          3     3     4
+  width 2          3     3     4
+  width 3          3     3     4
+  width 4          3     3     4
+  width 5          4     3     4
+  width 7          4     3     4
+  width 8          4     3     4
+  width 9          5     3     4
+  width 15         6     4     4
+  width 16         6     4     4
+  width 17         7     4     4
+  width 31        10     6     6
+  width 32        10     6     6
+  width 33        11     6     6
+  width 63        18    10    10
+  width 64        18    10    10
+  width 65        19    10    10
+  width 127       34    18    18
+  width 128       34    18    18
+  width 129       35    18    18
+
+file: levels for the check before, the new one, and that with the deepest trees
+  bakery-160      42    82    82
+  exams-11        25    25    25
+  bakery-220      57   112   112
+  exams-12        30    30    30
+  bakery-300      77   152   152
+  exams-13        36    36    36
+
+least limit in thousands of heartbeats, for the new check and the one before
+  dense-20-45      208   352  1.69
+  fill-40-19       160   288  1.80
+  bakery-28         88   192  2.18
+  exams-5          128   256  2.00
+  exams-7          384  1024  2.67
+  dense-8-5         64    88  1.38
+  dense-32-25      256   416  1.62
+  dense-64-5       208   384  1.85
+  fill-16-15        72   104  1.44
+  fill-64-15       208   448  2.15
+  fill-64-31       352   640  1.82
+  bakery-45        160   384  2.40
+  bakery-70        288   768  2.67
+  bakery-91        416  1152  2.77
+  exams-6          224   512  2.29
+  exams-8          576  1792  3.11
+  dense-12-35      128   192  1.50
+  fill-80-19       320   640  2.00
+  bakery-40        144   320  2.22
+  bakery-82        384  1024  2.67
+  bakery-110       576  1664  2.89
+  dense-44-70      512   896  1.75
+  dense-84-90     1024  2048  2.00
+  fill-60-24       256   416  1.62
+  within Lean's 200: one 8 of 24, before 4 of 24
+
+answers, and all milliseconds
+  enough, always, accepted                                                24   5966
+  enough, one, accepted                                                   24   5856
+  half, always, stopped at the heartbeat limit                            24   7030
+  half, one, stopped at the heartbeat limit                               24   3591
+  half, interrupted late, always, interrupted                             23   5760
+  half, interrupted late, always, stopped at the heartbeat limit           1    376
+  half, interrupted late, one, interrupted                                20   2763
+  half, interrupted late, one, stopped at the heartbeat limit              4    722
+  interrupted half way, always, interrupted                               24   3676
+  interrupted half way, one, interrupted                                  24   3590
+  wrong, always, refused                                                  24   2521
+  wrong, one, refused                                                     24   2573
+
+an editor: places, hover ms before and now, s after an edit before, now and without information, MB before and now
+  bakery-100   926   20.2   20.9   2.45   1.18   0.93  229  230
+  exams-10     587   33.1   30.2   8.04   2.52   1.84  236  231
+  exams-13     743   90.6   93.1  39.32   9.25   4.98  459  443
+
+broken, claim 3: bakery-300

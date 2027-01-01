@@ -1,0 +1,120 @@
+chain 1	1	before	3	42
+chain 1	1	one	2	39
+chain 1	1	trees of 1	2	37
+chain 1	1	trees of 2	3	38
+chain 1	1	trees of 5	3	40
+chain 1	1	trees of 9	4	43
+chain 2	1	before	3	47
+chain 2	1	one	3	43
+chain 2	1	trees of 1	2	40
+chain 2	1	trees of 2	3	41
+chain 2	1	trees of 5	3	43
+chain 2	1	trees of 9	4	47
+chain 3	2	before	3	52
+chain 3	2	one	3	45
+chain 3	2	trees of 2	3	44
+chain 3	2	trees of 3	3	45
+chain 3	2	trees of 6	4	47
+chain 3	2	trees of 10	5	51
+chain 4	2	before	3	57
+chain 4	2	one	3	49
+chain 4	2	trees of 2	3	46
+chain 4	2	trees of 3	3	48
+chain 4	2	trees of 6	4	51
+chain 4	2	trees of 10	5	55
+chain 5	3	before	3	62
+chain 5	3	one	3	51
+chain 5	3	trees of 3	3	51
+chain 5	3	trees of 4	3	52
+chain 5	3	trees of 7	4	55
+chain 5	3	trees of 11	5	60
+chain 7	3	before	3	74
+chain 7	3	one	3	59
+chain 7	3	trees of 3	3	56
+chain 7	3	trees of 4	3	58
+chain 7	3	trees of 7	4	62
+chain 7	3	trees of 11	5	68
+chain 8	3	before	3	80
+chain 8	3	one	3	62
+chain 8	3	trees of 3	3	59
+chain 8	3	trees of 4	3	61
+chain 8	3	trees of 7	4	66
+chain 8	3	trees of 11	5	72
+chain 9	4	before	3	86
+chain 9	4	one	3	65
+chain 9	4	trees of 4	3	64
+chain 9	4	trees of 5	4	66
+chain 9	4	trees of 8	4	71
+chain 9	4	trees of 12	5	77
+chain 15	4	before	3	132
+chain 15	4	one	4	86
+chain 15	4	trees of 4	3	82
+chain 15	4	trees of 5	4	84
+chain 15	4	trees of 8	4	91
+chain 15	4	trees of 12	5	101
+chain 16	4	before	3	140
+chain 16	4	one	4	90
+chain 16	4	trees of 4	4	85
+chain 16	4	trees of 5	4	88
+chain 16	4	trees of 8	5	95
+chain 16	4	trees of 12	6	106
+chain 17	5	before	3	149
+chain 17	5	one	4	93
+chain 17	5	trees of 5	4	91
+chain 17	5	trees of 6	4	94
+chain 17	5	trees of 9	5	102
+chain 17	5	trees of 13	6	112
+chain 31	5	before	5	304
+chain 31	5	one	5	142
+chain 31	5	trees of 5	5	135
+chain 31	5	trees of 6	5	139
+chain 31	5	trees of 9	5	152
+chain 31	5	trees of 13	6	170
+chain 32	5	before	5	317
+chain 32	5	one	5	146
+chain 32	5	trees of 5	5	138
+chain 32	5	trees of 6	5	143
+chain 32	5	trees of 9	5	157
+chain 32	5	trees of 13	6	175
+chain 33	6	before	5	330
+chain 33	6	one	5	149
+chain 33	6	trees of 6	5	147
+chain 33	6	trees of 7	5	151
+chain 33	6	trees of 10	5	165
+chain 33	6	trees of 14	6	184
+chain 63	6	before	9	871
+chain 63	6	one	9	258
+chain 63	6	trees of 6	9	245
+chain 63	6	trees of 7	9	254
+chain 63	6	trees of 10	9	278
+chain 63	6	trees of 14	9	312
+chain 64	6	before	9	894
+chain 64	6	one	9	262
+chain 64	6	trees of 6	9	249
+chain 64	6	trees of 7	9	258
+chain 64	6	trees of 10	9	283
+chain 64	6	trees of 14	9	317
+chain 65	7	before	9	917
+chain 65	7	one	9	266
+chain 65	7	trees of 7	9	261
+chain 65	7	trees of 8	9	270
+chain 65	7	trees of 11	9	295
+chain 65	7	trees of 15	9	330
+chain 255	8	before	33	10534
+chain 255	8	one	33	994
+chain 255	8	trees of 8	33	946
+chain 255	8	trees of 9	33	977
+chain 255	8	trees of 12	33	1074
+chain 255	8	trees of 16	33	1207
+chain 256	8	before	33	10612
+chain 256	8	one	33	999
+chain 256	8	trees of 8	33	949
+chain 256	8	trees of 9	33	982
+chain 256	8	trees of 12	33	1079
+chain 256	8	trees of 16	33	1213
+chain 257	9	before	33	10691
+chain 257	9	one	33	1003
+chain 257	9	trees of 9	33	986
+chain 257	9	trees of 10	33	1018
+chain 257	9	trees of 13	33	1117
+chain 257	9	trees of 17	33	1252

@@ -1,0 +1,138 @@
+sum 1	1	before	3	48
+sum 1	1	one	3	41
+sum 1	1	trees of 1	3	39
+sum 1	1	trees of 2	3	40
+sum 1	1	trees of 5	3	43
+sum 1	1	trees of 9	4	46
+sum 2	1	before	3	50
+sum 2	1	one	3	42
+sum 2	1	trees of 1	3	40
+sum 2	1	trees of 2	3	41
+sum 2	1	trees of 5	3	44
+sum 2	1	trees of 9	4	47
+sum 3	1	before	3	51
+sum 3	1	one	4	42
+sum 3	1	trees of 1	4	41
+sum 3	1	trees of 2	4	42
+sum 3	1	trees of 5	4	44
+sum 3	1	trees of 9	4	47
+sum 4	1	before	4	52
+sum 4	1	one	4	43
+sum 4	1	trees of 1	4	41
+sum 4	1	trees of 2	4	42
+sum 4	1	trees of 5	4	45
+sum 4	1	trees of 9	4	48
+sum 5	1	before	4	53
+sum 5	1	one	5	44
+sum 5	1	trees of 1	5	42
+sum 5	1	trees of 2	5	43
+sum 5	1	trees of 5	5	45
+sum 5	1	trees of 9	5	49
+sum 7	1	before	4	56
+sum 7	1	one	6	45
+sum 7	1	trees of 1	6	43
+sum 7	1	trees of 2	6	44
+sum 7	1	trees of 5	6	47
+sum 7	1	trees of 9	6	50
+sum 8	1	before	5	57
+sum 8	1	one	6	45
+sum 8	1	trees of 1	6	44
+sum 8	1	trees of 2	6	45
+sum 8	1	trees of 5	6	47
+sum 8	1	trees of 9	6	51
+sum 9	1	before	5	58
+sum 9	1	one	7	46
+sum 9	1	trees of 1	7	44
+sum 9	1	trees of 2	7	45
+sum 9	1	trees of 5	7	48
+sum 9	1	trees of 9	7	51
+sum 15	1	before	6	66
+sum 15	1	one	10	50
+sum 15	1	trees of 1	10	48
+sum 15	1	trees of 2	10	49
+sum 15	1	trees of 5	10	51
+sum 15	1	trees of 9	10	55
+sum 16	1	before	7	67
+sum 16	1	one	10	50
+sum 16	1	trees of 1	10	49
+sum 16	1	trees of 2	10	50
+sum 16	1	trees of 5	10	52
+sum 16	1	trees of 9	10	55
+sum 17	1	before	7	68
+sum 17	1	one	11	51
+sum 17	1	trees of 1	11	49
+sum 17	1	trees of 2	11	50
+sum 17	1	trees of 5	11	53
+sum 17	1	trees of 9	11	56
+sum 31	1	before	10	86
+sum 31	1	one	18	59
+sum 31	1	trees of 1	18	58
+sum 31	1	trees of 2	18	59
+sum 31	1	trees of 5	18	61
+sum 31	1	trees of 9	18	65
+sum 32	1	before	11	87
+sum 32	1	one	18	60
+sum 32	1	trees of 1	18	58
+sum 32	1	trees of 2	18	60
+sum 32	1	trees of 5	18	62
+sum 32	1	trees of 9	18	65
+sum 33	1	before	11	88
+sum 33	1	one	19	61
+sum 33	1	trees of 1	19	59
+sum 33	1	trees of 2	19	60
+sum 33	1	trees of 5	19	63
+sum 33	1	trees of 9	19	66
+sum 63	1	before	18	125
+sum 63	1	one	34	79
+sum 63	1	trees of 1	34	77
+sum 63	1	trees of 2	34	79
+sum 63	1	trees of 5	34	81
+sum 63	1	trees of 9	34	84
+sum 64	1	before	19	127
+sum 64	1	one	34	80
+sum 64	1	trees of 1	34	78
+sum 64	1	trees of 2	34	79
+sum 64	1	trees of 5	34	82
+sum 64	1	trees of 9	34	85
+sum 65	1	before	19	128
+sum 65	1	one	35	80
+sum 65	1	trees of 1	35	79
+sum 65	1	trees of 2	35	80
+sum 65	1	trees of 5	35	82
+sum 65	1	trees of 9	35	86
+sum 255	1	before	66	364
+sum 255	1	one	130	197
+sum 255	1	trees of 1	130	195
+sum 255	1	trees of 2	130	196
+sum 255	1	trees of 5	130	199
+sum 255	1	trees of 9	130	202
+sum 256	1	before	67	365
+sum 256	1	one	130	198
+sum 256	1	trees of 1	130	196
+sum 256	1	trees of 2	130	197
+sum 256	1	trees of 5	130	200
+sum 256	1	trees of 9	130	203
+sum 257	1	before	67	366
+sum 257	1	one	131	198
+sum 257	1	trees of 1	131	197
+sum 257	1	trees of 2	131	198
+sum 257	1	trees of 5	131	200
+sum 257	1	trees of 9	131	203
+sum 1019	1	before	257	1312
+sum 1019	1	one	512	666
+sum 1019	1	trees of 1	512	665
+sum 1019	1	trees of 2	512	666
+sum 1019	1	trees of 5	512	668
+sum 1019	1	trees of 9	512	672
+sum 1020	1	before	258	1313
+sum 1020	1	one	512	667
+sum 1020	1	trees of 1	512	665
+sum 1020	1	trees of 2	512	666
+sum 1020	1	trees of 5	512	669
+sum 1020	1	trees of 9	512	672
+sum 1021	1	before	258	1314
+sum 1021	1	one	513	668
+sum 1021	1	trees of 1	513	666
+sum 1021	1	trees of 2	513	667
+sum 1021	1	trees of 5	513	669
+sum 1021	1	trees of 9	513	673
