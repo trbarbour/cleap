@@ -1,0 +1,62 @@
+requests | evidence | explained today | explained now | a reason | no evidence
+M214 | absence | 0 | 0 | 105 | 0
+M214 | alternatives | 126 | 0 | 0 | 0
+M214 | guardsClash | 82 | 0 | 0 | 0
+M214 | guardsCycle | 66 | 0 | 143 | 0
+M214 | guardsTree | 113 | 0 | 0 | 0
+M214 | guardsTree with a cycle | 0 | 0 | 11 | 0
+M214 | no evidence | 0 | 0 | 0 | 1553
+M214 | sum | 625 | 23 | 0 | 0
+new | alternatives | 0 | 17 | 0 | 0
+new | no evidence | 0 | 0 | 0 | 431
+new | sum | 0 | 157 | 7 | 0
+held out | no evidence | 0 | 0 | 0 | 525
+held out | sum | 184 | 131 | 0 | 0
+
+explained now, by query
+     7 M214, M6Client.coins: upTo, 1 guard
+    16 M214, M7Client.together: upTo, 1 guard
+    20 new, M218Client.crossed: upTo, 1 guard
+    36 new, M218Client.scaled: upTo, 1 guard
+    45 new, M218Client.strict: upTo, 1 guard
+    36 new, M218Client.swapped: upTo, 1 guard
+    20 new, M218Client.uneven: upTo, 1 guard
+    14 held out, M218Drawn.drawn0: upTo, 1 guard
+    19 held out, M218Drawn.drawn1: upTo, 1 guard
+    12 held out, M218Drawn.drawn2: upTo, 1 guard
+    10 held out, M218Drawn.drawn3: upTo, 1 guard
+    10 held out, M218Drawn.drawn4: upTo, 1 guard
+    13 held out, M218Drawn.drawn5: upTo, 1 guard
+    16 held out, M218Drawn.drawn6: upTo, 1 guard
+    10 held out, M218Drawn.drawn7: upTo, 1 guard
+    16 held out, M218Drawn.drawn8: upTo, 1 guard
+    11 held out, M218Drawn.drawn9: upTo, 1 guard
+
+still a reason, outside step M214's requests
+     7 M218Client.crossed, no guard does alone: 2 = 1; 4 = 2; 5 = 3; 6 = 3
+
+what is excluded, and whether more is true
+    17 a choice, upTo: exact
+   302 upTo: as wide as possible
+     9 upTo: every is true
+
+evidence missing, or there twice: refused for 328 of 328
+control, wrong explanations and how many were noticed
+  the other side: 310 of 311
+  more than the alternatives have in common: 17 of 17
+  an alternative left out: 17 of 17
+  two alternatives exchanged: 17 of 17
+  a number in the alternative taken for a place in the query: 17 of 17
+
+ms, median of five: middle, slowest
+  explained now, 23 requests, the reply: 87, 136
+  explained now, 23 requests, today's explanation: 4, 6
+  explained now, 23 requests, this one: 57, 82
+  explained today, 23 requests, the reply: 103, 210
+  explained today, 23 requests, today's explanation: 76, 154
+  explained today, 23 requests, this one: 76, 176
+over 100 ms, or that much more than today: 2
+  M6Client.coins 3 = 8: 154 -> 176
+  M6Client.parity 5 = 9: 123 -> 124
+
+wrong: 0
