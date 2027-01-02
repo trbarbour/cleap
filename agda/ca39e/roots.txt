@@ -1,0 +1,3 @@
+clients/CA39E/Controls.agda
+clients/CA39E/Local.agda
+clients/CA39E/Right.agda
