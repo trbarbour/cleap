@@ -104,13 +104,18 @@ alternative 2 of 2, since these can't hold together:
 
 ## One way that Lean can't read
 
-Now there is an offer: up to four boxes of 10, and one of them is free. The result is the number of boxes that you pay for. It is written with a `match`: zero boxes stay zero, and of `y + 1` boxes you pay for `y`.
+Now there is an offer: up to four boxes of 10, and every second one is free. The result is the number of boxes that you pay for. It is written as a function that calls itself: `half` takes two boxes away, counts one, and goes on with the rest. Lean doesn't look into such a function.
 
 ```sh
 cat >> "$work/Boxes.lean" <<'LEAN'
+@[logic] def half : N → N
+  | .zero => .zero
+  | .succ .zero => .succ .zero
+  | .succ (.succ rest) => .succ (half rest)
+
 @[logic] def offer : N :=
   let size : N := free; let x : N := free
-  atom!(1 ≤ x) &> ((atom!(6 * x = size) &> atom!(x ≤ 3) &> x) <|> (atom!(10 * x = size) &> atom!(x ≤ 4) &> (match x with | .zero => x | .succ y => y)))
+  atom!(1 ≤ x) &> ((atom!(6 * x = size) &> atom!(x ≤ 3) &> x) <|> (atom!(10 * x = size) &> atom!(x ≤ 4) &> half x))
 
 #logic_graph offer public size
 #logic_neg_table offer rules [guardAtom, letFree, guardsClash, alternatives]

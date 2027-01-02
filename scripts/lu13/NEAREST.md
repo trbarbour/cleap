@@ -30,7 +30,7 @@ A games evening. A bench has `seats` places, and each team sits on one bench. Al
 - **two teams**, and everybody plays, or
 - **three teams**, and one person is the referee and doesn't play.
 
-Lean can read the first way. The second is written so that it can't.
+Lean can read the first way. The second is written so that it can't: `triple` below is a function that calls itself.
 
 There are 4 seats to a bench. You want 14 players, and later 16.
 
@@ -52,12 +52,16 @@ open Cleap.Bridge.NegTable
 
 namespace Nearest
 
+@[logic] def triple : N → N
+  | .zero => .zero
+  | .succ rest => .succ (.succ (.succ (triple rest)))
+
 @[logic] def games : N :=
   let seats : N := free
   let team : N := free
   atom!(1 ≤ team) &> atom!(team ≤ seats) &>
     (add team team <|>
-      (match add team (add team team) with | .zero => .zero | .succ rest => rest))
+      (match triple team with | .zero => .zero | .succ rest => rest))
 
 #logic_graph games public seats
 #logic_neg_table games rules [guardAtom, letFree, valueGuard, guardsClash, alternatives]
