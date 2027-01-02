@@ -163,7 +163,7 @@ theorem sources : (M46Allow.initial twice).facts.map (·.2) = (M46Allow.initial 
 #guard_msgs in #print axioms left
 /-- info: 'Cleap.Tests.M232Tests.archive' depends on axioms: [propext] -/
 #guard_msgs in #print axioms archive
-/-- info: 'Cleap.Tests.M232Tests.sources' depends on axioms: [propext] -/
+/-- info: 'Cleap.Tests.M232Tests.sources' does not depend on any axioms -/
 #guard_msgs in #print axioms sources
 
 end Cleap.Tests.M232Tests

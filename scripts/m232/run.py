@@ -23,7 +23,7 @@ from statistics import median
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
-JOBS = min(4, os.cpu_count() or 1)
+JOBS = min(2, os.cpu_count() or 1)
 HEAD = "import Ask\nopen M232Ask\n"
 DRAWN = 200
 ROUNDS = 4
@@ -186,7 +186,7 @@ def tables(runs: Path, times: Path) -> None:
     print("\ndivisions that needn't be made again, where a half begins among them: middle, most")
     for (cohort, name), xs in begun.items():
         print(f"  {cohort}, {name} half: {median(xs):.0f}, {max(xs)}" if xs else f"  {cohort}, {name} half: none")
-    print("\nwhere the second search's time goes, ms in all (four processes side by side)")
+    print("\nwhere the second search's time goes, ms in all (two processes, beside a build)")
     for cohort, s in spent.items():
         whole = s["before"] + s["dividing"] + s["later"] + s["later dividing"]
         parts = (("before the first divisions", "before"), ("the first round's divisions", "dividing"), ("later rounds before their divisions", "later"), ("later divisions", "later dividing"))

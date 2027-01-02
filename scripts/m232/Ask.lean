@@ -106,6 +106,32 @@ def ask (i n : Nat) (gs : List Con) : IO Unit := do
   let text (l : List Nat) := " ".intercalate (l.map toString)
   IO.println s!"ASK\t{i}\tasked\t{found}\t{same}\t{at₁}\t{at₂}\t{text (begins x' ++ sums)}\t{text (begins y' ++ sums')}"
 
+/-! ## The later rounds that begin with the same facts (added after the count) -/
+
+/-- The states that the rounds of a half begin with, the states before their divisions, and the steps that they had and needed. -/
+def states {σ : Type} (E : Engine σ) (n : Nat) (gs : List Con) (c : Inner) (ord : Order) : (k fuel allow : Nat) → Kept σ Unit Unit → List (Kept σ Unit Unit × Option (Kept σ Unit Unit) × Nat × Nat)
+  | 0, _, _, _ => []
+  | k + 1, fuel, allow, a => match arrive E n gs c .none k fuel allow none a with
+    | .error e => [(a, none, fuel, fuel - e.pivots)]
+    | .ok (left, b) =>
+      let x := walk (fun a => E.idle a.held.st) (Kept.cut E n gs c .none) (ord (E.facts a.held.st)) allow b
+      (a, some b, fuel, fuel - left) :: if E.same x.1.held.st a.held.st then [] else states E n gs c ord k left x.2.1 x.1
+
+/-- For each later round of a half of the second search: its number, its steps, and for the round of the first search with the same facts whether the archive is the same, and whether the rule `arrive_again` holds. -/
+def again {σ : Type} (E E' : Engine σ) (pass : Kept σ Unit Unit → Bool) (one two : List (Kept σ Unit Unit × Option (Kept σ Unit Unit) × Nat × Nat)) : List (Nat × Nat × Option (Bool × Bool)) :=
+  (two.zipIdx.drop 1).map fun ((a, _, fuel, used), i) => (i, used, (one.find? fun (x, _) => decide (E.facts x.held.st = E'.facts a.held.st)).map fun (x, b, _, needed) =>
+    let same := decide (E.lines x.held.st = E'.lines a.held.st)
+    (same, same && needed ≤ fuel && a.held.refused == 0 && (b.map pass).getD false))
+
+def later₂ (i n : Nat) (gs : List Con) : IO Unit := do
+  let r := M175Order.runBy id n gs lim
+  let r' := M175Order.runBy M182Retry.order n gs small
+  let E (l : Limits) := M83Sums.firstHalf n gs l.facts l.early
+  let F (l : Limits) := M83Sums.secondHalf n gs l.toLimits l.early
+  let x (l : Limits) (ord : Order) := states (E l) n gs l.caps.inner ord l.rounds l.pivots l.divisors (start₁ gs)
+  let y (l : Limits) (ord : Order) (r : Result n gs Unit Unit) := states (F l) n gs l.caps.inner ord l.rounds r.first.ending.pivots (l.second.getD r.first.ending.divisors) (start₂ gs)
+  IO.println s!"AGAIN\t{i}\t{again (E lim) (E small) (test₁ lim small) (x lim id) (x small M182Retry.order)}\t{again (F lim) (F small) (test₂ lim small) (y lim id r) (y small M182Retry.order r')}\t{ends r}\t{ends r'}"
+
 @[noinline] def both (n : Nat) (gs : List Con) : Unit → String := fun _ => says (M182Retry.look n gs lim ()).1
 @[noinline] def joined (n : Nat) (gs : List Con) : Unit → String := fun _ => says (look n gs lim).1
 @[noinline] def plain (n : Nat) (gs : List Con) : Unit → Result n gs Unit Unit := fun _ => M175Order.runBy id n gs lim

@@ -30,3 +30,8 @@ Brief: `doc/TASK-LEAN-AFTER-1702.md`, M232 (PR 1763). Base: main ab819a02.
 - **Equality check against doing the work again**: for each later round the facts are compared with those of every round of the first search, and the time of that is set against the time of the round's work before its divisions.
 - **Time**: one process alone, 48 questions spread evenly over both cohorts, four rounds, every other one backwards, medians. `plain` is the same first search without marks, so `marked` less `plain` is what the marks cost. The command's own first search is faster because it checks less (step M113).
 - **A recommendation for the command** only if both searches together take at least 5% less time in both cohorts, and no question over 100 ms more. Otherwise the line of work on shared steps ends here.
+
+## Changed after the count
+
+- The count ran with two processes beside another build, not four alone. `JOBS` says so now. Only the shares of time depend on it.
+- **Expectation 2 was wrong**: 11 later rounds of two recorded questions begin with the facts of a round of the first search. `later₂` in `Ask.lean` was added to look at these two: whether the archives are the same too, and whether the rule `arrive_again` holds. No question, answer or count changed.
