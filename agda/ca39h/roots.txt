@@ -1,0 +1,4 @@
+clients/CA39H/Compare.agda
+clients/CA39H/Controls.agda
+clients/CA39H/Plan.agda
+clients/CA39H/Right.agda
