@@ -1,0 +1,257 @@
+line,way,round (0 is the warm-up),elapsed ms,cpu ms,allocated MB
+"64,000 digits in numerals of 64,000, all used",verdict only,0,19.44,17.16,47.519
+"64,000 digits in numerals of 64,000, all used","64,000 digits",0,1177.19,1178.43,3491.373
+"64,000 digits in numerals of 64,000, all used",no check,0,1149.28,1147.62,3444.252
+"64,000 digits in numerals of 16,000, all used",verdict only,0,12.44,12.05,29.758
+"64,000 digits in numerals of 16,000, all used","16,000 digits",0,237.22,236.98,587.611
+"64,000 digits in numerals of 16,000, all used",no check,0,228.94,228.83,558.142
+"64,000 digits in numerals of 1,000, all used",verdict only,0,11.49,10.93,24.443
+"64,000 digits in numerals of 1,000, all used","1,000 digits",0,33.39,33.27,71.963
+"64,000 digits in numerals of 1,000, all used",no check,0,30.51,30.01,47.778
+"64,000 digits in numerals of 16, all used",verdict only,0,15.24,15.05,39.717
+"64,000 digits in numerals of 16, all used",16 digits,0,33.37,32.95,73.245
+"64,000 digits in numerals of 16, all used",no check,0,27.67,27.29,33.898
+"5,000,000 characters","200 characters, 20 digits",0,37.78,37.58,11.587
+"100,000 zeros and a 9",verdict only,0,14.15,13.88,33.146
+"100,000 zeros and a 9",1 digit,0,29.33,28.90,57.334
+"100,000 zeros and a 9",no check,0,22.36,22.22,24.522
+"100,000 digits that nothing reads",20 digits,0,12.44,11.79,31.550
+"100,000 digits that nothing reads",no check,0,14.23,13.94,16.343
+"a numeral of 16,000 digits",verdict only,0,7.07,6.70,6.010
+"a numeral of 16,000 digits","16,000 digits",0,86.77,85.76,117.618
+"a numeral of 16,000 digits",20 digits,0,13.57,12.59,5.115
+"a numeral of 16,000 digits",no check,0,56.00,55.40,111.716
+"a numeral of 4,000 digits",verdict only,0,5.68,5.62,1.567
+"a numeral of 4,000 digits","4,000 digits",0,8.40,7.85,9.566
+"a numeral of 4,000 digits",20 digits,0,5.54,5.21,1.344
+"a numeral of 4,000 digits",no check,0,7.91,7.14,8.081
+"a numeral of 1,000 digits",verdict only,0,5.35,4.73,0.456
+"a numeral of 1,000 digits","1,000 digits",0,5.09,5.05,1.223
+"a numeral of 1,000 digits",20 digits,0,5.03,4.42,0.401
+"a numeral of 1,000 digits",no check,0,5.12,4.80,0.842
+"2,000 pages of 10 rows","200 characters, 20 digits",0,18.18,17.83,23.976
+"2,000 pages of 10 rows",no check,0,18.15,17.99,23.931
+"2,000 pages of 10 rows",no check,1,18.78,18.27,23.931
+"2,000 pages of 10 rows","200 characters, 20 digits",1,19.20,18.89,23.976
+"a numeral of 1,000 digits",no check,1,5.50,5.06,0.842
+"a numeral of 1,000 digits",20 digits,1,5.02,4.88,0.401
+"a numeral of 1,000 digits","1,000 digits",1,5.90,5.18,1.223
+"a numeral of 1,000 digits",verdict only,1,5.43,4.80,0.456
+"a numeral of 4,000 digits",no check,1,7.56,7.27,8.081
+"a numeral of 4,000 digits",20 digits,1,6.03,5.34,1.344
+"a numeral of 4,000 digits","4,000 digits",1,8.54,7.99,9.566
+"a numeral of 4,000 digits",verdict only,1,5.64,5.46,1.567
+"a numeral of 16,000 digits",no check,1,53.31,53.27,111.716
+"a numeral of 16,000 digits",20 digits,1,7.26,6.79,5.115
+"a numeral of 16,000 digits","16,000 digits",1,49.85,49.53,117.618
+"a numeral of 16,000 digits",verdict only,1,6.97,6.83,6.010
+"100,000 digits that nothing reads",no check,1,14.19,14.07,16.343
+"100,000 digits that nothing reads",20 digits,1,12.52,11.90,31.550
+"100,000 zeros and a 9",no check,1,30.50,29.28,24.522
+"100,000 zeros and a 9",1 digit,1,31.84,31.33,57.334
+"100,000 zeros and a 9",verdict only,1,13.84,13.33,33.146
+"5,000,000 characters","200 characters, 20 digits",1,37.82,37.36,11.587
+"64,000 digits in numerals of 16, all used",no check,1,25.44,25.27,33.898
+"64,000 digits in numerals of 16, all used",16 digits,1,32.32,31.96,73.245
+"64,000 digits in numerals of 16, all used",verdict only,1,16.45,15.88,39.717
+"64,000 digits in numerals of 1,000, all used",no check,1,36.13,35.70,47.778
+"64,000 digits in numerals of 1,000, all used","1,000 digits",1,37.72,37.51,71.963
+"64,000 digits in numerals of 1,000, all used",verdict only,1,11.54,11.27,24.443
+"64,000 digits in numerals of 16,000, all used",no check,1,243.20,243.10,558.142
+"64,000 digits in numerals of 16,000, all used","16,000 digits",1,274.20,274.33,587.611
+"64,000 digits in numerals of 16,000, all used",verdict only,1,12.95,12.70,29.758
+"64,000 digits in numerals of 64,000, all used",no check,1,1275.01,1277.51,3444.252
+"64,000 digits in numerals of 64,000, all used","64,000 digits",1,1169.72,1171.24,3491.373
+"64,000 digits in numerals of 64,000, all used",verdict only,1,15.70,15.67,47.519
+"64,000 digits in numerals of 64,000, all used",verdict only,2,17.74,17.49,47.519
+"64,000 digits in numerals of 64,000, all used","64,000 digits",2,1144.75,1147.05,3491.373
+"64,000 digits in numerals of 64,000, all used",no check,2,1189.46,1190.43,3444.252
+"64,000 digits in numerals of 16,000, all used",verdict only,2,12.66,12.15,29.758
+"64,000 digits in numerals of 16,000, all used","16,000 digits",2,256.18,256.07,587.611
+"64,000 digits in numerals of 16,000, all used",no check,2,235.86,235.47,558.142
+"64,000 digits in numerals of 1,000, all used",verdict only,2,11.60,10.98,24.443
+"64,000 digits in numerals of 1,000, all used","1,000 digits",2,33.71,33.27,71.963
+"64,000 digits in numerals of 1,000, all used",no check,2,33.10,32.78,47.778
+"64,000 digits in numerals of 16, all used",verdict only,2,14.94,14.84,39.717
+"64,000 digits in numerals of 16, all used",16 digits,2,34.47,34.02,73.245
+"64,000 digits in numerals of 16, all used",no check,2,25.07,24.84,33.898
+"5,000,000 characters","200 characters, 20 digits",2,38.36,38.32,11.587
+"100,000 zeros and a 9",verdict only,2,13.66,13.34,33.146
+"100,000 zeros and a 9",1 digit,2,28.84,28.44,57.334
+"100,000 zeros and a 9",no check,2,22.57,22.18,24.522
+"100,000 digits that nothing reads",20 digits,2,12.66,12.13,31.550
+"100,000 digits that nothing reads",no check,2,15.00,14.50,16.343
+"a numeral of 16,000 digits",verdict only,2,7.63,7.38,6.010
+"a numeral of 16,000 digits","16,000 digits",2,51.22,51.12,117.618
+"a numeral of 16,000 digits",20 digits,2,7.01,6.48,5.115
+"a numeral of 16,000 digits",no check,2,46.41,46.11,111.716
+"a numeral of 4,000 digits",verdict only,2,5.26,4.94,1.567
+"a numeral of 4,000 digits","4,000 digits",2,8.13,7.85,9.566
+"a numeral of 4,000 digits",20 digits,2,5.38,4.99,1.344
+"a numeral of 4,000 digits",no check,2,7.58,7.13,8.081
+"a numeral of 1,000 digits",verdict only,2,4.48,4.41,0.456
+"a numeral of 1,000 digits","1,000 digits",2,5.64,5.04,1.223
+"a numeral of 1,000 digits",20 digits,2,4.43,4.35,0.401
+"a numeral of 1,000 digits",no check,2,5.00,4.57,0.842
+"2,000 pages of 10 rows","200 characters, 20 digits",2,17.67,17.39,23.976
+"2,000 pages of 10 rows",no check,2,17.69,17.52,23.931
+"2,000 pages of 10 rows",no check,3,24.68,17.72,23.931
+"2,000 pages of 10 rows","200 characters, 20 digits",3,18.69,18.06,23.976
+"a numeral of 1,000 digits",no check,3,5.09,4.87,0.842
+"a numeral of 1,000 digits",20 digits,3,4.74,4.30,0.401
+"a numeral of 1,000 digits","1,000 digits",3,5.50,5.18,1.223
+"a numeral of 1,000 digits",verdict only,3,5.07,4.77,0.456
+"a numeral of 4,000 digits",no check,3,7.72,7.36,8.081
+"a numeral of 4,000 digits",20 digits,3,5.30,4.99,1.344
+"a numeral of 4,000 digits","4,000 digits",3,7.64,7.48,9.566
+"a numeral of 4,000 digits",verdict only,3,5.30,4.92,1.567
+"a numeral of 16,000 digits",no check,3,46.32,46.13,111.716
+"a numeral of 16,000 digits",20 digits,3,7.21,6.65,5.115
+"a numeral of 16,000 digits","16,000 digits",3,51.46,50.88,117.618
+"a numeral of 16,000 digits",verdict only,3,7.84,7.86,6.010
+"100,000 digits that nothing reads",no check,3,16.56,16.03,16.343
+"100,000 digits that nothing reads",20 digits,3,13.45,12.71,31.550
+"100,000 zeros and a 9",no check,3,24.03,23.33,24.522
+"100,000 zeros and a 9",1 digit,3,31.98,31.12,57.334
+"100,000 zeros and a 9",verdict only,3,14.95,14.19,33.146
+"5,000,000 characters","200 characters, 20 digits",3,39.05,38.59,11.587
+"64,000 digits in numerals of 16, all used",no check,3,28.15,27.71,33.898
+"64,000 digits in numerals of 16, all used",16 digits,3,40.84,36.70,73.245
+"64,000 digits in numerals of 16, all used",verdict only,3,14.71,14.56,39.717
+"64,000 digits in numerals of 1,000, all used",no check,3,29.87,29.25,47.778
+"64,000 digits in numerals of 1,000, all used","1,000 digits",3,34.73,34.23,71.963
+"64,000 digits in numerals of 1,000, all used",verdict only,3,11.51,11.14,24.443
+"64,000 digits in numerals of 16,000, all used",no check,3,230.08,230.49,558.142
+"64,000 digits in numerals of 16,000, all used","16,000 digits",3,239.55,239.52,587.611
+"64,000 digits in numerals of 16,000, all used",verdict only,3,12.33,12.03,29.758
+"64,000 digits in numerals of 64,000, all used",no check,3,1120.38,1122.58,3444.252
+"64,000 digits in numerals of 64,000, all used","64,000 digits",3,1124.79,1126.26,3491.373
+"64,000 digits in numerals of 64,000, all used",verdict only,3,15.71,15.36,47.519
+"64,000 digits in numerals of 64,000, all used",verdict only,4,15.51,15.27,47.519
+"64,000 digits in numerals of 64,000, all used","64,000 digits",4,1135.47,1136.49,3491.373
+"64,000 digits in numerals of 64,000, all used",no check,4,1147.96,1149.03,3444.252
+"64,000 digits in numerals of 16,000, all used",verdict only,4,12.54,12.15,29.758
+"64,000 digits in numerals of 16,000, all used","16,000 digits",4,244.61,244.47,587.611
+"64,000 digits in numerals of 16,000, all used",no check,4,237.23,237.32,558.142
+"64,000 digits in numerals of 1,000, all used",verdict only,4,11.43,11.00,24.443
+"64,000 digits in numerals of 1,000, all used","1,000 digits",4,32.70,32.52,71.963
+"64,000 digits in numerals of 1,000, all used",no check,4,29.56,29.34,47.778
+"64,000 digits in numerals of 16, all used",verdict only,4,14.73,14.49,39.717
+"64,000 digits in numerals of 16, all used",16 digits,4,32.23,31.78,73.245
+"64,000 digits in numerals of 16, all used",no check,4,25.14,24.91,33.898
+"5,000,000 characters","200 characters, 20 digits",4,37.75,37.21,11.587
+"100,000 zeros and a 9",verdict only,4,14.13,13.44,33.146
+"100,000 zeros and a 9",1 digit,4,30.13,29.47,57.334
+"100,000 zeros and a 9",no check,4,23.26,23.24,24.522
+"100,000 digits that nothing reads",20 digits,4,13.91,13.31,31.550
+"100,000 digits that nothing reads",no check,4,14.92,14.85,16.343
+"a numeral of 16,000 digits",verdict only,4,7.46,6.90,6.010
+"a numeral of 16,000 digits","16,000 digits",4,51.15,50.76,117.618
+"a numeral of 16,000 digits",20 digits,4,6.93,6.92,5.115
+"a numeral of 16,000 digits",no check,4,52.91,52.66,111.716
+"a numeral of 4,000 digits",verdict only,4,7.61,7.08,1.567
+"a numeral of 4,000 digits","4,000 digits",4,8.96,8.30,9.566
+"a numeral of 4,000 digits",20 digits,4,5.55,5.58,1.344
+"a numeral of 4,000 digits",no check,4,8.24,7.54,8.081
+"a numeral of 1,000 digits",verdict only,4,5.75,5.59,0.456
+"a numeral of 1,000 digits","1,000 digits",4,6.08,5.47,1.223
+"a numeral of 1,000 digits",20 digits,4,4.83,4.88,0.401
+"a numeral of 1,000 digits",no check,4,5.35,5.01,0.842
+"2,000 pages of 10 rows","200 characters, 20 digits",4,17.93,17.80,23.976
+"2,000 pages of 10 rows",no check,4,36.08,35.87,23.931
+"2,000 pages of 10 rows",no check,5,17.68,17.60,23.931
+"2,000 pages of 10 rows","200 characters, 20 digits",5,18.11,17.72,23.976
+"a numeral of 1,000 digits",no check,5,6.18,5.63,0.842
+"a numeral of 1,000 digits",20 digits,5,4.62,4.47,0.401
+"a numeral of 1,000 digits","1,000 digits",5,5.34,5.04,1.223
+"a numeral of 1,000 digits",verdict only,5,4.69,4.53,0.456
+"a numeral of 4,000 digits",no check,5,7.66,7.34,8.081
+"a numeral of 4,000 digits",20 digits,5,5.24,5.06,1.344
+"a numeral of 4,000 digits","4,000 digits",5,7.62,7.45,9.566
+"a numeral of 4,000 digits",verdict only,5,5.98,5.77,1.567
+"a numeral of 16,000 digits",no check,5,48.79,48.71,111.716
+"a numeral of 16,000 digits",20 digits,5,7.18,6.87,5.115
+"a numeral of 16,000 digits","16,000 digits",5,52.76,52.64,117.618
+"a numeral of 16,000 digits",verdict only,5,7.65,7.02,6.010
+"100,000 digits that nothing reads",no check,5,15.05,14.93,16.343
+"100,000 digits that nothing reads",20 digits,5,12.39,12.23,31.550
+"100,000 zeros and a 9",no check,5,22.10,22.02,24.522
+"100,000 zeros and a 9",1 digit,5,29.17,28.67,57.334
+"100,000 zeros and a 9",verdict only,5,14.17,13.78,33.146
+"5,000,000 characters","200 characters, 20 digits",5,38.13,37.72,11.587
+"64,000 digits in numerals of 16, all used",no check,5,27.18,26.67,33.898
+"64,000 digits in numerals of 16, all used",16 digits,5,34.36,33.83,73.245
+"64,000 digits in numerals of 16, all used",verdict only,5,15.42,14.87,39.717
+"64,000 digits in numerals of 1,000, all used",no check,5,30.88,30.55,47.778
+"64,000 digits in numerals of 1,000, all used","1,000 digits",5,34.43,34.07,71.963
+"64,000 digits in numerals of 1,000, all used",verdict only,5,11.19,10.64,24.443
+"64,000 digits in numerals of 16,000, all used",no check,5,244.28,243.96,558.142
+"64,000 digits in numerals of 16,000, all used","16,000 digits",5,239.22,239.54,587.611
+"64,000 digits in numerals of 16,000, all used",verdict only,5,11.60,11.50,29.758
+"64,000 digits in numerals of 64,000, all used",no check,5,1120.55,1121.64,3444.252
+"64,000 digits in numerals of 64,000, all used","64,000 digits",5,1134.38,1136.15,3491.373
+"64,000 digits in numerals of 64,000, all used",verdict only,5,15.74,15.29,47.519
+"64,000 digits in numerals of 64,000, all used",verdict only,6,15.90,15.38,47.519
+"64,000 digits in numerals of 64,000, all used","64,000 digits",6,1142.94,1144.51,3491.373
+"64,000 digits in numerals of 64,000, all used",no check,6,1136.77,1138.21,3444.252
+"64,000 digits in numerals of 16,000, all used",verdict only,6,12.12,11.87,29.758
+"64,000 digits in numerals of 16,000, all used","16,000 digits",6,231.97,231.71,587.611
+"64,000 digits in numerals of 16,000, all used",no check,6,223.35,223.16,558.142
+"64,000 digits in numerals of 1,000, all used",verdict only,6,11.51,10.97,24.443
+"64,000 digits in numerals of 1,000, all used","1,000 digits",6,31.34,31.04,71.963
+"64,000 digits in numerals of 1,000, all used",no check,6,27.84,27.73,47.778
+"64,000 digits in numerals of 16, all used",verdict only,6,14.91,14.21,39.717
+"64,000 digits in numerals of 16, all used",16 digits,6,34.70,34.33,73.245
+"64,000 digits in numerals of 16, all used",no check,6,24.19,23.81,33.898
+"5,000,000 characters","200 characters, 20 digits",6,37.52,37.00,11.587
+"100,000 zeros and a 9",verdict only,6,15.50,14.52,33.146
+"100,000 zeros and a 9",1 digit,6,28.77,28.56,57.334
+"100,000 zeros and a 9",no check,6,22.30,21.82,24.522
+"100,000 digits that nothing reads",20 digits,6,12.19,11.78,31.550
+"100,000 digits that nothing reads",no check,6,14.08,13.76,16.343
+"a numeral of 16,000 digits",verdict only,6,7.27,6.86,6.010
+"a numeral of 16,000 digits","16,000 digits",6,49.42,48.97,117.618
+"a numeral of 16,000 digits",20 digits,6,6.92,6.49,5.115
+"a numeral of 16,000 digits",no check,6,46.08,45.79,111.716
+"a numeral of 4,000 digits",verdict only,6,5.29,4.87,1.567
+"a numeral of 4,000 digits","4,000 digits",6,8.08,7.34,9.566
+"a numeral of 4,000 digits",20 digits,6,5.08,4.85,1.344
+"a numeral of 4,000 digits",no check,6,6.77,6.68,8.081
+"a numeral of 1,000 digits",verdict only,6,4.54,4.28,0.456
+"a numeral of 1,000 digits","1,000 digits",6,5.01,4.83,1.223
+"a numeral of 1,000 digits",20 digits,6,4.39,4.09,0.401
+"a numeral of 1,000 digits",no check,6,4.99,4.59,0.842
+"2,000 pages of 10 rows","200 characters, 20 digits",6,17.18,17.07,23.976
+"2,000 pages of 10 rows",no check,6,18.17,17.68,23.931
+"2,000 pages of 10 rows",no check,7,17.76,17.66,23.931
+"2,000 pages of 10 rows","200 characters, 20 digits",7,19.42,19.14,23.976
+"a numeral of 1,000 digits",no check,7,5.21,4.95,0.842
+"a numeral of 1,000 digits",20 digits,7,4.60,4.49,0.401
+"a numeral of 1,000 digits","1,000 digits",7,5.33,4.98,1.223
+"a numeral of 1,000 digits",verdict only,7,4.59,4.42,0.456
+"a numeral of 4,000 digits",no check,7,8.04,7.44,8.081
+"a numeral of 4,000 digits",20 digits,7,5.40,5.18,1.344
+"a numeral of 4,000 digits","4,000 digits",7,7.95,7.66,9.566
+"a numeral of 4,000 digits",verdict only,7,5.11,5.00,1.567
+"a numeral of 16,000 digits",no check,7,47.30,46.89,111.716
+"a numeral of 16,000 digits",20 digits,7,7.26,6.99,5.115
+"a numeral of 16,000 digits","16,000 digits",7,48.24,47.59,117.618
+"a numeral of 16,000 digits",verdict only,7,6.83,6.76,6.010
+"100,000 digits that nothing reads",no check,7,14.25,13.89,16.343
+"100,000 digits that nothing reads",20 digits,7,12.34,11.83,31.550
+"100,000 zeros and a 9",no check,7,21.79,21.67,24.522
+"100,000 zeros and a 9",1 digit,7,28.76,28.51,57.334
+"100,000 zeros and a 9",verdict only,7,14.22,13.71,33.146
+"5,000,000 characters","200 characters, 20 digits",7,37.39,37.10,11.587
+"64,000 digits in numerals of 16, all used",no check,7,24.47,23.92,33.898
+"64,000 digits in numerals of 16, all used",16 digits,7,32.29,31.70,73.245
+"64,000 digits in numerals of 16, all used",verdict only,7,14.87,14.28,39.717
+"64,000 digits in numerals of 1,000, all used",no check,7,29.23,28.76,47.778
+"64,000 digits in numerals of 1,000, all used","1,000 digits",7,32.39,32.13,71.963
+"64,000 digits in numerals of 1,000, all used",verdict only,7,11.17,10.57,24.443
+"64,000 digits in numerals of 16,000, all used",no check,7,221.22,221.44,558.142
+"64,000 digits in numerals of 16,000, all used","16,000 digits",7,236.76,236.74,587.611
+"64,000 digits in numerals of 16,000, all used",verdict only,7,11.90,11.62,29.758
+"64,000 digits in numerals of 64,000, all used",no check,7,1106.29,1107.63,3444.252
+"64,000 digits in numerals of 64,000, all used","64,000 digits",7,1111.24,1113.74,3491.373
+"64,000 digits in numerals of 64,000, all used",verdict only,7,15.50,14.84,47.519

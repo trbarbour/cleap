@@ -1,0 +1,14 @@
+All old answers to all three draws, all v up to the bound. The number of new answers, at most one to each draw.
+MORE would be requests that some list says, but none with one answer to a draw.
+  x up to 1, x: 18 none works, 18 no new answer, 18 one, 0 two, 0 three, 0 MORE
+  x up to 1, y: 18 none works, 18 no new answer, 15 one, 3 two, 0 three, 0 MORE
+  x up to 1, z: 20 none works, 20 no new answer, 10 one, 3 two, 1 three, 0 MORE
+  first case of three, x up to 1: old answers ('?', '?', '?'), z isn't 0
+  x up to 2, x: 405 none works, 1,053 no new answer, 729 one, 0 two, 0 three, 0 MORE
+  x up to 2, y: 468 none works, 927 no new answer, 711 one, 81 two, 0 three, 0 MORE
+  x up to 2, z: 569 none works, 955 no new answer, 521 one, 111 two, 31 three, 0 MORE
+  first case of three, x up to 2: old answers ('??', '??', 'n?'), z isn't 0
+  x up to 3, x: 10,206 none works, 45,198 no new answer, 23,328 one, 0 two, 0 three, 0 MORE
+  x up to 3, y: 15,741 none works, 37,584 no new answer, 23,976 one, 1,431 two, 0 three, 0 MORE
+  x up to 3, z: 21,391 none works, 35,788 no new answer, 18,429 one, 2,517 two, 607 three, 0 MORE
+  first case of three, x up to 3: old answers ('???', '???', 'nn?'), z isn't 0

@@ -1,0 +1,9 @@
+# Step CA38K: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
+# Verified core. For agda/caf2/run.sh roots:
+clients/CA38K/Bound.agda
+clients/CA38K/Controls.agda
+clients/CA38K/First.agda
+clients/CA38K/Right.agda
+clients/CA38K/Spent.agda
+# Executable support, imported by none of them: clients/CA38K/Program.agda
+# Outside both classes, since it does input and output: ca38k/Main.agda
