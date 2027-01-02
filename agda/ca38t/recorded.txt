@@ -1,0 +1,27 @@
+1. One command, cut after every character. Each search that goes on from the transcript ends with its rows, in order
+  cuts: 23904
+  cuts inside a line: 22266
+  searches finished from a transcript: 1638
+    with the layout from a text: 286
+2. Any number of stops. Each transcript has the rows of the search, in order
+  processes: 1985
+  outputs that were cut: 1368
+  commands that gave no page: 768
+  searches: 400
+3. Wrong transcripts. Each verdict is as in the account
+  a digit of a number changed, a text follows: refused 378
+  a page left out, a text follows: refused 16
+  a page two times, a text follows: refused 16
+  a digit of a number changed, nothing follows: accepted, and the rows are right 64, accepted, and the rows are wrong 144, refused 26
+  a page left out, nothing follows: accepted, and the rows are right 10
+  a page two times, nothing follows: refused 10
+  a digit of a number changed, another page follows: accepted, and the rows are right 94, refused 50
+  a page left out, another page follows: accepted, and the rows are wrong 6
+  a page two times, another page follows: refused 6
+4. True transcripts of one page, under another name. Each verdict is as in the account
+  another query, with a text: refused 84
+  another first limit, with a text: refused 14
+  another layout, with a text: refused 14
+  another query, without a text: accepted 84
+  another first limit, without a text: accepted 14
+  another layout, without a text: accepted 14

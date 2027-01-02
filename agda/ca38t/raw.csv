@@ -1,0 +1,65 @@
+way,round (0 is the warm-up),ms
+"check 2000 pages, no text",0,17.68
+"check 2000 pages, a text after each 4",0,23.92
+"check 4000 pages, no text",0,33.94
+"check 4000 pages, a text after each 4",0,80.62
+"check 8000 pages, no text",0,73.76
+"check 8000 pages, a text after each 4",0,96.92
+"go on from half of a search, number given",0,203.97
+"go on from half of a search, from the transcript",0,189.03
+"check 2000 pages, a text after each 4",1,31.33
+"check 4000 pages, no text",1,23.34
+"check 4000 pages, a text after each 4",1,63.75
+"check 8000 pages, no text",1,44.15
+"check 8000 pages, a text after each 4",1,140.80
+"go on from half of a search, number given",1,192.35
+"go on from half of a search, from the transcript",1,193.73
+"check 2000 pages, no text",1,14.98
+"check 4000 pages, no text",2,23.01
+"check 4000 pages, a text after each 4",2,45.31
+"check 8000 pages, no text",2,44.86
+"check 8000 pages, a text after each 4",2,93.91
+"go on from half of a search, number given",2,193.36
+"go on from half of a search, from the transcript",2,186.90
+"check 2000 pages, no text",2,17.67
+"check 2000 pages, a text after each 4",2,22.67
+"check 4000 pages, a text after each 4",3,44.69
+"check 8000 pages, no text",3,47.73
+"check 8000 pages, a text after each 4",3,102.41
+"go on from half of a search, number given",3,203.60
+"go on from half of a search, from the transcript",3,191.42
+"check 2000 pages, no text",3,15.97
+"check 2000 pages, a text after each 4",3,23.25
+"check 4000 pages, no text",3,22.18
+"check 8000 pages, no text",4,65.02
+"check 8000 pages, a text after each 4",4,128.89
+"go on from half of a search, number given",4,190.88
+"go on from half of a search, from the transcript",4,273.92
+"check 2000 pages, no text",4,13.95
+"check 2000 pages, a text after each 4",4,23.41
+"check 4000 pages, no text",4,31.52
+"check 4000 pages, a text after each 4",4,44.14
+"check 8000 pages, a text after each 4",5,87.07
+"go on from half of a search, number given",5,191.83
+"go on from half of a search, from the transcript",5,195.09
+"check 2000 pages, no text",5,12.78
+"check 2000 pages, a text after each 4",5,24.64
+"check 4000 pages, no text",5,21.99
+"check 4000 pages, a text after each 4",5,42.96
+"check 8000 pages, no text",5,64.12
+"go on from half of a search, number given",6,188.51
+"go on from half of a search, from the transcript",6,186.87
+"check 2000 pages, no text",6,18.14
+"check 2000 pages, a text after each 4",6,21.43
+"check 4000 pages, no text",6,23.50
+"check 4000 pages, a text after each 4",6,68.93
+"check 8000 pages, no text",6,44.92
+"check 8000 pages, a text after each 4",6,90.13
+"go on from half of a search, from the transcript",7,194.31
+"check 2000 pages, no text",7,19.43
+"check 2000 pages, a text after each 4",7,23.04
+"check 4000 pages, no text",7,34.31
+"check 4000 pages, a text after each 4",7,45.92
+"check 8000 pages, no text",7,64.19
+"check 8000 pages, a text after each 4",7,90.57
+"go on from half of a search, number given",7,224.52
