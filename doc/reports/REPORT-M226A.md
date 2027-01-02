@@ -16,6 +16,10 @@ The graph, the table and the other commands are as before. The public `#logic_gr
 
 **What the kernel checks.** The statement is about the query as it was written. Beside the answer about the cases stands the proof that they have the query's results: `same_cases` for today's inputs, and `same_changed` for each other number of an input. Only `propext` and `Quot.sound` are used.
 
+**How the cases are worked out** (`M226Cases.go`, `Steps`). Compiled code does it, in a few milliseconds, and it stops as soon as there would be more than eight. It hands the kernel its steps, each with the term before and the term after written out: what a name has in front, the alternatives, the two cases of one number. `Steps.iff` says that steps of these kinds lose no result and add none, and the kernel checks each step. So a mistake in the compiled code can only lead to a refusal (`M226ATests`: two cases that change places are refused).
+
+My first version let Lean compute `M226Number.split` instead, in each check again. Lean computes only what it needs at the moment, so every later step started again from terms that were half worked out. That took 1 to 6 seconds for a request, and 5 seconds for nothing where there were sixteen cases.
+
 **What the reply says.** The alternatives aren't those of the definition, so the reply lists them:
 
 ```text

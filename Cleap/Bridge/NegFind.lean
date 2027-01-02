@@ -172,8 +172,9 @@ syntax (name := logicNegFind) "#logic_neg_find " (atomic("(" &"changing" " := ")
       let input ← match stx[1].getArgs with
         | #[_, _, _, x, _] => some <$> withRef x (return (x.getId.eraseMacroScopes.toString, ← Change.named a x.getId))
         | _ => pure none
-      match ← respond a, input with
-      | .done r, some (name, i) => logInfo (← M198Seek.replyText a name i r commandLimits)
-      | r, _ => r.say findCmd
+      -- The steps of `M226Cases.cased` are lemmas for the time of the command.
+      withoutModifyingEnv do match ← respond a, input with
+        | .done r, some (name, i) => logInfo (← M198Seek.replyText a name i r commandLimits)
+        | r, _ => r.say findCmd
 
 end Cleap.Bridge.NegFind

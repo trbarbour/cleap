@@ -11,8 +11,8 @@ open Cleap.Std
 open Cleap.Source (Ctx Ty Tm Var)
 open Cleap.Bridge
 open Cleap.Bridge.NegTable
-open Cleap.Bridge.M226Number (Step cases inputs most name split)
-open Cleap.Bridge.M226Cases (survey code same_changed)
+open Cleap.Bridge.M226Number (Step cases inputs most name)
+open Cleap.Bridge.M226Cases (Move Steps steps survey proof? quoteCtx quoteTm same_changed same_steps)
 
 namespace Cleap.Tests.M226ATests
 
@@ -228,25 +228,53 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #guard_msgs in
 #logic_neg_find many.reply (Request.value (many.input 3) (.ofNat 4)) ⟨0, defaultSchedule, 2⟩
 
-/-! ## The marks change no case
+/-! ## The cases are those of step M226, and the marks change none
 
-The names come from a copy of the query with marks. Its cases came about as those of the query did, in the same order, and each has the same unknowns. -/
+The command works the cases out with `steps`, which stops early. `M226Number.cases` is what `#m226_graph` writes them with. The names come from a copy of the query with marks. -/
 
-def paths {Γ : Ctx} {a : Ty} (e : Tm Γ a) : List (List (Nat × Nat)) := (cases (inputs Γ) most [] (name e)).map fun c => c.1.map code
+def paths {Γ : Ctx} {a : Ty} (e : Tm Γ a) : List (List Step) := (cases (inputs Γ) most [] (name e)).map (·.1)
+def same {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Bool := (steps e).map (·.2.map (·.1)) == some (paths e) && (survey e).2.map (·.1) == paths e
 
-example : (survey games.body).2.map (·.1) = paths games.body ∧ (survey partly.body).2.map (·.1) = paths partly.body ∧ (survey named.body).2.map (·.1) = paths named.body := by decide +kernel
+example : same games.body ∧ same partly.body ∧ same named.body ∧ same halved.body := by decide +kernel
 
 /-- `team` stands in every case, and the predecessor in the last one. -/
-example : survey games.body = (1, [([(0, 2)], [1]), ([(1, 2), (0, 0)], [1]), ([(1, 2), (1, 0)], [1, 0])]) := by decide +kernel
+example : survey games.body = (1, [([.way 0 2], [1]), ([.way 1 2, .zero], [1]), ([.way 1 2, .succ], [1, 0])]) := by decide +kernel
+
+example : (steps many.body).isNone := by decide +kernel
+
+/-! ## The kernel refuses a wrong step
+
+The steps come from compiled code, and the kernel checks each. Here the first number's two cases change places. -/
+
+/-- The steps with the first number's cases in the wrong order, if `wrong`. -/
+def moves {Γ : Ctx} {a : Ty} (wrong : Bool) (e : Tm Γ a) : List (Move Γ a) :=
+  match (((steps e).map (·.1)).getD [] : List (Move Γ a)), wrong with
+  | .front c :: .ways ws :: .split z s :: ms, true => .front c :: .ways ws :: .split s z :: ms
+  | ms, _ => ms
+
+open Lean Meta in
+/-- Whether the kernel accepts the steps of the query `q`. -/
+def accepted (q : Name) (wrong : Bool) : MetaM Bool := withTransparency .all do
+  let body ← NegShow.normal 1000 (mkConst (q ++ `body))
+  let some e := M137Cheap.readTm 1000 [.nat] .nat body | throwError "not read"
+  let some (h, _) := proof? (mkApp (mkConst ``inputs) (quoteCtx [.nat])) (moves wrong e) [quoteTm (name e)] | throwError "no proof"
+  return (← NegFind.confirms? { statement := ← inferType h, proof := h }).isNone
+
+/-- info: [true, false] -/
+#guard_msgs in
+run_meta do Lean.logInfo (repr (← [false, true].mapM (accepted (`Cleap.Tests.M226ATests.named))))
 
 /-! ## What the kernel is told beside a reply: the cases have the query's results at every number of seats -/
 
-example (seats m : Nat) : M202Front.Same (M157Reached.put (Inp.env (games.input seats)) 0 m) games.body (split games.body) :=
-  same_changed (.cons (.number seats) .nil) games.body rfl 0 m
+example (seats m : Nat) (b c : Tm _ _) (cs : List (Tm _ _)) (hb : name games.body = b) (h : Steps (inputs _) [b] (c :: cs)) :
+    M202Front.Same (M157Reached.put (Inp.env (games.input seats)) 0 m) games.body (M211Each.gather c cs) :=
+  same_changed (.cons (.number seats) .nil) rfl (same_steps hb h) 0 m
 
-/-- info: 'Cleap.Bridge.M226Cases.same_changed' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M226Cases.same_steps' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms same_steps
+/-- info: 'Cleap.Bridge.M226Cases.same_changed' depends on axioms: [propext] -/
 #guard_msgs in #print axioms same_changed
-/-- info: 'Cleap.Bridge.M226Cases.same_cases' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M226Cases.same_cases' depends on axioms: [propext] -/
 #guard_msgs in #print axioms M226Cases.same_cases
 
 end Cleap.Tests.M226ATests
