@@ -1,0 +1,58 @@
+990 runs of 39 requests; wrong: none; with nothing to lose: loose12_1_8_0, loose12_1_8_1, loose12_1_8_2, loose12_1_8_3, loose20_1_8_0, loose20_1_8_1, loose20_1_8_2, loose20_1_8_3, tight12_0_8_0, tight12_1_8_0, tight20_0_8_0, tight20_1_8_0
+
+## Around the transitions: 172 pairs with a limit
+
+the program's reply isn't the model's in 12 of 344: loose6_0_8_1 at 4,890, share: table, in fact open; loose6_0_8_1 at 4,890, spare: table, in fact open; loose12_0_8_3 at 7,800, share: open, in fact table; loose12_0_8_3 at 7,820, share: open, in fact table; loose20_0_4_0 at 9,480, spare: open, in fact check; loose20_0_4_1 at 9,490, spare: open, in fact check; loose20_0_6_0 at 9,630, spare: open, in fact check; loose20_0_6_1 at 9,640, spare: open, in fact check; tight6_0_8_0 at 6,120, spare: open, in fact check; tight6_0_8_0 at 6,240, share: table, in fact open; tight6_0_8_0 at 6,240, spare: table, in fact check; tight6_0_8_0 at 7,720, spare: table, in fact check
+a check accepted with `share` and not with `spare`: none
+won 28, lost 16, requests with a loss 5
+
+## Each request
+
+before the check, the check, the table (thousand heartbeats); predicted losses; lost at; the limit over what the check needs, at a loss; predicted gains, thousands of limits
+  loose6_0_8_0: 1221, 341, 2861; none; none; -; 0
+  loose6_0_8_1: 1223, 342, 3544; 4,950 to 5,110; 4,960, 5,010, 5,030, 5,060; 14.5, 14.6, 14.7, 14.8; 0
+  loose6_0_8_2: 1224, 343, 4132; none; none; -; 60
+  loose6_0_8_3: 1225, 344, 4726; none; none; -; 770
+  loose6_1_8_0: 1199, 334, 2998; none; none; -; 0
+  loose6_1_8_1: 1201, 335, 3673; 5,060 to 5,220; 5,120, 5,140, 5,170; 15.3, 15.3, 15.4; 0
+  loose6_1_8_2: 1201, 336, 4273; none; none; -; 350
+  loose6_1_8_3: 1202, 336, 4866; none; none; -; 770
+  loose12_0_8_0: 1636, 482, 4009; none; none; -; 0
+  loose12_0_8_1: 1639, 483, 4670; 6,560 to 6,750; 6,620, 6,655, 6,700; 13.7, 13.8, 13.9; 0
+  loose12_0_8_2: 1639, 483, 5258; 7,150 to 7,380; 7,210, 7,265, 7,330; 14.9, 15.0, 15.1; 0
+  loose12_0_8_3: 1640, 484, 5865; none; none; -; 100
+  loose20_0_8_0: 2457, 705, 7801; 10,620 to 10,960; 10,680, 10,790, 10,910; 15.1, 15.3, 15.5; 0
+  loose20_0_8_1: 2459, 706, 8473; none; none; -; 20
+  loose20_0_8_2: 2460, 706, 9066; none; none; -; 800
+  loose20_0_8_3: 2460, 707, 9659; none; none; -; 1,350
+  loose12_0_4_0: 1562, 482, 3939; none; none; -; 0
+  loose12_0_4_1: 1565, 483, 4602; none; none; -; 320
+  loose12_0_6_0: 1599, 482, 3969; none; none; -; 0
+  loose12_0_6_1: 1602, 483, 4632; none; none; -; 120
+  loose20_0_4_0: 2383, 705, 7732; none; none; -; 1,260
+  loose20_0_4_1: 2386, 706, 8404; none; none; -; 1,750
+  loose20_0_6_0: 2420, 705, 7766; none; none; -; 960
+  loose20_0_6_1: 2422, 706, 8437; none; none; -; 1,650
+  tight6_0_8_0: 1944, 346, 4630; none; none; -; 0
+  tight6_1_8_0: 1199, 334, 2998; none; none; -; 0
+  the model over all limits, thousand heartbeats: gains 10,280, losses 1,130
+
+## A second time, with the command
+
+44 pairs; another text of the command than of `spare`: [('loose6_0_8_1', 5060)]; another reply than the first time: none; lost by the command itself: 15
+every 5 thousand around it, the table begins to answer at 5,065 with the command and at 5,065 with the copy
+
+at 200,000 another text with one of the three: none; answers 38 of 38
+
+## The nearest request known before
+
+16,000: open, open; 16,250: open, open; 16,500: open, open; 16,750: open, check; 17,000: open, check; 17,250: open, check; 17,500: open, check
+
+## Times, medians of five, ms: share, share again, spare
+
+  loose20_0_8_0 at 10,790: 1690, 1716, 1207
+  loose20_0_8_0 at 200,000: 462, 471, 461
+  loose12_0_8_1 at 6,655: 1017, 1002, 741
+  loose12_0_8_1 at 200,000: 290, 291, 293
+  loose6_0_8_1 at 5,030: 771, 777, 565
+  loose6_0_8_1 at 200,000: 224, 225, 222
