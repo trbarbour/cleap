@@ -369,8 +369,8 @@ def audit_jobs(ci: str, shares: str) -> None:
 def test_audit_jobs(ci: str, shares: str) -> None:
     audit_jobs(ci, shares)
     for what, old, new in (
-            ("a share that nobody collects", "share: [1, 2, 3]", "share: [1, 2]"),
-            ("a share left out", "        share: [1, 2, 3]\n", "        share: [1, 2, 3]\n        exclude: [{share: 2}]\n"),
+            ("a share that nobody collects", "share: [1, 2, 3, 4]", "share: [1, 2, 3]"),
+            ("a share left out", "        share: [1, 2, 3, 4]\n", "        share: [1, 2, 3, 4]\n        exclude: [{share: 2}]\n"),
             ("a share may fail", "  agda-roots:\n", "  agda-roots:\n    continue-on-error: true\n"),
             ("the verdict may fail", "  agda-verdict:\n", "  agda-verdict:\n    continue-on-error: true\n"),
             ("the verdict doesn't wait", "needs: [changes, agda-roots]", "needs: [changes]"),
@@ -389,10 +389,10 @@ def test_audit_jobs(ci: str, shares: str) -> None:
             continue
         raise AssertionError(f"not noticed: {what}")
     try:
-        audit_jobs(ci, shares.replace("(1, 2, 3)", "(1, 2, 3, 4)", 1))
+        audit_jobs(ci, shares.replace("(1, 2, 3, 4)", "(1, 2, 3, 4, 5)", 1))
     except AssertionError:
         return
-    raise AssertionError("not noticed: a fourth share that CI doesn't have")
+    raise AssertionError("not noticed: a fifth share that CI doesn't have")
 
 
 def test_workflow(ci: str) -> None:

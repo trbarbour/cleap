@@ -1,0 +1,13 @@
+# Step CA38L. ../gate.py explains the kinds.
+driver	ca38l/Main.agda	--cubical-compatible	prints what CA38L.Program says of each line, for the comparison, the counts and the times
+library	ca38l/ca38l.agda-lib	name: cleap-agda-ca38l; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA38L/Blocks.agda	--safe --cubical-compatible
+core-root	clients/CA38L/Client.agda	--safe --cubical-compatible
+core-root	clients/CA38L/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA38L/Program.agda	--safe --cubical-compatible	prints what each of the five ways to read a look says of each line, for the comparison, the counts and the times
+core-root	clients/CA38L/Right.agda	--safe --cubical-compatible
+core-root	clients/CA38L/Served.agda	--safe --cubical-compatible
+core-root	clients/CA38L/Simpler.agda	--safe --cubical-compatible
+refused	test/refused/CA38L/BridgeMissed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38L/OneQueue.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38L/TooSoon.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

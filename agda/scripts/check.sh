@@ -13,10 +13,10 @@
 # Step CA1 adds the routes: the core is checked in three modes from the same text, one option apart, compiled where the
 # backend allows it, and run; answers and generated code must be those in agda/expected. CI's job `agda` runs each part
 # on a machine of its own, those that its matrix lists, but for `roots`, which the jobs `agda-roots` and `agda-verdict` do on
-# four (they must be PARTS: scripts/change_routes.py), and nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
+# five (they must be PARTS: scripts/change_routes.py), and nothing else, so everything that it depends on is under agda/ (scripts/change_routes.py rests on that).
 set -euo pipefail
-STUDIES=(studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 studies10 studies11 studies12 studies13 studies14)     # these share the studies, one directory for each step
-PARTS=(modules studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 studies10 studies11 studies12 studies13 studies14 clients generator collision routes roots)
+STUDIES=(studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 studies10 studies11 studies12 studies13 studies14 studies15 studies16 studies17)     # these share the studies, one directory for each step
+PARTS=(modules studies1 studies2 studies3 studies4 studies5 studies6 studies7 studies8 studies9 studies10 studies11 studies12 studies13 studies14 studies15 studies16 studies17 clients generator collision routes roots)
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 
 # Part `roots`: the audit of the study in two classes, verified core and executable support, and of its inventory (step
@@ -67,12 +67,48 @@ unset AGDA_DIR AGDA_EXEC_OPTIONS       # no settings and no libraries of the use
 export HOME="$tmp/home"; mkdir "$HOME"
 
 agda --version
+
+# The parts `routes`, `clients` and `generator` keep Agda's words to themselves until a whole copy of the sources is done. So they say on
+# standard error, each minute, how many modules are finished, which was the last, and which programs are at work with how much processor
+# time since the last line (step CAF25). It only looks: at the files that Agda and GHC leave under $tmp, and at /proc. It ends with this
+# script: killed below, or by itself when the pipe that it waits on is closed or its parent is gone.
+tell() {
+  local main=$1 every=$2 pid p rest now count last before=0 at work line
+  local -A parent=() name=() used=() had=()
+  exec >&2; set +eu
+  while :; do
+    read -rt "$every" _; [ $? -gt 128 ] || return 0
+    parent=() name=() used=()
+    for p in /proc/[0-9]*; do
+      { rest=$(<"$p/stat"); } 2>/dev/null || continue
+      pid=${p#/proc/}; name[$pid]=${rest#*(}; name[$pid]=${name[$pid]%)*}; read -ra rest <<<"${rest##*) }"
+      parent[$pid]=${rest[1]} used[$pid]=$((rest[11] + rest[12]))
+    done
+    [ "${parent[$BASHPID]:-}" = "$main" ] || return 0
+    work=
+    for pid in "${!parent[@]}"; do
+      case ${name[$pid]} in bash|find|awk) continue;; esac
+      p=$pid; while [ "${p:-0}" -gt 1 ] && [ "$p" != "$main" ]; do p=${parent[$p]:-0}; done
+      [ "$p" = "$main" ] || continue
+      at=$(readlink "/proc/$pid/cwd" 2>/dev/null); { mapfile -d '' -t rest < "/proc/$pid/cmdline"; } 2>/dev/null || continue
+      [ ${#rest[@]} -gt 0 ] || continue     # it has ended, and its parent hasn't asked for it yet
+      work+="; ${name[$pid]} $(((used[$pid] - ${had[$pid]:-0}) / 100)) s in ${at#"$tmp/"}: ${rest[-1]:0:80}"
+    done
+    had=(); for pid in "${!used[@]}"; do had[$pid]=${used[$pid]}; done
+    printf -v now '%(%s)T' -1
+    read -r count last line < <(find "$tmp" -type f \( -name '*.agdai' -o -name '*.o' \) -printf '%T@ %P\n' 2>/dev/null | awk '{ n++ } $1 > t { t = $1; f = $2 } END { printf "%d %d %s\n", n, t, f }')
+    printf '%.1000s\n' "progress after $SECONDS s: ${count:-0} modules finished, $((${count:-0} - before)) since the last line${line:+, the last one $((now - last)) s ago: $line}${work:-; no program at work}"
+    before=${count:-0}
+  done
+}
+if wants routes || wants clients || wants generator; then exec {alive}> >(tell $$ 60); teller=$!; trap 'kill "$teller" 2>/dev/null || :; wait "$teller" 2>/dev/null || :; rm -rf "$tmp"' EXIT; fi
+
 agda_files() { find "$1" -type f \( -name '*.agda' -o -name '*.lagda' -o -name '*.lagda.*' \) | LC_ALL=C sort; }
 # The options are the library file's: given on the command line they would hold for the Cubical library too, and Agda
 # would check it again each time. That they are in force is shown by test/refused/Postulate.agda.
 grep -qx 'flags: --safe -W error' cleap-agda.agda-lib || fail "cleap-agda.agda-lib must have the line 'flags: --safe -W error'"
 
-# Parts `modules` and `studies1` to `studies14`: every module and client is accepted, and what must be refused is. Each starts
+# Parts `modules` and `studies1` to `studies17`: every module and client is accepted, and what must be refused is. Each starts
 # from the checked sources and takes some of the groups below; `modules` also checks what the sources import.
 # The source meaning is a second opinion on the runtime only while it doesn't use it, directly or through another module
 # (steps CA2 and CA3; L15). Agda itself says what a file imports, however far away. independent <root>: prints the path
@@ -325,6 +361,21 @@ studies13() {
 studies14() {
   check_sources
   check_groups studies14
+}
+
+studies15() {
+  check_sources
+  check_groups studies15
+}
+
+studies16() {
+  check_sources
+  check_groups studies16
+}
+
+studies17() {
+  check_sources
+  check_groups studies17
 }
 
 # A fault inside the generator: in `liftArgs`, all arguments of a call get one supply. Replaying the generator accepts

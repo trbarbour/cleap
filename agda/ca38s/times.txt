@@ -1,0 +1,40 @@
+a whole process, reading and printing included, for the same request 5 times or for many families; one warm-up, then 7 rounds in mixed order; none was stopped
+live: the most that a collection saw in one more run with -G1 -A64k
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.98 (0.61-1.17) | 0.07 | 0.05
+the first 200 of 1114 open held-out families, once | CA37R, the first five | 723.36 (665.84-825.00) | 1216.10 | 0.39
+the first 200 of 1114 open held-out families, once | no certificates | 711.14 (682.62-748.27) | 1405.76 | 0.40
+the first 200 of 1114 open held-out families, once | 16 certificates | 717.43 (686.44-853.69) | 1230.72 | 0.40
+the first 200 of 1114 open held-out families, once | all certificates | 712.43 (657.13-906.04) | 1231.94 | 0.39
+the first 200 of 1114 open held-out families, once | no fours, no evidence, region by region | 571.08 (556.17-667.20) | 1194.57 | 0.39
+the first 200 of 1114 open held-out families, once | direct counting alone | 134.39 (127.77-141.09) | 559.89 | 0.35
+the first 100 of 371 open dense families, once | CA37R, the first five | 1501.01 (1490.28-1605.79) | 2406.07 | 1.00
+the first 100 of 371 open dense families, once | no certificates | 1843.43 (1774.86-2088.75) | 3767.40 | 1.12
+the first 100 of 371 open dense families, once | 16 certificates | 1592.22 (1474.01-2013.29) | 2443.88 | 1.02
+the first 100 of 371 open dense families, once | all certificates | 1837.56 (1740.93-2071.73) | 2834.84 | 1.00
+the first 100 of 371 open dense families, once | no fours, no evidence, region by region | 1215.31 (1143.04-1651.82) | 2291.50 | 1.02
+the first 100 of 371 open dense families, once | direct counting alone | 253.73 (240.54-280.15) | 1055.63 | 0.91
+family 311 | CA37R, the first five | 25.51 (20.55-28.39) | 39.82 | 0.17
+family 311 | no certificates | 21.11 (19.18-26.01) | 39.19 | 0.17
+family 311 | 16 certificates | 23.51 (21.13-27.17) | 40.03 | 0.17
+family 311 | all certificates | 22.87 (22.63-26.51) | 40.04 | 0.17
+family 311 | no fours, no evidence, region by region | 18.60 (18.32-20.88) | 35.39 | 0.17
+family 311 | direct counting alone | 6.89 (6.17-8.82) | 16.87 | 0.16
+the ordinary limits meet: 24 blocks in 16 regions | CA37R, the first five | 6.56 (4.66-8.68) | 11.96 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | no certificates | 5.82 (5.22-6.37) | 12.14 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | 16 certificates | 6.32 (5.01-7.02) | 12.14 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | all certificates | 7.02 (5.79-9.34) | 12.14 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | no fours, no evidence, region by region | 6.74 (6.48-9.88) | 14.55 | 0.25
+the ordinary limits meet: 24 blocks in 16 regions | direct counting alone | 19.55 (14.17-21.62) | 66.36 | 0.15
+12 rings | CA37R, the first five | 252.67 (235.79-271.26) | 378.33 | 1.12
+12 rings | no certificates | 218.12 (200.14-266.87) | 362.66 | 1.13
+12 rings | 16 certificates | 286.06 (245.48-520.46) | 380.91 | 1.13
+12 rings | all certificates | 279.80 (240.34-360.08) | 380.91 | 1.13
+12 rings | no fours, no evidence, region by region | 216.14 (205.22-269.78) | 409.63 | 1.12
+12 rings | direct counting alone | 76.25 (66.12-114.69) | 328.58 | 0.46
+9 blocks that all share something | CA37R, the first five | 199.75 (181.16-258.42) | 635.08 | 2.29
+9 blocks that all share something | no certificates | 193.73 (181.28-245.80) | 633.88 | 2.25
+9 blocks that all share something | 16 certificates | 203.39 (181.12-267.98) | 635.49 | 2.28
+9 blocks that all share something | all certificates | 206.39 (182.84-250.36) | 635.49 | 2.29
+9 blocks that all share something | no fours, no evidence, region by region | 186.28 (170.58-228.36) | 541.73 | 2.23
+9 blocks that all share something | direct counting alone | 126.03 (117.92-189.10) | 447.58 | 2.22

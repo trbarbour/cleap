@@ -1,0 +1,109 @@
+a whole process, reading and printing included, for 100 families or the same request 5 times; one warm-up, then 7 rounds in mixed order
+a process is stopped after 10 s. What was stopped in the warm-up isn't measured: its time is only known to be more than that
+live: the most that a collection saw in one more run with -G1 -A64k -F0.1
+request | credit | way | numbers known | elapsed ms: median (range) | allocated MB | live MB
+start and stop | 0 | - | 0 of 0 | 0.66 (0.62-0.74) | 0.07 | 0.05
+the 3,000 held-out families, the first 100 | 40 | direct at once | 49 of 100 | 33.92 (33.42-35.00) | 129.04 | 0.14
+the 3,000 held-out families, the first 100 | 40 | direct at once, with the cap | 49 of 100 | 34.44 (32.43-35.51) | 129.06 | 0.15
+the 3,000 held-out families, the first 100 | 40 | client first, then direct by region | 46 of 100 | 84.22 (82.14-89.29) | 149.51 | 0.12
+the 3,000 held-out families, the first 100 | 40 | client first, then direct by region, with the cap | 47 of 100 | 83.61 (82.48-86.98) | 149.49 | 0.12
+the 3,000 held-out families, the first 100 | enough | direct at once | 100 of 100 | 49.00 (47.43-50.34) | 189.09 | 0.33
+the 3,000 held-out families, the first 100 | enough | direct at once, with the cap | 100 of 100 | 49.22 (48.34-68.58) | 189.11 | 0.33
+the 3,000 held-out families, the first 100 | enough | client first, then direct by region | 100 of 100 | 147.47 (140.78-148.17) | 316.31 | 0.36
+the 3,000 held-out families, the first 100 | enough | client first, then direct by region, with the cap | 100 of 100 | 144.79 (142.10-192.54) | 313.54 | 0.36
+as before, unfiltered, the first 100 | 40 | direct at once | 80 of 100 | 24.60 (23.97-32.68) | 88.35 | 0.15
+as before, unfiltered, the first 100 | 40 | direct at once, with the cap | 80 of 100 | 24.18 (22.52-26.12) | 88.37 | 0.15
+as before, unfiltered, the first 100 | 40 | client first, then direct by region | 72 of 100 | 59.65 (55.61-60.57) | 103.21 | 0.12
+as before, unfiltered, the first 100 | 40 | client first, then direct by region, with the cap | 76 of 100 | 58.90 (57.53-62.30) | 102.93 | 0.12
+as before, unfiltered, the first 100 | enough | direct at once | 100 of 100 | 29.73 (27.92-31.01) | 110.38 | 0.18
+as before, unfiltered, the first 100 | enough | direct at once, with the cap | 100 of 100 | 29.92 (28.75-44.49) | 110.40 | 0.18
+as before, unfiltered, the first 100 | enough | client first, then direct by region | 100 of 100 | 78.24 (74.59-81.37) | 152.94 | 0.19
+as before, unfiltered, the first 100 | enough | client first, then direct by region, with the cap | 100 of 100 | 75.82 (73.34-103.89) | 143.99 | 0.18
+low overlap, the first 100 | 40 | direct at once | 45 of 100 | 66.36 (65.09-69.39) | 267.97 | 0.24
+low overlap, the first 100 | 40 | direct at once, with the cap | 45 of 100 | 65.34 (63.24-68.63) | 268.00 | 0.23
+low overlap, the first 100 | 40 | client first, then direct by region | 57 of 100 | 120.72 (117.94-168.40) | 242.45 | 0.19
+low overlap, the first 100 | 40 | client first, then direct by region, with the cap | 57 of 100 | 123.61 (121.18-168.14) | 242.48 | 0.19
+low overlap, the first 100 | enough | direct at once | 100 of 100 | 125.57 (121.47-192.31) | 514.71 | 0.46
+low overlap, the first 100 | enough | direct at once, with the cap | 100 of 100 | 125.46 (120.35-188.06) | 514.74 | 0.46
+low overlap, the first 100 | enough | client first, then direct by region | 100 of 100 | 291.48 (287.99-297.79) | 778.20 | 0.52
+low overlap, the first 100 | enough | client first, then direct by region, with the cap | 100 of 100 | 295.09 (292.13-303.70) | 778.24 | 0.52
+containment, the first 100 | 40 | direct at once | 82 of 100 | 35.68 (34.40-37.41) | 144.25 | 0.17
+containment, the first 100 | 40 | direct at once, with the cap | 82 of 100 | 35.98 (34.82-43.96) | 144.27 | 0.17
+containment, the first 100 | 40 | client first, then direct by region | 99 of 100 | 37.24 (35.83-38.89) | 85.08 | 0.13
+containment, the first 100 | 40 | client first, then direct by region, with the cap | 99 of 100 | 37.08 (36.55-53.17) | 85.11 | 0.12
+containment, the first 100 | enough | direct at once | 100 of 100 | 42.38 (40.75-59.40) | 169.19 | 0.21
+containment, the first 100 | enough | direct at once, with the cap | 100 of 100 | 42.56 (41.71-59.95) | 169.22 | 0.21
+containment, the first 100 | enough | client first, then direct by region | 100 of 100 | 37.90 (36.87-38.29) | 86.33 | 0.12
+containment, the first 100 | enough | client first, then direct by region, with the cap | 100 of 100 | 37.75 (36.66-54.12) | 86.36 | 0.12
+repeated images, the first 100 | 40 | direct at once | 97 of 100 | 32.23 (30.74-32.61) | 134.45 | 0.18
+repeated images, the first 100 | 40 | direct at once, with the cap | 97 of 100 | 31.54 (30.02-33.62) | 134.47 | 0.18
+repeated images, the first 100 | 40 | client first, then direct by region | 82 of 100 | 85.53 (81.95-95.27) | 272.40 | 0.19
+repeated images, the first 100 | 40 | client first, then direct by region, with the cap | 82 of 100 | 81.74 (80.48-82.88) | 272.42 | 0.19
+repeated images, the first 100 | enough | direct at once | 100 of 100 | 32.02 (31.06-48.56) | 136.20 | 0.18
+repeated images, the first 100 | enough | direct at once, with the cap | 100 of 100 | 32.40 (32.07-40.24) | 136.23 | 0.18
+repeated images, the first 100 | enough | client first, then direct by region | 100 of 100 | 97.61 (96.33-132.24) | 310.76 | 0.18
+repeated images, the first 100 | enough | client first, then direct by region, with the cap | 100 of 100 | 97.65 (94.23-99.39) | 310.78 | 0.18
+large hidden chains, the first 100 | 40 | direct at once | 57 of 100 | 103.21 (101.53-112.15) | 465.17 | 0.72
+large hidden chains, the first 100 | 40 | direct at once, with the cap | 57 of 100 | 103.02 (99.60-103.75) | 465.19 | 0.72
+large hidden chains, the first 100 | 40 | client first, then direct by region | 54 of 100 | 756.30 (740.56-840.74) | 3927.20 | 0.81
+large hidden chains, the first 100 | 40 | client first, then direct by region, with the cap | 56 of 100 | 742.74 (734.25-841.38) | 3924.60 | 0.81
+large hidden chains, the first 100 | enough | direct at once | 100 of 100 | 117.54 (115.69-134.97) | 524.22 | 0.72
+large hidden chains, the first 100 | enough | direct at once, with the cap | 100 of 100 | 117.88 (109.83-120.39) | 524.25 | 0.72
+large hidden chains, the first 100 | enough | client first, then direct by region | 100 of 100 | 937.24 (918.54-953.47) | 4926.10 | 0.81
+large hidden chains, the first 100 | enough | client first, then direct by region, with the cap | 100 of 100 | 936.96 (919.69-943.04) | 4916.47 | 0.81
+separate regions in sight, the first 100 | 40 | direct at once | 8 of 100 | 71.33 (69.00-97.83) | 305.65 | 0.35
+separate regions in sight, the first 100 | 40 | direct at once, with the cap | 8 of 100 | 69.71 (67.17-71.45) | 305.69 | 0.35
+separate regions in sight, the first 100 | 40 | client first, then direct by region | 44 of 100 | 661.79 (656.77-692.76) | 1203.33 | 1.94
+separate regions in sight, the first 100 | 40 | client first, then direct by region, with the cap | 44 of 100 | 667.83 (657.38-691.98) | 1203.37 | 1.95
+separate regions in sight, the first 100 | enough | direct at once | 100 of 100 | 572.46 (560.72-575.90) | 2664.76 | 0.49
+separate regions in sight, the first 100 | enough | direct at once, with the cap | 100 of 100 | 571.84 (563.98-581.27) | 2664.79 | 0.49
+separate regions in sight, the first 100 | enough | client first, then direct by region | 100 of 100 | 1609.44 (1581.58-1641.04) | 2313.00 | 1.95
+separate regions in sight, the first 100 | enough | client first, then direct by region, with the cap | 100 of 100 | 1597.22 (1569.20-1632.93) | 2313.03 | 1.95
+separate regions behind hidden names, the first 100 | 40 | direct at once | 3 of 100 | 106.52 (104.35-149.71) | 457.74 | 0.58
+separate regions behind hidden names, the first 100 | 40 | direct at once, with the cap | 3 of 100 | 108.87 (104.36-123.82) | 457.77 | 0.58
+separate regions behind hidden names, the first 100 | 40 | client first, then direct by region | - | more than 10000, stopped | - | -
+separate regions behind hidden names, the first 100 | 40 | client first, then direct by region, with the cap | - | more than 10000, stopped | - | -
+separate regions behind hidden names, the first 100 | enough | direct at once | 100 of 100 | 583.41 (581.44-585.42) | 2638.75 | 0.66
+separate regions behind hidden names, the first 100 | enough | direct at once, with the cap | 100 of 100 | 588.03 (578.80-614.95) | 2638.79 | 0.66
+separate regions behind hidden names, the first 100 | enough | client first, then direct by region | 100 of 100 | 2566.40 (2533.57-2682.08) | 8253.96 | 1.25
+separate regions behind hidden names, the first 100 | enough | client first, then direct by region, with the cap | 100 of 100 | 2551.03 (2533.12-2574.75) | 8253.99 | 1.25
+family 311 | enough | direct at once | 5 of 5 | 6.34 (5.91-8.49) | 16.54 | 0.16
+family 311 | enough | direct at once, with the cap | 5 of 5 | 6.11 (5.27-9.07) | 16.54 | 0.16
+family 311 | enough | client first, then direct by region | 5 of 5 | 16.40 (15.06-22.12) | 31.66 | 0.17
+family 311 | enough | client first, then direct by region, with the cap | 5 of 5 | 15.52 (14.99-15.88) | 31.66 | 0.17
+the ordinary limits meet: 24 blocks in 16 regions | enough | direct at once | 5 of 5 | 16.25 (15.68-22.48) | 65.25 | 0.15
+the ordinary limits meet: 24 blocks in 16 regions | enough | direct at once, with the cap | 5 of 5 | 15.92 (15.28-21.47) | 65.25 | 0.15
+the ordinary limits meet: 24 blocks in 16 regions | enough | client first, then direct by region | 5 of 5 | 6.28 (5.82-6.60) | 12.83 | 0.26
+the ordinary limits meet: 24 blocks in 16 regions | enough | client first, then direct by region, with the cap | 5 of 5 | 6.38 (5.85-9.28) | 12.83 | 0.26
+12 rings | enough | direct at once | 5 of 5 | 72.00 (71.08-98.90) | 325.75 | 0.46
+12 rings | enough | direct at once, with the cap | 5 of 5 | 72.32 (71.41-73.61) | 325.75 | 0.46
+12 rings | enough | client first, then direct by region | 5 of 5 | 225.57 (217.87-296.67) | 401.48 | 1.16
+12 rings | enough | client first, then direct by region, with the cap | 5 of 5 | 222.30 (217.60-226.58) | 401.48 | 1.16
+12 fives in which four share something | enough | direct at once | 5 of 5 | 83.71 (82.45-84.83) | 385.84 | 0.43
+12 fives in which four share something | enough | direct at once, with the cap | 5 of 5 | 84.42 (79.81-85.58) | 385.84 | 0.43
+12 fives in which four share something | enough | client first, then direct by region | 5 of 5 | 437.83 (429.73-520.24) | 750.20 | 2.06
+12 fives in which four share something | enough | client first, then direct by region, with the cap | 5 of 5 | 443.38 (437.51-454.06) | 750.20 | 2.06
+16 fours with a common triple | enough | direct at once | 5 of 5 | 21.98 (20.84-23.08) | 84.99 | 0.29
+16 fours with a common triple | enough | direct at once, with the cap | 5 of 5 | 22.03 (20.31-31.83) | 84.99 | 0.29
+16 fours with a common triple | enough | client first, then direct by region | 5 of 5 | 61.68 (60.66-63.32) | 151.81 | 0.34
+16 fours with a common triple | enough | client first, then direct by region, with the cap | 5 of 5 | 61.29 (60.58-67.62) | 151.81 | 0.34
+the same with long hidden names | enough | direct at once | 5 of 5 | 69.97 (66.87-72.77) | 243.97 | 2.26
+the same with long hidden names | enough | direct at once, with the cap | 5 of 5 | 69.10 (67.54-106.27) | 243.97 | 2.26
+the same with long hidden names | enough | client first, then direct by region | 5 of 5 | 1078.14 (1041.01-1106.54) | 5996.06 | 2.55
+the same with long hidden names | enough | client first, then direct by region, with the cap | 5 of 5 | 1073.80 (1054.06-1088.36) | 5996.07 | 2.55
+9 blocks that all share something | enough | direct at once | 5 of 5 | 122.67 (120.26-124.42) | 446.77 | 2.22
+9 blocks that all share something | enough | direct at once, with the cap | 5 of 5 | 123.68 (121.47-136.55) | 446.77 | 2.22
+9 blocks that all share something | enough | client first, then direct by region | 5 of 5 | 162.01 (155.50-170.37) | 531.91 | 2.25
+9 blocks that all share something | enough | client first, then direct by region, with the cap | 5 of 5 | 162.28 (155.68-233.19) | 531.91 | 2.25
+12 rings behind long hidden names | enough | direct at once | 5 of 5 | 134.91 (129.34-138.81) | 515.63 | 2.61
+12 rings behind long hidden names | enough | direct at once, with the cap | 5 of 5 | 133.35 (131.96-142.70) | 515.63 | 2.61
+12 rings behind long hidden names | enough | client first, then direct by region | 5 of 5 | 2121.64 (2062.49-2274.88) | 11480.37 | 3.33
+12 rings behind long hidden names | enough | client first, then direct by region, with the cap | 5 of 5 | 2114.24 (2075.56-2125.86) | 11480.37 | 3.33
+11 blocks that all share something | enough | direct at once | 5 of 5 | 683.81 (671.27-695.90) | 2627.07 | 11.71
+11 blocks that all share something | enough | direct at once, with the cap | 5 of 5 | 689.51 (668.42-694.02) | 2627.07 | 11.71
+11 blocks that all share something | enough | client first, then direct by region | 5 of 5 | 805.23 (795.99-871.40) | 2853.50 | 11.78
+11 blocks that all share something | enough | client first, then direct by region, with the cap | 5 of 5 | 808.59 (800.42-819.95) | 2853.50 | 11.77
+15 blocks that all share something | enough | direct at once | - | more than 10000, stopped | - | -
+15 blocks that all share something | enough | direct at once, with the cap | - | more than 10000, stopped | - | -
+15 blocks that all share something | enough | client first, then direct by region | - | more than 10000, stopped | - | -
+15 blocks that all share something | enough | client first, then direct by region, with the cap | - | more than 10000, stopped | - | -

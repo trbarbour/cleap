@@ -1,0 +1,69 @@
+compared: 6638 families of five blocks that stand for all 286607 on three bits, 8197 others with up to 6 blocks, and 1500 with two sides of 2 to 5 blocks.
+Each with a credit and a budget that are cut at random, or with the whole credit and enough probes; looks after each solve, after each fourth one, and only in the end.
+Each of these is answered in five ways: tested anew; carried, glance; carried, sweep; no test, all queues; no test, two queues or more. The first three give the same lines. The others do the same work, and no reading of `no test, all queues` is wider than with the test.
+Looks are those after each solve.
+ | credit | probes | families | two regions or more in the end | looks | only the test has the number, if one queue isn't read | of these, families with two regions or more in the end | more is read without the test | how far apart together in the end, with looks after each solve: with the test | without it | after each fourth: with the test | after each fourth: without it | one look: with the test | one look: without it
+five blocks on three bits | whole | in rotation | 286607 | 101062 | 6305354 | 48612 | 0 | 1055749 | 2208 | 2040 | 2208 | 2208 | 2208 | 2208
+five blocks on three bits | whole | the smallest region first | 286607 | 101062 | 6305354 | 48612 | 0 | 1055749 | 2208 | 2040 | 2208 | 2208 | 2208 | 2208
+five blocks on three bits | whole | the regions alone, in rotation | 286607 | 101136 | 6305354 | 46716 | 0 | 192 | 19972 | 19972 | 19972 | 19972 | 19972 | 19972
+five blocks on three bits | whole | the regions alone, the smallest first | 286607 | 101136 | 6305354 | 46716 | 0 | 192 | 19972 | 19972 | 19972 | 19972 | 19972 | 19972
+five blocks on three bits | cut | in rotation | 286607 | 84364 | 3151963 | 11640 | 0 | 846093 | 569856 | 439008 | 570192 | 444864 | 570240 | 445248
+five blocks on three bits | cut | the smallest region first | 286607 | 84364 | 3151963 | 11640 | 0 | 846093 | 569856 | 439008 | 570192 | 444864 | 570240 | 445248
+five blocks on three bits | cut | the regions alone, in rotation | 286607 | 71026 | 3151963 | 0 | 0 | 0 | 1314908 | 1314908 | 1314908 | 1314908 | 1314908 | 1314908
+five blocks on three bits | cut | the regions alone, the smallest first | 286607 | 71026 | 3151963 | 0 | 0 | 0 | 1314056 | 1314056 | 1314056 | 1314056 | 1314056 | 1314056
+others | whole | in rotation | 8197 | 3812 | 120282 | 876 | 0 | 14694 | 703 | 689 | 703 | 702 | 703 | 703
+others | whole | the smallest region first | 8197 | 3812 | 120282 | 876 | 0 | 14694 | 703 | 689 | 703 | 702 | 703 | 703
+others | whole | the regions alone, in rotation | 8197 | 3804 | 120282 | 894 | 0 | 0 | 2762 | 2762 | 2762 | 2762 | 2762 | 2762
+others | whole | the regions alone, the smallest first | 8197 | 3804 | 120282 | 894 | 0 | 0 | 2762 | 2762 | 2762 | 2762 | 2762 | 2762
+others | cut | in rotation | 8197 | 3707 | 60473 | 166 | 0 | 11500 | 17082 | 13361 | 17090 | 13455 | 17090 | 13473
+others | cut | the smallest region first | 8197 | 3707 | 60473 | 166 | 0 | 11500 | 17082 | 13361 | 17090 | 13455 | 17090 | 13473
+others | cut | the regions alone, in rotation | 8197 | 3639 | 60473 | 2 | 0 | 0 | 31570 | 31570 | 31570 | 31570 | 31570 | 31570
+others | cut | the regions alone, the smallest first | 8197 | 3639 | 60473 | 2 | 0 | 0 | 31570 | 31570 | 31570 | 31570 | 31570 | 31570
+two sides | whole | in rotation | 1500 | 1287 | 112121 | 570 | 0 | 10901 | 153 | 150 | 153 | 151 | 153 | 153
+two sides | whole | the smallest region first | 1500 | 1287 | 112121 | 570 | 0 | 10901 | 153 | 150 | 153 | 151 | 153 | 153
+two sides | whole | the regions alone, in rotation | 1500 | 1262 | 112121 | 570 | 0 | 4 | 975 | 975 | 975 | 975 | 975 | 975
+two sides | whole | the regions alone, the smallest first | 1500 | 1262 | 112121 | 570 | 0 | 4 | 974 | 974 | 974 | 974 | 974 | 974
+two sides | cut | in rotation | 1500 | 1149 | 56109 | 283 | 0 | 9376 | 6133 | 4726 | 6147 | 4830 | 6157 | 4852
+two sides | cut | the smallest region first | 1500 | 1149 | 56109 | 283 | 0 | 9376 | 6133 | 4726 | 6147 | 4830 | 6157 | 4852
+two sides | cut | the regions alone, in rotation | 1500 | 857 | 56109 | 0 | 0 | 0 | 25288 | 25288 | 25288 | 25288 | 25288 | 25288
+two sides | cut | the regions alone, the smallest first | 1500 | 857 | 56109 | 0 | 0 | 0 | 25470 | 25470 | 25470 | 25470 | 25470 | 25470
+refused: 8 malformed requests
+what one request does. Credit and budget are enough for all pairs and triples; pairs that share nothing are found by position first
+cells: looked up in a ledger. tighter: looks that read more than with the test; wider: less
+request | the number | way | published | looks | probes | cells | tighter | wider
+12 regions, one probe for each | 96 | in rotation, a look after each solve, tested anew | 96-96 | 194 | 12 | 1489626 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each solve, carried, glance | 96-96 | 194 | 12 | 523402 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each solve, carried, sweep | 96-96 | 194 | 12 | 615438 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each solve, no test, all queues | 96-96 | 194 | 12 | 509863 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each 16 solves, tested anew | 96-96 | 14 | 12 | 532190 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each 16 solves, carried, glance | 96-96 | 14 | 12 | 468832 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, a look after each 16 solves, no test, all queues | 96-96 | 14 | 12 | 464626 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, one look in the end, tested anew | 96-96 | 2 | 12 | 448439 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, one look in the end, carried, glance | 96-96 | 2 | 12 | 446989 | 0 | 0
+12 regions, one probe for each | 96 | in rotation, one look in the end, no test, all queues | 96-96 | 2 | 12 | 443003 | 0 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, a look after each solve, tested anew | 96-96 | 194 | 192 | 3806869 | 0 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, a look after each solve, carried, glance | 96-96 | 194 | 192 | 2877247 | 0 | 0
+12 regions, one probe for each | 96 | the regions alone, in rotation, a look after each solve, no test, all queues | 96-96 | 194 | 192 | 2865556 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each solve, tested anew | 103-104 | 240 | 26 | 2754372 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each solve, carried, glance | 103-104 | 240 | 26 | 1196439 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each solve, carried, sweep | 103-104 | 240 | 26 | 1376215 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each solve, no test, all queues | 103-104 | 240 | 26 | 1180116 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each 16 solves, tested anew | 103-104 | 16 | 26 | 1210061 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each 16 solves, carried, glance | 103-104 | 16 | 26 | 1114528 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, a look after each 16 solves, no test, all queues | 103-104 | 16 | 26 | 1105845 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, one look in the end, tested anew | 103-104 | 2 | 26 | 1088912 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, one look in the end, carried, glance | 103-104 | 2 | 26 | 1084436 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | in rotation, one look in the end, no test, all queues | 103-104 | 2 | 26 | 1076370 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, a look after each solve, tested anew | 102-104 | 239 | 237 | 6123111 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, a look after each solve, carried, glance | 102-104 | 239 | 237 | 4710423 | 0 | 0
+the same mixed ones, and one that is blocked | 104 | the regions alone, in rotation, a look after each solve, no test, all queues | 102-104 | 239 | 237 | 4699316 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, a look after each 16 solves, tested anew | 4078-4078 | 183 | 0 | 19305988 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, a look after each 16 solves, carried, glance | 4078-4078 | 183 | 0 | 1589782 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, a look after each 16 solves, carried, sweep | 4078-4078 | 183 | 0 | 4397510 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, a look after each 16 solves, no test, all queues | 4078-4078 | 183 | 0 | 22418814 | 62 | 0
+14 + 13 + 13 planes | 4078 | in rotation, a look after each 16 solves, no test, two queues or more | 4006-4078 | 183 | 0 | 1501039 | 0 | 1
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, tested anew | 4078-4078 | 2 | 0 | 1731971 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, carried, glance | 4078-4078 | 2 | 0 | 1587348 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, carried, sweep | 4078-4078 | 2 | 0 | 1588412 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, no test, all queues | 4078-4078 | 2 | 0 | 1755956 | 0 | 0
+14 + 13 + 13 planes | 4078 | in rotation, one look in the end, no test, two queues or more | 4006-4078 | 2 | 0 | 1501039 | 0 | 1
