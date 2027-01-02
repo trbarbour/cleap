@@ -103,9 +103,14 @@ def over : {Γ : Ctx} → {a b : Ty} → Tm Γ b → Tm (b :: Γ) a → Tm Γ a
   | _, _, _, .choice l r, body => .choice (over l body) (over r body)
   | _, _, _, e, body => .let_ e body
 
-/-- **The query with the unknowns, guards and choices of its names in front**, for each name that it needs. -/
+/-- Whether nothing stands before the value of `e` that could be moved. -/
+def still {Γ : Ctx} {a : Ty} : Tm Γ a → Bool
+  | .let_ .. | .guard .. | .choice .. => false
+  | _ => true
+
+/-- **The query with the unknowns, guards and choices of its names in front**, for each name that it needs. `needs` goes through the whole query, and the kernel works this out again in every proof. So it is asked only of a name whose value has something to move (step M217). -/
 def front : {Γ : Ctx} → {a : Ty} → Tm Γ a → Tm Γ a
-  | _, _, .let_ e body => if needs .here body then over (front e) (front body) else .let_ e (front body)
+  | _, _, .let_ e body => if !still e && needs .here body then over (front e) (front body) else .let_ e (front body)
   | _, _, .guard c e => .guard c (front e)
   | _, _, .choice l r => .choice (front l) (front r)
   | _, _, e => e
@@ -155,6 +160,7 @@ theorem front_iff {Γ : Ctx} {a : Ty} (e : Tm Γ a) : ∀ {ρ : Env Γ} {v : Val
   fun_induction front e with
   | case1 _ _ _ e body hn h1 h2 =>
     intro ρ v hv
+    have hn := (Bool.and_eq_true_iff.mp hn).2
     rw [over_iff _ _ fun w hb => needs_total (ρ := .cons w ρ) .here body hn hv ((h2 hv).mp hb), Derives.let_iff, Derives.let_iff]
     constructor
     · rintro ⟨w, hw, hb⟩
