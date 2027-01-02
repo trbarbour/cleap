@@ -1,0 +1,131 @@
+processors 4, load before 1.02
+limits: 120 s, heap 3 GB; -rtsopts; one warm-up, then 7 rounds, the order mixed; none stopped or skipped
+elapsed: the whole process, with reading the request; live: the largest in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 5.2 (4.2-5.9) | 0.1 | 0.05
+0 places, each once | lenient: as it was | 78.2 (74.1-109.1) | 217.2 | 9.00
+0 places, each once | lenient: faster | 80.5 (76.7-108.0) | 210.7 | 9.00
+0 places, each once | strict: as it was | 92.7 (73.3-116.3) | 217.2 | 9.00
+0 places, each once | strict: faster | 79.0 (72.6-95.3) | 210.7 | 9.00
+1 places, each once | lenient: as it was | 82.8 (77.9-108.2) | 218.7 | 9.05
+1 places, each once | lenient: faster | 99.5 (74.4-114.5) | 211.8 | 9.05
+1 places, each once | strict: as it was | 105.4 (80.5-109.6) | 218.7 | 9.05
+1 places, each once | strict: faster | 77.5 (75.8-99.6) | 211.8 | 9.05
+16 places, each once | lenient: as it was | 124.0 (91.3-136.4) | 237.9 | 9.76
+16 places, each once | lenient: faster | 91.5 (84.6-125.3) | 225.8 | 9.76
+16 places, each once | strict: as it was | 89.5 (85.4-101.0) | 237.9 | 9.76
+16 places, each once | strict: faster | 86.9 (83.3-126.6) | 225.8 | 9.76
+256 places, each once | lenient: as it was | 294.8 (284.9-411.5) | 532.1 | 21.06
+256 places, each once | lenient: faster | 281.7 (265.4-371.2) | 437.1 | 21.06
+256 places, each once | strict: as it was | 289.8 (278.9-408.3) | 532.6 | 21.06
+256 places, each once | strict: faster | 276.0 (262.5-343.2) | 437.6 | 21.06
+1024 places, each once | lenient: as it was | 933.7 (908.8-1047.6) | 1479.6 | 57.22
+1024 places, each once | lenient: faster | 868.8 (847.0-1176.3) | 1119.2 | 57.22
+1024 places, each once | strict: as it was | 958.7 (933.7-1084.5) | 1482.2 | 57.22
+1024 places, each once | strict: faster | 1150.2 (868.1-1195.5) | 1121.8 | 57.22
+64 places, each 64 times | lenient: as it was | 156.2 (136.7-198.6) | 377.7 | 12.57
+64 places, each 64 times | lenient: faster | 132.8 (125.7-180.7) | 345.2 | 12.57
+64 places, each 64 times | strict: as it was | 142.3 (137.5-144.3) | 377.8 | 12.57
+64 places, each 64 times | strict: faster | 139.5 (127.2-185.5) | 345.3 | 12.57
+1024 places, each 8 times | lenient: as it was | 973.9 (943.4-989.8) | 1770.7 | 58.56
+1024 places, each 8 times | lenient: faster | 897.5 (873.6-979.6) | 1402.3 | 58.56
+1024 places, each 8 times | strict: as it was | 1198.9 (954.4-1341.2) | 1773.3 | 58.56
+1024 places, each 8 times | strict: faster | 919.2 (872.9-1138.8) | 1404.9 | 58.56
+1024 places, and at last a reference to no place | lenient: as it was | 566.9 (478.5-684.2) | 1092.4 | 57.22
+1024 places, and at last a reference to no place | lenient: faster | 402.4 (388.0-534.0) | 696.9 | 57.22
+1024 places, and at last a reference to no place | strict: as it was | 482.1 (473.1-646.7) | 1094.3 | 57.22
+1024 places, and at last a reference to no place | strict: faster | 405.4 (384.0-509.9) | 699.5 | 57.22
+the same 1024, a needless 0 in the first number | lenient: as it was | 369.2 (350.3-466.0) | 612.9 | 57.22
+the same 1024, a needless 0 in the first number | lenient: faster | 378.9 (364.5-518.3) | 612.9 | 57.22
+the same 1024, a needless 0 in the first number | strict: as it was | 382.4 (350.9-476.6) | 612.9 | 57.22
+the same 1024, a needless 0 in the first number | strict: faster | 362.6 (359.7-500.8) | 612.9 | 57.22
+the same 1024, a needless 0 in the last number | lenient: as it was | 586.8 (469.6-624.2) | 1038.6 | 57.22
+the same 1024, a needless 0 in the last number | lenient: faster | 380.7 (369.1-507.4) | 612.9 | 57.22
+the same 1024, a needless 0 in the last number | strict: as it was | 499.8 (485.7-634.8) | 1038.6 | 57.22
+the same 1024, a needless 0 in the last number | strict: faster | 453.4 (370.5-524.1) | 612.9 | 57.22
+the same 1024, the last end left out | lenient: as it was | 375.4 (346.8-505.4) | 612.8 | 57.22
+the same 1024, the last end left out | lenient: faster | 375.3 (362.0-391.9) | 612.8 | 57.22
+the same 1024, the last end left out | strict: as it was | 364.1 (348.4-489.4) | 612.8 | 57.22
+the same 1024, the last end left out | strict: faster | 369.6 (351.3-503.9) | 612.8 | 57.22
+the same 1024, the size of the plan too large | lenient: as it was | 364.2 (349.2-438.3) | 612.9 | 57.22
+the same 1024, the size of the plan too large | lenient: faster | 391.9 (364.1-523.6) | 612.9 | 57.22
+the same 1024, the size of the plan too large | strict: as it was | 363.6 (356.1-449.4) | 612.9 | 57.22
+the same 1024, the size of the plan too large | strict: faster | 417.7 (376.0-533.3) | 612.9 | 57.22
+the same 1024, the size of the plan too small | lenient: as it was | 280.7 (267.9-366.3) | 376.5 | 57.22
+the same 1024, the size of the plan too small | lenient: faster | 341.8 (269.7-380.6) | 376.5 | 57.22
+the same 1024, the size of the plan too small | strict: as it was | 279.6 (268.7-370.8) | 376.5 | 57.22
+the same 1024, the size of the plan too small | strict: faster | 273.2 (269.3-336.9) | 376.5 | 57.22
+the same 1024, another version | lenient: as it was | 491.1 (464.0-605.4) | 1038.6 | 57.22
+the same 1024, another version | lenient: faster | 395.3 (376.3-524.7) | 642.8 | 57.22
+the same 1024, another version | strict: as it was | 496.1 (460.0-666.0) | 1038.6 | 57.22
+the same 1024, another version | strict: faster | 380.4 (377.3-409.6) | 642.8 | 57.22
+the same 1024, a version of 2,000 digits | lenient: as it was | 516.4 (468.0-673.2) | 1045.7 | 57.31
+the same 1024, a version of 2,000 digits | lenient: faster | 392.0 (375.9-487.9) | 645.3 | 57.31
+the same 1024, a version of 2,000 digits | strict: as it was | 473.9 (461.9-513.6) | 1045.7 | 57.31
+the same 1024, a version of 2,000 digits | strict: faster | 502.2 (380.6-530.9) | 645.3 | 57.31
+stage: the text, 256 places, each once | one pass | 110.8 (109.2-156.3) | 185.7 | 21.06
+stage: the text, 256 places, each once | two passes | 125.6 (117.4-162.1) | 197.0 | 21.06
+stage: read as numbers, 256 places, each once | one pass | 138.8 (121.3-157.5) | 201.2 | 21.06
+stage: read as numbers, 256 places, each once | two passes | 149.1 (122.2-172.0) | 204.2 | 21.06
+stage: the value, 256 places, each once | one pass | 151.0 (146.7-201.4) | 278.0 | 21.06
+stage: the value, 256 places, each once | two passes | 202.8 (145.9-212.9) | 280.7 | 21.06
+stage: its numbers again, 256 places, each once | one pass | 178.9 (172.8-236.0) | 383.1 | 21.06
+stage: its numbers again, 256 places, each once | two passes | 186.1 (178.7-255.3) | 386.1 | 21.06
+stage: written as a text, 256 places, each once | one pass | 210.3 (199.4-282.5) | 415.2 | 21.06
+stage: written as a text, 256 places, each once | two passes | 211.9 (200.7-292.7) | 426.4 | 21.06
+stage: compared, 256 places, each once | one pass | 259.2 (198.9-282.2) | 410.8 | 21.06
+stage: compared, 256 places, each once | two passes | 202.8 (198.7-272.5) | 410.8 | 21.06
+stage: the decoder as it was, 256 places, each once | one pass | 170.7 (170.0-222.5) | 385.3 | 21.06
+stage: the decoder as it was, 256 places, each once | two passes | 182.5 (169.8-237.6) | 388.0 | 21.06
+stage: and the header, 256 places, each once | one pass | 188.4 (177.0-266.2) | 438.5 | 21.06
+stage: and the header, 256 places, each once | two passes | 184.9 (176.2-242.5) | 441.2 | 21.06
+stage: the spelling, 256 places, each once | one pass | 164.4 (149.8-213.4) | 278.0 | 21.06
+stage: the spelling, 256 places, each once | two passes | 162.8 (153.0-221.5) | 280.7 | 21.06
+stage: the header tested, 256 places, each once | one pass | 164.6 (155.5-218.1) | 304.5 | 21.06
+stage: the header tested, 256 places, each once | two passes | 175.8 (163.7-225.6) | 307.2 | 21.06
+stage: the faster decoder, 256 places, each once | one pass | 154.2 (147.0-216.5) | 290.3 | 21.06
+stage: the faster decoder, 256 places, each once | two passes | 153.9 (148.6-170.0) | 293.0 | 21.06
+stage: the text, 1024 places, each once | one pass | 313.0 (294.2-348.9) | 412.3 | 57.22
+stage: the text, 1024 places, each once | two passes | 354.2 (338.6-448.8) | 448.1 | 57.22
+stage: read as numbers, 1024 places, each once | one pass | 355.6 (344.1-413.4) | 461.6 | 57.22
+stage: read as numbers, 1024 places, each once | two passes | 365.6 (353.8-468.7) | 471.1 | 57.22
+stage: the value, 1024 places, each once | one pass | 453.3 (434.0-604.7) | 705.5 | 57.22
+stage: the value, 1024 places, each once | two passes | 448.6 (434.5-535.9) | 714.0 | 57.22
+stage: its numbers again, 1024 places, each once | one pass | 565.2 (530.6-703.9) | 1039.4 | 57.22
+stage: its numbers again, 1024 places, each once | two passes | 574.6 (558.3-731.6) | 1049.0 | 57.22
+stage: written as a text, 1024 places, each once | one pass | 616.3 (595.0-882.8) | 1142.4 | 57.58
+stage: written as a text, 1024 places, each once | two passes | 649.0 (640.5-860.8) | 1178.2 | 57.58
+stage: compared, 1024 places, each once | one pass | 628.8 (604.0-828.7) | 1128.3 | 57.22
+stage: compared, 1024 places, each once | two passes | 625.7 (612.4-674.8) | 1128.3 | 57.22
+stage: the decoder as it was, 1024 places, each once | one pass | 645.7 (479.2-675.7) | 1047.1 | 57.22
+stage: the decoder as it was, 1024 places, each once | two passes | 532.3 (483.3-686.6) | 1055.7 | 57.22
+stage: and the header, 1024 places, each once | one pass | 501.3 (482.2-715.2) | 1100.3 | 57.22
+stage: and the header, 1024 places, each once | two passes | 522.7 (498.1-656.9) | 1108.8 | 57.22
+stage: the spelling, 1024 places, each once | one pass | 458.0 (446.4-537.4) | 705.5 | 57.22
+stage: the spelling, 1024 places, each once | two passes | 462.9 (449.6-617.7) | 714.0 | 57.22
+stage: the header tested, 1024 places, each once | one pass | 468.7 (445.3-617.5) | 732.1 | 57.22
+stage: the header tested, 1024 places, each once | two passes | 477.5 (454.1-623.9) | 740.6 | 57.22
+stage: the faster decoder, 1024 places, each once | one pass | 428.4 (397.4-567.9) | 686.7 | 57.22
+stage: the faster decoder, 1024 places, each once | two passes | 444.0 (417.4-554.9) | 695.3 | 57.22
+stage: the text, 64 places, each 64 times | one pass | 71.5 (63.7-94.0) | 132.6 | 12.57
+stage: the text, 64 places, each 64 times | two passes | 73.0 (67.7-98.2) | 138.1 | 12.57
+stage: read as numbers, 64 places, each 64 times | one pass | 71.2 (68.2-102.6) | 140.2 | 12.57
+stage: read as numbers, 64 places, each 64 times | two passes | 80.7 (72.1-102.4) | 141.7 | 12.57
+stage: the value, 64 places, each 64 times | one pass | 111.4 (79.1-119.4) | 177.6 | 12.57
+stage: the value, 64 places, each 64 times | two passes | 82.9 (80.8-89.2) | 178.9 | 12.57
+stage: its numbers again, 64 places, each 64 times | one pass | 104.7 (96.7-143.6) | 228.2 | 12.57
+stage: its numbers again, 64 places, each 64 times | two passes | 109.0 (97.4-164.8) | 229.7 | 12.57
+stage: written as a text, 64 places, each 64 times | one pass | 111.4 (107.0-152.3) | 244.1 | 12.57
+stage: written as a text, 64 places, each 64 times | two passes | 139.1 (113.4-160.5) | 249.5 | 12.57
+stage: compared, 64 places, each 64 times | one pass | 112.2 (105.5-151.2) | 242.1 | 12.57
+stage: compared, 64 places, each 64 times | two passes | 108.5 (104.7-147.2) | 242.1 | 12.57
+stage: the decoder as it was, 64 places, each 64 times | one pass | 102.1 (90.9-136.9) | 229.6 | 12.57
+stage: the decoder as it was, 64 places, each 64 times | two passes | 126.3 (96.2-139.5) | 231.0 | 12.57
+stage: and the header, 64 places, each 64 times | one pass | 109.5 (104.2-154.7) | 282.8 | 12.57
+stage: and the header, 64 places, each 64 times | two passes | 109.8 (106.7-159.4) | 284.1 | 12.57
+stage: the spelling, 64 places, each 64 times | one pass | 85.3 (81.6-123.3) | 177.6 | 12.57
+stage: the spelling, 64 places, each 64 times | two passes | 111.8 (83.5-115.2) | 178.9 | 12.57
+stage: the header tested, 64 places, each 64 times | one pass | 95.6 (91.0-130.3) | 204.2 | 12.57
+stage: the header tested, 64 places, each 64 times | two passes | 93.7 (89.8-132.6) | 205.5 | 12.57
+stage: the faster decoder, 64 places, each 64 times | one pass | 115.4 (82.5-125.7) | 197.2 | 12.57
+stage: the faster decoder, 64 places, each 64 times | two passes | 91.9 (84.3-124.3) | 198.5 | 12.57

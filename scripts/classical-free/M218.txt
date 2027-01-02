@@ -1,0 +1,4 @@
+# Step M218 (doc/TASK-LEAN-AFTER-1635.md): a guard about a whole sum.
+Cleap/Bridge/M218Client.lean
+Cleap/Bridge/M218Joint.lean
+Cleap/Tests/M218Tests.lean

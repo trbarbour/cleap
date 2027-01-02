@@ -61,7 +61,7 @@ example : total 1200 [⟨3, 1200, 0⟩, ⟨0, 9999, 0⟩] 0 = 1200 := by decide
 
 /-! ## The copy gives the command's reply -/
 
-def copy (r : Allowance) (a : NegShow.Asked) (watch : Watch) : MetaM M144Stops.Reply := respond r (fun _ => pure ()) a (watch := watch)
+def copy (r : Allowance) (a : NegShow.Asked) (watch : Watch) : MetaM M144Stops.Reply := respond r.rule (fun _ => pure ()) a (watch := watch)
 
 def same (e : Term) : TermElabM Unit := do
   let a ← NegShow.ask e NegFind.findCmd
@@ -142,7 +142,7 @@ The kernel has a count of its own, as much as the fast way. The allowance doesn'
 def parts (r : Allowance) (limit : Nat) (e : Term) : TermElabM Unit := do
   let a ← NegShow.ask e NegFind.findCmd
   let notes ← IO.mkRef #[]
-  let reply ← fresh <| withOptions (maxHeartbeats.set · limit) <| respond r (fun c => notes.modify (·.push s!"{(repr c.piece).pretty.replace "Cleap.Bridge.M197Found.Piece." ""}: {c.ended}")) a
+  let reply ← fresh <| withOptions (maxHeartbeats.set · limit) <| respond r.rule (fun c => notes.modify (·.push s!"{(repr c.piece).pretty.replace "Cleap.Bridge.M197Found.Piece." ""}: {c.ended}")) a
   logInfo ("\n".intercalate ((← notes.get).toList ++ [reply.text]))
 
 /--

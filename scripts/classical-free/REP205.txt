@@ -1,0 +1,19 @@
+# Step REP205 (doc/TASK-LEAN-AFTER-1635.md, REP205): two absent lists with four fields and five, three of them common, for six fields.
+Cleap/Tests/REP205Effect.lean
+Cleap/Tests/REP205Five.lean
+Cleap/Tests/REP205Lessons.lean
+Cleap/Tests/REP205Part0.lean
+Cleap/Tests/REP205Part1.lean
+Cleap/Tests/REP205Part10.lean
+Cleap/Tests/REP205Part11.lean
+Cleap/Tests/REP205Part12.lean
+Cleap/Tests/REP205Part2.lean
+Cleap/Tests/REP205Part3.lean
+Cleap/Tests/REP205Part4.lean
+Cleap/Tests/REP205Part5.lean
+Cleap/Tests/REP205Part6.lean
+Cleap/Tests/REP205Part7.lean
+Cleap/Tests/REP205Part8.lean
+Cleap/Tests/REP205Part9.lean
+Cleap/Tests/REP205Search.lean
+Cleap/Tests/REP205Start.lean

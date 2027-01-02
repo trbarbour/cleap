@@ -38,6 +38,12 @@ def left : Allowance := fun _ _ _ part gone => part - gone
 /-- **All that is left of the fast way, and never less than an equal part**: the command's since step M197A. -/
 def share : Allowance := fun limit used all _ _ => remaining limit used all 0
 
+/-- An allowance that also sees the alternatives of the round that come after this one, and what all pieces so far were over (step M220). -/
+def Rule : Type := (others over : Nat) → Allowance
+
+/-- One that doesn't look at them. -/
+def Allowance.rule (r : Allowance) : Rule := fun _ _ => r
+
 /-- **No check gets less than now.** `before` was used when the alternative began. -/
 theorem left_le_share (limit before all gone others : Nat) : left limit (before + gone) all (remaining limit before all others) gone ≤ share limit (before + gone) all (remaining limit before all others) gone := by
   unfold left share remaining
@@ -266,8 +272,13 @@ def one (note : Note) (checked : {α : Type} → MetaM α → MetaM α) (watch :
       return .inr (us, r)
 
 /-- `M178Find.search`, with both rounds. -/
-def search (r : Allowance) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : MetaM (Option (Question MetaM × List (Option Way))) := pure none) : ExceptT First MetaM Choice := do
+def search (r : Rule) (note : Note) (watch : Watch) (q : Question MetaM) (lim : M92Joint.Limits) (ws : List (Option Way)) (more : MetaM (Option (Question MetaM × List (Option Way))) := pure none) : ExceptT First MetaM Choice := do
   let fast ← readThe Core.Context
+  -- What the pieces were over, which only a `Rule` asks for.
+  let over ← IO.mkRef 0
+  let note : Note := fun c => do
+    if c.allowed ≠ 0 then over.modify (· + (c.used - c.allowed))
+    note c
   let round (q : Question MetaM) (todo : List (Part ⊕ Way)) : ExceptT First MetaM (Choice ⊕ List Part) := do
     let all := todo.countP Sum.isRight
     let mut parts : List Part := []
@@ -276,7 +287,9 @@ def search (r : Allowance) (note : Note) (watch : Watch) (q : Question MetaM) (l
       match x with
       | .inl p => parts := parts ++ [p]
       | .inr w =>
-        let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (one note (withAllowance r fast all) watch q lim all i w)
+        let others := all - before - 1
+        let checked {α : Type} (x : MetaM α) : MetaM α := do withAllowance (r others (← over.get)) fast all x
+        let tried : MetaM (Except First (Lacking ⊕ List Nat × Nat)) := withPart remaining all before (one note checked watch q lim all i w)
         before := before + 1
         match ← (liftM tried : ExceptT First MetaM _) with
         | .ok (.inr (us, n)) => return .inl (.yes i ws.length w.names us n)
@@ -309,14 +322,14 @@ def search (r : Allowance) (note : Note) (watch : Watch) (q : Question MetaM) (l
   throwThe First ⟨.alternatives told, .search, []⟩
 
 /-- `NegFind.answer` for a query with a choice. Any other request isn't one for this step. -/
-def answer (r : Allowance) (note : Note) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Reply := do
+def answer (r : Rule) (note : Note) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Reply := do
   match ← within (fun s => return ⟨.spent s, .request, []⟩) (do watch .request; problem a) with
   | .ok (.choice t k m ws) => return .choice (← search r note watch (NegFind.question t k m) lim ws (NegFind.more a t k ws))
   | .ok (.plain ..) => throwError "a query without a choice"
   | .error w => throwThe First ⟨w, .request, []⟩
 
 /-- `NegFind.respond`. -/
-def respond (r : Allowance) (note : Note) (a : Asked) (lim : M92Joint.Limits := commandLimits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
+def respond (r : Rule) (note : Note) (a : Asked) (lim : M92Joint.Limits := commandLimits) (part : Nat := 4) (watch : Watch := fun _ => pure ()) : MetaM M144Stops.Reply := do
   match ← withShare part (answer r note watch a lim).run with
   | .ok x => after watch a (.ok x)
   | .error f => noted note .table 0 (fun | .done _ => "a reply" | .both _ s => s.limit.text) fun _ => after watch a (.error f)

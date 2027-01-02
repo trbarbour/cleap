@@ -1,0 +1,11 @@
+# Step CA38C. ../gate.py explains the kinds.
+core-root	clients/CA38C/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA38C/Count.agda	--safe --cubical-compatible
+core-root	clients/CA38C/Decide.agda	--safe --cubical-compatible
+core-root	clients/CA38C/Fuel.agda	--safe --cubical-compatible
+core-root	clients/CA38C/Needed.agda	--safe --cubical-compatible
+core-root	clients/CA38C/OneDraw.agda	--safe --cubical-compatible
+core-root	clients/CA38C/Shapes.agda	--safe --cubical-compatible
+core-root	clients/CA38C/Stage.agda	--safe --cubical-compatible
+refused	test/refused/CA38C/StillRefused.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38C/TwoForThree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

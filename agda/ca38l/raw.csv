@@ -1,0 +1,260 @@
+round,request,way,elapsed ms,allocated MB
+1,"12 regions, one probe for each","in rotation, a look after each 16 solves, no test, all queues",361.323,585.062
+1,"12 regions, one probe for each","in rotation, one look in the end, tested anew",370.906,581.232
+1,"12 regions, one probe for each","in rotation, one look in the end, carried, glance",416.511,581.239
+1,"12 regions, one probe for each","in rotation, one look in the end, no test, all queues",369.326,580.897
+1,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, tested anew",1969.276,2070.959
+1,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, carried, glance",1687.425,1982.883
+1,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, no test, all queues",1641.566,1981.898
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, tested anew",1806.667,1985.276
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, glance",1103.183,1845.661
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, sweep",1179.677,1848.732
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, no test, all queues",1100.637,1844.544
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, tested anew",1122.538,1763.322
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, carried, glance",1062.577,1755.919
+1,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, no test, all queues",1041.523,1754.839
+1,"the same mixed ones, and one that is blocked","in rotation, one look in the end, tested anew",1057.607,1719.744
+1,"the same mixed ones, and one that is blocked","in rotation, one look in the end, carried, glance",1058.093,1719.822
+1,"the same mixed ones, and one that is blocked","in rotation, one look in the end, no test, all queues",1050.782,1718.790
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, tested anew",3675.012,3720.749
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, carried, glance",3064.901,3594.124
+1,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, no test, all queues",3065.839,3592.483
+1,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, tested anew",5850.627,1524.141
+1,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, glance",1029.358,963.666
+1,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, sweep",1637.768,996.720
+1,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, all queues",7803.567,2680.496
+1,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, two queues or more",1010.572,958.242
+1,14 + 13 + 13 planes,"in rotation, one look in the end, tested anew",1058.020,872.944
+1,14 + 13 + 13 planes,"in rotation, one look in the end, carried, glance",1018.961,869.116
+1,14 + 13 + 13 planes,"in rotation, one look in the end, carried, sweep",986.258,869.162
+1,14 + 13 + 13 planes,"in rotation, one look in the end, no test, all queues",1042.210,881.447
+1,14 + 13 + 13 planes,"in rotation, one look in the end, no test, two queues or more",993.902,865.355
+1,start and stop,-,0.622,0.073
+1,"12 regions, one probe for each","in rotation, a look after each solve, tested anew",772.082,777.045
+1,"12 regions, one probe for each","in rotation, a look after each solve, carried, glance",383.210,689.022
+1,"12 regions, one probe for each","in rotation, a look after each solve, carried, sweep",413.592,690.136
+1,"12 regions, one probe for each","in rotation, a look after each solve, no test, all queues",366.804,687.818
+1,"12 regions, one probe for each","in rotation, a look after each 16 solves, tested anew",391.090,590.462
+1,"12 regions, one probe for each","in rotation, a look after each 16 solves, carried, glance",357.724,585.407
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, tested anew",1746.849,1985.276
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, glance",1060.472,1845.661
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, sweep",1126.609,1848.732
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, no test, all queues",1062.215,1844.544
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, tested anew",1063.875,1763.322
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, carried, glance",1036.273,1755.919
+2,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, no test, all queues",1025.900,1754.839
+2,"the same mixed ones, and one that is blocked","in rotation, one look in the end, tested anew",1025.487,1719.744
+2,"the same mixed ones, and one that is blocked","in rotation, one look in the end, carried, glance",1026.773,1719.822
+2,"the same mixed ones, and one that is blocked","in rotation, one look in the end, no test, all queues",1019.365,1718.790
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, tested anew",3631.566,3720.749
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, carried, glance",3101.527,3594.124
+2,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, no test, all queues",3102.682,3592.483
+2,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, tested anew",5776.896,1524.141
+2,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, glance",993.516,963.666
+2,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, sweep",1621.201,996.720
+2,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, all queues",7707.537,2680.496
+2,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, two queues or more",971.714,958.242
+2,14 + 13 + 13 planes,"in rotation, one look in the end, tested anew",1031.722,872.944
+2,14 + 13 + 13 planes,"in rotation, one look in the end, carried, glance",1025.873,869.116
+2,14 + 13 + 13 planes,"in rotation, one look in the end, carried, sweep",1011.982,869.162
+2,14 + 13 + 13 planes,"in rotation, one look in the end, no test, all queues",1043.015,881.447
+2,14 + 13 + 13 planes,"in rotation, one look in the end, no test, two queues or more",969.648,865.355
+2,start and stop,-,0.623,0.073
+2,"12 regions, one probe for each","in rotation, a look after each solve, tested anew",773.478,777.045
+2,"12 regions, one probe for each","in rotation, a look after each solve, carried, glance",388.724,689.022
+2,"12 regions, one probe for each","in rotation, a look after each solve, carried, sweep",431.083,690.136
+2,"12 regions, one probe for each","in rotation, a look after each solve, no test, all queues",379.007,687.818
+2,"12 regions, one probe for each","in rotation, a look after each 16 solves, tested anew",395.115,590.462
+2,"12 regions, one probe for each","in rotation, a look after each 16 solves, carried, glance",373.178,585.407
+2,"12 regions, one probe for each","in rotation, a look after each 16 solves, no test, all queues",431.208,585.062
+2,"12 regions, one probe for each","in rotation, one look in the end, tested anew",368.940,581.232
+2,"12 regions, one probe for each","in rotation, one look in the end, carried, glance",374.905,581.239
+2,"12 regions, one probe for each","in rotation, one look in the end, no test, all queues",372.540,580.897
+2,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, tested anew",1952.048,2070.959
+2,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, carried, glance",1592.497,1982.883
+2,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, no test, all queues",1629.098,1981.898
+3,"the same mixed ones, and one that is blocked","in rotation, one look in the end, tested anew",1071.874,1719.744
+3,"the same mixed ones, and one that is blocked","in rotation, one look in the end, carried, glance",1067.152,1719.822
+3,"the same mixed ones, and one that is blocked","in rotation, one look in the end, no test, all queues",1067.283,1718.790
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, tested anew",3755.375,3720.749
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, carried, glance",3122.960,3594.124
+3,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, no test, all queues",3107.195,3592.483
+3,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, tested anew",5934.344,1524.141
+3,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, glance",1043.023,963.666
+3,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, sweep",1684.367,996.720
+3,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, all queues",8076.576,2680.496
+3,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, two queues or more",1025.168,958.242
+3,14 + 13 + 13 planes,"in rotation, one look in the end, tested anew",1080.397,872.944
+3,14 + 13 + 13 planes,"in rotation, one look in the end, carried, glance",1033.158,869.116
+3,14 + 13 + 13 planes,"in rotation, one look in the end, carried, sweep",1027.865,869.162
+3,14 + 13 + 13 planes,"in rotation, one look in the end, no test, all queues",1100.523,881.447
+3,14 + 13 + 13 planes,"in rotation, one look in the end, no test, two queues or more",1013.566,865.355
+3,start and stop,-,1.026,0.073
+3,"12 regions, one probe for each","in rotation, a look after each solve, tested anew",800.532,776.783
+3,"12 regions, one probe for each","in rotation, a look after each solve, carried, glance",402.989,689.022
+3,"12 regions, one probe for each","in rotation, a look after each solve, carried, sweep",448.376,690.136
+3,"12 regions, one probe for each","in rotation, a look after each solve, no test, all queues",394.644,687.818
+3,"12 regions, one probe for each","in rotation, a look after each 16 solves, tested anew",407.477,590.462
+3,"12 regions, one probe for each","in rotation, a look after each 16 solves, carried, glance",380.444,585.407
+3,"12 regions, one probe for each","in rotation, a look after each 16 solves, no test, all queues",380.298,585.062
+3,"12 regions, one probe for each","in rotation, one look in the end, tested anew",385.079,581.232
+3,"12 regions, one probe for each","in rotation, one look in the end, carried, glance",412.951,581.239
+3,"12 regions, one probe for each","in rotation, one look in the end, no test, all queues",371.666,580.897
+3,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, tested anew",2034.112,2070.959
+3,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, carried, glance",1688.018,1982.883
+3,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, no test, all queues",1675.376,1981.898
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, tested anew",1853.096,1985.276
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, glance",1124.608,1845.661
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, sweep",1208.371,1848.732
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, no test, all queues",1170.333,1844.544
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, tested anew",1135.719,1763.322
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, carried, glance",1094.636,1755.919
+3,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, no test, all queues",1102.815,1754.839
+4,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, glance",1064.942,963.666
+4,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, sweep",1707.918,996.720
+4,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, all queues",8181.385,2680.496
+4,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, two queues or more",1024.886,958.242
+4,14 + 13 + 13 planes,"in rotation, one look in the end, tested anew",1078.606,872.944
+4,14 + 13 + 13 planes,"in rotation, one look in the end, carried, glance",1052.331,869.116
+4,14 + 13 + 13 planes,"in rotation, one look in the end, carried, sweep",1024.838,869.162
+4,14 + 13 + 13 planes,"in rotation, one look in the end, no test, all queues",1093.736,881.447
+4,14 + 13 + 13 planes,"in rotation, one look in the end, no test, two queues or more",1012.555,865.355
+4,start and stop,-,0.619,0.073
+4,"12 regions, one probe for each","in rotation, a look after each solve, tested anew",788.358,777.045
+4,"12 regions, one probe for each","in rotation, a look after each solve, carried, glance",391.762,689.022
+4,"12 regions, one probe for each","in rotation, a look after each solve, carried, sweep",433.416,690.136
+4,"12 regions, one probe for each","in rotation, a look after each solve, no test, all queues",402.427,687.818
+4,"12 regions, one probe for each","in rotation, a look after each 16 solves, tested anew",414.616,590.462
+4,"12 regions, one probe for each","in rotation, a look after each 16 solves, carried, glance",382.341,585.407
+4,"12 regions, one probe for each","in rotation, a look after each 16 solves, no test, all queues",400.437,585.062
+4,"12 regions, one probe for each","in rotation, one look in the end, tested anew",385.040,581.232
+4,"12 regions, one probe for each","in rotation, one look in the end, carried, glance",381.423,581.239
+4,"12 regions, one probe for each","in rotation, one look in the end, no test, all queues",384.071,580.897
+4,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, tested anew",2103.695,2070.959
+4,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, carried, glance",1722.557,1982.883
+4,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, no test, all queues",1704.898,1981.898
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, tested anew",1857.164,1985.276
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, glance",1123.048,1845.661
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, sweep",1212.938,1848.732
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, no test, all queues",1114.740,1844.544
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, tested anew",1142.374,1763.322
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, carried, glance",1109.692,1755.919
+4,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, no test, all queues",1103.128,1754.839
+4,"the same mixed ones, and one that is blocked","in rotation, one look in the end, tested anew",1100.108,1719.744
+4,"the same mixed ones, and one that is blocked","in rotation, one look in the end, carried, glance",1120.321,1719.822
+4,"the same mixed ones, and one that is blocked","in rotation, one look in the end, no test, all queues",1062.942,1718.790
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, tested anew",3917.457,3720.749
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, carried, glance",3200.663,3594.124
+4,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, no test, all queues",3175.843,3592.483
+4,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, tested anew",6107.341,1524.141
+5,14 + 13 + 13 planes,"in rotation, one look in the end, no test, all queues",1103.186,881.447
+5,14 + 13 + 13 planes,"in rotation, one look in the end, no test, two queues or more",1042.607,865.355
+5,start and stop,-,0.690,0.073
+5,"12 regions, one probe for each","in rotation, a look after each solve, tested anew",813.740,777.045
+5,"12 regions, one probe for each","in rotation, a look after each solve, carried, glance",408.830,689.022
+5,"12 regions, one probe for each","in rotation, a look after each solve, carried, sweep",443.550,690.136
+5,"12 regions, one probe for each","in rotation, a look after each solve, no test, all queues",399.350,687.818
+5,"12 regions, one probe for each","in rotation, a look after each 16 solves, tested anew",518.004,590.462
+5,"12 regions, one probe for each","in rotation, a look after each 16 solves, carried, glance",381.765,585.407
+5,"12 regions, one probe for each","in rotation, a look after each 16 solves, no test, all queues",378.556,585.062
+5,"12 regions, one probe for each","in rotation, one look in the end, tested anew",385.053,581.232
+5,"12 regions, one probe for each","in rotation, one look in the end, carried, glance",393.797,581.239
+5,"12 regions, one probe for each","in rotation, one look in the end, no test, all queues",392.843,580.897
+5,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, tested anew",2042.164,2070.959
+5,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, carried, glance",1692.795,1982.883
+5,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, no test, all queues",1680.381,1981.898
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, tested anew",1826.003,1985.276
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, glance",1105.290,1845.661
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, sweep",1169.206,1848.732
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, no test, all queues",1101.378,1844.544
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, tested anew",1131.632,1763.322
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, carried, glance",1103.166,1755.919
+5,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, no test, all queues",1091.047,1754.839
+5,"the same mixed ones, and one that is blocked","in rotation, one look in the end, tested anew",1079.714,1719.744
+5,"the same mixed ones, and one that is blocked","in rotation, one look in the end, carried, glance",1083.010,1719.822
+5,"the same mixed ones, and one that is blocked","in rotation, one look in the end, no test, all queues",1063.100,1718.790
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, tested anew",3805.186,3720.749
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, carried, glance",3276.920,3594.124
+5,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, no test, all queues",3205.718,3592.483
+5,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, tested anew",6022.394,1524.141
+5,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, glance",1065.571,963.666
+5,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, sweep",1718.973,996.720
+5,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, all queues",8210.945,2680.070
+5,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, two queues or more",1039.501,958.242
+5,14 + 13 + 13 planes,"in rotation, one look in the end, tested anew",1086.721,872.944
+5,14 + 13 + 13 planes,"in rotation, one look in the end, carried, glance",1042.357,869.116
+5,14 + 13 + 13 planes,"in rotation, one look in the end, carried, sweep",1039.673,869.162
+6,"12 regions, one probe for each","in rotation, a look after each 16 solves, tested anew",412.819,590.462
+6,"12 regions, one probe for each","in rotation, a look after each 16 solves, carried, glance",383.799,585.407
+6,"12 regions, one probe for each","in rotation, a look after each 16 solves, no test, all queues",411.859,585.062
+6,"12 regions, one probe for each","in rotation, one look in the end, tested anew",382.506,581.232
+6,"12 regions, one probe for each","in rotation, one look in the end, carried, glance",387.472,581.239
+6,"12 regions, one probe for each","in rotation, one look in the end, no test, all queues",379.788,580.897
+6,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, tested anew",2077.215,2070.959
+6,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, carried, glance",1724.991,1982.883
+6,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, no test, all queues",1743.583,1981.898
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, tested anew",1897.846,1985.276
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, glance",1142.121,1845.661
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, sweep",1209.886,1848.732
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, no test, all queues",1121.308,1844.544
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, tested anew",1163.922,1763.322
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, carried, glance",1118.886,1755.919
+6,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, no test, all queues",1156.724,1754.839
+6,"the same mixed ones, and one that is blocked","in rotation, one look in the end, tested anew",1103.504,1719.744
+6,"the same mixed ones, and one that is blocked","in rotation, one look in the end, carried, glance",1077.508,1719.822
+6,"the same mixed ones, and one that is blocked","in rotation, one look in the end, no test, all queues",1084.693,1718.790
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, tested anew",3838.781,3720.749
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, carried, glance",3251.458,3594.124
+6,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, no test, all queues",3221.884,3592.483
+6,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, tested anew",6076.604,1524.141
+6,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, glance",1078.812,963.666
+6,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, sweep",1894.000,996.720
+6,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, all queues",8197.303,2680.496
+6,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, two queues or more",1032.925,958.242
+6,14 + 13 + 13 planes,"in rotation, one look in the end, tested anew",1129.909,872.944
+6,14 + 13 + 13 planes,"in rotation, one look in the end, carried, glance",1046.639,869.116
+6,14 + 13 + 13 planes,"in rotation, one look in the end, carried, sweep",1029.763,869.162
+6,14 + 13 + 13 planes,"in rotation, one look in the end, no test, all queues",1090.365,881.447
+6,14 + 13 + 13 planes,"in rotation, one look in the end, no test, two queues or more",1011.198,865.355
+6,start and stop,-,0.968,0.073
+6,"12 regions, one probe for each","in rotation, a look after each solve, tested anew",804.264,777.045
+6,"12 regions, one probe for each","in rotation, a look after each solve, carried, glance",408.869,689.022
+6,"12 regions, one probe for each","in rotation, a look after each solve, carried, sweep",445.394,690.136
+6,"12 regions, one probe for each","in rotation, a look after each solve, no test, all queues",398.056,687.818
+7,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, carried, glance",1697.044,1982.883
+7,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, no test, all queues",1690.578,1981.898
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, tested anew",1887.706,1985.276
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, glance",1125.909,1845.661
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, carried, sweep",1187.704,1848.732
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each solve, no test, all queues",1156.647,1844.544
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, tested anew",1233.303,1763.322
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, carried, glance",1132.928,1755.919
+7,"the same mixed ones, and one that is blocked","in rotation, a look after each 16 solves, no test, all queues",1140.362,1754.839
+7,"the same mixed ones, and one that is blocked","in rotation, one look in the end, tested anew",1154.253,1719.744
+7,"the same mixed ones, and one that is blocked","in rotation, one look in the end, carried, glance",1123.851,1719.822
+7,"the same mixed ones, and one that is blocked","in rotation, one look in the end, no test, all queues",1088.148,1718.790
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, tested anew",3794.955,3720.749
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, carried, glance",3145.650,3594.124
+7,"the same mixed ones, and one that is blocked","the regions alone, in rotation, a look after each solve, no test, all queues",3143.618,3592.483
+7,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, tested anew",6129.486,1524.141
+7,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, glance",1066.954,963.666
+7,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, carried, sweep",1753.926,996.720
+7,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, all queues",8313.488,2680.496
+7,14 + 13 + 13 planes,"in rotation, a look after each 16 solves, no test, two queues or more",1061.613,958.242
+7,14 + 13 + 13 planes,"in rotation, one look in the end, tested anew",1087.471,872.944
+7,14 + 13 + 13 planes,"in rotation, one look in the end, carried, glance",1050.562,869.116
+7,14 + 13 + 13 planes,"in rotation, one look in the end, carried, sweep",1037.571,869.162
+7,14 + 13 + 13 planes,"in rotation, one look in the end, no test, all queues",1105.697,881.447
+7,14 + 13 + 13 planes,"in rotation, one look in the end, no test, two queues or more",1029.099,865.355
+7,start and stop,-,0.685,0.073
+7,"12 regions, one probe for each","in rotation, a look after each solve, tested anew",810.578,777.045
+7,"12 regions, one probe for each","in rotation, a look after each solve, carried, glance",407.145,689.022
+7,"12 regions, one probe for each","in rotation, a look after each solve, carried, sweep",432.740,689.940
+7,"12 regions, one probe for each","in rotation, a look after each solve, no test, all queues",389.050,687.622
+7,"12 regions, one probe for each","in rotation, a look after each 16 solves, tested anew",407.766,590.462
+7,"12 regions, one probe for each","in rotation, a look after each 16 solves, carried, glance",377.534,585.407
+7,"12 regions, one probe for each","in rotation, a look after each 16 solves, no test, all queues",382.389,585.062
+7,"12 regions, one probe for each","in rotation, one look in the end, tested anew",382.308,581.232
+7,"12 regions, one probe for each","in rotation, one look in the end, carried, glance",380.057,581.239
+7,"12 regions, one probe for each","in rotation, one look in the end, no test, all queues",372.507,580.897
+7,"12 regions, one probe for each","the regions alone, in rotation, a look after each solve, tested anew",2015.549,2070.959
