@@ -1,0 +1,8 @@
+driver	ca39o/Main.agda	--cubical-compatible	Bounded LF framing, byte I/O and CA39O.Program replies
+library	ca39o/ca39o.agda-lib	name: cleap-agda-ca39o; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA39O/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA39O/Decimal.agda	--safe --cubical-compatible	Checks the single-byte behaviour of Asking.number
+support-root	clients/CA39O/Program.agda	--safe --cubical-compatible	Bounded reader around CA38O.Program, with a private decimal comparison
+core-root	clients/CA39O/Right.agda	--safe --cubical-compatible
+core-root	clients/CA39O/Stream.agda	--safe --cubical-compatible
+refused	test/refused/CA39O/Short.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
