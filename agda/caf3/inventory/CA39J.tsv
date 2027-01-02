@@ -1,0 +1,4 @@
+# Step CA39J.
+core-root	clients/CA39J/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA39J/Replace.agda	--safe --cubical-compatible
+refused	test/refused/CA39J/Glued.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
