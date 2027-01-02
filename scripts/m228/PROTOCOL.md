@@ -55,3 +55,7 @@ Losses and gains by name and limit. Where the program and the model differ, and 
 - **Stop and think it through, then tell Tim if it stays**: a wrong reply, a check that `share` accepts and `spare` doesn't, a difference at 200,000, or another text of `command` than of `spare`.
 - The requests are built to lose. **So their counts say nothing about how often a user meets a loss.**
 - The command's rule isn't changed in this step, and no other is tried.
+
+## Changed after the first profiles, before any limit was tried near a transition
+
+The generator had the sign of the constant wrong, so the rows didn't hold at the drawn point, and two of the first four draws had no result at all. It is corrected (`families.py`, one sign). Seeds, sizes and rules are the same. What ran before (the profiles of 16 requests) isn't used.

@@ -32,13 +32,13 @@ EASY = "atom!(6 ≤ x0) &> atom!(x0 ≤ 5) &> x0"
 
 
 def crowd(rows: int, draw: int) -> str:
-    """Rows with small coefficients that hold at a drawn point, by 0 to 2."""
+    """Rows `cs * x + k ≤ 0` with small coefficients that hold at a drawn point, with 0 to 2 to spare."""
     g = random.Random(f"{SEED}/{rows}/{draw}")
     point = [g.randint(1, 6) for _ in range(UNKNOWNS)]
     out = []
     for _ in range(rows):
         cs = tuple(g.randint(-9, 9) for _ in point)
-        out.append((cs, sum(c * x for c, x in zip(cs, point)) - g.randint(0, 2)))
+        out.append((cs, -sum(c * x for c, x in zip(cs, point)) - g.randint(0, 2)))
     return " &> ".join([*(f"atom!({M186.side(cs, k)} ≤ {M186.side(tuple(-c for c in cs), -k)})" for cs, k in out), "x0"])
 
 

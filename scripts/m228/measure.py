@@ -173,7 +173,7 @@ def timed(out: Path) -> None:
     c = known(out)
     lost = {r["key"] for r in M197.records(out, "edges") if r["side"] == "spare" and verdict(r) == "open"}
     first = {q.rows: q for q in reversed(F.queries()) if q.name in lost and losses(c[q.name])}
-    some = [(q.request(), ((a + b) // 2, DEFAULT)) for q in first.values() for a, b in losses(c[q.name])[:1]]
+    some: list[tuple[Any, tuple[int, ...]]] = [(q.request(), ((a + b) // 2, DEFAULT)) for q in first.values() for a, b in losses(c[q.name])[:1]]
     sides = ("share", "spare", "spare", "share") * 2 + ("share", "spare") + ("share",) * 5
     lean(out, "warm", some[0][0], (DEFAULT,), ("share", "spare"))
     M197.write(out / "time.jsonl", several(out, "timed", some, sides))
