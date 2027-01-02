@@ -1,0 +1,6 @@
+clients/CA39G/Client.agda
+clients/CA39G/Controls.agda
+clients/CA39G/One.agda
+clients/CA39G/Reachable.agda
+clients/CA39G/Regions.agda
+clients/CA39G/Whole.agda

@@ -1,0 +1,5 @@
+# Step M227 (doc/TASK-LEAN-AFTER-1702.md): two guards that exclude a sum together.
+Cleap/Bridge/M227Client.lean
+Cleap/Bridge/M227Explain.lean
+Cleap/Bridge/M227Three.lean
+Cleap/Tests/M227Tests.lean

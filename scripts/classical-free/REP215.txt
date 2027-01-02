@@ -1,0 +1,5 @@
+# Step REP215 (doc/TASK-LEAN-AFTER-1702.md): class D, where two equal supports lie inside a third list.
+Cleap/Bridge/REP215Named.lean
+Cleap/Tests/REP215SearchA.lean
+Cleap/Tests/REP215SearchB.lean
+Cleap/Tests/REP215Seven.lean
