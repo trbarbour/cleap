@@ -13,6 +13,7 @@ Each rule is used alone and with the others, and a class that two rules leave se
 """
 import io
 import contextlib
+import re
 import sys
 from itertools import combinations, permutations
 from multiprocessing import Pool
@@ -26,11 +27,19 @@ import left  # noqa: E402
 from count import shapes  # noqa: E402
 from counts import canon, faced, joins, read_tables, rows  # noqa: E402
 
-RULES = {
-    "5": ((4, 5, 3), "02345 04512 04521 12453 21045 21453 45013 45321"),
-    "6": ((4, 5, 4), "01432 10423 02341 24013 04321 21043 12304 43012"),
-    "7": ((5, 5, 5), "10432 21043 01243 10324 04231 31204 10342 10423 12034 20143 13042 23041 24013 34102"),
-}
+
+
+def survivors(name):
+    """The second lists that a step has proved to be the only ones, read from its Lean file, so that there is no copy here."""
+    text = (HERE.parent / "Cleap" / "Tests" / name).read_text()
+    body = text.split("def survivors : List Word := ", 1)[1].split("\n\n", 1)[0]
+    return {tuple(map(int, w.split(","))) for w in re.findall(r"\[([\d, ]+)\]", body)}
+
+
+# how many fields two lists have and share, and the second list in the names of the first
+RULES = {"5": ((4, 5, 3), survivors("REP205Five.lean")), "6": ((4, 5, 4), survivors("REP206Five.lean")),
+         "7": ((5, 5, 5), survivors("REP207Orders.lean"))}
+assert [len(ws) for _, ws in RULES.values()] == [8, 8, 14]
 GROUP = {canon(p) for p in ((3, 3, 7, 13, 13, 14, 15), (3, 3, 13, 13, 13, 14, 15), (3, 5, 7, 11, 14, 14, 15),
                             (3, 5, 11, 11, 14, 14, 15), (3, 5, 11, 14, 14, 14, 15))}
 OLD = dict(both.RULES)
@@ -70,7 +79,7 @@ def allowed(job):
     both.RULES.update(OLD)
     for n in names:
         key, words = RULES[n]
-        both.RULES[key] = {tuple(map(int, w)) for w in words.split()}
+        both.RULES[key] = words
     fit = {c for c in base if both.fits(c, {})}
     done = {c for c in fit if not any(map(faced, c))}
     for fields, lists in {(fields, lists) for fields, lists, _ in joins(read_tables(io.StringIO(text)), range(1, 6))}:
@@ -118,7 +127,7 @@ def main():
     print("  refused by orders alone, without known faces:")
     both.RULES.clear()
     both.RULES.update(OLD)
-    both.RULES.update({k: {tuple(map(int, w)) for w in ws.split()} for k, ws in RULES.values()})
+    both.RULES.update(dict(RULES.values()))
     print("   ", [(words(c), size[c]) for c in base if not both.fits(c, {})])
     print("  without one:")
     parts = {"REP203": shape, "REP208": group}

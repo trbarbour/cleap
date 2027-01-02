@@ -56,4 +56,4 @@ lake build Cleap.Tests.REP220Join                 # with steps REP205 to REP208,
 lake env lean scripts/rep186/tables.lean | python3 scripts/rep220/join.py     # a minute, four processes
 ```
 
-Nothing in Lean relies on the program. The module is registered as an example, by its own entry file. No library module, command, setting or CI file changed.
+Nothing in Lean relies on the program. It reads the lists of the three new rules from the Lean files of steps REP205 to REP207. The module is registered as an example, by its own entry file. No library module, command, setting or CI file changed.
