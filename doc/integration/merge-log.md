@@ -2493,6 +2493,44 @@ Reading it:
 - **#1648 waited longest, 196 minutes.** It conflicted with #1643 in the list of reports at the top of `Cleap/Bridge/NegFind.lean`, had to be joined by its author and tested again, and then waited for a group with #1657, one of whose modules it rebuilds.
 - **Machines were short at times.** When several runs were open at once, one shared test waited ten minutes for its first machine, and the jobs of one Agda run took up to eleven minutes to start. No job reached its time limit. CAF24 (`doc/reports/REPORT-CAF24.md`) measured these waits over the round and keeps 14 study jobs and three `agda-roots` shares.
 
+### 3.33 The round of PRs 1701 and 1702 (1 and 2 January), from the API
+
+`scripts/merge-log.py`, for the changes that landed from #1696 to #1759, in landing order. 56 changes landed between 04:55 UTC on 1 January and 03:49 UTC on 2 January. The first five are the log of the round before, step I50 (#1697), and two of Tim's choices with their guide change (#1698, #1699, #1700); the round itself began with its first plan at 19:16. 18 landed alone, the others in the shared tests below, all with `scripts/batch_pilot.py`. The list was compared with the first-parent history of `main`: no landing is missing. The script's table of 26 columns isn't copied here.
+
+| | 3.32 | now |
+|---|---:|---:|
+| changes | 54 | 56 |
+| landings an hour, from the start of the round | 6 | 6 (from 19:16 UTC) |
+| first ready to landing, median, min | 76.5 | 78 |
+| the same, longest, min | 196 | 141 |
+| landed within 45 min of the first readiness | 13 of 54 | 13 of 56 |
+| ready changes in the queue, at most | 19 | 18 |
+| runner minutes on the change's own last run, median | 36 | 37 |
+
+The pilot's own figures (`scripts/batch_pilot.py --report`):
+
+| Batch | Formed (UTC) | Landed after: median, min | One at a time, min | The oldest: later by, min | Runs | The queue's time: batch, one at a time, min | Each further member, s |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: |
+| #1704, #1705 | 01 Jan 20:16 | 29 | 39 | 2 | 1 | 29, 51 | 19 |
+| #1708, #1711 | 01 Jan 21:11 | 38 | 43 | 9 | 1 | 38, 57 | 94 |
+| #1715, #1714, #1716, #1717, #1718, #1719, #1722, #1721 | 01 Jan 21:50 | 30 | 106 | 8 | 1 | 30, 195 | 25 |
+| #1709, #1713, #1723, #1725, #1727 | 01 Jan 22:21 | 40 | 124 | -2 | 1 | 40, 185 | 26 |
+| #1720, #1726, #1728, #1729, #1734, #1730, #1735, #1738 | 01 Jan 23:03 | 42 | 95 | 24 | 1 | 42, 185 | 26 |
+| #1731, #1733, #1736, #1739, #1740 | 01 Jan 23:46 | 40 | 118 | -6 | 1 | 40, 175 | 22 |
+| #1741, #1750 | 02 Jan 00:32 | 20 | 42 | -9 | 1 | 20, 55 | 41 |
+| #1744, #1745, #1746, #1748, #1751, #1754 | 02 Jan 01:21 | 47 | 111 | 8 | 1 | 47, 189 | 14 |
+
+Reading it:
+
+- **The 8 shared tests** took 286 minutes of the queue for 38 changes, against about 1092 one after the other by the pilot's estimate. None was red.
+- **No change of this round was alone for a study's script.** Since step I50 (#1697, Tim's "Yes" of 1 January) an edit of a study's own script may share a landing, unless a check reaches that study. What landed alone was alone for another reason: a plan or a document between two tests, a change to the Agda check or to CI (#1742, #1757), or a Lean change with no second one that fitted.
+- **Certificates, not machines, made the longest Lean test.** The group of #1720 took 42 minutes: its build alone ran 27 minutes, against 11 to 14 for the other shared Lean tests, because it checks the large certificates of REP203 and REP205 for the first time. Later builds find them in the store.
+- **The Agda groups waited for machines.** GitHub runs 40 of our jobs at once, and an Agda run has 22 long ones. The last long job of an Agda group started 4 and 6 minutes after the first job in the first two groups, and 11, 13 and 20 minutes after it in the later three. So those three took 40, 40 and 47 minutes, against 26 to 28 in 3.32. During the last one three Agda runs were open at once, itself included; the integrator had handed out one turn too many.
+- **An outside fault stopped the queue for 15 minutes.** At 21:32 UTC the run of `main` on 6d88d91b (#1707) failed because a download of the stored build stalled for its limit of five minutes. The failed job, run again once, was green, and the queue went on at 21:47. No resolution file was needed.
+- **The Agda jobs came near their limit, and were divided again.** In the run of #1751 one study job took 1,573 of its 1,800 seconds and a share of `agda-roots` 1,531. #1757 makes 17 study jobs of 14 and four shares of three; in its landing test, with all packages of the round in `main`, the longest took 1,382 and 1,365 seconds. An Agda run then holds 26 machines in place of 22, so a Lean test beside one finds 14 free in place of 18.
+- **The quiet Agda jobs now say how far they are** (#1742, step I51; Tim chose "Add it" on a card on 1 January). A stalled job can be told from a slow one in its log.
+- **Three studies of the round became changes to the Lean commands** at Tim's choice on cards of 1 January: #1752 (M218A), #1755 (M217A) and #1759 (M220A). Each landed after its study, alone.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
