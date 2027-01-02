@@ -33,23 +33,28 @@ this value is excluded, since these can't hold together:
   the requested value: red + green ≤ 3
 ```
 
-**2. 2 bags are too few, and 4 are enough.** Every bag holds 3 pieces, and you need 11, so 3 bags with 9 pieces can't do it, and fewer can't either. That is your own reason, with both guards added up. Lean's evidence for 3 doesn't say it, so ask about each number:
+**2. 2 bags are excluded too, and about 4 it says nothing.** Ask about 4 by itself: they are enough.
 
 ```sh
 cat >> "$work/Repair.lean" <<'LEAN'
-#logic_neg_find bags.reply (Request.value (bags.input 6 5) (.ofNat 2)) runBags
+#logic_neg_show (explaining) bags.reply (Request.value (bags.input 6 5) (.ofNat 3)) runBags
 #logic_neg_find bags.reply (Request.value (bags.input 6 5) (.ofNat 4)) runBags
 LEAN
 lake env lean "$work/Repair.lean"
 ```
 
 ```text
-this value is excluded
+how much is excluded: no result is 3 or less
+by guards 1 and 2 alone:
+  guard 1: 6 ≤ 2·red + green
+  guard 2: 5 ≤ red + 2·green
 ```
 
 ```text
 has a result: 4, with red = 2 and green = 2
 ```
+
+The pencil agrees: you need 11 pieces, and a bag holds 3.
 
 **3. 7 apples, for example.** Three bags hold 6 apples at most, whatever the pears:
 

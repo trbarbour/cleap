@@ -168,23 +168,27 @@ alternative 2 of 2, since these can't hold together:
 
 ## When Lean can't help
 
-One more way to play: a team comes, one of its players goes home, and the others play. So a team of 8 gives 7 players. The second way is now a `match`: of `rest + 1` players, `rest` stay.
+Other ways to play: one team and the host, or one team where everybody brings a friend. So a team of 3 gives 4 players or 6. The second way is now a function of its own, `friends`, which calls itself: it takes one player away, counts two, and goes on with the rest.
 
-Guess: 7 players, with 8 seats. What should Lean say?
+Guess: 6 players, with 3 seats. What should Lean say?
 
 ```sh
 cat >> "$work/Own.lean" <<'LEAN'
 
-@[logic] def leaver : N :=
+@[logic] def friends : N → N
+  | .zero => .zero
+  | .succ rest => .succ (.succ (friends rest))
+
+@[logic] def guests : N :=
   let seats : N := free
   let team : N := (let n : N := free; atom!(1 ≤ n) &> atom!(n ≤ seats) &> n)
-  add team team <|> (match team with | .zero => .zero | .succ rest => rest)
+  .succ team <|> friends team
 
-#logic_graph leaver public seats
-#logic_neg_table leaver rules [guardAtom, letFree, valueGuard, guardsClash, alternatives]
-def runLeaver : RunReport leaver.ctx leaver.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+#logic_graph guests public seats
+#logic_neg_table guests rules [guardAtom, letFree, valueGuard, guardsClash, alternatives]
+def runGuests : RunReport guests.ctx guests.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
-#logic_neg_find leaver.reply (Request.value (leaver.input 8) (.ofNat 7)) runLeaver
+#logic_neg_find guests.reply (Request.value (guests.input 3) (.ofNat 6)) runGuests
 LEAN
 lake env lean "$work/Own.lean"
 ```
@@ -192,45 +196,45 @@ lake env lean "$work/Own.lean"
 ```text
 undecided by the fast search:
 alternative 1 of 2 hasn't this value, since these can't hold together (checked by the kernel):
-  the requested value: 2·n ≤ 7
-  the requested value: 7 ≤ 2·n
+  guard 2: n ≤ 3
+  the requested value: 6 ≤ n + 1
 alternative 2 of 2 is open, since it isn't a plain list of guards with a sum as its result
 asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
 unanswered: no rule of the table applies
 ```
 
-**This isn't a no.** You know that 7 is possible. Lean says that it can't read the second way, and that the table has no evidence either.
+**This isn't a no.** You know that 6 is possible. Lean says that it can't read the second way, and that the table has no evidence either.
 
-**What helps: write the `match` as a rule with one more unknown.** `rest` becomes a number of its own, with `rest + 1 = team`:
+**What helps: write the function as a rule with one more unknown.** `all` are the people who play, and they are twice as many as the team:
 
 ```sh
 cat >> "$work/Own.lean" <<'LEAN'
 
-@[logic] def stayers : N :=
+@[logic] def paired : N :=
   let seats : N := free
   let team : N := (let n : N := free; atom!(1 ≤ n) &> atom!(n ≤ seats) &> n)
-  let rest : N := free
-  add team team <|> (atom!(rest + 1 = team) &> rest)
+  let all : N := free
+  .succ team <|> (atom!(all = 2 * team) &> all)
 
-#logic_graph stayers public seats
-#logic_neg_table stayers rules [guardAtom, letFree, valueGuard, guardsClash, alternatives]
-def runStayers : RunReport stayers.ctx stayers.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+#logic_graph paired public seats
+#logic_neg_table paired rules [guardAtom, letFree, valueGuard, guardsClash, alternatives]
+def runPaired : RunReport paired.ctx paired.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
-#logic_neg_find stayers.reply (Request.value (stayers.input 8) (.ofNat 7)) runStayers
-#logic_neg_find (changing := seats) stayers.reply (Request.value (stayers.input 4) (.ofNat 7)) runStayers
+#logic_neg_find paired.reply (Request.value (paired.input 3) (.ofNat 6)) runPaired
+#logic_neg_find (changing := seats) paired.reply (Request.value (paired.input 1) (.ofNat 6)) runPaired
 LEAN
 lake env lean "$work/Own.lean"
 ```
 
 ```text
-has a result: 7, by alternative 2 of 2, with n = 8 and rest = 7
+has a result: 6, by alternative 2 of 2, with n = 3 and all = 6
 ```
 
 ```text
-seats, for the result 7: exactly 4 more is enough (8), by alternative 2 of 2
+seats, for the result 6: exactly 2 more is enough (3), by alternative 2 of 2
 ```
 
-`stayers` is another query. That it means the same as `leaver` is your own claim, not Lean's.
+`paired` is another query. That it means the same as `guests` is your own claim, not Lean's.
 
 **The table alone knows less than the search.** Ask it about the evening, where the search has already excluded 7:
 
@@ -248,7 +252,7 @@ unanswered: no rule of the table applies
 | Lean says | It means | Try |
 | --- | --- | --- |
 | `unanswered: no rule of the table applies` | the table has no evidence. That is neither yes nor no | ask with `#logic_neg_find`, which searches first |
-| `isn't a plain list of guards with a sum as its result` | the search can't read the query, or this way of it | write a `match` as a rule with one more unknown, as in `stayers` |
+| `isn't a plain list of guards with a sum as its result` | the search can't read the query, or this way of it | write a function that calls itself as a rule with one more unknown, as in `paired`. Simple cases need no rewriting: Lean reads a `match` on a number, with up to eight cases in all |
 | `how it has to change isn't read for this query` | the reply above that line holds, but there is no repair | the same |
 | `reached its limits` | the search stopped before it knew | smaller numbers, or one question for each number |
 | `failed to synthesize instance of type class OfNat N 3` | a numeral stands outside a rule | write `.succ` for one more, or use an unknown with a rule such as `atom!(guests = 3)` |

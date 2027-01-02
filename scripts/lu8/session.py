@@ -197,8 +197,8 @@ def boxes(size: int) -> set[int]:
 
 
 def offer(size: int) -> set[int]:
-    """Full boxes of 6, at most three, or of 10, at most four, of which one is free."""
-    return {x for x in range(1, 4) if 6 * x == size} | {x - 1 for x in range(1, 5) if 10 * x == size}
+    """Full boxes of 6, at most three, or of 10, at most four, of which every second one is free."""
+    return {x for x in range(1, 4) if 6 * x == size} | {(x + 1) // 2 for x in range(1, 5) if 10 * x == size}
 
 
 def games(seats: int) -> set[int]:
@@ -249,7 +249,7 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "the games: 2, 3 and 4 players with 2 seats", games(2) == {2, 3, 4}
     yield "the games: with 4 seats 8 players and not 7", 8 in games(4) and 7 not in games(4)
     yield "the games: 7 players need 6 seats, 10 need 5", [min(s for s in sizes if n in games(s)) for n in (7, 10)] == [6, 5]
-    yield "one player goes home: 7 players need 8 seats", [s for s in range(1, 10) if any(7 in (2 * team, team - 1) for team in range(1, s + 1))] == [8, 9]
+    yield "everybody brings a friend: 6 players need 3 seats", [s for s in range(1, 6) if any(6 in (team + 1, 2 * team) for team in range(1, s + 1))] == [3, 4, 5]
     yield "a referee: 5, 8 and 5 seats are the nearest to 4 for 14, 16 and 10 players", [min(s for s in sizes if n in playing(s)) for n in (14, 16, 10)] == [5, 8, 5]
     yield "a referee: three teams never give 16 or 10 players", all(3 * team - 1 not in (16, 10) for team in sizes)
     yield "one bag: for 2 apples or 2 pears, not for both", [1 in bags(*n) for n in ((2, 0), (0, 2), (2, 2))] == [True, True, False]
