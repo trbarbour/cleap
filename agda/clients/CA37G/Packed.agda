@@ -41,7 +41,7 @@ members {n = suc n} (as , a) = with-one (counted (solve-block a)) (members as)
 started : (low high : Nat) → Family (Block j) n → State
 started l h as = begin l h (members as)
 
--- With no limits known: at least 0, and at most all blocks together
+-- With no limits known: at least 0, and at most all blocks together. CA37G.Capped has another beginning, with an upper limit of at most 2^j.
 unknown : Family (Block j) n → State
 unknown {j} as = from (members as)
   where

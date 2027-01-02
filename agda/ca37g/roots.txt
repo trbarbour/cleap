@@ -1,5 +1,8 @@
 # Step CA37G: this step's modules by class (doc/ARCHITECTURE.md, "Agda audit classes and strictness"). Paths under agda/.
 # Verified core. For agda/caf2/run.sh roots:
+clients/CA37G/Capped.agda
+clients/CA37G/CappedControls.agda
+clients/CA37G/CappedRight.agda
 clients/CA37G/Controls.agda
 clients/CA37G/OfBlocks.agda
 clients/CA37G/Packed.agda
