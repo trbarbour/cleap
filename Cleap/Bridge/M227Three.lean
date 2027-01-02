@@ -1,15 +1,15 @@
 import Cleap.Bridge.M218Joint
 
 /-!
-# Cleap.Bridge.M227Three: two guards together against the requested value (step M227, an experiment)
+# Cleap.Bridge.M227Three: two guards together against the requested value (steps M227 and M227A)
 
-doc/TASK-LEAN-AFTER-1702.md M227; doc/reports/REPORT-M227.md. `k ≤ a + 2b` and `k ≤ 2a + b` each allow 1 as `a + b` for `k = 2`, but not together: their sum is `2k ≤ 3(a + b)`. Step M218 adds one guard to one side of the value. Here two guards that the evidence names are added to it.
+doc/TASK-LEAN-AFTER-1702.md M227; doc/reports/REPORT-M227.md, doc/reports/REPORT-M227A.md. `k ≤ a + 2b` and `k ≤ 2a + b` each allow 1 as `a + b` for `k = 2`, but not together: their sum is `2k ≤ 3(a + b)`. Step M218 adds one guard to one side of the value. Here two guards that the evidence names are added to it.
 
 * `cross`: what is tried. Every limit that the three multipliers have is a plane through 0: none is negative, and no unknown is left with a negative coefficient. Two of those planes meet in a line, and that line is one choice of multipliers.
 * `corner`, `triples_complete`: **no other multipliers are needed.** If any three make the three rows contradict one another, one of these choices does.
 * `pairTree`: the tree of evidence about a value, with one leaf. Only guards that the evidence names are tried (`M218Joint.cited`). `pair_found`: it finds one wherever two named rows and one side of the value are enough.
 
-**Nothing here is trusted but step M201's check** (`M201Sum.explainPieces`), which adds the rows again. No public command uses this.
+**Nothing here is trusted but step M201's check** (`M201Sum.explainPieces`), which adds the rows again. `#logic_neg_show (explaining)` asks `tree` for each result that is a sum (`M191Explain.Read.orSum`).
 -/
 
 namespace Cleap.Bridge.M227Three
