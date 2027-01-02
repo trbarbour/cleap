@@ -1,0 +1,7 @@
+driver	ca39e/Main.agda	--cubical-compatible	Feed and print the private study requests
+library	ca39e/ca39e.agda-lib	name: cleap-agda-ca39e; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA39E/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA39E/Local.agda	--safe --cubical-compatible
+support-root	clients/CA39E/Program.agda	--safe --cubical-compatible	Request adapter around the landed CA36R reader and the study counters
+core-root	clients/CA39E/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA39E/Guess.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
