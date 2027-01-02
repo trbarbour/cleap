@@ -1,0 +1,20 @@
+# Step REP217 (doc/TASK-LEAN-AFTER-1702.md): class F, whose face without field 6 has four tables.
+Cleap/Bridge/REP217Known.lean
+Cleap/Bridge/REP217Order.lean
+Cleap/Tests/REP217Check.lean
+Cleap/Tests/REP217Controls.lean
+Cleap/Tests/REP217End0.lean
+Cleap/Tests/REP217End1.lean
+Cleap/Tests/REP217Kinds.lean
+Cleap/Tests/REP217Names.lean
+Cleap/Tests/REP217Search0.lean
+Cleap/Tests/REP217Search1.lean
+Cleap/Tests/REP217Search2.lean
+Cleap/Tests/REP217Search3.lean
+Cleap/Tests/REP217Search4.lean
+Cleap/Tests/REP217Search5.lean
+Cleap/Tests/REP217Search6.lean
+Cleap/Tests/REP217Search7.lean
+Cleap/Tests/REP217Search8.lean
+Cleap/Tests/REP217Search9.lean
+Cleap/Tests/REP217Seven.lean

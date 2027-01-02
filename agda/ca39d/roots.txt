@@ -1,0 +1,7 @@
+clients/CA39D/Controls.agda
+clients/CA39D/Direct.agda
+clients/CA39D/Ordinary.agda
+clients/CA39D/Regions.agda
+clients/CA39D/Right.agda
+clients/CA39D/Run.agda
+clients/CA39D/Store.agda

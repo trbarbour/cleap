@@ -1,0 +1,3 @@
+# Step REP218 (doc/TASK-LEAN-AFTER-1702.md, REP218): when tails with all fields complete a table, and 16 unions that they don't.
+Cleap/Bridge/REP218Whole.lean
+Cleap/Tests/REP218Seven.lean

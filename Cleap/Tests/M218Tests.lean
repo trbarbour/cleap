@@ -113,16 +113,20 @@ how much is excluded isn't said: the table has no evidence at this request
 #guard_msgs in
 #logic_neg_show (explaining) uneven.reply (Request.value (uneven.input 7) (.ofNat 4)) runU
 
-/-! ## What stays open -/
+/-! ## Two guards -/
 
-/-! **Two guards are needed**, so no single one is enough. -/
+/-! **Two guards are needed**, so no single one is enough. This is explained since step M227A (`M227Tests`). -/
 /--
 info: certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 2, guard 1); witnessed at the canonical valuation of the input)
 reason: each of the 4 preimages fails a guard (v is the value):
   a from 0 to 1 and b from 3 to 2: guard 2, k ≤ 2 * a + b, fails (a from 0 to k - v - 1)
   a from 2 to 3 and b from 1 to 0: guard 1, k ≤ a + 2 * b, fails (a from 2 * v - k + 1 to v)
 cuts of the round, beside the outcome: budget cut at stage 2
-how much is excluded isn't said (fibreCover): the evidence goes over the numbers that give this one value, so it is about no other
+how much is excluded: no result is 3 or less
+by guards 1 and 2 alone:
+  guard 1: 5 ≤ a + 2·b
+  guard 2: 5 ≤ 2·a + b
+checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_show (explaining) crossed.reply (Request.value (crossed.input 5) (.ofNat 3)) runX
