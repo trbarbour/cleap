@@ -35,7 +35,7 @@ elab "looked " key:str e:term : command => Command.withScope (fun s => { s with 
   let parts : List (Nat × List LeastPoint.Con) ← Cleap.Meta.Atomic.atomically do Command.liftTermElabM do
     match ← NegFind.problem (← NegShow.ask e NegFind.findCmd) with
     | .ok (.plain p _) => return [(p.names.length, p.rows)]
-    | .ok (.choice _ _ _ ws) => return ws.map fun w => (w.names.length, w.rows)
+    | .ok (.choice _ _ _ ws _) => return ws.map fun w => (w.names.length, w.rows)
     | .error _ => return []
   let said ← parts.mapM fun (n, gs) => do
     let (y, a) ← M146.timed (Command.liftTermElabM (M146.force fun _ => quick n gs))

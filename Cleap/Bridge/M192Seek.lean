@@ -55,9 +55,9 @@ def Outcome.text (first : String) (b : Nat) (name : String) : Outcome → String
 /-- The reply with one line for the second input. It is looked for only where the search has shown that today's request for any result has none. -/
 def replyText (a : Asked) (first : String × Nat) (b : Nat) (name : String × Nat) (r : NegFind.Reply) (lim : M92Joint.Limits) : MetaM String := do
   let line : MetaM String := match r with
-    | .direct (.no _ _ none _) | .choice (.no _) => return (← second a ⟨first.2, b⟩ name.2 lim).text first.1 b name.1
-    | .direct (.yes ..) | .choice (.yes ..) => return s!"{name.1}: no change is needed"
-    | .direct (.no _ _ (some _) _) | .choice (.excluded ..) => return s!"{name.1}: how it has to change is only said for a request for any result (`Request.any`)"
+    | .direct (.no _ _ none _) | .choice (.no _) | .cases _ (.no _) => return (← second a ⟨first.2, b⟩ name.2 lim).text first.1 b name.1
+    | .direct (.yes ..) | .choice (.yes ..) | .cases _ (.yes ..) => return s!"{name.1}: no change is needed"
+    | .direct (.no _ _ (some _) _) | .choice (.excluded ..) | .cases _ (.excluded ..) => return s!"{name.1}: how it has to change is only said for a request for any result (`Request.any`)"
     | .table .. => return s!"{name.1}: how it has to change is only said where the fast search answers"
   return withLine r.text (← line)
 
