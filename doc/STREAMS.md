@@ -2,9 +2,9 @@
 
 25 December 2026 UTC · [Coordinator instructions](../CLAUDE.md) · [Architecture](ARCHITECTURE.md) · [Design](DESIGN.md)
 
-**Latest Lean dispatch after #1635** · [Review](REVIEW-LEAN-AFTER-1635.md) · [Twenty-one briefs](TASK-LEAN-AFTER-1635.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-1635)
+**Latest Lean dispatch after #1702** · [Review](REVIEW-LEAN-AFTER-1702.md) · [23 briefs](TASK-LEAN-AFTER-1702.md#dispatch) · [Checkpoint](HANDOVER-LEAN.md#current-checkpoint-after-1702)
 
-LU13, M215–223 and REP202–212 start independently on #1699. Reserve LU13 for usability. Prioritise M215, M217–218, REP202–205 and REP210. Preserve local owners, including #1700. Follow CHECKS rule 5 for bounded batches. This supersedes previous Lean start lists.
+LU14, M224–232 and REP213–225 start independently on #1761. Reserve LU14 for usability. Prioritise M224–225, M228–229, REP213–214, REP217–218 and REP221. Claude checks local ownership, schedules and integrates. Follow CHECKS rule 5. This supersedes previous Lean start lists.
 
 Keep one repository and one coordinator. Develop and review work in parallel. When authorised to merge, use one integrator for `main`. A research question in one stream should hold up another only when its answer is a real dependency.
 
