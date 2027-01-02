@@ -3,6 +3,7 @@
 
     python3 scripts/m228/measure.py profile DIR      # steps 1 to 3: writes predicted.json
     python3 scripts/m228/measure.py edges DIR        # steps 4 and 5, and the nearest request known
+    python3 scripts/m228/measure.py edge DIR         # added later: the one reply where command and copy differ
     python3 scripts/m228/measure.py time DIR         # step 6: one process, with nothing else running
     python3 scripts/m228/measure.py pack DIR
     python3 scripts/m228/measure.py tables DIR       # DIR or data. Ends with an error if a rule says stop
@@ -36,7 +37,9 @@ LOW, HIGH, FINE = 3_000, 30_000, 20
 SCAN = range(3_000, 40_001, 10)
 ASIDE = 60
 NEAR = tuple(range(16_000, 17_501, 250))
-NAMES = ("profile", "edges", "again", "default", "nearest", "time")
+EDGE = (F.Query("loose", 6, 0, 8, 1), tuple(range(5_030, 5_090, 5)))
+"""Added after the run: the one reply where the command isn't its copy."""
+NAMES = ("profile", "edges", "again", "default", "nearest", "edge", "time")
 Record = dict[str, Any]
 
 
@@ -177,6 +180,11 @@ def edges(out: Path) -> None:
         M197.write(out / f"{name}.jsonl", [x for rs in got for x in rs[i]])
 
 
+def edge(out: Path) -> None:
+    q, ns = EDGE
+    M197.write(out / "edge.jsonl", lean(out, "edge", q.request(), ns, ("spare", "command")))
+
+
 def timed(out: Path) -> None:
     c = known(out)
     lost = {r["key"] for r in M197.records(out, "edges") if r["side"] == "spare" and verdict(r) == "open"}
@@ -238,7 +246,9 @@ def tables(out: Path) -> None:
     other = [(k, n, s) for k, n in pairs for s in ("share", "spare") if kind(again[k, n, s]) != kind(at[k, n, s])]
     still = [(k, n) for k, n in pairs if verdict(again[k, n, "command"]) == "open" != verdict(again[k, n, "share"])]
     print(f"{len(pairs)} pairs; another text of the command than of `spare`: {copies or 'none'}; another reply than the first time: {other or 'none'}; lost by the command itself: {len(still)}")
-    stop += ["copies"] * bool(copies)
+    turn = {s: min(r["limit"] for r in rs["edge"] if r["side"] == s and verdict(r) != "open") for s in ("spare", "command")}
+    print(f"every 5 thousand around it, the table begins to answer at {turn['command']:,} with the command and at {turn['spare']:,} with the copy")
+    stop += ["copies"] * any(k != EDGE[0].name or abs(n - turn[s]) > 5 for k, n in copies for s in turn)
 
     default = M212.index(rs["default"])
     every = [q.name for q in F.queries()]
@@ -263,9 +273,9 @@ def tables(out: Path) -> None:
 
 def main(args: list[str]) -> None:
     match args:
-        case ["profile" | "edges" | "time" | "pack" | "tables" as what, d]:
+        case ["profile" | "edges" | "edge" | "time" | "pack" | "tables" as what, d]:
             Path(d).mkdir(parents=True, exist_ok=True)
-            {"profile": profile, "edges": edges, "time": timed, "pack": pack, "tables": tables}[what](Path(d).resolve())
+            {"profile": profile, "edges": edges, "edge": edge, "time": timed, "pack": pack, "tables": tables}[what](Path(d).resolve())
         case _:
             sys.exit(__doc__)
 

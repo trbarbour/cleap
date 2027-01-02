@@ -63,3 +63,7 @@ Losses and gains by name and limit. Where the program and the model differ, and 
 3. The grid and `parts` have rows that hold with 50 to 150 to spare, `loose`, from the same program and seeds. So the table has an answer at all.
 
 A request has **nothing to lose** if no result is found at 60,000, or if the table has no answer at 30,000 without checks. It is run at the default only. The profiles before 2 aren't used.
+
+## Added after the run
+
+`command` had another text than `spare` in one of 44 pairs, `loose6_0_8_1` at 5,060, so the rule said stop. `edge` runs both every 5 thousand around it. That limit is the edge itself: the table begins to answer at 5,065 with the command and with the copy. In a trial of the same limits in another order the command answered at 5,060 already, three times of three, and the copy at 5,065. So the need of the table differs by a few thousand heartbeats with what ran before in the same file, and this is no other rule. `tables` allows for this one pair, within 5 thousand of the edge, and no other.
