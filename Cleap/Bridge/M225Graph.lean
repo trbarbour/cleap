@@ -73,8 +73,19 @@ def legend (names : List M219Reply.Unknowns) (origins : List (Nat × List (Optio
     let values := " and ".intercalate (named.filterMap fun (x, b) => b.map fun b => s!"{x} = {b}")
     s!"{NegFind.alternativeText i origins.length} is {if many then s!"alternative {w + 1} of the query" else "the query"}{if values.isEmpty then "" else s!" with {values}"}"
 
-/-- **`#m225_graph q public x y …`.** The public numbers are leading unknowns of the query. -/
-def run (q : Name) (xs : Array Name) : TermElabM MessageData := do
+/-- **How the body is drawn.** Step M226's command for numbers is the same with another `draw`. `μ` is always `TermElabM`. It is a parameter so that the theorems which Lean makes for this type don't speak of `TermElabM`. -/
+structure Way (μ : Type → Type) where
+  cmd : Name
+  /-- The function from the body as it was written to the body of the graph. -/
+  draw : Name
+  /-- From the body as it was written: how many alternatives the drawn one has, and which case each of them is. -/
+  legend : Name → Expr → μ (Nat × String)
+  /-- From the query, its source, and whether the body is the drawn one: what is said of the graph, and the proof. -/
+  source : Name → Term → Bool → μ (Term × Term)
+
+/-- **The graph of `q` with its public numbers `x y …`**, which are leading unknowns of the query. -/
+def write (way : Way TermElabM) (q : Name) (xs : Array Name) : TermElabM MessageData := do
+  let cmd := way.cmd
   for n in names q do if (← getEnv).contains n then refuseG cmd m!"`{n}` already exists"
   let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
   let pubs ← (← publicPositions q xs).mapM fun (x, j) => return { name := x, pos := j, root := ← allocRoot q j x : PubBinder }
@@ -88,27 +99,39 @@ def run (q : Name) (xs : Array Name) : TermElabM MessageData := do
   addGenDef cmd (q ++ `sel) (mkConst ``Sel) (mkApp (mkConst ``Graph.NumSel.sel) (c `pubs))
   addGenDef cmd (q ++ `written) tm written
   addGenThm cmd (q ++ `opened) (← mkAppM ``OpenAt #[c `sel, src, c `written]) opened
-  let some origins ← NegFind.read? (List (Nat × List (Option Bool))) (← mkAppM ``M219Reply.origins #[c `written]) | refuseG cmd m!"the alternatives of `{q}` couldn't be read"
-  let split := origins.length ≤ M178Find.maxWays
-  let body ← if split then withTransparency .all <| reduce (← mkAppM ``draw #[c `written]) else pure written
+  let (count, legend) ← way.legend q (c `written)
+  let split := count ≤ M178Find.maxWays
+  let body ← if split then withTransparency .all <| reduce (← mkAppM way.draw #[c `written]) else pure written
   addGenDef cmd (q ++ `body) tm body
   let id (n : Name) : Ident := mkCIdent (q ++ n)
   if split then
-    addGenClaim cmd (q ++ `cases) (← `($(id `body) = Cleap.Bridge.M225Graph.draw $(id `written))) (← `(rfl))
-  let stated ← `(∀ u v, Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) u v ↔ Cleap.Source.Total v ∧ Cleap.Bridge.Graph.Fixed $(id `sel) u .nil $(← Term.exprToSyntax src) v)
-  addGenClaim cmd (q ++ `source) stated <| ← if split then `(fun u v => $(id `cases) ▸ Cleap.Bridge.M225Graph.graph_source $(id `opened) u v) else `(Cleap.Bridge.Graph.selGraph_iff_fixed $(id `opened))
+    addGenClaim cmd (q ++ `cases) (← `($(id `body) = $(mkCIdent way.draw) $(id `written))) (← `(rfl))
+  let (stated, proof) ← way.source q (← Term.exprToSyntax src) split
+  addGenClaim cmd (q ++ `source) stated proof
   addGenDef cmd (q ++ `graph) (← mkAppM ``KicsLean.Graph.Query #[mkApp (mkConst ``Val) nat]) (mkApp2 (mkConst ``Graph.queryN) (c `pubs) (c `body))
   addGenClaim cmd (q ++ `pubsTyped) (← `(∀ p ∈ Cleap.Bridge.Graph.NumSel.roots $(id `pubs), $(id `ctx) p = some (KicsLean.Site.data KicsLean.TypeCode.nat))) (← `(by decide))
   addGenClaim cmd (q ++ `pubsNodup) (← `((Cleap.Bridge.Graph.NumSel.roots $(id `pubs)).Nodup)) (← `(by decide))
   writeRecord q (selectionRecord q)
   Cleap.Bridge.GraphGenPair.recordRoute q .numbers
-  let unknowns := ((Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q))).map M219Reply.unknowns).getD []
-  return if split then m!"{q}: a graph with a case for each value\n{legend unknowns origins}"
-    else m!"{q}: a graph of the query as it was written, since it has {origins.length} alternatives and the search reads {M178Find.maxWays}"
+  return if split then m!"{q}: a graph with a case for each value\n{legend}"
+    else m!"{q}: a graph of the query as it was written, since it has {count} alternatives and the search reads {M178Find.maxWays}"
+
+/-- **`#m225_graph q public x y …`.** -/
+def bools : Way TermElabM where
+  cmd := cmd
+  draw := ``draw
+  legend q written := do
+    let some origins ← NegFind.read? (List (Nat × List (Option Bool))) (← mkAppM ``M219Reply.origins #[written]) | refuseG cmd m!"the alternatives of `{q}` couldn't be read"
+    let unknowns := ((Cleap.Meta.valueOrProof? (← getConstInfo (`LogicSkel ++ q))).map M219Reply.unknowns).getD []
+    return (origins.length, legend unknowns origins)
+  source q src split := do
+    let id (n : Name) : Ident := mkCIdent (q ++ n)
+    let stated ← `(∀ u v, Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) u v ↔ Cleap.Source.Total v ∧ Cleap.Bridge.Graph.Fixed $(id `sel) u .nil $src v)
+    return (stated, ← if split then `(fun u v => $(id `cases) ▸ Cleap.Bridge.M225Graph.graph_source $(id `opened) u v) else `(Cleap.Bridge.Graph.selGraph_iff_fixed $(id `opened)))
 
 syntax (name := m225Graph) "#m225_graph " ident " public " ident+ : command
 
 @[command_elab m225Graph] def elabGraph : Command.CommandElab := fun stx => Cleap.Meta.Atomic.atomically do
-  logInfo (← Command.liftTermElabM do run (← Cleap.Meta.PairGen.queryOf stx[1]) (stx[3].getArgs.map (·.getId)))
+  logInfo (← Command.liftTermElabM do write bools (← Cleap.Meta.PairGen.queryOf stx[1]) (stx[3].getArgs.map (·.getId)))
 
 end Cleap.Bridge.M225Graph
