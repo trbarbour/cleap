@@ -88,7 +88,7 @@ Otherwise nothing of this kind is left among the sums. The 259 other reasons in 
 | 30 of the 45 | 117, 261 | 5, 9 | 73, 119 |
 | 30 that are explained today | 110, 224 | 80, 242 | 79, 202 |
 
-**Over 100 ms** are six of the newly explained: `beside` 2 for 1, 5 for 3, 6 for 3, 8 for 4 and 8 for 5 (107 to 119), and `M218Client.crossed` 7 for 4 (101). Against the reason's 5 ms, `beside` is over 100 ms slower in four of them. Ten that are explained today are also over 100 ms, by the same steps as now. `scripts/m227/summary.txt` names all.
+**Over 100 ms** are six of the newly explained: `beside` 2 for 1, 5 for 3, 6 for 3, 8 for 4 and 8 for 5 (107 to 119), and `M218Client.crossed` 7 for 4 (101). Against the reason's 5 ms, all five of `beside` are over 100 ms slower, by 114 at most. Ten that are explained today are also over 100 ms, by the same steps as now. `scripts/m227/summary.txt` names all.
 
 ## 8. Recommendation
 
