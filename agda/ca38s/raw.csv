@@ -1,0 +1,260 @@
+round,request,way,elapsed ms,allocated MB
+1,"the first 100 of 371 open dense families, once",no certificates,1933.003,3767.404
+1,"the first 200 of 1114 open held-out families, once",all certificates,678.476,1231.945
+1,family 311,all certificates,22.800,40.039
+1,"the first 100 of 371 open dense families, once","CA37R, the first five",1507.076,2406.068
+1,9 blocks that all share something,"CA37R, the first five",181.165,635.081
+1,12 rings,all certificates,296.736,380.915
+1,family 311,16 certificates,27.058,40.034
+1,the ordinary limits meet: 24 blocks in 16 regions,no certificates,6.078,12.135
+1,"the first 100 of 371 open dense families, once",direct counting alone,248.133,1055.630
+1,12 rings,"CA37R, the first five",255.386,378.331
+1,"the first 200 of 1114 open held-out families, once",direct counting alone,132.602,559.894
+1,"the first 200 of 1114 open held-out families, once",16 certificates,717.433,1230.719
+1,12 rings,direct counting alone,77.765,328.584
+1,start and stop,-,0.984,0.073
+1,9 blocks that all share something,no certificates,181.281,633.884
+1,family 311,"CA37R, the first five",28.394,39.822
+1,the ordinary limits meet: 24 blocks in 16 regions,"CA37R, the first five",5.335,11.959
+1,the ordinary limits meet: 24 blocks in 16 regions,"no fours, no evidence, region by region",6.481,14.546
+1,family 311,no certificates,19.624,39.190
+1,9 blocks that all share something,direct counting alone,117.918,447.581
+1,9 blocks that all share something,16 certificates,212.307,635.485
+1,12 rings,16 certificates,286.056,380.909
+1,family 311,direct counting alone,6.372,16.868
+1,"the first 200 of 1114 open held-out families, once","no fours, no evidence, region by region",597.732,1194.571
+1,12 rings,"no fours, no evidence, region by region",222.255,409.634
+1,the ordinary limits meet: 24 blocks in 16 regions,all certificates,7.018,12.140
+1,"the first 100 of 371 open dense families, once","no fours, no evidence, region by region",1143.042,2291.503
+1,family 311,"no fours, no evidence, region by region",18.550,35.389
+1,"the first 100 of 371 open dense families, once",all certificates,1764.844,2834.838
+1,12 rings,no certificates,266.866,362.657
+1,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,5.071,12.136
+1,"the first 200 of 1114 open held-out families, once","CA37R, the first five",824.999,1216.095
+1,the ordinary limits meet: 24 blocks in 16 regions,direct counting alone,15.070,66.358
+1,"the first 100 of 371 open dense families, once",16 certificates,1474.011,2443.880
+1,"the first 200 of 1114 open held-out families, once",no certificates,698.110,1405.760
+1,9 blocks that all share something,"no fours, no evidence, region by region",180.606,541.730
+1,9 blocks that all share something,all certificates,211.125,635.491
+2,"the first 200 of 1114 open held-out families, once",16 certificates,853.686,1230.719
+2,"the first 200 of 1114 open held-out families, once","no fours, no evidence, region by region",571.078,1194.571
+2,9 blocks that all share something,"no fours, no evidence, region by region",228.361,541.730
+2,the ordinary limits meet: 24 blocks in 16 regions,"no fours, no evidence, region by region",6.737,14.546
+2,"the first 100 of 371 open dense families, once",all certificates,1841.271,2834.838
+2,the ordinary limits meet: 24 blocks in 16 regions,"CA37R, the first five",4.659,11.959
+2,"the first 100 of 371 open dense families, once",no certificates,2088.752,3767.404
+2,9 blocks that all share something,"CA37R, the first five",217.499,635.081
+2,"the first 200 of 1114 open held-out families, once",direct counting alone,127.774,559.894
+2,12 rings,"no fours, no evidence, region by region",213.013,409.634
+2,"the first 200 of 1114 open held-out families, once","CA37R, the first five",665.836,1216.095
+2,family 311,direct counting alone,7.640,16.868
+2,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,6.318,12.136
+2,9 blocks that all share something,all certificates,182.845,635.491
+2,family 311,"CA37R, the first five",20.550,39.822
+2,the ordinary limits meet: 24 blocks in 16 regions,no certificates,5.824,12.135
+2,"the first 100 of 371 open dense families, once",direct counting alone,253.917,1055.630
+2,family 311,all certificates,24.791,40.039
+2,"the first 100 of 371 open dense families, once","no fours, no evidence, region by region",1274.444,2291.503
+2,family 311,"no fours, no evidence, region by region",18.599,35.389
+2,family 311,no certificates,24.111,39.190
+2,12 rings,direct counting alone,76.252,328.584
+2,12 rings,16 certificates,253.976,380.909
+2,start and stop,-,0.716,0.073
+2,the ordinary limits meet: 24 blocks in 16 regions,all certificates,5.794,12.140
+2,9 blocks that all share something,16 certificates,181.121,635.485
+2,"the first 100 of 371 open dense families, once","CA37R, the first five",1501.012,2406.068
+2,12 rings,"CA37R, the first five",235.793,378.331
+2,12 rings,all certificates,240.344,380.915
+2,family 311,16 certificates,22.132,40.034
+2,"the first 200 of 1114 open held-out families, once",all certificates,657.133,1231.945
+2,12 rings,no certificates,210.789,362.657
+2,9 blocks that all share something,no certificates,193.730,633.884
+2,"the first 100 of 371 open dense families, once",16 certificates,1517.157,2443.880
+2,the ordinary limits meet: 24 blocks in 16 regions,direct counting alone,14.167,66.358
+2,"the first 200 of 1114 open held-out families, once",no certificates,687.472,1405.760
+2,9 blocks that all share something,direct counting alone,128.698,447.581
+3,family 311,16 certificates,21.965,40.034
+3,9 blocks that all share something,all certificates,206.392,635.491
+3,"the first 100 of 371 open dense families, once",no certificates,1842.069,3767.404
+3,the ordinary limits meet: 24 blocks in 16 regions,"no fours, no evidence, region by region",8.020,14.546
+3,12 rings,direct counting alone,72.404,328.584
+3,"the first 200 of 1114 open held-out families, once",all certificates,683.456,1231.945
+3,the ordinary limits meet: 24 blocks in 16 regions,"CA37R, the first five",7.070,11.959
+3,start and stop,-,0.709,0.073
+3,12 rings,no certificates,256.561,362.657
+3,9 blocks that all share something,direct counting alone,189.096,447.581
+3,9 blocks that all share something,"no fours, no evidence, region by region",182.753,541.730
+3,family 311,"no fours, no evidence, region by region",18.586,35.389
+3,"the first 100 of 371 open dense families, once","CA37R, the first five",1493.672,2406.068
+3,"the first 200 of 1114 open held-out families, once",direct counting alone,128.819,559.894
+3,the ordinary limits meet: 24 blocks in 16 regions,all certificates,6.549,12.140
+3,12 rings,16 certificates,245.477,380.909
+3,12 rings,"CA37R, the first five",271.257,378.331
+3,the ordinary limits meet: 24 blocks in 16 regions,no certificates,5.276,12.135
+3,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,5.066,12.136
+3,"the first 100 of 371 open dense families, once",direct counting alone,240.544,1055.630
+3,9 blocks that all share something,"CA37R, the first five",197.191,635.081
+3,the ordinary limits meet: 24 blocks in 16 regions,direct counting alone,16.959,66.358
+3,"the first 100 of 371 open dense families, once",all certificates,1789.021,2834.838
+3,"the first 200 of 1114 open held-out families, once",no certificates,711.140,1405.760
+3,12 rings,all certificates,257.689,380.915
+3,9 blocks that all share something,16 certificates,196.341,635.485
+3,12 rings,"no fours, no evidence, region by region",213.733,409.634
+3,"the first 200 of 1114 open held-out families, once","CA37R, the first five",760.605,1216.095
+3,family 311,"CA37R, the first five",21.010,39.822
+3,family 311,no certificates,22.055,39.190
+3,9 blocks that all share something,no certificates,194.566,633.884
+3,family 311,direct counting alone,6.748,16.868
+3,"the first 100 of 371 open dense families, once","no fours, no evidence, region by region",1220.499,2291.503
+3,"the first 200 of 1114 open held-out families, once",16 certificates,709.799,1230.719
+3,family 311,all certificates,23.688,40.039
+3,"the first 100 of 371 open dense families, once",16 certificates,1665.560,2443.880
+3,"the first 200 of 1114 open held-out families, once","no fours, no evidence, region by region",556.168,1194.571
+4,family 311,16 certificates,25.645,40.034
+4,the ordinary limits meet: 24 blocks in 16 regions,"CA37R, the first five",6.561,11.959
+4,"the first 200 of 1114 open held-out families, once",direct counting alone,136.420,559.894
+4,12 rings,"CA37R, the first five",252.667,378.331
+4,12 rings,direct counting alone,114.689,328.584
+4,"the first 100 of 371 open dense families, once",16 certificates,2013.289,2443.880
+4,"the first 200 of 1114 open held-out families, once",no certificates,730.898,1405.760
+4,9 blocks that all share something,no certificates,183.646,633.884
+4,start and stop,-,1.172,0.073
+4,"the first 100 of 371 open dense families, once",direct counting alone,253.734,1055.630
+4,family 311,"no fours, no evidence, region by region",18.324,35.389
+4,9 blocks that all share something,"CA37R, the first five",199.751,635.081
+4,the ordinary limits meet: 24 blocks in 16 regions,direct counting alone,19.551,66.358
+4,"the first 200 of 1114 open held-out families, once","CA37R, the first five",676.267,1216.095
+4,"the first 100 of 371 open dense families, once","CA37R, the first five",1523.773,2406.068
+4,family 311,all certificates,22.874,40.039
+4,12 rings,no certificates,207.638,362.657
+4,"the first 100 of 371 open dense families, once","no fours, no evidence, region by region",1183.082,2291.503
+4,"the first 100 of 371 open dense families, once",no certificates,1843.433,3767.404
+4,"the first 200 of 1114 open held-out families, once","no fours, no evidence, region by region",558.442,1194.571
+4,"the first 200 of 1114 open held-out families, once",16 certificates,827.517,1230.719
+4,family 311,direct counting alone,6.168,16.868
+4,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,6.790,12.136
+4,12 rings,all certificates,340.958,380.915
+4,"the first 100 of 371 open dense families, once",all certificates,2071.735,2834.838
+4,"the first 200 of 1114 open held-out families, once",all certificates,906.044,1231.945
+4,9 blocks that all share something,"no fours, no evidence, region by region",208.606,541.730
+4,family 311,no certificates,26.011,39.190
+4,12 rings,"no fours, no evidence, region by region",216.139,409.634
+4,12 rings,16 certificates,305.741,380.909
+4,9 blocks that all share something,direct counting alone,126.031,447.581
+4,the ordinary limits meet: 24 blocks in 16 regions,no certificates,5.623,12.135
+4,9 blocks that all share something,all certificates,196.526,635.491
+4,family 311,"CA37R, the first five",25.584,39.822
+4,the ordinary limits meet: 24 blocks in 16 regions,all certificates,8.863,12.140
+4,the ordinary limits meet: 24 blocks in 16 regions,"no fours, no evidence, region by region",6.667,14.546
+4,9 blocks that all share something,16 certificates,190.649,635.485
+5,family 311,all certificates,22.635,40.039
+5,the ordinary limits meet: 24 blocks in 16 regions,all certificates,9.338,12.140
+5,9 blocks that all share something,16 certificates,226.134,635.485
+5,"the first 200 of 1114 open held-out families, once","CA37R, the first five",736.038,1216.095
+5,12 rings,"no fours, no evidence, region by region",225.178,409.634
+5,family 311,16 certificates,27.165,40.034
+5,the ordinary limits meet: 24 blocks in 16 regions,no certificates,5.223,12.135
+5,9 blocks that all share something,all certificates,193.411,635.491
+5,12 rings,all certificates,360.076,380.915
+5,"the first 200 of 1114 open held-out families, once","no fours, no evidence, region by region",562.839,1194.571
+5,"the first 200 of 1114 open held-out families, once",16 certificates,714.562,1230.719
+5,"the first 100 of 371 open dense families, once","no fours, no evidence, region by region",1183.465,2291.503
+5,9 blocks that all share something,"CA37R, the first five",185.745,635.081
+5,"the first 100 of 371 open dense families, once","CA37R, the first five",1490.279,2406.068
+5,"the first 100 of 371 open dense families, once",direct counting alone,256.517,1055.630
+5,family 311,"no fours, no evidence, region by region",20.876,35.389
+5,12 rings,no certificates,218.125,362.657
+5,family 311,direct counting alone,6.890,16.868
+5,the ordinary limits meet: 24 blocks in 16 regions,"no fours, no evidence, region by region",6.485,14.546
+5,start and stop,-,0.612,0.073
+5,"the first 200 of 1114 open held-out families, once",direct counting alone,135.694,559.894
+5,family 311,"CA37R, the first five",25.513,39.822
+5,"the first 200 of 1114 open held-out families, once",all certificates,713.143,1231.945
+5,"the first 200 of 1114 open held-out families, once",no certificates,682.620,1405.760
+5,9 blocks that all share something,"no fours, no evidence, region by region",186.276,541.730
+5,9 blocks that all share something,direct counting alone,143.342,447.581
+5,the ordinary limits meet: 24 blocks in 16 regions,direct counting alone,19.940,66.358
+5,9 blocks that all share something,no certificates,192.918,633.884
+5,"the first 100 of 371 open dense families, once",all certificates,1837.565,2834.838
+5,the ordinary limits meet: 24 blocks in 16 regions,"CA37R, the first five",6.313,11.959
+5,"the first 100 of 371 open dense families, once",16 certificates,1862.720,2443.880
+5,12 rings,"CA37R, the first five",245.394,378.331
+5,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,7.020,12.136
+5,family 311,no certificates,19.178,39.190
+5,12 rings,direct counting alone,74.907,328.584
+5,"the first 100 of 371 open dense families, once",no certificates,1994.810,3767.404
+5,12 rings,16 certificates,520.461,380.909
+6,9 blocks that all share something,direct counting alone,121.575,447.581
+6,"the first 200 of 1114 open held-out families, once","no fours, no evidence, region by region",667.202,1194.571
+6,9 blocks that all share something,"CA37R, the first five",200.421,635.081
+6,family 311,all certificates,26.513,40.039
+6,"the first 200 of 1114 open held-out families, once",no certificates,722.716,1405.760
+6,start and stop,-,1.043,0.073
+6,"the first 200 of 1114 open held-out families, once",all certificates,712.432,1231.945
+6,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,5.014,12.136
+6,family 311,direct counting alone,8.819,16.868
+6,family 311,16 certificates,23.512,40.034
+6,the ordinary limits meet: 24 blocks in 16 regions,direct counting alone,21.622,66.358
+6,the ordinary limits meet: 24 blocks in 16 regions,"no fours, no evidence, region by region",7.268,14.546
+6,"the first 100 of 371 open dense families, once","no fours, no evidence, region by region",1651.817,2291.503
+6,"the first 100 of 371 open dense families, once",all certificates,1740.930,2834.838
+6,9 blocks that all share something,all certificates,250.361,635.491
+6,"the first 100 of 371 open dense families, once",no certificates,1802.625,3767.404
+6,12 rings,16 certificates,344.547,380.909
+6,"the first 200 of 1114 open held-out families, once",direct counting alone,134.388,559.894
+6,family 311,"CA37R, the first five",28.063,39.822
+6,family 311,"no fours, no evidence, region by region",19.477,35.389
+6,"the first 200 of 1114 open held-out families, once",16 certificates,686.437,1230.719
+6,the ordinary limits meet: 24 blocks in 16 regions,"CA37R, the first five",8.196,11.959
+6,"the first 100 of 371 open dense families, once",16 certificates,1582.328,2443.880
+6,12 rings,"no fours, no evidence, region by region",269.780,409.634
+6,12 rings,no certificates,240.458,362.657
+6,"the first 100 of 371 open dense families, once",direct counting alone,280.155,1055.630
+6,12 rings,direct counting alone,101.255,328.584
+6,family 311,no certificates,19.768,39.190
+6,"the first 200 of 1114 open held-out families, once","CA37R, the first five",723.359,1216.095
+6,the ordinary limits meet: 24 blocks in 16 regions,no certificates,6.366,12.135
+6,9 blocks that all share something,no certificates,245.803,633.884
+6,the ordinary limits meet: 24 blocks in 16 regions,all certificates,5.958,12.140
+6,"the first 100 of 371 open dense families, once","CA37R, the first five",1493.451,2406.068
+6,9 blocks that all share something,16 certificates,267.983,635.485
+6,12 rings,all certificates,279.797,380.915
+6,12 rings,"CA37R, the first five",268.771,378.331
+6,9 blocks that all share something,"no fours, no evidence, region by region",210.108,541.730
+7,the ordinary limits meet: 24 blocks in 16 regions,no certificates,5.963,12.135
+7,"the first 100 of 371 open dense families, once",16 certificates,1592.217,2443.880
+7,12 rings,"CA37R, the first five",238.975,378.331
+7,"the first 200 of 1114 open held-out families, once",16 certificates,717.684,1230.719
+7,"the first 200 of 1114 open held-out families, once",all certificates,793.462,1231.945
+7,"the first 200 of 1114 open held-out families, once",direct counting alone,141.094,559.894
+7,"the first 100 of 371 open dense families, once","no fours, no evidence, region by region",1215.309,2291.503
+7,family 311,direct counting alone,7.259,16.868
+7,"the first 200 of 1114 open held-out families, once","CA37R, the first five",695.676,1216.095
+7,family 311,all certificates,22.637,40.039
+7,9 blocks that all share something,"CA37R, the first five",258.418,635.081
+7,12 rings,all certificates,252.974,380.915
+7,"the first 200 of 1114 open held-out families, once",no certificates,748.272,1405.760
+7,family 311,"CA37R, the first five",20.771,39.822
+7,the ordinary limits meet: 24 blocks in 16 regions,"no fours, no evidence, region by region",9.876,14.546
+7,the ordinary limits meet: 24 blocks in 16 regions,direct counting alone,20.723,66.358
+7,"the first 100 of 371 open dense families, once","CA37R, the first five",1605.788,2406.068
+7,the ordinary limits meet: 24 blocks in 16 regions,16 certificates,6.722,12.136
+7,family 311,"no fours, no evidence, region by region",19.198,35.389
+7,the ordinary limits meet: 24 blocks in 16 regions,all certificates,7.863,12.140
+7,9 blocks that all share something,all certificates,224.387,635.491
+7,9 blocks that all share something,16 certificates,203.395,635.485
+7,family 311,16 certificates,21.134,40.034
+7,"the first 100 of 371 open dense families, once",all certificates,1922.089,2834.838
+7,12 rings,"no fours, no evidence, region by region",205.225,409.634
+7,9 blocks that all share something,"no fours, no evidence, region by region",170.578,541.730
+7,start and stop,-,1.117,0.073
+7,12 rings,direct counting alone,66.122,328.584
+7,12 rings,no certificates,200.135,362.657
+7,"the first 100 of 371 open dense families, once",direct counting alone,246.123,1055.630
+7,12 rings,16 certificates,263.993,380.909
+7,9 blocks that all share something,direct counting alone,117.954,447.581
+7,9 blocks that all share something,no certificates,216.667,633.884
+7,"the first 100 of 371 open dense families, once",no certificates,1774.863,3767.404
+7,family 311,no certificates,21.110,39.190
+7,the ordinary limits meet: 24 blocks in 16 regions,"CA37R, the first five",8.682,11.959
+7,"the first 200 of 1114 open held-out families, once","no fours, no evidence, region by region",600.004,1194.571

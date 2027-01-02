@@ -1,0 +1,11 @@
+# Step REP206 (doc/TASK-LEAN-AFTER-1635.md, REP206): two absent lists, four fields contained in five, for six fields.
+Cleap/Tests/REP206Five.lean
+Cleap/Tests/REP206Lessons.lean
+Cleap/Tests/REP206Part0.lean
+Cleap/Tests/REP206Part1.lean
+Cleap/Tests/REP206Part2.lean
+Cleap/Tests/REP206Part3.lean
+Cleap/Tests/REP206Part4.lean
+Cleap/Tests/REP206Part5.lean
+Cleap/Tests/REP206Part6.lean
+Cleap/Tests/REP206Search.lean

@@ -1,0 +1,7 @@
+clients/CA38M/Kind.agda
+clients/CA38M/Shorter.agda
+clients/CA38M/Zeros.agda
+clients/CA38M/Gap.agda
+clients/CA38M/Kinds.agda
+clients/CA38M/Tight.agda
+clients/CA38M/Controls.agda

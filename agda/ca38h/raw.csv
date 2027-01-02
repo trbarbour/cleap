@@ -1,0 +1,197 @@
+round,input,way,elapsed ms,allocated MB
+1,"12 rings, after the client with credit 100",with the ledger,50.118,65.952
+1,"12 rings, answers given",all zeros,20.233,34.257
+1,"64 blocks that share nothing, answers given",no answer,17.908,62.863
+1,"64 blocks that share nothing, answers given",CA37G,14.413,56.013
+1,"12 rings, after the client with credit 0",with the ledger,15.064,30.572
+1,"12 fives in which four share something, after the client with all it wants",with the ledger,97.761,153.160
+1,"12 rings, after the client with credit 100",CA37G,46.862,114.126
+1,"12 rings, answers given",CA37G,16.155,65.512
+1,"9 blocks that all share something, after the client with credit 60",with the ledger,28.815,95.741
+1,"12 rings, answers given","all zeros, and a false 0 beside each other answer",23.693,38.143
+1,"the same with long hidden names, after the client with all it wants",with the ledger,249.094,1205.366
+1,"12 rings, after the client with all it wants",with the ledger,50.415,82.479
+1,"9 blocks that all share something, answers given",CA37G,26.126,89.456
+1,"12 fives in which four share something, after the client with all it wants",CA37G,106.906,212.387
+1,start and stop,-,0.611,0.073
+1,"12 rings, answers given",no answer,18.198,68.798
+1,"12 rings, answers given",20 zeros,19.207,68.095
+1,"16 fours with a common triple, after the client with all it wants",CA37G,12.550,29.775
+1,"9 blocks that all share something, after the client with credit 60",CA37G,27.218,93.175
+1,"12 rings, answers given","all zeros, other order",20.708,34.257
+1,"64 blocks that share nothing, answers given",all zeros,42.111,52.395
+1,"12 rings, after the client with all it wants",CA37G,59.805,131.087
+1,"12 rings, after the client with credit 0",CA37G,24.620,78.994
+1,"9 blocks that all share something, answers given",no answer,27.052,90.010
+1,"16 fours with a common triple, after the client with all it wants",with the ledger,12.045,24.394
+1,"the same with long hidden names, after the client with all it wants",CA37G,248.559,1210.755
+1,"64 blocks that share nothing, answers given",100 zeros,19.197,61.920
+1,"9 blocks that all share something, answers given","36 positive answers, and a false 0 beside each",26.936,90.219
+2,"64 blocks that share nothing, answers given",all zeros,41.421,52.395
+2,"12 rings, after the client with credit 0",CA37G,23.405,78.994
+2,"12 rings, after the client with credit 0",with the ledger,14.895,30.572
+2,"64 blocks that share nothing, answers given",no answer,18.092,62.863
+2,"the same with long hidden names, after the client with all it wants",CA37G,249.813,1210.755
+2,"12 rings, after the client with all it wants",CA37G,59.946,131.087
+2,"9 blocks that all share something, answers given",CA37G,25.785,89.456
+2,"16 fours with a common triple, after the client with all it wants",CA37G,12.721,29.775
+2,"12 fives in which four share something, after the client with all it wants",with the ledger,95.940,153.160
+2,"12 rings, after the client with all it wants",with the ledger,50.794,82.479
+2,"64 blocks that share nothing, answers given",100 zeros,25.729,61.920
+2,"9 blocks that all share something, answers given",no answer,29.391,90.010
+2,"9 blocks that all share something, after the client with credit 60",CA37G,28.041,93.175
+2,"16 fours with a common triple, after the client with all it wants",with the ledger,11.888,24.394
+2,"12 rings, answers given",all zeros,20.430,34.257
+2,"the same with long hidden names, after the client with all it wants",with the ledger,247.792,1205.366
+2,"9 blocks that all share something, answers given","36 positive answers, and a false 0 beside each",26.472,90.219
+2,"12 rings, answers given","all zeros, other order",20.013,34.257
+2,"12 rings, answers given",no answer,17.824,68.798
+2,"9 blocks that all share something, after the client with credit 60",with the ledger,28.396,95.741
+2,"12 fives in which four share something, after the client with all it wants",CA37G,106.615,212.387
+2,"12 rings, after the client with credit 100",with the ledger,39.914,65.952
+2,"64 blocks that share nothing, answers given",CA37G,14.637,56.013
+2,start and stop,-,0.720,0.073
+2,"12 rings, answers given",CA37G,16.225,65.512
+2,"12 rings, answers given",20 zeros,18.860,68.095
+2,"12 rings, answers given","all zeros, and a false 0 beside each other answer",24.219,38.143
+2,"12 rings, after the client with credit 100",CA37G,47.189,114.126
+3,"12 fives in which four share something, after the client with all it wants",CA37G,107.312,212.387
+3,"12 rings, answers given",all zeros,20.654,34.257
+3,"12 rings, answers given",20 zeros,19.240,68.095
+3,"12 rings, after the client with credit 100",with the ledger,39.892,65.952
+3,"the same with long hidden names, after the client with all it wants",CA37G,247.934,1210.755
+3,"12 rings, answers given","all zeros, other order",20.688,34.257
+3,"12 rings, answers given",CA37G,16.145,65.512
+3,"12 rings, answers given","all zeros, and a false 0 beside each other answer",23.838,38.143
+3,"64 blocks that share nothing, answers given",100 zeros,18.526,61.920
+3,"12 rings, after the client with credit 0",with the ledger,15.363,30.572
+3,start and stop,-,0.549,0.073
+3,"9 blocks that all share something, answers given",CA37G,25.711,89.456
+3,"12 fives in which four share something, after the client with all it wants",with the ledger,96.995,153.160
+3,"12 rings, answers given",no answer,18.030,68.798
+3,"12 rings, after the client with credit 100",CA37G,47.174,114.126
+3,"9 blocks that all share something, after the client with credit 60",CA37G,27.384,93.175
+3,"9 blocks that all share something, answers given","36 positive answers, and a false 0 beside each",26.693,90.219
+3,"64 blocks that share nothing, answers given",all zeros,41.246,52.395
+3,"9 blocks that all share something, after the client with credit 60",with the ledger,27.773,95.741
+3,"16 fours with a common triple, after the client with all it wants",CA37G,13.136,29.775
+3,"16 fours with a common triple, after the client with all it wants",with the ledger,12.175,24.394
+3,"the same with long hidden names, after the client with all it wants",with the ledger,250.805,1205.366
+3,"12 rings, after the client with all it wants",CA37G,67.345,131.087
+3,"12 rings, after the client with credit 0",CA37G,24.886,78.994
+3,"64 blocks that share nothing, answers given",CA37G,14.495,56.013
+3,"9 blocks that all share something, answers given",no answer,26.966,90.010
+3,"64 blocks that share nothing, answers given",no answer,18.175,62.863
+3,"12 rings, after the client with all it wants",with the ledger,50.973,82.479
+4,"12 fives in which four share something, after the client with all it wants",CA37G,106.733,212.387
+4,"16 fours with a common triple, after the client with all it wants",CA37G,12.980,29.775
+4,"12 rings, after the client with credit 100",CA37G,47.705,114.126
+4,"9 blocks that all share something, answers given","36 positive answers, and a false 0 beside each",26.229,90.219
+4,"the same with long hidden names, after the client with all it wants",with the ledger,250.868,1205.366
+4,"12 rings, answers given",CA37G,16.101,65.512
+4,"12 rings, after the client with credit 100",with the ledger,39.261,65.952
+4,"12 rings, after the client with credit 0",with the ledger,15.181,30.572
+4,"12 rings, answers given","all zeros, and a false 0 beside each other answer",24.095,38.143
+4,start and stop,-,0.688,0.073
+4,"64 blocks that share nothing, answers given",CA37G,14.181,56.013
+4,"64 blocks that share nothing, answers given",100 zeros,18.854,61.920
+4,"12 rings, after the client with credit 0",CA37G,23.842,78.994
+4,"64 blocks that share nothing, answers given",no answer,18.167,62.863
+4,"12 fives in which four share something, after the client with all it wants",with the ledger,98.813,153.160
+4,"9 blocks that all share something, after the client with credit 60",CA37G,27.259,93.175
+4,"12 rings, after the client with all it wants",CA37G,59.855,131.087
+4,"9 blocks that all share something, answers given",CA37G,25.957,89.456
+4,"12 rings, answers given","all zeros, other order",20.603,34.257
+4,"9 blocks that all share something, answers given",no answer,26.608,90.010
+4,"16 fours with a common triple, after the client with all it wants",with the ledger,12.020,24.394
+4,"12 rings, answers given",20 zeros,19.191,68.095
+4,"12 rings, answers given",all zeros,20.442,34.257
+4,"12 rings, answers given",no answer,18.331,68.798
+4,"64 blocks that share nothing, answers given",all zeros,41.358,52.395
+4,"the same with long hidden names, after the client with all it wants",CA37G,254.769,1210.755
+4,"9 blocks that all share something, after the client with credit 60",with the ledger,27.825,95.741
+4,"12 rings, after the client with all it wants",with the ledger,51.294,82.479
+5,"12 rings, answers given","all zeros, other order",20.507,34.257
+5,"12 fives in which four share something, after the client with all it wants",with the ledger,100.541,153.160
+5,"9 blocks that all share something, answers given","36 positive answers, and a false 0 beside each",27.063,90.219
+5,"the same with long hidden names, after the client with all it wants",CA37G,258.914,1210.755
+5,"9 blocks that all share something, answers given",no answer,31.598,90.010
+5,"12 rings, answers given","all zeros, and a false 0 beside each other answer",24.725,38.143
+5,"12 rings, answers given",no answer,18.274,68.798
+5,start and stop,-,0.658,0.073
+5,"9 blocks that all share something, after the client with credit 60",with the ledger,28.482,95.741
+5,"12 fives in which four share something, after the client with all it wants",CA37G,107.795,212.387
+5,"12 rings, after the client with credit 0",CA37G,23.888,78.994
+5,"12 rings, after the client with all it wants",CA37G,60.061,131.087
+5,"12 rings, after the client with credit 100",CA37G,47.992,114.126
+5,"9 blocks that all share something, answers given",CA37G,25.907,89.456
+5,"12 rings, answers given",all zeros,21.239,34.257
+5,"12 rings, answers given",CA37G,16.631,65.512
+5,"12 rings, after the client with all it wants",with the ledger,51.538,82.479
+5,"64 blocks that share nothing, answers given",100 zeros,19.098,61.920
+5,"12 rings, answers given",20 zeros,19.536,68.095
+5,"the same with long hidden names, after the client with all it wants",with the ledger,251.330,1205.366
+5,"64 blocks that share nothing, answers given",no answer,17.878,62.863
+5,"64 blocks that share nothing, answers given",all zeros,41.779,52.395
+5,"16 fours with a common triple, after the client with all it wants",CA37G,12.811,29.775
+5,"16 fours with a common triple, after the client with all it wants",with the ledger,11.816,24.394
+5,"12 rings, after the client with credit 0",with the ledger,15.910,30.572
+5,"9 blocks that all share something, after the client with credit 60",CA37G,27.574,93.175
+5,"64 blocks that share nothing, answers given",CA37G,14.313,56.013
+5,"12 rings, after the client with credit 100",with the ledger,38.955,65.952
+6,"64 blocks that share nothing, answers given",no answer,18.133,62.863
+6,"12 rings, answers given",all zeros,20.882,34.257
+6,"12 rings, after the client with credit 0",with the ledger,15.445,30.572
+6,"12 rings, answers given",CA37G,16.285,65.512
+6,"12 fives in which four share something, after the client with all it wants",with the ledger,97.860,153.160
+6,"12 rings, after the client with credit 0",CA37G,23.493,78.994
+6,start and stop,-,0.610,0.073
+6,"12 rings, after the client with credit 100",with the ledger,39.006,65.952
+6,"64 blocks that share nothing, answers given",100 zeros,18.747,61.920
+6,"64 blocks that share nothing, answers given",CA37G,14.249,56.013
+6,"the same with long hidden names, after the client with all it wants",CA37G,252.113,1210.755
+6,"16 fours with a common triple, after the client with all it wants",with the ledger,11.991,24.394
+6,"9 blocks that all share something, answers given",CA37G,26.408,89.456
+6,"12 rings, answers given","all zeros, and a false 0 beside each other answer",24.226,38.143
+6,"12 fives in which four share something, after the client with all it wants",CA37G,109.532,212.387
+6,"the same with long hidden names, after the client with all it wants",with the ledger,256.052,1205.366
+6,"12 rings, after the client with credit 100",CA37G,47.648,114.126
+6,"12 rings, after the client with all it wants",with the ledger,52.089,82.479
+6,"9 blocks that all share something, answers given","36 positive answers, and a false 0 beside each",26.781,90.219
+6,"16 fours with a common triple, after the client with all it wants",CA37G,13.113,29.775
+6,"9 blocks that all share something, answers given",no answer,27.522,90.010
+6,"9 blocks that all share something, after the client with credit 60",CA37G,27.769,93.175
+6,"9 blocks that all share something, after the client with credit 60",with the ledger,28.297,95.741
+6,"12 rings, after the client with all it wants",CA37G,60.094,131.087
+6,"64 blocks that share nothing, answers given",all zeros,41.238,52.395
+6,"12 rings, answers given",20 zeros,19.539,68.095
+6,"12 rings, answers given","all zeros, other order",20.424,34.257
+6,"12 rings, answers given",no answer,18.309,68.798
+7,"16 fours with a common triple, after the client with all it wants",with the ledger,11.859,24.394
+7,"12 rings, after the client with credit 100",with the ledger,39.267,65.952
+7,"the same with long hidden names, after the client with all it wants",with the ledger,252.653,1205.366
+7,"12 rings, answers given","all zeros, and a false 0 beside each other answer",24.418,38.143
+7,"12 rings, after the client with credit 0",CA37G,23.697,78.994
+7,"12 rings, after the client with credit 0",with the ledger,15.735,30.572
+7,"12 rings, answers given",20 zeros,19.483,68.095
+7,"12 rings, after the client with credit 100",CA37G,47.059,114.126
+7,"the same with long hidden names, after the client with all it wants",CA37G,251.497,1210.755
+7,"12 rings, answers given",all zeros,20.987,34.257
+7,"9 blocks that all share something, answers given","36 positive answers, and a false 0 beside each",26.446,90.219
+7,"12 rings, answers given",no answer,18.247,68.798
+7,"12 rings, after the client with all it wants",with the ledger,51.550,82.479
+7,start and stop,-,0.709,0.073
+7,"9 blocks that all share something, answers given",CA37G,25.912,89.456
+7,"12 rings, answers given",CA37G,16.233,65.512
+7,"64 blocks that share nothing, answers given",no answer,18.453,62.863
+7,"9 blocks that all share something, after the client with credit 60",CA37G,27.108,93.175
+7,"64 blocks that share nothing, answers given",CA37G,14.269,56.013
+7,"64 blocks that share nothing, answers given",all zeros,41.495,52.395
+7,"12 rings, answers given","all zeros, other order",20.952,34.257
+7,"9 blocks that all share something, after the client with credit 60",with the ledger,28.074,95.741
+7,"64 blocks that share nothing, answers given",100 zeros,19.310,61.920
+7,"12 fives in which four share something, after the client with all it wants",CA37G,110.189,212.387
+7,"12 fives in which four share something, after the client with all it wants",with the ledger,100.697,153.160
+7,"9 blocks that all share something, answers given",no answer,26.706,90.010
+7,"12 rings, after the client with all it wants",CA37G,59.411,131.087
+7,"16 fours with a common triple, after the client with all it wants",CA37G,13.339,29.775

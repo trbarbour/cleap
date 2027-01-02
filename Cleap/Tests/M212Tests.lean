@@ -50,7 +50,7 @@ def limited {α : Type} (thousand : Nat) : MetaM α → MetaM α := withTheReade
 def parts (r : Allowance) (thousand : Nat) (e : Term) : TermElabM Unit := do
   let a ← NegShow.ask e NegFind.findCmd
   let notes ← IO.mkRef #[]
-  let reply ← fresh <| limited thousand <| respond r (fun c => notes.modify (·.push (c.piece, c.ended))) a
+  let reply ← fresh <| limited thousand <| respond r.rule (fun c => notes.modify (·.push (c.piece, c.ended))) a
   let told := (← notes.get).toList.filter fun (p, _) => match p with | .single _ | .search (_ + 1) => false | _ => true
   logInfo ("\n".intercalate (told.map (fun (p, s) => s!"{(repr p).pretty.replace "Cleap.Bridge.M197Found.Piece." ""}: {s}") ++ (reply.text.splitOn "\n").filter (·.startsWith "has a result")))
 
@@ -105,7 +105,7 @@ reply 0: interrupted; both stopped, the table while its reply was read; both sto
 evidence 0: interrupted; both stopped, the table while the parts of its reply were checked; both stopped, the table while the parts of its reply were checked
 -/
 #guard_msgs in
-run_elab do outcomes (fun a watch => do resetCache; limited 12000 (respond share (fun _ => pure ()) a (watch := watch))) (← `(fall.replyAny (Request.any (fall.input 1)) runF)) [(.search, 0), (.check, 0), (.settle, 0), (.reply, 0), (.evidence, 0)]
+run_elab do outcomes (fun a watch => do resetCache; limited 12000 (respond share.rule (fun _ => pure ()) a (watch := watch))) (← `(fall.replyAny (Request.any (fall.input 1)) runF)) [(.search, 0), (.check, 0), (.settle, 0), (.reply, 0), (.evidence, 0)]
 
 /-! ## The second reading
 

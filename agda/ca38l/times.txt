@@ -1,0 +1,40 @@
+limits: 60 s, heap 2g; Agda's own GHC flags and -rtsopts; one warm-up, then 7 rounds, interleaved; none of them stopped or skipped
+the whole process, reading and printing included; `live` is the largest seen in one more run with -G1 -A64k -F0.1
+request | way | elapsed ms: median (range) | allocated MB | live MB
+start and stop | - | 0.68 (0.62-1.03) | 0.07 | 0.05
+12 regions, one probe for each | in rotation, a look after each solve, tested anew | 800.53 (772.08-813.74) | 777.04 | 1.99
+12 regions, one probe for each | in rotation, a look after each solve, carried, glance | 402.99 (383.21-408.87) | 689.02 | 2.00
+12 regions, one probe for each | in rotation, a look after each solve, carried, sweep | 433.42 (413.59-448.38) | 690.14 | 2.00
+12 regions, one probe for each | in rotation, a look after each solve, no test, all queues | 394.64 (366.80-402.43) | 687.82 | 2.00
+12 regions, one probe for each | in rotation, a look after each 16 solves, tested anew | 407.77 (391.09-518.00) | 590.46 | 1.98
+12 regions, one probe for each | in rotation, a look after each 16 solves, carried, glance | 380.44 (357.72-383.80) | 585.41 | 1.98
+12 regions, one probe for each | in rotation, a look after each 16 solves, no test, all queues | 382.39 (361.32-431.21) | 585.06 | 1.98
+12 regions, one probe for each | in rotation, one look in the end, tested anew | 382.51 (368.94-385.08) | 581.23 | 1.98
+12 regions, one probe for each | in rotation, one look in the end, carried, glance | 387.47 (374.90-416.51) | 581.24 | 1.99
+12 regions, one probe for each | in rotation, one look in the end, no test, all queues | 372.54 (369.33-392.84) | 580.90 | 1.99
+12 regions, one probe for each | the regions alone, in rotation, a look after each solve, tested anew | 2034.11 (1952.05-2103.70) | 2070.96 | 1.99
+12 regions, one probe for each | the regions alone, in rotation, a look after each solve, carried, glance | 1692.80 (1592.50-1724.99) | 1982.88 | 2.00
+12 regions, one probe for each | the regions alone, in rotation, a look after each solve, no test, all queues | 1680.38 (1629.10-1743.58) | 1981.90 | 1.99
+the same mixed ones, and one that is blocked | in rotation, a look after each solve, tested anew | 1853.10 (1746.85-1897.85) | 1985.28 | 2.95
+the same mixed ones, and one that is blocked | in rotation, a look after each solve, carried, glance | 1123.05 (1060.47-1142.12) | 1845.66 | 2.95
+the same mixed ones, and one that is blocked | in rotation, a look after each solve, carried, sweep | 1187.70 (1126.61-1212.94) | 1848.73 | 2.95
+the same mixed ones, and one that is blocked | in rotation, a look after each solve, no test, all queues | 1114.74 (1062.21-1170.33) | 1844.54 | 2.95
+the same mixed ones, and one that is blocked | in rotation, a look after each 16 solves, tested anew | 1135.72 (1063.88-1233.30) | 1763.32 | 2.94
+the same mixed ones, and one that is blocked | in rotation, a look after each 16 solves, carried, glance | 1103.17 (1036.27-1132.93) | 1755.92 | 2.94
+the same mixed ones, and one that is blocked | in rotation, a look after each 16 solves, no test, all queues | 1102.82 (1025.90-1156.72) | 1754.84 | 2.94
+the same mixed ones, and one that is blocked | in rotation, one look in the end, tested anew | 1079.71 (1025.49-1154.25) | 1719.74 | 2.93
+the same mixed ones, and one that is blocked | in rotation, one look in the end, carried, glance | 1077.51 (1026.77-1123.85) | 1719.82 | 2.93
+the same mixed ones, and one that is blocked | in rotation, one look in the end, no test, all queues | 1063.10 (1019.37-1088.15) | 1718.79 | 2.93
+the same mixed ones, and one that is blocked | the regions alone, in rotation, a look after each solve, tested anew | 3794.95 (3631.57-3917.46) | 3720.75 | 2.95
+the same mixed ones, and one that is blocked | the regions alone, in rotation, a look after each solve, carried, glance | 3145.65 (3064.90-3276.92) | 3594.12 | 2.95
+the same mixed ones, and one that is blocked | the regions alone, in rotation, a look after each solve, no test, all queues | 3143.62 (3065.84-3221.88) | 3592.48 | 2.95
+14 + 13 + 13 planes | in rotation, a look after each 16 solves, tested anew | 6022.39 (5776.90-6129.49) | 1524.14 | 0.98
+14 + 13 + 13 planes | in rotation, a look after each 16 solves, carried, glance | 1064.94 (993.52-1078.81) | 963.67 | 1.56
+14 + 13 + 13 planes | in rotation, a look after each 16 solves, carried, sweep | 1707.92 (1621.20-1894.00) | 996.72 | 1.78
+14 + 13 + 13 planes | in rotation, a look after each 16 solves, no test, all queues | 8181.39 (7707.54-8313.49) | 2680.50 | 1.86
+14 + 13 + 13 planes | in rotation, a look after each 16 solves, no test, two queues or more | 1025.17 (971.71-1061.61) | 958.24 | 0.96
+14 + 13 + 13 planes | in rotation, one look in the end, tested anew | 1080.40 (1031.72-1129.91) | 872.94 | 0.88
+14 + 13 + 13 planes | in rotation, one look in the end, carried, glance | 1042.36 (1018.96-1052.33) | 869.12 | 0.98
+14 + 13 + 13 planes | in rotation, one look in the end, carried, sweep | 1027.87 (986.26-1039.67) | 869.16 | 1.01
+14 + 13 + 13 planes | in rotation, one look in the end, no test, all queues | 1093.74 (1042.21-1105.70) | 881.45 | 1.75
+14 + 13 + 13 planes | in rotation, one look in the end, no test, two queues or more | 1012.56 (969.65-1042.61) | 865.36 | 0.87

@@ -6,6 +6,20 @@ The example asks how to pay four units using at most four ones and two twos. Pre
 
 [Project status and outlook](CA-OUTLOOK.md) · [Source program](../agda/clients/CA11H/Workload.agda) · [Expected outputs](../agda/ca11h/vectors.txt)
 
+## A short first session, and the way back
+
+Step 1 is a whole first session. It ends with one printed answer, and you can stop there. The later steps are for other days, each in the same copy of the source.
+
+| Session | Run | It worked if |
+| --- | --- | --- |
+| First | [Step 1](#1-build-one-example), both blocks | The last line is `exhausted (4,0) (2,1) (0,2)` |
+| Every return | [The one command](#stop-and-return-another-day) that opens your copy again | The prompt begins with `[nix-shell` |
+| Second, without any building | [Step 2](#2-read-a-request-and-change-the-fuel) and [step 3](#3-make-a-plausible-mistake) | Your lines equal the printed ones |
+| Third | [Step 4](#4-ask-agda-to-check-your-prediction), then [step 5](#5-change-the-denomination-and-rebuild) to its last block, which restores the program | Agda is silent where the text says so, and refuses what it should |
+| Later | [Step 6](#6-write-a-problem-of-your-own), your own problem, then [step 7](#7-stop-a-search-and-go-on-later), saved searches | As in the second |
+
+Step 7 ends with [the recovery exercise](#recover-after-a-stop), for a search that you saved and continue later. It needs the program from earlier in step 7. Steps 8 to 10 are optional.
+
 ## 1. Build one example
 
 Use Bash on x86-64 Linux with Git, tar and Nix providing `nix-shell`. NixOS is a good fit. Use a machine that can obtain the pinned sources and dependencies, or one where they are already available. The [toolchain](../agda/toolchain.nix) pins Agda 2.8.0.2, Cubical 0.9 and GHC 9.12.4. The first download or build may take longer than the experiment. No Lean build is needed.
@@ -15,14 +29,14 @@ From an existing CLeaP checkout, run the following. For a new checkout, first ru
 ```bash
 git fetch origin main
 rev=587cc97b596b432b5c3097c3bceb6f81308cb4c6
-work=$(mktemp -d)
+work=$(mktemp -d ~/cleap-tutorial-XXXXXX)
 printf 'Tutorial copy in %s\n' "$work"
 git archive "$rev" agda | tar -x -C "$work" &&
   cd "$work/agda" &&
   nix-shell --pure toolchain.nix
 ```
 
-This takes just the Agda tree from [the tutorial revision](https://github.com/trbarbour/cleap/tree/587cc97b596b432b5c3097c3bceb6f81308cb4c6/agda). It leaves your working tree and branch alone. With a shallow clone missing the revision, fetch the history first or use a full checkout. In a restricted development VM, prepare the pinned shell on the builder first. The example still needs permission to compile its own Agda and Haskell files locally.
+This takes just the Agda tree from [the tutorial revision](https://github.com/trbarbour/cleap/tree/587cc97b596b432b5c3097c3bceb6f81308cb4c6/agda). The copy is in your home directory, because a system may clear `/tmp` between two sessions. The command leaves your working tree and branch alone. With a shallow clone missing the revision, fetch the history first or use a full checkout. In a restricted development VM, prepare the pinned shell on the builder first. The example still needs permission to compile its own Agda and Haskell files locally.
 
 Without a Nix channel, as on many NixOS machines, Nix first prints an error that the file `nixpkgs` was not found, and then `uses bash from your environment`. That is harmless. The shell is open when the prompt begins with `[nix-shell`. If it did not open, stop here and resolve the fetch or Nix error before editing anything.
 
@@ -30,7 +44,7 @@ Only this block needs a network. Everything after it works offline.
 
 **Inside that shell**, stay in the copied `agda` directory for the rest of the tutorial. The build command follows [the existing driver](../agda/ca11h/run.py). Relative paths to the neighbouring `clients` and `src` directories matter.
 
-You can stop at any point. To go on, change to the `agda` directory inside the printed one and run `nix-shell --pure toolchain.nix` again. Your files are still there, unless the machine has cleared its temporary directory. You can also repeat any block that you aren't sure about.
+Now build the program and ask it once. The first build prints a line for each file.
 
 ```bash
 agda --version
@@ -45,6 +59,21 @@ exhausted (4,0) (2,1) (0,2)
 ```
 
 Each pair is (number of ones, number of twos). The program draws the largest possible number of ones first. All three pairs pay four. `exhausted` says that this search has no unexplored branches.
+
+### Stop, and return another day
+
+This is a good place to stop. Leave the shell with `exit`. To return, open your copy again from any terminal:
+
+```bash
+cd ~/cleap-tutorial-*/agda && nix-shell --pure toolchain.nix
+```
+
+If `cd` has too many arguments, you have more than one copy. Use the full name that step 1 printed.
+
+- **What is still there:** your files and the programs that you built. Repeat the last line of the block above to see the answer again without a build. Only variables of the shell, such as `text` in step 7, are gone.
+- **Network:** none is needed to return. The harmless message about `nixpkgs` may come again. If you have collected Nix's garbage since, the toolchain may be gone, and the same command downloads it again.
+- **Restore before you go on:** if you stopped in the middle of step 5, run that step's last block. Steps 4, 6 and 7 restore in the block after a change, or in the same one.
+- **If you aren't sure where you were,** repeat the step from its first block. Every block can be run again.
 
 ## 2. Read a request and change the fuel
 
@@ -746,7 +775,7 @@ Agda refuses it, because the first answer is (4,0) and not (0,1):
 
 The searches so far count the amount due down one by one, so their time grows with it. If your program has the amount as a plain number, [CA19F.GivenAmount](../agda/clients/CA19F/GivenAmount.agda) avoids that. It is newer than the tutorial revision, so this step takes a second copy, from [a later revision](https://github.com/trbarbour/cleap/tree/001d878051e87f7514eb0b44309bd2989dde4260/agda). Nothing above needs it, and your first copy stays as it is.
 
-Leave the shell with `exit`, and return to your checkout with `cd -`. This needs no download if the checkout has that revision. Otherwise run `git fetch origin main` first.
+Leave the shell with `exit`, and change to your CLeaP checkout, where you ran the first block of step 1. This needs no download if the checkout has that revision. Otherwise run `git fetch origin main` first.
 
 ```bash
 later=001d878051e87f7514eb0b44309bd2989dde4260
@@ -791,7 +820,7 @@ sed -i 's/(number (t , refl))/(number (suc t , refl))/' clients/LargeAmount.agda
 
 The error begins with `numᴸ t !=`. For an amount that your program computes, write `computed` in place of `number (t , refl)`. The replies are the same, and the time grows with the amount again. Large numbers of coins cost the same either way.
 
-Exit the shell with `exit`. The directory printed in step 1 is disposable, and so is the one of step 10.
+Exit the shell with `exit`. When you have finished with the tutorial, you can delete the directory that step 1 printed, and the one of step 10.
 
 ## Where to go next
 

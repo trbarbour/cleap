@@ -1,0 +1,190 @@
+bakery-300	301	right, objects	before	0	14896327
+bakery-300	301	right, objects	now	0	14875557
+bakery-300	301	right	before	0	2963055
+bakery-300	301	right	now	0	2960967
+bakery-300	301	right	now, again	0	2955699
+bakery-300	301	right	before, again	0	2987315
+bakery-300	301	right	now	1	2947289
+bakery-300	301	right	before, again	1	2992163
+bakery-300	301	right	before	1	2978068
+bakery-300	301	right	now, again	1	2706510
+bakery-300	301	right	before, again	2	2647646
+bakery-300	301	right	now, again	2	2663424
+bakery-300	301	right	now	2	2612177
+bakery-300	301	right	before	2	2885482
+bakery-300	301	right	now, again	3	2965026
+bakery-300	301	right	before	3	2828685
+bakery-300	301	right	before, again	3	2907949
+bakery-300	301	right	now	3	2697205
+bakery-300	301	right	before	4	2846495
+bakery-300	301	right	now	4	2684787
+bakery-300	301	right	now, again	4	2977560
+bakery-300	301	right	before, again	4	3014488
+bakery-300	301	right	now	5	2939053
+bakery-300	301	right	before, again	5	3176841
+bakery-300	301	right	before	5	2833737
+bakery-300	301	right	now, again	5	2861807
+bakery-300	301	right	before, again	6	3037370
+bakery-300	301	right	now, again	6	3156059
+bakery-300	301	right	now	6	2844068
+bakery-300	301	right	before	6	3021484
+bakery-300	301	right	now, again	7	3051829
+bakery-300	301	right	before	7	3660053
+bakery-300	301	right	before, again	7	3609794
+bakery-300	301	right	now	7	3179650
+bakery-300	301	right	before	8	3048291
+bakery-300	301	right	now	8	2969069
+bakery-300	301	right	now, again	8	3228282
+bakery-300	301	right	before, again	8	3424409
+bakery-100	101	right, objects	before	0	2916693
+bakery-100	101	right, objects	now	0	2917453
+bakery-100	101	right	before	0	515813
+bakery-100	101	right	now	0	545659
+bakery-100	101	right	now, again	0	533051
+bakery-100	101	right	before, again	0	540369
+bakery-100	101	right	now	1	502086
+bakery-100	101	right	before, again	1	522580
+bakery-100	101	right	before	1	539350
+bakery-100	101	right	now, again	1	577529
+bakery-100	101	right	before, again	2	544141
+bakery-100	101	right	now, again	2	512810
+bakery-100	101	right	now	2	519250
+bakery-100	101	right	before	2	502286
+bakery-100	101	right	now, again	3	498927
+bakery-100	101	right	before	3	512387
+bakery-100	101	right	before, again	3	507784
+bakery-100	101	right	now	3	566135
+bakery-100	101	right	before	4	753785
+bakery-100	101	right	now	4	668187
+bakery-100	101	right	now, again	4	548207
+bakery-100	101	right	before, again	4	540211
+bakery-100	101	right	now	5	521147
+bakery-100	101	right	before, again	5	519395
+bakery-100	101	right	before	5	503958
+bakery-100	101	right	now, again	5	515196
+bakery-100	101	right	before, again	6	558972
+bakery-100	101	right	now, again	6	534428
+bakery-100	101	right	now	6	564879
+bakery-100	101	right	before	6	632029
+bakery-100	101	right	now, again	7	580771
+bakery-100	101	right	before	7	588192
+bakery-100	101	right	before, again	7	613975
+bakery-100	101	right	now	7	613462
+bakery-100	101	right	before	8	686572
+bakery-100	101	right	now	8	574710
+bakery-100	101	right	now, again	8	546054
+bakery-100	101	right	before, again	8	530620
+exams-10	145	right, objects	before	0	7839457
+exams-10	145	right, objects	now	0	7849658
+exams-10	145	right	before	0	1412239
+exams-10	145	right	now	0	1509795
+exams-10	145	right	now, again	0	1354134
+exams-10	145	right	before, again	0	1372717
+exams-10	145	right	now	1	1321536
+exams-10	145	right	before, again	1	1333621
+exams-10	145	right	before	1	1372800
+exams-10	145	right	now, again	1	1507627
+exams-10	145	right	before, again	2	1508743
+exams-10	145	right	now, again	2	1623585
+exams-10	145	right	now	2	1598511
+exams-10	145	right	before	2	1575799
+exams-10	145	right	now, again	3	1641710
+exams-10	145	right	before	3	1529623
+exams-10	145	right	before, again	3	1462608
+exams-10	145	right	now	3	1357175
+exams-10	145	right	before	4	1417612
+exams-10	145	right	now	4	1314150
+exams-10	145	right	now, again	4	1316232
+exams-10	145	right	before, again	4	1291531
+exams-10	145	right	now	5	1322885
+exams-10	145	right	before, again	5	1270328
+exams-10	145	right	before	5	1321719
+exams-10	145	right	now, again	5	1370614
+exams-10	145	right	before, again	6	1268834
+exams-10	145	right	now, again	6	1359451
+exams-10	145	right	now	6	1387701
+exams-10	145	right	before	6	1317840
+exams-10	145	right	now, again	7	1332984
+exams-10	145	right	before	7	1355492
+exams-10	145	right	before, again	7	1307785
+exams-10	145	right	now	7	1330169
+exams-10	145	right	before	8	1362606
+exams-10	145	right	now	8	1889626
+exams-10	145	right	now, again	8	2189478
+exams-10	145	right	before, again	8	2159892
+bakery-110	111	right, objects	before	0	3312782
+bakery-110	111	right, objects	now	0	3312905
+bakery-110	111	right	before	0	765149
+bakery-110	111	right	now	0	759006
+bakery-110	111	right	now, again	0	804380
+bakery-110	111	right	before, again	0	785516
+bakery-110	111	right	now	1	757157
+bakery-110	111	right	before, again	1	759388
+bakery-110	111	right	before	1	749658
+bakery-110	111	right	now, again	1	793016
+bakery-110	111	right	before, again	2	781563
+bakery-110	111	right	now, again	2	767239
+bakery-110	111	right	now	2	771097
+bakery-110	111	right	before	2	771769
+bakery-110	111	right	now, again	3	775197
+bakery-110	111	right	before	3	753945
+bakery-110	111	right	before, again	3	732190
+bakery-110	111	right	now	3	763154
+bakery-110	111	right	before	4	776447
+bakery-110	111	right	now	4	756763
+bakery-110	111	right	now, again	4	759861
+bakery-110	111	right	before, again	4	765132
+bakery-110	111	right	now	5	761091
+bakery-110	111	right	before, again	5	738266
+bakery-110	111	right	before	5	727511
+bakery-110	111	right	now, again	5	760827
+bakery-110	111	right	before, again	6	732999
+bakery-110	111	right	now, again	6	755650
+bakery-110	111	right	now	6	754739
+bakery-110	111	right	before	6	759605
+bakery-110	111	right	now, again	7	761410
+bakery-110	111	right	before	7	740984
+bakery-110	111	right	before, again	7	749961
+bakery-110	111	right	now	7	763521
+bakery-110	111	right	before	8	752656
+bakery-110	111	right	now	8	759204
+bakery-110	111	right	now, again	8	767610
+bakery-110	111	right	before, again	8	768415
+exams-7	61	right, objects	before	0	2353833
+exams-7	61	right, objects	now	0	2378735
+exams-7	61	right	before	0	417933
+exams-7	61	right	now	0	373457
+exams-7	61	right	now, again	0	386615
+exams-7	61	right	before, again	0	339792
+exams-7	61	right	now	1	362792
+exams-7	61	right	before, again	1	342231
+exams-7	61	right	before	1	340801
+exams-7	61	right	now, again	1	345800
+exams-7	61	right	before, again	2	335282
+exams-7	61	right	now, again	2	346496
+exams-7	61	right	now	2	386460
+exams-7	61	right	before	2	343870
+exams-7	61	right	now, again	3	352409
+exams-7	61	right	before	3	348203
+exams-7	61	right	before, again	3	333156
+exams-7	61	right	now	3	347437
+exams-7	61	right	before	4	331950
+exams-7	61	right	now	4	341917
+exams-7	61	right	now, again	4	342888
+exams-7	61	right	before, again	4	336111
+exams-7	61	right	now	5	357102
+exams-7	61	right	before, again	5	346646
+exams-7	61	right	before	5	329317
+exams-7	61	right	now, again	5	344473
+exams-7	61	right	before, again	6	334061
+exams-7	61	right	now, again	6	331783
+exams-7	61	right	now	6	341113
+exams-7	61	right	before	6	318469
+exams-7	61	right	now, again	7	323386
+exams-7	61	right	before	7	330883
+exams-7	61	right	before, again	7	345185
+exams-7	61	right	now	7	342025
+exams-7	61	right	before	8	321298
+exams-7	61	right	now	8	335491
+exams-7	61	right	now, again	8	340437
+exams-7	61	right	before, again	8	327015

@@ -212,6 +212,6 @@ checked by the kernel on the query itself
 
 - [A public pair](../Cleap/Bridge/G4Tutorial.lean) takes the same graph idea to a result with two fields.
 - [Recursion](../Cleap/Bridge/V5Client.lean) builds multiples of six and asks for the generated correctness claims. Start with the short [README version](../README.md#an-example).
-- [Supplied evidence](../Cleap/Bridge/M48ConfirmTests.lean) shows how `#logic_neg_confirm` checks a proposed derivation and names a theorem. Its negative tests deliberately exercise refusals.
+- [Supplied evidence](../Cleap/Bridge/M48ConfirmTests.lean) shows how `#logic_neg_confirm` checks a proposed derivation and names a theorem. Its negative tests deliberately exercise refusals. **Give each line of long evidence a line of its own in your file.** An editor then rechecks it sooner after an edit: 4.6 seconds in place of 7.4 in [the longest example measured](reports/REPORT-M216.md), a timetable with 13 exams. The reply is the same.
 
 Keep your scratch files for later or move them out of the checkout. They are personal experiments outside the project's registered regression tests.

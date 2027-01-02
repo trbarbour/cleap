@@ -1,0 +1,4 @@
+# Step REP211 (doc/TASK-LEAN-AFTER-1635.md, REP211): a recursive text that opens unknown pairs, and its reader.
+Cleap/Bridge/REP211Pairs.lean
+Cleap/Bridge/REP211Read.lean
+Cleap/Tests/REP211Client.lean

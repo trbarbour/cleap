@@ -1,0 +1,316 @@
+round,request,way,elapsed ms,allocated MB
+1,family 311,"the sum, then direct, all in one turn",33.060,39.825
+1,"the chain, 15 of 16 rows","the sum, then direct, all in one turn, with the cap",8.898,12.353
+1,"the first 300 held-out families, once","direct by region after the client, in one turn",536.364,862.015
+1,"the chain, 15 of 16 rows","direct alone, four a turn",5.087,5.723
+1,"the first 300 held-out families, once","direct alone, four a turn",154.942,531.360
+1,family 311,"direct alone, in one turn, with the cap",6.368,16.868
+1,"the first 300 held-out families, once","direct alone, in one turn, with the cap",144.338,527.405
+1,family 311,"the sum, then direct, all in one turn, with the cap",19.332,23.081
+1,"the first 300 held-out families, once","the sum, then direct, all in one turn, with the cap",543.492,880.248
+1,"the chain, 16 of 16 rows","direct alone, four a turn",3.636,5.774
+1,"the first 300 held-out families, once","direct alone, in one turn",151.207,527.341
+1,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn, with the cap",205.574,635.090
+1,"the first 300 held-out families, once",the ordinary client,271.635,472.983
+1,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn, with the cap",1.892,2.109
+1,"the chain, 16 of 16 rows","direct alone, four a turn, with the cap",4.264,5.775
+1,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn",105.469,448.506
+1,"the chain, 16 of 16 rows","the sum, then direct, all in one turn, with the cap",9.201,12.405
+1,"the chain, 15 of 16 rows","direct alone, four a turn, with the cap",3.792,5.724
+1,start and stop,-,0.781,0.073
+1,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn",3.949,11.355
+1,"the chain, 15 of 16 rows","the sum, then direct, all in one turn",10.180,12.350
+1,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn, with the cap",1.668,2.127
+1,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn, with the cap",179.120,447.582
+1,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn",128.253,447.580
+1,"the first 300 held-out families, once","the sum, then direct, four a turn",618.353,969.693
+1,family 311,"direct alone, four a turn",9.144,16.961
+1,"the first 300 held-out families, once","direct by region after the client, in one turn, with the cap",409.490,847.130
+1,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn",5.237,11.334
+1,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn",211.866,635.083
+1,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn, with the cap",108.249,448.508
+1,"the first 300 held-out families, once","direct by region after the client, four a turn, with the cap",389.099,850.101
+1,"the chain, 16 of 16 rows","direct alone, in one turn, with the cap",4.484,5.730
+1,"the first 300 held-out families, once","direct alone, four a turn, with the cap",148.895,531.190
+1,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn",2.862,4.441
+1,"the chain, 15 of 16 rows","direct alone, in one turn, with the cap",3.654,5.678
+1,"the chain, 15 of 16 rows","direct alone, in one turn",3.977,5.677
+1,"the first 300 held-out families, once","the ordinary client, with the cap",263.302,473.064
+1,"the chain, 16 of 16 rows","the sum, then direct, all in one turn",9.932,12.401
+1,"the chain, 16 of 16 rows","direct alone, in one turn",3.130,5.729
+1,"the first 300 held-out families, once","the sum, then direct, four a turn, with the cap",594.113,970.964
+1,"the first 300 held-out families, once","direct by region after the client, four a turn",396.621,865.087
+1,family 311,"direct alone, four a turn, with the cap",6.768,16.962
+1,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn, with the cap",3.962,4.448
+1,family 311,"direct alone, in one turn",6.272,16.867
+1,"the first 300 held-out families, once","the sum, then direct, all in one turn",555.211,905.703
+2,"the first 300 held-out families, once","the sum, then direct, four a turn",612.967,969.693
+2,"the first 300 held-out families, once","direct by region after the client, four a turn",398.711,865.087
+2,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn, with the cap",2.056,2.109
+2,"the first 300 held-out families, once","the ordinary client, with the cap",276.974,473.064
+2,family 311,"direct alone, four a turn",6.819,16.961
+2,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn",104.123,448.506
+2,"the chain, 15 of 16 rows","direct alone, four a turn",3.428,5.723
+2,"the chain, 16 of 16 rows","direct alone, four a turn",4.721,5.774
+2,"the first 300 held-out families, once","the sum, then direct, all in one turn",556.575,905.703
+2,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn, with the cap",134.339,447.582
+2,"the first 300 held-out families, once","direct by region after the client, four a turn, with the cap",527.152,850.101
+2,"the first 300 held-out families, once","the sum, then direct, four a turn, with the cap",632.287,970.964
+2,family 311,"direct alone, four a turn, with the cap",8.565,16.962
+2,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn, with the cap",140.469,448.508
+2,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn",278.882,635.083
+2,"the first 300 held-out families, once","direct alone, four a turn, with the cap",193.827,531.190
+2,"the chain, 15 of 16 rows","the sum, then direct, all in one turn",11.421,12.350
+2,"the chain, 15 of 16 rows","direct alone, four a turn, with the cap",4.685,5.724
+2,family 311,"the sum, then direct, all in one turn",31.204,39.825
+2,"the first 300 held-out families, once",the ordinary client,260.724,472.983
+2,start and stop,-,0.566,0.073
+2,"the chain, 16 of 16 rows","the sum, then direct, all in one turn",7.537,12.401
+2,"the first 300 held-out families, once","direct alone, in one turn, with the cap",141.618,527.405
+2,"the chain, 16 of 16 rows","direct alone, four a turn, with the cap",3.444,5.775
+2,"the chain, 16 of 16 rows","direct alone, in one turn",3.211,5.729
+2,"the chain, 15 of 16 rows","direct alone, in one turn, with the cap",4.464,5.678
+2,"the chain, 16 of 16 rows","direct alone, in one turn, with the cap",4.591,5.730
+2,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn, with the cap",3.937,4.448
+2,family 311,"the sum, then direct, all in one turn, with the cap",19.501,23.081
+2,"the first 300 held-out families, once","direct alone, four a turn",210.492,531.360
+2,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn, with the cap",2.014,2.127
+2,"the first 300 held-out families, once","the sum, then direct, all in one turn, with the cap",734.853,880.248
+2,"the chain, 15 of 16 rows","the sum, then direct, all in one turn, with the cap",11.298,12.353
+2,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn",191.566,447.580
+2,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn",3.798,4.441
+2,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn",6.093,11.334
+2,"the first 300 held-out families, once","direct by region after the client, in one turn, with the cap",513.941,847.130
+2,family 311,"direct alone, in one turn, with the cap",9.342,16.868
+2,"the first 300 held-out families, once","direct by region after the client, in one turn",514.904,862.015
+2,"the chain, 15 of 16 rows","direct alone, in one turn",4.339,5.677
+2,"the first 300 held-out families, once","direct alone, in one turn",145.334,527.341
+2,"the chain, 16 of 16 rows","the sum, then direct, all in one turn, with the cap",8.322,12.405
+2,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn",6.120,11.355
+2,family 311,"direct alone, in one turn",9.213,16.867
+2,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn, with the cap",214.820,635.090
+3,"the chain, 15 of 16 rows","direct alone, in one turn",3.038,5.677
+3,"the chain, 15 of 16 rows","direct alone, in one turn, with the cap",4.402,5.678
+3,"the chain, 16 of 16 rows","direct alone, in one turn, with the cap",4.032,5.730
+3,family 311,"the sum, then direct, all in one turn",34.449,39.825
+3,"the first 300 held-out families, once","the ordinary client, with the cap",271.967,473.064
+3,"the chain, 15 of 16 rows","direct alone, four a turn, with the cap",3.108,5.724
+3,family 311,"the sum, then direct, all in one turn, with the cap",24.461,23.081
+3,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn, with the cap",2.282,2.109
+3,"the first 300 held-out families, once","direct by region after the client, in one turn",433.503,862.015
+3,start and stop,-,0.837,0.073
+3,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn, with the cap",219.955,635.090
+3,"the chain, 15 of 16 rows","direct alone, four a turn",4.022,5.723
+3,"the chain, 15 of 16 rows","the sum, then direct, all in one turn",8.303,12.350
+3,"the chain, 16 of 16 rows","direct alone, in one turn",4.641,5.729
+3,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn",5.471,11.355
+3,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn, with the cap",2.008,2.127
+3,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn",249.494,635.083
+3,"the first 300 held-out families, once","direct by region after the client, in one turn, with the cap",390.405,847.130
+3,"the first 300 held-out families, once","direct alone, in one turn, with the cap",206.853,527.405
+3,"the first 300 held-out families, once","direct alone, four a turn, with the cap",207.687,531.190
+3,family 311,"direct alone, in one turn, with the cap",9.205,16.868
+3,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn",4.279,4.441
+3,"the chain, 15 of 16 rows","the sum, then direct, all in one turn, with the cap",10.296,12.353
+3,"the first 300 held-out families, once","direct alone, four a turn",167.500,531.360
+3,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn, with the cap",176.956,447.582
+3,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn, with the cap",4.050,4.448
+3,"the chain, 16 of 16 rows","the sum, then direct, all in one turn, with the cap",8.615,12.405
+3,"the first 300 held-out families, once","the sum, then direct, all in one turn, with the cap",608.976,880.248
+3,"the chain, 16 of 16 rows","direct alone, four a turn, with the cap",3.244,5.775
+3,"the first 300 held-out families, once","the sum, then direct, all in one turn",585.975,905.703
+3,"the first 300 held-out families, once","the sum, then direct, four a turn, with the cap",607.536,970.964
+3,"the first 300 held-out families, once","direct by region after the client, four a turn, with the cap",433.297,850.101
+3,family 311,"direct alone, in one turn",9.342,16.867
+3,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn",127.908,447.580
+3,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn",153.458,448.506
+3,"the chain, 16 of 16 rows","the sum, then direct, all in one turn",7.429,12.401
+3,family 311,"direct alone, four a turn",5.932,16.961
+3,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn",5.698,11.334
+3,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn, with the cap",103.186,448.508
+3,"the first 300 held-out families, once","direct by region after the client, four a turn",541.904,865.087
+3,"the first 300 held-out families, once","the sum, then direct, four a turn",824.547,969.693
+3,"the first 300 held-out families, once","direct alone, in one turn",214.891,527.341
+3,"the first 300 held-out families, once",the ordinary client,303.610,472.983
+3,family 311,"direct alone, four a turn, with the cap",8.715,16.962
+3,"the chain, 16 of 16 rows","direct alone, four a turn",4.576,5.774
+4,"the chain, 15 of 16 rows","direct alone, in one turn",4.160,5.677
+4,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn",156.517,448.506
+4,"the first 300 held-out families, once","direct alone, in one turn",201.407,527.341
+4,"the first 300 held-out families, once","the sum, then direct, four a turn, with the cap",839.884,970.964
+4,family 311,"the sum, then direct, all in one turn, with the cap",24.814,23.081
+4,family 311,"direct alone, in one turn",7.053,16.867
+4,"the first 300 held-out families, once","direct by region after the client, four a turn",551.086,865.087
+4,"the first 300 held-out families, once","direct by region after the client, in one turn",535.508,862.015
+4,"the first 300 held-out families, once",the ordinary client,295.762,472.983
+4,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn, with the cap",158.686,448.508
+4,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn",129.875,447.580
+4,"the first 300 held-out families, once","the sum, then direct, four a turn",842.855,969.693
+4,"the chain, 15 of 16 rows","the sum, then direct, all in one turn",10.669,12.350
+4,"the first 300 held-out families, once","the ordinary client, with the cap",274.550,473.064
+4,family 311,"the sum, then direct, all in one turn",26.258,39.825
+4,"the first 300 held-out families, once","the sum, then direct, all in one turn, with the cap",562.874,880.248
+4,"the chain, 15 of 16 rows","direct alone, four a turn, with the cap",4.174,5.724
+4,"the first 300 held-out families, once","direct by region after the client, in one turn, with the cap",529.745,847.130
+4,"the chain, 16 of 16 rows","the sum, then direct, all in one turn, with the cap",11.050,12.405
+4,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn, with the cap",128.724,447.582
+4,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn, with the cap",3.700,4.448
+4,start and stop,-,0.785,0.073
+4,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn",3.094,4.441
+4,"the chain, 16 of 16 rows","direct alone, four a turn, with the cap",3.931,5.775
+4,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn",5.667,11.334
+4,"the first 300 held-out families, once","direct alone, four a turn, with the cap",149.170,531.190
+4,"the first 300 held-out families, once","direct alone, in one turn, with the cap",162.663,527.405
+4,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn, with the cap",204.470,635.090
+4,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn",298.874,635.083
+4,"the chain, 16 of 16 rows","the sum, then direct, all in one turn",10.972,12.401
+4,"the chain, 15 of 16 rows","the sum, then direct, all in one turn, with the cap",7.590,12.353
+4,"the chain, 16 of 16 rows","direct alone, four a turn",2.802,5.774
+4,"the chain, 15 of 16 rows","direct alone, four a turn",5.680,5.723
+4,"the chain, 16 of 16 rows","direct alone, in one turn, with the cap",4.344,5.730
+4,family 311,"direct alone, four a turn",9.014,16.961
+4,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn, with the cap",1.929,2.109
+4,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn",5.730,11.355
+4,"the first 300 held-out families, once","direct by region after the client, four a turn, with the cap",386.434,850.101
+4,family 311,"direct alone, four a turn, with the cap",6.749,16.962
+4,"the chain, 16 of 16 rows","direct alone, in one turn",4.085,5.729
+4,"the first 300 held-out families, once","direct alone, four a turn",168.318,531.360
+4,"the first 300 held-out families, once","the sum, then direct, all in one turn",773.933,905.703
+4,family 311,"direct alone, in one turn, with the cap",6.319,16.868
+4,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn, with the cap",2.079,2.127
+4,"the chain, 15 of 16 rows","direct alone, in one turn, with the cap",3.350,5.678
+5,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn, with the cap",220.628,635.090
+5,"the chain, 15 of 16 rows","direct alone, four a turn",3.778,5.723
+5,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn",4.969,11.355
+5,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn, with the cap",117.419,448.508
+5,"the chain, 16 of 16 rows","the sum, then direct, all in one turn, with the cap",11.194,12.405
+5,"the first 300 held-out families, once",the ordinary client,363.505,472.983
+5,"the first 300 held-out families, once","direct alone, four a turn, with the cap",209.411,531.190
+5,"the chain, 15 of 16 rows","direct alone, in one turn",4.791,5.677
+5,"the first 300 held-out families, once","the sum, then direct, four a turn",840.015,969.693
+5,family 311,"direct alone, four a turn",9.125,16.961
+5,"the first 300 held-out families, once","direct alone, four a turn",208.382,531.360
+5,"the first 300 held-out families, once","the ordinary client, with the cap",277.724,473.064
+5,family 311,"the sum, then direct, all in one turn, with the cap",18.527,23.081
+5,"the chain, 15 of 16 rows","direct alone, in one turn, with the cap",3.543,5.678
+5,"the chain, 16 of 16 rows","direct alone, in one turn",3.125,5.729
+5,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn",230.272,635.083
+5,"the chain, 15 of 16 rows","the sum, then direct, all in one turn, with the cap",13.058,12.353
+5,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn",145.826,447.580
+5,"the chain, 16 of 16 rows","direct alone, in one turn, with the cap",3.284,5.730
+5,start and stop,-,0.862,0.073
+5,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn, with the cap",129.069,447.582
+5,"the first 300 held-out families, once","direct alone, in one turn",201.366,527.341
+5,"the chain, 16 of 16 rows","direct alone, four a turn",3.763,5.774
+5,family 311,"the sum, then direct, all in one turn",25.807,39.825
+5,"the first 300 held-out families, once","direct by region after the client, four a turn",402.720,865.087
+5,family 311,"direct alone, four a turn, with the cap",8.676,16.962
+5,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn",3.705,4.441
+5,"the first 300 held-out families, once","the sum, then direct, all in one turn",634.208,905.703
+5,"the first 300 held-out families, once","direct by region after the client, in one turn",394.918,862.015
+5,"the chain, 15 of 16 rows","the sum, then direct, all in one turn",11.409,12.350
+5,"the chain, 15 of 16 rows","direct alone, four a turn, with the cap",4.717,5.724
+5,family 311,"direct alone, in one turn, with the cap",9.539,16.868
+5,"the first 300 held-out families, once","the sum, then direct, four a turn, with the cap",799.799,970.964
+5,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn",154.127,448.506
+5,"the first 300 held-out families, once","direct alone, in one turn, with the cap",148.108,527.405
+5,"the chain, 16 of 16 rows","direct alone, four a turn, with the cap",4.351,5.775
+5,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn, with the cap",4.408,4.448
+5,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn",4.377,11.334
+5,"the first 300 held-out families, once","direct by region after the client, in one turn, with the cap",559.492,847.130
+5,"the first 300 held-out families, once","the sum, then direct, all in one turn, with the cap",642.364,880.248
+5,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn, with the cap",1.620,2.127
+5,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn, with the cap",2.163,2.109
+5,"the chain, 16 of 16 rows","the sum, then direct, all in one turn",10.236,12.401
+5,"the first 300 held-out families, once","direct by region after the client, four a turn, with the cap",391.840,850.101
+5,family 311,"direct alone, in one turn",8.831,16.867
+6,"the chain, 15 of 16 rows","the sum, then direct, all in one turn, with the cap",10.720,12.353
+6,"the first 300 held-out families, once","direct by region after the client, four a turn",538.892,865.087
+6,family 311,"direct alone, in one turn, with the cap",6.737,16.868
+6,"the chain, 15 of 16 rows","direct alone, four a turn",4.305,5.723
+6,"the first 300 held-out families, once","the sum, then direct, all in one turn",774.878,905.703
+6,start and stop,-,0.712,0.073
+6,family 311,"direct alone, in one turn",7.172,16.867
+6,"the chain, 15 of 16 rows","direct alone, in one turn, with the cap",4.085,5.678
+6,family 311,"the sum, then direct, all in one turn, with the cap",22.562,23.081
+6,"the first 300 held-out families, once","the ordinary client, with the cap",337.274,473.064
+6,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn",4.403,4.441
+6,"the first 300 held-out families, once",the ordinary client,263.131,472.983
+6,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn",245.266,635.083
+6,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn, with the cap",3.907,4.448
+6,"the first 300 held-out families, once","the sum, then direct, four a turn, with the cap",608.127,970.964
+6,"the first 300 held-out families, once","direct alone, in one turn",196.825,527.341
+6,"the chain, 16 of 16 rows","direct alone, four a turn, with the cap",4.749,5.775
+6,"the first 300 held-out families, once","direct by region after the client, four a turn, with the cap",406.064,850.101
+6,"the chain, 16 of 16 rows","direct alone, four a turn",3.426,5.774
+6,family 311,"direct alone, four a turn, with the cap",8.423,16.962
+6,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn, with the cap",2.266,2.127
+6,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn",5.732,11.334
+6,"the first 300 held-out families, once","the sum, then direct, four a turn",803.271,969.693
+6,"the first 300 held-out families, once","direct alone, four a turn, with the cap",200.157,531.190
+6,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn",134.789,447.580
+6,"the first 300 held-out families, once","the sum, then direct, all in one turn, with the cap",576.249,880.248
+6,family 311,"the sum, then direct, all in one turn",30.922,39.825
+6,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn, with the cap",158.195,447.582
+6,"the first 300 held-out families, once","direct by region after the client, in one turn, with the cap",394.844,847.130
+6,family 311,"direct alone, four a turn",6.369,16.961
+6,"the chain, 16 of 16 rows","the sum, then direct, all in one turn, with the cap",10.935,12.405
+6,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn, with the cap",2.489,2.109
+6,"the chain, 16 of 16 rows","direct alone, in one turn",3.834,5.729
+6,"the first 300 held-out families, once","direct alone, in one turn, with the cap",143.729,527.405
+6,"the first 300 held-out families, once","direct by region after the client, in one turn",518.508,862.015
+6,"the first 300 held-out families, once","direct alone, four a turn",206.984,531.360
+6,"the chain, 15 of 16 rows","the sum, then direct, all in one turn",10.699,12.350
+6,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn",5.824,11.355
+6,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn, with the cap",105.918,448.508
+6,"the chain, 16 of 16 rows","the sum, then direct, all in one turn",8.456,12.401
+6,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn",102.159,448.506
+6,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn, with the cap",225.989,635.090
+6,"the chain, 15 of 16 rows","direct alone, four a turn, with the cap",2.922,5.724
+6,"the chain, 15 of 16 rows","direct alone, in one turn",4.229,5.677
+6,"the chain, 16 of 16 rows","direct alone, in one turn, with the cap",4.970,5.730
+7,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn",4.360,4.441
+7,family 311,"direct alone, in one turn",6.939,16.867
+7,"the first 300 held-out families, once","the sum, then direct, four a turn, with the cap",787.345,970.964
+7,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn, with the cap",152.253,448.508
+7,"the first 300 held-out families, once","the sum, then direct, four a turn",619.952,969.693
+7,"the first 300 held-out families, once","direct by region after the client, in one turn",399.744,862.015
+7,"the chain, 16 of 16 rows","direct alone, in one turn, with the cap",4.121,5.730
+7,"the first 300 held-out families, once","direct alone, in one turn",200.704,527.341
+7,"the first 300 held-out families, once","the ordinary client, with the cap",361.232,473.064
+7,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn, with the cap",128.561,447.582
+7,family 311,"direct alone, four a turn, with the cap",7.622,16.962
+7,"the chain, 16 of 16 rows","direct alone, four a turn",4.722,5.774
+7,"the first 300 held-out families, once","the sum, then direct, all in one turn",713.469,905.703
+7,"the first 300 held-out families, once","direct by region after the client, four a turn",448.278,865.087
+7,"the chain, 16 of 16 rows","the sum, then direct, all in one turn, with the cap",7.980,12.405
+7,family 311,"the sum, then direct, all in one turn, with the cap",25.361,23.081
+7,"the chain, 15 of 16 rows","direct alone, four a turn, with the cap",4.608,5.724
+7,"the first 300 held-out families, once","direct alone, four a turn",147.935,531.360
+7,"the first 300 held-out families, once","direct alone, in one turn, with the cap",200.930,527.405
+7,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn",207.905,635.083
+7,"the first 300 held-out families, once","direct alone, four a turn, with the cap",145.672,531.190
+7,"the first 300 held-out families, once",the ordinary client,363.684,472.983
+7,"9 blocks that all share, 511 of 512 rows","direct alone, in one turn",132.590,447.580
+7,"the chain, 16 of 16 rows","direct alone, four a turn, with the cap",4.477,5.775
+7,"the first 300 held-out families, once","direct by region after the client, four a turn, with the cap",567.244,850.101
+7,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn",5.022,11.355
+7,"the chain, 15 of 16 rows","the sum, then direct, all in one turn, with the cap",9.849,12.353
+7,"the chain, 16 of 16 rows","direct alone, in one turn",2.847,5.729
+7,"9 blocks that all share, 511 of 512 rows","direct alone, four a turn",104.193,448.506
+7,"9 blocks without conditions, 512 of 512 rows","direct alone, four a turn, with the cap",2.207,2.127
+7,start and stop,-,0.819,0.073
+7,family 311,"the sum, then direct, all in one turn",32.570,39.825
+7,"the first 300 held-out families, once","direct by region after the client, in one turn, with the cap",388.682,847.130
+7,"9 blocks that all share, 511 of 512 rows","the sum, then direct, all in one turn, with the cap",299.502,635.090
+7,"the chain, 15 of 16 rows","direct alone, in one turn, with the cap",4.351,5.678
+7,"9 blocks without conditions, 512 of 512 rows","the sum, then direct, all in one turn, with the cap",4.395,4.448
+7,"the first 300 held-out families, once","the sum, then direct, all in one turn, with the cap",690.995,880.248
+7,"the chain, 15 of 16 rows","direct alone, four a turn",3.447,5.723
+7,"the chain, 16 of 16 rows","the sum, then direct, all in one turn",11.122,12.401
+7,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn, with the cap",1.604,2.109
+7,family 311,"direct alone, four a turn",7.137,16.961
+7,"the chain, 15 of 16 rows","direct alone, in one turn",2.896,5.677
+7,"the chain, 15 of 16 rows","the sum, then direct, all in one turn",7.579,12.350
+7,family 311,"direct alone, in one turn, with the cap",5.825,16.868
+7,"9 blocks without conditions, 512 of 512 rows","direct alone, in one turn",3.477,11.334
