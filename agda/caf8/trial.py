@@ -208,7 +208,11 @@ def faults() -> int:
         at = Path(d)
         repo = at / "study"
         start_of(repo, SMALL)
-        adding({"Print": ["Kics.Base", STRICT]}, support("Print"))(Copy(repo / "agda"))
+        # The small study has roots for three shares with that one. Each further share gets one more, or its own faults would test nothing.
+        extra, small = [rooted(f"CA9B{n}", "Sound") for n in OTHERS[1:]], Copy(repo / "agda")
+        for (_, path, _), n in zip(extra, OTHERS[1:]):
+            small.add(path, module(f"CA9B{n}.Sound", "Kics.Base"))
+        adding({"Print": ["Kics.Base", STRICT]}, support("Print"), *extra)(small)
         mutants.commit(repo)
         first = "HEAD^1"
 
@@ -216,6 +220,8 @@ def faults() -> int:
             r = subprocess.run(shares_py(repo, *map(str, args)), stdin=subprocess.DEVNULL, capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
 
+        # From the trial's own copy of shares.py, which divides as the study's does.
+        assert all(shares.shares_of(repo / "agda")), "a share has no root"
         one, two, changed = at / "one.json", at / "two.json", at / "changed.json"
         rest = [at / f"share-{n}.json" for n in OTHERS]
         with ThreadPoolExecutor(2) as pool:
