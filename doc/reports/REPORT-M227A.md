@@ -1,6 +1,6 @@
 # Report M227A: `#logic_neg_show (explaining)` for two guards that exclude a sum together
 
-2 January 2027 · decision: awaits Tim's choice on the card that followed step M227 · base: step M227 · trace: `doc/trace/M227A.md`
+2 January 2027 · decision: Tim's choice "Yes, add it" on the card that followed step M227 · base: step M227 · trace: `doc/trace/M227A.md`
 
 **With this change `#logic_neg_show (explaining)` also explains an answer where two guards exclude a sum only together**, such as `k ≤ a + 2b` with `k ≤ 2a + b` for `a + b`. Before, it gave only a reason. `crossed` (`M227Tests`), asked for 1 at 2, below the usual answer:
 
