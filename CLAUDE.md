@@ -23,12 +23,13 @@ Seven wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Use the [Agda plan](doc/STREAMS.md#agda-after-ca37) and [CA38 briefs](doc/TASK-AGDA-CA38.md#dispatch).
-CA38A–P and CAF25 can start independently on #1699. CA38Q–T need
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca38) and [CA39 briefs](doc/TASK-AGDA-CA39.md#dispatch).
+CA39A–P and CAF26 can start independently on #1761. CA39Q–T need
 their named landings. Keep new studies private.
-Claude chooses concurrency. Stagger full checks and reserve exclusive timing slots across streams.
+The programming agent (Codex) chooses CA concurrency and merges the review.
+Stagger full checks and reserve exclusive timing slots across streams.
 
-Reserve one Claude thread for [Agda usability and documentation](doc/TASK-AGDA-CAU1.md).
+Reserve one Codex thread for [Agda usability and documentation](doc/TASK-AGDA-CAU1.md).
 Keep it assigned across CA rounds. Check the current owner before dispatch.
 
 The [CA7 and CU0 review](doc/REVIEW-CA7-CU0.md)
