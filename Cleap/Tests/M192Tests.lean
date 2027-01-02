@@ -97,7 +97,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_m192 lo := 7, hi, M180Client.pairUp.replyAny (Request.any (M180Client.pairUp.input 9 3)) M171Client.run
 
-/-! Nothing is said where there is a result today, where a value is asked for, and where the fast search doesn't answer. -/
+/-! Nothing is said where there is a result today, where a value is asked for, and where the query isn't only guards and sums. -/
 /--
 info: has a result: 3, with x = 3
 lid: no change is needed
@@ -114,10 +114,17 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_m192 size := 4, lid, flat.reply (Request.value (flat.input 6 5) (.ofNat 3)) M171Client.run
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
-cuts of the round, beside the outcome: budget cut at stage 2
-lid: how it has to change is only said where the fast search answers
+info: no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 2: x + 1 ≤ 0
+alternative 2 of 2, since these can't hold together:
+  guard 1: unknown 2 + 1 ≤ x
+  guard 2: x + 1 ≤ 0
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 2: number 1 is 0
+  alternative 2 of 2: number 1 is a successor
+lid: how it has to change isn't read for this query, which isn't only guards and sums. Nothing was searched
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_m192 size := 4, lid, cased.replyAny (Request.any (cased.input 6 5)) M171Client.run

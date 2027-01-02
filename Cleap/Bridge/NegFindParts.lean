@@ -285,6 +285,10 @@ def conflictText (names : List String) (gs : List Con) (value : Option Nat) (D :
 
 def checkedText : String := "found by a search over whole numbers, not with the table, and checked by the kernel on the query itself"
 
+/-- The plain reply with one line more, before the words that say how it was checked. -/
+def withLine (plain line : String) : String :=
+  if plain.endsWith checkedText then s!"{plain.dropEnd checkedText.length}{line}\n{checkedText}" else s!"{plain}\n{line}"
+
 def noText (names : List String) (gs : List Con) (value : Option Nat) (D : Derivation) : String :=
   let what := if value.isSome then "this value is excluded" else "no result at this input"
   s!"{what}, since these can't hold together:\n{conflictText names gs value D}\n{checkedText}"
@@ -384,15 +388,22 @@ where all (said : String) (m : Option Nat) (ls : List Lacking) : String :=
   let each := ls.zipIdx.map fun (l, i) => s!"{alternativeText i ls.length}, since these can't hold together:\n{l.textFor m}"
   s!"{said}:\n{"\n".intercalate each}\n{checkedText}"
 
+/-- **Which alternative of the query each one is a case of** (step M226A). `ways` has one line for each. -/
+def casesText (ways : List String) : String :=
+  s!"the query matches on a number, and each alternative here has one of its cases:\n{"\n".intercalate (ways.zipIdx.map fun (w, i) => s!"  {alternativeText i ways.length}: {w}")}"
+
 /-- **The command's reply**: about the query, or the table's own with the reason. -/
 inductive Reply where
   | direct (d : Direct)
   | choice (c : Choice)
+  /-- About the cases of a query that matches on a number. -/
+  | cases (ways : List String) (c : Choice)
   | table (why : Why) (ops : List String) (record : NegShow.Record)
 
 def Reply.text : Reply → String
   | .direct d => d.text
   | .choice c => c.text
+  | .cases ways c => withLine c.text (casesText ways)
   | .table w ops r => s!"{w.before}asked the query's table, as `#logic_neg_show` does, since {w.text}:\n{r.text ops}"
 
 /-! ## Reading a request -/
@@ -410,6 +421,15 @@ def read? (α : Type) [FromExpr α] (e : Expr) : MetaM (Option α) := do
   try return from? NegTableGen.readDepth (← withTransparency .all (normal NegTableGen.readDepth e))
   catch _ => return none
 
+/-- What is known of a query that is read with a case for each number that it matches on (step M226A). -/
+structure Cases where
+  /-- How each alternative came about. -/
+  ways : List String
+  /-- The names of the unknowns of each, the innermost first. -/
+  names : List (List String)
+  /-- A proof that both have the same results at each number of each input. -/
+  changed : Expr
+
 /-- The parts of a request that the search and the check are about. -/
 structure Target where
   input : Expr
@@ -419,6 +439,8 @@ structure Target where
   listing : Expr
   /-- Where `body` isn't the query as it was written: a proof that both have the same results (step M202A). What the kernel is asked then has this beside it. -/
   same : Option Expr := none
+  /-- Where `body` has the query's cases. -/
+  cases : Option Cases := none
 
 def Target.of (a : Asked) : MetaM Target := do
   let field (f : Name) : MetaM Expr := mkAppM f #[a.request]

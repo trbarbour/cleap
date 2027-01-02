@@ -335,7 +335,7 @@ found by a search over whole numbers, not with the table, and checked by the ker
 
 /-! ## A name that only a match asks for
 
-Whether `y` is needed depends on `b`. So nothing is moved, and the alternative isn't read. **The number of the other alternative is still enough**, and what is open is said. -/
+Whether `y` is needed depends on `b`. So nothing is moved, and the alternative isn't read so. **It is read with a case for each value of `b`** (step M226A), and `y` is needed in one of them. -/
 
 /-- `y` where `b` is 0. Or a number from `need` to 2. -/
 @[logic] def sometimes : N :=
@@ -347,16 +347,21 @@ Whether `y` is needed depends on `b`. So nothing is moved, and the alternative i
 #guard_msgs (drop info) in #logic_neg_table sometimes rules [guardAtom, letFree, alternatives, freeN]
 
 /--
-info: undecided by the fast search:
-alternative 1 of 2 is open, since it isn't a plain list of guards with a sum as its result
-alternative 2 of 2 has no result, since these can't hold together (checked by the kernel):
+info: no result at this input, since no alternative has one:
+alternative 1 of 3, since these can't hold together:
+  guard 3: b + 4 ≤ 0
+alternative 2 of 3, since these can't hold together:
+  guard 1: unknown 2 + 1 ≤ b
+  guard 2: b + 4 ≤ 0
+alternative 3 of 3, since these can't hold together:
   guard 1: 5 ≤ b
   guard 2: b ≤ 2
-asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: alternative 1 is undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
-need: the fast search hasn't decided about 5 itself; whether more helps is undecided, since alternative 1 of 2 is open from 6 on (it isn't a plain list of guards with a sum as its result); 3 less is enough (2), by alternative 2 of 2; whether a smaller change is enough is undecided, since alternative 1 of 2 is open from 4 down to 3 (it isn't a plain list of guards with a sum as its result)
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 3: alternative 1 of the query's 2, number 1 is 0
+  alternative 2 of 3: alternative 1 of the query's 2, number 1 is a successor
+  alternative 3 of 3: alternative 2 of the query's 2
+need: exactly 4 more is enough (9), by alternative 1 of 3; exactly 3 less is enough (2), by alternative 3 of 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find (changing := need) sometimes.replyAny (Request.any (sometimes.input 5)) ⟨0, defaultSchedule, 2⟩
@@ -369,16 +374,21 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #logic_neg_find sometimes.replyAny (Request.any (sometimes.input 2)) ⟨0, defaultSchedule, 2⟩
 
 /--
-info: undecided by the fast search:
-alternative 1 of 2 is open, since it isn't a plain list of guards with a sum as its result
-alternative 2 of 2 hasn't this value, since these can't hold together (checked by the kernel):
+info: this value is excluded, since no alternative has it:
+alternative 1 of 3, since these can't hold together:
+  guard 3: b + 4 ≤ 0
+alternative 2 of 3, since these can't hold together:
+  guard 1: unknown 2 + 1 ≤ b
+  guard 2: b + 4 ≤ 0
+alternative 3 of 3, since these can't hold together:
   guard 1: 5 ≤ b
   guard 2: b ≤ 2
-asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: alternative 1 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
-cuts of the round, beside the outcome: budget cut at stage 2
-need, for the result 2: the fast search hasn't decided about 5 itself; whether more helps is undecided, since alternative 1 of 2 is open from 6 on (it isn't a plain list of guards with a sum as its result); 3 less is enough (2), by alternative 2 of 2; whether a smaller change is enough is undecided, since alternative 1 of 2 is open from 4 down to 3 (it isn't a plain list of guards with a sum as its result)
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 3: alternative 1 of the query's 2, number 1 is 0
+  alternative 2 of 3: alternative 1 of the query's 2, number 1 is a successor
+  alternative 3 of 3: alternative 2 of the query's 2
+need, for the result 2: exactly 7 more is enough (12), by alternative 2 of 3; exactly 3 less is enough (2), by alternative 3 of 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find (changing := need) sometimes.reply (Request.value (sometimes.input 5) (.ofNat 2)) ⟨0, defaultSchedule, 2⟩
@@ -400,11 +410,17 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs (drop info) in #logic_neg_table only rules [guardAtom, letFree, alternatives, freeN]
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
-need: how it has to change isn't read for this query
+info: no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 3: b + 4 ≤ 0
+alternative 2 of 2, since these can't hold together:
+  guard 1: unknown 2 + 1 ≤ b
+  guard 2: b + 4 ≤ 0
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 2: number 1 is 0
+  alternative 2 of 2: number 1 is a successor
+need: exactly 4 more is enough (9), by alternative 1 of 2
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find (changing := need) only.replyAny (Request.any (only.input 5)) ⟨0, defaultSchedule, 2⟩

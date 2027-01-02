@@ -145,9 +145,17 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_m183 needMon := 7, budget, shared.reply (Request.value (shared.input 8 13 5) (.ofNat 11)) run
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
-cuts of the round, beside the outcome: budget cut at stage 2
+info: no result at this input, since no alternative has one:
+alternative 1 of 2, since these can't hold together:
+  guard 1: x ≤ 0
+  guard 2: 5 ≤ x
+alternative 2 of 2, since these can't hold together:
+  guard 2: 5 ≤ x
+  guard 3: x ≤ 3
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 2: number 1 is 0
+  alternative 2 of 2: number 1 is a successor
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_m183 lo := 4, lo, partly.replyAny (Request.any (partly.input 5)) run

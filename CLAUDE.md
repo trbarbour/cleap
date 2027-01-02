@@ -3,9 +3,9 @@
 Read [the work streams](doc/STREAMS.md) and the relevant task brief before
 assigning work.
 
-**Latest Lean assignments after #1702** · [Review](doc/REVIEW-LEAN-AFTER-1702.md) · [23 briefs](doc/TASK-LEAN-AFTER-1702.md#dispatch) · [Checkpoint](doc/HANDOVER-LEAN.md#current-checkpoint-after-1702)
+**Latest Lean assignments after #1763** · [Review](doc/REVIEW-LEAN-AFTER-1763.md) · [24 briefs](doc/TASK-LEAN-AFTER-1763.md#dispatch) · [Checkpoint](doc/HANDOVER-LEAN.md#current-checkpoint-after-1763)
 
-LU14, M224–232 and REP213–225 start independently on #1761. Reserve LU14 for usability. Prioritise M224–225, M228–229, REP213–214, REP217–218 and REP221. Claude checks local ownership, schedules and integrates. Follow CHECKS rule 5. This supersedes previous Lean start lists.
+LU15, M233–241 and REP226–239 start independently on #1809. Reserve LU15 for usability. Prioritise M233–235, M238, REP226–229 and REP232. Claude checks local owners, schedules and integrates. Preserve #1806 and #1813. Follow CHECKS rule 5. This supersedes previous Lean start lists.
 
 One coordinator manages separate threads and worktrees for
 Lean, Cubical Agda (CA), compilation of univalent transport (CU) and foundations.
@@ -23,9 +23,9 @@ Seven wait for named landings. Check ownership, including earlier conditional
 work, and choose parallelism to fit capacity. Reserve exclusive timing slots.
 
 Keep Agda PRs, fixes and reviews with their owners. Keep upstream drafts unsent.
-Use the [Agda plan](doc/STREAMS.md#agda-after-ca38) and [CA39 briefs](doc/TASK-AGDA-CA39.md#dispatch).
-CA39A–P and CAF26 can start independently on #1761. CA39Q–T need
-their named landings. Keep new studies private.
+Use the [Agda plan](doc/STREAMS.md#agda-after-ca39) and [CA40 briefs](doc/TASK-AGDA-CA40.md#dispatch).
+CA40A–L and CAF27 can start independently on #1812. CA40M–P need
+their named landings. Retain outstanding CA39 owners. Keep new studies private.
 The programming agent (Codex) chooses CA concurrency and merges the review.
 Stagger full checks and reserve exclusive timing slots across streams.
 

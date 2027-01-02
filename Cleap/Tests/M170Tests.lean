@@ -81,12 +81,12 @@ run_elab do
 
 /-! ## What this reader doesn't take: a choice, a `match` and an undefined input
 
-The alternatives of the choice are read one by one (step M179A). The others stay with the table. -/
+The alternatives of the choice are read one by one (step M179A), and so are the cases of the `match` (step M226A). The undefined input stays with the table. -/
 
 /--
 info: this value is excluded, since no alternative has it:
 ---
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+info: has a result: 1, by alternative 1 of 2, with a = 0 and b = 1
 ---
 info: asked the query's table, as `#logic_neg_show` does, since an input isn't defined:
 -/

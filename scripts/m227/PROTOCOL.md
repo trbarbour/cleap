@@ -29,3 +29,5 @@ Brief: `doc/TASK-LEAN-AFTER-1702.md`, M227 (PR 1763). Base: main ab819a02.
 ## Time
 
 One process alone, five rounds in turn, medians: 30 of the newly explained requests, spread evenly, and 30 that are explained today. Each explanation over 100 ms is named, and each that is more than 100 ms slower than today's.
+
+Step M227A removed `M227Explain`, which `Pairs.lean` imports. To ask the requests again as here, take commit c7ee9aa79. `scripts/m227a/check.py` asks the public command.

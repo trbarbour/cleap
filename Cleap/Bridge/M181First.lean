@@ -131,7 +131,7 @@ def answer (q : Quick) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : Exc
   let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
   let (p, claim) ← match ← stage .request (NegFind.problem a) with
     | .ok (.plain p claim) => pure (p, claim)
-    | .ok (.choice t k m ws) => return .choice (← choose (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) ws)
+    | .ok (.choice t k m ws _) => return .choice (← choose (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) ws)
     | .error w => ended .request w
   let check {α : Type} (spent : Bool) (x : MetaM α) : ExceptT First MetaM α := within (fun r => return ⟨.spent r, if spent && r = .heartbeats then .search else .check, []⟩) x
   let confirmed (spent : Bool) (found : Direct) : ExceptT First MetaM NegFind.Reply := do

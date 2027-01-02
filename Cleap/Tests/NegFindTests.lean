@@ -251,7 +251,7 @@ def short (e : Term) (lim : M92Joint.Limits := limits) (part : Nat := 4) : TermE
   match ← withOptions NegShow.options (withTheReader Core.Context deep (reply a lim part)) with
   | .direct (.yes _ us m) => return s!"yes: {m} at {us}"
   | .direct (.no _ _ m D) => return s!"no, value {m}, rows {M88Plan.named D}"
-  | .choice c => return c.text
+  | .choice c | .cases _ c => return c.text
   | .table w _ r => return s!"the table, for {repr w}: {match r with | .value _ => "a value's reply" | .any _ => "any result's reply"}"
 
 /-- Rows that need more than one step: `8 ≤ 3a + 4b`, `3a + 2b ≤ 7` and `3b + 2 ≤ 5a` have no solution, but a rational one. -/

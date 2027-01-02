@@ -141,7 +141,7 @@ def search (r : Reserve) (note : Note) (watch : Watch) (q : Question MetaM) (lim
 /-- `M186Shares.answer`. -/
 def answer (r : Reserve) (note : Note) (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First MetaM NegFind.Reply := do
   match ← within (fun s => return ⟨.spent s, .request, []⟩) (do watch .request; problem a) with
-  | .ok (.choice t k m ws) => return .choice (← search r note watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
+  | .ok (.choice t k m ws _) => return .choice (← search r note watch (m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)) lim ws)
   | .ok (.plain ..) => throwError "a query without a choice"
   | .error w => throwThe First ⟨w, .request, []⟩
 

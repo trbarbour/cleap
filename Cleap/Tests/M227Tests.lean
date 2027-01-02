@@ -1,10 +1,10 @@
+import Cleap.Bridge.M191Explain
 import Cleap.Bridge.M227Client
-import Cleap.Bridge.M227Explain
 
 /-!
-# Cleap.Tests.M227Tests: two guards exclude a sum together (step M227)
+# Cleap.Tests.M227Tests: two guards exclude a sum together (steps M227 and M227A)
 
-doc/TASK-LEAN-AFTER-1702.md M227; doc/reports/REPORT-M227.md. `scripts/m227` counts more requests and judges them without Lean.
+doc/TASK-LEAN-AFTER-1702.md M227; doc/reports/REPORT-M227.md, doc/reports/REPORT-M227A.md. `scripts/m227` counts more requests and judges them without Lean.
 -/
 
 open Cleap.Bridge Cleap.Bridge.NegTable
@@ -30,17 +30,6 @@ by guards 1 and 2 alone:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m227_show crossed.reply (Request.value (crossed.input 2) (.ofNat 1)) crossedRun
-/-! Today there is a reason only. -/
-/--
-info: certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 2, guard 1); witnessed at the canonical valuation of the input)
-reason: each of the 2 preimages fails a guard (v is the value):
-  a = 0 and b = 1: guard 2, k ≤ 2 * a + b, fails (a from 0 to k - v - 1)
-  a = 1 and b = 0: guard 1, k ≤ a + 2 * b, fails (a from 2 * v - k + 1 to v)
-cuts of the round, beside the outcome: budget cut at stage 2
-how much is excluded isn't said (fibreCover): the evidence goes over the numbers that give this one value, so it is about no other
--/
-#guard_msgs in
 #logic_neg_show (explaining) crossed.reply (Request.value (crossed.input 2) (.ofNat 1)) crossedRun
 /-! **The neighbour 2 is a result**, so nothing is excluded. -/
 /--
@@ -49,7 +38,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said: the table has no evidence at this request
 -/
 #guard_msgs in
-#m227_show crossed.reply (Request.value (crossed.input 2) (.ofNat 2)) crossedRun
+#logic_neg_show (explaining) crossed.reply (Request.value (crossed.input 2) (.ofNat 2)) crossedRun
 /-! **Each guard alone allows 1**: without the second, -/
 /--
 info: has a result: 1, with a = 0 and b = 1 (checked: every guard holds there, and the result is the requested value)
@@ -57,7 +46,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said: the table has no evidence at this request
 -/
 #guard_msgs in
-#m227_show first.reply (Request.value (first.input 2) (.ofNat 1)) firstRun
+#logic_neg_show (explaining) first.reply (Request.value (first.input 2) (.ofNat 1)) firstRun
 /-! and without the first. -/
 /--
 info: has a result: 1, with a = 1 and b = 0 (checked: every guard holds there, and the result is the requested value)
@@ -65,7 +54,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said: the table has no evidence at this request
 -/
 #guard_msgs in
-#m227_show second.reply (Request.value (second.input 2) (.ofNat 1)) secondRun
+#logic_neg_show (explaining) second.reply (Request.value (second.input 2) (.ofNat 1)) secondRun
 /-- **What the two guards say together is all there is to say**: twice `k` is at most three times the result. -/
 theorem crossed_iff (k v : Nat) : Graph.selGraph crossed.sel crossed.body (Cleap.Source.Val.ofNat k, ()) (Cleap.Source.Val.ofNat v) ↔ 2 * k ≤ 3 * v := by
   rw [crossed.graph_iff]
@@ -87,7 +76,7 @@ by guards 1 and 2 alone:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m227_show uneven.reply (Request.value (uneven.input 7) (.ofNat 4)) unevenRun
+#logic_neg_show (explaining) uneven.reply (Request.value (uneven.input 7) (.ofNat 4)) unevenRun
 /-! An equation is one of the two. -/
 /--
 info: certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 2, guard 1); witnessed at the canonical valuation of the input)
@@ -102,7 +91,7 @@ by guards 1 and 2 alone:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m227_show equation.reply (Request.value (equation.input 5) (.ofNat 3)) equationRun
+#logic_neg_show (explaining) equation.reply (Request.value (equation.input 5) (.ofNat 3)) equationRun
 /-! **Large results.** Here today's reader goes through the numbers of `b`, and its words stay. -/
 /--
 info: certified: this value is excluded, by the rule fibreCover (tree fibreCover(guard 1, guard 2); witnessed at the canonical valuation of the input)
@@ -123,7 +112,7 @@ in 5 cases:
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m227_show above.reply (Request.value (above.input 2) (.ofNat 2)) aboveRun
+#logic_neg_show (explaining) above.reply (Request.value (above.input 2) (.ofNat 2)) aboveRun
 /-! ## Alternatives -/
 
 /-! **The guards are in different alternatives**: 1 is a result of each. -/
@@ -134,7 +123,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said: the table has no evidence at this request
 -/
 #guard_msgs in
-#m227_show apart.reply (Request.value (apart.input 2) (.ofNat 1)) apartRun
+#logic_neg_show (explaining) apart.reply (Request.value (apart.input 2) (.ofNat 1)) apartRun
 /-! Asked for 0, each alternative is excluded by its own guard, and the two are never added. -/
 /--
 info: certified: this value is excluded, by the rule alternatives (tree alternatives(fibreCover(guard 1), fibreCover(guard 1)); witnessed at the canonical valuation of the input)
@@ -152,7 +141,7 @@ alternative 2 of 2: none is 0 or less, by guard 1 (guard 2 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m227_show apart.reply (Request.value (apart.input 2) (.ofNat 0)) apartRun
+#logic_neg_show (explaining) apart.reply (Request.value (apart.input 2) (.ofNat 0)) apartRun
 /-! **Both in the first alternative**, and the second has a guard that is enough. -/
 /--
 info: certified: this value is excluded, by the rule alternatives (tree alternatives(fibreCover(guard 2, guard 1), valueClash(guard 1, private numbers at least 1, 0)); witnessed at the canonical valuation of the input)
@@ -174,7 +163,7 @@ alternative 2 of 2: none is 1 or less, by guard 1 (guard 3 of the query):
 checked by the kernel on the query itself
 -/
 #guard_msgs in
-#m227_show beside.reply (Request.value (beside.input 2) (.ofNat 1)) besideRun
+#logic_neg_show (explaining) beside.reply (Request.value (beside.input 2) (.ofNat 1)) besideRun
 /-! ## What stays open
 
 **Whole numbers only**: with a half for each unknown, both guards of `halves` hold for 2 and the sum is 1. So no multipliers exist (`halves_open`), although 1 isn't a result (`halves_none`). -/
@@ -188,7 +177,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 how much is excluded isn't said (fibreCover): the evidence goes over the numbers that give this one value, so it is about no other
 -/
 #guard_msgs in
-#m227_show halves.reply (Request.value (halves.input 2) (.ofNat 1)) halvesRun
+#logic_neg_show (explaining) halves.reply (Request.value (halves.input 2) (.ofNat 1)) halvesRun
 /-- The rows of two guards `k ≤ p·a + q·b`, and of "the result is at most `v`". -/
 def atLeast (g : Nat) (p q k : Int) : Con := ⟨g, [-p, -q], k⟩
 def atMost (v : Int) : Con := ⟨0, [1, 1], -v⟩
@@ -233,7 +222,7 @@ The table's answer for `crossed` at 2 and 1, with its evidence changed. -/
 open Lean Meta Elab in
 def damaged (change : List ValRule.LineCert → List ValRule.LineCert) : TermElabM Unit := do
   let a ← NegShow.ask (← `(crossed.reply (Request.value (crossed.input 2) (.ofNat 1)) crossedRun))
-  logInfo ((← M227Explain.oneText a change).getD "nothing")
+  logInfo ((← M191Explain.oneText a change).getD "nothing")
 
 /--
 info: how much is excluded: no result is 1 or less
@@ -261,7 +250,7 @@ open Lean Meta Elab in
 /-- The same for a query with a choice: `beside` at 2, asked for 1. -/
 def damagedChoice (change : List ValRule.LineCert → List ValRule.LineCert) : TermElabM Unit := do
   let a ← NegShow.ask (← `(beside.reply (Request.value (beside.input 2) (.ofNat 1)) besideRun))
-  logInfo (match ← M227Explain.explained a M191Explain.certsOf change with | .ok _ => "explained" | .error _ => "nothing")
+  logInfo (match ← M191Explain.explained a change with | .ok _ => "explained" | .error _ => "nothing")
 
 /-- info: explained -/
 #guard_msgs in
