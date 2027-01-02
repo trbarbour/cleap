@@ -265,7 +265,7 @@ Now it is settled: 7 hours less is the nearest change. The line gave one half of
 
 1. For the count 2, which size is the nearest to 8? And for the count 5? Predict both, then ask, and check a proposal by asking again.
 2. Ask the offer for 8 things. One way is still unread. Why can Lean say no this time, and who says it?
-3. Write the offer so that Lean can read it. *Hint: let `paid` be a number of its own, with the rule `paid + 1 = x`.* Then ask for 20 again, and how `size` has to change for 25.
+3. Write the offer so that Lean can read it. *Hint: let `paid` be a number of its own, with the rules `x ≤ 2 * paid` and `2 * paid ≤ x + 1`.* Then ask for 20 again, and how `size` has to change for 25.
 4. Is 4 excluded by the order's table for the same inputs, and what is said about 3 then?
 5. Look at your five predictions again. Which were wrong, and which word in the reply would have told you?
 
