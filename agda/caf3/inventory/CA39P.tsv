@@ -1,0 +1,3 @@
+core-root	clients/CA39P/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA39P/Enough.agda	--safe --cubical-compatible
+refused	test/refused/CA39P/Same.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
