@@ -14,7 +14,7 @@ open Cleap.Bridge.NegTable
 open Cleap.Bridge.M23Round (Derivation)
 open Cleap.Bridge.M121Client Cleap.Bridge.M98Client
 open Cleap.Bridge.M121Long (baked)
-open Cleap.Bridge.M224Reason
+open Cleap.Bridge.M224Data
 open Cleap.Tests.M166Tests Cleap.Tests.M203Tests Cleap.Tests.M203ATests Cleap.Tests.M206Tests Cleap.Tests.M215Tests
 open Lean Meta Elab Command
 
@@ -26,7 +26,7 @@ def both (ans ev : Term) : TermElabM String := do
   let w ← M176Written.elabByLean ev
   let w ← M107Read.deeper (withTransparency .all (NegShow.normal NegTableGen.readDepth w))
   let text : Option M19Cert.Refusal → String := fun | some why => why.text | none => "nothing is wrong"
-  let ours := text (← quick? r w)
+  let ours := text (← quick? r.tbl r.ρ r.body (r.point?.map (·.1)) w)
   let some _ ← bodyOf r.body | throwError "the query isn't read"
   match ← M19Confirm.readReason r w with
   | .ok theirs => if text theirs == ours then return ours else throwError "today: {text theirs}\nfrom data: {ours}"
@@ -75,7 +75,7 @@ line 0 is the first that doesn't follow: it uses row 5, and the request has no s
 
 /-! ## The command
 
-The same words as the public command for evidence as a user writes it, and for evidence that is a function's result, which isn't data and is left to the public command's reading. -/
+The same words as before step M224A for evidence as a user writes it, and for evidence that is a function's result, which isn't data and is read by reduction as before. -/
 
 /-- The messages of both commands without their names, the theorem and its axioms. The state is put back. -/
 def said (cmd : String) (stx : Syntax) (thm : Name) : CommandElabM (List String × Option Expr × List Name) := do
@@ -96,7 +96,7 @@ elab "#commands " q:ident ans:term:max ws:("|" term)+ : command => do
     let w : Term := ⟨w[1]⟩
     let w ← `(($w))
     let a ← said "#logic_neg_confirm" (← `(command| #logic_neg_confirm $ans:term by $w:term as $t)) (query.getPrefix ++ `t224)
-    let b ← said "#m224_confirm" (← `(command| #m224_confirm $ans:term by $w:term as $t)) (query.getPrefix ++ `t224)
+    let b ← said "#m224_before" (← `(command| #m224_before $ans:term by $w:term as $t)) (query.getPrefix ++ `t224)
     unless a.1 == b.1 && a.2.1 == b.2.1 && a.2.2 == b.2.2 && !a.1.isEmpty do throwError "{a.1}\n{b.1}"
     return if a.2.1.isSome then s!"accepted, by {b.2.2}" else ((b.1[0]?.getD "").splitOn "\nOther evidence").head!
   logInfo ("\n".intercalate out)
@@ -120,13 +120,30 @@ info: accepted, by [Quot.sound, propext]
 #guard_msgs in
 #commands bakery (bakery.replyAny (Request.any (bakery.input 48)) runBakery) | (.guards twentyOne) | (.guards (saying 15 (at_ 10 5 (-1), 5) twentyOne)) | (.value (baked 12 ten 48)) | (.guards ⟨[], .row 2⟩)
 
-/-! ## Where today's command can't read the reason
+/-! ## Where reduction can't read the reason
 
 Line 17 adds up 1,022 rows, and its constant is wrong. Reduction goes too deep there. The data is read, and the compiled program names the line. -/
 
 /-- info: today it can't be read; from data: line 17 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 0 -/
 #guard_msgs in
 #both (bakery.replyAny (Request.any (bakery.input 48)) runBakery) | (.guards (longAfter 1022 1))
+
+/- So the command names it where the evidence is written out. Before step M224A it said that the reason can't be read. -/
+elab "#written " ans:term:max "|" w:term : command => do
+  let written ← liftTermElabM do
+    let w ← M107Read.deeper (withTransparency .all (NegShow.normal NegTableGen.readDepth (← M176Written.elabByLean w)))
+    addDecl (.defnDecl { name := `Cleap.Tests.M224Tests.long, levelParams := [], type := ← inferType w, value := w, hints := .abbrev, safety := .safe })
+    return mkIdent `Cleap.Tests.M224Tests.long
+  let (before, _) ← said "#m224_before" (← `(command| #m224_before $ans:term by $written:ident as $(mkIdent `t224))) `none
+  let (now, _) ← said "#logic_neg_confirm" (← `(command| #logic_neg_confirm $ans:term by $written:ident as $(mkIdent `t224))) `none
+  logInfo ("\n".intercalate ((before ++ now).map fun t => (t.splitOn "\n").head!))
+
+/--
+info: #: this evidence is refused, but the reason can't be read:
+#: this evidence is refused: line 17 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] with the constant 0
+-/
+#guard_msgs in
+#written (bakery.replyAny (Request.any (bakery.input 48)) runBakery) | (.guards (longAfter 1022 1))
 
 /-! ## Stops stay as they are
 
@@ -160,7 +177,7 @@ elab "#reading " c:("cancelled")? ans:term:max "|" w:term : command => do
   let o ← Cleap.Bridge.M127Boundary.caught <| liftTermElabM do
     let r ← M19Confirm.readAsked ans
     let w ← withTransparency .all (NegShow.normal NegTableGen.readDepth (← M176Written.elabByLean w))
-    withTheReader Core.Context (fun c => { c with cancelTk? := some token }) (quickReason r w)
+    withTheReader Core.Context (fun c => { c with cancelTk? := some token }) (M19Confirm.rejectedReason r w)
   logInfo <| match o with
     | .ok (.ok (some _)) => "a reason"
     | .ok _ => "no reason"
@@ -175,7 +192,7 @@ elab "#reading " c:("cancelled")? ans:term:max "|" w:term : command => do
 
 /-! ## The theorem that ties them together -/
 
-/-- info: 'Cleap.Bridge.M224Reason.refusalOf_eq' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.M224Data.refusalOf_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms refusalOf_eq
 

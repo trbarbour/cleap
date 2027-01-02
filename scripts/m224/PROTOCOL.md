@@ -50,3 +50,4 @@ Budget: two and a half hours. A process that fails ends the run, and is reported
 - `right` and `long`: 16 more rounds of ten exams with right evidence, and 12 of 300 days with right evidence and with a wrong first line. The counted rounds left these open or called them slower, though right evidence runs the same code in both commands. The results above aren't replaced.
 - `stops` once more, in a new folder, for its times.
 - `tables.py` required words from every way. Today's command has none where it can't read the reason.
+- **Since step M224A** the public command is what `quick` was. So `now` and `again` run `#m224_before`, and `quick` runs `#logic_neg_confirm`. The data in `data` is from before that. `M224Reason.quickReason` is now `M19Confirm.rejectedReason`.
