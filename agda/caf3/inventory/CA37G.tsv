@@ -1,6 +1,9 @@
 # Step CA37G. ../gate.py explains the kinds.
 driver	ca37g/Main.agda	--cubical-compatible	CA37G.Program as a program; what ca37g/run.py compares, counts and times
 library	ca37g/ca37g.agda-lib	name: cleap-agda-ca37g; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA37G/Capped.agda	--safe --cubical-compatible
+core-root	clients/CA37G/CappedControls.agda	--safe --cubical-compatible
+core-root	clients/CA37G/CappedRight.agda	--safe --cubical-compatible
 core-root	clients/CA37G/Controls.agda	--safe --cubical-compatible
 core-root	clients/CA37G/OfBlocks.agda	--safe --cubical-compatible
 core-root	clients/CA37G/Packed.agda	--safe --cubical-compatible
@@ -8,6 +11,7 @@ support-root	clients/CA37G/Program.agda	--safe --cubical-compatible	reads famili
 core-root	clients/CA37G/Right.agda	--safe --cubical-compatible
 core-root	clients/CA37G/Turns.agda	--safe --cubical-compatible
 core-root	clients/CA37G/Walk.agda	--safe --cubical-compatible
+refused	test/refused/CA37G/CappedIsDefault.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA37G/EmptyIsFree.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA37G/PaidAgain.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
 refused	test/refused/CA37G/StopsEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

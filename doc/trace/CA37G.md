@@ -40,3 +40,26 @@ Source: `doc/TASK-AGDA-CA37.md`, CA37G (PR 1637). Report `doc/reports/REPORT-CA3
 **Nothing is paid in advance (R4).** To solve all pairs first would tell which blocks are apart. The walk meets each pair when it needs it, and pays the same for it.
 
 **Single blocks are solved outside the budget.** Without their numbers there would be no first limits, and their cost is one solve each.
+
+## Later: the beginning with a cap, by name (2 January 2027)
+
+Step CA38R compared this count with and without step CA38D's cap 2^j. Tim chose on 2 January to offer the count with the cap by name. It is `CA37G.Capped`. `unknown` stays the default, and its values don't change.
+
+| Requirement | Met by | Verified by |
+| --- | --- | --- |
+| Better limits if the budget ends early | `capped`, which cuts the upper limit once before the first solve | `capped-low`, `never-wider`; `CappedControls.ring`; the comparison of CA38R |
+| The number is between the limits | | `capped-around`, for every family and every list of budgets |
+| A user can tell that the count is over | The limits meet | `capped-met` |
+| What is enough stays enough | | `capped-enough` |
+| No more is solved | | `never-dearer`, for every list of budgets; `CappedControls.full` |
+| Nothing is solved twice | The walk is CA37G's | `capped-pays`, `paid-once` |
+| Used like the default | The same `State`, `turn` and `turns` | `CappedControls.between`, `between-right` |
+| The default is still another one | | Refused `CappedIsDefault` |
+
+`Capped`, `CappedRight` and `CappedControls` are in the verified core, without builtins beyond the list. `CappedControls.as-studied` says that this is the count whose limits, solves and times `doc/reports/REPORT-CA38R.md` gives.
+
+**Not in place of `unknown`.** The cap is never worse in limits or solves, but it makes no count that ends faster, and how often unions are nearly full isn't known. So a caller chooses.
+
+**No cap for limits that are handed over.** CA38R has it, after the ordinary client. There it isn't proved that the limits are never wider, and 63% of the direct solves are repeated. So it stays a study.
+
+**A dependency to maintain.** `Capped` imports `CA38D.Cap`, and `CappedRight` also CA38D's and CA38G's theorems. A change to one of these is a change to this offer. No other module of CA37G imports the three, so there is no cycle.
