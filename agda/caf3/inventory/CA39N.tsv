@@ -1,0 +1,8 @@
+driver	ca39n/Main.agda	--cubical-compatible	Read lines and display both versions of the private CA38N strict reply
+library	ca39n/ca39n.agda-lib	name: cleap-agda-ca39n; include: ../src ../clients .; depend: cubical; flags: -W error
+support-root	clients/CA39N/Boundary.agda	--safe --cubical-compatible	Proof relating CA32I.Program conversion and CA39N.Read at the strict reply boundary
+core-root	clients/CA39N/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA39N/Program.agda	--safe --cubical-compatible	Executable support using CA38N.Program for the original strict reader
+core-root	clients/CA39N/Read.agda	--safe --cubical-compatible
+core-root	clients/CA39N/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA39N/Missing.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
