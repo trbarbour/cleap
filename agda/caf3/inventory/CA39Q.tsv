@@ -1,0 +1,6 @@
+driver	ca39q/Main.agda	--cubical-compatible	Isolated text I/O for CA39Q.Program
+library	ca39q/ca39q.agda-lib	name: cleap-agda-ca39q; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA39Q/Caller.agda	--safe --cubical-compatible
+core-root	clients/CA39Q/Controls.agda	--safe --cubical-compatible
+support-root	clients/CA39Q/Program.agda	--safe --cubical-compatible	Text requests for comparing full CA38Q replies and route selection
+refused	test/refused/CA39Q/Later.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
