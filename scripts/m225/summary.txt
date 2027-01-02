@@ -1,0 +1,22 @@
+seed 3: 40 queries, 1 of them with more than eight alternatives, 190 requests, 0 errors
+  change, at most eight: a number: 32
+  change, at most eight: no number helps: 94
+  change, more than eight alternatives: not read: 4
+  find, at most eight: truth no, reply no: 126
+  find, at most eight: truth yes, reply yes: 60
+  find, more than eight alternatives: truth no, reply open: 4
+  show, at most eight: truth no, reply no: 15
+  show, at most eight: truth no, reply open: 111
+  show, at most eight: truth yes, reply open: 48
+  show, at most eight: truth yes, reply yes: 12
+  show, more than eight alternatives: truth no, reply open: 4
+seed 4: 24 queries, 0 of them with more than eight alternatives, 121 requests, 0 errors
+  change, at most eight: a number: 20
+  change, at most eight: no number helps: 51
+  find, at most eight: truth no, reply no: 71
+  find, at most eight: truth yes, reply yes: 50
+  show, at most eight: truth no, reply no: 17
+  show, at most eight: truth no, reply open: 54
+  show, at most eight: truth yes, reply open: 26
+  show, at most eight: truth yes, reply yes: 24
+FAULTS: 0
