@@ -1,0 +1,4 @@
+core-root	clients/CA39I/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA39I/Replay.agda	--safe --cubical-compatible
+core-root	clients/CA39I/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA39I/Changed.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
