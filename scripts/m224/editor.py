@@ -22,7 +22,7 @@ def step_m216() -> Any:
 
 
 m216: Final = step_m216()
-COMMANDS: Final = {"now": "#logic_neg_confirm", "again": "#logic_neg_confirm", "quick": "#m224_confirm"}
+COMMANDS: Final = {"now": "#m224_before", "again": "#m224_before", "quick": "#logic_neg_confirm"}
 m216.COMMANDS.update(COMMANDS)
 
 

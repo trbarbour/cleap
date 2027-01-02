@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Step M224: the stages of a refusal. Outside the build and CI. PROTOCOL.md says what is claimed.
-#   LAKE_ARTIFACT_CACHE=false scripts/m224/run.sh DIR [same|stops|exams|right|days|long|held|editor|pieces]...
+#   LAKE_ARTIFACT_CACHE=false scripts/m224/run.sh DIR [same|stops|exams|right|days|long|adopted|held|editor|pieces]...
 # 16 GB, and a machine that does nothing else, for about two hours. Each part adds to its own file, so a part is run into a new folder or not at all.
 set -euo pipefail
 out=$(mkdir -p "$1" && cd "$1" && pwd); shift
@@ -28,15 +28,15 @@ stages() { local names=$1 layouts=$2; rm -f "$out/one"; M224_NAMES=$names M224_L
 # One of the two layouts for 300 days, in turns.
 days() { stages bakery-300 "$([ $(( $2 / 2 % 2 )) = 0 ] && echo one || echo lines)" "$1" "$2"; }
 editor() { python3 -B "$here/m224/editor.py" "$out/Stages.lean" "$out/all.in" "$out/text" "$@"; }
-# The requests of step M139A, where the kernel stops at a limit, by this command.
-stops() { (cd "$here/.." && lake env lean "${options[@]}" "$out/$1/Runs.lean" | sed 's/#m224_confirm/#logic_neg_confirm/g' > "$out/$2"); }
+# The requests of step M139A, where the kernel stops at a limit, by the command before and now.
+stops() { (cd "$here/.." && lake env lean "${options[@]}" "$out/$1/Runs.lean" | sed 's/#m224_before/#logic_neg_confirm/g' > "$out/$2"); }
 [ $# -gt 0 ] || set -- same stops exams days held editor pieces
 for part in "$@"; do case $part in
   same) rm -f "$out/same.txt"; M224_MODE=same M224_LAYOUTS=one M224_NAMES="exams-10 bakery-100 dense-56-40 fill-60-14 bakery-300" M224_OUT="$out/same.txt" lean;;
   stops)
     mkdir -p "$out/before" "$out/now"
-    cp "$here/m139a/Runs.lean" "$out/before/Runs.lean"
-    sed 's/#logic_neg_confirm/#m224_confirm/g; 0,/^import /s/^import /import Cleap.Bridge.M224Reason\nimport /' "$here/m139a/Runs.lean" > "$out/now/Runs.lean"
+    cp "$here/m139a/Runs.lean" "$out/now/Runs.lean"
+    sed 's/#logic_neg_confirm/#m224_before/g; 0,/^import /s/^import /import Cleap.Bridge.M224Reason\nimport /' "$here/m139a/Runs.lean" > "$out/before/Runs.lean"
     stops before before-1; stops now after-1; stops now after-2; stops before before-2
     python3 -B "$here/m166a/answers.py" "$out" > "$out/answers.txt" || echo "a claim about the stops fails: $out/answers.txt" >&2;;
   exams) turns "$out/exams.txt" 0 8 stages exams-10 "one lines";;
@@ -44,6 +44,8 @@ for part in "$@"; do case $part in
   # Added after the counted rounds, for the cases that they left open.
   right) export M224_FAULTS=right; turns "$out/right.txt" 1 16 stages exams-10 one; unset M224_FAULTS;;
   long) export M224_FAULTS="right first"; turns "$out/long.txt" 1 12 stages bakery-300 one; unset M224_FAULTS;;
+  # Step M224A, m224a/PROTOCOL.md: requests that step M224 didn't time.
+  adopted) turns "$out/adopted.txt" 0 4 stages "bakery-24 bakery-160 exams-11 dense-9-8 dense-28-40 dense-56-95 fill-26-25" lines;;
   held) turns "$out/held.txt" 0 4 stages "bakery-100 exams-12 dense-56-40 dense-90-95 fill-60-14" one;;
   editor)
     rm -f "$out/text"; M224_MODE=text M224_NAMES=exams-10 M224_OUT="$out/text" lean

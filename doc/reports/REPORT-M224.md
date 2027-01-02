@@ -2,6 +2,8 @@
 
 Task: `doc/TASK-LEAN-AFTER-1702.md`, M224. Base: main ab819a02. A study: no public command changes. Module: `Cleap/Bridge/M224Reason.lean`. Tests: `Cleap/Tests/M224Tests.lean`. Trace: `doc/trace/M224.md`. Rules, programs and data: `scripts/m224`.
 
+**Since step [M224A](REPORT-M224A.md)** `#logic_neg_confirm` is what the private command here was. "Now" in this report is the command before, which is `#m224_before` today, and "private" is `#logic_neg_confirm`.
+
 ## 1. Result
 
 **Most of a refusal's time goes into finding the reason, after the kernel has already refused.** `#logic_neg_confirm` finds it by reduction in `Meta`, which works out every line before the wrong one again, and far more slowly than the kernel. With ten exams and a wrong last line that is 8.1 of 9.6 s, and the kernel's check is 1.3 s.
