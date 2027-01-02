@@ -1,0 +1,3 @@
+# Step M224 (doc/TASK-LEAN-AFTER-1702.md): the stages of a refusal in `#logic_neg_confirm`, and its reason from data.
+Cleap/Bridge/M224Reason.lean
+Cleap/Tests/M224Tests.lean

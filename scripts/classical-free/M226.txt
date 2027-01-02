@@ -1,0 +1,5 @@
+# Step M226 (doc/TASK-LEAN-AFTER-1702.md): a query with a case for 0 and one for a successor, for each number that it matches on.
+Cleap/Bridge/M226Front.lean
+Cleap/Bridge/M226Graph.lean
+Cleap/Bridge/M226Number.lean
+Cleap/Tests/M226Tests.lean

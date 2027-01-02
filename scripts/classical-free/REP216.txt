@@ -1,0 +1,8 @@
+# Step REP216 (doc/TASK-LEAN-AFTER-1702.md): two absent lists of four fields that share three.
+Cleap/Tests/REP216Fours.lean
+Cleap/Tests/REP216Search0.lean
+Cleap/Tests/REP216Search1.lean
+Cleap/Tests/REP216Search2.lean
+Cleap/Tests/REP216Search3.lean
+Cleap/Tests/REP216Search4.lean
+Cleap/Tests/REP216Search5.lean

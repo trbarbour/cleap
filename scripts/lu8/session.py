@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Steps LU8 to LU13: both guides, both desk sessions and the exercises on repairs, on a choice, on fixing a request, on two alternatives at once, on a first query of the reader and on the nearest change, block by block as a reader has them.
+"""Steps LU8 to LU14: both guides, both desk sessions and the exercises on repairs, on a choice, on fixing a request, on two alternatives at once, on a first query of the reader, on the nearest change and on repairs from an explanation, block by block as a reader has them.
 
     session.py script > FILE   # one Bash script with all blocks, to run at the root of a checkout, also on a machine without Python
     session.py judge FILE      # what that script printed, against the replies in the documents
     session.py run             # both, here
-    session.py plans           # the questions of the six exercises without Lean, by trying all plans
+    session.py plans           # the questions of the seven exercises without Lean, by trying all plans
 
 The blocks are taken from the documents. `doc/TUTORIAL.md` also says in words where a block of Lean goes and what a reader changes: `tutorial` does that with `sed`.
 The clone and the shell for NixOS are left out: the script starts in a checkout, and its first step is the first build."""
@@ -115,7 +115,8 @@ def steps() -> list[Step]:
     both = [*printed("scripts/lu11/TOGETHER.md", "<!-- section -->"), *printed("scripts/lu11/ANSWERS.md", "# Answers")]
     own = [*printed("scripts/lu12/OWN.md", "<!-- section -->"), *printed("scripts/lu12/ANSWERS.md", "# Answers")]
     nearest = [*printed("scripts/lu13/NEAREST.md", "<!-- section -->"), *printed("scripts/lu13/ANSWERS.md", "# Answers")]
-    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix, *both, *own, *nearest]
+    repair = [*printed("scripts/lu14/REPAIR.md", "<!-- section -->"), *printed("scripts/lu14/ANSWERS.md", "# Answers")]
+    return [*first_session(), *tutorial(), build, again, *desk, *printed("scripts/lu8/REPAIRS.md", "# "), *choice, *fix, *both, *own, *nearest, *repair]
 
 
 def script() -> str:
@@ -210,6 +211,11 @@ def playing(seats: int) -> set[int]:
     return {players for team in range(1, seats + 1) for players in (2 * team, 3 * team - 1)}
 
 
+def bags(apples: int, pears: int) -> set[int]:
+    """The numbers of bags, up to 40: a red one holds 2 apples and 1 pear, a green one 1 apple and 2 pears."""
+    return {r + g for r in range(21) for g in range(21) if apples <= 2 * r + g and pears <= r + 2 * g}
+
+
 def facts() -> Iterator[tuple[str, bool]]:
     yield "200 people need 4 empty seats", [e for e in range(5) if filled(200, e)] == [4]
     yield "200 people, no seat empty: 204 and 196 are the nearest", [n for n in range(196, 206) if filled(n, 0)] == [196, 204]
@@ -246,6 +252,11 @@ def facts() -> Iterator[tuple[str, bool]]:
     yield "one player goes home: 7 players need 8 seats", [s for s in range(1, 10) if any(7 in (2 * team, team - 1) for team in range(1, s + 1))] == [8, 9]
     yield "a referee: 5, 8 and 5 seats are the nearest to 4 for 14, 16 and 10 players", [min(s for s in sizes if n in playing(s)) for n in (14, 16, 10)] == [5, 8, 5]
     yield "a referee: three teams never give 16 or 10 players", all(3 * team - 1 not in (16, 10) for team in sizes)
+    yield "one bag: for 2 apples or 2 pears, not for both", [1 in bags(*n) for n in ((2, 0), (0, 2), (2, 2))] == [True, True, False]
+    yield "3 bags: with 5 pears 4 apples at most, with 6 apples 3 pears at most", (max(a for a in range(20) if 3 in bags(a, 5)), max(p for p in range(20) if 3 in bags(6, p))) == (4, 3)
+    yield "6 apples and 5 pears: 4 bags at least, though each alone needs 3", (min(bags(6, 5)), min(bags(6, 0)), min(bags(0, 5))) == (4, 3, 3)
+    yield "3 bags never hold 7 apples", not any(3 in bags(7, p) for p in range(20))
+    yield "the weight: 3 kilos are a result for 3 and not for 5", [any(n <= 2 * m + b == 3 for m in range(4) for b in range(4)) for n in (3, 5)] == [True, False]
     yield "7 players in two teams that differ, with 4 seats", any(a + b == 7 for a in range(1, 5) for b in range(1, 5))
 
 
