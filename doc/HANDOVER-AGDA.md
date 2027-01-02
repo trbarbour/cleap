@@ -1,14 +1,18 @@
 # Cubical Agda review handover
 
+## Checkpoint after CA38
+
+[CA38 review](REVIEW-AGDA-CA38.md) · [CA39 and CAF26 for Codex](TASK-AGDA-CA39.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
+
+- **Basis.** [Main through #1761](https://github.com/trbarbour/cleap/tree/ab819a023895d5cc5451345a831ba019b23b910b) includes #1701, CA38A–T, CAF25, CAU1’s short path and I51. Tim chose [CA37G.Capped](../agda/clients/CA37G/Capped.agda) by name in #1761. Keep `unknown` as default. The cap counts distinct visible rows. Client, GivenAmount, Certified and fixed saved-row displays retain their existing roles.
+- **First question.** Prove the [minimum guard calculation](REVIEW-AGDA-CA38.md#minimum-guards-from-the-requested-pairs). Independent enumeration agreed for all conditions through bound five. Preserve successful route order and finite-fuel behaviour. CA38P provides three interface statements for exact route proofs. Weaker requirements for replies remain open. Prefer target-only as the private baseline for the bundle.
+- **Counting.** Direct first for exact counts. Client first for low-credit intervals remains a study. CA38G proves unique direct payments. Of 68,077 direct solves after the capped handoff in CA38R, 42,686 repeated earlier work. Investigate reuse and the open regional comparison. CA38S’s pivot evidence is useful on a populated ledger. Keep it off the default path.
+- **Dispatch.** Codex is now the programming agent. Prioritise A, B, D, G, I, L, P and CAF26. Nine other independent starts. [Q–T](TASK-AGDA-CA39.md#after-landing) need named landings. Check local assignments including CA23L and keep CAU1. Codex coordinates concurrency and merges.
+- **CI.** I51 (#1742) installed progress reporting. #1757 installed seventeen study jobs and four roots shares. Observe queue delay alongside execution before changing either. Preserve one integration queue and CHECKS rule 5.
+
 ## Checkpoint after CA37
 
-[CA37 review](REVIEW-AGDA-CA37.md) · [CA38 and CAF25 briefs](TASK-AGDA-CA38.md#dispatch) · [Standing usability assignment](#standing-usability-assignment)
-
-- **Basis.** [Main through #1699](https://github.com/trbarbour/cleap/tree/ee6f58ca95016c5ff6ebb078d4919f7ee78657e3) contains #1637, CA37A–T, CAF24, CAU1’s recovery exercise and I50. Tim chose on 31 December to keep displays fixed while searches are stored. Keep the owner, envelope and restart studies private. Keep Client as default, GivenAmount and Certified opt-in. CA37P needs no interface change.
-- **Counting.** Read CA37E §5 alongside CA36R. Of the 906, 905 genuinely overlap, four of those in a different group. Family 311 has no such overlap. CA37F §2 and Anchor’s opening comment reverse the inequality. The code proves a lower bound on the common count. Test the [universe cap and pivot bound](REVIEW-AGDA-CA37.md#two-bounds-to-try-first). Compare direct and short-prefix routes over the full sample before recommending a named option. Unique direct subset payments still need a proof.
-- **Callers.** CA37Q’s z ≥ 16 strategy is measured on one bundle. Check fresh workloads and dependence on private names. Keep the intersection of published intervals and reserve rotation for fairness. CA37T assumes the right search, layout and displayed number. A stop within a multi-page command still needs proof.
-- **Dispatch.** Prioritise D, E, F, G, K, A, I and CAF25. Nine more independent starts. [Q–T](TASK-AGDA-CA38.md#after-landing) require named results. Check local assignments including CA23L. Reserve CAU1. Claude chooses concurrency and merges.
-- **CI.** Keep fourteen study jobs and three roots shares. Look again at 3,900 files or 1,600 seconds on a study job or share. Trial progress logging privately. Follow [I50](trace/I50.md) and CHECKS rule 5 for eligible study scripts. Full CI still runs on shared landings.
+[CA37 review](REVIEW-AGDA-CA37.md) and [CA38 briefs](TASK-AGDA-CA38.md#dispatch) from #1699 cover the previous round.
 
 ## Checkpoint after CA36
 
@@ -60,11 +64,11 @@
 
 ## Resuming the stream
 
-Use this page to resume independent review of the Cubical Agda (CA) stream of CLeaP in `trbarbour/cleap`. Tim makes project decisions. Claude Code implements and coordinates the work. The reviewer checks the mathematics, architecture and experimental evidence, advises Tim on proposals and prepares the next briefs.
+Use this page to resume independent review of the Cubical Agda (CA) stream of CLeaP in `trbarbour/cleap`. Tim makes project decisions. The programming agent (Codex) implements and coordinates the work. The reviewer checks the mathematics, architecture and experimental evidence, advises Tim on proposals and prepares the next briefs.
 
 ## Checkpoint after CA24
 
-Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca37) for dispatch.
+Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.md#dispatch). Use the [current checkpoint](#checkpoint-after-ca38) for dispatch.
 
 ## Starting a fresh conversation
 
@@ -88,12 +92,12 @@ Historical [CA24 review](REVIEW-AGDA-CA24.md) and [CA25 briefs](TASK-AGDA-CA25.m
 
 ## Standing usability assignment
 
-Tim reserved **one ongoing Claude thread** for [CAU1](TASK-AGDA-CAU1.md). The [guide](GETTING-STARTED-AGDA.md) pins steps 1–9 to `587cc97b596b432b5c3097c3bceb6f81308cb4c6`. Optional step 10 uses #1569 separately. [Claude’s report](reports/REPORT-CAU1.md) §12 records the full nine-step guest trial. §13 covers #1644’s step 7 recovery exercise on NixOS, repeated blocks and offline shell restarts. Unchanged steps 2–5 and 8–10 were outside that repeat.
+Keep **one ongoing Codex thread** for [CAU1](TASK-AGDA-CAU1.md). [The guide](GETTING-STARTED-AGDA.md) now has a short first session and return instructions (#1710). Keep steps 1–9 on `587cc97b596b432b5c3097c3bceb6f81308cb4c6`, optional step 10 on #1569. [The CAU1 report](reports/REPORT-CAU1.md) §§12–14 records the full NixOS guest run, recovery exercise and separate short-path trial. Tim’s own experience is still open.
 
-Tim’s own trial remains open. Take his first obstacle first. Otherwise provide a short route to the first answer and a later return. Retain the newest successful text, allow the cumulative number of calls and preserve that text on failure. Keep the display fixed. Record tested revisions, coverage, friction and next steps with each review.
+Address his first obstacle first. Otherwise demonstrate the capped count on a separate #1761 checkout without lengthening the first session. Record revisions, coverage, friction and next steps. For recovery retain complete lines only, the latest successful text, cumulative calls and one display. CA38T requires a genuine single-owner transcript. Keep the character-to-byte boundary, string premises and interrupted replacement explicit.
 
 ## Parallel work and landing
 
-Tim wants Claude to choose concurrency according to capacity. Prefer useful independent work while CI runs. Check ownership first. Give each study a fixed landed basis, disjoint files, explicit acceptance tests and a negative control. No pending or sibling result supplies a premise, expected output or benchmark baseline. Where a theorem fails, preserve the counterexample and prove the strongest useful correction. Stagger large checks and reserve exclusive timing slots across streams.
+Tim wants the programming agent to choose concurrency according to capacity. Prefer useful independent work while CI runs. Check ownership first. Give each study a fixed landed basis, disjoint files, explicit acceptance tests and a negative control. No pending or sibling result supplies a premise, expected output or benchmark baseline. Where a theorem fails, preserve the counterexample and prove the strongest useful correction. Stagger large checks and reserve exclusive timing slots across streams.
 
-Use one integration queue under [CLAUDE.md](../CLAUDE.md#pull-request-integration) and [CHECKS rule 5](CHECKS.md). Leave review PRs for Claude to merge unless Tim directs otherwise. Keep historical measurements tied to their original sources. When authorised to merge a review, coordinate with the integrator, verify review and required checks against the current base and head, then confirm the files on `main`. If a conversation ends mid-merge, begin by checking that PR.
+Use one integration queue under [CLAUDE.md](../CLAUDE.md#pull-request-integration) and [CHECKS rule 5](CHECKS.md). Leave review PRs for the programming agent to merge unless Tim directs otherwise. Keep historical measurements tied to their original sources. When authorised to merge a review, coordinate with the integrator, verify review and required checks against the current base and head, then confirm the files on `main`. If a conversation ends mid-merge, begin by checking that PR.
