@@ -1,0 +1,7 @@
+# CA39A verified core, relative to agda/.
+clients/CA39A/Controls.agda
+clients/CA39A/Count.agda
+clients/CA39A/Depth.agda
+clients/CA39A/Minimum.agda
+clients/CA39A/Thirty.agda
+clients/CA39A/Two.agda

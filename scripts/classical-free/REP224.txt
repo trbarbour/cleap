@@ -1,0 +1,3 @@
+# Step REP224 (doc/TASK-LEAN-AFTER-1702.md, REP224): counting paths over a pair that is drawn whole. The query file isn't listed.
+Cleap/Bridge/REP224Drawn.lean
+Cleap/Tests/REP224Client.lean
