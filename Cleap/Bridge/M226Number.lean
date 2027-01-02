@@ -151,9 +151,11 @@ theorem zero_atom {Γ : Ctx} {ρ : Env Γ} {x : Var Γ .nat} : Derives ρ (.atom
   · intro h
     exact ⟨0, M154Named.linVal_cons.mpr ⟨0, 0, h, rfl, rfl⟩, rfl⟩
 
-theorem total_nat : ∀ {u : Val .nat}, Total u → ∃ m, u = .ofNat m
-  | _, .nzero => ⟨0, rfl⟩
-  | _, .succ h => let ⟨m, hm⟩ := total_nat h; ⟨m + 1, by rw [hm]; rfl⟩
+theorem total_nat (u : Val .nat) : Total u → ∃ m, u = .ofNat m := by
+  refine Val.nat_ind (P := fun u => Total u → ∃ m, u = .ofNat m) (fun h => ?_) (fun _ => ⟨0, rfl⟩) (fun u ih h => ?_) u
+  · cases h
+  · obtain ⟨m, hm⟩ := ih (Total.succ_iff.mp h)
+    exact ⟨m + 1, by rw [hm]; rfl⟩
 
 theorem succ_atom {Γ : Ctx} {ρ : Env Γ} {x p : Var Γ .nat} : Derives ρ (.atom .eq [(1, x), (-1, p)] (-1)) .one ↔ Total (ρ.get p) ∧ ρ.get x = .succ (ρ.get p) := by
   rw [Derives.atom_one_iff]
@@ -167,7 +169,7 @@ theorem succ_atom {Γ : Ctx} {ρ : Env Γ} {x p : Var Γ .nat} : Derives ρ (.at
     subst h0
     exact ⟨hm ▸ Total.ofNat m, by rw [hn, hm]; rfl⟩
   · rintro ⟨ht, h⟩
-    obtain ⟨m, hm⟩ := total_nat ht
+    obtain ⟨m, hm⟩ := total_nat _ ht
     refine ⟨1, M154Named.linVal_cons.mpr ⟨m + 1, -m, by rw [h, hm]; rfl, M154Named.linVal_cons.mpr ⟨m, 0, hm, rfl, by omega⟩, by omega⟩, rfl⟩
 
 theorem zeroAt_iff {Γ : Ctx} {a : Ty} {x : Var Γ .nat} {e : Tm Γ a} {ρ : Env Γ} {v : Val a} (hv : Total v) : Derives ρ (zeroAt x e) v ↔ ρ.get x = .nzero ∧ Derives ρ e v := by
@@ -291,7 +293,7 @@ theorem full_total {Γ : Ctx} {a : Ty} (T : Sure Γ) (e : Tm Γ a) : ∀ {ρ : E
     obtain ⟨h2, h3⟩ := Bool.and_eq_true_iff.mp h
     obtain ⟨n, hs, hi⟩ := Derives.recNat_iff.mp hd
     obtain ⟨m, hm, hl, hs⟩ := ih1 h1 hT hs
-    obtain ⟨k, rfl⟩ := total_nat hm
+    obtain ⟨k, rfl⟩ := total_nat _ hm
     have run : ∀ (k : Nat) {u}, Iter ρ z f (.ofNat k) u → ∃ w, Total w ∧ u ⊑ w ∧ Iter ρ z f (.ofNat k) w := by
       intro k
       induction k with
