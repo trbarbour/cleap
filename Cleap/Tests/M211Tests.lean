@@ -357,9 +357,9 @@ alternative 3 of 3, since these can't hold together:
   guard 1: 5 ≤ b
   guard 2: b ≤ 2
 the query matches on a number, and each alternative here has one of its cases:
-  alternative 1 of 3: alternative 1 of 2, number 1 is 0
-  alternative 2 of 3: alternative 1 of 2, number 1 is a successor
-  alternative 3 of 3: alternative 2 of 2
+  alternative 1 of 3: alternative 1 of the query's 2, number 1 is 0
+  alternative 2 of 3: alternative 1 of the query's 2, number 1 is a successor
+  alternative 3 of 3: alternative 2 of the query's 2
 need: exactly 4 more is enough (9), by alternative 1 of 3; exactly 3 less is enough (2), by alternative 3 of 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
@@ -384,9 +384,9 @@ alternative 3 of 3, since these can't hold together:
   guard 1: 5 ≤ b
   guard 2: b ≤ 2
 the query matches on a number, and each alternative here has one of its cases:
-  alternative 1 of 3: alternative 1 of 2, number 1 is 0
-  alternative 2 of 3: alternative 1 of 2, number 1 is a successor
-  alternative 3 of 3: alternative 2 of 2
+  alternative 1 of 3: alternative 1 of the query's 2, number 1 is 0
+  alternative 2 of 3: alternative 1 of the query's 2, number 1 is a successor
+  alternative 3 of 3: alternative 2 of the query's 2
 need, for the result 2: exactly 7 more is enough (12), by alternative 2 of 3; exactly 3 less is enough (2), by alternative 3 of 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/

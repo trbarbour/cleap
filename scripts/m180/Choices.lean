@@ -64,8 +64,8 @@ def reply (a : NegShow.Asked) (rounds : Nat) (compared : Bool) : MetaM Reply := 
     plainUs := t :: plainUs
     last := match r with | .done r => some r | _ => none
     said := match r with
-      | .done (.choice (.no ..)) => "no"
-      | .done (.choice (.yes ..)) => "yes"
+      | .done (.choice (.no ..)) | .done (.cases _ (.no ..)) => "no"
+      | .done (.choice (.yes ..)) | .done (.cases _ (.yes ..)) => "yes"
       | .done (.direct (.no ..)) => "no"
       | .done (.direct (.yes ..)) => "yes"
       | .done (.table ..) => "table"

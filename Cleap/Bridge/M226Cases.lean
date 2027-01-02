@@ -94,13 +94,13 @@ def survey {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Nat × List (List (Nat × Nat) ×
   let (n, m) := mark 0 e
   (n, (cases (inputs Γ) most [] (name m)).map fun (p, c) => (p.map code, marks (List.replicate Γ.length none) [] (front c)))
 
-/-- The path in words. Its numbers are counted in the order in which they are taken, which is from the outside. -/
-def text (p : List Step) : String := ", ".intercalate (go 1 p) where
-  go : Nat → List Step → List String
-    | _, [] => []
-    | k, .way i n :: p => s!"alternative {i + 1} of {n}" :: go k p
-    | k, .zero :: p => s!"number {k} is 0" :: go (k + 1) p
-    | k, .succ :: p => s!"number {k} is a successor" :: go (k + 1) p
+/-- The path in words. Its numbers are counted in the order in which they are taken, which is from the outside. Only a choice at the start is one of the whole query. -/
+def text (p : List Step) : String := ", ".intercalate (go 1 true p) where
+  go : Nat → Bool → List Step → List String
+    | _, _, [] => []
+    | k, start, .way i n :: p => (if start then s!"alternative {i + 1} of the query's {n}" else s!"way {i + 1} of {n} there") :: go k false p
+    | k, _, .zero :: p => s!"number {k} is 0" :: go (k + 1) false p
+    | k, _, .succ :: p => s!"number {k} is a successor" :: go (k + 1) false p
 
 /-! ## The request about the cases -/
 

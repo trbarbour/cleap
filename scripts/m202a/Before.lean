@@ -26,7 +26,7 @@ def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning)) := do
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
   if let some w := w then if w matches .supplied | .listing | .input then return .error (.outside w)
-  if a.isValue || w.isSome then return ← coefficients a t k
+  if a.isValue || w.isSome then return ← coefficients a t k []
   let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
   return .ok (.plain ⟨k, t.body, ``numberOf, privateNames n (← operandNames a.type.getAppArgs), gs⟩ fun d => d.claim t k)
 
@@ -36,7 +36,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   let ended {α : Type} (s : Stage) (w : Why) : ExceptT First MetaM α := throwThe First ⟨w, s, []⟩
   let (p, claim) ← match ← stage .request (problem a) with
     | .ok (.plain p claim) => pure (p, claim)
-    | .ok (.choice t k m ws) => return .choice (← M178Find.search watch (question t k m) lim ws)
+    | .ok (.choice t k m ws _) => return .choice (← M178Find.search watch (question t k m) lim ws).2
     | .error w => ended .request w
   let (found, spent) ← stage .search do
     let r := look p.names.length p.rows lim ()

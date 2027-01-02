@@ -14,7 +14,7 @@ doc/reports/REPORT-M178.md, doc/reports/REPORT-M178A.md; doc/reports/REPORT-M190
 * **"No result" is said only with evidence against every alternative**, which the kernel checks at once (`M178Ways.excludes`). This check is one more part and has the same rule for its heartbeats (step M193A), so searches that were too long don't take it away.
 * Otherwise nothing is said of the query. The message has what became of each alternative: one without a result is checked by itself (`M178Ways.lacks`), and for one that is open the limits that stopped its
   searches are named (step M194A). Then the query's table is asked.
-* **An alternative that isn't read**, such as one with a `match`, is open, and the others are searched all the same (step M190A). A result of one of them is the query's (`M190Ways.into`), and no evidence is accepted for "no result" then
+* **An alternative that isn't read**, such as a recursion, is open, and the others are searched all the same (step M190A). A result of one of them is the query's (`M190Ways.into`), and no evidence is accepted for "no result" then
   (`M190Ways.unread_any`). It takes no part of the time.
 * **Only if the query is still undecided then**, it is read once more with the unknowns and guards of its names in front (`more`, step M202A), and the alternatives that this adds are searched.
 

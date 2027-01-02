@@ -206,10 +206,10 @@ alternative 4 of 4, since these can't hold together:
   guard 1: 3 ≤ z
   the requested value: 2·z ≤ 5
 the query matches on a number, and each alternative here has one of its cases:
-  alternative 1 of 4: alternative 1 of 3, number 1 is 0
-  alternative 2 of 4: alternative 1 of 3, number 1 is a successor
-  alternative 3 of 4: alternative 2 of 3
-  alternative 4 of 4: alternative 3 of 3
+  alternative 1 of 4: alternative 1 of the query's 3, number 1 is 0
+  alternative 2 of 4: alternative 1 of the query's 3, number 1 is a successor
+  alternative 3 of 4: alternative 2 of the query's 3
+  alternative 4 of 4: alternative 3 of the query's 3
 found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in

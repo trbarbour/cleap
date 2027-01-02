@@ -44,7 +44,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
   let (p, claim) ← match ← stage .request (problem a) with
     | .ok (.plain p claim) => pure (p, claim)
-    | .ok (.choice t k _ ws) => return .choice (← M178Find.search watch (M178Find.anyResult t k) lim ws)
+    | .ok (.choice t k _ ws _) => return .choice (← M178Find.search watch (M178Find.anyResult t k) lim ws).2
     | .error w => ended .request w
   let ((found, barriers), spent) ← stage .search do
     let r := look p.names.length p.rows lim ()

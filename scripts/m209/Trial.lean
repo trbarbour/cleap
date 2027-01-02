@@ -61,7 +61,7 @@ def line (name : String) (i : Nat) (turn : Bool) (e : Term) : CommandElabM Json 
       let .done r ← respond a | return Json.mkObj [("said", "stopped")]
       let some names ← Change.inputNames a | throwError "no names"
       let some x := names[i]? | throwError "no input {i}"
-      let said := match r with | .direct (.yes ..) | .choice (.yes ..) => "yes" | .table .. => "table" | _ => "no"
+      let said := match r with | .direct (.yes ..) | .choice (.yes ..) | .cases _ (.yes ..) => "yes" | .table .. => "table" | _ => "no"
       let base := [("said", toJson said), ("name", toJson (toString x))]
       if said != "no" then return Json.mkObj base
       let some q ← request? a i | throwError "not read"
