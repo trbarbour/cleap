@@ -1,0 +1,9 @@
+clients/CA39M/Continue.agda
+clients/CA39M/Controls.agda
+clients/CA39M/Cutoff.agda
+clients/CA39M/Early.agda
+clients/CA39M/First.agda
+clients/CA39M/Rounds.agda
+clients/CA39M/Spare.agda
+clients/CA39M/Ten.agda
+clients/CA39M/Window.agda
