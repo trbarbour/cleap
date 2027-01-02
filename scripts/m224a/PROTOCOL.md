@@ -9,3 +9,7 @@
 3. **stops**: step M139A's 37 requests give the same answers.
 
 A time alone doesn't undo Tim's decision, but a failure of 1 or 3 stops the change.
+
+## Added after the counted runs
+
+`data/second.txt`: the requests `second-` of the stops, six processes for each command in turns, since five of the 37 requests took over 100 ms longer in `stops`.
