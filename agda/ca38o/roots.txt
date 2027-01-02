@@ -1,0 +1,4 @@
+clients/CA38O/Check.agda
+clients/CA38O/Right.agda
+clients/CA38O/Means.agda
+clients/CA38O/Controls.agda

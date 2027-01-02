@@ -1,0 +1,12 @@
+# Step CA38K. ../gate.py explains the kinds.
+driver	ca38k/Main.agda	--cubical-compatible	CA38K.Program as a program; what ca38k/run.py compares, counts and times
+library	ca38k/ca38k.agda-lib	name: cleap-agda-ca38k; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA38K/Bound.agda	--safe --cubical-compatible
+core-root	clients/CA38K/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA38K/First.agda	--safe --cubical-compatible
+core-root	clients/CA38K/Right.agda	--safe --cubical-compatible
+core-root	clients/CA38K/Spent.agda	--safe --cubical-compatible
+support-root	clients/CA38K/Program.agda	--safe --cubical-compatible	the requests of ca38k/run.py: characters and strings
+refused	test/refused/CA38K/PaidOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38K/TooEarly.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38K/UnseenSides.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
