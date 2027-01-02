@@ -179,3 +179,23 @@ CAF23's replay, on the machines of these runs, in seconds. A round adds twenty d
 | Enough memory for four groups at once on a machine of 16 GB | The dealing | The four largest measured groups of one job come to 11.5 GB at the most, in `studies5`. 38 newer groups aren't measured, so this is a lower bound |
 | The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions: 3,528 files with those of `modules`, each once, the same files as with eleven jobs. CI's list without `studies14`: refused |
 | A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `studies12` or `studies14` fails, the script ends with 1 and never says that it passed |
+
+## Seventeen study jobs (2 January 2027, after CAF25, a change of its own)
+
+`main` has 3,766 study files. In 34 runs from 1 January 03:37 to 2 January 00:35 UTC, with 3,637 to 3,766 files, the longest study job took 1,444 seconds in the median and 1,573 at the most, of 1,800. CAF24 had set the next look at 3,900 files or 1,600 seconds. The coordinator (a Claude session, not Tim) chose to make room now, before the next round's packages.
+
+CAF22's model, with the machines and errors of the 27 of these runs that have 3,640 files or more, in seconds. The first row is `main` with all twenty packages of CA38. A machine that took 405 seconds for the sources is left out (one of 378), since its job ended in ordinary time:
+
+| Rounds more | Longest job, median: fourteen, sixteen, seventeen, eighteen | Nine tenths of the runs | Runs with a job of 1,600 or more |
+| ---: | ---: | ---: | ---: |
+| 0 | 1,412, 1,306, 1,272, 1,234 | 1,506, 1,394, 1,371, 1,319 | 0.7%, 0%, 0%, 0% |
+| 1 | 1,493, 1,376, 1,335, 1,297 | 1,590, 1,471, 1,441, 1,386 | 7.9%, 0.3%, 0.2%, 0% |
+| 2 | 1,567, 1,437, 1,402, 1,355 | 1,668, 1,530, 1,521, 1,448 | 33%, 1.6%, 2.3%, 0.1% |
+
+| Requirement | Met by | Checked by |
+| --- | --- | --- |
+| Stay clear of the limit of 30 minutes, which stays as it is | `STUDIES` in `agda/scripts/check.sh` has seventeen parts, and so has the matrix in `ci.yml` | The calculation above. The times of the change's own run are still to come |
+| Work that is shared evenly, also when directories are added | Seventeen shares no factor with twenty, the directories of a round | The calculation deals the real names in the script's order, and the twenty of each later round |
+| What it costs in machines | Three jobs more for each run with Agda changes, and one more share of the roots (`CAF8.md`). A run then has 26 Agda jobs side by side, 22 before, of the 40 jobs that GitHub runs for us. Five of them are short | Two runs at once ask for 52, so 12 wait until short ones have ended. Before, 4 of 44 did. Eighteen study jobs would gain 40 seconds more and add another |
+| The same files are checked, each by exactly one job, and no part is left out | `deal`, and the policy's self-test, both as before | With the script's own functions: 3,836 files with those of `modules`, each once, the same files as with fourteen jobs |
+| A part that fails still fails the check | The script's end, as before | With stubs for the parts: when `studies15`, `studies16` or `studies17` fails, the script ends with 1 and never says that it passed |
