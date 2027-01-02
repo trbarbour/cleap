@@ -64,7 +64,7 @@ abbrev Meaning := Direct → MetaM Claim
 makes for this type don't speak of `MetaM`. -/
 inductive Task (μ : Type) where
   | plain (p : Problem) (claim : μ)
-  | choice (t : Target) (k : Known) (m : Option Nat) (ways : List (Option M178Find.Way))
+  | choice (t : Target) (k : Known) (m : Option Nat) (ways : List (Option M178Find.Way)) (later : List (MetaM (Option Target)))
 
 /-- **The same query with each alternative written out, and the unknowns, guards and choices of the names that it needs in front**, and the proof that it has the same results (steps M202 and M211). -/
 def front (t : Target) : MetaM Target :=
@@ -72,41 +72,55 @@ def front (t : Target) : MetaM Target :=
 
 /-- The alternatives of `t`'s query, with the requested number if there is one. -/
 def alternatives (a : Asked) (t : Target) (k : Known) : MetaM (Except Why (Option Nat × List (Option M178Find.Way))) := do
-  if a.isValue then return (← M179Find.alternatives k t.body a.type.getAppArgs).map fun (m, ws) => (some m, ws)
-  return (← M178Find.alternatives k t.body a.type.getAppArgs).map (none, ·)
+  -- The cases have names of their own.
+  let args := if t.cases.isSome then #[] else a.type.getAppArgs
+  let found ← if a.isValue then (·.map fun (m, ws) => (some m, ws)) <$> M179Find.alternatives k t.body args else (·.map (none, ·)) <$> M178Find.alternatives k t.body args
+  let some c := t.cases | return found
+  return found.map fun (m, ws) => (m, (ws.zipIdx).map fun (w, i) => w.map fun w => match c.names[i]? with
+    | some xs => if xs.length = w.names.length then { w with names := xs } else w
+    | none => w)
 
 /-- **`t`'s query, read by coefficients** (steps M163 and M170). If it isn't read so, it may have choices, and then each alternative is read by itself. -/
-def coefficients (a : Asked) (t : Target) (k : Known) : MetaM (Except Why (Task Meaning)) := do
+def coefficients (a : Asked) (t : Target) (k : Known) (later : List (MetaM (Option Target))) : MetaM (Except Why (Task Meaning)) := do
   let (rows, claim) ← if a.isValue then pure (← mkAppM ``M170Value.valueRows #[k.nums, t.body, k.value], M170Value.claim)
     else pure (← mkAppM ``M163Any.anyRows #[k.nums, t.body], M163Any.claim)
   let some rows ← read? (Option (Nat × List Con)) rows | return .error (.unread "guards")
-  let some (n, gs) := rows | return (← alternatives a t k).map fun (m, ws) => .choice t k m ws
+  let some (n, gs) := rows | return (← alternatives a t k).map fun (m, ws) => .choice t k m ws later
   let names ← if t.same.isNone then allNames n a.type.getAppArgs else (·.headD []) <$> M178Find.names [some n] a.type.getAppArgs
   return .ok (.plain ⟨k, t.body, ``M163Any.numberOf, names, gs⟩ (claim t k))
 
+/-- **What is tried where the query isn't read as it was written**, in this order: with what its names have in front, and with a case for each number that it matches on (step M226A). Each starts from the query as it was written. -/
+def readings (a : Asked) (t : Target) (k : Known) : List (MetaM (Option Target)) := [some <$> front t, M226Cases.cased a.type.getAppArgs k t]
+
+/-- The first of these readings that reads something. -/
+def reread (a : Asked) (k : Known) : List (MetaM (Option Target)) → MetaM (Except Why (Task Meaning))
+  | [] => return .error (.outside .form)
+  | next :: later => do
+    if let some t ← next then if let .ok p ← coefficients a t k later then return .ok p
+    reread a k later
+
 /-- **The request in rows**, or why the search isn't for it. A plain list of guards is read as it stands where any result will do. A requested value is always read by coefficients (step M170), and so is any result of a query that
-gives names to sums (step M163). A query of which nothing is read so is read once more, with what its names have in front (step M202A). -/
+gives names to sums (step M163). A query of which nothing is read so is read in other ways (`readings`). -/
 def problem (a : Asked) : MetaM (Except Why (Task Meaning)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
   if let some w := w then if w matches .supplied | .listing | .input then return .error (.outside w)
   if a.isValue || w.isSome then
-    match ← coefficients a t k with
-    | .error (.outside .form) => return (← coefficients a (← front t) k).orElseLazy fun _ => .error (.outside .form)
+    match ← coefficients a t k (readings a t k) with
+    | .error (.outside .form) => return ← reread a k (readings a t k)
     | p => return p
   let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
   return .ok (.plain ⟨k, t.body, ``numberOf, privateNames n (← operandNames a.type.getAppArgs), gs⟩ fun d => d.claim t k)
 
 /-- What is asked of the alternatives. -/
-def question (t : Target) (k : Known) (m : Option Nat) : M178Find.Question MetaM := m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)
+def question (t : Target) (k : Known) (m : Option Nat) : M178Find.Question MetaM := { m.elim (M178Find.anyResult t k) (M179Find.oneValue t k) with cases := (t.cases.map (·.ways)).getD [] }
 
-/-- **The second reading of the alternatives** (step M202A), if it reads one more than `ws` and none less. -/
-def more (a : Asked) (t : Target) (k : Known) (ws : List (Option M178Find.Way)) : MetaM (Option (M178Find.Question MetaM × List (Option M178Find.Way))) := do
-  if t.same.isSome then return none
-  let t ← front t
+/-- **Another reading of the alternatives**, if it reads more of them than `ws`. Where they are the same alternatives, it has to read each that `ws` has (step M202A). -/
+def more (a : Asked) (k : Known) (next : MetaM (Option Target)) (ws : List (Option M178Find.Way)) : MetaM (Option (M178Find.Question MetaM × List (Option M178Find.Way))) := do
+  let some t ← next | return none
   let .ok (m, ws') ← alternatives a t k | return none
-  unless ws.length = ws'.length && (ws.zip ws').all (fun (w, w') => w.isNone || w'.isSome) && ws'.countP Option.isNone < ws.countP Option.isNone do return none
+  unless ws.countP Option.isSome < ws'.countP Option.isSome && (t.cases.isSome || (ws.zip ws').all fun (w, w') => w.isNone || w'.isSome) do return none
   return some (question t k m, ws')
 
 /-- **The fast way**, with the stage of each end. -/
@@ -115,7 +129,9 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   let ended {α : Type} (s : Stage) (w : Why) : ExceptT First MetaM α := throwThe First ⟨w, s, []⟩
   let (p, claim) ← match ← stage .request (problem a) with
     | .ok (.plain p claim) => pure (p, claim)
-    | .ok (.choice t k m ws) => return .choice (← M178Find.search watch (question t k m) lim ws (more a t k ws))
+    | .ok (.choice t k m ws later) =>
+      let (cases, c) ← M178Find.search watch (question t k m) lim ws (later.map (more a k))
+      return if cases.isEmpty then .choice c else .cases cases c
     | .error w => ended .request w
   let (found, spent) ← stage .search do
     let r := look p.names.length p.rows lim ()

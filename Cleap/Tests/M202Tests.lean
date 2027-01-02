@@ -193,23 +193,31 @@ found by a search over whole numbers, not with the table, and checked by the ker
 #guard_msgs in
 #logic_neg_find idle.reply (Request.value (idle.input 2) (.ofNat 6)) runI
 /--
-info: undecided by the fast search:
-alternative 1 of 3 is open, since it isn't a plain list of guards with a sum as its result
-alternative 2 of 3 hasn't this value, since these can't hold together (checked by the kernel):
+info: this value is excluded, since no alternative has it:
+alternative 1 of 4, since these can't hold together:
+  guard 2: 1 ≤ 0
+alternative 2 of 4, since these can't hold together:
+  guard 2: z ≤ 2
+  the requested value: 5 ≤ z
+alternative 3 of 4, since these can't hold together:
   guard 1: z ≤ 2
   the requested value: 5 ≤ z
-alternative 3 of 3 hasn't this value, since these can't hold together (checked by the kernel):
+alternative 4 of 4, since these can't hold together:
   guard 1: 3 ≤ z
   the requested value: 2·z ≤ 5
-asked the query's table, as `#logic_neg_show` does, since not every alternative is decided:
-unanswered: no rule of the table applies (the checker is exact for the table at this input)
-reason: alternative 1 is undecided: the result is not read (a sum of numbers that reads one private unknown, or each of two once)
-cuts of the round, beside the outcome: budget cut at stage 2
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 4: alternative 1 of 3, number 1 is 0
+  alternative 2 of 4: alternative 1 of 3, number 1 is a successor
+  alternative 3 of 4: alternative 2 of 3
+  alternative 4 of 4: alternative 3 of 3
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find idle.reply (Request.value (idle.input 2) (.ofNat 5)) runI
 
-/-! ## Outside, as before -/
+/-! ## A match inside a name
+
+It is read with a case for each value (step M226A). -/
 
 @[logic] def matched : N :=
   let sum : N := free
@@ -220,10 +228,11 @@ cuts of the round, beside the outcome: budget cut at stage 2
 def runM : RunReport matched.ctx matched.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 
 /--
-info: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
-unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: no witness is looked for, since the result is not read as a sum of numbers
-cuts of the round, beside the outcome: budget cut at stage 2
+info: has a result: 0, by alternative 1 of 2, with z = 0
+the query matches on a number, and each alternative here has one of its cases:
+  alternative 1 of 2: number 1 is 0
+  alternative 2 of 2: number 1 is a successor
+found by a search over whole numbers, not with the table, and checked by the kernel on the query itself
 -/
 #guard_msgs in
 #logic_neg_find matched.replyAny (Request.any (matched.input 3)) runM
@@ -267,8 +276,8 @@ run_elab stages (← `(beside.reply (Request.value (beside.input 3) (.ofNat 7)) 
 /-! What is known of an alternative is kept only for the same rows, under the names of the second reading. -/
 
 open Cleap.Bridge.M178Find (Way Part again) in
-example (l : NegFind.Lacking) (w : Way) : again (some ⟨["z"], []⟩) (.no l) (some ⟨["z#2"], []⟩) = .inl (.no { l with names := ["z#2"] }) ∧ again (some ⟨["z"], []⟩) (.no l) (some ⟨["w", "z"], []⟩) = .inr ⟨["w", "z"], []⟩ ∧
-    again none .unread (some w) = .inr w ∧ again (some w) (.no l) none = .inl .unread := ⟨rfl, rfl, rfl, rfl⟩
+example (l : NegFind.Lacking) (w : Way) : again [(some ⟨["z"], []⟩, .no l)] (some ⟨["z#2"], []⟩) = .inl (.no { l with names := ["z#2"] }) ∧ again [(some ⟨["z"], []⟩, .no l)] (some ⟨["w", "z"], []⟩) = .inr ⟨["w", "z"], []⟩ ∧
+    again [(none, .unread)] (some w) = .inr w ∧ again [(some w, .no l)] none = .inl .unread := ⟨rfl, rfl, rfl, rfl⟩
 
 /-! ## The move by itself -/
 
