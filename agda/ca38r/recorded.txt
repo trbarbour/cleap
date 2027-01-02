@@ -1,0 +1,251 @@
+each reply is checked against the rows, and all direct counting is what CA37G's model says: the limits, the solves and the empty ones. No choice of blocks is paid for twice in one phase
+width: the mean, highest less lowest. Solves are for two blocks or more. paid again: by direct counting, after the client paid for the same blocks
+cap: beside the same way without it, at the same credit. saved: solves. narrower, wider: families whose limits lie within those without the cap, or not
+
+the 3,000 held-out families: 3000 families of 5 to 9 blocks, 22218 in all; 1274 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 94 | 29.91 | 29833 | 0 | 29833 | 6836 | 0 | 0 | 29833 | - | - | - | - | -
+10 | direct at once, with the cap | 110 | 9.25 | 29663 | 0 | 29663 | 6801 | 0 | 0 | 29663 | 18 | 170 | 16 | 2830 | 0
+10 | client first, then direct by region | 212 | 11.70 | 29711 | 29709 | 2 | 0 | 2 | 0 | 29709 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 313 | 4.95 | 29711 | 29709 | 2 | 0 | 2 | 0 | 29709 | 0 | 0 | 101 | 2332 | 0
+20 | direct at once | 678 | 23.25 | 56565 | 0 | 56565 | 14515 | 0 | 0 | 56565 | - | - | - | - | -
+20 | direct at once, with the cap | 692 | 7.29 | 56278 | 0 | 56278 | 14436 | 0 | 0 | 56278 | 18 | 287 | 14 | 2260 | 0
+20 | client first, then direct by region | 934 | 6.46 | 54653 | 53967 | 686 | 81 | 501 | 104 | 54048 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 1026 | 2.86 | 54626 | 53967 | 659 | 80 | 478 | 100 | 54048 | 6 | 27 | 92 | 1492 | 0
+40 | direct at once | 1806 | 12.31 | 91494 | 0 | 91494 | 25044 | 0 | 0 | 91494 | - | - | - | - | -
+40 | direct at once, with the cap | 1816 | 3.93 | 91113 | 0 | 91113 | 24931 | 0 | 0 | 91113 | 18 | 381 | 10 | 1159 | 0
+40 | client first, then direct by region | 1716 | 1.58 | 87615 | 77274 | 10341 | 2181 | 5670 | 2171 | 79774 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 1779 | 1.07 | 87192 | 77274 | 9918 | 2103 | 5445 | 2073 | 79674 | 36 | 423 | 63 | 506 | 0
+80 | direct at once | 2756 | 2.80 | 116100 | 0 | 116100 | 31821 | 0 | 0 | 116100 | - | - | - | - | -
+80 | direct at once, with the cap | 2757 | 0.91 | 115661 | 0 | 115661 | 31692 | 0 | 0 | 115661 | 18 | 439 | 1 | 237 | 0
+80 | client first, then direct by region | 2302 | 0.86 | 127320 | 84147 | 43173 | 10430 | 18355 | 10104 | 98861 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 2348 | 0.57 | 125111 | 84147 | 40964 | 9963 | 17435 | 9539 | 98137 | 73 | 2209 | 46 | 338 | 0
+enough | direct at once | 3000 | 0.00 | 121711 | 0 | 121711 | 33181 | 0 | 0 | 121711 | - | - | - | - | -
+enough | direct at once, with the cap | 3000 | 0.00 | 121266 | 0 | 121266 | 33051 | 0 | 0 | 121266 | 18 | 445 | 0 | 0 | 0
+enough | client first, then direct by region | 3000 | 0.00 | 156267 | 84209 | 72058 | 17624 | 27879 | 17357 | 111031 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 3000 | 0.00 | 152286 | 84209 | 68077 | 16788 | 26339 | 16347 | 109600 | 73 | 3981 | 0 | 0 | 0
+
+of these, those that the client alone can't finish: 1382 families of 5 to 9 blocks, 10527 in all; 591 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 2 | 41.74 | 13818 | 0 | 13818 | 2739 | 0 | 0 | 13818 | - | - | - | - | -
+10 | direct at once, with the cap | 2 | 11.92 | 13818 | 0 | 13818 | 2739 | 0 | 0 | 13818 | 0 | 0 | 0 | 1374 | 0
+10 | client first, then direct by region | 0 | 17.42 | 13820 | 13818 | 2 | 0 | 2 | 0 | 13818 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 7 | 6.83 | 13820 | 13818 | 2 | 0 | 2 | 0 | 13818 | 0 | 0 | 7 | 1308 | 0
+20 | direct at once | 109 | 35.51 | 27290 | 0 | 27290 | 6192 | 0 | 0 | 27290 | - | - | - | - | -
+20 | direct at once, with the cap | 109 | 10.55 | 27290 | 0 | 27290 | 6192 | 0 | 0 | 27290 | 0 | 0 | 0 | 1260 | 0
+20 | client first, then direct by region | 2 | 11.39 | 27636 | 26950 | 686 | 81 | 501 | 104 | 27031 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 23 | 4.85 | 27609 | 26950 | 659 | 80 | 478 | 100 | 27031 | 6 | 27 | 21 | 1005 | 0
+40 | direct at once | 554 | 21.24 | 48481 | 0 | 48481 | 11796 | 0 | 0 | 48481 | - | - | - | - | -
+40 | direct at once, with the cap | 558 | 6.64 | 48481 | 0 | 48481 | 11796 | 0 | 0 | 48481 | 0 | 0 | 4 | 809 | 0
+40 | client first, then direct by region | 133 | 3.37 | 54373 | 44032 | 10341 | 2181 | 5670 | 2171 | 46532 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 188 | 2.29 | 53950 | 44032 | 9918 | 2103 | 5445 | 2073 | 46432 | 36 | 423 | 55 | 486 | 0
+80 | direct at once | 1175 | 5.19 | 67395 | 0 | 67395 | 16610 | 0 | 0 | 67395 | - | - | - | - | -
+80 | direct at once, with the cap | 1175 | 1.71 | 67395 | 0 | 67395 | 16610 | 0 | 0 | 67395 | 0 | 0 | 0 | 201 | 0
+80 | client first, then direct by region | 684 | 1.87 | 93846 | 50673 | 43173 | 10430 | 18355 | 10104 | 65387 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 730 | 1.23 | 91637 | 50673 | 40964 | 9963 | 17435 | 9539 | 64663 | 73 | 2209 | 46 | 338 | 0
+enough | direct at once | 1382 | 0.00 | 72159 | 0 | 72159 | 17725 | 0 | 0 | 72159 | - | - | - | - | -
+enough | direct at once, with the cap | 1382 | 0.00 | 72159 | 0 | 72159 | 17725 | 0 | 0 | 72159 | 0 | 0 | 0 | 0 | 0
+enough | client first, then direct by region | 1382 | 0.00 | 122793 | 50735 | 72058 | 17624 | 27879 | 17357 | 77557 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 1382 | 0.00 | 118812 | 50735 | 68077 | 16788 | 26339 | 16347 | 76126 | 73 | 3981 | 0 | 0 | 0
+
+as before, unfiltered: 300 families of 5 to 9 blocks, 2068 in all; 104 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 43 | 22.38 | 2902 | 0 | 2902 | 773 | 0 | 0 | 2902 | - | - | - | - | -
+10 | direct at once, with the cap | 44 | 7.45 | 2882 | 0 | 2882 | 768 | 0 | 0 | 2882 | 2 | 20 | 1 | 242 | 0
+10 | client first, then direct by region | 70 | 8.61 | 2824 | 2824 | 0 | 0 | 0 | 0 | 2824 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 77 | 3.75 | 2824 | 2824 | 0 | 0 | 0 | 0 | 2824 | 0 | 0 | 7 | 180 | 0
+20 | direct at once | 125 | 16.46 | 5103 | 0 | 5103 | 1505 | 0 | 0 | 5103 | - | - | - | - | -
+20 | direct at once, with the cap | 125 | 5.03 | 5080 | 0 | 5080 | 1499 | 0 | 0 | 5080 | 2 | 23 | 0 | 164 | 0
+20 | client first, then direct by region | 156 | 4.34 | 4796 | 4696 | 100 | 14 | 66 | 18 | 4712 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 160 | 1.90 | 4796 | 4696 | 100 | 14 | 66 | 18 | 4712 | 0 | 0 | 4 | 99 | 0
+40 | direct at once | 226 | 8.33 | 7559 | 0 | 7559 | 2255 | 0 | 0 | 7559 | - | - | - | - | -
+40 | direct at once, with the cap | 227 | 2.41 | 7536 | 0 | 7536 | 2249 | 0 | 0 | 7536 | 2 | 23 | 1 | 72 | 0
+40 | client first, then direct by region | 213 | 1.21 | 7081 | 6184 | 897 | 186 | 489 | 182 | 6410 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 218 | 0.84 | 7076 | 6184 | 892 | 185 | 485 | 182 | 6409 | 1 | 5 | 5 | 34 | 0
+80 | direct at once | 277 | 2.89 | 9233 | 0 | 9233 | 2742 | 0 | 0 | 9233 | - | - | - | - | -
+80 | direct at once, with the cap | 278 | 0.84 | 9210 | 0 | 9210 | 2736 | 0 | 0 | 9210 | 2 | 23 | 1 | 23 | 0
+80 | client first, then direct by region | 264 | 0.50 | 9540 | 6648 | 2892 | 694 | 1278 | 656 | 7606 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 267 | 0.33 | 9369 | 6648 | 2721 | 661 | 1211 | 608 | 7550 | 5 | 171 | 3 | 19 | 0
+enough | direct at once | 300 | 0.00 | 9821 | 0 | 9821 | 2899 | 0 | 0 | 9821 | - | - | - | - | -
+enough | direct at once, with the cap | 300 | 0.00 | 9798 | 0 | 9798 | 2893 | 0 | 0 | 9798 | 2 | 23 | 0 | 0 | 0
+enough | client first, then direct by region | 300 | 0.00 | 11422 | 6668 | 4754 | 1196 | 1849 | 1118 | 8455 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 300 | 0.00 | 11129 | 6668 | 4461 | 1133 | 1733 | 1045 | 8351 | 5 | 293 | 0 | 0 | 0
+
+low overlap: 300 families of 6 to 16 blocks, 3309 in all; 0 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 13 | 87.12 | 2956 | 0 | 2956 | 1805 | 0 | 0 | 2956 | - | - | - | - | -
+10 | direct at once, with the cap | 13 | 80.69 | 2956 | 0 | 2956 | 1805 | 0 | 0 | 2956 | 0 | 0 | 0 | 62 | 0
+10 | client first, then direct by region | 30 | 56.66 | 2924 | 2924 | 0 | 0 | 0 | 0 | 2924 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 30 | 54.56 | 2924 | 2924 | 0 | 0 | 0 | 0 | 2924 | 0 | 0 | 0 | 23 | 0
+20 | direct at once | 59 | 75.20 | 5612 | 0 | 5612 | 3417 | 0 | 0 | 5612 | - | - | - | - | -
+20 | direct at once, with the cap | 59 | 69.37 | 5612 | 0 | 5612 | 3417 | 0 | 0 | 5612 | 0 | 0 | 0 | 56 | 0
+20 | client first, then direct by region | 88 | 34.75 | 5342 | 5342 | 0 | 0 | 0 | 0 | 5342 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 88 | 33.51 | 5342 | 5342 | 0 | 0 | 0 | 0 | 5342 | 0 | 0 | 0 | 16 | 0
+40 | direct at once | 129 | 54.71 | 9760 | 0 | 9760 | 5890 | 0 | 0 | 9760 | - | - | - | - | -
+40 | direct at once, with the cap | 129 | 49.92 | 9760 | 0 | 9760 | 5890 | 0 | 0 | 9760 | 0 | 0 | 0 | 40 | 0
+40 | client first, then direct by region | 154 | 16.65 | 8867 | 8723 | 144 | 53 | 86 | 29 | 8752 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 154 | 16.15 | 8867 | 8723 | 144 | 53 | 86 | 29 | 8752 | 0 | 0 | 0 | 8 | 0
+80 | direct at once | 214 | 29.15 | 14845 | 0 | 14845 | 9009 | 0 | 0 | 14845 | - | - | - | - | -
+80 | direct at once, with the cap | 214 | 26.10 | 14845 | 0 | 14845 | 9009 | 0 | 0 | 14845 | 0 | 0 | 0 | 21 | 0
+80 | client first, then direct by region | 200 | 4.69 | 13502 | 11846 | 1656 | 861 | 931 | 299 | 12272 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 200 | 4.60 | 13502 | 11846 | 1656 | 861 | 931 | 299 | 12272 | 0 | 0 | 0 | 3 | 0
+enough | direct at once | 300 | 0.00 | 18939 | 0 | 18939 | 11358 | 0 | 0 | 18939 | - | - | - | - | -
+enough | direct at once, with the cap | 300 | 0.00 | 18939 | 0 | 18939 | 11358 | 0 | 0 | 18939 | 0 | 0 | 0 | 0 | 0
+enough | client first, then direct by region | 300 | 0.00 | 24605 | 12811 | 11794 | 6552 | 5265 | 2437 | 16903 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 300 | 0.00 | 24605 | 12811 | 11794 | 6552 | 5265 | 2437 | 16903 | 0 | 0 | 0 | 0 | 0
+
+containment: 300 families of 5 to 11 blocks, 2143 in all; 11 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 58 | 28.73 | 2810 | 0 | 2810 | 241 | 0 | 0 | 2810 | - | - | - | - | -
+10 | direct at once, with the cap | 59 | 13.12 | 2810 | 0 | 2810 | 241 | 0 | 0 | 2810 | 0 | 0 | 1 | 207 | 0
+10 | client first, then direct by region | 132 | 6.38 | 2785 | 2785 | 0 | 0 | 0 | 0 | 2785 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 133 | 5.39 | 2785 | 2785 | 0 | 0 | 0 | 0 | 2785 | 0 | 0 | 1 | 48 | 0
+20 | direct at once | 166 | 15.93 | 4695 | 0 | 4695 | 448 | 0 | 0 | 4695 | - | - | - | - | -
+20 | direct at once, with the cap | 168 | 7.13 | 4695 | 0 | 4695 | 448 | 0 | 0 | 4695 | 0 | 0 | 2 | 114 | 0
+20 | client first, then direct by region | 251 | 0.92 | 4544 | 4544 | 0 | 0 | 0 | 0 | 4544 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 251 | 0.92 | 4544 | 4544 | 0 | 0 | 0 | 0 | 4544 | 0 | 0 | 0 | 1 | 0
+40 | direct at once | 250 | 5.77 | 6419 | 0 | 6419 | 677 | 0 | 0 | 6419 | - | - | - | - | -
+40 | direct at once, with the cap | 250 | 2.80 | 6419 | 0 | 6419 | 677 | 0 | 0 | 6419 | 0 | 0 | 0 | 39 | 0
+40 | client first, then direct by region | 298 | 0.01 | 5554 | 5554 | 0 | 0 | 0 | 0 | 5554 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 298 | 0.01 | 5554 | 5554 | 0 | 0 | 0 | 0 | 5554 | 0 | 0 | 0 | 0 | 0
+80 | direct at once | 292 | 1.01 | 7389 | 0 | 7389 | 810 | 0 | 0 | 7389 | - | - | - | - | -
+80 | direct at once, with the cap | 292 | 0.48 | 7389 | 0 | 7389 | 810 | 0 | 0 | 7389 | 0 | 0 | 0 | 7 | 0
+80 | client first, then direct by region | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | 0 | 5636 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | 0 | 5636 | 0 | 0 | 0 | 0 | 0
+enough | direct at once | 300 | 0.00 | 7566 | 0 | 7566 | 833 | 0 | 0 | 7566 | - | - | - | - | -
+enough | direct at once, with the cap | 300 | 0.00 | 7566 | 0 | 7566 | 833 | 0 | 0 | 7566 | 0 | 0 | 0 | 0 | 0
+enough | client first, then direct by region | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | 0 | 5636 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | 0 | 5636 | 0 | 0 | 0 | 0 | 0
+
+repeated images: 300 families of 5 to 11 blocks, 2463 in all; 8 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 96 | 30.18 | 2666 | 0 | 2666 | 395 | 0 | 0 | 2666 | - | - | - | - | -
+10 | direct at once, with the cap | 96 | 13.49 | 2666 | 0 | 2666 | 395 | 0 | 0 | 2666 | 0 | 0 | 0 | 146 | 0
+10 | client first, then direct by region | 86 | 14.53 | 2777 | 2777 | 0 | 0 | 0 | 0 | 2777 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 86 | 10.24 | 2777 | 2777 | 0 | 0 | 0 | 0 | 2777 | 0 | 0 | 0 | 79 | 0
+20 | direct at once | 223 | 10.22 | 4078 | 0 | 4078 | 623 | 0 | 0 | 4078 | - | - | - | - | -
+20 | direct at once, with the cap | 223 | 4.50 | 4078 | 0 | 4078 | 623 | 0 | 0 | 4078 | 0 | 0 | 0 | 57 | 0
+20 | client first, then direct by region | 168 | 5.66 | 4862 | 4862 | 0 | 0 | 0 | 0 | 4862 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 168 | 4.67 | 4862 | 4862 | 0 | 0 | 0 | 0 | 4862 | 0 | 0 | 0 | 30 | 0
+40 | direct at once | 295 | 0.72 | 4717 | 0 | 4717 | 738 | 0 | 0 | 4717 | - | - | - | - | -
+40 | direct at once, with the cap | 295 | 0.30 | 4717 | 0 | 4717 | 738 | 0 | 0 | 4717 | 0 | 0 | 0 | 2 | 0
+40 | client first, then direct by region | 256 | 0.92 | 7386 | 7363 | 23 | 4 | 22 | 1 | 7363 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 256 | 0.83 | 7386 | 7363 | 23 | 4 | 22 | 1 | 7363 | 0 | 0 | 0 | 4 | 0
+80 | direct at once | 300 | 0.00 | 4748 | 0 | 4748 | 738 | 0 | 0 | 4748 | - | - | - | - | -
+80 | direct at once, with the cap | 300 | 0.00 | 4748 | 0 | 4748 | 738 | 0 | 0 | 4748 | 0 | 0 | 0 | 0 | 0
+80 | client first, then direct by region | 297 | 0.01 | 8466 | 8358 | 108 | 7 | 88 | 5 | 8373 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 297 | 0.01 | 8466 | 8358 | 108 | 7 | 88 | 5 | 8373 | 0 | 0 | 0 | 0 | 0
+enough | direct at once | 300 | 0.00 | 4748 | 0 | 4748 | 738 | 0 | 0 | 4748 | - | - | - | - | -
+enough | direct at once, with the cap | 300 | 0.00 | 4748 | 0 | 4748 | 738 | 0 | 0 | 4748 | 0 | 0 | 0 | 0 | 0
+enough | client first, then direct by region | 300 | 0.00 | 8504 | 8362 | 142 | 14 | 107 | 5 | 8392 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 300 | 0.00 | 8504 | 8362 | 142 | 14 | 107 | 5 | 8392 | 0 | 0 | 0 | 0 | 0
+
+large hidden chains: 300 families of 5 to 9 blocks, 2099 in all; 73 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 22 | 45.50 | 2958 | 0 | 2958 | 770 | 0 | 0 | 2958 | - | - | - | - | -
+10 | direct at once, with the cap | 22 | 16.40 | 2958 | 0 | 2958 | 770 | 0 | 0 | 2958 | 0 | 0 | 0 | 246 | 0
+10 | client first, then direct by region | 30 | 18.39 | 2944 | 2944 | 0 | 0 | 0 | 0 | 2944 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 37 | 8.81 | 2944 | 2944 | 0 | 0 | 0 | 0 | 2944 | 0 | 0 | 7 | 200 | 0
+20 | direct at once | 101 | 34.84 | 5377 | 0 | 5377 | 1493 | 0 | 0 | 5377 | - | - | - | - | -
+20 | direct at once, with the cap | 101 | 11.60 | 5377 | 0 | 5377 | 1493 | 0 | 0 | 5377 | 0 | 0 | 0 | 186 | 0
+20 | client first, then direct by region | 116 | 10.53 | 5219 | 5174 | 45 | 6 | 38 | 5 | 5176 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 122 | 5.14 | 5214 | 5174 | 40 | 5 | 34 | 4 | 5176 | 1 | 5 | 6 | 142 | 0
+40 | direct at once | 176 | 21.46 | 8566 | 0 | 8566 | 2426 | 0 | 0 | 8566 | - | - | - | - | -
+40 | direct at once, with the cap | 176 | 7.34 | 8566 | 0 | 8566 | 2426 | 0 | 0 | 8566 | 0 | 0 | 0 | 118 | 0
+40 | client first, then direct by region | 167 | 2.94 | 8386 | 7660 | 726 | 148 | 421 | 172 | 7793 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 172 | 2.05 | 8360 | 7660 | 700 | 141 | 405 | 165 | 7790 | 2 | 26 | 5 | 53 | 0
+80 | direct at once | 269 | 5.95 | 11365 | 0 | 11365 | 3171 | 0 | 0 | 11365 | - | - | - | - | -
+80 | direct at once, with the cap | 269 | 1.91 | 11365 | 0 | 11365 | 3171 | 0 | 0 | 11365 | 0 | 0 | 0 | 30 | 0
+80 | client first, then direct by region | 211 | 1.73 | 12881 | 8614 | 4267 | 996 | 1865 | 1071 | 9945 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 216 | 1.21 | 12700 | 8614 | 4086 | 955 | 1778 | 1036 | 9886 | 7 | 181 | 5 | 37 | 0
+enough | direct at once | 300 | 0.00 | 12094 | 0 | 12094 | 3329 | 0 | 0 | 12094 | - | - | - | - | -
+enough | direct at once, with the cap | 300 | 0.00 | 12094 | 0 | 12094 | 3329 | 0 | 0 | 12094 | 0 | 0 | 0 | 0 | 0
+enough | client first, then direct by region | 300 | 0.00 | 16725 | 8617 | 8108 | 1924 | 3166 | 2050 | 11509 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 300 | 0.00 | 16249 | 8617 | 7632 | 1826 | 2992 | 1920 | 11337 | 7 | 476 | 0 | 0 | 0
+
+separate regions in sight: 300 families of 5 to 65 blocks, 9739 in all; 0 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 3 | 92.03 | 3000 | 0 | 3000 | 2694 | 0 | 0 | 3000 | - | - | - | - | -
+10 | direct at once, with the cap | 3 | 84.85 | 3000 | 0 | 3000 | 2694 | 0 | 0 | 3000 | 0 | 0 | 0 | 93 | 0
+10 | client first, then direct by region | 23 | 38.16 | 2929 | 2929 | 0 | 0 | 0 | 0 | 2929 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 23 | 35.18 | 2929 | 2929 | 0 | 0 | 0 | 0 | 2929 | 0 | 0 | 0 | 51 | 0
+20 | direct at once | 10 | 90.44 | 5943 | 0 | 5943 | 5305 | 0 | 0 | 5943 | - | - | - | - | -
+20 | direct at once, with the cap | 10 | 83.39 | 5943 | 0 | 5943 | 5305 | 0 | 0 | 5943 | 0 | 0 | 0 | 93 | 0
+20 | client first, then direct by region | 58 | 25.84 | 5556 | 5551 | 5 | 0 | 5 | 0 | 5551 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 58 | 24.85 | 5556 | 5551 | 5 | 0 | 5 | 0 | 5551 | 0 | 0 | 0 | 30 | 0
+40 | direct at once | 26 | 87.34 | 11568 | 0 | 11568 | 10320 | 0 | 0 | 11568 | - | - | - | - | -
+40 | direct at once, with the cap | 26 | 80.57 | 11568 | 0 | 11568 | 10320 | 0 | 0 | 11568 | 0 | 0 | 0 | 91 | 0
+40 | client first, then direct by region | 135 | 11.44 | 9775 | 9665 | 110 | 15 | 63 | 27 | 9685 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 135 | 11.38 | 9775 | 9665 | 110 | 15 | 63 | 27 | 9685 | 0 | 0 | 0 | 4 | 0
+80 | direct at once | 47 | 81.37 | 22107 | 0 | 22107 | 19718 | 0 | 0 | 22107 | - | - | - | - | -
+80 | direct at once, with the cap | 47 | 75.25 | 22107 | 0 | 22107 | 19718 | 0 | 0 | 22107 | 0 | 0 | 0 | 86 | 0
+80 | client first, then direct by region | 258 | 0.61 | 13675 | 13126 | 549 | 81 | 308 | 136 | 13231 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 258 | 0.61 | 13675 | 13126 | 549 | 81 | 308 | 136 | 13231 | 0 | 0 | 0 | 0 | 0
+enough | direct at once | 300 | 0.00 | 162578 | 0 | 162578 | 151031 | 0 | 0 | 162578 | - | - | - | - | -
+enough | direct at once, with the cap | 300 | 0.00 | 162578 | 0 | 162578 | 151031 | 0 | 0 | 162578 | 0 | 0 | 0 | 0 | 0
+enough | client first, then direct by region | 300 | 0.00 | 14394 | 13345 | 1049 | 150 | 562 | 277 | 13555 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 300 | 0.00 | 14394 | 13345 | 1049 | 150 | 562 | 277 | 13555 | 0 | 0 | 0 | 0 | 0
+
+separate regions behind hidden names: 300 families of 5 to 64 blocks, 9514 in all; 0 unions have all 2^j rows
+credit | way | number known | width | solves | by the client | direct | direct, and nothing is shared | pairs paid again | triples paid again | different choices | cap: fewer solves | cap: solves saved | cap: more numbers | cap: narrower | cap: wider
+10 | direct at once | 2 | 88.82 | 2993 | 0 | 2993 | 2717 | 0 | 0 | 2993 | - | - | - | - | -
+10 | direct at once, with the cap | 2 | 82.91 | 2993 | 0 | 2993 | 2717 | 0 | 0 | 2993 | 0 | 0 | 0 | 75 | 0
+10 | client first, then direct by region | 2 | 85.84 | 2993 | 2993 | 0 | 0 | 0 | 0 | 2993 | - | - | - | - | -
+10 | client first, then direct by region, with the cap | 2 | 79.99 | 2993 | 2993 | 0 | 0 | 0 | 0 | 2993 | 0 | 0 | 0 | 75 | 0
+20 | direct at once | 7 | 87.48 | 5950 | 0 | 5950 | 5340 | 0 | 0 | 5950 | - | - | - | - | -
+20 | direct at once, with the cap | 7 | 81.67 | 5950 | 0 | 5950 | 5340 | 0 | 0 | 5950 | 0 | 0 | 0 | 75 | 0
+20 | client first, then direct by region | 7 | 84.27 | 5953 | 5953 | 0 | 0 | 0 | 0 | 5953 | - | - | - | - | -
+20 | client first, then direct by region, with the cap | 7 | 78.62 | 5953 | 5953 | 0 | 0 | 0 | 0 | 5953 | 0 | 0 | 0 | 73 | 0
+40 | direct at once | 16 | 84.44 | 11708 | 0 | 11708 | 10452 | 0 | 0 | 11708 | - | - | - | - | -
+40 | direct at once, with the cap | 16 | 78.77 | 11708 | 0 | 11708 | 10452 | 0 | 0 | 11708 | 0 | 0 | 0 | 74 | 0
+40 | client first, then direct by region | 17 | 80.53 | 11714 | 11714 | 0 | 0 | 0 | 0 | 11714 | - | - | - | - | -
+40 | client first, then direct by region, with the cap | 17 | 75.33 | 11714 | 11714 | 0 | 0 | 0 | 0 | 11714 | 0 | 0 | 0 | 66 | 0
+80 | direct at once | 33 | 78.30 | 22649 | 0 | 22649 | 20231 | 0 | 0 | 22649 | - | - | - | - | -
+80 | direct at once, with the cap | 33 | 73.15 | 22649 | 0 | 22649 | 20231 | 0 | 0 | 22649 | 0 | 0 | 0 | 66 | 0
+80 | client first, then direct by region | 34 | 73.06 | 22677 | 22677 | 0 | 0 | 0 | 0 | 22677 | - | - | - | - | -
+80 | client first, then direct by region, with the cap | 34 | 68.71 | 22677 | 22677 | 0 | 0 | 0 | 0 | 22677 | 0 | 0 | 0 | 59 | 0
+enough | direct at once | 300 | 0.00 | 154662 | 0 | 154662 | 143585 | 0 | 0 | 154662 | - | - | - | - | -
+enough | direct at once, with the cap | 300 | 0.00 | 154662 | 0 | 154662 | 143585 | 0 | 0 | 154662 | 0 | 0 | 0 | 0 | 0
+enough | client first, then direct by region | 300 | 0.00 | 165506 | 164639 | 867 | 102 | 485 | 235 | 164786 | - | - | - | - | -
+enough | client first, then direct by region, with the cap | 300 | 0.00 | 165506 | 164639 | 867 | 102 | 485 | 235 | 164786 | 0 | 0 | 0 | 0 | 0
+
+refused: 7 malformed requests
+
+what one request does with enough credit. all solved: each time that the conditions of a block, or of some together, are solved, so single blocks count here too. conditions: how many the solver takes in
+request | blocks | the number | way | by the client | direct | all solved | joins | conditions | caps | doublings
+family 311 | 8 | 32 | direct at once | 0 | 63 | 71 | 63 | 920 | 0 | 0
+family 311 | 8 | 32 | direct at once, with the cap | 0 | 63 | 71 | 63 | 920 | 1 | 5
+family 311 | 8 | 32 | client first, then direct by region | 50 | 63 | 129 | 136 | 1489 | 0 | 0
+family 311 | 8 | 32 | client first, then direct by region, with the cap | 50 | 63 | 129 | 136 | 1489 | 1 | 5
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | direct at once | 0 | 276 | 300 | 276 | 4944 | 0 | 0
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | direct at once, with the cap | 0 | 276 | 300 | 276 | 4944 | 1 | 7
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | client first, then direct by region | 0 | 0 | 24 | 0 | 128 | 0 | 0
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 80 | client first, then direct by region, with the cap | 0 | 0 | 24 | 0 | 128 | 1 | 7
+12 rings | 48 | 84 | direct at once | 0 | 1188 | 1236 | 1188 | 22756 | 0 | 0
+12 rings | 48 | 84 | direct at once, with the cap | 0 | 1188 | 1236 | 1188 | 22756 | 1 | 7
+12 rings | 48 | 84 | client first, then direct by region | 120 | 132 | 348 | 300 | 5868 | 0 | 0
+12 rings | 48 | 84 | client first, then direct by region, with the cap | 120 | 132 | 348 | 300 | 5868 | 1 | 7
+12 fives in which four share something | 60 | 96 | direct at once | 0 | 1464 | 1524 | 1464 | 27744 | 0 | 0
+12 fives in which four share something | 60 | 96 | direct at once, with the cap | 0 | 1464 | 1524 | 1464 | 27744 | 1 | 7
+12 fives in which four share something | 60 | 96 | client first, then direct by region | 144 | 144 | 408 | 312 | 6384 | 0 | 0
+12 fives in which four share something | 60 | 96 | client first, then direct by region, with the cap | 144 | 144 | 408 | 312 | 6384 | 1 | 7
+16 fours with a common triple | 19 | 112 | direct at once | 0 | 236 | 255 | 236 | 4767 | 0 | 0
+16 fours with a common triple | 19 | 112 | direct at once, with the cap | 0 | 236 | 255 | 236 | 4767 | 1 | 7
+16 fours with a common triple | 19 | 112 | client first, then direct by region | 100 | 236 | 374 | 385 | 6526 | 0 | 0
+16 fours with a common triple | 19 | 112 | client first, then direct by region, with the cap | 100 | 236 | 374 | 385 | 6526 | 1 | 7
+the same with long hidden names | 19 | 112 | direct at once | 0 | 236 | 255 | 236 | 6230 | 0 | 0
+the same with long hidden names | 19 | 112 | direct at once, with the cap | 0 | 236 | 255 | 236 | 6230 | 1 | 7
+the same with long hidden names | 19 | 112 | client first, then direct by region | 220 | 236 | 494 | 505 | 48753 | 0 | 0
+the same with long hidden names | 19 | 112 | client first, then direct by region, with the cap | 220 | 236 | 494 | 505 | 48753 | 1 | 7
+9 blocks that all share something | 9 | 511 | direct at once | 0 | 502 | 511 | 502 | 13563 | 0 | 0
+9 blocks that all share something | 9 | 511 | direct at once, with the cap | 0 | 502 | 511 | 502 | 13563 | 1 | 9
+9 blocks that all share something | 9 | 511 | client first, then direct by region | 120 | 502 | 640 | 706 | 15732 | 0 | 0
+9 blocks that all share something | 9 | 511 | client first, then direct by region, with the cap | 120 | 502 | 640 | 706 | 15732 | 1 | 9
+12 rings behind long hidden names | 48 | 84 | direct at once | 0 | 1188 | 1236 | 1188 | 25108 | 0 | 0
+12 rings behind long hidden names | 48 | 84 | direct at once, with the cap | 0 | 1188 | 1236 | 1188 | 25108 | 1 | 7
+12 rings behind long hidden names | 48 | 84 | client first, then direct by region | 1176 | 132 | 1404 | 1356 | 142636 | 0 | 0
+12 rings behind long hidden names | 48 | 84 | client first, then direct by region, with the cap | 1176 | 132 | 1404 | 1356 | 142636 | 1 | 7
+11 blocks that all share something | 11 | 2047 | direct at once | 0 | 2036 | 2047 | 2036 | 67199 | 0 | 0
+11 blocks that all share something | 11 | 2047 | direct at once, with the cap | 0 | 2036 | 2047 | 2036 | 67199 | 1 | 11
+11 blocks that all share something | 11 | 2047 | client first, then direct by region | 220 | 2036 | 2278 | 2421 | 72050 | 0 | 0
+11 blocks that all share something | 11 | 2047 | client first, then direct by region, with the cap | 220 | 2036 | 2278 | 2421 | 72050 | 1 | 11

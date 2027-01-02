@@ -1,0 +1,13 @@
+# Step CA38R. ../gate.py explains the kinds.
+driver	ca38r/Main.agda	--cubical-compatible	prints what CA38R.Program says of each line, for the comparison, the counts and the times
+library	ca38r/ca38r.agda-lib	name: cleap-agda-ca38r; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA38R/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA38R/Fewer.agda	--safe --cubical-compatible
+core-root	clients/CA38R/First.agda	--safe --cubical-compatible
+core-root	clients/CA38R/Handed.agda	--safe --cubical-compatible
+core-root	clients/CA38R/Once.agda	--safe --cubical-compatible
+support-root	clients/CA38R/Program.agda	--safe --cubical-compatible	Characters and strings for requests, imported
+core-root	clients/CA38R/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA38R/CapAlone.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38R/MoreIsBetter.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38R/PaidOnce.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
