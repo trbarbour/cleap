@@ -1,5 +1,19 @@
 # Lean architecture and implementation review handover
 
+## Current checkpoint after #1763
+
+2 January 2027 · [Review](REVIEW-LEAN-AFTER-1763.md) · [24 briefs](TASK-LEAN-AFTER-1763.md#dispatch) · [Lean through #1809](https://github.com/trbarbour/cleap/tree/87533705b94c6d452aafa05cee828ff22c80a088)
+
+All 23 previous assignments have reports. LU15, M233–241 and REP226–239 start independently on #1809. Reserve LU15 for usability. Prioritise M233–235, M238, REP226–229 and REP232. Claude checks local owners, schedules and integrates. Keep current assignments and verify branch ownership first.
+
+- **First use.** [Getting started](GETTING-STARTED.md) · [LU14](../scripts/lu14/REPAIR.md) needs its bags explanation refreshed after #1809. [LU13](../scripts/lu13/NEAREST.md) needs a new partial example on adoption of #1806. The human trial is still open.
+- **Tim's decisions.** Two-guard explanations landed as M227A #1809. At inspection [M226A #1806](https://github.com/trbarbour/cleap/pull/1806) at cebe7e3bd2 and [M224A #1813](https://github.com/trbarbour/cleap/pull/1813) at e351f3cfec were open. Support both. Leave them to their owners, verify final heads and integration. Retain the two vain inside timing losses and check decoding of rejection reasons. No new exceptions.
+- **Search.** Keep M220A. M228 found five narrow loss ranges. For eight alternatives the factor 16 requires room, 32 is the general threshold subject to rounding. Extend M229–231 on bounded coordinates and step estimates. End equal-state retry work. Keep the Boolean graph private pending compiled agreement.
+- **Seven fields.** **6,400–6,427**. REP213 splits the short cases. A–F and H have proofs. G still needs coverage. [Six-face reduction](NOTE-LEAN-1763-G.md) uses REP219.four and a new four-demand obstruction, checked here by program only. REP220's 3,961 is a script count. REP221 excludes one choice. REP222 leaves 57 long classes with at most one common field in its accounting.
+- **Client work.** REP223–224 count conditional assignments. REP225 settles nine tests for prog₃ at 2,2,4 ends, unrestricted piece size. Preserve the fragment limits. Stagger expensive proofs and keep rule 5.
+
+Earlier dispatches and pending decisions below are historical.
+
 ## Current checkpoint after #1702
 
 [Review](REVIEW-LEAN-AFTER-1702.md) · [23 briefs](TASK-LEAN-AFTER-1702.md#dispatch) · [Main through #1761](https://github.com/trbarbour/cleap/tree/ab819a023895d5cc5451345a831ba019b23b910b)
