@@ -1,13 +1,11 @@
 import Cleap.Bridge.M211Each
 
 /-!
-# Cleap.Bridge.M217Quick: the second reading at a lower price, and when it can't help (step M217)
+# Cleap.Bridge.M217Quick: when the second reading can't help (step M217)
 
-doc/TASK-LEAN-AFTER-1635.md M217; doc/reports/REPORT-M217.md. The second reading of `#logic_neg_find` writes each alternative out and moves what its names have in front (`M211Each.each`). The kernel works that out again in every proof.
+doc/TASK-LEAN-AFTER-1635.md M217; doc/reports/REPORT-M217.md. The second reading of `#logic_neg_find` writes each alternative out and moves what its names have in front (`M211Each.each`). `could` asks whether an alternative can be read at all after the move, whatever the inputs are. **`read_could`: where it says no, the second reading doesn't read it either**, so the attempt may be left out and nothing is lost. The command doesn't use this: it would save about 25 ms on queries that can't be read anyway.
 
-* `quick` is `M202Front.front` with the questions in another order. `front` asks of every name whether the query needs it, which goes through the whole query. That matters only if the value of the name has something to move. So `quick` looks at the value first. **`quick_eq`: it is the same query.**
-* `each`: the second reading with `quick`. `each_eq`: the same query again, so every theorem of step M211 holds of it.
-* `could` asks whether an alternative can be read at all after the move, whatever the inputs are. **`read_could`: where it says no, the second reading doesn't read it either**, so the attempt may be left out and nothing is lost.
+Step M217's faster reading is `M202Front.front` itself since step M217A.
 -/
 
 namespace Cleap.Bridge.M217Quick
@@ -15,52 +13,7 @@ namespace Cleap.Bridge.M217Quick
 open Cleap.Source (Ctx Ty Tm Var Env Ren)
 open Cleap.Bridge.LeastPoint (Con)
 open Cleap.Bridge.M163Plan (Lin Ops find sum lins row plan)
-open Cleap.Bridge.M178Ways (ways)
-open Cleap.Bridge.M202Front (needs over front Same)
-open Cleap.Bridge.M211Each (gather)
-
-/-! ## The same query, sooner -/
-
-/-- Whether nothing stands before the value of `e` that could be moved. -/
-def still {Γ : Ctx} {a : Ty} : Tm Γ a → Bool
-  | .let_ .. | .guard .. | .choice .. => false
-  | _ => true
-
-/-- **`front`, which asks whether a name is needed only if its value has something to move.** -/
-def quick : {Γ : Ctx} → {a : Ty} → Tm Γ a → Tm Γ a
-  | _, _, .let_ e body => bif still e then .let_ e (quick body) else bif needs .here body then over (quick e) (quick body) else .let_ e (quick body)
-  | _, _, .guard c e => .guard c (quick e)
-  | _, _, .choice l r => .choice (quick l) (quick r)
-  | _, _, e => e
-
-theorem quick_eq {Γ : Ctx} {a : Ty} (e : Tm Γ a) : quick e = front e := by
-  fun_induction front e with
-  | case1 _ _ _ e body h h1 h2 =>
-    simp only [quick, h1, h2, h, Bool.cond_true]
-    cases e <;> first | rfl | simp only [still, Bool.cond_true, front, over]
-  | case2 _ _ _ e body h h2 =>
-    simp only [quick, h2, show needs .here body = false by simpa using h, Bool.cond_false]
-    cases still e <;> rfl
-  | case3 _ _ c e h => simp only [quick, h]
-  | case4 _ _ l r h1 h2 => simp only [quick, h1, h2]
-  | case5 _ _ e h1 h2 h3 => cases e <;> first | rfl | exact (h1 _ _ _ rfl).elim | exact (h2 _ _ rfl).elim | exact (h3 _ _ rfl).elim
-
-/-- **The second reading**: `M211Each.each`, with `quick`. -/
-def each {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Tm Γ a := match (ways e).map quick with
-  | [] => e
-  | b :: bs => gather b bs
-
-theorem each_eq {Γ : Ctx} {a : Ty} (e : Tm Γ a) : each e = M211Each.each e := by
-  unfold each M211Each.each
-  rw [show @quick Γ a = front from funext quick_eq]
-  rfl
-
-theorem same_each {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Same ρ e (each e) := each_eq e ▸ M211Each.same_each ρ e
-
-/-- `M211Each.each_reading`, for this form. -/
-theorem each_reading {Γ : Ctx} {ns : M50Numbers.Nums Γ} {e : Tm Γ .nat} {i : Nat} {side : M98Source.Side} {input : NegTable.Inp Γ} {ask : M33First.Ask .nat} {v : Option Nat}
-    (h : NegFind.Reading input ask ns v) {fs : List (Option M167Repair.Found)} {p : Option M180Nearest.Plan} {s : M198Gaps.Parts} (hs : M198Gaps.parts? ns (each e) i side fs p = .ok s) :
-    s.Means (NegTable.Inp.env input) e i side := M211Each.each_reading h (each_eq e ▸ hs)
+open Cleap.Bridge.M202Front (needs over front)
 
 /-! ## Whether it can help -/
 
