@@ -1,6 +1,6 @@
-# CAF26. Four runs with seventeen studies and four shares
+# CAF26. Twelve runs with seventeen studies and four shares
 
-Keep the current split under observation. The maximum study time fell from 1,607 to 1,414 seconds in this sample, but Agda consumed another 41 machine minutes per run at the median. In every post-landing run the roots verdict finished last among Agda jobs. The smaller waits confound the comparison of elapsed time. Four runs do not establish that the split made the queue shorter.
+Keep the current split under observation. The maximum study time fell from 1,607 to 1,414 seconds across the two windows, but Agda consumed another 41 machine minutes per run at the median. The roots verdict finished last among Agda jobs in the first four runs and three of the next eight. The smaller waits confound the comparison of elapsed time. These observations do not establish that the split made the queue shorter.
 
 ## Population and clocks
 
@@ -43,12 +43,46 @@ The GitHub Actions logs for all twelve post-landing routes, clients and generato
 
 The disposable tests read four synthetic, closed evidence files through the landed CAF3 reader and join. Four complete records passed. Omitting share 4, changing its commit, tree, roots or toolchain, or supplying the first share's payload in the fourth envelope each gave NoVerdict for the intended reason. The tree mismatch also uses the “another commit” diagnostic. A second test killed the reporter at startup on a copy of the landed script using CAF25's Agda stand-in. The good generator still exited 0 and the faulty one 1, with no child left. These test evidence handling and shell behaviour, without compiling a new collector or changing live jobs.
 
+## Repeat through #1771
+
+The first sample warranted another look after ten post-landing Agda runs.
+The second window covers the next 24 workflow starts from 05:10:26 UTC
+through 10:48:31 UTC on the same day. It contains eight further Agda
+runs. All eight passed, with no cancellations or retries. The workflow
+population includes two failed jobs in a Lean-only run and 14 jobs still
+open at the cutoff. Those open jobs contribute overlap only through the
+cutoff. The two overlapping Agda observations include main and a PR.
+
+| Peers in the combined sample | Runs | Median machine minutes | Median slowest study (s) | Median slowest share (s) | Median all green (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| None | 5 | 382.8 | 1,345 | 1,364 | 1,469 |
+| Lean only | 3 | 381.6 | 1,338 | 1,284 | 1,391 |
+| Agda only | 2 | 399.2 | 1,390.5 | 1,181 | 1,420 |
+| Both | 2 | 373.1 | 1,342 | 1,288 | 1,375 |
+| All | 12 | 382.2 | 1,348 | 1,279 | 1,420 |
+
+Across all twelve runs the longest study still took 1,414 seconds.
+The longest share is now [share 2 in run 53267035779](https://github.com/trbarbour/cleap/actions/runs/53267035779)
+at 1,493 seconds. Maximum queue delay per run ranged from 13 to 86
+seconds with median 19.5. The median sum of queue delays was 117.5
+seconds. The verdict ranged from 1,306 to 1,579 seconds. Machine time
+stayed close to the first estimate. Five of the eight new runs waited
+on a study after the roots verdict. Concentrating on shares alone would
+miss that variation.
+
 ## Next observation
 
-Repeat after ten post-landing Agda runs, or earlier at a study or share duration of 1,600 seconds. This leaves 200 seconds to the current job limit. For a repeat offender first replay redistribution of its heaviest groups or roots across the existing workers on copies. Keep queue-only delays separate, especially when two 26-job runs overlap. No workflow or retry change is proposed from these four runs.
+Recheck at twenty post-landing Agda runs, or earlier at a study or share duration of 1,600 seconds. This leaves 200 seconds to the current job limit. For a repeat offender first replay redistribution of its heaviest groups or roots across the existing workers on copies. Keep queue-only delays separate, especially when two 26-job runs overlap. No workflow or retry change is proposed from these twelve runs.
 
 ## Reproduction
 
 On #1761 (`ab819a023895d5cc5451345a831ba019b23b910b`) with just this study added, run `python3 agda/caf26/observe.py` and `python3 agda/caf26/faults.py` (Python 3.12, Linux). Both passed. The first prints every run and the group summaries. The second uses temporary copies and needs the Git checkout. Run with assertions enabled.
 
 `jobs.tsv` holds run ID, workflow creation, job ID, job name, creation, start and completion in UTC. To refresh a disposable copy use `python3 agda/caf26/collect.py > jobs-again.tsv` with authenticated gh and compare sorted lines. The collector refuses changed populations or attempts. For `progress.tsv`, read the Actions log for each listed job ID and extract the elapsed seconds, modules finished and increment from each “progress after” line, in order. Each row has run ID, job ID, part and comma-separated elapsed/count/increment triples. Only those numbers are retained. The progress replay checks coverage and arithmetic.
+
+
+For the extension run `python3 agda/caf26/repeat.py` from the root.
+Use `python3 agda/caf26/repeat.py fetch` to reconstruct the additional
+rows in a temporary file. The columns follow jobs.tsv with two extra fields
+for status at the cutoff and attempt. The end timestamp is clipped to the
+cutoff. Both windows use the same overlap and aggregation code.
