@@ -34,7 +34,7 @@ def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning NegFind.Later)
   if a.isValue then return ← coefficients (← mkAppM ``M170Value.valueRows #[k.nums, t.body, k.value]) M170Value.claim (return .error (.outside .form))
   if w.isSome then
     return ← coefficients (← mkAppM ``M163Any.anyRows #[k.nums, t.body]) M163Any.claim do
-      return (← M178Find.alternatives k t.body a.type.getAppArgs).map (.choice t k none)
+      return (← M178Find.alternatives k t.body a.type.getAppArgs).map (.choice t k none · [])
   let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
   return .ok (.plain ⟨k, t.body, ``numberOf, privateNames n (← operandNames a.type.getAppArgs), gs⟩ fun d => d.claim t k)
 
