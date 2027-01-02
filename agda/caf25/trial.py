@@ -30,6 +30,7 @@ CHECK: Final = "agda/scripts/check.sh"
 TRAP: Final = """trap 'rm -rf "$tmp"' EXIT\n"""
 ENDS: Final = """trap 'kill "$teller" 2>/dev/null || :; wait "$teller" 2>/dev/null || :; rm -rf "$tmp"' EXIT\n"""
 STARTS: Final = """if wants routes || wants clients || wants generator; then exec {alive}> >(tell $$ 60); teller=$!; """ + ENDS.rstrip("\n") + "; fi\n"
+BASE: Final = "ee6f58ca95016c5ff6ebb078d4919f7ee78657e3"        # PR 1699
 PLACE: Final = "agda --version\n"
 LINE: Final = re.compile(r"^progress after \d+ s: .*\n", re.M)
 
@@ -44,7 +45,8 @@ def changed(script: str) -> str:
 
 
 def landed() -> str:
-    return (AGDA.parent / CHECK).read_text(encoding="utf-8")
+    """The script before the change. Since step I51 the tree has the changed one."""
+    return subprocess.run(["git", "-C", AGDA.parent, "show", f"{BASE}:{CHECK}"], capture_output=True, text=True, check=True).stdout
 
 
 def patch() -> int:
