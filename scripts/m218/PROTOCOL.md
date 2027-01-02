@@ -37,3 +37,5 @@ One process alone, five rounds in turn, medians: the 23, and as many requests ex
 The judge reads guards with `<=` and `==` only, and stopped at the query `strict`. Its guard is now written there as `k + 1 <= a + b` in place of `k < a + b`, which is the same for whole numbers. No request was asked again.
 
 For the 17 explained requests with a choice, the first run's record said that damaged evidence is refused although that wasn't tried (found in review). `Joint.lean` tries it now. The 72 requests of that query were asked again: every line is as it was recorded, and damaged evidence is refused for all 17.
+
+Step M218A removed `M218Explain`, which `Joint.lean` imports. To ask the requests again as here, take commit a06bf4249. `scripts/m218a/check.py` asks the public command.
