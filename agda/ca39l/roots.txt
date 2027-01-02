@@ -1,0 +1,9 @@
+clients/CA39L/Client.agda
+clients/CA39L/Close.agda
+clients/CA39L/Compare.agda
+clients/CA39L/Controls.agda
+clients/CA39L/Evidence.agda
+clients/CA39L/Order.agda
+clients/CA39L/Project.agda
+clients/CA39L/Separate.agda
+clients/CA39L/Symmetry.agda
