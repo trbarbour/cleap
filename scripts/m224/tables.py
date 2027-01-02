@@ -98,7 +98,7 @@ def answers(words: Words) -> None:
 
 if __name__ == "__main__":
     here = Path(sys.argv[1])
-    for part, first in (("exams", 1), ("right", 0), ("days", 0), ("long", 0), ("held", 1), ("editor", 1)):
+    for part, first in (("exams", 1), ("right", 0), ("days", 0), ("long", 0), ("held", 1), ("adopted", 1), ("editor", 1)):
         path = here / f"{part}.txt"
         if path.exists():
             print(f"\n## {part}\n")

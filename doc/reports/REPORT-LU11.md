@@ -40,3 +40,5 @@
 ## 4. What is open
 
 **A first reader.** Entries go to `scripts/lu7/READERS.md`, which has none, and which names this session too.
+
+**Later (2 January 2027):** since step M226A Lean reads a `match` on a number. So that one alternative stays open, the page now uses a function that calls itself, and every second box of 10 is free.
