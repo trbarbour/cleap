@@ -1,0 +1,388 @@
+pinned before the fresh sample was run:
+For the number itself: direct counting at once. It is expected to give the most numbers at a credit of 80 or more, and the least time in each class but the separate regions in sight.
+For limits at a credit that isn't enough: all of the client, then direct by region. It is expected to give a smaller mean width than direct counting at once, at each credit below 'enough'.
+The option, by region only if the hints separate the blocks, is justified as a named choice if it takes at most 0.9 of the time of direct counting at once for the separate regions
+in sight, and at most 1.1 of it in each other class.
+
+each reply is checked against the rows, and all direct counting is what CA37G's model says: the limits, the solves and the empty ones
+mean width: of the limits, highest less lowest. Solves are for two blocks or more
+
+as before, unfiltered: 300 families of 5 to 9 blocks, 2068 in all
+credit | way | number known | mean width | solves | by the client | fours | direct | direct, and nothing is shared | direct, and paid before
+10 | direct at once | 43 | 22.38 | 2902 | 0 | 0 | 2902 | 773 | 0
+10 | 0, then direct by region | 43 | 22.17 | 2898 | 0 | 0 | 2898 | 769 | 0
+10 | 5, then direct by region | 19 | 13.65 | 2890 | 1484 | 0 | 1406 | 334 | 850
+10 | 10, then direct by region | 70 | 8.61 | 2824 | 2824 | 0 | 0 | 0 | 0
+10 | 20, then direct by region | 70 | 8.61 | 2824 | 2824 | 0 | 0 | 0 | 0
+10 | 40, then direct by region | 70 | 8.61 | 2824 | 2824 | 0 | 0 | 0 | 0
+10 | all of the client, then direct by region | 70 | 8.61 | 2824 | 2824 | 0 | 0 | 0 | 0
+10 | ordinary alone | 67 | 10.02 | 2824 | 2824 | 0 | 0 | 0 | -
+10 | joined (CA37R) | 65 | 10.61 | 2824 | 2824 | 0 | 0 | 0 | -
+10 | the option | 43 | 22.31 | 2898 | 0 | 0 | 2898 | 771 | -
+20 | direct at once | 125 | 16.46 | 5103 | 0 | 0 | 5103 | 1505 | 0
+20 | 0, then direct by region | 125 | 16.33 | 5099 | 0 | 0 | 5099 | 1497 | 0
+20 | 5, then direct by region | 82 | 12.16 | 5457 | 1484 | 0 | 3973 | 1125 | 1167
+20 | 10, then direct by region | 75 | 8.58 | 5113 | 2824 | 0 | 2289 | 561 | 1214
+20 | 20, then direct by region | 156 | 4.34 | 4796 | 4696 | 0 | 100 | 14 | 84
+20 | 40, then direct by region | 156 | 4.34 | 4796 | 4696 | 0 | 100 | 14 | 84
+20 | all of the client, then direct by region | 156 | 4.34 | 4796 | 4696 | 0 | 100 | 14 | 84
+20 | ordinary alone | 153 | 6.07 | 4700 | 4700 | 0 | 0 | 0 | -
+20 | joined (CA37R) | 168 | 6.65 | 4722 | 4711 | 11 | 0 | 0 | -
+20 | the option | 125 | 16.43 | 5100 | 0 | 0 | 5100 | 1501 | -
+40 | direct at once | 226 | 8.33 | 7559 | 0 | 0 | 7559 | 2255 | 0
+40 | 0, then direct by region | 223 | 8.36 | 7554 | 0 | 0 | 7554 | 2250 | 0
+40 | 5, then direct by region | 201 | 7.61 | 8463 | 1484 | 0 | 6979 | 2076 | 1313
+40 | 10, then direct by region | 182 | 6.26 | 8634 | 2824 | 0 | 5810 | 1685 | 1918
+40 | 20, then direct by region | 173 | 4.22 | 7536 | 4696 | 0 | 2840 | 728 | 1443
+40 | 40, then direct by region | 213 | 1.21 | 7081 | 6184 | 0 | 897 | 186 | 671
+40 | all of the client, then direct by region | 213 | 1.21 | 7081 | 6184 | 0 | 897 | 186 | 671
+40 | ordinary alone | 198 | 1.39 | 6190 | 6190 | 0 | 0 | 0 | -
+40 | joined (CA37R) | 234 | 1.18 | 6576 | 6281 | 66 | 229 | 39 | -
+40 | the option | 224 | 8.36 | 7557 | 0 | 0 | 7557 | 2254 | -
+80 | direct at once | 277 | 2.89 | 9233 | 0 | 0 | 9233 | 2742 | 0
+80 | 0, then direct by region | 277 | 2.89 | 9227 | 0 | 0 | 9227 | 2736 | 0
+80 | 5, then direct by region | 275 | 2.72 | 10461 | 1484 | 0 | 8977 | 2662 | 1350
+80 | 10, then direct by region | 270 | 2.38 | 11040 | 2824 | 0 | 8216 | 2398 | 2112
+80 | 20, then direct by region | 262 | 2.20 | 10675 | 4696 | 0 | 5979 | 1657 | 2379
+80 | 40, then direct by region | 260 | 0.85 | 9696 | 6184 | 0 | 3512 | 856 | 2089
+80 | all of the client, then direct by region | 264 | 0.50 | 9540 | 6648 | 0 | 2892 | 694 | 1934
+80 | ordinary alone | 203 | 0.93 | 6654 | 6654 | 0 | 0 | 0 | -
+80 | joined (CA37R) | 268 | 0.46 | 8531 | 6918 | 152 | 1461 | 281 | -
+80 | the option | 277 | 2.89 | 9233 | 0 | 0 | 9233 | 2742 | -
+enough | direct at once | 300 | 0.00 | 9821 | 0 | 0 | 9821 | 2899 | 0
+enough | 0, then direct by region | 300 | 0.00 | 9815 | 0 | 0 | 9815 | 2893 | 0
+enough | 5, then direct by region | 300 | 0.00 | 11170 | 1484 | 0 | 9686 | 2846 | 1354
+enough | 10, then direct by region | 300 | 0.00 | 11891 | 2824 | 0 | 9067 | 2627 | 2152
+enough | 20, then direct by region | 300 | 0.00 | 11834 | 4696 | 0 | 7138 | 1966 | 2571
+enough | 40, then direct by region | 300 | 0.00 | 11282 | 6184 | 0 | 5098 | 1285 | 2745
+enough | all of the client, then direct by region | 300 | 0.00 | 11422 | 6668 | 0 | 4754 | 1196 | 2967
+enough | ordinary alone | 203 | 0.91 | 6674 | 6674 | 0 | 0 | 0 | -
+enough | joined (CA37R) | 300 | 0.00 | 10449 | 6952 | 174 | 3323 | 749 | -
+enough | the option | 300 | 0.00 | 9821 | 0 | 0 | 9821 | 2899 | -
+with enough credit, fewest solves, or as few as another: direct at once 96, 0, then direct by region 94, 5, then direct by region 18, 10, then direct by region 59, 20, then direct by region 128, 40, then direct by region 164, all of the client, then direct by region 168, joined (CA37R) 207, the option 94
+
+low overlap: 300 families of 6 to 16 blocks, 3309 in all
+credit | way | number known | mean width | solves | by the client | fours | direct | direct, and nothing is shared | direct, and paid before
+10 | direct at once | 13 | 87.12 | 2956 | 0 | 0 | 2956 | 1805 | 0
+10 | 0, then direct by region | 14 | 86.15 | 2953 | 0 | 0 | 2953 | 1804 | 0
+10 | 5, then direct by region | 10 | 72.55 | 2955 | 1494 | 0 | 1461 | 878 | 562
+10 | 10, then direct by region | 30 | 56.66 | 2924 | 2924 | 0 | 0 | 0 | 0
+10 | 20, then direct by region | 30 | 56.66 | 2924 | 2924 | 0 | 0 | 0 | 0
+10 | 40, then direct by region | 30 | 56.66 | 2924 | 2924 | 0 | 0 | 0 | 0
+10 | all of the client, then direct by region | 30 | 56.66 | 2924 | 2924 | 0 | 0 | 0 | 0
+10 | ordinary alone | 30 | 59.84 | 2924 | 2924 | 0 | 0 | 0 | -
+10 | joined (CA37R) | 30 | 72.34 | 2924 | 2924 | 0 | 0 | 0 | -
+10 | the option | 14 | 86.42 | 2953 | 0 | 0 | 2953 | 1803 | -
+20 | direct at once | 59 | 75.20 | 5612 | 0 | 0 | 5612 | 3417 | 0
+20 | 0, then direct by region | 59 | 74.77 | 5603 | 0 | 0 | 5603 | 3404 | 0
+20 | 5, then direct by region | 39 | 69.14 | 5745 | 1494 | 0 | 4251 | 2562 | 939
+20 | 10, then direct by region | 35 | 56.45 | 5617 | 2924 | 0 | 2693 | 1626 | 1063
+20 | 20, then direct by region | 88 | 34.75 | 5342 | 5342 | 0 | 0 | 0 | 0
+20 | 40, then direct by region | 88 | 34.75 | 5342 | 5342 | 0 | 0 | 0 | 0
+20 | all of the client, then direct by region | 88 | 34.75 | 5342 | 5342 | 0 | 0 | 0 | 0
+20 | ordinary alone | 88 | 37.56 | 5342 | 5342 | 0 | 0 | 0 | -
+20 | joined (CA37R) | 87 | 56.82 | 5342 | 5342 | 0 | 0 | 0 | -
+20 | the option | 59 | 74.92 | 5603 | 0 | 0 | 5603 | 3403 | -
+40 | direct at once | 129 | 54.71 | 9760 | 0 | 0 | 9760 | 5890 | 0
+40 | 0, then direct by region | 129 | 54.64 | 9751 | 0 | 0 | 9751 | 5882 | 0
+40 | 5, then direct by region | 107 | 54.64 | 10213 | 1494 | 0 | 8719 | 5232 | 1231
+40 | 10, then direct by region | 97 | 51.46 | 10345 | 2924 | 0 | 7421 | 4416 | 1987
+40 | 20, then direct by region | 91 | 34.72 | 9572 | 5342 | 0 | 4230 | 2424 | 1883
+40 | 40, then direct by region | 154 | 16.65 | 8867 | 8723 | 0 | 144 | 53 | 115
+40 | all of the client, then direct by region | 154 | 16.65 | 8867 | 8723 | 0 | 144 | 53 | 115
+40 | ordinary alone | 159 | 19.90 | 8729 | 8729 | 0 | 0 | 0 | -
+40 | joined (CA37R) | 167 | 38.09 | 8750 | 8737 | 7 | 6 | 1 | -
+40 | the option | 129 | 54.64 | 9751 | 0 | 0 | 9751 | 5882 | -
+80 | direct at once | 214 | 29.15 | 14845 | 0 | 0 | 14845 | 9009 | 0
+80 | 0, then direct by region | 214 | 29.14 | 14837 | 0 | 0 | 14837 | 8999 | 0
+80 | 5, then direct by region | 205 | 30.31 | 15760 | 1494 | 0 | 14266 | 8616 | 1372
+80 | 10, then direct by region | 195 | 30.88 | 16391 | 2924 | 0 | 13467 | 8111 | 2400
+80 | 20, then direct by region | 174 | 28.23 | 16369 | 5342 | 0 | 11027 | 6507 | 3450
+80 | 40, then direct by region | 167 | 16.55 | 14469 | 8723 | 0 | 5746 | 3201 | 2799
+80 | all of the client, then direct by region | 200 | 4.69 | 13502 | 11846 | 0 | 1656 | 861 | 1230
+80 | ordinary alone | 201 | 5.43 | 11868 | 11868 | 0 | 0 | 0 | -
+80 | joined (CA37R) | 255 | 5.69 | 12123 | 11951 | 54 | 118 | 44 | -
+80 | the option | 214 | 29.14 | 14837 | 0 | 0 | 14837 | 8999 | -
+enough | direct at once | 300 | 0.00 | 18939 | 0 | 0 | 18939 | 11358 | 0
+enough | 0, then direct by region | 300 | 0.00 | 18931 | 0 | 0 | 18931 | 11350 | 0
+enough | 5, then direct by region | 300 | 0.00 | 20313 | 1494 | 0 | 18819 | 11253 | 1427
+enough | 10, then direct by region | 300 | 0.00 | 21443 | 2924 | 0 | 18519 | 11053 | 2624
+enough | 20, then direct by region | 300 | 0.00 | 22595 | 5342 | 0 | 17253 | 10163 | 4124
+enough | 40, then direct by region | 300 | 0.00 | 23189 | 8723 | 0 | 14466 | 8337 | 5543
+enough | all of the client, then direct by region | 300 | 0.00 | 24605 | 12811 | 0 | 11794 | 6552 | 7702
+enough | ordinary alone | 202 | 2.05 | 12835 | 12835 | 0 | 0 | 0 | -
+enough | joined (CA37R) | 300 | 0.00 | 17375 | 13132 | 105 | 4138 | 2139 | -
+enough | the option | 300 | 0.00 | 18931 | 0 | 0 | 18931 | 11350 | -
+with enough credit, fewest solves, or as few as another: direct at once 34, 0, then direct by region 35, 5, then direct by region 7, 10, then direct by region 29, 20, then direct by region 87, 40, then direct by region 152, all of the client, then direct by region 187, joined (CA37R) 270, the option 35
+
+containment: 300 families of 5 to 11 blocks, 2143 in all
+credit | way | number known | mean width | solves | by the client | fours | direct | direct, and nothing is shared | direct, and paid before
+10 | direct at once | 58 | 28.73 | 2810 | 0 | 0 | 2810 | 241 | 0
+10 | 0, then direct by region | 61 | 28.47 | 2792 | 0 | 0 | 2792 | 205 | 0
+10 | 5, then direct by region | 39 | 18.92 | 2815 | 1478 | 0 | 1337 | 107 | 857
+10 | 10, then direct by region | 132 | 6.38 | 2785 | 2785 | 0 | 0 | 0 | 0
+10 | 20, then direct by region | 132 | 6.38 | 2785 | 2785 | 0 | 0 | 0 | 0
+10 | 40, then direct by region | 132 | 6.38 | 2785 | 2785 | 0 | 0 | 0 | 0
+10 | all of the client, then direct by region | 132 | 6.38 | 2785 | 2785 | 0 | 0 | 0 | 0
+10 | ordinary alone | 102 | 10.30 | 2785 | 2785 | 0 | 0 | 0 | -
+10 | joined (CA37R) | 89 | 11.69 | 2785 | 2785 | 0 | 0 | 0 | -
+10 | the option | 61 | 28.48 | 2792 | 0 | 0 | 2792 | 206 | -
+20 | direct at once | 166 | 15.93 | 4695 | 0 | 0 | 4695 | 448 | 0
+20 | 0, then direct by region | 168 | 15.84 | 4653 | 0 | 0 | 4653 | 401 | 0
+20 | 5, then direct by region | 129 | 13.41 | 5084 | 1478 | 0 | 3606 | 301 | 1185
+20 | 10, then direct by region | 137 | 6.18 | 4456 | 2785 | 0 | 1671 | 137 | 1031
+20 | 20, then direct by region | 251 | 0.92 | 4544 | 4544 | 0 | 0 | 0 | 0
+20 | 40, then direct by region | 251 | 0.92 | 4544 | 4544 | 0 | 0 | 0 | 0
+20 | all of the client, then direct by region | 251 | 0.92 | 4544 | 4544 | 0 | 0 | 0 | 0
+20 | ordinary alone | 185 | 6.75 | 4544 | 4544 | 0 | 0 | 0 | -
+20 | joined (CA37R) | 168 | 8.20 | 4544 | 4544 | 0 | 0 | 0 | -
+20 | the option | 168 | 15.87 | 4654 | 0 | 0 | 4654 | 404 | -
+40 | direct at once | 250 | 5.77 | 6419 | 0 | 0 | 6419 | 677 | 0
+40 | 0, then direct by region | 250 | 5.69 | 6371 | 0 | 0 | 6371 | 627 | 0
+40 | 5, then direct by region | 238 | 5.58 | 7297 | 1478 | 0 | 5819 | 587 | 1212
+40 | 10, then direct by region | 228 | 2.82 | 6703 | 2785 | 0 | 3918 | 412 | 1363
+40 | 20, then direct by region | 256 | 0.83 | 5505 | 4544 | 0 | 961 | 91 | 499
+40 | 40, then direct by region | 298 | 0.01 | 5554 | 5554 | 0 | 0 | 0 | 0
+40 | all of the client, then direct by region | 298 | 0.01 | 5554 | 5554 | 0 | 0 | 0 | 0
+40 | ordinary alone | 289 | 0.83 | 5554 | 5554 | 0 | 0 | 0 | -
+40 | joined (CA37R) | 287 | 1.07 | 5554 | 5554 | 0 | 0 | 0 | -
+40 | the option | 250 | 5.69 | 6375 | 0 | 0 | 6375 | 631 | -
+80 | direct at once | 292 | 1.01 | 7389 | 0 | 0 | 7389 | 810 | 0
+80 | 0, then direct by region | 292 | 1.01 | 7341 | 0 | 0 | 7341 | 762 | 0
+80 | 5, then direct by region | 291 | 0.93 | 8504 | 1478 | 0 | 7026 | 750 | 1212
+80 | 10, then direct by region | 289 | 0.63 | 7972 | 2785 | 0 | 5187 | 584 | 1410
+80 | 20, then direct by region | 288 | 0.29 | 6545 | 4544 | 0 | 2001 | 256 | 701
+80 | 40, then direct by region | 298 | 0.01 | 5634 | 5554 | 0 | 80 | 20 | 29
+80 | all of the client, then direct by region | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | 0
+80 | ordinary alone | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | -
+80 | joined (CA37R) | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | -
+80 | the option | 292 | 1.01 | 7345 | 0 | 0 | 7345 | 766 | -
+enough | direct at once | 300 | 0.00 | 7566 | 0 | 0 | 7566 | 833 | 0
+enough | 0, then direct by region | 300 | 0.00 | 7518 | 0 | 0 | 7518 | 785 | 0
+enough | 5, then direct by region | 300 | 0.00 | 8726 | 1478 | 0 | 7248 | 777 | 1212
+enough | 10, then direct by region | 300 | 0.00 | 8231 | 2785 | 0 | 5446 | 627 | 1411
+enough | 20, then direct by region | 300 | 0.00 | 6903 | 4544 | 0 | 2359 | 313 | 760
+enough | 40, then direct by region | 300 | 0.00 | 5709 | 5554 | 0 | 155 | 51 | 55
+enough | all of the client, then direct by region | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | 0
+enough | ordinary alone | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | -
+enough | joined (CA37R) | 300 | 0.00 | 5636 | 5636 | 0 | 0 | 0 | -
+enough | the option | 300 | 0.00 | 7522 | 0 | 0 | 7522 | 789 | -
+with enough credit, fewest solves, or as few as another: direct at once 102, 0, then direct by region 106, 5, then direct by region 27, 10, then direct by region 90, 20, then direct by region 122, 40, then direct by region 101, all of the client, then direct by region 96, joined (CA37R) 96, the option 105
+
+repeated images: 300 families of 5 to 11 blocks, 2463 in all
+credit | way | number known | mean width | solves | by the client | fours | direct | direct, and nothing is shared | direct, and paid before
+10 | direct at once | 96 | 30.18 | 2666 | 0 | 0 | 2666 | 395 | 0
+10 | 0, then direct by region | 97 | 30.10 | 2666 | 0 | 0 | 2666 | 394 | 0
+10 | 5, then direct by region | 39 | 34.49 | 2807 | 1452 | 0 | 1355 | 193 | 629
+10 | 10, then direct by region | 86 | 14.53 | 2777 | 2777 | 0 | 0 | 0 | 0
+10 | 20, then direct by region | 86 | 14.53 | 2777 | 2777 | 0 | 0 | 0 | 0
+10 | 40, then direct by region | 86 | 14.53 | 2777 | 2777 | 0 | 0 | 0 | 0
+10 | all of the client, then direct by region | 86 | 14.53 | 2777 | 2777 | 0 | 0 | 0 | 0
+10 | ordinary alone | 76 | 18.21 | 2777 | 2777 | 0 | 0 | 0 | -
+10 | joined (CA37R) | 70 | 18.78 | 2777 | 2777 | 0 | 0 | 0 | -
+10 | the option | 97 | 30.12 | 2666 | 0 | 0 | 2666 | 395 | -
+20 | direct at once | 223 | 10.22 | 4078 | 0 | 0 | 4078 | 623 | 0
+20 | 0, then direct by region | 223 | 10.22 | 4078 | 0 | 0 | 4078 | 623 | 0
+20 | 5, then direct by region | 174 | 14.97 | 4891 | 1452 | 0 | 3439 | 530 | 752
+20 | 10, then direct by region | 109 | 13.17 | 4895 | 2777 | 0 | 2118 | 336 | 881
+20 | 20, then direct by region | 168 | 5.66 | 4862 | 4862 | 0 | 0 | 0 | 0
+20 | 40, then direct by region | 168 | 5.66 | 4862 | 4862 | 0 | 0 | 0 | 0
+20 | all of the client, then direct by region | 168 | 5.66 | 4862 | 4862 | 0 | 0 | 0 | 0
+20 | ordinary alone | 117 | 16.26 | 4862 | 4862 | 0 | 0 | 0 | -
+20 | joined (CA37R) | 110 | 16.77 | 4862 | 4862 | 0 | 0 | 0 | -
+20 | the option | 223 | 10.22 | 4078 | 0 | 0 | 4078 | 623 | -
+40 | direct at once | 295 | 0.72 | 4717 | 0 | 0 | 4717 | 738 | 0
+40 | 0, then direct by region | 295 | 0.72 | 4717 | 0 | 0 | 4717 | 738 | 0
+40 | 5, then direct by region | 289 | 1.23 | 6017 | 1452 | 0 | 4565 | 724 | 761
+40 | 10, then direct by region | 274 | 1.86 | 6767 | 2777 | 0 | 3990 | 650 | 1011
+40 | 20, then direct by region | 228 | 3.12 | 7252 | 4862 | 0 | 2390 | 388 | 1070
+40 | 40, then direct by region | 256 | 0.92 | 7386 | 7363 | 0 | 23 | 4 | 23
+40 | all of the client, then direct by region | 256 | 0.92 | 7386 | 7363 | 0 | 23 | 4 | 23
+40 | ordinary alone | 215 | 7.31 | 7363 | 7363 | 0 | 0 | 0 | -
+40 | joined (CA37R) | 216 | 7.31 | 7375 | 7373 | 0 | 2 | 0 | -
+40 | the option | 295 | 0.72 | 4717 | 0 | 0 | 4717 | 738 | -
+80 | direct at once | 300 | 0.00 | 4748 | 0 | 0 | 4748 | 738 | 0
+80 | 0, then direct by region | 300 | 0.00 | 4748 | 0 | 0 | 4748 | 738 | 0
+80 | 5, then direct by region | 300 | 0.00 | 6093 | 1452 | 0 | 4641 | 727 | 761
+80 | 10, then direct by region | 300 | 0.00 | 6937 | 2777 | 0 | 4160 | 666 | 1012
+80 | 20, then direct by region | 300 | 0.00 | 7909 | 4862 | 0 | 3047 | 497 | 1154
+80 | 40, then direct by region | 296 | 0.08 | 8632 | 7363 | 0 | 1269 | 167 | 736
+80 | all of the client, then direct by region | 297 | 0.01 | 8466 | 8358 | 0 | 108 | 7 | 93
+80 | ordinary alone | 294 | 0.03 | 8358 | 8358 | 0 | 0 | 0 | -
+80 | joined (CA37R) | 296 | 0.02 | 8461 | 8416 | 0 | 45 | 1 | -
+80 | the option | 300 | 0.00 | 4748 | 0 | 0 | 4748 | 738 | -
+enough | direct at once | 300 | 0.00 | 4748 | 0 | 0 | 4748 | 738 | 0
+enough | 0, then direct by region | 300 | 0.00 | 4748 | 0 | 0 | 4748 | 738 | 0
+enough | 5, then direct by region | 300 | 0.00 | 6093 | 1452 | 0 | 4641 | 727 | 761
+enough | 10, then direct by region | 300 | 0.00 | 6937 | 2777 | 0 | 4160 | 666 | 1012
+enough | 20, then direct by region | 300 | 0.00 | 7909 | 4862 | 0 | 3047 | 497 | 1154
+enough | 40, then direct by region | 300 | 0.00 | 8661 | 7363 | 0 | 1298 | 167 | 742
+enough | all of the client, then direct by region | 300 | 0.00 | 8504 | 8362 | 0 | 142 | 14 | 112
+enough | ordinary alone | 295 | 0.02 | 8362 | 8362 | 0 | 0 | 0 | -
+enough | joined (CA37R) | 300 | 0.00 | 8543 | 8420 | 0 | 123 | 10 | -
+enough | the option | 300 | 0.00 | 4748 | 0 | 0 | 4748 | 738 | -
+with enough credit, fewest solves, or as few as another: direct at once 269, 0, then direct by region 269, 5, then direct by region 23, 10, then direct by region 43, 20, then direct by region 43, 40, then direct by region 43, all of the client, then direct by region 43, joined (CA37R) 43, the option 269
+
+large hidden chains: 300 families of 5 to 9 blocks, 2099 in all
+credit | way | number known | mean width | solves | by the client | fours | direct | direct, and nothing is shared | direct, and paid before
+10 | direct at once | 22 | 45.50 | 2958 | 0 | 0 | 2958 | 770 | 0
+10 | 0, then direct by region | 22 | 45.50 | 2958 | 0 | 0 | 2958 | 770 | 0
+10 | 5, then direct by region | 6 | 28.70 | 2971 | 1496 | 0 | 1475 | 337 | 833
+10 | 10, then direct by region | 30 | 18.39 | 2944 | 2944 | 0 | 0 | 0 | 0
+10 | 20, then direct by region | 30 | 18.39 | 2944 | 2944 | 0 | 0 | 0 | 0
+10 | 40, then direct by region | 30 | 18.39 | 2944 | 2944 | 0 | 0 | 0 | 0
+10 | all of the client, then direct by region | 30 | 18.39 | 2944 | 2944 | 0 | 0 | 0 | 0
+10 | ordinary alone | 29 | 20.56 | 2944 | 2944 | 0 | 0 | 0 | -
+10 | joined (CA37R) | 29 | 21.72 | 2944 | 2944 | 0 | 0 | 0 | -
+10 | the option | 22 | 45.50 | 2958 | 0 | 0 | 2958 | 770 | -
+20 | direct at once | 101 | 34.84 | 5377 | 0 | 0 | 5377 | 1493 | 0
+20 | 0, then direct by region | 101 | 34.84 | 5377 | 0 | 0 | 5377 | 1493 | 0
+20 | 5, then direct by region | 60 | 26.24 | 5735 | 1496 | 0 | 4239 | 1159 | 1122
+20 | 10, then direct by region | 36 | 18.31 | 5641 | 2944 | 0 | 2697 | 686 | 1380
+20 | 20, then direct by region | 116 | 10.53 | 5219 | 5174 | 0 | 45 | 6 | 43
+20 | 40, then direct by region | 116 | 10.53 | 5219 | 5174 | 0 | 45 | 6 | 43
+20 | all of the client, then direct by region | 116 | 10.53 | 5219 | 5174 | 0 | 45 | 6 | 43
+20 | ordinary alone | 115 | 15.01 | 5176 | 5176 | 0 | 0 | 0 | -
+20 | joined (CA37R) | 119 | 16.52 | 5193 | 5178 | 15 | 0 | 0 | -
+20 | the option | 101 | 34.84 | 5377 | 0 | 0 | 5377 | 1493 | -
+40 | direct at once | 176 | 21.46 | 8566 | 0 | 0 | 8566 | 2426 | 0
+40 | 0, then direct by region | 176 | 21.46 | 8566 | 0 | 0 | 8566 | 2426 | 0
+40 | 5, then direct by region | 161 | 18.70 | 9368 | 1496 | 0 | 7872 | 2219 | 1363
+40 | 10, then direct by region | 143 | 14.22 | 9794 | 2944 | 0 | 6850 | 1901 | 2185
+40 | 20, then direct by region | 128 | 10.41 | 8838 | 5174 | 0 | 3664 | 898 | 1774
+40 | 40, then direct by region | 167 | 2.94 | 8386 | 7660 | 0 | 726 | 148 | 593
+40 | all of the client, then direct by region | 167 | 2.94 | 8386 | 7660 | 0 | 726 | 148 | 593
+40 | ordinary alone | 159 | 3.58 | 7669 | 7669 | 0 | 0 | 0 | -
+40 | joined (CA37R) | 189 | 3.24 | 8009 | 7758 | 101 | 150 | 12 | -
+40 | the option | 176 | 21.46 | 8566 | 0 | 0 | 8566 | 2426 | -
+80 | direct at once | 269 | 5.95 | 11365 | 0 | 0 | 11365 | 3171 | 0
+80 | 0, then direct by region | 269 | 5.95 | 11365 | 0 | 0 | 11365 | 3171 | 0
+80 | 5, then direct by region | 261 | 6.20 | 12647 | 1496 | 0 | 11151 | 3110 | 1434
+80 | 10, then direct by region | 254 | 5.77 | 13606 | 2944 | 0 | 10662 | 2964 | 2536
+80 | 20, then direct by region | 239 | 5.33 | 13706 | 5174 | 0 | 8532 | 2277 | 3168
+80 | 40, then direct by region | 208 | 2.42 | 13001 | 7660 | 0 | 5341 | 1268 | 3180
+80 | all of the client, then direct by region | 211 | 1.73 | 12881 | 8614 | 0 | 4267 | 996 | 2936
+80 | ordinary alone | 164 | 2.30 | 8623 | 8623 | 0 | 0 | 0 | -
+80 | joined (CA37R) | 225 | 1.46 | 11602 | 9110 | 349 | 2143 | 388 | -
+80 | the option | 269 | 5.95 | 11365 | 0 | 0 | 11365 | 3171 | -
+enough | direct at once | 300 | 0.00 | 12094 | 0 | 0 | 12094 | 3329 | 0
+enough | 0, then direct by region | 300 | 0.00 | 12094 | 0 | 0 | 12094 | 3329 | 0
+enough | 5, then direct by region | 300 | 0.00 | 13551 | 1496 | 0 | 12055 | 3313 | 1444
+enough | 10, then direct by region | 300 | 0.00 | 14728 | 2944 | 0 | 11784 | 3218 | 2593
+enough | 20, then direct by region | 300 | 0.00 | 15340 | 5174 | 0 | 10166 | 2666 | 3439
+enough | 40, then direct by region | 300 | 0.00 | 16038 | 7660 | 0 | 8378 | 1999 | 4589
+enough | all of the client, then direct by region | 300 | 0.00 | 16725 | 8617 | 0 | 8108 | 1924 | 5216
+enough | ordinary alone | 164 | 2.30 | 8626 | 8626 | 0 | 0 | 0 | -
+enough | joined (CA37R) | 300 | 0.00 | 15773 | 9146 | 424 | 6203 | 1302 | -
+enough | the option | 300 | 0.00 | 12094 | 0 | 0 | 12094 | 3329 | -
+with enough credit, fewest solves, or as few as another: direct at once 138, 0, then direct by region 138, 5, then direct by region 5, 10, then direct by region 22, 20, then direct by region 96, 40, then direct by region 126, all of the client, then direct by region 129, joined (CA37R) 170, the option 138
+
+separate regions in sight: 300 families of 5 to 65 blocks, 9739 in all
+credit | way | number known | mean width | solves | by the client | fours | direct | direct, and nothing is shared | direct, and paid before
+10 | direct at once | 3 | 92.03 | 3000 | 0 | 0 | 3000 | 2694 | 0
+10 | 0, then direct by region | 19 | 49.71 | 2935 | 0 | 0 | 2935 | 760 | 0
+10 | 5, then direct by region | 12 | 45.85 | 2952 | 1495 | 0 | 1457 | 379 | 561
+10 | 10, then direct by region | 23 | 38.16 | 2929 | 2929 | 0 | 0 | 0 | 0
+10 | 20, then direct by region | 23 | 38.16 | 2929 | 2929 | 0 | 0 | 0 | 0
+10 | 40, then direct by region | 23 | 38.16 | 2929 | 2929 | 0 | 0 | 0 | 0
+10 | all of the client, then direct by region | 23 | 38.16 | 2929 | 2929 | 0 | 0 | 0 | 0
+10 | ordinary alone | 23 | 38.16 | 2929 | 2929 | 0 | 0 | 0 | -
+10 | joined (CA37R) | 23 | 55.04 | 2929 | 2929 | 0 | 0 | 0 | -
+10 | the option | 19 | 49.71 | 2935 | 0 | 0 | 2935 | 760 | -
+20 | direct at once | 10 | 90.44 | 5943 | 0 | 0 | 5943 | 5305 | 0
+20 | 0, then direct by region | 47 | 39.58 | 5641 | 0 | 0 | 5641 | 1484 | 0
+20 | 5, then direct by region | 33 | 39.75 | 5742 | 1495 | 0 | 4247 | 1120 | 915
+20 | 10, then direct by region | 34 | 34.48 | 5665 | 2929 | 0 | 2736 | 720 | 927
+20 | 20, then direct by region | 58 | 25.84 | 5556 | 5551 | 0 | 5 | 0 | 5
+20 | 40, then direct by region | 58 | 25.84 | 5556 | 5551 | 0 | 5 | 0 | 5
+20 | all of the client, then direct by region | 58 | 25.84 | 5556 | 5551 | 0 | 5 | 0 | 5
+20 | ordinary alone | 58 | 25.84 | 5552 | 5552 | 0 | 0 | 0 | -
+20 | joined (CA37R) | 60 | 52.47 | 5553 | 5553 | 0 | 0 | 0 | -
+20 | the option | 47 | 39.58 | 5641 | 0 | 0 | 5641 | 1484 | -
+40 | direct at once | 26 | 87.34 | 11568 | 0 | 0 | 11568 | 10320 | 0
+40 | 0, then direct by region | 113 | 22.34 | 10145 | 0 | 0 | 10145 | 2658 | 0
+40 | 5, then direct by region | 96 | 25.25 | 10524 | 1495 | 0 | 9029 | 2384 | 1199
+40 | 10, then direct by region | 84 | 23.62 | 10607 | 2929 | 0 | 7678 | 2045 | 1776
+40 | 20, then direct by region | 73 | 20.43 | 10320 | 5551 | 0 | 4769 | 1230 | 1915
+40 | 40, then direct by region | 135 | 11.44 | 9775 | 9665 | 0 | 110 | 15 | 90
+40 | all of the client, then direct by region | 135 | 11.44 | 9775 | 9665 | 0 | 110 | 15 | 90
+40 | ordinary alone | 133 | 11.45 | 9667 | 9667 | 0 | 0 | 0 | -
+40 | joined (CA37R) | 145 | 39.07 | 9683 | 9673 | 10 | 0 | 0 | -
+40 | the option | 113 | 22.34 | 10145 | 0 | 0 | 10145 | 2658 | -
+80 | direct at once | 47 | 81.37 | 22107 | 0 | 0 | 22107 | 19718 | 0
+80 | 0, then direct by region | 244 | 3.38 | 14813 | 0 | 0 | 14813 | 3888 | 0
+80 | 5, then direct by region | 232 | 4.81 | 15766 | 1495 | 0 | 14271 | 3773 | 1224
+80 | 10, then direct by region | 223 | 5.92 | 16443 | 2929 | 0 | 13514 | 3569 | 2257
+80 | 20, then direct by region | 206 | 6.36 | 16965 | 5551 | 0 | 11414 | 2993 | 3392
+80 | 40, then direct by region | 189 | 6.58 | 15518 | 9665 | 0 | 5853 | 1415 | 3081
+80 | all of the client, then direct by region | 258 | 0.61 | 13675 | 13126 | 0 | 549 | 81 | 444
+80 | ordinary alone | 234 | 0.70 | 13130 | 13130 | 0 | 0 | 0 | -
+80 | joined (CA37R) | 268 | 2.38 | 13260 | 13167 | 32 | 61 | 1 | -
+80 | the option | 244 | 3.38 | 14813 | 0 | 0 | 14813 | 3888 | -
+enough | direct at once | 300 | 0.00 | 162578 | 0 | 0 | 162578 | 151031 | 0
+enough | 0, then direct by region | 300 | 0.00 | 15651 | 0 | 0 | 15651 | 4104 | 0
+enough | 5, then direct by region | 300 | 0.00 | 16911 | 1495 | 0 | 15416 | 4072 | 1224
+enough | 10, then direct by region | 300 | 0.00 | 17920 | 2929 | 0 | 14991 | 3965 | 2272
+enough | 20, then direct by region | 300 | 0.00 | 19199 | 5551 | 0 | 13648 | 3597 | 3678
+enough | 40, then direct by region | 300 | 0.00 | 19036 | 9665 | 0 | 9371 | 2323 | 4108
+enough | all of the client, then direct by region | 300 | 0.00 | 14394 | 13345 | 0 | 1049 | 150 | 839
+enough | ordinary alone | 245 | 0.23 | 13349 | 13349 | 0 | 0 | 0 | -
+enough | joined (CA37R) | 300 | 0.00 | 13677 | 13404 | 59 | 214 | 10 | -
+enough | the option | 300 | 0.00 | 15651 | 0 | 0 | 15651 | 4104 | -
+with enough credit, fewest solves, or as few as another: direct at once 0, 0, then direct by region 46, 5, then direct by region 6, 10, then direct by region 17, 20, then direct by region 47, 40, then direct by region 116, all of the client, then direct by region 227, joined (CA37R) 252, the option 46
+
+separate regions behind hidden names: 300 families of 5 to 64 blocks, 9514 in all
+credit | way | number known | mean width | solves | by the client | fours | direct | direct, and nothing is shared | direct, and paid before
+10 | direct at once | 2 | 88.82 | 2993 | 0 | 0 | 2993 | 2717 | 0
+10 | 0, then direct by region | 2 | 88.82 | 2993 | 0 | 0 | 2993 | 2717 | 0
+10 | 5, then direct by region | 1 | 86.47 | 2993 | 1498 | 0 | 1495 | 1356 | 949
+10 | 10, then direct by region | 2 | 85.84 | 2993 | 2993 | 0 | 0 | 0 | 0
+10 | 20, then direct by region | 2 | 85.84 | 2993 | 2993 | 0 | 0 | 0 | 0
+10 | 40, then direct by region | 2 | 85.84 | 2993 | 2993 | 0 | 0 | 0 | 0
+10 | all of the client, then direct by region | 2 | 85.84 | 2993 | 2993 | 0 | 0 | 0 | 0
+10 | ordinary alone | 2 | 86.97 | 2993 | 2993 | 0 | 0 | 0 | -
+10 | joined (CA37R) | 2 | 89.59 | 2993 | 2993 | 0 | 0 | 0 | -
+10 | the option | 2 | 88.82 | 2993 | 0 | 0 | 2993 | 2717 | -
+20 | direct at once | 7 | 87.48 | 5950 | 0 | 0 | 5950 | 5340 | 0
+20 | 0, then direct by region | 7 | 87.48 | 5950 | 0 | 0 | 5950 | 5340 | 0
+20 | 5, then direct by region | 4 | 85.65 | 5974 | 1498 | 0 | 4476 | 4044 | 1037
+20 | 10, then direct by region | 2 | 85.69 | 5973 | 2993 | 0 | 2980 | 2706 | 1779
+20 | 20, then direct by region | 7 | 84.27 | 5953 | 5953 | 0 | 0 | 0 | 0
+20 | 40, then direct by region | 7 | 84.27 | 5953 | 5953 | 0 | 0 | 0 | 0
+20 | all of the client, then direct by region | 7 | 84.27 | 5953 | 5953 | 0 | 0 | 0 | 0
+20 | ordinary alone | 7 | 85.16 | 5953 | 5953 | 0 | 0 | 0 | -
+20 | joined (CA37R) | 6 | 88.06 | 5953 | 5953 | 0 | 0 | 0 | -
+20 | the option | 7 | 87.48 | 5950 | 0 | 0 | 5950 | 5340 | -
+40 | direct at once | 16 | 84.44 | 11708 | 0 | 0 | 11708 | 10452 | 0
+40 | 0, then direct by region | 16 | 84.44 | 11708 | 0 | 0 | 11708 | 10452 | 0
+40 | 5, then direct by region | 15 | 83.49 | 11778 | 1498 | 0 | 10280 | 9192 | 1230
+40 | 10, then direct by region | 13 | 84.11 | 11823 | 2993 | 0 | 8830 | 7912 | 2146
+40 | 20, then direct by region | 10 | 84.03 | 11793 | 5953 | 0 | 5840 | 5244 | 3351
+40 | 40, then direct by region | 17 | 80.53 | 11714 | 11714 | 0 | 0 | 0 | 0
+40 | all of the client, then direct by region | 17 | 80.53 | 11714 | 11714 | 0 | 0 | 0 | 0
+40 | ordinary alone | 17 | 81.80 | 11714 | 11714 | 0 | 0 | 0 | -
+40 | joined (CA37R) | 17 | 84.92 | 11714 | 11714 | 0 | 0 | 0 | -
+40 | the option | 16 | 84.44 | 11708 | 0 | 0 | 11708 | 10452 | -
+80 | direct at once | 33 | 78.30 | 22649 | 0 | 0 | 22649 | 20231 | 0
+80 | 0, then direct by region | 33 | 78.30 | 22649 | 0 | 0 | 22649 | 20231 | 0
+80 | 5, then direct by region | 33 | 78.28 | 22809 | 1498 | 0 | 21311 | 19033 | 1435
+80 | 10, then direct by region | 31 | 79.13 | 22950 | 2993 | 0 | 19957 | 17820 | 2764
+80 | 20, then direct by region | 27 | 80.42 | 23080 | 5953 | 0 | 17127 | 15261 | 4905
+80 | 40, then direct by region | 22 | 80.04 | 22989 | 11714 | 0 | 11275 | 10101 | 6037
+80 | all of the client, then direct by region | 34 | 73.06 | 22677 | 22677 | 0 | 0 | 0 | 0
+80 | ordinary alone | 34 | 75.38 | 22677 | 22677 | 0 | 0 | 0 | -
+80 | joined (CA37R) | 34 | 82.04 | 22677 | 22677 | 0 | 0 | 0 | -
+80 | the option | 33 | 78.30 | 22649 | 0 | 0 | 22649 | 20231 | -
+enough | direct at once | 300 | 0.00 | 154662 | 0 | 0 | 154662 | 143585 | 0
+enough | 0, then direct by region | 300 | 0.00 | 154662 | 0 | 0 | 154662 | 143585 | 0
+enough | 5, then direct by region | 300 | 0.00 | 156157 | 1498 | 0 | 154659 | 143583 | 1477
+enough | 10, then direct by region | 300 | 0.00 | 157636 | 2993 | 0 | 154643 | 143569 | 2912
+enough | 20, then direct by region | 300 | 0.00 | 160445 | 5953 | 0 | 154492 | 143443 | 5588
+enough | 40, then direct by region | 300 | 0.00 | 165588 | 11714 | 0 | 153874 | 142915 | 10411
+enough | all of the client, then direct by region | 300 | 0.00 | 165506 | 164639 | 0 | 867 | 102 | 720
+enough | ordinary alone | 253 | 0.20 | 164646 | 164646 | 0 | 0 | 0 | -
+enough | joined (CA37R) | 300 | 0.00 | 164860 | 164689 | 55 | 116 | 0 | -
+enough | the option | 300 | 0.00 | 154662 | 0 | 0 | 154662 | 143585 | -
+with enough credit, fewest solves, or as few as another: direct at once 262, 0, then direct by region 262, 5, then direct by region 1, 10, then direct by region 2, 20, then direct by region 7, 40, then direct by region 9, all of the client, then direct by region 49, joined (CA37R) 53, the option 262
+
+refused: 6 malformed requests

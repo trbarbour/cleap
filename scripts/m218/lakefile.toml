@@ -1,0 +1,16 @@
+# Step M218: a guard about a whole sum, outside the build. PROTOCOL.md says what is asked.
+name = "M218"
+defaultTargets = ["Joint"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Joint"
+roots = ["Joint", "Drawn"]

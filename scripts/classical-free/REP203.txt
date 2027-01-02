@@ -1,0 +1,16 @@
+# Step REP203 (doc/TASK-LEAN-AFTER-1635.md): three absent lists with two common fields, and two tight faces.
+Cleap/Bridge/REP203Full.lean
+Cleap/Bridge/REP203Three.lean
+Cleap/Tests/REP203Check.lean
+Cleap/Tests/REP203Faces.lean
+Cleap/Tests/REP203Kinds.lean
+Cleap/Tests/REP203Search0.lean
+Cleap/Tests/REP203Search1.lean
+Cleap/Tests/REP203Search2.lean
+Cleap/Tests/REP203Search3.lean
+Cleap/Tests/REP203Search4.lean
+Cleap/Tests/REP203Search5.lean
+Cleap/Tests/REP203Search6.lean
+Cleap/Tests/REP203Search7.lean
+Cleap/Tests/REP203Search8.lean
+Cleap/Tests/REP203Ways.lean

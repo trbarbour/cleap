@@ -1,0 +1,15 @@
+# Step CA38H. ../gate.py explains the kinds.
+driver	ca38h/Main.agda	--cubical-compatible	CA38H.Program as a program; what ca38h/run.py compares and measures
+library	ca38h/ca38h.agda-lib	name: cleap-agda-ca38h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA38H/After.agda	--safe --cubical-compatible
+core-root	clients/CA38H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA38H/FromLedger.agda	--safe --cubical-compatible
+core-root	clients/CA38H/Landed.agda	--safe --cubical-compatible
+core-root	clients/CA38H/OfBlocks.agda	--safe --cubical-compatible
+support-root	clients/CA38H/Program.agda	--safe --cubical-compatible	reads families of blocks with budgets and answers, and prints what the count with a view and CA37G's count say and pay; what ca38h/run.py compares when compiled
+core-root	clients/CA38H/Skip.agda	--safe --cubical-compatible
+core-root	clients/CA38H/View.agda	--safe --cubical-compatible
+core-root	clients/CA38H/ViewRight.agda	--safe --cubical-compatible
+refused	test/refused/CA38H/FalseZero.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38H/PositiveIsZero.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms
+refused	test/refused/CA38H/UsedIsPaid.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

@@ -1,0 +1,2 @@
+# Step M220 (doc/TASK-LEAN-AFTER-1635.md): up to two equal parts for the check of a found result, an experiment.
+Cleap/Bridge/M220Spare.lean

@@ -1,0 +1,876 @@
+round,request,credit,way,elapsed ms,allocated MB
+1,the first held-out families,1000000,"20, then direct by region",266.541,657.381
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,ordinary alone,5.068,11.915
+1,9 blocks that all share something,1000000,joined (CA37R),202.566,617.782
+1,the same with long hidden names,1000000,the option,87.124,312.099
+1,the same with long hidden names,1000000,"0, then direct by region",136.179,321.938
+1,the first held-out families,40,direct at once,97.902,364.121
+1,fresh: low overlap,1000000,"all of the client, then direct by region",819.973,2245.956
+1,the first held-out families,1000000,direct at once,164.266,510.968
+1,fresh: separate regions in sight,1000000,the option,2303.899,5380.908
+1,11 blocks that all share something,1000000,"all of the client, then direct by region",796.171,2853.506
+1,fresh: separate regions in sight,1000000,direct at once,1778.661,8257.499
+1,fresh: separate regions in sight,1000000,"all of the client, then direct by region",5016.813,7425.550
+1,12 fives in which four share something,1000000,"0, then direct by region",97.117,200.425
+1,fresh: repeated images,1000000,joined (CA37R),362.789,905.002
+1,the same with long hidden names,1000000,ordinary alone,1143.166,5839.163
+1,"fresh: as before, unfiltered",1000000,ordinary alone,197.088,312.765
+1,the first held-out families,40,ordinary alone,204.839,355.052
+1,fresh: separate regions in sight,1000000,joined (CA37R),5255.886,7407.623
+1,the first held-out families,0,"20, then direct by region",133.733,101.784
+1,fresh: repeated images,1000000,the option,142.613,455.804
+1,fresh: large hidden chains,1000000,joined (CA37R),3210.557,17138.004
+1,12 rings,1000000,"20, then direct by region",87.887,150.659
+1,12 rings behind long hidden names,1000000,joined (CA37R),2372.193,11668.191
+1,the same with long hidden names,1000000,"20, then direct by region",214.323,717.865
+1,start and stop,0,-,0.901,0.073
+1,16 fours with a common triple,1000000,direct at once,30.753,84.987
+1,12 rings behind long hidden names,1000000,ordinary alone,2103.302,11333.039
+1,fresh: low overlap,1000000,joined (CA37R),834.754,1726.142
+1,16 fours with a common triple,1000000,"all of the client, then direct by region",58.842,151.818
+1,fresh: low overlap,1000000,direct at once,336.688,1482.866
+1,12 rings,1000000,direct at once,65.824,325.753
+1,the first held-out families,40,joined (CA37R),235.004,396.187
+1,fresh: containment,1000000,ordinary alone,83.238,229.359
+1,9 blocks that all share something,1000000,"all of the client, then direct by region",234.858,531.919
+1,the first held-out families,0,"0, then direct by region",98.614,101.717
+1,16 fours with a common triple,1000000,"20, then direct by region",45.807,99.000
+1,12 rings behind long hidden names,1000000,"20, then direct by region",2008.402,930.158
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,"0, then direct by region",6.288,12.825
+1,the first held-out families,0,direct at once,10.799,27.565
+1,12 rings behind long hidden names,1000000,"0, then direct by region",1685.721,760.394
+1,"fresh: as before, unfiltered",1000000,joined (CA37R),336.380,524.801
+1,fresh: large hidden chains,1000000,ordinary alone,3494.061,14338.162
+1,the same with long hidden names,1000000,"all of the client, then direct by region",1114.942,5996.071
+1,fresh: separate regions behind hidden names,1000000,joined (CA37R),8467.410,26847.043
+1,"fresh: as before, unfiltered",1000000,the option,131.949,422.804
+1,fresh: large hidden chains,1000000,the option,495.270,2044.062
+1,12 rings behind long hidden names,1000000,the option,161.611,616.618
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,"20, then direct by region",6.518,12.827
+1,16 fours with a common triple,1000000,the option,35.168,89.909
+1,fresh: repeated images,1000000,"0, then direct by region",272.553,510.547
+1,12 rings,1000000,"0, then direct by region",55.269,136.209
+1,12 rings,1000000,joined (CA37R),284.163,368.672
+1,fresh: separate regions in sight,1000000,"0, then direct by region",1527.989,3753.179
+1,fresh: containment,1000000,"0, then direct by region",264.679,533.239
+1,16 fours with a common triple,1000000,"0, then direct by region",29.774,92.571
+1,fresh: large hidden chains,1000000,"all of the client, then direct by region",2860.616,15016.127
+1,11 blocks that all share something,1000000,joined (CA37R),924.536,3137.749
+1,"fresh: as before, unfiltered",1000000,"0, then direct by region",182.366,440.014
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,"all of the client, then direct by region",7.213,12.833
+1,11 blocks that all share something,1000000,direct at once,655.483,2627.067
+1,fresh: containment,1000000,the option,151.895,508.570
+1,12 fives in which four share something,1000000,the option,170.587,297.358
+1,11 blocks that all share something,1000000,"0, then direct by region",673.127,2631.467
+1,12 fives in which four share something,1000000,joined (CA37R),452.434,702.443
+1,11 blocks that all share something,1000000,the option,662.443,2629.220
+1,fresh: separate regions behind hidden names,1000000,direct at once,1760.704,8335.641
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,16.763,65.252
+1,the first held-out families,1000000,ordinary alone,275.005,447.762
+1,the first held-out families,1000000,"all of the client, then direct by region",392.099,814.132
+1,fresh: separate regions behind hidden names,1000000,ordinary alone,9102.870,26762.815
+1,fresh: low overlap,1000000,"20, then direct by region",639.650,1799.947
+1,9 blocks that all share something,1000000,ordinary alone,56.280,85.258
+1,"fresh: as before, unfiltered",1000000,"all of the client, then direct by region",238.733,529.489
+1,9 blocks that all share something,1000000,"0, then direct by region",116.225,449.398
+1,9 blocks that all share something,1000000,direct at once,122.938,446.772
+1,fresh: low overlap,1000000,"0, then direct by region",579.461,1650.066
+1,fresh: separate regions behind hidden names,1000000,"all of the client, then direct by region",8437.607,26857.572
+1,fresh: repeated images,1000000,ordinary alone,265.662,882.651
+1,fresh: large hidden chains,1000000,"20, then direct by region",1539.659,7744.195
+1,9 blocks that all share something,1000000,the option,155.662,448.060
+1,fresh: separate regions in sight,1000000,"20, then direct by region",2072.898,4250.218
+1,the first held-out families,40,"all of the client, then direct by region",282.659,417.837
+1,12 rings,1000000,the option,82.597,186.797
+1,fresh: low overlap,1000000,the option,578.755,1676.211
+1,16 fours with a common triple,1000000,joined (CA37R),61.270,78.115
+1,the first held-out families,0,ordinary alone,65.202,73.512
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,joined (CA37R),7.307,11.916
+1,fresh: separate regions in sight,1000000,ordinary alone,4967.769,7305.127
+1,the first held-out families,0,joined (CA37R),54.099,62.921
+1,the first held-out families,40,"20, then direct by region",197.335,394.868
+1,fresh: low overlap,1000000,ordinary alone,678.498,1297.347
+1,fresh: repeated images,1000000,"all of the client, then direct by region",288.649,916.319
+1,the same with long hidden names,1000000,direct at once,108.519,243.970
+1,12 rings,1000000,"all of the client, then direct by region",271.310,395.814
+1,fresh: large hidden chains,1000000,"0, then direct by region",616.895,2068.608
+1,12 rings behind long hidden names,1000000,direct at once,138.319,515.629
+1,12 fives in which four share something,1000000,"all of the client, then direct by region",523.359,747.749
+1,12 fives in which four share something,1000000,ordinary alone,806.324,1020.095
+1,the first held-out families,40,"0, then direct by region",181.058,438.191
+1,"fresh: as before, unfiltered",1000000,direct at once,93.479,378.015
+1,the same with long hidden names,1000000,joined (CA37R),1168.797,5984.137
+1,12 rings,1000000,ordinary alone,197.644,335.287
+1,9 blocks that all share something,1000000,"20, then direct by region",129.855,455.694
+1,12 rings behind long hidden names,1000000,"all of the client, then direct by region",2139.194,11476.018
+1,the first held-out families,1000000,joined (CA37R),534.825,852.756
+1,fresh: containment,1000000,"all of the client, then direct by region",100.931,249.163
+1,"fresh: as before, unfiltered",1000000,"20, then direct by region",255.143,483.726
+1,the first held-out families,1000000,"0, then direct by region",221.624,584.893
+1,the first held-out families,0,the option,63.438,80.439
+1,the ordinary limits meet: 24 blocks in 16 regions,1000000,the option,10.307,19.866
+1,the first held-out families,1000000,the option,180.939,563.753
+1,12 fives in which four share something,1000000,direct at once,80.352,385.842
+1,11 blocks that all share something,1000000,"20, then direct by region",666.333,2640.301
+1,the first held-out families,40,the option,172.087,416.940
+1,16 fours with a common triple,1000000,ordinary alone,36.631,64.999
+1,fresh: containment,1000000,direct at once,109.687,460.519
+1,fresh: repeated images,1000000,direct at once,84.679,379.333
+1,11 blocks that all share something,1000000,ordinary alone,116.291,226.539
+1,fresh: repeated images,1000000,"20, then direct by region",299.605,766.230
+1,the first held-out families,0,"all of the client, then direct by region",98.618,101.717
+1,fresh: large hidden chains,1000000,direct at once,390.825,1622.732
+1,fresh: containment,1000000,joined (CA37R),110.584,229.609
+1,12 fives in which four share something,1000000,"20, then direct by region",128.227,220.460
+1,fresh: containment,1000000,"20, then direct by region",132.576,350.814
+1,15 blocks that all share something,1000000,ordinary alone,649.211,1036.058
+2,11 blocks that all share something,1000000,joined (CA37R),956.559,3137.749
+2,12 rings behind long hidden names,1000000,direct at once,133.299,515.629
+2,11 blocks that all share something,1000000,ordinary alone,115.524,226.539
+2,9 blocks that all share something,1000000,joined (CA37R),202.359,617.782
+2,the first held-out families,0,the option,51.340,80.439
+2,the first held-out families,40,"all of the client, then direct by region",217.195,417.837
+2,the first held-out families,40,"20, then direct by region",207.461,394.868
+2,fresh: repeated images,1000000,"all of the client, then direct by region",276.099,916.319
+2,9 blocks that all share something,1000000,"all of the client, then direct by region",153.700,531.919
+2,the first held-out families,1000000,the option,178.973,563.753
+2,16 fours with a common triple,1000000,joined (CA37R),59.013,78.115
+2,9 blocks that all share something,1000000,direct at once,117.441,446.772
+2,12 fives in which four share something,1000000,"all of the client, then direct by region",414.971,747.749
+2,9 blocks that all share something,1000000,the option,119.746,448.060
+2,fresh: containment,1000000,"all of the client, then direct by region",123.085,249.163
+2,fresh: low overlap,1000000,"all of the client, then direct by region",832.855,2245.956
+2,12 rings,1000000,"20, then direct by region",71.021,150.659
+2,"fresh: as before, unfiltered",1000000,joined (CA37R),293.182,524.801
+2,15 blocks that all share something,1000000,ordinary alone,589.962,1036.058
+2,the first held-out families,0,"all of the client, then direct by region",101.561,101.717
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,the option,8.789,19.866
+2,12 fives in which four share something,1000000,joined (CA37R),410.504,702.443
+2,the first held-out families,1000000,joined (CA37R),519.138,852.756
+2,fresh: large hidden chains,1000000,joined (CA37R),3398.173,17138.004
+2,12 rings,1000000,the option,77.560,186.797
+2,fresh: large hidden chains,1000000,direct at once,398.560,1622.732
+2,16 fours with a common triple,1000000,"all of the client, then direct by region",79.354,151.818
+2,fresh: separate regions behind hidden names,1000000,"all of the client, then direct by region",8408.878,26857.572
+2,fresh: repeated images,1000000,ordinary alone,239.552,882.651
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,"0, then direct by region",5.568,12.825
+2,fresh: large hidden chains,1000000,the option,517.986,2044.062
+2,fresh: separate regions behind hidden names,1000000,direct at once,1766.593,8335.641
+2,fresh: low overlap,1000000,joined (CA37R),777.714,1726.142
+2,9 blocks that all share something,1000000,"20, then direct by region",123.307,455.694
+2,the first held-out families,0,"20, then direct by region",102.853,101.784
+2,11 blocks that all share something,1000000,direct at once,675.146,2627.067
+2,fresh: separate regions in sight,1000000,"20, then direct by region",2050.311,4250.218
+2,fresh: containment,1000000,ordinary alone,88.671,229.359
+2,fresh: repeated images,1000000,joined (CA37R),311.391,905.002
+2,fresh: large hidden chains,1000000,ordinary alone,2649.313,14338.162
+2,fresh: separate regions behind hidden names,1000000,joined (CA37R),8478.490,26847.043
+2,12 rings behind long hidden names,1000000,joined (CA37R),2234.372,11668.191
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,"all of the client, then direct by region",6.683,12.833
+2,"fresh: as before, unfiltered",1000000,direct at once,91.618,378.015
+2,fresh: low overlap,1000000,"0, then direct by region",580.775,1650.066
+2,fresh: low overlap,1000000,direct at once,330.593,1482.866
+2,16 fours with a common triple,1000000,"0, then direct by region",28.987,92.571
+2,the same with long hidden names,1000000,ordinary alone,1016.425,5839.163
+2,fresh: containment,1000000,joined (CA37R),84.782,229.609
+2,12 rings behind long hidden names,1000000,the option,170.057,616.618
+2,the first held-out families,1000000,"20, then direct by region",255.593,657.381
+2,the same with long hidden names,1000000,"0, then direct by region",139.852,321.938
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,joined (CA37R),5.149,11.916
+2,16 fours with a common triple,1000000,direct at once,22.573,84.987
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,ordinary alone,5.784,11.915
+2,"fresh: as before, unfiltered",1000000,"0, then direct by region",177.304,440.014
+2,fresh: separate regions in sight,1000000,direct at once,1747.441,8257.499
+2,fresh: large hidden chains,1000000,"all of the client, then direct by region",2868.452,15016.127
+2,12 fives in which four share something,1000000,direct at once,80.970,385.842
+2,fresh: repeated images,1000000,"20, then direct by region",231.051,766.230
+2,fresh: separate regions behind hidden names,1000000,ordinary alone,8328.038,26762.815
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,19.380,65.252
+2,11 blocks that all share something,1000000,"0, then direct by region",684.442,2631.467
+2,fresh: separate regions in sight,1000000,ordinary alone,5053.213,7305.127
+2,12 fives in which four share something,1000000,ordinary alone,590.066,1020.095
+2,"fresh: as before, unfiltered",1000000,"all of the client, then direct by region",241.555,529.489
+2,the ordinary limits meet: 24 blocks in 16 regions,1000000,"20, then direct by region",6.143,12.827
+2,the same with long hidden names,1000000,direct at once,74.384,243.970
+2,12 rings,1000000,ordinary alone,190.180,335.287
+2,12 rings,1000000,"0, then direct by region",52.946,136.209
+2,fresh: low overlap,1000000,ordinary alone,600.964,1297.347
+2,the first held-out families,1000000,direct at once,125.067,510.968
+2,fresh: low overlap,1000000,"20, then direct by region",675.964,1799.947
+2,9 blocks that all share something,1000000,"0, then direct by region",124.213,449.398
+2,fresh: large hidden chains,1000000,"20, then direct by region",1543.197,7744.195
+2,12 rings behind long hidden names,1000000,"0, then direct by region",1692.444,760.394
+2,fresh: repeated images,1000000,the option,117.865,455.804
+2,12 rings,1000000,direct at once,120.920,325.753
+2,fresh: containment,1000000,the option,208.013,508.570
+2,12 rings behind long hidden names,1000000,ordinary alone,2321.039,11333.039
+2,fresh: separate regions in sight,1000000,"0, then direct by region",1628.711,3753.179
+2,fresh: separate regions in sight,1000000,the option,2349.929,5380.908
+2,fresh: containment,1000000,direct at once,107.468,460.519
+2,fresh: low overlap,1000000,the option,624.005,1676.211
+2,fresh: repeated images,1000000,"0, then direct by region",270.694,510.547
+2,the same with long hidden names,1000000,"all of the client, then direct by region",1081.567,5996.071
+2,the first held-out families,40,the option,134.480,416.940
+2,the same with long hidden names,1000000,the option,88.979,312.099
+2,fresh: separate regions in sight,1000000,joined (CA37R),5230.386,7407.623
+2,fresh: large hidden chains,1000000,"0, then direct by region",546.548,2068.608
+2,12 rings,1000000,joined (CA37R),287.195,368.672
+2,the first held-out families,1000000,ordinary alone,247.666,447.762
+2,12 rings behind long hidden names,1000000,"20, then direct by region",1715.161,930.158
+2,"fresh: as before, unfiltered",1000000,ordinary alone,186.577,312.765
+2,the first held-out families,40,"0, then direct by region",182.409,438.191
+2,16 fours with a common triple,1000000,the option,23.232,89.909
+2,the first held-out families,0,joined (CA37R),53.533,62.921
+2,12 fives in which four share something,1000000,"20, then direct by region",119.262,220.460
+2,the first held-out families,1000000,"0, then direct by region",300.926,584.893
+2,11 blocks that all share something,1000000,"20, then direct by region",681.364,2640.301
+2,12 fives in which four share something,1000000,"0, then direct by region",103.094,200.425
+2,fresh: separate regions in sight,1000000,"all of the client, then direct by region",5173.563,7425.550
+2,the first held-out families,0,"0, then direct by region",118.095,101.717
+2,16 fours with a common triple,1000000,ordinary alone,38.146,64.999
+2,start and stop,0,-,0.783,0.073
+2,"fresh: as before, unfiltered",1000000,the option,158.290,422.804
+2,12 rings,1000000,"all of the client, then direct by region",235.260,395.814
+2,the first held-out families,0,direct at once,9.009,27.565
+2,the same with long hidden names,1000000,joined (CA37R),1124.532,5984.137
+2,the first held-out families,40,direct at once,101.253,364.121
+2,the same with long hidden names,1000000,"20, then direct by region",236.494,717.865
+2,the first held-out families,1000000,"all of the client, then direct by region",378.360,814.132
+2,"fresh: as before, unfiltered",1000000,"20, then direct by region",206.965,483.726
+2,11 blocks that all share something,1000000,the option,773.799,2629.220
+2,9 blocks that all share something,1000000,ordinary alone,41.546,85.258
+2,fresh: repeated images,1000000,direct at once,123.801,379.333
+2,16 fours with a common triple,1000000,"20, then direct by region",35.403,99.000
+2,the first held-out families,40,joined (CA37R),245.843,396.187
+2,12 rings behind long hidden names,1000000,"all of the client, then direct by region",2184.600,11476.018
+2,12 fives in which four share something,1000000,the option,146.960,297.358
+2,fresh: containment,1000000,"0, then direct by region",220.165,533.239
+2,11 blocks that all share something,1000000,"all of the client, then direct by region",865.698,2853.506
+2,fresh: containment,1000000,"20, then direct by region",164.454,350.814
+2,the first held-out families,40,ordinary alone,260.455,355.052
+2,the first held-out families,0,ordinary alone,67.294,73.512
+3,fresh: low overlap,1000000,"0, then direct by region",573.928,1650.066
+3,12 rings,1000000,direct at once,71.180,325.753
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,"0, then direct by region",7.962,12.825
+3,the first held-out families,1000000,"0, then direct by region",304.040,584.893
+3,fresh: repeated images,1000000,ordinary alone,322.199,882.651
+3,11 blocks that all share something,1000000,direct at once,936.821,2627.067
+3,12 rings,1000000,"20, then direct by region",67.256,150.659
+3,fresh: separate regions in sight,1000000,"all of the client, then direct by region",4906.685,7425.550
+3,12 rings,1000000,joined (CA37R),299.313,368.672
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,the option,9.077,19.866
+3,the first held-out families,40,direct at once,89.908,364.121
+3,11 blocks that all share something,1000000,"0, then direct by region",659.902,2631.467
+3,the first held-out families,0,direct at once,7.733,27.565
+3,9 blocks that all share something,1000000,ordinary alone,38.723,85.258
+3,11 blocks that all share something,1000000,"20, then direct by region",710.789,2640.301
+3,fresh: low overlap,1000000,ordinary alone,658.042,1297.347
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,"20, then direct by region",9.794,12.827
+3,fresh: low overlap,1000000,direct at once,339.742,1482.866
+3,"fresh: as before, unfiltered",1000000,"20, then direct by region",194.786,483.726
+3,16 fours with a common triple,1000000,"20, then direct by region",33.898,99.000
+3,12 rings behind long hidden names,1000000,direct at once,134.729,515.629
+3,11 blocks that all share something,1000000,joined (CA37R),1243.392,3137.749
+3,9 blocks that all share something,1000000,joined (CA37R),278.605,617.782
+3,9 blocks that all share something,1000000,"0, then direct by region",123.432,449.398
+3,fresh: large hidden chains,1000000,direct at once,355.473,1622.732
+3,12 rings,1000000,the option,80.650,186.797
+3,the first held-out families,1000000,ordinary alone,250.668,447.762
+3,12 rings behind long hidden names,1000000,"0, then direct by region",1897.363,760.394
+3,the same with long hidden names,1000000,"all of the client, then direct by region",1133.262,5996.071
+3,the same with long hidden names,1000000,"20, then direct by region",207.851,717.865
+3,fresh: separate regions behind hidden names,1000000,ordinary alone,8668.313,26762.815
+3,fresh: repeated images,1000000,the option,129.981,455.804
+3,12 rings behind long hidden names,1000000,"20, then direct by region",1748.215,930.158
+3,12 fives in which four share something,1000000,"all of the client, then direct by region",836.788,747.749
+3,12 rings behind long hidden names,1000000,ordinary alone,2145.325,11333.039
+3,the first held-out families,1000000,joined (CA37R),535.670,852.756
+3,11 blocks that all share something,1000000,the option,718.953,2629.220
+3,the first held-out families,0,ordinary alone,81.210,73.512
+3,fresh: containment,1000000,"20, then direct by region",134.056,350.814
+3,the first held-out families,0,"20, then direct by region",101.549,101.784
+3,fresh: low overlap,1000000,joined (CA37R),920.281,1726.142
+3,the same with long hidden names,1000000,joined (CA37R),1122.378,5984.137
+3,12 rings,1000000,"0, then direct by region",87.061,136.209
+3,16 fours with a common triple,1000000,ordinary alone,48.299,64.999
+3,fresh: large hidden chains,1000000,ordinary alone,2866.518,14338.162
+3,the same with long hidden names,1000000,ordinary alone,1165.472,5839.163
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,joined (CA37R),10.089,11.916
+3,fresh: large hidden chains,1000000,the option,492.488,2044.062
+3,the first held-out families,1000000,"20, then direct by region",309.412,657.381
+3,fresh: repeated images,1000000,"all of the client, then direct by region",320.469,916.319
+3,the first held-out families,40,ordinary alone,206.633,355.052
+3,the first held-out families,0,"all of the client, then direct by region",106.242,101.717
+3,12 fives in which four share something,1000000,direct at once,98.860,385.842
+3,fresh: separate regions in sight,1000000,the option,3151.542,5380.908
+3,"fresh: as before, unfiltered",1000000,joined (CA37R),344.809,524.801
+3,9 blocks that all share something,1000000,the option,156.377,448.060
+3,fresh: large hidden chains,1000000,joined (CA37R),3845.897,17138.004
+3,12 fives in which four share something,1000000,ordinary alone,727.355,1020.095
+3,fresh: large hidden chains,1000000,"all of the client, then direct by region",3620.590,15016.127
+3,fresh: separate regions behind hidden names,1000000,direct at once,2180.966,8335.641
+3,the same with long hidden names,1000000,direct at once,71.150,243.970
+3,fresh: repeated images,1000000,"0, then direct by region",388.655,510.547
+3,12 fives in which four share something,1000000,"20, then direct by region",139.846,220.460
+3,fresh: containment,1000000,"0, then direct by region",286.196,533.239
+3,"fresh: as before, unfiltered",1000000,ordinary alone,180.846,312.765
+3,fresh: separate regions in sight,1000000,ordinary alone,5806.550,7305.127
+3,the first held-out families,40,the option,130.211,416.940
+3,fresh: separate regions in sight,1000000,direct at once,1766.784,8257.499
+3,the first held-out families,1000000,the option,217.758,563.753
+3,fresh: repeated images,1000000,direct at once,86.776,379.333
+3,16 fours with a common triple,1000000,"all of the client, then direct by region",63.977,151.818
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,ordinary alone,5.890,11.915
+3,fresh: separate regions behind hidden names,1000000,joined (CA37R),9696.539,26847.043
+3,fresh: containment,1000000,the option,149.506,508.570
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,"all of the client, then direct by region",6.330,12.833
+3,the first held-out families,40,"20, then direct by region",257.601,394.868
+3,12 rings,1000000,ordinary alone,237.258,335.287
+3,16 fours with a common triple,1000000,direct at once,24.927,84.987
+3,fresh: separate regions in sight,1000000,joined (CA37R),5666.714,7407.623
+3,fresh: containment,1000000,direct at once,162.847,460.519
+3,fresh: repeated images,1000000,"20, then direct by region",244.755,766.230
+3,the first held-out families,0,joined (CA37R),65.753,62.921
+3,fresh: containment,1000000,joined (CA37R),102.307,229.609
+3,the first held-out families,40,joined (CA37R),230.921,396.187
+3,fresh: containment,1000000,ordinary alone,83.866,229.359
+3,fresh: repeated images,1000000,joined (CA37R),270.556,905.002
+3,16 fours with a common triple,1000000,joined (CA37R),68.599,78.115
+3,the first held-out families,1000000,"all of the client, then direct by region",369.913,814.132
+3,the first held-out families,0,the option,61.809,80.439
+3,12 rings,1000000,"all of the client, then direct by region",217.622,395.814
+3,15 blocks that all share something,1000000,ordinary alone,770.246,1036.058
+3,12 fives in which four share something,1000000,the option,150.290,297.358
+3,12 fives in which four share something,1000000,joined (CA37R),608.816,702.443
+3,"fresh: as before, unfiltered",1000000,direct at once,93.000,378.015
+3,"fresh: as before, unfiltered",1000000,"all of the client, then direct by region",249.621,529.489
+3,the first held-out families,0,"0, then direct by region",136.773,101.717
+3,fresh: large hidden chains,1000000,"0, then direct by region",571.722,2068.608
+3,fresh: low overlap,1000000,the option,584.465,1676.211
+3,start and stop,0,-,0.768,0.073
+3,the first held-out families,40,"0, then direct by region",235.007,438.191
+3,"fresh: as before, unfiltered",1000000,the option,146.723,422.804
+3,9 blocks that all share something,1000000,"all of the client, then direct by region",189.336,531.919
+3,9 blocks that all share something,1000000,"20, then direct by region",160.340,455.694
+3,12 rings behind long hidden names,1000000,the option,229.677,616.618
+3,16 fours with a common triple,1000000,the option,30.178,89.909
+3,11 blocks that all share something,1000000,"all of the client, then direct by region",775.792,2853.506
+3,12 rings behind long hidden names,1000000,"all of the client, then direct by region",2856.412,11476.018
+3,12 rings behind long hidden names,1000000,joined (CA37R),2538.489,11668.191
+3,fresh: separate regions behind hidden names,1000000,"all of the client, then direct by region",8312.190,26857.572
+3,16 fours with a common triple,1000000,"0, then direct by region",29.922,92.571
+3,the first held-out families,1000000,direct at once,135.210,510.968
+3,fresh: low overlap,1000000,"20, then direct by region",659.049,1799.947
+3,12 fives in which four share something,1000000,"0, then direct by region",99.314,200.425
+3,the same with long hidden names,1000000,the option,99.802,312.099
+3,fresh: large hidden chains,1000000,"20, then direct by region",2041.301,7744.195
+3,fresh: separate regions in sight,1000000,"20, then direct by region",2074.601,4250.218
+3,9 blocks that all share something,1000000,direct at once,174.450,446.772
+3,11 blocks that all share something,1000000,ordinary alone,110.141,226.539
+3,fresh: separate regions in sight,1000000,"0, then direct by region",1575.643,3753.179
+3,"fresh: as before, unfiltered",1000000,"0, then direct by region",172.750,440.014
+3,the same with long hidden names,1000000,"0, then direct by region",145.063,321.938
+3,the first held-out families,40,"all of the client, then direct by region",230.550,417.837
+3,fresh: containment,1000000,"all of the client, then direct by region",98.318,249.163
+3,fresh: low overlap,1000000,"all of the client, then direct by region",845.797,2245.956
+3,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,21.172,65.252
+4,fresh: low overlap,1000000,"0, then direct by region",684.928,1650.066
+4,fresh: containment,1000000,"20, then direct by region",139.086,350.814
+4,the first held-out families,40,joined (CA37R),231.404,396.187
+4,16 fours with a common triple,1000000,"all of the client, then direct by region",57.158,151.818
+4,fresh: large hidden chains,1000000,direct at once,396.648,1622.732
+4,fresh: separate regions in sight,1000000,ordinary alone,5072.499,7305.127
+4,the first held-out families,1000000,ordinary alone,254.503,447.762
+4,the first held-out families,40,"all of the client, then direct by region",222.396,417.837
+4,the first held-out families,40,direct at once,86.168,364.121
+4,the first held-out families,0,"0, then direct by region",107.192,101.717
+4,fresh: large hidden chains,1000000,"0, then direct by region",543.808,2068.608
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,"20, then direct by region",6.221,12.827
+4,fresh: containment,1000000,"0, then direct by region",209.336,533.239
+4,the same with long hidden names,1000000,the option,140.738,312.099
+4,the same with long hidden names,1000000,"0, then direct by region",136.999,321.938
+4,the first held-out families,0,the option,56.648,80.439
+4,"fresh: as before, unfiltered",1000000,the option,134.567,422.804
+4,fresh: separate regions behind hidden names,1000000,ordinary alone,8756.005,26762.815
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,20.146,65.252
+4,fresh: repeated images,1000000,"all of the client, then direct by region",312.894,916.319
+4,fresh: low overlap,1000000,the option,589.933,1676.211
+4,the same with long hidden names,1000000,"all of the client, then direct by region",1135.269,5996.071
+4,"fresh: as before, unfiltered",1000000,direct at once,90.459,378.015
+4,11 blocks that all share something,1000000,joined (CA37R),937.282,3137.749
+4,fresh: low overlap,1000000,ordinary alone,628.422,1297.347
+4,"fresh: as before, unfiltered",1000000,joined (CA37R),385.745,524.801
+4,the first held-out families,0,"20, then direct by region",133.538,101.784
+4,12 fives in which four share something,1000000,direct at once,114.646,385.842
+4,the same with long hidden names,1000000,ordinary alone,1018.088,5839.163
+4,fresh: low overlap,1000000,joined (CA37R),775.467,1726.142
+4,"fresh: as before, unfiltered",1000000,"20, then direct by region",274.118,483.726
+4,the first held-out families,1000000,the option,170.406,563.753
+4,fresh: containment,1000000,"all of the client, then direct by region",130.999,249.163
+4,12 rings behind long hidden names,1000000,"20, then direct by region",1635.433,930.158
+4,12 rings,1000000,joined (CA37R),291.899,368.672
+4,fresh: repeated images,1000000,ordinary alone,245.771,882.651
+4,11 blocks that all share something,1000000,direct at once,724.561,2627.067
+4,12 rings,1000000,"20, then direct by region",70.310,150.659
+4,fresh: repeated images,1000000,direct at once,96.811,379.333
+4,12 fives in which four share something,1000000,"all of the client, then direct by region",559.404,747.749
+4,fresh: repeated images,1000000,the option,118.704,455.804
+4,fresh: separate regions behind hidden names,1000000,direct at once,1965.701,8335.641
+4,fresh: low overlap,1000000,"20, then direct by region",663.650,1799.947
+4,12 rings behind long hidden names,1000000,"0, then direct by region",1733.204,760.394
+4,12 rings behind long hidden names,1000000,direct at once,179.566,515.629
+4,fresh: separate regions in sight,1000000,"all of the client, then direct by region",5249.824,7425.550
+4,9 blocks that all share something,1000000,"0, then direct by region",122.016,449.398
+4,12 fives in which four share something,1000000,the option,164.188,297.358
+4,12 rings behind long hidden names,1000000,"all of the client, then direct by region",2480.820,11476.018
+4,11 blocks that all share something,1000000,the option,678.571,2629.220
+4,start and stop,0,-,1.670,0.073
+4,16 fours with a common triple,1000000,"20, then direct by region",37.509,99.000
+4,11 blocks that all share something,1000000,ordinary alone,122.287,226.539
+4,fresh: separate regions behind hidden names,1000000,"all of the client, then direct by region",8259.895,26857.572
+4,16 fours with a common triple,1000000,joined (CA37R),80.484,78.115
+4,fresh: large hidden chains,1000000,"20, then direct by region",1665.755,7744.195
+4,fresh: large hidden chains,1000000,ordinary alone,2596.084,14338.162
+4,fresh: containment,1000000,direct at once,108.729,460.519
+4,fresh: large hidden chains,1000000,joined (CA37R),3207.113,17138.004
+4,fresh: separate regions in sight,1000000,direct at once,1720.204,8257.499
+4,the first held-out families,1000000,joined (CA37R),648.290,852.756
+4,fresh: low overlap,1000000,direct at once,334.965,1482.866
+4,11 blocks that all share something,1000000,"0, then direct by region",686.863,2631.467
+4,the first held-out families,1000000,"0, then direct by region",258.655,584.893
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,"0, then direct by region",7.470,12.825
+4,12 rings behind long hidden names,1000000,ordinary alone,2050.286,11333.039
+4,12 rings behind long hidden names,1000000,joined (CA37R),2257.562,11668.191
+4,the first held-out families,0,ordinary alone,65.542,73.512
+4,fresh: separate regions in sight,1000000,"0, then direct by region",2000.606,3753.179
+4,fresh: separate regions in sight,1000000,the option,2467.216,5380.908
+4,fresh: containment,1000000,ordinary alone,111.996,229.359
+4,the first held-out families,1000000,"20, then direct by region",305.067,657.381
+4,the same with long hidden names,1000000,direct at once,73.814,243.970
+4,16 fours with a common triple,1000000,the option,31.215,89.909
+4,fresh: containment,1000000,joined (CA37R),86.248,229.609
+4,15 blocks that all share something,1000000,ordinary alone,634.772,1036.058
+4,fresh: repeated images,1000000,"0, then direct by region",261.172,510.547
+4,16 fours with a common triple,1000000,ordinary alone,46.386,64.999
+4,the first held-out families,40,"0, then direct by region",206.315,438.191
+4,12 fives in which four share something,1000000,ordinary alone,768.927,1020.095
+4,the first held-out families,40,ordinary alone,254.371,355.052
+4,the first held-out families,0,"all of the client, then direct by region",136.109,101.717
+4,"fresh: as before, unfiltered",1000000,ordinary alone,221.945,312.765
+4,fresh: repeated images,1000000,joined (CA37R),305.907,905.002
+4,9 blocks that all share something,1000000,"all of the client, then direct by region",175.628,531.919
+4,9 blocks that all share something,1000000,joined (CA37R),251.986,617.782
+4,fresh: large hidden chains,1000000,"all of the client, then direct by region",2858.782,15016.127
+4,12 fives in which four share something,1000000,joined (CA37R),420.522,702.443
+4,12 rings,1000000,the option,74.512,186.797
+4,9 blocks that all share something,1000000,direct at once,115.457,446.772
+4,12 fives in which four share something,1000000,"0, then direct by region",144.091,200.425
+4,11 blocks that all share something,1000000,"all of the client, then direct by region",805.583,2853.506
+4,fresh: separate regions in sight,1000000,"20, then direct by region",2135.877,4250.218
+4,the first held-out families,0,joined (CA37R),52.186,62.921
+4,fresh: containment,1000000,the option,202.075,508.570
+4,the first held-out families,0,direct at once,7.633,27.565
+4,fresh: separate regions behind hidden names,1000000,joined (CA37R),8886.843,26847.043
+4,9 blocks that all share something,1000000,the option,129.855,448.060
+4,12 rings behind long hidden names,1000000,the option,173.523,616.618
+4,12 rings,1000000,"0, then direct by region",58.957,136.209
+4,the first held-out families,1000000,"all of the client, then direct by region",349.682,814.132
+4,fresh: separate regions in sight,1000000,joined (CA37R),6349.394,7407.623
+4,12 rings,1000000,"all of the client, then direct by region",247.589,395.814
+4,the same with long hidden names,1000000,"20, then direct by region",291.329,717.865
+4,the first held-out families,40,"20, then direct by region",257.350,394.868
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,"all of the client, then direct by region",7.915,12.833
+4,9 blocks that all share something,1000000,"20, then direct by region",124.649,455.694
+4,the first held-out families,40,the option,133.058,416.940
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,the option,8.801,19.866
+4,9 blocks that all share something,1000000,ordinary alone,43.012,85.258
+4,"fresh: as before, unfiltered",1000000,"0, then direct by region",167.501,440.014
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,joined (CA37R),4.859,11.916
+4,the first held-out families,1000000,direct at once,137.914,510.968
+4,fresh: repeated images,1000000,"20, then direct by region",228.117,766.230
+4,fresh: low overlap,1000000,"all of the client, then direct by region",818.480,2245.956
+4,12 rings,1000000,direct at once,68.677,325.753
+4,11 blocks that all share something,1000000,"20, then direct by region",689.795,2640.301
+4,"fresh: as before, unfiltered",1000000,"all of the client, then direct by region",242.393,529.489
+4,fresh: large hidden chains,1000000,the option,467.721,2044.062
+4,16 fours with a common triple,1000000,"0, then direct by region",38.191,92.571
+4,12 rings,1000000,ordinary alone,259.603,335.287
+4,16 fours with a common triple,1000000,direct at once,24.084,84.987
+4,the ordinary limits meet: 24 blocks in 16 regions,1000000,ordinary alone,5.749,11.915
+4,12 fives in which four share something,1000000,"20, then direct by region",167.417,220.460
+4,the same with long hidden names,1000000,joined (CA37R),1052.541,5984.137
+5,12 rings,1000000,ordinary alone,191.437,335.287
+5,fresh: low overlap,1000000,"all of the client, then direct by region",908.094,2245.956
+5,16 fours with a common triple,1000000,joined (CA37R),59.735,78.115
+5,fresh: repeated images,1000000,"20, then direct by region",284.597,766.230
+5,the same with long hidden names,1000000,joined (CA37R),1053.920,5984.137
+5,12 fives in which four share something,1000000,the option,209.699,297.358
+5,9 blocks that all share something,1000000,ordinary alone,50.627,85.258
+5,11 blocks that all share something,1000000,joined (CA37R),931.071,3137.749
+5,12 fives in which four share something,1000000,"0, then direct by region",100.500,200.425
+5,fresh: separate regions behind hidden names,1000000,joined (CA37R),13865.708,26847.043
+5,the first held-out families,0,"20, then direct by region",104.610,101.784
+5,11 blocks that all share something,1000000,"0, then direct by region",720.731,2631.467
+5,fresh: separate regions in sight,1000000,"20, then direct by region",2668.343,4250.218
+5,the same with long hidden names,1000000,"all of the client, then direct by region",1489.886,5996.071
+5,fresh: low overlap,1000000,"20, then direct by region",829.003,1799.947
+5,12 rings behind long hidden names,1000000,the option,202.233,616.618
+5,the first held-out families,0,joined (CA37R),51.889,62.921
+5,the first held-out families,1000000,joined (CA37R),498.965,852.756
+5,the first held-out families,40,the option,182.855,416.940
+5,fresh: repeated images,1000000,ordinary alone,264.891,882.651
+5,fresh: separate regions in sight,1000000,"all of the client, then direct by region",5849.918,7425.550
+5,12 rings behind long hidden names,1000000,direct at once,186.194,515.629
+5,fresh: repeated images,1000000,joined (CA37R),302.712,905.002
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,"0, then direct by region",9.134,12.825
+5,the first held-out families,40,joined (CA37R),244.770,396.187
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,joined (CA37R),4.885,11.916
+5,9 blocks that all share something,1000000,direct at once,118.440,446.772
+5,the first held-out families,0,direct at once,10.934,27.565
+5,16 fours with a common triple,1000000,ordinary alone,34.293,64.999
+5,"fresh: as before, unfiltered",1000000,joined (CA37R),300.371,524.801
+5,fresh: large hidden chains,1000000,"20, then direct by region",1666.269,7744.195
+5,fresh: low overlap,1000000,the option,789.212,1676.211
+5,"fresh: as before, unfiltered",1000000,"0, then direct by region",177.310,440.014
+5,fresh: repeated images,1000000,the option,118.444,455.804
+5,12 rings behind long hidden names,1000000,"all of the client, then direct by region",2337.956,11476.018
+5,the first held-out families,40,"0, then direct by region",231.119,438.191
+5,the first held-out families,1000000,"20, then direct by region",377.757,657.381
+5,15 blocks that all share something,1000000,ordinary alone,578.146,1036.058
+5,12 fives in which four share something,1000000,joined (CA37R),483.662,702.443
+5,fresh: large hidden chains,1000000,the option,659.636,2044.062
+5,the first held-out families,1000000,"0, then direct by region",227.493,584.893
+5,12 fives in which four share something,1000000,"20, then direct by region",177.935,220.460
+5,start and stop,0,-,0.689,0.073
+5,12 fives in which four share something,1000000,direct at once,81.378,385.842
+5,"fresh: as before, unfiltered",1000000,ordinary alone,166.366,312.765
+5,16 fours with a common triple,1000000,the option,33.196,89.909
+5,the first held-out families,1000000,the option,181.856,563.753
+5,12 rings,1000000,"all of the client, then direct by region",283.993,395.814
+5,fresh: containment,1000000,"0, then direct by region",206.176,533.239
+5,fresh: containment,1000000,ordinary alone,81.356,229.359
+5,"fresh: as before, unfiltered",1000000,"all of the client, then direct by region",274.225,529.489
+5,11 blocks that all share something,1000000,"all of the client, then direct by region",789.697,2853.506
+5,12 rings,1000000,joined (CA37R),287.593,368.672
+5,16 fours with a common triple,1000000,"all of the client, then direct by region",89.428,151.818
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,the option,9.056,19.866
+5,16 fours with a common triple,1000000,"20, then direct by region",33.986,99.000
+5,fresh: containment,1000000,"20, then direct by region",131.550,350.814
+5,the first held-out families,0,"0, then direct by region",95.432,101.717
+5,fresh: repeated images,1000000,"all of the client, then direct by region",269.034,916.319
+5,fresh: large hidden chains,1000000,"all of the client, then direct by region",3255.876,15016.127
+5,12 rings,1000000,"20, then direct by region",114.412,150.659
+5,the first held-out families,1000000,"all of the client, then direct by region",471.433,814.132
+5,9 blocks that all share something,1000000,the option,170.437,448.060
+5,the first held-out families,0,"all of the client, then direct by region",97.732,101.717
+5,fresh: separate regions behind hidden names,1000000,direct at once,1955.676,8335.641
+5,the first held-out families,1000000,ordinary alone,248.469,447.762
+5,11 blocks that all share something,1000000,direct at once,769.868,2627.067
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,21.670,65.252
+5,12 rings,1000000,"0, then direct by region",59.763,136.209
+5,12 rings,1000000,the option,79.849,186.797
+5,fresh: separate regions in sight,1000000,direct at once,2020.905,8257.499
+5,fresh: repeated images,1000000,direct at once,84.249,379.333
+5,11 blocks that all share something,1000000,ordinary alone,128.141,226.539
+5,9 blocks that all share something,1000000,"0, then direct by region",170.706,449.398
+5,fresh: separate regions in sight,1000000,ordinary alone,4919.659,7305.127
+5,12 rings behind long hidden names,1000000,"20, then direct by region",1651.569,930.158
+5,"fresh: as before, unfiltered",1000000,direct at once,129.055,378.015
+5,12 rings behind long hidden names,1000000,"0, then direct by region",1711.938,760.394
+5,fresh: low overlap,1000000,"0, then direct by region",691.508,1650.066
+5,fresh: repeated images,1000000,"0, then direct by region",330.946,510.547
+5,16 fours with a common triple,1000000,"0, then direct by region",32.948,92.571
+5,the first held-out families,40,"all of the client, then direct by region",269.204,417.837
+5,fresh: separate regions behind hidden names,1000000,ordinary alone,11053.282,26762.815
+5,fresh: containment,1000000,the option,182.443,508.570
+5,fresh: separate regions behind hidden names,1000000,"all of the client, then direct by region",9867.111,26857.572
+5,12 rings behind long hidden names,1000000,ordinary alone,2126.767,11333.039
+5,fresh: separate regions in sight,1000000,joined (CA37R),6205.501,7407.623
+5,the same with long hidden names,1000000,"0, then direct by region",142.971,321.938
+5,the same with long hidden names,1000000,the option,83.659,312.099
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,"20, then direct by region",5.681,12.827
+5,12 fives in which four share something,1000000,"all of the client, then direct by region",696.833,747.749
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,ordinary alone,7.919,11.915
+5,the ordinary limits meet: 24 blocks in 16 regions,1000000,"all of the client, then direct by region",5.632,12.833
+5,"fresh: as before, unfiltered",1000000,"20, then direct by region",214.151,483.726
+5,fresh: separate regions in sight,1000000,the option,3254.941,5380.908
+5,fresh: low overlap,1000000,ordinary alone,602.218,1297.347
+5,fresh: large hidden chains,1000000,joined (CA37R),3347.913,17138.004
+5,9 blocks that all share something,1000000,"all of the client, then direct by region",202.900,531.919
+5,fresh: low overlap,1000000,joined (CA37R),929.174,1726.142
+5,fresh: containment,1000000,direct at once,126.377,460.519
+5,the first held-out families,0,ordinary alone,84.105,73.512
+5,9 blocks that all share something,1000000,"20, then direct by region",136.201,455.694
+5,9 blocks that all share something,1000000,joined (CA37R),193.386,617.782
+5,fresh: containment,1000000,"all of the client, then direct by region",97.114,249.163
+5,the first held-out families,0,the option,51.341,80.439
+5,12 fives in which four share something,1000000,ordinary alone,624.287,1020.095
+5,12 rings,1000000,direct at once,81.307,325.753
+5,fresh: large hidden chains,1000000,ordinary alone,3653.379,14338.162
+5,fresh: containment,1000000,joined (CA37R),89.865,229.609
+5,the first held-out families,40,direct at once,124.021,364.121
+5,the first held-out families,40,ordinary alone,230.357,355.052
+5,fresh: separate regions in sight,1000000,"0, then direct by region",1594.455,3753.179
+5,fresh: low overlap,1000000,direct at once,386.671,1482.866
+5,16 fours with a common triple,1000000,direct at once,33.112,84.987
+5,the same with long hidden names,1000000,"20, then direct by region",205.247,717.865
+5,fresh: large hidden chains,1000000,direct at once,351.535,1622.732
+5,"fresh: as before, unfiltered",1000000,the option,152.731,422.804
+5,the same with long hidden names,1000000,direct at once,70.429,243.970
+5,the first held-out families,1000000,direct at once,183.476,510.968
+5,11 blocks that all share something,1000000,the option,939.912,2629.220
+5,12 rings behind long hidden names,1000000,joined (CA37R),2198.994,11668.191
+5,11 blocks that all share something,1000000,"20, then direct by region",659.466,2640.301
+5,the same with long hidden names,1000000,ordinary alone,1028.956,5839.163
+5,the first held-out families,40,"20, then direct by region",184.554,394.868
+5,fresh: large hidden chains,1000000,"0, then direct by region",555.405,2068.608
+6,the same with long hidden names,1000000,joined (CA37R),1079.135,5984.137
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,joined (CA37R),7.369,11.916
+6,9 blocks that all share something,1000000,"20, then direct by region",129.499,455.694
+6,the first held-out families,40,"20, then direct by region",191.019,394.868
+6,fresh: separate regions in sight,1000000,joined (CA37R),5219.485,7407.623
+6,the same with long hidden names,1000000,"0, then direct by region",149.485,321.938
+6,fresh: low overlap,1000000,ordinary alone,624.778,1297.347
+6,the first held-out families,0,"all of the client, then direct by region",111.248,101.717
+6,start and stop,0,-,0.608,0.073
+6,the first held-out families,1000000,"all of the client, then direct by region",433.458,814.132
+6,12 fives in which four share something,1000000,"20, then direct by region",127.277,220.460
+6,12 rings,1000000,direct at once,71.924,325.753
+6,fresh: separate regions in sight,1000000,"all of the client, then direct by region",5082.967,7425.550
+6,11 blocks that all share something,1000000,"20, then direct by region",686.987,2640.301
+6,16 fours with a common triple,1000000,joined (CA37R),60.401,78.115
+6,fresh: repeated images,1000000,ordinary alone,242.830,882.651
+6,fresh: containment,1000000,ordinary alone,83.814,229.359
+6,the same with long hidden names,1000000,"20, then direct by region",270.102,717.865
+6,the first held-out families,0,"0, then direct by region",136.037,101.717
+6,fresh: low overlap,1000000,joined (CA37R),780.331,1726.142
+6,11 blocks that all share something,1000000,"all of the client, then direct by region",948.175,2853.506
+6,the same with long hidden names,1000000,the option,104.057,312.099
+6,"fresh: as before, unfiltered",1000000,"all of the client, then direct by region",237.452,529.489
+6,16 fours with a common triple,1000000,ordinary alone,35.928,64.999
+6,fresh: large hidden chains,1000000,"20, then direct by region",1559.808,7744.195
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,22.206,65.252
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,"0, then direct by region",6.228,12.825
+6,12 fives in which four share something,1000000,joined (CA37R),418.142,702.443
+6,the first held-out families,40,ordinary alone,195.966,355.052
+6,"fresh: as before, unfiltered",1000000,"20, then direct by region",197.757,483.726
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,ordinary alone,6.842,11.915
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,"20, then direct by region",7.190,12.827
+6,16 fours with a common triple,1000000,direct at once,21.854,84.987
+6,11 blocks that all share something,1000000,"0, then direct by region",795.212,2631.467
+6,12 rings behind long hidden names,1000000,ordinary alone,2032.215,11333.039
+6,12 rings,1000000,"all of the client, then direct by region",207.514,395.814
+6,12 rings behind long hidden names,1000000,"0, then direct by region",1687.076,760.394
+6,the first held-out families,40,"all of the client, then direct by region",210.845,417.837
+6,fresh: large hidden chains,1000000,ordinary alone,2614.214,14338.162
+6,fresh: containment,1000000,the option,197.066,508.570
+6,12 fives in which four share something,1000000,the option,164.420,297.358
+6,fresh: repeated images,1000000,"all of the client, then direct by region",356.292,916.319
+6,the same with long hidden names,1000000,ordinary alone,1026.945,5839.163
+6,fresh: low overlap,1000000,"all of the client, then direct by region",834.104,2245.956
+6,fresh: large hidden chains,1000000,the option,658.559,2044.062
+6,the same with long hidden names,1000000,direct at once,79.857,243.970
+6,9 blocks that all share something,1000000,direct at once,136.180,446.772
+6,fresh: containment,1000000,"0, then direct by region",214.521,533.239
+6,12 rings,1000000,ordinary alone,325.763,335.287
+6,the first held-out families,0,ordinary alone,65.224,73.512
+6,16 fours with a common triple,1000000,"all of the client, then direct by region",78.341,151.818
+6,12 fives in which four share something,1000000,"0, then direct by region",101.913,200.425
+6,9 blocks that all share something,1000000,"0, then direct by region",170.728,449.398
+6,16 fours with a common triple,1000000,the option,35.474,89.909
+6,fresh: separate regions behind hidden names,1000000,"all of the client, then direct by region",9085.505,26857.572
+6,fresh: separate regions behind hidden names,1000000,direct at once,1800.172,8335.641
+6,the first held-out families,0,"20, then direct by region",101.812,101.784
+6,11 blocks that all share something,1000000,the option,679.882,2629.220
+6,fresh: low overlap,1000000,"20, then direct by region",615.687,1799.947
+6,fresh: large hidden chains,1000000,joined (CA37R),3263.783,17138.004
+6,fresh: containment,1000000,"20, then direct by region",132.156,350.814
+6,fresh: repeated images,1000000,"20, then direct by region",229.316,766.230
+6,12 rings,1000000,"20, then direct by region",96.096,150.659
+6,the first held-out families,0,the option,49.761,80.439
+6,12 rings behind long hidden names,1000000,"all of the client, then direct by region",2112.851,11476.018
+6,12 rings,1000000,the option,86.857,186.797
+6,12 rings,1000000,joined (CA37R),378.572,368.672
+6,fresh: repeated images,1000000,direct at once,85.256,379.333
+6,16 fours with a common triple,1000000,"20, then direct by region",48.083,99.000
+6,12 rings,1000000,"0, then direct by region",53.417,136.209
+6,fresh: separate regions in sight,1000000,ordinary alone,4956.766,7305.127
+6,9 blocks that all share something,1000000,ordinary alone,43.838,85.258
+6,12 fives in which four share something,1000000,"all of the client, then direct by region",649.135,747.749
+6,the first held-out families,1000000,"20, then direct by region",258.721,657.381
+6,the first held-out families,1000000,ordinary alone,242.630,447.762
+6,fresh: separate regions behind hidden names,1000000,joined (CA37R),8997.945,26847.043
+6,15 blocks that all share something,1000000,ordinary alone,577.180,1036.058
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,"all of the client, then direct by region",6.405,12.833
+6,fresh: low overlap,1000000,"0, then direct by region",815.480,1650.066
+6,the first held-out families,40,the option,132.217,416.940
+6,the first held-out families,40,direct at once,88.925,364.121
+6,fresh: large hidden chains,1000000,"all of the client, then direct by region",2807.453,15016.127
+6,the first held-out families,40,joined (CA37R),230.002,396.187
+6,fresh: separate regions in sight,1000000,"0, then direct by region",1555.898,3753.179
+6,12 rings behind long hidden names,1000000,the option,159.191,616.618
+6,fresh: repeated images,1000000,joined (CA37R),252.497,905.002
+6,11 blocks that all share something,1000000,ordinary alone,107.820,226.539
+6,the first held-out families,0,direct at once,10.300,27.565
+6,the first held-out families,1000000,the option,174.384,563.753
+6,fresh: low overlap,1000000,the option,579.993,1676.211
+6,fresh: large hidden chains,1000000,direct at once,373.503,1622.732
+6,"fresh: as before, unfiltered",1000000,"0, then direct by region",173.718,440.014
+6,9 blocks that all share something,1000000,the option,117.831,448.060
+6,fresh: separate regions in sight,1000000,"20, then direct by region",2004.631,4250.218
+6,the first held-out families,40,"0, then direct by region",187.903,438.191
+6,11 blocks that all share something,1000000,direct at once,666.704,2627.067
+6,fresh: containment,1000000,direct at once,115.726,460.519
+6,the first held-out families,1000000,direct at once,146.247,510.968
+6,12 rings behind long hidden names,1000000,direct at once,131.115,515.629
+6,12 rings behind long hidden names,1000000,"20, then direct by region",1663.597,930.158
+6,12 fives in which four share something,1000000,direct at once,78.585,385.842
+6,11 blocks that all share something,1000000,joined (CA37R),1034.208,3137.749
+6,fresh: containment,1000000,"all of the client, then direct by region",142.960,249.163
+6,the same with long hidden names,1000000,"all of the client, then direct by region",1294.577,5996.071
+6,fresh: separate regions in sight,1000000,the option,2499.124,5380.908
+6,12 fives in which four share something,1000000,ordinary alone,589.491,1020.095
+6,9 blocks that all share something,1000000,"all of the client, then direct by region",185.374,531.919
+6,the first held-out families,1000000,joined (CA37R),514.285,852.756
+6,fresh: large hidden chains,1000000,"0, then direct by region",532.462,2068.608
+6,"fresh: as before, unfiltered",1000000,direct at once,95.911,378.015
+6,"fresh: as before, unfiltered",1000000,joined (CA37R),295.982,524.801
+6,"fresh: as before, unfiltered",1000000,ordinary alone,198.511,312.765
+6,fresh: repeated images,1000000,"0, then direct by region",262.851,510.547
+6,the first held-out families,0,joined (CA37R),57.527,62.921
+6,fresh: containment,1000000,joined (CA37R),85.381,229.609
+6,fresh: low overlap,1000000,direct at once,342.016,1482.866
+6,16 fours with a common triple,1000000,"0, then direct by region",29.493,92.571
+6,fresh: separate regions behind hidden names,1000000,ordinary alone,8225.036,26762.815
+6,fresh: separate regions in sight,1000000,direct at once,2413.413,8257.499
+6,the ordinary limits meet: 24 blocks in 16 regions,1000000,the option,13.411,19.866
+6,12 rings behind long hidden names,1000000,joined (CA37R),2301.325,11668.191
+6,"fresh: as before, unfiltered",1000000,the option,156.624,422.804
+6,the first held-out families,1000000,"0, then direct by region",249.081,584.893
+6,9 blocks that all share something,1000000,joined (CA37R),220.690,617.782
+6,fresh: repeated images,1000000,the option,115.112,455.804
+7,fresh: containment,1000000,joined (CA37R),120.227,229.609
+7,11 blocks that all share something,1000000,ordinary alone,163.419,226.539
+7,the first held-out families,1000000,ordinary alone,295.044,447.762
+7,fresh: large hidden chains,1000000,direct at once,354.766,1622.732
+7,12 fives in which four share something,1000000,"0, then direct by region",98.264,200.425
+7,the first held-out families,0,joined (CA37R),64.152,62.921
+7,the first held-out families,40,"0, then direct by region",242.771,438.191
+7,9 blocks that all share something,1000000,"20, then direct by region",142.240,455.694
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,direct at once,14.345,65.252
+7,the first held-out families,40,ordinary alone,190.214,355.052
+7,fresh: repeated images,1000000,"all of the client, then direct by region",366.173,916.319
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,the option,12.191,19.866
+7,the first held-out families,0,the option,64.609,80.439
+7,fresh: separate regions behind hidden names,1000000,direct at once,1906.500,8335.641
+7,"fresh: as before, unfiltered",1000000,joined (CA37R),310.361,524.801
+7,the first held-out families,0,"all of the client, then direct by region",103.750,101.717
+7,the first held-out families,40,"all of the client, then direct by region",293.790,417.837
+7,fresh: large hidden chains,1000000,joined (CA37R),3749.623,17138.004
+7,fresh: large hidden chains,1000000,"all of the client, then direct by region",3727.371,15016.127
+7,the first held-out families,40,direct at once,93.338,364.121
+7,fresh: low overlap,1000000,"0, then direct by region",590.354,1650.066
+7,9 blocks that all share something,1000000,joined (CA37R),188.055,617.782
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,"20, then direct by region",6.477,12.827
+7,fresh: large hidden chains,1000000,ordinary alone,2731.666,14338.162
+7,12 rings behind long hidden names,1000000,"20, then direct by region",1807.073,930.158
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,ordinary alone,6.928,11.915
+7,the first held-out families,1000000,direct at once,126.177,510.968
+7,"fresh: as before, unfiltered",1000000,the option,133.250,422.804
+7,12 rings,1000000,joined (CA37R),310.402,368.672
+7,the same with long hidden names,1000000,direct at once,95.541,243.970
+7,12 rings behind long hidden names,1000000,"all of the client, then direct by region",2210.335,11476.018
+7,the same with long hidden names,1000000,ordinary alone,1299.376,5839.163
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,joined (CA37R),5.833,11.916
+7,16 fours with a common triple,1000000,joined (CA37R),77.953,78.115
+7,11 blocks that all share something,1000000,the option,661.711,2629.220
+7,11 blocks that all share something,1000000,"20, then direct by region",760.807,2640.301
+7,the same with long hidden names,1000000,"0, then direct by region",175.703,321.938
+7,the first held-out families,0,ordinary alone,87.510,73.512
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,"all of the client, then direct by region",9.147,12.833
+7,the first held-out families,1000000,"20, then direct by region",279.913,657.381
+7,fresh: containment,1000000,"0, then direct by region",229.075,533.239
+7,9 blocks that all share something,1000000,"all of the client, then direct by region",213.058,531.919
+7,the first held-out families,1000000,"all of the client, then direct by region",415.948,814.132
+7,the ordinary limits meet: 24 blocks in 16 regions,1000000,"0, then direct by region",8.651,12.825
+7,the same with long hidden names,1000000,"20, then direct by region",249.567,717.865
+7,16 fours with a common triple,1000000,"all of the client, then direct by region",55.603,151.818
+7,fresh: containment,1000000,"all of the client, then direct by region",116.877,249.163
+7,12 fives in which four share something,1000000,ordinary alone,650.423,1020.095
+7,"fresh: as before, unfiltered",1000000,"0, then direct by region",223.360,440.014
+7,the first held-out families,40,joined (CA37R),297.066,396.187
+7,16 fours with a common triple,1000000,"20, then direct by region",51.692,99.000
+7,12 rings,1000000,ordinary alone,272.258,335.287
+7,"fresh: as before, unfiltered",1000000,"20, then direct by region",195.945,483.726
+7,fresh: repeated images,1000000,ordinary alone,339.384,882.651
+7,12 rings behind long hidden names,1000000,joined (CA37R),2961.916,11668.191
+7,11 blocks that all share something,1000000,direct at once,951.789,2627.067
+7,16 fours with a common triple,1000000,ordinary alone,46.503,64.999
+7,"fresh: as before, unfiltered",1000000,ordinary alone,177.564,312.765
+7,fresh: separate regions in sight,1000000,the option,2346.790,5380.908
+7,the same with long hidden names,1000000,joined (CA37R),1097.916,5984.137
+7,fresh: containment,1000000,ordinary alone,107.340,229.359
+7,fresh: separate regions in sight,1000000,"20, then direct by region",2224.452,4250.218
+7,12 fives in which four share something,1000000,"20, then direct by region",184.825,220.460
+7,fresh: separate regions behind hidden names,1000000,ordinary alone,8733.563,26762.815
+7,fresh: low overlap,1000000,direct at once,478.468,1482.866
+7,12 rings,1000000,"0, then direct by region",77.989,136.209
+7,11 blocks that all share something,1000000,joined (CA37R),910.468,3137.749
+7,16 fours with a common triple,1000000,the option,33.369,89.909
+7,16 fours with a common triple,1000000,"0, then direct by region",31.316,92.571
+7,9 blocks that all share something,1000000,direct at once,162.190,446.772
+7,fresh: repeated images,1000000,"0, then direct by region",317.084,510.547
+7,fresh: repeated images,1000000,the option,156.649,455.804
+7,fresh: separate regions in sight,1000000,direct at once,1936.495,8257.499
+7,12 fives in which four share something,1000000,joined (CA37R),437.575,702.443
+7,fresh: containment,1000000,direct at once,110.800,460.519
+7,fresh: separate regions in sight,1000000,"0, then direct by region",1578.207,3753.179
+7,fresh: low overlap,1000000,ordinary alone,589.166,1297.347
+7,fresh: low overlap,1000000,"20, then direct by region",739.723,1799.947
+7,the first held-out families,1000000,the option,177.257,563.753
+7,12 fives in which four share something,1000000,the option,152.350,297.358
+7,12 fives in which four share something,1000000,direct at once,83.654,385.842
+7,fresh: containment,1000000,"20, then direct by region",153.042,350.814
+7,9 blocks that all share something,1000000,the option,136.983,448.060
+7,12 rings behind long hidden names,1000000,the option,182.674,616.618
+7,fresh: low overlap,1000000,"all of the client, then direct by region",842.895,2245.956
+7,fresh: separate regions behind hidden names,1000000,joined (CA37R),8807.783,26847.043
+7,the first held-out families,40,"20, then direct by region",202.843,394.868
+7,12 rings behind long hidden names,1000000,ordinary alone,2101.895,11333.039
+7,11 blocks that all share something,1000000,"0, then direct by region",704.358,2631.467
+7,12 rings,1000000,"20, then direct by region",72.205,150.659
+7,12 rings,1000000,"all of the client, then direct by region",285.546,395.814
+7,the first held-out families,0,"0, then direct by region",105.316,101.717
+7,fresh: containment,1000000,the option,213.858,508.570
+7,the first held-out families,1000000,joined (CA37R),510.726,852.756
+7,fresh: repeated images,1000000,direct at once,85.355,379.333
+7,"fresh: as before, unfiltered",1000000,direct at once,131.168,378.015
+7,9 blocks that all share something,1000000,ordinary alone,40.195,85.258
+7,11 blocks that all share something,1000000,"all of the client, then direct by region",771.355,2853.506
+7,fresh: large hidden chains,1000000,"20, then direct by region",1517.852,7744.195
+7,fresh: separate regions behind hidden names,1000000,"all of the client, then direct by region",8384.465,26857.572
+7,the first held-out families,40,the option,135.147,416.940
+7,fresh: repeated images,1000000,joined (CA37R),264.492,905.002
+7,fresh: separate regions in sight,1000000,ordinary alone,4991.012,7305.127
+7,12 rings,1000000,the option,78.798,186.797
+7,fresh: low overlap,1000000,joined (CA37R),813.561,1726.142
+7,fresh: separate regions in sight,1000000,"all of the client, then direct by region",4920.906,7425.550
+7,the first held-out families,0,direct at once,9.525,27.565
+7,fresh: large hidden chains,1000000,the option,508.002,2044.062
+7,the same with long hidden names,1000000,"all of the client, then direct by region",1091.420,5996.071
+7,12 fives in which four share something,1000000,"all of the client, then direct by region",443.444,747.749
+7,fresh: repeated images,1000000,"20, then direct by region",270.427,766.230
+7,16 fours with a common triple,1000000,direct at once,30.408,84.987
+7,9 blocks that all share something,1000000,"0, then direct by region",138.665,449.398
+7,fresh: large hidden chains,1000000,"0, then direct by region",569.990,2068.608
+7,start and stop,0,-,0.919,0.073
+7,15 blocks that all share something,1000000,ordinary alone,606.827,1036.058
+7,the first held-out families,1000000,"0, then direct by region",220.104,584.893
+7,12 rings behind long hidden names,1000000,direct at once,141.661,515.629
+7,12 rings behind long hidden names,1000000,"0, then direct by region",1682.198,760.394
+7,the same with long hidden names,1000000,the option,101.154,312.099
+7,the first held-out families,0,"20, then direct by region",130.929,101.784
+7,fresh: separate regions in sight,1000000,joined (CA37R),5539.254,7407.623
+7,12 rings,1000000,direct at once,75.104,325.753
+7,"fresh: as before, unfiltered",1000000,"all of the client, then direct by region",298.864,529.489
+7,fresh: low overlap,1000000,the option,577.513,1676.211
