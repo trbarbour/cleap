@@ -1,0 +1,11 @@
+way | characters | ms: median (range) | allocated MB | largest live MB
+check 2000 pages, no text | 42414 | 16 (13-19) | 29.0 | 1.10
+check 2000 pages, a text after each 4 | 67770 | 23 (21-31) | 59.5 | 1.71
+check 4000 pages, no text | 85373 | 23 (22-34) | 58.4 | 2.18
+check 4000 pages, a text after each 4 | 136206 | 45 (43-69) | 118.7 | 3.43
+check 8000 pages, no text | 174283 | 48 (44-65) | 119.4 | 4.34
+check 8000 pages, a text after each 4 | 276833 | 94 (87-141) | 240.2 | 6.94
+go on from half of a search, number given | 45 | 192 (189-225) | 403.4 | 0.61
+go on from half of a search, from the transcript | 488 | 194 (187-274) | 404.2 | 0.61
+
+Startup: 3.6 ms. Seven rounds after a warm-up, in turn; limit 600 s, none stopped. Live data: one more run with -A64k -G1 -F0.1
