@@ -1,0 +1,15 @@
+# Step M228: where the table can still lose, outside the build. `measure.py` says how to use it.
+name = "M228"
+defaultTargets = ["Edge"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "M197"
+path = "../m197"
+
+[[lean_lib]]
+name = "Edge"
