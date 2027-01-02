@@ -1,5 +1,7 @@
 # Step M217: the second reading at a lower price, fixed before the run
 
+_Since step M217A the command itself has `quick`, and the private `#m217_find` is gone. To run the study again, take commit b75d92bb4. `measure.py tables scripts/m217/data` works in any version._
+
 Base: main b89a8f2a8, with step M211A. The brief is `doc/TASK-LEAN-AFTER-1635.md`, M217. Of step M211's 125 requests that became more than 100 ms slower, eight say the same as before: seven plain requests of step M190's queries, and `outside value 1 1` with a line about a change.
 
 ## Seen before this was written

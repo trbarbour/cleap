@@ -1,0 +1,58 @@
+$ python3 scripts/m217a/check.py new
+step M217: 1912 requests, 1912 the same, 0 DIFFERENT
+its numbers, asked directly: 51 requests, 51 the same, 0 DIFFERENT
+
+$ python3 scripts/m217a/check.py lines
+group      a result   complete       open  different
+any             257        481          0          0
+value            52        403          0          0
+choice            0        397         51          0
+alone             0        298         38          0
+one               0        103          9          0
+
+
+$ python3 scripts/m217a/check.py plain
+step M202A's asked: 877 requests, 877 the same, 0 with names for `unknown N`, 0 DIFFERENT
+step M202A's sweep: 941 requests, 941 the same, 0 with names for `unknown N`, 0 DIFFERENT
+
+$ python3 scripts/m217a/check.py low
+request | version | maxHeartbeats with a result | with an open reply | with a stop
+second_held0_easy | before | 8400 8600 8800 9000 | 7400 7600 7800 8000 8200 | 5400 5600 5800 6000 6200 6400 6600 6800 7000 7200
+second_held0_easy | after | 5800 6000 6200 6400 6600 6800 7000 7200 7400 7600 7800 8000 8200 8400 8600 8800 9000 | none | 5400 5600
+second_held3_easy | before | none | 9200 9400 9600 9800 10000 10200 10400 10600 10800 11000 11200 11400 11600 11800 12000 | 8200 8400 8600 8800 9000
+second_held3_easy | after | 8600 8800 9000 9200 9400 9600 9800 10000 10200 10400 10600 10800 11000 11200 11400 11600 11800 12000 | none | 8200 8400
+second_held0_named | before | 11000 11200 11400 11600 11800 12000 | none | 10200 10400 10600 10800
+second_held0_named | after | 11000 11200 11400 11600 11800 12000 | none | 10200 10400 10600 10800
+a result that is lost: none
+
+$ python3 scripts/m217a/check.py time
+request | milliseconds before | after
+m190 two_HMA 2 51 plain | 1163 | 1036
+m190 easy_BHA 2 51 plain | 514 | 301
+m190 two_AMH 2 51 plain | 1335 | 1027
+m190 easy_BAH 25 any plain | 478 | 254
+m190 easy_AHB 2 51 plain | 466 | 275
+m190 hard_SH 8 13 plain | 424 | 257
+m190 easy_HAB 2 12 plain | 340 | 208
+outside value 1 1 change | 253 | 229
+
+set | requests | before: median, ninth tenth, longest | after
+change | 149 | 655, 1861, 2140 | 624, 1354, 1664
+plain | 46 | 181, 379, 630 | 179, 316, 562
+after less before, medians of four: median -37, from -748 to 114; more than 100 ms slower: after third 7 8 change 104, fresh idle_match 3 2 plain 114, fresh both_match 3 any change 105
+after less before, first times: median -34, from -815 to 122; more than 100 ms slower: after third 7 8 change 116, fresh second 6 3 change 122
+the sample: 812 requests, 812 the same, 0 DIFFERENT
+
+$ python3 scripts/m217a/check.py four
+request | milliseconds before: median of twenty, first times | after
+after third 7 8 change | 861, 847 | 790, 719
+fresh idle_match 3 2 plain | 538, 574 | 569, 561
+fresh both_match 3 any change | 234, 228 | 241, 259
+fresh second 6 3 change | 401, 458 | 403, 379
+
+$ python3 scripts/m217a/check.py four    # once more
+request | milliseconds before: median of twenty, first times | after
+after third 7 8 change | 783, 765 | 705, 682
+fresh idle_match 3 2 plain | 477, 463 | 451, 452
+fresh both_match 3 any change | 227, 231 | 225, 229
+fresh second 6 3 change | 367, 406 | 349, 348
