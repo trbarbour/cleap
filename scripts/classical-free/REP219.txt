@@ -1,0 +1,7 @@
+# Step REP219 (doc/TASK-LEAN-AFTER-1702.md, REP219): all tables of a side, four faces that agree, and no fifth one.
+Cleap/Bridge/REP219Listed.lean
+Cleap/Tests/REP219Fifth.lean
+Cleap/Tests/REP219Join.lean
+Cleap/Tests/REP219Lessons.lean
+Cleap/Tests/REP219Sides.lean
+Cleap/Tests/REP219Tables.lean
