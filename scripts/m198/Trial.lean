@@ -120,7 +120,7 @@ def line (name : String) (trace : Bool) (i : Nat) (turn : Bool) (e : Term) : Com
       let some x := names[i]? | throwError "no input {i}"
       let said := match r with | .direct (.yes ..) | .choice (.yes ..) | .cases _ (.yes ..) => "yes" | .table .. => "table" | _ => "no"
       let replied (c : Option Changed) : MetaM String := match c with
-        | some c => return Change.withLine r.text (c.text (toString x) (said != "table"))
+        | some c => return NegFind.withLine r.text (c.text (toString x) (said != "table"))
         | none => throwError "not read"
       if trace then
         let command ← M188Seek.replyText a (toString x) i r lim
