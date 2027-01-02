@@ -1,0 +1,336 @@
+now	0	exams-10	one	right	editor	2538469
+now	0	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+now	0	exams-10	one	first	editor	1352403
+now	0	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	0	exams-10	one	middle	editor	6135724
+now	0	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	0	exams-10	one	last	editor	9646812
+now	0	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	0	exams-10	lines	right	editor	2027401
+now	0	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+now	0	exams-10	lines	first	editor	786128
+now	0	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	0	exams-10	lines	middle	editor	5646135
+now	0	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	0	exams-10	lines	last	editor	8929205
+now	0	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	0	exams-10	one	right	editor	2507628
+again	0	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+again	0	exams-10	one	first	editor	1266070
+again	0	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	0	exams-10	one	middle	editor	6120571
+again	0	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	0	exams-10	one	last	editor	9525321
+again	0	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	0	exams-10	lines	right	editor	1989632
+again	0	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+again	0	exams-10	lines	first	editor	760322
+again	0	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	0	exams-10	lines	middle	editor	5439645
+again	0	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	0	exams-10	lines	last	editor	9193661
+again	0	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+quick	0	exams-10	one	right	editor	2607300
+quick	0	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+quick	0	exams-10	one	first	editor	1288440
+quick	0	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	0	exams-10	one	middle	editor	1956177
+quick	0	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	0	exams-10	one	last	editor	2333831
+quick	0	exams-10	one	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	0	exams-10	lines	right	editor	1996953
+quick	0	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+quick	0	exams-10	lines	first	editor	677828
+quick	0	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	0	exams-10	lines	middle	editor	1338934
+quick	0	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	0	exams-10	lines	last	editor	1676696
+quick	0	exams-10	lines	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	1	exams-10	one	first	editor	1282036
+quick	1	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	1	exams-10	one	middle	editor	1940850
+quick	1	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	1	exams-10	one	last	editor	2244797
+quick	1	exams-10	one	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	1	exams-10	lines	right	editor	2062670
+quick	1	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+quick	1	exams-10	lines	first	editor	732000
+quick	1	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	1	exams-10	lines	middle	editor	1441549
+quick	1	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	1	exams-10	lines	last	editor	1740372
+quick	1	exams-10	lines	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	1	exams-10	one	right	editor	2634464
+quick	1	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+again	1	exams-10	one	first	editor	1282797
+again	1	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	1	exams-10	one	middle	editor	6134313
+again	1	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	1	exams-10	one	last	editor	10065897
+again	1	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	1	exams-10	lines	right	editor	2115489
+again	1	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+again	1	exams-10	lines	first	editor	802069
+again	1	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	1	exams-10	lines	middle	editor	5980432
+again	1	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	1	exams-10	lines	last	editor	9971367
+again	1	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	1	exams-10	one	right	editor	2884167
+again	1	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+now	1	exams-10	one	first	editor	1632132
+now	1	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	1	exams-10	one	middle	editor	6292091
+now	1	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	1	exams-10	one	last	editor	10442344
+now	1	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	1	exams-10	lines	right	editor	2267771
+now	1	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+now	1	exams-10	lines	first	editor	885905
+now	1	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	1	exams-10	lines	middle	editor	6211984
+now	1	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	1	exams-10	lines	last	editor	9715370
+now	1	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	1	exams-10	one	right	editor	2802256
+now	1	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+again	2	exams-10	one	middle	editor	6227717
+again	2	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	2	exams-10	one	last	editor	9833806
+again	2	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	2	exams-10	lines	right	editor	2055138
+again	2	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+again	2	exams-10	lines	first	editor	804886
+again	2	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	2	exams-10	lines	middle	editor	5836026
+again	2	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	2	exams-10	lines	last	editor	9234248
+again	2	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	2	exams-10	one	right	editor	2730788
+again	2	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+again	2	exams-10	one	first	editor	1423151
+again	2	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	2	exams-10	one	middle	editor	2066286
+quick	2	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	2	exams-10	one	last	editor	2337266
+quick	2	exams-10	one	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	2	exams-10	lines	right	editor	2068142
+quick	2	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+quick	2	exams-10	lines	first	editor	734718
+quick	2	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	2	exams-10	lines	middle	editor	1433604
+quick	2	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	2	exams-10	lines	last	editor	1784233
+quick	2	exams-10	lines	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	2	exams-10	one	right	editor	2638725
+quick	2	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+quick	2	exams-10	one	first	editor	1311968
+quick	2	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	2	exams-10	one	middle	editor	6073165
+now	2	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	2	exams-10	one	last	editor	10021773
+now	2	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	2	exams-10	lines	right	editor	1952339
+now	2	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+now	2	exams-10	lines	first	editor	745561
+now	2	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	2	exams-10	lines	middle	editor	5208038
+now	2	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	2	exams-10	lines	last	editor	8860969
+now	2	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	2	exams-10	one	right	editor	2677351
+now	2	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+now	2	exams-10	one	first	editor	1368286
+now	2	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	3	exams-10	one	last	editor	9815677
+now	3	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	3	exams-10	lines	right	editor	2287282
+now	3	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+now	3	exams-10	lines	first	editor	841700
+now	3	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	3	exams-10	lines	middle	editor	5877014
+now	3	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	3	exams-10	lines	last	editor	9815630
+now	3	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	3	exams-10	one	right	editor	3004875
+now	3	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+now	3	exams-10	one	first	editor	1647040
+now	3	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	3	exams-10	one	middle	editor	7417826
+now	3	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	3	exams-10	one	last	editor	2785601
+quick	3	exams-10	one	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	3	exams-10	lines	right	editor	2106459
+quick	3	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+quick	3	exams-10	lines	first	editor	836329
+quick	3	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	3	exams-10	lines	middle	editor	1460037
+quick	3	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	3	exams-10	lines	last	editor	1721968
+quick	3	exams-10	lines	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	3	exams-10	one	right	editor	2775007
+quick	3	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+quick	3	exams-10	one	first	editor	1592692
+quick	3	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	3	exams-10	one	middle	editor	2023878
+quick	3	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	3	exams-10	one	last	editor	10010311
+again	3	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	3	exams-10	lines	right	editor	2070457
+again	3	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+again	3	exams-10	lines	first	editor	851761
+again	3	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	3	exams-10	lines	middle	editor	5879954
+again	3	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	3	exams-10	lines	last	editor	10198926
+again	3	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	3	exams-10	one	right	editor	3129718
+again	3	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+again	3	exams-10	one	first	editor	1535962
+again	3	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	3	exams-10	one	middle	editor	6651262
+again	3	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	4	exams-10	lines	right	editor	2068524
+quick	4	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+quick	4	exams-10	lines	first	editor	775730
+quick	4	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	4	exams-10	lines	middle	editor	1450499
+quick	4	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	4	exams-10	lines	last	editor	2118127
+quick	4	exams-10	lines	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	4	exams-10	one	right	editor	2632694
+quick	4	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+quick	4	exams-10	one	first	editor	1843489
+quick	4	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	4	exams-10	one	middle	editor	2333628
+quick	4	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	4	exams-10	one	last	editor	2429681
+quick	4	exams-10	one	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+now	4	exams-10	lines	right	editor	2155051
+now	4	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+now	4	exams-10	lines	first	editor	752035
+now	4	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	4	exams-10	lines	middle	editor	5594561
+now	4	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	4	exams-10	lines	last	editor	9359798
+now	4	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	4	exams-10	one	right	editor	2531656
+now	4	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+now	4	exams-10	one	first	editor	1316892
+now	4	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	4	exams-10	one	middle	editor	6361711
+now	4	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	4	exams-10	one	last	editor	9993354
+now	4	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	4	exams-10	lines	right	editor	2214687
+again	4	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+again	4	exams-10	lines	first	editor	787691
+again	4	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	4	exams-10	lines	middle	editor	5972471
+again	4	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	4	exams-10	lines	last	editor	12794565
+again	4	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	4	exams-10	one	right	editor	2986194
+again	4	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+again	4	exams-10	one	first	editor	1473249
+again	4	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	4	exams-10	one	middle	editor	6659298
+again	4	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	4	exams-10	one	last	editor	10537065
+again	4	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	5	exams-10	lines	first	editor	841877
+again	5	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	5	exams-10	lines	middle	editor	6006459
+again	5	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	5	exams-10	lines	last	editor	9158574
+again	5	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	5	exams-10	one	right	editor	2684631
+again	5	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+again	5	exams-10	one	first	editor	1407285
+again	5	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	5	exams-10	one	middle	editor	6505001
+again	5	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	5	exams-10	one	last	editor	12331994
+again	5	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	5	exams-10	lines	right	editor	2359511
+again	5	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+now	5	exams-10	lines	first	editor	859536
+now	5	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	5	exams-10	lines	middle	editor	5906530
+now	5	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	5	exams-10	lines	last	editor	10319370
+now	5	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	5	exams-10	one	right	editor	3164022
+now	5	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+now	5	exams-10	one	first	editor	1422366
+now	5	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	5	exams-10	one	middle	editor	8921757
+now	5	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	5	exams-10	one	last	editor	10895509
+now	5	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	5	exams-10	lines	right	editor	2372344
+now	5	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+quick	5	exams-10	lines	first	editor	899454
+quick	5	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	5	exams-10	lines	middle	editor	1555075
+quick	5	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	5	exams-10	lines	last	editor	2381420
+quick	5	exams-10	lines	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	5	exams-10	one	right	editor	3448126
+quick	5	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+quick	5	exams-10	one	first	editor	1442565
+quick	5	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	5	exams-10	one	middle	editor	2561686
+quick	5	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	5	exams-10	one	last	editor	2734327
+quick	5	exams-10	one	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	5	exams-10	lines	right	editor	2222901
+quick	5	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+now	6	exams-10	lines	middle	editor	6761126
+now	6	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	6	exams-10	lines	last	editor	10415919
+now	6	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	6	exams-10	one	right	editor	2734204
+now	6	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+now	6	exams-10	one	first	editor	1465400
+now	6	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+now	6	exams-10	one	middle	editor	6338647
+now	6	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+now	6	exams-10	one	last	editor	10159969
+now	6	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+now	6	exams-10	lines	right	editor	2091901
+now	6	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+now	6	exams-10	lines	first	editor	841512
+now	6	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	6	exams-10	lines	middle	editor	6135880
+again	6	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	6	exams-10	lines	last	editor	10056504
+again	6	exams-10	lines	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	6	exams-10	one	right	editor	3337018
+again	6	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+again	6	exams-10	one	first	editor	1802183
+again	6	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+again	6	exams-10	one	middle	editor	6908672
+again	6	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+again	6	exams-10	one	last	editor	10603673
+again	6	exams-10	one	last	editor said	#: this evidence is refused, but the reason can't be read:
+again	6	exams-10	lines	right	editor	2540365
+again	6	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+again	6	exams-10	lines	first	editor	1168388
+again	6	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	6	exams-10	lines	middle	editor	1442705
+quick	6	exams-10	lines	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	6	exams-10	lines	last	editor	1901755
+quick	6	exams-10	lines	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	6	exams-10	one	right	editor	3541758
+quick	6	exams-10	one	right	editor said	# asked: asked.t: there is no result at this input
+quick	6	exams-10	one	first	editor	1878957
+quick	6	exams-10	one	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	6	exams-10	one	middle	editor	2492525
+quick	6	exams-10	one	middle	editor said	#: this evidence is refused: line 72 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0
+quick	6	exams-10	one	last	editor	2465932
+quick	6	exams-10	one	last	editor said	#: this evidence is refused: line 144 is the first that doesn't follow: what follows is another row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+quick	6	exams-10	lines	right	editor	2392629
+quick	6	exams-10	lines	right	editor said	# asked: asked.t: there is no result at this input
+quick	6	exams-10	lines	first	editor	1095671
+quick	6	exams-10	lines	first	editor said	#: this evidence is refused: line 0 is the first that doesn't follow: what follows is another row: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,

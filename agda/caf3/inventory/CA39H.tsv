@@ -1,0 +1,8 @@
+driver	ca39h/Main.agda	--cubical-compatible	Print CA39H.Program replies for the schedule comparison
+library	ca39h/ca39h.agda-lib	name: cleap-agda-ca39h; include: ../src ../clients .; depend: cubical; flags: -W error
+core-root	clients/CA39H/Compare.agda	--safe --cubical-compatible
+core-root	clients/CA39H/Controls.agda	--safe --cubical-compatible
+core-root	clients/CA39H/Plan.agda	--safe --cubical-compatible
+support-root	clients/CA39H/Program.agda	--safe --cubical-compatible	Characters and strings for requests, imported
+core-root	clients/CA39H/Right.agda	--safe --cubical-compatible
+refused	test/refused/CA39H/Same.agda	--safe --cubical-compatible	Agda must refuse it: UnequalTerms

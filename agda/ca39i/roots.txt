@@ -1,0 +1,3 @@
+clients/CA39I/Controls.agda
+clients/CA39I/Replay.agda
+clients/CA39I/Right.agda

@@ -1,0 +1,3 @@
+# CA39J verified core.
+clients/CA39J/Controls.agda
+clients/CA39J/Replace.agda

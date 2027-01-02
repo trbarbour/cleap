@@ -1,0 +1,21 @@
+# Step M227: two guards that exclude a sum together, outside the build. PROTOCOL.md says what is asked.
+name = "M227"
+defaultTargets = ["Pairs", "Drawn"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+backward.match.sparseCases = false
+
+[[require]]
+name = "KicsLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Pairs"
+roots = ["Pairs", "Drawn227"]
+
+# Step M218's drawn queries, which are asked again.
+[[lean_lib]]
+name = "Drawn"
+srcDir = "../m218"
