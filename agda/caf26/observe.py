@@ -50,6 +50,7 @@ def lean(j):
 
 
 def overlap(jobs, others):
+    others = tuple(others)
     return any(max(a.start, b.start) < min(a.end, b.end) for a in jobs for b in others)
 
 
@@ -71,6 +72,17 @@ def measures(runs):
             study.work, share.work, max(j.wait for j in ours), sum(j.wait for j in ours),
             sum(j.work for j in ours) / 60, finish['agda-verdict'], max(j.end-j.origin for j in ours),
             finish['all green'])
+
+
+def checked_measures(runs):
+    rows = list(measures(runs))
+    # A verdict may start after all competing jobs have finished.
+    # Still compare earlier Agda jobs with every peer.
+    reordered = {r: sorted(js, key=lambda j: j.name != 'agda-verdict')
+                 for r, js in runs.items()}
+    assert [(r, peers) for _, peers, r, *_ in measures(reordered)] == [
+        (r, peers) for _, peers, r, *_ in rows]
+    return rows
 
 
 def summary(rows):
@@ -103,5 +115,5 @@ def progress(runs):
 
 if __name__ == '__main__':
     sample = read()
-    summary(list(measures(sample)))
+    summary(checked_measures(sample))
     progress(sample)

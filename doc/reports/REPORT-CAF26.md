@@ -65,7 +65,9 @@ Across all twelve runs the longest study still took 1,414 seconds.
 The longest share is now [share 2 in run 53267035779](https://github.com/trbarbour/cleap/actions/runs/53267035779)
 at 1,493 seconds. Maximum queue delay per run ranged from 13 to 86
 seconds with median 19.5. The median sum of queue delays was 117.5
-seconds. The verdict ranged from 1,306 to 1,579 seconds. Machine time
+seconds. The roots verdict took 1,078–1,567 seconds. The last Agda job
+finished at 1,290–1,567 seconds and all green at 1,306–1,579 seconds
+from workflow creation. Machine time
 stayed close to the first estimate. Five of the eight new runs waited
 on a study after the roots verdict. Concentrating on shares alone would
 miss that variation.
@@ -86,3 +88,7 @@ Use `python3 agda/caf26/repeat.py fetch` to reconstruct the additional
 rows in a temporary file. The columns follow jobs.tsv with two extra fields
 for status at the cutoff and attempt. The end timestamp is clipped to the
 cutoff. Both windows use the same overlap and aggregation code.
+Each replay moves the roots verdict to the front of every run and checks
+that all peer classifications stay the same. This catches consuming a
+peer iterator on just the first job. Comparing all pairs left the recorded
+groups and medians unchanged.

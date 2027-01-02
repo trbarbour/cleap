@@ -5,7 +5,7 @@ from collections import Counter
 
 sys.dont_write_bytecode = True
 from collect import get
-from observe import HERE, Job, seconds, read, measures, summary, agda
+from observe import HERE, Job, seconds, read, checked_measures, summary, agda
 
 END = '2027-01-02T10:48:31Z'
 WINDOW = '2027-01-02T05:10:26Z..' + END
@@ -41,7 +41,7 @@ def repeat():
         added.add(r)
     assert len(added) == 24
     print('Second window', states)
-    rows = list(measures(runs))
+    rows = checked_measures(runs)
     summary([row for row in rows if row[2] in added])
     print('Combined')
     summary(rows)
