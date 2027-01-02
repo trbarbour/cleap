@@ -61,7 +61,7 @@ def text (p : List Step) : String := ", ".intercalate (go 1 p) where
     | k, .succ :: p => s!"number {k} is a successor" :: go (k + 1) p
 
 /-- **`#m226_graph q public x y …`.** -/
-def numbers : M225Graph.Way where
+def numbers : M225Graph.Way TermElabM where
   cmd := cmd
   draw := ``split
   legend q written := do
