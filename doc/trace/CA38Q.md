@@ -1,6 +1,6 @@
 # Step CA38Q: picking the search behind two guards (1 January 2027)
 
-Source: `doc/TASK-AGDA-CA38.md`, CA38Q and its acceptance (PR 1701). Report `doc/reports/REPORT-CA38Q.md`. Starting commit `@SHORT@`, with CA38A and CA38B. New files only, under `agda/clients/CA38Q/`, `agda/test/refused/CA38Q/` and `agda/ca38q/`, and the step's own lines in `agda/caf3/inventory/CA38Q.tsv`. The modules import `Kics`, the study's shared modules and landed steps only.
+Source: `doc/TASK-AGDA-CA38.md`, CA38Q and its acceptance (PR 1701). Report `doc/reports/REPORT-CA38Q.md`. Starting commit `423ed4cc`, with CA38A and CA38B. New files only, under `agda/clients/CA38Q/`, `agda/test/refused/CA38Q/` and `agda/ca38q/`, and the step's own lines in `agda/caf3/inventory/CA38Q.tsv`. The modules import `Kics`, the study's shared modules and landed steps only.
 
 | Requirement of the brief | Met by | Verified by |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Report: step CA38Q (picking the search behind two guards)
 
-1 January 2027 · Claude for Timothy Barbour · Brief `doc/TASK-AGDA-CA38.md` (PR 1701), CA38Q · Trace [`doc/trace/CA38Q.md`](../trace/CA38Q.md) · Base `@BASE@`, which has CA38A and CA38B · Sources [`agda/clients/CA38Q/`](../../agda/clients/CA38Q), [`agda/test/refused/CA38Q/`](../../agda/test/refused/CA38Q), [`agda/ca38q/`](../../agda/ca38q)
+1 January 2027 · Claude for Timothy Barbour · Brief `doc/TASK-AGDA-CA38.md` (PR 1701), CA38Q · Trace [`doc/trace/CA38Q.md`](../trace/CA38Q.md) · Base `423ed4cc072f3ca2b330d69b343b52fce10774a7`, which has CA38A and CA38B · Sources [`agda/clients/CA38Q/`](../../agda/clients/CA38Q), [`agda/test/refused/CA38Q/`](../../agda/test/refused/CA38Q), [`agda/ca38q/`](../../agda/ca38q)
 
 ## 1. Answer
 
@@ -72,6 +72,7 @@ Sums in ms. Each process starts in 3.8 ms, and that is in all numbers:
 ## 5. Method
 
 - **Order of events:** the requests, their seed and the plan were pushed as commit `0b09885a` before anything was timed. No rule was fitted and no request dropped.
+- **The timing ran before CA38B was merged,** on the same sources that then landed. Nothing that the program uses has changed since.
 - **A process for each request,** normal optimisation, a warm-up and seven interleaved rounds on an otherwise idle machine. A case is the median of its seven.
 - **Noise:** the sums of single rounds go from 20,541 to 21,972 ms for the solver, 19,146 to 20,822 for z ≥ 16 and 19,378 to 21,015 for aimed. These ranges overlap. Within a round z ≥ 16 saves 273 to 1,977 ms, and aimed 796 to 1,407.
 - **One stopped process** of the ordinary search counts as 10 s, so its sums are lower limits.
@@ -90,6 +91,6 @@ Times are compiled behaviour, not theorems. Percentiles, ranges and allocation a
 ## 7. Reproducing this
 
 - **File roles:** `Picked` has the caller and its theorems. `Controls` has the closed cases, and no module of the core imports it. `Program` and `ca38q/Main.agda` are for the compiled comparison only. `cases.py` has the requests, `PLAN.md` the plan, and `compare.py` the comparison, by hand.
-- **The audit:** `agda/caf2/run.sh roots $(cat agda/ca38q/roots.txt)`. Inventory: `agda/caf3/inventory/CA38Q.tsv`.
-- **The study's whole check:** `CLEAP_AGDA_BASE=@BASE@ agda/scripts/check.sh`. CI runs all of it, and the other studies are checked there only.
+- **The audit:** `agda/caf2/run.sh roots $(cat agda/ca38q/roots.txt)`. Inventory: `agda/caf3/inventory/CA38Q.tsv`. An earlier draft of `Controls`, whose three pairs two guards do say, was refused, so that check runs.
+- **The study's whole check:** `CLEAP_AGDA_BASE=423ed4cc072f3ca2b330d69b343b52fce10774a7 agda/scripts/check.sh`. CI runs all of it, and the other studies are checked there only.
 - No unresolved assumption. CA37Q, CA38A and CA38B are used as landed.
