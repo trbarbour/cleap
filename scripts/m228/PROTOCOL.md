@@ -24,7 +24,7 @@ So the three costs can be set apart: the check by the number of rows, the table 
 
 ## Requests
 
-`families.py`, all drawn with fixed seeds and all kept, whatever they turn out to do. The alternative with a result has k rows over 8 unknowns with coefficients from -9 to 9, true at a drawn point.
+`families.py`, all drawn with fixed seeds and all kept, whatever they turn out to do. The alternative with a result has k rows over 8 unknowns with coefficients from -9 to 9, true at a drawn point (see the changes at the end).
 
 - **grid** (24): k is 6, 12 or 20, two draws each; 0, 1, 2 or 3 easy alternatives before it, and as many after it as make 8.
 - **parts** (8): the first draws with k = 12 and 20, among 4 or 6 alternatives, 0 or 1 before. There two parts are an 8th or a 12th of the whole limit.
@@ -58,4 +58,8 @@ Losses and gains by name and limit. Where the program and the model differ, and 
 
 ## Changed after the first profiles, before any limit was tried near a transition
 
-The generator had the sign of the constant wrong, so the rows didn't hold at the drawn point, and two of the first four draws had no result at all. It is corrected (`families.py`, one sign). Seeds, sizes and rules are the same. What ran before (the profiles of 16 requests) isn't used.
+1. The generator had the sign of the constant wrong, so the rows didn't hold at the drawn point, and two of the first four draws had no result at all. Corrected.
+2. Six profiles with the right sign, rows that hold with 0 to 2 to spare: with 12 and 20 rows the table has no answer at 60,000, or the fast search finds nothing. Then there is nothing to lose. These six stay in the set as `tight`, without easy alternatives before.
+3. The grid and `parts` have rows that hold with 50 to 150 to spare, `loose`, from the same program and seeds. So the table has an answer at all.
+
+A request has **nothing to lose** if no result is found at 60,000, or if the table has no answer at 30,000 without checks. It is run at the default only. The profiles before 2 aren't used.

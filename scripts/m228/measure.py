@@ -96,12 +96,15 @@ def predict(side: str, c: Costs, thousands: int) -> str:
     return "table" if whole - used >= c.table else "open"
 
 
-def costs(q: F.Query, out: Path) -> tuple[Costs, list[Record]]:
+def costs(q: F.Query, out: Path) -> tuple[Costs | None, list[Record]]:
+    """None where there is nothing to lose: no result is found, or the table has no answer up to `HIGH`."""
     r = q.request()
     spare, none = lean(out, f"profile-{q.name}", r, (PROFILE,), ("spare", "none"))
     got = [spare, none]
+    if not of(spare, "found") or verdict(none) == "open":
+        return None, got
     found = of(spare, "found")[0]
-    assert found["ended"] == "accepted" and verdict(none) == "yes", q.name
+    assert found["ended"] == "accepted", q.name
     before = PROFILE * 250 - found["allowed"]
     after = PROFILE * 1000 - of(none, "table")[0]["allowed"] - before
     low, high = LOW, HIGH
@@ -110,6 +113,8 @@ def costs(q: F.Query, out: Path) -> tuple[Costs, list[Record]]:
         middle = (low + high) // 2 if high - low > FINE else high
         x = lean(out, f"need-{q.name}-{middle}", r, (middle,), ("none",))[0]
         got.append(x)
+        if middle == HIGH and verdict(x) == "open":
+            return None, got
         if verdict(x) == "open":
             low = middle
         else:
@@ -131,10 +136,10 @@ def profile(out: Path) -> None:
     with ThreadPoolExecutor(M197.JOBS) as pool:
         got = list(pool.map(lambda q: costs(q, out), F.queries()))
     M197.write(out / "profile.jsonl", [x for _, rs in got for x in rs])
-    told = {q.name: asdict(c) for q, (c, _) in zip(F.queries(), got, strict=True)}
+    told = {q.name: asdict(c) for q, (c, _) in zip(F.queries(), got, strict=True) if c}
     (out / "predicted.json").write_text(json.dumps(told, indent=1) + "\n")
     for q, (c, _) in zip(F.queries(), got, strict=True):
-        print(q.name, asdict(c), "predicted losses", losses(c))
+        print(q.name, asdict(c) if c else "nothing to lose", "predicted losses", losses(c) if c else [])
 
 
 def known(out: Path) -> dict[str, Costs]:
@@ -157,9 +162,12 @@ def edges(out: Path) -> None:
 
     def one(q: F.Query) -> tuple[list[Record], list[Record], list[Record]]:
         r = q.request()
+        default = lean(out, f"default-{q.name}", r, (DEFAULT,), ("share", "spare", "command"))
+        if q.name not in c:
+            return [], [], default
         first = lean(out, f"edges-{q.name}", r, limits(c[q.name]), ("share", "spare"))
         other = differ(first)
-        return first, lean(out, f"again-{q.name}", r, other, ("spare", "command", "share")) if other else [], lean(out, f"default-{q.name}", r, (DEFAULT,), ("share", "spare", "command"))
+        return first, lean(out, f"again-{q.name}", r, other, ("spare", "command", "share")) if other else [], default
 
     with ThreadPoolExecutor(M197.JOBS) as pool:
         near = pool.submit(lean, out, "near", F.nearest(), NEAR, ("share", "spare"))
@@ -172,7 +180,7 @@ def edges(out: Path) -> None:
 def timed(out: Path) -> None:
     c = known(out)
     lost = {r["key"] for r in M197.records(out, "edges") if r["side"] == "spare" and verdict(r) == "open"}
-    first = {q.rows: q for q in reversed(F.queries()) if q.name in lost and losses(c[q.name])}
+    first = {q.rows: q for q in reversed(F.queries()) if q.name in lost and q.all == 8 and losses(c[q.name])}
     some: list[tuple[Any, tuple[int, ...]]] = [(q.request(), ((a + b) // 2, DEFAULT)) for q in first.values() for a, b in losses(c[q.name])[:1]]
     sides = ("share", "spare", "spare", "share") * 2 + ("share", "spare") + ("share",) * 5
     lean(out, "warm", some[0][0], (DEFAULT,), ("share", "spare"))
@@ -198,7 +206,7 @@ def tables(out: Path) -> None:
     c = known(out)
     rs = {name: M197.records(out, name) for name in NAMES if name != "time"}
     wrong = [(r["key"], r["limit"], r["side"]) for x in rs.values() for r in x if verdict(r) not in ("yes", "open")]
-    print(f"{sum(map(len, rs.values()))} runs of {len(c) + 1} requests; wrong: {wrong or 'none'}")
+    print(f"{sum(map(len, rs.values()))} runs of {len(F.queries()) + 1} requests; wrong: {wrong or 'none'}; with nothing to lose: {', '.join(q.name for q in F.queries() if q.name not in c) or 'none'}")
     stop += ["wrong"] * bool(wrong)
 
     at = M212.index(rs["edges"])
@@ -233,8 +241,9 @@ def tables(out: Path) -> None:
     stop += ["copies"] * bool(copies)
 
     default = M212.index(rs["default"])
-    unlike = [k for k in c if len({text(default[k, DEFAULT, s]) for s in ("share", "spare", "command")}) > 1]
-    print(f"\nat {DEFAULT:,} another text with one of the three: {unlike or 'none'}; answers {sum(verdict(default[k, DEFAULT, 'command']) != 'open' for k in c)} of {len(c)}")
+    every = [q.name for q in F.queries()]
+    unlike = [k for k in every if len({text(default[k, DEFAULT, s]) for s in ("share", "spare", "command")}) > 1]
+    print(f"\nat {DEFAULT:,} another text with one of the three: {unlike or 'none'}; answers {sum(verdict(default[k, DEFAULT, 'command']) != 'open' for k in every)} of {len(every)}")
     stop += ["default"] * bool(unlike)
 
     near = M212.index(rs["nearest"])
