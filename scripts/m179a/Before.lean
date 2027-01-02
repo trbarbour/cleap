@@ -22,11 +22,11 @@ open Cleap.Bridge.M174Divide (look)
 
 /-- **The request in rows**, or why the search isn't for it. A plain list of guards is read as it stands where any result will do. A requested value is always read by coefficients (step M170), and so is any result of a query that
 gives names to sums (step M163). If a query for any result isn't read so either, it may have choices, and then each alternative is read. -/
-def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning)) := do
+def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning NegFind.Later)) := do
   let t ← Target.of a
   let k ← t.known
   let some w ← read? (Option Outside) (← mkAppM ``outside #[t.supplied, t.listing, k.total, k.nums, t.body, t.ask, k.value]) | return .error (.unread "request")
-  let coefficients (rows : Expr) (claim : Target → Known → Meaning) (otherwise : MetaM (Except Why (NegFind.Task Meaning))) : MetaM (Except Why (NegFind.Task Meaning)) := do
+  let coefficients (rows : Expr) (claim : Target → Known → Meaning) (otherwise : MetaM (Except Why (NegFind.Task Meaning NegFind.Later))) : MetaM (Except Why (NegFind.Task Meaning NegFind.Later)) := do
     let some rows ← read? (Option (Nat × List Con)) rows | return .error (.unread "guards")
     let some (n, gs) := rows | otherwise
     return .ok (.plain ⟨k, t.body, ``M163Any.numberOf, ← allNames n a.type.getAppArgs, gs⟩ (claim t k))
@@ -34,7 +34,7 @@ def problem (a : Asked) : MetaM (Except Why (NegFind.Task Meaning)) := do
   if a.isValue then return ← coefficients (← mkAppM ``M170Value.valueRows #[k.nums, t.body, k.value]) M170Value.claim (return .error (.outside .form))
   if w.isSome then
     return ← coefficients (← mkAppM ``M163Any.anyRows #[k.nums, t.body]) M163Any.claim do
-      return (← M178Find.alternatives k t.body a.type.getAppArgs).map (.choice t k none)
+      return (← M178Find.alternatives k t.body a.type.getAppArgs).map (.choice t k none · [])
   let some (n, gs) ← read? (Nat × List Con) (← mkAppM ``rows #[k.nums, t.body, k.value]) | return .error (.unread "guards")
   return .ok (.plain ⟨k, t.body, ``numberOf, privateNames n (← operandNames a.type.getAppArgs), gs⟩ fun d => d.claim t k)
 
@@ -44,7 +44,7 @@ def answer (watch : Watch) (a : Asked) (lim : M92Joint.Limits) : ExceptT First M
   let ended {α : Type} (s : Stage) (w : Why) (bs : List M135Miss.Barrier := []) : ExceptT First MetaM α := throwThe First ⟨w, s, bs⟩
   let (p, claim) ← match ← stage .request (problem a) with
     | .ok (.plain p claim) => pure (p, claim)
-    | .ok (.choice t k _ ws) => return .choice (← M178Find.search watch (M178Find.anyResult t k) lim ws)
+    | .ok (.choice t k _ ws _) => return .choice (← M178Find.search watch (M178Find.anyResult t k) lim ws).2
     | .error w => ended .request w
   let ((found, barriers), spent) ← stage .search do
     let r := look p.names.length p.rows lim ()

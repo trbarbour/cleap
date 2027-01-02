@@ -152,7 +152,7 @@ run_elab do
       return s!"  {name}: {← outcome (token? := token) do
         match ← respond a (watch := fun s' => if s' = s then trouble token else pure ()) with
         | .done (.direct _) => return "answered"
-        | .done (.choice _) => return "answered"
+        | .done (.choice _) | .done (.cases ..) => return "answered"
         | .done (.table w ..) => return s!"the table's reply, since {w.text}"
         | .both f t => return s!"both: {f.text}; and the table at {t.limit.text}, while {t.stage.text}"}"
     logInfo m!"while {s.text}\n{"\n".intercalate lines}"

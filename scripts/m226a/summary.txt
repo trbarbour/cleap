@@ -1,0 +1,160 @@
+$ python3 scripts/m226a/check.py replies DIR
+set | requests | the same | now answered, open before | a line is now complete | the table's answer before | other
+step M217 | 1912 | 1467 | 445 | 0 | 0 | 0
+its numbers, asked directly | 51 | 47 | 4 | 0 | 0 | 0
+step M202A's asked | 877 | 859 | 14 | 0 | 4 | 0
+step M202A's sweep | 941 | 935 | 2 | 0 | 4 | 0
+FAULTS: 0
+
+$ python3 scripts/m217a/check.py lines DIR
+group      a result   complete       open  different
+any             257        481          0          0
+value            52        403          0          0
+choice            0        397         51          0
+alone             0        298         38          0
+one               0        103          9          0
+
+
+$ python3 scripts/m226/measure.py before 13 40 DIR && python3 scripts/m226/measure.py judge DIR/13.jsonl
+seed 13: 40 queries, 0 of them with more than eight alternatives, 200 requests, 0 errors
+  change, at most eight: a number: 32
+  change, at most eight: no number helps: 88
+  find, at most eight: truth no, reply no: 120
+  find, at most eight: truth yes, reply yes: 80
+  show, at most eight: truth no, reply open: 120
+  show, at most eight: truth yes, reply open: 80
+FAULTS: 0
+
+$ python3 scripts/m226/measure.py before 14 40 DIR && python3 scripts/m226/measure.py judge DIR/14.jsonl
+  unanswered: q14_31 4 2 any plain: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q14_31 4 2 2 plain: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q14_31 4 2 5 n: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q14_31 6 2 any plain: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q14_31 6 2 4 plain: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q14_31 6 2 7 n: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+seed 14: 40 queries, 0 of them with more than eight alternatives, 207 requests, 0 errors
+  change, at most eight: a number: 32
+  change, at most eight: no number helps: 79
+  change, at most eight: not read: 2
+  find, at most eight: truth no, reply no: 111
+  find, at most eight: truth no, reply open: 2
+  find, at most eight: truth yes, reply open: 4
+  find, at most eight: truth yes, reply yes: 90
+  show, at most eight: truth no, reply open: 113
+  show, at most eight: truth yes, reply open: 94
+FAULTS: 0
+
+$ python3 scripts/m226/measure.py before 15 40 DIR && python3 scripts/m226/measure.py judge DIR/15.jsonl
+seed 15: 40 queries, 0 of them with more than eight alternatives, 199 requests, 0 errors
+  change, at most eight: a number: 26
+  change, at most eight: no number helps: 95
+  find, at most eight: truth no, reply no: 121
+  find, at most eight: truth yes, reply yes: 78
+  show, at most eight: truth no, reply open: 121
+  show, at most eight: truth yes, reply open: 78
+FAULTS: 0
+
+$ python3 scripts/m226/measure.py before 16 40 DIR && python3 scripts/m226/measure.py judge DIR/16.jsonl
+  unanswered: q16_2 6 6 any plain: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q16_2 6 6 6 plain: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q16_2 6 6 0 n: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q16_2 3 2 any plain: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q16_2 3 2 2 plain: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q16_2 3 2 1 m: asked the query's table, as `#logic_neg_show` does, since the query isn't a plain list of guards with a sum as its result:
+  unanswered: q16_34 0 6 any m: undecided by the fast search:
+  unanswered: q16_34 0 6 8 m: undecided by the fast search:
+  unanswered: q16_34 5 4 any m: undecided by the fast search:
+  unanswered: q16_34 5 4 4 m: undecided by the fast search:
+seed 16: 40 queries, 0 of them with more than eight alternatives, 210 requests, 0 errors
+  change, at most eight: a number: 28
+  change, at most eight: no number helps: 76
+  change, at most eight: not read: 2
+  change, at most eight: undecided: 4
+  find, at most eight: truth no, reply no: 104
+  find, at most eight: truth no, reply open: 6
+  find, at most eight: truth yes, reply open: 4
+  find, at most eight: truth yes, reply yes: 96
+  show, at most eight: truth no, reply open: 110
+  show, at most eight: truth yes, reply open: 97
+  show, at most eight: truth yes, reply yes: 3
+FAULTS: 0
+
+$ python3 scripts/m226a/check.py time DIR BEFORE
+set | requests | milliseconds before: median, ninth tenth, longest | after | after less before: median, largest
+match | 58 | 247, 490, 520 | 683, 1303, 2001 | 420, 1493
+vain | 20 | 256, 578, 585 | 322, 630, 716 | 10, 139
+more than 100 ms slower:
+  match q13_0 4,3 1 change | 422 | 1276 | 854
+  match q13_0 6,4 any plain | 304 | 465 | 161
+  match q13_0 6,4 2 change | 429 | 1303 | 874
+  match q13_1 6,3 any change | 234 | 1091 | 858
+  match q13_1 6,3 0 change | 246 | 1293 | 1046
+  match q13_1 5,0 any plain | 216 | 513 | 297
+  match q13_1 5,0 6 plain | 213 | 470 | 257
+  match q13_1 5,0 4 change | 240 | 1426 | 1186
+  match q13_2 4,4 any change | 217 | 653 | 436
+  match q13_2 4,4 5 change | 246 | 803 | 556
+  match q13_2 2,5 any change | 289 | 644 | 356
+  match q13_2 2,5 5 change | 222 | 802 | 580
+  match q13_3 6,3 8 change | 490 | 1154 | 664
+  match q13_3 4,4 2 change | 476 | 1149 | 672
+  match q13_4 0,2 any change | 236 | 362 | 126
+  match q13_4 0,2 5 change | 231 | 421 | 190
+  match q13_4 2,4 any change | 247 | 353 | 106
+  match q13_4 2,4 7 change | 233 | 429 | 196
+  match q13_5 5,0 any change | 411 | 887 | 476
+  match q13_5 5,0 2 change | 508 | 1170 | 662
+  match q13_5 0,4 any change | 400 | 900 | 500
+  match q13_5 0,4 8 change | 518 | 1108 | 590
+  match q13_6 2,2 any plain | 398 | 895 | 497
+  match q13_6 2,2 3 plain | 451 | 726 | 275
+  match q13_6 2,2 2 change | 508 | 2001 | 1493
+  match q13_6 1,2 any plain | 394 | 843 | 449
+  match q13_6 1,2 3 plain | 507 | 771 | 264
+  match q13_6 1,2 4 change | 520 | 1956 | 1436
+  match q13_7 4,2 any change | 220 | 641 | 421
+  match q13_7 4,2 8 change | 222 | 731 | 509
+  match q13_7 5,3 any change | 240 | 616 | 376
+  match q13_7 5,3 4 change | 255 | 744 | 488
+  match q13_8 4,2 8 change | 214 | 395 | 180
+  match q13_8 5,6 13 change | 281 | 444 | 163
+  match q13_9 0,2 any change | 287 | 1118 | 831
+  match q13_9 0,2 0 change | 266 | 1371 | 1105
+  match q13_9 4,6 any change | 252 | 1166 | 914
+  match q13_9 4,6 8 change | 268 | 1362 | 1094
+  match q13_10 0,1 any change | 251 | 602 | 351
+  match q13_10 0,1 2 change | 254 | 711 | 457
+  match q13_10 0,0 any change | 233 | 574 | 341
+  match q13_10 0,0 2 change | 283 | 702 | 419
+  match q13_11 2,3 any change | 228 | 663 | 435
+  match q13_11 2,3 5 change | 216 | 820 | 604
+  match q13_11 0,3 any plain | 192 | 332 | 139
+  match q13_11 0,3 3 plain | 189 | 317 | 128
+  match q13_11 0,3 2 change | 224 | 847 | 624
+  vain inside 12 any change | 325 | 464 | 139
+  vain inside 4 3 change | 578 | 716 | 138
+
+$ python3 scripts/m217a/check.py time DIR BEFORE
+request | milliseconds before | after
+m190 two_HMA 2 51 plain | 879 | 446
+m190 easy_BHA 2 51 plain | 252 | 281
+m190 two_AMH 2 51 plain | 950 | 476
+m190 easy_BAH 25 any plain | 257 | 237
+m190 easy_AHB 2 51 plain | 250 | 283
+m190 hard_SH 8 13 plain | 233 | 239
+m190 easy_HAB 2 12 plain | 199 | 184
+outside value 1 1 change | 231 | 455
+
+set | requests | before: median, ninth tenth, longest | after
+change | 149 | 519, 1209, 1462 | 511, 854, 904
+plain | 46 | 158, 281, 466 | 152, 226, 509
+after less before, medians of four: median -10, from -610 to 286; more than 100 ms slower: outside value 1 1 change 224, outside value 5 6 change 286, outside value 6 0 change 286, outside unsure 8 6 change 258, outside unsure 2 12 change 213, outside unsure 4 11 change 224, unread partner7 6 any change 108, unread alone 2 7 change 211, unread alone 6 0 change 213, unread alone 7 any change 156, fresh both_match 3 any change 159, fresh both_match 8 7 change 216, fresh second 0 0 change 196, fresh second 6 3 change 237
+after less before, first times: median -11, from -653 to 295; more than 100 ms slower: outside value 1 1 change 234, outside value 5 6 change 295, outside value 6 0 change 292, outside unsure 8 6 change 267, outside unsure 2 12 change 246, outside unsure 4 11 change 224, unread partner7 1 0 change 105, unread partner7 6 any change 118, unread alone 2 7 change 219, unread alone 6 0 change 217, unread alone 7 any change 135, fresh inner 6 0 change 138, fresh both_match 3 any change 135, fresh both_match 8 7 change 230, fresh second 0 0 change 206, fresh second 6 3 change 266
+the sample: 812 requests, 704 the same, 108 DIFFERENT
+
+$ python3 scripts/m226a/check.py again DIR BEFORE ...
+set | requests | milliseconds before: median, ninth tenth, longest | after | after less before: median, largest
+vain | 4 | 385, 534, 534 | 459, 699, 699 | 101, 165
+more than 100 ms slower:
+  vain inside 12 any change | 310 | 441 | 131
+  vain inside 4 3 change | 534 | 699 | 165

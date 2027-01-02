@@ -28,10 +28,15 @@ namespace Cleap.Bridge.M198Client
 #logic_graph farFirst public need
 #logic_neg_table farFirst rules [guardAtom, letFree, guardsClash]
 
-/-- **The second alternative isn't read**, since it has a `match`. -/
+/-- The number before `b`, or `a` for 0. It is written as a recursion, which no reader reads. A `match` would be read since step M226A. -/
+@[logic] def under (a : N) : N → N
+  | .zero => a
+  | .succ w => let _before : N := under a w; w
+
+/-- **The second alternative isn't read**, since it has such a recursion. -/
 @[logic] def unread : N :=
   let need : N := free; let a : N := free; let b : N := free
-  (atom!(need ≤ a) &> atom!(a ≤ 3) &> a) <|> (atom!(need ≤ b) &> atom!(b ≤ 9) &> (match b with | .zero => a | .succ w => w))
+  (atom!(need ≤ a) &> atom!(a ≤ 3) &> a) <|> (atom!(need ≤ b) &> atom!(b ≤ 9) &> under a b)
 #logic_graph unread public need
 #logic_neg_table unread rules [guardAtom, letFree, guardsClash, alternatives]
 

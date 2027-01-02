@@ -180,12 +180,12 @@ def answer (q : Query) : ExceptT First MetaM (Reply × How) := do
     let some rs ← read? (List (Option (Nat × List Con))) rows | throwError "the guards couldn't be read"
     return rs.map Option.isSome
   let t ← stage .request (how.target q.target)
-  match ← stage .request (coefficients q.asked t q.known) with
+  match ← stage .request (coefficients q.asked t q.known []) with
   | .error w => ended .request w
-  | .ok (.choice t k m ws) =>
+  | .ok (.choice t k m ws _) =>
     let ws := ws.zipIdx.map fun (w, i) => w.map fun w => { w with names := own w.names.length (q.namesOf how i) w.names }
     let question := m.elim (M178Find.anyResult t k) (M179Find.oneValue t k)
-    return (.choice (← M178Find.search (fun _ => pure ()) question commandLimits ws (pure none)), how)
+    return (.choice (← M178Find.search (fun _ => pure ()) question commandLimits ws).2, how)
   | .ok (.plain p claim) =>
     let names := own p.names.length (q.namesOf how 0) p.names
     let found ← match look names.length p.rows commandLimits () with
@@ -246,7 +246,7 @@ def change (q : Query) (i : Nat) : MetaM (Option (Changed × How)) := do
     | .error w => return (.lost w, [])
   let (more, up) ← go .atLeast
   let (less, down) ← go .atMost
-  return some (⟨r.today, (r.questions .atLeast).length, q.value, more, less, up, down⟩, r.how)
+  return some (⟨r.today, (r.questions .atLeast).length, q.value, more, less, [], up, down⟩, r.how)
 
 /-- **Which alternative is which case**, where the query was split: `here alternative 1 of 2 is the query with long = false`. -/
 def Query.legend (q : Query) : String :=
@@ -265,11 +265,11 @@ def say (q : Query) (changing : Option (String × Nat)) : MetaM String := do
     | .ok (r, how) => pure (r.text, some how, match r with | .direct (.yes ..) | .choice (.yes ..) => false | _ => true)
     | .error f => pure (s!"{f.why.before}undecided: {f.text}", none, true)
   let some (name, i) := changing | return if how = some .split then s!"{text}\n{q.legend}" else text
-  unless no do return NegFind.Change.withLine text s!"{name}: no change is needed" ++ (if how = some .split then s!"\n{q.legend}" else "")
+  unless no do return NegFind.withLine text s!"{name}: no change is needed" ++ (if how = some .split then s!"\n{q.legend}" else "")
   let changed ← change q i
   let line := (changed.map (·.1.text name how.isSome)).getD s!"{name}: how it has to change isn't read for this query"
   let split := how = some .split || (changed.map (·.2)) = some .split
-  return NegFind.Change.withLine text line ++ (if split then s!"\n{q.legend}" else "")
+  return NegFind.withLine text line ++ (if split then s!"\n{q.legend}" else "")
 
 /-- `#m219_find (changing := x) q n … for m`: the query `q` with the numbers of its parameters, and the requested value if there is one. -/
 syntax (name := m219Find) "#m219_find " (atomic("(" &"changing" " := ") ident ") ")? ident (ppSpace num)* (" for " num)? : command

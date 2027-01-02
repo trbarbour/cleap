@@ -525,38 +525,37 @@ inductive Step where
   | succ
   deriving DecidableEq, Repr
 
-/-- **The cases of one alternative.** The numbers are taken one after the other, and a branch may have alternatives and numbers of its own. So one that is matched on only in a branch has cases only there. `fuel` bounds how many numbers are taken. -/
+/-- **The cases of one alternative.** The numbers are taken one after the other, and a branch may have alternatives and numbers of its own. So one that is matched on only in a branch has cases only there. After a choice each alternative is looked at afresh, since it may need a name that the others don't (`front`). `fuel` bounds how many numbers are taken. -/
 def cases {Γ : Ctx} {a : Ty} (T : Sure Γ) : Nat → List Step → Tm Γ a → List (List Step × Tm Γ a)
   | 0, p, b => [(p, b)]
-  | fuel + 1, p, b =>
-    let bs := ways (front b)
-    bs.zipIdx.flatMap fun (c, i) =>
-      let p := if bs.length = 1 then p else p ++ [.way i bs.length]
-      match first T c with
+  | fuel + 1, p, b => match ways (front b) with
+    | [c] => match first T c with
       | some d => cases T fuel (p ++ [.zero]) d.1 ++ cases T fuel (p ++ [.succ]) d.2
       | none => [(p, c)]
+    | bs => bs.zipIdx.flatMap fun (c, i) => cases T fuel (p ++ [.way i bs.length]) c
 
 theorem cases_iff {Γ : Ctx} {a : Ty} {T : Sure Γ} {ρ : Env Γ} {v : Val a} (hT : T.Holds ρ) (hv : Total v) : ∀ (fuel : Nat) (p : List Step) (b : Tm Γ a), (∃ c ∈ cases T fuel p b, Derives ρ c.2 v) ↔ Derives ρ b v
   | 0, p, b => by simp [cases]
   | fuel + 1, p, b => by
     rw [← front_iff b hv, M178Ways.derives_iff (front b)]
-    have one (p : List Step) (c : Tm Γ a) : (∃ d ∈ (match first T c with
-        | some d => cases T fuel (p ++ [Step.zero]) d.1 ++ cases T fuel (p ++ [Step.succ]) d.2
-        | none => [(p, c)]), Derives ρ d.2 v) ↔ Derives ρ c v := by
+    unfold cases
+    split
+    · rename_i c hc
+      rw [hc]
+      simp only [List.mem_singleton, exists_eq_left]
       split
       · rename_i d hd
         rw [← first_iff hd hT hv, ← cases_iff hT hv fuel (p ++ [Step.zero]) d.1, ← cases_iff hT hv fuel (p ++ [Step.succ]) d.2]
         simp only [List.mem_append, or_and_right, exists_or]
       · simp
-    unfold cases
-    constructor
-    · rintro ⟨d, hd, h⟩
-      obtain ⟨c, hc, hd⟩ := List.mem_flatMap.mp hd
-      exact ⟨c.1, List.fst_mem_of_mem_zipIdx hc, (one _ c.1).mp ⟨d, hd, h⟩⟩
-    · rintro ⟨c, hc, h⟩
-      obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hc
-      obtain ⟨d, hd, h⟩ := (one _ _).mpr h
-      exact ⟨d, List.mem_flatMap.mpr ⟨(_, i), List.mk_mem_zipIdx_iff_getElem?.mpr (List.getElem?_eq_getElem hi), hd⟩, h⟩
+    · constructor
+      · rintro ⟨d, hd, h⟩
+        obtain ⟨c, hc, hd⟩ := List.mem_flatMap.mp hd
+        exact ⟨c.1, List.fst_mem_of_mem_zipIdx hc, (cases_iff hT hv fuel _ c.1).mp ⟨d, hd, h⟩⟩
+      · rintro ⟨c, hc, h⟩
+        obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hc
+        obtain ⟨d, hd, h⟩ := (cases_iff hT hv fuel _ _).mpr h
+        exact ⟨d, List.mem_flatMap.mpr ⟨(_, i), List.mk_mem_zipIdx_iff_getElem?.mpr (List.getElem?_eq_getElem hi), hd⟩, h⟩
 
 /-- **A case that ends in `failed`, behind its names and guards, ends in a guard that never holds**: `1 ≤ 0`. A branch that can't be is often written as `failed`, and no reader reads that, but each of them reads such a guard. -/
 def shut : {Γ : Ctx} → {a : Ty} → Tm Γ a → Tm Γ a

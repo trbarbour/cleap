@@ -1,0 +1,3 @@
+# Step M226A: #logic_neg_find reads a query with a case for each number that it matches on.
+Cleap/Bridge/M226Cases.lean
+Cleap/Tests/M226ATests.lean
