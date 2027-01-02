@@ -1,0 +1,87 @@
+questions | family | asked | second search | with an answer | common divisor | first half begins among its divisions | both halves | another order of the divisions
+recorded | m189a | 137 | 137 | 54 | 61 | 46 | 8 | 26
+recorded | m180a | 26 | 26 | 26 | 0 | 0 | 0 | 26
+recorded | m188a | 5 | 5 | 5 | 0 | 0 | 0 | 5
+recorded | two | 275 | 275 | 0 | 18 | 257 | 255 | 0
+recorded | eq | 187 | 187 | 2 | 1 | 186 | 186 | 0
+recorded | band | 218 | 218 | 8 | 50 | 70 | 64 | 98
+recorded | mix | 22 | 22 | 2 | 3 | 19 | 13 | 0
+recorded | common | 57 | 57 | 0 | 57 | 0 | 0 | 0
+recorded | behind | 28 | 28 | 0 | 3 | 0 | 0 | 25
+recorded | wide | 53 | 53 | 0 | 5 | 0 | 0 | 48
+held out | eq | 200 | 42 | 1 | 1 | 41 | 41 | 0
+held out | band | 200 | 41 | 0 | 7 | 16 | 15 | 18
+held out | two | 200 | 51 | 0 | 4 | 47 | 44 | 0
+held out | mix | 200 | 8 | 0 | 0 | 8 | 8 | 0
+held out | common | 200 | 18 | 0 | 18 | 0 | 0 | 0
+held out | behind | 200 | 6 | 0 | 1 | 0 | 0 | 5
+held out | wide | 200 | 23 | 0 | 2 | 0 | 0 | 21
+recorded | together | 1008 | 1008 | 97 | 198 | 578 | 526 | 228
+held out | together | 1400 | 189 | 1 | 33 | 112 | 108 | 44
+
+divisions that needn't be made again, where a half begins among them: middle, most
+  recorded, first half: 35, 273
+  recorded, second half: 26, 220
+  held out, first half: 35, 292
+  held out, second half: 24, 238
+
+where the second search's time goes, ms in all (two processes, beside a build)
+  recorded: before the first divisions 9266 (6.4%); the first round's divisions 19060 (13.2%); later rounds before their divisions 114793 (79.7%); later divisions 899 (0.6%)
+    divisions of the first round 224688, of these begun with 41061 (18.3%)
+    later rounds 2394; with the facts of a round of the first search 11, its rows in order 11, its rows in any order 11; the comparison 229.7 ms (0.20% of their work)
+  held out: before the first divisions 1663 (5.5%); the first round's divisions 3729 (12.4%); later rounds before their divisions 24621 (81.6%); later divisions 156 (0.5%)
+    divisions of the first round 46128, of these begun with 8625 (18.7%)
+    later rounds 507; with the facts of a round of the first search 0, its rows in order 0, its rows in any order 0; the comparison 43.8 ms (0.18% of their work)
+
+ms, median of four rounds, then the middle and the largest of the questions
+  recorded, 24 questions
+    the command's two searches: 413, 1104; together 11368
+    the same from the marks: 545, 1780; together 14407
+    the first search of the study, without marks: 366, 1435; together 11211
+    the same with marks: 380, 1107; together 10784
+    the second search: 183, 346; together 3991
+    the second search from step M221's marks: 169, 337; together 3733
+    the second search from among the divisions: 157, 335; together 3729
+    the marks cost -428 ms; they save 262 ms, step M221's 258 ms
+    saved of both searches, if the marks cost nothing: 2.3%; step M221's: 2.3%
+  held out, 24 questions
+    the command's two searches: 590, 1985; together 16839
+    the same from the marks: 812, 2449; together 21749
+    the first search of the study, without marks: 656, 1725; together 16784
+    the same with marks: 600, 1659; together 16329
+    the second search: 196, 373; together 4924
+    the second search from step M221's marks: 184, 358; together 4699
+    the second search from among the divisions: 182, 355; together 4702
+    the marks cost -455 ms; they save 222 ms, step M221's 225 ms
+    saved of both searches, if the marks cost nothing: 1.3%; step M221's: 1.3%
+more than 100 ms slower in this study: 28
+  eq 21 324: 804 -> 1014
+  eq 22 252: 579 -> 968
+  eq 22 468: 632 -> 760
+  two 22 890: 613 -> 763
+  band 23 317: 406 -> 543
+  eq 23 556: 420 -> 560
+  two 24 126: 702 -> 1028
+  eq 24 328: 1104 -> 1780
+  behind 125: 742 -> 1001
+  eq 1: 380 -> 495
+  eq 30: 498 -> 637
+  eq 79: 912 -> 1091
+  eq 100: 1107 -> 1275
+  eq 144: 599 -> 813
+  band 36: 625 -> 977
+  band 138: 834 -> 1212
+  band 179: 1050 -> 1517
+  two 11: 861 -> 1104
+  two 38: 461 -> 618
+  two 55: 435 -> 553
+  two 83: 581 -> 706
+  two 136: 487 -> 743
+  two 174: 575 -> 820
+  mix 84: 1985 -> 2449
+  behind 44: 784 -> 1107
+  wide 9: 777 -> 967
+  wide 51: 1422 -> 1823
+  wide 127: 660 -> 811
+
+wrong: 0

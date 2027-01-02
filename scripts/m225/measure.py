@@ -31,6 +31,7 @@ def load(name: str, path: Path) -> Any:
 
 
 M219 = load("m219_measure", SCRIPTS / "m219" / "measure.py")
+GRAPH = "#m225_graph"
 HEAD = """import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.M225Graph
 set_option linter.unusedVariables false
@@ -50,7 +51,7 @@ def run(path: Path, groups: list[tuple[Any, list[Any]]]) -> list[dict[str, Any]]
 
         x = q.name
         add(f"@[logic] def {x} : N := let n : N := free; let m : N := free; {M219.text(q.body)}", x, "definition")
-        add(f"#m225_graph {x} public n m", x, "graph")
+        add(f"{GRAPH} {x} public n m", x, "graph")
         add(f"#logic_neg_table {x} rules [guardAtom, letFree, guardsClash, alternatives]", x, "table")
         for r in rs:
             n, m = r.inputs
