@@ -3,7 +3,7 @@
 
 `run.sh` puts this after step M176's `Runs.lean`, whose queries and written evidence it uses. `PROTOCOL.md` says what is measured. One process runs one way, once for each case:
 
-* `whole`: one command from its text to its words, without a clock inside. The public command for `now` and `again`, step M224's private one for `quick`.
+* `whole`: one command from its text to its words, without a clock inside. The command as it was until step M224A for `now` and `again`, the public one for `quick`.
 * `stages`: the same, with the clock between the stages.
 
 Both run under Lean's ordinary limits.
@@ -13,7 +13,7 @@ Both run under Lean's ordinary limits.
 
 namespace M224Stages
 
-open M176Runs M224Reason
+open M176Runs M224Reason M224Data
 
 /-! ## The cases -/
 
@@ -29,7 +29,7 @@ def source (cmd ev : String) : String := s!"{cmd} asked.ans by {ev} as t"
 
 /-- The ways: the command, and how the reason is read in the copy with a clock. -/
 def ways : List (String × String × Reader) :=
-  [("now", "#logic_neg_confirm", M19Confirm.readReason), ("again", "#logic_neg_confirm", M19Confirm.readReason), ("quick", "#m224_confirm", quickReason)]
+  [("now", "#m224_before", M19Confirm.readReason), ("again", "#m224_before", M19Confirm.readReason), ("quick", "#logic_neg_confirm", M19Confirm.rejectedReason)]
 
 /-! ## The two measurements -/
 
@@ -128,9 +128,9 @@ elab "#m224_measured" : command => do
         let mut all := #[]
         -- No falling back here: the reason has to come from the data.
         let data : Reader := fun r w => do
-          let some why ← quick? r w | throwError "not from data"
+          let some why ← M224Data.quick? r.tbl r.ρ r.body (r.point?.map (·.1)) w | throwError "not from data"
           return .ok (some why)
-        for (_, cmd, read) in ways.take 1 ++ [("", "#m224_confirm", data)] do
+        for (_, cmd, read) in ways.take 1 ++ [("", "#logic_neg_confirm", data)] do
           all := (all.push (← free (whole (source cmd ev) cmd)).1).push (← free (stages (source "#logic_neg_confirm" ev) cmd read)).1
         unless all.all (· == all[0]!) && all[0]! != [] do throwError "{x.name}, {l}, {fault}: {all}"
         h.putStrLn s!"{x.name}\t{l}\t{fault}\t{(all[0]!.map (·.take 300)).toString.replace "\n" "\\n"}"

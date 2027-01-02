@@ -4,6 +4,7 @@ import Cleap.Bridge.M128Verdict
 import Cleap.Bridge.M139Link
 import Cleap.Bridge.M176Written
 import Cleap.Bridge.M206Lazy
+import Cleap.Bridge.M224Data
 import Cleap.Bridge.M19Cert
 import Cleap.Bridge.M48Read
 import Cleap.Bridge.NegTableGen
@@ -32,7 +33,7 @@ runs as an ordinary program on the rows, outside the kernel; it is checked like 
 divides each coefficient, with the bound moved to the nearest integer inside. For integers that is exact: `2x ≤ 1` says `x ≤ 0`, and `2x ≥ 1` says `x ≥ 1`. `.guards D` is about the
 guards. It needs the entry `guardsClash` in the table and can exclude every value. `.value D` also uses the equation of the requested value. It needs `valueClash` and is
 about that value only. A refusal names the first line that doesn't follow, also where a public number is large (step M107A).
-Where a number is itself a long computation, or the reason is some hundred generated lines deep, the reason can't be read, and no line is named. **Where the kernel stops at a limit, a reason is named only if the kernel proves it. Otherwise the command says that nothing is decided** (steps M128A, M139A). No finder of this command makes a derivation: they are always supplied.
+After the kernel has refused a derivation that is written out, its reason is worked out from data by a compiled program, `M107Read.refusalAt` itself (`M224Data`, step M224A), and otherwise by reduction. Reduction can't read a reason that is some hundred lines deep, or needs a number that is itself a long computation. Then no line is named. **Where the kernel stops at a limit, a reason is named only if the kernel proves it. Otherwise the command says that nothing is decided** (steps M128A, M139A). No finder of this command makes a derivation: they are always supplied.
 
 **The kernel's check** of a derivation works on rows without zeros (`M166Rows`, step M166A), and finds them in a tree, with functions written for the kernel (`M203Fast`, step M203A). For the first 16 lines it looks a row up only when a line asks for it, so a wrong line there is refused before all rows are made (`M206Lazy`, step M206A). It is proved equal to `confirm`, which the theorem states.
 
@@ -222,6 +223,11 @@ def readReason (r : Asked) (w : Expr) : MetaM (Except Exception (Option M19Cert.
   tryCatchRuntimeEx (.ok <$> do readRefusal ((← M107Read.flatten r.tbl r.ρ r.body (r.point?.map (·.1)) w).getD (← r.at_ ``M19Cert.refusal? ``M19Cert.refusalAny? w)))
     fun x => return .error x
 
+/-- **Why the kernel has rejected the evidence** (step M224A): from data where the query and the derivation are written out, or else as `readReason` has it. Another limit than an interruption, which is thrown on, leaves the reading to `readReason`. -/
+def rejectedReason (r : Asked) (w : Expr) : MetaM (Except Exception (Option M19Cert.Refusal)) := do
+  if let some why ← tryCatchRuntimeEx (M224Data.quick? r.tbl r.ρ r.body (r.point?.map (·.1)) w) fun _ => return none then return .ok (some why)
+  readReason r w
+
 /-- **Whether the kernel proves that `why` is the refusal of `w`.** Nothing is added to the environment.
 
 The proof counts no public number where the evidence is a derivation (`M139Link`). For other evidence the kernel computes the whole refusal. `false` if it says otherwise, or if a limit is reached on the way. An interruption is thrown on. -/
@@ -252,7 +258,7 @@ def runConfirm (ans : Term) (w? : Option Term) (nm : Name) : TermElabM Report :=
   -- The kernel's answer decides what is said. What becomes of the reading of a reason can only add to it.
   let ok ← match ← checked r w with
     | .accepted ok => pure ok
-    | .rejected e => match ← readReason r w with
+    | .rejected e => match ← rejectedReason r w with
       | .ok (some why) => refused why
       | .ok none => throw e
       | .error x => refuse m!"this evidence is refused, but the reason can't be read:\n{x.toMessageData}"
