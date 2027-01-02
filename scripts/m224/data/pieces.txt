@@ -1,0 +1,81 @@
+exams-10	one	first	quick: the evidence's head	185
+exams-10	one	first	quick: the lines as data	45672
+exams-10	one	first	quick: the table's entries	1053
+exams-10	one	first	quick: the public numbers	321
+exams-10	one	first	quick: the query as data	45709
+exams-10	one	first	quick: the check, compiled	27523
+exams-10	one	first	now: the refusal as a term	424
+exams-10	one	first	now: the lines, worked out by reduction	164026
+exams-10	one	first	now: all of the reason from its reduced form	797
+exams-10	one	middle	quick: the evidence's head	28
+exams-10	one	middle	quick: the lines as data	27239
+exams-10	one	middle	quick: the table's entries	335
+exams-10	one	middle	quick: the public numbers	330
+exams-10	one	middle	quick: the query as data	26924
+exams-10	one	middle	quick: the check, compiled	24011
+exams-10	one	middle	now: the refusal as a term	202
+exams-10	one	middle	now: the lines, worked out by reduction	5634245
+exams-10	one	middle	now: all of the reason from its reduced form	1178
+exams-10	one	last	quick: the evidence's head	36
+exams-10	one	last	quick: the lines as data	44946
+exams-10	one	last	quick: the table's entries	322
+exams-10	one	last	quick: the public numbers	294
+exams-10	one	last	quick: the query as data	45793
+exams-10	one	last	quick: the check, compiled	53070
+exams-10	one	last	now: the refusal as a term	272
+exams-10	one	last	now: the lines, worked out by reduction	12144782
+exams-10	one	last	now: all of the reason from its reduced form	699
+exams-10	one	first	quick: the evidence's head	194
+exams-10	one	first	quick: the lines as data	30520
+exams-10	one	first	quick: the table's entries	772
+exams-10	one	first	quick: the public numbers	240
+exams-10	one	first	quick: the query as data	28802
+exams-10	one	first	quick: the check, compiled	17750
+exams-10	one	first	now: the refusal as a term	306
+exams-10	one	first	now: the lines, worked out by reduction	124535
+exams-10	one	first	now: all of the reason from its reduced form	752
+exams-10	one	middle	quick: the evidence's head	22
+exams-10	one	middle	quick: the lines as data	27118
+exams-10	one	middle	quick: the table's entries	236
+exams-10	one	middle	quick: the public numbers	192
+exams-10	one	middle	quick: the query as data	27272
+exams-10	one	middle	quick: the check, compiled	23919
+exams-10	one	middle	now: the refusal as a term	209
+exams-10	one	middle	now: the lines, worked out by reduction	4268801
+exams-10	one	middle	now: all of the reason from its reduced form	818
+exams-10	one	last	quick: the evidence's head	26
+exams-10	one	last	quick: the lines as data	27652
+exams-10	one	last	quick: the table's entries	239
+exams-10	one	last	quick: the public numbers	194
+exams-10	one	last	quick: the query as data	31481
+exams-10	one	last	quick: the check, compiled	34961
+exams-10	one	last	now: the refusal as a term	269
+exams-10	one	last	now: the lines, worked out by reduction	12663534
+exams-10	one	last	now: all of the reason from its reduced form	747
+exams-10	one	first	quick: the evidence's head	99
+exams-10	one	first	quick: the lines as data	27161
+exams-10	one	first	quick: the table's entries	795
+exams-10	one	first	quick: the public numbers	233
+exams-10	one	first	quick: the query as data	28110
+exams-10	one	first	quick: the check, compiled	17639
+exams-10	one	first	now: the refusal as a term	309
+exams-10	one	first	now: the lines, worked out by reduction	120409
+exams-10	one	first	now: all of the reason from its reduced form	759
+exams-10	one	middle	quick: the evidence's head	50
+exams-10	one	middle	quick: the lines as data	27288
+exams-10	one	middle	quick: the table's entries	238
+exams-10	one	middle	quick: the public numbers	193
+exams-10	one	middle	quick: the query as data	27251
+exams-10	one	middle	quick: the check, compiled	23968
+exams-10	one	middle	now: the refusal as a term	213
+exams-10	one	middle	now: the lines, worked out by reduction	4172093
+exams-10	one	middle	now: all of the reason from its reduced form	851
+exams-10	one	last	quick: the evidence's head	25
+exams-10	one	last	quick: the lines as data	26476
+exams-10	one	last	quick: the table's entries	236
+exams-10	one	last	quick: the public numbers	209
+exams-10	one	last	quick: the query as data	26338
+exams-10	one	last	quick: the check, compiled	30851
+exams-10	one	last	now: the refusal as a term	200
+exams-10	one	last	now: the lines, worked out by reduction	10985535
+exams-10	one	last	now: all of the reason from its reduced form	750

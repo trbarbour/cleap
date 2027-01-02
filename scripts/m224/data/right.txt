@@ -1,0 +1,480 @@
+quick	1	exams-10	one	right	syntax	63987
+quick	1	exams-10	one	right	request	5256
+quick	1	exams-10	one	right	evidence	236283
+quick	1	exams-10	one	right	check	1350513
+quick	1	exams-10	one	right	theorem_	118528
+quick	1	exams-10	one	right	end	4716
+quick	1	exams-10	one	right	display	272463
+quick	1	exams-10	one	right	sum	2051750
+quick	1	exams-10	one	right	whole	1931753
+quick	1	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	1	exams-10	one	right	syntax	64173
+again	1	exams-10	one	right	request	1550
+again	1	exams-10	one	right	evidence	259675
+again	1	exams-10	one	right	check	1971216
+again	1	exams-10	one	right	theorem_	174397
+again	1	exams-10	one	right	end	4739
+again	1	exams-10	one	right	display	377266
+again	1	exams-10	one	right	sum	2853019
+again	1	exams-10	one	right	whole	2520201
+again	1	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	1	exams-10	one	right	syntax	108505
+now	1	exams-10	one	right	request	1325
+now	1	exams-10	one	right	evidence	277297
+now	1	exams-10	one	right	check	1994587
+now	1	exams-10	one	right	theorem_	106152
+now	1	exams-10	one	right	end	2790
+now	1	exams-10	one	right	display	241090
+now	1	exams-10	one	right	sum	2731749
+now	1	exams-10	one	right	whole	2010382
+now	1	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	2	exams-10	one	right	whole	1947497
+again	2	exams-10	one	right	syntax	65861
+again	2	exams-10	one	right	request	694
+again	2	exams-10	one	right	evidence	143895
+again	2	exams-10	one	right	check	1323822
+again	2	exams-10	one	right	theorem_	107547
+again	2	exams-10	one	right	end	2649
+again	2	exams-10	one	right	display	233727
+again	2	exams-10	one	right	sum	1878199
+again	2	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	2	exams-10	one	right	whole	2079281
+quick	2	exams-10	one	right	syntax	64447
+quick	2	exams-10	one	right	request	703
+quick	2	exams-10	one	right	evidence	167491
+quick	2	exams-10	one	right	check	1343957
+quick	2	exams-10	one	right	theorem_	107260
+quick	2	exams-10	one	right	end	2798
+quick	2	exams-10	one	right	display	233753
+quick	2	exams-10	one	right	sum	1920411
+quick	2	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	2	exams-10	one	right	whole	2112839
+now	2	exams-10	one	right	syntax	103513
+now	2	exams-10	one	right	request	902
+now	2	exams-10	one	right	evidence	231257
+now	2	exams-10	one	right	check	1974909
+now	2	exams-10	one	right	theorem_	184520
+now	2	exams-10	one	right	end	4093
+now	2	exams-10	one	right	display	353859
+now	2	exams-10	one	right	sum	2853056
+now	2	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	3	exams-10	one	right	syntax	79159
+now	3	exams-10	one	right	request	931
+now	3	exams-10	one	right	evidence	147106
+now	3	exams-10	one	right	check	1375909
+now	3	exams-10	one	right	theorem_	111973
+now	3	exams-10	one	right	end	2898
+now	3	exams-10	one	right	display	238607
+now	3	exams-10	one	right	sum	1956587
+now	3	exams-10	one	right	whole	1918591
+now	3	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	3	exams-10	one	right	syntax	99742
+quick	3	exams-10	one	right	request	888
+quick	3	exams-10	one	right	evidence	141262
+quick	3	exams-10	one	right	check	1340683
+quick	3	exams-10	one	right	theorem_	109605
+quick	3	exams-10	one	right	end	2891
+quick	3	exams-10	one	right	display	235102
+quick	3	exams-10	one	right	sum	1930176
+quick	3	exams-10	one	right	whole	1883605
+quick	3	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	3	exams-10	one	right	syntax	67081
+again	3	exams-10	one	right	request	985
+again	3	exams-10	one	right	evidence	146682
+again	3	exams-10	one	right	check	1350404
+again	3	exams-10	one	right	theorem_	109600
+again	3	exams-10	one	right	end	2822
+again	3	exams-10	one	right	display	231437
+again	3	exams-10	one	right	sum	1909014
+again	3	exams-10	one	right	whole	1865696
+again	3	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	4	exams-10	one	right	whole	1887421
+quick	4	exams-10	one	right	syntax	61940
+quick	4	exams-10	one	right	request	696
+quick	4	exams-10	one	right	evidence	144437
+quick	4	exams-10	one	right	check	1305822
+quick	4	exams-10	one	right	theorem_	109693
+quick	4	exams-10	one	right	end	2862
+quick	4	exams-10	one	right	display	235130
+quick	4	exams-10	one	right	sum	1860583
+quick	4	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	4	exams-10	one	right	whole	1920994
+now	4	exams-10	one	right	syntax	62984
+now	4	exams-10	one	right	request	729
+now	4	exams-10	one	right	evidence	142493
+now	4	exams-10	one	right	check	1344415
+now	4	exams-10	one	right	theorem_	109628
+now	4	exams-10	one	right	end	2837
+now	4	exams-10	one	right	display	231045
+now	4	exams-10	one	right	sum	1894133
+now	4	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	4	exams-10	one	right	whole	2006653
+again	4	exams-10	one	right	syntax	61693
+again	4	exams-10	one	right	request	701
+again	4	exams-10	one	right	evidence	139287
+again	4	exams-10	one	right	check	1331343
+again	4	exams-10	one	right	theorem_	118797
+again	4	exams-10	one	right	end	2975
+again	4	exams-10	one	right	display	241747
+again	4	exams-10	one	right	sum	1896546
+again	4	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	5	exams-10	one	right	syntax	77188
+again	5	exams-10	one	right	request	845
+again	5	exams-10	one	right	evidence	140879
+again	5	exams-10	one	right	check	1343367
+again	5	exams-10	one	right	theorem_	111678
+again	5	exams-10	one	right	end	2734
+again	5	exams-10	one	right	display	230668
+again	5	exams-10	one	right	sum	1907363
+again	5	exams-10	one	right	whole	1907042
+again	5	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	5	exams-10	one	right	syntax	65629
+now	5	exams-10	one	right	request	929
+now	5	exams-10	one	right	evidence	140142
+now	5	exams-10	one	right	check	1350062
+now	5	exams-10	one	right	theorem_	108406
+now	5	exams-10	one	right	end	2791
+now	5	exams-10	one	right	display	234110
+now	5	exams-10	one	right	sum	1902072
+now	5	exams-10	one	right	whole	1893823
+now	5	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	5	exams-10	one	right	syntax	72222
+quick	5	exams-10	one	right	request	905
+quick	5	exams-10	one	right	evidence	159610
+quick	5	exams-10	one	right	check	1428032
+quick	5	exams-10	one	right	theorem_	108983
+quick	5	exams-10	one	right	end	2768
+quick	5	exams-10	one	right	display	235016
+quick	5	exams-10	one	right	sum	2007538
+quick	5	exams-10	one	right	whole	1915242
+quick	5	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	6	exams-10	one	right	whole	1904173
+now	6	exams-10	one	right	syntax	65063
+now	6	exams-10	one	right	request	717
+now	6	exams-10	one	right	evidence	167418
+now	6	exams-10	one	right	check	1340406
+now	6	exams-10	one	right	theorem_	117917
+now	6	exams-10	one	right	end	2754
+now	6	exams-10	one	right	display	246147
+now	6	exams-10	one	right	sum	1940426
+now	6	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	6	exams-10	one	right	whole	1947246
+again	6	exams-10	one	right	syntax	63213
+again	6	exams-10	one	right	request	705
+again	6	exams-10	one	right	evidence	149668
+again	6	exams-10	one	right	check	1327205
+again	6	exams-10	one	right	theorem_	111733
+again	6	exams-10	one	right	end	2738
+again	6	exams-10	one	right	display	251194
+again	6	exams-10	one	right	sum	1906460
+again	6	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	6	exams-10	one	right	whole	2599610
+quick	6	exams-10	one	right	syntax	106161
+quick	6	exams-10	one	right	request	900
+quick	6	exams-10	one	right	evidence	247761
+quick	6	exams-10	one	right	check	1939325
+quick	6	exams-10	one	right	theorem_	170405
+quick	6	exams-10	one	right	end	4397
+quick	6	exams-10	one	right	display	368521
+quick	6	exams-10	one	right	sum	2837473
+quick	6	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	7	exams-10	one	right	syntax	109131
+quick	7	exams-10	one	right	request	1308
+quick	7	exams-10	one	right	evidence	164733
+quick	7	exams-10	one	right	check	1694396
+quick	7	exams-10	one	right	theorem_	159223
+quick	7	exams-10	one	right	end	4058
+quick	7	exams-10	one	right	display	356871
+quick	7	exams-10	one	right	sum	2489723
+quick	7	exams-10	one	right	whole	1929939
+quick	7	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	7	exams-10	one	right	syntax	92052
+again	7	exams-10	one	right	request	927
+again	7	exams-10	one	right	evidence	143101
+again	7	exams-10	one	right	check	1337374
+again	7	exams-10	one	right	theorem_	114158
+again	7	exams-10	one	right	end	2883
+again	7	exams-10	one	right	display	236049
+again	7	exams-10	one	right	sum	1926548
+again	7	exams-10	one	right	whole	1915076
+again	7	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	7	exams-10	one	right	syntax	65061
+now	7	exams-10	one	right	request	1032
+now	7	exams-10	one	right	evidence	160239
+now	7	exams-10	one	right	check	1471317
+now	7	exams-10	one	right	theorem_	115512
+now	7	exams-10	one	right	end	3092
+now	7	exams-10	one	right	display	264582
+now	7	exams-10	one	right	sum	2080839
+now	7	exams-10	one	right	whole	1931991
+now	7	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	8	exams-10	one	right	whole	2054407
+again	8	exams-10	one	right	syntax	81591
+again	8	exams-10	one	right	request	748
+again	8	exams-10	one	right	evidence	143749
+again	8	exams-10	one	right	check	1354379
+again	8	exams-10	one	right	theorem_	163855
+again	8	exams-10	one	right	end	4399
+again	8	exams-10	one	right	display	309478
+again	8	exams-10	one	right	sum	2058203
+again	8	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	8	exams-10	one	right	whole	1901877
+quick	8	exams-10	one	right	syntax	62843
+quick	8	exams-10	one	right	request	723
+quick	8	exams-10	one	right	evidence	146521
+quick	8	exams-10	one	right	check	1347565
+quick	8	exams-10	one	right	theorem_	111280
+quick	8	exams-10	one	right	end	2891
+quick	8	exams-10	one	right	display	242487
+quick	8	exams-10	one	right	sum	1914312
+quick	8	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	8	exams-10	one	right	whole	1930377
+now	8	exams-10	one	right	syntax	62658
+now	8	exams-10	one	right	request	686
+now	8	exams-10	one	right	evidence	140758
+now	8	exams-10	one	right	check	1292892
+now	8	exams-10	one	right	theorem_	102953
+now	8	exams-10	one	right	end	2732
+now	8	exams-10	one	right	display	229204
+now	8	exams-10	one	right	sum	1831887
+now	8	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	9	exams-10	one	right	syntax	93893
+now	9	exams-10	one	right	request	1195
+now	9	exams-10	one	right	evidence	270601
+now	9	exams-10	one	right	check	1980866
+now	9	exams-10	one	right	theorem_	187667
+now	9	exams-10	one	right	end	5426
+now	9	exams-10	one	right	display	358754
+now	9	exams-10	one	right	sum	2898405
+now	9	exams-10	one	right	whole	2807652
+now	9	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	9	exams-10	one	right	syntax	63075
+quick	9	exams-10	one	right	request	913
+quick	9	exams-10	one	right	evidence	143531
+quick	9	exams-10	one	right	check	1559436
+quick	9	exams-10	one	right	theorem_	163078
+quick	9	exams-10	one	right	end	3919
+quick	9	exams-10	one	right	display	241000
+quick	9	exams-10	one	right	sum	2174955
+quick	9	exams-10	one	right	whole	1857207
+quick	9	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	9	exams-10	one	right	syntax	66852
+again	9	exams-10	one	right	request	1153
+again	9	exams-10	one	right	evidence	161592
+again	9	exams-10	one	right	check	1459981
+again	9	exams-10	one	right	theorem_	107837
+again	9	exams-10	one	right	end	2890
+again	9	exams-10	one	right	display	236536
+again	9	exams-10	one	right	sum	2036844
+again	9	exams-10	one	right	whole	2121424
+again	9	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	10	exams-10	one	right	whole	1987295
+quick	10	exams-10	one	right	syntax	66874
+quick	10	exams-10	one	right	request	718
+quick	10	exams-10	one	right	evidence	150983
+quick	10	exams-10	one	right	check	1434163
+quick	10	exams-10	one	right	theorem_	172741
+quick	10	exams-10	one	right	end	4656
+quick	10	exams-10	one	right	display	367263
+quick	10	exams-10	one	right	sum	2197400
+quick	10	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	10	exams-10	one	right	whole	2726206
+now	10	exams-10	one	right	syntax	121320
+now	10	exams-10	one	right	request	1051
+now	10	exams-10	one	right	evidence	316634
+now	10	exams-10	one	right	check	2053083
+now	10	exams-10	one	right	theorem_	175535
+now	10	exams-10	one	right	end	4473
+now	10	exams-10	one	right	display	380739
+now	10	exams-10	one	right	sum	3052838
+now	10	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	10	exams-10	one	right	whole	1969872
+again	10	exams-10	one	right	syntax	119366
+again	10	exams-10	one	right	request	1075
+again	10	exams-10	one	right	evidence	165900
+again	10	exams-10	one	right	check	1382160
+again	10	exams-10	one	right	theorem_	113972
+again	10	exams-10	one	right	end	3258
+again	10	exams-10	one	right	display	231606
+again	10	exams-10	one	right	sum	2017340
+again	10	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	11	exams-10	one	right	syntax	96436
+again	11	exams-10	one	right	request	959
+again	11	exams-10	one	right	evidence	142674
+again	11	exams-10	one	right	check	1582913
+again	11	exams-10	one	right	theorem_	171808
+again	11	exams-10	one	right	end	4509
+again	11	exams-10	one	right	display	363585
+again	11	exams-10	one	right	sum	2362888
+again	11	exams-10	one	right	whole	2356166
+again	11	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	11	exams-10	one	right	syntax	63864
+now	11	exams-10	one	right	request	962
+now	11	exams-10	one	right	evidence	149899
+now	11	exams-10	one	right	check	1367966
+now	11	exams-10	one	right	theorem_	107674
+now	11	exams-10	one	right	end	2722
+now	11	exams-10	one	right	display	231785
+now	11	exams-10	one	right	sum	1924874
+now	11	exams-10	one	right	whole	2013789
+now	11	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	11	exams-10	one	right	syntax	69827
+quick	11	exams-10	one	right	request	914
+quick	11	exams-10	one	right	evidence	144738
+quick	11	exams-10	one	right	check	1358735
+quick	11	exams-10	one	right	theorem_	109015
+quick	11	exams-10	one	right	end	3032
+quick	11	exams-10	one	right	display	233953
+quick	11	exams-10	one	right	sum	1920217
+quick	11	exams-10	one	right	whole	2168387
+quick	11	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	12	exams-10	one	right	whole	2157427
+now	12	exams-10	one	right	syntax	66180
+now	12	exams-10	one	right	request	747
+now	12	exams-10	one	right	evidence	153368
+now	12	exams-10	one	right	check	1338836
+now	12	exams-10	one	right	theorem_	109049
+now	12	exams-10	one	right	end	2813
+now	12	exams-10	one	right	display	234010
+now	12	exams-10	one	right	sum	1905006
+now	12	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	12	exams-10	one	right	whole	2438088
+again	12	exams-10	one	right	syntax	92497
+again	12	exams-10	one	right	request	905
+again	12	exams-10	one	right	evidence	242987
+again	12	exams-10	one	right	check	1883616
+again	12	exams-10	one	right	theorem_	183496
+again	12	exams-10	one	right	end	4458
+again	12	exams-10	one	right	display	344205
+again	12	exams-10	one	right	sum	2752168
+again	12	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	12	exams-10	one	right	whole	1968346
+quick	12	exams-10	one	right	syntax	66183
+quick	12	exams-10	one	right	request	713
+quick	12	exams-10	one	right	evidence	153016
+quick	12	exams-10	one	right	check	1413083
+quick	12	exams-10	one	right	theorem_	110063
+quick	12	exams-10	one	right	end	2841
+quick	12	exams-10	one	right	display	231187
+quick	12	exams-10	one	right	sum	1977090
+quick	12	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	13	exams-10	one	right	syntax	62138
+quick	13	exams-10	one	right	request	901
+quick	13	exams-10	one	right	evidence	145463
+quick	13	exams-10	one	right	check	1327955
+quick	13	exams-10	one	right	theorem_	112918
+quick	13	exams-10	one	right	end	3842
+quick	13	exams-10	one	right	display	231592
+quick	13	exams-10	one	right	sum	1884811
+quick	13	exams-10	one	right	whole	1856687
+quick	13	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	13	exams-10	one	right	syntax	62619
+again	13	exams-10	one	right	request	917
+again	13	exams-10	one	right	evidence	143297
+again	13	exams-10	one	right	check	1341780
+again	13	exams-10	one	right	theorem_	101664
+again	13	exams-10	one	right	end	2602
+again	13	exams-10	one	right	display	228211
+again	13	exams-10	one	right	sum	1881092
+again	13	exams-10	one	right	whole	1899201
+again	13	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	13	exams-10	one	right	syntax	105142
+now	13	exams-10	one	right	request	1330
+now	13	exams-10	one	right	evidence	252471
+now	13	exams-10	one	right	check	1531850
+now	13	exams-10	one	right	theorem_	170869
+now	13	exams-10	one	right	end	4478
+now	13	exams-10	one	right	display	260671
+now	13	exams-10	one	right	sum	2326812
+now	13	exams-10	one	right	whole	2027415
+now	13	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	14	exams-10	one	right	whole	1936805
+again	14	exams-10	one	right	syntax	61871
+again	14	exams-10	one	right	request	660
+again	14	exams-10	one	right	evidence	142990
+again	14	exams-10	one	right	check	1317892
+again	14	exams-10	one	right	theorem_	104986
+again	14	exams-10	one	right	end	2736
+again	14	exams-10	one	right	display	231051
+again	14	exams-10	one	right	sum	1862189
+again	14	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	14	exams-10	one	right	whole	1875298
+quick	14	exams-10	one	right	syntax	62435
+quick	14	exams-10	one	right	request	662
+quick	14	exams-10	one	right	evidence	155729
+quick	14	exams-10	one	right	check	1259905
+quick	14	exams-10	one	right	theorem_	100747
+quick	14	exams-10	one	right	end	2775
+quick	14	exams-10	one	right	display	228023
+quick	14	exams-10	one	right	sum	1810280
+quick	14	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	14	exams-10	one	right	whole	1962738
+now	14	exams-10	one	right	syntax	61326
+now	14	exams-10	one	right	request	673
+now	14	exams-10	one	right	evidence	141594
+now	14	exams-10	one	right	check	1271406
+now	14	exams-10	one	right	theorem_	103695
+now	14	exams-10	one	right	end	2598
+now	14	exams-10	one	right	display	231666
+now	14	exams-10	one	right	sum	1812961
+now	14	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	15	exams-10	one	right	syntax	62629
+now	15	exams-10	one	right	request	883
+now	15	exams-10	one	right	evidence	156064
+now	15	exams-10	one	right	check	1306898
+now	15	exams-10	one	right	theorem_	104697
+now	15	exams-10	one	right	end	2779
+now	15	exams-10	one	right	display	231374
+now	15	exams-10	one	right	sum	1865327
+now	15	exams-10	one	right	whole	1847707
+now	15	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	15	exams-10	one	right	syntax	60984
+quick	15	exams-10	one	right	request	826
+quick	15	exams-10	one	right	evidence	140174
+quick	15	exams-10	one	right	check	1271352
+quick	15	exams-10	one	right	theorem_	103397
+quick	15	exams-10	one	right	end	2621
+quick	15	exams-10	one	right	display	226705
+quick	15	exams-10	one	right	sum	1806062
+quick	15	exams-10	one	right	whole	1790875
+quick	15	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	15	exams-10	one	right	syntax	62931
+again	15	exams-10	one	right	request	866
+again	15	exams-10	one	right	evidence	139899
+again	15	exams-10	one	right	check	1283510
+again	15	exams-10	one	right	theorem_	99049
+again	15	exams-10	one	right	end	2664
+again	15	exams-10	one	right	display	223526
+again	15	exams-10	one	right	sum	1812448
+again	15	exams-10	one	right	whole	1766955
+again	15	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+quick	16	exams-10	one	right	whole	1786097
+quick	16	exams-10	one	right	syntax	61414
+quick	16	exams-10	one	right	request	720
+quick	16	exams-10	one	right	evidence	141129
+quick	16	exams-10	one	right	check	1262386
+quick	16	exams-10	one	right	theorem_	102298
+quick	16	exams-10	one	right	end	2797
+quick	16	exams-10	one	right	display	224161
+quick	16	exams-10	one	right	sum	1794909
+quick	16	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+now	16	exams-10	one	right	whole	1811586
+now	16	exams-10	one	right	syntax	61578
+now	16	exams-10	one	right	request	829
+now	16	exams-10	one	right	evidence	146984
+now	16	exams-10	one	right	check	1265968
+now	16	exams-10	one	right	theorem_	106322
+now	16	exams-10	one	right	end	2794
+now	16	exams-10	one	right	display	229770
+now	16	exams-10	one	right	sum	1814248
+now	16	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
+again	16	exams-10	one	right	whole	1835802
+again	16	exams-10	one	right	syntax	58011
+again	16	exams-10	one	right	request	697
+again	16	exams-10	one	right	evidence	138957
+again	16	exams-10	one	right	check	1225368
+again	16	exams-10	one	right	theorem_	103563
+again	16	exams-10	one	right	end	2794
+again	16	exams-10	one	right	display	235842
+again	16	exams-10	one	right	sum	1765236
+again	16	exams-10	one	right	said	[# asked: asked.t: there is no result at this input]
