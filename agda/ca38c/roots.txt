@@ -1,0 +1,8 @@
+clients/CA38C/Controls.agda
+clients/CA38C/Count.agda
+clients/CA38C/Decide.agda
+clients/CA38C/Fuel.agda
+clients/CA38C/Needed.agda
+clients/CA38C/OneDraw.agda
+clients/CA38C/Shapes.agda
+clients/CA38C/Stage.agda

@@ -1,0 +1,9 @@
+run	sort	files	longest wait for a machine	longest study job	longest share	routes	clients	generator	verdict after	other Agda runs at the time
+53083270070	main	3,637	315	1,346	1,400	379	162	131	1787	2
+53084815615	change	3,637	21	1,445	1,417	374	169	125	1502	2
+53085121548	change	3,637	364	1,311	1,273	371	202	132	1545	2
+53088080058	change	3,637	14	1,547	1,276	301	220	168	1573	0
+53090784499	main	3,637	21	1,260	1,102	264	219	154	1289	0
+53188132254	change	3,645	21	1,473	1,267	284	209	162	1499	1
+53188489021	change	3,645	116	1,231	1,303	284	214	138	1392	1
+at 3,900 files, or with a study job or share of 1,600 s: none; started again: 0

@@ -1,0 +1,75 @@
+1114 held-out families that aren't settled by pairs and triples. 905 have a row in five blocks. 5471 fives share a row
+the account finds 3667 of these fives in 773 families, each with exactly the number that it shares. 10461 times an anchor shows one
+the whole book is the account's, for each family. Anchors of two are used
+
+way | families with a five | fives | greatest numbers, added up | anchors read | further members read | fives judged
+CA37F, the first | 773 | 773 | 973 | 13511 | 56949 | 9986
+CA37F, the largest | 773 | 773 | 1065 | 29956 | 138386 | 22856
+1 certificate | 773 | 773 | 973 | 13511 | 56949 | 9986
+4 certificates | 773 | 1461 | 1050 | 23880 | 107304 | 18948
+16 certificates | 773 | 2562 | 1065 | 29904 | 138053 | 29455
+64 certificates | 773 | 3522 | 1065 | 29956 | 138386 | 36957
+all certificates | 773 | 3667 | 1065 | 29956 | 138386 | 39074
+all, for anchors of one and two | 773 | 3667 | 1065 | 38598 | 195914 | 47807
+certificates in a stream: 14341, at most 212; entries in a book at most 55
+
+small budgets for pairs and triples: 2400 books, 987 of them not empty, with 2937 entries. None claims too much, 0 claim less than is shared
+refused: 5 malformed requests
+
+one request each
+request | blocks | way | entries | greatest | anchors read | further members read | fives judged
+the ordinary limits meet: 24 blocks in 16 regions | 24 | no look | 0 | - | 0 | 0 | 0
+the ordinary limits meet: 24 blocks in 16 regions | 24 | CA37F, the first | 0 | - | 276 | 0 | 0
+the ordinary limits meet: 24 blocks in 16 regions | 24 | CA37F, the largest | 0 | - | 276 | 0 | 0
+the ordinary limits meet: 24 blocks in 16 regions | 24 | 16 certificates | 0 | - | 276 | 0 | 0
+the ordinary limits meet: 24 blocks in 16 regions | 24 | all certificates | 0 | - | 276 | 0 | 0
+one ring of four | 4 | no look | 0 | - | 0 | 0 | 0
+one ring of four | 4 | CA37F, the first | 0 | - | 6 | 12 | 6
+one ring of four | 4 | CA37F, the largest | 0 | - | 6 | 12 | 6
+one ring of four | 4 | 16 certificates | 0 | - | 6 | 12 | 6
+one ring of four | 4 | all certificates | 0 | - | 6 | 12 | 6
+4 rings | 16 | no look | 0 | - | 0 | 0 | 0
+4 rings | 16 | CA37F, the first | 0 | - | 120 | 336 | 24
+4 rings | 16 | CA37F, the largest | 0 | - | 120 | 336 | 24
+4 rings | 16 | 16 certificates | 0 | - | 120 | 336 | 24
+4 rings | 16 | all certificates | 0 | - | 120 | 336 | 24
+12 rings | 48 | no look | 0 | - | 0 | 0 | 0
+12 rings | 48 | CA37F, the first | 0 | - | 1128 | 3312 | 72
+12 rings | 48 | CA37F, the largest | 0 | - | 1128 | 3312 | 72
+12 rings | 48 | 16 certificates | 0 | - | 1128 | 3312 | 72
+12 rings | 48 | all certificates | 0 | - | 1128 | 3312 | 72
+12 fives in which four share something | 60 | no look | 0 | - | 0 | 0 | 0
+12 fives in which four share something | 60 | CA37F, the first | 0 | - | 1770 | 6264 | 108
+12 fives in which four share something | 60 | CA37F, the largest | 0 | - | 1770 | 6264 | 108
+12 fives in which four share something | 60 | 16 certificates | 0 | - | 1770 | 6264 | 108
+12 fives in which four share something | 60 | all certificates | 0 | - | 1770 | 6264 | 108
+16 fours with a common triple | 19 | no look | 0 | - | 0 | 0 | 0
+16 fours with a common triple | 19 | CA37F, the first | 0 | - | 171 | 867 | 51
+16 fours with a common triple | 19 | CA37F, the largest | 0 | - | 171 | 867 | 51
+16 fours with a common triple | 19 | 16 certificates | 0 | - | 171 | 867 | 51
+16 fours with a common triple | 19 | all certificates | 0 | - | 171 | 867 | 51
+the same with long hidden names | 19 | no look | 0 | - | 0 | 0 | 0
+the same with long hidden names | 19 | CA37F, the first | 0 | - | 171 | 867 | 51
+the same with long hidden names | 19 | CA37F, the largest | 0 | - | 171 | 867 | 51
+the same with long hidden names | 19 | 16 certificates | 0 | - | 171 | 867 | 51
+the same with long hidden names | 19 | all certificates | 0 | - | 171 | 867 | 51
+7 blocks that all share something | 7 | no look | 0 | - | 0 | 0 | 0
+7 blocks that all share something | 7 | CA37F, the first | 0 | - | 21 | 105 | 21
+7 blocks that all share something | 7 | CA37F, the largest | 0 | - | 21 | 105 | 21
+7 blocks that all share something | 7 | 16 certificates | 0 | - | 21 | 105 | 21
+7 blocks that all share something | 7 | all certificates | 0 | - | 21 | 105 | 21
+9 blocks that all share something | 9 | no look | 0 | - | 0 | 0 | 0
+9 blocks that all share something | 9 | CA37F, the first | 0 | - | 36 | 252 | 36
+9 blocks that all share something | 9 | CA37F, the largest | 0 | - | 36 | 252 | 36
+9 blocks that all share something | 9 | 16 certificates | 0 | - | 36 | 252 | 36
+9 blocks that all share something | 9 | all certificates | 0 | - | 36 | 252 | 36
+9 blocks of 4 kinds that all share something | 9 | no look | 0 | - | 0 | 0 | 0
+9 blocks of 4 kinds that all share something | 9 | CA37F, the first | 1 | 4 | 1 | 7 | 1
+9 blocks of 4 kinds that all share something | 9 | CA37F, the largest | 1 | 4 | 36 | 252 | 36
+9 blocks of 4 kinds that all share something | 9 | 16 certificates | 6 | 4 | 20 | 140 | 20
+9 blocks of 4 kinds that all share something | 9 | all certificates | 66 | 4 | 36 | 252 | 503
+12 blocks of 6 kinds that all share something | 12 | no look | 0 | - | 0 | 0 | 0
+12 blocks of 6 kinds that all share something | 12 | CA37F, the first | 1 | 8 | 1 | 10 | 1
+12 blocks of 6 kinds that all share something | 12 | CA37F, the largest | 1 | 8 | 66 | 660 | 66
+12 blocks of 6 kinds that all share something | 12 | 16 certificates | 10 | 8 | 18 | 180 | 18
+12 blocks of 6 kinds that all share something | 12 | all certificates | 120 | 8 | 66 | 660 | 1121
