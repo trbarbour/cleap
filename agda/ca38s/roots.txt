@@ -1,0 +1,4 @@
+clients/CA38S/Client.agda
+clients/CA38S/Controls.agda
+clients/CA38S/Gather.agda
+clients/CA38S/Right.agda
