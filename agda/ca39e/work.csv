@@ -1,0 +1,23 @@
+case,count,grant,regions,opened,pairs,triples,plain,paid,skipped
+unknown positive,1,ample,1,1,0,0,1,1,0
+unknown positive,1,split,1,1,0,0,1,1,0
+empty triple,1,ample,1,1,0,0,4,4,0
+empty triple,1,split,1,1,0,0,4,4,0
+triple after pairs,1,ample,1,1,0,0,4,4,0
+triple after pairs,1,split,1,1,0,0,4,4,0
+triple closed,1,ample,1,0,0,0,0,0,0
+triple closed,1,split,1,0,0,0,0,0,0
+path 10,1,ample,1,1,36,0,45,9,36
+path 10,1,split,1,1,36,0,5,1,5
+path 24,1,ample,1,1,253,0,276,23,253
+path 24,1,split,1,1,253,0,5,1,5
+12 rings,1,ample,12,12,0,0,132,132,0
+12 rings,1,split,12,12,0,0,60,60,0
+12 rings reversed,1,ample,12,12,0,0,132,132,0
+12 rings reversed,1,split,12,12,0,0,60,60,0
+12 rings after 100,1,ample,12,12,0,0,132,132,0
+12 rings after 100,1,split,12,12,0,0,60,60,0
+positive,1,ample,1,1,0,0,502,502,0
+positive,1,split,1,1,0,0,5,5,0
+held out,500,ample,693,420,1136,38,17405,15551,1854
+held out,500,split,693,420,1136,38,2100,2037,345
