@@ -7,16 +7,16 @@ seed 13: 40 queries, 0 of them with more than eight alternatives, 200 requests, 
   show, at most eight: truth no, reply open: 116
   show, at most eight: truth yes, reply open: 72
   show, at most eight: truth yes, reply yes: 8
-seed 14: 40 queries, 1 of them with more than eight alternatives, 206 requests, 0 errors
+seed 14: 40 queries, 1 of them with more than eight alternatives, 207 requests, 0 errors
   change, at most eight: a number: 32
-  change, at most eight: no number helps: 80
+  change, at most eight: no number helps: 79
   change, more than eight alternatives: not read: 2
   find, at most eight: truth no, reply no: 111
-  find, at most eight: truth yes, reply yes: 89
+  find, at most eight: truth yes, reply yes: 90
   find, more than eight alternatives: truth no, reply open: 2
   find, more than eight alternatives: truth yes, reply open: 4
   show, at most eight: truth no, reply open: 111
-  show, at most eight: truth yes, reply open: 88
+  show, at most eight: truth yes, reply open: 89
   show, at most eight: truth yes, reply yes: 1
   show, more than eight alternatives: truth no, reply open: 2
   show, more than eight alternatives: truth yes, reply open: 4

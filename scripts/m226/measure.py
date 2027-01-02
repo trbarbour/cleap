@@ -151,9 +151,9 @@ def values(t: Term, env: dict[str, Val]) -> set[Val]:
             small, large = Val(0) if a is None else env[a], env[b]
             return values(body, env) if small.total and large.total and small.count + by <= large.count else {NONE}
         case Free(x, bound, body):
-            # `z ≤ z` bounds nothing: the guard stands behind the new name.
-            top = Val(M219.TOP) if bound == x else env[bound]
-            return set[Val]().union(*(values(body, {**env, x: Val(k)}) for k in range(top.count + 1))) if top.total else {NONE}
+            # The guard stands behind the new name. So `z ≤ z` would bound nothing, and a loop couldn't be the truth.
+            assert bound != x
+            return set[Val]().union(*(values(body, {**env, x: Val(k)}) for k in range(env[bound].count + 1))) if env[bound].total else {NONE}
         case Let(x, value, body):
             return set[Val]().union(*(values(body, {**env, x: v}) for v in values(value, env)))
         case Choice(a, b):
@@ -197,7 +197,8 @@ def query(rng: random.Random, name: str) -> Any:
         if kind == "failed":
             return Failed()
         if kind == "own":
-            return Free("z", rng.choice(nums), number([x for x in nums if x != "z"] + ["z", "z"], depth))
+            bound = rng.choice(nums)
+            return Free("z", "x" if bound == "z" else bound, number([x for x in nums if x != "z"] + ["z", "z"], depth))
         return guarded(nums, number(nums, depth), 1)
 
     nums = [*M219.INPUTS, "x"]

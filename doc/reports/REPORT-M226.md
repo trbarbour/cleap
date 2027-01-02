@@ -2,7 +2,7 @@
 
 2 January 2027 · brief: `doc/TASK-LEAN-AFTER-1702.md`, M226 (PR 1763) · base: main at `ab819a023` with step M225 (PR 1769) · trace: `doc/trace/M226.md`
 
-**The two questions that the page `scripts/lu13/NEAREST.md` leaves open now have exact answers**: for 14 players one more seat is enough (5), and for 16 it takes four more (8). The query is the page's `games` with its `match` on a number. `#logic_neg_find` is unchanged. Only the body of the graph is new, and it is proved to have the source's results. Of 406 held-out requests 400 got an answer, and none was wrong. With the body as it was written, 15 of the first 200 got one.
+**The two questions that the page `scripts/lu13/NEAREST.md` leaves open now have exact answers**: for 14 players one more seat is enough (5), and for 16 it takes four more (8). The query is the page's `games` with its `match` on a number. `#logic_neg_find` is unchanged. Only the body of the graph is new, and it is proved to have the source's results. Of 407 held-out requests 401 got an answer, and none was wrong. With the body as it was written, 15 of the first 200 got one.
 
 No public command changes. The command that writes the graph, `#m226_graph`, is private.
 
@@ -60,12 +60,12 @@ The rules were written first. The truth is a loop over all values, which knows n
 | | Queries | Requests | Answered by `#logic_neg_find` | Open | Answered by the table alone | Wrong |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Seed 13 | 40 | 200 | 200 | 0 | 12 | 0 |
-| Seed 14 | 40 | 206 | 200 | 6 | 1 | 0 |
+| Seed 14 | 40 | 207 | 201 | 6 | 1 | 0 |
 | Seed 13 with the public `#logic_graph` | 40 | 200 | 15 | 185 | 0 | 0 |
 
 - The six open requests are about the one query with more than eight cases.
-- Of 234 requests with a changed input 64 name a number, 168 say that no number helps, and two aren't read.
-- **One reply of seed 14 disagreed with the truth at first, and the truth was wrong.** In `let z := free; atom!(z ≤ z) &> …` an inner `z` hides the outer one, so the guard bounds nothing. The program took the outer `z` as the bound. I corrected this one line and judged the same recorded replies again. A new run may ask other values of the two queries with such a guard, one in each seed.
+- Of 233 requests with a changed input 64 name a number, 167 say that no number helps, and two aren't read.
+- **One reply of seed 14 disagreed with the truth at first, and the test program was wrong.** In `let z := free; atom!(z ≤ z) &> …` an inner `z` hides the outer one, so the guard bounds nothing, and no loop over its values is the truth. The generator now gives such a `z` the bound `x`. That changes one query of seed 14 and none of seed 13. Both seeds and the control were asked again, and the table has the second run.
 - No times were taken. The search and the kernel's check are the command's, but a split query has more alternatives.
 
 ## 6. What I propose
