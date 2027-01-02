@@ -45,7 +45,7 @@ Each was asked again and compared letter by letter with the record. Each reply t
 
 So 473 of 5,870 replies differ, and each is a full answer now. All are about queries that match on a number.
 
-Three replies in the tests of steps M163A, M171 and M192 change too, for the same reason: one result, and two times "no result" with the alternatives. For `partly` it also says how `lo` has to change (from 5 to 3), which the table couldn't. The private copy of the search in `M197Found` makes the new reading as well, so it still is what the command does.
+Four replies in the tests of steps M163A, M170, M171 and M192 change too, for the same reason: two results, and two times "no result" with the alternatives. For `partly` it also says how `lo` has to change (from 5 to 3), which the table couldn't. The private copy of the search in `M197Found` makes the new reading as well, so it still is what the command does.
 
 **The truth itself had a fault, which this comparison found.** In step M217's `idle_match` one unknown has no upper bound, and the truth stopped at 40. So it took 45 for a value that the query never has, and nine correct replies counted as wrong. The query has 45, as 4 + 41. `check.py replies` now goes up to 199 there. Step M217's own replies aren't touched: they left all nine open.
 
