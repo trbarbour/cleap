@@ -1,0 +1,3 @@
+clients/CA39O/Controls.agda
+clients/CA39O/Right.agda
+clients/CA39O/Stream.agda
